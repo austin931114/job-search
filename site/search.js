@@ -131,14 +131,14 @@
   }
   // The search text as slots. Each slot is one idea, with the ways to say it: a way is a list of words that must all be there.
   function parse(text) {
-    var I = index(), raw = words(text), open = /[a-z0-9+#]$/i.test(text), slots = [], i = 0, all = raw.every(function (w) { return STOP[w]; });
-    var st = raw.map(stem);
+    var I = index(), raw = words(text), open = /[a-z0-9+#]$/i.test(text), slots = [], i = 0, st = raw.map(stem);
     while (i < raw.length) {
       var best = null;
       (I.same[st[i]] || []).forEach(function (g) { if (g.way.length <= raw.length - i && (!best || g.way.length > best.way.length) && g.way.every(function (w, j) { return w === st[i + j]; })) best = g; });
-      if (!best && STOP[raw[i]] && !all) { i++; continue; }
+      if (!best && (STOP[raw[i]] || raw[i].length < 2)) { i++; continue; }
       var len = best ? best.way.length : 1, ways = [[]];
-      for (var j = 0; j < len; j++) ways[0].push(match(raw[i + j], open && i + j === raw.length - 1));
+      for (var j = 0; j < len; j++) if (!STOP[raw[i + j]]) ways[0].push(match(raw[i + j], open && i + j === raw.length - 1));
+      if (!ways[0].length) ways = [];
       if (best) (I.same[st[i]] || []).concat(best).forEach(function (g) {
         if (g !== best && g.way.join(' ') !== best.way.join(' ')) return;
         g.all.forEach(function (w) {
@@ -187,13 +187,13 @@
     o = o || {};
     var I = index(), out = { text: text, groups: [], near: [], seen: {} }, raw = words(text), max = o.max || 6;
     if (raw.join('').length < 2) return out;
-    var S = scores(parse(text)), phrase = ' ' + raw.join(' ') + ' ', by = {}, hard = raw.filter(function (w) { return !STOP[w] && !SOFT[w]; }).length, empty = raw.every(function (w) { return STOP[w]; });
+    var slots = parse(text), S = scores(slots), phrase = ' ' + raw.join(' ') + ' ', by = {};
     out.seen = S.seen;
     I.docs.forEach(function (x, d) {
       if (o.kinds && o.kinds.indexOf(x.kind) < 0) return;
       var cover = S.cover[d] / S.total, f = S.sum[d] / S.total / OWN;
       // Nothing but small words, such as "why do you": the ones that start with them, then the ones that hold them.
-      if (empty) { var at = norm(x).indexOf(phrase.slice(0, -1)); cover = at < 0 ? 0 : 1; f = at ? 0.8 : 1; }
+      if (!slots.length) { var at = norm(x).indexOf(phrase.slice(0, -1)); cover = at < 0 ? 0 : 1; f = at ? 0.8 : 1; }
       if (x.rx && x.rx.test(text)) { f = Math.max(f, 1); cover = 1; }
       if (!f || cover < 0.55) return;
       if (cover > 0.99) {
@@ -202,10 +202,10 @@
         if (raw.length > 1 && name.indexOf(phrase) >= 0) f += name.indexOf(phrase) === 0 ? 0.5 : 0.4;
         f += 0.3 * S.own[d] / S.total * raw.length / Math.max(raw.length, split(name).length);
       }
-      var is = cover > 0.99 && exact(x, phrase, raw);
-      if (is) { f = Math.max(f, 1) + 0.5; cover = 1; }
+      var is = cover > 0.99 && exact(x, raw);
+      if (is) { f = Math.max(f, 1) + 0.25 * is; cover = 1; }
       f *= cover * cover;
-      (by[x.kind] = by[x.kind] || []).push({ x: x, f: f, cover: cover, is: is });
+      (by[x.kind] = by[x.kind] || []).push({ x: x, f: f, cover: cover, is: is, named: is || S.own[d] / S.total > 0.99 });
     });
     KINDS.forEach(function (k, order) {
       var l = by[k[0]];
@@ -214,11 +214,11 @@
       l.forEach(function (r) { r.level = Math.round(r.f * 10); });
       l.sort(function (a, b) { return b.level - a.level || b.x.n - a.x.n || b.f - a.f; });
       var first = l[0], keep = l.filter(function (r) { return r.cover > first.cover - 0.15 && r.f > first.f * 0.3; });
-      // The best group first: a topic, an employer or a task by its name, then the topics that hold all the words in their names
-      // (for a search of more than one word only when they are few), then questions that hold the words themselves.
-      var q = k[0] === 'questions', few = k[0] === 'topics' && first.cover > 0.99 && first.f > 0.8 && (hard < 2 || l.filter(function (r) { return r.cover > 0.99 && r.f > 0.8; }).length < 4);
-      var rank = first.is && !q && k[0] !== 'words' ? 4 : few ? 3.5 : q && first.f > 0.75 ? 3 : first.is ? 2.5 : Math.min(first.f, 1.4) * (q ? 1.5 : 1.3);
-      out.groups.push({ kind: k[0], name: k[1], one: k[2], many: k[3], total: keep.length, order: order, rank: rank, cover: first.cover, list: keep.slice(0, o.full === k[0] ? 200 : few && !o.kinds ? Math.min(max, 4) : max).map(function (r) { return result(r.x); }) });
+      // The best group first: a topic, an employer or a task by its name, then topics that hold all the words in their names (at
+      // most 4 of them, so that the questions stay in sight), then questions that hold the words themselves.
+      var q = k[0] === 'questions', topic = k[0] === 'topics' && first.named;
+      var rank = first.is > 1 && !q && k[0] !== 'words' ? 4 : topic ? 3.5 : first.is && k[0] === 'jobs' ? 3.2 : q && first.f > 0.75 ? 3 : first.is ? 2.5 : Math.min(first.f, 1.4) * (q ? 1.5 : 1.3);
+      out.groups.push({ kind: k[0], name: k[1], one: k[2], many: k[3], total: keep.length, order: order, rank: rank, cover: first.cover, list: keep.slice(0, o.full === k[0] ? 200 : topic && !o.kinds ? Math.min(max, 4) : max).map(function (r) { return result(r.x); }) });
     });
     // A group that fits much worse than the best one, and does not hold all the words, says nothing.
     var most = Math.max.apply(null, out.groups.map(function (g) { return g.rank; }));
@@ -226,17 +226,20 @@
     if (!out.groups.length) out.near = nearest(raw);
     return out;
   }
-  // Is the search text the whole name of this result? An employer also counts by the first words of its name, and a topic by
-  // what people type for it (MEANT in tools/build-search.js), in any order.
-  function exact(x, phrase, raw) {
-    if (x.kind === 'questions') return false;
+  // Is the search text the name of this result? 2: the whole name, or for a topic what people type for it (MEANT in
+  // tools/build-search.js). 1: the first words of the name of an employer or a job. 0: no.
+  function exact(x, raw) {
+    if (x.kind === 'questions') return 0;
     if (!x.names) {
-      x.names = [x.own].concat(x.kind === 'jobs' && !x.employer ? x.also.split(', ') : x.kind === 'words' && x.full ? [x.full] : []).map(function (a) { return ' ' + words(a).join(' ') + ' '; });
+      x.names = [x.own].concat(x.employer ? [x.employer] : x.kind === 'jobs' ? x.also.split(', ') : x.kind === 'words' && x.full ? [x.full] : []).map(plain);
       x.typed = x.kind === 'topics' && x.t.also ? x.t.also.split(', ').map(sorted) : [];
-      if (x.employer) x.first = ' ' + words(x.employer).join(' ') + ' ';
     }
-    return x.names.indexOf(phrase) >= 0 || (x.kind === 'jobs' && raw.length > 1 && x.names.some(function (n) { return n.indexOf(phrase.slice(0, -1)) === 0; })) || (!!x.first && x.first.indexOf(phrase) === 0) || raw.join('-') === x.id || (!!x.typed.length && x.typed.indexOf(sorted(phrase)) >= 0);
+    var p = plain(raw.join(' '));
+    if (x.names.indexOf(p) >= 0 || raw.join('-') === x.id || (x.typed.length && x.typed.indexOf(sorted(p)) >= 0)) return 2;
+    if (x.employer) return (x.names[1] + ' ').indexOf(p + ' ') === 0 ? 2 : 0;
+    return x.kind === 'jobs' && raw.length > 1 && x.names.some(function (n) { return n.indexOf(p) === 0; }) ? 1 : 0;
   }
+  function plain(text) { return words(text).map(stem).join(' '); }
   function sorted(text) { var l = stems(text); return (l.length ? l : words(text)).sort().join(' '); }
   // Nothing fits: the 3 topics whose names share the most letter triples with the text.
   function nearest(raw) {
@@ -363,7 +366,7 @@
         h += '<div class="ss-g" role="group" aria-label="' + g.name + '"><p class="ss-h">' + g.name + '</p>' + g.list.map(function (r) { list.push(r); return row(r, list.length - 1); }).join('') +
           (g.total > g.list.length && !o.pick ? '<a class="ss-r ss-all" role="option" aria-selected="false" data-full="' + g.kind + '" href="' + esc(all(text, g.kind)) + '">Show all ' + g.total + ' ' + g.many + '</a>' : '') + '</div>';
       });
-      if (!found.groups.length) h = '<p class="ss-note" role="status">Nothing found for "' + esc(text) + '".' + (found.near.length ? ' The nearest topics:' : '') + '</p>' + found.near.map(function (r) { list.push(r); return row(r, list.length - 1); }).join('');
+      if (!found.groups.length) h = '<p class="ss-note" role="status">Nothing found for "' + esc(text) + '".' + (found.near.length ? ' Try one of these topics:' : '') + '</p>' + found.near.map(function (r) { list.push(r); return row(r, list.length - 1); }).join('');
       out.innerHTML = h; out.scrollTop = 0;
       show(true);
       if (o.shown) o.shown(text, found, o.full);

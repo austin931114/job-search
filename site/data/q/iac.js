@@ -65,7 +65,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "w": [
       "",
       "That happens only while the block with the setting is still in the code.",
-      "That takes a step of its own, which the colleague didn't take.",
+      "That takes a `removed` block with `destroy = false`, or `terraform state rm`. The colleague used neither.",
       "Terraform doesn't keep this setting in the state."
     ],
     "s": "https://developer.hashicorp.com/terraform/language/meta-arguments/lifecycle",

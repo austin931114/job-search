@@ -1071,7 +1071,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "imp": {
    "support": "less"
   },
-  "q": "A site sends different pages to phones and computers, with `Vary: User-Agent`. Since then, the cache in front of it almost never has a copy ready, and the server is overloaded. Why?",
+  "q": "A site now sends different pages to phones and computers, with `Vary: User-Agent`. Since that change, the cache in front of it almost never has a copy ready, and the server is overloaded. Why?",
   "o": [
    "With `Vary`, a cache isn't allowed to store the page at all",
    "Each browser version sends its own text, so copies are rarely used twice",
@@ -1081,7 +1081,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "a": [
    1
   ],
-  "e": "A cache keeps a separate copy for each value of the header that `Vary` names. The `User-Agent` text differs by browser, version and system, so there are far too many values. MDN advises deciding by what a browser can do, not by its name. One page that adapts to the screen needs only one copy.",
+  "e": "A cache keeps a separate copy for each value of the header that `Vary` names. In `User-Agent`, a browser names itself, its version and its system, so there are far too many values. MDN, Mozilla's web documentation, advises deciding by what a browser can do. One page that adapts to the screen needs only one copy.",
   "w": [
    "Only `Vary: *` means that. With a header name, the cache stores one copy for each value.",
    "",

@@ -115,9 +115,11 @@
     }
     return P.esc(t);
   }
-  // The first sentence of an explanation (text with the marks of Prep.fmt), at most about 30 words.
+  // The first sentence of a text (with the marks of Prep.fmt), at most about 30 words. A very short one gets the next one too.
   function sentence(text) {
-    var t = String(text || '').replace(/\s*\[\[[^\]]*\]\]/g, '').replace(/\s+/g, ' ').trim(), m = /^.*?[.!?]["')\]]*(?=\s+["'(`*]*[A-Z0-9]|$)/.exec(t), s = m ? m[0] : t, w = s.split(' ');
+    var t = String(text || '').replace(/\s*\[\[[^\]]*\]\]/g, '').replace(/\s+/g, ' ').trim(), all = t.match(/.+?[.!?]["')\]]*(?=\s+["'(`*]*[A-Z0-9]|$)/g) || [t], s = all[0].trim(), w;
+    if (all[1] && s.split(' ').length < 8 && (s + all[1]).split(' ').length <= 32) s += ' ' + all[1].trim();
+    w = s.split(' ');
     if (w.length <= 32) return s;
     s = w.slice(0, 28).join(' ').replace(/[,;:]$/, '');
     // A cut inside code or bold text would leave its mark open.

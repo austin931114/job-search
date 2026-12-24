@@ -38,7 +38,7 @@ s3|object storage
 os|operating system
 ram|memory
 cpu|processor
-ci cd|cicd|pipeline
+ci cd|cicd|continuous integration
 sso|single sign on|company login
 login|log in|sign in|signin
 mfa|2fa|multi factor|two factor
@@ -114,6 +114,7 @@ deploy|release|rollout
 rollback|roll back
 bug|defect
 customer|client
+tell me about a time|give me an example of a time|describe a situation
 coworker|colleague|teammate|team member
 drop|fell|decrease|decline|went down
 angry|upset|mad|difficult|frustrated|rude
@@ -215,7 +216,7 @@ reply	Firstʆ,ɰÅ handover	3
 writing	WrittenƼÅӅ exercises	3
 angry	Angryð,Å sayingː	3	irate customer, difficult customer, unhappy customer
 advise	Sayingː,Å feedbackÎÃĆƜ	3
-explain	ʺäÐ plain words	3
+explain	ʺäÐ plain words	3	explain technical to non technical people, explain a technical topic, explain it simply, plain language
 training	Ԇū:ũ a˴,Ɣ aĊ, prove adoption	3
 discovery	Discovery:ÜÞÃÊʟ?	3
 demo	Ì mockм	3
@@ -298,8 +299,8 @@ k8s	Kubernetes:òäē	9
 k8s-bad	Kubernetes: a PodÄʉđũ	9
 k8s-self	RunningŒЧ: RKE2, controllersÅȶ bundles	9
 ecs-eks	ECS, ECRÅ EKS	9
-pipeline	Pipelines:Ɣ,ĩ,ǔ	9
-ci	CIŞÅƔȀ: CircleCI, Bamboo, MacÅǎɒ	9
+pipeline	Pipelines:Ɣ,ĩ,ǔ	9	ci/cd, cicd, build pipeline, deployment pipeline
+ci	CIŞÅƔȀ: CircleCI, Bamboo, MacÅǎɒ	9	ci/cd, cicd, build pipeline, deployment pipeline
 git	Git	9
 terraform	Terraform	9
 cfn	CloudFormationÅ CDK	9
@@ -356,7 +357,7 @@ code-build	Build aľĊÐӃ	13
 code-puzzle	Algorithm puzzlesÅľɢ	13
 code-sre	CodingÈ SRE rounds:œÄ grow,Åľ puzzles	13
 code-read	ReadÅ repairĦÆҀđƞ	13
-langs	LanguagesÐÃӳÄÆ×đť yet	13
+langs	LanguagesÐÃӳÄÆ×đť yet	13	java, golang, c++, c#, rust, scala, ruby, php, programming language, new language
 scripts	LogœÅľӼ	13
 design-how	ňÎĚ aǏŇ	14	system design, system design interview, system design round, architecture question
 design-defend	Pushback,ĎÅ proof	14

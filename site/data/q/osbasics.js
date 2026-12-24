@@ -833,11 +833,11 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "a": [
    0
   ],
-  "e": "A policy's user settings go to the user accounts in the linked OU, and its computer settings go to the computer accounts. The people here are in another OU. Link the policy to their OU. Or turn on loopback processing, which gives user settings by computer, for a room such as a lab.",
+  "e": "A policy's user settings go to the user accounts in the linked OU, and its computer settings go to the computer accounts. The people here are in another OU. Linked there, the policy would follow them to every computer. For a lab, turn on loopback processing: then whoever signs in gets the user settings of the computers' policies.",
   "w": [
    "",
    "Computers fetch policies about every 90 minutes, and `gpupdate` does it right away.",
-   "It's the other way round. The OU's policy is applied later and wins.",
+   "By default it's the other way round: the OU's policy is applied later and wins.",
    "They work for normal users too."
   ],
   "s": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/group-policy/group-policy-processing",

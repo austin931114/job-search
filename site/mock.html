@@ -19,6 +19,7 @@
 .answer ul.points label.check { padding: 0.45rem 0; align-items: flex-start; }
 .answer ul.points label.check input { margin-top: 0.05rem; }
 .answer ul.some li:not(.on) label.check span::after { content: " Add next time"; color: var(--warn); font-size: 0.8125rem; font-weight: 600; }
+.answer .kind { margin: 0 0 0.35rem; font-size: 0.94rem; font-weight: 600; color: var(--warn); }
 .answer .trap { margin: 1.25rem 0; }
 .answer .trap b ~ b { margin: 0; color: inherit; }
 .then .eyebrow { margin: 0; font-size: 0.82rem; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--accent); }
@@ -56,6 +57,8 @@
 (function () {
   'use strict';
   var P = window.Prep, A = window.Ask, SP = window.StudyPlan, X = window.Practice, esc = P.esc, q = P.params, main = document.getElementById('main');
+  // Above a 30-second answer that is no fact to learn (Ask.q shortKind), in the words of learn.html.
+  var KIND = { sample: 'Only a sample. Use your own words and examples.', frame: 'Only a frame. Fill it with your own facts.' };
   var AMBER = 120, HOUR = 3600000, KEEP = 'mock' + location.search;
   function list(k) { return q.get(k) ? q.get(k).split(',').filter(Boolean) : null; }
   var x = { set: Number(q.get('set')) || 0, topics: list('topic'), refs: list('refs'), again: q.get('again') === '1', n: q.get('n') === '10' ? 10 : 5 };
@@ -120,7 +123,7 @@
     box.innerHTML = '<h2 tabindex="-1">What a good answer has</h2>' + (n ? '<p class="hint">Tick what you said.</p><ul class="points">' + a.points.map(function (h, i) {
       return '<li' + (last && last.pts && i < (last.of || 0) && last.pts.indexOf(i) < 0 ? ' class="missed-last"' : '') + '><label class="check"><input type="checkbox" data-i="' + i + '"><span>' + h + '</span></label></li>';
     }).join('') + '</ul>' : '') +
-      '<details class="fold"' + (n ? '' : ' open') + '><summary>The 30-second answer</summary><p class="lead">' + a.short + '</p></details>' +
+      '<details class="fold"' + (n ? '' : ' open') + '><summary>The 30-second answer</summary>' + (KIND[a.shortKind] ? '<p class="kind">' + KIND[a.shortKind] + '</p>' : '') + '<p class="lead">' + a.short + '</p></details>' +
       (a.trap.length ? '<div class="trap"><b>' + esc(a.trapName || 'Common mistake') + '</b> ' + a.trap[0] + '</div>' : '') +
       (then ? '<section class="then"><p class="eyebrow">Then they ask</p><p class="asks">' + then.q + '</p>' + (then.a ? '<details class="fold"><summary>Show the answer</summary><p>' + then.a + '</p></details>' : '') + '</section>' : '');
     document.querySelector('#q .hint').remove();
@@ -155,8 +158,8 @@
     return out.length ? '<span class="add"><b>Add next time</b>' + out.slice(0, 3).map(function (p) { return '<span>' + X.brief(p.h) + (p.n > 1 ? ' <em>(left out ' + p.n + ' times)</em>' : '') + '</span>'; }).join('') + '</span>' : '';
   }
   function row(y) {
-    var a = A.q(y.ref);
-    return '<li><a href="' + esc(A.href.topic(a.topic, a.ref)) + '"><span class="t"><b>' + esc(a.ask) + '</b>' + add(y) + '</span><span class="m">Read it</span></a></li>';
+    var a = A.q(y.ref), later = S.list.filter(function (z) { return z.again && z.ref === y.ref; })[0];
+    return '<li><a href="' + esc(A.href.topic(a.topic, a.ref)) + '"><span class="t"><b>' + esc(a.ask) + '</b>' + (later && later.r === 'got' ? '<small>Got it on the second try</small>' : '') + add(y) + '</span><span class="m">Read it</span></a></li>';
   }
   // back: the screen comes again after a reload or on the way back, so nothing is saved twice.
   function end(back1) {

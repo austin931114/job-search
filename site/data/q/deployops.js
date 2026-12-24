@@ -84,21 +84,21 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "A file disappeared from an S3 bucket last night. You search CloudTrail event history for `DeleteObject` and find nothing. What does that tell you?",
     "o": [
       "That S3 removed the file itself, because of a lifecycle rule",
-      "Nothing yet, because event history leaves out calls on single objects",
-      "That someone deleted it in the console, which CloudTrail doesn't record",
+      "Nothing yet, because event history doesn't show calls on objects",
+      "Nothing yet, because CloudTrail doesn't record calls from the console",
       "That the file was deleted before the 90 days of event history began"
     ],
     "a": [
       1
     ],
-    "e": "Event history shows 90 days of management events, such as a change to the bucket's settings. Deleting an object is a data event. It's recorded only if a trail or an event data store logs data events for that bucket. That is off by default and costs extra, so turn it on for the buckets that matter.",
+    "e": "Event history shows 90 days of management events, such as a change to the bucket's settings. Deleting an object is a data event. CloudTrail records those only if they were already on for the bucket, usually in a trail, which saves events to S3. They're off by default and cost extra, so turn them on for the buckets that matter.",
     "w": [
       "A lifecycle rule may have done it. But the search would be just as empty if a person had deleted the file.",
       "",
       "CloudTrail records calls from the console, the CLI and the SDKs.",
       "It was still there yesterday, so 90 days would cover it."
     ],
-    "s": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-data-events-with-cloudtrail.html",
+    "s": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/cloudtrail-logging-s3-info.html",
     "from": [
       "quiz-2026-12-24:dops-17"
     ]
@@ -387,24 +387,24 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "imp": {
       "support": "more"
     },
-    "q": "After each deployment, the new instances behind an Application Load Balancer pass their health check. Then they time out for two minutes under full traffic, until their caches are full. Which target group setting helps?",
+    "q": "A deployment replaces the instances behind an Application Load Balancer one by one. Each new one passes its health check, but then times out under full traffic for two minutes, until its cache is full. Which target group setting helps?",
     "o": [
       "Sticky sessions, so that each user stays on one target",
       "A longer deregistration delay, so that the old targets stay for more time",
-      "Slow start, which raises a new target's share little by little",
+      "Slow start, so that a new target's share grows little by little",
       "A higher healthy threshold, so that a target must pass more checks first"
     ],
     "a": [
       2
     ],
-    "e": "By default, a target gets its full share of requests as soon as it has passed its first health check. Slow start raises the share evenly over a time that you choose, from 30 to 900 seconds. It's off by default, and it doesn't work with the least outstanding requests or weighted random algorithm.",
+    "e": "Normally, a target gets its full share of requests as soon as it passes its first health check. Slow start, off by default, raises the share steadily over the 30 to 900 seconds that you set. It needs a healthy target that isn't in slow start itself, and doesn't work with the least outstanding requests or weighted random algorithm.",
     "w": [
       "New users still reach the cold targets at the full rate.",
       "That gives old targets time to finish open requests. A new target still gets its full share at once.",
       "",
-      "That only delays the first request. Health checks don't fill the cache, and then the full share arrives at once."
+      "The threshold is for targets that were unhealthy. A new one has to pass only one check, and health checks don't fill the cache."
     ],
-    "s": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/edit-target-group-attributes.html",
+    "s": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/edit-target-group-attributes.html#slow-start-mode",
     "from": [
       "quiz-2026-12-24:dops-18"
     ]

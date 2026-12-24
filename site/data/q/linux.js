@@ -1687,7 +1687,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       3
     ],
-    "e": "126 means that the command is there but can't be started, for example because the execute permission is missing. Set it with `chmod +x` before you build the image, or in the Dockerfile. So the code tells you where to look: 125 is Docker itself, 126 can't be started, 127 wasn't found, 137 was killed.",
+    "e": "126 means that the command is there but can't be started, for example because the execute permission is missing. Set it with `chmod +x` before you build the image, or in the Dockerfile. The code tells you where to look: 125 is an error of Docker itself, 126 can't be started, 127 wasn't found, and 137 was killed.",
     "w": [
       "If Docker can't find the command, the code is 127.",
       "A process that is killed for its memory ends with 137.",

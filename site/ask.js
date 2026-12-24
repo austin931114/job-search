@@ -68,10 +68,10 @@
   }
 
   // ------------------------------------------------------------ how often
-  // n: the reports that name a question. of: all interviews reported for that job family and round. Very often: 1 in 12 of them,
-  // and at least 4 reports. Often: 1 in 30, and at least 2. Sometimes: any report. Likely: none, but postings or guides name it.
+  // n: the reports that name a question, of: all reports on that job family and round. Very often: 1 in 10 of them, and at least 4.
+  // Often: 1 in 20, and at least 2. Sometimes: any report. Likely: no report, but postings or the study sheets name its topic.
   var FREQ = ['Likely', 'Asked sometimes', 'Asked often', 'Asked very often'];
-  function freqOf(n, of) { return n >= 4 && n * 12 >= of ? 3 : n >= 2 && n * 30 >= of ? 2 : n ? 1 : 0; }
+  function freqOf(n, of) { return n >= 4 && n * 10 >= of ? 3 : n >= 2 && n * 20 >= of ? 2 : n ? 1 : 0; }
   // The rows of a job family and round in asked.js, as [ref, reports for this round, freq, reports for its other rounds].
   function reported(fam, kind) {
     var A = window.ASKED || {}, of = ((A.of || {})[fam] || {})[kind] || 0;

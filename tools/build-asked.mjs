@@ -3,7 +3,9 @@
 // Without a folder it reads research_notes/Asked questions by job. The same input gives the same file. Run it again after a
 // change to the banks, to data/subjects.js or data/moved.js, or to the fields "at" and "same" of the short items in data/interview/.
 // A bank is one JSON file: rows [{ id, ref, jobs, kind, words, src: [label, url], year }], one row for each time a report names a
-// question, and refs { ref: { ask, also } } with its wording. jobs: job families, or ["*"] for every family.
+// question, and refs { ref: { ask, also } } with its wording. jobs: job families, or ["*"] for every family. Every .json file of the
+// folder that has rows is read, so a new bank needs no change here. A report is a page and its year: a question that one report names
+// twice, or that two banks took from the same report, counts once.
 // What it writes:
 //   q      every question: ask (the question as an interviewer says it), also (other wordings), n (reports) and src (at most 3)
 //   jobs   by family and round, most asked first: [ref, reports for this round], or [ref, 0, reports for the family's other
@@ -59,23 +61,23 @@ const topics = [...new Set(w.SUBJECTS.flatMap((g) => g.list.map((s) => Ask.topic
 const refs = topics.flatMap((id) => { const t = Ask.topic(id); return t.core.concat(t.extra); });
 
 // ---------------------------------------------------------------- the question banks
-const banks = fs.existsSync(DIR) ? fs.readdirSync(DIR).filter((f) => f.endsWith('.json')).sort().map((f) => Object.assign({ name: f.slice(0, -5) }, JSON.parse(fs.readFileSync(path.join(DIR, f), 'utf8')))) : [];
-const rows = [], seen = new Set(), said = {};
-const same = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+const banks = fs.existsSync(DIR) ? fs.readdirSync(DIR).filter((f) => f.endsWith('.json')).sort().map((f) => Object.assign({ name: f.slice(0, -5) }, JSON.parse(fs.readFileSync(path.join(DIR, f), 'utf8')))).filter((b) => (b.rows || []).length) : [];
+const rows = [], every = [], said = {}, same = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+// The report behind a row: its page without the parts of the address that vary, or its label when it has no address.
+const pageOf = (r) => { const s = r.src || []; return (/^https?:/.test(s[1] || '') ? s[1].replace(/^https?:\/\/(www\.)?/, '').replace(/#.*$|[?&]utm_[^&]*/g, '').replace(/^(leetcode\.com\/discuss\/post\/\d+).*/, '$1').replace(/\/$/, '') : s[0] || '') + ' ' + (r.year || ''); };
+const distinct = (list) => new Set(list.map((r) => r.page)).size;
 banks.forEach((b) => {
   const mine = {};
-  (b.rows || []).forEach((r) => {
-    if (!r.ref) return;
-    const ref = Ask.moved(r.ref), id = b.name + ' ' + r.id;
-    if (!Ask.topicOf(ref) || Ask.case(ref)) { problems.push(id + ': no question ' + r.ref); return; }
+  b.rows.forEach((r) => {
+    const ref = r.ref ? Ask.moved(r.ref) : '', id = b.name + ' ' + r.id;
     if (KINDS.indexOf(r.kind) < 0) { problems.push(id + ': no round ' + r.kind); return; }
     const jobs = [].concat(r.jobs || []), fams = jobs.indexOf('*') >= 0 ? families : [...new Set(jobs)].filter((j) => families.indexOf(j) >= 0);
     jobs.filter((j) => j !== '*' && families.indexOf(j) < 0).forEach((j) => problems.push(id + ': no job family ' + j));
-    // The same words of the same report in two banks count once.
-    const src = r.src || [], key = [ref, src[1] || src[0] || id, r.year, same(r.words)].join('|');
-    if (seen.has(key)) return;
-    seen.add(key); mine[ref] = (mine[ref] || 0) + 1;
-    rows.push({ ref, fams, kind: r.kind, year: Number(r.year) || 0, label: String(src[0] || ''), url: String(src[1] || '') });
+    const x = { ref, fams, kind: r.kind, year: Number(r.year) || 0, label: String((r.src || [])[0] || ''), url: String((r.src || [])[1] || ''), page: pageOf(r) };
+    every.push(x);
+    if (!ref) return; // the site has no answer to it yet
+    if (!Ask.topicOf(ref) || Ask.case(ref)) { problems.push(id + ': no question ' + r.ref); return; }
+    mine[ref] = (mine[ref] || 0) + 1; rows.push(x);
   });
   Object.keys(b.refs || {}).forEach((r) => { const ref = Ask.moved(r), x = b.refs[r] || {}; if (Ask.topicOf(ref)) (said[ref] = said[ref] || []).push({ ask: x.ask || '', also: x.also || [], n: mine[ref] || 0 }); });
 });
@@ -88,31 +90,34 @@ function sources(list) {
   [true, false].forEach((other) => good.forEach((r) => { if (out.length < 3 && !out.some((x) => x.url === r.url || (other && host(x.url) === host(r.url)))) out.push(r); }));
   return out.map((r) => [r.label, r.url]);
 }
-const q = {};
+const q = {}, all = {};
 refs.forEach((ref) => {
   const words = (said[ref] || []).slice().sort((a, b) => b.n - a.n), best = words.find((x) => x.ask), mine = byRef[ref] || [];
   const title = ((w.PLACES || {})[ref] || [''])[0], o = { ask: (best && best.ask) || ownAsk(ref, title) || Ask.q(ref, null).ask };
   const also = [...new Map(words.flatMap((x) => (x === best ? [] : [x.ask]).concat(x.also)).filter((x) => x && same(x) !== same(o.ask)).map((x) => [same(x), x])).values()].slice(0, 3);
+  all[ref] = distinct(mine);
   if (also.length) o.also = also;
-  if (mine.length) { o.n = mine.length; const src = sources(mine); if (src.length) o.src = src; }
+  if (mine.length) { o.n = all[ref]; const src = sources(mine); if (src.length) o.src = src; }
   q[ref] = o;
 });
 
 // ---------------------------------------------------------------- the lists of each job family and round
-const jobs = {}, of = {}, all = {}; refs.forEach((r) => { all[r] = (byRef[r] || []).length; });
+const jobs = {}, of = {};
+// { ref: number of reports } of some rows.
+function count(list) { const by = {}, n = {}; list.forEach((r) => { (by[r.ref] = by[r.ref] || []).push(r); }); Object.keys(by).forEach((r) => { n[r] = distinct(by[r]); }); return n; }
 if (rows.length) families.forEach((fam) => {
-  const mine = rows.filter((r) => r.fams.indexOf(fam) >= 0), total = {};
-  mine.forEach((r) => { total[r.ref] = (total[r.ref] || 0) + 1; });
+  const mine = rows.filter((r) => r.fams.indexOf(fam) >= 0), total = count(mine);
   jobs[fam] = {}; of[fam] = {};
   KINDS.forEach((kind) => {
-    const here = mine.filter((r) => r.kind === kind), n = {}, R = SP.ranked(fam, kind, null), sheet = R.more.concat(R.less).map((id) => Ask.topic(id).id), order = {};
-    here.forEach((r) => { n[r.ref] = (n[r.ref] || 0) + 1; });
+    const here = mine.filter((r) => r.kind === kind), n = count(here), R = SP.ranked(fam, kind, null), more = R.more.map((id) => Ask.topic(id).id), sheet = more.concat(R.less.map((id) => Ask.topic(id).id)), order = {};
     sheet.flatMap((id) => { const t = Ask.topic(id); return t.core.concat(t.extra); }).forEach((r, i) => { if (!(r in order)) order[r] = i; });
-    const rank = (r) => (r in order ? order[r] : 1e6), tie = (a, b) => total[b] - total[a] || all[b] - all[a] || rank(a) - rank(b) || (a < b ? -1 : 1);
+    // Asked as often: first the topics that matter most for this round on the study sheets, then the other topics on them, then the rest.
+    const near = (r) => { const t = Ask.topicOf(r); return more.indexOf(t) >= 0 ? 0 : sheet.indexOf(t) >= 0 ? 1 : 2; }, rank = (r) => (r in order ? order[r] : 1e6);
+    const tie = (a, b) => near(a) - near(b) || total[b] - total[a] || all[b] - all[a] || rank(a) - rank(b) || (a < b ? -1 : 1);
     const list = Object.keys(n).sort((a, b) => n[b] - n[a] || tie(a, b)).map((r) => [r, n[r]]);
-    const other = Object.keys(total).filter((r) => !n[r] && sheet.indexOf(Ask.topicOf(r)) >= 0).sort(tie).map((r) => [r, 0, total[r]]);
+    const other = Object.keys(total).filter((r) => !n[r] && sheet.indexOf(Ask.topicOf(r)) >= 0).sort((a, b) => total[b] - total[a] || tie(a, b)).map((r) => [r, 0, total[r]]);
     if (list.length || other.length) jobs[fam][kind] = list.concat(other);
-    of[fam][kind] = new Set(here.map((r) => (r.url || r.label) + ' ' + r.year)).size;
+    of[fam][kind] = distinct(every.filter((r) => r.kind === kind && r.fams.indexOf(fam) >= 0));
   });
 });
 
@@ -130,7 +135,7 @@ Object.keys(more).forEach((id) => {
 // ---------------------------------------------------------------- the file
 const lines = (o) => Object.keys(o).sort().map((k) => JSON.stringify(k) + ': ' + JSON.stringify(o[k])).join(',\n');
 const made = banks.map((b) => b.made || b.date || '').concat('2026-12-23').sort().pop();
-fs.writeFileSync(OUT, '// Written by tools/build-asked.mjs from ' + rows.length + ' reported questions in ' + banks.length + ' question banks. Do not edit it by hand.\n' +
+fs.writeFileSync(OUT, '// Written by tools/build-asked.mjs from ' + distinct(every) + ' reports in ' + banks.length + ' question banks. Do not edit it by hand.\n' +
   'window.ASKED = { made: ' + JSON.stringify(made) + ', q: {\n' + lines(q) + '\n}, jobs: {\n' + lines(jobs) + '\n}, of: {\n' + lines(of) + '\n}' + (Object.keys(more).length ? ', more: {\n' + lines(more) + '\n}' : '') + ' };\n');
-console.log(refs.length + ' questions, ' + Object.keys(byRef).length + ' of them reported, ' + rows.length + ' rows in ' + banks.length + ' banks, ' + Math.round(fs.statSync(OUT).size / 1024) + ' KB');
+console.log(refs.length + ' questions, ' + Object.keys(byRef).length + ' of them reported, ' + distinct(every) + ' reports with ' + every.length + ' rows in ' + banks.length + ' banks, ' + Math.round(fs.statSync(OUT).size / 1024) + ' KB');
 if (problems.length) console.log(problems.length + ' problems:\n' + problems.slice(0, 40).join('\n'));

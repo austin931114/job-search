@@ -207,7 +207,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       1
     ],
-    "e": "Round amounts without an order ID rarely come from a shop system. They look like corrections or estimates that someone booked by hand. Put each one on your list of causes, with the reason that finance gives. The US audit standard on fraud also names round numbers, and late entries without an explanation, as signs worth a look.",
+    "e": "Round amounts without an order ID rarely come from an order system. They look like corrections or estimates that someone booked by hand. Put each one on your list of causes, with the reason that finance gives. The US audit standard on fraud names round numbers, and late entries with little explanation, among the signs of fraudulent entries.",
     "w": [
       "Lost orders would have an order ID, and three round amounts in a row would be unusual.",
       "",

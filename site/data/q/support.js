@@ -481,12 +481,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "a": [
    2
   ],
-  "e": "Work that nobody waits for anymore uses up the capacity that the service needs to catch up. Compare the time of each entry with now. Drop what no longer helps anyone, and keep the rest for a quieter hour. For the next time, set alarms on the length of the queue and on the age of its messages.",
+  "e": "Work that nobody waits for anymore uses up the capacity that the service needs to catch up. Compare the time of each entry with now. Drop what no longer helps anyone, and keep the rest for a quieter hour. For next time, set alarms on the length of the queue and the age of its oldest message.",
   "w": [
    "The old answers reach nobody, and every new request gets old while it waits. The service can stay behind for a very long time.",
    "Then more requests stay open at the same time, and each one holds memory and connections.",
    "",
-   "Some entries may still matter, such as paid orders. Look at their age and kind first."
+   "That also deletes the new requests, and old ones that still matter, such as paid orders. Look at the age and kind of each entry first."
   ],
   "s": "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel05-bp04.html",
   "from": [

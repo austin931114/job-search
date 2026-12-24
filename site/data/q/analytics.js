@@ -809,7 +809,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       3
     ],
-    "e": "A workgroup can have a limit on how much data one query may scan. Athena cancels a query that goes over it, and you still pay for the data that it had read. Raise the limit, or better, let the query read less: filter on the partition column, and select only the columns you need.",
+    "e": "A workgroup holds settings for a team's queries, and it can limit how much data one query may scan. Athena cancels a query that goes over it, and you still pay for what it read. Raise the limit, or better, let the query read less: filter on the partition column, and with Parquet files, select only the columns you need.",
     "w": [
       "Then the query would fail with an access error, not be canceled.",
       "The colleague reads the same files without trouble.",

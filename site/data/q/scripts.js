@@ -833,7 +833,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "a": [
    1
   ],
-  "e": "Take out the times and sort them as numbers. 95% of 2,000 lines is 1,900, so 95 of 100 requests took at most the time in line 1,900. The 99th percentile is line 1,980. For another file, count the lines first with `wc -l`. This shows the slow requests that an average hides.",
+  "e": "`$NF` is the last field, `sort -n` sorts numbers, and `sed -n '1900p'` prints only line 1,900. That's 95% of 2,000 lines, so 95 of 100 requests took at most this long. The 99th percentile is line 1,980. For another file, count the lines first with `wc -l`. Percentiles show the slow requests that an average hides.",
   "w": [
    "Without `-n`, `sort` compares text, so 1000 comes before 200.",
    "",

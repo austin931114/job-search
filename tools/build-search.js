@@ -52,7 +52,7 @@ s3 = object storage
 os = operating system
 ram = memory
 cpu = processor
-ci cd = cicd = pipeline
+ci cd = cicd = continuous integration
 sso = single sign on = company login
 login = log in = sign in = signin
 mfa = 2fa = multi factor = two factor
@@ -128,6 +128,7 @@ deploy = release = rollout
 rollback = roll back
 bug = defect
 customer = client
+tell me about a time = give me an example of a time = describe a situation
 coworker = colleague = teammate = team member
 drop = fell = decrease = decline = went down
 angry = upset = mad = difficult = frustrated = rude
@@ -165,10 +166,13 @@ type a url, enter a url, type google.com, what happens when you type a url = ope
 slow website, website is slow, slow page, page load time = browser
 website is down, site is down, app is down = method
 stakeholder management, difficult stakeholder = pm-people
+explain technical to non technical people, explain a technical topic, explain it simply, plain language = explain
 irate customer, difficult customer, unhappy customer = angry
 too expensive, price objection, competitor is cheaper = objections
 metric drop, metric dropped, revenue dropped, sales dropped, conversion dropped, why did the metric change = bizcase
 outage, production is down, major incident = incident
+ci/cd, cicd, build pipeline, deployment pipeline = pipeline ci
+java, golang, c++, c#, rust, scala, ruby, php, programming language, new language = langs
 prioritize, prioritization, multiple priorities, competing priorities = pm-intake
 system design, system design interview, system design round, architecture question = design-how
 biggest achievement, greatest accomplishment, project you are proud of = project

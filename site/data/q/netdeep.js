@@ -935,7 +935,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "All targets of an Application Load Balancer are unhealthy: `Health checks failed with these codes: [302]`. The check goes to `/`, and the app itself works. What is the cause?",
     "o": [
-      "The targets answer too slowly for the health check",
+      "`/` answers later than the 5 seconds that the check waits",
       "A security group blocks the health checks of the load balancer",
       "`/` redirects, and the check accepts only the code 200",
       "The targets listen on another port than the one that the check uses"
@@ -943,7 +943,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       2
     ],
-    "e": "A 302 is a redirect, for example to the login page. The targets do answer, so the network is fine. A health check expects 200 unless you set other codes. Point it at a page that always answers 200, such as `/health`. Allowing 302 also works, but then a redirect to an error page counts as healthy too.",
+    "e": "A 302 is a redirect, for example to the login page. The targets do answer, so the network is fine. A health check expects 200 unless you set other codes. Point it at a page that answers 200 without a login, such as `/health`. Allowing 302 also works, but then a redirect to an error page counts as healthy too.",
     "w": [
       "Then the reason would be `Request timed out`, without a code.",
       "Then no answer would come back, so there would be no code.",

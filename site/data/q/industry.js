@@ -111,7 +111,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "A stablecoin issuer that keeps its reserves in Treasury bills"
     ],
     "a": [3],
-    "e": "A stablecoin is a digital dollar, and its issuer lives on the interest from the dollars behind it. Coinbase gets a share of that interest: in the third quarter of 2026, lower rates took $52.8 million off its stablecoin revenue, although customers held more of the coins. Fees per transaction or per check don't follow interest rates.",
+    "e": "A stablecoin is a digital dollar, and its issuer lives on the interest from the dollars behind it. Coinbase gets a share: in the third quarter of 2026, lower rates took $52.8 million off its stablecoin revenue compared with a year before, although customers held more of the coins. Fees per transaction or per check don't follow interest rates.",
     "w": [
       "It earns per transaction, and people still pay for things when rates fall.",
       "It earns per check, and lower rates may even bring the banks more applicants.",
@@ -127,7 +127,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "topics": ["industry"],
     "roles": ["analyst", "support", "solutions", "data-ai"],
     "imp": { "analyst": "more", "support": "less", "solutions": "less", "data-ai": "less" },
-    "q": "In the third quarter of 2026, US card banks earned a net interest margin (interest earned minus interest paid, as a share of the assets) of 9.99%. All banks together earned 3.39%. What goes with the high margin?",
+    "q": "In the third quarter of 2026, US card banks earned a net interest margin (interest earned minus interest paid, as a share of the assets that earn it) of 9.99%. All banks together earned 3.39%. What goes with the high margin?",
     "o": [
       "Cheaper funding, because card customers leave large deposits",
       "Fewer losses, because each card loan is small and short",
@@ -214,7 +214,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "The order is about the bill, and it does not take the power away.",
       "75% is the test for who is in the class (average use against peak use), not a free allowance."
     ],
-    "s": "https://www.scc.virginia.gov/about-the-scc/newsreleases/release/2025/scc-rules-in-dev-biennial-review-case.html",
+    "s": "https://www.vacourts.gov/opinions/opnscvwp/1260277.pdf",
     "from": ["quiz-2026-12-24:ind-09"]
   },
   {
@@ -223,7 +223,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "topics": ["industry"],
     "roles": ["dc-tech", "dc-capacity", "devops"],
     "imp": { "dc-tech": "more", "dc-capacity": "more", "devops": "less" },
-    "q": "In October 2026, Microsoft lowered its spending estimate for 2026 to about $170 billion. In the same report, its Azure cloud grew by 48%. What explains the lower estimate?",
+    "q": "In October 2026, Microsoft lowered its estimate for capital spending (buildings and equipment) in calendar 2026 to about $170 billion. In the same report, revenue from its Azure cloud grew by 48%. What explains the lower estimate?",
     "o": [
       "Customers moved work back to their own server rooms",
       "The company had built enough and could slow down",
@@ -271,7 +271,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "topics": ["industry"],
     "roles": ["dc-tech", "dc-capacity", "devops"],
     "imp": { "dc-tech": "more", "dc-capacity": "more", "devops": "less" },
-    "q": "Loudoun County, Virginia, paused board votes on new data centers on November 17, 2026. Your employer's application is under review there. What does the pause mean for it?",
+    "q": "Loudoun County, Virginia, paused board votes on new data centers on November 17, 2026. Your employer's application is under review there, and no exemption covers it. What does the pause mean for it?",
     "o": [
       "It is rejected, and a new one can be filed after the pause",
       "Staff still review it, but the board's vote can wait up to a year",
@@ -327,7 +327,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "The share of premiums spent on care rises, and profit falls"
     ],
     "a": [3],
-    "e": "That share is the medical loss ratio, the number that investors watch. Premiums are fixed for the year, so more care eats the profit. In April 2025 UnitedHealth cut its outlook after care use in its Medicare plans grew far more than planned, and its ratio for 2025 ended at 89.1%.",
+    "e": "That share is the medical loss ratio, the number that investors watch. Premiums are fixed for the year, so more care eats the profit. In April 2025 UnitedHealth cut its outlook after care use in its Medicare plans grew far more than planned, and its ratio for 2025 ended at 89.1%, up from 85.5% in 2024.",
     "w": [
       "That is what happens when members use less care than planned.",
       "The insurer took the premiums to pay the claims, so the extra cost lands there.",
@@ -380,7 +380,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Self-funded employer plans are not on the rule's list of payers.",
       "A clinic may use the API, but the duty to offer it is on the payer.",
       "",
-      "The rule leaves drugs out."
+      "The duty is on the health plan, and this rule leaves drugs out. A proposal of April 2026 would add them, but it isn't final."
     ],
     "s": "https://www.cms.gov/newsroom/fact-sheets/cms-interoperability-prior-authorization-final-rule-cms-0057-f",
     "from": ["quiz-2026-12-24:ind-16"]
@@ -391,7 +391,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "topics": ["industry"],
     "roles": ["analyst", "solutions", "data-ai"],
     "imp": { "analyst": "more", "solutions": "less", "data-ai": "less" },
-    "q": "For 2027, Medicare no longer counts most diagnoses found only in a chart review, with no visit behind them, when it pays private plans. Which service for these plans loses value first?",
+    "q": "For 2027, Medicare no longer counts most diagnoses found only in a chart review and not linked to a visit, when it pays private plans. Which service for these plans loses value first?",
     "o": [
       "Searching old patient charts for more diagnosis codes",
       "Checking doctors' claims for errors before the plan pays",
@@ -399,7 +399,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Moving patient records from one system to the next"
     ],
     "a": [0],
-    "e": "Medicare pays these plans more for sicker members, so finding more diagnoses raised the payment. The notice of April 6, 2026 stops counting those found only in such a review, except for members who switch plans. A vendor that lived on such searches needs another story.",
+    "e": "Medicare pays these plans more for sicker members, so finding more diagnoses raised the payment. The notice of April 6, 2026 stops counting those found only in such a review, except for members who switch insurers. A vendor that lived on such searches needs another story.",
     "w": [
       "",
       "Plans pay claims either way, so catching errors is worth as much as before.",
@@ -423,7 +423,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "We should export it now, because stalling can bring a fine"
     ],
     "a": [3],
-    "e": "US law calls it information blocking: a practice likely to interfere with access to electronic health information, with no exception that covers it. An alert of September 4, 2025 says that developers of certified health software face up to $1 million per violation. General information, not legal advice.",
+    "e": "US law calls it information blocking: a practice likely to interfere with access to electronic health information, with no exception that covers it. Developers of certified health software can be fined for each violation: up to $1 million in the law, and about $1.33 million since January 2026, after inflation. General information, not legal advice.",
     "w": [
       "Storing the data gives you no right to hold it back from the clinic.",
       "A contract line doesn't cancel the law, and only the rule's own exceptions count.",
@@ -452,7 +452,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "It holds for one renewal at best, because the customer sees empty seats every day.",
       "",
       "The customer pays more for each person, with nothing new in return.",
-      "Every AI answer costs computing power, so this loses money as use grows."
+      "Every AI answer costs computing power, so you earn less as use grows."
     ],
     "s": "https://www.zendesk.com/pricing/",
     "from": ["quiz-2026-12-24:ind-19"]
@@ -523,10 +523,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "w": [
       "",
       "Those tests are for uses such as hiring, and they start on December 2, 2027.",
-      "Only the high-risk rules moved, and the duty to tell people stayed where it was.",
+      "The EU moved the high-risk rules, not the whole act, and this duty stayed where it was.",
       "The act asks for human oversight of high-risk systems, not of each parcel answer."
     ],
-    "s": "https://www.gibsondunn.com/eu-ai-act-omnibus-agreement-postponed-high-risk-deadlines-and-other-key-changes/",
+    "s": "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai",
     "from": ["quiz-2026-12-24:ind-22"]
   },
   {
@@ -567,7 +567,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Nobody yet, since a fix may be ready within a few hours"
     ],
     "a": [1],
-    "e": "The dealer is your customer: it sells the system, installs it and answers the homeowner's call. Alarm.com works this way, only through thousands of service providers. About two thirds of its revenue in the third quarter of 2026 was software and license fees, so a bad release reaches every dealer's customers.",
+    "e": "The dealer is your customer: it sells the system, installs it and answers the homeowner's call. Alarm.com works this way, only through thousands of service providers, and about two thirds of its revenue in the third quarter of 2026 was software and license fees. One bad release can reach the homes of every dealer at once.",
     "w": [
       "They call the dealer, and a message that goes past the dealer confuses both.",
       "",
@@ -679,7 +679,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "topics": ["industry"],
     "roles": ["support", "analyst", "pm"],
     "imp": { "support": "less", "analyst": "less", "pm": "less" },
-    "q": "A federal contractor reports $49.6 billion of backlog, signed work not yet done, of which $11.1 billion is funded. A manager wants to hire for the whole amount. What do you point out?",
+    "q": "A federal contractor reports $49.6 billion of backlog, work it has won but not done yet, of which $11.1 billion is funded. A manager wants to hire for the whole amount. What do you point out?",
     "o": [
       "Customers have put money behind only $11.1 billion so far",
       "Backlog counts work that is done and only needs billing",
@@ -687,7 +687,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "An agency can't cancel signed work, so hiring now is safe"
     ],
     "a": [0],
-    "e": "The rest is work that agencies expect to buy, including options, but no money has been set aside for it yet. These are Leidos's numbers of November 3, 2026. Its report counts a federal contract as funded when the money is appropriated. So plan the hiring on the funded part and watch the rest.",
+    "e": "The rest is work that the company expects, including options that an agency may skip, but no money has been set aside for it yet. These are Leidos's numbers of November 3, 2026. Its report counts a federal contract as funded when the money is appropriated. So plan the hiring on the funded part and watch the rest.",
     "w": [
       "",
       "It is the opposite: revenue that the company still expects to earn.",
@@ -711,7 +711,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Totals that identify nobody, such as clients each month"
     ],
     "a": [3],
-    "e": "That law protects personal details even when they are encoded, encrypted or hashed. Without the person's informed, written and time-limited consent, they stay in the program. Combined numbers that point to nobody may go into reports. General information, not legal advice.",
+    "e": "That law protects personal details even when they are encoded, encrypted or hashed, and it bars sharing them to meet a funder's reporting rules. Combined numbers that point to nobody may go into reports. Most other sharing needs the person's informed, written and time-limited consent. General information, not legal advice.",
     "w": [
       "The law names hashed data, and it protects it like the plain name.",
       "Paying for the program gives the funder no right to the clients' details.",
@@ -754,9 +754,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "In a US benchmark for the third quarter of 2026, fees took 28.5% of the money spent on automated ad buying. A client says: \"So 71.5% bought good ads.\" Is that right?",
     "o": [
       "Yes, what is left after the fees is the price of the ads",
-      "No, only about 43% reached ads that people could really see",
+      "No, much of the rest bought ads that nobody could see or measure",
       "No, the fees are counted twice, so the share is even higher",
-      "Yes, the sites that sell the ads show each of them on screen"
+      "Yes, because the sites that sell the ads show every one of them on screen"
     ],
     "a": [1],
     "e": "Fees are only the first loss. In the benchmark of the ANA, the US advertisers' association, 43.1% of the money reached ads that were measurable, viewable, free of detected fraud, and not on sites made only to show ads. That was down from 45.1% a quarter earlier.",
@@ -790,7 +790,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Using the signal is the visitor's right, so a wall is the wrong answer.",
       "The law treats the signal itself as the request, so there is nothing to confirm."
     ],
-    "s": "https://globalprivacycontrol.org/",
+    "s": "https://oag.ca.gov/privacy/ccpa/gpc",
     "from": ["quiz-2026-12-24:ind-33"]
   },
   {
@@ -855,14 +855,14 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "The subcontractors, because they buy most of the steel"
     ],
     "a": [1],
-    "e": "Above the cap, the builder pays. The cap rises only through a change order, for extra work that the owner asks for. Listed US builders and engineers kept about 6% of revenue as profit in January 2026, so on a $20 million job, $300,000 is a quarter of it.",
+    "e": "Above the cap, the builder pays. The cap moves only when the contract is changed, for example because the owner asks for more work. Listed US builders and engineers kept about 6% of revenue as profit, by NYU's figures of January 2026, so on a $20 million job, $300,000 is a quarter of the profit.",
     "w": [
       "That is true up to the cap, and above it the word \"maximum\" counts.",
       "",
       "A contract can agree on that, but a plain guaranteed maximum price does not.",
       "Only their own contracts could say so, and toward the owner the builder stands for the price."
     ],
-    "s": "https://en.wikipedia.org/wiki/Guaranteed_maximum_price",
+    "s": "https://www.acquisition.gov/gsam/552.236-79",
     "from": ["quiz-2026-12-24:ind-36"]
   },
   {
@@ -879,7 +879,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Too early, because Congress has to confirm the ruling"
     ],
     "a": [2],
-    "e": "The tariffs on steel, aluminum and copper come from Section 232, a national security law that the ruling did not touch. Since April 6, 2026 they are charged on the full value of the listed goods, mostly at 50% or 25%. So check the list before you price imported gear.",
+    "e": "The tariffs on steel, aluminum and copper come from Section 232, a national security law that the ruling did not touch. Since April 6, 2026 most listed goods pay 50% or 25% of their full value, and the lists changed again on June 8. So check the newest list before you price imported gear.",
     "w": [
       "It ended only those under the emergency powers law.",
       "Steel and copper stand under the same law, so both tariffs stay.",
@@ -897,18 +897,18 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "imp": { "pm": "less" },
     "q": "In an interview with a builder, you want to say: \"US construction is booming.\" What do the numbers for October 2026 show, compared with a year before?",
     "o": [
-      "Data center work nearly doubled, and the total fell a little",
+      "Data center work nearly doubled, and the total was about flat",
       "Homes, offices, roads and data centers all grew at one pace",
       "Data center work fell, and new homes made up for the loss",
       "All kinds of building work grew strongly, and data centers most"
     ],
     "a": [0],
-    "e": "The Census Bureau put data center construction at a yearly rate of $105.2 billion, up 93.9% in a year. All US construction together was 1.1% lower than a year before. So say \"data centers\", not \"construction\", and give the month.",
+    "e": "In its release of December 1, 2026, the Census Bureau put private data center construction at a yearly rate of $105.2 billion, up 93.9% in a year. All construction together was 1.1% lower, which is within the margin of error, so call it flat. Say \"data centers\", not \"construction\", and give the month.",
     "w": [
       "",
-      "The total was lower than a year before, so they can't all have grown.",
-      "It was the other way around: private home building was 6.2% lower than a year before.",
-      "The total was 1.1% lower, so the growth sits in a few markets."
+      "Private home building was 6.2% lower than a year before, so they didn't all grow.",
+      "It was the other way around: data centers grew, and private home building was 6.2% lower.",
+      "The total did not grow, so the growth sits in a few markets."
     ],
     "s": "https://www.census.gov/construction/c30/pdf/privsa.pdf",
     "from": ["quiz-2026-12-24:ind-38"]
@@ -934,7 +934,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "They still eat the buffer, so the team has to see it.",
       "The method expects some tasks to run late, and blame makes people hide spare time again."
     ],
-    "s": "https://en.wikipedia.org/wiki/Critical_chain_project_management",
+    "s": "https://www.cs.hmc.edu/courses/2009/spring/cs121/CriticalChain.pdf",
     "from": ["quiz-2026-12-24:ind-39"]
   }
 ]);

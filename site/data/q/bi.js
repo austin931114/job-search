@@ -474,7 +474,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "imp": {
       "bi-ae": "less"
     },
-    "q": "A Power BI table shows the most chargers in use at once, per station: Reston 6, Ashburn 4. The total row shows 6. The manager wants the station peaks added up, so 10. Which measure gives that?",
+    "q": "In a Power BI table, the measure `[Peak]` shows the most chargers in use at once: Reston 6, Ashburn 4, and 6 in the total row. The manager wants the station peaks added up, so 10. Which measure gives that?",
     "o": [
       "`CALCULATE([Peak], VALUES(Station[Name]))`",
       "`CALCULATE([Peak], ALL(Station))`",
@@ -484,7 +484,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       2
     ],
-    "e": "The total row isn't a sum of the rows. Power BI works out the measure again for all stations together, and the highest value there is 6. `VALUES` lists the stations, and `SUMX` works out the peak for each one and adds them up. In a row with one station, the result stays the same.",
+    "e": "By default, the total row isn't a sum of the rows. Power BI works out the measure again for all stations together, and the highest value there is 6. `VALUES` lists the stations, and `SUMX` works out the peak for each one and adds them up. In a row with one station, the result stays the same.",
     "w": [
       "This keeps the same stations and works out one peak for all of them, so the total stays 6.",
       "This ignores the station, so every row shows 6, and so does the total.",
