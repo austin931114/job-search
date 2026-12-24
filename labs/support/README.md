@@ -2,7 +2,7 @@
 
 Small exercises for your own computer. They need Python 3, `curl` and `openssl`, and nothing else to install (`jq` is optional). Everything in them is made up.
 
-Do each task out loud: say what you expect, run it, then say what the result means. The explanations belong to the study site, in the section "Practice on your own computer" (`guide.html#sup-labs`).
+Do each task out loud: say what you expect, run it, then say what the result means. The explanations belong to the study site, in the section "Practice on your own computer" (`learn.html?q=sup-labs`).
 
 ## 1. Logs: `make_log.py`
 
@@ -75,4 +75,4 @@ Puzzles (asked most often at large tech companies):
 
 8. Palindrome with two pointers. 9. Merge two sorted lists. 10. Count ships on a grid (breadth-first search), 1,000 by 1,000. 11. Compress runs of letters. 12. Wildcards: match, list every word, count them. 13. An LRU cache. 14. Find the owner of an IP address among sorted ranges (binary search). 15. Product of all numbers except this one.
 
-The study site explains the follow-up questions in the DevOps guide topics "File tasks that grow", "Too big for one machine" and "Ten puzzles for SRE screens" (`interview.html?guide=devops`).
+The study site explains the follow-up questions under "File tasks that grow", "Too big for one machine" and "Ten puzzles for SRE screens" (`learn.html?topic=code-sre`).

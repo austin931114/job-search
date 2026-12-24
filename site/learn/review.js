@@ -4,7 +4,7 @@
 // mastered. Nothing here touches the page, the storage or the network.
 //
 // Two schedules.
-//   days   The rules of the Study next page (README, "Study next"): the last answer wrong, or right by a guess, is a miss;
+//   days   The rules of what comes back (README, "What comes back"): the last answer wrong, or right by a guess, is a miss;
 //          mastered after right answers on 2 different days; due again 1, 3 and 7 days after the 1st, 2nd and 3rd day
 //          with a right answer.
 //   short  For an interview less than 48 hours away, when those waits never come due before it. A missed question

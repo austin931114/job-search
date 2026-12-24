@@ -296,7 +296,7 @@ async function start() {
   if (opt.interview && !s.interviewAt) fail('Cannot read the interview time "' + opt.interview + '". Write it like 2026-12-25T14:00.');
   await setTarget(s);
 
-  // States from the shared log, with the same rules as study.html (site/learn/review.js).
+  // States from the shared log, with the same rules as the pages (site/learn/review.js).
   const log = await readLog(s);
   const st = Learn.states(log, { ids: D.byId, now: Date.now(), interviewAt: s.interviewAt || undefined });
   let chosen = pool.filter((id) => !(opt['no-exhibits'] && D.byId[id].x));
@@ -432,7 +432,7 @@ async function status() {
   // Feedback corrects a wrong idea, but it does little where there is no idea yet (Hattie and Timperley 2007).
   if (c.n >= 6 && c.right * 2 < c.n) {
     const subs = s.queue.map((x) => x.subject).filter((x, i, a) => x && a.indexOf(x) === i).slice(0, 3);
-    console.log('Fewer than half right: offer to go through the subject first, then come back.' + (subs.length ? ' Subject pages: ' + subs.map((x) => pageLinks(s.server || SERVER, 'subject.html?id=' + x)[0]).join(' ') : ''));
+    console.log('Fewer than half right: offer to go through the subject first, then come back.' + (subs.length ? ' To read: ' + subs.map((x) => pageLinks(s.server || SERVER, 'learn.html?topic=' + x)[0]).join(' ') : ''));
   }
 }
 async function end() {
@@ -461,7 +461,7 @@ async function end() {
     const times = ids.map((id) => st[id] && st[id].short).filter((x) => x && x.nextDue).map((x) => x.nextDue).sort((a, b) => a - b);
     console.log(times.length ? 'Short schedule: the first of these comes back at ' + new Date(times[0]).toTimeString().slice(0, 5) + ', the last at ' + new Date(times[times.length - 1]).toTimeString().slice(0, 5) + '. Run the quiz with --due --interview ' + new Date(s.interviewAt).toISOString().slice(0, 16) + ' then.'
       : 'Short schedule: nothing from this quiz comes back before the final review.');
-  } else if (missed.length) console.log('The missed ones stay on study.html until you answer them right in a later session.');
+  } else if (missed.length) console.log('The missed ones stay in the quick quiz "The ones I missed" (practice.html) until you answer them right in a later session.');
   if (missed.length) { console.log('To redo them on the quiz page:'); printLinks(s.server || SERVER, 'quiz.html?ids=' + missed.map((r) => r.id).join(',') + '&start=1'); }
   if (notSent.length) console.log('WARNING: ' + notSent.length + ' answers were not recorded: ' + notSent[0].how);
   fs.rmSync(SESSION, { force: true });
@@ -601,9 +601,9 @@ function endTalk(s) {
   console.log('Done: ' + firsts.filter((r) => r.rated === 'got').length + ' of ' + firsts.length + ' said fully.');
   if (weak.length) {
     console.log('Say these again later today:');
-    weak.forEach((r) => console.log('- ' + spoken(r.q) + ' (' + r.rated + '; ' + pageLinks(SERVER, 'interview.html?guide=' + r.id.split('#')[0] + '#t-' + r.id.split('#')[1].split(':')[0])[0] + ')'));
+    weak.forEach((r) => console.log('- ' + spoken(r.q) + ' (' + r.rated + '; ' + pageLinks(SERVER, 'learn.html?q=' + encodeURIComponent(r.id.split(':')[0]))[0] + ')'));
     console.log('On the iPad, use the address serve.js prints instead of localhost.');
-    if (!s.dryRun && !notSent.length) console.log('They also come back in the review of a plan with their subject (prepare.html), and with talk --missed.');
+    if (!s.dryRun && !notSent.length) console.log('They also come back in the mock interviews of a plan (plan.html), and with talk --missed.');
   }
   if (notSent.length) console.log('WARNING: ' + many(notSent.length, 'rating') + (notSent.length === 1 ? ' was' : ' were') + ' not recorded: ' + notSent[0].how);
   fs.rmSync(SESSION, { force: true });

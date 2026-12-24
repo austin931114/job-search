@@ -3,64 +3,41 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Interview guide</title>
+<meta name="robots" content="noindex">
+<title>Interview practice</title>
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="interview.css">
+<link rel="stylesheet" href="ui.css">
 <link rel="icon" href="data:,">
 </head>
 <body>
-<div class="iv" id="guide"><main class="wide"><p class="muted" id="wait">Loading the guide.</p></main></div>
+<main>
+  <h1>This page has a new address</h1>
+  <p>It opens by itself. If it does not, use this button.</p>
+  <p><a class="btn primary big" id="go" href="topics.html">Open the page</a></p>
+</main>
+<!-- This address was a text of an interview guide until 2026-12-24. Bookmarks still name it, so old-links.js works out the new one. -->
 <script src="data/files.js"></script>
-<script src="common.js"></script>
-<script src="learn/review.js"></script>
-<script src="interview.js"></script>
+<script src="data/subjects.js"></script>
+<script src="old-links.js"></script>
 <script>
-// One interview guide on one page: ?guide=linux. Without it, the first guide for the role. The texts are in
-// data/interview/, the drawing is in interview.js, and the terms with a dotted underline come from gloss.js.
-Prep.ready(function (R) {
-  var P = window.Prep, ALL = window.INTERVIEW || {}, ids = Object.keys(ALL), root = document.getElementById('guide');
-  P.nav('interview.html');
-  // A guide's first role is the one it was written for. For that role it comes first.
-  if (R) ids.sort(function (a, b) { return (ALL[b].roles[0] === R.id) - (ALL[a].roles[0] === R.id); });
-  var G = ALL[P.params.get('guide')] || ALL[ids.filter(function (k) { return P.inRole(ALL[k]); })[0]] || ALL[ids[0]];
-  if (!G) { document.getElementById('wait').textContent = 'There is no interview guide yet.'; return; }
-  // Quick review or deep dive for every topic: the last choice, kept with the one of the subject pages (studyMode).
-  var mode = P.load().studyMode || 'quick';
-  root.innerHTML = InterviewGuide.layout(G, { mode: mode });
-  // The other guides for this role: a row of links above the title.
-  var mine = ids.filter(function (k) { return P.inRole(ALL[k]); }), body = root.querySelector('.guide-body');
-  if (mine.length && body) {
-    var row = document.createElement('nav');
-    row.className = 'iv-guides';
-    row.setAttribute('aria-label', 'Interview guides');
-    mine.forEach(function (k) {
-      var a = document.createElement('a');
-      a.href = P.href('interview.html', 'guide=' + k);
-      a.textContent = ALL[k].name || ALL[k].title;
-      if (ALL[k] === G) { a.className = 'here'; a.setAttribute('aria-current', 'page'); }
-      row.appendChild(a);
-    });
-    // The older texts, which go with the quiz topics, are on a page of their own.
-    var more = document.createElement('a');
-    more.href = P.href('guide.html');
-    more.textContent = 'Study guide';
-    row.appendChild(more);
-    body.insertBefore(row, body.firstChild);
+(function () {
+  var here = 'interview.html' + location.search + location.hash;
+  function go() {
+    var to = window.OldLinks.to(here);
+    document.getElementById('go').setAttribute('href', to);
+    location.replace(to);
   }
-  P.mount(root);
-  Array.prototype.forEach.call(root.querySelectorAll('code'), function (c) { c.setAttribute('data-nogloss', ''); });
-  if (window.Gloss) Array.prototype.forEach.call(root.querySelectorAll('section.topic'), window.Gloss.markSection);
-  InterviewGuide.wire(root, {
-    get: function (k) { return (P.load().interview || {})[k]; },
-    set: function (k, v) { P.update(function (s) { s.interview = s.interview || {}; s.interview[k] = v; }); }
+  // A short question or a command (#q-12, #c-3): only the texts of its guide say which topic has it now.
+  var guide = (/[?&]guide=([a-z]+)/.exec(location.search) || [])[1], left = 0;
+  var files = window.OldLinks.read(here).lost.length && guide ? window.DATA_FILES.interview.filter(function (f) { return f.indexOf('data/interview/' + guide + '-') === 0; }) : [];
+  function one() { if (!--left) go(); }
+  files.forEach(function (f) {
+    var s = document.createElement('script');
+    s.src = f; s.async = false; s.onload = s.onerror = one; left++;
+    document.body.appendChild(s);
   });
-  root.addEventListener('click', function (e) {
-    var b = e.target.closest && e.target.closest('[data-mode]');
-    if (!b || b.getAttribute('data-mode') === mode) return;
-    P.update(function (s) { s.studyMode = b.getAttribute('data-mode'); });
-    location.reload();
-  });
-}, { need: ['interview', 'diagrams'], gloss: true });
+  if (!left) go();
+})();
 </script>
 </body>
 </html>

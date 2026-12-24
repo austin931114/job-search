@@ -48,13 +48,13 @@ The hooks run only when Claude Code is opened in the `job-search` folder itself.
 
 ## The practice site
 
-Open `site/index.html` in a browser (or `index.html` at the top, which opens it). It asks which interview is coming up. Type the title of the job or choose one of 23 job families, then the round. You get a study sheet: the subjects for that round in order of importance, with times. Each subject, such as DNS or window functions, has one page with the best text, the cases, the quiz, the exercises and the terms.
+Open `site/index.html` in a browser (or `index.html` at the top, which opens it). Pick the interview that is coming up: the job title or the employer, the round, and the time you have. You get a plan made of real interview questions, the ones that candidates report most first, in sets of 5. Each set has two steps: learn the 5 questions, then say the answers out loud in a mock interview.
 
-Behind it is one shared knowledge base: a question, term, scenario or guide section is stored once and tagged with every role it serves. The full study plan of a role is one tap further down on the start page.
+Behind it is one shared knowledge base: a question, term, scenario or guide section is stored once and tagged with every role it serves. The search at the top of every page finds a question, a topic, an employer or a word.
 
-**For an interview 1 hour to 2 days away,** choose the job, the round and the time left on the start page. You get a plan: timed blocks to do in order, with a quiz after each one. A job you applied to brings its own employer card (123 cards). You can also mix subjects from any job family into a plan of your own.
+**The plan fits the time you have,** from 1 hour to 2 days, or no limit. It ends with the questions that did not fit. A job you applied to brings its own employer card (123 cards). A second interview, or topics that you add, can join the same plan.
 
-**Each subject opens in one of two modes.** A quick review asks the question first, then shows the short answer, the key points, the follow-ups and the traps. A deep dive explains first and tests after. One tap switches.
+**One question per screen.** It asks first. Then it shows a 30-second answer, the key points and the common mistake, with the follow-up questions and the details closed below. A quick review stops there, a deep dive opens the details too, and one tap switches.
 
 The 9 roles:
 
@@ -74,18 +74,19 @@ The role travels in the address: `site/quiz.html?role=analyst&topics=sql&start=1
 
 | Page | Content |
 |---|---|
-| `site/index.html` | The start page: which interview is coming up, a search by job title or word, the last sheet you used, and all subjects by group. With `?role=`: that role's full study plan in order of importance with times, ticks and live progress, the practice pages, related items from other roles, hiring stages, the checklist and the background |
-| `site/prepare.html` | `?job=fde` shows the rounds of a job family, and `&round=...` the study sheet of one round: what to expect, how sure the order is, the subjects by importance with ticks, one quiz for the whole sheet, and what to ask the recruiter |
-| `site/subjects.html` | All 314 subjects in 21 groups with times and ticks, and a search over names, guides, cases, terms and quiz questions |
-| `site/subject.html` | `?id=dns`: one subject on one page. The goal, what to read, cases, more if there is time, terms and sources. Opened from a sheet, it leads on to the next subject |
-| `site/guide.html` | Study guide sections, the role's own first in its study order, each with a "same topic in other roles" list, diagrams, videos and reading |
-| `site/interview.html` | Interview guides: one area in depth on one page, `?guide=linux`, `?guide=web` (web and mobile apps on AWS), `?guide=network` (networks in general and on AWS), `?guide=db` (databases and SQL), `?guide=incident` (incidents, reviews and customer advice, for every support area), `?guide=support` (the rounds, questions about you, and the customer on the line, for every support area), `?guide=se` (solutions and forward deployed engineer: each round, stories, vague problems, objections and role-plays), `?guide=devops` (Docker, Kubernetes, pipelines, Terraform and monitoring, with live rounds, files and small scripts to write, and files to review), `?guide=bi` (analytics engineer and BI roles: SQL, data models, dbt, BI tools, two numbers that disagree, business cases, take-homes and the rounds), `?guide=design` (the light system design round of customer-facing engineers: integrations, access, AI systems, cloud apps and finding a fault, with 23 prompts), `?guide=oa` (online tests and screens, for every role), `?guide=hire` (first calls and final steps: recruiter screens, offers and background checks, for every role), `?guide=industry` (how each industry makes money: ad tech, builders, data centers, payments, the public sector, healthcare, SaaS and security, for every role), `?guide=revops` (sales and revenue operations), `?guide=analytics` (statistics, tests and cases), `?guide=coding` (the SQL and Python rounds), `?guide=dataeng` (data engineering) or `?guide=aieng` (applied AI engineering), with a row of links to switch. A quick review that prints on one sheet, how to answer, topics with model answers, commands by question, the three question patterns, troubleshooting scenarios, Leadership Principles (Linux and networking), practice questions with a separate answer section, and numbered sources. A button shows only the More important items |
-| `site/terms.html` | Term cards: definition, example, what it is confused with, what to remember. Merged cards keep the other roles' wording. Mandarin for the technician terms |
-| `site/quiz.html` | Multiple-choice questions, by role and topic or by subject (`?subjects=dns,tls`), with a reason for every option, practice, test, missed and second-pass modes, an importance filter, exhibits, diagrams, videos and sources |
-| `site/scenarios.html` | Judgment, read-and-decide, ordering, written replies with checks, SQL exercises, commands and small scripts with checks, capacity calculations, business cases, design and debugging prompts |
-| `site/behavioral.html` | Employer values, prompts, a STAR builder with each role's checks and timers, and choice drills |
+| `site/index.html` | The start page: go on with the last plan, or pick the interview that is coming up |
+| `site/plan.html` | One plan: its sets of 5 questions, what is done, and the one next step. `?job=fde&kind=tech&time=1d` for a job family, `?card=<id>` for a job in the tracker |
+| `site/learn.html` | One question at a time: the question, its answer, then "Got it" or "Not yet". `?topic=dns` opens a topic, `?topic=dns&q=network%23dns` one question of it. The last screen of a topic holds the rest: more questions, short questions, commands and tasks |
+| `site/topics.html` | All topics in 21 groups, and the search over questions, topics, tasks, employers and words |
+| `site/practice.html` | Where practice starts: a mock interview, a quick quiz or a task, and the results |
+| `site/mock.html` | A mock interview: 5 or 10 questions in mixed order, answered out loud, then rated |
+| `site/case.html` | Tasks to say out loud: find the cause of a fault, answer a customer, design a solution, or write something. `?topic=dns` or `?kind=fault` |
+| `site/subject.html`, `subjects.html`, `guide.html`, `interview.html`, `prepare.html`, `study.html` | The pages before the rebuild of 2026-12-23. Each one opens the new address of what it showed (`site/old-links.js`), so old bookmarks and the links in the notes keep working |
+| `site/terms.html` | Words: those of the last plan first, then all by letter, with a search. Each one has its meaning, an example, what it is confused with and what to remember. Merged words keep the other roles' wording. Mandarin for the technician words |
+| `site/quiz.html` | The quick quiz: multiple-choice questions of a plan, a topic (`?subjects=dns,tls`) or a role, with a reason for every option, how sure you were, exhibits, diagrams, videos and sources. `?mode=missed` asks the missed ones again |
+| `site/scenarios.html` | Tasks with checks: judgment, read-and-decide, ordering, written replies, SQL, commands and small scripts, capacity calculations, business cases, design and debugging prompts |
+| `site/behavioral.html` | My stories: the questions about you that candidates report most, your own stories in STAR form, which story fits which question, and a timer to tell them. `?employer=amazon` for one employer |
 | `site/workstyles.html` | The Amazon work styles drill with a consistency report (support role) |
-| `site/study.html` | Study next: how far the sheet of the coming interview is, then one next step from your recorded answers, with missed, due and mastered questions by topic, percent right per topic, a trend by day, and the rules and their settings |
 
 The pages are plain HTML, CSS and JavaScript and need no server and no build step. Progress is saved in this browser (localStorage key `prepSite.v1`), with a log of every answer. Opened through `serve.js`, the pages also send each answer to that computer's answer log (see below). The first time a page opens, progress saved by the old one-role pages (keys such as `awsSupportPrep.v1`) is copied in and the old keys are left as they were. The only other network requests are video thumbnails from YouTube's image server, when a video card scrolls into view.
 
@@ -101,7 +102,10 @@ The old folders now hold only small pages with the old file names, which open th
 | `site/data/subjects.js` | The subject map: 314 subjects in 21 groups. For each one, what to be able to do, what to read (the best place first), what stays closed until there is time, the same subject in other guides, and which cases, questions, exercises and terms belong to it. The comment at the top explains the fields |
 | `site/data/paths.js` | The study sheets: 23 job families with the titles that belong to them, their rounds, and the subjects of each round in order of importance |
 | `site/data/picks.js` | Written by `tools/subject-picks.js` from the map and the data: which items each subject shows and which files its page has to load. Don't edit it by hand |
-| `site/map.js` | Reads the map and the sheets for all pages: links, ticks, times and the search |
+| `site/ask.js`, `site/data/asked.js` | The question engine: every text of the guides as one interview question, how often candidates report it, and the plan made from them. `asked.js` is written by `tools/build-asked.mjs`. Don't edit it by hand |
+| `site/search.js`, `site/data/search.js` | The menu search and its index, written by `tools/build-search.js` |
+| `site/map.js` | Reads the map and the job families for all pages: links, ticks and times |
+| `site/old-links.js`, `site/data/moved.js` | Where each old address leads now, and which question took the place of a repeated one. `tests/links-test.js` checks every link inside the site |
 | `site/data/plans.js`, `site/plan.js` | The short plans: how much fits in 1 hour, 4 hours, 1 day and 2 days, and the code that packs a round into timed blocks |
 | `site/data/cards.js` | The employer cards, written by `tools/card-digest.js` from `career-data/interview-prep/`. Don't edit it by hand |
 | `site/data/topics.js` | Every topic id with its name |
@@ -116,9 +120,9 @@ The old folders now hold only small pages with the old file names, which open th
 | `site/data/migrate.js` | How the old ids map to the shared ids, for progress and old links |
 | `site/data/sites.js` | Labels for source links, such as "AWS documentation" for `docs.aws.amazon.com` |
 | `site/chart.js` | The small bar and line charts in the data interpretation scenarios |
-| `labs/support/` | Practice files for the support role: `make_log.py` writes log files with faults to find, and `web_lab.py` is a small web server that misbehaves on purpose. The tasks and answers are in `site/guide.html#sup-labs`. They need only Python, and they aren't served to other devices |
+| `labs/support/` | Practice files for the support role: `make_log.py` writes log files with faults to find, and `web_lab.py` is a small web server that misbehaves on purpose. The tasks and answers are in `site/learn.html?q=sup-labs`. They need only Python, and they aren't served to other devices |
 | `site/interview.js`, `interview.css` | Draws an interview guide from its data, and single topics, patterns and cases for the subject pages. `check-data.js` uses the same drawing code to check the finished page |
-| `site/sections.js` | Draws a study guide section, for `guide.html` and the subject pages |
+| `site/sections.js` | Draws one section of `site/data/guide/`. `site/ask.js` takes the parts of an answer from it |
 
 Every item has `roles` (role ids), `topics` (topic ids, first one primary) and `from` (the old `track:id` of every source item; items added on 2026-12-21, the web and mobile term cards and the networking items added on 2026-12-22 use `support-interview:id`, the general sales operations items added on 2026-12-22 use `sales-ops-takehome:id`, the support role's Deployment items added on 2026-12-22 use `support-deploy:id`, its database items added on 2026-12-22 use `support-db:id`, and its web, API, log, operating system, customer, AI and security items added on 2026-12-22 use `support-reports:id`, the term cards about support teams and interview rounds added on 2026-12-22 use `support-rounds:id`, the solutions role's interview items added on 2026-12-22 use `se-fde:id`, the DevOps role's items added on 2026-12-22 use `devops:id`, the BI and analytics engineer role's items added on 2026-12-22 use `bi-ae:id`, and the solutions role's design items added on 2026-12-22 use `solutions-design:id`). A question, term or scenario can also have `imp`, how important it is for a role, such as `{ "support": "more" }` (`more`, `less` or `skip`). The pages show it as a tag, the quiz puts unseen More important questions first, and `quiz.html?topics=spark&imp=more&count=all&start=1` leaves out the rest. To add a role: add `site/roles/<id>.js`, list it in `site/data/files.js`, and tag new or existing items with the id. `research/16-one-site-design.md` explains the design and lists every merge.
 
@@ -133,7 +137,7 @@ Other checks and lists:
 
 | Command | What it does |
 |---|---|
-| `node tests/serve-test.js`, `plan-test.js`, `learn-test.js` in `tests/` | Test the server, the short plans and the learning rules |
+| Each file in `tests/`, such as `node tests/links-test.js` | Test the server, the question engine, the search, the pages, the plans, the learning rules, and every link inside the site |
 | `node tools/card-digest.js` | Copies the employer cards into the site. Run it after a change in `career-data/interview-prep/` |
 | `node tools/study-modes.js` | Counts the items that are ready for a quick review and for a deep dive, and lists what the others lack |
 | `node tools/plan-gaps.js` | Lists the slow spots in the short plans |
@@ -172,20 +176,20 @@ Test the server and both endpoints with:
 node tests/serve-test.js
 ```
 
-It starts `serve.js` on a free port with a temporary log file, so `private/` is not touched, and runs 58 checks.
+It starts `serve.js` on a free port with a temporary log file, so `private/` is not touched.
 
-### Study next
+### What comes back
 
-`site/study.html` reads the answer log (the server's when served, plus this browser's) and ends in one next step, such as "Networking: 6 due + 4 missed" with a button that opens the quiz with exactly those questions. It is worked out in the page by fixed rules, with no account, key or web request:
+The pages read the answer log (the server's when served, plus this browser's) and work out what to repeat by fixed rules, with no account, key or web request. A question rated "Not yet" comes back in the next mock interview. For the quick quiz:
 
 - A miss comes back once at the end of the same quiz session. That repeat is logged but not counted, so the question stays missed until a later session.
 - A right answer with "I'm guessing" ticked counts as missed.
 - A question is mastered after right answers on 2 different days.
 - A question answered right is due again 1, 3 and 7 days after its 1st, 2nd and 3rd right day.
-- A topic's percent right is shown only after 10 answers; before that it says "too few answers".
-- The next step is the first topic in the role's study order with missed or due questions, then the first with new questions, then scenarios below full points.
+- The ones missed come first, the ones that were marked sure before the others.
+- In a plan for an interview less than 2 days away, a shorter schedule counts in minutes and hours.
 
-Every number is a labelled setting at the top of `site/study.html`. They are design choices, not research results.
+Every number is a labelled setting in `site/learn/review.js`. They are design choices, not research results.
 
 ## Research notes
 
@@ -226,7 +230,7 @@ Every number is a labelled setting at the top of `site/study.html`. They are des
 | `research/36-solutions-gtm-verification-2026-12-23.md` | Check of the solutions, forward deployed, implementation and go-to-market prep, with the evidence behind each change |
 | `research/37-data-ai-verification-2026-12-23.md` | Check of the data, analytics and AI prep: about 1,500 claims tested, 83 facts corrected in 166 places, 15 topics and 171 practice items added |
 | `research/38-program-behavioral-verification-2026-12-23.md` | Check of the program, supply chain and behavioral prep: every fix, added topic and tag change with its source |
-| `research/39-online-assessments-and-screening-tests-2026-12-23.md` | Online assessments and screening tests: the sources, test by test. To study, open `site/interview.html?guide=oa` |
+| `research/39-online-assessments-and-screening-tests-2026-12-23.md` | Online assessments and screening tests: the sources, test by test. To study, open `site/topics.html#screens` |
 | `research/40-recent-changes-2025-2026-2026-12-23.md` | What changed in 2025 and 2026 in AWS, Azure, Google Cloud, Linux, the web, containers, data platforms, BI, AI and business tools, and how the site caught up |
 | `research/41-industry-knowledge-2026-12-23.md` | The evidence behind the site's answers to "What do you know about our industry?" for eight industries |
 | `research/42-recruiter-screens-and-offers-2026-12-23.md` | Recruiter screens, staffing agencies, pay and offers: what the first calls and the final steps ask, with sources |

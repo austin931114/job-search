@@ -82,7 +82,8 @@ ROLES.forEach((r) => {
   if (!r.scenarioTypes || !Object.keys(r.scenarioTypes).length) bad(w, 'no scenario types');
 });
 
-// A link between the site's own pages: the page must exist and its anchor or filter must point to something.
+// A link between the site's own pages: the page must exist and its anchor or filter must point to something. tests/links-test.js
+// follows each link to its question, also the links in the notes and those that the scripts make.
 function checkLink(href, where) {
   if (!href || /^(https?:|mailto:)/.test(href)) return;
   if (href[0] === '#') return;
@@ -92,7 +93,9 @@ function checkLink(href, where) {
   if (page === 'guide.html' && hash && !gdIds.has(hash)) bad(where, 'link to missing guide section ' + href);
   if (q.get('guide') && !(W.INTERVIEW || {})[q.get('guide')]) bad(where, 'link to missing interview guide ' + href);
   if (page === 'terms.html' && hash.indexOf('g-') === 0 && !gIds.has(hash.slice(2))) bad(where, 'link to missing term ' + href);
-  ['topics', 'topic'].forEach((k) => (q.get(k) || '').split(',').filter((t) => t && t !== 'all').forEach((t) => { if (!topicIds.has(t)) bad(where, 'link to missing topic ' + t); }));
+  // On the pages with interview questions, topic= is an entry of the subject map. On the others it is a quiz topic.
+  const asks = /^(learn|mock|case)\.html$/.test(page);
+  ['topics', 'topic'].forEach((k) => (q.get(k) || '').split(',').filter((t) => t && t !== 'all').forEach((t) => { if (!(asks ? subjectIds : topicIds).has(t)) bad(where, 'link to missing topic ' + t); }));
   (q.get('types') || '').split(',').filter(Boolean).forEach((t) => { if (!S.some((s) => s.type === t)) bad(where, 'link to missing scenario type ' + t); });
   if (q.get('imp') && q.get('imp') !== 'more') bad(where, 'imp in a link can only be more: ' + href);
   if (page === 'subject.html' && !subjectIds.has(q.get('id'))) bad(where, 'link to missing subject ' + href);

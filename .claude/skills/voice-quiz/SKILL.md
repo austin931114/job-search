@@ -1,6 +1,6 @@
 ---
 name: voice-quiz
-description: Quiz the owner out loud, or in chat, from this practice site's question bank and interview guides, and record every answer in the site's answer log so the missed, due and mastered lists on study.html and the review blocks of a plan update. Use it whenever the owner asks in this repository to be quizzed, drilled or tested on a subject, topic, job family, interview round, or their missed or due questions, for example "quiz me on DNS", "drill my missed Deployment questions", "ask me 10 questions for the ElevenLabs case round", or "test me before my interview tomorrow at 2". In this repository it takes the place of a general quiz or flashcard skill, because only it records the answers. Not for writing, checking or fixing questions, and not for changing the site.
+description: Quiz the owner out loud, or in chat, from this practice site's question bank and interview guides, and record every answer in the site's answer log so the missed and due questions on the site and its plan update. Use it whenever the owner asks in this repository to be quizzed, drilled or tested on a subject, topic, job family, interview round, or their missed or due questions, for example "quiz me on DNS", "drill my missed Deployment questions", "ask me 10 questions for the ElevenLabs case round", or "test me before my interview tomorrow at 2". In this repository it takes the place of a general quiz or flashcard skill, because only it records the answers. Not for writing, checking or fixing questions, and not for changing the site.
 ---
 
 # Voice quiz
@@ -90,7 +90,7 @@ which fits the hour before an interview.
    tradeoff. Interviewers push on the weak spot; one push is enough.
 6. Run `quiz.mjs next`, and at the end `quiz.mjs end`, which lists what to say again later that day.
 
-Each rating goes to the same answer log as the quiz, under the key the site uses. So the subject page shows it, and an
+Each rating goes to the same answer log as the quiz, under the key the site uses. So the page of the question shows it, and an
 answer rated partly or missed comes back in the review of a plan until it is rated got on another round: saying it
 again at the end of the same drill does not clear it. If the script says a rating is NOT recorded, tell the owner.
 
@@ -104,7 +104,7 @@ again at the end of the same drill does not clear it. If the script says a ratin
 - Praise only what was earned and say why ("right, and you named the exit code, which is the point"). No cheering.
 - If they ask why, explain from the "Why" text and the source. If they want more, teach it in short steps: ask what
   they already have, give one point per turn, then have them say it back (the way the `learn` skill teaches). Then
-  offer to go on with the quiz. The subject page, `site/subject.html?id=<subject id>`, has the full text.
+  offer to go on with the quiz. The page `site/learn.html?topic=<subject id>` has the full text.
 
 ## End
 

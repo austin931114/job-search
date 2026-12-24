@@ -145,7 +145,7 @@ SAME.forEach(([x, y]) => {
   check('the current page is marked', on(none) === 'Questions' && none.links[1].page);
   [['learn.html', 'topic=dns', 'Questions'], ['learn.html', 'set=2&job=devops&kind=tech&time=1d', 'My plan'], ['plan.html', 'job=devops&kind=tech&time=1d', 'My plan'], ['mock.html', '', 'Practice'], ['case.html', '', 'Practice'], ['quiz.html', '', 'Practice'], ['scenarios.html', '', 'Practice'], ['terms.html', '', 'Questions'], ['workstyles.html', '', 'My stories'], [P.START, '', '']]
     .forEach(([page, search, want]) => check(page + (search ? '?' + search : '') + ' belongs to ' + (want || 'no item'), on(at(page, search)) === want, on(at(page, search))));
-  const pages = fs.readdirSync(SITE).filter((f) => f.endsWith('.html')), lost = pages.filter((f) => f !== 'index.html' && f !== P.START && !on(at(f)));
+  const pages = fs.readdirSync(SITE).filter((f) => f.endsWith('.html')), lost = pages.filter((f) => f !== 'index.html' && f !== 'home.html' && !on(at(f)));
   check('every page of the site belongs to an item of the menu', !lost.length, lost.join(', '));
 }
 

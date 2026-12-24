@@ -50,7 +50,7 @@ function known() {
 }
 function subjectIds(s) {
   const out = [];
-  String(s).replace(/subject\.html\?id=([a-z0-9-]+)|`([a-z0-9-]+)`/g, (m, a, b) => { const id = a || b; if ((a || known().has(id)) && out.indexOf(id) < 0) out.push(id); return m; });
+  String(s).replace(/(?:subject\.html\?id|learn\.html\?topic)=([a-z0-9-]+)|`([a-z0-9-]+)`/g, (m, a, b) => { const id = a || b; if ((a || known().has(id)) && out.indexOf(id) < 0) out.push(id); return m; });
   return out;
 }
 // The lines of one "## Heading (tag)" section, up to the next "## ".
@@ -91,7 +91,7 @@ function read(file) {
   const topics = section(lines, 'Site topics to study'), study = [];
   let job = '', missing = [];
   topics.forEach((l, i) => {
-    const j = /prepare\.html\?job=([a-z0-9-]+)/.exec(l); if (j && !job) job = j[1];
+    const j = /(?:prepare|plan)\.html\?job=([a-z0-9-]+)/.exec(l); if (j && !job) job = j[1];
     const m = /^\s*-\s*(More important|Less important|Can skip):\s*(.*)$/.exec(l);
     if (m) {
       const ids = subjectIds(m[2]), why = clean(m[2].replace(/^.*`[a-z0-9-]+`\s*:?\s*/, ''));

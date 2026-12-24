@@ -1,5 +1,5 @@
 // The two study modes of the site, quick review and deep dive (site/interview.js for interview topics, site/sections.js for
-// study guide sections, the switch on site/subject.html), and what they still lack.
+// study guide sections, the switch on site/learn.html), and what they still lack.
 //
 // For every item that a subject reads (data/subjects.js read: interview topics, question patterns, study guide sections) it
 // lists the parts each mode needs that the item does not have yet:

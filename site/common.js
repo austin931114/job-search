@@ -191,7 +191,7 @@
 
   // ------------------------------------------------------------ links
   // The start page. When it takes the name index.html, change this one word.
-  var START = 'home.html';
+  var START = 'index.html';
   // The menu: the address, the name, and the pages that belong to it. "plan" is the last plan, or the start page without one.
   var MENU = [
     ['plan', 'My plan', 'plan.html prepare.html study.html brief.html'],
@@ -199,7 +199,7 @@
     ['practice.html', 'Practice', 'practice.html mock.html case.html quiz.html scenarios.html listen.html'],
     ['behavioral.html', 'My stories', 'behavioral.html workstyles.html']
   ];
-  var PAGES = MENU.reduce(function (a, m) { return a.concat(m[2].split(' ')); }, ['index.html', 'home.html']);
+  var PAGES = MENU.reduce(function (a, m) { return a.concat(m[2].split(' ')); }, ['index.html']);
   // href('quiz.html', 'topics=sql&start=1') or href('guide.html#ana-sql'): the link keeps the current role.
   function href(page, extra, r) {
     r = r || role;
@@ -276,7 +276,7 @@
   // onChange(scope) is called after the address is updated; pages re-render from Prep.scope().
   function scopeBar(box, onChange, counts) {
     if (!box) return;
-    if (role === 'all') { box.innerHTML = '<p class="small muted">Showing every role. <a href="index.html?pick=1">Pick a role</a> to filter.</p>'; return; }
+    if (role === 'all') { box.innerHTML = '<p class="small muted">Showing every role.</p>'; return; }
     var cur = scope();
     var opts = [['role', 'This role'], ['related', 'Plus related from other roles'], ['all', 'All roles']];
     box.innerHTML = '<div class="scope" role="group" aria-label="Which items to show">' + opts.map(function (o) {
