@@ -56,7 +56,7 @@ const part = (h, re) => (re.exec(h) || ['', ''])[1];
 
 const W = page('plan.html', {}, 'all'), A = W.Ask, SP = W.StudyPlan, M = W.StudyMap, P = W.Prep, X = W.PlanPage, H = W.HomePage;
 const NOW = new Date(2026, 11, 23, 15, 0).getTime(), HOUR = 3600000, KINDS = ['recruiter', 'test', 'tech', 'final'], TIMES = ['1h', '4h', '1d', '2d', 'all'];
-const PAGES = ['learn.html', 'mock.html', 'quiz.html', 'case.html', 'plan.html', 'behavioral.html', P.START];
+const PAGES = ['learn.html', 'mock.html', 'quiz.html', 'case.html', 'plan.html', 'behavioral.html', 'brief.html', P.START];
 const OLD = /\b(subject|guide|study guide|interview guide|study sheet|section|lesson|exercise|scenario|block|piece|pattern)s?\b|more important|less important|can skip|\bmix\b|[\u2013\u2014]/i;
 const plan = (o) => A.plan(o);
 const job = (id, kind, time) => ({ job: id, kind, time, role: M.job(id).role });

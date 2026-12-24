@@ -20,7 +20,7 @@
     [/\b(DNS|IAM|AWS|API|URL|CLI|VPC|SSH|TLS|SSL|CDN|SDK)(s?)\b/g, function (m, w, s) { return w.split('').join(' ') + (s ? "'s" : ''); }],
     [/\bS3\b/g, 'S 3'], [/\bEC2\b/g, 'E C 2']
   ];
-  var ENTITY = { lt: '<', gt: '>', quot: '"', '#39': "'", apos: "'", nbsp: ' ', amp: '&', rarr: '→', larr: '←', times: '×', le: '≤', ge: '≥' };
+  var ENTITY = { lt: '<', gt: '>', quot: '"', '#39': "'", apos: "'", nbsp: ' ', amp: '&', rarr: '\u2192', larr: '\u2190', times: '×', le: '\u2264', ge: '\u2265' };
   // HTML or plain text of the site as words to say: no source marks, no tables or blocks of code, no addresses, symbols in words.
   function clean(text) {
     var t = String(text || '')
@@ -35,9 +35,9 @@
       .replace(/\*\*|`/g, '');
     SAY.forEach(function (x) { t = t.replace(x[0], x[1]); });
     return t
-      .replace(/[→⇒]|->|=>/g, ' to ').replace(/←/g, ' from ').replace(/↔/g, ' and ')
-      .replace(/(\d)\s*[–-]\s*(?=\d+(\D|$))(?![\d]*-)/g, '$1 to ').replace(/\s*[–—]\s*/g, ', ')
-      .replace(/≤|<=/g, ' at most ').replace(/≥|>=/g, ' at least ').replace(/!=|≠/g, ' is not ').replace(/==/g, ' equals ')
+      .replace(/[\u2192\u21d2]|->|=>/g, ' to ').replace(/\u2190/g, ' from ').replace(/\u2194/g, ' and ')
+      .replace(/(\d)\s*[\u2013-]\s*(?=\d+(\D|$))(?![\d]*-)/g, '$1 to ').replace(/\s*[\u2013\u2014]\s*/g, ', ')
+      .replace(/\u2264|<=/g, ' at most ').replace(/\u2265|>=/g, ' at least ').replace(/!=|\u2260/g, ' is not ').replace(/==/g, ' equals ')
       .replace(/(^|\s)<(?=\s?\d)/g, '$1under ').replace(/(^|\s)>(?=\s?\d)/g, '$1over ')
       .replace(/=/g, ' equals ').replace(/&+/g, ' and ').replace(/\s\|\s|\|/g, ' pipe ').replace(/×/g, ' times ')
       .replace(/~(?=\d)/g, 'about ').replace(/\+/g, ' plus ').replace(/#(?=\d)/g, 'number ')
@@ -49,7 +49,7 @@
       .replace(/\//g, function (m, i, s) { return /\d/.test(s.charAt(i - 1)) && /\d/.test(s.charAt(i + 1)) && !/\.\d+$/.test(s.slice(0, i)) ? '/' : ' slash '; })
       .replace(/(^|\s)--(?=\w)/g, '$1dash dash ').replace(/(^|\s)-(?=[A-Za-z])/g, '$1dash ')
       .replace(/_/g, ' ')
-      .replace(/[<>{}\[\]\\^*#@~•·✓✔✗]/g, ' ')
+      .replace(/[<>{}\[\]\\^*#@~•·\u2713\u2714\u2717]/g, ' ')
       .replace(/\s+/g, ' ')
       .replace(/ ([.,;:?!])(?=\s|$)/g, '$1')
       .replace(/([.?!:;,])["']?\.(?=\s|$)/g, '$1')

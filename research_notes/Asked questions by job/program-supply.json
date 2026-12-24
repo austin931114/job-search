@@ -899,7 +899,7 @@
   },
   {
    "id": "TPM-48",
-   "ref": "support#y-reflect",
+   "ref": "ana-behav",
    "jobs": [
     "pm"
    ],
@@ -1207,7 +1207,7 @@
   },
   {
    "id": "TPM-70",
-   "ref": "support#y-reflect",
+   "ref": "support#y-stories",
    "jobs": [
     "pm"
    ],
@@ -3590,7 +3590,7 @@
   },
   {
    "id": "CTL-C85",
-   "ref": "pm-stakeholders",
+   "ref": "analytics#ba-push",
    "jobs": [
     "pm"
    ],
@@ -4365,7 +4365,7 @@
   },
   {
    "id": "CTL-O05",
-   "ref": "hire#intro",
+   "ref": "hire#screen",
    "jobs": [
     "pm"
    ],
@@ -4917,7 +4917,7 @@
     "pm"
    ],
    "kind": "tech",
-   "words": "What is the difference between a risk and an issue, and how do you use a RAID log?",
+   "words": "How does a risk differ from an issue, and what belongs in a RAID log?",
    "src": [
     "Cohesyve, IT project manager, 2026",
     "https://www.cohesyve.com/interview-questions/it-project-manager"
@@ -5926,7 +5926,7 @@
   },
   {
    "id": "IMP-UA18",
-   "ref": "hire#intro",
+   "ref": "hire#screen",
    "jobs": [
     "pm"
    ],
@@ -6985,7 +6985,7 @@
   },
   {
    "id": "SUP-Q20",
-   "ref": "hire#intro",
+   "ref": "hire#screen",
    "jobs": [
     "procure",
     "logistics"
@@ -7292,7 +7292,7 @@
   },
   {
    "id": "SUP-Q41",
-   "ref": "hire#intro",
+   "ref": "hire#screen",
    "jobs": [
     "procure",
     "logistics"
@@ -7754,7 +7754,7 @@
   },
   {
    "id": "SUP-Q75",
-   "ref": "hire#intro",
+   "ref": "hire#screen",
    "jobs": [
     "ie"
    ],
@@ -8801,7 +8801,7 @@
   },
   {
    "id": "SUP-U54",
-   "ref": "se#why",
+   "ref": "support#p-why",
    "jobs": [
     "ie"
    ],
@@ -8922,14 +8922,6 @@
     "A key delivery will be six weeks late. What do you do?"
    ]
   },
-  "support#y-reflect": {
-   "ask": "Tell me about a mistake you made or a project that failed. What did you learn?",
-   "also": [
-    "Tell me about a project that missed its date, budget or goal.",
-    "Tell me about a big setback, and how you got past it.",
-    "How have you handled feedback that was hard to hear?"
-   ]
-  },
   "pm-forecast": {
    "ask": "The project is 70 percent complete. How do you forecast the final cost?",
    "also": [
@@ -8952,6 +8944,14 @@
     "Explain earned value, and tell me where you have used it.",
     "You are over budget, and the sponsor won't move the date. What now?",
     "Halfway through the project, you lose part of the budget. What now?"
+   ]
+  },
+  "support#y-reflect": {
+   "ask": "Tell me about a mistake you made or a project that failed. What did you learn?",
+   "also": [
+    "Tell me about a project that missed its date, budget or goal.",
+    "Tell me about a time you failed.",
+    "How have you handled feedback that was hard to hear?"
    ]
   },
   "pm-implement": {
@@ -9010,6 +9010,14 @@
     "A supplier phones: no deliveries for three months. What do you tell them?"
    ]
   },
+  "hire#screen": {
+   "ask": "Walk me through your background, and tell me why you're looking.",
+   "also": [
+    "Walk me through your resume.",
+    "Why should we hire you?",
+    "This job means a lot of travel. Are you ready for that?"
+   ]
+  },
   "pm-delivery": {
    "ask": "Which delivery method do you use, and how do you choose?",
    "also": [
@@ -9042,6 +9050,14 @@
     "What is OEE, and how would you raise it?"
    ]
   },
+  "analytics#ba-push": {
+   "ask": "Three managers each say their request is the most urgent. What do you do first?",
+   "also": [
+    "Several things are urgent at once. How do you decide what comes first?",
+    "Tell me how you once met several deadlines at the same time.",
+    "How do you handle stakeholders whose priorities compete?"
+   ]
+  },
   "hire#manager": {
    "ask": "Why do you want this job, and why our company?",
    "also": [
@@ -9056,14 +9072,6 @@
     "How do you take a product from an idea to production?",
     "How do you build a roadmap, and manage budget and people?",
     "The deliverables change a lot after launch. How do you keep morale up?"
-   ]
-  },
-  "analytics#ba-push": {
-   "ask": "Three managers each say their request is the most urgent. What do you do first?",
-   "also": [
-    "Several things are urgent at once. How do you decide what comes first?",
-    "Tell me how you once met several deadlines at the same time.",
-    "How do you handle stakeholders whose priorities compete?"
    ]
   },
   "pm-commissioning": {
@@ -9098,14 +9106,6 @@
     "Tell me about a negotiation that got difficult."
    ]
   },
-  "hire#intro": {
-   "ask": "Tell me about yourself.",
-   "also": [
-    "Walk me through your background.",
-    "Walk me through your resume.",
-    "Introduce yourself to the group in five minutes."
-   ]
-  },
   "pm-capital": {
    "ask": "What does the owner's side do on a capital project?",
    "also": [
@@ -9136,14 +9136,6 @@
     "How was your last program designed, and why that way?",
     "What was your hardest technical project, and which decisions were yours?",
     "Go deep into one technical project that you did."
-   ]
-  },
-  "hire#screen": {
-   "ask": "Walk me through your background, and tell me why you're looking.",
-   "also": [
-    "Why should we hire you?",
-    "This job is fully on site. Is that all right for you?",
-    "Are you ready to travel, and to work long shifts?"
    ]
   },
   "psk-advise": {
@@ -9286,6 +9278,13 @@
     "A client with staff in many countries gets new software. How do you roll it out?"
    ]
   },
+  "hire#intro": {
+   "ask": "Tell me about yourself.",
+   "also": [
+    "Introduce yourself to the group in five minutes.",
+    "Introduce yourself and your projects, and tell us how you understand this job."
+   ]
+  },
   "incident#adv-trade": {
    "ask": "Tell me about a technical decision where you gave something up. How did you explain it?",
    "also": [
@@ -9338,6 +9337,19 @@
    "also": [
     "Explain a coding idea, such as inheritance, to someone who does not write code.",
     "Explain a process that you find interesting."
+   ]
+  },
+  "support#p-why": {
+   "ask": "Where do you want to be in three years?",
+   "also": [
+    "Do you want to lead people, or grow as a technical expert?",
+    "How do you feel about nights, weekends and overtime?"
+   ]
+  },
+  "ana-behav": {
+   "ask": "Tell me about a time you found an error in data that other people relied on.",
+   "also": [
+    "Tell me about a time the data misled you."
    ]
   },
   "ana-pay": {
@@ -9545,13 +9557,6 @@
     "The customer asks for a feature that sales promised, but we don't have it. What now?"
    ]
   },
-  "se#why": {
-   "ask": "You are an engineer. Why do you want to spend your day with customers?",
-   "also": [
-    "Do you want to lead people, or grow as a technical expert?",
-    "What are you looking for in your next job?"
-   ]
-  },
   "sol-cs": {
    "ask": "After go-live, how do you know that a customer is healthy, and what if it isn't?",
    "also": [
@@ -9592,13 +9597,6 @@
    "ask": "Explain something technical, such as DNS, to someone who is not technical.",
    "also": [
     "Explain something technical so that an executive understands it."
-   ]
-  },
-  "support#p-why": {
-   "ask": "How do you feel about evenings, weekends and being on call?",
-   "also": [
-    "Can you work overtime, nights, weekends and holidays?",
-    "Why are you looking for something new right now?"
    ]
   },
   "support#u-angry": {
@@ -9734,8 +9732,7 @@
     "SUP-Q63"
    ],
    "jobs": [
-    "ie",
-    "logistics"
+    "ie"
    ],
    "why": "pm-planning has only one line on a RACI chart, for programs. No part says how to share out work in a small team or a group interview: by strength, by what depends on what, and with one owner for each task."
   },
