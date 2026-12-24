@@ -31,7 +31,7 @@
         ]
       },
       more: [
-        "A rough plan for 45 minutes: ask until minute 8, follow one record until 13, draw until 25, break it until 35, choose until 40, then the first version and their questions. Do not announce the names of the steps in the interview. Just follow them."
+        "A rough plan for 45 minutes: ask until minute 8, follow one record until 13, draw until 25, break it until 35, choose until 40, then the first version and their questions. Do not recite the names of the steps in the interview. One sentence on how you go on is enough, then follow them."
       ],
       ex: {
         label: "Worked scenario: the first minutes",

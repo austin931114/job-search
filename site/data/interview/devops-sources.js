@@ -474,7 +474,7 @@ window.INTERVIEW.devops = {
     "k-cfgprobe": { t: "Configure Liveness, Readiness and Startup Probes", g: "Kubernetes", u: "https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/" },
     "argo-appset": { t: "Argo CD: ApplicationSet", g: "Helm and GitOps", u: "https://argo-cd.readthedocs.io/en/stable/user-guide/application-set/" },
     "d-engine": { t: "Docker Engine overview", g: "Docker", u: "https://docs.docker.com/engine/" },
-    "d-getstart": { t: "Docker overview", g: "Docker", u: "https://docs.docker.com/get-started/docker-overview/" },
+    "d-getstart": { t: "Where images come from", g: "Docker", u: "https://docs.docker.com/learn/content/what-is-a-container/#where-images-come-from" },
     "d-ps": { t: "docker container ls", g: "Docker", u: "https://docs.docker.com/reference/cli/docker/container/ls/" },
     "d-compose": { t: "Compose: how the application model works", g: "Docker", u: "https://docs.docker.com/compose/intro/compose-application-model/" },
     "d-order": { t: "Compose: control startup order", g: "Docker", u: "https://docs.docker.com/compose/how-tos/startup-order/" },

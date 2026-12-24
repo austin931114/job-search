@@ -250,7 +250,7 @@
       short: "My login shell loads my settings, such as the PATH, the variables and maybe a Python environment. Cron loads none of that: it runs the script with `/bin/sh` and its own PATH. So I check that cron started it, which user owns the job, that all paths are full, and where the output goes. Then I repeat the problem by hand in an empty environment, using `env -i`.",
       points: ["Cron doesn't load your login settings: it uses `/bin/sh` and its own PATH.", "Check that cron started the job (the journal of `crond` tells you), and which user owns it.", "Write all commands and files with their full path.", "Send the output and the errors to a log file, so you can see why it fails.", "Repeat it by hand with an empty environment, `env -i`, to see the same failure."],
       ex: { label: "A cron line that you can debug", code: "0 2 * * *  /opt/jobs/backup.sh >> /var/log/backup.log 2>&1",
-        note: "Minute, hour, day of month, month, day of week. This one runs at 02:00 every day and writes normal output and errors to one log. [[m-crontab5]]" },
+        note: "Minute, hour, day of month, month, day of week. This one runs at 02:00 every day and writes normal output and errors to one log. [[m-crontab5]] A normal user may not write into `/var/log`. Then the shell can't open the log, and the script does not even start, so use a folder of that user. [[m-bash]]" },
       breaks: [
         "The job works by hand but not in cron. Cron uses `/bin/sh` and its own PATH, and does not read your login settings. [[m-crontab5 m-cron]]",
         "The command has a `%`. In a crontab this means a new line. Write `\\%`. [[m-crontab5]]",

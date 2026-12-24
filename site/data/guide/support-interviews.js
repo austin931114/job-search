@@ -310,7 +310,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     },
     {
       "h": "Trap",
-      "trap": "\"Make a new idempotency key for each attempt.\" Then the server can't spot the repeat, and a customer may be charged twice. The key belongs to the order, not to the attempt.",
+      "trap": "\"Make a new idempotency key for each retry.\" Then the server can't spot the repeat, and a customer may be charged twice. Every retry of the same payment sends the same key. Only a new payment, for example with another card, gets a new one.",
       "tier": "more",
       "part": "trap"
     },

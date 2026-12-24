@@ -1568,7 +1568,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "title": "Verizon: 3G network shutdown, support page",
-        "url": "https://www.verizon.com/support/knowledge-base-218813/",
+        "url": "https://www.verizon.com/business/support/services-and-apps/cdma-network-retire/",
         "why": "Verizon closed its 3G network in January 2023"
       },
       {
@@ -4422,7 +4422,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "title": "FHCM: Paris Fashion Week next dates, read December 23, 2026",
-        "url": "https://fhcm.paris/en/next-dates",
+        "url": "https://www.fhcm.paris/en/upcoming-seasons-and-previous-editions",
         "why": "Paris men's, women's and haute couture dates and seasons"
       },
       {
@@ -4432,7 +4432,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "title": "CFDA: Fashion Calendar, read December 23, 2026",
-        "url": "https://fashioncalendar.com/fashion-calendar",
+        "url": "https://fashioncalendar.com/",
         "why": "New York Fashion Week dates; CFDA runs the official schedule"
       },
       {

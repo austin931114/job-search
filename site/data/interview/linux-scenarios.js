@@ -16,7 +16,7 @@
     { id: "sc-timeout", group: "access", imp: "more", title: "SSH says \"Connection timed out\"",
       says: "I can't connect to my instance. SSH waits for a long time and then gives up.",
       steps: [
-        { do: "Is the instance running, and are the status checks fine?", tells: "If a check failed, go to the scenario about status checks. A CPU at 100 percent can also cause a timeout. [[ec2-status ec2-connecting]]" },
+        { do: "Is the instance running, and are the status checks fine?", tells: "If a check failed, start with that check, because the operating system may not be up. A CPU at 100 percent can also cause a timeout. [[ec2-status ec2-connecting]]" },
         { do: "Does it have a public IP address, and is it still the same one?", tells: "The address changes after a stop and start, unless it is an Elastic IP. [[ec2-connecting ec2-lifecycle]]" },
         { do: "Does the security group allow port 22 from your address of today?", tells: "Your home or VPN address can change. This is a very common reason. [[ec2-connecting]]" },
         { do: "Does the subnet have a route to an internet gateway?", tells: "Without the route `0.0.0.0/0` to the gateway, nobody outside can connect. [[ec2-connecting v-igw]]" },

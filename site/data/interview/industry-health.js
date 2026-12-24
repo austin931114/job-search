@@ -90,7 +90,7 @@
     hc_solera: { g: OWN, t: "Solera Health: Home page, undated, read December 23, 2026", u: "https://www.soleranetwork.com/" },
     hc_solera_emp: { g: OWN, t: "Solera Health: Employers page, undated, read December 23, 2026", u: "https://www.soleranetwork.com/employers" },
     hc_maven: { g: OWN, t: "Maven Clinic: Home page, undated, read December 23, 2026", u: "https://www.mavenclinic.com/" },
-    hc_quest: { g: OWN, t: "Quest Analytics: About us page, updated November 23, 2026", u: "https://questanalytics.com/about-us/" },
+    hc_quest: { g: OWN, t: "Quest Analytics: Why Quest Analytics page, updated November 23, 2026", u: "https://questanalytics.com/why-quest/" },
     // Industry data and surveys
     hc_mapkeys: { g: DATA, t: "HFMA: MAP Keys, standard measures for billing, 2023 edition (older source)", u: "https://www.hfma.org/wp-content/uploads/2023/10/2023-Edition-MAP-Keys.pdf" },
     hc_kffma: { g: DATA, t: "KFF: Medicare Advantage in 2026, enrollment update and key trends, June 5, 2026", u: "https://www.kff.org/medicare/medicare-advantage-in-2026-enrollment-update-and-key-trends/" },
@@ -121,11 +121,11 @@
 
 
   G.ideas.push(
-    { imp: "more", t: "Healthcare: insurers must spend 80% to 85% of premiums on care",
+    { same: "industry#hc-money", imp: "more", t: "Healthcare: insurers must spend 80% to 85% of premiums on care",
       d: "US health spending was $5.7 trillion in 2025, 18.5% of GDP, and most of it moves as claims: a provider bills, and a health plan or a government program pays [[hc_nhe hc_nhe2]]. By law, insurers spend at least 80% to 85% of premiums on care, so a small rise in medical costs cuts their profit fast [[hc_mlr hc_mamlr]]. Medicare Advantage, the private plans that replace traditional Medicare, covers 55% of eligible people in 2026, and its payments rose only 2.48% for 2027 [[hc_kffma hc_ma27]]." },
-    { imp: "more", t: "Healthcare: HIPAA basics first; the Security Rule overhaul is still proposed",
+    { same: "industry#hc-rules", imp: "more", t: "Healthcare: HIPAA basics first; the Security Rule overhaul is still proposed",
       d: "At least 9 of the 14 employers handle PHI for health plans or providers [[hc_def]], so know the basics in the topic Healthcare data and privacy rules first, such as the 60-day breach notice [[hc_breach]]. The Security Rule overhaul proposed on January 6, 2025 is still not final, and the federal agenda targets July 2027 [[hc_secprop hc_agenda]]. Privacy Rule changes published November 19, 2026 take effect January 19, 2027, with compliance due July 19, 2027 [[hc_privacy26]]." },
-    { imp: "more", t: "Healthcare: January 1, 2027 brings FHIR APIs and Medicaid work rules",
+    { same: "industry#hc-new", imp: "more", t: "Healthcare: January 1, 2027 brings FHIR APIs and Medicaid work rules",
       d: "From January 1, 2027, Medicare Advantage, Medicaid and federal marketplace plans must run four FHIR APIs, including one for prior authorization, a plan's approval before care [[hc_cms57]]. Medicaid work requirements start no later than January 1, 2027, though 30 states and D.C. will not enforce them before June 30, 2027 [[hc_medicaidifr hc_kffwork hc_hfmawork]], and the extra ACA (Affordable Care Act) premium subsidies already ended with 2025 [[hc_kffsubsidy]]. UnitedHealth Group enters 2027 restructured after its 2025 shock: on January 1, 2027 its home delivery, specialty and infusion pharmacies move from Optum Rx to Optum Health, leaving Optum Rx a pharmacy benefit manager (PBM), the company that runs health plans' drug benefits [[hc_unhsummit hc_investor]]." }
   );
 
@@ -354,23 +354,23 @@
   );
 
   G.practice.push(
-    { level: "easy", imp: "more", q: "Healthcare: A plan took in $600 million of premiums and spent $516 million on care and $12 million on quality improvement. What is its medical loss ratio, and does it meet an 85% floor?",
+    { at: "ind-health", level: "easy", imp: "more", q: "Healthcare: A plan took in $600 million of premiums and spent $516 million on care and $12 million on quality improvement. What is its medical loss ratio, and does it meet an 85% floor?",
       a: "($516 million + $12 million) / $600 million = 88%. It meets the 85% floor of large group plans and Medicare Advantage, so it owes no rebate or payback. The legal formula adds some adjustments [[hc_mlr hc_mamlr]]." },
-    { level: "easy", imp: "more", q: "Healthcare: An employer with 2,000 workers is self-funded, and an insurer runs its plan. Who pays a worker's $3,000 hospital claim, and does the 85% medical loss ratio floor apply?",
+    { same: "industry#hc-money", level: "easy", imp: "more", q: "Healthcare: An employer with 2,000 workers is self-funded, and an insurer runs its plan. Who pays a worker's $3,000 hospital claim, and does the 85% medical loss ratio floor apply?",
       a: "The employer pays the claim from its own money; the insurer only processes it, for a monthly fee per employee, so the employer carries the risk. The medical loss ratio floor applies to insurers' premiums, so it does not apply to a self-funded plan [[hc_unh10k hc_mlr]]." },
-    { level: "easy", imp: "more", q: "Healthcare: A clinic sent 2,000 claims last month, and 180 were denied. What is the denial rate, and what do you read first?",
+    { same: "industry#hc-data", level: "easy", imp: "more", q: "Healthcare: A clinic sent 2,000 claims last month, and 180 were denied. What is the denial rate, and what do you read first?",
       a: "180 / 2,000 = 9%. Read the 835 for the denied claims first: its reason codes say why. Then check coverage on the date of service with the 270 and 271, and look for missing prior authorizations [[hc_835 hc_270]]." },
-    { level: "medium", imp: "more", q: "Healthcare: A plan had 10,000 members in January and February and 12,000 in March. It paid $15.6 million in claims and saw 640 emergency room visits in the quarter. Work out the member months, the PMPM, and the visits per 1,000 members per year.",
+    { at: "ind-health", level: "medium", imp: "more", q: "Healthcare: A plan had 10,000 members in January and February and 12,000 in March. It paid $15.6 million in claims and saw 640 emergency room visits in the quarter. Work out the member months, the PMPM, and the visits per 1,000 members per year.",
       a: "Member months: 10,000 + 10,000 + 12,000 = 32,000. PMPM: $15.6 million / 32,000 = $487.50. Visits per 1,000 members per year: 640 / 32,000 times 12,000 = 240. The 12,000 is 12 months times 1,000 members." },
-    { level: "medium", imp: "more", q: "Healthcare: A health plan's data team asks what is due on January 1, 2027 under CMS-0057-F. What do you tell them?",
+    { at: "ind-health", level: "medium", imp: "more", q: "Healthcare: A health plan's data team asks what is due on January 1, 2027 under CMS-0057-F. What do you tell them?",
       a: "Four FHIR APIs: Patient Access (now with prior authorization data), Provider Access, Payer-to-Payer and Prior Authorization, for Medicare Advantage, Medicaid, CHIP and federal marketplace plans. The faster prior authorization answers, 72 hours for urgent requests and 7 days for standard ones, have applied since January 1, 2026, but not to marketplace plans [[hc_cms57]]." },
-    { level: "medium", imp: "more", q: "Healthcare: A clinic that uses your EHR asks how fast it must answer a patient's request for records under the new Privacy Rule. What do you say?",
+    { same: "industry#hc-rules", level: "medium", imp: "more", q: "Healthcare: A clinic that uses your EHR asks how fast it must answer a patient's request for records under the new Privacy Rule. What do you say?",
       a: "15 calendar days instead of 30, with one extension of up to 30 more days, from the compliance date of July 19, 2027; the rule takes effect January 19, 2027. The duty is the clinic's, as the covered entity, and your part is an export that is fast and complete [[hc_privacy26]]." },
-    { level: "hard", imp: "less", q: "Healthcare: For 2027, CMS stopped counting diagnoses found only in chart reviews not linked to a visit. Why does a data team at a plan or a vendor care?",
+    { at: "ind-health", level: "hard", imp: "less", q: "Healthcare: For 2027, CMS stopped counting diagnoses found only in chart reviews not linked to a visit. Why does a data team at a plan or a vendor care?",
       a: "Risk scores, and so payments, come from diagnosis codes. Codes found only in those chart reviews no longer count for 2027, worth minus 1.53 points of the average payment change. The one exception is members who switch from one Medicare Advantage insurer to another. So the team must track where each diagnosis came from and who switched, and expect lower scores for the rest [[hc_ma27]]." },
-    { level: "hard", imp: "less", q: "Healthcare: Machinify checks claims before and after payment. Use CMS's improper payment rates to explain why that is a business.",
+    { at: "hc-payment", level: "hard", imp: "less", q: "Healthcare: Machinify checks claims before and after payment. Use CMS's improper payment rates to explain why that is a business.",
       a: "CMS estimated that in fiscal 2025, 6.55% of Medicare fee-for-service payments ($28.83 billion), 6.12% of Medicaid payments ($37.39 billion) and 6.09% of Medicare Advantage payments ($23.67 billion) were improper: wrong, or without the documents to support them. Catching even a small share of that is large money for a plan [[hc_improper]]." },
-    { level: "hard", imp: "less", q: "Healthcare: A clinic leaving your EHR asks for a full export of its patients' data, and a colleague suggests waiting until its contract ends. What do you say?",
+    { at: "ind-health", level: "hard", imp: "less", q: "Healthcare: A clinic leaving your EHR asks for a full export of its patients' data, and a colleague suggests waiting until its contract ends. What do you say?",
       a: "Delaying without a documented exception can be information blocking. Developers of certified health IT face penalties of up to about $1.33 million per violation, and the OIG and ONC said in September 2025 that enforcement is active [[hc_ibfine]]. Send the request to the team that owns exports, with the date it came in, and follow the documented process [[hc_infoblock hc_ibalert]]." }
   );
 })();

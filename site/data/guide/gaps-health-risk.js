@@ -5459,8 +5459,8 @@ window.GUIDE = (window.GUIDE || []).concat([
     "why": "SOC 1 is meant for user entities and their auditors, on controls relevant to their financial reporting"
    },
    {
-    "title": "AICPA and CIMA: SOC 2, SOC for Service Organizations: Trust Services Criteria (as of 2026-12-23)",
-    "url": "https://www.aicpa-cima.com/topic/audit-assurance/audit-and-assurance-greater-than-soc-2",
+    "title": "AICPA and CIMA: System and Organization Controls, SOC Suite of Services (as of 2026-12-23)",
+    "url": "https://www.aicpa-cima.com/resources/landing/system-and-organization-controls-soc-suite-of-services",
     "why": "the five categories: security, availability, processing integrity, confidentiality, privacy"
    },
    {
@@ -5731,8 +5731,8 @@ window.GUIDE = (window.GUIDE || []).concat([
   ],
   "sources": [
    {
-    "title": "Fieldguide Help Center: Set up a trial balance sheet (read 2026-12-23; the page said it was updated over 3 weeks earlier)",
-    "url": "https://help.fieldguide.io/en/articles/9648336-set-up-a-trial-balance-sheet",
+    "title": "Fieldguide Help Center: Import a trial balance (read 2026-12-23; the page said it was updated over 3 weeks earlier)",
+    "url": "https://help.fieldguide.io/en/articles/9648336-import-a-trial-balance",
     "why": "required columns and account types, unique account numbers, AI group suggestions from the firm's chart of accounts, the check that values sum to 0"
    },
    {
@@ -5746,8 +5746,8 @@ window.GUIDE = (window.GUIDE || []).concat([
     "why": "PBC means prepared by client; new requests default to that folder"
    },
    {
-    "title": "AICPA and CIMA: SOC 2, SOC for Service Organizations: Trust Services Criteria (as of 2026-12-23)",
-    "url": "https://www.aicpa-cima.com/topic/audit-assurance/audit-and-assurance-greater-than-soc-2",
+    "title": "AICPA and CIMA: System and Organization Controls, SOC Suite of Services (as of 2026-12-23)",
+    "url": "https://www.aicpa-cima.com/resources/landing/system-and-organization-controls-soc-suite-of-services",
     "why": "the five Trust Services categories a SOC 2 can cover"
    },
    {

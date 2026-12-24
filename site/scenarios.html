@@ -257,7 +257,7 @@ Prep.ready(function (R) {
     $('first').innerHTML = cardOf(first);
     $('choices').innerHTML = (plan && first.key === 'named' && NAMED.what !== 'plan' ? row('plan', 'My plan', X.names(ts, 1)) : '') + row('topic', 'One topic', 'Search') + row('missed', 'The ones I missed', n ? many(n) : 'None', !n) +
       (first.key === 'job' ? '' : row('job', R ? 'Everything for my job' : 'Tasks for every job', many(all.length), !all.length));
-    $('kinds').innerHTML = X.kindList(all, function (id) { return !!DONE[id]; });
+    $('kinds').innerHTML = X.kindList(all, DONE);
     drawOptions();
     drawHistory();
   }
@@ -278,7 +278,8 @@ Prep.ready(function (R) {
   $('start').addEventListener('click', function (e) {
     var b = e.target.closest('button'), key = b && b.getAttribute('data-go'), box = $('topicBox'), open, field;
     if (b && b.id === 'reset' && confirm('Delete your results and drafts of these tasks in this browser? This is for every job. Other progress stays.')) {
-      P.update(function (s) { delete s.scen; }); DONE = {}; drawStart();
+      store(function (v) { ALL.forEach(function (it) { delete v.items[it.id]; delete v.drafts[it.id]; }); v.since = new Date().toISOString(); });
+      DONE = {}; drawStart();
     }
     if (!key) return;
     say('');
@@ -790,9 +791,7 @@ Prep.ready(function (R) {
   }
   // The results of every device, then the texts of the plan's card: the next step of the plan needs both.
   P.answers(function (log) {
-    var items = saved().items;
-    Object.keys(items).forEach(function (id) { DONE[id] = items[id]; });
-    (log || []).forEach(function (e) { if (e && e.kind === 'scen' && byId[e.id] && e.max) DONE[e.id] = { got: e.got, max: e.max, at: e.at }; });
+    DONE = X.taskResults(log);
     A.useLog(log);
     if (here) SP.startClock(here);
     P.fetchFiles(mine ? SP.cardFiles(mine) : [], function () {

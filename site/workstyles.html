@@ -2,174 +2,173 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Work styles</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Work Styles practice</title>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="ui.css">
 <link rel="icon" href="data:,">
+<style>
+/* This page only: no bottom bar, the statements as large buttons, and the lists of the result. */
+main.one { padding-bottom: 2.5rem; }
+main h1:focus { outline: none; }
+.rows2 li { margin: 0; max-width: none; }
+details.fold { margin: 0; }
+details.fold > summary { margin: 0; padding: 0; text-indent: 0; }
+.fold p, .fold li { line-height: 1.5; }
+.stop { min-height: 44px; padding: 0; border: 0; background: none; box-shadow: none; color: var(--accent); font: inherit; cursor: pointer; }
+.q .opt { min-height: 56px; }
+.ex { margin: 0; }
+.ex dt { font-weight: 600; line-height: 1.4; }
+.ex dd { margin: 0.1rem 0 0.9rem; line-height: 1.5; }
+.score { margin: 0 0 1.5rem; }
+.score h1 { margin: 0 0 0.35rem; }
+.score p { margin: 0 0 0.35rem; font-size: 1.06rem; }
+.tools { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1.25rem 0 0; max-width: none; }
+.tools .btn { min-height: 44px; }
+</style>
 </head>
 <body>
-<main>
-  <h1>Work styles practice</h1>
-  <p class="lead">Original practice items. These are not Amazon's questions. Amazon says its work style assessment is built on the Leadership Principles and asks you to pick which of two statements describes you, or to rate how well a statement fits you.</p>
-  <p class="muted small" id="roleNote" hidden></p>
-
-  <div id="start">
-    <div class="card">
-      <h2 style="margin-top:0">What this drill can and cannot do</h2>
-      <ul>
-        <li><b>It can</b> show which Leadership Principle each statement reflects, show where two of your answers disagree, and show how long you take per item.</li>
-        <li><b>It cannot</b> predict your result. Amazon does not publish how it scores the survey.</li>
-        <li><b>Amazon's advice</b> is: "Try not to overthink them or spend too much time on any one question. We want to get to know the authentic you, as there are many types of successful people at Amazon." Answer as you really work.</li>
-        <li><b>Amazon's stated purpose</b> for the assessment is "to guide hiring of people who are engaged, positive, and have a sense of ownership over their work and events that happen to them."</li>
-        <li><b>The best preparation</b> is to read all 16 principles and connect each one to something you did. Do not rehearse an ideal-employee persona.</li>
-      </ul>
-      <div class="row" style="margin-top:12px">
-        <button class="primary" id="goPairs">Part 1: choose between two statements</button>
-        <button class="primary" id="goRate">Part 2: rate statements</button>
-      </div>
-    </div>
-    <div class="card">
-      <h2 style="margin-top:0">The 16 Leadership Principles</h2>
-      <p class="muted small">Names are from Amazon's page. The one-line notes are short summaries in plain words. Some keep Amazon's own phrases. Read the official text at <a id="lpSrc" target="_blank" rel="noopener"></a>, or in the <a href="guide.html#sup-lp">study guide section on the principles</a>.</p>
-      <div class="tw"><table id="lpTable"></table></div>
-    </div>
-    <div class="card" id="last"></div>
-  </div>
-
-  <div id="run" class="hidden">
-    <div class="spread"><span class="muted small" id="pos"></span><button id="quit">Stop</button></div>
-    <div class="bar" style="margin:10px 0"><span id="prog" style="width:0"></span></div>
-    <div class="card">
-      <p class="muted" id="prompt"></p>
-      <div id="body"></div>
-    </div>
-  </div>
-
-  <div id="done" class="hidden">
-    <div class="card" id="report"></div>
-    <div class="row"><button class="primary" id="back">Back to start</button><button id="copy">Copy results for Claude</button></div>
-  </div>
-
-  <footer class="note">Unofficial practice. It is not affiliated with Amazon and does not contain Amazon's assessment content. Complete the real assessment on your own, as Amazon requires.</footer>
-</main>
+<main id="main" class="one"><h1>Work Styles practice</h1><p class="muted">Loading.</p></main>
 <script src="data/files.js"></script>
 <script src="common.js"></script>
 <script>
-Prep.ready(function (R) {
+// Work Styles practice. No address: the two parts. ?part=pairs or ?part=rate: one statement after the other, then the result.
+// The statements are in data/workstyles.js. They were written for this site, and are not from Amazon.
+(function () {
   'use strict';
-  Prep.nav('workstyles.html');
-  var P = Prep, $ = function (id) { return document.getElementById(id); };
-  var W = window.WORKSTYLES;
-  if (!W) return;
-  P.roleLinks(document.querySelector('main'));
-  if (!R || (R.modules || []).indexOf('workstyles') < 0) {
-    $('roleNote').hidden = false;
-    $('roleNote').textContent = 'This drill belongs to Amazon\'s online assessment (the support role). It works under any role.';
-  }
-  var LP = {};
-  W.lp.forEach(function (x) { LP[x.key] = [x.name, x.text]; });
-  $('lpSrc').href = W.src; $('lpSrc').textContent = W.src.replace(/^https:\/\/(www\.)?/, '');
-  $('lpTable').innerHTML = W.lp.map(function (x, i) { return '<tr><td>' + (i + 1) + '</td><td><b>' + P.esc(x.name) + '</b></td><td>' + P.esc(x.text) + '</td></tr>'; }).join('');
-  $('goPairs').textContent = 'Part 1: choose between two statements (' + W.pairs.length + ')';
-  $('goRate').textContent = 'Part 2: rate statements (' + W.rate.length + ')';
-  var SCALE = W.scale;
-
-  var mode, queue, idx, answers, t0, lastReport = '';
-  function start(m) {
-    mode = m; idx = 0; answers = [];
-    queue = P.shuffle(m === 'pairs' ? W.pairs : W.rate);
-    $('start').classList.add('hidden'); $('done').classList.add('hidden'); $('run').classList.remove('hidden');
-    show();
-  }
-  function show() {
-    var it = queue[idx]; t0 = Date.now();
-    $('pos').textContent = 'Item ' + (idx + 1) + ' of ' + queue.length;
-    $('prog').style.width = (idx / queue.length * 100) + '%';
-    if (mode === 'pairs') {
-      var flip = Math.random() < 0.5, first = flip ? it.b : it.a, second = flip ? it.a : it.b;
-      $('prompt').textContent = 'Which statement describes you better?';
-      $('body').innerHTML = '<div class="pair"><button class="opt" data-c="' + (flip ? 'b' : 'a') + '">' + P.esc(first.t) + '</button><button class="opt" data-c="' + (flip ? 'a' : 'b') + '">' + P.esc(second.t) + '</button></div>';
-    } else {
-      $('prompt').textContent = 'How well does this statement describe you?';
-      $('body').innerHTML = '<div class="q-text">' + P.esc(it.t) + '</div><div class="scale">' + SCALE.map(function (s, i) { return '<button data-c="' + (i + 1) + '">' + (i + 1) + '. ' + s + '</button>'; }).join('') + '</div>';
-    }
-    [].forEach.call($('body').querySelectorAll('button'), function (b) {
-      b.addEventListener('click', function () {
-        answers.push({ it: it, c: b.getAttribute('data-c'), ms: Date.now() - t0 });
-        if (P.record) P.record({ kind: 'ws', mode: mode, id: it.id || it.k, chosen: b.getAttribute('data-c'), secs: (Date.now() - t0) / 1000 });
-        idx++; if (idx < queue.length) show(); else report();
-      });
+  var P = window.Prep, esc = P.esc, main = document.getElementById('main'), PAGE = 'workstyles.html', W = null, LP = {};
+  var PART = {
+    pairs: { name: 'Choose between two statements', one: 'pair', of: 'pairs', log: 'Work styles practice, part 1 (forced choice)' },
+    rate: { name: 'Rate statements about you', one: 'statement', of: 'statements', log: 'Work styles practice, part 2 (ratings)' }
+  };
+  P.ready(function () {
+    P.nav(PAGE);
+    W = window.WORKSTYLES;
+    if (!W) return;
+    W.lp.forEach(function (x) { LP[x.key] = x; });
+    addEventListener('popstate', draw);
+    main.addEventListener('click', function (e) {
+      var a = e.target.closest('a[data-v]');
+      if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault(); history.pushState(null, '', P.href(PAGE, a.getAttribute('data-v'))); draw();
     });
+    draw();
+  }, { need: ['workstyles'] });
+
+  function to(qs) { return 'href="' + esc(P.href(PAGE, qs)) + '" data-v="' + esc(qs) + '"'; }
+  function many(n, k) { return n + ' ' + (n === 1 ? PART[k].one : PART[k].of); }
+  function fold(name, n, html, open) { return '<details class="fold"' + (open ? ' open' : '') + '><summary>' + esc(name) + (n === '' ? '' : ' <span>' + n + '</span>') + '</summary>' + html + '</details>'; }
+  function dl(l) { return '<dl class="ex">' + l.map(function (x) { return '<dt>' + x[0] + '</dt><dd>' + x[1] + '</dd>'; }).join('') + '</dl>'; }
+  function put(html) {
+    main.innerHTML = html; window.scrollTo(0, 0);
+    var h = main.querySelector('h1'); h.tabIndex = -1; h.focus({ preventScroll: true });
+  }
+  function draw() {
+    var k = new URLSearchParams(location.search).get('part');
+    if (PART[k]) run(k); else home();
   }
 
-  function report() {
-    $('run').classList.add('hidden'); $('done').classList.remove('hidden');
-    if (!answers.length) { $('report').innerHTML = '<p>No answers recorded.</p>'; lastReport = ''; return; }
-    var avg = Math.round(answers.reduce(function (a, x) { return a + x.ms; }, 0) / answers.length / 100) / 10;
-    var slow = answers.filter(function (x) { return x.ms > 30000; }).length;
-    var h = '<h2 style="margin-top:0">' + (mode === 'pairs' ? 'Part 1 report' : 'Part 2 report') + '</h2>';
-    h += '<p><b>Pace:</b> ' + avg + ' seconds per item on average. ' + (slow ? slow + ' item(s) took over 30 seconds. Amazon advises candidates not to spend too long on any one question.' : 'No item took over 30 seconds.') + '</p>';
-    var text = (mode === 'pairs' ? 'Work styles practice, part 1 (forced choice)' : 'Work styles practice, part 2 (ratings)') + ', ' + P.today() + '. Pace ' + avg + ' s per item.\n';
-
-    if (mode === 'pairs') {
-      var lean = {}, against = [], tension = [];
-      answers.forEach(function (x) {
-        var ch = x.it[x.c], other = x.it[x.c === 'a' ? 'b' : 'a'];
-        if (ch.fit) lean[ch.lp] = (lean[ch.lp] || 0) + 1;
-        if (!ch.fit) against.push(x);
-        else if (other.fit) tension.push(x);
-      });
-      h += '<h3>Choices that work against a principle (' + against.length + ')</h3>';
-      if (against.length) {
-        h += '<table><tr><th>You chose</th><th>Principle</th><th>Note</th></tr>' + against.map(function (x) { var ch = x.it[x.c]; return '<tr><td>' + P.esc(ch.t) + '</td><td>' + P.esc(LP[ch.lp][0]) + '</td><td>' + P.esc(x.it.note) + '</td></tr>'; }).join('') + '</table>';
-        h += '<div class="feedback note">If a choice here is how you really work, do not hide it in the real survey. Think about when that habit helps and when it hurts, and prepare one example where you did the opposite.</div>';
-      } else h += '<p class="muted">None.</p>';
-      h += '<h3>Where two principles compete: your lean</h3>' + (tension.length ? '<table><tr><th>You chose</th><th>Over</th><th>Note</th></tr>' + tension.map(function (x) { var ch = x.it[x.c], o = x.it[x.c === 'a' ? 'b' : 'a']; return '<tr><td><b>' + P.esc(LP[ch.lp][0]) + '</b><br>' + P.esc(ch.t) + '</td><td><b>' + P.esc(LP[o.lp][0]) + '</b><br>' + P.esc(o.t) + '</td><td>' + P.esc(x.it.note) + '</td></tr>'; }).join('') + '</table>' : '<p class="muted">None answered.</p>');
-      h += '<h3>Principles you chose most often</h3><table>' + Object.keys(lean).sort(function (a, b) { return lean[b] - lean[a]; }).map(function (k) { return '<tr><td>' + P.esc(LP[k][0]) + '</td><td>' + lean[k] + '</td></tr>'; }).join('') + '</table>';
-      text += 'Choices against a principle:\n' + (against.map(function (x) { return '- ' + x.it[x.c].t + ' (' + LP[x.it[x.c].lp][0] + ')'; }).join('\n') || '- none') + '\nLeans:\n' + tension.map(function (x) { return '- chose ' + LP[x.it[x.c].lp][0] + ' over ' + LP[x.it[x.c === 'a' ? 'b' : 'a'].lp][0]; }).join('\n');
-    } else {
-      var byKey = {};
-      answers.forEach(function (x) { (byKey[x.it.k] = byKey[x.it.k] || {})[x.it.rev ? 'rev' : 'pos'] = x; });
-      var rows = [], conflicts = 0;
-      Object.keys(byKey).forEach(function (k) {
-        var p = byKey[k].pos, r = byKey[k].rev; if (!p || !r) return;
-        var pv = +p.c, rv = +r.c, gap = Math.abs(pv - (6 - rv)), status;
-        // A consistent person who rates the positive statement high rates the reverse statement low.
-        if (gap >= 2) { status = '<span style="color:var(--bad);font-weight:700">Inconsistent</span>'; conflicts++; }
-        else if (pv <= 2 && rv >= 4) status = '<span style="color:var(--warn);font-weight:700">Consistent, against the principle</span>';
-        else status = '<span style="color:var(--good);font-weight:700">Consistent</span>';
-        rows.push('<tr><td>' + P.esc(LP[p.it.lp][0]) + '</td><td>' + P.esc(p.it.t) + '<br><b>' + pv + '</b></td><td>' + P.esc(r.it.t) + '<br><b>' + rv + '</b></td><td>' + status + '</td></tr>');
-        text += '- ' + LP[p.it.lp][0] + ': positive ' + pv + ', reverse ' + rv + (gap >= 2 ? ' (inconsistent)' : '') + '\n';
-      });
-      var vals = answers.map(function (x) { return +x.c; });
-      var same = vals.length > 1 && vals.every(function (v) { return v === vals[0]; });
-      h += '<h3>Consistency check</h3><p>Each behavior appeared twice: once as a statement that fits a principle, and once as a statement that works against it. A person who answers honestly rates the two in opposite directions.</p>';
-      h += '<p><b>' + conflicts + ' of ' + rows.length + ' pairs are inconsistent.</b></p>';
-      if (same) h += '<div class="feedback bad">You gave the same rating to every statement. The reverse statements make that pattern contradictory. Read each statement before you rate it.</div>';
-      h += '<table><tr><th>Principle</th><th>Fits the principle</th><th>Works against it</th><th>Result</th></tr>' + rows.join('') + '</table>';
-      h += '<div class="feedback note">Inconsistent pairs are the main thing to fix. They usually come from rating fast without reading, or from choosing the answer that sounds good. Read the two statements again and decide which one is true for you.</div>';
+  // ------------------------------------------------------------ the two parts
+  function home() {
+    var ws = P.load().ws || {}, next = !ws.pairs || ws.rate ? 'pairs' : 'rate';
+    function row(k, i) {
+      var x = ws[k];
+      return '<li' + (x ? ' class="done"' : '') + '><a ' + to('part=' + k) + '><span class="tick"></span><span class="t"><b>' + PART[k].name + '</b><small>' + (x ? 'Last time: ' + esc(String(x.at).slice(0, 10)) + ', ' + esc(many(x.n, k)) + ', ' + esc(x.avg) + ' seconds each' : many(W[k].length, k) + ', about 3 minutes') + '</small></span><span class="m">Part ' + (i + 1) + '</span></a></li>';
     }
-    $('report').innerHTML = h;
-    lastReport = text + '\nPlease tell me what this pattern suggests and which Leadership Principle stories I should prepare.';
-    P.update(function (s) { s.ws = s.ws || {}; s.ws[mode] = { at: P.today(), n: answers.length, avg: avg }; });
-    if (P.record) P.record({ kind: 'ws-run', mode: mode, n: answers.length, avg: typeof avg === 'number' ? avg : undefined });
+    put('<div class="stepline"><a class="back" href="' + esc(P.href('behavioral.html', 'view=pick')) + '">Pick the best answer</a></div><h1>Work Styles practice</h1>' +
+      '<p class="lead">Only for people who take Amazon\'s online assessment, which asks how you like to work. Answer as you really are, and do not think long.</p>' +
+      '<ol class="rows2">' + ['pairs', 'rate'].map(row).join('') + '</ol><p><a class="btn primary big" ' + to('part=' + next) + '>Start part ' + (next === 'pairs' ? 1 : 2) + '</a></p>' +
+      fold('The 16 Leadership Principles', '', dl(W.lp.map(function (x) { return [esc(x.name), esc(x.text)]; })) + '<p class="muted small">The names are Amazon\'s, the short texts are not. <a href="' + esc(W.src) + '" target="_blank" rel="noopener">Read them at Amazon</a>.</p>') +
+      fold('More detail', '', '<ul class="pts"><li>These statements were written for practice. They are not Amazon\'s, and this site has no connection with Amazon.</li><li>The result shows which principle each answer fits, where two answers disagree, and how fast you were. It cannot predict your real result: Amazon does not publish how it scores.</li><li>Amazon tells candidates not to think too long about one question, and to be themselves.</li><li>The best preparation is one true story for each principle.</li><li>Take the real assessment alone, as Amazon asks.</li></ul>' +
+        '<p class="tools"><a class="btn" href="' + esc(P.href('behavioral.html', 'employer=amazon')) + '">My stories for Amazon</a><a class="btn" href="' + esc(P.href('learn.html', 'topic=lp')) + '">Questions about the principles</a></p>'));
+    document.title = 'Work Styles practice';
   }
 
-  function renderLast() {
-    var ws = P.load().ws || {}, h = '<h2 style="margin-top:0">Your last runs</h2>';
-    if (!ws.pairs && !ws.rate) h += '<p class="muted">No runs yet.</p>';
-    if (ws.pairs) h += '<p>Part 1: ' + P.esc(ws.pairs.at) + ', ' + ws.pairs.n + ' items, ' + ws.pairs.avg + ' seconds per item.</p>';
-    if (ws.rate) h += '<p>Part 2: ' + P.esc(ws.rate.at) + ', ' + ws.rate.n + ' items, ' + ws.rate.avg + ' seconds per item.</p>';
-    $('last').innerHTML = h;
+  // ------------------------------------------------------------ one statement, or two, on the screen
+  function run(k) {
+    var l = P.shuffle(W[k]), i = 0, had = [];
+    show();
+    function show() {
+      var it = l[i], at = Date.now(), opts, segs = l.map(function (x, n) { return '<i class="' + (n < i ? 'on' : n === i ? 'now' : '') + '"></i>'; }).join('');
+      opts = k === 'pairs' ? P.shuffle(['a', 'b']).map(function (c) { return [c, it[c].t]; }) : W.scale.map(function (s, n) { return [String(n + 1), s]; });
+      put('<div class="stepline"><button type="button" class="stop">Stop</button><span class="where">' + (i + 1) + ' of ' + l.length + '</span><span class="segs" aria-hidden="true">' + segs + '</span></div>' +
+        '<article class="q"><h1>' + (k === 'pairs' ? 'Which one is more like you?' : esc(it.t)) + '</h1>' + (k === 'pairs' ? '' : '<p class="hint">How much is this like you?</p>') + '<div id="opts">' +
+        opts.map(function (x) { return '<button type="button" class="opt" data-c="' + x[0] + '">' + esc(x[1]) + '</button>'; }).join('') + '</div></article>');
+      document.title = PART[k].name;
+      main.querySelector('.stop').onclick = function () { if (had.length) result(k, had); else { history.replaceState(null, '', P.href(PAGE)); home(); } };
+      document.getElementById('opts').onclick = function (e) {
+        var b = e.target.closest('[data-c]'), ms = Date.now() - at;
+        // The second tap of a double tap would answer the next statement unread.
+        if (!b || ms < 300) return;
+        had.push({ it: it, c: b.getAttribute('data-c'), ms: ms });
+        P.record({ kind: 'ws', mode: k, id: it.id || it.k, chosen: b.getAttribute('data-c'), secs: ms / 1000 });
+        i++;
+        if (i < l.length) show(); else result(k, had);
+      };
+    }
   }
 
-  $('goPairs').addEventListener('click', function () { start('pairs'); });
-  $('goRate').addEventListener('click', function () { start('rate'); });
-  $('quit').addEventListener('click', report);
-  $('back').addEventListener('click', function () { $('done').classList.add('hidden'); $('start').classList.remove('hidden'); renderLast(); });
-  $('copy').addEventListener('click', function () { if (lastReport) P.copyText(lastReport, this); });
-  renderLast();
-}, { need: ['workstyles'] });
+  // ------------------------------------------------------------ the result
+  function name(key) { return esc(LP[key].name); }
+  function result(k, had) {
+    var avg = Math.round(had.reduce(function (n, x) { return n + x.ms; }, 0) / had.length / 100) / 10, slow = had.filter(function (x) { return x.ms > 30000; }).length;
+    var r = k === 'pairs' ? choices(had) : ratings(had), other = k === 'pairs' ? 'rate' : 'pairs';
+    var text = PART[k].log + ', ' + P.today() + '. Pace ' + avg + ' s per item.\n' + r.text + '\nPlease tell me what this suggests and which Leadership Principle stories I should prepare.';
+    history.replaceState(null, '', P.href(PAGE));
+    P.update(function (s) { s.ws = s.ws || {}; s.ws[k] = { at: P.today(), n: had.length, avg: avg }; });
+    P.record({ kind: 'ws-run', mode: k, n: had.length, avg: avg });
+    put('<div class="stepline"><a class="back" ' + to('') + '>Work Styles practice</a><span class="where">Part ' + (k === 'pairs' ? 1 : 2) + '</span></div><div class="score"><h1>' + r.title + '</h1><p>' + r.line + '</p>' +
+      '<p class="muted">' + avg + ' seconds for each ' + PART[k].one + '. ' + (slow ? slow + ' took over 30 seconds: do not think so long.' : avg < 2 ? 'That is very fast: read before you tap.' : 'That is fast enough.') + '</p></div>' + r.html +
+      '<p class="tools"><a class="btn primary big" ' + to('part=' + other) + '>' + (k === 'pairs' ? 'Go on with part 2' : 'Do part 1') + '</a><button type="button" class="btn big" id="copy">Copy for feedback</button></p>');
+    document.title = r.title;
+    document.getElementById('copy').onclick = function () { P.copyText(text, this); };
+  }
+  // The notes speak of the first and the second statement, but here only the chosen one is left. The principle has its name before the note.
+  function note(x) {
+    var t = x.it.note.replace(/^Both are principles\.\s*/, '').replace(/^The second statement is/, 'This is').replace(/\bThe first reflects/, 'The other one reflects').replace(/\bThe second can/, 'Yours can');
+    var m = /^([^:.]{4,40}): (\w)(.*)$/.exec(t);
+    return esc(m && LP[x.ch.lp].name.indexOf(m[1]) >= 0 ? m[2].toUpperCase() + m[3] : t);
+  }
+  // Part 1: choices against a principle, choices between two principles, and the principles chosen most.
+  function choices(had) {
+    var lean = {}, against = [], between = [];
+    had.forEach(function (x) {
+      x.ch = x.it[x.c]; x.no = x.it[x.c === 'a' ? 'b' : 'a'];
+      if (x.ch.fit) lean[x.ch.lp] = (lean[x.ch.lp] || 0) + 1;
+      if (!x.ch.fit) against.push(x); else if (x.no.fit) between.push(x);
+    });
+    var most = Object.keys(lean).sort(function (a, b) { return lean[b] - lean[a]; });
+    return {
+      title: against.length ? against.length + ' of ' + had.length + ' go against a principle' : 'All ' + had.length + ' fit a principle',
+      line: against.length ? 'If that is how you really work, keep the answer. Prepare one story where you did the opposite.' : 'Now check that your stories show the same.',
+      html: (against.length ? fold('Against a principle', against.length, dl(against.map(function (x) { return [esc(x.ch.t), '<b>' + name(x.ch.lp) + '.</b> ' + note(x)]; })), true) : '') +
+        (between.length ? fold('Between two principles', between.length, dl(between.map(function (x) { return [name(x.ch.lp) + ' over ' + name(x.no.lp), 'You chose: ' + esc(x.ch.t) + (note(x) ? '<br>' + note(x) : '')]; }))) : '') +
+        (most.length ? fold('Principles you chose most', most.length, dl(most.map(function (q) { return [name(q), lean[q] + (lean[q] === 1 ? ' time' : ' times')]; }))) : ''),
+      text: 'Choices against a principle:\n' + (against.map(function (x) { return '- ' + x.ch.t + ' (' + LP[x.ch.lp].name + ')'; }).join('\n') || '- none') + '\nLeans:\n' + between.map(function (x) { return '- chose ' + LP[x.ch.lp].name + ' over ' + LP[x.no.lp].name; }).join('\n')
+    };
+  }
+  // Part 2: each behavior came twice, once as a statement that fits a principle and once the other way round. Somebody who
+  // reads both gives them opposite numbers.
+  function ratings(had) {
+    var by = {}, all = [], text = '', vals = had.map(function (x) { return +x.c; }), same = vals.length > 1 && vals.every(function (v) { return v === vals[0]; });
+    had.forEach(function (x) { (by[x.it.k] = by[x.it.k] || {})[x.it.rev ? 'rev' : 'pos'] = x; });
+    Object.keys(by).forEach(function (q) {
+      var p = by[q].pos, r = by[q].rev;
+      if (!p || !r) return;
+      var gap = Math.abs(+p.c - (6 - r.c));
+      all.push({ p: p, r: r, bad: gap >= 2, against: +p.c <= 2 && +r.c >= 4 });
+      text += '- ' + LP[p.it.lp].name + ': positive ' + p.c + ', reverse ' + r.c + (gap >= 2 ? ' (inconsistent)' : '') + '\n';
+    });
+    var bad = all.filter(function (x) { return x.bad; }), good = all.filter(function (x) { return !x.bad; });
+    function list(l) { return dl(l.map(function (x) { return [name(x.p.it.lp) + (x.bad || !x.against ? '' : ' (against it, both times)'), esc(x.p.it.t) + ' <b>' + x.p.c + '</b><br>' + esc(x.r.it.t) + ' <b>' + x.r.c + '</b>']; })); }
+    return {
+      title: !all.length ? 'Too few answers to compare' : bad.length ? bad.length + ' of ' + all.length + ' answers do not agree' : 'Your answers agree',
+      line: same ? 'You gave every statement the same number. Read each one before you tap.' : bad.length ? 'You rated the same habit twice, and the two do not match. Read both again and decide which one is true.' : 'Each habit came twice, in two forms. You rated both the same way.',
+      html: (bad.length ? fold('Answers that do not agree', bad.length, list(bad), true) : '') + (good.length ? fold('Answers that agree', good.length, list(good)) : ''),
+      text: text
+    };
+  }
+})();
 </script>
 </body>
 </html>

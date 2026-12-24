@@ -51,6 +51,7 @@
 // A mock interview: one question on a screen, answered out loud, with a clock. After "I have answered" come the points of a good
 // answer to tick, the common mistake and one question that they ask next, then "Not yet" or "Got it".
 // mock.html?set=3&<plan> | ?<plan>&n=5 | ?topic=dns,tls | ?refs=<ref>,<ref> | ?again=1 (the ones rated Not yet), with n=5 or 10.
+// Without any of these: the plan opened last, else the most asked questions of the job.
 // pick() of practice.js chooses the questions. A question rated Not yet comes back once at the end. The first rating counts: the
 // second one goes to the answer log as a repeat, so the question still comes back in 10 minutes.
 // The session is kept in this tab (sessionStorage), so a reload, or the way back from an answer, goes on where it was.
@@ -70,7 +71,7 @@
     plan = x.topics || x.refs || x.again ? null : x.set ? SP.here() : X.plan();
     // The second step of a set for an online test is a quick quiz.
     if (x.set && plan && A.plan(plan).test) { location.replace(X.quizHref({ set: x.set, plan: plan })); return; }
-    if (!plan && !x.set && !x.topics && !x.refs && !x.again) { location.replace(P.href('practice.html')); return; }
+    if (!plan && !x.set && !x.topics && !x.refs && !x.again && !X.pick(x, null)) { location.replace(P.href('practice.html')); return; }
     if (resume()) { A.load(refsOf(S.list), function () { if (S.done) end(true); else show(); }); return; }
     var c = X.pick(x, plan);
     if (!c || !c.refs.length) { nothing(); return; }
@@ -188,7 +189,7 @@
   // The one thing to do next: the next step of the plan, or the same choice again with other questions.
   function go(refs, topics) {
     var here = location.pathname.split('/').pop() + location.search, left = plan || x.refs ? 0 : X.rest(x, null, refs), names = X.names(x.topics || topics);
-    if (left) return X.card('Next', x.again ? 'More that you rated Not yet' : names, '', here, 'Again with ' + X.many(Math.min(left, x.n), x.again ? 'question' : 'new question'));
+    if (left) return X.card('Next', x.again ? 'More that you rated Not yet' : x.topics ? names : 'Most asked for my job', '', here, 'Again with ' + X.many(Math.min(left, x.n), x.again ? 'question' : 'new question'));
     return X.nextCard(plan || X.plan()) || (x.topics ? X.card('Next', names, '', here, 'Say them once more') : X.card('Next', 'More practice', '', P.href('practice.html'), 'Go to practice'));
   }
   function nothing() {

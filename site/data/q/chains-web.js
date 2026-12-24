@@ -354,7 +354,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "An expired token would stop the app from getting credentials. Here it got them, and the upload itself is denied.",
       "The sign-in page has done its job before the app uploads anything."
     ],
-    "s": "https://docs.aws.amazon.com/cognito/latest/developerguide/role-trust-and-permissions.html",
+    "s": "https://docs.aws.amazon.com/cognito/latest/developerguide/iam-roles.html#role-trust-and-permissions",
     "from": ["chains-web:chw-15"]
   },
   {

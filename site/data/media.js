@@ -1078,8 +1078,8 @@ window.MEDIA = {
   "ana-case": {
     "docs": [
       {
-        "title": "Capital One: 7 tips to ace your case interview",
-        "url": "https://www.capitalonecareers.com/7-tips-to-ace-your-case-interview-101"
+        "title": "Capital One: 4 tips to ace your case interview",
+        "url": "https://www.capitalonecareers.com/4-tips-to-ace-your-capital-one-case-interview-101-students"
       },
       {
         "title": "Capital One: cracking the business analyst interview",

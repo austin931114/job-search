@@ -338,7 +338,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Quick tickets are tempting, but a stopped front desk loses more every minute you wait.",
       "Tone is not impact. Ask about the effect, then set the priority."
     ],
-    "s": "https://blogs.bmc.com/impact-urgency-priority",
+    "s": "https://wiki.en.it-processmaps.com/index.php/Checklist_Incident_Priority",
     "from": [
       "dc-it-2026-12-23:its-10"
     ]

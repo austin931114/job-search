@@ -516,7 +516,7 @@
         "Send an agenda first. One Datadog candidate invented a company and gave each of the five people in the panel a role, duties and worries. Later they heard that this had set them apart (a personal blog, 2022, not linked because its address names a private person). GitLab's panel brief has the same parts: a scenario company, the title of each person who attends, and an agenda that you set in the first minutes. [[gl_panel]]"
       ],
       next: [
-        { q: "\"Can it do this?\" (It cannot.)", a: "\"Not today. What would you use it for?\" Then show the closest thing, or write it down for after." },
+        { q: "\"Can it do this?\" (It cannot.)", a: "\"No, it can't do that. What would you use it for?\" Then show the closest thing, or write it down for after." },
         { q: "\"Is this the version with the problem that our security team read about?\" (You have never heard of it.)", a: "\"I don't know that one, and I don't want to guess. I'll check today and write to you.\" Then go on with the demo. A staffing firm tells companies to ask about something that does not exist, to see who bluffs. [[kore1]]" },
         { q: "The screen freezes.", a: "Say so in one sentence, go to the backup, and keep talking about their task. Do not repair it in front of them." },
         { q: "\"Sorry, we only have ten minutes.\"", a: "Show the end result and the one job that hurts most. Offer the rest for another day." },

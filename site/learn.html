@@ -318,7 +318,7 @@ header.top { position: sticky; }
         // The first part alone is longer than the room: it is cut between two of its elements.
         list = nodes(p.html);
         while (list.length && (!some || lines(some + list[0].html) <= left)) some += list.shift().html;
-        open = head + some;
+        open = head + some; left -= lines(some) + 2;
         if (list.length) rest.push({ name: 'Read on', html: list.map(function (x) { return x.html; }).join('') });
         return;
       }

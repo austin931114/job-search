@@ -460,7 +460,7 @@ window.INTERVIEW.web = { id: "web", roles: ["support"], topic: "web", name: "Web
     cache_strat: { t: "ElastiCache: caching strategies", u: "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.html" },
     bl_cache: { t: "Amazon Builders Library: caching challenges", u: "https://builder.aws.com/content/3K9TeXp6strMiJ4vhakpRD7BQWO/caching-challenges-and-strategies" },
     ses_prod: { t: "SES: the sandbox and production access", u: "https://docs.aws.amazon.com/ses/latest/dg/request-production-access.html" },
-    ses_auth: { t: "SES: prove that a domain is yours", u: "https://docs.aws.amazon.com/ses/latest/dg/configure-identities.html" },
+    ses_auth: { t: "SES: prove that a domain is yours", u: "https://docs.aws.amazon.com/ses/latest/dg/creating-identities.html" },
     ses_dmarc: { t: "SES: DMARC", u: "https://docs.aws.amazon.com/ses/latest/dg/send-email-authentication-dmarc.html" },
     ses_rep: { t: "SES: bounces, complaints and reputation", u: "https://docs.aws.amazon.com/ses/latest/dg/monitor-sender-reputation.html" },
     ses_sup: { t: "SES: the suppression list", u: "https://docs.aws.amazon.com/ses/latest/dg/sending-email-suppression-list.html" },

@@ -2658,7 +2658,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Paris haute couture has its own week, in January and July.",
       "Resort is a pre-collection; these official weeks list Fall/Winter."
     ],
-    "s": "https://fhcm.paris/en/next-dates",
+    "s": "https://www.fhcm.paris/en/upcoming-seasons-and-previous-editions",
     "from": [
       "gaps-markets-2026-12-23:mkt-launchmetrics-3"
     ]

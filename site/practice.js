@@ -33,7 +33,8 @@
     var q = [x.set ? 'set=' + x.set : '', x.topics ? 'subjects=' + x.topics.join(',') : '', x.mode ? 'mode=' + x.mode : '', 'count=' + (x.n || 10), 'start=1'].filter(Boolean).join('&') + (x.plan ? SP.ctx(x.plan) : '');
     return P.href('quiz.html', q, roleOf(x.plan));
   }
-  function mockHref(o, n) { return P.href('mock.html', SP.ctx(o).slice(1) + '&n=' + (n || 5), roleOf(o)); }
+  // Without a plan: the most asked questions of this job.
+  function mockHref(o, n) { return P.href('mock.html', (o ? SP.ctx(o).slice(1) + '&' : '') + 'n=' + (n || 5), roleOf(o)); }
   // The next step of a plan: { set, what, title, line, href, label }. null: there is no plan. A plan that is done offers its
   // questions once more, mixed.
   function next(o) {
@@ -67,16 +68,22 @@
     });
     return refs.slice().sort(function (a, b) { return rank[a][0] - rank[b][0] || rank[a][1] - rank[b][1]; }).slice(0, n);
   }
+  // The most asked questions of this job, for a person without a plan: [refs]. None when no job is chosen.
+  function asked() {
+    var job = M.jobs().filter(function (j) { return j.role === P.role; })[0];
+    return job ? A().list({ job: job.id, kind: 'tech' }).map(function (x) { return x.ref; }) : [];
+  }
   // pick(x, o, now) -> { refs, set, older } or null. x: { set, topics, refs, again, n } from the address, o: the plan.
   //   a set    its questions, and up to 3 older ones of the same plan that are rated Not yet and due
   //   a plan   the set that waits for its mock interview, else the best of the sets learned so far, then of the ones after them
+  //   nothing  the most asked questions of the job
   function pick(x, o, now) {
     var n = x.n || 5, p, s, older, all, known;
     if (x.refs) return { refs: uniq(x.refs.map(A().moved)).filter(A().topicOf) };
     if (x.again) return { refs: uniq(A().due(now).concat(notYet(now))).slice(0, n) };
     if (x.topics) return { refs: best(SP.turns(x.topics.map(A().topic).filter(Boolean).map(function (t) { return t.core.concat(t.extra); })), n, now) };
     p = o && A().plan(o);
-    if (!p) return null;
+    if (!p) { all = x.set ? [] : asked(); return all.length ? { refs: best(all, n, now) } : null; }
     if (x.set) s = setOf(o, x.set);
     else if (n === 5 && p.next && p.next.what === 'mock') s = p.sets[p.next.set - 1];
     if (s) {
@@ -94,7 +101,7 @@
   function copy(o, more) { var x = {}, k; for (k in o) x[k] = o[k]; for (k in more) x[k] = more[k]; return x; }
   // How many questions the same choice still has that were not in this session.
   function rest(x, o, used) {
-    var all = x.topics ? flat(x.topics.map(A().topic).filter(Boolean).map(function (t) { return t.core.concat(t.extra); })) : x.again ? notYet() : o ? flat(A().plan(o).sets.map(function (s) { return s.refs; })) : [];
+    var all = x.topics ? flat(x.topics.map(A().topic).filter(Boolean).map(function (t) { return t.core.concat(t.extra); })) : x.again ? notYet() : o ? flat(A().plan(o).sets.map(function (s) { return s.refs; })) : asked();
     return uniq(all).filter(function (r) { return used.indexOf(r) < 0; }).length;
   }
 
@@ -181,20 +188,28 @@
   function typesOf(k) { return k.id.split(','); }
   function typeName(type) { return (TYPES.filter(function (k) { return typesOf(k).indexOf(type) >= 0; })[0] || {}).name || type; }
   function typeHref(k, n) { return P.href('scenarios.html', 'types=' + k.id + '&count=' + (n || 5) + '&start=1'); }
-  // kinds(items): [{ name, n, href }], each kind that has tasks. items: the tasks of data/scen/ to count, none before they are there.
+  // kinds(items): [{ id, name, n, href, live }], each kind that has tasks. items: the tasks of data/scen/ to count, none before they
+  // are there. live: a kind of case.html. An id can be in both, such as design.
   function kinds(items) {
-    var K = A().KINDS || {}, out = Object.keys(K).map(function (k) { return { id: k, name: K[k], n: A().cases({ kind: k }).length, href: A().href['case']({ kind: k, n: k === 'fault' ? 5 : 3 }) }; });
+    var K = A().KINDS || {}, out = Object.keys(K).map(function (k) { return { id: k, live: true, name: K[k], n: A().cases({ kind: k }).length, href: A().href['case']({ kind: k, n: k === 'fault' ? 5 : 3 }) }; });
     TYPES.forEach(function (k) { out.push({ id: k.id, name: k.name, n: (items || []).filter(function (x) { return typesOf(k).indexOf(x.type) >= 0; }).length, href: typeHref(k) }); });
     return out.filter(function (k) { return k.n; });
   }
 
-  // The list of the kinds, for practice.html and scenarios.html: the first 6, and the others closed. isDone(id): whether a task of
-  // data/scen/ is done. ask.js knows it for the others.
-  function kindList(items, isDone) {
+  // The last result of each task of data/scen/ on every device: { id: { got, max, at } }. log: the answers that Prep.answers gives.
+  // state.scen.since: when the results were cleared on scenarios.html. Older answers stay in the log and do not count.
+  function taskResults(log) {
+    var s = P.load(), v = s.scen || {}, out = {}, k;
+    for (k in v.items || {}) if (Object.prototype.hasOwnProperty.call(v.items, k)) out[k] = v.items[k];
+    (log || s.log || []).forEach(function (e) { if (e && e.kind === 'scen' && e.id && e.max && !(v.since && String(e.at) < v.since)) out[e.id] = { got: e.got, max: e.max, at: e.at }; });
+    return out;
+  }
+  // The list of the kinds, for practice.html and scenarios.html: the first 6, and the others closed. done: what taskResults gives.
+  // ask.js knows it for the kinds of case.html.
+  function kindList(items, done) {
     var all = kinds(items);
     function side(k) {
-      var ids = (A().KINDS || {})[k.id] ? A().cases({ kind: k.id }) : (items || []).filter(function (x) { return typesOf(k).indexOf(x.type) >= 0; }).map(function (x) { return x.id; });
-      var n = ids.filter((A().KINDS || {})[k.id] ? function (r) { return A().state(r) !== 'new'; } : isDone || function () { return false; }).length;
+      var n = k.live ? A().cases({ kind: k.id }).filter(function (r) { return A().state(r) !== 'new'; }).length : items.filter(function (x) { return typesOf(k).indexOf(x.type) >= 0 && (done || {})[x.id]; }).length;
       return n ? n + ' of ' + k.n + ' done' : many(k.n, 'task');
     }
     function rows(l) { return '<ol class="rows2 two">' + l.map(function (k) { return '<li><a href="' + P.esc(k.href) + '"><span class="t"><b>' + P.esc(k.name) + '</b></span><span class="m">' + side(k) + '</span></a></li>'; }).join('') + '</ol>'; }
@@ -204,9 +219,7 @@
   // ------------------------------------------------------------ the search for a topic
   // The topics to offer before anything is typed: those of the plan from its next set on, else the most asked ones of the job.
   function offers(o, n) {
-    var p = o && A().plan(o), refs, job;
-    if (p) refs = flat(p.sets.slice(p.next ? p.next.set - 1 : 0).map(function (s) { return s.refs; }));
-    else { job = M.jobs().filter(function (j) { return j.role === P.role; })[0]; refs = job ? A().list({ job: job.id, kind: 'tech' }).map(function (x) { return x.ref; }) : []; }
+    var p = o && A().plan(o), refs = p ? flat(p.sets.slice(p.next ? p.next.set - 1 : 0).map(function (s) { return s.refs; })) : asked();
     return uniq(refs.map(A().topicOf)).filter(Boolean).slice(0, n || 4);
   }
   // topicField(box, { offer: [ids], only: function (id), none: text, on: function (id) }): the search of search.js for topics
@@ -240,6 +253,6 @@
   window.Practice = {
     plan: plan, setOf: setOf, next: next, card: card, nextCard: nextCard, quizHref: quizHref, mockHref: mockHref, pick: pick, best: best, rest: rest, notYet: notYet,
     brief: brief, sentence: sentence, leftOut: leftOut, keep: keep, day: day, sessions: sessions, results: results, many: many, uniq: uniq, short: short, names: names,
-    TYPES: TYPES, typeName: typeName, typeHref: typeHref, kinds: kinds, kindList: kindList, offers: offers, topicField: topicField
+    TYPES: TYPES, typeName: typeName, typeHref: typeHref, kinds: kinds, taskResults: taskResults, kindList: kindList, offers: offers, topicField: topicField
   };
 })();

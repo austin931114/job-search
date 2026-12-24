@@ -2212,7 +2212,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "title": "DOJ IT Investment Baseline Management Guide",
-        "url": "https://www.justice.gov/media/736701/dl",
+        "url": "https://www.justice.gov/jmd/file/705791/dl",
         "why": "PMB definition, contingency reserve and management reserve, total allocated budget, TCPI"
       },
       {

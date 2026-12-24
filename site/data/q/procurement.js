@@ -541,7 +541,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Leaving the scope open until award invites a change order and makes the bids hard to compare.",
       "Each bidder would then assume a different scope, so the bids would not be level."
     ],
-    "s": "https://jobs.bechtel.com/us/en/job/302202/Supply-Chain-Specialist",
+    "s": "https://www.acquisition.gov/far/52.214-6",
     "from": [
       "supply-2026-12-23:pr-16"
     ]
@@ -575,7 +575,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Leveled, A is $1,285,000 and B is $1,320,000, so A is still lower.",
       "Leveled, they differ by $35,000."
     ],
-    "s": "https://jobs.bechtel.com/us/en/job/302202/Supply-Chain-Specialist",
+    "s": "https://www.adb.org/sites/default/files/bid-evaluation-procurement-guidance-note.pdf",
     "from": [
       "supply-2026-12-23:pr-17"
     ]

@@ -65,11 +65,11 @@
   });
 
   G.ideas.push(
-    { imp: "less", t: "Adtech: the money path carries a big fee stack",
+    { same: "industry#ad-money", imp: "less", t: "Adtech: the money path carries a big fee stack",
       d: "In the ANA benchmark for Q3 2026, transaction costs took 28.5% of programmatic spend before agency fees, and only 43.1% of spend reached a quality impression [[ad_digiday ad_fiducia]]. Programmatic buying reached $162.4 billion in 2025 by the IAB and PwC count [[ad_iab]]." },
-    { imp: "less", t: "Adtech: Google keeps AdX but must open up to Prebid",
+    { same: "industry#ad-new", imp: "less", t: "Adtech: Google keeps AdX but must open up to Prebid",
       d: "On September 2, 2026 the court in the US ad tech case rejected a sale of AdX. It ordered Prebid integrations, AdX bids into rival ad servers, published auction rules and bid data for publishers, under a court-appointed monitor for six years [[ad_techcrunch ad_adx_remedy]]. None of it applies until the judge signs a final judgment [[ad_adx_judgment]], and Google says it will appeal after that [[ad_goog10q]]." },
-    { imp: "less", t: "Adtech: cookies stayed, so privacy runs on laws and signals",
+    { same: "industry#ad-new", imp: "less", t: "Adtech: cookies stayed, so privacy runs on laws and signals",
       d: "Google decided on April 22, 2025 to keep third-party cookies in Chrome [[ad_ps_apr25]], and on October 17, 2025 it said it would retire most of the tools it had built to replace them [[ad_privsandbox]]. MultiState counted 24 states with comprehensive privacy laws on October 28, 2026, counting Florida's narrow one [[ad_mstate]], and ad requests carry each user's choices as GPP or TCF strings [[ad_gpp ad_tcf23]]." }
   );
 
@@ -230,21 +230,21 @@
   );
 
   G.practice.push(
-    { level: "medium", imp: "less", q: "Adtech: A site earned $1,260 yesterday from 840,000 impressions. It sent 1,050,000 ad requests and had 300,000 pageviews. Work out eCPM, fill rate and page RPM.",
+    { at: "ind-ad", level: "medium", imp: "less", q: "Adtech: A site earned $1,260 yesterday from 840,000 impressions. It sent 1,050,000 ad requests and had 300,000 pageviews. Work out eCPM, fill rate and page RPM.",
       a: "eCPM = 1,260 / 840,000 x 1,000 = **$1.50**. Fill rate = 840,000 / 1,050,000 = **80%**. Page RPM = 1,260 / 300,000 x 1,000 = **$4.20**. Page RPM is higher than eCPM because the site showed 2.8 ads per pageview (840,000 / 300,000)." },
-    { level: "medium", imp: "less", q: "Adtech: The ad server counts 1,250,000 impressions for a deal last week, the buyer's report counts 1,150,000, and the buyer asks for a credit. What do you do?",
+    { at: "ind-ad", level: "medium", imp: "less", q: "Adtech: The ad server counts 1,250,000 impressions for a deal last week, the buyer's report counts 1,150,000, and the buyer asks for a credit. What do you do?",
       a: "The gap is 100,000, or 8% of the ad server's count. Before agreeing to anything, ask which count the contract bills on and what gap it allows. Then find the cause: line up time zones and dates, compare by deal and creative hour by hour, check where each side counts, and match log rows for one hour. Size any credit only on what you confirm, and write up what is confirmed and what is not, as Freestar's posting asks [[ad_freestar_job]]." },
-    { level: "medium", imp: "less", q: "Adtech: Last month Meta reported $50,000 in sales from $10,000 of ad spend, Google reported $40,000 from $8,000, and Shopify shows $70,000 of online sales in total. How do you report ROAS?",
+    { at: "ind-ad", level: "medium", imp: "less", q: "Adtech: Last month Meta reported $50,000 in sales from $10,000 of ad spend, Google reported $40,000 from $8,000, and Shopify shows $70,000 of online sales in total. How do you report ROAS?",
       a: "Each platform's own ROAS is 5.0 (50,000 / 10,000 and 40,000 / 8,000), but together they claim $90,000 of a $70,000 total, so they count some orders twice. Show those as platform-reported. Add a blended figure from the warehouse: 70,000 / 18,000 = about 3.9, which still includes sales that would have happened without ads. Then pick one written rule for the warehouse view, such as last click on UTM-tagged Shopify orders (UTM tags are labels added to ad links), and keep it the same every month. BaubleBar's posting asks for consistent metric definitions [[ad_baublebar_job]]." },
-    { level: "easy", imp: "less", q: "Adtech: An advertiser pays $10.00 per 1,000 impressions. The DSP keeps 15%, and the SSP keeps 15% of what is left. What reaches the publisher?",
+    { at: "ind-ad", level: "easy", imp: "less", q: "Adtech: An advertiser pays $10.00 per 1,000 impressions. The DSP keeps 15%, and the SSP keeps 15% of what is left. What reaches the publisher?",
       a: "$10.00 x 0.85 = $8.50 after the DSP, and $8.50 x 0.85 = about $7.23 after the SSP. This is an illustration, not industry data. The ANA benchmark put transaction costs at 28.5% of programmatic spend in Q3 2026, before agency fees [[ad_digiday]]." },
-    { level: "medium", imp: "less", q: "Adtech: What did the court order Google to do in September 2026, and why would an SSP or a Prebid-based company care?",
+    { same: "industry#ad-new", level: "medium", imp: "less", q: "Adtech: What did the court order Google to do in September 2026, and why would an SSP or a Prebid-based company care?",
       a: "No sale of AdX. Instead: AdX and DFP integrations with Prebid, AdX bids into rival publisher ad servers on functionally equivalent terms, published rules for how DFP picks a winner, bid data for publishers, and a court-appointed monitor for six years [[ad_adx_remedy ad_doj]]. That could let Prebid setups and rival exchanges compete with Google's demand on more equal terms, once the judge signs the final judgment; Google says it will appeal then [[ad_goog10q]]." },
-    { level: "hard", imp: "less", q: "Adtech: A publisher reports that an ad on its site sends phones to a fake virus warning. What do you do?",
+    { at: "ind-ad", level: "hard", imp: "less", q: "Adtech: A publisher reports that an ad on its site sends phones to a fake virus warning. What do you do?",
       a: "Collect the page address, device, location, time and a screenshot or a HAR capture, the browser's record of network calls. Reproduce it with DevTools or a proxy, follow the redirect chain through the ad code to the creative and the buyer, block the creative or its domain, and tell the SSP or DSP that served it. Record the case and check for false positives, which Confiant's posting names [[ad_confiant_job]]. In 2025 Confiant saw forced redirects using stolen Adobe and Google creatives hijack 59 million sessions [[ad_maq]]." },
-    { level: "easy", imp: "less", q: "Adtech: Did Google get rid of third-party cookies?",
+    { same: "industry#ad-new", level: "easy", imp: "less", q: "Adtech: Did Google get rid of third-party cookies?",
       a: "No. On April 22, 2025 Google decided to keep third-party cookies in Chrome [[ad_ps_apr25]], and on October 17, 2025 it said it would retire most of the tools meant to replace them, such as Topics and Protected Audience [[ad_privsandbox]]. Privacy now depends on state laws, consent strings such as GPP and TCF, and signals like GPC." },
-    { level: "medium", imp: "less", q: "Adtech: How do you use an AI coding tool on revenue data without sharing a wrong number?",
+    { at: "ind-ad", level: "medium", imp: "less", q: "Adtech: How do you use an AI coding tool on revenue data without sharing a wrong number?",
       a: "Let it draft the SQL or the script, then check the result against a known total, check row counts and the grain of each join, test on a small date range, keep customer data out of tools that are not approved, and say what you confirmed. Freestar's posting asks for this habit [[ad_freestar_job]]. Do not use AI in a Bold Orange interview: its posting says AI is not welcome there [[ad_boldorange_job]]." }
   );
 })();

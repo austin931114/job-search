@@ -262,7 +262,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Some questions are barred before an offer, such as those about a disability.",
       ""
     ],
-    "s": "https://www.justice.gov/crt/page/file/1080256/download",
+    "s": "https://www.justice.gov/crt/media/961626/dl",
     "from": ["quiz-2026-12-24:hro-11"]
   },
   {

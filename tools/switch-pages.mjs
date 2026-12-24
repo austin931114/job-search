@@ -71,7 +71,7 @@ fs.readdirSync(SITE).filter((f) => f.endsWith('.html') && f !== 'home.html' && !
 
 // ---------------------------------------------------------------- write
 // An old page that git does not have in this form would be lost.
-const loose = [...out.keys()].length ? execFileSync('git', ['status', '--porcelain', '--', ...out.keys()], { cwd: ROOT, encoding: 'utf8' }).trim() : '';
+const loose = [...out.keys()].length ? execFileSync('git', ['status', '--porcelain', '--', ...out.keys()], { cwd: ROOT, encoding: 'utf8' }).trimEnd() : '';
 if (WRITE && loose) stop('Nothing changed. Commit these files first, or their last changes are mixed with the switch:\n' + loose);
 if (WRITE) out.forEach((text, rel) => fs.writeFileSync(path.join(ROOT, rel), text));
 console.log((says.length ? (WRITE ? 'Done:' : 'It would do this (add --write to do it):') : 'Nothing left to do.') + says.map((s) => '\n  ' + s).join(''));

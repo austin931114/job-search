@@ -478,7 +478,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "",
       "A webhook can still get lost, and Shopify tells apps not to rely on getting them."
     ],
-    "s": "https://shopify.dev/docs/apps/build/webhooks/best-practices",
+    "s": "https://shopify.dev/docs/apps/build/webhooks#implement-reconciliation-jobs",
     "from": ["quiz-2026-12-24:talk-20"]
   },
   {

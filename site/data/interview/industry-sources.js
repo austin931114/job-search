@@ -40,7 +40,7 @@ window.INTERVIEW = window.INTERVIEW || {};
       { id: "build", title: "Construction and engineering" }
     ],
     ideas: [
-      { imp: "more", t: "Business first, then one number, one change and one rule", d: "Most saved postings name customers, data and AI, about a third name risk or outcomes, and only about 1 in 8 names a law, a standard or a regulator, most often HIPAA. Show that you understand how the employer earns its money. A rule counts when you can say what it changes in your daily work. [[count]]" }
+      { same: "industry#answer", imp: "more", t: "Business first, then one number, one change and one rule", d: "Most saved postings name customers, data and AI, about a third name risk or outcomes, and only about 1 in 8 names a law, a standard or a regulator, most often HIPAA. Show that you understand how the employer earns its money. A rule counts when you can say what it changes in your daily work. [[count]]" }
     ],
     topics: [],
     practice: [],

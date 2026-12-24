@@ -90,7 +90,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Fifty emails a day is far below the 5,000 per week per mailbox cap.",
       ""
     ],
-    "s": "https://support.outreach.io/hc/en-us/articles/205022518",
+    "s": "https://support.outreach.io/support/solutions/articles/159000426349",
     "from": [
       "solutions-prep:pa-03"
     ]
@@ -121,7 +121,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "The Integration license lacks access to objects that Outreach needs from the start.",
       "Outreach states it is not an Apex application; it uses OAuth and the REST API."
     ],
-    "s": "https://support.outreach.io/hc/en-us/articles/204659768",
+    "s": "https://support.outreach.io/support/solutions/articles/159000426014",
     "from": [
       "solutions-prep:pa-04"
     ]

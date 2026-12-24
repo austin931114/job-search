@@ -182,7 +182,7 @@
         { do: "\"And nobody else?\"", tells: "So far, the code lets this app in. It doesn't keep out other roles in the account that already have broad rights to S3. If \"nobody else\" is meant strictly, you need a bucket policy that denies everybody except this role and the people who look after the bucket. Say so, even if you don't write it. [[iam-eval]]" },
         { do: "Say what's missing", tells: "\"New buckets are private and encrypted by default. I'd still ask who else needs it, if old versions of files should be kept, and where the state lives.\" [[a-s3enc a-s3bpa]]" }
       ],
-      fix: "Write it again a week later, with nothing open. In one report, a task like this one was the first exercise, for another cloud. [[e-taro]]" },
+      fix: "Write it again a week later, with nothing open. In one report, a task like this one came first, for another cloud. [[e-taro]]" },
 
     // ------------------------------------------------------------ small scripts
     { id: "sc-gap", group: "tasks", imp: "more", title: "The longest silence in a log",

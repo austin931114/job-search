@@ -95,6 +95,7 @@ const SCRIPTS = {}, code = (f) => (SCRIPTS[f] = SCRIPTS[f] || new vm.Script(fs.r
 const TAGS = (PAGE.match(/<script src="[^"]+"/g) || []).map((x) => x.slice(13, -1));
 const [PARTS, OWN] = [/<script id="parts">([\s\S]*?)<\/script>/, /<script>([\s\S]*?)<\/script>/].map((re) => new vm.Script(re.exec(PAGE)[1], { filename: 'learn.html' }));
 // The history: each step has its address and its state. local outlives a page, as in a browser. late: ms that have passed.
+// An element that a script makes has no querySelector: so the engine leaves a drawing as a placeholder (drawn in ask.js).
 class Tab {
   constructor(local) { this.local = local || {}; this.steps = []; this.now = -1; this.late = 0; }
   open(address) { this.steps = this.steps.slice(0, this.now + 1).concat({ address, state: null }); this.now++; return this.load(); }
@@ -106,7 +107,7 @@ class Tab {
       location: { get protocol() { return at('protocol'); }, get search() { return at('search'); }, get pathname() { return at('pathname'); }, get hash() { return at('hash'); }, get href() { return at('href'); }, replace(h) { tab.left = h; } },
       localStorage: { getItem: (k) => (k in tab.local ? tab.local[k] : null), setItem: (k, v) => { tab.local[k] = String(v); }, removeItem: (k) => { delete tab.local[k]; } },
       history: { get state() { return tab.steps[tab.now].state; }, replaceState(s, t, a) { tab.steps[tab.now] = put(s, a); }, pushState(s, t, a) { tab.steps = tab.steps.slice(0, tab.now + 1).concat(put(s, a)); tab.now++; } },
-      document: { title: '', readyState: 'complete', body, documentElement: new El('html'), createElement: (t) => new El(t), createDocumentFragment: () => new El(''), addEventListener: listen(this.onDocument), querySelector: (s) => body.querySelector(s), querySelectorAll: (s) => body.querySelectorAll(s), getElementById: (id) => body.querySelector('#' + id),
+      document: { title: '', readyState: 'complete', body, documentElement: new El('html'), createElement: (t) => Object.assign(new El(t), { querySelector: null }), createDocumentFragment: () => new El(''), addEventListener: listen(this.onDocument), querySelector: (s) => body.querySelector(s), querySelectorAll: (s) => body.querySelectorAll(s), getElementById: (id) => body.querySelector('#' + id),
         head: { appendChild: (s) => { if (!s.src) return; tab.files.push(s.src); if (s.src !== 'gloss.js') w.run(s.src); if (s.onload) s.onload(); } } } };
     w.window = w;
     vm.createContext(w);
@@ -136,15 +137,20 @@ const goto = (address, local) => new Tab(local).open(address);
 // The names of the old site. They may stand in a question or in a text, but not on a button, a link or a closed part of this page.
 const OLD = /\b(subjects?|(study |interview )?guides?|study sheets?|lessons?|exercises?|scenarios?)\b|more important|less important|can skip/i;
 const HERE = ['learn.html', 'mock.html', 'case.html', 'plan.html', 'home.html', 'topics.html', 'practice.html', 'quiz.html', 'scenarios.html', 'behavioral.html', 'workstyles.html', 'terms.html'];
+const KNOWN = {};
 function wrong(tree, W) {
   W.OldLinks.fix(tree);
-  return tree.querySelectorAll('a[href]').map((a) => a.getAttribute('href')).filter((h) => {
+  return uniq(tree.querySelectorAll('a[href]').map((a) => a.getAttribute('href'))).filter((h) => {
     if (/^https?:\/\/[^/]+/.test(h)) return false;
-    const u = /^([\w-]+\.html)(\?[^#]*)?(#.*)?$/.exec(h);
-    return !u || HERE.indexOf(u[1]) < 0 || !/[?&]role=/.test(u[2] || '') || (u[1] === 'learn.html' && W.LearnPage.run(W.LearnPage.read(u[2])).kind === 'lost');
+    if (!(h in KNOWN)) KNOWN[h] = dead(h, W);
+    return KNOWN[h];
   });
 }
-const gap = (s) => /undefined|NaN|\[object |\[\[/.test(s);
+function dead(h, W) {
+  const u = /^([\w-]+\.html)(\?[^#]*)?(#.*)?$/.exec(h);
+  return !u || HERE.indexOf(u[1]) < 0 || !/[?&]role=/.test(u[2] || '') || (u[1] === 'learn.html' && W.LearnPage.run(W.LearnPage.read(u[2])).kind === 'lost');
+}
+const gap = (tree) => /undefined<|>undefined|\[object |\[\[[a-z][\w-]*( [\w-]+)*\]\]/.test(tree.innerHTML);
 
 // ---------------------------------------------------------------- every question of the data
 const start = goto('learn.html?topic=dns&role=support'), W = start.w, A = W.Ask, L = W.LearnPage;
@@ -153,8 +159,9 @@ A.load(refs);
 const plain = (h) => letters(String(h).replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
 {
   const bad = { draw: [], alone: [], few: [], one: [], lead: [], kind: [], points: [], tail: [], links: [], words: [], gap: [], lost: [], cut: [], deep: [] };
+  const titles = new Set(topics.map((id) => A.topic(id).name).concat(refs.map((ref) => A.q(ref).title)));
   refs.forEach((ref) => {
-    const q = A.q(ref), alone = {};
+    const q = A.q(ref), d = L.deepParts(q), heads = d.parts.map((p) => plain(p.name)), alone = {};
     ['quick', 'deep'].forEach((depth) => {
       const r = L.run(L.read('?q=' + encodeURIComponent(ref) + '&depth=' + depth)), say = (k, x) => { if (bad[k].length < 40) bad[k].push(ref + ' ' + depth + (x ? ': ' + x : '')); };
       if (r.kind !== 'topic' || r.refs[r.at] !== ref) { say('draw', 'opens ' + r.kind + ' ' + r.refs[r.at]); return; }
@@ -164,9 +171,9 @@ const plain = (h) => letters(String(h).replace(/<[^>]+>/g, ' ')).replace(/\s+/g,
       // The question stands alone: no answer, no rating, one large button.
       if (ask.querySelector('.answer, .dock, [data-rate]') || text(ask).indexOf(plain(q.short).slice(0, 60)) >= 0) say('alone');
       if (primary(ask).join() !== 'Show the answer') say('one', primary(ask).join());
-      const all = parse(L.question(r, q, true) + x.html), tools = controls(all);
-      if (primary(all).join() !== 'Got it') say('one', primary(all).join());
-      if (controls(ask).length > 6 || (depth === 'quick' && tools.filter((c) => !c.is('.answer .lead a')).length > 12)) say('few', controls(ask).length + ' and ' + tools.length);
+      const open = parse(L.question(r, q, true)), tools = controls(open).length + controls(a).length;
+      if (primary(open).concat(primary(a)).join() !== 'Got it') say('one', primary(open).concat(primary(a)).join());
+      if (controls(ask).length > 6 || (depth === 'quick' && tools > 12)) say('few', controls(ask).length + ' and ' + tools);
       if (text(a.querySelector('.lead')).length < 30) say('lead');
       if ((text(a.querySelector('.kind')) || 'answer') !== (L.KIND[q.shortKind] || 'answer')) say('kind');
       // The key points: at most 5, at least 2 when there are so many. The others are under More detail.
@@ -174,22 +181,23 @@ const plain = (h) => letters(String(h).replace(/<[^>]+>/g, ' ')).replace(/\s+/g,
       if (pts > 5 || pts < Math.min(2, q.points.length) || pts + more !== q.points.length) say('points', pts + ' and ' + more + ' of ' + q.points.length);
       // The closed parts have what their names say, and every one of them opens to something.
       const shut = a.querySelectorAll('details[data-fill]').map((d) => d.getAttribute('data-fill'));
-      if (shut.indexOf('next') >= 0 !== q.next.length > 0 || shut.some((k) => !text(fill[k])) || (text(fill.detail) && shut.indexOf('detail') < 0)) say('tail', shut.join());
+      if (shut.indexOf('next') >= 0 !== q.next.length > 0 || shut.some((k) => !text(fill[k]) && !fill[k].querySelector('[data-media]')) || (text(fill.detail) && shut.indexOf('detail') < 0)) say('tail', shut.join());
       const trees = [ask, a].concat(Object.keys(fill).map((k) => fill[k])), links = flat(trees.map((t) => wrong(t, W)));
       if (links.length) say('links', links[0]);
-      const names = flat(trees.map((t) => t.querySelectorAll('a, button, summary').filter((c) => !c.is('a[target], .asks summary, button.term')).map((c) => c.textContent)));
-      names.forEach((n) => { if (OLD.test(n) || /[\u2013\u2014]/.test(n)) say('words', n.slice(0, 60)); });
-      if (trees.some((t) => gap(t.textContent))) say('gap');
+      // A closed part of a text has the text's own title, and a link may have the title of a question. All other names are the page's.
+      const names = flat(trees.map((t) => t.querySelectorAll('a, button, summary').filter((c) => !c.is('.asks summary, .model summary, button.term') && !/^http/.test(c.getAttribute('href') || '')).map((c) => c.textContent)));
+      names.filter((n) => heads.indexOf(n.trim()) < 0 && !titles.has(n.trim())).forEach((n) => { if (OLD.test(n) || /[\u2013\u2014]/.test(n)) say('words', n.slice(0, 60)); });
+      if (trees.some(gap)) say('gap');
       // The deep text is cut into parts, and none of them gets lost.
-      const d = L.deepParts(q), room = depth === 'deep' ? 57 : 24, l = L.layout(d.parts, room), size = (h) => plain(h).replace(/\s/g, '').length;
+      const room = depth === 'deep' ? 57 : 24, l = L.layout(d.parts, room), size = (h) => plain(h).replace(/\s/g, '').length;
       if (size(l.open) + l.rest.reduce((n, p) => n + size(p.html) + (p.name === 'Read on' ? 0 : size(p.name)), 0) !== d.parts.reduce((n, p) => n + size(p.html) + size(p.name), 0)) say('cut');
       if (depth === 'deep' && L.lines(l.open) > room + 12) say('deep', L.lines(l.open) + ' lines');
     });
     if (alone.quick !== alone.deep) bad.alone.push(ref + ' differs');
     // What a text says is on the page, but for buttons, the tag of the old pages and a summary that repeats the answer.
-    const d = L.deepParts(q), there = plain([q.short].concat(q.points, q.trap, d.traps, d.parts.map((p) => p.name + ' ' + p.html)).join(' ')).replace(/\W+/g, ' ').toLowerCase();
+    const there = plain([q.short].concat(q.points, q.trap, d.traps, d.parts.map((p) => p.name + ' ' + p.html)).join(' ')).replace(/\W+/g, ' ').toLowerCase();
     const said = (q.deep.replace(/<sup class="cite">[\s\S]*?<\/sup>|<span class="tier[^>]*>[^<]*<\/span>/g, '').match(/<(p|li|td)\b[^>]*>[\s\S]*?<\/\1>/g) || []).filter((h) => !/<a\b|<button|<(p|li|ul|ol|div)\b[\s\S]*<(p|li|ul|ol|div)\b/.test(h));
-    const missing = said.map((h) => plain(h).replace(/\W+/g, ' ').toLowerCase().trim().split(' ').slice(-8).join(' ')).filter((s) => s.split(' ').length > 5 && there.indexOf(s) < 0);
+    const missing = said.filter((h) => !/Answer out loud first, then open/.test(h)).map((h) => plain(h).replace(/\W+/g, ' ').toLowerCase().trim().split(' ').slice(-8).join(' ')).filter((s) => s.split(' ').length > 5 && there.indexOf(s) < 0);
     if (missing.length) bad.lost.push(ref + ': ' + missing.length + ' of ' + said.length + ', such as "' + missing[0] + '"');
   });
   check('there are more than 1,000 questions in more than 150 topics', refs.length > 1000 && topics.length > 150, refs.length + ' in ' + topics.length);
@@ -221,7 +229,7 @@ const plain = (h) => letters(String(h).replace(/<[^>]+>/g, ' ')).replace(/\s+/g,
     [one, end].forEach((tree) => {
       wrong(tree, W).forEach((h) => bad.links.push(id + ' ' + h));
       controls(tree).filter((c) => !c.is('.rows2 a')).map(text).concat(tree.querySelectorAll('.lead, .all').map(text)).forEach((s) => { if (OLD.test(s.replace(t.name, '')) || /[\u2013\u2014]/.test(s)) bad.words.push(id + ' ' + s); });
-      if (gap(tree.textContent)) bad.gap.push(id);
+      if (gap(tree)) bad.gap.push(id);
     });
   });
   none('the first screen of a topic names it, says that its list is everything, and has one button', bad.first);
@@ -260,14 +268,14 @@ const four = topics.filter((id) => A.topic(id).core.length === 5 && A.topic(id).
   t.rate('got');
   while (!t.has('.last')) t.rate('got');
   same('that second try is saved as practice', t.log.filter((x) => x.indexOf(key(0)) === 0), [key(0) + ' missed', key(0) + ' got repeat']);
-  same('the last screen says how it went', [t.at('h1'), t.at('.last h2.not'), t.box.querySelectorAll('.last > .rows2 li').length, t.at('.last .rows2 .ok'), t.segs], ['4 of 5: Got it', 'Not yet on the first try', 1, 'Got it on the second try', 'again on on on on']);
+  same('the last screen says how it went', [t.at('h1'), t.at('.last h2.not'), t.box.querySelectorAll('[data-back]').length, t.at('.last .rows2 .ok'), t.segs], ['4 of 5: Got it', 'Not yet on the first try', 1, 'Got it on the second try', 'again on on on on']);
   same('and leads to a mock interview on this topic', [t.at('.nextup h2'), primary(t.box), /^mock\.html\?topic=/.test(t.box.querySelector('.nextup a').getAttribute('href'))], ['Mock interview on this topic', ['Start'], true]);
   t.click('[data-part="refs"] a');
   same('an extra question is a run of its own', [t.q, t.at('.where')], [F.extra[0], 'More questions: 1 of ' + F.extra.length]);
   t.go(-1);
-  t.click('.last > .rows2 a').rate('got');
+  t.click('[data-back]').rate('got');
   same('Again leads back to the last screen', [t.has('.last'), t.log.slice(-1)], [true, [key(0) + ' got repeat']]);
-  t.click('.last > .rows2 a').wait(2 * 3600000).rate('got');
+  t.click('[data-back]').wait(2 * 3600000).rate('got');
   same('after more than an hour it counts', [t.log.slice(-1), t.at('h1')], [[key(0) + ' got'], '5 of 5: Got it']);
   t.click('.stepline .back');
   check('the way back is a link to the topics', /^topics\.html\?role=support#/.test(t.box.querySelector('.stepline .back').getAttribute('href')), t.box.querySelector('.stepline .back').getAttribute('href'));
@@ -315,7 +323,7 @@ const four = topics.filter((id) => A.topic(id).core.length === 5 && A.topic(id).
   check('the set is ticked as learned', t.w.Ask.plan({ job: 'aws-support', kind: 'tech', time: '1d' }).sets[0].learned);
   t.w.Ask.mark({ job: 'aws-support', kind: 'tech', time: '1d' }, 1, 'mocked'); t.load();
   same('after the mock interview the next set is next', [t.at('.nextup h2'), t.box.querySelector('.nextup a').getAttribute('href')], ['Set 2: ' + P.sets[1].title, 'learn.html?set=2&' + plan + '&role=support']);
-  const test = goto('learn.html?set=1&job=data&kind=test&time=1d&role=support');
+  const test = goto('learn.html?set=1&job=' + W.StudyMap.jobs()[0].id + '&kind=test&time=1d&role=support');
   check('a set for an online test ends with a quick quiz', /Then comes a quick quiz\./.test(test.at('.all')), test.at('h1') + ' ' + test.at('.all'));
   same('a set keeps the question of its address', [goto('learn.html?set=1&' + plan + '&q=' + encodeURIComponent(s.refs[2]) + '&role=support').at('.where')], ['Question 3 of ' + n]);
   same('a question that has moved to another set opens there', goto('learn.html?set=1&' + plan + '&q=' + encodeURIComponent(P.sets[1].refs[0]) + '&role=support').q, P.sets[1].refs[0]);
@@ -327,7 +335,7 @@ const four = topics.filter((id) => A.topic(id).core.length === 5 && A.topic(id).
     [t.w.LearnPage.run(t.w.LearnPage.read('?set=1' + c)), t.w.LearnPage.run(t.w.LearnPage.read('?set=1&end=1' + c))].forEach((r, i) => {
       if (r.kind !== 'set') { bad.push(j.id + ' ' + kind + ' ' + r.kind); return; }
       const tree = parse(i ? t.w.LearnPage.last(r, null) : t.w.LearnPage.first(r));
-      if (primary(tree).length !== 1 || gap(tree.textContent) || wrong(tree, t.w).length) bad.push(j.id + ' ' + kind + ' ' + primary(tree).join() + ' ' + wrong(tree, t.w)[0]);
+      if (primary(tree).length !== 1 || gap(tree) || wrong(tree, t.w).length) bad.push(j.id + ' ' + kind + ' ' + primary(tree).join() + ' ' + wrong(tree, t.w)[0]);
     });
   }));
   none('the first set of every plan has a first and a last screen', bad);

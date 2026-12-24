@@ -1110,7 +1110,7 @@ window.SCEN = (window.SCEN || []).concat([
     ],
     "best": 0,
     "worst": 3,
-    "src": "https://support.outreach.io/hc/en-us/articles/204659768",
+    "src": "https://support.outreach.io/support/solutions/articles/159000426014",
     "from": [
       "solutions-prep:j07"
     ]

@@ -38,6 +38,7 @@ class El {
   }
   get childNodes() { return this.kids; }
   get children() { return this.kids.filter((k) => k instanceof El); }
+  get options() { return this.querySelectorAll('option'); }
   get firstChild() { return this.kids[0] || null; }
   get lastElementChild() { return this.children[this.children.length - 1] || null; }
   get textContent() { return this.kids.map((k) => (k instanceof El ? k.textContent : k)).join(''); }
@@ -178,7 +179,7 @@ const HOUR = 3600000, DAY = 24 * HOUR, NOW = Date.now(), PLAN = 'job=aws-support
 const full = open('scenarios.html?role=support'), X = full.w.Practice, A = full.w.Ask, P = full.w.Prep, SP = full.w.StudyPlan;
 // A browser whose log has these ratings: { ref: 'got' or 'again' }, made ago (ms), and the marks of a plan.
 function rated(list, ago, change) {
-  const log = Object.keys(list).map((ref, i) => ({ v: 1, uid: 'u' + i + ref, at: new Date(NOW - (ago || HOUR)).toISOString(), kind: 'say', id: A.keyOf(ref), r: list[ref], role: 'support' })), s = { log };
+  const log = Object.keys(list).map((ref, i) => ({ v: 1, uid: 'u' + i + ref, at: new Date(NOW - (ago || HOUR)).toISOString(), kind: 'say', id: A.keyOf(ref), rate: list[ref], role: 'support' })), s = { log };
   if (change) change(s);
   return { local: { 'prepSite.v1': JSON.stringify(s) }, session: {} };
 }
@@ -199,8 +200,8 @@ same('a day', [X.day(P.today()), X.day('2026-03-04 10:00')], ['Today', 'Mar 4'])
 {
   const types = [].concat(...X.TYPES.map((k) => k.id.split(','))), all = full.w.SCEN, kinds = X.kinds(all);
   none('each type of task has one kind', all.map((x) => x.type).filter((t) => types.filter((y) => y === t).length !== 1));
-  same('the kinds hold every task once', kinds.filter((k) => !A.KINDS[k.id]).reduce((n, k) => n + k.n, 0), all.length);
-  check('the live ones come first', kinds.slice(0, 4).every((k) => A.KINDS[k.id] && /^case\.html\?/.test(k.href)), kinds.slice(0, 4).map((k) => k.name).join());
+  same('the kinds hold every task once', kinds.filter((k) => !k.live).reduce((n, k) => n + k.n, 0), all.length);
+  check('the live ones come first', kinds.slice(0, 4).every((k) => k.live && A.KINDS[k.id] === k.name && /^case\.html\?/.test(k.href)), kinds.slice(0, 4).map((k) => k.name).join());
   same('no two kinds have the same name', new Set(kinds.map((k) => k.name)).size, kinds.length);
 }
 
@@ -252,6 +253,17 @@ same('a day', [X.day(P.today()), X.day('2026-03-04 10:00')], ['Today', 'Mar 4'])
   same('three choices, and the mock interview is the main one', [t.all('h2').map(text).filter((h) => /Mock interview|Quick quiz|Tasks/.test(h)).length, t.all('.primary').map(text)], [3, ['Start']]);
   same('my results stay closed until they are opened', t.all('.results li').length, 0);
   t.body.querySelectorAll('details').forEach((d) => { d.open = true; });
+  const start = (x) => x.all('.go').map((a) => a.getAttribute('href'));
+  check('without a plan both buttons start with the whole job', /^mock\.html\?n=5&role=support/.test(start(t)[0]) && /^quiz\.html\?count=10&start=1&role=support/.test(start(t)[1]), start(t).join());
+  t.click('#mock [data-from="topic"]');
+  check('a topic has to be chosen first', t.one('#mock .go').getAttribute('aria-disabled') === 'true' && start(t)[0] === null);
+  t.click('#mock [data-topic]');
+  check('then Start opens it', /^mock\.html\?topic=[\w-]+&n=5/.test(start(t)[0]), start(t)[0]);
+  t.click('#mock [data-n="10"]');
+  check('10 questions', /[?&]n=10/.test(start(t)[0]), start(t)[0]);
+  const p = open('practice.html?' + PLAN + '&role=support');
+  check('with a plan both start with the plan', /^mock\.html\?job=aws-support&/.test(start(p)[0]) && /^quiz\.html\?count=10&start=1&job=aws-support&/.test(start(p)[1]), start(p).join());
+  check('a page without a job works too', open('practice.html?role=all').all('.go').length === 2);
   same('and have one line for each session, without the retries, the newest first', t.all('.results li').map(text), ['Mock interview Mar 5: DNS 4 of 6', 'Quick quiz Mar 4: DNS 7 of 10']);
 }
 
@@ -298,7 +310,10 @@ function mock(t, how, ticks) {
   same('without a tick no point is called missing', t.state.log.filter((e) => e.pts).length, 0);
   const no = look(open('mock.html?again=1&role=support'), 'mock, nothing to repeat');
   same('nothing rated Not yet', no.at('h1'), 'Nothing to repeat');
-  check('a mock without a plan goes to Practice', /^practice\.html/.test(open('mock.html?role=support').went || ''));
+  const job = open('mock.html?n=5&role=support'), top = A.list({ job: 'aws-support', kind: 'tech' }).slice(0, 5).map((y) => A.q(y.ref).ask);
+  check('without a plan: the most asked questions of the job', job.at('.where') === 'Question 1 of 5' && mock(job, 'g', 0).every((h) => top.some((ask) => h.includes(ask))), job.at('.where'));
+  check('then 5 new ones of these', /^Next Most asked for my job Again with 5 new questions$/.test(job.at('.nextup')), job.at('.nextup'));
+  check('without a job it goes to Practice', /^practice\.html/.test(open('mock.html?role=all').went || ''));
   check('the set of an online test is a quick quiz', /^quiz\.html\?set=1&/.test(open('mock.html?set=1&job=aws-support&kind=test&time=1d&role=support').went || ''));
   const slow = open('mock.html?topic=dns&n=5&role=support');
   slow.w.Date = class extends Date { static now() { return NOW + 121000 + (Date.now() - NOW); } };
@@ -334,7 +349,8 @@ function play(t, how) {
   const box = { local: {} }, t = open('quiz.html?subjects=dns,tls&count=5&start=1&role=support', box), topics = full.w.PICKS, mine = (topics.dns.q + ' ' + topics.tls.q).split(/\s+/);
   same('the old address with topics starts at once', quizAt(t), 'quiz');
   const ids = play(t, 'rwrrr');
-  check('with questions of these topics', ids.length === 5 && ids.every((id) => mine.includes(id)), ids.join());
+  // The wrong one comes back at the end of the session, so its id is there twice.
+  check('with questions of these topics', new Set(ids).size === 5 && ids.length === 6 && ids.every((id) => mine.includes(id)), ids.join());
   look(t, 'the last screen of the quiz');
   same('how many were right', [quizAt(t), t.at('.score h1')], ['results', '4 of 5 right']);
   const row = t.all('#results .rows2 a')[0];
@@ -421,7 +437,7 @@ none('every link opens a page of the new site', faults.links);
 none('no broken text', faults.broken);
 PAGES.forEach((f) => {
   const at = (x) => TAGS[f].indexOf(x);
-  none(f + ' loads scripts that exist, in the right order', TAGS[f].filter((x) => !fs.existsSync(path.join(SITE, x))).concat(at('ask.js') > at('plan.js') && at('practice.js') > at('ask.js') && at('old-links.js') > 0 ? [] : ['order: ' + TAGS[f].join()]));
+  none(f + ' loads scripts that exist, in the right order', TAGS[f].filter((x) => !fs.existsSync(path.join(SITE, x))).concat(at('ask.js') > at('plan.js') && at('practice.js') > at('ask.js') ? [] : ['order: ' + TAGS[f].join()]));
   check(f + ' names no old page', !/href="(guide|interview|study|paths)\.html|'(guide|interview|study|paths)\.html/.test(HTML[f]));
 });
 

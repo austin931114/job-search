@@ -502,7 +502,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "A claim without proof. The manager will ask for an example anyway.",
       ""
     ],
-    "s": "https://www.boozallen.com/careers/candidate-resources/our-application-and-hiring-process.html",
+    "s": "https://www.boozallen.com/careers/candidate-resources.html",
     "from": ["quiz-2026-12-24:hrc-21"]
   },
   {

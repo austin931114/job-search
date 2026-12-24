@@ -102,7 +102,7 @@ window.INTERVIEW = window.INTERVIEW || {};
       deepgram: { g: OWN, t: "Deepgram: solutions engineer posting that prints its steps (December 2026)", u: "https://jobs.ashbyhq.com/Deepgram/d28f0a61-4a59-4817-b101-3457077b01b7" },
       growthbook: { g: OWN, t: "GrowthBook: solutions engineer posting that prints its steps", u: "https://www.ycombinator.com/companies/growthbook/jobs/cu5k8va-founding-solutions-engineer" },
       terminal: { g: OWN, t: "Terminal: customer engineer posting that prints its steps", u: "https://www.ycombinator.com/companies/terminal/jobs/yD28Izp-founding-customer-engineer" },
-      agave: { g: OWN, t: "Agave: customer solutions engineer posting that printed its steps (page gone in December 2026)", u: "https://www.ycombinator.com/companies/agave/jobs/CU8TDs5-customer-solutions-engineer" },
+      agave: { g: OWN, t: "Agave: customer solutions engineer posting that printed its steps (closed, copy on SheCodes Jobs, July 2026)", u: "https://www.shecodes.io/jobs/customer-solutions-engineer-cse-agave-c866b4" },
       clickhouse: { g: OWN, t: "ClickHouse: forward deployed posting that prints its steps (April 2026)", u: "https://jobs.ashbyhq.com/clickhouse/c3a55a5b-479c-409c-b5c5-8e0eec6b25f2" },
       provectus: { g: OWN, t: "Provectus: forward deployed posting that prints its steps (December 2026)", u: "https://jobs.lever.co/provectus/5c0f91d1-9a44-49db-a3a8-248bb0522074" },
       ms_csa: { g: OWN, t: "Microsoft: DC Metro jobs page with cloud solution architect postings in its customer success organization (December 2026)", u: "https://careers.microsoft.com/v2/global/en/locations/dc-metro.html" },

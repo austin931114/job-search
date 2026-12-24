@@ -91,7 +91,7 @@ window.INTERVIEW = window.INTERVIEW || {};
       sf_ckey: { g: SF, t: "Snowflake: clustering keys and clustered tables", u: SFD + "user-guide/tables-clustering-keys" },
       sf_index: { g: SF, t: "Snowflake: CREATE INDEX (secondary indexes on hybrid tables)", u: SFD + "sql-reference/sql/create-index" },
       sf_wh: { g: SF, t: "Snowflake: overview of warehouses, sizes and credits per hour", u: SFD + "user-guide/warehouses-overview" },
-      sf_profile: { g: SF, t: "Snowflake: monitor query activity with Query Profile (pruning, spilling, exploding joins)", u: SFD + "user-guide/ui-query-profile" },
+      sf_profile: { g: SF, t: "Snowflake: common query problems identified by Query Profile (pruning, spilling, exploding joins)", u: SFD + "user-guide/ui-snowsight-activity#common-query-problems-identified-by-query-profile" },
       sf_sos: { g: SF, t: "Snowflake: search optimization service", u: SFD + "user-guide/search-optimization-service" },
       sf_atbefore: { g: SF, t: "Snowflake: AT and BEFORE", u: SFD + "sql-reference/constructs/at-before" },
       sf_tt: { g: SF, t: "Snowflake: understanding and using Time Travel", u: SFD + "user-guide/data-time-travel" },

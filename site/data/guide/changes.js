@@ -2643,11 +2643,11 @@ window.GUIDE = (window.GUIDE || []).concat([
       }
     ],
     "sources": [
-      { "title": "dbt Fusion releases", "url": "https://docs.getdbt.com/docs/fusion/fusion-releases", "why": "dbt v2.0 and the current releases." },
+      { "title": "dbt v2 releases", "url": "https://docs.getdbt.com/docs/dbt/dbt-releases", "why": "dbt v2.0 and the current releases." },
       { "title": "Comparing dbt and dbt OSS", "url": "https://docs.getdbt.com/blog/comparing-dbt-and-dbt-oss", "why": "The new names, and 1.13 as the last v1 minor with new features." },
       { "title": "dbt-core on PyPI", "url": "https://pypi.org/project/dbt-core/#history", "why": "What `pip install dbt-core` installs." },
       { "title": "dbt on PyPI", "url": "https://pypi.org/project/dbt/#history", "why": "What `pip install dbt` installs." },
-      { "title": "dbt Core versions", "url": "https://docs.getdbt.com/docs/dbt-versions/core", "why": "1.12 has active support until July 15, 2027." },
+      { "title": "dbt versions", "url": "https://docs.getdbt.com/docs/dbt-versions#latest-releases", "why": "1.12 has active support until July 15, 2027." },
       { "title": "Fivetran and dbt Labs complete merger", "url": "https://www.fivetran.com/press/fivetran-dbt-labs-complete-merger-to-create-the-data-infrastructure-for-trusted-ai-agents", "why": "June 1, 2026." },
       { "title": "Fivetran acquires Tobiko Data", "url": "https://www.fivetran.com/press/fivetran-acquires-tobiko-data-to-power-the-next-generation-of-advanced-ai-ready-data-transformation", "why": "SQLMesh and SQLGlot, September 2025." }
     ]
@@ -3453,7 +3453,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       { "title": "OpenAI to acquire Promptfoo", "url": "https://openai.com/index/openai-to-acquire-promptfoo/", "why": "The purchase, March 2026." },
       { "title": "OpenAI deprecations", "url": "https://developers.openai.com/api/docs/deprecations", "why": "The end of the Evals API." },
       { "title": "AWS What's New: AgentCore Policy and Evaluations preview", "url": "https://aws.amazon.com/about-aws/whats-new/2025/12/amazon-bedrock-agentcore-policy-evaluations-preview", "why": "Managed graders on AWS, December 2025." },
-      { "title": "Amazon Bedrock AgentCore document history", "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/release-notes.html", "why": "AgentCore Evaluations generally available, March 2026." },
+      { "title": "Amazon Bedrock AgentCore release notes", "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/release-notes.html", "why": "AgentCore Evaluations generally available, March 2026." },
       { "title": "Microsoft Foundry RAG evaluators", "url": "https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/rag-evaluators", "why": "The 1 to 5 scale and the pass mark." },
       { "title": "ClickHouse acquires Langfuse", "url": "https://clickhouse.com/blog/clickhouse-acquires-langfuse-open-source-llm-observability", "why": "January 2026." },
       { "title": "OpenAI: why we no longer evaluate SWE-bench Verified", "url": "https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/", "why": "February 2026." }
@@ -4153,7 +4153,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       { "title": "Microsoft 365 Copilot Business", "url": "https://www.microsoft.com/en-us/copilot/blog/2025/12/02/microsoft-365-copilot-business-the-future-of-work-for-small-businesses/", "why": "The price for small organizations." },
       { "title": "Microsoft Tech Community: Introducing Microsoft 365 Copilot Business", "url": "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/introducing-microsoft-365-copilot-business-empowering-small-and-medium-businesse/4469700", "why": "Fewer than 300 users, and the December 1, 2025 start." },
       { "title": "Atlassian: Opsgenie migration", "url": "https://www.atlassian.com/software/opsgenie/migration", "why": "End of sale on June 4, 2025, shutdown on December 15, 2027, and what happens to data." },
-      { "title": "Atlassian Rovo pricing", "url": "https://www.atlassian.com/software/rovo/pricing", "why": "Credits and billing." },
+      { "title": "Atlassian Rovo pricing", "url": "https://www.atlassian.com/licensing/rovo", "why": "Credits and billing." },
       { "title": "Atlassian: Rovo for all (Team '25)", "url": "https://www.atlassian.com/blog/announcements/team25-rovo-for-all", "why": "Rovo added to paid plans, announced in April 2025." },
       { "title": "Zendesk Relate 2026", "url": "https://www.zendesk.com/newsroom/articles/relate-2026/", "why": "Pricing per verified resolution." }
     ]

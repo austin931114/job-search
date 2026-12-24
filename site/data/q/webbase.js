@@ -884,7 +884,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "In Chrome it uses the same ones. Safari sends the DNS questions another way, but the test still tells you something.",
    "A bad certificate would fail in the private window too."
   ],
-  "s": "https://support.google.com/chrome/answer/9845881",
+  "s": "https://support.google.com/chrome/answer/6098869",
   "from": [
    "support-reports:web-28"
   ]

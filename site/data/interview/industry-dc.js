@@ -29,7 +29,7 @@
     dc_sccmerger: { g: REG, t: "Virginia State Corporation Commission: Dominion and NextEra merger updates, updated December 8, 2026", u: "https://www.scc.virginia.gov/about-the-scc/dominion-nextera-merger-updates/" },
     dc_dhcd: { g: REG, t: "Virginia Department of Housing and Community Development: Codes (undated page)", u: "https://www.dhcd.virginia.gov/codes" },
     dc_uptier: { g: REG, t: "Uptime Institute: Tier Certification (undated page)", u: "https://uptimeinstitute.com/tier-certification" },
-    dc_soc2: { g: REG, t: "AICPA and CIMA: SOC 2 topic page, with items to December 7, 2026", u: "https://www.aicpa-cima.com/topic/audit-assurance/audit-and-assurance-greater-than-soc-2" },
+    dc_soc2: { g: REG, t: "AICPA and CIMA: SOC Suite of Services page, with items to December 7, 2026", u: "https://www.aicpa-cima.com/resources/landing/system-and-organization-controls-soc-suite-of-services" },
     dc_p11002: { g: REG, t: "Federal Register: Proclamation 11002 on semiconductors, signed January 14, 2026, published January 20, 2026", u: "https://www.govinfo.gov/content/pkg/FR-2026-01-20/html/2026-01052.htm" },
     dc_p11021: { g: REG, t: "Federal Register: Proclamation 11021 on aluminum, steel and copper, signed April 2, 2026, published April 9, 2026", u: "https://www.govinfo.gov/content/pkg/FR-2026-04-09/html/2026-06960.htm" },
     dc_p11032: { g: REG, t: "Federal Register: Proclamation 11032 on aluminum, steel and copper, signed June 1, 2026, published June 4, 2026", u: "https://www.govinfo.gov/content/pkg/FR-2026-06-04/html/2026-11314.htm" },
@@ -73,11 +73,11 @@
   });
 
   G.ideas.push(
-    { imp: "more", t: "Data centers: power, not land, limits growth in Northern Virginia",
+    { same: "industry#dc-rules", imp: "more", t: "Data centers: power, not land, limits growth in Northern Virginia",
       d: "Loudoun County's data centers draw at least 3 gigawatts (GW); since March 18, 2025 new ones need a vote of the county board, and on November 17, 2026 the board paused those votes for up to 12 months [[dc_lcenergy dc_lcstd dc_lcpause]]. PJM's capacity auctions cleared at the price cap four times in a row, and the latest, posted December 22, 2026, came up 16,313 megawatts (MW) short [[dc_pjm2627 dc_pjm2728 dc_pjm2829 dc_pjm2930]]. From January 1, 2027, Dominion's GS-5 rate bills customers of 25 MW or more for at least 85% of the demand they contract for transmission and distribution and 60% for generation, even if they draw less [[dc_sccgs5]]; the Supreme Court of Virginia upheld it in an opinion of December 23, 2026 (the court's own text; no news report yet) [[dc_gs5]]." },
-    { imp: "more", t: "Data centers: AI spending is enormous, and long contracts back it",
+    { same: "industry#dc-new", imp: "more", t: "Data centers: AI spending is enormous, and long contracts back it",
       d: "For 2026, Amazon expects about $220 billion of cash capital spending and Microsoft about $170 billion [[dc_amzn dc_msft]]. Much of the demand is under long contracts: Nebius has about $17.4 billion from Microsoft through 2031, and CoreWeave had about $132.5 billion of backlog on September 30, 2026 [[dc_nbms dc_crwv]]. Microsoft said its estimate came in lower because capacity leased from others was delayed, so the risk now sits in delivery: power, equipment and memory [[dc_msft]]." },
-    { imp: "more", t: "Data centers: memory is the other bottleneck",
+    { at: "ind-dc", imp: "more", t: "Data centers: memory is the other bottleneck",
       d: "Micron's revenue for the quarter that ended December 3, 2026 was $63.61 billion, up 366% from a year earlier, at an 87.0% gross margin on its adjusted (non-GAAP) basis, and its HBM is sold out for 2027 [[dc_mu dc_murem]]. TrendForce forecast conventional DRAM contract prices up another 10% to 15% in the fourth quarter of 2026 [[dc_tfdram]]. Prices downstream rose too: OVHcloud adjusted its prices for rising memory and storage costs, and Backblaze raised its pay-as-you-go storage price from May 1, 2026 [[dc_ovh dc_blze]]." }
   );
 
@@ -255,21 +255,21 @@
   );
 
   G.practice.push(
-    { level: "easy", imp: "more", q: "Data centers: What limits data center growth in Northern Virginia right now?",
+    { same: "industry#dc-money", level: "easy", imp: "more", q: "Data centers: What limits data center growth in Northern Virginia right now?",
       a: "Power delivery, not land. Loudoun's data centers already draw at least 3 GW [[dc_lcenergy]], and PJM's latest capacity auction came up 16,313 MW short [[dc_pjm2930]]. Space is nearly gone too: CBRE put Northern Virginia vacancy at 0.2% in the first half of 2026 [[dc_cbre]]." },
-    { level: "easy", imp: "more", q: "Data centers: A customer reserves 2 MW of colocation power at a made-up price of $150 per kW per month. What is the monthly charge, and does it fall if the servers draw only 1.2 MW?",
-      a: "2 MW is 2,000 kW, and 2,000 x $150 = $300,000 a month. On a flat-rate contract it does not fall, because the customer pays for what it reserved. On a metered contract, the energy part of the bill follows the power actually used. Both models are in \"Capacity planning\" on this site." },
-    { level: "medium", imp: "more", q: "Data centers: A GPU cloud has 1,000 GPUs and rents 612,000 GPU hours in a 30-day month. What is its allocation, and what does that number not tell you?",
+    { at: "ind-dc", level: "easy", imp: "more", q: "Data centers: A customer reserves 2 MW of colocation power at a made-up price of $150 per kW per month. What is the monthly charge, and does it fall if the servers draw only 1.2 MW?",
+      a: "2 MW is 2,000 kW, and 2,000 x $150 = $300,000 a month. On a flat-rate contract it does not fall, because the customer pays for what it reserved. On a metered contract, the energy part of the bill follows the power actually used. The topic \"Capacity planning\" explains both models." },
+    { at: "ind-dc", level: "medium", imp: "more", q: "Data centers: A GPU cloud has 1,000 GPUs and rents 612,000 GPU hours in a 30-day month. What is its allocation, and what does that number not tell you?",
       a: "1,000 GPUs x 720 hours = 720,000 GPU hours available, so 612,000 / 720,000 = 85% allocation. It counts rented hours, not how hard the customer's jobs use each GPU, which is a separate measure. Also ask how many GPUs were out of service for faults." },
-    { level: "medium", imp: "more", q: "Data centers: Under Dominion's GS-5, a customer contracts 100 MW and draws 50 MW. On how many MW is it billed?",
+    { same: "industry#dc-rules", level: "medium", imp: "more", q: "Data centers: Under Dominion's GS-5, a customer contracts 100 MW and draws 50 MW. On how many MW is it billed?",
       a: "On the higher of actual demand or a set share of contracted demand, figured separately: 85 MW for transmission and distribution (85% of 100) and 60 MW for generation (60% of 100), because 50 MW is below both minimums. Those are the shares in the State Corporation Commission's order of November 25, 2025 [[dc_sccgs5]]." },
-    { level: "medium", imp: "more", q: "Data centers: PJM's 2027/2028 capacity price was $333.44 per MW-day. What is that per MW-year, and who pays it?",
+    { at: "ind-dc", level: "medium", imp: "more", q: "Data centers: PJM's 2027/2028 capacity price was $333.44 per MW-day. What is that per MW-year, and who pays it?",
       a: "$333.44 x 365 = about $121,700 per MW-year [[dc_pjm2728]]. The cost flows through utilities into power bills, and how much reaches one data center's bill depends on its utility and its contract." },
-    { level: "medium", imp: "more", q: "Data centers: Why did memory prices rise in 2025 and 2026?",
+    { at: "ind-dc", level: "medium", imp: "more", q: "Data centers: Why did memory prices rise in 2025 and 2026?",
       a: "AI servers need far more DRAM and HBM, and each HBM3E bit takes about 3 times the wafer area of a standard DRAM bit, so HBM squeezes ordinary DRAM [[dc_murem]]. Big buyers locked in long-term agreements, which cover nearly half of purchase volume, and TrendForce forecast DRAM contract prices up another 10% to 15% in the fourth quarter of 2026 [[dc_tfdram]]." },
-    { level: "hard", imp: "less", q: "Data centers: Backblaze B2 charges $6.95 per TB per month, with free downloads up to 3 times the average data stored and 1 cent per GB after that. A customer stores 200 TB on average and downloads 800 TB in a month. What is the bill?",
+    { at: "ind-dc", level: "hard", imp: "less", q: "Data centers: Backblaze B2 charges $6.95 per TB per month, with free downloads up to 3 times the average data stored and 1 cent per GB after that. A customer stores 200 TB on average and downloads 800 TB in a month. What is the bill?",
       a: "Storage: 200 x $6.95 = $1,390. Free downloads: 3 x 200 = 600 TB, so 200 TB is billed. Taking 1 TB as 1,000 GB, that is 200,000 GB x 1 cent = $2,000. Total: $3,390, plus any paid API calls [[dc_b2price]]." },
-    { level: "hard", imp: "more", q: "Data centers: Microsoft lowered its 2026 capital spending estimate to about $170 billion. Does that mean demand for AI is falling?",
+    { same: "industry#dc-new", level: "hard", imp: "more", q: "Data centers: Microsoft lowered its 2026 capital spending estimate to about $170 billion. Does that mean demand for AI is falling?",
       a: "No. Microsoft named delays in capacity leased from third parties, and Azure grew 48% in the same quarter [[dc_msft]]. The risk has moved from demand to delivery: power, equipment, memory and approvals. That is why capacity, logistics and procurement jobs matter so much right now." }
   );
 })();

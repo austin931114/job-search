@@ -369,7 +369,7 @@ window.INTERVIEW.db = { id: "db", roles: ["support"], topic: "databases", name: 
     sf_copy: { g: "Oracle, MongoDB, Redis and Snowflake", t: "Snowflake: loading files with COPY INTO",
       u: "https://docs.snowflake.com/en/sql-reference/sql/copy-into-table" },
     sf_qp: { g: "Oracle, MongoDB, Redis and Snowflake", t: "Snowflake: reading the query profile",
-      u: "https://docs.snowflake.com/en/user-guide/ui-query-profile" },
+      u: "https://docs.snowflake.com/en/user-guide/ui-snowsight-activity#common-query-problems-identified-by-query-profile" },
     sf_spill: { g: "Oracle, MongoDB, Redis and Snowflake", t: "Snowflake: queries that spill to disk",
       u: "https://docs.snowflake.com/en/user-guide/performance-query-warehouse-memory" },
     rd_pers: { g: "Oracle, MongoDB, Redis and Snowflake", t: "Redis: persistence, RDB and AOF",

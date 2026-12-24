@@ -131,7 +131,7 @@ window.INTERVIEW = window.INTERVIEW || {};
       stripe_page: { g: INT, t: "Stripe: pagination", u: "https://docs.stripe.com/api/pagination" },
       stripe_version: { g: INT, t: "Stripe: API versioning", u: "https://docs.stripe.com/api/versioning" },
       slack: { g: INT, t: "Slack: Events API", u: "https://docs.slack.dev/apis/events-api/" },
-      shopify_hooks: { g: INT, t: "Shopify: webhook best practices", u: "https://shopify.dev/docs/apps/build/webhooks/best-practices" },
+      shopify_hooks: { g: INT, t: "Shopify: about webhooks (reconciliation jobs)", u: "https://shopify.dev/docs/apps/build/webhooks#implement-reconciliation-jobs" },
       shopify_trouble: { g: INT, t: "Shopify: webhook troubleshooting", u: "https://shopify.dev/docs/apps/build/webhooks/troubleshoot" },
       gh_failed: { g: INT, t: "GitHub: failed webhook deliveries", u: "https://docs.github.com/en/webhooks/using-webhooks/handling-failed-webhook-deliveries" },
       gh_redeliver: { g: INT, t: "GitHub: sending webhooks again", u: "https://docs.github.com/en/webhooks/testing-and-troubleshooting-webhooks/redelivering-webhooks" },

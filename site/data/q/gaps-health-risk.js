@@ -2026,7 +2026,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "Revenue is a credit, so negative is right. A wrong sign on revenue would put the sum off by 190,000.",
    "Salaries is an expense with a normal debit balance, so positive is right. A wrong sign there would put the sum off by 80,000."
   ],
-  "s": "https://help.fieldguide.io/en/articles/9648336-set-up-a-trial-balance-sheet",
+  "s": "https://help.fieldguide.io/en/articles/9648336-import-a-trial-balance",
   "from": [
    "gaps-health-risk-2026-12-23:ghr-71"
   ]

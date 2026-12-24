@@ -693,7 +693,7 @@ CancellationReasons: [ {Code: None}, {Code: ConditionalCheckFailed}, {Code: None
           <p>Only if the business truly wants guests to upload. Anyone who runs the app can get the unauthenticated role's credentials without signing in, so give that role the least it needs, or turn guest access off.</p>
         </details>
         <p class="small"><b>Key terms:</b> <b>user pool</b> (Cognito's user directory and sign-in service), <b>identity pool</b> (Cognito's service that gives out temporary AWS credentials), <b>trust policy</b> (the part of a role that says who may assume it), <b>aud and amr</b> (token fields for the identity pool ID and the kind of sign-in), <b>temporary credentials</b> (AWS keys that expire on their own).</p>
-        <p class="small muted">Sources: <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/role-trust-and-permissions.html" target="_blank" rel="noopener">identity pool role trust and permissions</a>, <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-using-the-access-token.html" target="_blank" rel="noopener">Cognito access token</a>.</p>
+        <p class="small muted">Sources: <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/iam-roles.html#role-trust-and-permissions" target="_blank" rel="noopener">identity pool role trust and permissions</a>, <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-using-the-access-token.html" target="_blank" rel="noopener">Cognito access token</a>.</p>
       </div>
 `
   },

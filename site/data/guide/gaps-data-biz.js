@@ -1766,8 +1766,8 @@ window.GUIDE = (window.GUIDE || []).concat([
      "why": "Names Asana, Jira and Monday.com"
     },
     {
-     "title": "Smartsheet Help: Reference data from other sheets, read 2026-12-23",
-     "url": "https://help.smartsheet.com/articles/2476606-formulas-reference-data-from-other-sheets",
+     "title": "Smartsheet Help: Create cross-sheet references, read 2026-12-23",
+     "url": "https://help.smartsheet.com/articles/2482644-create-cross-sheet-references",
      "why": "Cross-sheet formulas do not trigger actions that change the sheet"
     }
    ]

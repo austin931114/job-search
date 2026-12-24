@@ -47,7 +47,7 @@ window.INTERVIEW = window.INTERVIEW || {};
       usc422: { g: LAW, t: "26 U.S.C. 422: incentive stock options (Cornell LII)", u: "https://www.law.cornell.edu/uscode/text/26/422" },
       cfr409a: { g: LAW, t: "26 CFR 1.409A-1: how a private company values its stock (Cornell LII)", u: "https://www.law.cornell.edu/cfr/text/26/1.409A-1" },
       ier_letter: { g: LAW, t: "Justice Department, IER: letter on the two screening questions it calls appropriate (September 2022, still its position)", u: "https://www.justice.gov/media/1248166/dl" },
-      ier_fact: { g: LAW, t: "Justice Department, IER: citizenship status discrimination, for employers (April 2024)", u: "https://www.justice.gov/crt/page/file/1080256/download" },
+      ier_fact: { g: LAW, t: "Justice Department, IER: citizenship status discrimination, for employers (April 2024)", u: "https://www.justice.gov/crt/media/961626/dl" },
       ier_export: { g: LAW, t: "Justice Department, IER: export control rules and hiring (March 2024)", u: "https://www.justice.gov/crt/media/1287536/dl" },
       osc_staff: { g: LAW, t: "Justice Department, Office of Special Counsel (now IER): letter to a staffing company on \"citizens only\" and \"green card holders only\" requests (May 2, 2012; older, the law is unchanged)", u: "https://www.justice.gov/sites/default/files/crt/legacy/2012/05/15/157.pdf" },
       eeoc_cit: { g: LAW, t: "EEOC: pre-employment questions about citizenship", u: "https://www.eeoc.gov/pre-employment-inquiries-and-citizenship" },
@@ -116,7 +116,7 @@ window.INTERVIEW = window.INTERVIEW || {};
       // Employers' and agencies' own pages and postings
       c1: { g: OWN, t: "Capital One: what to expect during your interview", u: "https://www.capitalonecareers.com/what-to-expect-during-your-capital-one-interview-students-101" },
       amz: { g: OWN, t: "Amazon: how the interview process works, phone screens and loops (February 19, 2025)", u: "https://www.aboutamazon.com/news/workplace/amazon-interview-process-phone-screens-loops" },
-      booz: { g: OWN, t: "Booz Allen: our application and hiring process", u: "https://www.boozallen.com/careers/candidate-resources/our-application-and-hiring-process.html" },
+      booz: { g: OWN, t: "Booz Allen: candidate resources, with the hiring steps and interview tips", u: "https://www.boozallen.com/careers/candidate-resources.html" },
       connect_scoring: { g: OWN, t: "AWS documentation: how an AI interviewer's scoring works", u: "https://docs.aws.amazon.com/talent/latest/userguide/how-scoring-works.html" },
       hirevue: { g: OWN, t: "HireVue: its AI interviewer", u: "https://www.hirevue.com/solutions/ai-interviewer" },
       amz_se2: { g: OWN, t: "Amazon: Support Engineer II, AWS Support Engineering, with its pay range (read December 23, 2026)", u: "https://atoz.amazon/en-us/jobs/job/10624392" },
