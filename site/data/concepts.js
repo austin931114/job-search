@@ -23,7 +23,8 @@
 // cards   What a concept shows. Without a card, a concept is a word of data/t/ with that id: its short, more, ex and vs.
 //           what, how, ex, vs   other sentences for that part. "1-2" or "2": these sentences of the word's own field. "test:1": of another
 //                               field. "tcp.vs:1", "network#dns.deep:2/1", "gi-vo-loop.points:2": of another word, text or section of the
-//                               study guide (read in site/concepts.js names their fields). "-": nothing fits, so this part stays out below Full. The test lists these gaps. "+" in front, as in "+short": this sentence comes one version later than its part.
+//                               study guide (read in site/concepts.js names their fields). "principles.list:3": the third of the 16 Leadership
+//                               Principles in data/workstyles.js. "-": nothing fits, so this part stays out below Full. The test lists these gaps. "+" in front, as in "+short": this sentence comes one version later than its part.
 //           not                 the thing it is taken for: "Not the same as UDP". Without it, the label is "Don't confuse".
 //           name, full          when the word's own name does not fit
 //           texts               the checked texts that Full adds, with their charts, tables, steps, faults and commands

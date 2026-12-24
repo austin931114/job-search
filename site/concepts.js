@@ -80,6 +80,8 @@
   }
   function source(id) {
     var i = id.indexOf('#'), G, x = id.slice(i + 1);
+    // The 16 principles of Amazon, each with its name and one line: "principles.list:3".
+    if (id === 'principles') return { list: ((window.WORKSTYLES || {}).lp || []).map(function (y) { return [y.name, y.text]; }) };
     if (i < 0) return word(id) || section(id);
     G = (window.INTERVIEW || {})[id.slice(0, i)] || {};
     return (x.indexOf('p-') === 0 ? (G.patterns || []).filter(function (p) { return 'p-' + p.id === x; }) : (G.topics || []).filter(function (t) { return t.id === x; }))[0] || null;

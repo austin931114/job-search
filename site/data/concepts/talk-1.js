@@ -56,7 +56,7 @@ window.CONCEPTS.add('talk', {
     'tk-low-performer': 'Early and alone: facts, the cause, one goal with help',
     'tk-no-authority': 'Learn what they care about, small request, their boss last',
     'tk-handover': 'What matters most, what waits, who fits, one owner each',
-    'tk-principles': '16 in all, judged at every AWS role and level',
+    'tk-principles': '16, such as Customer Obsession, Ownership, Dive Deep and Earn Trust',
     'interview-loop': 'Amazon\'s final round of four to six interviews',
     'bar-raiser': 'Amazon interviewer from another team, looks at the long term',
     'tk-principle-stories': 'One true story for each; at Amazon, none told twice',
@@ -315,9 +315,26 @@ window.CONCEPTS.add('talk', {
       ],
       numbers: [
         ['15', 'tk-intro-length', 'One minute out loud', 'about 150 words', 'hire#intro.checks:2'],
-        ['15', 'tk-principles', 'Amazon Leadership Principles', '16', 'se#delivery.more:1/2'],
         ['60', 'one-way-video-interview', 'HireVue', '5 to 8 questions in 20 to 30 minutes', 'one-way-video-interview.more:1'],
         ['full', 'recruiter-screen', 'Pass the recruiter screen, in Ashby\'s data', 'about 35%', 'hire#intro.more:6/2']
+      ],
+      principles: [
+        ['60', 'tk-principles', 'principles.list:1'],
+        ['60', 'tk-principles', 'principles.list:2'],
+        ['60', 'tk-principles', 'principles.list:3'],
+        ['60', 'tk-principles', 'principles.list:4'],
+        ['60', 'tk-principles', 'principles.list:5'],
+        ['60', 'tk-principles', 'principles.list:6'],
+        ['60', 'tk-principles', 'principles.list:7'],
+        ['60', 'tk-principles', 'principles.list:8'],
+        ['60', 'tk-principles', 'principles.list:9'],
+        ['60', 'tk-principles', 'principles.list:10'],
+        ['60', 'tk-principles', 'principles.list:11'],
+        ['60', 'tk-principles', 'principles.list:12'],
+        ['60', 'tk-principles', 'principles.list:13'],
+        ['60', 'tk-principles', 'principles.list:14'],
+        ['60', 'tk-principles', 'principles.list:15'],
+        ['60', 'tk-principles', 'principles.list:16']
       ]
     },
     commands: [],

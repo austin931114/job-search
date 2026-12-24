@@ -432,7 +432,7 @@
         window.addEventListener('scroll', function () { clearTimeout(wait); wait = setTimeout(stay, 250); }, { passive: true });
         draw(function () { goTo(depth()); route(); });
       });
-    }, { need: ['terms', 'concepts'], more: function () { return ['concepts.js']; } });
+    }, { need: ['terms', 'concepts', 'workstyles'], more: function () { return ['concepts.js']; } });
   }
 
   window.ReadPage = { start: start, context: context, areas: areas, list: list, single: single, topic: topic, controls: controls, summary: summary, versionOf: versionOf };
