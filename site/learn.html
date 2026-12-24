@@ -228,7 +228,7 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
   function later(name, count, key) { return '<details class="fold" data-fill="' + key + '"><summary>' + name + (count ? ' <span>' + count + '</span>' : '') + '</summary><div class="in"></div></details>'; }
   function topline(r, where) {
     var group = r.topic && M.groupOf(r.topic.id), up = r.how ? [to(r, -1), esc(r.name)] : r.o ? [A.href.plan(r.o), 'My plan'] : [P.href('topics.html' + (group ? '#' + group.id : '')), (r.at < 0 || r.at >= r.refs.length) && !r.extra ? 'All topics' : esc(r.name)];
-    return '<div class="stepline">' + link(up[0], '<span>' + up[1] + '</span>', 'back') + (where ? '<span class="where">' + where + '</span>' : '') +
+    return '<div class="stepline"><a class="back" href="' + esc(up[0]) + '"' + (r.how ? ' data-go="-1"' : '') + '><span>' + up[1] + '</span></a>' + (where ? '<span class="where">' + where + '</span>' : '') +
       (r.at < 0 ? '' : '<span class="segs" aria-hidden="true">' + r.refs.map(function (ref, i) { var s = A.state(ref); return '<i' + (i === r.at ? ' class="now"' : s === 'got' ? ' class="on"' : s === 'again' ? ' class="again"' : '') + '></i>'; }).join('') + '</span>') + '</div>';
   }
   // One line of a list of questions. better: what second() found. last: in the list of the last screen, where the page comes back to
@@ -248,7 +248,7 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
   }
 
   // The link to "How to answer", when there is one for the area of the topic.
-  function howLink(r, cls) { return r.kind === 'topic' && A.how && A.how(r.topic.id) ? link(to(r, -1) + '&more=how', 'How to answer questions like these', cls) : ''; }
+  function howLink(r, cls) { return r.kind === 'topic' && A.how && A.how(r.topic.id) ? '<a class="' + cls + '" href="' + esc(to(r, -1)) + '&amp;more=how" data-go="how">How to answer questions like these</a>' : ''; }
 
   // ------------------------------------------------------------ the first screen
   function first(r) {

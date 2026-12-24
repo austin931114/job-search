@@ -438,5 +438,30 @@ const four = topics.filter((id) => A.topic(id).core.length === 5 && A.topic(id).
   same('and Close leads back to the answer', [t.has('dialog'), t.has('.answer .lead'), El.active === svg], [false, true, true]);
 }
 
+// ---------------------------------------------------------------- how to answer, with a made-up text
+{
+  const t = goto('learn.html?topic=' + four + '&role=support'), real = t.w.Ask.how, made = { intro: 'Say your steps.', steps: [{ t: 'Scope it.', d: 'Who has it?' }, { t: 'Prove it.', d: 'Name the test.' }], phrases: ['First I would check X.'], tip: 'Then stop.', table: { title: 'A good update', head: ['Part', 'Example'], rows: [['What you see', 'A 504']], note: '' } };
+  t.w.Ask.how = () => null;
+  t.go(0);
+  check('without a text for it there is no link to it', !t.has('.howto') && !/How to answer/.test(text(t.box)));
+  t.w.Ask.how = () => made;
+  t.go(0);
+  same('the first screen has a plain link to it, and still one large button', [t.at('.howto a'), primary(t.box)], ['How to answer questions like these', ['Start']]);
+  t.click('.howto a');
+  t.w.Ask.how = () => made; t.go(0);
+  same('it has the steps, sentences to say, a tip, and the table closed at the end', [t.at('h1'), t.box.querySelectorAll('.how ol li').map(text), t.at('.how ul'), t.at('.how .tip p'), t.box.querySelectorAll('.how details').map((d) => text(d.querySelector('summary')) + (d.open ? ' open' : ''))], ['How to answer', ['Scope it. Who has it?', 'Prove it. Name the test.'], 'First I would check X.', 'Then stop.', ['A good update']]);
+  same('its one large button starts the questions, and the way back is the topic', [primary(t.box), t.at('.stepline .back'), /more=how/.test(t.address)], [['Start the questions'], F.name, true]);
+  t.click('.dock .primary');
+  same('it opens the first question', [t.q, t.has('.answer')], [F.core[0], false]);
+  t.rate('got'); t.go(-2);
+  same('when some are answered it goes on with the next one', primary(t.box), ['Go on with question 2']);
+  t.w.Ask.how = () => made;
+  const end = parse(t.w.LearnPage.last(t.w.LearnPage.run(t.w.LearnPage.read('?end=1&topic=' + four)), null, t.w.Ask.more(four)));
+  same('on the last screen it is the first line of More on this topic', [text(end.querySelector('.rest h2')), text(end.querySelector('.rest').kids[1])], ['More on this topic', 'How to answer questions like these']);
+  t.w.Ask.how = () => null;
+  const none_ = new Tab().open('learn.html?topic=' + four + '&more=how&role=support');
+  if (!real) same('an address of it without a text opens the first screen of the topic', [none_.at('h1'), /more=/.test(none_.address)], [F.name, false]);
+}
+
 console.log('\n' + pass + ' passed' + (fail ? ', ' + fail + ' FAILED' : ''));
 process.exit(fail ? 1 : 0);
