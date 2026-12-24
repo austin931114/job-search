@@ -1,0 +1,122 @@
+name,group,city,system,board_url,status,jobs_total,jobs_nova,note
+Clune Construction,data center,Vienna,Workday,https://clunegc.wd12.myworkdayjobs.com/wday/cxs/clunegc/CluneGC/jobs,200 data,24,23,POST; counts are for searchText Virginia
+Salas O'Brien,data center,NoVA offices,UKG,https://recruiting2.ultipro.com/SAL1016SALO/JobBoard/3347ce03-ba60-4bdc-8af2-26369c80b18f/JobBoardView/LoadSearchResults,200 data,362,2,POST; nova counted in first 100 only
+Syska Hennessy,data center,Reston area not checked,Greenhouse,https://boards-api.greenhouse.io/v1/boards/syskahennessy/jobs,200 data,143,0,No location matched NoVA names
+JE Dunn,data center,NoVA office,SuccessFactors,https://jobs.jedunn.com/search/?q=&locationsearch=VA,200 data,10,,HTML results; 10 is the VA search
+Graybar,data center,NoVA branch,Workday,https://graybar.wd1.myworkdayjobs.com/wday/cxs/graybar/Careers/jobs,200 data,18,3,POST; counts are for searchText Virginia; NoVA hits in Sterling
+Carrier,data center,Ashburn,Workday,https://carrier.wd5.myworkdayjobs.com/wday/cxs/carrier/jobs/jobs,200 data,16,2,POST; Virginia search; both NoVA hits in Ashburn
+Fortis Construction,data center,NoVA projects not checked,Workday,https://fortisconstruction.wd12.myworkdayjobs.com/wday/cxs/fortisconstruction/Fortis-Careers/jobs,200 data,0,0,Board answers; no match for Virginia today
+CommScope,data center,NoVA not checked,SuccessFactors,https://jobs.commscope.com/search/?q=&locationsearch=Virginia,200 data,10,,HTML results for Virginia; NoVA share not shown
+Supermicro,data center,remote or field,SuccessFactors,https://jobs.supermicro.com/search/?q=&locationsearch=Virginia,200 data,1,,HTML; 1 Virginia result
+Celestica,data center,remote,SuccessFactors,https://careers.celestica.com/search/?q=&locationsearch=Virginia,200 no jobs seen,0,0,Page loads; no job links for Virginia
+Iron Mountain,data center,Manassas area,own site (ironmountain.jobs),https://ironmountain.jobs/jobs/?location=Virginia,200 no data,,,Jobs load by script; ironmountain.com careers page answered 429
+EMCOR (Dynalectric),data center,Dulles,iCIMS,https://careers-emcorgroup.icims.com/jobs/search?ss=1&searchKeyword=Dulles&in_iframe=1,no answer,,,Timed out; search results show Dulles postings
+Sabey Data Centers,data center,Ashburn,iCIMS (recruiter Another Source),https://careers2-anothersource.icims.com/jobs/search?ss=1&searchKeyword=sabey&in_iframe=1,no answer,,,Own careers page refused (403)
+DPR Construction,data center,Reston,Eightfold,https://careers.dpr.com/api/apply/v2/jobs?domain=dpr.com&location=Virginia&num=20,403 refused,,,Feed refused
+DataBank,data center,NoVA sites,talentReef,https://databankcareers.com/,200 no data,,,Script-only page
+EdgeCore,data center,Ashburn/Sterling,unknown,https://edgecore.com/company/careers,200 no data,,,No board link in page
+Compass Datacenters,data center,NoVA,unknown,https://www.compassdatacenters.com/careers/,404,,,Board not found
+PowerHouse Data Centers,data center,NoVA,unknown,https://www.powerhousedata.com/careers,404,,,Board not found
+Corscale,data center,Gainesville,unknown,https://corscale.com/careers/,404,,,Board not found
+Turner Construction,data center,NoVA office,own site,https://www.turnerconstruction.com/careers,200 no data,,,No feed found
+Whiting-Turner,data center,NoVA office,SilkRoad,https://jobs.silkroad.com/WhitingTurner/Careers,200 no data,,,Redirects into an embedded page on whiting-turner.com
+Mortenson,data center,NoVA projects,own site,https://www.mortenson.com/careers,200 no data,,,No feed found
+Power Solutions LLC,data center,NoVA not checked,own site,https://powersolutions-llc.com/careers/,200 no data,,,No feed found
+kW Mission Critical Engineering,data center,remote,WSP own site,https://www.wsp.com/en-us/careers/job-opportunities?query=Mission%20Critical%2FData%20Centers&country=US,not tested,,,Its careers link leads to WSP
+AECOM,data center,Arlington,SmartRecruiters (AECOM2),,not requested,,,Company name from a third-party data set only
+Jacobs,data center,NoVA,Avature,https://careers.jacobs.com/en_US/careers/SearchJobs/Virginia,202 refused,,,"Empty answer, looks like a robot check"
+Schneider Electric,data center,NoVA,own job feed,https://careers.se.com/api/jobs?location=Virginia&limit=50,no answer,,,Timed out twice
+Siemens,data center,NoVA,Avature or own,https://jobs.siemens.com/careers,no answer,,,Timed out; system not confirmed
+Cummins,data center,NoVA not checked,unknown,https://careers.cummins.com/,403 refused,,,
+Carter Machinery (Cat dealer),data center,Manassas,unknown,https://www.careersatcarter.com/,403 refused,,,
+Wesco,data center,NoVA,unknown,https://www.wesco.com/us/en/careers.html,403 refused,,,
+Belden,data center,remote,unknown,https://www.belden.com/careers,403 refused,,,
+Black Box,data center,NoVA not checked,unknown,https://www.blackbox.com/en-us/about-us/careers,200 no data,,,Redirects to a no-results page
+Foxconn (Q-Edge),Taiwan and China hardware,remote or other states,JazzHR,https://foxconnqedge.applytojob.com/apply,not tested,,,Address from a search result
+MediaTek,Taiwan and China hardware,other states,own site,https://careers.mediatek.com/en,307 no data,,,Redirects to itself
+Realtek,Taiwan and China hardware,US hiring not seen,own site,https://recruit.realtek.com/Job/Search?lang=en-GB,200 no data,,,
+Wiwynn,Taiwan and China hardware,other states,own site,https://www.wiwynn.com/careers,200 no data,,,No feed found
+Ingrasys,Taiwan and China hardware,other states,own site,https://www.ingrasys.com/en/careers/,200 no data,,,No feed found
+AVC,Taiwan and China hardware,unknown,own site,https://www.avc.co/careers,200 no data,,,Near-empty page
+QCT,Taiwan and China hardware,other states,unknown,https://www.qct.io/Career,404,,,Board not found
+Inventec,Taiwan and China hardware,unknown,unknown,https://www.inventec.com/en/career,404,,,Board not found
+Accton/Edgecore,Taiwan and China hardware,other states,unknown,https://www.edge-core.com/careers,404,,,Board not found
+ASUS,Taiwan and China hardware,other states,unknown,https://www.asus.com/us/about-asus-careers/,404,,,Board not found
+Advantech,Taiwan and China hardware,other states,unknown,https://www.advantech.com/en-us/about/career,404,,,Board not found
+Chenbro,Taiwan and China hardware,other states,unknown,https://www.chenbro.com/en-global/careers,404,,,Board not found
+Pegatron,Taiwan and China hardware,unknown,unknown,https://www.pegatroncorp.com/recruit,404,,,Board not found
+Lite-On,Taiwan and China hardware,other states,unknown,https://www.liteonamericas.com/careers,no answer,,,
+Acer,Taiwan and China hardware,other states,unknown,https://www.acer.com/us-en/about/careers,no answer,,,
+Gigabyte,Taiwan and China hardware,other states,unknown,https://www.gigabyte.com/us/About/Careers,403 refused,,,
+MiTAC,Taiwan and China hardware,other states,unknown,https://www.mitaccomputing.com/en/careers,403 refused,,,
+Arlington Public Schools,schools,Arlington,Oracle,"https://fa-ewxu-saasfaprod1.fa.ocs.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=true&expand=requisitionList&finder=findReqs;siteNumber=APS-Career-Site,limit=50",200 data,149,149,nova: 48 of the first 49 matched; all are district jobs
+Loudoun County Public Schools,schools,Ashburn,SchoolSpring,https://api.schoolspring.com/api/Jobs/GetPagedJobsWithSearch?domainName=lcps.schoolspring.com&keyword=&location=&category=&gradelevel=&jobtype=&organization=&swLat=&swLon=&neLat=&neLon=&page=1&size=25&sortDateAscending=false,200 data,,,25 returned per page; total not shown
+Falls Church City Public Schools,schools,Falls Church,Frontline/AppliTrack,https://www.applitrack.com/fallschurchcity/onlineapp/jobpostings/Output.asp?all=1,200 data,27,27,Count of job IDs
+Manassas Park City Schools,schools,Manassas Park,Frontline/AppliTrack,https://www.applitrack.com/mpark/onlineapp/jobpostings/Output.asp?all=1,200 data,7,7,A search result says current jobs may have moved to RedRover
+Fairfax County Public Schools,schools,Fairfax,Frontline/AppliTrack,https://www.applitrack.com/fairfax/onlineapp/jobpostings/Output.asp?all=1,200 no jobs seen,,,Answer held no job IDs
+George Washington University,schools,Ashburn/Alexandria,PeopleAdmin,https://www.gwu.jobs/postings/search.atom,200 data,168,,Feed entries rarely name a campus
+Northern Virginia Community College,schools,Annandale,PeopleAdmin (VCCS),https://jobs.vccs.edu/postings/search.atom,200 data,584,,All Virginia community colleges; filter to NOVA
+Virginia Tech,schools,Alexandria,PageUp,https://careers.pageuppeople.com/968/cw/en-us/listing/,200 data,,,First page shows 20; mostly Blacksburg
+University of Virginia,schools,Arlington,Phenom over Workday,https://jobs.virginia.edu/us/en/search-results?keywords=Arlington,200 data,3,3,Workday: uva.wd1 site UVAJobs
+Prince William County Public Schools,schools,Manassas,unknown,https://www.pwcs.edu/careers/index,403 refused,,,
+Alexandria City Public Schools,schools,Alexandria,unknown,https://www.acps.k12.va.us/careers2,403 refused,,,
+Manassas City Public Schools,schools,Manassas,unknown,https://www.mcpsva.org/page/job-opportunities,200 no data,,,No board link found
+Marymount University,schools,Arlington,unknown,https://marymount.edu/careers,403 refused,,,
+Children's National,hospitals,DC and NoVA,Workday,https://childrensnational.wd108.myworkdayjobs.com/wday/cxs/childrensnational/CN_Careers/jobs,200 data,81,,Virginia search; first results say Northern Virginia
+Kaiser Permanente,hospitals,mid-Atlantic,Radancy over Avature/Taleo,https://www.kaiserpermanentejobs.org/search-jobs/Virginia,200 data,80,,HTML results for Virginia
+UVA Health,hospitals,NoVA,Phenom,https://careers.uvahealth.org/us/en/search-results?keywords=Fairfax,200 no jobs seen,0,0,Keyword Fairfax; mostly Charlottesville employer
+Sentara,hospitals,Woodbridge,Workday,https://sentara.wd1.myworkdayjobs.com/wday/cxs/sentara/SCS/jobs,429 refused,,,
+"HCA (Reston, StoneSprings)",hospitals,Reston/Dulles,unknown,https://careers.hcahealthcare.com/,403 refused,,,
+VHC Health,hospitals,Arlington,unknown,https://www.vhchealth.org/careers/,403 refused,,,
+City of Fairfax,government and utilities,Fairfax,NEOGOV,https://www.governmentjobs.com/careers/home/index?agency=fairfaxva&sort=PostingDate&isDescendingSort=true,200 data,15,15,Send header X-Requested-With: XMLHttpRequest
+NOVEC,government and utilities,Manassas,UKG Ready,https://secure7.saashr.com/ta/rest/ui/recruitment/companies/%7C6202394/job-requisitions?offset=1&size=50&sort=desc&lang=en-US,200 data,17,11,JSON
+Washington Gas (AltaGas),government and utilities,Springfield,Workday,https://wgl.wd5.myworkdayjobs.com/wday/cxs/wgl/AltaGas/jobs,200 data,17,,Virginia search; first 5 results all NoVA
+WMATA,government and utilities,DC/NoVA,Oracle,"https://ibpbjb.fa.ocs.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=true&expand=requisitionList&finder=findReqs;siteNumber=CX_2011,limit=50",200 data,18,,Location field did not name NoVA towns
+Dominion Energy,government and utilities,NoVA sites,SuccessFactors,https://careers.dominionenergy.com/search/?q=&locationsearch=VA,200 data,61,,HTML; 61 is all of Virginia
+City of Falls Church,government and utilities,Falls Church,ExactHire,https://fallschurchva.exacthire.com/All_Open_Jobs_at_All_Locations,200 no data,,,Jobs load by script
+Loudoun Water,government and utilities,Ashburn,own site,https://www.loudounwater.org/careers,200 no data,,,No feed found
+Arlington County,government and utilities,Arlington,own site,https://www.arlingtonva.us/Government/Careers,403 refused,,,NEOGOV code arlington gave no jobs
+Town of Herndon,government and utilities,Herndon,unknown,https://www.herndon-va.gov/jobs,403 refused,,,
+Town of Vienna,government and utilities,Vienna,unknown,https://www.viennava.gov/jobs,403 refused,,,
+Fairfax Water,government and utilities,Fairfax,unknown,https://www.fairfaxwater.org/careers,403 refused,,,
+VRE,government and utilities,Alexandria,unknown,https://www.vre.org/about/careers/,403 refused,,,
+ID.me,large local office,McLean,Greenhouse,https://boards-api.greenhouse.io/v1/boards/idme/jobs,200 data,34,11,
+United Bank,large local office,Fairfax/Vienna,SuccessFactors,https://careers.bankwithunited.com/UnitedBank/search,200 data,99,,HTML; many states
+Expel,large local office,Herndon,Greenhouse,https://boards-api.greenhouse.io/v1/boards/expel/jobs,200 data,3,2,
+CARFAX,large local office,Centreville/Reston,Jobvite,https://jobs.jobvite.com/carfax/jobs,200 data,10,,HTML; several say Reston
+Zayo,large local office,remote/NoVA,Workday,https://zayo.wd1.myworkdayjobs.com/wday/cxs/zayo/Zayo_Careers/jobs,200 data,6,0,Virginia search; some Remote VA
+Qualys,large local office,remote,Workday,https://qualys.wd5.myworkdayjobs.com/wday/cxs/qualys/Careers/jobs,200 data,2,0,Virginia search
+Comscore,large local office,Reston,Workday,https://comscore.wd5.myworkdayjobs.com/wday/cxs/comscore/External/jobs,200 data,0,0,No match for Virginia today
+Mars,large local office,McLean,Phenom over Workday,https://careers.mars.com/us/en/search-results?keywords=McLean,200 data,4,,Workday: mars.wd3 site External; keyword search also returns other cities
+Cvent,large local office,Tysons,iCIMS Jibe (not confirmed),https://careers.cvent.com/jobs,200 no data,,,/api/jobs returned a web page
+Gannett (USA TODAY Co.),large local office,McLean area,Dayforce,https://jobs.dayforcehcm.com/en-US/gannett/CANDIDATEPORTAL,200 no data,,,Jobs load by script
+Peterson Companies,large local office,Fairfax,Paycom,https://www.paycomonline.net/v4/ats/web.php/portal/35DDF858316FDAD4C99E134B06CCEB7E/career-page,200 no data,,,Jobs load by script
+EagleBank,large local office,NoVA branches,iCIMS,https://careers-eaglebankcorp.icims.com/jobs/search?ss=1&in_iframe=1,no answer,,,Own page careers.eaglebankcorp.com answered 200
+Lumen,large local office,remote/NoVA,Phenom and Eightfold,https://careers.lumen.com/api/apply/v2/jobs?domain=lumen.com&location=Virginia&num=20,403 refused,,,
+Ellucian,large local office,Reston,iCIMS Jibe,https://careers.ellucian.com/api/jobs?location=Virginia&limit=50,no answer,,,
+Rapid7,large local office,Arlington,own site,https://careers.rapid7.com/,200 no data,,,Guessed feeds answered 404
+Lidl US,large local office,Arlington,SuccessFactors,https://careers.lidl.com/,200 no data,,,No job count in the front page
+Volkswagen Group of America,large local office,Reston,unknown,https://www.volkswagengroupofamerica.com/careers,200 no data,,,
+NWFCU,large local office,Herndon,own site,https://www.nwfcu.org/careers/open-positions/,200 no data,,,careers.nwfcu.org did not answer
+Burke and Herbert Bank,large local office,Alexandria,unknown,https://www.burkeandherbertbank.com/careers/,200 no data,,,
+Cogent,large local office,NoVA,own site,https://www.cogentco.com/en/about-cogent/careers,200 no data,,,
+GTT,large local office,McLean/Arlington,unknown,https://www.gtt.net/about/careers,404,,,
+Interos,large local office,Arlington,unknown,https://www.interos.ai/careers,403 refused,,,Lever guess answered 404
+Cox Automotive,large local office,NoVA not checked,own site,https://jobs.coxenterprises.com/en/,403 refused,,,
+Strategy,large local office,Tysons,unknown,https://www.strategy.com/careers,403 refused,,,
+Long and Foster,large local office,Chantilly,unknown,https://www.longandfoster.com/pages/careers,403 refused,,,
+Apple Federal Credit Union,large local office,Fairfax,unknown,https://www.applefcu.org/careers,403 refused,,,
+Actalent,staffing,NoVA offices,Phenom,https://careers.actalentservices.com/us/en/search-results,200 data,4621,,"Page data names Ashburn, Leesburg, Sterling jobs"
+Randstad,staffing,NoVA offices,own site,https://www.randstadusa.com/jobs/,200 data,4083,,Page lists RSS and structured data; feed not tested
+Robert Half,staffing,NoVA offices,own site,https://www.roberthalf.com/us/en/jobs,200 data,,,25 job links in first page
+Apex Systems,staffing,NoVA offices,own site,https://www.apexsystems.com/search-results-crp,200 data,,,25 job links in first page
+Aerotek,staffing,NoVA offices,Phenom,https://jobs.aerotek.com/us/en,not tested,,,www.aerotek.com/en/jobs answered 200
+Salute Mission Critical,staffing,Gainesville and remote,ADP,https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=d5856577-2c4f-400c-bcf3-4f80afedad61&ccId=19000101_000001&lang=en_US,not tested,,,Link found on salute.com (200)
+ProtoCall Services,staffing,remote,Paycom,https://www.paycomonline.net/v4/ats/web.php/jobs?clientkey=B735464661E2EDBA10B3FA01341AE419,not tested,,,May not be the staffing firm meant
+Insight Global,staffing,NoVA offices,own site,https://jobs.insightglobal.com/,410 no data,,,
+Kforce,staffing,NoVA offices,own site,https://www.kforce.com/find-work/search-jobs/,200 no data,,,
+Beacon Hill,staffing,NoVA offices,own site,https://jobs.beaconhillstaffinggroup.com/,no answer,,,
+Collabera,staffing,remote/NoVA,own site,https://collabera.com/job-search/,200 no data,,,Page mentions RSS; not tested
+Judge Group,staffing,NoVA not checked,own site,https://www.judge.com/jobs/,200 no data,,,Page mentions RSS; not tested
+Vaco,staffing,NoVA offices,own site,https://jobs.vaco.com/jobs/,200 no data,,,Now redirects to a community page
+Akkodis,staffing,NoVA offices,own site,https://www.akkodis.com/en-us/careers/job-results,200 no data,,,Page mentions RSS; not tested

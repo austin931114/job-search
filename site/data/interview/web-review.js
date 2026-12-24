@@ -146,7 +146,7 @@
       "\"Before I change this, here is what I expect to happen.\"",
       "\"I haven't run that service in production. Here is how I'd find out.\""
     ],
-    tip: "Close every case with four short lines: what failed, why, what to do now, and how to stop it next time. And in a customer case, say \"I would ask their team to roll back\". AWS Support can't sign in to a customer's system and change it. [^sup_faq]" };
+    tip: "Close every case with four short lines: what failed, why, what to do now, and how to stop it next time. And in a customer case, say \"I would ask their team to roll back\". AWS Support can't sign in to a customer's system and change it. [[sup_faq]]" };
   G.commands = [
     { q: "What does the server really answer?",
       rows: [
