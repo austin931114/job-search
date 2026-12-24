@@ -135,7 +135,7 @@ window.CONCEPTS.add('customer', {
     'cu-feature-feedback': { name: 'Feedback to the product team', what: 'psk-advise.next:3', how: 'psk-advise.next:4/2-3 psk-advise.trap:3/3', ex: '-', vs: '-' },
     'cu-own-theory': { name: 'Customer who is sure of the cause', what: 'support#u-idea.what:1', how: 'support#u-idea.what:2 support#u-idea.checks:2', ex: 'support#u-idea.next:1', vs: '-', texts: 'support#u-idea' },
     'cu-data-loss': { name: 'First ten minutes after data loss', what: 'support#u-lost.what:2', how: 'support#u-lost.checks:1 support#u-lost.checks:2', ex: 'support#u-lost.points:3', vs: '-', texts: 'support#u-lost' },
-    'cu-identity': { name: 'Caller without proof of identity', what: 'support#u-identity.what:1', how: 'support#u-identity.what:3 support#u-identity.checks:2/2 support#u-identity.what:4', ex: 'support#u-identity.breaks:1', vs: '-', texts: 'support#u-identity' },
+    'cu-identity': { name: 'Caller without proof of identity', what: 'support#u-identity.what:1', how: 'support#u-identity.what:3 support#u-identity.checks:2/2 support#u-identity.what:4', ex: 'support#u-identity.breaks:3/2', vs: '-', texts: 'support#u-identity' },
     // explain
     'cu-plain': { name: 'Plain-words explanation', what: 'se#teach.what:1', how: 'support#p-plain.frame:2 support#p-plain.frame:3', ex: 'support#p-plain.short:1-3', vs: '-', texts: 'support#p-plain se#teach' },
     'cu-training': { only: 'it-gov support solutions fde implementation', name: 'Customer training', what: 'gdb-training.deep:1/1', how: 'gdb-training.points:2', ex: 'gdb-training.deep:7/1', vs: 'gdb-training.deep:1/4', not: 'enablement', texts: 'gdb-training' },
