@@ -79,7 +79,7 @@ main h2 { margin: 1.4rem 0 0.6rem; font-size: 1.1rem; }
     st.setKinds = (P.load().practice || {}).setKinds || [];
     if (!st.hows.length) st.hows = [test ? 'quiz' : 'mock'];
 
-    main.innerHTML = '<h1>Practice</h1><section id="what"><h2>What do you want to practice?</h2><div class="pick" role="group" aria-label="What to practice">' + FROM.map(function (f) { return '<button type="button" data-from="' + f[0] + '">' + esc(f[1]) + '</button>'; }).join('') + '</div>' + (set ? '<p class="hint" id="setName"></p>' : '') + '<div id="picker" hidden></div></section>' +
+    main.innerHTML = '<h1>Practice</h1><div id="going"></div><section id="what"><h2>What do you want to practice?</h2><div class="pick" role="group" aria-label="What to practice">' + FROM.map(function (f) { return '<button type="button" data-from="' + f[0] + '">' + esc(f[1]) + '</button>'; }).join('') + '</div>' + (set ? '<p class="hint" id="setName"></p>' : '') + '<div id="picker" hidden></div></section>' +
       '<section id="how"><h2>How? <small>Choose one or more</small></h2><div class="ways4" role="group" aria-label="How to practice">' + HOW.map(function (h) { return '<button type="button" data-how="' + h[0] + '"><i aria-hidden="true"></i><b>' + h[1] + '</b><small>' + h[2] + '</small></button>'; }).join('') + '</div><div id="kind"></div></section>' +
       '<section id="count"><h2>How many?</h2><div id="many"></div><p class="hint" id="there" role="status"></p><div class="end"><button type="button" class="btn primary big" id="start"></button><button type="button" class="linkish" id="listen">Listen instead, without hands</button></div></section>' +
       '<p class="also"><a href="' + esc(P.href('topics.html')) + '">Look through all topics</a><a href="' + esc(P.href('review.html', 'tab=history')) + '">My history</a></p>';
@@ -186,8 +186,9 @@ main h2 { margin: 1.4rem 0 0.6rem; font-size: 1.1rem; }
           steps.push({ name: k ? k.name : nameOf(how), line: line.charAt(0).toUpperCase() + line.slice(1) + '.', label: 'Start ' + line, href: target(how, k) });
         });
       });
-      if (st.from === 'set' && steps.length) return X.startFlow(steps, { o: { mix: plan.mix, card: plan.card, job: plan.job, kind: plan.kind, time: plan.time, role: plan.role }, plan: SP.key(plan), num: set.num, key: set.key });
-      return !steps.length ? '' : steps.length > 1 ? X.startFlow(steps) : steps[0].href;
+      // Each practice is kept (startFlow), so that several can go on at the same time, and one can be left and taken up again.
+      if (st.from === 'set' && steps.length) return X.startFlow(steps, { o: { mix: plan.mix, card: plan.card, job: plan.job, kind: plan.kind, time: plan.time, role: plan.role }, plan: SP.key(plan), num: set.num, key: set.key }, 'Set ' + set.num + ': ' + set.title);
+      return !steps.length ? '' : X.startFlow(steps, null, st.from === 'topics' ? X.names(st.topics, 2) : st.from === 'missed' ? 'What I missed' : st.from === 'plan' ? X.planName(plan) : 'Everything for my job');
     }
     main.addEventListener('click', function (e) {
       var b = e.target.closest('button');
@@ -220,6 +221,7 @@ main h2 { margin: 1.4rem 0 0.6rem; font-size: 1.1rem; }
     if (on) { location.replace(on.step.href); return; }
     if (go && st.hows.indexOf('tasks') < 0) { leave(); if (go) return; }
     if (!go) draw();
+    if (!go) X.going($('going'), { title: 'Go on with', flows: true, max: 2 });
 
     // The tasks of data/scen/ and the missed quiz questions of all devices are counted after the page is there.
     P.fetchFiles(P.kinds(['scenarios']), function () { items = P.forRole(window.SCEN || []); if (go) leave(); else if (st.hows.indexOf('tasks') >= 0) amount(); });

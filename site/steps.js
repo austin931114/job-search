@@ -3,21 +3,26 @@
 // parts too, so the reader sees the whole set. Used by learn.html, mock.html, listen.js, quiz.html, case.html and scenarios.html.
 //   Steps.html(where)      the control for the .stepline of a page: where is the text, such as "Question 2 of 5"
 //   Steps.segs(states)     the line under it. states: '', 'on' (got it), 'again' (not yet), 'done' (no result yet), 'now'
-//   Steps.use({ at, items, go, one })   after each screen. items: [{ text (HTML), state, note }], go(i) shows an item. Steps.use(null) on
+//   Steps.use({ at, items, go, one })   after each screen. items: [{ text (HTML), state, note, had, extra }], go(i) shows an item. Steps.use(null) on
 //                          a screen without questions
 (function () {
   'use strict';
-  var P = window.Prep, now = null, box = null, esc = P.esc;
+  var P = window.Prep, opened = false, now = null, box = null, esc = P.esc;
   var NAME = { on: 'Got it', again: 'Not yet', done: 'Answered' };
   function flow() { return window.Practice.flowNow(); }
   function plural(n, one) { return n + ' ' + one + (n === 1 ? '' : 's'); }
-  function answered(l) { return l.filter(function (x) { return x.state; }).length; }
+  // had: whether it was answered in this practice, for a page whose states also come from earlier days (learn.html).
+  // extra: a question that comes once more. It is in the menu, and not in the count.
+  function counted(l) { return l.filter(function (x) { return !x.extra; }); }
+  function answered(l) { return counted(l).filter(function (x) { return x.had === undefined ? x.state : x.had; }).length; }
+  // One part alone needs no list of parts.
+  function parted() { var x = flow(); return x && (x.f.steps.length > 1 || x.f.set) ? x : null; }
 
   function html(where) {
     return '<span class="jump"><button type="button" data-step="-1" aria-label="The one before"></button><button type="button" data-step="menu" aria-haspopup="dialog"><span class="where">' + where + '</span></button><button type="button" data-step="1" aria-label="The next one"></button></span>';
   }
   function segs(states) {
-    var x = flow(), line = '<span class="segs" aria-hidden="true">' + states.map(function (s) { return '<i' + (s ? ' class="' + s + '"' : '') + '></i>'; }).join('') + '</span>';
+    var x = parted(), line = '<span class="segs" aria-hidden="true">' + states.map(function (s) { return '<i' + (s ? ' class="' + s + '"' : '') + '></i>'; }).join('') + '</span>';
     if (!x) return line;
     return '<span class="track" aria-hidden="true">' + x.f.steps.map(function (s, i) { return i === x.i ? line : '<b' + (window.Practice.partDone(x.f, i) ? ' class="on"' : '') + '></b>'; }).join('') + '</span>';
   }
@@ -26,11 +31,13 @@
     now = c;
     close();
     if (!c) return;
+    c.of = counted(c.items).length;
     [].forEach.call(document.querySelectorAll('[data-step="-1"], [data-step="1"]'), function (b) { var i = c.at + Number(b.getAttribute('data-step')); b.disabled = i < 0 || i >= c.items.length; });
-    // How far this part is, for the menu of the other parts and for the plan.
+    // How far this part is, and when it was used last, for the menu of the other parts and for the plan.
     if (!x) return;
     n = answered(c.items); p = (x.f.got || {})[x.i];
-    if (!p || p[0] !== n || p[1] !== c.items.length) P.update(function (s) { var f = s.flows && s.flows[x.id]; if (f) (f.got = f.got || {})[x.i] = [n, c.items.length]; });
+    if (!p || p[0] !== n || p[1] !== c.of || x.f.last !== x.i || !opened) P.update(function (s) { var f = s.flows && s.flows[x.id]; if (f) { (f.got = f.got || {})[x.i] = [n, c.of]; f.last = x.i; f.u = Date.now(); } });
+    opened = true;
   }
 
   // ------------------------------------------------------------ the menu
@@ -42,13 +49,13 @@
   }
   function menu() {
     if (!now) return;
-    var x = flow(), one = now.one || 'question', n = answered(now.items), set = x && x.f.set, all = x && x.f.steps.length;
+    var x = parted(), one = now.one || 'question', n = answered(now.items), set = x && x.f.set, all = x && x.f.steps.length;
     close();
     box = document.createElement('dialog');
     box.className = 'steps';
     box.setAttribute('aria-label', 'All ' + one + 's');
-    box.innerHTML = '<div class="head"><div><h2>' + (set ? 'Set ' + set.num : x ? 'This practice' : 'All ' + one + 's') + '</h2><p>' + (x ? x.f.steps.filter(function (s, i) { return window.Practice.partDone(x.f, i); }).length + ' of ' + plural(all, 'part') + ' done' : n + ' of ' + now.items.length + ' done') + '</p></div><button type="button" class="btn" data-close>Close</button></div>' +
-      (x ? parts(x) + '<h3>' + esc(x.f.steps[x.i].name) + ': ' + n + ' of ' + now.items.length + ' done</h3>' : '') +
+    box.innerHTML = '<div class="head"><div><h2>' + (set ? 'Set ' + set.num : x ? 'This practice' : 'All ' + one + 's') + '</h2><p>' + (x ? x.f.steps.filter(function (s, i) { return window.Practice.partDone(x.f, i); }).length + ' of ' + plural(all, 'part') + ' done' : n + ' of ' + now.of + ' done') + '</p></div><button type="button" class="btn" data-close>Close</button></div>' +
+      (x ? parts(x) + '<h3>' + esc(x.f.steps[x.i].name) + ': ' + n + ' of ' + now.of + ' done</h3>' : '') +
       '<ol class="all">' + now.items.map(function (y, i) {
         return '<li><button type="button" data-jump="' + i + '"' + (i === now.at ? ' aria-current="true"' : '') + '><i class="' + (y.state || '') + '">' + (i + 1) + '</i><span class="t">' + y.text + '</span><span class="m">' + (y.note || (y.state ? NAME[y.state] : i === now.at ? 'Now' : '')) + '</span></button></li>';
       }).join('') + '</ol>';

@@ -232,11 +232,14 @@ details.fold > summary { margin: 0; padding: 0; text-indent: 0; }
   // screen and its place in the list. A second session at the same address has its own place in the storage, and each step of
   // the history names its session, so the way back never mixes the two.
   var main = document.getElementById('main'), KEEP = 'case' + location.search, HOUR = 3600000, x, plan, S, T = null, Y = null, since = 0, timer = 0;
-  function save() { try { sessionStorage.setItem(KEEP + '#' + S.at, JSON.stringify(S)); sessionStorage.setItem(KEEP, S.at); } catch (e) { /* no storage: only a reload starts again */ } }
+  // In a practice (Practice.startFlow) it is also kept with the practice, for any time and any device.
+  function save(typing) { if (!typing) X.hold(S.done ? null : S); try { sessionStorage.setItem(KEEP + '#' + S.at, JSON.stringify(S)); sessionStorage.setItem(KEEP, S.at); } catch (e) { /* no storage: only a reload starts again */ } }
   // An unfinished session goes on for an hour. A finished one comes back only on the way back or on a reload.
   function resume(st) {
     var s = null, nav = window.performance && performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
     try { s = JSON.parse(sessionStorage.getItem(KEEP + '#' + ((st && st.s) || sessionStorage.getItem(KEEP))) || 'null'); } catch (e) { /* no storage */ }
+    var kept = !(st && st.s) && X.held();
+    if (kept && kept.list && kept.list.length && kept.list.every(function (y) { return A.cases({ id: y.ref }).length; })) return kept;
     return s && s.list && s.list.length && Date.now() - s.at < HOUR && (!s.done || (nav && nav.type !== 'navigate')) && s.list.every(function (y) { return A.cases({ id: y.ref }).length; }) ? s : null;
   }
 
@@ -257,7 +260,7 @@ details.fold > summary { margin: 0; padding: 0; text-indent: 0; }
       T = A['case'](Y.ref);
       if (!T.loaded) { T = null; lost(); return; }
       document.title = T.kindName;
-      main.innerHTML = top(n > 1 ? 'Task ' + (i + 1) + ' of ' + n : esc(T.kindName), n > 1 || X.flowNow() ? window.Steps.segs(S.list.map(function (z, k) { return k === i ? 'now' : z.r === 'got' ? 'on' : z.r ? 'again' : ''; })) : '') +
+      main.innerHTML = top(n > 1 ? 'Task ' + (i + 1) + ' of ' + n : esc(T.kindName), n > 1 || X.inParts() ? window.Steps.segs(S.list.map(function (z, k) { return k === i ? 'now' : z.r === 'got' ? 'on' : z.r ? 'again' : ''; })) : '') +
         '<article class="q' + (Y.open ? ' open' : '') + '">' + problem(T, Y, n > 1) + '<div id="answer">' + answer(T, Y) + '</div></article><div class="dock" id="dock">' + dock(T, Y) + '</div>';
       window.Steps.use({ at: i, one: 'task', go: go, items: S.list.map(function (z) { return { text: A['case'](z.ref).title, state: z.r === 'got' ? 'on' : z.r ? 'again' : '' }; }) });
       since = Date.now();
@@ -316,7 +319,7 @@ details.fold > summary { margin: 0; padding: 0; text-indent: 0; }
     else if (what === 'clock') { if (Y.run) stop(); else { Y.run = Date.now(); run(); } b.textContent = clock(Y); save(); }
     else rate(what);
   });
-  main.addEventListener('input', function (e) { if (e.target.id === 'draft' && Y) { Y.draft = e.target.value; save(); } });
+  main.addEventListener('input', function (e) { if (e.target.id === 'draft' && Y) { Y.draft = e.target.value; save(true); } });
   // Space or Enter opens the next step, 1 is Not yet, 2 is Got it. A key on a button, a link or a field keeps its own meaning.
   document.addEventListener('keydown', function (e) {
     if (!T || e.defaultPrevented || e.repeat || e.ctrlKey || e.metaKey || e.altKey || (e.target.closest && e.target.closest('a, button, input, textarea, select, summary'))) return;

@@ -591,6 +591,26 @@ function work(t, how) {
   const l = open(steps[0].href, box); mock(l, 'g', 0); check('with both parts it is done', set().done && /^Set 1 is done/.test(l.at('.nextup .eyebrow')), l.at('.nextup'));
 }
 
+// ---------------------------------------------------------------- several plans and practices at the same time (going in practice.js)
+{
+  const box = { local: {}, session: {} }, start = (h) => { const t = open('practice.html?role=support', box); t.click('[data-from="job"]'); how(t, h); return open(leads(t), box); }, list = () => open('practice.html?role=support', box);
+  check('nothing is going on at first', !list().at('#going'));
+  const m = start('mock'); m.click('#done'); m.click('[data-r="got"]'); const q1 = m.at('h1');
+  start('quiz'); same('a practice without an answer is not in the list', list().body.querySelectorAll('.going li').length, 1);
+  const q = start('quiz'); q.click('#reveal'); q.click('.opt'); q.click('[data-conf="sure"]'); q.click('#next');
+  let l = list(), rows = l.body.querySelectorAll('.going li');
+  check('both are there, the last one first, with how far they are', rows.length === 2 && /^Quick quiz ?Everything for my job, 1 of 10 done/.test(text(rows[0])) && /^Mock interview ?Everything for my job, 1 of 5 done/.test(text(rows[1])), rows.map(text).join(' | '));
+  box.session = {}; // another tab, or another device
+  const m2 = open(rows[1].querySelector('a').getAttribute('href'), box); same('the mock interview goes on at the same question', [m2.at('h1'), m2.at('.where')], [q1, 'Question 2 of 5']);
+  check('one part alone has no list of parts', !m2.body.querySelector('.track'));
+  mock(m2, 'g', 0); l = list(); same('what is finished leaves the list', l.body.querySelectorAll('.going li').length, 1);
+  l.click('.going .off'); l.click('.gone button'); same('a tap takes one off, with a way back', list().body.querySelectorAll('.going li').length, 1);
+  list().click('.going .off'); same('and off it stays', list().body.querySelectorAll('.going li').length, 0);
+  // Two plans: plan.html keeps them in planRecent.
+  l.w.Prep.update((x) => { x.planPick = { job: 'aws-support', card: '', kind: 'tech', time: '1d' }; x.planRecent = [x.planPick, { job: 'data-analyst', kind: 'tech', time: '1d' }]; });
+  const s = open('index.html?role=support', box); check('the start page has the other plan with its progress', /^Also going on Data analyst, technical round 0 of \d+ sets done/.test(s.at('#going')), s.at('#going'));
+}
+
 // ---------------------------------------------------------------- the history (history.js, review.html)
 {
   const box = { local: {} }, m = open('mock.html?topic=dns&n=3&role=support', box); mock(m, 'gag', 1);

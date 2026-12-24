@@ -192,7 +192,7 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
     }
     r.how = r.kind === 'topic' && x.more === 'how';
     r.at = r.how ? -1 : x.end || x.more ? r.refs.length : ref ? r.refs.indexOf(ref) : -1;
-    if (x.go && r.at < 0 && r.kind !== 'topic') r.at = Math.max(open(r), 0);
+    if (x.go && r.at < 0 && r.kind !== 'topic') r.at = Math.max(firstOpen(r), 0);
     r.gone = !!ref && !home;
     r.depth = depth; r.visit = x.depth; r.more = x.more; r.by = r.o || last || undefined;
     if (r.by) A.list(r.by); // Ask.q counts in this list, and needs it to be there
@@ -252,6 +252,13 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
   // A closed part whose text is drawn when it is opened.
   function later(name, count, key) { return '<details class="fold" data-fill="' + key + '"><summary>' + name + (count ? ' <span>' + count + '</span>' : '') + '</summary><div class="in"></div></details>'; }
   // The way back: from a question to the first screen of its topic, or to the plan it belongs to. bare: without the segments.
+  // Whether a question was rated since this practice began. undefined: this page is not part of a practice.
+  function had(ref) { var f = window.Practice.flowNow(), x = f && A.last(ref); return f ? !!x && x.at >= f.f.t : undefined; }
+  // Where a practice begins or goes on: a question that is not rated in it, and of these one that is not known yet.
+  function firstOpen(r) {
+    var l = r.refs.map(function (ref, i) { return i; }).filter(function (i) { return !had(r.refs[i]); }), n = l.filter(function (i) { return A.state(r.refs[i]) !== 'got'; });
+    return window.Practice.flowNow() ? (n.length ? n[0] : l.length ? l[0] : 0) : open(r);
+  }
   function stateOf(ref) { var s = A.state(ref); return s === 'got' ? 'on' : s === 'again' ? 'again' : ''; }
   function topline(r, where, bare) {
     var group = r.topic && M.groupOf(r.topic.id), up = r.how || (!r.o && r.at >= 0 && r.at < r.refs.length), to_ = up ? [to(r, -1), esc(r.name)] : r.kind === 'list' ? [P.href('practice.html'), 'Practice'] : r.o ? [A.href.plan(r.o), 'My plan'] : [P.href('topics.html' + (group ? '#' + group.id : '')), 'All topics'];
@@ -702,7 +709,7 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
       link(set ? P.href(P.START) : P.href('topics.html'), set ? 'My plan' : 'All topics', set ? 'btn primary big' : 'quiet');
   }
 
-  window.LearnPage = { stateOf: stateOf, read: read, run: run, written: written, to: to, open: open, order: order, came: came, after: after, soon: soon, second: second, KIND: KIND, first: first, how: how, question: question, answer: answer, last: last, rest: rest, sayTitle: sayTitle, whole: whole, along: along, look: look, exhibit: exhibit, item: item, best: best, lost: lost, nodes: nodes, deepParts: deepParts, layout: layout, lines: lines, hang: hang, noted: noted, nextTopic: nextTopic };
+  window.LearnPage = { had: had, stateOf: stateOf, read: read, run: run, written: written, to: to, open: open, order: order, came: came, after: after, soon: soon, second: second, KIND: KIND, first: first, how: how, question: question, answer: answer, last: last, rest: rest, sayTitle: sayTitle, whole: whole, along: along, look: look, exhibit: exhibit, item: item, best: best, lost: lost, nodes: nodes, deepParts: deepParts, layout: layout, lines: lines, hang: hang, noted: noted, nextTopic: nextTopic };
 })();
 </script>
 <script>
@@ -788,7 +795,7 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
     try { sessionStorage.setItem('place', JSON.stringify(a ? [location.href, window.pageYOffset, opened(a)] : null)); } catch (e) { /* storage may be blocked */ }
   }
   // The line "Question 2 of 5", its arrows and its menu (steps.js).
-  function menu() { if (!from()) window.Steps.use({ at: R.at, go: function (i) { go(i); }, items: R.refs.map(function (ref) { return { text: window.Prep.esc(A.q(ref, R.by).ask), state: L.stateOf(ref) }; }) }); }
+  function menu() { if (!from()) window.Steps.use({ at: R.at, go: function (i) { go(i); }, items: R.refs.map(function (ref) { return { text: window.Prep.esc(A.q(ref, R.by).ask), state: L.stateOf(ref), had: L.had(ref) }; }) }); }
   function reveal() {
     if (!Q || shown) return;
     shown = true; wait = Date.now() + 350;

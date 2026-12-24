@@ -455,19 +455,21 @@ Prep.ready(function (R) {
 
   function openItem(it) { return session.mode === 'practice' ? !it.checked : !it.picked.length; }
   function stateOf(it) { return openItem(it) ? '' : session.mode !== 'practice' ? 'done' : isRight(it) && !it.guess ? 'on' : 'again'; }
-  // In a practice with several parts the reader can go to another part and come back: the quiz is kept in this tab.
-  var KEEP = P.params.get('flow') ? 'quiz ' + P.params.get('flow') : '';
+  // The quiz of a practice (Practice.startFlow) is kept with it: the reader can leave, and go on later on any device.
+  var KEEP = !!X.flowNow(), mark = '';
   var opening = true; // the first quiz of this page: later ones are new
   function keep() {
     var x = {}, k;
     if (!KEEP || session.retry) return;
+    // Not at every tap on an option: when the question changes, or an answer is given.
+    k = [session.i, session.items.length, session.items.filter(openItem).length].join(); if (k === mark) return;
+    mark = k;
     for (k in session) if (k !== 'answered') x[k] = session[k];
     x.run = P.run; x.items = session.items.map(function (it) { var y = {}, j; for (j in it) y[j] = j === 'q' ? it.q.id : it[j]; return y; });
-    try { sessionStorage.setItem(KEEP, JSON.stringify(x)); } catch (e) { /* no storage: it starts again */ }
+    X.hold(x);
   }
   function kept() {
-    var x = null;
-    try { x = KEEP && JSON.parse(sessionStorage.getItem(KEEP) || 'null'); } catch (e) { /* no storage */ }
+    var x = X.held();
     if (!x || !x.items || !x.items.length || !x.items.every(function (it) { return byId[it.q]; })) return null;
     x.items.forEach(function (it) { it.q = byId[it.q]; });
     x.cur = -1;
@@ -490,7 +492,7 @@ Prep.ready(function (R) {
     $('qNote').textContent = item.repeat ? '' : more ? (more === 1 ? '1 missed question comes' : more + ' missed questions come') + ' once more.' : !s.i && left > 2 && s.mode === 'practice' && !s.retry ? 'The ones you miss come once more.' : '';
     $('qFrom').innerHTML = s.topics ? fromRole(q) : '';
     $('qTrack').innerHTML = window.Steps.segs(s.items.map(function (it, i) { return i === s.i ? 'now' : stateOf(it); }));
-    window.Steps.use({ at: s.i, go: function (i) { tick(); s.i = i; renderQ(); window.scrollTo(0, 0); }, items: s.items.map(function (it) { return { text: P.fmt(it.q.q), state: stateOf(it), note: it.repeat && !it.checked ? 'Once more' : it.checked && s.mode === 'practice' ? (!isRight(it) ? 'Missed' : it.guess ? 'A guess' : 'Right') : '' }; }) });
+    window.Steps.use({ at: s.i, go: function (i) { tick(); s.i = i; renderQ(); window.scrollTo(0, 0); }, items: s.items.map(function (it) { return { text: P.fmt(it.q.q), state: stateOf(it), extra: !!it.repeat, note: it.repeat && !it.checked ? 'Once more' : it.checked && s.mode === 'practice' ? (!isRight(it) ? 'Missed' : it.guess ? 'A guess' : 'Right') : '' }; }) });
     keep();
     Gloss.close();
     $('qText').innerHTML = P.fmt(q.q);
@@ -694,7 +696,7 @@ Prep.ready(function (R) {
   function finish(early) {
     var s = session;
     tick(); s.cur = -1; window.Steps.use(null);
-    try { if (KEEP && !early) sessionStorage.removeItem(KEEP); } catch (e) { /* no storage */ }
+    if (!early) X.hold(null);
     var firsts = s.items.filter(function (it) { return !it.repeat; });
     var answered = firsts.filter(function (it) { return s.mode === 'practice' ? it.checked : it.picked.length; });
     if (s.mode === 'test') answered.forEach(record);

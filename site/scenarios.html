@@ -348,16 +348,15 @@ Prep.ready(function (R) {
   function stateOf(i) { return !session[i] ? '' : full(session[i]) ? 'on' : 'again'; }
   function done() { return session.filter(Boolean); }
   function menu() { window.Steps.use({ at: idx, one: 'task', go: function (i) { idx = i; show(); }, items: queue.map(function (it, i) { return { text: P.esc(it.title), state: stateOf(i) }; }) }); }
-  // In a practice with several parts the reader can go to another part and come back: the tasks are kept in this tab.
-  var KEEP = P.params.get('flow') ? 'tasks ' + P.params.get('flow') : '';
+  // The tasks of a practice (Practice.startFlow) are kept with it: the reader can leave, and go on later on any device.
+  var KEEP = !!X.flowNow();
   var opening = true; // the first tasks of this page: later ones are new
   function keep() {
     if (!KEEP) return;
-    try { sessionStorage.setItem(KEEP, JSON.stringify({ run: P.run, idx: idx, ids: queue.map(function (it) { return it.id; }), session: queue.map(function (it, i) { var r = session[i]; return r ? { got: r.got, max: r.max, why: r.why } : null; }) })); } catch (e) { /* no storage: they start again */ }
+    X.hold({ run: P.run, idx: idx, ids: queue.map(function (it) { return it.id; }), session: queue.map(function (it, i) { var r = session[i]; return r ? { got: r.got, max: r.max, why: r.why } : null; }) });
   }
   function kept() {
-    var x = null, l;
-    try { x = KEEP && JSON.parse(sessionStorage.getItem(KEEP) || 'null'); } catch (e) { /* no storage */ }
+    var x = X.held(), l;
     l = x && x.ids ? x.ids.map(function (id) { return ALL.filter(function (it) { return it.id === id; })[0]; }) : [];
     if (!l.length || !l.every(Boolean)) return;
     P.startRun(x.run); queue = l; idx = Math.min(x.idx, l.length - 1);
@@ -369,7 +368,7 @@ Prep.ready(function (R) {
     var kind = label(cur.type), from = cur.who && !/^all /i.test(cur.who) ? cur.who : /^(job|options|kind)$/.test(choice.what) ? fromRole(cur) : '';
     $('typeTag').textContent = [kind, cur.area && kind.indexOf(cur.area) < 0 ? cur.area : '', from].filter(Boolean).join(' · ');
     $('pos').textContent = queue.length === 1 ? '' : 'Task ' + (idx + 1) + ' of ' + queue.length;
-    var alone = queue.length === 1 && !X.flowNow();
+    var alone = queue.length === 1 && !X.inParts();
     if (!alone && queue.length === 1) $('pos').textContent = 'Task 1 of 1';
     $('run').querySelector('.jump').classList.toggle('hidden', alone);
     $('prog').innerHTML = alone ? '' : window.Steps.segs(queue.map(function (_, i) { return i === idx ? 'now' : stateOf(i); }));
@@ -766,7 +765,7 @@ Prep.ready(function (R) {
     var early = nextTask() >= 0 || !session[idx];
     session = done(); window.Steps.use(null);
     if (!session.length) { toStart(); return; }
-    try { if (KEEP && !early) sessionStorage.removeItem(KEEP); } catch (e) { /* no storage */ }
+    if (!early) X.hold(null);
     var not = session.filter(function (r) { return !full(r); }), right = session.length - not.length, total = session.length;
     var topics = X.uniq(session.map(function (r) { return topicsOf(r.id)[0]; }).filter(Boolean));
     X.keep({ mode: 'tasks', right: right, total: total, topics: topics });

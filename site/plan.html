@@ -378,7 +378,7 @@ details.fold > .fold { margin-bottom: 0; }
     return '<p class="mixed">This plan has ' + (l.length > 1 ? l.slice(0, -1).join(', ') + ' and ' : '') + l[l.length - 1] + '.</p>';
   }
   function body(p, now, open, n) {
-    return top(p, now) + next(p, now) + (p.sets.length ? mixed(p) + '<h2 class="sr-only">The sets</h2>' + list(p, open) : '') + '<div class="ends">' + change(p, now) + left(p, n) + about(p) + morning(p) + '</div>';
+    return top(p, now) + next(p, now) + '<div id="plans"></div>' + (p.sets.length ? mixed(p) + '<h2 class="sr-only">The sets</h2>' + list(p, open) : '') + '<div class="ends">' + change(p, now) + left(p, n) + about(p) + morning(p) + '</div>';
   }
 
   // ------------------------------------------------------------ changes to a plan
@@ -445,11 +445,12 @@ Ask.ready(function () {
     var x = X.interviews(p)[0], name = o.mix || X.nameOf(x), me = { mix: o.mix, card: o.card, job: o.job, kind: o.kind, time: o.time }, k = SP.key(o);
     SP.remember(o);
     // The plans opened before, the latest first: the start page offers them.
-    P.update(function (s) { s.planRecent = [me].concat((s.planRecent || []).filter(function (r) { return SP.key(r) !== k; })).slice(0, 6); });
+    P.update(function (s) { s.planRecent = [me].concat((s.planRecent || []).filter(function (r) { return SP.key(r) !== k; })).slice(0, 30); });
     P.setHome(Ask.href.plan(o), 'My plan: ' + name, { job: o.job });
     document.title = 'My plan: ' + name;
     P.nav('plan.html');
     main.innerHTML = X.body(p, Date.now(), open, more);
+    Practice.going(document.getElementById('plans'), { title: 'My other plans', plans: true, skip: k, closed: true });
   }
   // Draws the page again. What was open stays open, and the page stays where it was.
   function redraw(open, focus) {

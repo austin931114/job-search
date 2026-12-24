@@ -87,11 +87,14 @@
   }, { more: function () { return SP.cardFiles(X.plan()); } });
 
   // ------------------------------------------------------------ the session in this tab
-  function save() { try { sessionStorage.setItem(KEEP, JSON.stringify(S)); } catch (e) { /* no storage: the mock works, only without a way back */ } }
+  // In a practice (Practice.startFlow) it is also kept with the practice, for any time and any device.
+  function save() { X.hold(S.done ? null : S); try { sessionStorage.setItem(KEEP, JSON.stringify(S)); } catch (e) { /* no storage: the mock works, only without a way back */ } }
   // An unfinished session goes on for an hour. A finished one shows its last screen again only on the way back or on a reload.
   function resume() {
     var s = null, nav = window.performance && performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
     try { s = JSON.parse(sessionStorage.getItem(KEEP) || 'null'); } catch (e) { /* no storage */ }
+    var kept = X.held();
+    if (kept && kept.list && kept.list.length && kept.list.every(function (y) { return A.topicOf(y.ref); })) { S = kept; return true; }
     if (!s || !s.list || !s.list.length || Date.now() - s.at > HOUR || (s.done && (!nav || nav.type === 'navigate')) || !s.list.every(function (y) { return A.topicOf(y.ref); })) return false;
     S = s;
     return true;
@@ -113,7 +116,7 @@
     var y = S.list[S.i], a = A.q(y.ref), t0 = Date.now();
     save(); open = '';
     main.innerHTML = top(y) + '<article class="q" id="q"><h1 tabindex="-1">' + esc(spoken(a.ask)) + '</h1><p class="hint">Say your answer out loud.</p></article><div class="dock" id="dock"><button class="btn primary" id="done">I have answered</button></div>';
-    window.Steps.use({ at: S.i, go: function (i) { clearInterval(timer); S.i = i; show(); }, items: S.list.map(function (z) { return { text: esc(spoken(A.q(z.ref).ask)), state: z.r === 'got' ? 'on' : z.r ? 'again' : '', note: z.again && !z.r ? 'Once more' : '' }; }) });
+    window.Steps.use({ at: S.i, go: function (i) { clearInterval(timer); S.i = i; show(); }, items: S.list.map(function (z) { return { text: esc(spoken(A.q(z.ref).ask)), state: z.r === 'got' ? 'on' : z.r ? 'again' : '', note: z.again && !z.r ? 'Once more' : '', extra: z.again }; }) });
     window.scrollTo(0, 0);
     if (S.i) main.querySelector('h1').focus({ preventScroll: true });
     clearInterval(timer);

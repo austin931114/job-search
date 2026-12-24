@@ -69,9 +69,9 @@
   }
   // The practice of this set that was begun and not finished: { step, at, of }.
   function goingOn(o, s) {
-    var l = P.load().flows || {}, k = SP.key(o), f = Object.keys(l).map(function (id) { return l[id]; }).filter(function (f) { return f.set && f.set.plan === k && f.set.key === s.key; }).sort(function (a, b) { return b.t - a.t; })[0];
-    var i = f ? openPart(f, -1) : -1, begun = f && f.steps.some(function (x, k) { return partDone(f, k) || ((f.got || {})[k] || [0])[0] > 0; });
-    return begun && i >= 0 ? { step: f.steps[i], at: i, of: f.steps.length } : null;
+    var l = P.load().flows || {}, k = SP.key(o), id = Object.keys(l).filter(function (x) { return l[x].set && l[x].set.plan === k && l[x].set.key === s.key; }).sort(function (a, b) { return used(l[b]) - used(l[a]); })[0], f = id && l[id];
+    var i = f ? partNow(f) : -1;
+    return i >= 0 && begun(f) ? { step: f.steps[i], at: i, of: f.steps.length, id: id } : null;
   }
   function small(c) { return { max: c.max, small: true }; }
   // count: { kind, d, max, one } when the reader can choose how many. The number in the line and on the button then follows the choice.
@@ -83,14 +83,20 @@
   // Several ways in one practice, one after another: state.flows[id] = { t, steps: [{ name, line, label, href }] },
   // the last 20 of them, because two devices can be in different ones. Each address says which
   // part it is (flow=<id>-<number>), and the last screen of a part leads to the next one. startFlow(steps) returns the first address. set: { o, plan, num, key } when it is a set of a plan.
-  function startFlow(steps, set) {
+  // What was begun: a part is done, or a question is answered.
+  function begun(f) { return f.steps.some(function (x, k) { return partDone(f, k) || ((f.got || {})[k] || [0])[0] > 0; }); }
+  // The part to go on with: the one that was open last, or else the first that is not done. -1: all are done.
+  function partNow(f) { return f.steps[f.last] && !partDone(f, f.last) ? f.last : openPart(f, -1); }
+  // name: what it is about, for the list of what is going on.
+  function startFlow(steps, set, name) {
     var id = Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
     steps = steps.map(function (s, i) { return { name: s.name, line: s.line, label: s.label, href: s.href + (s.href.indexOf('?') < 0 ? '?' : '&') + 'flow=' + id + '-' + i }; });
     P.update(function (s) {
       var l = s.flows = s.flows || {};
-      l[id] = { t: Date.now(), done: {}, steps: steps };
+      l[id] = { t: Date.now(), done: {}, steps: steps, name: name || '' };
       if (set) l[id].set = set;
-      Object.keys(l).sort(function (a, b) { return l[b].t - l[a].t; }).slice(20).forEach(function (k) { delete l[k]; });
+      // Any number can be open at the same time. The oldest go first: never begun, or done.
+      Object.keys(l).sort(function (a, b) { return live(l[b]) - live(l[a]) || used(l[b]) - used(l[a]); }).slice(60).forEach(function (k) { if (k !== id) delete l[k]; });
     });
     return steps[0].href;
   }
@@ -107,6 +113,89 @@
     return at[1] && f && f.steps[i] ? { id: at[0], f: f, i: i } : null;
   }
   // Whether this page is a part of the practice of a set. Then the last part makes the set done, not each page by itself.
+  function live(f) { return begun(f) && openPart(f, -1) >= 0 ? 1 : 0; }
+  function used(f) { return f.u || f.t; }
+  // Where the reader is in a part (its questions, what is answered), so that it goes on there later, on any device. Only for a page
+  // that is part of a practice. hold(null): nothing is kept any more.
+  function hold(data) {
+    var x = flowNow(), had = x && (x.f.keep || {})[x.i];
+    if (!x || (data ? JSON.stringify(data) === JSON.stringify(had) : !had)) return;
+    P.update(function (s) { var f = s.flows[x.id], k = f.keep = f.keep || {}; f.u = Date.now(); if (data) k[x.i] = data; else delete k[x.i]; });
+  }
+  function held() { var x = flowNow(), d = x && (x.f.keep || {})[x.i]; return d ? JSON.parse(JSON.stringify(d)) : null; }
+  // ------------------------------------------------------------ everything that is going on
+  // Any number of plans and practices can be open at the same time. A plan keeps its own sets, and a practice its own place.
+  function planName(o) {
+    var c = !o.mix && o.card && SP.card(o.card), j = !o.mix && window.StudyMap.job(c ? c.job : o.job);
+    return o.mix || (c ? c.employer : j.name) + ', ' + SP.kind(o.kind).name.toLowerCase();
+  }
+  // The plans opened before (state.planRecent), without the one with the key skip.
+  function plans(skip) {
+    return (P.load().planRecent || []).map(function (r) {
+      var m = r.mix && SP.mixOf(r.mix), c = (m || r).card && SP.card((m || r).card), j = window.StudyMap.job(c ? c.job : (m || r).job);
+      if (r.mix ? !m : !j || !SP.kind(r.kind) || (r.card && !c)) return null;
+      return { mix: r.mix, card: r.mix ? '' : r.card, job: r.mix ? '' : j.id, kind: r.mix ? m.kind || '' : r.kind, time: r.time, role: (j || { role: P.role }).role };
+    }).filter(function (o) { return o && SP.key(o) !== skip; });
+  }
+  // The practices that were begun and are not done, the one used last first. Of a set only the last one counts.
+  function goingOnNow() {
+    var l = P.load().flows || {}, seen = {};
+    return Object.keys(l).filter(function (id) { return live(l[id]); }).sort(function (a, b) { return used(l[b]) - used(l[a]); }).filter(function (id) {
+      var t = l[id].set, k = t && t.plan + ' ' + t.key, p, s;
+      if (!t) return true;
+      if (seen[k]) return false;
+      seen[k] = true;
+      if ((t.o.mix && !SP.mixOf(t.o.mix)) || (t.o.card && !SP.card(t.o.card))) return false;
+      p = A().plan(t.o); s = p && p.sets.filter(function (y) { return y.key === t.key; })[0];
+      return !!s && !s.done;
+    }).map(function (id) { return { id: id, f: l[id] }; });
+  }
+  function rowOf(what, id, href, title, line, share) {
+    return '<li><a href="' + P.esc(href) + '"><span class="t"><b>' + P.esc(title) + '</b><small>' + P.esc(line) + '</small><span class="howfar" aria-hidden="true"><i style="width:' + Math.round(100 * share) + '%"></i></span></span></a><button type="button" class="off" data-off="' + what + '" data-id="' + P.esc(id) + '" aria-label="Take off this list: ' + P.esc(title) + '"></button></li>';
+  }
+  function planRow(o) {
+    var p = A().plan(o), l = p ? p.sets.slice(0, p.enough) : [], n = l.filter(function (s) { return s.done; }).length;
+    return p ? rowOf('plan', SP.key(o), A().href.plan(o), planName(o), !l.length ? 'Empty' : n === l.length ? p.doneName : n + ' of ' + many(l.length, 'set') + ' done', l.length ? n / l.length : 0) : '';
+  }
+  function flowRow(x) {
+    var f = x.f, i = partNow(f), g = f.got || {}, step = f.steps[i], now = g[i], several = f.steps.length > 1;
+    var share = f.steps.reduce(function (n, s, k) { return n + (partDone(f, k) ? 1 : g[k] && g[k][1] ? g[k][0] / g[k][1] : 0); }, 0) / f.steps.length;
+    var line = (f.set ? planName(f.set.o) + '. ' : '') + (several ? 'Part ' + (i + 1) + ' of ' + f.steps.length + ': ' + step.name : f.set ? step.name : f.name) + (now ? ', ' + now[0] + ' of ' + now[1] + ' done' : '');
+    return rowOf('flow', x.id, step.href, !several && !f.set ? step.name : f.name || (f.set ? 'Set ' + f.set.num : 'Practice'), line, share);
+  }
+  // Draws the list into box. c: { title, plans: true, skip (the key of a plan that the page shows already), flows: true, not (the id of
+  // a practice that the page shows already), max (more are closed), closed (all are closed under the title) }.
+  function going(box, c) {
+    var l = c.plans ? plans(c.skip) : [], files = {};
+    if (!box) return;
+    l.concat(c.flows ? Object.keys(P.load().flows || {}).map(function (id) { return (P.load().flows[id].set || {}).o; }).filter(Boolean) : []).forEach(function (o) { SP.cardFiles(o).forEach(function (f) { files[f] = true; }); });
+    P.fetchFiles(Object.keys(files), function () {
+      var rows = (c.flows ? goingOnNow().filter(function (x) { return x.id !== c.not; }).map(flowRow) : []).concat(l.map(planRow)).filter(Boolean), max = c.max || 3, few = rows.length > max + 1 ? rows.slice(0, max) : rows, rest = rows.slice(few.length);
+      function ol(r) { return '<ol class="rows2 going">' + r.join('') + '</ol>'; }
+      box.innerHTML = !rows.length ? '' : c.closed ? '<details class="fold"><summary>' + P.esc(c.title) + ' <span>' + rows.length + '</span></summary>' + ol(rows) + '</details>'
+        : '<section><h2>' + P.esc(c.title) + '</h2>' + ol(few) + (rest.length ? '<details class="fold"><summary>' + rest.length + ' more</summary>' + ol(rest) + '</details>' : '') + '</section>';
+    });
+    if (box.wired) return;
+    box.wired = true;
+    // Off the list: the answers and the sets that are done stay. The line stays until the page is left, with a way to undo it.
+    box.addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-off]'), li = b && b.closest('li'), id = b && b.getAttribute('data-id'), flow = b && b.getAttribute('data-off') === 'flow', was, old;
+      if (!b) return;
+      P.update(function (s) {
+        if (flow) { was = (s.flows || {})[id]; if (s.flows) delete s.flows[id]; }
+        else { was = s.planRecent; s.planRecent = (s.planRecent || []).filter(function (r) { return SP.key(r) !== id; }); }
+      });
+      old = li.innerHTML;
+      li.innerHTML = '<p class="gone" role="status">Off the list. Your answers stay in Review. <button type="button" class="linkish">Undo</button></p>';
+      li.querySelector('button').onclick = function () {
+        P.update(function (s) { if (flow) { s.flows = s.flows || {}; s.flows[id] = was; } else s.planRecent = was; });
+        li.innerHTML = old;
+      };
+      li.querySelector('button').focus({ preventScroll: true });
+    });
+  }
+
+  function inParts() { var x = flowNow(); return !!x && (x.f.steps.length > 1 || !!x.f.set); }
   function inSet() { var x = flowNow(); return !!x && !!x.f.set; }
   // The card at the end of a part, or '' when this page is not part of such a practice. It also notes that the part is done.
   // early: the part was ended before its last question, so it does not count.
@@ -122,6 +211,7 @@
       f = flowNow().f; set = f.set; s = set && openPart(f, i) < 0 && A().plan(set.o); s = s && s.sets[set.num - 1];
       if (s && s.key === set.key) A().mark(set.o, set.num, 'mocked');
     }
+    if (f.steps.length === 1 && !f.set) return ''; // one part alone: the page has its own card
     k = openPart(f, i); if (k === i) k = -1;
     n = f.steps[k];
     if (n) return card('Next: part ' + (k + 1) + ' of ' + f.steps.length, n.name, n.line, n.href, n.label);
@@ -379,7 +469,7 @@
   if (!document.getElementById('practiceCss')) { var st = document.createElement('style'); st.id = 'practiceCss'; st.textContent = CSS; document.head.appendChild(st); }
 
   window.Practice = {
-    plan: plan, setOf: setOf, next: next, startFlow: startFlow, flowCard: flowCard, inSet: inSet, flowNow: flowNow, partDone: partDone, setHref: setHref, setWays: setWays, waysLeft: waysLeft, waysText: waysText, partOf: partOf, goingOn: goingOn, card: card, nextCard: nextCard, quizHref: quizHref, mockHref: mockHref, pick: pick, best: best, rest: rest, notYet: notYet,
+    plan: plan, setOf: setOf, next: next, startFlow: startFlow, flowCard: flowCard, inSet: inSet, inParts: inParts, flowNow: flowNow, partDone: partDone, setHref: setHref, hold: hold, held: held, going: going, goingOnNow: goingOnNow, planName: planName, setWays: setWays, waysLeft: waysLeft, waysText: waysText, partOf: partOf, goingOn: goingOn, card: card, nextCard: nextCard, quizHref: quizHref, mockHref: mockHref, pick: pick, best: best, rest: rest, notYet: notYet,
     brief: brief, sentence: sentence, leftOut: leftOut, keep: keep, day: day, sessions: sessions, results: results, many: many, uniq: uniq, short: short, names: names,
     TYPES: TYPES, typeName: typeName, typeHref: typeHref, kinds: kinds, taskResults: taskResults, kindList: kindList, offers: offers, topicPicker: topicPicker, lastTopics: lastTopics, asked: asked
   };

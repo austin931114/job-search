@@ -202,3 +202,14 @@ dialog.steps .all .m { flex: none; color: var(--muted); font-size: 0.86rem; }
 @media (hover: hover) and (pointer: fine) { .jump button:not(:disabled):hover, dialog.steps .all button:not([aria-current]):hover { background: var(--hover); } }
 @media (max-width: 34rem) { dialog.steps { width: 100vw; max-height: 85dvh; margin: auto 0 0; border-radius: 18px 18px 0 0; padding-bottom: max(1.25rem, env(safe-area-inset-bottom)); } }
 @media (prefers-reduced-motion: reduce) { dialog.steps, .jump button { transition: opacity 120ms ease-out; } @starting-style { dialog.steps[open] { transform: none; } } }
+
+/* What is going on: plans and practices, each with how far it is (going in practice.js) */
+.going li { display: flex; align-items: center; }
+.rows2.going li > a { flex: 1; min-width: 0; }
+.howfar { display: block; height: 4px; margin: 0.45rem 0 0.15rem; border-radius: 2px; background: var(--hair-strong); overflow: hidden; }
+.howfar i { display: block; height: 100%; border-radius: 2px; background: var(--good); }
+.going .off { flex: none; display: grid; place-items: center; width: 44px; height: 44px; margin-right: 0.4rem; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--muted); cursor: pointer; }
+.going .off::before { content: "\00d7"; font-size: 1.35rem; line-height: 1; }
+.going .off:active { transform: scale(0.96); }
+.going .gone { flex: 1; margin: 0; padding: 0.9rem 1.1rem; color: var(--muted); font-size: 0.95rem; }
+@media (hover: hover) and (pointer: fine) { .going .off:hover { background: var(--hover); color: var(--text); } }
