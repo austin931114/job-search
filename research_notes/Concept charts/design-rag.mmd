@@ -1,0 +1,11 @@
+flowchart TD
+  accTitle: An assistant over your documents
+  accDescr: One flow splits the documents into passages and indexes them with their rights. The other searches only what this person may read, and the model answers only from the best passages, with a link, or says it does not know.
+  d([Documents]) --> p[Split into passages]
+  p --> i[(Index, with rights)]
+  q([Question, and who asks]) --> s[Search what they may read]:::key
+  i --> s
+  s -->|by keyword and by meaning| b[Best passages]
+  b --> m[Model answers only from these]
+  m --> l[With a link]:::good
+  m --> n["Or: I don't know"]

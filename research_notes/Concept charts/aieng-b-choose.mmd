@@ -1,0 +1,10 @@
+flowchart TD
+  accTitle: Prompt, RAG or fine-tuning?
+  accDescr: Start with the prompt and measure it on a test set. Add RAG for facts that change or must be cited. Fine-tune only for a behavior that prompts cannot get, at huge volume. Run the same test set after each step.
+  a[Prompt first]:::key --> t{{Good on the test set?}}
+  t -->|yes| ok[Ship it]:::good
+  t -->|no| w{{What is missing?}}
+  w -->|facts that change| r[Add RAG]
+  w -->|"a behavior<br/>prompts cannot get"| f[Fine-tune, for huge volume]
+  r --> s[Same test set again]
+  f --> s

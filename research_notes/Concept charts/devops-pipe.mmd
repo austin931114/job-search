@@ -1,0 +1,11 @@
+flowchart TD
+  accTitle: A pipeline, from pull request to production
+  accDescr: Quick checks run on the pull request. After the merge the image is built once, tested in staging, approved, and the same image goes to production in steps. If errors rise, go back.
+  p([Pull request]) --> c[Style, types, unit tests]
+  c -->|merge| b[Build the image once]:::key
+  b --> s[Staging: a few tests]
+  s --> a{{Approved?}}
+  a -->|yes| d[Production, in steps]
+  d --> e{{Do errors rise?}}
+  e -->|yes| r[Go back]:::bad
+  e -->|no| f[Done]:::good

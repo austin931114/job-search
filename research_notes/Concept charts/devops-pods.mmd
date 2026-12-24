@@ -1,0 +1,11 @@
+flowchart TD
+  accTitle: From kubectl apply to the first answer
+  accDescr: The API server stores the file, a controller creates the Pods, the scheduler picks a node, the node pulls the image and starts the app, and the readiness probe must pass. Each step can fail in its own way. Three errors are shown.
+  a([API server stores it]) --> c[Controller creates Pods]
+  c --> s[Scheduler picks a node]
+  s --> p[Node pulls the image]
+  s -->|none fits| e1[Pending]:::bad
+  p -->|wrong tag| e2["ImagePull<br/>BackOff"]:::bad
+  p --> r[App starts]
+  r --> t[Readiness passes: traffic]:::key
+  r -->|app dies| e3["CrashLoop<br/>BackOff"]:::bad

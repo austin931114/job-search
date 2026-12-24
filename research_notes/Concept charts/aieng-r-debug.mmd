@@ -1,0 +1,9 @@
+flowchart TD
+  accTitle: A wrong answer: which part failed?
+  accDescr: Take 30 wrong answers and look for the right passage. Not in the index is ingestion, not among the top results is retrieval, sent but misused is generation.
+  a([30 wrong answers]) --> i{{Right passage in the index?}}
+  i -->|no| g1[Ingestion failed]:::bad
+  i -->|yes| s{{Sent to the model?}}:::key
+  s -->|no| g2[Retrieval failed]:::bad
+  s -->|yes| g3[Generation failed]:::bad
+  g1 & g2 & g3 --> z[Fix the biggest group]

@@ -1,0 +1,5 @@
+flowchart TD
+  accTitle: RPO looks back, RTO looks forward
+  accDescr: Both are limits that you set. RPO is the most time you accept from the last good copy to the failure, so the data you may lose. RTO is the most time you accept from the failure until the service works again.
+  a[Last good copy] -->|"RPO: data you may lose"| f[Failure]:::key
+  f -->|"RTO: time you may be down"| r[Service works again]:::good

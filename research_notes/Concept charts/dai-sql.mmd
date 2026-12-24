@@ -1,0 +1,11 @@
+flowchart TD
+  accTitle: The logical order of a SQL query
+  accDescr: FROM and joins, WHERE, GROUP BY, HAVING, window functions, SELECT, DISTINCT, ORDER BY, LIMIT. So WHERE cannot filter on the result of a window function.
+  a[FROM joins the tables] --> b[WHERE drops rows]
+  b --> c[GROUP BY makes groups]
+  c --> d[HAVING drops groups]
+  d --> e[Window functions, after WHERE]:::key
+  e --> f[SELECT picks columns]
+  f --> g[DISTINCT drops copies]
+  g --> h[ORDER BY sorts]
+  h --> i[LIMIT cuts]

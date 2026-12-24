@@ -444,5 +444,15 @@ window.DATA_FILES = {
   ],
   "search": [
     "data/search.js"
+  ],
+  "charts": [
+    "data/charts/index.js",
+    "data/charts/aieng.js",
+    "data/charts/coding.js",
+    "data/charts/db.js",
+    "data/charts/design.js",
+    "data/charts/devops.js",
+    "data/charts/incident.js",
+    "data/charts/sections.js"
   ]
 };

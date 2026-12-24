@@ -1,0 +1,12 @@
+flowchart TD
+  accTitle: "The database is slow": where to look
+  accDescr: Ask what is slow, since when and what changed, and list the sessions. Queries that work lead to the plan of the top statement, queries that wait to a lock or the disk, and a quiet database to the app or the network.
+  a([The database is slow]) -->|"ask what, when, what changed"| s[List the sessions]:::key
+  s --> q{{What do they do?}}
+  q -->|work| p[Plan of top statement]
+  q -->|wait| l[Lock, or the disk]
+  q -->|nothing| n[App's pool, or network]
+  p --> f[Smallest safe fix]
+  l --> f
+  n --> f
+  f --> c[Check the same number]

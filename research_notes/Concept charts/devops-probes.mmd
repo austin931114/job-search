@@ -1,0 +1,10 @@
+flowchart TD
+  accTitle: Three probes, three questions
+  accDescr: Readiness and liveness wait until startup has passed. Readiness decides about traffic only. A failed liveness or startup probe restarts the container, so a liveness check that asks a slow database restarts every Pod.
+  a([Container runs]) --> s{{Startup: finished starting?}}
+  s -->|yes| r{{Readiness: take traffic?}}
+  s -->|yes| l{{Liveness: stuck?}}
+  r -->|yes| t[Gets traffic]:::good
+  r -->|no| n[No traffic, no restart]
+  l -->|yes| k[Container is restarted]:::key
+  s -->|fails| k

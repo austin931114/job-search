@@ -1,0 +1,9 @@
+flowchart TD
+  accTitle: CrashLoopBackOff: find out why it died
+  accDescr: Read the log of the container that died, then Last State and the events. Exit 1 is the app itself, OOMKilled is memory, and a failed liveness probe in the events means that Kubernetes restarted it.
+  a(["CrashLoop<br/>BackOff"]) --> l["kubectl logs --previous"]:::key
+  l --> d["Describe: Last State, events"]
+  d --> q{{Why did it end?}}
+  q -->|exit 1| x[The app itself]
+  q -->|OOMKilled| y[Too much memory]
+  q -->|liveness failed| z[Kubernetes restarted it]

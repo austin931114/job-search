@@ -1,0 +1,11 @@
+flowchart TD
+  accTitle: The tool loop of an agent
+  accDescr: The model gets the messages and the tools. A text reply ends the loop. A tool request is run, each result goes back with its call id, and the model is called again until a step limit.
+  a([Messages and tool list]) --> m[Call the model]
+  m --> q{{Does it want tools?}}
+  q -->|"no, text"| t[Final answer]:::good
+  q -->|yes| r[Run each call]
+  r --> b[One result per call id]:::key
+  b --> l{{Step limit reached?}}
+  l -->|no| m
+  l -->|yes| x[Stop]:::bad

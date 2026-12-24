@@ -1,0 +1,12 @@
+stateDiagram-v2
+  accTitle: The life of a slow job
+  accDescr: Submit saves the job as pending and returns its id at once. A worker sets it to running, and it ends as done, failed or cancelled. A cancel works while the job is pending and while it is running.
+  [*] --> Pending: submit returns an id at once
+  Pending --> Running: a worker takes it
+  Running --> Done: result saved
+  Running --> Failed: error, timeout
+  Running --> Cancelled: cancel
+  Pending --> Cancelled: cancel
+  class Pending key
+  class Done good
+  class Failed bad

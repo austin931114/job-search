@@ -1,0 +1,10 @@
+flowchart TD
+  %% wrap: 80
+  accTitle: Get every page, and survive errors
+  accDescr: A good page leads to the next link until there is none. A 429, a 5xx or a timeout waits longer each time and tries again, and gives up after five tries. A 400 or 404 stops at once.
+  a[Get one page] --> q{{What comes back?}}
+  q -->|"429, 5xx,<br/>timeout"| w[Wait longer,<br/>5 tries max]:::key
+  q -->|"400, 404"| e[Stop at once]:::bad
+  q -->|200| n{{A next link?}}
+  n -->|yes| a
+  n -->|no| d[All pages]:::good

@@ -1,0 +1,9 @@
+flowchart TD
+  accTitle: Inside a transformer
+  accDescr: All tokens enter at once. In each layer every query is compared with every key, scaling and softmax make weights, the weights mix the values, and a feed-forward network follows. After the last layer each token carries its context.
+  a([All tokens at once]) --> q[Query compared with every key]:::key
+  q --> s[Scaling and softmax make weights]
+  s --> v[Weights mix the values]
+  v --> f[Feed-forward network]
+  f -->|next layer| q
+  f -->|last layer| o([Each token, with its context])
