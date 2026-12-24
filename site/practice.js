@@ -44,7 +44,7 @@
     if (!p.next) return { set: 0, what: 'again', title: 'You finished your plan', line: 'Say 5 of its questions once more, mixed.', href: mockHref(o, 5), label: 'Start the mock interview' };
     if (p.roundDone) return { set: 0, what: 'plan', title: 'Every set of this round is done', line: 'Your plan has ' + (p.test ? 'a quick quiz on all of it' : 'a full mock interview') + ' now, and more questions for this job.', href: A().href.plan(o), label: 'Back to my plan' };
     s = p.sets[p.next.set - 1]; n = s.refs.length;
-    if (p.next.what === 'learn') return { set: s.num, what: 'learn', title: 'Set ' + s.num + ': ' + s.title, line: 'Learn ' + many(n, 'question') + ', about ' + many(Math.max(1, s.minutes - n), 'minute') + '.', href: A().href.learn({ set: s.num, plan: o }), label: 'Start' };
+    if (p.next.what === 'learn' && !p.test) return { set: s.num, what: 'learn', title: 'Set ' + s.num + ': ' + s.title, line: 'Learn ' + many(n, 'question') + ', about ' + many(Math.max(1, s.minutes - n), 'minute') + '.', href: A().href.learn({ set: s.num, plan: o }), label: 'Start' };
     if (p.test) return { set: s.num, what: 'quiz', title: 'Set ' + s.num + ': ' + s.title, line: 'Quick quiz, 10 questions.', href: quizHref({ set: s.num, plan: o }), label: 'Start the quick quiz' };
     return { set: s.num, what: 'mock', title: 'Set ' + s.num + ': ' + s.title, line: 'Mock interview, ' + many(n, 'question') + '.', href: A().href.mock({ set: s.num, plan: o }), label: 'Start the mock interview' };
   }

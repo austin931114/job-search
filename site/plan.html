@@ -167,8 +167,9 @@ details.fold > .fold { margin-bottom: 0; }
         : card('Every set is done', 'Now a full mock interview: ' + Math.min(10, p.count) + ' questions from all sets, out loud.', mockHref(p), 'Start the mock interview', on);
     }
     var name = 'Set ' + s.num + ': ' + s.title, n = plural(s.refs.length, 'question');
-    if (p.next.what === 'learn') return card(name, n + ', about ' + P.mins(s.minutes), learnHref(p, s), 'Learn the ' + n);
-    return p.test ? card(name, 'You learned it. Now a quick quiz on its topics: 10 questions.', sayHref(p, s), 'Start the quick quiz')
+    // An online test is multiple choice and tasks, so the quick quiz comes first and shows what to read.
+    if (p.next.what === 'learn' && !p.test) return card(name, n + ', about ' + P.mins(s.minutes), learnHref(p, s), 'Learn the ' + n);
+    return p.test ? card(name, s.learned ? 'You learned it. Now a quick quiz on its topics: 10 questions.' : 'A quick quiz on its topics: 10 questions. It shows you what to read again.', sayHref(p, s), 'Start the quick quiz', s.learned ? '' : '<a class="quiet" href="' + esc(learnHref(p, s)) + '">Learn the ' + n + ' first</a>')
       : card(name, 'You learned it. Now answer the same questions out loud, about ' + P.mins(s.refs.length) + '.', sayHref(p, s), 'Start the mock interview');
   }
 
@@ -184,10 +185,11 @@ details.fold > .fold { margin-bottom: 0; }
   }
   // The inside of an open set: its questions and its two steps.
   function inside(p, s) {
-    var say = s.refs.length;
-    return '<ul class="qs">' + s.refs.map(function (r) { return question(p, r, learnHref(p, s, r)); }).join('') + '</ul><div class="steps">' +
-      '<a class="btn" href="' + esc(learnHref(p, s)) + '">' + (s.learned ? 'Learn again' : 'Learn') + ' <small>' + P.mins(s.minutes - say) + '</small></a>' +
-      '<a class="btn" href="' + esc(sayHref(p, s)) + '">' + (p.test ? 'Quick quiz <small>10 questions' : 'Mock interview <small>' + P.mins(say)) + '</small></a>' +
+    var say = s.refs.length, steps = [
+      '<a class="btn" href="' + esc(learnHref(p, s)) + '">' + (s.learned ? 'Learn again' : 'Learn') + ' <small>' + P.mins(s.minutes - say) + '</small></a>',
+      '<a class="btn" href="' + esc(sayHref(p, s)) + '">' + (p.test ? 'Quick quiz <small>10 questions' : 'Mock interview <small>' + P.mins(say)) + '</small></a>'];
+    if (p.test) steps.reverse();
+    return '<ul class="qs">' + s.refs.map(function (r) { return question(p, r, learnHref(p, s, r)); }).join('') + '</ul><div class="steps">' + steps.join('') +
       '<button type="button" class="linkish"' + data('mark', s.num) + data('on', s.done ? '' : '1') + '>' + (s.done ? 'Not done yet' : 'Mark as done') + '</button></div>' + tasks(p, s);
   }
   function row(p, s, open) {
