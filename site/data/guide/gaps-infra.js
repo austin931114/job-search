@@ -57,11 +57,11 @@ window.GUIDE = (window.GUIDE || []).concat([
      "h": "Follow-up questions",
      "tier": "more",
      "ul": [
-      "**How do CircleCI's words map to GitHub Actions and Jenkins?** Jobs and steps match. Executor plus resource class is `runs-on` or a Jenkins agent label, an orb is a reusable action or a shared library, a context is like organization secrets, and an approval job is a required reviewer or an `input` step.",
+      "**How do CircleCI's words map to GitHub Actions and Jenkins?** Jobs and steps match. Executor plus resource class is `runs-on` or an agent label. An orb is a reusable action or shared library. A context is like organization secrets.",
       "**When does a customer need self-hosted runners?** When jobs must run on their own network or hardware, for example to reach a private database. The runner polls CircleCI over outbound HTTPS, so no inbound rule is needed.",
       "**An iOS build that signed fine for a year fails at signing. First check?** Expiry. A provisioning profile usually lasts a year or less and lists the certificates it accepts. Renew, then update the signing bundle or the fastlane match repository.",
       "**What is CircleCI server, and what do you ask for first?** CircleCI inside the customer's own Kubernetes cluster, with Nomad clients that run the Docker jobs. Ask for the version and a support bundle from `kubectl support-bundle`.",
-      "**Will you still meet Bamboo?** Yes. Atlassian says Bamboo Data Center will not reach end of life in 2029; after March 28, 2029 it goes on under the Bitbucket Hybrid License, open to existing customers from early 2027.",
+      "**Will you still meet Bamboo?** Yes. Atlassian says Bamboo Data Center has no 2029 end of life. After March 28, 2029 it needs the Bitbucket Hybrid License, open to existing customers from early 2027.",
       "**How do you build .NET in CI?** `dotnet restore --locked-mode`, `dotnet build --no-restore -c Release`, `dotnet test --no-build -c Release`, `dotnet publish --no-build`. Locked mode fails when packages changed but `packages.lock.json` did not."
      ]
     },
@@ -277,7 +277,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep",
      "h": "iOS code signing on a Mac",
      "tier": "more",
-     "p": "Apple needs two things to sign an app. A certificate with its private key, exported as a `.p12` file, proves who signs: development certificates put apps on test devices, and distribution certificates upload to App Store Connect. A provisioning profile ties together who may sign, which app, which devices, when and with which entitlements, and it has an expiry date, usually no more than a year out. An expired distribution certificate leaves apps already in the App Store alone but blocks new uploads. CircleCI supports two methods. With the code signing API, which CircleCI recommends, you upload the certificate and profiles once and create a signing bundle that maps the certificate to its profiles (at most 100); the job lists the bundle under `code_signing` on the `macos` executor and runs the `install_signing_bundle` step, and CircleCI builds a temporary keychain that it removes after the job. Fastlane match keeps certificates and profiles encrypted in a private Git repository (or Google Cloud or S3), unlocked with `MATCH_PASSWORD`; on CircleCI, add `setup_circle_ci` to `before_all`, and run match in `readonly` mode so CI never creates new certificates. A Mac job looks like `macos: xcode: 27.1.0` with `resource_class: m4pro.medium` (6 cores, 28 GB). When signing breaks with no code change, check the dates first, then that the profile lists the certificate in use."
+     "p": "Apple needs two things to sign an app. A certificate with its private key, exported as a `.p12` file, proves who signs: development certificates put apps on test devices, and distribution certificates upload to App Store Connect. A provisioning profile ties together who may sign, which app, which devices, when and with which entitlements, and it has an expiry date, usually no more than a year out. An expired distribution certificate leaves apps already in the App Store alone but blocks new uploads. CircleCI supports two methods. With the code signing API, which CircleCI recommends, you upload the certificate and profiles once and create a signing bundle that maps the certificate to its profiles (at most 100); the job lists the bundle under `code_signing` on the `macos` executor and runs the `install_signing_bundle` step, and CircleCI builds a temporary keychain that it removes after the job. Fastlane match keeps certificates and profiles encrypted, usually in a private Git repository that `MATCH_PASSWORD` unlocks (Google Cloud and S3 also work); on CircleCI, add `setup_circle_ci` to `before_all`, and run match in `readonly` mode so CI never creates new certificates. A Mac job looks like `macos: xcode: 27.1.0` with `resource_class: m4pro.medium` (6 cores, 28 GB). When signing breaks with no code change, check the dates first, then that the profile lists the certificate in use."
     },
     {
      "part": "deep",
@@ -433,7 +433,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "short",
      "h": "Short answer",
      "tier": "more",
-     "p": "**How do you change production data or a production schema safely, and how would you release the change?** A safe data fix in SQL Server counts the rows first, copies them to a backup table, and runs in a transaction with `SET XACT_ABORT ON` and TRY...CATCH. OUTPUT records old and new values in an audit table, `@@ROWCOUNT` is checked against the expected count, and big changes go in batches. Schema changes go through a tool such as Liquibase, through test and an approval. Power BI content moves through deployment pipeline stages, with a rule per stage for the data source."
+     "p": "**How do you change production data or a production schema safely, and how would you release the change?** A safe data fix in SQL Server counts the rows first, copies them to a backup table, and runs in a transaction with `SET XACT_ABORT ON` and TRY...CATCH. OUTPUT records old and new values in an audit table, `@@ROWCOUNT` is checked against the expected count, and big changes go in batches. Schema changes go through Liquibase, a test and an approval. Power BI content moves through pipeline stages, with a data source rule per stage."
     },
     {
      "part": "points",
@@ -458,11 +458,11 @@ window.GUIDE = (window.GUIDE || []).concat([
      "ul": [
       "**The dry run finds more rows than the ticket says. What now?** Stop. Find the extra rows and ask the requester before changing the WHERE clause or the expected count.",
       "**How do you undo a fix that already committed?** Join the audit table on the key and set the old values back, or use the backup table. Committed batches stay committed, so plan the undo before the fix runs.",
-      "**Why not one transaction for 2 million rows?** It holds its locks to the end, may escalate to a table lock, and delays log truncation. Batches release locks, and the log space can be reused after a checkpoint or log backup.",
+      "**Why not one transaction for 2 million rows?** It holds its locks to the end, may escalate to a table lock, and delays log truncation. Batches release locks and let the log space be reused.",
       "**What happens if someone edits a changeset that already ran?** Its checksum no longer matches the one in DATABASECHANGELOG, and the next update stops with a validation error. Put the text back and add a new changeset.",
-      "**Liquibase, Flyway or a dacpac?** Liquibase and Flyway replay ordered changes and record each one in a table. A dacpac describes the end state; SqlPackage works out the change each time and by default stops one that could lose data.",
+      "**Liquibase, Flyway or a dacpac?** Liquibase and Flyway replay ordered changes and record each one. A dacpac describes the end state; SqlPackage works out the change and by default stops one that could lose data.",
       "**How do you keep test data out of production with Liquibase?** Mark those changesets `context:test` and always pass `--context-filter`. With no filter, Liquibase runs every changeset, test ones included.",
-      "**How does a Power BI report reach production?** Through deployment pipeline stages, with deployment rules that switch the data source per stage, or from Git. Azure DevOps can run the deploy with the REST API or the Power BI automation tools extension."
+      "**How does a Power BI report reach production?** Through deployment pipeline stages, with rules that switch the data source per stage, or from Git. Azure DevOps can run the deploy through the REST API or an extension."
      ]
     },
     {
@@ -475,7 +475,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "trap",
      "h": "Trap",
      "tier": "more",
-     "trap": "**Check `@@ROWCOUNT` at the end of the script.** PRINT, SET, BEGIN TRANSACTION and COMMIT all reset it to 0. Save it into a variable on the line right after the change."
+     "trap": "**Check `@@ROWCOUNT` at the end of the script.** PRINT, BEGIN TRANSACTION and COMMIT reset it to 0, and `SET @x = ...` sets it to 1. Save it into a variable on the line right after the change."
     },
     {
      "part": "trap",
@@ -538,7 +538,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "ul": [
       "Running the UPDATE before the dry run, or with a WHERE clause nobody else has read.",
       "Leaving `XACT_ABORT` OFF, so a failed statement is skipped and COMMIT saves the rest.",
-      "Reading `@@ROWCOUNT` after a PRINT or SET, which resets it to 0.",
+      "Reading `@@ROWCOUNT` after a PRINT or SET, which overwrites it.",
       "One transaction for millions of rows: locks escalate and the log fills.",
       "A batch loop whose UPDATE doesn't change the filtered column, so it picks the same rows forever.",
       "Editing a Liquibase changeset that already ran, instead of adding a new one.",
@@ -555,7 +555,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep",
      "h": "Batches, lock escalation and the log",
      "tier": "more",
-     "p": "SQL Server locks rows or pages first. When one statement takes more than about 5,000 locks on a table, or lock memory runs high, it tries to swap them for one table lock, and other sessions then wait. Microsoft's fix is to break large operations into smaller transactions, as in its example that deletes old rows with `DELETE TOP(1000)` in a loop until fewer than 1,000 are left; turning escalation off with a trace flag is a workaround. Batches help the transaction log too. A long open transaction delays log truncation, so one huge change can fill the log, while committed batches let the space be reused after a checkpoint (simple recovery model) or a log backup (full recovery model). Truncation frees space inside the file; it doesn't make the file smaller. TOP in an UPDATE or DELETE picks rows in no particular order, which is fine for batches but wrong for picking specific rows. For a log that is already full, see The server under the database; for blocking and isolation levels, see Locks and transactions."
+     "p": "SQL Server locks rows or pages first. When one statement takes more than about 5,000 locks on a table, or lock memory runs high, it tries to swap them for one table lock, and other sessions then wait. Microsoft's fix is to break large operations into smaller transactions, as in its example that deletes old rows with `DELETE TOP(1000)` in a loop until fewer than 1,000 are left; Microsoft doesn't recommend turning escalation off. Batches help the transaction log too. A long open transaction delays log truncation, so one huge change can fill the log, while committed batches let the space be reused after a checkpoint (simple recovery model) or a log backup (full recovery model). Truncation frees space inside the file; it doesn't make the file smaller. TOP in an UPDATE or DELETE picks rows in no particular order, which is fine for batches but wrong for picking specific rows. For a log that is already full, see The server under the database; for blocking and isolation levels, see Locks and transactions."
     },
     {
      "part": "deep",
@@ -568,7 +568,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       "Preconditions check the database before a changeset runs. `onFail` can be HALT (the default: stop the whole update), CONTINUE (skip it and try again next time), MARK_RAN (skip it and record it as run) or WARN.",
       "Contexts tag a changeset with the environments it may run in, and the author chooses them. Labels group changesets, and the person deploying chooses which run with `--label-filter`. With no `--context-filter`, every changeset runs, test-only ones included.",
       "Checksums: if a changeset that already ran is edited, the next update fails validation, because the database may no longer match the changelog. Leave applied changesets alone and add a new one; `runOnChange:true` is for views and procedures that should run again when their text changes.",
-      "As of December 2026, Liquibase Community 5.0 is under the FSL-1.1-ALv2 license: free to use, including in production, and each release becomes Apache 2.0 after two years. Settings come from the command line, `LIQUIBASE_COMMAND_...` environment variables or a properties file, in that order of priority."
+      "As of December 2026, Liquibase Community 5.0 is under the FSL-1.1-ALv2 license: free for internal use, including production, but not for a competing product, and each release becomes Apache 2.0 after two years. Settings come from the command line, `LIQUIBASE_COMMAND_...` environment variables or a properties file, in that order of priority."
      ]
     },
     {
@@ -581,7 +581,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep",
      "h": "A database release in Azure Pipelines",
      "tier": "more",
-     "code": "trigger:\n  branches:\n    include: [main]\n\npool:\n  name: db-agents                   # self-hosted agents with Java and Liquibase\n\nvariables:\n  LIQUIBASE_COMMAND_CHANGELOG_FILE: db/changelog.sql\n\nstages:\n- stage: Test\n  variables:\n  - group: billing-db-test          # LIQUIBASE_COMMAND_URL, LIQUIBASE_COMMAND_USERNAME, DbPassword (secret)\n  jobs:\n  - deployment: TestDb\n    environment: billing-db-test\n    strategy:\n      runOnce:\n        deploy:\n          steps:\n          - checkout: self            # a deployment job does not check out by itself\n          - script: |\n              liquibase validate\n              liquibase update-testing-rollback --context-filter=test\n            env:\n              LIQUIBASE_COMMAND_PASSWORD: $(DbPassword)   # secrets reach scripts only when mapped\n\n- stage: PlanProd\n  condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))\n  variables:\n  - group: billing-db-prod\n  jobs:\n  - job: Preview\n    steps:\n    - script: |\n        liquibase status\n        liquibase --output-file=$(Build.ArtifactStagingDirectory)/prod.sql update-sql --context-filter=prod\n      env:\n        LIQUIBASE_COMMAND_PASSWORD: $(DbPassword)\n    - publish: $(Build.ArtifactStagingDirectory)/prod.sql\n      artifact: prod-sql              # the approver reads this file\n\n- stage: Prod\n  condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))\n  variables:\n  - group: billing-db-prod\n  jobs:\n  - deployment: ProdDb\n    environment: billing-db-prod      # approval and exclusive lock are set on this environment\n    strategy:\n      runOnce:\n        deploy:\n          steps:\n          - checkout: self\n          - script: |\n              liquibase tag --tag=before-$(Build.BuildNumber)\n              liquibase update --context-filter=prod\n            env:\n              LIQUIBASE_COMMAND_PASSWORD: $(DbPassword)"
+     "code": "trigger:\n  branches:\n    include: [main]\n\npool:\n  name: db-agents                   # self-hosted agents with Java and Liquibase\n\nvariables:\n  LIQUIBASE_COMMAND_CHANGELOG_FILE: db/changelog.sql\n\nstages:\n- stage: Test\n  variables:\n  - group: billing-db-test          # LIQUIBASE_COMMAND_URL, LIQUIBASE_COMMAND_USERNAME, DbPassword (secret)\n  jobs:\n  - deployment: TestDb\n    environment: billing-db-test\n    strategy:\n      runOnce:\n        deploy:\n          steps:\n          - checkout: self            # a deployment job does not check out by itself\n          - script: |\n              liquibase validate\n              liquibase update-testing-rollback --context-filter=test\n            env:\n              LIQUIBASE_COMMAND_PASSWORD: $(DbPassword)   # secrets reach scripts only when mapped\n\n- stage: PlanProd\n  condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))\n  variables:\n  - group: billing-db-prod\n  jobs:\n  - job: Preview\n    steps:\n    - script: |\n        liquibase status --context-filter=prod\n        liquibase --output-file=$(Build.ArtifactStagingDirectory)/prod.sql update-sql --context-filter=prod\n      env:\n        LIQUIBASE_COMMAND_PASSWORD: $(DbPassword)\n    - publish: $(Build.ArtifactStagingDirectory)/prod.sql\n      artifact: prod-sql              # the approver reads this file\n\n- stage: Prod\n  condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))\n  variables:\n  - group: billing-db-prod\n  jobs:\n  - deployment: ProdDb\n    environment: billing-db-prod      # approval and exclusive lock are set on this environment\n    strategy:\n      runOnce:\n        deploy:\n          steps:\n          - checkout: self\n          - script: |\n              liquibase tag --tag=before-$(Build.BuildNumber)\n              liquibase update --context-filter=prod\n            env:\n              LIQUIBASE_COMMAND_PASSWORD: $(DbPassword)"
     },
     {
      "part": "deep",
@@ -769,7 +769,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "short",
      "h": "Short answer",
      "tier": "more",
-     "p": "**You need a small web page in front of your AI feature. How do you build it, and how does the answer get from the model to the screen?** I keep the model key on a small backend and give the page one endpoint, such as `POST /api/ask`. The page sends the question with `fetch`, reads the reply body as a stream, and adds each piece of text as it arrives. It shows a loading state, an error state and a Stop button that aborts the request. In Angular I keep that state in signals inside a component and put the API call in an injected service; in React I use `useState`."
+     "p": "**You need a small web page in front of your AI feature. How do you build it, and how does the answer get from the model to the screen?** I keep the model key on a small backend and give the page one endpoint, such as `POST /api/ask`. The page sends the question with `fetch`, reads the reply body as a stream, and adds each piece of text as it arrives. It shows loading and error states and a Stop button that aborts the request. In Angular I keep state in signals and the API call in a service; in React I use `useState`."
     },
     {
      "part": "points",
@@ -792,12 +792,12 @@ window.GUIDE = (window.GUIDE || []).concat([
      "h": "Follow-up questions",
      "tier": "more",
      "ul": [
-      "**Why not call the model API straight from the browser?** Anything the browser downloads can be read, so the key would leak. The backend keeps the key in an environment variable, limits the input size, and stops the model when the user leaves.",
-      "**When is `EventSource` the better choice?** For a GET feed with no body and no custom headers, such as live job status. It parses events and reconnects on its own, and a `retry:` line in the stream sets the delay.",
+      "**Why not call the model API straight from the browser?** Anything the browser downloads can be read, so the key would leak. The backend keeps the key, limits the input size, and stops the model when the user leaves.",
+      "**When is `EventSource` the better choice?** For a GET feed with no body or custom headers, such as live job status. It parses events and reconnects by itself; a `retry:` line sets the delay.",
       "**How does the Stop button work?** Pass `controller.signal` from an `AbortController` to `fetch`. `controller.abort()` makes the pending read reject with a `DOMException` named `AbortError`, and the server sees the connection close.",
-      "**What makes a zoneless Angular view update?** Zoneless means Angular does not use the ZoneJS library to notice changes; it is the default since Angular 21. The view updates after a change to a signal that the template reads, a template event handler, and a few other notifications, so keep UI state in signals.",
+      "**What makes a zoneless Angular view update?** Zoneless, the default since v21, means no ZoneJS library. The view updates after a template event or a change to a signal the template reads, so keep state in signals.",
       "**`ng serve` on port 4200 gets CORS errors from the API on port 3000. Fix?** Add `src/proxy.conf.json` that sends `/api/**` to `http://localhost:3000`, set it as `proxyConfig` on the serve target, and restart `ng serve`. The browser then sees one origin.",
-      "**Does TypeScript check the JSON your API returns?** No. Types are removed when the code compiles, and a type assertion does no check at run time. Validate data at the boundary, or generate types from the API contract and still handle errors."
+      "**Does TypeScript check the JSON your API returns?** No. Types are removed at compile time, and a type assertion checks nothing at run time. Validate data at the boundary, or generate types and still handle errors."
      ]
     },
     {
@@ -903,7 +903,7 @@ window.GUIDE = (window.GUIDE || []).concat([
        ],
        [
         "HttpClient",
-        "Angular's HTTP service, injectable by default since v21 and built on `fetch` by default. It returns Observables (RxJS objects that deliver values to subscribers) of the response body, and no request goes out until you subscribe."
+        "Angular's HTTP service, injectable by default since v21 and built on `fetch` by default since v22. It returns Observables (RxJS objects that deliver values to subscribers) of the response body, and no request goes out until you subscribe."
        ],
        [
         "Forms",
@@ -920,7 +920,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep",
      "h": "The same page in Angular: a service and a component (written from the v22 docs, not compiled here)",
      "tier": "more",
-     "code": "// ask.service.ts: the API call lives in a service.\nimport { Service } from '@angular/core';\nimport { readEvents } from './sse'; // the same reader as sse.js\n\n@Service() // v22 shorthand for @Injectable({ providedIn: 'root' })\nexport class AskService {\n  async *ask(question: string, signal: AbortSignal) {\n    const res = await fetch('/api/ask', {\n      method: 'POST',\n      headers: { 'Content-Type': 'application/json' },\n      body: JSON.stringify({ question }),\n      signal,\n    });\n    if (!res.ok) throw new Error(`HTTP ${res.status}`);\n    yield* readEvents(res.body!);\n  }\n}\n\n// ask.ts: a standalone component; its state lives in signals.\nimport { Component, inject, signal } from '@angular/core';\nimport { AskService } from './ask.service';\n\n@Component({\n  selector: 'app-ask',\n  template: `\n    <textarea #q maxlength=\"2000\"></textarea>\n    <button (click)=\"send(q.value)\" [disabled]=\"busy()\">Ask</button>\n    <button (click)=\"stop()\" [disabled]=\"!busy()\">Stop</button>\n    @if (error()) { <p role=\"alert\">{{ error() }}</p> }\n    <p>{{ answer() }}</p>\n  `,\n})\nexport class Ask {\n  private api = inject(AskService);\n  answer = signal('');\n  error = signal('');\n  busy = signal(false);\n  private controller?: AbortController;\n\n  async send(question: string) {\n    this.controller = new AbortController();\n    this.answer.set('');\n    this.error.set('');\n    this.busy.set(true);\n    try {\n      for await (const ev of this.api.ask(question, this.controller.signal)) {\n        if (ev.type === 'done') break;\n        this.answer.update((a) => a + JSON.parse(ev.data).text);\n      }\n    } catch (e) {\n      if ((e as Error).name !== 'AbortError') this.error.set((e as Error).message);\n    } finally {\n      this.busy.set(false);\n    }\n  }\n\n  stop() {\n    this.controller?.abort();\n  }\n}"
+     "code": "// ask.service.ts: the API call lives in a service.\nimport { Service } from '@angular/core';\nimport { readEvents } from './sse'; // sse.js saved as sse.ts, with body: ReadableStream<Uint8Array<ArrayBuffer>>\n\n@Service() // v22 shorthand for @Injectable({ providedIn: 'root' })\nexport class AskService {\n  async *ask(question: string, signal: AbortSignal) {\n    const res = await fetch('/api/ask', {\n      method: 'POST',\n      headers: { 'Content-Type': 'application/json' },\n      body: JSON.stringify({ question }),\n      signal,\n    });\n    if (!res.ok) throw new Error(`HTTP ${res.status}`);\n    yield* readEvents(res.body!);\n  }\n}\n\n// ask.ts: a standalone component; its state lives in signals.\nimport { Component, inject, signal } from '@angular/core';\nimport { AskService } from './ask.service';\n\n@Component({\n  selector: 'app-ask',\n  template: `\n    <textarea #q maxlength=\"2000\"></textarea>\n    <button (click)=\"send(q.value)\" [disabled]=\"busy()\">Ask</button>\n    <button (click)=\"stop()\" [disabled]=\"!busy()\">Stop</button>\n    @if (error()) { <p role=\"alert\">{{ error() }}</p> }\n    <p>{{ answer() }}</p>\n  `,\n})\nexport class Ask {\n  private api = inject(AskService);\n  answer = signal('');\n  error = signal('');\n  busy = signal(false);\n  private controller?: AbortController;\n\n  async send(question: string) {\n    this.controller = new AbortController();\n    this.answer.set('');\n    this.error.set('');\n    this.busy.set(true);\n    try {\n      for await (const ev of this.api.ask(question, this.controller.signal)) {\n        if (ev.type === 'done') break;\n        this.answer.update((a) => a + JSON.parse(ev.data).text);\n      }\n    } catch (e) {\n      if ((e as Error).name !== 'AbortError') this.error.set((e as Error).message);\n    } finally {\n      this.busy.set(false);\n    }\n  }\n\n  stop() {\n    this.controller?.abort();\n  }\n}"
     },
     {
      "part": "deep",
@@ -1073,7 +1073,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "short",
      "h": "Short answer",
      "tier": "more",
-     "p": "**A customer says one page of your Django app is slow and another shows a server error. Walk me through how a request moves through Django, and where you would look for each problem.** Django matches the URL against `urlpatterns`, runs the middleware, and calls the view; the view reads the database through the ORM, Django's object-relational mapper, and returns a template or JSON. When a page fails, I read the traceback from the bottom and find the last line in our own code. When it is slow, I count the queries: one query per row is the N+1 problem, fixed with `select_related` or `prefetch_related`. Schema changes go through migration files, and slow or scheduled work goes to Celery workers."
+     "p": "**A customer says one page of your Django app is slow and another shows a server error. Walk me through how a request moves through Django, and where you would look for each problem.** Middleware runs first. Then Django matches the URL against `urlpatterns` and calls the view. The view reads the database through the ORM, Django's object-relational mapper, and returns a template or JSON. When a page fails, I read the traceback from the bottom to our own code. When it is slow, I count queries: one per row is N+1, fixed with `select_related` or `prefetch_related`. Migrations change the schema, and Celery workers run slow jobs."
     },
     {
      "part": "points",
@@ -1097,11 +1097,11 @@ window.GUIDE = (window.GUIDE || []).concat([
      "tier": "more",
      "ul": [
       "**A page returns 500 for an order ID that does not exist. What do you check?** The traceback's last line. `Order.DoesNotExist: Order matching query does not exist.` means the view called `get()` on a missing row. `get_object_or_404` raises `Http404` instead, so the user gets a 404.",
-      "**How do you prove a page has an N+1 problem?** Count the queries. With `DEBUG` on, `connection.queries` lists each SQL statement and its time; in a test, `assertNumQueries` fails when the count changes. Then `explain()` on the slow QuerySet shows its plan.",
-      "**Why is `DEBUG = True` in production a problem?** Django's docs say never to deploy with it on: error pages show details of your code and settings, and Django keeps every SQL query it runs in memory. With `DEBUG` off, `ALLOWED_HOSTS` must be set.",
-      "**Two branches both added a migration 0004. What happens?** `migrate` stops with a `CommandError` about multiple leaf nodes (two latest migrations) in the migration graph and suggests `makemigrations --merge`. Run it, read the merge migration it writes, run the tests, and commit it.",
+      "**How do you prove a page has an N+1 problem?** Count the queries. With `DEBUG` on, `connection.queries` lists each SQL statement and its time; in a test, `assertNumQueries` fails when the count changes. Then `explain()` shows the query's plan.",
+      "**Why is `DEBUG = True` in production a problem?** Django's docs forbid it: error pages show details of your code and settings, and Django keeps every SQL query in memory. With `DEBUG` off, set `ALLOWED_HOSTS`.",
+      "**Two branches both added a migration 0004. What happens?** `migrate` stops with a `CommandError` about multiple leaf nodes (two latest migrations). Run `makemigrations --merge`, read the merge migration it writes, run the tests, and commit it.",
       "**When does DRF return 401, and when 403?** 403 when the user is known but not allowed. With no credentials, 401 only if the first authentication class sends a `WWW-Authenticate` header; otherwise 403.",
-      "**What does `acks_late=True` change in Celery?** The worker acknowledges the message after the task finishes, not just before it starts, so a task cut off by a crash runs again. That is safe only if the task is idempotent."
+      "**What does `acks_late=True` change in Celery?** The worker acknowledges after the task ends, so a crash of the whole worker reruns it. If only the child process dies, that needs `task_reject_on_worker_lost` too. Keep tasks idempotent."
      ]
     },
     {
@@ -1162,7 +1162,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     },
     {
      "part": "deep",
-     "code": "# orders/models.py\nfrom django.db import models\n\n\nclass Customer(models.Model):\n    name = models.CharField(max_length=200)\n\n\nclass Order(models.Model):\n    customer = models.ForeignKey(Customer, on_delete=models.CASCADE, related_name=\"orders\")\n    total = models.DecimalField(max_digits=10, decimal_places=2)\n    created = models.DateTimeField(auto_now_add=True)\n\n# orders/serializers.py\nfrom rest_framework import serializers\nfrom .models import Order\n\n\nclass OrderSerializer(serializers.ModelSerializer):\n    customer_name = serializers.CharField(source=\"customer.name\", read_only=True)\n\n    class Meta:\n        model = Order\n        fields = [\"id\", \"customer\", \"customer_name\", \"total\", \"created\"]\n\n# orders/views.py\nfrom rest_framework import viewsets\nfrom .models import Order\nfrom .serializers import OrderSerializer\n\n\nclass OrderViewSet(viewsets.ModelViewSet):\n    # select_related joins each order's customer into the same query.\n    # Without it, customer_name costs one more query per order: 1 + N.\n    queryset = Order.objects.select_related(\"customer\").order_by(\"-created\")\n    serializer_class = OrderSerializer\n\n# proj/urls.py\nfrom django.urls import include, path\nfrom rest_framework import routers\nfrom orders.views import OrderViewSet\n\nrouter = routers.DefaultRouter()\nrouter.register(r\"orders\", OrderViewSet)  # /api/orders/ and /api/orders/{pk}/\nurlpatterns = [path(\"api/\", include(router.urls))]\n\n# orders/tests.py\nfrom django.test import TestCase\nfrom .models import Customer, Order\n\n\nclass OrderListTest(TestCase):\n    def test_list_costs_one_query(self):\n        for i in range(5):\n            Order.objects.create(customer=Customer.objects.create(name=f\"c{i}\"), total=10)\n        with self.assertNumQueries(1):  # fails, showing 6 queries, if select_related is removed\n            self.client.get(\"/api/orders/\")\n\n# proj/celery.py\nimport os\nfrom celery import Celery\nfrom celery.schedules import crontab\n\nos.environ.setdefault(\"DJANGO_SETTINGS_MODULE\", \"proj.settings\")\napp = Celery(\"proj\")\napp.config_from_object(\"django.conf:settings\", namespace=\"CELERY\")\napp.autodiscover_tasks()\napp.conf.beat_schedule = {\n    \"daily-totals\": {\"task\": \"orders.tasks.rollup_yesterday\", \"schedule\": crontab(hour=7, minute=30)},\n}\n\n# orders/tasks.py\nfrom celery import shared_task\nfrom requests import RequestException\n\n\n@shared_task(autoretry_for=(RequestException,), retry_backoff=True, retry_kwargs={\"max_retries\": 5})\ndef rollup_yesterday():\n    # Replace yesterday's row in the report table, never add to it,\n    # so a retry or a second run leaves the same numbers.\n    ..."
+     "code": "# orders/models.py\nfrom django.db import models\n\n\nclass Customer(models.Model):\n    name = models.CharField(max_length=200)\n\n\nclass Order(models.Model):\n    customer = models.ForeignKey(Customer, on_delete=models.CASCADE, related_name=\"orders\")\n    total = models.DecimalField(max_digits=10, decimal_places=2)\n    created = models.DateTimeField(auto_now_add=True)\n\n# orders/serializers.py\nfrom rest_framework import serializers\nfrom .models import Order\n\n\nclass OrderSerializer(serializers.ModelSerializer):\n    customer_name = serializers.CharField(source=\"customer.name\", read_only=True)\n\n    class Meta:\n        model = Order\n        fields = [\"id\", \"customer\", \"customer_name\", \"total\", \"created\"]\n\n# orders/views.py\nfrom rest_framework import viewsets\nfrom .models import Order\nfrom .serializers import OrderSerializer\n\n\nclass OrderViewSet(viewsets.ModelViewSet):\n    # select_related joins each order's customer into the same query.\n    # Without it, customer_name costs one more query per order: 1 + N.\n    queryset = Order.objects.select_related(\"customer\").order_by(\"-created\")\n    serializer_class = OrderSerializer\n\n# proj/urls.py\nfrom django.urls import include, path\nfrom rest_framework import routers\nfrom orders.views import OrderViewSet\n\nrouter = routers.DefaultRouter()\nrouter.register(r\"orders\", OrderViewSet)  # /api/orders/ and /api/orders/{pk}/\nurlpatterns = [path(\"api/\", include(router.urls))]\n\n# orders/tests.py\nfrom django.test import TestCase\nfrom .models import Customer, Order\n\n\nclass OrderListTest(TestCase):\n    def test_list_costs_one_query(self):\n        for i in range(5):\n            Order.objects.create(customer=Customer.objects.create(name=f\"c{i}\"), total=10)\n        with self.assertNumQueries(1):  # fails, showing 6 queries, if select_related is removed\n            self.client.get(\"/api/orders/\")\n\n# proj/celery.py\nimport os\nfrom celery import Celery\nfrom celery.schedules import crontab\n\nos.environ.setdefault(\"DJANGO_SETTINGS_MODULE\", \"proj.settings\")\napp = Celery(\"proj\")\napp.config_from_object(\"django.conf:settings\", namespace=\"CELERY\")\napp.autodiscover_tasks()\napp.conf.beat_schedule = {\n    \"daily-totals\": {\"task\": \"orders.tasks.rollup_yesterday\", \"schedule\": crontab(hour=7, minute=30)},\n}\n\n# proj/__init__.py: load the app with Django, so @shared_task uses it\nfrom .celery import app as celery_app\n\n__all__ = (\"celery_app\",)\n\n# orders/tasks.py\nfrom celery import shared_task\nfrom requests import RequestException\n\n\n@shared_task(autoretry_for=(RequestException,), retry_backoff=True, retry_kwargs={\"max_retries\": 5})\ndef rollup_yesterday():\n    # Replace yesterday's row in the report table, never add to it,\n    # so a retry or a second run leaves the same numbers.\n    ..."
     },
     {
      "part": "deep",
@@ -1190,7 +1190,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       "Get the evidence: with `DEBUG = True`, `django.db.connection.queries` lists every SQL statement and its time, and `reset_queries()` clears the list. In tests, `with self.assertNumQueries(1):` fails when the count changes.",
       "One query per row is the N+1 problem, explained in the subject on slow queries. For a foreign key or one-to-one, `select_related(\"customer\")` adds a SQL join. For many-to-many or reverse relations, `prefetch_related(\"tags\")` runs one query per relation and joins in Python.",
       "In DRF, put the fix in the viewset's `queryset` or `get_queryset()`, because the serializer is what walks the relations.",
-      "Then `print(Order.objects.filter(customer_id=7).explain())` shows the database's plan, such as a sequential scan that needs an index."
+      "Then `print(Order.objects.filter(total__gt=100).explain())` shows the database's plan, such as a sequential scan that needs an index."
      ]
     },
     {
@@ -1238,7 +1238,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep",
      "h": "A data migration: fill a new column for old rows",
      "tier": "more",
-     "code": "# orders/migrations/0003_fill_status.py\n# Made with: python manage.py makemigrations --empty orders\n# 0002 added a status field; this fills it for the orders that existed before.\nfrom django.db import migrations\n\n\ndef fill_status(apps, schema_editor):\n    Order = apps.get_model(\"orders\", \"Order\")  # the model as of this migration\n    Order.objects.filter(status=\"\").update(status=\"open\")\n\n\nclass Migration(migrations.Migration):\n    dependencies = [(\"orders\", \"0002_order_status\")]\n    operations = [migrations.RunPython(fill_status, migrations.RunPython.noop)]"
+     "code": "# orders/migrations/0003_fill_status.py\n# Made with: python manage.py makemigrations --empty --name fill_status orders\n# 0002 added a status field; this fills it for the orders that existed before.\nfrom django.db import migrations\n\n\ndef fill_status(apps, schema_editor):\n    Order = apps.get_model(\"orders\", \"Order\")  # the model as of this migration\n    Order.objects.filter(status=\"\").update(status=\"open\")\n\n\nclass Migration(migrations.Migration):\n    dependencies = [(\"orders\", \"0002_order_status\")]\n    operations = [migrations.RunPython(fill_status, migrations.RunPython.noop)]"
     },
     {
      "part": "deep",
@@ -1260,7 +1260,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       "Parts: the app sends a task message to a broker (RabbitMQ, Redis and Amazon SQS are the stable choices), a worker (`celery -A proj worker -l INFO`) runs it, and beat (`celery -A proj beat`) sends tasks on a schedule, such as `crontab(hour=7, minute=30)`.",
       "Run one beat process per schedule. Celery's docs warn that two schedulers send duplicate tasks.",
       "Retries: `autoretry_for=(RequestException,)` retries on those errors; `retry_backoff=True` waits 1, 2, 4 seconds and so on, up to `retry_backoff_max` (600 seconds by default); `retry_jitter`, on by default, picks a random delay up to that value; `max_retries` defaults to 3.",
-      "Acknowledgment: by default a worker acknowledges a message just before it runs the task, so a task cut off by a crash is not run again. `acks_late=True` acknowledges after the task ends, so it is. Either way, write tasks that are safe to run twice: replace a day's totals instead of adding to them.",
+      "Acknowledgment: by default a worker acknowledges a message just before it runs the task, so a task cut off by a crash is not run again. `acks_late=True` acknowledges after the task ends, so a crash of the whole worker runs it again. If only the child process is killed, a rerun also needs `task_reject_on_worker_lost`. Either way, write tasks that are safe to run twice: replace a day's totals instead of adding to them.",
       "Transactions: `delay_on_commit()` (Celery 5.4 and later) sends the task only after the database transaction commits, so the worker finds the new row."
      ]
     },
@@ -1366,7 +1366,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "short",
      "h": "Short answer",
      "tier": "more",
-     "p": "**Walk me through what happens to a person's access from their first day to their last.** Access follows the HR record. When HR enters a hire, the identity provider creates the account and gives the access everyone in that job gets; anything more is a request someone else approves. When a person moves, the new job's access is added and the old job's is removed after a short handover. When a person leaves, the account is disabled at the HR time, sessions are revoked, and apps outside single sign-on are closed by hand. Reviews and a timed record prove it."
+     "p": "**Walk me through what happens to a person's access from their first day to their last.** Access follows the HR record. A hire gets an account and the standard access for the job; anything more needs someone else's approval. A mover gets the new job's access, and the old job's access goes after a short handover. For a leaver, we disable the account at the HR time, revoke sessions, and close apps outside single sign-on by hand. Access reviews and a timed record prove it."
     },
     {
      "part": "points",
@@ -1389,11 +1389,11 @@ window.GUIDE = (window.GUIDE || []).concat([
      "h": "Follow-up questions",
      "tier": "more",
      "ul": [
-      "**Why disable first and delete later?** A disabled account can be turned back on and keeps its data for handover. Okta's delete cannot be undone, and Google Workspace can restore a deleted user for only 20 days.",
-      "**The account is disabled. Can the person still get in?** For a while. Entra access tokens last 1 hour by default, and Entra cannot revoke a session token that an app issued itself, so revoke sessions and check those apps.",
-      "**How does a new hire sign in on day one?** Entra's pre-hire workflow template runs 7 days before the hire date and can generate a Temporary Access Pass (a time-limited pass for the first sign-in) and send it by email.",
+      "**Why disable first and delete later?** A disabled account can return and keeps its data for handover. Okta's delete cannot be undone, and Google Workspace can restore a deleted user for only 20 days.",
+      "**The account is disabled. Can the person still get in?** For a while. Access tokens last 60 to 90 minutes by default, though Exchange, SharePoint and Teams cut access sooner. Revoke sessions, and check apps that keep their own.",
+      "**How does a new hire sign in on day one?** Entra's pre-hire workflow template runs 7 days before the hire date. It generates a Temporary Access Pass, a time-limited sign-in code, and emails it to the manager by default.",
       "**What about apps with no single sign-on or provisioning?** List them, each with an owner. Microsoft advises a set process for apps that need manual deprovisioning, such as a ticket raised for the app owner.",
-      "**Someone moves from Finance to Sales. When does the Finance access go?** After a handover window. Entra's job change templates remove old access package assignments on a delay that defaults to 15 days.",
+      "**Someone moves from Finance to Sales. When does the Finance access go?** After a handover window. Entra's job change templates remove all of the person's access package assignments, after 15 days by default.",
       "**What does an auditor want to see for a leaver?** The HR termination time, the time each account was disabled, and the ticket. NIST SP 800-53 control PS-4 asks you to disable access within a set time of termination.",
       "**A service account's owner leaves. What then?** Name a new owner. Microsoft asks you to record each service account's owner, purpose, permissions and expected lifetime, and to confirm it on a schedule."
      ]
@@ -1459,11 +1459,11 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep",
      "h": "Deep dive: a worked example, an offboarding runbook, with the record an auditor asks for",
      "tier": "more",
-     "p": "Jordan Lee (made up; employee ID 10482) leaves on 2026-12-18. HR enters the termination at 16:02, effective 17:00, and ticket IT-5521 opens. The company runs Active Directory synced to Entra ID, plus Google Workspace and 13 other SaaS apps. Entra provisioning manages 11 of the 14 apps, including Google Workspace; 3 have no provisioning. At 17:00 IT disables the AD account and resets the password (Microsoft says reset it twice if the account may be compromised, against pass-the-hash, the reuse of a stolen password hash). Then it revokes Entra sessions and disables the two registered devices. Entra provisioning runs every 20 to 40 minutes, so by 17:40 the 11 provisioned apps show the user deactivated; the 3 others get tasks to their owners. The team's shared social media password is changed in the vault. The laptop is locked and a return label goes out. When the retention period ends, a super admin transfers Jordan's Drive files and primary calendar to the manager while deleting the user. Every line has a time, so the record shows the disable at 17:00 against an HR time of 17:00."
+     "p": "Jordan Lee (made up; employee ID 10482) leaves on 2026-12-18. HR enters the termination at 16:02, effective 17:00, and ticket IT-5521 opens. The company runs Active Directory synced to Entra ID, plus Google Workspace and 13 other SaaS apps. Entra provisioning manages 11 of the 14 apps, including Google Workspace; 3 have no provisioning. At 17:00 IT disables the AD account and resets the password (Microsoft says reset it twice if the account may be compromised, against pass-the-hash, the reuse of a stolen password hash). Then it disables the user in Entra ID too, without waiting for the next directory sync, revokes the sessions and disables the two registered devices. Entra provisioning typically runs every 20 to 40 minutes. At 17:40 the 11 provisioned apps show the user deactivated; the 3 others get tasks to their owners. The team's shared social media password is changed in the vault. The laptop is locked and a return label goes out. When the retention period ends, a super admin transfers Jordan's Drive files and primary calendar to the manager while deleting the user. Every line has a time, so the record shows the disable at 17:00 against an HR time of 17:00."
     },
     {
      "part": "deep",
-     "code": "Ticket IT-5521   Leaver: Jordan Lee (EmployeeID 10482)\nHR termination entered 2026-12-18 16:02, effective 17:00\n\nTime         Step                                          Evidence\n12-18 17:00  Disable-ADAccount -Identity jlee              console output saved\n12-18 17:01  Password reset (Set-ADAccountPassword)        done\n12-18 17:02  Revoke-MgUserSignInSession -UserId $User.Id   done\n12-18 17:03  Registered devices disabled (Update-MgDevice) 2 devices\n12-18 17:40  Provisioned apps: 11 of 11 deactivated        provisioning logs\n12-18 17:45  Apps without provisioning: 3 owner tasks      IT-5522, IT-5523, IT-5524\n12-18 18:05  Shared social login: password changed         vault record\n12-19 09:30  Laptop locked, return label sent              tracking number\n12-21 11:00  3 owner tasks closed                          owner replies\n01-17 10:00  Drive and primary calendar to manager,\n             Google user deleted                           admin audit log\n01-17 10:05  Ticket closed"
+     "code": "Ticket IT-5521   Leaver: Jordan Lee (EmployeeID 10482)\nHR termination entered 2026-12-18 16:02, effective 17:00\n\nTime         Step                                          Evidence\n12-18 17:00  Disable-ADAccount -Identity jlee              console output saved\n12-18 17:01  Password reset (Set-ADAccountPassword)        done\n12-18 17:02  Entra user disabled (Update-MgUser)           done\n12-18 17:02  Revoke-MgUserSignInSession -UserId $User.Id   done\n12-18 17:03  Registered devices disabled (Update-MgDevice) 2 devices\n12-18 17:40  Provisioned apps: 11 of 11 deactivated        provisioning logs\n12-18 17:45  Apps without provisioning: 3 owner tasks      IT-5522, IT-5523, IT-5524\n12-18 18:05  Shared social login: password changed         vault record\n12-19 09:30  Laptop locked, return label sent              tracking number\n12-21 11:00  3 owner tasks closed                          owner replies\n01-17 10:00  Drive and primary calendar to manager,\n             Google user deleted                           admin audit log\n01-17 10:05  Ticket closed"
     },
     {
      "part": "deep",
@@ -1483,7 +1483,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "h": "The leaver checklist, in order",
      "tier": "more",
      "ul": [
-      "**Cut sign-in first.** Disable the account where it lives (in a hybrid company, in Active Directory, which syncs to Entra ID), revoke sessions and disable registered devices. In Okta, deactivating a user ends all active Okta sessions and removes app assignments, but leaves the user in their groups.",
+      "**Cut sign-in first.** Disable the account where it lives (in a hybrid company, in Active Directory and then in Entra ID, without waiting for the sync), revoke sessions and disable registered devices. In Okta, deactivating a user ends all active Okta sessions and removes app assignments, but leaves the user in their groups.",
       "**A leave of absence is different.** Okta's suspend blocks sign-in and ends active sessions but keeps apps, groups, factors (sign-in methods) and admin roles, so the person comes back unchanged.",
       "**Then the apps.** Provisioned apps follow within a cycle. Apps without provisioning need a task to their owner. Entra cannot revoke a token an app issued itself, so revoke the person's API tokens in each tool.",
       "**Shared and owned things.** Change shared passwords, and give each service account and scheduled job the person owned a new owner.",
@@ -1684,7 +1684,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "short",
      "h": "Short answer",
      "tier": "more",
-     "p": "**We run clusters on both RKE2 and AKS. What is different for you on the RKE2 side?** On RKE2, SUSE Rancher's Kubernetes for machines you run, your team owns the control plane, etcd backups, certificates and upgrades. On AKS, Microsoft runs the control plane and backs up etcd, and you schedule upgrades and node image patches. Under both sit controllers: loops that compare the spec with what exists and close the gap, which is how Crossplane builds cloud resources. When a self-hosted install fails, a support bundle collects the cluster's state and logs to read offline."
+     "p": "**We run clusters on both RKE2 and AKS. What is different for you on the RKE2 side?** On RKE2, SUSE Rancher's Kubernetes for machines you run, your team owns the control plane, etcd backups, certificates and upgrades. On AKS, Microsoft runs the control plane and backs up etcd, and you schedule upgrades and node images. On both, controllers compare the spec with what exists and close the gap; Crossplane builds cloud resources that way. When a self-hosted install fails, a support bundle collects state and logs to read offline."
     },
     {
      "part": "points",
@@ -1707,11 +1707,11 @@ window.GUIDE = (window.GUIDE || []).concat([
      "h": "Follow-up questions",
      "tier": "more",
      "ul": [
-      "**How do you back up and restore etcd on RKE2?** Snapshots run on a schedule, or now with `rke2 etcd-snapshot save`. To restore, stop `rke2-server` on every server, run `rke2 server --cluster-reset --cluster-reset-restore-path=` on one, start it, then clear the old `db` folder on the others and start them.",
+      "**How do you back up and restore etcd on RKE2?** Scheduled snapshots, or `rke2 etcd-snapshot save`. To restore: stop all servers, run `--cluster-reset` with the snapshot on one, start it, back up and delete `db` on the others, start them.",
       "**Can you restore etcd on AKS?** No. Microsoft backs up etcd every 30 minutes, but you cannot use those backups. Keep manifests in Git and use AKS Backup for resources and disk volumes.",
       "**What order do you upgrade RKE2 in?** Servers first, one at a time, then agents, without skipping a minor version, by hand or with the system-upgrade-controller's `Plan` objects.",
-      "**What happens when RKE2 certificates near expiry?** They last 365 days. Each time RKE2 starts, it renews any within 120 days of expiry, and it raises a `CertificateExpirationWarning` event. `rke2 certificate rotate` renews them by hand.",
-      "**Why must a reconcile function be idempotent?** It runs many times for one object and gets only its name and namespace, not what changed. So it reads the current state each time and must reach the same result however often it runs.",
+      "**What happens when RKE2 certificates near expiry?** They last 365 days. RKE2 renews any within 120 days of expiry when it starts, and raises a `CertificateExpirationWarning` event. By hand: stop RKE2, run `rke2 certificate rotate`, start it.",
+      "**Why must a reconcile function be idempotent?** It runs many times for one object and gets only its name and namespace, not what changed. So it reads the current state and must always reach the same result.",
       "**A customer's CircleCI server install fails. What do you ask for first?** A support bundle from `kubectl support-bundle` and CircleCI's published spec: cluster resources, events and pod logs, including the previous log of a crashing container, with known secrets redacted."
      ]
     },
@@ -1775,11 +1775,11 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep",
      "h": "Deep dive: a worked example, rolling a 3-server RKE2 cluster back to a snapshot",
      "tier": "more",
-     "p": "At 09:40 a bad change breaks cluster-wide objects on a production RKE2 cluster with servers N1, N2 and N3, and the 06:00 snapshot is good. First decide whether you need a restore at all. A restore rolls the whole cluster back to 06:00, so every change since then is lost; if only one namespace were broken, re-applying it from Git would be safer. Here the damage is cluster-wide, so you restore. On N1, list the snapshots and note the path. Stop `rke2-server` on all three servers. On N1, run the reset with the snapshot path, wait for the message that membership has been reset, and start the service: N1 is now the only etcd member, with the 06:00 data. On N2 and N3, remove the old database folder and start the service, so they join N1 as new members. Then check `kubectl get nodes` and the workloads. On new machines you would also pass the backed-up token with `--token`. On AKS the same failure has no etcd path: you would re-apply from Git or restore from AKS Backup."
+     "p": "At 09:40 a bad change breaks cluster-wide objects on a production RKE2 cluster with servers N1, N2 and N3, and the 00:00 snapshot is good. First decide whether you need a restore at all. A restore rolls the whole cluster back to 00:00, so every change since then is lost; if only one namespace were broken, re-applying it from Git would be safer. Here the damage is cluster-wide, so you restore. On N1, list the snapshots and note the path. Stop `rke2-server` on all three servers. On N1, run the reset with the snapshot path, wait for the message that membership has been reset, and start the service: N1 is now the only etcd member, with the 00:00 data. On N2 and N3, back up and remove the old database folder, which also holds their snapshots, and start the service, so they join N1 as new members. Then check `kubectl get nodes` and the workloads. On new machines you would also pass the backed-up token with `--token`. On AKS the same failure has no etcd path: you would re-apply from Git or restore from AKS Backup."
     },
     {
      "part": "deep",
-     "code": "# On N1, while it still runs: find the snapshot\nrke2 etcd-snapshot list\n\n# On N1, N2 and N3\nsystemctl stop rke2-server\n\n# On N1 only\nrke2 server \\\n  --cluster-reset \\\n  --cluster-reset-restore-path=<PATH-TO-SNAPSHOT>\n# RKE2 prints: Managed etcd cluster membership has been reset, restart without --cluster-reset flag now.\nsystemctl start rke2-server\n\n# On N2 and N3\nrm -rf /var/lib/rancher/rke2/server/db/\nsystemctl start rke2-server"
+     "code": "# On N1, while it still runs: find the snapshot\nrke2 etcd-snapshot list\n\n# On N1, N2 and N3\nsystemctl stop rke2-server\n\n# On N1 only\nrke2 server \\\n  --cluster-reset \\\n  --cluster-reset-restore-path=<PATH-TO-SNAPSHOT>\n# RKE2 prints: Managed etcd cluster membership has been reset, restart without --cluster-reset flag now.\nsystemctl start rke2-server\n\n# On N2 and N3: first copy off db/snapshots/, because this deletes it too\nrm -rf /var/lib/rancher/rke2/server/db/\nsystemctl start rke2-server"
     },
     {
      "part": "deep",
@@ -1891,7 +1891,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep",
      "h": "Versions, as of December 2026",
      "tier": "less",
-     "p": "Upstream Kubernetes released 1.38.0 on December 16, 2026. RKE2's newest release is v1.37.4+rke2r1 from December 17, 2026, and SUSE ends maintenance for RKE2 1.35 on December 28, 2026. AKS supports 1.35, 1.36 and 1.37 as GA, with 1.38 in preview. From RKE2 v1.36, new clusters get Traefik as the default ingress, because Ingress NGINX reached end of life in March 2026."
+     "p": "Upstream Kubernetes released 1.38.0 on December 16, 2026. RKE2's newest release is v1.37.4+rke2r1 from December 17, 2026, and SUSE ends maintenance for RKE2 1.35 on December 28, 2026. AKS supports 1.35, 1.36 and 1.37 as GA; its calendar planned a 1.38 preview for November 2026 and GA for February 2027. From RKE2 v1.36, new clusters get Traefik as the default ingress, because Ingress NGINX reached end of life in March 2026."
     }
    ],
    "sources": [
@@ -1923,7 +1923,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     {
      "title": "Supported Kubernetes versions in Azure Kubernetes Service (AKS)",
      "url": "https://learn.microsoft.com/en-us/azure/aks/supported-kubernetes-versions",
-     "why": "N to N-2 support; 1.35 to 1.37 GA and 1.38 in preview as of December 2026. Read 2026-12-23."
+     "why": "N to N-2 support; 1.35 to 1.37 GA; 1.38 preview planned for November 2026. Read 2026-12-23."
     },
     {
      "title": "Controllers, Kubernetes documentation",
@@ -1952,7 +1952,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     },
     {
      "title": "Troubleshoot docs: Cluster Resources collector",
-     "url": "https://github.com/replicatedhq/troubleshoot.sh/blob/main/docs/source/collect/cluster-resources.md",
+     "url": "https://github.com/replicatedhq/troubleshoot.sh/blob/main/docs/collect/cluster-resources.md",
      "why": "Where a bundle stores nodes, pods, events and the current and previous container logs, with the 5 MB limit. Read 2026-12-23."
     }
    ]
@@ -1973,7 +1973,7 @@ window.GUIDE = (window.GUIDE || []).concat([
    "imp": {
     "solutions": "more",
     "devops": "less",
-    "support": "less",
+    "support": "more",
     "data-ai": "less"
    },
    "order": 75,
@@ -1985,7 +1985,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "short",
      "h": "Short answer",
      "tier": "more",
-     "p": "**How would you add tracing to a Python service, and how would you keep the traces that matter without paying to store all of them?** I set up the OpenTelemetry SDK once at startup: a TracerProvider with a `service.name`, a batch span processor and an OTLP exporter. Library instrumentation makes the HTTP and database spans, and I add spans around the business steps, with prefixed attributes and failures recorded. For cost, I keep every trace at the head and sample at the tail, in a Collector or in Refinery: every error and slow trace, a share of the rest, and the sample rate recorded so counts stay right."
+     "p": "**How would you add tracing to a Python service, and how would you keep the traces that matter without paying to store all of them?** I set up the OpenTelemetry SDK once at startup: a TracerProvider with a `service.name`, a batch span processor and an OTLP exporter. Library instrumentation makes the HTTP and database spans, and I add spans around the business steps, with failures recorded. For cost, I sample at the tail, in a Collector or Refinery: every error and slow trace, a share of the rest, and the sample rate recorded so counts stay right."
     },
     {
      "part": "points",
@@ -2001,7 +2001,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     },
     {
      "part": "who",
-     "p": "Who needs this. Solutions engineer: More important, Honeycomb FDE: the posting asks for hands-on observability work, a working grasp of tracing, SLOs and sampling, and instrumenting real apps; its bonus list names OpenTelemetry, Honeycomb and Refinery. DevOps: Less important, No open devops posting names OpenTelemetry or sampling. The Datadog part is More important: TherapyNotes uses Datadog for monitoring and observability. Cloud support: Less important, No open support posting names tracing. The Datadog part is More important: Nash asks you to watch Datadog dashboards, alerts and logs. Data and AI: Less important, Appian (software engineer) asks for observability work (metrics, logs, alerts, SLOs) with Prometheus and Grafana, not OpenTelemetry."
+     "p": "Who needs this. Solutions engineer: More important, Honeycomb FDE: the posting asks for hands-on observability work, a working grasp of tracing, SLOs and sampling, and instrumenting real apps; its bonus list names OpenTelemetry, Honeycomb and Refinery. DevOps: Less important, No open devops posting names OpenTelemetry or sampling. The Datadog part is More important: TherapyNotes uses Datadog for monitoring and observability. Cloud support: More important, CircleCI lists tracing and monitoring tools as a plus, and Nash asks you to watch Datadog dashboards, alerts and logs. Data and AI: Less important, Appian (software engineer) asks for observability work (metrics, logs, alerts, SLOs) with Prometheus and Grafana, not OpenTelemetry."
     },
     {
      "part": "followups",
@@ -2011,7 +2011,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       "**Traces stop at service B, which starts its own. Why?** The call carried no `traceparent` header, so B had no parent to join. Use an instrumented HTTP client, or inject the context into the headers yourself.",
       "**What does the Python SDK sample by default?** Everything: `parentbased_always_on` samples every new trace, and children follow their parent, which is what a tail sampler needs.",
       "**When is a span an error?** When its operation failed. A 5xx makes a server span an error; a 4xx leaves the server span unset but should make the client's span an error.",
-      "**Why is tail sampling harder to run?** The Collector holds each trace in memory until it decides (`decision_wait`, 30 seconds by default), and all spans of a trace must reach one instance, so big setups put the load balancing exporter in front.",
+      "**Why is tail sampling harder to run?** The Collector holds each trace in memory until it decides, 30 seconds by default. One instance needs all of a trace's spans, so big setups add a load balancing exporter.",
       "**What does a dynamic sampler do?** It keys on fields such as route and status code, samples busy keys hard and rare keys lightly, and starts new keys at rate 1, so rare failures are kept.",
       "**How do you find the checkout service's 500s in Datadog logs?** `service:checkout status:error @http.status_code:500`. Reserved attributes such as `service` take no `@`, others do, and a range like `[500 TO 599]` needs a facet."
      ]
@@ -2056,7 +2056,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep",
      "h": "Deep dive: why the job needs it",
      "tier": "more",
-     "p": "The Honeycomb Forward Deployed Engineer posting asks for hands-on experience with observability tooling, a working understanding of distributed tracing, SLOs and sampling, and experience instrumenting real applications in a language such as Python; its bonus list names OpenTelemetry, Honeycomb and Refinery. Its exercise is a timed coding task or a pull request review with a debrief by two engineers, and the card expects missing spans and attributes to come up there. Nash (support) asks you to watch Datadog dashboards, alerts and logs, and TherapyNotes (devops) uses Datadog for monitoring. Dynatrace appears only in a Navy Federal posting that has closed, so its part is Less important."
+     "p": "The Honeycomb Forward Deployed Engineer posting asks for hands-on experience with observability tooling, a working understanding of distributed tracing, SLOs and sampling, and experience instrumenting real applications in a language such as Python; its bonus list names OpenTelemetry, Honeycomb and Refinery. No report covers this role's loop. Honeycomb's engineers get a timed coding challenge with a debrief by two team members, or a pull request review for SRE; the card expects missing spans and attributes there (inferred). Nash (support) asks you to watch Datadog dashboards, alerts and logs, and TherapyNotes (devops) uses Datadog for monitoring. Dynatrace appears only in a Navy Federal posting that has closed, so its part is Less important."
     },
     {
      "part": "deep",
@@ -2066,10 +2066,10 @@ window.GUIDE = (window.GUIDE || []).concat([
       "Install `opentelemetry-api`, `opentelemetry-sdk` and an exporter such as `opentelemetry-exporter-otlp-proto-http`. As of December 2026 the SDK is at 1.46.2 (December 17, 2026) and needs Python 3.10 or newer.",
       "At startup, create a Resource with `service.name`, a TracerProvider that uses it, and a BatchSpanProcessor wrapping the exporter, then register it with `trace.set_tracer_provider`, once per process.",
       "Get a tracer with `trace.get_tracer(__name__)` and wrap each business step in `with tracer.start_as_current_span(\"name\") as span:`. The new span becomes the current one, so spans started inside it, by you or by instrumented libraries, become its children.",
-      "Describe the work: `set_attribute` for facts you will filter or group by, `add_event` for a moment inside the span, and the status when it fails. An exception that escapes the `with` block is recorded and sets the status to Error by default.",
+      "Describe the work: `set_attribute` for facts you will filter or group by, `add_event` for a moment inside the span (since March 2026 OpenTelemetry advises log records in new code), and the status when it fails. An exception that escapes the `with` block is recorded and sets the status to Error by default.",
       "Choose the kind: SERVER for a request you receive, CLIENT for a call you make, INTERNAL (the default) for a local step, PRODUCER and CONSUMER for queued work.",
       "Let instrumentation libraries cover the framework and its clients; they also pass the context between services. Where a call is not instrumented, inject the context into the outgoing headers and extract it on the other side.",
-      "Pick the head sampler. The default `parentbased_always_on` keeps every trace. `TraceIdRatioBased` keeps a share chosen from the trace ID; wrapped in `ParentBased`, children follow the root's decision, so a trace is never half kept.",
+      "Pick the head sampler. The default `parentbased_always_on` keeps every trace. `TraceIdRatioBased` (the spec now prefers `ProbabilitySampler`, but this one still works) keeps a share chosen from the trace ID; wrapped in `ParentBased`, children follow the root's decision, so a trace is never half kept.",
       "For tail sampling, send everything to a Collector with the `tail_sampling` processor, or to Refinery, and write policies: keep errors, keep slow traces, keep a share of the rest. Give it memory for the traces it holds, and route all spans of a trace to one instance.",
       "Check the result: one trace across every service, attributes you can group by, and counts that match real traffic."
      ]
@@ -2078,11 +2078,11 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep",
      "h": "Deep dive: a worked example, instrument a card charge, then keep every failure",
      "tier": "more",
-     "p": "A Python checkout service calls a payment provider. Support says some charges fail, but nobody can tell which orders. You add a span named `charge_card` with the order ID, the amount and the provider as attributes. An exception now marks the span as an error and records it, and a declined charge, which raises no exception, sets the status by hand. The service exports to a local Collector on port 4318, which forwards every span to Refinery, and the SDK keeps its default sampler, so every trace arrives. Refinery's rules keep every trace with a 5xx status, every trace slower than 2 seconds, and sample the rest dynamically by route and status, aiming at 1 in 20. A query for error spans grouped by `checkout.payment_provider` then shows that the failures come from one provider, each with its order ID, while ordinary traffic costs about a twentieth of what it did."
+     "p": "A Python checkout service calls a payment provider. Support says some charges fail, but nobody can tell which orders. You add a span named `charge_card` with the order ID, the amount and the provider as attributes. An exception now marks the span as an error and records it, and a declined charge, which raises no exception, sets the status by hand. The service exports to a local Collector on port 4318, which forwards every span to Refinery, and the SDK keeps its default sampler, so every trace arrives. Refinery's rules keep every trace with an error span or a 5xx status, every trace slower than 2 seconds, and sample the rest dynamically by route and status, aiming at 1 in 20. A query for error spans grouped by `checkout.payment_provider` then shows that the failures come from one provider, each with its order ID, while ordinary traffic costs about a twentieth of what it did."
     },
     {
      "part": "deep",
-     "code": "# checkout/telemetry.py: run once at startup\nfrom opentelemetry import trace\nfrom opentelemetry.sdk.resources import SERVICE_NAME, Resource\nfrom opentelemetry.sdk.trace import TracerProvider\nfrom opentelemetry.sdk.trace.export import BatchSpanProcessor\nfrom opentelemetry.exporter.otlp.proto.http.trace_exporter import OTLPSpanExporter\nfrom opentelemetry.trace import Status, StatusCode\n\nresource = Resource.create(attributes={SERVICE_NAME: \"checkout\"})\ntracer_provider = TracerProvider(resource=resource)\ntracer_provider.add_span_processor(\n    BatchSpanProcessor(OTLPSpanExporter(endpoint=\"http://localhost:4318/v1/traces\"))\n)\ntrace.set_tracer_provider(tracer_provider)\ntracer = trace.get_tracer(__name__)\n\n# checkout/charge.py\ndef charge_card(order):\n    with tracer.start_as_current_span(\"charge_card\") as span:\n        span.set_attribute(\"checkout.order_id\", order.id)\n        span.set_attribute(\"checkout.amount_cents\", order.amount_cents)\n        span.set_attribute(\"checkout.payment_provider\", order.provider)\n        result = payments.charge(order)  # an exception here is recorded, status Error\n        if not result.approved:          # a decline is no exception: say so yourself\n            span.set_attribute(\"checkout.decline_code\", result.decline_code)\n            span.set_status(Status(StatusCode.ERROR))\n        else:\n            span.add_event(\"charge approved\", {\"checkout.charge_id\": result.id})\n        return result\n\n# refinery rules.yaml: the Collector on port 4318 forwards every span to Refinery\nRulesVersion: 2\nSamplers:\n  __default__:\n    RulesBasedSampler:\n      Rules:\n        - Name: keep server errors\n          Conditions:\n            - Fields:\n                - http.response.status_code\n                - http.status_code\n              Operator: '>='\n              Value: 500\n              Datatype: int\n          SampleRate: 1\n        - Name: keep slow traces\n          Conditions:\n            - Field: duration_ms\n              Operator: '>='\n              Value: 2000\n              Datatype: float\n          SampleRate: 1\n        - Name: everything else\n          Sampler:\n            EMADynamicSampler:\n              GoalSampleRate: 20\n              AdjustmentInterval: 60s\n              FieldList:\n                - http.route\n                - http.response.status_code"
+     "code": "# checkout/telemetry.py: run once at startup\nfrom opentelemetry import trace\nfrom opentelemetry.sdk.resources import SERVICE_NAME, Resource\nfrom opentelemetry.sdk.trace import TracerProvider\nfrom opentelemetry.sdk.trace.export import BatchSpanProcessor\nfrom opentelemetry.exporter.otlp.proto.http.trace_exporter import OTLPSpanExporter\nfrom opentelemetry.trace import Status, StatusCode\n\nresource = Resource.create(attributes={SERVICE_NAME: \"checkout\"})\ntracer_provider = TracerProvider(resource=resource)\ntracer_provider.add_span_processor(\n    BatchSpanProcessor(OTLPSpanExporter(endpoint=\"http://localhost:4318/v1/traces\"))\n)\ntrace.set_tracer_provider(tracer_provider)\ntracer = trace.get_tracer(__name__)\n\n# checkout/charge.py\ndef charge_card(order):\n    with tracer.start_as_current_span(\"charge_card\") as span:\n        span.set_attribute(\"checkout.order_id\", order.id)\n        span.set_attribute(\"checkout.amount_cents\", order.amount_cents)\n        span.set_attribute(\"checkout.payment_provider\", order.provider)\n        result = payments.charge(order)  # an exception here is recorded, status Error\n        if not result.approved:          # a decline is no exception: say so yourself\n            span.set_attribute(\"checkout.decline_code\", result.decline_code)\n            span.set_status(Status(StatusCode.ERROR))\n        else:\n            span.set_attribute(\"checkout.charge_id\", result.id)\n        return result\n\n# refinery rules.yaml: the Collector on port 4318 forwards every span to Refinery\nRulesVersion: 2\nSamplers:\n  __default__:\n    RulesBasedSampler:\n      Rules:\n        - Name: keep server errors\n          Conditions:\n            - Fields:\n                - http.response.status_code\n                - http.status_code\n              Operator: '>='\n              Value: 500\n              Datatype: int\n          SampleRate: 1\n        - Name: keep error spans\n          Conditions:\n            - Field: error\n              Operator: '='\n              Value: true\n              Datatype: bool\n          SampleRate: 1\n        - Name: keep slow traces\n          Conditions:\n            - Field: duration_ms\n              Operator: '>='\n              Value: 2000\n              Datatype: float\n          SampleRate: 1\n        - Name: everything else\n          Sampler:\n            EMADynamicSampler:\n              GoalSampleRate: 20\n              AdjustmentInterval: 60s\n              FieldList:\n                - http.route\n                - http.status_code\n                - http.response.status_code"
     },
     {
      "part": "deep",
@@ -2135,7 +2135,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep",
      "h": "Zero-code first: let the libraries make the edge spans",
      "tier": "more",
-     "code": "pip install opentelemetry-distro opentelemetry-exporter-otlp\nopentelemetry-bootstrap -a install      # finds your libraries, installs their instrumentation\nOTEL_SERVICE_NAME=checkout \\\nOTEL_TRACES_EXPORTER=console,otlp \\\nOTEL_METRICS_EXPORTER=console \\\nOTEL_EXPORTER_OTLP_TRACES_ENDPOINT=0.0.0.0:4317 \\\nopentelemetry-instrument python myapp.py"
+     "code": "pip install opentelemetry-distro opentelemetry-exporter-otlp\nopentelemetry-bootstrap -a install      # finds your libraries, installs their instrumentation\nOTEL_SERVICE_NAME=checkout \\\nOTEL_TRACES_EXPORTER=console,otlp \\\nOTEL_METRICS_EXPORTER=console \\\nOTEL_EXPORTER_OTLP_TRACES_ENDPOINT=http://localhost:4317 \\\nopentelemetry-instrument python myapp.py"
     },
     {
      "part": "deep",
@@ -2197,7 +2197,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep",
      "h": "Tail sampling in the Collector, for any backend",
      "tier": "more",
-     "code": "# OpenTelemetry Collector (contrib), tail sampling processor, stability beta\nprocessors:\n  tail_sampling:\n    decision_wait: 10s     # wait for late spans before deciding (default 30s)\n    num_traces: 100        # traces held in memory (default 50000)\n    policies:\n      - name: keep-errors\n        type: status_code\n        status_code: {status_codes: [ERROR]}\n      - name: slow-traces\n        type: latency\n        latency: {threshold_ms: 5000}\n      - name: sample-10-percent\n        type: probabilistic\n        probabilistic: {sampling_percentage: 10}\n# A trace is kept when a policy votes to sample it and none votes to drop it.\n# Every span of a trace must reach the same Collector instance:\n# with several, put a layer with the load balancing exporter in front."
+     "code": "# OpenTelemetry Collector (contrib), tail sampling processor, stability beta\nprocessors:\n  tail_sampling:\n    decision_wait: 10s     # wait for late spans before deciding (default 30s)\n    num_traces: 50000      # traces held in memory (the default)\n    policies:\n      - name: keep-errors\n        type: status_code\n        status_code: {status_codes: [ERROR]}\n      - name: slow-traces\n        type: latency\n        latency: {threshold_ms: 5000}\n      - name: sample-10-percent\n        type: probabilistic\n        probabilistic: {sampling_percentage: 10}\n# A trace is kept when a policy votes to sample it and none votes to drop it.\n# Every span of a trace must reach the same Collector instance:\n# with several, put a layer with the load balancing exporter in front."
     },
     {
      "part": "deep",
@@ -2348,7 +2348,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "short",
      "h": "Short answer",
      "tier": "more",
-     "p": "**A customer says one node in their training job is slow and its GPU logs errors. Walk me through what you check and what you do.** A healthy GPU node shows every GPU to the driver and the scheduler, keeps its error counters quiet and passes DCGM's checks. When a GPU logs a serious Xid error, such as Xid 79 (the GPU has fallen off the bus), drain the node so no new work lands, save `nvidia-bug-report.sh`, and follow NVIDIA's action for that Xid: restart the app, reset the GPU, or open a case. Slurm and the Kubernetes device plugin hand out whole GPUs; MIG and time-slicing share them, and quotas cap each team."
+     "p": "**A customer says one node in their training job is slow and its GPU logs errors. Walk me through what you check and what you do.** A healthy GPU node shows every GPU to the driver and the scheduler, keeps its error counters quiet and passes DCGM's checks. When a GPU logs a serious Xid error, such as Xid 79 (the GPU has fallen off the bus), drain the node so no new work lands, run `nvidia-bug-report.sh`, and follow NVIDIA's action for that Xid: restart the app, reset the GPU, or open a case."
     },
     {
      "part": "points",
@@ -2356,7 +2356,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "tier": "more",
      "ul": [
       "**Health signals.** Xid errors are the driver's error reports in the kernel log (`NVRM: Xid`). `nvidia-smi -q` shows ECC counts and row remapping. DCGM (Data Center GPU Manager) runs health watches during jobs, and diagnostics that need the GPUs to themselves.",
-      "**Act by the Xid.** NVIDIA's catalog gives each Xid an action: restart the app (Xid 13, 94), reset the GPU (Xid 64, 95) or contact support (Xid 79). Drain first. NVIDIA says its field diagnostic is usually required before an RMA.",
+      "**Act by the Xid.** NVIDIA's catalog gives each Xid an action: restart the app (Xid 13, 94), reset the GPU (Xid 63, 95) or contact support (Xid 79). Drain first. NVIDIA says its field diagnostic is usually required before an RMA.",
       "**Fabrics.** NVLink and NVSwitch join the GPUs inside a server. Between servers, NVIDIA's DGX SuperPOD gives each server eight 400 Gb/s InfiniBand links on a rail-optimized, non-blocking fat tree, because steps such as all-reduce wait for the slowest link.",
       "**Scheduling and sharing.** Slurm hands out GPUs as GRES (`--gres=gpu:2`); Kubernetes uses the device plugin's `nvidia.com/gpu`, a whole-number resource with no overcommit. MIG cuts a GPU into up to seven isolated instances; time-slicing shares one with no memory or fault isolation.",
       "**Building a cluster.** Start from power and cooling (a DGX B200 draws up to 14.3 kW), then GPUs, the compute fabric, storage for data and checkpoints, and the management networks. Get dated lead times from suppliers."
@@ -2364,25 +2364,25 @@ window.GUIDE = (window.GUIDE || []).concat([
     },
     {
      "part": "who",
-     "p": "Who needs this. Solutions engineer: More important, Vultr Forward Deployed Engineer: the posting asks for GPU servers (NVIDIA HGX or DGX, AMD Instinct), nvidia-smi, DCGM, XID and ECC errors, link flaps, InfiniBand, RDMA or RoCE, and Slurm or Kubernetes as a plus; the card expects the peer round to walk GPU faults (inferred). Backblaze names GPU workloads and checkpointing. Program manager: More important, Vultr TPM, Data Center Architecture: the posting names hardware BOMs and data center design; the card expects a question on a GPU cluster BOM and its longest lead times (inferred). DC capacity: More important, Nebius Logistics Planning Specialist: the posting names exposure to GPU infrastructure or AI and ML compute environments. Data and AI: More important, Twilio Software Engineer L2: the posting names serving self-hosted LLMs on GPUs with vLLM or TGI, including scaling and inference cost; its final loop includes system design. Cloud support: Less important, No support posting names GPUs, but the Vultr FDE card studies the support sheet, because the job is support shifts. DevOps: Less important, Verisign SRE runs an on-premises AI platform on Kubernetes; its card guesses a GPU pod stuck Pending, but the posting names no GPUs. DC technician: Less important, No open data center technician application; GPU server health fits the hands-on work, and the Vultr FDE card adds the technician sheet."
+     "p": "Who needs this. Solutions engineer: More important, Vultr Forward Deployed Engineer: the posting asks for GPU servers (NVIDIA HGX or DGX, AMD Instinct), nvidia-smi, DCGM, XID and ECC errors, link flaps, InfiniBand, RDMA or RoCE, and Slurm or Kubernetes as a plus; the card expects the peer round to walk GPU faults (inferred). Backblaze names GPU workloads and checkpointing. Program manager: More important, Vultr TPM, Data Center Architecture: the posting names hardware BOMs and data center design; the card expects a question on a GPU cluster BOM and its longest lead times (inferred). DC capacity: More important, Nebius Logistics Planning Specialist: the posting names exposure to GPU infrastructure or AI and ML compute environments. Data and AI: More important, Twilio Software Engineer L2: the posting names serving self-hosted LLMs on GPUs with vLLM or TGI, including scaling and inference cost; its published interview steps name system design. Cloud support: Less important, No support posting names GPUs, but the Vultr FDE card studies the support sheet, because the job is support shifts. DevOps: Less important, Verisign SRE runs an on-premises AI platform on Kubernetes; its card guesses a GPU pod stuck Pending, but the posting names no GPUs. DC technician: Less important, No open data center technician application; GPU server health fits the hands-on work, and the Vultr FDE card adds the technician sheet."
     },
     {
      "part": "followups",
      "h": "Follow-up questions",
      "tier": "more",
      "ul": [
-      "**What is the difference between a DCGM health watch and a diagnostic?** Health watches (`dcgmi health`) are non-invasive and run while jobs run. Diagnostics (`dcgmi diag`) stress the GPUs and need exclusive access, so drain first; level 3 is the long run, with stress and power tests.",
-      "**What is row remapping?** On Ampere and newer GPUs, the driver points a faulty memory row to a reserved row in the same bank. It takes effect after a GPU reset and persists. A remapping failure flag, confirmed by the field diagnostic, meets NVIDIA's RMA criterion.",
-      "**How do you take a node out of service in Slurm?** `scontrol update NodeName=gpu-07 State=DRAIN Reason=\"Xid 79\"`. No new jobs start, running ones finish, and the node goes from DRAINING to DRAINED. `sinfo -R` lists the reasons, and `State=RESUME` brings it back.",
-      "**Why not give every team time-sliced GPUs?** Time-slicing has no memory or fault isolation, so one team's job can starve or break another's. MIG gives each instance its own memory and cache path, on A100, H100, H200, B200 and other supported GPUs.",
-      "**How is RoCE different from InfiniBand?** RoCE carries RDMA (one server writing straight into another's memory without its CPU) over Ethernet; RoCEv2 runs over UDP and can be routed. It needs a lossless network, normally PFC (priority flow control) on every host and switch."
+      "**What is the difference between a DCGM health watch and a diagnostic?** Health watches (`dcgmi health`) are non-invasive and run beside jobs. Diagnostics (`dcgmi diag`) stress the GPUs and need exclusive access, so drain first; level 3 adds stress and power tests.",
+      "**What is row remapping?** On Ampere and newer GPUs, a faulty memory row is swapped for a reserved one after a reset. A remapping failure flag, confirmed by the field diagnostic, means RMA.",
+      "**How do you take a node out of service in Slurm?** `scontrol update NodeName=gpu-07 State=DRAIN Reason=\"Xid 79\"`. No new jobs start, running ones finish, then the node shows DRAINED. `sinfo -R` lists the reasons; `State=RESUME` brings it back.",
+      "**Why not give every team time-sliced GPUs?** Time-slicing has no memory or fault isolation, so one team's job can break another's. MIG gives each instance its own memory and cache path, on supported GPUs such as H100.",
+      "**How is RoCE different from InfiniBand?** RoCE carries RDMA (direct memory access between servers) over Ethernet; RoCEv2 runs over UDP and can be routed. It normally runs lossless, with PFC (priority flow control) on every hop."
      ]
     },
     {
      "part": "trap",
      "h": "Trap",
      "tier": "more",
-     "trap": "**Any ECC error means the GPU must be replaced.** Single-bit errors are corrected and only counted. What matters is uncorrectable errors, a high single-bit rate (Xid 92) and remapping failures; NVIDIA's RMA test is the remapping failure flag, confirmed by the field diagnostic."
+     "trap": "**Any ECC error means the GPU must be replaced.** Single-bit errors are corrected and only counted. What matters is uncorrectable errors, a high single-bit rate (Xid 92) and remapping failures; for memory rows, NVIDIA's RMA test is the remapping failure flag, confirmed by the field diagnostic."
     },
     {
      "part": "trap",
@@ -2425,7 +2425,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "h": "Deep dive: how it works, step by step",
      "tier": "more",
      "ol": [
-      "See what the scheduler sees: `kubectl describe node` (the `nvidia.com/gpu` count under Capacity and Allocatable) or `sinfo -R` in Slurm. Fewer GPUs than the server holds usually means the device plugin marked one unhealthy.",
+      "See what the scheduler sees: `kubectl describe node` (the `nvidia.com/gpu` count under Allocatable; an unhealthy GPU stays in Capacity) or `sinfo -R` in Slurm. Fewer GPUs than the server holds usually means the device plugin marked one unhealthy.",
       "Read the kernel log: `sudo dmesg | grep -i xid`. Note the Xid number, the PCI address and the time, and look the number up in NVIDIA's Xid catalog.",
       "Check the GPU: `nvidia-smi -q -d ECC,ROW_REMAPPER` shows volatile ECC counts (since the driver loaded), aggregate counts (lifetime), and whether a row remap is pending or has failed.",
       "Drain before you test or reset. Kubernetes: `kubectl cordon`, then `kubectl drain`, which evicts the pods. Slurm: `State=DRAIN`, which lets running jobs finish and starts no new ones.",
@@ -2442,7 +2442,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     },
     {
      "part": "deep",
-     "code": "$ kubectl describe node gpu-node-1\nCapacity:\n  nvidia.com/gpu:          7\nAllocatable:\n  nvidia.com/gpu:          7\n\n$ kubectl logs -n gpu-operator nvidia-device-plugin-daemonset-9bmvc -c nvidia-device-plugin\nI0624 22:58:05.486697       1 health.go:185] XidCriticalError: Xid=79 on Device=GPU-adb24b25-1db1-436e-d958-ddee5da83d07; marking device as unhealthy.\nI0624 22:58:05.486727       1 server.go:276] 'nvidia.com/gpu' device marked unhealthy: GPU-adb24b25-1db1-436e-d958-ddee5da83d07\n\n$ sudo dmesg | grep -i xid\nNVRM: Xid (PCI:0000:ca:00): 79, pid='<unknown>', name=<unknown>, GPU has fallen off the bus.\n\n$ kubectl cordon gpu-node-1\n$ kubectl drain gpu-node-1 --ignore-daemonsets\n$ sudo nvidia-bug-report.sh"
+     "code": "$ kubectl describe node gpu-node-1\nAllocatable:\n  nvidia.com/gpu:          7\n\n$ kubectl logs -n gpu-operator nvidia-device-plugin-daemonset-9bmvc -c nvidia-device-plugin\nI0624 22:58:05.486697       1 health.go:185] XidCriticalError: Xid=79 on Device=GPU-adb24b25-1db1-436e-d958-ddee5da83d07; marking device as unhealthy.\nI0624 22:58:05.486727       1 server.go:276] 'nvidia.com/gpu' device marked unhealthy: GPU-adb24b25-1db1-436e-d958-ddee5da83d07\n\n$ sudo dmesg | grep -i xid\nNVRM: Xid (PCI:0000:ca:00): 79, pid='<unknown>', name=<unknown>, GPU has fallen off the bus.\n\n$ kubectl cordon gpu-node-1\n$ kubectl drain gpu-node-1 --ignore-daemonsets\n$ sudo nvidia-bug-report.sh"
     },
     {
      "part": "deep",
@@ -2481,7 +2481,7 @@ window.GUIDE = (window.GUIDE || []).concat([
        [
         "48",
         "Double-bit (uncorrectable) ECC error",
-        "`WORKFLOW_XID_DBE`; if Xid 63 or 64 follows, drain, let work finish, reset the GPU"
+        "`WORKFLOW_XID_DBE`: after Xid 63, drain and reset; after a failed remap (Xid 64), return it to the provider"
        ],
        [
         "63",
@@ -2491,11 +2491,11 @@ window.GUIDE = (window.GUIDE || []).concat([
        [
         "64",
         "A memory row remapping failed",
-        "`RESET_GPU`; `CONTACT_SUPPORT` if you investigate"
+        "`RESET_GPU` on its own; `RETURN_TO_PROVIDER` when it follows Xid 48"
        ],
        [
         "74",
-        "NVLink error",
+        "NVLink error on A100 and H100 (Blackwell and newer use Xid 144 to 150)",
         "`WORKFLOW_NVLINK_ERR`; `REPORT_ISSUE` if you investigate"
        ],
        [
@@ -2557,7 +2557,7 @@ window.GUIDE = (window.GUIDE || []).concat([
        [
         "NVLink and NVSwitch",
         "GPU to GPU inside a server, or across a rack in GB200 NVL72",
-        "Fifth generation: 1.8 TB/s per GPU; NVL72 puts 72 GPUs in one NVLink domain"
+        "Per GPU: 1.8 TB/s in Blackwell (fifth generation), 3 TB/s in Rubin (sixth, preliminary); NVL72 joins 72 GPUs"
        ],
        [
         "InfiniBand",
@@ -2567,7 +2567,7 @@ window.GUIDE = (window.GUIDE || []).concat([
        [
         "RoCE",
         "Server to server or to storage, over Ethernet",
-        "RDMA on lossless Ethernet, with PFC on every host and switch; RoCEv2 runs over UDP and can be routed; NVIDIA's Spectrum-X is an Ethernet platform for AI built on it"
+        "RDMA over Ethernet, normally lossless, with PFC on every host and switch; RoCEv2 runs over UDP and can be routed; NVIDIA's Spectrum-X is an Ethernet platform for AI built on it"
        ],
        [
         "In-band and out-of-band Ethernet",
@@ -2611,7 +2611,7 @@ window.GUIDE = (window.GUIDE || []).concat([
        ],
        [
         "Share one GPU",
-        "MIG instances as GRES (since Slurm 21.08); `shard` shares with no isolation",
+        "MIG instances as GRES (since Slurm 21.08); `shard` shares with no isolation by default",
         "MIG (`single` or `mixed` strategy) or time-slicing replicas"
        ],
        [
@@ -2657,7 +2657,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep",
      "h": "The GPU Operator's parts",
      "tier": "less",
-     "p": "On Kubernetes, the NVIDIA GPU Operator (v26.7 as of December 2026) installs the driver, the container toolkit, the device plugin, DCGM and DCGM Exporter, GPU Feature Discovery and the MIG manager, mostly as DaemonSets (one pod per GPU node). Check `kubectl get pods -n gpu-operator`: the validator pods should complete, and `kubectl get clusterpolicy` should be ready."
+     "p": "On Kubernetes, the NVIDIA GPU Operator (v26.7 as of December 2026) installs the driver, the container toolkit, the device plugin, DCGM and DCGM Exporter, GPU Feature Discovery and the MIG manager, mostly as DaemonSets (one pod per GPU node). Check `kubectl get pods -n gpu-operator`: every pod should show Running or Completed, and `kubectl get clusterpolicy` should be ready."
     }
    ],
    "sources": [
@@ -2750,7 +2750,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "short",
      "h": "Short answer",
      "tier": "more",
-     "p": "**Build the smallest MCP server you can, with one tool. Walk me through the messages, and tell me what you would do before giving it access to real data.** An MCP server is a program that offers tools, resources and prompts to an AI app over JSON-RPC 2.0. A local server runs over stdio (standard input and output): the host starts it, and they exchange one JSON message per line, so logs go to stderr. Under version 2026-07-28 every request carries its protocol version and capabilities in `_meta`, and a client starts with `server/discover`; older clients send `initialize`. Each tool has a name, a description and a JSON Schema for its input. Bad input comes back as a result with `isError: true`, so the model can fix it; an unknown tool is a protocol error."
+     "p": "**Build the smallest MCP server you can, with one tool. Walk me through the messages, and tell me what you would do before giving it access to real data.** An MCP server offers tools, resources and prompts to an AI app over JSON-RPC 2.0. A local one runs over stdio, one message per line, with logs on stderr. Under version 2026-07-28 every request carries its version and capabilities in `_meta`; calling `server/discover` first is optional. The app lists tools, then calls one; bad input returns `isError: true`. Before real data: a read-only credential, input checks, call logs, and a person's approval for changes."
     },
     {
      "part": "points",
@@ -2766,19 +2766,19 @@ window.GUIDE = (window.GUIDE || []).concat([
     },
     {
      "part": "who",
-     "p": "Who needs this. Data and AI: More important, Sovos builds MCP servers on its APIs and vCluster MCP connections to HR systems; EverHealth and RFA name MCP (postings). Solutions engineer: More important, Adaption builds with MCP servers every day; Telnyx names MCP servers and Honeycomb MCP (postings). Analyst: More important, Deepgram People AI Operations asks for hands-on building with tool calling, webhooks or MCP (posting)."
+     "p": "Who needs this. Data and AI: More important, Sovos builds MCP servers on its APIs and vCluster MCP connections to HR systems; EverHealth and RFA name MCP (postings). Solutions engineer: More important, Adaption builds with MCP servers every day; Telnyx and Honeycomb each name MCP (postings). Analyst: More important, Deepgram People AI Operations asks for hands-on building with tool calling, webhooks or MCP (posting)."
     },
     {
      "part": "followups",
      "h": "Follow-up questions",
      "tier": "more",
      "ul": [
-      "**Why must a stdio server never print to stdout?** stdout is the wire. The spec says the server must not write anything to it that is not a valid MCP message. In the drill below, one stray `print()` made every reply arrive one request late. Log to stderr.",
-      "**An argument fails your checks. Protocol error or tool error?** A tool execution error: a result with `isError: true` and a message the model can act on. Protocol errors are for an unknown tool, a malformed request or a server fault.",
+      "**Why must a stdio server never print to stdout?** stdout is the wire, and only valid MCP messages may go there. In the drill below, one stray `print()` made every reply arrive one request late. Log to stderr.",
+      "**An argument fails your checks. Protocol error or tool error?** Tool error: a result with `isError: true` and a message the model can act on. Protocol errors are for an unknown tool, a malformed request or a server fault.",
       "**What changed in the official Python SDK?** Version 2 (2.0.0 on 2026-07-28, 2.4.1 as of December 2026) imports `MCPServer` from `mcp.server`. Version 1 code imports `FastMCP` from `mcp.server.fastmcp`, and FastMCP is now a separate project.",
       "**How do you test a server without an AI app?** MCP Inspector. `npx @modelcontextprotocol/inspector python3 ticket_server.py` opens a web UI, and `--cli` with `--method tools/list` scripts it for CI. With the SDK, `uv run mcp dev server.py` starts it.",
-      "**How does a remote server know who is calling?** Over HTTP it is an OAuth 2.1 resource server: without a token it answers 401 with a `WWW-Authenticate` header that points to its metadata, and it accepts only tokens issued for itself. A stdio server reads credentials from its environment.",
-      "**Why keep data-changing tools apart from read-only ones?** So the host can ask a person before a data-changing call, and so the read-only tools can use a read-only credential. The spec says a human should always be able to deny a tool call."
+      "**How does a remote server know who is calling?** Over HTTP it is an OAuth 2.1 resource server: a missing token gets 401 with a metadata link, and only tokens issued for it pass. Stdio uses environment credentials.",
+      "**Why keep data-changing tools apart from read-only ones?** So the host can ask a person before a data-changing call, and read-only tools can use a read-only credential. The spec wants a person able to deny any call."
      ]
     },
     {
@@ -2791,7 +2791,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "trap",
      "h": "Trap",
      "tier": "more",
-     "trap": "**Every MCP client starts with `initialize`.** Not under 2026-07-28: each request carries `_meta`, and a client that speaks both eras probes `server/discover` first and falls back to `initialize` only for a legacy server."
+     "trap": "**Every MCP client starts with `initialize`.** Not under 2026-07-28: each request carries `_meta`, and over stdio a client that speaks both eras probes `server/discover` first and falls back to `initialize` only for a legacy server."
     },
     {
      "part": "trap",
@@ -2803,7 +2803,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "trap",
      "h": "Trap",
      "tier": "more",
-     "trap": "**I'll pass the user's token through to the API behind my server.** Token passthrough is forbidden. Accept only tokens issued for your server, and call the API behind it with the server's own credentials."
+     "trap": "**I'll pass the user's token through to the API behind my server.** Token passthrough is forbidden. Accept only tokens issued for your server, and call the API behind it with separate credentials issued for that API."
     },
     {
      "part": "deep",
@@ -2846,7 +2846,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "h": "Deep dive: common mistakes",
      "tier": "more",
      "ul": [
-      "A `print()` for debugging in a stdio server: the client reads it as a broken message.",
+      "A `print()` for debugging in a stdio server: it can reach the client as a broken message.",
       "Returning a protocol error for bad arguments, so the model never sees what to fix.",
       "A vague description: the model reads the name, description and schema to decide when and how to call a tool.",
       "One broad tool, such as `run_sql`, with a powerful credential, instead of narrow tools with least privilege."
@@ -2886,7 +2886,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep",
      "h": "MCP Inspector: test without an AI app",
      "tier": "less",
-     "code": "# Web UI: launches the server over stdio\nnpx @modelcontextprotocol/inspector python3 ticket_server.py\n\n# CLI, for scripts and CI\nnpx @modelcontextprotocol/inspector --cli python3 ticket_server.py --method tools/list\nnpx @modelcontextprotocol/inspector --cli python3 ticket_server.py \\\n  --method tools/call --tool-name get_ticket_status --tool-arg ticket_id=T-1001\n\n# A remote server over Streamable HTTP\nnpx @modelcontextprotocol/inspector --cli https://api.example.com/mcp --transport http\n\n# Needs Node.js 22.23.4+, 24.22.1+ or 26.12.1+. Not run here: this computer has Node.js 20."
+     "code": "# Web UI: launches the server over stdio\nnpx @modelcontextprotocol/inspector python3 ticket_server.py\n\n# CLI, for scripts and CI\nnpx @modelcontextprotocol/inspector --cli python3 ticket_server.py --method tools/list\nnpx @modelcontextprotocol/inspector --cli python3 ticket_server.py \\\n  --method tools/call --tool-name get_ticket_status --tool-arg ticket_id=T-1001\n\n# A remote server over Streamable HTTP\nnpx @modelcontextprotocol/inspector --cli https://api.example.com/mcp --transport http --method tools/list\n\n# Needs Node.js 22.23.4+, 24.22.1+ or 26.12.1+. Not run here: this computer has Node.js 20."
     },
     {
      "part": "deep",
@@ -3001,7 +3001,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "short",
      "h": "Short answer",
      "tier": "more",
-     "p": "**How would you write and run a PowerShell script that changes 500 Active Directory users, or touches 50 servers, safely?** A safe admin script reads its input from a CSV, finds exactly one object per row, skips what is already right, and changes the rest inside a ShouldProcess check, so `-WhatIf` shows the plan first. Every risky call gets `-ErrorAction Stop` inside `try`, and every row gets a result line. `Invoke-Command` runs it on many servers at once. Services run as a group managed service account, and in Windows Firewall an explicit block beats a conflicting allow."
+     "p": "**How would you write and run a PowerShell script that changes 500 Active Directory users, or touches 50 servers, safely?** A safe admin script reads its input from a CSV, finds exactly one object per row, skips what is already right, and changes the rest inside a ShouldProcess check, so `-WhatIf` shows the plan first. Every risky call gets `-ErrorAction Stop` inside `try`, and every row gets a result line. `Invoke-Command` runs it on many servers. Services run as a group managed service account, and in Windows Firewall an explicit block beats a conflicting allow."
     },
     {
      "part": "points",
@@ -3094,7 +3094,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep",
      "h": "Deep dive: a worked example, a rerunnable script: 500 users' department and title from HR's CSV",
      "tier": "more",
-     "p": "HR sends `moves.csv` with 500 rows of `EmployeeID`, `Department` and `Title`. The script looks each user up by employee ID, skips users who already match, and changes the rest inside a ShouldProcess check. Every row ends as Updated, Skipped, NotFound, Ambiguous, WhatIf or Failed with the error message. The dry run, `.\\Set-UserJob.ps1 -Path C:\\Data\\moves.csv -WhatIf`, prints 482 What if lines and changes nothing; 12 users already match and 6 IDs are not found. The real run updates 480 users. Two fail because their accounts sit in an OU (organizational unit) the service desk group cannot write to. After the permission fix, the same command updates those 2 and skips the rest. The results file and the transcript go into the change ticket."
+     "p": "HR sends `moves.csv` with 500 rows of `EmployeeID`, `Department` and `Title`. The script looks each user up by employee ID, skips users who already match, and changes the rest inside a ShouldProcess check. Every row ends as Updated, Skipped, NotFound, Ambiguous, WhatIf or Failed with the error message. The dry run, `.\\Set-UserJob.ps1 -Path C:\\Data\\moves.csv -WhatIf`, prints 482 What if lines and changes nothing; 12 users already match and 6 IDs are not found. The real run updates 480 users. Two fail because their accounts sit in an OU (organizational unit) the service desk group cannot write to. After the permission fix, the same command updates those 2, skips 492 and lists the 6 missing IDs again. The results file and the transcript go into the change ticket."
     },
     {
      "part": "deep",
@@ -3119,7 +3119,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "tier": "more",
      "ul": [
       "**What it is.** Remoting runs commands on other computers over WinRM (Windows Remote Management, Microsoft's version of the WS-Management standard). Windows Server 2012 and later have it on by default; `Enable-PSRemoting`, run as administrator, turns it on elsewhere.",
-      "**Who may connect.** By default, your account must be in the Administrators group on the remote computer, or you give an administrator's credentials.",
+      "**Who may connect.** Your account must be in the Administrators or Remote Management Users group on the remote computer, or you give the credentials of one that is. Microsoft's pages differ on whether the second group works by default.",
       "**One or many.** `Enter-PSSession` opens a prompt on one server. `Invoke-Command` runs a script block on many and returns objects, not text.",
       "**Public networks.** On servers, the WinRM firewall rule for the public profile allows only the local subnet. Microsoft shows `Set-NetFirewallRule -Name \"WINRM-HTTP-In-TCP-PUBLIC\" -RemoteAddress Any` to widen it and notes that the rule name can differ.",
       "**IP addresses.** Kerberos cannot be used with an IP address, so connecting by address needs HTTPS or a TrustedHosts entry plus `-Credential`. Use the DNS name instead.",
@@ -3300,7 +3300,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "short",
      "h": "Short answer",
      "tier": "more",
-     "p": "**An app or a page behaves differently on a customer's phone than on your laptop. How do you see what it really sends, and how do you test a fix without a new build?** I put a debugging proxy such as Charles between the device and the internet. The phone's Wi-Fi points at the proxy, I install and fully trust the proxy's root certificate, and I turn on SSL proxying only for the hosts I need. Then I compare the failing request with a working one and test my idea with a breakpoint, a Rewrite rule or Map Local before anyone changes code. In a browser, DevTools does the same with overrides and breakpoints."
+     "p": "**An app or a page behaves differently on a customer's phone than on your laptop. How do you see what it really sends, and how do you test a fix without a new build?** I put a debugging proxy such as Charles between the device and the internet. The phone's Wi-Fi points at the proxy, I install and fully trust the proxy's root certificate, and I turn on SSL proxying only for the hosts I need. Then I compare the failing request with a working one and test my idea with a breakpoint, Rewrite or Map Local. In a browser, DevTools does the same with overrides and breakpoints."
     },
     {
      "part": "points",
@@ -3404,7 +3404,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "tier": "more",
      "ul": [
       "Turning on SSL proxying for every host and leaving it on, then wondering why sign-ins and pinned apps break.",
-      "Installing the certificate on the iPhone without turning on full trust, so every HTTPS request through Charles fails.",
+      "Installing the certificate on the iPhone without turning on full trust, so every HTTPS request that Charles decrypts fails.",
       "Testing an Android release build through Charles and concluding the app sends nothing, when it simply refuses user certificates.",
       "Leaving the phone's proxy pointed at the laptop after the session: once Charles closes, the phone's web traffic on that Wi-Fi has nowhere to go.",
       "Calling a DevTools edit a fix. Changes in Elements live in your open page, and overrides only in your browser; the site is unchanged for everyone else.",
@@ -3501,7 +3501,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       "What it is: the exchange between Spreedly and the gateway or other receiver, scrubbed of sensitive information so you can send it to the gateway's support. Get it with `GET /v1/transactions/{transaction_token}/transcript`. Spreedly keeps it 90 days, and its format isn't meant for machines, so read it rather than parse it.",
       "Start with the transaction: `succeeded`, `state`, `message`, and the gateway's `response` with its own `success`, `message` and `error_code`.",
       "A decline: the gateway answered and said no. For some gateways Spreedly normalizes the reason in `failure_reason`, such as `do_not_honor` or `incorrect_cvv`, with the raw values beside it. Other cards on the same setup still go through.",
-      "A setup or integration error: every card fails the same way on that gateway, often right after a change. The transcript shows the gateway rejecting the merchant or the request, not the card: credentials, the merchant account, or a field the gateway needs. Spreedly says production problems are almost always about required credentials.",
+      "A setup or integration error: every card fails the same way on that gateway, often right after a change. The transcript shows the gateway rejecting the merchant or the request, not the card: credentials, the merchant account, or a field the gateway needs. Spreedly says problems with a new production gateway are almost always about required credentials.",
       "A timeout: a `408` sets the state to `gateway_processing_result_unknown`. Money may have moved, so check with the gateway before any retry."
      ]
     },
@@ -3627,7 +3627,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "short",
      "h": "Short answer",
      "tier": "more",
-     "p": "**Your scanner reports 300 findings on one service. How do you decide what to fix first, and what do you say when a second scanner reports a different number?** I rank in three passes. First, anything in CISA's KEV list of flaws known to be used in attacks. Next, EPSS, a daily probability of exploitation in the next 30 days, read with our own context: is the flaw present, and can an attacker reach it? Then CVSS, the 0 to 10 severity score, breaks ties; I never multiply the two. When a second scanner disagrees, I compare package by package against the supplier's advisory and its VEX statement, a machine-readable verdict."
+     "p": "**Your scanner reports 300 findings on one service. How do you decide what to fix first, and what do you say when a second scanner reports a different number?** I rank in three passes. First, anything in CISA's KEV list of flaws known to be used in attacks. Next, EPSS, a daily probability of exploitation within 30 days, plus our context: is the flaw present and reachable? Then CVSS, the 0 to 10 severity score, breaks ties; I never multiply the two. When a second scanner disagrees, I compare package by package against the supplier's advisory and its VEX statement, a machine-readable verdict."
     },
     {
      "part": "points",
@@ -3650,12 +3650,12 @@ window.GUIDE = (window.GUIDE || []).concat([
      "h": "Follow-up questions",
      "tier": "more",
      "ul": [
-      "**What is the difference between the EPSS score and its percentile?** The score is the probability: 0.10 means about a 1 in 10 chance of exploitation activity in 30 days. The percentile ranks it against the other scores and moves when they change; FIRST writes both, as in 15.3% (92nd).",
+      "**What is the difference between the EPSS score and its percentile?** The score is the probability: 0.10 means about a 1 in 10 chance of exploitation activity in 30 days. The percentile only ranks it against other scores.",
       "**A CVE is in KEV, but its EPSS score is low. Which do you trust?** KEV. It records exploitation that already happened, while EPSS is a forecast; FIRST says to treat a KEV entry as actively exploited whatever its EPSS score.",
-      "**Grype flags a CVE that the image vendor says is fixed. What do you check?** In Chainguard's order: the scanned digest is the tag's current one, the installed version is at or past the fix, the scanner reads the vendor's advisories, and its database is newer than the advisory (`grype db status`).",
+      "**Grype flags a CVE that the image vendor says is fixed. What do you check?** In Chainguard's order: the scanned digest is current, the installed version has the fix, the scanner reads the vendor's advisories, and its database is newer than the advisory.",
       "**What must a VEX \"not affected\" statement include?** In OpenVEX, a justification or an impact statement. The five justifications range from the component not being present to the vulnerable code never running.",
-      "**What does an ASPM platform add over the scanners themselves?** One list instead of many: findings in one model, duplicates merged, each tied to an asset and an owner, ranked with KEV, EPSS, reachability and business criticality, and tracked against an SLA.",
-      "**What does a CSPM check look at?** Cloud settings, not code: in AWS Security Hub CSPM, whether the root user has an access key or no MFA, whether S3 buckets block public access, and whether a security group opens admin ports to 0.0.0.0/0."
+      "**What does an ASPM platform add over the scanners themselves?** One list: findings in one model, duplicates merged, each tied to an asset and an owner, ranked with KEV, EPSS, reachability and business criticality, and tracked against an SLA.",
+      "**What does a CSPM check look at?** Cloud settings, not code: whether the root user has MFA, whether S3 buckets block public access, and whether a security group opens admin ports to 0.0.0.0/0."
      ]
     },
     {
@@ -3692,7 +3692,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep",
      "h": "Deep dive: why the job needs it",
      "tier": "more",
-     "p": "Chainguard's technical support posting gives bonus points for vulnerability scanning, and its card lists two scanners that report different counts for one image as a likely ticket. CircleCI's support engineer posting names CVE triage, and its card notes that the site never shows how to match a CVE to a customer's image. ArmorCode's forward deployed engineer posting names SAST, DAST, SCA, CSPM, ASPM and remediation SLAs, and its card expects technical rounds on an integration that pulls scanner findings, removes duplicates and opens Jira or ServiceNow tickets. TherapyNotes asks its cloud systems engineer for vulnerability remediation by default, and RFA asks its automation engineer to review known findings and deploy automated fixes. These rounds are inferred from the postings; no candidate report gives the questions."
+     "p": "Chainguard's technical support posting gives bonus points for vulnerability scanning, and its card lists two scanners that report different counts for one image as a likely ticket. CircleCI's support engineer posting names CVE triage, and this section shows how to match a CVE to a customer's image. ArmorCode's forward deployed engineer posting names SAST, DAST, SCA, CSPM, ASPM and remediation SLAs, and its card expects technical rounds on an integration that pulls scanner findings, removes duplicates and opens Jira or ServiceNow tickets. TherapyNotes asks its cloud systems engineer for vulnerability remediation by default, and RFA asks its automation engineer to review known findings and deploy automated fixes. These rounds are inferred from the postings; no candidate report gives the questions."
     },
     {
      "part": "deep",
@@ -3997,7 +3997,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "short",
      "h": "Short answer",
      "tier": "more",
-     "p": "**How would you patch 2,000 laptops and 300 servers every month without breaking the business?** I run it as a monthly cycle in rings. Microsoft's update lands on Patch Tuesday, the second Tuesday. A test ring of IT devices installs it that day, a pilot of about 10% of real users, covering every model and key app, the next day, and everyone else a day later. Deadlines force the install and restart, and a compliance report counts who is current. Servers patch in maintenance windows, one half of each cluster at a time. If a ring breaks, I pause it, roll back, and log the exception with an owner and an end date."
+     "p": "**How would you patch 2,000 laptops and 300 servers every month without breaking the business?** I run it as a monthly cycle in rings. Microsoft's update comes on Patch Tuesday, the second Tuesday. IT test devices install it that day, a representative 10% pilot the next day, and everyone else a day later. Deadlines force the restart, and a report counts who is current. Servers patch in maintenance windows, one half of each cluster at a time. If a ring breaks, I pause it, roll back and log the exception."
     },
     {
      "part": "points",
@@ -4020,11 +4020,11 @@ window.GUIDE = (window.GUIDE || []).concat([
      "h": "Follow-up questions",
      "tier": "more",
      "ul": [
-      "**Who goes in the pilot ring?** A representative sample: every hardware model, the key apps, each site, and people who use their devices regularly. Microsoft says IT, lab devices and the newest hardware usually are not representative.",
-      "**The pilot reports that the update breaks the VPN client on one model. What now?** Pause the broad ring before it installs, use Uninstall on the pilot ring to roll the update back, and log the issue. In Intune a pause lasts up to 35 days and reaches devices at their next check-in, so a few may install first.",
-      "**How do you patch Linux servers without an outage?** In batches behind the load balancer: drain a batch, install the security updates, restart if `needs-restarting -r` says so, check health, then move on. For servers built from images, build a new image and replace them instead.",
-      "**A device shows non-compliant although the patch installed. Why?** It is waiting for a restart. AWS Patch Manager, for example, reports a patch installed without a restart as `INSTALLED_PENDING_REBOOT`, which stays non-compliant until the node restarts and is scanned again.",
-      "**Can servers skip restarts?** Partly. Windows hotpatch and Linux kernel live patching apply many security fixes in memory, but hotpatch still needs a baseline restart every three months, and live patches cover only some kernel fixes."
+      "**Who goes in the pilot ring?** A representative sample: every hardware model, the key apps, each site, and regular users. Microsoft says IT, lab devices and the newest hardware usually are not representative.",
+      "**The pilot reports that the update breaks the VPN client on one model. What now?** Pause the broad ring before it installs, use Uninstall on the pilot ring, and log the issue. A pause applies at each device's next check-in, so some may install first.",
+      "**How do you patch Linux servers without an outage?** In batches behind the load balancer: drain, install security updates, restart if `needs-restarting -r` says so, check health, move on. For image-built servers, replace them with a new image.",
+      "**A device shows non-compliant although the patch installed. Why?** It is waiting for a restart. AWS Patch Manager reports it as `INSTALLED_PENDING_REBOOT`, which stays non-compliant until the node restarts and is scanned again.",
+      "**Can servers skip restarts?** Partly. Windows hotpatch and Linux live patching apply many fixes in memory, but hotpatch still needs a baseline restart every three months, and live patches cover only some kernel fixes."
      ]
     },
     {
@@ -4082,7 +4082,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep",
      "h": "Deep dive: a worked example, one month for 2,000 laptops and 300 servers (practice numbers, made up)",
      "tier": "more",
-     "p": "Day 0 is Patch Tuesday. The laptops run Windows 11 in Intune with Autopatch's recommended quality update settings, so nearly every laptop that is switched on has installed and restarted by day 5. The 300 servers, half RHEL and half Windows Server, patch in three windows of under 4 hours on days 2, 4 and 5; production is split in two halves so every clustered service keeps one side running. In each window servers go in batches of 10, and the run stops if 2 in a batch fail their health check. The day 7 report (see \"The month in numbers (practice data)\"): 1,912 of 2,000 laptops (95.6%) against a target of 95%, and 296 of 300 servers (98.7%). The 88 laptops: 51 have not checked in for 7 days, 22 wait for a restart, 9 failed to install, and 6 are lab devices with an approved exception that ends next month. The 4 servers: 2 database nodes wait for a restart that needs a planned failover, 1 failed because `/var` was full, and 1 vendor appliance has an exception until its vendor certifies the update. Had the pilot broken the VPN client on day 1, you would pause the broad ring before day 2, use Uninstall on the pilot ring, and report day 7 as at most 240 of 2,000 (12%), with the reason."
+     "p": "Day 0 is Patch Tuesday. The laptops run Windows 11 in Intune with Autopatch's recommended quality update settings, so nearly every laptop that is switched on has installed and restarted by day 5. The 300 servers, half RHEL and half Windows Server, patch in three windows of under 4 hours on days 2, 4 and 5; production is split in two halves so every clustered service keeps one side running. In each window servers go in batches of 10, and the run stops if 2 in a batch fail their health check. The day 7 report (see \"The month in numbers (practice data)\"): 1,912 of 2,000 laptops (95.6%) against a target of 95%, and 296 of 300 servers (98.7%). The 88 laptops: 51 have not checked in for 7 days, 22 wait for a restart, 9 failed to install, and 6 are lab devices with an approved exception that ends next month. The 4 servers: 2 database nodes wait for a restart that needs a planned failover, 1 failed because `/var` was full, and 1 vendor appliance has an exception until its vendor certifies the update. Had the pilot broken the VPN client on day 1, you would pause the broad ring before day 2, use Uninstall on the pilot ring, and report day 7 as at most 40 of 2,000 (2%), with the reason."
     },
     {
      "part": "deep",
@@ -4182,7 +4182,7 @@ window.GUIDE = (window.GUIDE || []).concat([
        [
         "WSUS (Windows Server Update Services)",
         "A server role that downloads updates once and lets admins approve them for their own network.",
-        "No longer actively developed but supported in Windows Server 2025; the Windows Server 2028 preview removes the role."
+        "No longer actively developed but supported in Windows Server 2025; Windows Server 2028, now in preview, is set to remove the role."
        ],
        [
         "Hotpatch",
@@ -4196,7 +4196,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep",
      "h": "Linux servers: the commands",
      "tier": "more",
-     "code": "# RHEL and other dnf systems\ndnf updateinfo --list security       # security advisories that apply\ndnf upgrade --security               # install only security fixes\ndnf upgrade --advisory=ADVISORY_ID   # install one advisory\nneeds-restarting -r                  # exit code 1: restart needed; 0: not\ndnf history list                     # past package transactions\ndnf history undo TRANSACTION_ID      # reverse one transaction\n\n# Unattended security updates: /etc/dnf/automatic.conf\n[commands]\nupgrade_type = security\napply_updates = yes\nreboot = when-needed\nsystemctl enable --now dnf-automatic.timer\n\n# Ubuntu: /etc/apt/apt.conf.d/20auto-upgrades\nAPT::Periodic::Update-Package-Lists \"1\";\nAPT::Periodic::Unattended-Upgrade \"1\";\n# present when Ubuntu needs a restart\nls /var/run/reboot-required"
+     "code": "# RHEL and other dnf systems\ndnf updateinfo --list security       # security advisories that apply\ndnf upgrade --security               # install only security fixes\ndnf upgrade --advisory=ADVISORY_ID   # install one advisory\nneeds-restarting -r                  # exit code 1: restart needed; 0: not\ndnf history list                     # past package transactions\ndnf history undo TRANSACTION_ID      # reverse one transaction\n\n# Unattended security updates: /etc/dnf/automatic.conf\n[commands]\nupgrade_type = security\napply_updates = yes\nreboot = when-needed\n# then turn on the timer, in the shell\nsystemctl enable --now dnf-automatic.timer\n\n# Ubuntu: /etc/apt/apt.conf.d/20auto-upgrades\nAPT::Periodic::Update-Package-Lists \"1\";\nAPT::Periodic::Unattended-Upgrade \"1\";\n# present when Ubuntu needs a restart\nls /var/run/reboot-required"
     },
     {
      "part": "deep",
@@ -4352,7 +4352,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "short",
      "h": "Short answer",
      "tier": "more",
-     "p": "**How would you allocate our cloud bill to products and teams, including a shared Kubernetes cluster and our Savings Plans?** I allocate on amortized cost, so a prepaid commitment lands in the months it covers. Tags and account rules assign most of the bill to an owner, and I report the untagged share as a number and work it down. A shared cluster is split per pod by the larger of request and use, with idle capacity shown or spread by a written rule. Showback reports the result; chargeback also books it. Then I track commitment coverage and utilization, anomalies, and a driver-based forecast."
+     "p": "**How would you allocate our cloud bill to products and teams, including a shared Kubernetes cluster and our Savings Plans?** I allocate on amortized cost, so a prepaid commitment lands in the months it covers. Tags and account rules assign most of the bill, and I report the untagged share. A shared cluster is split per pod by the larger of request and use, with idle capacity shown or spread by a written rule. Showback reports the result; chargeback also books it. Then I track commitment coverage and utilization, anomalies, and a driver-based forecast."
     },
     {
      "part": "points",
@@ -4375,7 +4375,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "tier": "more",
      "ul": [
       "**Showback or chargeback?** Same numbers. Showback reports cost to the owners; chargeback also moves it in the books. The FinOps Foundation says neither is more mature, and chargeback depends on the accounting policy.",
-      "**Which Savings Plan fits EKS worker nodes?** A Compute Savings Plan, which follows EC2 usage across family, size and Region and also covers Fargate and Lambda, for up to 66 percent off. An EC2 Instance Savings Plan gives up to 72 percent but fixes one family in one Region.",
+      "**Which Savings Plan fits EKS worker nodes?** A Compute Savings Plan: any EC2 family, size or Region, plus Fargate and Lambda, up to 66 percent off. EC2 Instance plans fix family and Region, up to 72 percent.",
       "**How do you close the month before the invoice comes?** Accrue from the daily cost data by owner, then true up when the invoice is issued. Invoices usually arrive 3 to 12 days after month end.",
       "**An anomaly alert fires. Then what?** Read its ranked root causes (service, account, Region, usage type), find the owner, ask what changed, then fix it or mark it expected and update the forecast.",
       "**How would you forecast next year?** Unit cost times volume: cost per customer or per transaction times the growth plan, plus roadmap items such as a new Region or an AI feature, minus savings already planned.",
@@ -4398,7 +4398,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "trap",
      "h": "Trap",
      "tier": "more",
-     "trap": "**Split the cluster by pod requests.** Requests alone let a pod that bursts above its request ride free. AWS and the OpenCost specification both charge the larger of request and use."
+     "trap": "**Split the cluster by pod requests.** Requests alone let a pod that bursts above its request ride free. OpenCost charges the larger of request and use; on EKS, AWS does so once you turn on a usage source."
     },
     {
      "part": "trap",
@@ -4511,7 +4511,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep",
      "h": "Shared clusters: requests, use and idle",
      "tier": "more",
-     "p": "AWS split cost allocation data works per hour. Each pod or task gets the larger of the CPU and memory it reserved and used, with CPU and memory weighted 9 to 1 (from Fargate's prices), and pays its share of the instance's amortized cost. Capacity no pod used becomes unused cost, given to the pods in proportion but kept apart from their split cost, so you can spread it or show it. It covers EKS, ECS and AWS PCS, GPUs on EKS included; turn it on in Cost Management preferences and include it in the CUR export. The OpenCost specification uses the same rule, max(request, usage), defines idle as cluster asset cost minus workload cost, and spreads shared costs evenly, proportionally or by a custom metric such as bytes of egress. CloudZero counts an instance as fully used when its pods used or requested 75 percent or more of it on average; the rest goes to an Idle bucket."
+     "p": "AWS split cost allocation data works per hour. Each pod or task gets the larger of the CPU and memory it reserved and used, with CPU and memory weighted 9 to 1 (from Fargate's prices), and pays its share of the instance's amortized cost. Capacity no pod used becomes unused cost, given to the pods in proportion but kept apart from their split cost, so you can spread it or show it. It covers EKS, ECS and AWS PCS, GPUs on EKS included; turn it on in Cost Management preferences (on EKS, use counts only with the Prometheus or CloudWatch option, and never on GPU nodes) and include it in the CUR export. The OpenCost specification uses the same rule, max(request, usage), defines idle as cluster asset cost minus workload cost, and spreads shared costs evenly, proportionally or by a custom metric such as bytes of egress. CloudZero counts an instance as fully used when its pods used or requested 75 percent or more of it on average; the rest goes to an Idle bucket."
     },
     {
      "part": "deep",
@@ -4567,7 +4567,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       "Utilization = used commitment / total commitment x 100. Each hour's commitment can be used only in that hour.",
       "Order of use: Reserved Instances first, then EC2 Instance Savings Plans, then Compute Savings Plans; the owner account first, then other accounts if sharing is on.",
       "Commit to the steady floor of usage, in purchases spread over the year, and prefer commitments that break even within 9 months (FinOps Foundation). Start from AWS's recommendations, which use past usage and the plans you already own.",
-      "Savings Plans do not apply to Spot or to usage Reserved Instances already cover, cannot be cancelled, and their terms cannot change after purchase.",
+      "Savings Plans do not apply to Spot or to usage Reserved Instances already cover, cannot be cancelled (a plan of $100 an hour or less can be returned within 7 days, in the same calendar month), and their terms cannot change after purchase.",
       "Effective savings rate = 1 - (actual spend with discounts / the same usage at on-demand rates): coverage and discount depth in one number."
      ]
     },
@@ -4600,7 +4600,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep",
      "h": "Storage and egress: B2 against S3",
      "tier": "more",
-     "p": "A storage bill has three parts: data stored, requests, and data transfer out to the internet (egress). Take 20 TB stored and 50 TB downloaded in a month. Backblaze B2 charges $6.95 per TB a month, so $139, and downloads are free up to three times the average data stored, so all 50 TB are free. S3 Standard in US East (N. Virginia) costs $0.023 per GB-month for the first 50 TB, so $460, and internet transfer out costs $0.09 per GB for the first 10 TB and $0.085 for the next 40 TB after 100 GB free each month (AWS tiers count 1 TB as 1,024 GB): about $4,290. That is about $4,750 against $139, before requests (prices as of December 2026). Compare whole paths: transfer from S3 to CloudFront is free, but CloudFront then charges for its own transfer out after 1 TB a month free; B2 egress is free through partners such as Cloudflare and Fastly. AWS waives transfer-out charges for customers who move their data off AWS, on request through Support. Cloud, data centers and chips works out a B2 bill on its own."
+     "p": "A storage bill has three parts: data stored, requests, and data transfer out to the internet (egress). Take 20 TB stored and 50 TB downloaded in a month. Backblaze B2 charges $6.95 per TB a month, so $139, and downloads are free up to three times the average data stored, so all 50 TB are free. S3 Standard in US East (N. Virginia) costs $0.023 per GB-month for the first 50 TB, so $460, and internet transfer out costs $0.09 per GB for the first 10 TB and $0.085 for the next 40 TB after 100 GB free each month (50 TB here is 50,000 GB; AWS's tiers count 1 TB as 1,024 GB): about $4,290. That is about $4,750 against $139, before requests (prices as of December 2026). Compare whole paths: transfer from S3 to CloudFront is free, but CloudFront then charges for its own transfer out after 1 TB a month free; B2 egress is free through partners such as Cloudflare and Fastly. AWS waives transfer-out charges for customers who move their data off AWS, on request through Support. Cloud, data centers and chips works out a B2 bill on its own."
     },
     {
      "part": "deep",
@@ -4736,7 +4736,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "short",
      "h": "Short answer",
      "tier": "more",
-     "p": "**A customer wants to move from Amazon S3 to Backblaze B2, or keep data on premises in MinIO. How do they point their code at it, and what might break?** An S3-compatible service speaks the Amazon S3 API at its own address, so the same SDK and CLI work once you change the endpoint URL, the keys and usually the region. What breaks is what the service leaves out, such as object tagging on Backblaze B2, and headers newer than the service, such as the checksums AWS SDKs send by default since their releases of December 2024 and January 2025. MinIO offers the same API on a company's own servers."
+     "p": "**A customer wants to move from Amazon S3 to Backblaze B2, or keep data on premises in MinIO. How do they point their code at it, and what might break?** An S3-compatible service speaks the Amazon S3 API at its own address, so the same SDK and CLI work once you change the endpoint URL, the keys and usually the region. What breaks is what the service leaves out, such as object tagging on Backblaze B2, and headers newer than the service, such as the checksums current AWS SDKs send by default. MinIO offers the same API on a company's own servers."
     },
     {
      "part": "points",
@@ -4759,11 +4759,11 @@ window.GUIDE = (window.GUIDE || []).concat([
      "h": "Follow-up questions",
      "tier": "more",
      "ul": [
-      "**How do you test a new S3-compatible store in ten minutes?** Run the calls the app makes, in order: list buckets, put, head, get, a large multipart copy, a presigned URL, delete. Then each extra it relies on, such as lifecycle, Object Lock, CORS or tagging, and read every error body.",
-      "**Path-style or virtual-hosted-style?** Virtual-hosted puts the bucket in the host name, path-style in the path. B2 accepts both. Choose path style for a store whose DNS does not resolve bucket names as host names, or for bucket names with dots, which a wildcard TLS certificate does not match.",
+      "**How do you test a new S3-compatible store in ten minutes?** Run the app's own calls: list, put, head, get, a large multipart copy, a presigned URL, delete. Then test extras such as lifecycle or tagging, and read every error body.",
+      "**Path-style or virtual-hosted-style?** Virtual-hosted puts the bucket in the host name, path-style in the path. B2 accepts both. Use path style when DNS or the certificate does not cover the bucket's host name.",
       "**Does B2 support Object Lock through the S3 API?** Yes: compliance and governance modes, retention periods, legal hold and default bucket retention. For an existing bucket, send `x-amz-bucket-object-lock-token` with value 1 on Put Object Lock Configuration.",
-      "**Why does a delete leave data behind on B2?** B2 buckets are versioned by default, so a delete by name removes only the newest version and older versions stay. A lifecycle rule with noncurrent version expiration cleans them up.",
-      "**What does an error from an S3-compatible store look like?** Like one from S3: an HTTP 4xx status and an XML body whose `Code` and `Message` say what failed, such as `NoSuchBucket`. In boto3 it arrives as a `ClientError`; read `e.response['Error']['Code']`."
+      "**Why does a delete leave data behind on B2?** B2 buckets are versioned by default, so a delete by name only adds a delete marker, and every version stays. A lifecycle rule with noncurrent version expiration cleans them up.",
+      "**What does an error from an S3-compatible store look like?** Like one from S3: a 4xx status and an XML body with a `Code` and `Message`, such as `NoSuchBucket`. boto3 raises `ClientError`; read `e.response['Error']['Code']`."
      ]
     },
     {
@@ -4788,7 +4788,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "trap",
      "h": "Trap",
      "tier": "more",
-     "trap": "**Download the latest MinIO binary and run it; it stays patched.** As of December 2026 MinIO no longer provides prebuilt community binaries, the old ones get no updates, and the repository is archived. Build it from source, as the README shows, or move to AIStor."
+     "trap": "**Download the latest MinIO binary and run it; it stays patched.** As of December 2026 the community binaries get no updates and the repository is archived, so a source build gets no new fixes either. Plan for AIStor."
     },
     {
      "part": "deep",
@@ -4820,7 +4820,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep",
      "h": "Deep dive: a worked example, boto3 and the AWS CLI pointed at Backblaze B2",
      "tier": "more",
-     "p": "A customer moves a nightly export from Amazon S3 to B2. They create an application key limited to the bucket `nightly-export` and note its endpoint, `https://s3.us-west-004.backblazeb2.com`. The CLI check is one line: `aws s3 ls` with a profile that holds the B2 key and the endpoint. In Python they pass `endpoint_url`, the region from the endpoint, and the key from environment variables. The first run fails on one call only. The old code tags each upload with `Tagging='team=data'`, which boto3 sends as the `x-amz-tagging` header, and Backblaze documents that B2 rejects that header on Put Object and Copy Object, because it does not support object tagging. boto3 raises `ClientError` carrying B2's status, code and message; every other call works. The fix is in the app: drop the tag and put the label in the key prefix, `team=data/2026-12-23.csv`, which a lifecycle rule can also match. The script also pins the checksum settings to `when_required`. As of December 2026, Backblaze's SDK guides (updated July 2025) carry no checksum warning and its API reference (December 2025) documents the checksum headers, but no Backblaze page found says when that support arrived; the setting is a safe fallback until a test with the customer's own SDK version passes without it."
+     "p": "A customer moves a nightly export from Amazon S3 to B2. They create an application key limited to the bucket `nightly-export`, with Allow List All Bucket Names on, and note its endpoint, `https://s3.us-west-004.backblazeb2.com`. The CLI check is one line: `aws s3 ls` with a profile that holds the B2 key and the endpoint. In Python they pass `endpoint_url`, the region from the endpoint, and the key from environment variables. The first run fails on one call only. The old code tags each upload with `Tagging='team=data'`, which boto3 sends as the `x-amz-tagging` header, and Backblaze documents that B2 rejects that header on Put Object and Copy Object, because it does not support object tagging. boto3 raises `ClientError` carrying B2's status, code and message; every other call works. The fix is in the app: drop the tag and put the label in the key prefix, `team=data/2026-12-23.csv`, which a lifecycle rule can also match. The script also pins the checksum settings to `when_required`. As of December 2026, Backblaze's SDK guides (updated July 2025) carry no checksum warning and its API reference (December 2025) documents the checksum headers, but no Backblaze page found says when that support arrived; the setting is a safe fallback until a test with the customer's own SDK version passes without it."
     },
     {
      "part": "deep",
@@ -4833,7 +4833,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "ul": [
       "Testing with a different SDK than the customer's. Defaults differ by SDK and version, such as the checksum algorithm, so test with their version and settings.",
       "Reading only the HTTP status. The XML `Code` and `Message` say whether the key, the signature or a missing feature is the problem.",
-      "Copying lifecycle rules from AWS as they are. B2 answers storage class transitions, fixed dates, tag or size filters and disabled rules with 400 Bad Request and the code `NotSupported`; rewrite them as rules by days and prefix.",
+      "Copying lifecycle rules from AWS as they are. B2 answers storage class transitions, fixed dates, tag or size filters and disabled rules with 400 Bad Request and the code `NotSupported`; rewrite them as rules by days and prefix, and pair each `Expiration` rule with an `ExpiredObjectDeleteMarker` rule for the same prefix.",
       "Pricing only the storage. A data set downloaded many times a month can cost more in egress than in storage on a service that bills egress.",
       "Planning MinIO with low parity to save space. MinIO's AIStor docs say production needs parity EC:3 or higher."
      ]
@@ -4872,7 +4872,7 @@ window.GUIDE = (window.GUIDE || []).concat([
        [
         "Versioning",
         "Off until you turn it on",
-        "On by default; a delete by name removes only the newest version"
+        "On by default; a delete by name only adds a delete marker"
        ],
        [
         "Lifecycle",
@@ -4908,7 +4908,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep",
      "h": "A ten-minute smoke test with the AWS CLI",
      "tier": "more",
-     "code": "E=https://s3.us-west-004.backblazeb2.com\naws s3api list-buckets --profile b2 --endpoint-url \"$E\"\naws s3 cp ./small.txt s3://nightly-export/smoke/small.txt --profile b2 --endpoint-url \"$E\"\naws s3api head-object --bucket nightly-export --key smoke/small.txt --profile b2 --endpoint-url \"$E\"\naws s3 cp ./big.bin s3://nightly-export/smoke/big.bin --profile b2 --endpoint-url \"$E\"\naws s3 cp s3://nightly-export/smoke/small.txt ./back.txt --profile b2 --endpoint-url \"$E\"\naws s3 presign s3://nightly-export/smoke/small.txt --profile b2 --endpoint-url \"$E\"\naws s3api get-bucket-versioning --bucket nightly-export --profile b2 --endpoint-url \"$E\"\n# B2 buckets are versioned: this removes the newest versions, older ones stay\naws s3 rm s3://nightly-export/smoke/ --recursive --profile b2 --endpoint-url \"$E\""
+     "code": "E=https://s3.us-west-004.backblazeb2.com\naws s3api list-buckets --profile b2 --endpoint-url \"$E\"\naws s3 cp ./small.txt s3://nightly-export/smoke/small.txt --profile b2 --endpoint-url \"$E\"\naws s3api head-object --bucket nightly-export --key smoke/small.txt --profile b2 --endpoint-url \"$E\"\naws s3 cp ./big.bin s3://nightly-export/smoke/big.bin --profile b2 --endpoint-url \"$E\"\naws s3 cp s3://nightly-export/smoke/small.txt ./back.txt --profile b2 --endpoint-url \"$E\"\naws s3 presign s3://nightly-export/smoke/small.txt --profile b2 --endpoint-url \"$E\"\naws s3api get-bucket-versioning --bucket nightly-export --profile b2 --endpoint-url \"$E\"\n# B2 buckets are versioned: this only adds delete markers, every version stays\naws s3 rm s3://nightly-export/smoke/ --recursive --profile b2 --endpoint-url \"$E\""
     },
     {
      "part": "deep",
@@ -5049,7 +5049,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "short",
      "h": "Short answer",
      "tier": "more",
-     "p": "**How does a distributed SQL database store a table, keep the copies in step, and run a query across servers?** A distributed SQL database splits each table into pieces, called tablets in YugabyteDB and partitions in SingleStore, by hashing or ordering a key, and spreads them over servers. YugabyteDB keeps the copies of each tablet in step with Raft: a write counts once a majority has stored it. A query is fast when it touches one piece, and slow when a join must move rows between servers. Clocks matter, because every read must know which writes came first."
+     "p": "**How does a distributed SQL database store a table, keep the copies in step, and run a query across servers?** A distributed SQL database splits each table into pieces, called tablets in YugabyteDB and partitions in SingleStore, by hashing or ordering a key, and spreads them over servers. YugabyteDB keeps the copies in step with Raft: a write counts once a majority has stored it. A query is fast when it touches one piece, and slow when a join must move rows. Clocks matter, because every read must know which writes came first."
     },
     {
      "part": "points",
@@ -5072,10 +5072,10 @@ window.GUIDE = (window.GUIDE || []).concat([
      "h": "Follow-up questions",
      "tier": "more",
      "ul": [
-      "**One zone fails in a 3-zone YugabyteDB cluster with replication factor 3. What happens?** Tablets that had their leader there elect a new one from the two copies left, still a majority of 3; Yugabyte gives a recovery time of about 3 seconds. Work goes on, but one more failure would stop writes.",
-      "**Why can't every read go to the nearest copy?** Only the leader is sure to hold every committed write. Follower reads are allowed in read-only transactions that accept data up to `yb_follower_read_staleness_ms` old, 30 seconds by default.",
-      "**How do you find the slow step in a SingleStore query?** `EXPLAIN` shows the plan; `PROFILE` runs the query and `SHOW PROFILE` adds actual rows, time and network traffic to each operator. Look at `Repartition` and `Broadcast`, and at estimates far from the actual rows.",
-      "**How do you check a SingleStore table for skew?** Read `INFORMATION_SCHEMA.TABLE_STATISTICS`, one row per partition, and compare the row counts. SingleStore says skew under 10% should not hurt much. The fix is a better shard key, which means a new table and a reload.",
+      "**One zone fails in a 3-zone YugabyteDB cluster with replication factor 3. What happens?** The two copies left are still a majority of 3, so they elect a new leader in about 3 seconds. Work goes on, but one more failure would stop writes.",
+      "**Why can't every read go to the nearest copy?** Only the leader is sure to hold every committed write. Follower reads work in read-only transactions and return data as of `yb_follower_read_staleness_ms` ago, 30 seconds by default.",
+      "**How do you find the slow step in a SingleStore query?** `EXPLAIN` shows the plan; `PROFILE` runs the query and `SHOW PROFILE` adds actual rows and time. Look for `Repartition`, `Broadcast`, and estimates far from the actual rows.",
+      "**How do you check a SingleStore table for skew?** Compare the row counts per partition in `INFORMATION_SCHEMA.TABLE_STATISTICS`. SingleStore says skew under 10% should not hurt much. The fix is a better shard key: a new table and a reload.",
       "**Which YugabyteDB tool shows where each tablet's leader is?** `yb-admin list_tablets` prints each tablet with its leader's address. It lists 10 tablets unless you give a number, where 0 means all, and `include_followers` adds the other copies."
      ]
     },
@@ -5095,7 +5095,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "trap",
      "h": "Trap",
      "tier": "more",
-     "trap": "**The join is slow, so add an index on the join column.** In a distributed plan the cost is often the rows moving between servers. A shard key that matches the join, or a reference table, removes the move; an index only speeds the work on each server."
+     "trap": "**The join is slow, so add an index on the join column.** The cost is often rows moving between servers. A shard key that matches the join, or a reference table, removes that. An index only speeds each server's work."
     },
     {
      "part": "trap",
@@ -5121,7 +5121,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "tier": "more",
      "ol": [
       "**A key picks the piece.** YugabyteDB hashes the hash columns of the primary key into a 2-byte space (0x0000 to 0xFFFF), so a hash-sharded table has at most 64K tablets; a range-sharded table keeps key order and starts with one tablet. SingleStore hashes the shard key to pick a partition.",
-      "**Pieces split as they grow.** YugabyteDB splits tablets on its own: over 128 MiB while a table has few tablets per server, over 10 GiB up to 24 per server, and over 100 GiB after that. You can also presplit or run `yb-admin split_tablet`.",
+      "**Pieces split as they grow.** YugabyteDB splits tablets on its own: over 128 MiB while a table has under 1 tablet per server, over 10 GiB up to 24 per server, and over 100 GiB after that. You can also presplit or run `yb-admin split_tablet`.",
       "**Copies form a Raft group.** A tablet has one copy (a peer) per replication factor, and the peers form a Raft group (Raft: servers agree on one ordered log of changes, and a majority decides). One peer leads; the others follow.",
       "**A write needs a majority.** The leader appends the write to its log and sends it to the followers; once a majority has stored it, the write is applied and the client gets its answer. Heartbeats go out every 500 ms; after 6 missed ones (3 seconds) a follower calls an election.",
       "**Leases keep reads honest.** A leader lease (2 seconds by default) is a period in which only one leader may serve. A new leader waits until any old lease has run out, so an old leader cut off by the network cannot answer with stale data.",
@@ -5235,7 +5235,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "h": "More YugabyteDB words",
      "tier": "less",
      "ul": [
-      "**Follower reads:** `SET yb_read_from_followers = true` inside a read-only transaction reads the nearest copy, at most `yb_follower_read_staleness_ms` (30 seconds) old.",
+      "**Follower reads:** `SET yb_read_from_followers = true` inside a read-only transaction reads the nearest copy, as of `yb_follower_read_staleness_ms` ago (30 seconds by default).",
       "**xCluster modes:** transactional mode (YSQL only) gives consistent reads on the target but no writes there; non-transactional mode allows writes on the target, with reads that may be inconsistent.",
       "**Row-level geo-partitioning** pins rows to a region by a column, such as the country, through table partitions placed with tablespaces, for low latency and data residency rules such as GDPR."
      ]
@@ -5319,7 +5319,7 @@ window.GUIDE = (window.GUIDE || []).concat([
        ],
        [
         "What ran recently?",
-        "`yugabyted collect_logs` gathers the logs for the ticket",
+        "`yb_active_session_history` on each node; join `pg_stat_statements` for the text",
         "`MV_ACTIVITIES` on an aggregator; join `MV_QUERIES` for the text"
        ]
       ]
@@ -5335,7 +5335,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep",
      "h": "Versions, as of December 2026",
      "tier": "less",
-     "p": "YugabyteDB's newest series is v2026.1, a short-term support (STS) release of June 29, 2026; the newest long-term support (LTS) series is v2025.2, of December 11, 2025. SingleStore's newest self-managed version is 10, which added `MV_MEMORY_USAGE` to show the largest memory users, useful for the posting's memory questions."
+     "p": "YugabyteDB's newest series is v2026.1, a standard-term support (STS) release of June 29, 2026; the newest long-term support (LTS) series is v2025.2, of December 11, 2025. SingleStore's newest self-managed version is 10, which added `MV_MEMORY_USAGE` to show the largest memory users, useful for the posting's memory questions."
     }
    ],
    "sources": [
@@ -5430,7 +5430,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "short",
      "h": "Short answer",
      "tier": "more",
-     "p": "**Customer power bills come from meter data in the BMS and a historian. How do you make sure a month of interval data is complete and right before it goes on a bill?** A BMS runs the mechanical plant and records its points, an EPMS watches the electrical system down to millisecond events, and SCADA software such as Ignition gathers values from many devices into a historian or SQL tables. For billing I treat the meter's 15-minute data as the record: check that every interval arrived, remove duplicates, handle daylight saving days, rollovers and meter swaps, flag every filled value, then compute kWh and the peak kW the contract or tariff bills, and tie the total to the utility meters."
+     "p": "**Customer power bills come from meter data in the BMS and a historian. How do you make sure a month of interval data is complete and right before it goes on a bill?** A BMS runs the mechanical plant, an EPMS watches the electrical system, and SCADA software such as Ignition gathers device values into a historian or SQL tables. For billing I treat the meter's 15-minute data as the record. I check that every interval arrived, remove duplicates, handle daylight saving, rollovers and meter swaps, and flag filled values. Then I compute kWh and the billed peak kW, and tie the total to the utility meters."
     },
     {
      "part": "points",
@@ -5452,9 +5452,9 @@ window.GUIDE = (window.GUIDE || []).concat([
      "h": "Follow-up questions",
      "tier": "more",
      "ul": [
-      "**How do a BMS, an EPMS and SCADA differ?** A BMS controls and records HVAC, lighting and other building systems. An EPMS monitors switchgear, UPS and power quality with millisecond event timing. SCADA is software that gathers data from many devices and controls them from one center.",
+      "**How do a BMS, an EPMS and SCADA differ?** A BMS runs and records HVAC and other building systems. An EPMS monitors switchgear and UPS with millisecond event timing. SCADA software gathers data from many devices and controls them.",
       "**The meter gives a cumulative register. How do you get interval kWh?** Current reading minus previous reading, times the meter multiplier. A negative result is a rollover or a meter swap, and the work order says which.",
-      "**Intervals are missing. What do you do?** List them, find the cause, such as an acquisition outage, and re-collect from the meter if it kept the data. Only then fill by the approved method, flagged, with an audit record.",
+      "**Intervals are missing. What do you do?** List them, find the cause, and re-collect from the meter if it kept the data. Only then fill by the approved method, flagged, with an audit record.",
       "**Your total does not match the utility invoice. Where do you look?** The period and time zone, the utility's demand interval, multipliers, missing or duplicate intervals, and loads not on your meter list, such as house load.",
       "**What is settled in design development?** The schematic design gets its mechanical, electrical, plumbing, structural and architectural detail, with fully dimensioned plans, sections and elevations."
      ]
@@ -5596,7 +5596,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep",
      "h": "How colocation customers are billed for power",
      "tier": "more",
-     "p": "Capacity planning explains the two models: flat-rate power bills the committed kW, and metered power bills the kWh used. Equinix's power reports mark each circuit and meter as used for billing or not (a circuit covered by a billing meter shows No, so filter on Yes), name the meter a circuit is measured at, and give kWh per circuit per day. Circuits come in primary and redundant pairs, and a cage's total kWh adds both. Equinix's metered invoices list Usage, Min Commit and Billable Usage, all in kWh, so read the contract for how the minimum applies. Vantage reports an annualized PUE under 1.3, which matters wherever a contract adjusts energy by PUE."
+     "p": "Capacity planning explains the two models: flat-rate power bills the committed kW, and metered power bills the kWh used. Equinix's power reports mark each circuit and meter as used for billing or not (a circuit covered by a billing meter shows No, so filter on Yes), name the meter a circuit is measured at, and give kWh per circuit per day. Circuits come in primary and redundant pairs, and a cage's total kWh adds both. Equinix's metered invoices list Usage, Min Commit and Billable Usage, all in kWh, so read the contract for how the minimum applies. Vantage reports a global operating PUE of 1.36 for 2025, which matters wherever a contract adjusts energy by PUE."
     },
     {
      "part": "deep",

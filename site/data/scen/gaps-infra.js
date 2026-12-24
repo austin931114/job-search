@@ -26,8 +26,8 @@ window.SCEN = (window.SCEN || []).concat([
      "why": "Wrong. Context values stay until someone changes them; `Unauthorized` means a restriction failed, not that a value is gone."
     },
     {
-     "t": "The expression blocks any job with SSH turned on, so an SSH rerun can never use this context. Debug the upload with a normal rerun and more logging, or with SSH on a copy of the job that has no context",
-     "why": "Right. `not job.ssh.enabled` is false in an SSH rerun, and every restriction must pass, so the workflow fails with `Unauthorized`. The rule keeps a person with a shell away from production secrets, so leave it in place."
+     "t": "The restriction blocks any job that has SSH turned on",
+     "why": "Right. `not job.ssh.enabled` is false in an SSH rerun, and every restriction must pass, so the workflow fails with `Unauthorized`. The rule keeps a person with a shell away from production secrets, so leave it in place. Debug with a normal rerun and more logging, or with SSH on a copy of the job that has no context."
     },
     {
      "t": "SSH reruns run on a self-hosted runner that cannot reach CircleCI",
@@ -61,8 +61,8 @@ window.SCEN = (window.SCEN || []).concat([
      "why": "Wrong. Then anyone who opens a pull request from a fork can read every secret in the project, as CircleCI's advisory warns."
     },
     {
-     "t": "Run the tests that need no secrets on fork pull requests, and run the AWS tests after a maintainer's review or after the merge, with short-lived OIDC access or a restricted context",
-     "why": "Right. CircleCI holds secrets back from forked pull requests on purpose. Splitting the tests keeps forks useful without handing their code your keys."
+     "t": "Run no-secret tests on forks, and AWS tests after merging",
+     "why": "Right. CircleCI holds secrets back from forked pull requests on purpose. Splitting the tests keeps forks useful without handing their code your keys. To run the AWS tests before the merge, a maintainer reviews the code and pushes it to a branch of the main repository."
     },
     {
      "t": "Copy the keys into a context and add it to the test job",
@@ -100,8 +100,8 @@ window.SCEN = (window.SCEN || []).concat([
      "why": "Wrong. XACT_ABORT decides how much rolls back after an error; it doesn't cause the error."
     },
     {
-     "t": "The target of OUTPUT INTO can't be on either side of a foreign key. Drop the foreign key from the audit table; the backup table already keeps the original rows",
-     "why": "Right. Microsoft's OUTPUT page says the target table can't take part in a FOREIGN KEY constraint, have enabled triggers, or have CHECK constraints. An audit table for OUTPUT should be a plain table."
+     "t": "The audit table can't have a foreign key",
+     "why": "Right. Microsoft's OUTPUT page says the target table can't take part in a FOREIGN KEY constraint, have enabled triggers, or have CHECK constraints. An audit table for OUTPUT should be a plain table, so drop the foreign key."
     },
     {
      "t": "An UPDATE with TOP can't have an OUTPUT clause",
@@ -143,8 +143,8 @@ window.SCEN = (window.SCEN || []).concat([
      "why": "Wrong. The check compares with the number you give it; it can't tell which rows are the right ones."
     },
     {
-     "t": "Stop, list the four extra rows, find out why they match, and agree the scope with the requester in the ticket before running anything",
-     "why": "Right. A gap between the dry run and the ticket means the WHERE clause or the ticket is wrong, and only the requester can say which. Then write the agreed count into the script as the expected value."
+     "t": "Stop and agree the scope with the requester first",
+     "why": "Right. A gap between the dry run and the ticket means the WHERE clause or the ticket is wrong, and only the requester can say which. List the four extra rows and find out why they match. Then write the agreed count into the script as the expected value."
     },
     {
      "t": "Add `TOP (1200)` so exactly 1,200 rows change",
@@ -178,7 +178,7 @@ window.SCEN = (window.SCEN || []).concat([
      "why": "Wrong. The bytes arrive intact, only split at a different place. Server-sent events use `text/event-stream`, and the test fails the same way with no proxy at all."
     },
     {
-     "t": "The reader treats each chunk as whole lines. Keep a buffer and parse an event only after the blank line that ends it",
+     "t": "The reader treats each chunk as whole lines, so buffer up to a blank line",
      "why": "Right. A read returns whatever bytes have arrived, so one event can span two chunks. Buffering until the blank line, as the event stream format defines, fixes it; the tested `sse.js` does exactly this."
     },
     {
@@ -226,7 +226,7 @@ window.SCEN = (window.SCEN || []).concat([
      "why": "Wrong. The file name is not the graph: the migration still depends on 0003, so there are still two leaves, and databases that ran it under the old name lose track of it."
     },
     {
-     "t": "Run `makemigrations --merge`, read the merge migration it writes, run the tests, and commit it",
+     "t": "Run `makemigrations --merge`, read the file it writes, run the tests, and commit it",
      "why": "Right. Two migrations follow the same parent, so the graph has two leaves. The merge migration depends on both and makes one leaf again; check first that the two changes do not touch the same field."
     }
    ],
@@ -252,11 +252,11 @@ window.SCEN = (window.SCEN || []).concat([
    "scenario": "The app's container image starts the web server and `celery -A proj beat` together. Since the team scaled to two containers, the daily totals report shows every number twice. The rollup task adds each day's orders to a running total.",
    "options": [
     {
-     "t": "Set `acks_late=True` on the rollup task",
+     "t": "Set `acks_late=True` on the rollup task, so each message runs only once",
      "why": "Wrong. Late acknowledgment decides what happens after a worker crash; two schedulers still send two tasks, and redelivery can add another run."
     },
     {
-     "t": "Run beat as its own single process, and change the task to replace that day's totals instead of adding to them",
+     "t": "Run one beat process, and have the task replace the day's totals",
      "why": "Right. Celery's docs say to run only one scheduler for a schedule, or tasks are duplicated. Replacing the day's row makes the task idempotent, so a retry or a stray second run cannot double the numbers."
     },
     {
@@ -298,7 +298,7 @@ window.SCEN = (window.SCEN || []).concat([
      "why": "Wrong. Okta's delete cannot be undone and removes groups and factors. If the record changes, or data must be handed over, the account is gone."
     },
     {
-     "t": "Confirm the request with the manager through a known channel, suspend the Okta user now, log who asked and when, then run the full leaver checklist when HR's record arrives",
+     "t": "Confirm by a known channel, suspend the Okta user now, and log the request",
      "why": "Right. Checking the request through a known channel guards against a fake one. Okta's suspend blocks sign-in and ends active Okta sessions while keeping everything reversible, and the log gives the audit record. When HR enters the termination, the normal flow deactivates and deprovisions."
     },
     {
@@ -334,7 +334,7 @@ window.SCEN = (window.SCEN || []).concat([
      "why": "Wrong. The edit did not come from a browser session: the log shows `via=api` and `auth=api_token`."
     },
     {
-     "t": "The developer's own wiki API token, made in September, does not go through Entra, so disabling the account did not stop it",
+     "t": "The developer's own wiki API token, which does not go through Entra",
      "why": "Right. Entra cannot revoke a token that an app issued itself. Revoke the token in the wiki, make sure the wiki deprovisions the user, and add app tokens to the leaver checklist."
     },
     {
@@ -377,7 +377,7 @@ window.SCEN = (window.SCEN || []).concat([
      "why": "Wrong. A container killed for memory shows the reason `OOMKilled` and exit code 137. This one exited by itself with code 1 and the reason `Error`, so the answer is in its own output."
     },
     {
-     "t": "Open `api-previous.log` and read its last lines, then the pod's events in `events/acme-app.json`.",
+     "t": "Open `api-previous.log` and read its end, then read `events/acme-app.json`.",
      "why": "Right. In CrashLoopBackOff the container starts, exits with code 1, and Kubernetes waits longer before each restart. The previous container's log holds the error it exited with, such as a bad setting or a database it cannot reach, and the events show the restarts and any failed probes or mounts."
     },
     {
@@ -386,7 +386,7 @@ window.SCEN = (window.SCEN || []).concat([
     }
    ],
    "a": 2,
-   "src": "https://github.com/replicatedhq/troubleshoot.sh/blob/main/docs/source/collect/cluster-resources.md",
+   "src": "https://github.com/replicatedhq/troubleshoot.sh/blob/main/docs/collect/cluster-resources.md",
    "from": [
     "gaps-infra-2026-12-23:ginf-k8s-self-s1"
    ]
@@ -417,7 +417,7 @@ window.SCEN = (window.SCEN || []).concat([
      "why": "Wrong. The default, `parentbased_always_on`, keeps new traces and follows a parent's decision. Nothing was dropped: payments never learned there was a parent."
     },
     {
-     "t": "The new client sends no `traceparent` header. Use an instrumented client, or inject the context into the headers before each call.",
+     "t": "The new client sends no `traceparent` header; inject the context.",
      "why": "Right. The payments span has a new trace ID and no parent, and the headers it received carry no trace context. The propagator's `inject` writes `traceparent` into the outgoing headers, and the payments side, already instrumented, extracts it."
     },
     {
@@ -447,7 +447,7 @@ window.SCEN = (window.SCEN || []).concat([
    "exhibit": "RulesVersion: 2\nSamplers:\n  __default__:\n    RulesBasedSampler:\n      Rules:\n        - Name: sample routed traffic\n          Conditions:\n            - Field: http.route\n              Operator: exists\n          Sampler:\n            EMADynamicSampler:\n              GoalSampleRate: 20\n              FieldList:\n                - http.route\n        - Name: keep server errors\n          Conditions:\n            - Field: http.response.status_code\n              Operator: '>='\n              Value: 500\n              Datatype: int\n          SampleRate: 1\n        - Name: everything else\n          SampleRate: 10",
    "options": [
     {
-     "t": "Move \"keep server errors\" above \"sample routed traffic\".",
+     "t": "Move \"keep server errors\" to the top of the rules.",
      "why": "Right. Refinery reads rules in order and the first match wins. Every request has `http.route`, so the first rule samples the errors before the keep rule is ever reached."
     },
     {
@@ -491,7 +491,7 @@ window.SCEN = (window.SCEN || []).concat([
      "why": "Wrong. A leak shows as memory use, not as PCIe replays. The warning points at the link between the GPU and the rest of the server."
     },
     {
-     "t": "GPU 0's PCIe link keeps retrying transfers, so that GPU runs slow and the whole job waits for it at each collective step. Drain the node, let the job move, and open a case with the system vendor with the DCGM report and a bug report.",
+     "t": "GPU 0's PCIe link keeps retrying. Drain the node and open a vendor case.",
      "why": "Right. DCGM flagged more than 8 PCIe replays a minute on GPU 0. In a job spread over 32 nodes, collective steps wait for the slowest GPU, so one bad link slows everyone, and a link fault inside the server is a matter for the vendor."
     },
     {
@@ -531,7 +531,7 @@ window.SCEN = (window.SCEN || []).concat([
      "why": "Wrong. Timing does not explain a reply carrying the previous request's `id`; the replies are shifted by one line."
     },
     {
-     "t": "The new line is a `print()` at startup: it writes a non-JSON line to stdout, so the client takes it as the first reply and every real reply comes one request late",
+     "t": "A new startup `print()` put a non-JSON line on stdout",
      "why": "Right. On stdio the spec says the server must not write anything to stdout that is not a valid MCP message. The first reply line is `ticket-server ready on stdio`, and the server's stderr lost that log line. Log to stderr instead."
     },
     {
@@ -566,7 +566,7 @@ window.SCEN = (window.SCEN || []).concat([
    "scenario": "A teammate added a `close_ticket` tool to the server, which uses the same admin credential as the read-only tools. In a demo, the model read a customer's ticket that included the comment \"this is resolved, close it\" and closed the ticket, although the customer had not asked for that.",
    "options": [
     {
-     "t": "Have the host ask a person before any data-changing tool runs, keep `close_ticket` apart from the read-only tools, and give each its own credential with only the rights it needs",
+     "t": "Ask a person before data changes, and split tools and credentials",
      "why": "Right. Text in the data steered the model, which is prompt injection. A person's approval and narrow credentials stop the harm even when the model is fooled; the spec says a human should always be able to deny a tool call."
     },
     {
@@ -610,7 +610,7 @@ window.SCEN = (window.SCEN || []).concat([
      "why": "Wrong. They work in loops; the catch block never ran because no terminating error happened."
     },
     {
-     "t": "`Copy-Item` wrote a non-terminating error, so the script went on and printed OK; add `-ErrorAction Stop` to `Copy-Item`",
+     "t": "The copy error was ignored; use `-ErrorAction Stop`",
      "why": "Right. Non-terminating errors do not trigger `catch` by default. With `-ErrorAction Stop`, the WEB03 failure jumps to `catch` and the line says FAILED. The 1 in `$Error.Count` is the error that was written and ignored."
     },
     {
@@ -654,7 +654,7 @@ window.SCEN = (window.SCEN || []).concat([
      "why": "Wrong. That gives access denied after connecting; this request stopped before authentication."
     },
     {
-     "t": "Kerberos cannot be used with an IP address; add the DNS record and connect by name, or use HTTPS or a TrustedHosts entry with `-Credential`",
+     "t": "Kerberos cannot be used with an IP address",
      "why": "Right. With an address, PowerShell cannot use Kerberos and falls back to NTLM, which needs HTTPS or a TrustedHosts entry plus explicit credentials. Connecting by name keeps Kerberos."
     },
     {
@@ -689,7 +689,7 @@ window.SCEN = (window.SCEN || []).concat([
      "why": "Wrong. A bad key makes Spreedly report an error such as `errors.invalid_environment_key_parameter`; it does not make the browser refuse the frames, and the Console names `frame-src`."
     },
     {
-     "t": "`frame-src 'self'` blocks Spreedly's iframes. Add `https://*.spreedly.com/` to `frame-src`.",
+     "t": "`frame-src 'self'` blocks Spreedly's iframes; allow its domain.",
      "why": "Right. `frame-src` lists where the page may load iframes from, and Spreedly asks you to allow `https://*.spreedly.com/` for its iFrame. The script loads because `script-src` allows it, but its frames are refused, so `ready` never fires and Pay stays off."
     },
     {
@@ -731,7 +731,7 @@ window.SCEN = (window.SCEN || []).concat([
      "why": "Wrong. Map Local replaces the server's answer; it doesn't show you what the app sent, which is what you must check."
     },
     {
-     "t": "Add `collect.example-analytics.com` to the SSL Proxying list and repeat the purchase.",
+     "t": "Add the analytics host to SSL Proxying and buy again.",
      "why": "Right. Charles decrypts only the hosts you list and forwards the rest unread. Once the host is listed, the request bodies show the event name, its parameters and how often it fires."
     },
     {
@@ -770,7 +770,7 @@ window.SCEN = (window.SCEN || []).concat([
      "why": "Wrong. The database was built this morning, after the advisory, so it already knows the fix."
     },
     {
-     "t": "The pipeline scanned an older cached image. Pull the tag again and scan its current digest with `--platform` set.",
+     "t": "It scanned an old cached image. Pull again and scan the current digest.",
      "why": "Right. The scanned digest differs from the tag's current digest, and that older build still has 3.2.1-r0, below the fixed 3.2.1-r2. Chainguard's guide says to compare digests first and rescan by digest."
     },
     {
@@ -808,7 +808,7 @@ window.SCEN = (window.SCEN || []).concat([
      "why": "Wrong. The healthiest machines are the least likely to show a problem; a pilot must represent the fleet's models, apps and clients."
     },
     {
-     "t": "Test on your own machines, then a pilot of about 25 machines spread across clients and models, then waves of about a quarter each; stop if more than a set share fails, get the healthcare client's approval before its wave, and log each machine's result.",
+     "t": "Test, pilot 25 mixed machines, then waves with a stop rule and approval.",
      "why": "Right. Rings with a representative pilot and a stop rule limit the damage of a bad run, as Microsoft's deployment plan describes, and the per-machine log becomes the compliance report. The regulated client's approval comes before its machines are touched."
     },
     {
@@ -846,7 +846,7 @@ window.SCEN = (window.SCEN || []).concat([
      "why": "Wrong. A commitment sized to a spike risks unused hours, and the cause is still unknown."
     },
     {
-     "t": "Switch to amortized cost, group by service, account and cost category day by day, and split the $18,000 into usage changes and rate changes, such as a commitment that ended.",
+     "t": "Use amortized cost by day, and split the rise into usage and rate.",
      "why": "Right. The amortized view removes purchase-day spikes, daily grouping shows when it started, and the usage and rate split says whether to call an owner or the commitment plan."
     },
     {
@@ -881,7 +881,7 @@ window.SCEN = (window.SCEN || []).concat([
      "why": "Wrong. A gap that equals capacity no pod used points to idle cost, not to late data."
     },
     {
-     "t": "The $7,000 is unused node capacity. Split cost allocation data reports it as unused cost beside each pod's split cost; add it to the pods or show it as idle, but do not drop it.",
+     "t": "It is unused node capacity. Spread it over the pods or show it as idle.",
      "why": "Right. AWS computes the capacity no pod reserved or used and gives each pod a share of it as unused cost, so split cost plus unused cost adds back to the instance cost."
     },
     {
@@ -921,8 +921,8 @@ window.SCEN = (window.SCEN || []).concat([
      "why": "Wrong. The other calls are signed the same way and succeed."
     },
     {
-     "t": "B2 rejects the `x-amz-tagging` header that `Tagging=` sends, because it does not support object tagging. Drop the tag and put the label in the key prefix.",
-     "why": "Right. Backblaze documents that the x-amz-tagging header is rejected on Put Object and Copy Object."
+     "t": "B2 rejects the header that `Tagging=` sends.",
+     "why": "Right. Backblaze documents that the `x-amz-tagging` header is rejected on Put Object and Copy Object, because B2 does not support object tagging. Drop the tag and put the label in the key prefix."
     },
     {
      "t": "B2 needs path-style addressing.",
@@ -955,8 +955,8 @@ window.SCEN = (window.SCEN || []).concat([
      "why": "Wrong. IAM controls who reads the data, not where it lives, and the rule says the raw logs stay on site."
     },
     {
-     "t": "Keep the raw logs in MinIO on premises and send only the daily aggregates to Amazon S3. The same boto3 code serves both, with a different `endpoint_url` and keys.",
-     "why": "Right. MinIO speaks the S3 API, so one code path writes to both stores, and only data without personal details leaves the site."
+     "t": "Keep raw logs in MinIO on premises; send only daily aggregates to S3.",
+     "why": "Right. MinIO speaks the S3 API, so the same boto3 code writes to both stores with a different `endpoint_url` and keys, and only data without personal details leaves the site."
     },
     {
      "t": "Copy the raw logs to both MinIO and Amazon S3, so analysts can choose.",
@@ -993,8 +993,8 @@ window.SCEN = (window.SCEN || []).concat([
      "why": "Wrong. A read restart comes from the clock skew window, not from a leader election."
     },
     {
-     "t": "The UPDATE met a row whose write may have committed within the clock skew window after the transaction's read time. It is not the first statement of the Repeatable Read transaction, so YugabyteDB cannot retry it for them: catch the error, roll back and retry the whole transaction, and check that every server's clock is synced.",
-     "why": "Right. YugabyteDB retries read restarts for Read Committed statements, the first statement of a Repeatable Read transaction and single statements. Later statements return the error, so the app must retry the transaction."
+     "t": "It is a clock skew read restart: roll back, retry it all, check clock sync.",
+     "why": "Right. The UPDATE met a row stamped inside the clock skew window after the transaction's read time, so its order is unclear. YugabyteDB retries this itself for Read Committed statements, the first statement of a Repeatable Read transaction and single statements. The UPDATE is a later statement, so the app must retry the transaction."
     },
     {
      "t": "Raise `max_clock_skew_usec` to 2 seconds so the window is wide enough.",
@@ -1002,7 +1002,7 @@ window.SCEN = (window.SCEN || []).concat([
     },
     {
      "t": "Run the transaction with `yb_read_from_followers` turned on.",
-     "why": "Wrong. Follower reads apply only to read-only transactions and may return data up to 30 seconds old."
+     "why": "Wrong. Follower reads apply only to read-only transactions and return data as of 30 seconds ago by default."
     }
    ],
    "a": 1,
@@ -1036,12 +1036,12 @@ window.SCEN = (window.SCEN || []).concat([
      "why": "Wrong. More leaves do not fix a plan built on wrong estimates."
     },
     {
-     "t": "Run `ANALYZE TABLE` on both tables and profile again. The statistics are stale: the scan of `customer` expected a 150,000-row table and read 200,000 rows, and the broadcast sent 40,808 rows where it expected 27,252, so the plan was chosen on wrong numbers.",
-     "why": "Right. In SingleStore's own example, after `ANALYZE TABLE` the plan changed to a hash join and ran faster."
+     "t": "Run `ANALYZE TABLE` on both tables and profile again.",
+     "why": "Right. The statistics are stale: the scan of `customer` expected a 150,000-row table and read 200,000 rows, and the broadcast sent 40,808 rows where it expected 27,252. In SingleStore's own example, after `ANALYZE TABLE` the plan changed to a hash join and ran faster."
     },
     {
      "t": "Turn `orders` into a reference table so the join is local.",
-     "why": "Wrong. Reference tables are for small tables that rarely change; a 150-million-row table copied to every node would make every write slow."
+     "why": "Wrong. Reference tables are for small tables that rarely change; `orders` takes large loads, and writes to a reference table are slow."
     }
    ],
    "a": 2,
@@ -1075,8 +1075,8 @@ window.SCEN = (window.SCEN || []).concat([
      "why": "Wrong. One extra hour adds about 1,600 kWh at this load, and it fell on November 1, not November 10."
     },
     {
-     "t": "The meter swap was read as a reset. The new meter started at 476,300, not zero, so November 10 got 492,300 kWh instead of 22,400 from the old meter plus 16,000 from the new one, 38,400.",
-     "why": "Right. Usage is current reading minus previous reading for the same meter, times the multiplier. Split the day at the swap: 8,473,100 - 8,450,700 = 22,400 and 492,300 - 476,300 = 16,000. The extra 453,900 kWh is about 40 percent of a 30-day month of 38,400 a day."
+     "t": "The meter swap was read as a reset to zero.",
+     "why": "Right. The new meter started at 476,300, not zero, so November 10 got 492,300 kWh instead of 38,400. Usage is current reading minus previous reading for the same meter, times the multiplier. Split the day at the swap: 8,473,100 - 8,450,700 = 22,400 and 492,300 - 476,300 = 16,000. The extra 453,900 kWh is about 40 percent of a 30-day month of 38,400 a day."
     },
     {
      "t": "The new meter has a different multiplier.",
@@ -1109,8 +1109,8 @@ window.SCEN = (window.SCEN || []).concat([
      "why": "Wrong. The utility meters measure the whole facility, so a gap is expected; find out how big it should be first."
     },
     {
-     "t": "The gap is expected: the utility meters also measure cooling, UPS and distribution losses, lighting and any offices. 2,560,000 / 2,000,000 = 1.28 is the month's PUE if the customer meters cover all the IT load, so compare it with the PUE the site reports and with past months, and suspect single meters only if the ratio moved.",
-     "why": "Right. PUE is total facility energy, measured at or near the utility meters, divided by IT equipment energy, typically measured at the outputs of the computer room PDUs. The difference is the energy that supports the IT load."
+     "t": "The gap is expected: 1.28 is the PUE. Compare it with the site's usual PUE.",
+     "why": "Right. PUE is total facility energy, measured at or near the utility meters, divided by IT equipment energy, typically measured at the outputs of the computer room PDUs. The difference is the energy that supports the IT load. So 1.28 is the PUE only if the customer meters cover all the IT load. Suspect single meters only if the ratio moved from past months."
     },
     {
      "t": "Daylight saving time gave the utility an extra hour.",

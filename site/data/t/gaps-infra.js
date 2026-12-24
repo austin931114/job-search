@@ -153,7 +153,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "container runner"
    ],
    "local": false,
-   "short": "CircleCI's agent that runs jobs on the customer's own machines or in their Kubernetes cluster.",
+   "short": "An agent that runs CI jobs on the customer's own machines or Kubernetes cluster; this card covers CircleCI's.",
    "more": "The machine runner runs jobs on a VM or a physical machine with Linux, macOS or Windows. The container runner runs each job in its own pod in a Kubernetes cluster. Both poll CircleCI for work over outbound HTTPS, so no inbound port is needed. Caches, workspaces and artifacts also travel over outbound HTTPS, to CircleCI's storage.",
    "ex": "A bank runs a machine runner inside its network so jobs can reach a database that has no public address.",
    "vs": "Like a GitHub self-hosted runner or a Jenkins agent; in CircleCI the resource class picks which pool runs the job.",
@@ -320,7 +320,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "topic": "sql",
    "match": [
     "output clause",
-    "output into",
+    "",
     "output deleted",
     "output inserted"
    ],
@@ -422,8 +422,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "full": "",
    "topic": "databases",
    "match": [
-    "databasechangelog",
-    "databasechangeloglock"
+    "DATABASECHANGELOG",
+    "DATABASECHANGELOGLOCK"
    ],
    "local": false,
    "short": "The table Liquibase creates in each database to record every changeset it has run, with a checksum.",
@@ -563,10 +563,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "full": "",
    "topic": "web",
    "match": [
-    "readablestream",
+    "ReadableStream",
     "readable stream",
-    "textdecoderstream",
-    "getreader"
+    "TextDecoderStream",
+    "getReader"
    ],
    "local": true,
    "short": "The object `fetch` gives you as `res.body`, which lets you read a reply piece by piece while it downloads.",
@@ -597,9 +597,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "full": "",
    "topic": "web",
    "match": [
-    "abortcontroller",
-    "abortsignal",
-    "aborterror"
+    "AbortController",
+    "AbortSignal",
+    "AbortError"
    ],
    "local": false,
    "short": "An object in browsers and Node.js that cancels a `fetch` or other async work through its `signal`.",
@@ -764,9 +764,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "full": "URL configuration",
    "topic": "web",
    "match": [
-    "urlconf",
+    "URLconf",
     "urlpatterns",
-    "root_urlconf"
+    "ROOT_URLCONF"
    ],
    "local": false,
    "short": "The Python module that maps URL paths to views in Django, through its `urlpatterns` list.",
@@ -832,8 +832,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "full": "",
    "topic": "databases",
    "match": [
-    "queryset",
-    "querysets"
+    "QuerySet",
+    "QuerySets"
    ],
    "local": false,
    "short": "A Django query built in Python, such as `Order.objects.filter(status=\"open\")`, which runs as SQL only when you use its results.",
@@ -947,7 +947,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "match": [
     "serializer",
     "serializers",
-    "modelserializer"
+    "ModelSerializer"
    ],
    "local": true,
    "short": "A DRF class that turns model instances into JSON and checks incoming JSON before it is saved.",
@@ -990,7 +990,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    ],
    "local": false,
    "short": "A Python task queue: the app sends task messages to a broker, and separate worker processes run them.",
-   "more": "Brokers include RabbitMQ, Redis and Amazon SQS. Workers start with `celery -A proj worker`, and one `celery -A proj beat` process sends scheduled tasks. Tasks can retry with `autoretry_for` and `retry_backoff`. With `acks_late=True`, a task cut off by a crash runs again, so tasks should be idempotent.",
+   "more": "Brokers include RabbitMQ, Redis and Amazon SQS. Workers start with `celery -A proj worker`, and one `celery -A proj beat` process sends scheduled tasks. Tasks can retry with `autoretry_for` and `retry_backoff`. With `acks_late=True`, a task lost when the whole worker crashes runs again, so tasks should be idempotent.",
    "ex": "A daily rollup on `crontab(hour=7, minute=30)` that replaces that day's totals, so a second run changes nothing.",
    "vs": "cron runs a command on one machine; beat puts a task on a queue that any worker can take.",
    "test": "Ask what happens when a worker crashes in the middle of a task, or why a scheduled job ran twice.",
@@ -1025,9 +1025,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "full": "OpenAPI Specification",
    "topic": "api",
    "match": [
-    "openapi",
-    "openapi schema",
-    "openapi spec",
+    "OpenAPI",
+    "OpenAPI schema",
+    "OpenAPI spec",
     "drf-spectacular",
     "openapi-typescript"
    ],
@@ -1068,7 +1068,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "joiner, mover, leaver",
     "joiners, movers and leavers",
     "joiner-mover-leaver",
-    "jml"
+    "JML"
    ],
    "local": false,
    "short": "The three events that change a person's access: joining, moving to another job, and leaving.",
@@ -1348,7 +1348,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "full": "",
    "topic": "k8s",
    "match": [
-    "rke2"
+    "RKE2"
    ],
    "local": false,
    "short": "SUSE Rancher's Kubernetes distribution that you install and run on machines you manage.",
@@ -2082,10 +2082,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "full": "Multi-Instance GPU",
    "topic": "hardware",
    "match": [
-    "mig",
-    "multi-instance gpu",
-    "mig instance",
-    "mig instances"
+    "MIG",
+    "Multi-Instance GPU",
+    "MIG instance",
+    "MIG instances"
    ],
    "local": true,
    "short": "A way to cut one supported NVIDIA GPU into up to seven isolated GPU instances, each with its own memory and cache path.",
@@ -2122,9 +2122,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "topic": "k8s",
    "match": [
     "time-slicing",
-    "gpu time-slicing",
-    "time-sliced gpu",
-    "time-sliced gpus"
+    "GPU time-slicing",
+    "time-sliced GPU",
+    "time-sliced GPUs"
    ],
    "local": false,
    "short": "A GPU Operator setting that lets several pods take turns on one GPU, by advertising each GPU several times.",
@@ -2167,7 +2167,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "short": "A kubelet add-on that tells Kubernetes which special devices a node has, such as GPUs as `nvidia.com/gpu`.",
    "more": "The plugin registers with the kubelet and advertises the devices as an extended resource. Extended resources are whole numbers and cannot be overcommitted, so a pod gets whole GPUs, set in `limits`. NVIDIA's plugin also watches for critical Xids and marks a GPU unhealthy, which takes it out of the node's Allocatable count.",
    "ex": "An 8-GPU node shows `nvidia.com/gpu: 7` after the plugin marked one GPU unhealthy.",
-   "vs": "DRA (dynamic resource allocation, stable since Kubernetes 1.35) is the newer way to ask for devices, with claims and device classes.",
+   "vs": "DRA (dynamic resource allocation, stable since Kubernetes 1.34) is the newer way to ask for devices, with claims and device classes.",
    "test": "Asked why a node offers fewer GPUs than it has.",
    "see": [
     "taint",
@@ -2197,14 +2197,14 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "full": "",
    "topic": "netdeep",
    "match": [
-    "infiniband",
-    "ndr400"
+    "InfiniBand",
+    "NDR400"
    ],
    "local": false,
    "short": "A separate high-speed network, with its own switches and adapters, used to connect GPU servers for training.",
    "more": "In NVIDIA's DGX SuperPOD B200 design, each server has eight 400 Gb/s NDR links into Quantum switches, on a rail-optimized, non-blocking fat tree. It carries RDMA, so servers exchange data memory to memory without going through the remote CPU.",
    "ex": "A 31-server scalable unit uses 8 leaf and 4 spine InfiniBand switches.",
-   "vs": "RoCE carries the same kind of RDMA traffic over Ethernet, which needs a lossless setup with flow control.",
+   "vs": "RoCE carries the same kind of RDMA traffic over Ethernet, which is usually set up as lossless, with flow control.",
    "test": "Asked what one flapping compute link does to a training job that spans many servers.",
    "see": [
     "roce"
@@ -2233,16 +2233,16 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "full": "RDMA over Converged Ethernet",
    "topic": "netdeep",
    "match": [
-    "roce",
-    "rocev2",
-    "roce v2",
-    "rdma over converged ethernet"
+    "RoCE",
+    "RoCEv2",
+    "RoCE v2",
+    "RDMA over Converged Ethernet"
    ],
    "local": false,
    "short": "RDMA carried over Ethernet instead of InfiniBand, used for GPU and storage traffic.",
-   "more": "RoCEv2 runs over UDP and can be routed. RoCE needs a lossless network, so NVIDIA's guide sets priority flow control (PFC) on every host and switch. NVIDIA's Spectrum-X is an Ethernet platform for AI built on it.",
+   "more": "RoCEv2 runs over UDP and can be routed. RoCE is usually run on a lossless network: NVIDIA's guide sets priority flow control (PFC) on every host and switch. NVIDIA's Spectrum-X is an Ethernet platform for AI built on it.",
    "ex": "NVIDIA's GB200 NVL72 SuperPOD uses RoCE for its storage network.",
-   "vs": "InfiniBand is a separate fabric built for RDMA; RoCE reuses Ethernet but must be set up so it does not drop packets.",
+   "vs": "InfiniBand is a separate fabric built for RDMA; RoCE reuses Ethernet but is usually set up so it does not drop packets.",
    "test": "Asked what you check first when RDMA over Ethernet slows down under load.",
    "see": [
     "infiniband"
@@ -2385,7 +2385,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    ],
    "local": false,
    "short": "The MCP request, new in version 2026-07-28, that tells a client which protocol versions and capabilities a server supports.",
-   "more": "Every server must answer it. The result has `supportedVersions`, `capabilities`, optional `instructions`, and caching hints (`ttlMs`, `cacheScope`). A client that speaks both eras sends it first: a discovery result or a recognized modern error means a modern server; any other error or a timeout means a legacy server, so the client falls back to `initialize`.",
+   "more": "Every server must answer it. The result has `supportedVersions`, `capabilities`, optional `instructions`, and caching hints (`ttlMs`, `cacheScope`). Over stdio, a client that speaks both eras sends it first: a discovery result or a recognized modern error means a modern server; any other error or a timeout means a legacy server, so the client falls back to `initialize`.",
    "ex": "A reply with `\"supportedVersions\":[\"2026-07-28\"]` and `\"capabilities\":{\"tools\":{}}`.",
    "vs": "The legacy `initialize` handshake agreed on a version once per connection; `server/discover` answers a question and keeps no state.",
    "test": "Ask how a client learns what a server supports when there is no handshake.",
@@ -2416,7 +2416,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "topic": "llm",
    "match": [
     "inputschema",
-    "input schema"
+    "tool input schema"
    ],
    "local": false,
    "short": "The JSON Schema object in an MCP tool's definition that says which arguments the tool takes.",
@@ -2453,7 +2453,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "full": "",
    "topic": "aitools",
    "match": [
-    "mcp inspector"
+    "MCP Inspector"
    ],
    "local": false,
    "short": "The official tool for testing an MCP server by hand or in scripts, without an AI app.",
@@ -2488,11 +2488,11 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "full": "",
    "topic": "itsupport",
    "match": [
-    "powershell remoting",
-    "winrm",
-    "windows remote management",
-    "invoke-command",
-    "enter-pssession"
+    "PowerShell remoting",
+    "WinRM",
+    "Windows Remote Management",
+    "Invoke-Command",
+    "Enter-PSSession"
    ],
    "local": false,
    "short": "Running PowerShell commands on other computers, over WinRM by default.",
@@ -2570,8 +2570,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "full": "gMSA",
    "topic": "itsupport",
    "match": [
-    "gmsa",
-    "gmsas",
+    "gMSA",
+    "gMSAs",
     "group managed service account",
     "group managed service accounts"
    ],
@@ -2683,8 +2683,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "full": "",
    "topic": "scripts",
    "match": [
-    "shouldprocess",
-    "supportsshouldprocess"
+    "ShouldProcess",
+    "SupportsShouldProcess"
    ],
    "local": false,
    "short": "The PowerShell feature that gives a script `-WhatIf` and `-Confirm`, so it can show what it would change before changing it.",
@@ -2799,8 +2799,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "full": "HTTPS interception by a debugging proxy",
    "topic": "web",
    "match": [
-    "ssl proxying",
-    "https interception",
+    "SSL proxying",
+    "HTTPS interception",
     "man-in-the-middle proxy"
    ],
    "local": false,
@@ -2985,8 +2985,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "full": "CSP",
    "topic": "websec",
    "match": [
-    "content security policy",
-    "csp",
+    "Content Security Policy",
+    "CSP",
     "frame-src",
     "frame-ancestors"
    ],
@@ -3134,14 +3134,14 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "full": "Common Vulnerability Scoring System",
    "topic": "websec",
    "match": [
-    "cvss",
-    "cvss score",
-    "cvss scores",
-    "cvss v4",
-    "cvss v4.0",
-    "cvss-b",
-    "cvss-bte",
-    "common vulnerability scoring system"
+    "CVSS",
+    "CVSS score",
+    "CVSS scores",
+    "CVSS v4",
+    "CVSS v4.0",
+    "CVSS-B",
+    "CVSS-BTE",
+    "Common Vulnerability Scoring System"
    ],
    "local": false,
    "short": "FIRST's 0 to 10 score for how severe a vulnerability is, with ratings from Low to Critical.",
@@ -3534,7 +3534,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    ],
    "local": false,
    "short": "Applying a fix to the running Linux kernel without a restart; Red Hat's tool is kpatch, and Ubuntu's is Livepatch.",
-   "more": "Under the policy Red Hat announced in June 2024, live patches for Critical and Important CVEs come only for selected kernels (about one a quarter), for a year after each, and they do not cover every fix, so Red Hat still recommends updating the on-disk kernel as often as practical. Ubuntu Livepatch covers critical and high kernel flaws, not user-space libraries such as OpenSSL or glibc, and Canonical says it is not a replacement for rebooting. Livepatch is part of Ubuntu Pro, free for up to 5 machines for personal use.",
+   "more": "Under the policy Red Hat announced in June 2024, live patches for Critical and Important CVEs come only for selected kernels (about one a quarter), for up to a year after each (past 6 months needs an extended support subscription), and they do not cover every fix, so Red Hat still recommends updating the on-disk kernel as often as practical. Ubuntu Livepatch covers critical and high kernel flaws, not user-space libraries such as OpenSSL or glibc, and Canonical says it is not a replacement for rebooting. Livepatch is part of Ubuntu Pro, free for up to 5 machines for personal use.",
    "ex": "A database server takes a live patch for an urgent kernel flaw tonight, and the full kernel update in next month's window.",
    "vs": "A Windows hotpatch updates Windows code in memory; a Linux live patch changes only the kernel.",
    "test": "Asked whether live patching ends restarts, say no: it buys time for kernel fixes, and you still restart on a schedule.",
@@ -3598,8 +3598,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "full": "Windows Server Update Services",
    "topic": "itsupport",
    "match": [
-    "wsus",
-    "windows server update services"
+    "WSUS",
+    "Windows Server Update Services"
    ],
    "local": false,
    "short": "A Windows Server role that downloads Microsoft updates once and lets admins approve them for the computers on their own network.",
@@ -3785,7 +3785,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    ],
    "local": true,
    "short": "An AWS commitment to spend a set amount per hour for 1 or 3 years, in return for lower prices on eligible usage.",
-   "more": "Compute Savings Plans cover EC2 of any family, size or Region, plus Fargate and Lambda, for up to 66 percent off; EC2 Instance Savings Plans fix one family in one Region for up to 72 percent. Database and SageMaker AI plans exist too. Each hour's commitment is used in that hour or lost, and a plan cannot be cancelled.",
+   "more": "Compute Savings Plans cover EC2 of any family, size or Region, plus Fargate and Lambda, for up to 66 percent off; EC2 Instance Savings Plans fix one family in one Region for up to 72 percent. Database and SageMaker AI plans exist too. Each hour's commitment is used in that hour or lost, and a plan cannot be cancelled, apart from a 7-day return window for plans of $100 an hour or less.",
    "ex": "A $10 an hour Compute Savings Plan covers $10 of discounted EKS node usage every hour, whichever instance types the nodes use.",
    "vs": "A Reserved Instance discounts one instance setup; a Savings Plan is a dollar commitment.",
    "test": "Explain coverage and utilization, and why you commit only to the steady base.",
@@ -3891,7 +3891,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "cluster idle cost"
    ],
    "local": true,
-   "short": "AWS line items that split a shared EKS, ECS or AWS PCS instance's cost among its pods or tasks.",
+   "short": "AWS line items that split a shared resource's cost among its users, such as EKS pods, ECS tasks, PCS jobs or S3 prefixes.",
    "more": "Per hour, each pod gets the larger of the CPU and memory it reserved and used, with CPU and memory weighted 9 to 1, priced from the instance's amortized cost. Unused capacity is computed as unused cost and given to the pods in proportion. You turn it on in Cost Management preferences and include it in the CUR export.",
    "ex": "A $30,000 cluster splits into $20,000 for three product namespaces, $3,000 for platform tools and $7,000 of unused capacity.",
    "vs": "Cost Categories split charges divide whole costs by a rule and appear only on the categories page.",
@@ -3997,7 +3997,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "match": [
     "endpoint_url",
     "--endpoint-url",
-    "aws_endpoint_url_s3"
+    "AWS_ENDPOINT_URL_S3"
    ],
    "local": true,
    "short": "The setting that sends an AWS SDK or the CLI to another address instead of the AWS default, such as a B2 or MinIO server.",
@@ -4812,7 +4812,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "local": false,
    "short": "The architect's design stages: schematic design, design development and construction documents, followed by bidding and construction administration.",
    "more": "Schematic design sets the program and the concept. Design development adds the mechanical, electrical, plumbing, structural and architectural detail. Construction documents hold everything a contractor needs to price and build. Owners review at set points, such as GSA's DD at 100 percent and CD at 65 percent, 95 percent and final.",
-   "ex": "A data hall's electrical package can go to bid only after its construction documents are final.",
+   "ex": "A data hall's electrical package usually goes to bid once its construction documents are ready.",
    "vs": "Commissioning tests what was built against the owner's requirements; the design phases decide what to build.",
    "test": "Say what is decided in each phase and where the reviews fall.",
    "see": [

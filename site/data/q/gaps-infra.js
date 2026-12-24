@@ -20,7 +20,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "o": [
     "`save_cache` in `build` and `restore_cache` in `integration-test`",
     "`store_artifacts` in `build`, then download the file in `integration-test`",
-    "`persist_to_workspace` in `build` and `attach_workspace` in `integration-test`, which `requires` `build`",
+    "`persist_to_workspace` in `build`, `attach_workspace` in the test job",
     "Commit the binary to a branch and check it out in `integration-test`"
    ],
    "a": [
@@ -55,7 +55,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "q": "The team updated packages in `package-lock.json`, but jobs on `main` still restore the old packages. Why?",
    "x": "- restore_cache:\n    keys:\n      - deps-v1-{{ .Branch }}\n- run: npm ci\n- save_cache:\n    key: deps-v1-{{ .Branch }}\n    paths:\n      - ~/.npm",
    "o": [
-    "The key changes only with the branch, and a saved cache is never overwritten, so the first copy stays. Add `{{ checksum \"package-lock.json\" }}` to the key",
+    "The key has only the branch, and a saved cache is never overwritten",
     "CircleCI keeps caches for one day, so this cache must be from today's first run",
     "`restore_cache` takes the newest cache from any branch, so another branch's cache wins",
     "`npm ci` ignores the cache unless `save_cache` runs before it"
@@ -97,12 +97,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "Port 22, so CircleCI can open an SSH session to start each job",
     "Port 443, so CircleCI can push each job to the runner",
     "A site-to-site VPN from CircleCI into the data center",
-    "None: the runner polls CircleCI over outbound HTTPS. It needs outbound access to CircleCI's runner, download and storage hosts, and to the Git host for checkout"
+    "None: the runner polls CircleCI over outbound HTTPS"
    ],
    "a": [
     3
    ],
-   "e": "CircleCI's runner overview says the runner polls CircleCI for work over outbound HTTPS and that no inbound connectivity is required.",
+   "e": "CircleCI's runner overview says the runner polls CircleCI for work over outbound HTTPS and that no inbound connectivity is required. The runner needs outbound access to CircleCI's runner, download and storage hosts, and to the Git host for checkout.",
    "w": [
     "The runner starts jobs itself after it polls; SSH reruns are a separate debugging feature.",
     "Work is pulled by the runner, not pushed to it.",
@@ -133,7 +133,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "x": "Project variable      AWS_REGION=us-west-2\nContext aws-prod      AWS_REGION=us-east-1\n\njobs:\n  deploy:                 # the workflow gives it context: aws-prod\n    environment:\n      AWS_REGION: eu-west-1\n    steps:\n      - run: aws s3 ls --region \"$AWS_REGION\"",
    "o": [
     "us-east-1, because a context is set for the whole organization",
-    "eu-west-1, because the job's `environment` key comes before contexts and project variables",
+    "eu-west-1, because the job's `environment` beats a context",
     "us-west-2, because project settings override the config file",
     "None: the job fails because the name is set in three places"
    ],
@@ -168,7 +168,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "o": [
     "Whether signing needs the larger `m4pro.large` resource class",
     "Whether the npm cache key changed",
-    "The expiry dates of the distribution certificate and the provisioning profile",
+    "The expiry dates of the signing certificate and provisioning profile",
     "Whether the context that holds the signing password lost its restrictions"
    ],
    "a": [
@@ -200,7 +200,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    },
    "q": "In Bamboo, a new job builds a .NET Framework solution with an MSBuild task. It waits in the queue while the Linux agents sit idle. What is the most likely cause?",
    "o": [
-    "No connected agent has the capabilities the job requires: choosing the MSBuild executable in the task made it a requirement, and only a Windows agent with MSBuild has it",
+    "No connected agent has the MSBuild capability the job needs",
     "Bamboo runs only one job of a plan at a time",
     "The deployment project has not approved a release yet",
     "Elastic agents must be stopped before remote agents take jobs"
@@ -280,12 +280,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "`@@ROWCOUNT` counts only the rows of the last SELECT",
     "An UPDATE inside a transaction reports 0 rows until it commits",
     "The ELSE branch can't run inside a transaction",
-    "PRINT resets `@@ROWCOUNT` to 0, so the check compares 0 with 3,120. Save it into a variable on the line after the UPDATE"
+    "PRINT resets `@@ROWCOUNT` to 0 before the IF reads it"
    ],
    "a": [
     3
    ],
-   "e": "Microsoft's @@ROWCOUNT page lists PRINT, SET, BEGIN TRANSACTION and COMMIT TRANSACTION among the statements that reset it to 0. Read it into a variable straight after the statement you want to count.",
+   "e": "Microsoft's @@ROWCOUNT page lists PRINT, `SET <option>`, BEGIN TRANSACTION and COMMIT TRANSACTION among the statements that reset it to 0. Read it into a variable straight after the statement you want to count.",
    "w": [
     "It reports the rows of the last statement of any kind, and here that is PRINT.",
     "It reports the rows affected at once, inside or outside a transaction.",
@@ -314,7 +314,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    },
    "q": "A cleanup deletes 2 million old rows from a busy SQL Server table in one DELETE. Other sessions wait for minutes, and the log file keeps growing. Which change helps most?",
    "o": [
-    "Delete in batches, for example `DELETE TOP (1000)` in a loop, so each transaction takes fewer locks and the log space can be reused between batches",
+    "Delete in batches, such as `DELETE TOP (1000)` in a loop",
     "Wrap the DELETE in an explicit BEGIN TRANSACTION so it finishes faster",
     "Turn off lock escalation for the whole server with a trace flag",
     "Shrink the log file while the DELETE runs"
@@ -326,7 +326,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "w": [
     "",
     "A longer transaction holds its locks and its log space longer.",
-    "Microsoft calls the trace flags a workaround; the fix it gives is smaller transactions.",
+    "Microsoft doesn't recommend turning escalation off; the fix it gives is smaller transactions.",
     "An open transaction delays log truncation, so the space is still in use; the fix is to commit smaller pieces."
    ],
    "s": "https://learn.microsoft.com/en-us/troubleshoot/sql/database-engine/performance/resolve-blocking-problems-caused-lock-escalation",
@@ -352,7 +352,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "o": [
     "Run `liquibase clear-checksums` so Liquibase accepts the edited file",
     "Delete the changeset's row from DATABASECHANGELOG so it runs again",
-    "Put billing-01 back as it was, and add a new changeset billing-04 that widens the column to `varchar(40)`",
+    "Undo the edit, and add a new changeset that widens the column",
     "Rename the changeset id to billing-01b so Liquibase treats it as new"
    ],
    "a": [
@@ -361,9 +361,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "e": "Liquibase knows a changeset by author, id and file, and compares its checksum with the stored one. After an edit, the database may differ from what the changelog says, so the update stops. The three ways Liquibase gives to clear the error (a null MD5SUM, `validCheckSum`, `clear-checksums`) only accept the new text; none of them runs it.",
    "w": [
     "Liquibase then stores the new checksum without running the changeset again, so databases that ran it keep `varchar(20)`.",
-    "It would try to add a column that already exists, and the record of what ran is lost.",
+    "The column already exists, so the changeset fails or its precondition skips it, and the record of what ran is lost.",
     "",
-    "The new id runs the edited ADD COLUMN again, which fails because the column exists."
+    "The new id adds the column again. It already exists, so the changeset fails or its precondition skips it."
    ],
    "s": "https://docs.liquibase.com/community/user-guide-5-0-5/what-is-a-changeset-checksum",
    "from": [
@@ -385,14 +385,14 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "q": "A pipeline agent was killed in the middle of `liquibase update`. Every run since sits waiting for the changelog lock. What do you do?",
    "o": [
     "Drop the DATABASECHANGELOGLOCK table, since Liquibase makes a new one",
-    "Check that no other Liquibase run is working on that database (the LOCKEDBY column says who took the lock), then run `liquibase release-locks`",
+    "Check that no other run is active, then run `release-locks`",
     "Run `liquibase clear-checksums`, which also clears the lock",
     "Wait, because the lock clears itself after an hour"
    ],
    "a": [
     1
    ],
-   "e": "DATABASECHANGELOGLOCK sets LOCKED to 1 while an update runs, so two runs never change the database at once. If Liquibase does not exit cleanly, the row can stay locked; `liquibase release-locks` runs `UPDATE DATABASECHANGELOGLOCK SET LOCKED=0`. Check first that nothing is still running.",
+   "e": "DATABASECHANGELOGLOCK sets LOCKED to 1 while an update runs, so two runs never change the database at once. If Liquibase does not exit cleanly, the row can stay locked; `liquibase release-locks` runs `UPDATE DATABASECHANGELOGLOCK SET LOCKED=0`. Check first that nothing is still running; the LOCKEDBY column says who took the lock.",
    "w": [
     "Too blunt: if another update is running, it loses its protection. Liquibase has a command for this.",
     "",
@@ -423,7 +423,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "Create a data source rule in the Development stage that points to the production server",
     "Edit the connection by hand in Production after every deployment",
     "Turn on Git integration for the Production workspace",
-    "As the model's owner, add a data source rule on the Production stage that points to the production database, then deploy again"
+    "As the model's owner, add a data source rule on Production and redeploy"
    ],
    "a": [
     3
@@ -461,7 +461,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "o": [
     "`new EventSource('/api/ask?q=' + question)`, with the token added to the URL too",
     "`new EventSource('/api/ask', { headers: { Authorization: token } })`",
-    "`fetch('/api/ask', { method: 'POST', headers, body })`, then read `res.body` with a reader and append each event",
+    "`fetch` with POST and the header, then read `res.body` with a reader",
     "`fetch('/api/ask', ...)`, then `await res.json()` and show the result"
    ],
    "a": [
@@ -496,14 +496,14 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "q": "In an Angular 22 component, `ngOnInit()` runs `this.http.get('/api/history');` but the browser's Network tab shows no request at all. What is the most likely reason?",
    "o": [
     "HttpClient was never provided, so the call failed silently",
-    "Nothing subscribes to the Observable, and HttpClient sends no request until something does",
+    "Nothing subscribes, and HttpClient waits for a subscriber",
     "Zoneless change detection blocks HTTP calls made in `ngOnInit`",
     "The fetch backend cannot send GET requests, so `withXhr()` is needed"
    ],
    "a": [
     1
    ],
-   "e": "HttpClient produces cold Observables: no request happens until the Observable is subscribed, for example with `.subscribe(...)` or the `async` pipe. Since Angular 21, HttpClient can be injected by default, and it uses `fetch`.",
+   "e": "HttpClient produces cold Observables: no request happens until the Observable is subscribed, for example with `.subscribe(...)` or the `async` pipe. Since Angular 21, HttpClient can be injected by default; since Angular 22 it uses `fetch` by default.",
    "w": [
     "Since Angular 21 HttpClient is available for injection by default, so a missing provider is not the cause.",
     "",
@@ -534,7 +534,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "Wrap each update in `setTimeout`",
     "Show the text with `innerHTML` instead of `{{ answer }}`",
     "Call `fetch` again after each chunk",
-    "Make `answer` a signal and call `this.answer.update(a => a + text)`"
+    "Make `answer` a signal and change it with `update`"
    ],
    "a": [
     3
@@ -570,7 +570,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    },
    "q": "Your Node.js 24 backend reads `process.env.MODEL_API_KEY`. The key is in a `.env` file next to `server.js`, yet the value is `undefined` when you start the server with `node server.js`. Why?",
    "o": [
-    "Node.js reads `.env` only when you start it with `--env-file=.env` (or `--env-file-if-exists`), or when your code loads the file",
+    "Node.js reads `.env` only when told to",
     "`process.env` works only in CommonJS files",
     "Environment variable names must be lowercase",
     "Node.js reads `.env` only in production mode"
@@ -578,7 +578,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "a": [
     0
    ],
-   "e": "`--env-file` loads variables from a file into `process.env`; since Node.js 24.10 and 22.21 the flag is no longer experimental. Without it, Node.js does not read the file. A variable already set in the environment wins over the file.",
+   "e": "`--env-file` loads variables from a file into `process.env`; since Node.js 24.10 and 22.21 the flag is no longer experimental. Without it, or code that loads the file, Node.js does not read it. A variable already set in the environment wins over the file.",
    "w": [
     "",
     "`process.env` exists in ES modules and CommonJS alike.",
@@ -608,13 +608,13 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "o": [
     "Turn off CORS checks in your browser",
     "Put the model key in the Angular app, so it can call the model directly",
-    "Add `src/proxy.conf.json` that forwards `/api/**` to `http://localhost:3000`, set it as `proxyConfig` for `ng serve`, and call `/api/ask` with a relative URL",
+    "Proxy `/api/**` from `ng serve` to `http://localhost:3000`",
     "Start the API on port 4200 as well, while `ng serve` is running"
    ],
    "a": [
     2
    ],
-   "e": "The Angular CLI dev server can proxy requests: a proxy file maps `/api/**` to the backend, `proxyConfig` points the serve target at it, and `ng serve` must restart to pick up changes. The browser then talks to one origin, so CORS never applies.",
+   "e": "The Angular CLI dev server can proxy requests: a proxy file maps `/api/**` to the backend, `proxyConfig` points the serve target at it, and `ng serve` must restart to pick up changes. With a relative URL such as `/api/ask`, the browser then talks to one origin, so CORS never applies.",
    "w": [
     "That hides the problem on your machine only, and it weakens the browser's protection.",
     "That sends the key to every user's browser.",
@@ -688,7 +688,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "Add a database index on the customer table's primary key",
     "Cache the whole response for five minutes",
     "Paginate the endpoint to 10 orders per page",
-    "Set the viewset's queryset to `Order.objects.select_related(\"customer\")`"
+    "Add `select_related(\"customer\")` to the view's queryset"
    ],
    "a": [
     3
@@ -763,7 +763,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "o": [
     "Set `acks_late=True` on the task",
     "Add `autoretry_for=(Order.DoesNotExist,)` with a long backoff",
-    "Call `send_receipt.delay_on_commit(order.id)`, so the task is sent only after the transaction commits",
+    "Call `send_receipt.delay_on_commit(order.id)` instead",
     "Run more worker processes, so the task starts sooner"
    ],
    "a": [
@@ -797,7 +797,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "q": "A backend change renamed the serializer field `customer_name` to `customer_label`. The React app still compiled, and the order list showed blank names in production. Which practice would have caught this before release?",
    "o": [
     "Turn on TypeScript's strict mode in the frontend",
-    "In CI, regenerate the OpenAPI schema with drf-spectacular and the types with openapi-typescript, then type-check the frontend",
+    "In CI, regenerate the API types, then type-check",
     "Run `makemigrations --check` in CI",
     "Add a backend unit test that the serializer is valid"
    ],
@@ -912,7 +912,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    },
    "q": "To pilot Workday provisioning, an engineer edits the live job's scoping filter so that only workers in the Sales department are in scope. What happens on the next cycle to the 900 workers in other departments who already have accounts?",
    "o": [
-    "They are disabled or deleted, because they went out of scope",
+    "They are disabled or deleted, being out of scope",
     "Nothing, because scoping filters apply only to new hires",
     "They stay enabled but stop getting attribute updates",
     "Their accounts become guest accounts until HR moves them"
@@ -953,7 +953,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "The fallback reviewer gets their decisions automatically",
     "Nothing, because unanswered decisions keep current access",
     "The review stays open until every manager answers",
-    "Their staff lose access to the Finance app when the review ends"
+    "Their staff lose access to the app when the review ends"
    ],
    "a": [
     3
@@ -992,7 +992,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    },
    "q": "An analyst moves from Finance to Sales. They ask to keep their Finance access just in case, because they still answer a few old questions. What should the access lifecycle do?",
    "o": [
-    "Remove the Finance access after a short handover; if a real need remains, they request it with an approver and an end date",
+    "Remove the Finance access after a short handover period",
     "Keep it, since the analyst is the same person with the same employer",
     "Keep it until the next yearly access review catches it",
     "Remove all of their access and set them up again as a new hire"
@@ -1032,7 +1032,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "o": [
     "Nothing, because the coordinator's account is disabled",
     "Ask the coordinator to confirm in writing that they will not use it",
-    "Change the shared password, keep it in the team's vault, and note the change in the leaver ticket",
+    "Change the shared password and log the change in the ticket",
     "Delete the social media account and open a new one"
    ],
    "a": [
@@ -1067,7 +1067,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "q": "Someone deleted a namespace by mistake an hour ago, on one RKE2 cluster and on one AKS cluster. The rest of each cluster is fine. What is the best recovery on each?",
    "o": [
     "Restore the last etcd snapshot on both, since every cluster keeps its state in etcd.",
-    "Re-apply the namespace from Git or a backup on both; on RKE2 a full etcd restore is possible but would undo every other change since the snapshot.",
+    "Re-apply the namespace from Git or a backup on both, with no etcd restore.",
     "Ask Microsoft support to restore AKS's 30-minute etcd backup, and restore an RKE2 snapshot.",
     "Run `kubectl rollout undo` in the namespace on both clusters."
    ],
@@ -1139,7 +1139,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "Return `Requeue: true` instead of the error, so controller-runtime does not retry.",
     "Turn off retries for the controller, so each change runs Reconcile only once.",
     "Watch only create events, so updates never call Reconcile.",
-    "Before creating, look for a database that already belongs to this object, for example by a name built from the object, and record its ID in the status."
+    "Before creating, look for a database that already belongs to the object."
    ],
    "a": [
     3
@@ -1173,7 +1173,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    },
    "q": "A customer runs your product in the `acme-app` namespace and sends the output of `kubectl cluster-info dump --output-directory=/tmp/dump`. Nothing from `acme-app` is in it. What do you tell them?",
    "o": [
-    "Run it again with `--namespaces acme-app,kube-system` or `-A`; by default it covers only the current namespace and `kube-system`.",
+    "Run it again with `--namespaces acme-app,kube-system` or `-A`; the default skips `acme-app`.",
     "Run it again without `--output-directory`, because pod logs go only to the screen.",
     "Install the support-bundle plugin first, because `cluster-info dump` cannot read namespaces it did not create.",
     "Nothing is wrong: the dump lists nodes only, so ask for `kubectl logs` from each pod instead."
@@ -1212,7 +1212,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "o": [
     "In v2, a composed resource without a claim is garbage collected.",
     "Functions run in parallel, and the last one to finish replaces the others' output.",
-    "Each function must pass on the desired state it received; whatever is missing from the final desired state is deleted.",
+    "A function must pass on the desired state it received; what it drops is deleted.",
     "The first step must be a native patch and transform block, not a function, to keep its resources."
    ],
    "a": [
@@ -1250,7 +1250,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "q": "Your API marks its server spans as Error whenever a client asks for an order that does not exist and gets a 404. The error-rate SLO is burning. What do the OpenTelemetry HTTP conventions say?",
    "o": [
     "Mark 4xx server spans as Error, because the request did not succeed",
-    "Leave the server span's status unset for a 4xx; the calling client's span should be the error",
+    "Leave a 4xx server span unset; the client's span is the error",
     "Mark 4xx server spans as Ok, so they count as good events",
     "Drop 4xx spans in the Collector, because they are the clients' mistakes"
    ],
@@ -1289,7 +1289,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "o": [
     "The policy needs a longer `decision_wait` to see the errors",
     "The Collector cannot read span status from OTLP data",
-    "The SDK keeps about 1 trace in 10, chosen when each trace starts, so most failed ones never reach the Collector",
+    "The SDK drops about 9 traces in 10 at the start, failed ones included",
     "`parentbased_traceidratio` samples by status, so errors need an argument of 1.0"
    ],
    "a": [
@@ -1322,7 +1322,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    },
    "q": "A customer keeps 1 trace in 4 in the OpenTelemetry SDK (`OTEL_TRACES_SAMPLER_ARG=0.25`) and sends them to Honeycomb. Their request count there is about a quarter of the load balancer's. What fixes the count?",
    "o": [
-    "Add the resource attribute `SampleRate=4`, so Honeycomb weighs each event as 4",
+    "Add the resource attribute `SampleRate=4`, the weight per event",
     "Divide every COUNT by 4 in a calculated field",
     "Use COUNT_DISTINCT of `trace.trace_id`, which corrects for sampling",
     "Raise the dataset's retention, so Honeycomb keeps every event"
@@ -1364,7 +1364,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "Flask spans don't record status codes, so add them by hand",
     "The backend renames attributes per dataset",
     "`http.status_code` is the stable name, and the other team is wrong",
-    "Python instrumentations keep the older names unless `OTEL_SEMCONV_STABILITY_OPT_IN` is set, for example to `http/dup`"
+    "`OTEL_SEMCONV_STABILITY_OPT_IN` is unset, so old names stay"
    ],
    "a": [
     3
@@ -1436,7 +1436,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "q": "An SRE runs three Collector instances behind a round-robin load balancer, each with the same tail sampling policy that keeps traces with errors. Kept error traces often lack spans from some services. What is the fix?",
    "o": [
     "Raise `num_traces`, so each instance holds more traces",
-    "Put a first layer of Collectors with the load balancing exporter, which sends all spans of a trace to the same tail sampling instance",
+    "Add a first layer whose exporter routes by trace ID",
     "Change the policy from `status_code` to `probabilistic`",
     "Lower `decision_wait`, so each instance decides before spans move on"
    ],
@@ -1477,7 +1477,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "o": [
     "Run `dcgmi diag -r 3` on the node right away, while the job still runs, to confirm the fault.",
     "Restart the customer's application on the same node, since Xid 79 is usually an application bug.",
-    "Drain the node so no new work lands, save `sudo nvidia-bug-report.sh`, and open a case with the system vendor.",
+    "Drain the node, run `sudo nvidia-bug-report.sh`, and open a case with the system vendor.",
     "Leave it until the next maintenance window, since the other 7 GPUs still work."
    ],
    "a": [
@@ -1514,7 +1514,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    },
    "q": "On an A100 node, `nvidia-smi -q -d ROW_REMAPPER` shows one row remapped after an uncorrectable error, a remap still pending, and no remapping failure. Jobs still run. What is the right plan?",
    "o": [
-    "Drain the node when convenient, let the work finish, and reset the GPU so the remap takes effect; no RMA yet.",
+    "Drain when convenient, let work finish, then reset the GPU; no RMA yet.",
     "Open an RMA now, because any uncorrectable error means the GPU is bad.",
     "Do nothing: remaps take effect on their own without a reset.",
     "Reboot the node at once, even mid-job, because a pending remap corrupts every job."
@@ -1554,7 +1554,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "q": "Two teams share an 8-GPU H100 80GB node for small inference models. Team A's job sometimes fills most of a GPU's memory, and Team B must not be hurt when that happens. Which setup fits?",
    "o": [
     "Time-slicing with `replicas: 4`, so each pod gets a quarter of each GPU.",
-    "MIG, for example two `3g.40gb` instances per GPU, so each team's pods get their own memory and cache path.",
+    "MIG: two `3g.40gb` instances per GPU, each with its own memory.",
     "Set `nvidia.com/gpu: 0.5` in each pod's limits.",
     "Give both teams whole GPUs and let the device plugin overcommit them."
    ],
@@ -1629,7 +1629,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    },
    "q": "A customer wants 3 DGX B200 servers in one cabinet rated for 30 kW. What is the first problem to raise?",
    "o": [
-    "Three DGX B200 can draw up to 42.9 kW, more than the cabinet's 30 kW, before any switches.",
+    "Three DGX B200 can draw up to 42.9 kW, over the cabinet's 30 kW.",
     "DGX B200 needs a liquid cooling loop, so the cabinet must be converted first.",
     "Each server needs 10 InfiniBand links, so the cabinet runs out of switch ports.",
     "Three servers are fewer than one scalable unit, so NVIDIA does not support them."
@@ -1676,7 +1676,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "a": [
     1
    ],
-   "e": "Slurm's DRAIN means no new jobs may start on the node while existing jobs run to completion, and the node shows DRAINED once they finish. NVIDIA's triage guide says that after Xid 48 followed by Xid 63 or 64, you drain the node, wait for the work to finish and reset the GPU.",
+   "e": "Slurm's DRAIN means no new jobs may start on the node while existing jobs run to completion, and the node shows DRAINED once they finish. NVIDIA's triage guide says that after Xid 48 followed by Xid 63, you drain the node, wait for the work to finish and reset the GPU.",
    "w": [
     "DOWN stops all running and suspended jobs on the node, which kills the job you want to keep.",
     "",
@@ -1710,7 +1710,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "o": [
     "`tools/list` needs a `cursor` parameter",
     "The `id` must be a string, not a number",
-    "It has no `_meta` with the protocol version and the client's capabilities, which every request must carry",
+    "It lacks `_meta` with the version and capabilities",
     "The client must send `notifications/initialized` first"
    ],
    "a": [
@@ -1785,7 +1785,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "q": "You are building a first MCP server so that a People team can ask an AI app about employee records in the HR system. Which design should you start with?",
    "o": [
     "One `run_api_request` tool that takes any HTTP method and path, with an admin API key",
-    "Read-only tools such as `find_employee` and `get_time_off_balance`, with a read-only service account, input checks and an audit log of each call",
+    "Narrow read-only tools on a read-only account, with input checks and a log of calls",
     "Put the employee data into the tool descriptions, so the model never has to call a tool",
     "Read-write tools, all marked `readOnlyHint: true`, so that hosts do not interrupt users"
    ],
@@ -1826,7 +1826,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "Keep it in the memory of the copy that started it, and turn on sticky sessions at the load balancer",
     "Look it up by the `Mcp-Session-Id` header",
     "Have the model keep the export's contents in the conversation",
-    "Return an opaque `export_id` from `start_export`, store the export where every copy can read it, and take the ID as an argument of `get_export`"
+    "Return an opaque `export_id`, store the export where every copy can read it, and take the ID back"
    ],
    "a": [
     3
@@ -1864,7 +1864,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "o": [
     "`print(f\"called {name}\")` at the top of each tool",
     "`sys.stdout.write(f\"called {name}\\n\")` in the request loop",
-    "`logging.basicConfig(level=logging.INFO)` once, then `logging.info(\"called %s\", name)`",
+    "Python's `logging`, set to INFO, in each tool",
     "Add the log line to the text of every tool result"
    ],
    "a": [
@@ -1872,7 +1872,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    ],
    "e": "On stdio, stdout carries only MCP messages, and the spec lets the server write logs to stderr. Python's `logging.basicConfig()` sends records to stderr by default.",
    "w": [
-    "`print()` writes to stdout, so the client reads the line as a broken message.",
+    "`print()` writes to stdout, which carries the protocol. SDK v2 sends some stray prints to stderr, but not all, so don't rely on it.",
     "Same problem: anything on stdout must be a valid MCP message.",
     "",
     "The text reaches the model, wastes its context, and can leak details."
@@ -1902,7 +1902,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "q": "From your laptop you run `Invoke-Command -ComputerName APP01 -ScriptBlock { Get-ChildItem \\\\FILES01\\reports }`. Signed in on APP01 itself, the same `Get-ChildItem` works, but through `Invoke-Command` it fails with access denied. What is the best fix?",
    "o": [
     "Turn on CredSSP on every server so credentials always pass on",
-    "Set resource-based Kerberos constrained delegation on FILES01 so it trusts APP01",
+    "Set resource-based Kerberos delegation on FILES01 for APP01",
     "Add APP01 to the laptop's TrustedHosts list",
     "Raise `-ThrottleLimit` so the command gets more time"
    ],
@@ -1943,7 +1943,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "Nothing; one line is enough for a review",
     "Replace the call with `Read-Host` asking for yes or no",
     "Set `$WhatIfPreference = $false` at the top of the script",
-    "Call it inside the loop, with each account as the target, right before `Disable-ADAccount`"
+    "Call it in the loop, once per account, before the change"
    ],
    "a": [
     3
@@ -1980,7 +1980,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "q": "After a policy update, a server's backup agent on TCP 5000 stopped answering. A local admin added an allow rule, with no effect. The rules in force are below. What explains it, and what is the fix?",
    "x": "PS> Get-NetFirewallRule -PolicyStore ActiveStore -TracePolicyStore -Direction Inbound |\n      Where-Object DisplayName -like '*5000*' |\n      Select-Object DisplayName, Action, Enabled, PolicyStoreSourceType\n\nDisplayName              Action Enabled PolicyStoreSourceType\n-----------              ------ ------- ---------------------\nAllow backup agent 5000  Allow  True    Local\nBlock legacy ports 5000  Block  True    GroupPolicy",
    "o": [
-    "An explicit block beats any conflicting allow, and this block comes from Group Policy, so narrow or remove it in the GPO",
+    "The block beats any allow; narrow or remove it in the GPO that sets it",
     "Move the allow rule above the block rule",
     "Restart the firewall service so it loads the new rule",
     "Create the same allow rule inside the GPO, so both rules come from Group Policy"
@@ -2018,7 +2018,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "o": [
     "A delegated managed service account (dMSA)",
     "A standalone managed service account shared by the three hosts",
-    "A group managed service account (gMSA) that the three hosts may retrieve",
+    "A group managed service account (gMSA) for all three hosts",
     "A new user account with a 30-character password"
    ],
    "a": [
@@ -2058,7 +2058,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "Put the token in the script as a string, since the repository is private",
     "Save the token in a text file next to the script and add it with `-Headers`",
     "Call the API over http inside the company network, since that traffic is trusted",
-    "Read the token at run time from the job's secret store as a SecureString, and call `Invoke-RestMethod -Authentication Bearer -Token $token` over https"
+    "Read it at run time from a secret store and pass it with `-Token` over https"
    ],
    "a": [
     3
@@ -2094,7 +2094,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    },
    "q": "A server drops connections from a new monitoring tool. You open `%windir%\\system32\\logfiles\\firewall\\pfirewall.log` and it is empty. What next?",
    "o": [
-    "Turn on logging of dropped packets for the active profile with `Set-NetFirewallProfile -LogBlocked True`, reproduce the failure, then read the log",
+    "Turn on `LogBlocked` for the active profile and retry",
     "Conclude that the firewall is not dropping anything",
     "Stop the firewall service and see whether the tool connects",
     "Search the Security log for event 4740"
@@ -2105,7 +2105,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "e": "Windows Firewall does not log dropped packets until you turn it on. Find the active profile with `Get-NetConnectionProfile`, set `-LogBlocked True` on it, reproduce, and look for the tool's address and port. If Group Policy manages the firewall, the setting may have to come from the GPO.",
    "w": [
     "",
-    "An empty log means logging is off, not that nothing was dropped.",
+    "Dropped packets are not logged by default, so an empty log does not prove that nothing was dropped.",
     "Microsoft does not support stopping the firewall service; turn off a profile for a short test if you must.",
     "Event 4740 is an account lockout, not a firewall drop."
    ],
@@ -2129,9 +2129,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "support": "more",
     "analyst": "more"
    },
-   "q": "A tester set the iPhone's Wi-Fi proxy to Charles and installed the Charles certificate from `chls.pro/ssl`. Now every HTTPS page in Safari shows a certificate warning, and the app's calls fail. What step is missing?",
+   "q": "A tester set the iPhone's Wi-Fi proxy to Charles and installed the Charles certificate from `chls.pro/ssl`. Now the HTTPS sites on the SSL Proxying list show a certificate warning in Safari, and the app's calls to them fail. What step is missing?",
    "o": [
-    "Turn on full trust for the Charles root in Settings, General, About, Certificate Trust Settings",
+    "Turn on full trust for the Charles root in iOS Settings",
     "Change the proxy port from 8888 to 443, so HTTPS goes through",
     "Turn off SSL proxying in Charles, because iOS can't use it",
     "Install the certificate again from another computer's Charles"
@@ -2169,7 +2169,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "q": "Your team's Android app shows decrypted HTTPS in Charles when you run the debug build. The release build on the same phone fails every call to the same API host while Charles is on. Nothing else changed. Why?",
    "o": [
     "The release build's host is missing from the SSL Proxying list",
-    "`debug-overrides` apply only when the app is debuggable, so the release build trusts only system certificates and refuses the Charles root",
+    "The release build ignores `debug-overrides` and user roots",
     "Release builds can't use a Wi-Fi proxy",
     "The Charles root expired between the two runs"
    ],
@@ -2207,7 +2207,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "o": [
     "Type `window.parent.document` in the Console",
     "Read `iframe.contentWindow.document` from the main page",
-    "Pick the iframe in the Console's JavaScript context drop-down, which starts at `top`",
+    "Pick the iframe in the Console's JavaScript context menu",
     "Turn on Preserve log, so the Console keeps the frame's messages"
    ],
    "a": [
@@ -2246,7 +2246,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "Add `frame-ancestors https://*.spreedly.com/` to the checkout page",
     "Remove `'self'` from `script-src`",
     "Ask Spreedly to send `X-Frame-Options: deny` on its frames",
-    "Add `https://*.spreedly.com/` to `frame-src`, so the page may load Spreedly's iframes"
+    "Add `https://*.spreedly.com/` to the page's `frame-src`"
    ],
    "a": [
     3
@@ -2281,14 +2281,14 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "q": "A merchant says every payment through one gateway has failed since 9:00, for every card, right after they rotated that gateway's API credentials. Another gateway in the same Spreedly account works. What do you check first?",
    "o": [
     "Ask buyers to try another card, because issuers are declining",
-    "One failed transaction's transcript: a gateway reply about authentication or the merchant account points to the new credentials",
+    "One failed transaction's transcript, for an authentication error",
     "Retry each failed payment on the same gateway until it goes through",
     "Spreedly's rate limit, because many calls failed at once"
    ],
    "a": [
     1
    ],
-   "e": "Spreedly's troubleshooting guide says production issues are almost always about required credentials, and that the best way to debug is the transcript of what Spreedly exchanged with the gateway. It is scrubbed of sensitive data, so you can attach it for the gateway's support. Every card failing on one gateway right after a credential change is a setup error, not a decline.",
+   "e": "Spreedly's troubleshooting guide says problems with a new production connection are almost always about required credentials, and that the best way to debug is the transcript of what Spreedly exchanged with the gateway. It is scrubbed of sensitive data, so you can attach it for the gateway's support. Every card failing on one gateway right after a credential change is a setup error, not a decline.",
    "w": [
     "Declines differ by card and bank; here every card fails on one gateway only, right after a change.",
     "",
@@ -2359,7 +2359,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "q": "A customer's dashboard shows two open findings on an internet-facing service. Finding 1 has a CVSS base score of 9.3 and an EPSS score of 0.002. Finding 2 has a CVSS base score of 6.5 and is in CISA's KEV catalog. Their security lead wants to sort all findings by CVSS times EPSS. What do you advise?",
    "o": [
     "Sort by CVSS times EPSS; it combines severity and likelihood into one risk number.",
-    "Fix finding 2 first because it is in KEV, and keep CVSS and EPSS as separate inputs instead of multiplying them.",
+    "Fix finding 2 first: it is in KEV. Keep CVSS and EPSS separate.",
     "Fix finding 1 first, because a Critical CVSS score always outranks a Medium one.",
     "Wait for NVD to publish its own score for both findings, then sort by that."
    ],
@@ -2371,7 +2371,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "FIRST calls this score laundering: CVSS is an ordinal severity scale and EPSS a probability, so their product has no meaning.",
     "",
     "The CVSS base score measures severity, not the chance of attack, and finding 2 is already being exploited.",
-    "Since April 2026 NIST no longer routinely adds its own severity scores to most CVEs, and waiting leaves a KEV finding open."
+    "Since April 2026 NIST no longer routinely adds its own severity score when the CVE's submitter gave one, and waiting leaves a KEV finding open."
    ],
    "s": "https://www.first.org/epss/using-epss",
    "from": [
@@ -2397,7 +2397,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "o": [
     "Grype has a newer database, so the extra rows are real flaws that Trivy has not learned about yet.",
     "Trivy hides every High and Critical finding unless you pass a flag.",
-    "Grype fell back to matching CPE names against NVD for those packages, which its docs say may produce false positives; check each one against the advisory for that package.",
+    "Grype fell back to matching CPE names against NVD, which can give false positives.",
     "The two tools scanned different image tags."
    ],
    "a": [
@@ -2433,7 +2433,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    },
    "q": "A CircleCI customer asks whether their build image is affected by a new OpenSSL CVE. The image is built on a Red Hat Enterprise Linux base, and its installed `openssl` package has a lower version number than the upstream release that fixed the flaw. What do you check before you answer?",
    "o": [
-    "Red Hat's advisory or VEX data for that CVE and package, because Red Hat often backports fixes into the older versions it ships.",
+    "Red Hat's advisory or VEX data, because it backports fixes into older versions.",
     "Nothing more: a version lower than the upstream fix means the image is affected.",
     "The CVE's EPSS score, since a low score means the image is not affected.",
     "Whether the image has a shell, because an image without a shell cannot be affected."
@@ -2474,7 +2474,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "The scanner is right and the VEX file is wrong, because a scanner reads the package list directly.",
     "Add the CVE to `.trivyignore` with no expiry date so it stops showing up.",
     "Not affected means a fix is planned for the next release, so the finding will clear then.",
-    "Not affected can be true with the package present: the justification may say the vulnerable code is not present or is never run. Point to the justification, and show how to pass the VEX file to the scanner with `--vex`."
+    "Not affected can be true with the package present. Point to the VEX justification."
    ],
    "a": [
     3
@@ -2509,7 +2509,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "q": "An integration you built for a customer pulls findings from three scanners into Jira. After the first sync, Jira has three tickets for the same CVE in the same package of the same service, one per scanner. What should the integration do?",
    "o": [
     "Keep three tickets, so each scanner's team can close its own.",
-    "Normalize each finding into one model, merge findings that share the flaw and the asset into one issue that lists all three sources, and open one ticket for the owner.",
+    "Merge findings that share the flaw and the asset into one issue and one ticket.",
     "Drop the findings from two of the scanners and keep only the one with the highest severity.",
     "Open a ticket only when all three scanners agree on a finding."
    ],
@@ -2584,7 +2584,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "q": "You are setting up update rings for 2,000 Windows laptops. Which pilot ring will tell you the most before the broad rollout?",
    "o": [
     "The 40 IT staff laptops, because IT can fix problems themselves.",
-    "About 200 laptops chosen to cover every hardware model, the key business apps and each site, used daily by ordinary staff.",
+    "About 200 laptops covering every model, key app and site, used daily by staff.",
     "The 200 newest laptops, because they are the most likely to take the update well.",
     "A random 1% of laptops, picked again each month."
    ],
@@ -2623,7 +2623,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "The patches failed to install and were rolled back.",
     "The nodes lost their SSM Agent after the update.",
     "Compliance data takes a week to refresh after an install.",
-    "The patches are installed but wait for a restart, which Patch Manager reports as `INSTALLED_PENDING_REBOOT`, a non-compliant state."
+    "The patches are installed but wait for a restart."
    ],
    "a": [
     3
@@ -2656,7 +2656,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    },
    "q": "On Wednesday afternoon the pilot ring reports that this month's update breaks the VPN client on one laptop model. The broad ring is set to be offered the update on Thursday. In Intune, what do you do first?",
    "o": [
-    "Pause quality updates on the broad ring now, then use Uninstall on the pilot ring.",
+    "Pause the broad ring now, then use Uninstall on the pilot ring.",
     "Delete the update ring policies so no device gets the update.",
     "Wait until Thursday to see whether the broad ring has the same problem.",
     "Set the broad ring's deadline to 0 days so a fix arrives faster."
@@ -2695,7 +2695,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "o": [
     "`uptime`, because a server up for more than 30 days always needs a restart.",
     "`systemctl status`, because failed services mean a restart is needed.",
-    "`needs-restarting -r`, which exits with 1 when a restart is needed and 0 when it is not.",
+    "`needs-restarting -r`, which exits with 1 when a restart is needed.",
     "`dnf history list`, because any new transaction means a restart."
    ],
    "a": [
@@ -2733,7 +2733,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "q": "Your monthly report says 99% of laptops are compliant. A manager asks whether that is the whole fleet. Intune knows 2,000 laptops; 1,900 have checked in this month, and 1,881 of those run the current update. What do you report?",
    "o": [
     "99% compliant, since that is what the dashboard shows.",
-    "1,881 of 2,000, about 94%, with the 100 laptops that have not checked in listed separately so someone chases them.",
+    "1,881 of 2,000, about 94%, with the 100 silent laptops listed separately.",
     "100%, because laptops that have not checked in cannot be measured.",
     "1,881 of 1,900, about 99%, after dropping the 100 silent laptops from the fleet count."
    ],
@@ -2771,7 +2771,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "WSUS stopped receiving updates in 2025, so the PCs are already unpatched.",
     "WSUS was renamed Windows Autopatch and now updates PCs by itself.",
     "WSUS is still fully developed and gets new features every year.",
-    "WSUS is no longer actively developed, but its features and content are still available and supported on current Windows Server releases; the Windows Server 2028 preview removes the role, so plan a move without a rushed shutdown."
+    "WSUS gets no new features but is still supported; plan a calm move."
    ],
    "a": [
     3
@@ -2806,7 +2806,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "q": "Finance set up a Cost Categories split charge rule that spreads the shared networking account across three teams in proportion to their spend. The split looks right on the cost categories page, but your CUR 2.0 query and Cost Explorer still show the networking account unsplit. Why?",
    "o": [
     "The rule needs 24 hours to process, and then the CUR will show the split",
-    "Split charge results appear only on the cost categories page; they do not change Cost Explorer or the CUR, so the split must be repeated in your own model",
+    "Split charges show only on the categories page, so repeat them yourself",
     "Split charges work only on tags, and the networking account has no tags",
     "The CUR does not hold amortized cost, and split charges need it"
    ],
@@ -2844,7 +2844,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "Every November cost allocated by product, because the backfill copies the new tags onto earlier usage",
     "Nothing new, because a backfill only covers months before the current one",
     "An error, because a key can be backfilled only 24 hours after activation",
-    "Usage from November 16 on allocated by product; usage from November 1 to 15 still untagged, so it needs an account rule or a documented split"
+    "Usage from November 16 on allocated by product; November 1 to 15 still untagged"
    ],
    "a": [
     3
@@ -2878,7 +2878,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    },
    "q": "In Cost Explorer's default view, the platform account shows $87,600 on September 3 for a 1-year All Upfront Savings Plan and almost nothing for it afterwards. Product managers ask why their September cost tripled. Which cost view should the monthly showback use?",
    "o": [
-    "Amortized cost, which spreads upfront and recurring commitment fees across the term",
+    "Amortized cost, which spreads the fee across the term",
     "Unblended cost, because it matches the invoice line by line",
     "Blended cost, which averages rates across the organization",
     "Net unblended cost, which subtracts discounts"
@@ -2917,7 +2917,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "o": [
     "The plan is too big, and unused commitment is wasted",
     "Coverage under 50 percent means the plan is not being applied, so open a support case",
-    "The plan is fully used, but 60 percent of eligible usage still pays on-demand rates, so a further commitment on the steady base may save money",
+    "The plan is fully used, but 60 percent of eligible usage pays on-demand rates",
     "Nothing: utilization is the only number that matters"
    ],
    "a": [
@@ -2953,7 +2953,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "x": "Anomaly: about $1,850 a day above normal since Tuesday\nRoot cause 1: service EC2 - Other, account data-pipeline-prod, Region us-east-1, usage type NatGateway-Bytes",
    "o": [
     "Buy a Compute Savings Plan to cover the new spend",
-    "Ask the owner of data-pipeline-prod what changed on Tuesday, such as a job that now sends its traffic through a NAT gateway",
+    "Ask data-pipeline-prod's owner what changed",
     "Raise the monitor's threshold so the alert stops",
     "Wait for the month's invoice to confirm the cost"
    ],
@@ -2986,17 +2986,17 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "devops": "more",
     "analyst": "more"
    },
-   "q": "On a shared EKS node, pod A requests 1 vCPU and uses 0.1, and pod B requests 1 vCPU and uses 1.9. With split cost allocation data, how much vCPU is each pod charged for in that hour?",
+   "q": "On a shared EKS node, pod A requests 1 vCPU and uses 0.1, and pod B requests 1 vCPU and uses 1.9. With split cost allocation data set to measure use through Prometheus, how much vCPU is each pod charged for in that hour?",
    "o": [
     "A 0.1 and B 1.9, by use only",
     "A 1 and B 1, by requests only",
-    "A 1 and B 1.9, the larger of request and use",
+    "A 1 and B 1.9, by the maximum",
     "Half the node each, split evenly"
    ],
    "a": [
     2
    ],
-   "e": "AWS allocates each pod the maximum of its reserved and used CPU and memory, hour by hour, and prices that from the instance's amortized cost. The OpenCost specification uses the same rule, max(request, usage).",
+   "e": "With use measured, AWS allocates each pod the maximum of its reserved and used CPU and memory, hour by hour, and prices that from the instance's amortized cost. The OpenCost specification uses the same rule, max(request, usage).",
    "w": [
     "By use alone, pod A pays almost nothing while its request blocks capacity others cannot use.",
     "By requests alone, pod B's use above its request rides free.",
@@ -3029,7 +3029,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "o": [
     "Switch to path-style addressing, because B2 refuses the bucket in the host name.",
     "Sign with Signature Version 2, because B2 does not accept SigV4.",
-    "Create an application key in B2 and use its key ID and key, because the master application key does not work with the S3-compatible API.",
+    "Create an application key; the master key does not work with the S3 API.",
     "Set the region to `us-east-1`, because B2 accepts no other region."
    ],
    "a": [
@@ -3066,7 +3066,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    },
    "q": "After a routine upgrade of boto3 from a 1.35 release to a 1.36 release, uploads from a data pipeline to an older S3-compatible store in the company's data center fail with a 400 error that names a checksum header. Uploads to Amazon S3 from the same code still work. What is the best fix?",
    "o": [
-    "Set `request_checksum_calculation` and `response_checksum_validation` to `when_required` for that store's profile, and plan the store's upgrade.",
+    "Set both checksum settings to `when_required` for that store's profile.",
     "Pin boto3 at the 1.35 release for good, so the pipeline never sends new headers.",
     "Turn on path-style addressing for the store.",
     "Switch the client to Signature Version 2."
@@ -3074,7 +3074,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "a": [
     0
    ],
-   "e": "boto3 1.36.0 made checksums on uploads and checks on downloads the default. AWS documents `WHEN_REQUIRED` as the way to add a checksum only when the operation requires one, and the boto3 announcement warned that third-party services may lag behind new defaults.",
+   "e": "boto3 1.36.0 made checksums on uploads and checks on downloads the default. AWS documents `WHEN_REQUIRED`, for `request_checksum_calculation` and `response_checksum_validation`, as the way to add a checksum only when the operation requires one, and the boto3 announcement warned that third-party services may lag behind new defaults.",
    "w": [
     "",
     "Pinning works today but freezes security fixes; the setting keeps the new SDK and turns off only the optional checksums.",
@@ -3107,7 +3107,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "Storage price is the whole bill for object storage; requests and downloads are free everywhere.",
     "They should move to MinIO, which costs nothing.",
     "They should choose the provider with the most regions.",
-    "Many services bill downloads (egress) and requests separately, and here downloads are three times the data stored, so compare the whole monthly bill."
+    "Compare egress and requests too, because downloads are three times the storage."
    ],
    "a": [
     3
@@ -3142,7 +3142,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "q": "In December 2026 a team plans MinIO on premises for sensitive data. Their draft says: 16 drives, parity EC:2 for more space, and the latest prebuilt binary from the old release page. What is the biggest problem?",
    "o": [
     "MinIO cannot put 16 drives in one erasure set.",
-    "Both choices: MinIO's AIStor docs require parity EC:3 or higher in production, and the community edition is now source only, with the old prebuilt binaries no longer updated.",
+    "EC:2 is too low, and that binary no longer gets updates.",
     "MinIO does not speak the S3 API, so their tools will not work.",
     "Erasure coding needs exactly half of the drives as parity."
    ],
@@ -3182,7 +3182,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "o": [
     "Rename every bucket to remove the dots.",
     "Turn off certificate checks in the tool.",
-    "Switch the tool to path-style addressing, so the bucket goes in the path and the host name matches the certificate.",
+    "Switch the tool to path-style addressing.",
     "Sign the requests with Signature Version 4A."
    ],
    "a": [
@@ -3217,7 +3217,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "q": "A YugabyteDB cluster has replication factor 3, with one copy of every tablet in each of 3 zones. One zone goes dark. What happens to the tablets whose leader was in that zone?",
    "o": [
     "They stop taking writes until the zone comes back, because every tablet has lost a copy.",
-    "The two copies left elect a new leader about 3 seconds after the heartbeats stop, and reads and writes go on.",
+    "The two copies left elect a new leader in about 3 seconds, and reads and writes go on.",
     "The followers keep taking writes without a leader and merge them when the zone returns.",
     "Each tablet switches to asynchronous copying, so a write needs only one copy until the zone returns."
    ],
@@ -3255,7 +3255,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "o": [
     "Free disk space on the server's data drive.",
     "Move the tablet leaders off it with `yb-admin master_leader_stepdown`.",
-    "Its time sync, with `chronyc tracking`, because YugabyteDB shuts down a server whose clock skew passes `max_clock_skew_usec`.",
+    "Check its time sync with `chronyc tracking`.",
     "Raise `max_clock_skew_usec` on all servers so this one stays up."
    ],
    "a": [
@@ -3291,7 +3291,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "q": "A SingleStore customer says a join of two tables is slow. Here is the plan; read it from the bottom up. What does it tell you?",
    "x": "EXPLAIN SELECT * FROM t,ct WHERE t.id = ct.b;\nProject [t.id, t.a, t.b, r0.a_1, r0.b_2]\nGather partitions:all est_rows:1\nProject [t.id, t.a, t.b, r0.a_1, r0.b_2] est_rows:1 est_select_cost:3\nNestedLoopJoin\n|---IndexSeek db1.t, PRIMARY KEY (id) scan:[id = r0.b_2] est_table_rows:1 est_filtered:1\nTableScan r0 storage:list stream:no\nRepartition [ct.a AS a_1, ct.b AS b_2] AS r0 shard_key:[b_2] est_rows:1\nColumnStoreScan db1.ct, KEY a (a) USING CLUSTERED COLUMNSTORE est_table_rows:1 est_filtered:1",
    "o": [
-    "The rows of `ct` are hashed again on `b` and sent to other leaves, because `ct` is stored by `a`; sharding `ct` on `b`, or a small reference table on the other side, would make the join local.",
+    "SingleStore hashes `ct` again on `b` and moves it, because `ct` is sharded on `a`.",
     "`t` has no index on `id`, so every leaf scans all of `t`; add an index on `t.id`.",
     "The aggregator sorts the whole result; drop the sort to speed it up.",
     "`ct` is a rowstore table in memory, and it must be written to disk before the join."
@@ -3299,7 +3299,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "a": [
     0
    ],
-   "e": "`Repartition ... AS r0 shard_key:[b_2]` means SingleStore redistributes `ct` so it is hash-partitioned on the join column. That happens because the shard key of `ct` is `a`. Tables joined on their shard keys join locally, with no data movement.",
+   "e": "`Repartition ... AS r0 shard_key:[b_2]` means SingleStore redistributes `ct` so it is hash-partitioned on the join column. That happens because the shard key of `ct` is `a`. Tables joined on their shard keys join locally, so sharding `ct` on `b` would remove the move.",
    "w": [
     "",
     "`IndexSeek db1.t, PRIMARY KEY (id)` shows the lookup already uses the primary key.",
@@ -3328,7 +3328,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    },
    "q": "An `orders` table in YugabyteDB YSQL takes heavy inserts all day. Most queries ask for one customer's orders from the last week. Which primary key fits best?",
    "o": [
-    "`PRIMARY KEY (created_at ASC)`",
+    "`PRIMARY KEY (created_at ASC, customer_id ASC, order_id ASC)`",
     "`PRIMARY KEY (order_id HASH)`",
     "`PRIMARY KEY (created_at HASH)`",
     "`PRIMARY KEY (customer_id HASH, created_at DESC)`"
@@ -3365,7 +3365,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "q": "A bank runs YugabyteDB and must not lose a committed payment if a whole region fails. It accepts slower writes. Which setup fits?",
    "o": [
     "Two clusters with xCluster replication in one direction.",
-    "One cluster stretched over three regions, with replication factor 3 and one copy in each region.",
+    "One cluster over three regions, with one copy in each region.",
     "One cluster in one region, with read replicas in a second region.",
     "Two clusters with xCluster replication in both directions."
    ],
@@ -3516,7 +3516,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "o": [
     "Nothing: a flat line means the load held steady",
     "Whether the BMS setpoint changed at 01:00",
-    "Whether values were stored at all: the stored timestamps, the quality of each value, the maximum time between samples, and the meter's own interval data",
+    "The stored values and the meter's own interval data",
     "Whether daylight saving moved the readings by an hour"
    ],
    "a": [
@@ -3548,12 +3548,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "pm": "more",
     "dc-capacity": "less"
    },
-   "q": "Procurement wants to bid the electrical work for a new data hall. Which design phase has to be finished for contractors to price it?",
+   "q": "Procurement wants to bid the electrical work for a new data hall. Which design phase gives contractors what they need to price it?",
    "o": [
     "Schematic design, because it sets the program and the concept",
     "Design development, because it lays out the electrical system",
     "Construction administration, because it starts with the contract",
-    "Construction documents, because they hold all the information a contractor needs to price and build"
+    "Construction documents, because they hold all a bid needs"
    ],
    "a": [
     3
