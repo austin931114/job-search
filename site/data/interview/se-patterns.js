@@ -122,11 +122,11 @@
       name: "A vague problem",
       ask: "One open sentence from a made-up customer, such as \"People return our books late.\" Take 30 to 50 minutes for each one when you practice. The answers below show only the way in, and the first version.",
       frame: [
-        "**Say it back**, in one sentence, and ask if it is right.",
-        "**One person, one number.** Who feels it every day, and what would move if it got better?",
-        "**Today, step by step.** Where is the slowest or the weakest step?",
-        "**The data.** What exists, who writes it down, and what is missing?",
-        "**A first version in two weeks** for that one step. It may be a list, a message or a form.",
+        "**Say it back** in one sentence, and ask if it is right.",
+        "**One person, one number.** Who feels it daily, and what would move if it improved?",
+        "**Today, step by step.** Where is the slowest or weakest step?",
+        "**The data.** What exists, who writes it down, what is missing?",
+        "**A two-week first version** for that step: a list, a message or a form.",
         "**What you leave out, what could fail, and what comes next.**"
       ],
       word: "Do it out loud with a timer, or with a friend who plays the customer and answers only what you ask. Then compare. A different path is fine, if it has a person, a number and a small first version.",

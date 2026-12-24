@@ -129,11 +129,14 @@ In order of importance:
 - More important: [Walk me through your project](../../site/subject.html?id=project) `project`: a technical problem you dug into yourself.
 - More important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`: programming fluency to script tests is required, so be ready to describe a test script out loud.
 - More important: [S3, Amplify and email from an app](../../site/subject.html?id=hosting) `hosting`: the S3 API is a plus in the posting; this covers presigned URLs and multipart uploads.
+- More important: [Object storage outside AWS: B2, R2 and MinIO](../../site/subject.html?id=objstore) `objstore`: B2 is sold as S3-compatible, and the S3 API is a plus; it shows how to point an S3 SDK or CLI at another store, what breaks, and how to test it in ten minutes.
+- More important: [Cloud cost: allocation, commitments and egress](../../site/subject.html?id=cloud-cost) `cloud-cost`: the posting compares Backblaze's cost with AWS and Google; its storage and egress part works out a B2 bill against an Amazon S3 bill.
 - More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: a technical result for an engineer or an executive.
 - More important: [Onboarding and customer success](../../site/subject.html?id=onboarding) `onboarding`: the posting names adoption and expansion after the sale.
 - More important: [Consulting, scope, and feedback to the product team](../../site/subject.html?id=advise) `advise`: the posting asks you to carry gaps and requests to Product with evidence.
 - More important: [AWS core services](../../site/subject.html?id=aws-core) `aws-core`: the posting names AWS among the clouds that count, and compares Backblaze's cost with AWS and Google.
 - More important: [Cloud, data centers and chips](../../site/subject.html?id=ind-dc) `ind-dc`: the posting names AI infrastructure providers, neoclouds, GPU workloads and CoreWeave; it covers who pays whom among clouds, neoclouds and data centers, and why power and memory limit growth in 2026.
+- More important: [GPU clusters: health, fabrics and sharing](../../site/subject.html?id=gpu) `gpu`: the posting names GPU workloads and lists checkpointing as a plus; its storage part covers checkpoints and the read and write speeds a GPU cluster needs.
 - More important: [B2B SaaS: seats, usage and outcome prices](../../site/subject.html?id=ind-saas) `ind-saas`: the posting names expansion after the sale and prices Backblaze against AWS and Google; it explains usage pricing and net revenue retention, which Backblaze reports for B2 (115% in Q3 2026; [8]).
 - More important: [Data pipelines: load, schedule, repair](../../site/subject.html?id=pipes) `pipes`: the posting asks how Backblaze fits into a customer's AI data pipeline.
 - More important: [The recruiter call](../../site/subject.html?id=recruiter) `recruiter`: the posting names a recruiter screen as the first of the four conversations.
@@ -147,9 +150,8 @@ In order of importance:
 - Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: the employer prints four conversations and none is a coding round, but the posting names programming fluency and one company-wide report (role not shown) had an interviewer focused on Python; no reports either way for this role.
 
 Missing from the site:
-- Storage in AI training and inference pipelines (how data reaches GPUs, checkpoints during training, where model artifacts live): the posting asks where a storage layer sits and lists checkpointing as a plus; no subject covers it, the site mentions model artifacts and checkpoints only in passing, and `ind-dc` covers who pays whom among clouds and neoclouds, not the pipeline.
+- Object storage in AI training and inference pipelines (how training data moves from object storage to the GPU servers, and where model artifacts live): the posting asks where a storage layer sits; GPU clusters: health, fabrics and sharing now covers checkpoints and the read and write speeds a GPU cluster's storage needs, but no subject covers where object storage sits in the pipeline, the site mentions model artifacts only in passing, and `ind-dc` covers who pays whom among clouds and neoclouds, not the pipeline.
 - A fair storage throughput test (object sizes, parallel requests, part size, time to first byte against total time, cost per TB): PoCs and benchmarks are the core duty, and no subject covers a storage benchmark.
-- S3-compatible storage from another provider (pointing an SDK at a non-AWS endpoint, egress pricing, what differs from AWS S3): B2 is sold as S3-compatible with free egress. `ind-dc` now prices a B2 bill, with downloads free up to three times the data stored, but no subject shows how to point an SDK at a non-AWS endpoint, compares B2's egress with Amazon S3's, or says what differs from S3.
 
 ## Gaps and how to answer them (Less important)
 

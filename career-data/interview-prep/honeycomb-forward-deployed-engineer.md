@@ -110,6 +110,7 @@ In order of importance:
 - More important: [After the incident](../../site/subject.html?id=postmortem) `postmortem`: post-incident review, named in the posting.
 - More important: [Discovery: what does the customer need?](../../site/subject.html?id=discovery) `discovery`: agreeing the outcome and success criteria with each customer.
 - More important: [Kubernetes: how it works](../../site/subject.html?id=k8s) `k8s`, [Terraform](../../site/subject.html?id=terraform) `terraform` and [Pipelines: build, test, release](../../site/subject.html?id=pipeline) `pipeline`: Kubernetes, Terraform, Helm and CI/CD are named in the requirements; no reports either way.
+- More important: [OpenTelemetry by hand, sampling and tools by name](../../site/subject.html?id=otel) `otel`: hands-on spans and semantic conventions, Refinery and dynamic sampling, and Honeycomb's boards, triggers and SLOs; the posting names all of it.
 - Less important: [Walk me through your project](../../site/subject.html?id=project) `project`: the hiring manager talk.
 - Less important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: working sessions with customer managers.
 - Less important: [The hiring manager screen](../../site/subject.html?id=hire-manager) `hire-manager`: one report has talks with managers before the exercise.
@@ -119,7 +120,7 @@ In order of importance:
 - Less important: [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay`: the form did not ask, and pay is base plus commission, so expect the question in the recruiter call.
 - Can skip: none. No source shows a round that leaves a listed topic out.
 
-Missing from the site: Refinery and dynamic sampling (the site has one line on head versus tail sampling); hands-on OpenTelemetry instrumentation (adding spans and attributes, semantic conventions); Honeycomb's own product (boards, triggers and its SLO feature).
+Missing from the site: none.
 
 ## Gaps and how to answer them (Less important)
 
