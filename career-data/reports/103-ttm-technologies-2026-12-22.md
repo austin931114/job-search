@@ -48,7 +48,7 @@ Headline "Procurement Buyer". Summary leads with the IEOR master's, data quality
 
 ## F) Interview Plan
 
-Learn the basics: the purchase order life cycle (requisition, PO, supplier acknowledgment, receipt, invoice), three-way match (PO vs. receiving record vs. invoice), PO aging, vendor master data, lead time, and what ITAR means for a plant (who may see controlled parts and drawings). Prepare one story about cleaning bad data at the source and one about a report people used every week.
+Learn the basics: the purchase order life cycle (requisition, PO, supplier acknowledgment, receipt, invoice), three-way match (PO vs. receiving record vs. invoice), PO aging, vendor master data and lead time. Prepare one story about cleaning bad data at the source and one about a report people used every week.
 
 ## G) Posting Legitimacy
 
