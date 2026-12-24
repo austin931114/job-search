@@ -6,7 +6,7 @@
 **Score:** 3.0/5
 **Decision:** Consider
 **Legitimacy:** Proceed with Caution (a talent pool, not one opening)
-**Work Auth:** Passes (the form asks whether you hold a valid work permit for the country)
+**Work Auth:** The form asks whether you hold a valid work permit for the country
 **URL:** https://careers.launchmetrics.com/jobs/8937514-customer-success-manager
 **Job number:** 8937514 (Teamtailor)
 **Location:** Fully Remote; open to applicants in the US, UK, Italy, Spain and France. The page data names the United States as the applicant location. Offices: New York, Paris, Milan, Madrid, London.
@@ -21,7 +21,7 @@
 
 Owns and grows client relationships for Launchmetrics' Metrics products: adoption, account reviews, training, risk, product feedback, upsell and cross-sell, implementation coordination, and records in Gainsight. Clients are fashion, luxury and beauty brands. Hiring steps: intro call, meet and greet, skills assessment, culture fit interview, leadership interview.
 
-**Gates passed:** fully remote with US applicants accepted; no clearance or citizenship line; not senior; pay not posted, so no ceiling problem.
+**Gates passed:** fully remote with US applicants accepted; not senior; pay not posted, so no ceiling problem.
 
 ## B) CV Match
 

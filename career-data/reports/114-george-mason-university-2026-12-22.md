@@ -6,7 +6,7 @@
 **Score:** 3.7/5
 **Decision:** Apply
 **Legitimacy:** High Confidence
-**Work Auth:** Passes (the posting says "Not eligible for visa sponsorship"). No citizenship or clearance line. Criminal background check.
+**Work Auth:** The posting says "Not eligible for visa sponsorship". Criminal background check
 **URL:** https://listings.jobs.gmu.edu/jobs/consultant-fairfax-va-virginia-united-states-other-05c8f9fd-029c-48a0-8309-4fe5a7539cf0
 **Job number:** requisition 10004863
 **Location:** Fairfax, VA (Fairfax County), Hybrid Eligible
@@ -21,7 +21,7 @@
 
 Supports Senior Consultants and the Consulting Manager on strategic planning, organizational assessments and process improvement for George Mason schools and offices. Gathers and analyzes qualitative and quantitative data, builds models, reports, process maps and presentations, keeps work plans, risk and issue logs, and runs stakeholder meetings. May lead smaller projects. Mid level: typically 2 to 4 years. No coding test.
 
-**Gates passed:** Fairfax is in Northern Virginia; no clearance or citizenship line; not senior; $90,000 to $115,000.
+**Gates passed:** Fairfax is in Northern Virginia; not senior; $90,000 to $115,000.
 
 ## B) CV Match
 

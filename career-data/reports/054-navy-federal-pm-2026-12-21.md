@@ -6,7 +6,7 @@
 **Score:** 4.1/5 (triage score from the 2026-12-21 search; no separate full evaluation, because the job closed the same night)
 **Decision:** Apply
 **Legitimacy:** High Confidence
-**Work Auth:** Passes (the posting says "Applicants must be authorized to work in the United States without the need for current or future sponsorship")
+**Work Auth:** The posting says "Applicants must be authorized to work in the United States without the need for current or future sponsorship"
 **URL:** https://fa-etbx-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/35513
 **Job number:** 35513
 **Location:** hybrid, 820 Follin Lane, Vienna, VA (or Pensacola, FL); at least 3 days a week on site; Monday to Friday 8:00 AM to 4:30 PM

@@ -6,7 +6,7 @@
 **Score:** 3.5/5
 **Decision:** Apply
 **Legitimacy:** High Confidence
-**Work Auth:** Passes (no citizenship, clearance or sponsorship line; E-Verify)
+**Work Auth:** Not stated in the posting. E-Verify employer
 **URL:** https://merative.wd12.myworkdayjobs.com/en-US/External_Career_Site/job/Remote--United-States/Analyst--Technical-Support-Engineering_JR01840-1
 **Job number:** JR01840
 **Location:** Remote, United States. Travel up to 10%. Customer support or call-center setting.
@@ -21,7 +21,7 @@
 
 Provides technical support to internal and external customers of Merge imaging products through inbound and outbound contact; triages and troubleshoots; reproduces symptoms and documents problem, steps, findings and fixes in CRM; owns cases and drives escalations; keeps customers updated; designs fixes or workarounds within change control and security practice; adds root cause notes to knowledge bases; runs approved preventive maintenance and remote upgrades; joins team coverage. Entry level (Analyst I).
 
-**Gates passed:** remote US; no clearance or citizenship line; not senior; $65,918 to $98,878 includes $80,000.
+**Gates passed:** remote US; not senior; $65,918 to $98,878 includes $80,000.
 
 ## B) CV Match
 

@@ -6,7 +6,7 @@
 **Score:** 3.5/5
 **Decision:** Apply (at the bar)
 **Legitimacy:** High Confidence
-**Work Auth:** Passes (no citizenship or clearance line; the form asks only about work authorization and sponsorship)
+**Work Auth:** Not stated in the posting; the form asks about work authorization and sponsorship
 **URL:** https://assureddataprotection.applytojob.com/apply/HDjd9YVoZ9/Technical-Account-Manager
 **Job number:** JazzHR HDjd9YVoZ9
 **Location:** Herndon, VA, hybrid: 3 days a week in the office; "This is NOT a remote position." Herndon is in Fairfax County, so it passes the location rule.
@@ -15,13 +15,13 @@
 **Batch ID:** 199
 **Status:** Evaluated 2026-12-23; not submitted yet.
 
-**Apply, at the bar.** A Technical Account Manager job close to home, with no sales quota and no clearance: your top role family. The catch is the domain. The job is built around backup and recovery for enterprise customers (Rubrik is preferred), and cv.md has none of it. A required form question asks about it directly.
+**Apply, at the bar.** A Technical Account Manager job close to home, with no sales quota: your top role family. The catch is the domain. The job is built around backup and recovery for enterprise customers (Rubrik is preferred), and cv.md has none of it. A required form question asks about it directly.
 
 ## A) Role Summary
 
 Day-to-day technical contact for a set of enterprise customers of a managed backup and recovery provider. Learns each customer's critical systems and recovery priorities, writes short technical success plans, compares the agreed protection scope with what is actually protected, investigates exceptions such as a new server missing from backup, runs training sessions on finding recovery points and requesting restores, follows incidents through with Support, and leads the technical part of service reviews. Hands-on and advisory. No quota and no coding test are mentioned.
 
-**Gates passed:** Northern Virginia (Herndon); no clearance or citizenship line; not senior (plain TAM title, JazzHR tag "Experienced"); not Amazon or AWS; pay not posted, so the pay gates cannot be checked.
+**Gates passed:** Northern Virginia (Herndon); not senior (plain TAM title, JazzHR tag "Experienced"); not Amazon or AWS; pay not posted, so the pay gates cannot be checked.
 
 ## B) CV Match
 

@@ -6,7 +6,7 @@
 **Score:** 3.6/5
 **Decision:** Apply
 **Legitimacy:** High Confidence
-**Work Auth:** Passes (no citizenship or clearance wording; background check and drug test only)
+**Work Auth:** Not stated in the posting. Background check and drug test
 **URL:** https://www.governmentjobs.com/careers/vienna/jobs/5588838/erp-systems-operations-specialist
 **Job number:** 00639
 **Location:** Town Hall, 127 Center Street South, Vienna, VA (Fairfax County). On site Monday through Friday, 8:00 AM to 4:30 PM; telework is not mentioned.
@@ -21,7 +21,7 @@
 
 Finance Department, Administration division. Works "under limited supervision". Operational support for all Tyler product users in the Town (including Resident Access), process improvement and system procedures, troubleshooting and corrective action, reports with Finance staff, liaison with other departments, vendor coordination, knowledge base documentation, Finance web pages, and "other accounting duties". Needs to understand Town ordinances, administrative regulations and the State Code as they apply to revenue work. Non-exempt. Minimum: a bachelor's in accounting or finance, business intelligence or a closely related field, or two years of college plus point-of-sale or financial software experience. Customer service experience "highly preferred". No coding test is mentioned.
 
-**Gates passed:** Vienna is in Northern Virginia; no clearance or citizenship line; not a Senior or Lead title; the range reaches $80,000 and is not mostly above $150,000.
+**Gates passed:** Vienna is in Northern Virginia; not a Senior or Lead title; the range reaches $80,000 and is not mostly above $150,000.
 
 ## B) CV Match
 

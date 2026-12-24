@@ -6,7 +6,7 @@
 **Score:** 3.9/5
 **Decision:** Apply
 **Legitimacy:** High Confidence
-**Work Auth:** Passes (no citizenship or clearance line)
+**Work Auth:** Not stated in the posting
 **URL:** https://www.amazon.jobs/en/jobs/10634707/system-development-engineer-i-central-infrastructure-analytics-team-ciat
 **Job number:** 10634707 (Amazon Data Services, Inc.)
 **Location:** on-site, Herndon, VA (building IAD28, Fairfax County, Northern Virginia) or Seattle, WA. You would work from Herndon; no relocation. Travel not stated.
@@ -21,7 +21,7 @@
 
 Builds and runs tooling and automation for the CIAT platform (a large data lake, Redshift clusters, hundreds of Airflow pipelines, hundreds of AWS accounts, QuickSight dashboards) and builds the team's applications (CIA Forms, TEMPO, the Validation Engine, and next a Production Control plan system with versioned plans, overrides and approvals). Troubleshoots across stacks, traces data through pipelines, monitors and hardens systems on AWS, writes runbooks. Level I: defined problems, paired with experienced engineers.
 
-**Gates passed:** Herndon is in Northern Virginia; no clearance or citizenship line; level I, not senior; Herndon base $99,100 to $160,000 (midpoint $129,550), not mostly above $150,000. Amazon allowed again (owner, 2026-12-22), cap waived for this batch.
+**Gates passed:** Herndon is in Northern Virginia; level I, not senior; Herndon base $99,100 to $160,000 (midpoint $129,550), not mostly above $150,000. Amazon allowed again (owner, 2026-12-22), cap waived for this batch.
 
 ## B) CV Match (basic qualifications first, as Amazon screens on them)
 

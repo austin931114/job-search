@@ -6,7 +6,7 @@
 **Score:** 3.2/5
 **Decision:** Consider
 **Legitimacy:** High Confidence
-**Work Auth:** ➖ Not stated (no citizenship, clearance or sponsorship line)
+**Work Auth:** Not stated in the posting
 **URL:** https://job-boards.greenhouse.io/solera/jobs/8508306
 **Job number:** Greenhouse 8508306, requisition 165
 **Location:** "Remote - United States"; 5% travel. Passes the location rule.
@@ -21,7 +21,7 @@
 
 Solera matches people in employer and health plan programs to digital and community health programs for chronic conditions. This role supports Client Success Directors: tracks the implementation checklist for new clients across all lines of business, updates the CRM, prepares client reports, gathers data and documents for client requests and strategy meetings, helps resolve client and member issues, and works with other teams on client needs. Asks 1 to 3 years in client support or account management (health tech preferred), strong PowerPoint and Excel, project management in a matrixed company and analytical skills. No coding test.
 
-**Gates passed:** remote US; no clearance or citizenship line; not senior; not Amazon. Pay is not posted, so the pay gate cannot be checked.
+**Gates passed:** remote US; not senior; not Amazon. Pay is not posted, so the pay gate cannot be checked.
 
 ## B) CV Match
 

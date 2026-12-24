@@ -6,7 +6,7 @@
 **Score:** 4.2/5
 **Decision:** Apply
 **Legitimacy:** High Confidence (posted August 7, 2026 and updated about 3 months ago, so it may be a standing requisition that hires on a rolling basis)
-**Work Auth:** Passes (no citizenship, clearance or sponsorship line)
+**Work Auth:** Not stated in the posting
 **URL:** https://www.amazon.jobs/en/jobs/10495910/assoc-delivery-cons-ai-ml-a2c-proserve-shared-delivery
 **Job number:** 10495910
 **Location:** on-site in Arlington, VA (building WAS17) is the Northern Virginia office; the other choices are Jersey City, New York and Dallas. The owner would work from Arlington, no relocation. Longer commute from Aldie, no penalty.
@@ -21,7 +21,7 @@
 
 Works with customers to design and build AWS solutions, gives technical guidance and troubleshooting during project delivery, gathers requirements, proposes migration strategies, and shares knowledge through training and reusable artifacts. The "Associate" title marks it as entry level. No Amazon level number is stated. Travel is not mentioned.
 
-**Gates passed:** Northern Virginia office (Arlington); no clearance or citizenship line; not senior; Arlington pay reaches $80,000 and is not mostly above $150,000. Amazon is allowed again (owner, 2026-12-22), and the owner approved going over the 2-per-employer cap for this batch. The other Amazon application on record is Support Engineer II (job 10624392, row 117).
+**Gates passed:** Northern Virginia office (Arlington); not senior; Arlington pay reaches $80,000 and is not mostly above $150,000. Amazon is allowed again (owner, 2026-12-22), and the owner approved going over the 2-per-employer cap for this batch. The other Amazon application on record is Support Engineer II (job 10624392, row 117).
 
 ## B) CV Match
 

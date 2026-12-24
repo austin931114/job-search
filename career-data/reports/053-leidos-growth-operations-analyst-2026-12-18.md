@@ -6,7 +6,7 @@
 **Score:** 3.8/5
 **Decision:** Apply
 **Legitimacy:** High Confidence
-**Work Auth:** Passes (no citizenship or clearance line; Clearance: None)
+**Work Auth:** Not stated in the posting
 **URL:** https://careers.leidos.com/job/reston/growth-operations-analyst/46819/104691829824
 **Job number:** R-00199234
 **Location:** Reston, VA (the URL, and the careers page's "Location: Reston, VA" when checked on 2026-12-23), Remote Type "Yes, 10%". On 2026-12-18 the page header said "Remote, United States"; on 2026-12-23 it no longer did. Passes the location rule; expect mostly office time in Reston.
@@ -21,7 +21,7 @@
 
 Runs pipeline reviews, leadership reports and dashboards for the Homeland sector's growth team, owns data quality in the WinIT CRM, and uses AI tools to automate that work. Mid level: a master's with 2 to 6 years. No coding test is mentioned.
 
-**Gates passed:** Northern Virginia or remote; no clearance or citizenship line; not senior; base reaches $80,000 and is not mostly above $150,000.
+**Gates passed:** Northern Virginia or remote; not senior; base reaches $80,000 and is not mostly above $150,000.
 
 ## B) CV Match
 

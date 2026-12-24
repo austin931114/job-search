@@ -6,7 +6,7 @@
 **Score:** 3.4/5
 **Decision:** Consider (the owner chose to prepare Consider jobs too)
 **Legitimacy:** High Confidence
-**Work Auth:** Passes. The form says the role "requires US Citizenship or a Permanent Resident (Green Card) status". No sponsorship offered. No clearance line.
+**Work Auth:** The form says the role "requires US Citizenship or a Permanent Resident (Green Card) status". No sponsorship offered
 **URL:** https://jobs.lever.co/questanalytics/2e79439f-d92b-4977-aaad-76c1844df445
 **Job number:** Lever 2e79439f-d92b-4977-aaad-76c1844df445
 **Location:** Remote (Lever location Overland Park, KS). Virginia is on the posting's list of preferred states. The form adds in-person attendance in Overland Park, KS for interviews, orientation and quarterly meetings. Passes the location rule; the travel is flagged.
@@ -21,7 +21,7 @@
 
 Runs how the Product organization works: planning, portfolio reviews, prioritization, operational metrics, processes and tools across the product development life cycle, and product communications. Also owns exploratory product initiatives from discovery to delivery, and finds ways to use AI and automation in the product team's own work. Quest Analytics makes provider network software; the posting says 90% of US health plans use its tools. Interviews: recruiter video call, hiring manager, panel, possibly a case study or presentation, reference checks, and a final round with executives. Cameras must be on.
 
-**Gates passed:** remote with Virginia allowed; limited to citizens and permanent residents (passes), no clearance; not senior; not Amazon or AWS; pay not posted, so the pay gates cannot be checked.
+**Gates passed:** remote with Virginia allowed; not senior; not Amazon or AWS; pay not posted, so the pay gates cannot be checked.
 
 ## B) CV Match
 

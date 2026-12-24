@@ -6,7 +6,7 @@
 **Score:** 3.6/5
 **Decision:** Apply
 **Legitimacy:** High Confidence
-**Work Auth:** Passes (no citizenship or clearance line). The posting says "Capital One will not sponsor a new applicant for employment authorization".
+**Work Auth:** The posting says "Capital One will not sponsor a new applicant for employment authorization"
 **URL:** https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/McLean-VA/Associate-Project-Manager--Regulatory-Affairs_R1004762-2
 **Job number:** R1004762
 **Location:** McLean, VA (or Richmond, VA); hybrid under Capital One's hybrid policy. Office days are not stated in the posting.
@@ -21,7 +21,7 @@
 
 Supports Regulatory Affairs liaisons and business partners during regulator examinations and ad hoc requests: examiner onboarding, facility access and logistics; scheduling and calendars; driving cross-team requests to scope and deadline; document flow through secure portals; status, milestones, notes and results for stakeholders; spotting and escalating risks; and designing and deploying AI-driven tools that automate manual workflows. Entry to mid level (3 years of work).
 
-**Gates passed:** McLean hybrid (Fairfax County); no clearance or citizenship line; not senior; McLean base $81,700 to $93,300.
+**Gates passed:** McLean hybrid (Fairfax County); not senior; McLean base $81,700 to $93,300.
 
 ## B) CV Match
 

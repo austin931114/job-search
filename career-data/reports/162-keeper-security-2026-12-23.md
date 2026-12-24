@@ -6,7 +6,7 @@
 **Score:** 3.6/5
 **Decision:** Apply (borderline)
 **Legitimacy:** High Confidence
-**Work Auth:** Passes (the form asks about work authorization and sponsorship; Keeper uses E-Verify and a post-offer background check by a vendor; no citizenship or clearance line)
+**Work Auth:** Not stated in the posting; the form asks about work authorization and sponsorship. Keeper uses E-Verify and a post-offer background check by a vendor
 **URL:** https://job-boards.greenhouse.io/keepersecurity/jobs/4566217009
 **Job number:** Greenhouse 4566217009 (requisition 400)
 **Location:** "Remote, US": "a 100% remote position from select locations", with a hybrid option for the Chicago area. The form's list of hiring states includes Virginia. Passes.
@@ -21,7 +21,7 @@
 
 Leads customer implementations of Keeper (password, passkey, secrets and privileged access management): technical discovery, configuration of policies, roles, workflows and integrations (identity providers, directory services, authentication, provisioning, APIs), troubleshooting on Linux, macOS and Windows with Bash and PowerShell, running Docker containers, reading Python scripts on GitHub, training customer admins, writing runbooks and handoff notes, and tracking projects in Salesforce. Part of the B2B Support team. Asks 4+ years.
 
-**Gates passed:** remote from Virginia; no clearance or citizenship line; not senior; pay not posted; not Amazon.
+**Gates passed:** remote from Virginia; not senior; pay not posted; not Amazon.
 
 ## B) CV Match
 

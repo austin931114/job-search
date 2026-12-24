@@ -6,7 +6,7 @@
 **Score:** 3.5/5
 **Decision:** Apply (at the bar)
 **Legitimacy:** High Confidence
-**Work Auth:** Passes (no citizenship or clearance line; the form asks only about right to work and sponsorship)
+**Work Auth:** Not stated in the posting; the form asks about right to work and sponsorship
 **URL:** https://job-boards.greenhouse.io/pingidentity/jobs/8912619002
 **Job number:** Greenhouse 8912619002
 **Location:** "USA - Remote". Passes the location rule. Occasional travel to customer sites, plus some after-hours or weekend coverage.
@@ -21,7 +21,7 @@
 
 Named technical contact for a set of enterprise customers. Runs communication during major customer incidents, analyzes support cases, surveys and renewal behavior for trends and risk, tracks adoption, and gives product guidance. Hands-on. Mid level. No coding test is mentioned.
 
-**Gates passed:** fully remote US; no clearance or citizenship line; not senior; the range includes $80,000 and is not mostly above $150,000.
+**Gates passed:** fully remote US; not senior; the range includes $80,000 and is not mostly above $150,000.
 
 ## B) CV Match
 

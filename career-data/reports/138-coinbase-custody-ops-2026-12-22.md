@@ -6,7 +6,7 @@
 **Score:** 3.4/5
 **Decision:** Consider (owner decides whether to spend a Coinbase slot)
 **Legitimacy:** High Confidence
-**Work Auth:** ➖ Not stated (no citizenship or clearance line). The form asks about work authorization, sponsorship and government officials.
+**Work Auth:** Not stated in the posting; the form asks about work authorization, sponsorship and government officials
 **URL:** https://www.coinbase.com/careers/positions/8477722?gh_jid=8477722
 **Job number:** Greenhouse 8477722, Position ID P78678
 **Location:** Remote - USA. "Expect to get together quarterly for in-person working sessions."
@@ -23,7 +23,7 @@
 
 Owns operational readiness for Vault launches (impact assessment, procedures, testing, approvals, go-live monitoring), drives asset migrations, disablements and delistings with decision records and documented client communications, keeps supported-asset information accurate by entity, and improves workflows with tracking, templates and carefully reviewed AI or automation. Specialist level, 2+ years. No coding test.
 
-**Gates passed:** remote US; no clearance or citizenship line; not senior; base $95,030 to $111,800.
+**Gates passed:** remote US; not senior; base $95,030 to $111,800.
 
 ## B) CV Match
 

@@ -6,7 +6,7 @@
 **Score:** 3.8/5
 **Decision:** Apply
 **Legitimacy:** High Confidence (employer's Ashby board, posted pay, established company; private since Centerbridge Partners completed its purchase on 2025-10-24, corrected 2026-12-23)
-**Work Auth:** Passes (no citizenship or clearance line; form asks about sponsorship)
+**Work Auth:** Not stated in the posting; the form asks about sponsorship
 **URL:** https://jobs.ashbyhq.com/meridianlink/dc3d547f-dfb9-4822-ac48-1c90dfafca73
 **Job number:** dc3d547f-dfb9-4822-ac48-1c90dfafca73 (Ashby)
 **Location:** US Remote
@@ -21,7 +21,7 @@
 
 Leads client deployments of DecisionLender from start to finish: onboarding, core connectivity and third-party integrations, configuration, project timelines and stakeholder updates. Educates clients and passes enhancement ideas to Product. Mid level: 2 to 4 years, "moderate supervision". No coding test is mentioned.
 
-**Gates passed:** remote US; no clearance or citizenship line; not senior; the range reaches $80,000 and tops out at $90,000.
+**Gates passed:** remote US; not senior; the range reaches $80,000 and tops out at $90,000.
 
 ## B) CV Match
 

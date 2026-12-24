@@ -6,7 +6,7 @@
 **Score:** 4.0/5
 **Decision:** Apply
 **Legitimacy:** High Confidence
-**Work Auth:** Passes (no citizenship or clearance line)
+**Work Auth:** Not stated in the posting
 **URL:** https://jobs.lever.co/pointclickcare/e4bde500-bef3-4e53-a52e-f4caf5e1b754
 **Job number:** Lever e4bde500-bef3-4e53-a52e-f4caf5e1b754
 **Location:** "Remote - US", no state limits stated. A second Lever copy (Remote or Mississauga, Canada) exists; this US copy is the one to use.
@@ -21,7 +21,7 @@
 
 Takes escalated cases and implementation requests from Support Analysts and Project Managers, investigates the data, and writes, tests and runs SQL Server scripts for data fixes and imports. Backs up and validates every change, asks for peer review on risky scripts, advises requesters on options, documents standard solutions, uses the team's AI tools, and joins the shared on-call rotation. No years are stated; the success plan is "handle routine requests on your own" within six months.
 
-**Gates passed:** remote US; no clearance or citizenship line; not senior; posted range $84,300 to $105,400, above the floor and under the ceiling; not Amazon.
+**Gates passed:** remote US; not senior; posted range $84,300 to $105,400, above the floor and under the ceiling; not Amazon.
 
 ## B) CV Match
 

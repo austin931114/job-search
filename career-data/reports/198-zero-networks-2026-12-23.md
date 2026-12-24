@@ -6,7 +6,7 @@
 **Score:** 3.6/5
 **Decision:** Apply
 **Legitimacy:** High Confidence (confirmed on the employer's own pages on 2026-12-23)
-**Work Auth:** Passes (no citizenship or clearance line)
+**Work Auth:** Not stated in the posting
 **URL:** https://zeronetworks.com/careers/details?uid=F5.778
 **Job number:** F5.778 (Comeet)
 **Location:** Comeet lists "North Carolina, US" with workplace type Remote. Exact wording: "Ideal candidate is based in Charlotte, but we are open to other remote locations." Counted as remote US with Charlotte preferred.
@@ -23,7 +23,7 @@ Confirmed open: triage could not see it because the Comeet board draws its list 
 
 Help customers get value from Zero Networks after purchase: drive usage by segmenting assets and users, run training after procurement, hold regular check-ins, lead technical issues to resolution with support and R&D, build relationships and pass feedback to internal teams. 3+ years in customer success, technical support or a related role, SaaS or information security preferred.
 
-**Gates passed:** remote US (Charlotte preferred); no clearance or citizenship line; title not senior (Comeet's experience-level field says "Senior"; see risks); pay midpoint under $150,000; not Amazon.
+**Gates passed:** remote US (Charlotte preferred); title not senior (Comeet's experience-level field says "Senior"; see risks); pay midpoint under $150,000; not Amazon.
 
 ## B) CV Match
 

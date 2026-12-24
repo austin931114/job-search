@@ -6,7 +6,7 @@
 **Score:** 4.1/5
 **Decision:** Apply
 **Legitimacy:** High Confidence (employer's Ashby board, posted pay, closing date stated)
-**Work Auth:** Passes (no citizenship or clearance line; form asks about work authorization and sponsorship)
+**Work Auth:** Not stated in the posting; the form asks about work authorization and sponsorship
 **URL:** https://jobs.ashbyhq.com/kin/f3ee1362-49aa-4edb-a99a-a9efb7bcdfbc
 **Job number:** f3ee1362-49aa-4edb-a99a-a9efb7bcdfbc (Ashby)
 **Location:** Remote. Non-sales roles may sit in 41 listed states, and VA is on the list (checked 2026-12-22).
@@ -21,7 +21,7 @@
 
 Runs regular QA across Kin's AI agents, builds and deploys new agents, builds dashboards and reports on agent health, designs A/B tests of models, prompts and workflows, and digs into operational metrics. Works daily with RevOps and with Product, Finance and Marketing. Entry level: 0 to 2 years. Tools named: SQL, Looker or Databricks-style reporting, Regal, HubSpot, Bland, telephony.
 
-**Gates passed:** fully remote and VA is an allowed state; no clearance or citizenship line; not senior; the range reaches $80,000.
+**Gates passed:** fully remote and VA is an allowed state; not senior; the range reaches $80,000.
 
 ## B) CV Match
 

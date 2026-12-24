@@ -6,7 +6,7 @@
 **Score:** 3.0/5
 **Decision:** Consider
 **Legitimacy:** High Confidence
-**Work Auth:** Passes (no citizenship, clearance, background check or drug test wording)
+**Work Auth:** Not stated in the posting
 **URL:** https://www.governmentjobs.com/careers/alexandria/jobs/5580589/hris-technician-ii
 **Job number:** 2027-00654
 **Location:** Alexandria, VA (City Hall, 421 King Street, is the employer address). Work model not stated. Longer commute from Aldie.
@@ -21,7 +21,7 @@
 
 Technician level. Supports the Human Resources Information Systems "by performing data entry, processing transactions, and assisting with the maintenance and integrity of human resources data". Generates reports and validates HR data; assists with system testing, data audits and troubleshooting; supports HR staff on system use; works with HRIS analysts and IT on process improvements and upgrades. The posting stresses accuracy under "tight, mandatory timelines", because errors can affect how the city pays employees. Minimum: a two-year degree, three years in organizations with professional staff, related college courses and "familiarity with large systems processing transactions, records and documents that meet compliance standards", or an equivalent combination. No coding test is mentioned.
 
-**Gates passed:** Alexandria is in Northern Virginia; no clearance or citizenship line; not senior; the range reaches $80,000.
+**Gates passed:** Alexandria is in Northern Virginia; not senior; the range reaches $80,000.
 
 ## B) CV Match
 

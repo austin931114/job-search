@@ -6,7 +6,7 @@
 **Score:** 4.0/5
 **Decision:** Apply
 **Legitimacy:** High Confidence
-**Work Auth:** Passes (no ITAR or citizenship wording; a U.S. export control question about sanctioned countries only)
+**Work Auth:** The form has an export control question about sanctioned countries
 **URL:** https://job-boards.greenhouse.io/torcrobotics/jobs/8924000002
 **Job number:** 103063 (Greenhouse 8924000002)
 **Location:** Remote - US
@@ -21,7 +21,7 @@
 
 Designs, builds and supports secure data flows between enterprise systems (HCM, ERP, CRM, IAM), handles integration tickets and incidents, works with vendors, writes API security standards and runbooks, and supports IT automation tooling (Ansible, GitHub). Joins the weekly change board.
 
-**Gates passed:** remote US; no citizenship, clearance or ITAR; level 1; pay $89,600 to $107,500 (reaches $80,000, not above $150,000). Export control question is about Cuba, Iran, North Korea, Syria and occupied Ukraine regions only.
+**Gates passed:** remote US; level 1; pay $89,600 to $107,500 (reaches $80,000, not above $150,000). Export control question is about Cuba, Iran, North Korea, Syria and occupied Ukraine regions only.
 
 ## B) CV Match
 

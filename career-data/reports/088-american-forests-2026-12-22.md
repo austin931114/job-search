@@ -6,7 +6,7 @@
 **Score:** 3.8/5
 **Decision:** Apply
 **Legitimacy:** High Confidence
-**Work Auth:** Passes (no citizenship, clearance or sponsorship line)
+**Work Auth:** Not stated in the posting
 **URL:** https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=f4cdd59b-bdcf-4e58-9e68-112518aa9a0a&ccId=19000101_000003&lang=en_US&jobId=9205323087549_45
 **Job number:** 9205323087549_45 (ADP), external job ID 586773, requisition 1199
 **Location:** Fully remote, US. Up to 5% travel in the US or to headquarters in Washington, DC.
@@ -23,7 +23,7 @@ Note: ADP's job class field says "Senior Manager". The title is not Senior, the 
 
 Lead designer and administrator of the program Airtable account; data quality checks and documentation; integrations with finance and fundraising systems; reconciliation across systems; a future warehouse or lakehouse; staff training and access management. Reports to the VP of Data Science & Innovation, works with DSI engineers. No coding test is mentioned.
 
-**Gates passed:** fully remote US; no citizenship or clearance line; title not senior; $85,000 to $95,000 is above the floor; not Amazon.
+**Gates passed:** fully remote US; title not senior; $85,000 to $95,000 is above the floor; not Amazon.
 
 ## B) CV Match
 

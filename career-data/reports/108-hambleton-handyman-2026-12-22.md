@@ -6,7 +6,7 @@
 **Score:** 3.8/5
 **Decision:** Apply
 **Legitimacy:** High Confidence
-**Work Auth:** Passes (no citizenship or clearance wording)
+**Work Auth:** Not stated in the posting
 **URL:** https://hambletonhandyman.bamboohr.com/careers/95
 **Job number:** 95 (BambooHR opening)
 **Location:** Manassas, VA 20110, full-time office employee, on-site
@@ -21,7 +21,7 @@
 
 Owns the data and communication systems behind daily operations at a home repair company: compiles and publishes weekly performance statistics, builds one-time analyses for leadership and turns repeat questions into standing reports, runs data audits and fixes errors at the source, manages client surveys and system alerts, watches the company phone numbers for spam labels, helps adopt new field-service software, and gives first-line IT support. Tools: Dinomyte, Neon, Zapier, RingCentral. Needs 3+ years in a data analyst, BI or reporting role and experience using AI coding assistants for SQL and code, checking what they produce. Bachelor's preferred.
 
-**Gates passed:** Northern Virginia (Manassas); no clearance or citizenship wording; mid level, not senior; range reaches $80,000; not Amazon.
+**Gates passed:** Northern Virginia (Manassas); mid level, not senior; range reaches $80,000; not Amazon.
 
 ## B) CV Match
 

@@ -6,7 +6,7 @@
 **Score:** 3.6/5
 **Decision:** Apply
 **Legitimacy:** High Confidence
-**Work Auth:** Passes (no citizenship, clearance or public trust line)
+**Work Auth:** Not stated in the posting
 **URL:** https://www.amazon.jobs/en/jobs/10630493/technical-program-manager-aws-availability-product-team
 **Job number:** 10630493
 **Location:** Herndon, VA (building IAD28, Fairfax County), on site. The only location listed. The owner would work from Herndon; no relocation. Travel up to 25%.
@@ -21,7 +21,7 @@
 
 Works with data center engineering operations technicians and product teams: writes Standard Operating Procedures (SOPs, step-by-step work instructions) with subject matter experts, turns them into workflows in Amazon's own tool Boost, observes real work on site (Gemba walks, a lean manufacturing term for going to where the work happens), keeps workflow documents in Smartsheet, and reports adoption numbers in dashboards and Monthly Business Reviews. Also the usual TPM work: risks, escalations, trade-offs, stakeholder updates. The posting does not state a level (no "I" or "II" in the title). No coding test is named; Amazon TPM loops usually test Leadership Principles and program judgment rather than LeetCode.
 
-**Gates passed:** Northern Virginia (Herndon); no clearance or citizenship line; not senior; base reaches $80,000 and is not mostly above $150,000; Amazon allowed by the owner on 2026-12-22, including going over the 2-per-employer cap for this batch.
+**Gates passed:** Northern Virginia (Herndon); not senior; base reaches $80,000 and is not mostly above $150,000; Amazon allowed by the owner on 2026-12-22, including going over the 2-per-employer cap for this batch.
 
 ## B) CV Match (basic qualifications first, as Amazon screens on them)
 

@@ -6,7 +6,7 @@
 **Score:** 4.2/5
 **Decision:** Apply
 **Legitimacy:** High Confidence
-**Work Auth:** ✅ Passes (the posting says nothing about sponsorship)
+**Work Auth:** The posting says nothing about sponsorship
 **URL:** https://jobs.ashbyhq.com/canvas-medical/4e43e06d-0c63-41da-8a17-9d4a14df78ce
 **Job number:** 4e43e06d-0c63-41da-8a17-9d4a14df78ce (Ashby)
 **Location:** Fully remote, United States (company based in San Francisco)
@@ -21,7 +21,7 @@
 
 Front-line technical support for healthcare organizations that build on the Canvas EMR. Investigates tickets from Slack, email and web forms; finds root causes with Sentry, Elastic (ES|QL) and read-only SQL; reads Django, React/TypeScript and GraphQL code with co-pilots; helps developers with the FHIR API and SDK; handles account operations and onboarding setup; writes runbooks. Needs 2+ years in technical support or a "solutions builder" role. No coding test is mentioned.
 
-**Gates passed:** fully remote US; no clearance or citizenship line; not senior; pay $80,000 to $100,000.
+**Gates passed:** fully remote US; not senior; pay $80,000 to $100,000.
 
 ## B) CV Match
 

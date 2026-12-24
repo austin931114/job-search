@@ -6,7 +6,7 @@
 **Score:** 4.1/5
 **Decision:** Apply
 **Legitimacy:** High Confidence (employer's Ashby board, posted pay, named investors)
-**Work Auth:** Passes (no citizenship or clearance line; form has no work authorization question)
+**Work Auth:** Not stated in the posting; the form has no work authorization question
 **URL:** https://jobs.ashbyhq.com/vClusterLabs/3e372ebf-b7d7-4bec-bf9c-3e77f049bbb0
 **Job number:** 3e372ebf-b7d7-4bec-bf9c-3e77f049bbb0 (Ashby)
 **Location:** Remote, United States (remote-first; headquarters San Francisco)
@@ -21,7 +21,7 @@
 
 Own the People team's AI skills, agents and tools; build candidate-experience automations on Cloudflare Workers tied to Ashby; automate onboarding across Rippling, Notion, Slack and Google Workspace; build leadership dashboards and attrition and time-to-fill forecasts; build an HR answer Slack bot grounded in the handbook. 2+ years building automations and internal tools. Works with the VP of People.
 
-**Gates passed:** remote US; no clearance or citizenship line; not senior; $90K to $130K; not Amazon.
+**Gates passed:** remote US; not senior; $90K to $130K; not Amazon.
 
 ## B) CV Match
 

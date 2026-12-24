@@ -6,7 +6,7 @@
 **Score:** 3.2/5
 **Decision:** Consider (the owner chose to apply to the Consider jobs on 2026-12-23)
 **Legitimacy:** High Confidence
-**Work Auth:** Passes (no citizenship, clearance or sponsorship line)
+**Work Auth:** Not stated in the posting
 **URL:** https://jobs.cambiumlearning.com/jobs/customer-support/remote/lifecycle-customer-success-manager/REQ-4738
 **Job number:** REQ-4738
 **Location:** "USA, Remote". Passes the location rule. Remote First company; needs cable or fiber broadband and camera on in meetings. No travel stated.
@@ -21,7 +21,7 @@
 
 Primary contact for new school and district customers during a set onboarding period: goal setting, success plans, implementation timelines, coordinating Professional Learning, Support, Operations and Sales, then a handoff to the Account Executive. After the handoff: quarterly usage checks, adoption analysis, usage reports, impact review decks and renewal materials for the Account Executive. Also schedules training sessions from a shared inbox and keeps records in Salesforce. Mid level: 3+ years. No coding test. Interviews are on video, and notes or AI tools during interviews are not allowed without written approval.
 
-**Gates passed:** fully remote US; no clearance or citizenship line; not senior; pay not posted, so no pay gate applies.
+**Gates passed:** fully remote US; not senior; pay not posted, so no pay gate applies.
 
 ## B) CV Match
 

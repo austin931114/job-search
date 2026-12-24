@@ -6,7 +6,7 @@
 **Score:** 3.8/5
 **Decision:** Apply (check pay and remote states early)
 **Legitimacy:** High Confidence
-**Work Auth:** Passes (the posting says nothing about sponsorship)
+**Work Auth:** The posting says nothing about sponsorship
 **URL:** https://elliottdavis.wd5.myworkdayjobs.com/en-US/ED/job/Greenville-SC/Associate-Data-Engineer_R1237
 **Job number:** R1237 (Workday)
 **Location:** "US Remote" is one of 8 listed locations (the others are offices in SC, NC and TN). The posting does not list allowed remote states and does not name Virginia; it carries a #LI-HYBRID tag.
@@ -21,7 +21,7 @@
 
 Builds and tests pipelines from ERP, CRM, APIs, flat files and databases into cloud warehouses and lakehouses; writes SQL and Python transformations; helps build fact and dimension models; writes data quality checks and reconciles against sources; documents pipelines; joins client working sessions. Uses AI coding tools. Works toward a cloud or data certification. No coding test is mentioned, but expect SQL questions ("queries you can explain line by line").
 
-**Gates passed:** US Remote is listed; no clearance or citizenship line; associate level; pay not posted (no ceiling problem).
+**Gates passed:** US Remote is listed; associate level; pay not posted (no ceiling problem).
 
 ## B) CV Match
 

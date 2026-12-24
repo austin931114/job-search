@@ -6,7 +6,7 @@
 **Score:** 3.5/5
 **Decision:** Apply (on the bar; pay not posted and may be low)
 **Legitimacy:** High Confidence
-**Work Auth:** ➖ Not stated (no citizenship or clearance line)
+**Work Auth:** Not stated in the posting
 **URL:** https://solen-software-group.breezy.hr/p/3e0823d67f0b-customer-success-representative
 **Job number:** Breezy 3e0823d67f0b
 **Location:** "Fully remote, within chosen location(s)": United States or Canada. "Travel occasionally to customer sites and industry conferences."
@@ -21,7 +21,7 @@
 
 First point of contact for transit agency customers: diagnose problems, resolve or escalate with well-documented tickets, keep customers informed, lead implementation of new modules (mostly by video), train staff from system administrators to supervisors, test new releases, write how-to guides and short training videos, and pass feedback to product. Self-managed, work from home. Entry to mid level. No coding test.
 
-**Gates passed:** fully remote US; no clearance or citizenship line; not senior. Pay not posted, so the $80,000 floor cannot be checked.
+**Gates passed:** fully remote US; not senior. Pay not posted, so the $80,000 floor cannot be checked.
 
 ## B) CV Match
 

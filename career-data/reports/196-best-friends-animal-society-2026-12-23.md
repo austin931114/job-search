@@ -6,7 +6,7 @@
 **Score:** 3.6/5
 **Decision:** Apply
 **Legitimacy:** High Confidence
-**Work Auth:** Passes (no citizenship or clearance line; the posting asks for work authorization that needs no sponsorship now or later)
+**Work Auth:** The posting asks for work authorization that needs no sponsorship now or later
 **URL:** https://bestfriends.org/careers/job-posting/national-operations-data-analyst-jr101388
 **Job number:** JR101388
 **Location:** Remote; all duties must be done in the continental US. Travel up to 15% with overnight stays. Passes the location rule.
@@ -21,7 +21,7 @@
 
 The lifesaving centers' main resource for data quality and operational insight. Audits data entered in national shelter systems and fixes root causes, owns data entry standards and drop-down value lists, acts as the operations liaison to the Data Engineering team, builds dashboards and automated reports, analyzes intake, length of stay, adoptions and capacity across locations, builds forecasting tools, and backs up the shelter software administrator and help desk. Reports to the Sr. Manager, National Operations. Entry to mid level.
 
-**Gates passed:** fully remote US; no clearance or citizenship line; not senior (Analyst title); not Amazon or AWS; the posted range reaches $80,000 and is far below $150,000.
+**Gates passed:** fully remote US; not senior (Analyst title); not Amazon or AWS; the posted range reaches $80,000 and is far below $150,000.
 
 ## B) CV Match
 

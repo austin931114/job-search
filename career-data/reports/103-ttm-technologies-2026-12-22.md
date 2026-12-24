@@ -6,7 +6,7 @@
 **Score:** 3.6/5
 **Decision:** Apply
 **Legitimacy:** High Confidence
-**Work Auth:** Passes. ITAR wording: access to ITAR product and data is "restricted to only US Citizens and US Permanent Residents". No clearance wording.
+**Work Auth:** The posting says access to ITAR product and data is "restricted to only US Citizens and US Permanent Residents"
 **URL:** https://ttmtech.wd5.myworkdayjobs.com/en-US/jobs/job/Sterling-VA/Procurement-Buyer_R19761
 **Job number:** R19761
 **Location:** Sterling, VA (Loudoun County), office inside a manufacturing plant, on-site. Short drive from Aldie.
@@ -21,7 +21,7 @@
 
 Supports the buyers at TTM's Sterling plant (printed circuit boards and RF parts): confirms purchase orders (POs) with suppliers, chases open orders, matches shipments to POs with Receiving, works invoice and price mismatches with Accounting, keeps vendor, part number and pricing records clean in the ERP system, and runs reports on open orders, vendor performance and PO aging. Needs intermediate Excel and a basic grasp of purchasing and accounts payable. ERP experience (Oracle, SAP, Epicor) preferred. No years stated. ISO/AS9100 quality rules apply (AS9100 is the aerospace quality standard).
 
-**Gates passed:** Northern Virginia; ITAR limited to citizens and permanent residents (passes); no clearance; not senior; range reaches $80,000 and is not mostly above $150,000; not Amazon.
+**Gates passed:** Northern Virginia; not senior; range reaches $80,000 and is not mostly above $150,000; not Amazon.
 
 ## B) CV Match
 

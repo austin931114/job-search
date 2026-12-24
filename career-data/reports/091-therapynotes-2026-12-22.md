@@ -6,7 +6,7 @@
 **Score:** 3.8/5
 **Decision:** Apply
 **Legitimacy:** High Confidence
-**Work Auth:** Passes (asks for US work authorization without sponsorship; no citizenship or clearance line)
+**Work Auth:** The posting asks for US work authorization without sponsorship
 **URL:** https://apply.workable.com/j/E280D07E6D
 **Job number:** E280D07E6D (Workable)
 **Location:** Remote (#LI-Remote), listed under Philadelphia, PA. The form lists the places it cannot hire from (AK, CA, HI, MN, MT, ND, OK, PR, DC, WA, WY). Virginia is allowed. Must live in the US.
@@ -21,7 +21,7 @@
 
 Run and improve TherapyNotes' Azure platform: compute, storage, networking, backup and recovery, patching, cost and incidents, all as Infrastructure as Code (Terraform/OpenTofu with Spacelift, Packer, Ansible). Windows Server and RHEL; AKS; Datadog. 3+ years in cloud, systems, platform, SRE, DevOps or software engineering. On-call support. HIPAA environment.
 
-**Gates passed:** remote US with Virginia allowed; no clearance or citizenship line; title not senior; $110K to $130K; not Amazon.
+**Gates passed:** remote US with Virginia allowed; title not senior; $110K to $130K; not Amazon.
 
 ## B) CV Match
 

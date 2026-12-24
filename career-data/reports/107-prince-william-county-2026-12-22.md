@@ -6,7 +6,7 @@
 **Score:** 3.7/5
 **Decision:** Apply
 **Legitimacy:** High Confidence
-**Work Auth:** ➖ Not stated (no citizenship or clearance line). Background check with criminal and credit history.
+**Work Auth:** Not stated in the posting. Background check with criminal and credit history
 **URL:** https://www.governmentjobs.com/careers/pwcgov/jobs/5585758/it-analyst
 **Job number:** 202611035 (governmentjobs.com job 5585758), grade C42
 **Location:** Woodbridge, VA (Prince William County), hybrid telework eligible; "This is not a remote position." Longer commute from Aldie, no penalty.
@@ -21,7 +21,7 @@
 
 Supports Oracle Workforce Management across the "Hire to Retire" lifecycle with two senior IT analysts: writes and maintains complex reports, tests, gives tier-3 support to county staff, audits user accounts, and pulls data for FOIA (public records) requests. Mid level. No coding test is mentioned. Standard 37.5-hour week with occasional after-hours work.
 
-**Gates passed:** Prince William County is in Northern Virginia; no clearance or citizenship line; not senior; hiring range $83,272.80 to $112,663.20.
+**Gates passed:** Prince William County is in Northern Virginia; not senior; hiring range $83,272.80 to $112,663.20.
 
 ## B) CV Match
 
