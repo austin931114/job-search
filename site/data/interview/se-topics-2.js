@@ -50,6 +50,8 @@
       ],
       q: "A customer clicks Buy. How does that order get into a dashboard, and what do you check if it is missing?",
       a: "The browser sends a request to the shop's API. The API checks who the user is and what they sent, and then writes the order into a database. That's the moment when the order is real. The dashboard usually doesn't read that database, because big reports would slow the shop down. So the order gets copied. Either a job copies new rows every few minutes or hours, or the app sends an event to a queue, and another program loads it within seconds. In the warehouse the data is cleaned and joined, and the dashboard reads the result. If the order is missing, I walk the same path. Is it in the shop's database? Did the copy run? Was the row rejected on the way? Is the dashboard showing an old saved result? And I'd ask the customer one more thing: how fresh does it have to be? Five minutes is cheap. Five seconds is a different system, and somebody has to pay for it.",
+      short: "The browser sends the order to the shop's API, which checks it and writes it to a database. The dashboard doesn't read that database, so a job, or an event on a queue, copies it to a warehouse, where it's cleaned and joined. If it's missing, I walk the same path: is it in the database, did the copy run, was the row rejected, or is the dashboard showing an old saved result?",
+      points: ["**The write.** Browser to the shop's API, which checks it and writes it to a database.", "**The copy.** A job every few minutes, or an event on a queue within seconds.", "**The warehouse.** Data is cleaned and joined, and the dashboard reads the result.", "**Walk the path.** In the database? Copy ran? Row rejected? An old saved result?", "**Ask about freshness.** Five minutes is cheap; five seconds is a different system."],
       basis: "know",
       s: "gl_peer dbx_pdf tally"
     },
@@ -58,6 +60,7 @@
       group: "tech",
       imp: "more",
       title: "Coding on messy data",
+      why: "At least 14 of 45 forward deployed reports have live or timed coding, and Databricks prints live coding for solutions engineers and architects. [[tally dbx_post dbx_arch]] The questions are part of the task: a Cresta candidate had working code in 30 minutes and was turned down, because the task called for questions and a comparison of options first. [[cresta]]",
       terms: ["live-coding", "clarifying-question", "happy-path", "edge-case", "pagination", "set-lookup"],
       see: "support#t-r-code devops#t-coding web#t-code-write linux#t-textlogs coding#t-classes web#t-code-js",
       what: "You get 30 to 60 minutes for something practical: read a file, call an API, clean and join records, count something. It is common for forward deployed engineers. For solutions engineers it depends on the company, so ask.",
@@ -105,6 +108,8 @@
       ],
       q: "What do you ask before you write any code?",
       a: "I ask only what would change the code. First, the goal: \"Who uses the result, and what do they do with it?\" It sounds slow, but it often tells me which mistakes matter. Then the data. \"Can an id be missing or repeated? Which record wins, the newest or the first? Are the dates all in one format?\" Then the size. \"Is this a thousand rows or a hundred million?\" Then the rules of the round: may I look things up, and are AI tools allowed? That takes two minutes. After that I say my plan and one alternative. \"I could sort first and take the last row for each customer. I'd rather go through once with a dictionary, because it's simpler and it needs one pass. Is that fine for you?\" Then I write the smallest version, run it on three rows, and only then make it better. If I run out of time, there's still something that works, and I can say what's missing.",
+      short: "I ask only what would change the code, starting with the goal: who uses the result, and what do they do with it? Then the data: can an id be missing or repeated, which record wins, and are the dates in one format? Then the size, and the rules: may I look things up, and are AI tools allowed? Then I say my plan and one alternative.",
+      points: ["**The goal.** Who uses the result, and what they do with it.", "**The data.** Missing or repeated ids, which record wins, one date format?", "**Size and rules.** A thousand rows or a hundred million; lookups and AI tools allowed?", "**Plan and alternative.** Say your approach and one other, and why you pick yours.", "**Small first.** Write the smallest version, run it on three rows, then improve."],
       basis: "know",
       s: "cresta pal_code",
       deep: [

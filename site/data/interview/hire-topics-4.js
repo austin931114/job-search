@@ -232,6 +232,7 @@
       group: "agency",
       imp: "more",
       title: "What personal data to share, and when",
+      why: "Every agency call touches personal data, and job scams are large and growing: the FBI logged 24,688 employment scam complaints with $362.9 million in losses in 2025. [[ic3_2025]] Knowing what a real agency needs at each step is how you spot a fake one.",
       what: "Before an offer, a real agency needs your resume, contact details, a yes or no on work authorization and sponsorship, your rate, your availability and interview times. Some client systems also want identifiers for their duplicate checks, such as a date of birth or part of a national ID number, in a format each client sets. [[beeline_dup]] Your full Social Security number, ID copies and bank details belong to onboarding, after you accept an offer, through the agency's secure portal. The usual exception is a background check before an offer: it comes with a consent form and runs through a secure portal, as Kforce, for one, explains. [[kforce_fraud]] JPMorgan Chase's onboarding form for contractors, for example, asks for the full date of birth and Social Security number, and the agency files it after the offer is accepted. [[jpmc]] Job scams are large and growing: the FBI logged 24,688 employment scam complaints with $362.9 million in losses in 2025, up from 20,044 and $264.2 million in 2024. [[ic3_2025]]",
       table: {
         head: ["Step", "Share", "Don't share yet"],

@@ -123,6 +123,7 @@ In order of importance:
 - More important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`: the likely build exercise on scanner findings.
 - More important: [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api`: REST APIs, JSON and webhooks are required.
 - More important: [SQL](../../site/subject.html?id=sql) `sql`: SQL is required with the APIs.
+- More important: [Vulnerability management: EPSS, VEX, scanners and ASPM](../../site/subject.html?id=vuln) `vuln`: the posting names SAST, DAST, SCA, CSPM, ASPM and remediation SLAs; it covers what an ASPM platform does with findings from many scanners, what CSPM checks, and ranking with KEV, EPSS and CVSS.
 - More important: [Agents that act, and their limits](../../site/subject.html?id=agents) `agents`: triage assistants and remediation workflows are named duties.
 - More important: [Does the AI work? Test sets and graders](../../site/subject.html?id=aieval) `aieval`: judgment about AI limits and checking outputs is required.
 - More important: [AI at work: use cases, value and rules](../../site/subject.html?id=ai-biz) `ai-biz`: building customer-specific AI use cases and protecting customer data when using AI tools are named; when an LLM is the wrong tool, and what a risky use needs reviewed.
@@ -154,9 +155,7 @@ In order of importance:
 - Less important: [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay`: pay is not posted and the form did not ask; ask for the range first.
 - Less important: [Thank-you notes and follow-up](../../site/subject.html?id=hire-follow) `hire-follow`: candidates report slow or missing replies from HR, and one 2026 process ended with no formal response ([8]).
 
-Missing from the site:
-- ASPM and CSPM: what an application security posture platform does with findings from many scanners (remove duplicates, link each finding to an asset and an owner, rank by business context), and what cloud posture tools check. The `pipeline` subject's DevSecOps topic covers SAST, DAST, dependency and container scanning from GitLab's side, and `ind-sec` gives ArmorCode's pitch in one sentence; no page mentions ASPM or CSPM.
-- EPSS (the chance a flaw will be exploited) and where it fits beside KEV and CVSS when ranking findings. Narrowed 2026-12-23: `ind-sec` now covers CVSS, CISA's KEV catalog with its due dates, remediation SLAs by severity, and a practice question on ranking 2,000 findings; no page mentions EPSS.
+Missing from the site: none.
 
 ## Gaps and how to answer them (Less important)
 

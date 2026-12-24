@@ -1001,6 +1001,11 @@ window.GUIDE = (window.GUIDE || []).concat([
      "title": "SAP Open Catalog Interface (OCI) 5.0, read 2026-12-23",
      "url": "https://help.sap.com/doc/srm/1.0/en-US/attachments/3362936504/OCI_50_EN20130121.pdf",
      "why": "Return URL (HOOK_URL), items returned by HTML form as shopping cart items"
+    },
+    {
+     "title": "Pave Help Center: Connect Carta, read 2026-12-23",
+     "url": "https://support.pave.com/articles/connect-carta-fYfL4fi0i8",
+     "why": "Equity comes from two Carta reports uploaded by hand"
     }
    ]
   },
@@ -1759,6 +1764,11 @@ window.GUIDE = (window.GUIDE || []).concat([
      "title": "Cordance: Onboarding Specialist (posting), read 2026-12-23 (saved copy)",
      "url": "https://job-boards.greenhouse.io/cordance/jobs/5513675008",
      "why": "Names Asana, Jira and Monday.com"
+    },
+    {
+     "title": "Smartsheet Help: Reference data from other sheets, read 2026-12-23",
+     "url": "https://help.smartsheet.com/articles/2476606-formulas-reference-data-from-other-sheets",
+     "why": "Cross-sheet formulas do not trigger actions that change the sheet"
     }
    ]
   },
@@ -3629,6 +3639,11 @@ window.GUIDE = (window.GUIDE || []).concat([
      "title": "GTM Engineer, temporary (Lattice posting), read 2026-12-23",
      "url": "https://lattice.com/job?gh_jid=8979936002",
      "why": "Forecast risk analysis and executive business reviews to automate; Gong preferred (saved copy)"
+    },
+    {
+     "title": "About recording consent (Gong), read 2026-12-23",
+     "url": "https://help.gong.io/docs/about-recording-consent",
+     "why": "Whose consent a recording needs"
     }
    ]
   },
@@ -7360,6 +7375,16 @@ window.GUIDE = (window.GUIDE || []).concat([
      "title": "Dune: Changelog, read 2026-12-23",
      "url": "https://dune.com/docs/changelog.md",
      "why": "the Datashare status page section (February 2026), table health in the app (November 2026) and the 5-minute Databricks default (October 2026)"
+    },
+    {
+     "title": "Snowflake: Service Consumption Table, effective 2026-12-18, read 2026-12-23",
+     "url": "https://www.snowflake.com/legal-files/CreditConsumptionTable.pdf",
+     "why": "AI credits per million tokens: 1.62 for AI_CLASSIFY"
+    },
+    {
+     "title": "Snowflake: Cortex pricing, read 2026-12-23",
+     "url": "https://docs.snowflake.com/en/user-guide/snowflake-cortex/pricing",
+     "why": "An AI credit costs $2.00 with global routing and $2.20 with regional routing"
     }
    ]
   },
@@ -8366,6 +8391,11 @@ window.GUIDE = (window.GUIDE || []).concat([
      "title": "Acquia: Cloud Financial Analyst (FinOps) posting, read 2026-12-22",
      "url": "https://job-boards.greenhouse.io/acquia/jobs/8488139",
      "why": "Domo and CloudZero dashboards as the single source of truth for cloud cost; Domo named, SQL a plus"
+    },
+    {
+     "title": "ThoughtSpot documentation: AgentQL (version 26.12.0.cl), read 2026-12-23",
+     "url": "https://docs.thoughtspot.com/cloud/26.12.0.cl/agentql",
+     "why": "Search tokens for simple questions, AgentQL for complex ones"
     }
    ]
   },
@@ -9063,6 +9093,11 @@ window.GUIDE = (window.GUIDE || []).concat([
      "title": "IRS: Instructions for Forms 1094-C and 1095-C (2026), read 2026-12-23",
      "url": "https://www.irs.gov/instructions/i109495c",
      "why": "Post the notice by 2027-03-02 and send a requested form by 2027-02-01 or within 30 days of the request, whichever is later"
+    },
+    {
+     "title": "45 CFR 162.925 (Cornell Legal Information Institute), read 2026-12-23",
+     "url": "https://www.law.cornell.edu/cfr/text/45/162.925",
+     "why": "Health plans must accept standard transactions"
     }
    ]
   },
