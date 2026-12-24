@@ -36,12 +36,13 @@
   var IX = null;
   function index() {
     if (IX && IX.s === window.SUBJECTS && IX.m === window.MOVED && IX.a === window.ASKED) return IX;
-    IX = { s: window.SUBJECTS, m: window.MOVED, a: window.ASKED, topicOf: {}, read: {}, deeper: {}, asked: {}, lists: {} };
+    IX = { s: window.SUBJECTS, m: window.MOVED, a: window.ASKED, topicOf: {}, read: {}, deeper: {}, cases: {}, caseOf: {}, asked: {}, lists: {} };
     var all = flat((window.SUBJECTS || []).map(function (g) { return g.list; }));
-    ['read', 'deeper'].forEach(function (f) {
+    ['read', 'deeper', 'cases'].forEach(function (f) {
+      var of = f === 'cases' ? IX.caseOf : IX.topicOf;
       all.forEach(function (s) {
         var id = movedTopic(s.id), l = IX[f][id] = IX[f][id] || [];
-        split(s[f]).map(moved).forEach(function (r) { if (!own(IX.topicOf, r)) { IX.topicOf[r] = id; l.push(r); } });
+        split(s[f]).map(moved).forEach(function (r) { if (!own(of, r)) { of[r] = id; l.push(r); } });
       });
     });
     var q = (window.ASKED || {}).q || {};
@@ -53,7 +54,9 @@
     return IX;
   }
   function asked(ref) { return index().asked[ref] || { ask: '', also: [], n: 0, src: [] }; }
-  function topicOf(ref) { return index().topicOf[moved(ref)] || ''; }
+  // The topic of a question or of a task.
+  function topicOf(ref) { ref = moved(ref); return index().topicOf[ref] || index().caseOf[ref] || ''; }
+  function isTask(ref) { return own(index().caseOf, ref); }
   // How important the site calls a part: a topic has a tag, a pattern counts as More important, and so does a section to read.
   function impOf(ref) {
     var p = place(ref), t = p && p[2];
@@ -74,14 +77,16 @@
     var texts = Object.keys(want).sort(function (a, b) { return at[a] - at[b]; });
     return texts.concat(P().kinds(['terms', 'diagrams', 'media']), window.Sections ? [] : ['sections.js'], window.InterviewGuide ? [] : ['interview.js']);
   }
-  // load(refs, cb): one load at a time, so that no file runs twice. fetchFiles skips the files that are there already.
+  // load(refs, cb), for questions and tasks: one load at a time, so that no file runs twice. fetchFiles skips the files that
+  // are there already.
   var waiting = [], busy = false;
-  function load(refs, cb) { waiting.push([refs, cb]); if (!busy) nextLoad(); }
+  function load(refs, cb) { queue(files(refs), cb); }
+  function queue(list, cb) { waiting.push([list, cb]); if (!busy) nextLoad(); }
   function nextLoad() {
     var x = waiting.shift();
     if (!x) return;
     busy = true;
-    P().fetchFiles(files(x[0]), function () { window.GLOSSARY_ALL = window.GLOSSARY || []; busy = false; if (x[1]) x[1](); if (!busy) nextLoad(); });
+    P().fetchFiles(x[0], function () { window.GLOSSARY_ALL = window.GLOSSARY || []; busy = false; if (x[1]) x[1](); if (!busy) nextLoad(); });
   }
   // ready(fn, opts): Prep.ready with what every page of the engine needs: the map, the plan, asked.js, the employer card of the
   // plan in the address, and the answer log of all devices. opts: need, more and gloss as in Prep.ready.
@@ -204,7 +209,7 @@
   var MISTAKE = 'Common mistake', EMPTY = { short: '', points: [], trap: [], trapName: MISTAKE, next: [], deep: '', media: '', sources: '' };
   function q(ref, o) {
     ref = moved(ref);
-    var id = topicOf(ref), s = id && M().subject(id), p = place(ref), a = asked(ref), x = null, c = count(ref, o);
+    var id = isTask(ref) ? '' : topicOf(ref), s = id && M().subject(id), p = place(ref), a = asked(ref), x = null, c = count(ref, o);
     if (!s) return null;
     var out = { ref: ref, topic: id, topicName: s.name, title: plain(p ? p[0] : ref).replace(/^Follow-up chains?: /, '').split(': ')[0], n: c.n, freq: c.freq, freqText: FREQ[c.freq], also: a.also, src: a.src, imp: impOf(ref) };
     function get(k, f) { Object.defineProperty(out, k, { enumerable: true, get: f }); }
@@ -232,8 +237,89 @@
     most = all.filter(function (r) { return asked(r).n || (read.indexOf(r) >= 0 && impOf(r) === 'more'); });
     if (!most.length) most = read.length ? read : all;
     function byN(l) { return sorted(l, function (a, b) { return asked(b).n - asked(a).n; }); }
-    return { id: id, name: s.name, can: s.can || '', group: (g && g.name) || '', core: byN(most), extra: byN(all.filter(function (r) { return most.indexOf(r) < 0; })), tasks: split(k.ex).length, quiz: split(k.q).length, words: split(k.term).length };
+    return { id: id, name: s.name, can: s.can || '', group: (g && g.name) || '', core: byN(most), extra: byN(all.filter(function (r) { return most.indexOf(r) < 0; })), cases: index().cases[id] || [], tasks: split(k.ex).length, quiz: split(k.q).length, words: split(k.term).length };
   }
+
+  // ------------------------------------------------------------ tasks: the cases of the guides, by their ref ("network#nsc-17")
+  var KINDS = { fault: 'Find the cause', role: 'Answer the customer', design: 'Design a solution', write: 'Write it yourself' };
+  function kindOf(ref) { var g = ref.split('#'); return g[0] === 'incident' || g[0] === 'se' ? 'role' : g[0] === 'design' ? 'design' : g[0] === 'devops' && /^(wr|sc)-/.test(g[1]) ? 'write' : 'fault'; }
+  function command(c) {
+    c = String(c);
+    if (/^(EC2 console|CloudTrail|CloudWatch|Browser:|Phone:)/.test(c)) return '<b>' + P().esc(c) + '</b>';
+    return c.length <= 28 ? '<code>' + P().esc(c) + '</code>' : '<code class="long">' + c.split(' ').map(function (w) { return w.length > 1 && w.length <= 34 ? '<span>' + P().esc(w) + '</span>' : P().esc(w); }).join(' ') + '</code>';
+  }
+  // task(ref): title, says, first (what to ask first), example, steps, fix and tell are HTML. sim: open the steps one by one.
+  // stepsName, fixName and tellName are the titles for these parts. loaded says whether the texts are there.
+  function task(ref) {
+    ref = moved(ref);
+    var id = index().caseOf[ref], g = ref.split('#'), G = (window.INTERVIEW || {})[g[0]], p = (window.PLACES || {})[ref], k = kindOf(ref);
+    if (!id) return null;
+    var x = window.InterviewGuide && G && (G.scenarios || []).filter(function (s) { return s.id === g[1]; })[0];
+    var o = { ref: ref, topic: id, topicName: M().subject(id).name, kind: k, kindName: KINDS[k], title: P().fmt(x ? x.title : p ? p[0] : ref), loaded: !!x, sim: !!(x && x.sim), says: '', first: '', example: '', steps: [], fix: '', tell: '', sources: '' };
+    if (!x) return o;
+    var page = { mixed: true, order: [], number: {}, place: spot }, pen = window.InterviewGuide.pen(G, page), L = G.labels || {};
+    function txt(s) { return s ? links(noCites(pen.txt(s))) : ''; }
+    function pre(s) { return s ? '<pre><code>' + P().esc(s) + '</code></pre>' : ''; }
+    o.says = P().fmt(x.says); o.first = txt(x.first); o.fix = txt(x.fix); o.tell = txt(x.tell);
+    o.example = x.ex ? '<h3>' + P().fmt(x.ex.label) + '</h3>' + pre(x.ex.code) : '';
+    o.steps = x.steps.map(function (s) { return typeof s === 'string' ? { 'do': txt(s), cmd: '', code: '', tells: '' } : { 'do': txt(s['do']), cmd: s.cmd ? command(s.cmd) : '', code: pre(s.code), tells: txt(s.tells) }; });
+    o.stepsName = L.steps || 'Order of checks'; o.fixName = (L.fix || 'Then').replace(/:$/, ''); o.tellName = (L.tell || 'Tell the customer').replace(/:$/, '');
+    if (x.s) pen.cite(x.s);
+    o.sources = sourceList(page.order);
+    return o;
+  }
+  // tasks(x): the refs of a page of tasks, for the same x as href['case']. A set of a plan gives at most 3, the topics in turn.
+  // A kind gives n (or all), the ones not done yet first, the topics in turn.
+  function tasks(x) {
+    var ids = x.topic ? [].concat(x.topic) : x.set ? uniq(((setOf(x.plan.o || x.plan, x.set) || {}).refs || []).map(topicOf)) : flat((window.SUBJECTS || []).map(function (g) { return g.list.map(function (s) { return s.id; }); }));
+    if (x.id) return isTask(moved(x.id)) ? [moved(x.id)] : [];
+    var by = uniq(ids.map(movedTopic)).map(function (id) { return (index().cases[id] || []).filter(function (r) { return !x.kind || kindOf(r) === x.kind; }); });
+    if (x.topic) return flat(by);
+    by = SP().turns(by.filter(function (l) { return l.length; }));
+    if (!x.set) by = sorted(by, function (a, b) { return (state(a) === 'got') - (state(b) === 'got'); });
+    return x.set ? by.slice(0, 3) : x.n ? by.slice(0, x.n) : by;
+  }
+
+  // ------------------------------------------------------------ the short items of a topic
+  // They stand in the lists practice, symptoms, commands, drill and ideas of the guides. Each has at: the id of its topic, or
+  // same: the ref of a question that says the same already. Items without at, or with same, are left out.
+  // more(id): short [{ q, a }], see [{ see, check, do }], cmds [{ c, m, q }], say [{ q, c, m }] and ideas [{ t, d }], all HTML, the
+  // important ones first. text is the plain text of an item's first field. sayName is the title for say.
+  function more(id) {
+    id = movedTopic(id);
+    var out = { short: [], see: [], cmds: [], say: [], ideas: [], sayName: 'Say the command', sources: '' }, page = { mixed: true, order: [], number: {}, place: spot }, all = window.INTERVIEW || {}, sql = 0, bare = 0;
+    if (!window.InterviewGuide) return out;
+    Object.keys(all).forEach(function (g) {
+      var G = all[g], pen = window.InterviewGuide.pen(G, page);
+      function txt(s) { return s ? links(noCites(pen.txt(s))) : ''; }
+      function each(list, to, f) {
+        (list || []).forEach(function (x) {
+          if (x.same || !split([].concat(x.at || []).join(' ')).some(function (t) { return movedTopic(t) === id; })) return;
+          var o = f(x); o.imp = x.imp; o.text = plain(x.q || x.see || x.c || x.t);
+          if (x.s) pen.cite(x.s);
+          out[to].push(o);
+        });
+      }
+      each(G.practice, 'short', function (x) { return { q: P().fmt(x.q), a: txt(x.a) }; });
+      each(G.symptoms, 'see', function (x) { return { see: P().fmt(x.see), check: txt(x.check), 'do': x['do'] ? txt(x['do']) : x.cmd ? command(x.cmd) : '' }; });
+      (G.commands || []).forEach(function (c) { each(c.rows, 'cmds', function (x) { return { c: command(x.c), m: txt(x.m), q: P().fmt(c.q) }; }); });
+      (G.drill || []).forEach(function (d) { each(d.rows, 'say', function (x) { if (!x.c) bare++; if (/query/i.test(d.title)) sql++; return { q: P().fmt(x.q), c: [].concat(x.c || []).map(command).join('<br>'), m: txt(x.m) }; }); });
+      each(G.ideas, 'ideas', function (x) { return { t: P().fmt(x.t), d: txt(x.d) }; });
+    });
+    ['short', 'see', 'cmds', 'say', 'ideas'].forEach(function (k) { out[k] = sorted(out[k], function (a, b) { return (b.imp === 'more') - (a.imp === 'more'); }); });
+    if (bare) out.sayName = 'Say it in one sentence'; else if (sql && sql === out.say.length) out.sayName = 'Write the query';
+    out.sources = sourceList(page.order);
+    return out;
+  }
+  // The files that hold the short items of a topic: from asked.js (more), or else the review and practice files of its guides.
+  function moreFiles(id) {
+    id = movedTopic(id);
+    var known = (window.ASKED || {}).more, t = topic(id), guides = {};
+    if (known) return split(known[id]).map(function (f) { return 'data/interview/' + f + '.js'; });
+    if (t) t.core.concat(t.extra, t.cases).forEach(function (r) { if (r.indexOf('#') > 0) guides[r.split('#')[0]] = true; });
+    return P().kinds(['interview']).filter(function (f) { var m = /interview\/([a-z]+)-(\w+)/.exec(f); return guides[m[1]] && (m[1] === 'industry' || /sources|review|practice|cases/.test(m[2])); });
+  }
+  function loadMore(id, cb) { queue(files([]).concat(moreFiles(id)), cb); }
 
   // ------------------------------------------------------------ the questions of one interview
   function key(o) { return SP().key(o); }
@@ -329,11 +415,16 @@
   function setDone(o, num) { var s = setOf(o, num); return !!s && s.done; }
 
   // ------------------------------------------------------------ ratings
+  // state, rate and last work for questions and for tasks. due gives questions only.
   var SAID = null;
   function useLog(log) {
     var by = window.Learn.said(log || P().load().log || [], P().load().said);
     SAID = {};
     Object.keys(by).forEach(function (k) { note(refOf(k), by[k][by[k].length - 1]); });
+    var done = (P().load().scen || {}).items || {};
+    function result(id, x) { if (id && id.indexOf('#') > 0 && isTask(moved(id))) note(moved(id), { r: x.got >= x.max ? 'got' : 'missed', at: x.at }); }
+    Object.keys(done).forEach(function (id) { result(id, done[id]); });
+    (log || P().load().log || []).forEach(function (e) { if (e && e.kind === 'scen') result(e.id, e); });
     return SAID;
   }
   function note(ref, x) { var at = new Date(x.at).getTime(), had = SAID[ref]; if (!had || at >= had.at) SAID[ref] = { r: x.r, at: at }; }
@@ -341,17 +432,18 @@
   function state(ref) { var x = last(ref); return !x ? 'new' : x.r === 'got' ? 'got' : 'again'; }
   function rate(ref, r, more) {
     ref = moved(ref);
-    var e = { kind: 'say', id: keyOf(ref), rate: r === 'got' ? 'got' : 'missed' }, k;
+    var good = r === 'got' ? 1 : 0, e = isTask(ref) ? { kind: 'scen', id: ref, type: kindOf(ref), topic: topicOf(ref), got: good, max: 1, rate: good ? 'got' : 'missed' } : { kind: 'say', id: keyOf(ref), rate: good ? 'got' : 'missed' }, k;
     for (k in more || {}) if (own(more, k) && !own(e, k)) e[k] = more[k];
     if (!SAID) useLog();
     note(ref, { r: e.rate, at: P().record(e).at });
+    if (e.kind === 'scen') P().update(function (s) { s.scen = s.scen || { items: {}, drafts: {} }; (s.scen.items = s.scen.items || {})[ref] = { got: good, max: 1, at: P().today() }; });
   }
   // The questions to repeat now: rated Not yet at least 10 minutes ago, the longest wait first.
   var WAIT = 10 * 60000;
   function due(now) {
     now = now || Date.now();
     if (!SAID) useLog();
-    return Object.keys(SAID).filter(function (r) { return SAID[r].r !== 'got' && now - SAID[r].at >= WAIT && topicOf(r); }).sort(function (a, b) { return SAID[a].at - SAID[b].at; });
+    return Object.keys(SAID).filter(function (r) { return SAID[r].r !== 'got' && now - SAID[r].at >= WAIT && topicOf(r) && !isTask(r); }).sort(function (a, b) { return SAID[a].at - SAID[b].at; });
   }
 
   // ------------------------------------------------------------ addresses
@@ -364,6 +456,8 @@
     learn: function (x) { return address('learn.html', [x.set ? 'set=' + x.set : x.topic ? 'topic=' + movedTopic(x.topic) : '', x.set ? planPart(x) : '', x.q ? 'q=' + encodeURIComponent(moved(x.q)) : '', x.depth ? 'depth=' + x.depth : ''], x); },
     // x: { set, plan }, { topic: id or [ids] }, { refs: [refs] } or { again: true }, with n (5 or 10)
     mock: function (x) { return address('mock.html', [x.set ? 'set=' + x.set : x.topic ? 'topic=' + refList(x.topic) : x.refs ? 'refs=' + refList(x.refs) : x.again ? 'again=1' : '', x.set ? planPart(x) : '', x.n ? 'n=' + x.n : ''], x); },
+    // x: { id: ref }, { topic: id or [ids] }, { set, plan } or { kind: 'fault', 'role', 'design' or 'write' }, with n
+    'case': function (x) { return address('case.html', [x.id ? 'id=' + encodeURIComponent(moved(x.id)) : x.set ? 'set=' + x.set : x.topic ? 'topic=' + refList([].concat(x.topic).map(movedTopic)) : x.kind ? 'kind=' + x.kind : '', x.set ? planPart(x) : '', x.n ? 'n=' + x.n : ''], x); },
     plan: function (o) { return address('plan.html', [planPart({ plan: o })], { plan: o }); },
     topic: function (id, ref) { return href.learn({ topic: id, q: ref }); }
   };
@@ -373,6 +467,7 @@
 
   window.Ask = {
     q: q, load: load, files: files, ready: ready, topic: topic, topicOf: topicOf, list: list, plan: plan, state: state, rate: rate, due: due, last: last, useLog: useLog,
-    mark: mark, setDone: setDone, href: href, fix: fix, old: old, moved: moved, keyOf: keyOf, refOf: refOf, FREQ: FREQ
+    mark: mark, setDone: setDone, href: href, fix: fix, old: old, moved: moved, keyOf: keyOf, refOf: refOf, FREQ: FREQ,
+    'case': task, cases: tasks, KINDS: KINDS, more: more, loadMore: loadMore
   };
 })();

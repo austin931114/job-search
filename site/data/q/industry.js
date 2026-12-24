@@ -207,7 +207,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Yes, reserved power is free until the site uses 75% of it"
     ],
     "a": [0],
-    "e": "Dominion's new rate class GS-5 starts on January 1, 2027 for steady customers of 25 megawatts or more. For transmission and distribution they pay for at least 85% of the power they contracted, and for generation at least 60%. So this site is billed as if it drew 85 and 60, not 50.",
+    "e": "Dominion's new rate class GS-5 starts on January 1, 2027 for customers of 25 megawatts or more whose use is steady. For transmission and distribution they pay for at least 85% of the power they contracted, and for generation at least 60%. So this site is billed as if it drew 85 and 60, not 50.",
     "w": [
       "",
       "The bill now follows the higher of the two: what the site drew, or a set share of what it reserved.",
@@ -519,7 +519,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Have a person read and approve each of its answers"
     ],
     "a": [0],
-    "e": "That duty has applied since August 2, 2026. In July 2026 the EU moved the rules for high-risk uses, such as hiring, to December 2, 2027, but it left this one in place. Telling people where a parcel is isn't a high-risk use. General information, not legal advice.",
+    "e": "That duty has applied since August 2, 2026. In July 2026 the EU moved the rules for high-risk uses, such as hiring, to December 2, 2027, but it left this one in place. Answering where a parcel is does not count as high risk. General information, not legal advice.",
     "w": [
       "",
       "Those tests are for uses such as hiring, and they start on December 2, 2027.",
@@ -665,7 +665,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [1],
     "e": "A continuing resolution, the stopgap, keeps last year's work going at about last year's level, and it generally bars new activities, called \"new starts\", unless Congress writes an exception. For a company that sells to the agency, the deal slips. It isn't lost.",
     "w": [
-      "Only what Congress lists as an exception gets in, and most new programs are not.",
+      "Only what Congress lists as an exception gets in, and most new programs are not on that list.",
       "",
       "The agency can't promise money that it doesn't have, so the contractor would carry the risk.",
       "The federal year begins on October 1, and July 1 is when Virginia's counties start theirs."
@@ -759,7 +759,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Yes, the sites that sell the ads show each of them on screen"
     ],
     "a": [1],
-    "e": "Fees are only the first loss. In the benchmark of the ANA, the US advertisers' association, 43.1% of the money reached ads that were measurable, viewable, free of detected fraud and outside sites made only to show ads. That was down from 45.1% a quarter earlier.",
+    "e": "Fees are only the first loss. In the benchmark of the ANA, the US advertisers' association, 43.1% of the money reached ads that were measurable, viewable, free of detected fraud, and not on sites made only to show ads. That was down from 45.1% a quarter earlier.",
     "w": [
       "It is the price of all ads, and that includes ads that nobody saw.",
       "",
