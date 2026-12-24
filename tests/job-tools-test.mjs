@@ -61,6 +61,13 @@ same('the years of the employer do not count', required([15, 'We have over 15 ye
 same('one amount instead of a range', [pay('The wage for this position is $25.00 per hour.'), pay('Salary: $95,000'), pay('Your pay includes a bonus of $30,000'.padEnd(300, '.'))], [[52000, 52000], [95000, 95000], null]);
 check('"Remote Support Engineer" in Austin is not a remote job', checkPlace({ title: 'Remote Support Engineer', location: 'Austin, TX' }).ok === false);
 same('pay by the month', pay('Monthly rate: $1,600 - $2,000 (can be higher)'), [19200, 24000]);
+const stepsFor = (text) => verdict('Data Analyst', { text }).steps;
+for (const [text, name, want] of [
+  ['We are looking for a Senior Data Analyst to join us.', 'seniorText', true], ['We are seeking an Analyst or Senior Analyst.', 'seniorText', true],
+  ['We are looking for an analyst to support our Senior Director of Sales.', 'seniorText', false], ['We are looking for an analyst. You report to a Senior Manager.', 'seniorText', false],
+  ['Epic Bridges Certification (Required)', 'certNeeded', true], ['Salesforce certifications are mandatory.', 'certNeeded', true], ['Must possess a valid Certified Analyst card.', 'certNeeded', true],
+  ['AWS certification preferred, not required.', 'certNeeded', false], ['A certification is a plus. Travel is required.', 'certNeeded', false],
+]) check(`text: "${text.slice(0, 44)}" ${want ? 'costs' : 'costs no'} points`, stepsFor(text).includes(name) === want, stepsFor(text).join(', '));
 check('"Remote (ANZ)" is Australia and New Zealand', checkPlace({ title: 'AI Engineer - Remote (ANZ)', location: 'Remote', text: 'Join us. W-2' }).ok === false);
 check('a title with a US city is not remote US', /Houston/.test(checkPlace({ title: 'Field Support Specialist - Houston Metro Area', location: 'Remote', text: 'Join us.' }).why));
 check('stops: a posting that is not in English', verdict('Data Analyst', { text: 'Nous cherchons une personne pour la gestion des données avec les équipes. '.repeat(12) }).stops.some((s) => s.startsWith('language')));

@@ -33,6 +33,7 @@ The shares for new postings are carried over to the whole list, because the samp
 - After the clean test, two mistakes with places were repaired ("Anywhere in Latin America" and "EU Remote" had passed as remote US).
 - A second set gave the same picture. From the two job systems that were added last, BambooHR and Paylocity, the reader judged the best 90 finds: 24 of 50 `read` jobs were good (48%), and 5 of 40 `maybe` jobs (13%). All 13 jobs that it would apply to were marked `read`.
 - That set showed three more mistakes with places, now repaired: "Remote (ANZ)", which is Australia and New Zealand; "Remote" on the board while the posting itself says "Location: Remote (based in Cape Town or Nairobi)"; and "This is not a remote position". On all 717 postings that a reader judged, the repair stops 6 more bad jobs and no good one.
+- Two new steps came from the same set: a text that looks for a senior under a title without that word, and a certification that is required. On the 717 postings they touch 17 bad jobs and no good one. No good job of the past decisions changed either.
 
 **4. A cheap reader as the next step.** The same kind of reader judged 61 past postings that had passed the rules and had a full evaluation, without knowing the decision.
 
@@ -90,6 +91,8 @@ So 20 of the 23 jobs it marked apply were good. `tools/pre-read.mjs` makes this 
 | Pay in the target range +0.3 | A title from a special field, such as benefits or compliance -0.6 |
 | 0 to 2 years required +0.2 | The required years must be in a special field -0.5 |
 | | 6 years -0.5, 5 years -0.4 |
+| | The title doesn't say senior, but the text looks for one -0.5 |
+| | A certification is required, not only welcome -0.5 |
 | | Pay that ends below $80,000 -0.4, and never above `maybe` |
 | | An office elsewhere is named -0.4 |
 | | Sales quota, manager title, level 3, fewer than 4 technical tools named -0.3 each |

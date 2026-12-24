@@ -47,6 +47,8 @@ export const STEPS = {
   officeElsewhere: -0.4, // the board says remote, the text says on site in another city
   officeDays: -0.7, //    the board says remote, the text or the place says hybrid or office days
   levelThree: -0.3, //    III in the title
+  seniorText: -0.5, //    the title doesn't say senior, but the text looks for one
+  certNeeded: -0.5, //    a certification is required, not only welcome
   manager: -0.3, //       a manager title that may lead people
   titleTool: -0.4, //     the title is about one tool that is not in cv.md
   facilities: -0.6, //    generators, cooling and wiring, or a builder's project manager
@@ -418,6 +420,11 @@ export function specialField(parsed) {
   return null;
 }
 
+// "We are looking for a Senior Data Engineer", under a title without that word.
+const SENIOR_TEXT = /\b(?:seeking|looking for|hiring|searching for|in search of)\b(?:(?!\b(?:to|who|with|for|under)\b)[^.\n]){0,45}\b(?:Senior|Sr\.?|Principal) [A-Z][a-z]+/;
+// "Salesforce certifications are mandatory", "must hold a valid certification".
+const CERT_NEEDED = /\b[A-Z][\w+.-]*(?: (?:or|and|[A-Z(][\w+.)-]*)){0,4} (?:vendor )?[Cc]ertifications?\b(?:(?!\b(?:not|or|preferred|plus|within)\b)[^.\n]){0,30}\b(?:[Rr]equired|REQUIRED|[Mm]andatory)\b|\b(?:[Mm]ust (?:have|hold|be|possess)|[Rr]equire[ds]?:?)\b(?:(?!\b(?:not|or|preferred|plus|within)\b)[^.\n]){0,40}\b[Cc]ertif(?:ied|ication)\b/;
+
 // ── Travel, tests, contract, quota ──────────────────────────────────
 
 export function travelPercent(text) {
@@ -502,6 +509,8 @@ export function checkJob(job, extra = {}) {
   const titleTools = extra.cvTools ? [...toolsIn(title)].filter((t) => !extra.cvTools.has(t)) : [];
   if (titleTools.length) { step('titleTool'); cvNotes.push(`title names ${titleTools.slice(0, 2).join(', ')}`); }
   if (/\b(?:iii|3)\b/i.test(title) && !mixed) step('levelThree', 'level III');
+  if (!mixed && SENIOR_TEXT.test(text)) step('seniorText', 'the text looks for a senior, ask');
+  if (CERT_NEEDED.test(text)) step('certNeeded', 'a certification is required');
   // Place
   const place = checkPlace({ title, location: job.location, text });
   facts.place = place.why;
