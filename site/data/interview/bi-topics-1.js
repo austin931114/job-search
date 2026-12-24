@@ -51,6 +51,8 @@
       ],
       q: "How do you write SQL you can trust?",
       a: "I start with the grain, which means what one row of the result should be. Say I need energy and fees by station. Sessions have one row per charge, but fees can have several rows per charge. If I join first and add up after, the energy gets counted once per fee line. So I total the fees to one row per session, then join, then group by station. Then I check it. The energy total in my result should match the energy total straight from the sessions table. I also look for rows the join dropped, and for nulls in the join key. I write it in named steps, so someone else can run each step alone. If people rely on the number, I turn that check into a test that runs every day.",
+      short: "I start with the grain, meaning what one row of the result should be. I bring each table to that level before I join, so one session's energy is not counted once per fee line. Then I check that my total matches the source table, and look for rows the join dropped. If people rely on the number, that check becomes a daily test.",
+      points: ["**Grain first.** Say what one row of the result means before writing anything.", "**Total, then join.** Bring fees to one row per session first, or energy is counted once per fee line.", "**Check the total.** Compare it with the source table, and look for dropped rows and null join keys.", "**Daily test.** If people rely on the number, turn the check into a test that runs every day."],
       basis: "know",
       s: "kb-grain lk-sym",
       deep: [
