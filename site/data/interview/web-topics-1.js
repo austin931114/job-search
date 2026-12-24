@@ -17,7 +17,7 @@
     { id: "web-open", group: "web", imp: "more", title: "What happens when you open a website",
       terms: ["dns", "tcp", "tls", "certificate", "http-status-code", "firewall"],
       what: "The browser looks up the name, opens a connection, agrees on encryption, asks for the page and draws it. Each step fails in its own way, so the error tells you which step to look at. [[w_browser]]",
-      why: "Amazon's list of topics for technical interviews calls knowing how a browser works, from DNS lookups and TCP/IP to socket connections, a requirement. [[amz_topics]] In a case, the same steps tell you which layer to check first.",
+      why: "Amazon's topic list for technical interviews, written for software developers, calls a solid understanding of how the web works a requirement. It says to review how browsers work, from DNS lookups and TCP/IP to socket connections. [[amz_topics]] In a case, the same steps tell you which layer to check first.",
       table: { head: ["Step", "What it does", "What failure looks like"],
         rows: [
           ["DNS", "Turns the name into an IP address, the number a computer is reached by", "\"Could not resolve host\""],
@@ -113,7 +113,7 @@
         ] },
       breaks: [
         "**Thinking the browser didn't send the token.** It did. CloudFront removed `Authorization` from the GET on the way, so only the API sees it missing. [[f_custom f_401]]",
-        "**Forwarding every header to API Gateway or Lambda.** If the origin request policy forwards all headers, it must leave out `Host` for these origins.",
+        "**Forwarding every header to API Gateway or Lambda.** Both expect `Host` to hold their own domain name, not CloudFront's, so passing on the browser's `Host` can break them. The managed policy `AllViewerExceptHostHeader` forwards everything else.",
         "**Trusting the caller's address in the app's log.** Behind CloudFront, the app sees CloudFront's address. The real caller is listed in `X-Forwarded-For`. [[f_custom]]",
         "**Sending JSON with the wrong `Content-Type`.** The server answers 415, or reads an empty body. [[mdn_415]]"
       ],
@@ -442,9 +442,9 @@
         ] },
       breaks: [
         "**Trusting the status in GraphQL.** GraphQL reports a failure as an `errors` list in the body, with empty fields. Read the body, not only the status. [[y_trouble]]",
-        "**A field that is always null in AppSync.** Often no resolver, the code that fetches that field, is attached. A schema change that removes a field removes its resolver, and adding the field back doesn't restore it. [[y_trouble]]",
-        "**Expecting a WebSocket to stay open.** API Gateway ends it after 2 hours, or after 10 minutes without traffic, whatever the app does. [[a_wslimits]]",
-        "**Large messages on an API Gateway WebSocket.** A frame over 32 KB closes the connection with code 1009, so a larger message must be split into frames. [[a_wslimits]]"
+        "**A field that is always null in AppSync.** Check first that the field has a resolver, the code that fetches it. A schema change that removes a field removes its resolver, and adding the field back doesn't restore it. [[y_trouble]]",
+        "**Expecting a WebSocket to stay open.** API Gateway closes it after 10 minutes without traffic, and after 2 hours even if it's busy. Neither limit can be raised. [[a_wslimits]]",
+        "**Large messages on an API Gateway WebSocket.** A frame over 32 KB closes the connection with code 1009, so a larger message must be split into frames. The whole message can be 128 KB at most. [[a_wslimits]]"
       ],
       checks: [
         "GraphQL: read the reply body, since the status alone won't tell you.",
@@ -636,7 +636,7 @@
       ],
       deep: [
         "The app sends the request itself, through the phone's network, with no browser in between. So browser rules such as CORS don't apply. [[w_cors]]",
-        "The phone gets its DNS answers from the Wi-Fi or cellular network it's on. Many cellular networks give phones only IPv6, the newer kind of address, and translate the rest, so an IPv4 address written into the app can fail. [[g_ipv6]]",
+        "The phone usually gets its DNS answers from the Wi-Fi or cellular network it's on. Many cellular networks give phones only IPv6, the newer kind of address, and translate the rest, so an IPv4 address written into the app can fail. [[g_ipv6]]",
         "For TLS, Android checks the server's certificate chain against the root certificates it trusts, so a server that leaves out the middle certificate fails. Apps built for Android 9 or later also refuse plain HTTP by default. [[g_ssl g_android]]",
         "The app on the phone stays as it is until the user updates it. So several versions call the API at once, and old ones keep using old paths for months."
       ],
@@ -692,7 +692,7 @@
         { q: "In API Gateway, how do you tell a slow backend from a slow gateway?",
           a: "Compare IntegrationLatency with Latency. If they are close, the backend takes the time. A big gap points to API Gateway itself, such as the authorizer. [[a_metrics]]" },
         { q: "Would a CDN fix it?",
-          a: "Only if the network part is long: the DNS lookup, the connection or the download. If the time goes to waiting for the server, the fix is in the backend." }
+          a: "Yes, if the network part is long: the DNS lookup, the connection or the download. It also helps with a slow server when many users can share a cached reply. If each reply is personal, the fix is in the backend." }
       ] },
     { id: "web-attacks", group: "web", imp: "more", title: "Attacks on a web app, and what stops each one",
       terms: ["ddos", "web-waf", "rate-based-rule", "aws-shield", "xss", "idor"],
@@ -746,7 +746,7 @@
       q: "A customer calls: \"We're under attack. Traffic is ten times normal, and the shop is slow.\" What do you do?",
       a: "First I'd check that it is an attack. A sale can look the same. So I'd open the access log. Which paths, which addresses, and do these visitors act like people? Thousands of calls to one search page, and none for a picture, isn't a person. Then I'd protect the real users. I'd let CloudFront cache what it can, and add a rate rule in AWS WAF, so an address that sends too much gets blocked. Normally I'd run a new rule in count mode first. In an emergency I'd start with a high limit on that one path, and watch if real customers get caught. I'd check the back door too. If the load balancer answers the whole internet, an attacker can walk around CloudFront. So only CloudFront should reach it. AWS Shield Standard already stops the common floods at the network level, for every customer. A flood of normal-looking requests is different. There, we have to turn on the protection ourselves: a rate rule, or AWS's own rule group against floods. When it's over, I'd ask two questions with the customer. Which alarm should have told us before the users did? And could the rate rule have been there from the start?",
       basis: "know",
-      short: "First I'd check that it's an attack, because a sale looks the same. The access log shows which paths and addresses, and whether visitors act like people. Then I'd protect real users: let CloudFront cache what it can, and add a rate rule in AWS WAF, in count mode first if there's time. Only CloudFront should reach the load balancer. Shield Standard stops common network floods, but floods of normal-looking requests need our own rules.",
+      short: "First I'd check it's an attack, because a sale looks the same. The access log shows which paths and addresses, and whether visitors act like people. Then I'd protect real users: let CloudFront cache what it can, and add a rate rule in AWS WAF, in count mode first if there's time. Only CloudFront should reach the load balancer. Shield Standard stops common network floods, but floods of normal-looking requests need rules we add.",
       points: [
         "Confirms it's an attack before blocking anything.",
         "Reads the access log: paths, addresses, human-like behavior.",
@@ -858,7 +858,7 @@
     { id: "alb", group: "web", imp: "more", title: "Load balancer errors: 502, 503 and 504",
       terms: ["load-balancer", "target-group", "http-502", "alb-idle-timeout", "http-keep-alive", "deregistration-delay"],
       what: "A load balancer takes each request and passes it to one healthy server, called a target. When it answers with an error of its own, the code tells you what went wrong between the load balancer and the target. [[elb_trouble]] Sources for the table: [[elb_trouble]]",
-      why: "Reports from related interviews name thin basics on load balancers as a reason for rejection, and Amazon's topic list names load balancing. [[amz_topics]] In cases, a 502, 503 or 504 from a load balancer each points to a different gap between it and its targets.",
+      why: "Reports from related interviews name thin basics on load balancers as a reason for rejection, and Amazon's topic list for software developers names load balancing. [[amz_topics]] In cases, a 502, 503 or 504 from a load balancer each points to a different gap between it and its targets.",
       table: { head: ["Code", "What happened", "Check first"],
         rows: [
           ["502", "The target refused, hung up or sent a broken reply", "Is the app running, and on that port?"],
@@ -977,7 +977,7 @@
       basis: "know",
       short: "The website works, so the certificate is fine for browsers. The app is stricter. My first thought is pinning: the app stores the old certificate or key and refuses anything else. I'd confirm with the app team and the phone's log. The ways out are a certificate with the old key, which helps at once, or a new app release, which takes days. Without pinning, I'd check that the server sends the middle certificate.",
       points: [
-        "Says the browser working rules out the certificate itself.",
+        "Says the certificate is fine for browsers, but the app is stricter.",
         "Suspects pinning to the old certificate or key.",
         "Confirms with the app team and the phone's log.",
         "Offers the old key back, or a new app release.",

@@ -6,7 +6,7 @@
 **Score:** 4.2/5
 **Decision:** Apply
 **Legitimacy:** High Confidence
-**Work Auth:** Passes
+**Work Auth:** what the posting and form say is in Block A
 **URL:** https://vantagedc.wd1.myworkdayjobs.com/Vantage/job/Denver-Colorado/Data-Infrastructure-and-Systems-Specialist--NA_R25648
 **PDF:** output/003-vantage-data-centers-cv-yong-nan-chang-2026-12-15.pdf
 **Verification:** active (check-liveness.mjs, 2026-12-15); JD text read from the public Workday API record (canApply: true)
@@ -32,9 +32,9 @@
 
 **Location check (modes/_profile.md, Hard Limit 1):** Ashburn is on the candidate's OK list, so the hybrid schedule passes if the hire is based there. The ATS record backs the body text: Workday lists additional locations VA11, OH11 and CA11, and a [Data Center Frontier article](https://www.datacenterfrontier.com/cloud/article/11429747/vantage-data-centers-powers-up-new-campus-in-ashburn) names VA11 as the first building of Vantage's Ashburn campus. The posted pay uses Colorado market data. Flag: confirm Ashburn with the recruiter.
 
-**Work authorization:** Passes. The JD says nothing about sponsorship, citizenship, or clearances.
+**Work authorization (what the posting and form say):** The JD says nothing about sponsorship.
 
-**Dealbreaker gate:** no hit. All eight hard rules were checked against the JD text. The Ashburn site is inside the commute limit. There is no citizenship or clearance language. The 3+ year requirement covers PostgreSQL, MySQL, MariaDB or SQL Server, which is outside the three excluded areas (cloud architecture, program management, critical facilities engineering). The level is mid with a $110,000 - $115,000 base. The work is data and software, with generic physical demands (occasional lifting up to 25 pounds). No LeetCode signal. Travel is not stated. The employer is not Amazon or AWS.
+**Dealbreaker gate:** no hit. All eight hard rules were checked against the JD text. The Ashburn site is inside the commute limit. The 3+ year requirement covers PostgreSQL, MySQL, MariaDB or SQL Server, which is outside the three excluded areas (cloud architecture, program management, critical facilities engineering). The level is mid with a $110,000 - $115,000 base. The work is data and software, with generic physical demands (occasional lifting up to 25 pounds). No LeetCode signal. Travel is not stated. The employer is not Amazon or AWS.
 
 **Geo-mismatch:** no flag. The location field names an office city, so the remote-versus-attendance check does not apply.
 
@@ -538,7 +538,6 @@ positioning_band_evidence:
   scope: "supported"
 evidence_freshness: "not_evaluated"
 next_action: "Ask the recruiter to confirm the Ashburn, VA site and the Virginia base range, then apply with the tailored CV."
-work_auth: "passes"
 discard_reasons: []
 via: null
 company_confidential: false

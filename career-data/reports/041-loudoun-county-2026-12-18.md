@@ -6,7 +6,7 @@
 **Score:** 3.6/5
 **Decision:** Apply
 **Legitimacy:** High Confidence
-**Work Auth:** Passes
+**Work Auth:** what the posting and form say is in Block A
 **URL:** https://www.governmentjobs.com/careers/loudoun/jobs/5503455/data-analyst
 **Verification:** fetched with curl on 2026-12-18 (`fetch-jd.mjs` cannot read governmentjobs.com): HTTP 200, the full posting with Salary, Closing Date "Continuous" and an "Apply" button was served. Saved as `jds/041-2026-12-18_loudoun-county_data-analyst.md`.
 **Job number:** 27-00843 (Department of Mental Health, Substance Abuse and Developmental Services, Quality Assurance Program)
@@ -34,9 +34,9 @@
 | Culture screen | **pass.** Your `culture_screen.require` item is a practical interview process. County hiring is typically a structured panel interview; nothing points to algorithm rounds. |
 | TL;DR | A mid-level county analyst seat in Leesburg that turns behavioral health program data into reports, dashboards and outcome measures for a quality assurance team. The SQL, statistics and reporting skills fit; program evaluation, Power BI and the clinical domain are new. |
 
-**Work-authorization check:** Passes. The posting has no sponsorship or citizenship sentence.
+**Work authorization (what the posting and form say):** The posting has no sponsorship sentence.
 
-**Gates passed (rules of 2026-12-18):** Hard Limit 1, Leesburg is on the OK list (no penalty). Hard Limit 2, the posting requires a "pre-employment background check to include fingerprinting, credit, NCIC, DMV, and TB test"; that is a local government background check, not a security clearance, clearance eligibility, polygraph or public trust designation, and there is no citizenship line, so it is not a hit. Hard Limit 3, not senior; the range top is $129,889.56, below the $150,000 signal. Hard Limit 4, not Amazon. Hard Limit 5, office analyst work. Travel: none stated. Pay floor: the range top is above $80,000, so the "tops out below $80,000" rule does not fire; the risk that a start lands under $80,000 is scored in Block D, with the long-term potential judgment the owner asked for.
+**Gates passed (rules of 2026-12-18):** Hard Limit 1, Leesburg is on the OK list (no penalty). The limits in the private profile: checked. The posting requires a "pre-employment background check to include fingerprinting, credit, NCIC, DMV, and TB test". Hard Limit 3, not senior; the range top is $129,889.56, below the $150,000 signal. Hard Limit 4, not Amazon. Hard Limit 5, office analyst work. Travel: none stated. Pay floor: the range top is above $80,000, so the "tops out below $80,000" rule does not fire; the risk that a start lands under $80,000 is scored in Block D, with the long-term potential judgment the owner asked for.
 
 **Other condition of hire:** "Must have a good driving record and a valid driver's license in Virginia or regional state of residence." cv.md and the profile do not say whether you hold one: **OWNER CONFIRMS.**
 
@@ -447,7 +447,6 @@ positioning_band_evidence:
   scope: "partial"
 evidence_freshness: "not_evaluated"
 next_action: "Owner confirms the driver's license and pay floor, then creates or signs into the NEOGOV account and applies with the drafted supplemental answers."
-work_auth: "passes"
 discard_reasons: []
 via: null
 company_confidential: false

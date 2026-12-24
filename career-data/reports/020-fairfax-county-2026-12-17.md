@@ -6,7 +6,7 @@
 **Score:** 3.4/5
 **Decision:** Consider
 **Legitimacy:** High Confidence
-**Work Auth:** Passes
+**Work Auth:** what the posting and form say is in Block A
 **URL:** https://www.governmentjobs.com/careers/fairfaxcounty/jobs/5450585/statistical-and-data-specialist-ii
 **Verification:** the coordinator read the posting in the built-in browser on 2026-12-17 (`fetch-jd.mjs` exits 1 on governmentjobs.com); this run worked from that saved text and did not re-check liveness.
 **Job number:** 26-01265 (Department of Family Services, Domestic and Sexual Violence Services Division)
@@ -34,9 +34,9 @@
 | Culture screen | **pass.** Your `culture_screen.require` item is a practical interview process. The posting itself states a panel interview and possibly an exercise; no algorithm rounds. |
 | TL;DR | A mid-level county data analyst seat in Fairfax that turns domestic violence program and grant data into Power BI dashboards and reports for leadership, staff and funders; the analysis skills fit, the tool (Power BI), the domain and the starting pay are the questions. |
 
-**Work-authorization check:** Passes. The posting has no sponsorship or citizenship sentence.
+**Work authorization (what the posting and form say):** The posting has no sponsorship sentence.
 
-**Gates passed:** blacklist (Amazon and AWS only). Dealbreakers: Hard Limit 1, Fairfax is a borderline city (include, flag "borderline commute"). Hard Limit 2, the posting requires "a criminal background check and a Child Protective Services Registry check"; that is not a security clearance, clearance eligibility or a public trust designation, and there is no citizenship line, so it is not a hit (you answer the background questions yourself). Hard Limit 3, no 3+ year requirement in cloud architecture, program management or critical facilities. Hard Limit 4, "II" level; the top of the range is $134,721.60, below the $150,000 signal. Hard Limit 5, the physical line (lift up to 30 pounds) is general office wording, not technician work. Hard Limits 6 to 8: not a software development engineer role, no travel stated, not Amazon. Pay floor: the range top ($134,721.60) is above your $90,000 minimum, so the floor rule does not fire; the starting-pay risk is scored in Block D.
+**Gates passed:** blacklist (Amazon and AWS only). Dealbreakers: Hard Limit 1, Fairfax is a borderline city (include, flag "borderline commute"). The limits in the private profile: checked. The posting requires "a criminal background check and a Child Protective Services Registry check" (you answer the background questions yourself). Hard Limit 3, no 3+ year requirement in cloud architecture, program management or critical facilities. Hard Limit 4, "II" level; the top of the range is $134,721.60, below the $150,000 signal. Hard Limit 5, the physical line (lift up to 30 pounds) is general office wording, not technician work. Hard Limits 6 to 8: not a software development engineer role, no travel stated, not Amazon. Pay floor: the range top ($134,721.60) is above your $90,000 minimum, so the floor rule does not fire; the starting-pay risk is scored in Block D.
 
 **GitHub evidence freshness:** not evaluated (the check is off in `config/profile.yml`, and this run had no runtime section for it).
 
@@ -47,7 +47,7 @@ Pass 1 (Importance from the JD alone) was written before cv.md was read; Importa
 | Requirement | Importance | Match | JD signal | Evidence / gap |
 |---|---|---|---|---|
 | Bachelor's degree in analytics, mathematics, statistics, data science or a related field, plus two years of professional data work | critical (stated) | ✅ Strong | "MINIMUM QUALIFICATIONS: ... bachelor's degree in analytics, informatics, mathematics, survey design, statistics, data science ... Plus two years of professional work experience in data research, quantitative analysis, statistics, data science or data analytics." | "B.S. Statistics (Data Science), Minor in IT" (GPA 3.99) and "M.Eng. Industrial Engineering & Operations Research" (UC Berkeley, GPA 4.00). Data work: Business Intelligence Engineer at Yatta Ops, Spark ETL and data quality at Stampin' Up!, Data Science Intern at CrowdStrike, AI & Platform Engineer at Volvo Cars, freelance ML and BI since Aug 2023. Two years is met on any count. |
-| Criminal background check and Child Protective Services Registry check | critical (stated) | ➖ N/A | "The appointee to this position will be required to complete a criminal background check and a Child Protective Services Registry check." | A condition of hire, not a skill. Nothing in cv.md bears on it. Not a clearance or public trust position. |
+| Criminal background check and Child Protective Services Registry check | critical (stated) | ➖ N/A | "The appointee to this position will be required to complete a criminal background check and a Child Protective Services Registry check." | A condition of hire, not a skill. Nothing in cv.md bears on it. |
 | Power BI dashboards, automated reports and visualizations | critical (structural) | ⚠️ Partial | Named in About, the second and fourth illustrative duties, the KSA software list and the first preferred qualification | "Built interactive business intelligence dashboards for KPI tracking." (Aden); "Business Intelligence Engineer" (Yatta Ops); Tableau in the skills list. Power BI is not in cv.md. |
 | Translate complex data findings for varied audiences (leadership, program staff, grant partners, community) | critical (structural) | ⚠️ Partial | First line of About, first KSA, first illustrative duty, and a preferred qualification | "Leads teams and presents to executives and stakeholders." (Summary); "turned requirements into specs" as product owner (Proptimal). No non-technical, community or public audience shown. |
 | Data cleansing, transformation and quality assurance | high (structural) | ✅ Strong | Second illustrative duty; About ("data cleansing" three times) | "Cut validation time 50% with parallel automation scripts in C#, Bash, and SQL plus Great Expectations data quality checks." (Stampin' Up!); the lost-rows fix "raised rows read from a 300-unit rent roll from 40 to all 301" (Proptimal). |
@@ -409,7 +409,6 @@ positioning_band_evidence:
   scope: "supported"
 evidence_freshness: "not_evaluated"
 next_action: "Decide today whether a Fairfax commute and a possible start near $76,984 are acceptable; if yes, create the governmentjobs.com account and apply before 12/18/2026 11:59 PM Eastern."
-work_auth: "passes"
 discard_reasons:
   - "salary_too_low"
   - "tech_stack_mismatch"

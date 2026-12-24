@@ -6,7 +6,7 @@
 **Score:** 3.4/5
 **Decision:** Consider
 **Legitimacy:** Proceed with Caution
-**Work Auth:** Passes
+**Work Auth:** what the posting and form say is in Block A
 **URL:** https://job-boards.greenhouse.io/holderconstruction/jobs/4320899009
 **Verification:** active per check-liveness.mjs on 2026-12-16 at 12:42 ET (data/liveness-checks.tsv, Greenhouse API); full posting re-read from the Greenhouse API the same day and identical to the JD file
 **PDF:** output/016-holder-construction-cv-yong-nan-chang-2026-12-16.pdf
@@ -31,12 +31,12 @@
 
 **Geo-mismatch check:** the structured location ("Manassas, VA") and the body ("our project in Manassas, VA") agree. No flag.
 
-**Work-authorization check:** Passes. The JD says "Holder Construction does not sponsor applicants for immigration status or benefits."
+**Work authorization (what the posting and form say):** The JD says "Holder Construction does not sponsor applicants for immigration status or benefits."
 
 **Gates passed:** no agency (Holder's own board). Blacklist: no match (only Amazon and AWS). Dealbreakers: no JD sentence breaks any of the 8 hard rules.
 - Hard Limit 5 (no hands-on technician, electrical, mechanical or cabling work), checked closely as asked: every duty is office work (collect, analyze, respond, communicate, comply, review billing). "Review, update, and ensure accuracy of MEP manifest billing" is billing review for mechanical, electrical and plumbing subcontractors, not trade work. No sentence asks for hands-on or field work. Not a hit. Two things to confirm on the first call: the seat is on an active construction site (expect site safety rules and protective gear), and the benefits list mentions "Night and swing shift differential pay for select roles", which is company boilerplate shared with the field and hourly postings; ask which shift this seat works.
 - Hard Limit 7 (travel): the JD says nothing about travel. Holder is a national contractor that staffs people project by project, and Glassdoor interviewees were asked whether they would move or travel. The application form asks "Are you willing to relocate?". Ask where people go when the Manassas project ends.
-- Hard Limit 2: no citizenship, clearance or public trust wording.
+- The limits in the private profile: checked.
 
 **GitHub evidence freshness:** disabled in `config/profile.yml`, so not evaluated.
 
@@ -379,7 +379,6 @@ positioning_band_evidence:
   scope: "partial"
 evidence_freshness: "not_evaluated"
 next_action: "Ask the Holder recruiter for the salary range and whether req 356 is still open before applying; apply only if the base is at least $90,000."
-work_auth: "passes"
 discard_reasons:
   - "role family outside target archetypes (construction project controls)"
 via: null

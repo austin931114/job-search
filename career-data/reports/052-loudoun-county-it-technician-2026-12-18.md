@@ -6,7 +6,7 @@
 **Score:** 3.1/5
 **Decision:** Consider
 **Legitimacy:** High Confidence
-**Work Auth:** Passes
+**Work Auth:** what the posting and form say is in Block A
 **URL:** https://www.governmentjobs.com/careers/loudoun/jobs/5583384/it-technician
 **Verification:** fetched with curl on 2026-12-18 (print view, HTTP 200, full posting and supplemental questionnaire). Saved as `jds/052-2026-12-18_loudoun-county_it-technician.md`.
 **Job number:** 27-00991 (Parks, Recreation and Community Services)
@@ -33,9 +33,9 @@
 | Selection | Three supplemental questions (education, years of internal IT support, recreation database). No coding test. |
 | TL;DR | Hands-on desktop and point-of-sale device support for the county Parks department in Leesburg. |
 
-**Work-authorization check:** Passes. No citizenship or sponsorship sentence.
+**Work authorization (what the posting and form say):** The posting has no sponsorship sentence.
 
-**Gates passed (rules of 2026-12-18):** Hard Limit 1, Leesburg is in Northern Virginia. Hard Limit 2, "fingerprinting, criminal, credit, and DMV background checks" is a local government background check, not a clearance or public trust position. Hard Limit 3, not senior; top $101,011.68. Hard Limit 4, not Amazon. Hard Limit 5, office desktop support, not remote-hands, cabling-only, field service or electrical trade work. Pay floor: the range reaches $80,000, so it passes the 2026-12-18 rule; the likely start is scored in Block D.
+**Gates passed (rules of 2026-12-18):** Hard Limit 1, Leesburg is in Northern Virginia. The limits in the private profile: checked. The posting requires "fingerprinting, criminal, credit, and DMV background checks". Hard Limit 3, not senior; top $101,011.68. Hard Limit 4, not Amazon. Hard Limit 5, office desktop support, not remote-hands, cabling-only, field service or electrical trade work. Pay floor: the range reaches $80,000, so it passes the 2026-12-18 rule; the likely start is scored in Block D.
 
 ## B) CV Match
 

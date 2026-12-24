@@ -6,7 +6,7 @@
 **Score:** 3.3/5
 **Decision:** Consider
 **Legitimacy:** High Confidence
-**Work Auth:** Passes
+**Work Auth:** what the posting and form say is in Block A
 **URL:** https://verizon.wd12.myworkdayjobs.com/verizon-careers/job/Basking-Ridge-New-Jersey/Program-Manager--AI-Connect-Control-Tower_R-1104797-1
 **Verification:** active per `check-liveness.mjs` (Workday API, no browser) on 2026-12-18. The public Workday job record read the same day shows "posted": true, "canApply": true, startDate 2026-12-10, "Posted 8 Days Ago". The JD file matches that record in full (ends with the salary line).
 **Requisition:** R-1104797. Sibling postings on the same team, seen by the scanner on 2026-12-16: Senior Program Manager, AI Connect Control Tower (R-1104791, skipped for the Senior title), Program Manager, AI Connect Budget and Reporting (R-1104794, report 032), Program Manager, AI Connect Contract Administration, Quality and Compliance (R-1104795, report 033).
@@ -34,9 +34,9 @@
 | Culture screen | **pass.** Your `culture_screen.require` asks for a practical interview process. A program manager role at Verizon carries no coding test; no algorithm rounds are suggested. |
 | TL;DR | A mid-level program manager seat in the control office of Verizon's AI Connect fiber build, in Ashburn hybrid with good pay, asking for telecom outside plant, vendor and material planning experience you do not have. |
 
-**Work-authorization check:** Passes. The posting has no sponsorship, citizenship, clearance, polygraph or public trust sentence.
+**Work authorization (what the posting and form say):** The posting has no sponsorship sentence.
 
-**Gates passed (today's rules):** blacklist (Amazon and AWS only; AWS appears only as a Verizon customer in news, not the employer). Hard Limit 1: Ashburn, VA is on your OK list. Hard Limit 2: no citizenship, clearance or public trust line in the posting or the Workday record. Hard Limit 3: title is not Senior; top of range is $150,000, so base is not "mostly above $150,000". Hard Limit 4: Verizon, not Amazon. Hard Limit 5: an office program role, not remote-hands or trade work. Travel "on occasion" is within 30%. The earlier triage (PASS 3.8) was re-judged here against the full must-have list.
+**Gates passed (today's rules):** blacklist (Amazon and AWS only; AWS appears only as a Verizon customer in news, not the employer). Hard Limit 1: Ashburn, VA is on your OK list. The limits in the private profile: checked. Hard Limit 3: title is not Senior; top of range is $150,000, so base is not "mostly above $150,000". Hard Limit 4: Verizon, not Amazon. Hard Limit 5: an office program role, not remote-hands or trade work. Travel "on occasion" is within 30%. The earlier triage (PASS 3.8) was re-judged here against the full must-have list.
 
 **Flags:** missing years (the JD wants four or more years of relevant experience; you have no formal program manager title, so the "formal program management" flag applies, -0.3). Pay: the bottom of the range ($78,000) is below your $80,000 floor, but the range runs well above it, so the floor rule does not fire.
 
@@ -393,7 +393,6 @@ positioning_band_evidence:
   scope: "partial"
 evidence_freshness: "not_evaluated"
 next_action: "Owner decides whether to apply despite the OSP/EWO and vendor gaps; if yes, confirm the Google Workspace answer, sign in to Verizon's Workday and apply choosing Ashburn, VA, ideally together with report 032 (Budget and Reporting)."
-work_auth: "passes"
 discard_reasons:
   - "No telecom OSP, Engineering Work Order or vendor management experience"
 via: null

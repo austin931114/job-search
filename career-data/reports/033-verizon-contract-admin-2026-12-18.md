@@ -6,7 +6,7 @@
 **Score:** 3.4/5
 **Decision:** Consider
 **Legitimacy:** High Confidence
-**Work Auth:** Passes
+**Work Auth:** what the posting and form say is in Block A
 **URL:** https://verizon.wd12.myworkdayjobs.com/verizon-careers/job/Basking-Ridge-New-Jersey/Program-Manager--AI-Connect-Contract-Administration--Quality-and-Compliance_R-1104795-1
 **Verification:** active on 2026-12-18 per Verizon's public Workday job API (`canApply: true`, "Posted 8 Days Ago", "End Date: January 9, 2027", "21 days left to apply"); JD text from the same-day capture `jds/033-2026-12-18_verizon_program-manager-ai-connect-contract-admin.md`, which matches the live description
 **PDF:** output/033-verizon-contract-admin-cv-yong-nan-chang-2026-12-18.pdf
@@ -30,11 +30,11 @@
 | Culture screen (informal, not scored in batch) | **caution.** Your one `culture_screen.require` item is a practical interview process. Nothing in the JD states the format. Verizon program manager interviews are usually behavioral rounds with a recruiter and the hiring manager, not coding rounds, so the LeetCode risk is low, but this was not verified for this team. |
 | TL;DR | A Verizon hybrid program manager seat that runs contract administration, quality and compliance for the AI Connect fiber build: vendor management, Engineering Work Orders, OSP network tools, supply and material planning, budgets, and automation of the workflow. |
 
-**Work-authorization check:** Passes. The JD says nothing about sponsorship.
+**Work authorization (what the posting and form say):** The JD says nothing about sponsorship.
 
 **Gates passed (dealbreakers, rules as of 2026-12-18):**
 - Location: hybrid, and Ashburn, Virginia is a listed location. Not a hit (OK list). The other listed sites (Basking Ridge NJ, Irving TX, Temple Terrace FL, Walnut Creek CA) would be hits, so the defined location must be Ashburn.
-- Citizenship, clearance, polygraph, public trust: none stated. The live description was searched for "citizen", "clearance", "public trust" and "polygraph": no match. Not a hit.
+- The limits in the private profile: checked.
 - Level and pay: title is "Program Manager" with no senior prefix; posted range "$78,000.00 - $150,000.00" tops out at $150,000, so the base is not mostly above $150,000. Not a hit.
 - Amazon or AWS: no. Remote-hands or trade work: no. Travel: "on occasion". Not hits.
 
@@ -407,7 +407,6 @@ positioning_band_evidence:
   scope: "partial"
 evidence_freshness: "not_evaluated"
 next_action: "Owner decides whether to apply; if yes, apply on Verizon's Workday page with the tailored CV before 2027-01-09 and ask the recruiter to confirm Ashburn as the work location."
-work_auth: "passes"
 discard_reasons:
   - "Missing must-haves: vendor management, OSP work orders, supply planning"
 via: null

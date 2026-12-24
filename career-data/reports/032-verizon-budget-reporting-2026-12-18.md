@@ -6,7 +6,7 @@
 **Score:** 3.3/5
 **Decision:** Consider
 **Legitimacy:** High Confidence
-**Work Auth:** Passes
+**Work Auth:** what the posting and form say is in Block A
 **URL:** https://verizon.wd12.myworkdayjobs.com/verizon-careers/job/Basking-Ridge-New-Jersey/Program-Manager--AI-Connect-Budget-and-Reporting_R-1104794-1
 **Verification:** open on 2026-12-18. Verizon's public Workday job API returned the posting with `canApply: true`, "Posted 8 Days Ago", start date 2026-12-10, and the same text and pay line as the saved JD file.
 **Requisition:** R-1104794
@@ -33,11 +33,11 @@
 | Culture screen | not evaluated. No interview format stated in the posting, and no team-specific source was searched. |
 | TL;DR | A mid-level program manager seat on Verizon's AI Connect fiber program, hybrid with Ashburn as one possible base, paying $78,000 to $150,000; the posting wants telecom outside plant, vendor and budget experience that you do not yet have. |
 
-**Work-authorization check:** Passes. The posting has no sponsorship sentence and no citizenship, clearance, polygraph or public trust line (checked in the saved JD and in the live text from the Workday API).
+**Work authorization (what the posting and form say):** The posting has no sponsorship sentence (checked in the saved JD and in the live text from the Workday API).
 
 **Gates passed (today's hard limits, 2026-12-18):**
 1. Location: Ashburn, VA is a listed location and on your OK list. Not a hit; flag "confirm Ashburn".
-2. Citizenship, clearance, polygraph, public trust: none stated.
+2. The limits in the private profile: checked.
 3. Level: no senior title; base range $78,000 to $150,000 is not mostly above $150,000.
 4. Amazon or AWS: Verizon is the employer (AWS is only a customer of the program).
 5. Remote-hands or trade work: no.
@@ -403,7 +403,6 @@ positioning_band_evidence:
   scope: "partial"
 evidence_freshness: "not_evaluated"
 next_action: "Owner decides whether to apply; if yes, confirm Google Workspace use, then apply through Verizon Workday and ask the recruiter to confirm an Ashburn work location."
-work_auth: "passes"
 discard_reasons:
   - "missing telecom must-haves: budget oversight, vendor management, EWO and OSP, supply planning"
 via: null

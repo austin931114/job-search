@@ -514,7 +514,7 @@ Prep.ready(function (R) {
       b.disabled = !item.picked.length || (item.looked && v !== 'guess');
       b.setAttribute('aria-pressed', String((item.looked ? 'guess' : item.conf) === v && (item.looked || !!item.conf)));
     });
-    $('confHint').classList.toggle('hidden', !open);
+    $('confHint').className = 'muted conf-hint' + (open ? '' : ' hidden');
     $('confHint').textContent = item.looked ? 'You looked up a word that gives the answer away, so this counts as a guess.' : test ? 'How sure are you? A tap goes on to the next question.' : 'How sure are you? A tap checks your answer.';
   }
   function lookedUp(item) { if (item.checked || item.looked) return; item.looked = true; paintConf(item); }
@@ -656,7 +656,8 @@ Prep.ready(function (R) {
       st.quizHistory.push({ when: P.today(), mode: s.label, right: right, lucky: tl.lucky || undefined, total: total, byTopic: byTopic, role: P.role });
     });
     refresh();
-    if (plan) window.StudyPlan.saveScore(plan.o, plan.b, { right: right, lucky: tl.lucky, total: total, redo: plan.redo });
+    // The block's quiz, or its redo, but not a retry of what it missed or a new quiz started from this page.
+    if (plan && s.label === 'list') window.StudyPlan.saveScore(plan.o, plan.b, { right: right, lucky: tl.lucky, total: total, redo: plan.redo });
     $('rScore').textContent = right + ' / ' + total + '  (' + pct + '%)';
     var facts = [], c = tl.by, marked = c.sure.n + c.unsure.n + c.guess.n;
     function part(k, label) { return c[k].n ? label + ' ' + c[k].right + ' of ' + c[k].n + ' right' : ''; }
@@ -666,7 +667,8 @@ Prep.ready(function (R) {
     $('rFacts').innerHTML = facts.map(function (x) { return '<li>' + x + '</li>'; }).join('');
     $('rFacts').classList.toggle('hidden', !facts.length);
     // A quiz that came from "Check me" on a subject page ticks "I can do this" when every answer was right without a guess.
-    if (checkId) {
+    $('rCheck').className = 'hidden';
+    if (checkId && s.label === 'list') {
       var allKnown = tl.known === total && total >= Math.min(3, window.StudyMap.split(window.StudyMap.picks(checkId).q).length);
       if (allKnown) window.StudyMap.tick(checkId, true);
       $('rCheck').className = 'feedback ' + (allKnown ? 'good' : 'bad');
@@ -747,8 +749,8 @@ Prep.ready(function (R) {
     if (next) { g.href = M.subjectHref(next.id, at); g.textContent = 'Next: ' + M.subject(next.id).name; g.classList.remove('hidden'); }
   }
   // A quiz that is a step of a short plan (plan.js) leads back to the plan, and on to the block's last step: saying it out loud.
-  function fromPlan(pl) {
-    var plan = SP.build(pl), blk = plan && SP.block(plan, pl.b), b = $('backTo'), g = $('goOn');
+  function fromPlan(pl, blk) {
+    var b = $('backTo'), g = $('goOn');
     if (!blk) return;
     b.href = SP.href(pl, '#b-' + pl.b); b.textContent = 'Back to my plan'; b.classList.remove('hidden'); $('again').classList.remove('primary');
     var say = (blk.pieces || []).filter(function (p) { return p.say; })[0];
@@ -757,22 +759,31 @@ Prep.ready(function (R) {
   $('moreOnly').onchange = poolInfo;
   $('moreWrap').classList.toggle('hidden', !ALL.some(function (q) { return P.impOf(q); }));
 
-  // Keyboard: letters or numbers choose, Enter shows the options, checks, and moves on.
+  // Keyboard: letters or numbers choose, S, N and G say how sure you are and check the answer, Enter shows the options and
+  // goes on. The hint about the keys shows after the first key press.
+  var SURE = { s: 'sure', n: 'unsure', g: 'guess' };
+  function shows(id) { return !$(id).classList.contains('hidden'); }
   document.addEventListener('keydown', function (e) {
     if (!session || $('quiz').classList.contains('hidden') || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (!/^(Shift|Tab|CapsLock|Arrow.*)$/.test(e.key)) $('kbdHint').classList.add('show');
     var tag = (e.target.tagName || '').toLowerCase();
     if (tag === 'input' || tag === 'select' || tag === 'textarea') return;
     if (e.target.closest && e.target.closest('.gloss-pop')) return; // keys inside an open term explanation stay there
     if (e.key === 'Enter') {
       if (tag === 'button' || tag === 'a' || tag === 'summary') return; // let the focused control act
-      var rv = $('reveal');
-      if (rv) rv.click();
-      else if (!$('check').classList.contains('hidden') && !$('check').disabled) $('check').click();
-      else if (!$('next').classList.contains('hidden')) $('next').click();
+      if (shows('reveal')) $('reveal').click();
+      else if (shows('next')) $('next').click();
+      else if (shows('confBox')) $('confHint').classList.add('flash');
       e.preventDefault();
       return;
     }
-    var k = e.key.toLowerCase(), pos = 'abcdefgh'.indexOf(k);
+    var k = e.key.toLowerCase(), pos = 'abcdef'.indexOf(k);
+    if (SURE[k] && shows('confBox')) {
+      var cb = $('confBox').querySelector('[data-conf="' + SURE[k] + '"]');
+      if (!cb.disabled) cb.click(); else $('confHint').classList.add('flash');
+      e.preventDefault();
+      return;
+    }
     if (pos < 0 && k >= '1' && k <= '8') pos = parseInt(k, 10) - 1;
     if (pos < 0 || k.length !== 1) return;
     var opts = document.querySelectorAll('#qOpts .opt');
@@ -785,8 +796,11 @@ Prep.ready(function (R) {
   // quiz.html?role=analyst&topics=sql&start=1 (10-question practice) or quiz.html?role=pm&mode=due.
   // topics=all picks every topic on offer. A topic outside this role widens the scope so it can be shown.
   // ids=a,b,c with start=1 runs exactly those questions, of any role, in that order (topics and count are ignored).
-  // subjects=dns,tcp with start=1 runs questions of these subjects (data/picks.js): new ones first, then the missed ones. count says
-  // how many. job and round name the study sheet that the link came from, so the result page can lead back to it.
+  // subjects=dns,tcp with start=1 runs questions of these subjects (data/picks.js) in turns: new ones first, then the missed
+  // ones. count says how many. job and round name the study sheet that the link came from, so the result page can lead back.
+  // With a plan (kind, or mix, and b for the block), subjects= runs that block's quiz, which starts with the questions that
+  // come back from the blocks before it (plan.js quizIds), and ids= its redo of missed questions. check=1: a check of one
+  // subject; every answer right without a guess ticks "I can do this".
   var params = P.params;
   var want = params.get('topics'), m = params.get('mode'), c = params.get('count'), go = params.get('start');
   var ids = (params.get('ids') || '').split(',').filter(function (id) { return byId[id]; });
@@ -794,9 +808,7 @@ Prep.ready(function (R) {
   var SP = window.StudyPlan, pl = window.PLANS && SP ? SP.here() : null;
   // A quiz of a mix: a question counts as More important when any role of the mix tags it so.
   if (pl && pl.mix) P.setAlsoRoles(SP.mixRoles(pl.mix));
-  if (subj.length) ids = M.quizIds(subj, c || 10);
-  if (pl) P.fetchFiles(pl.card ? [SP.cardFile(pl.card)] : [], function () { SP.prepare(pl, function () { fromPlan(pl); }); });
-  else if (subj.length || at) from(subj, at);
+  var checkId = params.get('check') === '1' && subj.length === 1 ? subj[0] : '';
   var list = want && want !== 'all' ? want.split(',').filter(Boolean) : null;
   if (list && R && P.scope() !== 'all') {
     // Is a requested topic missing from the topics this scope offers?
@@ -813,6 +825,8 @@ Prep.ready(function (R) {
     role: qs, related: P.forRole(ALL, 'related').length, all: ALL.length
   } : null);
   $('moreOnly').checked = params.get('imp') === 'more'; // imp=more leaves out questions tagged less or skip
+  // This browser's own answers first; the ones of every device follow (P.answers below).
+  LOG = P.load().log || []; refresh();
   renderSetup();
   if (want || m || c || go) {
     if (want) setTopics(want === 'all' ? offered() : list);
@@ -825,12 +839,36 @@ Prep.ready(function (R) {
     poolInfo();
   }
   // Clean the address but keep the role and the scope, so a reload shows the same setup.
-  ['topics', 'mode', 'count', 'start', 'ids', 'imp', 'subjects', 'job', 'round', 'card', 'kind', 'mix', 'time', 'b'].forEach(function (k) { params.delete(k); });
+  ['topics', 'mode', 'count', 'start', 'ids', 'imp', 'subjects', 'job', 'round', 'card', 'kind', 'mix', 'time', 'b', 'check'].forEach(function (k) { params.delete(k); });
   if (sc === 'role') params.delete('scope');
   params.set('role', P.role);
   history.replaceState(null, '', location.pathname + '?' + params.toString().replace(/%2C/g, ',') + location.hash);
-  if (go && ids.length) start(ids, 'list');
-  else if (go) start();
+  // The answer log first: the missed, due and new questions come from it. Then the plan's block, if the quiz has one.
+  P.answers(function (log) {
+    LOG = log;
+    if (!pl) {
+      refresh();
+      if (subj.length) ids = M.quizIds(subj, c || 10, ST);
+      if (subj.length || at) from(subj, at);
+      launch();
+      return;
+    }
+    P.fetchFiles(pl.card ? [SP.cardFile(pl.card)] : [], function () {
+      SP.prepare(pl, function () {
+        var built = SP.build(pl), b = built && SP.block(built, pl.b);
+        if (b) plan = { o: pl, plan: built, b: b, redo: !subj.length };
+        refresh();
+        if (subj.length) ids = b ? SP.quizIds(pl, built, b, ST, Number(c) || 10) : M.quizIds(subj, c || 10, ST);
+        fromPlan(pl, b);
+        launch();
+      }, LOG);
+    });
+  });
+  function launch() {
+    if (go && ids.length) start(ids, 'list');
+    else if (go) start();
+    else if (!session) renderSetup();
+  }
 }, { need: ['map', 'questions', 'diagrams', 'media'].concat(window.StudyPlan.inAddress() ? ['plan'] : []), gloss: true });
 </script>
 </body>

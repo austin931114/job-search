@@ -6,7 +6,7 @@
 **Score:** 3.1/5
 **Decision:** Consider
 **Legitimacy:** High Confidence
-**Work Auth:** Passes
+**Work Auth:** what the posting and form say is in Block A
 **URL:** https://job-boards.greenhouse.io/align46/jobs/5265951007
 **Verification:** open on 2026-12-18. The public Greenhouse API (`boards-api.greenhouse.io/v1/boards/align46/jobs/5265951007`) returned HTTP 200 with the full posting and its application questions; the job page also returned HTTP 200. First published 2026-10-14, last updated 2026-11-18. No closing date (`application_deadline` is empty).
 **PDF:** output/029-align-communications-cv-yong-nan-chang-2026-12-18.pdf
@@ -29,11 +29,11 @@
 | Culture screen | not evaluated in batch. No interview-process evidence was gathered. The JD says "some interviews may be recorded", with consent asked in advance. |
 | TL;DR | Run Procore for a data center construction business and keep it in sync with the accounting system, from a Sterling office two days a week, at $100,000 to $115,000. |
 
-**Work-authorization check:** Passes. The JD says nothing about sponsorship. The form asks "Do you now or in the future require sponsorship for work authorization?", a lawful screening question.
+**Work authorization (what the posting and form say):** The JD says nothing about sponsorship. The form asks "Do you now or in the future require sponsorship for work authorization?", a lawful screening question.
 
 **Gates passed:** no agency (Align's own board). Blacklist: no match. Dealbreakers, rechecked under the 2026-12-18 rules:
 - Location: Sterling, hybrid: OK.
-- Citizenship, clearance, polygraph, public trust: no such wording in the JD.
+- The limits in the private profile: checked.
 - Senior or base mostly above $150,000: no (title has no level word; top of range $115,000).
 - Amazon or AWS: no.
 - Low-pay remote-hands, cabling, field service or trade work: no. This is an office systems role.
@@ -491,7 +491,6 @@ positioning_band_evidence:
   scope: "supported"
 evidence_freshness: "not_evaluated"
 next_action: "Owner decides whether to apply; if yes, use the optional cover letter to name the Procore gap and pitch integration and reporting."
-work_auth: "passes"
 discard_reasons:
   - "tech_stack_mismatch"
 via: null

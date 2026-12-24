@@ -6,7 +6,7 @@
 **Score:** 3.7/5
 **Decision:** Apply
 **Legitimacy:** High Confidence
-**Work Auth:** Passes
+**Work Auth:** what the posting and form say is in Block A
 **URL:** https://fa-etbx-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/33977
 **PDF:** output/040-navy-federal-platform-cv-yong-nan-chang-2026-12-18.pdf
 **Batch ID:** 2026-12-18-040
@@ -33,11 +33,11 @@
 | TL;DR | Hands-on Kubernetes administration for a large financial institution, on Azure. Good tool match; the stretch is depth in day-to-day cluster operations |
 | Profile caps applied | Location: Vienna is borderline (small penalty, flagged "borderline commute"). Low pay: the range floor ($79,200) sits $800 under the owner's $80,000 floor, but the top ($124,500) and midpoint are above it, so no "below your floor" flag. No hard limit hit |
 
-**Work authorization:** Passes. The posting has no sponsorship sentence.
+**Work authorization (what the posting and form say):** The posting has no sponsorship sentence.
 
 **Dealbreaker gate:** no hit.
 1. Location: hybrid in Vienna, VA, a borderline city that the owner's rules include with a flag. (Pensacola, FL is an alternative location, not a requirement.)
-2. No citizenship, clearance, polygraph or public trust language anywhere in the requisition. The only regulatory line is a Bank Secrecy Act compliance clause.
+2. The limits in the private profile: checked. The requisition has a Bank Secrecy Act compliance clause.
 3. Not senior; range $79,200 to $124,500, wholly below $150,000.
 4. Not Amazon or AWS (AWS appears only as one of three acceptable clouds).
 5. Not remote-hands, cabling, field service or trade work.
@@ -459,7 +459,6 @@ positioning_band_evidence:
   scope: "supported"
 evidence_freshness: "not_evaluated"
 next_action: "Owner confirms whether the Volvo Cars clusters were AKS, then submits with the tailored CV before the posting ends 2026-12-22 11:59 PM Eastern"
-work_auth: "passes"
 discard_reasons: []
 via: null
 company_confidential: false

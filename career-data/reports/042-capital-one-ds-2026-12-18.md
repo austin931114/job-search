@@ -6,7 +6,7 @@
 **Score:** 3.7/5
 **Decision:** Apply
 **Legitimacy:** High Confidence
-**Work Auth:** Passes
+**Work Auth:** what the posting and form say is in Block A
 **URL:** https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/McLean-VA/Associate--Data-Scientist---US-Card_R1005289-1
 **Posting read:** https://www.capitalonecareers.com/job/mclean/associate-data-scientist-us-card/1732/103214378112 (same requisition R1005289; page live on 2026-12-18 with an Apply link to the Workday URL above)
 **Requisition:** R1005289 (job code DSSI35)
@@ -33,10 +33,10 @@
 | Team size | Not stated. Team is the US Card Data Science organization; you partner with "data scientists, software engineers, and product managers". |
 | Reports to | Not stated |
 | TL;DR | Entry-level ML modeling job on the credit card business at Capital One HQ. You meet the bar on paper with room to spare; the hurdles are the interview (Power Day: coding plus case) and the commute. |
-| Profile caps and overrides | Hard limits checked, none hit: McLean is on your borderline list (allowed, flagged); no citizenship, clearance or public trust wording; title is Associate, not Senior; top of pay $133,100 is below $150,000; not Amazon; not technician work; no travel stated. Flags applied under the 2026-12-18 rules: borderline commute, likely coding test. |
+| Profile caps and overrides | Hard limits checked, none hit: McLean is on your borderline list (allowed, flagged); title is Associate, not Senior; top of pay $133,100 is below $150,000; not Amazon; not technician work; no travel stated. Flags applied under the 2026-12-18 rules: borderline commute, likely coding test. |
 | Culture screen | **caution.** Your `culture_screen.require` item is a practical interview process. Anonymous reports describe Capital One's data science Power Day as a case on an ML business problem, a stats role play, a hiring manager round and a technical code round (one report: "a technical code review"; another: "coding from scratch") ([Glassdoor](https://www.glassdoor.com/Interview/Capital-One-Interview-E3736-RVW92637009.htm), [Exponent](https://www.tryexponent.com/blog/capital-one-interview-process)). The case parts are practical; the coding part is the risk. |
 
-**Work-authorization check:** Passes. The JD says: "At this time, Capital One will not sponsor a new applicant for employment authorization, or offer any immigration related support for this position". No citizenship, clearance or public trust wording.
+**Work authorization (what the posting and form say):** The JD says: "At this time, Capital One will not sponsor a new applicant for employment authorization, or offer any immigration related support for this position".
 
 **Triage note re-judged:** the triage note scored this 3.7 under the old rules. Under today's rules nothing in it is a hard limit: McLean is borderline (flag), and a coding exercise is a flag, not a skip.
 
@@ -191,7 +191,7 @@ LinkedIn: headline "Machine Learning and Data Engineer | Python, SQL, Spark | B.
 
 | Dimension | Score | Status | Source or observation | Unresolved question |
 |---|---|---|---|---|
-| CV match | 4.0/5 | supported | Block B against cv.md: both critical stated requirements met; model building end to end strong; Python, SQL, Spark strong; Databricks, PySpark by name, clustering, sentiment and card domain missing | Were the Stampin' Up! Spark pipelines written in PySpark? |
+| CV match | 4.0/5 | supported | Block B against cv.md: the critical stated requirement (degree) met; model building end to end strong; Python, SQL, Spark strong; Databricks, PySpark by name, clustering, sentiment and card domain missing | Were the Stampin' Up! Spark pipelines written in PySpark? |
 | North Star alignment | 3.0/5 | partial | "Data Scientist" is not on your target title list; the work sits between rank 2 (data) and rank 4 (applied AI); not customer-facing; strong long-term employer in your area | Do you want a modeling career path? |
 | Compensation | 4.5/5 | supported | JD: McLean $116,600 - $133,100 base plus incentive pay; above your $100,000 target | Incentive target |
 | Cultural signals | 3.0/5 | partial | Borderline commute; hybrid three days per careers site but not stated in this posting; Power Day reportedly mixes case rounds (good fit) with a coding round (flag) | Office days; team's coding round format |
@@ -359,7 +359,6 @@ positioning_band_evidence:
   scope: "supported"
 evidence_freshness: "not_evaluated"
 next_action: "Owner decides on the McLean commute and office days, reviews the application draft, then applies on Capital One's Workday with the tailored CV; practice Python and SQL coding plus one ML case before a Power Day."
-work_auth: "passes"
 discard_reasons: []
 via: null
 company_confidential: false
@@ -371,7 +370,7 @@ requirement_importance:
     jd_signal: "Capital One will not sponsor a new applicant for employment authorization, or offer any immigration related support for this position"
     evidence: "stated"
     importance: "critical"
-    match: "strong"
+    match: "na"
   - requirement: "Bachelor's degree in a quantitative field"
     jd_signal: "A Bachelor's Degree in a quantitative field (Data Science, Analytics, Statistics, Physics, Economics, Engineering, Operations Research, Mathematics, Computer Science, or a related quantitative field)"
     evidence: "stated"

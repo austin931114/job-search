@@ -115,7 +115,7 @@
     { id: "code-python", group: "code", imp: "more", title: "Python basics that come up",
       terms: ["memory-leak", "connection-leak", "file-descriptor", "oomkilled", "execution-environment"],
       what: "They can ask about the language you name, so know how it fails and not only how to write it. Python runs your code line by line and finds a wrong type only when that line runs, which is why some errors reach users. [[py_err]]",
-      why: "A report from the same support area says the phone interview checked a programming language chosen from what the candidate was good at. Interviewers ask how it fails, such as a leak that grows until a restart.",
+      why: "A report from the same support area says the phone interview checked a programming language chosen from what the candidate was good at. In cases, what matters is how code fails, such as a leak that grows until a restart.",
       table: { head: ["Question", "Answer"],
         rows: [
           ["List or tuple?", "A list can change. A tuple can't"],
@@ -422,7 +422,7 @@
         "During the TLS handshake it shows its certificate. IoT Core accepts the connection only if that certificate is registered and active. [[iot_conn]]",
         "It then sends an MQTT CONNECT with its client ID and a keep-alive time. If it sends nothing for one and a half times that, IoT Core closes the connection. [[iot_life]]",
         "Each connect, publish and subscribe is checked against the policies attached to the certificate. Anything they don't allow is refused. [[iot_policies]]",
-        "The message broker passes each message to the subscribers of its topic. A persistent session keeps a device's subscriptions and its unconfirmed QoS 1 messages while it's offline. Rules can forward messages to other services, with a role that must be allowed to write there. [[iot_mqtt iot_rdiag]]"
+        "The message broker passes each message to the subscribers of its topic. A persistent session keeps an offline device's subscriptions and its undelivered QoS 1 messages, by default for one hour in MQTT 3. Rules can forward messages to other services, with a role that must be allowed to write there. [[iot_mqtt iot_rdiag]]"
       ],
       q: "Two of our sensors keep connecting and disconnecting, every few seconds. The others are fine. Why?",
       a: "Two devices, on and off, every few seconds. That sounds like they're fighting over the same name. In IoT Core each connection has a client ID, and only one device can use it at a time. When the second one connects, the first is cut. It reconnects, and the second is cut. I'd confirm it in the logs. The disconnect reason would be \"duplicate client ID\". Then I'd ask how the devices get their names. Often someone copied the settings from one device to another. The fix is a unique ID for each device, for example its serial number. The order of checks is the same as for any client: can it reach us, do we know who it is, and is it allowed to do this?",
