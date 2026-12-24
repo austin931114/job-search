@@ -156,7 +156,7 @@ mock call = role play = roleplay
 // "work", "time" or "best" do not count here, so that "conflict" stands for "tell me about a time you had a conflict" too. A search
 // that holds a phrase of two words or more, and other words, finds the same.
 const MEANT = `
-tell me about yourself, introduce yourself, elevator pitch, walk me through your resume, walk me through your background = hire-intro
+tell me about yourself, introduce yourself, self introduction, introduction, elevator pitch, walk me through your resume, walk me through your background = hire-intro
 why should we hire you, right person, good fit, stand out, what sets you apart, strengths = hire-intro hire-manager
 why this company, why us, why do you want to work here, why this role, why this job, why are you interested, motivation, what motivates you = why
 what do you know about us, what do you know about our company, know about the company, company research = why support#y-product

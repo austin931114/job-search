@@ -29,10 +29,19 @@ const SEARCHES = [
   ['questions to ask the interviewer', 'questions'], ['capacity planning', 'dc-capacity'], ['pue', 'dcc-cooling word:pue'], ['raid', 'dct-stor word:raid'], ['outage', 'incident'], ['postmortem', 'postmortem'],
   ['demo', 'demo'], ['discovery call', 'discovery'], ['too expensive', 'objections'], ['data engineer', 'job:data-eng'], ['technical account manager', 'job:implementation'], ['negotiate offer', 'hire-offer'],
   ['take home', 'takehome takehome-data'], ['url shortener', 'devops#sre-shortener'], ['leadership principles', 'lp'], ['load average', 'load'], ['connection refused', 'task:network#nsc-5 network#handshake db-connect'],
-  ['undo git commit', 'git'], ['snowflake', 'warehouse snowflake-more'], ['churn', 'metrics word:churn'], ['mandarin', 'hire-mandarin']
+  ['undo git commit', 'git'], ['snowflake', 'warehouse snowflake-more'], ['churn', 'metrics word:churn'], ['mandarin', 'hire-mandarin'],
+  // What nearly every interview asks.
+  ['why should we hire you', 'hire-intro hire-manager'], ['where do you see yourself in 5 years', 'why'], ['what is your greatest weakness', 'support#g-fail'], ['strengths and weaknesses', 'support#g-fail'],
+  ['why are you leaving your current job', 'hire-leaving'], ['how do you handle stress', 'support#u-queue'], ['tell me about a time you made a mistake', 'stories'], ['tell me about a time you failed', 'stories'],
+  ['tell me about a time you had a conflict with a coworker', 'stories'], ['a project you are proud of', 'project'], ['when can you start', 'hire-checks'], ['background check', 'hire-checks'], ['thank you email', 'hire-follow'],
+  ['counter offer', 'hire-offer'], ['learn a new technology', 'support#g-how'], ['time management', 'pm-intake'], ['attention to detail', 'ana-behav'], ['second interview', 'hire-manager'], ['phone interview', 'recruiter'],
+  ['what do you know about our company', 'why'], ['troubleshooting', 'method'], ['explain a technical topic to a customer', 'explain'], ['system design interview', 'design-how'],
+  // Words of the work, and typing mistakes.
+  ['oauth', 'signin word:oauth'], ['sql injection', 'websec'], ['cold start', 'lambda'], ['readiness probe', 'k8s k8s-bad'], ['blue green', 'release deploy'], ['terraform drift', 'terraform'], ['scope creep', 'word:scope-creep pm-risk plan'], ['change order', 'changes'],
+  ['active directory', 'windows it-desk'], ['password reset', 'it-desk signin'], ['cohort retention', 'time-to-event metrics sql'], ['hallucination', 'rag aieval word:hallucination'], ['terrafrom', 'terraform'], ['salery', 'hire-pay'], ['permision denied', 'process iam'], ['loadbalancer', 'lb']
 ];
 // Two ways to say the same thing find the same thing first.
-const SAME = [['k8s', 'kubernetes'], ['lb', 'load balancer'], ['tf', 'terraform'], ['pg', 'postgres'], ['502', 'bad gateway'], ['sql join', 'sql joins'], ['data center', 'data centers'], ['cicd', 'ci/cd'], ['Terraform', 'teraform'], ['dns record', 'record dns']];
+const SAME = [['k8s', 'kubernetes'], ['lb', 'load balancer'], ['tf', 'terraform'], ['pg', 'postgres'], ['502', 'bad gateway'], ['sql join', 'sql joins'], ['data center', 'data centers'], ['cicd', 'ci/cd'], ['Terraform', 'teraform'], ['dns record', 'record dns'], ['datacenter', 'data center'], ['front end', 'frontend'], ['dynamo db', 'dynamodb']];
 
 function tidy(s) { return String(s).toLowerCase(); }
 function keys(r) { return r.kind === 'jobs' ? (r.card ? ['card:' + tidy(r.title)] : ['job:' + r.job]) : r.kind === 'words' ? ['word:' + r.word] : r.kind === 'tasks' ? ['task:' + r.task] : r.kind === 'topics' ? [r.topic] : [r.ref || '', r.topic]; }
@@ -52,6 +61,7 @@ if (process.argv[2]) {
 
 // ---------------------------------------------------------------- the index
 check('data/search.js is up to date (node tools/build-search.js)', disk === b.text);
+check('what people type (MEANT) names only topics and questions that exist', !b.lost.length, b.lost.join(', '));
 check('the index has at most 700 KB', Buffer.byteLength(disk) <= 700000, Math.round(Buffer.byteLength(disk) / 1000) + ' KB');
 {
   const s = { window: {} };
@@ -84,6 +94,11 @@ SAME.forEach(([x, y]) => {
 });
 {
   const none = S.find('qwxzyv', {}), few = S.find('dns', { kinds: ['topics'] }), all = S.find('customer', { full: 'questions' }), some = S.find('customer', {});
+  const apart = S.find('java deadlock', {}), word = S.find('scope creep', {}), long = S.find('why are you leaving your current job after only one year', {}), also = rows(S.find('where do you want to be in five years', {}))[0] || {};
+  check('words that no text holds together still find something', apart.groups.length > 0 && rows(apart).length > 2);
+  check('a search that finds only a word brings its topic too', word.groups.some((g) => g.kind === 'topics' || g.kind === 'questions'), word.groups.map((g) => g.kind).join(', '));
+  check('a longer search that holds a known phrase finds the same', rows(long)[0].topic === 'hire-leaving', rows(long)[0].topic);
+  check('a question that was found by another wording says so', /five years/.test(also.also || ''), also.title);
   check('a search without a result offers the 3 nearest topics', !none.groups.length && none.near.length === 3 && none.near.every((r) => r.kind === 'topics' && r.href));
   check('kinds limits the groups', few.groups.length === 1 && few.groups[0].kind === 'topics' && few.groups[0].list[0].topic === 'dns');
   check('at most 6 rows in a group, and all of them with full', some.groups.every((g) => g.list.length <= 6) && all.groups.find((g) => g.kind === 'questions').list.length > 6);
@@ -98,7 +113,7 @@ SAME.forEach(([x, y]) => {
     const ok = r.kind === 'questions' ? page === 'learn.html' && W.StudyMap.subject(q.get('topic')) && (r.more || W.Ask.topicOf(q.get('q')) === q.get('topic')) : r.kind === 'topics' ? page === 'learn.html' && W.StudyMap.subject(q.get('topic'))
       : r.kind === 'jobs' ? page === 'plan.html' && (q.get('card') ? W.StudyPlan.card(q.get('card')) : W.StudyMap.job(q.get('job'))) && W.StudyPlan.kind(q.get('kind')) && W.StudyPlan.time(q.get('time'))
       : r.kind === 'words' ? page === 'terms.html' && W.GLOSSARY.some((g) => g.id === r.word) : page === 'case.html' ? W.Ask['case'](q.get('id')) : W.SCEN.some((x) => x.id === q.get('ids'));
-    if (!ok || !r.title || /undefined|\[object|`|\*\*|<\w/.test(r.title + r.line)) bad.push(r.kind + ' ' + r.id + ' ' + r.href);
+    if (!ok || !r.title || /undefined|\[object|`|\*\*|<\w/.test(r.title + r.line + (r.also || ''))) bad.push(r.kind + ' ' + r.id + ' ' + r.href);
   }));
   check('every result has a title, and leads to a page that knows it', !bad.length, bad.slice(0, 4).join(' | '));
   check('the searches bring results of all 5 kinds', Object.keys(seen).length === 5, Object.keys(seen).join(', '));

@@ -162,7 +162,7 @@ Business knowledge
 Industry knowledge
 The employer's market`,
 files: `networking linux bigdata analytics aiml databases aws-core planning risk stakeholders datacenter vendors cost delivery fab sql stats excel bi case payments credit salesops ba govdata discovery demo cs api obs devsecops dsml products python modeling pipelines dbt streaming cloud llm ops power cooling capacity procurement supply analysis hardware diag safety storage rack itsupport linuxnet support spark hadoop netdeep deploy iac cicd containers serverless deployops deploytrouble web incident webbase scripts osbasics aitools websec support-rounds seloop decomp livecoding evals docker k8s pipetools sre reconcile metrics dashboards birounds saas looker aidata design hiring posting-skills oatests industry-fin industry-dc industry-health industry-saas industry-gov industry-sec industry-ad industry-build gaps-markets gaps-data-biz gaps-infra gaps-health-risk gaps-industries`,
-meant: `tell me about yourself, introduce yourself, elevator pitch, walk me through your resume, walk me through your background	hire-intro
+meant: `tell me about yourself, introduce yourself, self introduction, introduction, elevator pitch, walk me through your resume, walk me through your background	hire-intro
 why should we hire you, right person, good fit, stand out, what sets you apart, strengths	hire-intro hire-manager
 why this company, why us, why do you want to work here, why this role, why this job, why are you interested, motivation, what motivates you	why
 what do you know about us, what do you know about our company, know about the company, company research	why support#y-product

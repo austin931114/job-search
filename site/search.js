@@ -86,7 +86,7 @@
       split(S[l[0]]).forEach(function (x, i, all) { if (i % 2) { var d = -1; unpack(x).forEach(function (n) { d += n + 1; put(all[i - 1], d, l[1]); }); } });
     });
     rows(S.more).forEach(function (r) { var t = topics[r[1]]; doc('questions', text(r[2]), { id: r[0] + ':' + r[1] + ':' + r[2], more: r[0], t: t, n: -1, check: text(r[3] || '') }); add(t.name + ' ' + t.typed.join(' '), TOPIC - 1); });
-    topics.forEach(function (t) { doc('topics', t.name, { id: t.id, t: t, typed: t.typed, n: 0 }); add(t.typed.join(' '), ALSO); add(t.group, TOPIC); });
+    topics.forEach(function (t) { t.at = docs.length; doc('topics', t.name, { id: t.id, t: t, typed: t.typed, n: 0 }); add(t.typed.join(' '), ALSO); add(t.group, TOPIC); });
     typed(true);
     rows(S.jobs).forEach(function (r) { jobs[r[0]] = r; doc('jobs', r[1], { id: r[0], job: r[0], role: r[4], also: r[2] + ', ' + r[3], line: r[3], rx: new RegExp(r[5], 'i'), n: 0 }); add(r[2] + ' ' + r[3] + ' ' + r[0], ALSO); });
     rows(S.cards).forEach(function (r) { var j = jobs[r[3]] || []; doc('jobs', r[1] + ': ' + r[2], { id: r[0], card: r[0], job: r[3], role: j[4], employer: r[1], also: r[1], line: j[1] || '', n: 0 }); add(j[1] || '', TOPIC); });
@@ -253,6 +253,10 @@
     // A group that fits much worse than the best one, and does not hold all the words, says nothing.
     var top = Math.max.apply(null, out.groups.map(function (g) { return g.rank; }));
     out.groups = out.groups.filter(function (g) { return g.rank > top * 0.25 || g.cover > 0.99; }).sort(function (a, b) { return b.rank - a.rank || a.order - b.order; });
+    // Only words or tasks: their topics too, so that there is always a way to the questions.
+    var has = {}, ids = [];
+    out.groups.forEach(function (g) { has[g.kind] = true; g.list.forEach(function (r) { if (r.topic && ids.indexOf(r.topic) < 0) ids.push(r.topic); }); });
+    if (ids.length && !has.questions && !has.topics && !o.kinds) out.groups.push({ kind: 'topics', name: KINDS[1][1], one: KINDS[1][2], many: KINDS[1][3], total: Math.min(3, ids.length), order: 1, rank: 0, cover: 0, list: I.docs.filter(function (x) { return x.kind === 'topics' && ids.slice(0, 3).indexOf(x.id) >= 0; }).map(function (x) { return result(x); }) });
     if (!out.groups.length) out.near = nearest(raw);
     return out;
   }
