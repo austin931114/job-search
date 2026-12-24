@@ -198,8 +198,9 @@ same('about when, from the time left', [say(0.5), say(1), say(4), say(24), say(4
 same('the exact time', [say(3, true), say(19, true), say(96, true)], ['today, 6:00 PM', 'tomorrow, 10:00 AM', 'Sunday, December 27, 3:00 PM']);
 
 // ---------------------------------------------------------------- about this round
-same('a long line ends at a sentence', X.clip('They ask four things. Then you write a query in a shared editor. It takes an hour.', 60), 'They ask four things.'.slice(0, -1) + '.');
-same('remarks for the writer are left out', X.tidy('One hour (as of 2026-12) [inferred]; C# and .NET **count**'), 'One hour (likely); C# and .NET count');
+same('a long line ends at a sentence, else at a comma, else with three dots', [X.clip('They ask four things. Then you write a query in a shared editor.', 50), X.clip('You read a log of one hour, and then you explain it to the team', 40), X.clip('Several short questions about networks and Linux', 30)],
+  ['They ask four things.', 'You read a log of one hour.', 'Several short questions about ...']);
+same('remarks for the writer are left out', X.tidy('One hour (as of 2026-12) [inferred]; C# and .NET **count** (inferred)'), 'One hour (likely); C# and .NET count (likely)');
 same('a fact stops where it is about the reader', X.fact({ short: ['What decides it: They score how you explain. Your last project fits here.'] }, 'decides', 200), 'They score how you explain.');
 const NOTE = /\bcv\b|private\/|\breport \d|\bas of\b|\binferred\b|[[\]]|\*\*|\bundefined\b|\bNaN\b|\bgaps?\b|[\u2013\u2014]/i, notes = [], long1 = [], empty = [];
 W.CARDS.forEach((c) => KINDS.forEach((k) => {

@@ -281,23 +281,23 @@ details.fold > .fold { margin-bottom: 0; }
   // The texts of a card also hold notes for its writer: how sure, as of when, which report. They are left out. What is only
   // likely says so.
   function tidy(s) {
-    return String(s || '').replace(/\*\*|`/g, '').replace(/\s*\[[^\]]*inferred[^\]]*\]/gi, ' (likely)').replace(/\s*\[[^\]]*\]/g, '')
+    return String(s || '').replace(/\*\*|`/g, '').replace(/\s*[[(][^\])]*\binferred\b[^\])]*[\])]/gi, ' (likely)').replace(/\s*\[[^\]]*\]/g, '')
       .replace(/\s*\((?=[^)]*(?:as of|reports? \d|not shown|search summar|\bsource|corrected on|added 20|read 20))[^()]*\)/gi, '')
       .replace(/\b(an )?exercise(s?)\b/g, function (all, an, s2) { return (an ? 'a ' : '') + 'task' + s2; }).replace(/\bExercise(s?)\b/g, 'Task$1').replace(/\bscenario(s?)\b/g, 'situation$1').replace(/\bScenario(s?)\b/g, 'Situation$1')
       .replace(/\s*[\u2013\u2014]\s*/g, ', ').replace(/\s+([.,;:])(?=\s|$)/g, '$1').replace(/;;/g, ';').replace(/\s+/g, ' ').trim();
   }
   function sentences(s) { return (s.match(/.+?[.!?]["”)]*(?=\s+["“A-Z(]|$)|.+$/g) || []).map(function (x) { return x.trim(); }); }
-  // The first whole sentences, up to max characters. One long sentence ends at a comma.
+  // The first whole sentences, up to max characters. One long sentence ends at a comma, or with three dots.
   function clip(s, max) {
     if (s.length <= max) return s;
-    var cut = s.slice(0, max), at = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('? '), cut.lastIndexOf('; '));
-    if (at < max * 0.4) at = Math.max(cut.lastIndexOf(', '), at);
-    if (at < max * 0.4) at = cut.lastIndexOf(' ');
+    var cut = s.slice(0, max), at = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('? '), cut.lastIndexOf('; ')), end = '.';
+    if (at < max * 0.3) at = Math.max(cut.lastIndexOf(', '), at);
+    if (at < max * 0.3) { at = cut.lastIndexOf(' '); end = ' ...'; }
     if (cut.charAt(at) === '?') at++;
     cut = cut.slice(0, at);
     if (cut.lastIndexOf('(') > cut.lastIndexOf(')')) cut = cut.slice(0, cut.lastIndexOf('('));
     cut = cut.replace(/[\s,;:.]+$/, '');
-    return cut + (/\?$/.test(cut) ? '' : '.');
+    return cut + (/\?$/.test(cut) ? '' : end);
   }
   // Without the parts of a line that say nothing: "length not stated", "none".
   function known(s) {
@@ -337,10 +337,11 @@ details.fold > .fold { margin-bottom: 0; }
   function plainOf(s) { return sentences(tidy(s)).filter(function (x) { return !/\bsheets?\b|question bank|research note/i.test(x); }).join(' '); }
   // One interview: what happens, what decides it, what to practice, a fact for "Why us?", and what to ask them.
   function aboutOne(x) {
-    var t = x.text, k = x.kind.id, steps = t ? stepsOf(t, k).slice(0, 3) : [], sheets = SP.sheets(x.job.id, k).filter(function (s) { return s.what; }), h = '', ask, all;
+    var t = x.text, k = x.kind.id, sheets = SP.sheets(x.job.id, k).filter(function (s) { return s.what; }), h = '', steps, ask, all;
     function line(name, s, max) { s = known(s); return s ? '<span>' + esc(name + clip(s, max)) + '</span>' : ''; }
     function para(name, s) { return s ? '<p><b>' + name + '</b> ' + esc(s) + '</p>' : ''; }
-    if (steps.length) h += '<ul class="about">' + steps.map(function (r) { return '<li><b>' + esc(clip(tidy(r[0]), 90)) + '</b>' + line('', r[1], 150) + line('You meet: ', r[2], 90) + line('They look at: ', r[3], 170) + '</li>'; }).join('') + '</ul>';
+    steps = (t ? stepsOf(t, k) : []).slice(0, 3).map(function (r) { return { name: clip(tidy(r[0]), 90), more: line('', r[1], 150) + line('You meet: ', r[2], 90) + line('They look at: ', r[3], 170) }; });
+    if (steps.some(function (s) { return s.more; })) h += '<ul class="about">' + steps.map(function (s) { return '<li><b>' + esc(s.name) + '</b>' + s.more + '</li>'; }).join('') + '</ul>';
     else if (sheets.length) {
       h += '<ul class="about">' + sheets.slice(0, 2).map(function (s) { return '<li><b>' + esc(tidy(s.name)) + '</b>' + line('', s.time, 120) + line('', plainOf(s.what), 280) + '</li>'; }).join('') + '</ul>' +
         (sheets.length > 2 ? '<p>It can also be: ' + esc(sheets.slice(2).map(function (s) { return tidy(s.name); }).join('; ')) + '.</p>' : '');
