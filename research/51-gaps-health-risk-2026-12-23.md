@@ -201,7 +201,7 @@ Run on 2026-12-23, first on a copy of the repo and then on the repo itself.
 
 Reviewed on 2026-12-23. Seven checkers opened the source behind each claim, and someone other than the finder confirmed each correction. The full list is in `research_notes/Missing health fraud and compliance topics review/findings.md`.
 
-- **Counts.** 1,617 claims checked: 48 wrong, 27 outdated, 18 unsupported. The checkers' 209 corrections were applied: 171 as proposed and 38 in other words. 78 of them only shorten a quiz option whose length gave the answer away. The last pass made 42 more small text edits and added 17 sources.
+- **Counts.** 1,617 claims checked: 48 wrong, 27 outdated, 18 unsupported. The checkers' 209 corrections were applied: 171 as proposed and 38 in other words. 78 of them only change the length of quiz options, because the right answer stood out as the longest. The last pass made 42 more small text edits and added 17 sources.
 - **Still unconfirmed.** 10 points, listed in the findings. The text says so where it matters.
 
 The facts that changed most:

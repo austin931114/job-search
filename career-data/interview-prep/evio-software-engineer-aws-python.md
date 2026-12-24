@@ -124,6 +124,7 @@ In order of importance:
 - More important: [Terraform](../../site/subject.html?id=terraform) `terraform` and [Pipelines: build, test, release](../../site/subject.html?id=pipeline) `pipeline`: infrastructure as code and CI/CD are named.
 - More important: [Walk me through your project](../../site/subject.html?id=project) `project` and [The hiring manager screen](../../site/subject.html?id=hire-manager) `hire-manager`.
 - More important: [Healthcare: who pays whom, health data and the 2027 deadlines](../../site/subject.html?id=ind-health) `ind-health`: claims data is required; how a claim moves from provider to payer, and what one claim line holds.
+- More important: [Medicare claims, drug claims and payment checks](../../site/subject.html?id=hc-payment) `hc-payment`: claims data is required: NDC codes, paid against reversed pharmacy claims, real-time adjudication, PBMs and rebates.
 - Less important: [Slow queries, plans and indexes](../../site/subject.html?id=db-slow) `db-slow` and [Queues, retries, limits and caches](../../site/subject.html?id=design-blocks) `design-blocks`: tuning, caching and batching are named.
 - Less important: [CloudWatch, X-Ray and CloudTrail](../../site/subject.html?id=watch) `watch` and [API Gateway](../../site/subject.html?id=apigw) `apigw`: monitoring, and the API layer the posting names.
 - Less important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`, [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle` and [Online tests](../../site/subject.html?id=tests) `tests`: no reports either way, and the posting names no test.
@@ -133,7 +134,6 @@ In order of importance:
 - Can skip: none. No source shows a round that leaves a topic out.
 
 Missing from the site:
-- Claims data in depth: NDC drug codes, paid against reversed claims, adjudication, PBMs and rebates. The `health` subject gives one paragraph on 837 and NCPDP (keyword check, 2026-12-23: no text on PBMs, NDC codes or adjudication). Now on the site: the claim flow from provider to payer, and what one claim line holds, in [Healthcare: who pays whom, health data and the 2027 deadlines](../../site/subject.html?id=ind-health).
 - Views and triggers in practice: the database review defines them in one line each; there is no exercise. Now on the site: a worked stored procedure, with when to use one, in [Technical basics for TPM interviews](../../site/subject.html?id=pm-techbasics).
 - MWAA: Airflow is covered, the AWS-managed version is not (minor).
 

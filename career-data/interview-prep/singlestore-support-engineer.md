@@ -100,20 +100,19 @@ In order of importance:
 - More important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: why support after engineering titles, against the posting's 4+ years.
 - More important: [How a database works, and which kind to choose](../../site/subject.html?id=db-choose) `db-choose`: the base for row and column storage.
 - More important: [B2B SaaS: seats, usage and outcome prices](../../site/subject.html?id=ind-saas) `ind-saas`: it names SingleStore, and its NRR and GRR medians set SingleStore's 114% and 95% in context.
+- More important: [Distributed SQL: shards, Raft and clocks](../../site/subject.html?id=distsql) `distsql`: aggregators, leaves, shard keys and skew, rowstore against columnstore, and reading EXPLAIN and PROFILE for rows moving between leaves.
 - Less important: [SQL](../../site/subject.html?id=sql) `sql`, [Replicas, failover and backups](../../site/subject.html?id=db-copies) `db-copies` (aggregator failover), [Moves, upgrades and table changes](../../site/subject.html?id=db-change) `db-change` (9.0 to 9.1 to 10), [Database products: Redis and MongoDB](../../site/subject.html?id=db-products) `db-products`, `db-locks`, `db-connect`.
 - Less important: [Kubernetes: how it works](../../site/subject.html?id=k8s) `k8s` and [Kubernetes: the four bad states](../../site/subject.html?id=k8s-bad) `k8s-bad`: the posting's solid Kubernetes ask.
+- Less important: [Running Kubernetes yourself: RKE2, controllers and support bundles](../../site/subject.html?id=k8s-self) `k8s-self`: custom resources and the controller behind an operator, the way a database runs on Kubernetes.
 - Less important: [Spark, Kafka and Hadoop](../../site/subject.html?id=stream) `stream` (Kafka pipelines), `process`, `linux-net`, `linux-inside`.
 - Less important: `incident`, `reply`, `angry`, `explain`, `aws-core`, `survive`, `design-cloud`, `design-blocks`, `recruiter`, `hire-manager`, `why`, `stories`, `questions`, `offer`, `limit`.
 - Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: no reports either way for support since 2023; one light session.
 - Can skip: none with evidence. No report shows a support round that leaves a topic out; subjects the posting does not name are left off.
 
 Missing from the site:
-- Distributed SQL internals: a cluster has one master aggregator, child aggregators that take client queries, and leaves that hold partitions; each distributed table has one shard key, and a key with skew slows queries; small reference tables are copied to every node so joins stay local (as of 2026-12-23; [19], [20]). The site's only shard key text is MongoDB's (`db-products`).
-- Rowstore versus columnstore: columnstore (Universal Storage) on disk is the default since 7.3; rowstore lives in memory ([21]).
-- Reading a distributed plan (EXPLAIN and PROFILE) and data movement between leaves: the site's database plans are single-node; only Spark's plans (`stream`) show rows moving between machines.
-- Database memory and allocators: in-memory tables, memory limits, a leaf out of memory; version 10 adds a view of the largest memory users ([29]).
+- Database memory and allocators: memory limits, and a leaf out of memory. "Distributed SQL: shards, Raft and clocks" (`distsql`) says only that rowstore tables live in memory and that version 10 adds MV_MEMORY_USAGE, a view of the largest memory users ([29]).
 - Native ingest pipelines: CREATE PIPELINE from Kafka or S3, then START PIPELINE ([22]); a stalled pipeline.
-- A database on Kubernetes through an operator: custom resources, volumes, upgrades ([23]). The site has only a one-line term in `k8s`.
+- A database on Kubernetes through an operator: its volumes and upgrades ([23]). "Running Kubernetes yourself: RKE2, controllers and support bundles" (`k8s-self`) explains custom resources and the controller behind an operator, but not a database run by one.
 
 ## Gaps and how to answer them (Less important)
 

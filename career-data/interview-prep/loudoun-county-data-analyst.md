@@ -117,9 +117,10 @@ In order of importance:
 - Less important: [Why this job, and why them?](../../site/subject.html?id=why) `why` and [Your questions to them](../../site/subject.html?id=questions) `questions`.
 - Less important: [Public sector: budgets, contracts and deadlines](../../site/subject.html?id=ind-gov) `ind-gov`: where county money comes from, the July fiscal year, and outcome measures.
 - Less important: [From the offer to your first day](../../site/subject.html?id=hire-checks) `hire-checks`: fingerprinting, credit, NCIC and DMV checks and three references come before the formal offer.
+- Less important: [Moving data off a legacy system](../../site/subject.html?id=legacy-move) `legacy-move`: its health record parts: what an export from an electronic health record holds, duplicate patients and placeholder values, told for a migration.
 - Can skip: none.
 
-Missing from the site: program evaluation methods (logic models, plan-do-study-act cycles), because the job does program evaluation and quality improvement; working with health record exports. Now on the site: outcome measures in [Public sector: budgets, contracts and deadlines](../../site/subject.html?id=ind-gov); the updated federal Part 2 rule for substance use records, in one row of [Healthcare: who pays whom, health data and the 2027 deadlines](../../site/subject.html?id=ind-health); Loudoun-specific hiring material (the application screen and a likely exercise for this job) in [County and state applications and tests](../../site/subject.html?id=oa-gov).
+Missing from the site: program evaluation methods (logic models, plan-do-study-act cycles), because the job does program evaluation and quality improvement. Now on the site: outcome measures in [Public sector: budgets, contracts and deadlines](../../site/subject.html?id=ind-gov); the updated federal Part 2 rule for substance use records, in one row of [Healthcare: who pays whom, health data and the 2027 deadlines](../../site/subject.html?id=ind-health); Loudoun-specific hiring material (the application screen and a likely exercise for this job) in [County and state applications and tests](../../site/subject.html?id=oa-gov).
 
 ## Gaps and how to answer them (Less important)
 
