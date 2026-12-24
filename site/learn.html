@@ -18,6 +18,7 @@ header.top { position: sticky; }
 #learn h1:focus, #learn .answer:focus { outline: none; }
 #learn .all { margin: 0 0 1.25rem; }
 #learn > .btn.big { margin-bottom: 1.5rem; }
+#learn > .howto { margin: -1rem 0 0.75rem; }
 .stepline .back { min-width: 0; max-width: 62%; text-decoration: none; }
 .stepline .back::before { flex: none; }
 .stepline .back span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -88,7 +89,7 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
 #learn .rows2 .act { color: var(--accent); font-weight: 600; }
 #learn .rest .rows2 { margin: 0; box-shadow: none; border: 1px solid var(--hair); }
 .rest details.fold details.fold > summary { font-weight: 500; }
-.last h2.not { font-size: 1.05rem; margin: 0 0 0.5rem; }
+.last h2.not, .rest h2 { font-size: 1.05rem; margin: 0 0 0.5rem; }
 .rest { border-bottom: 1px solid var(--hair); margin-bottom: 0.5rem; }
 .rest dl { margin: 0; }
 .rest dt { font-weight: 600; margin: 0; }
@@ -98,6 +99,14 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
 .rest dt code { font-weight: 400; }
 .rest .line { display: flex; align-items: center; min-height: 52px; border-top: 1px solid var(--hair); font-weight: 600; text-decoration: none; }
 .rest .line span { margin-left: auto; color: var(--muted); font-weight: 400; font-size: 0.9rem; }
+
+/* How to answer: the steps, sentences to say, a tip */
+.how > h2 { font-size: 1rem; margin: 1.25rem 0 0.35rem; }
+.how > ol, .how > ul { margin: 0; padding-left: 1.4rem; }
+.how > ol > li, .how > ul > li { max-width: none; margin: 0.55rem 0; line-height: 1.5; }
+.how > ol > li::marker { font-weight: 600; color: var(--accent); }
+.how > ol b { display: block; }
+.how .callout { margin: 1.25rem 0; }
 
 /* A new question comes in with a short fade. */
 @media (prefers-reduced-motion: no-preference) { #learn.in > * { animation: come 0.14s ease-out; } @keyframes come { from { opacity: 0; } } }
@@ -145,6 +154,7 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
   // run(x): what the address asks for.
   //   kind     'set', 'topic', 'task' (go: it has a page of its own) or 'lost'
   //   refs     the questions in order; at: the place in them, -1 is the first screen, refs.length the last one
+  //   how      the screen "How to answer" of a topic (more=how)
   //   extra    the questions of the topic that are asked less often. gone: the question of the address is not there any more
   function run(x) {
     var ref = x.q ? A.moved(x.q) : '', home = ref ? A.topicOf(ref) : '', depth = x.depth || (P.load().studyMode === 'deep' ? 'deep' : 'quick'), o, p, s, t, r;
@@ -162,7 +172,8 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
       r = { kind: 'topic', name: t.name, topic: t, refs: t.core, extra: false, o: SP.here() };
       if (ref && t.core.indexOf(ref) < 0 && t.extra.indexOf(ref) >= 0) { r.refs = t.extra; r.extra = true; }
     }
-    r.at = x.end || x.more ? r.refs.length : ref ? r.refs.indexOf(ref) : -1;
+    r.how = r.kind === 'topic' && x.more === 'how';
+    r.at = r.how ? -1 : x.end || x.more ? r.refs.length : ref ? r.refs.indexOf(ref) : -1;
     r.gone = !!ref && !home;
     r.depth = depth; r.visit = x.depth; r.more = x.more;
     return r;
@@ -216,7 +227,7 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
   // A closed part whose text is drawn when it is opened.
   function later(name, count, key) { return '<details class="fold" data-fill="' + key + '"><summary>' + name + (count ? ' <span>' + count + '</span>' : '') + '</summary><div class="in"></div></details>'; }
   function topline(r, where) {
-    var group = r.topic && M.groupOf(r.topic.id), up = r.o ? [A.href.plan(r.o), 'My plan'] : [P.href('topics.html' + (group ? '#' + group.id : '')), (r.at < 0 || r.at >= r.refs.length) && !r.extra ? 'All topics' : esc(r.name)];
+    var group = r.topic && M.groupOf(r.topic.id), up = r.how ? [to(r, -1), esc(r.name)] : r.o ? [A.href.plan(r.o), 'My plan'] : [P.href('topics.html' + (group ? '#' + group.id : '')), (r.at < 0 || r.at >= r.refs.length) && !r.extra ? 'All topics' : esc(r.name)];
     return '<div class="stepline">' + link(up[0], '<span>' + up[1] + '</span>', 'back') + (where ? '<span class="where">' + where + '</span>' : '') +
       (r.at < 0 ? '' : '<span class="segs" aria-hidden="true">' + r.refs.map(function (ref, i) { var s = A.state(ref); return '<i' + (i === r.at ? ' class="now"' : s === 'got' ? ' class="on"' : s === 'again' ? ' class="again"' : '') + '></i>'; }).join('') + '</span>') + '</div>';
   }
@@ -236,15 +247,27 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
     return s.indexOf('new') >= 0 ? s.indexOf('new') : s.indexOf('again');
   }
 
+  // The link to "How to answer", when there is one for the area of the topic.
+  function howLink(r, cls) { return r.kind === 'topic' && A.how && A.how(r.topic.id) ? link(to(r, -1) + '&more=how', 'How to answer questions like these', cls) : ''; }
+
   // ------------------------------------------------------------ the first screen
   function first(r) {
-    var n = r.refs.length, i = open(r), fresh = r.refs.every(function (ref) { return A.state(ref) === 'new'; }), better = second(r.refs);
+    var n = r.refs.length, i = open(r), fresh = r.refs.every(function (ref) { return A.state(ref) === 'new'; }), better = second(r.refs), way = howLink(r, 'quiet');
     var all = r.kind === 'set' ? (n === 1 ? 'This question is the whole set.' : 'These ' + n + ' questions are the whole set.') + (r.plan.test ? ' Then comes a quick quiz.' : n === 1 ? ' Then it comes in a mock interview.' : ' Then the same ' + n + ' come in a mock interview.')
       : n === 1 ? 'This is the question that interviews ask ' + about(r.name) + '.' : 'These ' + n + ' questions are what interviews ask ' + about(r.name) + '.';
     return topline(r) + '<h1 tabindex="-1">' + esc(r.name) + '</h1>' + (r.gone ? '<p>The question of this link is not here any more.</p>' : '') +
       '<p class="lead">' + plural(n, 'question') + ', about ' + plural(n * (r.depth === 'deep' ? 5 : 2), 'minute') + '</p><p class="all">' + all + '</p>' +
-      '<a class="btn primary big" href="' + esc(to(r, Math.max(i, 0))) + '" data-go="' + Math.max(i, 0) + '">' + (fresh ? 'Start' : i < 0 ? 'Start again' : 'Go on with question ' + (i + 1)) + '</a>' +
+      '<a class="btn primary big" href="' + esc(to(r, Math.max(i, 0))) + '" data-go="' + Math.max(i, 0) + '">' + (fresh ? 'Start' : i < 0 ? 'Start again' : 'Go on with question ' + (i + 1)) + '</a>' + (way ? '<p class="howto">' + way + '</p>' : '') +
       rows(r.refs.map(function (ref, j) { return row(r, ref, j, better); }));
+  }
+  // how(r, h): the screen "How to answer". h: Ask.how(id).
+  function how(r, h) {
+    var i = Math.max(open(r), 0), begun = i > 0 || A.state(r.refs[0]) !== 'new', t = h.table;
+    function li(l) { return l.map(function (x) { return '<li>' + (x.t ? '<b>' + x.t + '</b>' + x.d : x) + '</li>'; }).join(''); }
+    return topline(r) + '<h1 tabindex="-1">How to answer</h1>' + (h.intro ? '<p class="lead">' + h.intro + '</p>' : '') +
+      '<article class="q how"><ol>' + li(h.steps) + '</ol>' + (h.phrases.length ? '<h2>Say it like this</h2><ul>' + li(h.phrases) + '</ul>' : '') + (h.tip ? '<div class="callout tip"><span class="label">Tip</span><p>' + h.tip + '</p></div>' : '') +
+      (t ? fold(t.title, '', '<table><thead><tr>' + t.head.map(function (x) { return '<th>' + x + '</th>'; }).join('') + '</tr></thead><tbody>' + t.rows.map(function (y) { return '<tr>' + y.map(function (x) { return '<td>' + x + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>' + (t.note ? '<p class="muted small">' + t.note + '</p>' : '')) : '') +
+      '</article><div class="dock"><a class="btn primary" href="' + esc(to(r, i)) + '" data-go="' + i + '">' + (begun && open(r) >= 0 ? 'Go on with question ' + (i + 1) : 'Start the questions') + '</a></div>';
   }
 
   // ------------------------------------------------------------ the long texts
@@ -453,8 +476,9 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
     add('say', esc(m.sayName || 'Say the command'), m.say, closed(m.say, function (x) { return p(x.c) + p(x.m); }));
     add('ideas', 'Good to know', m.ideas, def(m.ideas, function (x) { return '<dt>' + x.t + '</dt><dd>' + x.d + '</dd>'; }));
     if (m.sources) h.filter(function (x) { return m[x[0]]; }).slice(-1).forEach(function (x) { x[3] += fold('Sources', '', m.sources); });
-    var many = h.length > room, html = h.map(function (x) { return fold(x[1], x[2], x[3], x[0]); }).join('');
-    return (many ? fold('More on this topic', '', html, 'all') : html) + (quiz ? link(M.quizHref([t.id], quiz), 'Quick quiz on this topic <span>' + plural(quiz, 'question') + '</span>', 'line') : '');
+    var way = howLink(r, 'line'), many = h.length + (way ? 1 : 0) > room, html = way + h.map(function (x) { return fold(x[1], x[2], x[3], x[0]); }).join('');
+    quiz = quiz ? link(M.quizHref([t.id], quiz), 'Quick quiz on this topic <span>' + plural(quiz, 'question') + '</span>', 'line') : '';
+    return many ? fold('More on this topic', '', html, 'all') + quiz : html + quiz ? '<h2>More on this topic</h2>' + html + quiz : '';
   }
   // The item of a closed part that starts with these words, or else the one that has nearly all of them, and every number. -1 for
   // none: an item that repeats a question is not on the page.
@@ -486,7 +510,7 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
       link(set ? P.href(P.START) : P.href('topics.html'), set ? 'My plan' : 'All topics', set ? 'btn primary big' : 'quiet');
   }
 
-  window.LearnPage = { read: read, run: run, to: to, open: open, order: order, came: came, after: after, soon: soon, second: second, KIND: KIND, first: first, question: question, answer: answer, last: last, rest: rest, item: item, best: best, lost: lost, nodes: nodes, deepParts: deepParts, layout: layout, lines: lines, nextTopic: nextTopic };
+  window.LearnPage = { read: read, run: run, to: to, open: open, order: order, came: came, after: after, soon: soon, second: second, KIND: KIND, first: first, how: how, question: question, answer: answer, last: last, rest: rest, item: item, best: best, lost: lost, nodes: nodes, deepParts: deepParts, layout: layout, lines: lines, nextTopic: nextTopic };
 })();
 </script>
 <script>
@@ -519,7 +543,8 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
     if (R.kind === 'task') { location.replace(R.go); return; }
     if (R.kind === 'lost') { paint(L.lost(R), 'Not here'); search(); return; }
     if (R.kind === 'topic' && !X.more && !X.q && (X.find || X.src || X.t)) { again(mine); return; }
-    if (R.at < 0) paint(L.first(R), R.name);
+    if (R.how) way(mine);
+    else if (R.at < 0) paint(L.first(R), R.name);
     else if (R.at < R.refs.length) question(mine);
     else end(mine);
     // The short items of the last screen come after the answers, so that they are there when it opens.
@@ -611,6 +636,17 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
     if (!at) return;
     if (window.SiteSearch) window.SiteSearch.mount(at, { inline: true, placeholder: 'A question, a topic or a word' });
     else if ((n || 0) < 60) setTimeout(function () { search((n || 0) + 1); }, 100);
+  }
+
+  // The screen "How to answer". Without such a text the topic starts as usual.
+  function way(mine) {
+    A.loadMore(R.topic.id, function () {
+      var h = mine === turn && A.how && A.how(R.topic.id);
+      if (mine !== turn) return;
+      if (!h) { history.replaceState(state(), '', L.to(R, -1)); show(); return; }
+      paint(L.how(R, h), 'How to answer: ' + R.name);
+      dress(box.querySelector('.how'));
+    });
   }
 
   // ------------------------------------------------------------ Read again: the question, and the line that fits a quiz answer best
