@@ -34,7 +34,7 @@
 
   var SETTINGS = {
     days: { masteryDays: 2, schedule: [1, 3, 7] },
-    short: { windowHours: 48, missSteps: [10, 60, 240], target: 3, recheck: 240, finalHours: 3 }
+    short: { windowHours: 48, missSteps: [10, 60, 240], target: 3, recheck: 240, finalHours: 3, lastRoundHours: 36, nightHours: 8 }
   };
   var LABELS = {
     'days.masteryDays': 'Mastered means right, and not by a guess, on this many different days',
@@ -43,7 +43,9 @@
     'short.missSteps': 'Minutes until a missed question comes back, after 0, 1 and 2 right answers since the miss',
     'short.target': 'Right answers in a row that end the short schedule for a missed question',
     'short.recheck': 'Minutes until a question answered right the first time comes back once',
-    'short.finalHours': 'Hours before the interview when everything missed in the window comes back once more'
+    'short.finalHours': 'Hours before the interview when everything missed in the window comes back once more',
+    'short.lastRoundHours': 'Hours before the interview in which each question of its plan is said once more',
+    'short.nightHours': 'Hours that lie at least between the last answer and this last round'
   };
 
   function time(v) { return typeof v === 'number' ? v : new Date(v).getTime(); }
@@ -125,8 +127,24 @@
       }
       st.sureWrong = !st.last.ok && st.last.conf === 'sure';
     }
-    if (opt.interviewAt) st.short = shortState(es, now, time(opt.interviewAt));
+    if (opt.interviewAt) {
+      st.short = shortState(es, now, time(opt.interviewAt));
+      if (opt.lastRound && counted.length) lastRound(st, time(opt.interviewAt), now, function () { return opt.lastRound(es[0].id); });
+    }
     return st;
+  }
+  // The last round before an interview. The schedule of 1, 3 and 7 days doesn't know the date, so a question that was right every time
+  // could have its last turn 10 days before the interview. Each question of that plan comes back once more in the last lastRoundHours,
+  // and none of them gets a turn after the interview. mine(): does the question belong to that plan? It is asked last, because the
+  // answer takes a plan. Only site/ask.js wants this round, for the questions to say out loud: a quiz would be full of old questions.
+  function lastRound(st, at, now, mine) {
+    var C = SETTINGS.short, start = at - C.lastRoundHours * HOUR, open = Math.max(start, st.lastAt + C.nightHours * HOUR), said = st.lastAt >= start;
+    if (now >= at || st.due || st.status === 'missed') return; // over, or it comes back anyway
+    if (said ? st.nextDue < at : open >= at || (st.nextDue && st.nextDue <= open)) return; // the schedule does that already
+    if (!mine()) return;
+    if (said) st.nextDue = 0;
+    else if (now < open) st.nextDue = open;
+    else { st.due = true; st.nextDue = 0; st.lastRound = true; }
   }
 
   // states(log, opt): { id: state } for every question with an answer. opt.ids limits it to known questions.

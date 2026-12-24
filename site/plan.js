@@ -658,6 +658,12 @@
     return { href: href(o, '#b-' + num), text: 'Back to my plan', at: i + 1, of: ps.length };
   }
   function key(o) { return o.mix ? 'mix:' + o.mix : (o.card ? 'card:' + o.card : 'job:' + o.job) + ':' + o.kind; }
+  // And back: the plan of a key, with this time left.
+  function ofKey(k, time) {
+    var a = k.split(':'), o = { time: time };
+    if (a[0] === 'mix') o.mix = k.slice(4); else { o[a[0]] = a[1]; o.kind = a[2]; }
+    return o;
+  }
   function done(o, k) { return ((stored().planDone || {})[key(o)] || {})[k] || ''; }
   function tick(o, k, on) {
     P().update(function (s) {
@@ -694,7 +700,7 @@
   }
   window.StudyPlan = {
     kind: kind, time: time, card: card, cardText: cardText, cardFile: cardFile, cardFiles: cardFiles, jobOptions: jobOptions, sheets: sheets, pool: pool, inKind: inKind, ranked: ranked,
-    itemsOf: itemsOf, parts: parts, pieces: pieces, pack: pack, build: build, href: href, ctx: ctx, here: here, inAddress: inAddress, key: key, done: done, tick: tick,
+    itemsOf: itemsOf, parts: parts, pieces: pieces, pack: pack, build: build, href: href, ctx: ctx, here: here, inAddress: inAddress, key: key, ofKey: ofKey, done: done, tick: tick,
     kindOf: kindOf, stepHref: stepHref, quizHref: quizHref, redoHref: redoHref, block: block, find: find, after: after, last: last, recent: recent, remember: remember, name: name, split: split,
     modeOf: modeOf, setMode: setMode, setModes: setModes, prepare: prepare, refresh: refresh, stateOf: stateOf, states: states, stateIn: stateIn, STATE: STATE, saidKeys: saidKeys, saidIn: saidIn, saidMissed: saidMissed,
     clockOf: clockOf, over: over, interviewAt: interviewAt, startClock: startClock, setInterview: setInterview, backIds: backIds, back: back, quizIds: quizIds, saveScore: saveScore, score: score, PER_PLAN: PER_PLAN,

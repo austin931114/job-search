@@ -358,9 +358,10 @@ const refs = [...new Set(named.map(A.moved))], jobs = W.StudyMap.jobs().map((j) 
   const MIN = 60000, HOUR = 60, DAY = 24 * HOUR, T0 = new Date(2026, 11, 20, 9, 0).getTime(), ref = refs.filter((r) => /^network#(?!p-)/.test(r))[0];
   // list: the ratings [rate, minutes after T0, repeat]. hours: from T0 to the interview, 0 without one. Gives the first of these minutes
   // at which the question is due, or -1.
-  const box = (list, hours) => ({ 'prepSite.v1': JSON.stringify({ v: 1, planAt: hours ? { 'job:support:tech': { t: T0 + hours * HOUR * MIN, time: '2d' }, 'job:devops:tech': { t: T0 + 40 * DAY * MIN, set: true } } : {},
-    log: list.map((x, i) => ({ v: 1, uid: 'u' + i, kind: 'say', id: A.keyOf(ref), rate: x[0], at: new Date(T0 + x[1] * MIN).toISOString(), repeat: x[2] })) }) });
-  const back = (list, hours, minutes) => { const a = open('', box(list, hours)).Ask, on = minutes.filter((m) => a.due(T0 + m * MIN).indexOf(ref) >= 0); return on.length ? on[0] : -1; };
+  // The rating can have a fourth part: the key points that were ticked, of 5. id: another question than ref.
+  const box = (list, hours, id) => ({ 'prepSite.v1': JSON.stringify({ v: 1, planAt: hours ? { 'job:support:tech': { t: T0 + hours * HOUR * MIN, time: '2d' }, 'job:devops:tech': { t: T0 + 40 * DAY * MIN, set: true } } : {},
+    log: list.map((x, i) => ({ v: 1, uid: 'u' + i, kind: 'say', id: A.keyOf(id || ref), rate: x[0], at: new Date(T0 + x[1] * MIN).toISOString(), repeat: x[2], pts: x[3], of: x[3] && 5 })) }) });
+  const back = (list, hours, minutes, id) => { const a = open('', box(list, hours, id)).Ask, on = minutes.filter((m) => a.due(T0 + m * MIN).indexOf(id || ref) >= 0); return on.length ? on[0] : -1; };
   const all = [5, 9, 10, 11, 20, 60, 69, 70, 71, 120, 239, 240, 250, 309, 310, 311, 400, 600];
   check('before an interview: 10 minutes after Not yet', back([['missed', 0]], 30, all) === 10);
   check('then 1 hour after a Got it', back([['missed', 0], ['got', 10]], 30, all) === 70);
@@ -374,6 +375,23 @@ const refs = [...new Set(named.map(A.moved))], jobs = W.StudyMap.jobs().map((j) 
   check('without an interview: 1, 3 and 7 days after Got it', back([['got', 0]], 0, all.concat(days)) === DAY && back([['got', 0], ['got', DAY]], 0, days.slice(1)) === 4 * DAY && back([['got', 0], ['got', DAY], ['got', 4 * DAY]], 0, days.slice(4)) === 11 * DAY);
   check('and 10 minutes after Not yet', back([['missed', 0]], 0, all) === 10);
   check('an interview in 40 days changes nothing', back([['got', 0]], 100, all.concat(days)) === DAY);
+  // The last round: 3 weeks before the interview, a question that went well on days 0, 1, 4 and 11 has no turn left by the day schedule.
+  const at = (l) => l.map((d) => d * DAY), well = [0, 1, 4, 11].map((d) => ['got', d * DAY]), late = at([12, 14, 16, 18, 19, 19.4, 19.6, 20, 20.9]), far = refs.filter((r) => !/#p-/.test(r) && !A.within({ job: 'support', kind: 'tech', time: '2d' }).has(r))[0];
+  check('a question that went well each time comes once more in the last 36 hours', back(well, 21 * 24, late) === 19.6 * DAY && back(well, 0, late) === -1);
+  check('and then no more', back(well.concat([['got', 20 * DAY]]), 21 * 24, at([20.1, 20.5, 20.9, 20.99])) === -1);
+  check('not in the night after an answer', back([['got', 0], ['got', DAY], ['got', 5.4 * DAY]], 7 * 24, at([5.45, 5.6, 5.7, 5.8])) === 5.8 * DAY);
+  check('a question of another plan keeps its days', !!far && back(well, 21 * 24, late, far) === -1 && back(well.slice(0, 3), 11.5 * 24, at([10.1, 10.6, 10.9, 11.1]), far) === 10.9 * DAY && back(well.slice(0, 3), 11.5 * 24, at([10.1, 10.6, 10.9, 11.1])) === 10.1 * DAY, far);
+  const say = (list, hours, d) => { const a = open('', box(list, hours)).Ask; return a.comes(ref, T0 + d * DAY * MIN); };
+  check('the page names the day, and no turn after the interview', say(well, 21 * 24, 11.1) === 'in 9 days' && say(well.concat([['got', 20 * DAY]]), 21 * 24, 20.1) === '' && say([['got', 0]], 0, 0.1) === 'tomorrow', [say(well, 21 * 24, 11.1), say(well.concat([['got', 20 * DAY]]), 21 * 24, 20.1), say([['got', 0]], 0, 0.1)].join());
+  {
+    // The link of the start page and of My plan. Its time is the time of the page, so the answers are some days old.
+    const D = 86400000, now = Date.now(), o = { job: 'support', kind: 'tech', time: '2d' }, twelve = A.plan(o).sets.slice(0, 3).reduce((l, s) => l.concat(s.refs), []).slice(0, 12);
+    const link = (hours, rate) => { const b = { 'prepSite.v1': JSON.stringify({ v: 1, planAt: { 'job:support:tech': { t: now + hours * 3600000, time: '2d' } }, log: twelve.map((r, i) => [13, 12, 9, 2].map((d) => ({ v: 1, uid: 'u' + i + '-' + d, kind: 'say', id: A.keyOf(r), rate, at: new Date(now - d * D).toISOString() }))).flat() }) }, a = open('', b).Ask; return a.repeat(a.due(0, o).length, o).replace(/<[^>]+>/g, ''); };
+    check('the link says what the last round is, and what is open', link(20, 'got') === 'Once more before the interview: 5 of 12 questions' && link(200, 'got') === '' && link(20, 'missed') === 'Repeat 5 of your 12 open questions', [link(20, 'got'), link(200, 'got'), link(20, 'missed')].join(' | '));
+  }
+  // Got it, but few of the key points were ticked.
+  check('Got it with 1 of 5 key points comes back like a Not yet, and stays Got it', back([['got', 0, undefined, [2]]], 0, all) === 10 && open('', box([['got', 0, undefined, [2]]], 0)).Ask.state(ref) === 'got');
+  check('with 3 of 5 it does not, and not with nothing ticked', [[0, 1, 3], [], undefined].every((l) => back([['got', 0, undefined, l]], 0, all.concat(days)) === DAY));
   // The same sitting: 4 questions later the missed one comes back and goes well.
   const w = open('', box([['missed', 0]], 0)), a = w.Ask, b2 = box([['missed', 0]], 0);
   a.rate(ref, 'got', { repeat: true });

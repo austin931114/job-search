@@ -885,8 +885,11 @@
   var SAID = null, HEARD = [];
   function ms(at) { return typeof at === 'number' ? at : new Date(String(at).replace(' ', 'T')).getTime(); }
   function note(ref, r, at) { if (at && (!SAID[ref] || at >= SAID[ref].at)) SAID[ref] = { r: r, at: at }; }
-  function heard(ref, r, at, repeat) {
-    if (at) HEARD.push({ kind: 'quiz', id: ref, ok: r === 'got', at: at, repeat: !!repeat });
+  // Got it, but with less than half of the key points ticked. The rating stays, and the schedule counts it as Not yet: people pass too
+  // many of their own weak answers, and the ticks say more than the button. Nothing ticked says nothing (the old pages saved that too).
+  function thin(x) { return !!(x && x.of && x.pts && x.pts.length && x.pts.length * 2 < x.of); }
+  function heard(ref, r, at, repeat, x) {
+    if (at) HEARD.push({ kind: 'quiz', id: ref, ok: r === 'got' && !thin(x), at: at, repeat: !!repeat });
     if (!repeat) note(ref, r, at);
   }
   function useLog(log) {
@@ -894,11 +897,11 @@
     var by = window.Learn.said(log, P().load().said), done = (P().load().scen || {}).items || {};
     SAID = table(); HEARD = [];
     if (window.Marks) window.Marks.use(log);
-    Object.keys(by).forEach(function (k) { by[k].forEach(function (x) { heard(refOf(k), x.r, ms(x.at)); }); });
+    Object.keys(by).forEach(function (k) { by[k].forEach(function (x) { heard(refOf(k), x.r, ms(x.at), false, x); }); });
     function result(id, x) { if (id && id.indexOf('#') > 0 && isTask(moved(id))) note(moved(id), x.got >= x.max ? 'got' : 'missed', ms(x.at)); }
     Object.keys(done).forEach(function (id) { result(id, done[id]); });
     log.forEach(function (e) {
-      if (e && e.kind === 'say' && e.repeat && e.id && e.rate) heard(refOf(e.id), e.rate, ms(e.at), true);
+      if (e && e.kind === 'say' && e.repeat && e.id && e.rate) heard(refOf(e.id), e.rate, ms(e.at), true, e);
       if (e && e.kind === 'scen' && !e.repeat) result(e.id, e);
     });
     return SAID;
@@ -912,33 +915,39 @@
     for (k in more || {}) if (own(more, k) && !own(e, k)) e[k] = more[k];
     if (!SAID) useLog();
     at = ms(P().record(e).at);
-    if (e.kind === 'say') { heard(ref, e.rate, at, e.repeat); return; }
+    if (e.kind === 'say') { heard(ref, e.rate, at, e.repeat, e); return; }
     if (e.repeat) return;
     note(ref, e.rate, at);
     P().update(function (s) { s.scen = s.scen || { items: {}, drafts: {} }; (s.scen.items = s.scen.items || {})[ref] = { got: good, max: 1, at: P().today() }; });
   }
-  // The next interview, from the clocks of all plans (state.planAt of plan.js). 0: none is known.
-  function nextInterview(now) {
-    var at = P().load().planAt || {};
-    return Object.keys(at).reduce(function (t, k) { var x = (at[k] || {}).t || 0; return x > now && (!t || x < t) ? x : t; }, 0);
+  // What the schedules of learn/review.js need to know: the next interview, from the clocks of all plans (state.planAt of plan.js, 0 when
+  // none is known), and for the last round before it, which questions belong to its plan.
+  function clocks(now) {
+    var at = P().load().planAt || {}, key = '', t = 0, w = null;
+    Object.keys(at).forEach(function (k) { var x = (at[k] || {}).t || 0; if (x > now && (!t || x < t)) { t = x; key = k; } });
+    return { now: now, interviewAt: t, lastRound: function (ref) { w = w || within(SP().ofKey(key, at[key].time)); return w.has(ref); } };
   }
   // The questions to say again now, by the two schedules of learn/review.js: the ones rated Not yet first, then the longest wait first.
   // With an interview in the next 48 hours: 10 minutes after Not yet, then 1 hour and 4 hours after each Got it, until it went well 3
-  // times in a row, and once 4 hours after a first Got it. Else 10 minutes after Not yet, and 1, 3 and 7 days after Got it.
+  // times in a row, and once 4 hours after a first Got it. Else 10 minutes after Not yet, and 1, 3 and 7 days after Got it. In the last
+  // 36 hours before the interview, each question of its plan comes once more (last: how many of the list are here for that).
   // o: only what belongs to this plan (within). Without it, all questions.
   function due(now, o) {
     now = now || Date.now();
     if (!SAID) useLog();
-    var L = window.Learn, at = nextInterview(now), st = L.states(HEARD, { now: now, interviewAt: at }), when = table(), wait = L.SETTINGS.short.missSteps[0] * 60000;
+    var L = window.Learn, c = clocks(now), st = L.states(HEARD, c), when = table(), wait = L.SETTINGS.short.missSteps[0] * 60000, out;
     HEARD.forEach(function (e) { when[e.id] = Math.max(when[e.id] || 0, e.at); });
-    return L.redo(st, Object.keys(when).filter(function (r) { return topicOf(r) && !isTask(r) && (st[r].status !== 'missed' || now - when[r] >= wait); })
-      .sort(function (a, b) { return when[a] - when[b]; }), { interviewAt: at, now: now }).filter(o ? within(o).has : Boolean);
+    out = L.redo(st, Object.keys(when).filter(function (r) { return topicOf(r) && !isTask(r) && (st[r].status !== 'missed' || now - when[r] >= wait); })
+      .sort(function (a, b) { return when[a] - when[b]; }), c).filter(o ? within(o).has : Boolean);
+    out.last = out.filter(function (r) { return st[r].lastRound; }).length;
+    return out;
   }
 
   // The link that repeats the n questions that are due, for the card "Next" of the start page and of a plan. '' when there are none.
+  // In the last round before an interview most of them went well before, so they are not called open.
   function repeat(n, o) {
-    var most = P().many('mock', 5);
-    return !n ? '' : '<a class="quiet" href="' + P().esc(window.Ask.href.mock({ again: true, plan: o })) + '">' + (n > most ? 'Repeat ' + most + ' of your ' + n + ' open questions' : 'Repeat ' + M().plural(n, 'question')) + '</a>';
+    var most = P().many('mock', 5), last = n && due(0, o).last * 2 > n;
+    return !n ? '' : '<a class="quiet" href="' + P().esc(window.Ask.href.mock({ again: true, plan: o })) + '">' + (last ? 'Once more before the interview: ' + (n > most ? most + ' of ' : '') + M().plural(n, 'question') : n > most ? 'Repeat ' + most + ' of your ' + n + ' open questions' : 'Repeat ' + M().plural(n, 'question')) + '</a>';
   }
   // The row that opens the cheat sheet of a plan, for the start page and My plan. '' while no topic of the plan has concepts to read.
   function sheetRow(o) {
@@ -963,7 +972,7 @@
   function comes(refs, now) {
     now = now || Date.now(); refs = [].concat(refs).map(moved);
     if (!SAID) useLog();
-    var st = window.Learn.states(HEARD.filter(function (e) { return refs.indexOf(e.id) >= 0; }), { now: now, interviewAt: nextInterview(now) });
+    var st = window.Learn.states(HEARD.filter(function (e) { return refs.indexOf(e.id) >= 0; }), clocks(now));
     function one(ref) {
       var s = st[ref] || {}, short = s.short || {}, h, d;
       if (short.active && short.nextDue > now) { h = Math.round((short.nextDue - now) / 3600000); return [short.nextDue, h < 1 ? 'in ' + Math.max(1, Math.round((short.nextDue - now) / 60000)) + ' minutes' : h === 1 ? 'in 1 hour' : 'in ' + h + ' hours']; }
@@ -1007,7 +1016,7 @@
   function fix(root) { var O = window.OldLinks; if (O && O.fix) O.fix(root); }
 
   window.Ask = {
-    q: q, load: load, files: files, ready: ready, topic: topic, topicOf: topicOf, list: list, plan: plan, topics: topics, change: change, often: often, names: names, nameIn: nameIn, state: state, rate: rate, due: due, missed: missed, within: within, comes: comes, last: last, useLog: useLog,
+    q: q, load: load, files: files, ready: ready, topic: topic, topicOf: topicOf, list: list, plan: plan, topics: topics, change: change, often: often, names: names, nameIn: nameIn, state: state, rate: rate, due: due, thin: thin, missed: missed, within: within, comes: comes, last: last, useLog: useLog,
     mark: mark, unmark: unmark, setDone: setDone, href: href, fix: fix, old: old, moved: moved, shortName: shortName, areaName: areaName, capital: capital, employer: employer, keyOf: keyOf, refOf: refOf, FREQ: FREQ, repeat: repeat,
     'case': task, cases: tasks, KINDS: KINDS, more: more, loadMore: loadMore, how: how, read: read, sourceList: sourceList, sheetRow: sheetRow
   };

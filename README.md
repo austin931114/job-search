@@ -199,7 +199,7 @@ It starts `serve.js` on a free port with a temporary log file, so `private/` is 
 
 ### What comes back
 
-The pages read the answer log (the server's when served, plus this browser's) and work out what to repeat by fixed rules, with no account, key or web request. A question rated "Not yet" comes back once at the end of the same practice, and then after 10 minutes in Review and in the next mock interview. After a second try that went well, it waits an hour when an interview is near. For the quick quiz:
+The pages read the answer log (the server's when served, plus this browser's) and work out what to repeat by fixed rules, with no account, key or web request. A question rated "Not yet" comes back once at the end of the same practice, and then after 10 minutes in Review and in the next mock interview. After a second try that went well, it waits an hour when an interview is near. "Got it" with less than half of the key points ticked keeps its rating and comes back like a "Not yet". In the last 36 hours before an interview, each question of its plan that was said before comes once more, and none is planned for later. For the quick quiz:
 
 - A miss comes back once at the end of the same quiz session. That repeat is logged but not counted, so the question stays missed until a later session.
 - A right answer with "I'm guessing" ticked counts as missed.
@@ -208,7 +208,7 @@ The pages read the answer log (the server's when served, plus this browser's) an
 - The ones missed come first, the ones that were marked sure before the others.
 - In a plan for an interview less than 2 days away, a shorter schedule counts in minutes and hours.
 
-Every number is a labelled setting in `site/learn/review.js`. They are design choices, not research results.
+Every number is a labelled setting in `site/learn/review.js`. They are design choices. `research/65-study-site-organization-2026-12-24.md` holds them against studies.
 
 ## Research notes
 
@@ -268,6 +268,7 @@ Every number is a labelled setting in `site/learn/review.js`. They are design ch
 | `research/54-learning-skills-2026-12-23.md` | Learning skills for AI assistants that were read and checked, and what they changed on the site |
 | `research/55-interview-first-rebuild-2026-12-23.md` | The rebuild around the interview question: which duplicate parts, topics and quiz questions were merged, and what was compared and kept apart |
 | `research/63-cloud-support-specialties-2026-12-24.md` | The specialties of cloud support engineers at AWS: which are real, what each one needs, whether the site has it, and the tools that postings name. The source of `site/data/focus.js` |
+| `research/65-study-site-organization-2026-12-24.md` | How the study site is organized, held against studies on learning and measured: when a question comes back, how people rate themselves, speed, and what is open |
 
 ## How reliable the content is
 

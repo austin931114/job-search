@@ -115,6 +115,14 @@ attempt('short schedule: 10 minutes, 1 hour, 4 hours, done after 3 right, a last
     got.every(Boolean), 'failed steps: ' + got.map((g, i) => g ? null : i + 1).filter(Boolean).join(', '));
 });
 
+attempt('the last round: only for who asks for it, only for the questions of the plan, and once', () => {
+  const at = NOW + 20 * H, old = ['a', 'b'].map((id) => [9, 8, 5, 2].map((d) => e(id, NOW - d * D, true))).flat(), opt = { now: NOW, interviewAt: at };
+  const mine = (log) => Learn.states(log, Object.assign({ lastRound: (id) => id === 'a' }, opt)), st = mine(old), redo = (s) => Learn.redo(s, ['a', 'b'], opt);
+  check('the last round: only for who asks for it, only for the questions of the plan, and once',
+    same(redo(st), ['a']) && st.a.lastRound === true && !st.b.lastRound && same(redo(Learn.states(old, opt)), []) && same(redo(mine(old.concat([e('a', NOW - H, true)]))), []),
+    JSON.stringify([redo(st), redo(Learn.states(old, opt)), redo(mine(old.concat([e('a', NOW - H, true)])))]));
+});
+
 attempt('lists and redo: sure-wrong first, then other misses, then what is due', () => {
   const at = NOW + 20 * H, log = [e('m1', NOW - H, false, { conf: 'sure' }), e('m2', NOW - H, false), e('k', NOW - 2 * D, true)];
   const st = Learn.states(log, { now: NOW, interviewAt: at }), ids = ['m2', 'm1', 'k', 'new'];

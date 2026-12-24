@@ -99,6 +99,7 @@ check('with no limit the plan has every subject', !mx.left.length && !mx.part.le
 check('with no limit there is no morning of the interview', !mx.days.some((d) => d.morning));
 check('no day of a plan with no limit has more than a day of study', mx.days.every((d) => d.blocks.filter((b) => b.type !== 'break').reduce((a, b) => a + b.minutes, 0) <= W.PLANS.set.day));
 check('a mix has its own key, so its ticks and modes are its own', SP.key({ mix: 'Test mix' }) === 'mix:Test mix');
+check('a key gives its plan back', [{ mix: 'A: b, c', time: '1d' }, { job: 'support', kind: 'tech', time: '2d' }, { card: W.CARDS[0].id, kind: 'final', time: 'all' }].every((o) => { const x = SP.ofKey(SP.key(o), o.time); return SP.key(x) === SP.key(o) && x.time === o.time; }));
 SP.tick({ mix: 'Test mix' }, 'card', true);
 SP.saveMix(Object.assign(SP.mixOf('Test mix'), { name: 'Renamed mix' }), 'Test mix');
 check('renaming a mix keeps its ticks', SP.done({ mix: 'Renamed mix' }, 'card') && !SP.mixOf('Test mix'));

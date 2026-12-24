@@ -371,7 +371,7 @@ function mock(t, how, ticks) {
   same('the next question', t.at('.where'), 'Question 2 of ' + n);
   const re = open(address, box, 'reload');
   same('a reload goes on at the same question', [re.at('.where'), re.at('h1')], [t.at('.where'), t.at('h1')]);
-  const asked = mock(re, 'g', 2);
+  const asked = mock(re, 'g', 3);
   same('a question rated Not yet comes back once at the end', asked.length, n);
   look(re, 'mock, the last screen');
   same('the first rating counts', re.at('.score h1'), 'You had ' + (n - 1) + ' of ' + n);
@@ -383,6 +383,8 @@ function mock(t, how, ticks) {
   same('all of them Not yet, twice', many.at('.score p'), 'These ' + n + ' come back in 10 minutes.');
   const mixed = open(address); mock(mixed, 'aagggga', 0);
   same('one of the two went well the second time', mixed.at('.score p'), 'These 2 come back, the first one in 10 minutes.');
+  const few = open(address); mock(few, 'g', 1);
+  same('Got it with 1 key point ticked comes back like a Not yet, and the last screen says so', [few.at('.score h1'), few.at('.over h2'), few.at('.over .hint')], ['You had ' + n + ' of ' + n, 'Got it, but more than half was left out', 'These ' + n + ' come back in 10 minutes.']);
   const log = re.state.log.filter((e) => e.kind === 'say');
   same('each rating is saved once, the second round as a repeat', [log.length, log.filter((e) => e.repeat).length], [n + 1, 1]);
   same('the set is marked as done', [open('practice.html?role=support', box).w.Ask.plan(o).sets[0].mocked, re.state.quizHistory.length], [true, 1]);

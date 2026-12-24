@@ -198,8 +198,8 @@
       X.keep({ mode: 'mock', right: had.length, total: all.length, topics: topics });
       S.done = true; save();
     }
-    // Got it, but with less than half of the points ticked: worth one more look.
-    var thin = had.filter(function (y) { return y.pts && y.pts.length * 2 < y.of; });
+    // Got it, but with less than half of the points ticked: the schedule brings it back like a Not yet (Ask.thin).
+    var thin = had.filter(A.thin);
     had = had.filter(function (y) { return thin.indexOf(y) < 0; });
     var slow = Math.round(all.reduce(function (s, y) { return s + (y.secs || 0); }, 0) / all.length);
     // A technical round often ends with a task: one of the same topics, when there is one.
@@ -209,7 +209,7 @@
       (!not.length ? (thin.length ? 'All of them, but some answers were short.' : 'All of them. Well done.') : again(refsOf(not))) +
       (slow > AMBER ? ' You took ' + clock(slow) + ' for an answer. Aim for less than 2 minutes.' : '') + '</p></div>' +
       (not.length ? '<section class="over"><ol class="rows2">' + not.map(row).join('') + '</ol></section>' : '') +
-      (thin.length ? '<section class="over"><h2>Got it, but more than half was left out</h2><ol class="rows2">' + thin.map(row).join('') + '</ol></section>' : '') + go(refs, topics) +
+      (thin.length ? '<section class="over"><h2>Got it, but more than half was left out</h2><p class="hint">' + again(refsOf(thin)) + '</p><ol class="rows2">' + thin.map(row).join('') + '</ol></section>' : '') + go(refs, topics) +
       (task ? '<p class="more"><a href="' + esc(A.href['case'](t)) + '">One more: ' + esc(task.kindName.charAt(0).toLowerCase() + task.kindName.slice(1)) + '</a></p>' : '') +
       (had.length ? '<section class="over"><details class="fold"><summary>The ones you had <span>' + X.many(had.length, 'question') + '</span></summary><ol class="rows2">' + had.map(row).join('') + '</ol></details></section>' : '');
     window.scrollTo(0, 0);
