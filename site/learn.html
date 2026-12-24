@@ -154,12 +154,14 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
     if (x.depth !== 'deep' && x.depth !== 'quick') x.depth = '';
     return x;
   }
-  // run(x): what the address asks for.
+  // run(x, last): what the address asks for. last: the plan opened last, or null.
   //   kind     'set', 'topic', 'task' (go: it has a page of its own) or 'lost'
   //   refs     the questions in order; at: the place in them, -1 is the first screen, refs.length the last one
   //   how      the screen "How to answer" of a topic (more=how)
   //   extra    the questions of the topic that are asked less often. gone: the question of the address is not there any more
-  function run(x) {
+  //   o, by    the plan in the address, which is the way back. by: that one, or else the plan opened last. It says how often each
+  //            question is asked, so that a question has the same label on every screen, and whether the round is a written test
+  function run(x, last) {
     var ref = x.q ? A.moved(x.q) : '', home = ref ? A.topicOf(ref) : '', depth = x.depth || (P.load().studyMode === 'deep' ? 'deep' : 'quick'), o, p, s, t, r;
     if (ref && A['case'] && A['case'](ref)) return { kind: 'task', go: A.href['case']({ id: ref }) };
     if (x.set) {
@@ -178,9 +180,11 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
     r.how = r.kind === 'topic' && x.more === 'how';
     r.at = r.how ? -1 : x.end || x.more ? r.refs.length : ref ? r.refs.indexOf(ref) : -1;
     r.gone = !!ref && !home;
-    r.depth = depth; r.visit = x.depth; r.more = x.more;
+    r.depth = depth; r.visit = x.depth; r.more = x.more; r.by = r.o || last || undefined;
+    if (r.by) A.list(r.by); // Ask.q counts in this list, and needs it to be there
     return r;
   }
+  function written(r) { var o = r.by; return !!o && ((o.mix ? SP.mixOf(o.mix) : o) || {}).kind === 'test'; }
   function setOf(p, num, ref) {
     var s = p && p.sets[num - 1];
     if (!p || (s && (!ref || s.refs.indexOf(ref) >= 0))) return s || null;
@@ -238,7 +242,7 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
   // One line of a list of questions. better: what second() found. last: in the list of the last screen, where the page comes back to
   // after the rating.
   function row(r, ref, i, better, last) {
-    var q = A.q(ref), s = A.state(ref), small = [better[ref] ? '<span class="ok">Got it on the second try</span>' : s === 'again' && !last ? '<span class="ny">Not yet</span>' : '', q.freq ? esc(q.freqText) : '', r.kind === 'set' ? esc(q.topicName) : ''].filter(Boolean).join(' · ');
+    var q = A.q(ref, r.by), s = A.state(ref), small = [better[ref] ? '<span class="ok">Got it on the second try</span>' : s === 'again' && !last ? '<span class="ny">Not yet</span>' : '', q.freq ? esc(q.freqText) : '', r.kind === 'set' ? esc(q.topicName) : ''].filter(Boolean).join(' · ');
     return '<li class="' + (s === 'got' ? 'done' : s === 'again' ? 'again' : '') + '">' + '<a href="' + esc(to(r, i)) + '" data-go="' + i + '"' + (last ? ' data-back="1"' : '') + '><span class="tick"' + (s === 'got' ? ' role="img" aria-label="Got it"' : '') + '>' + (i + 1) + '</span><span class="t"><b>' + esc(q.ask) + '</b>' + (small ? '<small>' + small + '</small>' : '') + '</span>' +
       (last && !better[ref] ? '<span class="m act">Again</span>' : '') + '</a></li>';
   }
@@ -396,8 +400,8 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
   }
   // A short answer that is not the learner's own: a made-up sample, or a frame with blanks. mock.html says the same.
   var KIND = { sample: 'Only a sample. Use your own words and examples.', frame: 'Only a frame. Fill it with your own facts.' };
-  // answer(q, depth): the answer, and what its closed parts hold when they are opened.
-  function answer(q, depth) {
+  // answer(q, depth, test): the answer, and what its closed parts hold when they are opened. test: it's for a written test.
+  function answer(q, depth, test) {
     var deep = depth === 'deep', d = deepParts(q), t = q.trap.concat(d.traps), chart = q.chart || '', l = layout(d.parts, deep ? 57 - tall(chart) : 24), name = q.trapName || 'Common mistake', fill = { chart: chart }, some = deep ? q.points.length : few(q, t[0], 1 + !!chart + !!q.next.length + !!q.src.length + !!(q.sources || q.media));
     var story = d.stories || (split(window.PLANS && window.PLANS.storyGroups).indexOf((M.groupOf(q.topic) || {}).id) >= 0 && /class="(own|blank)"/.test(q.deep));
     fill.next = asks(q.next.map(function (x) { return { q: x.q, a: named(x.a) }; }));
@@ -410,7 +414,7 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
       (q.next.length ? later('They may ask next', plural(q.next.length, 'question'), 'next') : '') + (fill.detail ? later('More detail', '', 'detail') : '') +
       (q.src.length ? later('Where this was asked', q.n ? plural(q.n, 'report') : '', 'asked') : '') + (fill.sources ? later(q.media ? (q.sources ? 'Sources and videos' : 'Videos and reading') : 'Sources', '', 'sources') : '') +
       (story ? '<p class="links">' + link(P.href('behavioral.html'), 'My stories') + '</p>' : '') +
-      (deep ? '<div class="again-say"><h2>Now say it</h2><p>' + esc(q.ask) + '</p></div>' : '');
+      (deep ? '<div class="again-say"><h2>' + (test ? 'Now answer it from memory' : 'Now say it') + '</h2><p>' + esc(q.ask) + '</p></div>' : '');
     return { html: html, fill: fill };
   }
   // question(r, q, shown, again, from): the screen of the question at r.at: first the question alone, then the answer, which the page
@@ -422,7 +426,7 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
       '<div class="mode" role="group" aria-label="How to read">' + [['quick', 'Quick review'], ['deep', 'Deep dive']].map(function (m) { return '<button type="button" data-depth="' + m[0] + '" aria-pressed="' + (r.depth === m[0]) + '">' + m[1] + '</button>'; }).join('') + '</div></div>' +
       '<h1 tabindex="-1"' + (ask.length > 130 ? ' class="long"' : '') + '>' + esc(ask) + '</h1>' +
       (shown ? '<div class="answer iv' + (q.ref.indexOf('#') < 0 ? ' text' : '') + '" tabindex="-1" aria-label="Answer"><p class="muted" role="status">Loading.</p></div>'
-        : '<p class="hint">' + (again ? 'You said Not yet. Try it once more, from memory.' : 'Say your answer out loud first.') + '</p><button type="button" class="btn primary big" data-act="open">Show the answer</button>' + (q.also.length ? '<details class="ways"><summary>Other ways they ask it</summary>' + ways(q) + '</details>' : '')) +
+        : '<p class="hint">' + (again ? 'You said Not yet. Try it once more, from memory.' : written(r) ? 'Think of your answer first.' : 'Say your answer out loud first.') + '</p><button type="button" class="btn primary big" data-act="open">Show the answer</button>' + (q.also.length ? '<details class="ways"><summary>Other ways they ask it</summary>' + ways(q) + '</details>' : '')) +
       '</article>' + (from ? '<div class="dock"><button type="button" class="btn primary" data-act="leave">' + from + '</button></div>' : shown ? '<div class="dock"><button type="button" class="btn" data-rate="again">Not yet</button><button type="button" class="btn primary" data-rate="got">Got it</button></div>' : '');
   }
 
@@ -448,8 +452,8 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
       h += '<p class="lead">' + (got || states.indexOf('again') >= 0 ? esc(r.name) + ': ' + plural(states.filter(function (s) { return s === 'new'; }).length, 'question') + ' without an answer yet' : plural(n, 'question') + ', about ' + plural(n * (r.depth === 'deep' ? 5 : 2), 'minute')) + '</p>' +
         '<p><a class="btn primary big" href="' + esc(to(r, left)) + '" data-go="' + left + '">' + (left ? 'Go on with question ' + (left + 1) : 'Start') + '</a></p>';
     } else {
-      // A mock interview needs more than one or two questions.
-      h += '<p class="lead">' + esc(r.name) + '</p>' + (r.kind === 'set' ? afterSet(r) : n + r.topic.extra.length < 3 && r.topic.quiz ? next('Quick quiz on this topic', plural(Math.min(r.topic.quiz, 10), 'question'), M.quizHref([r.topic.id], Math.min(r.topic.quiz, 10)))
+      // A mock interview needs more than one or two questions, and a written test has none.
+      h += '<p class="lead">' + esc(r.name) + '</p>' + (r.kind === 'set' ? afterSet(r) : (written(r) || n + r.topic.extra.length < 3) && r.topic.quiz ? next('Quick quiz on this topic', plural(Math.min(r.topic.quiz, 10), 'question'), M.quizHref([r.topic.id], Math.min(r.topic.quiz, 10)))
         : next('Mock interview on this topic', 'Out loud, about ' + plural(Math.min(n, 10), 'minute'), A.href.mock({ topic: r.topic.id })));
     }
     if (states.indexOf('again') >= 0) h += '<h2 class="not">Not yet' + (Object.keys(better).some(function (ref) { return better[ref]; }) ? ' on the first try' : '') + '</h2>' + rows(r.refs.map(function (ref, i) { return states[i] === 'again' ? row(r, ref, i, better, true) : ''; }));
@@ -466,7 +470,7 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
   // The closed parts of the last screen of a topic, in a fixed order, each only when it has something. The screen has at most 10
   // links and buttons: when questions rated Not yet take the room, the parts wait together in one.
   function rest(r, o, m) {
-    var t = r.topic, extra = { kind: 'topic', topic: t, refs: t.extra, extra: true }, better = second(t.extra), quiz = Math.min(t.quiz, 10), tasks = t.cases || [], h = [];
+    var t = r.topic, extra = { kind: 'topic', topic: t, refs: t.extra, extra: true, by: r.by }, better = second(t.extra), quiz = Math.min(t.quiz, 10), tasks = t.cases || [], h = [];
     var room = 8 - r.refs.filter(function (ref) { return A.state(ref) === 'again'; }).length - (o && nextTopic(o, t.id) ? 1 : 0) - (quiz ? 1 : 0);
     function def(l, f) { return '<dl>' + l.map(function (x, i) { return '<div data-i="' + i + '">' + f(x) + '</div>'; }).join('') + '</dl>'; }
     function closed(l, f) { return '<div class="asks">' + l.map(function (x, i) { return '<details data-i="' + i + '"><summary><span>' + x.q + '</span></summary><div class="a">' + f(x) + '</div></details>'; }).join('') + '</div>'; }
@@ -526,7 +530,7 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
       link(set ? P.href(P.START) : P.href('topics.html'), set ? 'My plan' : 'All topics', set ? 'btn primary big' : 'quiet');
   }
 
-  window.LearnPage = { read: read, run: run, to: to, open: open, order: order, came: came, after: after, soon: soon, second: second, KIND: KIND, first: first, how: how, question: question, answer: answer, last: last, rest: rest, item: item, best: best, lost: lost, nodes: nodes, deepParts: deepParts, layout: layout, lines: lines, nextTopic: nextTopic };
+  window.LearnPage = { read: read, run: run, written: written, to: to, open: open, order: order, came: came, after: after, soon: soon, second: second, KIND: KIND, first: first, how: how, question: question, answer: answer, last: last, rest: rest, item: item, best: best, lost: lost, nodes: nodes, deepParts: deepParts, layout: layout, lines: lines, nextTopic: nextTopic };
 })();
 </script>
 <script>
@@ -555,7 +559,7 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
   // ------------------------------------------------------------ the screens
   function show() {
     var mine = ++turn;
-    X = L.read(location.search); R = L.run(X); Q = null; FILL = {}; seen = {}; shown = false;
+    X = L.read(location.search); R = L.run(X, lastPlan); Q = null; FILL = {}; seen = {}; shown = false;
     wait = Date.now() + 350;
     if (R.kind === 'task') { location.replace(R.go); return; }
     if (R.kind === 'lost') { paint(L.lost(R), 'Not here'); search(); return; }
@@ -571,7 +575,7 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
     var ref = R.refs[R.at];
     // The address names the question by its ref of today.
     if (X.q !== ref) history.replaceState(state(), '', L.to(R, R.at));
-    Q = A.q(ref); shown = !!state().open;
+    Q = A.q(ref, R.by); shown = !!state().open;
     paint(L.question(R, Q, shown, returned(), from()), (from() ? 'Read again' : 'Question ' + (R.at + 1) + ' of ' + R.refs.length) + ': ' + R.name);
     if (shown) answer(mine);
   }
@@ -584,7 +588,7 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
     var a = box.querySelector('.answer'), x;
     if (!a) return;
     if (!Q.loaded) { a.innerHTML = '<p>The answer did not load. Load the page again.</p>'; return; }
-    x = L.answer(Q, R.depth); FILL = x.fill;
+    x = L.answer(Q, R.depth, L.written(R)); FILL = x.fill;
     a.innerHTML = x.html;
     dress(a);
     if (state().find) mark(a);
@@ -622,7 +626,7 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
   function end(mine) {
     var done = R.refs.every(function (ref) { return A.state(ref) !== 'new'; }), t = R.topic, m = null, late = false;
     if (R.kind === 'set' && done && !R.set.learned) A.mark(R.o, R.set.num, 'learned');
-    if (R.extra) { R = L.run({ topic: t.id, end: '1', q: '', set: '', more: X.more, depth: R.visit }); }
+    if (R.extra) { R = L.run({ topic: t.id, end: '1', q: '', set: '', more: X.more, depth: R.visit }, lastPlan); }
     if (t) A.loadMore(t.id, function () {
       m = A.more(t.id);
       if (late && mine === turn) { box.querySelector('.rest').innerHTML = L.rest(R, lastPlan, m); parts(m); }

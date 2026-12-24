@@ -373,6 +373,29 @@ const four = topics.filter((id) => A.topic(id).core.length === 5 && A.topic(id).
   same('after the mock interview the next set is next', [t.at('.nextup h2'), t.box.querySelector('.nextup a').getAttribute('href')], ['Set 2: ' + P.sets[1].title, 'learn.html?set=2&' + plan + '&role=support']);
   const test = goto('learn.html?set=1&job=' + W.StudyMap.jobs()[0].id + '&kind=test&time=1d&role=support');
   check('a set for an online test ends with a quick quiz', /Then comes a quick quiz\./.test(test.at('.all')), test.at('h1') + ' ' + test.at('.all'));
+  // A written test: nobody is asked to say something. last: the plan opened last, as plan.html saves it.
+  const said = (x) => /\bout loud\b|\bsay (it|your)\b/i.test(x), pick = (job, kind) => ({ 'prepSite.v1': JSON.stringify({ planPick: { card: '', job, kind, time: '1d' } }) }), before = test.click('.btn.primary').at('.q');
+  test.click('[data-depth="deep"]').click('[data-act]');
+  same('in its questions it says think, not say', [/Think of your answer first\./.test(before), said(before), test.at('.again-say h2')], [true, false, 'Now answer it from memory']);
+  const alone = goto('learn.html?topic=' + four + '&role=support', pick('data-analyst', 'test')).click('.btn.primary');
+  same('so does a topic, when the plan opened last is for an online test', alone.at('.hint'), 'Think of your answer first.');
+  for (let i = 0; i < 9 && !alone.has('.last'); i++) alone.rate('got');
+  same('and after it comes a quick quiz, not a mock interview', [alone.at('.nextup h2'), said(alone.at('.nextup'))], ['Quick quiz on this topic', false]);
+  // How often a question is asked, for some plans: the list of the set, the question in it, the list of its topic, and the question there.
+  const labels = [], differ = [];
+  [['data-analyst', 'test'], ['data-analyst', 'tech'], ['aws-support', 'tech'], ['data-ai', 'final']].filter((x) => W.StudyMap.job(x[0])).forEach(([job, kind]) => {
+    const own = pick(job, kind), set = goto('learn.html?set=1&job=' + job + '&kind=' + kind + '&time=1d&role=support', own), L1 = set.w.LearnPage.run(set.w.LearnPage.read('?set=1&job=' + job + '&kind=' + kind + '&time=1d')).refs, list = set.box.querySelectorAll('.rows2 small').map((e) => /Asked[\w ]+/.exec(text(e)));
+    L1.forEach((ref, i) => {
+      const id = A.topicOf(ref), at = (x) => goto(x + '&role=support', own), row = at('learn.html?topic=' + id).box.querySelectorAll('.rows2 a').filter((e) => e.getAttribute('href').indexOf('q=' + encodeURIComponent(ref) + '&') > 0)[0];
+      const four_ = [list[i] ? list[i][0].trim() : 'Likely', at('learn.html?set=1&job=' + job + '&kind=' + kind + '&time=1d&q=' + encodeURIComponent(ref)).at('.freq'), row ? (/Asked[\w ]+/.exec(text(row.querySelector('small'))) || ['Likely'])[0].trim() : '', at('learn.html?topic=' + id + '&q=' + encodeURIComponent(ref)).at('.freq')].filter(Boolean);
+      labels.push(four_[0]);
+      if (uniq(four_).length > 1) differ.push(job + ' ' + kind + ' ' + ref + ': ' + four_.join(', '));
+    });
+  });
+  none('a question says the same on every screen: how often it is asked for this job and round', differ);
+  const both = goto('learn.html?topic=dns&' + plan + '&role=support');
+  same('a topic can have a plan in its address: then the way back is the plan', [both.at('h1'), both.at('.stepline .back'), both.click('.btn.primary').at('.stepline .back')], ['DNS', 'My plan', 'My plan']);
+  check('with more than one label among them', uniq(labels).length > 1 && labels.length > 9, labels.join());
   same('a set keeps the question of its address', [goto('learn.html?set=1&' + plan + '&q=' + encodeURIComponent(s.refs[2]) + '&role=support').at('.where')], ['Question 3 of ' + n]);
   same('a question that has moved to another set opens there', goto('learn.html?set=1&' + plan + '&q=' + encodeURIComponent(P.sets[1].refs[0]) + '&role=support').q, P.sets[1].refs[0]);
   // After the last set of the round itself the plan is next, not a set with questions of other rounds.
