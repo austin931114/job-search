@@ -152,7 +152,7 @@ details.fold > .fold { margin-bottom: 0; }
   }
   function next(p) {
     var s = p.next && p.sets[p.next.set - 1], y = own(p), again, on;
-    if (!p.sets.length) return card('Add a topic or an interview', 'Then your questions show up here.', '#topics', 'Add a topic', '<a class="quiet" href="' + esc(alsoHref(p)) + '">Add an interview</a>', data('open', 'topicFind'));
+    if (!p.sets.length) return card('Add a topic or an interview', 'Then your questions show up here.', '#topics', 'Add a topic', '<button type="button" class="linkish"' + data('go', alsoHref(p)) + '>Add an interview</button>', data('open', 'topicFind'));
     // The sets that are enough are done, and no extra one is begun: the full mock interview comes before more sets.
     if (!s || p.roundDone) {
       again = notYet(p);
@@ -223,6 +223,7 @@ details.fold > .fold { margin-bottom: 0; }
   }
 
   // ------------------------------------------------------------ change this plan
+  // The ways to the start page are buttons (data-go): old-links.js cuts a tapped link to index.html down to the name of the page.
   function alsoHref(p) { return P.href(P.START, 'also=1' + SP.ctx(p.o), p.o.role); }
   function choice(name, id, list, cur, attr) {
     return '<span class="lab" id="l-' + id + '">' + name + '</span><div class="pick" role="group" aria-labelledby="l-' + id + '">' + list.map(function (x) { return '<button type="button"' + attr(x) + ' aria-pressed="' + (x.id === cur) + '">' + esc(x.name) + '</button>'; }).join('') + '</div>';
@@ -236,9 +237,9 @@ details.fold > .fold { margin-bottom: 0; }
       choice('How deep', 'depth', [{ id: 'quick', name: 'Quick review' }, { id: 'deep', name: 'Deep dive' }], p.depth, function (x) { return data('depth', x.id); }) +
       topics(p) +
       fold('second', xs.length ? 'A second interview' : 'Add an interview', also.length ? plural(also.length, 'interview') + ' added' : '', (also.length ? '<div class="pick">' + also.map(function (x) { return chip('drop-also', x.at, nameOf(x), '×', 'Drop'); }).join('') + '</div>' : '') +
-        '<p>' + (xs.length ? 'One plan for both. The questions take turns.' : 'Its questions join your plan.') + '</p><p><a class="btn" href="' + esc(alsoHref(p)) + '">Pick the interview</a></p>') +
+        '<p>' + (xs.length ? 'One plan for both. The questions take turns.' : 'Its questions join your plan.') + '</p><p><button type="button" class="btn"' + data('go', alsoHref(p)) + '>Pick the interview</button></p>') +
       (m ? fold('name', 'Name of this plan', '', '<div class="line"><input type="text" id="planName" aria-label="Name of this plan" maxlength="60" value="' + esc(m.name) + '"><button type="button" class="btn" data-rename>Save</button><button type="button" class="linkish" data-delete>Delete this plan</button></div>') : '') +
-      '<p><a class="quiet" href="' + esc(P.href(P.START, '', o.role)) + '#other">Prepare for another interview</a></p>');
+      '<p><button type="button" class="linkish"' + data('go', P.href(P.START, '', o.role) + '#other') + '>Prepare for another interview</button></p>');
   }
   // The topics: add one by name or a whole group, drop one, put one back.
   function inPlan(p) { return uniq(refsOf(p).map(A.topicOf)); }

@@ -31,7 +31,7 @@ function page(address, box, cards) {
   ['data/files.js', 'common.js'].forEach(w.run);
   ['base', 'map', 'plan'].forEach((k) => w.DATA_FILES[k].forEach(w.run));
   (cards === 'all' ? w.CARDS.map((c) => c.id) : cards || []).forEach((id) => w.run('data/card/' + id + '.js'));
-  ['data/asked.js', 'map.js', 'plan.js', 'learn/review.js', 'ask.js'].forEach(w.run);
+  ['data/asked.js', 'old-links.js', 'map.js', 'plan.js', 'learn/review.js', 'ask.js'].forEach(w.run);
   [w.Prep.START, 'plan.html'].forEach((f) => inline(f).runInContext(w));
   return w;
 }
@@ -63,7 +63,10 @@ const job = (id, kind, time) => ({ job: id, kind, time, role: M.job(id).role });
 const cardPlan = (id, kind, time) => ({ card: id, job: SP.card(id).job, kind, time, role: M.job(SP.card(id).job).role });
 
 // ---------------------------------------------------------------- every plan: short, one main button, every set once, good links
-const bad = { controls: [], primary: [], sets: [], links: [], words: [], open: [], role: [] };
+const bad = { controls: [], primary: [], sets: [], links: [], words: [], open: [], role: [], cut: [] };
+// What a tap opens: old-links.js rewrites every link of a page when it is tapped. gone(h, role): the links that lose a part of their address.
+const gone = (h, role) => hrefs(h).filter((x) => x.charAt(0) !== '#' && W.OldLinks.fixed(x, role) !== x).map((x) => x + ' opens ' + W.OldLinks.fixed(x, role));
+const goes = (h) => (h.match(/data-go="[^"]*"/g) || []).map((x) => x.slice(9, -1).replace(/&amp;/g, '&'));
 let most = 0, plans = 0, slow = 0;
 function look(o, name) {
   const p = plan(o), t = Date.now(), h = X.body(p, NOW), n = controls(h);
@@ -78,6 +81,8 @@ function look(o, name) {
     if (PAGES.indexOf(x.split('?')[0]) < 0) bad.links.push(name + ' ' + x);
     if (!/[?&]role=/.test(x)) bad.role.push(name + ' ' + x);
   });
+  gone(h, o.role).forEach((x) => bad.cut.push(name + ' ' + x));
+  goes(h).forEach((x) => { if (PAGES.indexOf(x.split(/[?#]/)[0]) < 0 || !/[?&]role=/.test(x)) bad.links.push(name + ' ' + x); });
   // The words that the page itself writes: headings of the closed parts, buttons, labels. Names of topics are not among them.
   const own = [part(h, /<p class="when">([\s\S]*?)<\/p>/), part(h, /<p class="eyebrow">([\s\S]*?)<\/p>/)].concat(h.match(/<summary>[^<]*/g), h.match(/<a class="btn[^>]*>[^<]*/g), h.match(/class="linkish"[^>]*>[^<]*/g) || [], h.match(/class="lab"[^>]*>[^<]*/g));
   own.map(plain).forEach((x) => { if (OLD.test(x.replace(/^.*>/, ''))) bad.words.push(name + ': ' + x); });
@@ -92,6 +97,11 @@ none('every set is in the list once, in order', bad.sets);
 none('no set is open at first: the next one is in the card above the list', bad.open);
 none('links lead to the new pages only, and to parts that are there', bad.links);
 none('every address has a role', bad.role);
+none('a tap opens the whole address of a link', bad.cut);
+{
+  const g = goes(X.change(plan(job('ai-eng', 'tech', '1d')), NOW)).filter((x) => x.indexOf(P.START) === 0);
+  same('a second interview and another interview open the start page with their choices', g, [P.START + '?also=1&job=ai-eng&kind=tech&time=1d&role=data-ai', P.START + '?role=data-ai#other']);
+}
 none('no old words and no long dashes in the headings and buttons', bad.words);
 check('a plan page is drawn fast', slow < 400, slow + ' ms');
 
@@ -219,6 +229,7 @@ check('a second interview is a job, not a plan of your own', H.offers(true).ever
 }
 same('the choices make the plan', H.planOf({ job: 'card:' + W.CARDS[2].id, kind: 'final', time: '4h' }), { kind: 'final', time: '4h', card: W.CARDS[2].id, job: W.CARDS[2].job, role: M.job(W.CARDS[2].job).role });
 h = H.body(null, 0, { job: '', kind: 'tech', time: '1d' }, tech);
+none('a tap on the start page opens the whole address too', gone(h, P.role).concat(gone(H.body(plan(H.lastPlan() || tech), 4, H.first(), null), P.role)));
 check('the choices for a second interview have no time and a way back', /Add a second interview/.test(h) && !/data-field="time"/.test(h) && hrefs(h).some((x) => /^plan\.html\?job=aws-support/.test(x)));
 SP.saveMix({ name: '<img src=x onerror=alert(1)>', card: '', job: 'aws-support', kind: 'tech', also: [], add: [], drop: [] });
 o = { mix: '<img src=x onerror=alert(1)>', time: '1d', role: 'support' }; SP.remember(o);
