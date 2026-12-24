@@ -309,8 +309,6 @@ window.INTERVIEW.linux = {
     "s-cloudfail": { t: "cloud-init docs: Failure states", u: "https://docs.cloud-init.io/en/latest/explanation/failure_states.html" },
     "s-cloudinit": { t: "cloud-init docs: How to debug cloud-init", u: "https://docs.cloud-init.io/en/latest/howto/debugging.html" },
     "s-dnf": { t: "DNF docs: Command reference", u: "https://dnf.readthedocs.io/en/latest/command_ref.html" },
-    "s-interview": { t: "Amazon: Guide to the interview process", u: "https://www.aboutamazon.com/news/workplace/amazon-interview-guide" },
-    "s-lp": { t: "Amazon: Leadership Principles", u: "https://www.aboutamazon.com/about-us/leadership-principles" },
     "s-sudo": { t: "sudo manual", u: "https://www.sudo.ws/docs/man/sudo.man/" },
     "s-sudoers": { t: "sudoers manual", u: "https://www.sudo.ws/docs/man/sudoers.man/" },
     "ssm-perm": { t: "Systems Manager guide: Configure instance permissions required for Systems Manager", u: "https://docs.aws.amazon.com/systems-manager/latest/userguide/setup-instance-permissions.html" },

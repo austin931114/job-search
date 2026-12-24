@@ -639,9 +639,9 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
     each(root.querySelectorAll('table'), function (t) { if (t.closest('.tw')) return; var w = document.createElement('div'); w.className = 'tw'; t.parentNode.insertBefore(w, t); w.appendChild(t); });
     each(root.querySelectorAll('.tw, pre'), function (e) { if (e.scrollWidth > e.clientWidth + 2) e.tabIndex = 0; });
     each(root.querySelectorAll('.chart svg'), function (s) {
-      var t = s.querySelector('title') || s.parentNode.querySelector('figcaption');
-      s.setAttribute('tabindex', '0'); s.setAttribute('role', 'button');
-      s.setAttribute('aria-label', (t ? t.textContent.trim().replace(/\.?$/, '. ') : '') + 'Show the picture larger');
+      var t = s.parentNode.querySelector('figcaption'), alt = s.getAttribute('data-alt') || s.getAttribute('aria-label') || (t ? t.textContent.trim() : '');
+      s.setAttribute('tabindex', '0'); s.setAttribute('role', 'button'); s.setAttribute('data-alt', alt);
+      s.setAttribute('aria-label', (alt ? alt.replace(/\.?$/, '. ') : '') + 'Show the picture larger');
     });
     terms(root);
   }
@@ -651,7 +651,8 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
     d.className = 'picture';
     d.innerHTML = '<button type="button" class="btn">Close</button><div class="in">' + svg.outerHTML + '</div>';
     big = d.querySelector('svg');
-    ['tabindex', 'role', 'aria-label', 'width', 'height', 'style'].forEach(function (k) { big.removeAttribute(k); });
+    ['tabindex', 'width', 'height', 'style'].forEach(function (k) { big.removeAttribute(k); });
+    big.setAttribute('role', 'img'); big.setAttribute('aria-label', svg.getAttribute('data-alt') || '');
     if (v[2] && v[3]) big.style.width = Math.round(v[2] * Math.min(2, Math.max(1, Math.min((window.innerWidth - 32) / v[2], (window.innerHeight - 88) / v[3])))) + 'px';
     d.addEventListener('click', function () { d.close(); });
     d.addEventListener('close', function () { d.remove(); svg.focus({ preventScroll: true }); });

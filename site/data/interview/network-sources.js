@@ -489,7 +489,6 @@ window.INTERVIEW.network = {
     "man-ksvc": { t: "Kubernetes: Services", u: "https://kubernetes.io/docs/concepts/services-networking/service/" },
     "man-kubectl": { t: "Kubernetes: debug running pods", u: "https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/" },
     "man-loop": { t: "Amazon: the interview loop", u: "https://atoz.amazon/en-us/jobs/hiring-process/interview-loop" },
-    "man-lp": { t: "Amazon Leadership Principles", u: "https://www.aboutamazon.com/about-us/leadership-principles" },
     "man-lpguide": { t: "Amazon interview guide", u: "https://www.aboutamazon.com/news/workplace/amazon-interview-guide" },
     "man-mtr": { t: "mtr project page", u: "https://github.com/traviscross/mtr" },
     "man-nc": { t: "nc manual", u: "https://man.openbsd.org/nc.1" },

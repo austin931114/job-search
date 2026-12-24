@@ -412,23 +412,27 @@ const four = topics.filter((id) => A.topic(id).core.length === 5 && A.topic(id).
   same('and none when the words or a number do not fit, or the part is empty', [L.item(m, 'short', ''), L.item(m, 'short', 'port 54'), L.item(m, 'short', 'quite another text'), L.item({ short: [] }, 'short', 'two')], [-1, -1, -1, -1]);
 }
 
-// ---------------------------------------------------------------- the picture of a question
+// ---------------------------------------------------------------- the picture of a question, with a made-up one
 {
-  const chart = '<figure class="chart"><svg viewBox="0 0 800 400" role="img"><title>From the name to the address</title><g><rect x="0" y="0" width="10" height="10"></rect><text x="1" y="2">resolver</text></g></svg><figcaption>From the name to the address</figcaption></figure>';
-  const pic = (q, chart) => Object.create(q, { chart: { value: chart } }), ref = refs.find((x) => A.q(x).trap.length && A.q(x).points.length > 2 && A.q(x).next.length), q = pic(A.q(ref), chart), order = (depth, x) => parse(L.answer(x, depth).html).kids.filter((k) => k.tag).map((k) => k.getAttribute('data-fill') || k.className.split(' ')[0] || k.tag);
-  const quick = order('quick', q), deep = order('deep', q), at = quick.indexOf('chart');
-  same('in a quick review it is closed, right under the key points and before the common mistake', [quick.slice(at - 1, at + 2), text(parse(L.answer(q, 'quick').html).querySelector('[data-fill="chart"] summary')), L.answer(q, 'quick').html.indexOf('<svg')], [['pts', 'chart', 'trap'], 'See it as a picture', -1]);
+  const ref = refs.find((x) => A.q(x).trap.length && A.q(x).points.length > 2 && A.q(x).next.length), files = { [ref]: 'data/charts/made.js' };
+  const charts = { [ref]: { title: 'DNS', alt: 'A name becomes an address.', svg: '<svg id="c1" viewBox="0 0 800 400"><g><rect x="0" y="0" width="10" height="10"></rect><text x="1" y="2">resolver</text></g></svg>' } };
+  const order = (depth) => parse(L.answer(A.q(ref), depth).html).kids.filter((k) => k.tag).map((k) => k.getAttribute('data-fill') || k.className.split(' ')[0] || k.tag), before = order('quick').concat(order('deep')), had = [W.CHART_FILES, W.CHARTS];
+  W.CHART_FILES = files; W.CHARTS = charts;
+  const quick = order('quick'), deep = order('deep'), at = quick.indexOf('chart'), html = L.answer(A.q(ref), 'quick').html;
+  [W.CHART_FILES, W.CHARTS] = had;
+  same('in a quick review it is closed, right under the key points and before the common mistake', [quick.slice(at - 1, at + 2), text(parse(html).querySelector('[data-fill="chart"] summary')), html.indexOf('<svg')], [['pts', 'chart', 'trap'], 'See it as a picture', -1]);
   same('in a deep dive it is open, right after the short answer', deep.slice(deep.indexOf('lead'), deep.indexOf('lead') + 2), ['lead', 'chart']);
-  check('without a picture there is no part for it', ['quick', 'deep'].every((d) => ['', undefined].every((c) => !/data-fill="chart"|class="chart"/.test(L.answer(pic(q, c), d).html))));
-  const t = goto('learn.html?q=' + encodeURIComponent(ref) + '&role=support'), real = t.w.Ask.q;
-  t.w.Ask.q = (x, o) => pic(real(x, o), chart);
-  t.load; t.key('ArrowLeft').key('ArrowRight').click('[data-act]');
+  if (!(had[0] || {})[ref]) check('without a picture there is no part for it', before.indexOf('chart') < 0, before.join());
+  const t = goto('learn.html?q=' + encodeURIComponent(ref) + '&role=support');
+  t.click('[data-act]');
+  t.w.CHART_FILES = files; t.w.CHARTS = charts;
+  t.key('ArrowLeft').go(-1);
   const part = t.box.querySelector('[data-fill="chart"]');
   part.open = true;
   const svg = part.querySelector('svg');
-  same('it opens with a tap, and its name says that it gets larger', [!!svg, svg && svg.getAttribute('aria-label')], [true, 'From the name to the address. Show the picture larger']);
+  same('it opens with a tap, and its name says that it gets larger', svg && svg.getAttribute('aria-label'), 'A name becomes an address. Show the picture larger');
   t.click(svg);
-  same('a tap on it shows it on the whole screen', [t.box.querySelectorAll('dialog[open] svg').length, t.has('.dock')], [1, true]);
+  same('a tap on it shows it on the whole screen', t.box.querySelectorAll('dialog[open] svg').map((x) => x.getAttribute('aria-label')), ['A name becomes an address.']);
   t.box.querySelector('dialog .btn').fire('click');
   same('and Close leads back to the answer', [t.has('dialog'), t.has('.answer .lead'), El.active === svg], [false, true, true]);
 }

@@ -163,6 +163,9 @@ const refs = [...new Set(named.map(A.moved))], jobs = W.StudyMap.jobs().map((j) 
     // Most asked first, apart from the questions of later rounds, which come last.
     const l = A.list(o), f = l.filter((x) => !x.later).map((x) => x.freq);
     if (f.some((x, i) => i && x > f[i - 1]) || l.some((x, i) => i && l[i - 1].later && !x.later)) bad.push(id + ' is not in order');
+    // later: a set without a question of the round itself. These sets come last, and a plan never has only such sets.
+    const own = new Set(l.filter((x) => !x.later).map((x) => x.ref));
+    if (p.sets.some((s, i) => s.later !== (own.size > 0 && !s.refs.some((r) => own.has(r))) || (i && p.sets[i - 1].later && !s.later)) || p.sets[0].later || p.roundDone) bad.push(id + ' has a wrong flag');
   })));
   check('each of the ' + plans + ' plans has sets of at most 5, no question twice, and a time that adds up', !bad.length, some(bad));
   const deep = A.plan({ job: 'aws-support', kind: 'tech', time: '1d', depth: 'deep' }), quick = A.plan({ job: 'aws-support', kind: 'tech', time: '1d' });
@@ -185,6 +188,9 @@ const refs = [...new Set(named.map(A.moved))], jobs = W.StudyMap.jobs().map((j) 
   const p = w.Ask.plan({ mix: 'both', time: '2d' }), all = [].concat(...p.sets.map((s) => s.refs)), early = all.slice(0, 60).map(w.Ask.topicOf);
   check('a mix takes in the topics added by hand and leaves out the dropped ones', early.indexOf('excel') >= 0 && early.indexOf('sql') >= 0 && all.map(w.Ask.topicOf).indexOf('dns') < 0 && new Set(all).size === all.length, early.join());
   w.Prep.update((s) => { s.mixes.both.drop = []; });
+  w.Prep.update((s) => { s.mixes.two = { job: 'aws-support', kind: 'recruiter', also: [{ job: 'support', kind: 'final' }], add: [], drop: [] }; });
+  const two = w.Ask.list({ mix: 'two' }), ends = two.map((x) => !!x.later), sum = w.Ask.plan({ mix: 'two', time: 'all' });
+  check('two interviews take turns, and the questions of other rounds come after both', ends.indexOf(true) > 20 && ends.lastIndexOf(false) < ends.indexOf(true) && sum.sets[0].later === false && sum.sets[sum.sets.length - 1].later === true, ends.indexOf(true) + ' of ' + ends.length);
   check('a changed mix gives a changed plan', w.Ask.list({ mix: 'both', time: '2d' }).some((x) => w.Ask.topicOf(x.ref) === 'dns'));
 }
 
@@ -218,6 +224,23 @@ const refs = [...new Set(named.map(A.moved))], jobs = W.StudyMap.jobs().map((j) 
   check('a finished task is saved as the exercises are', e.kind === 'scen' && e.id === task && e.got === 1 && e.max === 1 && w3.Ask.state(task) === 'got' && w3.Ask.cases({ kind: 'fault' }).indexOf(task) === w3.Ask.cases({ kind: 'fault' }).length - 1);
   w3.Ask.rate(task, 'again');
   check('a task to repeat is not among the questions to repeat', w3.Ask.state(task) === 'again' && w3.Ask.due(Date.now() + 60 * MIN).indexOf(task) < 0);
+}
+
+// ---------------------------------------------------------------- the end of a round, and ticks that are taken away
+{
+  const o = { job: 'aws-support', kind: 'recruiter', time: '1d' }, w = open('?job=aws-support&kind=recruiter&time=1d'), a = w.Ask, p = () => a.plan(o), all = p().sets, own = all.filter((s) => !s.later), more = all.filter((s) => s.later);
+  check('a round with few questions ends before a long plan does', own.length > 1 && more.length > 1 && !p().roundDone, own.length + ' and ' + more.length);
+  own.forEach((s) => a.mark(o, s.num, 'mocked'));
+  check('with its last set, the round is done', p().roundDone && p().next.set === more[0].num && p().next.what === 'learn');
+  a.mark(o, more[0].num, 'learned');
+  const begun = !p().roundDone && p().next.set === more[0].num && p().next.what === 'mock';
+  a.mark(o, more[0].num, 'mocked');
+  check('until one of the later sets is begun', begun && !p().roundDone && p().next.set === more[1].num);
+  all.forEach((s) => a.mark(o, s.num, 'mocked'));
+  check('with every set done, there is no next step', p().roundDone && p().next === null);
+  a.unmark(o, 2, 'mocked'); a.unmark(o, 1); a.unmark(o, 99);
+  const [one, two, three] = p().sets;
+  check('ticks can be taken away: for the mock interview, or for both steps', !one.learned && !one.mocked && two.learned && !two.mocked && three.done && p().next.set === 1 && !p().roundDone);
 }
 
 // ---------------------------------------------------------------- when a question comes back
@@ -297,6 +320,8 @@ const refs = [...new Set(named.map(A.moved))], jobs = W.StudyMap.jobs().map((j) 
     q(A.href.mock({ refs: ['network#dns', 'dai-sql'] })).get('refs') === ['network#dns', 'dai-sql'].join(',') && /^mock\.html\?again=1/.test(A.href.mock({ again: true })) && /^plan\.html\?/.test(A.href.plan(o)) && q(A.href.topic('dns')).get('topic') === A.topic('dns').id);
   const c = A.topic('dns').cases[0];
   check('and tasks', q(A.href.case({ id: c })).get('id') === c && q(A.href.case({ set: 2, plan: o })).get('kind') === 'tech' && q(A.href.case({ kind: 'fault', n: 5 })).get('n') === '5');
+  const once = (h, k) => h.split(k + '=').length === 2;
+  check('a mock interview keeps its plan in the address, once', [A.href.mock({ refs: ['network#dns', 'dai-sql'], plan: o }), A.href.mock({ plan: o, n: 10 }), A.href.mock({ set: 2, plan: o }), open('?job=aws-support&kind=tech&time=1d').Ask.href.mock({ refs: ['network#dns'] })].every((h) => q(h).get('job') === 'aws-support' && q(h).get('time') === '1d' && once(h, 'job') && once(h, 'kind')) && q(A.href.mock({ refs: ['network#dns', 'dai-sql'], plan: o })).get('refs') === 'network#dns,dai-sql' && q(A.href.mock({ plan: o, n: 10 })).get('n') === '10' && !q(A.href.mock({ topic: 'dns' })).get('job'), A.href.mock({ refs: ['network#dns'], plan: o }));
   check('an address of the new pages stays as it is', A.old('learn.html?topic=dns') === 'learn.html?topic=dns' && A.old('https://example.com/a') === 'https://example.com/a');
 }
 
@@ -356,6 +381,9 @@ const refs = [...new Set(named.map(A.moved))], jobs = W.StudyMap.jobs().map((j) 
   s.refs.forEach((r) => { const x = r === to ? from : r; m['l:' + x] = m['m:' + x] = '2026-12-22'; });
   w.Prep.update((st) => { st.planDone = { 'job:aws-support:tech': m }; });
   check('and its ticks stay', a.setDone({ job: 'aws-support', kind: 'tech', time: 'all' }, s.num));
+  w.Prep.update((st) => { st.planDone['job:aws-support:tech'].b3 = true; });
+  a.unmark({ job: 'aws-support', kind: 'tech' }, s.num);
+  check('until they are taken away, also under the old name', Object.keys(w.Prep.load().planDone['job:aws-support:tech']).join() === 'b3', Object.keys(w.Prep.load().planDone['job:aws-support:tech']).join());
 }
 
 // ---------------------------------------------------------------- the reports (data/asked.js)

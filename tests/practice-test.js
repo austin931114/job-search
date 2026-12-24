@@ -244,6 +244,10 @@ same('a day', [X.day(P.today()), X.day('2026-03-04 10:00')], ['Today', 'Mar 4'])
     const e = S.next(test);
     check('for an online test: the quick quiz of the set', e.what === 'quiz' && /^quiz\.html\?set=1&count=10&start=1&/.test(e.href), JSON.stringify(e));
   }
+  const call = Object.assign({}, o, { kind: 'recruiter' });
+  Q.plan(call).sets.filter((s) => !s.later).forEach((s) => Q.mark(call, s.num, 'mocked'));
+  const g = S.next(call);
+  check('after the last set of the round: back to the plan', g.what === 'plan' && g.label === 'Back to my plan' && /^plan\.html\?job=aws-support&kind=recruiter/.test(g.href), JSON.stringify(g));
   same('no plan, no next step', S.next(null), null);
 }
 
