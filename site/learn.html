@@ -492,14 +492,22 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
   }
 
   // What a question such as "Here is a query plan" is about: the first code of its text, without the remarks and without the repair.
+  var ABOUT = /\b(?:this|here is)\b[^.,?!]{0,40}\b(code|query plan|query|pull request|iostat|error|project)\b/i;
   function look(q) {
-    var about = /\b(this|here is)\b[^.,?!]{0,40}\b(code|query|query plan|pull request|iostat|error|project)\b/i.test(q.ask), first = about ? deepParts(q).parts.slice(0, 2).map(function (p) { return p.html; }).join('') : '', m = /<pre\b[^>]*>([\s\S]*?)<\/pre>/.exec(first), end = false;
+    var first = ABOUT.test(q.ask) ? deepParts(q).parts.slice(0, 2).map(function (p) { return p.html; }).join('') : '', m = /<pre\b[^>]*>([\s\S]*?)<\/pre>/.exec(first), end = false;
     if (!m) return '';
     return m[1].replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&').split('\n').filter(function (l) {
       var remark = /^\s*(#|--|\/\/) /.test(l);
       end = end || /^\$ /.test(l) || remark && /\b(fixed|after|repaired)\b/i.test(l);
       return !end && !remark;
     }).join('\n').replace(/ {2,}(#|--|\/\/) .*$/gm, '').replace(/\n{3,}/g, '\n\n').trim();
+  }
+  // It stands under the question. Once the answer is open it waits in a closed part, and the answer comes first.
+  function exhibit(q, shown) {
+    var code = look(q), name = code && ({ 'query plan': 'The query plan', iostat: 'The output', error: 'The error' }[ABOUT.exec(q.ask)[1].toLowerCase()] || 'The code');
+    if (!code) return '';
+    code = '<pre data-nogloss><code>' + hang(code) + '</code></pre>';
+    return shown ? '<details class="ways"><summary>' + name + '</summary>' + code + '</details>' : code;
   }
   // A command in the text: a line doesn't end inside a short part of it, or "free -h" would become "free -" and "h".
   function whole(code, most) {
@@ -672,7 +680,7 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
       link(set ? P.href(P.START) : P.href('topics.html'), set ? 'My plan' : 'All topics', set ? 'btn primary big' : 'quiet');
   }
 
-  window.LearnPage = { read: read, run: run, written: written, to: to, open: open, order: order, came: came, after: after, soon: soon, second: second, KIND: KIND, first: first, how: how, question: question, answer: answer, last: last, rest: rest, sayTitle: sayTitle, whole: whole, along: along, look: look, item: item, best: best, lost: lost, nodes: nodes, deepParts: deepParts, layout: layout, lines: lines, hang: hang, noted: noted, nextTopic: nextTopic };
+  window.LearnPage = { read: read, run: run, written: written, to: to, open: open, order: order, came: came, after: after, soon: soon, second: second, KIND: KIND, first: first, how: how, question: question, answer: answer, last: last, rest: rest, sayTitle: sayTitle, whole: whole, along: along, look: look, exhibit: exhibit, item: item, best: best, lost: lost, nodes: nodes, deepParts: deepParts, layout: layout, lines: lines, hang: hang, noted: noted, nextTopic: nextTopic };
 })();
 </script>
 <script>
@@ -725,8 +733,8 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
   }
   // The code that a question is about, once its file is there.
   function exhibit() {
-    var at = box.querySelector('.look'), code = at && Q && Q.loaded ? L.look(Q) : '';
-    if (code) at.innerHTML = '<pre><code>' + L.hang(code) + '</code></pre>';
+    var at = box.querySelector('.look');
+    if (at && Q && Q.loaded) at.innerHTML = L.exhibit(Q, shown);
   }
   // The answer, once its files are there.
   function answer(mine) {
