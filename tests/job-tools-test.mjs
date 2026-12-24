@@ -27,6 +27,7 @@ check('a target title scores above a manager of projects', verdict('Support Engi
 
 // ---------------------------------------------------------------- places
 for (const [location, text, ok] of [
+  ['Sandston, Virginia, USA', '', false], ['Wise, VA', '', false], ['Smalltown, VA 24060', '', false], ['Dale City, VA', '', true], ['VA 20151 (CH03), VA', '', true], ['Reston, VA 20190', '', true],
   ['Ashburn, VA', '', true], ['Reston, Virginia', '', true], ['Irvine, CA · Fairfax, VA', '', true], ['Remote - US', '', true], ['Remote', '', true], ['Chicago, IL or Remote, USA', '', true],
   ['Richmond, VA', '', false], ['Springfield, OH', '', false], ['Austin, TX', '', false], ['Vienna, Austria', '', false], ['Remote - Canada', '', false], ['London, United Kingdom · Remote', '', false], ['Tel Aviv, Israel · Remote', '', false],
   ['Remote', 'We can hire in all states except Alaska, Virginia and Hawaii.', false], ['Remote - US', 'You must live in California or Oregon.', false], ['United States', 'Candidates must be located in PST, MST or CST.', false],
