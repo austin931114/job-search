@@ -22,20 +22,18 @@
     return M.job(j) && SP.kind(l.kind) ? { card: l.card || undefined, job: j, kind: l.kind, time: l.time || '1d', role: M.job(j).role } : null;
   }
   function roleOf(o) { return (o && o.role) || (o && o.job && (M.job(o.job) || {}).role) || undefined; }
-  // The addresses that ask.js does not make. x: { set, plan }, { topics: [ids] }, { mode: 'missed' }.
+  // The addresses that ask.js does not make. x: { set, plan }, { plan }, { topics: [ids] } or { mode: 'missed' }.
   function quizHref(x) {
     var q = [x.set ? 'set=' + x.set : '', x.topics ? 'subjects=' + x.topics.join(',') : '', x.mode ? 'mode=' + x.mode : '', 'count=' + (x.n || 10), 'start=1'].filter(Boolean).join('&') + (x.plan ? SP.ctx(x.plan) : '');
     return P.href('quiz.html', q, roleOf(x.plan));
   }
-  function causeHref(x) {
-    return P.href('case.html', x.set ? 'set=' + x.set + SP.ctx(x.plan) : x.topics ? 'topic=' + x.topics.join(',') : 'kind=' + x.kind + '&n=' + (x.n || 5), roleOf(x.plan));
-  }
+  function mockHref(o, n) { return P.href('mock.html', SP.ctx(o).slice(1) + '&n=' + (n || 5), roleOf(o)); }
   // The next step of a plan: { set, what, title, line, href, label }. null: there is no plan. A plan that is done offers its
   // questions once more, mixed.
   function next(o) {
     var p = o && A().plan(o), s, n;
     if (!p || !p.sets.length) return null;
-    if (!p.next) return { set: 0, what: 'again', title: 'You finished your plan', line: 'Say 5 of its questions once more, mixed.', href: A().href.mock({ plan: o, n: 5 }) + (/[?&]time=/.test(A().href.mock({ plan: o, n: 5 })) ? '' : SP.ctx(o)), label: 'Mock interview' };
+    if (!p.next) return { set: 0, what: 'again', title: 'You finished your plan', line: 'Say 5 of its questions once more, mixed.', href: mockHref(o, 5), label: 'Start the mock interview' };
     s = p.sets[p.next.set - 1]; n = s.refs.length;
     if (p.next.what === 'learn') return { set: s.num, what: 'learn', title: 'Set ' + s.num + ': ' + s.title, line: 'Learn ' + many(n, 'question') + ', about ' + many(Math.max(1, s.minutes - n), 'minute') + '.', href: A().href.learn({ set: s.num, plan: o }), label: 'Start' };
     if (p.test) return { set: s.num, what: 'quiz', title: 'Set ' + s.num + ': ' + s.title, line: 'Quick quiz, 10 questions.', href: quizHref({ set: s.num, plan: o }), label: 'Start the quick quiz' };
@@ -141,29 +139,28 @@
   }
 
   // ------------------------------------------------------------ the kinds of tasks
-  // id: the types of data/scen/ that it holds, or a kind of case.html. The ones of a live round come first.
-  var KINDS = [
-    { id: 'fault', name: 'Find the cause', line: 'Something is broken. What do you check first?', cause: 5 },
-    { id: 'role', name: 'Answer the customer', line: 'Say it out loud', cause: 3 },
-    { id: 'script', name: 'Write a script or a command', line: 'You see a tested answer after yours' },
-    { id: 'sql', name: 'Write SQL', line: 'Small tables and one question' },
-    { id: 'design', name: 'Design a solution', line: 'Talk or write, then compare' },
-    { id: 'mc,debug', name: 'Read and decide', line: 'A log, a table or a chart, and one best answer' },
-    { id: 'write', name: 'Write a reply', line: 'An e-mail or a status report' },
-    { id: 'judge', name: 'Pick the best answer', line: 'And the worst one, for a situation at work' },
-    { id: 'case', name: 'Business case', line: 'Step by step to a number' },
-    { id: 'calc', name: 'Work out the numbers', line: 'Capacity, cost and time' },
-    { id: 'rank', name: 'Put the steps in order', line: 'What comes first, and what can wait' }
+  // First the kinds of case.html, which ask.js names (you say these out loud), then the types of data/scen/, those of a live
+  // round first. id: the type or types that it holds.
+  var TYPES = [
+    { id: 'sql', name: 'Write SQL' },
+    { id: 'script', name: 'Write a script or a command' },
+    { id: 'design', name: 'Write a design' },
+    { id: 'write', name: 'Write a reply' },
+    { id: 'mc,debug', name: 'Read and decide' },
+    { id: 'judge', name: 'Pick the best answer' },
+    { id: 'case', name: 'Business case' },
+    { id: 'calc', name: 'Work out the numbers' },
+    { id: 'rank', name: 'Put the steps in order' }
   ];
-  function kindOf(type) { return KINDS.filter(function (k) { return k.id.split(',').indexOf(type) >= 0; })[0] || null; }
-  function kindName(type) { return (kindOf(type) || {}).name || type; }
-  // The tasks of case.html, by kind. The refs are in cases of data/subjects.js; ask.js knows which of them are role plays.
-  function causes(kind) {
-    var all = uniq(flat(flat((window.SUBJECTS || []).map(function (g) { return g.list; })).map(function (s) { return M.split(s.cases); }))), f = A().cases;
-    if (f) return (f(kind) || []).length;
-    return kind === 'fault' ? all.length : 0;
+  function typesOf(k) { return k.id.split(','); }
+  function typeName(type) { return (TYPES.filter(function (k) { return typesOf(k).indexOf(type) >= 0; })[0] || {}).name || type; }
+  function typeHref(k, n) { return P.href('scenarios.html', 'types=' + k.id + '&count=' + (n || 5) + '&start=1'); }
+  // kinds(items): [{ name, n, href }], each kind that has tasks. items: the tasks of data/scen/ to count, none before they are there.
+  function kinds(items) {
+    var K = A().KINDS || {}, out = Object.keys(K).map(function (k) { return { id: k, name: K[k], n: A().cases({ kind: k }).length, href: A().href['case']({ kind: k, n: k === 'fault' ? 5 : 3 }) }; });
+    TYPES.forEach(function (k) { out.push({ id: k.id, name: k.name, n: (items || []).filter(function (x) { return typesOf(k).indexOf(x.type) >= 0; }).length, href: typeHref(k) }); });
+    return out.filter(function (k) { return k.n; });
   }
-  function kindHref(k, n) { return k.cause ? causeHref({ kind: k.id, n: k.cause }) : P.href('scenarios.html', 'types=' + k.id + '&count=' + (n || 5) + '&start=1'); }
 
   // ------------------------------------------------------------ the search for a topic
   // The topics to offer before anything is typed: those of the plan from its next set on, else the most asked ones of the job.
@@ -191,8 +188,8 @@
   }
 
   window.Practice = {
-    plan: plan, next: next, card: card, nextCard: nextCard, quizHref: quizHref, causeHref: causeHref, pick: pick, best: best, rest: rest, notYet: notYet,
+    plan: plan, next: next, card: card, nextCard: nextCard, quizHref: quizHref, mockHref: mockHref, pick: pick, best: best, rest: rest, notYet: notYet,
     brief: brief, sentence: sentence, leftOut: leftOut, keep: keep, sessions: sessions, results: results, many: many, uniq: uniq,
-    KINDS: KINDS, kindOf: kindOf, kindName: kindName, kindHref: kindHref, causes: causes, offers: offers, topicField: topicField
+    TYPES: TYPES, typeName: typeName, typeHref: typeHref, kinds: kinds, offers: offers, topicField: topicField
   };
 })();

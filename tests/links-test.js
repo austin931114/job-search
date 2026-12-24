@@ -38,7 +38,8 @@ const hasId = (page, id) => { if (!pageIds[page]) pageIds[page] = fs.readFileSyn
 // What is wrong with a link: a list of [cause, detail], empty when it works.
 function faults(href) {
   const r = O.read(href), a = O.parse(r.href), q = a.q, out = [], is = (ok, cause, x) => { if (!ok) out.push([cause, x]); };
-  r.lost.forEach((x) => out.push([x[0] === '#' ? 'a text that does not exist' : x.indexOf('id=') === 0 ? 'a topic that does not exist' : 'a guide that does not exist', x]));
+  // The name of a page alone, as in a comment, says nothing about a topic.
+  if (/[?#]/.test(href)) r.lost.forEach((x) => out.push([x[0] === '#' ? 'a text that does not exist' : x.indexOf('id=') === 0 ? 'a topic that does not exist' : 'a guide that does not exist', x]));
   if (!fs.existsSync(path.join(SITE, a.page))) { if (NEW.indexOf(a.page) >= 0) early[a.page] = (early[a.page] || 0) + 1; else return out.concat([['a page that does not exist', a.page]]); }
   const each = (k, set, cause) => (q[k] || '').split(',').filter((x) => x && x !== 'all').forEach((x) => is(set.has(x), cause, k + '=' + x));
   each('role', roleIds, 'a role that does not exist');
@@ -95,15 +96,14 @@ function collect() {
     let line = 1, at = 0;
     const add = (href, i) => {
       for (; at < i; at++) if (text.charCodeAt(at) === 10) line++;
-      // The start of an address that a script puts together ("subject.html?id=" + id): only what is complete counts.
-      const part = code && /[?&=#-]$/.test(href) || /[=#]$/.test(href) || /[<{]/.test(text.charAt(i + href.length)) || /\.\.|\u2026/.test(href.replace(/^(\.\.\/)+/, ''));
-      if (part) href = href.replace(/[?#&][^?#&]*$/, '');
-      else href = href.replace(/[.,;:!?*_]+$/, '');
-      if (O.parse(href)) links.push({ href, file: rel, line, set, part });
+      // The start of an address that a script puts together ("subject.html?id=" + id), or a form ("?job=..&kind=.."): only the page.
+      const part = /[&=#-]$/.test(href) || /[<{]/.test(text.charAt(i + href.length)) || /=\.\./.test(href);
+      href = part ? href.split(/[?#]/)[0] : href.replace(/[.,;:!?*_]+$/, '');
+      if (O.parse(href)) links.push({ href, file: rel, line, set });
     };
     let m; LINK.lastIndex = 0;
     while ((m = LINK.exec(text))) add(m[0], m.index);
-    if (code) for (at = 0, line = 1, CALL.lastIndex = 0; (m = CALL.exec(text));) links.push({ href: m[1] + '?' + m[2], file: rel, line: text.slice(0, m.index).split('\n').length, set, part: false });
+    if (code) for (at = 0, line = 1, CALL.lastIndex = 0; (m = CALL.exec(text));) links.push({ href: m[1] + '?' + m[2], file: rel, line: text.slice(0, m.index).split('\n').length, set });
   }));
   return links;
 }
@@ -142,7 +142,7 @@ if (require.main === module) {
   const say = (ok, name) => { if (!ok) fail++; console.log((ok ? 'ok    ' : 'FAIL  ') + name); };
   const links = collect(), causes = {};
   Object.keys(SETS).forEach((set) => {
-    const mine = links.filter((l) => l.set === set), broken = mine.filter((l) => check(l.part ? l.href.split(/[?#]/)[0] === l.href && /subject\.html$/.test(l.href) ? 'subjects.html' : l.href : l.href).length);
+    const mine = links.filter((l) => l.set === set), broken = mine.filter((l) => check(l.href).length);
     say(!broken.length, set + ': ' + num(mine.length) + ' links in ' + num(new Set(mine.map((l) => l.file)).size) + ' files' + (broken.length ? ', ' + num(broken.length) + ' broken' : ''));
     broken.forEach((l) => check(l.href).forEach(([cause, x]) => { (causes[cause] = causes[cause] || []).push(l.file + ':' + l.line + '  ' + l.href + '  (' + x + ')'); }));
   });

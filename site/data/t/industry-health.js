@@ -25,7 +25,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "imp": { "data-ai": "more", "analyst": "more", "bi-ae": "less", "devops": "less" },
     "match": ["risk adjustment", "HCC", "Hierarchical Condition Category", "Hierarchical Condition Categories", "CMS-HCC"],
     "short": "Raising or lowering a health plan's payment for each member by how sick the member is. In Medicare Advantage, CMS builds a risk score from diagnosis codes grouped into Hierarchical Condition Categories (HCCs).",
-    "ex": "For 2027, CMS stopped counting diagnoses found only in chart reviews not linked to a visit, which lowered the average payment change by 1.53 points (CMS, April 2026).",
+    "ex": "For 2027, CMS stopped counting diagnoses found only in chart reviews not linked to a visit, except for members who switch insurers. That lowered the average payment change by 1.53 points (CMS, April 2026).",
     "vs": "The risk score is the member's number; HCCs are the groups of diagnosis codes that build it. Payments for 2026 use the 2024 CMS-HCC model, called V28.",
     "test": "Why is every diagnosis code money for a Medicare Advantage plan? It raises the risk score and so the payment. Unsupported codes were the core of a DOJ case against UnitedHealth that a judge dismissed in December 2026.",
     "see": ["medical-loss-ratio", "value-based-care"], "from": ["industry-2026-12-23:risk-adjustment"] },

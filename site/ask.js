@@ -90,10 +90,11 @@
     P().fetchFiles(x[0], function () { window.GLOSSARY_ALL = window.GLOSSARY || []; busy = false; if (x[1]) x[1](); if (!busy) nextLoad(); });
   }
   // ready(fn, opts): Prep.ready with what every page of the engine needs: the map, the plan, asked.js, the employer card of the
-  // plan in the address, and the answer log of all devices. opts: need, more and gloss as in Prep.ready.
+  // plan in the address, and the answer log of all devices. It starts the clock of that plan. opts: need, more and gloss as in
+  // Prep.ready.
   function ready(fn, opts) {
     opts = opts || {};
-    P().ready(function (R) { P().answers(function (log) { useLog(log); fn(R); }); }, {
+    P().ready(function (R) { P().answers(function (log) { var o = SP().here(); if (o) SP().startClock(o); useLog(log); fn(R); }); }, {
       need: uniq(['map', 'plan'].concat(opts.need || [])), gloss: opts.gloss,
       more: function (R) { return uniq(['data/asked.js'].concat(SP().cardFiles(SP().here()), opts.more ? opts.more(R) || [] : [])); }
     });
@@ -114,7 +115,7 @@
   function first(text, max) {
     var out = '', n = 0;
     (String(text || '').match(/.+?[.!?]["\])]*(?=\s+["\[A-Z`*]|$)/g) || [String(text || '')]).some(function (s) { var w = split(s).length; if (n && n + w > max) return true; out += (out ? ' ' : '') + s.trim(); n += w; return false; });
-    return out;
+    return (out.match(/<[a-z]/g) || []).length === (out.match(/<\//g) || []).length ? out : text;
   }
   // No tags, no timers, no quiz buttons, and headings that fit under "More detail".
   function clean(html) {
@@ -178,19 +179,45 @@
       deep: '<p class="what">' + pen.txt(p.ask) + '</p>' + ((p.frame || []).length > 5 ? pen.list(p.frame.slice(5)) : '') + (p.word ? '<p>' + pen.txt(p.word) + '</p>' : '') + (p.table ? pen.table(p.table.head, p.table.rows.map(function (r) { return r.map(pen.txt); })) : '') +
         [lead].concat(others).filter(function (q) { return q.a; }).map(function (q) { return '<h3>' + P().fmt(q.q) + '</h3>' + answerOf(pen, q); }).join(''), sources: sourceList(page.order) };
   }
+  // The older sections have no short answer. They hold questions with a spoken answer ("Say it in 60 seconds") and with
+  // follow-ups. The first of them is the question of the section: { box, ask, a, next: [{ box, q, a }] }.
+  function bare(x) { x = x.trim(); var n = x.split('"').length - 1; return /^".*"$/.test(x) ? x.slice(1, -1).trim() : n % 2 && x.charAt(0) === '"' ? x.slice(1) : x; }
+  function spoken(html) {
+    var re = /<div class="callout">\s*<span class="label">Say it in[^<]*<\/span>([\s\S]*?)<\/div>/g, m, b, rest;
+    while ((m = re.exec(html || ''))) {
+      b = /<b>([\s\S]*?)<\/b>([\s\S]*)$/.exec(m[1]);
+      if (!b || /:$/.test(plain(b[1]))) continue;
+      rest = html.slice(m.index + m[0].length).split('Say it in')[0];
+      return { box: m[0], ask: bare(plain(b[1])), a: bare(b[2].replace(/<\/?p[^>]*>/g, ' ').replace(/\s+/g, ' ')), next: (rest.match(/<details class="model">\s*<summary>Follow-up[\s\S]*?<\/details>/g) || []).slice(0, 5).map(function (d) {
+        var x = /<summary>(?:Follow-up \d+: )?([\s\S]*?)<\/summary>([\s\S]*)<\/details>$/.exec(d); return { box: d, q: bare(clean(x[1])), a: x[2].trim() };
+      }) };
+    }
+    return null;
+  }
+  // The answers that a text gives as "Say:" or "You say:", and those to follow-ups, one or two sentences each.
+  function lines(html, sp) {
+    return (html.match(/<(b|strong)>(?:You say|Say):<\/\1>[\s\S]*?<\/li>/g) || []).map(function (x) { return x.replace(/^[\s\S]*?:<\/\w+>|<\/li>$/g, ''); }).concat(((sp && sp.next) || []).map(function (x) { return x.a.replace(/<pre[\s\S]*?<\/pre>|<\/?(p|ul|ol|li)\b[^>]*>/g, ' '); })).map(function (x) { return bare(first(x.replace(/\s+/g, ' ').trim(), 25)); });
+  }
   function drawSection(ref, g) {
-    var F = P().fmt, b = window.Sections.byPart(g), sh = b.short[0], out = [];
+    var F = P().fmt, b = window.Sections.byPart(g), sh = b.short[0], out = [], html = g.html || '', sp = sh ? null : spoken(html);
     function items(l) { return flat(l.map(function (x) { return x.ul || x.ol || []; })); }
-    function bare(x) { var y = {}, k; for (k in x) if (own(x, k) && k !== 'tier') y[k] = x[k]; return y; }
-    var one = /<span class="label">In one minute<\/span>([\s\S]*?)<\/div>/i.exec(g.html || ''), lines = one ? (one[1].match(/<(li|p)\b[^>]*>[\s\S]*?<\/\1>/g) || []).map(function (x) { return x.replace(/^<[^>]+>|<\/(li|p)>$/g, '').trim(); }) : [];
-    var sum = (g.summary || []).map(F).concat(lines), pts = items(b.points).map(F);
-    var o = { short: sh ? F(sh.p || '') : sum[0] || F(g.sub || ''), points: (pts.length ? pts : sum.length > 3 ? sum.slice(1, 6) : sum).slice(0, 5), next: items(b.followups).map(function (x) {
+    function untagged(x) { var y = {}, k; for (k in x) if (own(x, k) && k !== 'tier') y[k] = x[k]; return y; }
+    var one = /<span class="label">In one minute<\/span>([\s\S]*?)<\/div>/i.exec(html), told = one ? (one[1].match(/<(li|p)\b[^>]*>[\s\S]*?<\/\1>/g) || []).map(function (x) { return x.replace(/^<[^>]+>|<\/(li|p)>$/g, '').trim(); }) : [];
+    var sum = (g.summary || []).map(F).concat(told), pts = items(b.points).map(F);
+    var o = { short: sh ? F(sh.p || '') : sp ? first(sp.a, 75) : sum[0] || F(g.sub || ''), points: (pts.length ? pts : !sp && sum.length > 3 ? sum.slice(1, 6) : sum).slice(0, 5), next: items(b.followups).map(function (x) {
       var m = /^\*\*(.+?)\*\*\s*(.*)$/.exec(x); return { q: F(m ? m[1] : x), a: m ? F(m[2]) : '' };
     }) };
+    if (o.points.length < 3) o.points = o.points.concat(lines(html, sp)).slice(0, 5);
+    // What is shown above leaves the rest of the text.
+    if (sp) {
+      if (!o.next.length) { o.next = sp.next; sp.next.forEach(function (x) { html = html.replace(x.box, ''); }); }
+      if (o.short === sp.a) html = html.replace(sp.box, '');
+    }
+    if (one && !pts.length && sum.length <= 5) html = html.replace(/<div class="callout">\s*<span class="label">In one minute<\/span>[\s\S]*?<\/div>/, '');
     var traps = b.trap.filter(function (x) { return x.trap; });
     o.trap = traps.slice(0, 2).map(function (x) { return F(x.trap); });
-    var rest = { id: g.id, title: g.title, summary: sh || pts.length ? g.summary : null, blocks: b.deep.concat(b.other, b.short.slice(1), traps.slice(2), b.trap.filter(function (x) { return !x.trap; })).map(bare), check: g.check };
-    o.deep = mediaOf(g.html || '', out) + window.Sections.body(rest, '', true).replace(/<div class="card"><\/div>/, '') + b.who.map(function (x) { return '<p class="small muted">' + F(x.p || '') + '</p>'; }).join('');
+    var rest = { id: g.id, title: g.title, summary: sh || pts.length ? g.summary : null, blocks: b.deep.concat(b.other, b.short.slice(1), traps.slice(2), b.trap.filter(function (x) { return !x.trap; })).map(untagged), check: g.check };
+    o.deep = mediaOf(html, out) + window.Sections.body(rest, '', true).replace(/<div class="card"><\/div>/, '') + b.who.map(function (x) { return '<p class="small muted">' + F(x.p || '') + '</p>'; }).join('');
     o.media = out.join('');
     o.sources = sourceList((Array.isArray(g.sources) ? g.sources : []).map(function (s) { return { u: s.url, t: s.title }; }));
     return o;
@@ -202,6 +229,7 @@
     ['short', 'deep'].forEach(function (k) { o[k] = links(clean(o[k] || '')); });
     o.deep = figures(o.deep);
     ['points', 'trap'].forEach(function (k) { o[k] = o[k].map(clean); });
+    o.next = o.next.map(function (x) { return { q: x.q, a: links(clean(x.a)) }; });
     return o;
   }
   // q(ref, o): one question. o: the plan to count in ({ job, card or mix, kind }); without it, the plan in the address, or all
@@ -210,10 +238,12 @@
   var MISTAKE = 'Common mistake', EMPTY = { short: '', points: [], trap: [], trapName: MISTAKE, next: [], deep: '', media: '', sources: '' };
   function q(ref, o) {
     ref = moved(ref);
-    var id = isTask(ref) ? '' : topicOf(ref), s = id && M().subject(id), p = place(ref), a = asked(ref), x = null, c = count(ref, o);
+    var id = isTask(ref) ? '' : topicOf(ref), s = id && M().subject(id), p = place(ref), a = asked(ref), x = null, c = null;
     if (!s) return null;
-    var out = { ref: ref, topic: id, topicName: s.name, title: plain(p ? p[0] : ref).replace(/^Follow-up chains?: /, '').split(': ')[0], n: c.n, freq: c.freq, freqText: FREQ[c.freq], also: a.also, src: a.src, imp: impOf(ref) };
+    var out = { ref: ref, topic: id, topicName: s.name, title: plain(p ? p[0] : ref).replace(/^Follow-up chains?: /, '').split(': ')[0], also: a.also, src: a.src, imp: impOf(ref) };
     function get(k, f) { Object.defineProperty(out, k, { enumerable: true, get: f }); }
+    ['n', 'freq'].forEach(function (k) { get(k, function () { c = c || count(ref, o); return c[k]; }); });
+    get('freqText', function () { return FREQ[out.freq]; });
     get('loaded', function () { return !!part(ref); });
     get('ask', function () { return a.ask || ownAsk(ref) || out.title; });
     Object.keys(EMPTY).forEach(function (k) { get(k, function () { x = x || draw(ref); return (x && x[k]) || EMPTY[k]; }); });
@@ -224,8 +254,9 @@
     var x = part(ref), b;
     if (!x) return '';
     if (ref.indexOf('#p-') > 0) return plain(((x.qs || []).filter(function (y) { return y.imp === 'more'; })[0] || (x.qs || [])[0] || {}).q || x.name);
+    if (ref.indexOf('#') > 0) return plain(x.q || x.title);
     b = (x.blocks || []).filter(function (y) { return y.part === 'short'; })[0];
-    return plain(ref.indexOf('#') > 0 ? x.q || x.title : (b && b.ask) || x.title);
+    return b && b.ask ? plain(b.ask) : (spoken(x.html) || {}).ask || plain(x.title);
   }
 
   // ------------------------------------------------------------ topics
@@ -337,7 +368,8 @@
   // list(o): [{ ref, n, freq }], most asked first. o: { job, card or mix, kind }.
   function list(o) {
     var id = (o.mix ? 'mix:' + o.mix + JSON.stringify(SP().mixOf(o.mix)) : key(o)) + ' ' + Object.keys(window.CARD || {}).length, L = index().lists;
-    return (L[id] = L[id] || makeList(o));
+    if (!L[id]) { L[id] = makeList(o); LAST = { o: null, by: null }; }
+    return L[id];
   }
   function makeList(o) {
     var m = o.mix ? SP().mixOf(o.mix) : null, c, fam, by = {}, drop = {}, lists;
@@ -352,10 +384,13 @@
     return SP().turns(lists).map(function (r) { return by[r]; });
   }
   // How often a question was reported: for the plan o, or for the one in the address, or in all reports.
+  // The last plan is kept by ref (LAST), and so is the one in the address (HERE), because a page asks for many questions in a row.
+  var LAST = { o: null, by: null }, HERE = null;
   function count(ref, o) {
-    if (o === undefined && window.PLANS) o = SP().here();
-    var x = o ? list(o).filter(function (y) { return y.ref === ref; })[0] : null, n = asked(ref).n;
-    return x || { ref: ref, n: n, freq: freqOf(n) };
+    if (o === undefined && window.PLANS) o = HERE = HERE || SP().here();
+    if (o && (LAST.o !== o || !LAST.by)) { LAST = { o: o, by: {} }; list(o).forEach(function (x) { LAST.by[x.ref] = x; }); }
+    var n = asked(ref).n;
+    return (o && LAST.by[ref]) || { ref: ref, n: n, freq: freqOf(n) };
   }
 
   // ------------------------------------------------------------ the plan
@@ -380,7 +415,9 @@
   function setTitle(refs) {
     var n = {}; refs.forEach(function (r) { var t = topicOf(r); n[t] = (n[t] || 0) + 1; });
     var ids = sorted(uniq(refs.map(topicOf)), function (a, b) { return n[b] - n[a]; });
-    return ids.slice(0, 2).map(function (id) { return M().subject(id).name; }).join(', ');
+    // The name of a topic up to its colon. "and" joins two plain names, "+" two names that hold an "and" or a comma.
+    var names = uniq(ids.map(function (id) { var x = M().subject(id).name.split(': '); return x[0] === 'Employer market' ? x[1] : x[0]; })).slice(0, 2);
+    return names.join(/,| and /.test(names.join(' ')) ? ' + ' : ' and ');
   }
   function depth() { return P().load().studyMode === 'deep' ? 'deep' : 'quick'; }
   // plan(o): o is what StudyPlan.here() gives, or the same made by hand: { job, card or mix, kind, time }.

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mock interview</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="ui.css">
+<link rel="icon" href="data:,">
+<style>
+/* Mock only: the clock, the points to tick, what they ask next, and the last screen. */
+.clock { min-width: 2.9em; text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+.clock.long { color: var(--warn); }
+.q h1:focus, .answer h2:focus, .score h1:focus { outline: none; }
+.q .hint:last-child { margin-bottom: 0; }
+.answer .hint { margin: -0.3rem 0 0.4rem; }
+.answer ul.points { margin: 0 0 1rem; }
+.answer ul.points li { margin: 0; max-width: none; line-height: 1.45; }
+.answer ul.points label.check { padding: 0.45rem 0; align-items: flex-start; }
+.answer ul.points label.check input { margin-top: 0.05rem; }
+.answer ul.some li:not(.on) label.check span::after { content: " Add next time"; color: var(--warn); font-size: 0.8125rem; font-weight: 600; }
+.answer .trap { margin: 1.25rem 0; }
+.then .eyebrow { margin: 0; font-size: 0.82rem; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--accent); }
+.then .asks { margin: 0.15rem 0 0.6rem; font-size: 1.12rem; font-weight: 600; line-height: 1.35; }
+.then details.fold > :last-child { margin-bottom: 0; }
+.score { margin: 0.5rem 0 1.25rem; }
+.score h1 { margin: 0 0 0.3rem; }
+.score p { margin: 0; color: var(--muted); font-size: 1.05rem; }
+.over h2 { margin: 0 0 0.5rem; font-size: 1.05rem; }
+.over .rows2 .t small { color: var(--text); }
+.over .rows2 .t small b { display: inline; color: var(--warn); }
+.over ul.pts { margin: 0 0 1.5rem; padding-left: 1.2rem; line-height: 1.5; }
+.more { margin: -0.5rem 0 1rem; }
+.more a { display: inline-flex; align-items: center; min-height: 44px; }
+</style>
+</head>
+<body>
+<main id="main" class="one"><p class="muted">Loading.</p></main>
+<script src="data/files.js"></script>
+<script src="common.js"></script>
+<script src="map.js"></script>
+<script src="plan.js"></script>
+<script src="learn/review.js"></script>
+<script src="ask.js"></script>
+<script src="old-links.js"></script>
+<script src="practice.js"></script>
+<script>
+// A mock interview: one question on a screen, answered out loud, with a clock. After "I have answered" come the points of a good
+// answer to tick, the common mistake and one question that they ask next, then "Not yet" or "Got it".
+// mock.html?set=3&<plan> | ?<plan>&n=5 | ?topic=dns,tls | ?refs=<ref>,<ref> | ?again=1 (the ones rated Not yet), with n=5 or 10.
+// pick() of practice.js chooses the questions. A question rated Not yet comes back once at the end. The first rating counts: the
+// second one goes to the answer log as a repeat, so the question still comes back in 10 minutes.
+// The session is kept in this tab (sessionStorage), so a reload, or the way back from an answer, goes on where it was.
+(function () {
+  'use strict';
+  var P = window.Prep, A = window.Ask, SP = window.StudyPlan, X = window.Practice, esc = P.esc, q = P.params, main = document.getElementById('main');
+  var AMBER = 120, HOUR = 3600000, KEEP = 'mock' + location.search;
+  function list(k) { return q.get(k) ? q.get(k).split(',').filter(Boolean) : null; }
+  var x = { set: Number(q.get('set')) || 0, topics: list('topic'), refs: list('refs'), again: q.get('again') === '1', n: q.get('n') === '10' ? 10 : 5 };
+  var plan = null, S = null, timer = 0; // plan: the plan that these questions belong to. S: { at, set, i, done, list: [{ ref, r, secs, pts, of, again }] }
+
+  A.ready(function () {
+    P.nav('mock.html');
+    if (x.topics) x.topics = x.topics.filter(function (id) { return A.topic(id); });
+    plan = x.topics || x.refs || x.again ? null : x.set ? SP.here() : X.plan();
+    // The second step of a set for an online test is a quick quiz.
+    if (x.set && plan && A.plan(plan).test) { location.replace(X.quizHref({ set: x.set, plan: plan })); return; }
+    if (!plan && !x.set && !x.topics && !x.refs && !x.again) { location.replace(P.href('practice.html')); return; }
+    if (resume()) { A.load(refsOf(S.list), function () { if (S.done) end(true); else show(); }); return; }
+    var c = X.pick(x, plan);
+    if (!c || !c.refs.length) { nothing(); return; }
+    S = { at: Date.now(), set: c.set || 0, i: 0, done: false, list: P.shuffle(c.refs).map(function (r) { return { ref: r }; }) };
+    A.load(c.refs, show);
+  }, { more: function () { return SP.cardFiles(X.plan()); } });
+
+  // ------------------------------------------------------------ the session in this tab
+  function save() { try { sessionStorage.setItem(KEEP, JSON.stringify(S)); } catch (e) { /* no storage: the mock works, only without a way back */ } }
+  // An unfinished session goes on for an hour. A finished one shows its last screen again only on the way back or on a reload.
+  function resume() {
+    var s = null, nav = window.performance && performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
+    try { s = JSON.parse(sessionStorage.getItem(KEEP) || 'null'); } catch (e) { /* no storage */ }
+    if (!s || !s.list || !s.list.length || Date.now() - s.at > HOUR || (s.done && (!nav || nav.type === 'navigate')) || !s.list.every(function (y) { return A.topicOf(y.ref); })) return false;
+    S = s;
+    return true;
+  }
+  function refsOf(l) { return X.uniq(l.map(function (y) { return y.ref; })); }
+
+  // ------------------------------------------------------------ one question
+  function firsts() { return S.list.filter(function (y) { return !y.again; }); }
+  function clock(s) { return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
+  function back() { return plan ? '<a class="back" href="' + esc(A.href.plan(plan)) + '">My plan</a>' : '<a class="back" href="' + esc(P.href('practice.html')) + '">Practice</a>'; }
+  function top(y) {
+    var first = firsts(), again = S.list.filter(function (z) { return z.again; });
+    return '<div class="stepline">' + back() + '<span class="where">' + (y.again ? 'Once more: ' + (again.indexOf(y) + 1) + ' of ' + again.length : 'Question ' + (first.indexOf(y) + 1) + ' of ' + first.length) + '</span>' +
+      '<span class="clock" id="clock" role="timer" aria-label="Time for this answer">0:00</span><span class="segs" aria-hidden="true">' +
+      S.list.map(function (z, i) { return '<i class="' + (i === S.i ? 'now' : z.r === 'got' ? 'on' : z.r ? 'again' : '') + '"></i>'; }).join('') + '</span></div>';
+  }
+  // A part of the site whose own text is a title is asked the way a person says it.
+  function spoken(t) { return /[?.!"']$/.test(t) ? t : 'Tell me about this: ' + t + '.'; }
+  function show() {
+    var y = S.list[S.i], a = A.q(y.ref), t0 = Date.now();
+    save();
+    main.innerHTML = top(y) + '<article class="q" id="q"><h1 tabindex="-1">' + esc(spoken(a.ask)) + '</h1><p class="hint">Say your answer out loud.</p></article><div class="dock" id="dock"><button class="btn primary" id="done">I have answered</button></div>';
+    window.scrollTo(0, 0);
+    if (S.i) main.querySelector('h1').focus({ preventScroll: true });
+    clearInterval(timer);
+    timer = setInterval(function () {
+      var s = Math.floor((Date.now() - t0) / 1000), c = document.getElementById('clock');
+      c.textContent = clock(s); c.classList.toggle('long', s >= AMBER);
+    }, 500);
+    document.getElementById('done').onclick = function () { clearInterval(timer); y.secs = Math.round((Date.now() - t0) / 1000); answer(y, a); };
+  }
+  function answer(y, a) {
+    var log = window.Learn.said(P.load().log || [], P.load().said)[A.keyOf(a.ref)] || [], last = log[log.length - 1], n = a.points.length;
+    // One of the questions that they ask next, another one each time.
+    var next = a.next.filter(function (z) { return z.a; }), then = next.length ? next[log.length % next.length] : a.next[0], box = document.createElement('div');
+    box.className = 'answer';
+    box.innerHTML = '<h2 tabindex="-1">What a good answer has</h2>' + (n ? '<p class="hint">Tick what you said.</p><ul class="points">' + a.points.map(function (h, i) {
+      return '<li' + (last && last.pts && i < (last.of || 0) && last.pts.indexOf(i) < 0 ? ' class="missed-last"' : '') + '><label class="check"><input type="checkbox" data-i="' + i + '"><span>' + h + '</span></label></li>';
+    }).join('') + '</ul>' : '') +
+      '<details class="fold"' + (n ? '' : ' open') + '><summary>The 30-second answer</summary><p class="lead">' + a.short + '</p></details>' +
+      (a.trap.length ? '<div class="trap"><b>' + esc(a.trapName || 'Common mistake') + '</b> ' + a.trap[0] + '</div>' : '') +
+      (then ? '<section class="then"><p class="eyebrow">Then they ask</p><p class="asks">' + then.q + '</p>' + (then.a ? '<details class="fold"><summary>Show the answer</summary><p>' + then.a + '</p></details>' : '') + '</section>' : '');
+    document.querySelector('#q .hint').remove();
+    document.getElementById('q').appendChild(box);
+    A.fix(box);
+    box.querySelector('h2').focus({ preventScroll: true });
+    var ul = box.querySelector('ul.points'), dock = document.getElementById('dock');
+    if (ul) ul.addEventListener('change', function () {
+      ul.classList.toggle('some', !!ul.querySelector('input:checked'));
+      [].forEach.call(ul.querySelectorAll('input'), function (c) { c.closest('li').classList.toggle('on', c.checked); });
+    });
+    dock.innerHTML = '<button class="btn" data-r="again">Not yet</button><button class="btn primary" data-r="got">Got it</button>';
+    dock.onclick = function (e) {
+      var b = e.target.closest('[data-r]'), pts;
+      if (!b) return;
+      // The points count only when at least one is ticked: without a tick, nobody said which ones were left out.
+      pts = [].filter.call(box.querySelectorAll('[data-i]'), function (c) { return c.checked; }).map(function (c) { return Number(c.getAttribute('data-i')); });
+      y.r = b.getAttribute('data-r');
+      if (pts.length) { y.pts = pts; y.of = n; }
+      A.rate(y.ref, y.r, { secs: y.secs, of: y.of, pts: y.pts, repeat: y.again ? true : undefined });
+      if (y.r === 'again' && !y.again) S.list.push({ ref: y.ref, again: true });
+      S.i++;
+      if (S.i < S.list.length) show(); else end(false);
+    };
+  }
+
+  // ------------------------------------------------------------ the last screen
+  // The points that were not ticked, in a few words.
+  function add(y) {
+    var out = y.pts ? A.q(y.ref).points.filter(function (h, i) { return i < y.of && y.pts.indexOf(i) < 0; }).map(X.brief) : [];
+    return out.length ? '<small><b>Add next time:</b> ' + out.slice(0, 3).join('; ') + '.</small>' : '';
+  }
+  function row(y) {
+    var a = A.q(y.ref);
+    return '<li><a href="' + esc(A.href.topic(a.topic, a.ref)) + '"><span class="t"><b>' + esc(a.ask) + '</b>' + add(y) + '</span><span class="m">Read it</span></a></li>';
+  }
+  // back: the screen comes again after a reload or on the way back, so nothing is saved twice.
+  function end(back1) {
+    clearInterval(timer);
+    var all = firsts(), had = all.filter(function (y) { return y.r === 'got'; }), not = all.filter(function (y) { return y.r !== 'got'; }), refs = refsOf(all), topics = X.uniq(refs.map(A.topicOf));
+    if (!back1) {
+      if (S.set && plan) A.mark(plan, S.set, 'mocked');
+      X.keep({ mode: 'mock', right: had.length, total: all.length, topics: topics });
+      S.done = true; save();
+    }
+    var often = X.leftOut(refs, S.list.filter(function (y) { return y.again; })).slice(0, 3), slow = Math.round(all.reduce(function (s, y) { return s + (y.secs || 0); }, 0) / all.length);
+    // A technical round often ends with a task: one of the same topics, when there is one.
+    var t = S.set && plan ? { set: S.set, plan: plan } : { topic: topics.slice(0, 3) }, task = (!plan || A.plan(plan).kind === 'tech') && A['case'](A.cases(t)[0] || '');
+    main.innerHTML = '<div class="stepline">' + back() + '<span class="where">Mock interview</span></div>' +
+      '<div class="score"><h1 tabindex="-1">You had ' + had.length + ' of ' + all.length + '</h1><p>' +
+      (!not.length ? 'All of them. Well done.' : not.length === 1 ? 'This one comes back in 10 minutes.' : 'These ' + not.length + ' come back in 10 minutes.') +
+      (slow > AMBER ? ' You took ' + clock(slow) + ' for an answer. Aim for less than 2 minutes.' : '') + '</p></div>' +
+      (not.length ? '<section class="over"><ol class="rows2">' + not.map(row).join('') + '</ol></section>' : '') + go(refs, topics, not.length) +
+      (task ? '<p class="more"><a href="' + esc(A.href['case'](t)) + '">One more: ' + esc(task.kindName.charAt(0).toLowerCase() + task.kindName.slice(1)) + '</a></p>' : '') +
+      (often.length ? '<section class="over"><h2>You leave these out most often</h2><ul class="pts">' + often.map(function (z) { return '<li>' + X.brief(A.q(z.ref).points[z.i]) + '</li>'; }).join('') + '</ul></section>' : '') +
+      (had.length ? '<section class="over"><details class="fold"><summary>The ones you had <span>' + X.many(had.length, 'question') + '</span></summary><ol class="rows2">' + had.map(row).join('') + '</ol></details></section>' : '');
+    window.scrollTo(0, 0);
+    if (!back1) main.querySelector('h1').focus({ preventScroll: true });
+  }
+  // The one thing to do next: the next step of the plan, or the same choice again with other questions.
+  function go(refs, topics, missed) {
+    var here = location.pathname.split('/').pop() + location.search, left = plan ? 0 : X.rest(x, null, refs), names = topics.slice(0, 2).map(function (id) { return A.topic(id).name; }).join(', ');
+    if (plan) return X.nextCard(plan);
+    if (x.refs || (x.again && !left && !missed)) return X.nextCard(X.plan()) || X.card('Next', 'More practice', '', P.href('practice.html'), 'Go to practice');
+    return X.card('Next', x.again ? 'The other ones rated Not yet' : names, '', here, left ? 'Again with ' + X.many(Math.min(left, x.n), 'new question') : 'Say them once more');
+  }
+  function nothing() {
+    main.innerHTML = '<div class="stepline">' + back() + '<span class="where">Mock interview</span></div><div class="score"><h1>' + (x.again ? 'Nothing to repeat' : 'No questions here') + '</h1><p>' +
+      (x.again ? 'You rated no question Not yet.' : 'This link names a topic or a set that does not exist.') + '</p></div>' +
+      (X.nextCard(X.plan()) || X.card('Next', 'Practice', 'Choose what to say out loud.', P.href('practice.html'), 'Go to practice'));
+  }
+})();
+</script>
+</body>
+</html>

@@ -160,10 +160,10 @@ details.fold > summary { margin: 0; padding: 0; text-indent: 0; }
     var st = A.state(ref);
     return '<li><a href="' + esc(href) + '"><span>' + esc(A.q(ref, p.o).ask) + '</span>' + (st === 'got' ? '<i class="got">Got it</i>' : st === 'again' ? '<i>Not yet</i>' : '') + '</a></li>';
   }
-  // Tasks of the kind "Find the cause" on the topics of a set: an extra, not a step.
+  // The tasks on the topics of a set (Ask.cases), for a technical round: an extra, not a step.
   function tasks(p, s) {
-    var n = !A.href['case'] || p.kind !== 'tech' ? 0 : uniq(s.refs.map(A.topicOf)).reduce(function (a, id) { return a + ((A.topic(id) || {}).cases || []).length; }, 0);
-    return n ? '<a class="quiet" href="' + esc(A.href['case']({ set: s.num, plan: p.o })) + '">Find the cause: ' + plural(Math.min(3, n), 'task') + '</a>' : '';
+    var x = { set: s.num, plan: p.o }, l = A.cases && p.kind === 'tech' ? A.cases(x) : [], names = uniq(l.map(function (r) { return A['case'](r).kindName; }));
+    return l.length ? '<a class="quiet" href="' + esc(A.href['case'](x)) + '">' + (names.length === 1 ? names[0] + ': ' + plural(l.length, 'task') : plural(l.length, 'task') + ' on these topics') + '</a>' : '';
   }
   // The inside of an open set: its questions and its two steps.
   function inside(p, s) {
@@ -258,7 +258,7 @@ details.fold > summary { margin: 0; padding: 0; text-indent: 0; }
     return String(s || '').replace(/\*\*|`/g, '').replace(/\s*\[[^\]]*inferred[^\]]*\]/gi, ' (likely)').replace(/\s*\[[^\]]*\]/g, '')
       .replace(/\s*\((?=[^)]*(?:as of|reports? \d|not shown|search summar|\bsource|corrected on|added 20|read 20))[^()]*\)/gi, '')
       .replace(/\b(an )?exercise(s?)\b/g, function (all, an, s2) { return (an ? 'a ' : '') + 'task' + s2; }).replace(/\bExercise(s?)\b/g, 'Task$1').replace(/\bscenario(s?)\b/g, 'situation$1').replace(/\bScenario(s?)\b/g, 'Situation$1')
-      .replace(/\s*[\u2013\u2014]\s*/g, ', ').replace(/\s+([.,;:])/g, '$1').replace(/;;/g, ';').replace(/\s+/g, ' ').trim();
+      .replace(/\s*[\u2013\u2014]\s*/g, ', ').replace(/\s+([.,;:])(?=\s|$)/g, '$1').replace(/;;/g, ';').replace(/\s+/g, ' ').trim();
   }
   // The first whole sentences, up to max characters. One long sentence ends at a comma.
   function clip(s, max) {
@@ -272,22 +272,229 @@ details.fold > summary { margin: 0; padding: 0; text-indent: 0; }
     cut = cut.replace(/[\s,;:.]+$/, '');
     return cut + (/\?$/.test(cut) ? '' : '.');
   }
-  function known(s) { return s && !/^(not (stated|reported|published|given|applicable|known|a test)|none|nobody|no one|unknown|n\/a)\b/i.test(s); }
-  // Facts of a card, by the words they start with. Sentences about the reader or about the card itself are left out.
-  var FACT = { decides: /^what (really )?decides\b[^:.]*[:.]\s*/i, practice: /^(the one (thing|task|case)|the case to practice|practice( this)?\b)[^:.]*[:.]\s*/i, why: /^(for )?(best )?["“]?why (us|them)["”]?( fact)?[^:.]*:\s*/i };
-  var ABOUT_YOU = /\byour [A-Z]|\byour ([\w-]+ )?(work|projects?|experience|record|resume|background|titles?|stor(y|ies)|agents?|pipelines?|degree|years|role)\b|\byou (have|had|built|did|ran|led|wrote|worked|made|shipped|were|lack|verified|already)\b|\bthe [A-Z]\w+ (agent|extraction|fix|app|project)\b|\bcv\b|\bresume\b|private\/|\breport \d|\bgaps?\b|\bhonest|screen-out|\bI\b|\bmy\b|corrected on|\bthis line\b|evidence/i;
-  var ABOUT_YOU_CASED = /\byour [A-Z]|\bthe [A-Z]\w+ (agent|extraction|fix|app|project)\b/;
-  function fact(text, what, max) {
-    var s = ((text && text.short) || []).map(tidy).filter(function (x) { return FACT[what].test(x); })[0];
-    if (!s) return '';
-    var parts = s.replace(FACT[what], '').match(/.+?[.!?]["”)]*(?=\s+["“A-Z(]|$)|.+$/g) || [], out = [];
-    parts.some(function (x) { x = x.trim(); if (aboutYou(x) || (what === 'why' && /\byou/i.test(x))) return true; out.push(x); return false; });
-    s = clip(out.join(' '), max);
-    return s ? s.charAt(0).toUpperCase() + s.slice(1) : '';
+  // Without the parts of a line that say nothing: "length not stated", "none".
+  function known(s) {
+    s = tidy(s).split('; ').filter(function (x) { return !/\bnot (\w+ )?(stated|reported|published|given|shown|described|disclosed|applicable|known|a test)\b|^(none|nobody|no one|unknown|n\/a)\b/i.test(x); }).join('; ');
+    return s.charAt(0).toUpperCase() + s.slice(1);
   }
-  function aboutYou(s) { return ABOUT_YOU_CASED.test(s) || new RegExp(ABOUT_YOU.source.replace('\\byour [A-Z]|', '').replace(/\|\\bthe \[A-Z\][^|]*\|/, '|'), 'i').test(s); }
-  window.PlanPage = {};
+  // Facts of a card, by the words they start with. From the first sentence about the reader or about the card itself, the rest
+  // is left out.
+  var FACT = { decides: /^what (really )?decides\b[^:.]*[:.]\s*/i, practice: /^(the one (thing|task|case)|the case to practice|practice( this)?\b)[^:.]*[:.]\s*/i, why: /^(for )?(best )?["“]?why (us|them)["”]?( fact)?[^:.]*:\s*/i };
+  var READER = /\byour ([\w-]+ )?(work|projects?|experience|record|resume|background|titles?|stor(y|ies)|agents?|pipelines?|degree|years|role)\b|\byou (have|had|built|did|ran|led|wrote|worked|made|shipped|were|lack|verified|already)\b|\bcv\b|\bresume\b|private\/|\breport \d|\bgaps?\b|\bhonest|screen-out|\bmy\b|corrected on|\bthis line\b/i;
+  var NAMED = /\byour [A-Z]|\bthe [A-Z]\w+ (agent|extraction|fix|project)\b/;
+  function fact(text, what, max) {
+    var s = ((text && text.short) || []).map(tidy).filter(function (x) { return FACT[what].test(x); })[0], out = [];
+    if (!s) return '';
+    (s.replace(FACT[what], '').match(/.+?[.!?]["”)]*(?=\s+["“A-Z(]|$)|.+$/g) || []).some(function (x) {
+      if (READER.test(x) || NAMED.test(x) || (what === 'why' && /\byou/i.test(x))) return true;
+      out.push(x.trim()); return false;
+    });
+    s = clip(out.join(' '), max);
+    return s.charAt(0).toUpperCase() + s.slice(1);
+  }
+  // The steps of a card that belong to a kind of round, by their names. NO: a step without an interview.
+  var NO = /offer|check|reference|probation|\bpay\b|scoring|preference|identity|debrief|matching|welcome|onboarding|feedback|minimum|personality|decision|^application( (review|screen|questions?))?$/i;
+  var CALL = /recruit|\bhr\b|phone screen|intro|first (call|conversation|screen|round)|talent|screening call|pre-?screen|recorded video|supplemental|meet and greet/i;
+  var TEST = /online|assessment|exam|\btest|timed|challenge/i;
+  var TECH = /technical|coding|\bcase\b|demo|take-?home|\btask|peer|\bsql\b|whiteboard|deep dive|work sample|presentation|situation|practical|written|build|trial|walk|pair|craft|decomposition|troubleshoot|project|power day|panel|team/i;
+  var LEAD = /manager|leader|executive|\bceo\b|\bcto\b|founder|director|final|panel/i;
+  var LAST = /values|culture|team|cross|loop|on-?site|peer|department|behavio/i;
+  function stepsOf(text, kind) {
+    return ((text.steps || {}).rows || []).filter(function (r) {
+      var n = tidy(r[0]);
+      if (!n || NO.test(n)) return false;
+      if (kind === 'recruiter') return CALL.test(n) && !LEAD.test(n);
+      if (kind === 'test') return TEST.test(n) && !/^take-?home/i.test(n);
+      if (CALL.test(n) && !LEAD.test(n)) return false;
+      return kind === 'tech' ? TECH.test(n) && !/^final/i.test(n) && !TEST.test(n.replace(/take-?home.*/i, '')) : LEAD.test(n) || LAST.test(n);
+    });
+  }
+  // The text of a round without its remarks on where its numbers come from.
+  function plainOf(s) { return tidy(s).split(/(?<=[.!?])\s+/).filter(function (x) { return !/\bsheets?\b|question bank|research note/i.test(x); }).join(' '); }
+  // One interview: what happens, what decides it, what to practice, a fact for "Why us?", and what to ask them.
+  function aboutOne(x) {
+    var t = x.text, k = x.kind.id, steps = t ? stepsOf(t, k).slice(0, 3) : [], sheets = SP.sheets(x.job.id, k).filter(function (s) { return s.what; }), h = '', ask, all;
+    function line(name, s, max) { s = known(s); return s ? '<span>' + esc(name + clip(s, max)) + '</span>' : ''; }
+    function para(name, s) { return s ? '<p><b>' + name + '</b> ' + esc(s) + '</p>' : ''; }
+    if (steps.length) h += '<ul class="about">' + steps.map(function (r) { return '<li><b>' + esc(clip(tidy(r[0]), 90)) + '</b>' + line('', r[1], 150) + line('You meet: ', r[2], 90) + line('They look at: ', r[3], 170) + '</li>'; }).join('') + '</ul>';
+    else if (sheets.length) {
+      h += '<ul class="about">' + sheets.slice(0, 2).map(function (s) { return '<li><b>' + esc(tidy(s.name)) + '</b>' + line('', s.time, 120) + line('', plainOf(s.what), 280) + '</li>'; }).join('') + '</ul>' +
+        (sheets.length > 2 ? '<p>It can also be: ' + esc(sheets.slice(2).map(function (s) { return tidy(s.name); }).join('; ')) + '.</p>' : '');
+    } else h += '<p>Timed questions on a website, before you talk to anyone. Ask which test it is, how long it takes, and if AI tools are allowed.</p>';
+    if (k === 'tech' || k === 'final') h += para('What decides it:', fact(t, 'decides', 230));
+    if (k === 'tech') h += para('Practice this:', fact(t, 'practice', 260));
+    if (k === 'recruiter' || k === 'final') h += para('For "Why us?":', fact(t, 'why', 230));
+    ask = k === 'test' ? [] : (t && (t.ask || []).length ? t.ask : (SP.sheets(x.job.id, k)[0] || {}).ask || []).map(function (s) { return tidy(s).replace(/^["“](.*)["”]$/, '$1'); });
+    ask = ask.filter(function (s) { return !/\bmy\b|\bbased in\b/i.test(s); }).slice(0, 4);
+    if (ask.length) h += '<h3>Ask them</h3><ul>' + ask.map(function (s) { return '<li>' + esc(clip(s, 200)) + '</li>'; }).join('') + '</ul>';
+    all = t ? t.steps.rows : [];
+    return h + (all.length ? fold('', 'Every step at ' + x.card.employer, plural(all.length, 'step'), '<ol>' + all.map(function (r) { var f = known(r[1]); return '<li><b>' + esc(tidy(r[0])) + '</b>' + (f ? '. ' + esc(clip(f, 140)) : '') + '</li>'; }).join('') + '</ol>') : '');
+  }
+  function about(p) {
+    var xs = interviews(p);
+    return !xs.length ? '' : xs.length === 1 ? fold('about', 'About this round', '', aboutOne(xs[0])) : fold('about', 'About these rounds', '', xs.map(function (x, i) { return fold('', nameOf(x), '', aboutOne(x), !i); }).join(''));
+  }
+
+  // ------------------------------------------------------------ the morning of the interview
+  // The ticks are kept with those of the plan. "before" is the key that the old plan used for the introduction.
+  function morning(p) {
+    var again = notYet(p), T = SP.time(p.o.time), hours = T && T.study;
+    function item(k, text, href, link, attr) { return '<li><label><input type="checkbox"' + data('tick', k) + (SP.done(p.o, k) ? ' checked' : '') + '>' + esc(text) + '</label>' + (href ? '<a href="' + esc(href) + '"' + (attr || '') + '>' + esc(link) + '</a>' : '') + '</li>'; }
+    return !p.sets.length ? '' : fold('morning', hours ? 'Right before the interview' : 'The morning of the interview', again.length ? again.length + ' to repeat' : '', '<ul class="morning">' +
+      (again.length ? item('am:again', 'Repeat what you rated Not yet', mockHref(p, again.slice(0, 10)), plural(again.length, 'question')) : '') +
+      item('before', 'Say who you are, out loud, in one minute', M.subject('hire-intro') ? A.href.topic('hire-intro') : '', 'Open') +
+      item('am:stories', 'Read your stories once', P.href('behavioral.html', '', p.o.role), 'My stories') +
+      (interviews(p).length ? item('am:ask', 'Pick two questions to ask them', '#about', 'See them', data('open', 'about')) : '') + '</ul>');
+  }
+
+  // The whole page. open: the set that is open, else the next one. n: how many of the questions that did not fit are shown.
+  function body(p, now, open, n) {
+    return top(p, now) + next(p) + (p.sets.length ? '<h2 class="sr-only">The sets</h2>' + list(p, open) : '') + '<div class="ends">' + change(p, now) + left(p, n) + about(p) + morning(p) + '</div>';
+  }
+
+  // ------------------------------------------------------------ changes to a plan
+  // This plan as a mix, with these further interviews. What is kept for the plan (ticks, interview time) is copied to it.
+  function mixFrom(o, also) {
+    var c = o.card && SP.card(o.card), J = M.job(o.job), k0 = SP.key(o), other = also.length ? (also[0].card ? SP.card(also[0].card).employer : M.job(also[0].job).short) : '';
+    var name = SP.freeName((c ? c.employer : J.short) + (other ? ' and ' + other : ', ' + SP.kind(o.kind).name.toLowerCase()));
+    SP.saveMix({ name: name, card: o.card || '', job: o.card ? '' : o.job, kind: o.kind, also: also, add: [], drop: [] });
+    P.update(function (s) { SP.PER_PLAN.forEach(function (f) { if (s[f] && s[f][k0]) s[f]['mix:' + name] = JSON.parse(JSON.stringify(s[f][k0])); }); });
+    return { mix: name, time: o.time, role: o.role };
+  }
+  // x: "card:<id>:<kind>" or "job:<id>:<kind>". Gives the plan with this interview too, or null when x names none.
+  function withInterview(o, x) {
+    var a = String(x || '').split(':'), one = {}, m;
+    if (a.length !== 3 || !SP.kind(a[2]) || !(a[0] === 'card' ? SP.card(a[1]) : a[0] === 'job' && M.job(a[1]))) return null;
+    one[a[0]] = a[1]; one.kind = a[2];
+    if (!o.mix) return mixFrom(o, [one]);
+    m = SP.mixOf(o.mix); m.also = (m.also || []).concat([one]); SP.saveMix(m);
+    return o;
+  }
+  // Adds and drops topics (lists of ids). Gives the plan to show: the same one, or the new mix.
+  function withTopics(o, add, drop) {
+    var x = o.mix ? o : mixFrom(o, []), m = SP.mixOf(x.mix);
+    m.add = uniq((m.add || []).filter(function (id) { return drop.indexOf(id) < 0; }).concat(add));
+    m.drop = uniq((m.drop || []).filter(function (id) { return add.indexOf(id) < 0; }).concat(drop));
+    SP.saveMix(m);
+    return x;
+  }
+  // Marks a set as done by hand, or takes its ticks away (Ask.mark in ask.js sets the same ones).
+  function mark(p, num, on) {
+    if (on) { A.mark(p.o, num, 'mocked'); return; }
+    P.update(function (s) { var m = (s.planDone || {})[SP.key(p.o)] || {}; p.sets[num - 1].refs.forEach(function (r) { delete m['l:' + r]; delete m['m:' + r]; }); });
+  }
+  // The old plan had blocks of topics (b:dns+tls.2). The questions of a block that was ticked there count as learned. Once per plan.
+  function carry(o) {
+    var k = SP.key(o), was = (P.load().planDone || {})[k] || {}, old = Object.keys(was).filter(function (x) { return x.indexOf('b:') === 0; });
+    if (!old.length || was.moved) return;
+    P.update(function (s) {
+      var m = s.planDone[k];
+      old.forEach(function (b) { b.slice(2).split('+').forEach(function (x) { var t = A.topic(x.split('.')[0]); (t ? t.core : []).forEach(function (r) { m['l:' + r] = m['l:' + r] || m[b]; }); }); });
+      m.moved = P.today();
+    });
+  }
+
+  window.PlanPage = {
+    body: body, top: top, next: next, list: list, days: days, inside: inside, change: change, found: found, inPlan: inPlan, left: left, about: about, aboutOne: aboutOne, stepsOf: stepsOf, morning: morning,
+    whenText: whenText, tidy: tidy, clip: clip, fact: fact, across: across, notYet: notYet, interviews: interviews, nameOf: nameOf,
+    withInterview: withInterview, withTopics: withTopics, mark: mark, carry: carry
+  };
 })();
+</script>
+<script>
+// The page: which plan it shows, and what a tap does.
+Ask.ready(function () {
+  'use strict';
+  var P = Prep, SP = StudyPlan, X = PlanPage, main = document.getElementById('main'), o = SP.here(), p, more = 0;
+
+  function say(title, text, href, label) {
+    P.nav('plan.html');
+    main.innerHTML = '<h1>' + title + '</h1><p>' + text + '</p><p><a class="btn primary big" href="' + P.esc(href) + '">' + label + '</a></p>';
+  }
+  function draw(open) {
+    p = Ask.plan(o);
+    if (!p) { say('This plan could not be made', 'Pick the job, the round and the time again.', P.START, 'Pick an interview'); return; }
+    var x = X.interviews(p)[0], name = o.mix || X.nameOf(x), me = { mix: o.mix, card: o.card, job: o.job, kind: o.kind, time: o.time }, k = SP.key(o);
+    SP.remember(o);
+    // The plans opened before, the latest first: the start page offers them.
+    P.update(function (s) { s.planRecent = [me].concat((s.planRecent || []).filter(function (r) { return SP.key(r) !== k; })).slice(0, 6); });
+    P.setHome(Ask.href.plan(o), 'My plan: ' + name, { job: o.job });
+    document.title = 'My plan: ' + name;
+    P.nav('plan.html');
+    main.innerHTML = X.body(p, Date.now(), open, more);
+  }
+  // Draws the page again. What was open stays open, and the page stays where it was.
+  function redraw(open, focus) {
+    var y = window.scrollY, t, ids = Array.prototype.map.call(main.querySelectorAll('details.fold[id][open]'), function (d) { return d.id; });
+    draw(open);
+    ids.forEach(function (id) { var d = document.getElementById(id); if (d) d.open = true; });
+    window.scrollTo(0, y);
+    t = focus && main.querySelector(focus);
+    if (t) t.focus({ preventScroll: true });
+  }
+  // Opens the closed parts around the element with this id, and goes there.
+  function show(id) {
+    var t = document.getElementById(id), d, field = t && t.tagName === 'INPUT';
+    if (!t) return;
+    if (t.tagName === 'LI') t.querySelector('details').open = true;
+    for (d = t; d && d !== main; d = d.parentElement) if (d.tagName === 'DETAILS') d.open = true;
+    t.scrollIntoView({ block: field ? 'center' : 'start' });
+    if (field) t.focus({ preventScroll: true });
+  }
+  function topics(add, drop) {
+    var x = X.withTopics(o, add, drop);
+    if (x === o) redraw(0, '#topicFind'); else location.href = Ask.href.plan(x) + '#topics';
+  }
+
+  if (!o) {
+    var last = SP.last(), c = last && last.card && SP.card(last.card), job = last && StudyMap.job(c ? c.job : last.job);
+    if (P.params.get('mix')) say('This plan is not on this device', 'A plan with your own topics stays in the browser that made it.', P.START, 'Make a plan');
+    else location.replace(last && !P.params.get('kind') ? P.href('plan.html', SP.ctx(last).slice(1), job ? job.role : P.role) : P.START);
+    return;
+  }
+  var joined = P.params.get('add') ? X.withInterview(o, P.params.get('add')) : null;
+  if (joined) { location.replace(Ask.href.plan(joined)); return; } // the new address also loads the card of the second job
+  SP.startClock(o);
+  X.carry(o);
+  draw();
+  var h = location.hash.slice(1);
+  if (h) show({ mix: 'topics', ask: 'about' }[h] || h);
+
+  main.addEventListener('toggle', function (e) {
+    var num = e.target.getAttribute('data-set'), box = num && e.target.open && e.target.querySelector('.in');
+    if (box && !box.innerHTML) box.innerHTML = X.inside(p, p.sets[num - 1]);
+  }, true);
+  main.addEventListener('change', function (e) { var k = e.target.getAttribute('data-tick'); if (k) SP.tick(o, k, e.target.checked); });
+  main.addEventListener('input', function (e) { if (e.target.id === 'topicFind') document.getElementById('topicFound').innerHTML = X.found(p, e.target.value); });
+  main.addEventListener('click', function (e) {
+    var b = e.target.closest('button, a[data-open]'), v, m;
+    if (!b) return;
+    function is(k) { v = b.getAttribute('data-' + k); return v !== null; }
+    if (is('open')) { e.preventDefault(); show(v); }
+    else if (is('go')) location.href = v;
+    else if (is('depth')) { P.update(function (s) { s.studyMode = v; }); redraw(0, '[data-depth="' + v + '"]'); }
+    else if (is('mark')) { X.mark(p, Number(v), !!b.getAttribute('data-on')); redraw(0, '#set-' + v + ' summary'); }
+    else if (is('more')) { more = Number(v); redraw(0, '[data-more]'); }
+    else if (is('add')) topics([v], []);
+    else if (is('drop')) topics([], [v]);
+    else if (is('add-group')) { m = X.inPlan(p); topics(SUBJECTS.filter(function (g) { return g.id === v; })[0].list.map(function (x) { return x.id; }).filter(function (id) { return m.indexOf(id) < 0; }), []); }
+    else if (is('drop-also')) { m = SP.mixOf(o.mix); m.also.splice(Number(v), 1); SP.saveMix(m); redraw(); }
+    else if (is('at-save')) { m = new Date(document.getElementById('at').value).getTime(); if (m > Date.now()) { SP.setInterview(o, m); redraw(0, '#at'); } else alert('Pick a time that is still to come.'); }
+    else if (is('at-clear')) { SP.setInterview(o, 0); redraw(0, '#at'); }
+    else if (is('rename')) {
+      v = document.getElementById('planName').value.trim();
+      if (!v || v === o.mix) return;
+      if (SP.mixOf(v)) { alert('You already have a plan with this name.'); return; }
+      m = SP.mixOf(o.mix); m.name = v; SP.saveMix(m, o.mix);
+      P.update(function (s) { (s.planRecent || []).forEach(function (x) { if (x.mix === o.mix) x.mix = v; }); });
+      location.replace(Ask.href.plan({ mix: v, time: o.time, role: o.role }) + '#name');
+    } else if (is('delete') && confirm('Delete the plan "' + o.mix + '"? Its ticks go with it.')) {
+      SP.dropMix(o.mix);
+      P.update(function (s) { delete s.planPick; s.planRecent = (s.planRecent || []).filter(function (x) { return x.mix !== o.mix; }); });
+      location.replace(P.START);
+    }
+  });
+});
 </script>
 </body>
 </html>

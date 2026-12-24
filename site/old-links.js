@@ -52,10 +52,13 @@
   }
   function topic(id) { id = moved('topics', id || ''); return own(index().groups, id) ? id : ''; }
   function place(key) {
-    var x = index(), ref = moved('parts', key.replace('#t-', '#')), p;
-    if (own(x.tasks, ref)) return { topic: x.tasks[ref], q: '', task: ref };
-    if (own(x.has, ref)) return { topic: x.has[ref], q: ref, task: '' };
-    if (own(x.near, ref)) return { topic: x.near[ref], q: '', task: '' };
+    var x = index(), p = null;
+    // The id as it is written comes first: two topics of the support guide have an id that starts with "t-".
+    [key, key.replace('#t-', '#')].forEach(function (k) {
+      var ref = moved('parts', k);
+      p = p || (own(x.tasks, ref) ? { topic: x.tasks[ref], q: '', task: ref } : own(x.has, ref) ? { topic: x.has[ref], q: ref, task: '' } : own(x.near, ref) ? { topic: x.near[ref], q: '', task: '' } : null);
+    });
+    if (p) return p;
     p = (window.PLACES || {})[key];
     return p && topic(p[1]) ? { topic: topic(p[1]), q: '', task: '' } : null;
   }

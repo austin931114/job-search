@@ -231,14 +231,14 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Open the task first, and then choose the language that seems to suit it"
     ],
     "a": [0],
-    "e": "Most coding rounds let people choose, and working code in a language you know beats slow code in another one. But ask first: an online test may offer a short list, and some jobs, such as those for iOS apps, need a language of their own.",
+    "e": "Most big companies offer a list of languages to choose from, and you make fewer errors in one that you know well. But ask first: some teams want their own language, and an online test offers only the languages on its platform's list.",
     "w": [
       "",
       "Most rounds judge how you solve the problem, and an unfamiliar language costs time.",
       "A timed round is a poor place to learn, so talk about the plan to learn Java instead.",
       "The list may leave no choice, and it's a bad moment to find out when the clock is running."
     ],
-    "s": "https://www.aced.io/courses/swe-practice/choosing-the-right-language-for-your-technical-interview",
+    "s": "https://www.educative.io/blog/coding-interview-faq-preparation-guide",
     "from": ["quiz-2026-12-24:tool-10"]
   },
   {
@@ -250,16 +250,16 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "A customer's Java import stops with this trace. In Python, the error would stand at the end. Which line here shows where it really went wrong?",
     "x": "shop.ImportException: import of orders.csv failed\n    at shop.ImportJob.run(ImportJob.java:52)\n    at shop.Main.main(Main.java:14)\nCaused by: shop.NoTaxCodeException: no tax code for region \"NW\"\n    at shop.Tax.find(Tax.java:23)\n    at shop.ImportJob.run(ImportJob.java:47)\n    ... 1 more",
     "o": [
-      "`Main.java:14`, the last call of the first block",
+      "`Main.java:14`, the last line of the first block",
       "`ImportJob.java:52`, right under the first line",
-      "`ImportJob.java:47`, the last call in the trace",
+      "`ImportJob.java:47`, the last line that names a file",
       "`Tax.java:23`, right under \"Caused by\""
     ],
     "a": [3],
-    "e": "Java prints the newest call first, and \"Caused by\" names the error underneath. The first error is only a wrapper: the import failed because `Tax.find` had no code for the region. \"... 1 more\" means that the remaining call is the same as in the block above.",
+    "e": "Java prints the newest call first, and \"Caused by\" names the error underneath. The error at the top is only a wrapper: the import failed because `Tax.find` had no code for the region. \"... 1 more\" means that the remaining call is the same as in the block above.",
     "w": [
       "That is where the program began, because the oldest call stands last in a block.",
-      "There the program only wrapped the first error in a new one and passed it on.",
+      "There the program only wrapped the tax error in a new one and passed it on.",
       "That line called `Tax.find`, and the error came up one call deeper.",
       ""
     ],
@@ -329,7 +329,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "A race needs more processor cores than the test machine has"
     ],
     "a": [1],
-    "e": "The race detector sees only what happens while the code runs. If no test adds from several goroutines at once, it finds nothing. Go's guide suggests running a program built with `-race` under a realistic load. The cure is a lock (mutex) around the counter.",
+    "e": "The race detector sees only what happens while the code runs. If no test adds from several goroutines at once, it finds nothing. Go's guide suggests running a program built with `-race` under a realistic load. A lock (mutex) around the counter, or an atomic counter, fixes the race.",
     "w": [
       "A total that is too low only under load is a typical sign of a race.",
       "",
@@ -353,7 +353,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "The program manager: \"we plan in Jira and talk in Slack\""
     ],
     "a": [1],
-    "e": "The job title names the tool, and the posting asks for years with it, so the questions will go deep. One guide for Salesforce developer screens looks for what people have built, because certificates show exam knowledge. The others can say honestly that the tool is new to them, and explain the idea behind it.",
+    "e": "The job title names the tool, and the posting asks for years with it, so expect questions that go deep. One guide for Salesforce developer screens looks for what people have built, because certificates show exam knowledge. The others can say honestly that the tool is new to them, and explain the idea behind it.",
     "w": [
       "\"A similar tool\" is enough here, so it helps more to explain how such a tool works.",
       "",
@@ -373,7 +373,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "o": [
       "A trigger, which acts as soon as somebody creates or changes a ticket",
       "A macro, which an agent applies to each ticket that has waited long",
-      "An automation, which checks the open tickets once an hour",
+      "An automation, which goes through the tickets once an hour",
       "A view with the oldest tickets on top, for the lead to look through"
     ],
     "a": [2],
@@ -393,19 +393,19 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "topics": ["support"],
     "roles": ["support", "solutions", "analyst", "bi-ae", "pm"],
     "imp": { "support": "less", "solutions": "less", "analyst": "less", "bi-ae": "less", "pm": "less" },
-    "q": "You want every Jira issue (work item) that was escalated this week. Your search `status = \"Escalated\"` misses some, because they have moved on since. What do you search for?",
+    "q": "You want the Jira issues (work items) that were escalated this week, and no others. Your search `status = \"Escalated\"` misses some, because they have moved on since. What do you search for?",
     "o": [
       "`status != \"Open\" AND created >= startOfWeek()`",
       "`status = \"Escalated\" AND updated >= startOfWeek()`",
-      "`status != \"Escalated\" AND updated >= startOfWeek()`",
+      "`status WAS \"Escalated\" AND updated >= startOfWeek()`",
       "`status CHANGED TO \"Escalated\" AFTER startOfWeek()`"
     ],
     "a": [3],
-    "e": "`status =` looks only at the issue as it is now. `CHANGED` looks at its history, so it also finds issues that have moved on since. Save the search as a filter, because Jira's boards and dashboards are built on filters.",
+    "e": "`status =` looks only at the issue as it is now. `CHANGED` looks at its history, so it also finds issues that have moved on since. Save the search as a filter, so that a board or a dashboard can use it.",
     "w": [
       "It goes by the day on which the issue was created, and an older issue can be escalated this week.",
       "It still looks at the status now, so it misses the same issues.",
-      "It finds everything that was touched this week and isn't escalated now, and most of that never was.",
+      "It also finds issues that were escalated long ago and only got a small edit this week.",
       ""
     ],
     "s": "https://support.atlassian.com/jira-software-cloud/docs/jql-operators/",
@@ -449,7 +449,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Each user sees only the repairs that they have entered themselves"
     ],
     "a": [2],
-    "e": "Power Apps hands a formula to the data source if the source can do it, which is called delegation. If not, the app works with the first rows only, 500 by default (December 2026). The editor warns with a yellow triangle, and a row limit of 1 shows such formulas at once in a test.",
+    "e": "Power Apps lets the data source do the work if the source can, which is called delegation. SharePoint can't do an average this way, so the app works with the first rows only, 500 by default (December 2026). The editor warns with a yellow triangle, and in a test, a row limit of 1 shows such formulas at once.",
     "w": [
       "That number is the limit of one list view, and a view above it shows an error, not a wrong number.",
       "The app reads the list when it runs, so its average does change.",
@@ -497,7 +497,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Cloud Run functions, because the API is small and stores nothing"
     ],
     "a": [2],
-    "e": "Google calls Cloud Run best suited for stateless services, which keep no data of their own. You hand over the container and pay for use. GKE fits teams that need Kubernetes itself. On AWS, it is the same choice as Fargate against EKS.",
+    "e": "Google calls Cloud Run best suited for stateless services, which keep no data of their own. You hand over the container and pay for use. GKE fits teams that need Kubernetes itself. On AWS, you would weigh ECS on Fargate against EKS in the same way.",
     "w": [
       "GKE runs containers too, but it brings the cluster that nobody wants to look after.",
       "Then the team looks after a whole machine, with its updates and restarts.",
@@ -593,7 +593,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Watch videos in which experts repair servers, and note their commands"
     ],
     "a": [2],
-    "e": "The round tests what you do and say while the clock runs, so practice exactly that. SadServers, for example, gives you broken servers in the browser. Somebody who was hired at Meta wrote that four weeks of solo study brought little, and that practice interviews with others were the turning point.",
+    "e": "The round tests what you do and say while the clock runs, so practice exactly that. SadServers, for example, gives you broken servers in the browser. Somebody who got an offer from Meta wrote that four weeks of solo study brought little, and that practice interviews with others were the turning point.",
     "w": [
       "Reading more adds knowledge, but you still haven't done it once against a clock.",
       "A live server doesn't follow a list of questions, and learned answers end at the first follow-up.",
@@ -617,7 +617,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Learn good answers to exactly these DNS questions, word for word"
     ],
     "a": [0],
-    "e": "Write the questions down within ten minutes, while you still remember them. Then start where they went deepest. Somebody who passed AWS's interviews for a support job gives the same advice: focus on the areas that drew the most follow-up questions.",
+    "e": "Write the questions down within ten minutes, while you still remember them. Then start where they went deepest. In a thread about an AWS support interview, somebody who had just passed their own interviews and got the job gave the same advice: focus on the areas that drew the most follow-up questions.",
     "w": [
       "",
       "You would spend the week on everything, though you know where it broke.",
@@ -641,9 +641,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "\"That depends on the day, so I'd see what comes in and react to it.\""
     ],
     "a": [1],
-    "e": "Most of the work is testing and writing. A support engineer at MongoDB, for example, starts the day with two queues, works by urgency and severity, and also writes help articles. Then ask something back, such as how many cases one person has open.",
+    "e": "This answer names the parts of the job: sort the cases, test, and write. One support engineer at MongoDB, for example, starts the day with two queues, works by urgency and severity, and says that the team also writes help articles. Teams differ, so ask something back, such as how many cases one person has open.",
     "w": [
-      "That describes a call center, and most of this work is testing and writing.",
+      "That is a help desk that reads from a script, and in this job you look for the cause yourself.",
       "",
       "That is mostly the developers' job, even if some support engineers fix bugs as well.",
       "It is honest, but it shows no picture of the work."
