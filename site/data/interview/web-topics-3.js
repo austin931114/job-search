@@ -136,7 +136,7 @@
         "**Turning off the firewall to fix it.** Set the one rule that matches to Count, find out why it matches, then tune it. [[w_actions]]",
         "**Assuming every 403 is S3.** If only POST fails, the behavior's allowed methods are the cause, not the bucket. [[f_403m]]",
         "**Adding permissions for a file that isn't there.** S3 says 403 for a missing file when the caller may not list the bucket. [[s_get]]",
-        "**Testing again the second after a fix.** CloudFront caches a 403 for 10 seconds by default, so the error can linger briefly. [[f_errcache f_status]]"
+        "**Expecting the fix to show at once.** If the origin sent its 403 with a `Cache-Control` max-age, CloudFront keeps the error cached for at least 10 seconds. [[f_status]]"
       ],
       checks: [
         "Call the origin directly. If it also says 403, CloudFront is only passing it on.",

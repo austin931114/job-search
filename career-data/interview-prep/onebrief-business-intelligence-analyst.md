@@ -97,15 +97,14 @@ Study sheet for the job family: [Analytics engineer or BI engineer](../../site/p
 - More important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools` and [Work authorization and citizenship](../../site/subject.html?id=hire-auth) `hire-auth`: the AI rule to ask about, and the clearance question.
 - More important: [Analytics and BI interviews, round by round](../../site/subject.html?id=rounds-data) `rounds-data`, [The recruiter call](../../site/subject.html?id=recruiter) `recruiter`, [Why this job, and why them?](../../site/subject.html?id=why) `why`, [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`.
 - More important: [Public sector: budgets, contracts and deadlines](../../site/subject.html?id=ind-gov) `ind-gov`: its Onebrief facts (the Series D, authorizations up to Top Secret, the Army NGC2 contract, FedRAMP and CMMC) and how federal money, backlog and book-to-bill work (added to the site 2026-12-23).
+- More important: [Employer market: Onebrief](../../site/subject.html?id=market-onebrief) `market-onebrief`: staff planning, NGC2 and the NIPR, SIPR and JWICS networks, and how yearly license orders become ARR and renewals.
+- More important: [Analytics event tracking: the tracking plan and proving each event fires](../../site/subject.html?id=events) `events`: product event tracking is a named duty; what to log, who owns the spec and how events are tested.
 - Less important: [Improve a dashboard](../../site/subject.html?id=dash) `dash`; [Tableau and Looker](../../site/subject.html?id=looker) `looker`, [Power BI](../../site/subject.html?id=powerbi) `powerbi` and [dbt](../../site/subject.html?id=dbt) `dbt` (examples or not named); [Warehouses: speed and cost](../../site/subject.html?id=warehouse) `warehouse`; [Slow queries, plans and indexes](../../site/subject.html?id=db-slow) `db-slow`; [Business cases: why did this number move?](../../site/subject.html?id=bizcase) `bizcase`; [Growth operations at a government contractor](../../site/subject.html?id=growth-ops) `growth-ops` (what an IDIQ is); [Explain it in plain words](../../site/subject.html?id=explain) `explain`; [Written answers and ticket exercises](../../site/subject.html?id=writing) `writing`; [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome` (no reports either way); [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle` (engineering loops only so far); [Your questions to them](../../site/subject.html?id=questions) `questions`.
 - Can skip: none; no source shows a round that leaves out a posting topic.
 
 Missing from the site:
-- Defense planning basics (staff planning, NGC2, the NIPR, SIPR and JWICS networks): the product and its users.
 - Metrics catalog and lineage design (versioned definitions, owners, source-to-report maps): the first six-month goal.
 - Pricing and packaging analytics (feature adoption, depth of use, cohort profit): a named duty.
-- Product event tracking (what to log, who owns the spec, how events are tested): a named duty.
-- Government contracts as revenue: how orders and licenses become ARR and renewals. `ind-gov` now explains backlog, funded backlog and book-to-bill (topic "Public sector money: taxes, budgets and contracts"), and `growth-ops` explains an IDIQ.
 
 ## Gaps and how to answer them (Less important)
 
