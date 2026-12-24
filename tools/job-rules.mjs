@@ -9,9 +9,10 @@
 //   1. A STOP rule (level, pay, place, travel, years, language, field, employer) ends it: skip.
 //      Each stop needs words in the posting. Missing information never stops a job.
 //   2. Otherwise the job starts with the points of its title group and moves up or
-//      down by the small steps in STEPS. 3.5 and up is `read`, 2.8 to 3.4 is `maybe`.
-// The numbers in LIMITS and STEPS are the only knobs. They were set on one part of the
-// past decisions and measured on another part (research/60-job-search-system-2026-12-23.md).
+//      down by the small steps in STEPS. 3.5 and up is `read`, 2.7 to 3.4 is `maybe`.
+// The numbers in LIMITS and STEPS are the only knobs. The points come from 219 good and 315 bad past
+// decisions and from 537 postings that a reader judged without seeing the verdict of the rules
+// (research/60-job-search-system-2026-12-23.md). About 0.5 points double or halve the odds.
 
 export const LIMITS = {
   payCeilingMidpoint: 150_000, // base pay mostly above this: level too high
@@ -20,38 +21,41 @@ export const LIMITS = {
   travelMax: 30, //               percent
   yearsStop: 7, //                a posting that requires this many years
   readFrom: 3.5,
-  maybeFrom: 2.8,
+  maybeFrom: 2.7,
   employerMax: 2, //             applications to one employer in `employerDays` days
   employerDays: 30,
 };
 
 export const STEPS = {
-  core: 3.7, //           title group: the target roles
+  core: 3.6, //           title group: the target roles
+  code: 3.7, //           software, data and AI engineer titles
   near: 3.4, //           title group: next to the target roles
-  code: 3.2, //           software, data and AI engineer titles: about 1 in 6 passed triage
-  project: 3.2, //        project and program managers: about 1 in 9
-  model: 2.9, //          machine learning titles: about 1 in 19
-  broad: 3.0, //          a specialist, consultant or coordinator of something else
+  project: 3.3, //        project and program managers
+  broad: 3.1, //          a specialist, consultant or coordinator of something else
+  model: 2.9, //          machine learning titles: about 1 in 19 passed triage
   far: 2.7, //            any other title
-  entryLevel: 0.3, //     associate, junior, I, early career
+  sqlOrPython: 0.5, //    the posting names SQL or Python
+  payInTarget: 0.3, //    the range reaches into $80,000 to $125,000 at its low end
   years0to2: 0.2,
   years5: -0.4,
-  years6: -0.6,
-  levelThree: -0.3, //    III in the title
-  manager: -0.5, //       a manager title that may lead people
-  lowPay: -0.5,
-  titlePaysLess: -0.4, // no pay posted, and jobs with this title mostly end under $80,000
-  payInTarget: 0.1, //    the range reaches into $80,000 to $125,000 at its low end
-  codingTest: -0.1,
-  contract: -0.2,
+  years6: -0.5,
+  specialField: -0.5, //  the required years are in a field that is not in cv.md, such as clinical work
+  specialTitle: -0.6, //  the title names such a field
+  toolsNone: -0.3, //     the posting names fewer than 4 technical tools
+  lowPay: -0.4,
   remoteUnclear: -0.2,
   officeElsewhere: -0.4, // the board says remote, the text says on site in another city
-  officeDays: -0.8, //    the board says remote, the text asks for days in an office
-  quota: -0.3,
+  officeDays: -0.7, //    the board says remote, the text or the place says hybrid or office days
+  levelThree: -0.3, //    III in the title
+  manager: -0.3, //       a manager title that may lead people
+  titleTool: -0.4, //     the title is about one tool that is not in cv.md
   facilities: -0.6, //    generators, cooling and wiring, or a builder's project manager
-  titleTool: -0.5, //     the title is about one tool that is not in cv.md
-  toolsMost: 0.2, //      most of the tools the posting names are in cv.md
-  toolsFew: -0.3, //      few of them are
+  quota: -0.3,
+  codingTest: -0.1,
+  // These say something useful, but did not change the odds.
+  entryLevel: 0, //       associate, junior, I, early career
+  titlePaysLess: 0, //    no pay posted, and jobs with this title mostly end under $80,000
+  contract: 0,
 };
 
 // ── Titles ──────────────────────────────────────────────────────────
@@ -110,6 +114,15 @@ const LANGUAGE_NEEDED = new RegExp(`\\b(?:fluen(?:t|cy)|native|bilingual|profici
 // Boards that post for employers they do not name.
 const UNNAMED_EMPLOYER = /^(?:jobgether|weekday(?: ai)?|lensa|talentify|crossing hurdles|mercor|micro1|dataannotation|outlier(?: ai)?|turing|braintrust|jobot|cybercoders|get\.it recruit|remote ?hunter|jobs for humanity|hirehawk|pragmatike|opendatajobs)\b/i;
 
+// Paid by the task, not a job: writing or judging answers for AI models.
+const GIG = /\b(?:ai|llm|model) (?:data )?(?:quality )?(?:task creation|trainer|tutor|rater|evaluator|reviewer|annotat(?:or|ion))\b|\bai training\b(?=\s*(?:$|[-–(|,]))|\b(?:data annotat(?:or|ion)|data label(?:er|ing)|search (?:quality )?(?:rater|evaluator))\b/i;
+// Ads of travel agencies for self-employed agents, and other booking work.
+const BOOKING = /\b(?:travel|vacation|cruise|hotel|resort)\b[^|]*\b(?:planner|agent|advis[oe]r|consultant|specialist|support|booking|assistant|representative)\b|\breservations?\b|\bbooking (?:support|agent|specialist|coordinator)\b/i;
+// A posting without a job behind it.
+const NO_OPENING = /\b(?:general application|talent (?:community|pool|network|pipeline|bench)|future (?:opportunit(?:y|ies)|openings?|consideration)|ongoing opportunit(?:y|ies)|expression of interest|evergreen)\b/i;
+const NO_OPENING_TEXT = /\b(?:not (?:actively|currently) hiring for (?:this|the)|no (?:current|immediate|active) (?:opening|vacanc\w+)|(?:this is|as) a (?:test|placeholder) (?:job|posting|role|listing|requisition)|(?:test|placeholder) (?:job )?posting)\b/i;
+const UNPAID = /\b(?:volunteer (?:role|position|basis)|100% volunteer|unpaid (?:role|position|internship|volunteer))\b/i;
+
 // Life insurance agencies that post sales jobs under customer service titles.
 const INSURANCE_SALES = /\b(?:globe life|american income(?: life)?|AIL|AO (?:platinum|globe|garcia)|spade recruiting)\b/i;
 
@@ -132,6 +145,7 @@ export function statesIn(text) {
 }
 const ABROAD = /\b(?:canada|ontario|toronto|vancouver|montreal|quebec|united kingdom|uk|london|ireland|dublin|germany|berlin|munich|france|paris|spain|madrid|barcelona|portugal|lisbon|poland|warsaw|netherlands|amsterdam|sweden|stockholm|india|bengaluru|bangalore|hyderabad|pune|mumbai|singapore|malaysia|philippines|manila|indonesia|japan|tokyo|korea|seoul|china|shanghai|beijing|taiwan|taipei|hong kong|australia|sydney|melbourne|new zealand|brazil|são paulo|sao paulo|mexico|argentina|colombia|bogot[aá]|costa rica|chile|israel|tel aviv|uae|dubai|saudi|egypt|nigeria|kenya|south africa|emea|apac|latam|europe|romania|bulgaria|ukraine|turkey|vietnam|thailand|serbia|switzerland|zurich|austria|belgium|denmark|norway|finland|czech|prague|greece|hungary|italy|estonia|latvia|lithuania|pakistan|karachi|lahore|islamabad|bangladesh|sri lanka|nepal|brunei|m[üu]nchen|hamburg|cologne|baden|frankfurt|lyon|krakow|kraków|bucharest|sofia|belgrade|kyiv|lviv|uruguay|peru|lima|ecuador|guatemala|puerto rico|cuauht[ée]moc|guadalajara|monterrey|buenos aires|santiago|qatar|doha|riyadh|bahrain|jordan|morocco|ghana|accra|lagos|nairobi|cape town|johannesburg|osaka|chennai|delhi|gurgaon|gurugram|noida|kolkata|ahmedabad|edinburgh|manchester|cambridge, uk|calgary|ottawa|alberta|british columbia|nova scotia|manitoba|brisbane|perth|auckland|cyprus|malta|luxembourg|iceland|croatia|slovenia|slovakia|kazakhstan|georgia \(country\)|armenia|kr|jp|sg)\b/i;
 // Every country name, for location lines and for "based in ...". Left out: names that mean something else in the US.
+const WORLD_REGION = /\b(?:middle east|africa|asia(?: pacific)?|europe|oceania|caribbean|south america)\b/i;
 const REGION_NAMES = new Intl.DisplayNames(['en'], { type: 'region' });
 const COUNTRY_LIST = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].flatMap((a) => [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map((b) => a + b))
   .map((c) => { const n = REGION_NAMES.of(c); return n === c ? null : n.toLowerCase(); })
@@ -184,7 +198,7 @@ function segmentPlace(seg) {
   const here = HOME.test(seg);
   if (states.has('VA') && (here || (states.size === 1 && !OTHER_VIRGINIA.test(seg)))) return 'home';
   if (states.size) return states;
-  if ((ABROAD.test(seg) || ABROAD_MORE.test(seg)) && !US.test(seg)) return 'abroad';
+  if ((ABROAD.test(seg) || ABROAD_MORE.test(seg) || WORLD_REGION.test(seg)) && !US.test(seg)) return 'abroad';
   if (here) return SHARED_TOWN.test(seg) ? 'town' : 'home';
   if (TOWN_US.test(seg.trim()) || TOWN_KNOWN.test(seg.trim())) return 'townUS';
   if (US.test(seg)) return 'us';
@@ -203,14 +217,24 @@ const SAYS_ABROAD = /\b(?:latam|latin america|rrsp|cad\b|canadian|eu[- ]based|wi
 
 // "Candidates based out of Argentina", "open to people living in Poland".
 const BASED_IN = new RegExp(`\\b(?:candidates?|applicants?|people|professionals|talent|open(?: only)? to|position|role)\\b[^.\\n]{0,60}\\b(?:based|located|living|residing)\\s+(?:out of|in|from)\\s+(?:the\\s+)?(${COUNTRY_LIST.join('|')}|latam|latin america)\\b[^.\\n]{0,60}`, 'i');
+// "Applications from across Canada", "candidates located in Quebec", "the best offshore talent".
+const CANADA_ONLY = /\b(?:applications?|applicants?|candidates?)\b[^.\n]{0,50}\b(?:from across|located in|based in|residing in|in)\s+(?:canada|ontario|quebec|british columbia|alberta)\b/i;
+const OFFSHORE = /\boffshore\b[^.\n]{0,30}\b(?:talent|roles?|positions?|candidates?|team members?|hires?)\b|\bfrom their home countr(?:y|ies)\b/i;
+// "Work type: Hybrid", "Charlotte, NC. Hybrid", "- Hybrid work environment": a short line of its own.
+const OFFICE_LINE = /^(?=.{4,90}$)(?!.*\bremote)(?:[^\n]{0,45}\b(?:hybrid|on-?site|in[- ]office)\b\s*(?:\(.{0,40}\)|(?:work|role|position|schedule|environment|model).{0,25})?|.{0,30}\b(?:work (?:type|model|arrangement|location|setting)|workplace|location|schedule)\b.{0,12}[:\-–].{0,30}\b(?:hybrid|on-?site|in[- ]office)\b.{0,40})[.!]?$/im;
+const HYBRID_JOB = /\b(?:is|as) an? (?:[a-z-]+ ){0,3}(?:hybrid|on-?site|in[- ]office) (?:position|role|job|opportunity)\b[^.\n]{0,80}/i;
 // "3 days a week in our office", "work from our Kaunas office 3 days per week".
 const DAYS = '(?:[2-5]|two|three|four|five)(?:\\s*(?:\\+|(?:-|–|to)\\s*[2-5]))?\\s*days?\\s*(?:a|per|each|every|\\/)\\s*week';
 const OFFICE = '(?:office|on-?site|in[- ]person)';
 const OFFICE_DAYS = new RegExp(`\\b${DAYS}\\b[^.\\n]{0,50}\\b${OFFICE}\\b|\\b${OFFICE}\\b[^.\\n]{0,50}\\b${DAYS}\\b`, 'i');
 
+// "Eligible for remote work in one of our entities: CA, CO, ..."
+const REMOTE_IN = /\b(?:remote(?:ly)?|hire|hiring|employ|entit(?:y|ies)|registered)\b[^.\n]{0,60}\b(?:in|from)\b[^.\n:]{0,60}:\s*([^\n]{8,300})/i;
 // Where the job may be done: { ok: true | false | null, why }. null = not clear.
 export function checkPlace({ title = '', location = '', text = '' }) {
-  const loc = String(location).trim();
+  // No place on the board: the posting may have a line for it.
+  const fromText = !String(location).trim();
+  const loc = String(location).trim() || (/^\W{0,4}(?:job |work )?locations?\s*[:–-]\s*(\S.{2,200})$/im.exec(String(text).slice(0, 4000))?.[1] ?? '').replace(/[*_]+/g, ' ').trim();
   title = String(title).replace(/\bremote (?=(?:support|hands|sensing|monitoring|diagnostics?|operat\w+|service desk|pilot)\b(?!.*\bremote\b))/gi, '');
   const where = `${loc} ${title}`;
   const segs = loc.split(/\s*(?:;|·|\||\n|\s\/\s|\bor\b|•)\s*/i).map((p) => p.trim()).filter(Boolean);
@@ -242,6 +266,13 @@ export function checkPlace({ title = '', location = '', text = '' }) {
     if (s.size >= 3 && !s.has('VA') && !/not (?:able|eligible|hiring|available)|except|exclud|cannot|unable|pay (?:range|transparen)|salary|compensation|\$\s?\d/i.test(text.slice(Math.max(0, m.index - 120), m.index + m[0].length))) return { ok: false, why: `state list without Virginia (${s.size} states)` };
   }
   const sure = parts.includes('home') || !text || /\b(?:virginia|VA|DMV|washington,? d\.?c|DC (?:area|metro))\b/.test(`${title}\n${text}`) || /\bvirginia\b/i.test(text);
+  const some = REMOTE_IN.exec(text);
+  if (some && !home) {
+    const s = statesIn(some[1]);
+    if (s.size >= 4 && !s.has('VA') && !US.test(some[1])) return { ok: false, why: `state list without Virginia (${s.size} states)` };
+  }
+  if (OFFSHORE.test(text) && !home) return { ok: false, why: 'for people outside the US' };
+  if (CANADA_ONLY.test(text) && !US.test(loc) && !SAYS_US.test(text) && !home) return { ok: false, why: 'only in Canada' };
   const only = BASED_IN.exec(text);
   if (only && !US.test(only[0]) && !home) return { ok: false, why: `only in ${only[1].replace(/\b[a-z]/g, (c) => c.toUpperCase())}` };
   if (home && !sure && !remoteWord) return { ok: null, why: `${loc.slice(0, 30)}, state not stated`, office: true };
@@ -255,11 +286,16 @@ export function checkPlace({ title = '', location = '', text = '' }) {
   if (remoteWord) {
     if (!wide && !stateParts.length && parts.includes('abroad')) return { ok: false, why: 'remote, but not in the US' };
     if (stateParts.length && !wide && !locStates.has('VA')) {
-      if (stateParts.length >= 2) return { ok: false, why: `remote only in ${names}` };
+      if (stateParts.length >= 2 || locStates.size >= 3) return { ok: false, why: `remote only in ${names}` };
       return /\b(?:remote)\b[^.\n]{0,60}\b(?:united states|u\.?s\.?|anywhere|nationwide)\b/i.test(text) ? { ok: true, why: 'remote US' } : { ok: null, why: `remote, but listed under ${names}` };
     }
     const days = OFFICE_DAYS.exec(text);
     if (days && !/\bremote|\bif you\b|\boptional\b|\blocal\b|\bnear\b|\bwithin \d+|\bcommut|\boutside\b/i.test(`${loc} ${text.slice(Math.max(0, days.index - 120), days.index + days[0].length + 80)}`.replace(/^[^a-z]*remote\b|·\s*remote\b/gi, ''))) return { ok: null, why: 'remote label, but the text asks for office days', days: true };
+    const hybridAt = segs.find((x, i) => /\b(?:hybrid|on-?site|in[- ]office)\b/i.test(x) && !/\bremote\b/i.test(x) && (parts[i] instanceof Set || parts[i] === 'townUS'));
+    if (hybridAt && !/\bor (?:fully )?remote\b|\bremote or\b/i.test(loc)) return { ok: null, why: `remote label, but listed as ${hybridAt.slice(0, 40)}`, days: true };
+    const there = stateParts.length > 0 || parts.includes('townUS') || Boolean(titleElsewhere);
+    const line = there && !/\b(?:fully|100%) remote\b|\bremote (?:role|position|opportunity|job)\b/i.test(text) ? OFFICE_LINE.exec(text)?.[0] ?? HYBRID_JOB.exec(text)?.[0] : HYBRID_JOB.exec(text)?.[0]?.match(/.*\b(?:for|in)\b.*\b(?:city|area|metro)?\b.*based candidates.*/i)?.[0];
+    if (line) return { ok: null, why: `remote label, but the text says "${line.trim().replace(/^\W+/, '').slice(0, 40)}"`, days: true };
     const office = officeElsewhere(segs, parts, text);
     if (office) return { ok: null, why: `remote label, but the text asks for on-site work in ${office}`, office: true };
     if (titleElsewhere) return { ok: null, why: `remote label, but the title says ${titleElsewhere}`, office: true };
@@ -276,6 +312,7 @@ export function checkPlace({ title = '', location = '', text = '' }) {
   if (!loc) return { ok: null, why: 'place not stated' };
   if (parts.includes('abroad') && !wide && !stateParts.length) return { ok: false, why: `in ${loc.slice(0, 30)}` };
   if (stateParts.length || (parts.includes('townUS') && !wide)) {
+    if (fromText && /\b(?:remote(?:ly)?|telecommut\w+|work from home)\b/i.test(text)) return { ok: null, why: `listed in ${names || loc.slice(0, 30)}, text says remote` };
     if (/\b(?:fully remote|100% remote|remote (?:position|role|opportunity|within|in the|across|anywhere)|work remotely|remote-first|remote first)\b/i.test(text) && !/\bhybrid\b/i.test(text)) return { ok: null, why: `listed in ${names || loc.slice(0, 30)}, text says remote` };
     return { ok: false, why: `in ${loc.slice(0, 40)}` };
   }
@@ -312,7 +349,7 @@ export function payHere(text) {
   let all = payRanges(text);
   if (!all.length) {
     // "The wage is $23.55 per hour", "Salary: $49,000".
-    const m = /\b(?:salary|wage|pay(?: rate)?|compensation|hourly rate)\b[^.\n$]{0,60}\$\s?(\d{1,3}(?:,\d{3})+|\d{2,3}(?:\.\d{1,2})?)\s?([kK])?(?=([^\n]{0,30}))/i.exec(text ?? '');
+    const m = /\b(?:salary|wage|pay(?: rate| range)?|compensation|hourly rate|hiring range|starting (?:at|pay|rate))\b[^.\n$]{0,60}\$\s?(\d{1,3}(?:,\d{3})+|\d{2,3}(?:\.\d{1,2})?)\s?([kK])?(?=([^\n]{0,30}))/i.exec(text ?? '');
     let v = m ? num(m[1], m[2]) : 0;
     const hourly = v >= 12 && v < 400 && /\b(?:hour|hourly|hr)\b/i.test(m[0] + m[3]);
     if (hourly) v *= 2080;
@@ -353,11 +390,32 @@ export function yearsNeeded(parsed) {
   return { min, display: `${min}+` };
 }
 
+// "3 years in anti-money laundering", "2 years of eyecare experience": a field cv.md does not cover.
+const FIELD_WORDS = any([
+  'health ?care', 'clinical', 'medical', 'patients?', 'pay[oe]rs?', 'hospitals?', 'nursing', 'pharma[a-z]*', 'eye ?care', 'dental', 'veterinary', 'aba', 'behaviou?ral', 'claims', 'cpt', 'icd', 'revenue cycle', 'rcm', 'epic', 'ehr', 'emr', 'hl7', 'biotech', 'laborator(?:y|ies)', 'life sciences?', 'gxp', 'medical devices?',
+  'insurance', 'underwriting', 'mortgage', 'lending', 'loans?', 'banks?', 'banking', 'credit unions?', 'brokerage', 'broker-dealer', 'ria', 'custodians?', 'investments?', 'securities', 'wealth', 'retirement plans?', '401\\(?k\\)?', 'aml', 'bsa', 'kyc', 'kyb', 'ofac', 'financial crimes?', 'sanctions', 'accounting', 'accounts (?:payable|receivable)', 'tax', 'audit(?:ing)?', 'actuarial',
+  'grc', 'security operations', 'security compliance', 'incident response', 'forensics?', 'penetration', 'threat', 'appsec', 'application security', 'offensive security', 'hris', 'hcm', 'human resources', 'hr', 'benefits administration', 'leave management', 'payroll', 'recruit(?:ing|ment)', 'talent acquisition',
+  'construction', 'home ?building', 'real estate', 'land development', 'electrical', 'power', 'solar', 'clean energy', 'energy', 'utilit(?:y|ies)', 'oil', 'mechanical', 'plc', 'scada', 'controls? engineering', 'fleet', 'aviation', 'aerospace', 'automotive', 'maritime', 'freight', 'food', 'retail', 'apparel', 'buying', 'category management', 'merchandising', 'hospitality', 'travel', 'e-?commerce merchant',
+  'agency', 'influencer', 'affiliate', 'paid media', 'advertising', 'ad campaigns', 'copywriting', 'instructional design', 'grant', 'fundraising', 'procurement code', 'law firm', 'legal (?:industry|field|operations|department)', 'government contracting', 'dod', 'change management', 'intelligence community', 'osint',
+  'leading people', 'managing people', 'people leaders?', 'people management', 'managing (?:a )?teams?', 'acumatica', 'netsuite', 'sap', 'oracle', 'dynamics', 'd365', 'deltek', 'workday', 'servicenow', 'drupal', 'sharepoint', 'salesforce', 'jira administration', 'msp',
+]);
+const OR_WIDER = /\bor (?:in )?(?:an? )?(?:other )?(?:closely )?(?:related|similar|comparable|equivalent|relevant|adjacent)\b|\bor (?:it|data|technical|customer|analytics|software|operations?|implementation)\b/i;
+// The same for titles. Data and analytics jobs in such a field stay in.
+const SPECIAL_TITLE = /^(?!.*\b(?:data (?:analyst|engineer|scientist)|analytics|marketing[a-z ]* analyst)\b).*\b(health ?care|clinical|clinic|medical|patient|pay[oe]r|rcm|aml|bsa|kyc|kyb|financial crimes?|compliance|investments?|loan|lending|mortgage|insurance|claims|benefits|hris|hcm|payroll|accounts (?:payable|receivable)|billing|audit|grc|fedramp|forensics?|dfir|threat|incident response|security|cybersecurity|permit|power|energy|utility|fleet|aviation|food|marketing|media|agency|influencer|scada|plc|netsuite|dynamics|d365|acumatica|deltek|oracle|sap|servicenow|drupal|sharepoint|scheduling|legal|education|retirement|wealth)\b/i;
+export function specialField(parsed) {
+  for (const m of parsed?.mentions ?? []) {
+    if (m.kind !== 'required' || OWN_YEARS.test(m.quote) || OR_WIDER.test(m.quote)) continue;
+    const w = FIELD_WORDS.exec(m.quote);
+    if (w) return w[0].replace(/^[^a-z0-9]+|[^a-z0-9)]+$/gi, '').toLowerCase();
+  }
+  return null;
+}
+
 // ── Travel, tests, contract, quota ──────────────────────────────────
 
 export function travelPercent(text) {
   let max = null;
-  text = String(text ?? '').replace(/\b(e)\.g\.|\b(i)\.e\./gi, '');
+  text = String(text ?? '').replace(/\b(e)\.g\.|\b(i)\.e\./gi, '').replace(/\b100\s?%\s*(?=remote|virtual|work from home|employer|company|paid)/gi, '');
   for (const m of text.matchAll(/\btravel\w*[^.\n%]{0,110}?(\d{1,3})\s?%|(\d{1,3})\s?(?:%\s?)?(?:-|–|to)\s?(\d{1,3})\s?%[^.\n]{0,40}\btravel|(\d{1,3})\s?%[^.\n]{0,40}\btravel/gi)) {
     const n = Number(m[3] ?? m[1] ?? m[4]);
     const more = /^\s?(?:-|–|to)\s?(\d{1,3})\s?%/.exec(text.slice(m.index + m[0].length));
@@ -380,6 +438,7 @@ const TOOLS = ['python', 'sql', 'java', 'javascript', 'typescript', 'node\\.?js'
   'aws', 'azure', 'gcp|google cloud', 'kubernetes|k8s', 'docker', 'helm', 'terraform', 'ansible', 'jenkins', 'github actions', 'gitlab ci', 'argo ?cd', 'linux', 'windows server', 'active directory', 'okta', 'vmware', 'tcp/ip', 'bgp', 'dns', 'load balanc\\w+', 'prometheus', 'grafana', 'datadog', 'splunk', 'elasticsearch|elk', 'opentelemetry', 'new relic', 'pagerduty', 'servicenow', 'jira', 'zendesk', 'salesforce', 'hubspot', 'gainsight', 'intercom', 'netsuite', 'sap', 'oracle', 'workday', 'power automate', 'zapier', 'n8n', 'airtable', 'retool',
   'spark|pyspark', 'databricks', 'snowflake', 'bigquery', 'redshift', 'synapse', 'dbt', 'airflow', 'dagster', 'kafka', 'flink', 'hadoop', 'hive', 'fivetran', 'airbyte', 'informatica', 'ssis', 'sql server', 'postgres(?:ql)?', 'mysql', 'mongodb', 'redis', 'cassandra', 'dynamodb', 'great expectations', 'tableau', 'power bi', 'looker', 'excel', 'alteryx', 'qlik', 'metabase', 'pandas', 'numpy', 'scikit-learn', 'pytorch', 'tensorflow', 'langchain', 'langgraph', 'llms?', 'rag', 'mcp', 'openai', 'claude', 'anthropic', 'fine-?tuning', 'fastapi', 'flask', 'django', 'graphql', 'rest(?:ful)? apis?|apis', 'webhooks?', 'oauth', 'saml|sso', 'procore', 'primavera', 'ms project', 'autocad', 'revit', 'cisco', 'juniper', 'anaplan', 'coupa', 'ariba'];
 const toolRes = TOOLS.map((t) => [t.split('|')[0].replace(/\\\\?/g, '').replace(/\(.*?\)|\?/g, ''), new RegExp(`(?:^|[^a-z0-9+#])(?:${t})(?:$|[^a-z0-9+#])`, 'i')]);
+const SQL_OR_PYTHON = /\b(?:sql|python)\b/i;
 export const toolsIn = (text) => new Set(toolRes.filter(([, re]) => re.test(text)).map(([name]) => name));
 
 // ── The check ───────────────────────────────────────────────────────
@@ -398,7 +457,8 @@ export function checkJob(job, extra = {}) {
   const cvNotes = [];
   const facts = {};
   let score = 0;
-  const step = (name, note) => { score += STEPS[name]; if (note) notes.push(note); };
+  const steps = [];
+  const step = (name, note) => { score += STEPS[name]; steps.push(name); if (note) notes.push(note); };
 
   // Level
   const mixed = LEVEL_MIXED.test(title);
@@ -410,6 +470,9 @@ export function checkJob(job, extra = {}) {
   // Employer, field, language
   if (UNNAMED_EMPLOYER.test(job.company ?? '')) stops.push('employer not named');
   if (INSURANCE_SALES.test(job.company ?? '')) stops.push('insurance sales');
+  if (GIG.test(title)) stops.push('paid by the task, for AI training');
+  if (BOOKING.test(title)) stops.push('field: travel booking');
+  if (NO_OPENING.test(title) || NO_OPENING_TEXT.test(text)) stops.push('no open job behind it');
   if (notEnglish(text)) stops.push('language: the posting is not in English');
   else if (LANGUAGE_TITLE.test(title)) stops.push(`language: ${LANGUAGE_TITLE.exec(title)[0]}`);
   else if (LANGUAGE_NEEDED.test(text)) stops.push('another language required');
@@ -424,6 +487,9 @@ export function checkJob(job, extra = {}) {
   facts.group = MODEL.test(title) ? 'model' : core ? 'core' : CODE.test(title) ? 'code' : PROJECT.test(title) && !/technical/i.test(title) ? 'project' : near ? 'near' : BROAD.test(title) ? 'broad' : 'far';
   step(facts.group);
   if (facts.group === 'far') notes.push('title outside the target roles');
+  const fieldTitle = SPECIAL_TITLE.exec(title);
+  if (fieldTitle) step('specialTitle', `field: ${fieldTitle[1].toLowerCase()}`);
+  if (SQL_OR_PYTHON.test(text)) step('sqlOrPython');
   if (MANAGER.test(title) && !OWN_WORK_MANAGER.test(title)) step('manager', 'manager title, may lead people');
   if (ENTRY.test(title)) step('entryLevel', 'entry level');
   const titleTools = extra.cvTools ? [...toolsIn(title)].filter((t) => !extra.cvTools.has(t)) : [];
@@ -456,6 +522,8 @@ export function checkJob(job, extra = {}) {
     else if (years.min >= 5) step('years5', `${years.display} years`);
     else if (years.min <= 2) step('years0to2');
   }
+  const special = specialField(extra.years);
+  if (special) step('specialField', `years in ${special} required`);
   // Travel and the rest
   const travel = travelPercent(text);
   if (travel !== null) {
@@ -469,24 +537,20 @@ export function checkJob(job, extra = {}) {
   if (/technician|operat|facilit|critical/i.test(title) && FACILITIES.filter((r) => r.test(text)).length >= 4) step('facilities', 'building equipment work');
   if (facts.group === 'project' && BUILDER.test(job.company ?? '')) step('facilities', 'employer is a builder');
   if (/\bpart[- ]?time\b(?!\s*(?:\/|or)\s*full)/i.test(`${title} ${job.location ?? ''}`)) stops.push('part-time');
-  if (/\bvolunteer\b/i.test(title)) stops.push('unpaid');
+  if (/\bvolunteer\b/i.test(title) || UNPAID.test(text)) stops.push('unpaid');
   if (COMMISSION.test(text)) stops.push('commission only');
   if (CLOSED.test(text)) stops.push('closed');
   if (extra.cvTools && text) {
     const asked = toolsIn(text);
     const have = [...asked].filter((t) => extra.cvTools.has(t));
     if (asked.size) cvNotes.push(`tools ${have.length} of ${asked.size}`);
-    if (asked.size >= 4) {
-      const share = have.length / asked.size;
-      if (share >= 0.6) step('toolsMost');
-      else if (share < 0.25) step('toolsFew');
-    }
   }
+  if (text && toolsIn(text).size < 4) step('toolsNone');
   score = Math.round(Math.max(1, Math.min(5, score)) * 10) / 10;
   let verdict = stops.length ? 'skip' : score >= LIMITS.readFrom ? 'read' : score >= LIMITS.maybeFrom ? 'maybe' : 'skip';
   if (verdict === 'read' && pay && pay.hi < LIMITS.payFloor) verdict = 'maybe';
   const known = [facts.pay ?? 'pay not posted', facts.years ? `${facts.years} years` : null, facts.place].filter(Boolean).join(', ');
   const more = [...new Set(notes)].filter((n) => !known.includes(n)).join('; ');
   const line = stops.length ? `skip: ${stops.join('; ')}` : `${verdict} ${score.toFixed(1)}: ${known}${more ? ` (${more})` : ''}`;
-  return { verdict, score, line, stops, notes, cvNotes, facts };
+  return { verdict, score, line, stops, notes, cvNotes, facts, steps };
 }

@@ -2,7 +2,7 @@
 // (tools/prescreen.mjs) and the board sweep (tools/board-sweep.mjs).
 // Run from the repository root: node tests/job-tools-test.mjs
 // The postings here are made up. It asks no site for anything, touches no file and does not need career-ops.
-import { LIMITS, checkJob, checkPlace, payHere, toolsIn, travelPercent, yearsNeeded } from '../tools/job-rules.mjs';
+import { LIMITS, checkJob, checkPlace, payHere, specialField, toolsIn, travelPercent, yearsNeeded } from '../tools/job-rules.mjs';
 import { fromAshby, fromBamboo, fromGreenhouse, fromLever, fromPage, fromPaylocity, openReader, paylocityJobs, postingKey, textOf } from '../tools/read-posting.mjs';
 import { bestFirst, foldRepeats, markPipeline, openRecords, readPipeline, readTracker, reason } from '../tools/prescreen.mjs';
 import { dueBoards, looksRight, sweep, SYSTEMS } from '../tools/board-sweep.mjs';
@@ -78,6 +78,26 @@ for (const [what, more, why] of [
 const compared = checkJob({ title: 'Salesforce Data Analyst', company: 'Example', location: REMOTE, text: 'You know Python, SQL, Tableau, Snowflake and dbt.' }, { cvTools: new Set(['python']) });
 same('what compares the posting with the CV is kept out of the line', [compared.cvNotes, /tools|title names/.test(compared.line + JSON.stringify([compared.notes, compared.facts]))], [['title names salesforce', 'tools 1 of 5'], false]);
 check('no empty brackets at the end of a line', !/\(\)/.test(checkJob({ title: 'Data Analyst', company: 'Example', location: 'Remote', text: 'Join us.' }).line), checkJob({ title: 'Data Analyst', company: 'Example', location: 'Remote', text: 'Join us.' }).line);
+
+// Found on 2026-12-24 in 427 postings that a reader judged without seeing the verdict of the rules.
+const fieldOf = (quote, kind = 'required') => specialField({ mentions: [{ kind, floor: 3, quote }] });
+same('years in a field that is not in the CV', [fieldOf('3+ years of clinical research'), fieldOf('2 years of eyecare experience is required'), fieldOf('5+ years of accounting', 'preferred'), fieldOf('3 years in data analysis'), fieldOf('2 years in healthcare, data analysis or a related field')], ['clinical', 'eyecare', null, null, null]);
+check('a title about such a field gets fewer points, unless it is a data job', verdict('Healthcare Operations Analyst').score < verdict('Operations Analyst').score && verdict('Healthcare Data Analyst').score === verdict('Data Analyst').score);
+check('SQL or Python in the text adds points', verdict('Operations Analyst', { text: 'You write SQL.' }).score > verdict('Operations Analyst', { text: 'You write reports.' }).score);
+for (const [what, title, more, why] of [
+  ['work paid by the task', 'Software Engineer, Physics (AI Task Creation)', {}, 'paid by the task'], ['travel booking', 'Remote Travel Planner', {}, 'field: travel booking'],
+  ['a list for later openings', 'Data Analyst - Talent Community', {}, 'no open job'], ['a job that is not open', 'Data Analyst', { text: 'We are not actively hiring for this role.' }, 'no open job'],
+  ['a volunteer role in the text', 'Support Specialist', { text: 'This is a volunteer role, 5 hours a week.' }, 'unpaid'],
+]) check(`stops: ${what}`, verdict(title, more).stops.some((x) => x.startsWith(why)), verdict(title, more).line);
+check('no stop: an engineer who trains people in AI, and paid volunteer days', !verdict('AI Training Engineer').stops.length && !verdict('Data Analyst', { text: 'You get paid volunteer days.' }).stops.length);
+for (const [location, text, ok, word] of [
+  ['Hybrid - Draper UT · Remote', 'Join us.', null, 'listed as'], ['Hybrid Dallas, TX or Remote', 'Join us.', true, ''], ['Charlotte, North Carolina · Remote', 'Charlotte, NC. Hybrid\nJoin us.', null, 'the text says'],
+  ['Remote', 'This is a remote-first hybrid position for Oklahoma City-based candidates.', null, 'the text says'], ['Remote (Middle East & Africa) · Remote', '', false, ''], ['Remote', 'We welcome applications from across Canada.', false, 'Canada'],
+  ['Remote', 'We place the best offshore talent with US firms.', false, 'outside the US'], ['United States (Remote)', 'Eligible for remote work in one of our entities: CA, CO, ID, IL, FL, GA, and WA.', false, 'without Virginia'],
+  ['', 'Location: US GA Remote, US UT Remote, US TX Remote', false, 'remote only in'], ['', 'Location: Reston, Virginia', true, ''],
+]) { const got = checkPlace({ title: 'Data Analyst', location, text }); check(`place: ${location || 'from the text'} + "${text.slice(0, 34)}"`, got.ok === ok && got.why.includes(word), JSON.stringify(got)); }
+same('"100% remote with 10% travel" is 10% travel', travelPercent('This is a 100% remote job, but requires 10% travel.'), 10);
+same('one hourly amount after "Hiring Range"', pay('Hiring Range: $19/hr'), [39520, 39520]);
 
 // ---------------------------------------------------------------- reading a posting
 same('one key for two links of one job', postingKey('https://boards.greenhouse.io/acme/jobs/123?gh_src=x'), postingKey('https://acme.com/careers?gh_jid=123'));
