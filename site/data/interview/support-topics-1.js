@@ -309,7 +309,10 @@
       basis: "know" },
 
     { id: "r-trial", group: "rounds", imp: "skip", title: "Build something, or work a paid day",
+      why: "Can skip: read it only if the recruiter says there's a project to present or paid trial work. A few companies do this: PostHog publishes a paid day of work, one support manager describes a small cloud setup shown to the team, and Automattic had a paid trial in 2015. [[e_ph i_process c_ais]]",
       what: "A few companies end with a small project that you present, or with paid trial work. PostHog pays 1,000 USD for one full day of tickets and technical work, and gives you more than anyone could finish. [[e_ph]] One support manager asks for a small cloud setup, an hour or two of work, shown to the team. [[i_process]] Automattic's paid trial took three to six weeks in 2015. [[c_ais]] Skip this unless the recruiter says that there is one.",
+      short: "I'd spend the first half hour choosing: I read everything once and ask what a good day would look like to you. Customers who can't work come first, then one larger thing I can finish, not three half done. I'd tell you early what I chose, what I left and why, and send a short note around midday: done, doing, stuck. For everything I didn't reach, I'd write one line on what I'd do first.",
+      points: ["I spend the first half hour on the choice, and ask what a good day would look like to you.", "Customers who can't work come first.", "Then I take one larger thing I can finish, not three that are half done.", "I say early what I chose, what I left and why, so you can correct me.", "I send a midday note (done, doing, stuck), and write one line for everything I didn't reach."],
       breaks: [
         "You try to finish everything. Choosing what matters is the test. [[e_ph]]",
         "You go quiet for hours.",

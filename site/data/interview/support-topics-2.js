@@ -145,8 +145,11 @@
       basis: "frame",
       own: "Use a real mistake. A made-up one has no detail, and the follow-up questions find that out." },
 
-    { id: "y-product", group: "you", imp: "less", title: "Homework on the product",
+    { id: "y-product", group: "you", imp: "more", title: "Homework on the product",
+      why: "More important: 13 of 17 saved support engineer postings ask for knowledge of their own product, or work that needs it, and 36 of 481 questions in the question bank are about the employer's product, 26 of them from support jobs. 4 of the 15 support interview accounts counted for this guide were asked about the company or its products. [[r_depth r_bank c_sfj c_nx21 c_cisco c_netapp]]",
       what: "4 of the 15 accounts were asked what they knew about the company or its products. [[c_sfj c_nx21 c_cisco c_netapp]] Elastic's support director calls it the number one frustration when someone doesn't know what the software does, and suggests that you download it and dig in before the interview. [[i_sager]] It's asked only sometimes, but it's the cheapest preparation there is.",
+      short: "As I understand it, [product] helps [who] to [do what], so that they don't have to [the painful way]. I opened the free plan and did [the first real task]: I liked [one specific thing], and I got stuck at [one specific thing]. I also read recent threads in your forum, and many of them are about [theme]. What I couldn't find out from outside is [honest question].",
+      points: ["I say what it does and for whom, in one sentence.", "I say what I did myself: opened the free plan and finished a first real task.", "I name one thing I liked and one place where I got stuck.", "I say what people struggle with in the public forum.", "I end with one honest question that I couldn't answer from outside."],
       breaks: [
         "You've read the home page, and you can't say who uses the product or what for.",
         "You only praise it. What confused you is more interesting to them."

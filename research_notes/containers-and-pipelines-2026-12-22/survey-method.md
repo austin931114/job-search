@@ -124,6 +124,17 @@ Run on 2026-12-22 for `research/23-containers-and-pipelines-2026-12-22.md`.
 | GPU / ML / LLM / inference | `\bgpus?\b\|machine learning\|\bllms?\b\|inference\|mlops\|\bml\b` |
 | Clearance wording | `security clearance\|top secret\|\bts/sci\b\|secret clearance\|active clearance\|\bpolygraph\b\|public trust\|clearance` |
 
+## More terms, counted on 2026-12-23
+
+For the tags of three topics in the DevOps guide (`git`, `drain` and `windows`), the 721 DevOps and platform links were opened again through the job boards' public pages. 623 postings, at 391 companies, were still readable, 70 of them in Northern Virginia and DC. So these shares rest on fewer postings than the table above. As a check, six columns of the first count were repeated the same way, and at least 99.4% of the postings gave the same answer.
+
+| Term | DevOps and platform | N. Virginia and DC | Pattern |
+|---|---|---|---|
+| Git by name | 77 of 623 (12%) | 11 of 70 | `\bgit\b` |
+| Git, version control or source control | 103 of 623 (17%) | 14 of 70 | `\bgit\b\|version control\|source control` |
+| Upgrades of a cluster | 23 of 623 (4%) | 3 of 70 | a word for a cluster and "upgrad" within 60 characters, in one sentence |
+| PowerShell | 59 of 623 (9%) | 14 of 70 | `powershell` |
+
 ## Files
 
 - `postings.csv`: the 856 postings with company, title, location, link and one column per term (1 = named). No posting text is stored.

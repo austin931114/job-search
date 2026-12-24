@@ -47,7 +47,7 @@ C/S/M = Covered / Shallow / Missing counts.
 | T12 Container exits | 1 | DEV-37 | DevOps-platform 1 | 1/0/0 | 1/0/0 | devops#dexit | More / More |
 | T15 Slow pipeline | 1 | DEV-80 | DevOps-platform 1 | 1/0/0 | 1/0/0 | devops#slow | Less / Less |
 | T17 Terraform state | 1 | DEV-35 | DevOps-platform 1 | 1/0/0 | 1/0/0 | devops#state | More / More |
-| T21 Git | 1 | DEV-42 | DevOps-platform 1 | 0/1/0 | 1/0/0 | devops#git (branch follow-up) | Less / Less |
+| T21 Git | 1 | DEV-42 | DevOps-platform 1 | 0/1/0 | 1/0/0 | devops#git (branch follow-up) | Less / Less. More since the review of 2026-12-23, because DEV-55 and DEV-64 name Git too, and 12% of DevOps postings do |
 | T23 IAM role | 1 | DEV-17 | DevOps-platform 1 | 1/0/0 | 1/0/0 | sup-core, web#iam | not changed |
 | T25 Alerts | 1 | DEV-84 | DevOps-platform 1 | 1/0/0 | 1/0/0 | devops#alert | More / More |
 | T26 SLO | 1 | SRE-84 | SRE 1 | 0/1/0 | 1/0/0 | devops#slo (follow-up on putting it in place) | More / More |

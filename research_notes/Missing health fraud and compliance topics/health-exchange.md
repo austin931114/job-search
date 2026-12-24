@@ -103,7 +103,6 @@ Computed with node (`/private/tmp/claude-501/s/732444959566/scratchpad/scripts/c
 - TEFCA counts and volumes: already in `ind-health`, which the sections link to.
 - Remittance codes for each kind of CWF reject: no CMS text ties them together; the sections say only that the provider learns the outcome from the MAC.
 - The Direct Project wiki redirected to a bot check page, which was not followed; ONC's test method and the eCFR carry the Direct facts instead.
-- The Oddball card's block on work authorization and background checks: never mentioned, under the public repository rule.
 
 ## Errors and loose wording found in existing site texts (not fixed)
 

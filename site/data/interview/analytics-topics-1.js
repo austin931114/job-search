@@ -309,7 +309,7 @@
         "For each cost, say whether it moves with volume."
       ],
       q: "How does a theme park make money? Walk me through a rough income statement.",
-      a: "I would build it from visits. Revenue has two main lines: tickets, which are visits times the average ticket price, and spending in the park on food and shops, which is visits times spend per visit. Parking and passes can be a third. From the food and shop revenue I take the cost of the food and goods, which gives gross profit. Then come the operating expenses: staff, upkeep of the rides, marketing and the rest. Most of those are fixed for a season. That gives operating profit. After that come interest on the park's debt and income tax, which leave net income. For example, a million visits at $55 a ticket and $20 of spending, with 40% cost of sales and $52 million of operating costs, gives $15 million of operating profit. The thing I would point out is that most costs are fixed, so a rainy month hurts profit far more than revenue.",
+      a: "I would build it from visits. Revenue has two main lines: tickets, which are visits times the average ticket price, and spending in the park on food and shops, which is visits times spend per visit. Parking and passes can be a third. From the food and shop revenue I take the cost of the food and goods, which gives gross profit. Then come the operating expenses: staff, upkeep of the rides, marketing and the rest. Most of those are fixed for a season. That gives operating profit. After that come interest on the park's debt and income tax, which leave net income. For example, a million visits at $55 a ticket and $20 of spending, with cost of sales at 40% of that spending and $52 million of operating costs, gives $15 million of operating profit. The thing I would point out is that most costs are fixed, so a rainy month hurts profit far more than revenue.",
       short: "I build it from visits. Revenue is visits times the ticket price, plus visits times spending per visit on food and shops. Minus the cost of food and goods gives gross profit, minus operating expenses such as staff, ride upkeep and marketing gives operating profit, and minus interest and income tax gives net income. Most costs are fixed, so a rainy month hurts profit far more than revenue.",
       points: ["**Revenue from visits.** Tickets and spending in the park, each built as visits times a price or a spend.", "**Gross profit.** Revenue minus the cost of the food and goods sold.", "**Operating profit.** Minus operating expenses such as staff, ride upkeep and marketing, mostly fixed for a season.", "**Net income.** Minus interest on the park's debt and income tax.", "**Fixed costs.** A rainy month hurts profit far more than revenue."],
       basis: "know",
@@ -379,7 +379,7 @@
           ["Referral, CAC $40", "3%", "$333", "8.3"],
           ["Paid ads, CAC $120", "7%", "$143", "1.2"]
         ] },
-        "**A discount to keep customers.** 20% off cuts the margin to $8. If churn falls from 5% to 4%, the value is $8 / 0.04 = $200, the same as before, so the discount must cut churn by more than that to pay (worked out).",
+        "**A discount to keep customers.** 20% off cuts the margin to $8 at best, when the whole price is margin. If churn falls from 5% to 4%, the value is $8 / 0.04 = $200, the same as before, so the discount must cut churn by more than that to pay (worked out).",
         "The formula assumes the same churn every month. Real retention usually drops fastest in the first months, so measure it by sign-up month (cohort) and use the cohort curve when you can."
       ],
       breaks: [
@@ -400,7 +400,7 @@
       basis: "know",
       next: [
         { q: "Referral customers churn 3% and cost $40. Paid ad customers churn 7%.", a: "Referral: $333 of value for $40, more than 8 times. Paid ads: $143 for $120, about 1.2 times. Move budget toward referrals until their cost rises." },
-        { q: "Should we offer 20% off to cut churn to 4%?", a: "No, not on these numbers: $8 / 0.04 = $200, the same value as now. It pays only if churn falls below 4%, or if only customers about to leave get the offer." },
+        { q: "Should we offer 20% off to cut churn to 4%?", a: "No, not on these numbers: the margin falls to $8 at best, and $8 / 0.04 = $200, the same value as now. It pays only if churn falls below 4%, or if only customers about to leave get the offer." },
         { q: "How do you measure retention?", a: "Decide what active means, such as one transaction in the month. Group users by sign-up month and show the share still active at month 1, 2 and 3, and compare channels at the same age." }
       ],
       terms: ["customer-ltv", "cac", "cohort-retention"],
