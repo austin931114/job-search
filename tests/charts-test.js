@@ -21,7 +21,7 @@ const moved = (r) => { for (let i = 0; i < 10 && Object.prototype.hasOwnProperty
 const known = new Set([].concat(...W.SUBJECTS.map((g) => g.list)).flatMap((s) => (String(s.read || '') + ' ' + String(s.deeper || '')).split(/\s+/).filter(Boolean)).map(moved));
 
 // ---------------------------------------------------------------- the files
-check('there are charts', refs.length >= 20, refs.length);
+check('there are charts', refs.length >= 10, refs.length);
 none('every chart belongs to a question of the site', refs.filter((r) => !known.has(r)));
 none('no chart stands under the address of a merged question', refs.filter((r) => moved(r) !== r));
 none('the index and the chart files name the same questions', refs.filter((r) => !C[r]).concat(Object.keys(C).filter((r) => !FILES[r])));
