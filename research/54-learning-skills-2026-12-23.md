@@ -267,7 +267,7 @@ checked fast-prep's part. The state at the end of that day:
 | 19. Keyboard and voice control | **Done.** Enter, A to D or 1 to 4, then S for sure, N for not sure and G for a guess; the options are named "Option A: ..." for VoiceOver; the hint shows after the first key |
 | 20. A tick needs a check | **Done, as a choice.** "Check me: 3 questions" ticks "I can do this" when all 3 are right without a guess. The tick by hand still works, because a required check would add a step to a short plan |
 | 21. Wording | **Done**, all five points |
-| 22. The aborted upload | **Done.** The answer is read to the end and the request outlives the page |
+| 22. The aborted upload | **Done.** The response is read to the end and the request outlives the page. When a page is left while a slow upload is still under way, Safari's engine still lists it as cancelled, but no answer is lost (section 8) |
 
 Three more changes came from the coordinator the same evening:
 
@@ -497,7 +497,9 @@ Run at the end of 2026-12-23, after the last change.
     left behind by what it hides (in Chromium);
   - the 67 subjects with sections in html, in both modes and both sizes: no open answer, no sideways scroll, no error;
   - 14 kinds of pages opened as plain files in WebKit and in Chromium: no request left the computer;
-  - the pages with the `serve.js` of 2026-12-22, then with the new one: a term mark waited and arrived after the restart.
+  - the pages with the `serve.js` of 2026-12-22, then with the new one: a term mark waited and arrived after the restart;
+  - a server that needs 0.7 seconds for each upload, and pages left right after three answers: 15 of 15 answers were
+    stored, none twice, in WebKit and in Chromium.
 - **Not checked:** a real iPad, VoiceOver and Voice Control. The names and sizes they need are in the pages.
 - `node check-data.js` finds no problem in these files. It named question files of other sessions that were still being
   written.
