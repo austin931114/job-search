@@ -112,7 +112,7 @@ Prep.ready(function (R) {
 
   // ------------------------------------------------------------ a short plan
   function drawPlan(o, log) {
-    var plan = SP.build(o), fmt = P.fmt, st = M.useLog(log), said = SP.saidIn(log), unsure = window.Learn.termsAgain(log);
+    var plan = SP.build(o), fmt = P.fmt, st = M.useLog(log, SP.interviewAt(o)), said = SP.saidIn(log), unsure = window.Learn.termsAgain(log);
     if (!plan || (plan.card && !plan.text)) { P.nav('prepare.html'); main.innerHTML = '<h1>This plan could not be made</h1><p>' + (plan && plan.card ? 'The card for this job did not load. Keep the whole <code>site</code> folder together.' : '') + '</p><p><a class="btn primary" href="index.html">Go to the start page</a></p>'; return; }
     var J = plan.job, c = plan.card, text = plan.text, K = plan.kind, T = plan.time, S = window.PLANS.set, X = plan.mix;
     var label = X ? X.name : c ? c.employer : J.short;

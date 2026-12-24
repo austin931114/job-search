@@ -61,7 +61,8 @@
   // The state of every question (learn/review.js): from the answer log that a page gives to useLog(), which holds every
   // device's answers when the site is served; until then, from this browser's own answers and its older counts.
   var ST = null;
-  function useLog(log) { ST = window.Learn ? window.Learn.states(log, { qstats: window.Prep.load().qstats }) : null; return ST || {}; }
+  // interviewAt (ms, plan.js interviewAt): with it, each state also has the short schedule of the days before an interview.
+  function useLog(log, interviewAt) { ST = window.Learn ? window.Learn.states(log, { qstats: window.Prep.load().qstats, interviewAt: interviewAt || 0 }) : null; return ST || {}; }
   function states() { return ST || useLog(window.Prep.load().log || []); }
   function answered(x) { return !!x && !!(x.n || x.old); }
   // The questions of a subject: how many, how many were answered, and how many of these were right the last time (a guess
