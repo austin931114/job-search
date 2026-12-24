@@ -129,6 +129,6 @@ Missing from the site:
 16. France's mandate: Thomson Reuters, https://europe.thomsonreuters.com/it/compliance/regulatory-updates/france, and The Paypers, https://thepaypers.com/regulations/news/frances-e-invoicing-mandate-takes-effect-on-1-september, search summaries, 2026.
 17. European Commission, adoption of the VAT in the Digital Age package, https://taxation-customs.ec.europa.eu/news/adoption-vat-digital-age-package-2025-03-11_en, 2025-03-11.
 18. This repository, evaluation report 082, [082](../reports/082-sovos-2026-12-22.md), 2026-12-22.
-19. This repository, `career-data/application-drafts/082-sovos-2026-12-22.md` (the consent text on the form, not your answers), 2026-12-22.
+19. This repository, `career-data/application-drafts/082-sovos-2026-12-22.md` (the consent text on the form, not your answers), 2026-12-22 (the tracked draft is now a short stub; the full draft is in `private/application-drafts/082-sovos-2026-12-22.md`, not in git).
 20. Glassdoor, Sovos interview review, Recruiting Coordinator, 2026-01-07, https://www.glassdoor.com/Interview/Sovos-Interview-E972182-RVW102124233.htm, search summary 2026-12-23.
 21. Sovos, recruitment infographic (its hiring steps for students), https://www.surrey.ac.uk/sites/default/files/2020-05/Sovos%20Recruitment%20Infographic.pdf, 2020-05, search summary 2026-12-23 (the PDF itself was not opened).

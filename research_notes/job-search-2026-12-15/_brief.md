@@ -16,7 +16,6 @@ You are finding OPEN job postings at a list of employers for one job seeker. You
 - Education: M.Eng. Industrial Engineering and Operations Research (UC Berkeley, GPA 4.00); B.S. Statistics (Data Science), BYU.
 - Past employers: Volvo Cars (AI & Platform Engineer), CrowdStrike (data science intern), Stampin' Up! (software development engineer), Yatta Ops (BI engineer).
 - Fluent English and Mandarin.
-- US green card holder. Needs no sponsorship. CANNOT hold a US security clearance or public trust position.
 - Pay: target base about $100,000; acceptable base $90,000 to $130,000.
 - Lives in Aldie, VA 20105 (Loudoun County).
 

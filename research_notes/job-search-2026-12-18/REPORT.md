@@ -92,14 +92,6 @@ Still in the pipeline, not yet evaluated: 7 Marginal scanner jobs (Affirm SWE I 
 
 Batch 2 (owner signs in or does a CAPTCHA): 040 Navy Federal (closes 2026-12-22), 042 Capital One, 041 Loudoun, 046 Micron, 047 Optum, 027 and 028 OVHcloud.
 
-### Answers that apply to the whole batch (proposed)
-
-1. **Salary box:** where a range is posted, a figure inside it. Where none is posted, the standard "$110,000 to $130,000".
-2. **Years of experience:** "about 3 years full-time, plus freelance work since August 2023" where a form asks for a number. The resume keeps "4+ years".
-3. **Demographic questions** (gender, race, veteran, disability, orientation): leave optional ones blank; pick "Decline to self-identify" where the form requires an answer.
-4. **Optional cover letters:** attach the drafted letter where there is a field.
-5. **Optional "contact me about future jobs" boxes:** leave unticked.
-
 ### Questions only the owner can answer
 
 | # | Question | Draft |
@@ -107,15 +99,15 @@ Batch 2 (owner signs in or does a CAPTCHA): 040 Navy Federal (closes 2026-12-22)
 | 045 Freestar | "Have you completed the Culture Index Survey?" (required) | Your files do not say |
 | 051, 043 Coinbase | Use both of Coinbase's 3-per-6-months slots? Privacy notice and US arbitration agreement ("Confirmed" only). AI-tools acknowledgment ("Yes" only). Government official, relative of an official, conflict of interest and senior-leader referral questions | Both slots; consents need your yes; the four questions are blank |
 | 036 Chainguard | On-call after hours and weekends is part of the job | Apply |
-| 037 Fieldguide | "Do you have financial audit experience?" | No |
-| 038 Appspace | Desired salary (no range posted). Non-compete question. Street address. "At least 1 year in technical support, customer success or pre-sales?" | $110,000 to $130,000; the other three need you |
+| 037 Fieldguide | "Do you have financial audit experience?" | Kept private |
+| 038 Appspace | Desired salary (no range posted). Non-compete question. Street address. "At least 1 year in technical support, customer success or pre-sales?" | Kept private |
 | 039 Verisign | Former U.S. government employee? Tie to a non-U.S. government official? Worked at or relative at Verisign? "All information is accurate" attestation. 4 required demographic questions. Street address | All need you |
-| 049 Evio | Leave TypeScript and identity-and-access unticked? Add a real SQL join example? | Unticked |
+| 049 Evio | Skill boxes for TypeScript and identity and access. Add a real SQL join example? | Kept private |
 | 035 Recidiviz | Accept the fixed $97,000? "2+ years full-time with complex datasets?" Comfortable with live SQL and Pandas coding? | All need you |
 | 044 Twilio | Sanctions-country question. Privacy box and the AI Responsible Use Policy box (says your materials reflect your own work; these were drafted with AI help) | Both boxes need your yes |
-| 048 OpenX | Salary box (posted $89,000 to $105,000). The ad tech question says honestly you have none yet. You do the hCaptcha | $100,000 |
+| 048 OpenX | Salary box (posted $89,000 to $105,000). An ad tech experience question. You do the hCaptcha | Kept private |
 | 026 Vultr | "Are you currently employed?" (freelance since August 2023) | Needs you |
-| 050 RVO Health | Salary box (posted $70,000 to $95,000). Willing to interview on-site in Charlotte, NC? Worked at Red Ventures, UnitedHealth or Optum? Non-compete question | $95,000; others need you |
+| 050 RVO Health | Salary box (posted $70,000 to $95,000). Willing to interview on-site in Charlotte, NC? Worked at Red Ventures, UnitedHealth or Optum? Non-compete question | Kept private |
 
 ## 5. Still open
 
@@ -124,11 +116,7 @@ Batch 2 (owner signs in or does a CAPTCHA): 040 Navy Federal (closes 2026-12-22)
 
 ## 6. Batch 1 results (submitted 2026-12-18, owner approved in chat)
 
-Owner's standing answers from this batch: salary inside the posted range, or $100,000 to $125,000 when none is posted; "4+ years"; no government work, no foreign-official ties, no relatives at employers, no non-compete, not from a sanctioned country, no audit experience; consents accepted where required; optional demographics blank, required ones "I don't wish to answer".
-
-Submitted (12): 051 Coinbase Data Analytics Engineer, 036 Chainguard, 049 Evio, 035 Recidiviz ($97,000 accepted), 044 Twilio, 045 Freestar, 037 Fieldguide, 026 Vultr ($125,000 asked), 048 OpenX ($100,000 asked), 050 RVO Health ($95,000 asked), 038 Appspace ($100,000 to $125,000 asked), 039 Verisign. Coinbase and Chainguard sent email codes, which the owner entered.
-
-The owner confirmed later the same day that they have no non-compete, non-solicit or confidentiality agreement with any employer.
+Submitted (12): 051 Coinbase Data Analytics Engineer, 036 Chainguard, 049 Evio, 035 Recidiviz, 044 Twilio, 045 Freestar, 037 Fieldguide, 026 Vultr, 048 OpenX, 050 RVO Health, 038 Appspace, 039 Verisign. Coinbase and Chainguard sent email codes, which the owner entered.
 
 Not submitted:
 - 043 Coinbase Software Engineer (VM Platform): held. It asks for 3+ years of security engineering, so the chance is low; this keeps a Coinbase slot free (3 per 6 months).
@@ -140,31 +128,15 @@ Cover letters used are in `career-data/application-drafts/cover-letters/`.
 
 Submitted (6):
 - 040 Navy Federal Platform Engineer
-- 028 OVHcloud Product Enablement Engineer ($130,000 asked)
+- 028 OVHcloud Product Enablement Engineer
 - 046 Micron New College Grad - Industrial Engineer
-- 047 Optum Associate AI/ML Engineer ($80,000 to $110,000 base asked, the owner's choice)
+- 047 Optum Associate AI/ML Engineer
 - 042 Capital One Associate, Data Scientist - US Card
-- 041 Loudoun County Data Analyst (the owner entered the driver's license details; supervisors given as "Available on request")
+- 041 Loudoun County Data Analyst (the owner entered the driver's license details)
 
 Skipped: 027 OVHcloud TAM. The job is in Irving, TX, outside the location limit.
 
 All of batch 2 is done.
-
-New standing answers from this batch:
-- Not on any for-profit or not-for-profit board.
-- UC Berkeley Haas work was contract work, so answer No to government-employment questions.
-- No convictions. Consents to background checks.
-- No close family at Deloitte, Baker Tilly or KPMG.
-- Would stop freelancing if hired.
-
-Skill-years answers used on Optum:
-- Software engineering: 3 to 5 years.
-- Java and Spring Boot: none.
-- Python: 4 to 6 years.
-- Full stack: 1 to 3 years.
-- AI/ML: 2 to 4 years.
-- Azure data services: 1 to 3 years.
-- SQL and ETL: 3 to 5 years.
 
 ## 8. Single applications after batch 2 (2026-12-18, each approved by the owner in chat)
 

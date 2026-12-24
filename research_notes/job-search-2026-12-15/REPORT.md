@@ -82,7 +82,7 @@ On the Capital One "Senior" titles: each asks for only 2 years of experience or 
 ## 3. Check these before applying
 
 - **Vantage R25648:** the header says Denver. The body lists Ashburn (VA11) among four hybrid sites, 3 days on site. The posted pay is "based on Colorado market data and may vary in other locations". Confirm Ashburn and Virginia pay with the recruiter.
-- **CoreSite 18297412:** no posted date ("expected to be open for applications for 30 days"). The base tops out at $113,200, so your usual form range ($110,000 to $130,000) only overlaps the top $3,200. Decide what to enter.
+- **CoreSite 18297412:** no posted date ("expected to be open for applications for 30 days"). The base tops out at $113,200.
 - **Micron JR112358:** posted 2026-09-17 (89 days ago) and still live. Pay is not posted. A semiconductor background is a minimum qualification.
 - **Fairfax County 26-01265:** closes **2026-12-18 at 11:59 PM ET**. The range starts at $76,983.71, below your floor.
 - **Legrand 1695:** pay not posted; travel "up to 25%", right at your limit; the posting does not limit which states can work remotely.

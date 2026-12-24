@@ -131,7 +131,7 @@ Where the record differs: report 060 says email receipts; YipitData's own pages 
 11. YipitData interview threads, 1point3acres tag page, about 2019 to 2022, read as search summaries 2026-12-23 (threads not opened; only the tag page is linked because some threads may describe the take-home itself), https://www.1point3acres.com/bbs/tag/yipitdata (candidate reports, stand-in roles)
 12. YipitData posts, Blind, 2021 to 2022, read 2026-12-23 in the first pass and not re-read on review (blocked), https://www.teamblind.com/company/YipitData/posts (candidate reports, stand-in roles)
 13. Repository file: career-data/reports/060-yipitdata-2026-12-21.md, evaluation report, 2026-12-21
-14. Repository file: career-data/application-drafts/060-yipitdata-2026-12-21.md, the form questions (10 to 12 and 18), read 2026-12-23
+14. Repository file: career-data/application-drafts/060-yipitdata-2026-12-21.md, the form questions (10 to 12 and 18), read 2026-12-23 (the tracked draft is now a short stub; the full draft is in `private/application-drafts/060-yipitdata-2026-12-21.md`, not in git)
 15. Repository file: career-data/jds/060-2026-12-21_yipitdata_solutions-engineering-analyst.md, the posting text, saved 2026-12-21
 16. Repository file: research_notes/Solutions and GTM prep verification/coverage_se_presales.md, lines 171 to 184, the earlier Glassdoor snippets for YipitData, read 2026-12-23
 17. Carlyle-backed YipitData weighs sale at valuation of up to $3bn, Private Equity Wire, 2026-08-21, reporting a Reuters story, read 2026-12-23, https://privateequitywire.com/news/carlyle-backed-yipitdata-weighs-sale-at-valuation-of-up-to-3bn (news)

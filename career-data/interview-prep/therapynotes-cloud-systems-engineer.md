@@ -129,7 +129,7 @@ Missing from the site:
 11. Revelio Labs, TherapyNotes employees, https://www.reveliolabs.com/companies/therapynotes/employees, June 2026.
 12. Search engine summary for "TherapyNotes LLC Horsham headquarters employees founded owner" (no single page), 2026-12-23.
 13. TherapyNotes, robots.txt, https://www.therapynotes.com/robots.txt, read 2026-12-23.
-14. This repository, `career-data/application-drafts/091-therapynotes-2026-12-22.md` (the form's questions, not your answers), 2026-12-22.
+14. This repository, `career-data/application-drafts/091-therapynotes-2026-12-22.md` (the form's questions, not your answers), 2026-12-22 (the tracked draft is now a short stub; the full draft is in `private/application-drafts/091-therapynotes-2026-12-22.md`, not in git).
 15. This repository, `research/30-devops-interview-experiences-2026-12-22.md`, 2026-12-22.
 16. This repository, evaluation report 091, [091](../reports/091-therapynotes-2026-12-22.md), 2026-12-22.
 17. Workable application form for this job, https://apply.workable.com/api/v1/jobs/E280D07E6D/form, read 2026-12-23 (the questions and the Tofu Technologies consent text). employer page

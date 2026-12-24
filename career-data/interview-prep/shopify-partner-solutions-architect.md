@@ -153,7 +153,7 @@ Where the site and the record differ: the site's AI-rounds table says Shopify's 
 23. Shopify AI coding interview, algo.monster, read as a search summary 2026-12-23, https://algo.monster/ai-coding-interview/shopify (other: engineering roles only)
 24. Shopify AI-enabled coding interview, Hello Interview, 2026, read as a search summary 2026-12-23, https://www.hellointerview.com/blog/shopify-ai-enabled-coding (other: engineering roles only)
 25. Repository file: career-data/reports/024-shopify-2026-12-17.md, evaluation report, 2026-12-17
-26. Repository file: career-data/application-drafts/024-shopify-2026-12-17.md, the form questions (the candidate NDA and question 11), read 2026-12-23
+26. Repository file: career-data/application-drafts/024-shopify-2026-12-17.md, the form questions (the candidate NDA and question 11), read 2026-12-23 (the tracked draft is now a short stub; the full draft is in `private/application-drafts/024-shopify-2026-12-17.md`, not in git)
 27. Repository file: career-data/jds/024-2026-12-17_shopify_partner-solutions-architect.md, the posting text, saved 2026-12-17
 28. Repository file: site/data/guide/ai-rounds.js, the AI-rounds table, read 2026-12-23
 29. Shopify Candidates Non-Disclosure Agreement, Shopify careers, read 2026-12-23, https://www.shopify.com/careers/nda (employer page)

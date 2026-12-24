@@ -43,7 +43,7 @@ No report covers customer success at Evolv. Steps 1 to 3 come from one sales int
 - Follow-up depth: not reported.
 - What a strong answer shows:
   - A one-minute story that links your dashboards and support automation to customer outcomes, not to the code.
-  - A plain yes or no on travel. The form asked no salary question (see [the application draft](../application-drafts/137-evolv-2026-12-22.md)), so ask for the range for your location first; the posted base range is $79,000 to $129,000 (as of 2026-12-18; [1]).
+  - A plain yes or no on travel. The form asked no salary question (see [the application draft](../application-drafts/137-evolv-2026-12-22.md)), so ask for the range for your location first; the posted base range is $79,000 to $129,000 (as of 2026-12-18; [1]) (the tracked draft is now a short stub; the full draft is in `private/application-drafts/137-evolv-2026-12-22.md`, not in git).
 
 ### Hiring manager interview (More important)
 - What they probe [inferred from JD]: onboarding and go-live with Program Management, Support and Technical Sales & Solutions; onsite and virtual training; Evolv Academy and MyEvolv adoption; success plans; check-ins and QBRs from customer dashboards (visitor scans, alerts, detections, engagement); at-risk accounts with the Red Accounts team; clean CRM records with health scores; renewal readiness with champions, operational owners and economic buyers (as of 2026-12-18; [1]).

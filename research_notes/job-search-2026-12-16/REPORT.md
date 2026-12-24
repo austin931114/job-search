@@ -4,16 +4,16 @@ Draft only: nothing was submitted, no account was created, no password was typed
 
 ## Submitted 2026-12-17 (with your approval in chat, in your Chrome)
 
-- Salesforce, Forward Deployed Engineer, req JR349466 (Workday, your own sign-in). Workday showed "Your application has successfully been submitted." Answers: mid level; preferred location "Virginia - Remote (or Virginia - Herndon)"; unrestricted right to work Yes; sponsorship No; government employment No; debarred No; export-control countries No; future openings contact Yes; gender Male, ethnicity Asian, not a veteran (you chose these). Education entered as "MS" because the list has no M.Eng. This uses one of the three Salesforce applications the posting asks for in 12 months.
-- Navy Federal, Associate AI Engineer, job 34618 (Oracle). Signed "Yong Nan Chang" and submitted; you entered the email code, and the candidate page shows "Applied on 12/17/2026", status "Application Being Reviewed". Reasons for leaving answered "N/A"; hybrid 3 days a week in Vienna answered Yes; disability left blank.
+- Salesforce, Forward Deployed Engineer, req JR349466 (Workday, your own sign-in). Workday showed "Your application has successfully been submitted." The form asked for the level, a preferred location, right to work, sponsorship, government employment, debarment, export-control countries, contact about future openings, and gender, ethnicity and veteran status. Its degree list has no M.Eng. This uses one of the three Salesforce applications the posting asks for in 12 months.
+- Navy Federal, Associate AI Engineer, job 34618 (Oracle). Submitted; you entered the email code, and the candidate page shows "Applied on 12/17/2026", status "Application Being Reviewed". The form asked for an e-signature, reasons for leaving, hybrid work 3 days a week in Vienna, and disability status.
 
 ## Submitted 2026-12-16 (with your approval in chat)
 
-You approved, and I submitted, four public Greenhouse forms, each with its tailored CV and cover letter. Each one showed a "Thank you for applying" confirmation page. The gender, race, veteran and disability questions were left blank. The tracker marks them Applied.
+You approved, and I submitted, four public Greenhouse forms, each with its tailored CV and cover letter. Each one showed a "Thank you for applying" confirmation page. The tracker marks them Applied.
 
 - Honeycomb, Forward Deployed Engineer (job 5492289008)
-- Backblaze, Solutions Engineer, req 342 (job 5456407008); desired salary answered "$110,000 to $130,000 USD base, depending on the full package"
-- Yugabyte, Technical Support Engineer (job 4683728006); education entered as UC Berkeley, Master's Degree, Engineering, 2023 to 2024
+- Backblaze, Solutions Engineer, req 342 (job 5456407008); the form asks for a desired salary
+- Yugabyte, Technical Support Engineer (job 4683728006)
 - SingleStore, Support Engineer (job 8230462); hours are noon to 9 PM Eastern
 
 ## 0. Afternoon update (added after "do everything you can first")
@@ -91,19 +91,19 @@ Every posting above was checked open today (`check-liveness.mjs`, all "active", 
 
 - Every CV is 2 pages and passed `verify-cv-facts.mjs`. Several needed a skill tag reworded to cv.md's own words first.
 - Each draft holds the form's questions (from the public Greenhouse API where there is one), answers built from cv.md and the profile, a cover letter under 250 words where the form has a field, and items marked OWNER DECIDES or OWNER ANSWERS. Demographic and legal disclosure questions are all left blank for you.
-- The cover letters and free-text answers pass `verify-cv-facts.mjs` when checked alone. The whole draft files "fail" only because they also quote posted pay, your salary answer, the 25% travel limit and "3 years", which are not in cv.md. That is expected.
+- The cover letters and free-text answers pass `verify-cv-facts.mjs` when checked alone. The whole draft files "fail" only because they also quote posted pay, a salary figure, the 25% travel limit and "3 years", which are not in cv.md. That is expected.
 - The tracker (`career-data/data/applications.md`) has 11 new rows, all status **Evaluated**. Nothing is marked Applied.
 
 ## 3. What you need to decide
 
-1. **Bechtel 302202 (by tomorrow):** apply or not at 3.4. If yes, the posted top is $109,800, below your $110,000-$130,000 form answer, so pick a salary line. The form needs a Bechtel account, which you must create yourself.
+1. **Bechtel 302202 (by tomorrow):** apply or not at 3.4. If yes, the posted range is $72,000-$109,800. The form needs a Bechtel account, which you must create yourself.
 2. **Capital One "Senior" titles:** does "Senior Data Analyst" break Hard Limit 4? The bar is 2 years of analytics or a Master's, and McLean pay is $111,200-$126,900. One answer covers R1005307, R1003130, R247753 and Senior Business Analyst R243495.
 3. **Backblaze:** apply to req 342 ($99,000-$108,000) or req 370 ($128,000-$144,000). Same text. The form asks for a desired salary.
 4. **SingleStore hours:** noon to 9 PM Eastern, OK?
 5. **Years of experience, everywhere:** the resume says 4+; about 3 are full-time plus freelance since August 2023. Pick one wording.
 6. **Tailscale:** any hands-on networking or homelab experience not in cv.md? If none, skip it. The form also asks "Have you used Tailscale before?" and requires a cover letter (drafted).
 7. **Elastic:** a required question asks which HRIS or ATS extraction you have done. cv.md supports none of the choices, so this likely screens you out.
-8. **Holder:** salary (not posted), relocation (drafted "No"), and whether a construction-site desk job is in scope at all.
+8. **Holder:** salary (not posted), relocation (the form asks), and whether a construction-site desk job is in scope at all.
 9. **Navy Federal, Capital One, Legrand, Bechtel:** the forms need a sign-in, so I could not see the real questions. The drafts answer the usual ones.
 10. **Filling forms in a browser:** the public Greenhouse forms (Honeycomb, Backblaze 342/370, Yugabyte, SingleStore, Tailscale, Elastic, Holder) could be filled in for you to review. Say which ones; I would not press the final submit button.
 11. **career-ops update:** v2.0.0 is available (installed 1.41.0). Not applied.

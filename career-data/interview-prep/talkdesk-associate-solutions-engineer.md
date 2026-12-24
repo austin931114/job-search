@@ -150,7 +150,7 @@ Where the site differs: the site's "Challenge/Panel" practice item knows only th
 18. Talkdesk headcount, UnifyGTM, 2026-04-22, read as a search summary 2026-12-23, https://www.unifygtm.com/insights-headcount/talkdesk (other)
 19. Repository file: career-data/reports/023-talkdesk-2026-12-17.md, evaluation report, 2026-12-17
 20. Repository file: career-data/data/applications.md, row 23, read 2026-12-23
-21. Repository file: career-data/application-drafts/023-talkdesk-2026-12-17.md, the form questions (the BrightHire consent notice and the hiring region question), read 2026-12-23
+21. Repository file: career-data/application-drafts/023-talkdesk-2026-12-17.md, the form questions (the BrightHire consent notice and the hiring region question), read 2026-12-23 (the tracked draft is now a short stub; the full draft is in `private/application-drafts/023-talkdesk-2026-12-17.md`, not in git)
 22. Repository file: career-data/jds/023-2026-12-17_talkdesk_associate-solutions-engineer.md, the posting text, saved 2026-12-17
 23. Repository file: site/data/interview/se-topics-2.js, the junior SE section (id "junior", line 908), read 2026-12-23
 24. Repository file: site/data/interview/se-practice.js, the "Challenge/Panel" practice item (line 272), read 2026-12-23

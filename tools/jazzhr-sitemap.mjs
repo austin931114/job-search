@@ -236,8 +236,8 @@ function otherStateOnly(location, title = '') {
 
 const CLEARANCE_RE = /\b(?:ts\s*\/{1,2}\s*sci|ts[\s-]sci|top\s+secret|(?:secret|ts|tssci|dod|doe|q|l)\s+(?:level\s+)?(?:security\s+)?clearances?|active\s+(?:secret|ts|top\s+secret|security\s+clearance|clearance)\b|clearance\s*(?:level\s*)?:\s*(?:active\s+)?(?:secret|top\s+secret|ts|public\s+trust|interim)\b|security\s+clearances?|clearances?\s+(?:is\s+|are\s+)?required|polygraph|ci\s+poly|public\s+trust|interim\s+secret|access\s+to\s+classified|(?:obtain|maintain|hold|possess)\s+(?:a\s+|an\s+)?(?:active\s+|current\s+)?(?:secret|top\s+secret|clearance|ts)\b)/gi;
 const CITIZEN_RE = /\b(?:u\.?\s?s\.?\s+citizens?(?:hip)?|united\s+states\s+citizens?(?:hip)?|american\s+citizens?(?:hip)?|citizenship\s+(?:is\s+)?required|must\s+be\s+(?:a\s+)?citizens?)\b/gi;
-// A green card holder qualifies when the same sentence also allows permanent
-// residents or asks for a "U.S. person". An equal-opportunity sentence that names
+// A citizenship sentence does not drop the job when the same sentence also allows
+// permanent residents or asks for a "U.S. person". An equal-opportunity sentence that names
 // citizenship is not a requirement.
 const CITIZEN_OK_RE = /\b(?:permanent\s+residents?|green\s+card|lawful(?:ly)?\s+permanent|u\.?\s?s\.?\s+persons?)\b/i;
 const EEO_RE = /\b(?:without\s+regard|regardless\s+of|discriminat\w*|equal\s+(?:employment\s+)?opportunity|protected\s+(?:class|status|veteran)|e-verify)\b/i;

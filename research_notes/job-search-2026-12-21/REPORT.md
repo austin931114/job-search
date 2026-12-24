@@ -96,7 +96,7 @@ Sorted by score. "Found by" says where it came from: Scanner (`node scan.mjs`), 
 | 4.0 | M.C. Dean | [Scheduler - Manassas (33536)](https://mcdean.dejobs.org/manassas-va/scheduler-manassas-va/C3BDD54C11A04910BE95E3117EEDE5CD/job/) | Manassas, VA | $75,520-$94,400 | entry planning and scheduling; P6 preferred, not required | M.C. Dean site |
 | 4.0 | Oddball | [Integration Engineer](https://job-boards.greenhouse.io/oddball/jobs/8213812003) | Remote US | $100,000-$130,000 | Data integration/ETL; CMS federal contract, confirm citizenship first | Scanner |
 | 4.0 | Socure | [Data Scientist II, Client Analysis](https://jobs.ashbyhq.com/socure/095be3e2-8fbc-49c6-84cb-1d765d0a8576) | Remote or hybrid; the "Washington DC" hub is… | $130K-$155K base + commission + equity | Customer-facing data science; Python, PySpark, Databricks fit; identity-fraud experience preferred | Sweep |
-| 4.0 | TTM Technologies | [Procurement Buyer (R19761)](https://ttmtech.wd5.myworkdayjobs.com/en-US/jobs/job/Sterling-VA/Procurement-Buyer_R19761) | Sterling, VA | $54,785-$91,309 + bonus | ITAR: US citizens and permanent residents (green card OK) | Built In |
+| 4.0 | TTM Technologies | [Procurement Buyer (R19761)](https://ttmtech.wd5.myworkdayjobs.com/en-US/jobs/job/Sterling-VA/Procurement-Buyer_R19761) | Sterling, VA | $54,785-$91,309 + bonus | ITAR: US citizens and permanent residents (passes) | Built In |
 | 3.9 | EverHealth (EverCommerce) | [EverHealth - Data Engineer (Remote, US)](https://evercommerce.wd1.myworkdayjobs.com/EverCommerce_Careers/job/Remote--US/EverHealth---Data-Engineer--Remote--US-_R-106798) | Remote, US; occasional travel to Denver | $130,000-$150,000 | Data engineering direct hit: Python/SQL ETL, data quality, agentic workflows; asks 5-7 years | Sweep |
 | 3.9 | Hambleton Handyman | [Business Operations Analyst](https://hambletonhandyman.bamboohr.com/careers/95) | Manassas, VA, office | $65,000-$80,000 | tops out at the floor | Built In |
 | 3.9 | Inovalon | [Cloud Operations Engineer](https://jobs.ashbyhq.com/Inovalon/8c54d596-17c6-4872-97bc-aab0340526bb) | Remote US | $94K-$131K | Azure, Terraform, Kubernetes match | Built In |
@@ -279,18 +279,18 @@ Each keyword adds only a few jobs a day, so the extra triage is small. The same 
 
 Submitted in Chrome after the owner approved each batch of new answers in chat. Each one is recorded in the tracker, its draft's first line and its report's Status line.
 
-| # | Company | Role | Score | Submitted | New answers the owner approved |
+| # | Company | Role | Score | Submitted | New form questions (answers kept private) |
 |---|---|---|---|---|---|
 | 054 | Navy Federal Credit Union | Project Manager (job 35513, Vienna hybrid) | 4.1 | 2026-12-21, about 9 PM ET (closed that night) | E-signature with the no-AI-in-interviews clause |
 | 058 | Clipboard | Sales Operations Analyst | 4.0 | 2026-12-21 | none |
-| 055 | Carrot | Business Intelligence Analytics Engineer | 4.4 | 2026-12-22 | Drug test and background check Yes; knows nobody at Carrot |
-| 060 | YipitData | Solutions Engineering Analyst | 4.4 | 2026-12-22 | Minimum salary $100,000; NY tax and reference-call acknowledgments; why-text |
-| 059 | Dune | Solutions Engineer | 4.2 | 2026-12-22 | Why-text; blockchain-data answer (limited experience) |
-| 061 | BaubleBar | Analytics Engineer - Remote | 4.1 | 2026-12-22 | Salary $110,000; core hours 9 to 6 Eastern |
+| 055 | Carrot | Business Intelligence Analytics Engineer | 4.4 | 2026-12-22 | Drug test and background check; people you know at Carrot |
+| 060 | YipitData | Solutions Engineering Analyst | 4.4 | 2026-12-22 | Minimum salary; NY tax and reference-call acknowledgments; why-text |
+| 059 | Dune | Solutions Engineer | 4.2 | 2026-12-22 | Why-text; blockchain-data experience |
+| 061 | BaubleBar | Analytics Engineer - Remote | 4.1 | 2026-12-22 | Salary; core hours 9 to 6 Eastern |
 | 064 | vCluster Labs | People Engineer (AI Engineer for HR) | 4.1 | 2026-12-22 | none |
-| 056 | Spreedly | Support Engineer | 4.0 | 2026-12-22 | Rippling terms; AI review left on |
-| 062 | BJAK | Applied AI Engineer | 3.8 | 2026-12-22 | Nationality Taiwanese; marketing consent; Node.js Yes and AI evaluation Yes (owner's own answers, not in cv.md) |
-| 063 | ELLKAY | ePMO - AI Business Analyst | 3.7 | 2026-12-22 | Salary $125,000; e-signature attestation (verification incl. credit and criminal record) |
+| 056 | Spreedly | Support Engineer | 4.0 | 2026-12-22 | Rippling terms; AI review setting |
+| 062 | BJAK | Applied AI Engineer | 3.8 | 2026-12-22 | Nationality; marketing consent; Node.js and AI evaluation experience |
+| 063 | ELLKAY | ePMO - AI Business Analyst | 3.7 | 2026-12-22 | Salary; e-signature attestation (verification incl. credit and criminal record) |
 
 Not applied: 057 Bechtel AI Engineer (4.5). The job text says nothing about citizenship, but the form's own screening question requires US citizenship. Recorded as SKIP. Bechtel's Forward Deployed Engineer (302411) has no such question but asks for 5 to 8 years.
 

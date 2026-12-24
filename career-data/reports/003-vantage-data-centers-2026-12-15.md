@@ -32,7 +32,7 @@
 
 **Location check (modes/_profile.md, Hard Limit 1):** Ashburn is on the candidate's OK list, so the hybrid schedule passes if the hire is based there. The ATS record backs the body text: Workday lists additional locations VA11, OH11 and CA11, and a [Data Center Frontier article](https://www.datacenterfrontier.com/cloud/article/11429747/vantage-data-centers-powers-up-new-campus-in-ashburn) names VA11 as the first building of Vantage's Ashburn campus. The posted pay uses Colorado market data. Flag: confirm Ashburn with the recruiter.
 
-**Work authorization:** ➖ Not needed. The role is in the United States, which is in `authorized_in`, and the JD says nothing about sponsorship, citizenship, or clearances.
+**Work authorization:** Passes. The JD says nothing about sponsorship, citizenship, or clearances.
 
 **Dealbreaker gate:** no hit. All eight hard rules were checked against the JD text. The Ashburn site is inside the commute limit. There is no citizenship or clearance language. The 3+ year requirement covers PostgreSQL, MySQL, MariaDB or SQL Server, which is outside the three excluded areas (cloud architecture, program management, critical facilities engineering). The level is mid with a $110,000 - $115,000 base. The work is data and software, with generic physical demands (occasional lifting up to 25 pounds). No LeetCode signal. Travel is not stated. The employer is not Amazon or AWS.
 
@@ -180,7 +180,7 @@ Reflections are suggested wording for the candidate to confirm or replace.
 - "Your recent work is AI. Why billing data?" "My AI work ran on data pipelines, and the data side is where I want to work, at a data center operator."
 - "Why did the Volvo Cars role end?" "The role ended in March 2026. I've freelanced since August 2023."
 - "Have you worked with BMS or Ignition?" No. Explain how you would learn it: follow one meter tag from site to table to bill.
-- "Can you be on site 3 days a week?" Yes, at Ashburn.
+- "Can you be on site 3 days a week?" The Ashburn site is inside your commute limit.
 
 ## G) Posting Legitimacy
 

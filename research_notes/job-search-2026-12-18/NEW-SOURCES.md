@@ -15,7 +15,7 @@ It read 22 sources and pulled out 104 claims. 25 of them went to three independe
 
 **Already in your search, so left out:** the employers in `career-data/portals.yml`, and the sources listed in `REPORT.md` section 2 and in the 2026-12-15 note.
 
-**Work authorization.** Several postings say the employer will not sponsor a visa. That does not affect you, because you need no sponsorship (`career-data/modes/_brief.md:7`). What matters is a citizenship, clearance or public trust requirement. No confirmed posting below has one.
+**Work authorization.** Several postings say the employer will not sponsor a visa. Your rules skip only postings that require citizenship, a clearance or public trust. No confirmed posting below has one.
 
 ## 1. Act first: closing soon
 
@@ -162,7 +162,7 @@ Unverified leads: the links in sections 1, 3, 4.2 and 4.3 marked Unverified, plu
 
 # Part 2: second pass, contractors and more (2026-12-18, evening)
 
-**Why a second pass.** The first pass told its researchers that defense and government contractors were mostly out of bounds, and it missed Leidos. That was wrong. Your rule (hard limit 2 in `_profile.md`) excludes only a citizenship requirement, a clearance, a polygraph and public trust. A posting that asks only for "U.S. Person" status is fine: the export rules define a U.S. person to include a lawful permanent resident (22 CFR 120.62, read from the official eCFR text). Some employers write "U.S. Person" when they mean citizens, so the wording still has to be read.
+**Why a second pass.** The first pass told its researchers that defense and government contractors were mostly out of bounds, and it missed Leidos. That was wrong. Your rule (hard limit 2 in `_profile.md`) excludes only a citizenship requirement, a clearance, a polygraph and public trust. A posting that asks only for "U.S. Person" status is not on that list. Some employers write "U.S. Person" when they mean citizens, so the wording still has to be read. Check the export rules that apply to you before accepting.
 
 **How it was done.** Same method as part 1: 5 angles, 21 sources, 93 claims, 25 cross-checked by three checkers each (21 held, 4 refuted). On top of that, I screened every Northern Virginia Leidos posting myself and re-read several leads directly. Those are marked **checked directly**.
 
@@ -213,7 +213,7 @@ None of these is in `pipeline.md` or the tracker.
 
 Notes:
 - **PenFed's** application system was down on 2026-12-18 (a banner said so, and the apply links returned errors). Check back before applying.
-- **George Mason** says "Not eligible for visa sponsorship", which does not affect you. Some of its research jobs (10004833, 10004832, 10004425) require citizenship and are left out.
+- **George Mason** says "Not eligible for visa sponsorship"; your rules skip only postings that require citizenship, a clearance or public trust. Some of its research jobs (10004833, 10004832, 10004425) require citizenship and are left out.
 - **Alexandria:** only the list page was read, not each posting's eligibility text.
 - **Unchecked lead from Dice:** SOSi Data Analyst, Reston.
 

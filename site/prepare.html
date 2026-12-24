@@ -234,7 +234,7 @@ Prep.ready(function (R) {
     var modesBox = '<div class="mode-all" role="group" aria-label="Quick review or deep dive"><button type="button" data-all="quick" aria-pressed="' + allQ + '">All quick review</button><button type="button" data-all="deep" aria-pressed="' + allD + '">All deep dive</button>' +
       '<button type="button" data-all="" aria-pressed="' + !nOver + '">By my answers</button></div><p class="small muted">' + (nDeep ? M.plural(nDeep, 'subject') + ' of ' + inPlan.length + ' get a deep dive, the others a quick review. ' : 'Every subject gets a quick review. ') +
       (T.all ? 'By your answers: a subject you got right gets a quick review, and one that is new to you or that you missed gets a deep dive. '
-        : 'By your answers: first every subject gets a quick review, so the plan holds as many as it can. If every important subject fits, the time that is left goes to deep dives for the subjects that are new to you or that you missed, most asked first. ') +
+        : 'A plan reviews quickly first, to hold as many subjects as it can. If every important subject fits, the time that is left goes to deep dives for the subjects that are new to you or that you missed, most asked first. ') +
       'Your answers were read when you first opened this plan. <button type="button" class="linkish" data-refresh>Read them again</button></p>';
     var chipsOf = function (ids, rest) { return '<div class="chips">' + ids.map(function (id) { return '<a href="' + esc(M.subjectHref(id)) + '">' + esc(name(id)) + (rest && rest.indexOf(id) >= 0 ? ' (the rest)' : '') + '</a>'; }).join('') + '</div>'; };
     main.innerHTML = head +
