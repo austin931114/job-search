@@ -100,7 +100,7 @@ h1 + .field { margin: 1rem 0 1.5rem; }
 // The stories without the page: the questions, the saved stories in every shape an older page wrote, and which story fits
 // which question. No document in here: tests/stories-test.js runs this script on its own.
 //
-// Saved in this browser only, in prepSite.v1 under beh. The first four keys are those of the older pages and keep their names:
+// Saved in prepSite.v1 under beh, and on every device that uses serve.js (sync.js). The first four keys are those of the older pages and keep their names:
 //   stories: { <prompt id>: { s, t, a, r, text, bank, notes, at } }   s, t, a, r: the four fields. text: a draft in one field.
 //                                                                     bank: the title of a bank story used for this question.
 //   bank: [{ title, st, a, r }]                                       st: situation and task in one field.
@@ -606,7 +606,7 @@ h1 + .field { margin: 1rem 0 1.5rem; }
 //   ?view=all                            the other questions
 //   ?view=employer | ?employer=<id>      the values of one employer
 //   ?view=pick | ?drill=pick|pair|match  the best and worst answers
-// What is written here stays in this browser. The answer log gets the rating, the time and the number of words, never the text.
+// What is written here goes to no other place than the private folder of the owner's own server (sync.js). The answer log gets the rating, the time and the number of words, never the text.
 (function () {
   'use strict';
   var P = window.Prep, esc = P.esc, fmt = P.fmt, main = document.getElementById('main');
@@ -760,7 +760,7 @@ h1 + .field { margin: 1rem 0 1.5rem; }
   // One thing to do next, and how long the story takes to tell.
   function tip() {
     var v = values(), secs = S.secs(v), c = S.coach(v, form.q.talk);
-    $('tip').innerHTML = !secs ? 'It saves by itself, only in this browser.' : (c ? '<b>' + esc(c) + '</b> ' : '') + (secs < 25 ? '' : 'Takes about ' + P.fmtDur(Math.round(secs / 10) * 10) + ' to tell.');
+    $('tip').innerHTML = !secs ? (window.Sync ? 'It saves by itself, on all your devices.' : 'It saves by itself, only in this browser.') : (c ? '<b>' + esc(c) + '</b> ' : '') + (secs < 25 ? '' : 'Takes about ' + P.fmtDur(Math.round(secs / 10) * 10) + ' to tell.');
     var t = $('tell'); if (t) t.classList.toggle('primary', S.ready(v, form.q.talk));
   }
   function keep() {
@@ -901,7 +901,7 @@ h1 + .field { margin: 1rem 0 1.5rem; }
       (l.length ? '<ol class="rows2">' + l.map(card).join('') + '</ol>' : '') +
       '<div class="go">' + (w ? '<a class="btn' + (l.length ? '' : ' primary') + ' big" ' + to('q=' + w) + '>' + (l.length ? 'Write the next story' : 'Write my first story') + '</a>' : '') + (l.length || about.length ? '<button type="button" class="btn big" id="all">Copy all my stories</button>' : '') + '</div>' +
       (about.length ? fold('My answers about me', String(about.length), '<ol class="rows2">' + about.map(function (x) { return '<li><a ' + to('q=' + x.pid) + '><span class="t"><b>' + esc(S.name(S.kindOf(x.pid) || { id: '', ask: x.name })) + '</b><small class="res">' + esc(x.s || x.text || x.a || x.t || x.r) + '</small></span></a></li>'; }).join('') + '</ol>') : '') +
-      (l.length || about.length ? '<p class="muted small">They are only in this browser. Copy them now and then, and keep the copy.</p>' : ''));
+      (l.length || about.length ? (window.Sync ? '' : '<p class="muted small">They are only in this browser. Copy them now and then, and keep the copy.</p>') : ''));
     if ($('all')) $('all').onclick = function () {
       P.copyText('My interview stories, ' + P.today() + '\n\n' + l.concat(about).map(function (x) {
         var q = x.pid && S.kindOf(x.pid) ? S.question(x.pid, ROLE) : S.question(S.lead('proudest', ROLE), ROLE);

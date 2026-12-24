@@ -1,7 +1,7 @@
 // The page for the last 10 minutes before an interview (brief.html): one screen, or one printed page.
 //   brief.html?card=<id> or job=<family>, with kind= and time=, or mix=<name>. An address without a plan shows the plan opened last.
 // The parts are drawn by functions from data to HTML (window.BriefPage), which tests/brief-test.js runs without a browser.
-// The stories are read from this device's storage and are only shown: nothing is sent.
+// The stories are read from this device's storage and are only shown: this page sends nothing of them.
 (function () {
   'use strict';
   var TOP = 6, AGAIN = 5, STORIES = 5, WORDS = 12;

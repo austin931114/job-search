@@ -2,7 +2,8 @@
 //
 // The role comes from the address (?role=support) or, when the address has none, from the last role picked.
 // role=all shows every role's items. Each page asks ready() for the kinds of data it needs; data/files.js
-// lists the files of each kind. Progress is saved in this browser only (localStorage, key prepSite.v1).
+// lists the files of each kind. Progress is saved in this browser (localStorage, key prepSite.v1), and through
+// node serve.js on every device (sync.js).
 // The first time a page runs, progress saved by the old one-role pages is copied in (see migrate()).
 // Opened through node serve.js, the pages send each answer to that server's /api/answers (see record()); nothing goes
 // anywhere else. Video thumbnails load from YouTube's image server when shown.
@@ -15,7 +16,8 @@
   function read(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
   function load() { return read(KEY) || {}; }
   function save(state) { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* storage may be blocked */ } }
-  function update(fn) { var s = load(); fn(s); save(s); return s; }
+  // A change goes to the other devices a moment later (sync.js).
+  function update(fn) { var s = load(); fn(s); save(s); if (window.Sync) window.Sync.soon(); return s; }
 
   // ------------------------------------------------------------ text helpers
   function esc(s) {
@@ -584,9 +586,13 @@
       if (!window.DATA_FILES) { report(['data/files.js']); indexRoles(); fn(R); return; }
       var need = opts.need || [];
       fetchFiles(kinds(['base'].concat(need, opts.gloss && !opts.more && need.indexOf('terms') < 0 ? ['terms'] : [])), function () {
-        if (!indexed) { indexed = true; indexRoles(); migrate(); flush(); }
-        fetchFiles(opts.more ? opts.more(R) || [] : [], finish);
+        if (indexed) { more(); return; }
+        indexed = true; migrate();
+        function on() { indexRoles(); flush(); more(); }
+        // What other devices changed is here before the page draws.
+        if (served()) fetchFiles(['sync.js'], function () { if (window.Sync) window.Sync.start(on); else on(); }); else on();
       });
+      function more() { fetchFiles(opts.more ? opts.more(R) || [] : [], finish); }
       function finish() {
         if (opts.gloss) {
           // Term cards for this role first, then terms of other roles on this role's topics.

@@ -9,6 +9,9 @@
 // track folders listed in OLD. Everything else (.git, serve.js, README.md, research, private) is 404.
 // The pages also send each answer to /api/answers, which appends it to private/answers.jsonl on this computer
 // (git-ignored), so the laptop and an iPad share one record. GET /api/answers returns that log.
+// They send the plan, the stories and the drafts to /api/state the same way (site/sync.js), which keeps them in private/state.json. A
+// text that another device replaced is kept in private/state-history.jsonl.
+// With RESTART=1 the server ends when this file changes, so that a service such as launchd starts the new version.
 // It needs no packages.
 'use strict';
 const http = require('http');
@@ -74,6 +77,8 @@ const REQUIRED = ['uid', 'at', 'role', 'kind'];
 // Loopback and private network addresses (IPv4 and IPv6), with or without the ::ffff: prefix.
 function privateAddress(a) {
   a = String(a || '').replace(/^::ffff:/, '');
+  // 100.64.0.0/10 is Tailscale, a private network between the owner's own devices.
+  if (/^100\.(6[4-9]|[7-9]\d|1[01]\d|12[0-7])\./.test(a)) return true;
   return a === '::1' || /^127\./.test(a) || /^10\./.test(a) || /^192\.168\./.test(a) || /^172\.(1[6-9]|2\d|3[01])\./.test(a) ||
     /^f[cd][0-9a-f]{2}:/i.test(a) || /^fe80:/i.test(a);
 }
@@ -91,6 +96,11 @@ function loadKnown() {
   } catch (e) { /* no log yet */ }
   return known;
 }
+// A page of another site can give its own name this computer's address. So the name in the request has to be one of this computer.
+function ownName(host) {
+  const h = String(host || '').replace(/:\d+$/, '').toLowerCase();
+  return /^\[[0-9a-f:.]+\]$/.test(h) || /^\d+\.\d+\.\d+\.\d+$/.test(h) || /^[a-z0-9-]+(\.(local|lan|home|home\.arpa))?$/.test(h) || /^[a-z0-9-]+\.[a-z0-9-]+\.ts\.net$/.test(h);
+}
 function json(res, code, obj) {
   res.writeHead(code, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' });
   res.end(JSON.stringify(obj));
@@ -107,6 +117,7 @@ function clean(e) {
 }
 function api(req, res) {
   if (!privateAddress(req.socket.remoteAddress)) return json(res, 403, { error: 'Only this computer and the private network may use the answer log.' });
+  if (!ownName(req.headers.host)) return json(res, 403, { error: 'Open the site at the address of this computer.' });
   if (req.method === 'GET' || req.method === 'HEAD') {
     fs.readFile(ANSWERS, (err, buf) => {
       res.writeHead(200, { 'Content-Type': 'application/x-ndjson; charset=utf-8', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' });
@@ -153,11 +164,73 @@ function api(req, res) {
   });
 }
 
+// ---------------------------------------------------------------- the state of all devices (POST /api/state)
+// { id, since, changes: [{ p: path, at: ms, v: value }] } -> { id, rev, changes } with every part that changed after since. A change
+// without v takes its part away. For one part the later time wins. private/state.json: { id, rev, parts: { path: { at, r, v } } }.
+const STATE = process.env.STATE_FILE || path.join(path.dirname(ANSWERS), 'state.json'), HISTORY = path.join(path.dirname(STATE), 'state-history.jsonl');
+const MAX_STATE = 8 * 1024 * 1024;
+function goodPath(p) {
+  if (typeof p !== 'string' || p.length > 600) return false;
+  try { const l = JSON.parse(p); return Array.isArray(l) && l.length > 0 && l.length < 12 && l.every((x) => typeof x === 'string' && !/^(__proto__|constructor|prototype)$/.test(x)) && JSON.stringify(l) === p; } catch (e) { return false; }
+}
+function readState() {
+  let s;
+  try { s = JSON.parse(fs.readFileSync(STATE, 'utf8')); } catch (e) {
+    // A file that is there and cannot be read is never replaced by an empty one.
+    if (e.code !== 'ENOENT') throw e;
+    s = { id: require('crypto').randomBytes(8).toString('hex'), rev: 0, parts: {} };
+  }
+  s.parts = Object.assign(Object.create(null), s.parts);
+  return s;
+}
+// merge(s, changes, now): changes s and gives the values that lost: [{ p, at, v }].
+function merge(s, changes, now) {
+  const lost = [];
+  for (const c of changes) {
+    const old = s.parts[c.p], at = Math.min(c.at, now), has = 'v' in c;
+    if (old && ('v' in old) === has && JSON.stringify(old.v) === JSON.stringify(c.v)) continue;
+    if (old && old.at > at || old && at === 1) { if (has) lost.push({ p: c.p, at, v: c.v }); continue; }
+    if (old && 'v' in old) lost.push({ p: c.p, at: old.at, v: old.v });
+    s.parts[c.p] = has ? { at, r: ++s.rev, v: c.v } : { at, r: ++s.rev };
+  }
+  return lost;
+}
+function apiState(req, res) {
+  if (!privateAddress(req.socket.remoteAddress)) return json(res, 403, { error: 'Only this computer and the private network may use this.' });
+  if (!ownName(req.headers.host)) return json(res, 403, { error: 'Open the site at the address of this computer.' });
+  if (req.method !== 'POST') { res.setHeader('Allow', 'POST'); return json(res, 405, { error: 'Method not allowed' }); }
+  if (!/^application\/json\b/i.test(req.headers['content-type'] || '')) return json(res, 415, { error: 'Send application/json.' });
+  if (req.headers.origin && req.headers.origin !== 'http://' + req.headers.host) return json(res, 403, { error: 'Cross-site request refused.' });
+  if (!logIgnored()) return json(res, 500, { error: 'private/ is not in .gitignore, so nothing is written.' });
+  let size = 0, chunks = [], over = false;
+  req.on('data', (c) => { if (over) return; size += c.length; if (size > MAX_STATE) { over = true; res.setHeader('Connection', 'close'); return json(res, 413, { error: 'Too large.' }); } chunks.push(c); });
+  req.on('end', () => {
+    if (over) return;
+    let b;
+    try { b = JSON.parse(Buffer.concat(chunks).toString('utf8')); } catch (e) { return json(res, 400, { error: 'Not JSON.' }); }
+    const now = Date.now(), ok = b && Array.isArray(b.changes) && b.changes.every((c) => c && goodPath(c.p) && Number.isFinite(c.at) && c.at > 0);
+    if (!ok) return json(res, 400, { error: 'A change has a missing or invalid field.' });
+    try {
+      const s = readState(), rev = s.rev, fresh = !fs.existsSync(STATE), same = b.id === s.id, lost = same || !b.id ? merge(s, b.changes, now) : [];
+      if (s.rev !== rev || fresh) {
+        fs.mkdirSync(path.dirname(STATE), { recursive: true });
+        fs.writeFileSync(STATE + '.new', JSON.stringify(s)); fs.renameSync(STATE + '.new', STATE);
+      }
+      // Texts that the learner wrote are never lost, even when two devices changed the same one.
+      const keep = lost.filter((x) => typeof x.v === 'string' && x.v.trim().length > 1 && /^\["(beh|behOld|scen)"/.test(x.p));
+      if (keep.length) fs.appendFileSync(HISTORY, keep.map((x) => JSON.stringify(Object.assign({ saved: new Date(now).toISOString() }, x))).join('\n') + '\n');
+      const since = same ? Number(b.since) || 0 : 0;
+      json(res, 200, { id: s.id, rev: s.rev, changes: Object.keys(s.parts).filter((p) => s.parts[p].r > since).map((p) => ('v' in s.parts[p] ? { p, v: s.parts[p].v } : { p })) });
+    } catch (e) { console.error('State: ' + e.message); json(res, 500, { error: 'Cannot read or write the state.' }); }
+  });
+}
+
 const seen = new Set();
 const server = http.createServer((req, res) => {
   let rel, query;
   try { const u = new URL(req.url, 'http://localhost'); rel = decodeURIComponent(u.pathname); query = u.search; } catch (e) { return send(res, 400, 'Bad request'); }
   if (rel === '/api/answers') return api(req, res);
+  if (rel === '/api/state') return apiState(req, res);
   if (req.method !== 'GET' && req.method !== 'HEAD') return send(res, 405, 'Method not allowed');
   // An address without its last slash, such as /site, goes to the folder's page.
   if (rel === '/' + SITE || OLD.indexOf(rel.slice(1)) >= 0) { res.writeHead(302, { Location: rel + '/' + query, 'Cache-Control': 'no-cache' }); return res.end(); }
@@ -188,6 +261,7 @@ const server = http.createServer((req, res) => {
 // the same fields. Only node serve.js starts the server.
 module.exports = { clean };
 if (require.main === module) {
+  if (process.env.RESTART === '1') fs.watchFile(__filename, { interval: 5000 }, () => { console.log('serve.js changed: starting again.'); process.exit(0); });
   server.on('error', (e) => {
     const busy = e.code === 'EADDRINUSE' || e.code === 'EACCES';
     console.error(busy ? 'Port ' + port + ' is in use or reserved by Windows. Try another one: node serve.js ' + (port + 1) : e.message);

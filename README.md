@@ -111,6 +111,7 @@ The old folders now hold only small pages with the old file names, which open th
 | `site/search.js`, `site/data/search.js` | The menu search and its index, written by `tools/build-search.js` |
 | `site/map.js` | Reads the map and the job families for all pages: links, ticks and times |
 | `site/old-links.js`, `site/data/moved.js` | Where each old address leads now, and which question took the place of a repeated one. `tests/links-test.js` checks every link inside the site |
+| `site/sync.js` | The same plan, stories, drafts and settings on every device, through `serve.js` |
 | `site/marks.js` | Highlights and Important marks. They are entries of the answer log, so they go to every device that uses `serve.js` |
 | `site/data/plans.js`, `site/plan.js` | The short plans: how much fits in 1 hour, 4 hours, 1 day and 2 days, and the code that packs a round into timed blocks |
 | `site/data/cards.js` | The employer cards, written by `tools/card-digest.js` from `career-data/interview-prep/`. Don't edit it by hand |
@@ -166,6 +167,10 @@ node serve.js
 It prints an address such as `http://192.168.68.52:8080`. Open it on the other device. Press Ctrl+C to stop. `node serve.js 8081` uses another port.
 
 While it runs, anyone on the same network can open the pages, so use it on a network you trust. It serves only the top-level `index.html`, the `site` folder and the redirect pages of the old folders, read-only. Everything else, including `.git`, `serve.js`, `README.md`, `research/`, `tests/` and `private/`, returns 404.
+
+**The same on every device.** Opened through `serve.js`, the pages keep one state for all devices: ratings, missed questions, highlights and Important marks in `private/answers.jsonl`, and plans, stories, drafts and settings in `private/state.json` (`site/sync.js`, `POST /api/state`). A page takes over what other devices changed when it opens. When two devices changed the same text, the later one counts, and the other one is kept in `private/state-history.jsonl`. A device without a connection keeps its changes and sends them later. Devices of the same Tailscale network can use it from anywhere.
+
+**Always on (macOS).** A LaunchAgent in `~/Library/LaunchAgents` can start the server at login: run `node serve.js` with the variable `RESTART=1` and the key `KeepAlive`. Then the server also starts again by itself when `serve.js` changes. Use the name of the computer as the address, such as `http://my-mac.local:8080`, because its number can change.
 
 ### The answer log
 

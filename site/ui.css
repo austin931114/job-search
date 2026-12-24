@@ -69,6 +69,10 @@ body:has(.dock) .toast { bottom: calc(5.75rem + env(safe-area-inset-bottom)); }
 @media (prefers-reduced-motion: reduce) { .toast, .toast.on { transform: translate(-50%, 0); } .hlpop { transform: none; } }
 @media print { .toast, .hlpop, .tools, .penhint { display: none; } }
 
+/* Another device changed something while this page was open (sync.js). */
+.newsbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 1rem; padding: 0.15rem 1rem; background: var(--accent-soft); font-size: 0.94rem; }
+.newsbar button { min-height: 44px; padding: 0 0.6rem; border: 0; background: none; color: var(--accent); font-weight: 600; }
+
 /* A part that stays closed until it is wanted. Every page: no margin, padding or indent of its own is needed. */
 details.fold { margin: 0; border-top: 1px solid var(--hair); }
 details.fold > summary { display: flex; align-items: center; gap: 0.6rem; min-height: 52px; margin: 0; padding: 0.45rem 0; text-indent: 0; line-height: 1.35; cursor: pointer; font-weight: 600; list-style: none; }
