@@ -46,6 +46,7 @@ export const STEPS = {
   contract: -0.2,
   remoteUnclear: -0.2,
   officeElsewhere: -0.4, // the board says remote, the text says on site in another city
+  officeDays: -0.8, //    the board says remote, the text asks for days in an office
   quota: -0.3,
   facilities: -0.6, //    generators, cooling and wiring, or a builder's project manager
   titleTool: -0.5, //     the title is about one tool that is not in cv.md
@@ -112,6 +113,10 @@ const UNNAMED_EMPLOYER = /^(?:jobgether|weekday(?: ai)?|lensa|talentify|crossing
 // Life insurance agencies that post sales jobs under customer service titles.
 const INSURANCE_SALES = /\b(?:globe life|american income(?: life)?|AIL|AO (?:platinum|globe|garcia)|spade recruiting)\b/i;
 
+// Common words of French, German, Spanish, Portuguese, Dutch and Italian.
+const FOREIGN_WORDS = /(?<![\p{L}])(?:und|der|die|das|mit|für|ist|wir|nous|vous|avec|pour|dans|les|des|une|para|con|los|las|una|que|del|het|een|voor|com|uma|não|você|della|sono|per i)(?![\p{L}])/giu;
+const notEnglish = (text) => { const t = String(text ?? '').slice(0, 4000), words = t.split(/\s+/).length; return words > 80 && (t.match(FOREIGN_WORDS) ?? []).length / words > 0.08; };
+
 // ── Places ──────────────────────────────────────────────────────────
 
 const HOME = /\b(?:aldie|chantilly|centreville|south riding|ashburn|sterling|dulles|herndon|reston|leesburg|manassas(?: park)?|gainesville|haymarket|bristow|fairfax|tysons(?: corner)?|mclean|vienna|loudoun|northern virginia|arlington|alexandria|falls church|springfield|annandale|burke|lorton|fort belvoir|merrifield|oakton|great falls|woodbridge|dumfries|prince william|rosslyn|ballston|crystal city|national landing|pentagon city|purcellville|lansdowne|brambleton|northern va|nova)\b/i;
@@ -126,6 +131,16 @@ export function statesIn(text) {
   return found;
 }
 const ABROAD = /\b(?:canada|ontario|toronto|vancouver|montreal|quebec|united kingdom|uk|london|ireland|dublin|germany|berlin|munich|france|paris|spain|madrid|barcelona|portugal|lisbon|poland|warsaw|netherlands|amsterdam|sweden|stockholm|india|bengaluru|bangalore|hyderabad|pune|mumbai|singapore|malaysia|philippines|manila|indonesia|japan|tokyo|korea|seoul|china|shanghai|beijing|taiwan|taipei|hong kong|australia|sydney|melbourne|new zealand|brazil|são paulo|sao paulo|mexico|argentina|colombia|bogot[aá]|costa rica|chile|israel|tel aviv|uae|dubai|saudi|egypt|nigeria|kenya|south africa|emea|apac|latam|europe|romania|bulgaria|ukraine|turkey|vietnam|thailand|serbia|switzerland|zurich|austria|belgium|denmark|norway|finland|czech|prague|greece|hungary|italy|estonia|latvia|lithuania|pakistan|karachi|lahore|islamabad|bangladesh|sri lanka|nepal|brunei|m[üu]nchen|hamburg|cologne|baden|frankfurt|lyon|krakow|kraków|bucharest|sofia|belgrade|kyiv|lviv|uruguay|peru|lima|ecuador|guatemala|puerto rico|cuauht[ée]moc|guadalajara|monterrey|buenos aires|santiago|qatar|doha|riyadh|bahrain|jordan|morocco|ghana|accra|lagos|nairobi|cape town|johannesburg|osaka|chennai|delhi|gurgaon|gurugram|noida|kolkata|ahmedabad|edinburgh|manchester|cambridge, uk|calgary|ottawa|alberta|british columbia|nova scotia|manitoba|brisbane|perth|auckland|cyprus|malta|luxembourg|iceland|croatia|slovenia|slovakia|kazakhstan|georgia \(country\)|armenia|kr|jp|sg)\b/i;
+// Every country name, for location lines and for "based in ...". Left out: names that mean something else in the US.
+const REGION_NAMES = new Intl.DisplayNames(['en'], { type: 'region' });
+const COUNTRY_LIST = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].flatMap((a) => [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map((b) => a + b))
+  .map((c) => { const n = REGION_NAMES.of(c); return n === c ? null : n.toLowerCase(); })
+  .filter((n) => n && /^[a-z .'-]{4,}$/.test(n) && !/united states|^u\.s|georgia|jersey|jordan|guam|puerto rico|outlying|unknown|chad|guernsey|world|pseudo|european union|mali$/.test(n));
+const FOREIGN_CITY = 'milan|milano|kaunas|vilnius|riga|tallinn|colombo|bangkok|hanoi|ho chi minh|kuala lumpur|jakarta|cebu|makati|taguig|tashkent|almaty|tbilisi|yerevan|minsk|wroc[lł]aw|gda[nń]sk|pozna[nń]|katowice|brno|bratislava|budapest|porto|malaga|m[aá]laga|geneva|basel|lausanne|brussels|antwerp|rotterdam|utrecht|eindhoven|copenhagen|oslo|helsinki|gothenburg|malm[oö]|leeds|glasgow|belfast|galway|zagreb|ljubljana|skopje|sarajevo|istanbul|ankara|cairo|casablanca|tunis|kampala|kigali|amman|beirut|abu dhabi|jeddah|dhaka|kathmandu|jaipur|indore|kochi|coimbatore|medell[ií]n|quito|montevideo|santo domingo|rio de janeiro|belo horizonte|curitiba|recife|shenzhen|guangzhou|hangzhou|suzhou|busan|kyoto|hsinchu|kaohsiung|adelaide|canberra|wellington|christchurch|winnipeg|mississauga|kitchener|markham';
+const ABROAD_MORE = new RegExp(`\\b(?:${COUNTRY_LIST.join('|')}|${FOREIGN_CITY})\\b`, 'i');
+const US_CITY = 'nyc|manhattan|brooklyn|san francisco|sf|(?:sf )?bay area|silicon valley|palo alto|mountain view|menlo park|san mateo|sunnyvale|santa clara|san jose|oakland|redwood city|los angeles|santa monica|culver city|irvine|san diego|sacramento|seattle|bellevue|redmond|portland|denver|boulder|salt lake city|lehi|phoenix|scottsdale|tempe|tucson|las vegas|austin|dallas(?:[- ]fort worth)?|fort worth|plano|houston|san antonio|chicago|milwaukee|minneapolis|st\\.? louis|kansas city|omaha|detroit|ann arbor|cleveland|columbus|cincinnati|indianapolis|pittsburgh|philadelphia|boston|baltimore|nashville|memphis|louisville|atlanta|charlotte|raleigh|durham|charleston|jacksonville|orlando|tampa|miami|fort lauderdale|new orleans|birmingham|huntsville|oklahoma city|tulsa|boise|albuquerque|honolulu';
+const TOWN_KNOWN = new RegExp(`^(?:greater )?(?:${US_CITY})(?: (?:metro(?:politan)?(?: area)?|area|office|hq|hub))?$`, 'i');
+const TITLE_TOWN = new RegExp(`[-–,(|]\\s*(?:greater )?(${US_CITY})(?: (?:metro(?:politan)?(?: area)?|area|region|territory))?\\s*\\)?\\s*$`, 'i');
 const US = /\b(?:united states|usa|u\.s\.a?\.?|us|north america|americas|nationwide|anywhere)\b/i;
 const REMOTE = /\b(?:remote|work from home|wfh|home[- ]based|telework|virtual|anywhere|distributed)\b/i;
 
@@ -135,7 +150,7 @@ const TITLE_REGION = /(?:[-–,|(]|\b)\s*(west coast|north ?west|south ?west|mid
 function officeElsewhere(segs, parts, text) {
   const towns = segs.filter((x, i) => parts[i] instanceof Set || parts[i] === 'townUS').map((x) => x.split(',')[0].replace(/\b(?:remote|hybrid|hub|office|or|us|usa)\b|[^a-z .]/gi, ' ').replace(/\s+/g, ' ').trim()).filter((x) => x.length > 3 && (x === 'New York' || !Object.values(STATES).includes(x)));
   for (const town of new Set(towns)) {
-    const t = town.replace(/[.*+?^${}()|[\]\\]/g, '');
+    const t = town.replace(/[.*+?^${}()|[\]\\]/g, '').replace(/^new york(?: city)?$/i, '(?:new york(?: city)?|nyc)').replace(/^san francisco$/i, '(?:san francisco|sf)');
     const m = new RegExp(`\\b(?:on-?site|onsite|hybrid|in[- ]office|in[- ]person|relocat\\w+)\\b[^.\\n]{0,110}\\b${t}\\b|\\b${t}\\b[^.\\n]{0,60}\\b(?:on-?site|onsite|hybrid|in[- ]office|in[- ]person)\\b`, 'i').exec(text);
     // "Hybrid in Dallas or remote" leaves the choice.
     if (m && !/\bremote/i.test(text.slice(Math.max(0, m.index - 60), m.index + m[0].length + 60))) return town;
@@ -169,9 +184,9 @@ function segmentPlace(seg) {
   const here = HOME.test(seg);
   if (states.has('VA') && (here || (states.size === 1 && !OTHER_VIRGINIA.test(seg)))) return 'home';
   if (states.size) return states;
-  if (ABROAD.test(seg) && !US.test(seg)) return 'abroad';
+  if ((ABROAD.test(seg) || ABROAD_MORE.test(seg)) && !US.test(seg)) return 'abroad';
   if (here) return SHARED_TOWN.test(seg) ? 'town' : 'home';
-  if (TOWN_US.test(seg.trim())) return 'townUS';
+  if (TOWN_US.test(seg.trim()) || TOWN_KNOWN.test(seg.trim())) return 'townUS';
   if (US.test(seg)) return 'us';
   return REMOTE.test(seg) ? 'remote' : 'unclear';
 }
@@ -186,17 +201,26 @@ const westOnly = (text) => { for (const m of text.matchAll(ZONES)) if (!/\b(?:ES
 const SAYS_US = /\b(?:united states|u\.s\.|usa|us[- ](?:based|citizens?|residents?|only|remote|time)|(?:in|within|across|throughout) the us|401\s?\(?k\)?|w-?2\b|e-verify|equal opportunity|eastern time|pacific time|central time|\b(?:EST|CST|PST|EDT|PDT)\b|medical, dental|dental,? (?:and )?vision|fmla|all 50 states)/i;
 const SAYS_ABROAD = /\b(?:latam|latin america|rrsp|cad\b|canadian|eu[- ]based|within the eu|european union|cet\b|cest\b|gmt|ltda|nigeria|philippines|colombia|argentina|brazil|portugal|spain|poland|india|ontario|british columbia|quebec|alberta)\b/i;
 
+// "Candidates based out of Argentina", "open to people living in Poland".
+const BASED_IN = new RegExp(`\\b(?:candidates?|applicants?|people|professionals|talent|open(?: only)? to|position|role)\\b[^.\\n]{0,60}\\b(?:based|located|living|residing)\\s+(?:out of|in|from)\\s+(?:the\\s+)?(${COUNTRY_LIST.join('|')}|latam|latin america)\\b[^.\\n]{0,60}`, 'i');
+// "3 days a week in our office", "work from our Kaunas office 3 days per week".
+const DAYS = '(?:[2-5]|two|three|four|five)(?:\\s*(?:\\+|(?:-|–|to)\\s*[2-5]))?\\s*days?\\s*(?:a|per|each|every|\\/)\\s*week';
+const OFFICE = '(?:office|on-?site|in[- ]person)';
+const OFFICE_DAYS = new RegExp(`\\b${DAYS}\\b[^.\\n]{0,50}\\b${OFFICE}\\b|\\b${OFFICE}\\b[^.\\n]{0,50}\\b${DAYS}\\b`, 'i');
+
 // Where the job may be done: { ok: true | false | null, why }. null = not clear.
 export function checkPlace({ title = '', location = '', text = '' }) {
   const loc = String(location).trim();
   const where = `${loc} ${title}`;
   const segs = loc.split(/\s*(?:;|·|\||\n|\s\/\s|\bor\b|•)\s*/i).map((p) => p.trim()).filter(Boolean);
-  const parts = segs.map(segmentPlace);
+  let parts = segs.map(segmentPlace);
+  if (parts.includes('abroad') && !US.test(loc)) parts = parts.map((p, i) => (/^georgia$/i.test(segs[i]) ? 'abroad' : p));
   const stateParts = parts.filter((p) => p instanceof Set);
   const locStates = new Set(stateParts.flatMap((p) => [...p]));
   if (ABROAD_TITLE.test(title) && !US.test(title)) return { ok: false, why: `the title says ${ABROAD_TITLE.exec(title)[0]}` };
   const titled = statesIn(title);
-  const titleElsewhere = titled.size && !titled.has('VA') && !titled.has('DC') && !REMOTE.test(title) ? [...titled].slice(0, 3).join(', ') : null;
+  const titleTown = !REMOTE.test(title) && TITLE_TOWN.exec(title);
+  const titleElsewhere = titleTown ? titleTown[1] : titled.size && !titled.has('VA') && !titled.has('DC') && !REMOTE.test(title) ? [...titled].slice(0, 3).join(', ') : null;
   const names = [...locStates].slice(0, 4).join(', ');
   // "Vienna, Austria · Vienna" and "Springfield, OH · Springfield" are not here.
   const elsewhere = (town) => segs.some((x, i) => new RegExp(`\\b${town}\\b`, 'i').test(x) && (parts[i] instanceof Set || parts[i] === 'abroad'));
@@ -216,6 +240,8 @@ export function checkPlace({ title = '', location = '', text = '' }) {
     if (s.size >= 3 && !s.has('VA') && !/not (?:able|eligible|hiring|available)|except|exclud|cannot|unable|pay (?:range|transparen)|salary|compensation|\$\s?\d/i.test(text.slice(Math.max(0, m.index - 120), m.index + m[0].length))) return { ok: false, why: `state list without Virginia (${s.size} states)` };
   }
   const sure = parts.includes('home') || !text || /\b(?:virginia|VA|DMV|washington,? d\.?c|DC (?:area|metro))\b/.test(`${title}\n${text}`) || /\bvirginia\b/i.test(text);
+  const only = BASED_IN.exec(text);
+  if (only && !US.test(only[0]) && !home) return { ok: false, why: `only in ${only[1].replace(/\b[a-z]/g, (c) => c.toUpperCase())}` };
   if (home && !sure && !remoteWord) return { ok: null, why: `${loc.slice(0, 30)}, state not stated`, office: true };
   if (home && sure) return { ok: true, why: remoteWord ? 'Virginia or remote' : 'Northern Virginia', home: true };
   if (remoteWord && excludesVirginia(text)) return { ok: false, why: 'does not hire in Virginia' };
@@ -228,11 +254,15 @@ export function checkPlace({ title = '', location = '', text = '' }) {
       if (stateParts.length >= 2) return { ok: false, why: `remote only in ${names}` };
       return /\b(?:remote)\b[^.\n]{0,60}\b(?:united states|u\.?s\.?|anywhere|nationwide)\b/i.test(text) ? { ok: true, why: 'remote US' } : { ok: null, why: `remote, but listed under ${names}` };
     }
+    const days = OFFICE_DAYS.exec(text);
+    if (days && !/\bremote|\bif you\b|\boptional\b|\blocal\b|\bnear\b|\bwithin \d+|\bcommut|\boutside\b/i.test(`${loc} ${text.slice(Math.max(0, days.index - 120), days.index + days[0].length + 80)}`.replace(/^[^a-z]*remote\b|·\s*remote\b/gi, ''))) return { ok: null, why: 'remote label, but the text asks for office days', days: true };
     const office = officeElsewhere(segs, parts, text);
     if (office) return { ok: null, why: `remote label, but the text asks for on-site work in ${office}`, office: true };
     if (titleElsewhere) return { ok: null, why: `remote label, but the title says ${titleElsewhere}`, office: true };
     const side = TITLE_REGION.exec(title);
     if (side && !/\beast/i.test(title)) return { ok: null, why: `the title says ${side[1]}` };
+    const unknown = parts.indexOf('unclear');
+    if (unknown >= 0 && !US.test(loc) && !parts.includes('townUS') && !stateParts.length && /^[A-Z]/.test(segs[unknown]) && !/\b(?:HQ|headquarters|office|team|hybrid|flexible|field)\b/i.test(segs[unknown]) && !SAYS_US.test(text)) return { ok: null, why: `remote label, but listed in ${segs[unknown].slice(0, 30)}`, office: true };
     if (!wide || !US.test(loc) || parts.includes('abroad')) {
       const us = SAYS_US.test(text), abroad = SAYS_ABROAD.exec(text);
       if (!us && !stateParts.length && !US.test(loc) && text) return abroad ? { ok: null, why: `remote, but the text points to ${abroad[0]}`, office: true } : { ok: null, why: 'remote, country not stated' };
@@ -275,6 +305,14 @@ export function payRanges(text) {
 // The range that applies here: one that names Virginia or DC, else the lowest one.
 export function payHere(text) {
   let all = payRanges(text);
+  if (!all.length) {
+    // "The wage is $23.55 per hour", "Salary: $49,000".
+    const m = /\b(?:salary|wage|pay(?: rate)?|compensation|hourly rate)\b[^.\n$]{0,60}\$\s?(\d{1,3}(?:,\d{3})+|\d{2,3}(?:\.\d{1,2})?)\s?([kK])?(?=([^\n]{0,30}))/i.exec(text ?? '');
+    let v = m ? num(m[1], m[2]) : 0;
+    const hourly = v >= 12 && v < 400 && /\b(?:hour|hourly|hr)\b/i.test(m[0] + m[3]);
+    if (hourly) v *= 2080;
+    if (v >= 25_000 && v <= 400_000 && !/\b(?:bonus|ote|commission|on[- ]target|up to|equity|stipend|budget)\b/i.test(m[0] + m[3])) all = [{ lo: v, hi: v, hourly, ote: false, near: m[0] }];
+  }
   if (!all.length && String(text ?? '').length < 200) {
     // The pay field of a board may hold one amount only: "$300K".
     const one = /\$\s?(\d{1,3}(?:,\d{3})+|\d{2,3}(?:\.\d)?)\s?([kK])?/.exec(text ?? '');
@@ -291,14 +329,19 @@ export function payHere(text) {
 
 // ── Years ───────────────────────────────────────────────────────────
 
-// The lowest number of years a posting requires, from career-ops' reader (jd-years.mjs).
+const OWN_YEARS = /\b(?:we|we've|our|us|company|firm|founded|built on|team of|combined|serving|in business)\b[^.\n]{0,70}\d+\s*\+?\s*years?|\d+\s*\+?\s*years?[^.\n]{0,30}\b(?:serving|servicing|helping|delivering|in business)\b/i;
+// The number of years a posting requires, from career-ops' reader (jd-years.mjs).
 // That reader calls "6+ years of data work, ideally on BigQuery" preferred. There the years
 // are required and only the detail after the comma is a wish, so this counts them.
 export function yearsNeeded(parsed) {
   if (!parsed) return null;
-  if (parsed.min !== null && parsed.min !== undefined) return { min: parsed.min, display: String(parsed.display) };
+  if (parsed.min !== null && parsed.min !== undefined) {
+    // "8+ years of analysis, 3+ years of healthcare" asks for 8. "Built on over 20 years of experience" is about the employer.
+    const all = (parsed.mentions ?? []).filter((m) => m.kind === 'required' && m.scope === 'overall' && !m.degreeAlt && m.floor <= 15 && !OWN_YEARS.test(m.quote)).map((m) => m.floor);
+    return { min: Math.max(parsed.min, ...all), display: String(parsed.display) };
+  }
   const asked = (parsed.mentions ?? []).filter((m) => m.kind === 'preferred' && m.floor
-    && /\d\s*\+?\s*years?\b[^.]*?[,;]\s*(?:and\s+|but\s+)?(?:ideally|preferably)\b/i.test(m.quote)
+    && /\d\s*\+?\s*years?\b[^.]*?(?:[,;]\s*(?:and\s+|but\s+)?|\s)(?:ideally|preferably)\b/i.test(m.quote)
     && !/\b(?:preferred|preferably|ideally|nice to have|bonus|plus)\b[^.]{0,60}\d\s*\+?\s*years?\b/i.test(m.quote));
   if (!asked.length) return null;
   const min = Math.min(...asked.map((m) => m.floor));
@@ -362,7 +405,8 @@ export function checkJob(job, extra = {}) {
   // Employer, field, language
   if (UNNAMED_EMPLOYER.test(job.company ?? '')) stops.push('employer not named');
   if (INSURANCE_SALES.test(job.company ?? '')) stops.push('insurance sales');
-  if (LANGUAGE_TITLE.test(title)) stops.push(`language: ${LANGUAGE_TITLE.exec(title)[0]}`);
+  if (notEnglish(text)) stops.push('language: the posting is not in English');
+  else if (LANGUAGE_TITLE.test(title)) stops.push(`language: ${LANGUAGE_TITLE.exec(title)[0]}`);
   else if (LANGUAGE_NEEDED.test(text)) stops.push('another language required');
   // Title group
   const core = CORE.test(title), near = NEAR.test(title);
@@ -384,7 +428,7 @@ export function checkJob(job, extra = {}) {
   const place = checkPlace({ title, location: job.location, text });
   facts.place = place.why;
   if (place.ok === false) stops.push(`place: ${place.why}`);
-  else if (place.ok === null) step(place.office ? 'officeElsewhere' : 'remoteUnclear', place.why);
+  else if (place.ok === null) step(place.days ? 'officeDays' : place.office ? 'officeElsewhere' : 'remoteUnclear', place.why);
   // Pay
   const pay = payHere(job.pay) ?? payHere(text);
   if (pay) {

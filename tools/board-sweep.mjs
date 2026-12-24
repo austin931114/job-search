@@ -198,7 +198,7 @@ async function main() {
     .filter(([key, j]) => !seen.has(key) && !(j.posted && Date.parse(today) - Date.parse(j.posted) > maxAge * DAY) && !scan.findBlacklistEntry(blacklist, j.company, j.url)).map(([, j]) => j);
   log(`${found.length} jobs pass on title and place, ${fresh.length} of them are new`);
   const whole = new Map(fresh.filter((j) => j.posting).map((j) => [j.url, j.posting]));
-  const reader = openReader();
+  const reader = openReader({ cacheMs: 7 * DAY }); // a job that waits for a later run is not opened again
   const results = await screen(fresh.map(({ posting, ...j }) => j), { records, today, log, reader: { read: async (url) => whole.get(url) ?? reader.read(url) } });
   report(results);
   const now = bestFirst(results, opts.add);

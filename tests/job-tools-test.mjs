@@ -31,7 +31,9 @@ for (const [location, text, ok] of [
   ['Richmond, VA', '', false], ['Springfield, OH', '', false], ['Austin, TX', '', false], ['Vienna, Austria', '', false], ['Remote - Canada', '', false], ['London, United Kingdom · Remote', '', false], ['Tel Aviv, Israel · Remote', '', false],
   ['Remote', 'We can hire in all states except Alaska, Virginia and Hawaii.', false], ['Remote - US', 'You must live in California or Oregon.', false], ['United States', 'Candidates must be located in PST, MST or CST.', false],
   ['Remote - US', 'Candidates must be located in the EST or CST time zone.', true], ['Remote', 'Our US team offers 401(k) and dental.', true], ['Remote', 'We work across Europe, CET hours.', null], ['Remote', 'Join us.', null],
-  ['Austin, United States', '', false], ['Reston, United States', '', true], ['Austin, United States · Remote', 'Join us.', true], ['East Coast, United States', '', null], ['Springfield, United States', 'You work in our Missouri office.', null], ['Springfield, United States', 'You work in our Virginia office.', true], ['United States', '', null], ['', '', null],
+  ['Austin, United States', '', false], ['Reston, United States', '', true], ['Austin, United States · Remote', 'Join us.', true], ['East Coast, United States', '', null], ['Springfield, United States', 'You work in our Missouri office.', null], ['Springfield, United States', 'You work in our Virginia office.', true],
+  ['Milan · Remote', '', false], ['Tashkent, Uzbekistan · Georgia · Remote', '', false], ['Zugdidi · Remote', 'Join us.', null], ['Remote', 'A remote position for candidates based out of Argentina.', false],
+  ['New York City · Remote', 'This role is hybrid out of NYC.', null], ['Remote - US', 'You work from our office 3 days per week.', null], ['Remote - US', 'People near Austin come to the office 2 days a week.', true], ['United States', '', null], ['', '', null],
 ]) same(`place: ${location || '(none)'}${text ? ` + "${text.slice(0, 40)}..."` : ''}`, checkPlace({ title: 'Data Analyst', location, text }).ok, ok);
 same('a remote label with office days elsewhere is unclear', checkPlace({ title: 'Data Analyst', location: 'New York · Remote', text: 'This is a hybrid role in our New York office three days a week.' }).ok, null);
 
@@ -52,6 +54,12 @@ const years = (min) => ({ years: { min, display: `${min}+` } });
 check('7 years required is a stop, 6 is not', verdict('Data Analyst', {}, years(7)).stops.length === 1 && !verdict('Data Analyst', {}, years(6)).stops.length);
 check('fewer years score higher', verdict('Data Analyst', {}, years(2)).score > verdict('Data Analyst', {}, years(5)).score);
 same('"6+ years of data work, ideally on BigQuery" requires 6', yearsNeeded({ min: null, mentions: [{ kind: 'preferred', floor: 6, quote: '6+ years of data work, ideally on BigQuery' }] }), { min: 6, display: '6+' });
+const required = (...m) => yearsNeeded({ min: Math.min(...m.map((x) => x[0])), display: 'x', mentions: m.map(([floor, quote]) => ({ floor, quote, kind: 'required', scope: 'overall', degreeAlt: false })) }).min;
+same('"8+ years of analysis, 3+ years of healthcare" requires 8', required([8, '8+ years of analysis'], [3, '3+ years of healthcare']), 8);
+same('the years of the employer do not count', required([15, 'We have over 15 years of experience serving hospitals'], [2, '2 years of support work']), 2);
+same('one amount instead of a range', [pay('The wage for this position is $25.00 per hour.'), pay('Salary: $95,000'), pay('Your pay includes a bonus of $30,000'.padEnd(300, '.'))], [[52000, 52000], [95000, 95000], null]);
+check('a title with a US city is not remote US', /Houston/.test(checkPlace({ title: 'Field Support Specialist - Houston Metro Area', location: 'Remote', text: 'Join us.' }).why));
+check('stops: a posting that is not in English', verdict('Data Analyst', { text: 'Nous cherchons une personne pour la gestion des données avec les équipes. '.repeat(12) }).stops.some((s) => s.startsWith('language')));
 same('"ideally 5+ years" requires none', yearsNeeded({ min: null, mentions: [{ kind: 'preferred', floor: 5, quote: 'ideally 5+ years of data work' }] }), null);
 same('travel: the highest number counts', travelPercent('Travel up to 25% of the time. Some weeks need travel of 10-40%.'), 40);
 check('travel over the limit is a stop', verdict('Support Engineer', { text: 'You will travel up to 50% of the time.' }).stops.some((s) => s.startsWith('travel')));
