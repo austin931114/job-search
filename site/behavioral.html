@@ -143,10 +143,13 @@ h1 + .field { margin: 1rem 0 1.5rem; }
 .opt { min-height: 44px; }
 .q .opt:last-child { margin-bottom: 0; }
 .q .feedback { margin-bottom: 0; }
-@media (max-width: 40rem) {
+/* Little room, on a phone and beside the card on an iPad held sideways: the count stands under the name. */
+@media (max-width: 40rem), (min-width: 66rem) and (max-width: 82rem) {
   .four { gap: 0.6rem; }
   .four a { flex-direction: column; align-items: flex-start; justify-content: center; gap: 0.1rem; min-height: 64px; padding: 0.5rem 0.9rem; line-height: 1.3; }
   .four span:empty { display: none; }
+}
+@media (max-width: 40rem) {
   .nextup .quiet { display: flex; justify-content: center; min-height: 44px; margin: 0.35rem 0 -0.6rem; }
   /* Four tabs of the same width: a name of two words takes two lines instead of touching the next one. */
   .extra > .pick.four button { flex: 1 1 0; min-height: 48px; padding: 0.3rem 0.35rem; line-height: 1.15; white-space: normal; text-wrap: balance; }
