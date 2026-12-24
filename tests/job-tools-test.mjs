@@ -204,5 +204,18 @@ let calls = 0;
 const stop = await sweep(SYSTEMS.greenhouse, Array.from({ length: 100 }, (_, i) => `b${i}`), {}, { today: '2026-12-23', until: Date.now() + 5000, gapMs: 0, get: async () => { calls++; throw Object.assign(new Error('HTTP 429'), { status: 429 }); } });
 check('a sweep stops when a system refuses', calls <= 11 && stop.count.read === 0, `${calls} requests`);
 
+// ---------------------------------------------------------------- the weekly count
+const { ageGroup, familyOf, postedIn, sentRows, sourceOf, tables } = await import('../tools/results.mjs');
+same('the posting date comes from the top of a report, the earliest one', postedIn('# x\n**Closing date:** not stated. First published 2026-12-10, updated 2026-12-20; posted 2026-12-12.\n## A) Role\nposted 2026-01-01', '2026-12-23'), '2026-12-10');
+same('a date after the application is not the posting date', postedIn('**Closing date:** published 2026-12-25', '2026-12-23'), '');
+same('no date', postedIn('**Closing date:** not stated', '2026-12-23'), '');
+same('ages', [ageGroup(null), ageGroup(0), ageGroup(4), ageGroup(30), ageGroup(31)], ['date not known', '0 to 3 days old', '4 to 7 days old', '8 to 30 days old', 'over 30 days old']);
+same('sources', ['', 'board-sweep', 'prescreen-dropped', 'ashby-api'].map(sourceOf), ['found by hand or by a search', 'sweep of all job boards', 'dropped by the scan, saved by the rules', 'daily scan']);
+same('roles', ['Supply Chain Analyst', 'Technical Support Engineer', 'Applied AI Engineer', 'Data Analyst', 'Chef'].map(familyOf), ['planning, supply and program', 'customer-facing technical', 'AI and software', 'data, analytics and operations', 'other']);
+const book = '| 7 | 2026-12-01 | Acme | Data Analyst | 4.1/5 | Applied | x | y | Applied 2026-12-02 (batch 1) | [a](https://jobs.lever.co/acme/1) |';
+same('a sent row gets its day, score, date and source', sentRows(book, [{ n: 7, date: '2026-12-01', company: 'Acme', title: 'Data Analyst', status: 'Applied', sent: true, links: ['https://jobs.lever.co/acme/1'] }], new Map([[postingKey('https://jobs.lever.co/acme/1'), { portal: 'board-sweep', posted: '2026-11-30' }]])).map((r) => [r.sent, r.score, r.posted, r.portal]), [['2026-12-02', 4.1, '2026-11-30', 'board-sweep']]);
+const many = [...Array.from({ length: 60 }, (_, i) => ({ sent: '2026-12-01', title: 'Data Analyst', score: 4, status: i < 3 ? 'Interview' : 'Applied', posted: '2026-11-30', portal: '' })), { sent: '2026-12-22', title: 'Data Analyst', score: 3, status: 'Interview', posted: '2026-10-01', portal: '' }];
+same('a rate counts only applications that are 14 days old, in groups of 50 or more', tables(many, '2026-12-23')[0].groups.map((g) => [g.group, g.sent, g.ripe, g.good, g.rate]), [['0 to 3 days old', 60, 60, 3, 5], ['over 30 days old', 1, 0, 1, null]]);
+
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exitCode = fail ? 1 : 0;

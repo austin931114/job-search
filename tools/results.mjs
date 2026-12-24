@@ -4,14 +4,15 @@
 //   node tools/results.mjs            all applications
 //   node tools/results.mjs --days 28  only those sent in the last 28 days
 //
-// It reads the tracker and the scan log and prints to the terminal. It changes no file, and its
-// output is for the owner: don't copy it into a tracked file.
+// It reads the tracker, the scan log and the reports, and prints to the terminal. It changes no
+// file, and its output is for the owner: don't copy it into a tracked file.
 //
 // Most answers need about two weeks, so the rates count only applications that are at least 14 days
 // old. A group with fewer than 50 of those is marked "too few": at 3 interviews in 100, such a group
 // can show 0 or 4 by chance alone.
 
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { dirname, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { openRecords, isoDay, load } from './prescreen.mjs';
 import { postingKey } from './read-posting.mjs';
@@ -56,12 +57,20 @@ export function tables(rows, today) {
   });
 }
 
-// Rows of the tracker that were sent, joined with the scan log.
-export function sentRows(trackerText, tracker, history) {
+// The day a posting went online, as the top of its report states it ("posted 2026-12-16"). The scan
+// log has the date of only one job in four, because most jobs came from a search.
+export function postedIn(report, sent) {
+  const top = report.split(/\n## /)[0];
+  return [...top.matchAll(/\b(?:published|posted)(?:[ _]?(?:at|on|date))?\b[^0-9\n]{0,30}?(20\d\d-\d\d-\d\d)/gi)].map((m) => m[1]).filter((day) => day <= sent).sort()[0] ?? '';
+}
+
+// Rows of the tracker that were sent, joined with the scan log and the reports.
+export function sentRows(trackerText, tracker, history, report = () => '') {
   const line = new Map(trackerText.split('\n').map((l) => [Number(l.split('|')[1]), l]));
   return tracker.filter((r) => r.sent).map((r) => {
     const l = line.get(r.n) ?? '', log = r.links.map((u) => history.get(postingKey(u))).find(Boolean);
-    return { n: r.n, sent: /\bApplied (20\d\d-\d\d-\d\d)/.exec(l)?.[1] ?? r.date, title: r.title, status: r.status, score: Number(/(\d(?:\.\d)?)\/5/.exec(l)?.[1]) || null, posted: log?.posted ?? '', portal: log?.portal ?? '' };
+    const sent = /\bApplied (20\d\d-\d\d-\d\d)/.exec(l)?.[1] ?? r.date;
+    return { n: r.n, sent, title: r.title, status: r.status, score: Number(/(\d(?:\.\d)?)\/5/.exec(l)?.[1]) || null, posted: postedIn(report(r.n), sent) || log?.posted || '', portal: log?.portal ?? '' };
   });
 }
 
@@ -76,7 +85,9 @@ async function main() {
     // A job the scan dropped and another tool saved belongs to that tool.
     if (!history.has(key) || r.status === 'added') history.set(key, { portal: r.portal, posted: /^\d{4}-/.test(r.posted_at ?? '') ? r.posted_at.slice(0, 10) : history.get(key)?.posted ?? '' });
   }
-  const rows = sentRows(readFileSync(records.files.tracker, 'utf8'), records.tracker, history).filter((r) => days(r.sent, today) < last);
+  const folder = join(dirname(records.files.tracker), '..', 'reports'), names = existsSync(folder) ? readdirSync(folder) : [];
+  const report = (n) => { const name = names.find((x) => Number(x.split('-')[0]) === n); return name ? readFileSync(join(folder, name), 'utf8') : ''; };
+  const rows = sentRows(readFileSync(records.files.tracker, 'utf8'), records.tracker, history, report).filter((r) => days(r.sent, today) < last);
   const ripe = rows.filter((r) => days(r.sent, today) >= RIPE_DAYS), good = rows.filter((r) => GOOD.test(r.status));
   const week = rows.filter((r) => days(r.sent, today) < 7), dated = week.filter((r) => r.posted);
   console.log(`${rows.length} applications, ${good.length} with an assessment or interview, ${rows.filter((r) => NO.test(r.status)).length} turned down.`);
