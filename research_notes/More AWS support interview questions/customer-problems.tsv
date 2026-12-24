@@ -1,0 +1,76 @@
+id	views	asked in	problem	answer on the site	link
+cp-001	1,038,000	2016	AWS says that the security token is not valid.	web#sdk-creds	https://stackoverflow.com/questions/34582318
+cp-002	826,000	2013	SSH to an instance fails: Permission denied (publickey).	linux#pubkey	https://stackoverflow.com/questions/18551556
+cp-003	771,000	2011	SSH refuses the private key file because others can read it.	linux#perms	https://stackoverflow.com/questions/8193768
+cp-004	738,000	2015	S3 says that the signature does not match.	web#s3-upload	https://stackoverflow.com/questions/30518899
+cp-005	589,000	2016	Copying a file from S3 fails with a 403.	web#iam	https://stackoverflow.com/questions/36144757
+cp-006	539,000	2016	Listing a bucket is denied although the policy looks right.	web#iam	https://stackoverflow.com/questions/38774798
+cp-007	498,000	2015	S3 says that the key does not exist.	web#aws-storage	https://stackoverflow.com/questions/28653249
+cp-008	446,000	2014	An instance does not answer ping.	network#ping	https://stackoverflow.com/questions/21981796
+cp-009	429,000	2016	API Gateway answers: Missing Authentication Token.	sup-ch-apigw	https://stackoverflow.com/questions/39655048
+cp-010	399,000	2016	Lambda says: No module named lambda_function.	web#lam-pack	https://stackoverflow.com/questions/35340921
+cp-011	334,000	2012	What is the difference between SNS and SQS?	web#events	https://stackoverflow.com/questions/13681213
+cp-012	293,000	2014	The browser blocks a web font that comes from CloudFront.	web#web-cors	https://stackoverflow.com/questions/25577981
+cp-013	281,000	2016	A browser call to API Gateway fails because of CORS.	web#apigw-cors	https://stackoverflow.com/questions/35190615
+cp-014	260,000	2016	SES does not send, because the address is not verified.	web#email	https://stackoverflow.com/questions/37528301
+cp-015	259,000	2016	Pushing an image to ECR fails: no basic auth credentials.	sup-dep-ecs	https://stackoverflow.com/questions/34689445
+cp-016	255,000	2016	API Gateway answers: Forbidden.	web#apigw-auth	https://stackoverflow.com/questions/40988051
+cp-017	251,000	2021	A build fails because it has pulled too many images.	sup-dep-pipeline	https://stackoverflow.com/questions/65806330
+cp-018	235,000	2016	A Lambda function in a VPC may not create its network interface.	web#lam-vpc	https://stackoverflow.com/questions/41177965
+cp-019	232,000	2020	A Fargate task can't fetch its secrets or sign in to the image registry.	sup-dep-ecs	https://stackoverflow.com/questions/61265108
+cp-020	226,000	2015	What is the difference between S3, EBS and EFS?	web#aws-storage	https://stackoverflow.com/questions/29575877
+cp-021	221,000	2017	A Lambda function timed out.	web#lam-limits	https://stackoverflow.com/questions/43577746
+cp-022	221,000	2016	The caller may not start the Lambda function.	web#lam-perm	https://stackoverflow.com/questions/37498124
+cp-023	217,000	2020	Pods end with exit code 137.	devops#oomk	https://stackoverflow.com/questions/59729917
+cp-024	211,000	2013	Route 53 refuses a CNAME for the bare domain name.	network#records	https://stackoverflow.com/questions/20215729
+cp-025	203,000	2015	A call to API Gateway times out.	web#apigw-timeout	https://stackoverflow.com/questions/31973388
+cp-026	189,000	2016	What is the difference between ECS and EC2?	web#compute	https://stackoverflow.com/questions/40575584
+cp-027	180,000	2011	How do I open a shell on a Beanstalk instance?	web#compute	https://stackoverflow.com/questions/4742478
+cp-028	179,000	2023	kubectl says that you must be logged in to the server.	devops#kubectl	https://stackoverflow.com/questions/75406313
+cp-029	178,000	2020	CloudFront answers with a 403.	web#cf-403	https://stackoverflow.com/questions/62216585
+cp-030	175,000	2019	A Lambda package is too big to upload.	web#lam-pack	https://stackoverflow.com/questions/54632009
+cp-031	172,000	2016	A Cognito user is stuck because the password must be changed.	web#cog-login	https://stackoverflow.com/questions/40287012
+cp-032	169,000	2014	What is the difference between EC2 and Elastic Beanstalk?	web#compute	https://stackoverflow.com/questions/25956193
+cp-033	166,000	2019	A stack in ROLLBACK_COMPLETE can't be updated.	sup-dep-cfn	https://stackoverflow.com/questions/57932734
+cp-034	163,000	2016	How do I bring a new image to a running ECS service?	sup-dep-ecs	https://stackoverflow.com/questions/34840137
+cp-035	153,000	2016	ECS finds no container instances in the cluster.	sup-dep-ecs	https://stackoverflow.com/questions/36523282
+cp-036	149,000	2017	A stack hangs while it rolls back.	sup-dep-cfn	https://stackoverflow.com/questions/41904714
+cp-037	142,000	2019	An ECS task fails the health checks of the load balancer.	sup-dep-elb	https://stackoverflow.com/questions/54503360
+cp-038	140,000	2016	Cognito can't verify the secret hash.	web#cog-login	https://stackoverflow.com/questions/37438879
+cp-039	138,000	2013	CloudFront answers with a 502 for some addresses.	web#cf-5xx	https://stackoverflow.com/questions/20664018
+cp-040	138,000	2022	kubectl tries localhost:8080 and is refused.	devops#kubectl	https://stackoverflow.com/questions/72334044
+cp-041	133,000	2016	Lambda can't assume the role.	web#iam-role	https://stackoverflow.com/questions/36419442
+cp-042	132,000	2017	What is the difference between a task and a service in ECS?	sup-dep-ecs	https://stackoverflow.com/questions/42960678
+cp-043	129,000	2017	A file upload through API Gateway arrives broken.	web#api-files	https://stackoverflow.com/questions/41756190
+cp-044	127,000	2020	Session Manager says that the target is not connected.	linux#ways	https://stackoverflow.com/questions/64001338
+cp-045	127,000	2017	CloudFront may not read the S3 bucket.	web#cf-oac	https://stackoverflow.com/questions/42251745
+cp-046	120,000	2019	The main container of a task has stopped.	sup-dep-ecs	https://stackoverflow.com/questions/55702196
+cp-047	113,000	2018	Cognito says: redirect_mismatch.	web#cog-login	https://stackoverflow.com/questions/50936774
+cp-048	112,000	2012	How do I set an environment variable on Elastic Beanstalk?	linux#env	https://stackoverflow.com/questions/11211007
+cp-049	105,000	2009	CloudFront still shows the old file.	web#cf-cache	https://stackoverflow.com/questions/1268158
+cp-050	103,000	2021	A load balancer answers with a 502.	network#5xx	https://stackoverflow.com/questions/68729329
+cp-051	100,000	2016	How do I get a new access token in Cognito?	web#cog-tokens	https://stackoverflow.com/questions/37442973
+cp-052	100,000	2019	A stack fails because the resource already exists.	devops#cfn-stuck	https://stackoverflow.com/questions/58268397
+cp-053	92,000	2020	New nodes don't join the EKS cluster.	sup-chd-eks	https://stackoverflow.com/questions/64515585
+cp-054	92,000	2017	How do I update a stack that rolled back?	sup-dep-cfn	https://stackoverflow.com/questions/46264889
+cp-055	86,000	2017	An instance behind a load balancer is unhealthy.	network#tg	https://stackoverflow.com/questions/47766584
+cp-056	86,000	2017	A load balancer logs the status 460.	sup-dep-elb	https://stackoverflow.com/questions/41986890
+cp-057	86,000	2019	How many pods fit on one EKS node?	sup-dep-eks	https://stackoverflow.com/questions/57970896
+cp-058	78,000	2021	A certificate stays in pending validation.	web#domains	https://stackoverflow.com/questions/68177630
+cp-059	77,000	2017	What is the difference between an IAM role and an IAM user?	web#iam-role	https://stackoverflow.com/questions/46199680
+cp-060	74,000	2018	CodePipeline may not pass a role that belongs to another account.	devops#cp-fail	https://stackoverflow.com/questions/48362572
+cp-061	65,000	2021	The load balancer of an EKS cluster can't find its subnets.	devops#eks-lb	https://stackoverflow.com/questions/66039501
+cp-062	62,000	2019	A build command ends with exit status 127.	sup-dep-pipeline	https://stackoverflow.com/questions/54709971
+cp-063	58,000	2016	The whole deployment failed because too many instances failed.	sup-dep-codedeploy	https://stackoverflow.com/questions/38195823
+cp-064	58,000	2019	How do I change the Node version of an Amplify build?	web#amp-host	https://stackoverflow.com/questions/56444337
+cp-065	44,000	2022	The CodeDeploy agent never received the step.	sup-dep-codedeploy	https://stackoverflow.com/questions/73861102
+cp-066	44,000	2017	CodeBuild finds no files for the artifact.	devops#cp-fail	https://stackoverflow.com/questions/41626522
+cp-067	40,000	2017	A stack hangs in REVIEW_IN_PROGRESS.	devops#cfn-stuck	https://stackoverflow.com/questions/46394040
+cp-068	39,000	2020	CodeBuild may not read the source.	devops#cp-fail	https://stackoverflow.com/questions/64300151
+cp-069	39,000	2018	AppSync says that a required input is null.	web#appsync	https://stackoverflow.com/questions/51999721
+cp-070	36,000	2019	CodeBuild says that the build file does not exist.	devops#cp-fail	https://stackoverflow.com/questions/56038714
+cp-071	32,000	2017	CodeDeploy fails because the file is already on the server.	sup-dep-codedeploy	https://stackoverflow.com/questions/41590332
+cp-072	32,000	2018	The role of a stack is not valid or can't be assumed.	devops#cfn-stuck	https://stackoverflow.com/questions/48709423
+cp-073	28,000	2016	Where are the logs of CodeDeploy?	sup-dep-codedeploy	https://stackoverflow.com/questions/38060534
+cp-074	26,000	2017	The CodeDeploy agent says that credentials are missing.	sup-dep-codedeploy	https://stackoverflow.com/questions/41997426
+cp-075	20,000	2020	CodeDeploy fails at the step that stops the old version.	sup-dep-codedeploy	https://stackoverflow.com/questions/64560544
