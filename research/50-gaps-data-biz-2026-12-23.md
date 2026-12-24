@@ -369,7 +369,7 @@ Changes in 2025 and 2026 that the text states as of December 2026:
   - Hex Threads went into public beta on 2025-10-01, and Hex announced Hex 4.0 on 2026-10-27.
   - ThoughtSpot's documentation lists Spotter 3, and since 2026 Spotter answers complex questions with AgentQL instead of search tokens.
 - **HR data:**
-  - Executive Order 14173 revoked Executive Order 11246, which required federal contractors to keep affirmative action plans (revoked 2025-01-21, wind-down until 2025-04-21); a Labor Department rule rescinding its regulations took effect 2026-10-26. Section 503 and VEVRAA remain.
+  - Executive Order 14173 revoked Executive Order 11246, which required federal contractors to keep affirmative action plans (revoked 2025-01-21, wind-down until 2025-04-21); a Labor Department rule rescinding its regulations took effect 2026-10-26. Section 503 and VEVRAA remain. Since 2026-09-21, a rule under Section 503 no longer has the question about disability and the target share of employees ([Federal Register, 2026-08-21](https://www.federalregister.gov/documents/2026/08/21/2026-17115/modifications-to-the-regulations-implementing-section-503-of-the-rehabilitation-act-of-1973-as)).
   - A final rule of the EEOC, published 2026-12-11 and effective 2027-02-09, rescinds the EEO-1 to EEO-6 reports; no EEO-1 collection for 2025 was opened.
   - Since the Paperwork Burden Reduction Act (2024-12-23), an employer may post a notice that people can ask for their Form 1095-C instead of sending it to everyone; IRS Notice 2025-15 applies this to statements for 2024 onward.
 - **Tree models:**

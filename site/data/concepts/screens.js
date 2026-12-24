@@ -81,7 +81,7 @@ window.CONCEPTS.add('screens', {
     'suspicion-score': { how: '1 +3', ex: '1', vs: '1-2', not: 'a similarity check' },
     'sc-ai-task': { name: 'Task in an AI interview', what: 'oa#aitask.what:1', how: 'oa#aitask.what:3-4 oa#aitask.more:2/2', ex: '-', vs: '-', texts: 'oa#aitask' },
 
-    'sc-karat': { name: 'Karat', what: 'oa#karat.what:1-2', how: 'oa#karat.what:3', ex: 'oa#karat.checks:4', vs: '-', texts: 'oa#karat' },
+    'sc-karat': { name: 'Karat', what: 'oa#karat.what:1-3', how: 'oa#karat.what:4', ex: 'oa#karat.checks:4', vs: '-', texts: 'oa#karat' },
     'sc-codility': { name: 'Codility', what: 'oa#codility.what:1', how: 'oa#codility.what:2-3', ex: 'oa#codility.checks:6', vs: '-', texts: 'oa#codility' },
     'sc-testgorilla': { name: 'TestGorilla', what: 'oa#testgorilla.what:1', how: 'oa#testgorilla.what:2-3', ex: 'oa#testgorilla.breaks:4', vs: '-', texts: 'oa#testgorilla' },
     'sc-cp-screen': { name: 'CoderPad Screen', what: 'oa#coderpad.what:2', how: 'oa#coderpad.what:4', ex: 'oa#coderpad.points:2', vs: '-', texts: 'oa#coderpad' },
@@ -138,7 +138,7 @@ window.CONCEPTS.add('screens', {
         ['60', 'sc-cs-data', 'CodeSignal SQL Assessment', '4 tasks in 60 minutes', 'oa#codesignal.more:1/2'],
         ['15', 'sc-hirevue', 'HireVue one-way', '5 to 8 questions, 20 to 30 minutes', 'oa#hirevue.what:1'],
         ['60', 'sc-testgorilla', 'TestGorilla questions', '12, 15 or 20 in about 10 minutes', 'oa#testgorilla.what:2'],
-        ['60', 'sc-karat', 'Karat Classic', '45 to 60 minutes, 30 to 45 of coding', 'oa#karat.what:2 oa#karat.table:1'],
+        ['60', 'sc-karat', 'Karat Classic', '45 to 60 minutes, 30 to 45 of coding', 'oa#karat.what:3 oa#karat.table:1'],
         ['60', 'sc-codility', 'Codility', '30 minutes to 2 hours, no pause', 'oa#codility.table:1'],
         ['60', 'work-style-assessment', 'Work style assessment', '10 to 20 minutes', 'work-style-assessment.short:2'],
         ['60', 'work-sample-simulation', 'Work sample simulation', '20 to 60 minutes', 'work-sample-simulation.short:2'],

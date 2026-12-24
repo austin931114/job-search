@@ -179,7 +179,7 @@
         { title: "Which one earns more? (Federal Reserve, 2025)", head: ["", "Credit card banks", "All banks"],
           rows: [["Profit before tax, as a share of assets", "4.22%", "1.52%"], ["Interest income, as a share of assets", "13.55%", "5.05%"]] },
         "The report covers seven banks that mainly do credit cards. [[g6-ccp]] So it shows that lending on cards can earn a lot. It doesn't compare one debit card with one credit card.",
-        "**The rule behind the debit fee.** In the US, large banks have a limit: 21 cents plus 0.05% of the payment, and up to 1 cent for fraud prevention. In 2025 these banks got $0.23 on average, and the exempt smaller ones $0.51. [[g6-regii]]",
+        "**The rule behind the debit fee.** In the US, large banks have a limit: 21 cents plus 0.05% of the payment, and up to 1 cent for fraud prevention. In 2025 these banks got $0.23 on average over all networks, and the exempt smaller ones $0.51. [[g6-regii]]",
         { title: "Work out one customer (made-up numbers)", items: [
           "Debit: 300 payments a year x $0.23 = $69.",
           "Credit, pays in full: $12,000 a year x 1.8% fee = $216, minus 1.5% rewards ($180) = $36.",

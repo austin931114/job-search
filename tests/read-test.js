@@ -74,6 +74,9 @@ r = C.rest('network#tcpudp', { 'network#tcpudp.what:1': true, 'network#tcpudp.de
 check('a text leaves out the sentences that stand above it already', !/TCP first sets up/.test(r.what) && /UDP just sends/.test(r.what) && r.deep.length === W.INTERVIEW.network.topics.find((t) => t.id === 'tcpudp').deep.length, r.what);
 odd = TEXTS.filter((ref) => { const x = W.Ask.read(ref, C.rest(ref, {})); return !x || !x.title || bareText(x.html).length < 80; });
 check('every text of a concept can be read', !odd.length, odd);
+// Not even in the texts about the interview itself: how a text was made is nothing to know.
+odd = TEXTS.flatMap((ref) => drawnText(ref).split(/(?<=[.!?])\s+/).filter((x) => /saved postings?|\b(run|collected|checked) for this (site|section)\b|\b(material|guide \w+|Incidents) on this site\b|^(Evidence|Why this is here): |^Tags weigh|you hold a clearance/i.test(x)).map((x) => ref + ': ' + x.slice(0, 90)));
+check('... and none tells how it was made, or where on the site something else stands', /24 of the 170 saved postings/.test(raw('psk-aicode')) && !odd.length, odd);
 
 // ---------------------------------------------------------------- a short form is explained once
 const spell = (text, area) => C.speller(area || 'net', [])(text);

@@ -108,7 +108,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "lifetime value"
     ],
     "short": "A rough estimate of what a customer is worth over the whole time they stay.",
-    "more": "Stripe divides average revenue per customer by the churn rate. A small error in churn moves the result a lot.",
+    "more": "Stripe divides average revenue per customer by the churn rate. A small error in churn moves the result a lot. With the margin in place of the revenue, the number is lower and closer to profit.",
     "ex": "$500 a month at 10% monthly churn is $5,000. At 5% churn it is $10,000.",
     "vs": "In lending, LTV means loan-to-value. Say which one you mean.",
     "test": "Give the assumption that matters most: churn.",

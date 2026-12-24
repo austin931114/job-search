@@ -173,7 +173,9 @@
   var ADVICE = new RegExp(['\\binterview', 'out loud', '\\b(say|think|answer|practice)\\b.{0,12} aloud\\b', '\\b(a|an|the) exam\\b', 'test questions (use|ask)', 'worth saying', 'in a live task', '\\byour answer\\b',
     '\\b(you|I) (will|may|might) (hardly )?be asked', '\\b(if|when|before|unless|as soon as) they ask\\b', '\\bthey (often )?ask( (how|why|whether|what|who|which|you|about|next|for this)\\b|:? ?["\u201c]|[:.]?$)',
     '(^|[^a-z] ?)say it (in (60 seconds|one line|one sentence|words)|openly|plainly in|like this|as you go|with its cost|back)', '\\ba good answer (names|starts|holds|takes|gives)', 'heart of a good answer', '["\u201d] is a good answer',
-    '\\bcandidates?\\b', '\\bhiring manager', '\\brecruiter\\b', '\\bpostings?\\b', '\\bthe card (expects|says|names|lists)\\b', '\\bapplied (by )?20\\d\\d', '^\\s*evidence:', '\\blists? this (question|as a)\\b', '\\bthis was asked\\b', '\\bsay honestly\\b'].join('|'), 'i');
+    '\\bcandidates?\\b', '\\bhiring manager', '\\brecruiter\\b', '\\bpostings?\\b', '\\bthe card (expects|says|names|lists)\\b', '\\bapplied (by )?20\\d\\d', '^\\s*evidence:', '\\blists? this (question|as a)\\b', '\\bthis was asked\\b', '\\bif asked\\b', '\\bsay honestly\\b'].join('|'), 'i');
+  // How a text was made, and where on this site something else stands: that is nothing to know on any topic.
+  var NOTE = /\bsaved postings?\b|\b(run|collected|checked) for this (site|section|guide)\b|\b(material|guide \w+) on this site\b|^\s*(evidence|why this is here):|^\s*tags weigh\b/i;
   // These say something else: a candidate key, and a posting that only names the source of a fact.
   var FINE = /\b(release )?candidate (keys?|pairs?|models?|lists?)\b|\brelease candidate\b|\bper (its|the) posting\b|\([^()]*\bposting\b[^()]*\)|\bposting (a|penalty)\b|\bby posting\b|\bor a job posting\b|\bposting (the )?goods\b|\bgoods issue posting\b|\bSAP posting\b/gi;
   // talks(t): true for a topic that is about the interview itself.
@@ -195,7 +197,7 @@
   // strict: also when the word or the text is about the interview.
   function advises(id, text, strict) {
     var s = String(text || '').replace(FINE, ' ');
-    return ADVICE.test(has(split(D().candidates), id) ? s.replace(/\bcandidate/gi, ' ') : s) && (strict || !free(id));
+    return NOTE.test(s) || (ADVICE.test(has(split(D().candidates), id) ? s.replace(/\bcandidate/gi, ' ') : s) && (strict || !free(id)));
   }
   function kept(l) { return l.filter(function (x) { return !dropped(x.from) && !advises(idOf(x.from), x.text || ''); }); }
   // The first whole sentences of a field, up to about max words, and at least one.
@@ -843,7 +845,10 @@
     // An older section has its longer text as HTML: a box, a heading, the smallest list item or paragraph, or a line of a table with advice goes.
     function tagged(re, x) {
       return x.replace(re, function (y) {
-        var z = y.replace(/<[^>]+>/g, ' ').trim(), m = /^(<[^>]+>)([\s\S]*)(<\/\w+>)$/.exec(y), q = !free(ref) && lead(m[2]);
+        var m = /^(<[^>]+>)([\s\S]*)(<\/\w+>)$/.exec(y), l = pieces(m[2]), made = l.filter(function (s) { return !NOTE.test(plain(s)); }), z, q;
+        if (made.length < l.length) { m[2] = made.join(' '); y = m[1] + m[2] + m[3]; }
+        if (!m[2]) return '';
+        z = y.replace(/<[^>]+>/g, ' ').trim(); q = !free(ref) && lead(m[2]);
         if (q && !talk(z)) { z = named(q, pieces(q.rest), '<b>'); return z && m[1] + z + m[3]; }
         return says(z) && !talk(z) ? y : '';
       });

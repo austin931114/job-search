@@ -185,7 +185,7 @@
       ],
       checks: [
         "Unplug the second monitor. Use wired Ethernet or strong Wi-Fi of at least 15 Mbps, the speed that Karat recommends.",
-        "Keep the latest Chrome as the default and Firefox as a backup. Turn off VPNs and extensions.",
+        "Keep the latest Chrome as the default, and Firefox as a backup where the platform takes it (not Mercor, and not Codility with video proctoring). Turn off VPNs and extensions.",
         "Quit mail, chat and AI apps, and turn on Do Not Disturb.",
         "Photo ID on the desk, charger plugged in, camera at eye level, light in front of you, and a headset for any video round.",
         "A day ahead, run the vendor's sample test on this exact setup, and grant any macOS permissions that it asks for."
@@ -580,7 +580,7 @@
       imp: "less",
       title: "Karat: a live interview run by an outside engineer",
       terms: ["edge-case"],
-      what: "Some employers hand the first technical interview to Karat. A Karat engineer runs it on video: 45 to 60 minutes, with 30 to 45 of them for coding. The score is mainly how far you get through a problem in parts, and the next part opens only when the current one works.",
+      what: "Some employers hand the first technical interview to Karat. A Karat engineer runs it on video. The classic form takes 45 to 60 minutes, with 30 to 45 of them for coding. The score is mainly how far you get through a problem in parts, and the next part opens only when the current one works.",
       table: {
         head: ["Part", "What to know"],
         rows: [
