@@ -71,6 +71,8 @@ async function draw({ src, wrap, rank, font }) {
     flowchart: { htmlLabels: false, useMaxWidth: false, nodeSpacing: 14, rankSpacing: rank, padding: 6, wrappingWidth: wrap, diagramPadding: 4, subGraphTitleMargin: { top: 2, bottom: 6 } },
     state: { useMaxWidth: false, nodeSpacing: 18, rankSpacing: rank + 2, padding: 6 }, er: { useMaxWidth: false, diagramPadding: 8, nodeSpacing: 22, rankSpacing: 44, entityPadding: 8, minEntityWidth: 70, minEntityHeight: 34 },
     sequence: { useMaxWidth: false, wrap: true, mirrorActors: false, diagramMarginX: 2, diagramMarginY: 2, width, height: 34, actorMargin: gap, wrapPadding: 2, boxMargin: rank > 25 ? 11 : 6, boxTextMargin: 4, noteMargin: 8, messageMargin: 26, messageFontSize: 14, noteFontSize: 14, noteFontWeight: 650, actorFontSize: 14, actorFontWeight: 650 } });
+  // A store ([(text)]) gets a little room beside its text: spaces that Mermaid measures and that are not printed.
+  src = src.replace(/\[\(("?)(.+?)\1\)\]/g, (all, q, t) => '[(' + q + '\u00a0\u00a0' + t + '\u00a0\u00a0' + q + ')]');
   if (/^\s*erDiagram/m.test(src)) src = src.replace(/^(\s+)\w+ (\w+)(?: (PK|FK|UK))?\s*$/gm, (all, a, name, key) => a + (key ? key + '_ ' : 'o ') + name);
   // A state gets its class only when the class has a style.
   ['key', 'good', 'bad', 'dim'].forEach((c) => { if (/^\s*(stateDiagram|flowchart|erDiagram)/m.test(src) && !new RegExp('classDef ' + c + '\\b').test(src)) src += '\n  classDef ' + c + ' stroke-width:2px'; });
