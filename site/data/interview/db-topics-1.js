@@ -110,7 +110,10 @@
     // ------------------------------------------------------------ slow queries
     { id: "slowcase", group: "slow", imp: "more", title: "\"The database is slow\": the first five minutes",
       terms: ["wait-event", "db-lock", "idle-in-transaction", "explain", "connection-pooling", "db-index"],
+      why: "More important: PostHog and GitLab say that they interview with realistic support cases. [[h_posthog h_gitlab]] Of the 116 candidate reports behind this guide, 46 mention troubleshooting cases. [[r22]] A MongoDB support candidate (2025) got a question on a slow database.",
       what: "This is the question to prepare best. PostHog and GitLab both say that they interview with realistic support cases. [[h_posthog h_gitlab]]",
+      short: "I'd answer within minutes and ask what exactly is slow, since when, and what changed. Meanwhile I list the sessions, because a slow query is either working or waiting. If they wait, I look for the lock or the disk behind it; if they work, I read the plan of the statement with the most total time. Then I make the smallest safe fix, check the same number again, and tell the customer what happened.",
+      points: ["Ask what exactly is slow, since when, and what changed.", "List the sessions, because a slow query is either working or waiting.", "If they wait, find the lock or the disk; if they work, sort the statements by total time and read the top one's plan.", "If the database is quiet, look at the app's connection pool and the network.", "Make the smallest safe fix, check the same number again, and write to the customer."],
       ex: { label: "Read this list from top to bottom",
         code: " app         | state               | wait          | age\n report_job  | idle in transaction | Client        | 00:42:10\n migration   | active              | Lock:relation | 00:04:02\n web_request | active              | Lock:relation | 00:03:55\n web_request | active              |               | 00:00:01",
         note: "Two sessions wait for a lock, and the oldest one is doing nothing. The last one has no wait event, so it's working. [[pg_act]]" },
@@ -129,7 +132,10 @@
 
     { id: "plans", group: "slow", imp: "more", title: "Reading a query plan",
       terms: ["explain", "sequential-scan", "db-index", "selective-filter", "planner-statistics", "transaction"],
+      why: "More important: of the 25 support roles at database companies behind this guide, 13 name slow queries, tuning or indexing, and five name plans. 12 of the 116 candidate reports name slow queries. [[r22]] A question list for Atlassian support (about 2025) asks how to speed up a query that joins several tables.",
       what: "A plan is a tree of steps. Find the step where the rows or the time jump. [[pg_explain]]",
+      short: "I start at the most indented step and read outward, because that's the order of the work. I ask three things: is the table read through an index or in full, are the estimated rows close to the actual ones, and where does the time go, which is shown per loop. Then I look for waste, such as half a million rows removed by a filter. And I remember that `ANALYZE` really runs the statement.",
+      points: ["Start at the most indented step and read outward, the order of the work.", "See how the table is read: a full scan is fine for a small table, and bad when it reads a million rows to return twenty.", "Compare the estimated rows with the actual rows, because a big gap means the planner had a wrong picture.", "Find where the time goes, and multiply it by the loops, except in a parallel plan.", "Remember that `ANALYZE` really runs the statement, so test a delete inside a transaction and roll it back."],
       ex: { label: "Real output, shortened: 18 rows out of 1.5 million, with no useful index",
         code: "Sort (actual time=16.039 rows=6 loops=3)\n  ->  Parallel Seq Scan on orders\n        (actual time=0.404..16.016 rows=6 loops=3)\n        Filter: (customer_id = 4711)\n        Rows Removed by Filter: 499994\nExecution Time: 18.915 ms",
         note: "It read the whole table in three processes and threw away almost every row. The three worked at the same time, so don't multiply the 16 ms. With an index on customer and date, the same query took 0.04 ms." },
