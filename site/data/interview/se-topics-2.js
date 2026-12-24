@@ -1249,6 +1249,8 @@
       ],
       q: "What questions do you have for us?",
       a: "\"Three, if we have time. First, you said earlier that security reviews slow down most of your deals. Who works on those today, and would that be part of this job? Second, tell me about the last pilot that didn't turn into a customer. What did the team learn from it? I ask because I'd like to know how you talk about things that went wrong. And third, think of the best person you've had in this role. What did they do that others didn't?\" Then I listen, and I ask one more thing about whatever sounded most honest. If only a minute is left, I take the third one. For the manager I'd add how success is measured, and by whom. For a future colleague I'd ask what they spent yesterday on. That gives a better picture of the job than any posting. At the end I ask about the next step and the date, and I thank them.",
+      short: "I'd ask three. You said security reviews slow down most of your deals: who works on them today, and would that be part of this job? What did the team learn from the last pilot that didn't become a customer? And what did the best person in this role do that others didn't?",
+      points: ["**Use what they said.** Ask about something from the round, such as who handles security reviews.", "**What went wrong.** The last pilot that didn't become a customer, and what they learned.", "**The best person.** What the best person in this role did that others didn't.", "**Fit the person.** Managers: how success is measured. Colleagues: what they did yesterday.", "**Close.** Ask about the next step and its date, and thank them."],
       basis: "sample",
       s: "cresta kore1"
     },

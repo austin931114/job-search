@@ -518,6 +518,8 @@
       ],
       q: "How would you compare a $118,000 hybrid offer with a $128,000 remote startup offer?",
       a: "I'd put both on the same one-year basis. For the first offer I'd add the bonus I expect to be paid, the first-year sign-on and the 401(k) match I'd really get, then subtract my share of the health premium, the deductible I'm likely to reach, and the cost of commuting three days a week. For the startup I'd do the same, and I'd count its stock options at zero in the base case, with an upside case beside it, because private shares can't be sold and sit behind the investors. Then I'd repeat it for year two, without the sign-on, since base pay is what compounds. In this example the hybrid offer leads by about $15,000 in year one and about $5,000 in year two. Last, I'd weigh what money doesn't show: commute hours, PTO, the level and the team.",
+      short: "I'd put both on the same one-year cash basis: base, the bonus I expect to be paid, the sign-on and the 401(k) match, minus my health costs and the commute. I'd count the startup's options at zero, with an upside case beside them. Then I'd redo it for year two without the sign-on. Here the hybrid offer leads by about $15,000 in year one and $5,000 in year two.",
+      points: ["**Same cash basis.** Base, expected bonus, sign-on and the real 401(k) match for one year.", "**Subtract costs.** Your share of health premiums, likely out-of-pocket costs and the commute.", "**Options at zero.** Private stock at zero, with an upside case beside it.", "**Year two too.** Redo it without the sign-on, since base pay compounds.", "**Beyond money.** Then weigh commute hours, PTO, the level and the team."],
       basis: "sample",
       s: "irs_2027 p15 kff"
     },
@@ -526,6 +528,7 @@
       group: "offer",
       imp: "less",
       title: "Startup stock options, in plain words",
+      why: "It matters only for offers from private companies. Their options can look large on paper, but they can't be sold easily, sit behind investors' liquidation preferences, and shrink with each funding round, so you need to know how to value them.",
       terms: ["vesting-cliff", "strike-price"],
       what: "A stock option is the right to buy common shares at a fixed strike price. For an incentive stock option (ISO) the law requires a strike of at least the fair market value on the grant date, which a private company sets with a 409A valuation. [[usc422 cfr409a]] Grants commonly vest over four years with a one-year cliff, and many must be exercised within about 90 days of leaving (common terms reported by Carta, an equity software company, seen here only in summaries). Three months after leaving is also the legal deadline to keep ISO tax treatment. [[usc422]] Private options can't be sold easily, sit behind investors' liquidation preferences, and shrink with each funding round, so value them at zero in the base case.",
       table: {
