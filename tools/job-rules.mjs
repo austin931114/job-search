@@ -1,8 +1,9 @@
 // Plain rules that sort job postings before anyone reads them in full.
 //
 // checkJob({ title, company, location, text, pay }) returns
-//   { verdict: 'read' | 'maybe' | 'skip', score, line, stops, notes, facts }
-// `line` says in one line why. Nothing here calls a network or a model.
+//   { verdict: 'read' | 'maybe' | 'skip', score, line, stops, notes, cvNotes, facts }
+// `line` says in one line why, in the words of the posting. `cvNotes` compare the posting with the CV:
+// show them in the terminal only, never write them to a tracked file. Nothing here calls a network or a model.
 //
 // How it decides:
 //   1. A STOP rule (level, pay, place, travel, years, language, field, employer) ends it: skip.
@@ -339,6 +340,7 @@ export function checkJob(job, extra = {}) {
   const text = String(job.text ?? '');
   const stops = [];
   const notes = [];
+  const cvNotes = [];
   const facts = {};
   let score = 0;
   const step = (name, note) => { score += STEPS[name]; if (note) notes.push(note); };
@@ -369,7 +371,7 @@ export function checkJob(job, extra = {}) {
   if (MANAGER.test(title) && !OWN_WORK_MANAGER.test(title)) step('manager', 'manager title, may lead people');
   if (ENTRY.test(title)) step('entryLevel', 'entry level');
   const titleTools = extra.cvTools ? [...toolsIn(title)].filter((t) => !extra.cvTools.has(t)) : [];
-  if (titleTools.length) step('titleTool', `title names ${titleTools.slice(0, 2).join(', ')}`);
+  if (titleTools.length) { step('titleTool'); cvNotes.push(`title names ${titleTools.slice(0, 2).join(', ')}`); }
   if (/\b(?:iii|3)\b/i.test(title) && !mixed) step('levelThree', 'level III');
   // Place
   const place = checkPlace({ title, location: job.location, text });
@@ -416,17 +418,18 @@ export function checkJob(job, extra = {}) {
   if (extra.cvTools && text) {
     const asked = toolsIn(text);
     const have = [...asked].filter((t) => extra.cvTools.has(t));
-    facts.tools = `${have.length} of ${asked.size}`;
+    if (asked.size) cvNotes.push(`tools ${have.length} of ${asked.size}`);
     if (asked.size >= 4) {
       const share = have.length / asked.size;
       if (share >= 0.6) step('toolsMost');
-      else if (share < 0.25) step('toolsFew', `tools ${facts.tools}`);
+      else if (share < 0.25) step('toolsFew');
     }
   }
   score = Math.round(Math.max(1, Math.min(5, score)) * 10) / 10;
   let verdict = stops.length ? 'skip' : score >= LIMITS.readFrom ? 'read' : score >= LIMITS.maybeFrom ? 'maybe' : 'skip';
   if (verdict === 'read' && pay && pay.hi < LIMITS.payFloor) verdict = 'maybe';
   const known = [facts.pay ?? 'pay not posted', facts.years ? `${facts.years} years` : null, facts.place].filter(Boolean).join(', ');
-  const line = stops.length ? `skip: ${stops.join('; ')}` : `${verdict} ${score.toFixed(1)}: ${known}${notes.length ? ` (${[...new Set(notes)].filter((n) => !known.includes(n)).join('; ')})` : ''}`;
-  return { verdict, score, line, stops, notes, facts };
+  const more = [...new Set(notes)].filter((n) => !known.includes(n)).join('; ');
+  const line = stops.length ? `skip: ${stops.join('; ')}` : `${verdict} ${score.toFixed(1)}: ${known}${more ? ` (${more})` : ''}`;
+  return { verdict, score, line, stops, notes, cvNotes, facts };
 }

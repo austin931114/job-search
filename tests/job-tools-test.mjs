@@ -4,7 +4,7 @@
 // The postings here are made up. It asks no site for anything, touches no file and does not need career-ops.
 import { LIMITS, checkJob, checkPlace, payHere, toolsIn, travelPercent, yearsNeeded } from '../tools/job-rules.mjs';
 import { fromAshby, fromGreenhouse, fromLever, fromPage, openReader, postingKey, textOf } from '../tools/read-posting.mjs';
-import { markPipeline, openRecords, readPipeline, readTracker, reason } from '../tools/prescreen.mjs';
+import { bestFirst, foldRepeats, markPipeline, openRecords, readPipeline, readTracker, reason } from '../tools/prescreen.mjs';
 import { dueBoards, looksRight, sweep, SYSTEMS } from '../tools/board-sweep.mjs';
 
 let pass = 0, fail = 0;
@@ -57,6 +57,15 @@ check('travel over the limit is a stop', verdict('Support Engineer', { text: 'Yo
 check('a closed posting is a stop', verdict('Support Engineer', { text: 'We are no longer accepting applications.' }).stops.includes('closed'));
 same('tools named in a text', [...toolsIn('Python, SQL and Power BI; AWS a plus')].sort(), ['aws', 'power bi', 'python', 'sql']);
 check('every result has a reason in one line', ['Data Analyst', 'Senior Nurse'].every((t) => /^(?:read|maybe|skip)/.test(verdict(t).line) && !verdict(t).line.includes('\n')));
+
+for (const [what, more, why] of [
+  ['pay by commission only', { text: 'This is a 100% commission role.' }, 'commission only'],
+  ['an unpaid job', { title: 'Data Analyst (Volunteer)' }, 'unpaid'],
+  ['an insurance sales agency', { company: 'Globe Life' }, 'insurance sales'],
+]) check(`stops: ${what}`, verdict('Data Analyst', more).stops.includes(why), verdict('Data Analyst', more).line);
+const compared = checkJob({ title: 'Salesforce Data Analyst', company: 'Example', location: REMOTE, text: 'You know Python, SQL, Tableau, Snowflake and dbt.' }, { cvTools: new Set(['python']) });
+same('what compares the posting with the CV is kept out of the line', [compared.cvNotes, /tools|title names/.test(compared.line + JSON.stringify([compared.notes, compared.facts]))], [['title names salesforce', 'tools 1 of 5'], false]);
+check('no empty brackets at the end of a line', !/\(\)/.test(checkJob({ title: 'Data Analyst', company: 'Example', location: 'Remote', text: 'Join us.' }).line), checkJob({ title: 'Data Analyst', company: 'Example', location: 'Remote', text: 'Join us.' }).line);
 
 // ---------------------------------------------------------------- reading a posting
 same('one key for two links of one job', postingKey('https://boards.greenhouse.io/acme/jobs/123?gh_src=x'), postingKey('https://acme.com/careers?gh_jid=123'));
@@ -118,9 +127,22 @@ const quiet = markPipeline(PIPELINE, [{ ...job(1, 'read', 'read 3.9: x'), addon:
 same('a job the add-on rules out leaves no trace in the file', quiet.text, PIPELINE);
 same('the reason without its verdict', [reason({ line: 'read 3.9: a: b' }), reason({ line: 'skip: pay: $1' })], ['a: b', 'pay: $1']);
 
+const found = [
+  { company: 'Acme, Inc.', title: 'Data Analyst', verdict: 'read', score: 4.1, age: 30, url: 'u1' },
+  { company: 'Acme', title: 'Data Analyst (Remote)', verdict: 'read', score: 4.0, age: 2, url: 'u2' },
+  { company: 'Beta', title: 'Data Analyst', verdict: 'read', score: 3.6, age: 3, url: 'u3' },
+  { company: 'Gamma', title: 'Data Analyst', verdict: 'maybe', score: 3.4, age: 0, url: 'u4' },
+  { company: 'Delta', title: 'Data Analyst', verdict: 'read', score: 3.9, age: 1, url: 'u5', addon: ['x'] },
+  { company: 'Omega', title: 'Data Analyst', verdict: 'skip', score: 2, age: 1, url: 'u6' },
+];
+foldRepeats(found);
+same('a repeated posting counts once', [found[0].copies, found[1].verdict, found[1].line], [2, 'skip', 'skip: repeated posting of u1']);
+same('what to add: `read` first, the last week first in it, and never a job the add-on rules out', [bestFirst(found).map((j) => j.url), bestFirst(found, 1).map((j) => j.url)], [['u3', 'u1', 'u4'], ['u3']]);
+
 // ---------------------------------------------------------------- the board sweep
 const known = { busy: [200, '2026-12-22', '2026-12-20'], quiet: [200, '2026-12-20', ''], old: [200, '2026-12-10', '2026-10-01'], gone: [404, '2026-12-20', ''], today: [200, '2026-12-23', '2026-12-22'] };
 same('busy boards first, then unread ones, then those a week old', dueBoards(['gone', 'old', 'quiet', 'new', 'busy', 'today'], known, '2026-12-23'), ['busy', 'new', 'old']);
+same('a board may have the name of a built-in word', dueBoards(['constructor', 'toString'], {}, '2026-12-23'), ['constructor', 'toString']);
 check('looksRight: title and place', looksRight({ title: 'Data Analyst', company: 'x', place: 'Reston, VA' }) && !looksRight({ title: 'Data Analyst', company: 'x', place: 'Austin, TX' }) && !looksRight({ title: 'Data Analyst', company: 'x', place: 'Seattle' }));
 const boards = { a: { jobs: [{ id: 1, title: 'Data Analyst', location: { name: 'Remote - US' }, first_published: '2026-12-20' }, { id: 2, title: 'Senior Data Analyst', location: { name: 'Remote - US' } }] } };
 const state = {};

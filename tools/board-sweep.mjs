@@ -1,11 +1,12 @@
 #!/usr/bin/env node
-// Finds new jobs on every public Greenhouse, Ashby and Lever job board, about 15,000 employers.
+// Finds new jobs on every public Greenhouse, Ashby and Lever job board and in Workable's public feed.
 // career-ops has a sweep of its own (scan-ats-full.mjs), but it asks without a pause: on
 // 2026-12-22 Greenhouse refused 7,751 of its 8,333 boards. This tool asks each system 5 times a
-// second. On 2026-12-23 Greenhouse answered for all 8,091 boards that way, in 27 minutes.
+// second. On 2026-12-23 Greenhouse answered for all 8,091 names that way, in 27 minutes.
 //
 // What a run does:
-//   1. Takes the board names from career-ops' own list of employers.
+//   1. Takes the board names from career-ops' own list of employers. Workable needs no list: one
+//      file, renewed every hour, holds every job of every employer (about 35 seconds to read).
 //   2. Reads the boards that are due. A board that had a fitting job in the last 45 days is due every
 //      day, any other board once a week, and a name without a board every 60 days. A run stops
 //      after --minutes; what is left comes first in the next run.
@@ -13,7 +14,8 @@
 //      (max_posting_age_days in portals.yml), are not blacklisted, and are not in the scan log,
 //      pipeline.md, the tracker or an earlier run.
 //   4. Opens each of them and applies all the rules (prescreen.mjs).
-//   5. Adds the `read` and `maybe` jobs under Pending in pipeline.md, each with its reason in a note.
+//   5. Adds the best 40 of them (--add) under Pending in pipeline.md, each with its reason in a note:
+//      `read` before `maybe`, the ones of the last week first. The others come back in the next run.
 // What it knows about each board stays in career-data/data/cache/, which is not in git. Without that
 // file (a new computer) the first runs read every board once, --minutes at a time.
 //
@@ -24,6 +26,7 @@
 //   node tools/board-sweep.mjs                    read the due boards for at most 10 minutes
 //   node tools/board-sweep.mjs --minutes 30       for at most 30 minutes
 //   node tools/board-sweep.mjs --ats ashby,lever  only these systems
+//   node tools/board-sweep.mjs --add 20           add at most 20 jobs
 //   node tools/board-sweep.mjs --dry-run          change no file in the repository
 //   node tools/board-sweep.mjs --index <file>     another file for what it knows about the boards
 //   node tools/board-sweep.mjs --json <file>      also write the results to a file
@@ -34,7 +37,7 @@ import { dirname, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { checkJob } from './job-rules.mjs';
 import { fromAshby, fromLever, getJson, openReader, postingKey } from './read-posting.mjs';
-import { ROOT, addToPipeline, isoDay, load, openRecords, report, screen } from './prescreen.mjs';
+import { ROOT, addToPipeline, bestFirst, isoDay, load, openRecords, reason, report, screen } from './prescreen.mjs';
 
 const INDEX = join(ROOT, 'career-data', 'data', 'cache', 'job-boards.json');
 const GAP_MS = 200; // between two requests to one system
@@ -58,6 +61,14 @@ export const SYSTEMS = {
     board: (b) => `https://api.ashbyhq.com/posting-api/job-board/${enc(b)}?includeCompensation=true`,
     jobs: (data, b) => (data.jobs ?? []).filter((j) => j.isListed !== false).map((j) => { const posting = fromAshby({ jobs: [j] }, String(j.id).toLowerCase()); return { url: `https://jobs.ashbyhq.com/${enc(b)}/${j.id}`, company: b, title: j.title, place: posting.location, posted: posting.posted, posting }; }),
   },
+  workable: {
+    // `load` is career-ops' reader of the feed. Its own copy of the file is used again within the hour.
+    feed: async (load, { today, cacheDir }) => {
+      const titleFilter = (title, company) => looksRight({ title, company, place: 'Remote, United States' });
+      const { list } = await load({ cutoff: Date.parse(today) - BUSY_DAYS * DAY, includeUndated: false, titleFilter, cacheDir });
+      return list.flatMap((c) => (c.jobs ?? []).map((j) => { const posted = dayOf(j.postedAt); return { url: j.url, company: c.company, title: j.title, place: j.location ?? '', posted, posting: { title: j.title, location: j.location ?? '', posted, pay: '', text: j.description ?? '', questions: [] } }; }));
+    },
+  },
   lever: {
     board: (b) => `https://api.lever.co/v0/postings/${enc(b)}?mode=json`,
     jobs: (data, b) => (Array.isArray(data) ? data : []).map((j) => { const posting = fromLever(j); return { url: `https://jobs.lever.co/${enc(b)}/${j.id}`, company: b, title: j.text, place: posting.location, posted: posting.posted, posting }; }),
@@ -73,15 +84,16 @@ export function looksRight(job) {
 // Which boards to read now, the most useful first. known = { name: [status, last read, newest fitting job] }
 export function dueBoards(names, known, today) {
   const age = (day) => (day ? (Date.parse(today) - Date.parse(day)) / DAY : Infinity);
+  const what = (name) => (Object.hasOwn(known, name) ? known[name] : []); // a board may be called "constructor"
   const rank = (name) => {
-    const [status, read, fit] = known[name] ?? [];
+    const [status, read, fit] = what(name);
     if (!read) return 1; // never read
     if (age(read) < 1) return null;
     if (status === 404) return age(read) >= GONE_DAYS ? 3 : null;
     if (age(fit) <= BUSY_DAYS) return 0;
     return age(read) >= QUIET_DAYS ? 2 : null;
   };
-  return names.map((name) => ({ name, rank: rank(name), read: known[name]?.[1] ?? '' }))
+  return names.map((name) => ({ name, rank: rank(name), read: what(name)[1] ?? '' }))
     .filter((b) => b.rank !== null)
     .sort((a, b) => a.rank - b.rank || a.read.localeCompare(b.read))
     .map((b) => b.name);
@@ -101,7 +113,7 @@ export async function sweep(system, names, known, { today, until, get = getJson,
       try {
         const found = system.jobs(await get(system.board(name)), name);
         const right = found.filter((j) => (!j.posted || Date.parse(today) - Date.parse(j.posted) <= BUSY_DAYS * DAY) && looksRight(j));
-        known[name] = [200, today, right.map((j) => j.posted || today).sort().at(-1) ?? known[name]?.[2] ?? ''];
+        known[name] = [200, today, right.map((j) => j.posted || today).sort().at(-1) ?? (Object.hasOwn(known, name) ? known[name][2] : '') ?? ''];
         jobs.push(...right);
         count.read++;
         count.jobs += found.length;
@@ -121,22 +133,22 @@ export async function sweep(system, names, known, { today, until, get = getJson,
 // ── The command ─────────────────────────────────────────────────────
 
 function parseArgs(argv) {
-  const opts = { ats: Object.keys(SYSTEMS), minutes: 10, dryRun: false, index: INDEX, json: null };
+  const opts = { ats: Object.keys(SYSTEMS), minutes: 10, add: 40, dryRun: false, index: INDEX, json: null };
   for (let i = 0; i < argv.length; i++) {
     if (argv[i] === '--dry-run') opts.dryRun = true;
     else if (argv[i] === '--ats') opts.ats = String(argv[++i]).split(',').map((s) => s.trim());
-    else if (argv[i] === '--minutes') opts.minutes = Number(argv[++i]);
+    else if (argv[i] === '--minutes' || argv[i] === '--add') opts[argv[i].slice(2)] = Number(argv[++i]);
     else if (argv[i] === '--index' || argv[i] === '--json') opts[argv[i].slice(2)] = argv[++i];
     else return null;
   }
-  return opts.minutes > 0 && opts.ats.every((a) => SYSTEMS[a]) ? opts : null;
+  return opts.minutes > 0 && opts.add >= 0 && opts.ats.every((a) => SYSTEMS[a]) ? opts : null;
 }
 const readIndex = (file) => { try { return JSON.parse(readFileSync(file, 'utf8')); } catch { return {}; } };
 
 async function main() {
   const opts = parseArgs(process.argv.slice(2));
   if (!opts) {
-    console.error('Usage: node tools/board-sweep.mjs [--minutes 10] [--ats greenhouse,ashby,lever] [--dry-run] [--index file] [--json file]');
+    console.error('Usage: node tools/board-sweep.mjs [--minutes 10] [--ats greenhouse,ashby,lever,workable] [--add 40] [--dry-run] [--index file] [--json file]');
     process.exit(1);
   }
   if (!existsSync(join(ROOT, 'career-ops', 'scan-ats-full.mjs'))) {
@@ -165,6 +177,14 @@ async function main() {
   const found = [];
   await Promise.all(opts.ats.map(async (ats) => {
     const source = directory.SOURCES[ats];
+    if (SYSTEMS[ats].feed) {
+      try {
+        const jobs = await SYSTEMS[ats].feed(source.loadDataset, { today, cacheDir: opts.dryRun ? join(tmpdir(), 'job-search-boards') : undefined });
+        found.push(...jobs.filter(looksRight));
+        log(`${ats}: the feed has ${jobs.length.toLocaleString('en-US')} jobs of the last ${BUSY_DAYS} days with a fitting title`);
+      } catch (err) { log(`${ats}: the feed was not read (${err.message})`); }
+      return;
+    }
     const { list, status } = await directory.loadCompanyList(ats, source.dataset, source.parseDataset, opts.dryRun ? { cacheDir: join(tmpdir(), 'job-search-boards') } : {});
     const known = (index.boards[ats] ??= {});
     const names = [...new Set([...list.map(String), ...Object.keys(known)])];
@@ -181,15 +201,17 @@ async function main() {
   const reader = openReader();
   const results = await screen(fresh.map(({ posting, ...j }) => j), { records, today, log, reader: { read: async (url) => whole.get(url) ?? reader.read(url) } });
   report(results);
-  for (const j of results) if (j.verdict !== 'unread') index.jobs[postingKey(j.url)] = today;
+  const now = bestFirst(results, opts.add);
+  const later = new Set(bestFirst(results).slice(now.length));
+  for (const j of results) if (j.verdict !== 'unread' && !later.has(j)) index.jobs[postingKey(j.url)] = today;
   for (const [key, checked] of Object.entries(index.jobs)) if (Date.parse(today) - Date.parse(checked) > 120 * DAY) delete index.jobs[key];
-  if (!opts.dryRun) console.log(`\n${await addToPipeline(results, 'board-sweep', today)} jobs added under Pending in pipeline.md.`);
+  if (!opts.dryRun) console.log(`\n${await addToPipeline(now, 'board-sweep', today)} jobs added under Pending in pipeline.md${later.size ? `, ${later.size} left for the next run` : ''}.`);
   if (!opts.dryRun || opts.index !== INDEX) {
     mkdirSync(dirname(opts.index), { recursive: true });
     writeFileSync(`${opts.index}.new`, JSON.stringify(index));
     renameSync(`${opts.index}.new`, opts.index);
   }
-  if (opts.json) writeFileSync(opts.json, JSON.stringify(results.filter((j) => !j.addon).map(({ line, addon, addonNotes, ...j }) => ({ ...j, line })), null, 1));
+  if (opts.json) writeFileSync(opts.json, JSON.stringify(results.filter((j) => !j.addon).map(({ line, addon, addonNotes, cvNotes, ...j }) => ({ ...j, reason: reason({ line }) })), null, 1));
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) await main();

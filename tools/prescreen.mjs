@@ -14,12 +14,16 @@
 // Options:
 //   --write        save the result: a job the rules stop moves to Processed with the reason, the others
 //                  get a `rules` note. With --dropped, the jobs that pass are added under Pending.
+//   --add 40       with --dropped --write: add at most 40 jobs (this is the default), the best first.
+//                  What is left comes back in the next run with --days 2 or more
 //   --all          also list the jobs the rules stop
 //   --max 50       read at most 50 postings
 //   --json <file>  write the results to a file, for another tool
 //
 // Read the jobs marked `read` first, then `maybe`. The rules know the title, place, pay, years and
 // travel. They do not know whether the work itself fits, so a person or a model still reads those.
+// [Square brackets] at the end of a line compare the posting with the CV. They are for the terminal:
+// the tool never saves them, because pipeline.md is public.
 //
 // It reuses career-ops' own readers and writers, so career-ops/ must be installed. Without --write
 // it changes no file in the repository.
@@ -90,7 +94,7 @@ export function openRecords({ files = FILES, today = isoDay() } = {}) {
 // ── The screening ───────────────────────────────────────────────────
 
 // Reads and checks every job of `list` ({ url, company, title, place, posted }). Returns the same
-// jobs with { verdict, score, line, age, error, addon }.
+// jobs with { verdict, score, line, cvNotes, age, error, addon }.
 export async function screen(list, { records, today = isoDay(), log = () => {}, reader = openReader(), workers = 6 } = {}) {
   const { parseYearsRequirement } = await load('jd-years.mjs');
   const addon = existsSync(ADDON) ? await import(pathToFileURL(ADDON).href) : null;
@@ -116,8 +120,11 @@ export async function screen(list, { records, today = isoDay(), log = () => {}, 
     out.push({ ...job, title, place, posted, age, ...result, addon: own?.drop?.length ? own.drop : null, addonNotes: own?.notes ?? [] });
   });
   const order = { read: 0, maybe: 1, unread: 2, skip: 3 };
-  out.sort((a, b) => order[a.verdict] - order[b.verdict] || b.score - a.score || (a.age ?? 99) - (b.age ?? 99) || a.company.localeCompare(b.company));
-  // One employer often posts one job several times. The best one stays, the others are repeats of it.
+  return foldRepeats(out.sort((a, b) => order[a.verdict] - order[b.verdict] || b.score - a.score || (a.age ?? 99) - (b.age ?? 99) || a.company.localeCompare(b.company)));
+}
+
+// One employer often posts one job several times. The first one of the list stays, the others are repeats of it.
+export function foldRepeats(out) {
   const first = new Map();
   for (const j of out) {
     if (j.verdict !== 'read' && j.verdict !== 'maybe') continue;
@@ -129,6 +136,13 @@ export async function screen(list, { records, today = isoDay(), log = () => {}, 
   return out;
 }
 
+// The jobs to add now, at most `max`: `read` before `maybe`, and in each group the ones of the last week first.
+export function bestFirst(results, max = Infinity) {
+  const rank = (j) => (j.verdict === 'read' ? 0 : 2) + (j.age != null && j.age <= 7 ? 0 : 1);
+  return results.filter((j) => !j.addon && (j.verdict === 'read' || j.verdict === 'maybe'))
+    .sort((a, b) => rank(a) - rank(b) || b.score - a.score || (a.age ?? 99) - (b.age ?? 99)).slice(0, max);
+}
+
 const clip = (s, n) => (String(s ?? '').length > n ? `${String(s).slice(0, n - 1)}…` : String(s ?? ''));
 export const reason = (job) => job.line.replace(/^(?:read|maybe|skip)(?: [\d.]+)?: /, '');
 export function report(results, { all = false, print = console.log } = {}) {
@@ -137,7 +151,7 @@ export function report(results, { all = false, print = console.log } = {}) {
     const group = shown.filter((j) => j.verdict === verdict);
     if (!group.length || (verdict === 'skip' && !all)) continue;
     print(`\n${head} (${group.length})`);
-    for (const j of group) print(`${verdict === 'read' || verdict === 'maybe' ? `${j.score.toFixed(1)} | ` : ''}${clip(j.company, 28)} | ${clip(j.title, 70)} | ${reason(j)}${j.copies ? ` | posted ${j.copies} times` : ''}${j.age != null ? ` | ${j.age}d` : ''} | ${j.url}`);
+    for (const j of group) print(`${verdict === 'read' || verdict === 'maybe' ? `${j.score.toFixed(1)} | ` : ''}${clip(j.company, 28)} | ${clip(j.title, 70)} | ${reason(j)}${j.copies ? ` | posted ${j.copies} times` : ''}${j.age != null ? ` | ${j.age}d` : ''}${j.cvNotes?.length ? ` | [${j.cvNotes.join('; ')}]` : ''} | ${j.url}`);
   }
   const own = results.filter((j) => j.addon && j.verdict !== 'skip');
   if (own.length) {
@@ -145,7 +159,7 @@ export function report(results, { all = false, print = console.log } = {}) {
     for (const j of own) print(`  ${clip(j.company, 28)} | ${clip(j.title, 60)} | "${clip(j.addon.join('", "'), 60)}" | ${j.url}`);
   }
   const why = {};
-  for (const j of shown.filter((x) => x.verdict === 'skip')) for (const s of new Set((j.stops.length ? j.stops : ['points']).map((x) => x.replace(/:.*| \d+%.*| as #.*| of http.*| \d+ days ago/, '')))) why[s] = (why[s] ?? 0) + 1;
+  for (const j of shown.filter((x) => x.verdict === 'skip')) for (const s of new Set((j.stops.length ? j.stops : ['points']).map((x) => x.replace(/^posted \d+ days ago$/, 'too old').replace(/:.*| \d+%.*| as #.*| of http.*/, '')))) why[s] = (why[s] ?? 0) + 1;
   const n = (v) => shown.filter((j) => j.verdict === v).length;
   print(`\n${results.length} postings: ${n('read')} read first, ${n('maybe')} maybe, ${n('skip')} skipped, ${n('unread')} not read${own.length ? `, ${own.length} ruled out by the add-on` : ''}.`);
   if (n('skip')) print(`Skipped for: ${Object.entries(why).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k} ${v}`).join(', ')}.${all ? '' : ' List them with --all.'}`);
@@ -177,9 +191,9 @@ export function markPipeline(text, results, today) {
   return { text: out, skipped: processed.length, marked };
 }
 // Adds jobs that passed to pipeline.md and the scan log, through career-ops' own writers.
-export async function addToPipeline(results, source, today) {
+export async function addToPipeline(jobs, source, today) {
   const scan = await load('scan.mjs');
-  const offers = results.filter((j) => !j.addon && (j.verdict === 'read' || j.verdict === 'maybe')).map((j) => ({
+  const offers = bestFirst(jobs).map((j) => ({
     url: j.url, company: j.company, title: j.title, location: j.place, source, postedAt: j.posted ? Date.parse(j.posted) : undefined,
     note: [`rules ${j.verdict} ${j.score.toFixed(1)}: ${reason(j)}`, ...(j.addonNotes ?? [])].join('; '),
   }));
@@ -191,18 +205,18 @@ export async function addToPipeline(results, source, today) {
 // ── The command ─────────────────────────────────────────────────────
 
 function parseArgs(argv) {
-  const opts = { links: [], dropped: false, days: 1, write: false, all: false, max: Infinity, json: null, file: null };
+  const opts = { links: [], dropped: false, days: 1, write: false, all: false, max: Infinity, add: 40, json: null, file: null };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === '--dropped') opts.dropped = true;
     else if (a === '--write') opts.write = true;
     else if (a === '--all') opts.all = true;
-    else if (a === '--days' || a === '--max') opts[a.slice(2)] = Number(argv[++i]);
+    else if (a === '--days' || a === '--max' || a === '--add') opts[a.slice(2)] = Number(argv[++i]);
     else if (a === '--json' || a === '--file') opts[a.slice(2)] = argv[++i];
     else if (/^https?:\/\//.test(a)) opts.links.push(a);
     else return null;
   }
-  return Number.isNaN(opts.days) || Number.isNaN(opts.max) ? null : opts;
+  return [opts.days, opts.max, opts.add].some(Number.isNaN) ? null : opts;
 }
 
 // Jobs the scanner dropped on title or place that pass the title and place rules here.
@@ -229,7 +243,7 @@ export async function droppedJobs(records, { today, days }) {
 async function main() {
   const opts = parseArgs(process.argv.slice(2));
   if (!opts) {
-    console.error('Usage: node tools/prescreen.mjs [--dropped [--days N]] [--write] [--all] [--max N] [--json file] [--file list.txt] [links]');
+    console.error('Usage: node tools/prescreen.mjs [--dropped [--days N] [--add N]] [--write] [--all] [--max N] [--json file] [--file list.txt] [links]');
     process.exit(1);
   }
   if (!existsSync(join(CO, 'scan.mjs'))) {
@@ -259,9 +273,13 @@ async function main() {
   if (!list.length) return console.log('Nothing to screen.');
   const results = await screen(list, { records, today, log });
   report(results, { all: opts.all });
-  if (opts.json) writeFileSync(opts.json, JSON.stringify(results.filter((j) => !j.addon).map(({ pipelineLine, line, addon, addonNotes, ...j }) => ({ ...j, reason: reason({ line }) })), null, 1));
+  if (opts.json) writeFileSync(opts.json, JSON.stringify(results.filter((j) => !j.addon).map(({ pipelineLine, line, addon, addonNotes, cvNotes, ...j }) => ({ ...j, reason: reason({ line }) })), null, 1));
   if (!opts.write) return;
-  if (opts.dropped) return console.log(`\n${await addToPipeline(results, 'prescreen-dropped', today)} jobs added under Pending in pipeline.md.`);
+  if (opts.dropped) {
+    const now = bestFirst(results, opts.add), all = bestFirst(results).length;
+    console.log(`\n${await addToPipeline(now, 'prescreen-dropped', today)} jobs added under Pending in pipeline.md${all > now.length ? `, ${all - now.length} left out (--add ${opts.add})` : ''}.`);
+    return;
+  }
   const { withPipelineLock } = await load('pipeline-lock.mjs');
   const { atomicWriteFile } = await load('scan.mjs');
   await withPipelineLock(FILES.pipeline, async () => {
