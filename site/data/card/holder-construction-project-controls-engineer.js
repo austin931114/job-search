@@ -21,7 +21,7 @@ window.CARD["holder-construction-project-controls-engineer"] = {
  ],
  "short": [
   "What decides it: whether you can explain how a subcontractor's potential change is reviewed, priced, logged and turned into a change order, and why billing must match the work. That is the first duty, followed by MEP manifest billing and exposure to subcontractor cash flow and owner billing (as of 2026-12-23).",
-  "The one thing to practice: talk through a potential change review out loud: scope against the contract and drawings, quantities, rates and markups, backup, time impact, a log entry the same day, a written reply to the subcontractor [inferred from JD; the site's changes subject has the steps].",
+  "The one thing to practice: talk through a potential change review out loud: scope against the contract and drawings, quantities, rates and markups, backup, time impact, a log entry the same day, a written reply to the subcontractor [inferred from JD; the site's changes topic has the steps].",
   "Expect direct technical questions. The only project controls report (a manager, 2024) was asked how to find discrepancies in cash flow projections, and said the questions tested reasoning to a solution [candidate reports only, 1 of 9] (interviewed 2024-04, review dated 2024-07-12).",
   "Biggest gap, with an honest answer: no construction work (report 016). Say: \"Construction cost is new to me. I check numbers for a living: I found why an extraction pipeline lost rows and got every row read. I would learn your change process and Procore first.\"",
   "Why Holder: data center work in Northern Virginia; more than 90% of its work is from repeat clients (as of 2026-12-23), and it has delivered more than 6.4 GW of data center capacity (as of 2026-12-12).",

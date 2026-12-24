@@ -156,7 +156,7 @@ window.CARD["inovalon-cloud-operations-engineer"] = {
     "os",
     "linux-short"
    ],
-   "why": "Windows and Linux administration; the first subject leads to the DevOps guide's section on Windows Server and PowerShell."
+   "why": "Windows and Linux administration; the first topic leads to the DevOps guide's section on Windows Server and PowerShell."
   },
   {
    "tier": "more",

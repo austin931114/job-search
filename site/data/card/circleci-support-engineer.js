@@ -234,7 +234,7 @@ window.CARD["circleci-support-engineer"] = {
    "ids": [
     "ind-sec"
    ],
-   "why": "the posting names vulnerability (CVE) triage as a nice to have and security basics as required; this subject explains the CVE and KEV lists and which flaws to fix first."
+   "why": "the posting names vulnerability (CVE) triage as a nice to have and security basics as required; this topic explains the CVE and KEV lists and which flaws to fix first."
   },
   {
    "tier": "more",

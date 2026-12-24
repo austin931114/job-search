@@ -131,7 +131,7 @@ In order of importance:
 - More important: [Git](../../site/subject.html?id=git) `git`: Git and code hosting sign-in are required.
 - More important: [DNS](../../site/subject.html?id=dns) `dns`: networking basics are required and a gap; builds that fail on name lookups.
 - More important: [TLS and certificates](../../site/subject.html?id=tls) `tls`: certificate problems are a nice to have, and security basics are required.
-- More important: [Security and identity](../../site/subject.html?id=ind-sec) `ind-sec`: the posting names vulnerability (CVE) triage as a nice to have and security basics as required; this subject explains the CVE and KEV lists and which flaws to fix first.
+- More important: [Security and identity](../../site/subject.html?id=ind-sec) `ind-sec`: the posting names vulnerability (CVE) triage as a nice to have and security basics as required; this topic explains the CVE and KEV lists and which flaws to fix first.
 - More important: [Vulnerability management: EPSS, VEX, scanners and ASPM](../../site/subject.html?id=vuln) `vuln`: CVE triage, a nice to have in the posting: whether a customer's build image is affected by a CVE.
 - More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: the posting names iOS code signing, support bundles and identity providers, which are gaps for you.
 - Less important: [Why this job, and why them?](../../site/subject.html?id=why) `why`: "why support" after engineering work.

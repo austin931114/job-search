@@ -160,13 +160,13 @@ Study sheet for the job family: [Implementation, technical account and customer 
 - Less important: [The mock demo](../../site/subject.html?id=demo) `demo`: a walkthrough of a product could be the exercise [inferred]; no reports either way.
 - Less important: [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader`: a founder may join at the end [inferred].
 - Less important: [When the questions go deeper than you know](../../site/subject.html?id=limit) `limit`: pay rules differ by state, and nobody knows them all by heart.
-- Less important: [B2B SaaS: seats, usage and outcome prices](../../site/subject.html?id=ind-saas) `ind-saas`: the posting names SaaS, but this subject covers prices and customer numbers.
+- Less important: [B2B SaaS: seats, usage and outcome prices](../../site/subject.html?id=ind-saas) `ind-saas`: the posting names SaaS, but this topic covers prices and customer numbers.
 - Less important: [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay` and [Your questions to them](../../site/subject.html?id=questions) `questions`: the range is posted; no reports either way.
 - Can skip: none. No source shows a round that leaves any of these out.
 
 Missing from the site:
 - Payroll for field crews: overtime by the day and by the week, double time, meal breaks, pay codes, prevailing wage and certified payroll, and hours sent to QuickBooks or ADP. The site has one paragraph on prevailing wages; the full card works through one week of pay rules.
-- Location on a phone: geofences, the permissions an app needs, gaps in the track, and battery use. The site's subject on mobile apps covers networks, versions, links and push messages.
+- Location on a phone: geofences, the permissions an app needs, gaps in the track, and battery use. The site's topic on mobile apps covers networks, versions, links and push messages.
 
 ## Gaps and how to answer them (Less important)
 

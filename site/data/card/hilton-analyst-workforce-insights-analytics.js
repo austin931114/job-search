@@ -236,7 +236,7 @@ window.CARD["hilton-analyst-workforce-insights-analytics"] = {
    "ids": [
     "gov"
    ],
-   "why": "its rules for suppressing small counts so that no person can be identified apply to HR reports too; the rest of the subject is about public data."
+   "why": "its rules for suppressing small counts so that no person can be identified apply to HR reports too; the rest of the topic is about public data."
   },
   {
    "tier": "less",

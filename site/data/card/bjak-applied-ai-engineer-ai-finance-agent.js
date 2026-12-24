@@ -84,7 +84,7 @@ window.CARD["bjak-applied-ai-engineer-ai-finance-agent"] = {
     "ml",
     "ml-basics"
    ],
-   "why": "ML questions came up in three AI test reports and PyTorch in two, one dated November 2025 [candidate reports only]. The longer text of the first subject, \"PyTorch basics for an LLM application engineer\", covers tensors, the training loop, eval mode and no_grad (site text added 2026-12-23)."
+   "why": "ML questions came up in three AI test reports and PyTorch in two, one dated November 2025 [candidate reports only]. The longer text of the first topic, \"PyTorch basics for an LLM application engineer\", covers tensors, the training loop, eval mode and no_grad (site text added 2026-12-23)."
   },
   {
    "tier": "more",

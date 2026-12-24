@@ -109,7 +109,7 @@ Study sheet for the job family: [Implementation, technical account and customer 
 In order of importance:
 - More important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories` and [Amazon Leadership Principles](../../site/subject.html?id=lp) `lp`: one true story per principle, with your own part and a number; every interview scores them.
 - More important: [Related jobs: architect, implementation, integration, delivery](../../site/subject.html?id=rounds-similar) `rounds-similar`: start with its topic "Delivery consultant", built on 9 ProServe reports.
-- More important: [AWS core services](../../site/subject.html?id=aws-core) `aws-core`: the posting names EC2, S3, RDS, Lambda, IAM, VPC and CloudFormation, and the subject's terms list the Well-Architected Framework's six pillars, which report 118 asks you to learn.
+- More important: [AWS core services](../../site/subject.html?id=aws-core) `aws-core`: the posting names EC2, S3, RDS, Lambda, IAM, VPC and CloudFormation, and the topic's terms list the Well-Architected Framework's six pillars, which report 118 asks you to learn.
 - More important: [Walk me through your project](../../site/subject.html?id=project) `project`: the phone screen asks technical questions from your resume.
 - More important: [Work style surveys, simulations and games](../../site/subject.html?id=oa-self) `oa-self`: AWS lists a work style assessment and a work sample simulation.
 - More important: [Permissions: IAM, credentials and secrets](../../site/subject.html?id=iam) `iam`: named in the posting, not in your CV.
@@ -128,7 +128,7 @@ In order of importance:
 - More important: [Saying no, and feedback to the product team](../../site/subject.html?id=advise) `advise`: the trusted advisor duty.
 - More important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: a 2025 associate phone screen had a medium LeetCode-style problem, and a November 2025 Glassdoor summary that the site cites names 2 coding rounds in the loop [candidate reports only].
 - More important: [SQL](../../site/subject.html?id=sql) `sql`: the posting names SQL and PostgreSQL.
-- More important: [How a database works, and which kind to choose](../../site/subject.html?id=db-choose) `db-choose`: RDS is named in the posting, not in your CV, and this subject's terms cover RDS.
+- More important: [How a database works, and which kind to choose](../../site/subject.html?id=db-choose) `db-choose`: RDS is named in the posting, not in your CV, and this topic's terms cover RDS.
 - More important: [DynamoDB and caches](../../site/subject.html?id=dynamo) `dynamo`: named in the posting, not in your CV.
 - More important: [Spark and Kafka](../../site/subject.html?id=stream) `stream` and [Hadoop, YARN, Hive and HBase](../../site/subject.html?id=hadoop) `hadoop`: Hadoop is named in the posting, not in your CV; your Spark work is close.
 - More important: [Warehouses: speed and cost](../../site/subject.html?id=warehouse) `warehouse`: large-scale data analytics and warehousing.
@@ -146,7 +146,7 @@ Missing from the site:
 ## Gaps and how to answer them (Less important)
 
 - AWS depth, mostly Azure (partial; [30]): "My architecture work is on Azure, and on AWS I deployed a model as an API. I map each Azure part to its AWS service and am learning the AWS side to that depth." Your CV also lists S3, EC2, Lambda and SageMaker; name only the ones you can discuss in detail. Bring the drawing from the 15-minute version.
-- RDS, IAM, VPC and CloudFormation not in the CV (partial; [30]): learn each to the level of its site subject (`db-choose` for RDS, then `iam`, `vpc` and `cfn`): what it is for, and one common fault. For CloudFormation, start from Terraform.
+- RDS, IAM, VPC and CloudFormation not in the CV (partial; [30]): learn each to the level of its site topic (`db-choose` for RDS, then `iam`, `vpc` and `cfn`): what it is for, and one common fault. For CloudFormation, start from Terraform.
 - DynamoDB and Hadoop not in the CV (partial; [30]): say plainly you have not run them; your Spark and SQL work is the closest, and `stream` and `dynamo` cover the rest.
 - No cloud migration project (missing; [30]): "I have not led a cloud migration. This is how I would plan one: inventory and dependencies, a choice for each application, waves, testing and a way back." Use the topic Replace an old system: move, check, switch, and a way back, and `db-change`.
 - An early-career seat (likely question; [3], [4]): say what draws you to it, such as customer work on AI and ML and the chance to build AWS depth; `hire-fit`.

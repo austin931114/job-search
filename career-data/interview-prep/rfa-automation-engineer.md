@@ -99,7 +99,7 @@ Study sheet for the job family: [DevOps, SRE or platform engineer](../../site/pr
 - More important: [Release strategies and rollback](../../site/subject.html?id=release) `release`: staged rollout for fixes pushed to client machines.
 - More important: [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api`: PSA, RMM and documentation tools joined through APIs and webhooks ([1]).
 - More important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: daily AI use and review of AI-written code are required ([1]).
-- More important: [AI at work: use cases, value and rules](../../site/subject.html?id=ai-biz) `ai-biz`: responsible AI and guardrails are required ([1]); this subject covers when an LLM is the wrong tool and which reviews a risky use needs ([16]).
+- More important: [AI at work: use cases, value and rules](../../site/subject.html?id=ai-biz) `ai-biz`: responsible AI and guardrails are required ([1]); this topic covers when an LLM is the wrong tool and which reviews a risky use needs ([16]).
 - More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: how to answer for RMM, SOAR and Rewst; its deeper reading covers Power Automate and Copilot Studio ([16]).
 - More important: [Connect two systems](../../site/subject.html?id=design-connect) `design-connect`: its deeper reading covers no-code automation in Zapier, Make and n8n ([16]).
 - More important: [Security and identity](../../site/subject.html?id=ind-sec) `ind-sec`: it does not name RFA, but covers which flaws to fix first (CISA's KEV list of exploited flaws) and fixing findings by their due date.

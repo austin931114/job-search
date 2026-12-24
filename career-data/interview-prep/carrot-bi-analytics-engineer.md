@@ -130,7 +130,7 @@ In order of importance:
 - Less important: [Warehouses: speed and cost](../../site/subject.html?id=warehouse) `warehouse`: Snowflake is in Carrot's data engineering postings.
 - Less important: [Thank-you notes and follow-up](../../site/subject.html?id=hire-follow) `hire-follow`: two of three Glassdoor reports for other Carrot jobs end in silence or a sour ending ([22]).
 - Less important: [Public sector data: rates, privacy and small counts](../../site/subject.html?id=gov) `gov`: its small cell terms fit reports that employers see.
-- Less important: [Other BI tools: Domo, Hex, Sigma and ThoughtSpot](../../site/subject.html?id=bi-other) `bi-other`: Domo is one of the four example tools in the posting; the others have their own subjects.
+- Less important: [Other BI tools: Domo, Hex, Sigma and ThoughtSpot](../../site/subject.html?id=bi-other) `bi-other`: Domo is one of the four example tools in the posting; the others have their own topics.
 
 Missing from the site:
 - Eligibility periods in benefits data: each member's coverage dates under each employer, which per-member metrics are counted from. Carrot sells to employers and health plans ([1]). The site covers eligibility files, enrollment rates and member months, but not coverage that starts and stops.

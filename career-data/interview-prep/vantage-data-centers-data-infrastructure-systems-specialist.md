@@ -88,7 +88,7 @@ Spare: "How much of the automation is in Go or Java today, and what would you wa
 
 ## Site topics to study for this job (More important)
 
-Study sheet for the job family: [Data engineer](../../site/prepare.html?job=data-eng), plus the data center subjects below.
+Study sheet for the job family: [Data engineer](../../site/prepare.html?job=data-eng), plus the data center topics below.
 
 - More important: [SQL](../../site/subject.html?id=sql) `sql` and [SQL follow-ups: broken queries, speed and self joins](../../site/subject.html?id=sql-more) `sql-more`: interval data, totals and gaps.
 - More important: [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile` and [Data quality](../../site/subject.html?id=quality) `quality`: a bill against the readings; complete, unique, in-range data.

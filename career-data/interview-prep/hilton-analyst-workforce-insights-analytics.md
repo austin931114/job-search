@@ -130,7 +130,7 @@ In order of importance:
 - Less important: [Tableau and Looker](../../site/subject.html?id=looker) `looker`: Tableau is accepted in place of Power BI.
 - Less important: [Why this job, and why them?](../../site/subject.html?id=why) `why`: the 130,000 hires fact.
 - Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: the evaluation says you may be seen as over-qualified.
-- Less important: [Public sector data: rates, privacy and small counts](../../site/subject.html?id=gov) `gov`: its rules for suppressing small counts so that no person can be identified apply to HR reports too; the rest of the subject is about public data.
+- Less important: [Public sector data: rates, privacy and small counts](../../site/subject.html?id=gov) `gov`: its rules for suppressing small counts so that no person can be identified apply to HR reports too; the rest of the topic is about public data.
 - Less important: [Thank-you notes and follow-up](../../site/subject.html?id=hire-follow) `hire-follow`: Hilton's own tips ask for a thank-you note after the interview ([2]).
 - Can skip: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: where Hilton analyst and HR data reports describe the technical step (2023 to 2026), it is a data case presented with slides or Power BI, plus a DAX question in 2024, not an algorithm puzzle; Hilton's own tips describe a recruiter prescreen and behavioral interviews; and the posting requires Excel and names only SQL besides it ([1] [2] [4] [5] [6] [7]).
 

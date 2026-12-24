@@ -102,7 +102,7 @@ window.CARD["micron-ai-product-engineer"] = {
    "ids": [
     "api"
    ],
-   "why": "connecting LLMs through APIs and tool calling is a named duty, and API design is a named skill; this subject is more about using APIs."
+   "why": "connecting LLMs through APIs and tool calling is a named duty, and API design is a named skill; this topic is more about using APIs."
   },
   {
    "tier": "more",

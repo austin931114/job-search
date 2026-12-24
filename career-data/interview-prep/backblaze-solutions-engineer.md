@@ -117,7 +117,7 @@ Typical: 4 conversations (as of 2026-11-18, unchanged on 2026-12-23; [1] [2] [5]
 
 Study sheet for the job family: [Solutions engineer](../../site/prepare.html?job=solutions)
 
-The posting says what the four conversations will ask, but no candidate report covers this role, so the tags follow the job description: a subject the posting names is More important, any other is Less important (no reports either way).
+The posting says what the four conversations will ask, but no candidate report covers this role, so the tags follow the job description: a topic the posting names is More important, any other is Less important (no reports either way).
 
 In order of importance:
 - More important: [Proof of concept, business case and questionnaires](../../site/subject.html?id=pilot) `pilot`: the posting's interview section is built around a PoC you ran.

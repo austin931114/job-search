@@ -4,7 +4,7 @@ Built 2026-12-23 from the cards in this folder. One card per job the tracker mar
 
 How to use a card (15 minutes): read its header and "The 15-minute version", then the round you are about to have, then the five questions to ask. The site links in "Study first" are the subjects to open.
 
-Site links and each card's list of missing topics were checked against the study site again on the evening of 2026-12-23, after it gained its gap topics that day. A subject added since then may cover a topic still listed as missing.
+Site links and each card's list of missing topics were checked against the study site again on the evening of 2026-12-23, after it gained its gap topics that day. A topic added since then may cover a topic still listed as missing.
 
 Cards: 44 of 44 jobs (43 employers).
 

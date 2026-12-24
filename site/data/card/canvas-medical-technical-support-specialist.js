@@ -23,7 +23,7 @@ window.CARD["canvas-medical-technical-support-specialist"] = {
   "Evidence is thin. The posting lists no interview steps, the careers page has no process text, and no candidate report turned up for any Canvas Medical role, in English or Mandarin (as of 2026-12-23). Every step and question on this card is [inferred from JD]. Ask the recruiter for the steps, and whether AI tools are allowed in any exercise.",
   "What will likely decide it: hands-on troubleshooting with the tools the posting names (Sentry, Elastic ES|QL, read-only SQL, REST and FHIR API responses), and writing that both clinicians and engineers can act on (as of 2026-12-22) [inferred from JD].",
   "The one exercise to practice: one ticket from start to end, out loud. Read the symptom, query the logs, confirm the data with a read-only SQL query, read the stack trace, then write the escalation: steps to reproduce, expected and actual result, and the evidence [inferred from JD]. Practice it with someone watching: Canvas's only published hiring note, on a security posting, makes its main technical interview a paired session with an engineer on job-like work, so a live, paired ticket walk-through is plausible here too [inferred from JD] (the researcher's inference from that other posting; not reported for this job).",
-  "Biggest gap: healthcare. The posting's healthcare section asks for experience with clinical workflows and EMR systems, and familiarity with FHIR, HL7 or CCDA, and medical billing, while another line accepts a strong willingness to learn clinical and operational workflows fast instead of healthcare experience (as of 2026-12-23). Your CV shows none of them. Corrected on 2026-12-23 (review): this card said the posting requires these; it lists them under their own heading, apart from its required experience. Honest answer: \"Healthcare is new to me. I learn a domain fast, as I did with commercial real estate at Proptimal.\" Add what you studied (FHIR resources, HL7 versus FHIR, EPCS, claims) only after you have studied it; the site's `health` subject covers HIPAA, FHIR, HL7 v2 and claims basics.",
+  "Biggest gap: healthcare. The posting's healthcare section asks for experience with clinical workflows and EMR systems, and familiarity with FHIR, HL7 or CCDA, and medical billing, while another line accepts a strong willingness to learn clinical and operational workflows fast instead of healthcare experience (as of 2026-12-23). Your CV shows none of them. Corrected on 2026-12-23 (review): this card said the posting requires these; it lists them under their own heading, apart from its required experience. Honest answer: \"Healthcare is new to me. I learn a domain fast, as I did with commercial real estate at Proptimal.\" Add what you studied (FHIR resources, HL7 versus FHIR, EPCS, claims) only after you have studied it; the site's `health` topic covers HIPAA, FHIR, HL7 v2 and claims basics.",
   "For \"why us\": Canvas Studio, in beta since 2026-05-21, lets clinicians and staff build EMR workflows that run as plugins, powered by Claude Code and the Canvas SDK. Your Python and AI coding agent work fits the plugin tickets that will bring. Canvas was also named 2026 Best in KLAS for Ambulatory Specialty EHR (as of 2026-02-04)."
  ],
  "steps": {
@@ -134,7 +134,7 @@ window.CARD["canvas-medical-technical-support-specialist"] = {
    "ids": [
     "scripts"
    ],
-   "why": "the posting names log analysis with Elastic; this subject teaches finding and counting errors in a log, with shell rather than ES|QL. Added on 2026-12-23 (review)."
+   "why": "the posting names log analysis with Elastic; this topic teaches finding and counting errors in a log, with shell rather than ES|QL. Added on 2026-12-23 (review)."
   },
   {
    "tier": "more",
@@ -239,7 +239,7 @@ window.CARD["canvas-medical-technical-support-specialist"] = {
    "ids": [
     "ind-saas"
    ],
-   "why": "how a software company charges and keeps its customers; the site's healthcare subject notes that Canvas prices by monthly active patients, a usage price; no reports either way, and the posting does not name it."
+   "why": "how a software company charges and keeps its customers; the site's healthcare topic notes that Canvas prices by monthly active patients, a usage price; no reports either way, and the posting does not name it."
   }
  ],
  "missing": [

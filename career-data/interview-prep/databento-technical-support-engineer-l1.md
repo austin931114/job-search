@@ -147,7 +147,7 @@ In order of importance:
 - Less important: [Angry customers, and saying no](../../site/subject.html?id=angry) `angry`: not reported; no reports either way.
 - Less important: [Lead an incident](../../site/subject.html?id=incident) `incident`: Databento runs a status page ([6]), but incidents are not named in the posting; no reports either way.
 - Less important: [TLS and certificates](../../site/subject.html?id=tls) `tls`: a broken certificate chain is a common cause of a failed API call [inferred]; not named; no reports either way.
-- Less important: [B2B SaaS: seats, usage and outcome prices](../../site/subject.html?id=ind-saas) `ind-saas`: billing is a named L1 issue and Databento prices by usage with credits ([1] [7]); this subject explains usage pricing for the industry, not a billing ticket; no reports either way.
+- Less important: [B2B SaaS: seats, usage and outcome prices](../../site/subject.html?id=ind-saas) `ind-saas`: billing is a named L1 issue and Databento prices by usage with credits ([1] [7]); this topic explains usage pricing for the industry, not a billing ticket; no reports either way.
 - Less important: [AI tools, proctoring and disclosure in tests](../../site/subject.html?id=oa-ai) `oa-ai`: the FAQ says most take-homes were dropped because of AI ([3]), so if a written exercise or test comes, ask its AI rule first; no reports either way.
 - Less important: [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome`: the FAQ says most roles no longer have one; where used, about an hour ([3]).
 - Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: not named; no reports either way.

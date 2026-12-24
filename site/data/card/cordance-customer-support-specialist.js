@@ -294,7 +294,7 @@ window.CARD["cordance-customer-support-specialist"] = {
    "ids": [
     "ind-saas"
    ],
-   "why": "the posting prefers experience supporting SaaS or B2B software, and Cordance buys B2B SaaS companies, but this subject covers SaaS prices and metrics, which the posting does not name; no reports either way."
+   "why": "the posting prefers experience supporting SaaS or B2B software, and Cordance buys B2B SaaS companies, but this topic covers SaaS prices and metrics, which the posting does not name; no reports either way."
   },
   {
    "tier": "less",

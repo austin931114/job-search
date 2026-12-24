@@ -151,7 +151,7 @@ window.CARD["legrand-logistics-analyst"] = {
    "ids": [
     "bids"
    ],
-   "why": "bid analysis for carriers is a named duty; this subject levels construction bids, the same idea."
+   "why": "bid analysis for carriers is a named duty; this topic levels construction bids, the same idea."
   },
   {
    "tier": "more",

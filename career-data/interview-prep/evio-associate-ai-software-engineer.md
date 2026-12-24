@@ -55,7 +55,7 @@ Typical: not published, and no candidate report exists for Evio Pharmacy Solutio
 - Follow-up depth: not reported. Expect "how do you know it is right?" after each answer [inferred from JD].
 - What a strong answer shows:
   - Placeholders for parameters, never strings glued together; a read-only database user; the result checked against a known answer, plus row counts, nulls and duplicates.
-  - For a 502: the function failed or returned a response that API Gateway could not use, so read the function's CloudWatch log, then check its timeout and permissions; a 504 points to a timeout instead (the `apigw` and `lambda` subjects).
+  - For a 502: the function failed or returned a response that API Gateway could not use, so read the function's CloudWatch log, then check its timeout and permissions; a 504 points to a timeout instead (the `apigw` and `lambda` topics).
   - Access tests: 200 for the right role, 403 for the wrong role, 401 with no sign-in (report 049).
   - Stories: [Data Accuracy] Lost rows in the Proptimal extraction pipeline; [Automation] Validation automation at Stampin' Up!
 
@@ -73,7 +73,7 @@ Typical: not published, and no candidate report exists for Evio Pharmacy Solutio
   - Stories: [Agentic] Human-in-the-loop LLM agent at Proptimal; [Deployment] Cancer-detection model on AWS.
 
 ### Online test or take-home (Less important)
-- No source mentions one at Evio, and the posting names none; no reports either way (as of 2026-12-23; [1]). If the recruiter names a platform, practice that kind of task (the `tests` subject).
+- No source mentions one at Evio, and the posting names none; no reports either way (as of 2026-12-23; [1]). If the recruiter names a platform, practice that kind of task (the `tests` topic).
 - Follow-up depth: not reported.
 
 ## Values and the behavioral round (More important)
@@ -123,7 +123,7 @@ In order of importance:
 - More important: [Walk me through your project](../../site/subject.html?id=project) `project` and [The hiring manager screen](../../site/subject.html?id=hire-manager) `hire-manager`: the posting asks you to explain technical choices.
 - More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: API Gateway and Redshift.
 - More important: [Warehouses: speed and cost](../../site/subject.html?id=warehouse) `warehouse` and [Hosting a web app on AWS](../../site/subject.html?id=hosting) `hosting`: Redshift and S3 are named; the work is read-only queries and files, so the basics are enough.
-- More important: [Languages in the posting that you do not use yet](../../site/subject.html?id=langs) `langs` and [Frontend basics: a streamed AI answer, Angular, React and Node.js](../../site/subject.html?id=frontend) `frontend`: TypeScript and React are named as a plus: read the JavaScript and TypeScript part of the first subject and the React part of the second.
+- More important: [Languages in the posting that you do not use yet](../../site/subject.html?id=langs) `langs` and [Frontend basics: a streamed AI answer, Angular, React and Node.js](../../site/subject.html?id=frontend) `frontend`: TypeScript and React are named as a plus: read the JavaScript and TypeScript part of the first topic and the React part of the second.
 - More important: [AI at work: use cases, value and rules](../../site/subject.html?id=ai-biz) `ai-biz`: following Evio's AI governance rules is a named duty: who may use what data in AI tools.
 - Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: an early-career title.
 - Less important: [AI and software engineer interviews, and the rules on AI tools](../../site/subject.html?id=rounds-ai) `rounds-ai`: how such loops run elsewhere; no Evio reports either way.

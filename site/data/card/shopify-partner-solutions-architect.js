@@ -119,7 +119,7 @@ window.CARD["shopify-partner-solutions-architect"] = {
     "payments",
     "freight"
    ],
-   "why": "shipping, logistics, payments and duties are named in the posting; the second subject has HS codes, Incoterms and landed cost."
+   "why": "shipping, logistics, payments and duties are named in the posting; the second topic has HS codes, Incoterms and landed cost."
   },
   {
    "tier": "more",

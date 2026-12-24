@@ -272,7 +272,7 @@ window.CARD["appfire-customer-success-manager"] = {
    "ids": [
     "bi-other"
    ],
-   "why": "Sigma is the analytics tool the posting names for watching account health; the subject gives it a few lines."
+   "why": "Sigma is the analytics tool the posting names for watching account health; the topic gives it a few lines."
   },
   {
    "tier": "less",

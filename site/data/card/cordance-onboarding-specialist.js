@@ -259,7 +259,7 @@ window.CARD["cordance-onboarding-specialist"] = {
    "ids": [
     "tam-account"
    ],
-   "why": "its mock onboarding presentation overlaps the implementation subject above, and the rest is about renewals, which the posting does not name; no reports either way."
+   "why": "its mock onboarding presentation overlaps the implementation topic above, and the rest is about renewals, which the posting does not name; no reports either way."
   },
   {
    "tier": "less",
@@ -287,7 +287,7 @@ window.CARD["cordance-onboarding-specialist"] = {
    "ids": [
     "ind-saas"
    ],
-   "why": "Cordance buys B2B SaaS companies and the posting prefers a SaaS background, but this subject covers SaaS prices and metrics, which the posting does not name; no reports either way."
+   "why": "Cordance buys B2B SaaS companies and the posting prefers a SaaS background, but this topic covers SaaS prices and metrics, which the posting does not name; no reports either way."
   },
   {
    "tier": "less",

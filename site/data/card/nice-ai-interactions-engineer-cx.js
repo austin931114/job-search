@@ -90,7 +90,7 @@ window.CARD["nice-ai-interactions-engineer-cx"] = {
    "ids": [
     "ind-voice"
    ],
-   "why": "the core of the posting is designing conversations: dialog flows, user intents, journeys and personas. It names no voice or chat channel; this subject teaches that design for both, and the contact center terms the posting prefers (CCaaS, ACD, IVR)."
+   "why": "the core of the posting is designing conversations: dialog flows, user intents, journeys and personas. It names no voice or chat channel; this topic teaches that design for both, and the contact center terms the posting prefers (CCaaS, ACD, IVR)."
   },
   {
    "tier": "more",

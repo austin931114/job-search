@@ -115,7 +115,7 @@ In order of importance:
 - More important: [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile`: invoices against shipments, and savings validation.
 - More important: [Capex, opex and budget tracking](../../site/subject.html?id=capex) `capex`: budget variance and accruals, named in the posting.
 - More important: [Vendors, contracts and buying](../../site/subject.html?id=vendors) `vendors`: RFQs, RFPs and supplier scorecards for carriers.
-- More important: [Construction bids and subcontracts](../../site/subject.html?id=bids) `bids`: bid analysis for carriers is a named duty; this subject levels construction bids, the same idea.
+- More important: [Construction bids and subcontracts](../../site/subject.html?id=bids) `bids`: bid analysis for carriers is a named duty; this topic levels construction bids, the same idea.
 - More important: [Improve a dashboard](../../site/subject.html?id=dash) `dash`: the KPI scorecards in the posting.
 - More important: [Negotiating with suppliers](../../site/subject.html?id=negotiate) `negotiate`: carrier negotiations are named; no reports either way.
 - More important: [SQL](../../site/subject.html?id=sql) `sql`: preferred; no reports either way.

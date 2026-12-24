@@ -297,7 +297,7 @@ window.CARD["workyard-software-implementation-specialist"] = {
    "ids": [
     "ind-saas"
    ],
-   "why": "the posting names SaaS, but this subject covers prices and customer numbers."
+   "why": "the posting names SaaS, but this topic covers prices and customer numbers."
   },
   {
    "tier": "less",
@@ -310,6 +310,6 @@ window.CARD["workyard-software-implementation-specialist"] = {
  ],
  "missing": [
   "Payroll for field crews: overtime by the day and by the week, double time, meal breaks, pay codes, prevailing wage and certified payroll, and hours sent to QuickBooks or ADP. The site has one paragraph on prevailing wages; the full card works through one week of pay rules.",
-  "Location on a phone: geofences, the permissions an app needs, gaps in the track, and battery use. The site's subject on mobile apps covers networks, versions, links and push messages."
+  "Location on a phone: geofences, the permissions an app needs, gaps in the track, and battery use. The site's topic on mobile apps covers networks, versions, links and push messages."
  ]
 };

@@ -191,7 +191,7 @@ window.CARD["nice-product-solution-consultant"] = {
     "writing",
     "vendors"
    ],
-   "why": "answering RFIs and RFPs is a named skill; the second subject shows them from the buyer's side."
+   "why": "answering RFIs and RFPs is a named skill; the second topic shows them from the buyer's side."
   },
   {
    "tier": "more",

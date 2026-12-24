@@ -278,7 +278,7 @@ window.CARD["carrot-bi-analytics-engineer"] = {
    "ids": [
     "bi-other"
    ],
-   "why": "Domo is one of the four example tools in the posting; the others have their own subjects."
+   "why": "Domo is one of the four example tools in the posting; the others have their own topics."
   }
  ],
  "missing": [

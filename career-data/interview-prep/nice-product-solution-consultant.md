@@ -81,7 +81,7 @@ Typical: 3 to 5 interviews, ending with a demo or presentation (2024 to 2025 whe
 - No source describes a final round for NICE presales; the 2025 Actimize loop ended after its fifth interview with no reply ([29]) [candidate reports only, 1 of 11].
 - Likely, if there is one [inferred from JD]: a sales or presales leader; why NICE, how you would ramp up on DCGA, and how you work with account executives.
 - Follow-up depth: not reported.
-- A strong answer: the `leader` subject's habits: short answers, a number, and a plan for what you would learn first.
+- A strong answer: the `leader` topic's habits: short answers, a number, and a plan for what you would learn first.
 
 ## Values and the behavioral round (More important)
 
@@ -131,7 +131,7 @@ In order of importance:
 - More important: [Why this job, and why them?](../../site/subject.html?id=why) `why` and [Walk me through your project](../../site/subject.html?id=project) `project`.
 - More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools` and [When the questions go deeper than you know](../../site/subject.html?id=limit) `limit`: NTR-X, Teams recording and the rules are new to you.
 - More important: [B2B SaaS: seats, usage and outcome prices](../../site/subject.html?id=ind-saas) `ind-saas`: a reported NICE call asked why NICE and your view of the future of AI; NICE is in its customer experience row, and it covers what a buyer asks before signing.
-- More important: [Written answers and ticket exercises](../../site/subject.html?id=writing) `writing` and [Vendors, contracts and buying](../../site/subject.html?id=vendors) `vendors`: answering RFIs and RFPs is a named skill; the second subject shows them from the buyer's side.
+- More important: [Written answers and ticket exercises](../../site/subject.html?id=writing) `writing` and [Vendors, contracts and buying](../../site/subject.html?id=vendors) `vendors`: answering RFIs and RFPs is a named skill; the second topic shows them from the buyer's side.
 - More important: [Azure operations](../../site/subject.html?id=azure) `azure` and [AWS core services](../../site/subject.html?id=aws-core) `aws-core`: knowledge of AWS or Azure is a plus in the posting.
 - Less important: [The interviewer plays the customer](../../site/subject.html?id=roleplay) `roleplay`: a demo panel may play the buyer.
 - Less important: [Zones, Regions and disaster recovery](../../site/subject.html?id=survive) `survive`: a recorder must not lose calls.

@@ -67,7 +67,7 @@ Typical: not published, and no candidate report exists for Evio Pharmacy Solutio
   - How do you keep PHI safe: encryption, IAM roles with least privilege, access logs, and only the fields a task needs ([20])?
 - Follow-up depth: not reported for Evio. In the snapshot from another insurer, the design round pressed on slowly changing provider data, late-arriving claims, batch plus incremental loads and limiting access to PHI ([16]) [third-party, not checked; another employer].
 - What a strong answer shows:
-  - Loads that can run twice without harm, with late rows handled (the `pipes` subject).
+  - Loads that can run twice without harm, with late rows handled (the `pipes` topic).
   - The Azure to AWS map said plainly: Synapse and Data Lake Storage to Redshift and S3, Spark jobs to Glue, the same Terraform habits.
   - [Capacity] Platform capacity at Volvo Cars: Terraform, Kubernetes, autoscaling, logging and metrics.
 

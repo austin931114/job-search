@@ -115,7 +115,7 @@ Study sheet for the job family: [AI engineer](../../site/prepare.html?job=ai-eng
 In order of importance:
 - More important: [Walk me through your project](../../site/subject.html?id=project) `project`: the manager round asks for a project like this job and your proudest one.
 - More important: [Agents that act, and their limits](../../site/subject.html?id=agents) `agents`: agentic AI, tool calling and workflow agents are named in the posting.
-- More important: [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api`: connecting LLMs through APIs and tool calling is a named duty, and API design is a named skill; this subject is more about using APIs.
+- More important: [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api`: connecting LLMs through APIs and tool calling is a named duty, and API design is a named skill; this topic is more about using APIs.
 - More important: [Does the AI work? Test sets and graders](../../site/subject.html?id=aieval) `aieval`: the posting asks you to test and validate agents.
 - More important: [Discovery: what does the customer need?](../../site/subject.html?id=discovery) `discovery`: user research, personas and requirements are named.
 - More important: [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics) `metrics`: adoption and measurable outcomes are part of the named duty.

@@ -106,7 +106,7 @@ Typical: not reported for engineering roles. A Glassdoor overview described as d
 
 Study sheet for the job family: [Data engineer](../../site/prepare.html?job=data-eng)
 
-No candidate report exists for any Bold Orange engineering interview, so the tags follow the job description: a subject the posting names is More important, any other is Less important (no reports either way).
+No candidate report exists for any Bold Orange engineering interview, so the tags follow the job description: a topic the posting names is More important, any other is Less important (no reports either way).
 
 In order of importance:
 - More important: [Warehouses: speed and cost](../../site/subject.html?id=warehouse) `warehouse`: its topics cover Snowpipe, streams and tasks, dynamic tables and Snowflake access roles, and its study guide section names Bold Orange.

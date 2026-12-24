@@ -138,7 +138,7 @@ window.CARD["sovos-ai-growth-engineer"] = {
     "code-data",
     "code-build"
    ],
-   "why": "REST, webhooks, files and error handling; code that reads logs and payload files; the small bank class in the third subject is the OOP refresher."
+   "why": "REST, webhooks, files and error handling; code that reads logs and payload files; the small bank class in the third topic is the OOP refresher."
   },
   {
    "tier": "more",

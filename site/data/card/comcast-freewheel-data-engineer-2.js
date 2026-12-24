@@ -208,7 +208,7 @@ window.CARD["comcast-freewheel-data-engineer-2"] = {
    "ids": [
     "ind-ad"
    ],
-   "why": "the posting names the programmatic ecosystem and compliance with industry regulations; this subject covers who keeps which fee, the privacy strings each ad request carries, and the 2026 Google remedy, with a one-sentence answer for FreeWheel."
+   "why": "the posting names the programmatic ecosystem and compliance with industry regulations; this topic covers who keeps which fee, the privacy strings each ad request carries, and the 2026 Google remedy, with a one-sentence answer for FreeWheel."
   },
   {
    "tier": "more",

@@ -191,7 +191,7 @@ window.CARD["coinbase-custody-product-operations-specialist"] = {
    "ids": [
     "ind-fin"
    ],
-   "why": "the posting names Legal and Compliance checkpoints, controls and risk partners in financial services; this subject says what each fintech rule changes in your work, including the GENIUS Act's stablecoin rules, and how Coinbase earns money from USDC and staking. It does not explain custody."
+   "why": "the posting names Legal and Compliance checkpoints, controls and risk partners in financial services; this topic says what each fintech rule changes in your work, including the GENIUS Act's stablecoin rules, and how Coinbase earns money from USDC and staking. It does not explain custody."
   },
   {
    "tier": "more",

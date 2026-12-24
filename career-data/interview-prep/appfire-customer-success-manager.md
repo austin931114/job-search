@@ -138,7 +138,7 @@ In order of importance:
 - More important: [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader`: the CRO closed one 2026 loop ([12]).
 - More important: [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay`: the form asked for desired pay in fixed bands, and part of the pay is commission ([1]).
 - More important: [From the offer to your first day](../../site/subject.html?id=hire-checks) `hire-checks`: Appfire lists a background check before the offer ([2]).
-- More important: [Other BI tools: Domo, Hex, Sigma and ThoughtSpot](../../site/subject.html?id=bi-other) `bi-other`: Sigma is the analytics tool the posting names for watching account health; the subject gives it a few lines.
+- More important: [Other BI tools: Domo, Hex, Sigma and ThoughtSpot](../../site/subject.html?id=bi-other) `bi-other`: Sigma is the analytics tool the posting names for watching account health; the topic gives it a few lines.
 - Less important: [Business cases: why did this number move?](../../site/subject.html?id=bizcase) `bizcase`: why NRR moved in a quarter [inferred]; no reports either way.
 - Less important: [Talk to leaders about risk and cost](../../site/subject.html?id=risk) `risk`: two options with cost and risk for a customer's leader [inferred]; no reports either way.
 - Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: a commercial CSM job is new to you ([14]); no reports either way.

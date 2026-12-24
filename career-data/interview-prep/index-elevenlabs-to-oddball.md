@@ -4,7 +4,7 @@ Researched 2026-12-23. This index covers 42 cards for 34 employers: one card for
 
 Each card takes about 15 minutes. Read its More important parts first: "The 15-minute version", then the section for the round that comes next.
 
-Study links point to the practice site. Start it with `node serve.js` in the repository folder, open the address it prints, then go to the subject page (`site/subject.html?id=` followed by the subject id).
+Study links point to the practice site. Start it with `node serve.js` in the repository folder, open the address it prints, then go to the topic page (`site/subject.html?id=` followed by the topic id).
 
 Names sort in case-sensitive order, capital letters first, so ELLKAY is in the [Acquia to ELLKAY index](index-acquia-to-ellkay.md) and iManage is in the Onebrief to vCluster index.
 
@@ -82,7 +82,7 @@ Each point below was checked against its card on 2026-12-23. An application to a
 
 ## Cards by tracker score (More important)
 
-Sorted by the tracker's score, highest first; ties by tracker number. Evidence is the card's own rating. Candidate reports come from each card's Sources line: the total, then how many are from 2025 or 2026. First topics are the first three More important subjects in the card's "Site topics to study".
+Sorted by the tracker's score, highest first; ties by tracker number. Evidence is the card's own rating. Candidate reports come from each card's Sources line: the total, then how many are from 2025 or 2026. First topics are the first three More important topics in the card's "Site topics to study".
 
 | Score | # | Employer | Role | Card | Evidence | Candidate reports, total (2025 or 2026) | First topics to study | Watch for |
 |---|---|---|---|---|---|---|---|---|
@@ -178,8 +178,8 @@ These are the [tracker](../data/applications.md) rows (as of 2026-12-23) for emp
 - The owner's two rules (added 2026-12-23): a topic or round is tagged Can skip only with evidence that the round does not test it, because a lack of reports is not evidence (an earlier study in this repository made that mistake); and each card records the questions candidates actually reported, paraphrased and cited, with how deep the follow-ups went, flagged [candidate reports only], while online tests are described by topic and depth only.
 - Evidence: no card is rated Strong; 11 are Medium and 31 Weak. Each card's "Evidence strength" line gives its reason in one sentence. Read [candidate reports only] as one or a few people's experience.
 - Nash's documentation pages (webhooks and errors) and its home page held text aimed at AI tools; the researcher and the reviewer ignored it.
-- Refresh: late on 2026-12-23 the cards' study lists were refreshed to link the subjects added to the site that day (industry, online test, hiring and role subjects), and the cards' "Missing from the site" lines were rewritten to match. By 15:45 the cards had 233 links to 62 of the 72 subjects added that day, against 65 links to 29 of them at 13:52 (counted from the repository history in the review).
-- The site keeps changing. The cards' "Missing from the site" lists were checked again on the evening of 2026-12-23, after the site gained its gap topics that day, and each subject linked in place of a missing item was read to confirm that it teaches it. A subject added after that may cover an item still listed as missing, so search the site before studying an item from another source.
+- Refresh: late on 2026-12-23 the cards' study lists were refreshed to link the topics added to the site that day (industry, online test, hiring and role topics), and the cards' "Missing from the site" lines were rewritten to match. By 15:45 the cards had 233 links to 62 of the 72 topics added that day, against 65 links to 29 of them at 13:52 (counted from the repository history in the review).
+- The site keeps changing. The cards' "Missing from the site" lists were checked again on the evening of 2026-12-23, after the site gained its gap topics that day, and each topic linked in place of a missing item was read to confirm that it teaches it. A topic added after that may cover an item still listed as missing, so search the site before studying an item from another source.
 
 ## Review 2026-12-23 (Less important)
 
@@ -187,7 +187,7 @@ A second pass on 2026-12-23 checked every card against its sources, the public r
 
 - Facts checked: 1,614 by the reviewers and about 45 more by the coordinator. Wrong: 280 in all, and 279 are fixed. The one left is the date of a Leidos panel report, marked unclear because the sources disagree.
 - No evidence rating changed: 0 Strong, 11 Medium and 31 Weak.
-- Every card now has Process in one line, Study first and Biggest risk under its title, as the Onebrief to vCluster cards do. Study first is always the card's first three More important subjects, and the table above matches each card.
+- Every card now has Process in one line, Study first and Biggest risk under its title, as the Onebrief to vCluster cards do. Study first is always the card's first three More important topics, and the table above matches each card.
 - Main corrections:
   - Closing days:
     - Navy Federal, Technology Product Analyst (#86): the last day to apply is 2027-01-05, not 2027-01-06.

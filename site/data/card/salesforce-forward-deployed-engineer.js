@@ -163,7 +163,7 @@ window.CARD["salesforce-forward-deployed-engineer"] = {
     "dash",
     "worktools"
    ],
-   "why": "data pipelines on Data 360, Snowflake and Databricks, API design, data models, and KPI reports for customers are named in the posting; the last subject shows how to answer for a tool you have not used."
+   "why": "data pipelines on Data 360, Snowflake and Databricks, API design, data models, and KPI reports for customers are named in the posting; the last topic shows how to answer for a tool you have not used."
   },
   {
    "tier": "more",

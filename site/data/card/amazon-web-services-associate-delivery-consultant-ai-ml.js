@@ -101,7 +101,7 @@ window.CARD["amazon-web-services-associate-delivery-consultant-ai-ml"] = {
    "ids": [
     "aws-core"
    ],
-   "why": "the posting names EC2, S3, RDS, Lambda, IAM, VPC and CloudFormation, and the subject's terms list the Well-Architected Framework's six pillars, which report 118 asks you to learn."
+   "why": "the posting names EC2, S3, RDS, Lambda, IAM, VPC and CloudFormation, and the topic's terms list the Well-Architected Framework's six pillars, which report 118 asks you to learn."
   },
   {
    "tier": "more",
@@ -236,7 +236,7 @@ window.CARD["amazon-web-services-associate-delivery-consultant-ai-ml"] = {
    "ids": [
     "db-choose"
    ],
-   "why": "RDS is named in the posting, not in your CV, and this subject's terms cover RDS."
+   "why": "RDS is named in the posting, not in your CV, and this topic's terms cover RDS."
   },
   {
    "tier": "more",

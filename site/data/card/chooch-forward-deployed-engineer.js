@@ -277,7 +277,7 @@ window.CARD["chooch-forward-deployed-engineer"] = {
    "ids": [
     "demand"
    ],
-   "why": "the product flags replenishment needs, and this subject covers forecasts by item and location, the kind that replenishment and safety stock rest on; the posting names replenishment only as a nice-to-have, and forecasting not at all."
+   "why": "the product flags replenishment needs, and this topic covers forecasts by item and location, the kind that replenishment and safety stock rest on; the posting names replenishment only as a nice-to-have, and forecasting not at all."
   },
   {
    "tier": "less",

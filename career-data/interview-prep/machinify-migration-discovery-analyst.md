@@ -67,7 +67,7 @@ Typical: not reported for this title; no candidate report was found for any anal
 - What they probe [inferred from JD]: legacy system data review, data readiness, testing, go-live, mail room readiness, and checking letters for accuracy after go-live (as of 2026-12-18; [1]). The Core Migrations engineers reverse-engineer undocumented SSIS packages and SQL Server stored procedures, rebuild them as Airflow and Spark jobs, check the migrated output against the source row by row, and drive user acceptance testing to sign-off, expecting dozens of future migrations (as of 2026-06-30; [11]).
 - Likely questions [inferred from JD]: How do you know a migrated client is ready to go live? How would you check that letters from the new platform match the old ones? What would you compare between the old and new outputs?
 - Follow-up depth: not reported.
-- What a strong answer shows: a parallel run on the same claims; counts and totals compared; letter samples checked field by field; sign-off criteria agreed before testing starts (the `reconcile` and `quality` subjects).
+- What a strong answer shows: a parallel run on the same claims; counts and totals compared; letter samples checked field by field; sign-off criteria agreed before testing starts (the `reconcile` and `quality` topics).
 
 ### Domain words: claims and payment integrity (More important)
 - What they probe: DRG and APC claims auditing is a preferred qualification (as of 2026-12-18; [1]); no reports either way at Machinify. At Performant, a 2025 billing recovery group interview asked how to read an explanation of benefits (EOB) and about common claim denials (as of 2025; [25]) [candidate reports only, 1 of 7].
@@ -141,7 +141,7 @@ Missing from the site:
 
 - Remote or on-site: the job data says on-site in Dallas (as of 2026-12-23; [2]). Ask, and withdraw if on-site work is required (tracker note).
 - Analyst title (report 128): "My titles were in engineering, but as technical lead and product owner I turned requirements into specs and caught the gaps between sources."
-- Jira, Notion, Smartsheet and Miro (report 128): not in your CV. GitHub reviews and issues are the closest; say so, then explain how Jira issues, workflows and links work (the `worktools` subject).
+- Jira, Notion, Smartsheet and Miro (report 128): not in your CV. GitHub reviews and issues are the closest; say so, then explain how Jira issues, workflows and links work (the `worktools` topic).
 - Payment integrity, DRG and APC (report 128): none. Learn the domain words above and say what you learned.
 - Client meeting capture (report 128): not named in your CV. Describe how you would run, record and summarize a meeting, and track each action item to closure (as of 2026-12-18; [1]).
 

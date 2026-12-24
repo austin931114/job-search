@@ -107,7 +107,7 @@ Typical: not reported for data roles. Company-wide statistics, unverified, seen 
 
 Study sheet for the job family: [Analytics engineer or BI engineer](../../site/prepare.html?job=analytics-eng)
 
-No report covers this role, so the tags follow the job description: a subject the posting names is More important, any other is Less important (no reports either way).
+No report covers this role, so the tags follow the job description: a topic the posting names is More important, any other is Less important (no reports either way).
 
 In order of importance:
 - More important: [SQL](../../site/subject.html?id=sql) `sql` and [SQL follow-ups: broken queries, speed and self joins](../../site/subject.html?id=sql-more) `sql-more`: the posting's most important skill, with grain and duplication named.

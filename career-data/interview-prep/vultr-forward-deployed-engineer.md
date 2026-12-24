@@ -107,7 +107,7 @@ Study sheet: [Support engineer at a software company](../../site/prepare.html?jo
 - Can skip: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`. Evidence: the January 2026 Vultr report says the technical part had no puzzles [candidate reports only] ([11]), and the posting asks for Python or Bash scripting, not algorithms ([2]). The report does not name its role, so keep "Log files and small scripts".
 - Not on the list (outside the posting; no reports either way): cloud design, AI agents and RAG, SQL and BI.
 
-Where the site and the record differ: the site's forward deployed guide is built on software FDE loops with coding and vague-problem cases ([15]), which do not fit this job. For XID and ECC errors, use the site's `gpu` subject, not the one-line definitions in the repo's industry note ([16]).
+Where the site and the record differ: the site's forward deployed guide is built on software FDE loops with coding and vague-problem cases ([15]), which do not fit this job. For XID and ECC errors, use the site's `gpu` topic, not the one-line definitions in the repo's industry note ([16]).
 
 Missing from the site:
 - AMD GPU servers: rocm-smi, ROCm next to CUDA, and Instinct nodes. The site teaches the NVIDIA side only.

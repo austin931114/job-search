@@ -65,7 +65,7 @@ Typical: not known for this title. A senior software engineer's process took abo
 
 ### Coding round (Less important)
 - Reported for engineers only. A senior software engineer had one LeetCode-style medium problem; the candidate felt the interviewer was not engaged and got no feedback (late 2025; [10]) [candidate reports only, 1 of 5]. No reports either way for implementation roles, and the posting names no coding test.
-- Reported on 1point3acres for a Staff AI Engineer: an onsite whose visible part names one coding round in CoderPad, worked in a provided code repository; the post's title says the subject was evaluation and raising output quality step by step ("hill climb"); the candidate did not pass (interview October to December 2026, listed 2026-12-16; [21]) [candidate reports only, 1 of 5]. The rest of the post needs a sign-in and was not read.
+- Reported on 1point3acres for a Staff AI Engineer: an onsite whose visible part names one coding round in CoderPad, worked in a provided code repository; the post's title says the topic was evaluation and raising output quality step by step ("hill climb"); the candidate did not pass (interview October to December 2026, listed 2026-12-16; [21]) [candidate reports only, 1 of 5]. The rest of the post needs a sign-in and was not read.
 - Follow-up depth: not reported. The 1point3acres post keeps its round details behind a sign-in ([21]).
 
 ### Founder or leader call (Less important)

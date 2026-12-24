@@ -52,14 +52,14 @@ Evidence is the card's own rating of how much it rests on: 13 Medium, 2 Medium t
 
 ## For every recruiter screen (More important)
 
-These subjects apply to every card, so most cards don't repeat them:
+These topics apply to every card, so most cards don't repeat them:
 - [Tell me about yourself](../../site/subject.html?id=hire-intro) `hire-intro`
 - [Why you left, and what you have done since](../../site/subject.html?id=hire-leaving) `hire-leaving`
 - [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay`
 - [Work authorization and citizenship](../../site/subject.html?id=hire-auth) `hire-auth`
 - [The recruiter call](../../site/subject.html?id=recruiter) `recruiter`
 - [Why this job, and why them?](../../site/subject.html?id=why) `why`
-- [What do you know about our industry?](../../site/subject.html?id=ind-how) `ind-how`, with the industry subject that each card names (`ind-fin`, `ind-saas`, `ind-health` and the others)
+- [What do you know about our industry?](../../site/subject.html?id=ind-how) `ind-how`, with the industry topic that each card names (`ind-fin`, `ind-saas`, `ind-health` and the others)
 - [Your questions to them](../../site/subject.html?id=questions) `questions`
 - [Thank-you notes and follow-up](../../site/subject.html?id=hire-follow) `hire-follow`
 - Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`, for a job outside data and AI engineering. Several cards link it.
@@ -71,7 +71,7 @@ These subjects apply to every card, so most cards don't repeat them:
 - Mandarin sources were searched for every employer on 2026-12-23: 1point3acres (一亩三分地), Zhihu and Xiaohongshu, plus V2EX and Nowcoder for a few. Posts turned up only for Affirm, Capital One, Coinbase, CircleCI and FreeWheel, and most were for nearby roles. 1point3acres keeps each post's questions behind sign-in, so the cards use only titles, dates and short summaries. Each card's Sources line gives its count. A count of 0 means none was found, not that none exists, because these sites refuse direct reads and search engines index few of their pages.
 - Each round lists the questions candidates reported, paraphrased, dated and flagged, then a "Follow-up depth" line that says how far the follow-ups went. "Not reported" there means no report gives the depth, not that the round is easy. Where an employer publishes how it hires, the card uses that first and says so.
 - Online tests: the cards give topics and depth only, never the wording of a question. No card links another candidate's take-home work.
-- How subjects are tagged (the owner's rule): a round or subject is Can skip only when there is evidence that it is not tested. When the evidence is thin either way, a subject the posting names is More important, and any other subject is Less important. So a card whose posting names many topics has a long More important list: 13 to 34 subjects per card in this set. Each list is in order of importance, so start at the top and go as far as time allows.
+- How topics are tagged (the owner's rule): a round or topic is Can skip only when there is evidence that it is not tested. When the evidence is thin either way, a topic the posting names is More important, and any other topic is Less important. So a card whose posting names many topics has a long More important list: 13 to 34 topics per card in this set. Each list is in order of importance, so start at the top and go as far as time allows.
 
 ## Jobs in this range without a card (Less important)
 
@@ -125,8 +125,8 @@ These are the biggest corrections made on 2026-12-23. Each card marks its own ch
 - Six researchers each covered 4 to 6 employers and saved notes in `research_notes/Employer interview cards Acquia to ELLKAY/`. Six writers turned the notes into cards, using `_card-template.md` in that folder, which has the same layout as the ElevenLabs to Oddball set.
 - A second pass the same day searched each employer again for the questions candidates report, how deep the follow-ups went, Mandarin sources and the employer's own pages on how it hires (the `pass-2-*.md` notes), and the writers updated their cards from it. A seventh researcher covered the six jobs applied to on 2026-12-23 (`group-7-*.md`), and two more writers made those cards. After the review, an eighth note (`group-8-amazon-web-services.md`) and one more card covered tracker row 118, Amazon Web Services, which no set had. The Clipboard card (row 58) came last, the same evening. It has no separate research note; its source list names every page it uses.
 - Role titles and scores come from `career-data/data/applications.md` (rows with status Applied, Assessment or Interview).
-- Subject ids were checked against `site/data/subjects.js` as of 2026-12-23 (225 subjects), after it gained the online test subjects (`oa-*`) and the industry subjects (`ind-*`).
-- Every card was checked for: no em or en dashes, valid subject and study sheet ids, no subject listed twice, every More important subject before every Less important one, all header fields and sections, and a length under 240 lines (after the review of 2026-12-23 the cards run 157 to 230).
+- Topic ids were checked against `site/data/subjects.js` as of 2026-12-23 (225 topics), after it gained the online test topics (`oa-*`) and the industry topics (`ind-*`).
+- Every card was checked for: no em or en dashes, valid topic and study sheet ids, no topic listed twice, every More important topic before every Less important one, all header fields and sections, and a length under 240 lines (after the review of 2026-12-23 the cards run 157 to 230).
 
 ## Review 2026-12-23 (Less important)
 

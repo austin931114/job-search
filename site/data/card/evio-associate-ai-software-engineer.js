@@ -202,7 +202,7 @@ window.CARD["evio-associate-ai-software-engineer"] = {
     "langs",
     "frontend"
    ],
-   "why": "TypeScript and React are named as a plus: read the JavaScript and TypeScript part of the first subject and the React part of the second."
+   "why": "TypeScript and React are named as a plus: read the JavaScript and TypeScript part of the first topic and the React part of the second."
   },
   {
    "tier": "more",

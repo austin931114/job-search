@@ -58,9 +58,9 @@ Typical: not published. Glassdoor's average for all Inovalon interviews is 21 da
   - Reverse system design [inferred from the 2024 report]: explain how a system you ran works, and where it breaks.
 - Follow-up depth: not reported.
 - What a strong answer shows:
-  - The route table, then the NAT gateway, then security groups and network ACLs, with one flow log line as proof (the `vpc` and `firewalls` subjects).
-  - Terraform state, plan review, locks and drift, and what an interrupted apply leaves behind (the `terraform` subject).
-  - Short-lived credentials for the pipeline rather than stored keys [inferred] (the `iam` and `pipeline` subjects).
+  - The route table, then the NAT gateway, then security groups and network ACLs, with one flow log line as proof (the `vpc` and `firewalls` topics).
+  - Terraform state, plan review, locks and drift, and what an interrupted apply leaves behind (the `terraform` topic).
+  - Short-lived credentials for the pipeline rather than stored keys [inferred] (the `iam` and `pipeline` topics).
   - Stories: [Capacity] Platform capacity at Volvo Cars; [Performance] Warehouse performance at Yatta Ops.
 
 ### Incident and on-call round (More important)
@@ -68,7 +68,7 @@ Typical: not published. Glassdoor's average for all Inovalon interviews is 21 da
 - Likely questions [inferred from JD]: Walk me through an incident you handled. A service is down at 2 a.m.; what do you do in the first 15 minutes? How do you write the review afterwards?
 - Follow-up depth: not reported.
 - What a strong answer shows:
-  - Set how bad it is, stop the damage before you look for the cause, send updates on a fixed schedule, hand over cleanly, then a blameless review with owned actions (the `incident` and `postmortem` subjects).
+  - Set how bad it is, stop the damage before you look for the cause, send updates on a fixed schedule, hand over cleanly, then a blameless review with owned actions (the `incident` and `postmortem` topics).
   - Proof of the fix: the metric back inside its target.
   - Stories: [Data Accuracy] Lost rows in the Proptimal extraction pipeline (systematic troubleshooting); [Capacity] Platform capacity at Volvo Cars.
 
@@ -79,7 +79,7 @@ Typical: not published. Glassdoor's average for all Inovalon interviews is 21 da
 - What a strong answer shows: one story per competency, each with a number, and every line of your CV known well enough to go two levels deep.
 
 ### Online test (Less important)
-- Reported only for an internship: Codility, on data structures, algorithms and APIs (undated; as of 2026-12-23, date read; [7]) [candidate reports only, 1 of 8]. The posting names no test; no reports either way for this role. If the recruiter names one, practice that kind (the `tests` and `scripts` subjects).
+- Reported only for an internship: Codility, on data structures, algorithms and APIs (undated; as of 2026-12-23, date read; [7]) [candidate reports only, 1 of 8]. The posting names no test; no reports either way for this role. If the recruiter names one, practice that kind (the `tests` and `scripts` topics).
 - Follow-up depth: not reported.
 
 ## Values and the behavioral round (More important)
@@ -122,7 +122,7 @@ In order of importance:
 - More important: [Zones, Regions and disaster recovery](../../site/subject.html?id=survive) `survive`: backup, DR and business continuity.
 - More important: [Log files and small scripts](../../site/subject.html?id=scripts) `scripts`: Python, PowerShell or shell scripting.
 - More important: [Windows administration: PowerShell scripts, Active Directory and Windows Server](../../site/subject.html?id=windows) `windows`: PowerShell scripting and Windows administration are named: safe scripts, running them on many servers, and service accounts.
-- More important: [Operating system basics](../../site/subject.html?id=os) `os` and [Linux quick review](../../site/subject.html?id=linux-short) `linux-short`: Windows and Linux administration; the first subject leads to the DevOps guide's section on Windows Server and PowerShell.
+- More important: [Operating system basics](../../site/subject.html?id=os) `os` and [Linux quick review](../../site/subject.html?id=linux-short) `linux-short`: Windows and Linux administration; the first topic leads to the DevOps guide's section on Windows Server and PowerShell.
 - More important: [AWS core services](../../site/subject.html?id=aws-core) `aws-core`: hands-on AWS is required.
 - More important: [Talk to leaders about risk and cost](../../site/subject.html?id=risk) `risk`: cost efficiency and governance.
 - More important: [The recruiter call](../../site/subject.html?id=recruiter) `recruiter`: the level and office questions come first.

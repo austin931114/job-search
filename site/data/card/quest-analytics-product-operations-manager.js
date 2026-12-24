@@ -136,7 +136,7 @@ window.CARD["quest-analytics-product-operations-manager"] = {
     "pilot",
     "case-worth"
    ],
-   "why": "business cases are required; the second subject has the topic \"A required return, payback and NPV\"."
+   "why": "business cases are required; the second topic has the topic \"A required return, payback and NPV\"."
   },
   {
    "tier": "more",

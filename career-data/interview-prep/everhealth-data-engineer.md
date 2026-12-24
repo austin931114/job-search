@@ -56,13 +56,13 @@ Typical: not published. Four reports describe 2 to 4 conversations, sometimes wi
 - What they probe: 1 hour of live pair coding (DrChrono, 2022) and a coding interview (DrChrono, 2025); language and platform not shown (as of 2022 and 2025; [15]) [candidate reports only, 2 of 8]. A skills test appears in 13% of EverCommerce interviews across all roles (as of 2026-12-23; [16]).
 - Likely tasks [inferred from JD]: SQL on patient and appointment tables (joins, duplicates on name and date of birth, a window function that keeps the latest record); a Python function that cleans and normalizes a CSV export; making a slow query fast.
 - Follow-up depth: not reported.
-- What a strong answer shows: talk while you work; check counts, nulls and duplicates; name the index you would add and why (the `sql`, `code-data` and `db-slow` subjects).
+- What a strong answer shows: talk while you work; check counts, nulls and duplicates; name the index you would add and why (the `sql`, `code-data` and `db-slow` topics).
 
 ### Take-home (More important)
 - What they probe: a take-home coding challenge (DrChrono Senior Software Engineer, date not shown) and an older web app project of about 10 days that ended with no offer, where the company's reply blamed a possible tracking bug (as of 2026-12-23, date read; [15]) [candidate reports only, 2 of 8]. A 2013 report describes a 3-day hackathon, before EverCommerce owned DrChrono (as of 2013; [15]) [2013 source; the process may have changed].
 - Likely task [inferred from JD]: a small, testable job that loads a file into a table, with a spec, tests and a short write-up, since the team works spec-first with AI agents (as of 2026-12-18; [1]).
 - Follow-up depth: not reported. If a take-home is set, expect to defend each choice in a later round [inferred].
-- What a strong answer shows: a written spec first; a job that can run twice without harm; a rejects file with reasons; tests; a README that says what you would do next. Ask before you start whether AI tools are allowed (the `takehome` and `ai-tools` subjects).
+- What a strong answer shows: a written spec first; a job that can run twice without harm; a rejects file with reasons; tests; a README that says what you would do next. Ask before you start whether AI tools are allowed (the `takehome` and `ai-tools` topics).
 
 ### Technical round: pipeline design (More important)
 - What they probe [inferred from JD]: declarative, testable ETL and ELT pipelines; intake from EHR systems, transactional databases, third-party APIs and logs; cleaning and normalizing; data quality, validation, monitoring and alerting; REST or GraphQL APIs, webhooks or MCP servers that expose the data; small React tools that let non-technical staff run and inspect jobs (as of 2026-12-18; [1]). A 2018 DrChrono report asked a design question about a kiosk system in Django (as of 2018; [15]) [2018 source, before EverCommerce bought DrChrono]. A third-party guide, not a candidate report, says data engineer interviews here cover pipeline design, including recovering from bad data without creating duplicates (as of 2026-12-23, date read; [14]).
@@ -77,7 +77,7 @@ Typical: not published. Four reports describe 2 to 4 conversations, sometimes wi
 ### Final with a senior leader (Less important)
 - One DrChrono Senior Software Engineer report ended with a senior vice president; questions not shown (as of 2026-12-23, date read; [15]) [candidate reports only, 1 of 8].
 - Follow-up depth: not reported.
-- Prepare a two-minute version of one project with its result in time or money, and a view on how AI agents change ETL work (the `leader` subject).
+- Prepare a two-minute version of one project with its result in time or money, and a view on how AI agents change ETL work (the `leader` topic).
 
 ## Values and the behavioral round (More important)
 
@@ -121,7 +121,7 @@ In order of importance:
 - More important: [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome`, [A data take-home: layout, loading and the review call](../../site/subject.html?id=takehome-data) `takehome-data` and [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`: take-homes and live coding are reported for DrChrono engineers.
 - More important: [Healthcare data and privacy rules](../../site/subject.html?id=health) `health`: HIPAA, FHIR resources and EHR data are named.
 - More important: [Health record exchange and rejected claims](../../site/subject.html?id=hc-exchange) `hc-exchange`: HL7 and claims are named in the posting: what a C-CDA document holds, why an exchange of records fails, and why a claim is rejected before the payer sees it.
-- More important: [Warehouses: speed and cost](../../site/subject.html?id=warehouse) `warehouse`: a warehouse is required, and this subject's terms include Glue crawlers and the Data Catalog.
+- More important: [Warehouses: speed and cost](../../site/subject.html?id=warehouse) `warehouse`: a warehouse is required, and this topic's terms include Glue crawlers and the Data Catalog.
 - More important: [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api`: REST, GraphQL, webhooks and MCP servers.
 - More important: [Building an MCP server](../../site/subject.html?id=mcp-build) `mcp-build`: the posting names MCP servers as one way to expose processed data.
 - More important: [Data for AI tools, and AI-written SQL](../../site/subject.html?id=aidata) `aidata` and [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: agentic engineering, and data served to AI agents.

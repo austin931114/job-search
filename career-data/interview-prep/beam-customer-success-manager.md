@@ -112,7 +112,7 @@ Typical: 4 stages, per the careers page and its US version (as of 2026-12-23; [3
 
 Study sheet for the job family: [Implementation, technical account and customer success](../../site/prepare.html?job=implementation)
 
-One candidate report, from a London CSM, names the skills its loop tested (commercial thinking, implementation logic, stakeholder communication) but no questions, so the tags follow it, the job description and Beam's own pages: a subject one of them names is More important, any other is Less important.
+One candidate report, from a London CSM, names the skills its loop tested (commercial thinking, implementation logic, stakeholder communication) but no questions, so the tags follow it, the job description and Beam's own pages: a topic one of them names is More important, any other is Less important.
 
 In order of importance:
 - More important: [Onboarding and customer success](../../site/subject.html?id=onboarding) `onboarding`: adoption, champions, health scores and renewals are the job.

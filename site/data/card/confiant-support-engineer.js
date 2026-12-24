@@ -99,7 +99,7 @@ window.CARD["confiant-support-engineer"] = {
    "ids": [
     "ind-ad"
    ],
-   "why": "the posting requires ad tech experience and staying current with malvertising and industry trends; this subject gives Confiant's malvertising rate for 2025, a practice answer on a forced redirect, who keeps which fee, and the privacy strings each ad request carries."
+   "why": "the posting requires ad tech experience and staying current with malvertising and industry trends; this topic gives Confiant's malvertising rate for 2025, a practice answer on a forced redirect, who keeps which fee, and the privacy strings each ad request carries."
   },
   {
    "tier": "more",
@@ -239,7 +239,7 @@ window.CARD["confiant-support-engineer"] = {
    "ids": [
     "ind-sec"
    ],
-   "why": "Confiant sells security, and this subject explains how security vendors keep customers (trust, fast fixes and proof); the posting's security items (malware, phishing, cloaking, redirects) are attacks it does not teach, and the posting names none of its audits or flaw lists; no reports either way."
+   "why": "Confiant sells security, and this topic explains how security vendors keep customers (trust, fast fixes and proof); the posting's security items (malware, phishing, cloaking, redirects) are attacks it does not teach, and the posting names none of its audits or flaw lists; no reports either way."
   },
   {
    "tier": "less",

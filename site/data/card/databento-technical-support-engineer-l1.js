@@ -341,7 +341,7 @@ window.CARD["databento-technical-support-engineer-l1"] = {
    "ids": [
     "ind-saas"
    ],
-   "why": "billing is a named L1 issue and Databento prices by usage with credits; this subject explains usage pricing for the industry, not a billing ticket; no reports either way."
+   "why": "billing is a named L1 issue and Databento prices by usage with credits; this topic explains usage pricing for the industry, not a billing ticket; no reports either way."
   },
   {
    "tier": "less",

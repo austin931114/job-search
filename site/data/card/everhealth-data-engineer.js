@@ -163,7 +163,7 @@ window.CARD["everhealth-data-engineer"] = {
    "ids": [
     "warehouse"
    ],
-   "why": "a warehouse is required, and this subject's terms include Glue crawlers and the Data Catalog."
+   "why": "a warehouse is required, and this topic's terms include Glue crawlers and the Data Catalog."
   },
   {
    "tier": "more",

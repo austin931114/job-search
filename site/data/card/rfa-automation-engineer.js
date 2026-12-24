@@ -141,7 +141,7 @@ window.CARD["rfa-automation-engineer"] = {
    "ids": [
     "ai-biz"
    ],
-   "why": "responsible AI and guardrails are required; this subject covers when an LLM is the wrong tool and which reviews a risky use needs."
+   "why": "responsible AI and guardrails are required; this topic covers when an LLM is the wrong tool and which reviews a risky use needs."
   },
   {
    "tier": "more",

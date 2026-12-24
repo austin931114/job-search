@@ -101,7 +101,7 @@ Study sheet for the job family: [Support engineer at a software company](../../s
 
 In order of importance:
 - More important: [Ad tech: the auction, the impression and two counts that disagree](../../site/subject.html?id=adtech) `adtech`: ad tech is required and your biggest gap; it covers the auction, header bidding, VAST and impression counts that differ.
-- More important: [Ad tech: fees, privacy signals and the Google case](../../site/subject.html?id=ind-ad) `ind-ad`: the posting requires ad tech experience and staying current with malvertising and industry trends; this subject gives Confiant's malvertising rate for 2025, a practice answer on a forced redirect, who keeps which fee, and the privacy strings each ad request carries.
+- More important: [Ad tech: fees, privacy signals and the Google case](../../site/subject.html?id=ind-ad) `ind-ad`: the posting requires ad tech experience and staying current with malvertising and industry trends; this topic gives Confiant's malvertising rate for 2025, a practice answer on a forced redirect, who keeps which fee, and the privacy strings each ad request carries.
 - More important: [The browser: cookies, CORS and developer tools](../../site/subject.html?id=browser) `browser`: DevTools and HAR analysis are required, and both are gaps.
 - More important: [Proxy and SDK debugging on web and mobile](../../site/subject.html?id=proxy-debug) `proxy-debug`: reading ad tags and iframes in DevTools, and in-app SDK ad debugging with Charles, a nice to have in the posting.
 - More important: [Connected TV and video ads](../../site/subject.html?id=ind-ctv) `ind-ctv`: the posting asks for VAST and video ad debugging: read a VAST response, its wrappers and its events in order.
@@ -121,7 +121,7 @@ In order of importance:
 - More important: [Attacks, encryption and hashing](../../site/subject.html?id=websec) `websec`: security concepts are a nice to have; this covers web app attacks such as XSS, not ad attacks.
 - Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: a gap is that you have never held a support desk title.
 - Less important: [The interviewer plays the customer](../../site/subject.html?id=roleplay) `roleplay`: a likely way to test the escalation work; no reports either way.
-- Less important: [Security and identity](../../site/subject.html?id=ind-sec) `ind-sec`: Confiant sells security, and this subject explains how security vendors keep customers (trust, fast fixes and proof); the posting's security items (malware, phishing, cloaking, redirects) are attacks it does not teach, and the posting names none of its audits or flaw lists; no reports either way.
+- Less important: [Security and identity](../../site/subject.html?id=ind-sec) `ind-sec`: Confiant sells security, and this topic explains how security vendors keep customers (trust, fast fixes and proof); the posting's security items (malware, phishing, cloaking, redirects) are attacks it does not teach, and the posting names none of its audits or flaw lists; no reports either way.
 - Less important: [Support interviews, round by round](../../site/subject.html?id=rounds-support) `rounds-support`: how support loops usually run, since Confiant publishes none.
 
 Missing from the site:
