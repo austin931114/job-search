@@ -3496,7 +3496,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "trap",
      "h": "Trap",
      "tier": "more",
-     "trap": "**I'll turn on SSL proxying for every host with `*` and leave it on.** A wildcard works, but then you decrypt unrelated sign-ins and banking, and pinned apps fail. List only the hosts you need."
+     "trap": "**I'll turn on SSL proxying for every host with a wildcard and leave it on.** It works, but then you decrypt unrelated sign-ins and banking, and pinned apps fail. List only the hosts you need."
     },
     {
      "part": "trap",

@@ -27,7 +27,10 @@
 
     { id: "mlt", group: "ops", imp: "more", title: "Metrics, logs and traces",
       terms: ["metric-counter", "metric-histogram", "structured-log", "trace", "label-cardinality", "trace-sampling"],
+      why: "More important: a Datadog technical account manager interview (2026) covered observability concepts, and the candidate blamed the rejection on knowing too little about them. A follow-up in a reported Datadog SRE interview (2026) asked how a system tells a missing metric from a late one. Monitoring and logging came up in 36% of one vendor's 134 recorded DevOps interviews.",
       what: "Three kinds of evidence. **Metrics** are numbers over time, and they say that something is wrong. **Logs** are lines written by the app, and they say what happened. **Traces** follow one request through all services, and they say where the time went. A trace ID in the log lines connects them. [[o-signals o-traces o-ctx]]",
+      short: "I go from wide to narrow. Metrics first: when did it start, is it every page or one, everybody or one region, and what did we release at that minute? Then a few traces of slow requests show which step took the time. With the trace ID I read the log lines of that one request, because they say what it was trying to do.",
+      points: ["Go from wide to narrow: metrics, then traces, then logs.", "Metrics say when it started and which pages and users it hits, and you compare that minute with your releases.", "A trace of a slow request shows which step took the time.", "The trace ID leads to the log lines of that one request, which say what it was trying to do.", "Without traces, start and end times in the logs still help, and you write that gap down."],
       breaks: [
         "**A label with user IDs.** In Prometheus, every new combination of labels is a new time series. With millions of users it gets slow and expensive. [[p-naming p-instr]]",
         "**The failed request has no trace.** If the system decides at the start which 5% it keeps, most errors are lost. Deciding at the end keeps them, but it's harder to run. [[o-samp]]",
@@ -66,7 +69,10 @@
 
     { id: "alert", group: "ops", imp: "more", title: "Alerts that are worth waking up for",
       terms: ["burn-rate", "error-budget", "alert-fatigue", "runbook", "on-call"],
+      why: "More important: two reported interviews and one interview guide ask about alerting. The guide (2025) asks for alerting that doesn't drown the team in noise. The follow-ups to a site-down case at Bloomberg (2025) include it, and a reported Datadog SRE interview (2026) asked for the design of a metrics and alerting system.",
       what: "An alert at night should mean that users have a problem now and that a person can do something about it. Everything else is a ticket or a graph. [[s-mon p-alerting]] A good way is to watch how fast the error budget goes. **Burn rate 1** uses it up in exactly the window. [[w-alert]]",
+      short: "I'd take a week of alerts and ask of each one: did a user notice, and did a person have to do something? If both answers are no, it becomes a graph or goes away, and what can wait becomes a ticket. What's left gets a runbook that says what to do first. Many are probably about causes like CPU, and a few alerts on errors and response times catch the same problems.",
+      points: ["Go through a week of alerts and ask of each one if a user noticed and if a person had to act.", "If both answers are no, turn the alert into a graph or delete it.", "What can wait until morning becomes a ticket, and each alert that still wakes somebody gets a runbook that says what to do first.", "A few alerts on errors and response times catch the same problems as many alerts on causes like CPU or disk.", "The people on call agree to each alert you remove, and after a month you look at what you missed."],
       table: { head: ["For a 99.9% target over 30 days", "Errors", "Budget gone in"], rows: [
         ["Burn rate 1", "0.1% [[w-alert]]", "30 days"],
         ["Burn rate 10", "1% [[w-alert]]", "3 days"],
