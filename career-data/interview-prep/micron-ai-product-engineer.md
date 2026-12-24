@@ -18,7 +18,7 @@
 - No report covers this title. Manassas engineers report a recruiter, a manager round of 30 minutes or more, then a technical panel of team members, about 4 weeks in all (as of 2025-04; [13] [14]) [candidate reports only, 2 of 13]. Micron tells students that some roles add a technical assessment (as of 2026-11-25; [2]), so ask the recruiter whether one comes first.
 - The one case to practice: a business team (finance or supply chain) says "we want an AI assistant". Turn that into users, a first version, a test set, an adoption measure and a rollout plan [inferred from JD].
 - Biggest gap: no semiconductor background, and no product you owned through launch and adoption, because Proptimal is pre-launch (report 002). Honest answer: you owned product decisions as technical lead and product owner at Proptimal, and you have learned how Micron's memory is made and sold (see Gaps).
-- For "why Micron": Micron says its AI spending paid back more than 10 times in fiscal 2026, and AI spending will grow several fold in fiscal 2027 (as of 2026-12-17; [4]).
+- For "why Micron": Micron says its AI spending paid back more than 10 times in fiscal 2026, mainly through better yield and output in its factories, and AI spending will grow several fold in fiscal 2027 (as of 2026-12-17; [4]).
 - The posting is 97 days old. In the recruiter call, ask whether the team or the scope has changed since it opened (as of 2026-12-23; [1]).
 
 ## Interview steps, in order (More important)
@@ -94,7 +94,7 @@ Typical: 2 to 3 rounds after the recruiter for Manassas engineers (as of 2025-04
 
 - (More important) Micron makes memory and storage (DRAM, NAND and HBM) and has 15 manufacturing sites and offices in more than 30 cities (as of 2026-12-23; [3]). Revenue in the quarter that ended 2026-12-03 was a record $63.61 billion, against $13.64 billion a year earlier (as of 2026-12-17; [5]).
 - (More important) The team: the IT department's Business Function team, which owns AI products for business functions such as Finance, Supply Chain, Sales and business units (as of 2026-09-17; [1]). Another Micron posting places AI for supply chain planning in an "IT Enterprise AI function" built on governed Snowflake data products (date not shown; [6]).
-- (More important) AI inside Micron: more than 95% of professionals use generative AI and two-thirds use agentic features; nearly all first-draft code is written by AI; AI spending paid back more than 10 times in fiscal 2026 (as of 2026-12-17; [4]).
+- (More important) AI inside Micron: more than 95% of professionals use generative AI and two-thirds use agentic features; nearly all first-draft code is written by AI; AI spending paid back more than 10 times in fiscal 2026, mainly through yield and output in manufacturing (as of 2026-12-17; [4]).
 - Manassas: on 2026-12-16 Apple agreed to about $8.5 billion in direct commitments for memory from the Manassas fab, the first LPDDR5X made in the US, with production from 2028 (as of 2026-12-17; [4]). Coverage says Micron will invest more than $1 billion more at Manassas (as of 2026-12; [9]). Micron marked the start of 1-alpha DRAM production there in May 2026, with a $275 million CHIPS Act award (as of 2026-05-22; [8]).
 - Micron left the Crucial consumer business: announced 2025-12-03, shipments through February 2026 (as of 2025-12; [10]). HBM is sold out for 2027 (as of 2026-12-17; [4]).
 - Leadership: CEO Sanjay Mehrotra; on 2026-08-26 Micron named a new President and Chief Operating Officer and a new President and Chief Technology and Products Officer (as of 2026-08-26; [7]).
@@ -102,7 +102,7 @@ Typical: 2 to 3 rounds after the recruiter for Manassas engineers (as of 2025-04
 
 ## Five questions to ask (More important)
 
-1. Micron says its AI spending paid back more than 10 times last year. For a product in the business function, which measure counts most: hours saved, a business number, or how many people use it? [prepared remarks [4]]
+1. Micron says its AI spending paid back more than 10 times last year, mostly in manufacturing. For a product in the business function, which measure counts most: hours saved, a business number, or how many people use it? [prepared remarks [4]]
 2. Which business teams does the Business Function team serve first: Finance, Supply Chain, Sales or a business unit? [posting [1]]
 3. Do your AI products run on governed Snowflake data products, and do you use Cortex or call other model APIs? [posting [1]; other Micron posting [6]]
 4. How do you test an agent before a business team relies on it, and who signs off? [posting: test and validate AI agents [1]]

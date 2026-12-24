@@ -179,22 +179,27 @@ const server = http.createServer((req, res) => {
   });
 });
 
-server.on('error', (e) => {
-  const busy = e.code === 'EADDRINUSE' || e.code === 'EACCES';
-  console.error(busy ? 'Port ' + port + ' is in use or reserved by Windows. Try another one: node serve.js ' + (port + 1) : e.message);
-  process.exit(1);
-});
+// The voice quiz (.claude/skills/voice-quiz/quiz.mjs) loads this file for clean(), so a line it writes to the log itself has
+// the same fields. Only node serve.js starts the server.
+module.exports = { clean };
+if (require.main === module) {
+  server.on('error', (e) => {
+    const busy = e.code === 'EADDRINUSE' || e.code === 'EACCES';
+    console.error(busy ? 'Port ' + port + ' is in use or reserved by Windows. Try another one: node serve.js ' + (port + 1) : e.message);
+    process.exit(1);
+  });
 
-server.listen(port, '0.0.0.0', () => {
-  const addrs = [];
-  Object.values(os.networkInterfaces()).forEach((list) => (list || []).forEach((a) => {
-    if (a.family === 'IPv4' && !a.internal && !a.address.startsWith('169.254.')) addrs.push(a.address);
-  }));
-  console.log('Serving ' + root);
-  console.log('');
-  console.log('On this computer:  http://localhost:' + port);
-  if (addrs.length) addrs.forEach((a) => console.log('On your iPad:      http://' + a + ':' + port + '   (same Wi-Fi)'));
-  else console.log('No network address found. Is Wi-Fi on?');
-  console.log('');
-  console.log('Anyone on this network can open the pages while this runs. Press Ctrl+C to stop.');
-});
+  server.listen(port, '0.0.0.0', () => {
+    const addrs = [];
+    Object.values(os.networkInterfaces()).forEach((list) => (list || []).forEach((a) => {
+      if (a.family === 'IPv4' && !a.internal && !a.address.startsWith('169.254.')) addrs.push(a.address);
+    }));
+    console.log('Serving ' + root);
+    console.log('');
+    console.log('On this computer:  http://localhost:' + port);
+    if (addrs.length) addrs.forEach((a) => console.log('On your iPad:      http://' + a + ':' + port + '   (same Wi-Fi)'));
+    else console.log('No network address found. Is Wi-Fi on?');
+    console.log('');
+    console.log('Anyone on this network can open the pages while this runs. Press Ctrl+C to stop.');
+  });
+}

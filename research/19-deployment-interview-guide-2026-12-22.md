@@ -123,7 +123,7 @@ The owner asked for a second pass with real reviews and experiences, similar job
 - **A research run** with 105 agents: 5 search angles, 23 sources fetched, 105 claims pulled out. The 25 most important claims went to three agents each, who tried to refute them: 20 held and 5 fell. Report: [second-pass/workflow-report.md](../research_notes/deployment-guide-2026-12-22/second-pass/workflow-report.md).
 - **The two postings, read directly** on atoz.amazon: [second-pass/postings.md](../research_notes/deployment-guide-2026-12-22/second-pass/postings.md). One claim the run refuted turned out to be right: posting 10604686 does list scripting (UNIX Shell, Python and others) and security among its preferred qualifications.
 - **Three fact checks**, one agent each, against official pages: EKS, CloudFormation and load balancers; Git, Docker, the Builders' Library and service status; configuration management and Jenkins. They are in [second-pass/checks/](../research_notes/deployment-guide-2026-12-22/second-pass/checks/). Each new or changed fact was read again on the live page before it went into the guide.
-- **A search for candidate accounts** by one more agent, on sites that let automated readers in. 16 AWS accounts were kept. For this note I read five of them again myself: hmd21, blrk22, gfg22, ec22 and leo21. Blind now answers automated readers with a challenge page, so the other Blind threads rest on earlier notes (25, and the Linux report list) and on the agent's reading. Glassdoor refuses automated readers, so its accounts are search results only, and they are marked that way.
+- **A search for candidate accounts** by one more agent, on sites that let automated readers in. 16 AWS accounts were kept. For this note I read five of them again myself: hmd21, blrk22, gfg22, faq22 and blog21. Blind now answers automated readers with a challenge page, so the other Blind threads rest on earlier notes (25, and the Linux report list) and on the agent's reading. Glassdoor refuses automated readers, so its accounts are search results only, and they are marked that way.
 - **AWS announcements from 2026.** The dev session collected AWS's What's New list from March 11 to December 22, 2026: 2,397 posts, 165 of them about a deployment service. I read the 20 posts behind the new 2026 table, and each one is linked.
 - **The notes already here:** [25](25-support-interviews-networking-2026-12-22.md) (how AWS support interviews run, networking), [27](27-web-mobile-interview-coverage-2026-12-22.md) (web and mobile), [29](29-support-interview-experiences-2026-12-22.md) (support interviews at other companies, 15 accounts), [26](26-linux-interview-coverage-2026-12-22.md) (Linux, with its report list in `research_notes/linux-interview-coverage-2026-12-22/reports.csv`) and [23](23-containers-and-pipelines-2026-12-22.md) (DevOps interviews elsewhere).
 
@@ -153,17 +153,17 @@ Each account counts once per row. The guide's table at `guide.html#sup-dep-map` 
 
 | What they say | Accounts, of 16 | Which |
 |---|---|---|
-| Networking basics: TCP/IP, the OSI model, DNS, load balancers | 12 (2021 to 2025, 1 undated) | blind21, gd21, hmd21, ec22, blrk22, blind22, gfg22, ec23, gj24, gd24, gd25, gdD |
-| Linux commands and tools, asked as recall or inside a case | 9 (2021 to 2025, 1 undated) | blind21, hmd21, ec22, blind22, gfg22, ec23, tw25, gd25, gdD |
-| Leadership Principle questions in every interview, and often whole interviews of them | 9 (2021 to 2025, 1 undated) | hmd21, ec22, blrk22, blind22, gfg22, bl24, tw25, gd25, gdB |
-| How the operating system works: boot, memory and swap, processes, permissions, disks | 6 (2021 to 2025) | hmd21, ec22, gfg22, ec23, gd24, gd25 |
-| Technical questions are mostly troubleshooting, talked through out loud | 6 (2021 to 2025) | leo21, ec22, gfg22, ec23, bl24, tw25 |
-| Topics follow your area and background, but not always your resume: one DevOps candidate got no questions on the container skills on theirs | 6 (2021 to 2025, 1 undated) | blind21, ec22, blind22, bl24, tw25, gdB |
-| Follow-up questions go deeper until you reach your limit | 4 (2021 to 2025) | blind21, ec22, gj24, tw25 |
-| Git, infrastructure as code, and CI/CD | 3 (2023 to 2025, 1 undated) | ec23, tw25, gdD |
-| No puzzles and little coding: at most the basics of a language, or one easy problem | 3 (2022 to 2025) | ec22, gfg22, tw25 |
-| Docker and containers, and a little Kubernetes | 2 (2023 to 2025) | ec23, gd25 |
-| Deployment strategies and rollback: blue/green, canary, rolling | 2 (2021 to 2023) | gd21, ec23 |
+| Networking basics: TCP/IP, the OSI model, DNS, load balancers | 12 (2021 to 2025, 1 undated) | blind21, gd21, hmd21, faq22, blrk22, blind22, gfg22, tips23, gj24, gd24, gd25, gdD |
+| Linux commands and tools, asked as recall or inside a case | 9 (2021 to 2025, 1 undated) | blind21, hmd21, faq22, blind22, gfg22, tips23, tw25, gd25, gdD |
+| Leadership Principle questions in every interview, and often whole interviews of them | 9 (2021 to 2025, 1 undated) | hmd21, faq22, blrk22, blind22, gfg22, bl24, tw25, gd25, gdB |
+| How the operating system works: boot, memory and swap, processes, permissions, disks | 6 (2021 to 2025) | hmd21, faq22, gfg22, tips23, gd24, gd25 |
+| Technical questions are mostly troubleshooting, talked through out loud | 6 (2021 to 2025) | blog21, faq22, gfg22, tips23, bl24, tw25 |
+| Topics follow your area and background, but not always your resume: one DevOps candidate got no questions on the container skills on theirs | 6 (2021 to 2025, 1 undated) | blind21, faq22, blind22, bl24, tw25, gdB |
+| Follow-up questions go deeper until you reach your limit | 4 (2021 to 2025) | blind21, faq22, gj24, tw25 |
+| Git, infrastructure as code, and CI/CD | 3 (2023 to 2025, 1 undated) | tips23, tw25, gdD |
+| No puzzles and little coding: at most the basics of a language, or one easy problem | 3 (2022 to 2025) | faq22, gfg22, tw25 |
+| Docker and containers, and a little Kubernetes | 2 (2023 to 2025) | tips23, gd25 |
+| Deployment strategies and rollback: blue/green, canary, rolling | 2 (2021 to 2023) | gd21, tips23 |
 
 The accounts:
 
@@ -171,13 +171,13 @@ The accounts:
 |---|---|---|
 | blind21 | [Blind, a Deployment thread, 2021](https://www.teamblind.com/post/tips-for-clearing-amz-cloud-support-engineer-deployment-4efdxxdr) | candidate |
 | gd21 | [Glassdoor, 2021](https://www.glassdoor.com/Interview/Amazon-Interview-RVW51338134.htm) | search result only |
-| leo21 | [a blog post on three areas, interviews in 2021](https://leozzmc.github.io/en/posts/c0ef3a5f.html) | candidate |
+| blog21 | a blog post on three areas, interviews in 2021 (no link) | candidate |
 | hmd21 | [a candidate's notes, Dublin, 2021](https://hackmd.io/@IoRnhqcdQVaC4ubGj_5ojA/Sk_2ue3wt) | candidate |
-| ec22 | [a former AWS support engineer's FAQ, 2022](https://easoncao.com/aws-cloud-support-engineer-faq/) | former AWS engineer |
+| faq22 | a former AWS support engineer's FAQ, 2022 (no link) | former AWS engineer |
 | blrk22 | [Blind, 2022](https://www.teamblind.com/post/amazon-cloud-support-engineer-rkjknvdl) | candidate |
 | blind22 | [Blind, Dublin, 2022](https://www.teamblind.com/post/aws-technical-interview-vi7sozbp) | candidate |
 | gfg22 | [GeeksforGeeks, Bangalore, 2022](https://www.geeksforgeeks.org/amazon-interview-experience-for-aws-cloud-support-associates-july-2022/) | candidate |
-| ec23 | [the same engineer on AWS's container and deployment team, tips, 2023](https://easoncao.com/aws-cloud-support-engineer-interview-tips-and-required-skills/) | former AWS engineer |
+| tips23 | the same engineer on AWS's container and deployment team, tips, 2023 (no link) | former AWS engineer |
 | gj24 | [goodjob.life, Taiwan, 2024](https://www.goodjob.life/experiences/6956558e8814aca60b5d6dac) | candidate |
 | bl24 | [Blind, 2024](https://www.teamblind.com/post/aws-cloud-support-interview-loop-35p81ly7) | search result only |
 | gd24 | [Glassdoor, Dublin, 2024](https://www.glassdoor.com/Interview/Amazon-Web-Services-Interview-E7470741-RVW97154200.htm) | search result only |
@@ -186,12 +186,14 @@ The accounts:
 | gdB | [Glassdoor, undated](https://www.glassdoor.com.au/Interview/Amazon-Web-Services-Interview-E7470741-RVW92811347.htm) | search result only |
 | gdD | [Glassdoor, undated](https://www.glassdoor.com/Interview/Amazon-Interview-E6036-RVW94343179.htm) | search result only |
 
+*blog21, faq22 and tips23 have no link: each address holds a private person's name or handle, so it was removed on 2026-12-23.*
+
 What stands out:
 - **Three accounts name the Deployment area.**
-  - ec23 comes from a former engineer on the AWS team that supports ECS, EKS, Fargate, ECR, CloudFormation and other deployment services. That team values Linux container and virtualization features, container networking, performance analysis (I/O, process state, CPU, memory), and Kubernetes and Docker. This is the account closest to the owner's area, and the guide names it.
+  - tips23 comes from a former engineer on the AWS team that supports ECS, EKS, Fargate, ECR, CloudFormation and other deployment services. That team values Linux container and virtualization features, container networking, performance analysis (I/O, process state, CPU, memory), and Kubernetes and Docker. This is the account closest to the owner's area, and the guide describes it.
   - In blind21, the comments name load balancing, DNS, CDN, autoscaling, a Linux deep dive, and logging and performance. The poster had heard that AWS questions are rare unless AWS is on the resume.
-  - In leo21, the writer failed the last technical round of the Deployment area, and most questions were troubleshooting.
-- **No readable account from 2021 on names the questions of a Deployment loop.** The deployment-specific evidence is two Glassdoor search results (gd21: rollback in blue/green and canary compared with rolling; gdD: networking, DevOps, CI/CD and Linux) and a former AWS engineer's tips (ec23).
+  - In blog21, the writer failed the last technical round of the Deployment area, and most questions were troubleshooting.
+- **No readable account from 2021 on names the questions of a Deployment loop.** The deployment-specific evidence is two Glassdoor search results (gd21: rollback in blue/green and canary compared with rolling; gdD: networking, DevOps, CI/CD and Linux) and a former AWS engineer's tips (tips23).
 - **No account describes a live terminal or a shared screen.** One entry-level account (gfg22) had one basic coding problem.
 - **How to phrase checks.** The [AWS Support FAQ](https://aws.amazon.com/premiumsupport/faqs/) says support does not include "system administration tasks, or remote access to customer systems and accounts", and that its screen sharing is view-only. So an answer in a customer case says what the engineer would ask the customer to run, and why. The Linux session found this, and I read the page again.
 - **Similar jobs:** GitLab's own hiring handbook describes 90 minutes on a broken system over SSH, with web search allowed. Note 29 found that the interviewer played the customer in 4 of 15 accounts at other companies.

@@ -1374,7 +1374,34 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "topics": [
       "networking",
-      "api"
+      "web",
+      "netdeep",
+      "webbase",
+      "obs",
+      "api",
+      "scripts",
+      "livecoding",
+      "aws-core",
+      "deployops",
+      "deploy",
+      "customers",
+      "aiml",
+      "products",
+      "cicd",
+      "linux",
+      "k8s",
+      "deploytrouble",
+      "serverless",
+      "health",
+      "ipaas",
+      "llm",
+      "sql",
+      "sre",
+      "websec",
+      "support",
+      "seloop",
+      "design",
+      "itsupport"
     ],
     "roles": [
       "support",
@@ -1395,7 +1422,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
         "vs": "The status line tells the class of problem; the response body usually tells the exact cause. Read both.",
         "test": "Map the code to the owner of the fix: 4xx usually means the caller changes the request, 5xx means the provider or the network path needs a look."
       }
-    ]
+    ],
+    "local": true
   },
   {
     "id": "http-400",

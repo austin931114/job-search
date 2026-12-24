@@ -16,7 +16,10 @@
     // ------------------------------------------------------------ the basics
     { id: "parts", group: "basics", imp: "more", title: "What happens when you run a query",
       terms: ["explain", "db-index", "db-lock", "transaction-log", "max-connections"],
+      why: "More important: 27 of the 116 candidate reports behind this guide name database basics, such as keys and transactions, and 8 ask how one engine is built. [[r22]] A Couchbase support interview, reported in 2024, also asked about database basics.",
       what: "A database server is a few programs around some files. If you can name the parts, you can say which one is in trouble. [[pg_over pg_arch]]",
+      short: "First the app needs a connection. The database then reads the SQL and checks the tables and the user's rights, the planner picks how to run it, and the executor does the work, from memory where it can and from disk for what's missing. A change goes to the log before the data files, which is how it survives a crash. When something is slow, I ask which of these steps takes the time.",
+      points: ["The app needs a connection first, which in PostgreSQL is its own process on the server.", "The database reads the SQL, and checks that the tables exist and that this user may use them.", "The planner picks the way to run it: which index, which join, in which order.", "The executor looks for the pages in memory first, and reads from disk only what's missing.", "A change is written to the log before the data files, which is how it survives a crash."],
       table: { head: ["Part", "What it does", "When it's in trouble"],
         rows: [
           ["Connection", "PostgreSQL starts one server process per connection. [[pg_arch]] MySQL uses a thread. [[kc_lowmem]]", "Too many, or none left"],
@@ -31,13 +34,21 @@
         "Draw it on paper: app, connection, parser, planner, executor, memory, log, files. Say one sentence for each.",
         "For every part, name one symptom. That turns a definition into a support answer."
       ],
+      breaks: [
+        "Naming the parts like a definition. Add one symptom for each, such as a full disk for the change log, and it becomes a support answer.",
+        "Treating \"it's slow\" as one problem. Too many connections, a bad plan, a lock and a slow disk look the same from outside, so ask which step takes the time.",
+        "Saying that a change goes straight into the table's file. It's written to the log first, and that's how it survives a crash. [[pg_wal]]"
+      ],
       q: "What happens inside the database when an app runs a query?",
       a: "First the app needs a connection. In PostgreSQL that's its own process on the server. Then the database reads the SQL and checks that the tables exist and that this user may use them. Next the planner picks a way to run it: which index, which join, in which order. Then the executor does the work. It looks for the pages in memory first, and reads from disk only what's missing. If the query changes data, the change is written to the log before the data files. That's how it survives a crash. This helps me with a slow query, because each step fails in its own way. Too many connections, a bad plan, a lock, or a slow disk all look like \"it's slow\" from outside. So I ask which step is taking the time.",
       basis: "know", s: "pg_path pg_arch pg_wal" },
 
     { id: "dbtypes", group: "basics", imp: "more", title: "Which kind of database, and why",
       terms: ["relational-database", "nosql", "dynamodb", "acid", "oltp", "data-warehouse"],
+      why: "More important: AWS lists this question in its interview advice for people early in a cloud career. [[aws_prep]] A MongoDB customer success interview (between 2024 and 2026) had general questions on SQL and NoSQL, and a prep vendor's question list for Elastic account managers (about 2024) asks for the difference.",
       what: "Start from the questions the app will ask, not from the product. AWS lists this question in its interview advice for people early in a cloud career. [[aws_prep aws_pick]]",
+      short: "I'd ask what the app needs to look up, and how often. If the data is connected, like customers, orders and payments, and new questions will come later, I'd start with a relational database. If the app always fetches one item by its key, at very high volume, a key-value store like DynamoDB fits, but a new question can then mean a new index or table. I wouldn't choose one only because it's popular.",
+      points: ["Ask what the app needs to look up, and how often, before you name a product.", "Connected data and new questions later point to a relational database.", "One item by its key, at very high volume, points to a key-value store such as DynamoDB.", "The catch of a key-value store is that a new question can mean a new index or a new table.", "Big reports belong in a separate warehouse, so they don't slow down the app."],
       table: { head: ["Kind", "Good at", "Weak at", "Example"],
         rows: [
           ["Relational", "Data that belongs together, rules, any question you think of later", "Spreading writes over many servers", "PostgreSQL, MySQL, SQL Server, Amazon Aurora"],
@@ -50,12 +61,20 @@
         "Ask five things: what shape is the data, which questions, how many per second, how fresh must it be, and what happens if a write is lost?",
         "If nobody knows the questions yet, a relational database is the safe start."
       ],
+      breaks: [
+        "Answering with a product first. You can't choose before you know the shape of the data, the questions, how many per second, how fresh it must be, and what a lost write costs.",
+        "Choosing a key-value store while nobody knows the questions yet. The table is designed around its lookups, so a relational database is the safe start.",
+        "Running big reports on the app's own database. They slow down the app, so keep a separate warehouse for them."
+      ],
       q: "A customer asks if they should use a relational database or NoSQL. What do you say?",
       a: "I'd ask what the app needs to look up, and how often. If the data is connected, like customers, orders and payments, and people will ask new questions later, I'd start with a relational database. It keeps the rules, and SQL can answer things nobody planned. If the app always fetches one item by its key, at very high volume, a key-value store like DynamoDB fits well. The catch is that you design the table around those lookups, so a new question can mean a new index or a new table. For records with different shapes, a document database such as MongoDB is comfortable. And for big reports I'd keep a separate warehouse, so the reports don't slow down the app. I've used PostgreSQL, SQL Server, MongoDB, BigQuery and Azure Synapse, so I can compare them from experience. I wouldn't choose one only because it's popular.",
       basis: "work", s: "aws_pick" },
 
     { id: "acid", group: "basics", imp: "less", title: "Transactions and ACID",
+      why: "Less important: 3 of the 116 candidate reports behind this guide ask about ACID or the kinds of keys, one of them for Microsoft's SQL Server support. [[r22]] It also explains a support case: orders without items, because two inserts weren't in one transaction.",
       what: "A transaction is a group of changes that count as one. ACID is the four promises about it. [[my_acid]]",
+      short: "ACID is four promises about a transaction. Atomic: all of it happens or none of it; consistent: the database's rules still hold afterwards; isolated: others don't see half-finished work; durable: once it's committed, a crash can't take it away. My example is moving money: if the server dies between taking it from one account and adding it to the other, the first step is undone too.",
+      points: ["Atomic: all of the transaction happens, or none of it.", "Consistent: the database's rules are still true afterwards, such as every order belonging to a real customer.", "Isolated: other people don't see half-finished work.", "Durable: once the database says it's committed, a crash can't take it away.", "Give an example, such as moving money, where a crash between the two steps undoes the first one."],
       table: { head: ["Letter", "Promise", "If it were missing"],
         rows: [
           ["Atomic", "All of it happens, or none of it", "Money leaves one account and never arrives"],
@@ -67,12 +86,20 @@
         "Ask where the transaction starts and ends in the code. Many \"lost data\" cases are two separate transactions that should have been one.",
         "Durable depends on settings. MySQL, for example, has one that trades safety for speed. [[my_acid my_param]]"
       ],
+      breaks: [
+        "Reciting the four words without an example. Say what goes wrong without each promise, such as money that leaves one account and never arrives.",
+        "Taking two inserts in a row for one transaction. If each is its own, a crash between them leaves half an order.",
+        "Promising that committed data is always safe. Durable depends on settings, and MySQL, for example, has one that trades safety for speed. [[my_acid my_param]]"
+      ],
       q: "What does ACID mean, in plain words?",
       a: "It's four promises about a transaction. Atomic: all of it happens or none of it. Consistent: the database's rules are still true afterwards, for example every order belongs to a real customer. Isolated: other people don't see my half-finished work. Durable: once the database says it's committed, a crash can't take it away. The example I use is moving money. I subtract from one account and add to another. If the server dies between the two steps, atomic means that the first step is undone too. In support, this would help me find a mistake quickly. If a customer had orders without items, I'd ask whether both inserts are in the same transaction. If they aren't, a crash between the two leaves half an order.",
       basis: "know", s: "my_acid" },
 
     { id: "keys", group: "basics", imp: "less", title: "Keys, rules and normalization",
+      why: "Less important: 3 of the 116 candidate reports behind this guide ask about the kinds of keys or ACID, one of them for technology support at Infosys in 2024. [[r22]] One AWS support posting, for analytics, lists keys and normalization among the database basics it prefers.",
       what: "A primary key names each row. A foreign key says that a row belongs to a row in another table. Normalizing means storing each fact once. [[pg_cons ms_norm]]",
+      short: "Normalization means that each fact is stored in one place. The customer's address goes into a customer table and the order keeps only the customer's ID, so one change doesn't mean a thousand updates, and two orders can't disagree. I'd normalize the database behind an app, which takes many small writes and has to stay correct. For reporting, I'd repeat some facts on purpose, so a report doesn't need five joins.",
+      points: ["Each fact is stored in one place, so one change isn't a thousand updates and two copies can't disagree.", "The order keeps the customer's ID, and a foreign key makes sure that the ID is real.", "Normalize the database behind an app, because it takes many small writes and has to stay correct.", "For reporting, repeat facts such as the customer's name on purpose, so a report needs fewer joins.", "Repeating is fine if one pipeline fills the table from the clean source."],
       table: { head: ["Normal form", "In plain words", "Example of breaking it"],
         rows: [
           ["First", "One value per field, no repeating columns", "`phone1`, `phone2`, `phone3`"],
@@ -84,12 +111,20 @@
         "In PostgreSQL, a foreign key doesn't create an index on the child table. Deleting a parent can then scan the whole child table. [[pg_cons]]",
         "Reporting tables repeat facts on purpose, so that reports need fewer joins."
       ],
+      breaks: [
+        "Saying that more normalization is always better. Reporting tables repeat facts on purpose, so that reports need fewer joins.",
+        "Assuming that a foreign key brings its own index. In PostgreSQL the child table gets none, so deleting a parent can scan the whole child table. [[pg_cons]]",
+        "Counting on a warehouse to refuse duplicates. Snowflake records a primary key on standard tables but doesn't enforce it, so the pipeline has to prevent them. [[sf_cons]]"
+      ],
       q: "What is normalization, and when would you not do it?",
       a: "Normalization means that each fact is stored in one place. If the customer's address is on every order, one change means a thousand updates, and one day two orders disagree. So the address goes into a customer table, and the order keeps the customer's ID. A foreign key then makes sure that the ID is real. I'd normalize the database behind an app, because it takes many small writes and has to stay correct. For reporting I'd do the opposite in places. A warehouse table often repeats the customer's name and region on every row, so a report doesn't need five joins. That's fine if one pipeline fills it from the clean source. I've worked with PostgreSQL, and with warehouses in SQL Server and Azure Synapse, so I've seen both styles.",
       basis: "work", s: "ms_norm pg_cons" },
 
     { id: "wal", group: "basics", imp: "less", title: "The change log, checkpoints and crash recovery",
+      why: "Less important: it comes up for database support jobs. A Microsoft candidate for SQL Server support reports questions on the log and how much of it is kept, and Supabase's posting for database support names growth of the log. [[r22]]",
       what: "Every change is written to a log before the data files. After a crash, the database replays the log. That log also feeds replicas and point-in-time restore. [[pg_wal]]",
+      short: "For anything that was committed, normally yes. The database writes each change to a log on disk before it tells the app \"committed\", and at the next start it replays that log and undoes unfinished transactions. So I let it start, read its log, and don't stop it halfway. If a committed row is really missing, I'd ask about a setting that trades safety for speed, or storage that says \"written\" when it isn't.",
+      points: ["Committed changes are normally safe, because the log is on disk before the app hears \"committed\".", "At the next start, the database repeats the log from the last checkpoint and undoes unfinished transactions.", "Let it start and read its log, because stopping it halfway means it has to begin again.", "Check that it accepts connections, and ask the customer to check their newest records.", "If a committed row is missing, ask about a setting that trades safety for speed, or storage that says \"written\" when it isn't."],
       ex: { label: "Real output: PostgreSQL starting after I killed it",
         code: "database system was not properly shut down; automatic recovery in progress\nredo starts at 0/4000028\nredo done at 0/20271740  ...  elapsed: 0.96 s\ndatabase system is ready to accept connections",
         note: "I committed a row, killed every process at once, and started it again. All 3,000,001 rows were there." },
