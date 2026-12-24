@@ -15,9 +15,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "\"I'd rather not talk about pay until the client has met me and knows what I can do.\""
     ],
     "a": [2],
-    "e": "The same number means different things. On W2 the agency is your employer: it pays its half of Social Security and Medicare, and unemployment tax, and may add benefits. On corp-to-corp your own company is paid, and you carry all of that. So ask for the setup, give a range for it, and ask what range the client has.",
+    "e": "The same number means different things. On W2 the agency is your employer: it pays its half of Social Security and Medicare, and unemployment tax, and may add benefits. On corp-to-corp your own company is paid, so both halves and the benefits are on you. Ask for the setup, give a range for it, and ask for the client's range.",
     "w": [
-      "The rate goes into the submission to the client, and it is hard to raise later.",
+      "This leaves the number to the agency, and the rate that it submits is hard to raise later.",
       "$72 with medical on W2 is worth far more than $72 corp-to-corp, so one number for both can cost you money.",
       "",
       "The agency needs a rate before it can submit you, so this stops the call."
@@ -31,7 +31,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "topics": ["hiring"],
     "roles": ["support", "devops", "pm", "analyst", "solutions", "data-ai", "dc-capacity", "dc-tech", "bi-ae"],
     "imp": { "support": "more", "devops": "more", "pm": "more", "analyst": "more", "solutions": "more", "data-ai": "more", "dc-capacity": "more", "dc-tech": "more", "bi-ae": "more" },
-    "q": "An agency offers you the same contract two ways: $65 an hour on W2, or $70 an hour corp-to-corp, paid to your own one-person LLC. What do the extra $5 pay for?",
+    "q": "An agency offers you the same contract two ways: $65 an hour on W2, or $70 an hour corp-to-corp, paid to your own one-person LLC. What does the extra $5 pay for?",
     "o": [
       "About the employer half of Social Security and Medicare, and nothing else.",
       "The employer taxes, plus typical health insurance and some paid time off.",
@@ -43,7 +43,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "w": [
       "",
       "The taxes alone use up the $5, and benefits cost far more than that.",
-      "A one-person LLC still owes self-employment tax on the income, so the $5 is not extra.",
+      "You still owe self-employment tax on what a one-person LLC earns, so the $5 is not extra.",
       "The tax is not the same: on W2 the agency pays half of it, and here you pay both halves."
     ],
     "s": "https://www.irs.gov/taxtopics/tc554",
@@ -87,7 +87,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "That's right, as long as the job title has \"engineer\" or \"analyst\" in it."
     ],
     "a": [2],
-    "e": "The federal exemption for computer workers needs both: at least $27.63 an hour, and a main duty such as systems analysis, design or programming. Job titles don't decide it, and repairing hardware doesn't count (Labor Department, August 2024). So ask how hours over 40 are paid, and get the answer in writing.",
+    "e": "The federal exemption for computer workers with hourly pay needs both: at least $27.63 an hour, and a main duty such as systems analysis, design or programming. Job titles don't decide it, and repairing hardware doesn't count (Labor Department, August 2024). So ask how hours over 40 are paid, and get the answer in writing.",
     "w": [
       "The rate is only one of the tests, and the main duty has to fit as well.",
       "Programmers and systems analysts who are paid above that rate can be exempt, even on hourly pay.",
@@ -111,7 +111,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "About $77,000"
     ],
     "a": [3],
-    "e": "$50 times 2,080 is $104,000, but a salaried job adds benefits. In private industry, wages are 70.0% of what a worker costs, and benefits beyond the required taxes are about 22.8% (BLS, September 2026). So divide by about 1.33 to 1.38, which gives $75,400 to $78,200.",
+    "e": "$50 times 2,080 is $104,000, but a salaried job adds benefits. In private industry, wages are 70.0% of what a worker costs, and benefits beyond the required taxes are 22.8% (BLS, September 2026). That adds about 33% to the pay, or 38% for professionals in business services. So divide by 1.33 to 1.38: $75,400 to $78,200.",
     "w": [
       "This goes the wrong way: without benefits, the hourly pay is worth less than it looks, not more.",
       "This is $50 times 2,080, which treats health insurance, paid leave and a 401(k) match as free.",
@@ -139,7 +139,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "w": [
       "You give up money now for something that the client has not promised.",
       "",
-      "The agency can't promise this, because the client decides, often only near the end of the contract.",
+      "The agency can't promise this, because the client decides, and a falling fee gives it a reason to wait.",
       "The client usually owes the agency a fee for that, and going around the agency can cost you the job."
     ],
     "s": "https://www.kore1.com/contract-staffing-sla/",
@@ -155,7 +155,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "o": [
       "\"Fine. It isn't a job contract, so it can't stop me from working with others.\"",
       "\"I'll sign it for six months instead of a year, for any IT role that fits me.\"",
-      "\"I never sign these. Please submit me without one, and we'll see how it goes.\"",
+      "\"I don't sign these. Please submit me without one, and we'll see how it goes.\"",
       "\"I'll sign one for a named client and job, with the rate and an end date.\""
     ],
     "a": [3],
@@ -203,13 +203,13 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "o": [
       "Send both, because the agency and the job are real, and the client's system needs them.",
       "Send the number by email, and the photo of the license in a separate text message.",
-      "Send neither, and offer to enter what the client needs in the agency's secure portal.",
+      "Send neither. Ask which detail the system needs, and enter it in the agency's portal.",
       "Refuse to give any personal detail at all until you have a signed offer from the client."
     ],
     "a": [2],
-    "e": "A client's system may ask for one detail, such as a date of birth, to find people who were sent twice. Your full number and an ID copy come after you accept an offer. Kforce, a large IT staffing firm, says that it collects personal data only then, or in a secure portal for a background check.",
+    "e": "A client's system may ask for one detail, such as a date of birth, to find people sent twice. Your full number and an ID copy come after you accept an offer. Kforce, a large IT staffing firm, says it sends you to a site for personal data only then, or to a secure portal for a background check.",
     "w": [
-      "Nobody needs the full number and an ID photo to submit you, and email is not a safe place for them.",
+      "A submission doesn't need the full number or an ID photo, and email is not a safe place for them.",
       "Email and text are both the wrong place, and it is too early for either one.",
       "",
       "This goes too far: a submission does need your name, contact details, rate and start date."
@@ -252,10 +252,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "All three, because each of them can lead to a discrimination claim.",
       "The second, because it shows who holds a visa.",
       "None, because an employer may ask anything before an offer.",
-      "The third, because few jobs can depend on the status."
+      "The third, because it may lead to discrimination."
     ],
     "a": [3],
-    "e": "The department calls the first two appropriate. It advises employers not to ask for citizenship or immigration status, except in the rare case that a law, regulation, executive order or government contract limits the job (fact sheet, April 2024). Documents come later, with Form I-9, after you accept an offer.",
+    "e": "The department says that employers may generally ask the first two. It advises them not to ask for citizenship or immigration status, except in the rare case that a law, regulation, executive order or government contract limits the job (fact sheet, April 2024). Documents come later, with Form I-9, after you accept an offer.",
     "w": [
       "The first two are fine, and almost every application asks them.",
       "Employers may ask about sponsorship, and the question doesn't ask which status you have.",
@@ -298,12 +298,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "An agency recruiter says: \"The client wants US citizens only. There's no clearance and no government contract, it's just what they prefer.\" What is the general rule under federal law?",
     "o": [
       "A client may choose this freely, as long as the posting says so openly.",
-      "The agency may pass it on, because only the client answers for its wishes.",
+      "The agency may pass it on, because only the client is responsible for it.",
       "A preference isn't enough: a law or a government contract must require it.",
       "Private companies may do this, and only public employers have to explain it."
     ],
     "a": [2],
-    "e": "Federal law bars limiting a job to citizens, unless a law, regulation, executive order or government contract requires it. The Justice Department told a staffing company that the client and the agency may both be liable (letter of 2012, same rule in its 2024 fact sheet). On the call, just ask what is behind it.",
+    "e": "Federal law bars limiting a job to citizens, unless a law, regulation, executive order or government contract requires it. The Justice Department repeats this in its fact sheet of April 2024. In 2012 it told a staffing company that the client and the agency may both be liable. On the call, just ask what is behind it.",
     "w": [
       "Saying it openly doesn't help: \"Only U.S. Citizens\" is wording that the department names as a risk.",
       "An agency that goes along with the request can be liable too.",
@@ -327,7 +327,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "\"I do have one condition, but it's under control, and it has never affected my work.\""
     ],
     "a": [1],
-    "e": "Federal law bars employers from asking about a disability before an offer. Most other personal questions, such as age or marriage, are not banned outright, but can be evidence of discrimination. Either way, answer the concern about the job, calmly and truthfully, and ask what the role needs.",
+    "e": "Before an offer, federal law bars medical questions and questions about a disability. Most other personal questions, such as age or marriage, are not banned outright, but can be evidence of discrimination. Either way, answer the concern about the job, calmly and truthfully, and ask what the role needs.",
     "w": [
       "You give health details that nobody may ask for, and you promise more than you can know.",
       "",
@@ -343,7 +343,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "topics": ["hiring"],
     "roles": ["support", "devops", "pm", "analyst", "solutions", "data-ai", "dc-capacity", "dc-tech", "bi-ae"],
     "imp": { "support": "more", "devops": "more", "pm": "more", "analyst": "more", "solutions": "more", "data-ai": "more", "dc-capacity": "more", "dc-tech": "more", "bi-ae": "more" },
-    "q": "The recruiter calls with an offer of $68,000. The posted range was $65,000 to $82,000 (made-up numbers). Which answer gives you the best chance of more?",
+    "q": "The recruiter offers you $68,000 for a job with on-call weeks. The posted range was $65,000 to $82,000 (made-up numbers). Which answer gives you the best chance of more?",
     "o": [
       "\"Thank you! I accept. Could we look at the pay again after my first year?\"",
       "\"Thank you. I was hoping for more. What is the most that you can do?\"",
@@ -369,7 +369,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "imp": { "support": "more", "devops": "more", "pm": "more", "analyst": "more", "solutions": "more", "data-ai": "more", "dc-capacity": "more", "dc-tech": "more", "bi-ae": "more" },
     "q": "An offer in Virginia has a $10,000 sign-on bonus. The contract says: \"Repaid in full if employment ends for any reason within 12 months.\" Which change matters most?",
     "o": [
-      "No repayment if they let you go, and less to repay with each month.",
+      "No repayment after a layoff, and less to repay the longer you stay.",
       "A larger bonus, to make up for the risk of paying it back.",
       "Repayment in 12 monthly parts, so that it never hurts at once.",
       "A bonus that is paid after 12 months, so that nothing is owed back."
@@ -476,7 +476,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "",
       "You name a number before you know how much of the $170,000 is certain.",
       "Both are good questions for later, after you know what the $170,000 is made of.",
-      "Few recruiters will answer this, and it doesn't tell you which part is certain."
+      "The recruiter may not want to answer this, and it doesn't tell you which part is certain."
     ],
     "s": "https://www.presalescollective.com/content/what-to-know-about-compensation-plans",
     "from": ["quiz-2026-12-24:hro-20"]
@@ -519,7 +519,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "No calls at all until you have accepted the offer"
     ],
     "a": [1],
-    "e": "In a survey of 103 pre-sales managers, published in 2023, 67% asked people they knew about a candidate, and 60% took formal references. You can't stop it, so tell the same true story in your resume, in the interview and to your references. Ask your references early, and send them the posting.",
+    "e": "In a survey of 103 pre-sales managers, published in 2023, about 67% asked people they knew about a candidate, and about 60% took formal references. You can't stop it, so tell the same true story in your resume, in the interview and to your references. Ask your references early, and send them the posting.",
     "w": [
       "Some managers do that, but many just ask people they know, and you may never hear about it.",
       "",
@@ -546,7 +546,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "e": "A contingent offer depends on conditions, and it can be withdrawn until they are met. A background report can be a reason to reject you. So wait for the all-clear in writing, and ask to move the start date if your notice period needs it. Keep your other talks alive until then.",
     "w": [
       "If the check goes wrong or only takes longer, you may have no job at all.",
-      "This is safe for you, but it leaves your employer without notice, and that can hurt your reference.",
+      "That leaves your employer without notice, which can hurt your reference, and the check may still be open.",
       "The references are only one condition, and the background check can still end the offer.",
       ""
     ],
@@ -607,17 +607,17 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "topics": ["hiring"],
     "roles": ["support", "devops", "pm", "analyst", "solutions", "data-ai", "dc-capacity", "dc-tech", "bi-ae"],
     "imp": { "support": "more", "devops": "more", "pm": "more", "analyst": "more", "solutions": "more", "data-ai": "more", "dc-capacity": "more", "dc-tech": "more", "bi-ae": "more" },
-    "q": "HR writes to a new hire: \"For Form I-9, please bring your passport on day one.\" The new hire would rather show a driver's license and an unrestricted Social Security card. What is right?",
+    "q": "HR writes to a new hire: \"For Form I-9, please bring your passport on day one.\" The new hire would rather show a driver's license and an unrestricted Social Security card. What should the new hire do?",
     "o": [
       "Bring the passport, because HR decides which documents it accepts.",
       "Bring all three, because more proof makes the check faster.",
-      "Bring the two: they are enough, and the choice is yours.",
+      "Bring the two: they are enough, and the employee chooses.",
       "Send photos of the two today, so that HR can approve them first."
     ],
     "a": [2],
-    "e": "With Form I-9, an employer checks who you are and that you may work. You choose from its lists: one document from List A, such as a US passport, or one from List B and one from List C, such as these two. USCIS tells employers not to ask for a List A document then. Bring the originals.",
+    "e": "With Form I-9, an employer checks a new hire's identity and permission to work. The employee chooses from its lists: one document from List A, such as a US passport, or one from List B and one from List C, such as these two. USCIS tells employers not to ask for a List A document then. Bring the originals.",
     "w": [
-      "HR may not insist on one document if you show others that are on the lists.",
+      "HR may not insist on one document if the employee shows others that are on the lists.",
       "Nobody may ask for more than the form needs, and it saves no time.",
       "",
       "The employer looks at the originals, and a photo of an ID by email is a risk."
@@ -639,11 +639,11 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "It is banned, because you are entitled to overtime pay."
     ],
     "a": [3],
-    "e": "Since July 1, 2025, Virginia's ban covers anyone entitled to overtime pay, whatever they earn. Before that, it covered people below the state's average weekly wage ($1,507.01 in 2026), and it still does. A salaried hire above that line can still be bound, so read the clause. This is general information, not legal advice.",
+    "e": "Since July 1, 2025, Virginia's ban covers anyone entitled to overtime pay, whatever they earn. Before that, it covered people below the state's average weekly wage ($1,507.01 in 2026), and it still does. Somebody above that line without a right to overtime can still be bound, so read the clause. This is general information, not legal advice.",
     "w": [
       "Pay is only one test, and anyone entitled to overtime is covered too, whatever they earn.",
       "A court looks at the length only if a non-compete is allowed at all, and here it isn't.",
-      "There is no general ban: a salaried worker above the average wage can still be bound.",
+      "There is no general ban: a worker above the average wage without a right to overtime can still be bound.",
       ""
     ],
     "s": "https://law.lis.virginia.gov/vacode/title40.1/chapter3/section40.1-28.7:8/",
@@ -711,7 +711,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "They are close to a yes: pause your other applications."
     ],
     "a": [0],
-    "e": "Silence is normal. In Ashby's data, it takes about 21 days to close out somebody who was interviewed and not hired, and the report doesn't say when that person hears. So two weeks prove nothing. One more friendly note is fine, and the best answer to waiting is other applications.",
+    "e": "Silence is normal, so two weeks prove little. In data from Ashby, a hiring software company, an interviewed person who isn't hired is closed out after 21 days on average. The report doesn't say from which day it counts, or when that person hears. One more friendly note is fine, and the best answer to waiting is other applications.",
     "w": [
       "",
       "Two weeks of silence is common, even when the decision is still open.",

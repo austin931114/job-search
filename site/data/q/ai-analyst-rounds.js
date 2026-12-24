@@ -55,7 +55,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "topics": ["llm"],
     "roles": ["data-ai", "analyst"],
     "imp": { "data-ai": "more", "analyst": "more" },
-    "q": "On a form, customers pick one of six reasons, and each reason belongs to one team. A manager wants an LLM to read the forms and send each to the right team. What do you suggest?",
+    "q": "A form has one question: customers pick one of six reasons, and each reason belongs to one team. A manager wants an LLM to read the forms and send each to the right team. What do you suggest?",
     "o": [
       "A small, cheap model, since there are only six possible answers",
       "A model trained on last year's forms, so that it knows the teams",
@@ -127,7 +127,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "topics": ["llm"],
     "roles": ["data-ai", "analyst"],
     "imp": { "data-ai": "more", "analyst": "more" },
-    "q": "200 people have an AI assistant license at $25 a month, and 80 of them use it. Those 80 each save half an hour a week, 50 weeks a year, at $50 an hour. What is it worth a year, minus the license cost?",
+    "q": "200 people each have an AI assistant license at $25 a month, and 80 of them use it. Those 80 each save half an hour a week, 50 weeks a year, at $50 an hour. What is it worth a year, minus the license cost?",
     "o": [
       "$40,000",
       "$76,000",
@@ -463,7 +463,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "topics": ["lp"],
     "roles": ["support"],
     "imp": { "support": "more" },
-    "q": "A rival launches a chat bot, and your team wants one too. You read 50 tickets first: customers mostly want to see where their order is. You build that page instead. Which principle does this show best?",
+    "q": "A rival launches a chat bot, and your team wants one too. You read 50 tickets first: most people want to see where their order is. You build that page instead. Which principle does this show best?",
     "o": [
       "Learn and Be Curious",
       "Deliver Results",
@@ -511,7 +511,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "topics": ["lp"],
     "roles": ["support"],
     "imp": { "support": "more" },
-    "q": "An alert fires for a service that has had no team since a reorganization. Nobody asks you to help. You clear the full disk, tell the teams that use it, and get it a permanent owner. Which principle fits best?",
+    "q": "An alert fires for a service that has had no team since a reorganization. Nobody asks you to help. You clear the full disk, tell its users, and find a team that will run it from now on. Which principle fits best?",
     "o": [
       "Earn Trust",
       "Invent and Simplify",
@@ -519,10 +519,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Ownership"
     ],
     "a": [3],
-    "e": "In Amazon's text, owners act for the whole company, beyond their own team, and think long term. You took on a job that was nobody's, and the permanent owner is the long-term part.",
+    "e": "In Amazon's text, owners act for the whole company, beyond their own team, and think long term. You took on a job that was nobody's, and finding it a permanent team is the long-term part.",
     "w": [
       "It is about speaking openly and admitting mistakes, and the story turns on whose job it was.",
-      "Nothing was invented or made simpler: a service that nobody looked after got an owner.",
+      "Nothing was invented or made simpler: a service that nobody looked after got a team.",
       "There was some digging, but the story turns on taking the job at all.",
       ""
     ],
@@ -535,7 +535,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "topics": ["lp"],
     "roles": ["support"],
     "imp": { "support": "more" },
-    "q": "In a review with three other teams, you say first that the outage began with your own mistake. Nobody had noticed it. Which principle does this show best, by Amazon's own wording?",
+    "q": "In a review with three other teams, you say first that the outage began with your own mistake. Nobody else knew that. Which principle does this show best, by Amazon's own wording?",
     "o": [
       "Ownership",
       "Earn Trust",
@@ -559,7 +559,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "topics": ["lp"],
     "roles": ["support"],
     "imp": { "support": "more" },
-    "q": "Asked about a time you disagreed, you say: \"I wanted a test stage. My manager chose to ship without it. Two bugs got through, so I was right.\" What is missing most?",
+    "q": "Asked about a time you disagreed, you say: \"I asked for a test stage and gave my reasons. My manager chose to ship without it. Two bugs got through, so I was right.\" What is missing most?",
     "o": [
       "The names of the colleagues who agreed with you then",
       "What you did to make the manager's decision work",
@@ -583,7 +583,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "topics": ["lp"],
     "roles": ["support"],
     "imp": { "support": "more" },
-    "q": "You tell this story: \"We found the slow query, we fixed it, and pages now load in one second instead of four.\" What will the interviewer miss most?",
+    "q": "You tell this story: \"We found the slow query, we added the missing index, and pages now load in one second instead of four.\" What will the interviewer miss most?",
     "o": [
       "Which database and which version it was",
       "Why the pages had become slow over time",
@@ -594,7 +594,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "e": "Amazon's interview guide (April 2025) asks for \"I\" statements, so that your own part is clear. The story already has a good number, four seconds to one.",
     "w": [
       "It is a detail for a follow-up, and it says little about you.",
-      "The slow query already explains it, and you can add more if they ask.",
+      "The slow query and the missing index already explain it, and you can add more if they ask.",
       "The size of the team doesn't show what you did.",
       ""
     ],

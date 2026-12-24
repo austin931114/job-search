@@ -181,7 +181,7 @@
         "`external merge Disk`: the sort didn't fit in memory. [[pg_mem]]"
       ],
       cmds: [
-        { c: "explain (analyze, buffers) QUERY", m: "Runs the query and shows what happened. [[pg_exp]]" },
+        { c: "explain (analyze, buffers) QUERY", m: "Runs the query and shows what happened. Since PostgreSQL 18, `analyze` shows the buffers without asking. [[pg_exp]]" },
         { c: "begin; explain analyze delete from orders where created_at < '2026-02-01'; rollback;", m: "The safe way to test a write. It holds its locks until the rollback. [[pg_exp]]" }
       ],
       q: "Here is a query plan. How do you read it?",

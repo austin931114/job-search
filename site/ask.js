@@ -1,0 +1,375 @@
+// The question engine: window.Ask. The unit is one interview question with its answer. learn.html, mock.html, plan.html,
+// practice.html and topics.html draw their pages from it. It holds no texts of its own:
+//   the answers    the topics and patterns of data/interview/ and the sections of data/guide/, found through data/subjects.js
+//   how often      data/asked.js (tools/build-asked.mjs makes it from the reports in research_notes/Asked questions by job)
+//   the plan       plan.js: job families, rounds, employer cards, mixes, the clock and the ticks
+//   the ratings    the answer log of common.js, with the kind and the keys of interview.js ("say", "network#t-dns", "sec:dai-sql")
+// A ref names one question, as in read and deeper of data/subjects.js: "network#dns", "network#p-partial" or "dai-sql".
+// data/moved.js, when it is there, says where a merged question or topic went (window.MOVED). Every function follows it.
+//
+// In a page, after common.js, map.js, plan.js and learn/review.js:
+//   Ask.ready(function (R) { Ask.load(refs, function () { box.innerHTML = Ask.q(refs[0]).short; Ask.fix(box); }); });
+// title, ask, also, topicName and freqText are plain text: escape them. short, points, trap, next, deep, media and sources are HTML.
+(function () {
+  'use strict';
+  function P() { return window.Prep; }
+  function M() { return window.StudyMap; }
+  function SP() { return window.StudyPlan; }
+  function own(o, k) { return !!o && Object.prototype.hasOwnProperty.call(o, k); }
+  function split(s) { return (s || '').split(/\s+/).filter(Boolean); }
+  function uniq(a) { var seen = {}; return a.filter(function (x) { if (own(seen, x)) return false; seen[x] = true; return true; }); }
+  function flat(a) { return [].concat.apply([], a); }
+  // A stable order: by(a, b), then the place in the list.
+  function sorted(list, by) { return list.map(function (x, i) { return [x, i]; }).sort(function (a, b) { return by(a[0], b[0]) || a[1] - b[1]; }).map(function (x) { return x[0]; }); }
+
+  // ------------------------------------------------------------ refs, keys and topics
+  function follow(map, x) { for (var i = 0; i < 10 && own(map, x) && map[x] !== x; i++) x = map[x]; return x; }
+  function moved(ref) { return follow((window.MOVED || {}).parts, ref); }
+  function movedTopic(id) { return follow((window.MOVED || {}).topics, id); }
+  // The key of a question in the answer log (saidKeys in plan.js). A pattern had none before: its key is its ref.
+  function keyOf(ref) { var i = ref.indexOf('#'); return i < 0 ? 'sec:' + ref : ref.slice(i + 1).indexOf('p-') === 0 ? ref : ref.slice(0, i) + '#t-' + ref.slice(i + 1); }
+  function refOf(key) { return moved(key.indexOf('sec:') === 0 ? key.slice(4) : key.replace('#t-', '#')); }
+  function place(ref) { return (window.PLACES || {})[ref.indexOf('#') < 0 ? ref : keyOf(ref)] || null; }
+
+  // Everything that depends only on the data files: the topic of each ref, and the reports of each ref.
+  var IX = null;
+  function index() {
+    if (IX && IX.s === window.SUBJECTS && IX.m === window.MOVED && IX.a === window.ASKED) return IX;
+    IX = { s: window.SUBJECTS, m: window.MOVED, a: window.ASKED, topicOf: {}, read: {}, deeper: {}, asked: {}, lists: {} };
+    var all = flat((window.SUBJECTS || []).map(function (g) { return g.list; }));
+    ['read', 'deeper'].forEach(function (f) {
+      all.forEach(function (s) {
+        var id = movedTopic(s.id), l = IX[f][id] = IX[f][id] || [];
+        split(s[f]).map(moved).forEach(function (r) { if (!own(IX.topicOf, r)) { IX.topicOf[r] = id; l.push(r); } });
+      });
+    });
+    var q = (window.ASKED || {}).q || {};
+    Object.keys(q).forEach(function (r) {
+      var to = moved(r), x = q[r], o = IX.asked[to];
+      IX.asked[to] = !o ? { ask: x.ask || '', also: x.also || [], n: x.n || 0, src: x.src || [] }
+        : { ask: (o.n >= (x.n || 0) ? o.ask : x.ask) || o.ask || x.ask || '', also: uniq(o.also.concat(x.also || [])), n: o.n + (x.n || 0), src: o.src.concat(x.src || []).slice(0, 3) };
+    });
+    return IX;
+  }
+  function asked(ref) { return index().asked[ref] || { ask: '', also: [], n: 0, src: [] }; }
+  function topicOf(ref) { return index().topicOf[moved(ref)] || ''; }
+  // How important the site calls a part: a topic has a tag, a pattern counts as More important, and so does a section to read.
+  function impOf(ref) {
+    var p = place(ref), t = p && p[2];
+    return t || ((index().read[topicOf(ref)] || []).indexOf(ref) >= 0 ? 'more' : 'less');
+  }
+
+  // ------------------------------------------------------------ how often
+  var FREQ = ['Likely', 'Asked sometimes', 'Asked often', 'Asked very often'];
+  function freqOf(n) { return n >= 10 ? 3 : n >= 4 ? 2 : n >= 1 ? 1 : 0; }
+
+  // ------------------------------------------------------------ loading
+  // The files that these questions need: those of their topics (data/picks.js), in the order of data/files.js, then the terms,
+  // the diagrams and the videos, and the scripts that draw the answers.
+  function files(refs) {
+    var F = window.DATA_FILES || {}, at = {}, n = 0, want = {};
+    Object.keys(F).forEach(function (k) { F[k].forEach(function (f) { at[f] = n++; }); });
+    uniq([].concat(refs || []).map(topicOf)).filter(Boolean).forEach(function (id) { split(M().picks(id).files).forEach(function (f) { want['data/' + f + '.js'] = true; }); });
+    var texts = Object.keys(want).sort(function (a, b) { return at[a] - at[b]; });
+    return texts.concat(P().kinds(['terms', 'diagrams', 'media']), window.Sections ? [] : ['sections.js'], window.InterviewGuide ? [] : ['interview.js']);
+  }
+  // load(refs, cb): one load at a time, so that no file runs twice. fetchFiles skips the files that are there already.
+  var waiting = [], busy = false;
+  function load(refs, cb) { waiting.push([refs, cb]); if (!busy) nextLoad(); }
+  function nextLoad() {
+    var x = waiting.shift();
+    if (!x) return;
+    busy = true;
+    P().fetchFiles(files(x[0]), function () { window.GLOSSARY_ALL = window.GLOSSARY || []; busy = false; if (x[1]) x[1](); if (!busy) nextLoad(); });
+  }
+  // ready(fn, opts): Prep.ready with what every page of the engine needs: the map, the plan, asked.js, the employer card of the
+  // plan in the address, and the answer log of all devices. opts: need, more and gloss as in Prep.ready.
+  function ready(fn, opts) {
+    opts = opts || {};
+    P().ready(function (R) { P().answers(function (log) { useLog(log); fn(R); }); }, {
+      need: uniq(['map', 'plan'].concat(opts.need || [])), gloss: opts.gloss,
+      more: function (R) { return uniq(['data/asked.js'].concat(SP().cardFiles(SP().here()), opts.more ? opts.more(R) || [] : [])); }
+    });
+  }
+
+  // ------------------------------------------------------------ the answer to one question
+  // The part itself, or null while its file is not loaded.
+  function part(ref) {
+    var i = ref.indexOf('#'), G, x;
+    if (i < 0) return (window.GUIDE || []).filter(function (s) { return s.id === ref; })[0] || null;
+    G = (window.INTERVIEW || {})[ref.slice(0, i)]; x = ref.slice(i + 1);
+    if (!G) return null;
+    return x.indexOf('p-') === 0 ? (G.patterns || []).filter(function (p) { return 'p-' + p.id === x; })[0] || null : (G.topics || []).filter(function (t) { return t.id === x; })[0] || null;
+  }
+  function plain(s) { return String(s || '').replace(/\s*\[\[[^\]]*\]\]/g, '').replace(/<[^>]+>/g, ' ').replace(/[`]|\*\*/g, '').replace(/\s+/g, ' ').trim(); }
+  function noCites(html) { return html.replace(/\s*<sup class="cite">[\s\S]*?<\/sup>/g, ''); }
+  // The first sentences of a text, up to about max words.
+  function first(text, max) {
+    var out = '', n = 0;
+    (String(text || '').match(/.+?[.!?]["\])]*(?=\s+["\[A-Z`*]|$)/g) || [String(text || '')]).some(function (s) { var w = split(s).length; if (n && n + w > max) return true; out += (out ? ' ' : '') + s.trim(); n += w; return false; });
+    return out;
+  }
+  // No tags, no timers, no quiz buttons, and headings that fit under "More detail".
+  function clean(html) {
+    return html.replace(/\s*<span class="tier[^>]*>[^<]*<\/span>/g, '').replace(/ data-imp="[^"]*"/g, '').replace(/<a [^>]*data-qbtn=[\s\S]*?<\/a>/g, '')
+      .replace(/<div class="row"[^>]*>\s*<\/div>/g, '').replace(/<(\/?)h4\b/g, '<$1h3');
+  }
+  function figures(html) {
+    return html.replace(/<div data-diagram="([^"]*)"><\/div>/g, function (all, id) {
+      var D = window.DIAGRAMS, f = D && D.list && D.list[id] ? D.figure(id) : null;
+      return (f && f.outerHTML) || all;
+    });
+  }
+  function links(html) { return html.replace(/(<a\b[^>]*\shref=")([^"]*)(")/g, function (all, a, h, b) { return a + P().esc(old(h.replace(/&amp;/g, '&'))) + b; }); }
+  // The videos and the reading that a section names, taken out of its text.
+  function mediaOf(html, out) {
+    return html.replace(/<div class="card learn" data-media="([^"]*)">\s*<\/div>/g, function (all, key) {
+      var X = (window.MEDIA || {})[key], box;
+      if (!X || !((X.videos || []).length || (X.docs || []).length)) return '';
+      box = document.createElement('div');
+      if (!box.querySelector) { out.push('<div data-media="' + key + '"></div>'); return ''; } // no browser: Prep.mount fills it
+      box.appendChild(P().media(key));
+      out.push(box.innerHTML.replace(/<p class="learn-note">[\s\S]*?<\/p>/, ''));
+      return '';
+    });
+  }
+  function sourceList(list) {
+    return list.length ? '<ol class="srclist">' + list.map(function (s) { return '<li><a href="' + P().esc(s.u) + '" target="_blank" rel="noopener">' + P().esc(s.t) + '</a></li>'; }).join('') + '</ol>' : '';
+  }
+  // Where another part is, for the links under "More on this site".
+  function spot(key) {
+    var ref = refOf(key), id = topicOf(ref), p = place(ref);
+    return p && id ? { title: p[0], guide: M().subject(id).name, href: href.learn({ topic: id, q: ref }) } : null;
+  }
+  // What a pen draws for one question of a guide, without its frame: the text between the summary and the end of its answer.
+  function answerOf(pen, x) {
+    var h = pen.question({ id: 'x', imp: 'more', q: '', a: x.a || '', basis: x.basis || 'know', c: x.c, own: x.own, detail: x.detail }, 0);
+    return h.slice(h.indexOf('</summary>') + 10, h.lastIndexOf('</details>'));
+  }
+  function drawTopic(ref, t) {
+    var G = window.INTERVIEW[ref.slice(0, ref.indexOf('#'))], page = { mixed: true, order: [], number: {}, place: spot, mode: 'deep' }, pen = window.InterviewGuide.pen(G, page);
+    function txt(s) { return noCites(pen.txt(s)); }
+    var o = { short: txt(t.short || first(t.a || t.what, 75)), points: (t.points || []).map(txt), trap: (t.breaks || []).slice(0, 2).map(txt), next: (t.next || []).map(function (x) { return { q: P().fmt(x.q), a: txt(x.a) }; }) };
+    // The pen's deep dive, from the first line to its test, with the mistakes that are not shown above.
+    var rest = {}, k; for (k in t) if (own(t, k)) rest[k] = t[k];
+    rest.breaks = (t.breaks || []).slice(2); rest.why = ''; rest.next = []; rest.points = []; rest.short = '';
+    var h = pen.topic(rest);
+    h = h.slice(h.indexOf('<p class="what">'), h.indexOf('<div class="test-after">'));
+    if (o.points.length < 3) o.points = o.points.concat((t.breaks || []).concat(t.checks || [], t.deep || []).map(txt)).slice(0, 5);
+    o.deep = (t.short ? '<h3>The full answer</h3>' + answerOf(pen, t) : '') + h + (t.why ? '<p class="small muted">' + pen.txt(t.why) + '</p>' : '');
+    if (t.s) pen.cite(t.s);
+    o.sources = sourceList(page.order);
+    return o;
+  }
+  function drawPattern(ref, p) {
+    var G = window.INTERVIEW[ref.slice(0, ref.indexOf('#'))], page = { mixed: true, order: [], number: {}, place: spot }, pen = window.InterviewGuide.pen(G, page);
+    function txt(s) { return noCites(pen.txt(s)); }
+    var qs = p.qs || [], lead = qs.filter(function (q) { return q.imp === 'more'; })[0] || qs[0] || {}, others = qs.filter(function (q) { return q !== lead; });
+    return { short: txt(first(lead.a, 75)), points: (p.frame || []).slice(0, 5).map(txt), trap: [], next: others.map(function (q) { return { q: P().fmt(q.q), a: txt(first(q.a, 60)) }; }),
+      deep: '<p class="what">' + pen.txt(p.ask) + '</p>' + ((p.frame || []).length > 5 ? pen.list(p.frame.slice(5)) : '') + (p.word ? '<p>' + pen.txt(p.word) + '</p>' : '') + (p.table ? pen.table(p.table.head, p.table.rows.map(function (r) { return r.map(pen.txt); })) : '') +
+        [lead].concat(others).filter(function (q) { return q.a; }).map(function (q) { return '<h3>' + P().fmt(q.q) + '</h3>' + answerOf(pen, q); }).join(''), sources: sourceList(page.order) };
+  }
+  function drawSection(ref, g) {
+    var F = P().fmt, b = window.Sections.byPart(g), sh = b.short[0], out = [];
+    function items(l) { return flat(l.map(function (x) { return x.ul || x.ol || []; })); }
+    function bare(x) { var y = {}, k; for (k in x) if (own(x, k) && k !== 'tier') y[k] = x[k]; return y; }
+    var one = /<span class="label">In one minute<\/span>([\s\S]*?)<\/div>/i.exec(g.html || ''), lines = one ? (one[1].match(/<(li|p)\b[^>]*>[\s\S]*?<\/\1>/g) || []).map(function (x) { return x.replace(/^<[^>]+>|<\/(li|p)>$/g, '').trim(); }) : [];
+    var sum = (g.summary || []).map(F).concat(lines), pts = items(b.points).map(F);
+    var o = { short: sh ? F(sh.p || '') : sum[0] || F(g.sub || ''), points: (pts.length ? pts : sum.length > 3 ? sum.slice(1, 6) : sum).slice(0, 5), next: items(b.followups).map(function (x) {
+      var m = /^\*\*(.+?)\*\*\s*(.*)$/.exec(x); return { q: F(m ? m[1] : x), a: m ? F(m[2]) : '' };
+    }) };
+    var traps = b.trap.filter(function (x) { return x.trap; });
+    o.trap = traps.slice(0, 2).map(function (x) { return F(x.trap); });
+    var rest = { id: g.id, title: g.title, summary: sh || pts.length ? g.summary : null, blocks: b.deep.concat(b.other, b.short.slice(1), traps.slice(2), b.trap.filter(function (x) { return !x.trap; })).map(bare), check: g.check };
+    o.deep = mediaOf(g.html || '', out) + window.Sections.body(rest, '', true).replace(/<div class="card"><\/div>/, '') + b.who.map(function (x) { return '<p class="small muted">' + F(x.p || '') + '</p>'; }).join('');
+    o.media = out.join('');
+    o.sources = sourceList((Array.isArray(g.sources) ? g.sources : []).map(function (s) { return { u: s.url, t: s.title }; }));
+    return o;
+  }
+  function draw(ref) {
+    var x = part(ref), o;
+    if (!x || !window.InterviewGuide || !window.Sections) return null;
+    o = ref.indexOf('#') < 0 ? drawSection(ref, x) : ref.indexOf('#p-') > 0 ? drawPattern(ref, x) : drawTopic(ref, x);
+    ['short', 'deep'].forEach(function (k) { o[k] = links(clean(o[k] || '')); });
+    o.deep = figures(o.deep);
+    ['points', 'trap'].forEach(function (k) { o[k] = o[k].map(clean); });
+    return o;
+  }
+  // q(ref, o): one question. o: the plan to count in ({ job, card or mix, kind }); without it, the plan in the address, or all
+  // reports. The answer (short to sources) is drawn when it is first read, so a list of questions costs nothing. loaded says
+  // whether its files are there.
+  var EMPTY = { short: '', points: [], trap: [], next: [], deep: '', media: '', sources: '' };
+  function q(ref, o) {
+    ref = moved(ref);
+    var id = topicOf(ref), s = id && M().subject(id), p = place(ref), a = asked(ref), x = null, c = count(ref, o);
+    if (!s) return null;
+    var out = { ref: ref, topic: id, topicName: s.name, title: plain(p ? p[0] : ref).replace(/^Follow-up chains?: /, '').split(': ')[0], n: c.n, freq: c.freq, freqText: FREQ[c.freq], also: a.also, src: a.src, imp: impOf(ref) };
+    function get(k, f) { Object.defineProperty(out, k, { enumerable: true, get: f }); }
+    get('loaded', function () { return !!part(ref); });
+    get('ask', function () { return a.ask || ownAsk(ref) || out.title; });
+    Object.keys(EMPTY).forEach(function (k) { get(k, function () { x = x || draw(ref); return (x && x[k]) || EMPTY[k]; }); });
+    return out;
+  }
+  // The question that the part itself asks.
+  function ownAsk(ref) {
+    var x = part(ref), b;
+    if (!x) return '';
+    if (ref.indexOf('#p-') > 0) return plain(((x.qs || []).filter(function (y) { return y.imp === 'more'; })[0] || (x.qs || [])[0] || {}).q || x.name);
+    b = (x.blocks || []).filter(function (y) { return y.part === 'short'; })[0];
+    return plain(ref.indexOf('#') > 0 ? x.q || x.title : (b && b.ask) || x.title);
+  }
+
+  // ------------------------------------------------------------ topics
+  // core: the questions that were reported or that the site calls More important, most asked first. extra: the rest.
+  function topic(id) {
+    id = movedTopic(id);
+    var s = M().subject(id), g = s && M().groupOf(id), k, read, all, most;
+    if (!s) return null;
+    k = M().picks(id); read = index().read[id] || []; all = read.concat(index().deeper[id] || []);
+    most = all.filter(function (r) { return asked(r).n || (read.indexOf(r) >= 0 && impOf(r) === 'more'); });
+    if (!most.length) most = read.length ? read : all;
+    function byN(l) { return sorted(l, function (a, b) { return asked(b).n - asked(a).n; }); }
+    return { id: id, name: s.name, can: s.can || '', group: (g && g.name) || '', core: byN(most), extra: byN(all.filter(function (r) { return most.indexOf(r) < 0; })), tasks: split(k.ex).length, quiz: split(k.q).length, words: split(k.term).length };
+  }
+
+  // ------------------------------------------------------------ the questions of one interview
+  function key(o) { return SP().key(o); }
+  // The part of a list that a job family and a kind of round give. text: the employer card's text, when there is one.
+  function famList(fam, kind, text) {
+    var seen = {}, out = [], r = SP().ranked(fam, kind, text), rows = (((window.ASKED || {}).jobs || {})[fam] || {})[kind] || [];
+    function add(ref, n) { ref = moved(ref); if (!own(seen, ref) && topicOf(ref)) { seen[ref] = out.length; out.push({ ref: ref, n: n, freq: freqOf(n) }); } }
+    rows.forEach(function (x) { add(x[0], x[1]); });
+    r.more.concat(r.less).forEach(function (id) { topic(id).core.forEach(function (ref) { add(ref, 0); }); });
+    // An employer card: the questions of its topics come first among the questions asked as often.
+    return !text ? out : sorted(out, function (a, b) { return b.freq - a.freq || (r.from[topicOf(b.ref)] === 'card') - (r.from[topicOf(a.ref)] === 'card'); });
+  }
+  function textOf(id) { return id ? SP().cardText(id) : null; }
+  // list(o): [{ ref, n, freq }], most asked first. o: { job, card or mix, kind }.
+  function list(o) {
+    var id = (o.mix ? 'mix:' + o.mix + JSON.stringify(SP().mixOf(o.mix)) : key(o)) + ' ' + Object.keys(window.CARD || {}).length, L = index().lists;
+    return (L[id] = L[id] || makeList(o));
+  }
+  function makeList(o) {
+    var m = o.mix ? SP().mixOf(o.mix) : null, c, fam, by = {}, drop = {}, lists;
+    if (!o.mix) { c = o.card && SP().card(o.card); fam = c ? c.job : o.job; return fam ? famList(fam, o.kind || 'tech', textOf(o.card)) : []; }
+    if (!m) return [];
+    (m.drop || []).forEach(function (id) { drop[movedTopic(id)] = true; });
+    c = m.card && SP().card(m.card); fam = c ? c.job : m.job;
+    // The lists of a mix take turns, so that each interview and each topic added by hand gets its share of a short plan.
+    lists = [fam ? famList(fam, m.kind || 'tech', textOf(m.card)) : []].concat(SP().alsoOf(m).map(function (a) { return famList(a.job.id, a.kind.id, a.text); }),
+      [flat(uniq((m.add || []).map(movedTopic)).map(topic).filter(Boolean).map(function (t) { return t.core.map(function (r) { var n = asked(r).n; return { ref: r, n: n, freq: freqOf(n) }; }); }))]);
+    lists = lists.map(function (l) { return l.filter(function (x) { if (drop[topicOf(x.ref)]) return false; if (!own(by, x.ref) || by[x.ref].n < x.n) by[x.ref] = x; return true; }).map(function (x) { return x.ref; }); });
+    return SP().turns(lists).map(function (r) { return by[r]; });
+  }
+  // How often a question was reported: for the plan o, or for the one in the address, or in all reports.
+  function count(ref, o) {
+    if (o === undefined && window.PLANS) o = SP().here();
+    var x = o ? list(o).filter(function (y) { return y.ref === ref; })[0] : null, n = asked(ref).n;
+    return x || { ref: ref, n: n, freq: freqOf(n) };
+  }
+
+  // ------------------------------------------------------------ the plan
+  var SIZE = 5, ROOM = { '1h': 50, '4h': 200, '1d': 360, '2d': 660 }, LEARN = { quick: 2, deep: 5 }, SAY = 1;
+  // The list in sets of 5, in order. Questions of one topic go into the same set when that moves them by at most one set. The
+  // sets depend on nothing else, so they are the same for every time left, on every day, and after every rating.
+  function cut(refs) {
+    var home = {}, left = refs.slice(), out = [];
+    refs.forEach(function (r, i) { home[r] = Math.floor(i / SIZE); });
+    while (left.length) {
+      var at = out.length, set = left.filter(function (r) { return home[r] < at; }).slice(0, SIZE);
+      while (set.length < SIZE && set.length < left.length) {
+        var free = left.filter(function (r) { return set.indexOf(r) < 0 && home[r] <= at + 1; }), have = set.map(topicOf);
+        set.push(free.filter(function (r) { return have.indexOf(topicOf(r)) >= 0; })[0] || free[0]);
+      }
+      left = left.filter(function (r) { return set.indexOf(r) < 0; });
+      out.push(grouped(set));
+    }
+    return out;
+  }
+  function grouped(set) { var ids = uniq(set.map(topicOf)); return sorted(set, function (a, b) { return ids.indexOf(topicOf(a)) - ids.indexOf(topicOf(b)); }); }
+  function setTitle(refs) {
+    var n = {}; refs.forEach(function (r) { var t = topicOf(r); n[t] = (n[t] || 0) + 1; });
+    var ids = sorted(uniq(refs.map(topicOf)), function (a, b) { return n[b] - n[a]; });
+    return ids.slice(0, 2).map(function (id) { return M().subject(id).name; }).join(', ');
+  }
+  function depth() { return P().load().studyMode === 'deep' ? 'deep' : 'quick'; }
+  // plan(o): o is what StudyPlan.here() gives, or the same made by hand: { job, card or mix, kind, time }.
+  function plan(o) {
+    if (!o || (o.mix && !SP().mixOf(o.mix)) || (!o.mix && !o.card && !o.job)) return null;
+    var T = SP().time(o.time) || SP().time('1d'), mix = o.mix && SP().mixOf(o.mix), K = SP().kind(mix ? mix.kind : o.kind) || SP().kind('tech'), c = !mix && o.card && SP().card(o.card), J = M().job(c ? c.job : o.job);
+    if (!mix && !J) return null;
+    var room = ROOM[T.id] || 0, each = LEARN[o.depth || depth()] + SAY, all = cut(list(o).map(function (x) { return x.ref; })), done = ticks(o), sets = [], used = 0;
+    all.some(function (refs) {
+      if (room && sets.length && used + refs.length * each > room) return true;
+      used += refs.length * each;
+      var learned = refs.every(function (r) { return done['l:' + r] || state(r) === 'got'; }), mocked = refs.every(function (r) { return done['m:' + r]; });
+      sets.push({ num: sets.length + 1, key: 'set:' + refs.join('+'), title: setTitle(refs), refs: refs, minutes: refs.length * each, learned: learned, mocked: mocked, done: learned && mocked });
+      return false;
+    });
+    var refs = flat(sets.map(function (s) { return s.refs; })), now = sets.filter(function (s) { return !s.done; })[0];
+    return { o: o, name: mix ? o.mix : c ? c.employer + ': ' + c.title : J.name, kind: K.id, kindName: K.name, when: T.name, at: SP().interviewAt(o), depth: o.depth || depth(), test: K.id === 'test',
+      count: refs.length, doneCount: refs.filter(function (r) { return state(r) === 'got'; }).length, minutes: used, sets: sets, setsDone: sets.filter(function (s) { return s.done; }).length,
+      next: now ? { set: now.num, what: now.learned ? 'mock' : 'learn' } : null, left: flat(all.slice(sets.length)) };
+  }
+  // The two steps of a set are ticked question by question, in the storage of plan.js (state.planDone), so a tick stays with its
+  // question when a later version of the data cuts the sets in another way. l: learned, m: said in a mock interview.
+  function ticks(o) { return (P().load().planDone || {})[key(o)] || {}; }
+  function setOf(o, num) { var p = plan(Object.assign({}, o, { time: 'all' })); return (p && p.sets[num - 1]) || null; }
+  function mark(o, num, what) {
+    var s = setOf(o, num);
+    if (!s) return;
+    P().update(function (st) {
+      var all = st.planDone = st.planDone || {}, m = all[key(o)] = all[key(o)] || {};
+      s.refs.forEach(function (r) { m['l:' + r] = m['l:' + r] || P().today(); if (what === 'mocked') m['m:' + r] = P().today(); });
+    });
+  }
+  function setDone(o, num) { var s = setOf(o, num); return !!s && s.done; }
+
+  // ------------------------------------------------------------ ratings
+  var SAID = null;
+  function useLog(log) {
+    var by = window.Learn.said(log || P().load().log || [], P().load().said);
+    SAID = {};
+    Object.keys(by).forEach(function (k) { note(refOf(k), by[k][by[k].length - 1]); });
+    return SAID;
+  }
+  function note(ref, x) { var at = new Date(x.at).getTime(), had = SAID[ref]; if (!had || at >= had.at) SAID[ref] = { r: x.r, at: at }; }
+  function last(ref) { return (SAID || useLog())[moved(ref)] || null; }
+  function state(ref) { var x = last(ref); return !x ? 'new' : x.r === 'got' ? 'got' : 'again'; }
+  function rate(ref, r, more) {
+    ref = moved(ref);
+    var e = { kind: 'say', id: keyOf(ref), rate: r === 'got' ? 'got' : 'missed' }, k;
+    for (k in more || {}) if (own(more, k) && !own(e, k)) e[k] = more[k];
+    if (!SAID) useLog();
+    note(ref, { r: e.rate, at: P().record(e).at });
+  }
+  // The questions to repeat now: rated Not yet at least 10 minutes ago, the longest wait first.
+  var WAIT = 10 * 60000;
+  function due(now) {
+    now = now || Date.now();
+    if (!SAID) useLog();
+    return Object.keys(SAID).filter(function (r) { return SAID[r].r !== 'got' && now - SAID[r].at >= WAIT && topicOf(r); }).sort(function (a, b) { return SAID[a].at - SAID[b].at; });
+  }
+
+  // ------------------------------------------------------------ addresses
+  function planPart(x) { var o = x.plan && (x.plan.o || x.plan); return o ? SP().ctx(o).slice(1) : ''; }
+  function roleIn(x) { var o = x.plan && (x.plan.o || x.plan); return o ? o.role || (o.job && (M().job(o.job) || {}).role) : undefined; }
+  function address(page, list, x) { return P().href(page, list.filter(Boolean).join('&'), roleIn(x)); }
+  function refList(x) { return [].concat(x || []).map(encodeURIComponent).join(','); }
+  var href = {
+    // x: { topic }, { set, plan } or { q }, with q to open one question and depth ('quick' or 'deep') for this visit
+    learn: function (x) { return address('learn.html', [x.set ? 'set=' + x.set : x.topic ? 'topic=' + movedTopic(x.topic) : '', x.set ? planPart(x) : '', x.q ? 'q=' + encodeURIComponent(moved(x.q)) : '', x.depth ? 'depth=' + x.depth : ''], x); },
+    // x: { set, plan }, { topic: id or [ids] }, { refs: [refs] } or { again: true }, with n (5 or 10)
+    mock: function (x) { return address('mock.html', [x.set ? 'set=' + x.set : x.topic ? 'topic=' + refList(x.topic) : x.refs ? 'refs=' + refList(x.refs) : x.again ? 'again=1' : '', x.set ? planPart(x) : '', x.n ? 'n=' + x.n : ''], x); },
+    plan: function (o) { return address('plan.html', [planPart({ plan: o })], { plan: o }); },
+    topic: function (id, ref) { return href.learn({ topic: id, q: ref }); }
+  };
+  // Links of the old pages: old-links.js knows where they lead now.
+  function old(h) { var O = window.OldLinks, f = O && (O.old || O.to || O.href); return f ? f(h) || h : h; }
+  function fix(root) { var O = window.OldLinks; if (O && O.fix) O.fix(root); }
+
+  window.Ask = {
+    q: q, load: load, files: files, ready: ready, topic: topic, topicOf: topicOf, list: list, plan: plan, state: state, rate: rate, due: due, last: last, useLog: useLog,
+    mark: mark, setDone: setDone, href: href, fix: fix, old: old, moved: moved, keyOf: keyOf, refOf: refOf, FREQ: FREQ
+  };
+})();
