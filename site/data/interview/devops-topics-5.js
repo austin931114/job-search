@@ -110,9 +110,9 @@
       ] },
 
     { id: "sre-files", group: "rounds-sre", imp: "more", title: "File tasks that grow",
-      why: "More important: 15 reported tasks read files and count or compare, at Meta, Google, Etsy, Cisco ThousandEyes and others. Several of the reports list follow-ups.",
+      why: "More important: 15 reported tasks read files and count or compare, most of them at Meta and Google, and others at Etsy and Cisco ThousandEyes. Several of the reports list follow-ups. [[r-meta-int r-meta-pe r-pf-goog e-etsy e-te]]",
       terms: ["sort-uniq", "heap", "py-counter", "edge-case", "inverted-index", "regular-expression"],
-      what: "The most common practical task reads one or more files and counts or compares something. What makes it a round is the follow-ups: the file is missing, it is empty, N is bigger than the number of words, the file is 50 GB, now there are ten files. 15 of the reported tasks have this shape, most of them at Meta and Google. [[r-meta-int r-meta-pe r-pf-goog e-etsy e-te]] Write the first version so that each follow-up changes only one part of it.",
+      what: "The most common practical task reads one or more files and counts or compares something. What makes it a round is the follow-ups: the file is missing, it is empty, N is bigger than the number of words, the file is 50 GB, now there are ten files. Write the first version so that each follow-up changes only one part of it.",
       short: "First I'd agree on an example and on what a word is. The script checks its two arguments and exits with 2 if they're wrong, and if it can't read the file, it prints the reason to stderr and exits with 1. Then it reads line by line, counts words in a `Counter`, and prints the top N, with ties in alphabetical order. Time grows with the file, and memory with the different words.",
       points: ["Agree on an example and on what counts as a word before you write code.", "Check the arguments first, and exit with 2 and a usage line if they're wrong.", "If the file is missing, print its name and the reason to stderr, and exit with 1.", "Read line by line and count the words in a `Counter`, so a big file is no problem.", "Print ties in alphabetical order, and say so when there are fewer words than N."],
       table: { head: ["The follow-up", "Change this", "Say"], rows: [

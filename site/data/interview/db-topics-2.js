@@ -54,7 +54,7 @@
 
     { id: "isolation", group: "locks", imp: "less", title: "Isolation levels, and updates that disappear",
       why: "Less important: 2 of the 116 candidate reports behind this guide name isolation levels, one of them for AWS's database role in Herndon in January 2025. [[r22]] It's still worth knowing, because \"the numbers are wrong, but nothing failed\" is a real kind of support case.",
-      what: "The level decides what one transaction can see of others that run at the same time. A candidate for AWS's database role in Herndon reports a question about it from January 2025. [[r22]]",
+      what: "The level decides what one transaction can see of others that run at the same time. [[pg_iso]]",
       short: "It should show 20, so one purchase got lost: both requests read 100, one wrote 70, and the other wrote 50 over it. Nothing failed, so there's no error in any log; it's called a lost update. The simplest fix lets the database do the math in one statement, balance minus 50 where the balance is at least 50. If the code has to think in between, I'd lock the row with `select ... for update`.",
       points: ["It should show 20, so one purchase got lost.", "Both requests read 100, and the second write went over the first one.", "It's called a lost update, and at the default level a transaction alone doesn't prevent it.", "Let the database do the math in one statement, and only if the balance is high enough.", "Otherwise lock the row while reading it, or use a stricter level and retry when the database refuses."],
       table: { head: ["Level", "What you see", "Watch out for"],
@@ -208,7 +208,7 @@
 
     { id: "bigresult", group: "connect", imp: "less", title: "It connects, but big results hang",
       why: "Less important: one Elastic support candidate (2025) reports a case like this, a port test that works while a transfer fails. [[r22]] Amazon Redshift's documentation describes the same problem. [[rs_hang]]",
-      what: "Small packets get through and full-size ones don't. It looks like a slow query, but the database is only waiting to send the rows. An Elastic candidate reports a case like this, and Amazon Redshift's documentation describes it too. [[r22 rs_hang]]",
+      what: "Small packets get through and full-size ones don't. It looks like a slow query, but the database is only waiting to send the rows. [[rs_hang]]",
       short: "I'd suspect the network path, and packet size in particular. A small query fits in one small packet, but a big result fills whole packets, and the VPN has a lower limit. If a firewall blocks the message that asks for smaller packets, the big ones just disappear, and the client waits forever. I'd test with a long text that reads no table, then use `tracepath` to find the largest packet that gets through.",
       points: ["Suspect the network path, and packet size in particular.", "A small query fits in one small packet, but a big result fills whole packets, and the VPN has a lower limit.", "If a firewall blocks the message about the size, the big packets disappear and the client waits forever.", "Test with a long text that reads no table: if that hangs too, the tables and the plan are innocent.", "Find the largest packet with `tracepath`, then allow those messages through the firewall, or use smaller packets on the VPN."],
       breaks: [
@@ -330,8 +330,8 @@
       basis: "know", s: "rds_pit rds_ret aws_rto" },
 
     { id: "corrupt", group: "copies", imp: "less", title: "Damaged data",
-      why: "Less important: one interviewer of senior SQL Server administrators asks about the causes of damaged data. [[r22]] Damaged data is rare, but the wrong first move makes it permanent, so know what not to do.",
-      what: "Rare, but the wrong move makes it permanent. Usually the storage or the memory is to blame, not a query. One interviewer of senior SQL Server DBAs asks about its causes. [[h_dantoni]]",
+      why: "Less important: one interviewer of senior SQL Server administrators asks about the causes of damaged data. [[h_dantoni]] It's rare, but the wrong first move makes it permanent, so know what not to do.",
+      what: "The database finds a page on the disk that it can't trust any more. Usually the storage or the memory is to blame, not a query. [[pg_sum]]",
       short: "I slow down, because the first quick fix can make it permanent: no repair, no deleting files, no restarting again and again. I ask what is affected, take a copy of the files or a snapshot, and then look for clean data in a replica or in a backup from before the damage. An index can be rebuilt from its table. Afterwards somebody has to check the disk and the memory.",
       points: ["Don't run a repair, don't delete files, and don't restart again and again.", "Ask what is affected, because often it's one table or one index and the rest still works.", "Take a copy of the files or a snapshot, so nothing you do can lose more.", "Look for a clean copy in a replica or in a backup from before the damage.", "Check the disk and the memory afterwards, because the same hardware will do it again."],
       ex: { label: "Real output: I damaged one page of a table on purpose",

@@ -97,7 +97,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "You have an hour left. Choose a rule, write it down, and ask in the debrief.",
       "You would be inventing stations."
     ],
-    "s": "https://getthedataoffer.substack.com/p/inside-the-data-interview-tim-frazer",
+    "s": "https://getthedataoffer.substack.com/archive#interview-2026-08-07",
     "from": [
       "bi-ae:ae-rnd-03"
     ],
@@ -233,7 +233,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "It hides behind a process. The round tests how you work with people.",
       ""
     ],
-    "s": "https://getthedataoffer.substack.com/p/inside-the-data-interview-brandon",
+    "s": "https://getthedataoffer.substack.com/archive#interview-2026-03-25",
     "from": [
       "bi-ae:ae-rnd-07"
     ],

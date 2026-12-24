@@ -554,7 +554,7 @@
           detail: [
             "Two more that tell you a lot: \"What would you want fixed in my first 90 days?\" and \"How do requests reach the team?\" Ask the recruiter about round formats and AI rules, not the panel (**Live rounds, timed tests and AI rules**)."
           ],
-          why: "The dbt Labs manager pays attention to what candidates ask; [[i-dbtlabs]] Elastic says \"Don't be afraid to ask questions\"; [[elastic-hire]] a former Meta director calls having none \"a massive missed opportunity\". [[i-meir]]" },
+          why: "The dbt Labs manager pays attention to what candidates ask; [[i-dbtlabs]] Elastic says \"Don't be afraid to ask questions\"; [[elastic-hire]] a former Meta director calls having none \"a massive missed opportunity\". [[i-metadir]]" },
         { id: "q-live-1", imp: "more", q: "Before you write anything, how will you approach this?",
           a: "One row per what? What happens with ties and missing values? Then I will total first, join second, and check the total last.",
           basis: "points",

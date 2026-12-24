@@ -58,7 +58,7 @@
       title: "W2, 1099 and corp-to-corp contracts",
       why: "Every agency call asks whether you would work W2, 1099 or corp-to-corp. The answer decides who pays the employer taxes and benefits, so a 1099 or C2C rate must be clearly higher than a W2 rate to come out even.",
       terms: ["w2-contract", "contract-1099", "corp-to-corp"],
-      what: "On a W2 contract through an agency, the agency is your legal employer. It pays the employer half of Social Security and Medicare (7.65%), unemployment taxes and workers' compensation, completes Form I-9, and may offer benefits. [[irs_ic irs_940]] On 1099 you pay both halves yourself, as self-employment tax of 15.3% on 92.35% of net earnings, make estimated tax payments, and get no unemployment coverage. [[irs_554 irs_est]] On corp-to-corp (C2C) your own company is paid and carries those costs; a single-member LLC is taxed like 1099 by default. [[irs_smllc]] A US citizen or a green card holder may work in any of the three ways. Someone on a visa should check what their status allows before agreeing to 1099 or C2C work. Whether an agency or a client accepts 1099 or C2C is a business choice.",
+      what: "On a W2 contract through an agency, the agency is your legal employer. It pays the employer half of Social Security and Medicare (7.65%), unemployment taxes and workers' compensation, completes Form I-9, and may offer benefits. [[irs_ic irs_940]] On 1099 you pay both halves yourself, as self-employment tax of 15.3% on 92.35% of net earnings, make estimated tax payments, and get no unemployment coverage. [[irs_554 irs_est]] On corp-to-corp (C2C) your own company is paid and carries those costs; a single-member LLC is taxed like 1099 by default. [[irs_smllc]]",
       table: {
         head: ["What", "W2 through the agency", "1099", "Corp-to-corp (C2C)"],
         rows: [
@@ -70,6 +70,7 @@
         ]
       },
       more: [
+        "**Who may use which.** A US citizen or a green card holder may work in any of the three ways. Someone on a visa should check what their status allows before agreeing to 1099 or C2C work. Whether an agency or a client accepts 1099 or C2C is a business choice.",
         "**W2 is the simple default.** The agency handles payroll taxes, unemployment coverage and workers' compensation, and you compare offers on one number. 1099 or C2C pays off only if the rate is clearly higher. \"The hourly rate, and turning it into a salary\" shows by how much.",
         "**A single-member LLC is still 1099 for tax.** If your LLC is a disregarded single-member LLC, the tax result is the same as 1099, with Schedule C and self-employment tax. The agency will usually still issue a 1099-NEC, because the corporate exemption covers only LLCs taxed as C or S corporations. [[irs_smllc irs_1099]]",
         "**Hours over 40.** Many W2 IT contractors are paid above $27.63 an hour for work that fits the computer employee exemption, so federal law may not require time and a half. [[dol_17e]] Ask how overtime is paid, and whether the client allows it at all.",
@@ -104,7 +105,7 @@
       title: "The hourly rate, and turning it into a salary",
       why: "Every agency call asks for your rate, and the rate you submit is hard to raise later. Turning your salary target into W2 and C2C rates before the call keeps you from treating benefits as free.",
       terms: ["bill-rate"],
-      what: "Divide a salary by 2,080 hours (52 weeks of 40 hours) for a base hourly figure. To match a salaried job with typical benefits, a W2 contract with no benefits needs about 1.33 to 1.38 times that figure, and 1099 or C2C about 1.43 to 1.47 times, based on the federal data on employer benefit costs for September 2026. [[ecec ecec_t4]] Comparing 1099 with W2 alone, a 1099 rate must be about 7.65% higher just to cover the employer half of Social Security and Medicare. That holds up to the Social Security wage base, $184,500 of earnings in 2026; above it, the gap falls to about 1.5%. [[irs_554]] The agency's bill rate to the client is your pay rate plus its markup.",
+      what: "Divide a salary by 2,080 hours (52 weeks of 40 hours) for a base hourly figure. To match a salaried job with typical benefits, a W2 contract with no benefits needs about 1.33 to 1.38 times that figure, and 1099 or C2C about 1.43 to 1.47 times, based on the federal data on employer benefit costs for September 2026. [[ecec ecec_t4]] The agency's bill rate to the client is your pay rate plus its markup.",
       table: {
         head: ["Step", "Example (made up)"],
         rows: [
@@ -116,6 +117,7 @@
         ]
       },
       more: [
+        "**The tax half.** Comparing 1099 with W2 alone, a 1099 rate must be about 7.65% higher just to cover the employer half of Social Security and Medicare. That holds up to the Social Security wage base, $184,500 of earnings in 2026; above it, the gap falls to about 1.5%. [[irs_554]]",
         "**Don't count vacation twice.** The factors already include paid leave, because BLS counts paid time off as a benefit. Use either the factor or a reduced count of about 1,920 paid hours, not both.",
         "**What the agency keeps.** Kforce, a large IT staffing firm, reported that its technology contractors billed about $91 an hour in the third quarter of 2026, and that it kept 26.7% of that revenue after pay, payroll taxes and some benefits. [[kforce_10q]] If those costs are 10% to 15% of pay, the markup on the worker's pay is roughly 50% to 57%. That is an estimate from one firm's figures, not a number Kforce gives.",
         "**Public rate caps.** Virginia's state IT contract publishes maximum bill rates by role and region. In Northern Virginia the cap for a level 2 AI engineer is $123.16 an hour, and for a level 2 data scientist $114.18. [[vita_rate]] If the agency's markup is 40% to 60% (an assumption for illustration; no public figure exists for this contract), that leaves roughly $71 to $88 an hour of W2 pay, and actual bill rates can be below the caps.",
@@ -149,7 +151,7 @@
       title: "Contract-to-hire: the conversion",
       why: "It matters only for contract-to-hire jobs. A falling conversion fee gives the client a reason to wait, so the terms need to be in writing.",
       terms: ["contract-to-hire"],
-      what: "In contract-to-hire, you start as the agency's contractor, and the client may later hire you as its own employee. The client then owes the agency a conversion fee that usually shrinks to zero after a set period. Virginia's state IT contract sets the fee at 20% of first-year salary in the first 30 days, falling in steps to 0% after 180 days. [[vita_conv]] Published agency terms are similar: Insight Global's pricing for an Iowa state contract starts at 23% and reaches zero at 960 billed hours, and KORE1's October 2026 terms start at 20% and end after 1,040 hours. [[ig_iowa kore1_terms]] Arizona's state program ends the fee after 640 hours, and some agencies charge none. [[az_conv]] One recruiting firm's 2026 guide adds that six-month contracts are a common pattern; no second source confirms that. [[leon_c2h]] No current data shows how often contractors actually convert.",
+      what: "In contract-to-hire, you start as the agency's contractor, and the client may later hire you as its own employee. The client then owes the agency a conversion fee that usually shrinks to zero after a set period. Virginia's state IT contract sets the fee at 20% of first-year salary in the first 30 days, falling in steps to 0% after 180 days. [[vita_conv]]",
       table: {
         head: ["Ask", "Why"],
         rows: [
@@ -161,6 +163,8 @@
         ]
       },
       more: [
+        "**What agencies charge.** Published agency terms are similar: Insight Global's pricing for an Iowa state contract starts at 23% and reaches zero at 960 billed hours, and KORE1's October 2026 terms start at 20% and end after 1,040 hours. [[ig_iowa kore1_terms]] Arizona's state program ends the fee after 640 hours, and some agencies charge none. [[az_conv]]",
+        "**How often it converts.** One recruiting firm's 2026 guide adds that six-month contracts are a common pattern; no second source confirms that. [[leon_c2h]] No current data shows how often contractors actually convert.",
         "**Compare both sides the same way.** Take the contract's hourly rate times 2,080, divided by the benefit factor, and set it against the full-time salary. A $75 W2 rate equals a salary of about $113,000 to $117,300 with benefits, so a $115,000 offer at conversion is roughly even, not a pay cut.",
         "**Ask what limits a direct hire.** Ask the agency whether the client may hire you directly outside the conversion terms, and for how long that is barred.",
         "**Treat conversion as a maybe.** Plan as if the contract ends on its end date, and keep your search warm until you have a written full-time offer."
@@ -189,7 +193,7 @@
       title: "The right to represent, and duplicate submissions",
       why: "Every agency submission needs one, and a duplicate can sink you: by one recruiting firm's account, many clients reject a candidate sent by two agencies rather than settle the fee dispute between them. [[leon_dup]]",
       terms: ["right-to-represent", "duplicate-submission"],
-      what: "A right to represent (RTR) is your written permission for one agency to submit you to one named client for one named job. A good one names the end client, the job title or requisition number, the rate and tax type, and an end date. Virginia's state IT program asks suppliers to upload one with each candidate. [[vita_sa]] Public program forms, such as Michigan's, ask only for the job's posting number and your yes, and an email reply is enough [[mi_rtr]], so the client, the rate and the end date are there only if you ask for them. One recruiting firm says that an RTR for one position usually lasts 30 to 90 days, and calls a broad RTR that covers many roles for 6 to 12 months the risky kind. [[leon_rtr]] If two agencies submit you to the same job, client systems often catch it by matching your name with your email, phone or other details. [[workday_dup beeline_dup]]",
+      what: "A right to represent (RTR) is your written permission for one agency to submit you to one named client for one named job. A good one names the end client, the job title or requisition number, the rate and tax type, and an end date. If two agencies submit you to the same job, client systems often catch it by matching your name with your email, phone or other details. [[workday_dup beeline_dup]]",
       table: {
         head: ["Before you reply \"I confirm\"", "Why"],
         rows: [
@@ -201,6 +205,8 @@
         ]
       },
       more: [
+        "**In public programs.** Virginia's state IT program asks suppliers to upload one with each candidate. [[vita_sa]] Public program forms, such as Michigan's, ask only for the job's posting number and your yes, and an email reply is enough [[mi_rtr]], so the client, the rate and the end date are there only if you ask for them.",
+        "**How long it lasts.** One recruiting firm says that an RTR for one position usually lasts 30 to 90 days, and calls a broad RTR that covers many roles for 6 to 12 months the risky kind. [[leon_rtr]]",
         "**What an RTR email might say** (an illustration, not a quote). \"I give the agency the exclusive right to submit my resume to the client named here, for this position and requisition, at this rate on W2. This covers only this position for 30 days, or until it is filled or closed. I have not applied to this position directly or through another agency.\" You reply that you confirm, or you sign a form.",
         "**Exclusivity limits one job only.** You can still work with other agencies on other jobs and other clients.",
         "**Who owns you when two agencies submit.** By one recruiting firm's account, usually the first complete, timestamped submission backed by an RTR, but each client's contract and system decide. [[leon_dup]] If you applied to the employer directly, tell every agency before they submit you.",
@@ -233,7 +239,7 @@
       imp: "more",
       title: "What personal data to share, and when",
       why: "Every agency call touches personal data, and job scams are large and growing: the FBI logged 24,688 employment scam complaints with $362.9 million in losses in 2025, up from 20,044 and $264.2 million in 2024. [[ic3_2025]] Knowing what a real agency needs at each step is how you spot a fake one.",
-      what: "Before an offer, a real agency needs your resume, contact details, a yes or no on work authorization and sponsorship, your rate, your availability and interview times. Some client systems also want identifiers for their duplicate checks, such as a date of birth or part of a national ID number, in a format each client sets. [[beeline_dup]] Your full Social Security number, ID copies and bank details belong to onboarding, after you accept an offer, through the agency's secure portal. The usual exception is a background check before an offer: it comes with a consent form and runs through a secure portal, as Kforce, for one, explains. [[kforce_fraud]] JPMorgan Chase's onboarding form for contractors, for example, asks for the full date of birth and Social Security number, and the agency files it after the offer is accepted. [[jpmc]]",
+      what: "Before an offer, a real agency needs your resume, contact details, a yes or no on work authorization and sponsorship, your rate, your availability and interview times. Your full Social Security number, ID copies and bank details belong to onboarding, after you accept an offer, through the agency's secure portal. The usual exception is a background check before an offer: it comes with a consent form and runs through a secure portal, as Kforce, for one, explains. [[kforce_fraud]]",
       table: {
         head: ["Step", "Share", "Don't share yet"],
         rows: [
@@ -245,6 +251,8 @@
         ]
       },
       more: [
+        "**Some client systems want more.** For their duplicate checks they ask for identifiers, such as a date of birth or part of a national ID number, in a format each client sets. [[beeline_dup]]",
+        "**An example.** JPMorgan Chase's onboarding form for contractors, for example, asks for the full date of birth and Social Security number, and the agency files it after the offer is accepted. [[jpmc]]",
         "**Red flags of a fake recruiter.** An email domain that isn't the agency's, or a lookalike; a move to WhatsApp, Telegram or text; an offer without a real interview; any fee, equipment purchase or check to deposit; a request for your SSN, bank data or ID copies by email, text or chat, or before an offer anywhere but the agency's own secure portal; a recruiter who can't describe the role; pressure to act today. The FTC adds high pay for little work, an offer you never applied for, and any job reshipping packages. [[ftc_scam ftc_text ftc_jobs kforce_fraud]]",
         "**Why clients check faces now.** The FBI has warned that North Korean IT workers use stolen identities, face-swapping in video interviews and paid stand-ins to get remote jobs, so camera-on interviews and identity checks are increasingly normal. [[ic3_nk ic3_nk26]]",
         "**A copy of your passport or other ID before an offer.** An agency should not ask for one. Say: \"I'm authorized to work in the US. I'll complete Form I-9 with my choice of documents after I accept an offer.\" Federal law bars running Form I-9 or E-Verify before an offer is accepted, and you choose the documents. [[eeoc_cit]] A request to email or text an image of your ID before an offer is a warning sign twice over: it is not how Form I-9 works, and it is what scammers ask for."

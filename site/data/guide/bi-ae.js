@@ -371,13 +371,13 @@ window.GUIDE = (window.GUIDE || []).concat([
         "why": "AI rule, from 2024"
       },
       {
-        "url": "https://getthedataoffer.substack.com/p/inside-the-data-interview-tim-frazer",
-        "title": "Inside the Data Interview: Tim Frazer",
+        "url": "https://getthedataoffer.substack.com/archive#interview-2026-08-07",
+        "title": "Inside the Data Interview, with the director of data and analytics at Trust & Will (August 7, 2026)",
         "why": "Homework with planted faults; on a coach's blog"
       },
       {
-        "url": "https://getthedataoffer.substack.com/p/inside-the-data-interview-brandon",
-        "title": "Inside the Data Interview: Brandon at dbt Labs",
+        "url": "https://getthedataoffer.substack.com/archive#interview-2026-03-25",
+        "title": "Inside the Data Interview, with a senior data engineering manager at dbt Labs (March 25, 2026)",
         "why": "Role-play and whiteboard rounds; on a coach's blog"
       },
       {
@@ -1646,18 +1646,18 @@ window.GUIDE = (window.GUIDE || []).concat([
         "why": "The published test, by a vendor"
       },
       {
-        "url": "https://getthedataoffer.substack.com/p/inside-the-data-interview-brandon",
-        "title": "Inside the Data Interview: Brandon at dbt Labs",
+        "url": "https://getthedataoffer.substack.com/archive#interview-2026-03-25",
+        "title": "Inside the Data Interview, with a senior data engineering manager at dbt Labs (March 25, 2026)",
         "why": "On hiding AI use; on a coach's blog"
       },
       {
-        "url": "https://getthedataoffer.substack.com/p/inside-the-data-interview-tim-frazer",
-        "title": "Inside the Data Interview: Tim Frazer",
+        "url": "https://getthedataoffer.substack.com/archive#interview-2026-08-07",
+        "title": "Inside the Data Interview, with the director of data and analytics at Trust & Will (August 7, 2026)",
         "why": "On directing AI tools; on a coach's blog"
       },
       {
-        "url": "https://getthedataoffer.substack.com/p/inside-the-data-interview-estelle",
-        "title": "Inside the Data Interview: Estelle, ex-Vercel",
+        "url": "https://getthedataoffer.substack.com/archive#interview-2026-04-08",
+        "title": "Inside the Data Interview, with a former senior analytics engineering manager at Vercel (April 8, 2026)",
         "why": "On AI use; on a coach's blog"
       }
     ]

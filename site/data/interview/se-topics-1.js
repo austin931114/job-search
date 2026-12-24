@@ -303,7 +303,7 @@
       group: "process",
       imp: "more",
       title: "Behavioral questions",
-      why: "AWS says that its interviews focus on these questions, and a former AWS solutions architect counts three behavioral rounds out of five. [[aws_hire raj]] A Cresta recruiter says that this round decides more forward deployed offers than people expect. [[cresta]]",
+      why: "AWS says that its interviews focus on these questions, and a former AWS solutions architect counts three behavioral rounds out of five. [[aws_hire aws_hire26]] A Cresta recruiter says that this round decides more forward deployed offers than people expect. [[cresta]]",
       terms: ["bar-raiser", "root-cause"],
       see: "support#t-y-stories support#t-g-fail",
       what: "These questions start with \"Tell me about a time\". They ask for one real case, not for your opinion. They come up in every kind of loop, sometimes as a full round and sometimes inside a technical one.",
@@ -335,7 +335,7 @@
         "Write six stories on one page. One line for the situation, three for what you did, one for the result.",
         "Next to each story, note two questions that it can answer.",
         "Practice with a timer. A Cresta recruiter says to keep each answer to about three minutes. [[cresta]] Aim for two, so there is time for their questions.",
-        "Someone who passed the AWS rounds for a technical account manager job had prepared 22 stories, used 13 of them, and recorded their practice more than 75 times. [[amir]] Six good ones are a fair start."
+        "Someone who passed the AWS rounds for a technical account manager job had prepared 22 stories, used 13 of them, and recorded their practice more than 75 times. [[aws_tamloop]] Six good ones are a fair start."
       ],
       next: [
         { q: "What was your part in it?", a: "One decision that was yours, and who did the rest." },
@@ -357,7 +357,7 @@
         "AWS asks for a structured answer, for metrics or data where they fit, and for recent situations. [[aws_hire]]",
         "One round of an AWS loop is with a bar raiser, a trained interviewer from another team. [[ac_aws]]",
         "At Palantir, behavioral questions sit inside nearly every round, so there may be no separate one. [[ac_pal]]",
-        "One person's four AWS rounds, for the same kind of job, held five behavioral questions with the hiring manager alone, and three more in a technical round. [[amir]]"
+        "One person's four AWS rounds, for the same kind of job, held five behavioral questions with the hiring manager alone, and three more in a technical round. [[aws_tamloop]]"
       ]
     },
     {
@@ -545,7 +545,7 @@
       group: "customer",
       imp: "more",
       title: "Presenting your own work",
-      why: "14 of the 76 reports have a prepared talk, a demo or a defense of your own work, 8 of them for forward deployed jobs [[tally]]. It tests whether you lead with the business problem: a former AWS solutions architect calls too much architecture the usual mistake [[raj]].",
+      why: "14 of the 76 reports have a prepared talk, a demo or a defense of your own work, 8 of them for forward deployed jobs [[tally]]. It tests whether you lead with the business problem: a former AWS solutions architect calls too much architecture the usual mistake [[aws_hire26]].",
       terms: ["payback-period", "trade-off", "parking-lot"],
       see: "design#t-defense bi#t-dashboard",
       what: "You get 20 to 45 minutes to present a project or your take-home, and then questions. In forward deployed loops this is more common than a product demo.",
@@ -570,7 +570,7 @@
         "The result comes at minute 15.",
         "Slides full of text, read out loud.",
         "The wrong level for the room. One candidate for a deployment job at OpenAI was told that the talk was for teammates. In the room they were asked to present to executives. [[c_oaids]]",
-        "Too much architecture. A former AWS solutions architect calls this the usual mistake in the AWS presentation, where the business problem should lead. [[raj]]",
+        "Too much architecture. A former AWS solutions architect calls this the usual mistake in the AWS presentation, where the business problem should lead. [[aws_hire26]]",
         "Running over, so that no time is left for questions."
       ],
       checks: [
@@ -595,7 +595,7 @@
       points: ["**Cost, then change.** About a day a week lost, cut by two thirds.", "**How you tested it.** One team of six for two weeks, before paying for more.", "**Two things to know.** Someone owns the documents; it doesn't answer customers directly.", "**Next step.** The second team, with an answer within a month.", "**Then stop.** Ask what they would want to see before saying yes."],
       basis: "sample",
       own: "Say your own project in this order: what it cost, what changed, how you tested it, two things to know, the next step. No tool names at all.",
-      s: "dg_sa ac_cog raj"
+      s: "dg_sa ac_cog aws_hire26"
     },
     {
       id: "objections",

@@ -264,7 +264,7 @@
       imp: "more",
       title: "Thank-you notes and follow-up timing",
       why: "It comes after every round, it costs minutes, and knowing when to follow up lets you wait without worry. A note rarely decides, since only 16% of hiring managers in a LinkedIn survey named a missing one as a top mistake, but it can tip a close call. [[li_mistakes]]",
-      what: "Send a short email the same day, and ask at the end of every round when you will hear back. Hiring is slow: Greenhouse, a hiring software vendor, puts the average US time to fill a job at about 62 days in its customers' data, with 19 days from applying to a first interview. [[gh_tth]] Silence after an interview is normal. In Ashby's data, it takes about 21 days to close out an interviewed candidate who is not hired, and about 6 days for one who was never interviewed. The report does not say when the candidate hears. [[ashby]] The follow-up timing below is common career-guide advice, not a measured rule.",
+      what: "Send a short email the same day, and ask at the end of every round when you will hear back. Hiring is slow: Greenhouse, a hiring software vendor, puts the average US time to fill a job at about 62 days in its customers' data, with 19 days from applying to a first interview. [[gh_tth]] Silence after an interview is normal. The follow-up timing below is common career-guide advice, not a measured rule.",
       table: {
         head: ["When", "Do this"],
         rows: [
@@ -276,6 +276,7 @@
         ]
       },
       more: [
+        "**How long silence lasts.** In Ashby's data, it takes about 21 days to close out an interviewed candidate who is not hired, and about 6 days for one who was never interviewed. The report does not say when the candidate hears. [[ashby]]",
         "**The surveys.** The newest survey on thank-you notes is old: in 2017, 80% of HR managers called them helpful, but HR managers said only 24% of applicants sent one. [[rh_thanks]] The LinkedIn survey asked 1,024 hiring managers, and CNBC reported it in 2024 with no published method. A missing note came last of its ten mistakes. [[li_mistakes]]",
         "**The same day beats the next day.** In Ashby's data, about two in three interview scorecards (66%, or 70% where its AI notetaker was used) are submitted within 24 hours, so a note that arrives later can't shape most of them. [[ashby]]",
         "**Being ghosted is common.** In Greenhouse's 2026 survey, 81% of US job seekers had been turned down for a job in the past year without ever speaking to anyone there, human or AI, and among those who got an interview, the most common complaint was being ghosted (45%). [[hrdive_ghost]] Amazon is an exception that names its dates: a decision within 2 business days after a phone screen, and within 5 after the final loop. [[amz]] Remote jobs fill faster than onsite ones: 49 days against 68 in Greenhouse's data. [[gh_tth]]"

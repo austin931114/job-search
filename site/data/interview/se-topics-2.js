@@ -398,7 +398,7 @@
       basis: "know",
       s: "exaws agents evals",
       deep: [
-        "Two people who used to hire at AWS disagree on breadth. One says that you need solid knowledge in every main area for the phone round. [[raj]] The other says that depth in what you have really used beats a wide list. [[exaws]] Two sentences on each area and two areas in depth cover both.",
+        "Two people who used to hire at AWS disagree on breadth. One says that you need solid knowledge in every main area for the phone round. [[aws_hire26]] The other says that depth in what you have really used beats a wide list. [[exaws]] Two sentences on each area and two areas in depth cover both.",
         "A prep guide describes Amazon's design round in the same way, as a talk without a diagram, but it may rest on the same report. [[ac_aws]] So ask, and practice both."
       ]
     },
@@ -417,7 +417,7 @@
           ["Personality", "How you like to work. About 30 minutes, done within 3 days of getting the link, before any interview", "Veeva, required [[veeva]]"],
           ["Work style", "Which of two statements fits you. 10 to 20 minutes", "AWS [[aws_hire]]"],
           ["Work situations", "Decisions with a chart, a customer or a queue of tasks. 20 to 60 minutes", "AWS [[aws_hire]]"],
-          ["Cloud knowledge", "Short cases on computing, networks, storage and security. Harder than the Associate exam, easier than the Professional one", "AWS [[raj ac_aws]]"],
+          ["Cloud knowledge", "Short cases on computing, networks, storage and security. Harder than the Associate exam, easier than the Professional one", "AWS [[aws_hire26 ac_aws]]"],
           ["Timed code", "Algorithm tasks, sometimes with SQL or an API call", "Scale AI, Palantir [[c_scale ac_pal]]. ElevenLabs, 60 minutes on CodeSignal [[ac_eleven]]. Salesforce, on HackerRank in one report [[sc_sf]]"],
           ["An online assessment, then a craft assessment", "The posting does not describe the online test. The craft assessment looks at your path toward mastery of your craft, and how you could grow broader and deeper", "Shopify, for partner solutions architects [[shopify_psa]]"],
           ["Timed code with hidden tests", "Three problems in about 105 minutes: SQL, an API task and a coding problem, decided by tests that you cannot see. An intern test had one problem in three growing parts", "Palantir, two reports [[qb2_pal_hr qb2_pal_hr3]]"],
@@ -453,7 +453,7 @@
       short: "I ask who is hurt if I choose wrong: if a customer is affected now, the answer that helps them first usually wins. I prefer the answer where I act myself, and one that both fixes the problem and tells people. If the decision is easy to undo, I act and look again later; if not, I take the slower one. And I answer honestly, so I stay consistent.",
       points: ["**Who is hurt.** If a customer is affected now, the answer that helps them first usually wins.", "**Act yourself.** \"Tell my manager\" is rarely best, unless there is danger or a rule.", "**Fix and tell.** The better answer does both, even in a small way.", "**Undo or not.** Easy to undo: act and check later. Hard to undo: take the slower one.", "**Stay consistent.** Questions return in other words, so answer honestly."],
       basis: "know",
-      s: "aws_hire raj"
+      s: "aws_hire aws_hire26"
     },
     {
       id: "evals",
@@ -753,7 +753,7 @@
       group: "similar",
       imp: "more",
       title: "Solutions architect",
-      why: "Many postings with this title are solutions engineer jobs, and GitLab's solutions architect panel is a discovery and a demo. [[gl_panel]] At AWS the phone round goes wide. [[ac_aws raj]] Bluffing is worse than a gap, so have an honest answer ready for a service that you have not used. [[kore1]]",
+      why: "Many postings with this title are solutions engineer jobs, and GitLab's solutions architect panel is a discovery and a demo. [[gl_panel]] At AWS the phone round goes wide. [[ac_aws aws_hire26]] Bluffing is worse than a gap, so have an honest answer ready for a service that you have not used. [[kore1]]",
       terms: ["solutions-architect", "non-functional-requirement", "rto", "rpo"],
       see: "design#t-app design#t-clouds design#t-recovery",
       what: "This is the closest relative of the solutions engineer. At GitLab and Databricks it is a pre-sales job, much like a solutions engineer. At AWS the account solutions architect advises the customer from the first meeting through production and after, so the job is before and after the sale, with more design and more breadth. [[aws_sa]] Microsoft's cloud solution architect sits in its customer success organization and works mostly after the sale. [[ms_csa]]",
@@ -774,12 +774,12 @@
       ],
       breaks: [
         "Studying two hundred services and none in depth. [[exaws]]",
-        "Forgetting the behavioral part. At AWS it can be more than half of the final day. [[raj]]",
+        "Forgetting the behavioral part. At AWS it can be more than half of the final day. [[aws_hire26]]",
         "Showing a design to executives as if they were engineers."
       ],
       checks: [
         "Read the posting for the words demo, prospects and account executive. They tell you if it is a solutions engineer job. If you read adoption and customer success instead, bring stories about getting people to use something.",
-        "For AWS, expect a test, a phone round that goes wide, and four to six interviews at the end. Many teams also ask for a presentation or a written work sample. Build it around the customer's problem, not around the services. [[ac_aws raj]]",
+        "For AWS, expect a test, a phone round that goes wide, and four to six interviews at the end. Many teams also ask for a presentation or a written work sample. Build it around the customer's problem, not around the services. [[ac_aws aws_hire26]]",
         "For Google, practice drawing on camera while you talk. One person with an offer wished they had. Another found the topics of the Professional Cloud Architect exam useful. [[aced_sa]]",
         "For Databricks, practice data frames and Spark, as in Coding on messy data. Its interview guide lists a coding assignment with data frame work, and one search summary has a challenge with Spark and MLflow for resident architects. [[dbx_pdf qb2_dbx_rsa]]"
       ],
@@ -845,7 +845,7 @@
       s: "posthog_csm mongo_cs",
       deep: [
         "PostHog shared its numbers for one of these jobs: about 6,000 people applied or were contacted, 479 had a first call, 187 a technical interview, 41 a paid day, and 12 got an offer. [[posthog_csm]] Silence after an application says little about you.",
-        "One person who passed the AWS loop describes four one-hour rounds over two days. One was a fast quiz over six areas. Another went deeper after each right answer. [[amir]] Being pushed until you do not know is normal there."
+        "One person who passed the AWS loop describes four one-hour rounds over two days. One was a fast quiz over six areas. Another went deeper after each right answer. [[aws_tamloop]] Being pushed until you do not know is normal there."
       ]
     },
     {

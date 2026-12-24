@@ -938,7 +938,7 @@ window.SCEN = (window.SCEN || []).concat([
       "Repeats the agreement in one or two sentences at the end."
     ],
     "model": "\"Happy to help with Friday. Two questions first. What is happening on Friday, and what do you want to decide with it?\"\n\n(They say: a meeting about which accounts need a visit this month.)\n\n\"So you need a list of accounts to visit, and not everything about every customer. What do you use today, and what is wrong with it?\"\n\n(They say: a spreadsheet, and it is always two weeks old.)\n\n\"Then let me check one word. When you say customer, do you mean every account, or only those with an active contract?\"\n\n\"Here is what I can do. By Friday: one list of active accounts with contract value, last order and open problems, sorted by the ones that slowed down most, refreshed every morning. By the 15th: trends by region, once we have agreed on how to count renewals. I would leave website data out for now. It does not change who you visit.\"\n\n\"So: active contracts only, a list by Friday, trends by the 15th. I will show you a first version on Wednesday, with real data. Did I miss anything?\"\n\nIf they push for more by Friday, offer a trade: \"I can add regions by Friday if we drop the open problems. Which matters more in that meeting?\"",
-    "src": "https://getthedataoffer.substack.com/p/inside-the-data-interview-brandon",
+    "src": "https://getthedataoffer.substack.com/archive#interview-2026-03-25",
     "from": [
       "bi-ae:ae-des-07"
     ],

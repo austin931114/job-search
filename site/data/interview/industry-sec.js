@@ -75,7 +75,7 @@
       title: "Security money: subscriptions, renewals and trust",
       terms: ["nrr", "grr", "arr", "health-score", "remediation-sla", "kev", "third-party-risk"],
       see: "se#t-tam bi#t-saas support#t-a-churn",
-      what: "At least 9 of the 11 employers sell something that repeats: software subscriptions, monthly cloud fees billed through dealers, or a yearly fee for each domain name. Tevora sells projects, and Shift5's model was not checked [[count]]. The buyer is usually a security leader (a CISO, the chief information security officer), an IT team or a compliance team; Tevora says it has spent 20+ years \"Supporting CISOs\" [[sec_tevora]]. Alarm.com sells only through the dealers that install its systems [[sec_alarm]]. Customers pay for trust, so renewals depend on reliable service, fast fixes and proof.",
+      what: "At least 9 of the 11 employers sell something that repeats: software subscriptions, monthly cloud fees billed through dealers, or a yearly fee for each domain name. Tevora sells projects, and Shift5's model was not checked [[count]]. Customers pay for trust, so renewals depend on reliable service, fast fixes and proof.",
       why: "More important: the money here runs on renewals, and the 12 postings name renewal (4 of them), adoption (4), SLAs (4) and customer health (3) more often than any standard. [[count]]",
       table: {
         head: ["Metric", "Formula or meaning", "A real number with its date"],
@@ -90,6 +90,7 @@
         ]
       },
       more: [
+        "**Who buys.** The buyer is usually a security leader (a CISO, the chief information security officer), an IT team or a compliance team; Tevora says it has spent 20+ years \"Supporting CISOs\" [[sec_tevora]]. Alarm.com sells only through the dealers that install its systems [[sec_alarm]].",
         "**How data, AI and support work here.** Chainguard's support engineers have full codebase access and fix 25% of the issues that need an engineering fix [[sec_cg_job]]. Exiger's account managers own data pipelines, SSO with SAML and credential rotations [[sec_exiger_job]]. ArmorCode wants engineers who \"validate outputs, recognize hallucinations\" [[sec_armor_job]], and Verisign is building an on-premises LLM platform [[sec_vrsn_job]].",
         {
           title: "One sentence for each employer",

@@ -161,7 +161,7 @@
             "What did a filter leave out without telling you?",
             "What happens to rows with no match, or with a null?"
           ] },
-        "**What six managers say** (all on one coach's blog). Three warn against hiding your AI use [[i-dbtlabs i-trustwill i-vercel]]. One would turn down a person who calls AI useless [[i-tulski]]. One is fine with AI, as long as the thinking is yours [[i-meir]]. One wants to see it used well in a take-home [[i-gldn]].",
+        "**What six managers say** (all on one coach's blog). Three warn against hiding your AI use [[i-dbtlabs i-trustwill i-vercel]]. One would turn down a person who calls AI useless [[i-metamgr]]. One is fine with AI, as long as the thinking is yours [[i-metadir]]. One wants to see it used well in a take-home [[i-gldn]].",
         "**What two employers want.** Perplexity's posting wants the warehouse \"AI-readable\" [[j-perplexity]]. A Coinbase thread says that a manager-level modeling round also judged how well AI tools could use the model [[c-coinbase-mgr]] (candidate report only)."
       ],
       breaks: [
@@ -278,7 +278,7 @@
       deep: [
         "**How depth is judged.** The dbt Labs manager describes four levels: you do not know the idea, you know the theory, you have done it, or you have done it, thought about the edge cases, and could teach them something. [[i-dbtlabs]] To reach the fourth, bring one edge case that surprised you.",
         "**Failure is a real question.** The same manager wants to see whether you can be honest about what went wrong. [[i-dbtlabs]] Monzo says examples that did not go perfectly are \"often the most insightful\". [[monzo]]",
-        "**This is the easiest round to prepare for.** A former Meta director is \"always surprised at how little people prepare\" for it, \"because these are stories you already have\". [[i-meir]] The advice in that interview: write down answers to 20 likely questions, practice them out loud, then do 20 more.",
+        "**This is the easiest round to prepare for.** A former Meta director is \"always surprised at how little people prepare\" for it, \"because these are stories you already have\". [[i-metadir]] The advice in that interview: write down answers to 20 likely questions, practice them out loud, then do 20 more.",
         "**They ask about your resume line by line.** One head of data marks lines on the printed resume and asks about each. A resume that repeats the posting's exact wording makes that manager suspicious. [[i-gldn]]",
         "**Prepare three lengths** (our advice): one minute, five minutes, and 15 minutes with slides. A course site puts the walkthrough at 10 to 15 minutes with interruptions [[b-aecom]] (blog only). One Coinbase candidate had a 25-minute deck and 20 minutes of questions [[c-coinbase]] (candidate report only).",
         "**A technical talk to a panel.** Several people who interviewed at MITRE in McLean describe one, often 20 minutes long and on a topic they could choose, and then questions about the talk and about themselves [[c-mitre]] (candidate reports only, read as a search summary).",
@@ -403,7 +403,7 @@
         "**Plain code before libraries.** A manager at Trust & Will ran more than 35 interviews with senior engineers this past year, using a 45-minute basic Python task. Six people finished. Twenty-nine went straight to pandas on a problem that needed a simple loop, then froze [[i-trustwill]] (on a coach's blog). See **Light Python, Git and scheduling**.",
         "**Explain before you type.** The same manager fails people who jump straight to code, and plants a test that fails on purpose, to see who reads the tests. [[i-trustwill]]",
         "**When AI is allowed,** read its draft out loud, say what it assumed, run it, and check a total. Some interviewers want to go through your prompts with you. [[i-trustwill]]",
-        "**Managers disagree about AI.** One former Meta manager would give you a coding task without any AI. [[i-tulski]] A former Meta director is fine with it, but says there is \"nothing worse\" than explaining a choice with \"because AI told me\" [[i-meir]] (both on one coach's blog).",
+        "**Managers disagree about AI.** One former Meta manager would give you a coding task without any AI. [[i-metamgr]] A former Meta director is fine with it, but says there is \"nothing worse\" than explaining a choice with \"because AI told me\" [[i-metadir]] (both on one coach's blog).",
         "**When nobody mentions AI,** assume it is not allowed [[b-fpds]] (blog only). In a survey of 400 engineering leaders by Karat, which sells interviews, 62% of US organizations still ban it in technical interviews. [[b-fpds]]",
         "**Camera on, photo ID ready.** Booz Allen wants your camera on in interviews and in online assessments, and may take your picture to check who you are. [[bah-faq]]",
         "**Never use a hidden helper.** Datadog and Elastic both say that misuse or misrepresentation can end your application. [[ai-datadog ai-elastic]]",

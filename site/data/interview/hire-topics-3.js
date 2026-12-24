@@ -105,7 +105,7 @@
       imp: "less",
       title: "Market pay for your job families",
       why: "It matters mainly when no range is posted, or when a recruiter asks how you got your number. A national figure undersells a Northern Virginia job.",
-      what: "The newest federal pay data are BLS figures for May 2025, released May 15, 2026. In the Washington metro area, median pay for these computer and business jobs runs about 10% to 43% above the US median. [[bls_dc bls_oews]] For a mid-level candidate the realistic zone is the metro 25th percentile to the median; the 75th percentile is a stretch. The data count base pay and commissions, but not stock bonuses or year-end bonuses, so total pay at big tech firms runs higher. [[bls_faq]] Many newer titles have no BLS code, so use the closest code as the floor and a printed range from a similar posting as the ceiling.",
+      what: "The newest federal pay data are BLS figures for May 2025, released May 15, 2026. In the Washington metro area, median pay for these computer and business jobs runs about 10% to 43% above the US median. [[bls_dc bls_oews]] For a mid-level candidate the realistic zone is the metro 25th percentile to the median; the 75th percentile is a stretch. Many newer titles have no BLS code, so use the closest code as the floor and a printed range from a similar posting as the ceiling.",
       table: {
         head: ["Job family", "Closest BLS occupation", "DC metro, 25th percentile to median", "A printed range, December 2026"],
         rows: [
@@ -121,6 +121,7 @@
         ]
       },
       more: [
+        "**What the data leave out.** The data count base pay and commissions, but not stock bonuses or year-end bonuses, so total pay at big tech firms runs higher. [[bls_faq]]",
         "**The level drives pay more than the title word.** Capital One's associate project manager in McLean posts $81,700 to $93,300, below the metro 25th percentile for project managers, while Amazon's program manager II posts $127,100 to $171,900. [[c1_apm amz_tpm]]",
         "**One range for several cities, or one range per city.** Amazon lists Dallas, Herndon and Seattle at the same range for support engineers, while Capital One prices McLean about 10% above Richmond, Plano and Chicago for the same data engineer level. [[amz_se2 c1_de4]]",
         "**County government jobs.** Fairfax County's FY 2027 pay plan puts IT Technician II at $66,784 to $116,873 and Business Analyst II at $76,984 to $134,722. New hires normally start at the minimum, can be offered up to the midpoint ($91,828 and $105,853), and need extra approvals above it. [[fairfax_plan fairfax_faq]]",
@@ -151,7 +152,7 @@
       imp: "less",
       title: "Interviews at Taiwanese and Chinese firms in the US",
       why: "It matters only for Taiwanese and Chinese employers, where an interviewer may switch to Mandarin without warning and the job may bring late-evening calls with headquarters. Your own questions have to fill the gaps in what they publish.",
-      what: "In the postings checked, large Taiwanese tech employers list Mandarin as \"a plus\" or \"preferred\", not as a requirement. [[tsmc_post foxconn_post]] Near Northern Virginia, the clearest \"Mandarin required\" listings seen were technician and project roles at small data center service firms in Ashburn that serve Chinese clients. Taiwanese server makers (Foxconn, Quanta, Wistron, Wiwynn) recruited at a fair in Los Angeles in October 2025, and the organizers planned more fairs in Texas, the Washington, DC area and New York. [[cna_fair]] No company publishes its full US process. In candidates' own reports, seen only in search summaries, there is a recruiter screen, a hiring manager round, then technical or panel rounds, taking about two weeks at TSMC and Lenovo (sometimes two or three months) and 4 to 12 weeks at TikTok.",
+      what: "In the postings checked, large Taiwanese tech employers list Mandarin as \"a plus\" or \"preferred\", not as a requirement. [[tsmc_post foxconn_post]] Near Northern Virginia, the clearest \"Mandarin required\" listings seen were technician and project roles at small data center service firms in Ashburn that serve Chinese clients. Taiwanese server makers (Foxconn, Quanta, Wistron, Wiwynn) recruited at a fair in Los Angeles in October 2025, and the organizers planned more fairs in Texas, the Washington, DC area and New York. [[cna_fair]]",
       table: {
         head: ["What differs", "What to expect", "What to ask"],
         rows: [
@@ -163,6 +164,7 @@
         ]
       },
       more: [
+        "**How long it takes.** No company publishes its full US process. In candidates' own reports, seen only in search summaries, there is a recruiter screen, a hiring manager round, then technical or panel rounds, taking about two weeks at TSMC and Lenovo (sometimes two or three months) and 4 to 12 weeks at TikTok.",
         "**Prepare your introduction and one project story in Mandarin.** Anonymous candidate reviews, seen only in search summaries, describe TikTok and Foxconn interviews, and TSMC interviews in Taiwan, that switched to Mandarin without warning.",
         "**US law still applies.** At a December 2025 tax and insurance seminar in Southern California, a speaker warned that US staff often accuse Taiwanese firms of race discrimination over Chinese in meetings, documents in Chinese and a preference for Chinese-speaking contractors, and that strict, military-style rules draw claims of mental abuse. [[wj_suits]] A 2024 class action against TSMC alleges a preference for East Asian, mainly Taiwanese and Chinese, workers and for Taiwanese and Chinese citizens; these are allegations. TSMC answered the complaint in January 2025, a hearing on class certification was set for April 2027, and no ruling on the merits was found by December 2026. [[howington]] About a separate gender discrimination class action filed in April 2026 in federal court in Washington State, a TSMC Arizona spokesperson said in December 2026 that the company hires and promotes without regard to gender, religion, race, nationality or political affiliation. [[focus_tsmc]]",
         "**Export and data rules.** Under the Justice Department's Data Security Program, anyone in the United States counts as a US person, and so does a Chinese firm's US unit, so taking a job there does not by itself make you a \"covered person\"; only a designation by the Attorney General could. [[cfr202 doj_dsp]] Export rules are different: a foreign national other than a green card holder or a protected individual (such as a refugee or asylee) may need an export license before seeing some technology, which is why chip and AI employers ask about status. [[bis_deemed]] This is general information, not legal advice. At TikTok, ask which entity a role sits in: the majority-American USDS joint venture (US data, the recommendation algorithm, trust and safety) or a TikTok global US entity (ads, e-commerce, marketing). [[tiktok_jv]]",
@@ -193,7 +195,7 @@
       imp: "less",
       title: "The Mandarin check, and bilingual roles",
       why: "It matters only for bilingual roles, or teams that work with headquarters in Taiwan or China. The risk is claiming a level that you can't show in a few minutes of talk.",
-      what: "Most language checks are informal: the recruiter or the hiring manager switches to Mandarin, or asks you to talk in Chinese for a few minutes. Some employers buy short tests: test vendors sell AI-scored speaking tests (described here only from the vendors' own material), and official ACTFL ratings come only from ACTFL's own tests, given by Language Testing International. [[actfl]] LinkedIn's level words echo the US government's ILR scale. Limited working matches ILR 2. Professional working, full professional, and native or bilingual are usually read as ILR 3, 4 and 5, which the ILR itself calls General Professional, Advanced Professional and Functionally Native. [[ilr li_levels]] EEOC guidance allows a requirement to speak another language only when the job needs it. [[eeoc_no]]",
+      what: "Most language checks are informal: the recruiter or the hiring manager switches to Mandarin, or asks you to talk in Chinese for a few minutes. Some employers buy short tests: test vendors sell AI-scored speaking tests (described here only from the vendors' own material), and official ACTFL ratings come only from ACTFL's own tests, given by Language Testing International. [[actfl]] EEOC guidance allows a requirement to speak another language only when the job needs it. [[eeoc_no]]",
       table: {
         head: ["The posting says", "Roughly means", "What they will check"],
         rows: [
@@ -204,6 +206,7 @@
         ]
       },
       more: [
+        "**LinkedIn's level words** echo the US government's ILR scale. Limited working matches ILR 2. Professional working, full professional, and native or bilingual are usually read as ILR 3, 4 and 5, which the ILR itself calls General Professional, Advanced Professional and Functionally Native. [[ilr li_levels]]",
         "**The weak spots for a speaker who learned Mandarin in Taiwan.** Spoken Mandarin is rarely the problem. The likely gaps are reading and writing Simplified characters, mainland technical words, and formal written business Chinese, if the role faces mainland teams. A role that faces Taiwan mainly needs Traditional characters and Taiwan terms.",
         "**Bilingual work and pay.** Employers may assign bilingual staff to customers who speak that language, and federal law does not require extra pay for it, as long as the extra work is not unpaid hours. [[eeoc_no]] Ask in the screen whether the role pays a bilingual differential.",
         "**Use the labels recruiters use.** LinkedIn's five levels are Elementary, Limited working, Professional working, Full professional, and Native or bilingual. [[li_levels]] Put Mandarin at your true level, with a line on where you used it at work.",
@@ -234,7 +237,7 @@
       imp: "less",
       title: "Mandarin terms for your field",
       why: "It matters only for interviews in Mandarin. A few words, such as the word for a document, can make a mainland team hear the wrong thing.",
-      what: "Most core software, data and AI words differ between Taiwan and the mainland, and so do some everyday work words that matter in an interview, such as project, support, quality and user. [[cg_it]] Many supply chain and data center words are the same word in both places, in a different script. AI words are still settling: in March 2026 the mainland's terminology committee released 词元 (cíyuán) for trial use as the name for an LLM token [[gmw]], and its published term for an agent is 智能体 (zhìnéngtǐ). [[termonline]] In Taiwan a token is often just \"token\"; Taiwan's term database lists 符記 (fújì) among several forms. [[naer]] The Note column marks the mainland words that Taiwan does not use. With a mainland team, a speaker from Taiwan is understood with Taiwan words, but switching the top pairs sounds natural and avoids small confusions.",
+      what: "Most core software, data and AI words differ between Taiwan and the mainland, and so do some everyday work words that matter in an interview, such as project, support, quality and user. [[cg_it]] Many supply chain and data center words are the same word in both places, in a different script. The Note column marks the mainland words that Taiwan does not use. With a mainland team, a speaker from Taiwan is understood with Taiwan words, but switching the top pairs sounds natural and avoids small confusions.",
       table: {
         head: ["English", "Taiwan (Traditional)", "Mainland (Simplified)", "Note"],
         rows: [
@@ -265,6 +268,7 @@
         ]
       },
       more: [
+        "**AI words are still settling.** In March 2026 the mainland's terminology committee released 词元 (cíyuán) for trial use as the name for an LLM token [[gmw]], and its published term for an agent is 智能体 (zhìnéngtǐ). [[termonline]] In Taiwan a token is often just \"token\"; Taiwan's term database lists 符記 (fújì) among several forms. [[naer]]",
         "**English inside a Mandarin sentence is safe.** API, pipeline, deploy, RAG and SLA are commonly said in English in both places.",
         "**Default to Taiwan words with a Taiwanese firm.** With TSMC, Foxconn, Quanta, Wistron or Delta, Taiwan wording is the natural default. With a team run from the mainland, switching the words in this table is enough; you don't need a mainland accent.",
         "**Some pairs are tendencies, not rules.** A comment in Chinese Wikipedia's IT conversion list warns that 文件 and 檔案 are easy to over-convert, because in practice each is sometimes used for the other. [[cg_it]]",

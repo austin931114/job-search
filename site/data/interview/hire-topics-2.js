@@ -221,7 +221,7 @@
       title: "Work authorization: the two questions",
       why: "Almost every application, and many first calls, ask these two questions. A wrong click on either one can end the application before a person reads it.",
       terms: ["form-i-9", "e-verify"],
-      what: "The two questions are: are you legally authorized to work in the US, and will you now or in the future need sponsorship for a work visa? The Justice Department's office for immigrant and employee rights (IER) calls both appropriate. [[ier_letter]] A US citizen or a green card holder answers yes, then no. Someone whose permission to work is temporary or tied to one employer, such as a student on OPT or an H-1B worker, usually answers yes, then yes. IER calls it best practice not to ask about citizenship or immigration status at all, unless a law, regulation, executive order or government contract requires it. [[ier_fact]] This is general information, not legal advice.",
+      what: "The two questions are: are you legally authorized to work in the US, and will you now or in the future need sponsorship for a work visa? The Justice Department's office for immigrant and employee rights (IER) calls both appropriate. [[ier_letter]] A US citizen or a green card holder answers yes, then no. Someone whose permission to work is temporary or tied to one employer, such as a student on OPT or an H-1B worker, usually answers yes, then yes. This is general information, not legal advice.",
       table: {
         head: ["Question", "A US citizen or a green card holder", "Someone who needs a visa now or later"],
         rows: [
@@ -232,6 +232,7 @@
         ]
       },
       more: [
+        "**What they shouldn't ask.** IER calls it best practice not to ask about citizenship or immigration status at all, unless a law, regulation, executive order or government contract requires it. [[ier_fact]]",
         "**Sponsorship stays costly and uncertain.** From September 21, 2025, a new H-1B petition for a worker outside the US needed a $100,000 payment. Courts have blocked it since mid-2026, and USCIS is not collecting it now. But a September 2026 proclamation extends it on paper to September 21, 2027, the government is appealing, and DHS has proposed a separate $103,265 fee on H-1B petitions that go through the lottery. [[uscis_h1b gnf_order procl_h1b dhs_fee]] The government has also acted against employers that favor visa holders over US workers: 15 Justice Department settlements by October 2026 under an initiative relaunched in 2025, and an EEOC lawsuit in September 2026 over an \"ONLY H-1B\" recruiting email. [[doj_compunnel doj_instacart eeoc_sibi]] Whichever answer is true for you, say it plainly once. This is general information as of December 2026, not legal advice.",
         "**Documents come after you accept.** Form I-9 and E-Verify may not be run before you accept an offer, and you choose which documents to show. [[eeoc_cit]] \"Form I-9 and E-Verify\" has the steps.",
         "**Who federal law protects.** Citizenship status discrimination is barred against \"protected individuals\": US citizens and nationals, most permanent residents, refugees and people granted asylum. Protection against national origin discrimination covers everyone authorized to work. [[usc1324b]] This is background, not an interview answer, and not legal advice."
@@ -309,7 +310,7 @@
       imp: "less",
       title: "Personal questions they shouldn't ask",
       why: "These questions are not common, but they are useful to recognize. Behind most of them is a job concern, such as your schedule or your experience, so the skill is a calm answer to that concern.",
-      what: "Most personal questions, such as age, birthplace, marriage and children, are not banned outright by federal law, but employers may not base decisions on the answers, and the questions themselves can be evidence of discrimination. Disability questions before an offer are banned. [[eeoc_prohib eeoc_marital]] Since July 1, 2026, the Virginia Human Rights Act covers employers with 5 or more employees, down from 15, and gives two years to file a complaint. [[crowell]] It protects marital status, age (40 and over), national origin, pregnancy and more, but not citizenship. [[va_2905]]",
+      what: "Most personal questions, such as age, birthplace, marriage and children, are not banned outright by federal law, but employers may not base decisions on the answers, and the questions themselves can be evidence of discrimination. Disability questions before an offer are banned. [[eeoc_prohib eeoc_marital]]",
       table: {
         head: ["They ask", "The concern behind it", "A calm answer"],
         rows: [
@@ -320,6 +321,7 @@
         ]
       },
       more: [
+        "**In Virginia.** Since July 1, 2026, the Virginia Human Rights Act covers employers with 5 or more employees, down from 15, and gives two years to file a complaint. [[crowell]] It protects marital status, age (40 and over), national origin, pregnancy and more, but not citizenship. [[va_2905]]",
         "**Answer the job concern, briefly and truthfully.** Share personal facts only if you want to, ask without accusing how the question relates to the job, and note it for later, when you decide whether you want that employer. Never give a false answer.",
         "**Language is fair game for a bilingual role.** If the job needs Mandarin, questions about your languages are about the job, so answer them fully.",
         "**Salary history is the one you will hear most.** \"Virginia's pay rules: posted ranges and no salary history\" covers it."
@@ -397,7 +399,7 @@
       why: "Every offer goes through these steps. A contingent offer can be withdrawn until its conditions are met, so resigning too early is the costly mistake.",
       terms: ["contingent-offer", "exploding-offer"],
       see: "se#t-close",
-      what: "An offer often comes first by phone, then in writing, and most are contingent on a background check, references and Form I-9. A verbal number can change: only the written offer shows the bonus terms, the level, the start date and the contingencies. No reliable 2025 or 2026 data shows how many days experienced hires get to decide. A few business days to a week seems common, though that is an estimate, and a 24 to 48 hour deadline is a pressure tactic more than a rule.",
+      what: "An offer often comes first by phone, then in writing, and most are contingent on a background check, references and Form I-9. A verbal number can change: only the written offer shows the bonus terms, the level, the start date and the contingencies.",
       table: {
         head: ["Stage", "Do", "Don't"],
         rows: [
@@ -409,6 +411,7 @@
         ]
       },
       more: [
+        "**How long you get to decide.** No reliable 2025 or 2026 data shows how many days experienced hires get to decide. A few business days to a week seems common, though that is an estimate, and a 24 to 48 hour deadline is a pressure tactic more than a rule.",
         "**Asking for time is normal.** \"Could I have until Friday to decide? I have a final round on Thursday and want to give you a firm answer.\"",
         "**Tell the other employers.** If you have an offer with a deadline, tell the companies you are still talking with. Some can speed up.",
         "**Wait for the check to clear.** A contingent offer can be withdrawn until its conditions are met, so if you have a job to resign from, resign after written clearance when the timeline allows.",
@@ -439,7 +442,7 @@
       title: "Background checks and references",
       why: "Most offers are contingent on a background check and references, so a date that doesn't match or a reference who doesn't expect the call can stall an offer.",
       terms: ["adverse-action"],
-      what: "When an employer uses a background check company, the federal Fair Credit Reporting Act applies. The employer must tell you in a separate written notice and get your written permission. Before rejecting you because of the report, it must give you a copy and a summary of your rights, then a final notice. That notice must name the screening company and say that you may get a free copy of the report from it within 60 days and dispute anything wrong. You may refuse consent, but the employer may then stop the process. [[ftc_bg fcra_b fcra_m]] A typical check covers identity, employment dates and titles, education and criminal records, and sometimes credit or a drug test. References usually come at the end, often called before or alongside the written offer. Two or three is a common request, though no survey we found counts it.",
+      what: "When an employer uses a background check company, the federal Fair Credit Reporting Act applies. The employer must tell you in a separate written notice and get your written permission. Before rejecting you because of the report, it must give you a copy and a summary of your rights, then a final notice. You may refuse consent, but the employer may then stop the process. [[ftc_bg fcra_b fcra_m]]",
       table: {
         head: ["Part", "What to prepare"],
         rows: [
@@ -451,6 +454,8 @@
         ]
       },
       more: [
+        "**If they turn you down.** The final notice must name the screening company and say that you may get a free copy of the report from it within 60 days and dispute anything wrong. [[fcra_m]]",
+        "**What a check covers.** A typical check covers identity, employment dates and titles, education and criminal records, and sometimes credit or a drug test. References usually come at the end, often called before or alongside the written offer. Two or three is a common request, though no survey we found counts it.",
         "**Back-channel references happen.** In a 2026 survey of more than 1,000 US workers for Zety, a resume-tools company, 37% said a potential employer had contacted someone they never listed. [[cpa_backdoor]] You can ask the recruiter not to contact a current employer before an offer, and offer the names you'd prefer they call.",
         "**What a former employer may say in Virginia.** When another employer asks, a Virginia employer that shares your performance, conduct or reasons for leaving can't be held liable unless it acted in bad faith. Good faith is presumed, and overcoming it takes clear and convincing evidence that it knew the information was false, didn't care whether it was, or meant to mislead. [[va_ref]] Some employers give only dates and title, by their own policy; no source we found says how many.",
         "**Virginia's Clean Slate rule.** Since July 1, 2026, public employers, and private employers that no federal law or rule governs in hiring, may not require you to disclose sealed criminal records, with exceptions such as police jobs and federal national security positions. [[va_seal ml_cleanslate]]",
@@ -484,7 +489,7 @@
       imp: "less",
       title: "Comparing offers on one page",
       why: "It matters only when you hold two offers at once. Then base pay alone misleads: in the made-up example, the offer with the lower base leads by $15,250 in year 1.",
-      what: "Put each offer on the same one-year cash basis: base, the bonus you expect to be paid, the first-year sign-on, the retirement match you will really get, and any employer HSA deposit. Subtract the costs that differ: your share of health premiums, your likely out-of-pocket costs, and the commute. Keep private-company stock in its own column, at zero in the base case. A job that starts in January 2027 runs under the 2027 limits: you can put up to $25,500 in a 401(k), and Social Security tax stops after $192,300 of pay. [[irs_2027 p15]]",
+      what: "Put each offer on the same one-year cash basis: base, the bonus you expect to be paid, the first-year sign-on, the retirement match you will really get, and any employer HSA deposit. Subtract the costs that differ: your share of health premiums, your likely out-of-pocket costs, and the commute. Keep private-company stock in its own column, at zero in the base case.",
       table: {
         head: ["Line", "Offer A, hybrid (made up)", "Offer B, remote startup (made up)"],
         rows: [
@@ -497,6 +502,7 @@
         ]
       },
       more: [
+        "**If you start in January 2027.** The 2027 limits apply: you can put up to $25,500 in a 401(k), and Social Security tax stops after $192,300 of pay. [[irs_2027 p15]]",
         "**Ask what the bonus really paid.** Use the target times a realistic payout, and ask what it paid in each of the last two years.",
         "**Health costs vary a lot.** In KFF's 2026 survey, workers paid $7,471 a year on average toward family coverage, and the average single deductible was $1,955. [[kff]] Price the plan tier you need.",
         "**Base outweighs one-time money.** In the example, A leads by $15,250 in year 1 but only $5,250 in year 2, and if A's bonus pays half, B leads in year 2.",
@@ -530,7 +536,7 @@
       title: "Startup stock options, in plain words",
       why: "It matters only for offers from private companies. Their options can look large on paper, so you need to know how to value them.",
       terms: ["vesting-cliff", "strike-price"],
-      what: "A stock option is the right to buy common shares at a fixed strike price. For an incentive stock option (ISO) the law requires a strike of at least the fair market value on the grant date, which a private company sets with a 409A valuation. [[usc422 cfr409a]] Grants commonly vest over four years with a one-year cliff, and many must be exercised within about 90 days of leaving (common terms reported by Carta, an equity software company, seen here only in summaries). Three months after leaving is also the legal deadline to keep ISO tax treatment. [[usc422]] Private options can't be sold easily, sit behind investors' liquidation preferences, and shrink with each funding round, so value them at zero in the base case.",
+      what: "A stock option is the right to buy common shares at a fixed strike price. For an incentive stock option (ISO) the law requires a strike of at least the fair market value on the grant date, which a private company sets with a 409A valuation. [[usc422 cfr409a]] Private options can't be sold easily, sit behind investors' liquidation preferences, and shrink with each funding round, so value them at zero in the base case.",
       table: {
         head: ["Ask", "Why it matters"],
         rows: [
@@ -542,6 +548,7 @@
         ]
       },
       more: [
+        "**Vesting and leaving.** Grants commonly vest over four years with a one-year cliff, and many must be exercised within about 90 days of leaving (common terms reported by Carta, an equity software company, seen here only in summaries). Three months after leaving is also the legal deadline to keep ISO tax treatment. [[usc422]]",
         "**Cliff.** Nothing vests until the first anniversary; then 25% vests at once, and the rest usually monthly. Leaving at month 11 means leaving with nothing.",
         "**Paper value.** Options times (a price per share minus the strike). At the 409A price on the grant date this is about zero by design. At the last preferred price it is an optimistic upper marker, not a value.",
         "**The cost to keep them when you leave.** Options times the strike, paid inside the window, plus tax: income tax on the spread for non-qualified options (NSOs), or possibly the alternative minimum tax for ISOs. [[irs427]] A window of years instead of 90 days has real value.",
@@ -573,7 +580,7 @@
       title: "Form I-9 and E-Verify",
       why: "Every new hire fills it in, though it rarely needs preparation. Knowing the steps lets you answer an early request for ID copies calmly.",
       terms: ["form-i-9", "e-verify"],
-      what: "Form I-9 is how an employer checks who you are and that you may work in the US. You complete Section 1 by your first day of paid work, and only after accepting the offer; the employer completes Section 2 within three business days. [[i9_s1 i9_s2]] A List A document proves both identity and permission to work by itself: for example a US passport, a green card (Form I-551) or a work permit card (Form I-766). You choose which documents to show, so an employer may not insist on one of them if you show, for example, a driver's license and an unrestricted Social Security card. [[m274 ier_export]] The current edition of the form is dated 01/20/25. [[uscis_i9]]",
+      what: "Form I-9 is how an employer checks who you are and that you may work in the US. You complete Section 1 by your first day of paid work, and only after accepting the offer; the employer completes Section 2 within three business days. [[i9_s1 i9_s2]] A List A document proves both identity and permission to work by itself: for example a US passport, a green card (Form I-551) or a work permit card (Form I-766). The current edition of the form is dated 01/20/25. [[uscis_i9]]",
       table: {
         head: ["Step", "What happens"],
         rows: [
@@ -584,6 +591,7 @@
         ]
       },
       more: [
+        "**Your choice.** You choose which documents to show, so an employer may not insist on one of them if you show, for example, a driver's license and an unrestricted Social Security card. [[m274 ier_export]]",
         "**Not before the offer.** Form I-9 and E-Verify may not be run before you accept an offer. [[eeoc_cit]] If a recruiter asks early for a copy of your documents, say you'll complete Form I-9 when you start."
       ],
       breaks: [
@@ -610,7 +618,7 @@
       imp: "less",
       title: "What you sign: non-compete and invention clauses",
       why: "Restrictive clauses come in some offer letters, and they can limit your next job or claim your side projects. Virginia's ban on non-competes does not protect everyone.",
-      what: "Offer papers often include a non-compete, a non-solicitation clause, confidentiality, an invention assignment and sometimes arbitration. Virginia bans non-competes for low-wage employees: those who earn less than the state's average weekly wage ($1,507.01 a week in 2026, about $78,365 a year) and, since July 1, 2025, anyone entitled to overtime, whatever the pay. People paid mainly by commission or bonus don't count as low-wage, and since July 1, 2026 the ban also covers licensed health care professionals at any pay. [[va_nc doli_aww]] A salaried mid-level hire above that line can still be bound, if a court finds the terms reasonable. This is general information, not legal advice.",
+      what: "Offer papers often include a non-compete, a non-solicitation clause, confidentiality, an invention assignment and sometimes arbitration. Virginia bans non-competes for low-wage employees: those who earn less than the state's average weekly wage ($1,507.01 a week in 2026, about $78,365 a year) and, since July 1, 2025, anyone entitled to overtime, whatever the pay. A salaried mid-level hire above that line can still be bound, if a court finds the terms reasonable. This is general information, not legal advice.",
       table: {
         head: ["Clause", "What to check"],
         rows: [
@@ -622,6 +630,7 @@
         ]
       },
       more: [
+        "**Who the ban covers.** People paid mainly by commission or bonus don't count as low-wage, and since July 1, 2026 the ban also covers licensed health care professionals at any pay. [[va_nc doli_aww]]",
         "**New in 2026.** A non-compete signed, changed or renewed on or after July 1, 2026 can't be enforced against someone fired without cause, unless the employer pays severance or other money that was disclosed when the clause was signed. [[ml_noncompete]]",
         "**The federal ban is gone.** In September 2025 the FTC dropped its appeals and accepted that its 2024 nationwide ban was set aside, and in February 2026 it took the rule out of the federal regulations. It now acts case by case, for example against one employer's non-competes in April 2026. [[ftc_nc ftc_nc_page]]",
         "**No Virginia law on invention clauses was found.** California limits what an invention assignment may claim. This review found no such rule in Virginia's employee protection laws, so the contract wording decides what the employer owns."

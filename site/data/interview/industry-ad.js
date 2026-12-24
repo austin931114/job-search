@@ -81,7 +81,7 @@
       title: "How adtech makes money: fees, quality and CTV",
       terms: ["dsp", "ecpm", "reporting-discrepancy", "reconciliation", "join-fan-out"],
       see: "bi#t-reconcile",
-      what: "Every company between advertiser and publisher keeps a fee, so the publisher gets much less than the advertiser paid. The money runs back along the chain: the advertiser pays its agency and DSP, the DSP pays the SSP, and the SSP pays the publisher, each keeping its cut. Know two or three numbers: how much the middle keeps, how much spend reaches a quality impression, and what connected TV (CTV, streaming watched on a TV) costs. How one ad is sold, shown and counted is in the subject \"Ad tech: the auction, the impression and two counts that disagree\"; this topic covers who earns what.",
+      what: "Every company between advertiser and publisher keeps a fee, so the publisher gets much less than the advertiser paid. Know two or three numbers: how much the middle keeps, how much spend reaches a quality impression, and what connected TV (CTV, streaming watched on a TV) costs. How one ad is sold, shown and counted is in the subject \"Ad tech: the auction, the impression and two counts that disagree\"; this topic covers who earns what.",
       why: "8 employers are in this group: OpenX, Freestar, Confiant, FreeWheel, Productsup, Launchmetrics, Bold Orange and BaubleBar. Their postings name SQL (6), AI tools (5) and discrepancies or reconciliation (4), and none names CPM, page RPM or viewability [[count]]. Each employer's row is More important for its own interview.",
       table: {
         head: ["Metric", "Formula or meaning", "A real number with its date"],
@@ -96,6 +96,7 @@
         ]
       },
       more: [
+        "**The money runs back along the chain.** The advertiser pays its agency and DSP, the DSP pays the SSP, and the SSP pays the publisher, each keeping its cut.",
         "**Who keeps what.** In the benchmark of the ANA (Association of National Advertisers), DSP \"other\" costs rose 1 point and SSP fees fell 0.3 points in Q3 2026 [[ad_digiday]]. PPC Land reported DSP fees of about 1 to 2% at Amazon DSP against the 12 to 15% typically associated with The Trade Desk; neither company confirmed them [[ad_ppc_ttd]]. The classic \"how much reaches the publisher\" figure is older and British: in the 2022 study by ISBA (the UK advertisers' body) and PwC, published January 2023, 65% of advertiser spend reached publishers, against 57% in its 2020 study counted the same way, and the \"unknown delta\", spend no one could trace, fell from 17% to 3%. Both figures leave out agency fees, verification and ad serving [[ad_isba]].",
         "**Where the money is.** By the IAB and PwC count for 2025: digital advertising $294.6 billion, up 13.9%; programmatic $162.4 billion, up 20.5%; video including CTV $78 billion, up 25.4%; commerce media, the ads that retailers sell, $63.4 billion [[ad_iab]]. Amazon's ad revenue was $19.64 billion in Q3 2026, up 11%, or 12% without currency changes [[ad_amzn_q3]].",
         "**Data and AI at work.** OpenX asks for BigQuery and Logs Explorer [[ad_openx_job]]; Freestar for payout and invoice reconciliation [[ad_freestar_job]]. 5 of the 8 postings ask for AI skills [[count]], and Freestar wants AI output checked before any number is shared.",

@@ -206,7 +206,7 @@
       imp: "more",
       title: "A phone as a second camera",
       terms: ["second-camera", "proctoring"],
-      what: "Some proctored tests ask for your phone as a second camera. It goes on a stand or a shelf, often off to one side, and films you, your keyboard and your screen, which the webcam can't see. It runs in the phone's browser with no app to install, and you pair it by scanning a QR code, the square barcode on the test screen, or by opening the same test link on the phone [[talview_2cam mettl_dual testlify_2cam]]. BJAK's candidates describe a phone camera on the keyboard and monitor while they share their screen (candidate reports, date not shown) [[bjak_card]]. TestGorilla, which those reports name, describes only webcam snapshots in its guide for candidates [[tg_equip]], so look for the phone steps in BJAK's invitation.",
+      what: "Some proctored tests ask for your phone as a second camera. It goes on a stand or a shelf, often off to one side, and films you, your keyboard and your screen, which the webcam can't see. It runs in the phone's browser with no app to install, and you pair it by scanning a QR code, the square barcode on the test screen, or by opening the same test link on the phone [[talview_2cam mettl_dual testlify_2cam]].",
       table: {
         head: ["Vendor", "Pairing", "Where the phone goes", "If it fails"],
         rows: [
@@ -216,6 +216,9 @@
         ]
       },
       why: "BJAK's first step is the test, and its candidates describe this setup [[bjak_card]]. A test that needs the phone can refuse to start without it, or end the session, so the setup is part of passing [[testlify_2cam talview_2cam]]. No other employer card in your tracker mentions one.",
+      more: [
+        "**At BJAK.** BJAK's candidates describe a phone camera on the keyboard and monitor while they share their screen (candidate reports, date not shown) [[bjak_card]]. TestGorilla, which those reports name, describes only webcam snapshots in its guide for candidates [[tg_equip]], so look for the phone steps in BJAK's invitation."
+      ],
       breaks: [
         "Holding the phone, or moving it once the test has started. [[talview_2cam testlify_2cam]]",
         "The phone locking its screen, a call or a notification taking over, or the battery running out. [[talview_2cam testlify_2cam]]",

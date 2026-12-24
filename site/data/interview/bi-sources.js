@@ -87,13 +87,15 @@ window.INTERVIEW = window.INTERVIEW || {};
       "j-baseten": { g: JOB, t: "Baseten posting: Analytics Engineer (Dec 11, 2026)", u: "https://jobs.ashbyhq.com/baseten/ee81ef97-b9b6-480c-ab01-4952150b264e" },
       "j-toast": { g: JOB, t: "Toast posting: Senior Analytics Engineer, Product Analytics (Dec 18, 2026)", u: "https://builtin.com/job/senior-analytics-engineer-product-analytics/13775226" },
       "j-navyfed": { g: JOB, t: "Navy Federal posting: Senior Business Intelligence Analyst (Dec 9, 2026)", u: "https://fa-etbx-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/32440" },
-      // Hiring managers, interviewed on one coach's blog
-      "i-vercel": { g: MAN, t: "Interview, former Vercel manager: Inside the Data Interview: Estelle, ex-Vercel (Apr 8, 2026)", u: "https://getthedataoffer.substack.com/p/inside-the-data-interview-estelle" },
-      "i-trustwill": { g: MAN, t: "Interview, Trust & Will manager: Inside the Data Interview: Tim Frazer (Aug 7, 2026)", u: "https://getthedataoffer.substack.com/p/inside-the-data-interview-tim-frazer" },
-      "i-dbtlabs": { g: MAN, t: "Interview, dbt Labs manager: Inside the Data Interview: Brandon at dbt Labs (Mar 25, 2026)", u: "https://getthedataoffer.substack.com/p/inside-the-data-interview-brandon" },
-      "i-gldn": { g: MAN, t: "Interview, GLDN head of data: Inside the Data Interview: Eric Tucker (Aug 10, 2026)", u: "https://getthedataoffer.substack.com/p/inside-the-data-interview-eric-tucker" },
-      "i-tulski": { g: MAN, t: "Interview, former Meta manager: Inside the Data Interview: Slawomir Tulski (Aug 17, 2026)", u: "https://getthedataoffer.substack.com/p/inside-the-data-interview-slawomir" },
-      "i-meir": { g: MAN, t: "Interview, former Meta director: Data interviews secrets revealed with Shachar Meir (Oct 2, 2026)", u: "https://getthedataoffer.substack.com/p/data-interviews-secrets-revealed" },
+      // Hiring managers, interviewed on one coach's blog. Where an interview's own address names the guest, the link goes to
+      // the blog's archive, which lists it under its date. The date after the # keeps these addresses apart: subject.html
+      // counts a source by its address.
+      "i-vercel": { g: MAN, t: "Interview, former Vercel manager: Inside the Data Interview, with a former senior analytics engineering manager (Apr 8, 2026)", u: "https://getthedataoffer.substack.com/archive#interview-2026-04-08" },
+      "i-trustwill": { g: MAN, t: "Interview, Trust & Will manager: Inside the Data Interview, with the director of data and analytics (Aug 7, 2026)", u: "https://getthedataoffer.substack.com/archive#interview-2026-08-07" },
+      "i-dbtlabs": { g: MAN, t: "Interview, dbt Labs manager: Inside the Data Interview, with a senior data engineering manager (Mar 25, 2026)", u: "https://getthedataoffer.substack.com/archive#interview-2026-03-25" },
+      "i-gldn": { g: MAN, t: "Interview, GLDN head of data: Inside the Data Interview, with the head of data and analytics (Aug 10, 2026)", u: "https://getthedataoffer.substack.com/archive#interview-2026-08-10" },
+      "i-metamgr": { g: MAN, t: "Interview, former Meta manager: Inside the Data Interview, with a former data engineering manager (Aug 17, 2026)", u: "https://getthedataoffer.substack.com/archive#interview-2026-08-17" },
+      "i-metadir": { g: MAN, t: "Interview, former Meta director: Data interviews secrets revealed, with a former director of data engineering (Oct 2, 2026)", u: "https://getthedataoffer.substack.com/p/data-interviews-secrets-revealed" },
       // Candidate reports, one person each
       "c-coinbase": { g: CAND, t: "Blind, Coinbase: Senior analytics engineer final round thread (Jul 25, 2026)", u: "https://www.teamblind.com/post/coinbase-final-11-interviews-senior-analytics-engineer-role-gxrds7o5" },
       "c-amzn-blind": { g: CAND, t: "Blind, Amazon BI engineer: BI engineer L5 interview, 2025 (one commenter says they reported the post as spam) (Sep 14, 2025)", u: "https://www.teamblind.com/post/amazon-business-intelligence-engineer-bie-l5-interview-2025-jdr2idmd" },
