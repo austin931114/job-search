@@ -600,7 +600,7 @@ window.GUIDE = (window.GUIDE || []).concat([
           "**Score every call automatically** with a written rubric: qualified correctly, transferred to the right team, required phrases said (such as disclosures), facts correct, sentiment, handle time.",
           "**Listen to a planned sample,** not a random handful: every call with a failed transfer, a long silence, a caller asking twice for a person or negative sentiment, plus a random set per intent to check the automatic scores.",
           "**Calibrate.** Two reviewers score the same calls; where they disagree, fix the rubric before you trust the numbers. The subject \"Does the AI work? Test sets and graders\" covers checking graders.",
-          "**Compare versions fairly.** When you test a new prompt, split callers at random, fix the measure in advance (qualified-transfer rate, repeat calls), and run long enough to cover every weekday. The subject \"Statistics and experiments\" covers the test design.",
+          "**Compare versions fairly.** When you test a new prompt, split callers at random, fix the measure in advance (qualified-transfer rate, repeat calls), and run long enough to cover every weekday. The subject \"A/B tests: design, pitfalls and the readout\" covers the test design.",
           "**When transfers drop, check in order:** did the prompt or the qualifying rules change, did the target queue's hours or staffing change, did the transfer itself fail (busy, no answer, SIP errors), or did the mix of callers change? Split by day, intent and agent version."
         ]
       },
@@ -864,7 +864,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "h": "Deep dive: more follow-up questions",
         "tier": "less",
         "ul": [
-          "**A new local number cannot text US customers. Why?** It is not linked to an approved 10DLC campaign. The case \"A third of the texts never arrive (Twilio)\" in the subject \"Mobile apps\" walks through the error this causes."
+          "**A new local number cannot text US customers. Why?** It is not linked to an approved 10DLC campaign. The case \"A third of the texts never arrive (Twilio)\" in the subject \"When a mobile app fails\" walks through the error this causes."
         ]
       },
       {
@@ -1601,7 +1601,7 @@ window.GUIDE = (window.GUIDE || []).concat([
           "**Pick the evaluation by the question:** process (is it delivered as planned?), outcome (did results move toward the goal?), impact (did the program cause it, compared with a similar group without it?).",
           "**PDSA tests a change small first:** one team, one shift or two weeks, with a prediction written before the test and a measure read after it, then adopt, adapt or drop the change.",
           "**The state contract sets measures:** each Virginia Community Services Board signs a performance contract with the state behavioral health agency that must hold specific, measurable performance measures and report services, costs and people served.",
-          "**Small counts need care:** a monthly rate built from 12 people swings by chance, so show counts with rates, compare longer periods, and hide very small cells, as \"Public sector data\" explains."
+          "**Small counts need care:** a monthly rate built from 12 people swings by chance, so show counts with rates, compare longer periods, and hide very small cells, as \"Public sector data: rates, privacy and small counts\" explains."
         ]
       },
       {
@@ -4643,6 +4643,807 @@ window.GUIDE = (window.GUIDE || []).concat([
         "title": "OpenAI developers: Commerce documentation (combined)",
         "url": "https://developers.openai.com/commerce/llms-full.txt",
         "why": "Feed guide asks for stable item_id values (read 2026-12-23)."
+      }
+    ]
+  },
+  {
+    "id": "gi-ec-xslt",
+    "title": "XSLT and XPath: turn one product feed into another",
+    "roles": [
+      "solutions"
+    ],
+    "imp": {
+      "solutions": "more"
+    },
+    "topics": [
+      "commerce",
+      "industry"
+    ],
+    "order": 95,
+    "from": "research/52-gaps-industries-2026-12-23.md",
+    "sub": "Lets you write and check a small transform that turns a client's product XML into a channel's format, as a delivery consultant at Productsup does.",
+    "blocks": [
+      {
+        "part": "short",
+        "h": "Short answer",
+        "tier": "more",
+        "ask": "What is XSLT, and how would you use it to turn a client's product file into a channel's feed?",
+        "p": "XSLT is a language that turns one XML document into another XML document, a CSV or plain text. I write one rule for each kind of node, not one loop over rows. XPath is the part that picks the nodes, such as `product[price > 100]`. For a product feed, one rule writes an item for each product, and small rules map each field. Then I check the output against the input before it goes live."
+      },
+      {
+        "part": "points",
+        "h": "Key points",
+        "tier": "more",
+        "ul": [
+          "**A rule for each node:** a template says what to write when its pattern matches, and `apply-templates` sends the children to their own rules.",
+          "**XPath picks the nodes:** `/catalog/product` is a path, `@sku` is an attribute, `[price > 100]` is a filter, and a path starts from the current node.",
+          "**Namespaces:** Google's fields are in the `g:` namespace, and a path without that prefix finds nothing and gives no error.",
+          "**Versions:** libxslt runs 1.0 and Saxon runs 3.0, so ask which engine runs the stylesheet before you use grouping, `replace()` or dates.",
+          "**Check before it goes live:** count products in and out, compare one record by hand, test an empty value and an `&`, and compare with the old output."
+        ]
+      },
+      {
+        "part": "who",
+        "h": "Who asks this",
+        "tier": "more",
+        "p": "Most likely the hiring manager for a delivery, implementation or integration job. Productsup's Delivery Consultant posting of 2026-12-22 asks for familiarity with XSLT, or for the aptitude to pick it up quickly. No interview report for that job was found, so prepare for a question and for a small file to transform."
+      },
+      {
+        "part": "followups",
+        "h": "Follow-up questions",
+        "tier": "more",
+        "ul": [
+          "**A path returns nothing. What do you check first?** The namespace, because that fault gives no error. Then the spelling, the capital letters, and the current node that the path starts from.",
+          "**Which version of XSLT would you write?** I ask which engine runs it. If nobody knows, I write 1.0, because both libxslt and Saxon can run that.",
+          "**How do you double-check a mapping before it goes live?** I count products in and out, compare one record by hand, test an empty value and an `&`, and compare the old output with the new one.",
+          "**An export fails with \"XSL Transformation Failed\". What now?** Productsup's help names two causes: the XML structure changed, or the XSLT is invalid. I compare the stylesheet with today's XML.",
+          "**What XSLT have you written, and how would you learn more this week?** If none in production, say so first. Name the small transform you built and how you checked it. Then name the next step: reading one of the team's stylesheets."
+        ]
+      },
+      {
+        "part": "trap",
+        "h": "Trap",
+        "tier": "more",
+        "trap": "Wrong: `//price` finds nothing, so the client's file has no prices. Right: a name without a prefix means no namespace. Declare the file's namespace in the stylesheet with a prefix, and use that prefix in the path."
+      },
+      {
+        "part": "trap",
+        "h": "Trap",
+        "tier": "more",
+        "trap": "Wrong: `test=\"price\"` proves that the product has a price. Right: it is true for any `price` element, even an empty one. Test `normalize-space(price)`, which is false when there is no text."
+      },
+      {
+        "part": "trap",
+        "h": "Trap",
+        "tier": "more",
+        "trap": "Wrong: set a variable inside `choose` and read it later, as in Python. Right: it ends with the element that holds it, and it can't be changed. Put the whole `choose` inside one `variable`."
+      },
+      {
+        "part": "trap",
+        "h": "Trap",
+        "tier": "more",
+        "trap": "Wrong: `version=\"2.0\"` at the top lets any engine run `for-each-group`. Right: the engine decides. In a test, `xsltproc` printed a warning, left out every group and still ended with exit code 0."
+      },
+      {
+        "part": "deep",
+        "h": "Deep dive: what it is",
+        "tier": "less",
+        "p": "XSLT (Extensible Stylesheet Language Transformations) is a language for turning one XML document into another document. The result can be XML, HTML or plain text, such as a CSV. An engine reads two files: the input and your stylesheet. It writes a new document and never changes the input. The stylesheet is XML too. XPath is the smaller language inside it, which picks nodes and computes values. A node is one piece of the file: an element, an attribute, a piece of text or a comment. If you write Python, the order of work is what feels new. A script loops over rows and builds each output line. A stylesheet is a list of rules, and each rule says what to write when the engine meets a certain kind of node."
+      },
+      {
+        "part": "deep",
+        "h": "Deep dive: what you know from Python and SQL, in XSLT 1.0",
+        "tier": "less",
+        "table": {
+          "head": [
+            "You know",
+            "In XSLT 1.0",
+            "Watch out"
+          ],
+          "rows": [
+            [
+              "`for row in rows`",
+              "A template with `match=\"product\"`, or `xsl:for-each`",
+              "Templates are the usual style; a loop is fine for a flat list"
+            ],
+            [
+              "`row[\"price\"]`",
+              "`<xsl:value-of select=\"price\"/>`",
+              "The path starts from the current node"
+            ],
+            [
+              "`f\"{price:.2f} USD\"`",
+              "`concat(format-number(price, '0.00'), ' USD')`",
+              "Text that is not a number becomes `NaN`"
+            ],
+            [
+              "`if`, `elif`, `else`",
+              "`xsl:choose` with `xsl:when` and `xsl:otherwise`",
+              "`xsl:if` exists too, but it has no else"
+            ],
+            [
+              "`label = \"new\"`",
+              "`<xsl:variable name=\"label\" select=\"'new'\"/>`",
+              "Read it as `$label`; it can't be changed, and text needs its own quotes"
+            ],
+            [
+              "`def money(amount)`",
+              "`<xsl:template name=\"money\">`, run by `xsl:call-template`",
+              "The argument is an `xsl:param`, filled by `xsl:with-param`"
+            ],
+            [
+              "A command-line argument",
+              "An `xsl:param` at the top of the stylesheet",
+              "`xsltproc --stringparam` fills it"
+            ],
+            [
+              "`WHERE price < 100`",
+              "`product[price &lt; 100]`",
+              "Write `<` as `&lt;`, because the stylesheet is XML; `>` is fine"
+            ],
+            [
+              "`COUNT(*)`, `SUM(price)`",
+              "`count(//product)`, `sum(//price)`",
+              "One bad price turns the whole sum into `NaN`"
+            ],
+            [
+              "`ORDER BY price`",
+              "`<xsl:sort select=\"price\" data-type=\"number\"/>`",
+              "Without `data-type` it sorts as text, so 129.99 comes before 18"
+            ],
+            [
+              "`GROUP BY brand`",
+              "`xsl:key` with `generate-id()`",
+              "2.0 has `xsl:for-each-group`, which is much shorter"
+            ]
+          ]
+        }
+      },
+      {
+        "part": "deep",
+        "h": "Deep dive: why the job needs it",
+        "tier": "less",
+        "p": "Productsup's posting of 2026-12-22 lists XSLT transformations next to new channel setups, channel maintenance and mapping tasks. Its help pages show two places for a stylesheet. On import, the setting \"Transform XML with XSLT\" changes a client's XML before the platform reads it. The help names nested product variants as a common use. On export, an XSL template changes the XML file after the platform has written it, for example to rename or restructure the tags for one channel. The platform takes XSLT 3.0 and older. Its own sample for BMEcat, a catalog format, is marked version 2.0 and starts with the identity template. When a stylesheet fails on export, the error log shows code 10370, \"XSL Transformation Failed\"."
+      },
+      {
+        "part": "deep",
+        "h": "Deep dive: how it works, step by step",
+        "tier": "less",
+        "ol": [
+          "Read: the engine loads the input and the stylesheet as trees of nodes. Both must be well-formed XML, so every tag is closed and a plain `&` is written `&amp;`.",
+          "Start: it begins at the top of the input and looks for a template whose `match` pattern fits.",
+          "Choose: when two templates fit, the more specific one runs. A plain name such as `color` has priority 0, and a pattern with a condition has 0.5. In a tie, `xsltproc` takes the last one in the file.",
+          "Write: inside a template, a tag without the `xsl:` prefix goes to the output as it is. An element with the prefix is an instruction.",
+          "Fill in: `<xsl:value-of select=\"price\"/>` writes the text of a node. The path starts at the current node, which is the node that the template matched.",
+          "Go on: `<xsl:apply-templates/>` sends the children to their own templates. With a `select`, only the chosen nodes go.",
+          "Fall back: a node without a template gets a built-in rule, which goes on to its children and writes their text. So an empty stylesheet prints all the text of the file, without the tags.",
+          "Save: `xsl:output` sets the format, which is `xml`, `html` or `text`. For a CSV, choose `text` and write the separators and line breaks yourself."
+        ]
+      },
+      {
+        "part": "deep",
+        "h": "Deep dive: the sample file",
+        "tier": "less",
+        "p": "Most examples below read this file, `products.xml`. It has 4 products and the usual problems: an `&` in a name, extra spaces, prices without 2 decimals, an empty color and an empty barcode. To follow along on a Mac, save it in a folder and open Terminal there. macOS has both tools built in: `xmllint` tests a path, and `xsltproc` runs a stylesheet."
+      },
+      {
+        "part": "deep",
+        "tier": "less",
+        "code": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<catalog currency=\"USD\">\n  <product sku=\"A100\">\n    <name>Linen Shirt</name>\n    <details>Light shirt for summer.</details>\n    <price>45</price><stock>yes</stock><group>shirts</group>\n    <brand>Northfield</brand><barcode>614141000012</barcode>\n    <color>Blue</color>\n  </product>\n  <product sku=\"A200\">\n    <name>Salt &amp; Pepper Set</name>\n    <details>Two oak shakers.</details>\n    <price>12.5</price><stock>no</stock><group>kitchen</group>\n    <brand>Harbor</brand><barcode>614141000029</barcode>\n    <color/>\n  </product>\n  <product sku=\"A300\">\n    <name>  Rain   Jacket </name>\n    <details>Waterproof, with a hood.</details>\n    <price>129.99</price><stock>yes</stock><group>jackets</group>\n    <brand>Northfield</brand><barcode>614141000036</barcode>\n    <color>Black</color>\n  </product>\n  <product sku=\"A400\">\n    <name>Name Mug</name>\n    <details>Mug with a printed name.</details>\n    <price>18</price><stock>yes</stock><group>gifts</group>\n    <brand>Harbor</brand><barcode/>\n    <color>White</color>\n  </product>\n</catalog>"
+      },
+      {
+        "part": "deep",
+        "h": "Deep dive: XPath paths, tried on the sample file",
+        "tier": "less",
+        "table": {
+          "head": [
+            "Path",
+            "What it picks",
+            "Result"
+          ],
+          "rows": [
+            [
+              "`/catalog/product`",
+              "Products directly under the root element",
+              "4 products"
+            ],
+            [
+              "`//product`",
+              "Products at any depth",
+              "4 products"
+            ],
+            [
+              "`//product/@sku`",
+              "An attribute of each product",
+              "`A100`, `A200`, `A300`, `A400`"
+            ],
+            [
+              "`//product[price > 100]/@sku`",
+              "Only products that pass the filter",
+              "`A300`"
+            ],
+            [
+              "`//product[@sku = 'A200']/price`",
+              "A filter on an attribute, then down to a child",
+              "`12.5`"
+            ],
+            [
+              "`//product[1]/@sku`",
+              "The first product inside each parent",
+              "`A100`"
+            ],
+            [
+              "`//product[last()]/@sku`",
+              "The last product inside each parent",
+              "`A400`"
+            ],
+            [
+              "`//product[1]/name/text()`",
+              "The text inside an element",
+              "`Linen Shirt`"
+            ],
+            [
+              "`//price[. > 100]/../@sku`",
+              "`.` is the current node, and `..` is its parent",
+              "`A300`"
+            ],
+            [
+              "`//product[not(normalize-space(barcode))]/@sku`",
+              "Products whose barcode is empty or missing",
+              "`A400`"
+            ]
+          ]
+        }
+      },
+      {
+        "part": "deep",
+        "tier": "less",
+        "ul": [
+          "Test a path alone before you put it in a stylesheet: `xmllint --xpath \"//product[price > 100]/@sku\" products.xml`.",
+          "A path that starts with `/` or `//` starts at the top of the file again, even inside a loop. In the rule for `product`, write `name`, not `//name`.",
+          "The part in square brackets is called a predicate. `[1]` counts inside each parent, so `//product[1]` can return many products. `(//product)[1]` returns one.",
+          "When a path picks several nodes, `value-of` in 1.0 writes only the first one."
+        ]
+      },
+      {
+        "part": "deep",
+        "h": "Deep dive: the XPath functions used most",
+        "tier": "less",
+        "table": {
+          "head": [
+            "Use",
+            "Example",
+            "Result"
+          ],
+          "rows": [
+            [
+              "Join text",
+              "`concat('45.00', ' ', 'USD')`",
+              "`45.00 USD`"
+            ],
+            [
+              "Cut at a separator",
+              "`substring-before('45.00 USD', ' ')`",
+              "`45.00`; without the separator the result is empty"
+            ],
+            [
+              "Remove extra spaces",
+              "`normalize-space(name)` on `A300`",
+              "`Rain Jacket`"
+            ],
+            [
+              "Swap single characters",
+              "`translate('12,50', ',', '.')`",
+              "`12.50`; it can't replace whole words"
+            ],
+            [
+              "Format a number",
+              "`format-number(45, '0.00')`",
+              "`45.00`; it belongs to XSLT, so `xmllint` does not know it"
+            ],
+            [
+              "Look for text",
+              "`contains('Linen Shirt', 'shirt')`",
+              "`false`, because capital letters count"
+            ],
+            [
+              "Count nodes",
+              "`count(//product)`",
+              "`4`"
+            ],
+            [
+              "Add numbers",
+              "`sum(//price)`",
+              "`205.49`"
+            ]
+          ]
+        }
+      },
+      {
+        "part": "deep",
+        "tier": "less",
+        "p": "XPath 2.0 and later add `replace()`, `tokenize()`, `matches()`, `upper-case()`, `lower-case()`, `ends-with()`, `string-join()`, `distinct-values()`, `avg()` and `current-date()`. A 1.0 engine has none of them. `xmllint` stops at the first one with `function replace not found`."
+      },
+      {
+        "part": "deep",
+        "h": "Deep dive: a loop, a sort and a named template in one CSV example",
+        "tier": "less",
+        "p": "XSLT can also write plain text. This stylesheet makes a price list with the cheapest product first. `for-each` is the loop, and `sort` sets its order. `call-template` runs the template named `money`, like a function with one argument. `&#10;` is a line break."
+      },
+      {
+        "part": "deep",
+        "tier": "less",
+        "code": "<xsl:stylesheet version=\"1.0\"\n    xmlns:xsl=\"http://www.w3.org/1999/XSL/Transform\">\n  <xsl:output method=\"text\"/>\n\n  <xsl:template match=\"/catalog\">\n    <xsl:text>sku;name;price&#10;</xsl:text>\n    <xsl:for-each select=\"product\">\n      <xsl:sort select=\"price\" data-type=\"number\"/>\n      <xsl:value-of select=\"concat(@sku, ';', normalize-space(name), ';')\"/>\n      <xsl:call-template name=\"money\">\n        <xsl:with-param name=\"amount\" select=\"price\"/>\n      </xsl:call-template>\n      <xsl:text>&#10;</xsl:text>\n    </xsl:for-each>\n  </xsl:template>\n\n  <xsl:template name=\"money\">\n    <xsl:param name=\"amount\"/>\n    <xsl:value-of select=\"format-number($amount, '0.00')\"/>\n    <xsl:text> USD</xsl:text>\n  </xsl:template>\n</xsl:stylesheet>"
+      },
+      {
+        "part": "deep",
+        "tier": "less",
+        "p": "`xsltproc to-csv.xsl products.xml` writes:"
+      },
+      {
+        "part": "deep",
+        "tier": "less",
+        "code": "sku;name;price\nA200;Salt & Pepper Set;12.50 USD\nA400;Name Mug;18.00 USD\nA100;Linen Shirt;45.00 USD\nA300;Rain Jacket;129.99 USD"
+      },
+      {
+        "part": "deep",
+        "h": "Deep dive: the identity template",
+        "tier": "less",
+        "p": "Many tasks change one thing and keep the rest: drop a field, rename a tag or fix a value. For those, start with the identity template. It copies every node and every attribute as it is. Then add one small template for each change. It runs in place of the copy, because its pattern is more specific."
+      },
+      {
+        "part": "deep",
+        "tier": "less",
+        "code": "<xsl:stylesheet version=\"1.0\"\n    xmlns:xsl=\"http://www.w3.org/1999/XSL/Transform\">\n\n  <!-- Copy every attribute and node as it is -->\n  <xsl:template match=\"@*|node()\">\n    <xsl:copy>\n      <xsl:apply-templates select=\"@*|node()\"/>\n    </xsl:copy>\n  </xsl:template>\n\n  <!-- Then one small rule for each change -->\n  <xsl:template match=\"details\"/>\n  <xsl:template match=\"name\">\n    <title><xsl:apply-templates/></title>\n  </xsl:template>\n</xsl:stylesheet>"
+      },
+      {
+        "part": "deep",
+        "tier": "less",
+        "p": "On the sample file this drops every `details` element, renames `name` to `title` and keeps everything else. Without the identity template, the built-in rules would keep only the text and lose every other tag. In XSLT 3.0 one line does the same job: `<xsl:mode on-no-match=\"shallow-copy\"/>`. That line was not run here, because it needs a 3.0 engine."
+      },
+      {
+        "part": "deep",
+        "h": "Deep dive: namespaces and the g: prefix",
+        "tier": "less",
+        "p": "A namespace is an address that keeps names apart, so Google's `price` is not the same name as a client's `price`. It looks like a web address, but it is only a name. A Google Shopping file declares it once, as `xmlns:g=\"http://base.google.com/ns/1.0\"`, and then writes `g:price`. In XPath 1.0 a name without a prefix means no namespace. So `//price` finds nothing in that file, and no error tells you. This small stylesheet shows it:"
+      },
+      {
+        "part": "deep",
+        "tier": "less",
+        "code": "<xsl:stylesheet version=\"1.0\"\n    xmlns:xsl=\"http://www.w3.org/1999/XSL/Transform\"\n    xmlns:g=\"http://base.google.com/ns/1.0\">\n  <xsl:output method=\"text\"/>\n  <xsl:template match=\"/\">\n    <xsl:value-of select=\"count(//price)\"/>\n    <xsl:text> without the prefix, </xsl:text>\n    <xsl:value-of select=\"count(//g:price)\"/>\n    <xsl:text> with it&#10;</xsl:text>\n  </xsl:template>\n</xsl:stylesheet>"
+      },
+      {
+        "part": "deep",
+        "tier": "less",
+        "ul": [
+          "On the feed from the worked example it prints `0 without the prefix, 4 with it`.",
+          "The address must match letter by letter. With `https` in place of `http`, both counts were 0, again without an error.",
+          "The prefix is your choice. `shop:price` also found 4 when `xmlns:shop` had the same address.",
+          "A prefix that the stylesheet does not declare stops the run with `Undefined namespace prefix`.",
+          "Some files declare a namespace without a prefix, such as `<catalog xmlns=\"http://shop.example.com/ns\">`. Your path still needs one: declare `xmlns:s` with that address and write `//s:product`.",
+          "An attribute without a prefix is in no namespace, so `@sku` works as it is.",
+          "The prefix matters in your output too. Google ignores one of its attributes when the tag has no `g:`.",
+          "To see what a file holds, try `//*[local-name()='price']`. It finds the name in any namespace, so keep it for checks.",
+          "From 2.0, `xpath-default-namespace` sets the namespace for names without a prefix. It was not run here."
+        ]
+      },
+      {
+        "part": "deep",
+        "h": "Deep dive: version 1.0 against 2.0 and 3.0",
+        "tier": "less",
+        "p": "The engine decides what you can use, not the version written in the stylesheet. libxslt runs 1.0 with some extensions. It is the engine in `xsltproc`, in Python's lxml and in PHP's XSL extension. Microsoft's .NET class `XslCompiledTransform` supports 1.0 too. Saxon runs 3.0, and it also runs 2.0 and 1.0 stylesheets. In the table, the code in the 1.0 column was run with `xsltproc`. The last column comes from the W3C and Saxon pages and was not run."
+      },
+      {
+        "part": "deep",
+        "tier": "less",
+        "table": {
+          "head": [
+            "Task",
+            "In 1.0",
+            "In 2.0 or 3.0"
+          ],
+          "rows": [
+            [
+              "Group products by brand",
+              "`xsl:key` with `generate-id()`",
+              "`xsl:for-each-group` (2.0)"
+            ],
+            [
+              "Replace a word",
+              "`str:replace()`, an extension in libxslt",
+              "`replace()` (2.0)"
+            ],
+            [
+              "Split `red,blue`",
+              "`str:tokenize()`, an extension in libxslt",
+              "`tokenize()` (2.0)"
+            ],
+            [
+              "Format a date",
+              "`substring()` and `concat()`",
+              "`format-date()` (2.0)"
+            ],
+            [
+              "Change to capital letters",
+              "`translate()` with both alphabets",
+              "`upper-case()` (2.0)"
+            ],
+            [
+              "Write all 3 images of a product",
+              "`xsl:for-each`; `value-of` writes only the first",
+              "`value-of` writes all, with a space between (2.0)"
+            ],
+            [
+              "Copy whatever has no rule",
+              "The identity template",
+              "`xsl:mode` with `shallow-copy` (3.0)"
+            ],
+            [
+              "Write several files in one run",
+              "Not in the standard",
+              "`xsl:result-document` (2.0)"
+            ],
+            [
+              "Read JSON",
+              "Not in the standard",
+              "`json-to-xml()` (3.0)"
+            ]
+          ]
+        }
+      },
+      {
+        "part": "deep",
+        "h": "Deep dive: grouping in 1.0, to recognize when you see it",
+        "tier": "less",
+        "p": "Old stylesheets group with a trick called the Muenchian method. A key indexes the products by brand. The loop keeps a product only if it is the first one in its brand's list. The braces in `name=\"{brand}\"` write a value into an attribute."
+      },
+      {
+        "part": "deep",
+        "tier": "less",
+        "code": "<xsl:stylesheet version=\"1.0\"\n    xmlns:xsl=\"http://www.w3.org/1999/XSL/Transform\">\n  <xsl:output indent=\"yes\"/>\n  <xsl:key name=\"by-brand\" match=\"product\" use=\"brand\"/>\n\n  <xsl:template match=\"/catalog\">\n    <brands>\n      <!-- Keep a product only if it is the first of its brand -->\n      <xsl:for-each select=\"product[generate-id() =\n                            generate-id(key('by-brand', brand)[1])]\">\n        <brand name=\"{brand}\"\n               products=\"{count(key('by-brand', brand))}\"/>\n      </xsl:for-each>\n    </brands>\n  </xsl:template>\n</xsl:stylesheet>"
+      },
+      {
+        "part": "deep",
+        "tier": "less",
+        "p": "On the sample file it writes:"
+      },
+      {
+        "part": "deep",
+        "tier": "less",
+        "code": "<brands>\n  <brand name=\"Northfield\" products=\"2\"/>\n  <brand name=\"Harbor\" products=\"2\"/>\n</brands>"
+      },
+      {
+        "part": "deep",
+        "h": "Deep dive: a worked example: 4 products into a Google Shopping style feed",
+        "tier": "less",
+        "p": "The input is the sample file. The rules: write each price with 2 decimals and the currency. Map `yes` to `in_stock` and anything else to `out_of_stock`. Map the shop's groups to Google's category numbers: 212 is Shirts & Tops, 5598 is Coats & Jackets, and 676 is Salt & Pepper Shakers. Leave empty fields out. Flag a product without a GTIN, so that a person looks at it. Save this as `to-google.xsl`:"
+      },
+      {
+        "part": "deep",
+        "tier": "less",
+        "code": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xsl:stylesheet version=\"1.0\"\n    xmlns:xsl=\"http://www.w3.org/1999/XSL/Transform\"\n    xmlns:g=\"http://base.google.com/ns/1.0\">\n  <xsl:output method=\"xml\" encoding=\"UTF-8\" indent=\"yes\"/>\n  <xsl:param name=\"site\" select=\"'https://shop.example.com'\"/>\n\n  <!-- 1. The frame, written once -->\n  <xsl:template match=\"/catalog\">\n    <rss version=\"2.0\">\n      <channel>\n        <title>Example shop</title>\n        <link><xsl:value-of select=\"$site\"/></link>\n        <description>Product feed</description>\n        <xsl:apply-templates select=\"product\"/>\n      </channel>\n    </rss>\n  </xsl:template>\n\n  <!-- 2. One item per product -->\n  <xsl:template match=\"product\">\n    <xsl:variable name=\"category\">\n      <xsl:choose>\n        <xsl:when test=\"group = 'shirts'\">212</xsl:when>\n        <xsl:when test=\"group = 'jackets'\">5598</xsl:when>\n        <xsl:when test=\"group = 'kitchen'\">676</xsl:when>\n      </xsl:choose>\n    </xsl:variable>\n    <item>\n      <g:id><xsl:value-of select=\"@sku\"/></g:id>\n      <g:link>\n        <xsl:value-of select=\"concat($site, '/p/', @sku)\"/>\n      </g:link>\n      <g:image_link>\n        <xsl:value-of select=\"concat($site, '/img/', @sku, '.jpg')\"/>\n      </g:image_link>\n      <xsl:apply-templates select=\"name | details | price | stock\"/>\n      <xsl:apply-templates select=\"brand | barcode | color\"/>\n      <xsl:if test=\"$category != ''\">\n        <g:google_product_category>\n          <xsl:value-of select=\"$category\"/>\n        </g:google_product_category>\n      </xsl:if>\n      <xsl:if test=\"not(normalize-space(barcode))\">\n        <xsl:comment> CHECK: no GTIN </xsl:comment>\n      </xsl:if>\n    </item>\n  </xsl:template>\n\n  <!-- 3. One rule per field -->\n  <xsl:template match=\"name\">\n    <g:title><xsl:value-of select=\"normalize-space(.)\"/></g:title>\n  </xsl:template>\n  <xsl:template match=\"details\">\n    <g:description><xsl:value-of select=\".\"/></g:description>\n  </xsl:template>\n  <xsl:template match=\"price\">\n    <g:price>\n      <xsl:value-of select=\"format-number(., '0.00')\"/>\n      <xsl:text> </xsl:text>\n      <xsl:value-of select=\"/catalog/@currency\"/>\n    </g:price>\n  </xsl:template>\n  <xsl:template match=\"stock\">\n    <g:availability>\n      <xsl:choose>\n        <xsl:when test=\". = 'yes'\">in_stock</xsl:when>\n        <xsl:otherwise>out_of_stock</xsl:otherwise>\n      </xsl:choose>\n    </g:availability>\n  </xsl:template>\n  <xsl:template match=\"brand\">\n    <g:brand><xsl:value-of select=\".\"/></g:brand>\n  </xsl:template>\n  <xsl:template match=\"barcode\">\n    <g:gtin><xsl:value-of select=\".\"/></g:gtin>\n  </xsl:template>\n  <xsl:template match=\"color\">\n    <g:color><xsl:value-of select=\".\"/></g:color>\n  </xsl:template>\n\n  <!-- 4. An empty field writes nothing -->\n  <xsl:template match=\"product/*[not(normalize-space(.))]\"/>\n</xsl:stylesheet>"
+      },
+      {
+        "part": "deep",
+        "tier": "less",
+        "p": "Run `xsltproc to-google.xsl products.xml > feed.xml`. The output is:"
+      },
+      {
+        "part": "deep",
+        "tier": "less",
+        "code": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<rss xmlns:g=\"http://base.google.com/ns/1.0\" version=\"2.0\">\n  <channel>\n    <title>Example shop</title>\n    <link>https://shop.example.com</link>\n    <description>Product feed</description>\n    <item>\n      <g:id>A100</g:id>\n      <g:link>https://shop.example.com/p/A100</g:link>\n      <g:image_link>https://shop.example.com/img/A100.jpg</g:image_link>\n      <g:title>Linen Shirt</g:title>\n      <g:description>Light shirt for summer.</g:description>\n      <g:price>45.00 USD</g:price>\n      <g:availability>in_stock</g:availability>\n      <g:brand>Northfield</g:brand>\n      <g:gtin>614141000012</g:gtin>\n      <g:color>Blue</g:color>\n      <g:google_product_category>212</g:google_product_category>\n    </item>\n    <item>\n      <g:id>A200</g:id>\n      <g:link>https://shop.example.com/p/A200</g:link>\n      <g:image_link>https://shop.example.com/img/A200.jpg</g:image_link>\n      <g:title>Salt &amp; Pepper Set</g:title>\n      <g:description>Two oak shakers.</g:description>\n      <g:price>12.50 USD</g:price>\n      <g:availability>out_of_stock</g:availability>\n      <g:brand>Harbor</g:brand>\n      <g:gtin>614141000029</g:gtin>\n      <g:google_product_category>676</g:google_product_category>\n    </item>\n    <item>\n      <g:id>A300</g:id>\n      <g:link>https://shop.example.com/p/A300</g:link>\n      <g:image_link>https://shop.example.com/img/A300.jpg</g:image_link>\n      <g:title>Rain Jacket</g:title>\n      <g:description>Waterproof, with a hood.</g:description>\n      <g:price>129.99 USD</g:price>\n      <g:availability>in_stock</g:availability>\n      <g:brand>Northfield</g:brand>\n      <g:gtin>614141000036</g:gtin>\n      <g:color>Black</g:color>\n      <g:google_product_category>5598</g:google_product_category>\n    </item>\n    <item>\n      <g:id>A400</g:id>\n      <g:link>https://shop.example.com/p/A400</g:link>\n      <g:image_link>https://shop.example.com/img/A400.jpg</g:image_link>\n      <g:title>Name Mug</g:title>\n      <g:description>Mug with a printed name.</g:description>\n      <g:price>18.00 USD</g:price>\n      <g:availability>in_stock</g:availability>\n      <g:brand>Harbor</g:brand>\n      <g:color>White</g:color>\n      <!-- CHECK: no GTIN -->\n    </item>\n  </channel>\n</rss>"
+      },
+      {
+        "part": "deep",
+        "tier": "less",
+        "ul": [
+          "The last template matches any empty field. Its pattern has a condition, so it wins over the plain `color` and `barcode` templates. That is why `A200` has no color and `A400` has no GTIN.",
+          "The engine wrote `&amp;` in the title of `A200` by itself. Never escape by hand.",
+          "`A400` has no category, because no `when` was true and there is no `otherwise`. That is allowed: the attribute is optional, and Google assigns a category itself.",
+          "The flag is an XML comment, so it is not product data. `xsl:message` would write the note to the log instead.",
+          "Don't answer a missing GTIN with `identifier_exists` set to `no`. Google wants that only for a product that truly has no identifiers."
+        ]
+      },
+      {
+        "part": "deep",
+        "h": "Deep dive: nested variants, one item per size",
+        "tier": "less",
+        "p": "Clients often put the sizes inside the product. Google wants each variant as its own product, with one shared `item_group_id`. This is the import case that Productsup's help names. The input:"
+      },
+      {
+        "part": "deep",
+        "tier": "less",
+        "code": "<shop>\n  <product id=\"T1\">\n    <name>Tee</name>\n    <variant sku=\"T1-S\"><size>S</size><price>20</price></variant>\n    <variant sku=\"T1-L\"><size>L</size><price>22</price></variant>\n  </product>\n  <product id=\"M1\"><name>Mug</name><price>9</price></product>\n</shop>"
+      },
+      {
+        "part": "deep",
+        "tier": "less",
+        "p": "The rule matches `variant`, and `..` goes up to the product for the shared fields:"
+      },
+      {
+        "part": "deep",
+        "tier": "less",
+        "code": "<xsl:stylesheet version=\"1.0\"\n    xmlns:xsl=\"http://www.w3.org/1999/XSL/Transform\">\n  <xsl:output indent=\"yes\"/>\n\n  <xsl:template match=\"/shop\">\n    <products>\n      <xsl:apply-templates select=\"product/variant\"/>\n    </products>\n  </xsl:template>\n\n  <xsl:template match=\"variant\">\n    <product>\n      <id><xsl:value-of select=\"@sku\"/></id>\n      <item_group_id><xsl:value-of select=\"../@id\"/></item_group_id>\n      <title><xsl:value-of select=\"concat(../name, ', ', size)\"/></title>\n      <price><xsl:value-of select=\"price\"/></price>\n    </product>\n  </xsl:template>\n</xsl:stylesheet>"
+      },
+      {
+        "part": "deep",
+        "tier": "less",
+        "p": "It writes `Tee, S` and `Tee, L`, and it also has a fault. The mug has no variant, so no path selects it and it is gone. The input has 3 things to sell and the output has 2, which a count shows at once. The fix is `select=\"product/variant | product[not(variant)]\"`, plus a template for `product`. Then the output has all 3."
+      },
+      {
+        "part": "deep",
+        "h": "Deep dive: an exercise: find 3 faults",
+        "tier": "less",
+        "p": "The goal is a CSV with the id, title and price of every product that has a GTIN. The right result has one line for `B10` and one for `B30`. The stylesheet runs without an error, and its output is wrong. Find the 3 faults before you open the heading \"Deep dive: the answer to the exercise\". The input:"
+      },
+      {
+        "part": "deep",
+        "tier": "less",
+        "code": "<rss version=\"2.0\" xmlns:g=\"http://base.google.com/ns/1.0\">\n  <channel>\n    <item>\n      <g:id>B10</g:id><g:title>Canvas Bag</g:title>\n      <g:price>24.00 USD</g:price><g:gtin>614141000043</g:gtin>\n    </item>\n    <item>\n      <g:id>B20</g:id><g:title>Wool Hat</g:title>\n      <g:price>19.50 USD</g:price><g:gtin/>\n    </item>\n    <item>\n      <g:id>B30</g:id><g:title>Leather Belt</g:title>\n      <g:price>35.00 USD</g:price><g:gtin>614141000050</g:gtin>\n    </item>\n  </channel>\n</rss>"
+      },
+      {
+        "part": "deep",
+        "tier": "less",
+        "p": "The stylesheet:"
+      },
+      {
+        "part": "deep",
+        "tier": "less",
+        "code": "<xsl:stylesheet version=\"1.0\"\n    xmlns:xsl=\"http://www.w3.org/1999/XSL/Transform\"\n    xmlns:g=\"http://base.google.com/ns/1.0\">\n  <xsl:output method=\"text\"/>\n  <xsl:template match=\"/\">\n    <xsl:text>id;title;price&#10;</xsl:text>\n    <xsl:for-each select=\"//item\">\n      <xsl:if test=\"g:gtin\">\n        <xsl:value-of select=\"id\"/>\n        <xsl:text>;</xsl:text>\n        <xsl:value-of select=\"//g:title\"/>\n        <xsl:text>;</xsl:text>\n        <xsl:value-of select=\"substring-before(g:price, ' ')\"/>\n        <xsl:text>&#10;</xsl:text>\n      </xsl:if>\n    </xsl:for-each>\n  </xsl:template>\n</xsl:stylesheet>"
+      },
+      {
+        "part": "deep",
+        "tier": "less",
+        "p": "What it writes:"
+      },
+      {
+        "part": "deep",
+        "tier": "less",
+        "code": "id;title;price\n;Canvas Bag;24.00\n;Canvas Bag;19.50\n;Canvas Bag;35.00"
+      },
+      {
+        "part": "deep",
+        "h": "Deep dive: check a transform before it goes live",
+        "tier": "less",
+        "ol": [
+          "Keep the old output. Save today's feed before you change the stylesheet.",
+          "Check that the new file is well-formed. `xmllint --noout` prints nothing when it is.",
+          "Count the products in and the items out. The two numbers must match, or you must be able to explain the difference.",
+          "Compare one record by hand, field by field. Then look at the odd ones, such as the product without a GTIN.",
+          "Run a small file of bad values: an empty price, a price of `12,50`, an `&` in a name and a stock value that nobody mapped.",
+          "Search the output for `NaN` and for empty elements.",
+          "Compare the old feed with the new one. Every changed line needs a reason.",
+          "Try it where nothing is live. Productsup's help describes a sandbox project for tests, and says not to export from it to live channels."
+        ]
+      },
+      {
+        "part": "deep",
+        "tier": "less",
+        "code": "xmllint --noout feed.xml                                # no output: well-formed\nxmllint --xpath \"count(//product)\" products.xml         # 4\nxmllint --xpath \"count(//item)\" feed.xml                # 4\ngrep -c NaN feed.xml                                    # 0\nxmllint --xpath \"count(//*[not(node())])\" feed.xml      # 0 empty elements\ndiff old-feed.xml feed.xml                              # the lines that changed"
+      },
+      {
+        "part": "deep",
+        "tier": "less",
+        "p": "The bad values are worth a minute. With the stylesheet of the worked example, `12,50` became `NaN USD`. The empty price left the whole `g:price` out, although Google requires it. A stock value of `Yes` with a capital letter became `out_of_stock`. The `&` came through correctly. None of the three faults gave an error."
+      },
+      {
+        "part": "deep",
+        "h": "Deep dive: if you have not used it in production, say so",
+        "tier": "less",
+        "p": "If you have not written XSLT in production, say so in your first sentence. One follow-up question would show it anyway. Then show how you learn. A model answer: \"I haven't written XSLT in production. I learned it by building a small transform that turns a product file into a Google Shopping style feed. It formats the price, maps stock and category, and flags a product without a GTIN. My first path returned nothing, because I had left out the namespace. Now I count products in and out before I trust a result.\""
+      },
+      {
+        "part": "deep",
+        "tier": "less",
+        "ul": [
+          "Say only what is true for you. Type the worked example yourself, run it, break it and fix it before you use this answer.",
+          "Name the fault that you really met, if it was not the namespace.",
+          "Keep the input, the stylesheet, the output and the file of bad values ready to show.",
+          "Say where your knowledge ends, for example that you have not used `for-each-group` or a 3.0 engine yet.",
+          "Link it to what you do know: a filter in a path is like a `WHERE`, and a count in and out is the check you would run on any load."
+        ]
+      },
+      {
+        "part": "deep",
+        "h": "Deep dive: common mistakes",
+        "tier": "less",
+        "ul": [
+          "Leaving out the prefix. The path finds nothing, and no error tells you.",
+          "Writing `//title` inside a loop. It starts at the top again, so every row gets the first title of the file.",
+          "Testing `test=\"barcode\"` to find products with a barcode. An empty element passes too.",
+          "Forgetting the built-in rules. A stylesheet with one template for `name` still prints the text of every other field.",
+          "Sorting prices as text, so 129.99 comes before 18.",
+          "Escaping by hand. If the file holds `&amp;amp;`, the shop shows `Salt &amp; Pepper`.",
+          "Trying to change a variable. Set it once, with the `choose` inside it.",
+          "Copying a 2.0 example from the web into a 1.0 engine. Read the `version` in its first lines.",
+          "Trusting a run because it gave no error. Most faults here are silent, so count and compare."
+        ]
+      },
+      {
+        "part": "deep",
+        "h": "Deep dive: more follow-up questions",
+        "tier": "less",
+        "ul": [
+          "**Isn't XSLT deprecated?** In browsers, yes: MDN marks it so, and Chrome planned to stop it from version 158, on 2026-11-17. Productsup's help still lists XSLT 3.0 and older as supported.",
+          "**`for-each` or `apply-templates`?** Both work. A loop is easy to read for a flat list. Rules are easier to extend when each field needs its own treatment.",
+          "**Why not do it in Python?** On a platform that runs XSLT, the change is part of every import or export. Python fits better for a one-time cleanup or for joining several sources."
+        ]
+      },
+      {
+        "part": "deep",
+        "h": "Deep dive: the answer to the exercise",
+        "tier": "less",
+        "ol": [
+          "`select=\"id\"` has no prefix, so it finds nothing and the first column is empty. Write `select=\"g:id\"`.",
+          "`//g:title` starts at the top of the file again, so every line gets the first title. Write `select=\"g:title\"`.",
+          "`test=\"g:gtin\"` is true for the empty `g:gtin` of `B20`, so its line should not be there. Write `test=\"normalize-space(g:gtin)\"`."
+        ]
+      },
+      {
+        "part": "deep",
+        "tier": "less",
+        "p": "With the 3 changes it writes:"
+      },
+      {
+        "part": "deep",
+        "tier": "less",
+        "code": "id;title;price\nB10;Canvas Bag;24.00\nB30;Leather Belt;35.00"
+      }
+    ],
+    "check": [
+      {
+        "q": "`//price` returns nothing on a Google Shopping feed that shows prices. Why, and what fixes it?",
+        "a": "A name without a prefix means no namespace, and Google's elements are in one. Declare `xmlns:g` with Google's address and write `//g:price`."
+      },
+      {
+        "q": "What does the identity template do, and when do you start with it?",
+        "a": "It copies every node and attribute as it is. Start with it when most of the file stays the same, and add one small template for each change."
+      },
+      {
+        "q": "What do you check before a changed stylesheet goes live?",
+        "a": "Products in against items out, one record by hand, an empty value and an `&`, any `NaN`, and the old output against the new one."
+      }
+    ],
+    "sources": [
+      {
+        "title": "W3C: XSL Transformations (XSLT) Version 1.0",
+        "url": "https://www.w3.org/TR/xslt-10/",
+        "why": "Templates, priorities, built-in rules, the identity transformation, variables, sorting and output methods (read 2026-12-23)."
+      },
+      {
+        "title": "W3C: XML Path Language (XPath) Version 1.0",
+        "url": "https://www.w3.org/TR/xpath-10/",
+        "why": "Paths, predicates, a name without a prefix has no namespace, and the core functions (read 2026-12-23)."
+      },
+      {
+        "title": "W3C: XSL Transformations (XSLT) Version 2.0 (Second Edition)",
+        "url": "https://www.w3.org/TR/xslt20/",
+        "why": "Grouping, dates, several output files, xpath-default-namespace, and value-of writing every item (read 2026-12-23)."
+      },
+      {
+        "title": "W3C: XSL Transformations (XSLT) Version 3.0",
+        "url": "https://www.w3.org/TR/xslt-30/",
+        "why": "What version 3.0 adds, such as JSON (read 2026-12-23)."
+      },
+      {
+        "title": "MDN: XSLT",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/XML/XSLT",
+        "why": "What XSLT is; the input is not changed; marked as deprecated for the web (read 2026-12-23)."
+      },
+      {
+        "title": "MDN: XPath functions",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/XML/XPath/Reference/Functions",
+        "why": "The list of 1.0 functions, with the ones that XSLT adds (read 2026-12-23)."
+      },
+      {
+        "title": "Saxon 12 documentation: What is Saxon?",
+        "url": "https://www.saxonica.com/html/documentation12/about/whatis.html",
+        "why": "Runs XSLT 3.0, and 2.0 and 1.0 stylesheets (read 2026-12-23)."
+      },
+      {
+        "title": "Saxon 12 documentation: functions",
+        "url": "https://www.saxonica.com/html/documentation12/functions/fn/index.html",
+        "why": "The version that added replace(), tokenize(), upper-case() and the others (read 2026-12-23)."
+      },
+      {
+        "title": "Saxon 12 documentation: xsl:mode",
+        "url": "https://www.saxonica.com/html/documentation12/xsl-elements/mode.html",
+        "why": "on-no-match shallow-copy is the identity template, in 3.0 only (read 2026-12-23)."
+      },
+      {
+        "title": "GNOME: libxslt (mirror on GitHub)",
+        "url": "https://github.com/GNOME/libxslt",
+        "why": "An XSLT 1.0 engine with most of the EXSLT extensions (read 2026-12-23)."
+      },
+      {
+        "title": "lxml: XPath and XSLT with lxml",
+        "url": "https://lxml.de/xpathxslt.html",
+        "why": "Python's lxml runs XPath 1.0 and XSLT 1.0 through libxml2 and libxslt (read 2026-12-23)."
+      },
+      {
+        "title": "PHP manual: XSL",
+        "url": "https://www.php.net/manual/en/book.xsl.php",
+        "why": "PHP's XSL extension uses libxslt (read 2026-12-23)."
+      },
+      {
+        "title": "Microsoft Learn: XslCompiledTransform class",
+        "url": "https://learn.microsoft.com/en-us/dotnet/api/system.xml.xsl.xslcompiledtransform",
+        "why": ".NET supports the XSLT 1.0 syntax (read 2026-12-23)."
+      },
+      {
+        "title": "Grouping Using the Muenchian Method (jenitennison.com)",
+        "url": "https://www.jenitennison.com/xslt/grouping/muenchian.html",
+        "why": "The name of the 1.0 grouping method, with keys and generate-id() (read 2026-12-23)."
+      },
+      {
+        "title": "Chrome for Developers: Removing XSLT for a more secure browser",
+        "url": "https://developer.chrome.com/docs/web-platform/deprecating-xslt",
+        "why": "The plan to stop XSLT in the browser from version 158 on 2026-11-17 (read 2026-12-23)."
+      },
+      {
+        "title": "Google Merchant Center Help: RSS 2.0 specification",
+        "url": "https://support.google.com/merchants/answer/160589",
+        "why": "The g: namespace, tags without the prefix are ignored, and an example item (read 2026-12-23)."
+      },
+      {
+        "title": "Google Merchant Center Help: Price",
+        "url": "https://support.google.com/merchants/answer/6324371",
+        "why": "Number, then the currency code, with at most 2 decimals (read 2026-12-23)."
+      },
+      {
+        "title": "Google Merchant Center Help: Availability",
+        "url": "https://support.google.com/merchants/answer/6324448",
+        "why": "The allowed values, such as in_stock and out_of_stock (read 2026-12-23)."
+      },
+      {
+        "title": "Google Merchant Center Help: Google product category",
+        "url": "https://support.google.com/merchants/answer/6324436",
+        "why": "Optional; Google assigns a category itself (read 2026-12-23)."
+      },
+      {
+        "title": "Google: product taxonomy with numbers",
+        "url": "https://www.google.com/basepages/producttype/taxonomy-with-ids.en-US.txt",
+        "why": "Category numbers 212, 5598 and 676 (read 2026-12-23)."
+      },
+      {
+        "title": "Google Merchant Center Help: Identifier exists",
+        "url": "https://support.google.com/merchants/answer/6324478",
+        "why": "Use no only when the product has no identifiers (read 2026-12-23)."
+      },
+      {
+        "title": "Google Merchant Center Help: Item group ID",
+        "url": "https://support.google.com/merchants/answer/6324507",
+        "why": "Each variant is a separate product with the same item_group_id (read 2026-12-23)."
+      },
+      {
+        "title": "Productsup help: Import your data, advanced settings",
+        "url": "https://help.productsup.com/docs/help-center/import-data-feeds/import-your-data-into-productsup-advanced-settings",
+        "why": "Transform XML with XSLT on import; versions 3.0 and older (read 2026-12-23)."
+      },
+      {
+        "title": "Productsup help: Import XML files, advanced settings",
+        "url": "https://help.productsup.com/docs/help-center/import-data-feeds/import-data-from-internal-systems/import-xml-files-advanced-settings",
+        "why": "Nested product variants as a common XSLT use case (read 2026-12-23)."
+      },
+      {
+        "title": "Productsup help: Create and update an export template",
+        "url": "https://help.productsup.com/docs/export-template-management/export-templates/create-and-update-an-export-template",
+        "why": "An XSL template runs on the XML file after it is created (read 2026-12-23)."
+      },
+      {
+        "title": "Productsup help: Set up BMEcat exports",
+        "url": "https://help.productsup.com/docs/help-center/export-data-feeds/special-export-setups/set-up-bmecat-2005-and-bmecat-1-2-exports",
+        "why": "A sample stylesheet, version 2.0, that starts with the identity template (read 2026-12-23)."
+      },
+      {
+        "title": "Productsup help: Error log codes and troubleshooting",
+        "url": "https://help.productsup.com/docs/help-center/get-started/manage-your-organization-projects-and-sites/error-log-codes-and-troubleshooting-overview",
+        "why": "Code 10370, XSL Transformation Failed, its causes and the check (read 2026-12-23)."
+      },
+      {
+        "title": "Productsup help: Use your sandbox project for testing purposes",
+        "url": "https://help.productsup.com/docs/help-center/best-practices/use-your-sandbox-project-for-testing-purposes",
+        "why": "A place to test, with no exports to live channels (read 2026-12-23)."
       }
     ]
   },

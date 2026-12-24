@@ -96,7 +96,7 @@ Study sheet for the job family: [AI engineer](../../site/prepare.html?job=ai-eng
 
 In order of importance:
 - More important: [Agents that act, and their limits](../../site/subject.html?id=agents) `agents`: the job is to design, build, test and refine AI agents.
-- More important: [Voice agents and contact centers](../../site/subject.html?id=ind-voice) `ind-voice`: the core of the posting: designing voice and chat conversations (intents, slots, confirmations, handover), and the contact center terms it prefers (CCaaS, ACD, IVR).
+- More important: [Voice agents and contact centers](../../site/subject.html?id=ind-voice) `ind-voice`: the core of the posting is designing conversations: dialog flows, user intents, journeys and personas. It names no voice or chat channel; this subject teaches that design for both, and the contact center terms the posting prefers (CCaaS, ACD, IVR).
 - More important: [Does the AI work? Test sets and graders](../../site/subject.html?id=aieval) `aieval`: testing and refining agents is named.
 - More important: [Discovery: what does the customer need?](../../site/subject.html?id=discovery) `discovery`: design workshops and turning business goals into solutions are named.
 - More important: [The mock demo](../../site/subject.html?id=demo) `demo`: a design exercise or presentation is likely.
@@ -122,7 +122,7 @@ Missing from the site:
 ## Gaps and how to answer them (Less important)
 
 - 3+ years of conversational design or UX (partial, report 065): name the conversation flows you designed for LLM agents and how you tested them with users.
-- Multimodal and voice (partial): explain how a voice flow differs from chat: shorter prompts, spoken confirmations, interruptions, silence and keypad input.
+- Multimodal design (partial; the posting names no channel): explain how a voice flow differs from chat: shorter prompts, spoken confirmations, interruptions, silence and keypad input.
 - CCaaS, ACD and IVR (missing): know the words (ACD routes calls to human agents; IVR is the automated phone menu; CCaaS is a contact center run as a cloud service), and say where an AI agent sits in front of them.
 - Workshops (partial): describe a 60-minute design workshop: goals, users, the top intents, a first flow, and next steps.
 

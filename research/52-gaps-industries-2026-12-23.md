@@ -103,6 +103,15 @@ On the shared study sheets the new subjects are Less important, each with a note
   - `gi-ec-agentic` Agentic commerce: UCP, ACP, AP2 and Shopify's agent tools (solutions Less important)
   - Study sheets: Implementation and customer success, round `tech` (Less important); Implementation and customer success, round `takehome` (Less important); Solutions engineer, round `tech` (Less important); Solutions engineer, round `design` (Less important); Solutions engineer, round `manager` (Less important).
 
+### XSLT and XPath for product feeds
+
+Added in the evening of 2026-12-23. Posting 081 (Productsup, Delivery Consultant) is the only saved posting that names XSLT. It asks for familiarity with it, or for the aptitude to learn it quickly, so the section `gi-ec-xslt` is tagged More important for the solutions role.
+
+- The language facts come from the W3C texts of XSLT 1.0, 2.0 and 3.0 and XPath 1.0. Saxon, libxslt, lxml, PHP and Microsoft pages say which engine runs which version. Feed facts come from Google Merchant Center help, and platform facts from Productsup help. The section lists each page.
+- Every XSLT 1.0 stylesheet and XPath in the section, the exercise and the quiz was run with `xsltproc` and `xmllint` on macOS. All 93 checks agreed with the text.
+- Not run: the 2.0 and 3.0 code, because no such engine was installed. The text says so.
+- Not confirmed: that Chrome 158 did remove XSLT on the planned date. Productsup's settings were read in its help and not tried.
+
 ### Indirect tax, VAT and e-invoicing
 
 - **Subject `ind-tax`, "Indirect tax, VAT and e-invoicing"**: 3 sections, 6 quiz questions, 23 new term cards.

@@ -3288,6 +3288,261 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ]
   },
   {
+    "id": "xslt",
+    "term": "XSLT",
+    "full": "Extensible Stylesheet Language Transformations",
+    "topic": "commerce",
+    "topics": [
+      "commerce",
+      "industry"
+    ],
+    "local": false,
+    "roles": [
+      "solutions"
+    ],
+    "imp": {
+      "solutions": "more"
+    },
+    "match": [
+      "XSLT",
+      "XSL template"
+    ],
+    "short": "A language for turning one XML document into another document: XML, HTML or plain text such as a CSV. You write a rule for each kind of node.",
+    "ex": "A stylesheet reads a client's `products.xml` and writes a Google Shopping style feed with one `item` for each product.",
+    "vs": "XPath picks the nodes; XSLT uses XPath and writes the output.",
+    "test": "Where does Productsup run it? On import, before the platform reads the XML, and on export, after the XML file is written.",
+    "see": [
+      "xpath",
+      "template-rule",
+      "identity-template",
+      "merchant-center"
+    ],
+    "from": [
+      "gaps-industries-2026-12-23:xslt"
+    ]
+  },
+  {
+    "id": "xpath",
+    "term": "XPath",
+    "full": "XML Path Language",
+    "topic": "commerce",
+    "topics": [
+      "commerce",
+      "industry"
+    ],
+    "local": false,
+    "roles": [
+      "solutions"
+    ],
+    "imp": {
+      "solutions": "more"
+    },
+    "match": [
+      "XPath"
+    ],
+    "short": "The language that picks nodes in an XML document and computes values from them. XSLT uses it in `select` and `test`.",
+    "ex": "`//product[price > 100]/@sku` gives the `sku` of every product that costs more than 100.",
+    "vs": "SQL picks rows from tables; XPath picks nodes from a tree, so a path can go down to a child or up to a parent.",
+    "test": "What does `//price` find in a Google Shopping feed? Nothing, because those elements are in the `g:` namespace.",
+    "see": [
+      "xslt",
+      "xpath-predicate",
+      "xml-namespace"
+    ],
+    "from": [
+      "gaps-industries-2026-12-23:xpath"
+    ]
+  },
+  {
+    "id": "template-rule",
+    "term": "Template rule (XSLT)",
+    "topic": "commerce",
+    "topics": [
+      "commerce",
+      "industry"
+    ],
+    "local": true,
+    "roles": [
+      "solutions"
+    ],
+    "imp": {
+      "solutions": "more"
+    },
+    "match": [
+      "template rule"
+    ],
+    "short": "The building block of an XSLT stylesheet: a pattern that says which nodes it is for, and what to write when the engine meets one.",
+    "ex": "`<xsl:template match=\"price\">` writes one `g:price` element for each price.",
+    "vs": "A named template runs when it is called by name, like a function. A template rule runs when a node matches its pattern.",
+    "test": "What happens to a node that no rule matches? A built-in rule goes on to its children and writes their text.",
+    "see": [
+      "xslt",
+      "identity-template",
+      "current-node"
+    ],
+    "from": [
+      "gaps-industries-2026-12-23:template-rule"
+    ]
+  },
+  {
+    "id": "identity-template",
+    "term": "Identity template",
+    "topic": "commerce",
+    "topics": [
+      "commerce",
+      "industry"
+    ],
+    "local": false,
+    "roles": [
+      "solutions"
+    ],
+    "imp": {
+      "solutions": "more"
+    },
+    "match": [
+      "identity template",
+      "identity transform",
+      "identity transformation"
+    ],
+    "short": "A template that copies every node and attribute as it is. You add one more template for each thing that should change.",
+    "ex": "The identity template plus an empty template for `cost` writes the same file without the costs.",
+    "vs": "The built-in rules keep only the text; the identity template keeps the tags and attributes too.",
+    "test": "When do you start with it? When most of the file stays the same and a few things change.",
+    "see": [
+      "template-rule",
+      "xslt"
+    ],
+    "from": [
+      "gaps-industries-2026-12-23:identity-template"
+    ]
+  },
+  {
+    "id": "xml-namespace",
+    "term": "XML namespace",
+    "topic": "commerce",
+    "topics": [
+      "commerce",
+      "industry"
+    ],
+    "local": false,
+    "roles": [
+      "solutions"
+    ],
+    "imp": {
+      "solutions": "more"
+    },
+    "match": [
+      "XML namespace",
+      "namespace prefix"
+    ],
+    "short": "An address that keeps element names from different sources apart. A file declares it once with a short prefix, such as `g:` for Google's product attributes.",
+    "ex": "`xmlns:g=\"http://base.google.com/ns/1.0\"` at the top of the file, then `<g:price>45.00 USD</g:price>`.",
+    "vs": "A Linux or Kubernetes namespace separates processes or workloads; an XML namespace separates names in a file.",
+    "test": "A path finds nothing and shows no error. Check first whether the elements are in a namespace that your stylesheet did not declare.",
+    "see": [
+      "xpath",
+      "merchant-center"
+    ],
+    "from": [
+      "gaps-industries-2026-12-23:xml-namespace"
+    ]
+  },
+  {
+    "id": "current-node",
+    "term": "Current node (XSLT)",
+    "topic": "commerce",
+    "topics": [
+      "commerce",
+      "industry"
+    ],
+    "local": true,
+    "roles": [
+      "solutions"
+    ],
+    "imp": {
+      "solutions": "more"
+    },
+    "match": [
+      "current node",
+      "context node"
+    ],
+    "short": "The node that the stylesheet is working on. A path without a slash at the start begins there.",
+    "ex": "In the template for `product`, `price` means the price of this product, and `//price` means every price in the file.",
+    "vs": "XPath says context node. Inside square brackets that is the node being tested, and `current()` still gives the node of the template.",
+    "test": "Every row shows the title of the first product. Look for a `//` inside the loop.",
+    "see": [
+      "xpath",
+      "template-rule"
+    ],
+    "from": [
+      "gaps-industries-2026-12-23:current-node"
+    ]
+  },
+  {
+    "id": "xpath-predicate",
+    "term": "Predicate (XPath)",
+    "topic": "commerce",
+    "topics": [
+      "commerce",
+      "industry"
+    ],
+    "local": true,
+    "roles": [
+      "solutions"
+    ],
+    "imp": {
+      "solutions": "more"
+    },
+    "match": [
+      "predicate",
+      "XPath predicate"
+    ],
+    "short": "A condition in square brackets after a step of a path. Only the nodes that pass it are picked.",
+    "ex": "`product[@sku = 'A200']` tests an attribute, `product[1]` a position, and `product[not(variant)]` picks products that have no variant.",
+    "vs": "A SQL predicate filters rows in a `WHERE`; an XPath predicate filters nodes at one step of a path.",
+    "test": "What does `//product[1]` return in a file with 12 categories of products? The first product of each category, so 12.",
+    "see": [
+      "xpath",
+      "current-node"
+    ],
+    "from": [
+      "gaps-industries-2026-12-23:xpath-predicate"
+    ]
+  },
+  {
+    "id": "xslt-engine",
+    "term": "XSLT engine",
+    "topic": "commerce",
+    "topics": [
+      "commerce",
+      "industry"
+    ],
+    "local": true,
+    "roles": [
+      "solutions"
+    ],
+    "imp": {
+      "solutions": "more"
+    },
+    "match": [
+      "XSLT engine",
+      "Saxon",
+      "libxslt",
+      "xsltproc"
+    ],
+    "short": "The program that runs a stylesheet. It decides which version of XSLT you can use, whatever the stylesheet says at the top.",
+    "ex": "`xsltproc` on a Mac uses libxslt, which runs 1.0. Saxon runs 3.0, and also 2.0 and 1.0 stylesheets.",
+    "vs": "The stylesheet is your code; the engine runs it, as a database runs a SQL file.",
+    "test": "`replace()` fails on your laptop and works on the platform. Why? Your engine is 1.0, and `replace()` came with 2.0.",
+    "see": [
+      "xslt",
+      "xpath"
+    ],
+    "from": [
+      "gaps-industries-2026-12-23:xslt-engine"
+    ]
+  },
+  {
     "id": "erp",
     "term": "ERP",
     "full": "enterprise resource planning",

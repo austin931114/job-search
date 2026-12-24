@@ -181,6 +181,8 @@ Each source below is cited by the guide. The research notes list about 300 more,
 - BLS: 28% of unemployed people looking 27 weeks or more, November 2026 (December 10, 2026). https://www.bls.gov/opub/ted/2026/number-of-people-unemployed-for-less-than-5-weeks-declined-by-253000-in-november-2026.htm
 - BLS: job openings and labor turnover, October 2026 (December 1, 2026). https://www.bls.gov/news.release/jolts.nr0.htm
 - BLS: occupational employment and wages, May 2025 (May 15, 2026). https://www.bls.gov/news.release/archives/ocwage_05152026.htm
+- BLS: wages by occupation in the Washington metro area, May 2025. https://data.bls.gov/oes/#/area/0047900/2025 (the medians on the site were compared with this page on 2026-12-23; the 25th percentiles come from the BLS API)
+- BLS: what these wage figures include and leave out, item D.3. https://www.bls.gov/oes/oes_ques.htm
 - BLS: employer costs for employee compensation, September 2026 (December 16, 2026). https://www.bls.gov/news.release/ecec.nr0.htm
 - BLS: employer costs by occupation and industry, table 4 (December 16, 2026). https://www.bls.gov/news.release/ecec.t04.htm
 - FBI IC3: 2025 annual report, employment scams (April 2026). https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf

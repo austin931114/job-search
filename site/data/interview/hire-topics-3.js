@@ -13,7 +13,7 @@
       why: "Almost every recruiter screen asks it, often in the first ten minutes. A number far above the budget can end the process: in Resume Genius's 2026 poll, 82% of hiring managers had stopped replying to a candidate whose pay expectations were above it. [[rgtrends]]",
       terms: ["pay-transparency"],
       see: "se#t-pay",
-      what: "The recruiter is asking what pay you want. Indeed's 2026 guide gives the usual advice: research the market first, ask for the employer's range, and if you must give a number, give a narrow range whose bottom is a number you would accept. [[indeed_salary]] In Virginia, the range printed in the posting now gives you the anchor. [[va_payrange]]",
+      what: "The recruiter is asking what pay you want. Indeed's 2026 guide gives the usual advice: research the market first, ask for the employer's range, and if you must give a number, give a narrow range with your target near its lower end. [[indeed_salary]] In Virginia, the range printed in the posting now gives you the anchor. [[va_payrange]]",
       table: {
         head: ["Situation", "What to say"],
         rows: [
@@ -25,7 +25,7 @@
         ]
       },
       more: [
-        "**The bottom of your range is what they hear.** Give a range only if you would accept its bottom. [[indeed_salary]]",
+        "**The bottom of your range is what they hear.** Give a range only if you would accept its bottom.",
         "**Never naming a number first is the classic advice.** It comes from a well-known 2012 essay. [[kalzumeus]] In 2026, with a range in most postings, the practical move is to anchor on the employer's own range instead.",
         "**You can decline, but most people answer when asked.** In a 2020 pilot survey of US workers, 25% said they would volunteer their past pay even if not asked, 58% would give it only if asked, and 17% would never give it. The authors warn that staying silent can be read as hiding a low number, so if you decline, offer your target range instead. [[agan]] In Virginia the question itself is barred: \"Virginia's pay rules: posted ranges and no salary history\" has the law.",
         "**Pin down the level.** A wide range covers several levels, so ask which level the role is and where people at that level usually start. \"Market pay for your job families\" shows how wide the ranges run.",
@@ -105,7 +105,7 @@
       imp: "less",
       title: "Market pay for your job families",
       why: "It matters mainly when no range is posted, or when a recruiter asks how you got your number. A national figure undersells a Northern Virginia job.",
-      what: "The newest federal pay data are BLS figures for May 2025, released May 15, 2026. In the Washington metro area, median pay for these computer and business jobs runs about 10% to 43% above the US median. [[bls_oews]] For a mid-level candidate the realistic zone is the metro 25th percentile to the median; the 75th percentile is a stretch. The data count base pay and commissions, but not stock or most bonuses, so total pay at big tech firms runs higher. [[bls_oews]] Many newer titles have no BLS code, so use the closest code as the floor and a printed range from a similar posting as the ceiling.",
+      what: "The newest federal pay data are BLS figures for May 2025, released May 15, 2026. In the Washington metro area, median pay for these computer and business jobs runs about 10% to 43% above the US median. [[bls_dc bls_oews]] For a mid-level candidate the realistic zone is the metro 25th percentile to the median; the 75th percentile is a stretch. The data count base pay and commissions, but not stock bonuses or year-end bonuses, so total pay at big tech firms runs higher. [[bls_faq]] Many newer titles have no BLS code, so use the closest code as the floor and a printed range from a similar posting as the ceiling.",
       table: {
         head: ["Job family", "Closest BLS occupation", "DC metro, 25th percentile to median", "A printed range, December 2026"],
         rows: [
@@ -142,7 +142,7 @@
       short: "I looked at two things. First, the federal wage data for the Washington metro area: the middle of the market for [the closest occupation] runs from about [the 25th percentile] to [the median]. Second, the ranges similar employers post here, such as [one employer and its range]. With [years] years in [the skills this role needs], I'd place myself around [your point in the band], and I'm glad to adjust if the level differs.",
       points: ["**Federal data.** BLS figures for the Washington metro area, for the closest occupation.", "**Local postings.** The printed ranges of similar roles here, naming one.", "**Your place.** Your years and skills; for mid-level, the metro 25th percentile to the median.", "**Level over title.** You'll adjust if the role's level differs from what you assumed."],
       basis: "frame",
-      s: "bls_oews amz_se2 c1_sda fairfax_plan"
+      s: "bls_dc bls_faq amz_se2 c1_sda fairfax_plan"
     },
     // ------------------------------------------------------------ Mandarin and bilingual interviews
     {

@@ -1684,6 +1684,218 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ]
   },
   {
+    "id": "gi-ec-xslt-01",
+    "t": "commerce",
+    "topics": [
+      "commerce",
+      "industry"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "imp": {
+      "solutions": "more"
+    },
+    "q": "A stylesheet reads this Google Shopping feed, which has 4 items. `count(//price)` gives 0, and there is no error. What is wrong?",
+    "x": "<rss version=\"2.0\" xmlns:g=\"http://base.google.com/ns/1.0\">\n  <channel>\n    <item>\n      <g:id>A100</g:id>\n      <g:price>45.00 USD</g:price>\n    </item>\n    ...",
+    "o": [
+      "The prices contain the text `USD`, and `count()` counts only elements that hold a number",
+      "The path has no prefix, so it looks for a `price` in no namespace",
+      "`//` looks only at the children of the root element, so it never gets down to the items",
+      "XSLT can't read a file with prefixes until another step has removed them from it"
+    ],
+    "a": [
+      1
+    ],
+    "e": "In XPath 1.0 a name without a prefix means no namespace, and Google's elements are in `http://base.google.com/ns/1.0`. Declare that address as `xmlns:g` in the stylesheet and write `count(//g:price)`, which gives 4.",
+    "w": [
+      "`count()` counts the nodes that a path picks, whatever text they hold.",
+      "",
+      "`//` searches at every depth, so it does get down to the items.",
+      "It can. The stylesheet declares the same address with a prefix and uses that prefix in its paths."
+    ],
+    "s": "https://www.w3.org/TR/xpath-10/",
+    "from": [
+      "gaps-industries-2026-12-23:gi-ec-xslt-01"
+    ]
+  },
+  {
+    "id": "gi-ec-xslt-02",
+    "t": "commerce",
+    "topics": [
+      "commerce",
+      "industry"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "imp": {
+      "solutions": "more"
+    },
+    "q": "A channel must get the client's XML unchanged, except that every `cost` element has to go. Which stylesheet does that, and still works when the client adds a new field?",
+    "o": [
+      "One template for each field that the channel takes, written out by hand one after the other",
+      "Only an empty template that matches `cost`, because everything else is copied by default",
+      "A template that runs `<xsl:copy-of select=\"/\"/>`, and an empty template that matches `cost`",
+      "The identity template, and an empty template that matches `cost`"
+    ],
+    "a": [
+      3
+    ],
+    "e": "The identity template copies every node and attribute as it is, also fields that come later. The empty template is more specific, so it runs for each `cost` and writes nothing.",
+    "w": [
+      "A field that the client adds later has no template, so it is missing or loses its tag.",
+      "The built-in rules copy only the text, so every tag and attribute is lost.",
+      "`copy-of` copies the whole tree in one step, with the costs in it, and the other template never runs.",
+      ""
+    ],
+    "s": "https://www.w3.org/TR/xslt-10/",
+    "from": [
+      "gaps-industries-2026-12-23:gi-ec-xslt-02"
+    ]
+  },
+  {
+    "id": "gi-ec-xslt-03",
+    "t": "commerce",
+    "topics": [
+      "commerce",
+      "industry"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "imp": {
+      "solutions": "more"
+    },
+    "q": "After a client changed its export, 40 of 5,000 items in the new feed have the price `NaN USD`. The stylesheet uses `format-number(price, '0.00')`. What do you do first?",
+    "o": [
+      "Read the source prices of those 40 items; a value such as `12,50` is not a number",
+      "Use `round(price)` in place of `format-number`, because it accepts any text with digits in it",
+      "Put the price inside `<xsl:if test=\"price\">`, so that items with a bad price are skipped",
+      "Send the feed as it is, because 40 of 5,000 items is less than one percent of the catalog"
+    ],
+    "a": [
+      0
+    ],
+    "e": "`NaN` means not a number: XPath could not read the text as one, as with a decimal comma or an empty element. Look at the 40 values, then fix the rule, for example with `translate(price, ',', '.')`, and ask the client what changed.",
+    "w": [
+      "",
+      "`round()` turns the same text into a number first, so it gives `NaN` too.",
+      "The test is true for every `price` element, so the same 40 items still show `NaN`.",
+      "Price is a required attribute, so 40 products would go out without a valid one."
+    ],
+    "s": "https://www.w3.org/TR/xpath-10/",
+    "from": [
+      "gaps-industries-2026-12-23:gi-ec-xslt-03"
+    ]
+  },
+  {
+    "id": "gi-ec-xslt-04",
+    "t": "commerce",
+    "topics": [
+      "commerce",
+      "industry"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "imp": {
+      "solutions": "more"
+    },
+    "q": "A client's file has 1,000 products. 100 of them have 2 sizes each as `variant` elements, and 900 have none. The stylesheet runs `<xsl:apply-templates select=\"product/variant\"/>`, and the feed has 200 items. How many should it have, and why?",
+    "o": [
+      "200, because a product without a `variant` element is not for sale, so the feed is right",
+      "1,000, because each product should give one item with all of its sizes in one field",
+      "1,100, because products without a `variant` are never selected",
+      "1,200, because a product with sizes needs an item for itself and one for each of its sizes"
+    ],
+    "a": [
+      2
+    ],
+    "e": "900 single products plus 200 sizes make 1,100 items. Select the others too, with `product/variant | product[not(variant)]`, give `product` its own template, and count again.",
+    "w": [
+      "The 900 are products with one version. The path skipped them, and no error said so.",
+      "Google wants each variant as a separate product, with the same `item_group_id`.",
+      "",
+      "The product with sizes is only the group. Its sizes are the items, and `item_group_id` holds them together."
+    ],
+    "s": "https://support.google.com/merchants/answer/6324507",
+    "from": [
+      "gaps-industries-2026-12-23:gi-ec-xslt-04"
+    ]
+  },
+  {
+    "id": "gi-ec-xslt-05",
+    "t": "commerce",
+    "topics": [
+      "commerce",
+      "industry"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "imp": {
+      "solutions": "more"
+    },
+    "q": "This part of a stylesheet stops with `Variable 'label' has not been declared`. What is the fix?",
+    "x": "<xsl:choose>\n  <xsl:when test=\"price > 100\">\n    <xsl:variable name=\"label\" select=\"'premium'\"/>\n  </xsl:when>\n  <xsl:otherwise>\n    <xsl:variable name=\"label\" select=\"'standard'\"/>\n  </xsl:otherwise>\n</xsl:choose>\n<xsl:value-of select=\"$label\"/>",
+    "o": [
+      "Declare `label` once before the `choose`, then let each branch change it to its own value",
+      "Put one `variable` around the `choose`, and write only the two words inside the branches",
+      "Read it as `label` without the dollar sign, because the variable is a local one here",
+      "Use two `if` elements in place of `choose`, because a variable set inside an `if` stays after it"
+    ],
+    "a": [
+      1
+    ],
+    "e": "A variable is visible only to the elements that follow it inside the same parent, so it ends with its `when`. With the `choose` inside one `variable`, the branch that is true writes the value.",
+    "w": [
+      "A variable can't be changed. `xsltproc` stops with `Redefinition of variable 'label'`.",
+      "",
+      "Without the dollar sign it is a path to a child element named `label`, so it writes nothing.",
+      "A variable inside an `if` also ends with that `if`, so the error is the same."
+    ],
+    "s": "https://www.w3.org/TR/xslt-10/",
+    "from": [
+      "gaps-industries-2026-12-23:gi-ec-xslt-05"
+    ]
+  },
+  {
+    "id": "gi-ec-xslt-06",
+    "t": "commerce",
+    "topics": [
+      "commerce",
+      "industry"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "imp": {
+      "solutions": "more"
+    },
+    "q": "A product has 3 `image` elements. On your Mac, `<xsl:value-of select=\"image\"/>` writes `a.jpg`. The platform runs the same stylesheet, marked version 2.0, on a 3.0 engine and writes `a.jpg b.jpg c.jpg`. Why?",
+    "o": [
+      "The platform joined the three images into one field before the stylesheet started",
+      "`xsltproc` stops reading a product after the first element whose name repeats",
+      "The two engines sort the images in a different order, so the first one is not the same",
+      "In 1.0 `value-of` writes the first node; from 2.0 it writes all of them"
+    ],
+    "a": [
+      3
+    ],
+    "e": "In 1.0, `value-of` turns a set of nodes into the text of its first node. From 2.0 it writes every item, with a space between them. `xsltproc` is a 1.0 engine, so test with the engine that the platform runs.",
+    "w": [
+      "Nothing in the question joins them, and the 2.0 rule for `value-of` explains the spaces.",
+      "It reads the whole file. A `for-each` over `image` writes all three names on the same Mac.",
+      "Both start with `a.jpg`. The difference is how many nodes are written, not their order.",
+      ""
+    ],
+    "s": "https://www.w3.org/TR/xslt20/",
+    "from": [
+      "gaps-industries-2026-12-23:gi-ec-xslt-06"
+    ]
+  },
+  {
     "id": "gi-tx-01",
     "t": "commerce",
     "topics": [

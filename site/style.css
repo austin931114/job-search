@@ -266,6 +266,10 @@ select, textarea, input[type="text"], input[type="date"] {
   border-radius: var(--radius-sm);
   padding: 0.5rem 0.7rem;
 }
+/* Menus draw their own arrow. The browser's own look would ignore the height that a finger needs. */
+select { padding-right: 2.4rem; -webkit-appearance: none; appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+  background-position: calc(100% - 1.25rem) 55%, calc(100% - 0.9rem) 55%; background-size: 0.35rem 0.35rem; background-repeat: no-repeat; }
 textarea { width: 100%; min-height: 200px; resize: vertical; line-height: 1.55; }
 
 code, pre { font-family: var(--mono); font-size: 0.86em; background: var(--code-bg); border-radius: 6px; }
@@ -977,9 +981,7 @@ details.longer h2.sec-title { display: none; }
 .plan-pick .chips a, .plan-pick .chips button { min-height: 2.75rem; padding: 0.3rem 1.1rem; }
 .chips button { display: inline-flex; align-items: center; border-radius: 999px; border: 1px solid var(--hair-strong); background: var(--card); color: var(--text); font-size: 0.9375rem; font-weight: 500; line-height: 1.25; box-shadow: none; }
 .chips button[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }
-.plan-pick select, .mix-edit select { display: block; width: 100%; max-width: 36rem; min-height: 2.75rem; font-size: 1rem; padding-right: 2.4rem; -webkit-appearance: none; appearance: none;
-  background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
-  background-position: calc(100% - 1.25rem) 55%, calc(100% - 0.9rem) 55%; background-size: 0.35rem 0.35rem; background-repeat: no-repeat; }
+.plan-pick select, .mix-edit select { display: block; width: 100%; max-width: 36rem; min-height: 2.75rem; font-size: 1rem; }
 /* The main buttons of a plan, a study sheet and a subject page: big enough for a finger. */
 .goal .btn, .prio .go .btn { min-height: 2.75rem; }
 .plan-pick .go { margin-top: 1.1rem; }
@@ -1077,6 +1079,7 @@ ol.rows.follow details.model > summary { min-height: 2.75rem; }
    only the space around it that answers a tap grows. interview.css has the rest for the guides. */
 @media (pointer: coarse) {
   button:not(.term), .btn, select, .chips a, .toc-top a, .toc-side a, .prio-steps .links a, a.term-chip { min-height: 2.75rem; }
+  select, textarea, input[type="text"], input[type="search"], input[type="date"] { font-size: 1rem; } /* below 16 px, Safari zooms in on the field */
   header.top { padding-top: 0.15rem; padding-bottom: 0.15rem; }
   header.top .brand { line-height: 2.75rem; }
   header.top nav a, .crumb a, .tier-line a, .gp-all, label.check a.small { display: inline-flex; align-items: center; min-height: 2.75rem; }

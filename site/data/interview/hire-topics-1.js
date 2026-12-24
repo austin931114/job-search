@@ -78,7 +78,7 @@
       title: "When the first interviewer is an AI",
       why: "It is common in tech, it is growing, and it costs little to prepare for. In a 2026 survey by Greenhouse, a hiring software vendor, 52% of 568 US hiring managers and recruiters said their employers already use AI interviewers. [[gh_2026]]",
       terms: ["recruiter-screen"],
-      what: "Some first interviews are run by software: a voice, chat or video agent asks the questions, and a model scores the answers. In Gartner's survey from the third quarter of 2025, 9% of candidates had done one, and 15% in technology. [[gartner_ai]] Most candidates are not clearly told in advance. [[hrdive_aiquit]]",
+      what: "Some first interviews are run by software: a voice, chat or video agent asks the questions, and a model scores the answers. In Gartner's survey from the third quarter of 2025, 9% of candidates had done one, and 15% in technology. [[gartner_ai]] Most candidates are not clearly told in advance. [[gh_candai]]",
       table: {
         head: ["One documented scorer counts", "It does not count"],
         rows: [
@@ -91,7 +91,7 @@
       more: [
         "**Where the facts come from.** The table is from Amazon Connect Talent, a product that AWS sells to employers, and not a statement about how Amazon itself hires. [[connect_scoring]] HireVue says that its customers approve the questions and the rubric, that candidates can ask for a path without AI, and that people make the decision. [[hirevue]]",
         "**The rules depend on the place.** New York City requires a bias audit and notice 10 business days before such a tool is used. [[nyc144]] California's rules on automated decision systems apply since October 1, 2025. [[ca_ads]] Colorado's rewritten law starts on January 1, 2027 and its rules on January 14, but the Attorney General's office says it will not enforce the law for the first three months. The lawsuit against the older version, which the Justice Department had joined, has been dropped. [[co_sb189 co_ai co_ag doj_co]] Virginia has no law on AI in hiring as of December 2026. The governor proposed AI bills on December 10, 2026, for the 2027 session. [[va_ai]] Federal anti-discrimination law still applies everywhere, and no federal AI hiring law has passed. But the EEOC took down its AI guidance in 2025 and says it will not bring disparate impact cases, and a December 2025 executive order told the Justice Department to challenge state AI laws. [[eeoc_nep eo14365]]",
-        "**Not everyone likes them.** In Greenhouse's 2026 candidate survey, 38% of US candidates had left a process because it included an AI interview, and 70% of those assessed by AI said it was not clearly disclosed beforehand. [[hrdive_aiquit]] Leaving is your right, but it ends that application."
+        "**Not everyone likes them.** In Greenhouse's 2026 candidate survey, 38% of US candidates had left a process because it included an AI interview, and 70% of those assessed by AI said it was not clearly disclosed beforehand. [[gh_candai hrdive_aiquit]] Leaving is your right, but it ends that application."
       ],
       breaks: [
         "Hypothetical answers (\"I would...\"), which the documented scorer does not count. [[connect_scoring]]",
