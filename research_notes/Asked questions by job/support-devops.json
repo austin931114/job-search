@@ -1,0 +1,2888 @@
+{
+ "bank": "support-devops",
+ "rows": [
+  {
+   "id": "DEV-02",
+   "ref": "network#peer",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "How does VPC peering connect two networks, and what does it not do?",
+   "src": [
+    "dev.to post, DevOps engineer, 2025",
+    ""
+   ],
+   "year": 2025
+  },
+  {
+   "id": "DEV-03",
+   "ref": "devops#apply",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "Create five servers in Terraform, each with a different name and size.",
+   "src": [
+    "dev.to post, DevOps engineer, 2025",
+    ""
+   ],
+   "year": 2025
+  },
+  {
+   "id": "DEV-05",
+   "ref": "devops#image",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "What do several stages in a Dockerfile give you, and can one stage build on another?",
+   "src": [
+    "dev.to post, DevOps engineer, 2025",
+    ""
+   ],
+   "year": 2025
+  },
+  {
+   "id": "DEV-07",
+   "ref": "devops#crash",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "A pod keeps crashing and restarting with CrashLoopBackOff. How do you find the cause?",
+   "src": [
+    "dev.to post, DevOps engineer, 2025",
+    ""
+   ],
+   "year": 2025
+  },
+  {
+   "id": "DEV-08",
+   "ref": "devops#svc",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "Which types of Kubernetes Service are there, and what is a headless one for?",
+   "src": [
+    "dev.to post, DevOps engineer, 2025",
+    ""
+   ],
+   "year": 2025
+  },
+  {
+   "id": "DEV-09",
+   "ref": "devops#image",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "We have a React app. What would its Dockerfile look like?",
+   "src": [
+    "dev.to post, DevOps engineer, 2025",
+    ""
+   ],
+   "year": 2025
+  },
+  {
+   "id": "DEV-10",
+   "ref": "sup-dep-eks",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "A ReplicaSet in the cluster does not work. How do you debug it?",
+   "src": [
+    "dev.to post, DevOps engineer, 2025",
+    ""
+   ],
+   "year": 2025
+  },
+  {
+   "id": "DEV-12",
+   "ref": "devops#pipe",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "Set up a pipeline for a Node.js app: build the image, push it, and name each stage.",
+   "src": [
+    "dev.to post, DevOps engineer, 2025",
+    ""
+   ],
+   "year": 2025
+  },
+  {
+   "id": "DEV-13",
+   "ref": "web#s3-web",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "Where would you run a static site and a dynamic one on AWS, with your own domain?",
+   "src": [
+    "Hashnode post, junior DevOps engineer, 2025",
+    "https://opsverse.hashnode.dev/my-devops-interview-experience-and-questions-2025"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "DEV-14",
+   "ref": "network#route",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "Two servers sit in different subnets of one VPC. Is an internet gateway part of their path?",
+   "src": [
+    "Hashnode post, junior DevOps engineer, 2025",
+    "https://opsverse.hashnode.dev/my-devops-interview-experience-and-questions-2025"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "DEV-15",
+   "ref": "network#peer",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "How do servers in two VPCs talk, and why not through an internet or NAT gateway?",
+   "src": [
+    "Hashnode post, junior DevOps engineer, 2025",
+    "https://opsverse.hashnode.dev/my-devops-interview-experience-and-questions-2025"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "DEV-16",
+   "ref": "network#subnet",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "Is a new EC2 instance public? How does it get out, and how do you get in?",
+   "src": [
+    "Hashnode post, junior DevOps engineer, 2025",
+    "https://opsverse.hashnode.dev/my-devops-interview-experience-and-questions-2025"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "DEV-17",
+   "ref": "",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "Explain an IAM role to me. When would you use one?",
+   "src": [
+    "Hashnode post, junior DevOps engineer, 2025",
+    "https://opsverse.hashnode.dev/my-devops-interview-experience-and-questions-2025"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "DEV-18",
+   "ref": "devops#sre-nalsd",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "How would you build an app that has to serve millions of requests?",
+   "src": [
+    "Hashnode post, junior DevOps engineer, 2025",
+    "https://opsverse.hashnode.dev/my-devops-interview-experience-and-questions-2025"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "DEV-19",
+   "ref": "devops#pods",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "We already have Docker. Why would we need Kubernetes?",
+   "src": [
+    "Hashnode post, junior DevOps engineer, 2025",
+    "https://opsverse.hashnode.dev/my-devops-interview-experience-and-questions-2025"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "DEV-20",
+   "ref": "devops#dnet",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "What does Docker Compose do, and how does it work?",
+   "src": [
+    "Hashnode post, junior DevOps engineer, 2025",
+    "https://opsverse.hashnode.dev/my-devops-interview-experience-and-questions-2025"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "DEV-21",
+   "ref": "devops#pipe",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "Walk me through your pipeline, from a git push to the running release.",
+   "src": [
+    "Hashnode post, junior DevOps engineer, 2025",
+    "https://opsverse.hashnode.dev/my-devops-interview-experience-and-questions-2025"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "DEV-22",
+   "ref": "sup-scripts",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "A service went down. Write a script that starts it again, and tell me how you schedule it.",
+   "src": [
+    "Hashnode post, junior DevOps engineer, 2025",
+    "https://opsverse.hashnode.dev/my-devops-interview-experience-and-questions-2025"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "DEV-23",
+   "ref": "sup-scripts",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "Find all error lines in a log, first in the shell, then in Python.",
+   "src": [
+    "Hashnode post, junior DevOps engineer, 2025",
+    "https://opsverse.hashnode.dev/my-devops-interview-experience-and-questions-2025"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "DEV-24",
+   "ref": "sup-scripts",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "How would you automate cloud tasks with Python, and when is a shell script better?",
+   "src": [
+    "Hashnode post, junior DevOps engineer, 2025",
+    "https://opsverse.hashnode.dev/my-devops-interview-experience-and-questions-2025"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "DEV-27",
+   "ref": "devops#probes",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "How do liveness and readiness probes differ, and what happens when the control plane fails?",
+   "src": [
+    "Hashnode post, junior DevOps engineer, 2025",
+    "https://opsverse.hashnode.dev/my-devops-interview-experience-and-questions-2025"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "DEV-28",
+   "ref": "sup-dep-basics",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "How do you keep secrets safe in a pipeline, run a canary release, and roll back?",
+   "src": [
+    "Hashnode post, junior DevOps engineer, 2025",
+    "https://opsverse.hashnode.dev/my-devops-interview-experience-and-questions-2025"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "DEV-30",
+   "ref": "devops#pods",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "Explain the architecture of Kubernetes. What does each part do?",
+   "src": [
+    "Medium post, DevOps engineer, 2025",
+    "https://medium.com/@sre-devops-interview/ibm-devops-engineer-interview-experience-a31e4a04cb23"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "DEV-31",
+   "ref": "devops#svc",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "What does a Kubernetes Service do that a pod alone cannot?",
+   "src": [
+    "Medium post, DevOps engineer, 2025",
+    "https://medium.com/@sre-devops-interview/ibm-devops-engineer-interview-experience-a31e4a04cb23"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "DEV-32",
+   "ref": "devops#image",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "How do you build Docker images that are small and quick to build?",
+   "src": [
+    "Medium post, DevOps engineer, 2025",
+    "https://medium.com/@sre-devops-interview/ibm-devops-engineer-interview-experience-a31e4a04cb23"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "DEV-33",
+   "ref": "sup-scripts",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "Write a script that automates a deployment and watches the processes.",
+   "src": [
+    "Medium post, DevOps engineer, 2025",
+    "https://medium.com/@sre-devops-interview/ibm-devops-engineer-interview-experience-a31e4a04cb23"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "DEV-34",
+   "ref": "devops#azure",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "An app has many microservices. How would you set up its pipelines in Azure DevOps?",
+   "src": [
+    "Medium post, DevOps engineer, 2025",
+    "https://medium.com/@sre-devops-interview/pwc-devops-interview-experience-questions-asked-badeea8eeda8"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "DEV-35",
+   "ref": "sup-dep-terraform",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "What is Terraform state, and how does a team share it safely?",
+   "src": [
+    "Medium post, DevOps engineer, 2025",
+    "https://medium.com/@sre-devops-interview/pwc-devops-interview-experience-questions-asked-badeea8eeda8"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "DEV-36",
+   "ref": "devops#svc",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "How do services find each other in Kubernetes, and how is the load spread?",
+   "src": [
+    "Medium post, DevOps engineer, 2025",
+    "https://medium.com/@sre-devops-interview/pwc-devops-interview-experience-questions-asked-badeea8eeda8"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "DEV-37",
+   "ref": "devops#dexit",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "A container starts and stops at once. What do you check?",
+   "src": [
+    "Medium post, DevOps engineer, 2025",
+    "https://medium.com/@sre-devops-interview/pwc-devops-interview-experience-questions-asked-badeea8eeda8"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "DEV-39",
+   "ref": "sup-dep-basics",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "Where do AWS services fit into your release process, and what is an image registry?",
+   "src": [
+    "Medium post, DevOps engineer, 2026",
+    "https://medium.com/@sre-devops-interview/siemens-devops-engineer-interview-experience-questions-099a6d962de1"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "DEV-40",
+   "ref": "devops#dexit",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "Walk me through the life of a container, and name the main parts of Docker.",
+   "src": [
+    "Medium post, DevOps engineer, 2026",
+    "https://medium.com/@sre-devops-interview/siemens-devops-engineer-interview-experience-questions-099a6d962de1"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "DEV-42",
+   "ref": "devops#git",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "How do you delete a Git branch, use the reflog, and choose between revert and reset?",
+   "src": [
+    "Medium post, DevOps engineer, 2026",
+    "https://medium.com/@sre-devops-interview/siemens-devops-engineer-interview-experience-questions-099a6d962de1"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "DEV-43",
+   "ref": "sup-dep-tools",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "What is the difference between CMD and ENTRYPOINT in a Dockerfile?",
+   "src": [
+    "Medium post, DevOps engineer, 2026",
+    "https://medium.com/@sre-devops-interview/siemens-devops-engineer-interview-experience-questions-099a6d962de1"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "DEV-44",
+   "ref": "devops#signals",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "What do you watch in a Kubernetes cluster? And who spreads the load over the pods?",
+   "src": [
+    "Medium post, DevOps engineer, 2026",
+    "https://medium.com/@sre-devops-interview/siemens-devops-engineer-interview-experience-questions-099a6d962de1"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "DEV-45",
+   "ref": "devops#jenkins",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "Explain how Jenkins is built: controller, agents and pipelines.",
+   "src": [
+    "Medium post, DevOps engineer, 2026",
+    "https://medium.com/@sre-devops-interview/siemens-devops-engineer-interview-experience-questions-099a6d962de1"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "DEV-46",
+   "ref": "devops#pipe",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "What do you understand by continuous testing?",
+   "src": [
+    "Medium post, DevOps engineer, 2026",
+    "https://medium.com/@sre-devops-interview/siemens-devops-engineer-interview-experience-questions-099a6d962de1"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "DEV-48",
+   "ref": "devops#rbac",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "How do people and workloads sign in to a cluster, and who decides what they may do?",
+   "src": [
+    "LeetCode Discuss, platform engineer, 2026",
+    "https://leetcode.com/discuss/post/8560520/nvidia-platform-engineer-interview-exper-kae0/"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "DEV-49",
+   "ref": "devops#rbac",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "Many teams need Kubernetes. Would you give them one shared cluster or one each, and why?",
+   "src": [
+    "LeetCode Discuss, platform engineer, 2026",
+    "https://leetcode.com/discuss/post/8560520/nvidia-platform-engineer-interview-exper-kae0/"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "DEV-50",
+   "ref": "devops#res",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "How do requests, limits and QoS classes decide which pods get evicted?",
+   "src": [
+    "LeetCode Discuss, platform engineer, 2026",
+    "https://leetcode.com/discuss/post/8560520/nvidia-platform-engineer-interview-exper-kae0/"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "DEV-51",
+   "ref": "devops#gitops",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "How would you run many clusters with GitOps, and handle changes made by hand?",
+   "src": [
+    "LeetCode Discuss, platform engineer, 2026",
+    "https://leetcode.com/discuss/post/8560520/nvidia-platform-engineer-interview-exper-kae0/"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "DEV-52",
+   "ref": "sup-scripts",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "Write a small program for a cloud task, such as listing and checking resources.",
+   "src": [
+    "Taro, senior DevOps engineer, 2025",
+    "https://www.jointaro.com/interviews/companies/capital-one/experiences/senior-devops-engineer-united-states-january-7-2025-no-offer-neutral-11eae703/"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "DEV-55",
+   "ref": "ginf-windows",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "What have you done with PowerShell scripts, and with Git?",
+   "src": [
+    "Glassdoor, DevOps engineer, 2025",
+    "https://www.glassdoor.ie/Interview/Leidos-Interview-E730545-RVW98108657.htm"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "DEV-58",
+   "ref": "devops#pipe",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "How do you look after a pipeline over its whole life?",
+   "src": [
+    "Glassdoor, DevOps engineer, 2026",
+    "https://www.glassdoor.ca/Interview/Optum-Interview-E2409113-RVW100923843.htm"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "DEV-59",
+   "ref": "devops#ansible",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "What have you done with Ansible, and how does it work?",
+   "src": [
+    "Glassdoor, SRE / DevOps engineer, 2024",
+    "https://www.glassdoor.it/Colloquio/GEICO-Colloquio-E270-RVW84794269.htm"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "DEV-61",
+   "ref": "sup-chd-docker",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "Let's go deep on Docker. How does a container really work inside?",
+   "src": [
+    "Glassdoor, DevOps engineer, 2026",
+    "https://www.glassdoor.ca/Interview/Wells-Fargo-Interview-E8876-RVW104300247.htm"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "DEV-62",
+   "ref": "devops#apply",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "What would Terraform do in this situation? Tell me before you run it.",
+   "src": [
+    "Glassdoor, platform engineer, 2025",
+    "https://static.glassdoor.com.mx/Interview/platform-engineer-interview-questions-SRCH_KO0,17_IP12.htm"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "DEV-63",
+   "ref": "se#algo",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "Solve a basic data structure task, then sketch a system design.",
+   "src": [
+    "Glassdoor, platform engineer, 2025",
+    "https://www.glassdoor.com/Interview/HelloFresh-Interview-E998728-RVW36711849.htm"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "DEV-64",
+   "ref": "design#migrate",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "Let's go deep on your cloud setup: Kubernetes, a migration, and the API gateway in front.",
+   "src": [
+    "Glassdoor, senior platform engineer, 2025",
+    "https://www.glassdoor.com.au/Interview/Palo-Alto-Networks-Interview-E115142-RVW98834229.htm"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "DEV-65",
+   "ref": "devops#scale",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "How does the Cluster Autoscaler decide to add or remove nodes, and what does CoreDNS do?",
+   "src": [
+    "Glassdoor, senior DevOps engineer, 2025",
+    "https://www.glassdoor.ca/Interview/Palo-Alto-Networks-Interview-E115142-RVW99899828.htm"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "DEV-66",
+   "ref": "sup-dep-eks",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "Which kubectl commands would you use to look into this problem?",
+   "src": [
+    "Glassdoor, platform engineer, 2024",
+    "https://static.glassdoor.com.mx/Interview/platform-engineer-interview-questions-SRCH_KO0,17_IP12.htm"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "DEV-67",
+   "ref": "",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "Design a platform where users upload their app, and it scales with the load by itself.",
+   "src": [
+    "Glassdoor, platform engineer, 2025",
+    "https://www.glassdoor.co.uk/Interview/CoreWeave-Senior-Software-Engineer-Interview-Questions-EI_IE5711823.0,9_KO10,34.htm"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "DEV-68",
+   "ref": "se#algo",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "Solve a harder data structure problem, and say what it costs.",
+   "src": [
+    "Taro, senior DevOps engineer, 2025",
+    "https://www.jointaro.com/interviews/companies/meta/experiences/senior-devops-engineer-menlo-park-ca-april-11-2025-no-offer-neutral-a766770f/"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "DEV-69",
+   "ref": "devops#ansible",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "How would you automate the setup of servers and networks?",
+   "src": [
+    "Taro, SRE / DevOps engineer, 2025",
+    "https://www.jointaro.com/interviews/companies/apple/experiences/sredevops-engineer-united-states-november-19-2025-no-offer-positive-d996c86b"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "DEV-70",
+   "ref": "oa#hackerrank",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "test",
+   "words": "A timed online test with three coding tasks of medium size.",
+   "src": [
+    "Taro, network DevOps engineer, 2025",
+    "https://www.jointaro.com/interviews/companies/verizon/experiences/network-devops-engineer-ashburn-virginia-march-11-2025-no-offer-neutral-d34ad137"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "DEV-75",
+   "ref": "devops#pods",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "Tell me how you have used Kubernetes, and what part was your own work.",
+   "src": [
+    "Glassdoor, platform engineer, 2025",
+    "https://www.glassdoor.com.au/Interview/Svitla-Systems-Interview-E285937-RVW94565554.htm"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "DEV-77",
+   "ref": "devops#crash",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "A pod is in CrashLoopBackOff, and its logs are empty. What next?",
+   "src": [
+    "hackajob guide, DevOps engineer, 2025",
+    "https://hackajob.com/talent/technical-assessment/devops-engineer-interview-preparation-guide"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "DEV-78",
+   "ref": "sup-dep-incident",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "The deployment went through, but the service now returns 500 errors. What do you do?",
+   "src": [
+    "hackajob guide, DevOps engineer, 2025",
+    "https://hackajob.com/talent/technical-assessment/devops-engineer-interview-preparation-guide"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "DEV-79",
+   "ref": "devops#scale",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "Traffic doubled overnight, and no new pods start. What do you check?",
+   "src": [
+    "hackajob guide, DevOps engineer, 2025",
+    "https://hackajob.com/talent/technical-assessment/devops-engineer-interview-preparation-guide"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "DEV-80",
+   "ref": "devops#slow",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "Builds take five times as long as last week. Where do you look?",
+   "src": [
+    "hackajob guide, DevOps engineer, 2025",
+    "https://hackajob.com/talent/technical-assessment/devops-engineer-interview-preparation-guide"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "DEV-81",
+   "ref": "devops#dfail",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "It runs fine on your laptop, but not in the cluster. Why could that be?",
+   "src": [
+    "hackajob guide, DevOps engineer, 2025",
+    "https://hackajob.com/talent/technical-assessment/devops-engineer-interview-preparation-guide"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "DEV-83",
+   "ref": "sup-scripts",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "Write short scripts: count errors in a log, restart a failed service, find the largest files.",
+   "src": [
+    "hackajob guide, DevOps engineer, 2025",
+    "https://hackajob.com/talent/technical-assessment/devops-engineer-interview-preparation-guide"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "DEV-84",
+   "ref": "devops#alert",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "How would you design alerts that people do not learn to ignore?",
+   "src": [
+    "hackajob guide, DevOps engineer, 2025",
+    "https://hackajob.com/talent/technical-assessment/devops-engineer-interview-preparation-guide"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "DEV-85",
+   "ref": "devops#state",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "How would you organize Terraform code for a large system?",
+   "src": [
+    "hackajob guide, DevOps engineer, 2025",
+    "https://hackajob.com/talent/technical-assessment/devops-engineer-interview-preparation-guide"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "DEV-86",
+   "ref": "devops#crash",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "A pod is in CrashLoopBackOff. What do the last state, the exit code and old logs say?",
+   "src": [
+    "techinterview.org guide, Kubernetes roles, 2026",
+    "https://www.techinterview.org/post/3233477276/what-kubernetes-interviewers-actually-ask/"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "DEV-87",
+   "ref": "devops#probes",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "The app's log is clean, but a failed liveness probe keeps restarting its pod. Why?",
+   "src": [
+    "techinterview.org guide, Kubernetes roles, 2026",
+    "https://www.techinterview.org/post/3233477276/what-kubernetes-interviewers-actually-ask/"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "DEV-88",
+   "ref": "devops#pods",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "A node is NotReady, and a StatefulSet pod runs on it. What happens to the pod?",
+   "src": [
+    "techinterview.org guide, Kubernetes roles, 2026",
+    "https://www.techinterview.org/post/3233477276/what-kubernetes-interviewers-actually-ask/"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "DEV-89",
+   "ref": "devops#svc",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "Which path does a request take to a pod: ClusterIP, NodePort, LoadBalancer or Ingress?",
+   "src": [
+    "techinterview.org guide, Kubernetes roles, 2026",
+    "https://www.techinterview.org/post/3233477276/what-kubernetes-interviewers-actually-ask/"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "DEV-90",
+   "ref": "devops#res",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "What happens at the memory limit, and what at the CPU limit? Who is evicted first?",
+   "src": [
+    "techinterview.org guide, Kubernetes roles, 2026",
+    "https://www.techinterview.org/post/3233477276/what-kubernetes-interviewers-actually-ask/"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "DEV-91",
+   "ref": "devops#state",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "One data pipeline runs in several Regions. How would you lay out its Terraform repository?",
+   "src": [
+    "Dataford guide, DevOps engineer, 2026",
+    "https://dataford.io/interview-guides/capital-one/devops-engineer"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "DEV-92",
+   "ref": "devops#pods",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "When do you use a Deployment, and when a StatefulSet?",
+   "src": [
+    "Dataford guide, DevOps engineer, 2026",
+    "https://dataford.io/interview-guides/capital-one/devops-engineer"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "SRE-01",
+   "ref": "devops#sre-patterns",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "You have two sorted lists. Make one sorted list, and compare the costs of two ways.",
+   "src": [
+    "LeetCode Discuss, site reliability engineer, 2026",
+    "https://leetcode.com/discuss/post/8301757/"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "SRE-02",
+   "ref": "devops#sre-patterns",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "Two people start at different points of a graph. Where can they meet after equal steps?",
+   "src": [
+    "LeetCode Discuss, site reliability engineer, 2026",
+    "https://leetcode.com/discuss/post/8301757/"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "SRE-03",
+   "ref": "devops#sre-wildcard",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "Does this word fit a pattern in which a question mark stands for any letter?",
+   "src": [
+    "LeetCode Discuss, site reliability engineer, 2026",
+    "https://leetcode.com/discuss/post/8301757/"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "SRE-04",
+   "ref": "devops#sre-wildcard",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "Now list every word the pattern can make. What does that cost?",
+   "src": [
+    "LeetCode Discuss, site reliability engineer, 2026",
+    "https://leetcode.com/discuss/post/8301757/"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "SRE-05",
+   "ref": "devops#sre-wildcard",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "What happens when the pattern has 50 wildcards?",
+   "src": [
+    "LeetCode Discuss, site reliability engineer, 2026",
+    "https://leetcode.com/discuss/post/8301757/"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "SRE-06",
+   "ref": "devops#sre-wildcard",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "Could many machines share the work of listing all the words?",
+   "src": [
+    "LeetCode Discuss, site reliability engineer, 2026",
+    "https://leetcode.com/discuss/post/8301757/"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "SRE-12",
+   "ref": "devops#sre-files",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "Find the entries that appear more than once in a file.",
+   "src": [
+    "Prepfully guide, site reliability engineer, 2026",
+    "https://prepfully.com/interview-guides/google-site-reliability-engineer.md"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "SRE-13",
+   "ref": "devops#sre-files",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "Read a file and compute a value. What if it is empty, huge or has bad lines?",
+   "src": [
+    "Prepfully guide, site reliability engineer, 2026",
+    "https://prepfully.com/interview-guides/google-site-reliability-engineer.md"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "SRE-19",
+   "ref": "sup-dep-incident",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "Errors started right after a deployment. How do you find the cause, and fix it for good?",
+   "src": [
+    "Prepfully guide, site reliability engineer, 2026",
+    "https://prepfully.com/interview-guides/google-site-reliability-engineer.md"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "SRE-23",
+   "ref": "devops#oomk",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "Exit code 137, again and again, every few minutes. What is happening to this pod?",
+   "src": [
+    "Prepfully guide, site reliability engineer, 2026",
+    "https://prepfully.com/interview-guides/google-site-reliability-engineer.md"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "SRE-24",
+   "ref": "devops#sre-nalsd",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "Design a service that analyzes social media posts in real time. How many machines?",
+   "src": [
+    "Prepfully guide, site reliability engineer, 2026",
+    "https://prepfully.com/interview-guides/google-site-reliability-engineer.md"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "SRE-25",
+   "ref": "devops#sre-files",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "Read a CSV file, process the rows, and print the results I ask for.",
+   "src": [
+    "Substack post, production engineer, 2025",
+    "https://reliabilitywhisperer.substack.com/p/2025meta-e4-production-engineer-interview"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "SRE-26",
+   "ref": "",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "Take a sentence and change its words by a rule, such as moving the first letter.",
+   "src": [
+    "Substack post, production engineer, 2025",
+    "https://reliabilitywhisperer.substack.com/p/2025meta-e4-production-engineer-interview"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "SRE-28",
+   "ref": "devops#sre-files",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "Parse this file. Now make it faster, and handle the next requirement.",
+   "src": [
+    "Substack post, production engineer, 2025",
+    "https://reliabilitywhisperer.substack.com/p/2025meta-e4-production-engineer-interview"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "SRE-31",
+   "ref": "coding#bfs",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "Here is a board with ships. Search the grid for them as fast as you can.",
+   "src": [
+    "LeetCode Discuss, production engineer, 2025",
+    "https://leetcode.com/discuss/post/7214157"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "SRE-32",
+   "ref": "devops#sre-files",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "Read several files. Print the words they share, and which files have each word.",
+   "src": [
+    "LeetCode Discuss, production engineer, 2025",
+    "https://leetcode.com/discuss/post/7214157"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "SRE-33",
+   "ref": "devops#signals",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "You have CPU, disk and I/O numbers of a site that fails often. What else do you collect?",
+   "src": [
+    "LeetCode Discuss, production engineer, 2025",
+    "https://leetcode.com/discuss/post/7214157"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "SRE-34",
+   "ref": "",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "A robot can only move, turn and clean. Make it clean the whole unknown room.",
+   "src": [
+    "LeetCode Discuss, production engineer, 2025",
+    "https://leetcode.com/discuss/post/6763822/"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "SRE-35",
+   "ref": "coding#twoptr",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "Check if a sentence reads the same forward and backward.",
+   "src": [
+    "LeetCode Discuss, production engineer, 2025",
+    "https://leetcode.com/discuss/post/6763822/"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "SRE-36",
+   "ref": "devops#sre-files",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "Read two CSV files, join them, and print a computed result.",
+   "src": [
+    "LeetCode Discuss, production engineer, 2025",
+    "https://leetcode.com/discuss/post/6763822/"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "SRE-37",
+   "ref": "devops#sre-fleet",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "Thousands of machines in several data centers need a new kernel. Design the rollout.",
+   "src": [
+    "LeetCode Discuss, production engineer, 2025",
+    "https://leetcode.com/discuss/post/6763822/"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "SRE-40",
+   "ref": "devops#sre-files",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "Print the N most common words in a file. The name and N are arguments.",
+   "src": [
+    "LeetCode Discuss, production engineer intern, 2024",
+    "https://leetcode.com/discuss/post/6380204/meta-production-engineer-intern-london-d-irhs/"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "SRE-41",
+   "ref": "devops#sre-files",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "What if the file is missing, or has fewer words than N? Sort or heap?",
+   "src": [
+    "LeetCode Discuss, production engineer intern, 2024",
+    "https://leetcode.com/discuss/post/6380204/meta-production-engineer-intern-london-d-irhs/"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "SRE-42",
+   "ref": "devops#sre-patterns",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "Count how many friend requests a group can send under age rules.",
+   "src": [
+    "LeetCode Discuss, production engineer intern, 2024",
+    "https://leetcode.com/discuss/post/6380204/meta-production-engineer-intern-london-d-irhs/"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "SRE-43",
+   "ref": "devops#sre-kv",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "Design the system down to its tables. What does the listen call do?",
+   "src": [
+    "LeetCode Discuss, production engineer intern, 2025",
+    "https://leetcode.com/discuss/post/6380204/meta-production-engineer-intern-london-d-irhs/"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "SRE-50",
+   "ref": "coding#plain",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "Return the five most popular stories above a score, without repeats.",
+   "src": [
+    "Prepfully guide, production engineer, 2026",
+    "https://prepfully.com/interview-guides/meta-production-engineer.md"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "SRE-54",
+   "ref": "devops#sre-logpipe",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "Design a message broker that runs on many machines.",
+   "src": [
+    "Prepfully guide, production engineer, 2026",
+    "https://prepfully.com/interview-guides/meta-production-engineer.md"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "SRE-55",
+   "ref": "coding#twoptr",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "Solve an easy puzzle with two pointers.",
+   "src": [
+    "Blind, site reliability engineer, 2024",
+    "https://www.teamblind.com/post/apple-sre-interview-experience-offer-uwt0l2vp"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "SRE-63",
+   "ref": "coding#bfs",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "Solve a search on a graph or grid, with BFS or DFS.",
+   "src": [
+    "Blind, site reliability engineer, 2024",
+    "https://www.teamblind.com/post/apple-sre-interview-experience-offer-uwt0l2vp"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "SRE-64",
+   "ref": "design#app",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "Design a site that hosts code. How do you balance the load, and what do you watch?",
+   "src": [
+    "Blind, site reliability engineer, 2024",
+    "https://www.teamblind.com/post/apple-sre-interview-experience-offer-uwt0l2vp"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "SRE-67",
+   "ref": "devops#sre-patterns",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "Compress a string by a pattern. Which edge cases did you miss?",
+   "src": [
+    "Substack post, site reliability engineer, 2025",
+    "https://reliabilitywhisperer.substack.com/p/05-2025apple-icloud-sre-interview"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "SRE-68",
+   "ref": "devops#sre-patterns",
+   "jobs": [
+    "devops",
+    "swe"
+   ],
+   "kind": "tech",
+   "words": "How many triangles can you make from these lengths? Start simple, then make it faster.",
+   "src": [
+    "Substack post, senior software engineer / SRE, 2025",
+    "https://reliabilitywhisperer.substack.com/p/2025-bloomberg-senior-swesre-interview"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "SRE-69",
+   "ref": "devops#sre-patterns",
+   "jobs": [
+    "devops",
+    "swe"
+   ],
+   "kind": "tech",
+   "words": "When is a dictionary faster than a list, and what are .pyc files?",
+   "src": [
+    "Substack post, senior software engineer / SRE, 2025",
+    "https://reliabilitywhisperer.substack.com/p/2025-bloomberg-senior-swesre-interview"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "SRE-73",
+   "ref": "devops#sre-patterns",
+   "jobs": [
+    "devops",
+    "swe"
+   ],
+   "kind": "tech",
+   "words": "Design a data structure that stores and looks up IP addresses.",
+   "src": [
+    "Substack post, senior software engineer / SRE, 2025",
+    "https://reliabilitywhisperer.substack.com/p/2025-bloomberg-senior-swesre-interview"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "SRE-74",
+   "ref": "devops#scale",
+   "jobs": [
+    "devops",
+    "swe"
+   ],
+   "kind": "tech",
+   "words": "Why do new pods start slowly when traffic is high?",
+   "src": [
+    "Substack post, senior software engineer / SRE, 2025",
+    "https://reliabilitywhisperer.substack.com/p/2025-bloomberg-senior-swesre-interview"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "SRE-78",
+   "ref": "devops#script",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "Here is a log. Write a script that pulls out the facts we need.",
+   "src": [
+    "Substack post, site reliability engineer, 2025",
+    "https://reliabilitywhisperer.substack.com/p/2025etsy-sre-2-interview-experience"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "SRE-79",
+   "ref": "design#app",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "Here is an app. Design its platform: database, logs, metrics and releases.",
+   "src": [
+    "Substack post, site reliability engineer, 2025",
+    "https://reliabilitywhisperer.substack.com/p/2025etsy-sre-2-interview-experience"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "SRE-82",
+   "ref": "devops#sre-files",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "Write your own small version of grep, with only the standard library.",
+   "src": [
+    "Substack post, senior production engineer, 2025",
+    "https://reliabilitywhisperer.substack.com/p/05-2025cisco-thousandeyes-production"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "SRE-84",
+   "ref": "devops#slo",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "What are SLIs and SLOs, and how would you put them in place?",
+   "src": [
+    "Substack post, senior production engineer, 2025",
+    "https://reliabilitywhisperer.substack.com/p/05-2025cisco-thousandeyes-production"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "SRE-85",
+   "ref": "devops#crash",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "Here is a shell. This pod is in CrashLoopBackOff. Fix it while I watch.",
+   "src": [
+    "Substack post, senior production engineer, 2025",
+    "https://reliabilitywhisperer.substack.com/p/05-2025cisco-thousandeyes-production"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "SRE-86",
+   "ref": "devops#sre-nalsd",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "Design a service that has to run at large scale.",
+   "src": [
+    "Substack post, senior production engineer, 2025",
+    "https://reliabilitywhisperer.substack.com/p/05-2025cisco-thousandeyes-production"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "SRE-88",
+   "ref": "devops#sre-kv",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "Write a small key-value server over TCP, with SET, GET and DEL.",
+   "src": [
+    "LeetCode Discuss, site reliability engineer, 2026",
+    "https://leetcode.com/discuss/post/8436269/medianet-sre-interview-experience-bangal-sap1/"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "SRE-93",
+   "ref": "design#structure",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "Explain the basics of system design, and a design pattern such as Factory.",
+   "src": [
+    "LeetCode Discuss, site reliability engineer, 2026",
+    "https://leetcode.com/discuss/post/8436269/medianet-sre-interview-experience-bangal-sap1/"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "SRE-94",
+   "ref": "devops#sre-metricsys",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "Design a system that takes in metrics and sends alerts, at large scale.",
+   "src": [
+    "Final Round AI forum, senior SRE, 2026",
+    "https://www.finalroundai.com/community/t/datadog-sre-onsite-2026-the-observability-system-design-round-tests-a-mindset-shift-that-swe-candidates-almost-never-prep-for/258"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "SRE-95",
+   "ref": "devops#sre-metricsys",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "A metric stops coming. Is it missing, or only late? How does your system know?",
+   "src": [
+    "Final Round AI forum, senior SRE, 2026",
+    "https://www.finalroundai.com/community/t/datadog-sre-onsite-2026-the-observability-system-design-round-tests-a-mindset-shift-that-swe-candidates-almost-never-prep-for/258"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "SRE-99",
+   "ref": "devops#script",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "Write code that reads logs or trade data and computes results.",
+   "src": [
+    "Substack post, SRE or DevOps engineer, 2025",
+    "https://reliabilitywhisperer.substack.com/p/the-state-of-sredevops-interviews"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "SRE-100",
+   "ref": "coding#bfs",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "Walk through a graph and find what can be reached.",
+   "src": [
+    "Substack post, SRE or DevOps engineer, 2025",
+    "https://reliabilitywhisperer.substack.com/p/the-state-of-sredevops-interviews"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "SRE-101",
+   "ref": "coding#lru",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "Build a cache that drops the item used longest ago.",
+   "src": [
+    "Aced guide, site reliability engineer, 2026",
+    "https://www.aced.io/guides/google-site-reliability-engineer-interview/questions"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "TAM-05",
+   "ref": "devops#newrelic",
+   "jobs": [
+    "support",
+    "implementation"
+   ],
+   "kind": "tech",
+   "words": "Which of our products would you recommend to this customer, and why?",
+   "src": [
+    "Glassdoor, technical services manager, 2025",
+    "https://www.glassdoor.co.nz/Interview/New-Relic-Technical-Account-Manager-Interview-Questions-EI_IE461657.0,9_KO10,35.htm"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "TAM-06",
+   "ref": "devops#newrelic",
+   "jobs": [
+    "support",
+    "implementation"
+   ],
+   "kind": "tech",
+   "words": "Set up our monitoring agent in a small demo project.",
+   "src": [
+    "Glassdoor, customer-facing technical role, 2024",
+    "https://www.glassdoor.co.nz/Interview/New-Relic-Technical-Account-Manager-Interview-Questions-EI_IE461657.0,9_KO10,35.htm"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "TAM-07",
+   "ref": "devops#splunk",
+   "jobs": [
+    "implementation"
+   ],
+   "kind": "tech",
+   "words": "What is your experience with observability or SIEM tools?",
+   "src": [
+    "Glassdoor, customer success manager, 2024",
+    "https://www.glassdoor.com/Interview/Splunk-Interview-Questions-E117313.htm"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "TAM-11",
+   "ref": "devops#mlt",
+   "jobs": [
+    "support",
+    "implementation"
+   ],
+   "kind": "tech",
+   "words": "What is observability, and what does our product do for it?",
+   "src": [
+    "Glassdoor, technical account manager, 2026",
+    "https://www.glassdoor.com/Interview/Datadog-Interview-Questions-E762009.htm"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "TAM-25",
+   "ref": "support#y-product",
+   "jobs": [
+    "implementation"
+   ],
+   "kind": "tech",
+   "words": "What do you know about our cloud, IoT and on-premises products?",
+   "src": [
+    "Glassdoor, customer success account manager",
+    "https://www.glassdoor.com/Interview/Microsoft-Interview-Questions-E1651.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "TAM-33",
+   "ref": "devops#pipe",
+   "jobs": [
+    "implementation"
+   ],
+   "kind": "tech",
+   "words": "Tell me how a release pipeline works, then solve a small coding task.",
+   "src": [
+    "Glassdoor, customer success",
+    "https://www.glassdoor.com/Interview/Microsoft-Interview-Questions-E1651.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "TAM-36",
+   "ref": "devops#sre-nalsd",
+   "jobs": [
+    "support",
+    "implementation"
+   ],
+   "kind": "tech",
+   "words": "How does adding machines, instead of bigger ones, change load balancing and redundancy?",
+   "src": [
+    "Prepfully, technical account manager, 2026",
+    "https://prepfully.com/interview-questions/google/technical-account-manager"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "TAM-41",
+   "ref": "design#migrate",
+   "jobs": [
+    "support",
+    "implementation"
+   ],
+   "kind": "tech",
+   "words": "Walk me through moving a company from its own servers to the cloud.",
+   "src": [
+    "Prepfully, technical account manager, 2025",
+    "https://prepfully.com/interview-questions/google/technical-account-manager"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "TSEA-21",
+   "ref": "support#r-code",
+   "jobs": [
+    "support"
+   ],
+   "kind": "tech",
+   "words": "Write a small script, and talk while you work.",
+   "src": [
+    "Glassdoor, technical support engineer, 2025",
+    "https://www.glassdoor.com/Interview/Twilio-Technical-Support-Engineer-Interview-Questions-EI_IE410790.0,6_KO7,33.htm"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "TSEC-01",
+   "ref": "dai-ops",
+   "jobs": [
+    "aws-support",
+    "support"
+   ],
+   "kind": "tech",
+   "words": "What is a managed identity, and what is it good for in Azure?",
+   "src": [
+    "AmbitionBox, technical support engineer, 2024",
+    "https://www.ambitionbox.com/interviews/microsoft-corporation-interview-questions/technical-support-engineer"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "TSEC-06",
+   "ref": "devops#azvm",
+   "jobs": [
+    "aws-support",
+    "support"
+   ],
+   "kind": "tech",
+   "words": "How do you set up a virtual machine in the cloud?",
+   "src": [
+    "AmbitionBox, technical support engineer, 2024",
+    "https://www.ambitionbox.com/interviews/microsoft-corporation-interview-questions/technical-support-engineer"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "TSEC-07",
+   "ref": "devops#azvm",
+   "jobs": [
+    "aws-support",
+    "support"
+   ],
+   "kind": "tech",
+   "words": "You cannot connect to a Windows VM in the cloud by Remote Desktop. What do you check?",
+   "src": [
+    "AmbitionBox, technical support engineer, 2024",
+    "https://www.ambitionbox.com/interviews/microsoft-corporation-interview-questions/technical-support-engineer"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "TSEC-23",
+   "ref": "sup-scripts",
+   "jobs": [
+    "aws-support",
+    "support"
+   ],
+   "kind": "tech",
+   "words": "You want to script a job that you do every day. Which language, and why?",
+   "src": [
+    "Prepfully, support engineer, 2024",
+    "https://prepfully.com/interview-questions/microsoft/support-engineer"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "TSEC-40",
+   "ref": "se#unfamiliar",
+   "jobs": [
+    "aws-support",
+    "support"
+   ],
+   "kind": "tech",
+   "words": "Read this Python code, and find the bug.",
+   "src": [
+    "Glassdoor, cloud support engineer, 2026",
+    "https://www.glassdoor.co.uk/Interview/Google-Cloud-Interview-E3162960-RVW97209663.htm"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "TSEC-42",
+   "ref": "se#assessment",
+   "jobs": [
+    "aws-support",
+    "support"
+   ],
+   "kind": "test",
+   "words": "A timed online test on coding, networking and the web.",
+   "src": [
+    "AmbitionBox, technical solutions engineer, 2024",
+    "https://www.ambitionbox.com/interviews/google-interview-questions/technical-solutions-engineer"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "TSEC-43",
+   "ref": "se#algo",
+   "jobs": [
+    "aws-support",
+    "support"
+   ],
+   "kind": "tech",
+   "words": "Solve a basic coding puzzle, and give its time complexity.",
+   "src": [
+    "AmbitionBox, technical solutions engineer, 2024",
+    "https://www.ambitionbox.com/interviews/google-interview-questions/technical-solutions-engineer"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "TSEC-49",
+   "ref": "coding#pandas",
+   "jobs": [
+    "solutions",
+    "support"
+   ],
+   "kind": "tech",
+   "words": "Use pandas to read a log file and compute values from it.",
+   "src": [
+    "Medium post, technical solutions consultant, 2025",
+    ""
+   ],
+   "year": 2025
+  },
+  {
+   "id": "TSEC-50",
+   "ref": "devops#sre-patterns",
+   "jobs": [
+    "solutions",
+    "support"
+   ],
+   "kind": "tech",
+   "words": "For each number, return the product of all the others.",
+   "src": [
+    "Medium post, technical solutions consultant, 2025",
+    ""
+   ],
+   "year": 2025
+  },
+  {
+   "id": "TSEC-51",
+   "ref": "devops#sre-patterns",
+   "jobs": [
+    "solutions",
+    "support"
+   ],
+   "kind": "tech",
+   "words": "Could you reorder the letters of this string so that it reads the same both ways?",
+   "src": [
+    "Medium post, technical solutions consultant, 2025",
+    ""
+   ],
+   "year": 2025
+  },
+  {
+   "id": "TSEC-55",
+   "ref": "design#datamodel",
+   "jobs": [
+    "solutions",
+    "support"
+   ],
+   "kind": "tech",
+   "words": "Design the database for a service that parks cars for guests.",
+   "src": [
+    "Medium post, technical solutions consultant, 2025",
+    ""
+   ],
+   "year": 2025
+  },
+  {
+   "id": "TSED-02",
+   "ref": "devops#ddagent",
+   "jobs": [
+    "support"
+   ],
+   "kind": "test",
+   "words": "An online task: install and set up a tool by following its documentation.",
+   "src": [
+    "Glassdoor, technical support engineer, 2025",
+    "https://www.glassdoor.ca/Interview/Datadog-Technical-Support-Engineer-II-Interview-Questions-EI_IE762009.0,7_KO8,37.htm"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "TSED-03",
+   "ref": "devops#ddagent",
+   "jobs": [
+    "support"
+   ],
+   "kind": "tech",
+   "words": "Our monitoring agent gets no data from a customer's database. Find the faults with me.",
+   "src": [
+    "Glassdoor, technical support engineer, 2024",
+    "https://www.glassdoor.ca/Interview/Datadog-Technical-Support-Engineer-Interview-Questions-EI_IE762009.0,7_KO8,34.htm"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "TSED-14",
+   "ref": "linux#container",
+   "jobs": [
+    "support"
+   ],
+   "kind": "tech",
+   "words": "How is a Kubernetes pod different from a virtual machine?",
+   "src": [
+    "Glassdoor, support engineer, 2024",
+    "https://www.glassdoor.co.uk/Interview/Elastic-Support-Engineer-Interview-Questions-EI_IE751551.0,7_KO8,24.htm"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "TSED-30",
+   "ref": "devops#ansible",
+   "jobs": [
+    "support"
+   ],
+   "kind": "tech",
+   "words": "How do you use Ansible to set up and change many servers?",
+   "src": [
+    "Glassdoor, technical support engineer, 2026",
+    "https://www.glassdoor.co.uk/Interview/Confluent-Interview-E1048428-RVW104312469.htm"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "TSED-35",
+   "ref": "devops#newrelic",
+   "jobs": [
+    "support"
+   ],
+   "kind": "tech",
+   "words": "Add our monitoring agent to a demo app, and show that data arrives.",
+   "src": [
+    "Glassdoor, technical support engineer, 2024",
+    "https://api.glassdoor.com/Interview/New-Relic-Technical-Support-Engineer-Interview-Questions-EI_IE461657.0,9_KO10,36.htm"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "TSED-36",
+   "ref": "linux#container",
+   "jobs": [
+    "support"
+   ],
+   "kind": "tech",
+   "words": "In simple words, what does Docker do?",
+   "src": [
+    "Glassdoor, technical support engineer, 2025",
+    "https://www.glassdoor.ie/Interview/New-Relic-Interview-E461657-RVW96604163.htm"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "TSED-39",
+   "ref": "devops#splunk",
+   "jobs": [
+    "support"
+   ],
+   "kind": "tech",
+   "words": "A customer's log file never shows up in our product. Why could that be?",
+   "src": [
+    "Glassdoor, senior technical support engineer, 2024",
+    "https://www.glassdoor.ca/Interview/Splunk-Senior-Technical-Support-Engineer-Interview-Questions-EI_IE117313.0,6_KO7,40.htm"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "TSED-51",
+   "ref": "web#code-cs",
+   "jobs": [
+    "support"
+   ],
+   "kind": "tech",
+   "words": "What is the time complexity of this code?",
+   "src": [
+    "AmbitionBox, technical support engineer, 2024",
+    "https://www.ambitionbox.com/interviews/redis-labs-interview-questions"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "TSED-53",
+   "ref": "devops#pods",
+   "jobs": [
+    "support"
+   ],
+   "kind": "tech",
+   "words": "Explain containers, and how Kubernetes runs them in the cloud.",
+   "src": [
+    "Glassdoor, technical support engineer, 2024",
+    "https://www.glassdoor.co.uk/Interview/Couchbase-Interview-E612274-RVW87210288.htm"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "ZH-01",
+   "ref": "devops#sre-bigdata",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "Here is a log with time, user and action. How many sessions did each user have?",
+   "src": [
+    "1Point3Acres, site reliability engineer, 2025",
+    "https://www.1point3acres.com/bbs/thread-1141727-1-1.html"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "ZH-03",
+   "ref": "devops#sre-patterns",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "Can one string become the other if L moves only left and R only right?",
+   "src": [
+    "1Point3Acres, site reliability engineer, 2025",
+    "https://www.1point3acres.com/bbs/thread-1136957-1-1.html"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "ZH-04",
+   "ref": "devops#sre-files",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "Read a data file, compute a speed for each record, and print the results.",
+   "src": [
+    "1Point3Acres, production engineer, 2025",
+    "https://www.1point3acres.com/bbs/thread-1186327-1-1.html"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "ZH-05",
+   "ref": "coding#bfs",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "Here is a grid with ships on it. Find and count them.",
+   "src": [
+    "1Point3Acres, production engineer, 2026",
+    "https://www.1point3acres.com/bbs/thread-1186327-1-1.html"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "ZH-09",
+   "ref": "",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "Rewrite every word of a sentence by a few simple rules.",
+   "src": [
+    "1Point3Acres, production engineer, 2025",
+    "https://www.1point3acres.com/interview/thread/1114827"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "ZH-13",
+   "ref": "devops#sre-files",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "Write a small script for a practical job, not a puzzle.",
+   "src": [
+    "1Point3Acres, production engineer, new graduate, 2024",
+    "https://www.1point3acres.com/interview/thread/1050269"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "ZH-14",
+   "ref": "se#algo",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "Solve a short algorithm puzzle, and explain your thinking.",
+   "src": [
+    "1Point3Acres, site reliability engineer, 2025",
+    "https://www.1point3acres.com/interview/thread/1103042"
+   ],
+   "year": 2025
+  }
+ ],
+ "refs": {
+  "devops#sre-files": {
+   "ask": "Write a script that prints the N most common words in a file.",
+   "also": [
+    "Read two CSV files, join them, and print a result.",
+    "What if the file is missing, empty or too big for memory?",
+    "Write your own small version of grep."
+   ]
+  },
+  "devops#sre-patterns": {
+   "ask": "Here are two sorted lists. Merge them into one sorted list, and tell me what it costs.",
+   "also": [
+    "Solve a short puzzle: the slow version first, then a faster one.",
+    "Compress a string by a pattern, and name the edge cases.",
+    "How many triangles can you make from these lengths?"
+   ]
+  },
+  "sup-scripts": {
+   "ask": "Write a script that finds the most common errors in a large log.",
+   "also": [
+    "A service keeps going down. Script a restart, and put it on a schedule.",
+    "You script a job that runs every day. Which language do you pick, and why?",
+    "How would you automate cloud tasks with Python?"
+   ]
+  },
+  "devops#pods": {
+   "ask": "How does Kubernetes work? Walk me through what happens after you apply a Deployment.",
+   "also": [
+    "Explain the architecture of Kubernetes, and what each part does.",
+    "If Docker runs containers, why do we need Kubernetes?",
+    "When do you use a Deployment, and when a StatefulSet?"
+   ]
+  },
+  "devops#pipe": {
+   "ask": "Design a CI/CD pipeline, and walk me through it from a git push to production.",
+   "also": [
+    "Turn an app into a container image and push it, all in one pipeline.",
+    "What is continuous testing?",
+    "How do you look after a pipeline over its whole life?"
+   ]
+  },
+  "devops#crash": {
+   "ask": "A pod is in CrashLoopBackOff, and its logs show nothing wrong. How do you troubleshoot it?",
+   "also": [
+    "A pod keeps restarting, and its logs are empty. What next?",
+    "What do the last state, the exit code and the old logs tell you?",
+    "Here is a shell. Fix this crashing pod while I watch."
+   ]
+  },
+  "devops#svc": {
+   "ask": "What is a Kubernetes Service, and what do you check when calls to it fail?",
+   "also": [
+    "Which Service types are there, and what is a headless one for?",
+    "How do services find each other in Kubernetes?",
+    "Which path does a request take to a pod: ClusterIP, NodePort, LoadBalancer or Ingress?"
+   ]
+  },
+  "devops#sre-nalsd": {
+   "ask": "Your service must handle millions of requests. How do you build for that, and how many machines?",
+   "also": [
+    "Design a service that analyzes social media posts in real time.",
+    "How does adding machines change load balancing and redundancy?",
+    "Design a service that has to run at large scale."
+   ]
+  },
+  "se#algo": {
+   "ask": "You get a problem that you have never seen. Talk me through your first minutes.",
+   "also": [
+    "Solve a data structure problem, and say what it costs.",
+    "Solve a short algorithm puzzle, and think out loud."
+   ]
+  },
+  "devops#sre-wildcard": {
+   "ask": "Your function lists every word a pattern with wildcards can make. What happens with 50 wildcards?",
+   "also": [
+    "Does this word fit a pattern in which a question mark stands for any letter?",
+    "What does it cost to list every word the pattern can make?",
+    "Could many machines share the work of listing the words?"
+   ]
+  },
+  "coding#bfs": {
+   "ask": "In a grid with walls, find the fewest steps from the start to the goal.",
+   "also": [
+    "Here is a grid with ships on it. Find and count them.",
+    "Walk through a graph, and find everything that can be reached.",
+    "Count the islands in a grid."
+   ]
+  },
+  "devops#image": {
+   "ask": "How do you make a Docker image smaller and its build faster?",
+   "also": [
+    "What do several stages in a Dockerfile give you?",
+    "We have a React app. What would its Dockerfile look like?",
+    "What is an image registry?"
+   ]
+  },
+  "devops#ansible": {
+   "ask": "How would you automate server setup? What does Terraform do, and what does Ansible do?",
+   "also": [
+    "What have you done with Ansible, and how does it work?",
+    "How do you use Ansible to change many servers at once?"
+   ]
+  },
+  "devops#scale": {
+   "ask": "How does autoscaling work in Kubernetes, and when do you use an HPA or a VPA?",
+   "also": [
+    "Traffic doubled, and no new pods start. What do you check?",
+    "How does the Cluster Autoscaler decide to add or remove nodes?",
+    "Why do new pods start slowly when traffic is high?"
+   ]
+  },
+  "devops#newrelic": {
+   "ask": "Set up New Relic APM in a small demo app, then show me that it works.",
+   "also": [
+    "Add a monitoring agent to a demo app, and show that data arrives.",
+    "Which of our products would you recommend to this customer, and why?"
+   ]
+  },
+  "network#peer": {
+   "ask": "How does VPC peering work, and can A reach C through B?",
+   "also": [
+    "How do servers in two VPCs talk to each other?",
+    "Why not send the traffic between two VPCs through an internet gateway?",
+    "What does VPC peering not do?"
+   ]
+  },
+  "devops#apply": {
+   "ask": "A Terraform apply stops with an access error after 8 of 14 things. What now?",
+   "also": [
+    "Create five servers in Terraform, each with a different name and size.",
+    "What will Terraform do here? Tell me before you run it.",
+    "What does Terraform do when an apply fails halfway?"
+   ]
+  },
+  "sup-dep-eks": {
+   "ask": "How do you troubleshoot a pod that isn't running?",
+   "also": [
+    "A ReplicaSet in the cluster does not work. How do you debug it?",
+    "Which kubectl commands do you use to look into a problem?"
+   ]
+  },
+  "devops#probes": {
+   "ask": "How do liveness and readiness probes differ? Why could a slow database restart every pod?",
+   "also": [
+    "The app's log is clean, but a failed liveness probe keeps restarting its pod. Why?",
+    "What is the difference between liveness and readiness?"
+   ]
+  },
+  "sup-dep-basics": {
+   "ask": "When would you use a blue/green, canary or rolling deployment?",
+   "also": [
+    "How do you run a canary release, and how do you roll back?",
+    "Which AWS services do you use in a release process?"
+   ]
+  },
+  "devops#dexit": {
+   "ask": "A container stopped. What does exit code 137 tell you, and what doesn't it tell you?",
+   "also": [
+    "A container starts and stops at once. What do you check?",
+    "Walk me through the life of a container, and name the parts of Docker."
+   ]
+  },
+  "devops#signals": {
+   "ask": "You take over a service that has no monitoring. What do you measure first, and why?",
+   "also": [
+    "What do you watch in a Kubernetes cluster?",
+    "A site fails often, and you have CPU and disk numbers. What else do you collect?"
+   ]
+  },
+  "devops#rbac": {
+   "ask": "How do you control access in a Kubernetes cluster, and fix a deploy job that gets Forbidden?",
+   "also": [
+    "How do people and workloads sign in to a cluster?",
+    "Would you give many teams one shared cluster or one each?",
+    "How do you keep teams apart in one cluster?"
+   ]
+  },
+  "devops#res": {
+   "ask": "What happens when a pod reaches its CPU limit, and when it reaches its memory limit?",
+   "also": [
+    "How do requests, limits and QoS classes decide which pods get evicted?",
+    "A node runs low on memory. Which pods go first?"
+   ]
+  },
+  "design#migrate": {
+   "ask": "How would you replace an old system, or move it to the cloud?",
+   "also": [
+    "Walk me through moving a company from its own servers to the cloud.",
+    "How would you move services to Kubernetes, and keep a way back?"
+   ]
+  },
+  "sup-dep-incident": {
+   "ask": "Errors jumped right after a customer's deployment. What do you do first?",
+   "also": [
+    "The release looked fine, but now users get 500 errors. What do you do?",
+    "Errors started after a release. How do you find the cause, and fix it for good?"
+   ]
+  },
+  "devops#state": {
+   "ask": "Every Terraform job has failed for three hours with \"Error acquiring the state lock\". What do you do?",
+   "also": [
+    "How would you organize Terraform code for a large system?",
+    "How would you lay out Terraform for several Regions?",
+    "Terraform says that the state is locked. What do you do?"
+   ]
+  },
+  "coding#twoptr": {
+   "ask": "Which two of these vertical lines hold the most water? Solve it in one pass.",
+   "also": [
+    "Does this sentence read the same forward and backward?",
+    "Solve an easy puzzle with two pointers.",
+    "Find two numbers in a sorted list that add up to a target."
+   ]
+  },
+  "devops#sre-kv": {
+   "ask": "Build a small key-value server over TCP, then put three of them behind a load balancer.",
+   "also": [
+    "Write a server that answers SET, GET and DEL.",
+    "What does the listen call do, and what is the backlog?"
+   ]
+  },
+  "design#app": {
+   "ask": "Draw a web app that stays up when something fails.",
+   "also": [
+    "Here is an app. Design its platform: database, logs, metrics and releases.",
+    "Design a site that hosts code. How do you balance the load?"
+   ]
+  },
+  "devops#script": {
+   "ask": "Here's a web server's log. Tell me which pages fail most often. Talk while you work.",
+   "also": [
+    "Here is a log. Write a script that pulls out the facts we need.",
+    "Write code that reads logs or trade data and computes results."
+   ]
+  },
+  "devops#sre-metricsys": {
+   "ask": "Design a system for metrics and alerts. How does it tell a dead host from a late one?",
+   "also": [
+    "Design a system that takes in metrics and sends alerts, at large scale.",
+    "How do you tell a missing metric from a late one?"
+   ]
+  },
+  "devops#splunk": {
+   "ask": "One log file never shows up in Splunk, though others from that server do. Why?",
+   "also": [
+    "What is your experience with observability or SIEM tools?",
+    "A customer's log file is missing from our product. What could cause it?"
+   ]
+  },
+  "devops#azvm": {
+   "ask": "A customer can't reach their Windows VM in Azure by Remote Desktop. What do you check?",
+   "also": [
+    "How do you set up a virtual machine in Azure?",
+    "You cannot connect to a Windows server by Remote Desktop. Why?"
+   ]
+  },
+  "devops#ddagent": {
+   "ask": "A customer's PostgreSQL integration in Datadog sends nothing. Work through it with me.",
+   "also": [
+    "The agent runs, but no data arrives. Find the faults with me.",
+    "How do you find out why an agent sends no data?"
+   ]
+  },
+  "linux#container": {
+   "ask": "Explain what a container is to a customer who knows only virtual machines.",
+   "also": [
+    "In simple words, what does Docker do?",
+    "How is a Kubernetes pod different from a virtual machine?"
+   ]
+  },
+  "web#s3-web": {
+   "ask": "How would you host a React site on AWS, and what would you watch out for?",
+   "also": [
+    "How would you host a static site and a dynamic site on AWS?",
+    "When is a bucket enough for a website, and when do you need a server?"
+   ]
+  },
+  "network#route": {
+   "ask": "Two routes match the same address. Which one does AWS use?",
+   "also": [
+    "Two servers sit in different subnets of one VPC. Which route do they use?",
+    "How does a route table decide where a packet goes?"
+   ]
+  },
+  "network#subnet": {
+   "ask": "What makes a subnet public, and is a new EC2 instance public by default?",
+   "also": [
+    "How does a server in a VPC get to the internet, and how do you get in?",
+    "What is the difference between a public and a private subnet?"
+   ]
+  },
+  "devops#dnet": {
+   "ask": "A container is running, but the browser can't reach it. What do you check?",
+   "also": [
+    "What does Docker Compose do, and how does it work?",
+    "How do containers find each other by name?"
+   ]
+  },
+  "devops#azure": {
+   "ask": "This team runs on Azure, and you've used AWS. How would you get productive here?",
+   "also": [
+    "An app has many microservices. How would you set up its pipelines in Azure DevOps?",
+    "What is different when you run Kubernetes on Azure?"
+   ]
+  },
+  "sup-dep-terraform": {
+   "ask": "How do you keep Terraform state safe for a team?",
+   "also": [
+    "What is Terraform state, and how do several people share it?"
+   ]
+  },
+  "devops#git": {
+   "ask": "The last merge to main broke production. How do you take it back?",
+   "also": [
+    "What is the difference between git revert and git reset?",
+    "How do you delete a Git branch, and what is the reflog for?"
+   ]
+  },
+  "sup-dep-tools": {
+   "ask": "What is the difference between CMD and ENTRYPOINT in a Dockerfile?",
+   "also": [
+    "Why does a container ignore the stop signal?",
+    "What are the exec form and the shell form in a Dockerfile?"
+   ]
+  },
+  "devops#jenkins": {
+   "ask": "We use Jenkins, and you've used GitHub Actions. How would you get started here?",
+   "also": [
+    "Explain the architecture of Jenkins: controller, agents and pipelines.",
+    "What have you done with Jenkins?"
+   ]
+  },
+  "devops#gitops": {
+   "ask": "What is GitOps, and why let the cluster pull its changes instead of pushing them?",
+   "also": [
+    "How would you run many clusters with GitOps?",
+    "Somebody changed the cluster by hand. What does GitOps do?"
+   ]
+  },
+  "ginf-windows": {
+   "ask": "How would you write a PowerShell script that safely changes 500 users or 50 servers?",
+   "also": [
+    "What have you done with PowerShell?"
+   ]
+  },
+  "sup-chd-docker": {
+   "ask": "How is a container different from a virtual machine, and how does it work inside?",
+   "also": [
+    "What are Docker's bridge, host and none network modes?",
+    "Two containers keep stopping. How do you find out why?"
+   ]
+  },
+  "oa#hackerrank": {
+   "ask": "Your code passes the 3 sample cases of a timed test with hidden cases. What next?",
+   "also": [
+    "Your first version works. When do you submit it?"
+   ]
+  },
+  "devops#slow": {
+   "ask": "The pipeline takes 40 minutes, and people have started to skip it. What do you do?",
+   "also": [
+    "Builds take five times as long as last week. Where do you look?",
+    "How do you make a build faster?"
+   ]
+  },
+  "devops#dfail": {
+   "ask": "The same Dockerfile builds on your laptop and fails in the pipeline. What do you compare?",
+   "also": [
+    "It runs fine on your laptop, but not in the cluster. Why could that be?"
+   ]
+  },
+  "devops#alert": {
+   "ask": "Your team gets 60 alerts a night, and nobody reads them anymore. What do you do?",
+   "also": [
+    "How would you design alerts that people do not learn to ignore?",
+    "What makes a good alert?"
+   ]
+  },
+  "devops#oomk": {
+   "ask": "A pod restarts with exit code 137. What is going on, and would you raise the limit?",
+   "also": [
+    "A container is OOMKilled. Would you double its memory limit?"
+   ]
+  },
+  "devops#sre-fleet": {
+   "ask": "Design a pipeline that upgrades the kernel on 50,000 machines in several data centers.",
+   "also": [
+    "How do you roll out a risky change to thousands of servers?"
+   ]
+  },
+  "coding#plain": {
+   "ask": "From a list of orders, return the two products with the most units sold.",
+   "also": [
+    "Return the five most popular stories above a score, without repeats.",
+    "Count and group a list of records in plain Python."
+   ]
+  },
+  "devops#sre-logpipe": {
+   "ask": "Design a system that collects the logs of 20,000 servers and lets engineers search the last two weeks.",
+   "also": [
+    "Design a message broker that runs on many machines.",
+    "How would you collect and search the logs of many servers?"
+   ]
+  },
+  "devops#slo": {
+   "ask": "What are SLIs and SLOs? Define one for a shop's checkout, with real numbers.",
+   "also": [
+    "How would you put SLOs in place for a service?",
+    "What is an error budget, and what happens when it is used up?"
+   ]
+  },
+  "design#structure": {
+   "ask": "How do you approach a design question?",
+   "also": [
+    "Explain the basics of system design.",
+    "Where do you start when you design a system?"
+   ]
+  },
+  "coding#lru": {
+   "ask": "Implement an LRU cache with get and put in O(1) time.",
+   "also": [
+    "Build a cache that drops the item used longest ago."
+   ]
+  },
+  "devops#mlt": {
+   "ask": "What is observability? How do metrics, logs and traces show why an app is slow?",
+   "also": [
+    "What is the difference between metrics, logs and traces?",
+    "What is observability, and what does our product do for it?"
+   ]
+  },
+  "support#y-product": {
+   "ask": "What do you know about our product?",
+   "also": [
+    "What do you know about our cloud and our other products?",
+    "What does our company do, and who uses it?"
+   ]
+  },
+  "support#r-code": {
+   "ask": "Here's a log file with a million lines. Which hour had the most errors? Talk me through it.",
+   "also": [
+    "Write a small script, and talk while you work.",
+    "Count the errors in this log, hour by hour."
+   ]
+  },
+  "dai-ops": {
+   "ask": "A request to an Azure resource is denied. How do you find the cause?",
+   "also": [
+    "What is a managed identity, and what is it good for in Azure?"
+   ]
+  },
+  "se#unfamiliar": {
+   "ask": "Find the bug in code you have never seen: a report misses each month's last day.",
+   "also": [
+    "Read this Python code, and find the bug.",
+    "You have 45 minutes and code that you did not write. Where do you start?"
+   ]
+  },
+  "se#assessment": {
+   "ask": "In a work situation, two of the answers look good. How do you choose?",
+   "also": [
+    "A timed online test comes before the interviews. How do you get ready?"
+   ]
+  },
+  "coding#pandas": {
+   "ask": "Join two tables in pandas and sum by group. How do you prove the total is right?",
+   "also": [
+    "Use pandas to read a log file and compute values from it."
+   ]
+  },
+  "design#datamodel": {
+   "ask": "How would you store this? Sketch the tables.",
+   "also": [
+    "Design the database for a service that parks cars for guests.",
+    "Which tables would you need for this app?"
+   ]
+  },
+  "web#code-cs": {
+   "ask": "Our export takes 2 seconds for 1,000 rows and more than 3 minutes for 10,000. Why?",
+   "also": [
+    "What is the time complexity of this code?",
+    "Why does this code get slow with more data?"
+   ]
+  },
+  "devops#sre-bigdata": {
+   "ask": "Here's a log with time, user and action. Count the sessions of each user.",
+   "also": [
+    "Count each user's sessions in a log that does not fit in memory."
+   ]
+  }
+ },
+ "missing": [
+  {
+   "ask": "What is an IAM role, and when do you use one instead of an access key?",
+   "rows": [
+    "DEV-17"
+   ],
+   "jobs": [
+    "devops"
+   ],
+   "why": "No part says in plain words what a role is, who may take it on (the trust policy), and that it gives keys that run out. web#sdk-creds, web#lam-perm, devops#cisecret and chg-iam each use roles for one case only."
+  },
+  {
+   "ask": "Design a platform where users upload their app, and it scales with the load by itself.",
+   "rows": [
+    "DEV-67"
+   ],
+   "jobs": [
+    "devops"
+   ],
+   "why": "No worked design of a platform that runs other people's apps: upload, image build, walls between users, limits, and scaling up and down. devops#rbac and devops#scale cover single pieces."
+  },
+  {
+   "ask": "Rewrite every word of a sentence by a few simple rules.",
+   "rows": [
+    "ZH-09",
+    "SRE-26"
+   ],
+   "jobs": [
+    "devops"
+   ],
+   "why": "No small text task: split a sentence, change each word, join it again, and test odd input. Two reports have it."
+  },
+  {
+   "ask": "A robot can only move, turn and clean. Make it clean the whole unknown room.",
+   "rows": [
+    "SRE-34"
+   ],
+   "jobs": [
+    "devops"
+   ],
+   "why": "coding#bfs searches a grid that is known from the start. No part shows a depth-first search that walks back by itself."
+  },
+  {
+   "ask": "Which design patterns have you used, and when would you use a Factory?",
+   "rows": [
+    "SRE-93"
+   ],
+   "jobs": [
+    "devops"
+   ],
+   "why": "design#structure answers the first half of this row. No part explains a named pattern such as Factory; web#code-cs stops at inheritance and polymorphism."
+  }
+ ],
+ "dupes": [
+  {
+   "refs": [
+    "devops#apply",
+    "sup-dep-core"
+   ],
+   "why": "Both ask what is true after a Terraform apply that stops halfway, and how you go on."
+  },
+  {
+   "refs": [
+    "devops#state",
+    "sup-dep-terraform"
+   ],
+   "why": "Both teach one shared place for the state, the lock, and when to force the unlock."
+  },
+  {
+   "refs": [
+    "devops#rollout",
+    "sup-dep-basics"
+   ],
+   "why": "Both teach rolling, blue/green and canary releases, going back, and a database change in steps."
+  },
+  {
+   "refs": [
+    "devops#git",
+    "web#code-git"
+   ],
+   "why": "Both answer how to take a bad commit out of main with git revert."
+  },
+  {
+   "refs": [
+    "devops#git",
+    "sup-dep-tools"
+   ],
+   "why": "Both teach git revert next to git reset for a change that others already have."
+  },
+  {
+   "refs": [
+    "devops#image",
+    "sup-dep-tools"
+   ],
+   "why": "Both teach the order of the steps in a Dockerfile, so that the cache is used."
+  },
+  {
+   "refs": [
+    "devops#dnet",
+    "network#docker"
+   ],
+   "why": "Both answer why nobody outside can open an app that runs in a container."
+  },
+  {
+   "refs": [
+    "devops#svc",
+    "network#k8s"
+   ],
+   "why": "Both follow a request to healthy pods: Service, endpoints, labels, then the entry from outside."
+  },
+  {
+   "refs": [
+    "network#5xx",
+    "sup-dep-elb"
+   ],
+   "why": "Both explain what 502, 503 and 504 from an AWS load balancer mean."
+  },
+  {
+   "refs": [
+    "devops#cfn",
+    "sup-dep-cfn"
+   ],
+   "why": "Both explain what a failed CloudFormation update leaves behind and how to continue a stuck rollback."
+  },
+  {
+   "refs": [
+    "linux#container",
+    "sup-chd-docker"
+   ],
+   "why": "Both explain a container next to a virtual machine, with namespaces and cgroups."
+  },
+  {
+   "refs": [
+    "devops#pods",
+    "sup-chd-k8s"
+   ],
+   "why": "Both explain the parts of a cluster and what happens after an apply."
+  },
+  {
+   "refs": [
+    "sup-dep-eks",
+    "dev-k8s"
+   ],
+   "why": "Both teach how to read the states of a pod that does not run."
+  },
+  {
+   "refs": [
+    "devops#dexit",
+    "dev-docker"
+   ],
+   "why": "Both teach the exit codes of a stopped container, with 137 first."
+  },
+  {
+   "refs": [
+    "network#igw",
+    "sup-core"
+   ],
+   "why": "Both answer why an instance cannot reach the internet."
+  },
+  {
+   "refs": [
+    "web#iam",
+    "sup-dep-iam"
+   ],
+   "why": "Both answer AccessDenied: read the message, then find the policy that said no."
+  },
+  {
+   "refs": [
+    "web#sdk-creds",
+    "sup-ch-iam-app"
+   ],
+   "why": "Both explain why the SDK uses other credentials than you expect."
+  },
+  {
+   "refs": [
+    "linux#textlogs",
+    "web#code-logs"
+   ],
+   "why": "Both answer what to do first with a log of a million lines or more."
+  },
+  {
+   "refs": [
+    "web#code-logs",
+    "support#t-count"
+   ],
+   "why": "Both count the status codes of an access log, then look at what the errors share."
+  },
+  {
+   "refs": [
+    "sup-scripts",
+    "support#r-code"
+   ],
+   "why": "Both count the errors of a large log with awk, sort and uniq, then in Python."
+  },
+  {
+   "refs": [
+    "devops#coding",
+    "se#algo"
+   ],
+   "why": "Both answer how to start on a task that you have never seen."
+  }
+ ]
+}

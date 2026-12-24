@@ -54,6 +54,8 @@ function ownAsk(ref) {
 const marketAsk = (ref, title) => ref.indexOf('mkt-') === 0 ? 'What do you know about ' + title.split(':')[0] + ', and how does it make money?' : '';
 // A question that stands in quotes as a whole, also with a note behind it.
 const bare = (s) => String(s || '').trim().replace(/^"([^"]+)"(\s*\([^)]*\))?$/, '$1').replace(/^"([^"]+)" A frame that fits any employer\.$/, '$1');
+// An invitation to a test is a report, but no other wording of a question.
+const INVITE = /^(please )?take (this|a|an)\b.*\b(test|assessment)\b/i;
 // Sites that show a report only after a login.
 const LOGIN = /(^|\.)(glassdoor|linkedin|teamblind|1point3acres)\./;
 
@@ -75,6 +77,8 @@ const refs = topics.flatMap((id) => { const t = Ask.topic(id); return t.core.con
 
 // ---------------------------------------------------------------- the question banks
 const banks = fs.existsSync(DIR) ? fs.readdirSync(DIR).filter((f) => f.endsWith('.json')).sort().map((f) => Object.assign({ name: f.slice(0, -5) }, JSON.parse(fs.readFileSync(path.join(DIR, f), 'utf8')))).filter((b) => (b.rows || []).length) : [];
+if (!banks.length) { console.error('No question bank with rows in ' + DIR + '. Nothing was written.'); process.exit(1); }
+const before = fs.existsSync(OUT) ? Number((/ in (\d+) question banks/.exec(fs.readFileSync(OUT, 'utf8').slice(0, 200)) || [])[1]) || 0 : 0;
 const rows = [], every = [], said = {}, same = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 // The report behind a row: its page without the parts of the address that vary, or its label when it has no address.
 const pageOf = (r) => { const s = r.src || []; return (/^https?:/.test(s[1] || '') ? s[1].replace(/^https?:\/\/(www\.)?/, '').replace(/#.*$|[?&]utm_[^&]*/g, '').replace(/^(leetcode\.com\/discuss\/post\/\d+).*/, '$1').replace(/\/$/, '') : s[0] || '') + ' ' + (r.year || ''); };
@@ -111,7 +115,7 @@ const q = {}, all = {};
 refs.forEach((ref) => {
   const words = (said[ref] || []).slice().sort((a, b) => b.n - a.n), best = words.find((x) => x.ask), mine = byRef[ref] || [];
   const title = ((w.PLACES || {})[ref] || [''])[0], o = { ask: bare(ownAsk(ref) || (best && best.ask) || marketAsk(ref, title) || Ask.q(ref, null).ask) };
-  const also = [...new Map(words.flatMap((x) => (x === best ? [] : [x.ask]).concat(x.also)).filter((x) => x && same(x) !== same(o.ask)).map((x) => [same(x), x])).values()].slice(0, 3);
+  const also = [...new Map(words.flatMap((x) => (x === best ? [] : [x.ask]).concat(x.also)).filter((x) => x && !INVITE.test(x) && same(x) !== same(o.ask)).map((x) => [same(x), x])).values()].slice(0, 3);
   all[ref] = distinct(mine);
   if (also.length) o.also = also;
   if (mine.length) { o.n = all[ref]; const src = sources(mine); if (src.length) o.src = src; }
@@ -125,7 +129,7 @@ function count(list) { const by = {}, n = {}; list.forEach((r) => { (by[r.ref] =
 // What recruiters ask: by question, the reports, and the job families that they come from.
 const inCalls = rows.filter((r) => r.kind === 'recruiter'), calls = count(inCalls), wide = {};
 inCalls.forEach((r) => { (wide[r.ref] = wide[r.ref] || new Set()); r.fams.forEach((j) => wide[r.ref].add(j)); });
-if (rows.length) families.forEach((fam) => {
+families.forEach((fam) => {
   const mine = rows.filter((r) => r.fams.indexOf(fam) >= 0), total = count(mine);
   jobs[fam] = {}; of[fam] = {};
   KINDS.forEach((kind) => {
@@ -162,4 +166,5 @@ const made = banks.map((b) => b.made || b.date || '').concat('2026-12-23').sort(
 fs.writeFileSync(OUT, '// Written by tools/build-asked.mjs from ' + distinct(every) + ' reports in ' + banks.length + ' question banks. Do not edit it by hand.\n' +
   'window.ASKED = { made: ' + JSON.stringify(made) + ', q: {\n' + lines(q) + '\n}, jobs: {\n' + lines(jobs) + '\n}, of: {\n' + lines(of) + '\n}' + (Object.keys(more).length ? ', more: {\n' + lines(more) + '\n}' : '') + ' };\n');
 console.log(refs.length + ' questions, ' + Object.keys(byRef).length + ' of them reported, ' + distinct(every) + ' reports with ' + every.length + ' rows in ' + banks.length + ' banks, ' + Math.round(fs.statSync(OUT).size / 1024) + ' KB');
+if (banks.length < before) console.log('Look out: the file before this run came from ' + before + ' banks. Is a bank missing in ' + DIR + '?');
 if (problems.length) console.log(problems.length + ' problems:\n' + problems.slice(0, 40).join('\n'));
