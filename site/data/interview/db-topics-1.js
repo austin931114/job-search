@@ -12,7 +12,7 @@
     { id: "sql", title: "SQL you may have to write" },
     { id: "engines", title: "Other engines" }
   ];
-  G.topics = [
+  G.topics = (G.topics || []).concat([
     // ------------------------------------------------------------ the basics
     { id: "parts", group: "basics", imp: "more", title: "What happens when you run a query",
       terms: ["explain", "db-index", "db-lock", "transaction-log", "max-connections"],
