@@ -1,12 +1,13 @@
-// Tests the page with the tasks (site/case.html) as far as that works without a browser. Its script runs here with the site's
-// own data, in a small stand-in for a browser tab: it draws the HTML into a tree, passes on clicks and keys, and keeps the
-// history of the tab. Every task of the data is drawn, and the ways through the page are gone through once.
+// Tests the two pages with the tasks (site/case.html and site/scenarios.html) as far as that works without a browser. Their
+// scripts run here with the site's own data, in a small stand-in for a browser tab: it draws the HTML into a tree, passes on
+// clicks and keys, and keeps the history of the tab. Every task of the data is drawn, and the ways through the pages are gone
+// through once.
 // Run from the repository root: node tests/case-test.js
 // It touches no file, starts no server and sends nothing.
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const { clean } = require('../serve.js');
-const SITE = path.join(__dirname, '..', 'site'), PAGE = fs.readFileSync(path.join(SITE, 'case.html'), 'utf8');
+const SITE = path.join(__dirname, '..', 'site');
 let pass = 0, fail = 0;
 function check(name, ok, detail) {
   if (ok) pass++; else fail++;
@@ -30,19 +31,37 @@ class El {
   set innerHTML(html) { this.kids = parse(html).kids; this.kids.forEach((k) => { if (typeof k !== 'string') k.parentNode = this; }); }
   getAttribute(k) { return k in this.attrs ? this.attrs[k] : null; }
   setAttribute(k, v) { this.attrs[k] = String(v); }
+  get name() { return this.attrs.name || ''; }
+  get classList() {
+    const e = this, all = () => e.className.split(' ').filter(Boolean), put = (c, on) => { e.className = all().filter((x) => x !== c).concat(on ? c : []).join(' '); return on; };
+    return { contains: (c) => all().includes(c), add: (c) => put(c, true), remove: (c) => put(c, false), toggle: (c, on) => put(c, on === undefined ? !all().includes(c) : !!on) };
+  }
   // One tag, id, class or attribute, or several of them joined, without spaces.
-  is(sel) {
-    return sel.split(',').some((s) => /^[\w.#[\]="-]+$/.test(s.trim()) && s.trim().match(/[#.]?[\w-]+|\[[^\]]+\]/g).every((p) => {
+  fits(s) {
+    return /^[\w.#[\]="-]+$/.test(s) && s.match(/[#.]?[\w-]+|\[[^\]]+\]/g).every((p) => {
       const [k, v] = p.replace(/[[\]"]/g, '').split('=');
       return p[0] === '#' ? this.id === p.slice(1) : p[0] === '.' ? this.className.split(' ').includes(p.slice(1)) : p[0] === '[' ? k in this.attrs && (v == null || this.attrs[k] === v) : this.tag === p;
-    }));
+    });
+  }
+  // The same, or one inside another one, with a space between them.
+  is(sel) {
+    return sel.split(',').some((s) => {
+      const steps = s.trim().split(/\s+/);
+      if (!this.fits(steps.pop())) return false;
+      for (let x = this.parentNode; steps.length && x; x = x.parentNode) if (x.fits(steps[steps.length - 1])) steps.pop();
+      return !steps.length;
+    });
   }
   querySelectorAll(sel) { return this.kids.reduce((all, k) => (typeof k === 'string' ? all : all.concat(k.is(sel) ? [k] : [], k.querySelectorAll(sel))), []); }
   querySelector(sel) { return this.querySelectorAll(sel)[0] || null; }
   closest(sel) { return this.is(sel) ? this : this.parentNode && this.parentNode.closest(sel); }
   removeChild(k) { this.kids = this.kids.filter((x) => x !== k); }
+  remove() { this.parentNode.removeChild(this); }
+  appendChild(k) { k.parentNode = this; this.kids.push(k); return k; }
+  insertAdjacentHTML(at, html) { const l = parse(html).kids; l.forEach((k) => { k.parentNode = this; }); this.kids = at === 'afterbegin' ? l.concat(this.kids) : this.kids.concat(l); }
   addEventListener(type, fn) { (this.on[type] = this.on[type] || []).push(fn); }
   getBoundingClientRect() { return { top: 0, bottom: 0 }; }
+  scrollIntoView() { El.shown = this; }
   focus() { El.active = this; }
 }
 function parse(html) {
@@ -56,14 +75,15 @@ function parse(html) {
     if (BLOCK.test(tag) && at.closest('p')) throw new Error('<' + tag + '> inside a <p>');
     const e = new El(tag, attrs, at);
     at.kids.push(e);
-    if (!VOID.test(tag)) at = e;
+    if (!VOID.test(tag) && !/\/\s*$/.test(m[3])) at = e;
   });
   if (at !== top) throw new Error('<' + at.tag + '> stays open');
   return top;
 }
-// What a reader sees: without the inside of a closed <details>, whose summary stays.
+// What a reader sees: without what is hidden, and without the inside of a closed <details>, whose summary stays.
 function seen(e) {
   if (typeof e === 'string') return e;
+  if (e.classList.contains('hidden')) return '';
   const kids = e.tag === 'details' && !('open' in e.attrs) ? e.kids.filter((k) => k.tag === 'summary') : e.kids;
   return kids.map(seen).join(e.tag === 'pre' || e.tag === 'code' ? '' : ' ');
 }
@@ -76,8 +96,14 @@ const primary = (e) => e.querySelectorAll('.primary');
 // ---------------------------------------------------------------- a tab of a browser
 const SCRIPTS = {};
 const code = (f) => (SCRIPTS[f] = SCRIPTS[f] || new vm.Script(fs.readFileSync(path.join(SITE, f), 'utf8'), { filename: f }));
-const TAGS = (PAGE.match(/<script src="[^"]+"/g) || []).map((x) => x.slice(13, -1));
-const OWN = new vm.Script(/<script>([\s\S]*?)<\/script>/.exec(PAGE)[1], { filename: 'case.html' });
+// A page: the scripts that it names, its own script, and what stands in its <main> before that runs.
+const PAGES = {}, pageOf = (f) => {
+  if (!PAGES[f]) {
+    const html = fs.readFileSync(path.join(SITE, f), 'utf8');
+    PAGES[f] = { tags: (html.match(/<script src="[^"]+"/g) || []).map((x) => x.slice(13, -1)), own: new vm.Script(/<script>([\s\S]*?)<\/script>/.exec(html)[1], { filename: f }), main: /<main[^>]*>([\s\S]*?)<\/main>/.exec(html)[1] };
+  }
+  return PAGES[f];
+};
 // The history: each step has its address, its state and the document that it belongs to. Two steps of the same document change
 // with a popstate event, all others load the page again. local and session outlive a page, as in a browser.
 class Tab {
@@ -92,10 +118,10 @@ class Tab {
   }
   load(type) {
     const tab = this, step = () => this.steps[this.now], u = new URL('file:///site/' + step().address), store = (box) => ({ getItem: (k) => (k in box ? box[k] : null), setItem: (k, v) => { box[k] = String(v); }, removeItem: (k) => { delete box[k]; } });
-    const main = this.main = new El('main', { id: 'main' }), body = new El('body'), header = new El('header');
-    this.onWindow = {}; this.onDocument = {}; this.files = []; El.active = body; main.parentNode = body;
+    const main = this.main = new El('main', { id: 'main' }), body = new El('body'), header = new El('header'), page = pageOf(u.pathname.split('/').pop());
+    this.onWindow = {}; this.onDocument = {}; this.files = []; El.active = body; main.parentNode = body; main.innerHTML = page.main;
     const listen = (on) => (t, fn) => { (on[t] = on[t] || []).push(fn); };
-    const w = this.w = { console, URLSearchParams, setTimeout, clearTimeout, setInterval: (fn) => { tab.tick = fn; return 1; }, clearInterval: () => { tab.tick = null; }, navigator: {}, scrollTo() {}, scrollBy() {}, addEventListener: listen(this.onWindow),
+    const w = this.w = { console, URLSearchParams, MutationObserver: function () { this.observe = this.takeRecords = () => {}; }, setTimeout, clearTimeout, setInterval: (fn) => { tab.tick = fn; return 1; }, clearInterval: () => { tab.tick = null; }, navigator: { clipboard: { writeText: (x) => { tab.copied = x; return Promise.resolve(); } } }, scrollTo() {}, scrollBy() {}, alert: (x) => { tab.said = x; }, confirm: (x) => { tab.said = x; return true; }, addEventListener: listen(this.onWindow),
       location: { protocol: u.protocol, search: u.search, pathname: u.pathname, hash: u.hash, href: u.href, origin: 'null' },
       performance: { getEntriesByType: () => [{ type }] }, localStorage: store(this.local), sessionStorage: store(this.session),
       history: { get state() { return step().state; }, replaceState(s) { step().state = JSON.parse(JSON.stringify(s)); }, pushState(s) { tab.steps = tab.steps.slice(0, tab.now + 1).concat({ address: step().address, state: JSON.parse(JSON.stringify(s)), doc: step().doc }); tab.now++; } },
@@ -105,16 +131,16 @@ class Tab {
     w.window = w;
     vm.createContext(w);
     w.run = (f) => code(f).runInContext(w);
-    TAGS.forEach(w.run);
-    w.Prep.nav = (page) => { this.menu = page; };
-    OWN.runInContext(w);
+    page.tags.forEach(w.run);
+    w.Prep.nav = (x) => { this.menu = x; };
+    page.own.runInContext(w);
     return this;
   }
   fire(on, e) { (on[e.type] || []).forEach((fn) => fn(e)); }
   // An event goes up from its target to main, then to the document.
   event(type, target, more) {
     const e = Object.assign({ type, target, defaultPrevented: false, preventDefault() { this.defaultPrevented = true; } }, more);
-    for (let x = target; x; x = x.parentNode) this.fire(Object.fromEntries(Object.entries(x.on).map(([k, l]) => [k, l.map((fn) => (y) => fn.call(x, y))])), e);
+    for (let x = target; x; x = x.parentNode) { this.fire(Object.fromEntries(Object.entries(x.on).map(([k, l]) => [k, l.map((fn) => (y) => fn.call(x, y))])), e); if (x['on' + type]) x['on' + type](e); }
     this.fire(this.onDocument, e);
     return e;
   }
@@ -176,13 +202,13 @@ KINDS.forEach((k) => {
   const w = [false, true].map((sim) => C.words(Object.assign({}, t, { sim })));
   check('"' + A.KINDS[k] + '" asks something that fits it', w.every((x) => x.ask && x.show && x.more && x.head) && (k === 'fault') === /check first/.test(w[0].ask), JSON.stringify(w[0]));
 });
-{
-  const own = (PAGE.match(/'[^'\n]*'/g) || []).filter((x) => /[A-Z][a-z]+ [a-z]/.test(x)).map((x) => x.replace(/<[^>]*>/g, ' '));
+['case.html', 'scenarios.html'].forEach((f) => {
+  const page = fs.readFileSync(path.join(SITE, f), 'utf8'), own = (page.match(/'[^'\n]*'/g) || []).filter((x) => /[A-Z][a-z]+ [a-z]/.test(x)).concat(text(parse(pageOf(f).main))).map((x) => x.replace(/<[^>]*>/g, ' '));
   const OLD = /\b(subject|guide|study sheet|section|lesson|exercise|scenario|block|piece|pattern|case)s?\b|more important|less important|can skip/i;
-  check('its own words are the ones of the design', own.length > 25 && !own.some((x) => OLD.test(x)), own.length + ' texts, ' + own.filter((x) => OLD.test(x)).join('; '));
-  check('and it has no long dashes', !/[\u2013\u2014]/.test(PAGE));
-  none('its scripts are there', TAGS.filter((f) => !fs.existsSync(path.join(SITE, f))));
-}
+  check(f + ': its own words are the ones of the design', own.length > 25 && !own.some((x) => OLD.test(x)), own.length + ' texts, ' + own.filter((x) => OLD.test(x)).join('; '));
+  check(f + ' has no long dashes', !/[\u2013\u2014]/.test(page));
+  none(f + ': its scripts are there', pageOf(f).tags.filter((x) => !fs.existsSync(path.join(SITE, x))));
+});
 
 // ---------------------------------------------------------------- the addresses
 {
@@ -361,6 +387,80 @@ KINDS.forEach((k) => {
   same('or says that nothing fits', text(list()), 'No topic with tasks fits. Try a shorter word.');
   home.type('#find', '');
   check('empty again, it shows the groups', list().querySelectorAll('details').length > 5);
+}
+
+// ---------------------------------------------------------------- the tasks with choices, numbers and writing: scenarios.html
+{
+  const start = goto('scenarios.html?role=all'), SCEN = start.w.SCEN, X = start.w.Practice, TEXT = /^(write|sql|script|design)$/;
+  const shows = (t) => ['wait', 'start', 'run', 'done'].filter((id) => !t.main.querySelector('#' + id).classList.contains('hidden')).join();
+  const onScreen = (t) => t.main.querySelector('#run'), buttons = (t) => controls(onScreen(t)).filter((b) => { for (let x = b; x; x = x.parentNode) if (x.classList.contains('hidden')) return false; return true; }), main = (t) => buttons(t).filter((b) => b.is('.primary')).map(text);
+  // Every kind of the list on the first screen, those of its closed part too.
+  const links = start.main.querySelector('#kinds').querySelectorAll('a').map((a) => a.getAttribute('href')), kinds = links.filter((h) => /^scenarios\.html/.test(h));
+  same('the first screen has every kind of task', kinds.map((h) => new URL(h, 'http://x/').searchParams.get('types')), X.TYPES.map((k) => k.id));
+  none('and each of them opens', kinds.filter((h) => { const t = goto(h), of = new URL(h, 'http://x/').searchParams.get('types').split(','), title = t.at('#title'); return shows(t) !== 'run' || !of.includes((SCEN.find((x) => x.title.replace(/\s+/g, ' ').trim() === title) || {}).type); }));
+  check('at most 15 links and buttons on it', controls(start.main.querySelector('#start')).length <= 15, controls(start.main.querySelector('#start')).length);
+
+  // All tasks in one go, twice: with an answer that is wrong or half right, and with nothing written.
+  const bad = { main: [], button: [], many: [], unit: [], after: [], order: [], copy: [], none: [], why: [] }, last = {};
+  [true, false].forEach((own) => {
+    const t = goto('scenarios.html?role=all&start=1&ids=' + SCEN.map((x) => x.id).join(',')), $ = (id) => t.main.querySelector('#' + id), all = (sel) => t.main.querySelectorAll(sel);
+    SCEN.forEach((x) => {
+      const b = buttons(t), typed = TEXT.test(x.type) || x.type === 'calc' || x.type === 'case';
+      if (main(t).length !== 1) bad.main.push(x.id + ' ' + main(t).join('|'));
+      if (b.length > (x.type === 'rank' ? 2 + 2 * x.items.length : x.type === 'judge' ? 2 + 2 * x.options.length : 12)) bad.many.push(x.id + ' ' + b.length);
+      if (typed && t.at('#submit') !== 'Show the answer') bad.button.push(x.id + ' ' + t.at('#submit'));
+      if (x.type === 'judge') { t.event('click', all('.jopt')[0].querySelector('[data-k=most]')); t.event('click', all('.jopt')[1].querySelector('[data-k=least]')); }
+      else if (/^(mc|debug)$/.test(x.type)) t.event('click', all('button.opt')[0]);
+      else if (typed && own) {
+        if (TEXT.test(x.type)) t.type('#reply', 'Thanks for your message. I will check the log now, and I write to you again before noon.');
+        else all('#body input').filter((i) => i.attrs.type === 'text').slice(0, 1).forEach((i) => { i.value = '0.0071'; t.event('input', i); });
+        if (!/^Check my \w+$/.test(t.at('#submit'))) bad.button.push(x.id + ' ' + t.at('#submit'));
+      }
+      t.click('#submit');
+      if (t.main.querySelector('#saveR')) { if (main(t).join() !== 'Save my score') bad.main.push(x.id + ' ' + main(t).join('|')); all('#rub input')[0].checked = own; t.click('#saveR'); }
+      if (!/^(Next|See results)$/.test(main(t).join())) bad.after.push(x.id + ' ' + main(t).join('|'));
+      const says = bare(onScreen(t)), num = text($('body'));
+      if (/\d ?% ?(percent|%)|\$ ?\$|\d \$|\d %|\d (week|month)\b/.test(num.replace(/<[^>]*>/g, '')) && /^(calc|case)$/.test(x.type) && /The answer is [^.]*(% ?(percent|%)|\d \$|\d %|\d (week|month)\b)/.test(num)) bad.unit.push(x.id + ' ' + /The answer is [^.]*/.exec(num)[0]);
+      if (x.type === 'rank' && all('#body .rank-item').map((r) => bare(r.querySelector('.body'))).some((r, i) => !r.startsWith(bare(t.w.Prep.fmt(x.items[i].t))))) bad.order.push(x.id);
+      if (TEXT.test(x.type)) {
+        const copy = t.main.querySelector('#copyW');
+        if (own) { t.copied = ''; if (copy) t.event('click', copy); if (!copy || !/^Copy my (answer|query|reply|note|message)$/.test(text(copy)) || !/and paste it into a chat with Claude/.test($('more').textContent) || !['TASK', 'Thanks for your message', 'WHAT A GOOD ONE HAS'].every((s) => t.copied.includes(s))) bad.copy.push(x.id); }
+        else if (copy) bad.copy.push(x.id + ' without an answer');
+        if (!says.includes(bare(t.w.Prep.esc(x.model)))) bad.none.push(x.id);
+      }
+      const r = JSON.parse(t.local['prepSite.v1']).scen.items[x.id];
+      if (!own && typed && r.got !== 0) bad.none.push(x.id + ' ' + r.got);
+      t.click('#next');
+    });
+    last[own] = t;
+  });
+  none('every task has one main button, before and after the answer', bad.main.concat(bad.after));
+  none('and few others', bad.many);
+  none('with nothing written the button shows the answer, then it checks yours', bad.button);
+  none('no amount has its unit twice, and none reads like 16 % or 56 week', bad.unit);
+  none('the steps come once, in the right order', bad.order);
+  none('the copy button says what it is for, and copies the task and your answer', bad.copy);
+  none('you see a good answer, and one that you only looked at has no points', bad.none);
+  same('then the last screen', [shows(last[true]), shows(last[false])], ['done', 'done']);
+  none('each missed task there says why', last[true].main.querySelectorAll('#missed small').filter((s) => text(s).replace(/^[\d, ]+of [\d, ]+points\. /, '').length < 12).map((s) => text(s.parentNode)));
+  check('no page of tasks has a button that nobody understands', !['scenarios.html', 'workstyles.html', 'case.html'].some((f) => /for Claude|for feedback|criteria\./i.test(fs.readFileSync(path.join(SITE, f), 'utf8'))));
+}
+{
+  // Right answers: a choice, an order and a query. And the words of a job that isn't yours.
+  const t = goto('scenarios.html?role=support&start=1&count=5&types=rank'), up = () => t.main.querySelectorAll('#body .rank-item').map((r) => bare(r.querySelector('.body')));
+  same('five steps on the line', t.segs, 'now - - - -');
+  const x = t.w.SCEN.find((s) => s.type === 'rank' && s.title === t.at('#title')), want = x.items.map((i) => bare(t.w.Prep.fmt(i.t)));
+  for (let i = 0; i < want.length; i++) for (let at = up().indexOf(want[i]); at > i; at--) t.event('click', t.main.querySelectorAll('#body .rank-item')[at].querySelectorAll('button')[0]);
+  t.click('#submit');
+  check('the right order is right', /^All \d+ in the right place\.$/.test(t.at('#verdict')), t.at('#verdict'));
+  t.click('#next');
+  same('and green on the line', t.segs, 'on now - - -');
+  const sql = t.w.SCEN.find((s) => s.type === 'sql' && s.rubric), q = goto('scenarios.html?role=all&start=1&ids=' + sql.id);
+  same('one task alone has no count', [q.at('#pos'), q.segs], ['', '']);
+  q.type('#reply', sql.model).click('#submit');
+  check('a good query has all points', new RegExp('^(\\d+) of \\1 points found').test(q.at('#fb')), q.at('#fb').slice(0, 60));
+  q.click('#redo');
+  same('it can be changed, and is still there', [q.main.querySelector('#reply').value === sql.model, q.at('#submit')], [true, 'Check my query']);
 }
 
 console.log('\n' + pass + ' passed, ' + fail + ' failed');

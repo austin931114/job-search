@@ -39,8 +39,8 @@ details.fold > summary { margin: 0; padding: 0; text-indent: 0; }
   'use strict';
   var P = window.Prep, esc = P.esc, main = document.getElementById('main'), PAGE = 'workstyles.html', W = null, LP = {};
   var PART = {
-    pairs: { name: 'Choose between two statements', one: 'pair', of: 'pairs', log: 'Work styles practice, part 1 (forced choice)' },
-    rate: { name: 'Rate statements about you', one: 'statement', of: 'statements', log: 'Work styles practice, part 2 (ratings)' }
+    pairs: { name: 'Choose between two statements', one: 'pair', of: 'pairs' },
+    rate: { name: 'Rate statements about you', one: 'statement', of: 'statements' }
   };
   P.ready(function () {
     P.nav(PAGE);
@@ -114,15 +114,13 @@ details.fold > summary { margin: 0; padding: 0; text-indent: 0; }
   function result(k, had) {
     var avg = Math.round(had.reduce(function (n, x) { return n + x.ms; }, 0) / had.length / 100) / 10, slow = had.filter(function (x) { return x.ms > 30000; }).length;
     var r = k === 'pairs' ? choices(had) : ratings(had), other = k === 'pairs' ? 'rate' : 'pairs';
-    var text = PART[k].log + ', ' + P.today() + '. Pace ' + avg + ' s per item.\n' + r.text + '\nPlease tell me what this suggests and which Leadership Principle stories I should prepare.';
     history.replaceState(null, '', P.href(PAGE));
     P.update(function (s) { s.ws = s.ws || {}; s.ws[k] = { at: P.today(), n: had.length, avg: avg }; });
     P.record({ kind: 'ws-run', mode: k, n: had.length, avg: avg });
     put('<div class="stepline"><a class="back" ' + to('') + '>Work Styles practice</a><span class="where">Part ' + (k === 'pairs' ? 1 : 2) + '</span></div><div class="score"><h1>' + r.title + '</h1><p>' + r.line + '</p>' +
       '<p class="muted">' + avg + ' seconds for each ' + PART[k].one + '. ' + (slow ? slow + ' took over 30 seconds: do not think so long.' : avg < 2 ? 'That is very fast: read before you tap.' : 'That is fast enough.') + '</p></div>' + r.html +
-      '<p class="tools"><a class="btn primary big" ' + to('part=' + other) + '>' + (k === 'pairs' ? 'Go on with part 2' : 'Do part 1') + '</a><button type="button" class="btn big" id="copy">Copy for feedback</button></p>');
+      '<p class="tools"><a class="btn primary big" ' + to('part=' + other) + '>' + (k === 'pairs' ? 'Go on with part 2' : 'Do part 1') + '</a></p>');
     document.title = r.title;
-    document.getElementById('copy').onclick = function () { P.copyText(text, this); };
   }
   // The notes speak of the first and the second statement, but here only the chosen one is left. The principle has its name before the note.
   function note(x) {
@@ -144,29 +142,26 @@ details.fold > summary { margin: 0; padding: 0; text-indent: 0; }
       line: against.length ? 'If that is how you really work, keep the answer. Prepare one story where you did the opposite.' : 'Now check that your stories show the same.',
       html: (against.length ? fold('Against a principle', against.length, dl(against.map(function (x) { return [esc(x.ch.t), '<b>' + name(x.ch.lp) + '.</b> ' + note(x)]; })), true) : '') +
         (between.length ? fold('Between two principles', between.length, dl(between.map(function (x) { return [name(x.ch.lp) + ' over ' + name(x.no.lp), 'You chose: ' + esc(x.ch.t) + (note(x) ? '<br>' + note(x) : '')]; }))) : '') +
-        (most.length ? fold('Principles you chose most', most.length, dl(most.map(function (q) { return [name(q), lean[q] + (lean[q] === 1 ? ' time' : ' times')]; }))) : ''),
-      text: 'Choices against a principle:\n' + (against.map(function (x) { return '- ' + x.ch.t + ' (' + LP[x.ch.lp].name + ')'; }).join('\n') || '- none') + '\nLeans:\n' + between.map(function (x) { return '- chose ' + LP[x.ch.lp].name + ' over ' + LP[x.no.lp].name; }).join('\n')
+        (most.length ? fold('Principles you chose most', most.length, dl(most.map(function (q) { return [name(q), lean[q] + (lean[q] === 1 ? ' time' : ' times')]; }))) : '')
     };
   }
   // Part 2: each behavior came twice, once as a statement that fits a principle and once the other way round. Somebody who
   // reads both gives them opposite numbers.
   function ratings(had) {
-    var by = {}, all = [], text = '', vals = had.map(function (x) { return +x.c; }), same = vals.length > 1 && vals.every(function (v) { return v === vals[0]; });
+    var by = {}, all = [], vals = had.map(function (x) { return +x.c; }), same = vals.length > 1 && vals.every(function (v) { return v === vals[0]; });
     had.forEach(function (x) { (by[x.it.k] = by[x.it.k] || {})[x.it.rev ? 'rev' : 'pos'] = x; });
     Object.keys(by).forEach(function (q) {
       var p = by[q].pos, r = by[q].rev;
       if (!p || !r) return;
       var gap = Math.abs(+p.c - (6 - r.c));
       all.push({ p: p, r: r, bad: gap >= 2, against: +p.c <= 2 && +r.c >= 4 });
-      text += '- ' + LP[p.it.lp].name + ': positive ' + p.c + ', reverse ' + r.c + (gap >= 2 ? ' (inconsistent)' : '') + '\n';
     });
     var bad = all.filter(function (x) { return x.bad; }), good = all.filter(function (x) { return !x.bad; });
     function list(l) { return dl(l.map(function (x) { return [name(x.p.it.lp) + (x.bad || !x.against ? '' : ' (against it, both times)'), esc(x.p.it.t) + ' <b>' + x.p.c + '</b><br>' + esc(x.r.it.t) + ' <b>' + x.r.c + '</b>']; })); }
     return {
       title: !all.length ? 'Too few answers to compare' : bad.length ? bad.length + ' of ' + all.length + ' answers do not agree' : 'Your answers agree',
       line: same ? 'You gave every statement the same number. Read each one before you tap.' : bad.length ? 'You rated the same habit twice, and the two do not match. Read both again and decide which one is true.' : 'Each habit came twice, in two forms. You rated both the same way.',
-      html: (bad.length ? fold('Answers that do not agree', bad.length, list(bad), true) : '') + (good.length ? fold('Answers that agree', good.length, list(good)) : ''),
-      text: text
+      html: (bad.length ? fold('Answers that do not agree', bad.length, list(bad), true) : '') + (good.length ? fold('Answers that agree', good.length, list(good)) : '')
     };
   }
 })();
