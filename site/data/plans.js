@@ -19,6 +19,12 @@
 //         the rounds that no plan covers on purpose, such as the Mandarin check, which only some employers hold.
 // rank    the subjects that interviews ask most, most asked first, for each job family and kind, from research notes 42 to 48
 //         (research/49-short-plans-2026-12-23.md gives the evidence for each). _any is for a family without its own list.
+// tasks   which kinds of tasks the interviews for a job test: in its online test, and in its other rounds. A kind stands there as often
+//         as its share, and the sets of a plan share them out (setKinds in practice.js). At equal shares the first one in the list comes
+//         first. The ids are those of TYPES there and of KINDS in ask.js. sql:sql or script:code-puzzle is a kind with a topic: once the
+//         plan has asked about that topic, it also comes in later sets. The shares follow the interview reports: those of
+//         research/71-plan-review-ai-dev-data.md, part 5, and for analytics-eng, data-sci and most online tests those of the question
+//         bank alone. A job without a list goes through all kinds in turn.
 // The order of a plan: the card's "Study first" subjects and its More important list (in the card's order), then rank, then
 // the other More important subjects of the rounds.
 window.PLANS = {
@@ -101,5 +107,13 @@ window.PLANS = {
     'dc-capacity': { test: 'excel dash', tech: 'dc-power dc-capacity dc-build dc-supply excel sc-case vendors ind-dc', final: 'stories why dc-power dc-capacity project dc-build questions' },
     'calls': { recruiter: 'recruiter hire-leaving hire-pay hire-auth why hire-agency hire-rtr questions', tech: 'why project stories questions', final: 'hire-offer hire-checks why hire-pay questions stories project' },
     '_any': { recruiter: 'recruiter hire-leaving hire-pay hire-auth why questions hire-agency', final: 'stories why project pm-people hire-leaving questions ai-tools hire-offer hire-checks' }
+  },
+  tasks: {
+    'analytics-eng': { test: 'sql:sql', other: 'sql:sql sql:sql sql:sql design:model design script' },
+    'data-analyst': { test: 'sql:sql sql:sql script', other: 'sql:sql sql:sql sql:sql fault:bizcase case script' },
+    'data-eng': { test: 'sql:sql sql:sql script:code-data script:code-puzzle', other: 'sql:sql sql:sql sql:sql design design design script:code-data script:code-data script:code-puzzle' },
+    'data-sci': { test: 'sql:sql script', other: 'calc calc calc calc case case script script sql:sql' },
+    'ai-eng': { test: 'script:code-puzzle script:code-puzzle script:code-build script', other: 'script script script design design design script:code-puzzle script:code-puzzle' },
+    'swe': { test: 'script:code-puzzle script:code-puzzle script:code-build', other: 'script:code-puzzle script:code-puzzle script:code-puzzle script:code-build design:design-blocks design:design-blocks script' }
   }
 };

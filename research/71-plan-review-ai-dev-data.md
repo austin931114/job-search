@@ -59,6 +59,8 @@ They are sorted by how much I think they help you pass. That order is my opinion
 
 ### 1. Open the tasks that the round really tests
 
+**Built on 2026-12-24, after the owner said yes.** The 8 puzzles and 2 class tasks are open in the plans for software, AI and data engineers. The six jobs of this report have a list of kinds, for the online test and for the other rounds (`tasks` in `site/data/plans.js`), and each set opens the kind that is furthest behind its share (`setKinds` in `site/practice.js`). SQL, puzzles and backend design also come back in sets about other topics. Within 2 days, a data engineer gets one easy puzzle, and an analyst gets none. The other 12 code tasks are still closed. What follows is the state before that.
+
 - **Evidence:** SQL or code was tested in 21 of 27 new reports for data engineers, 29 of 41 for analysts, 25 of 29 for software engineers and 10 of 20 for AI engineers. In the data engineer's 1-day plan, 4 of the 6 sets with a task have SQL on offer. One opens it. Set 1 teaches SQL, has 13 SQL tasks to choose from, and opens a spoken "Find the cause".
 - **First cause:** a set picks the kind of task by its number, and not by the round (`site/practice.html:107`).
 - **Second cause:** tasks belong to roles. The topics of the software engineer's 2-day plan have 45 code tasks, but 22 of them are only for other roles. Among those are all 8 algorithm puzzles and the 2 tasks where you build a class. Of the 23 that are left, 16 are about pandas. The first set is called "Code puzzles and Python", and its task is about pandas. AI engineers and data engineers have the same role, so it's the same for them.

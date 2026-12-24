@@ -889,15 +889,18 @@ window.SCEN = (window.SCEN || []).concat([
     "type": "script",
     "roles": [
       "solutions",
-      "devops"
+      "devops",
+      "data-ai"
     ],
     "imp": {
       "solutions": "more",
-      "devops": "more"
+      "devops": "more",
+      "data-ai": "more"
     },
     "topics": [
       "livecoding"
     ],
+    "asks": "coding#hashmap coding#cue",
     "area": "Python",
     "level": "Easy",
     "title": "Which two invoices does this payment cover?",
@@ -1101,15 +1104,18 @@ window.SCEN = (window.SCEN || []).concat([
     "type": "script",
     "roles": [
       "solutions",
-      "devops"
+      "devops",
+      "data-ai"
     ],
     "imp": {
       "solutions": "more",
-      "devops": "more"
+      "devops": "more",
+      "data-ai": "more"
     },
     "topics": [
       "livecoding"
     ],
+    "asks": "coding#intervals",
     "area": "Python",
     "level": "Medium",
     "title": "When is the studio busy?",
@@ -1155,15 +1161,18 @@ window.SCEN = (window.SCEN || []).concat([
     "type": "script",
     "roles": [
       "solutions",
-      "devops"
+      "devops",
+      "data-ai"
     ],
     "imp": {
       "solutions": "more",
-      "devops": "less"
+      "devops": "less",
+      "data-ai": "more"
     },
     "topics": [
       "livecoding"
     ],
+    "asks": "coding#classes coding#stages",
     "area": "Python",
     "level": "Medium",
     "title": "Seats on hold",
@@ -1538,9 +1547,10 @@ window.SCEN = (window.SCEN || []).concat([
   {
     "id": "sef-s14",
     "type": "script",
-    "roles": ["solutions"],
-    "imp": {"solutions": "more"},
+    "roles": ["solutions", "data-ai"],
+    "imp": {"solutions": "more", "data-ai": "more"},
     "topics": ["livecoding"],
+    "asks": "coding#lld coding#classes",
     "area": "Python",
     "level": "Medium",
     "title": "A parking garage, then monthly passes",
@@ -1567,9 +1577,10 @@ window.SCEN = (window.SCEN || []).concat([
   {
     "id": "sef-s15",
     "type": "script",
-    "roles": ["solutions"],
-    "imp": {"solutions": "less"},
+    "roles": ["solutions", "data-ai"],
+    "imp": {"solutions": "less", "data-ai": "less"},
     "topics": ["livecoding"],
+    "asks": "coding#bfs",
     "area": "Python",
     "level": "Hard",
     "title": "A robot on the warehouse floor",
@@ -1597,9 +1608,10 @@ window.SCEN = (window.SCEN || []).concat([
   {
     "id": "sef-s16",
     "type": "script",
-    "roles": ["solutions"],
-    "imp": {"solutions": "less"},
+    "roles": ["solutions", "data-ai"],
+    "imp": {"solutions": "less", "data-ai": "more"},
     "topics": ["livecoding"],
+    "asks": "coding#heap coding#hashmap",
     "area": "Python",
     "level": "Easy",
     "title": "The ten busiest bike stations",
@@ -1625,9 +1637,10 @@ window.SCEN = (window.SCEN || []).concat([
   {
     "id": "sef-s17",
     "type": "script",
-    "roles": ["solutions"],
-    "imp": {"solutions": "less"},
+    "roles": ["solutions", "data-ai"],
+    "imp": {"solutions": "less", "data-ai": "more"},
     "topics": ["livecoding"],
+    "asks": "coding#dp",
     "area": "Python",
     "level": "Medium",
     "title": "Fill the van",
@@ -1652,9 +1665,10 @@ window.SCEN = (window.SCEN || []).concat([
   {
     "id": "sef-s18",
     "type": "script",
-    "roles": ["solutions"],
-    "imp": {"solutions": "less"},
+    "roles": ["solutions", "data-ai"],
+    "imp": {"solutions": "less", "data-ai": "more"},
     "topics": ["livecoding"],
+    "asks": "coding#twoptr",
     "area": "Python",
     "level": "Easy",
     "title": "Two parcels to a crate",
@@ -1679,9 +1693,10 @@ window.SCEN = (window.SCEN || []).concat([
   {
     "id": "sef-s19",
     "type": "script",
-    "roles": ["solutions"],
-    "imp": {"solutions": "less"},
+    "roles": ["solutions", "data-ai"],
+    "imp": {"solutions": "less", "data-ai": "more"},
     "topics": ["livecoding"],
+    "asks": "coding#hashmap",
     "area": "Python",
     "level": "Easy",
     "title": "Group the codes that use the same letters",
@@ -2003,9 +2018,10 @@ window.SCEN = (window.SCEN || []).concat([
   {
     "id": "sef-s21",
     "type": "script",
-    "roles": ["solutions"],
-    "imp": {"solutions": "less"},
+    "roles": ["solutions", "data-ai"],
+    "imp": {"solutions": "less", "data-ai": "less"},
     "topics": ["livecoding"],
+    "asks": "coding#twoptr",
     "area": "Python",
     "level": "Hard",
     "title": "Rainwater in the dips of a field",

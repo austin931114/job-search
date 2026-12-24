@@ -308,6 +308,7 @@ window.SCEN = (window.SCEN || []).concat([
     "topics": [
       "stats"
     ],
+    "asks": "analytics#ab-design",
     "title": "How many customers and days an A/B test needs",
     "scenario": "You plan an A/B test of a new checkout page. Spend per customer has a standard deviation of $30. The team wants to detect a change of $1 in average spend, at 95% confidence and 80% power (an 80% chance of detecting a change that is really there).\n\nUse the rule of thumb from Kohavi and coauthors: n = 16 x (standard deviation squared) / (change squared) customers in each group. For 90% power, use 21 in place of 16.\n\nAbout 3,600 customers reach checkout each day, split evenly between the two groups.",
     "parts": [

@@ -206,14 +206,16 @@ Prep.ready(function (R) {
   }
   function state(it) { var r = DONE[it.id]; return !r ? 0 : r.got < r.max ? 1 : 2; } // 0 not done, 1 below full points, 2 done
   function missedAll() { return ALL.filter(function (it) { return state(it) === 1; }); }
-  // n tasks of a list: the ones not done first, then the ones below full points. Of each kind the same share, this role's first,
-  // and of these the ones that matter most. SQL, scripts and business cases run from easier to harder, the others are mixed.
+  // n tasks of a list: the ones not done first, then the ones below full points. Of each kind the same share, this role's first, of
+  // these the ones that the address names (first=, from a set of a plan), and then the ones that matter most. SQL, scripts and business
+  // cases run from easier to harder, the others are mixed.
   function choose(list, n) {
-    var out = [], place = {};
+    var out = [], place = {}, first = listed('first');
+    function early(it) { var i = first.indexOf(it.id); return i < 0 ? first.length : i; }
     P.shuffle(list).forEach(function (it, i) { place[it.id] = /^(sql|script|case)$/.test(it.type) ? INDEX[it.id] : i; });
     [0, 1, 2].forEach(function (s) {
       var by = ORDER.map(function (t) {
-        return list.filter(function (it) { return it.type === t && state(it) === s; }).sort(function (a, b) { return (P.inRole(a) ? 0 : 1) - (P.inRole(b) ? 0 : 1) || P.impRank(a) - P.impRank(b) || place[a.id] - place[b.id]; });
+        return list.filter(function (it) { return it.type === t && state(it) === s; }).sort(function (a, b) { return (P.inRole(a) ? 0 : 1) - (P.inRole(b) ? 0 : 1) || early(a) - early(b) || P.impRank(a) - P.impRank(b) || place[a.id] - place[b.id]; });
       });
       while (by.some(function (l) { return l.length; }) && (n === 'all' || out.length < n)) by.forEach(function (l) { if (l.length && (n === 'all' || out.length < n)) out.push(l.shift()); });
     });

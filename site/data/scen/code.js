@@ -264,6 +264,7 @@ window.SCEN = (window.SCEN || []).concat([
    "livecoding",
    "aitools"
   ],
+  "asks": "coding#review coding#airound",
   "area": "Python",
   "level": "Medium",
   "title": "The AI tool's fix passes the test. Is it right?",

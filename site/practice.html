@@ -98,13 +98,13 @@ main h2 { margin: 1.4rem 0 0.6rem; font-size: 1.1rem; }
     // The numbers of a set are its own ones, and start with what the plan mixed (Ask.plan: parts).
     function key(how) { return st.from !== 'set' ? KEY[how] : how === 'quiz' ? 'setquiz' : how === 'tasks' ? 'settask' : KEY[how]; }
     function first(how) { return st.from !== 'set' ? FIRST[how] : (X.partOf(set, how) || { n: how === 'tasks' ? 1 : set.refs.length }).n; }
-    function kinds() { return X.kinds(items || [], topicsNow(), st.from === 'missed', P.many(key('tasks'), first('tasks'))); }
+    function kinds() { var n = P.many(key('tasks'), first('tasks')); return st.from === 'set' && items ? X.setKinds(plan, set.num, items, n) : X.kinds(items || [], topicsNow(), st.from === 'missed', n); }
     function kindId(k) { return k.id + (k.live ? '!' : ''); }
     // The chosen kinds of tasks that there are here, or the first one.
     function kindsNow() {
       var l = kinds(), isSet = st.from === 'set', mine = isSet ? st.setKinds : st.kinds, on = l.filter(function (k) { return mine.indexOf(kindId(k)) >= 0; });
-      // In a plan the kinds take turns, set by set.
-      if (!on.length && isSet && l.length) return [l[Math.floor(set.num / 2) % l.length]];
+      // In a set the plan chooses the kind.
+      if (!on.length && isSet && l.length) return l.filter(function (k) { return k.turn; }).concat(l).slice(0, 1);
       return on.length ? on : (test ? l.filter(function (k) { return k.id === 'sql'; }) : []).concat(l).slice(0, 1);
     }
     // How many there are, or 0 for an unknown number (the quick quiz for the whole job).

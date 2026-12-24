@@ -420,6 +420,23 @@ Object.keys(PL.groupKinds || {}).forEach((g) => {
   if (!groupIds.has(g)) bad('data/plans.js groupKinds', 'no subject group ' + g);
   SP.split(PL.groupKinds[g]).forEach((k) => { if (kindIds.indexOf(k) < 0) bad('data/plans.js groupKinds ' + g, 'no kind ' + k); });
 });
+// The kinds of tasks that the interviews for a job test (tasks), some with a topic (script:code-puzzle). tests/practice-test.js looks
+// whether each has a task for the job. asks: a task names the questions that it practices.
+const taskKinds = TYPES.concat('fault', 'role', 'mc,debug');
+Object.keys(PL.tasks || {}).forEach((f) => {
+  const w = 'data/plans.js tasks ' + f;
+  if (!PT.jobs.some((j) => j.id === f)) bad(w, 'no job family ' + f);
+  Object.keys(PL.tasks[f]).forEach((k) => {
+    if (k !== 'test' && k !== 'other') bad(w, 'no part ' + k + ': test is the online test, other all other rounds');
+    if (!SP.split(PL.tasks[f][k]).length) bad(w + ' ' + k, 'empty');
+    SP.split(PL.tasks[f][k]).forEach((x) => {
+      const [kind, topic] = x.split(':');
+      if (taskKinds.indexOf(kind) < 0) bad(w + ' ' + k, 'no kind of task ' + kind);
+      if (topic && !subjectIds.has(topic)) bad(w + ' ' + k, 'no topic ' + topic);
+    });
+  });
+});
+S.forEach((s) => { if (s.asks != null) { if (!split(s.asks).length) bad('scenario ' + s.id, 'asks is empty'); split(s.asks).forEach((r) => { if (!picker.find(W, r)) bad('scenario ' + s.id, 'asks names no question ' + r); }); } });
 SP.split(PL.otherKinds).forEach((k) => { if (kindIds.indexOf(k) < 0) bad('data/plans.js otherKinds', 'no kind ' + k); });
 SP.split(PL.storyGroups).forEach((g) => { if (!groupIds.has(g)) bad('data/plans.js storyGroups', 'no subject group ' + g); });
 subj(PL.anyTest, 'data/plans.js anyTest');

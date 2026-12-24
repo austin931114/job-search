@@ -660,6 +660,42 @@ function work(t, how) {
   t.click('[data-from="job"]'); same('another choice has its own ways', on(), ['mock']);
 }
 
+// ---------------------------------------------------------------- the task of a set follows the interviews for the job (tasks in data/plans.js)
+{
+  const W = full.w, LIST = W.PLANS.tasks, split = W.StudyMap.split, itemsOf = (role) => W.SCEN.filter((s) => s.roles.includes(role)), set = (job, kind, time) => ({ job, kind, time: time || '1d', role: W.StudyMap.job(job).role });
+  const firstOf = (k) => ((/first=([^&]*)/.exec(k.href) || [])[1] || '').split(',').filter(Boolean), on = (id, topic) => split(W.StudyMap.picks(topic).ex).includes(id);
+  // Every set with a part tasks: { l: its kinds, now: the one the plan opens, num }.
+  const sets = (x) => A.plan(x).sets.filter((s) => s.parts.some((p) => p.how === 'tasks')).map((s) => { const l = X.setKinds(x, s.num, itemsOf(x.role), 1); return { l, now: l.find((k) => k.turn), num: s.num }; });
+  const wrong = { turn: [], rest: [], ghost: [] }; let n = 0;
+  W.PATHS.jobs.forEach((j) => ['test', 'tech', 'final'].forEach((kind) => sets(set(j.id, kind)).forEach((s) => {
+    const at = j.id + ' ' + kind + ' set ' + s.num, turns = s.l.filter((k) => k.turn).length; n++;
+    if (turns !== (s.l.length ? 1 : 0)) wrong.turn.push(at + ': ' + turns);
+    if (!LIST[j.id] && s.l.length && (s.now !== s.l[Math.floor(s.num / 2) % s.l.length] || s.l.some((k) => firstOf(k).length))) wrong.rest.push(at);
+    s.l.forEach((k) => firstOf(k).forEach((id) => { const t = W.SCEN.find((y) => y.id === id); if (!t || !k.id.split(',').includes(t.type) || !t.roles.includes(j.role)) wrong.ghost.push(at + ' ' + id); }));
+  })));
+  check('there are sets with tasks', n > 200, n); none('each opens one kind of them', wrong.turn);
+  none('a job without a list: its kinds take turns', wrong.rest);
+  none('the tasks that come first exist, for this job and of this kind', wrong.ghost);
+  none('every kind in a list has a task for the job', [].concat(...Object.keys(LIST).map((j) => [].concat(...Object.values(LIST[j]).map(split)).filter((x) => !X.kinds(itemsOf(W.StudyMap.job(j).role), x.includes(':') ? [x.split(':')[1]] : undefined).some((k) => k.id === x.split(':')[0])).map((x) => j + ' ' + x))));
+  // The first six tasks of a plan, whatever its size: each kind as often as its share, and the largest share first.
+  const six = (job, kind) => sets(set(job, kind, '2d')).slice(0, 6), names = (job, kind) => six(job, kind).map((s) => (s.now ? (s.now.live ? 'aloud ' : '') + s.now.id : 'none')), puzzles = (job, kind) => six(job, kind).filter((s) => s.now && !s.now.live && ['code-puzzle', 'code-build'].some((t) => on(firstOf(s.now)[0], t))).length;
+  check('software engineer: code first, then a design, and half of the tasks are code', names('swe', 'tech')[0] === 'script' && names('swe', 'tech').slice(0, 3).includes('aloud design') && names('swe', 'tech').filter((k) => k === 'script').length >= 3, names('swe', 'tech').join(', '));
+  check('its online test: only puzzles and classes', puzzles('swe', 'test') === 6, names('swe', 'test').join(', '));
+  check('puzzles for software and AI engineers, at most one for a data engineer, none for an analyst', puzzles('swe', 'tech') >= 3 && puzzles('ai-eng', 'tech') >= 1 && puzzles('data-eng', 'tech') <= 1 && !puzzles('data-analyst', 'tech'), ['swe', 'ai-eng', 'data-eng', 'data-analyst'].map((j) => puzzles(j, 'tech')).join(', '));
+  none('SQL first for data engineers, analysts and analytics engineers, and it comes back', ['data-eng', 'data-analyst', 'analytics-eng'].filter((j) => names(j, 'tech')[0] !== 'sql' || names(j, 'tech').lastIndexOf('sql') < 3).map((j) => j + ': ' + names(j, 'tech').join(', ')));
+  // A reader who does the first task of each set gets a new one each time, as long as there is one.
+  const again = [], left = (k, x, done) => itemsOf(x.role).some((y) => !done[y.id] && k.id.split(',').includes(y.type) && /subjects=([^&]*)/.exec(k.href)[1].split(',').some((t) => on(y.id, t)));
+  Object.keys(LIST).forEach((job) => ['tech', 'test'].forEach((kind) => { const x = set(job, kind, '2d'), done = {}; sets(x).forEach((s) => { if (!s.now || s.now.live) return; const id = firstOf(s.now).find((y) => !done[y]); if (!id && left(s.now, x, done)) again.push(job + ' ' + kind + ' set ' + s.num); if (id) done[id] = 1; }); }));
+  none('no task comes twice while there is another', again);
+  // The pages: the plan starts the set, and its task part opens the first task of the address, or the first topic of a spoken one.
+  const x = set('swe', 'tech'), at = 'job=swe&kind=tech&time=1d&role=data-ai', part = (num) => { const box = { local: {}, session: {} }; open('practice.html?set=' + num + '&go=1&' + at, box); return open(Object.values(JSON.parse(box.local['prepSite.v1']).flows)[0].steps.find((s) => /^(scenarios|case)\.html/.test(s.href)).href, box); };
+  const typed = sets(x).find((s) => !s.now.live), said = sets(x).find((s) => s.now.live), first = W.SCEN.find((s) => s.id === firstOf(typed.now)[0]);
+  check('the page opens that task', part(typed.num).body.textContent.includes(first.title), first.title);
+  { const topic = decodeURIComponent(/topic=([^&]*)/.exec(said.now.href)[1]).split(',')[0], t = part(said.num), says = A.cases({ kind: said.now.id, topic: [topic] }).map((r) => text(parse(A['case'](r).title))); check('and a spoken one of the right topic', says.length > 0 && says.some((y) => t.body.textContent.includes(y)) || t.at('h1').length > 0 && A.cases({ kind: said.now.id, topic: [topic] }).some((r) => { const c = t.w.Ask['case'](r); return c && t.body.textContent.includes(text(parse(c.says || '')).slice(0, 40)); }), topic + ' | ' + t.at('h1').slice(0, 80)); }
+  const many = sets(x).find((s) => s.l.length > 1), p = open('practice.html?set=' + many.num + '&' + at, { local: {}, session: {} }), chosen = () => p.all('[data-kind]').filter((b) => b.getAttribute('aria-pressed') === 'true').length;
+  same('the reader can choose another kind too', [chosen(), (p.click(p.all('[data-kind]').find((b) => b.getAttribute('aria-pressed') !== 'true')), chosen())], [1, 2]);
+}
+
 // ---------------------------------------------------------------- scenarios.html: SQL on a real database (POST /api/check)
 {
   const start = (id, sql, reply) => { const b = { local: {}, asked: [] }, t = open('scenarios.html?role=all&start=1&ids=' + id, b); write(t, '#reply', sql).click('#submit'); const a = b.asked[0]; if (reply) a.reply(...reply); return Object.assign(t, { a }); };
