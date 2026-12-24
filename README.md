@@ -199,7 +199,7 @@ Opened through `serve.js`, the site checks two kinds of answers by itself (`chec
 - **Words, in a mock interview.** Claude Code on the computer that runs the site compares them with the key points of the question. It needs a sign-in once: `claude auth login`, with a Claude plan. Each check counts toward the limits of that plan, and the words go to Anthropic, like everything that is typed in Claude Code. It gets no tools and no files. A point counts only together with words from the answer that show it. At least half of the points and nothing wrong is "Got it". That is a suggestion: you can change each tick, take a mistake away that the keyboard heard wrong, and choose the rating.
 - **SQL, in a task.** The query runs on a real database in memory (`node:sqlite`, Node 22.16 or later), with the tables of the task. Its rows decide, so a query in other words is right too. Nothing leaves the computer. A few tasks need something that SQLite doesn't have; there the page looks for the parts of a good query, as it does without a server.
 
-Without a sign-in, without a connection or at the limit of the plan, the page says so, and you tick the points yourself.
+Without a sign-in, without a connection or at the limit of the plan, the page says so, and you tick the points yourself. As with the answer log, only this computer and private network addresses can ask for a check, and at most 3 run at once.
 
 Every check of words is kept in `private/checks.jsonl`. This reads the last 30 again with a stronger model and shows where the two differ:
 
