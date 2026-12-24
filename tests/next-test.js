@@ -147,7 +147,7 @@ function reader(o, left, t, mix) {
   p.sets.forEach((s) => { if (s.num <= p.enough) { rest(); r.set(s.num, 40, 0); } });
   rest();
   const n = r.next(), [plan, start] = r.cards();
-  check('when all is done, there is free time and the full mock interview', n.kind === 'done' && /^Free until \d+:\d\d [AP]M\. Now a full mock interview\.$/.test(n.line) && /Start the mock interview/.test(plain(plan)) && plain(start).includes(p.enough + ' sets are done'), JSON.stringify(n) + ' ' + plain(plan));
+  check('when all is done, there is free time and the full mock interview', n.kind === 'done' && /^Free until \d+:\d\d [AP]M\. You can also do a full mock interview\.$/.test(n.line) && /Start the mock interview/.test(plain(plan)) && plain(start).includes(p.enough + ' sets are done'), JSON.stringify(n) + ' ' + plain(plan));
 }
 {
   // The sets were done on the day before, and nothing waits. In the daytime there is always something to do.

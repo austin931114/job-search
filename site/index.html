@@ -231,7 +231,7 @@ main.one > h1 { margin-bottom: 1.1rem; font-size: clamp(1.6rem, 1.3rem + 1.4vw, 
   function next(p, due) {
     var X = window.Practice, n = X.next(p.o), over = !n || n.kind === 'done', c = over ? null : n.count, href = step(p, n);
     var head = !n ? 'Your plan is empty' : over ? p.doneName : n.title;
-    var line = !n ? 'Add a topic or an interview.' : over ? n.free + 'Now a full ' + (p.test ? 'quick quiz' : 'mock interview') + '.' : n.line;
+    var line = !n ? 'Add a topic or an interview.' : over ? n.lead + (p.test ? 'one quick quiz on all of it' : 'a full mock interview') + '.' : n.line;
     return '<section class="nextup"><p class="eyebrow">Next: ' + esc(title(p)) + '</p><h2>' + esc(head) + '</h2><p>' + (c ? P.manyMark(esc(line), c.kind, c.d, c) : esc(line)) + '</p>' + ((n && n.segs) || '') + (c ? P.manyField(c.kind, c.d, { max: c.max, small: true }) : '') +
       '<div class="go">' + (href ? '<a class="btn primary big"' + (c ? P.manyLink(c.kind) : '') + (n ? X.overLink(p.o, n) : '') + ' href="' + esc(href) + '">' + (over || n.kind === 'set' ? 'Continue' : esc(n.label)) + '</a>' : '') + (n ? X.extras(p.o, n) : '') + '<a class="quiet" href="' + esc(A.href.plan(p.o)) + '">Whole plan</a></div>' +
       (due && (over || n.kind === 'set') ? '<p class="again">' + A.repeat(due, p.o) + '</p>' : '') + '</section>';

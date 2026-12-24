@@ -210,8 +210,8 @@ main.one > .segs { margin: 0 0 1.1rem; }
     if (n.kind === 'done') {
       again = notYet(p);
       on = { more: (again.length ? '<a class="quiet" href="' + esc(mockHref(p, again.slice(0, P.many('mock', 10)))) + '">' + plural(again.length, 'question') + ' rated Not yet</a>' : '') + (s ? '<a class="quiet" href="' + esc(X.setHref(p.o, s.num, true)) + '">Extra: set ' + s.num + '</a>' : '') };
-      return p.test ? card(p.doneName, n.free + 'Now one quick quiz on all of it: ' + P.manyWords('quiz', 20) + '.', quizHref(p, flat(y.sets.map(function (z) { return z.refs; })), P.many('quiz', 20)), 'Start the quick quiz', twenty, on)
-        : card(p.doneName, n.free + 'Now a full mock interview: ' + P.manyWords('mock', 10, all) + ' from all of them, out loud.', mockHref(p), 'Start the mock interview', all, on);
+      return p.test ? card(p.doneName, n.lead + 'one quick quiz on all of it: ' + P.manyWords('quiz', 20) + '.', quizHref(p, flat(y.sets.map(function (z) { return z.refs; })), P.many('quiz', 20)), 'Start the quick quiz', twenty, on)
+        : card(p.doneName, n.lead + 'a full mock interview: ' + P.manyWords('mock', 10, all) + ' from all of them, out loud.', mockHref(p), 'Start the mock interview', all, on);
     }
     // One tap starts the step. A set has the ways that the reader chose for sets, or goes on where it was left.
     return card(n.title, n.line, n.kind === 'employer' ? '#about' : n.href, n.label, n.count, { segs: n.segs, attr: n.kind === 'employer' ? data('open', 'about') : X.overLink(p.o, n), more: X.extras(p.o, n) + (n.kind !== 'set' ? '' :

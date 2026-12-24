@@ -70,17 +70,18 @@
       : many(s.refs.length, 'question') + ', about ' + P.mins(s.left || s.minutes) + '. ' + A().capital(waysText(s, ways)) + '.';
     return head;
   }
-  // The plan page has the full mock interview and the extra sets. d: the free time of the day, when there is one.
+  // The plan page has the full mock interview and the extra sets. d: the free time of the day, when there is one. lead: how the line begins, for the
+  // pages that say more than this one.
   function doneStep(o, p, d) {
-    var free = d ? 'Free until ' + clock(d.at + d.min * 60000) + '. ' : '';
-    if (!p.next) return { kind: 'done', set: 0, what: 'again', title: 'You finished your plan', free: free, line: free + 'Say ' + P.manyWords('mock', 5, { max: p.count }) + ' of it once more, mixed.', href: mockHref(o), label: 'Start the mock interview', count: { kind: 'mock', d: 5, max: p.count } };
-    return { kind: 'done', set: 0, what: 'plan', title: p.doneName, free: free, line: free + 'Now ' + (p.test ? 'one quick quiz on all of it' : 'a full mock interview') + '.', href: A().href.plan(o), label: 'Back to my plan' };
+    var free = d ? 'Free until ' + clock(d.at + d.min * 60000) + '. You can also ' : '', lead = d ? free + 'do ' : 'Now ';
+    if (!p.next) return { kind: 'done', set: 0, what: 'again', title: 'You finished your plan', lead: lead, line: (d ? free + 'say ' : 'Say ') + P.manyWords('mock', 5, { max: p.count }) + ' of it once more, mixed.', href: mockHref(o), label: 'Start the mock interview', count: { kind: 'mock', d: 5, max: p.count } };
+    return { kind: 'done', set: 0, what: 'plan', title: p.doneName, lead: lead, line: lead + (p.test ? 'one quick quiz on all of it' : 'a full mock interview') + '.', href: A().href.plan(o), label: 'Back to my plan' };
   }
   function daytime(t) { var h = new Date(t).getHours(); return h >= 4 && h < window.PLANS.clock.to; }
   function clock(t) { return new Date(t).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }); }
   function low(s) { return s.charAt(0).toLowerCase() + s.slice(1); }
   // The name of a step inside a sentence: "set 4, Linux and logs", "a repeat of today's questions", "my stories".
-  function called(d) { return d.kind === 'set' ? 'set ' + d.set + ', ' + d.name : low(d.name).replace(/^repeat /, 'a repeat of '); }
+  function called(d) { return d.kind === 'set' ? 'set ' + d.set + ', ' + d.name : low(d.name).replace(/^repeat /, 'a repeat of ').replace(/^quick quiz/, 'a quick quiz'); }
   function anyway(o, s) { return s ? [[(goingOn(o, s) ? 'Go on with set ' : 'Start set ') + s.num + ' now', setHref(o, s.num, true)]] : []; }
   // Nothing more today. k: how many days later it goes on. What is a repeat of yesterday's questions tomorrow has today's questions.
   function nightStep(o, p, d, s, now) {
