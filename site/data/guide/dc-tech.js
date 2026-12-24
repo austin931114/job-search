@@ -266,19 +266,19 @@ window.GUIDE = (window.GUIDE || []).concat([
     "blocks": [
       {
         "h": "Short answer",
-        "ask": "You are sent to replace a failed drive in a RAID 5 array. How do you do it safely?",
-        "p": "I confirm the target twice, by the locate LED and the serial number, because the array has no redundancy left and a wrong pull loses it. I check that one drive has failed and the rest are online, and that the replacement matches. Then I swap the drive within the vendor's time limit and watch the rebuild to 100%. Until then, I don't reboot the server or touch other drives.",
+        "ask": "Explain RAID, and how you replace a failed drive safely.",
+        "p": "RAID spreads data over several drives, so that one failed drive doesn't lose it. RAID 1 keeps a full copy on each drive. RAID 5 survives one failure, RAID 6 any two, and RAID 10 is a set of mirrored pairs. RAID 0 is fast and survives none. To replace a drive, I confirm the right one twice, by its locate LED and its serial number, because a wrong pull can lose the array. Then I swap it and watch the rebuild.",
         "tier": "more",
         "part": "short"
       },
       {
         "h": "Key points",
         "ul": [
-          "A RAID 5 array with one failed drive still serves data, but a second failure or a wrong pull loses the array.",
-          "I confirm the bay with the locate LED, the fault LED and the serial number before I pull anything.",
-          "I check in the controller, or with the remote engineer, that one drive has failed and the rest are online.",
-          "The replacement has the same interface and the same or a larger size.",
-          "I watch the rebuild to 100%, put the old drive into custody, and record both serial numbers in the ticket."
+          "RAID 0 has no protection, RAID 1 and 10 keep copies, RAID 5 and 6 store parity.",
+          "RAID 5 with one failed drive: a second failure or a wrong pull loses the array.",
+          "I confirm the bay by the locate LED, the fault LED and the serial number.",
+          "One drive has failed, the rest are online, and the new one matches.",
+          "I watch the rebuild to 100%, and record both serial numbers."
         ],
         "tier": "more",
         "part": "points"

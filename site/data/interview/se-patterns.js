@@ -7,6 +7,7 @@
       id: "story",
       name: "A story from your past",
       ask: "\"Tell me about a time...\", or \"Give me an example of...\". They want one real case. Your job is to pick it fast and to keep it short.",
+      short: "Halfway through [the project], [what changed], and we still delivered [what you delivered] on [the date]. The [user] and the [goal] stayed the same, so I kept [part of the work] and listed what had to go. I asked [who decides], \"If we can keep only one of these two, which one hurts more to lose?\" They chose [which], and I told the people who were waiting for the other one myself. Now I test the riskiest assumption in the first week.",
       frame: [
         "**The result first.** One sentence that says what changed. It also tells them which story this is.",
         "**The problem.** Who had it, and what it cost them. Two sentences.",
@@ -16,6 +17,15 @@
       ],
       word: "The answers below have [blanks]. Fill them with your own case, and then say the whole answer out loud twice. If you cannot fill a blank, choose another story. Never fill it with something that did not happen: the third question about it will show it.",
       qs: [
+        {
+          id: "sq-s4",
+          imp: "more",
+          q: "Tell me about a time when the plan changed in the middle of a project.",
+          a: "Halfway through [the project], [what changed], and we still delivered [what you delivered] on [the date]. We had [how far you were], and the change meant that [what no longer worked]. I first wrote down what stayed true. The [user] and the [goal] had not changed, and [part of the work] could stay. Then I listed what had to go. I took that list to [who decides], with one question: \"If we can keep only one of these two, which one hurts more to lose?\" They chose [which]. I cut [what you cut], and I told the people who were waiting for it myself. [One detail about how you did the new part.] In the end [the result]. The part I'm glad about is that we didn't start again from zero. What I'd do earlier is ask what could change. Now I put the riskiest assumption into the first week, so that if it breaks, it breaks early.",
+          basis: "frame",
+          own: "A new data source, a lost colleague, a cut budget or a new rule all work. Show the list of what stayed. That is the part most people leave out.",
+          s: "tally"
+        },
         {
           id: "sq-s1",
           imp: "more",
@@ -42,15 +52,6 @@
           basis: "frame",
           own: "Choose a real mistake with a cost. \"I worked too hard\" ends the conversation. Keep the repair shorter than the lesson.",
           s: "scorecard ashby"
-        },
-        {
-          id: "sq-s4",
-          imp: "more",
-          q: "Tell me about a time when the plan changed in the middle of a project.",
-          a: "Halfway through [the project], [what changed], and we still delivered [what you delivered] on [the date]. We had [how far you were], and the change meant that [what no longer worked]. I first wrote down what stayed true. The [user] and the [goal] had not changed, and [part of the work] could stay. Then I listed what had to go. I took that list to [who decides], with one question: \"If we can keep only one of these two, which one hurts more to lose?\" They chose [which]. I cut [what you cut], and I told the people who were waiting for it myself. [One detail about how you did the new part.] In the end [the result]. The part I'm glad about is that we didn't start again from zero. What I'd do earlier is ask what could change. Now I put the riskiest assumption into the first week, so that if it breaks, it breaks early.",
-          basis: "frame",
-          own: "A new data source, a lost colleague, a cut budget or a new rule all work. Show the list of what stayed. That is the part most people leave out.",
-          s: "tally"
         },
         {
           id: "sq-s5",

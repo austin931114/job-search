@@ -44,6 +44,7 @@
 
     { id: "review", name: "Is this ready for production?",
       ask: "You see a Dockerfile, some YAML, a workflow, Terraform or a pull request, often written by an AI tool. It runs. Would you let it go live, and what would you say to the author?",
+      short: "I start with what could hurt us. It copies everything, so without an ignore file, a local file with passwords can end up in the image. And it runs as root, so I'd add a normal user. Then the surprises: `latest` can be another version tomorrow, so I'd name the version. Last, the speed: copy the package list and install first, and copy the code after that. Then a small change doesn't install everything again. The first three have to change before we ship.",
       frame: [
         "**Does it work,** and for which cases was it never tried?",
         "**Who can get in?** Rights, open ports, passwords.",
@@ -90,6 +91,7 @@
 
     { id: "why", name: "Walk me through it, and why that way?",
       ask: "They pick something from your past, or give you a choice, and dig. Why this and not the other? What went wrong? What would you do now?",
+      short: "At Proptimal I led four engineers on an early product with one or two real users, so I wanted something small. Checks ran on every pull request. A merge to main went to staging by itself, and production changed only when a person published a GitHub release. The other option was to send every merge straight to production. The price was that finished work waited until somebody published it. Today I'd add strict type checks from the first week.",
       frame: [
         "**The limit you worked under:** people, time, money, or what was already there.",
         "**Two or three options** that were really possible.",

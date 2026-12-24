@@ -133,6 +133,45 @@ window.GUIDE = (window.GUIDE || []).concat([
     tag: '<span class="tag src-advice">Documented</span>',
     sources: 14,
     drill: true,
+    blocks: [
+      {
+        h: "Short answer",
+        ask: "What is the difference between an RDD, a DataFrame and a Dataset?",
+        p: "All three are data spread across the cluster. An RDD is the low-level one. It holds any objects, and Spark can't look inside them, so it runs my code exactly as written. A DataFrame is a table with named columns. Spark knows its structure, so it can plan the work and read only the columns it needs. A Dataset is the typed version: the compiler checks the type of each row. It exists only in Scala and Java, so in Python I use DataFrames.",
+        tier: "more",
+        part: "short"
+      },
+      {
+        h: "Key points",
+        ul: [
+          "RDD: any objects, changed with `map` and `filter`. Spark can't see inside them.",
+          "DataFrame: named columns and a schema, so the optimizer can plan the work.",
+          "Dataset: typed rows, checked when the code is compiled. Scala and Java only.",
+          "In Scala, a DataFrame is a Dataset of Row.",
+          "The usual choice is a DataFrame. An RDD is for data without a structure."
+        ],
+        tier: "more",
+        part: "points"
+      },
+      {
+        h: "Follow-up questions",
+        ul: [
+          "**Why does a DataFrame often use less memory than an RDD of objects?** An RDD stores each record as a full object. DataFrames and Datasets use encoders, which write records in a compact binary format. Spark can filter and sort that format without turning it back into objects.",
+          "**So when is an RDD still the right choice?** When the data has no structure yet, such as raw text that needs its own parsing, or when I must control how records are placed in partitions. As soon as it has columns, I turn it into a DataFrame.",
+          "**A team moves its job to Spark Connect, and the RDD code fails. Why?** Spark Connect separates the client from the cluster and sends DataFrame operations as plans. It doesn't support the RDD API. So code such as `df.rdd.map` must be rewritten with DataFrame operations.",
+          "**Explain the Kafka architecture. What happens when a broker fails?** A topic is split into partitions, and each partition has copies on several servers, the brokers. One copy is the leader, which takes the writes, and the others follow it. If a broker fails, a copy that is up to date becomes the new leader, so no committed message is lost.",
+          "**How does Kafka avoid split brain?** Split brain means that two nodes both believe they lead. In Kafka, the controller needs a majority of the votes, and each new leader gets a higher number, called an epoch. Requests that carry an older number are refused, so an old leader that comes back can do no harm."
+        ],
+        tier: "more",
+        part: "followups"
+      },
+      {
+        h: "Trap",
+        trap: "Saying that you use Datasets in Python. The typed API exists only in Scala and Java.",
+        tier: "more",
+        part: "trap"
+      }
+    ],
     html: `
       <div class="card">
         <div class="callout">

@@ -5,6 +5,7 @@
   G.patterns = [
     { id: "why", name: "Why you, and why this?",
       ask: "They want to know who you are, whether you mean it, and whether you'll stay. There's no right answer, only a true one that's short. Everything in [brackets] is yours to fill in.",
+      short: "I'd like to be the person whom others here ask about [part of the product]. In the first year I'd learn the product, get fast with the common cases, and need help less often. After that I'd take the hard ones, which touch several parts at once. And I'd like to make some of them disappear, with a small tool, or by working on the cause with your engineers. What are the people doing now who started in this role three years ago?",
       frame: [
         "Answer the question in your first sentence.",
         "One real example, with a person in it.",
@@ -13,6 +14,10 @@
       ],
       word: "Write the examples down once. Then practice without the page, so that it sounds like you and not like a text.",
       qs: [
+        { id: "w-three", imp: "more", q: "Where do you want to be in three years?",
+          a: "I'd like to be the person whom others here ask about [part of the product]. The first year is clear to me: learn the product, get fast with the common cases, and need help less often. After that I'd like to take the hard ones, which touch several parts at once. And I'd like to make some of them disappear, by writing a small tool, or by working on the cause with your engineers. What that's called on paper isn't so important to me. I know that some people use support as a door and leave after a year. I've thought about that, and it isn't my plan, because [your honest reason]. What are the people doing now who started in this role three years ago?",
+          basis: "frame",
+          own: "For a job with customers, name a direction that this job leads to, such as harder customers, one industry, or teaching others." },
         { id: "w-never", imp: "more", q: "You've never had a support job. Why should we believe that you can do it?",
           a: "The title is new to me. Much of the work isn't. In [role], [kind of people] came to me with problems, often with one sentence and a screenshot. I asked, I tried it myself, I looked into the logs, and I wrote back what it was. One example: [who, what was broken, what you found]. New for me are the number of cases, customers whom I can't see, and fixed response times. I've prepared for that by [what you practiced, such as writing replies, or repairing broken servers against the clock]. What I bring from the first day is that I read code, logs and SQL without help. And I'd ask you for one thing in the first month: let me listen to how your best people talk to customers.",
           basis: "frame" },
@@ -22,10 +27,6 @@
         { id: "w-tenth", imp: "less", q: "How do you stay friendly when the same question comes in for the tenth time today?",
           a: "For me it's the tenth time. For them it's the first. That thought helps, so the tenth person gets the same answer as the first one did. But ten equal questions also tell me something. Perhaps a page is hard to find, or a message in the product is unclear, or something broke this morning. So after the third one I look for the reason. I write one good answer that my colleagues can use too, I suggest a change to the page, and I tell the product team how many people asked. In [role] I had this with [a question that kept coming], and I [what you did about it]. After that it came [how much less often]. So I don't get tired of the question. I get curious why it keeps coming.",
           basis: "frame" },
-        { id: "w-three", imp: "less", q: "Where do you want to be in three years?",
-          a: "I'd like to be the person whom others here ask about [part of the product]. The first year is clear to me: learn the product, get fast with the common cases, and need help less often. After that I'd like to take the hard ones, which touch several parts at once. And I'd like to make some of them disappear, by writing a small tool, or by working on the cause with your engineers. What that's called on paper isn't so important to me. I know that some people use support as a door and leave after a year. I've thought about that, and it isn't my plan, because [your honest reason]. What are the people doing now who started in this role three years ago?",
-          basis: "frame",
-          own: "For a job with customers, name a direction that this job leads to, such as harder customers, one industry, or teaching others." },
         { id: "w-gap", imp: "less", q: "Which line on your resume would you rather not be asked about?",
           a: "[One line, such as a tool]. It's there because I used it, and that's true. But it was [how much: one project, two months], and I wouldn't call myself good at it. If you ask me about [something basic], I can answer. If you ask about [something deep], I'd have to look it up. I'd rather say that now than let you find out in half an hour. What I know much better is [another tool], because I used it [how often], and I had to repair it when it broke. If your customers need the first one a lot, I'd plan [something concrete: two weekends, a course, a small project] for it. How important is it for this team?",
           basis: "frame" },
@@ -40,6 +41,7 @@
 
     { id: "plain", name: "Explain it simply",
       ask: "They name a technical thing, and you explain it to somebody who isn't technical. 2 of the 15 accounts had this. [[c_nx24 c_cisco]] An AWS interviewer's public advice has the same question: what does that mean for a person who doesn't know this area? In the job it's every day.",
+      short: "Every website has a number, a bit like a phone number. People type your name, their computer looks up the number, and your page opens. That lookup is DNS. You notice it in two situations. If the entry is missing, nobody finds you, although your shop is open. And if you move to a new number, some people still get the old one for a few hours, because their computer wrote it down and hasn't asked again.",
       frame: [
         "Answer their real question first, such as \"nothing is broken\", and say what that means for them.",
         "What it's for, in one sentence, without a technical word.",

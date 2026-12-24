@@ -91,6 +91,7 @@ window.INTERVIEW = window.INTERVIEW || {};
       sf_sos: { g: SF, t: "Snowflake: search optimization service", u: SFD + "user-guide/search-optimization-service" },
       sf_atbefore: { g: SF, t: "Snowflake: AT and BEFORE", u: SFD + "sql-reference/constructs/at-before" },
       sf_tt: { g: SF, t: "Snowflake: understanding and using Time Travel", u: SFD + "user-guide/data-time-travel" },
+      sf_merge: { g: SF, t: "Snowflake: MERGE", u: SFD + "sql-reference/sql/merge" },
       sf_streams: { g: SF, t: "Snowflake: introduction to streams", u: SFD + "user-guide/streams-intro" },
       sf_tasks: { g: SF, t: "Snowflake: introduction to tasks", u: SFD + "user-guide/tasks-intro" },
       sf_pipe: { g: SF, t: "Snowflake: Snowpipe", u: SFD + "user-guide/data-load-snowpipe-intro" },

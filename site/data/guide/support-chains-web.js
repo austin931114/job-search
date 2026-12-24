@@ -15,6 +15,45 @@ window.GUIDE = (window.GUIDE || []).concat([
     tag: '<span class="tag src-amazon">Verified</span>',
     sources: 22,
     drill: true,
+    blocks: [
+      {
+        h: "Short answer",
+        ask: "One bad record blocks a stream that a Lambda function reads. What do you change?",
+        p: "In a stream, Lambda tries the whole batch again until it works or the records expire, and everything behind it waits. I'd turn on ReportBatchItemFailures and have the function return the record that failed, so Lambda starts again from that one. I'd also limit the tries and the age of a record, and send what still fails to an on-failure destination. Then the bad record is put aside, and the stream moves on.",
+        tier: "more",
+        part: "short"
+      },
+      {
+        h: "Key points",
+        ul: [
+          "A stream keeps its order, so everything behind the bad record waits.",
+          "The sign: the metric `IteratorAge` keeps growing.",
+          "`ReportBatchItemFailures`: the function names the first record that failed.",
+          "`BisectBatchOnFunctionError` splits a failed batch in two, again and again.",
+          "A limit on tries and age, and an on-failure destination for what still fails."
+        ],
+        tier: "more",
+        part: "points"
+      },
+      {
+        h: "Follow-up questions",
+        ul: [
+          "**What is a partial batch response?** The function doesn't say that the whole batch failed. It returns a list, `batchItemFailures`, with the sequence number of the first failed record. Lambda treats every record before it as done and tries again from there. Without `ReportBatchItemFailures` on the trigger, Lambda ignores the list.",
+          "**The bad records went to an SQS queue. A week later someone wants them. Where are they?** Maybe gone. An SQS or SNS destination gets only a note: the stream, the shard and the sequence numbers. The records themselves must be read from the stream before they expire. An S3 destination also stores the records.",
+          "**Why not set the retries to 0?** Then a short outage of a service behind the function would put good records aside too. A few retries, with the batch split in two, usually leave only the record that is really bad. And the code must be safe to run twice, because retried batches repeat records.",
+          "**One bad SQS message makes good ones repeat. Why?** By default, an SQS batch counts as one unit. If one message throws an error, the whole batch goes back to the queue. With `ReportBatchItemFailures`, the function names only the failed messages, and Lambda deletes the rest. A dead-letter queue catches a message that can never work.",
+          "**An SQS trigger floods the database behind the function. Which setting limits it?** The maximum concurrency of the event source mapping, from 2 to 1,000. It limits how many copies of the function this queue can start. Reserved concurrency alone is a poor tool here: calls are throttled, and messages go back to the queue and can end in the dead-letter queue."
+        ],
+        tier: "more",
+        part: "followups"
+      },
+      {
+        h: "Trap",
+        trap: "Raising the memory or the timeout. If the record itself is bad, the same batch fails again and the stream stays blocked.",
+        tier: "more",
+        part: "trap"
+      }
+    ],
     html: `
       <div class="card">
         <div class="callout">

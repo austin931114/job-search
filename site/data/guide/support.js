@@ -202,6 +202,43 @@ window.GUIDE = (window.GUIDE || []).concat([
     "when": "About 20 minutes with the quiz",
     "tag": "<span class=\"tag src-advice\">Documented</span>",
     "sources": 3,
+    "blocks": [
+      {
+        "h": "Short answer",
+        "ask": "Explain the node types of an EMR cluster, and where the data should live.",
+        "p": "An EMR cluster has three kinds of nodes. The primary node coordinates the cluster. Core nodes run tasks and also store HDFS data. Task nodes only run tasks, so they are the safe place for Spot Instances: losing one only repeats its work. HDFS lives on the cluster's own disks and disappears with the cluster. So data that must last belongs in S3, and HDFS holds only temporary data.",
+        "tier": "more",
+        "part": "short"
+      },
+      {
+        "h": "Key points",
+        "ul": [
+          "The primary node runs the main services, such as the YARN ResourceManager and the HDFS NameNode.",
+          "Core nodes run tasks and store HDFS data, so removing one can lose blocks.",
+          "Task nodes hold no data. AWS suggests Spot Instances for them, and On-Demand for primary and core nodes.",
+          "HDFS ends with the cluster, and a small cluster keeps only one copy of each block.",
+          "Lasting data goes to S3, through EMRFS or the S3A connector."
+        ],
+        "tier": "more",
+        "part": "points"
+      },
+      {
+        "h": "Follow-up questions",
+        "ul": [
+          "**An EMR step or a Glue job failed. How do you find the cause?** For EMR, the step's `stderr` log usually names the error. If it points at the executors, I read their YARN container logs. Exit code 137 or \"Container killed by YARN\" means memory, and one task that runs much longer than the others means skew. For Glue, I read the error message of the job run and its logs in CloudWatch.",
+          "**The cluster ended by itself. How do you find out why?** Its state change reason says it, in the console or with `aws emr describe-cluster`. The usual reasons are auto-termination after the last step or after idle time, a failed step that was set to end the cluster, and a lost primary node, such as a Spot Instance that AWS took back.",
+          "**What can you lose when a core node fails?** HDFS blocks. With fewer than four core nodes, EMR keeps only one copy of each block by default, so one lost node can lose data. Data in S3 isn't affected."
+        ],
+        "tier": "more",
+        "part": "followups"
+      },
+      {
+        "h": "Trap",
+        "trap": "Putting core nodes on Spot Instances to save money. When AWS takes one back, its HDFS data can go with it.",
+        "tier": "more",
+        "part": "trap"
+      }
+    ],
     "html": "      <div class=\"card\">\n        <div class=\"callout\">\n          <span class=\"label\">In one minute</span>\n          <ul>\n            <li>In EMR the primary node coordinates, core nodes run tasks and hold HDFS data, and task nodes only run tasks. Keep data that must last in S3.</li>\n            <li>Spark is lazy: transformations build a plan and actions run it. Wide steps such as <code>groupByKey</code>, <code>join</code>, and <code>repartition</code> shuffle data.</li>\n            <li>One very slow task means skew. \"Container killed by YARN\" means the executors need more memory or overhead, or the partitions are too big.</li>\n            <li>When a step fails, read its <code>stderr</code> log, then the YARN container logs. When a cluster ends by itself, read its state change reason.</li>\n          </ul>\n        </div>\n        <h3>EMR nodes and storage <span class=\"tier tier-more\">More important</span></h3>\n        <div data-diagram=\"bd-emr\"></div>\n        <ul>\n          <li><b>EMR nodes:</b> primary (coordinates the cluster), core (runs tasks and holds HDFS data), task (runs tasks only, so it is the safe place for Spot Instances). AWS suggests On-Demand primary and core nodes, and Spot task nodes for extra capacity.</li>\n          <li><b>Storage:</b> HDFS is on the cluster and is lost with it. EMRFS reads and writes S3. From EMR 7.10.0, S3A is the default S3 connector.</li>\n          <li><b>HDFS:</b> NameNode holds metadata, DataNodes hold blocks. EMR keeps fewer copies on small clusters, only one below four core nodes, so a single failed core node can lose HDFS data.</li>\n        </ul>\n        <div class=\"callout\">\n          <span class=\"label\">Say it in 60 seconds</span>\n          <p><b>Explain the node types of an EMR cluster, and where the data should live.</b></p>\n          <p>An EMR cluster has three kinds of nodes. The primary node coordinates the cluster and runs the main services, such as the YARN ResourceManager and the HDFS NameNode. Core nodes run tasks and also store HDFS data. Task nodes only run tasks. Because task nodes hold no data, they are the safe place for Spot Instances: losing one only reruns its tasks, while removing core nodes can lose HDFS blocks. HDFS lives on the cluster's own disks and disappears with the cluster, and on small clusters EMR keeps only one copy of each block. So data that must last goes to S3, through EMRFS or the S3A connector, and HDFS holds only temporary data.</p>\n        </div>\n        <p class=\"small\"><b>Key terms:</b> <b>primary node</b> (coordinates the cluster), <b>core node</b> (runs tasks and stores HDFS data), <b>task node</b> (runs tasks only, holds no data), <b>Spot Instance</b> (spare EC2 capacity at a lower price that AWS can take back), <b>EMRFS</b> and <b>S3A</b> (connectors that let Hadoop and Spark read and write S3), <b>transient cluster</b> (a cluster that ends after its steps).</p>\n        <h3>When an EMR step or cluster fails <span class=\"tier tier-more\">More important</span></h3>\n        <ul>\n          <li><b>Step failed:</b> each step writes <code>controller</code>, <code>syslog</code>, <code>stderr</code> and <code>stdout</code> logs, and EMR copies them to the cluster's S3 log folder when logging is on. Read the step <code>stderr</code> first, then the YARN container logs of the executors.</li>\n          <li><b>Memory:</b> \"Container killed by YARN for exceeding memory limits\" or \"Exit code is 137\" (killed outright, usually for memory) = raise executor memory or overhead, or use more partitions. Exit code 143 = asked to stop (SIGTERM). <code>collect()</code> on large data = driver out of memory.</li>\n          <li><b>Slow, not failed:</b> one very slow task = data skew.</li>\n          <li><b>Cluster ended by itself:</b> auto-termination after the last step or after idle time, a failed step whose action on failure is to terminate the cluster, or a lost primary node, for example a reclaimed Spot Instance. The state change reason, in the console or in <code>aws emr describe-cluster</code>, says which.</li>\n        </ul>\n        <div class=\"callout\">\n          <span class=\"label\">Say it in 60 seconds</span>\n          <p><b>A customer's Spark step on EMR failed. How do you troubleshoot it?</b></p>\n          <p>First I get the cluster ID, the step ID and the time it failed. The step's stderr log usually names the exception, and it is in the console or in the cluster's S3 log folder. If it points at the executors, I read the YARN container logs. Then I match the message to a cause. Container killed by YARN, or exit code 137, is memory: raise the overhead, use fewer cores per executor, or use more partitions. An error at collect is the driver. A fetch failure usually means an executor or node was lost earlier, so I look back for why. One task that runs far longer than the rest is skew. If the whole cluster ended, the state change reason tells me whether it was auto-termination, a step set to terminate the cluster on failure, or a lost primary node.</p>\n        </div>\n        <p class=\"small\"><b>Key terms:</b> <b>step</b> (one unit of work sent to a cluster, such as a Spark job), <b>step logs</b> (<code>controller</code>, <code>syslog</code>, <code>stderr</code> and <code>stdout</code>), <b>container logs</b> (what each YARN container printed), <b>exit code 143</b> (the process was asked to stop, with SIGTERM), <b>action on failure</b> (what EMR does when a step fails: continue, cancel and wait, or terminate the cluster), <b>state change reason</b> (why a cluster or step changed state).</p>\n        \n        <p class=\"small muted\">Sources: <a href=\"https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-master-core-task-nodes.html\" target=\"_blank\" rel=\"noopener\">EMR node types</a>, <a href=\"https://spark.apache.org/docs/latest/rdd-programming-guide.html\" target=\"_blank\" rel=\"noopener\">Spark programming guide</a>, <a href=\"https://hadoop.apache.org/docs/stable/hadoop-project-dist/hadoop-hdfs/HdfsDesign.html\" target=\"_blank\" rel=\"noopener\">HDFS design</a>.</p>\n      </div>\n\n      <div class=\"card recall\">\n        <h3>Check yourself</h3>\n        <p class=\"muted small\">Answer out loud first, then open the answer.</p>\n        <details><summary>A job must go from 2,000 partitions to 100 before it writes. Which call does the least work?</summary><p class=\"ans\"><code>coalesce(100)</code>. It merges partitions without a full shuffle.</p></details>\n        <details><summary>Why is it risky to remove core nodes from a running cluster, but not task nodes?</summary><p class=\"ans\">Core nodes store HDFS blocks, so removing them can lose data. Task nodes store none.</p></details>\n        <details><summary>An EMR step failed. Where do you look first?</summary><p class=\"ans\">The step's <code>stderr</code> log, then the YARN container logs.</p></details>\n        <div class=\"row\" style=\"margin-top:0.9rem\"><a class=\"btn primary\" href=\"quiz.html?topics=bigdata&amp;count=all&amp;start=1\">Quiz me on big data (17 questions) <span class=\"arrow\" aria-hidden=\"true\">→</span></a></div>\n      </div>\n      <div class=\"card learn\" data-media=\"sup-bd\"></div>\n"
   },
   {
@@ -254,18 +291,18 @@ window.GUIDE = (window.GUIDE || []).concat([
     "blocks": [
       {
         "h": "Short answer",
-        "ask": "A model does well in training but badly on new data. What is going on?",
-        "p": "The first suspect is overfitting: the model learned the training data too closely, noise included, so it does not generalize. The sign is a high training score and a much lower validation score. I would try more data, regularization, early stopping or a simpler model. I would also check that the metric fits the data and that the test set was kept for one final check.",
+        "ask": "What is the difference between supervised and unsupervised learning?",
+        "p": "In supervised learning, the examples come with the right answer, and the model learns to predict it: a group, such as spam or not, or a number, such as next week's sales. I check it on examples that it hasn't seen. In unsupervised learning, there is no right answer. The model looks for structure by itself, such as groups of similar customers. That is harder to check, because nobody knows the right groups.",
         "tier": "more",
         "part": "short"
       },
       {
         "h": "Key points",
         "ul": [
-          "Overfitting shows as a high training score and a much lower validation score.",
-          "The fixes are more data, regularization, early stopping or a simpler model.",
+          "Supervised: the examples have labels. It predicts a group or a number.",
+          "Unsupervised: no labels. It finds groups, or turns many columns into a few.",
+          "Overfitting: a high training score and a much lower validation score.",
           "Accuracy misleads on imbalanced data, so I look at precision and recall.",
-          "Precision is the share of alarms that were real, and recall is the share of real cases that were caught.",
           "I tune on the validation set and keep the test set for one final check."
         ],
         "tier": "more",
@@ -274,6 +311,8 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Follow-up questions",
         "ul": [
+          "**Which machine learning algorithms do you know, and when do you use them?** For a number I start with linear regression, and for a group with logistic regression, because I can explain both. On tables, boosted trees such as XGBoost are often better. Without labels, k-means finds groups, and PCA turns many columns into a few. For text and images I start from a model that is already trained.",
+          "**A model does well in training but badly on new data. What is going on?** The first suspect is overfitting: the model learned the training data too closely, noise included. The sign is a high training score and a much lower validation score. I would try more data, regularization, early stopping or a simpler model. I would also check that the metric fits the data.",
           "**What does underfitting look like?** The score is low on both the training data and the validation data.",
           "**A SageMaker training job failed. Where do you look first?** `FailureReason` from `DescribeTrainingJob`, then the job's CloudWatch log group. The container's own output, such as a Python traceback, is there.",
           "**Bedrock returns 429 or 503. What is the difference?** 429 means the account went over its quota, so back off with jitter. 503 means Bedrock is short of capacity, so retry or use cross-Region inference.",

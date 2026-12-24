@@ -222,6 +222,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "term": "STS",
     "full": "static transfer switch",
     "topic": "power",
+    "local": true,
     "match": [
       "STS",
       "static transfer switch"

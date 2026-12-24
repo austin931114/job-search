@@ -94,6 +94,7 @@
       id: "why",
       name: "Why this and not that?",
       ask: "It sounds like: \"Why did you not use X?\" Sometimes it is a hint. Often they only want to see how you decide. So check your choice once more before you defend it.",
+      short: "I looked at the ready-made connector first, because it is cheaper and somebody else repairs it. In a two-day test with your data I found two gaps. It can't handle your field for the delivery window, and it copies every 15 minutes, while your warehouse packs at two o'clock sharp. So I would use both: the connector for standard data, and a small service of our own for the delivery window. If the vendor closes both gaps, I would switch ours off.",
       frame: [
         "Say when the other option is better. It shows that you know it.",
         "Give one reason from their numbers, their team or their date.",
@@ -132,6 +133,7 @@
       id: "change",
       name: "Now we change one thing",
       ask: "It sounds like: \"Good. Now it is a hundred times bigger.\" Keep the drawing. Say what stays, then what breaks first.",
+      short: "I look for the part that feels it first. 2,000 orders a day become 200,000, so perhaps twenty a second at noon. The receiver only checks and saves, so a second copy is enough, and the queue does not care. The first real problem is their API: it allows 100 calls in ten seconds, and at noon we would need twice that. So I send orders in groups of 100, run more workers, and make sure that one bad order does not stop the other 99.",
       frame: [
         "Repeat the change, and ask one question about it.",
         "Say what stays the same.",

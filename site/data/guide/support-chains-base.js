@@ -14,6 +14,45 @@ window.GUIDE = (window.GUIDE || []).concat([
     "tag": "<span class=\"tag src-amazon\">Verified</span>",
     "sources": 19,
     "drill": true,
+    "blocks": [
+      {
+        "h": "Short answer",
+        "ask": "After a reboot, an instance does not answer, and its status check fails. What do you do?",
+        "p": "First I read which check failed, because that decides the rest. A failed system check is the AWS host: a stop and start usually moves the instance to another host, and a reboot doesn't. A failed instance check is inside: I read the system log and the screenshot, and look for a kernel panic or a bad line in /etc/fstab. Then I repair it over the serial console, or I attach the root volume to a helper instance, fix the file and put it back.",
+        "tier": "more",
+        "part": "short"
+      },
+      {
+        "h": "Key points",
+        "ul": [
+          "System check: the AWS host. Instance check: the operating system or its settings.",
+          "I get the system log and the screenshot before I change anything.",
+          "After patches: a kernel panic, or a line in `/etc/fstab` for a disk that is gone.",
+          "One way in: the serial console, if it's allowed and a user has a password.",
+          "The other: attach the root volume to a helper instance in the same zone."
+        ],
+        "tier": "more",
+        "part": "points"
+      },
+      {
+        "h": "Follow-up questions",
+        "ul": [
+          "**The system status check failed. What do you tell the customer?** The problem is on the AWS host, and nothing inside the instance can fix it. Often AWS moves the instance by itself. If not, a stop and start usually does. I warn them first: data on instance store volumes is lost, and the public IPv4 address changes unless they use an Elastic IP address.",
+          "**The system log is empty or shows an older boot. Why, and what else can you use?** The output is buffered, so it can lag behind. On Nitro instances I ask for the latest output with `--latest`. The screenshot is a second view: it shows what is on the console right now.",
+          "**You want the serial console. What must already be true for it to help?** The instance runs on the Nitro System, the account allows serial console access, and I have the IAM permission. And a Linux user has a password, because an SSH key doesn't work at that prompt.",
+          "**An instance cannot be reached. How do you find what changed?** I ask, and I check CloudTrail, which keeps 90 days of management events. Then I test the usual suspects: a security group rule, a route, a network ACL, a new public IP address after a stop and start, or a new instance type whose drivers are missing.",
+          "**A customer cannot connect to a Windows instance with Remote Desktop. What do you check?** First the way in: TCP port 3389 in the security group, a public IP address, a route to the internet gateway, and the status checks. Then Windows: its firewall, the Remote Desktop service and the port. Then the login: the first Administrator password is unlocked with the private key of the launch key pair."
+        ],
+        "tier": "more",
+        "part": "followups"
+      },
+      {
+        "h": "Trap",
+        "trap": "Rebooting when the system check failed. A reboot stays on the same host. A stop and start usually moves the instance.",
+        "tier": "more",
+        "part": "trap"
+      }
+    ],
     "html": `
       <div class="card">
         <div class="callout">

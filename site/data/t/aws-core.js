@@ -296,6 +296,36 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ]
   },
   {
+    "id": "aws-sts",
+    "term": "STS",
+    "full": "AWS Security Token Service",
+    "topic": "aws-core",
+    "match": [
+      "STS",
+      "AWS STS",
+      "Security Token Service"
+    ],
+    "short": "The AWS service that hands out temporary credentials. When a person or a program assumes a role, STS gives it keys that end after a set time.",
+    "more": "Federated sign-in, IRSA for EKS and OIDC in a pipeline all end in a call to STS, such as `AssumeRole` or `AssumeRoleWithWebIdentity`.",
+    "ex": "A pipeline gets `AccessDenied`. `aws sts get-caller-identity` shows that it runs with another role than the team expected.",
+    "vs": "An IAM user's access keys work until someone deletes them. Keys from STS also need a session token, and they expire by themselves.",
+    "test": "Who am I right now? `aws sts get-caller-identity` prints the account and the role, and it needs no permission.",
+    "see": [
+      "iam-role",
+      "iam-user",
+      "iam"
+    ],
+    "topics": [
+      "aws-core"
+    ],
+    "roles": [
+      "support"
+    ],
+    "from": [
+      "learning-review-2026-12-24:sts"
+    ]
+  },
+  {
     "id": "iam-user",
     "term": "IAM user",
     "topic": "aws-core",

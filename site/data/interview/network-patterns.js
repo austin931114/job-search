@@ -6,6 +6,7 @@
       id: "partial",
       name: "It stopped halfway",
       ask: "Something stops in the middle. What state is everything in, and how do you recover safely?",
+      short: "The network is split in two. Each subnet uses exactly one route table, so the changed subnets take the new path and the others still take the old one. First I list every subnet with the table that it really uses. One without its own table uses the main one. If production is hurt, I put the old table back. If not, I finish the change one subnet at a time, and I test from an instance in each.",
       frame: [
         "**Stop and look.** What was changed, what was not, and what is half done?",
         "**Who is hurt now?** This decides how fast you must act.",
@@ -137,6 +138,7 @@
       id: "sometimes",
       name: "It fails some of the time",
       ask: "It works most of the time and fails now and then. What differs between the good and the bad cases?",
+      short: "This looks like a NAT gateway that runs out of ports. One of its addresses can hold 55,000 connections at the same time to one destination, and the partner API is one destination. So new connections to it fail, while other sites still work. I prove it with the CloudWatch metric ErrorPortAllocation: it goes above zero when no port is free. The best fix is in the app: reuse connections. If that is not enough, I add more addresses to the NAT gateway.",
       frame: [
         "**Get numbers.** How often, since when, and for whom?",
         "**Compare good and bad cases.** By target, zone, client, size, time of day, and age of the connection.",
