@@ -223,13 +223,12 @@ dialog.steps .all .m { flex: none; color: var(--muted); font-size: 0.86rem; }
 /* What is going on: a card for each practice and plan (going in practice.js). Continue is always there, Details open in the card. */
 .rows2.going { overflow: visible; background: none; box-shadow: none; }
 .going > li { position: relative; margin: 0 0 0.75rem; border: 0; border-radius: var(--radius); background: var(--card); box-shadow: var(--shadow); }
-.going details[data-inside] > summary { display: block; margin: 0; padding: 0.95rem 1.15rem 0.9rem; border-radius: var(--radius); text-indent: 0; font-weight: 400; list-style: none; cursor: pointer; }
-.going details[data-inside] > summary::before { content: none; }
+.going .face { display: block; box-sizing: border-box; width: 100%; margin: 0; padding: 0.95rem 1.15rem 0.9rem; border: 0; border-radius: var(--radius); background: none; box-shadow: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
 .going .kind { display: block; padding-right: 7.5rem; color: var(--muted); font-size: 0.88rem; font-weight: 500; }
-.going summary > b { display: block; min-height: 1.35em; padding-right: 7.5rem; font-size: 1.08rem; font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
-.going summary .segs, .bars, .howfar { display: flex; margin: 0.7rem 0 0.5rem; }
-.going summary .segs { gap: 3px; }
-.going summary .segs i { height: 6px; }
+.going .face > b { display: block; min-height: 1.35em; padding-right: 7.5rem; font-size: 1.08rem; font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
+.going .face .segs, .bars, .howfar { display: flex; margin: 0.7rem 0 0.5rem; }
+.going .face .segs { gap: 3px; }
+.going .face .segs i { height: 6px; }
 .bars { gap: 8px; align-items: center; }
 .bars .segs { flex: 1 1 0; margin: 0; }
 .nextup .segs, .nextup .bars { margin: 0 0 1.1rem; }
@@ -239,23 +238,33 @@ dialog.steps .all .m { flex: none; color: var(--muted); font-size: 0.86rem; }
 .bars b.on { background: var(--good); }
 .howfar { height: 6px; border-radius: 3px; background: var(--hair-strong); overflow: hidden; }
 .howfar i { background: var(--good); }
-.going summary small { display: flex; justify-content: space-between; gap: 1rem; color: var(--muted); font-size: 0.9rem; line-height: 1.4; }
-.going .det { flex: none; display: inline-flex; align-items: center; gap: 0.45em; color: var(--accent); font-weight: 500; }
-.going .det::after { content: ""; width: 0.4em; height: 0.4em; margin-top: -0.2em; border-right: 2px solid; border-bottom: 2px solid; transform: rotate(45deg); transition: transform 180ms cubic-bezier(0.23, 1, 0.32, 1); }
-.going details[open] .det::after { margin-top: 0.15em; transform: rotate(-135deg); }
+.going .face small { display: flex; justify-content: space-between; gap: 1rem; color: var(--muted); font-size: 0.9rem; line-height: 1.4; }
+.going .det { flex: none; color: var(--accent); font-weight: 500; }
 .going .on.btn { position: absolute; top: 0.9rem; right: 1rem; min-height: 44px; padding: 0 1.05rem; border: 0; border-radius: 99px; background: var(--accent-soft); color: var(--accent); font-weight: 600; }
-.going .in { margin: 0 1.15rem; padding: 0.6rem 0 1rem; border-top: 1px solid var(--hair); }
-.going .in p { margin: 0.25rem 0 0.6rem; font-size: 0.95rem; }
-.going .in h3 { margin: 0.9rem 0 0.2rem; font-size: 0.95rem; }
-.what { list-style: none; margin: 0; padding: 0; }
-.rows2 .what li { display: flex; align-items: baseline; gap: 0.9rem; padding: 0.5rem 0; font-size: 0.95rem; }
-.rows2 .what .m { flex: none; }
-.going .go { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.25rem; padding-top: 0.5rem; }
+.rest > summary { display: inline-flex; align-items: center; min-height: 44px; margin: 0; padding: 0 1.05rem; border-radius: 99px; background: var(--hover); color: var(--accent); font-weight: 600; text-indent: 0; list-style: none; cursor: pointer; }
+.rest > summary::before, .rest > summary::-webkit-details-marker { content: none; display: none; }
+.rest[open] > summary { display: none; }
+/* The sheet with the details (sheet in practice.js): the content scrolls, its buttons stay in view */
+dialog.sheet { width: min(46rem, calc(100vw - 2rem)); max-height: min(52rem, calc(100dvh - 3rem)); padding-bottom: 0; transform-origin: center bottom; }
+.sheet .in > p { max-width: none; margin: 0.25rem 0 0.75rem; }
+.sheet .qs, dialog.sheet .what { list-style: none; margin: 0; padding: 0 1.1rem; border-radius: var(--radius); background: var(--card); }
+.sheet .qs li:first-child { border-top: 0; }
+.what li { display: flex; align-items: baseline; gap: 0.9rem; padding: 0.65rem 0; font-size: 0.98rem; line-height: 1.4; }
+.what li + li { border-top: 1px solid var(--hair); }
+.what .t { flex: 1; min-width: 0; }
+.what .t small { display: block; margin-top: 0.1rem; color: var(--muted); font-size: 0.88rem; }
+.what .m { flex: none; color: var(--muted); font-size: 0.88rem; }
+.what .m.ok { color: var(--good); font-weight: 600; }
+.what .m.ny { color: var(--warn); font-weight: 600; }
+.what .m.act { color: var(--accent); font-weight: 600; }
+.sheet .foot { position: sticky; bottom: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.25rem; margin: 1rem -1.25rem 0; padding: 0.8rem 1.25rem max(0.8rem, env(safe-area-inset-bottom)); border-top: 1px solid var(--hair); background: var(--bg); }
+.sheet .foot:empty { padding: 0.25rem; border: 0; }
+.sheet .foot .quiet { display: inline-flex; align-items: center; min-height: 44px; }
 .going .gone { margin: 0; padding: 1.1rem 1.15rem; color: var(--muted); font-size: 0.95rem; }
 .new { margin: 1.75rem 0 0.9rem; padding-top: 1.5rem; border-top: 1px solid var(--hair); font-size: 1.35rem; }
 /* The topics of a plan or a practice, each with how far it is */
 .tps { display: flex; flex-wrap: wrap; gap: 0.4rem; list-style: none; margin: 0.3rem 0 0.6rem; padding: 0; }
-.rows2 .tps li { margin: 0; padding: 0.25rem 0.7rem; border: 0; border-radius: 99px; background: var(--hover); font-size: 0.88rem; }
+.tps li { margin: 0; padding: 0.25rem 0.7rem; border: 0; border-radius: 99px; background: var(--hover); font-size: 0.88rem; }
 .tps b { margin-left: 0.25rem; color: var(--muted); font-weight: 600; }
 .tps .all b { color: var(--text); }
 
@@ -273,11 +282,35 @@ main.one > h1, #setup h1, #start h1 { letter-spacing: -0.021em; }
 .nextup .eyebrow { text-transform: none; letter-spacing: 0; font-size: 0.9rem; }
 .btn, .pick button, .ways4 button { transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1), background-color 160ms ease-out; }
 .btn:active, .pick button:active, .ways4 button:active { transform: scale(0.97); transition-duration: 60ms; }
-.rows2 li > a:active, .going summary:active, .ptabs a:active { background: var(--hover); }
-@media (prefers-reduced-motion: reduce) { .btn:active, .pick button:active, .ways4 button:active, .track .segs button:active { transform: none; } .going .det::after { transition: none; } }
+.rows2 li > a:active, .going .face:active, .ptabs a:active { background: var(--hover); }
+@media (prefers-reduced-motion: reduce) { .btn:active, .pick button:active, .ways4 button:active, .track .segs button:active { transform: none; } }
 
 /* The plan that Review is about */
 .which { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.8rem; margin: 0 0 1.25rem; }
 .which span { color: var(--muted); font-size: 0.95rem; }
 .which select { max-width: 100%; min-height: 44px; padding: 0 0.8rem; border: 1px solid var(--hair-strong); border-radius: 12px; background: var(--card); color: var(--text); font: inherit; font-weight: 600; }
 .which select { -webkit-appearance: none; appearance: none; padding-right: 2.4rem; background: var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23888' stroke-width='2'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 0.9rem center; }
+
+@media (max-width: 34rem) { dialog.sheet { width: 100vw; max-height: 88dvh; padding-bottom: 0; } }
+
+/* On a computer the page uses the width: two columns, each as wide as text reads well */
+@media (min-width: 66rem) {
+  main.one:has(> .nextup):has(> #going > *), main.one:has(> #what):has(> #going > *), main.one:has(> .nextup):has(> .pick.four) { display: grid; gap: 0 2.5rem; max-width: 80rem; align-content: start; padding-left: 2rem; padding-right: 2rem; }
+  /* The start page */
+  main.one:has(> .nextup):has(> #going > *) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: repeat(5, auto) 1fr; }
+  main.one:has(> .nextup):has(> #going > *) > * { grid-column: 1; }
+  main.one:has(> .nextup) > #going { grid-column: 2; grid-row: 1 / span 6; }
+  main.one:has(> .nextup) > #going section:first-child h2 { margin-top: 0; }
+  /* Practice: a new one on the left, what is not finished on the right */
+  main.one:has(> #what):has(> #going > *) { grid-template-columns: minmax(0, 7fr) minmax(0, 6fr); grid-template-rows: repeat(5, auto) 1fr; }
+  main.one:has(> #what):has(> #going > *) > * { grid-column: 1; }
+  main.one:has(> #what) > #going { grid-column: 2; grid-row: 2 / span 5; }
+  main.one:has(> #what) > #going .new { display: none; }
+  /* Review: what to ask on the left, the lists on the right */
+  main.one:has(> .nextup):has(> .pick.four) { grid-template-columns: minmax(20rem, 5fr) minmax(0, 8fr); grid-template-rows: auto auto auto 1fr; }
+  main.one:has(> .pick.four):has(> .nextup) > * { grid-column: 1; }
+  main.one:has(> .nextup) > .pick.four { grid-area: 2 / 2; margin-bottom: 1rem; align-self: start; }
+  main.one:has(> .nextup) > #list { grid-area: 3 / 2 / span 2; }
+  main.one:has(> .nextup):has(> .pick.four) > .none { grid-column: 2; }
+  main.one:has(> #all) { max-width: 76rem; }
+}

@@ -38,6 +38,7 @@ function page(address, box, cards) {
 }
 // The visible part of a piece of HTML: without what a closed <details> holds (its summary stays).
 function visible(html) {
+  html = html.replace(/<li [^>]* hidden>[\s\S]*?<\/li>/g, '').replace(/<li class="hd" hidden>[\s\S]*?<\/li>/g, '').split(/(?=<div class="tab"|<div id="plans")/).filter((x) => !/^<div class="tab"[^>]* hidden>/.test(x)).join('');
   let out = '', hidden = 0;
   const open = [];
   html.split(/(<details[^>]*>|<\/details>|<summary[^>]*>|<\/summary>)/).forEach((x) => {
@@ -70,13 +71,13 @@ const gone = (h, role) => hrefs(h).filter((x) => x.charAt(0) !== '#' && W.OldLin
 const goes = (h) => (h.match(/data-go="[^"]*"/g) || []).map((x) => x.slice(9, -1).replace(/&amp;/g, '&'));
 let most = 0, plans = 0, slow = 0;
 function look(o, name) {
-  const p = plan(o), t = Date.now(), h = X.body(p, NOW), n = controls(h);
+  const p = plan(o), t = Date.now(), h = X.body(p, NOW), n = controls(h.replace(/<ol class="rows2 sets">[\s\S]*?<\/ol>/, '<a>')); // the list of sets is one control, like a row of numbers
   slow = Math.max(slow, Date.now() - t); plans++; most = Math.max(most, n);
-  if (n > 25) bad.controls.push(name + ' ' + n);
+  if (n > 20) bad.controls.push(name + ' ' + n);
   if (count(visible(h), /class="btn primary/g) !== 1) bad.primary.push(name);
   const nums = (h.match(/<li id="set-\d+"/g) || []).map((x) => Number(/\d+/.exec(x)[0]));
   if (nums.join() !== p.sets.map((s) => s.num).join()) bad.sets.push(name + ' ' + nums.length + ' of ' + p.sets.length);
-  if (count(h, /<details name="set"[^>]* open>/g)) bad.open.push(name);
+  if (/<details|<summary/.test(h)) bad.open.push(name);
   hrefs(h).forEach((x) => {
     if (x.charAt(0) === '#') { if (!(x === '#at' || h.includes('id="' + x.slice(1) + '"'))) bad.links.push(name + ' ' + x); return; }
     if (PAGES.indexOf(x.split('?')[0]) < 0) bad.links.push(name + ' ' + x);
@@ -85,17 +86,17 @@ function look(o, name) {
   gone(h, o.role).forEach((x) => bad.cut.push(name + ' ' + x));
   goes(h).forEach((x) => { if (PAGES.indexOf(x.split(/[?#]/)[0]) < 0 || !/[?&]role=/.test(x)) bad.links.push(name + ' ' + x); });
   // The words that the page itself writes: headings of the closed parts, buttons, labels. Names of topics are not among them.
-  const own = [part(h, /<p class="when">([\s\S]*?)<\/p>/), part(h, /<p class="eyebrow">([\s\S]*?)<\/p>/)].concat(h.match(/<summary>[^<]*/g), h.match(/<a class="btn[^>]*>[^<]*/g), h.match(/class="linkish"[^>]*>[^<]*/g) || [], h.match(/class="lab"[^>]*>[^<]*/g));
+  const own = [part(h, /<p class="when">([\s\S]*?)<\/p>/), part(h, /<p class="eyebrow">([\s\S]*?)<\/p>/)].concat(h.match(/<h[23][^>]*>[^<]*/g), h.match(/<button[^>]*>[^<]*/g), h.match(/<a class="btn[^>]*>[^<]*/g), h.match(/class="linkish"[^>]*>[^<]*/g) || [], h.match(/class="lab"[^>]*>[^<]*/g));
   own.map(plain).forEach((x) => { if (OLD.test(x.replace(/^.*>/, ''))) bad.words.push(name + ': ' + x); });
 }
 M.jobs().forEach((j) => KINDS.forEach((k) => ['1h', '1d', 'all'].forEach((t) => look(job(j.id, k, t), j.id + ' ' + k + ' ' + t))));
 W.CARDS.forEach((c, i) => look(cardPlan(c.id, KINDS[i % 4], TIMES[i % 5]), c.id + ' ' + KINDS[i % 4]));
 const none = (name, l) => check(name, !l.length, l.length + ', such as ' + l.slice(0, 3).join(' | '));
 check('a plan page was drawn for every job family and round, and for every employer card', plans === M.jobs().length * 12 + W.CARDS.length, plans);
-none('at most 25 links and buttons before something is opened (most: ' + most + ')', bad.controls);
+none('at most 20 links and buttons besides the list of sets (most: ' + most + ')', bad.controls);
 none('one main button, not more', bad.primary);
 none('every set is in the list once, in order', bad.sets);
-none('no set is open at first: the next one is in the card above the list', bad.open);
+none('nothing on the page opens inside something else (owner, 2026-12-24)', bad.open);
 none('links lead to the new pages only, and to parts that are there', bad.links);
 none('every address has a role', bad.role);
 none('a tap opens the whole address of a link', bad.cut);
@@ -113,8 +114,8 @@ check('the title is the job and the round', plain(h).indexOf('Cloud support engi
 check('the line says how many questions, sets and hours, that these are enough, and that the rest is extra', plain(h).includes('60 questions in 12 sets, the most asked first. About 5 h. That\'s enough. The other 12 sets are extra.') && p.sets.length === 24, plain(h));
 {
   const l = X.list(p), two = plan(job('aws-support', 'tech', '2d')), one = plan(job('aws-support', 'tech', '1h'));
-  check('the extra sets are closed at the end of the list, with their number and hours', plain(visible(l)).endsWith('Extra 12 sets, 5 h') && !visible(l).includes('id="set-13"') && l.includes('id="set-24"'), plain(visible(l)));
-  check('2 days: the line has the hours for both, and the extra ones have theirs', /in 22 sets, the most asked first\. About 9 h 10 min\. That's enough\. The other 22 sets are extra\./.test(plain(X.top(two, NOW))) && /Extra 22 sets, 9 h 10 min$/.test(plain(visible(X.list(two)))), plain(X.top(two, NOW)));
+  check('the extra sets come after a tap on "Show all", with their number and hours', / Show all 24 sets, also the extra ones Not in this plan \d+ questions$/.test(plain(visible(l))) && plain(visible(X.list(p, { all: true }))).includes('Extra: 12 sets, 5 h') && !visible(l).includes('id="set-13"') && l.includes('id="set-24"'), plain(visible(l)));
+  check('2 days: the line has the hours for both, and the extra ones have theirs', /in 22 sets, the most asked first\. About 9 h 10 min\. That's enough\. The other 22 sets are extra\./.test(plain(X.top(two, NOW))) && /Extra: 22 sets, 9 h 10 min /.test(plain(X.list(two))), plain(X.top(two, NOW)));
   check('1 hour: nothing is extra', !/enough|extra/i.test(plain(X.top(one, NOW)) + plain(X.list(one))), plain(X.top(one, NOW)));
 }
 {
@@ -135,15 +136,15 @@ check('a set has one time on the plan page and on the start page, and no other n
 check('an employer card names the employer and the job title', plain(X.top(plan(hour), NOW)).indexOf(W.CARDS[0].employer + ': technical round ' + W.CARDS[0].title + '.') === 0, plain(X.top(plan(hour), NOW)));
 check('without a time, the page offers to set one', /No interview time yet\. Set it/.test(plain(h)));
 check('first comes "learn"', p.next.what === 'learn' && /^practice\.html\?set=1&go=1&job=aws-support&kind=tech&time=1d/.test(hrefs(X.next(p))[0]) && /Read the answers, then a mock interview, a quick quiz and a task\./.test(X.next(p)) && /This plan has 60 questions to read, 60 to say out loud, 60 quiz questions and 6 tasks\./.test(plain(X.body(p, NOW))) && /^practice\.html\?set=1&job/.test(hrefs(X.next(p))[1]), X.next(p));
-check('"Practice this set" starts it at once', /^practice\.html\?set=2&go=1&/.test(hrefs(X.inside(p, p.sets[1])).filter((x) => /^practice/.test(x)).join()), hrefs(X.inside(p, p.sets[1])).join(' '));
+check('"Practice this set" starts it at once', /^practice\.html\?set=2&go=1&/.test(hrefs(X.foot(p, p.sets[1])).filter((x) => /^practice/.test(x)).join()), hrefs(X.inside(p, p.sets[1])).join(' '));
 A.mark(tech, 1, 'learned'); p = plan(tech);
 check('then the mock interview of the same set', /^practice\.html\?set=1&go=1&job=aws-support&kind=tech&time=1d/.test(hrefs(X.next(p))[0]) && /You learned it\. Now a mock interview/.test(X.next(p)), hrefs(X.next(p))[0]);
-check('a learned set says so in the list, and has 20 minutes left on both pages', /^Set 1: [^:]* Learned Set 2:/.test(plain(X.list(p))) && p.sets[0].left === 20 && /and a task, about 20 min\./.test(plain(X.next(p))) && /and a task, about 20 min\./.test(plain(H.next(p, 0))), plain(X.list(p)).slice(0, 200));
+check('a learned set says so in the list, and has 20 minutes left on both pages', /^1 Set 1: [^:]* Learned 2 Set 2:/.test(plain(X.list(p))) && p.sets[0].left === 20 && /and a task, about 20 min\./.test(plain(X.next(p))) && /and a task, about 20 min\./.test(plain(H.next(p, 0))), plain(X.list(p)).slice(0, 200));
 A.mark(tech, 1, 'mocked'); p = plan(tech);
 check('then the next set', p.next.set === 2 && /^practice\.html\?set=2&go=1&/.test(hrefs(X.next(p))[0]) && /1 of 12 sets done\. About 4 h 30 min left\./.test(plain(X.top(p, NOW))), plain(X.top(p, NOW)));
 {
   // A set that was gone through, with answers rated Not yet, says so. The green tick comes when they are all Got it.
-  const r = p.sets[0].refs, line = () => part(X.list(plan(tech)), /(<li id="set-1"[\s\S]*?<\/summary>)/), seg = () => part(X.top(plan(tech), NOW), /class="segs"[^>]*>(<i[^>]*>)/);
+  const r = p.sets[0].refs, line = () => part(X.list(plan(tech)), /(<li id="set-1"[\s\S]*?<\/a>)/), seg = () => part(X.top(plan(tech), NOW), /class="segs"[^>]*>(<i[^>]*>)/);
   r.forEach((x) => A.rate(x, 'got')); check('a set with all answers Got it has the green tick', /class="done"/.test(line()) && !/Not yet/.test(line()) && /class="on"/.test(seg()), line());
   r.slice(0, 2).forEach((x) => A.rate(x, 'again'));
   check('a done set with 2 answers rated Not yet says so, and has no green tick', /class="again"/.test(line()) && /, done, *2 Not yet/.test(plain(line())) && /class="again"/.test(seg()), line());
@@ -166,7 +167,7 @@ p = plan(call);
 let y = X.own(p);
 check('the sets of a first call are the ones with its reported questions, and the rest is extra', y.sets.length > 2 && y.sets.length < 12 && y.sets.length + y.more.length === p.sets.length && y.n === y.sets.length * 5, y.sets.length + ' and ' + y.more.length);
 check('the title counts only the questions of these sets', new RegExp('^' + y.n + ' questions in ' + y.sets.length + ' sets').test(plain(part(X.top(p, NOW), /<p class="lead">([\s\S]*?)<\/p>/))), plain(X.top(p, NOW)));
-check('the others are closed under "Extra"', !visible(X.list(p)).includes('id="set-' + y.more[0].num + '"') && />Extra </.test(visible(X.list(p))), plain(visible(X.list(p))).slice(-80));
+check('the others come under "Extra" after "Show all"', !visible(X.list(p)).includes('id="set-' + y.more[0].num + '"') && /also the extra ones/.test(visible(X.list(p))) && />Extra: /.test(visible(X.list(p, { all: true }))), plain(visible(X.list(p))).slice(-80));
 y.sets.forEach((s) => A.mark(call, s.num, 'mocked')); p = plan(call); h = X.next(p);
 const over = 'Your ' + y.sets.length + ' sets are done';
 check('when these sets are done, a full mock interview comes first', h.includes(over) && /mock\.html\?job=aws-support&kind=recruiter&time=1d&n=10/.test(hrefs(h)[0]), hrefs(h)[0]);
@@ -174,7 +175,7 @@ check('and the next set is one tap away', hrefs(h).some((x) => x.indexOf('practi
 check('the start page says the same', H.next(p, 0).includes(over) && /^plan\.html\?/.test(H.step(p)), H.step(p));
 A.mark(call, y.more[0].num, 'learned'); p = plan(call);
 check('once such a set is begun, it is the next step', p.next.set === y.more[0].num && !(X.next(p) + H.next(p, 0)).includes(over) && X.top(p, NOW).includes(over + '.'));
-check('and the extra sets are open then, with the others closed above them', /^Your \d+ sets are done Extra Set /.test(plain(visible(X.list(p)))), plain(visible(X.list(p))).slice(0, 120));
+check('and the extra sets are shown then, without the ones that are done', /^Extra: \d+ sets?, [^S]*Set /.test(plain(visible(X.list(p)))), plain(visible(X.list(p))).slice(0, 120));
 p = plan(hour); p.sets.forEach((s) => A.mark(hour, s.num, 'mocked')); p = plan(hour);
 p.sets[0].refs.slice(0, 2).forEach((r) => A.rate(r, 'again')); h = X.next(plan(hour));
 check('when every set is done: a full mock interview, and the questions rated Not yet', /Your 3 sets are done/.test(h) && /2 questions rated Not yet/.test(h) && hrefs(h).some((x) => /mock\.html\?refs=[^&]+,[^&]+&/.test(x)), plain(h));
@@ -184,7 +185,7 @@ check('the last morning repeats the questions rated Not yet', /2 questions/.test
 // ---------------------------------------------------------------- days
 const long = plan(job('devops', 'tech', 'all')), days = X.days(X.own(long).sets), most1 = W.PLANS.set.day * 5 / 6;
 check('a day holds at most 5 hours, as a plan of one day does', days.length > 1 && days.every((d) => d.reduce((a, s) => a + s.minutes, 0) <= most1), days.map((d) => d.length).join());
-check('days show the current day open and the others closed', /<h2 class="day">Day 1<\/h2>/.test(X.list(long)) && /id="day-2"><summary>Day 2/.test(X.list(long)));
+check('sets stand under their day', /Day 1/.test(visible(X.list(long))) && /Day 2/.test(X.list(long)) && visible(X.list(long, { all: true })).includes('Day ' + days.length));
 check('a plan of one day has no days', !/Day 1/.test(X.list(plan(tech))));
 
 // ---------------------------------------------------------------- changing a plan keeps what was saved
@@ -219,7 +220,7 @@ same('an interview that does not exist is not added', [X.withInterview(tech, 'ca
 const both = X.withInterview(tech, 'card:' + W.CARDS[1].id + ':recruiter');
 p = plan(both);
 check('a second interview joins the plan, with both names', X.interviews(p).length === 2 && plain(X.top(p, NOW)).indexOf('Cloud support engineer: technical round. ' + W.CARDS[1].employer + ': recruiter call.') > 0, plain(X.top(p, NOW)));
-check('both rounds are explained', count(X.about(p), /<details/g) >= 3 && /About these rounds/.test(X.about(p)));
+check('both rounds are explained', count(X.about(p), /<h3 class="one"/g) === 2 && /About these rounds/.test(X.about(p)));
 check('other saved things stay', JSON.stringify(P.load().keep) === '{"me":1}');
 X.mark(plan(tech), 3, true); check('a set can be ticked by hand', plan(tech).sets[2].done);
 X.mark(plan(tech), 3, false); check('and the tick can be taken away', !plan(tech).sets[2].done && plan(tech).sets[0].done);
@@ -306,7 +307,7 @@ same('remarks for the writer are left out', X.tidy('One hour (as of 2026-12) [in
 same('a fact stops where it is about the reader', X.fact({ short: ['What decides it: They score how you explain. Your last project fits here.'] }, 'decides', 200), 'They score how you explain.');
 const NOTE = /\bcv\b|private\/|\breport \d|\bas of\b|\binferred\b|[[\]]|\*\*|\bundefined\b|\bNaN\b|\byour gaps?\b|\bgap:|[\u2013\u2014]/i, notes = [], long1 = [], empty = [];
 W.CARDS.forEach((c) => KINDS.forEach((k) => {
-  const t = plain(visible(X.about(plan(cardPlan(c.id, k, '1h'))).replace('<details class="fold" id="about">', '<details class="fold" id="about" open>')));
+  const t = plain(X.about(plan(cardPlan(c.id, k, '1h'))).split('<h3>Every step at')[0]);
   if (NOTE.test(t.replace(/\b(the|your) CV\b/g, ''))) notes.push(c.id + ' ' + k + ': ' + NOTE.exec(t.replace(/\b(the|your) CV\b/g, ''))[0]);
   if (t.length > 1900) long1.push(c.id + ' ' + k + ' ' + t.length);
   if (t.length < 60) empty.push(c.id + ' ' + k);

@@ -151,9 +151,10 @@
       return !!s && !s.done;
     }).map(function (id) { return { id: id, f: l[id] }; });
   }
-  // One card: what it is (kind, title), how far it is (segs, line), a button that goes on at once, and Details, which open in the card.
+  // One card: what it is (kind, title), how far it is (segs, line), and a button that goes on at once. A tap on the card opens a sheet
+  // with everything about it (openSheet). Nothing opens inside the card.
   function rowOf(what, id, x) {
-    return '<li><details data-inside="' + what + '" data-id="' + P.esc(id) + '"><summary><span class="kind">' + P.esc(x.kind) + '</span><b>' + P.esc(x.title) + '</b>' + x.segs + '<small>' + P.esc(x.line) + ' <span class="det">Details</span></small></summary><div class="in"><p class="muted">Loading.</p></div></details>' +
+    return '<li><button type="button" class="face" data-inside="' + what + '" data-id="' + P.esc(id) + '" aria-haspopup="dialog"><span class="kind">' + P.esc(x.kind) + '</span><b>' + P.esc(x.title) + '</b>' + x.segs + '<small><span class="far">' + P.esc(x.line) + '</span> <span class="det">Details</span></small></button>' +
       '<a class="btn on" href="' + P.esc(x.href) + '" aria-label="' + P.esc(x.label + ': ' + x.title) + '">' + x.label + '</a></li>';
   }
   // One segment for each question (or set), green Got it, orange Not yet. More than 60 are one bar.
@@ -191,18 +192,18 @@
   var STATE = { got: ['ok', 'Got it'], again: ['ny', 'Not yet'], next: ['act', 'Next'], '': ['', ''] };
   function off(what, id) { return '<button type="button" class="linkish" data-off="' + what + '" data-id="' + P.esc(id) + '">Take off this list</button>'; }
   function line(text, state) { var s = STATE[state] || ['', state]; return '<li><span class="t">' + text + '</span><span class="m ' + s[0] + '">' + P.esc(s[1]) + '</span></li>'; }
-  function few(l, one) { return '<ol class="what">' + l.slice(0, 6).join('') + '</ol>' + (l.length > 6 ? '<details class="fold"><summary>' + many(l.length - 6, 'more ' + one) + '</summary><ol class="what">' + l.slice(6).join('') + '</ol></details>' : ''); }
+  function lines(l) { return '<ol class="what">' + l.join('') + '</ol>'; }
   // The inside of a plan: how its questions went, its sets, and the way to it.
   function planInside(o, cb) {
     var p = A().plan(o), sets = p ? p.sets.slice(0, p.enough) : [], refs = flat(sets.map(function (s) { return s.refs; })), now = p && p.next ? p.next.set : 0, n = { got: 0, again: 0, 'new': 0 }, left = sets.reduce(function (a, s) { return a + s.left; }, 0);
     refs.forEach(function (r) { n[A().state(r)]++; });
-    var from = Math.max(0, Math.min(now ? now - 1 : 0, sets.length - 6)), l = sets.map(function (s) {
+    var l = sets.map(function (s) {
       var go = !s.done && goingOn(o, s);
       var k = s.refs.filter(function (r) { return A().state(r) !== 'new'; }).length;
       return line('<b>Set ' + s.num + '</b> ' + P.esc(s.title), s.done ? 'Done' : go ? progress(go.f).count : k ? k + ' of ' + s.refs.length + ' answered' : s.num === now ? 'next' : '');
     });
-    cb('<p>' + many(refs.length, 'question') + ': ' + n.got + ' Got it, ' + n.again + ' Not yet, ' + n['new'] + ' new.' + (left ? ' About ' + P.mins(left) + ' left.' : '') + '</p>' + topicList(refs.map(function (r) { return { t: A().topicOf(r), on: A().state(r) === 'got' }; }), 'questions you got') + '<h3>Sets</h3>' + few(l.slice(from).concat(l.slice(0, from)), 'set') +
-      '<p class="go"><a class="btn" href="' + P.esc(A().href.plan(o)) + '">Open this plan</a><a class="quiet" href="' + P.esc(P.href('review.html', 'of=' + encodeURIComponent(SP.key(o)))) + '">Review this plan</a>' + off('plan', SP.key(o)) + '</p>');
+    cb('<p>' + many(refs.length, 'question') + ': ' + n.got + ' Got it, ' + n.again + ' Not yet, ' + n['new'] + ' new.' + (left ? ' About ' + P.mins(left) + ' left.' : '') + '</p>' + topicList(refs.map(function (r) { return { t: A().topicOf(r), on: A().state(r) === 'got' }; }), 'questions you got') + '<h3>Sets</h3>' + lines(l),
+      '<a class="btn" href="' + P.esc(A().href.plan(o)) + '">Open this plan</a><a class="quiet" href="' + P.esc(P.href('review.html', 'of=' + encodeURIComponent(SP.key(o)))) + '">Review this plan</a>' + off('plan', SP.key(o)));
   }
   // The topic that a quiz question belongs to (PICKS, from data/subject-picks.js).
   // k: 'q' for a quiz question, 'ex' for a task of data/scen/.
@@ -232,7 +233,7 @@
     var by = {}, ids = [];
     l.forEach(function (x) { if (!x.t) return; if (!by[x.t]) { by[x.t] = [0, 0]; ids.push(x.t); } if (x.n !== 0) by[x.t][1]++; if (x.on) by[x.t][0]++; });
     function chips(a) { return '<ul class="tps">' + a.map(function (t) { var n = by[t]; return '<li' + (n[1] && n[0] === n[1] ? ' class="all"' : '') + '>' + P.esc(short(t)) + (n[1] ? ' <b>' + n[0] + ' of ' + n[1] + '</b>' : '') + '</li>'; }).join('') + '</ul>'; }
-    return !ids.length ? '' : '<h3>' + many(ids.length, 'topic') + (word ? ', ' + word : '') + '</h3>' + chips(ids.slice(0, 12)) + (ids.length > 12 ? '<details class="fold"><summary>' + many(ids.length - 12, 'more topic') + '</summary>' + chips(ids.slice(12)) + '</details>' : '');
+    return !ids.length ? '' : '<h3>' + many(ids.length, 'topic') + (word ? ', ' + word : '') + '</h3>' + chips(ids);
   }
   // The inside of a practice: when it began, its parts, and the questions of the part that is open, with how each one went.
   function flowInside(x, cb) {
@@ -242,7 +243,7 @@
     P.fetchFiles(P.kinds(need), function () {
       A().load(l.map(function (y) { return y.ref; }).filter(Boolean), function () {
         function by(list, id) { return (list || []).filter(function (y) { return y.id === id; })[0]; }
-        var next = false, lines = l.map(function (y) {
+        var next = false, rows = l.map(function (y) {
           var q, text, s = y.r, right;
           if (y.quiz) {
             q = by(window.QUESTIONS, y.quiz); if (!q) return ''; text = P.fmt(q.q);
@@ -257,20 +258,35 @@
         var about = l.map(function (y) { return { t: topicFor(y), on: y.quiz ? y.y.checked || (y.y.picked || []).length : y.r }; }).concat(topicsIn(f).map(function (t) { return { t: t, n: 0 }; }));
         cb('<p>' + (f.name && !f.set ? P.esc(f.name) + '. ' : '') + 'Started ' + ago(f.t).replace(/^T/, 't').replace(/^Y/, 'y') + '.</p>' + topicList(about, l.length ? 'answered so far' : '') +
           (f.steps.length > 1 ? '<h3>Parts</h3><ol class="what">' + f.steps.map(function (s, j) { return line('<b>' + P.esc(s.name) + '</b>', far[j].done ? 'Done' : far[j].n ? far[j].n + ' of ' + far[j].states.length + ' answered' : j === i ? 'next' : s.line.replace(/\.$/, '')); }).join('') + '</ol>' : '') +
-          (lines.length ? '<h3>' + P.esc(step.name) + '</h3>' + few(lines, l[0].task || (l[0].ref && A()['case'](l[0].ref)) ? 'task' : 'question') : '') +
-          '<p class="go">' + off('flow', x.id) + '</p>');
+          (rows.length ? '<h3>' + P.esc(step.name) + '</h3>' + lines(rows) : ''), off('flow', x.id));
       }, { src: false });
     });
   }
-  function inside(d) {
-    var id = d.getAttribute('data-id'), box = d.querySelector('.in'), put = function (h) { box.innerHTML = h; }, f;
-    if (d.filled) return;
-    d.filled = true;
-    if (d.getAttribute('data-inside') === 'plan') planInside(plans('').filter(function (o) { return SP.key(o) === id; })[0], put);
+  // ------------------------------------------------------------ the sheet: details over the page, one at a time
+  // sheet({ title, sub, html, foot }): Close, Escape or a tap beside it closes it. It returns the dialog. fill(html, foot) puts other
+  // content in place while it is open.
+  var open = null;
+  function closeSheet() { var d = open; open = null; if (d) { if (d.open) d.close(); d.remove(); } }
+  function sheet(x) {
+    var d = document.createElement('dialog');
+    closeSheet(); open = d;
+    d.className = 'steps sheet'; d.setAttribute('aria-label', x.title);
+    d.innerHTML = '<div class="head"><div><h2>' + P.esc(x.title) + '</h2>' + (x.sub ? '<p>' + P.esc(x.sub) + '</p>' : '') + '</div><button type="button" class="btn" data-close>Close</button></div><div class="in"></div><div class="foot"></div>';
+    d.fill = function (html, foot) { d.querySelector('.in').innerHTML = html; d.querySelector('.foot').innerHTML = foot || ''; };
+    d.fill(x.html || '<p class="muted">Loading.</p>', x.foot);
+    d.addEventListener('click', function (e) { if (e.target === d || e.target.closest('[data-close]')) closeSheet(); });
+    d.addEventListener('close', function () { if (open === d) closeSheet(); });
+    document.body.appendChild(d);
+    d.showModal();
+    return d;
+  }
+  // The details of a card.
+  function details(what, id, d) {
+    var f, o, face = document.querySelector('.going [data-id="' + id + '"]'), go = face && face.parentNode.querySelector('a.on');
+    function put(html, foot) { if (open === d) d.fill(html, (go ? '<a class="btn primary" href="' + P.esc(go.getAttribute('href')) + '">' + go.textContent + '</a>' : '') + foot); }
+    if (what === 'plan') { o = plans('').filter(function (y) { return SP.key(y) === id; })[0]; if (o) planInside(o, put); }
     else { f = (P.load().flows || {})[id]; if (f) flowInside({ id: id, f: f }, put); }
   }
-  // Draws the list into box. c: { title, plans: true, skip (the key of a plan that the page shows already), flows: true, o (that plan),
-  // after (HTML under a list that is not empty), max (more are closed), closed (all are closed under the title) }.
   function going(box, c) {
     var l = c.plans ? plans(c.skip) : [], files = {};
     if (!box) return;
@@ -282,41 +298,43 @@
       function ol(r) { return '<ol class="rows2 going">' + r.join('') + '</ol>'; }
       function part(title, rows) {
         var few = rows.length > max + 1 ? rows.slice(0, max) : rows, rest = rows.slice(few.length);
-        return !rows.length ? '' : c.closed ? '<details class="fold"><summary>' + P.esc(title) + ' <span>' + rows.length + '</span></summary>' + ol(rows) + '</details>'
-          : '<section><h2>' + P.esc(title) + '</h2>' + ol(few) + (rest.length ? '<details class="fold"><summary>' + rest.length + ' more</summary>' + ol(rest) + '</details>' : '') + '</section>';
+        return !rows.length ? '' : '<section><h2>' + P.esc(title) + '</h2>' + ol(few) + (rest.length ? '<details class="rest"><summary>Show ' + rest.length + ' more</summary>' + ol(rest) + '</details>' : '') + '</section>';
       }
       var html = (c.flows ? part(c.title, goingOnNow().filter(function (x) { return !x.f.set || !known[x.f.set.plan]; }).map(flowRow)) : '') + part(c.flows ? 'My other plans' : c.title, l.map(planRow).filter(Boolean));
       if (html && c.after) html += c.after;
       // Drawn again while the page is open (fresh): what is open stays open, and a line with Undo stays.
       if (html === box.html || box.querySelector('.gone')) return;
-      var open = [].map.call(box.querySelectorAll('details[data-inside][open]'), function (d) { return d.getAttribute('data-id'); }), folds = !!box.querySelector('details.fold[open]:not([data-inside] details)');
-      box.html = html; box.innerHTML = html;
-      [].forEach.call(box.querySelectorAll('details[data-inside]'), function (d) { if (open.indexOf(d.getAttribute('data-id')) >= 0) { d.open = true; inside(d); } });
-      if (folds) [].forEach.call(box.querySelectorAll('details.fold'), function (d) { if (!d.closest('[data-inside]')) d.open = true; });
+      var more = !!box.querySelector('details.rest[open]'), rest;
+      box.html = html; box.innerHTML = html; rest = box.querySelector('details.rest');
+      if (more && rest) rest.open = true;
+      if (open && open.about && box.querySelector('[data-id="' + open.about[1] + '"]')) details(open.about[0], open.about[1], open);
     });
     if (box.wired) return;
     box.wired = true;
-    // Off the list: the answers and the sets that are done stay. The line stays until the page is left, with a way to undo it.
     box.addEventListener('click', function (e) {
-      var sum = e.target.closest('summary'), d = sum && sum.parentNode;
-      if (d && d.hasAttribute('data-inside')) { inside(d); return; }
-      var b = e.target.closest('button[data-off]'), li = b && b.closest('li'), id = b && b.getAttribute('data-id'), flow = b && b.getAttribute('data-off') === 'flow', was, old;
+      var b = e.target.closest('button[data-inside]'), li = b && b.parentNode, what, id, d;
       if (!b) return;
-      P.update(function (s) {
-        if (flow) { was = (s.flows || {})[id]; if (s.flows) delete s.flows[id]; }
-        else { was = s.planRecent; s.planRecent = (s.planRecent || []).filter(function (r) { return SP.key(r) !== id; }); }
-      });
-      old = li.innerHTML;
-      li.innerHTML = '<p class="gone" role="status">Off the list. Your answers stay in Review. <button type="button" class="linkish">Undo</button></p>';
-      li.querySelector('button').onclick = function () {
-        P.update(function (s) { if (flow) { s.flows = s.flows || {}; s.flows[id] = was; } else s.planRecent = was; });
-        li.innerHTML = old;
-      };
-      li.querySelector('button').focus({ preventScroll: true });
+      what = b.getAttribute('data-inside'); id = b.getAttribute('data-id');
+      d = sheet({ title: b.querySelector('b').textContent, sub: b.querySelector('.kind').textContent + '. ' + b.querySelector('.far').textContent });
+      d.about = [what, id];
+      details(what, id, d);
+      d.addEventListener('click', function (y) { if (y.target.closest('[data-off]')) { closeSheet(); off1(what === 'flow', id, li); } });
     });
   }
-
-  function inParts() { var x = flowNow(); return !!x && (x.f.steps.length > 1 || !!x.f.set); }
+  // Off the list: the answers and the sets that are done stay. The line stays until the page is left, with a way to undo it.
+  function off1(flow, id, li) {
+    var was, old = li.innerHTML;
+    P.update(function (s) {
+      if (flow) { was = (s.flows || {})[id]; if (s.flows) delete s.flows[id]; }
+      else { was = s.planRecent; s.planRecent = (s.planRecent || []).filter(function (r) { return SP.key(r) !== id; }); }
+    });
+    li.innerHTML = '<p class="gone" role="status">Off the list. Your answers stay in Review. <button type="button" class="linkish">Undo</button></p>';
+    li.querySelector('button').onclick = function () {
+      P.update(function (s) { if (flow) { s.flows = s.flows || {}; s.flows[id] = was; } else s.planRecent = was; });
+      li.innerHTML = old;
+    };
+    li.querySelector('button').focus({ preventScroll: true });
+  }
   // fresh(draw): calls draw() when something changed in another tab or on another device while this page is open, with the new answers.
   function fresh(draw) {
     var timer = 0;
@@ -605,8 +623,9 @@
     '.results .t{flex:1;min-width:0;line-height:1.35}.results b{display:block;font-weight:600}.results small{color:var(--muted);font-size:.88rem}.results .m{white-space:nowrap;font-weight:600}';
   if (!document.getElementById('practiceCss')) { var st = document.createElement('style'); st.id = 'practiceCss'; st.textContent = CSS; document.head.appendChild(st); }
 
+  function inParts() { var x = flowNow(); return !!x && (x.f.steps.length > 1 || !!x.f.set); }
   window.Practice = {
-    plan: plan, setOf: setOf, next: next, startFlow: startFlow, flowCard: flowCard, inSet: inSet, inParts: inParts, plans: plans, flowNow: flowNow, partDone: partDone, setHref: setHref, hold: hold, held: held, going: going, progress: progress, fresh: fresh, swap: swap, goingOnNow: goingOnNow, planName: planName, setWays: setWays, waysLeft: waysLeft, waysText: waysText, partOf: partOf, goingOn: goingOn, card: card, nextCard: nextCard, quizHref: quizHref, mockHref: mockHref, pick: pick, best: best, rest: rest, notYet: notYet,
+    plan: plan, setOf: setOf, next: next, startFlow: startFlow, flowCard: flowCard, inSet: inSet, inParts: inParts, plans: plans, flowNow: flowNow, partDone: partDone, setHref: setHref, hold: hold, held: held, going: going, sheet: sheet, closeSheet: closeSheet, progress: progress, fresh: fresh, swap: swap, goingOnNow: goingOnNow, planName: planName, setWays: setWays, waysLeft: waysLeft, waysText: waysText, partOf: partOf, goingOn: goingOn, card: card, nextCard: nextCard, quizHref: quizHref, mockHref: mockHref, pick: pick, best: best, rest: rest, notYet: notYet,
     brief: brief, sentence: sentence, leftOut: leftOut, keep: keep, day: day, sessions: sessions, results: results, many: many, uniq: uniq, short: short, names: names,
     TYPES: TYPES, typeName: typeName, typeHref: typeHref, kinds: kinds, taskResults: taskResults, kindList: kindList, offers: offers, topicPicker: topicPicker, lastTopics: lastTopics, asked: asked
   };

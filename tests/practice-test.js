@@ -82,7 +82,7 @@ class El {
   addEventListener(type, fn) { (this.on[type] = this.on[type] || []).push(fn); }
   dispatchEvent(e) { fire(e.type, this, e); }
   getBoundingClientRect() { return { top: 0, bottom: 0, left: 0, right: 0, width: 0, height: 0 }; }
-  focus() { El.active = this; } blur() {} select() {} scrollIntoView() {}
+  focus() { El.active = this; } blur() {} showModal() { this.open = true; } close() { this.open = false; } select() {} scrollIntoView() {}
 }
 const pickOf = (s) => { const all = s.querySelectorAll('option'), o = all.find((x) => 'selected' in x.attrs) || all[0]; return o ? o.attrs.value || o.textContent : ''; };
 function parse(html) {
@@ -604,17 +604,18 @@ function work(t, how) {
   check('both are there, the last one first, with how far they are', rows.length === 2 && /^Quick quiz ?.+ 1 of 10 answered\. Details/.test(text(rows[0])) && /^Mock interview ?.+ 1 of 5 answered\. Details/.test(text(rows[1])), rows.map(text).join(' | '));
   same('a segment for each question says how it went, and one tap goes on', [rows[1].querySelectorAll('.segs i').map((i) => i.className), rows.map((r) => text(r.querySelector('a.on')))], [['on', '', '', '', ''], ['Continue', 'Continue']]);
   box.session = {}; // another tab, or another device
-  fire('click', rows[1].querySelector('summary')); const inside = rows[1].querySelector('.in');
+  fire('click', rows[1].querySelector('.face')); const sheet = () => l.w.document.body.querySelector('.sheet'), inside = sheet().querySelector('.in');
+  check('the details come in one sheet over the page, with Continue, and nothing in it opens further', !sheet().querySelectorAll('summary').length && text(sheet().querySelector('.foot')) === 'Continue Take off this list', text(sheet()));
   check('a tap says what it is about: when, the topics, each question and how it went', /Everything for .+ Started today, .*\d topics?, answered so far .+ 1 of \d.* Got it .+ Next /.test(text(inside)) && text(inside).includes(q1.replace(/^Tell me about this: /, '').slice(0, 30)) && inside.querySelectorAll('.what li').length === 5, text(inside));
   const m2 = open(rows[1].querySelector('a.on').getAttribute('href'), box); same('the mock interview goes on at the same question', [m2.at('h1'), m2.at('.where')], [q1, 'Question 2 of 5']);
   check('one part alone has no list of parts', !m2.body.querySelector('.ptabs'));
   mock(m2, 'g', 0); l = list(); same('what is finished leaves the list', l.body.querySelectorAll('.going li').length, 1);
-  const offList = (t) => { fire('click', t.body.querySelector('.going summary')); fire('click', t.body.querySelector('.going [data-off]')); }; offList(l); l.click('.gone button'); same('a tap takes one off, with a way back', list().body.querySelectorAll('.going li').length, 1);
+  const offList = (t) => { fire('click', t.body.querySelector('.going .face')); fire('click', t.w.document.body.querySelector('.sheet [data-off]')); }; offList(l); l.click('.gone button'); same('a tap takes one off, with a way back', list().body.querySelectorAll('.going li').length, 1);
   offList(list()); same('and off it stays', list().body.querySelectorAll('.going li').length, 0);
   // Two plans: plan.html keeps them in planRecent.
   l.w.Prep.update((x) => { x.planPick = { job: 'aws-support', card: '', kind: 'tech', time: '1d' }; x.planRecent = [x.planPick, { job: 'data-analyst', kind: 'tech', time: '1d' }]; });
   const s = open('index.html?role=support', box); check('the start page has the other plan with its progress', /^My other plans ?Plan ?Data analyst, technical round ?0 of \d+ sets done\. Next: .+\. Details/.test(s.at('#going')), s.at('#going'));
-  s.click('.going summary'); check('and a tap shows its sets, with the way to it and to its Review', /\d+ questions: 0 Got it.*\d+ topics, questions you got .+ 0 of \d.*Set 1.*Next.*Open this plan Review this plan/.test(text(s.body.querySelector('.going .in'))) && /^plan\.html\?job=data-analyst/.test(s.body.querySelector('.going .go a').getAttribute('href')), text(s.body.querySelector('.going .in')));
+  s.click('.going .face'); const sh = s.w.document.body.querySelector('.sheet'); check('and a tap shows its sets, with the way to it and to its Review', /\d+ questions: 0 Got it.*\d+ topics, questions you got .+ 0 of \d.*Set 1.*Next.*Open this plan Review this plan/.test(text(sh)) && /^plan\.html\?job=data-analyst/.test(sh.querySelectorAll('.foot a')[1].getAttribute('href')), text(sh));
 }
 
 // ---------------------------------------------------------------- Review shows one plan at a time
