@@ -111,6 +111,7 @@ In order of importance:
 - More important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`: Python is named; one report had Python problems.
 - More important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: Navy Federal asks you to avoid AI tools in interviews; GitHub Copilot is named for the job.
 - More important: [SQL](../../site/subject.html?id=sql) `sql` and [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api`: SQL, NoSQL and REST APIs are named.
+- More important: [Frontend basics: a streamed AI answer, Angular, React and Node.js](../../site/subject.html?id=frontend) `frontend`: React or Angular with Node.js is named in the posting.
 - More important: [How to answer a design question](../../site/subject.html?id=design-how) `design-how`: for "how would you build" questions.
 - More important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`: every panel has behavioral questions.
 - More important: [Pipelines: build, test, release](../../site/subject.html?id=pipeline) `pipeline`: CI/CD is named.
@@ -130,7 +131,7 @@ In order of importance:
 - Less important: [From the offer to your first day](../../site/subject.html?id=hire-checks) `hire-checks`: a verbal offer, a letter, then a check of employment, education, criminal and credit history.
 - Can skip: none.
 
-Missing from the site: graph databases, because the posting names vector and graph databases; Angular, and Node.js beyond one note on its event loop, named in the posting. Now on the site: what React is (components, props and state) in [Languages in the posting that you do not use yet](../../site/subject.html?id=langs); how a regulated lender reviews AI for fairness and model risk, in [Fintech: payments, lending, identity and insurance](../../site/subject.html?id=ind-fin) (SR 26-2 and decline reasons for credit models) and [AI at work: use cases, value and rules](../../site/subject.html?id=ai-biz) (fairness tests and the four-fifths rule). Site wording to fix: the AI engineer sheet says Navy Federal "bans" AI in live rounds; its own page asks candidates to "avoid" AI tools or outside help (as of 2026-12-23; [1]).
+Missing from the site: graph databases, because the posting names vector and graph databases. Now on the site: what React is (components, props and state) in [Languages in the posting that you do not use yet](../../site/subject.html?id=langs); how a regulated lender reviews AI for fairness and model risk, in [Fintech: payments, lending, identity and insurance](../../site/subject.html?id=ind-fin) (SR 26-2 and decline reasons for credit models) and [AI at work: use cases, value and rules](../../site/subject.html?id=ai-biz) (fairness tests and the four-fifths rule). Site wording to fix: the AI engineer sheet says Navy Federal "bans" AI in live rounds; its own page asks candidates to "avoid" AI tools or outside help (as of 2026-12-23; [1]).
 
 ## Gaps and how to answer them (Less important)
 

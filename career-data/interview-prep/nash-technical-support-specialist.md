@@ -106,6 +106,7 @@ In order of importance:
 - More important: [Lead an incident](../../site/subject.html?id=incident) `incident`: P1 coordination is a named duty.
 - More important: [First reply, updates and handover](../../site/subject.html?id=reply) `reply` and [Written answers and ticket exercises](../../site/subject.html?id=writing) `writing`: calm writing and clean escalations.
 - More important: [Monitoring, targets and alerts](../../site/subject.html?id=monitoring) `monitoring`: Datadog dashboards and alerts are named.
+- More important: [OpenTelemetry by hand, sampling and tools by name](../../site/subject.html?id=otel) `otel`: Datadog dashboards and log search, which the posting names.
 - More important: [The interviewer plays the customer](../../site/subject.html?id=roleplay) `roleplay`: frustrated customers are named.
 - More important: [Support interviews, round by round](../../site/subject.html?id=rounds-support) `rounds-support`: how support loops usually run.
 - More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: Datadog is named, and Datadog and ticketing tools are not in your record; it covers how to answer, and Zendesk-style ticketing tools.
@@ -117,7 +118,6 @@ In order of importance:
 
 Missing from the site:
 - Last-mile delivery basics: quotes from many providers, dispatch and autodispatch, courier status events, proof of delivery. The site's logistics material is about data center supply.
-- Datadog dashboards and log search. Now on the site: the Datadog Agent, its keys and checks, log collection and monitor delays, in [Monitoring, targets and alerts](../../site/subject.html?id=monitoring).
 
 ## Gaps and how to answer them (Less important)
 
