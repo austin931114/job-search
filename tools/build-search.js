@@ -30,7 +30,7 @@ db = database
 404 = not found
 403 = forbidden = access denied
 401 = unauthorized
-429 = too many requests = rate limit = throttling
+429 = too many requests = rate limit = rate limiter = throttling
 5xx = server error
 4xx = client error
 url = website = web page = web address = web site
@@ -48,7 +48,6 @@ cdn = content delivery network = cloudfront
 r53 = route 53 = route53
 ddb = dynamodb
 cw = cloudwatch
-s3 = object storage
 os = operating system
 ram = memory
 cpu = processor
@@ -97,6 +96,7 @@ prompt injection = jailbreak
 etl = elt = data pipeline
 dwh = data warehouse = warehouse
 cte = common table expression
+big o = time complexity = big o notation
 ab test = a b test = split test = experiment
 p value = significance
 kpi = metric
@@ -154,9 +154,9 @@ mock call = role play = roleplay
 
 // What people type, and what it means: topics (salary = hire-pay) or questions (weakness = support#g-fail). Words such as "job",
 // "work", "time" or "best" do not count here, so that "conflict" stands for "tell me about a time you had a conflict" too. A search
-// that holds a phrase of two words or more, and other words, finds the same.
+// that holds a phrase of two words or more, and other words, finds the same. The best topic or question stands first in its line.
 const MEANT = `
-tell me about yourself, introduce yourself, self introduction, introduction, elevator pitch, walk me through your resume, walk me through your background = hire-intro
+tell me about yourself, introduce yourself, self introduction, introduction, elevator pitch, walk me through your resume, walk me through your background = hire#intro hire-intro
 why should we hire you, right person, good fit, stand out, what sets you apart, strengths = hire-intro hire-manager
 why this company, why us, why do you want to work here, why this role, why this job, why are you interested, motivation, what motivates you = why
 what do you know about us, what do you know about our company, know about the company, company research = why support#y-product
@@ -184,7 +184,33 @@ customer service, customer support, difficult situation with a customer = reply 
 troubleshooting, troubleshoot, troubleshooting steps, debug a problem, problem solving = method
 case interview, case study, business case = bizcase case-worth
 type a url, enter a url, type google.com, what happens when you type a url = open
-slow website, website is slow, slow page, page load time = browser
+slow website, website is slow, slow page, slow site, slow web page, page load time = web#web-perf network#curl design#cache devops#p-live
+502, 503, 504, 5xx, bad gateway, gateway timeout = sup-dep-elb network#5xx web#web-status
+s3, s3 bucket, object storage = web#aws-storage
+networking, network, cisco, ccna, ccnp = net-short ip tcp net-tools
+sql join, sql joins, join, joins, join types, inner join, left join, outer join = ana-sql db#joins coding#fanout
+window function, window functions, row number, running total = db#window dai-sql
+big o, big o notation, time complexity, space complexity = web#code-cs coding#slowcode
+agent, ai agent, agentic, tool calling = agents
+amazon, amazon interview, amazon loop, bar raiser = lp
+linux = linux-short
+ssl, tls, https, certificate, ssl certificate = tls
+ec2, ec2 instance = aws-core compute linux-in
+snowflake = warehouse snowflake-more
+ups, uninterruptible power supply, pdu = dc-power
+group by, having, group by having = coding#having bi#sql
+two sum = coding#hashmap
+rate limit, rate limiter, rate limiting, throttling = design#ratelimits coding#ratelimit
+pagination, paging, next page = coding#api api
+xss, csrf, cross site scripting = websec
+gantt, gantt chart, project schedule = plan
+cac, ltv, mrr, arr, nrr, net revenue retention, saas metrics = metrics
+evaluation, evals, llm evaluation = aieval
+claude, chatgpt, copilot, cursor, ai coding tools = ai-tools
+on call, oncall, pager = incident
+vendor, vendors, vendor management = vendors
+help desk, service desk, ticketing system, servicenow = it-desk
+roleplay, role play, mock call = roleplay
 website is down, site is down, app is down = method
 password reset, forgot password, forgot my password, locked out, account locked, reset a password = it-desk signin
 stakeholder management, difficult stakeholder = pm-people

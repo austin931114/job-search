@@ -38,7 +38,7 @@
   // The base of a word, so that plural and singular, and "cache" and "caching", are the same.
   function stem(w) { return BASE[w] || (BASE[w] = base(w)); }
   function base(w) {
-    if (w.length < 4 || /\d/.test(w) || w === 'cors') return w;
+    if (w.length < 4 || /\d/.test(w) || w === 'cors' || w === 'https') return w;
     function sound(s) { return s.length > 2 && /[aeiouy]/.test(s); }
     if (/ies$/.test(w) && w.length > 4) w = w.slice(0, -3) + 'y'; else if (/(ss|x|ch|sh|zz)es$/.test(w)) w = w.slice(0, -2); else if (/[^sui]s$/.test(w)) w = w.slice(0, -1);
     if (/ing$/.test(w) && sound(w.slice(0, -3))) w = w.slice(0, -3); else if (/[^e]ed$/.test(w) && sound(w.slice(0, -2))) w = w.slice(0, -2);
@@ -77,7 +77,8 @@
     var groups = S.groups.split('\n'), refs = {}, topics = rows(S.topics).map(function (r) { return refs[r[0]] = { id: r[0], name: text(r[1]), group: groups[r[2]], typed: [], n: 0 }; });
     var files = split(S.files), jobs = {};
     // What people type (MEANT in tools/build-search.js), for topics now and for questions at the end.
-    function typed(questions) { rows(S.meant).forEach(function (r) { split(r[1]).forEach(function (id) { var x = refs[id], l = r[0].split(', '); if (!x || !x.ref === questions) return; x.typed = (x.typed || []).concat(l); if (questions) add(l.join(' '), ALSO, x); }); }); }
+    // turn: the place of the topic or question in its line, because the best one stands first.
+    function typed(questions) { rows(S.meant).forEach(function (r) { split(r[1]).forEach(function (id, turn) { var x = refs[id], l = r[0].split(', '); if (!x || !x.ref === questions) return; x.typed = (x.typed || []).concat(l); x.turns = (x.turns || []).concat(l.map(function () { return Math.min(turn, 4); })); if (questions) add(l.join(' '), ALSO, x); }); }); }
     typed(false);
     // Questions first: the lists of words in S.deep count from the first one.
     rows(S.questions).forEach(function (r) { var t = topics[r[1]], n = r[2].split(','); t.n++; refs[r[0]] = doc('questions', text(r[3]), { id: r[0], ref: r[0], t: t, n: Number(n[0]) || 0, freq: Number(n[1]) || 0, also: [] }); add(t.name + ' ' + t.typed.join(' '), TOPIC); });
@@ -87,7 +88,7 @@
       split(S[l[0]]).forEach(function (x, i, all) { if (i % 2) { var d = -1; unpack(x).forEach(function (n) { d += n + 1; put(all[i - 1], d, l[1]); }); } });
     });
     rows(S.more).forEach(function (r) { var t = topics[r[1]]; doc('questions', text(r[2]), { id: r[0] + ':' + r[1] + ':' + r[2], more: r[0], t: t, n: -1, check: text(r[3] || '') }); add(t.name + ' ' + t.typed.join(' '), TOPIC - 1); });
-    topics.forEach(function (t) { t.at = docs.length; doc('topics', t.name, { id: t.id, t: t, typed: t.typed, n: 0 }); add(t.typed.join(' '), ALSO); add(t.group, TOPIC); });
+    topics.forEach(function (t) { t.at = docs.length; doc('topics', t.name, { id: t.id, t: t, typed: t.typed, turns: t.turns, n: t.n }); add(t.typed.join(' '), ALSO); add(t.group, TOPIC); });
     typed(true);
     rows(S.jobs).forEach(function (r) { jobs[r[0]] = r; doc('jobs', r[1], { id: r[0], job: r[0], role: r[4], also: r[2] + ', ' + r[3], line: r[3], rx: new RegExp(r[5], 'i'), n: 0 }); add(r[2] + ' ' + r[3] + ' ' + r[0], ALSO); });
     rows(S.cards).forEach(function (r) { var j = jobs[r[3]] || []; doc('jobs', r[1] + ': ' + r[2], { id: r[0], card: r[0], job: r[3], role: j[4], employer: r[1], also: r[1], line: j[1] || '', n: 0 }); add(j[1] || '', TOPIC); });
@@ -136,28 +137,36 @@
     if (!any && w.length > 2) I.list.forEach(function (x) { if (x.indexOf(s) > 0) hit(x, 0.45); });
     return out;
   }
+  function sorted(l) { return l.slice().sort().join(' '); }
+  // The known phrases that start at word i of the search, with their words in any order: "join sql" is "sql join".
+  function ways(st, i) {
+    var I = index(), out = [];
+    st.slice(i, i + 5).forEach(function (w, j, l) { if (l.indexOf(w) === j) (I.same[w] || []).forEach(function (g) { var n = g.way.length; if (n > j && n <= st.length - i && (g.key || (g.key = sorted(g.way))) === sorted(st.slice(i, i + n))) out.push(g); }); });
+    return out;
+  }
   // The search text as slots. Each slot is one idea, with the ways to say it: a way is a list of words that must all be there.
   function parse(text) {
     var I = index(), raw = words(text), open = /[a-z0-9+#]$/i.test(text), slots = [], i = 0, st = raw.map(stem);
     while (i < raw.length) {
       var best = null;
-      (I.same[st[i]] || []).forEach(function (g) { if (g.way.length <= raw.length - i && (!best || g.way.length > best.way.length) && g.way.every(function (w, j) { return w === st[i + j]; })) best = g; });
+      ways(st, i).forEach(function (g) { if (!best || g.way.length > best.way.length) best = g; });
       // Two words that the texts write as one, such as "front end", and one that they write as two, such as "datacenter".
       var one = !best && i + 1 < raw.length && raw[i] + raw[i + 1], two = best || one ? null : parts(raw[i]);
       if (one && (one.length < 5 || STOP[one] || !I.post[stem(one)])) one = '';
       if (!best && !one && (STOP[raw[i]] || raw[i].length < 2)) { i++; continue; }
-      var len = best ? best.way.length : one ? 2 : 1, ways = [[]];
-      for (var j = 0; j < len; j++) if (!STOP[raw[i + j]]) ways[0].push(match(raw[i + j], open && i + j === raw.length - 1));
-      if (!ways[0].length) ways = [];
-      if (best) (I.same[st[i]] || []).concat(best).forEach(function (g) {
-        if (g !== best && g.way.join(' ') !== best.way.join(' ')) return;
+      // The last word may go on, but not the last word of a phrase that is known.
+      var len = best ? best.way.length : one ? 2 : 1, said = [[]];
+      for (var j = 0; j < len; j++) if (!STOP[raw[i + j]]) said[0].push(match(raw[i + j], open && i + j === raw.length - 1 && !(best && len > 1)));
+      if (!said[0].length) said = [];
+      if (best) ways(st, i).forEach(function (g) {
+        if (g.key !== best.key) return;
         g.all.forEach(function (w) {
           var l = w.filter(function (x) { return !STOP[x]; });
-          if (w !== g.way && l.length) ways.push(l.map(function (x) { var o = {}; o[x] = 0.85; return o; }));
+          if (w !== g.way && l.length) said.push(l.map(function (x) { var o = {}; o[x] = 0.85; return o; }));
         });
       });
-      if (one || two) ways.push((two || [stem(one)]).map(function (x) { var o = {}; o[x] = 0.95; return o; }));
-      slots.push({ ways: ways, soft: len === 1 && !!SOFT[raw[i]] });
+      if (one || two) said.push((two || [stem(one)]).map(function (x) { var o = {}; o[x] = 0.95; return o; }));
+      slots.push({ ways: said, soft: len === 1 && !!SOFT[raw[i]] });
       i += len;
     }
     return slots;
@@ -208,35 +217,40 @@
     o = o || {};
     var I = index(), out = { text: text, groups: [], near: [], seen: {} }, raw = words(text), max = o.max || 6;
     if (raw.join('').length < 2) return out;
-    var slots = parse(text), S = scores(slots), phrase = ' ' + raw.join(' ') + ' ', by = {}, me = idea(raw), meant = {}, most = 0;
+    var slots = parse(text), S = scores(slots), phrase = ' ' + raw.join(' ') + ' ', turned = raw.length === 2 ? ' ' + raw[1] + ' ' + raw[0] + ' ' : phrase, by = {}, me = idea(raw), meant = {}, most = 0;
     out.seen = S.seen;
     I.docs.forEach(function (x, d) {
       if (o.kinds && o.kinds.indexOf(x.kind) < 0) return;
-      if (x.typed && x.typed.length) { var m = says(x, me); if (m) meant[d] = m; }
+      if (x.typed && x.typed.length) { var m = says(x, me); if (m.is) meant[d] = m; }
       if (S.cover[d] > most) most = S.cover[d];
     });
     // No text holds most of the words: then the ones that hold the most of them.
     var least = Math.min(0.55, most / S.total * 0.85);
+    // A known question of small words only, such as "tell me about yourself": nothing else that has these small words.
+    var known = !me.hard && Object.keys(meant).length > 0;
+    if (known) out.seen = {};
     I.docs.forEach(function (x, d) {
       if (o.kinds && o.kinds.indexOf(x.kind) < 0) return;
-      var cover = S.cover[d] / S.total, f = S.sum[d] / S.total / OWN, is = meant[d] || 0;
+      var cover = S.cover[d] / S.total, f = S.sum[d] / S.total / OWN, is = meant[d] ? meant[d].is : 0;
       // Nothing but small words, such as "why do you": the ones that start with them, then the ones that hold them.
       if (!slots.length) { var at = norm(x).indexOf(phrase.slice(0, -1)); cover = at < 0 ? 0 : 1; f = at ? 0.8 : 1; }
       if (x.rx && x.rx.test(text)) { f = Math.max(f, 1); cover = 1; }
       // The questions of a topic that the search means.
-      if (x.ref && meant[x.t.at]) { f = Math.max(f, 0.5) + 0.3; cover = 1; }
+      if (x.ref && meant[x.t.at]) { f = Math.max(f, 0.9) + 0.4; cover = 1; }
+      if (known && !is && !(x.ref && meant[x.t.at]) && norm(x).indexOf(phrase) < 0) return;
       if (is) cover = 1;
       if (!is && (!f || cover < least || cover < 0.3)) return;
       if (cover > 0.99) {
         var name = norm(x);
-        // The same words in the same order, or a name with few other words, fit better.
-        if (raw.length > 1 && name.indexOf(phrase) >= 0) f += name.indexOf(phrase) === 0 ? 0.5 : 0.4;
+        // The same words next to each other, or a name with few other words, fit better.
+        if (raw.length > 1 && (name.indexOf(phrase) >= 0 || name.indexOf(turned) >= 0)) f += name.indexOf(phrase) === 0 || name.indexOf(turned) === 0 ? 0.5 : 0.4;
+        else if (raw.length > 1 && x.also && x.kind === 'questions' && x.also.some(function (a) { return (' ' + words(a).join(' ') + ' ').indexOf(phrase) >= 0; })) f += 0.3;
         f += 0.3 * S.own[d] / S.total * raw.length / Math.max(raw.length, split(name).length);
       }
       if (cover > 0.99) is = Math.max(is, exact(x, raw));
-      if (is) f = Math.max(f, 1) + 0.25 * is;
+      if (is) f = Math.max(f, 1) + 0.25 * is - (meant[d] ? 0.1 * meant[d].turn : 0);
       f *= cover * cover;
-      (by[x.kind] = by[x.kind] || []).push({ x: x, f: f, cover: cover, is: is, named: is || S.own[d] / S.total > 0.99 });
+      (by[x.kind] = by[x.kind] || []).push({ x: x, f: f, cover: cover, is: is, own: S.own[d] / S.total > 0.99, named: is || S.own[d] / S.total > 0.99 });
     });
     KINDS.forEach(function (k, order) {
       var l = by[k[0]];
@@ -247,14 +261,18 @@
       // Rows that look the same stand only once. For a question its words are enough, whatever the topic.
       var first = l[0], same = {}, keep = l.filter(function (r) {
         var x = r.x, look = norm(x) + (x.kind === 'questions' ? '' : x.kind === 'tasks' ? x.type + (x.t ? x.t.id : '') : x.kind === 'words' ? x.full + x.mean : x.id);
-        return r.cover > first.cover - 0.15 && r.f > first.f * 0.3 && !same[look] && (same[look] = true);
+        return r.cover > first.cover - 0.15 && r.f > first.f * (first.is > 1 && k[0] === 'topics' ? 0.5 : 0.3) && !same[look] && (same[look] = true);
       });
       // The best group first: a topic, an employer or a task by its name, then topics that hold all the words in their names (at
       // most 4 of them, so that the questions stay in sight), then questions that hold the words themselves.
       var q = k[0] === 'questions', topic = k[0] === 'topics' && first.named;
       var rank = first.is > 1 && k[0] !== 'words' ? 4 : topic ? 3.5 : first.is && k[0] === 'jobs' ? 3.2 : q && first.f > 0.75 ? 3 : first.is ? 2.5 : Math.min(first.f, 1.4) * (q ? 1.5 : 1.3);
-      out.groups.push({ kind: k[0], name: k[1], one: k[2], many: k[3], total: keep.length, order: order, rank: rank, cover: first.cover, list: keep.slice(0, o.full === k[0] ? 200 : topic && !o.kinds ? Math.min(max, 4) : max).map(function (r) { return result(r.x, meant[r.x.at] ? told(r.x) : S.seen); }) });
+      out.groups.push({ kind: k[0], name: k[1], one: k[2], many: k[3], total: keep.length, order: order, rank: rank, cover: first.cover, list: keep.slice(0, o.full === k[0] ? 200 : topic && !o.kinds ? Math.min(max, 4) : max).map(function (r) { return result(r.x, meant[r.x.at] && !r.own ? told(r.x) : S.seen); }) });
     });
+    // A question that holds all the words comes before a word of the list of words. When its answer holds them, and not the
+    // question, two of them are enough, so that the word stays in sight.
+    var q = out.groups.filter(function (g) { return g.kind === 'questions' && g.cover > 0.99; })[0], w = out.groups.filter(function (g) { return g.kind === 'words'; })[0];
+    if (q && w && q.rank < w.rank) { q.rank = w.rank + 0.01; if (o.full !== 'questions') q.list = q.list.slice(0, 2); }
     // A group that fits much worse than the best one, and does not hold all the words, says nothing.
     var top = Math.max.apply(null, out.groups.map(function (g) { return g.rank; }));
     out.groups = out.groups.filter(function (g) { return g.rank > top * 0.25 || g.cover > 0.99; }).sort(function (a, b) { return b.rank - a.rank || a.order - b.order; });
@@ -265,12 +283,12 @@
     if (!out.groups.length) out.near = nearest(raw);
     return out;
   }
-  // Is the search text the name of this result? 2: the whole name. 1: the first words of the name of an employer or a job. 0: no.
+  // Is the search text the name of this result, in any order of its words? 2: the whole name. 1: the first words of the name of an employer or a job. 0: no.
   function exact(x, raw) {
     if (x.kind === 'questions') return 0;
     if (!x.names) x.names = [x.own].concat(x.employer ? [x.employer] : x.kind === 'jobs' ? x.also.split(', ') : x.kind === 'words' && x.full ? [x.full] : []).map(plain);
     var p = plain(raw.join(' '));
-    if (x.names.indexOf(p) >= 0 || raw.join('-') === x.id) return 2;
+    if (x.names.indexOf(p) >= 0 || raw.join('-') === x.id || (raw.length > 1 && x.names.some(function (n) { return n.length === p.length && sorted(n.split(' ')) === sorted(p.split(' ')); }))) return 2;
     if (x.employer) return (x.names[1] + ' ').indexOf(p + ' ') === 0 ? 2 : 0;
     return x.kind === 'jobs' && raw.length > 1 && x.names.some(function (n) { return n.indexOf(p) === 0; }) ? 1 : 0;
   }
@@ -281,13 +299,15 @@
     l.forEach(function (w) { out[stem(w)] = true; });
     return { hard: hard.length, list: Object.keys(out).sort() };
   }
-  // Is the search text something that people type for this topic or question? 2: the same words. 1: these words and others. 0: no.
+  // Is the search text something that people type for this topic or question? is: 2 the same words, 1 these words and others, 0 no.
+  // turn: its place among the topics and questions for this text.
   function says(x, me) {
-    var best = 0;
+    var best = { is: 0, turn: 9 };
     x.ideas = x.ideas || x.typed.map(function (t) { return idea(words(t)); });
-    x.ideas.forEach(function (i) {
+    x.ideas.forEach(function (i, n) {
       if (!i.hard !== !me.hard || !i.list.every(function (w) { return me.list.indexOf(w) >= 0; })) return;
-      best = Math.max(best, i.list.length === me.list.length ? 2 : i.list.length > (i.hard ? 1 : 2) ? 1 : 0);
+      var is = i.list.length === me.list.length ? 2 : i.list.length > (i.hard ? 1 : 2) ? 1 : 0, turn = x.turns[n];
+      if (is > best.is || (is === best.is && turn < best.turn)) best = { is: is, turn: turn };
     });
     return best;
   }

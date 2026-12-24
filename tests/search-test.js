@@ -40,6 +40,13 @@ const SEARCHES = [
   ['oauth', 'signin word:oauth'], ['sql injection', 'websec'], ['cold start', 'lambda'], ['readiness probe', 'k8s k8s-bad'], ['blue green', 'release deploy'], ['terraform drift', 'terraform'], ['scope creep', 'word:scope-creep pm-risk plan'], ['change order', 'changes'],
   ['active directory', 'windows it-desk'], ['password reset', 'it-desk signin'], ['cohort retention', 'time-to-event metrics sql'], ['hallucination', 'rag aieval word:hallucination'], ['terrafrom', 'terraform'], ['salery', 'hire-pay'], ['permision denied', 'process iam'], ['loadbalancer', 'lb']
 ];
+// What people type the day before an interview: here the very first row must be the right one.
+const FIRST = [
+  ['dns', 'dns'], ['s3', 'web#aws-storage'], ['502', 'sup-dep-elb lb'], ['slow website', 'web#web-perf'], ['kubernetes', 'k8s'], ['pod crash', 'devops#crash'], ['sql join', 'ana-sql db#joins'], ['window function', 'db#window'], ['deadlock', 'db#deadlock'],
+  ['rag', 'rag'], ['embedding', 'aieng#b-embed'], ['hallucination', 'aieng#e-halluc'], ['prompt injection', 'aieng#a-secure'], ['agent', 'agents'], ['fine tuning', 'aieng#b-choose aieng#b-tune'], ['lru cache', 'coding#lru'], ['rate limiter', 'design#ratelimits'],
+  ['big o', 'web#code-cs'], ['python gil', 'coding#threads'], ['tell me about yourself', 'hire#intro'], ['weakness', 'support#g-fail'], ['conflict', 'support#y-stories'], ['angry customer', 'angry support#u-angry'], ['amazon', 'lp'], ['cisco', 'net-short'],
+  ['ssl', 'tls'], ['linux', 'linux-short'], ['vector database', 'aieng#r-index'], ['ups', 'dc-power'], ['pagination', 'coding#api api'], ['two sum', 'coding#hashmap'], ['gantt chart', 'plan'], ['claude', 'ai-tools']
+];
 // Two ways to say the same thing find the same thing first.
 const SAME = [['k8s', 'kubernetes'], ['lb', 'load balancer'], ['tf', 'terraform'], ['pg', 'postgres'], ['502', 'bad gateway'], ['sql join', 'sql joins'], ['data center', 'data centers'], ['cicd', 'ci/cd'], ['Terraform', 'teraform'], ['dns record', 'record dns'], ['datacenter', 'data center'], ['front end', 'frontend'], ['dynamo db', 'dynamodb']];
 
@@ -87,6 +94,27 @@ check('the index has at most 700 KB', Buffer.byteLength(disk) <= 700000, Math.ro
   const typed = [];
   SEARCHES.slice(0, 20).forEach(([text]) => { for (let i = 2; i <= text.length; i++) { const r = S.find(text.slice(0, i), {}); if (!r.groups.length && !r.near.length) typed.push(text.slice(0, i)); } });
   check('there are results, or the nearest topics, after every letter', !typed.length, typed.slice(0, 5).join(', '));
+}
+{
+  const one = (t) => rows(S.find(t, {}))[0], turn = (t) => t.split(' ').reverse().join(' '), id = (r) => (r ? r.kind + ' ' + r.id : 'nothing');
+  const wrong = FIRST.filter(([t, want]) => !one(t) || !hits(one(t), want)).map(([t]) => t + ': ' + id(one(t))), two = FIRST.map((x) => x[0]).filter((t) => t.split(' ').length === 2);
+  check(FIRST.length + ' searches have the right first row', !wrong.length, wrong.join(', '));
+  const other = two.filter((t) => id(one(t)) !== id(one(turn(t))));
+  check('the order of two words does not matter', two.length > 9 && !other.length, other.map((t) => turn(t) + ': ' + id(one(turn(t)))).join(', '));
+  // A question that holds all the typed words stands before the words, and the words stay in sight.
+  const late = [], far = [];
+  W.GLOSSARY.forEach((g) => {
+    const l = S.find(String(g.term).replace(/<[^>]+>|`/g, ''), {}).groups, q = l.findIndex((x) => x.kind === 'questions'), w = l.findIndex((x) => x.kind === 'words');
+    if (q < 0 || w < 0) return;
+    if (w < q && l[q].cover > 0.99) late.push(g.id);
+    if (q < w && l[q].rank < 2.6 && l[q].list.length > 2) far.push(g.id);
+  });
+  check('a question comes before a word', !late.length, late.length + ': ' + late.slice(0, 5).join(', '));
+  check('questions that only mention a word leave the word in sight', !far.length, far.length + ': ' + far.slice(0, 5).join(', '));
+  const me = S.find('tell me about yourself', {}).groups[0];
+  check('"tell me about yourself" finds this question, and not everything with "tell me about"', me.kind === 'questions' && me.total < 4, me.kind + ' ' + me.total);
+  const also = (t) => one(t).also || '';
+  check('the other wording of a question shows only when it explains the result', !also('tell me about yourself') && !also('weakness') && /GIL/.test(also('python gil')) && /complexity/.test(also('big o')), [also('tell me about yourself'), also('weakness'), also('python gil'), also('big o')].join(' | '));
 }
 SAME.forEach(([x, y]) => {
   const a = S.find(x, {}), c = S.find(y, {}), first = (r) => (r.groups[0] || { kind: '', list: [] }).list.slice(0, 3).map((z) => z.id);
