@@ -128,7 +128,10 @@
       basis: "know" },
 
     { id: "u-wrong", group: "customer", imp: "less", title: "When you gave a wrong answer",
+      why: "Less important: the question about being wrong that a Meta candidate reported in 2025 wants a story of your own, and the topic \"Stories that end in what you learned: mistakes, feedback, growth mindset\" covers it. This one is the practical side: what you do after a wrong answer to a customer. The tag is our judgment, not a count. [[r_qsre]]",
       what: "Tell them as soon as you know. Don't make it smaller, don't explain it away, and don't wait to see if they notice. Get the facts right first, and come with a plan. [[j_wrong]]",
+      short: "I tell them right away, before they find out by themselves, but first I make sure that the second answer is right and ask a colleague to look at it. Then I say what was wrong, how to undo it, and which step does what they wanted, tested on their version. One sorry is enough. I help them clean up what it caused, and afterwards I correct the note that misled me.",
+      points: ["I check the second answer first, with a colleague, so it isn't a guess too.", "I tell them right away, before they find out by themselves.", "I say what was wrong, how to undo it, and the step that does what they wanted.", "I say sorry once, then ask what happened because of it and help to clean that up.", "Afterwards I fix what misled me, such as an old note."],
       breaks: [
         "You correct it quietly, further down in the next message.",
         "You talk about yourself: how sorry, how busy, how it could happen.",
@@ -153,7 +156,10 @@
       basis: "know" },
 
     { id: "u-idea", group: "customer", imp: "less", title: "The customer insists on their own idea",
+      why: "Less important: our judgment, not a count. Two questions in the question bank come close to it, both from a prep vendor's lists for account managers: change a client's view (Google), and a client who resists change (Elastic). The habit behind it, testing an idea and not arguing about it, also helps in a troubleshooting round. [[r_qtam]]",
       what: "They're sure that they know the cause, and you're not. Take the idea seriously, because they know their system better than you do. Then judge it like any other idea. If it doesn't make sense, say so kindly and offer something else. [[j_assume]]",
+      short: "\"You may be right, so let's check that first: what made you think of the database?\" Then I name the test that would settle it: if the database is slow, these queries should take longer than yesterday. I show the numbers instead of saying \"it's not us\", and I say where the evidence points and what we can do next. If the test proves them right, I say that just as clearly, and thank them.",
+      points: ["I take it as an idea to test: \"You may be right, so let's check that first.\"", "I ask what made them think of it, because they may have seen something I haven't.", "I name the one test that would settle it.", "I show the result with numbers, and say where the evidence points.", "If they were right, I say that just as clearly and thank them."],
       breaks: [
         "You follow them for two days to keep the peace.",
         "You say \"it's not our side\" with nothing to show for it."
