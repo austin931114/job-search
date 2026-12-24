@@ -4,7 +4,7 @@
 // The stories are read from this device's storage and are only shown: nothing is sent.
 (function () {
   'use strict';
-  var TOP = 7, AGAIN = 5, STORIES = 5, WORDS = 12;
+  var TOP = 6, AGAIN = 5, STORIES = 5, WORDS = 12;
   function P() { return window.Prep; }
   function SP() { return window.StudyPlan; }
   function A() { return window.Ask; }
@@ -18,7 +18,7 @@
   function words(s) { return s.split(/\s+/).filter(Boolean).length; }
   function sentences(s) { return s.replace(/([.!?]["”)]?)\s+(?=["“(]?[A-Z0-9])/g, '$1\n').split('\n'); }
   // A text that points back to something, or breaks off, does not make sense alone.
-  var BACK = /^(this|that|these|those|it|its|it's|they|their|them|he|she|then|so|and|but|or|nor|also|too|because|which|such|here|second|third|fourth|finally|next|otherwise|instead|same|both|each one|either|neither|the (first|second|third|other|others|rest|last|same|latter|former)|one more|another|yes|no)\b/i;
+  var BACK = /^(this|that|these|those|it|its|it's|they|their|them|he|she|then|so|and|but|or|nor|also|too|because|which|such|here|second|third|fourth|finally|next|otherwise|instead|same|both|each one|either|neither|the (first|second|third|other|others|rest|last|same|latter|former)|one more|another|yes|no|(for|in|with|on|at|of|to) (each|both|these|those|this|that|them|it))\b/i;
   var CUT = /\b(a|an|the|of|to|and|or|but|with|for|in|on|at|by|from|as|that|which|is|are|be|than|then|its|their|your|not|if|when|so)$/i;
   function whole(s) {
     var n = words(s);
@@ -39,14 +39,28 @@
     }
     return out.reverse().filter(whole)[0] || '';
   }
+  // Many key points start with a name in bold ("Key unique first."). The names of the first points, side by side, are the plan of
+  // the answer: "Now · One project · Why this job".
+  function names(points) {
+    var out = [], n = 0;
+    (points || []).slice(0, 4).some(function (p) {
+      var m = /^\s*(?:<p>)?<(b|strong)>([\s\S]*?)<\/\1>/.exec(p), x = m ? trim(plain(m[2])) : '';
+      if (!x || words(x) > 6 || n + words(x) > WORDS) return true;
+      n += words(x); out.push(x);
+      return false;
+    });
+    return out.length > 1 && !BACK.test(out[0]) ? out.join(' · ') : '';
+  }
   // cue(q): at most 12 words, from the first key points; then from the short answer; then the name of the question.
   function cue(q) {
-    var from = (q.points || []).slice(0, 4).concat([q.short]), i, j, l, s, c;
-    for (i = 0; i < from.length; i++) {
+    var from = (q.points || []).slice(0, 4).concat([q.short]), i, j, l, s, c = names(q.points);
+    if (c) return c;
+    // A very short sentence says little, so the first pass wants 5 words.
+    for (var min = 5; min >= 3; min -= 2) for (i = 0; i < from.length; i++) {
       l = sentences(plain(from[i]));
       for (j = 0; j < (i < from.length - 1 ? 1 : 3) && j < l.length; j++) {
         s = trim(l[j].replace(/\s*\([^()]*\)/g, ''));
-        if (whole(s)) return s;
+        if (whole(s) && words(s) >= min) return s;
         c = clause(s);
         if (c) return c;
       }
