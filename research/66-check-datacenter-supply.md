@@ -1,6 +1,19 @@
 # Fact check and missing topics: data center, buying, industry, employers (2026-12-24)
 
-This report covers four areas of the study site: `dc`, `buying`, `industry` and `market`. The jobs are data center technician, data center operations, supply chain, purchasing and planning. Part 1 lists wrong facts, Part 2 missing topics. Quotes and line numbers were checked by script at commit `f31af2b5` of December 24, 2026. Paths start at `site/data/`. Nothing on the site was changed.
+This report covers four areas of the study site: `dc`, `buying`, `industry` and `market`. The jobs are data center technician, data center operations, supply chain, purchasing and planning. Part 1 lists wrong facts, Part 2 missing topics. Quotes and line numbers were checked by script at commit `f31af2b5` of December 24, 2026. Paths start at `site/data/`. The check itself changed nothing on the site.
+
+## What was done with it (2026-12-24)
+
+- **All 29 errors are corrected** on the site. The line numbers below are from before the correction.
+- **In four places the site does not have the words of this report:**
+  - Number 1 says "data centers in Virginia pay", not "every data center". The tax law leaves out facilities whose main purpose is internet access or communications service.
+  - Number 2: the answer to "Which tariffs touch our equipment?" is short and names the main groups. The full list is the table in `gi-tr-export`.
+  - Number 4: the right option of quiz `sf-14` is now "Physical destruction, such as melting".
+  - Number 26: the option in quiz `q/vendors.js:244` stayed, because it is about the usual case. Its explanation names the exception.
+- **Number 21 stood in one more place,** `q/gaps-industries.js:1887`. It is corrected too.
+- **Notes corrected:** `research/41-industry-knowledge-2026-12-23.md` (numbers 7 and 14, and its lists of sources) and `research_notes/Program and behavioral prep check/supply-family-coverage.md` (number 19). `research_notes/Industry knowledge review/findings.md` has a line at the top that points here.
+- **Notes not corrected:** the raw notes in `research_notes/Industry knowledge for interviews/` and the long version in `reports/`. They still say the old things about numbers 6 to 10, 13 and 14, and they are about to be taken out of the repository.
+- **Still open:** everything in Part 2 (the missing topics G1 to G9, the repairs R1 to R3, and the list "Useful"), the four additions under "Safety statements", and the points under "Optional" and "Not confirmed".
 
 ## Result
 
@@ -403,7 +416,7 @@ None of these is known to be wrong. The page refused scripts, asked for a browse
 
 ## When you correct the site
 
-- **The same old facts stand in research notes:** `research_notes/Industry knowledge for interviews/cloud-datacenter.md` and `research_notes/Industry knowledge review/findings.md` (numbers 9, 10, 13, 14); `construction.md` in the first folder and the same `findings.md` (number 6); `public-sector.md` in the first folder and `research/41-industry-knowledge-2026-12-23.md` (number 7); `research_notes/Program and behavioral prep check/supply-family-coverage.md` (number 19).
+- **The same old facts stood in research notes** (what was done with them stands at the top): `research_notes/Industry knowledge for interviews/cloud-datacenter.md` and `research_notes/Industry knowledge review/findings.md` (numbers 9, 10, 13, 14); `construction.md` in the first folder and the same `findings.md` (number 6); `public-sector.md` in the first folder and `research/41-industry-knowledge-2026-12-23.md` (number 7); `research_notes/Program and behavioral prep check/supply-family-coverage.md` (number 19).
 - **After a change** run `node tools/subject-picks.js`, `node tools/build-asked.mjs`, `node tools/build-search.js`, `node check-data.js` and the tests in `tests/`.
 
 The evidence, with every statement that was compared and every posting that was read, is in `research_notes/Data center and supply check/`.

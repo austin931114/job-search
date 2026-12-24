@@ -62,7 +62,7 @@ These are the Quick review ideas of each industry on the site, word for word wit
 
 **Cloud, data centers and chips**
 
-- **Power, not land, limits growth in Northern Virginia** (More important). Loudoun County's data centers draw at least 3 gigawatts (GW); since March 18, 2025 new ones need a vote of the county board, and on November 17, 2026 the board paused those votes for up to 12 months. PJM's capacity auctions cleared at the price cap four times in a row, and the latest, posted December 22, 2026, came up 16,313 megawatts (MW) short. From January 1, 2027, Dominion's GS-5 rate bills customers of 25 MW or more for at least 85% of the demand they contract for transmission and distribution and 60% for generation, even if they draw less (the SCC's order of November 25, 2025); the Supreme Court of Virginia upheld it in an opinion of December 23, 2026 (the court's own text; no news report found yet).
+- **Power, not land, limits growth in Northern Virginia** (More important). Loudoun County's data centers draw at least 3 gigawatts (GW); since March 18, 2025 new ones need a vote of the county board, and on November 17, 2026 the board paused those votes for up to 12 months. PJM's base capacity auctions cleared at the price cap four times in a row, and the latest, posted December 22, 2026, came up 16,313 megawatts (MW) short. From January 1, 2027, Dominion's GS-5 rate bills customers of 25 MW or more for at least 85% of the demand they contract for transmission and distribution and 60% for generation, even if they draw less (the SCC's order of November 25, 2025); the Supreme Court of Virginia upheld it in an opinion of December 23, 2026 (the court's own text; no news report found yet).
 - **AI spending is enormous, and long contracts back it** (More important). For 2026, Amazon expects about $220 billion of cash capital spending and Microsoft about $170 billion. Much of the demand is under long contracts: Nebius has about $17.4 billion from Microsoft through 2031, and CoreWeave had about $132.5 billion of backlog on September 30, 2026. Microsoft said its estimate came in lower because capacity leased from others was delayed, so the risk now sits in delivery: power, equipment and memory.
 - **Memory is the other bottleneck** (More important). Micron's revenue for the quarter that ended December 3, 2026 was $63.61 billion, up 366% from a year earlier, at an 87.0% gross margin on its adjusted (non-GAAP) basis, and its HBM is sold out for 2027. TrendForce forecast conventional DRAM contract prices up another 10% to 15% in the fourth quarter of 2026. Prices downstream rose too: OVHcloud adjusted its prices for rising memory and storage costs, and Backblaze raised its pay-as-you-go storage price from May 1, 2026.
 
@@ -80,7 +80,7 @@ These are the Quick review ideas of each industry on the site, word for word wit
 
 **Public sector**
 
-- **Money follows two calendars, July 1 and October 1** (More important). Virginia counties budget from July 1, the federal government from October 1. After the record 43-day shutdown (October 1 to November 12, 2025) and a Homeland Security lapse (February 14 to April 30, 2026), most federal agencies now run on a continuing resolution through March 19, 2027. A continuing resolution keeps last year's level and usually blocks new programs, so new awards wait.
+- **Money follows two calendars, July 1 and October 1** (More important). Virginia counties budget from July 1, the federal government from October 1. After a 43-day shutdown of the whole government (October 1 to November 12, 2025) and a 76-day one at Homeland Security (February 14 to April 30, 2026), the longest on record, most federal agencies now run on a continuing resolution through March 19, 2027. A continuing resolution keeps last year's level and usually blocks new programs, so new awards wait.
 - **Northern Virginia's counties are under budget pressure** (More important). Northern Virginia lost 12,400 federal jobs from December 2024 to December 2025. Fairfax gets 64.6% of its General Fund revenue from real estate taxes and cut 105 positions in its FY2027 budget. Loudoun leans on data center taxes, $879.1 million of computer equipment tax alone in its FY2027 budget and about $1.3 billion with their real property tax, and paused votes on new data centers on November 17, 2026.
 - **Rule deadlines that touch data work** (Less important). Fairfax and Loudoun must make web pages, dashboards and PDFs meet WCAG 2.1 AA by April 26, 2027. FedRAMP's consolidated rules become mandatory on January 1, 2027, the CMMC requirement for third-party assessments has been paused since July 13, 2026, and federal agencies must apply minimum safeguards to high-impact AI. No saved posting names any of these rules, so know each in one sentence.
 
@@ -132,9 +132,9 @@ These were found while checking facts or term links. They belong to files that o
 
 ## 7. Sources, with dates
 
-The guide's 575 sources by industry, as the site lists them: the 574 below, and this note for the counts ("Our own counts"). (Review 2026-12-23: the review added sources, so this read 419 before.) The date column is the date in each title: when the page was published, updated or last reviewed. Every page was opened on 2026-12-23.
+The guide's sources by industry: the 584 below, and this note for the counts ("Our own counts"). (Review 2026-12-23: the review added sources, so this read 419 before. Check 2026-12-24: 13 sources added, 3 removed. The site lists 595 now, because other corrections changed sources there that these tables do not show.) The date column is the date in each title: when the page was published, updated or last reviewed. Every page was opened on 2026-12-23.
 
-Older sources: 37 are dated before 2025 (21 before the review of 2026-12-23 added sources, such as the 2024 rules for X12 834 enrollment files and for network adequacy, the 2019 PDPM guide and AACE's estimate classes of 2011). Each backs a fact that has not changed, and the text gives its year: federal rules as printed in the 2024 Code of Federal Regulations, Virginia's records law (last amended 2023), the NAIC's 2023 model bulletin on AI at insurers, the CMS prior authorization rule of January 2024, the description of RxNorm, past events (Thoma Bravo's purchase of Ping Identity in 2022, Socure's purchase of Effectiv in 2024), the newest data of their kind (BLS injury rates for 2024, the 2021 federal study of recidivism, JLARC's 2024 study of Virginia data centers, Wood Mackenzie's 2024 transformer lead times, a 2024 TAG fraud study), and MeridianLink's last annual report before it went private in October 2025.
+Older sources: 36 are dated before 2025 (21 before the review of 2026-12-23 added sources, such as the 2024 rules for X12 834 enrollment files and for network adequacy, the 2019 PDPM guide and AACE's estimate classes of 2011). Each backs a fact that has not changed, and the text gives its year: federal rules as printed in the 2024 Code of Federal Regulations, Virginia's records law (last amended 2023), the NAIC's 2023 model bulletin on AI at insurers, the CMS prior authorization rule of January 2024, the description of RxNorm, past events (Thoma Bravo's purchase of Ping Identity in 2022, Socure's purchase of Effectiv in 2024), the newest data of their kind (BLS injury rates for 2024, the 2021 federal study of recidivism, Wood Mackenzie's 2024 transformer lead times, a 2024 TAG fraud study), and MeridianLink's last annual report before it went private in October 2025.
 
 One more source, `count`, is this note: the site cites it for every count of employers, applications and posting words.
 
@@ -245,7 +245,7 @@ Every source was opened on 2026-12-23 unless its title says otherwise. "No date 
 | `fin_ab_johnson` | [ABA Banking Journal: Johnson confirmed as CFPB director, December 20, 2026](https://bankingjournal.aba.com/2026/12/johnson-confirmed-as-cfpb-director/) | December 20, 2026 |
 | `fin_ab_regb` | [ABA Banking Journal: ABA files amicus brief supporting CFPB's ECOA final rule on disparate impact, December 1, 2026](https://bankingjournal.aba.com/2026/12/aba-files-amicus-brief-supporting-cfpbs-ecoa-final-rule-on-disparate-impact/) | December 1, 2026 |
 
-### Cloud, data centers and chips (63 sources)
+### Cloud, data centers and chips (69 sources)
 
 Every source was opened on 2026-12-23 unless its title says otherwise. "No date on the page" means the page shows none. The research note `research_notes/Industry knowledge for interviews/cloud-datacenter.md` gives what each source supports.
 
@@ -263,7 +263,6 @@ Every source was opened on 2026-12-23 unless its title says otherwise. "No date 
 | `dc_lcland` | [Loudoun County: Data Centers: Land Use (undated page)](https://www.loudoun.gov/6410/Data-Centers-Land-Use) | undated |
 | `dc_lcpause` | [Loudoun County News Flash: "Loudoun Board Pauses Legislative Data Center & Substation Applications", November 18, 2026](https://www.loudoun.gov/m/newsflash/Home/Detail/10993) | November 18, 2026 |
 | `dc_lcenergy` | [Loudoun County: Data Centers: Energy Issues and Considerations (undated page, items to late July 2026)](https://www.loudoun.gov/6404/Data-Centers-Energy-Issues-and-Considera) | July 2026 |
-| `dc_lcair` | [Loudoun County: Data Centers: Noise and Air Quality (undated page)](https://www.loudoun.gov/6405/Data-Centers-Noise-and-Air-Quality) | undated |
 | `dc_lcdash` | [Loudoun County: Data Center Dashboard (undated page; its user guide is dated November 16, 2026)](https://www.loudoun.gov/6439/Data-Centers-Data-Center-Dashboard) | November 16, 2026 |
 | `dc_eo22` | [Office of the Governor of Virginia: Executive Order 22, the Virginia Data Center Accountability Framework, September 18, 2026](https://www.governor.virginia.gov/media/governorvirginiagov/governor-of-virginia/pdf/eo/eo-22-establishing-va-data-center-accountability-and-ai-initiatives.pdf) | September 18, 2026 |
 | `dc_siting` | [Code of Virginia § 15.2-2209.5: siting of data centers and the site assessment (2026 Acts, chapters 567 and 568)](https://law.lis.virginia.gov/vacode/title15.2/chapter22/section15.2-2209.5/) | 2026 |
@@ -278,7 +277,6 @@ Every source was opened on 2026-12-23 unless its title says otherwise. "No date 
 | `dc_p11032` | [Federal Register: Proclamation 11032 on aluminum, steel and copper, signed June 1, 2026, published June 4, 2026](https://www.govinfo.gov/content/pkg/FR-2026-06-04/html/2026-11314.htm) | June 4, 2026 |
 | `dc_ieepa` | [Supreme Court of the United States: Learning Resources, Inc. v. Trump, No. 24-1287, decided February 20, 2026 (list of the term's opinions)](https://www.supremecourt.gov/opinions/slipopinion/25) | February 20, 2026 |
 | `dc_salestax` | [Code of Virginia § 58.1-609.3: sales and use tax exemptions, items (18) and (19) for data center equipment (current text)](https://law.lis.virginia.gov/vacode/title58.1/chapter6/section58.1-609.3/) | no date on the page |
-| `dc_jlarc` | [JLARC (Joint Legislative Audit and Review Commission): Data Centers in Virginia, December 2024](https://jlarc.virginia.gov/landing-2024-data-centers-in-virginia.asp) | December 2024 |
 | `dc_amzn` | [Amazon: Third Quarter 2026 Results, October 29, 2026](https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Third-Quarter-Results/default.aspx) | October 29, 2026 |
 | `dc_msft` | [Microsoft Investor Relations: fiscal 2027 first quarter earnings call, October 28, 2026](https://www.microsoft.com/en-us/investor/events/fy-2027/earnings-fy-2027-q1) | October 28, 2026 |
 | `dc_meta` | [Meta: Third Quarter 2026 Results, October 21, 2026](https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Reports-Third-Quarter-2026-Results/default.aspx) | October 21, 2026 |
@@ -314,6 +312,14 @@ Every source was opened on 2026-12-23 unless its title says otherwise. "No date 
 | `dc_amzn10q` | [Amazon: Form 10-Q for the quarter ended September 30, 2026 (performance obligations), filed October 30, 2026](https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm) (added in review, 2026-12-23) | October 30, 2026 |
 | `dc_awsprice` | [AWS: Pricing (undated page, read December 23, 2026)](https://aws.amazon.com/pricing/) (added in review, 2026-12-23) | December 23, 2026 |
 | `dc_mu10q` | [Micron: Form 10-Q for the quarter ended December 3, 2026 (product descriptions), signed December 17, 2026](https://s25.q4cdn.com/621799436/files/doc_financials/2027/q1/2027-Q1-10-Q.pdf) (added in review, 2026-12-23) | December 17, 2026 |
+| `dc_electax` | [Commonwealth of Virginia: Item 3-5.24 of House Bill 30, the data center electricity consumption tax (2026 Special Session I)](https://budget.lis.virginia.gov/item/2026/2/HB30/Chapter/3/3-5.24/) | 2026 (added in the check of 2026-12-24) |
+| `dc_taxslides` | [Virginia General Assembly, Joint Subcommittee on Tax Policy: 2026 budget language on data centers and background (staff slides), August 19, 2026](https://sfac.virginia.gov/pdf/Tax%20Policy/2026/08192026_No2_Overview%20Jt.%20Tax%20Sub%20Data%20Center.pdf) | August 19, 2026 (added in the check of 2026-12-24) |
+| `dc_genlaw` | [Code of Virginia § 10.1-1322.6: permits for data centers and emission limits for their generators (2026 Acts, chapter 397)](https://law.lis.virginia.gov/vacode/title10.1/chapter13/section10.1-1322.6/) | 2026 (added in the check of 2026-12-24) |
+| `dc_cbpchip` | [US Customs and Border Protection: message 67400472 on the duty on certain advanced chips, January 14, 2026](https://content.govdelivery.com/accounts/USDHSCBP/bulletins/4047318) | January 14, 2026 (added in the check of 2026-12-24) |
+| `dc_cbpmetal` | [US Customs and Border Protection: message 68855869 with the lists for the steel, aluminum and copper duties, June 5, 2026](https://content.govdelivery.com/accounts/USDHSCBP/bulletins/41aa83d) | June 5, 2026 (added in the check of 2026-12-24) |
+| `dc_cbp301` | [US Customs and Border Protection: message 69326983 on the Section 301 forced labor duties, July 2026](https://content.govdelivery.com/accounts/USDHSCBP/bulletins/421d887) | July 2026 (added in the check of 2026-12-24) |
+| `dc_china301` | [Federal Register: Continuation of Actions, the older Section 301 duties on China, October 7, 2026](https://www.govinfo.gov/content/pkg/FR-2026-10-07/html/2026-20510.htm) | October 7, 2026 (added in the check of 2026-12-24) |
+| `dc_canada338` | [Federal Register: Proclamation 11076 on the additional duties on products of Canada, signed October 23, 2026, published October 30, 2026](https://www.govinfo.gov/content/pkg/FR-2026-10-30/html/2026-22292.htm) | October 30, 2026 (added in the check of 2026-12-24) |
 
 ### Healthcare (100 sources)
 
@@ -501,7 +507,7 @@ Every source was opened on 2026-12-23 unless its title says otherwise. "No date 
 | `saas_torc` | [Torc Robotics: home page, read December 23, 2026](https://torc.ai/) | December 23, 2026 |
 | `saas_sereact` | [Sereact: home page, read December 23, 2026](https://sereact.ai/) | December 23, 2026 |
 
-### Public sector (50 sources)
+### Public sector (52 sources)
 
 Every source was opened on 2026-12-23 unless its title says otherwise. "No date on the page" means the page shows none. The research note `research_notes/Industry knowledge for interviews/public-sector.md` gives what each source supports.
 
@@ -557,6 +563,8 @@ Every source was opened on 2026-12-23 unless its title says otherwise. "No date 
 | `gov_hunton` | [Hunton Andrews Kurth: CMMC Phase 2 Remains Paused, What's Next, November 10, 2026](https://www.hunton.com/government-contracts-intelligence-briefing/cmmc-phase-2-remains-paused-whats-next) | November 10, 2026 |
 | `gov_fox5` | [FOX 5 DC: DOGE's official July 4 expiration date leaves a lasting legacy, July 5, 2026](https://www.fox5dc.com/news/doge-july-4-expiration) | July 5, 2026 |
 | `gov_onebrief_d` | [SiliconANGLE: report on Onebrief's $200 million Series D and its purchase of Battle Road Digital, January 13, 2026](https://siliconangle.com/2026/01/13/onebrief-raises-200m-2-15b-valuation-acquires-battle-road-digital) | January 13, 2026 |
+| `gov_eo14402` | [Federal Register: Executive Order 14402, Promoting Efficiency, Accountability, and Performance in Federal Contracting, signed April 30, 2026, published May 5, 2026](https://www.govinfo.gov/content/pkg/FR-2026-05-05/html/2026-08900.htm) | May 5, 2026 (added in the check of 2026-12-24) |
+| `gov_crs_dhs` | [Congressional Research Service: Lapses in DHS Appropriations, History and Plans (R49105, copy on EveryCRSReport), August 7, 2026](https://www.everycrsreport.com/reports/R49105.html) | August 7, 2026 (added in the check of 2026-12-24) |
 
 ### Security and identity (48 sources)
 
@@ -678,7 +686,7 @@ Every source was opened on 2026-12-23 unless its title says otherwise. "No date 
 | `ad_launchmetrics_miv` | [Launchmetrics: What is MIV, edited June 9, 2026](https://www.launchmetrics.com/resources/blog/what-is-miv) | June 9, 2026 |
 | `ad_adx_judgment` | [AdExchanger: Google And The DOJ Filed Their Proposed Final Judgments In The Ad Tech Case, October 5, 2026](https://www.adexchanger.com/publishers/google-and-the-doj-filed-their-proposed-final-judgments-in-the-ad-tech-case-heres-what-theyre-still-arguing-about/) | October 5, 2026 |
 
-### Construction and engineering (83 sources)
+### Construction and engineering (85 sources)
 
 Every source was opened on 2026-12-23 unless its title says otherwise. "No date on the page" means the page shows none. The research note `research_notes/Industry knowledge for interviews/construction.md` gives what each source supports.
 
@@ -740,7 +748,6 @@ Every source was opened on 2026-12-23 unless its title says otherwise. "No date 
 | `build_eenews` | [E&E News: Data center construction delays grow, 2026-02-24](https://www.eenews.net/articles/data-center-construction-delays-grow-report/) | 2026-02-24 |
 | `build_procore` | [Procore: Procore AI product page, undated (copyright 2026)](https://www.procore.com/helix) | 2026 |
 | `build_nplan` | [nPlan: home page, undated](https://www.nplan.io/) | undated |
-| `build_wiki_tariffs` | [Wikipedia (secondary): Tariffs in the second Trump administration, live article](https://en.wikipedia.org/wiki/Tariffs_in_the_second_Trump_administration) | no date on the page |
 | `build_wiki_gmp` | [Wikipedia (secondary): Guaranteed maximum price, live article](https://en.wikipedia.org/wiki/Guaranteed_maximum_price) | no date on the page |
 | `build_wiki_cm` | [Wikipedia (secondary): Construction management, reached from "Construction manager at risk", live article](https://en.wikipedia.org/wiki/Construction_manager_at_risk) | no date on the page |
 | `build_wiki_ccpm` | [Wikipedia (secondary): Critical chain project management, live article](https://en.wikipedia.org/wiki/Critical_chain_project_management) | no date on the page |
@@ -767,6 +774,9 @@ Every source was opened on 2026-12-23 unless its title says otherwise. "No date 
 | `build_vabiz_steel` | [Virginia Business: M.C. Dean and a steel fabricator launch a joint venture for data center parts, 2026-12-03](https://virginiabusiness.com/m-c-dean-steel-fabricator-launch-jv-for-data-center-parts/) | 2026-12-03 (added in review 2026-12-23) |
 | `build_wtop_dg` | [WTOP, from InsideNoVa: report that QTS withdrew its Digital Gateway appeals, 2026-07-02](https://wtop.com/?p=29400462) | 2026-07-02 (added in review 2026-12-23) |
 | `build_vabiz_dg` | [Virginia Business: Prince William Digital Gateway data center project officially dies, 2026-07-06](https://virginiabusiness.com/prince-william-digital-gateway-data-center-project-officially-dies/) | 2026-07-06 (added in review 2026-12-23) |
+| `build_evdev` | [Defense Department: class deviation 2026-O0011, DFARS Part 234 with the new earned value limits, in effect 2026-02-01 (PDF)](https://www.acquisition.gov/sites/default/files/page_file_uploads/DoD_RFO_Deviation_Part-34.pdf) | 2026-02-01 (added in the check of 2026-12-24) |
+| `build_evdev2` | [Defense Department: class deviation 2026-O0011, Revision 1, August 2026 (PDF)](https://www.acq.osd.mil/dpap/dars/classdev/DFARS_RFO/Part-234/2026-O0011_Rev1_TAB_A_Deviation_Memo.pdf) | August 2026 (added in the check of 2026-12-24) |
+| `build_cbp_metals` | [US Customs and Border Protection: message 68855869 with the lists for the steel, aluminum and copper duties, 2026-06-05](https://content.govdelivery.com/accounts/USDHSCBP/bulletins/41aa83d) | 2026-06-05 (added in the check of 2026-12-24) |
 
 ## Review 2026-12-23
 
@@ -782,3 +792,14 @@ A review the same day tried to prove each claim wrong against its primary source
   Also corrected: Onebrief's Series D date (January 13, 2026), the card charge-off comparison (3.84% against 0.57%, both for nine months), Spreedly's Composer dates and gateway count, the Privacy Sandbox's present state, CISA's KEV catalog and BOD 26-04, the Coinbase and FreeWheel employer cards, and RFA, YipitData and Torc, which are not vertical software.
 - **Term cards:** 44 cards opened with another meaning. Each now links only in its own topics (`local`) or lost the wrong spelling, and BI text that had been reworded to dodge a card was restored. `guide.html?role=all` loads in about 2.4 s; `guide.html?role=support` took 1.2 to 1.3 s right after the card changes and 1.4 to 1.6 s at the end, after other sessions' changes made the page larger.
 - **Left:** missing term cards, a few basics without a primary source in time, and the markets the site lacks entirely; the findings list them under "Left for later".
+
+## Check 2026-12-24
+
+A fact check of the data center, buying, industry and market topics (`research/66-check-datacenter-supply.md`) found 29 statements to correct. All 29 are corrected on the site. These belong to the industry texts; the number is the one in that report, which has the source and the old wording:
+
+- **Added:** Virginia taxes the electricity of data centers, $0.011 for each kilowatt-hour, from July 1, 2026 to June 30, 2028 (1). A real answer to "Which tariffs touch our equipment?" (2).
+- **Virginia's rules:** the sales tax exemption was worth $1.94 billion in fiscal 2025, and very large projects can keep it to 2040 or 2050 (9). The Tier 4 rule for generators is a state law, for air permits applied for on or after July 1, 2026 (13). In the programs to cut load at peak times, payment is optional (15).
+- **Power market:** the four PJM auctions that cleared at the cap were base auctions (14).
+- **Import duties:** the chip duty spares US data centers only with more than 100 MW of new load for AI, and other listed uses (10). The 10% metal duty is for copper goods and goods made of steel or aluminum with at least 85% US metal (8).
+- **Federal work:** the earned value limits at the Defense Department are $50 million and $100 million since February 1, 2026 (6). The longest shutdown on record is the one at Homeland Security in 2026, 76 days (7). Executive Order 14402 has its own limits for NASA and Homeland Security (18).
+- **Smaller points:** AACE's estimate classes (25) and CoreWeave's backlog (27).
