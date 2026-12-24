@@ -107,6 +107,7 @@ Study sheet for the job family: [DevOps, SRE or platform engineer](../../site/pr
 In order of importance:
 - More important: [Kubernetes: the four bad states](../../site/subject.html?id=k8s-bad) `k8s-bad`: troubleshooting pods and nodes is the core duty.
 - More important: [Kubernetes: how it works](../../site/subject.html?id=k8s) `k8s`: architecture, scheduling, storage and networking are named.
+- More important: [Running Kubernetes yourself: RKE2, controllers and support bundles](../../site/subject.html?id=k8s-self) `k8s-self`: upgrades, patching and node pools are named; its AKS column says who runs upgrades and that node images come weekly and must be applied within 90 days.
 - More important: [Azure operations](../../site/subject.html?id=azure) `azure`: AKS, Azure networking and Azure Monitor are named.
 - More important: [Terraform](../../site/subject.html?id=terraform) `terraform`: named with Bicep.
 - More important: [Monitoring, targets and alerts](../../site/subject.html?id=monitoring) `monitoring`: Prometheus, Grafana and Azure Monitor are named.
@@ -133,7 +134,7 @@ In order of importance:
 - Less important: [From the offer to your first day](../../site/subject.html?id=hire-checks) `hire-checks`: the start waits on a check of employment, education, criminal and credit history.
 - Can skip: none.
 
-Missing from the site: AKS node image upgrades and node surge settings, because the posting names upgrades, patching and node pools. Now on the site: Azure Pipelines (stages, jobs, agents, service connections), Bicep (no state file, what-if), AKS system and user node pools, AKS version support and its automatic upgrades from June 1, 2027, Azure Monitor with Log Analytics and managed Prometheus and Grafana, and the end of Ingress NGINX patches on AKS, in the topic "Azure for a DevOps or platform job: AKS, Pipelines and Bicep" in [Azure operations](../../site/subject.html?id=azure); drains, version skew and PodDisruptionBudgets in the topic "Drains, upgrades and disruption budgets" in [Kubernetes: how it works](../../site/subject.html?id=k8s).
+Missing from the site: the steps of an AKS node image upgrade and node surge settings, because the posting names upgrades, patching and node pools. Now on the site: Azure Pipelines (stages, jobs, agents, service connections), Bicep (no state file, what-if), AKS system and user node pools, AKS version support and its automatic upgrades from June 1, 2027, Azure Monitor with Log Analytics and managed Prometheus and Grafana, and the end of Ingress NGINX patches on AKS, in the topic "Azure for a DevOps or platform job: AKS, Pipelines and Bicep" in [Azure operations](../../site/subject.html?id=azure); drains, version skew and PodDisruptionBudgets in the topic "Drains, upgrades and disruption budgets" in [Kubernetes: how it works](../../site/subject.html?id=k8s).
 
 ## Gaps and how to answer them (Less important)
 
