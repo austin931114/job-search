@@ -242,5 +242,7 @@ window.CARD["telnyx-forward-deployed-engineer-gtm-revops"] = {
    "why": "usage pricing (Twilio's price per text) and the EU AI Act duty to tell callers they are talking to an AI."
   }
  ],
- "missing": []
+ "missing": [
+  "A Slack bot: slash commands, buttons and events. The posting names Slack bots as a bonus; the site covers agents and MCP servers."
+ ]
 };

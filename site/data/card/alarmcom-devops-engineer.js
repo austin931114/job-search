@@ -95,7 +95,7 @@ window.CARD["alarmcom-devops-engineer"] = {
    "ids": [
     "ci"
    ],
-   "why": "the posting lists Bamboo next to Jenkins and GitHub Actions; it covers Bamboo plans, stages and deployment projects, and.NET builds on a Windows build machine."
+   "why": "the posting lists Bamboo next to Jenkins and GitHub Actions; it covers Bamboo plans, stages and deployment projects, and C#/.NET builds on a Windows build machine."
   },
   {
    "tier": "more",

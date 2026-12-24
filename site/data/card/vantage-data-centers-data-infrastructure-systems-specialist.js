@@ -197,9 +197,17 @@ window.CARD["vantage-data-centers-data-infrastructure-systems-specialist"] = {
     "hire-pay"
    ],
    "why": "."
+  },
+  {
+   "tier": "less",
+   "ids": [
+    "pm-techbasics"
+   ],
+   "why": "only its data governance part fits: an owner, a catalog entry and checks before a new source goes live, and one line on lineage."
   }
  ],
  "missing": [
-  "The colocation provider's side of billing: the monthly cycle, the customer's statement, and mock bills when a new customer is commissioned. The site teaches how meter readings become a bill, the mock bill check before release, flat-rate against metered pricing, and what Dominion bills a large site."
+  "The colocation provider's side of billing: the monthly cycle, the customer's statement, and mock bills when a new customer is commissioned. The site teaches how meter readings become a bill, the mock bill check before release, flat-rate against metered pricing, and what Dominion bills a large site.",
+  "Tracing data lineage from a source meter tag to the bill, to find a gap or a wrong mapping. Named in the posting; the site gives lineage a few lines."
  ]
 };

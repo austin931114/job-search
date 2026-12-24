@@ -182,10 +182,18 @@ window.CARD["woolpert-business-intelligence-developer"] = {
     "questions"
    ],
    "why": "."
+  },
+  {
+   "tier": "less",
+   "ids": [
+    "pm-techbasics"
+   ],
+   "why": "only its data governance part fits: an owner, a catalog entry and checks before a new source goes live, and one line on lineage."
   }
  ],
  "missing": [
-  "Microsoft Fabric parts named in the posting beyond OneLake, lakehouses and Direct Lake: Data Warehouse, Dataflows Gen2, Notebooks."
+  "Microsoft Fabric parts named in the posting beyond OneLake, lakehouses and Direct Lake: Data Warehouse, Dataflows Gen2, Notebooks.",
+  "Data governance standards applied to Power BI: owners, certified semantic models, sensitivity labels and who may publish. Named in the posting; the site covers row-level security."
  ],
  "market": "market-woolpert"
 };

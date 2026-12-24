@@ -194,6 +194,13 @@ window.CARD["shopify-partner-solutions-architect"] = {
    "why": "no pay posted and the level unknown."
   },
   {
+   "tier": "more",
+   "ids": [
+    "git"
+   ],
+   "why": "the posting asks for version control and calls Git or GitHub a plus."
+  },
+  {
    "tier": "less",
    "ids": [
     "tam-account",

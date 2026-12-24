@@ -327,7 +327,16 @@ window.CARD["coinbase-data-analytics-engineer"] = {
     "market-databento"
    ],
    "why": "read only its order book part, for the recruiter's crypto question: what an order book is and how an exchange's matching engine pairs buy and sell orders, written for stock and futures exchanges; no round is known to test it."
+  },
+  {
+   "tier": "less",
+   "ids": [
+    "pm-techbasics"
+   ],
+   "why": "only its data governance part fits: an owner, a catalog entry and checks before a new source goes live, and one line on lineage."
   }
  ],
- "missing": []
+ "missing": [
+  "Data governance and lineage: the team is Governance and Analytics, and the posting wants every leadership number traced. The site gives both a few lines."
+ ]
 };

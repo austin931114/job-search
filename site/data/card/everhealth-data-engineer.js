@@ -269,7 +269,16 @@ window.CARD["everhealth-data-engineer"] = {
     "hire-pay"
    ],
    "why": "the first screen covers pay; give the number from the form."
+  },
+  {
+   "tier": "less",
+   "ids": [
+    "pm-techbasics"
+   ],
+   "why": "only its data governance part fits: an owner, a catalog entry and checks before a new source goes live, and one line on lineage."
   }
  ],
- "missing": []
+ "missing": [
+  "Data catalogs, metadata and lineage tools, named in the posting. The site covers the Glue Data Catalog, and gives lineage and governance a few lines."
+ ]
 };

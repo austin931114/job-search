@@ -279,10 +279,18 @@ window.CARD["comcast-freewheel-data-engineer-2"] = {
     "ind-ctv"
    ],
    "why": "what TV ads look like in the data: quartile events, ad pods and server-side insertion, behind the ad events this team processes."
+  },
+  {
+   "tier": "less",
+   "ids": [
+    "pm-techbasics"
+   ],
+   "why": "only its data governance part fits: an owner, a catalog entry and checks before a new source goes live, and one line on lineage."
   }
  ],
  "missing": [
+  "Data lineage: tracing a wrong number back through every job that touched it, and finding what a change breaks downstream. Named in the posting; the site gives lineage a few lines.",
   "Reading a Spark job in Scala, the language of the team's log application. Low priority, since the posting accepts Python.",
-  "Teradata, the on-premises warehouse in the posting's second duty list. Low priority."
+  "Teradata, the on-premises warehouse in the posting's second duty list."
  ]
 };

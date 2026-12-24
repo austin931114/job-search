@@ -284,9 +284,17 @@ window.CARD["ellkay-epmo-ai-business-analyst"] = {
     "legacy-move"
    ],
    "why": "context for the archive and decommission side of ELLKAY's portfolio: how an old system's data is moved, checked and kept read-only until the system is turned off; no round is known to test it."
+  },
+  {
+   "tier": "less",
+   "ids": [
+    "pm-techbasics"
+   ],
+   "why": "only its data governance part fits: an owner, a catalog entry and checks before a new source goes live, and one line on lineage."
   }
  ],
  "missing": [
-  "Legacy archiving, as context for ELLKAY's project portfolio (the LKOasis side of the business): an archive that keeps old records viewable after a clinical system is turned off. The site covers the migration side."
+  "Legacy archiving, as context for ELLKAY's project portfolio (the LKOasis side of the business): an archive that keeps old records viewable after a clinical system is turned off. The site covers the migration side.",
+  "Data governance for a project office: owners, shared definitions and quality checks for portfolio data. The site has a short part on governance in general."
  ]
 };

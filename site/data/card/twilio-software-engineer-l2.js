@@ -231,7 +231,7 @@ window.CARD["twilio-software-engineer-l2"] = {
  ],
  "missing": [
   "A timed build of a small HTTP service with update, delete and an aggregate query (latest, minimum, maximum), or a chat server. The site has a program built in stages and a FastAPI create and read.",
-  "Experiment tracking, named in the posting. The site has only a model registry row and a short MLflow note.",
+  "Machine learning workflow tools: experiment tracking, Metaflow and Kubeflow, named in the posting. The site has only a model registry row and a short MLflow note.",
   "Multi-tenant storage for training and eval data on AWS (S3 prefixes, IAM, KMS, audit)."
  ]
 };

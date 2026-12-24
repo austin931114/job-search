@@ -218,7 +218,7 @@ window.CARD["salesforce-forward-deployed-engineer"] = {
   }
  ],
  "missing": [
-  "Agentforce in depth: the reasoning engine, Agent Script, testing and Observability. The site's Salesforce topic gives Agentforce one row.",
+  "Agentforce in depth: the reasoning engine, Agent Script, testing and Observability. The site gives Agentforce one row and a short text on what changed in 2025 and 2026.",
   "Data 360 with zero-copy access to Snowflake and Databricks.",
   "Agentic Work Units, one paragraph."
  ]

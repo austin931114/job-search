@@ -203,9 +203,17 @@ window.CARD["freestar-data-support-engineer"] = {
     "oa-self"
    ],
    "why": "the Culture Index Survey that the application asked about."
+  },
+  {
+   "tier": "less",
+   "ids": [
+    "pm-techbasics"
+   ],
+   "why": "only its data governance part fits: an owner, a catalog entry and checks before a new source goes live, and one line on lineage."
   }
  ],
  "missing": [
+  "Data lineage as a duty: a current map of how each number moves from a partner's raw feed to the final revenue. The site gives lineage a few lines.",
   "A worked month-end reconciliation with partners, step by step from each partner's estimate to its final invoice and the publisher payout. The site teaches the method on other data."
  ],
  "market": "market-freestar"

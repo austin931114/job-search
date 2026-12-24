@@ -304,6 +304,7 @@ window.CARD["appian-software-engineer-ii-customer-networking"] = {
  ],
  "missing": [
   "Running IPsec yourself on Linux with Libreswan or strongSwan, BGP daemons such as FRR or Bird, and policy-based against route-based tunnels. Appian Cloud runs LibreSwan, and static VPN uses policy-based tunnels. The site covers IKE and BGP only for AWS Site-to-Site VPN.",
-  "Keeping customers with overlapping addresses apart on Linux: network namespaces, policy routing (ip rule with several route tables), NAT rules in iptables or nftables, and VRFs. The site explains a network namespace only for containers."
+  "Keeping customers with overlapping addresses apart on Linux: network namespaces, policy routing (ip rule with several route tables), NAT rules in iptables or nftables, and VRFs. The site explains a network namespace only for containers.",
+  "Kubernetes admission webhooks, a preferred skill in the posting next to controllers and operators. The site covers controllers, and names an admission webhook only once."
  ]
 };

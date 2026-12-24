@@ -252,10 +252,18 @@ window.CARD["fairfax-county-statistical-and-data-specialist-ii"] = {
     "ind-human"
    ],
    "why": "background on county human services: how a Virginia county runs social services and what a caseworker records; the job sits in the Department of Family Services."
+  },
+  {
+   "tier": "less",
+   "ids": [
+    "pm-techbasics"
+   ],
+   "why": "only its data governance part fits: an owner, a catalog entry and checks before a new source goes live, and one line on lineage."
   }
  ],
  "missing": [
   "Victim services reporting: the measures that domestic and sexual violence grants ask for. The site covers VAWA confidentiality and grant reports in general.",
-  "SPSS basics and working in ArcGIS, because the posting names both. The site explains only the words behind ArcGIS, such as map layers and coordinate systems."
+  "SPSS basics and working in ArcGIS, because the posting names both. The site explains only the words behind ArcGIS, such as map layers and coordinate systems.",
+  "Data governance, a duty in the posting: owners, shared definitions and checks on every source. The site has a short part on it."
  ]
 };

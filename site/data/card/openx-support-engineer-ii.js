@@ -173,6 +173,13 @@ window.CARD["openx-support-engineer-ii"] = {
    "why": "basic TCP/IP is named in the posting, and networking came up in 11 of 15 support accounts elsewhere."
   },
   {
+   "tier": "more",
+   "ids": [
+    "gcp"
+   ],
+   "why": "the posting asks for BigQuery, Logs Explorer and Cloud Storage; this gives BigQuery and Cloud Storage next to the AWS services you know."
+  },
+  {
    "tier": "less",
    "ids": [
     "langs"
@@ -210,7 +217,7 @@ window.CARD["openx-support-engineer-ii"] = {
  ],
  "missing": [
   "Why a deal does not deliver. A deal has an ID, a floor in CPM and a list of allowed buyer seats; bcat and badv block categories and advertiser domains (as of 2026-12-23). The site names only a deal's place in the bid request and floors.",
-  "Ad quality and invalid traffic controls, which the posting requires : how an exchange filters invalid traffic and screens creatives.",
+  "Ad quality and invalid traffic controls, which the posting requires: how an exchange filters invalid traffic and screens creatives.",
   "Looker Studio (two lines on the site) and GCP Logs Explorer (named once)."
  ]
 };

@@ -371,7 +371,7 @@ window.CARD["deepgram-people-ai-operations-specialist"] = {
   }
  ],
  "missing": [
-  "Interview notes (Metaview): what the tool holds, and how it fits beside the applicant tracking system.",
+  "People systems by name, a plus in the posting: Metaview (interview notes, beside the applicant tracking system), OysterHR, SequoiaOne and Ethena.",
   "First-week tasks and a new hire's policy questions as steps of the onboarding workflow. The site covers the records, the accounts, the laptop and the last day.",
   "A Slack app or bot that asks a person to approve before it acts (slash commands, buttons, events)."
  ]
