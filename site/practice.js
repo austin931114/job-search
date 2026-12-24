@@ -45,27 +45,28 @@
     if (!p.next) return { set: 0, what: 'again', title: 'You finished your plan', line: 'Say ' + P.manyWords('mock', 5, { max: p.count }) + ' of it once more, mixed.', href: mockHref(o), label: 'Start the mock interview', count: { kind: 'mock', d: 5, max: p.count } };
     if (p.roundDone) return { set: 0, what: 'plan', title: p.doneName, line: 'Now ' + (p.test ? 'one quick quiz on all of it' : 'a full mock interview') + '.', href: A().href.plan(o), label: 'Back to my plan' };
     s = p.sets[p.next.set - 1]; n = goingOn(o, s);
-    var ways = waysLeft(o, s), quiz = ways.join() === 'quiz', head = { set: s.num, what: ways[0] === 'read' ? 'learn' : ways[0], title: 'Set ' + s.num + ': ' + s.title };
+    var ways = waysLeft(s), head = { set: s.num, what: ways[0] === 'read' ? 'learn' : ways[0], title: 'Set ' + s.num + ': ' + s.title };
     head.href = setHref(o, s.num, true); head.label = n ? 'Go on' : 'Start';
     head.line = n ? 'Part ' + (n.at + 1) + ' of ' + n.of + ': ' + n.step.name.charAt(0).toLowerCase() + n.step.name.slice(1) + '.'
-      : quiz ? 'Quick quiz, ' + P.manyWords('quiz', 10) + '.'
-      : (s.learned && ways[0] !== 'read' ? 'You learned it. Now ' + waysText(ways) : many(s.refs.length, 'question') + (ways.join() === 'read,mock' ? ', about ' + P.mins(s.minutes) : '') + '. ' + A().capital(waysText(ways))) + (ways.join() === 'mock' && s.learned ? ', about ' + P.mins(s.left) : '') + '.';
-    if (quiz && !n) head.count = { kind: 'quiz', d: 10 };
+      : s.learned && ways[0] !== 'read' ? 'You learned it. Now ' + waysText(s, ways) + ', about ' + P.mins(s.left) + '.'
+      : many(s.refs.length, 'question') + ', about ' + P.mins(s.minutes) + '. ' + A().capital(waysText(s, ways)) + '.';
     return head;
   }
 
   // ------------------------------------------------------------ a set of a plan
   // A plan says which questions come next and what is done. A set is practiced on practice.html like everything else:
-  // practice.html?set=3&<plan> shows its choices, and &go=1 starts it at once, or goes on where it was left. The ways that the reader
-  // chose for sets are in state.practice.setHows. The set is done when all its parts are done (flowCard).
+  // practice.html?set=3&<plan> shows its choices, and &go=1 starts it at once, or goes on where it was left. The plan mixes the ways
+  // by itself (s.parts, from balance in ask.js), until the reader chooses others. The set is done when all its parts are done (flowCard).
   function setHref(o, num, go) { return P.href('practice.html', 'set=' + num + (go ? '&go=1' : '') + SP.ctx(o), roleOf(o)); }
-  function setWays(o) {
-    var l = ((P.load().practice || {}).setHows || []).filter(function (h) { return /^(read|mock|quiz|tasks)$/.test(h); });
-    return l.length ? l : (A().plan(o) || {}).test ? ['quiz'] : ['read', 'mock'];
-  }
+  function setWays(s) { return s.parts.map(function (x) { return x.how; }); }
+  function partOf(s, how) { return s.parts.filter(function (x) { return x.how === how; })[0] || null; }
   // Without reading, when the set is learned and there is another way.
-  function waysLeft(o, s) { var l = setWays(o); return s.learned && l.length > 1 ? l.filter(function (h) { return h !== 'read'; }) : l; }
-  function waysText(l) { return l.map(function (h) { return { read: 'read the answers', mock: 'a mock interview', quiz: 'a quick quiz', tasks: 'tasks' }[h]; }).join(', then '); }
+  function waysLeft(s) { var l = setWays(s); return s.learned && l.length > 1 ? l.filter(function (h) { return h !== 'read'; }) : l; }
+  // "read the answers, then a mock interview, a quick quiz and a task"
+  function waysText(s, l) {
+    var w = l.map(function (h) { var n = (partOf(s, h) || {}).n; return { read: 'read the answers', mock: 'a mock interview', quiz: 'a quick quiz', tasks: n === 1 ? 'a task' : n + ' tasks' }[h]; }), first = l[0] === 'read' && w.length > 1 ? w.shift() + ', then ' : '';
+    return first + (w.length > 1 ? w.slice(0, -1).join(', ') + ' and ' : '') + w[w.length - 1];
+  }
   // The practice of this set that was begun and not finished: { step, at, of }.
   function goingOn(o, s) {
     var l = P.load().flows || {}, k = SP.key(o), f = Object.keys(l).map(function (id) { return l[id]; }).filter(function (f) { return f.set && f.set.plan === k && f.set.key === s.key; }).sort(function (a, b) { return b.t - a.t; })[0];
@@ -254,16 +255,17 @@
   function typeName(type) { return (TYPES.filter(function (k) { return typesOf(k).indexOf(type) >= 0; })[0] || {}).name || type; }
   function typeHref(k, n) { return P.href('scenarios.html', 'types=' + k.id + '&count=' + arg(n || P.many('task', 5)) + '&start=1'); }
   // topics: only the tasks of these topics. missed: only the ones that went wrong the last time.
+  // n: how many tasks the address asks for.
   // kinds(items): [{ id, name, n, href, live }], each kind that has tasks. items: the tasks of data/scen/ to count, none before they
   // are there. live: a kind of case.html. An id can be in both, such as design.
-  function kinds(items, topics, missed) {
+  function kinds(items, topics, missed, n) {
     var K = A().KINDS || {}, ex = {}, done = missed ? taskResults() : {}, out;
     (topics || []).forEach(function (t) { M.split(M.picks(t).ex).forEach(function (id) { ex[id] = true; }); });
     items = (items || []).filter(function (x) { var r = done[x.id]; return (!topics || ex[x.id]) && (!missed || (r && r.got < r.max)); });
     out = Object.keys(K).map(function (k) {
-      return { id: k, live: true, name: K[k], n: A().cases({ kind: k, topic: topics || undefined }).filter(function (r) { return !missed || A().state(r) === 'again'; }).length, href: A().href['case']({ kind: k, topic: topics || undefined, n: arg(P.many('task', 5)) }) + (missed ? '&again=1' : '') };
+      return { id: k, live: true, name: K[k], n: A().cases({ kind: k, topic: topics || undefined }).filter(function (r) { return !missed || A().state(r) === 'again'; }).length, href: A().href['case']({ kind: k, topic: topics || undefined, n: arg(n || P.many('task', 5)) }) + (missed ? '&again=1' : '') };
     });
-    TYPES.forEach(function (k) { out.push({ id: k.id, name: k.name, n: items.filter(function (x) { return typesOf(k).indexOf(x.type) >= 0; }).length, href: typeHref(k) + (topics ? '&subjects=' + topics.join(',') : '') + (missed ? '&missed=1' : '') }); });
+    TYPES.forEach(function (k) { out.push({ id: k.id, name: k.name, n: items.filter(function (x) { return typesOf(k).indexOf(x.type) >= 0; }).length, href: typeHref(k, n) + (topics ? '&subjects=' + topics.join(',') : '') + (missed ? '&missed=1' : '') }); });
     return out.filter(function (k) { return k.n; });
   }
 
@@ -364,7 +366,7 @@
   if (!document.getElementById('practiceCss')) { var st = document.createElement('style'); st.id = 'practiceCss'; st.textContent = CSS; document.head.appendChild(st); }
 
   window.Practice = {
-    plan: plan, setOf: setOf, next: next, startFlow: startFlow, flowCard: flowCard, inSet: inSet, setHref: setHref, setWays: setWays, waysLeft: waysLeft, goingOn: goingOn, card: card, nextCard: nextCard, quizHref: quizHref, mockHref: mockHref, pick: pick, best: best, rest: rest, notYet: notYet,
+    plan: plan, setOf: setOf, next: next, startFlow: startFlow, flowCard: flowCard, inSet: inSet, setHref: setHref, setWays: setWays, waysLeft: waysLeft, waysText: waysText, partOf: partOf, goingOn: goingOn, card: card, nextCard: nextCard, quizHref: quizHref, mockHref: mockHref, pick: pick, best: best, rest: rest, notYet: notYet,
     brief: brief, sentence: sentence, leftOut: leftOut, keep: keep, day: day, sessions: sessions, results: results, many: many, uniq: uniq, short: short, names: names,
     TYPES: TYPES, typeName: typeName, typeHref: typeHref, kinds: kinds, taskResults: taskResults, kindList: kindList, offers: offers, topicPicker: topicPicker, lastTopics: lastTopics, asked: asked
   };

@@ -77,7 +77,7 @@ The role travels in the address: `site/quiz.html?role=analyst&topics=sql&start=1
 | Page | Content |
 |---|---|
 | `site/index.html` | The start page: go on with the last plan, or pick the interview that is coming up |
-| `site/plan.html` | One plan: its sets of 5 questions, what is done, and the one next step. `?job=fde&kind=tech&time=1d` for a job family, `?card=<id>` for a job in the tracker |
+| `site/plan.html` | One plan: its sets of 5 questions, what is done, and the one next step. Each set is a mix of reading, a mock interview, a quick quiz and tasks, and is practiced on `practice.html`. `?job=fde&kind=tech&time=1d` for a job family, `?card=<id>` for a job in the tracker |
 | `site/learn.html` | One question at a time: the question, its answer, then "Got it" or "Not yet". `?topic=dns` opens a topic, `?topic=dns&q=network%23dns` one question of it. The last screen of a topic holds the rest: more questions, short questions, commands and tasks |
 | `site/topics.html` | All topics in 21 groups, and the search over questions, topics, tasks, employers and words |
 | `site/practice.html` | Where practice starts, in three choices: what (the plan, the whole job, any topics, what was missed), how (read the answers, mock interview, quick quiz, tasks, one or several in a row) and how many |

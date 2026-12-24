@@ -187,10 +187,16 @@ const refs = [...new Set(named.map(A.moved))], jobs = W.StudyMap.jobs().map((j) 
     if (!p || !p.sets.length) { bad.push(id + ' is empty'); return; }
     if (new Set(all.concat(p.left)).size !== all.length + p.left.length) bad.push(id + ' has a question twice');
     if (time === '2d' && new Set(all.map((r) => (W.ASKED.q[r] || {}).ask || r)).size !== all.length) bad.push(id + ' asks the same words twice');
-    if (p.sets.some((s, i) => !s.refs.length || s.refs.length > 5 || s.num !== i + 1 || !s.title || s.minutes !== s.refs.length * 3)) bad.push(id + ' has a wrong set');
-    if (p.count !== all.length || p.minutes !== p.sets.reduce((n, s) => n + s.minutes, 0)) bad.push(id + ' does not add up');
+    if (p.sets.some((s, i) => !s.refs.length || s.refs.length > 5 || s.num !== i + 1 || !s.title)) bad.push(id + ' has a wrong set');
+    if (p.count !== all.length || p.minutes !== p.sets.slice(0, p.enough).reduce((n, s) => n + s.minutes, 0)) bad.push(id + ' does not add up');
     const room = { '1h': 50, '4h': 200, '1d': 360, '2d': 660 }[time];
-    if (room && (p.minutes > room || (p.left.length && p.minutes + 15 <= room))) bad.push(id + ' takes ' + p.minutes + ' of ' + room + ' minutes');
+    if (room && (p.minutes > room || (p.left.length && p.count * 3 + 15 <= room))) bad.push(id + ' takes ' + p.minutes + ' of ' + room + ' minutes');
+    // The mix: every way that fits this round, in every set, and about the same time for quizzes and tasks.
+    const ways = p.sets.map((s) => s.parts.map((x) => x.how).join()), time2 = (h) => p.sets.slice(0, p.enough).reduce((a, s) => a + s.parts.filter((x) => x.how === h).reduce((b, x) => b + x.minutes, 0), 0);
+    if (p.sets.some((s) => s.minutes !== s.parts.reduce((a, x) => a + x.minutes, 0) || !/^read,(mock|quiz)/.test(s.parts.map((x) => x.how).join()))) bad.push(id + ' has a set without reading or with a wrong time');
+    if (kind === 'test' ? ways.some((x) => /mock/.test(x)) : ways.some((x) => !/mock/.test(x))) bad.push(id + ' has a wrong mock interview');
+    if (time !== '1h' && p.sets.some((s) => !s.parts.some((x) => x.how === 'quiz'))) bad.push(id + ' has a set without a quiz');
+    if (kind === 'tech' && time !== '1h' && Math.abs(time2('quiz') - time2('tasks')) > 25) bad.push(id + ' is not balanced: ' + time2('quiz') + ' and ' + time2('tasks'));
     if (!room && p.left.length) bad.push(id + ' leaves questions out');
     if (time === '2d' && p.count < 215) bad.push(id + ' has ' + p.count + ' questions');
     if (!p.next || p.next.set !== 1 || p.next.what !== 'learn') bad.push(id + ' does not start with set 1');
@@ -205,7 +211,7 @@ const refs = [...new Set(named.map(A.moved))], jobs = W.StudyMap.jobs().map((j) 
   })));
   check('each of the ' + plans + ' plans has sets of at most 5, no question twice, and a time that adds up', !bad.length, some(bad));
   const deep = A.plan({ job: 'aws-support', kind: 'tech', time: '1d', depth: 'deep' }), quick = A.plan({ job: 'aws-support', kind: 'tech', time: '1d' });
-  check('a deep dive takes 6 minutes for a question, so fewer fit', deep.sets[0].minutes === 30 && deep.count < quick.count && deep.sets[0].refs.join() === quick.sets[0].refs.join());
+  check('a deep dive takes 6 minutes for a question, so fewer fit', deep.sets[0].minutes === 45 && deep.count < quick.count && deep.sets[0].refs.join() === quick.sets[0].refs.join());
   check('a plan that names nothing is no plan', A.plan({}) === null && A.plan(null) === null && A.plan({ mix: 'none', time: '1d' }) === null && A.plan({ job: 'none', kind: 'tech', time: '1d' }) === null);
 }
 
@@ -264,7 +270,7 @@ const refs = [...new Set(named.map(A.moved))], jobs = W.StudyMap.jobs().map((j) 
   check('a plan says how many of its sets are enough', !enough.length, some(enough));
   check('a plan of 1 hour has nothing extra', !short.length, some(short));
   const day = A.plan({ job: 'aws-support', kind: 'tech', time: '1d' }), two = A.plan({ job: 'aws-support', kind: 'tech', time: '2d' });
-  check('1 day is 6 hours of sets and 3 are enough, 2 days are 11 and 5 and a half', day.minutes === 360 && day.enough * 15 === 180 && two.minutes === 660 && two.enough * 15 === 330, [day.minutes, day.enough, two.minutes, two.enough].join());
+  check('1 day: 12 sets in 5 hours, 2 days: 22 sets in a bit more than 9', day.minutes === 300 && day.enough === 12 && two.minutes === 550 && two.enough === 22, [day.minutes, day.enough, two.minutes, two.enough].join());
   // The first set of a technical round, for a person with one day: the question that the most reports name is in it, and it has 3 topics or more.
   const start = ['aws-support', 'ai-eng', 'swe', 'support', 'data-analyst', 'data-eng', 'solutions', 'devops'].filter((job) => {
     const s = A.plan({ job, kind: 'tech', time: '1d' }).sets[0].refs, rows = W.ASKED.jobs[job].tech.filter((x) => !about(x[0])).sort((a, b) => b[1] - a[1]);

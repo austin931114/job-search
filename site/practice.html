@@ -75,10 +75,11 @@ main h2 { margin: 1.4rem 0 0.6rem; font-size: 1.1rem; }
     st = { from: st.from, hows: (st.hows || [st.how]).filter(function (h) { return KEY[h]; }), kinds: st.kinds || (st.kind ? [st.kind] : []), topics: (st.topics || X.lastTopics()).filter(function (t) { return A.topic(t); }) };
     if (!FROM.some(function (f) { return f[0] === st.from; })) st.from = FROM[0][0];
     var free = st.hows; // the ways of a practice that is not a set
-    if (set) { st.from = 'set'; st.hows = X.setWays(plan); }
+    if (set) { st.from = 'set'; st.hows = X.setWays(set); }
+    st.setKinds = (P.load().practice || {}).setKinds || [];
     if (!st.hows.length) st.hows = [test ? 'quiz' : 'mock'];
 
-    main.innerHTML = '<h1>Practice</h1><section id="what"><h2>What do you want to practice?</h2><div class="pick" role="group" aria-label="What to practice">' + FROM.map(function (f) { return '<button type="button" data-from="' + f[0] + '">' + esc(f[1]) + '</button>'; }).join('') + '</div>' + (set ? '<p class="hint" id="setName">' + esc(set.title) + '</p>' : '') + '<div id="picker" hidden></div></section>' +
+    main.innerHTML = '<h1>Practice</h1><section id="what"><h2>What do you want to practice?</h2><div class="pick" role="group" aria-label="What to practice">' + FROM.map(function (f) { return '<button type="button" data-from="' + f[0] + '">' + esc(f[1]) + '</button>'; }).join('') + '</div>' + (set ? '<p class="hint" id="setName"></p>' : '') + '<div id="picker" hidden></div></section>' +
       '<section id="how"><h2>How? <small>Choose one or more</small></h2><div class="ways4" role="group" aria-label="How to practice">' + HOW.map(function (h) { return '<button type="button" data-how="' + h[0] + '"><i aria-hidden="true"></i><b>' + h[1] + '</b><small>' + h[2] + '</small></button>'; }).join('') + '</div><div id="kind"></div></section>' +
       '<section id="count"><h2>How many?</h2><div id="many"></div><p class="hint" id="there" role="status"></p><div class="end"><button type="button" class="btn primary big" id="start"></button><button type="button" class="linkish" id="listen">Listen instead, without hands</button></div></section>' +
       '<p class="also"><a href="' + esc(P.href('topics.html')) + '">Look through all topics</a><a href="' + esc(P.href('review.html', 'tab=history')) + '">My history</a></p>';
@@ -94,11 +95,16 @@ main h2 { margin: 1.4rem 0 0.6rem; font-size: 1.1rem; }
       return st.from === 'set' ? set.refs : st.from === 'plan' ? planRefs() : st.from === 'missed' ? A.missed() : st.from === 'topics' ? X.uniq(SP.turns(st.topics.map(function (t) { t = A.topic(t); return t.core.concat(t.extra); })))
         : (X.asked().length ? X.asked() : X.uniq(flat(window.SUBJECTS.map(function (g) { return flat(g.list.map(function (s) { return A.topic(s.id).core; })); }))));
     }
-    function kinds() { return X.kinds(items || [], topicsNow(), st.from === 'missed'); }
+    // The numbers of a set are its own ones, and start with what the plan mixed (Ask.plan: parts).
+    function key(how) { return st.from !== 'set' ? KEY[how] : how === 'quiz' ? 'setquiz' : how === 'tasks' ? 'settask' : KEY[how]; }
+    function first(how) { return st.from !== 'set' ? FIRST[how] : (X.partOf(set, how) || { n: how === 'tasks' ? 1 : set.refs.length }).n; }
+    function kinds() { return X.kinds(items || [], topicsNow(), st.from === 'missed', P.many(key('tasks'), first('tasks'))); }
     function kindId(k) { return k.id + (k.live ? '!' : ''); }
     // The chosen kinds of tasks that there are here, or the first one.
     function kindsNow() {
-      var l = kinds(), on = l.filter(function (k) { return st.kinds.indexOf(kindId(k)) >= 0; });
+      var l = kinds(), isSet = st.from === 'set', mine = isSet ? st.setKinds : st.kinds, on = l.filter(function (k) { return mine.indexOf(kindId(k)) >= 0; });
+      // In a plan the kinds take turns, set by set.
+      if (!on.length && isSet && l.length) return [l[Math.floor(set.num / 2) % l.length]];
       return on.length ? on : (test ? l.filter(function (k) { return k.id === 'sql'; }) : []).concat(l).slice(0, 1);
     }
     // How many there are, or 0 for an unknown number (the quick quiz for the whole job).
@@ -111,24 +117,30 @@ main h2 { margin: 1.4rem 0 0.6rem; font-size: 1.1rem; }
     function planTopics() { var p = A.plan(plan), at = p.next ? p.next.set : 0; return X.uniq(flat(p.sets.filter(function (s) { return s.learned || s.num === at; }).map(function (s) { return s.refs; })).map(A.topicOf)); }
 
     // ------------------------------------------------------------ the page
-    function save() { P.update(function (s) { 
+    // own: the reader changed the ways of a set. Until then the plan mixes them.
+    function save(own) { P.update(function (s) { 
       var y = s.practice = s.practice || {};
       y.kinds = st.kinds; y.topics = st.topics;
-      if (st.from === 'set') y.setHows = st.hows; else { y.from = st.from; y.hows = st.hows; }
+      if (own) { y.setOwn = st.hows; y.setKinds = st.setKinds; }
+      if (st.from !== 'set') { y.from = st.from; y.hows = st.hows; }
       delete y.how; delete y.kind;
     }); }
     function draw() {
       [].forEach.call(main.querySelectorAll('[data-from]'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-from') === st.from)); });
       [].forEach.call(main.querySelectorAll('[data-how]'), function (b) { b.setAttribute('aria-pressed', String(st.hows.indexOf(b.getAttribute('data-how')) >= 0)); });
       $('picker').hidden = st.from !== 'topics';
-      if (set) $('setName').hidden = st.from !== 'set';
+      if (set) {
+        var mine = P.load(), my = (mine.practice || {}).setOwn || (mine.many || {}).setquiz || (mine.many || {}).settask;
+        $('setName').hidden = st.from !== 'set';
+        $('setName').innerHTML = esc(set.title) + '. ' + (my ? 'You chose the mix for all sets. <button type="button" class="linkish" id="auto">Let the plan choose</button>' : 'The plan mixed this for you. What you change counts for all sets.');
+      }
       if (st.from === 'topics' && !picker) picker = X.topicPicker($('picker'), { chosen: st.topics, offer: X.offers(plan, 6), on: function (ids) { st.topics = ids; save(); amount(); } });
       amount();
     }
     function nameOf(how) { return HOW.filter(function (h) { return h[0] === how; })[0][1]; }
     // The questions of a set are read and said all together. How many a set has is chosen in the plan.
     function whole(how) { return st.from === 'set' && (how === 'read' || how === 'mock'); }
-    function words(how, n) { return whole(how) ? X.many(n, 'question') : P.manyWords(KEY[how], FIRST[how], { max: n || undefined, one: oneOf(how) }); }
+    function words(how, n) { return whole(how) ? X.many(n, 'question') : P.manyWords(key(how), first(how), { max: n || undefined, one: oneOf(how) }); }
     function oneOf(how) { return how === 'tasks' ? 'task' : 'question'; }
     // The kinds of tasks, the number of each way, and the button.
     function amount() {
@@ -138,25 +150,25 @@ main h2 { margin: 1.4rem 0 0.6rem; font-size: 1.1rem; }
       var can = ways.filter(function (w) { return !w.none; }), none = empty || loading || !can.length, w = can[0], several = st.hows.length > 1, many = can.length + (tasks && size('tasks') ? on.length - 1 : 0);
       function total(w) { return w.how === 'tasks' ? on.reduce(function (n, k) { return n + k.n; }, 0) : w.n; }
       function each(w) { return w.how === 'tasks' && on.length > 1; }
-      $('many').innerHTML = none || (!several && whole(w.how)) ? '' : !several ? P.manyField(KEY[w.how], FIRST[w.how], w.o) : '<ol class="parts">' + ways.map(function (w) {
+      $('many').innerHTML = none || (!several && whole(w.how)) ? '' : !several ? P.manyField(key(w.how), first(w.how), w.o) : '<ol class="parts">' + ways.map(function (w) {
         if (w.none) return '<li><b>' + nameOf(w.how) + '</b><small>' + (st.from === 'missed' ? 'Nothing missed here' : 'None on these topics') + '</small></li>';
         if (whole(w.how)) return '<li><b>' + nameOf(w.how) + '</b><small>The whole set, ' + X.many(w.n, 'question') + '</small></li>';
-        return '<li>' + P.manyField(KEY[w.how], FIRST[w.how], { max: w.n || undefined, one: w.o.one, small: true, label: nameOf(w.how) }) + (w.n ? '<small>' + total(w) + ' to choose from' + (each(w) ? '. The number is for each kind.' : '') + '</small>' : '') + '</li>';
+        return '<li>' + P.manyField(key(w.how), first(w.how), { max: w.n || undefined, one: w.o.one, small: true, label: nameOf(w.how) }) + (w.n ? '<small>' + total(w) + ' to choose from' + (each(w) ? '. The number is for each kind.' : '') + '</small>' : '') + '</li>';
       }).join('') + '</ol>';
       $('there').textContent = empty ? 'Choose one topic or more.' : loading ? 'Loading.' : none ? (st.from === 'missed' ? 'Nothing missed here. Well done.' : 'There is nothing of this kind on these topics. Choose another way, or more topics.')
         : !several && whole(w.how) ? 'The whole set, ' + X.many(w.n, 'question') + '. You can change the size of a set in your plan.'
         : several ? 'They come one after another. New ones come first.' + (st.hows.indexOf('read') >= 0 && st.hows.indexOf('mock') >= 0 ? ' The mock interview asks what you just read.' : '')
         : (w.n ? X.many(total(w), w.o.one) + ' to choose from' + (st.from === 'topics' ? ', on ' + X.many(st.topics.length, 'topic') : '') + '. ' + (each(w) ? 'The number is for each kind.' : 'New ones come first.') : '');
       $('start').disabled = none;
-      $('start').innerHTML = none ? 'Start' : many > 1 ? 'Start the ' + many + ' parts' : whole(w.how) ? 'Start ' + words(w.how, w.n) : P.manyMark('Start ' + P.manyWords(KEY[w.how], FIRST[w.how], w.o), KEY[w.how], FIRST[w.how], w.o);
+      $('start').innerHTML = none ? 'Start' : many > 1 ? 'Start the ' + many + ' parts' : whole(w.how) ? 'Start ' + words(w.how, w.n) : P.manyMark('Start ' + P.manyWords(key(w.how), first(w.how), w.o), key(w.how), first(w.how), w.o);
       $('listen').hidden = none || several || w.how !== 'mock';
     }
 
     // ------------------------------------------------------------ where the button leads
     function target(how, kind) {
-      var n = P.many(KEY[how], FIRST[how]), role = plan && plan.role, both = st.hows.indexOf('read') >= 0 && how === 'mock', ctx = st.from === 'plan' ? SP.ctx(plan) : '';
+      var n = P.many(key(how), first(how)), role = plan && plan.role, both = st.hows.indexOf('read') >= 0 && how === 'mock', ctx = st.from === 'plan' ? SP.ctx(plan) : '';
       if (how === 'tasks') return kind.href;
-      if (st.from === 'set') return how === 'quiz' ? X.quizHref({ set: set.num, plan: plan }) : A.href[how === 'read' ? 'learn' : 'mock']({ set: set.num, plan: plan });
+      if (st.from === 'set') return how === 'quiz' ? X.quizHref({ set: set.num, plan: plan, n: n }) : A.href[how === 'read' ? 'learn' : 'mock']({ set: set.num, plan: plan });
       if (how === 'quiz') return X.quizHref(st.from === 'topics' ? { topics: st.topics } : st.from === 'missed' ? { mode: 'missed' } : st.from === 'plan' ? { plan: plan } : {});
       if (how === 'read' || both) return P.href(how === 'read' ? 'learn.html' : 'mock.html', 'list=' + P.putList(X.best(pool(), n)) + ctx, ctx ? role : undefined);
       if (st.from === 'topics') return A.href.mock({ topic: st.topics, n: n });
@@ -182,25 +194,29 @@ main h2 { margin: 1.4rem 0 0.6rem; font-size: 1.1rem; }
       if (!b) return;
       if (b.hasAttribute('data-from')) {
         if (st.from !== 'set') free = st.hows;
-        st.from = b.getAttribute('data-from'); st.hows = st.from === 'set' ? X.setWays(plan) : free.length ? free : [test ? 'quiz' : 'mock']; save(); draw(); if (st.from === 'topics' && !st.topics.length) $('picker').scrollIntoView({ block: 'nearest' }); }
+        st.from = b.getAttribute('data-from'); st.hows = st.from === 'set' ? X.setWays(set) : free.length ? free : [test ? 'quiz' : 'mock']; save(); draw(); if (st.from === 'topics' && !st.topics.length) $('picker').scrollIntoView({ block: 'nearest' }); }
       else if (b.hasAttribute('data-how')) {
         // One way always stays chosen. They run in the order of the page.
         var h = b.getAttribute('data-how'), on = st.hows.indexOf(h) >= 0;
         if (on && st.hows.length === 1) return;
         st.hows = HOW.map(function (y) { return y[0]; }).filter(function (y) { return y === h ? !on : st.hows.indexOf(y) >= 0; });
-        save(); draw();
+        save(st.from === 'set'); draw();
+      } else if (b.id === 'auto') {
+        P.update(function (s) { ['setOwn', 'setKinds'].forEach(function (k) { delete (s.practice || {})[k]; }); ['setquiz', 'settask'].forEach(function (k) { delete (s.many || {})[k]; }); });
+        set = A.plan(plan).sets[num - 1]; st.setKinds = []; st.hows = X.setWays(set); draw(); document.querySelector('[data-from="set"]').focus({ preventScroll: true });
       } else if (b.hasAttribute('data-kind')) {
         var k = b.getAttribute('data-kind'), now = kindsNow().map(kindId);
         if (now.indexOf(k) >= 0 && now.length === 1) return;
-        st.kinds = now.indexOf(k) >= 0 ? now.filter(function (y) { return y !== k; }) : now.concat(k);
-        save(); amount(); [].forEach.call(main.querySelectorAll('[data-kind]'), function (y) { if (y.getAttribute('data-kind') === k) y.focus({ preventScroll: true }); });
+        now = now.indexOf(k) >= 0 ? now.filter(function (y) { return y !== k; }) : now.concat(k);
+        if (st.from === 'set') st.setKinds = now; else st.kinds = now;
+        save(st.from === 'set'); amount(); [].forEach.call(main.querySelectorAll('[data-kind]'), function (y) { if (y.getAttribute('data-kind') === k) y.focus({ preventScroll: true }); });
       }
       else if (b.id === 'start') { save(); location.href = start(); }
       else if (b.id === 'listen') { save(); location.href = start().replace('mock.html', 'listen.html'); }
     });
     // &go=1: the button "Start" of the plan. It starts the set at once, or goes on where it was left.
     var go = set && P.params.get('go') === '1', on = go && X.goingOn(plan, set);
-    function leave() { var to; st.hows = X.waysLeft(plan, set); to = start(); if (to) location.replace(to); else { go = false; st.hows = X.setWays(plan); draw(); } }
+    function leave() { var to; st.hows = X.waysLeft(set); to = start(); if (to) location.replace(to); else { go = false; st.hows = X.setWays(set); draw(); } }
     if (on) { location.replace(on.step.href); return; }
     if (go && st.hows.indexOf('tasks') < 0) { leave(); if (go) return; }
     if (!go) draw();

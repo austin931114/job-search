@@ -16,6 +16,8 @@ main.one > .lead { margin: 0; }
 .when { margin: 0 0 0.5rem; color: var(--muted); }
 main.one > .segs { margin: 0 0 1.1rem; }
 .nextup .go { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.5rem; }
+.mixed { margin: 0 0 1.1rem; color: var(--muted); }
+.sets .parts { margin: 0 0 0.4rem; color: var(--muted); }
 .day { margin: 1.5rem 0 0.6rem; font-size: 1.1rem; }
 .sets li { max-width: none; margin: 0; }
 .sets details { margin: 0; }
@@ -174,7 +176,7 @@ details.fold > .fold { margin-bottom: 0; }
   }
   // The inside of an open set: its questions, and the way to practice them.
   function inside(p, s) {
-    return '<ul class="qs">' + s.refs.map(function (r) { return question(p, r, learnHref(p, s, r)); }).join('') + '</ul><div class="steps"><a class="btn" href="' + esc(window.Practice.setHref(p.o, s.num)) + '">Practice this set</a>' +
+    return '<p class="parts">' + esc(A.capital(window.Practice.waysText(s, window.Practice.setWays(s)))) + '. About ' + P.mins(s.minutes) + '.</p><ul class="qs">' + s.refs.map(function (r) { return question(p, r, learnHref(p, s, r)); }).join('') + '</ul><div class="steps"><a class="btn" href="' + esc(window.Practice.setHref(p.o, s.num)) + '">Practice this set</a>' +
       '<button type="button" class="linkish"' + data('mark', s.num) + data('on', s.done ? '' : '1') + '>' + (s.done ? 'Not done yet' : 'Mark as done') + '</button></div>';
   }
   function row(p, s, open) {
@@ -182,9 +184,9 @@ details.fold > .fold { margin-bottom: 0; }
       '<span class="t"><b>Set ' + s.num + ': ' + esc(s.title) + '</b></span>' + (s.done ? '<span class="sr-only">, done</span>' : s.learned ? '<span class="m">Learned</span>' : '') + '</summary><div class="in">' + (open ? inside(p, s) : '') + '</div></details></li>';
   }
   function rows(p, sets, open) { return sets.length ? '<ol class="rows2 sets">' + sets.map(function (s) { return row(p, s, s.num === open); }).join('') + '</ol>' : ''; }
-  // Sets by day: half of a day of study (set.day in data/plans.js), as in Ask.plan. The other half is for extra sets.
+  // Sets by day: most of a day of study (set.day in data/plans.js). The rest is for what comes back from Review.
   function days(sets) {
-    var most = window.PLANS.set.day / 2, out = [], m = 0;
+    var most = window.PLANS.set.day * 5 / 6, out = [], m = 0;
     sets.forEach(function (s) { if (!out.length || m + s.minutes > most) { out.push([]); m = 0; } m += s.minutes; out[out.length - 1].push(s); });
     return out;
   }
@@ -364,8 +366,15 @@ details.fold > .fold { margin-bottom: 0; }
   }
 
   // The whole page. open: the set that is open. n: how many of the questions that did not fit are shown.
+  // What the sets that are enough are made of, all together: the mix that Ask.plan balanced, or the reader's own.
+  function mixed(p) {
+    var sum = { read: 0, mock: 0, quiz: 0, tasks: 0 }, l;
+    own(p).sets.forEach(function (s) { s.parts.forEach(function (x) { sum[x.how] += x.n; }); });
+    l = [sum.read && plural(sum.read, 'question') + ' to read', sum.mock && sum.mock + ' to say out loud', sum.quiz && plural(sum.quiz, 'quiz question'), sum.tasks && plural(sum.tasks, 'task')].filter(Boolean);
+    return '<p class="mixed">This plan has ' + (l.length > 1 ? l.slice(0, -1).join(', ') + ' and ' : '') + l[l.length - 1] + '.</p>';
+  }
   function body(p, now, open, n) {
-    return top(p, now) + next(p) + (p.sets.length ? '<h2 class="sr-only">The sets</h2>' + list(p, open) : '') + '<div class="ends">' + change(p, now) + left(p, n) + about(p) + morning(p) + '</div>';
+    return top(p, now) + next(p) + (p.sets.length ? mixed(p) + '<h2 class="sr-only">The sets</h2>' + list(p, open) : '') + '<div class="ends">' + change(p, now) + left(p, n) + about(p) + morning(p) + '</div>';
   }
 
   // ------------------------------------------------------------ changes to a plan

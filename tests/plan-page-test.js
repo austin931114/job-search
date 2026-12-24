@@ -110,11 +110,11 @@ check('a plan page is drawn fast', slow < 400, slow + ' ms');
 const tech = job('aws-support', 'tech', '1d'), call = job('aws-support', 'recruiter', '1d'), test = job('aws-support', 'test', '1d'), hour = cardPlan(W.CARDS[0].id, 'tech', '1h');
 let p = plan(tech), h = X.top(p, NOW);
 check('the title is the job and the round', plain(h).indexOf('Cloud support engineer: technical round') === 0, plain(h));
-check('the line says how many questions, sets and hours, that these are enough, and that the rest is extra', plain(h).includes('60 questions in 12 sets, the most asked first. About 3 h. That\'s enough. The other 12 sets are extra.') && p.sets.length === 24, plain(h));
+check('the line says how many questions, sets and hours, that these are enough, and that the rest is extra', plain(h).includes('60 questions in 12 sets, the most asked first. About 5 h. That\'s enough. The other 12 sets are extra.') && p.sets.length === 24, plain(h));
 {
   const l = X.list(p), two = plan(job('aws-support', 'tech', '2d')), one = plan(job('aws-support', 'tech', '1h'));
-  check('the extra sets are closed at the end of the list, with their number and hours', plain(visible(l)).endsWith('Extra 12 sets, 3 h') && !visible(l).includes('id="set-13"') && l.includes('id="set-24"'), plain(visible(l)));
-  check('2 days: the line has the hours for both, and the extra ones have theirs', /in 22 sets, the most asked first\. About 5 h 30 min\. That's enough\. The other 22 sets are extra\./.test(plain(X.top(two, NOW))) && /Extra 22 sets, 5 h 30 min$/.test(plain(visible(X.list(two)))), plain(X.top(two, NOW)));
+  check('the extra sets are closed at the end of the list, with their number and hours', plain(visible(l)).endsWith('Extra 12 sets, 5 h') && !visible(l).includes('id="set-13"') && l.includes('id="set-24"'), plain(visible(l)));
+  check('2 days: the line has the hours for both, and the extra ones have theirs', /in 22 sets, the most asked first\. About 9 h 10 min\. That's enough\. The other 22 sets are extra\./.test(plain(X.top(two, NOW))) && /Extra 22 sets, 9 h 10 min$/.test(plain(visible(X.list(two)))), plain(X.top(two, NOW)));
   check('1 hour: nothing is extra', !/enough|extra/i.test(plain(X.top(one, NOW)) + plain(X.list(one))), plain(X.top(one, NOW)));
 }
 {
@@ -131,17 +131,17 @@ check('the line says how many questions, sets and hours, that these are enough, 
   S('set', 0, true); check('and of 5 again', same2(all(plan(tech)), first));
 }
 // One number for the time of a set, on every page that shows it. learn.html and practice.js take it from the same place (s.minutes, s.left).
-check('a set takes 15 minutes on the plan page and on the start page, and no other number stands next to it', plain(X.next(p)).includes('5 questions, about 15 min') && plain(H.next(p, 0)).includes('5 questions, about 15 min') && p.sets[0].minutes === 15 && p.sets[0].left === 15 && !/\d+ min/.test(plain(X.inside(p, p.sets[0]) + X.list(p).replace(/<summary>[\s\S]*?<\/summary>/g, ''))), plain(X.next(p)));
+check('a set has one time on the plan page and on the start page, and no other number stands next to it', plain(X.next(p)).includes('5 questions, about 30 min. Read the answers, then a mock interview, a quick quiz and a task.') && plain(H.next(p, 0)).includes('5 questions, about 30 min. Read the answers, then a mock interview, a quick quiz and a task.') && p.sets[0].minutes === 30 && p.sets[0].left === 30 && !/\b(?!30 )\d+ min/.test(plain(X.inside(p, p.sets[0]) + X.list(p).replace(/<summary>[\s\S]*?<\/summary>/g, ''))), plain(X.next(p)));
 check('an employer card names the employer and the job title', plain(X.top(plan(hour), NOW)).indexOf(W.CARDS[0].employer + ': technical round ' + W.CARDS[0].title + '.') === 0, plain(X.top(plan(hour), NOW)));
 check('without a time, the page offers to set one', /No interview time yet\. Set it/.test(plain(h)));
-check('first comes "learn"', p.next.what === 'learn' && /^practice\.html\?set=1&go=1&job=aws-support&kind=tech&time=1d/.test(hrefs(X.next(p))[0]) && /Read the answers, then a mock interview/.test(X.next(p)) && /^practice\.html\?set=1&job/.test(hrefs(X.next(p))[1]), X.next(p));
+check('first comes "learn"', p.next.what === 'learn' && /^practice\.html\?set=1&go=1&job=aws-support&kind=tech&time=1d/.test(hrefs(X.next(p))[0]) && /Read the answers, then a mock interview, a quick quiz and a task\./.test(X.next(p)) && /This plan has 60 questions to read, 60 to say out loud, 60 quiz questions and 6 tasks\./.test(plain(X.body(p, NOW))) && /^practice\.html\?set=1&job/.test(hrefs(X.next(p))[1]), X.next(p));
 A.mark(tech, 1, 'learned'); p = plan(tech);
 check('then the mock interview of the same set', /^practice\.html\?set=1&go=1&job=aws-support&kind=tech&time=1d/.test(hrefs(X.next(p))[0]) && /You learned it\. Now a mock interview/.test(X.next(p)), hrefs(X.next(p))[0]);
-check('a learned set says so in the list, and has 5 minutes left on both pages', /^Set 1: [^:]* Learned Set 2:/.test(plain(X.list(p))) && p.sets[0].left === 5 && /mock interview, about 5 min\./.test(plain(X.next(p))) && /mock interview, about 5 min\./.test(plain(H.next(p, 0))), plain(X.list(p)).slice(0, 200));
+check('a learned set says so in the list, and has 20 minutes left on both pages', /^Set 1: [^:]* Learned Set 2:/.test(plain(X.list(p))) && p.sets[0].left === 20 && /and a task, about 20 min\./.test(plain(X.next(p))) && /and a task, about 20 min\./.test(plain(H.next(p, 0))), plain(X.list(p)).slice(0, 200));
 A.mark(tech, 1, 'mocked'); p = plan(tech);
-check('then the next set', p.next.set === 2 && /^practice\.html\?set=2&go=1&/.test(hrefs(X.next(p))[0]) && /1 of 12 sets done\. About 2 h 45 min left\./.test(plain(X.top(p, NOW))), plain(X.top(p, NOW)));
+check('then the next set', p.next.set === 2 && /^practice\.html\?set=2&go=1&/.test(hrefs(X.next(p))[0]) && /1 of 12 sets done\. About 4 h 30 min left\./.test(plain(X.top(p, NOW))), plain(X.top(p, NOW)));
 A.mark(test, 1, 'learned'); p = plan(test);
-check('an online test has a quick quiz', /^practice\.html\?set=1&go=1&job=aws-support&kind=test/.test(hrefs(X.next(p))[0]) && /Quick quiz, 10 questions/.test(plain(X.next(p))) && !/[Mm]ock interview/.test(X.next(p) + X.inside(p, p.sets[0])), hrefs(X.next(p))[0]);
+check('an online test has a quick quiz', /^practice\.html\?set=1&go=1&job=aws-support&kind=test/.test(hrefs(X.next(p))[0]) && /Now a quick quiz and a task/.test(plain(X.next(p))) && !/[Mm]ock interview/.test(X.next(p) + X.inside(p, p.sets[0])), hrefs(X.next(p))[0]);
 
 // ---------------------------------------------------------------- a round with fewer questions than the time allows
 p = plan(call);
@@ -164,8 +164,8 @@ check('the start page then leads to the plan', /^plan\.html\?/.test(H.step(plan(
 check('the last morning repeats the questions rated Not yet', /2 questions/.test(X.morning(plan(hour))) && /Right before the interview/.test(X.morning(plan(hour))), plain(X.morning(plan(hour))));
 
 // ---------------------------------------------------------------- days
-const long = plan(job('devops', 'tech', 'all')), days = X.days(X.own(long).sets), most1 = W.PLANS.set.day / 2;
-check('a day holds at most half of the study time of a day, as a plan of one day does', days.length > 1 && days.every((d) => d.reduce((a, s) => a + s.minutes, 0) <= most1), days.map((d) => d.length).join());
+const long = plan(job('devops', 'tech', 'all')), days = X.days(X.own(long).sets), most1 = W.PLANS.set.day * 5 / 6;
+check('a day holds at most 5 hours, as a plan of one day does', days.length > 1 && days.every((d) => d.reduce((a, s) => a + s.minutes, 0) <= most1), days.map((d) => d.length).join());
 check('days show the current day open and the others closed', /<h2 class="day">Day 1<\/h2>/.test(X.list(long)) && /id="day-2"><summary>Day 2/.test(X.list(long)));
 check('a plan of one day has no days', !/Day 1/.test(X.list(plan(tech))));
 

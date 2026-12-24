@@ -678,6 +678,34 @@
   // enough are done and none of the extra ones is begun, or every set is done. doneName: what a screen says then.
   // The reader can choose how many questions the plan has (state.planMany). Then the time left does not count, and nothing is extra.
   // of: how many there are. minutes of a set: learn its questions, then say them in a mock interview. left: what of it is still to do.
+  // balance(sets, enough, kind, room, read): what each set is made of, as s.parts = [{ how, n, minutes }], and its time. The questions come
+  // first: read them, say them. The quick quiz (one question for each question of the set, a minute each) and tasks (one in every second
+  // set, 10 minutes) get about the same time, as far as the time left allows. An online test has no mock interview, and twice the quiz when there is time.
+  // The ways that the reader chose for sets (state.practice.setOwn) take the place of this mix. setquiz, settask: their numbers.
+  var TASK = 10;
+  function balance(sets, enough, kind, room, read) {
+    var own = ((P().load().practice || {}).setOwn || []).filter(Boolean), auto = !own.length, test = kind === 'test', wait = 0, free;
+    var base = sets.slice(0, enough).reduce(function (a, s) { return a + s.refs.length * (read + (test ? 1 : SAY)); }, 0);
+    free = room && auto ? room - base : Infinity;
+    sets.forEach(function (s, i) {
+      var n = s.refs.length, ids = uniq(s.refs.map(topicOf)).filter(Boolean), l = [], quiz, task;
+      function count(k) { return ids.reduce(function (a, id) { return a + M().split(M().picks(id)[k]).length; }, 0); }
+      function on(how) { return own.indexOf(how) >= 0; }
+      function add(how, k, each) { if (k) l.push({ how: how, n: k, minutes: k * each }); }
+      function fits(m) { if (i >= enough) return true; if (m > free) return false; free -= m; return true; }
+      quiz = Math.min(count('q'), P().many('setquiz', test ? 2 * n : n));
+      task = kind === 'tech' || test || !auto ? Math.min(count('ex') + ids.reduce(function (a, id) { return a + topic(id).cases.length; }, 0), P().many('settask', 1)) : 0;
+      if (auto || on('read')) add('read', n, read);
+      if (auto ? !test : on('mock')) add('mock', n, SAY);
+      if (auto && test && !fits(n)) quiz = Math.min(quiz, n);
+      if (auto ? test || (quiz && fits(quiz)) : on('quiz')) add('quiz', quiz, 1);
+      if (auto ? wait-- <= 0 && task && fits(task * TASK) : on('tasks')) { add('tasks', task, TASK); wait = 1; }
+      if (!l.length) add('read', n, read);
+      s.parts = l;
+      s.minutes = l.reduce(function (a, x) { return a + x.minutes; }, 0);
+      s.left = s.done ? 0 : s.minutes - (s.learned && l[0].how === 'read' && l.length > 1 ? l[0].minutes : 0);
+    });
+  }
   function plan(o) {
     if (!o || (o.mix && !mixOf(o.mix)) || (!o.mix && !o.card && !o.job)) return null;
     var T = SP().time(o.time) || SP().time('1d'), mix = o.mix && mixOf(o.mix), deep = o.depth === 'deep' || o.depth === 'quick' ? o.depth : depth(), K = SP().kind(mix ? mix.kind : o.kind) || SP().kind('tech'), c = !mix && o.card && SP().card(o.card), J = M().job(c ? c.job : o.job);
@@ -695,6 +723,8 @@
     });
     enough = total ? sets.length : Math.min(sets.length, l.need || sets.length, room ? Math.max(Math.ceil(20 / size()), Math.ceil(sets.length / 2)) : sets.length);
     sets.forEach(function (s) { s.later = s.num > enough; });
+    balance(sets, enough, K.id, room, LEARN[deep]);
+    used = sets.slice(0, enough).reduce(function (a, s) { return a + s.minutes; }, 0); // minutes: the sets that are enough
     var refs = flat(sets.map(function (s) { return s.refs; })), now = sets.filter(function (s) { return !s.done; })[0];
     return { o: o, name: mix ? o.mix : c ? c.employer + ': ' + c.title : J.name, kind: K.id, kindName: K.name, when: T.name, at: SP().interviewAt(o), depth: deep, test: K.id === 'test',
       count: refs.length, enough: enough, doneName: 'Your ' + (enough > 1 ? enough + ' sets are' : 'set is') + ' done', doneCount: refs.filter(function (r) { return state(r) === 'got'; }).length, minutes: used, sets: sets, setsDone: sets.filter(function (s) { return s.done; }).length,
