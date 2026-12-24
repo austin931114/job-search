@@ -9,7 +9,7 @@
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
 **Evidence strength:** Weak: Acquia publishes its six recruiting steps, so the order is firm, but no candidate report covers a finance, FP&A or FinOps role, and the nearest reports are search summaries for customer-facing and engineering roles.
 **Process in one line:** Acquia's page: apply, recruiter conversations, a hiring manager meeting, role and culture meetings (for this job most likely a case study or a presentation, inferred), a final check-in with leadership, then the offer; a CLEAR ID identity check may come at a stage Acquia picks; time to offer not published, about 1 to 4 weeks in other roles' reports [candidate reports only].
-**Study first:** [Business cases: why did this number move?](../../site/subject.html?id=bizcase), [Capex, opex and budget tracking](../../site/subject.html?id=capex), [Cost forecasting, billing and month-end](../../site/subject.html?id=pm-forecast)
+**Study first:** [Cloud cost: allocation, commitments and egress](../../site/subject.html?id=cloud-cost), [Business cases: why did this number move?](../../site/subject.html?id=bizcase), [Capex, opex and budget tracking](../../site/subject.html?id=capex)
 **Biggest risk:** the hiring manager, the Senior Director of FP&A, is likely to probe GAAP accruals and finance work you have not done, so before the first call learn the month-end accrual cycle for a usage bill and practice explaining, on one page, why a cloud bill moved.
 
 ## The 15-minute version (More important)

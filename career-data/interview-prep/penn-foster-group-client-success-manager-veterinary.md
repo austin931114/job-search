@@ -9,7 +9,7 @@
 **Audiences covered:** recruiter-screen, hiring-manager, panel-mixed
 **Evidence strength:** Weak: no report exists for client success or any B2B job at Penn Foster; the 4 reports from 2025 or 2026 are for product, product marketing, enrollment and exam grading jobs, so round content comes from the posting and CSM interviews elsewhere.
 **Process in one line:** likely a recruiter screen, the hiring manager (probably a client success leader or the Director of Strategic Accounts), a second leader or panel, maybe a presentation such as a mock business review; every video interview is recorded; about 3 to 4 rounds; a 2025 product loop ran 4 interviews over about 6 weeks.
-**Study first:** [Keeping a customer: account interviews](../../site/subject.html?id=tam-account), [Onboarding and customer success](../../site/subject.html?id=onboarding), [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay)
+**Study first:** [Keeping a customer: account interviews](../../site/subject.html?id=tam-account), [A book of accounts: renewals, contacts and upsell](../../site/subject.html?id=renewals), [Onboarding and customer success](../../site/subject.html?id=onboarding)
 **Biggest risk:** pay is not posted, so the $80,000 floor cannot be checked until the recruiter screen, and the job is scored on renewals, net revenue retention and forecasts, which your CV does not show.
 
 ## The 15-minute version (More important)

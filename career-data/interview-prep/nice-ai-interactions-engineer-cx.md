@@ -9,7 +9,7 @@
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
 **Evidence strength:** Weak: NiCE publishes no hiring steps; the 12 reports (read as search summaries) are for other NiCE and Cognigy roles, none for this title; no Mandarin post was found.
 **Process in one line:** no published steps; NiCE and Cognigy reports for other roles show 3 to 4 steps: a recruiter screen, a call of about 30 minutes with a manager or VP, sometimes a test or a take-home task, then a panel (candidate reports only; time to offer not reported for this title).
-**Study first:** [Agents that act, and their limits](../../site/subject.html?id=agents), [Does the AI work? Test sets and graders](../../site/subject.html?id=aieval), [Discovery: what does the customer need?](../../site/subject.html?id=discovery)
+**Study first:** [Agents that act, and their limits](../../site/subject.html?id=agents), [Voice agents and contact centers](../../site/subject.html?id=ind-voice), [Does the AI work? Test sets and graders](../../site/subject.html?id=aieval), [Discovery: what does the customer need?](../../site/subject.html?id=discovery)
 **Biggest risk:** no contact center (CCaaS, ACD or IVR) work and no conversation designer title, for a posting that asks for 3+ years of conversational or UX design.
 
 ## The 15-minute version (More important)

@@ -36,7 +36,7 @@
         "**The second column** counts 22 jobs whose employers print the steps in a posting or a guide. Most of these companies are small. [[tally]] Many write only \"technical interview\", so ask what it is. Of the 22, 12 name a recruiter or a talent team and 3 more start with an intro call. 11 name a manager and 2 more a head of team or a vice president. At several small companies a founder takes the first call. [[tally]]",
         "**Databricks prints its steps in more than 60 postings:** recruiter, hiring manager, design and architecture, live coding, then a presentation where you build, demo and pitch. [[tally dbx_post]]",
         "**The lists differ.** GrowthBook wants a demo of any technical product, and no algorithm puzzles. [[growthbook]] Deepgram asks for a live demo and the architecture of a technical win from your past. [[deepgram]] Fivetran ends with a mock demo, for an architect who looks after customers once they have bought. [[fivetran]] Backblaze has four conversations, asks about a proof of concept that you ran, and names no demo at all. [[backblaze]]",
-        "**Why this tag.** Employers print these steps themselves. In a survey of 103 pre-sales managers, mostly from late 2022, about 95% used a hiring manager interview, 89% a senior leader, 82% a panel and 81% a demo. [[survey]] The panel and the demo can be one meeting.",
+        "**How common each step is.** Employers print these steps themselves. In a survey of 103 pre-sales managers, mostly from late 2022, about 95% used a hiring manager interview, 89% a senior leader, 82% a panel and 81% a demo. [[survey]] The panel and the demo can be one meeting.",
         "**From somebody who does the job.** A sales engineer who used to run systems and write software wrote in 2026 that these interviews are calmer than those for software engineers, without algorithm puzzles. The panel is usually the hardest part. [[hn_se]]"
       ],
       breaks: [
@@ -90,7 +90,6 @@
       more: [
         "**How to read the numbers.** The second column counts 25 jobs whose employers print the steps, nearly all at small companies. The third comes from 45 candidate reports. For those we could read a summary, the list of rounds and the text of the first round. The later rounds are for members of the site only. So read every number as \"at least\", and do not use the order to decide what to practice. [[tally]]",
         "**Not every loop has code.** Clicks Health prints that no coding is needed. [[clicks]] Cognition's has no classic coding round, says a prep guide. [[ac_cog]] At ClickHouse you write and tune SQL live, without AI tools. [[clickhouse]]",
-        "**Why this tag.** It is the plan for everything else you practice. Exercises that employers publish show the same mix of code and customer. [[cassi coframe ethyca]]",
         "**What two teams look for.** Baseten asks for the same technical bar as for its other engineers, and also for interest in customers. Experience with them is not needed. [[baseten]] Ramp names four things: drive, engineering basics, understanding customers, and clear speech. It calls drive the best sign of all. Coding, debugging and design are a bar to pass, not a contest. Some of its best people were only \"okay\" in the coding rounds. Work with customers is not required. Having taught others, or having supported other teams in your company, also counts. [[ramp]]",
         "**The question that comes back most.** Why forward deployed work, and not a regular software engineer job, is asked in 8 Palantir reports in our question bank, from October 2024 to March 2026, sometimes with a check that you know how the two differ. [[qb1_tally qb1_pal_fde1]] One London report from February 2026 adds why the job suits you, and which skills you bring to it. [[qb1_pal_fde2]] So prepare a contrast with a product engineer, not only with a solutions engineer. What they ask next, in this topic, starts with that contrast."
       ],
@@ -144,7 +143,7 @@
           ["Dates", "Your start date, and any other deadline"]
         ]
       },
-      more: ["**Why this tag.** It is the most common round in the reports, in 56 of 76. [[tally]] GitLab and Databricks both print 30 minutes for it. [[gl_loop dbx_pdf]]",
+      more: ["**How long it takes.** GitLab and Databricks both print 30 minutes for it. [[gl_loop dbx_pdf]]",
         "**The first talk may be with a machine.** In a 2026 survey, 63% of job seekers in the United States said that they had already had an interview run by AI. One in five of them noticed only when it began. That is for all kinds of jobs, and the company behind the survey sells such tools. [[gh_ai]] Prepare for it like for the recruiter: short answers, with the number first.",
         "**What our question bank adds.** First calls also ask about an industry that you have not served. A Snowflake sales engineer was asked about financial services clients, in a search summary of one review from May 2026. [[qb1_snow_fs]] A Palantir screen asked about the main decisions that brought the person to where they are. [[qb1_pal_path]] A prep guide for Google's forward deployed jobs lists what you are learning outside your day job. [[qb1_ac_goog]] OpenAI's screens asked whether you still code. [[qb1_oai1 qb1_oai2]]"],
       breaks: [
@@ -198,7 +197,7 @@
         ]
       },
       more: [
-        "**Why this tag.** About 95% of the managers in the survey published in 2023 used this interview, and about 88% rated it a strong or good way to judge people. [[survey]] In 11 of the 76 reports the writer's own past work is a clear part, but few of them describe a whole round on one project. [[tally]]",
+        "**In the reports.** In 11 of the 76 reports the writer's own past work is a clear part, but few of them describe a whole round on one project. [[tally]]",
         "**For solutions jobs, bring deals as well.** An older Databricks guide, from April 2025, names deals that you won and lost. [[dbx_pdf]] Two hiring guides suggest asking about a deal that you lost for a technical reason, and about one that you told your salesperson to walk away from. [[quota kore1]] No deals yet? Take a project that you stopped, or one that a customer turned down.",
         "**Managers also ask about your risks in the new job.** A Pennylane partner architect was asked which risks they saw for themselves six months in. That comes from a search summary of one review from September 2025. [[qb1_psa_risk]] It is the same skill as a weakness question, aimed at this job."
       ],
@@ -254,7 +253,7 @@
           ["Why now?", "What you have done, and what comes next", "A complaint about the last job"]
         ]
       },
-      more: ["**Why this tag.** Besides the survey, values, behavior or motivation is a real part of at least 21 of the 76 reports. In 6 of them, \"why this company or role\" was pressed hard. [[tally]] Baseten's lead looks for people who choose this job on purpose, over another technical one. [[baseten]]",
+      more: ["**In the reports.** Values, behavior or motivation is a real part of at least 21 of the 76 reports. In 6 of them, \"why this company or role\" was pressed hard. [[tally]]",
         "**What people say who made this move.** They had been the customer first. A DevOps engineer had run a rival product for years, and now hears customers describe problems that they know from their own work. [[infisical]] An engineering manager had bought such a product before, and the company loved that. [[hn_move]] So start with the vendors whose products you have used.",
         "**What our question bank adds.** Of 417 questions reported from 2024 to 2026, \"why this job, this company, this kind of work\" is the largest group, with 32 rows. Questions about what the employer sells or does add 12 more. [[qb1_tally]] Palantir asks why Palantir and what you believe in, in at least three reports. [[c_palds c_palwhy qb1_pal_why]] It has also asked whether you are comfortable with all of its work, and why you want to work for the government. [[qb1_pal_all qb1_pal_gov c_palinf]] One Anthropic HR screen was mostly about AI safety and ethics. The writer, who got the offer, advises reading the CEO's essays. That rests on one report. [[qb1_anth]]",
         "**Questions about the company and the job.** OpenAI's screens for solutions architects asked how the company started and what sets it apart, whether you still code, and how you keep up, in reports from October 2025 to July 2026. [[qb1_oai1 qb1_oai2]] Databricks and Sierra asked what you look for in your next role in the first call, and so did a Palantir screen. [[qb1_dbx_next qb1_sierra qb1_pal_next]] A Google sales engineer was asked how long they would stay. That comes from a list of users' questions. [[qb1_pf_se]] A MongoDB candidate was asked what matters most in presales, and a Salesforce operations candidate what the company's main challenges would be over five years. Both come from search summaries of single reviews. [[qb1_mongo qb1_sfops]]"],
@@ -322,7 +321,7 @@
           ["Something you built or explained helped a customer say yes", "Sales, value, customers"]
         ]
       },
-      more: ["**Why this tag.** AWS says that its interviews focus on these questions, and that brain teasers are not used. [[aws_hire]] A former AWS solutions architect counts three behavioral rounds out of five. [[raj]] A Cresta recruiter says that this round decides more forward deployed offers than people expect. [[cresta]]",
+      more: ["**What AWS leaves out.** AWS says that it does not use brain teasers. [[aws_hire]]",
         "**Snowflake names the ones to prepare:** a conflict, a project that went off track, a hard decision, a failure, and a time when things were unclear. [[snow_tips]]",
         "**Some companies add a talk about their values,** such as GitLab, Mistral and Roboflow. [[tally]] Read their page on values, and have one story for each value that you really share. GitLab set its six CREDIT values aside in 2026. Its page on values now shows three operating principles: speed with quality, an ownership mindset, and customer outcomes. [[gl_values]]",
         "**Stories that our question bank adds.** A time you handled an objection, at Glean. [[qb1_glean_obj]] A time you handed work to someone else, in Airbnb's values round for integration engineers. [[qb1_airbnb]] A time you helped sales win a deal, at PwC, from a list of users' questions. [[qb1_pf_sol2]] Each of these rests on one report, and the practice prompts have one for each. Palantir also asked one candidate which weakness could stop them in the job, then to go deeper, and how it would show with a customer or a team. [[c_palds]] And Stripe asked how you would make decisions on a client's behalf. [[qb1_stripe_cl]]"],
@@ -379,7 +378,7 @@
         ]
       },
       more: [
-        "**Why this tag.** 34 of the 54 jobs that print their steps name a founder, an executive or another senior leader: 10 of 22 solutions jobs, 18 of 25 forward deployed ones and 6 of 7 in customer success. In 23 of them it is one of the last steps. In the others it is the first call or a round in the middle, so prepare it early. [[tally]] In the survey published in 2023, about 89% of pre-sales managers used a senior manager besides the hiring manager. About 17% call that a strong sign, and another 56% a good one. Together that is as much as for the demo. [[survey]]",
+        "**Who meets a leader, and when.** 10 of 22 solutions jobs, 18 of 25 forward deployed ones and 6 of 7 in customer success. In 23 of these 34 it is one of the last steps. In the others it is the first call or a round in the middle. [[tally]] In the survey published in 2023, about 89% of pre-sales managers used a senior manager besides the hiring manager. About 17% call that a strong sign, and another 56% a good one. Together that is as much as for the demo. [[survey]]",
         "**Salespeople count, too.** One hiring guide wants the account executive you would work with in the room for 40 minutes. [[kore1]] The survey's author says that their yes helps a lot. [[psc_inside]] Grafana Labs adds a talk with somebody from another team for sales and senior jobs. [[grafana]]",
         "**The table is our own reading.** No employer prints it.",
         "**Questions about what you want.** Palantir's screens have asked which problem you would choose to solve, and what you would build with unlimited resources. [[qb1_pal_ds1 qb1_pal_ds2]] One intern's behavioral screen ended on what they want in their career and what they would like to create one day. [[qb1_pal_goal]] Palantir's own page says that its onsite interviews ask what you are passionate about. [[pal_hired]] OpenAI asked one solutions architect candidate whether they were used to working with executives. [[qb1_oai_exec]] Short answers to all of these are under What they ask next, in this topic."
@@ -440,7 +439,7 @@
       },
       more: [
         "**One setup you may meet.** A staffing firm tells companies to run it for 30 minutes, plus 15 to talk about it. You get one paragraph the day before. The \"buyer\" holds back four facts. Finding two is normal, and three is good. [[kore1]]",
-        "**Why this tag.** About 42% of managers in the survey published in 2023 used a separate discovery exercise, and 75% rated the skill 8 or more out of 10. [[survey]] Discovery is named in 59% of solutions engineer postings and in 19% of forward deployed ones. [[tally]] Practice it for both. Cognition and Zymbly play a customer with forward deployed candidates, too. [[ac_cog zymbly]]",
+        "**Practice it for both kinds of job.** About 42% of managers in the survey published in 2023 used a separate discovery exercise. [[survey]] Cognition and Zymbly play a customer with forward deployed candidates, too. [[ac_cog zymbly]]",
         "**Partner architect loops are different.** None of the partner sources in our counts has a discovery call or a demo with a buyer. [[tally_se]] The partner reports in our question bank, from Pennylane, Lakeside and older AWS pages, and Shopify's posting agree. [[qb1_partner]] For those jobs, see Partner solutions architect."
       ],
       breaks: [
@@ -498,7 +497,7 @@
       },
       more: [
         "**This plan is ours, for 30 minutes.** GitLab's panel has 10 to 15 minutes of discovery, 20 to 30 of demo and 15 to 20 of discussion. [[gl_panel]] Sourcegraph puts discovery and demo into 20 to 30 minutes, with notes from the sales team to start from. [[sourcegraph]] An article on Salesforce's blog describes the usual round as 30 to 45 minutes with slides and a demo, and the sales leader plays the customer. [[sf_what]]",
-        "**Why this tag.** About 81% of managers in the survey published in 2023 used a demo exercise, and about 71% call it a strong or a good sign. [[survey]] A demo or a presentation is in 15 of the 22 solutions jobs that print their steps. Demos are named in 59% of solutions engineer postings, by 29 of 32 employers, and in 20% of forward deployed ones. [[tally]]",
+        "**In the postings.** Demos are named in 59% of solutions engineer postings, by 29 of 32 employers, and in 20% of forward deployed ones. [[tally]]",
         "**Two cases from our question bank.** ThoughtSpot has asked how you would change a demo for a CTO and for a product manager. That comes from a list of users' questions. [[qb1_pf_sol]] Samsara's final round for one sales engineer was a demo with the company's own devices, which the candidate installed. [[qb1_samsara]] Partner architect loops are the exception: no source that we have shows a demo to a buyer there. [[qb1_partner]] See Partner solutions architect."
       ],
       breaks: [
@@ -562,7 +561,7 @@
         ]
       },
       more: [
-        "**Why this tag.** 14 of the 76 reports have a prepared talk, a demo or a defense of own work. Eight of them are for forward deployed jobs. [[tally]] At Cognition the session on a past project takes about 45 minutes. Speak so that an outsider understands, but expect engineers and leaders in the room, and some who play a difficult customer. Say why the project mattered in the first five minutes. [[ac_cog]]",
+        "**What Cognition expects.** Its session on a past project takes about 45 minutes. Speak so that an outsider understands, but expect engineers and leaders in the room, and some who play a difficult customer. Say why the project mattered in the first five minutes. [[ac_cog]]",
         "**The questions afterwards can count more than the talk.** One manager who hires solutions engineers says that you can see in 10 to 15 minutes if somebody presents well. So now they keep plenty of time to ask how the person prepares and solves problems. [[pslc]]",
         "**Some panels want more architecture, not less.** One Google Cloud customer engineer passed the round on knowledge for the role, then heard that the presentation needed more architectural depth. That rests on one Reddit post from May 2026, relayed by a prep site. [[qb1_gce_arch]] So the right level depends on the room, as the AWS advice under How people fail it shows from the other side. Bring one diagram with the choices and their costs, even to a business talk, and open it when engineers ask.",
         "**Talks for leaders who are not technical.** Google has asked customer engineers how they would prepare a talk about the cloud for such leaders. That comes from a search summary of a review from May 2025. [[qb1_gce_gd]]"
@@ -617,7 +616,7 @@
           ["\"Not now.\"", "Another project comes first", "\"What would have to change for this to matter?\""]
         ]
       },
-      more: ["**Why this tag.** Managers in a survey published in 2023 rated handling objections 8.6 out of 10, close to demos at 9.1. [[survey]] Salesforce's recruiters for sales jobs want to see how you handle them, and how you close a meeting. [[sf_tips]] Competitors, or phrases such as \"competitive scenarios\", come up in 24% of solutions engineer postings, more than half of them from Databricks, and in 2% of forward deployed ones. [[tally]] So this matters more for solutions engineers."],
+      more: ["**In the postings.** Competitors come up there in phrases such as \"competitive scenarios\", and more than half of the solutions engineer postings that name them are from Databricks. [[tally]] Salesforce's recruiters also look at how you close a meeting. [[sf_tips]]"],
       breaks: [
         "Answering at once. The first sentence is often not the real worry.",
         "Speaking badly about the competitor. Somebody in the room may have chosen it.",
@@ -721,7 +720,7 @@
       more: [
         "**The last row matters most.** It shows which number the decision depends on. Here it is the share that needs no person. So that is what a pilot has to measure.",
         "**Saved hours are not always money.** They count when people do other useful work with them, or when overtime and temporary staff go away. Say which of the two you mean.",
-        "**Why this tag.** In the survey published in 2023, about 52% of managers used a business case exercise, and 42% a separate discovery exercise. [[survey]] Postings rarely say \"business case\", only 3% of them for solutions engineers. But 42% talk about business value, return on investment, total cost or the like. For forward deployed jobs it is 15%. [[tally]] Mistral has a talk of 45 minutes on business sense in its solution architect postings. [[tally]]"
+        "**In the postings.** Only 3% of the ones for solutions engineers say \"business case\". Mistral has a talk of 45 minutes on business sense in its solution architect postings. [[tally]]"
       ],
       breaks: [
         "A number that you made up. If you have to guess, say so: \"I'll assume $30. Please correct me.\"",
@@ -763,7 +762,7 @@
           ["Close", "Negotiates and signs", "Hand over what was promised"]
         ]
       },
-      more: ["**Why this tag.** Managers in a survey published in 2023 rated working in account teams 9.2 out of 10, about the same as demos at 9.1 and above every other part of the job. [[survey]] Account executives are named in 31% of solutions engineer postings and in 3% of forward deployed ones, so there this topic matters less. [[tally]]",
+      more: ["**In the postings.** Account executives are named in 31% of solutions engineer postings and in 3% of forward deployed ones, so for forward deployed jobs this topic matters less. [[tally]]",
         "**How much it matters in the job.** A working sales engineer wrote in 2026 that everything depends on how well you get along with your account executive. With a good one it is the best job, and without that it is hard, tiring work. [[hn_se]]",
         "**When you are the seller.** Some jobs hold both halves, such as a technical account executive. PostHog's technical interview for that job asks about talks with engineers, prospecting and closing, and long customer relationships. [[posthog]] Prospecting means finding the companies and the people to contact. Closing means getting to a signed yes."],
       breaks: [

@@ -9,7 +9,7 @@
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, client-style presentation, founder-or-CEO (one report)
 **Evidence strength:** Weak: Bold Orange publishes no interview steps, and the few Glassdoor summaries with content (2022 and 2025, for analyst, SEO or unnamed roles) give only the shape of the process (four people over about 3 weeks; up to 5 rounds with the CEO last), with no questions; only the posting's duties and its no-AI rule are firm.
 **Process in one line:** not published; reports for other roles describe four interviewers over about 3 weeks, or up to 5 rounds with the CEO last [candidate reports only]; for this job expect a recruiter screen, a Snowflake, dbt and SQL interview, a client-style round and a final (inferred), with no AI help in any of them; time to offer not reported.
-**Study first:** [Warehouses: speed and cost](../../site/subject.html?id=warehouse), [dbt](../../site/subject.html?id=dbt), [SQL](../../site/subject.html?id=sql)
+**Study first:** [Warehouses: speed and cost](../../site/subject.html?id=warehouse), [Snowflake beyond SQL: Cortex, Streamlit and data shares](../../site/subject.html?id=snowflake-more), [dbt](../../site/subject.html?id=dbt), [SQL](../../site/subject.html?id=sql)
 **Biggest risk:** the required 1+ year of hands-on Snowflake and the required dbt experience are missing from cv.md, and any suspected AI help in an interview ends the candidacy, so learn Snowflake and dbt basics well enough to explain them aloud with no notes, and say plainly what you have not used in a job.
 
 ## The 15-minute version (More important)

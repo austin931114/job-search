@@ -9,7 +9,7 @@
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
 **Evidence strength:** Weak: the 3 reports from 2025 and 2026 are for sales and engineering jobs, and Glassdoor's 6 customer-side reports date from 2022 or earlier and could not be read.
 **Process in one line:** a 30-minute talent acquisition screen with behavioral questions (the pay range is shared there), then a Professional Services hiring manager, likely a practical data task, then team or cross-functional conversations; about 3 to 4 rounds over 2 to 8 weeks.
-**Study first:** [Practical code on messy data](../../site/subject.html?id=code-data), [Data quality](../../site/subject.html?id=quality), [Written answers and ticket exercises](../../site/subject.html?id=writing)
+**Study first:** [Ecommerce: Shopify, product feeds and agentic commerce](../../site/subject.html?id=ind-commerce), [Practical code on messy data](../../site/subject.html?id=code-data), [Data quality](../../site/subject.html?id=quality)
 **Biggest risk:** XSLT, the job's core tool, is not on your CV (the posting accepts the aptitude to pick it up quickly), and pay for this entry-level (IC1) job is not posted until the first interview.
 
 ## The 15-minute version (More important)

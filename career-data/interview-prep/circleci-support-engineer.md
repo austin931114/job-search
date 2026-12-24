@@ -9,7 +9,7 @@
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
 **Evidence strength:** Weak: CircleCI publishes only a guide to how it interviews engineers (updated 2023), the newest support report is a 2023 Glassdoor search summary that adds one question, and no 2025 or 2026 report exists for any support role, in English or Mandarin.
 **Process in one line:** pieced together from 2019 to 2023 support and nearby-role reports and CircleCI's 2023 engineer guide [candidate reports only]: a recruiter screen, a hiring manager screen, a practical troubleshooting exercise (take-home or live, then a walkthrough), possibly a presentation, team interviews and a wrap-up; about 1 week for support (2019), 2 to 6 weeks for other roles (2024 and 2025).
-**Study first:** [Agents that act, and their limits](../../site/subject.html?id=agents), [Does the AI work? Test sets and graders](../../site/subject.html?id=aieval), [Assistants over documents (RAG)](../../site/subject.html?id=rag)
+**Study first:** [Agents that act, and their limits](../../site/subject.html?id=agents), [Does the AI work? Test sets and graders](../../site/subject.html?id=aieval), [CI services and build machines: CircleCI, Bamboo, Mac and Windows builds](../../site/subject.html?id=ci)
 **Biggest risk:** the posting's header asks for Mountain or Central time and the job names iOS code signing and SSO troubleshooting, which your CV lacks: settle the time question in the first call, and learn the signing and sign-in basics before any technical round.
 
 ## The 15-minute version (More important)

@@ -9,7 +9,7 @@
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
 **Evidence strength:** Weak: the posting names the kinds of interviews and a skills assessment but not their order or content; no report covers revenue operations; the AI agent work is well described by Kin's posting and a vendor case study. Mandarin sources searched 2026-12-23, none found.
 **Process in one line:** the posting names a recruiter call, a hiring manager interview, a skills assessment "if applicable" and team interviews, 3 to 4 steps in an order inferred from the posting; time to offer not reported for this role (other Kin roles took 5 days to about 4 weeks [candidate reports only, 2022 and 2024]).
-**Study first:** [Does the AI work? Test sets and graders](../../site/subject.html?id=aieval), [Agents that act, and their limits](../../site/subject.html?id=agents), [A/B tests: design, pitfalls and the readout](../../site/subject.html?id=stats)
+**Study first:** [Does the AI work? Test sets and graders](../../site/subject.html?id=aieval), [Agents that act, and their limits](../../site/subject.html?id=agents), [Voice agents and contact centers](../../site/subject.html?id=ind-voice), [A/B tests: design, pitfalls and the readout](../../site/subject.html?id=stats)
 **Biggest risk:** the skills assessment is promised but not described, and the posting asks for 0 to 2 years with no insurance, Looker or contact-center tools in your record, so ask the recruiter what the assessment is and have a clear answer to "why this level?"
 
 **Closes:** 2027-01-11 (as of 2026-12-23; [1]).

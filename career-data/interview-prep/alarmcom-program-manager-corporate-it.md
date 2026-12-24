@@ -9,7 +9,7 @@
 **Audiences covered:** recruiter-screen, hiring-manager, panel-mixed
 **Evidence strength:** Weak: no candidate report exists for this job or for any program, project or IT role at Alarm.com, though it has posted several such roles; the steps come from Product Manager reports (2023, and a 2025 Product Manager II report that gives the steps but no questions) and about 30 reports for other roles, all read as search summaries.
 **Process in one line:** no program or project role report; the nearest Product Manager loops [candidate reports only]: a phone screen, a call with the hiring manager, a call with a team member, then an onsite of 5 back-to-back interviews in Tysons (2025), or a recruiter call and two interviews with product leaders in about 4 weeks (2023); no test reported.
-**Study first:** [Stakeholders and status reports](../../site/subject.html?id=pm-people), [Risk, issues and change control](../../site/subject.html?id=pm-risk), [Talk to leaders about risk and cost](../../site/subject.html?id=risk)
+**Study first:** [Work tracking tools by name: Jira, Asana, Airtable, Smartsheet, MS Project](../../site/subject.html?id=pm-tools), [Risk, issues and change control](../../site/subject.html?id=pm-risk), [Stakeholders and status reports](../../site/subject.html?id=pm-people)
 **Biggest risk:** no program manager title, certificate, or Jira and Confluence in the CV, judged in a loop that may end with five interviews in a row; bring four delivery stories with numbers and a one-page plan for tracking several Corporate IT projects, and claim no tool you have not used.
 
 Same employer, other card: [Alarm.com, DevOps Engineer (JR106244)](alarmcom-devops-engineer.md), applied the same day.

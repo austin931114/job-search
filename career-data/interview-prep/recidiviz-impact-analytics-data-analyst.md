@@ -9,7 +9,7 @@
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
 **Evidence strength:** Medium: Recidiviz publishes its stages, this job's form names live SQL and pandas coding, and a June 2026 report confirms two live technical rounds; no report covers this exact job or records follow-ups.
 **Process in one line:** a 30-minute people operations call, then a 45-minute technical interview or a take-home with a follow-up (for this job, live SQL and pandas coding), then 3 to 4 video experience interviews; one June 2026 analyst counted seven one-on-one interviews; data analyst hiring averages about 42 days.
-**Study first:** [SQL](../../site/subject.html?id=sql), [Practical code on messy data](../../site/subject.html?id=code-data), [A/B tests: design, pitfalls and the readout](../../site/subject.html?id=stats)
+**Study first:** [SQL](../../site/subject.html?id=sql), [Practical code on messy data](../../site/subject.html?id=code-data), [Time to event: return within a window, and cohorts still in progress](../../site/subject.html?id=time-to-event), [A/B tests: design, pitfalls and the readout](../../site/subject.html?id=stats)
 **Biggest risk:** live coding in SQL and pandas is stated on the form, pandas is not named on your CV, and live coding is your weaker format.
 
 ## The 15-minute version (More important)

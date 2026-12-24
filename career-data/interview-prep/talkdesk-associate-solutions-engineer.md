@@ -9,7 +9,7 @@
 **Audiences covered:** recruiter-screen, hiring-manager, panel-mixed
 **Evidence strength:** Medium: Talkdesk's own hiring page and several solutions engineering reports from 2023 to 2026 agree on the steps and on a demo built on a Talkdesk instance, but every report comes through Glassdoor search summaries, none is for this associate title, and no follow-up depth is recorded.
 **Process in one line:** recruiter, hiring manager and/or team (sometimes a director or VP), then the "Challenge/Panel": a demo you build on a Talkdesk instance for a made-up client and present to a panel, sometimes followed by a sales director; then a verbal and a written offer; 4 weeks to more than 2 months; no coding or online test reported.
-**Study first:** [The mock demo](../../site/subject.html?id=demo), [Discovery: what does the customer need?](../../site/subject.html?id=discovery), [Solutions engineer: the rounds](../../site/subject.html?id=rounds-solutions)
+**Study first:** [The mock demo](../../site/subject.html?id=demo), [Discovery: what does the customer need?](../../site/subject.html?id=discovery), [Voice agents and contact centers](../../site/subject.html?id=ind-voice)
 **Biggest risk:** the panel demo is the main test, and you have not given a sales demo or worked on a contact center platform before.
 
 ## The 15-minute version (More important)

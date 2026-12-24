@@ -9,7 +9,7 @@
 **Audiences covered:** recruiter-screen, hiring-manager, panel-mixed (a final with a senior leader)
 **Evidence strength:** Weak: two or three Glassdoor reports, all read as search summaries and none for an implementation or database role; the only recent one is a 2025 customer care report, since the 2015 and 2011 reports may be one review of a 2011 interview; the rest comes from the posting.
 **Process in one line:** from other ECRS jobs only: an HR or phone screen, a department interview with a director or manager (with job shadowing in 2025), a lunch interview only in a 2011 report, then a final with the CEO in 2025; about 4 to 6 weeks to an offer; no test reported [candidate reports only].
-**Study first:** [Excel](../../site/subject.html?id=excel), [Data quality](../../site/subject.html?id=quality), [CRM data: duplicates, clean records and safe bulk changes](../../site/subject.html?id=crm-data)
+**Study first:** [Excel](../../site/subject.html?id=excel), [Data quality](../../site/subject.html?id=quality), [Retail item data, EDI and sell-through](../../site/subject.html?id=ind-retail)
 **Biggest risk:** With 255 applicants by 2026-12-23 and no retail or point-of-sale work on the CV, a vague answer on item data loses: bring a step-by-step plan for cleaning a supplier file, learn the item data terms in the Missing list, and ask for the pay range in the first call.
 
 ## The 15-minute version (More important)

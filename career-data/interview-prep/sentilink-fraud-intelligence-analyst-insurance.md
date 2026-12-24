@@ -9,7 +9,7 @@
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
 **Evidence strength:** Weak: one FIT Analyst report exists (June 2026, seen as a search summary); the other reports are for engineering, data science, model risk and sales roles.
 **Process in one line:** no published steps; the one FIT report (June 2026) describes long behavioral rounds and a take-home that took the candidate 3 days, about 5 steps in all; other loops ended with founders, such as the CEO and CTO in a May 2026 engineering loop; SentiLink loops average 27 days.
-**Study first:** [Credit and fraud risk](../../site/subject.html?id=credit), [SQL](../../site/subject.html?id=sql), [Take-home work and trial days](../../site/subject.html?id=takehome)
+**Study first:** [Identity fraud and verification checks](../../site/subject.html?id=id-fraud), [Credit and fraud risk](../../site/subject.html?id=credit), [SQL](../../site/subject.html?id=sql), [Take-home work and trial days](../../site/subject.html?id=takehome)
 **Biggest risk:** fraud, identity and insurance are all new to you, in a job judged on fraud calls, and the take-home's content, time limit and AI rule are unknown.
 
 ## The 15-minute version (More important)

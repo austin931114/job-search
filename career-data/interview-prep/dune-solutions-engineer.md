@@ -9,7 +9,7 @@
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed (of the two Dune reports with steps, one starts with a screening call and one describes no recruiters)
 **Evidence strength:** Weak: no candidate report exists for any Dune go-to-market role; the two reports with steps are both apparently for engineering (a software engineer, Oct 2024, and a French-language review, role and date not shown) and were seen only as search summaries, so this card rests mostly on the posting.
 **Process in one line:** two engineering reports show a screening call or none, the engineering lead or manager, technical rounds (pair programming, system design), then a last call with the founders or the CEO or CTO, about three weeks in 2024 [candidate reports only]; for this job, expect the Solutions Engineering Lead and a practical exercise before that last call (inferred).
-**Study first:** [SQL](../../site/subject.html?id=sql), [Warehouses: speed and cost](../../site/subject.html?id=warehouse), [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api)
+**Study first:** [SQL](../../site/subject.html?id=sql), [Crypto: keys, custody and onchain data](../../site/subject.html?id=ind-crypto), [Warehouses: speed and cost](../../site/subject.html?id=warehouse), [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api)
 **Biggest risk:** no report exists for a Dune go-to-market role, and onchain data, a must-have in the posting, is the gap in your CV, so a hands-on DuneSQL or datashare exercise could expose it unless you practice from Dune's docs first.
 
 ## The 15-minute version (More important)

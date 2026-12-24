@@ -9,7 +9,7 @@
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
 **Evidence strength:** Weak: no candidate has reported this loop (the title was first posted 2026-11-30); Honeycomb's engineering leaders describe their take-home and debrief, and 3 Glassdoor summaries cover other roles. Mandarin sources searched 2026-12-23, none found.
 **Process in one line:** no report for this title yet; Honeycomb's engineering pattern is recruiter, hiring manager, a time-boxed take-home or a pull request review, a debrief with two engineers, then a panel or cross-functional round (employer statements, 2025-04 and 2026-07); 4 to 6 steps and about 4 weeks for other roles [candidate reports only].
-**Study first:** [Monitoring, targets and alerts](../../site/subject.html?id=monitoring), [Lead an incident](../../site/subject.html?id=incident), [Agents that act, and their limits](../../site/subject.html?id=agents)
+**Study first:** [Monitoring, targets and alerts](../../site/subject.html?id=monitoring), [OpenTelemetry by hand, sampling and tools by name](../../site/subject.html?id=otel), [Lead an incident](../../site/subject.html?id=incident), [Agents that act, and their limits](../../site/subject.html?id=agents)
 **Biggest risk:** observability depth (tracing, SLOs and sampling) is the core of the posting and only partly in your background, and you have not carried a formal on-call rotation (report 009).
 
 ## The 15-minute version (More important)

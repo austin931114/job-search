@@ -9,7 +9,7 @@
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
 **Evidence strength:** Medium: Coinbase publishes the six steps that non-engineering roles like this one follow (2024 guide, still linked in December 2026), and 2025 Glassdoor reports for operations, analyst and strategy roles (read only as search summaries) and two 2021 Blind threads (read in full) show how the work trial varies and what can follow it, but no candidate report covers this team, so what each round asks is inferred from the posting.
 **Process in one line:** employer guide (2024): application review (about 5% pass), a recruiter screen (possibly run by AI first), a 30-minute reasoning and culture test, up to four 1:1 interviews, a work trial presented to the same panel (its format varies [candidate reports only]), possibly one more interview [candidate reports only], then an offer review; about 60 days on average, about two weeks in two 2025 reports.
-**Study first:** [Take-home work and trial days](../../site/subject.html?id=takehome), [Risk, issues and change control](../../site/subject.html?id=pm-risk), [Scope, schedule and critical path](../../site/subject.html?id=plan)
+**Study first:** [Take-home work and trial days](../../site/subject.html?id=takehome), [Crypto: keys, custody and onchain data](../../site/subject.html?id=ind-crypto), [Risk, issues and change control](../../site/subject.html?id=pm-risk)
 **Biggest risk:** The posting requires working knowledge of institutional custody, which your background lacks, and the work trial will show it; study the Vault and Prime Custody facts on this card and draft one launch readiness plan and one delisting plan before the recruiter call.
 
 ## The 15-minute version (More important)

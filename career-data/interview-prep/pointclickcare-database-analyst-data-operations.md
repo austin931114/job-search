@@ -9,7 +9,7 @@
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
 **Evidence strength:** Weak: the Database Analyst reports are from 2016 to 2017 or undated, the 4 reports from 2025 or 2026 are for other roles, and PointClickCare prints no process for this job.
 **Process in one line:** not published; Database Analyst reports describe an HR phone screen, a SQL test and a hiring manager round on past work, and recent reports for other roles describe 3 to 4 rounds ending with a director or manager talk; Glassdoor estimates about 20 days on average [candidate reports only].
-**Study first:** [SQL](../../site/subject.html?id=sql), [Locks and transactions](../../site/subject.html?id=db-locks), [Moves, upgrades and table changes](../../site/subject.html?id=db-change), [Data quality](../../site/subject.html?id=quality)
+**Study first:** [SQL](../../site/subject.html?id=sql), [Data fixes and database releases: SQL Server, Liquibase, Power BI](../../site/subject.html?id=db-release), [Locks and transactions](../../site/subject.html?id=db-locks), [Data quality](../../site/subject.html?id=quality)
 **Biggest risk:** two required screening questions ask your years writing SQL in Microsoft SQL Server (less than 3, or 3+) and whether you have changed live production data with SQL scripts; your CV names SQL Server at one employer, and the core of the job (transaction-safe production data fixes) is not described in your CV, so a SQL test will decide it (as of 2026-12-23; [1] [2] [20]).
 
 ## The 15-minute version (More important)

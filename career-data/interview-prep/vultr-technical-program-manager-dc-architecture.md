@@ -9,7 +9,7 @@
 **Audiences covered:** recruiter-screen, hiring-manager, panel-mixed
 **Evidence strength:** Weak: three short Glassdoor reports that do not name their roles; the rest rests on the posting, six nearby Vultr postings and report 026.
 **Process in one line:** no published process; the January 2026 Vultr report had four video interviews (recruiter, a peer, the hiring manager, a director) on Zoom or Google Meet, no puzzles, one listed question on a conflict with another engineer, about 2 weeks.
-**Study first:** [Program manager interviews, employer by employer](../../site/subject.html?id=rounds-pm), [Scope, schedule and critical path](../../site/subject.html?id=plan), [Stakeholders and status reports](../../site/subject.html?id=pm-people)
+**Study first:** [Program manager interviews, employer by employer](../../site/subject.html?id=rounds-pm), [Prioritization and intake: RICE, one front door and a capacity budget](../../site/subject.html?id=pm-intake), [Facility data: BMS, SCADA, meters and design phases](../../site/subject.html?id=dc-data)
 **Biggest risk:** the posting's first ideal-candidate line asks for a background in data center architecture and program management, and you have no data center design work; the role sits beside the Director, Data Center Architecture, who will test whether you understand the designs well enough to schedule them.
 
 ## The 15-minute version (More important)

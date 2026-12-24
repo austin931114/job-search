@@ -9,7 +9,7 @@
 **Audiences covered:** recruiter-screen, hiring-manager, panel-mixed
 **Evidence strength:** Medium: Hilton publishes interview tips but no list of steps; 9 Glassdoor reports for Hilton analyst, HR data and intern jobs (3 or 4 from 2025 or 2026), plus at least 3 older reports on the video step for other Hilton jobs, read only as search summaries, none for this title; two Mandarin searches found no post.
 **Process in one line:** application, then possibly a one-way recorded video (some Hilton jobs; 3 to 8 questions; about 3 days to finish in several reports, 7 in one), a recruiter screen, a hiring manager interview, and a data case presented to the wider team: 3 to 4 steps, a few days to several weeks to an offer [candidate reports only, 2016 to 2026; no report for this title]; the posting closes 2027-01-31.
-**Study first:** [Excel](../../site/subject.html?id=excel), [Recorded video and AI interviewers](../../site/subject.html?id=oa-video), [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics)
+**Study first:** [Excel](../../site/subject.html?id=excel), [HR and benefits data: recruiting funnels, headcount plans and enrollment](../../site/subject.html?id=hr-data), [Recorded video and AI interviewers](../../site/subject.html?id=oa-video)
 **Biggest risk:** if a one-way video link comes first, several reports give only about 3 days to finish it, so a missed or unpracticed recording would end the application before any live round [candidate reports only, mostly 2016 to 2023].
 
 ## The 15-minute version (More important)

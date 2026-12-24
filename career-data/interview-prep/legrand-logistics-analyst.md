@@ -9,7 +9,7 @@
 **Audiences covered:** recruiter-screen, hiring-manager, panel-mixed
 **Evidence strength:** Weak: Legrand publishes its general steps (an HR interview, then a manager interview); no report exists for a logistics analyst; 10 Glassdoor reports for other Legrand jobs (3 from 2025 or 2026), read only as search summaries; one Mandarin search found no post.
 **Process in one line:** application, then an HR interview (personality, motivation, values) and a manager interview meant to confirm technical skills, per Legrand's own page; reports for other Legrand jobs add a panel, a case or practical exercise presented on site, or an Excel test (Brazil): 2 to 4 interviews, 2 weeks in three reports and 30 days to 4 months in others [candidate reports only, 2017 to 2026 and undated; no report for this title]; the posting has no end date.
-**Study first:** [Freight cost analysis](../../site/subject.html?id=freight), [Excel](../../site/subject.html?id=excel), [Lead times, stock and freight](../../site/subject.html?id=dc-supply)
+**Study first:** [Freight cost analysis](../../site/subject.html?id=freight), [Excel](../../site/subject.html?id=excel), [Shipment data: TMS records, tracking and returns](../../site/subject.html?id=ship-data)
 **Biggest risk:** the manager interview is meant to confirm technical skills, and you have no transportation job (report 012), so freight vocabulary and a freight savings or variance analysis must be ready before that call.
 
 ## The 15-minute version (More important)

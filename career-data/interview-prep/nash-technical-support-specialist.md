@@ -9,7 +9,7 @@
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech
 **Evidence strength:** Weak: no candidate report for a Nash support role was found, only one 1point3acres post for a backend engineer (late 2025) whose round details need a sign-in, and Nash publishes no interview steps; the posting and Nash's developer documentation describe the work in detail. Zhihu and Xiaohongshu searched 2026-12-23, none found.
 **Process in one line:** not reported for any Nash support role; expect a recruiter screen, a technical interview, a ticket or incident exercise and a final interview, about 4 rounds [inferred from JD]; a backend engineer reported video interviews with coding, system design and a take-home [candidate reports only, late 2025]; time to offer not reported.
-**Study first:** [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api), [An API call fails, or is slow](../../site/subject.html?id=api-fault), [HTTP: methods, headers and status codes](../../site/subject.html?id=http)
+**Study first:** [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api), [An API call fails, or is slow](../../site/subject.html?id=api-fault), [Last-mile delivery platforms](../../site/subject.html?id=last-mile)
 **Biggest risk:** no job titled technical support, and Datadog and ticketing tools are not in your record (report 085), with no candidate report to show how Nash tests support skills.
 
 ## The 15-minute version (More important)

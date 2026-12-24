@@ -9,7 +9,7 @@
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
 **Evidence strength:** Weak: Glassdoor holds only 7 interview ratings for American Forests, read as search summaries; three reports are from 2025, but none is for a data or technology role, and the careers page lists no steps.
 **Process in one line:** A screen of about 30 minutes with a recruiter or HR, then about a week later an interview with the hiring manager and a colleague [candidate reports only]; a practical exercise and a final talk with leadership may follow (inferred); time to offer not reported.
-**Study first:** [Data modeling](../../site/subject.html?id=model), [Why this job, and why them?](../../site/subject.html?id=why), [Tell me about yourself](../../site/subject.html?id=hire-intro)
+**Study first:** [Data modeling](../../site/subject.html?id=model), [Grants and program evaluation: reports, allocations and outcomes](../../site/subject.html?id=ind-grants), [Why this job, and why them?](../../site/subject.html?id=why), [Tell me about yourself](../../site/subject.html?id=hire-intro)
 **Biggest risk:** Airtable, the main tool, is not on your CV and 263 people had applied by 2026-12-23, so do a short Airtable tutorial now and bring a sketch of a base for agreements and tree allocations to the first call.
 
 ## The 15-minute version (More important)

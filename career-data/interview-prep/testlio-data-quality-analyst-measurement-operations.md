@@ -9,7 +9,7 @@
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
 **Evidence strength:** Medium: Testlio prints its six steps and "3-4 weeks" in the posting, but its about 10 candidate reports (2 from 2025 or 2026) are for testing, engineering and management roles, none for analytics QA.
 **Process in one line:** printed in the posting: application, recruiter interview, hiring manager interview, stakeholder interview, reference checks, then offer and background check, which "typically takes 3-4 weeks"; no test is listed for this role, though two 2025 reports for other Testlio roles had online tests before the interviews.
-**Study first:** [Data quality](../../site/subject.html?id=quality), [The browser: cookies, CORS and developer tools](../../site/subject.html?id=browser), [HTTP: methods, headers and status codes](../../site/subject.html?id=http), [TLS and certificates](../../site/subject.html?id=tls)
+**Study first:** [Proxy and SDK debugging on web and mobile](../../site/subject.html?id=proxy-debug), [Analytics event tracking: the tracking plan and proving each event fires](../../site/subject.html?id=events), [Data quality](../../site/subject.html?id=quality), [The browser: cookies, CORS and developer tools](../../site/subject.html?id=browser)
 **Biggest risk:** this is an hourly contractor seat in a candidate pool, not a salaried job: weekly pay through PayPal or Payoneer, your own taxes, no benefits, your own MacBook and test device, through 2027-12-31, with pay not posted, so it may not meet your $80,000 salaried floor at all (as of 2026-12-23; [1] [2]).
 
 ## The 15-minute version (More important)

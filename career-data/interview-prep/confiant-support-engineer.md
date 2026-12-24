@@ -9,7 +9,7 @@
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
 **Evidence strength:** Weak: no published process and no named values, and the only three candidate reports are Glassdoor snippets for engineering roles (2023 to 2025), none for support; a second search in English and Mandarin on 2026-12-23 found nothing more.
 **Process in one line:** no report covers a Confiant support role, so every step is inferred from the posting: a recruiter screen, a hiring manager from Customer Operations, a practical investigation (a redirect, a HAR file, ad markup), a written update, a product demo or whiteboard, perhaps a talk with Security (inferred); engineering reports give about four weeks to six months, with no offer in any of them [candidate reports only].
-**Study first:** [Ad tech: the auction, the impression and two counts that disagree](../../site/subject.html?id=adtech), [Ad tech: fees, privacy signals and the Google case](../../site/subject.html?id=ind-ad), [The browser: cookies, CORS and developer tools](../../site/subject.html?id=browser)
+**Study first:** [Ad tech: the auction, the impression and two counts that disagree](../../site/subject.html?id=adtech), [The browser: cookies, CORS and developer tools](../../site/subject.html?id=browser), [Proxy and SDK debugging on web and mobile](../../site/subject.html?id=proxy-debug), [Ad tech: fees, privacy signals and the Google case](../../site/subject.html?id=ind-ad)
 **Biggest risk:** ad operations or ad tech experience is required and missing from your CV: learn how a header-bidding auction and a forced redirect work, practice one HAR walkthrough in Chrome DevTools, and say plainly that ad tech is new to you.
 
 ## The 15-minute version (More important)

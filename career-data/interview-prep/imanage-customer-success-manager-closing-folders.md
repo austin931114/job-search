@@ -9,7 +9,7 @@
 **Audiences covered:** recruiter-screen, hiring-manager, panel-mixed
 **Evidence strength:** Weak: no iManage customer success manager interview is reported, and the one Customer Success Engineer report adds little beyond its stages and 180 days; the steps come from 2025 and 2026 reports for support, intern and project roles, and the values from iManage's own post on interviewing.
 **Process in one line:** likely a recruiter or HR screen, the hiring manager, one or two team interviews, sometimes a department head; about 3 to 5 short video rounds over 3 to 5 weeks (company average 24 days).
-**Study first:** [Onboarding and customer success](../../site/subject.html?id=onboarding), [The mock demo](../../site/subject.html?id=demo), [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories)
+**Study first:** [Customer training: run a session, build a program, prove adoption](../../site/subject.html?id=training), [Onboarding and customer success](../../site/subject.html?id=onboarding), [The mock demo](../../site/subject.html?id=demo)
 **Biggest risk:** the job needs Pacific hours and you work on Eastern time, so the screen may end early unless you offer a fixed window of Pacific hours.
 
 ## The 15-minute version (More important)

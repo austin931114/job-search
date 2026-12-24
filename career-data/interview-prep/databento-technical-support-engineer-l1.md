@@ -9,7 +9,7 @@
 **Audiences covered:** hiring-manager, peer-tech, panel-mixed (all inferred from the FAQ and the posting; the FAQ names a behavioral interview of about an hour); a recruiter screen is not described, and Databento says it uses no external recruiters ([3])
 **Evidence strength:** Weak: Databento publishes its steps in an applicant FAQ (first published 2023-10-01, last changed 2026-06-05), but no candidate report from 2025 or 2026 exists for any Databento role and none exists for support; the 3 reports (2023 and undated) were read as search summaries.
 **Process in one line:** employer FAQ (last changed 2026-06-05): a human reviews the application, then 3 to 4 video rounds of 30 to 60 minutes, among them a behavioral hour and probably a live technical round (inferred); a take-home only in some roles; 2 references near the offer; about 3 to 4 weeks in all.
-**Study first:** [How to search for a fault, out loud](../../site/subject.html?id=method), [An API call fails, or is slow](../../site/subject.html?id=api-fault), [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api)
+**Study first:** [How to search for a fault, out loud](../../site/subject.html?id=method), [An API call fails, or is slow](../../site/subject.html?id=api-fault), [Order books and market data](../../site/subject.html?id=ind-market)
 **Biggest risk:** the posting strongly prefers experience with Databento's API and market data, and you have neither, so learn the schemas, symbology and API limits from the docs before the first call and give the honest answer in the 15-minute version.
 
 ## The 15-minute version (More important)

@@ -420,7 +420,10 @@
 
     { id: "distros", group: "ec2", imp: "more", title: "Amazon Linux or Ubuntu: what matters",
       terms: ["systemd", "package-manager", "ssh-permission-denied", "selinux", "apparmor", "journald"],
+      why: "More important: a Canonical applicant (posted in 2025) had to repair a faulty Ubuntu server on AWS, and 13 of 32 saved postings name Linux. Amazon Linux 2 reached its end of support in June 2026, so customers who move to 2023 meet these differences.",
       what: "Both use the Linux kernel and systemd, so most commands are the same. The differences that cause support cases are the names, the package tools and the default settings.",
+      short: "Most commands are the same, because both use systemd. The differences that cause trouble are names and defaults: the login user is `ec2-user` or `ubuntu`, the package tool `dnf` or `apt`, the SSH service `sshd` or `ssh`, and the security layer SELinux or AppArmor. Amazon Linux 2023 also has no cron and no `/var/log/messages` by default. So I first ask for `cat /etc/os-release`.",
+      points: ["Both use systemd, so `systemctl` and `journalctl` work on both.", "The login user is `ec2-user` on Amazon Linux and `ubuntu` on Ubuntu, so a wrong name gives a publickey error.", "The package tools are `dnf` and `apt`, and the SSH service is `sshd` or `ssh`.", "The extra security layer is SELinux on Amazon Linux and AppArmor on Ubuntu.", "Amazon Linux 2023 has no cron and no `/var/log/messages` by default, so ask for `cat /etc/os-release` first."],
       table: { head: ["What", "Amazon Linux 2023", "Ubuntu 24.04 and 26.04"], rows: [
         ["Login user", "`ec2-user` [[ec2-connecting]]", "`ubuntu` [[ec2-connecting]]"],
         ["Packages", "`dnf` and `rpm` [[al-pkg]]", "`apt` and `dpkg` [[u-pkg]]"],
@@ -459,7 +462,10 @@
     // ------------------------------------------------------------ containers
     { id: "container", group: "box", imp: "more", title: "What a container really is",
       terms: ["linux-namespace", "cgroup", "kernel", "hypervisor", "container-image", "docker-volume"],
+      why: "More important: an undated question page for Amazon's Cloud Support Engineer II asks how containers compare with virtual machines and how the kernel keeps them apart. A New Relic support report (2025), read only as a search snippet, asks what Docker does, and 8 of 32 saved postings name Docker or containers.",
       what: "A container is a normal Linux process that the kernel keeps apart from the others. Namespaces limit what it can see (processes, network, files), and cgroups limit how much memory and CPU it can use. [[m-namespaces m-cgroups d-overview]]",
+      short: "A virtual machine is a whole computer in software, with its own operating system and kernel. A container is much lighter: it's a normal process on the host with two kinds of limits. Namespaces are like walls, so it sees only its own files, network and process list, and cgroups are like a budget for memory and CPU. It shares the host's kernel, which is why it starts fast.",
+      points: ["A virtual machine has its own operating system and kernel, and a container is a normal process that shares the host's kernel.", "Namespaces are like walls: the process sees only its own files, network and process list.", "Cgroups are like a budget for memory and CPU.", "Because the kernel is shared, a container starts fast, but an image for one CPU type does not run on another.", "It lives only as long as its main process, and files inside it are lost when it is removed, unless they are on a volume."],
       breaks: [
         "The container uses the kernel of the host. An image for another CPU type fails with `exec format error`. [[d-multiplat m-execve]]",
         "By default a container has no memory limit. One container can use up the memory of the whole host. [[d-resource]]",
@@ -500,7 +506,10 @@
 
     { id: "exits", group: "box", imp: "more", title: "Why a container exits: ps, logs, exec",
       terms: ["exit-status", "sigkill", "oomkilled", "restart-policy", "dockerfile", "environment-variable"],
+      why: "More important: a PwC DevOps interview (2025) asked what you do when a container starts and exits at once, a prep site's list for Amazon cloud support has seven containers of which two stop, and a 2026 prep guide lists exit code 137 among the questions Google SRE candidates reported.",
       what: "A container runs only as long as its main process runs. When this process ends, the container exits, and the exit code tells you how. [[d-run]]",
+      short: "Three things in order: `docker ps -a` for the exit code, `docker logs` for the last lines, and `docker inspect` for the settings. The code gives the direction: 0 means the command finished, 1 is an error in the app, 127 means the start command wasn't found, and 137 means it was killed, often for memory. If the logs are empty, I start the image with a shell and run the command by hand.",
+      points: ["`docker ps -a` shows the exit code.", "`docker logs` shows the last lines, also after the container stopped.", "`docker inspect` shows the settings and if it was killed for memory.", "The code gives the direction: 0 finished, 1 an error in the app, 127 command not found, 137 killed.", "If the logs are empty, start the same image with a shell and run the start command by hand."],
       table: { head: ["Exit code", "Meaning", "Look at"], rows: [
         ["0", "The command finished normally. Maybe it was never a long-running service", "The start command"],
         ["1 or another small number", "The app stopped with its own error [[d-run]]", "`docker logs`"],

@@ -9,7 +9,7 @@
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
 **Evidence strength:** Weak: search summaries show only software, machine learning and product loops; the one IT report (IT Specialist, 2025) could not be re-read (blocked), and Torc's only published process page dates from 2019.
 **Process in one line:** Torc's 2019 page (an older source) lists a recruiter phone screen, a technical stage that depends on the role, then on-site or Zoom interviews with team leads; a 2025 IT Specialist report (not re-read: blocked) had a recruiter video call, a one-hour hiring manager talk and two one-hour IT team interviews; about 3 to 4 rounds over 2 to 5 weeks [candidate reports only]; expect nothing before January (the application records say Torc is closed December 24 to January 3).
-**Study first:** [Connect two systems](../../site/subject.html?id=design-connect), [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api), [How sign-in works: Google login, company login and tokens](../../site/subject.html?id=signin)
+**Study first:** [Access lifecycle: joiners, movers and leavers](../../site/subject.html?id=access-life), [Connect two systems](../../site/subject.html?id=design-connect), [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api)
 **Biggest risk:** HR, finance, CRM and identity system integrations and Ansible are core duties not on your CV, and a coding assessment of unknown format is possible.
 
 ## The 15-minute version (More important)
