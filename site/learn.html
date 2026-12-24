@@ -11,15 +11,11 @@
 <style>
 /* interview.css lets the top bar scroll away. Here it stays. */
 header.top { position: sticky; }
-/* style.css hangs the arrow of a closed part in an indent. In a row of ui.css the indent would cut the text. */
-#learn details.fold { margin: 0; }
-#learn details.fold > summary { margin: 0; padding: 0; text-indent: 0; }
-#learn .asks summary { margin: 0; padding: 0.6rem 0; text-indent: 0; }
 #learn h1:focus, #learn .answer:focus { outline: none; }
 #learn .all { margin: 0 0 1.25rem; }
 #learn > .btn.big { margin-bottom: 1.5rem; }
 #learn > .howto { margin: -1rem 0 0.75rem; }
-.stepline .back { min-width: 0; max-width: 62%; text-decoration: none; }
+.stepline .back { min-width: 0; max-width: 62%; }
 .stepline .back::before { flex: none; }
 .stepline .back span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
@@ -34,8 +30,7 @@ header.top { position: sticky; }
 .ways ul { margin: 0 0 0.75rem; padding-left: 1.2rem; }
 .ways li { margin: 0.35rem 0; }
 
-/* Its answer. A line above it says when it is only a sample or a frame. */
-.answer .kind { margin: 0 0 0.35rem; font-size: 0.94rem; font-weight: 600; color: var(--warn); }
+/* Its answer */
 .answer .trap b { color: inherit; margin-right: 0; }
 .answer .trap b.name { display: block; color: var(--warn); margin: 0 0 0.15rem; }
 .answer .trap p { margin: 0; }
@@ -53,7 +48,7 @@ header.top { position: sticky; }
 .answer details.fold > .in > :last-child { margin-bottom: 0; }
 .asks details { margin: 0; }
 .asks details + details { border-top: 1px solid var(--hair); }
-.asks details > summary { display: flex; align-items: center; gap: 0.6rem; min-height: 44px; font-weight: 500; line-height: 1.4; }
+.asks details > summary { display: flex; align-items: center; gap: 0.6rem; min-height: 44px; margin: 0; padding: 0.6rem 0; text-indent: 0; font-weight: 500; line-height: 1.4; }
 .asks summary::before { flex: none; margin: 0; transform: rotate(-45deg); }
 .asks details[open] > summary::before { transform: rotate(45deg); }
 .asks .a { margin: 0 0 0.9rem 1.05rem; }
@@ -80,16 +75,7 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
 .again-say p { margin: 0; font-size: 1.15rem; font-weight: 600; line-height: 1.4; }
 
 /* The lists of the first and the last screen */
-#learn .rows2 b { font-weight: 500; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
-#learn .rows2 .ny { color: var(--warn); font-weight: 600; }
-#learn .rows2 .ok { color: var(--good); font-weight: 600; }
-#learn .rows2 small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-#learn .rows2 .tick { display: grid; place-items: center; font-size: 0.78rem; font-weight: 600; color: var(--muted); }
-#learn .rows2 .done .tick { font-size: 0; }
-#learn .rows2 .done .tick::after { margin: 0 0 3px; }
-#learn .rows2 .again .tick { border-color: var(--warn); color: var(--warn); }
-#learn .rows2 .act { color: var(--accent); font-weight: 600; }
-#learn .rest .rows2 { margin: 0; box-shadow: none; border: 1px solid var(--hair); }
+.rest .rows2 { margin: 0; box-shadow: none; border: 1px solid var(--hair); }
 .rest details.fold details.fold > summary { font-weight: 500; }
 .last h2.not, .rest h2 { font-size: 1.05rem; margin: 0 0 0.5rem; }
 .rest { border-bottom: 1px solid var(--hair); margin: 1.75rem 0 0.5rem; }
@@ -247,7 +233,7 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
     return '<li class="' + (s === 'got' ? 'done' : s === 'again' ? 'again' : '') + '">' + '<a href="' + esc(to(r, i)) + '" data-go="' + i + '"' + (last ? ' data-back="1"' : '') + '><span class="tick"' + (s === 'got' ? ' role="img" aria-label="Got it"' : '') + '>' + (i + 1) + '</span><span class="t"><b>' + esc(q.ask) + '</b>' + (small ? '<small>' + small + '</small>' : '') + '</span>' +
       (last && !better[ref] ? '<span class="m act">Again</span>' : '') + '</a></li>';
   }
-  function rows(list) { return '<ol class="rows2">' + list.join('') + '</ol>'; }
+  function rows(list) { return '<ol class="rows2 long">' + list.join('') + '</ol>'; }
   function next(head, line, href, word) { return '<section class="nextup"><p class="eyebrow">Next</p><h2>' + head + '</h2><p>' + line + '</p>' + link(href, word || 'Start', 'btn primary big') + '</section>'; }
   function about(name) { return /^[^\s:]+$/.test(name) ? 'about ' + esc(name) : 'about this topic'; }
   // The first question that is not answered yet, else the first one rated Not yet, else -1.
@@ -487,13 +473,16 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
   // answer(q, depth, test): the answer, and what its closed parts hold when they are opened. test: it's for a written test.
   function answer(q, depth, test) {
     var deep = depth === 'deep', d = deepParts(q), t = q.trap.concat(d.traps), chart = q.chart || '', l = layout(d.parts, deep ? 57 - tall(chart) : 24), name = q.trapName || 'Common mistake', fill = { chart: chart }, pts = q.points.concat(d.points), some = deep ? pts.length : few(q, t[0], 1 + !!chart + !!q.next.length + !!q.src.length + !!(q.sources || q.media));
+    // A deep dive shows the full answer only, when it has the words of the short one and not much more.
+    var full = deep && l.open && d.parts[0].name === 'The full answer' && plainWords(d.parts[0].html).split(' ').length < 1.9 * plainWords(q.short).split(' ').length && repeats(q.short, [d.parts[0].html], 0.8) && d.parts.shift().html;
+    if (full) l = layout(d.parts, 57 - tall(chart));
     var story = d.stories || (split(window.PLANS && window.PLANS.storyGroups).indexOf((M.groupOf(q.topic) || {}).id) >= 0 && /class="(own|blank)"/.test(q.deep));
     fill.next = asks(d.next);
     function list(name, l) { return l.length ? '<h2>' + name + '</h2><ul class="pts">' + l.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' : ''; }
     fill.detail = list('More key points', pts.slice(some)) + trapHtml(name, t.slice(deep ? 2 : 1)) + (!deep && l.open ? '<div class="deep">' + l.open + '</div>' : '') + l.rest.map(function (p) { return fold(p.name || 'Read on', '', p.html); }).join('');
     fill.asked = reported(q);
     fill.sources = (q.media || '') + (q.sources ? (q.media ? '<h3>Sources</h3>' : '') + q.sources : '');
-    var html = (KIND[q.shortKind] ? '<p class="kind">' + KIND[q.shortKind] + '</p>' : '') + '<p class="lead">' + q.short + '</p>' + (deep ? chart : '') + (deep && l.open ? '<div class="deep">' + l.open + '</div>' : '') + list('Key points', pts.slice(0, some)) +
+    var html = (KIND[q.shortKind] ? '<p class="kind">' + KIND[q.shortKind] + '</p>' : '') + (full ? full.replace(/<p>/g, '<p class="lead">') : '<p class="lead">' + q.short + '</p>') + (deep ? chart : '') + (deep && l.open ? '<div class="deep">' + l.open + '</div>' : '') + list('Key points', pts.slice(0, some)) +
       (!deep && chart ? later('See it as a picture', '', 'chart') : '') + trapHtml(name, t.slice(0, deep ? 2 : 1)) +
       (q.next.length ? later('They may ask next', plural(q.next.length, 'question'), 'next') : '') + (fill.detail ? later('More detail', '', 'detail') : '') +
       (q.src.length ? later('Where this was asked', q.n ? plural(q.n, 'report') : '', 'asked') : '') + (fill.sources ? later(q.media ? (q.sources ? 'Sources and videos' : 'Videos and reading') : 'Sources', '', 'sources') : '') +

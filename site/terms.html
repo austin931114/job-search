@@ -21,7 +21,6 @@ main h1:focus, main h2:focus { outline: none; }
 .under { margin: 0 0 0.6rem; color: var(--muted); font-size: 0.92rem; }
 .quiet { min-height: 44px; padding: 0; border: 0; background: none; box-shadow: none; color: var(--accent); font: inherit; font-size: 0.95rem; cursor: pointer; }
 .words { margin: 0 0 0.75rem; }
-.words li { margin: 0; max-width: none; }
 .words details { margin: 0; }
 .words summary { display: flex; align-items: flex-start; gap: 0.8rem; min-height: 60px; margin: 0; padding: 0.65rem 1.1rem; text-indent: 0; font-weight: 400; cursor: pointer; }
 .words summary::before { content: ""; flex: none; width: 0.5em; height: 0.5em; margin: 0.45em 0 0; border: 0; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(-45deg); }
@@ -52,8 +51,6 @@ main h1:focus, main h2:focus { outline: none; }
 .tools .btn { min-height: 44px; }
 .tools .btn[aria-pressed="true"] { border-color: var(--warn); background: var(--warn-soft); color: var(--warn); }
 .body details.fold { margin: 1rem 0 0; }
-details.fold { margin: 0; }
-details.fold > summary { margin: 0; padding: 0; text-indent: 0; }
 .fold .tale { margin: 0 0 1rem; }
 .fold .words { margin: 0; }
 .q .full { margin: -0.5rem 0 0.75rem; color: var(--muted); }

@@ -13,9 +13,7 @@
 #all h2 { margin: 0 0 0.6rem; font-size: 1.15rem; }
 #all h2 small { display: block; margin-top: 0.1rem; font-size: 0.9rem; font-weight: 400; color: var(--muted); }
 #all .rows2 { margin: 0; }
-#all .rows2 li { max-width: none; margin: 0; }
 #all .rows2 li > a { min-height: 56px; }
-#all .rows2 .tick { border-color: var(--good); background: var(--good); }
 .quiet { display: inline-flex; align-items: center; min-height: 44px; margin: 0.25rem 0 0.5rem; padding: 0; border: 0; background: none; color: var(--accent); font: inherit; cursor: pointer; }
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; align-items: start; margin-bottom: 0.5rem; }
 .groups { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
@@ -63,7 +61,7 @@
   // One topic: its name, how many questions, and "2 of 4" or a tick for the ones that you know.
   function row(id, short) {
     var t = A.topic(id), n = t.core.length, got = t.core.filter(function (r) { return A.state(r) === 'got'; }).length;
-    return '<li><a href="' + esc(A.href.learn({ topic: id })) + '"><span class="t"><b>' + esc(short ? t.name.replace(/^Employer market: /, '') : t.name) + '</b><small>' + many(n) + '</small></span>' +
+    return '<li' + (got && got === n ? ' class="done"' : '') + '><a href="' + esc(A.href.learn({ topic: id })) + '"><span class="t"><b>' + esc(short ? t.name.replace(/^Employer market: /, '') : t.name) + '</b><small>' + many(n) + '</small></span>' +
       (got && got === n ? '<span class="tick" role="img" aria-label="You know all of them"></span>' : got ? '<span class="m">' + got + ' of ' + n + '</span>' : '') + '</a></li>';
   }
   function columns(ids, make, cls, tag) {

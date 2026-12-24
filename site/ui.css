@@ -8,7 +8,7 @@ main.one > .lead { color: var(--muted); margin: 0 0 1.25rem; }
 
 /* Where am I: the way back, "Question 2 of 5", one segment for each question */
 .stepline { display: flex; align-items: center; gap: 0.5rem 1rem; flex-wrap: wrap; font-size: 0.92rem; color: var(--muted); margin: 0 0 1rem; }
-.stepline .back { display: inline-flex; align-items: center; min-height: 44px; }
+.stepline .back { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
 .stepline .back { max-width: 60%; }
 .stepline .back::before { content: ""; width: 0.55em; height: 0.55em; margin-right: 0.45em; border-left: 2px solid; border-bottom: 2px solid; transform: rotate(45deg); }
 .stepline .where { margin-left: auto; font-weight: 600; color: var(--text); }
@@ -34,10 +34,12 @@ main.one > .lead { color: var(--muted); margin: 0 0 1.25rem; }
 .answer .pts li { margin: 0.4rem 0; line-height: 1.5; }
 .answer .trap { background: var(--warn-soft); border-radius: var(--radius-sm); padding: 0.8rem 1rem; margin: 0 0 1.25rem; line-height: 1.5; }
 .answer .trap b { color: var(--warn); margin-right: 0.35rem; }
+/* A line above the answer: it is only a sample, or a frame with blanks. */
+.answer .kind { margin: 0 0 0.35rem; font-size: 0.94rem; font-weight: 600; color: var(--warn); }
 
-/* A part that stays closed until it is wanted */
+/* A part that stays closed until it is wanted. Every page: no margin, padding or indent of its own is needed. */
 details.fold { margin: 0; border-top: 1px solid var(--hair); }
-details.fold > summary { display: flex; align-items: center; gap: 0.6rem; min-height: 52px; margin: 0; padding: 0; text-indent: 0; cursor: pointer; font-weight: 600; list-style: none; }
+details.fold > summary { display: flex; align-items: center; gap: 0.6rem; min-height: 52px; margin: 0; padding: 0.45rem 0; text-indent: 0; line-height: 1.35; cursor: pointer; font-weight: 600; list-style: none; }
 details.fold > summary::-webkit-details-marker { display: none; }
 details.fold > summary::before { content: ""; flex: none; width: 0.5em; height: 0.5em; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(-45deg); transition: transform 0.15s var(--ease-out); }
 details.fold[open] > summary::before { transform: rotate(45deg); }
@@ -54,7 +56,8 @@ details.fold > :not(summary) { margin-bottom: 1rem; }
 .nextup p { margin: 0 0 1rem; color: var(--muted); }
 .nextup .eyebrow { margin: 0; font-size: 0.82rem; font-weight: 600; color: var(--accent); }
 
-/* A list of things to open */
+/* A list of things to open. The tick can hold a number. States: li.now, li.done, li.again, and in the text .ok (Got it), .ny (Not yet)
+   and .act (what a tap does). .rows2.long: whole questions, so they are lighter and end after 4 lines. */
 .rows2 { list-style: none; margin: 0 0 1.5rem; padding: 0; background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
 .rows2 li { margin: 0; max-width: none; }
 .rows2 li + li { border-top: 1px solid var(--hair); }
@@ -64,10 +67,15 @@ details.fold > :not(summary) { margin-bottom: 1rem; }
 .rows2 .t b { display: block; font-weight: 600; overflow-wrap: anywhere; }
 .rows2 .t small { display: block; color: var(--muted); font-size: 0.88rem; margin-top: 0.1rem; }
 .rows2 .m { color: var(--muted); font-size: 0.88rem; white-space: nowrap; }
-.rows2 .tick { flex: none; width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--hair-strong); }
+.rows2.long .t b { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; font-weight: 500; }
+.rows2 .ok { color: var(--good); font-weight: 600; }
+.rows2 .ny { color: var(--warn); font-weight: 600; }
+.rows2 .act { color: var(--accent); font-weight: 600; }
+.rows2 .tick { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--hair-strong); color: var(--muted); font-size: 0.78rem; font-weight: 600; }
 .rows2 .now .tick { border-color: var(--accent); }
-.rows2 .done .tick { border-color: var(--good); background: var(--good); }
-.rows2 .done .tick::after { content: ""; display: block; width: 6px; height: 11px; margin: 2px auto 0; border-right: 2.5px solid #fff; border-bottom: 2.5px solid #fff; transform: rotate(45deg); }
+.rows2 .again .tick { border-color: var(--warn); color: var(--warn); }
+.rows2 .done .tick { border-color: var(--good); background: var(--good); font-size: 0; }
+.rows2 .done .tick::after { content: ""; display: block; width: 6px; height: 11px; margin: 0 0 3px; border-right: 2.5px solid #fff; border-bottom: 2.5px solid #fff; transform: rotate(45deg); }
 
 /* Choices in a row that wraps */
 .pick { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 1.1rem; }

@@ -276,6 +276,13 @@ function visible(html) {
       return values.length === 2 && values.every((v) => /#[0-9a-f]{6}$/.test(v)) && !/backdrop-filter:(?!none)/.test(r.replace(/:\s+/g, ':')); };
     check('no text shows through the bar at the bottom, in light and in dark mode', solid(rule(ui, '\n.dock')), rule(ui, '\n.dock'));
     check('nor through the bar at the top', solid(rule(fs.readFileSync(path.join(SITE, 'common.js'), 'utf8').replace(/' \+\s*'/g, ''), "'header.top")));
+    // Closed parts and rows get their look from ui.css alone. A copy in a page beats its other rules, such as the space after the picture.
+    const styles = (f) => ((/<style>([\s\S]*?)<\/style>/.exec(fs.readFileSync(path.join(SITE, f), 'utf8')) || [])[1] || '').replace(/\/\*[\s\S]*?\*\//g, '');
+    const copies = ['learn.html', 'terms.html', 'topics.html'].map((f) => [f, (styles(f).match(/^[^{}]*\{[^}]*\}/gm) || []).filter((r) => /^(#\w+ )?(details\.fold( > summary)?|\.rows2 (li|\.tick|\.ok|\.ny|\.act)|\.answer \.kind) \{/.test(r.trim()))]).filter((x) => x[1].length);
+    check('the questions, the topics and the words have no copy of the rules for closed parts, rows and samples', !copies.length, JSON.stringify(copies));
+    const fold = rule(ui, '\ndetails.fold > summary');
+    check('and these set the margin, the padding and the indent of a closed part themselves', /margin:\s*0;/.test(fold) && /padding:\s*[\d.]+rem 0;/.test(fold) && /text-indent:\s*0;/.test(fold) && /\.answer \.kind \{/.test(ui) && /\.rows2 \.again \.tick \{/.test(ui), fold);
+    check('the box "Common mistake" keeps its distance from the picture row above it', /\.answer details\[data-fill="chart"\] \{[^}]*margin: 0 0 1\.25rem/.test(styles('learn.html')) && /margin:\s*0 0 1\.25rem/.test(rule(ui, '\n.answer .trap')));
   }
 
   console.log('\n' + pass + ' passed, ' + fail + ' failed');
