@@ -12,6 +12,7 @@
 //     key   the one point that matters most: thick border and bold text. In a sequence, the one Note is that point
 //     good  where it works, bad  where it stops, dim  what is only there for the picture
 //   A row of a table is written as Mermaid wants it, "int trip_id PK". The picture shows its key and its name, not its type.
+// The folder "To check" beside the sources holds drafts that no second reader has finished. They are not drawn for the site.
 // The limits are in LIMIT below. A chart that breaks one is named, and the site gets no chart until all of them are fine.
 import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import vm from 'node:vm';
 import { createRequire } from 'node:module'; import { fileURLToPath } from 'node:url';
