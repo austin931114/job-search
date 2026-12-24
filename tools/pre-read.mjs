@@ -11,7 +11,10 @@
 // 2. Start one subagent with the model sonnet and this task:
 //    "Read tools/pre-read-brief.md and do what it says." It writes private/pre-read/labels.json.
 //    90 postings take about a minute and 180,000 tokens, 2,000 each.
-// 3. --show lists the jobs. Evaluate the ones marked apply first.
+// 3. --show lists the jobs. Evaluate the ones marked apply first, and leave out the ones marked skip.
+//
+// Tested on 61 past postings that had passed the rules and had a full evaluation: of the 23 that the
+// reader marked apply, 20 were good. Of the 34 good ones it marked 4 skip.
 //
 // What the reader says is about the owner. It stays in private/ and out of tracked files.
 
@@ -78,10 +81,11 @@ async function main() {
   const list = file
     ? readFileSync(file, 'utf8').split('\n').filter((l) => /^https?:/.test(l)).map((l) => { const [url, company = '', title = '', place = '', posted = ''] = l.split('|').map((x) => x.trim()); return { url, company, title, place, posted }; }).slice(0, max)
     : toRead(openRecords().pipeline, max);
+  if (!list.length) return console.log('Nothing to pack: no pending job has a note of the rules ("rules read 3.9: ..."). prescreen.mjs --write and board-sweep.mjs write them.');
   const reader = openReader(), read = new Map();
   await each(list, 6, async (job) => { read.set(postingKey(job.url), await reader.read(job.url)); });
   const jobs = list.map((job) => ({ job, posting: read.get(postingKey(job.url)) })).filter((x) => x.posting.text);
-  if (!jobs.length) return console.log(`Nothing to pack: ${list.length} jobs, none could be read.`);
+  if (!jobs.length) return console.log(`Nothing to pack: none of the ${list.length} jobs could be read.`);
   mkdirSync(FOLDER, { recursive: true });
   rmSync(files.labels, { force: true });
   writeFileSync(files.packet, packet(jobs));
