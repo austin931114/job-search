@@ -311,7 +311,7 @@
         "Slow without errors often means TCP is repairing losses.",
         "Watch retransmissions and the round-trip time.",
         "Network Flow Monitor or a tcpdump capture shows them.",
-        "A small window means the receiving app is slow.",
+        "A small window can mean the receiving app is slow.",
         "A long path slows one connection even on a clean line."
       ],
       s: "rfc-9293 man-ss man-tcpdump vpc-nat-gateway-troubleshooting amazoncloudwatch-monitoring-cloudwatch-networkflowmonitor-what-is-networkflowmonitor"
@@ -338,7 +338,7 @@
         "**The server listens.** A program opens a socket on a known port, such as 443, and waits. `ss -ltn` lists these listening ports. [[man-ss man-listen]]",
         "**The client takes a temporary port.** The kernel picks a free one from its local range. On Linux, `net.ipv4.ip_local_port_range` sets it, 32768 to 60999 by default. [[man-ipsysctl]]",
         "**Four numbers name the connection:** the client's address and port, and the server's address and port. So many clients, and many tabs of one client, can use port 443 at the same time. [[rfc-9293]]",
-        "**The reply reverses them.** It goes from port 443 back to the client's temporary port. A security group matches it to the open connection. A network ACL needs an allow rule for that port range, or its last rule, which has no number, denies it. [[ec2-security-group-connection-tracking vpc-custom-network-acl]]"
+        "**The reply reverses them.** It goes from port 443 back to the client's temporary port. A security group matches it to the open connection. A network ACL needs an allow rule for that port range, or its last rule, numbered with an asterisk, denies it. [[ec2-security-group-connection-tracking vpc-custom-network-acl]]"
       ],
       q: "Why does a network ACL need a rule for ports 1024 to 65535?",
       a: "Because of the reply. When a client connects to port 443, it uses a temporary port on its own side. The server sends the answer to that temporary port. A security group remembers the connection and lets the answer through. A network ACL does not remember anything, so the answer needs its own rule. The exact range depends on the client. Linux uses 32768 to 60999 by default. AWS's page still gives 61000, the default of older kernels. Load balancers, NAT gateways and Lambda use 1024 to 65535. So the safe choice for replies is 1024 to 65535. If only a part of the range is open, some connections work and some do not. That is why I ask about network ACLs when I hear \"it fails sometimes\". I have not managed network ACLs in production. At Volvo Cars I worked with Azure Kubernetes. The question there is the same: which port does the app really use?",
@@ -541,7 +541,7 @@
       imp: "less",
       title: "MTU and fragmentation",
       what: "MTU (maximum transmission unit) is the biggest packet that a link can carry, in bytes. A packet that is too big is cut into pieces, called fragments, or it is dropped.",
-      why: "\"Small things work, big things hang\" shows up with VPNs and with traffic that leaves the VPC, where the limit drops from 9001 to 1500 or less. MTU is named in 2 of 20 interview reports in the research, so it's less common, but quick to spot once you know the pattern.",
+      why: "\"Small things work, big things hang\" shows up with VPNs and with internet traffic, where the limit drops from 9001 to 1500 or less. MTU is named in 2 of 20 interview reports in the research, so it's less common, but quick to spot once you know the pattern.",
       more: [
         "Inside a VPC it is 9001. Through a transit gateway or peering between Regions it is 8500. Through an internet gateway it is 1500. In a Site-to-Site VPN it is 1446."
       ],
@@ -693,7 +693,7 @@
       checks: ["`dig NS example.com`, `dig CNAME www.example.com`", "`aws route53 list-resource-record-sets --hosted-zone-id Z123`"],
       next: [
         { q: "How is an alias different from a CNAME for the client?", a: "With an alias, Route 53 answers directly with the target's addresses; with a CNAME, the resolver must ask again. In `dig`, an alias shows up as an A or AAAA record, and a CNAME as a CNAME. Route 53 charges for CNAME queries, and a CNAME to another Route 53 record counts as two queries. [[r53-resource-record-sets-choosing-alias-non-alias]]" },
-        { q: "The domain is registered elsewhere. How does Route 53 become its DNS?", a: "At the registrar, set the four name servers that Route 53 lists for the hosted zone. Until then, edits in Route 53 change nothing, because the world still asks the old servers. Resolvers often keep the old name servers for 24 to 48 hours, so plan for that. [[r53-troubleshooting-domain-unavailable]]" },
+        { q: "The domain is registered elsewhere. How does Route 53 become its DNS?", a: "At the registrar, set the four name servers that Route 53 lists for the hosted zone. Until then, edits in Route 53 change nothing, because the world still asks the old servers. Resolvers often keep the old name servers for 24 to 48 hours, so plan for that. [[r53-troubleshooting-domain-unavailable r53-troubleshooting-new-dns-settings-not-in-effect]]" },
         { q: "Can you set the TTL of an alias record?", a: "Not when it points to an AWS resource. Route 53 then uses that resource's default TTL. An alias to another record in the same zone uses the TTL of that record. [[r53-resource-record-sets-choosing-alias-non-alias]]" }
       ],
       q: "A customer wants example.com, without www, to point to a load balancer. A CNAME is refused. What do you suggest?",
@@ -716,7 +716,7 @@
       title: "DNS TTL and caching",
       terms: ["ttl", "dns-record", "a-record", "recursive-resolver", "curl"],
       what: "TTL (time to live) is the number of seconds for which others may keep a DNS answer. Until it runs out, resolvers, devices and browsers can go on with the old answer.",
-      why: "\"I changed DNS, but users still reach the old server\" is common enough that AWS has a troubleshooting page for it, and the old TTL is nearly always the reason. Negative caching also explains why a brand new name can stay missing for a while.",
+      why: "\"I changed DNS, but users still reach the old server\" is common enough that AWS has a troubleshooting page for it, and an old saved answer is one of the main reasons. Negative caching also explains why a brand new name can stay missing for a while.",
       breaks: [
         "After a change, some users reach the old address until the TTL has run out.",
         "\"No such name\" is kept as well. This is called **negative caching**. If you look up a name before you create it, it stays missing for a while.",
@@ -968,7 +968,7 @@
       basis: "know",
       short: "The name, the connection and the certificate are the same for both calls, so I don't start with the network. I look at what differs: the method, the body and the right to write. I run the POST with curl and the v option. If curl works and the browser fails, it's CORS and its preflight check. A 403 can come from the CDN, a web firewall or permissions. 405 and 413 name the cause.",
       points: [
-        "Same host and path, so the network is fine.",
+        "Same host, so don't start with the network.",
         "Compare what differs: the method, the body, the right to write.",
         "curl works but the browser fails: CORS and its preflight.",
         "405 means the method isn't allowed, 413 that the body is too big.",
@@ -983,7 +983,7 @@
       title: "Load balancing at layer 4 and layer 7",
       terms: ["load-balancer", "osi-model", "alb", "network-load-balancer", "http-502"],
       what: "A load balancer spreads traffic over several servers and leaves out the broken ones. At layer 4 it looks only at addresses and ports, and at layer 7 it reads the web request itself.",
-      why: "Load balancers sit in front of most web apps in AWS, so many web cases start with their errors. Knowing the layer tells you who could have made an error: a Network Load Balancer can't produce a 502, so something behind it did.",
+      why: "Load balancers sit in front of many web apps in AWS, so web cases often start with their errors. Knowing the layer tells you who could have made an error: a Network Load Balancer can't produce a 502, so something else did.",
       breaks: [
         "Layer 7 makes its own errors: 502, 503 and 504. Layer 4 cannot, so you see a reset or a timeout.",
         "Layer 7 opens a new connection to the server. The server sees the load balancer's address, and the real client is in the header `X-Forwarded-For`.",
@@ -1000,7 +1000,7 @@
         "**Layer 4 picks a target for each connection.** For TCP, a Network Load Balancer hashes the protocol, the addresses, the ports and the sequence number, and sends the whole connection to one target for its life. [[nlb-introduction]]",
         "**Layer 7 reads each request.** An Application Load Balancer checks its listener rules in priority order, such as rules on the host or the path, and picks a target from that rule's target group. Round robin is the default. [[alb-introduction]]",
         "**It keeps two connections.** The ALB has one connection with the client and its own connection with the target, which is why the target sees the load balancer's address. [[alb-application-load-balancers]]",
-        "**Health checks keep broken targets out.** Both kinds check their targets and send traffic only to healthy ones. [[alb-introduction nlb-introduction]]"
+        "**Health checks keep broken targets out.** Both kinds check their targets and send traffic only to healthy ones. If every target fails its check, an Application Load Balancer sends traffic to all of them anyway, which AWS calls failing open. [[alb-introduction nlb-introduction alb-target-group-health-checks]]"
       ],
       q: "When do you choose layer 4, and when layer 7?",
       a: "If the traffic is a website or an API, I choose layer 7. It can read the host name and the path. So it can send slash api to one group and slash images to another. It also gives clear errors, and it works with a web firewall. If the traffic is not HTTP, for example a database protocol, or if the customer needs fixed IP addresses, I choose layer 4. It does not read the content, it only forwards the connection. For support work the difference matters in the first minute. A 502 can only come from something that speaks HTTP. If the customer has a layer 4 load balancer and sees a 502, then the app or something else made it. The site I work on at Proptimal is behind Cloudflare's CDN, which also works at layer 7. It reads the request and can answer it alone.",
@@ -1102,11 +1102,11 @@
       q: "A user opens a website that runs in your VPC. Name the stops on the way to the app. How does each one fail?",
       a: "First the name. DNS turns it into an address. If that fails, there is no connection at all. Then the request comes to AWS, through CloudFront if there is one, and then through the internet gateway of the VPC. Now two firewalls check it: the network ACL of the public subnet and the security group of the load balancer. If one of them blocks, or a route is missing, the user waits and gets a timeout. With CloudFront in front, the user gets a 504 from CloudFront instead. The load balancer shows the certificate and picks a healthy server. If there is no server in the group, it answers 503. From there the request goes into the private subnet. Again there is a network ACL and a security group, and then the app. If the app refuses or hangs up, I see a 502. If the way is blocked or the app is too slow, I see a 504. If the database does not answer, the app often returns a 500. The reply takes the same way back. So the error tells me how far the request came, and I start there. The site I work on at Proptimal has Cloudflare in front, so there the CDN is one more stop.",
       basis: "work",
-      short: "First DNS turns the name into an address. Then CloudFront, if there is one, and the internet gateway. Then the public subnet's network ACL and the load balancer's security group: a block there means a timeout. The load balancer shows the certificate and picks a healthy target, or answers 503. Then the private subnet's ACL, the instance's security group and the app: 502 if it refuses, 504 if blocked or slow.",
+      short: "First DNS turns the name into an address. Then CloudFront, if there is one, and the internet gateway. Then the public subnet's network ACL and the load balancer's security group: a block there means a timeout. The load balancer shows the certificate and picks a healthy target, or answers 503 if none is registered. Then the private subnet's ACL, the instance's security group and the app: 502 if it refuses, 504 if blocked or slow.",
       points: [
         "DNS, internet gateway, network ACL, security group, load balancer, app.",
         "Blocked before the load balancer: a timeout.",
-        "No healthy target: a 503.",
+        "No registered target: a 503.",
         "App refuses or hangs up: 502. Blocked or slow: 504.",
         "Network ACLs need rules for the reply as well."
       ],
@@ -1159,7 +1159,7 @@
       terms: ["vpc", "availability-zone", "public-subnet", "private-subnet", "nat-gateway", "security-group"],
       diagram: "aws-vpc",
       what: "A VPC (virtual private cloud) is your own private network inside one AWS Region. You choose its address range, cut it into subnets, and decide what goes in and out.",
-      why: "Most network cases in AWS happen inside a VPC, so this picture is the map you troubleshoot on. A VPC that differs from the default one, with no internet gateway or with Block Public Access on, explains many \"it works there, not here\" cases.",
+      why: "Many network cases in AWS happen inside a VPC, so this picture is the map you troubleshoot on. A VPC you create starts without an internet gateway, unlike the default one, and that explains many \"it works there, not here\" cases.",
       more: [
         "Every Region starts with a **default VPC** that has public subnets, so things work there at once. In a VPC that you build, you must make the way out yourself. Remember this when something works in one VPC and fails in a new one."
       ],
@@ -1263,7 +1263,7 @@
         "Longest prefix match: the smaller range wins.",
         "Same range: a static route beats a propagated one.",
         "The VPC's local range beats a learned VPN route.",
-        "A blackhole route has a target that is gone.",
+        "A blackhole route has a target that is gone or not ready.",
         "0.0.0.0/0 does not cover IPv6; that needs ::/0."
       ],
       s: "vpc-route-tables-priority vpc-subnet-route-tables vpn-vpn-route-priority peer-vpc-peering-routing"
@@ -1326,7 +1326,7 @@
       ],
       next: [
         { q: "Why one NAT gateway in each Availability Zone?", a: "Because a normal NAT gateway lives in one zone. If that zone goes down, resources in other zones that share it lose internet access. AWS suggests one per zone, with each zone's subnets routed to their own. [[vpc-nat-gateway-basics]]" },
-        { q: "What does ErrorPortAllocation mean, and how do you fix it?", a: "The NAT gateway could not find a free port for a new connection. Each of its IPv4 addresses supports up to 55,000 connections at once to one destination, meaning one address, port and protocol. Add secondary addresses, up to 8 in all, spread clients over more NAT gateways, or limit the connections. [[vpc-nat-gateway-basics vpc-nat-gateway-troubleshooting]]" },
+        { q: "What does ErrorPortAllocation mean, and how do you fix it?", a: "The NAT gateway could not find a free port for a new connection. Each of its IPv4 addresses supports up to 55,000 connections at once to one destination, meaning one address, port and protocol. Add secondary addresses, up to 8 in all (a public NAT gateway starts with a quota of 2 Elastic IPs), spread clients over more NAT gateways, or limit the connections. [[vpc-nat-gateway-basics vpc-nat-gateway-troubleshooting vpc-metrics-dimensions-nat-gateway]]" },
         { q: "What is the difference between a public and a private NAT gateway?", a: "A public one reaches the internet, and a private one reaches only other VPCs or your own network. A public NAT gateway has an Elastic IP and sends traffic through the internet gateway. A private one has no Elastic IP and sends traffic through a transit gateway or a virtual private gateway. [[vpc-vpc-nat-gateway]]" }
       ],
       q: "Instances in a private subnet cannot download updates. A NAT gateway exists. What do you check, in order?",
@@ -1373,7 +1373,7 @@
         "`aws ec2 describe-network-acls --filters Name=association.subnet-id,Values=subnet-0abc`"
       ],
       next: [
-        { q: "Can a security group rule name another security group?", a: "Yes, and that is the usual way between layers. The database can allow its port from the app's security group, so every instance in that group gets in, whatever its address. That only works when the traffic uses private addresses inside the VPC. [[vpc-security-group-rules]]" },
+        { q: "Can a security group rule name another security group?", a: "Yes, and that is the usual way between layers. The database can allow its port from the app's security group, so every instance in that group gets in, whatever its address. That only works when the traffic uses private addresses. [[vpc-security-group-rules]]" },
         { q: "How do you block one bad IP address?", a: "With a deny rule in the network ACL, because a security group has no deny rules. Give it a lower number than the allow rules, since the first match wins. [[vpc-vpc-network-acls vpc-custom-network-acl]]" },
         { q: "What does a new custom network ACL allow?", a: "Nothing. Each network ACL ends with a rule numbered with an asterisk that denies anything no other rule matched, and a new one has no other rules. So every allow rule needs a matching rule for the reply. [[vpc-custom-network-acl]]" }
       ],
@@ -1492,7 +1492,7 @@
       next: [
         { q: "How do servers in the office look up names in a private hosted zone?", a: "Through an inbound Resolver endpoint. It gives the VPC Resolver addresses in your VPC, and the office DNS servers forward the private names to them over the VPN or Direct Connect. [[r53-resolver-overview-dsn-queries-to-vpc]]" },
         { q: "And the other way: servers in the VPC looking up office names?", a: "With an outbound Resolver endpoint and a forwarding rule. The rule names the office domain and the office DNS servers, and it is linked to the VPC. The endpoint's security group must allow TCP and UDP on port 53 out. [[r53-resolver-overview-forward-vpc-to-network]]" },
-        { q: "Why might an instance lose DNS lookups under load?", a: "Services at link-local addresses share a limit of 1,024 packets per second. It counts DNS questions, instance metadata requests and time requests together, and it can't be raised. Above it, the Route 53 Resolver rejects traffic. [[vpc-amazondns-concepts]]" }
+        { q: "Why might an instance lose DNS lookups under load?", a: "For each network interface, services at link-local addresses share a limit of 1,024 packets per second. It counts DNS questions, instance metadata requests and time requests together, and it can't be raised. Above it, the Route 53 Resolver rejects traffic. [[vpc-amazondns-concepts]]" }
       ],
       q: "Private names work in the old VPC but not in a new one. What do you compare?",
       a: "I compare three things. First, the two DNS settings of the VPC. DNS support is on by default. DNS hostnames is off by default in a VPC that you make yourself. Both must be on for private hosted zones. That is my first guess with a new VPC. Second, the private zone itself. It must be linked to the new VPC. A zone answers only in the VPCs on its list. Third, the DHCP option set. It tells the instances which DNS server to use. If the new VPC uses the company's own servers, they must send these names back to AWS. A server inside the VPC can ask the Amazon one. A server in the office needs an inbound Resolver endpoint. To prove it, I ask the Amazon DNS server directly from an instance in the new VPC. If that works and the normal lookup does not, the instance uses another DNS server. I have not set up private zones on AWS. My DNS experience is with Cloudflare, for the site I work on at Proptimal.",
@@ -1521,7 +1521,7 @@
       ],
       checks: ["`curl -6 -v https://www.example.com`", "Route table: is there a line for ::/0, and where does it go?"],
       deep: [
-        "**The VPC gets an IPv6 range,** from Amazon or your own, and each subnet gets a /64 from it. AWS adds a local route for it. [[vpc-vpc-migrate-ipv6-add]]",
+        "**The VPC gets an IPv6 range,** from Amazon or your own, and each subnet gets a part of it, such as a /64. AWS adds a local route for it. [[vpc-vpc-migrate-ipv6-add vpc-subnet-sizing]]",
         "**Instances get IPv6 addresses** from their subnet's range. These are globally unique, so they are public. [[vpc-vpc-internet-gateway vpc-vpc-migrate-ipv6-add]]",
         "**A public subnet** sends ::/0 to the internet gateway, so traffic can start from both sides. [[vpc-vpc-migrate-ipv6-add vpc-vpc-internet-gateway]]",
         "**A private subnet** sends ::/0 to an egress-only internet gateway, which lets connections out and responses back, and stops connections that start outside. [[vpc-egress-only-internet-gateway]]",
@@ -1530,7 +1530,7 @@
       next: [
         { q: "Why not a NAT gateway for IPv6?", a: "Because IPv6 addresses are public, so there is nothing to translate. The egress-only internet gateway keeps the address and only stops connections that start outside. A NAT gateway can do NAT64, so that IPv6 workloads reach IPv4 services, but that is a different job. [[vpc-egress-only-internet-gateway vpc-nat-gateway-basics]]" },
         { q: "Does an egress-only internet gateway keep state?", a: "Yes, it is stateful: it sends traffic out and sends the response back to the instance. It has no security group. The subnet's network ACL still applies and is stateless, so it needs rules for the replies. [[vpc-egress-only-internet-gateway]]" },
-        { q: "How do you add IPv6 to an existing VPC?", a: "In four steps: give the VPC an IPv6 range and each subnet a /64 from it, add ::/0 routes, add IPv6 rules to security groups and custom network ACLs, and give the instances IPv6 addresses. [[vpc-vpc-migrate-ipv6-add]]" }
+        { q: "How do you add IPv6 to an existing VPC?", a: "In four steps: give the VPC an IPv6 range and each subnet a part of it, such as a /64, add ::/0 routes, add IPv6 rules to security groups and custom network ACLs, and give the instances IPv6 addresses. [[vpc-vpc-migrate-ipv6-add]]" }
       ],
       q: "How do private instances reach the internet over IPv6 without being reachable themselves?",
       a: "With IPv4, I would use a NAT gateway. With IPv6 there is no need to hide addresses, because each address is public and unique. But I still do not want strangers to open connections to my servers. That is what the egress-only internet gateway is for. It lets my instances start connections, lets the replies back in, and stops everything that starts outside. In the route table of the private subnet, I send colon colon slash zero to it. That means \"all IPv6 addresses\". The security groups need IPv6 rules as well, because the IPv4 rules do not count for IPv6. I have not run IPv6 in a VPC. The point that I would keep in mind is that IPv4 and IPv6 are two separate networks on the same wire. So I check everything twice.",

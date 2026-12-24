@@ -90,11 +90,13 @@ Study sheet for the job family: [Data analyst](../../site/prepare.html?job=data-
 - More important: [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api` and [An API call fails, or is slow](../../site/subject.html?id=api-fault) `api-fault`: Postman and reading calls and responses.
 - More important: [TLS and certificates](../../site/subject.html?id=tls) `tls`: a proxy needs a trusted root certificate to read HTTPS; the "Certificate pinning" term explains why a pinned app hides its traffic ([15]).
 - More important: [Mobile apps](../../site/subject.html?id=mobile) `mobile`: iPhone and Android testing.
-- More important: [Ad tech: the auction, the impression and two counts that disagree](../../site/subject.html?id=adtech) `adtech`: media measurement and counts that disagree; the only site text that names Charles.
+- More important: [Ad tech: the auction, the impression and two counts that disagree](../../site/subject.html?id=adtech) `adtech`: media measurement and counts that disagree.
 - More important: [Written answers and ticket exercises](../../site/subject.html?id=writing) `writing` and [How to search for a fault, out loud](../../site/subject.html?id=method) `method`: reproducible bug reports, and the root cause, not the symptom.
 - More important: [Log files and small scripts](../../site/subject.html?id=scripts) `scripts` and [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: raw logs and session data, and AI in testing.
 - More important: [Staffing agency calls, contracts and rates](../../site/subject.html?id=hire-agency) `hire-agency`: hourly contractor terms; its "1099 contract" term covers self-employment tax and insurance ([15]).
 - More important: [Before any online test: the rules, the setup and the pace](../../site/subject.html?id=oa-start) `oa-start`, [CoderPad, Karat, Codility and TestGorilla](../../site/subject.html?id=oa-code-other) `oa-code-other` and [Work style surveys, simulations and games](../../site/subject.html?id=oa-self) `oa-self`: two 2025 reports for other Testlio roles had tests before the interviews, including likely TestGorilla logic, reading and personality tests ([13], [14]).
+- More important: [Proxy and SDK debugging on web and mobile](../../site/subject.html?id=proxy-debug) `proxy-debug`: Charles Proxy setup on iPhone and Android, which the posting requires.
+- More important: [Analytics event tracking: the tracking plan and proving each event fires](../../site/subject.html?id=events) `events`: tracking specs and proving each event fires as specified, the core duty.
 - Less important: [SQL](../../site/subject.html?id=sql) `sql` and [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`: finding duplicates in session data at scale.
 - Less important: [It stops halfway, fails sometimes, or works only here](../../site/subject.html?id=patterns) `patterns`: events that fire only sometimes.
 - Less important: [Improve a dashboard](../../site/subject.html?id=dash) `dash`, [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics) `metrics` and [Statistics and experiments](../../site/subject.html?id=stats) `stats`: what a dashboard drop means.
@@ -105,10 +107,9 @@ Study sheet for the job family: [Data analyst](../../site/prepare.html?job=data-
 - Can skip: none. No report shows that a Testlio round leaves any of these out.
 
 Missing from the site (site search, 2026-12-23; [16]):
-- Analytics tagging and event validation: tracking specifications, event names and parameters, case and spelling errors, missing calls, the expected order of video events. `pipes` covers duplicate events and a schema check only from the pipeline side.
-- Charles Proxy setup: SSL proxying, installing and trusting the root certificate on iOS and Android, throttling. Only the "Certificate pinning" term touches it.
-- Connected TV testing: Roku, Apple TV, Chromecast and Fire TV, and how to proxy them. "Connected TV" appears only in ad tech text (`adtech`, `ind-ad`), not in anything on testing.
-- Media analytics platforms: Adobe Analytics and its media analytics, Google Analytics 4, Segment, Amplitude, Nielsen. An outside reference: Adobe's "Test 1: standard playback" validation page ([12]).
+- Video event order: the full expected sequence of a video session's events; `events` checks only that a start comes before its complete.
+- Connected TV testing: Roku, Apple TV, Chromecast and Fire TV, and how to proxy them. "Connected TV" appears in ad tech text (`adtech`, `ind-ad`) and in passing in `events`, not in anything on testing.
+- Media analytics platforms: Adobe's media analytics and Nielsen. An outside reference: Adobe's "Test 1: standard playback" validation page ([12]).
 - Contractor pay through payment platforms such as PayPal and Payoneer: `hire-agency` covers W2, 1099 and self-employment tax, but not payment platforms.
 
 ## Gaps and how to answer them (Less important)

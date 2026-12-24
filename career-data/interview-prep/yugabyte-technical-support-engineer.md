@@ -5,7 +5,7 @@
 **Report:** [007](../reports/007-yugabyte-2026-12-16.md)
 **Tracker:** #7, score 4.3/5, status Applied (as of 2026-12-23); applied 2026-12-16
 **Researched:** 2026-12-23
-**Sources:** 7 to 9 Glassdoor reviews in search summaries (1 Yugabyte support report from 2021, 4 to 6 Yugabyte engineering and testing reports, 2 Cockroach Labs support reports from 2020 as a peer) and 6 more read on the pages earlier and not re-read (5 Yugabyte engineering reports from 2023 to 2026, a 2026 Cockroach Labs support loop), 1 Blind post (2022), 0 Reddit threads, 2 LeetCode Discuss posts (engineering, 2024-05-31 and undated), 0 1point3acres or other Mandarin posts (searched, none found), 0 other candidate reports, 18 employer pages, 9 news and other (16 to 18 candidate reports in all, 7 to 9 of them from 2025 or 2026, all for other roles except the 2026 peer support loop). Not reachable: Reddit, Indeed, full Glassdoor text.
+**Sources:** 7 to 9 Glassdoor reviews in search summaries (1 Yugabyte support report from 2021, 4 to 6 Yugabyte engineering and testing reports, 2 Cockroach Labs support reports from 2020 as a peer) and 6 more read on the pages earlier and not re-read (5 Yugabyte engineering reports from 2023 to 2026, a 2026 Cockroach Labs support loop), 1 Blind post (2022), 0 Reddit threads, 2 LeetCode Discuss posts (engineering, 2024-05-31 and undated), 0 1point3acres or other Mandarin posts (searched, none found), 0 other candidate reports, 19 employer pages, 9 news and other (16 to 18 candidate reports in all, 7 to 9 of them from 2025 or 2026, all for other roles except the 2026 peer support loop). Not reachable: Reddit, Indeed, full Glassdoor text.
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
 **Evidence strength:** Weak: one Yugabyte support report (2021) and two from a peer (Cockroach Labs, 2020); the steps rest on those, Yugabyte's three published steps, and a detailed posting.
 **Process in one line:** recruiter screen, a behavioral or hiring manager talk, one or two troubleshooting rounds, perhaps a written exercise, then a support leader or executive; about 4 to 5 rounds; Yugabyte says it replies in 7 to 14 business days and decides within 14.
@@ -75,7 +75,7 @@ Typical: about 4 to 8 weeks from application, by arithmetic on Yugabyte's own nu
 - (More important) What it sells: YugabyteDB, an open source distributed database based on PostgreSQL 15 since v2025.1 (released 2025-07-23; [19], [20]), offered as open source, as self-managed YugabyteDB Anywhere and as the managed YugabyteDB Aeon (as of 2026-12-23; [23]); users include Shopify, Paramount+, GM, Kroger, Fiserv and NPCI ([1]).
 - (More important) The team: global, filed under Sales & Marketing; support engineers run incident channels and customer calls, write CEs to database engineering, and prepare offshore teams for overnight issues; Remote, Americas, Central Time preferred (as of 2026-12-23; [1]). The only other support opening is the APJ role in India, among 21 jobs ([7]).
 - (More important) Leaders and growth: co-founders Karthik Ranganathan and Kannan Muthukkaruppan are each listed as Co-Founder and Co-CEO; Mikhail Bautin is the third founder; building began in February 2016 (as of 2026-12-23; [9]). A September 2026 release calls Ranganathan CEO, so the titles conflict ([11]). That release claims over 125% more new paying customer logos in the first half of the fiscal year than a year earlier (company claim, as of 2026-09-17; [11]).
-- 2026 products: v2026.1 with YugabyteDB AMP for many small agent databases, vector search, an MCP server and Connection Manager, a built-in pooler (as of 2026-06-26; [12]); the Meko context engine for AI agents (as of 2026-12-03; [10]).
+- 2026 products: v2026.1, released 2026-06-29 ([34]), with YugabyteDB AMP for many small agent databases, vector search, an MCP server and Connection Manager, a built-in pooler (announced 2026-06-26; [12]); the Meko context engine for AI agents (as of 2026-12-03; [10]).
 - News: a place in Gartner's 2026 Magic Quadrant for cloud operational databases, reported as a Niche Player (as of 2026-11-16; [10], [13]).
 - Funding: a $188M Series C in October 2021, about $290M in all (older source, the latest round found; as of 2026-12-16; [2], [14]); no 2026 round or layoff on its news list (as of 2026-12-23; [10]).
 
@@ -98,6 +98,7 @@ In order of importance:
 - More important: [Written answers and ticket exercises](../../site/subject.html?id=writing) `writing` and [First reply, updates and handover](../../site/subject.html?id=reply) `reply`: notes, handovers to offshore teams, escalations.
 - More important: [Lead an incident](../../site/subject.html?id=incident) `incident`: support engineers here are incident commanders. The site says the lead does not debug ([32]); here the lead also investigates.
 - More important: [Replicas, failover and backups](../../site/subject.html?id=db-copies) `db-copies`, [Slow queries, plans and indexes](../../site/subject.html?id=db-slow) `db-slow`, [Connections: refused, timed out, too many](../../site/subject.html?id=db-connect) `db-connect` and [SQL](../../site/subject.html?id=sql) `sql`: replication lag, PostgreSQL plans (YSQL reuses PostgreSQL's query layer), connection tickets.
+- More important: [Distributed SQL: shards, Raft and clocks](../../site/subject.html?id=distsql) `distsql`: tablets and how they split, Raft leaders and majorities, hybrid logical clocks and read restarts, xCluster and read replicas.
 - More important: [Logs and scheduled jobs](../../site/subject.html?id=linux-logs) `linux-logs`, [Linux in short](../../site/subject.html?id=linux-short) `linux-short` and [TLS and certificates](../../site/subject.html?id=tls) `tls`: find, grep, large logs, expiring certificates.
 - More important: [Read and repair code you did not write](../../site/subject.html?id=code-read) `code-read`, [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories` and [Why this job, and why them?](../../site/subject.html?id=why) `why`.
 - More important: [B2B SaaS: seats, usage and outcome prices](../../site/subject.html?id=ind-saas) `ind-saas`: it names Yugabyte, with NRR and GRR medians for "What do you know about our industry?".
@@ -110,10 +111,7 @@ In order of importance:
 - Can skip: none with evidence. No report shows a support round that leaves a topic out; subjects the posting does not name are left off.
 
 Missing from the site:
-- Raft and quorum: each tablet is copied to as many nodes as the replication factor; one leader serves consistent reads and writes; a write is complete once a majority has it ([15], [17]). Leaderless and under-replicated tablets show up in the pre-checks ([21]). The site has quorums only in Cassandra's form (`db-copies`), and Raft only as the base of Kafka's KRaft.
-- Sharding and tablets: hash sharding spreads rows over at most 64K tablets; range sharding keeps key order and splits as data grows ([16]). The site covers hashed and growing shard keys for MongoDB only (`db-choose`).
-- Time: hybrid logical clocks order transactions; clock skew can cause a read restart error; the three isolation levels match PostgreSQL's ([18]).
-- Cross-region replication: xCluster (asynchronous, one or two directions), read replicas and CDC ([17]). Read replicas (`db-copies`) and CDC (`pipes`) are on the site only in general form.
+- YugabyteDB details beyond the site's Distributed SQL subject: leaderless and under-replicated tablets, which the pre-checks look for ([21]); its three isolation levels, which match PostgreSQL's ([18]); and change data capture from YugabyteDB ([17]), where the site covers CDC only in general (`pipes`).
 - Vendor support mechanics: severity levels (2021 agreement, older source, the only one found: Severity One is production down, a 1-hour response and round-the-clock effort; [8]); support bundles, an archive per universe with master and tablet server logs, `.out` and `.err` files, flags and metrics, kept ten days by default ([21]).
 
 ## Gaps and how to answer them (Less important)
@@ -159,5 +157,6 @@ All read 2026-12-23 unless stated. Glassdoor and Blind facts come from search su
 31. Repository file: career-data/interview-prep/story-bank.md. other
 32. Repository file: site/data/t/incident.js (the incident lead term). other
 33. Glassdoor, Yugabyte interviews, all roles (33 interviews, average 26 days, page updated 2026-10-18; 2023 to 2026 engineering reports; read on the pages earlier and not re-read), https://www.glassdoor.ca/Interview/Yugabyte-Interview-Questions-E2427869.htm and page 5, https://www.glassdoor.ca/Interview/Yugabyte-Interview-Questions-E2427869_P5.htm. candidate report
+34. Yugabyte docs, YugabyteDB v2026.1 release notes, https://docs.yugabyte.com/stable/releases/ybdb-releases/v2026.1/, v2026.1.0.0 dated 2026-06-29, read 2026-12-23. employer page
 
 Searches with no result (2026-12-23): 1point3acres "Yugabyte 面经"; Glassdoor support reports after 2021.
