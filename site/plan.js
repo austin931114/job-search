@@ -11,6 +11,9 @@
 // blocks are the same:
 // state.planDone['card:<id>:<kind>', 'job:<id>:<kind>' or 'mix:<name>'][<block key>] = '2026-12-23'.
 // Each subject is learned in one of two modes, quick review or deep dive (modeOf below), which sets how long it takes.
+// The interview time (state.planAt, interviewAt below) is the time left after the plan was first opened, or a time set on the
+// plan page. Before it, missed questions come back on the short schedule of learn/review.js: inside the quiz of the next
+// block (quizIds below), and in the reviews. The score of each block's quiz is kept in state.planQuiz.
 // A mix (state.mixes[name]) is a plan whose subjects the owner chose: it starts from a job family's round, an employer
 // card or nothing, adds subjects and groups, drops others, and keeps a name. prepare.html?mix=<name>&time=.. opens it.
 (function () {
@@ -198,20 +201,24 @@
   }
   // states(log): { subject id: state } for every subject that is not new.
   function states(log) {
-    var s = stored(), st = window.Learn ? window.Learn.states(log, { qstats: s.qstats }) : {}, out = {};
-    allSubjects().forEach(function (id) { var x = stateOf(id, st, s.said); if (x !== 'new') out[id] = x; });
+    var s = stored(), st = window.Learn ? window.Learn.states(log, { qstats: s.qstats }) : {}, out = {}, said = saidIn(log);
+    allSubjects().forEach(function (id) { var x = stateOf(id, st, said); if (x !== 'new') out[id] = x; });
     return out;
   }
+  // The answers said out loud, by key: from the answer log and from this browser (learn/review.js said).
+  function saidIn(log) { return window.Learn && window.Learn.said ? window.Learn.said(log || [], stored().said) : stored().said || {}; }
   var STATE = { new: 'New', missed: 'Learning', learning: 'Learning', got: 'Got it' };
   // The subjects among these with an answer said out loud that was last rated Partly or Missed: they come back in a review.
-  function saidMissed(ids) {
-    var said = stored().said || {};
+  // said: what saidIn() gives; without it, only this browser's.
+  function saidMissed(ids, said) {
+    said = said || stored().said || {};
     return ids.filter(function (id) { return saidKeys(id).some(function (k) { var l = said[k]; return l && l.length && l[l.length - 1].r !== 'got'; }); });
   }
   // prepare(o, cb, log): reads the answer log once for this plan (log, if the page has it already), then cb(). Every page of
   // a plan calls it before build().
   function prepare(o, cb, log) {
     var k = key(o);
+    startClock(o);
     if ((stored().planState || {})[k] || !P() || !P().answers) { cb(); return; }
     function go(l) {
       var st = states(l);
@@ -220,9 +227,58 @@
     }
     if (log) go(log); else P().answers(go);
   }
+  // ------------------------------------------------------------ the interview time, and what comes back before it
+  // state.planAt[key] = { t: ms, time: '1d' }: the interview is the time left after the plan was first opened with that
+  // time left. Another time left, or a time that has passed, starts the clock again. set: true marks a time the owner
+  // typed, which counts for every time left. No limit has no interview time.
+  function timeLeft(t) { var T = time(t); return !T || T.all ? 0 : (T.study || (T.days || 1) * 24 * 60) * 60000; }
+  function clockOf(o, now) {
+    var a = (stored().planAt || {})[key(o)];
+    return a && a.t > (now || Date.now()) && (a.set || a.time === o.time) ? a : null;
+  }
+  function interviewAt(o, now) {
+    var a = clockOf(o, now);
+    return a && (a.set || timeLeft(o.time)) ? a.t : 0;
+  }
+  function startClock(o, now) {
+    if (!timeLeft(o.time) || !P() || !P().update || clockOf(o, now)) return;
+    P().update(function (s) { s.planAt = s.planAt || {}; s.planAt[key(o)] = { t: (now || Date.now()) + timeLeft(o.time), time: o.time }; });
+  }
+  // t: ms of the interview, or 0 to go back to the time left.
+  function setInterview(o, t) {
+    P().update(function (s) { s.planAt = s.planAt || {}; if (t) s.planAt[key(o)] = { t: t, time: o.time, set: true }; else delete s.planAt[key(o)]; });
+    if (!t) startClock(o);
+  }
+  function qidsOf(ids) { return uniq([].concat.apply([], ids.map(function (id) { return split(SM().picks(id).q); }))); }
+  // The questions that come back in block b (Learn.redo): for a learn block, from the learn blocks before it, at most 5 and at most
+  // half of its quiz; for a review or a test of earlier blocks, from all of its subjects, at most 20 (10 on the morning).
+  // On short notice a missed question comes back 10 minutes, 1 hour and 4 hours later, until it is right 3 times in a row.
+  function backIds(o, plan, b, st, now) {
+    if (!window.Learn || !b) return [];
+    var learn = b.type === 'learn', max = learn ? Math.min(5, Math.floor((b.quizN || 0) / 2)) : b.type === 'morning' ? 10 : 20;
+    var subs = learn ? [].concat.apply([], plan.blocks.filter(function (x) { return x.type === 'learn' && x.num < b.num; }).map(function (x) { return x.subjects; })) : b.subjects || [];
+    return max ? window.Learn.redo(st, qidsOf(subs), { interviewAt: interviewAt(o, now), now: now, max: max }) : [];
+  }
+  // The questions of the quiz of block b, n of them: the ones that come back first counted, then the block's own (map.js
+  // quizIds: new ones first, the subjects in turn), all mixed together.
+  function quizIds(o, plan, b, st, n, now) {
+    var back = backIds(o, plan, b, st, now), have = {};
+    back.forEach(function (q) { have[q] = true; });
+    var rest = SM().quizIds(b.subjects, 'all', st).filter(function (q) { return !have[q]; });
+    return P().shuffle(back.concat(rest.slice(0, Math.max(0, n - back.length))));
+  }
+  // The score of a block's quiz, or of its redo of missed questions (redo: true): state.planQuiz[key][block key].
+  function saveScore(o, b, x) {
+    P().update(function (s) { var all = s.planQuiz = s.planQuiz || {}, m = all[key(o)] = all[key(o)] || {}; m[b.key + (x.redo ? ':redo' : '')] = { right: x.right, lucky: x.lucky, total: x.total, at: Date.now() }; });
+  }
+  function score(o, b, redo) { return (((stored().planQuiz || {})[key(o)] || {})[b.key + (redo ? ':redo' : '')]) || null; }
+
   // Read the answers again (the button "Update from my answers").
   function refresh(o, cb) { P().update(function (s) { if (s.planState) delete s.planState[key(o)]; }); prepare(o, cb); }
   function stateIn(o, id) { return ((((stored().planState || {})[key(o)] || {}).st) || {})[id] || 'new'; }
+
+  // What is kept per plan (by key): ticks, modes, the answers it read, the interview time and the block scores.
+  var PER_PLAN = ['planDone', 'planMode', 'planState', 'planAt', 'planQuiz'];
 
   // ------------------------------------------------------------ mixes
   function mixes() { return stored().mixes || {}; }
@@ -235,13 +291,13 @@
       var all = s.mixes = s.mixes || {};
       if (old && old !== m.name) {
         delete all[old];
-        ['planDone', 'planMode', 'planState'].forEach(function (f) { if (s[f] && s[f]['mix:' + old]) { s[f]['mix:' + m.name] = s[f]['mix:' + old]; delete s[f]['mix:' + old]; } });
+        PER_PLAN.forEach(function (f) { if (s[f] && s[f]['mix:' + old]) { s[f]['mix:' + m.name] = s[f]['mix:' + old]; delete s[f]['mix:' + old]; } });
         if (s.planPick && s.planPick.mix === old) s.planPick.mix = m.name;
       }
       all[m.name] = { name: m.name, card: m.card || '', job: m.job || '', kind: m.kind || '', add: m.add || [], drop: m.drop || [], at: P().today() };
     });
   }
-  function dropMix(name) { P().update(function (s) { if (s.mixes) delete s.mixes[name]; ['planDone', 'planMode', 'planState'].forEach(function (f) { if (s[f]) delete s[f]['mix:' + name]; }); }); }
+  function dropMix(name) { P().update(function (s) { if (s.mixes) delete s.mixes[name]; PER_PLAN.forEach(function (f) { if (s[f]) delete s[f]['mix:' + name]; }); }); }
   // The family whose sheets list a subject first, for a mix that started from nothing.
   var HOME = null;
   function homeJob(id) {
@@ -493,7 +549,8 @@
     kind: kind, time: time, card: card, cardText: cardText, cardFile: cardFile, sheets: sheets, pool: pool, inKind: inKind, ranked: ranked,
     itemsOf: itemsOf, parts: parts, pieces: pieces, pack: pack, build: build, href: href, ctx: ctx, here: here, inAddress: inAddress, key: key, done: done, tick: tick,
     kindOf: kindOf, stepHref: stepHref, quizHref: quizHref, redoHref: redoHref, block: block, find: find, after: after, last: last, remember: remember, name: name, missed: missed, split: split,
-    modeOf: modeOf, setMode: setMode, setModes: setModes, prepare: prepare, refresh: refresh, stateOf: stateOf, states: states, stateIn: stateIn, STATE: STATE, saidKeys: saidKeys, saidMissed: saidMissed,
+    modeOf: modeOf, setMode: setMode, setModes: setModes, prepare: prepare, refresh: refresh, stateOf: stateOf, states: states, stateIn: stateIn, STATE: STATE, saidKeys: saidKeys, saidIn: saidIn, saidMissed: saidMissed,
+    interviewAt: interviewAt, startClock: startClock, setInterview: setInterview, backIds: backIds, quizIds: quizIds, saveScore: saveScore, score: score, PER_PLAN: PER_PLAN,
     mixes: mixes, mixOf: mixOf, freeName: freeName, saveMix: saveMix, dropMix: dropMix, mixFams: mixFams, mixRoles: mixRoles, homeJob: homeJob, moreCount: moreCount, mixRanked: mixRanked
   };
 })();

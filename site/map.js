@@ -58,10 +58,17 @@
     var d = iso.split('-'), now = window.Prep.today().slice(0, 10);
     return iso === now ? 'today' : 'on ' + MONTHS[d[1] - 1] + ' ' + Number(d[2]) + (d[0] === now.slice(0, 4) ? '' : ', ' + d[0]);
   }
-  // The questions of a subject: how many, how many were answered, and how many of these were right the last time.
+  // The state of every question (learn/review.js): from the answer log that a page gives to useLog(), which holds every
+  // device's answers when the site is served; until then, from this browser's own answers and its older counts.
+  var ST = null;
+  function useLog(log) { ST = window.Learn ? window.Learn.states(log, { qstats: window.Prep.load().qstats }) : null; return ST || {}; }
+  function states() { return ST || useLog(window.Prep.load().log || []); }
+  function answered(x) { return !!x && !!(x.n || x.old); }
+  // The questions of a subject: how many, how many were answered, and how many of these were right the last time (a guess
+  // counts as wrong).
   function stat(id) {
-    var st = window.Prep.load().qstats || {}, ids = split(picks(id).q), o = { n: ids.length, seen: 0, right: 0 };
-    ids.forEach(function (q) { if (st[q]) { o.seen++; if (st[q].last) o.right++; } });
+    var st = states(), ids = split(picks(id).q), o = { n: ids.length, seen: 0, right: 0 };
+    ids.forEach(function (q) { if (answered(st[q])) { o.seen++; if (st[q].status !== 'missed') o.right++; } });
     return o;
   }
   function statText(id) {
@@ -74,16 +81,24 @@
     var p = picks(id), d = (p.drill || {})[window.Prep && window.Prep.role];
     return d ? (p.more || p.less - d[1]) + d[0] : p.more || p.less;
   }
-  // The questions of some subjects for one quiz: new ones first, then the ones missed last time, then the ones answered longest ago.
-  // Questions that the current role or the subject's own role tags Can skip come last.
-  function quizIds(ids, count) {
-    var P = window.Prep, st = P.load().qstats || {}, seen = {}, all = [], by = {};
+  // The questions of some subjects for one quiz. The subjects take turns, one question each, so a subject with many questions
+  // does not fill the quiz and neighbours come from different subjects (mixed practice, research/54). In each subject: new
+  // ones first, then the ones missed last time, then the ones answered longest ago, and in each of the first two the ones
+  // that the current role (or the subject's own role) tags Can skip last. st: the states to go by; without it, states().
+  function quizIds(ids, count, st) {
+    var P = window.Prep, seen = {}, by = {}, want = count === 'all' ? Infinity : Number(count) || 10, out = [];
+    st = st || states();
     (window.QUESTIONS || []).forEach(function (q) { by[q.id] = q; });
-    ids.forEach(function (id) { split(picks(id).q).forEach(function (q) { if (!seen[q] && by[q]) { seen[q] = true; all.push(q); } }); });
     function tagRank(q) { var m = by[q].imp || {}, r = P.impOf(by[q]) || m[Object.keys(m)[0]] || ''; return ['more', '', 'less', 'skip'].indexOf(r); }
-    function rank(q) { return !st[q] ? 0 : !st[q].last ? 1 : 2; }
-    all = P.shuffle(all).sort(function (a, b) { return rank(a) - rank(b) || (rank(a) === 2 ? (st[a].t || 0) - (st[b].t || 0) : tagRank(a) - tagRank(b)); });
-    return P.shuffle(count === 'all' ? all : all.slice(0, Number(count) || 10));
+    function rank(q) { return !answered(st[q]) ? 0 : st[q].status === 'missed' ? 1 : 2; }
+    function when(q) { return (st[q] && st[q].lastAt) || 0; }
+    var lists = ids.map(function (id) {
+      var mine = split(picks(id).q).filter(function (q) { if (seen[q] || !by[q]) return false; seen[q] = true; return true; });
+      return P.shuffle(mine).sort(function (a, b) { return rank(a) - rank(b) || (rank(a) === 2 ? when(a) - when(b) : tagRank(a) - tagRank(b)); });
+    });
+    function left() { return lists.filter(function (l) { return l.length; }); }
+    while (out.length < want && left().length) P.shuffle(left()).forEach(function (l) { if (out.length < want) out.push(l.shift()); });
+    return out;
   }
 
   // ------------------------------------------------------------ addresses
@@ -145,7 +160,7 @@
 
   window.StudyMap = {
     split: split, subject: subject, groupOf: groupOf, picks: picks, jobs: jobs, job: job, sheet: sheet, here: here,
-    done: done, tick: tick, dayName: dayName, stat: stat, statText: statText, minutes: minutes, quizIds: quizIds,
+    done: done, tick: tick, dayName: dayName, useLog: useLog, states: states, stat: stat, statText: statText, minutes: minutes, quizIds: quizIds,
     subjectHref: subjectHref, quizHref: quizHref, exHref: exHref, sheetHref: sheetHref, placeHref: placeHref,
     words: words, hasAll: hasAll, findJobs: findJobs, findSubjects: findSubjects, box: box, wire: wire, plural: plural
   };

@@ -118,6 +118,7 @@ In order of importance:
 - More important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`: ownership and raising problems early.
 - More important: [Freight cost analysis](../../site/subject.html?id=freight) `freight`: freight is a bonus skill in the posting; no reports either way.
 - More important: [Server hardware, drives and RAID](../../site/subject.html?id=hw) `hw`: GPU exposure is a bonus; know the item families you will plan.
+- More important: [GPU clusters: health, fabrics and sharing](../../site/subject.html?id=gpu) `gpu`: GPU exposure is a bonus in the posting; what a GPU cluster build needs, and when a failed GPU goes back under RMA.
 - More important: [Demand forecasting and S&OP](../../site/subject.html?id=demand) `demand`: the posting names forecast accuracy and a weekly supply-demand review; bias, MAD and the S&OP cycle.
 - Less important: [Vendors, contracts and buying](../../site/subject.html?id=vendors) `vendors`: OEM and ODM confirmations.
 - Less important: [Data center construction and commissioning](../../site/subject.html?id=dc-build) `dc-build`: why a late site moves hardware plans.
@@ -129,7 +130,7 @@ In order of importance:
 - Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: logistics planning is new to you, and the pay is hourly.
 - Can skip: none; no source shows which topics the rounds leave out.
 
-Missing from the site: Project44 and TMS shipment tracking (milestones and ETA updates), named in the posting; export controls and licensing for GPU shipments, named in the logistics project manager posting (this posting's bonus list names customs and trade compliance; the site covers export rules only for ITAR in buyer postings); the RMA flow (returns of failed hardware), a demand source in the posting (the site defines RMA only as a technician term); slot booking and security pre-arrival information at sites. Now on the site: what a 3PL is and what to check before renewing one in [Freight cost analysis](../../site/subject.html?id=freight); dock to stock time, defined and used as a first-month measure, in [Supply chain cases out loud](../../site/subject.html?id=sc-case).
+Missing from the site: Project44 and TMS shipment tracking (milestones and ETA updates), named in the posting; export controls and licensing for GPU shipments, named in the logistics project manager posting (this posting's bonus list names customs and trade compliance; the site covers export rules only for ITAR in buyer postings); the logistics side of the RMA flow (returns of failed hardware), a demand source in the posting; slot booking and security pre-arrival information at sites. Now on the site: what a 3PL is and what to check before renewing one in [Freight cost analysis](../../site/subject.html?id=freight); dock to stock time, defined and used as a first-month measure, in [Supply chain cases out loud](../../site/subject.html?id=sc-case).
 
 ## Gaps and how to answer them (Less important)
 

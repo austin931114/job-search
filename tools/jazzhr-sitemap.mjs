@@ -15,11 +15,12 @@
 //      title says remote. location_filter lets "Arlington, TX" and "Gainesville, FL"
 //      through, because its allow list names bare town names
 //      (research_notes/job-search-2026-12-23/NEW-SOURCES.md, section 7).
-//   4. Opens each job that passes. It applies max_posting_age_days and the
-//      blacklist, and drops a job whose description asks for a security
-//      clearance, public trust or US citizenship, or whose application form asks
-//      the employer's own question about a clearance. That check is a word search,
-//      so the run prints the words it found for each job it drops.
+//   4. Opens each job that passes. It applies max_posting_age_days, the
+//      blacklist, and the word filter in private/career-profile/posting-filter.json
+//      to the description and the employer's own application-form questions. The
+//      filter is a word search, so the run prints the words it found for each job
+//      it drops. The file is not in git: on a computer without it, the run says so
+//      and leaves that check to triage.
 //   5. Adds the rest to pipeline.md for triage, with experience_filter's years
 //      label. Every job it checked gets one row in scan-history.tsv (portal
 //      `jazzhr-sitemap`), so the next run skips it.
@@ -232,21 +233,28 @@ function otherStateOnly(location, title = '') {
   return found.size > 0 && !found.has('VA');
 }
 
-// ── Clearance and citizenship wording ───────────────────────────────
+// ── The private word filter ─────────────────────────────────────────
+//
+// The filter file lists rules. Each has `find`, the words to look for, and two lists
+// of steps: `text` for the posting's sentences and `questions` for the employer's own
+// application-form questions. For each match, the first step whose `if` is in the same
+// sentence, and whose `unless` is not, decides: `drop` rules the job out, `note` adds a
+// note for triage, `skip` ignores the match. A step without `if` always applies, and
+// `{words}` stands for the words found.
 
-const CLEARANCE_RE = /\b(?:ts\s*\/{1,2}\s*sci|ts[\s-]sci|top\s+secret|(?:secret|ts|tssci|dod|doe|q|l)\s+(?:level\s+)?(?:security\s+)?clearances?|active\s+(?:secret|ts|top\s+secret|security\s+clearance|clearance)\b|clearance\s*(?:level\s*)?:\s*(?:active\s+)?(?:secret|top\s+secret|ts|public\s+trust|interim)\b|security\s+clearances?|clearances?\s+(?:is\s+|are\s+)?required|polygraph|ci\s+poly|public\s+trust|interim\s+secret|access\s+to\s+classified|(?:obtain|maintain|hold|possess)\s+(?:a\s+|an\s+)?(?:active\s+|current\s+)?(?:secret|top\s+secret|clearance|ts)\b)/gi;
-const CITIZEN_RE = /\b(?:u\.?\s?s\.?\s+citizens?(?:hip)?|united\s+states\s+citizens?(?:hip)?|american\s+citizens?(?:hip)?|citizenship\s+(?:is\s+)?required|must\s+be\s+(?:a\s+)?citizens?)\b/gi;
-// A citizenship sentence does not drop the job when the same sentence also allows
-// permanent residents or asks for a "U.S. person". An equal-opportunity sentence that names
-// citizenship is not a requirement.
-const CITIZEN_OK_RE = /\b(?:permanent\s+residents?|green\s+card|lawful(?:ly)?\s+permanent|u\.?\s?s\.?\s+persons?)\b/i;
-const EEO_RE = /\b(?:without\s+regard|regardless\s+of|discriminat\w*|equal\s+(?:employment\s+)?opportunity|protected\s+(?:class|status|veteran)|e-verify)\b/i;
-const NO_CLEARANCE_RE = /\b(?:not\s+required|no\s+(?:security\s+)?clearance|not\s+(?:needed|necessary)|does\s+not\s+require|doesn['’]t\s+require|without\s+(?:a\s+)?clearance)\b/i;
-const PREFERRED_RE = /\b(?:preferred|a\s+plus|nice\s+to\s+have|desired|desirable|bonus|advantageous|beneficial)\b/i;
-const REQUIRED_RE = /\b(?:required|must|mandatory|condition\s+of\s+employment)\b/i;
+const FILTER_FILE = 'private/career-profile/posting-filter.json';
+function loadWordFilter() {
+  const path = join(ROOT, FILTER_FILE);
+  if (!existsSync(path)) return null;
+  const re = (source) => (source ? new RegExp(source, 'i') : null);
+  const steps = (list) => (list ?? []).map((step) => ({ ...step, if: re(step.if), unless: re(step.unless) }));
+  return JSON.parse(readFileSync(path, 'utf8')).rules
+    .map((rule) => ({ find: new RegExp(rule.find, 'gi'), text: steps(rule.text), questions: steps(rule.questions) }));
+}
+const wordFilter = loadWordFilter();
 
 // The posting's sentences: block tags end one, and so does a full stop after a
-// lowercase word ("U.S. citizen" stays whole). A description sent as escaped
+// lowercase word ("U.S. based" stays whole). A description sent as escaped
 // markup is unescaped first, so its tags still end sentences.
 function sentences(title, html) {
   let raw = String(html ?? '');
@@ -260,33 +268,19 @@ function sentences(title, html) {
 
 // { drop: the words that rule the job out, notes: wording worth a look in triage }
 // `questions` are the employer's own application-form questions. JazzHR's standard
-// citizenship and work-eligibility question is on every form and is not one of them.
-// A form question about a clearance rules the job out; one about citizenship only
-// gets a note, unless it says the answer is required.
+// questions, which are on every form, are not among them.
 function screen(title, html, questions = []) {
   const drop = [];
   const notes = new Set();
-  const clearance = (s, m, where) => {
-    if (NO_CLEARANCE_RE.test(s)) notes.add('says no clearance is needed');
-    else if (PREFERRED_RE.test(s) && !REQUIRED_RE.test(s)) notes.add(`"${m[0]}" named as preferred`);
-    else drop.push(`${m[0]}${where}`);
+  const check = (rule, steps, sentence) => {
+    for (const m of sentence.matchAll(rule.find)) {
+      const step = steps.find((x) => (!x.if || x.if.test(sentence)) && !x.unless?.test(sentence));
+      if (step?.drop) drop.push(step.drop.replaceAll('{words}', () => m[0]));
+      else if (step?.note) notes.add(step.note.replaceAll('{words}', () => m[0]));
+    }
   };
-  for (const s of sentences(title, html)) {
-    for (const m of s.matchAll(CLEARANCE_RE)) clearance(s, m, '');
-    for (const m of s.matchAll(CITIZEN_RE)) {
-      if (EEO_RE.test(s)) continue;
-      if (CITIZEN_OK_RE.test(s)) notes.add('asks for a US citizen or permanent resident');
-      else drop.push(m[0]);
-    }
-  }
-  for (const q of questions) {
-    for (const m of q.matchAll(CLEARANCE_RE)) clearance(q, m, ' (form question)');
-    for (const m of q.matchAll(CITIZEN_RE)) {
-      if (CITIZEN_OK_RE.test(q)) notes.add('the form asks about US citizen or permanent resident status');
-      else if (REQUIRED_RE.test(q)) drop.push(`${m[0]} (form question)`);
-      else notes.add('the form asks about US citizenship');
-    }
-  }
+  for (const s of sentences(title, html)) for (const rule of wordFilter ?? []) check(rule, rule.text, s);
+  for (const q of questions) for (const rule of wordFilter ?? []) check(rule, rule.questions, q);
   return { drop: [...new Set(drop.map((w) => w.replace(/\s+/g, ' ')))], notes: [...notes] };
 }
 
@@ -547,6 +541,7 @@ if (opts.jobs.length > 0) {
     + ` ${fresh.length.toLocaleString('en-US')} new on ${byTenant.size.toLocaleString('en-US')} boards.`;
 }
 console.log(summary);
+if (!wordFilter) console.log(`${FILTER_FILE} is not on this computer, so the word filter is off. Check each added job against the private profile in triage.`);
 
 const queue = [...byTenant.entries()].sort(([a], [b]) => a.localeCompare(b)).slice(0, opts.maxBoards);
 if (queue.length < byTenant.size) console.log(`Reading the first ${queue.length} of those boards (--max-boards).`);
@@ -578,7 +573,7 @@ await flush(true);
 const clip = (s, n) => (String(s ?? '').length > n ? `${String(s).slice(0, n - 1)}…` : String(s ?? ''));
 console.log(`\nBoards read: ${totals.boards} of ${queue.length}. Jobs checked: ${STATUSES.reduce((n, s) => n + totals[s], 0) + totals.kept + totals.blacklisted}.`);
 console.log(`  dropped: ${totals.skipped_title} on title, ${totals.skipped_location} on location (${totals.otherState} of them in another state), ${totals.skipped_age} on posting age,`
-  + ` ${totals.skipped_content} on clearance or citizenship wording, ${totals.skipped_expired} closed, ${totals.blacklisted} on the blacklist`);
+  + ` ${totals.skipped_content} on the word filter, ${totals.skipped_expired} closed, ${totals.blacklisted} on the blacklist`);
 console.log(`  passed: ${totals.kept}${opts.dryRun ? ' (dry run: nothing written)' : `; ${totals.added} added to pipeline.md`}`);
 if (keptForReport.length > 0) {
   console.log('\nPassed (triage these in pipeline.md):');
@@ -588,7 +583,7 @@ if (keptForReport.length > 0) {
   }
 }
 if (dropsForWording.length > 0) {
-  console.log('\nDropped on clearance or citizenship wording (the check is a word search; open any that look wrong):');
+  console.log('\nDropped on the word filter (it is a word search; open any that look wrong):');
   for (const { offer: o, words } of dropsForWording) {
     console.log(`  ${clip(o.company, 30)} | ${clip(o.title, 60)} | ${clip(o.location, 25)} | "${clip(words.join('", "'), 60)}" | ${o.url}`);
   }

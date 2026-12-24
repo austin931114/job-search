@@ -144,7 +144,7 @@
       title: "How traffic gets into a Kubernetes cluster",
       terms: ["pod", "k8s-service", "k8s-ingress", "readiness-probe", "label-selector", "k8s-network-policy"],
       what: "A pod gets a new address each time it is replaced, so nobody should call it directly. Clients call a **Service**, which is one fixed name and address in front of a group of pods.",
-      why: "The Deployment posting asks for container orchestration, and a broken request in a cluster is found by checking each part in turn: load balancer, Ingress, Service, pod.",
+      why: "The Deployment posting names container orchestration, and a broken request in a cluster is found by checking each part in turn: load balancer, Ingress, Service, pod.",
       table: {
         head: ["Piece", "What it does"],
         rows: [
@@ -303,7 +303,7 @@
       imp: "less",
       title: "Reachability Analyzer",
       what: "Reachability Analyzer checks if one resource can reach another one, and it names the part that blocks the way. It reads your settings and sends no real packets.",
-      why: "When a case turns into \"is it the network?\", Reachability Analyzer gives a clear yes or no for the AWS part and names the blocking rule, so nobody has to guess.",
+      why: "When a case turns into \"is it the network?\", Reachability Analyzer gives a clear yes or no for the AWS part and names a component that blocks the path, so nobody has to guess.",
       deep: [
         "You define a path: a source, a destination, the protocol and the port, for example from an internet gateway to an instance on TCP port 22. [[ra-how-reachability-analyzer-works]]",
         "It builds a model of the network configuration and checks the path against that model. It sends no packets. [[ra-how-reachability-analyzer-works]]",
@@ -359,7 +359,7 @@
       checks: ["`aws ec2 start-network-insights-access-scope-analysis --network-insights-access-scope-id nis-0abc`"],
       next: [
         { q: "Give an example of a Network Access Scope.", a: "Match every path from an internet gateway to a network interface, then exclude the paths that end at the web servers. The findings are everything else that the internet can reach. [[vpc-network-access-analyzer-what-is-network-access-analyzer]]" },
-        { q: "It found no paths. Does that prove that the network is closed?", a: "Not fully. It returns a representative set of findings, and it leaves some things out, such as paths into other accounts or Regions and the rules inside AWS Network Firewall. Treat an empty result as strong evidence, not as proof. [[vpc-network-access-analyzer-how-network-access-analyzer-works]]" }
+        { q: "It found no paths. Does that prove that the network is closed?", a: "Not fully. It returns a representative set of findings, and it leaves some things out, such as IPv6 traffic and paths that contain resources in other accounts or Regions. Treat an empty result as strong evidence, not as proof. [[vpc-network-access-analyzer-how-network-access-analyzer-works]]" }
       ],
       q: "What is the difference between the Reachability Analyzer and the Network Access Analyzer?",
       a: "They look in opposite directions. With the Reachability Analyzer I ask: can A reach B, and if not, why? That is for troubleshooting one connection that should work. With the Network Access Analyzer I ask: which connections are possible that should not be? For example, is there any way from the internet to the database subnets? That is for a security review. It can show many paths at once. Both read the settings and send no traffic. So both can be used on a production network without risk. In a support case, I would use the first one nearly every time. I would suggest the second one after an incident, when the customer wants to look for other open paths. I have not used either in production. I know them from the documentation.",
@@ -397,7 +397,7 @@
         "Console: CloudWatch, Network Monitoring. In Network Flow Monitor, look at the **network health indicator**. \"Degraded\" means that AWS itself had a network problem on at least one path that this monitor watches. Check which one."
       ],
       next: [
-        { q: "How is Network Flow Monitor different from VPC Flow Logs?", a: "Flow logs record which connections were accepted or rejected, with no delay or loss. Network Flow Monitor uses an agent on the instance to measure TCP round-trip time, retransmissions, timeouts and bytes sent, and it says whether the AWS network had a problem. [[amazoncloudwatch-monitoring-cloudwatch-networkflowmonitor-what-is-networkflowmonitor vpc-flow-logs-basics]]" },
+        { q: "How is Network Flow Monitor different from VPC Flow Logs?", a: "Flow logs record which connections were accepted or rejected; they do not measure delay or loss. Network Flow Monitor uses an agent on the instance to measure TCP round-trip time, retransmissions, timeouts and bytes sent, and it says whether the AWS network had a problem. [[amazoncloudwatch-monitoring-cloudwatch-networkflowmonitor-what-is-networkflowmonitor vpc-flow-logs-basics]]" },
         { q: "Where does a customer see whether AWS had an event that touched their account?", a: "In the AWS Health Dashboard. Every customer has it, at no extra cost and with no setup, and it shows events about AWS services and about the customer's own resources. [[health-ug-what-is-aws-health]]" }
       ],
       q: "A customer says: \"Our app was slow at 10 o'clock. Was it the AWS network?\" How do you answer?",
@@ -523,7 +523,7 @@
       title: "curl -v",
       terms: ["curl", "time-to-first-byte", "round-trip-time", "name-resolution-error", "connection-timed-out", "connection-refused"],
       what: "curl sends a web request from the command line. With `-v` it shows every step, so one command tests the name, the port, the certificate and the answer.",
-      why: "One `curl -v` tests the name, the port, the certificate and the answer, so it settles most \"network or app?\" questions in the first minute of a case. Interview reports and AWS postings both name command-line tools.",
+      why: "One `curl -v` tests the name, the port, the certificate and the answer, so it quickly shows whether to look at the network or the app. Interview reports and AWS postings both name command-line tools.",
       more: ["The wording differs a little between versions. What matters is **the last step that you see**."],
       ex: {
         label: "Example",
@@ -606,7 +606,7 @@
       title: "nc and telnet",
       terms: ["nc", "telnet", "connection-refused", "connection-timed-out", "name-resolution-error", "security-group"],
       what: "nc (netcat) opens a connection to a port and tells you if it worked. Telnet can do the same on machines that have no nc.",
-      why: "\"Cannot connect\" errors appear in almost every kind of case, and nc splits them into four causes with one command. Interview reports name ports and command-line tools.",
+      why: "\"Cannot connect\" can mean very different things, and nc sorts it into four cases with one command. Interview reports name ports and command-line tools.",
       ex: { label: "Example", code: "$ nc -vz 10.0.2.15 5432\nConnection to 10.0.2.15 5432 port [tcp/postgresql] succeeded!" },
       breaks: [
         "It says nothing about the app behind the port. The port can be open while the app is broken.",
@@ -669,7 +669,7 @@
       q: "The app runs, but the load balancer says that the target is unhealthy. What do you check on the machine?",
       a: "First I check that the app listens where I think it does. ss shows me the port and the address. A very common mistake is an app that listens only on 127.0.0.1. Then my test on the machine itself works, and every test from outside fails. If it listens on all addresses, I compare the port with the target group. Then I call the health path on the machine's private address, not on localhost. If that works, I do the same from another machine in the VPC. If it fails there, I look at the security group. It must allow the health check port from the load balancer. If it allows only the load balancer, my own test fails although all is well. I have run a web service in containers on EC2. With containers there is one more step: the port inside the container must be passed on to the machine. So I check both sides.",
       basis: "work",
-      short: "First I check that the app listens where I think. `ss -ltnp` shows the port and the address. An app on 127.0.0.1 passes my test on the machine and fails every test from outside. If it listens on all addresses, I compare the port with the target group, call the health path on the private address, then from another machine in the VPC. If that fails, the security group must allow the load balancer.",
+      short: "First I check that the app listens where I think. `ss -ltnp` shows the port and the address. An app on 127.0.0.1 passes my test on the machine and fails every test from outside. If it listens on all addresses, I compare the port with the target group, call the health path on the private address, then from another machine in the VPC. I also check that the security group allows the load balancer.",
       points: [
         "`ss -ltnp` shows who listens, on which address and port.",
         "0.0.0.0 means everyone; 127.0.0.1 means this machine only.",
@@ -685,12 +685,12 @@
       imp: "less",
       title: "ping",
       what: "ping sends a small message and waits for the echo. It tells you that a machine can be reached and how long the way takes.",
-      why: "Ping is often taken as proof that something is down. Using ping to test a web port is a classic mistake in support answers, so know what it can and cannot show.",
+      why: "A failed ping looks like proof that something is down, and often it is not. An AWS support insider writes that some candidates even want to use ping to test port 80, which it cannot do.",
       deep: [
         "ping sends an ICMP echo request, type 8, and the target answers with an echo reply, type 0. ICMP is the protocol for delivery messages, and it has no ports. [[rfc-792]]",
         "For each reply it prints the round-trip time and the TTL of the reply. At the end it shows the packet loss and the minimum, average and maximum round-trip time. [[man-ping]]",
         "`-c 4` stops after four requests. By default it sends 56 bytes of data, which makes 64 bytes with the 8-byte ICMP header. [[man-ping]]",
-        "`-M do` forbids splitting the packet on the way. With `-s 1472`, the 8-byte ICMP header and the 20-byte IP header make exactly 1500 bytes, so a failure shows that the path cannot carry 1500-byte packets. [[man-ping rfc-791]]"
+        "`-M do` forbids splitting the packet on the way. With `-s 1472`, the 8-byte ICMP header and the 20-byte IP header make exactly 1500 bytes. If a normal ping works and this one fails, the path cannot carry 1500-byte packets. [[man-ping rfc-791]]"
       ],
       breaks: [
         "No answer does not mean \"down\". Many firewalls block ping. A security group blocks it unless a rule allows it.",
@@ -852,7 +852,7 @@
       next: [
         { q: "How do you see every certificate that the server sends?", a: "Add `-showcerts`. It prints the list of certificates as the server sent it, so you can count them and see whether the intermediate one is there. [[man-openssl]]" },
         { q: "How do you read only the end date of the certificate?", a: "Send the output into `openssl x509 -noout -enddate`, which prints the notAfter date. `-checkend 2592000` instead ends with an error if the certificate expires within the next 30 days. [[man-opensslx509]]" },
-        { q: "How do you test whether the server accepts TLS 1.2?", a: "Add `-tls1_2`, which allows only that version. If the handshake fails, the server does not accept it. [[man-openssl]]" }
+        { q: "How do you test whether the server accepts TLS 1.2?", a: "Add `-tls1_2`, which allows only that version. If this handshake fails and the same command without the option works, the server most likely does not accept TLS 1.2. [[man-openssl]]" }
       ],
       q: "One customer's program rejects your certificate, but all browsers accept it. How do you find the reason?",
       a: "I look at what the server really sends, with openssl. My first idea is the chain. A certificate is signed by a middle authority, and that one is signed by a root that devices trust. The server should send its own certificate and the middle one. If the middle one is missing, some clients can fill the gap by themselves, and a simple program cannot. So I count the certificates in the output and read the check result at the end. If the chain is not complete, I install the full one. If the chain is fine, I check two more things. Does the program send the host name? An old one may not, and then it gets the default certificate. And does it trust this authority at all? The site I work on at Proptimal has Cloudflare in front. So there I would test two certificates, the one on the CDN and the one on the app.",
@@ -876,7 +876,7 @@
       why: "Windows has nslookup and not dig, so it is the DNS tool that you can ask any Windows user to run during a call.",
       deep: [
         "nslookup sends the question to the DNS server that the machine uses, or to the server that you name after the domain. [[x_nslookup]]",
-        "That server answers from its saved copy, or asks the other DNS servers for you. Either way it is not the official server for the name, so nslookup prints \"Non-authoritative answer\". [[rfc-1034]]",
+        "That server answers from its saved copy, or asks the other DNS servers for you. Usually it is not the official server for the name, and then nslookup prints \"Non-authoritative answer\". [[rfc-1034]]",
         "Only the domain's own name servers give an authoritative answer. You ask one of them directly by naming it as the server. [[rfc-1034 x_nslookup]]",
         "If the lookup fails, the message says why: \"Nonexistent domain\" means that the name does not exist, \"timed out\" means that the server did not answer, and \"Server failure\" means that it could not give a valid answer. [[x_nslookup]]"
       ],
@@ -908,12 +908,12 @@
       title: "\"My website is down\"",
       terms: ["curl", "name-resolution-error", "connection-timed-out", "connection-refused", "http-502", "http-504"],
       what: "This is the classic first question in support. It shows if you work in a fixed order and talk to the customer while you do it.",
-      why: "It is the classic first case in support and in interviews, and it shows whether you work in a fixed order and keep the customer informed while you do.",
+      why: "It is the classic first question in support, and it shows whether you work in a fixed order and keep the customer informed while you do.",
       deep: [
         "Ask three questions: is it down for everyone or for some users, what exactly do they see, and what changed today?",
         "Test the name: does it resolve to the right address? If not, the problem is DNS.",
         "Test the port: does 443 connect? A timeout points to the route, the security group or the network ACL; refused means that nothing listens.",
-        "Read the answer: a 502 or 504 means that the load balancer works and its targets do not; a 500 means the app, so read its log, then check the database.",
+        "Read the answer: a 502 or 504 means that the load balancer answered, so look at its targets; a 500 points to the app, so read its log, then check the database.",
         "While you work, tell the customer what you know and when you will write again."
       ],
       breaks: [
@@ -1033,7 +1033,7 @@
       title: "The interviewer plays the customer",
       terms: ["support-case", "connection-timed-out", "http-status-code", "root-cause", "mitigation"],
       what: "In some interviews you do not answer a question, you work a case: the interviewer plays a customer and gives you a fact only when you ask for it. It shows how you ask, how you sort the facts, and how you talk to a person who has a problem.",
-      why: "In support interviews outside AWS, for example at Microsoft and Nutanix, candidates report that the interviewer plays the customer. It tests how you ask, how you sort facts and how you talk to a person with a problem.",
+      why: "Two candidates report this format from similar jobs outside AWS: at Nutanix the interviewer posed as a client, and at Microsoft there was a practice call with a user. It tests how you ask, how you sort facts and how you talk to a person with a problem.",
       deep: [
         "Turn the complaint into one thing that you can test: what exactly fails, since when, and for whom.",
         "Ask one question at a time, and ask for the fact that the interviewer holds back, such as the exact error.",
@@ -1075,7 +1075,7 @@
       title: "You reach the end of what you know",
       terms: ["certificate", "certificate-authority", "digital-signature", "connection-timed-out"],
       what: "Interviewers at AWS often start with an easy question and go deeper until you no longer know, as a support candidate with an offer reported in 2024. This is normal, and an honest \"I do not know\" is much better than a wrong answer that sounds sure. [[man-cse2024 man-awsinterviewer]]",
-      why: "In reports about AWS support interviews, interviewers keep going deeper until the candidate no longer knows. How you handle that moment counts as much as what you know. [[man-cse2024 man-awsinterviewer]]",
+      why: "In reports about AWS support interviews, interviewers keep going deeper until the candidate no longer knows. Reaching that point is normal, so prepare what you say there. [[man-cse2024 man-awsinterviewer]]",
       deep: [
         "Say plainly that you do not know this part, without a long excuse.",
         "Step back to the closest thing that you do know, and say it.",
@@ -1136,7 +1136,7 @@
       q: "The interviewer says: \"Tell me everything you know about load balancers.\" How do you answer such an open question?",
       a: "First I ask what they are looking for: a short overview, or one part in depth? If it stays open, I answer in four steps: what it is, how it works, how it breaks, how I check it. A load balancer spreads the requests of all users over several servers. If one server fails, the site stays up. It listens on a port, for example 443, and it has a group of targets. A health check tests each one, and normally only healthy targets get requests. An Application Load Balancer reads the web request, so it can choose by host name or path. A Network Load Balancer looks only at addresses and ports, and it can have fixed addresses. It breaks in a few typical ways. The health check asks for the wrong path, so good servers look sick. A firewall blocks the way from the load balancer to the servers. Or the app is too slow, and the user gets a 504. To check it, I look at the health of the targets first, then at the code: 502, 503 or 504, then at the log of the app. Then I stop and ask where I should go deeper. The same four steps work for DNS, for TLS and for a VPC.",
       basis: "know",
-      short: "First I ask what they want: an overview, or one part in depth. If it stays open, I use four steps: what it is, how it works, how it breaks, how I check it. A load balancer spreads requests over several servers, health checks each target, and sends only to healthy ones. It breaks with a wrong health check path, a blocked security group, or a slow app: 504. Then I offer to go deeper.",
+      short: "First I ask what they want: an overview, or one part in depth. If it stays open, I use four steps: what it is, how it works, how it breaks, how I check it. A load balancer spreads requests over several servers, health checks each target, and normally sends only to healthy ones. It breaks with a wrong health check path, a closed security group, or a slow app. Then I offer to go deeper.",
       points: [
         "Ask what they want before you start.",
         "Four steps: what it is, how it works, how it breaks, how to check.",

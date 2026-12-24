@@ -23,6 +23,7 @@
       terms: ["dns", "default-gateway", "handshake", "tls", "http-request", "http-status-code"],
       diagram: "net-request",
       what: "The browser needs an address, a connection, a secure channel and then the page, in this order. Interviewers like this question, because they can stop you at any step and ask for more.",
+      why: "Many cases start with \"the site does not load\", and the error points to one step on this path. In the interview research, 7 of 20 reports name this question, and interviewers often stop you at a step and go deeper.",
       table: {
         head: ["Step", "What happens", "You see it with"],
         rows: [
@@ -52,6 +53,14 @@
       q: "I type https://www.example.com and press Enter. What happens, step by step?",
       a: "First the browser needs an address. It looks in its own saved answers. Then the system asks a DNS resolver and gets an IP address with a TTL. Next comes the connection. The address is not in my own network, so my laptop sends the packet to its router, and the routers pass it on. Then the TCP handshake on port 443: SYN, SYN-ACK, ACK. Then TLS. The browser says which site it wants. The server shows its certificate, and the browser checks the name, the dates and who signed it. Both sides also agree on keys, so everything that follows is encrypted. Now the browser sends the HTTP request: the method GET, the path and the host name. In AWS, a load balancer often takes it and passes it to a healthy target. The app may ask a database. The answer comes back with a status code, such as 200. The browser reads the page and loads the pictures and scripts in the same way. I use the same list for support cases. The error message tells me at which step it stopped. The site I work on at Proptimal has Cloudflare in front. So there the browser talks to the CDN first.",
       basis: "work",
+      short: "First DNS turns the name into an IP address. The address is not local, so the packet goes to my router. Then the TCP handshake on port 443, and TLS: the server shows its certificate and both sides agree on keys. Then the HTTP request. A load balancer passes it to the app, and the answer comes back with a status code. The error message tells me at which step it stopped.",
+      points: [
+        "DNS first: the name becomes an IP address, kept for its TTL.",
+        "The packet goes to the default gateway, the router.",
+        "TCP handshake on port 443, then the TLS certificate check.",
+        "The HTTP request carries the method, the path and the host name.",
+        "Each step has its own error, which shows where it stopped."
+      ],
       s: "rfc-1034 rfc-1122 rfc-9293 rfc-8446 rfc-9110 alb-introduction man-curl"
     },
     {
@@ -61,6 +70,7 @@
       title: "Network layers (OSI and TCP/IP)",
       terms: ["osi-model", "ip-address", "port", "connection-timed-out", "connection-refused", "http-status-code"],
       what: "A layer model splits a connection into steps, and each step has its own job. The OSI model has seven layers and the TCP/IP model has four, but for troubleshooting you only need their order.",
+      why: "The OSI model is named in 12 of 24 AWS cloud support postings and 10 of 20 interview reports in the research. In a case it saves time: once you know the layer, you stop checking security groups when the app has already answered.",
       table: {
         head: ["Layer", "It handles", "Test it with"],
         rows: [
@@ -84,6 +94,14 @@
       q: "How do you use the OSI model when you troubleshoot?",
       a: "I do not recite it. I use it to cut the problem in half. I test the port first, because that is the middle. If the port connects, the addresses, the routes and the firewalls are fine. Then I look at the certificate, the web answer and the app. If the port does not connect, I look at the route and the firewalls. It also helps me to read errors. A timeout belongs to the lower layers. A 403 or a 502 belongs to the top. So I do not waste time on security groups when the server has already answered. I learned the website path in this order: DNS, load balancer, network ACL and security group, instance, web server, app, database. That is the same idea with AWS names.",
       basis: "know",
+      short: "I don't recite the layers. I use them to cut the problem in half. I test the port first, because that's the middle. If it connects, addresses, routes and firewalls are fine, so I look up: the certificate, the HTTP answer, the app. If it doesn't, I look down at routes and firewalls. Errors fit layers too: a timeout is low, and a 403 or a 502 comes from the top.",
+      points: [
+        "Use the model to split the problem, not to recite it.",
+        "Test the port first, because it sits in the middle.",
+        "A timeout points to the lower layers.",
+        "A 403 or 502 means a server already answered.",
+        "Switch is layer 2, router layer 3, ALB layer 7."
+      ],
       s: "rfc-1122 alb-introduction nlb-introduction"
     },
     {
@@ -93,6 +111,7 @@
       title: "IP addresses, private and public",
       terms: ["ip-address", "private-ip-range", "public-ip", "elastic-ip", "internet-gateway", "link-local-address"],
       what: "An IP address is the number that packets are sent to, such as 10.0.1.20. Private addresses work only inside private networks, and public addresses work on the whole internet.",
+      why: "Customers often expect to see the public address on the machine, or bind an app to it, and then it fails. Knowing which address lives where also explains why a stop and start changes the public address.",
       more: ["The private ranges are 10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16."],
       breaks: [
         "An instance has only a private address, so nobody on the internet can reach it directly.",
@@ -111,6 +130,14 @@
       q: "An instance has a public IP. But on the machine itself you see only a private one. Is something wrong?",
       a: "No, this is normal. The instance only knows its private address. The public one lives at the internet gateway. When a packet leaves, the gateway puts the public address on it. When a packet comes in, it does the reverse. This matters in practice. An app cannot listen on the public address, because the machine does not have it. It should listen on all its own addresses, or on the private one. And inside the VPC, machines should talk to each other by private address or private name. Then the traffic stays inside, and security group rules that name another group work. I ran a web service in containers on an EC2 instance. There, too, the machine itself knows only its private address.",
       basis: "work",
+      short: "That's normal. The instance only knows its private address. The public one lives at the internet gateway, which swaps the addresses as packets go out and come in. So an app can't listen on the public address; it should listen on all its own addresses or the private one. Inside the VPC, machines should talk by private address, so traffic stays inside and security group rules that name a group work.",
+      points: [
+        "The instance sees only its private IP address, and that is normal.",
+        "The internet gateway swaps the public and private addresses.",
+        "Apps listen on all addresses or the private one, never the public one.",
+        "Inside the VPC, use private addresses or private names.",
+        "Private ranges: 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16."
+      ],
       s: "rfc-1918 vpc-vpc-internet-gateway ec2-using-instance-addressing vpc-security-group-rules rfc-3927"
     },
     {
@@ -120,6 +147,7 @@
       title: "CIDR and subnet math",
       terms: ["cidr", "subnet-mask", "subnet", "private-ip-range", "vpc-peering"],
       what: "CIDR writes an address range as a start and a number, such as 10.0.0.0/16. The number says how many of the 32 bits are fixed, so a bigger number means a smaller range.",
+      why: "Subnet math comes up when a subnet runs out of addresses, when a load balancer can't scale, or when two networks can't be peered because their ranges overlap. Subnets are named in 5 of 20 interview reports in the research.",
       table: {
         head: ["Range", "Addresses", "You can use in AWS"],
         rows: [
@@ -156,6 +184,14 @@
       q: "You need a subnet for 100 instances. Which size do you choose, and why?",
       a: "I count in powers of two. A /26 has 64 addresses, so it is too small. A /25 has 128. AWS keeps 5 of them in every subnet, so 123 are left. That fits 100 instances. But I would ask about growth. Load balancers, endpoints and Lambda also take addresses from the subnet. So I would rather take a /24, with 251 usable addresses, if the VPC has room. I would also check that the range does not overlap with another VPC or the office. Two VPCs with the same range cannot be peered. And with a VPN to the office, the VPC's own range always wins, so some traffic would never leave.",
       basis: "know",
+      short: "I count in powers of two. A /26 has 64 addresses, so it's too small. A /25 has 128, and AWS keeps 5 in every subnet, so 123 are left. That fits 100 instances, but load balancers, endpoints and Lambda take addresses too. So I'd rather take a /24, with 251 usable, if the VPC has room. And I'd check that the range doesn't overlap another VPC or the office.",
+      points: [
+        "Addresses = 2 to the power of (32 minus the prefix).",
+        "AWS keeps 5 addresses in every subnet.",
+        "A /25 gives 123 usable addresses, a /24 gives 251.",
+        "Leave room for load balancers, endpoints and Lambda.",
+        "Check that the range overlaps no other VPC or office network."
+      ],
       s: "vpc-subnet-sizing rfc-4632 alb-application-load-balancers peer-vpc-peering-basics vpn-vpn-route-priority lam-configuration-vpc"
     },
     {
@@ -165,6 +201,7 @@
       title: "TCP and UDP",
       terms: ["tcp", "udp", "handshake", "connection-refused", "connection-timed-out", "dns"],
       what: "TCP first sets up a connection, and then makes sure that all data arrives in the right order. UDP just sends packets without setup or checks, so it starts faster but can lose data.",
+      why: "TCP/IP is one of the two topics named most in the research: 16 of 24 AWS cloud support postings and 13 of 20 interview reports. In a case, the difference decides how you test, and a firewall rule for TCP does not open UDP.",
       breaks: [
         "TCP tells you that it failed: refused or timeout. With UDP you often hear nothing at all.",
         "A rule for TCP does not open UDP. DNS needs both on port 53, because long answers move to TCP.",
@@ -176,9 +213,23 @@
         { q: "Why does DNS use UDP, and when does it switch to TCP?", a: "A question and its answer are small, so one packet each way is enough, with no handshake. If the answer does not fit, the server sends a shortened one with a flag that says so, and the client asks again over TCP. AWS notes that answers over 512 bytes make many resolvers retry over TCP. Copies of whole zones between servers always use TCP. [[rfc-1035 rfc-1034 r53-best-practices-dns]]" },
         { q: "UDP has no handshake. How does an app on UDP know that data arrived?", a: "UDP itself does not tell it. The app adds its own checks: a DNS client asks again after a timeout, and a video call simply skips a lost packet. QUIC builds its own repairs on top of UDP, which is why HTTP/3 is reliable although it runs over UDP. [[rfc-768 rfc-1035 rfc-9114]]" }
       ],
+      deep: [
+        "**TCP sets up first.** The client sends SYN, the server answers SYN-ACK, and the client sends ACK. Only then does data flow. [[rfc-9293]]",
+        "**TCP numbers every byte.** The receiver confirms what arrived. If no confirmation comes in time, the sender sends that data again. [[rfc-9293]]",
+        "**UDP just sends.** Its header has only four fields: source port, destination port, length and checksum. RFC 768 says plainly that delivery and duplicate protection are not guaranteed. [[rfc-768]]",
+        "**On UDP, the app does the repairs.** A DNS client asks again after a timeout. QUIC, under HTTP/3, builds its own repairs on top of UDP. [[rfc-1035 rfc-9114]]"
+      ],
       q: "What is the difference between TCP and UDP, and why does it matter when you troubleshoot?",
       a: "TCP is like a phone call. Both sides say hello first, and lost words are repeated. UDP is like a postcard. You send it and hope. For troubleshooting this means: with TCP, I can test the port and get a clear result. Connected, refused or timeout. With UDP there is no hello, so an open port and a blocked port can look the same. Then I test with the real program. DNS is the best example. Most questions go over UDP. Long answers move to TCP. If a firewall allows UDP but blocks TCP, short answers work and long ones do not. That looks like a strange, random error, but it is a rule. At Volvo Cars I supported users with VPN problems. I keep in mind that a VPN needs its own ports and protocols open, before anything inside it can work.",
       basis: "work",
+      short: "TCP is like a phone call: both sides say hello first, and lost words are repeated. UDP is a postcard: you send it and hope. With TCP I can test a port and get a clear result: connected, refused or timeout. With UDP an open port and a blocked one can look the same, so I test with the real program. DNS uses both: most questions over UDP, long answers over TCP.",
+      points: [
+        "TCP sets up a connection and repairs losses; UDP does neither.",
+        "TCP gives clear errors: refused or timeout.",
+        "UDP often gives silence, so test with the real app.",
+        "DNS needs port 53 open for both UDP and TCP.",
+        "HTTP/3 runs over UDP, with its own repairs in QUIC."
+      ],
       s: "rfc-9293 rfc-768 rfc-1035 rfc-1123 r53-best-practices-dns rfc-9114"
     },
     {
@@ -189,6 +240,7 @@
       terms: ["handshake", "tcp-reset", "connection-refused", "connection-timed-out", "security-group", "network-acl"],
       diagram: "net-triage",
       what: "Before any data flows, the client sends **SYN**, the server answers **SYN-ACK**, and the client sends **ACK**. After these three steps, the **three-way handshake**, both sides know that the other one is there.",
+      why: "\"Connection refused\" or a timeout is how many network cases begin, and telling them apart separates a network problem from a server problem in the first minute. A 2022 report on a Microsoft support interview in the research names the TCP handshake.",
       breaks: [
         "SYN gets no answer: a timeout. Look at routes and firewalls.",
         "SYN gets a **RST** (reset): \"connection refused\". Nothing listens on that port.",
@@ -205,9 +257,23 @@
         { q: "How do you fix a full queue of new connections?", a: "Each listening socket keeps a queue of finished handshakes that the app has not taken yet. Its length is the backlog that the app passes to `listen`, and Linux caps it at `net.core.somaxconn`, 4096 by default since Linux 5.4 and 128 before it. When it is full, Linux by default ignores new clients instead of refusing them, so they wait and send again, while the server looks calm. Fix the slow part first, with more workers or faster code, then raise the backlog and the cap. [[man-listen man-ipsysctl]]" },
         { q: "Why do many TIME-WAIT connections matter?", a: "The side that closes first keeps the connection in TIME-WAIT for a while, so that late packets cannot mix with a new connection on the same ports. That is normal. But with thousands of short connections to one server, the client can run out of temporary ports. Reuse connections with keep-alive or a pool instead of opening a new one for each request. [[rfc-9293 man-ss]]" }
       ],
+      deep: [
+        "**SYN.** The client takes a temporary port and sends a SYN, with its first sequence number, to the server's port. [[rfc-9293]]",
+        "**SYN-ACK, or a reset.** If a program listens, the server answers with its own SYN and confirms the client's number. If nothing listens, it answers with a reset (RST), and `connect` fails with \"connection refused\". [[rfc-9293 man-connect]]",
+        "**ACK.** The client confirms the server's number. Both sides are now ESTABLISHED, and data can flow. [[rfc-9293]]",
+        "**If nothing comes back,** the client sends the SYN again a few times and then gives up with a timeout. From the client, a lost SYN and a lost SYN-ACK look the same. [[rfc-9293 man-connect]]"
+      ],
       q: "One client gets \"connection refused\", another gets a timeout. What is the difference?",
       a: "Refused is an answer. The client's first packet reached the machine, and the machine said no, because nothing listens on that port. So the route and the firewalls are fine. I go to the server and check if the app is running, on the right port and on the right address. A timeout is silence. The packet was dropped on the way, or the reply was. So I check the route, the security group and the network ACL. In AWS, a security group drops packets without an answer. So a missing rule looks like a timeout, not like a refusal. If two clients see different errors for the same server, I compare their paths. One gets through to the machine, and the other does not. At Volvo Cars I supported more than 1,000 platform users with VPN, sign-in and network problems. This one question already separates a network problem from a server problem.",
       basis: "work",
+      short: "Refused is an answer: the SYN reached the machine, and it sent back a reset because nothing listens on that port. So routes and firewalls are fine, and I check the app and its port. A timeout is silence: the packet or the reply was dropped on the way. So I check routes, the security group and the network ACL. A security group drops without answering, so a missing rule looks like a timeout.",
+      points: [
+        "SYN, SYN-ACK, ACK opens every TCP connection.",
+        "Refused means a reset: the machine answered, but nothing listens.",
+        "A timeout means silence: a route or a firewall dropped it.",
+        "A security group drops silently, so it causes timeouts.",
+        "If two clients see different errors, compare their paths."
+      ],
       s: "rfc-9293 man-curlerr b-curlconnect vpc-flow-log-records ec2-troubleshootinginstancesconnecting"
     },
     {
@@ -216,6 +282,7 @@
       imp: "less",
       title: "How a connection ends, and how TCP repairs losses",
       what: "A normal end is polite: each side says \"I am done\" with a **FIN**, and the other side confirms it. A **reset** (RST) ends the connection at once.",
+      why: "\"It's slow, but it never fails\" is a common complaint, and TCP's repairs are why nothing shows up as an error. Knowing FIN, reset, CLOSE-WAIT and TIME-WAIT also lets you read `ss` output on a customer's server.",
       more: [
         "While the connection is open, TCP also repairs. It gives every byte a number, the **sequence number**. The receiver confirms what arrived. This is the **acknowledgement**. If it does not come in time, the sender sends the data again, and this is a **retransmission**. The receiver also says how much it can take at the moment, the **window**."
       ],
@@ -231,9 +298,22 @@
         "In tcpdump, `[F.]` is a FIN and `[R]` is a reset.",
         "In AWS, **Network Flow Monitor** in CloudWatch shows retransmissions and round-trip times. It needs a small agent on the instances."
       ],
+      next: [
+        { q: "What is the difference between a FIN and a reset?", a: "A FIN is a polite end, and a reset is an abort. With a FIN, one side says it has nothing more to send, the other side confirms, and data already sent is still delivered. A reset ends the connection at once, and the app is told that it was aborted, which it reports as \"connection reset by peer\". [[rfc-9293]]" },
+        { q: "Many connections sit in CLOSE-WAIT on a server. What does that tell you?", a: "The app has a bug: the other side closed, and the app never closed its own end. CLOSE-WAIT means that the FIN has arrived and TCP waits for the program to close. A restart hides it for a while, but the fix is in the code. [[rfc-9293 man-ss]]" },
+        { q: "What is the TCP window?", a: "How much data the receiver can take right now. It sends this number in every segment, and at zero the sender must wait. On long paths, the window scale option allows a bigger window, so one connection can keep the line busy. [[rfc-9293 rfc-7323]]" }
+      ],
       q: "A download is very slow, but it never fails. How do you find out if the network loses packets?",
       a: "TCP hides lost packets. It sends the lost part again, so nothing fails, but it takes longer. So I do not look for errors. I look for repairs. The number to watch is the retransmissions. In AWS, Network Flow Monitor in CloudWatch shows them together with the round-trip time. On the machine itself, a tcpdump file opened in Wireshark shows them too. If many packets are sent again, I look for the place where they get lost, with mtr from both sides. If there are almost none, I think of two other reasons. The receiver may be too slow, and then its window is small. Or the way is long. A connection can send only a limited amount before it must wait for a confirmation. So a long distance makes a single connection slow, even on a perfect line. And I compare. Is it slow for everyone, or only from one place? Is a small file slow too? The idea that I keep is this: slow without an error often means that TCP is repairing something.",
       basis: "know",
+      short: "TCP hides losses: it sends the lost part again, so nothing fails, it just takes longer. So I look for repairs, not errors. The number to watch is retransmissions. Network Flow Monitor in CloudWatch shows them with the round-trip time, and a tcpdump file in Wireshark shows them too. Many of them: I find where with mtr from both sides. Almost none: the receiver may be slow, or the path is long.",
+      points: [
+        "Slow without errors often means TCP is repairing losses.",
+        "Watch retransmissions and the round-trip time.",
+        "Network Flow Monitor or a tcpdump capture shows them.",
+        "A small window means the receiving app is slow.",
+        "A long path slows one connection even on a clean line."
+      ],
       s: "rfc-9293 man-ss man-tcpdump vpc-nat-gateway-troubleshooting amazoncloudwatch-monitoring-cloudwatch-networkflowmonitor-what-is-networkflowmonitor"
     },
     {
@@ -243,6 +323,7 @@
       title: "Ports and ephemeral ports",
       terms: ["port", "ephemeral-port", "stateful-firewall", "security-group", "network-acl"],
       what: "A port is a number that tells a machine which program gets the packet. The client uses a temporary port for itself, the ephemeral port, and the reply goes back to that one.",
+      why: "\"It fails sometimes\" can come from a network ACL that opens only part of the temporary range. Ports are named in 8 of 20 interview reports in the research, and a wrong port is behind many refused connections and unhealthy targets.",
       breaks: [
         "The app listens only on 127.0.0.1, which means \"this machine only\". Nobody else can reach it.",
         "The app listens on 8080, but the rule or the target group says 80.",
@@ -253,9 +334,23 @@
         { q: "Many clients use port 443 on one server at the same time. How does the server keep them apart?", a: "A connection is known by four numbers: the client's address and port, and the server's address and port. Each client connection has its own temporary port, so no two are the same, even though all of them end at 443. [[rfc-9293]]" },
         { q: "A new program will not start, because its port is taken. What do you do?", a: "Find who holds it: `sudo ss -ltnp` shows the program and its process ID next to each listening port. Often it is an old copy of the same program that never stopped. Stop that one, or move one of them to another port and change the rules to match. [[man-ss]]" }
       ],
+      deep: [
+        "**The server listens.** A program opens a socket on a known port, such as 443, and waits. `ss -ltn` lists these listening ports. [[man-ss man-listen]]",
+        "**The client takes a temporary port.** The kernel picks a free one from its local range. On Linux, `net.ipv4.ip_local_port_range` sets it, 32768 to 60999 by default. [[man-ipsysctl]]",
+        "**Four numbers name the connection:** the client's address and port, and the server's address and port. So many clients, and many tabs of one client, can use port 443 at the same time. [[rfc-9293]]",
+        "**The reply reverses them.** It goes from port 443 back to the client's temporary port. A security group matches it to the open connection. A network ACL needs an allow rule for that port range, or its last rule, which has no number, denies it. [[ec2-security-group-connection-tracking vpc-custom-network-acl]]"
+      ],
       q: "Why does a network ACL need a rule for ports 1024 to 65535?",
       a: "Because of the reply. When a client connects to port 443, it uses a temporary port on its own side. The server sends the answer to that temporary port. A security group remembers the connection and lets the answer through. A network ACL does not remember anything, so the answer needs its own rule. The exact range depends on the client. Linux uses 32768 to 60999 by default. AWS's page still gives 61000, the default of older kernels. Load balancers, NAT gateways and Lambda use 1024 to 65535. So the safe choice for replies is 1024 to 65535. If only a part of the range is open, some connections work and some do not. That is why I ask about network ACLs when I hear \"it fails sometimes\". I have not managed network ACLs in production. At Volvo Cars I worked with Azure Kubernetes. The question there is the same: which port does the app really use?",
       basis: "bridge",
+      short: "Because of the reply. A client that connects to port 443 uses a temporary port on its own side, and the server answers to that port. A security group remembers the connection and lets the answer through. A network ACL remembers nothing, so the answer needs its own rule. The range depends on the client: Linux uses 32768 to 60999, and load balancers, NAT gateways and Lambda use 1024 to 65535.",
+      points: [
+        "The client uses a temporary port, the ephemeral port, for each connection.",
+        "Replies go back to that temporary port.",
+        "Security groups let replies through; network ACLs do not.",
+        "Open 1024 to 65535 for replies in network ACLs.",
+        "Part of the range open means some connections fail."
+      ],
       s: "vpc-custom-network-acl vpc-infrastructure-security rfc-1122 man-ss man-ipsysctl k-portrange41"
     },
     {
@@ -264,6 +359,7 @@
       imp: "less",
       title: "Switch, router and MAC address",
       what: "A **switch** connects the machines inside one network and uses their hardware address, the **MAC address**. A **router** connects different networks and uses the IP address.",
+      why: "Routing, switching and ARP are named in 13 of 24 AWS cloud support postings in the research. In troubleshooting it tells you where to look: a machine that reaches its neighbors but nothing else points to the router.",
       table: {
         head: ["Question", "MAC address", "IP address"],
         rows: [
@@ -293,6 +389,14 @@
       q: "What is the difference between a switch and a router?",
       a: "A switch works inside one network. It reads the MAC address, the hardware address of the network card, and passes the data to the right machine. A router connects networks. It reads the IP address, looks into its route table and sends the packet to the next network. Both addresses travel with the packet. The IP address says where it goes in the end. The MAC address says only who gets it next. So the MAC address changes at every router, and the IP address stays the same, unless NAT changes it. ARP connects the two. It asks in the local network who has a certain IP address, and the answer is a MAC address. For troubleshooting I use it like this. If a machine reaches its neighbours but nothing else, I look at the router. If it does not even reach its neighbours, I look at the cable, the Wi-Fi or the switch. In AWS I would not see a switch at all. A VPC has a router, and I control it with route tables. So I keep one thing in mind: what each address is for. That shows me where to look.",
       basis: "know",
+      short: "A switch works inside one network. It reads the MAC address, the hardware address of the network card, and passes the frame to the right port. A router connects networks. It reads the IP address and uses its route table to send the packet on. The MAC address changes at every router; the IP address stays, unless NAT changes it. ARP links the two. In a VPC I only control the router, with route tables.",
+      points: [
+        "A switch works inside one network, by MAC address.",
+        "A router joins networks, by IP address and route table.",
+        "The MAC address changes at every router; the IP address stays.",
+        "ARP finds the MAC address for a local IP address.",
+        "In a VPC you control only the router, with route tables."
+      ],
       s: "man-kbridge rfc-1812 rfc-826 vpc-subnet-route-tables vpc-subnet-sizing man-ipaddr man-ipneigh"
     },
     {
@@ -301,6 +405,7 @@
       imp: "less",
       title: "ARP",
       what: "ARP finds the hardware address (the MAC address) of a machine in the same network when you know only its IP address. It asks everyone nearby \"who has this address?\", and the owner answers.",
+      why: "ARP is part of \"routing, switching, ARP\", which 13 of 24 AWS cloud support postings in the research name. It explains odd faults in an office network where only one address range fails, and why VPC Flow Logs never show it.",
       breaks: [
         "Wrong mask: the machine thinks that a far address is nearby. It asks with ARP, and nobody answers.",
         "Two machines have the same IP address. Traffic goes to one or the other."
@@ -311,9 +416,23 @@
         { q: "Follow one ping to a machine in another network, there and back.", a: "A sees that the target is not in its subnet, so it sends the echo request to its router: it uses ARP for the router's MAC address, not for the target's. The router lowers the TTL by one, looks up its route, and sends the packet on with new MAC addresses for the next link. This repeats until the last router uses ARP for the target. The target sends an echo reply, which travels back the same way, though not always along the same path. [[rfc-792 rfc-826 rfc-1812]]" },
         { q: "How does this work in IPv6?", a: "IPv6 has no ARP. Neighbor Discovery does the job with ICMPv6 messages. A Neighbor Solicitation goes to a multicast address made from the target's address, not to everyone, and the target answers with a Neighbor Advertisement. Routers announce themselves and their prefixes with Router Advertisements, so a host finds its router, and often builds its own address, without DHCP. [[rfc-4861]]" }
       ],
+      deep: [
+        "**Look in the cache.** The machine checks its neighbor table, which `ip neigh` shows, for the IP address it needs. [[man-ipneigh]]",
+        "**Ask everyone.** If the entry is missing, it sends an ARP request as a broadcast: who has 10.0.0.5? [[rfc-826]]",
+        "**The owner answers directly.** Only the machine with that address replies, and it sends the reply straight to the asker, not as a broadcast. [[rfc-826]]",
+        "**Both sides keep the pair.** The target already saved the asker's address and MAC address from the request, and the asker saves the reply. The next packets need no question. [[rfc-826 man-ipneigh]]"
+      ],
       q: "When does a machine use ARP, and when does it use its router?",
       a: "The machine first asks: is this address in my own network? It uses its mask to decide. If yes, it uses ARP to find the hardware address and sends the packet directly. If no, it sends the packet to its router, the default gateway. It uses ARP only to find the router. So a wrong mask gives a strange picture. The internet works, but some machines that should go through the router do not, because my machine looks for them nearby. In AWS you rarely need this. But for an on-premises customer it is a good check when only one address range fails. I have not solved an ARP problem at work. I know it as the last step at the bottom of the path.",
       basis: "bridge",
+      short: "The machine first asks: is this address in my own network? Its mask decides. If yes, it uses ARP to find the target's MAC address, its hardware address, and sends the packet directly. If no, it sends the packet to its router, the default gateway, and uses ARP only to find the router. So a wrong mask makes some far addresses fail: the machine looks for them nearby, and nobody answers.",
+      points: [
+        "The mask decides if an address is local or remote.",
+        "Local: ARP for the target's MAC address, then send directly.",
+        "Remote: ARP for the router's MAC address, then send to the router.",
+        "A wrong mask makes far machines look local.",
+        "IPv6 uses Neighbor Discovery instead of ARP."
+      ],
       s: "rfc-826 rfc-1122 man-ipneigh vpc-flow-logs-limitations"
     },
     {
@@ -323,6 +442,7 @@
       title: "DHCP: how a device gets its address",
       terms: ["dhcp", "subnet-mask", "default-gateway", "arp", "link-local-address"],
       what: "DHCP gives a device its network settings when it joins a network: an IP address, the mask, the router and the DNS server. The device and the server exchange four messages: **discover**, **offer**, **request** and **acknowledge**.",
+      why: "DHCP is named in 7 of 20 interview reports in the research. In support, one look at `ipconfig /all` often settles the case: a 169.254 address or a wrong DNS server shows where the fault is.",
       table: {
         head: ["Step", "What happens"],
         rows: [
@@ -355,6 +475,14 @@
       q: "You connect a new laptop to the office network. What happens before it can open a website?",
       a: "The laptop has no address yet, so it asks for one. It sends a DHCP discover message to everyone in the local network. A server offers an address, the laptop requests it, and the server acknowledges it. With the address come the mask, the router and the DNS server. All of this is lent for a certain time, the lease. Now the laptop can look up the name of the website. If the DNS server is in another network, the laptop needs its router first. It uses ARP to find the router's hardware address. Then the DNS question goes out, and after that the connection to the website. If this fails, I look at the address first. If it starts with 169.254, no DHCP server answered. Then I check the cable, the Wi-Fi and the DHCP server. If the address is fine but names do not work, I check which DNS server the laptop got. At Volvo Cars I supported more than 1,000 platform users with VPN, sign-in and network problems. In a case like that, a good first question is: which address and which DNS server does this laptop have right now?",
       basis: "work",
+      short: "The laptop has no address, so it sends a DHCP discover to everyone in the local network. A server offers an address, the laptop requests it, and the server acknowledges. With the address come the mask, the router and the DNS server, all lent for a time, the lease. Then it uses ARP to find the router, asks DNS for the site's name, and connects. A 169.254 address means no DHCP server answered.",
+      points: [
+        "Four messages: discover, offer, request, acknowledge.",
+        "DHCP gives the address, mask, router and DNS server.",
+        "The address is lent for a lease and renewed at half time.",
+        "169.254.x.x means no DHCP server answered.",
+        "Then ARP for the router, a DNS lookup, and the connection."
+      ],
       s: "rfc-2131 rfc-3927 rfc-826 man-ipconfig man-resolvectl vpc-dhcpoptionsetconcepts vpc-dhcpoptionset"
     },
     {
@@ -364,6 +492,7 @@
       title: "A user has no internet, no Wi-Fi or no VPN",
       terms: ["dhcp", "link-local-address", "default-gateway", "dns", "nslookup"],
       what: "Help desk and IT support interviews often start here: one person cannot get online, or the VPN connects and nothing inside works. Work from the device outward: the link, the address, the router, then names. Ask early whether other people have the same problem, because that decides where you look.",
+      why: "Help desk and IT support interviews often start with this case, and the same order works for a VPN user who connects but reaches nothing inside. An AWS interviewer quoted in the research also asks candidates to explain things to someone who doesn't know the subject, which this case tests.",
       table: {
         head: ["Check", "On Windows", "What it tells you"],
         rows: [
@@ -396,6 +525,14 @@
       q: "A user calls: \"I have no internet.\" Walk me through it.",
       a: "First I ask if anyone near them has the same problem, because that decides where I look. If the whole office is down, it is the network, and I check the router and the provider's line. If it is only this user, I work from the device outward. Is Wi-Fi on, airplane mode off, the cable in? Then I have them run ipconfig with the option all, and read the address back to me. An address that starts with 169.254 means that no DHCP server answered, so I renew the lease and check the Wi-Fi or the port. A normal address with a gateway means that I ping the gateway next. No reply means the problem sits between the laptop and the router. If the gateway answers, I try a name. If an IP address works but a name does not, it is DNS, and I read the DNS servers in the same output. I say each step in plain words, and I tell the user what I found before I move on, so they know what is happening.",
       basis: "know",
+      short: "First I ask if anyone near them has the same problem. Everyone means the network; one user means the device. Then I work outward. Wi-Fi on, airplane mode off, cable in? Then ipconfig /all. A 169.254 address means no DHCP answer, so I renew the lease. A normal address means I ping the gateway. If it answers, I try a name. If an IP address works but a name doesn't, it's DNS.",
+      points: [
+        "Ask first: only this user, or everyone?",
+        "Work from the device outward: link, address, router, names.",
+        "ipconfig /all shows the address, gateway and DNS servers.",
+        "169.254.x.x means that no DHCP server answered.",
+        "An IP address works but a name fails: DNS."
+      ],
       s: "man-ipconfig rfc-2131 rfc-3927 man-wifiwin man-ping man-resolvedns cvpn-split-tunnel-vpn"
     },
     {
@@ -404,6 +541,7 @@
       imp: "less",
       title: "MTU and fragmentation",
       what: "MTU (maximum transmission unit) is the biggest packet that a link can carry, in bytes. A packet that is too big is cut into pieces, called fragments, or it is dropped.",
+      why: "\"Small things work, big things hang\" shows up with VPNs and with traffic that leaves the VPC, where the limit drops from 9001 to 1500 or less. MTU is named in 2 of 20 interview reports in the research, so it's less common, but quick to spot once you know the pattern.",
       more: [
         "Inside a VPC it is 9001. Through a transit gateway or peering between Regions it is 8500. Through an internet gateway it is 1500. In a Site-to-Site VPN it is 1446."
       ],
@@ -417,9 +555,22 @@
         "`tracepath host` shows the packet size along the path.",
         "Fix: on an AWS Site-to-Site VPN, lower the segment size (MSS) on the VPN device to 1406 or less. On other paths, allow ICMP type 3 code 4 (\"too big\")."
       ],
+      next: [
+        { q: "What is the difference between MTU and MSS?", a: "MTU is the biggest whole packet a link carries, and MSS is the biggest piece of TCP data in one segment. So the MSS should be the MTU minus the IP and TCP headers, 40 bytes for IPv4 without options: 1460 for a 1500-byte MTU. Each side announces its MSS only in its SYN, which is why a VPN device can lower it to fit the tunnel. [[rfc-9293]]" },
+        { q: "Why is 1472 the test size for a 1500-byte path?", a: "Because ping adds 28 bytes of headers: 20 for IPv4 and 8 for ICMP. 1472 plus 28 is 1500, one full packet. With `-M do`, a packet that is too big fails instead of being split. [[man-ping rfc-791 rfc-792]]" },
+        { q: "Inside a VPC the MTU is 9001. Why does internet traffic use 1500?", a: "An internet gateway forwards packets up to 1500 bytes only, so AWS recommends 1500 for internet traffic. Path MTU Discovery normally makes the sender adapt, but it needs the ICMP \"too big\" message to come back. A network ACL that denies ICMP can block it even when the security group allows it. [[ec2-network-mtu vpc-path-mtu-discovery]]" }
+      ],
       q: "Login works, but big downloads hang. What is your theory, and how do you prove it?",
       a: "My theory is packet size. The handshake and a login use small packets. A download uses full ones. If one link on the way is smaller, the full packets are dropped. Normally a router sends back \"too big\", and the sender adapts. If a firewall blocks that message, the sender keeps trying, and the download hangs. I prove it with ping. I send a packet of 1500 bytes that may not be split. If it fails, I go down until it passes. That number is the real limit of the path. Then I fix the cause. On an AWS Site-to-Site VPN, I set a smaller segment size on the VPN device, because this VPN does not support the \"too big\" message. On other paths, I allow that message in the firewall. I supported VPN users at Volvo Cars. I cannot say that I solved this fault there. But I know where it hides: in tunnels, because they leave less room.",
       basis: "work",
+      short: "My theory is packet size. A login uses small packets; a download uses full ones. If one link on the path is smaller, full packets get dropped. A router should send back \"too big\", but if a firewall blocks that ICMP message, the sender never learns. I prove it with ping, don't fragment, size 1472, and go down until it passes. Then I lower the segment size on the VPN, or allow the message.",
+      points: [
+        "Small packets work, and full-size packets get dropped.",
+        "A blocked ICMP \"too big\" message breaks path MTU discovery.",
+        "Test with ping, don't fragment, size 1472, then go down.",
+        "Tunnels such as VPNs leave less room for data.",
+        "Fix: lower the MSS, or allow ICMP type 3 code 4."
+      ],
       s: "ec2-network-mtu vpc-path-mtu-discovery rfc-1191 vpn-vpn-limits tgw-transit-gateway-quotas vpc-nat-gateway-troubleshooting man-ping"
     },
     {
@@ -429,6 +580,7 @@
       title: "When they stop you and go deeper",
       terms: ["handshake", "ephemeral-port", "round-trip-time", "sni", "cipher-suite", "time-to-first-byte"],
       what: "After \"what happens when you open a website\", the interviewer often picks one step and asks for more. They ask until you no longer know, and that is normal. Practice the main answer in three lengths: one minute, three minutes with one detail for each step, and one step in depth.",
+      why: "Interviewers often go deeper until you stop: ten people in the research describe it, eight of them for Amazon or AWS jobs. \"I don't know this part, and here is how I'd find out\" is a good answer; a confident wrong one is not.",
       table: {
         head: ["They ask", "Short answer"],
         rows: [
@@ -466,6 +618,14 @@
       q: "You said that the browser opens a connection to port 443. Go deeper: what happens between the first packet and the first byte of the page?",
       a: "First the TCP handshake. My side sends a SYN from a temporary port to port 443. The server answers with SYN-ACK, and my side confirms with an ACK. That costs one round trip, so a far server is slower here. Then TLS. My browser sends the name of the site and the encryption methods that it knows. The server chooses one and sends its certificate. My browser checks the name, the dates and who signed it. Both sides now have the same keys. With TLS 1.3 this costs one more round trip. After that, the browser sends the HTTP request. From here the time belongs to the server: a load balancer, the app and perhaps a database. When their answer starts to arrive, that is the first byte. curl can print the time of each step. So if somebody says that a site is slow, I do not guess. I look at which step takes the time: the name, the connection, the certificate or the app.",
       basis: "know",
+      short: "First the TCP handshake, from a temporary port to 443. That's one round trip, so a far server is slower here. Then TLS: the browser sends the site name and the methods it knows, the server picks one and sends its certificate, and both sides agree on keys. With TLS 1.3 that's one more round trip. Then the HTTP request. From there the time belongs to the server, until the first byte arrives.",
+      points: [
+        "The TCP handshake costs one round trip.",
+        "TLS 1.3 adds one more round trip.",
+        "The browser sends the site name (SNI) and checks the certificate.",
+        "After the request, the time belongs to the server.",
+        "curl's timings show which step is slow."
+      ],
       s: "rfc-9293 rfc-8446 rfc-1035 rfc-2131 rfc-826 rfc-6066 rfc-9110 rfc-9113 man-curl b-firefox136 b-chrome154"
     },
     {
@@ -475,6 +635,7 @@
       title: "DNS: from a name to an address",
       terms: ["dns", "recursive-resolver", "root-server", "tld", "authoritative-name-server", "ttl"],
       what: "DNS turns a name such as www.example.com into an IP address. Your device asks a **resolver**, and the resolver asks the root servers, then the servers for .com, and then the name servers of example.com.",
+      why: "DNS is one of the two topics named most: 16 of 24 AWS cloud support postings and 12 of 20 interview reports in the research. Blaming the app when DNS is set up wrongly is a classic mistake that an AWS support insider names.",
       more: [
         "The name servers that hold the real records are called **authoritative**. A resolver only keeps copies.",
         "Your device asks a **recursive** question: \"Give me the final answer.\" The resolver asks the others in an **iterative** way: each one only says whom to ask next."
@@ -497,6 +658,14 @@
       q: "A user types your domain name. What happens until the first packet reaches your server?",
       a: "The browser first looks in its own saved answers, and the operating system does the same. If there is nothing, the device asks a resolver, usually the one from the company or the internet provider. If the resolver has no copy, it asks step by step. A root server names the servers for .com. Those name the servers for my domain. My name servers give the real address, together with a TTL, the time that others may keep it. The resolver saves the answer and passes it on. Then the browser opens a TCP connection to that address. So when a name fails, I ask who gave the wrong answer: my name servers, or somebody with an old copy. The site I work on at Proptimal uses Cloudflare for DNS, with the CDN in front. So the address that users get is not the one of my app. It is important to know that before you test.",
       basis: "work",
+      short: "The browser and the operating system check their saved answers first. If there's nothing, the device asks a resolver, usually the company's or the provider's. With no copy, the resolver asks step by step: a root server names the .com servers, those name my domain's name servers, and those give the address with a TTL. The resolver saves it and passes it on. Then the browser opens a TCP connection.",
+      points: [
+        "Browser and operating system caches come first.",
+        "The device asks a recursive resolver for the final answer.",
+        "The resolver asks the root, then .com, then the domain's own servers.",
+        "The answer comes with a TTL, and copies are kept that long.",
+        "When a name fails, ask who gave the wrong answer."
+      ],
       s: "rfc-1034 rfc-1035 rfc-2308 r53-welcome-dns-service man-dig"
     },
     {
@@ -505,6 +674,7 @@
       imp: "less",
       title: "DNS record types",
       what: "A DNS record is one entry in a zone, the list of names for one domain. Its type says what it holds: an address, another name, a mail server and so on.",
+      why: "Customers who point a bare domain at a load balancer hit the CNAME rule at once. Name servers at the registrar that don't match the zone explain many \"my DNS change has no effect\" cases.",
       table: {
         head: ["Type", "It holds", "Watch out"],
         rows: [
@@ -521,9 +691,22 @@
         "The NS records at the registrar do not match the zone that you edit. Your changes then have no effect."
       ],
       checks: ["`dig NS example.com`, `dig CNAME www.example.com`", "`aws route53 list-resource-record-sets --hosted-zone-id Z123`"],
+      next: [
+        { q: "How is an alias different from a CNAME for the client?", a: "With an alias, Route 53 answers directly with the target's addresses; with a CNAME, the resolver must ask again. In `dig`, an alias shows up as an A or AAAA record, and a CNAME as a CNAME. Route 53 charges for CNAME queries, and a CNAME to another Route 53 record counts as two queries. [[r53-resource-record-sets-choosing-alias-non-alias]]" },
+        { q: "The domain is registered elsewhere. How does Route 53 become its DNS?", a: "At the registrar, set the four name servers that Route 53 lists for the hosted zone. Until then, edits in Route 53 change nothing, because the world still asks the old servers. Resolvers often keep the old name servers for 24 to 48 hours, so plan for that. [[r53-troubleshooting-domain-unavailable]]" },
+        { q: "Can you set the TTL of an alias record?", a: "Not when it points to an AWS resource. Route 53 then uses that resource's default TTL. An alias to another record in the same zone uses the TTL of that record. [[r53-resource-record-sets-choosing-alias-non-alias]]" }
+      ],
       q: "A customer wants example.com, without www, to point to a load balancer. A CNAME is refused. What do you suggest?",
       a: "I would suggest an alias record. The top of a domain, also called the zone apex, already has other records, such as the name servers. A CNAME says \"this name is only another name for that one\", so it cannot stand next to them. That is a rule of DNS, not of AWS. An alias is a special record in Route 53. It points to an AWS resource, such as a load balancer or CloudFront, and gives back its current addresses. It is allowed at the top of the domain. It also costs nothing for these targets, and it follows when the load balancer changes its addresses. So nobody should write those addresses down by hand. For www, both a CNAME and an alias work. I have worked with Cloudflare for DNS, not with Route 53 in production. But the rule about the top of the domain is the same everywhere.",
       basis: "know",
+      short: "I'd suggest a Route 53 alias record. The top of the domain, the zone apex, already has records such as the name servers, and a CNAME can't stand next to other records. That's a DNS rule, not an AWS one. An alias points to an AWS resource, such as a load balancer or CloudFront, and returns its current addresses. It's allowed at the apex, free for these targets, and follows the load balancer's changes.",
+      points: [
+        "A CNAME can't exist at the zone apex.",
+        "A Route 53 alias record can, and points to an AWS resource.",
+        "Route 53 doesn't charge for alias queries to AWS resources.",
+        "The alias follows the load balancer's changing addresses.",
+        "Never write a load balancer's IP addresses into a record."
+      ],
       s: "r53-resourcerecordtypes r53-resource-record-sets-choosing-alias-non-alias rfc-2308 rfc-1034"
     },
     {
@@ -533,6 +716,7 @@
       title: "DNS TTL and caching",
       terms: ["ttl", "dns-record", "a-record", "recursive-resolver", "curl"],
       what: "TTL (time to live) is the number of seconds for which others may keep a DNS answer. Until it runs out, resolvers, devices and browsers can go on with the old answer.",
+      why: "\"I changed DNS, but users still reach the old server\" is common enough that AWS has a troubleshooting page for it, and the old TTL is nearly always the reason. Negative caching also explains why a brand new name can stay missing for a while.",
       breaks: [
         "After a change, some users reach the old address until the TTL has run out.",
         "\"No such name\" is kept as well. This is called **negative caching**. If you look up a name before you create it, it stays missing for a while.",
@@ -545,9 +729,24 @@
         { q: "You lowered the TTL in time, but a few users still reach the old server. Why?", a: "Something on their side keeps the answer longer. A program can have its own cache; Java is the known case, and AWS says to set its TTL by hand. Or the user has the old address in the hosts file. Ask the user to empty the saved answers, test with `dig`, and look at the hosts file. [[sdk-for-java-developer-guide-jvm-ttl-dns man-hosts man-dig]]" },
         { q: "How do you empty the DNS cache on a computer?", a: "On Windows, `ipconfig /flushdns`. On Linux with systemd-resolved, `resolvectl flush-caches`. The browser may keep its own copy, so test again in a new window or with `curl`. [[man-ipconfig man-resolvectl]]" }
       ],
+      deep: [
+        "**The zone owner sets the TTL.** Every record carries a TTL in seconds, chosen by whoever manages the zone. [[rfc-1034]]",
+        "**Resolvers keep a copy for that long.** A second `dig` to the same resolver often shows a smaller TTL: the time its saved copy has left. [[rfc-1034 man-dig]]",
+        "**At zero the copy is dropped,** and the next question goes to the domain's own name servers again. Until then, users of that resolver don't see a change. [[rfc-1034]]",
+        "**\"No such name\" is kept too.** Its time comes from the zone's SOA record: the smaller of the SOA's own TTL and its minimum field. [[rfc-2308]]",
+        "**Programs can keep their own copy.** The JVM has its own DNS cache, so AWS says to set its TTL by hand. [[sdk-for-java-developer-guide-jvm-ttl-dns]]"
+      ],
       q: "You will move a site to a new IP address on Saturday at 10:00. How do you prepare DNS?",
       a: "I start days before. I look at the TTL. If it is one day, I lower it to 60 seconds at least one day before the move. The old TTL has to run out first, so that everyone has picked up the short one. On Saturday I check that the new server works. I use curl with the resolve option, so that I test the real name against the new address before users see it. Then I change the record. Within a minute or two most users are on the new server. I keep the old server running, because some programs keep addresses longer than they should. I watch its log. When nobody comes any more, I turn it off and raise the TTL again. At Proptimal I use Cloudflare for DNS, so I would do the same steps there.",
       basis: "work",
+      short: "Days before, I check the TTL. If it's one day, I lower it to 60 seconds at least a day ahead, so the old TTL runs out and everyone has the short one. On Saturday I test the new server with curl and the resolve option, the real name against the new address. Then I change the record. I keep the old server running and watch its log, and raise the TTL again later.",
+      points: [
+        "Lower the TTL at least one old TTL before the change.",
+        "Test the new server with curl --resolve first.",
+        "Keep the old server until its traffic stops.",
+        "Some programs, such as Java, keep addresses longer than the TTL.",
+        "Raise the TTL again afterwards."
+      ],
       s: "r53-best-practices-dns rfc-2308 r53-troubleshooting-new-dns-settings-not-in-effect elb-how-elastic-load-balancing-works sdk-for-java-developer-guide-jvm-ttl-dns man-curl"
     },
     {
@@ -556,15 +755,35 @@
       imp: "less",
       title: "Split-horizon DNS",
       what: "Split-horizon DNS means that one name has two answers, one inside and one outside. Inside the VPC the name leads to a private address, and on the internet it leads to a public one.",
+      why: "\"It works from my laptop but not from the VPC\" is often split-horizon: a private hosted zone with the same name hides a record that exists only in public. Asking which DNS server answered settles it fast.",
       breaks: [
         "A name is missing in the inside zone. It then fails inside, although it works outside.",
         "A VPN user asks a public DNS server and gets the public address, or none.",
         "Somebody changes one side and forgets the other one."
       ],
       checks: ["Ask both sides: `dig app.example.com` inside, and `dig app.example.com @8.8.8.8` for the public answer."],
+      deep: [
+        "**Two zones, one name.** A public hosted zone answers the internet. A private hosted zone with the same name answers only the VPCs linked to it. [[r53-hosted-zone-private-considerations]]",
+        "**The VPC Resolver picks the zone.** A question from a linked VPC goes to the VPC Resolver, which looks for a private zone whose name matches, the most specific one first. [[r53-hosted-zone-private-considerations]]",
+        "**The private zone answers, even when the record is missing.** A name that is not in the matching private zone gets NXDOMAIN, unless public DNS fallback is on. [[r53-hosted-zone-private-considerations r53-hosted-zone-private-public-dns-fallback]]",
+        "**Everyone else** asks the public name servers and gets the public address. [[r53-welcome-dns-service]]"
+      ],
+      next: [
+        { q: "How do you build split-horizon DNS in Route 53?", a: "Make a public and a private hosted zone with the same name, and link the private one to your VPCs. Records in the public zone answer the internet, and records in the private zone answer those VPCs. It still works if the public zone is with another DNS provider. [[r53-hosted-zone-private-considerations]]" },
+        { q: "A record exists only in the public zone. What does a server in the VPC get?", a: "NXDOMAIN, \"no such name\". The VPC Resolver answers from the private zone and does not retry with public DNS. Public DNS fallback changes that, but it is off by default and needs an advanced hosted zone. [[r53-hosted-zone-private-considerations r53-hosted-zone-private-public-dns-fallback]]" },
+        { q: "How do office users on the VPN get the private answers?", a: "Their DNS questions must reach the VPC Resolver. An inbound Resolver endpoint gives it addresses in the VPC, and the office DNS servers forward the private names there. [[r53-resolver-overview-dsn-queries-to-vpc]]" }
+      ],
       q: "Why would you give one name two answers, and what can go wrong?",
       a: "The reason is a short and private way. Users outside reach the app through the public load balancer. Servers inside use the same name but get a private address, so the traffic stays in the VPC. Nobody has to remember two names. What goes wrong is nearly always a difference between the two lists. A new name is added outside and forgotten inside. Then it works on every laptop and fails in the VPC. Or a VPN user asks the wrong DNS server and gets the answer for outside. So my first question is: where are you, and which DNS server answered you? Then I compare the two answers. At Volvo Cars I helped users with VPN problems. There the same test helps: same name, two places.",
       basis: "work",
+      short: "For a short, private way. Users outside reach the app through the public load balancer. Servers inside use the same name but get a private address, so the traffic stays in the VPC, and nobody needs two names. What goes wrong is nearly always a difference between the two lists: a name added outside and forgotten inside. So I ask where the user is and which DNS server answered.",
+      points: [
+        "One name: a private answer inside, a public one outside.",
+        "Inside traffic stays in the VPC.",
+        "Most faults: a record exists in only one of the two zones.",
+        "VPN users may ask the wrong DNS server.",
+        "Compare the inside answer with the public one."
+      ],
       s: "r53-hosted-zone-private-considerations r53-resolver"
     },
     {
@@ -574,6 +793,7 @@
       title: "TLS and certificates",
       terms: ["tls", "certificate", "certificate-authority", "certificate-chain", "subject-alternative-name", "cname"],
       what: "TLS encrypts the connection and proves that the server is the one you asked for. The proof is a **certificate**: a file with the server's names, signed by an authority that your device trusts.",
+      why: "Certificates are named in 7 of 20 interview reports in the research. A certificate error tells you that the connection itself worked, and public certificate lifetimes are getting shorter, so renewal has to be automatic.",
       more: [
         "**Why two kinds of keys?** The certificate belongs to a key pair: one key is public, and the other one stays secret on the server. With it, the server proves who it is. This is called **asymmetric**. The data itself is encrypted with one key that both sides share. They agree on it in the handshake. This is called **symmetric**, and it is faster.",
         "**Shorter lifetimes.** Since March 15, 2026, a public certificate lasts at most 200 days. The limit falls to 100 days on March 15, 2027 and to 47 days on March 15, 2029, so renewal must be automatic. [[man-cabsc081]]",
@@ -598,6 +818,14 @@
       q: "Users get a certificate warning. If they click it away, the site works. Where do you look?",
       a: "The site works after the click, so the network, the server and the app are fine. Only the proof of identity fails. There are three main causes: the date, the name and the chain. I look at the certificate that users really get. Has it expired? Is the exact name on it? A wildcard covers only one level. So star dot example.com does not cover example.com itself. Does the server send the full chain? If not, some devices accept it and others do not. Then I ask who shows the certificate. With a CDN or a load balancer in front, it is not the one on the web server. If ACM should have renewed it, I check if the CNAME record for the proof is still in DNS. Once it has expired, I need a new certificate. The site I work on at Proptimal is behind Cloudflare's CDN. So I would start with the certificate that the CDN shows.",
       basis: "work",
+      short: "If it works after the click, the network, server and app are fine: only the proof of identity fails. I check three things on the certificate users really get: the dates, the name and the chain. A wildcard covers one level, so star dot example.com doesn't cover example.com. A missing middle certificate fails on some devices. Then I ask who shows it: with a CDN or load balancer in front, it's theirs.",
+      points: [
+        "Three main causes: expired, wrong name, incomplete chain.",
+        "A wildcard covers exactly one level.",
+        "Check the certificate users really get, with openssl.",
+        "A CDN or load balancer shows its own certificate.",
+        "ACM renewal needs the validation CNAME still in DNS."
+      ],
       s: "rfc-8446 kms-developerguide-kms-cryptography alb-https-listener-certificates acm-acm-concepts acm-troubleshooting-renewal alb-load-balancer-troubleshooting"
     },
     {
@@ -607,6 +835,7 @@
       title: "HTTP, HTTPS and status codes",
       terms: ["http-status-code", "https", "http-401", "http-403", "http-502", "http-504"],
       what: "HTTP is the language of the web: the client sends a request, and the server sends an answer with a status code. HTTPS is the same language inside an encrypted TLS connection.",
+      why: "HTTP is named in 12 of 24 AWS cloud support postings and 8 of 20 interview reports in the research. Status codes are the fastest clue in a web case, and CloudWatch separates errors made by the load balancer from errors made by the app.",
       table: {
         head: ["Code", "Plain meaning", "Look at"],
         rows: [
@@ -637,6 +866,14 @@
       q: "What is the difference between a 401 and a 403? And between a 502 and a 504?",
       a: "A 401 means that the server does not know who I am. The sign-in is missing or wrong. A 403 means that it understood me and still says no. So for a 401 I check the token, and for a 403 I check the permissions. A 502 and a 504 come from a middleman, such as a load balancer. With a 502, the server behind it gave a broken answer or hung up. With a 504, no answer came in time. So for a 502 I look for a crash or a wrong port. For a 504 I first check if the load balancer can reach the server at all, and then if the app is slow. All four tell me one more thing: the network up to the machine that answered works. At Volvo Cars I helped users with sign-in and network problems. To separate these two is exactly what the codes help with.",
       basis: "work",
+      short: "A 401 means the server doesn't know who I am: the sign-in is missing or wrong, so I check the token. A 403 means it knows me and still says no, so I check permissions. A 502 and a 504 come from a middleman, such as a load balancer. With a 502, the server behind it gave a bad answer or hung up. With a 504, no answer came in time.",
+      points: [
+        "401: who are you? Check the token.",
+        "403: known, but not allowed. Check the permissions.",
+        "502: the server behind gave a bad answer or hung up.",
+        "504: the server behind did not answer in time.",
+        "Any status code proves the path to that machine works."
+      ],
       s: "rfc-9110 rfc-6585 alb-load-balancer-troubleshooting alb-load-balancer-cloudwatch-metrics"
     },
     {
@@ -646,6 +883,7 @@
       title: "What is inside an HTTP request",
       terms: ["http-request", "content-type", "bearer-token", "http-status-code", "request-id"],
       what: "An HTTP request has a request line, headers and an empty line, and often a body with data. If you can read these parts, you can explain most failed API calls.",
+      why: "AWS's posting for Developer and Mobile Services names the parts of an HTTP request and troubleshooting API calls, as the research notes. Most failed calls come down to one wrong header or a bad body.",
       table: {
         head: ["Part", "Example"],
         rows: [
@@ -677,6 +915,14 @@
       q: "An API call fails. You see the request and the answer. What do you read, and in which order?",
       a: "I read from the top. The first line has the method and the path. Is it the right method, and is the path spelled correctly? Then the headers. Host says which site I want. Authorization says who I am. Content-Type says what kind of data I send. Many failed calls have a small mistake here: no token, an old token, or JSON in the body and another type in the header. Then the body, after the empty line. Is it valid JSON, and is every needed field there? The answer has the same form. Its status code tells me where to look. 4xx means that something in my request is wrong. 5xx means that the server side failed. The body of the answer often names the exact reason, so I always read it. I also save the request ID, if there is one. AWS puts it into its answers, and support can find this one call with it. At Volvo Cars I helped users with sign-in problems. There I would read one header first: does the request say who I am?",
       basis: "work",
+      short: "I read from the top. The first line: right method, right path? Then the headers: Host says which site, Authorization says who I am, Content-Type says what the body is. Many failures are here: no token, an old token, or JSON sent with another type. Then the body: valid JSON, every field there? In the answer, 4xx means my request and 5xx the server. I read its body and save the request ID.",
+      points: [
+        "The request line: method, path and version.",
+        "Headers: Host, Authorization, Content-Type.",
+        "The body comes after an empty line: is it valid and complete?",
+        "4xx points to the request, 5xx to the server side.",
+        "Save the request ID, so support can find the call."
+      ],
       s: "rfc-9112 rfc-9110 rfc-9113 man-curl s3-get-request-ids"
     },
     {
@@ -686,6 +932,7 @@
       title: "HTTP methods, and what you may repeat",
       terms: ["idempotent", "idempotency-key", "cors", "preflight", "web-waf", "http-403"],
       what: "The method says what a request wants to do: read, create, change or delete. In support this matters, because one method can be allowed while another one is blocked.",
+      why: "AWS's posting for Developer and Mobile Services names HTTP methods and troubleshooting API calls, as the research notes. Knowing which methods are safe to repeat also matters when a client retries after a timeout and creates duplicates.",
       table: {
         head: ["Method", "It means", "May you repeat it?"],
         rows: [
@@ -719,6 +966,14 @@
       q: "Reading from an API works, but every POST fails. It is the same user and the same host. Where do you look?",
       a: "The name, the connection and the certificate are the same for both calls. So I do not start with the network. I look at what is different in a POST: the method, the body and the right to write. I run the failing call with curl and the v option, and I read the status and the text. If it works with curl and fails only in the browser, I look at CORS. Before a POST with JSON to another address, the browser sends an OPTIONS request, and the API must answer it. A 403 can come from several places. The CDN may let only GET through. A web firewall may not like the body. The user may read but not write. API Gateway says \"Missing Authentication Token\" when the path or the method does not exist, or when the call needs an AWS signature and has none. A 405 says it directly: this method is not allowed here. A 413 means that the body is too big. A 400 means that the server cannot read it. Then I check in the app's log if the POST arrived at all. One warning: a POST can create something each time. So after a timeout I check if the order already exists before I send it again.",
       basis: "know",
+      short: "The name, the connection and the certificate are the same for both calls, so I don't start with the network. I look at what differs: the method, the body and the right to write. I run the POST with curl and the v option. If curl works and the browser fails, it's CORS and its preflight check. A 403 can come from the CDN, a web firewall or permissions. 405 and 413 name the cause.",
+      points: [
+        "Same host and path, so the network is fine.",
+        "Compare what differs: the method, the body, the right to write.",
+        "curl works but the browser fails: CORS and its preflight.",
+        "405 means the method isn't allowed, 413 that the body is too big.",
+        "Never send a POST again blindly after a timeout."
+      ],
       s: "rfc-9110 rfc-5789 man-cors apigw-how-to-cors iam-reference-sigv-troubleshooting cf-downloaddistvaluescachebehavior apigw-supported-gateway-response-types apigw-api-gateway-execution-service-limits-table"
     },
     {
@@ -728,6 +983,7 @@
       title: "Load balancing at layer 4 and layer 7",
       terms: ["load-balancer", "osi-model", "alb", "network-load-balancer", "http-502"],
       what: "A load balancer spreads traffic over several servers and leaves out the broken ones. At layer 4 it looks only at addresses and ports, and at layer 7 it reads the web request itself.",
+      why: "Load balancers sit in front of most web apps in AWS, so many web cases start with their errors. Knowing the layer tells you who could have made an error: a Network Load Balancer can't produce a 502, so something behind it did.",
       breaks: [
         "Layer 7 makes its own errors: 502, 503 and 504. Layer 4 cannot, so you see a reset or a timeout.",
         "Layer 7 opens a new connection to the server. The server sees the load balancer's address, and the real client is in the header `X-Forwarded-For`.",
@@ -739,9 +995,24 @@
         { q: "How does it know that a server is broken?", a: "Two ways. An active check: it calls a path on each server again and again, and takes out a server that fails, which is how AWS target groups work. A passive check: it notices failed requests. In nginx, by default, one failure takes a server out for 10 seconds. [[alb-target-group-health-checks man-nginxup]]" },
         { q: "What are sticky sessions, and what goes wrong with them?", a: "They keep one client on one server, so a session stored in that server's memory is found again. If that server dies, those users lose their session. The load can also become uneven: a whole office behind one address lands on one server, and nginx's `ip_hash` even uses only the first three parts of an IPv4 address. A shared store for sessions avoids both. [[man-nginxup]]" }
       ],
+      deep: [
+        "**Clients connect to the load balancer,** not to a server. A listener waits for connections on the protocol and port you set, such as HTTPS on 443. [[alb-introduction nlb-introduction]]",
+        "**Layer 4 picks a target for each connection.** For TCP, a Network Load Balancer hashes the protocol, the addresses, the ports and the sequence number, and sends the whole connection to one target for its life. [[nlb-introduction]]",
+        "**Layer 7 reads each request.** An Application Load Balancer checks its listener rules in priority order, such as rules on the host or the path, and picks a target from that rule's target group. Round robin is the default. [[alb-introduction]]",
+        "**It keeps two connections.** The ALB has one connection with the client and its own connection with the target, which is why the target sees the load balancer's address. [[alb-application-load-balancers]]",
+        "**Health checks keep broken targets out.** Both kinds check their targets and send traffic only to healthy ones. [[alb-introduction nlb-introduction]]"
+      ],
       q: "When do you choose layer 4, and when layer 7?",
       a: "If the traffic is a website or an API, I choose layer 7. It can read the host name and the path. So it can send slash api to one group and slash images to another. It also gives clear errors, and it works with a web firewall. If the traffic is not HTTP, for example a database protocol, or if the customer needs fixed IP addresses, I choose layer 4. It does not read the content, it only forwards the connection. For support work the difference matters in the first minute. A 502 can only come from something that speaks HTTP. If the customer has a layer 4 load balancer and sees a 502, then the app or something else made it. The site I work on at Proptimal is behind Cloudflare's CDN, which also works at layer 7. It reads the request and can answer it alone.",
       basis: "work",
+      short: "For a website or an API, I choose layer 7. It reads the host name and the path, so it can send /api to one group and /images to another, it gives clear errors, and it works with a web firewall. For traffic that isn't HTTP, such as a database protocol, or when the customer needs fixed IP addresses, I choose layer 4. And only something that speaks HTTP can send a 502.",
+      points: [
+        "Layer 7 reads HTTP: the host, the path, the headers.",
+        "Layer 4 forwards connections by address and port.",
+        "Choose layer 4 for traffic that isn't HTTP, or for fixed addresses.",
+        "Only a layer 7 device can answer with a 502.",
+        "Behind layer 7, the client's address is in X-Forwarded-For."
+      ],
       s: "alb-introduction nlb-introduction elb-how-elastic-load-balancing-works alb-load-balancer-troubleshooting"
     },
     {
@@ -750,6 +1021,7 @@
       imp: "more",
       title: "Proxies",
       what: "A proxy is a server that passes on requests for someone else. A **forward proxy** stands in front of users, for example in a company network, and a **reverse proxy** stands in front of servers, like a load balancer or a CDN.",
+      why: "\"It works in the browser but not in my script\" and \"it works at home but not at the office\" are both proxy patterns. Reverse proxies, such as CDNs and load balancers, also change which address the server sees, which matters when you read its logs.",
       breaks: [
         "The browser knows the proxy, but a script does not. So the browser works and the script fails.",
         "The proxy wants a sign-in. You see code 407.",
@@ -763,9 +1035,23 @@
         { q: "How do you stop attackers from going around the CDN, straight to the origin?", a: "Let the origin's firewall accept only the CDN's address ranges. Cloudflare adds that an address from its range does not prove that your own rules ran, so its guide puts more checks on top. Also make sure nothing gives the origin's address away: a DNS record that is not proxied, such as one for a mail server, can show it. [[man-cforigin]]" },
         { q: "One report runs for five minutes and always ends in a 524. What do you suggest?", a: "Do not make the user wait on one request. Start the job, answer at once with an ID, and let the page ask for the status now and then. Cloudflare suggests that, or putting the long call on a subdomain that does not go through its proxy. On the Enterprise plan the timeout can also be raised. [[man-cf524]]" }
       ],
+      deep: [
+        "**The client talks to the proxy.** With a forward proxy set, the client connects to the proxy, not to the site. [[rfc-9110]]",
+        "**For https, it asks for a tunnel.** The client sends `CONNECT host:443`, always with the port. After a 2xx answer, the proxy only passes bytes both ways, so TLS runs end to end through it. [[rfc-9110]]",
+        "**A reverse proxy works the other way round.** Users connect to it as if it were the site, and it opens its own connection to the server behind it, the origin. [[man-cforigin alb-application-load-balancers]]",
+        "**So the server sees the proxy.** Its log shows the proxy's address, unless the proxy passes the client's address on, as a load balancer does in `X-Forwarded-For`. [[alb-application-load-balancers]]"
+      ],
       q: "At the office, a site opens in the browser. A script on the same laptop times out. What could a proxy have to do with it?",
       a: "The browser probably uses the company's proxy, and the script does not. The company blocks direct connections to the internet. So the browser gets out through the proxy, and the script runs into the firewall. I check it in two steps. I look at the proxy settings of the script, usually the variables http_proxy and https_proxy. I write them in small letters, because curl ignores HTTP_PROXY in capitals. Then I run curl once without and once with the proxy. If only the second one works, I have the cause. If I then get a certificate error, the proxy probably opens the encrypted traffic. The script must trust the company's own authority. At home, without the VPN, the same script may work. That is this pattern again: works here, fails there. At Volvo Cars I supported platform users with VPN and network problems. So my first question would be: where are you sitting right now?",
       basis: "work",
+      short: "The browser probably uses the company's proxy, and the script doesn't. Direct connections to the internet are blocked, so the browser gets out through the proxy and the script runs into the firewall. I check the script's proxy settings, usually http_proxy and https_proxy in small letters, because curl ignores HTTP_PROXY in capitals. Then I run curl with and without the proxy. If only the second works, that's the cause.",
+      points: [
+        "A forward proxy stands in front of users, a reverse proxy in front of servers.",
+        "Browsers may use a proxy that scripts don't know about.",
+        "curl reads http_proxy in small letters, not HTTP_PROXY.",
+        "A proxy that opens encrypted traffic needs its own authority trusted.",
+        "A 407 means the proxy wants a sign-in."
+      ],
       s: "rfc-9110 man-curl elb-how-elastic-load-balancing-works"
     },
     {
@@ -775,6 +1061,7 @@
       title: "The path of a request, said out loud",
       terms: ["internet-gateway", "network-acl", "security-group", "target-group", "http-502", "http-504"],
       what: "Before your app sees a request, it passes the internet gateway, firewalls and a load balancer. Each stop fails in its own way, so the error tells you how far the request came.",
+      why: "\"The site is down\" with nothing else is a common way for a case to start, and the error tells you how far the request got. Security groups, network ACLs and route tables are not named in postings or reports, but the research keeps them high because many faults inside a VPC come from them.",
       table: {
         head: ["Stop", "What happens there", "If it fails, you see"],
         rows: [
@@ -815,6 +1102,14 @@
       q: "A user opens a website that runs in your VPC. Name the stops on the way to the app. How does each one fail?",
       a: "First the name. DNS turns it into an address. If that fails, there is no connection at all. Then the request comes to AWS, through CloudFront if there is one, and then through the internet gateway of the VPC. Now two firewalls check it: the network ACL of the public subnet and the security group of the load balancer. If one of them blocks, or a route is missing, the user waits and gets a timeout. With CloudFront in front, the user gets a 504 from CloudFront instead. The load balancer shows the certificate and picks a healthy server. If there is no server in the group, it answers 503. From there the request goes into the private subnet. Again there is a network ACL and a security group, and then the app. If the app refuses or hangs up, I see a 502. If the way is blocked or the app is too slow, I see a 504. If the database does not answer, the app often returns a 500. The reply takes the same way back. So the error tells me how far the request came, and I start there. The site I work on at Proptimal has Cloudflare in front, so there the CDN is one more stop.",
       basis: "work",
+      short: "First DNS turns the name into an address. Then CloudFront, if there is one, and the internet gateway. Then the public subnet's network ACL and the load balancer's security group: a block there means a timeout. The load balancer shows the certificate and picks a healthy target, or answers 503. Then the private subnet's ACL, the instance's security group and the app: 502 if it refuses, 504 if blocked or slow.",
+      points: [
+        "DNS, internet gateway, network ACL, security group, load balancer, app.",
+        "Blocked before the load balancer: a timeout.",
+        "No healthy target: a 503.",
+        "App refuses or hangs up: 502. Blocked or slow: 504.",
+        "Network ACLs need rules for the reply as well."
+      ],
       s: "vpc-configure-subnets vpc-infrastructure-security alb-load-balancer-troubleshooting cf-howcloudfrontworks cf-http-504-gateway-timeout"
     },
     {
@@ -824,6 +1119,7 @@
       title: "NAT",
       terms: ["nat", "nat-gateway", "port-address-translation", "elastic-ip", "availability-zone", "ip-allowlist"],
       what: "NAT (network address translation) changes the address on a packet when it passes a gateway. Many private machines can share one public address, because the gateway keeps a table and sends each reply to the right machine.",
+      why: "Private addresses and NAT are named in 4 of 20 interview reports in the research. Partner allow lists and \"it fails sometimes\" from one zone are typical NAT cases, and running out of ports explains failures under heavy load.",
       more: [
         "When many machines share one address, the gateway also changes the port. Each connection to the same destination gets its own port on the gateway, and this is how a reply finds the right machine. The usual name for this is **PAT** (port address translation). It is also the reason why a NAT gateway can run out of ports."
       ],
@@ -845,6 +1141,14 @@
       q: "A partner wants to allow our traffic in their firewall. Which address do you give them?",
       a: "Not the private address of the server. The partner never sees it. Our traffic leaves through the NAT gateway, and the NAT gateway puts its own public address on each packet. So I give them that one. If we have one NAT gateway in each zone, there are several addresses, and the partner must allow all of them. If somebody forgets one, it works from one zone and fails from another. That is a typical \"it fails sometimes\". I also tell the team: if we replace the NAT gateway with a new address, the partner has to know before the change. We can keep the same Elastic IP, the fixed address. But we must delete the old NAT gateway first to free it, so I plan a short maintenance window. I supported VPN users at Volvo Cars. With allow lists, the same question fits there: which address does the other side really see?",
       basis: "work",
+      short: "Not the server's private address; the partner never sees it. Our traffic leaves through the NAT gateway, which puts its own public address, its Elastic IP, on each packet. So I give them that. With one NAT gateway in each zone there are several addresses, and the partner must allow all of them, or it fails from one zone only. And they must hear before we change the address.",
+      points: [
+        "The outside world sees the NAT gateway's Elastic IP.",
+        "One NAT gateway per zone means several addresses.",
+        "A missing address makes it fail from one zone only.",
+        "PAT lets many machines share one address, by port.",
+        "Nobody outside can start a connection through NAT."
+      ],
       s: "rfc-3022 vpc-vpc-nat vpc-vpc-nat-gateway vpc-nat-gateway-basics vpc-nat-gateways-regional vpc-nat-gateway-troubleshooting vpc-flow-log-records"
     },
     {
@@ -855,6 +1159,7 @@
       terms: ["vpc", "availability-zone", "public-subnet", "private-subnet", "nat-gateway", "security-group"],
       diagram: "aws-vpc",
       what: "A VPC (virtual private cloud) is your own private network inside one AWS Region. You choose its address range, cut it into subnets, and decide what goes in and out.",
+      why: "Most network cases in AWS happen inside a VPC, so this picture is the map you troubleshoot on. A VPC that differs from the default one, with no internet gateway or with Block Public Access on, explains many \"it works there, not here\" cases.",
       more: [
         "Every Region starts with a **default VPC** that has public subnets, so things work there at once. In a VPC that you build, you must make the way out yourself. Remember this when something works in one VPC and fails in a new one."
       ],
@@ -864,9 +1169,22 @@
         "**VPC Block Public Access** is on for the account. It blocks internet traffic even when all routes and rules are right."
       ],
       checks: ["Console: VPC, Your VPCs, tab \"Resource map\". It draws the subnets, route tables and gateways.", "`aws ec2 describe-vpcs`"],
+      next: [
+        { q: "Why at least two Availability Zones?", a: "So that one zone can fail and the app keeps running. Each subnet sits in one zone, so subnets in two zones give two copies of each layer. An Application Load Balancer also needs subnets in at least two zones. [[vpc-what-is-amazon-vpc alb-application-load-balancers]]" },
+        { q: "What does a default VPC have that a new VPC lacks?", a: "A way to the internet. A default VPC comes with a public subnet in each zone, an internet gateway, a route to it for IPv4, and DNS settings turned on. A VPC you create has no internet gateway and no such route, and its subnets give instances no public address. [[vpc-default-vpc vpc-vpc-internet-gateway]]" },
+        { q: "How can private instances reach S3 without the NAT gateway?", a: "With a gateway endpoint for S3. It is a route in the subnet's route table, the traffic stays off the internet, and it costs nothing extra. Most other AWS services use interface endpoints instead. [[pl-gateway-endpoints pl-privatelink-access-aws-services]]" }
+      ],
       q: "Describe a simple VPC for a web app.",
       a: "I take one VPC with a range that nobody else in the company uses. I use at least two Availability Zones, so that one can fail. In each zone I make a public and a private subnet. The public subnets have a route to the internet gateway. The load balancer lives there, and the NAT gateways too. The app servers live in the private subnets, and the database as well. Nobody on the internet can start a connection to them. If they need updates, they go out through the NAT gateway. The security groups build on each other. The load balancer accepts port 443 from everyone. The app accepts its port only from the load balancer's group. The database accepts its port only from the app's group. I have run a web service in containers on one EC2 instance. This design is the next step from there: no single machine that everything depends on.",
       basis: "work",
+      short: "One VPC, with a range nobody else in the company uses, over at least two Availability Zones. In each zone, a public and a private subnet. The public subnets route to the internet gateway and hold the load balancer and the NAT gateways. The private subnets hold the app servers and the database. The security groups chain: the load balancer takes 443 from everyone, the app only from it, the database only from the app.",
+      points: [
+        "A range that overlaps no other network.",
+        "At least two Availability Zones.",
+        "Public subnets: the load balancer and NAT gateways.",
+        "Private subnets: the app servers and the database.",
+        "Security groups refer to each other in a chain."
+      ],
       s: "vpc-what-is-amazon-vpc peer-vpc-peering-basics vpc-default-vpc vpc-configure-subnets vpc-vpc-internet-gateway vpc-view-vpc-resource-map vpc-security-vpc-bpa elb-how-elastic-load-balancing-works"
     },
     {
@@ -876,6 +1194,7 @@
       title: "Subnets, public and private",
       terms: ["subnet", "public-subnet", "private-subnet", "route-table", "internet-gateway", "public-ip"],
       what: "A subnet is a part of the VPC's address range, and it lives in one Availability Zone. It is public if its route table leads to an internet gateway, and private if it does not.",
+      why: "\"My instance is in the public subnet, but I can't reach it\" has a short checklist for an answer. Subnets are named in 5 of 20 interview reports in the research.",
       breaks: [
         "\"Public\" is only in the name of the subnet. The route is missing.",
         "The instance is in a public subnet but has no public IP address.",
@@ -889,9 +1208,24 @@
       next: [
         { q: "Is a new EC2 instance public by default?", a: "It depends on the subnet. In the default VPC, each default subnet is public, because the main route table sends internet traffic (0.0.0.0/0) to the internet gateway, and an instance launched there gets both a public and a private IPv4 address. An instance launched into a nondefault subnet, even in the default VPC, gets no public IPv4 address. Each subnet has a setting for this, and you can change it. If you remove the route to the internet gateway, a default subnet becomes private, and no instance in it can reach the internet. [[vpc-default-subnet]]" }
       ],
+      deep: [
+        "**A subnet is a range of addresses in the VPC,** and it sits in exactly one Availability Zone. [[vpc-what-is-amazon-vpc]]",
+        "**Each subnet uses one route table.** If you link none, it uses the VPC's main route table, which in a new VPC has only the local route. [[vpc-subnet-route-tables]]",
+        "**The route decides public or private.** A route to an internet gateway makes the subnet public. Without one it is private, and a route to a NAT gateway still lets it open connections out. [[vpc-vpc-internet-gateway vpc-vpc-nat-gateway]]",
+        "**Each subnet has a setting for public IPv4 addresses.** It decides if new network interfaces, and so new instances, get one. Default subnets have it on. [[ec2-using-eni vpc-default-subnet]]",
+        "**AWS keeps five addresses in each subnet:** the first four and the last one, for the network, the VPC router, DNS and later use. [[vpc-subnet-sizing]]"
+      ],
       q: "What makes a subnet public?",
       a: "Only one thing: its route table has a route to an internet gateway. The name of the subnet does not matter, and there is no switch called \"public\". But the subnet alone is not enough. An instance also needs a public IP address, or it cannot talk to the internet through that gateway. And the security group and the network ACL must allow the traffic. So when a customer says \"my instance is in the public subnet, but I cannot reach it\", I check four things in this order. The route to the internet gateway. The public address. The security group. The network ACL. Then I look at the app itself. I have run a web service on an EC2 instance. There I would check the same things: address, open port, running service.",
       basis: "work",
+      short: "Only one thing: its route table has a route to an internet gateway. The name doesn't matter, and there's no switch called public. But an instance there also needs a public IP address, and the security group and the network ACL must allow the traffic. So when someone can't reach an instance in a public subnet, I check the route, the public address, the security group, the network ACL, then the app.",
+      points: [
+        "Public means a route to an internet gateway.",
+        "The subnet's name proves nothing.",
+        "The instance also needs a public IP address.",
+        "Then the security group and the network ACL.",
+        "AWS keeps 5 addresses in every subnet."
+      ],
       s: "vpc-configure-subnets vpc-vpc-internet-gateway vpc-subnet-sizing"
     },
     {
@@ -901,6 +1235,7 @@
       title: "Route tables",
       terms: ["route-table", "longest-prefix-match", "blackhole-route", "vpc-peering", "transit-gateway", "bgp"],
       what: "A route table is a list of directions: \"for this address range, send the packet to this target\". Each subnet uses exactly one, and if you do not choose one, it uses the VPC's main route table.",
+      why: "Routing is named in 13 of 24 AWS cloud support postings in the research. A forgotten specific route or a blackhole is behind many cases where one destination fails and everything else works.",
       breaks: [
         "A smaller range that you forgot takes the traffic. A route for /24 beats one for /16.",
         "The state of a route is **blackhole**: its target was deleted or is not ready.",
@@ -908,9 +1243,29 @@
         "Routes that should come from a VPN are missing, because route propagation (automatic learning) is off."
       ],
       checks: ["`aws ec2 describe-route-tables --filters Name=vpc-id,Values=vpc-0abc`. Read the destination, the target and the state."],
+      deep: [
+        "**Each subnet has one route table.** A subnet without its own uses the main route table. [[vpc-subnet-route-tables]]",
+        "**Every table has the local route,** one for each range of the VPC, so traffic inside the VPC stays inside. [[vpc-subnet-route-tables]]",
+        "**For each packet, the table finds every route that covers the destination** and takes the most specific one, the longest prefix. IPv4 and IPv6 routes are separate. [[vpc-route-tables-priority]]",
+        "**Ties go to static routes.** If a static route and a propagated route have the same range, the static one wins. [[vpc-route-tables-priority]]",
+        "**The target gets the packet:** an internet gateway, a NAT gateway, a peering connection, a transit gateway or a network interface. [[vpc-subnet-route-tables vpc-route-tables-priority]]"
+      ],
+      next: [
+        { q: "What is route propagation?", a: "A setting that lets a virtual private gateway add its VPN routes to a route table by itself. With it on, you don't add or remove those routes by hand. With it off, traffic for the office has no route unless someone typed one. [[vpc-workwithroutetables vpc-route-tables-priority]]" },
+        { q: "Do subnets in one VPC need routes to reach each other?", a: "No. Every route table has a local route for the VPC's range, added by default, so subnets reach each other. Limit that traffic with security groups and network ACLs. [[vpc-subnet-route-tables]]" },
+        { q: "You change a subnet's route table. What happens to open connections?", a: "They can drop. Existing connections in the subnet are dropped unless the new table has a route for the same traffic to the same target. Plan such a change for a quiet time. [[vpc-workwithroutetables]]" }
+      ],
       q: "Two routes match the same address. Which one does AWS use?",
       a: "The most specific one, which is the one with the smaller range. If I have 10.0.0.0/16 to a transit gateway and 10.0.5.0/24 to a peering connection, then a packet to 10.0.5.9 goes to the peering connection. If two routes have the same range, a route that somebody wrote by hand wins over one that was learned from a VPN or Direct Connect. And the VPC's own local range always wins over a range that is learned from a VPN, even if the learned one is smaller. This explains many odd cases. One server is not reachable, and all the others are. Then I look for a small, forgotten route that covers only this one. I have not managed large route tables. But the rule is short, and I can apply it out loud with the customer's own addresses.",
       basis: "bridge",
+      short: "The most specific one, with the smaller range. With 10.0.0.0/16 to a transit gateway and 10.0.5.0/24 to a peering connection, a packet to 10.0.5.9 takes the peering. If two routes have the same range, one typed by hand wins over one learned from a VPN or Direct Connect. So when one server is unreachable and others work, I look for a small, forgotten route that covers only it.",
+      points: [
+        "Longest prefix match: the smaller range wins.",
+        "Same range: a static route beats a propagated one.",
+        "The VPC's local range beats a learned VPN route.",
+        "A blackhole route has a target that is gone.",
+        "0.0.0.0/0 does not cover IPv6; that needs ::/0."
+      ],
       s: "vpc-route-tables-priority vpc-subnet-route-tables vpn-vpn-route-priority peer-vpc-peering-routing"
     },
     {
@@ -920,11 +1275,32 @@
       title: "Internet gateway",
       terms: ["internet-gateway", "route-table", "public-ip", "security-group", "network-acl", "ephemeral-port"],
       what: "An internet gateway is the door between a VPC and the internet. It also swaps the private address of an instance for its public one, and back again.",
+      why: "\"My instance can't reach the internet\" is a basic VPC case, and the checks run in the same order every time. Block Public Access is newer and easy to forget, so naming it shows current knowledge.",
       breaks: ["It exists, but it is not attached to the VPC.", "The subnet has no route 0.0.0.0/0 to it.", "The instance has no public IP address."],
       checks: ["`aws ec2 describe-internet-gateways --filters Name=attachment.vpc-id,Values=vpc-0abc`"],
+      deep: [
+        "**Attach it.** An internet gateway does nothing until it is attached to the VPC. [[vpc-vpc-internet-gateway]]",
+        "**Route to it.** The subnet's route table needs 0.0.0.0/0, and ::/0 for IPv6, with the gateway as target. This route is what makes the subnet public. [[vpc-vpc-internet-gateway]]",
+        "**Give the instance a public address:** a public IPv4 address, an Elastic IP, or an IPv6 address. [[vpc-vpc-internet-gateway]]",
+        "**Going out,** the gateway puts the public IPv4 address on the packet. **Coming back,** it puts the private address back and delivers the packet into the VPC. IPv6 addresses are already public, so they are not changed. [[vpc-vpc-internet-gateway]]",
+        "**The firewalls still apply** on the way: the network ACL of the subnet and the security group of the instance. [[vpc-infrastructure-security]]"
+      ],
+      next: [
+        { q: "What does the internet gateway do to the addresses?", a: "It does one-to-one NAT for IPv4. Going out, it puts the instance's public address on the packet in place of the private one; coming in, it swaps them back. The instance itself only knows its private address. [[vpc-vpc-internet-gateway]]" },
+        { q: "Is an internet gateway a bottleneck or a single point of failure?", a: "No. AWS describes it as horizontally scaled, redundant and highly available, and says that it causes no availability risk or bandwidth limit. It also costs nothing, though data transfer does. [[vpc-vpc-internet-gateway]]" },
+        { q: "Can an instance with a public IP address in a private subnet reach the internet?", a: "No. Without a route to the internet gateway, the public address is useless. Both the route and the address are needed. [[vpc-vpc-internet-gateway]]" }
+      ],
       q: "An instance has a public IP address but cannot reach the internet. What do you check?",
       a: "I go from the gateway back to the instance. Is an internet gateway attached to the VPC? Does the subnet's route table send 0.0.0.0/0 to it? A public address in a subnet without that route is useless. Then the firewalls. The security group must allow the traffic out. The network ACL must allow it out, and it must allow the reply back in on the temporary ports, 1024 to 65535. If all of this is right, I check two more things. Does the name resolve, or is it only a DNS problem? And is VPC Block Public Access turned on for the account? That setting stops internet traffic, whatever the routes say. I have run a web service in containers on an EC2 instance. A public address alone does not make such a service reachable.",
       basis: "work",
+      short: "I go from the gateway back to the instance. Is an internet gateway attached to the VPC? Does the subnet's route table send 0.0.0.0/0 to it? Then the firewalls: the security group must allow the traffic out, and the network ACL must allow it out and the reply back in, on 1024 to 65535. Then two more: does the name resolve, and is VPC Block Public Access on for the account?",
+      points: [
+        "The gateway must be attached to the VPC.",
+        "The subnet needs a route for 0.0.0.0/0 to it.",
+        "Security group out; network ACL out and back in.",
+        "Check DNS apart from the path.",
+        "VPC Block Public Access wins over routes and rules."
+      ],
       s: "vpc-vpc-internet-gateway vpc-custom-network-acl vpc-security-vpc-bpa"
     },
     {
@@ -934,6 +1310,7 @@
       title: "NAT gateway",
       terms: ["nat-gateway", "private-subnet", "public-subnet", "route-table", "elastic-ip", "network-acl"],
       what: "A NAT gateway lets instances in a private subnet open connections to the internet, while nobody on the internet can open one to them. The normal kind lives in one Availability Zone, in a public subnet, and has an Elastic IP (a fixed public address).",
+      why: "Private instances that can't download updates are a basic VPC case, and AWS publishes a troubleshooting page for NAT gateways. Port allocation errors and the idle timeout explain failures that show up only under load or on quiet connections.",
       more: ["There is also a newer **regional** NAT gateway (November 2025). It covers all zones with one ID, needs no public subnet, and comes with its own route table that already points to the internet gateway. It can take up to 60 minutes to expand into a new zone, and it can't do private NAT."],
       breaks: [
         "It sits in a private subnet, so it has no way out itself.",
@@ -947,9 +1324,22 @@
         "CloudWatch: `ErrorPortAllocation`, `PacketsDropCount`, `IdleTimeoutCount`.",
         "Do not ping it. A NAT gateway never answers."
       ],
+      next: [
+        { q: "Why one NAT gateway in each Availability Zone?", a: "Because a normal NAT gateway lives in one zone. If that zone goes down, resources in other zones that share it lose internet access. AWS suggests one per zone, with each zone's subnets routed to their own. [[vpc-nat-gateway-basics]]" },
+        { q: "What does ErrorPortAllocation mean, and how do you fix it?", a: "The NAT gateway could not find a free port for a new connection. Each of its IPv4 addresses supports up to 55,000 connections at once to one destination, meaning one address, port and protocol. Add secondary addresses, up to 8 in all, spread clients over more NAT gateways, or limit the connections. [[vpc-nat-gateway-basics vpc-nat-gateway-troubleshooting]]" },
+        { q: "What is the difference between a public and a private NAT gateway?", a: "A public one reaches the internet, and a private one reaches only other VPCs or your own network. A public NAT gateway has an Elastic IP and sends traffic through the internet gateway. A private one has no Elastic IP and sends traffic through a transit gateway or a virtual private gateway. [[vpc-vpc-nat-gateway]]" }
+      ],
       q: "Instances in a private subnet cannot download updates. A NAT gateway exists. What do you check, in order?",
       a: "I follow the packet. First the private subnet: does its route table send 0.0.0.0/0 to the NAT gateway? Is there a more specific route that sends this traffic somewhere else? Then the NAT gateway: is it available, and does it sit in a public subnet? That subnet needs its own route to the internet gateway. Then the firewalls. The instance's security group must allow the traffic out. A NAT gateway has no security group, but both subnets have a network ACL. Both must let the request out and the reply back in. Then I test on the instance with curl. If the name does not resolve, it is DNS. If it hangs at \"trying\", it is still the path. I have not run a NAT gateway in production. This order comes from the AWS troubleshooting page, and it follows the way of the packet, so I can remember it.",
       basis: "bridge",
+      short: "I follow the packet. Does the private subnet's route table send 0.0.0.0/0 to the NAT gateway, with no more specific route taking it elsewhere? Is the NAT gateway available, in a public subnet that routes to the internet gateway? Then the firewalls: the instance's security group out, and the network ACLs of both subnets for the request and the reply. Then curl on the instance: no name means DNS, a hang means the path.",
+      points: [
+        "The private subnet sends 0.0.0.0/0 to the NAT gateway.",
+        "The NAT gateway sits in a public subnet with a route to the internet gateway.",
+        "Its state must be Available.",
+        "Check both subnets' network ACLs, in both directions.",
+        "A NAT gateway has no security group and never answers ping."
+      ],
       s: "vpc-vpc-nat-gateway vpc-nat-gateway-troubleshooting vpc-nat-gateway-basics vpc-nat-gateways-regional vpc-metrics-dimensions-nat-gateway"
     },
     {
@@ -959,6 +1349,7 @@
       title: "Security groups and network ACLs",
       terms: ["security-group", "network-acl", "stateful-firewall", "vpc-flow-logs", "reachability-analyzer", "eni"],
       what: "A security group is a stateful firewall on the network card of an instance: it has only \"allow\" rules, and it lets replies through by itself. A network ACL is a stateless firewall around a subnet: it has \"allow\" and \"deny\" rules, and it needs a rule for each direction.",
+      why: "Security groups and network ACLs are not named in postings or interview reports, but the research keeps them high because many faults inside a VPC come from them. Firewalls in general are named in 9 of 24 AWS cloud support postings.",
       table: {
         head: ["", "Security group", "Network ACL"],
         rows: [
@@ -981,9 +1372,22 @@
         "`aws ec2 describe-security-group-rules --filters Name=group-id,Values=sg-0abc`",
         "`aws ec2 describe-network-acls --filters Name=association.subnet-id,Values=subnet-0abc`"
       ],
+      next: [
+        { q: "Can a security group rule name another security group?", a: "Yes, and that is the usual way between layers. The database can allow its port from the app's security group, so every instance in that group gets in, whatever its address. That only works when the traffic uses private addresses inside the VPC. [[vpc-security-group-rules]]" },
+        { q: "How do you block one bad IP address?", a: "With a deny rule in the network ACL, because a security group has no deny rules. Give it a lower number than the allow rules, since the first match wins. [[vpc-vpc-network-acls vpc-custom-network-acl]]" },
+        { q: "What does a new custom network ACL allow?", a: "Nothing. Each network ACL ends with a rule numbered with an asterisk that denies anything no other rule matched, and a new one has no other rules. So every allow rule needs a matching rule for the reply. [[vpc-custom-network-acl]]" }
+      ],
       q: "What is the difference between a security group and a network ACL, and how do you find out which one blocks?",
       a: "A security group sits around the instance and remembers connections. If I allow a request in, the reply may leave without its own rule. A network ACL sits around the subnet and remembers nothing. So I need a rule for the request and a rule for the reply. To find out which one blocks, I look at the flow logs of the network interface. If the request is accepted and the reply is rejected, it must be the network ACL, because a security group would have let the reply out. If the request itself is rejected, it can be either one, so I read the rules of both. The Reachability Analyzer can also name the one that blocks. Most teams use security groups for the fine control and keep the network ACL simple. At Volvo Cars I worked with Azure Kubernetes. The names are different, but the first question is the same: which rule allows this?",
       basis: "work",
+      short: "A security group sits on the instance's network interface and remembers connections, so replies pass without their own rule. It has only allow rules. A network ACL sits on the subnet, remembers nothing, has allow and deny rules, and needs a rule each way. To find which one blocks, I read the flow logs: request accepted, reply rejected means the network ACL. Reachability Analyzer can also name the blocker.",
+      points: [
+        "Security group: stateful, allow rules only, on the interface.",
+        "Network ACL: stateless, allow and deny, on the subnet.",
+        "ACL rules run from the lowest number, and the first match wins.",
+        "Flow logs with ACCEPT, then REJECT, point to the network ACL.",
+        "The machine's own firewall can block too, and AWS can't see it."
+      ],
       s: "vpc-infrastructure-security vpc-vpc-network-acls vpc-flow-logs-records-examples ec2-security-group-connection-tracking vpc-security-group-rules man-iptables man-xtablesnft aws-linux-al2023-ug-amzn2-al2023-ami ec2-troubleshoot-connect-windows-instance"
     },
     {
@@ -992,6 +1396,7 @@
       imp: "less",
       title: "Elastic IP addresses",
       what: "An Elastic IP is a fixed public IPv4 address that belongs to your account until you give it back. You can move it from one instance to another in the same Region.",
+      why: "\"Nothing changed, but now nobody can reach it\" after a stop and start is a typical EC2 case. Elastic IPs also come up with partner allow lists, the default quota of 5 per Region, and the charge for every public IPv4 address.",
       breaks: [
         "Without one, the public address changes after stop and start. DNS records and allow lists are then wrong.",
         "The default quota is 5 for each Region.",
@@ -1001,9 +1406,24 @@
       next: [
         { q: "Can Route 53 point a domain name at that one EC2 server? With which record?", a: "Yes. In the domain's hosted zone I create an A record, which holds an IPv4 address, with the server's Elastic IP as its value. AWS recommends the Elastic IP, because then the server's address never changes. The console's default TTL is 300 seconds, and changes generally reach all Route 53 servers within 60 seconds. If I later release the Elastic IP, I delete the record too. Otherwise it is a dangling record, which someone else can take over. [[r53-routing-to-ec2-instance]]" }
       ],
+      deep: [
+        "**Allocate.** You take an Elastic IP into your account in one Region, from Amazon's pool or from a range you brought to AWS. It can't move to another Region. [[ec2-elastic-ip-addresses-eip]]",
+        "**Associate.** You attach it to an instance or a network interface. The instance's normal public address is released for good, and the Elastic IP takes its place. [[ec2-elastic-ip-addresses-eip]]",
+        "**It stays through stop and start,** because it belongs to your account, not to the instance. [[ec2-elastic-ip-addresses-eip ec2-using-instance-addressing]]",
+        "**Move it** to another instance to hide a failure, without a DNS change. Close open connections first. [[ec2-elastic-ip-addresses-eip]]",
+        "**Release it** when you no longer need it. AWS charges for every Elastic IP in the account, used or idle. [[ec2-elastic-ip-addresses-eip]]"
+      ],
       q: "Somebody stopped and started a server at the weekend. Now nobody can reach it, and all settings look the same. What happened?",
       a: "Probably the public IP address changed. A normal public address is given back when the instance stops, and it gets a new one when it starts. The DNS record still points to the old address. So users go to an address that does not belong to us any more. I compare two things: the address that DNS gives, and the address that the instance has now. If they differ, I update the record so that users can come back. A simple reboot does not do this. Only stop and start does. For the long term, I use an Elastic IP, which stays the same. Even better is a load balancer with a DNS name, because then no single server address matters. I have run a web service on an EC2 instance, so I would check this first after every stop and start.",
       basis: "work",
+      short: "Probably the public IP address changed. A normal public address is released when the instance stops, and it gets a new one when it starts. DNS still points to the old one. I compare the address that DNS gives with the address the instance has now, and update the record. A reboot doesn't do this; only stop and start does. Long term, an Elastic IP stays fixed, and a load balancer is better still.",
+      points: [
+        "A normal public IP address changes on stop and start.",
+        "A reboot keeps the address.",
+        "Compare the DNS answer with the instance's current address.",
+        "An Elastic IP stays yours until you release it.",
+        "Better still: a load balancer with a DNS name."
+      ],
       s: "ec2-elastic-ip-addresses-eip ec2-using-instance-addressing vpc-amazon-vpc-limits vpc-vpc-internet-gateway"
     },
     {
@@ -1012,15 +1432,36 @@
       imp: "less",
       title: "Network interfaces (ENI)",
       what: "An elastic network interface (ENI) is the virtual network card of an instance or a service. It holds the private address, the public address and the security groups, and it stays in one Availability Zone.",
+      why: "Flow logs and security groups work on network interfaces, so turning an address into an owner is an early step in many VPC cases. Services such as load balancers, Lambda and endpoints also take addresses from the subnet and can use it up.",
       breaks: [
         "An instance has two of them, and the rule is on the wrong one.",
         "**Source/destination check**: a machine that forwards traffic for others, such as a firewall, drops it until you turn this check off.",
         "Lambda functions and endpoints create interfaces too. A small subnet can run out of addresses."
       ],
       checks: ["`aws ec2 describe-network-interfaces --filters Name=addresses.private-ip-address,Values=10.0.1.20` tells you who owns an address."],
+      deep: [
+        "**Every instance has a primary interface,** and you can't detach it. You can add secondary ones, up to a limit set by the instance type. [[ec2-using-eni]]",
+        "**The interface carries the network identity:** private IPv4 addresses, a public IPv4 address or Elastic IPs, IPv6 addresses, security groups, a MAC address, the source/destination check flag and a description. [[ec2-using-eni]]",
+        "**It lives in one subnet,** so in one Availability Zone, and takes its addresses from that subnet. [[ec2-using-eni]]",
+        "**AWS services create their own,** called requester-managed interfaces. You can see them, but you can't manage them. A NAT gateway's interface, for example, has the gateway's ID in its description. [[ec2-using-eni vpc-nat-gateway-basics]]",
+        "**Flow logs attach here,** so every log line belongs to one interface. [[ec2-using-eni vpc-flow-logs-basics]]"
+      ],
+      next: [
+        { q: "What does the source/destination check do?", a: "It makes sure the instance is the source or the destination of all traffic it gets. It is on by default. Turn it off for an instance that does NAT, routing or firewall work for others. [[ec2-using-eni]]" },
+        { q: "Can you move a network interface to another instance?", a: "Yes, a secondary one, to an instance in the same Availability Zone. Its attributes, such as its addresses and security groups, move with it, and traffic follows. The primary interface can't be detached. [[ec2-using-eni]]" },
+        { q: "Why does a subnet run out of addresses with only a few instances?", a: "Other services create interfaces in it too: load balancers, interface endpoints, Lambda functions in the VPC. Each takes an address, and AWS keeps five per subnet. An Application Load Balancer needs at least eight free addresses in each of its subnets to scale. [[lam-configuration-vpc pl-create-interface-endpoint vpc-subnet-sizing alb-application-load-balancers]]" }
+      ],
       q: "A flow log shows a private address that nobody knows. How do you find out what it is?",
       a: "Every private address in a VPC belongs to a network interface. So I search for the interface with this address, in the console or with the command line. The result shows a description, the security groups and the owner. Often it is not an instance at all. It is a load balancer, a NAT gateway, a Lambda function or an endpoint. AWS creates interfaces for them in my subnet. If I find nothing, the address may belong to another network: a peered VPC, the office, or a VPN user. Then I check which range it is in. If the interface was deleted, I look in CloudTrail, the record of actions in the account. This is a small step, but it turns a number into a name. After that, the log makes sense. I have not done this on AWS yet. But it is a question for every network case: whose address is this?",
       basis: "bridge",
+      short: "Every private address in a VPC belongs to a network interface. So I search for the interface with that address, in the console or with describe-network-interfaces. The result shows its description, security groups and owner. Often it's not an instance but a load balancer, a NAT gateway, a Lambda function or an endpoint. If nothing matches, it may be a peered VPC, the office or a VPN user. CloudTrail shows deleted interfaces.",
+      points: [
+        "Every private IP address belongs to a network interface.",
+        "Search the interfaces by address to find the owner.",
+        "Many interfaces belong to AWS services, not to instances.",
+        "No match: another network, such as peering or a VPN.",
+        "CloudTrail shows interfaces that were deleted."
+      ],
       s: "ec2-using-eni cli-reference-ec2-describe-network-interfaces lam-configuration-vpc pl-create-interface-endpoint"
     },
     {
@@ -1030,6 +1471,7 @@
       title: "DNS inside a VPC",
       terms: ["vpc-resolver", "hosted-zone", "dhcp-option-set", "resolver-endpoint", "split-horizon-dns"],
       what: "Every VPC has its own DNS server, the Route 53 VPC Resolver, at 169.254.169.253 and at the VPC's first address plus two, such as 10.0.0.2. Two settings of the VPC control it: DNS support (`enableDnsSupport`) and DNS hostnames (`enableDnsHostnames`).",
+      why: "Private names that work in one VPC and fail in another usually come down to one setting, a missing zone link, or other DNS servers in the DHCP option set. Security groups and network ACLs can't block the VPC Resolver, so knowing that saves time.",
       breaks: [
         "One of the two settings is off. Private hosted zones and the private names of endpoints then stop working.",
         "The VPC's **DHCP option set** names other DNS servers, and they do not know the private names.",
@@ -1040,9 +1482,29 @@
         "On the instance: `cat /etc/resolv.conf`, then `dig name @169.254.169.253`",
         "Security groups and network ACLs cannot block this server. So do not search there."
       ],
+      deep: [
+        "**Where it answers.** The VPC Resolver is built into each Availability Zone. It answers at 169.254.169.253, at fd00:ec2::253 for IPv6, and at the VPC's first address plus two. [[vpc-amazondns-concepts]]",
+        "**How instances find it.** The VPC's DHCP option set names AmazonProvidedDNS by default, so instances use it, and it ends up in files such as `/etc/resolv.conf`. [[vpc-dhcpoptionsetconcepts man-resolvconf]]",
+        "**What it answers.** Private hosted zones linked to the VPC, the private names of instances, Resolver rules, and public names. It takes only recursive questions. [[vpc-amazondns-concepts r53-resolver]]",
+        "**What the two settings do.** `enableDnsSupport` turns the resolver on. `enableDnsHostnames` gives instances with public addresses public names. Private hosted zones and private names for endpoints need both. [[vpc-amazondns-concepts]]",
+        "**What does not filter it.** Security groups and network ACLs can't block its traffic, but the limit of 1,024 packets per second applies. [[vpc-amazondns-concepts vpc-vpc-network-acls]]"
+      ],
+      next: [
+        { q: "How do servers in the office look up names in a private hosted zone?", a: "Through an inbound Resolver endpoint. It gives the VPC Resolver addresses in your VPC, and the office DNS servers forward the private names to them over the VPN or Direct Connect. [[r53-resolver-overview-dsn-queries-to-vpc]]" },
+        { q: "And the other way: servers in the VPC looking up office names?", a: "With an outbound Resolver endpoint and a forwarding rule. The rule names the office domain and the office DNS servers, and it is linked to the VPC. The endpoint's security group must allow TCP and UDP on port 53 out. [[r53-resolver-overview-forward-vpc-to-network]]" },
+        { q: "Why might an instance lose DNS lookups under load?", a: "Services at link-local addresses share a limit of 1,024 packets per second. It counts DNS questions, instance metadata requests and time requests together, and it can't be raised. Above it, the Route 53 Resolver rejects traffic. [[vpc-amazondns-concepts]]" }
+      ],
       q: "Private names work in the old VPC but not in a new one. What do you compare?",
       a: "I compare three things. First, the two DNS settings of the VPC. DNS support is on by default. DNS hostnames is off by default in a VPC that you make yourself. Both must be on for private hosted zones. That is my first guess with a new VPC. Second, the private zone itself. It must be linked to the new VPC. A zone answers only in the VPCs on its list. Third, the DHCP option set. It tells the instances which DNS server to use. If the new VPC uses the company's own servers, they must send these names back to AWS. A server inside the VPC can ask the Amazon one. A server in the office needs an inbound Resolver endpoint. To prove it, I ask the Amazon DNS server directly from an instance in the new VPC. If that works and the normal lookup does not, the instance uses another DNS server. I have not set up private zones on AWS. My DNS experience is with Cloudflare, for the site I work on at Proptimal.",
       basis: "bridge",
+      short: "Three things. First, the VPC's two DNS settings: DNS support is on by default, but DNS hostnames is off in a VPC you create, and private hosted zones need both. Second, the private zone must be linked to the new VPC. Third, the DHCP option set: if it names the company's DNS servers, they must send these names to AWS. To prove it, I ask the Amazon DNS server directly from an instance.",
+      points: [
+        "enableDnsSupport and enableDnsHostnames must both be on.",
+        "DNS hostnames is off by default in a VPC you create.",
+        "The private zone must be linked to the VPC.",
+        "The DHCP option set may name other DNS servers.",
+        "Test with dig against 169.254.169.253."
+      ],
       s: "vpc-amazondns-concepts vpc-vpc-dns-updating vpc-dhcpoptionsetconcepts r53-hosted-zone-private-considerations r53-resolver-overview-dsn-queries-to-vpc"
     },
     {
@@ -1051,15 +1513,36 @@
       imp: "less",
       title: "IPv6 in a VPC",
       what: "IPv6 addresses are longer than IPv4 addresses, and in AWS they are public by default. A private subnet uses an **egress-only internet gateway** for them, which lets connections out but not in.",
+      why: "IPv6 faults often look like \"some clients fail\": an AAAA record exists, so some clients try IPv6, but a route or a rule for it is missing. Treating IPv4 and IPv6 as two separate networks is the habit that catches it.",
       breaks: [
         "The route for ::/0 is missing. 0.0.0.0/0 covers only IPv4.",
         "Security groups and network ACLs have no IPv6 rules.",
         "An AAAA record exists before the path is ready."
       ],
       checks: ["`curl -6 -v https://www.example.com`", "Route table: is there a line for ::/0, and where does it go?"],
+      deep: [
+        "**The VPC gets an IPv6 range,** from Amazon or your own, and each subnet gets a /64 from it. AWS adds a local route for it. [[vpc-vpc-migrate-ipv6-add]]",
+        "**Instances get IPv6 addresses** from their subnet's range. These are globally unique, so they are public. [[vpc-vpc-internet-gateway vpc-vpc-migrate-ipv6-add]]",
+        "**A public subnet** sends ::/0 to the internet gateway, so traffic can start from both sides. [[vpc-vpc-migrate-ipv6-add vpc-vpc-internet-gateway]]",
+        "**A private subnet** sends ::/0 to an egress-only internet gateway, which lets connections out and responses back, and stops connections that start outside. [[vpc-egress-only-internet-gateway]]",
+        "**Rules are separate.** IPv4 rules in network ACLs don't apply to IPv6, so security groups and custom network ACLs need IPv6 rules too. [[vpc-custom-network-acl vpc-vpc-migrate-ipv6-add]]"
+      ],
+      next: [
+        { q: "Why not a NAT gateway for IPv6?", a: "Because IPv6 addresses are public, so there is nothing to translate. The egress-only internet gateway keeps the address and only stops connections that start outside. A NAT gateway can do NAT64, so that IPv6 workloads reach IPv4 services, but that is a different job. [[vpc-egress-only-internet-gateway vpc-nat-gateway-basics]]" },
+        { q: "Does an egress-only internet gateway keep state?", a: "Yes, it is stateful: it sends traffic out and sends the response back to the instance. It has no security group. The subnet's network ACL still applies and is stateless, so it needs rules for the replies. [[vpc-egress-only-internet-gateway]]" },
+        { q: "How do you add IPv6 to an existing VPC?", a: "In four steps: give the VPC an IPv6 range and each subnet a /64 from it, add ::/0 routes, add IPv6 rules to security groups and custom network ACLs, and give the instances IPv6 addresses. [[vpc-vpc-migrate-ipv6-add]]" }
+      ],
       q: "How do private instances reach the internet over IPv6 without being reachable themselves?",
       a: "With IPv4, I would use a NAT gateway. With IPv6 there is no need to hide addresses, because each address is public and unique. But I still do not want strangers to open connections to my servers. That is what the egress-only internet gateway is for. It lets my instances start connections, lets the replies back in, and stops everything that starts outside. In the route table of the private subnet, I send colon colon slash zero to it. That means \"all IPv6 addresses\". The security groups need IPv6 rules as well, because the IPv4 rules do not count for IPv6. I have not run IPv6 in a VPC. The point that I would keep in mind is that IPv4 and IPv6 are two separate networks on the same wire. So I check everything twice.",
       basis: "bridge",
+      short: "With IPv6, every address is public and unique, so there's nothing to hide behind NAT. But I still don't want strangers opening connections to my servers. An egress-only internet gateway lets instances start connections and get replies, and stops anything that starts outside. In the private subnet's route table, I send ::/0 to it. And the security groups need IPv6 rules, because IPv4 rules don't count for IPv6.",
+      points: [
+        "IPv6 addresses in AWS are public and unique.",
+        "An egress-only internet gateway lets connections out and replies in.",
+        "Route ::/0 to it from the private subnet.",
+        "Security groups and network ACLs need their own IPv6 rules.",
+        "0.0.0.0/0 covers only IPv4."
+      ],
       s: "vpc-egress-only-internet-gateway vpc-vpc-migrate-ipv6-add vpc-vpc-migrate-ipv6 vpc-subnet-route-tables vpc-vpc-internet-gateway"
     }
   ];

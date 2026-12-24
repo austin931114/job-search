@@ -25,7 +25,7 @@ Scoring note: when two roles fit equally, rank the lower-numbered archetype high
 ## Hard Limits (dealbreakers: do not apply)
 
 Owner, 2026-12-18: "We need to apply as many as possible, all the relevant and possible job. I'm open to anything that isn't a bad career. So if anything might be good, then it's worth to apply."
-So only real eligibility and level limits stay hard. The old rules on missing years, coding interviews, travel and technician work are now flags (next section), not skips.
+So only the limits below stay hard. The old rules on missing years, coding interviews, travel and technician work are now flags (next section), not skips.
 
 Each line below is a hard rule. A JD sentence that states the breaking fact means
 "do not apply": recommend Skip, and the tracker status is SKIP. An inferred fact
@@ -37,7 +37,7 @@ config/profile.yml under `dealbreakers`.
    - Examples: Aldie, Chantilly, Centreville, South Riding, Ashburn, Sterling, Dulles, Herndon, Reston, Leesburg, Manassas, Gainesville, Haymarket, Fairfax, Tysons, McLean, Vienna, Arlington, Alexandria, Falls Church, Springfield, Woodbridge.
    - Excluded: Washington DC, anywhere in Maryland, and Virginia outside Northern Virginia. Ask the owner about edge places such as Fauquier or Stafford County.
    - Fully remote US jobs are fine.
-2. **No US citizenship requirement, no security clearance, no clearance eligibility, no polygraph, no public trust position.** This includes Microsoft CTJ-Poly roles.
+2. **The hard limits in the private profile.** Read the "Hard limits" section of `private/career-profile/profile-private.md` (at the repository root; the path is `../private/career-profile/profile-private.md` from `career-ops/`) before the dealbreaker gate and before any triage. Each line there has the same force as this list, and the section says how to record a hit. If the file is missing on this computer, say so and ask the owner.
 3. **No senior, staff, principal, or director roles, and no role with base pay mostly above $150,000** (a sign the level is too high).
 4. **No low-pay remote-hands, cabling-only, field service, or licensed electrical trade jobs.**
 

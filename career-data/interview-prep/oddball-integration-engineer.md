@@ -111,18 +111,20 @@ In order of importance:
 - More important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: Copilot and Claude Code, named in the posting.
 - More important: [AWS core services](../../site/subject.html?id=aws-core) `aws-core` and [Agile, Scrum and requirements](../../site/subject.html?id=pm-agile) `pm-agile`: AWS and Agile ceremonies, named in the posting.
 - More important: [Healthcare data and privacy rules](../../site/subject.html?id=health) `health`: the job maps and loads CMS claims files, and health care data is a plus in the posting; HIPAA, the 837 and 835 claim files, HL7 and FHIR.
+- More important: [Medicare claims, drug claims and payment checks](../../site/subject.html?id=hc-payment) `hc-payment`: the work is most likely on the CWF; how Part A and B claims flow and what the CWF checks before payment.
+- More important: [Moving data off a legacy system](../../site/subject.html?id=legacy-move) `legacy-move`: COBOL or mainframe work is a plus in the posting; reading copybook files and proving the new flow lost nothing.
 - More important: [Work authorization and citizenship](../../site/subject.html?id=hire-auth) `hire-auth`: the posting says certain roles may require US citizenship and a federal background investigation; settle it at the first call.
 - Less important: [Git](../../site/subject.html?id=git) `git` and [Read and repair code you did not write](../../site/subject.html?id=code-read) `code-read`: code reviews.
 - Less important: [SQL](../../site/subject.html?id=sql) `sql`: ETL work; no reports either way.
 - Less important: [Docker](../../site/subject.html?id=docker) `docker`: fault cases reported for other Oddball roles.
 - Less important: [Public sector: budgets, contracts and deadlines](../../site/subject.html?id=ind-gov) `ind-gov`: Oddball is in its table; where federal money comes from, and what a continuing resolution or a shutdown does to the work.
 - Less important: [Implementation delivery: test, go live, hand over](../../site/subject.html?id=pm-implement) `pm-implement`: a parallel run compares old and new outputs, for proving the new claims flow matches the legacy one.
-- Less important: [Healthcare: who pays whom, health data and the 2027 deadlines](../../site/subject.html?id=ind-health) `ind-health`: how a claim moves from provider to payer, what one claim line holds, and common denial reasons; the nearest page to the claims checks this team rebuilds.
+- Less important: [Healthcare: who pays whom, health data and the 2027 deadlines](../../site/subject.html?id=ind-health) `ind-health`: how a claim moves from provider to payer, what one claim line holds, and common denial reasons; the claims checks this team rebuilds are explained in Medicare claims, drug claims and payment checks.
 - Less important: [Before any online test: the rules, the setup and the pace](../../site/subject.html?id=oa-start) `oa-start`: one Oddball software engineer report mentions a skills test, platform not known; ask which test it is.
 - Less important: [From the offer to your first day](../../site/subject.html?id=hire-checks) `hire-checks`: the background check and Form I-9 after an offer; the federal investigation itself is not on the site.
 - Can skip: none. No source shows a round that leaves a listed topic out.
 
-Missing from the site: Medicare claims data and the CWF (Part A and B claims, the checks run before payment); COBOL and mainframe data files and how their records map into modern formats; what each federal background investigation and public trust level means. Now on the site: health care data standards such as HL7 and FHIR, with the 837 and 835 claim files, in [Healthcare data and privacy rules](../../site/subject.html?id=health); which kinds of federal work really require citizenship, and how to ask early, in [Work authorization and citizenship](../../site/subject.html?id=hire-auth).
+Missing from the site: what each federal background investigation and public trust level means. Now on the site: health care data standards such as HL7 and FHIR, with the 837 and 835 claim files, in [Healthcare data and privacy rules](../../site/subject.html?id=health); which kinds of federal work really require citizenship, and how to ask early, in [Work authorization and citizenship](../../site/subject.html?id=hire-auth).
 
 ## Gaps and how to answer them (Less important)
 
