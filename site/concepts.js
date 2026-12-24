@@ -343,12 +343,21 @@
   function lineWords(x) { return x.right ? count(x.left + ' ' + x.right) : count(x.left) + sizes(x.source); }
 
   // ------------------------------------------------------------ the sheet of a plan
-  // reports(o): how often the reports on this job and round name each topic of the plan: { id: number }. Only the areas that this round is
-  // about count (data/concepts.js: areas). A topic that the plan has and no report names still counts a little: UNNAMED.
+  // mixOf(o): what the reader chose for a saved plan. null for the standard plan of a job, which has its round in o.
+  function mixOf(o) { var SP = window.StudyPlan; return o.choices ? SP.choices(o.choices) : o.mix ? SP.mixOf(o.mix) : null; }
+  // about(o): is this topic one that the plan is about? The areas of its round decide (data/concepts.js: areas), and those of both when the plan
+  // has two interviews. A topic that the reader added by hand always counts, and in a plan without a job there are no others.
+  function about(o) {
+    var m = mixOf(o), rounds = m ? window.StudyPlan.roundsOf(m) : [o], byHand = m ? m.add.concat(m.norm, m.more) : [];
+    var areas = rounds.reduce(function (l, r) { return l.concat(split((D().areas || {})[r.kind || 'tech'])); }, []);
+    return function (t) { return !rounds.length || has(areas, areaOfTopic(t)) || has(byHand, t); };
+  }
+  // reports(o): how often the reports on this job and round name each topic that the plan is about: { id: number }. One that no report names
+  // still counts a little: UNNAMED.
   var UNNAMED = 0.25;
   function reports(o) {
-    var by = {}, areas = split((D().areas || {})[o.kind || 'tech']);
-    A().list(o).forEach(function (x) { var t = A().topicOf(x.ref); if (t && !x.later && has(areas, areaOfTopic(t))) by[t] = (at(by, t) || UNNAMED) + (x.hit && !x.all ? x.n : 0); });
+    var by = {}, isAbout = about(o);
+    A().list(o).forEach(function (x) { var t = A().topicOf(x.ref); if (t && !x.later && isAbout(t)) by[t] = (at(by, t) || UNNAMED) + (x.hit && !x.all ? x.n : 0); });
     return by;
   }
   // weights(o): the same, but a topic that the plan brings forward (a specialty, a tool, or More in "Edit topics") counts as much as the most

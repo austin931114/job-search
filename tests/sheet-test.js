@@ -44,6 +44,19 @@ check('... and Full has all parts of every concept', !lineOnly(sheet, 'full').le
 odd = PLANS.filter((p) => /recruiter|final/.test(p.kind) && area(p.s, 'net')).map((p) => p.name);
 check('a recruiter call and a final round get no Networking', !odd.length, odd);
 
+// ---------------------------------------------------------------- a plan that the reader saved has its round in its choices, not in its address
+const saved = (m) => { W.StudyPlan.saveMix(m); return C.sheet({ mix: m.name, time: '1d' }); }, areasOf = (s) => s.areas.map((a) => a.id), topicsIn = (s) => s.areas.flatMap((a) => a.topics.map((t) => t.id));
+odd = KINDS.flatMap((k) => ['aws-support', 'pm'].filter((j) => { const a = areasOf(C.sheet(plan(j, k))), b = areasOf(saved({ name: j + ' ' + k, job: j, kind: k })); return a.slice().sort().join() !== b.slice().sort().join(); }).map((j) => j + ' ' + k));
+check('a saved plan has the areas of its round, like the standard plan of the job', !odd.length, odd);
+let mine = saved({ name: 'Two calls', job: 'aws-support', kind: 'recruiter', also: [{ job: 'aws-support', kind: 'tech' }] });
+check('... and those of both, when it has two interviews', ['talk', 'hire', 'net', 'linux'].every((id) => areasOf(mine).includes(id)), areasOf(mine));
+mine = saved({ name: 'With DNS', job: 'aws-support', kind: 'final', more: ['dns'] });
+check('a topic that the reader added to a plan by hand is on its sheet, whatever the round', topicsIn(mine).includes('dns') && topicsOf(mine, 'net').join() === 'dns' && areasOf(mine).includes('talk'), topicsIn(mine));
+mine = saved({ name: 'Networking', job: 'aws-support', kind: 'recruiter', spec: ['networking'] });
+check('... but a specialty brings no technical topics into a recruiter call', !areasOf(mine).includes('net') && areasOf(mine).includes('hire'), areasOf(mine));
+mine = saved({ name: 'Only topics', kind: 'tech', add: ['dns', 'hire-offer'] });
+check('a plan without a job, only with topics, has each of them', ['dns', 'hire-offer'].every((id) => topicsIn(mine).includes(id)), topicsIn(mine));
+
 // ---------------------------------------------------------------- the reader's own changes lie over the automatic sheet
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 // Where each concept stands: { tcp: 'tcp 15' } is the topic and the first version that shows it.
@@ -51,7 +64,7 @@ const places = (s) => Object.fromEntries(s.areas.flatMap((a) => a.topics.flatMap
 const moved = (a, b) => Object.keys(Object.assign({}, a, b)).filter((id) => a[id] !== b[id]).map((id) => id + ': ' + a[id] + ' > ' + b[id]);
 const AUTO = places(sheet);
 check('no changes give the automatic sheet', same(C.sheet(AWS, {}), sheet) && same(C.sheet(AWS, { topics: {}, concepts: {}, parts: {} }), sheet));
-let mine = C.sheet(AWS, { topics: { dns: false } }), diff = moved(AUTO, places(mine));
+mine = C.sheet(AWS, { topics: { dns: false } }); let diff = moved(AUTO, places(mine));
 check('a topic can be left out, and nothing else moves', !topicsOf(mine, 'net').includes('dns') && diff.length === split(D.topics.dns).length && diff.every((x) => /: dns \S+ > undefined$/.test(x)), diff);
 diff = moved(AUTO, places(C.sheet(AWS, { topics: { firewalls: false } })));
 check('... but a concept that another topic has too goes there', diff.some((x) => /^security-group: firewalls (\S+) > vpc \1$/.test(x)), diff);
