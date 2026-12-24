@@ -3,7 +3,7 @@
 // Run from the repository root: node tests/job-tools-test.mjs
 // The postings here are made up. It asks no site for anything, touches no file and does not need career-ops.
 import { LIMITS, checkJob, checkPlace, payHere, specialField, toolsIn, travelPercent, yearsNeeded } from '../tools/job-rules.mjs';
-import { fromAshby, fromBamboo, fromGreenhouse, fromLever, fromPage, fromPaylocity, openReader, paylocityJobs, postingKey, textOf } from '../tools/read-posting.mjs';
+import { fromAshby, fromBamboo, fromGreenhouse, fromLever, fromPage, fromPaylocity, fromWorkable, openReader, paylocityJobs, postingKey, textOf } from '../tools/read-posting.mjs';
 import { bestFirst, foldRepeats, markPipeline, openRecords, readPipeline, readTracker, reason } from '../tools/prescreen.mjs';
 import { dueBoards, looksRight, sweep, SYSTEMS } from '../tools/board-sweep.mjs';
 
@@ -94,7 +94,8 @@ for (const [location, text, ok, word] of [
   ['Hybrid - Draper UT · Remote', 'Join us.', null, 'listed as'], ['Hybrid Dallas, TX or Remote', 'Join us.', true, ''], ['Charlotte, North Carolina · Remote', 'Charlotte, NC. Hybrid\nJoin us.', null, 'the text says'],
   ['Remote', 'This is a remote-first hybrid position for Oklahoma City-based candidates.', null, 'the text says'], ['Remote (Middle East & Africa) · Remote', '', false, ''], ['Remote', 'We welcome applications from across Canada.', false, 'Canada'],
   ['Remote', 'We place the best offshore talent with US firms.', false, 'outside the US'], ['United States (Remote)', 'Eligible for remote work in one of our entities: CA, CO, ID, IL, FL, GA, and WA.', false, 'without Virginia'],
-  ['', 'Location: US GA Remote, US UT Remote, US TX Remote', false, 'remote only in'], ['', 'Location: Reston, Virginia', true, ''],
+  ['', 'Location: US GA Remote, US UT Remote, US TX Remote', false, 'remote only in'],
+  ['Anywhere in Latin America · Remote', '', false, 'not in the US'], ['EU Remote · Remote', '', false, 'not in the US'], ['Remote - anywhere in the US', '', true, 'remote US'], ['EU Remote · US Remote', '', true, 'remote US'], ['', 'Location: Reston, Virginia', true, ''],
 ]) { const got = checkPlace({ title: 'Data Analyst', location, text }); check(`place: ${location || 'from the text'} + "${text.slice(0, 34)}"`, got.ok === ok && got.why.includes(word), JSON.stringify(got)); }
 same('"100% remote with 10% travel" is 10% travel', travelPercent('This is a 100% remote job, but requires 10% travel.'), 10);
 same('one hourly amount after "Hiring Range"', pay('Hiring Range: $19/hr'), [39520, 39520]);
@@ -135,6 +136,14 @@ await Promise.all(['https://jobs.lever.co/a/11111111-1111-1111-1111-111111111111
 const [lever, green] = ['api.lever.co', 'boards-api.greenhouse.io'].map((h) => asks.filter(([host]) => host === h).map(([, at]) => at));
 check('Lever is asked once a second, as its robots.txt asks', lever.length === 2 && lever[1] - lever[0] >= 950);
 check('the pause for Lever holds up no other site', green.length === 2 && green[1] - green[0] < 500);
+let tries = 0;
+const mute = openReader({ delayMs: 0, cacheMs: 0, fallback: async () => { tries++; throw new Error('some-system JD fetch returned nothing'); } });
+for (let i = 0; i < 12; i++) await mute.read(`https://careers.example.com/jobs/${i}`);
+check('a site that answers nothing 4 times in a row is left alone', tries === 4, `${tries} requests`);
+const wkAsked = [];
+const wkReader = openReader({ delayMs: 0, cacheMs: 0, movedTo: async () => 'https://apply.workable.com/acme-inc/j/AB12CD34EF/', get: async (url) => { wkAsked.push(url); return { title: 'Data Analyst', state: 'published', remote: true, workplace: 'remote', location: { country: 'United States', city: '', region: 'Virginia' }, published: '2026-12-20T00:00:00.000Z', description: '<p>Work with SQL.</p>', requirements: '<ul><li>2 years</li></ul>', benefits: '' }; } });
+same('Workable: a short link is read through the employer it leads to', [await wkReader.read('https://apply.workable.com/j/AB12CD34EF'), wkAsked], [{ title: 'Data Analyst', location: 'Virginia, United States · Remote', text: 'Work with SQL.\nRequirements\n- 2 years', pay: '', posted: '2026-12-20' }, ['https://apply.workable.com/api/v2/accounts/acme-inc/jobs/AB12CD34EF']]);
+same('Workable: hybrid is not remote, and an archived job is closed', [fromWorkable({ title: 'x', remote: true, workplace: 'hybrid', location: { city: 'Austin', region: 'Texas', country: 'United States' } }).location, fromWorkable({ title: 'x', state: 'archived' }).closed], ['Austin, Texas, United States · Hybrid', true]);
 const gone = openReader({ delayMs: 0, cacheMs: 0, get: async () => { throw Object.assign(new Error('HTTP 404'), { status: 404 }); } });
 same('a posting that is gone is closed', await gone.read('https://job-boards.greenhouse.io/acme/jobs/1'), { closed: true });
 let opened = 0;

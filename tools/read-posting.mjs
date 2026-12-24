@@ -23,6 +23,7 @@ const CACHE_DIR = join(tmpdir(), 'job-search-postings');
 const CACHE_MS = 12 * 60 * 60 * 1000;
 const HEADERS = { 'user-agent': 'job-search-reader (personal use)', accept: 'application/json' };
 const MAX_REFUSALS = 2;
+const MAX_SILENT = 4; // career-ops doesn't say when a site refuses, only that nothing came back
 const BY_HAND = /(?:^|\.)(?:linkedin|indeed|glassdoor|ziprecruiter|dice|monster|simplyhired|careerbuilder|wellfound|joinhandshake|governmentjobs|idealist|workatastartup|welcometothejungle|simplify|levels|higheredjobs|google)\.(?:com|org|fyi|jobs)$/i;
 
 // ── Links ───────────────────────────────────────────────────────────
@@ -114,6 +115,19 @@ export function fromLever(j) {
   };
 }
 
+// Workable. The short link /j/CODE leads to /employer/j/CODE, and the employer's name is in the API address.
+export function fromWorkable(j) {
+  if (!j?.title || (j.state && j.state !== 'published')) return { closed: true };
+  const places = (j.locations?.length ? j.locations : [j.location ?? {}]).map((l) => [l.city, l.region, l.country].filter(Boolean).join(', '));
+  return {
+    title: j.title,
+    location: list([...places, j.workplace === 'hybrid' ? 'Hybrid' : j.workplace === 'remote' || (j.remote && j.workplace !== 'on_site') ? 'Remote' : '']),
+    text: [j.description, j.requirements && `Requirements\n${j.requirements}`, j.benefits && `Benefits\n${j.benefits}`].filter(Boolean).map(textOf).join('\n'),
+    pay: '',
+    posted: day(j.published),
+  };
+}
+
 // BambooHR. A locationType of 1 is remote, 0 is on site, 2 is both.
 export function bambooPlace(j) {
   const a = j.atsLocation ?? {}, l = j.location ?? {};
@@ -193,16 +207,16 @@ export function fromPage(html) {
 // ── The reader ──────────────────────────────────────────────────────
 
 // Sites whose robots.txt asks for a longer pause between two requests, in milliseconds.
-export const PAUSE = { 'api.lever.co': 1000, 'recruiting.paylocity.com': 400 };
+export const PAUSE = { 'api.lever.co': 1000, 'apply.workable.com': 1500, 'recruiting.paylocity.com': 400 };
 // Every employer on BambooHR has an address of its own, but it is one site.
 export const siteOf = (url) => { const { host } = new URL(url); return /\.bamboohr\.com$/i.test(host) ? 'bamboohr.com' : host; };
 
 // open({ delayMs }) returns { read(url), refused }. read() gives { title, company, location,
 // text, pay, posted, questions } with '' for what the site does not say, { closed: true } for
 // a posting that is gone, or { error } when it could not be read.
-export function openReader({ delayMs = 200, cacheMs = CACHE_MS, get = getJson, fallback = careerOpsText, page = getPage, allowed = robotsAllow } = {}) {
+export function openReader({ delayMs = 200, cacheMs = CACHE_MS, get = getJson, fallback = careerOpsText, page = getPage, movedTo = getMoved, allowed = robotsAllow } = {}) {
   const boards = new Map(); // one request for a whole Ashby board
-  const refused = new Map();
+  const refused = new Map(), silent = new Map();
   const next = new Map(); // the pause is kept for each site by itself
   const turn = async (url) => {
     const site = siteOf(url);
@@ -221,6 +235,12 @@ export function openReader({ delayMs = 200, cacheMs = CACHE_MS, get = getJson, f
     }
     if (link?.system === 'lv') return fromLever(await ask(`https://api.lever.co/v0/postings/${encodeURIComponent(link.board)}/${link.id}`));
     if (link?.system === 'bh') return fromBamboo(await ask(`https://${link.board}.bamboohr.com/careers/${link.id}/detail`));
+    const wk = /^https:\/\/apply\.workable\.com\/(?:([a-z0-9-]+)\/)?j\/([A-Z0-9]+)/i.exec(url);
+    if (wk) {
+      await turn(url);
+      const employer = wk[1] ?? /\.com\/([^/]+)\/j\//.exec(await movedTo(`https://apply.workable.com/j/${wk[2]}`))?.[1];
+      return employer ? fromWorkable(await ask(`https://apply.workable.com/api/v2/accounts/${encodeURIComponent(employer)}/jobs/${wk[2]}`)) : { closed: true };
+    }
     await turn(url);
     if (link?.system === 'pl') return fromPaylocity(await page(url)) ?? { closed: true };
     const text = await fallback(url, boards);
@@ -238,6 +258,7 @@ export function openReader({ delayMs = 200, cacheMs = CACHE_MS, get = getJson, f
     if (cacheMs > 0 && existsSync(file) && Date.now() - statSync(file).mtimeMs < cacheMs) return JSON.parse(readFileSync(file, 'utf8'));
     try {
       const posting = await fresh(url);
+      silent.set(host, 0);
       if (cacheMs > 0 && !posting.error) {
         mkdirSync(CACHE_DIR, { recursive: true });
         writeFileSync(file, JSON.stringify(posting));
@@ -247,6 +268,8 @@ export function openReader({ delayMs = 200, cacheMs = CACHE_MS, get = getJson, f
       const status = err?.status ?? Number((/\b(4\d\d|5\d\d)\b/.exec(String(err?.message)) ?? [])[1]);
       if (status === 404 || status === 410) return { closed: true };
       if (status === 403 || status === 429) refused.set(host, (refused.get(host) ?? 0) + 1);
+      if (/returned nothing/.test(String(err?.message))) silent.set(host, (silent.get(host) ?? 0) + 1);
+      if ((silent.get(host) ?? 0) >= MAX_SILENT) refused.set(host, MAX_REFUSALS);
       return { error: String(err?.message ?? err).split('\n')[0].slice(0, 90) };
     }
   }
@@ -259,6 +282,13 @@ export async function getJson(url, more = {}) {
   // A board that is gone often leads to the system's own home page instead.
   if (/html/i.test(res.headers.get('content-type') ?? '')) throw Object.assign(new Error('a page instead of data'), { status: 404 });
   return res.json();
+}
+// Where a short link leads.
+export async function getMoved(url) {
+  const res = await fetch(url, { headers: HEADERS, redirect: 'manual', signal: AbortSignal.timeout(30_000) });
+  const to = res.headers.get('location');
+  if (!to) throw Object.assign(new Error(`HTTP ${res.status}`), { status: res.status });
+  return new URL(to, url).href;
 }
 export async function getPage(url) {
   const res = await fetch(url, { headers: { ...HEADERS, accept: 'text/html,text/plain' }, signal: AbortSignal.timeout(30_000) });
