@@ -947,7 +947,7 @@
       title: "Explaining a problem to a customer",
       terms: ["ttl", "recursive-resolver", "dns-record"],
       what: "In support you explain as much as you repair. A good explanation has no special words, one clear step for the customer, and a time for the next message.",
-      why: "Much of support work is writing and explaining for developers, managers and other teams, and an AWS interviewer asks candidates to explain a topic to someone who does not know it. [[man-awsinterviewer]]",
+      why: "Much of support work is writing and explaining for developers, managers and other teams, and an AWS interviewer's public advice says that candidates are asked to explain a topic to someone who does not know it.",
       deep: [
         "Start with the answer to the customer's real question, such as \"nothing is broken\".",
         "Give the reason as one picture from daily life, such as an address book that many people have copied.",
@@ -1074,8 +1074,8 @@
       imp: "more",
       title: "You reach the end of what you know",
       terms: ["certificate", "certificate-authority", "digital-signature", "connection-timed-out"],
-      what: "Interviewers at AWS often start with an easy question and go deeper until you no longer know, as a support candidate with an offer reported in 2024. This is normal, and an honest \"I do not know\" is much better than a wrong answer that sounds sure. [[man-cse2024 man-awsinterviewer]]",
-      why: "In reports about AWS support interviews, interviewers keep going deeper until the candidate no longer knows. Reaching that point is normal, so prepare what you say there. [[man-cse2024 man-awsinterviewer]]",
+      what: "Interviewers at AWS often start with an easy question and go deeper until you no longer know, as a support candidate with an offer reported in 2024. [[man-cse2024]] This is normal, and an honest \"I do not know\" is much better than a wrong answer that sounds sure. Amazon's own tips ask you to keep it honest, and say that they are not looking for perfection. [[man-loop]]",
+      why: "In reports about AWS support interviews, interviewers keep going deeper until the candidate no longer knows. Reaching that point is normal, so prepare what you say there. [[man-cse2024]]",
       deep: [
         "Say plainly that you do not know this part, without a long excuse.",
         "Step back to the closest thing that you do know, and say it.",
@@ -1106,7 +1106,7 @@
         "Mark a guess clearly as a guess.",
         "Never make up an answer that sounds sure."
       ],
-      s: "man-awsinterviewer man-loop"
+      s: "man-loop"
     },
     {
       id: "openq",
@@ -1115,7 +1115,7 @@
       title: "\"Tell me everything you know about load balancers\"",
       terms: ["load-balancer", "alb-listener", "target-group", "health-check", "alb", "network-load-balancer"],
       what: "Some interviewers ask a very wide question and listen to where you go. A fixed order keeps your answer short and complete: what it is, how it works, how it breaks, how you check it.",
-      why: "An AWS interviewer wrote that almost nobody asks what a very wide question is after. A fixed order keeps the answer short and complete. [[man-awsinterviewer]]",
+      why: "Amazon's own tips say that you may ask for more information when a question does not give you enough. [[man-loop]] A fixed order keeps the answer short and complete.",
       deep: [
         "Ask one question first: a short overview, or one part in depth?",
         "What it is: one sentence, such as \"a load balancer spreads requests over several servers\".",
@@ -1143,7 +1143,7 @@
         "Name real failures, not only the definition.",
         "Stop and offer a part to go deeper."
       ],
-      s: "man-awsinterviewer alb-introduction alb-target-group-health-checks alb-load-balancer-troubleshooting nlb-introduction"
+      s: "alb-introduction alb-target-group-health-checks alb-load-balancer-troubleshooting nlb-introduction"
     },
     {
       id: "stories",
@@ -1185,7 +1185,7 @@
         "Check that what must stay blocked still is.",
         "Say plainly what you no longer remember."
       ],
-      s: "man-cse2025 man-awsinterviewer man-azureinterviewer man-lpguide"
+      s: "man-cse2025 man-azureinterviewer man-lpguide"
     }
   ]);
 })();

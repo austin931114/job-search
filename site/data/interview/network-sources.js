@@ -447,10 +447,6 @@ window.INTERVIEW.network = {
     "man-applepq": { t: "Apple Support: X25519MLKEM768 in TLS 1.3 on iOS 26 and macOS Tahoe 26", u: "https://support.apple.com/en-us/122756" },
     "man-applecell": { t: "Apple: mobile data for each app", u: "https://support.apple.com/en-us/109323" },
     "man-appleipv6": { t: "Apple: IPv6-only networks", u: "https://developer.apple.com/support/ipv6/" },
-    "man-awsinterviewer": {
-      t: "An AWS interviewer on about 250 interviews (2020)",
-      u: "https://www.linkedin.com/pulse/interviewing-aws-advice-tips-from-250-interviews-nick-matthews"
-    },
     "man-azureinterviewer": {
       t: "Forum: how Azure network support interviews work (2022)",
       u: "https://www.teamblind.com/post/Prepararion-for-Support-Engineer-Support-Escalation-Engineer-role---Azure-Networking-Support-Engineer-in-MICROSOFT-fjE0N5dF"

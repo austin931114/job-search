@@ -394,6 +394,7 @@
       group: "offer",
       imp: "more",
       title: "From the verbal offer to your start date",
+      why: "Every offer goes through these steps, and most offers are contingent on a background check, references and Form I-9. A verbal number can change, and a contingent offer can be withdrawn until its conditions are met, so resigning too early is the costly mistake.",
       terms: ["contingent-offer", "exploding-offer"],
       see: "se#t-close",
       what: "An offer often comes first by phone, then in writing, and most are contingent on a background check, references and Form I-9. A verbal number can change: only the written offer shows the bonus terms, the level, the start date and the contingencies. No reliable 2025 or 2026 data shows how many days experienced hires get to decide. A few business days to a week seems common, though that is an estimate, and a 24 to 48 hour deadline is a pressure tactic more than a rule.",
@@ -427,6 +428,8 @@
       ],
       q: "You get a verbal offer on a Tuesday, and you have a final round elsewhere on Thursday. What do you say?",
       a: "Thank you so much, I'm really glad to hear it, and this team is one of my top choices. Could you send the offer in writing, so I can read the details carefully, including the bonus terms, the level, the start date and any contingencies? I want to be open with you: I have one final round on Thursday that I committed to before this. Could I give you a firm answer by Friday afternoon? If anything in the written offer needs a conversation, I'll raise it as soon as I've read it, so we don't lose time. And please tell me the next steps, such as the background check, so I can start any forms right away.",
+      short: "Thank you, I'm really glad, and this team is one of my top choices. Could you send the offer in writing, with the bonus terms, level, start date and contingencies? I have one final round on Thursday that I committed to before this, so could I give you a firm answer by Friday afternoon? And what are the next steps, such as the background check, so I can start any forms?",
+      points: ["**Glad, not yes.** Thank them warmly, but don't accept or negotiate on the spot.", "**In writing.** The bonus terms, level, start date and contingencies.", "**A short extension.** A specific date, with an honest reason.", "**Next steps.** The background check and any forms, so nothing stalls."],
       basis: "sample"
     },
     {
@@ -434,6 +437,7 @@
       group: "offer",
       imp: "more",
       title: "Background checks and references",
+      why: "Most offers are contingent on a background check and references, so a date that doesn't match or a reference who doesn't expect the call can stall an offer. When an employer uses a background check company, the federal Fair Credit Reporting Act requires your written permission and gives you rights before a rejection. [[ftc_bg fcra_b fcra_m]]",
       terms: ["adverse-action"],
       what: "When an employer uses a background check company, the federal Fair Credit Reporting Act applies. The employer must tell you in a separate written notice and get your written permission. Before rejecting you because of the report, it must give you a copy and a summary of your rights, then a final notice. That notice must name the screening company and say that you may get a free copy of the report from it within 60 days and dispute anything wrong. You may refuse consent, but the employer may then stop the process. [[ftc_bg fcra_b fcra_m]] A typical check covers identity, employment dates and titles, education and criminal records, and sometimes credit or a drug test. References usually come at the end, often called before or alongside the written offer. Two or three is a common request, though no survey we found counts it.",
       table: {
@@ -469,6 +473,8 @@
       ],
       q: "\"We'll need three references. Who would you give us?\"",
       a: "Sure. First, [name], who was my direct manager at [employer] for [time], and can speak to [the work most like this job]. Second, [name], a senior engineer on [a partner team], who worked with me on [a project] and can speak to how I handle problems in production. Third, [name], [a client or stakeholder] from my contract work, who can speak to how I scope work and keep a customer informed. [One of them] is in [time zone], so email works best to set up a time. I'll let each of them know you may call this week, and I'll send them the job description so the conversation is useful for you.",
+      short: "First, [name], my direct manager at [employer], who can speak to [the work most like this job]. Second, [name], a senior engineer on [a partner team], who saw how I handle problems in production. Third, [name], [a client] from my contract work, who can speak to how I scope work and keep a customer informed. I'll let each of them know you may call, and send them the job description.",
+      points: ["**Manager first.** A recent direct manager who knows the work most like this job.", "**Peer and client.** A senior peer or partner team, then someone you supported, such as a client.", "**One strength each.** Say what each person can speak to.", "**Brief them.** Tell each one a call may come, and send the job description.", "**Time zones.** For a reference abroad, say which time zone, and how to reach them."],
       basis: "frame",
       s: "ftc_bg fcra_b fcra_m fcra_c polisen cpa_backdoor va_ref va_seal"
     },

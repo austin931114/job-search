@@ -98,6 +98,15 @@
       (o.deep.length ? '<details class="model more"><summary>Deep dive <span class="how">' + o.deep.length + (o.deep.length === 1 ? ' part' : ' parts') + '</span></summary>' + o.deep.map(block).join('') + '</details>' : '') + '</div>' +
       checkCard(g, topic, other) + sourcesCard(g);
   }
+  // The tag of a whole section: less when each of its parts is Less important or Can skip (skip when each one is Can skip),
+  // else none. "Only More important" then hides all of it, its title and its questions too. Who asks for it (part: who) is a
+  // remark and does not count. A section in html has its tags in its headings. tools/subject-picks.js has the same rule.
+  function impOf(g) {
+    var t = g.blocks ? g.blocks.filter(function (b) { return b.part !== 'who'; }).map(function (b) { return b.tier || ''; })
+      : (String(g.html || '').match(/<h3[^>]*>[\s\S]*?<\/h3>/g) || []).map(function (h) { var m = /tier-(more|less|skip)/.exec(h); return m ? m[1] : ''; });
+    if (!t.length || t.some(function (x) { return x !== 'less' && x !== 'skip'; })) return '';
+    return t.indexOf('less') >= 0 ? 'less' : 'skip';
+  }
   // The text of a section, without its title. other: it belongs to another role than the current one. mode: 'quick' or
   // 'deep' for the study modes; without it the section is drawn whole, as on the study guide page. plan: a step of a plan.
   function body(g, topic, other, mode, plan) { return mode ? modeBody(g, topic, other, mode, plan) : g.blocks ? blocksBody(g, topic, other) : (g.html || ''); }
@@ -132,5 +141,5 @@
       for (var x = h; x && (x === h || !/^H[1-3]$/.test(x.tagName)); x = x.nextElementSibling) if (!x.hasAttribute('data-imp')) x.setAttribute('data-imp', imp);
     });
   }
-  window.Sections = { body: body, finish: finish, byPart: byPart };
+  window.Sections = { body: body, finish: finish, byPart: byPart, impOf: impOf };
 })();

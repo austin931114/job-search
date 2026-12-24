@@ -1323,6 +1323,8 @@
       ],
       q: "Another company has made you an offer. How do you tell the one you like more?",
       a: "I tell the recruiter the same day, and I keep it simple and true. \"I want to be open with you. I have an offer from another company, and they need an answer by the 14th. Your job is the one I'd like most, because of the work with customers that we talked about. Is there a way to finish the last step before then?\" I name the date, because that's what they can work with. I name the other company only if they ask and I don't mind. I don't name the pay unless it helps, and I never invent an offer. If they can't be faster, I ask the other company for a few more days. That's a normal request. If they do speed up, I still prepare the last round as if there were no offer. And if it doesn't work out, I've lost nothing by saying it early. Recruiters move between companies, and they remember who was straight with them.",
+      short: "I tell the recruiter the same day: \"I have another offer that needs an answer by the 14th. Your job is the one I'd like most, because of the work with customers. Can we finish the last step before then?\" I name the other company only if asked, and I never invent an offer.",
+      points: ["**Same day.** Tell the recruiter at once, simply and truthfully.", "**The date.** Name the deadline, because that is what they can work with.", "**Why them.** Say their job is the one you want most, and why.", "**No bluffing.** Name the company only if asked, and never invent an offer.", "**Plan B.** If they can't speed up, ask the other company for a few more days."],
       basis: "know",
       s: "openai aws_hire"
     },
@@ -1351,6 +1353,8 @@
       ],
       q: "You have one week before the interviews. What do you leave out?",
       a: "I start from the rounds, not from the subject. I write down what each round will ask me to do, and I leave out everything that none of them needs. For most of these jobs, that means no hard algorithm puzzles unless a round names them, no long lists of cloud services, and no sales method by heart. What stays is short, and I put it in the order of how often the rounds test it. First the demo or the talk, out loud, at least once with a friend who interrupts. Then vague problems, or a design, with a timer. Then small programs on messy data, but only if there's a coding round. Then my six stories, each cut to two minutes. Last the company: I use the product, read a customer story and write three questions. If I'm not sure whether something belongs on the list, I ask the recruiter. That costs one email, and it can save me two days.",
+      short: "I start from the rounds, not the subjects, and leave out what no round needs. For most of these jobs that means no hard puzzles unless a round names them, no long lists of cloud services, and no sales method by heart. What stays: the demo out loud, vague problems or a design, coding only if there's a round, six stories, and the company.",
+      points: ["**Rounds first.** List what each round asks you to do; drop what none needs.", "**Leave out.** Hard puzzles unless named, long service lists, sales methods by heart.", "**Keep, in order.** Demo out loud, vague problems or design, coding if there is a round.", "**Stories and company.** Six stories of two minutes; use the product and write three questions.", "**When unsure.** Ask the recruiter; one email can save two days."],
       basis: "know",
       s: "tally exaws"
     }
