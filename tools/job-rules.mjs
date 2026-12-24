@@ -145,12 +145,12 @@ export function statesIn(text) {
 }
 const ABROAD = /\b(?:canada|ontario|toronto|vancouver|montreal|quebec|united kingdom|uk|london|ireland|dublin|germany|berlin|munich|france|paris|spain|madrid|barcelona|portugal|lisbon|poland|warsaw|netherlands|amsterdam|sweden|stockholm|india|bengaluru|bangalore|hyderabad|pune|mumbai|singapore|malaysia|philippines|manila|indonesia|japan|tokyo|korea|seoul|china|shanghai|beijing|taiwan|taipei|hong kong|australia|sydney|melbourne|new zealand|brazil|são paulo|sao paulo|mexico|argentina|colombia|bogot[aá]|costa rica|chile|israel|tel aviv|uae|dubai|saudi|egypt|nigeria|kenya|south africa|emea|apac|latam|europe|romania|bulgaria|ukraine|turkey|vietnam|thailand|serbia|switzerland|zurich|austria|belgium|denmark|norway|finland|czech|prague|greece|hungary|italy|estonia|latvia|lithuania|pakistan|karachi|lahore|islamabad|bangladesh|sri lanka|nepal|brunei|m[üu]nchen|hamburg|cologne|baden|frankfurt|lyon|krakow|kraków|bucharest|sofia|belgrade|kyiv|lviv|uruguay|peru|lima|ecuador|guatemala|puerto rico|cuauht[ée]moc|guadalajara|monterrey|buenos aires|santiago|qatar|doha|riyadh|bahrain|jordan|morocco|ghana|accra|lagos|nairobi|cape town|johannesburg|osaka|chennai|delhi|gurgaon|gurugram|noida|kolkata|ahmedabad|edinburgh|manchester|cambridge, uk|calgary|ottawa|alberta|british columbia|nova scotia|manitoba|brisbane|perth|auckland|cyprus|malta|luxembourg|iceland|croatia|slovenia|slovakia|kazakhstan|georgia \(country\)|armenia|kr|jp|sg)\b/i;
 // Every country name, for location lines and for "based in ...". Left out: names that mean something else in the US.
-const WORLD_REGION = /\b(?:middle east|africa|asia(?: pacific)?|europe|eu|european union|nordics?|benelux|dach|oceania|caribbean|(?:south|latin|central) america)\b/i;
+const WORLD_REGION = /\b(?:apac|emea|latam|mena|anz|middle east|africa|asia(?: pacific)?|europe|eu|european union|nordics?|benelux|dach|oceania|caribbean|(?:south|latin|central) america)\b/i;
 const REGION_NAMES = new Intl.DisplayNames(['en'], { type: 'region' });
 const COUNTRY_LIST = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].flatMap((a) => [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map((b) => a + b))
   .map((c) => { const n = REGION_NAMES.of(c); return n === c ? null : n.toLowerCase(); })
   .filter((n) => n && /^[a-z .'-]{4,}$/.test(n) && !/united states|^u\.s|georgia|jersey|jordan|guam|puerto rico|outlying|unknown|chad|guernsey|world|pseudo|european union|mali$/.test(n));
-const FOREIGN_CITY = 'milan|milano|kaunas|vilnius|riga|tallinn|colombo|bangkok|hanoi|ho chi minh|kuala lumpur|jakarta|cebu|makati|taguig|tashkent|almaty|tbilisi|yerevan|minsk|wroc[lł]aw|gda[nń]sk|pozna[nń]|katowice|brno|bratislava|budapest|porto|malaga|m[aá]laga|geneva|basel|lausanne|brussels|antwerp|rotterdam|utrecht|eindhoven|copenhagen|oslo|helsinki|gothenburg|malm[oö]|leeds|glasgow|belfast|galway|zagreb|ljubljana|skopje|sarajevo|istanbul|ankara|cairo|casablanca|tunis|kampala|kigali|amman|beirut|abu dhabi|jeddah|dhaka|kathmandu|jaipur|indore|kochi|coimbatore|medell[ií]n|quito|montevideo|santo domingo|rio de janeiro|belo horizonte|curitiba|recife|shenzhen|guangzhou|hangzhou|suzhou|busan|kyoto|hsinchu|kaohsiung|adelaide|canberra|wellington|christchurch|winnipeg|mississauga|kitchener|markham';
+const FOREIGN_CITY = 'cape town|johannesburg|nairobi|lagos|accra|milan|milano|kaunas|vilnius|riga|tallinn|colombo|bangkok|hanoi|ho chi minh|kuala lumpur|jakarta|cebu|makati|taguig|tashkent|almaty|tbilisi|yerevan|minsk|wroc[lł]aw|gda[nń]sk|pozna[nń]|katowice|brno|bratislava|budapest|porto|malaga|m[aá]laga|geneva|basel|lausanne|brussels|antwerp|rotterdam|utrecht|eindhoven|copenhagen|oslo|helsinki|gothenburg|malm[oö]|leeds|glasgow|belfast|galway|zagreb|ljubljana|skopje|sarajevo|istanbul|ankara|cairo|casablanca|tunis|kampala|kigali|amman|beirut|abu dhabi|jeddah|dhaka|kathmandu|jaipur|indore|kochi|coimbatore|medell[ií]n|quito|montevideo|santo domingo|rio de janeiro|belo horizonte|curitiba|recife|shenzhen|guangzhou|hangzhou|suzhou|busan|kyoto|hsinchu|kaohsiung|adelaide|canberra|wellington|christchurch|winnipeg|mississauga|kitchener|markham';
 const ABROAD_MORE = new RegExp(`\\b(?:${COUNTRY_LIST.join('|')}|${FOREIGN_CITY})\\b`, 'i');
 const US_CITY = 'nyc|manhattan|brooklyn|san francisco|sf|(?:sf )?bay area|silicon valley|palo alto|mountain view|menlo park|san mateo|sunnyvale|santa clara|san jose|oakland|redwood city|los angeles|santa monica|culver city|irvine|san diego|sacramento|seattle|bellevue|redmond|portland|denver|boulder|salt lake city|lehi|phoenix|scottsdale|tempe|tucson|las vegas|austin|dallas(?:[- ]fort worth)?|fort worth|plano|houston|san antonio|chicago|milwaukee|minneapolis|st\\.? louis|kansas city|omaha|detroit|ann arbor|cleveland|columbus|cincinnati|indianapolis|pittsburgh|philadelphia|boston|baltimore|nashville|memphis|louisville|atlanta|charlotte|raleigh|durham|charleston|jacksonville|orlando|tampa|miami|fort lauderdale|new orleans|birmingham|huntsville|oklahoma city|tulsa|boise|albuquerque|honolulu';
 const TOWN_KNOWN = new RegExp(`^(?:greater )?(?:${US_CITY})(?: (?:metro(?:politan)?(?: area)?|area|office|hq|hub))?$`, 'i');
@@ -158,7 +158,7 @@ const TITLE_TOWN = new RegExp(`[-–,(|]\\s*(?:greater )?(${US_CITY})(?: (?:metr
 const US = /\b(?:united states|usa|u\.s\.a?\.?|us|north america|americas|nationwide|anywhere(?! in (?!(?:the )?(?:us|usa|u\.s|united states|world|country|north america|america)\b)))\b/i;
 const REMOTE = /\b(?:remote|work from home|wfh|home[- ]based|telework|virtual|anywhere|distributed)\b/i;
 
-const ABROAD_TITLE = /\b(?:nigeria|eu remote|philippines|mexico|latam|latin america|emea|apac|europe|canada|india|brazil|colombia|argentina|poland|portugal|spain|germany|france|ireland|israel|singapore|japan|australia)\b|\((?:EU|UK)\)|[-–,|] (?:EU|UK)$/i;
+const ABROAD_TITLE = /\b(?:anz|mena|new zealand|south africa|nigeria|eu remote|philippines|mexico|latam|latin america|emea|apac|europe|canada|india|brazil|colombia|argentina|poland|portugal|spain|germany|france|ireland|israel|singapore|japan|australia)\b|\((?:EU|UK)\)|[-–,|] (?:EU|UK)$/i;
 const TITLE_REGION = /(?:[-–,|(]|\b)\s*(west coast|north ?west|south ?west|mid ?west|north central|south central|mountain west|central|west)\b(?=\s*(?:$|[),|-]|region|us\b|territory))/i;
 // "Remote" on the board, but the text wants someone in the office of a town the location names.
 function officeElsewhere(segs, parts, text) {
@@ -230,11 +230,16 @@ const OFFICE_DAYS = new RegExp(`\\b${DAYS}\\b[^.\\n]{0,50}\\b${OFFICE}\\b|\\b${O
 
 // "Eligible for remote work in one of our entities: CA, CO, ..."
 const REMOTE_IN = /\b(?:remote(?:ly)?|hire|hiring|employ|entit(?:y|ies)|registered)\b[^.\n]{0,60}\b(?:in|from)\b[^.\n:]{0,60}:\s*([^\n]{8,300})/i;
+// "This is not a remote position", under a board that says remote.
+const NOT_REMOTE = /\bthis (?:(?:position|role|job|opportunity) )?is(?: not|n['’]t) (?:a )?remote\b(?![-–])(?! (?:support|hands|sensing|monitoring))/i;
+// "Location: ...", a line of the posting itself.
+const PLACE_LINE = /^\W{0,4}(?:job |work )?locations?\s*[:–-]\s*(\S.{2,200})$/im;
 // Where the job may be done: { ok: true | false | null, why }. null = not clear.
 export function checkPlace({ title = '', location = '', text = '' }) {
   // No place on the board: the posting may have a line for it.
   const fromText = !String(location).trim();
-  const loc = String(location).trim() || (/^\W{0,4}(?:job |work )?locations?\s*[:–-]\s*(\S.{2,200})$/im.exec(String(text).slice(0, 4000))?.[1] ?? '').replace(/[*_]+/g, ' ').trim();
+  const ownPlace = (PLACE_LINE.exec(String(text).slice(0, 4000))?.[1] ?? '').replace(/[*_]+/g, ' ').trim();
+  const loc = String(location).trim() || ownPlace;
   title = String(title).replace(/\bremote (?=(?:support|hands|sensing|monitoring|diagnostics?|operat\w+|service desk|pilot)\b(?!.*\bremote\b))/gi, '');
   const where = `${loc} ${title}`;
   const segs = loc.split(/\s*(?:;|·|\||\n|\s\/\s|\bor\b|•)\s*/i).map((p) => p.trim()).filter(Boolean);
@@ -284,7 +289,9 @@ export function checkPlace({ title = '', location = '', text = '' }) {
   const region = REGION.exec(where);
   if (region && !/\beast/i.test(where) && (remoteWord || wide)) return { ok: null, why: `US region: ${region[1]}` };
   if (remoteWord) {
-    if (!wide && !stateParts.length && parts.includes('abroad')) return { ok: false, why: 'remote, but not in the US' };
+    // The board may say only "Remote", and the posting where that is.
+    if ((!wide && !stateParts.length && parts.includes('abroad')) || (parts.every((p) => p === 'remote') && segmentPlace(ownPlace) === 'abroad')) return { ok: false, why: 'remote, but not in the US' };
+    if (NOT_REMOTE.test(text)) return { ok: false, why: 'not remote, by its own text' };
     if (stateParts.length && !wide && !locStates.has('VA')) {
       if (stateParts.length >= 2 || locStates.size >= 3) return { ok: false, why: `remote only in ${names}` };
       return /\b(?:remote)\b[^.\n]{0,60}\b(?:united states|u\.?s\.?|anywhere|nationwide)\b/i.test(text) ? { ok: true, why: 'remote US' } : { ok: null, why: `remote, but listed under ${names}` };

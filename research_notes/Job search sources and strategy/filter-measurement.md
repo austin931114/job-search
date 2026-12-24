@@ -18,7 +18,7 @@ The shares for new postings are carried over to the whole list, because the samp
 
 **1. Past decisions.** 534 postings with a decision and a text: 219 good (applied, or judged Apply or Consider) and 315 bad. They were split by employer before any rule was written, 60% to set the rules and 40% kept aside. The part kept aside was looked at once.
 
-**2. New postings, for setting the points.** A separate reader (Claude Sonnet) judged 537 new postings by their full text and the written criteria, without seeing what the rules said: 110 on the evening of 12-23, then 390 missed jobs of the last 7 days or without a date, and 37 that the rules had stopped. The points were set on these. In a check on employers left out of the setting, a good job stood above a bad one in 80 of 100 pairs, against 70 with the first points.
+**2. New postings, for setting the points.** A separate reader (a small model, Claude Sonnet) judged 537 new postings by their full text and the written criteria, without seeing what the rules said: 110 on the evening of 12-23, then 390 missed jobs of the last 7 days or without a date, and 37 that the rules had stopped. The points were set on these. In a check on employers left out of the setting, a good job stood above a bad one in 80 of 100 pairs, against 70 with the first points.
 
 **3. New postings, clean test.** With the rules frozen, 90 more postings were drawn from employers that no reader and no rule had seen, 8 days old or older: 42 `read`, 30 `maybe` and 18 stopped. The reader judged them, and the result was looked at once.
 
@@ -31,6 +31,8 @@ The shares for new postings are carried over to the whole list, because the samp
 - `read` now holds 58% of all good jobs. With the first version it was 37%. So the order is better.
 - The first version lost no good job here, and the present one lost 1. 90 postings are too few to say which one is better overall.
 - After the clean test, two mistakes with places were repaired ("Anywhere in Latin America" and "EU Remote" had passed as remote US).
+- A second set gave the same picture. From the two job systems that were added last, BambooHR and Paylocity, the reader judged the best 90 finds: 24 of 50 `read` jobs were good (48%), and 5 of 40 `maybe` jobs (13%). All 13 jobs that it would apply to were marked `read`.
+- That set showed three more mistakes with places, now repaired: "Remote (ANZ)", which is Australia and New Zealand; "Remote" on the board while the posting itself says "Location: Remote (based in Cape Town or Nairobi)"; and "This is not a remote position". On all 717 postings that a reader judged, the repair stops 6 more bad jobs and no good one.
 
 **4. A cheap reader as the next step.** The same kind of reader judged 61 past postings that had passed the rules and had a full evaluation, without knowing the decision.
 

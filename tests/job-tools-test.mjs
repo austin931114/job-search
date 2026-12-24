@@ -61,6 +61,7 @@ same('the years of the employer do not count', required([15, 'We have over 15 ye
 same('one amount instead of a range', [pay('The wage for this position is $25.00 per hour.'), pay('Salary: $95,000'), pay('Your pay includes a bonus of $30,000'.padEnd(300, '.'))], [[52000, 52000], [95000, 95000], null]);
 check('"Remote Support Engineer" in Austin is not a remote job', checkPlace({ title: 'Remote Support Engineer', location: 'Austin, TX' }).ok === false);
 same('pay by the month', pay('Monthly rate: $1,600 - $2,000 (can be higher)'), [19200, 24000]);
+check('"Remote (ANZ)" is Australia and New Zealand', checkPlace({ title: 'AI Engineer - Remote (ANZ)', location: 'Remote', text: 'Join us. W-2' }).ok === false);
 check('a title with a US city is not remote US', /Houston/.test(checkPlace({ title: 'Field Support Specialist - Houston Metro Area', location: 'Remote', text: 'Join us.' }).why));
 check('stops: a posting that is not in English', verdict('Data Analyst', { text: 'Nous cherchons une personne pour la gestion des données avec les équipes. '.repeat(12) }).stops.some((s) => s.startsWith('language')));
 same('"ideally 5+ years" requires none', yearsNeeded({ min: null, mentions: [{ kind: 'preferred', floor: 5, quote: 'ideally 5+ years of data work' }] }), null);
@@ -96,6 +97,13 @@ for (const [location, text, ok, word] of [
   ['Remote', 'We place the best offshore talent with US firms.', false, 'outside the US'], ['United States (Remote)', 'Eligible for remote work in one of our entities: CA, CO, ID, IL, FL, GA, and WA.', false, 'without Virginia'],
   ['', 'Location: US GA Remote, US UT Remote, US TX Remote', false, 'remote only in'],
   ['Anywhere in Latin America · Remote', '', false, 'not in the US'], ['EU Remote · Remote', '', false, 'not in the US'], ['Remote - anywhere in the US', '', true, 'remote US'], ['EU Remote · US Remote', '', true, 'remote US'], ['', 'Location: Reston, Virginia', true, ''],
+  // The board says only "Remote", and the posting has its own line for the place.
+  ['Remote', 'Role overview\nLocation: Remote (based in Cape Town or Nairobi)\nW-2, medical, dental', false, 'not in the US'], ['Remote', 'Location: Full remote (EU preferred)', false, 'not in the US'],
+  ['Remote', 'Location: Remote, anywhere in the US', true, 'remote US'], ['Remote', 'Location: Remote (Canada or US)\nW-2', true, 'remote US'], ['Remote', 'Location: Remote\nWe hire in the US. Offices in London.', true, 'remote US'],
+  // The board says remote, and the posting says that it is not.
+  ['Peoria, Illinois, United States · Remote', 'This is not a remote position; the primary work location is the customer site in Peoria.', false, 'not remote'],
+  ['Remote, United States', 'Please note that this role is not remote. Onsite in Tampa.', false, 'not remote'], ['Remote, United States', 'This is not a standard remote support role. Medical, dental.', true, 'remote US'],
+  ['Reston, VA · Remote', 'This is not a remote position.', true, ''],
 ]) { const got = checkPlace({ title: 'Data Analyst', location, text }); check(`place: ${location || 'from the text'} + "${text.slice(0, 34)}"`, got.ok === ok && got.why.includes(word), JSON.stringify(got)); }
 same('"100% remote with 10% travel" is 10% travel', travelPercent('This is a 100% remote job, but requires 10% travel.'), 10);
 same('one hourly amount after "Hiring Range"', pay('Hiring Range: $19/hr'), [39520, 39520]);
