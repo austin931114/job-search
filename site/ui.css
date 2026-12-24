@@ -231,7 +231,10 @@ dialog.steps .all .m { flex: none; color: var(--muted); font-size: 0.86rem; }
 .going summary .segs { gap: 3px; }
 .going summary .segs i { height: 6px; }
 .bars { gap: 8px; align-items: center; }
-.bars .segs { flex: 3 1 0; margin: 0; }
+.bars .segs { flex: 1 1 0; margin: 0; }
+.nextup .segs, .nextup .bars { margin: 0 0 1.1rem; }
+.nextup .bars .segs { margin: 0; }
+.bars .segs i { min-width: 2px; }
 .bars b { flex: 1; height: 6px; border-radius: 3px; background: var(--hair-strong); }
 .bars b.on { background: var(--good); }
 .howfar { height: 6px; border-radius: 3px; background: var(--hair-strong); overflow: hidden; }

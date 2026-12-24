@@ -155,9 +155,9 @@ details.fold > .fold { margin-bottom: 0; }
 
   // ------------------------------------------------------------ the card "Next", with the one big button of the page
   // count: { kind, d, max } when the reader can choose how many questions it asks.
-  function card(head, line, href, text, more, attr, count) {
+  function card(head, line, href, text, more, attr, count, segs) {
     if (count) attr = P.manyLink(count.kind);
-    return '<section class="nextup"><p class="eyebrow">Next</p><h2>' + esc(head) + '</h2><p>' + (count ? P.manyMark(esc(line), count.kind, count.d, count) : esc(line)) + '</p>' + (count ? P.manyField(count.kind, count.d, { max: count.max, small: true }) : '') + '<div class="go"><a class="btn primary big" href="' + esc(href) + '"' + (attr || '') + '>' + esc(text) + '</a>' + (more || '') + '</div></section>';
+    return '<section class="nextup"><p class="eyebrow">Next</p><h2>' + esc(head) + '</h2><p>' + (count ? P.manyMark(esc(line), count.kind, count.d, count) : esc(line)) + '</p>' + (segs || '') + (count ? P.manyField(count.kind, count.d, { max: count.max, small: true }) : '') + '<div class="go"><a class="btn primary big" href="' + esc(href) + '"' + (attr || '') + '>' + esc(text) + '</a>' + (more || '') + '</div></section>';
   }
   function next(p, now) {
     var s = p.next && p.sets[p.next.set - 1], y = own(p), again, on, all = { kind: 'mock', d: 10, max: p.count }, ten = { kind: 'quiz', d: 10 }, twenty = { kind: 'quiz', d: 20 };
@@ -171,7 +171,7 @@ details.fold > .fold { margin-bottom: 0; }
     }
     // The next set, with the ways that the reader chose for sets: one tap starts it, or goes on where it was left.
     var n = window.Practice.next(p.o);
-    return card(n.title, n.line, n.href, n.label, '<a class="quiet" href="' + esc(window.Practice.setHref(p.o, s.num)) + '">Choose how</a>' + A.repeat(A.due(now, p.o).length, p.o), '', n.count);
+    return card(n.title, n.line, n.href, n.label, '<a class="quiet" href="' + esc(window.Practice.setHref(p.o, s.num)) + '">Choose how</a>' + A.repeat(A.due(now, p.o).length, p.o), '', n.count, n.segs);
   }
 
   // ------------------------------------------------------------ the sets
@@ -189,7 +189,7 @@ details.fold > .fold { margin-bottom: 0; }
   function row(p, s, open) {
     var n = s.done ? missed(s) : 0, go = !s.done && window.Practice.goingOn(p.o, s);
     return '<li id="set-' + s.num + '" class="' + (n ? 'again' : s.done ? 'done' : p.next && p.next.set === s.num ? 'now' : '') + '"><details name="set"' + data('set', s.num) + (open ? ' open' : '') + '><summary><span class="tick"></span>' +
-      '<span class="t"><b>Set ' + s.num + ': ' + esc(s.title) + '</b></span>' + (s.done ? '<span class="sr-only">, done' + (n ? ', ' : '') + '</span>' + (n ? '<span class="m ny">' + n + ' Not yet</span>' : '') : go ? '<span class="m act">Part ' + (go.at + 1) + ' of ' + go.of + '</span>' : s.learned ? '<span class="m">Learned</span>' : '') + '</summary><div class="in">' + (open ? inside(p, s) : '') + '</div></details></li>';
+      '<span class="t"><b>Set ' + s.num + ': ' + esc(s.title) + '</b></span>' + (s.done ? '<span class="sr-only">, done' + (n ? ', ' : '') + '</span>' + (n ? '<span class="m ny">' + n + ' Not yet</span>' : '') : go ? '<span class="m act">' + window.Practice.progress(go.f).count + '</span>' : s.learned ? '<span class="m">Learned</span>' : '') + '</summary><div class="in">' + (open ? inside(p, s) : '') + '</div></details></li>';
   }
   function rows(p, sets, open) { return sets.length ? '<ol class="rows2 sets">' + sets.map(function (s) { return row(p, s, s.num === open); }).join('') + '</ol>' : ''; }
   // Sets by day: most of a day of study (set.day in data/plans.js). The rest is for what comes back from Review.
@@ -417,8 +417,11 @@ Ask.ready(function () {
     document.title = 'My plan: ' + name;
     P.nav('plan.html');
     main.innerHTML = X.body(p, Date.now(), open, more);
-    Practice.going(document.getElementById('plans'), { title: 'My other plans', plans: true, skip: k, closed: true });
+    others();
   }
+  function others() { Practice.going(document.getElementById('plans'), { title: 'My other plans', plans: true, skip: SP.key(o), closed: true }); }
+  // Another tab, or another device, went on. Only what changed is drawn again, and nothing is saved: two open pages would never rest.
+  Practice.fresh(function () { p = Ask.plan(o); if (!p || !document.getElementById('plans')) return; Practice.swap(main, X.body(p, Date.now(), 0, more), ['.lead', '.nextup', '.sets']); others(); });
   // Draws the page again. What was open stays open, and the page stays where it was.
   function redraw(open, focus) {
     var y = window.scrollY, t, ids = Array.prototype.map.call(main.querySelectorAll('details.fold[id][open]'), function (d) { return d.id; });

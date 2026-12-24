@@ -275,7 +275,7 @@
     [].forEach.call(main.querySelectorAll('[data-r]'), function (o) { o.setAttribute('aria-pressed', String(o === b)); });
   }
   function end() {
-    stop(); S.on = false; window.Steps.use(null);
+    stop(); S.on = false; window.Steps.use(null, S.refs.map(stateOf));
     var rated = Object.keys(S.rated), got = rated.filter(function (r) { return S.rated[r] === 'got'; }).length, s;
     if (rated.length) X.keep({ mode: 'listen', right: got, total: rated.length, topics: X.uniq(rated.map(A.topicOf)) });
     // A set whose questions were all answered and rated here counts as its mock interview.

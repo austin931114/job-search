@@ -559,7 +559,7 @@ function work(t, how) {
   const m = open(go.went, box); mock(m, 'g', 0);
   same('after the mock interview the set is not done yet', [done(), m.at('.nextup .eyebrow')], [false, 'Next: part 2 of 2']);
   const w = open('practice.html?' + at, box).w;
-  check('the plan goes on where it was left', /^Part 2 of 2: quick quiz\.$/.test(w.Practice.next(o).line) && w.Practice.next(o).label === 'Continue', JSON.stringify(w.Practice.next(o)));
+  check('the plan goes on where it was left', /^Part 2 of 2: quick quiz\. 5 of 8 answered\.$/.test(w.Practice.next(o).line) && (w.Practice.next(o).segs.match(/class="on"/g) || []).length === 5 && w.Practice.next(o).label === 'Continue', JSON.stringify(w.Practice.next(o)));
   const again = open('practice.html?set=1&go=1&' + at, box); check('and so does its button', /^quiz\.html\?.*flow=\w+-1/.test(again.went), again.went);
   const q = open(again.went, box); play(q, 'r');
   check('the last part makes the set done, and set 2 is next', done() && /^Set 1 is done\. Next in my plan$/.test(q.at('.nextup .eyebrow')) && /^practice\.html\?set=2&go=1&/.test(q.one('.nextup .primary').getAttribute('href')), q.at('.nextup'));

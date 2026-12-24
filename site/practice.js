@@ -47,7 +47,8 @@
     s = p.sets[p.next.set - 1]; n = goingOn(o, s);
     var ways = waysLeft(s), head = { set: s.num, what: ways[0] === 'read' ? 'learn' : ways[0], title: 'Set ' + s.num + ': ' + s.title };
     head.href = setHref(o, s.num, true); head.label = n ? 'Continue' : 'Start';
-    head.line = n ? 'Part ' + (n.at + 1) + ' of ' + n.of + ': ' + n.step.name.charAt(0).toLowerCase() + n.step.name.slice(1) + '.'
+    if (n) head.segs = progress(n.f).segs;
+    head.line = n ? progress(n.f).line
       : s.learned && ways[0] !== 'read' ? 'You learned it. Now ' + waysText(s, ways) + ', about ' + P.mins(s.left) + '.'
       : many(s.refs.length, 'question') + ', about ' + P.mins(s.minutes) + '. ' + A().capital(waysText(s, ways)) + '.';
     return head;
@@ -71,7 +72,7 @@
   function goingOn(o, s) {
     var l = P.load().flows || {}, k = SP.key(o), id = Object.keys(l).filter(function (x) { return l[x].set && l[x].set.plan === k && l[x].set.key === s.key; }).sort(function (a, b) { return used(l[b]) - used(l[a]); })[0], f = id && l[id];
     var i = f ? partNow(f) : -1;
-    return i >= 0 && begun(f) ? { step: f.steps[i], at: i, of: f.steps.length, id: id } : null;
+    return i >= 0 && begun(f) ? { step: f.steps[i], at: i, of: f.steps.length, id: id, f: f } : null;
   }
   function small(c) { return { max: c.max, small: true }; }
   // count: { kind, d, max, one } when the reader can choose how many. The number in the line and on the button then follows the choice.
@@ -163,15 +164,28 @@
   function planRow(o) {
     var p = A().plan(o), l = p ? p.sets.slice(0, p.enough) : [], n = l.filter(function (s) { return s.done; }).length, s = p && p.next && !p.roundDone && p.sets[p.next.set - 1], go = s && goingOn(o, s), begun = n || go;
     return p ? rowOf('plan', SP.key(o), { kind: 'Plan', title: planName(o), segs: l.length ? lineOf(l.map(function (y) { return y.done ? 'on' : y === s && go ? 'now' : ''; })) : '', label: s ? (begun ? 'Continue' : 'Start') : 'Open', href: s ? next(o).href : A().href.plan(o),
-      line: !l.length ? 'Empty' : (n === l.length ? p.doneName : n + ' of ' + many(l.length, 'set') + ' done') + (s ? '. Next: ' + s.title.charAt(0) + s.title.slice(1) : '') + '.' }) : '';
+      line: !l.length ? 'Empty' : (n === l.length ? p.doneName : n + ' of ' + many(l.length, 'set') + ' done') + (go ? '. Set ' + s.num + ': ' + progress(go.f).count : s ? '. Next: ' + s.title : '') + '.' }) : '';
   }
   var LETTER = { g: 'on', a: 'again', d: 'done', '-': '' };
+  // How far a practice is, for every place that shows it: the cards, the card "Next", the list of sets, and the tabs and the menu inside
+  // (steps.js). parts: [{ done, states }], one state for each question as the numbers inside show it, n of them answered, of all.
+  // A part to read has the state of its questions now, wherever they were answered. The others are as their page left them (f.got).
+  function progress(f) {
+    var all = [], parts = f.steps.map(function (s, k) {
+      var done = partDone(f, k), g = (f.got || {})[k], l = /^learn/.test(s.href) ? itemsOf(f, k).filter(function (y) { return y.ref; }) : [], m, states;
+      if (l.length) states = l.map(function (y) { return { got: 'on', again: 'again' }[A().state(y.ref)] || ''; });
+      else if (g) states = g[2] ? g[2].split('').map(function (c) { return LETTER[c]; }) : Array.apply(null, Array(g[1])).map(function (y, q) { return q < g[0] ? 'done' : ''; });
+      else { m = /(\d+) [a-z ]*(?:question|task)/i.exec(s.line || ''); states = Array.apply(null, Array(m ? Number(m[1]) : 1)).map(function () { return done ? 'done' : ''; }); }
+      all = all.concat(states);
+      return { done: done, states: states, n: states.filter(Boolean).length };
+    }), i = partNow(f), step = f.steps[i], n = all.filter(Boolean).length;
+    return { parts: parts, n: n, of: all.length, count: n + ' of ' + all.length + ' answered',
+      line: (parts.length > 1 && step ? 'Part ' + (i + 1) + ' of ' + parts.length + ': ' + step.name.charAt(0).toLowerCase() + step.name.slice(1) + '. ' : '') + n + ' of ' + all.length + ' answered.',
+      segs: parts.length < 2 || all.length > 40 ? lineOf(all) : '<span class="bars" aria-hidden="true">' + parts.map(function (p) { return lineOf(p.states).replace('class="segs"', 'class="segs" style="flex-grow:' + p.states.length + '"'); }).join('') + '</span>' };
+  }
   function flowRow(x) {
-    var f = x.f, i = partNow(f), g = f.got || {}, step = f.steps[i], now = g[i], several = f.steps.length > 1, t = f.set ? [] : topicsIn(f), states;
-    states = !now ? [] : now[2] ? now[2].split('').map(function (c) { return LETTER[c]; }) : Array.apply(null, Array(now[1])).map(function (y, k) { return k < now[0] ? 'done' : ''; });
-    return rowOf('flow', x.id, { kind: f.set ? 'Set ' + f.set.num + ' of ' + planName(f.set.o) : several ? 'Practice with ' + f.steps.length + ' parts' : step.name, title: f.set ? f.name.replace(/^Set \d+: /, '') || 'Set ' + f.set.num : t.length ? names(t, 2) : f.name || 'Practice', label: 'Continue', href: step.href,
-      segs: !several ? lineOf(states) : '<span class="bars" aria-hidden="true">' + f.steps.map(function (s, k) { return k === i && states.length ? lineOf(states) : '<b' + (partDone(f, k) ? ' class="on"' : '') + '></b>'; }).join('') + '</span>',
-      line: (several ? 'Part ' + (i + 1) + ' of ' + f.steps.length + ', ' + step.name.charAt(0).toLowerCase() + step.name.slice(1) + ': ' : '') + (now ? now[0] + ' of ' + now[1] + ' answered.' : 'not begun.') });
+    var f = x.f, step = f.steps[partNow(f)], several = f.steps.length > 1, t = f.set ? [] : topicsIn(f), y = progress(f);
+    return rowOf('flow', x.id, { kind: f.set ? 'Set ' + f.set.num + ' of ' + planName(f.set.o) : several ? 'Practice with ' + f.steps.length + ' parts' : step.name, title: f.set ? f.name.replace(/^Set \d+: /, '') || 'Set ' + f.set.num : t.length ? names(t, 2) : f.name || 'Practice', label: 'Continue', href: step.href, segs: y.segs, line: y.line });
   }
   function ago(t) { var d = new Date(t); return day(d.toISOString()) + ', ' + d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }); }
   var STATE = { got: ['ok', 'Got it'], again: ['ny', 'Not yet'], next: ['act', 'Next'], '': ['', ''] };
@@ -183,8 +197,9 @@
     var p = A().plan(o), sets = p ? p.sets.slice(0, p.enough) : [], refs = flat(sets.map(function (s) { return s.refs; })), now = p && p.next ? p.next.set : 0, n = { got: 0, again: 0, 'new': 0 }, left = sets.reduce(function (a, s) { return a + s.left; }, 0);
     refs.forEach(function (r) { n[A().state(r)]++; });
     var from = Math.max(0, Math.min(now ? now - 1 : 0, sets.length - 6)), l = sets.map(function (s) {
+      var go = !s.done && goingOn(o, s);
       var k = s.refs.filter(function (r) { return A().state(r) !== 'new'; }).length;
-      return line('<b>Set ' + s.num + '</b> ' + P.esc(s.title), s.done ? 'Done' : k ? k + ' of ' + s.refs.length + ' answered' : s.num === now ? 'next' : '');
+      return line('<b>Set ' + s.num + '</b> ' + P.esc(s.title), s.done ? 'Done' : go ? progress(go.f).count : k ? k + ' of ' + s.refs.length + ' answered' : s.num === now ? 'next' : '');
     });
     cb('<p>' + many(refs.length, 'question') + ': ' + n.got + ' Got it, ' + n.again + ' Not yet, ' + n['new'] + ' new.' + (left ? ' About ' + P.mins(left) + ' left.' : '') + '</p>' + topicList(refs.map(function (r) { return { t: A().topicOf(r), on: A().state(r) === 'got' }; }), 'questions you got') + '<h3>Sets</h3>' + few(l.slice(from).concat(l.slice(0, from)), 'set') +
       '<p class="go"><a class="btn" href="' + P.esc(A().href.plan(o)) + '">Open this plan</a><a class="quiet" href="' + P.esc(P.href('review.html', 'of=' + encodeURIComponent(SP.key(o)))) + '">Review this plan</a>' + off('plan', SP.key(o)) + '</p>');
@@ -195,7 +210,7 @@
   // The questions or tasks of a part, with how each one went: [{ ref | task | quiz, r }].
   function itemsOf(f, i) {
     var step = f.steps[i], k = (f.keep || {})[i], u = new URLSearchParams(step.href.split('?')[1] || '');
-    if (/^learn/.test(step.href)) return (P.getList(u.get('list')) || (f.set && (setOf(f.set.o, f.set.num) || {}).refs) || []).map(function (r) { var y = A().last(r); return { ref: r, r: y && y.at >= f.t ? (y.r === 'got' ? 'got' : 'again') : '' }; });
+    if (/^learn/.test(step.href)) return (P.getList(u.get('list')) || (f.set && (setOf(f.set.o, f.set.num) || {}).refs) || []).map(function (r) { var y = A().last(r); return { ref: r, r: y ? (y.r === 'got' ? 'got' : 'again') : '' }; });
     if (k && k.list) return k.list.filter(function (y) { return !y.again; }).map(function (y) { return { ref: y.ref, r: y.r ? (y.r === 'got' ? 'got' : 'again') : '' }; });
     if (k && k.ids) return k.ids.map(function (id, j) { var y = k.session[j]; return { task: id, r: y ? (y.got >= y.max ? 'got' : 'again') : '' }; });
     if (k && k.items) return k.items.filter(function (y) { return !y.repeat; }).map(function (y) { return { quiz: y.q, y: y }; });
@@ -221,7 +236,7 @@
   }
   // The inside of a practice: when it began, its parts, and the questions of the part that is open, with how each one went.
   function flowInside(x, cb) {
-    var f = x.f, i = partNow(f), step = f.steps[i], g = f.got || {}, l = itemsOf(f, i), need = [];
+    var f = x.f, i = partNow(f), step = f.steps[i], far = progress(f).parts, l = itemsOf(f, i), need = [];
     if (l.some(function (y) { return y.task; })) need.push('scenarios');
     if (l.some(function (y) { return y.quiz; })) need.push('questions');
     P.fetchFiles(P.kinds(need), function () {
@@ -241,7 +256,7 @@
         }).filter(Boolean);
         var about = l.map(function (y) { return { t: topicFor(y), on: y.quiz ? y.y.checked || (y.y.picked || []).length : y.r }; }).concat(topicsIn(f).map(function (t) { return { t: t, n: 0 }; }));
         cb('<p>' + (f.name && !f.set ? P.esc(f.name) + '. ' : '') + 'Started ' + ago(f.t).replace(/^T/, 't').replace(/^Y/, 'y') + '.</p>' + topicList(about, l.length ? 'answered so far' : '') +
-          (f.steps.length > 1 ? '<h3>Parts</h3><ol class="what">' + f.steps.map(function (s, j) { return line('<b>' + P.esc(s.name) + '</b>', partDone(f, j) ? 'Done' : g[j] && g[j][0] ? g[j][0] + ' of ' + g[j][1] + ' done' : j === i ? 'next' : s.line.replace(/\.$/, '')); }).join('') + '</ol>' : '') +
+          (f.steps.length > 1 ? '<h3>Parts</h3><ol class="what">' + f.steps.map(function (s, j) { return line('<b>' + P.esc(s.name) + '</b>', far[j].done ? 'Done' : far[j].n ? far[j].n + ' of ' + far[j].states.length + ' answered' : j === i ? 'next' : s.line.replace(/\.$/, '')); }).join('') + '</ol>' : '') +
           (lines.length ? '<h3>' + P.esc(step.name) + '</h3>' + few(lines, l[0].task || (l[0].ref && A()['case'](l[0].ref)) ? 'task' : 'question') : '') +
           '<p class="go">' + off('flow', x.id) + '</p>');
       }, { src: false });
@@ -270,8 +285,14 @@
         return !rows.length ? '' : c.closed ? '<details class="fold"><summary>' + P.esc(title) + ' <span>' + rows.length + '</span></summary>' + ol(rows) + '</details>'
           : '<section><h2>' + P.esc(title) + '</h2>' + ol(few) + (rest.length ? '<details class="fold"><summary>' + rest.length + ' more</summary>' + ol(rest) + '</details>' : '') + '</section>';
       }
-      box.innerHTML = (c.flows ? part(c.title, goingOnNow().filter(function (x) { return !x.f.set || !known[x.f.set.plan]; }).map(flowRow)) : '') + part(c.flows ? 'My other plans' : c.title, l.map(planRow).filter(Boolean));
-      if (box.innerHTML && c.after) box.innerHTML += c.after;
+      var html = (c.flows ? part(c.title, goingOnNow().filter(function (x) { return !x.f.set || !known[x.f.set.plan]; }).map(flowRow)) : '') + part(c.flows ? 'My other plans' : c.title, l.map(planRow).filter(Boolean));
+      if (html && c.after) html += c.after;
+      // Drawn again while the page is open (fresh): what is open stays open, and a line with Undo stays.
+      if (html === box.html || box.querySelector('.gone')) return;
+      var open = [].map.call(box.querySelectorAll('details[data-inside][open]'), function (d) { return d.getAttribute('data-id'); }), folds = !!box.querySelector('details.fold[open]:not([data-inside] details)');
+      box.html = html; box.innerHTML = html;
+      [].forEach.call(box.querySelectorAll('details[data-inside]'), function (d) { if (open.indexOf(d.getAttribute('data-id')) >= 0) { d.open = true; inside(d); } });
+      if (folds) [].forEach.call(box.querySelectorAll('details.fold'), function (d) { if (!d.closest('[data-inside]')) d.open = true; });
     });
     if (box.wired) return;
     box.wired = true;
@@ -296,6 +317,22 @@
   }
 
   function inParts() { var x = flowNow(); return !!x && (x.f.steps.length > 1 || !!x.f.set); }
+  // fresh(draw): calls draw() when something changed in another tab or on another device while this page is open, with the new answers.
+  function fresh(draw) {
+    var timer = 0;
+    function go() { clearTimeout(timer); timer = setTimeout(function () { P.answers(function (log) { A().useLog(log); draw(); }); }, 150); }
+    window.addEventListener('storage', function (e) { if (e.key === 'prepSite.v1') go(); });
+    if (window.Sync) window.Sync.live(go);
+  }
+  // Puts the parts of the page that changed (sels) in place, from the HTML of the whole page. A part that is in use stays.
+  function swap(main, html, sels) {
+    var x = document.createElement('div');
+    x.innerHTML = html;
+    sels.forEach(function (sel) {
+      var a = main.querySelector(sel), b = x.querySelector(sel);
+      if (a && b && a.outerHTML !== b.outerHTML && !a.contains(document.activeElement) && !a.querySelector('details[open]')) a.replaceWith(b);
+    });
+  }
   function inSet() { var x = flowNow(); return !!x && !!x.f.set; }
   // The card at the end of a part, or '' when this page is not part of such a practice. It also notes that the part is done.
   // early: the part was ended before its last question, so it does not count.
@@ -569,7 +606,7 @@
   if (!document.getElementById('practiceCss')) { var st = document.createElement('style'); st.id = 'practiceCss'; st.textContent = CSS; document.head.appendChild(st); }
 
   window.Practice = {
-    plan: plan, setOf: setOf, next: next, startFlow: startFlow, flowCard: flowCard, inSet: inSet, inParts: inParts, plans: plans, flowNow: flowNow, partDone: partDone, setHref: setHref, hold: hold, held: held, going: going, goingOnNow: goingOnNow, planName: planName, setWays: setWays, waysLeft: waysLeft, waysText: waysText, partOf: partOf, goingOn: goingOn, card: card, nextCard: nextCard, quizHref: quizHref, mockHref: mockHref, pick: pick, best: best, rest: rest, notYet: notYet,
+    plan: plan, setOf: setOf, next: next, startFlow: startFlow, flowCard: flowCard, inSet: inSet, inParts: inParts, plans: plans, flowNow: flowNow, partDone: partDone, setHref: setHref, hold: hold, held: held, going: going, progress: progress, fresh: fresh, swap: swap, goingOnNow: goingOnNow, planName: planName, setWays: setWays, waysLeft: waysLeft, waysText: waysText, partOf: partOf, goingOn: goingOn, card: card, nextCard: nextCard, quizHref: quizHref, mockHref: mockHref, pick: pick, best: best, rest: rest, notYet: notYet,
     brief: brief, sentence: sentence, leftOut: leftOut, keep: keep, day: day, sessions: sessions, results: results, many: many, uniq: uniq, short: short, names: names,
     TYPES: TYPES, typeName: typeName, typeHref: typeHref, kinds: kinds, taskResults: taskResults, kindList: kindList, offers: offers, topicPicker: topicPicker, lastTopics: lastTopics, asked: asked
   };

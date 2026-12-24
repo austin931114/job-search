@@ -168,14 +168,14 @@ details.fold > summary { margin: 0; padding: 0; text-indent: 0; }
     var s = setNow(p), n = s && window.Practice.next(p.o), quiz = n && n.count;
     var head = s ? n.title : p.sets.length ? p.doneName : 'Your plan is empty';
     var line = !p.sets.length ? 'Add a topic or an interview.' : s ? n.line : 'Now a full ' + (p.test ? 'quick quiz' : 'mock interview') + '.';
-    return '<section class="nextup"><p class="eyebrow">Next: ' + esc(title(p)) + '</p><h2>' + esc(head) + '</h2><p>' + (quiz ? P.manyMark(esc(line), 'quiz', 10) : esc(line)) + '</p>' + (quiz ? P.manyField('quiz', 10, { small: true }) : '') + '<div class="go"><a class="btn primary big"' + (quiz ? P.manyLink('quiz') : '') + ' href="' + esc(step(p)) + '">Continue</a><a class="quiet" href="' + esc(A.href.plan(p.o)) + '">Whole plan</a></div>' +
+    return '<section class="nextup"><p class="eyebrow">Next: ' + esc(title(p)) + '</p><h2>' + esc(head) + '</h2><p>' + (quiz ? P.manyMark(esc(line), 'quiz', 10) : esc(line)) + '</p>' + ((n && n.segs) || '') + (quiz ? P.manyField('quiz', 10, { small: true }) : '') + '<div class="go"><a class="btn primary big"' + (quiz ? P.manyLink('quiz') : '') + ' href="' + esc(step(p)) + '">Continue</a><a class="quiet" href="' + esc(A.href.plan(p.o)) + '">Whole plan</a></div>' +
       (due ? '<p class="again">' + A.repeat(due, p.o) + '</p>' : '') + '</section>';
   }
   // The whole page. plan: Ask.plan() of the plan opened last, or null. p: the choices. also: the plan that gets a second interview.
   function body(plan, due, p, also) {
     if (also) return '<p class="stepline"><a class="back" href="' + esc(A.href.plan(also)) + '">My plan</a></p><h1>Add a second interview</h1>' + picker(p, true);
     return (plan ? '<h1 class="sr-only">Interview practice</h1>' + next(plan, due) + A.sheetRow(plan.o) + '<div id="going"></div><details class="fold" id="other"><summary>Prepare for another interview</summary><div>' + picker(p, false, true) + '</div></details>'
-      : '<h1>Which interview is coming up?</h1>' + picker(p) + (due ? '<p>' + A.repeat(due) + '</p>' : '')) + '<section id="find"><h2>Or look up one question</h2></section>';
+      : '<h1>Which interview is coming up?</h1>' + picker(p) + '<div id="going"></div>' + (due ? '<p>' + A.repeat(due) + '</p>' : '')) + '<section id="find"><h2>Or look up one question</h2></section>';
   }
 
   window.HomePage = { lastPlan: lastPlan, nameOf: nameOf, offers: offers, hasRound: hasRound, first: first, planOf: planOf, focus: focus, result: result, found: found, tap: tap, job: job, reported: reported, instead: instead, picker: picker, title: title, step: step, next: next, body: body };
@@ -191,7 +191,9 @@ Ask.ready(function () {
   var o = also ? null : X.lastPlan(), plan = o && Ask.plan(o), p = plan || also ? { job: '', kind: 'tech', time: '1d' } : X.first(), field;
   P.nav(P.START);
   main.innerHTML = X.body(plan, Ask.due(0, plan && plan.o).length, p, also);
-  if (plan) going();
+  if (!also) going();
+  // Another tab, or another device, went on: the cards show it at once.
+  if (!also) Practice.fresh(function () { plan = o && Ask.plan(o); Practice.swap(main, X.body(plan, Ask.due(0, plan && plan.o).length, p, also), ['.nextup']); going(); });
   jobs();
   if (location.hash === '#other' && plan) document.getElementById('other').open = true;
   var find = document.getElementById('find');
@@ -199,7 +201,7 @@ Ask.ready(function () {
 
   // The other plans, and the practices that were left before their end. The card above has the plan opened last.
   function going() {
-    Practice.going(document.getElementById('going'), { title: 'Not finished', plans: true, skip: SP.key(o), flows: true, o: o });
+    Practice.going(document.getElementById('going'), { title: 'Not finished', plans: true, skip: o ? SP.key(o) : '', flows: true, o: o || [] });
   }
 
   // The search field for the job. Without search.js, a plain list.

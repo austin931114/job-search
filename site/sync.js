@@ -70,7 +70,7 @@
   function run(take, cb, last) {
     if (busy) { again = true; if (cb) cb(); return; }
     busy = true;
-    var o = read(), f = note(o, Date.now()), sent = {}, list = Object.keys(o.late).map(function (k) { sent[k] = k in f ? mark(f[k]) : ''; return k in f ? { p: k, at: o.late[k], v: f[k] } : { p: k, at: o.late[k] }; });
+    var began = Date.now(), o = read(), f = note(o, Date.now()), sent = {}, list = Object.keys(o.late).map(function (k) { sent[k] = k in f ? mark(f[k]) : ''; return k in f ? { p: k, at: o.late[k], v: f[k] } : { p: k, at: o.late[k] }; });
     write(o);
     if (!take && !list.length && !last) { busy = false; if (cb) cb(); return; }
     var body = JSON.stringify({ id: o.id || '', since: o.rev || 0, changes: list }), opts = { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: body };
@@ -82,8 +82,11 @@
       if (!x || !x.id) return;
       // Another store than last time, such as after a new computer: everything here is offered to it once more.
       if (o.id && x.id !== o.id) { write({}); again = true; return; }
-      var n = read(), state = P.load(), now = flat(state), changed = false, open = typeof take === 'function' ? take() : take;
-      n.had = n.had || {}; n.late = n.late || {}; n.id = x.id;
+      var n = read(), state = P.load(), now = flat(state), changed = false, open = lives.length ? true : typeof take === 'function' ? take() : take;
+      // What changed here while the request was on its way is noted first, so that nothing older takes its place.
+      note(n, Date.now()); n.id = x.id;
+      // Another page of this browser had a later answer already: only what was sent counts.
+      if ((n.rev || 0) > x.rev || heard >= began) { x.changes = []; x.rev = n.rev || 0; }
       Object.keys(sent).forEach(function (k) { if ((k in now ? mark(now[k]) : '') !== sent[k]) return; delete n.late[k]; if (sent[k]) n.had[k] = sent[k]; else delete n.had[k]; });
       x.changes.forEach(function (c) {
         var path = JSON.parse(c.p), mine = c.p in now ? mark(now[c.p]) : '', has = 'v' in c, to = c.v;
@@ -100,6 +103,7 @@
       if (changed) P.save(state);
       write(n);
       if (news) tell();
+      if (changed) lives.forEach(function (fn) { fn(); });
     }
   }
   function soon() { clearTimeout(timer); timer = setTimeout(function () { run(false); }, SOON); }
@@ -114,15 +118,27 @@
     document.body.insertBefore(bar, document.body.firstChild);
   }
 
+  // live(fn): for a page that only shows how far everything is. It takes over what other devices send, also while it is open, and fn()
+  // draws it again. A page with a question asks first (tell), because the change could move what the reader is doing.
+  // While another page of this browser saves, this one waits: that page sends its changes itself, and a browser can take a moment to show
+  // them here, so saving now could put an older state back. heard: when another page saved last.
+  var lives = [], started = false, heard = 0;
+  function live(fn) {
+    lives.push(fn);
+    if (lives.length === 1) window.addEventListener('storage', function (e) { if (e.key === 'prepSite.v1') heard = Date.now(); });
+    if (started && lives.length === 1) setInterval(function () { if (!document.hidden && Date.now() - heard > 8000) run(true); }, 5000);
+  }
+
   // start(cb): called by Prep.ready before the page draws. Without an answer in time the page goes on, and only sends.
   function start(cb) {
     var waiting = true;
+    started = true;
     function go() { if (!waiting) return; waiting = false; cb(); }
     setTimeout(go, WAIT);
     run(function () { return waiting; }, go);
     window.addEventListener('pagehide', function () { clearTimeout(timer); run(false); });
-    document.addEventListener('visibilitychange', function () { clearTimeout(timer); run(false, null, !document.hidden); });
+    document.addEventListener('visibilitychange', function () { clearTimeout(timer); run(lives.length > 0 && !document.hidden, null, !document.hidden); });
     window.addEventListener('online', soon);
   }
-  window.Sync = { start: start, soon: soon, run: run, flat: flat, put: put, both: both, mark: mark };
+  window.Sync = { start: start, live: live, soon: soon, run: run, flat: flat, put: put, both: both, mark: mark };
 })();

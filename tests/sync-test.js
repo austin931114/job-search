@@ -22,9 +22,9 @@ function device(port, start) {
   d.load = () => JSON.parse(box['prepSite.v1'] || '{}');
   d.page = () => {
     class Now extends Date { constructor(...a) { super(...(a.length ? a : [Date.now() + d.ahead])); } static now() { return Date.now() + d.ahead; } }
-    const w = { console, Date: Now, setTimeout: (f, ms) => setTimeout(f, ms), clearTimeout, addEventListener() {}, document: { addEventListener() {} }, location: { reload() {} },
+    const w = { console, Date: Now, setTimeout: (f, ms) => setTimeout(f, ms), clearTimeout, setInterval() {}, addEventListener() {}, document: { addEventListener() {} }, location: { reload() {} },
       localStorage: { getItem: (k) => (k in box ? box[k] : null), setItem: (k, v) => { box[k] = String(v); } },
-      fetch: (u, o) => (d.on ? post(port, o.body).then((r) => ({ ok: r.status === 200, json: () => Promise.resolve(JSON.parse(r.body)) })) : Promise.reject(new Error('off'))) };
+      fetch: (u, o) => (d.on ? post(port, o.body).then((r) => { const f = d.late; d.late = null; return f ? Promise.resolve(f()).then(() => r) : r; }).then((r) => ({ ok: r.status === 200, json: () => Promise.resolve(JSON.parse(r.body)) })) : Promise.reject(new Error('off'))) };
     w.window = w;
     w.Prep = { load: d.load, save: (s) => { box['prepSite.v1'] = JSON.stringify(s); } };
     vm.createContext(w); vm.runInContext(fs.readFileSync(path.join(ROOT, 'site', 'sync.js'), 'utf8'), w, { filename: 'sync.js' });
@@ -69,6 +69,18 @@ function device(port, start) {
     const open = await pad.page(); mac.change((s) => { s.studyMode = 'deep'; }); await mac.visit(); await new Promise((r) => open.Sync.run(false, r, true));
     check('an open page is not changed under its reader', !pad.load().studyMode); await pad.visit();
     check('the next page has it', pad.load().studyMode === 'deep');
+    // An answer that is given while a request is on its way: an older one from the server never takes its place.
+    const list = await pad.page(); let drawn = 0; list.Sync.live(() => { drawn++; });
+    mac.change((s) => { s.flows = { a: { got: 1 } }; }); await mac.visit();
+    pad.late = () => pad.change((s) => { s.flows = { a: { got: 2 } }; }); await new Promise((r) => list.Sync.run(true, r));
+    same('what changed during a request stays', pad.load().flows.a, { got: 2 }); await new Promise((r) => list.Sync.run(true, r)); await mac.visit();
+    same('and goes to the other device', mac.load().flows.a, { got: 2 });
+    // Two pages of one browser: the answer to the first one comes after that to the second one.
+    const two = await pad.page(); mac.change((s) => { s.flows.a.got = 3; }); await mac.visit();
+    pad.late = async () => { mac.change((s) => { s.flows.a.got = 4; }); await mac.visit(); await new Promise((r) => two.Sync.run(true, r)); }; two.Sync.live(() => {});
+    await new Promise((r) => list.Sync.run(true, r)); same('an old answer of the server is left out', pad.load().flows.a, { got: 4 });
+    mac.change((s) => { s.flows.a.got = 5; }); await mac.visit(); drawn = 0; await new Promise((r) => list.Sync.run(true, r));
+    same('a page that shows progress takes over the news and draws it', [pad.load().flows.a.got, drawn], [5, 1]);
     // A new store, such as on a new computer.
     fs.unlinkSync(file); await mac.visit(); await mac.visit(); const fresh = device(port); await fresh.visit();
     check('a server that lost its file is filled again', fresh.load().beh.stories.one.s === 'Late', JSON.stringify(fresh.load()));

@@ -14,7 +14,8 @@
   // had: whether it was answered in this practice, for a page whose states also come from earlier days (learn.html).
   // extra: a question that comes once more. It is in the menu, and not in the count.
   function counted(l) { return l.filter(function (x) { return !x.extra; }); }
-  function answered(l) { return counted(l).filter(function (x) { return x.had === undefined ? x.state : x.had; }).length; }
+  function answered(l) { return counted(l).filter(function (x) { return x.state; }).length; }
+  function given(l) { return counted(l).filter(function (x) { return x.had === undefined ? x.state : x.had; }).length; }
   // One part alone needs no list of parts.
   function parted() { var x = flow(); return x && (x.f.steps.length > 1 || x.f.set) ? x : null; }
 
@@ -24,36 +25,44 @@
   // The number of a question: a tap opens it. A green tick is Got it, orange is Not yet.
   function dot(s, i) { return '<button type="button" data-q="' + i + '"' + (s === 'now' ? ' aria-current="step"' : '') + ' aria-label="Number ' + (i + 1) + (NAME[s] ? ', ' + NAME[s] : '') + '"><i' + (s ? ' class="' + s + '"' : '') + '>' + (s === 'on' ? '\u2713' : i + 1) + '</i></button>'; }
   function segs(states) {
-    var x = parted(), line = states.length < 2 ? '' : '<span class="segs" role="group" aria-label="All questions">' + states.map(dot).join('') + '</span>';
-    return '<div class="track">' + (x ? '<nav class="ptabs" aria-label="Parts">' + x.f.steps.map(function (s, i) {
-      var g = (x.f.got || {})[i], done = window.Practice.partDone(x.f, i);
-      return '<a href="' + esc(s.href) + '"' + (i === x.i ? ' aria-current="step"' : '') + '>' + esc(s.name) + (done ? ' <small class="ok">Done</small>' : g && g[0] && i !== x.i ? ' <small>' + g[0] + ' of ' + g[1] + '</small>' : '') + '</a>';
+    var far, x = parted(), line = states.length < 2 ? '' : '<span class="segs" role="group" aria-label="All questions">' + states.map(dot).join('') + '</span>';
+    return '<div class="track">' + (x && (far = window.Practice.progress(x.f).parts) ? '<nav class="ptabs" aria-label="Parts">' + x.f.steps.map(function (s, i) {
+      var g = far[i], done = g.done;
+      return '<a href="' + esc(s.href) + '"' + (i === x.i ? ' aria-current="step"' : '') + '>' + esc(s.name) + (done ? ' <small class="ok">Done</small>' : g.n && i !== x.i ? ' <small>' + g.n + ' of ' + g.states.length + '</small>' : '') + '</a>';
     }).join('') + '</nav>' : '') + line + '</div>';
   }
   // The number and the part that are open are always in sight, also in a long row.
   function sight(sel) { var b = document.querySelector(sel), r = b && b.parentNode; if (r && r.scrollWidth > r.clientWidth) r.scrollLeft = b.offsetLeft - r.offsetLeft - (r.clientWidth - b.offsetWidth) / 2; }
-  function use(c) {
-    var x = flow(), n, p;
+  // Each question as one letter: g Got it, a Not yet, d answered, - open. Practice.progress draws it wherever this practice is shown.
+  function letters(states) { return states.map(function (s) { return !s || s === 'now' ? '-' : { on: 'g', again: 'a' }[s] || 'd'; }).join(''); }
+  // states: with use(null), how each question of the part went, so that the last answer counts too.
+  function use(c, states) {
+    var x = flow(), n, p, how;
     now = c;
     close();
+    if (!c && x && states && states.length) {
+      how = letters(states); p = (x.f.got || {})[x.i]; n = how.replace(/-/g, '').length;
+      if (p && p[2] !== how) P.update(function (s) { var f = s.flows && s.flows[x.id]; if (f) f.got[x.i] = [n, states.length, how]; });
+    }
     if (!c) return;
     c.of = counted(c.items).length;
     c.items.forEach(function (y, i) { var b = y.extra && !y.state && document.querySelector('.track [data-q="' + i + '"] i'); if (b) b.textContent = '\u21ba'; }); // it comes once more
     sight('.track [data-q="' + c.at + '"]'); sight('.ptabs [aria-current]');
     // How far this part is, and when it was used last, for the menu of the other parts and for the plan.
     if (!x) return;
-    // Each question as one letter: g Got it, a Not yet, d answered, - open. The list of what is going on draws it.
-    n = answered(c.items); p = (x.f.got || {})[x.i];
-    var how = counted(c.items).map(function (y) { return y.had === false || !y.state ? '-' : { on: 'g', again: 'a' }[y.state] || 'd'; }).join('');
+    // n counts what was answered in this practice: with it, the practice is begun.
+    n = given(c.items); p = (x.f.got || {})[x.i];
+    how = letters(counted(c.items).map(function (y) { return y.state; }));
     if (!p || p[0] !== n || p[1] !== c.of || p[2] !== how || x.f.last !== x.i || !opened) P.update(function (s) { var f = s.flows && s.flows[x.id]; if (f) { (f.got = f.got || {})[x.i] = [n, c.of, how]; f.last = x.i; f.u = Date.now(); } });
     opened = true;
   }
 
   // ------------------------------------------------------------ the menu
   function parts(x) {
+    var far = window.Practice.progress(x.f).parts;
     return '<h3>Parts</h3><ol class="parts">' + x.f.steps.map(function (s, i) {
-      var done = window.Practice.partDone(x.f, i), g = (x.f.got || {})[i], here = i === x.i;
-      return '<li><a href="' + esc(s.href) + '"' + (here ? ' aria-current="step"' : '') + '><b>' + esc(s.name) + '</b><span>' + (done ? 'Done' : g && g[0] ? g[0] + ' of ' + g[1] : here ? 'Now' : esc(s.line.replace(/\.$/, ''))) + '</span></a></li>';
+      var g = far[i], done = g.done, here = i === x.i;
+      return '<li><a href="' + esc(s.href) + '"' + (here ? ' aria-current="step"' : '') + '><b>' + esc(s.name) + '</b><span>' + (done ? 'Done' : g.n ? g.n + ' of ' + g.states.length : here ? 'Now' : esc(s.line.replace(/\.$/, ''))) + '</span></a></li>';
     }).join('') + '</ol>';
   }
   function menu() {

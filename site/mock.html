@@ -189,7 +189,7 @@
   }
   // back: the screen comes again after a reload or on the way back, so nothing is saved twice.
   function end(back1) {
-    clearInterval(timer); open = ''; K.hush(); window.Steps.use(null);
+    clearInterval(timer); open = ''; K.hush(); window.Steps.use(null, firsts().map(function (z) { return z.r === 'got' ? 'on' : z.r ? 'again' : ''; }));
     var all = firsts(), had = all.filter(function (y) { return y.r === 'got'; }), not = all.filter(function (y) { return y.r !== 'got'; }), refs = refsOf(all), topics = X.uniq(refs.map(A.topicOf));
     if (!back1) {
       if (S.set && plan && !X.inSet()) A.mark(plan, S.set, 'mocked');

@@ -252,7 +252,7 @@ details.fold > summary { margin: 0; padding: 0; text-indent: 0; }
   function show(i) {
     var n = S.list.length;
     clearInterval(timer); T = null;
-    S.i = i; save(); window.Steps.use(null);
+    S.i = i; save(); window.Steps.use(null, S.list.map(function (z) { return z.r === 'got' ? 'on' : z.r ? 'again' : ''; }));
     if (i >= n) { end(); return; }
     Y = S.list[i];
     A.load([Y.ref], function () {

@@ -698,7 +698,7 @@ Prep.ready(function (R) {
   // early: ended with "End now".
   function finish(early) {
     var s = session;
-    tick(); s.cur = -1; window.Steps.use(null);
+    tick(); s.cur = -1; window.Steps.use(null, s.items.filter(function (it) { return !it.repeat; }).map(stateOf));
     if (!early) X.hold(null);
     var firsts = s.items.filter(function (it) { return !it.repeat; });
     var answered = firsts.filter(function (it) { return s.mode === 'practice' ? it.checked : it.picked.length; });

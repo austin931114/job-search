@@ -763,7 +763,8 @@ Prep.ready(function (R) {
   }
   function end() {
     var early = nextTask() >= 0 || !session[idx];
-    session = done(); window.Steps.use(null);
+    window.Steps.use(null, queue.map(function (it, i) { return stateOf(i); }));
+    session = done();
     if (!session.length) { toStart(); return; }
     if (!early) X.hold(null);
     var not = session.filter(function (r) { return !full(r); }), right = session.length - not.length, total = session.length;
