@@ -520,8 +520,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "A browser shows a certificate warning for `https://example.com`, while `https://www.example.com` on the same load balancer loads fine. The certificate has not expired. Which cause is most likely?",
     "o": [
-      "The certificate lists `www.example.com` but not `example.com` among its names",
-      "The certificate chain does not lead to a trusted authority",
+      "The certificate names `www.example.com`, but not `example.com`",
+      "The certificate chain does not lead to an authority that the browser trusts",
       "The alias record for `example.com` has a long TTL",
       "The security group blocks HTTPS for `example.com`"
     ],
@@ -1126,9 +1126,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "A team builds a live video call feature. Which transport fits the audio and video best, and why?",
     "o": [
-      "UDP, because a late packet is useless and waiting for a resend would freeze the picture",
-      "TCP, because every frame of the call must arrive",
-      "UDP, because it encrypts the media and TCP does not",
+      "UDP, because a late frame is useless and is better skipped",
+      "TCP, because every frame of the call must arrive in full",
+      "UDP, because it encrypts the audio and the video, and TCP does not",
       "TCP, because it has less overhead than UDP"
     ],
     "a": [

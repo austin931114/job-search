@@ -98,7 +98,8 @@ Study sheet for the job family: [Software engineer](../../site/prepare.html?job=
 - More important: [CodeSignal and HackerRank](../../site/subject.html?id=oa-code) `oa-code`: how HackerRank scores; it names Twilio.
 - More important: [AI tools, proctoring and disclosure in tests](../../site/subject.html?id=oa-ai) `oa-ai`: it quotes Twilio's rule that a short disclosure note is enough.
 - More important: [Read and repair code you did not write](../../site/subject.html?id=code-read) `code-read`: the no-AI debugging round and pair programming with tests.
-- More important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`: its staged in-memory store is the closest drill to the chat server round.
+- More important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`: calling an API with pages and retries, then filtering the data, like the reported task that pulls data from a backend service.
+- More important: [Build a small program in stages](../../site/subject.html?id=code-build) `code-build`: its staged in-memory store is the closest drill to the chat server round, and its FastAPI part builds create and read endpoints.
 - More important: [AI and software engineer interviews, and the rules on AI tools](../../site/subject.html?id=rounds-ai) `rounds-ai`, [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: the no-AI rule in live rounds, and AI at work.
 - More important: [How to answer a design question](../../site/subject.html?id=design-how) `design-how`, [Queues, retries, limits and caches](../../site/subject.html?id=design-blocks) `design-blocks`: a rate limiter was reported.
 - More important: [Does the AI work? Test sets and graders](../../site/subject.html?id=aieval) `aieval`: offline and online evals and LLM-as-judge in the posting.
@@ -111,7 +112,7 @@ Study sheet for the job family: [Software engineer](../../site/prepare.html?job=
 - Can skip: none. No evidence shows a round leaves out a topic the posting names.
 
 Missing from the site:
-- A timed build of a small HTTP service (create, read, update, delete, an aggregate query) or a chat server; `code-data` has no timed drill.
+- A timed build of a small HTTP service with update, delete and an aggregate query (latest, minimum, maximum), or a chat server. `code-build` has the staged store and a FastAPI create and read.
 - ML platform basics named in the posting: experiment tracking. The site has only a model registry row and a short MLflow note.
 - Multi-tenant storage for training and eval data on AWS (S3 prefixes, IAM, KMS, audit).
 

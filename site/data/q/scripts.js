@@ -1087,9 +1087,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "q": "This crontab line runs a cleanup every 5 minutes. Some runs take 12 minutes. What does `flock -n` change?",
   "x": "*/5 * * * * flock -n /var/lock/cleanup.lock /usr/local/bin/cleanup.sh",
   "o": [
-   "A new run that finds the lock taken gives up at once, so two cleanups never run at the same time",
+   "A new run that finds the lock taken gives up, so runs never overlap",
    "A new run waits until the old one ends, and then starts",
-   "Nothing: cron already skips a run while the last one is still going",
+   "Nothing: cron itself already skips a run while the last one is still going",
    "The old run is stopped, so that the new one can start"
   ],
   "a": [
@@ -1123,8 +1123,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   },
   "q": "A service dies a few times a week. A colleague wants a cron job that checks it every minute and restarts it. What is the better answer?",
   "o": [
-   "Let systemd restart it, with `Restart=on-failure` in the unit, and find out from the journal why it dies",
-   "The cron job is right, because systemd can't restart a service by itself",
+   "Let systemd restart it with `Restart=on-failure`, and find the cause in the journal",
+   "The cron job is right, because systemd can't restart a service on its own, only start it",
    "`Restart=always`, so that it can never stay down",
    "Reboot the server every night"
   ],
@@ -1160,10 +1160,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "q": "This check should raise an alert when the log has no `ready` line. What does it do when the log file is missing?",
   "x": "if grep -q 'ready' /var/log/app/start.log; then\n  echo ok\nelse\n  echo 'ALERT: app never became ready'\nfi",
   "o": [
-   "It prints the alert. grep exits with 2, and `if` treats every code but 0 as false, so a missing file looks like a missing line",
+   "It prints the alert: grep exits with 2, and `if` takes any code but 0 as false",
    "It prints ok, because grep found nothing wrong",
    "The script stops with an error before the `if`",
-   "It prints nothing, because grep exits with 1 and `else` only runs for 2"
+   "It prints nothing, because grep exits with 1, and `else` only runs when the exit code is 2"
   ],
   "a": [
    0
@@ -1414,9 +1414,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   },
   "q": "Your script takes a file name on the command line. The file doesn't exist. What should the script do?",
   "o": [
-   "Print a message to stderr that names the file and the reason, and exit with a code that isn't 0",
-   "Print nothing and exit with 0, because there is nothing to count",
-   "Let Python print the traceback, because that has the most detail",
+   "Print the file's name and the reason to stderr, and exit with a nonzero code",
+   "Print nothing and exit with 0, because a missing file has nothing to count",
+   "Let Python print the traceback, because that shows the most detail about the error",
    "Create an empty file with that name and go on"
   ],
   "a": [

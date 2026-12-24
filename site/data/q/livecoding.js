@@ -935,7 +935,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Division is O(n squared)"
     ],
     "a": [0],
-    "e": "With one zero, the total is 0 and you can't divide by the zero. With two zeros, every answer is 0. The left and right products handle both without a special case: out[i] is the product of everything before i times the product of everything after i. Test with no zero, one zero and two zeros.",
+    "e": "With one zero, the total is 0 and you can't divide by the zero. With two zeros, every answer is 0. The left and right products handle both in O(n), without a special case: out[i] is the product of everything before i times the product of everything after i. Test with no zero, one zero and two zeros.",
     "w": [
       "",
       "Python divides whole numbers with `//`. The problem is the zero.",
@@ -1001,13 +1001,13 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "imp": { "support": "more", "devops": "more" },
     "q": "Can the letters of a word be rearranged into a palindrome? Which check is quickest?",
     "o": [
-      "Count the letters with a hash map (`Counter`). At most one letter may appear an odd number of times. O(n)",
+      "Count the letters: at most one may appear an odd number of times",
       "Try every order of the letters, and test each one",
-      "Sort the letters and compare them with their reverse",
+      "Sort the letters, and compare the sorted word with its own reverse",
       "Check that the first and the last letters are equal"
     ],
     "a": [0],
-    "e": "In a palindrome every letter has a partner on the other side, except one letter in the middle when the length is odd. So count, and check how many counts are odd. `racecar`: r 2, a 2, c 2, e 1, so yes.",
+    "e": "In a palindrome every letter has a partner on the other side, except one letter in the middle when the length is odd. So count with a hash map (`Counter`), which is O(n), and check how many counts are odd. `racecar`: r 2, a 2, c 2, e 1, so yes.",
     "w": [
       "",
       "A word of 10 letters has millions of orders.",

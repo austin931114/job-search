@@ -457,9 +457,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "A customer set up Datadog's PostgreSQL integration, but `datadog-agent status` doesn't list a postgres check at all. The only file in conf.d/postgres.d/ is conf.yaml.example, with their settings in it. What's wrong?",
     "o": [
-      "The Agent reads conf.yaml, so the file has to be copied or renamed",
+      "The Agent never loads .example files, so rename it to conf.yaml",
       "The datadog user lacks the pg_monitor role",
-      "The API key is wrong, so the check can't start",
+      "The API key is wrong, so the Agent can't start the postgres check at all",
       "Log collection is off in datadog.yaml"
     ],
     "a": [

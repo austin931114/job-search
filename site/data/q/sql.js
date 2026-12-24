@@ -1603,10 +1603,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "You compare a `customers` table with a `billing_accounts` table and need every customer without an account and every account without a customer, in one result. Which join?",
     "o": [
-      "`FULL OUTER JOIN`, then keep the rows where either side is null",
-      "`INNER JOIN`",
-      "`LEFT JOIN` from customers",
-      "`CROSS JOIN`"
+      "`FULL OUTER JOIN`, keeping rows with a null on either side",
+      "`INNER JOIN` on the customer id",
+      "`LEFT JOIN` from customers, keeping rows with a null account",
+      "`CROSS JOIN` of the two tables"
     ],
     "a": [
       0
