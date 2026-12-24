@@ -278,7 +278,7 @@ window.CARD["keeper-security-technical-implementation-specialist"] = {
   }
  ],
  "missing": [
-  "Password managers and privileged access management: zero-knowledge encryption, vaults and shared folders, just-in-time access, session recording, secrets rotation. No subject covers them (a word search of the site finds no \"privileged access\", and \"password manager\" only in a note on passkeys).",
+  "Password managers and privileged access management: zero-knowledge encryption, vaults and shared folders, just-in-time access and session recording. No subject covers them (the site uses \"privileged access\" only as an audit term, and \"password manager\" only in a note on passkeys). Now on the site: scheduled secret rotation and why it can break apps, for AWS Secrets Manager, in Permissions: IAM, credentials and secrets.",
   "Directory sync: how a sync tool reads organizational units and groups. Now on the site: LDAP binds and searches, a term in Sign-in: OAuth, OpenID Connect, SAML and tokens.",
   "Rolling out an endpoint app at scale: browser extensions and desktop apps by Group Policy or device management. Now on the site: going live in small steps, a pilot team first and then everyone, with a number to watch and a way back, in From a demo to real use, and what Group Policy is, in Operating system basics. Still missing: pushing an extension or a desktop app to every PC."
  ]

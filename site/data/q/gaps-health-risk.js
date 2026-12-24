@@ -909,7 +909,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "a": [
    0
   ],
-  "e": "42 CFR 422.116(e) multiplies the ratio by the members the plan must be ready to cover, divides by 1,000 and rounds up to the next whole number: 1.67 × 4,000 / 1,000 = 6.68, so 7 (eCFR, as of December 2026). General information, not legal advice.",
+  "e": "42 CFR 422.116(e) multiplies the ratio by the beneficiaries the plan must be ready to cover, divides by 1,000 and rounds up to the next whole number: 1.67 × 4,000 / 1,000 = 6.68, so 7 (eCFR, as of December 2026). General information, not legal advice.",
   "w": [
    "",
    "CMS rounds up to the next whole number, so 6.68 becomes 7, not 6.",
@@ -1908,7 +1908,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "o": [
    "A SOC 1 Type II report",
    "A SOC 2 Type I report",
-   "A SOC 3 report",
+   "A SOC 3 general-use report",
    "A SOC 1 Type I report"
   ],
   "a": [
@@ -2163,7 +2163,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "w": [
    "WORM was the only option before the 2022 amendments; now it is one of two.",
    "",
-   "Both options come with requirements: automatic verification, a backup, and the ability to produce records with their audit trail.",
+   "Both options come with requirements: automatic verification, a backup or other redundancy, and the ability to produce records with their audit trail.",
    "The amendments are for broker-dealers and security-based swap entities; advisers have their own rule, Rule 204-2."
   ],
   "s": "https://www.sec.gov/newsroom/press-releases/2022-187",
@@ -2298,7 +2298,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "a": [
    3
   ],
-  "e": "SAQs cannot be used to document the customized approach; an entity that wants it may be able to use the ROC template instead (SAQ A v4.0, April 2022). The customized approach needs a targeted risk analysis and assessor-designed testing, and compensating controls are not an option with it (PCI SSC blog, July 18, 2022).",
+  "e": "SAQs cannot be used to document the customized approach; an entity that wants it may be able to use the ROC template instead (stated in the SAQs). The customized approach needs a targeted risk analysis and assessor-designed testing, and compensating controls are not an option with it (PCI SSC blog, July 18, 2022).",
   "w": [
    "In Place with CCW means a compensating control worksheet, which is a different option from the customized approach.",
    "Compensating controls are not an option with the customized approach, and neither one makes an SAQ accept it.",
@@ -2477,14 +2477,14 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "a": [
    1
   ],
-  "e": "Level 2 protects CUI with the 110 NIST SP 800-171 Rev 2 requirements, assessed every three years by the company or a C3PAO, with a yearly affirmation (32 CFR 170.14 to 170.17; DoD CIO CMMC page, read December 2026).",
+  "e": "Level 2 protects CUI with the 110 NIST SP 800-171 Rev 2 requirements, assessed every three years by the company or a C3PAO, with a yearly affirmation (32 CFR 170.14 to 170.17).",
   "w": [
    "Level 1 protects FCI with 15 requirements, self-assessed every year.",
    "",
    "Level 3 protects the most sensitive CUI with 24 NIST SP 800-172 requirements.",
    "Only the government's DIBCAC assesses Level 3, after a final Level 2 (C3PAO) status."
   ],
-  "s": "https://dodcio.defense.gov/CMMC/About/",
+  "s": "https://www.ecfr.gov/current/title-32/part-170",
   "from": [
    "gaps-health-risk-2026-12-23:ghr-86"
   ]

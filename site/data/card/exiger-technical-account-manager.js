@@ -183,6 +183,20 @@ window.CARD["exiger-technical-account-manager"] = {
    "why": "the phone screen asks for salary expectations."
   },
   {
+   "tier": "more",
+   "ids": [
+    "sec-frameworks"
+   ],
+   "why": "its FedRAMP section says what FedRAMP means for a government client's data; the phone screen tests industry knowledge."
+  },
+  {
+   "tier": "more",
+   "ids": [
+    "advise"
+   ],
+   "why": "a change order with a client, a written change to the agreed scope priced and approved before the work starts; the posting names change orders."
+  },
+  {
    "tier": "less",
    "ids": [
     "warehouse",
@@ -210,7 +224,6 @@ window.CARD["exiger-technical-account-manager"] = {
  ],
  "missing": [
   "Suppliers below the first tier and forced labor screening. Clients' data and questions use these words. Now on the site: third-party risk basics and software supply chain lists (SBOM) in Security and identity.",
-  "What government cloud rules such as FedRAMP mean for data access. Now on the site: what FedRAMP is, and that a certification covers one product, in Security and identity.",
-  "Change orders and credential rotations as a client process (the site's `changes` subject is about construction change orders)."
+  "Credential rotations as a client process."
  ]
 };

@@ -60,6 +60,39 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ]
   },
   {
+    "id": "it-glue",
+    "term": "IT Glue",
+    "topic": "itsupport",
+    "match": [
+      "IT Glue"
+    ],
+    "short": "Documentation software for IT providers: one place for each client's systems, passwords and written procedures.",
+    "more": "It belongs to Kaseya, and most of its users are MSPs, firms that run other companies' IT. A script can use its API to keep the records up to date, so the notes match the real setup.",
+    "ex": "A technician who has never worked for a client opens its IT Glue page and finds the firewall login and the steps to restore a backup.",
+    "vs": "AWS Glue is a data integration service. The two share only the word.",
+    "test": "Know what goes where at an MSP: IT Glue holds the documentation, the PSA holds tickets and billing, and the RMM tool watches the machines.",
+    "see": [
+      "managed-service-provider"
+    ],
+    "topics": [
+      "itsupport",
+      "mkt-rfa"
+    ],
+    "roles": [
+      "devops",
+      "data-ai",
+      "support"
+    ],
+    "imp": {
+      "devops": "less",
+      "data-ai": "less",
+      "support": "less"
+    },
+    "from": [
+      "short-plans-2026-12-23:it-glue"
+    ]
+  },
+  {
     "id": "sspr",
     "term": "Self-service password reset",
     "full": "SSPR",

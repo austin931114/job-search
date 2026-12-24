@@ -94,6 +94,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
   "id": "http-redirect",
   "term": "Redirect",
   "topic": "webbase",
+  "local": true,
   "match": [
    "HTTP redirect",
    "301",
@@ -109,7 +110,21 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "http-status-code"
   ],
   "topics": [
-   "webbase"
+   "networking",
+   "netdeep",
+   "webbase",
+   "web",
+   "serverless",
+   "scripts",
+   "websec",
+   "deploy",
+   "deploytrouble",
+   "customers",
+   "livecoding",
+   "api",
+   "deployops",
+   "linux",
+   "k8s"
   ],
   "roles": [
    "support"

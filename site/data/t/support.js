@@ -531,6 +531,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "id": "playbook",
     "term": "Playbook",
     "topic": "support",
+    "local": true,
     "match": [
       "playbook"
     ],
@@ -545,7 +546,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "mitigation"
     ],
     "topics": [
-      "support"
+      "support",
+      "deploy"
     ],
     "roles": [
       "support"
@@ -802,6 +804,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "id": "mitigation",
     "term": "Mitigation",
     "topic": "support",
+    "local": true,
     "match": [
       "mitigation",
       "mitigate"
@@ -817,7 +820,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "runbook"
     ],
     "topics": [
-      "support"
+      "support",
+      "deploy",
+      "deploytrouble",
+      "netdeep",
+      "customers",
+      "ops"
     ],
     "roles": [
       "support"

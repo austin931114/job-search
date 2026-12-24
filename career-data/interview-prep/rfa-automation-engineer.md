@@ -102,16 +102,17 @@ Study sheet for the job family: [DevOps, SRE or platform engineer](../../site/pr
 - More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: how to answer for RMM, SOAR and Rewst; its deeper reading covers Power Automate and Copilot Studio ([16]).
 - More important: [Connect two systems](../../site/subject.html?id=design-connect) `design-connect`: its deeper reading covers no-code automation in Zapier, Make and n8n ([16]).
 - More important: [Security and identity](../../site/subject.html?id=ind-sec) `ind-sec`: it does not name RFA, but covers which flaws to fix first (CISA's KEV list of exploited flaws) and fixing findings by their due date.
+- More important: [Patch management: rings, pilots and compliance](../../site/subject.html?id=patch) `patch`: patching and automated remediation on client machines are named ([1]); rings, pilot groups, compliance reports and rollback.
+- More important: [Windows administration: PowerShell scripts, Active Directory and Windows Server](../../site/subject.html?id=windows) `windows`: PowerShell is required ([1]); remoting, error handling, scripts that are safe to run twice, and logging.
+- More important: [Integration platforms: iPaaS, managed ELT and system flows](../../site/subject.html?id=ipaas) `ipaas`: Rewst, Azure Logic Apps and Microsoft Graph, named in the posting.
+- More important: [Employer market: RFA](../../site/subject.html?id=market-rfa) `market-rfa`: how an MSP for investment firms earns its fee, Regulation S-P, the rivals, and RMM, PSA and IT Glue in plain words.
 - Less important: [Lead an incident](../../site/subject.html?id=incident) `incident`; [Monitoring, targets and alerts](../../site/subject.html?id=monitoring) `monitoring`; [Sign-in: OAuth, OpenID Connect, SAML and tokens](../../site/subject.html?id=signin) `signin`; [Attacks, encryption and hashing](../../site/subject.html?id=websec) `websec`; [Does the AI work? Test sets and graders](../../site/subject.html?id=aieval) `aieval`; [Read and repair code you did not write](../../site/subject.html?id=code-read) `code-read`; [Git](../../site/subject.html?id=git) `git` and [Pipelines: build, test, release](../../site/subject.html?id=pipeline) `pipeline`; [Many customers, sign-in and the security review](../../site/subject.html?id=design-access) `design-access` (many client tenants); [Operating system basics](../../site/subject.html?id=os) `os`; [Networking in short](../../site/subject.html?id=net-short) `net-short` and [DNS](../../site/subject.html?id=dns) `dns`; [Linux in short](../../site/subject.html?id=linux-short) `linux-short`; [SQL](../../site/subject.html?id=sql) `sql` and [Excel](../../site/subject.html?id=excel) `excel`; [Discovery: what does the customer need?](../../site/subject.html?id=discovery) `discovery` (client calls); [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`; [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay` (pay is not posted, [1]); [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`.
 - Can skip: none. No source shows a round that leaves a topic out.
 
 Missing from the site:
-- MSP basics: RMM and PSA tools (NinjaOne, ConnectWise Automate and PSA), documentation tools such as IT Glue, and running many client tenants; the site has no text on them ([16]).
-- Patch management and vulnerability remediation at scale: rings, pilot groups, compliance reports and rollback on Windows fleets. `ind-sec` covers which flaws to fix first, not the rollout.
-- PowerShell for Windows administration: remoting, error handling, safe reruns and logging. The site's PowerShell only reads logs and checks services (in `os`) ([16]).
+- MSP basics: how to run many client tenants in practice; Employer market: RFA only defines a tenant.
 - Intune scripts and app deployment; the site covers Intune enrollment, compliance policies and Remote Help only ([16]).
 - SOAR playbook design: Microsoft Sentinel playbooks, Tines and Cortex XSOAR; enrich, triage, contain, open a ticket.
-- Rewst, Azure Logic Apps and the Microsoft Graph API.
 
 ## Gaps and how to answer them (Less important)
 

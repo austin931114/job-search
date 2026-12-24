@@ -170,6 +170,20 @@ window.CARD["twilio-software-engineer-l2"] = {
   {
    "tier": "less",
    "ids": [
+    "gpu"
+   ],
+   "why": "serving self-hosted LLMs with TGI or vLLM, named in the posting; no reports either way."
+  },
+  {
+   "tier": "less",
+   "ids": [
+    "warehouse"
+   ],
+   "why": "Parquet files and Iceberg or Delta tables with versions, for the versioned datasets the posting names; no reports either way."
+  },
+  {
+   "tier": "less",
+   "ids": [
     "tests",
     "project",
     "questions",
@@ -180,9 +194,7 @@ window.CARD["twilio-software-engineer-l2"] = {
  ],
  "missing": [
   "A timed build of a small HTTP service (create, read, update, delete, an aggregate query) or a chat server; `code-data` has no timed drill.",
-  "ML platform basics named in the posting: experiment tracking and versioned datasets (Iceberg, Parquet). `ml` has only a model registry row and a short MLflow note.",
-  "GPU model serving: TGI is not on the site (`ml` covers vLLM).",
-  "Multi-tenant storage for training and eval data on AWS (S3 prefixes, IAM, KMS, audit).",
-  "Site gap that changes what you do: the Twilio row in `rounds-ai` leaves out the disclosure duty and the ban on avatars and stand-ins; only `oa-ai` covers disclosure. If a take-home appears, add a disclosure note."
+  "ML platform basics named in the posting: experiment tracking. The site has only a model registry row and a short MLflow note.",
+  "Multi-tenant storage for training and eval data on AWS (S3 prefixes, IAM, KMS, audit)."
  ]
 };

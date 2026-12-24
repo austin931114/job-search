@@ -195,11 +195,18 @@ window.CARD["freestar-data-support-engineer"] = {
     "oa-self"
    ],
    "why": "the Culture Index Survey that the application asked about."
+  },
+  {
+   "tier": "less",
+   "ids": [
+    "market-freestar"
+   ],
+   "why": "how the revenue share and the month-end money flow work, from partner estimates to the publisher payout; the posting names month-end reconciliation."
   }
  ],
  "missing": [
   "Now on the site: the ad revenue chain (header bidding, Prebid, Google Ad Manager and AdX, SSPs and DSPs, key-values and line items) in Ad tech: the auction, the impression and two counts that disagree and Ad tech: fees, privacy signals and the Google case.",
-  "Revenue share, payout and invoice reconciliation at month end with partners (`reconcile` is general).",
+  "A worked month-end reconciliation with partners, step by step from each partner's estimate to its final invoice and the publisher payout (`reconcile` teaches the method on other data).",
   "Now on the site: Google Dataflow in Google Cloud for an AWS person."
  ],
  "market": "market-freestar"

@@ -148,6 +148,13 @@ window.CARD["adaption-gtm-engineer"] = {
   {
    "tier": "more",
    "ids": [
+    "mcp-build"
+   ],
+   "why": "the posting asks you to build with MCP servers every day; it builds a small server with one tool and says how to make it safe for real data."
+  },
+  {
+   "tier": "more",
+   "ids": [
     "api"
    ],
    "why": "APIs and webhooks are named in the posting."
@@ -259,7 +266,6 @@ window.CARD["adaption-gtm-engineer"] = {
   }
  ],
  "missing": [
-  "A Claude Code skill, and an MCP server built to give sellers account research: the main text of ai-tools, AI coding agents at work, covers how Claude Code works, how to check its code and the risks of outside MCP servers, and its MCP term and quiz questions cover what a server offers and how it answers a bad tool call, but nothing shows how to write a skill or build a server; the site has no match for Claude Code skills.",
-  "Scoring accounts on product use in a self-serve trial (dataset uploads, runs, sign-ups): gtm-build covers intent signals and lead scoring, and onboarding uses product use in a health score, but nothing scores trial accounts on product use; no match for product-led or product-qualified."
+  "A Claude Code skill that gives sellers account research: Building an MCP server now shows how to build the server, and the main text of ai-tools, AI coding agents at work, covers how Claude Code works, how to check its code and the risks of outside MCP servers, but nothing shows how to write a skill; the site has no match for Claude Code skills."
  ]
 };

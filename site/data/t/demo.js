@@ -554,6 +554,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "term": "Pre-sales to post-sales handoff",
     "full": "",
     "topic": "demo",
+    "local": true,
     "match": [
       "handoff",
       "handoffs",
@@ -570,7 +571,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "proof-of-value"
     ],
     "topics": [
-      "demo"
+      "demo",
+      "cs",
+      "seloop"
     ],
     "roles": [
       "solutions"

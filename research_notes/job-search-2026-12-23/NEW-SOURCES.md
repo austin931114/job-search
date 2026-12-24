@@ -12,9 +12,9 @@ The question was whether the job search misses any legitimate job sources. Two t
 - `tools/jazzhr-sitemap.mjs` reads the JazzHR sitemap after each daily scan (section 3), and the Hacker News reader is on in `career-data/portals.yml` (section 4).
 - VHC Health, NRECA, PBS and EMCOR are on the hand-check list in `career-data/modes/_custom.md` (section 5).
 
-Writing the reader found an error in this note, corrected below. The first word search read each whole job page, so it also counted JazzHR's standard citizenship question, which is on every application form. Counted again with the reader's check, 103 of the 125 postings read ask for a clearance, public trust or US citizenship, not 111, and 8 more pass (section 3).
+Writing the reader found an error in this note, corrected below. The first word search read each whole job page, so it also counted text that is on every application form. Counted again with the reader's check, 103 of the 125 postings read break a hard limit, not 111, and 8 more pass (section 3).
 
-The reader's first full run, the same day, read 1,338 employer boards and checked 3,976 new jobs. It added 15 to `pipeline.md` and dropped the rest: 3,668 on place (8 of them because they named only another state), 143 as closed, 101 on clearance or citizenship wording, 27 on posting age and 22 on title. It could not read 26 pages, which use a second page layout. The reader now reads that layout too, and a second run dropped all 26 on place. Every job it checked has a row in `career-data/data/scan-history.tsv` (portal `jazzhr-sitemap`), so the next run checks only new links.
+The reader's first full run, the same day, read 1,338 employer boards and checked 3,976 new jobs. It added 15 to `pipeline.md` and dropped the rest: 3,668 on place (8 of them because they named only another state), 143 as closed, 101 on a hard limit, 27 on posting age and 22 on title. It could not read 26 pages, which use a second page layout. The reader now reads that layout too, and a second run dropped all 26 on place. Every job it checked has a row in `career-data/data/scan-history.tsv` (portal `jazzhr-sitemap`), so the next run checks only new links.
 
 ## 1. Short answer
 
@@ -29,7 +29,7 @@ The reader's first full run, the same day, read 1,338 employer boards and checke
 
 | Source | May a script read it? | Test on 2026-12-23 | Jobs that may fit | Advice |
 |---|---|---|---|---|
-| JazzHR job sitemap (`app.jazz.co/feeds/google/xml/0` to `/4`) | Yes. Its robots.txt lists the sitemaps and blocks only paths starting with `/cb`. JazzHR's terms have no clause on scraping (verified) | 104,841 job links on 7,268 boards. 21,585 links have the long id that sampled pages showed as closed (HTTP 410). 4,008 titles on 1,340 boards pass the title filter. Those 1,340 boards list 37,150 jobs, and 144 are new and pass title and location. Of the 125 postings read, 103 ask for a clearance, public trust or US citizenship in the posting or in the employer's own form question (corrected from 111; see the update above) | About 5 (section 3) | Worth a small reader |
+| JazzHR job sitemap (`app.jazz.co/feeds/google/xml/0` to `/4`) | Yes. Its robots.txt lists the sitemaps and blocks only paths starting with `/cb`. JazzHR's terms have no clause on scraping (verified) | 104,841 job links on 7,268 boards. 21,585 links have the long id that sampled pages showed as closed (HTTP 410). 4,008 titles on 1,340 boards pass the title filter. Those 1,340 boards list 37,150 jobs, and 144 are new and pass title and location. Of the 125 postings read, 103 break a hard limit (corrected from 111; see the update above) | About 5 (section 3) | Worth a small reader |
 | Hacker News "Who is hiring", December thread | Yes. Algolia's HN Search API needs no key and allows 10,000 requests an hour (verified) | 227 posts; 10 pass title and location | 1 or 2 | Optional; cheap to switch on |
 | Remote OK feed (`remoteok.com/api`) | Yes, on conditions: link back to each job and name Remote OK (verified) | Newest 100 jobs; 1 passes | 0 or 1 | Skip (section 4) |
 | NRECA (`nreca.wd1.myworkdayjobs.com/External`) and PBS (`vhr-pbs.wd5.myworkdayjobs.com/PBSCareers`) | No. Both answered the first request with Cloudflare's bot check | Nothing read | Not known | Check by hand |
@@ -44,7 +44,7 @@ The research found the local employers in the state's largest-employer lists (Vi
 
 ## 3. The JazzHR jobs that may fit
 
-These come from the test and have not been triaged. JazzHR boards show no posting date, so a first read finds every open job, not one day's new ones. How many new jobs appear each day needs a second read of the sitemap on another day. The clearance screen was a word search, so a few results may be wrong either way. Core Managed's posting dates from 2026-10-16, past the scanner's 45-day window, and its page says it is open until 2027-01-14. That end date may be JazzHR's default, not the employer's: in all 137 JazzHR jobs the reader saw with both dates, the end date is exactly 90 days after the posting date.
+These come from the test and have not been triaged. JazzHR boards show no posting date, so a first read finds every open job, not one day's new ones. How many new jobs appear each day needs a second read of the sitemap on another day. The hard-limit screen was a word search, so a few results may be wrong either way. Core Managed's posting dates from 2026-10-16, past the scanner's 45-day window, and its page says it is open until 2027-01-14. That end date may be JazzHR's default, not the employer's: in all 137 JazzHR jobs the reader saw with both dates, the end date is exactly 90 days after the posting date.
 
 | Employer | Job | Place | Years asked | Pay | Link |
 |---|---|---|---|---|---|
@@ -55,13 +55,13 @@ These come from the test and have not been triaged. JazzHR boards show no postin
 | Axiom Cloud | Software Engineer (Fully Remote) | Remote; listed under San Jose, CA | 3 | Not posted | [posting](https://axiomcloud.applytojob.com/apply/4KchornRQq/Software-Engineer-Fully-Remote) |
 
 Read closely before triage:
-- **DIU, Technical Program Manager, Arlington, VA** ([posting](https://diu.applytojob.com/apply/Tv6TCaa7o0/Technical-Program-Manager)). The word search found no clearance wording, but the board's name suggests the Defense Innovation Unit, a Defense Department office.
+- **DIU, Technical Program Manager, Arlington, VA** ([posting](https://diu.applytojob.com/apply/Tv6TCaa7o0/Technical-Program-Manager)). The board's name suggests the Defense Innovation Unit.
 - **Archetype Strategy, Data Center Technician** ([posting](https://archetypestrategy.applytojob.com/apply/OhNTb5QE3y/Data-Center-Technician)), listed in Ashburn, Fairfax, Alexandria and Gainesville, plus a second posting for Arlington ([posting](https://archetypestrategy.applytojob.com/apply/gQFQ9NP92o/Data-Center-Technicians)). Archetype Strategy is a staffing firm, and this may be remote-hands work, which the owner's limits rule out. No pay is posted.
 
 Passed when counted again (see the update at the top). The reader added BTI's and Estes Aerospace's jobs to `pipeline.md`. It dropped BizFlow's four on posting age, since they were posted on 2026-10-02 and 2026-10-20, and SST Direct's two as another state:
-- BizFlow, Falls Church, VA: Customer Support Engineer (Low-code Workflow Software) ([posting](https://bizflow.applytojob.com/apply/uY4hPI9P75/Customer-Support-Engineer-Lowcode-Workflow-Software)) and Sales Engineer ([posting](https://bizflow.applytojob.com/apply/DR4N4Qv8zR/Sales-Engineer)). Also two bilingual English and Korean jobs: Human Resource Specialist ([posting](https://bizflow.applytojob.com/apply/RT2582moiO/Bilingual-English-Korean-Human-Resource-Specialist)) and Sales Operation Specialist ([posting](https://bizflow.applytojob.com/apply/PzKU2bwjFN/Bilingual-English-Korean-Sales-Operation-Specialist)). Three of the four say "US citizen or permanent resident", which passes the citizenship rule.
+- BizFlow, Falls Church, VA: Customer Support Engineer (Low-code Workflow Software) ([posting](https://bizflow.applytojob.com/apply/uY4hPI9P75/Customer-Support-Engineer-Lowcode-Workflow-Software)) and Sales Engineer ([posting](https://bizflow.applytojob.com/apply/DR4N4Qv8zR/Sales-Engineer)). Also two bilingual English and Korean jobs: Human Resource Specialist ([posting](https://bizflow.applytojob.com/apply/RT2582moiO/Bilingual-English-Korean-Human-Resource-Specialist)) and Sales Operation Specialist ([posting](https://bizflow.applytojob.com/apply/PzKU2bwjFN/Bilingual-English-Korean-Sales-Operation-Specialist)).
 - BTI, Oracle Integration Engineer, Reston, VA ([posting](https://bti.applytojob.com/apply/51MS6oVbFI/Oracle-Integration-Engineer)).
-- Estes Aerospace, Flight Controls Engineer, Vienna, VA ([posting](https://estesaerospace.applytojob.com/apply/EBGP0qnXQO/Flight-Controls-Engineer)). Its form asks for US citizen or permanent resident status.
+- Estes Aerospace, Flight Controls Engineer, Vienna, VA ([posting](https://estesaerospace.applytojob.com/apply/EBGP0qnXQO/Flight-Controls-Engineer)).
 - SST Direct, Project Manager I and II, listed in Gainesville, FL: another state.
 
 Ruled out:
@@ -78,7 +78,7 @@ Ruled out:
   - Braid Technologies, DevOps Engineer, remote US only, $110,000-$135,000 plus equity (braidfi.com).
   - Radar Labs, engineers in SRE, machine learning and other areas, remote US or New York (radar.com).
 - **Ruled out:**
-  - GovStar asks for US citizens.
+  - GovStar: a hard limit.
   - DocsDocs pays $20 an hour in the US.
   - Habi Labs is part-time at $25 an hour.
   - Mokarran Industries is part-time and starts around mid-2027 if its research proposal is funded.

@@ -96,6 +96,13 @@ window.CARD["pointclickcare-database-analyst-data-operations"] = {
   {
    "tier": "more",
    "ids": [
+    "db-release"
+   ],
+   "why": "SQL Server fix scripts that roll back on error, keep backup and audit rows, and run in batches."
+  },
+  {
+   "tier": "more",
+   "ids": [
     "db-change"
    ],
    "why": "large changes and batches."
@@ -151,7 +158,14 @@ window.CARD["pointclickcare-database-analyst-data-operations"] = {
    "ids": [
     "ind-health"
    ],
-   "why": "the EHR, clinical and billing data rules behind what the posting prefers; nothing on skilled nursing."
+   "why": "the EHR, clinical and billing data rules behind what the posting prefers; skilled nursing is in Health plans, networks and the numbers behind them."
+  },
+  {
+   "tier": "more",
+   "ids": [
+    "hc-plans"
+   ],
+   "why": "skilled nursing and senior living data, which the posting prefers: residents, census, MDS 3.0 and PDPM."
   },
   {
    "tier": "more",
@@ -207,13 +221,14 @@ window.CARD["pointclickcare-database-analyst-data-operations"] = {
     "why"
    ],
    "why": "."
+  },
+  {
+   "tier": "less",
+   "ids": [
+    "powerbi"
+   ],
+   "why": "only its paragraph on older Microsoft tools, which says what SSIS and SSRS are; old tests named them."
   }
  ],
- "missing": [
-  "SQL Server error handling for data fixes: `SET XACT_ABORT`, `TRY...CATCH`, `THROW`, `XACT_STATE` and `@@TRANCOUNT`. None appears; the database guide's rollback text is not specific to SQL Server.",
-  "Backing up and auditing changed rows: `SELECT INTO` a holding table, `OUTPUT deleted.* INTO` an audit table, counts before and after.",
-  "Batched large changes in SQL Server: `TOP (n)` loops, log growth, lock escalation. The site's batch text covers loads, not change scripts.",
-  "Skilled nursing and senior living data: residents, census, MDS 3.0 assessments, PDPM billing, long-term and post-acute care.",
-  "SSIS and SSRS (low priority): the posting does not name them, but the 2016 to 2017 tests did, so know what they are (SSIS moves and transforms data; SSRS builds reports)."
- ]
+ "missing": []
 };

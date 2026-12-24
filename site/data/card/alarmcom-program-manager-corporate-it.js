@@ -25,7 +25,7 @@ window.CARD["alarmcom-program-manager-corporate-it"] = {
   "The one thing to practice: a 5-minute walk-through of how you would track several Corporate IT projects at once: a Jira board, a RAID log (risks, assumptions, issues, dependencies) and a one-page weekly executive update with a few KPIs [inferred from JD].",
   "Biggest gap: no program manager title, no PMP or ScrumMaster certificate, and no Jira or Confluence in the CV (as of 2026-12-22). Honest answer: \"I have run delivery as technical lead and product owner of a 4-engineer team: requirements into specs, assigning work, reviewing code, reporting to stakeholders. I have not held the program manager title, and this job is the step I want to make.\"",
   "Why us: Alarm.com keeps buying companies and runs them on their own at first, with platform links planned later; CellGate, bought on 2026-10-30, will run that way, like OpenEye and CHeKT. On 2026-11-05 it raised its 2026 SaaS and license revenue guidance to about $756M. Corporate IT programs sit inside that growth.",
-  "The office rule: the posting says 4 days a week in Tysons, and the 10-K describes mandatory in-office days, so expect it in the recruiter screen [inferred from JD]. The application form asks you to agree to it: give the same answer you gave on the form (see `private/status-cleanup-2026-12-23/pay-answers-by-employer.md`, which is not in git)."
+  "The office rule: the posting says 4 days a week in Tysons, and the 10-K describes mandatory in-office days, so expect it in the recruiter screen [inferred from JD]. The application form asks you to agree to it: give the same answer you gave on the form (see `private/career-profile/pay-answers-by-employer.md`, which is not in git)."
  ],
  "steps": {
   "lead": "Typical: 3 or 4 steps after the application. The newest nearest report, a Product Manager II in Tysons dated 2025-07-15, had a phone screen, a call with the hiring manager, a call with a team member, then an onsite of 5 interviews back to back, with no offer; a Product Manager report from October 2023 had a recruiter call, then two interviews with product leaders, about 4 weeks in all [candidate reports only, 2]. Company-wide: Indeed says the process usually takes about two weeks (from 29 interviews; its medium difficulty comes from 36 and its favorable experience from 26), Glassdoor gives 29 days for Software Engineers against 27 for Alarm.com overall, and single reports say 3 to 5 weeks; a Software Engineer II loop (March 2024 or May 2025) had four rounds: an introduction to the role, a technical interview, an onsite on higher-level topics, and behavioral questions from some company directors [candidate reports only]. The likely loop for this job: a 30-minute recruiter screen, the hiring manager from Cloud Operations & IT Program Management, perhaps a peer, then an onsite in Tysons with several Corporate IT leads and peer program managers [inferred from JD and].",
@@ -150,6 +150,13 @@ window.CARD["alarmcom-program-manager-corporate-it"] = {
   {
    "tier": "more",
    "ids": [
+    "pm-tools"
+   ],
+   "why": "Jira and Confluence are required, and the hiring manager is likely to probe them; it shows one program across two Jira teams with epics, blocks links and one status view, and Confluence pages for plans and decisions."
+  },
+  {
+   "tier": "more",
+   "ids": [
     "project"
    ],
    "why": "a project walk-through is reported across Alarm.com roles."
@@ -204,6 +211,13 @@ window.CARD["alarmcom-program-manager-corporate-it"] = {
    "why": "SOX, SOC 2 and ISO 27001 are preferred in the posting; it has a spoken answer written for this posting on what the three mean for your projects (plan the change, access and incident evidence from day one), and a one-minute industry answer that uses Alarm.com; no reports either way."
   },
   {
+   "tier": "more",
+   "ids": [
+    "audit-controls"
+   ],
+   "why": "the posting prefers audited environments (SOX, SOC 2, ISO 27001), and a panel may ask how change control works in an audited company; it covers the IT general controls auditors test: change approval, access reviews and separation of duties."
+  },
+  {
    "tier": "less",
    "ids": [
     "hire-fit"
@@ -235,6 +249,13 @@ window.CARD["alarmcom-program-manager-corporate-it"] = {
   {
    "tier": "less",
    "ids": [
+    "access-life"
+   ],
+   "why": "deeper detail on the access part of SOX controls: a hire, a job change and a departure from the HR record to every app, and the record an auditor checks."
+  },
+  {
+   "tier": "less",
+   "ids": [
     "vendors"
    ],
    "why": "Corporate IT runs many SaaS tools, but the posting does not name buying or contracts."
@@ -256,9 +277,7 @@ window.CARD["alarmcom-program-manager-corporate-it"] = {
  ],
  "missing": [
   "OKRs (objectives and key results): writing them and tying a team's work to them. Required by the posting; `program-sense` turns a brief into goals and metrics, but no page on the site mentions OKRs.",
-  "Jira across a whole program: epics, links between issues in different projects to track dependencies, and one status view for several projects; and Confluence pages for plans and decisions. Required by the posting; `worktools` explains issues, workflows, JQL, filters and boards, and Confluence only as a support wiki.",
   "UiPath RPA itself: what a software robot can automate, where bots break, and how to pick a first process. Named in the posting; `ai-biz` ranks AI use cases by value and risk, and `worktools` gives the way to answer about a tool you have not used, but no page mentions RPA.",
-  "SOX IT general controls: change approval, separation of duties and access reviews in a public company. Narrowed 2026-12-23: `ind-sec` now explains what SOC 2 and ISO 27001 prove, with a spoken answer for this posting on planning change, access and incident evidence from day one, but it gives SOX one sentence, and no page mentions separation of duties.",
   "A business impact analysis for an infrastructure change: who depends on the system, the cost of an hour down, the outage window, RTO and RPO. `survive` explains RTO and RPO for AWS, and `pm-implement` covers go or no-go criteria, a rehearsed cutover and a tested rollback, but no page walks through a BIA.",
   "Corporate IT KPIs: service desk SLA attainment, first contact resolution, ticket backlog age, and SaaS license use as a cost measure. `metrics` teaches metric definitions with sales and SaaS revenue examples, `ind-saas` explains seat pricing and seat cuts at renewal from the vendor's side, and license use appears only as a customer health signal in the customer success pages."
  ]

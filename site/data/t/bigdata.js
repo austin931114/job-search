@@ -787,6 +787,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "id": "hive-metastore",
     "term": "Hive metastore",
     "topic": "bigdata",
+    "local": true,
     "match": [
       "Hive metastore",
       "metastore"
@@ -802,7 +803,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "hdfs-namenode"
     ],
     "topics": [
-      "bigdata"
+      "bigdata",
+      "hadoop",
+      "analytics",
+      "spark"
     ],
     "roles": [
       "support"

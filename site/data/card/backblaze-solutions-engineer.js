@@ -143,6 +143,20 @@ window.CARD["backblaze-solutions-engineer"] = {
   {
    "tier": "more",
    "ids": [
+    "objstore"
+   ],
+   "why": "B2 is sold as S3-compatible, and the S3 API is a plus; it shows how to point an S3 SDK or CLI at another store, what breaks, and how to test it in ten minutes."
+  },
+  {
+   "tier": "more",
+   "ids": [
+    "cloud-cost"
+   ],
+   "why": "the posting compares Backblaze's cost with AWS and Google; its storage and egress part works out a B2 bill against an Amazon S3 bill."
+  },
+  {
+   "tier": "more",
+   "ids": [
     "explain"
    ],
    "why": "a technical result for an engineer or an executive."
@@ -174,6 +188,13 @@ window.CARD["backblaze-solutions-engineer"] = {
     "ind-dc"
    ],
    "why": "the posting names AI infrastructure providers, neoclouds, GPU workloads and CoreWeave; it covers who pays whom among clouds, neoclouds and data centers, and why power and memory limit growth in 2026."
+  },
+  {
+   "tier": "more",
+   "ids": [
+    "gpu"
+   ],
+   "why": "the posting names GPU workloads and lists checkpointing as a plus; its storage part covers checkpoints and the read and write speeds a GPU cluster needs."
   },
   {
    "tier": "more",
@@ -254,8 +275,7 @@ window.CARD["backblaze-solutions-engineer"] = {
   }
  ],
  "missing": [
-  "Storage in AI training and inference pipelines (how data reaches GPUs, checkpoints during training, where model artifacts live): the posting asks where a storage layer sits and lists checkpointing as a plus; no subject covers it, the site mentions model artifacts and checkpoints only in passing, and `ind-dc` covers who pays whom among clouds and neoclouds, not the pipeline.",
-  "A fair storage throughput test (object sizes, parallel requests, part size, time to first byte against total time, cost per TB): PoCs and benchmarks are the core duty, and no subject covers a storage benchmark.",
-  "S3-compatible storage from another provider (pointing an SDK at a non-AWS endpoint, egress pricing, what differs from AWS S3): B2 is sold as S3-compatible with free egress. `ind-dc` now prices a B2 bill, with downloads free up to three times the data stored, but no subject shows how to point an SDK at a non-AWS endpoint, compares B2's egress with Amazon S3's, or says what differs from S3."
+  "Object storage in AI training and inference pipelines (how training data moves from object storage to the GPU servers, and where model artifacts live): the posting asks where a storage layer sits; GPU clusters: health, fabrics and sharing now covers checkpoints and the read and write speeds a GPU cluster's storage needs, but no subject covers where object storage sits in the pipeline, the site mentions model artifacts only in passing, and `ind-dc` covers who pays whom among clouds and neoclouds, not the pipeline.",
+  "A fair storage throughput test (object sizes, parallel requests, part size, time to first byte against total time, cost per TB): PoCs and benchmarks are the core duty, and no subject covers a storage benchmark."
  ]
 };

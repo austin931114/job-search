@@ -66,7 +66,7 @@ window.CARD["cordance-customer-support-specialist"] = {
    "Corrected on 2026-12-23 (review): the question on your approach to customer success moved from step 2 to step 1, because two search summaries place it in the Boston candidate's only call, an HR interview; steps 2 and 3 are now marked inferred, since no report covers them for this role [candidate reports only].",
    "Not reported for any Cordance role: an online test, a take-home or a presentation. The evaluation found no coding test in the posting.",
    "Hiring for the Aldrich team runs through Cordance's board: Aldrich's careers page says it has no openings, and Cordance's careers page gives no steps (as of 2026-12-23) [inferred].",
-   "The form asks your salary expectations and whether you meet its employment requirements: work authorization, a pre-employment background check, and no contractual restrictions (as of 2026-12-23). On pay, give the same number you gave on the form (see `private/status-cleanup-2026-12-23/pay-answers-by-employer.md`, which is not in git), and ask for the range in the first call.",
+   "The form asks your salary expectations and whether you meet its employment requirements: work authorization, a pre-employment background check, and no contractual restrictions (as of 2026-12-23). On pay, give the same number you gave on the form (see `private/career-profile/pay-answers-by-employer.md`, which is not in git), and ask for the range in the first call.",
    "Posting check: still open on 2026-12-23 (posted 2026-12-17, requisition 407), no pay posted, unchanged since the evaluation.",
    "Both applications: the tracker shows this job and Onboarding Specialist (row 195), both for the Aldrich group, both applied 2026-12-23, so the same people may see both [inferred]. The evaluations rated onboarding the closer fit (report 195 against report 174). A true answer if asked: \"I applied to both because both teams serve the same distributors and product. Onboarding is closest to my implementation and data work; support fits my troubleshooting and the support tools I've built. For support, here is why I'd do it well: I find root causes, I test before I answer, and I explain in plain words.\""
   ]
@@ -96,6 +96,13 @@ window.CARD["cordance-customer-support-specialist"] = {
   {
    "tier": "more",
    "ids": [
+    "training"
+   ],
+   "why": "leading trainings and webinars on product features is required: a 45-minute remote session in Teams or Zoom, from the agenda to the follow-up note."
+  },
+  {
+   "tier": "more",
+   "ids": [
     "demo"
    ],
    "why": "leading trainings and webinars on product features is required; a training is a demo with a lesson plan."
@@ -105,7 +112,7 @@ window.CARD["cordance-customer-support-specialist"] = {
    "ids": [
     "explain"
    ],
-   "why": "simplifying complex issues for non-technical users is named; its \"teach me something\" part is the closest the site has to a short training."
+   "why": "simplifying complex issues for non-technical users is named; its \"teach me something\" part practices a short lesson."
   },
   {
    "tier": "more",
@@ -243,6 +250,13 @@ window.CARD["cordance-customer-support-specialist"] = {
   {
    "tier": "less",
    "ids": [
+    "ipaas"
+   ],
+   "why": "the distributor web store tied to the ERP: wrong contract prices, stock that did not sync, web orders missing in the ERP, ship-tos, and invoice payments and dunning [inferred from the Aldrich product pages]; no reports either way."
+  },
+  {
+   "tier": "less",
+   "ids": [
     "reconcile"
    ],
    "why": "a price or an invoice that differs between the site and the ERP [inferred]; no reports either way."
@@ -312,10 +326,7 @@ window.CARD["cordance-customer-support-specialist"] = {
   }
  ],
  "missing": [
-  "Running a live remote customer training or webinar of 30 to 60 minutes: an agenda, a hands-on part in Teams or Zoom, checks that people follow, questions, the recording and a follow-up note. `explain` has a three-minute \"teach me something\", `tam-account` a ten-minute one, and `demo` defines a hands-on workshop as a term; no subject explains how to plan and run a full session. The word webinar appears 6 times on the site, none about running one.",
-  "Distributor ecommerce tied to an ERP, from the support side: why a buyer sees the wrong contract price, stock that did not sync, a web order missing in the ERP, a missing ship-to. No match for punchout, PIM or B2B store, and the 3 hits for distributor are about other things; `products` covers ERP order-to-cash in SAP, not the web store.",
-  "Epicor Prophet 21, TrulinX and Acumatica, the ERPs behind the tickets: no match for any of them.",
-  "Online invoice payments and dunning: a payment that did not post to the ERP, partial payments, reminder emails for past-due invoices. No match for dunning or an invoice portal.",
+  "Epicor Prophet 21, TrulinX and Acumatica, the ERPs behind the tickets, narrowed on 2026-12-23: Integration platforms: iPaaS, managed ELT and system flows (`ipaas`) now names them and says what the web store syncs with them (prices, stock, ship-tos, orders and payments), but no subject shows any of them on its own screens.",
   "Not missing: Kayako has no match, but `worktools` covers Zendesk and Freshdesk, which work the same way."
  ]
 };

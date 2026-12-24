@@ -127,6 +127,7 @@ In order of importance:
 - More important: [The recruiter call](../../site/subject.html?id=recruiter) `recruiter`: the level and office questions come first.
 - More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: Azure DevOps and PowerShell.
 - More important: [The hiring manager screen](../../site/subject.html?id=hire-manager) `hire-manager`: the hiring manager talk, which in one 2024 report became a technical interview.
+- More important: [Cloud cost: allocation, commitments and egress](../../site/subject.html?id=cloud-cost) `cloud-cost`: Savings Plans and other commitments on the steady base, and anomaly and budget alerts; the posting names cost efficiency.
 - Less important: [Find risks before they hurt](../../site/subject.html?id=ready) `ready` and [A web app that stays up](../../site/subject.html?id=design-cloud) `design-cloud`: governance reviews and resilient design.
 - Less important: [Kubernetes: how it works](../../site/subject.html?id=k8s) `k8s`, [Docker](../../site/subject.html?id=docker) `docker` and [ECS, ECR and EKS](../../site/subject.html?id=ecs-eks) `ecs-eks`: not named in this posting; Inovalon's developer postings name containers and Kubernetes [inferred].
 - Less important: [DevOps and platform interviews, round by round](../../site/subject.html?id=rounds-devops) `rounds-devops`: how such loops run elsewhere; no Inovalon reports either way.
@@ -138,7 +139,7 @@ In order of importance:
 - Can skip: none. No source shows a round that leaves a topic out.
 
 Missing from the site:
-- AWS cost work: rightsizing and Savings Plans. The posting names cost efficiency, and no site text mentions rightsizing or Savings Plans (keyword check, 2026-12-23). Now on the site: S3 storage classes, their minimum storage times and Intelligent-Tiering, in [AWS core services](../../site/subject.html?id=aws-core).
+- AWS rightsizing in practice: finding oversized instances and resizing them (the site names it only as removing waste). The posting names cost efficiency. Now on the site: S3 storage classes, their minimum storage times and Intelligent-Tiering, in [AWS core services](../../site/subject.html?id=aws-core).
 
 ## Gaps and how to answer them (Less important)
 

@@ -257,6 +257,13 @@ window.CARD["coinbase-custody-product-operations-specialist"] = {
    "why": "it explains what a SOC 2 audit proves, and the Help Center says Coinbase Custody Trust Company's controls are audited under SOC 1 Type II and SOC 2 Type II; the posting names controls but no audit, and there are no reports either way."
   },
   {
+   "tier": "less",
+   "ids": [
+    "audit-controls"
+   ],
+   "why": "what the custodian's SOC 1 Type II report means and how to read one; the posting names controls but no audit, and there are no reports either way."
+  },
+  {
    "tier": "skip",
    "ids": [
     "code-puzzle"
@@ -272,8 +279,8 @@ window.CARD["coinbase-custody-product-operations-specialist"] = {
   }
  ],
  "missing": [
-  "Institutional crypto custody basics, narrowed on 2026-12-23: `ind-fin` now explains how stablecoins and staking earn money (with one line on Coinbase's custody), and `ind-sec` explains what a SOC 2 audit proves. Still missing: qualified custodian, hot and cold wallets, multi-party approval (quorum), how staking works, and what a SOC 1 Type II report on a custodian's controls means: no match for custodian, cold wallet or SOC 1, and \"quorum\" appears only for Kafka.",
+  "Institutional crypto custody basics, narrowed on 2026-12-23: `ind-fin` now explains how stablecoins and staking earn money (with one line on Coinbase's custody), `ind-sec` explains what a SOC 2 audit proves, and SOX controls, SOC reports and audit data (`audit-controls`) explains what a SOC 1 Type II report on a custodian's controls means. Still missing: qualified custodian, hot and cold wallets, multi-party approval (quorum), and how staking works: `audit-controls` uses \"qualified custodian\" only as a label, there is no match for cold wallet, and \"quorum\" appears only for Kafka.",
   "Coinbase Prime's products: Vault versus Prime Custody, sweeps before trading, omnibus versus segregated wallets: no match in this sense (\"omnibus\" appears only in GitLab docs links and in texts on the EU's Digital Omnibus, \"sweep\" only in unrelated texts).",
-  "Asset lifecycle operations: token migrations, disablements and delistings with cut-off times and client notices: no match for delisting or token migration (`pm-risk` covers change control in general)."
+  "Asset lifecycle operations: token migrations, disablements and delistings with cut-off times and client notices: no match for token migration, and `audit-controls` mentions delistings only to say that each changed procedure keeps its evidence (`pm-risk` covers change control in general)."
  ]
 };

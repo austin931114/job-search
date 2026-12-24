@@ -44,7 +44,7 @@ Typical, for engineers only: a reply within three business days, a recruiter cal
 - Follow-up depth: not reported.
 - What a strong answer shows:
   - Your questions first: where the job is based, whether it is remote, and which scope it starts with.
-  - Pay: the posting is hourly, $30 to $40 an hour ([1]); give the same number you gave on the form (see `private/status-cleanup-2026-12-23/pay-answers-by-employer.md`, which is not in git).
+  - Pay: the posting is hourly, $30 to $40 an hour ([1]); give the same number you gave on the form (see `private/career-profile/pay-answers-by-employer.md`, which is not in git).
   - Nebius asks for interviews and assessments without AI tools or outside help unless stated, and may ask you to explain or reproduce your work; breaking the rule may remove you from the process ([2]). Ask the recruiter for the rule of each round.
 
 ### Interviews with the planning team (More important)

@@ -18,7 +18,7 @@
   - Corrected on 2026-12-23 (review): the card treated the FAQ as a 2023 source. Its page data gives a last change on 2026-06-05, and its text says take-homes were dropped "in the era of AI", so it describes the current process ([3]).
 - What Databento says it weighs ([3]): quality of work over titles, hands-on practice over theory, staying in jobs, attention to detail (errors in public work are costly, and resume consistency can matter), and concise, honest remote communication, judged apart from English fluency. Keep every answer short, exact and consistent with your resume dates.
 - The case to practice [inferred from JD]: a customer's API problem, troubleshot out loud: an API key rejected, a symbol that returns no data, a request over a size or rate limit, an unexpected record or schema, a bill higher than expected. Then write the escalation (what you saw, the steps to reproduce, the logs) and a two-line fix to the docs ([1] [7]).
-- Learn market data basics and Databento's schemas (MBO, MBP-1, MBP-10, TBBO, BBO, OHLCV, trades), symbology and the DBN format before the first call; the docs FAQ lists what customers ask ([7] [13]). The site has none of this (see Missing from the site).
+- Learn market data basics and Databento's schemas (MBO, MBP-1, MBP-10, TBBO, BBO, OHLCV, trades), symbology and the DBN format before the first call; the docs FAQ lists what customers ask ([7] [13]). The site now covers the market basics, the schemas and symbology in Employer market: Databento; the DBN format is still missing (see Missing from the site).
 - Biggest gap: no Databento API or trading experience, which the posting strongly prefers ([1] [13]). Honest answer: "I haven't used Databento's API or worked in trading. I built an AI agent on real-time crypto market data APIs, with an MCP server and RAG, so live feeds and rate limits are familiar." Then say what you learned from the docs.
 - Why us: a $100 million Series C at a $1.1 billion valuation (2026-11-12) with just under 40 employees; revenue more than doubled since the Series B; enterprise contracts with five of the six largest frontier AI labs ([8]). L1 is the first point of contact for all of those customers ([1]).
 
@@ -124,6 +124,7 @@ In order of importance:
 - More important: [Why you left, and what you have done since](../../site/subject.html?id=hire-leaving) `hire-leaving`: the FAQ says frequent job changes count against a candidate and resume consistency can matter ([3]).
 - More important: [Walk me through your project](../../site/subject.html?id=project) `project`: Databento weighs the quality of your work and hands-on practice over titles ([3]); bring the market data agent ([13]).
 - More important: [Why this job, and why them?](../../site/subject.html?id=why) `why`: the form asked why you are interested ([2]).
+- More important: [Employer market: Databento](../../site/subject.html?id=market-databento) `market-databento`: what Databento sells and to whom, its rivals, and the market data basics behind its schemas: the order book, MBO to OHLCV, venues, symbology and timestamps.
 - More important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`: working Python is preferred ([1]).
 - More important: [Log files and small scripts](../../site/subject.html?id=scripts) `scripts`: jq is named, and a small script often reproduces a fault ([1]).
 - More important: [Network commands](../../site/subject.html?id=net-tools) `net-tools`: curl, nc, ss, tcpdump and telnet are named ([1]).
@@ -139,7 +140,7 @@ In order of importance:
 - Less important: [Support interviews, round by round](../../site/subject.html?id=rounds-support) `rounds-support`: the usual support rounds at other employers; no reports either way for Databento.
 - Less important: [The hiring manager screen](../../site/subject.html?id=hire-manager) `hire-manager`: the first round is probably with the hiring manager or a support lead [inferred]; no reports either way.
 - Less important: [The recruiter call](../../site/subject.html?id=recruiter) `recruiter`: Databento uses no external recruiters ([3]), but the one-minute introduction and "which rounds come next" still apply; no reports either way.
-- Less important: [What do you know about our industry?](../../site/subject.html?id=ind-how) `ind-how`: the posting prefers familiarity with trading and market data ([1]), and no industry subject covers market data, so use its one-minute shape with the facts under Company facts; no reports either way.
+- Less important: [What do you know about our industry?](../../site/subject.html?id=ind-how) `ind-how`: the posting prefers familiarity with trading and market data ([1]); no industry subject covers market data, but Employer market: Databento does, so use its one-minute shape with those facts and the ones under Company facts; no reports either way.
 - Less important: [When the questions go deeper than you know](../../site/subject.html?id=limit) `limit`: market data and the deeper tools (gdb, perf, eBPF) can pass what you know; no reports either way.
 - Less important: [The interviewer plays the customer](../../site/subject.html?id=roleplay) `roleplay`: plausible for a first point of contact, but not reported; no reports either way.
 - Less important: [Angry customers, and saying no](../../site/subject.html?id=angry) `angry`: not reported; no reports either way.
@@ -154,7 +155,6 @@ In order of importance:
 Changed on 2026-12-23 (review): `api-fault`, `api`, `http`, `reply`, `writing`, `explain` and `stories` moved above `signin` and `patterns`, since the API case and the written work decide the loop; `hire-fit` moved to Less important, because the posting does not name it; `ind-how` and `oa-ai` were added.
 
 Missing from the site (checked 2026-12-23 with greps of site/data/subjects.js, the subject id list and the texts in site/data):
-- Market data basics: the order book and the schemas built from it (MBO, MBP-1, MBP-10, TBBO, BBO, trades, OHLCV bars); futures, options and equities; venues and publishers; live versus historical data; symbology and instrument IDs; exchange timestamps. No text in site/data mentions an order book, OHLCV, symbology, bid and ask, or futures.
 - Reading binary data: Databento's DBN format, hex dumps with xxd, and byte order. No match for xxd, endian or hex dump.
 - gdb, perf and eBPF, named in the tools list: `linux-inside` covers strace and /proc; eBPF appears only in one line of a what-changed note, and gdb and perf commands appear nowhere.
 - Developer community and DevRel work: answering in Slack and Reddit communities, and writing tutorials and blog posts for developers. No match for DevRel, developer advocate or Discord; `writing` covers help articles, runbooks and READMEs.

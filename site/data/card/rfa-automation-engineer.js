@@ -157,6 +157,34 @@ window.CARD["rfa-automation-engineer"] = {
    "why": "it does not name RFA, but covers which flaws to fix first (CISA's KEV list of exploited flaws) and fixing findings by their due date."
   },
   {
+   "tier": "more",
+   "ids": [
+    "patch"
+   ],
+   "why": "patching and automated remediation on client machines are named; rings, pilot groups, compliance reports and rollback."
+  },
+  {
+   "tier": "more",
+   "ids": [
+    "windows"
+   ],
+   "why": "PowerShell is required; remoting, error handling, scripts that are safe to run twice, and logging."
+  },
+  {
+   "tier": "more",
+   "ids": [
+    "ipaas"
+   ],
+   "why": "Rewst, Azure Logic Apps and Microsoft Graph, named in the posting."
+  },
+  {
+   "tier": "more",
+   "ids": [
+    "market-rfa"
+   ],
+   "why": "how an MSP for investment firms earns its fee, Regulation S-P, the rivals, and RMM, PSA and IT Glue in plain words."
+  },
+  {
    "tier": "less",
    "ids": [
     "incident",
@@ -183,12 +211,9 @@ window.CARD["rfa-automation-engineer"] = {
   }
  ],
  "missing": [
-  "MSP basics: RMM and PSA tools (NinjaOne, ConnectWise Automate and PSA), documentation tools such as IT Glue, and running many client tenants; the site has no text on them.",
-  "Patch management and vulnerability remediation at scale: rings, pilot groups, compliance reports and rollback on Windows fleets. `ind-sec` covers which flaws to fix first, not the rollout.",
-  "PowerShell for Windows administration: remoting, error handling, safe reruns and logging. The site's PowerShell only reads logs and checks services (in `os`).",
+  "MSP basics: how to run many client tenants in practice; Employer market: RFA only defines a tenant.",
   "Intune scripts and app deployment; the site covers Intune enrollment, compliance policies and Remote Help only.",
-  "SOAR playbook design: Microsoft Sentinel playbooks, Tines and Cortex XSOAR; enrich, triage, contain, open a ticket.",
-  "Rewst, Azure Logic Apps and the Microsoft Graph API."
+  "SOAR playbook design: Microsoft Sentinel playbooks, Tines and Cortex XSOAR; enrich, triage, contain, open a ticket."
  ],
  "market": "market-rfa"
 };

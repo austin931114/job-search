@@ -231,9 +231,16 @@ window.CARD["fairfax-county-statistical-and-data-specialist-ii"] = {
     "hire-checks"
    ],
    "why": "3 business days to accept, then criminal background and Child Protective Services Registry checks."
+  },
+  {
+   "tier": "less",
+   "ids": [
+    "market-woolpert"
+   ],
+   "why": "only its words to know and its trap on coordinate systems: what GIS, map layers and coordinate systems are, for ArcGIS, which the posting names among other tools."
   }
  ],
  "missing": [
-  "grant performance reporting for victim services (VAWA confidentiality and grant measures), because this job maintains grant reporting; SPSS and ArcGIS basics, because the posting names both. Now on the site: grants in general (the funder sets the measures and the report dates) in Public sector: budgets, contracts and deadlines."
+  "grant performance reporting for victim services (VAWA confidentiality and grant measures), because this job maintains grant reporting; SPSS basics, because the posting names it. Now on the site: grants in general (the funder sets the measures and the report dates) in Public sector: budgets, contracts and deadlines; the GIS words behind ArcGIS (map layers, coordinate systems) in Employer market: Woolpert."
  ]
 };

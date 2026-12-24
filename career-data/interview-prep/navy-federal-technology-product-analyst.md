@@ -42,7 +42,7 @@ Coding test or take-home: none named in the posting (as of 2026-12-22; [4]); no 
 
 ### Recruiter screen (More important)
 - Prepare the elevator pitch the guide asks for (as of 2026-12-23; [1]).
-- Expect your years against "typically 5-8 years" and your Python, SQL and cloud data work (as of 2026-12-23; [4]). The posting also says Navy Federal may fill the role "at a higher/lower grade level based on business need" (as of 2026-12-23; [4]), so ask how the grade is set. If asked about pay, give the same number you gave on the form (see `private/status-cleanup-2026-12-23/pay-answers-by-employer.md`, which is not in git).
+- Expect your years against "typically 5-8 years" and your Python, SQL and cloud data work (as of 2026-12-23; [4]). The posting also says Navy Federal may fill the role "at a higher/lower grade level based on business need" (as of 2026-12-23; [4]), so ask how the grade is set. If asked about pay, give the same number you gave on the form (see `private/career-profile/pay-answers-by-employer.md`, which is not in git).
 - You have applied to several Navy Federal jobs this month; be ready to say in one sentence why this one fits [inferred from the tracker].
 - Follow-up depth: not reported.
 

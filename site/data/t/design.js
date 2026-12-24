@@ -456,7 +456,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "FedRAMP"
     ],
     "short": "The US government's program for checking cloud services before federal agencies use them.",
-    "more": "There are classes now. The smallest one, Class A, can take under two months and under $10,000 if you already have a SOC 2 Type 2 report. Classes B and C take 3 to 12 months and about $100,000 to $200,000. Say honestly if your product does not have it. Commercial customers rarely need it.",
+    "more": "FedRAMP now certifies in classes. Its 20x page (read December 23, 2026) says Class A takes under two months and under $10,000 if you already have a SOC 2 Type 2 report. Class B takes 3 to 6 months and about $100,000, and Class C 6 to 12 months and about $200,000. Class D is due by August 2027. Say honestly if your product does not have it. Commercial customers rarely need it.",
     "ex": "\"We are not FedRAMP certified. For a federal agency, we would have to talk about that first.\"",
     "vs": "SOC 2 is asked for by companies. FedRAMP is for federal agencies.",
     "test": "Customers near Washington DC ask for it more often.",

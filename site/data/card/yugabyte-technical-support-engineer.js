@@ -17,7 +17,7 @@ window.CARD["yugabyte-technical-support-engineer"] = {
  "first": [
   "method",
   "writing",
-  "db-copies"
+  "distsql"
  ],
  "short": [
   "What decides this job: methodical troubleshooting you can write down. The posting asks you to read logs, run queries, trace replication issues, find the root cause and not just the fix, and write notes every time: what you found, what you tried, what you plan next (as of 2026-12-23).",

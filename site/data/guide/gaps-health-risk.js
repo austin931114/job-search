@@ -663,7 +663,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "h": "Key points",
     "ul": [
      "**Medicare Administrative Contractors (MACs)** process original Medicare claims: 12 A/B MACs, 4 of which also handle home health and hospice, and 4 DME MACs; together they processed more than 1.1 billion claims in fiscal year 2024.",
-     "Each claim type runs on a **shared system**: FISS for Part A, MCS for Part B and VMS for DME, and the same idea can carry a different name in each, such as the adjustment code.",
+     "Each claim type runs on a **shared system**: FISS for hospitals and other institutions, MCS for doctors and VMS for DME, and the same idea can carry a different name in each, such as the adjustment code.",
      "The **CWF** keeps each person's master record on one of nine host databases and checks every claim for entitlement, deductible and benefit days, **Medicare Secondary Payer** records and conflicts with other claims before it can be paid.",
      "Its reply carries a **disposition code** (01 accepted, 02 adjusted then accepted, ER, UR or CR rejected, 50 to 56 not in file) and **trailers** that hold error codes or corrected figures.",
      "The CWF works in the order claims arrive, and an **unsolicited response** can cancel or adjust a paid claim days or months later."
@@ -874,7 +874,7 @@ window.GUIDE = (window.GUIDE || []).concat([
    {
     "title": "CMS: Privacy impact assessment, Fiscal Intermediary Shared System (authorized 2025-02-19)",
     "url": "https://security.cms.gov/pia/fiscal-intermediary-shared-system",
-    "why": "FISS processes Part A claims and works directly with the CWF"
+    "why": "FISS processes institutional claims and works directly with the CWF"
    },
    {
     "title": "CMS: Privacy impact assessment, Multi-Carrier System (authorized 2025-02-19)",
@@ -1236,6 +1236,11 @@ window.GUIDE = (window.GUIDE || []).concat([
     "title": "CMS: NADAC methodology (2024-12 (effective December 2024))",
     "url": "https://www.medicaid.gov/medicaid-chip-program-information/by-topics/prescription-drugs/ful-nadac-downloads/nadacmethodology.pdf",
     "why": "how a NADAC effective date carries forward or changes, and the history of AWP as an inflated benchmark"
+   },
+   {
+    "title": "data.medicaid.gov: NADAC 2026 price file (as of 2026-12-23)",
+    "url": "https://data.medicaid.gov/api/1/datastore/query/fbb83258-11c7-47f5-8b18-5f8e79f7e704/0",
+    "why": "weekly rows repeat the same price and effective date for one NDC"
    }
   ]
  },
@@ -1270,7 +1275,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "part": "points",
     "h": "Key points",
     "ul": [
-     "A PBM pays a pharmacy an **ingredient cost plus a dispensing fee**, minus the member's copay, and for generics the ingredient cost often comes from its own **maximum allowable cost (MAC) list**.",
+     "A PBM pays a pharmacy an **ingredient cost plus a dispensing fee**, minus the member's copay, and for generics the ingredient cost often comes from its own **maximum allowable cost list**.",
      "A **formulary** is the list of covered drugs, grouped into **tiers** with different cost sharing.",
      "**Spread pricing** means the PBM bills the plan more than it pays the pharmacy and keeps the difference; **pass-through** means the plan pays what the pharmacy got, plus a stated fee.",
      "**Manufacturer rebates** are paid by drug makers after the sale, mostly for formulary placement; the contract says how much reaches the plan, and the member's cost sharing is often based on the list price.",
@@ -1289,7 +1294,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "h": "Follow-up questions",
     "ul": [
      "**Who are the biggest PBMs?** Caremark, Express Scripts and Optum Rx, the three in the FTC's insulin case; the FTC found they handled nearly 80% of about 6.6 billion US prescriptions in 2023.",
-     "**What is a MAC list?** A PBM's own list of the most it pays for each drug, mainly generics; the Supreme Court described MAC lists in Rutledge v. Pharmaceutical Care Management Association (December 10, 2020).",
+     "**What is a maximum allowable cost list (\"mac list\")?** A PBM's own list of the most it pays for each drug, mainly generics; the Supreme Court described such lists in Rutledge v. Pharmaceutical Care Management Association (December 10, 2020).",
      "**What does the 2026 federal law change for employer plans?** Disclosure of PBMs' direct and indirect pay, in force since February 3, 2026, and pass-through of rebates and fees from plan years starting on or after August 3, 2028.",
      "**What changes in Medicare Part D?** From contract year 2028, PBMs in Part D get only bona fide service fees: flat dollar amounts at fair market value, not tied to drug prices, rebates or formulary placement.",
      "**How does a drug discount card relate to a PBM?** The card's prices come from a PBM's pharmacy deals: Optum Perks draws on Optum Rx; see Health plans, networks and the numbers behind them."
@@ -1328,7 +1333,7 @@ window.GUIDE = (window.GUIDE || []).concat([
    },
    {
     "part": "deep",
-    "p": "**The pharmacy network and how a pharmacy is paid.** The PBM contracts with pharmacies, and members pay less at pharmacies in its network. On each claim it pays an **ingredient cost** plus a **dispensing fee**, and the NCPDP reply shows them as Ingredient Cost Paid (field 506-F6) and Dispensing Fee Paid (field 507-F7). For generics, the ingredient cost often comes from the PBM's own **maximum allowable cost (MAC) list**, which need not match what the pharmacy paid its wholesaler. Medicaid's rule uses the same two parts in public: for brand drugs, a state's payments may not be more than the lower of the actual acquisition cost plus a professional dispensing fee, or the pharmacy's usual and customary charge (42 CFR 447.512), and states may use NADAC as that acquisition cost.",
+    "p": "**The pharmacy network and how a pharmacy is paid.** The PBM contracts with pharmacies, and members pay less at pharmacies in its network. On each claim it pays an **ingredient cost** plus a **dispensing fee**, and the NCPDP reply shows them as Ingredient Cost Paid (field 506-F6) and Dispensing Fee Paid (field 507-F7). For generics, the ingredient cost often comes from the PBM's own **maximum allowable cost list**, which need not match what the pharmacy paid its wholesaler. Medicaid's rule uses the same two parts in public: for brand drugs, a state's payments may not be more than the lower of the actual acquisition cost plus a professional dispensing fee, or the pharmacy's usual and customary charge (42 CFR 447.512), and states may use NADAC as that acquisition cost.",
     "tier": "less"
    },
    {
@@ -1353,7 +1358,7 @@ window.GUIDE = (window.GUIDE || []).concat([
    },
    {
     "part": "deep",
-    "p": "**States and courts, as of December 2026.** Arkansas Act 624 of 2025 would have barred PBMs from holding pharmacy permits in the state from January 1, 2026. A federal court blocked it with a preliminary injunction on July 28, 2025, finding the PBMs likely to win on the Commerce Clause and on preemption by TRICARE, the military health program's law. Employees have also sued their employers under ERISA over drug costs. An employee's suit against Johnson & Johnson (filed February 5, 2024) ended in a judgment on January 12, 2026 after two rulings on motions to dismiss, and was appealed on January 16, 2026. A similar suit against Wells Fargo was dismissed for lack of standing and was on appeal in the Eighth Circuit, with briefing still going on in October 2026.",
+    "p": "**States and courts, as of December 2026.** Arkansas Act 624 of 2025 would have barred PBMs from holding pharmacy permits in the state from January 1, 2026. A federal court blocked it with a preliminary injunction on July 28, 2025, finding the PBMs likely to win on the Commerce Clause and on preemption by TRICARE, the military health program's law. The state's appeal was still pending in July 2026, and I found no ruling since. Employees have also sued their employers under ERISA over drug costs. An employee's suit against Johnson & Johnson (filed February 5, 2024) ended in a judgment on January 12, 2026 after two rulings on motions to dismiss, and was appealed on January 16, 2026. A similar suit against Wells Fargo was dismissed for lack of standing and was on appeal in the Eighth Circuit, with briefing still going on in October 2026.",
     "tier": "less"
    },
    {
@@ -1377,7 +1382,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "h": "Deep dive: how it works, step by step",
     "ol": [
      "The member hands over a prescription and the plan's card. The pharmacy sends an NCPDP claim (B1) to the PBM that the card names; two numbers on the card, the BIN and the PCN, route it there.",
-     "The PBM checks eligibility and the formulary rules (tier, prior authorization, step therapy, quantity limits), then prices the claim: an ingredient cost (a MAC price for a generic, or a contract price for a brand) plus the dispensing fee.",
+     "The PBM checks eligibility and the formulary rules (tier, prior authorization, step therapy, quantity limits), then prices the claim: an ingredient cost (a maximum allowable cost for a generic, or a contract price for a brand) plus the dispensing fee.",
      "It replies in seconds with what the member pays and what it pays the pharmacy. The pharmacy collects the copay.",
      "Later, the PBM bills the plan for its claims at the contract price. Under spread pricing that price can be higher than what the pharmacy got; under pass-through it equals it, and the PBM charges a stated admin fee.",
      "After the sale, the PBM collects rebates from drug makers on those claims and passes the plan's share back as the plan's contract says.",
@@ -1388,7 +1393,7 @@ window.GUIDE = (window.GUIDE || []).concat([
    {
     "part": "deep",
     "h": "Deep dive: a worked example, one generic fill under spread pricing and pass-through",
-    "p": "Made-up contract numbers for one generic fill. The PBM pays the pharmacy a $6.00 ingredient cost (its MAC price) plus a $1.50 dispensing fee, $7.50 in all. The member pays a $5.00 copay. Under the spread contract, the PBM bills the plan $14.00 for the claim. Under the pass-through contract, it bills the $7.50 the pharmacy got plus a $2.00 admin fee.",
+    "p": "Made-up contract numbers for one generic fill. The PBM pays the pharmacy a $6.00 ingredient cost (its maximum allowable cost) plus a $1.50 dispensing fee, $7.50 in all. The member pays a $5.00 copay. Under the spread contract, the PBM bills the plan $14.00 for the claim. Under the pass-through contract, it bills the $7.50 the pharmacy got plus a $2.00 admin fee.",
     "tier": "less"
    },
    {
@@ -1479,7 +1484,7 @@ window.GUIDE = (window.GUIDE || []).concat([
    {
     "title": "Rutledge v. Pharmaceutical Care Management Association (Cornell LII) (2020-12-10)",
     "url": "https://www.law.cornell.edu/supremecourt/text/18-540",
-    "why": "how a pharmacy, a PBM and a plan pay each other, and what MAC lists are"
+    "why": "how a pharmacy, a PBM and a plan pay each other, and what maximum allowable cost lists are"
    },
    {
     "title": "42 CFR 447.512, Medicaid drug payment limits (govinfo, 2025 edition) (2025-10-01)",
@@ -1565,6 +1570,11 @@ window.GUIDE = (window.GUIDE || []).concat([
     "title": "Evio: Solutions (as of 2026-12-23)",
     "url": "https://www.evio.com/solutions",
     "why": "Evio's contracts with drug makers and its reporting on rebates, warranties and outcome-based payments"
+   },
+   {
+    "title": "Mintz (a law firm): State regulation of PBMs subject to robust legal challenges (2026-07-07, read as a search extract on 2026-12-23)",
+    "url": "https://www.mintz.com/insights-center/viewpoints/2146/2026-07-07-state-regulation-pbms-subject-robust-legal-challenges",
+    "why": "The Eighth Circuit appeal on Act 624 listed as pending"
    }
   ]
  },
@@ -1931,6 +1941,11 @@ window.GUIDE = (window.GUIDE || []).concat([
     "title": "29 CFR 2590.715-2719, claims and appeals rules (govinfo, 2025 edition) (2025-07-01)",
     "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title29-vol9/xml/CFR-2025-title29-vol9-sec2590-715-2719.xml",
     "why": "a denial notice must identify the claim and give the denial code and its meaning, with diagnosis and treatment codes on request"
+   },
+   {
+    "title": "CMS: FY 2027 IPPS final rule and correction notice, Table 5 (file dated 2026-09-23, read 2026-12-23)",
+    "url": "https://www.cms.gov/files/zip/fy2027-ipps-fr-table-5.zip",
+    "why": "relative weights of 1.2685 for DRG 291 and 0.5462 for DRG 293 in the correction notice table"
    }
   ]
  },
@@ -2217,6 +2232,11 @@ window.GUIDE = (window.GUIDE || []).concat([
     "title": "ResDAC (a CMS contractor): CMS cell size suppression policy (2024-01-26, read 2026-12-23)",
     "url": "https://resdac.org/articles/cms-cell-size-suppression-policy",
     "why": "CMS data users may not report any cell from 1 to 10, or one that can be worked out from other cells."
+   },
+   {
+    "title": "Labor Department, Federal Register: PBM fee disclosure final rule (2026-11-02, read 2026-12-23)",
+    "url": "https://www.govinfo.gov/content/pkg/FR-2026-11-02/html/2026-22306.htm",
+    "why": "Since February 3, 2026 the disclosure duty in ERISA section 408(b)(2)(B) covers more plan vendors, such as TPAs, PBMs and disease management programs."
    }
   ]
  },
@@ -2439,7 +2459,7 @@ window.GUIDE = (window.GUIDE || []).concat([
    {
     "title": "GoodRx Holdings: Form 10-K for 2025 (2026-02-26, read 2026-12-23)",
     "url": "https://www.sec.gov/Archives/edgar/data/1809519/000180951926000031/gdrx-20251231.htm",
-    "why": "PBM contracts pay a percentage of the fees PBMs charge pharmacies or a fixed fee per transaction; revenue is recognized when a prescription is filled with a GoodRx code; the MAC definition and quarterly values; $544.0 million of prescription transactions revenue in 2025 against $577.5 million in 2024; most use is for generics."
+    "why": "PBM contracts pay a percentage of the fees PBMs charge pharmacies or a fixed fee per transaction; revenue is recognized when a prescription is filled with a GoodRx code; the Monthly Active Consumers definition and quarterly values; $544.0 million of prescription transactions revenue in 2025 against $577.5 million in 2024; most use is for generics."
    },
    {
     "title": "GovInfo: Public Law 115-263, Patient Right to Know Drug Prices Act (2018-10-10, read 2026-12-23)",
@@ -2480,7 +2500,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "**Network adequacy**: in Medicare Advantage, each of 29 provider and 14 facility types has a maximum time and distance and a minimum count, set for five **county types** (large metro, metro, micro, rural and CEAC, counties with extreme access considerations).",
      "**Time and distance**: primary care in a metro county is 15 minutes or 10 miles, and at least 90% of beneficiaries in large metro and metro counties, 85% elsewhere, must be within the limit.",
      "**Minimum number**: for provider types and acute hospitals, a ratio per 1,000 times the beneficiaries to cover, divided by 1,000 and rounded up; every other facility type needs 1.",
-     "A **provider directory** must be verified at least every 90 days under the No Surprises Act, and a member who relied on a wrong in-network listing pays only in-network cost sharing.",
+     "A commercial plan's **provider directory** must be verified at least every 90 days under the No Surprises Act, and a member who relied on a wrong in-network listing pays only in-network cost sharing.",
      "Provider data starts with the **NPI** in **NPPES**, plus a **taxonomy code** for the specialty; in CMS's 2018 directory review, 48.74% of listed locations had at least one error."
     ],
     "tier": "more"
@@ -2586,7 +2606,7 @@ window.GUIDE = (window.GUIDE || []).concat([
    {
     "part": "deep",
     "h": "Deep dive: a worked example, the minimum count and the 90% bar in one county",
-    "p": "A metro county has 40,000 Medicare beneficiaries. Suppose CMS's base population ratio for metro counties this year is 0.10 (a made-up value; CMS sets the real one each year). The plan must be ready to cover 40,000 × 0.10 = 4,000 members.",
+    "p": "A metro county has 40,000 Medicare beneficiaries. Suppose CMS's base population ratio for metro counties this year is 0.10 (a made-up value; CMS sets the real one each year). The plan must be ready to cover 40,000 × 0.10 = 4,000 beneficiaries.",
     "tier": "less"
    },
    {
@@ -2671,7 +2691,7 @@ window.GUIDE = (window.GUIDE || []).concat([
    {
     "title": "eCFR: 45 CFR 156.230, network adequacy standards (marketplace plans) (as of 2026-12-15)",
     "url": "https://www.ecfr.gov/current/title-45/section-156.230",
-    "why": "Time and distance standards from plan years starting in 2023, wait time standards from 2025, and directories that show providers not accepting new patients."
+    "why": "Time and distance standards from plan years starting in 2023, wait time standards from 2025, the exception for states with an effective review program, and directories that show providers not accepting new patients."
    },
    {
     "title": "eCFR: 42 CFR 438.68, network adequacy standards (Medicaid managed care) (as of 2026-12-15)",
@@ -2719,7 +2739,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "why": "Monthly full file (version 2, December 14, 2026), weekly updates, deactivation files; version 1 not supported since March 3, 2026."
    },
    {
-    "title": "NUCC: Health Care Provider Taxonomy code set (version 26.1, released 2026-07-01, read 2026-12-23)",
+    "title": "NUCC: Health Care Provider Taxonomy code set (version 26.1, released 2026-07-01, effective 2026-10-01, read 2026-12-23)",
     "url": "https://www.nucc.org/index.php/code-sets-mainmenu-41/provider-taxonomy-mainmenu-40",
     "why": "10-character codes in three levels, used in HIPAA transactions and the NPI application; 207Q00000X is Family Medicine."
    },
@@ -2737,6 +2757,16 @@ window.GUIDE = (window.GUIDE || []).concat([
     "title": "Quest Analytics: QES Accuracy (undated, read 2026-12-23)",
     "url": "https://questanalytics.com/how-we-help/qes/accuracy/",
     "why": "Outreach, attestations and machine learning; a 90-day rolling outreach schedule; claims activity to find ghost providers; confidence scores for a practitioner's location."
+   },
+   {
+    "title": "Congress.gov: Public Law 119-75, Consolidated Appropriations Act, 2026, section 6220 (2026-02-03, read 2026-12-23)",
+    "url": "https://www.congress.gov/119/plaws/publ75/PLAW-119publ75.htm",
+    "why": "From plan year 2028, network Medicare Advantage plans verify directory entries every 90 days, hospitals at least yearly, and remove departed providers within 5 business days."
+   },
+   {
+    "title": "CMS: Medicare Managed Care Manual, Chapter 4, section 110.2.2 (read 2026-12-23)",
+    "url": "https://www.cms.gov/Regulations-and-Guidance/Guidance/Manuals/Downloads/mc86c04.pdf",
+    "why": "CMS asks Medicare Advantage plans to contact providers each quarter to keep directories right."
    }
   ]
  },
@@ -2989,6 +3019,11 @@ window.GUIDE = (window.GUIDE || []).concat([
     "title": "UnitedHealth Group: Form 10-K for 2025 (auditor's report dated 2026-03-02, read 2026-12-23)",
     "url": "https://www.unitedhealthgroup.com/content/dam/UHG/PDF/investors/2025/UNH-Q4-2025-Form-10-K.pdf",
     "why": "Optum Financial with Optum Bank: nearly 26 million consumer accounts and more than $27 billion under management at December 31, 2025; it charges fees and earns investment and interest income; $13.9 billion of HSA deposits; moved to Optum Insight on January 1, 2026."
+   },
+   {
+    "title": "IRS: Rev. Proc. 2026-35 (2027 inflation adjustments) (2026, read 2026-12-23)",
+    "url": "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf",
+    "why": "2027 health FSA limit of $3,500 and carryover of up to $700."
    }
   ]
  },
@@ -3021,7 +3056,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "ul": [
      "**Census**: how many residents are in the building on a day; CMS counts a resident from the entry date until a discharge or death record, or until 150 days pass with no assessment.",
      "**MDS 3.0** (Minimum Data Set): the federal resident assessment, required for every resident in a Medicare- or Medicaid-certified bed whatever the payer, and sent to CMS's iQIES system.",
-     "Deadlines run from the **assessment reference date (ARD)**, the last day of the look-back period: most assessments are completed within 14 days of the ARD and submitted within 14 days after that, and quarterly ones are at most 92 days apart.",
+     "Deadlines run from the **assessment reference date (ARD)**, the last day of the look-back period: most assessments are completed within 14 days of the ARD and submitted within 14 days after that (comprehensive ones, after the care plan date), and quarterly ones are at most 92 days apart.",
      "**PDPM** (since October 1, 2019): the 5-Day assessment, with its ARD on day 1 to 8 of the Part A stay, puts the patient in groups for PT, OT, SLP, nursing and NTA (non-therapy ancillaries), plus a non-case-mix part.",
      "The **HIPPS code** on the claim has five characters: the PT/OT, SLP, nursing and NTA groups, then the assessment type; late days bill the default code ZZZZZ."
     ],
@@ -3287,7 +3322,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "part": "points",
     "h": "Key points",
     "ul": [
-     "**Third-party fraud** uses an identity that isn't the applicant's: **identity theft** uses a real person's whole identity, and a **synthetic identity** is a name, date of birth and Social Security number (SSN) that don't all belong to one real person, in SentiLink's definition.",
+     "**Third-party fraud** uses an identity that isn't the applicant's, as in **identity theft**. A **synthetic identity**, a name, date of birth and Social Security number (SSN) that don't all belong to one real person, can be either kind, and most are first-party (SentiLink).",
      "**First-party fraud** uses the applicant's own identity with false details or no plan to repay, as in a **bust-out**, which builds a good record and then maxes out every line.",
      "Each kind leaves a different trace: identity theft in a phone, email or IP address that isn't the victim's, a synthetic identity in an SSN that doesn't fit the name and date of birth, and first-party fraud in later payments.",
      "**Account takeover** comes after onboarding: someone else takes control of a real customer's account, so look for a new phone, email or device followed by a fast payout.",
@@ -3486,7 +3521,7 @@ window.GUIDE = (window.GUIDE || []).concat([
    {
     "title": "SentiLink: The SentiLink Fraud Report, Identity Fraud Rates and Trends, 1H 2026 (2026-08-17 (file date))",
     "url": "https://insight.sentilink.com/hubfs/Collateral/SentiLink_Fraud_Report_1H_2026.pdf",
-    "why": "Mean rates 6.12%, 0.62% and 2.00%; more than 170 million applications; rates are high-risk attempts; top identity theft and synthetic signals; 93% first-party synthetic; definitions; residential proxies; no extra risk with ITINs."
+    "why": "Mean rates 6.12%, 0.62% and 2.00%; more than 170 million applications; rates are estimated attempts; top identity theft and synthetic signals; 93% first-party synthetic; definitions; residential proxies; no extra risk with ITINs."
    },
    {
     "title": "SentiLink: First-party fraud: what is it and how do you stop it? (2026-09-14 (byline))",
@@ -3629,7 +3664,7 @@ window.GUIDE = (window.GUIDE || []).concat([
    },
    {
     "part": "deep",
-    "p": "**eCBSV** (electronic Consent Based Social Security Number Verification) is the Social Security Administration's (SSA's) service for financial institutions and the companies that run checks for them. It answers yes or no on whether a name, date of birth and SSN match SSA's records, and flags a death record. It needs the person's written consent, by wet or electronic signature, which the user keeps for 5 years. SSA prices it by annual tier, from $5,100 for up to 10,000 checks to $5,878,125 for up to 200 million; that schedule took effect April 7, 2025, and SSA kept it for fiscal year 2026. An answer of no also says which elements don't match (SSA notice, March 2026).",
+    "p": "**eCBSV** (electronic Consent Based Social Security Number Verification) is the Social Security Administration's (SSA's) service for financial institutions and the companies that run checks for them. It answers yes or no on whether a name, date of birth and SSN match SSA's records, and flags a death record. It needs the person's written consent, by wet or electronic signature, which the user keeps for 5 years. SSA prices it by annual tier, from $5,100 for up to 10,000 checks to $5,878,125 for up to 200 million; that schedule took effect April 7, 2025, and SSA kept it for fiscal year 2026 (no newer schedule found as of December 2026). An answer of no also says which elements don't match (SSA notice, March 2026).",
     "tier": "less"
    },
    {
@@ -4441,7 +4476,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "part": "short",
     "h": "Short answer",
     "ask": "What do KS and Gini tell you about a fraud score, and what do they hide?",
-    "p": "KS is the largest gap, in percentage points, between the cumulative shares of frauds and of goods down the score. AUC is the chance a random fraud scores riskier than a random good one, and the Gini coefficient is 2 x AUC - 1, from 0 random to 1 perfect. But they say little about the top 1 percent, where the client sets its cutoff, so I show capture at the client's review rate beside them.",
+    "p": "KS is the largest gap, in percentage points, between the cumulative shares of frauds and of goods down the score. AUC is the chance a random fraud scores riskier than a random good one, and the Gini coefficient is 2 x AUC - 1, from 0 random to 1 perfect. They say little about the top 1 percent, where the client sets its cutoff, so I show capture at the client's review rate beside them.",
     "tier": "more"
    },
    {
@@ -5467,6 +5502,11 @@ window.GUIDE = (window.GUIDE || []).concat([
     "title": "PCAOB: AS 2201, Appendix B, use of service organizations (as of 2026-12-23)",
     "url": "https://pcaobus.org/oversight/standards/auditing-standards/details/AS2201",
     "why": "a SOX auditor can use a service auditor's report on controls and their operating effectiveness, and must weigh the time between the report and the assessment date"
+   },
+   {
+    "title": "AICPA: Illustrative SOC 3 report (read 2026-12-23)",
+    "url": "https://www.aicpa-cima.com/resources/download/illustrative-soc-3-r-report",
+    "why": "A SOC 3 holds the assertion, the system boundaries, the commitments and the opinion, and no test results are listed."
    }
   ]
  },
@@ -5753,7 +5793,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "**FINRA Rule 3110(b)(4)**: written procedures for a registered principal to review incoming and outgoing correspondence and internal communications, evidenced in writing, where risk-based review is allowed but merely opening a message is not a review.",
      "**CFTC Rule 1.35**: futures commission merchants, retail foreign exchange dealers and introducing brokers with more than $5 million in gross revenue over the past 3 years keep the oral and written communications that lead to a trade, and Rule 1.31 keeps oral records at least 1 year and most others at least 5.",
      "**Off-channel communications**: from fiscal year 2022 the SEC brought 95 cases with $2.3 billion in penalties, and on December 10, 2026 it proposed a safe harbor, not adopted as of December 2026, for firms with reasonably designed policies to detect and prevent such messages.",
-     "**Legal hold** stops normal deletion for records tied to a lawsuit or investigation, and **eDiscovery** finds, reviews and produces them, in the form ordinarily kept or a reasonably usable form (Federal Rule of Civil Procedure 34)."
+     "**Legal hold** stops normal deletion for records tied to a lawsuit or investigation, and **eDiscovery** finds, reviews and produces them, by default in the form ordinarily kept or a reasonably usable form (Federal Rule of Civil Procedure 34)."
     ],
     "tier": "more"
    },
@@ -5837,7 +5877,7 @@ window.GUIDE = (window.GUIDE || []).concat([
    },
    {
     "part": "deep",
-    "p": "**Legal hold and eDiscovery.** A **legal hold** (litigation hold) is a notice from the legal team that stops deletion of records linked to a lawsuit, investigation or audit, overriding the retention schedule until it is lifted. Under Federal Rule of Civil Procedure 37(e), if electronically stored information that should have been preserved for litigation is lost because a party did not take reasonable steps, a court may order measures to cure the harm, and if the party meant to deprive the other side, it may presume the information was unfavorable or even end the case. **eDiscovery** is finding, holding, reviewing and producing that information; Rule 34 lets the other side request it, in the form ordinarily kept or a reasonably usable form.",
+    "p": "**Legal hold and eDiscovery.** A **legal hold** (litigation hold) is a notice from the legal team that stops deletion of records linked to a lawsuit, investigation or audit, overriding the retention schedule until it is lifted. Under Federal Rule of Civil Procedure 37(e), if electronically stored information that should have been preserved for litigation is lost because a party did not take reasonable steps, a court may order measures to cure the harm, and if the party meant to deprive the other side, it may presume the information was unfavorable or even end the case. **eDiscovery** is finding, holding, reviewing and producing that information; Rule 34 lets the other side request it, by default in the form ordinarily kept or a reasonably usable form.",
     "tier": "less"
    },
    {
@@ -5943,7 +5983,7 @@ window.GUIDE = (window.GUIDE || []).concat([
    {
     "title": "Cornell LII: 17 CFR 240.17a-4, Records to be preserved by certain exchange members, brokers and dealers (as of 2026-12-23)",
     "url": "https://www.law.cornell.edu/cfr/text/17/240.17a-4",
-    "why": "(b)(4) communications for 3 years, the first 2 easily accessible; (f) audit trail or WORM, automatic verification, backup, export; (j) prompt production"
+    "why": "(b)(4) communications for 3 years, the first 2 easily accessible; (f) audit trail or WORM, automatic verification, backup or other redundancy, export; (j) prompt production"
    },
    {
     "title": "SEC: press release 2022-187, amendments to modernize how broker-dealers preserve electronic records (2022-10-12)",
@@ -6054,6 +6094,11 @@ window.GUIDE = (window.GUIDE || []).concat([
     "title": "NICE: press release, NICE Actimize launches ARCHIVE-X (2024-03-05)",
     "url": "https://www.nice.com/press-releases/nice-actimize-launches-archivex-a-comprehensive-communications-archiving-and-records-management",
     "why": "more than 100 communication types, WORM-compliant archiving, retention limits per type, 99.99% availability SLA"
+   },
+   {
+    "title": "Federal Register: Off-Channel Communications Safe Harbor, proposed rule (2026-12-14, read 2026-12-23)",
+    "url": "https://www.federalregister.gov/documents/2026/12/14/2026-25395/off-channel-communications-safe-harbor-for-investment-advisers-broker-dealers-security-based-swap",
+    "why": "The policies must at least call for a list of approved platforms, keeping what is detected, and training every year."
    }
   ]
  },
@@ -6127,7 +6172,7 @@ window.GUIDE = (window.GUIDE || []).concat([
    {
     "part": "trap",
     "h": "Trap",
-    "trap": "Mixing up compensating controls and the customized approach. A compensating control needs a documented constraint; the customized approach needs none but must meet the objective, and the two can't be combined on the same systems, though one requirement may use each for different systems.",
+    "trap": "Mixing up compensating controls and the customized approach. A compensating control needs a documented constraint; the customized approach needs none but must meet the objective. One requirement may use both, but only on different systems.",
     "tier": "more"
    },
    {
@@ -6294,7 +6339,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "why": "The six goals and 12 requirements; wording and frequency of 6.3.3, 7.2.4, 8.4.2, 10.5.1, 11.3.1, 11.3.2, 11.4.2, 11.4.3, 11.4.5, 12.5.2 and 12.10.2; items that were best practice until March 31, 2025."
    },
    {
-    "title": "PCI SSC: SAQ A, v4.0 (2022-04, read 2026-12-23)",
+    "title": "PCI SSC: SAQ A, v4.0 (2022-04, since replaced, read 2026-12-23)",
     "url": "https://listings.pcisecuritystandards.org/documents/PCI-DSS-v4-0-SAQ-A.pdf",
     "why": "Who SAQ A is for, the completion steps, the testing methods, the compensating control worksheet, and that SAQs cannot document the customized approach."
    },
@@ -6312,6 +6357,16 @@ window.GUIDE = (window.GUIDE || []).concat([
     "title": "Visa: Validation of compliance (as of 2026-12-23)",
     "url": "https://caribbean.visa.com/run-your-business/small-business/information-security/compliance-validation.html",
     "why": "Visa merchant levels 1 to 4 and service provider levels 1 and 2, with what each must file."
+   },
+   {
+    "title": "PCI SSC: Summary of changes from PCI DSS v4.0 to v4.0.1 (copy at Western University, read 2026-12-23)",
+    "url": "https://commerce.uwo.ca/documentation/PCI-DSS-v4-0-to-v4-0-1-Summary-of-Changes-r1-1.pdf",
+    "why": "8.4.2 covers non-console access and leaves out accounts that use only phishing-resistant factors."
+   },
+   {
+    "title": "PCI SSC blog: Important updates for merchants validating to SAQ A (2025-01, read 2026-12-23)",
+    "url": "https://blog.pcisecuritystandards.org/important-updates-announced-for-merchants-validating-to-self-assessment-questionnaire-a",
+    "why": "The January 2025 SAQ A took effect on March 31, 2025."
    }
   ]
  },
@@ -6337,7 +6392,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "part": "short",
     "h": "Short answer",
     "ask": "What is HITRUST, and why do health tech customers ask for it?",
-    "p": "HITRUST is a private company whose framework, the HITRUST CSF, combines over 60 standards and laws, such as HIPAA, into one set of requirements. Its e1 (43 foundational controls) and i1 (182 requirements) last one year; the r2, tailored to your risks, lasts two years. An approved External Assessor tests the evidence and HITRUST's quality team re-performs part of that work. Buyers want it because one tested report answers much of a hospital's security review.",
+    "p": "HITRUST is a private company whose framework, the HITRUST CSF, combines over 60 standards and laws, such as HIPAA, into one set of requirements. Its e1 (44 requirements) and i1 (182) last one year; the r2, tailored to your risks, lasts two years. An approved External Assessor tests the evidence and HITRUST's quality team re-performs part of that work. Buyers want it because one tested report answers much of a hospital's security review.",
     "tier": "more"
    },
    {
@@ -6412,7 +6467,7 @@ window.GUIDE = (window.GUIDE || []).concat([
    {
     "part": "deep",
     "h": "Deep dive: why the job needs it",
-    "p": "TherapyNotes holds a HITRUST certification for its platform and, since April 2026, the AI Security certification for TherapyFuel. A cloud engineer's backups, patches and access changes become evidence (TherapyNotes card).",
+    "p": "TherapyNotes holds a HITRUST certification for its platform and, since April 2026, the AI Security certification for TherapyFuel. Its help center says the platform holds the r2 (seen only in a search extract, so confirm it before you say it). A cloud engineer's backups, patches and access changes become evidence (TherapyNotes card).",
     "tier": "less"
    },
    {
@@ -6528,7 +6583,7 @@ window.GUIDE = (window.GUIDE || []).concat([
    {
     "title": "HITRUST: Assessments and certifications (as of 2026-12-23)",
     "url": "https://hitrustalliance.net/assessments-and-certifications",
-    "why": "e1 with 43 foundational controls and i1 with 182 requirements, each valid one year; r2 valid two years; AI Security certification on its own or paired."
+    "why": "e1 with 43 foundational controls (44 since v11.9) and i1 with 182 requirements, each valid one year; r2 valid two years; AI Security certification on its own or paired."
    },
    {
     "title": "HITRUST: r2 certification (as of 2026-12-23)",
@@ -6559,6 +6614,11 @@ window.GUIDE = (window.GUIDE || []).concat([
     "title": "TherapyNotes blog: HITRUST AI Security certification for TherapyFuel (2026-04-23, read 2026-12-23)",
     "url": "https://blog.therapynotes.com/therapynotes-achieves-hitrust-ai-security-certification-for-therapyfuel",
     "why": "The AI Security certification for TherapyFuel, separate from the platform's existing HITRUST certification."
+   },
+   {
+    "title": "HITRUST: advisory HAA 2026-005, CSF v11.9.0 release (2026-09-24, read 2026-12-23)",
+    "url": "https://hitrustalliance.net/advisories/haa-2026-005-csf-version-11.9.0-release",
+    "why": "The e1 baseline has 44 requirement statements in v11.9 and the i1 stays at 182."
    }
   ]
  },
@@ -6659,7 +6719,7 @@ window.GUIDE = (window.GUIDE || []).concat([
    },
    {
     "part": "deep",
-    "p": "On paper, Phase 2 was to start on November 10, 2026, making a C3PAO certificate a condition of award for many contracts, with Phase 3 a year later and full use from November 10, 2028. On July 13, 2026 the department suspended Phase 2 at once and set up a reform task force. Class Deviation 2026-O0025, Revision 3 (September 3, 2026) tells contracting officers to remove or revise the suspended requirements in new and existing contracts. As of December 2026, the DoD CIO's CMMC page says the program is paused in Phase 1 and may require only self-assessments at two levels, and no restart date has been announced.",
+    "p": "On paper, Phase 2 was to start on November 10, 2026, making a C3PAO certificate a condition of award for many contracts, with Phase 3 a year later and full use from November 10, 2028. On July 13, 2026 the department suspended Phase 2 at once and set up a reform task force. Class Deviation 2026-O0025, Revision 3 (September 3, 2026) tells contracting officers to remove or revise the suspended requirements in new and existing contracts. As of December 2026 the program is paused in Phase 1, so contracts may require only self-assessments at two levels. I found no restart date, so check the DoD CIO's CMMC page before an interview.",
     "tier": "less"
    },
    {
@@ -6952,7 +7012,7 @@ window.GUIDE = (window.GUIDE || []).concat([
    {
     "part": "deep",
     "h": "Deep dive: a worked example, sorting what a support case contains",
-    "p": "An agency user on a Moderate (Class C) offering opens a case with four attachments. Sort each one before it goes anywhere.",
+    "p": "An agency user on a Class C (Moderate) offering opens a case with four attachments. Sort each one before it goes anywhere.",
     "tier": "less"
    },
    {
@@ -7043,7 +7103,7 @@ window.GUIDE = (window.GUIDE || []).concat([
    {
     "title": "FedRAMP: Minimum Assessment Scope (as of 2026-12-23)",
     "url": "https://www.fedramp.gov/2026/reference/minimum-assessment-scope/",
-    "why": "The boundary holds every resource likely to handle federal customer data, its metadata and data flows; third-party resources must be documented."
+    "why": "The boundary holds every resource likely to handle federal customer data or affect its security, its metadata and data flows; third-party resources must be documented."
    },
    {
     "title": "FedRAMP: FedRAMP at 15 (2026-12-09, read 2026-12-23)",
@@ -7069,6 +7129,11 @@ window.GUIDE = (window.GUIDE || []).concat([
     "title": "Acquisition.gov: TAR 1239.7203, DOT FedRAMP specific requirements (as of 2026-12-23)",
     "url": "https://www.acquisition.gov/tar/1239.7203-dot-fedramp-specific-requirements.",
     "why": "DOT cloud support personnel must be US persons with a NACI or higher investigation and DOT background checks."
+   },
+   {
+    "title": "FedRAMP: Certification classes, for agencies (as of 2026-12-23)",
+    "url": "https://www.fedramp.gov/2026/agencies/use/classes/",
+    "why": "Classes describe assurance information and are not one-for-one replacements for impact levels."
    }
   ]
  },
@@ -7441,7 +7506,7 @@ window.GUIDE = (window.GUIDE || []).concat([
    },
    {
     "part": "deep",
-    "p": "When EU or UK staff data leaves for another country, for example to a US parent company or a US-hosted AI model, it needs a transfer tool. The EU-US Data Privacy Framework (DPF), in force since July 10, 2023, covers US companies that certify to it; for HR data, the certification must say so and the company must agree to work with EU data protection authorities. The EU General Court upheld the DPF on September 3, 2025 (Latombe v Commission). An appeal (C-703/25 P) has been pending at the Court of Justice since October 31, 2025, with no ruling as of December 2026. The other common tool is the standard contractual clauses (SCCs) of June 4, 2021: fixed contract terms, plus a check that the receiving country's laws let the importer keep them. For UK data, the UK-US data bridge has covered certified US companies since October 12, 2023 (again, HR data must be named); otherwise the UK uses its International Data Transfer Agreement (IDTA) or its Addendum to the EU SCCs.",
+    "p": "When EU or UK staff data leaves for another country, for example to a US parent company or a US-hosted AI model, it needs a transfer tool. The EU-US Data Privacy Framework (DPF), in force since July 10, 2023, covers US companies that certify to it; for HR data, the certification must say so and the company must agree to work with EU data protection authorities. The EU General Court upheld the DPF on September 3, 2025 (Latombe v Commission). An appeal (C-703/25 P) has been pending at the Court of Justice since October 31, 2025, and I found no ruling as of December 2026. The other common tool is the standard contractual clauses (SCCs) of June 4, 2021: fixed contract terms, plus a check that the receiving country's laws let the importer keep them. For UK data, the UK-US data bridge has covered certified US companies since October 12, 2023 (again, HR data must be named); otherwise the UK uses its International Data Transfer Agreement (IDTA) or its Addendum to the EU SCCs.",
     "tier": "less"
    },
    {
@@ -7709,6 +7774,21 @@ window.GUIDE = (window.GUIDE || []).concat([
     "title": "EUR-Lex: Regulation (EU) 2026/1744, the Digital Omnibus on AI (2026-07-08 (in force 2026-07-27))",
     "url": "https://eur-lex.europa.eu/eli/reg/2026/1744/oj",
     "why": "High-risk duties for Annex III uses apply from 2027-12-02"
+   },
+   {
+    "title": "National Law Review: Illinois postpones proposed regulations on AI in employment (2026-06, read 2026-12-23)",
+    "url": "https://natlawreview.com/article/illinois-postpones-proposed-regulations-ai-employment",
+    "why": "The state withdrew and postponed its May proposal on June 2, 2026."
+   },
+   {
+    "title": "Bloomberg Government: Illinois releases revised proposal on AI hiring tool notices (2026-12-18, read 2026-12-23)",
+    "url": "https://news.bgov.com/daily-labor-report/illinois-releases-revised-proposal-on-ai-hiring-tool-notices",
+    "why": "The revised proposal in the Illinois Register of December 18, 2026; the text itself was not opened."
+   },
+   {
+    "title": "Colorado Attorney General: letter on the ADMT and chatbot rules (2026-12-11, read 2026-12-23)",
+    "url": "https://coag.gov/app/uploads/2026/12/2026.12.11-ADMT-Chatbot-Cover-Letter_.pdf",
+    "why": "Final rules for SB 26-189 filed; the office will not enforce for the first three months."
    }
   ]
  },
@@ -8042,6 +8122,11 @@ window.GUIDE = (window.GUIDE || []).concat([
     "title": "RVO Health: privacy notice (last updated 2025-08-27)",
     "url": "https://rvohealth.com/legal/privacy",
     "why": "A section on consumer health data; pixels, tags, web beacons and cookies; Global Privacy Control as an opt-out; the 2024 California request counts"
+   },
+   {
+    "title": "Nevada Legislature: NRS chapter 598, deceptive trade practices (as of 2026-12-23)",
+    "url": "https://www.leg.state.nv.us/NRS/NRS-598.html",
+    "why": "State officials and district attorneys can bring the actions."
    }
   ]
  }

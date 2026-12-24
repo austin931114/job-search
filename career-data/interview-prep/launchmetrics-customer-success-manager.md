@@ -19,7 +19,7 @@
 - The one thing to practice [inferred from JD]: a 10-minute account review for a beauty brand. Its goal (for example, a launch during a fashion week), its MIV by voice against two competitors, what moved and why, two recommendations, and where the client's own team is not yet using the data, with a training step for that.
 - Biggest gap: no customer success, media monitoring or brand data work (report 187). Honest answer: say so, then show the parts you have done: KPI dashboards built on your own pipelines, a 90% cut in support processing time, and numbers checked against their source.
 - Learn the words: MIV (Media Impact Value) is Launchmetrics' trademarked money value for each post, interaction or article, scored by its own AI models across five voices: celebrities, traditional media, influencers, partners and owned media (as of 2026-06-03; [8]). Share of voice is a brand's share of all the coverage in its group; earned media is coverage the brand did not pay for; a QBR is a quarterly business review; NRR is net revenue retention.
-- If pay comes up: no pay is posted for the pool or the London opening (as of 2026-12-22; [1], [3]); give the same number you gave on the form (see `private/status-cleanup-2026-12-23/pay-answers-by-employer.md`, which is not in git).
+- If pay comes up: no pay is posted for the pool or the London opening (as of 2026-12-22; [1], [3]); give the same number you gave on the form (see `private/career-profile/pay-answers-by-employer.md`, which is not in git).
 
 ## Interview steps, in order (More important)
 

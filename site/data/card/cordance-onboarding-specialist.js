@@ -66,7 +66,7 @@ window.CARD["cordance-onboarding-specialist"] = {
    "Corrected on 2026-12-23 (review): the question on your approach to customer success moved from step 2 to step 1, because two search summaries place it in the Boston candidate's only call, an HR interview; steps 2 and 3 are now marked inferred, since no report covers them for this role [candidate reports only].",
    "Not reported for any Cordance role: an online test, a take-home or a presentation.",
    "Hiring for the Aldrich team runs through Cordance's board: Aldrich's careers page says it has no openings, and Cordance's careers page gives no steps, only a link to its Greenhouse board and applicant notices (as of 2026-12-23) [inferred].",
-   "The form asks your salary expectations and whether you meet its employment requirements: work authorization, a pre-employment background check, and no contractual restrictions (as of 2026-12-23). On pay, give the same number you gave on the form (see `private/status-cleanup-2026-12-23/pay-answers-by-employer.md`, which is not in git).",
+   "The form asks your salary expectations and whether you meet its employment requirements: work authorization, a pre-employment background check, and no contractual restrictions (as of 2026-12-23). On pay, give the same number you gave on the form (see `private/career-profile/pay-answers-by-employer.md`, which is not in git).",
    "Posting check: still open on 2026-12-23 (posted 2026-12-17, requisition 406), no pay posted, unchanged since the evaluation.",
    "Both applications: the tracker shows this job and Customer Support Specialist (row 174), both for the Aldrich group, both applied 2026-12-23, so the same people may see both [inferred]. The evaluations rated this job the closer fit (report 195 against report 174). A true answer if asked: \"I applied to both because both teams serve the same distributors and product, and I'd like to work on it. Onboarding fits me better: most of my work has been turning requirements into a working system and moving data between systems. I'd still be glad to talk about support.\""
   ]
@@ -124,6 +124,13 @@ window.CARD["cordance-onboarding-specialist"] = {
   {
    "tier": "more",
    "ids": [
+    "ipaas"
+   ],
+   "why": "integrations and data mapping are named: the distributor web store and its ERP (contract prices, stock, web orders, ship-tos, punchout and PIM), and invoice payments with dunning."
+  },
+  {
+   "tier": "more",
+   "ids": [
     "crm-data"
    ],
    "why": "data imports are named; it shows a bulk load with a backup and a dry run."
@@ -176,6 +183,13 @@ window.CARD["cordance-onboarding-specialist"] = {
     "pm-agile"
    ],
    "why": "requirements gathering is named; it shows a requirement that can be tested, and its Jira part covers one of the preferred tools."
+  },
+  {
+   "tier": "more",
+   "ids": [
+    "pm-tools"
+   ],
+   "why": "Asana, Jira and Monday.com are the project tools the posting names; how the same work is set up in each."
   },
   {
    "tier": "more",
@@ -313,9 +327,6 @@ window.CARD["cordance-onboarding-specialist"] = {
   }
  ],
  "missing": [
-  "Distributor ecommerce tied to an ERP: a B2B web store that shows each buyer its own contract prices and live stock from the ERP, sends web orders into the ERP, and offers punchout and PIM product data. No match for punchout, PIM or B2B store, and the 3 hits for distributor are about other things; `products` covers ERP order-to-cash in SAP and NetSuite records, not the web store side.",
-  "Epicor Prophet 21, TrulinX and Acumatica, the three ERPs Aldrich integrates with: no match for any of them.",
-  "Online invoice payment portals: paying open invoices online, partial payments, automated dunning emails for past-due invoices, and posting payments back to the ERP. No match for dunning or an invoice portal.",
-  "Asana and Monday.com, two of the three project tools the posting names: no match (`worktools` covers Jira)."
+  "Epicor Prophet 21, TrulinX and Acumatica, the three ERPs Aldrich integrates with, narrowed on 2026-12-23: Integration platforms: iPaaS, managed ELT and system flows (`ipaas`) now names them and says what the web store syncs with them (prices, stock, ship-tos, orders and payments), but no subject shows any of them on its own screens."
  ]
 };

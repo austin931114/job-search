@@ -10,7 +10,6 @@ Files: `career-data/modes/_profile.md`, `_brief.md`, `_custom.md`, `career-data/
 
 **Hard limits kept (still Skip):**
 - Location: within about 25 miles of Aldie (Fairfax, Tysons, McLean, Vienna flagged as borderline), or fully remote US.
-- No US citizenship, clearance, polygraph or public trust requirement (this includes Microsoft CTJ-Poly roles).
 - No Senior, Staff, Principal or Director titles, and no base pay mostly above $150,000.
 - No new Amazon or AWS postings while the Support Engineer II assessment is open.
 - No low-pay remote-hands, cabling-only, field service or licensed electrical trade jobs.
@@ -144,6 +143,6 @@ Submitted (2):
 - 052 Loudoun County IT Technician (3.1, the owner sent the link)
 - 053 Leidos Growth Operations Analyst, Reston, VA (3.8, R-00199234, $89,700 to $162,150)
 
-Leidos was searched for the first time today. The site listed about 2,265 jobs, 521 of them marked as needing no clearance; 510 of those were checked by title and 30 were read. Two were kept: Growth Operations Analyst (submitted) and Buyer (R-00198648, a weak match, still in the pipeline). 20 of the 30 ask for citizenship, public trust or a clearance in the text even though the filter says "None". Leidos is not in the scanner: its Workday site refused scripted requests (HTTP 429).
+Leidos was searched for the first time today. The site listed about 2,265 jobs; 510 were checked by title and 30 were read. Two were kept: Growth Operations Analyst (submitted) and Buyer (R-00198648, a weak match, still in the pipeline). Leidos is not in the scanner: its Workday site refused scripted requests (HTTP 429).
 
 Total submitted on 2026-12-18: 20.

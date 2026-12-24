@@ -1126,6 +1126,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "id": "glue",
     "term": "AWS Glue",
     "topic": "analytics",
+    "cased": true,
     "match": [
       "AWS Glue",
       "Glue"

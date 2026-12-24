@@ -183,6 +183,13 @@ window.CARD["hilton-analyst-workforce-insights-analytics"] = {
    "why": "a hiring manager interview follows the recruiter screen in Hilton analyst reports, with past data work and a tool-rating question [candidate reports only]."
   },
   {
+   "tier": "more",
+   "ids": [
+    "hr-data"
+   ],
+   "why": "time to fill, offer acceptance and requisition aging, headcount against plan, hiding small groups in HR reports, and Oracle Recruiting Cloud basics, for the posting's recruiting and workforce reports."
+  },
+  {
    "tier": "less",
    "ids": [
     "it-analyst"
@@ -247,6 +254,6 @@ window.CARD["hilton-analyst-workforce-insights-analytics"] = {
   }
  ],
  "missing": [
-  "recruiting funnel metrics (time to fill, offer acceptance, requisition aging), which the posting's recruiting reports need; workforce forecasting (headcount plan versus actual), named in the posting; rules for hiding small groups in HR reports (the site covers small-count suppression only for public data, in Public sector data); Oracle Recruiting Cloud basics."
+  "a workforce forecasting method (how to project headcount ahead, not only compare it with the plan), named in the posting."
  ]
 };

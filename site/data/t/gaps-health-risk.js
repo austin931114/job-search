@@ -385,7 +385,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "ViPS Medicare System",
    "shared system"
   ],
-  "short": "The three claims processing systems that all MACs use: FISS for Part A, MCS for Part B and VMS for the DME MACs. Each one sends its claims to the CWF for approval before payment.",
+  "short": "The three claims processing systems that all MACs use: FISS for hospitals and other institutions, MCS for doctors and other Part B suppliers, and VMS for the DME MACs. Each one sends its claims to the CWF for approval before payment.",
   "ex": "The same idea can carry three names: the adjustment code is the Claim Frequency Code in FISS, the Method of Discovery Code in MCS and the Accounting Discovery Code in VMS (Medicare Claims Processing Manual, Chapter 1, section 130.7).",
   "vs": "The CWF is not a shared system: it is the national check that the shared systems call.",
   "test": "Which shared system processes a hospital's inpatient claim? (FISS.)",
@@ -1222,9 +1222,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "time and distance standard"
   ],
   "short": "Rules that a health plan has enough providers close enough to its members; in Medicare Advantage, a maximum time and distance and a minimum count for each specialty and county type.",
-  "ex": "Primary care in a metro county: within 15 minutes or 10 miles for at least 90% of members (42 CFR 422.116, as of December 2026).",
+  "ex": "Primary care in a metro county: within 15 minutes or 10 miles for at least 90% of beneficiaries (42 CFR 422.116, as of December 2026).",
   "vs": "Directory accuracy asks whether each listing is true; adequacy asks whether the true network is big and close enough. Wrong listings make adequacy look better than it is.",
-  "test": "What share of members in a rural county must be within the limits? (85%.)",
+  "test": "What share of beneficiaries in a rural county must be within the limits? (85%.)",
   "see": [
    "provider-directory",
    "npi"
@@ -2671,7 +2671,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "chart of accounts"
   ],
   "short": "Assigning each account in a client's chart of accounts (its list of accounts) to a standard group or financial statement line in the audit firm's own chart, so the same templates and tests work for every client.",
-  "ex": "In Fieldguide, its AI suggests a group from the firm's chart of accounts for each account, and Finalize Import stays disabled until every account has one (help page, read 2026-12-23).",
+  "ex": "In Fieldguide, its AI suggests a group from the firm's chart of accounts for each account, and Finalize Import stays disabled until every account has one and a person confirms the review (help page, read 2026-12-23).",
   "vs": "Field mapping links fields between two systems; chart of accounts mapping links accounts to reporting groups.",
   "test": "Where does deferred revenue map: revenue or liabilities? Why?",
   "see": [

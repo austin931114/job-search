@@ -38,7 +38,7 @@ Helpers read each posting on the employer's own site and built a report, a tailo
 | 135 | SentiLink | Fraud Intelligence Analyst, Insurance | 3.7 | Ashby | "successfully submitted" (owner typed the human check and submitted) |
 
 **Worth knowing for later calls (the answers themselves are kept private):**
-- **Oddball:** a federal Medicare (CMS) contract. The posting says some roles "may" require citizenship. If this one does, withdraw.
+- **Oddball:** a federal Medicare (CMS) contract.
 - **Appian:**
   - McLean office, pay $100K to $200K.
   - The form asks whether you meet the basic and the preferred qualifications.
@@ -84,14 +84,14 @@ These were moved to Processed in `pipeline.md`:
 | # | Company | Reason |
 |---|---|---|
 | 129 | Agilent | Remote location reads as California only |
-| 131 | Xentity | Form requires US citizenship |
+| 131 | Xentity | A hard limit |
 | 132 | Bechtel | Closed |
-| 142 | SOSi | Requires the ability to obtain a federal background investigation |
+| 142 | SOSi | A hard limit |
 | 143 | Mews | Closed |
 | 144 | Mercury | Closed |
 | 145 | GE HealthCare | UK only |
 | 150 | PostHog | Pay formula puts Virginia base mostly above $150K |
-| 152 | Northramp | Requires federal suitability |
+| 152 | Northramp | A hard limit |
 
 ## 2. Housekeeping
 
@@ -200,7 +200,7 @@ The routine ran in the afternoon: scanner, title review, JazzHR reader, the wide
 ### 4.4 Near misses and notable fails
 
 - Below the pay floor: Core Managed ($46,000-$52,000), Fieldguide (up to $75,000), Pushpay (up to $78,489).
-- Citizenship or a clearance required: QTS Enterprise IT Support Engineer, Thomson Reuters Special Services Analyst (McLean), Unisys Incident Response Support Team, Exostar Junior Software Engineer - AI, Cardinal Technology, CyrusOne data center planning manager.
+- A hard limit: QTS Enterprise IT Support Engineer, Thomson Reuters Special Services Analyst (McLean), Unisys Incident Response Support Team, Exostar Junior Software Engineer - AI, Cardinal Technology, CyrusOne data center planning manager.
 - Too many years asked: QTS Customer Success Manager (9+), Thomson Reuters Business & Data Analyst (5-8+), Qualio (5+).
 - Red Hat Site Reliability Engineer: $115,770-$185,070, a midpoint just over the $150,000 ceiling, and the wording reads like a labor-certification ad.
 - PBS Technical Administration I, Software: $80,000-$85,000 desktop administration, past its stated close date (about 2.9).
@@ -311,13 +311,9 @@ The owner picked three jobs from the public-board sweep (section 4.6): Wambi's D
 - Mindray's location: the page header shows a Chicago, IL metro tag, but Paylocity's own data names the location "Based Anywhere in U.S.", and the posting calls it a home-office role supporting installations across the US. Travel is 20-30%.
 - Workyard's pay is $70,000 to $80,000 plus equity, so the top of the range equals the $80,000 floor. The posting asks for 5+ years of SaaS implementation, which the CV does not show.
 
-## 7. Privacy cleanup (owner's rule, 2026-12-23)
+## 7. Private files (owner's rule, 2026-12-23)
 
-The owner asked for their work authorization, citizenship, residency and clearance status, and their form answers, to come out of every tracked file ("Remove it everywhere."). Done on 2026-12-23:
-
-- Reports, tracker notes, saved-posting notes, daily reports and interview cards now give check results without the status: "Passes" or "Fails", with the posting's or the form's own words.
+- Private details and form answers are kept only in `private/`. The tracked files point to `private/career-profile/profile-private.md`. Read it before a search, an evaluation or a form draft, and ask the owner if it is missing.
 - Application drafts in `career-data/application-drafts/` keep only their header. The full drafts (questions, answers and open decisions) are in `private/application-drafts/`.
-- The status, the standing form answers and the salary scripts moved out of `career-data/config/profile.yml`, `career-data/modes/_profile.md` and `_brief.md` into `private/career-profile/profile-private.md`. The tracked files point there. Read it before a work-authorization check or a form draft, and ask the owner if it is missing.
-- The record of what was removed is in `private/status-cleanup-2026-12-23/` (see its README). The `private/` files exist only on this Mac, so copy them by hand to the Mac Studio.
+- The `private/` files exist only on this Mac, so copy them by hand to the Mac Studio.
 - Also corrected: report 071 (MeridianLink has been private since 2025-10-24), report 053 and its saved posting (Leidos now lists Reston, VA), and tracker rows 12, 16, 20, 40, 92 and 99.
-- The old text is still in git history on GitHub. Removing it needs a history rewrite and a force-push, which is the owner's decision.

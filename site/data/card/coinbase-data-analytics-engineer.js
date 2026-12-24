@@ -303,10 +303,23 @@ window.CARD["coinbase-data-analytics-engineer"] = {
     "bizcase"
    ],
    "why": "the BTC volatility case and the revenue drop theme are data scientist cases; the posting names none."
+  },
+  {
+   "tier": "less",
+   "ids": [
+    "bi-other"
+   ],
+   "why": "Hex, one of the three BI tools the posting names: where its data, shared logic and cost live. Low priority."
+  },
+  {
+   "tier": "less",
+   "ids": [
+    "market-databento"
+   ],
+   "why": "read only its order book part, for the recruiter's crypto question: what an order book is and how an exchange's matching engine pairs buy and sell orders, written for stock and futures exchanges; no round is known to test it."
   }
  ],
  "missing": [
-  "Crypto basics for the recruiter's crypto question, narrowed on 2026-12-23: `ind-fin` now explains how Coinbase earns money from trading, USDC and staking, the GENIUS Act, and how much crypto this job needs. Still missing: how an exchange matches trades, what a wallet and an onchain transfer are, and how staking works: no subject explains them (`payments` covers card networks only).",
-  "Hex, one of the three BI tools the posting names: no subject (`looker` covers Tableau and Looker only; \"hex\" elsewhere means hex encoding). Low priority."
+  "Crypto basics for the recruiter's crypto question, narrowed on 2026-12-23: `ind-fin` now explains how Coinbase earns money from trading, USDC and staking, the GENIUS Act, and how much crypto this job needs, and Employer market: Databento (`market-databento`) explains the order book and how an exchange's matching engine pairs buy and sell orders, for stock and futures exchanges. Still missing: what a wallet and an onchain transfer are, and how staking works: no subject explains them (`payments` covers card networks only)."
  ]
 };

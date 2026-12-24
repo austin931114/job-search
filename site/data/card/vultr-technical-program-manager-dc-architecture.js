@@ -147,6 +147,27 @@ window.CARD["vultr-technical-program-manager-dc-architecture"] = {
    "why": "the behavioral rounds and how data center employers hire."
   },
   {
+   "tier": "more",
+   "ids": [
+    "dc-data"
+   ],
+   "why": "its design phases part: schematic design, design development and construction documents, with percent-complete reviews."
+  },
+  {
+   "tier": "more",
+   "ids": [
+    "gpu"
+   ],
+   "why": "what goes into a GPU cluster build and its BOM: power and cooling first, then GPUs, fabric and storage."
+  },
+  {
+   "tier": "more",
+   "ids": [
+    "pm-intake"
+   ],
+   "why": "intake and a prioritized queue for a pooled team of architects, the posting's bar."
+  },
+  {
    "tier": "less",
    "ids": [
     "vendors",
@@ -184,6 +205,13 @@ window.CARD["vultr-technical-program-manager-dc-architecture"] = {
    "why": "Vultr's delivery TPMs name Smartsheet and Jira Plans, not P6, so read it only for scheduling terms."
   },
   {
+   "tier": "less",
+   "ids": [
+    "pm-tools"
+   ],
+   "why": "Smartsheet and Jira Plans, which Vultr's delivery TPMs name."
+  },
+  {
    "tier": "skip",
    "ids": [
     "code-puzzle"
@@ -192,10 +220,6 @@ window.CARD["vultr-technical-program-manager-dc-architecture"] = {
   }
  ],
  "missing": [
-  "The data center design process you would schedule: schematic design, design development, construction documents and answering RFIs. The site covers only the basis of design (\"Commissioning: test scripts, failed tests and turnover\"), design reviews (\"Design reviews and the quality plan\") and the RFI term (`ind-build`).",
-  "GPU cluster design inputs, as Vultr's AI Cluster Architect posting frames them: a fixed power envelope, GPU, storage and network choices, and cooling.",
-  "Hardware BOMs for a GPU cluster build: what is in one and which parts have the longest lead times.",
-  "Smartsheet and Jira Plans: the tools Vultr's delivery TPMs name.",
-  "Running intake for a pooled team of specialists: intake forms, priority rules, allocation by specialty. The nearest site topic, \"Use case intake and prioritization (AI business analyst and enablement)\", scores AI ideas. Where the site and the record differ: none found. The site names Vultr only in `ind-dc`, which agrees with this card on 33 locations; the tracker and report 026 agree with the live posting on pay."
+  "Hardware BOMs for a GPU cluster build: which parts have the longest lead times; `gpu` says to get dated quotes from suppliers. Where the site and the record differ: none found. The site names Vultr in `ind-dc`, which agrees with this card on 33 locations; the tracker and report 026 agree with the live posting on pay."
  ]
 };

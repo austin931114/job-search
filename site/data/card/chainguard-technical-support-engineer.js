@@ -184,6 +184,13 @@ window.CARD["chainguard-technical-support-engineer"] = {
   {
    "tier": "more",
    "ids": [
+    "vuln"
+   ],
+   "why": "the likely ticket where two scanners report different CVE counts for one image, and how to tell whether an image is affected by a CVE; vulnerability scanning is a bonus point in the posting."
+  },
+  {
+   "tier": "more",
+   "ids": [
     "terraform"
    ],
    "why": "named in the requirements."
@@ -267,7 +274,6 @@ window.CARD["chainguard-technical-support-engineer"] = {
   }
  ],
  "missing": [
-  "Package management and dynamic linking in minimal images: glibc versus musl, a binary that will not start because a shared library is missing, and the -dev variants that add a shell and a package manager. The Senior TSE posting names package management and dynamic linking; `linux-inside` shows strace finding a file that a program cannot open, but no subject covers shared libraries, glibc versus musl, or the -dev variants.",
-  "Why two vulnerability scanners report different CVE counts for one image, and how to explain the difference to a customer: a likely ticket [inferred from JD]; `docker` covers what a scan finds and what a clean scan does not prove, and `ind-sec` now covers which flaws to fix first (KEV before a CVSS score) and what an SBOM answers, but no subject explains why two scanners disagree."
+  "Package management and dynamic linking in minimal images: glibc versus musl, a binary that will not start because a shared library is missing, and the -dev variants that add a shell and a package manager. The Senior TSE posting names package management and dynamic linking; `linux-inside` shows strace finding a file that a program cannot open, but no subject covers shared libraries, glibc versus musl, or the -dev variants."
  ]
 };

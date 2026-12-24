@@ -143,6 +143,13 @@ window.CARD["appian-software-engineer-ii-customer-networking"] = {
   {
    "tier": "more",
    "ids": [
+    "k8s-self"
+   ],
+   "why": "Stratus is built on Crossplane and Kubernetes; it explains how a controller reconciles, and how Crossplane XRDs and compositions turn a request into cloud resources."
+  },
+  {
+   "tier": "more",
+   "ids": [
     "release"
    ],
    "why": "changing a live system with staged rollouts and a way back is required."
@@ -298,7 +305,6 @@ window.CARD["appian-software-engineer-ii-customer-networking"] = {
  ],
  "missing": [
   "Running IPsec yourself on Linux with Libreswan or strongSwan, BGP daemons such as FRR or Bird, and policy-based versus route-based tunnels. Appian Cloud runs LibreSwan, and static VPN uses policy-based tunnels; the `hybrid` topics on IKE and BGP describe AWS Site-to-Site VPN only.",
-  "Using Linux network namespaces, policy routing (ip rule with several route tables), NAT rules in iptables or nftables, and VRFs to keep customers with overlapping addresses apart. `linux-net` covers listening ports and firewall rules. Narrowed on 2026-12-23 (review): the site explains a network namespace only for containers, in a glossary term and in a support question on Docker's bridge and host network modes; no page covers ip rule, SNAT, DNAT or masquerade rules, or VRFs.",
-  "Writing or running a Kubernetes controller, and Crossplane compositions and XRDs with their reconcile loops: the base of Stratus. The `k8s` page defines an operator (a controller loop for a resource type you add) and has a follow-up on how an operator differs from a controller, but nothing shows how to write one, and no page mentions Crossplane."
+  "Using Linux network namespaces, policy routing (ip rule with several route tables), NAT rules in iptables or nftables, and VRFs to keep customers with overlapping addresses apart. `linux-net` covers listening ports and firewall rules. Narrowed on 2026-12-23 (review): the site explains a network namespace only for containers, in a glossary term and in a support question on Docker's bridge and host network modes; no page covers ip rule, SNAT, DNAT or masquerade rules, or VRFs."
  ]
 };

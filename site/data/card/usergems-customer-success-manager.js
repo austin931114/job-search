@@ -153,6 +153,27 @@ window.CARD["usergems-customer-success-manager"] = {
    "why": "it names UserGems among go-to-market tools and as the only employer in its group whose posting sets a net retention target, with NRR and GRR medians and why AI agents cut seat counts at renewal (added to the site 2026-12-23)."
   },
   {
+   "tier": "more",
+   "ids": [
+    "attribution"
+   ],
+   "why": "pipeline sourced, return on cost, and credit when several tools touched a deal, for the mock account review."
+  },
+  {
+   "tier": "more",
+   "ids": [
+    "renewals"
+   ],
+   "why": "a book run against a net retention target, renewal and upsell talks, and mutual action plans, which the posting names."
+  },
+  {
+   "tier": "more",
+   "ids": [
+    "crm-admin"
+   ],
+   "why": "its renewal opportunities part covers the Salesforce views a CSM works from; Salesforce is required."
+  },
+  {
    "tier": "less",
    "ids": [
     "demo",
@@ -170,11 +191,5 @@ window.CARD["usergems-customer-success-manager"] = {
    "why": "(the 2025 Loom video screen for a sales job; no reports either way for this job)."
   }
  ],
- "missing": [
-  "An account review for a pipeline product: pipeline and meetings sourced, ROI against cost, and crediting pipeline when several tools touched a deal: the likely work sample.",
-  "Account-based marketing (ABM) and buying signals: job changes and website visits. The site defines intent signals (`gtm-build`) and the roles in a buying group (`discovery`), not these.",
-  "Mutual action plans: named in the posting.",
-  "Salesforce for a CSM: renewal opportunities and the views a CSM works from. \"Leads, contacts, accounts and opportunities\" (`crm-data`) defines Salesforce's records, but not a CSM's use of them.",
-  "Renewal and expansion talks against a net retention target, as the owner of the number. `ind-saas` now gives NRR and GRR medians, and the industry guide's practice questions include a renewal where the customer cuts seats by 30%; planning a book of accounts against the target is not covered."
- ]
+ "missing": []
 };

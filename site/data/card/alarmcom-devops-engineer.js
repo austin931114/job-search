@@ -24,7 +24,7 @@ window.CARD["alarmcom-devops-engineer"] = {
   "What decides it: pipeline and troubleshooting depth. The posting reads like build and release work more than SRE work: CI/CD pipelines, Terraform, Kubernetes on RKE2 and AKS with ArgoCD, Grafana alerts, escalations from engineering teams, and on-call after ramp-up (as of 2026-12-22). Pipeline design and troubleshooting stories matter more than algorithm practice [inferred from JD].",
   "The one test to practice: a short script, out loud, because code can come early. A 2024 Tysons technical interview with two interviewers asked how the internet works and one coding problem from each interviewer, the first in C++ (probably a device engineer intern loop), and HackerRank appears in Alarm.com software and device engineer loops from 2019 to 2025, once as a timed 90-minute test rated difficult [candidate reports only]. No DevOps report confirms a test, so ask the recruiter, and practice parsing a log in Bash and in Python. Corrected on 2026-12-23 (review): this bullet said a May 2024 phone screen held the two coding questions; the review text has one problem from each of two interviewers and the month March 2024, so it was not a recruiter screen.",
   "Biggest gap: Jenkins, Bamboo, ArgoCD, RKE2, Grafana, PowerShell and Windows Server are not in the CV (as of 2026-12-22). Honest answer: \"I build CI/CD in GitHub Actions and run Kubernetes with Helm and Terraform on Azure. I have not run Jenkins or ArgoCD in production, and here is how what I know maps onto them.\"",
-  "Why us: there are two openings for this exact job, posted 2026-10-19 and 2026-12-02, so the Tooling Team is likely growing [inferred from JD]. The team serves 1,150 research and development staff (as of 2025-12-31), and the acquired businesses (OpenEye, CHeKT, CellGate) run on their own for now, with integration planned later. The job is in Tysons, 4 days a week in the office; the application form asks you to agree to that, so give the same answer you gave on the form (see `private/status-cleanup-2026-12-23/pay-answers-by-employer.md`, which is not in git).",
+  "Why us: there are two openings for this exact job, posted 2026-10-19 and 2026-12-02, so the Tooling Team is likely growing [inferred from JD]. The team serves 1,150 research and development staff (as of 2025-12-31), and the acquired businesses (OpenEye, CHeKT, CellGate) run on their own for now, with integration planned later. The job is in Tysons, 4 days a week in the office; the application form asks you to agree to that, so give the same answer you gave on the form (see `private/career-profile/pay-answers-by-employer.md`, which is not in git).",
   "Plan for a behavioral last round: a Software Engineer II loop ended with behavioral questions from some company directors on culture fit and leadership potential (the page shows both March 2024 and May 2025), another loop ended with a video interview with a director on your resume and behavioral questions (date not shown), and a web development loop also ended with a behavioral interview [candidate reports only, 3]. Bring one story about leading without authority and one about a hard call [inferred from these reports]."
  ],
  "steps": {
@@ -93,6 +93,13 @@ window.CARD["alarmcom-devops-engineer"] = {
   {
    "tier": "more",
    "ids": [
+    "ci"
+   ],
+   "why": "the posting lists Bamboo next to Jenkins and GitHub Actions; it covers Bamboo plans, stages and deployment projects, and.NET builds on a Windows build machine."
+  },
+  {
+   "tier": "more",
+   "ids": [
     "k8s-bad"
    ],
    "why": "debugging a failed rollout."
@@ -103,6 +110,13 @@ window.CARD["alarmcom-devops-engineer"] = {
     "k8s"
    ],
    "why": "RKE2 and AKS clusters; it includes Helm and node drains."
+  },
+  {
+   "tier": "more",
+   "ids": [
+    "k8s-self"
+   ],
+   "why": "the posting names RKE2 next to AKS; it says who runs the control plane, etcd backups, certificates and upgrades on each."
   },
   {
    "tier": "more",
@@ -290,9 +304,6 @@ window.CARD["alarmcom-devops-engineer"] = {
   }
  ],
  "missing": [
-  "RKE2, Rancher's Kubernetes that you run yourself, next to AKS: who runs the control plane, upgrades and etcd backups on RKE2. The site covers AKS in its Azure topic but never names RKE2 or Rancher; `worktools` gives only the way to answer about a tool you have not used.",
-  "Atlassian Bamboo: build plans, stages and deployment projects. The posting lists it next to Jenkins and GitHub Actions; `pipeline` teaches those two and its terms cover GitLab CI, but no page covers Bamboo, and `worktools` does not cover build tools.",
-  ".NET builds on Windows build agents (dotnet build or MSBuild, NuGet packages), if their builds are.NET, as the C#, PowerShell and Windows Server lines suggest [inferred from JD]. The site's Windows topic covers PowerShell commands and service checks, not builds.",
   "Test design for a connected device: how you would test a smart door lock or a video doorbell (normal use, battery and network loss, a firmware update, security), asked in Alarm.com quality engineer loops [candidate reports only]; the Tooling Team works with Quality Engineering. `pipeline` covers the test stages of a pipeline, and no page covers test design for a product."
  ]
 };

@@ -141,6 +141,27 @@ window.CARD["rvo-health-data-analyst"] = {
    "why": "a ready RVO Health sentence for \"What do you know about our industry?\", and the consumer health privacy laws beyond HIPAA, such as Washington's My Health My Data Act (added to the site 2026-12-23)."
   },
   {
+   "tier": "more",
+   "ids": [
+    "hc-plans"
+   ],
+   "why": "how Optum Perks earns per fill through the pharmacy benefit manager, and the funnel and per-fill numbers behind LTV."
+  },
+  {
+   "tier": "more",
+   "ids": [
+    "events"
+   ],
+   "why": "the posting asks you to set up tracking upstream: what to log, who owns the spec, how events are tested."
+  },
+  {
+   "tier": "more",
+   "ids": [
+    "privacy-laws"
+   ],
+   "why": "what consumer health privacy laws require of marketing data from health sites and apps."
+  },
+  {
    "tier": "less",
    "ids": [
     "looker",
@@ -160,13 +181,17 @@ window.CARD["rvo-health-data-analyst"] = {
     "questions"
    ],
    "why": "."
+  },
+  {
+   "tier": "less",
+   "ids": [
+    "attribution"
+   ],
+   "why": "the attribution part of marketing analytics for RVO's brands."
   }
  ],
  "missing": [
-  "Pharmacy discount card economics (who pays, fees per fill, the pharmacy benefit manager link): how Optum Perks earns.",
-  "Health content and marketing analytics (search traffic, attribution, conversion from an article to a coupon or a claim): the core of RVO's brands. Nearest on the site: conversion rate in the study guide section \"Ecommerce basics: the order, the funnel and the numbers\", and one ad attribution question in the Industry knowledge guide (`site/interview.html?guide=industry`).",
-  "Product event tracking (what to log, who owns the spec, how events are tested): the posting asks you to set up tracking upstream.",
-  "Decision engines (rules or models that pick an offer, and how to prove they work): a named duty.",
-  "Privacy for consumer health data outside HIPAA (marketing data from health sites and apps): `ind-health` now names Washington's My Health My Data Act and the FTC's Health Breach Notification Rule in one row of the topic \"Healthcare rules: where each one stands in December 2026\", but not what they require of marketing data."
+  "Health content and marketing analytics (search traffic, and conversion from an article to a coupon): the core of RVO's brands. Nearest on the site: conversion rate in the study guide section \"Ecommerce basics: the order, the funnel and the numbers\", and the steps from a drug search to a fill in the section \"Drug discount cards: the money flow and per-fill metrics\".",
+  "Decision engines (rules or models that pick an offer, and how to prove they work): a named duty."
  ]
 };

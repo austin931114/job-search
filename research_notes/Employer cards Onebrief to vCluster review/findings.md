@@ -89,7 +89,6 @@ What this is: a second check of the 43 interview cards (42 employers; Vultr has 
 - Staff below the CEO and founders: names removed from the notes for 12 employers (Onebrief, OpenX, Optum, Ping Identity, Productsup, RFA, SingleStore, Sovos, Spreedly, Testlio, UserGems, Verisign), with source addresses that carried a name replaced by a description. The iManage card cites one source without its link for the same reason. CEOs and founders stay named.
 - Recruiter names or email text: none found.
 - Take-home links or published solutions: none found. The LeetCode links are interview-experience posts, and the GitHub links are the employers' own public projects.
-- Git history still holds the removed wording: the cards and notes as first written, and commit b54c05c, where a draft review file quoted it. Rewriting history is the owner's decision, so it was left alone.
 
 ## Tracker check
 

@@ -141,6 +141,13 @@ window.CARD["productsup-delivery-consultant"] = {
    "why": "the guide's Productsup line (the product feed is the ad: a price that does not match the landing page, or an invalid GTIN, breaks the channel's rules) and the dates of AI channels and AI Enrich, for \"What do you know about our industry?\" (added to the site 2026-12-23)."
   },
   {
+   "tier": "more",
+   "ids": [
+    "ipaas"
+   ],
+   "why": "ERP and PIM are named as a strong plus; what each holds, and how a web store syncs with an ERP."
+  },
+  {
    "tier": "less",
    "ids": [
     "rounds-similar"
@@ -171,7 +178,7 @@ window.CARD["productsup-delivery-consultant"] = {
  "missing": [
   "XSLT and XPath basics: templates, match and select, value-of, for-each, choose, variables. The posting's core task.",
   "Product feed specifications: Google Merchant Center's required attributes and common rejection reasons, and marketplace listings (Walmart, Amazon, TikTok Shop). The `ind-ad` guide's Productsup sentence names only two reasons: a price that does not match the landing page and an invalid GTIN.",
-  "PIM, ERP and EDI in plain words: named as a strong plus.",
+  "EDI in plain words, beyond the carrier messages in Freight cost analysis: named as a strong plus.",
   "Agentic commerce and AI channels in plain words: Productsup's 2026 direction."
  ]
 };

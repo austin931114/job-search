@@ -2525,8 +2525,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "topic": "databases",
     "match": [
       "DMS",
-      "AWS DMS",
-      "full load"
+      "AWS DMS"
     ],
     "short": "The AWS service that copies data between databases, such as from on-premises Oracle to Aurora PostgreSQL, while the source stays in use.",
     "more": "A task does a full load, copying the existing data, then change data capture (CDC) to apply ongoing changes until the application switches to the target. A replication instance runs the task and needs network access to both databases.",

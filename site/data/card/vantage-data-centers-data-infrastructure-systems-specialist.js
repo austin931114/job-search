@@ -16,8 +16,8 @@ window.CARD["vantage-data-centers-data-infrastructure-systems-specialist"] = {
  "risk": "the 3+ years on PostgreSQL, MySQL, MariaDB or SQL Server is partial on your CV, and the recruiter screen can end on that question.",
  "first": [
   "sql",
-  "reconcile",
-  "db-change"
+  "dc-data",
+  "reconcile"
  ],
  "short": [
   "What decides it: keeping power meter data correct from the building systems to each customer's monthly bill. That means SQL on large volumes of interval meter data, tracing a wrong number back through site meters, BMS and Ignition, the acquisition layers and PostgreSQL or SQL Server/Historian, approved fills for missing readings, safe schema changes through Liquibase and CI/CD, and mock bill checks for new buildings (as of 2026-12-15).",

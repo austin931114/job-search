@@ -26,7 +26,7 @@ window.CARD["circleci-support-engineer"] = {
   "The one exercise to practice: older reports describe a practical exercise with a walkthrough of each step: a take-home and a live challenge for a customer engineer, a Docker troubleshooting take-home for a solutions engineer [candidate reports only] [2021 source]. Practice report 022's case: take one public CircleCI build failure, write the customer reply and the help article an AI agent would use, and list three test questions that check the agent's answer.",
   "The biggest gap: iOS code signing is missing from your CV, and SSO troubleshooting is thin. Honest answer: \"I have not debugged iOS signing. I would start from the exact error, then check the certificate, the provisioning profile and the keychain on the build machine.\" That fits the principle Learn fast.",
   "For \"why us\": CircleCI's support already answers customers with Kapa-based AI agents in the docs, in the app, on the support form and through an MCP server (vendor page, as of 2026-12-21), and you built a multi-agent LangGraph chatbot that answers support requests at Volvo Cars.",
-  "Ask early about time: the posting's header asks for Mountain or Central time (as of 2026-12-23), and the form asked whether you are located in, and willing to work in, the posted location. Ask whether the header means where you live or the hours you work. If the recruiter asks, give the same answer you gave on the form (see `private/status-cleanup-2026-12-23/pay-answers-by-employer.md`, which is not in git). Corrected on 2026-12-23 (review): this card no longer repeats the form answer, which a public repository must not hold."
+  "Ask early about time: the posting's header asks for Mountain or Central time (as of 2026-12-23), and the form asked whether you are located in, and willing to work in, the posted location. Ask whether the header means where you live or the hours you work. If the recruiter asks, give the same answer you gave on the form (see `private/career-profile/pay-answers-by-employer.md`, which is not in git). Corrected on 2026-12-23 (review): this card no longer repeats the form answer, which a public repository must not hold."
  ],
  "steps": {
   "lead": "Typical: about 4 to 6 steps after the application. For support, Glassdoor's Support Engineer page gave 7 days on average to hire (from 2 interviews), against 20 days for CircleCI overall, and a customer engineer applicant in January 2021 said three weeks [candidate reports only] [2021 source]. 2024 reviews for other roles give a recruiter intro of about 30 minutes and a hiring manager screen of about 60 minutes (an engineering manager, June 2024), then deep-dive interviews [candidate reports only]. Process lengths in 2024 and 2025 reviews for other roles: 2 weeks (Toronto, December 2024), 3 weeks (June 2024), 5 weeks (Seattle, May 2025) and 6 weeks (a 2025 review), and one review gave about two months [candidate reports only, read as search summaries]. Changed on 2026-12-23: this card said 1 to 3 weeks; allow up to 6. Corrected on 2026-12-23 (review): the longer times come from 2024 and 2025 reviews for other roles, not support; the only support figures are still 1 week (2019) and the 7-day average. No support source is newer than 2023, so the steps are pieced together from CircleCI's engineer guide and from support, customer engineer, solutions engineer and engineer reports.",
@@ -155,9 +155,23 @@ window.CARD["circleci-support-engineer"] = {
   {
    "tier": "more",
    "ids": [
+    "k8s-self"
+   ],
+   "why": "a CircleCI server install that fails on Kubernetes, read through its support bundle; self-hosted installs and support bundles are named in the posting."
+  },
+  {
+   "tier": "more",
+   "ids": [
     "pipeline"
    ],
    "why": "the product is CI/CD, and a build that turns red with no code change is a typical ticket."
+  },
+  {
+   "tier": "more",
+   "ids": [
+    "ci"
+   ],
+   "why": "CircleCI's own config, orbs, executors, contexts and runners, and an iOS build that fails at signing; iOS code signing is named in the posting."
   },
   {
    "tier": "more",
@@ -218,6 +232,13 @@ window.CARD["circleci-support-engineer"] = {
   {
    "tier": "more",
    "ids": [
+    "vuln"
+   ],
+   "why": "CVE triage, a nice to have in the posting: whether a customer's build image is affected by a CVE."
+  },
+  {
+   "tier": "more",
+   "ids": [
     "worktools"
    ],
    "why": "the posting names iOS code signing, support bundles and identity providers, which are gaps for you."
@@ -265,10 +286,5 @@ window.CARD["circleci-support-engineer"] = {
    "why": "a 2025 Senior Software Engineer's first screen ran on Karat; no reports either way for support. Added on 2026-12-23 (review)."
   }
  ],
- "missing": [
-  "Supporting a customer's self-hosted install: what a support bundle collects, and how to read it for a CircleCI server install that fails on Kubernetes: no subject; no match for support bundle. `boot` has one case on a self-managed GitLab server, but on one Linux server, not Kubernetes, and `k8s` covers running a cluster, not a vendor's self-hosted install.",
-  "iOS builds and code signing: certificates, provisioning profiles, keychains on a CI machine and Fastlane match: no subject; no match for code signing, provisioning profile or Fastlane (`mobile` covers push messages, not signing).",
-  "CircleCI's own concepts: config.yml, orbs, executors (Docker, machine, macOS, Windows, Arm), contexts, workflows and self-hosted runners: no match for orb, and runners appear only for GitLab CI. CircleCI appears only in the online test guide, a career-move topic and `ind-saas`, which gives its price in credits a minute (`pipeline` teaches GitHub Actions and Jenkins, and its terms cover GitLab CI).",
-  "CVE triage, a nice to have in the posting, narrowed on 2026-12-23: `ind-sec` now explains what a CVE (a public vulnerability record) and the KEV list are, and which flaws to fix first. Still missing: deciding whether a customer's build image is affected by a CVE. No subject teaches that; `docker` covers what an image scan finds and what a clean scan does not prove, but not how to match a CVE to a customer's image."
- ]
+ "missing": []
 };

@@ -2458,6 +2458,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "term": "AWS SDK",
     "full": "Software development kit",
     "topic": "aws-core",
+    "local": true,
     "match": [
       "AWS SDK",
       "SDK"
@@ -2472,7 +2473,16 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "throttling"
     ],
     "topics": [
-      "aws-core"
+      "aws-core",
+      "web",
+      "netdeep",
+      "networking",
+      "webbase",
+      "containers",
+      "deploy",
+      "deployops",
+      "databases",
+      "serverless"
     ],
     "roles": [
       "support"

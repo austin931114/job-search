@@ -129,6 +129,7 @@ In order of importance:
 - More important: [AI at work: use cases, value and rules](../../site/subject.html?id=ai-biz) `ai-biz`: picking high-impact uses, measuring time saved, and safeguards for sensitive workflows are all named duties ([1]).
 - More important: [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api`: REST APIs, webhooks and JSON are required ([1]).
 - More important: [Connect two systems](../../site/subject.html?id=design-connect) `design-connect`: connecting People tools through APIs, webhooks and platforms such as Zapier, Workato or n8n is named ([1]); its deeper text covers Zapier, Make and n8n.
+- More important: [Integration platforms: iPaaS, managed ELT and system flows](../../site/subject.html?id=ipaas) `ipaas`: the People tools the posting names (Ashby, BambooHR, Lattice, Pave and Carta), what each holds, how a hire's record moves between them through APIs and webhooks, and onboarding and offboarding as one flow ([1]).
 - More important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`: working Python is required, and a light hands-on task is possible ([1]) [inferred from JD].
 - More important: [SQL](../../site/subject.html?id=sql) `sql`: working SQL is required ([1]).
 - More important: [Assistants over documents (RAG)](../../site/subject.html?id=rag) `rag`: internal knowledge bases are named, and an agent over policy documents must respect who may see what ([1] [22]).
@@ -141,7 +142,8 @@ In order of importance:
 - More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: explaining technical trade-offs to non-technical partners is required ([1]).
 - More important: [Written answers and ticket exercises](../../site/subject.html?id=writing) `writing`: documenting what you build so others can maintain it is named; its help-article and runbook parts fit ([1]).
 - More important: [Sign-in: OAuth, OpenID Connect, SAML and tokens](../../site/subject.html?id=signin) `signin`: Okta and Google Workspace are in the stack the posting lists as a plus, and onboarding and access controls are named duties ([1]); its SCIM part covers creating and removing accounts for joiners and leavers. Moved down on 2026-12-23 (review), because the posting lists the identity stack only as a plus.
-- More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: Ashby, BambooHR, Lattice, Pave, Carta and the identity stack are named and not in your CV ([22]).
+- More important: [Access lifecycle: joiners, movers and leavers](../../site/subject.html?id=access-life) `access-life`: onboarding is a named duty ([1]): accounts from the HR record on day one, and the leaver's last day, with the laptop and data handover.
+- More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: Ashby, BambooHR, Lattice, Pave, Carta and the identity stack are named and not in your CV ([22]); its Google Workspace part covers Apps Script, a plus in the posting.
 - More important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: People is a new domain for you, and the role asks 1 to 3 years ([1] [22]).
 - More important: [The recruiter call](../../site/subject.html?id=recruiter) `recruiter`: Deepgram's one published process starts with a recruiter screen on experience, motivation and logistics ([2]), and most reported Deepgram loops start with a recruiter ([13]).
 - More important: [Tell me about yourself](../../site/subject.html?id=hire-intro) `hire-intro`: background and experience were asked in a January 2026 Deepgram screen ([11]).
@@ -159,10 +161,9 @@ In order of importance:
 - Less important: [Thank-you notes and follow-up](../../site/subject.html?id=hire-follow) `hire-follow`: five 2026 reports describe slow or no follow-up ([12] [26]).
 
 Missing from the site (checked 2026-12-23 with greps of site/data/subjects.js, the subject id list and the texts in site/data):
-- People systems: what an applicant tracking system (Ashby), an HR system of record or HRIS (BambooHR), performance reviews (Lattice), pay bands (Pave), equity (Carta) and interview notes (Metaview) each hold, and how a hire's record moves between them through APIs and webhooks. No subject names HRIS, BambooHR, Lattice, Pave, Carta or Metaview.
-- Employee onboarding and offboarding as one workflow across those systems: signed offer, HR record, accounts, laptop, first-week tasks and policy questions, and the reverse on the last day. `onboarding` covers customer onboarding only; `signin` (SCIM) and `it-desk` (accounts and a laptop for a new hire) cover only the IT steps.
+- Interview notes (Metaview): what the tool holds and how it fits beside the applicant tracking system; no match for Metaview. Narrowed on 2026-12-23: Integration platforms: iPaaS, managed ELT and system flows (`ipaas`) now covers the other people systems (Ashby, BambooHR as the HRIS, Lattice, Pave and Carta): what each holds and how a hire's record moves between them through APIs and webhooks.
+- First-week tasks and a new hire's policy questions as steps of the onboarding workflow. Narrowed on 2026-12-23: `ipaas` now treats onboarding and offboarding as one workflow (one trigger per event, one ID through every system, the BambooHR termination as the leaver's trigger), and Access lifecycle: joiners, movers and leavers (`access-life`) covers accounts from the HR record, the laptop and the reverse on the last day.
 - A Slack app or bot that asks a person to approve before it acts (slash commands, buttons, events): no match for Slack app, Slack bot or slash command anywhere in site/data.
-- Google Apps Script, named as a plus: no match; `langs` covers Java, JavaScript and Go.
 
 ## Gaps and how to answer them (Less important)
 

@@ -107,6 +107,13 @@ window.CARD["american-forests-data-systems-administrator"] = {
   {
    "tier": "more",
    "ids": [
+    "pm-tools"
+   ],
+   "why": "Airtable is the main tool; it covers base design with linked records, lookups and rollups, automations, interfaces and sync, with a grants and tree planting base as its worked example."
+  },
+  {
+   "tier": "more",
+   "ids": [
     "worktools"
    ],
    "why": "Airtable, Unanet, Raiser's Edge, Zapier and Make are named, and none is on your CV; it shows how to answer for a tool you have not used."
@@ -267,9 +274,8 @@ window.CARD["american-forests-data-systems-administrator"] = {
   }
  ],
  "missing": [
-  "Airtable itself, including its own sync: base design with linked records, lookups and rollups, views, interfaces, permissions, automations and synced tables: worktools shows how to answer for a tool you have not used, and design-connect's no-code text covers Zapier, Make and n8n, but no subject teaches Airtable or its sync; Airtable appears on the site only in another employer's tool list.",
+  "Airtable permissions: who may create, edit, comment on or only read a base: Work tracking tools by name: Jira, Asana, Airtable, Smartsheet, MS Project now covers base design with linked records, lookups and rollups, views, automations, interfaces and synced tables, but shows access only as interface pages built for each audience, not Airtable's permission levels.",
   "Nonprofit systems of record: Raiser's Edge for fundraising and Unanet for finance, and the keys that tie them to program data: ind-gov explains how nonprofits mix agency contracts, grants and donations, and fundraising appears only in a business case about a fundraising letter, but nothing covers a fundraising or nonprofit finance system; no match for Raiser's Edge or Unanet.",
-  "Tracking funding agreements, deliverables and deadlines, tree allocations split across funders, and impact numbers for a public page for funders: ind-gov explains outcome against output measures and says a funder sets the measures and dates, gov covers checking a grant report's numbers before it goes out, and metrics covers consistent definitions, but nothing covers tracking agreements and deadlines or splitting allocations across funders.",
   "Answering a values question on diversity, equity and inclusion, such as the reported \"what does DEI mean to you\": stories links practice prompts that include a group overlooked in an analysis, but nothing covers how to answer a DEI question; the site has no match for DEI or DEIA."
  ]
 };

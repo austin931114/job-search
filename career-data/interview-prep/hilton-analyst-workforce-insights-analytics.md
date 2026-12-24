@@ -51,7 +51,7 @@ Typical: 3 to 4 steps after the application (sometimes a recorded video, a recru
 - Questions reported: walk me through your resume and past experience (McLean, Aug 2026); a question about hospitality (Nov 2025); why you applied (as of 2020 to 2026; [6] [7]) [candidate reports only].
 - Follow-up depth: not reported.
 - What a strong answer shows:
-  - On pay, give the same number you gave on the form (see `private/status-cleanup-2026-12-23/pay-answers-by-employer.md`, which is not in git). The posted range is $67,500 to $95,000 a year plus the Hilton Annual Incentive (Bonus) Plan (as of 2026-12-23; [1]).
+  - On pay, give the same number you gave on the form (see `private/career-profile/pay-answers-by-employer.md`, which is not in git). The posted range is $67,500 to $95,000 a year plus the Hilton Annual Incentive (Bonus) Plan (as of 2026-12-23; [1]).
   - Ask which rounds come next, whether there is an Excel task or a case, and how many days a week are in the McLean office (the posting says hybrid without a number; report 068).
 
 ### Hiring manager interview (More important)

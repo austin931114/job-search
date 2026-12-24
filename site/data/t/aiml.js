@@ -217,7 +217,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "regularization"
     ],
     "short": "A penalty added during training that keeps a model simpler, for example by discouraging large weights, so it generalizes better to new data.",
-    "more": "Common forms are L1 and L2 penalties on the weights and dropout, which switches off random parts of a neural network during training. Stronger regularization fights overfitting; too much causes underfitting.",
+    "more": "Common forms are L1 and L2 penalties on the weights and dropout, which switches off random parts of a neural network during training. Stronger regularization fights overfitting; too much causes underfitting. In XGBoost, `lambda` and `alpha` penalize large leaf values, and `gamma` charges for each extra leaf.",
     "ex": "A model scores 99% on training data and 70% on validation data. Adding an L2 penalty lowers the training score a little and raises the validation score.",
     "test": "A standard fix for overfitting, together with more data, a simpler model and early stopping. If a model underfits, reduce regularization instead.",
     "see": [
@@ -244,7 +244,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "early stopping"
     ],
     "short": "Ending training once the validation error stops improving, instead of running every planned epoch, so the model does not overfit.",
-    "more": "Training error keeps falling for as long as training runs, but validation error eventually turns upward. Early stopping keeps the model from the point where validation error was lowest.",
+    "more": "Training error keeps falling for as long as training runs, but validation error eventually turns upward. Early stopping keeps the model from the point where validation error was lowest. Boosting does the same with trees: it stops adding them when the validation score has not improved for a set number of rounds (`early_stopping_rounds` in XGBoost, `n_iter_no_change` in scikit-learn).",
     "ex": "A job is set for 100 epochs. Validation error is lowest at epoch 30 and rises after it, so training stops soon after and keeps the epoch 30 model.",
     "test": "Early stopping fights overfitting. It watches the validation set, never the test set.",
     "see": [
@@ -354,7 +354,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "learning rate"
     ],
     "short": "A hyperparameter that sets how big a step the model takes each time it updates its weights to reduce the loss.",
-    "more": "Too high, and each update overshoots, so the loss jumps around or grows. Too low, and training creeps along and may end before the model is good.",
+    "more": "Too high, and each update overshoots, so the loss jumps around or grows. Too low, and training creeps along and may end before the model is good. In boosted trees it is the share of each new tree's output that is added: `eta` in XGBoost (default 0.3), `learning_rate` in scikit-learn (default 0.1). A smaller value needs more trees.",
     "ex": "Training loss goes 0.9, 0.4, 1.3, 0.6, 2.0 and never settles. Lowering the learning rate tenfold makes it fall smoothly.",
     "test": "Loss that oscillates or diverges means the learning rate is too high. Very slow progress means it is too low. Batch size or the number of validation rows is rarely the first suspect.",
     "see": [
@@ -634,13 +634,14 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "class balance"
     ],
     "short": "A data set in which one class is much rarer than the other, such as 1 fraud case in every 100 payments.",
-    "more": "A model can ignore the rare class and still look good on accuracy. Fixes include better metrics, resampling (more copies of rare rows or fewer common ones) and class weights in training.",
+    "more": "A model can ignore the rare class and still look good on accuracy. Fixes include better metrics, resampling (more copies of rare rows or fewer common ones) and class weights in training. In XGBoost the weight is `scale_pos_weight`. Reweighting can help the ranking, but the scores are then no longer true probabilities.",
     "ex": "1% of rows are positive. A model that always predicts negative scores 99% accuracy and 0% recall: it catches nothing.",
     "test": "Imbalanced classes make accuracy misleading. Judge the model by recall, precision or F1 on the rare class.",
     "see": [
       "ml-accuracy",
       "ml-recall",
-      "f1-score"
+      "f1-score",
+      "scale-pos-weight"
     ],
     "topics": [
       "aiml"
@@ -1976,7 +1977,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "ROC AUC",
       "ROC curve",
       "AUC-ROC",
-      "AUROC"
+      "AUROC",
+      "AUC"
     ],
     "short": "The area under the curve of true positive rate against false positive rate across all thresholds: the chance that the model gives a random positive case a higher score than a random negative one.",
     "more": "0.5 is a coin flip and 1.0 is a perfect ranking. The false positive rate divides false alarms by all negatives, so when negatives far outnumber positives, many false alarms still make a small rate and the curve looks strong. Saito and Rehmsmeier (PLOS ONE, 2015) found ROC plots unchanged between balanced and imbalanced data. Google's Machine Learning Crash Course says ROC AUC works well for comparing models when the classes are roughly balanced, and suggests precision-recall curves when they are not.",

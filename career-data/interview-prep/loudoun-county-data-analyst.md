@@ -46,7 +46,7 @@ How long the eligible list lasts is not stated on the pages read (as of 2026-12-
 
 ### Phone screen (Less important)
 - Used for some positions only (as of 2025-07; [1]).
-- Expect your background, why this job, and when you can start [inferred from JD]. If asked about pay, give the same number you gave on the form (see `private/status-cleanup-2026-12-23/pay-answers-by-employer.md`, which is not in git).
+- Expect your background, why this job, and when you can start [inferred from JD]. If asked about pay, give the same number you gave on the form (see `private/career-profile/pay-answers-by-employer.md`, which is not in git).
 - Follow-up depth: not reported.
 
 ### Panel interview (More important)

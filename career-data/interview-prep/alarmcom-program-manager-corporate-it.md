@@ -21,7 +21,7 @@ Same employer, other card: [Alarm.com, DevOps Engineer (JR106244)](alarmcom-devo
 - The one thing to practice: a 5-minute walk-through of how you would track several Corporate IT projects at once: a Jira board, a RAID log (risks, assumptions, issues, dependencies) and a one-page weekly executive update with a few KPIs [inferred from JD].
 - Biggest gap: no program manager title, no PMP or ScrumMaster certificate, and no Jira or Confluence in the CV (as of 2026-12-22; [17]). Honest answer: "I have run delivery as technical lead and product owner of a 4-engineer team: requirements into specs, assigning work, reviewing code, reporting to stakeholders. I have not held the program manager title, and this job is the step I want to make."
 - Why us: Alarm.com keeps buying companies and runs them on their own at first, with platform links planned later; CellGate, bought on 2026-10-30, will run that way, like OpenEye and CHeKT ([5]). On 2026-11-05 it raised its 2026 SaaS and license revenue guidance to about $756M ([4]). Corporate IT programs sit inside that growth.
-- The office rule: the posting says 4 days a week in Tysons, and the 10-K describes mandatory in-office days ([1], [3]), so expect it in the recruiter screen [inferred from JD]. The application form asks you to agree to it: give the same answer you gave on the form (see `private/status-cleanup-2026-12-23/pay-answers-by-employer.md`, which is not in git).
+- The office rule: the posting says 4 days a week in Tysons, and the 10-K describes mandatory in-office days ([1], [3]), so expect it in the recruiter screen [inferred from JD]. The application form asks you to agree to it: give the same answer you gave on the form (see `private/career-profile/pay-answers-by-employer.md`, which is not in git).
 
 ## Interview steps, in order (More important)
 
@@ -49,7 +49,7 @@ Corrected on 2026-12-23 (review): the 2025 Product Manager II report does give s
 - A strong answer shows:
   - A one-minute story: an engineer who built an Azure platform with Terraform, led a 4-engineer team as technical lead and product owner, built KPI dashboards, and cut support processing time 90% with a GPT-based classifier ([17]); now you want to run the programs, not only build the parts.
   - How you use AI, in two sentences: the tools you use each week for documents and reports, and one result with a number, such as the classifier, with how you checked its output ([17]).
-  - Pay: give the same number you gave on the form (see `private/status-cleanup-2026-12-23/pay-answers-by-employer.md`, which is not in git). One engineering report warned that some offers came in well below the posted range ([21]) [candidate reports only].
+  - Pay: give the same number you gave on the form (see `private/career-profile/pay-answers-by-employer.md`, which is not in git). One engineering report warned that some offers came in well below the posted range ([21]) [candidate reports only].
 
 ### Online test (Less important)
 - Not reported for any program, project or IT role. Online tests (HackerRank, or online coding at LeetCode easy to medium level) appear only in Alarm.com engineering loops ([10], [21]) [candidate reports only], and the posting names no test ([1]). No reports either way: ask the recruiter.
@@ -169,7 +169,7 @@ Missing from the site:
 - Jira, Confluence and Scrum are not named in the CV ([17]), and neither is UiPath: name the tools you really used to plan and track work, explain how Jira tracks work (issues, workflows, filters, boards), and say you would learn the team's setup in the first weeks. Claim no more than you did.
 - No SOX, SOC 2 or ISO 27001 work ([17]): "I have not worked under those audits. I would expect audited changes to need an approval record, separation of duties and evidence, and I would learn your controls from the change process owners."
 - ITSM, change control and monitoring are partial ([17]): you ran logging and metrics on Kubernetes platforms, but no ITSM tool. Say so, and show how incident and change records would feed the KPIs.
-- Office 4 days a week in Tysons: the form asks you to agree to it. Give the same answer you gave on the form (see `private/status-cleanup-2026-12-23/pay-answers-by-employer.md`, which is not in git), and keep it the same in every round.
+- Office 4 days a week in Tysons: the form asks you to agree to it. Give the same answer you gave on the form (see `private/career-profile/pay-answers-by-employer.md`, which is not in git), and keep it the same in every round.
 
 ## Sources (Can skip)
 

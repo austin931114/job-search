@@ -100,9 +100,23 @@ window.CARD["acquia-cloud-financial-analyst-finops"] = {
   {
    "tier": "more",
    "ids": [
+    "cloud-cost"
+   ],
+   "why": "the posting's core duties: allocation and showback, a shared EKS cluster, Savings Plans and Reserved Instances, anomalies and tag coverage, month-end accruals, a driver-based forecast, cost to serve, CloudZero and Cost Explorer."
+  },
+  {
+   "tier": "more",
+   "ids": [
     "worktools"
    ],
    "why": "CloudZero, AWS Cost Explorer, Domo, Adaptive Insights and Salesforce are named, and none is on your CV; it shows how to answer for a tool you have not used, and has a Google Sheets section."
+  },
+  {
+   "tier": "more",
+   "ids": [
+    "bi-other"
+   ],
+   "why": "the posting asks for Domo and CloudZero dashboards as the one trusted source for cloud cost; it covers where Domo keeps the data, the shared logic and the cost."
   },
   {
    "tier": "more",
@@ -281,12 +295,8 @@ window.CARD["acquia-cloud-financial-analyst-finops"] = {
   }
  ],
  "missing": [
-  "FinOps cost allocation, showback and chargeback, including how to split a shared Amazon EKS cluster's cost across customers and products: ind-saas answers in two sentences how to report AI costs to finance (allocate by tags, divide by a business unit), and k8s explains why a cluster's bill grows, but nothing covers showback, chargeback or splitting a shared cluster's cost (the site's chargebacks are card chargebacks).",
-  "AWS commitments: Reserved Instances and Savings Plans, their coverage, utilization and amortization: no match for either; the site mentions Spot Instances only in passing, for EMR clusters and Auto Scaling groups, and design-cloud says in one line that a commitment for the steady base comes after the quick fixes.",
-  "Cloud cost tools: AWS Cost Explorer, the AWS Cost and Usage Report and CloudZero, and Domo's own features: worktools shows how to answer for any tool you have not used and the three layers every BI tool shares, and it names Domo but checked no Domo product facts; ind-saas names FOCUS, the common format for cloud and SaaS charges; nothing covers the other three.",
-  "Cost to serve and gross margin by customer and by subscription: ind-saas explains gross margin and how to raise an AI product's margin, bizcase works out a gross margin and has a term card for unit economics, and salesops defines the margin on a deal, but nothing covers cost to serve or margin by customer.",
-  "Cloud cost anomalies and tagging coverage: bizcase teaches how to split a number that moved; design-how answers in two follow-ups where to look when a bill doubles and how to stop a repeat (a budget alert at 80 percent of plan and tags for team and feature); azure has a term card for Cost Management budget alerts; but nothing covers anomaly detection on cost or how to measure how complete the cost tags are.",
-  "Month-end cloud accruals: estimating AWS, GCP and Snowflake usage before the invoice and fixing the difference later: capex and pm-forecast explain accruing work done but not yet invoiced, and pm-forecast reverses the accrual when the invoice posts; metrics and reconcile have a term card for the period close; but nothing covers usage-based cloud bills, and the site never explains GAAP.",
-  "A driver-based cloud cost forecast and a 3-year plan: pm-forecast and pm-budget forecast a project's final cost, pm-budget measures forecast error, dc-capacity forecasts a run-out date from a growth rate, and excel has FORECAST.ETS, but nothing builds a cloud cost forecast from usage, customer growth and the roadmap, or a plan for several years."
+  "Gross margin by customer and by subscription: Cloud cost: allocation, commitments and egress now works out the cloud cost to serve per customer in one example, as a share of the plan's price, and ind-saas and bizcase explain and work out a gross margin, but nothing computes gross margin by customer or by subscription.",
+  "Month-end accruals for GCP and Snowflake usage, and GAAP itself: Cloud cost: allocation, commitments and egress now works the accrual and true-up for an AWS bill from its daily cost data, but no subject says where the same data comes from for GCP or Snowflake, and the site never explains GAAP.",
+  "A 3-year cloud cost plan: Cloud cost: allocation, commitments and egress now builds a driver-based forecast for the next year from unit cost, growth and the roadmap, but nothing builds a plan for several years."
  ]
 };

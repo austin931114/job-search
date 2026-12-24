@@ -26,7 +26,7 @@ Two sections went into existing subjects: buying signals into [GTM engineering](
 - **Added:** all 14, in the order of how many open applications need them. They make 24 study guide sections, 114 quiz questions, 112 term cards and 19 exercises, in 13 new subjects and 2 existing ones.
 - **Written in two passes.** The first pass finished 5 topics. At about 18:00 the account reached its weekly usage limit and 7 of the 8 writers stopped. They were resumed later the same evening and finished the other 9.
 - **Study modes.** Every section follows the study modes format of 2026-12-23 (see "How the sections are built" below): a short answer to one interview question that takes 30 seconds to say, key points to tick, who asks, follow-up questions, traps, then the deep dive, and three questions to check yourself. "Only More important" leaves the quick review.
-- **Checks:** `node tools/subject-picks.js` rebuilt the picks (286 subjects, 1,477 places). `node check-data.js` found no problems, `node tests/serve-test.js` passed 51 of 51, and `node tools/study-modes.js` lists none of the 24 sections as lacking a part. In a browser, with a scratch answer log that stayed empty, all 15 subjects showed every block in both quick review and deep dive, with no console errors. "Only More important" hid every Less important block, every link inside the site opened, and the 34 study sheets that carry these subjects show each one under its tag. The source links were checked during review: IBM, Dune and Progress refuse automated requests but open in a browser.
+- **Checks** when the sections were added: `node tools/subject-picks.js` rebuilt the picks (286 subjects, 1,477 places). `node check-data.js` found no problems, `node tests/serve-test.js` passed 51 of 51, and `node tools/study-modes.js` lists none of the 24 sections as lacking a part. In a browser, with a scratch answer log that stayed empty, all 15 subjects showed every block in both quick review and deep dive, with no console errors. "Only More important" hid every Less important block, every link inside the site opened, and the 34 study sheets that carry these subjects show each one under its tag. The source links were checked during review: IBM, Dune and Progress refuse automated requests but open in a browser.
 
 ## Ranking: open applications that need each topic
 
@@ -352,13 +352,14 @@ Changes in 2025 and 2026 that the text states as of December 2026:
   - Microsoft retired Project for the web in August 2025, moving its plans into Planner, and retired Project Online on 2026-09-30.
 - **CRM:**
   - Salesforce Workflow Rules and Process Builder lost support on 2025-12-31, so automation is built in Flow.
-  - Salesforce still recommends permission sets on top of a minimal profile, although it dropped its plan to remove permissions from profiles.
-  - HubSpot now calls lists segments.
-- **Customer training:** Microsoft Teams live events were retired on 2026-06-30, so a hands-on class belongs in a meeting.
-- **Event tracking:** Adobe's upgrade guide (updated November 2026) calls props and eVars a legacy concept and points to Customer Journey Analytics.
+  - Salesforce still recommends permission sets on top of a minimal profile, although it cancelled its plan to retire permissions on profiles (help article of 2026-06-06).
+  - HubSpot now calls lists segments. Since API version 2026-09 (September 2026), HubSpot rejects API writes that miss a conditionally required property; workflows and older API versions still skip the rule.
+  - Gong's current matching rules are on its page Default CRM entity association (updated 2026-12-22), not on its June 2024 Salesforce page: contacts by email address or phone number, then accounts by website domain, then the deals open around the call whose owner joined, or all of them if no owner did.
+- **Customer training:** Microsoft Teams live events were retired on 2026-06-30, so a hands-on class belongs in a meeting. Town hall attendees can chat if the organizer turns it on, but can't use mics or cameras.
+- **Event tracking:** Adobe's upgrade guide (updated November 2026) calls props and eVars a legacy concept and points to Customer Journey Analytics. Google now recommends its Data Manager API over the Measurement Protocol for new server-to-server work (page updated June 2026).
 - **Attribution:** since 2026-01-12 Meta's Ads Insights API no longer returns the 7-day view and 28-day view windows.
 - **Snowflake:**
-  - Most Cortex AI Functions reached general availability on 2025-11-04 (AI_COMPLETE on 2025-11-21); the account privilege USE AI FUNCTIONS was added 2026-02-20; CORTEX_SEARCH_RETRIEVE runs searches from SQL since 2026-11-18.
+  - Most Cortex AI Functions reached general availability on 2025-11-04 (AI_COMPLETE on 2025-11-21, AI_FILTER and AI_AGG on 2026-01-22); AI_CLASSIFY costs 1.62 AI credits per million tokens in the Service Consumption Table of 2026-12-18, and an AI credit costs $2.00 with global routing or $2.20 with regional routing; the account privilege USE AI FUNCTIONS was added 2026-02-20; CORTEX_SEARCH_RETRIEVE runs searches from SQL since 2026-11-18.
   - Streamlit's container runtime reached general availability on 2026-03-09.
   - The three phases of required multi-factor sign-in ran from September 2025 to October 2026; phase 3 ends sign-in with a password alone for people and moves LEGACY_SERVICE users to SERVICE. Reader, trial and Snowflake Postgres accounts are exempt.
   - Delta Sharing became OpenSharing, announced 2026-06-10.
@@ -366,7 +367,7 @@ Changes in 2025 and 2026 that the text states as of December 2026:
   - Progress Software bought Domo's AI and data platform business on 2026-09-22.
   - Domo's AI Pro features use credits since 2025-10-01, and AI chat joined AI Pro on 2026-11-01.
   - Hex Threads went into public beta on 2025-10-01, and Hex announced Hex 4.0 on 2026-10-27.
-  - ThoughtSpot's documentation lists Spotter 3.
+  - ThoughtSpot's documentation lists Spotter 3, and since 2026 Spotter answers complex questions with AgentQL instead of search tokens.
 - **HR data:**
   - Executive Order 14173 revoked Executive Order 11246, which required federal contractors to keep affirmative action plans (revoked 2025-01-21, wind-down until 2025-04-21); a Labor Department rule rescinding its regulations took effect 2026-10-26. Section 503 and VEVRAA remain.
   - A final rule of the EEOC, published 2026-12-11 and effective 2027-02-09, rescinds the EEO-1 to EEO-6 reports; no EEO-1 collection for 2025 was opened.
@@ -442,15 +443,30 @@ Changes in 2025 and 2026 that the text states as of December 2026:
   - `boomi-data-engineer-i.md`, line 99 and source 7: Boomi's own copy of the Rivery release is dated 2024-12-17 and announced a definitive agreement; the card uses the Business Wire date, 2024-12-12.
   - The "Missing from the site" items that this work covers can be marked so. The list per card is in `research_notes/Missing data and business topics/00-plan-and-ranking.md`.
 
-## How the build works
+## How the files are kept
 
-The four site files are built, not written by hand. The parts, the overlays and the scripts are in `gaps-data-biz-kit/` in the session group's shared notes folder, which is outside the repository and only on the computer that made it:
+The four site files were first built from a kit, `gaps-data-biz-kit/`, in the session group's shared notes folder. The kit was retired in the review of 2026-12-23. Edit the site files directly, and never run the kit's `build.js` or `integrate.js`: they would write the old texts over the corrections. After a change, run the checks named in "The short version".
 
-- `parts/`: one reviewed JSON part per topic key;
-- `modes/`: the study modes overlay of each part (the short answer, follow-ups, traps and checks in the format's lengths, and the rewordings), with its `README.md`;
-- `build.js`: writes the four site files from the parts and the overlays (`node build.js [outDir]`; without outDir it writes into `site/data`);
-- `check-modes.js`: checks an overlay against the format's limits and lists words that would open a card with another meaning;
-- `scan-built.js`: the same word check on everything the built pages show;
-- `integrate.js` and `subject-links.js`: register the files, topics, subjects and sheet items, and add the subjects' links, each skipping what is already there.
+## Review 2026-12-23
 
-A change made straight in a site file is lost at the next build from the kit. So make a fix in the site file and in the kit's part or overlay, or only in the kit followed by a build. Then run the checks named in "The short version".
+Six checkers read the sources behind the 24 sections, 114 questions, 112 term cards and 19 exercises, and a second reader checked each correction against its source before it went in.
+
+| Claims checked | Wrong | Outdated | Unsupported | Not confirmed at first |
+|---|---|---|---|---|
+| 1,217 | 59 | 38 | 20 | 35 |
+
+The confirmed list had 230 items: 225 were applied and 5 were kept as they were. 28 more edits put the same facts right in other places, shortened quiz options that gave the answer away, or labeled a claim that could not be confirmed. Every fix with its source is in `research_notes/Missing data and business topics review/findings.md`.
+
+The main corrections:
+
+- **HubSpot:** required stage properties now also stop API writes, from API version 2026-09. Workflows still skip them.
+- **Gong:** a call goes to the open deals whose owner joined it, or to all open deals if none did, not to the deal with the closest activity.
+- **MS Project:** a manually scheduled task moves once, when the link is made, and not when its predecessor changes later.
+- **Snowflake:** AI_CLASSIFY has one published rate, so the cost example now gives a real figure (about 1,636 AI credits, about $3,300). AI_CLASSIFY has no limit of 500 labels.
+- **Staggered rollouts:** in the last launch year no comparison group is left, unless some places never launched.
+- **The 834 file:** health plans must accept it, but employers need not use it.
+- **Worked examples:** the CRM reconciliation table contradicted its own explanation (now 308 open and 644 won deals), and two dates and a sum were corrected.
+
+Confirmed during the fixes from one more source: a page layout requirement does not apply to API saves (Salesforce Help, 2026-11-09), the Data Import Wizard's 50,000 record and 50 field guidance, the Enterprise Edition API allowance, and TechnoMile's Growth CRM.
+
+Still not confirmed, and labeled as such in the text or left out of it: candidate reports about interview rounds, how imports treat HubSpot's stage rules, which service type Snowflake shows for AI functions, and the month Pardot was renamed.

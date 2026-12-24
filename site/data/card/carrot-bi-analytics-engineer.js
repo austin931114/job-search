@@ -184,6 +184,20 @@ window.CARD["carrot-bi-analytics-engineer"] = {
   {
    "tier": "more",
    "ids": [
+    "hr-data"
+   ],
+   "why": "eligibility files, and enrollment and engagement rates for one employer, behind the reports employers see; healthcare data is a nice-to-have in the posting."
+  },
+  {
+   "tier": "more",
+   "ids": [
+    "hc-plans"
+   ],
+   "why": "the panel's expected question on reporting health data safely: one employer's report from aggregate counts, with small groups hidden."
+  },
+  {
+   "tier": "more",
+   "ids": [
     "worktools"
    ],
    "why": "how to answer about Looker, DOMO or Power BI, which you have not used, with a short part on DOMO."
@@ -260,6 +274,6 @@ window.CARD["carrot-bi-analytics-engineer"] = {
   }
  ],
  "missing": [
-  "Benefits data for employer reports: members and their eligibility periods, employer customers, and per-member metrics. Carrot sells to employers and health plans; `health` covers claims, claims that arrive late and de-identification, and `ind-health` now covers member months and PMPM with a worked example, but no subject covers eligibility files (each member's coverage dates under each employer) or one report per employer customer."
+  "Eligibility periods in benefits data: each member's coverage dates under each employer, which per-member metrics are counted from. Carrot sells to employers and health plans. Narrowed on 2026-12-23: HR and benefits data: recruiting funnels, headcount plans and enrollment (`hr-data`) now covers eligibility files and enrollment and engagement rates for one employer, and Health plans, networks and the numbers behind them (`hc-plans`) covers one report per employer built from aggregate counts, with small groups hidden; `health` covers claims, claims that arrive late and de-identification, and `ind-health` covers member months and PMPM with a worked example."
  ]
 };

@@ -104,14 +104,16 @@ Study sheet for the job family: [Forward deployed engineer](../../site/prepare.h
 - More important: [Salesforce platform basics for consultants and forward deployed engineers](../../site/interview.html?guide=se#t-sfdc), a topic in the solutions interview guide (Apex, governor limits, sharing, Platform Events, MuleSoft, Agentforce's parts): 2026 finals asked for Salesforce experience ([13]).
 - More important: [Assistants over documents (RAG)](../../site/subject.html?id=rag) `rag` and [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`: a reported prep tip, and the STAR rounds.
 - More important: [B2B SaaS: seats, usage and outcome prices](../../site/subject.html?id=ind-saas) `ind-saas`: Salesforce's agent prices and latest quarter, for "What do you know about our industry?".
+- More important: [CRM setup and sales systems from the builder's side](../../site/subject.html?id=crm-admin) `crm-admin`: Flow, Salesforce's no-code automation, and how an org's objects, fields and access are set up; 2026 finals asked for Salesforce experience ([13]).
 - Less important: [When the questions go deeper than you know](../../site/subject.html?id=limit) `limit`, [Pushback, changes and proof](../../site/subject.html?id=design-defend) `design-defend` (the model-choice scenario), [Which model, how fast, how much](../../site/subject.html?id=aicost) `aicost`, [Explain it in plain words](../../site/subject.html?id=explain) `explain`, [Objections, competitors and salespeople](../../site/subject.html?id=objections) `objections`.
 - Less important: [Data pipelines: load, schedule, repair](../../site/subject.html?id=pipes) `pipes`, [Warehouses: speed and cost](../../site/subject.html?id=warehouse) `warehouse`, [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api`, [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools` (Snowflake, Databricks), [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`.
 - Less important: [Why this job, and why them?](../../site/subject.html?id=why) `why`, [The recruiter call](../../site/subject.html?id=recruiter) `recruiter`, [Your questions to them](../../site/subject.html?id=questions) `questions`, [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay`, [Negotiating and comparing offers](../../site/subject.html?id=hire-offer) `hire-offer` (a 2025 report of a first offer one level down).
+- Less important: [Integration platforms: iPaaS, managed ELT and system flows](../../site/subject.html?id=ipaas) `ipaas`: Informatica, and how Salesforce pairs it with Data 360 and MuleSoft.
 - Can skip: none (networking, Linux and data center topics are left off: the posting does not ask for them; no reports either way).
 
 Missing from the site:
-- Agentforce in depth (the reasoning engine, Agent Script, testing, Observability), Flow (Salesforce's no-code automation) and Data 360 with zero-copy access to Snowflake and Databricks: the site's Salesforce topic gives Agentforce one row.
-- Informatica and Agentic Work Units, one paragraph each.
+- Agentforce in depth (the reasoning engine, Agent Script, testing, Observability) and Data 360 with zero-copy access to Snowflake and Databricks: the site's Salesforce topic gives Agentforce one row.
+- Agentic Work Units, one paragraph.
 
 Where the site differs: `rounds-fde` cites one report for Salesforce's timed test (the roadmap and four FDE reports now back it; [3] [13] [15]) and leaves out the on-site rule ([2]).
 

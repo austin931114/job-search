@@ -244,21 +244,24 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "model validation"
     ],
     "short": "Controls over how models are built, validated, used, and monitored.",
+    "more": "Banks follow the guidance of April 17, 2026 from the Federal Reserve, the OCC and the FDIC (SR 26-2, or OCC Bulletin 2026-13). It replaced the 2011 guidance, SR 11-7. Freddie Mac and Fannie Mae follow FHFA's Advisory Bulletin 2013-07, with its supplement of December 2022 (AB 2022-03).",
     "ex": "An independent team tests a loss model before it is used for reserves.",
     "vs": "Model validation is one part; governance and monitoring are others.",
-    "test": "FHFA's Advisory Bulletin 2013-07 sets model risk expectations for Freddie Mac.",
+    "test": "Name the current guidance, SR 26-2, not SR 11-7. Then name what it asks for: documentation, validation, monitoring and a list of all models. For Freddie Mac, name FHFA's Advisory Bulletin 2013-07.",
     "see": [],
     "topics": [
       "credit"
     ],
     "roles": [
-      "analyst"
+      "analyst",
+      "data-ai"
     ],
     "from": [
       "analyst-prep:model-risk"
     ],
     "imp": {
-      "analyst": "skip"
+      "analyst": "more",
+      "data-ai": "less"
     }
   },
   {

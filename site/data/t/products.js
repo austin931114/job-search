@@ -272,6 +272,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "term": "Field mapping",
     "full": "",
     "topic": "products",
+    "local": true,
     "match": [
       "field mapping",
       "field mappings"
@@ -1543,6 +1544,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "term": "Incoterms",
     "full": "",
     "topic": "products",
+    "local": true,
     "match": [
       "Incoterms",
       "Incoterm",

@@ -519,7 +519,6 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "identity provider",
       "identity providers",
       "IdP",
-      "service provider",
       "SP-initiated",
       "IdP-initiated"
     ],

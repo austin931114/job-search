@@ -3114,8 +3114,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "devops": "more"
     },
     "match": [
-      "cgroup",
-      "control group"
+      "cgroup"
     ],
     "short": "A group of processes with a budget: how much memory, CPU and disk traffic they may use together.",
     "more": "The memory limit of a container is a cgroup limit. When the container needs more, the kernel ends a process inside it, even if the host has plenty of free memory. New systems have only cgroup v2, the second version: systemd 258 (September 2025) removed v1, Ubuntu 26.04 has no v1, Amazon Linux 2023 uses v2, and since Kubernetes 1.35 the kubelet, the Kubernetes agent on each node, refuses to start on a v1 node by default.",

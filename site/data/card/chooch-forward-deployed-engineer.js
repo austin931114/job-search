@@ -128,6 +128,13 @@ window.CARD["chooch-forward-deployed-engineer"] = {
   {
    "tier": "more",
    "ids": [
+    "django"
+   ],
+   "why": "the backend: Django, DRF, the ORM and migrations, Celery schedules, and the drf-spectacular contract with generated TypeScript types; Django is a must-have."
+  },
+  {
+   "tier": "more",
+   "ids": [
     "worktools"
    ],
    "why": "how to answer about Django and Celery, which you have not used; Django is a must-have."
@@ -274,9 +281,6 @@ window.CARD["chooch-forward-deployed-engineer"] = {
   }
  ],
  "missing": [
-  "Django and Django REST Framework: models, serializers, views, the ORM and migration files. The backend is Django; `worktools` covers only how to answer about a tool you have not used, and `db-change` covers changing a big table, not Django's migrations.",
-  "Celery: workers, a message broker, beat schedules, retries and tasks that are safe to run twice. Daily rollups run on Celery schedules; `pipes` covers a daily load, not Celery itself.",
-  "An OpenAPI contract with generated TypeScript client types (drf-spectacular). The typed API contract is in the posting; `langs` now covers JavaScript, TypeScript and React basics, but no subject covers API contracts or generated clients.",
   "Hospital supply chain basics: PAR and min/max levels, the ERP and MMIS as the system of record, and how a replenishment order flows. The customer round will use these; `dc-supply` covers reorder points and freight, `demand` covers forecasts by item and location for replenishment, and `health` covers patient data rules, but none covers hospital supply rooms.",
   "Computer vision in production: camera feeds, images taken on a schedule, model confidence, and why a camera count can disagree with a manual or ERP count. The product runs on this; no subject covers it."
  ]

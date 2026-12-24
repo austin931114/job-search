@@ -116,6 +116,13 @@ window.CARD["baublebar-analytics-engineer"] = {
   {
    "tier": "more",
    "ids": [
+    "ipaas"
+   ],
+   "why": "Fivetran is in the stack; it covers managed ELT into Snowflake: connectors, initial and incremental syncs, sync frequency, schema changes, deleted rows and a full reload."
+  },
+  {
+   "tier": "more",
+   "ids": [
     "code-read"
    ],
    "why": "the posting asks you to refactor existing SQL and models and troubleshoot failed transformations."
@@ -241,7 +248,6 @@ window.CARD["baublebar-analytics-engineer"] = {
   }
  ],
  "missing": [
-  "Retail and wholesale business data (what sell-through reports from retail partners, NetSuite records and Klaviyo events contain, and how they join to Shopify orders): the posting lists retail, wholesale and inventory data and these platforms as helpful. `model`, `payments` and `design-connect` cover a retail sales star, the online order flow and file feeds, `products` covers NetSuite only as the ledger a spend tool syncs to, and `worktools` covers only how to answer about a platform you have not used.",
-  "Fivetran basics (connectors, sync schedules, schema changes, re-syncs): Fivetran is in the stack; the site has one line on its default sync and one on its 2026 merger with dbt Labs, and `worktools` covers only how to answer about a tool you have not used."
+  "Retail and wholesale business data (what sell-through reports from retail partners, NetSuite records and Klaviyo events contain, and how they join to Shopify orders): the posting lists retail, wholesale and inventory data and these platforms as helpful. `model`, `payments` and `design-connect` cover a retail sales star, the online order flow and file feeds, `products` covers NetSuite only as the ledger a spend tool syncs to, and `worktools` covers only how to answer about a platform you have not used."
  ]
 };

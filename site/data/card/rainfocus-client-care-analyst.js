@@ -163,6 +163,20 @@ window.CARD["rainfocus-client-care-analyst"] = {
    "why": "."
   },
   {
+   "tier": "more",
+   "ids": [
+    "market-rainfocus"
+   ],
+   "why": "what the platform does from registration to show day, who pays around an event, the rivals, and when the desk is busiest."
+  },
+  {
+   "tier": "more",
+   "ids": [
+    "ipaas"
+   ],
+   "why": "the likely \"Salesforce or Marketo sync stopped creating leads\" question; how Marketo and Eloqua sync with Salesforce and why a sync stops silently."
+  },
+  {
    "tier": "less",
    "ids": [
     "http",
@@ -195,9 +209,9 @@ window.CARD["rainfocus-client-care-analyst"] = {
   }
  ],
  "missing": [
-  "Event technology basics: registration paths and attendee types, payments and refunds, session catalogs, speaker and exhibitor portals, meetings, lead retrieval, badges and check-in, the mobile app, hybrid streaming, post-event reports. A site search finds no \"event registration\" or \"lead retrieval\" (2026-12-23).",
+  "Event technology: how meetings, the mobile app and hybrid streaming work; Employer market: RainFocus only names them.",
   "Running a 24/7 support desk: a severity matrix, SLA clocks, Salesforce Service Cloud cases, knowledge-centered service, average handle time, shift handover. `reply` and `incident` cover replies and severity, and `writing` covers knowledge-centered service; no subject covers Service Cloud or handle time.",
-  "Marketing automation and CRM integrations: Marketo, Eloqua, Salesforce campaigns and leads, Adobe; how registrations sync, and why a sync silently stops. A site search finds no \"Marketo\" or \"Eloqua\" (2026-12-23)."
+  "Marketing automation and CRM integrations: how event registrations reach Salesforce campaigns and the marketing tools. The Marketo and Eloqua syncs with Salesforce are in Integration platforms: iPaaS, managed ELT and system flows."
  ],
  "market": "market-rainfocus"
 };

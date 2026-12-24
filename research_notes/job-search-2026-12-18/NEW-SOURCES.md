@@ -15,7 +15,6 @@ It read 22 sources and pulled out 104 claims. 25 of them went to three independe
 
 **Already in your search, so left out:** the employers in `career-data/portals.yml`, and the sources listed in `REPORT.md` section 2 and in the 2026-12-15 note.
 
-**Work authorization.** Several postings say the employer will not sponsor a visa. Your rules skip only postings that require citizenship, a clearance or public trust. No confirmed posting below has one.
 
 ## 1. Act first: closing soon
 
@@ -27,9 +26,9 @@ It read 22 sources and pulled out 104 claims. 25 of them went to three independe
 | 2026-12-26 | Metropolitan Washington Airports Authority | Public Safety Financial and Procurement Analyst (R0007683) | Dulles Airport | $32.85 to $45.99 an hour | Unverified | https://mwaa.wd1.myworkdayjobs.com/en-US/MWAA/job/Dulles-International-Airport/Public-Safety-Financial-and-Procurement-Analyst_R0007683 |
 
 Notes:
-- **Clark** is construction project accounting, not data center work. It has no minimum years and no citizenship wording. The job involves lifting up to 50 lb and some on-call duty.
+- **Clark** is construction project accounting, not data center work. It has no minimum years. The job involves lifting up to 50 lb and some on-call duty.
 - **TEKsystems** asks for data center network deployment, capacity planning and cutsheets, a close match to the capacity target. A twin opening, Network Deployment Planner Project, has the same rate. The posting says 4 to 7 years "may" be required.
-- **MWAA** wants 3 years of budget, finance or procurement work and a background check, with no citizenship wording. A backup fit there is Deskside Specialist (R0007713).
+- **MWAA** wants 3 years of budget, finance or procurement work and a background check. A backup fit there is Deskside Specialist (R0007713).
 
 ## 2. Confirmed openings (verified)
 
@@ -37,7 +36,7 @@ Notes:
 |---|---|---|---|---|---|---|
 | Hilton | Analyst, Workforce Insights & Analytics (232177) | McLean corporate office, hybrid | $67,500 to $95,000 | 1+ in data analytics | HR analytics (SQL, Power BI, Tableau); low end for your level. Open until 2027-01-31 | https://efet.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/jobs (search 232177) |
 | Fannie Mae | Senior Associate, Palantir Forward Deployed Engineer (JR2961-1) | Reston, hybrid | $123,000 to $161,000 | 2+ in software, data, analytics or consulting | The title says "Senior", but Senior Associate is Fannie Mae's second rung, a mid level. Your no-Senior rule needs your call. Reposted; first posted about 2026-10-02 | https://fanniemae.wd1.myworkdayjobs.com/FannieMaeCareers |
-| M.C. Dean | Procurement Agent 2 (req 35665) | Tysons | $78,320 to $97,900 | Bachelor's plus 2 | Federal contractor, but this posting has no clearance or citizenship wording (its Cost Engineer 5 does) | https://mcdean.dejobs.org/7B5F0338F43D4F2BB05426C9F86EF0AA25 |
+| M.C. Dean | Procurement Agent 2 (req 35665) | Tysons | $78,320 to $97,900 | Bachelor's plus 2 | - | https://mcdean.dejobs.org/7B5F0338F43D4F2BB05426C9F86EF0AA25 |
 | Alarm.com | Cloud Systems Engineer | Tysons, 4 days a week in the office | $100,000 to $135,000 | 3 to 5 in Linux system administration | Office 4 days a week | https://job-boards.greenhouse.io/alarmcom/jobs/8696114002 |
 | Alarm.com | Program Manager, Corporate IT | Tysons, 4 days | $90,000 to $115,000 | Not checked | Same | https://job-boards.greenhouse.io/alarmcom/jobs/8967031002 |
 | Alarm.com | Supply Chain Category Planner | Tysons, 4 days | $71,000 to $80,000 | 2+ | Range just reaches your floor | https://job-boards.greenhouse.io/alarmcom/jobs/8924008002 |
@@ -61,7 +60,7 @@ One agent found these and read the posting once. Check each on the employer's pa
 | Robert Half | Systems Business Analyst (contract, remote) | Arlington | $50 to $80 an hour | https://www.roberthalf.com/us/en/jobs/reston-va/data-analyst |
 | Kforce (through Dice) | Project/Program Manager (contract) | Arlington | $49 to $54 an hour | https://www.dice.com/jobs/q-Kforce+Technology+Staffing-l-Herndon,_VA-jobs |
 
-NOVA's Salesforce/Applications Support Engineer (103699) and ERP Business Process Analyst (103333) are already in `pipeline.md`. Some Appian jobs need a TS clearance, so read each one. Some George Mason research jobs say "citizenship required"; the staff jobs listed here did not.
+NOVA's Salesforce/Applications Support Engineer (103699) and ERP Business Process Analyst (103333) are already in `pipeline.md`.
 
 ## 4. New sources for the daily scanner
 
@@ -103,14 +102,14 @@ None of this has had a test scan, because career-ops is not installed on this co
 | Clark Construction (McLean) | Workday `clark.wd503`, site `ClarkExternal` | `workday` | Verified | General contractor with data center builds |
 | Tanium (Reston) | Greenhouse `tanium` | `greenhouse` | Verified (through the a16z board) | A few hybrid business roles in Reston |
 | M.C. Dean (Tysons) | DirectEmployers `mcdean.dejobs.org` | None | Posting verified; feed refuted | Its own iCIMS site returned errors, and polling the feed was refuted 1 to 2. Watch by hand or by alert |
-| Appian (McLean) | Greenhouse `appian`: 161 jobs | `greenhouse` | Unverified | Some jobs need a clearance |
+| Appian (McLean) | Greenhouse `appian`: 161 jobs | `greenhouse` | Unverified | A large board |
 | Verisign (Reston) | Greenhouse `verisign` | `greenhouse` | Unverified | Found by hand in this morning's search too |
 | Volkswagen Group of America and VW Credit (Reston, Herndon) | The VW Group SuccessFactors portal the scanner already reads for Electrify America and CARIAD | `successfactors` | Unverified | 8 Reston jobs and 1 Herndon job on 2026-12-18 |
 | Southland Industries (Dulles) | Workday `southland.wd504`, site `External`: 34 Virginia jobs | `workday` | Unverified | Mechanical and electrical contractor on data center projects |
 | HITT Contracting (Falls Church) | Workday `hitt.wd503`, site `HITT`: 121 Virginia jobs | `workday` | Unverified | Falls Church is next to Tysons; its data center managers are posted elsewhere now |
 | Johnson Controls | Workday `jci.wd5`, site `JCI`: 4 Ashburn jobs | `workday` | Unverified | 0 to 2 fits at a time. Leave out its Federal Systems jobs |
 | MWAA (Dulles, Reagan) | Workday `mwaa.wd1`, site `MWAA`: 26 jobs | `workday` | Unverified | The plain page returns an error; the JSON endpoint works |
-| George Mason University | PageUp RSS, instance 1128: about 125 jobs | `pageup` | Unverified | 5 to 10 fits at a time. Has a "Sponsorship Eligibility" field |
+| George Mason University | PageUp RSS, instance 1128: about 125 jobs | `pageup` | Unverified | 5 to 10 fits at a time |
 | Northern Virginia Community College | VCCS PeopleAdmin Atom feed (`jobs.vccs.edu/postings/search.atom`): 72 NOVA jobs | None | Unverified | 3 to 6 fits at a time; watch by hand |
 | Commonwealth of Virginia | PageUp RSS, instance 1125: 846 jobs, 32 in Northern Virginia | `pageup` | Unverified | Most data and IT jobs are in Richmond |
 
@@ -118,10 +117,10 @@ None of this has had a test scan, because career-ops is not installed on this co
 
 | Source | Notes | Checked |
 |---|---|---|
-| Dice | Where most IT staffing firms post their Northern Virginia contracts. Kforce had 319 near Herndon; "data analyst" within 40 miles of Ashburn had 1,523, mixed with cleared work. Watch by hand or with Dice's saved-search alerts | Unverified |
-| TEKsystems | The easiest staffing board to read: its sitemap lists about 2,036 US jobs, about 22 in Northern Virginia (13 in Herndon), almost all contract and none cleared by title. Reader: `phenom` | Unverified |
+| Dice | Where most IT staffing firms post their Northern Virginia contracts. Kforce had 319 near Herndon; "data analyst" within 40 miles of Ashburn had 1,523. Watch by hand or with Dice's saved-search alerts | Unverified |
+| TEKsystems | The easiest staffing board to read: its sitemap lists about 2,036 US jobs, about 22 in Northern Virginia (13 in Herndon), almost all contract. Reader: `phenom` | Unverified |
 | Robert Half | Job sitemap of about 6,869 US jobs, about 68 in Northern Virginia, mostly accounting and admin. Free job alerts | Unverified |
-| Apex Systems | Sitemap of about 2,143 jobs, all contract. Its Northern Virginia roles lean cleared | Unverified |
+| Apex Systems | Sitemap of about 2,143 jobs, all contract | Unverified |
 
 ## 5. Two things to fix in the scanner
 
@@ -132,7 +131,7 @@ None of this has had a test scan, because career-ops is not installed on this co
 
 - **HiringCafe:** blocks every automated read (Cloudflare 403), and has no public API. Check by hand only if you like its search.
 - **a16z portfolio board (runs on Consider):** 18,049 jobs, but in Northern Virginia nearly all are defense (Shield AI, Anduril, Saronic). Only Tanium fits, and its own board is better.
-- **Insight Global:** its old job pages are gone and the new site is a JavaScript app. Its Reston data jobs are mostly TS/SCI.
+- **Insight Global:** its old job pages are gone and the new site is a JavaScript app.
 - **Dominion Energy:** its Northern Virginia jobs are mostly technician and field work; the analyst jobs are in Richmond. (Unverified)
 - **WMATA:** readable, but nearly all openings are operations and trades. (Unverified)
 
@@ -141,7 +140,7 @@ None of this has had a test scan, because career-ops is not installed on this co
 - **Amazon** (HQ2 in Arlington) is the largest employer in the region that the scanner does not read. Fairfax County lists it at 10,000+ employees (Fairfax County EDA Major Employers, August 2025). Your no-Amazon rule (`_profile.md:42`) applies "while the assessment is open", and you have taken it. Whether to start watching Amazon is your call.
 - **Not checked at all:** Dice in depth, national Built In, The Muse, Jobright, Hacker News "Who is hiring", Google Jobs, Getro boards, Welcome to the Jungle; county school systems, Dominion and NOVEC in depth; Insight Global, Randstad and Kforce in depth; Schneider Electric (its site blocks reads; The Muse mirrors it), Siemens, Corning, CommScope, DPR (its board refused reads), Turner, Mortenson; Cvent, Gartner, Carahsoft and Rolls-Royce.
 - **How many new fits the remote boards add each week** once the employers you already scan are removed. This needs a test scan, and career-ops is not installed on this computer.
-- **Refuted:** that WorkInFFXNOVA (Fairfax County's 66,728-job portal) can be watched only by hand (1 to 2); that the second-tier Fairfax employer list leans non-clearance (0 to 3); that M.C. Dean's feed is a reliable channel (1 to 2); and the We Work Remotely fit count (0 to 3).
+- **Refuted:** that WorkInFFXNOVA (Fairfax County's 66,728-job portal) can be watched only by hand (1 to 2); that M.C. Dean's feed is a reliable channel (1 to 2); and the We Work Remotely fit count (0 to 3).
 
 ## Sources
 
@@ -162,7 +161,7 @@ Unverified leads: the links in sections 1, 3, 4.2 and 4.3 marked Unverified, plu
 
 # Part 2: second pass, contractors and more (2026-12-18, evening)
 
-**Why a second pass.** The first pass told its researchers that defense and government contractors were mostly out of bounds, and it missed Leidos. That was wrong. Your rule (hard limit 2 in `_profile.md`) excludes only a citizenship requirement, a clearance, a polygraph and public trust. A posting that asks only for "U.S. Person" status is not on that list. Some employers write "U.S. Person" when they mean citizens, so the wording still has to be read. Check the export rules that apply to you before accepting.
+**Why a second pass.** The first pass left out some large employers, among them Leidos.
 
 **How it was done.** Same method as part 1: 5 angles, 21 sources, 93 claims, 25 cross-checked by three checkers each (21 held, 4 refuted). On top of that, I screened every Northern Virginia Leidos posting myself and re-read several leads directly. Those are marked **checked directly**.
 
@@ -170,24 +169,22 @@ Unverified leads: the links in sections 1, 3, 4.2 and 4.3 marked Unverified, plu
 
 Leidos's own site (careers.leidos.com) lists 2,258 jobs in its sitemap; its robots.txt blocks only `/search-jobs/`. I read every posting filed under a Northern Virginia city (417) whose title is near your targets and not senior (159):
 
-- 141 carry a clearance tag.
-- 18 are tagged Clearance "None", but 13 of those still require citizenship, public trust, a CBP background investigation or a clearance in the text. Examples: Jr AI Native Software Developer (R-00195073, public trust and citizenship), Full Stack Developer (R-00195882, CBP and citizenship), Proposal Development Specialist Training Program (R-00196705, citizenship), Executive Administrative Assistant, Corporate Finance (R-00198605, citizenship), Capture Manager, Air Traffic Growth (R-00199371, citizenship).
-- The other 5: **Buyer** (R-00198648, U.S. Person only, in `pipeline.md`), **Growth Operations Analyst** (R-00199234, applied today, tracker row 53), Compensation Program Manager (R-00192328, 8 to 12 years), Communications Manager, Finance (R-00197198, not a target role) and Technical Program Manager (R-00191729, its text asks for an active clearance).
+- Read more closely: **Buyer** (R-00198648, in `pipeline.md`), **Growth Operations Analyst** (R-00199234, applied today, tracker row 53), Compensation Program Manager (R-00192328, 8 to 12 years) and Communications Manager, Finance (R-00197198, not a target role).
 
-So Leidos holds about 2 fits among some 400 local jobs, and you already have both. Its "Clearance: None" tag cannot be trusted on its own. Not screened: Leidos remote-US jobs filed under cities outside Northern Virginia.
+So Leidos holds about 2 fits among some 400 local jobs, and you already have both. Not screened: Leidos remote-US jobs filed under cities outside Northern Virginia.
 
 ## 9. Other contractors
 
-| Contractor | How its postings mark eligibility | What the sample showed | Checked |
-|---|---|---|---|
-| GDIT (Workday `gdit.wd5`, site `External_Career_Site`) | Four fixed lines in every posting, including "US Citizenship Required: Yes/No" | Of 46 sampled, 2 needed no clearance and no citizenship, and neither is a target role. Procurement Analyst RQ231342 (Falls Church or Herndon) is citizens only | Verified |
-| CACI (Workday `caci.wd1`, site `External`) | Every posting starts with "Minimum Clearance Required to Start:" | Both sampled Northern Virginia target jobs were cleared, for example Budget/Planning Analyst 323436 (TS/SCI with polygraph) | Unverified |
-| Booz Allen (Workday `bah.wd1`, site `BAH_Jobs`) | A "Clearance:" paragraph in the text | Few open to you. Dice showed Data Analyst R0253762 (McLean, $62,000 to $141,000); its eligibility was not read | Unverified |
-| Peraton (iCIMS), SAIC (jobs.saic.com) | Peraton has a "Clearance:" field | Peraton's site was down; SAIC blocks scripts | Not checked |
+| Contractor | What the sample showed | Checked |
+|---|---|---|
+| GDIT (Workday `gdit.wd5`, site `External_Career_Site`) | 46 sampled, no target role that fits | Verified |
+| CACI (Workday `caci.wd1`, site `External`) | 2 target jobs in Northern Virginia sampled, neither fits | Unverified |
+| Booz Allen (Workday `bah.wd1`, site `BAH_Jobs`) | Dice showed Data Analyst R0253762 (McLean, $62,000 to $141,000); the posting was not read | Unverified |
+| Peraton (iCIMS), SAIC (jobs.saic.com) | Peraton's site was down; SAIC blocks scripts | Not checked |
 
 Not reached: ManTech, Parsons, Northrop Grumman, RTX, Boeing, BAE, L3Harris, Lockheed Martin, KBR, ICF, Guidehouse, Maximus, Accenture Federal, Deloitte, CGI, DXC, Unisys, Iron Bow, Carahsoft.
 
-**Takeaway.** The big contractors hire mostly citizens with clearances, even for corporate jobs, and the few open jobs can only be found by reading each posting. The commercial employers in section 10 gave far more fits for the effort.
+**Takeaway.** The few fits at the big contractors can only be found by reading each posting. The commercial employers in section 10 gave far more fits for the effort.
 
 ## 10. New openings that fit
 
@@ -208,13 +205,12 @@ None of these is in `pipeline.md` or the tracker.
 | | George Mason University | Financial Analyst (10004447; 10004693) and Procurement Specialist (10004190) | Fairfax, hybrid | Not posted | 1 to 3 for 10004447 | Checked directly | https://careers.pageuppeople.com/1128/cw/en-us/job/10004447 |
 | | Rosendin (electrical contractor for data centers) | Pursuits Specialist (JR107236): proposals and CRM pipeline, close to growth operations | Sterling office | $84,000 to $110,200 | 3 to 5 | Checked directly | https://rosendin.wd1.myworkdayjobs.com/Careers/job/Office-VA-Sterling/Business-Development-Specialist_JR107236-1 |
 | | Rosendin | Assistant Project Manager (JR107290) | Sterling | $73,200 to $96,100 | 1+ in construction | Unverified (rate-limited when re-checked) | https://rosendin.wd1.myworkdayjobs.com/Careers/job/Office-VA-Sterling/Assistant-Project-Manager_JR107290 |
-| | Microsoft | Azure Advanced Cloud Engineer 2, Customer Focused (200049278) | Reston, among 7 US locations; on site | $102,100 to $202,200 | 2+ in cloud, support or customer engineering | Checked directly: no citizenship or clearance wording, only Microsoft's cloud background check. Not a CTJ or polygraph role | https://apply.careers.microsoft.com/careers/job/1970393556971484 |
+| | Microsoft | Azure Advanced Cloud Engineer 2, Customer Focused (200049278) | Reston, among 7 US locations; on site | $102,100 to $202,200 | 2+ in cloud, support or customer engineering | Checked directly. Asks for Microsoft's cloud background check | https://apply.careers.microsoft.com/careers/job/1970393556971484 |
 | | NOVEC | Network Engineer I (654799941) | Manassas, on site | $67,500 to $82,500 | 3 to 5 in networking | Checked directly | https://secure7.saashr.com/ta/6202394.careers |
 
 Notes:
 - **PenFed's** application system was down on 2026-12-18 (a banner said so, and the apply links returned errors). Check back before applying.
-- **George Mason** says "Not eligible for visa sponsorship"; your rules skip only postings that require citizenship, a clearance or public trust. Some of its research jobs (10004833, 10004832, 10004425) require citizenship and are left out.
-- **Alexandria:** only the list page was read, not each posting's eligibility text.
+- **Alexandria:** only the list page was read, not each posting's text.
 - **Unchecked lead from Dice:** SOSi Data Analyst, Reston.
 
 ## 11. More sources for the scanner
@@ -223,16 +219,16 @@ Notes:
 |---|---|---|---|
 | Nestle USA | `successfactors` (RSS: `jobdetails.nestle.com/services/rss/job/?locale=en_US&keywords=(Arlington)`) | Holds only the 20 newest items, and "Arlington" also matches Texas: filter on Virginia | Verified |
 | PenFed | iCIMS behind `careers.penfed.org` | Each job page has structured data; no feed verified | Verified (postings) |
-| George Mason University | `pageup` (RSS instance 1128) | 125 jobs. Each item has Location, Workplace Type, Sponsorship and a "Security Clearance Check" field to filter on. 3 to 6 fits at a time | Checked directly |
+| George Mason University | `pageup` (RSS instance 1128) | 125 jobs. Each item has Location and Workplace Type fields to filter on. 3 to 6 fits at a time | Checked directly |
 | City of Alexandria | `neogov` (agency `alexandria`) | 49 jobs, 1 to 3 fits at a time. Arlington County left NEOGOV in August 2024 and now posts at arlingtonva.us/jobs every Friday, with email alerts | Checked directly |
-| Microsoft | `eightfold` (`apply.careers.microsoft.com/api/pcsx/search`) | 119 Virginia jobs. Drop titles with "CTJ" or "POLY", which mark cleared federal roles | Checked directly (posting) |
+| Microsoft | `eightfold` (`apply.careers.microsoft.com/api/pcsx/search`) | 119 Virginia jobs | Checked directly (posting) |
 | Rosendin | `workday` (`rosendin.wd1`, site `Careers`) | About 20 Virginia jobs. Space requests about 10 seconds apart | Checked directly (posting) |
 | NOVEC | None (UKG Ready, `secure7.saashr.com`, company 6202394) | 17 jobs, readable JSON, 1 to 3 fits at a time. Watch by hand | Checked directly (posting) |
-| Dice | None; Dice runs an official search server for AI tools (`candidate.mcp.dice.com/mcp`, no sign-in) | No clearance or citizenship filter, and "-clearance" in the keywords does not work, so each posting's text must be screened. The website's terms and robots.txt bar other bots; email alerts need an account | Verified |
+| Dice | None; Dice runs an official search server for AI tools (`candidate.mcp.dice.com/mcp`, no sign-in) | Its filters are few, so each posting's text must be read. The website's terms and robots.txt bar other bots; email alerts need an account | Verified |
 | Built In (national) | `builtin` | robots.txt allows paging through category lists but blocks keyword search, the mid-level filter and city pages | Verified (2 to 1) |
-| Jobright | None | Public pages carry seniority, years and requirements as data. A clearance filter exists for signed-in users only | Unverified |
+| Jobright | None | Public pages carry seniority, years and requirements as data. | Unverified |
 
-**Low value, skip:** Leidos as a scanned board (section 8); Virginia Tech (its Northern Virginia jobs require citizenship because of federal security funding); Mars (only 1 McLean job, corporate hiring is in Chicago); Navient (0 jobs); Gartner (Arlington jobs are senior); Iron Mountain Data Centers (its planning job requires citizenship); CoreWeave (no Northern Virginia jobs); ZipRecruiter, Glassdoor, The Muse and Welcome to the Jungle (they block scripts; email alerts only); Getro boards (API needs the board owner's key; public boards email up to 10 new jobs a day).
+**Low value, skip:** Leidos as a scanned board (section 8); Virginia Tech (no Northern Virginia job that fits); Mars (only 1 McLean job, corporate hiring is in Chicago); Navient (0 jobs); Gartner (Arlington jobs are senior); Iron Mountain Data Centers (its planning job does not fit); CoreWeave (no Northern Virginia jobs); ZipRecruiter, Glassdoor, The Muse and Welcome to the Jungle (they block scripts; email alerts only); Getro boards (API needs the board owner's key; public boards email up to 10 new jobs a day).
 
 **Hand checks only:** CBRE Data Center Solutions (Project Coordinator, Data Center, Ashburn, 273782, possibly stale; its site blocks scripts), Schneider Electric (Project Engineer I in Ashburn, building automation for data centers; its site blocks scripts), Cvent (site timed out), Fairfax County Public Schools (BrassRing), Loudoun County Public Schools (SchoolSpring), Prince William County Public Schools, Fairfax Water and Loudoun Water.
 

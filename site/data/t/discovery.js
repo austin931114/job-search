@@ -40,8 +40,6 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "match": [
       "open-ended question",
       "open-ended questions",
-      "open question",
-      "open questions",
       "TED"
     ],
     "short": "A question that cannot be answered with yes, no, or one word, so the customer explains in their own words.",

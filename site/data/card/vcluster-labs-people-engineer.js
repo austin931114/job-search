@@ -163,6 +163,41 @@ window.CARD["vcluster-labs-people-engineer"] = {
    "why": "it names vCluster Labs among developer software companies and among the employers where AI laws matter more; its rules topic covers GDPR and data processing agreements, the EU AI Act's rules for AI in hiring, and Colorado's 2027 law on automated employment decisions, which all bear on an HR agent (added to the site 2026-12-23)."
   },
   {
+   "tier": "more",
+   "ids": [
+    "access-life"
+   ],
+   "why": "the employee lifecycle from offer to offboarding, with Rippling and Ashby feeding accounts."
+  },
+  {
+   "tier": "more",
+   "ids": [
+    "ipaas"
+   ],
+   "why": "one hire moving from Ashby to the HR system and Carta, and the webhooks behind it."
+  },
+  {
+   "tier": "more",
+   "ids": [
+    "hr-data"
+   ],
+   "why": "recruiting funnel and headcount numbers for the weekly dashboards."
+  },
+  {
+   "tier": "more",
+   "ids": [
+    "privacy-laws"
+   ],
+   "why": "employee data across 20+ countries, works councils, and what an employer of record is."
+  },
+  {
+   "tier": "more",
+   "ids": [
+    "mcp-build"
+   ],
+   "why": "the MCP connections to Ashby, Rippling, Carta and Notion that the posting names."
+  },
+  {
    "tier": "less",
    "ids": [
     "design-blocks",
@@ -192,12 +227,8 @@ window.CARD["vcluster-labs-people-engineer"] = {
   }
  ],
  "missing": [
-  "HR systems and people data: an applicant tracking system such as Ashby, an HR system such as Rippling, equity records in Carta, recruiting funnel numbers.",
-  "Privacy for employee data across countries (pay, performance): `ind-saas` now covers GDPR, data processing agreements and the AI laws on hiring from a vendor's side; how a company handles its own employees' data across countries is still missing.",
   "Building on Cloudflare Workers.",
   "A Slack bot with ticket hand-off (Jira Service Management or Zendesk).",
-  "Building an MCP server: the site covers connecting to and vetting one, and `ind-saas` notes the July 2026 MCP version, but nothing covers building one.",
-  "Attrition and time-to-fill forecasting with small data.",
-  "Employer of record (EOR) basics."
+  "Attrition and time-to-fill forecasting with small data."
  ]
 };

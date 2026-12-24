@@ -142,6 +142,13 @@ window.CARD["honeycomb-forward-deployed-engineer"] = {
    "why": "Kubernetes, Terraform, Helm and CI/CD are named in the requirements; no reports either way."
   },
   {
+   "tier": "more",
+   "ids": [
+    "otel"
+   ],
+   "why": "hands-on spans and semantic conventions, Refinery and dynamic sampling, and Honeycomb's boards, triggers and SLOs; the posting names all of it."
+  },
+  {
    "tier": "less",
    "ids": [
     "project"
@@ -191,7 +198,5 @@ window.CARD["honeycomb-forward-deployed-engineer"] = {
    "why": "the form did not ask, and pay is base plus commission, so expect the question in the recruiter call."
   }
  ],
- "missing": [
-  "Refinery and dynamic sampling (the site has one line on head versus tail sampling); hands-on OpenTelemetry instrumentation (adding spans and attributes, semantic conventions); Honeycomb's own product (boards, triggers and its SLO feature)."
- ]
+ "missing": []
 };

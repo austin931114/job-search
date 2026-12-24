@@ -187,6 +187,13 @@ window.CARD["inovalon-cloud-operations-engineer"] = {
    "why": "the hiring manager talk, which in one 2024 report became a technical interview."
   },
   {
+   "tier": "more",
+   "ids": [
+    "cloud-cost"
+   ],
+   "why": "Savings Plans and other commitments on the steady base, and anomaly and budget alerts; the posting names cost efficiency."
+  },
+  {
    "tier": "less",
    "ids": [
     "ready",
@@ -250,6 +257,6 @@ window.CARD["inovalon-cloud-operations-engineer"] = {
   }
  ],
  "missing": [
-  "AWS cost work: rightsizing and Savings Plans. The posting names cost efficiency, and no site text mentions rightsizing or Savings Plans (keyword check, 2026-12-23). Now on the site: S3 storage classes, their minimum storage times and Intelligent-Tiering, in AWS core services."
+  "AWS rightsizing in practice: finding oversized instances and resizing them (the site names it only as removing waste). The posting names cost efficiency. Now on the site: S3 storage classes, their minimum storage times and Intelligent-Tiering, in AWS core services."
  ]
 };

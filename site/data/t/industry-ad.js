@@ -36,7 +36,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "vs": "CPM is the price per 1,000 impressions in one deal or bid; eCPM is the actual revenue per 1,000 impressions across all of them.",
     "test": "Is a higher eCPM always better? No: higher floor prices can raise eCPM while fewer ads sell, so page RPM shows the net effect per pageview.",
     "see": ["ssp", "reporting-discrepancy"], "from": ["industry-2026-12-23:ecpm"] },
-  { "id": "reporting-discrepancy", "term": "reporting discrepancy", "topic": "industry", "topics": ["industry"],
+  { "id": "reporting-discrepancy", "term": "reporting discrepancy", "topic": "industry", "topics": ["industry", "analytics", "birounds", "reconcile"], "local": true,
     "roles": ["support", "data-ai", "bi-ae", "solutions"],
     "imp": { "support": "more", "data-ai": "less", "bi-ae": "less", "solutions": "less" },
     "match": ["reporting discrepancy", "reporting discrepancies", "discrepancy", "discrepancies"],

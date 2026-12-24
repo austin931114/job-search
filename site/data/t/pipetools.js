@@ -294,7 +294,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "match": [
       "Jenkins agent",
       "Jenkins controller",
-      "executor"
+      "Jenkins executor"
     ],
     "short": "The controller plans the work and shows the page. Agents are the machines that run the builds.",
     "more": "Each agent has a number of executors, which is how many builds it can run at once. Labels say what it can do.",

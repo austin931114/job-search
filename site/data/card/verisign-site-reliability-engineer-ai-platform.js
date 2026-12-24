@@ -112,7 +112,7 @@ window.CARD["verisign-site-reliability-engineer-ai-platform"] = {
    "ids": [
     "dns"
    ],
-   "why": ", with its section on DNS at a company that runs DNS (zone transfers, DNSSEC, anycast). That section names Verisign but predates the 2026 KSK rollover."
+   "why": ", with its section on DNS at a company that runs DNS (zone transfers, DNSSEC, anycast). That section names Verisign and now covers the 2026 root key change: KSK and ZSK, and who maintains the root zone."
   },
   {
    "tier": "more",
@@ -141,6 +141,27 @@ window.CARD["verisign-site-reliability-engineer-ai-platform"] = {
     "ind-sec"
    ],
    "why": "Verisign's line for \"What do you know about our industry?\": a registry paid a fee for each.com and.net name registered or renewed, 182.5 million names in Q3 2026, its renewal rate, and.web (added to the site 2026-12-23)."
+  },
+  {
+   "tier": "more",
+   "ids": [
+    "access-life"
+   ],
+   "why": "onboarding, access reviews and offboarding for platform users, which the posting names."
+  },
+  {
+   "tier": "more",
+   "ids": [
+    "patch"
+   ],
+   "why": "monthly patching in change windows, in batches, with health checks and rollback."
+  },
+  {
+   "tier": "more",
+   "ids": [
+    "k8s-self"
+   ],
+   "why": "certificate rotation, etcd snapshots and upgrades on clusters you run yourself."
   },
   {
    "tier": "less",
@@ -182,15 +203,21 @@ window.CARD["verisign-site-reliability-engineer-ai-platform"] = {
   {
    "tier": "less",
    "ids": [
+    "gpu"
+   ],
+   "why": "device plugins and GPU quotas per team, for model serving on your own hardware; the posting names no GPUs."
+  },
+  {
+   "tier": "less",
+   "ids": [
     "code-puzzle"
    ],
    "why": "no reports either way for SRE; one light session."
   }
  ],
  "missing": [
-  "Serving LLMs on your own hardware: device plugins, model storage for many teams, quotas per team. The site now has inference servers (\"How a language model works\" in `ml`: prefill, decode, the KV cache, batching and vLLM's settings), and two cases in `k8s-bad`: \"The GPU job that nobody picks up\" (a GPU node's taint, and a Pod asking for nvidia.com/gpu) and \"The model server never finishes starting\" (a model file loaded over the network).",
-  "Change management for platform work: `it-desk` now covers change windows, approvals and a rollback plan, for IT desk changes (\"Tickets, priorities and changes\"); patch cycles, and the same steps for a platform, are still missing.",
-  "Bare-metal Kubernetes upkeep: `k8s` now has version upgrades (\"Drains, upgrades and disruption budgets\") and when to restore etcd from a snapshot (a follow-up in \"Pods, Deployments and what happens after apply\"); certificate rotation and admission policies such as Kyverno are still missing.",
-  "Access lifecycle for an internal platform: onboarding, access reviews, offboarding. The site has onboarding and offboarding only for company apps with single sign-on, in the case \"Five thousand people, one sign-in\" (`design-access`), and `ind-sec` only names access reviews as audit evidence.- Registry and root zone primer: registry versus registrar (the site covers registrars only as where name servers are set, and `ind-sec` the registry's fee for each name), the root zone maintainer, KSK and ZSK, and the 2026 KSK rollover."
+  "Serving LLMs on your own hardware: model storage shared by many teams. The closest site text is the case \"The model server never finishes starting\" in `k8s-bad` (a model file loaded over the network).",
+  "Bare-metal Kubernetes upkeep: admission policies such as Kyverno.",
+  "Registry versus registrar: the site covers registrars only as where name servers are set, and `ind-sec` the registry's fee for each name."
  ]
 };

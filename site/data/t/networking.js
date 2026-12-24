@@ -633,6 +633,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "id": "a-record",
     "term": "A and AAAA records",
     "topic": "networking",
+    "local": true,
+    "cased": true,
     "match": [
       "A record",
       "AAAA",
@@ -650,7 +652,14 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "cname"
     ],
     "topics": [
-      "networking"
+      "networking",
+      "netdeep",
+      "webbase",
+      "web",
+      "linuxnet",
+      "aws-core",
+      "osbasics",
+      "itsupport"
     ],
     "roles": [
       "support",
@@ -1424,6 +1433,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "term": "HTTP 401",
     "full": "Unauthorized",
     "topic": "networking",
+    "local": true,
     "match": [
       "401"
     ],
@@ -1439,7 +1449,23 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "iam"
     ],
     "topics": [
-      "networking"
+      "networking",
+      "netdeep",
+      "webbase",
+      "web",
+      "serverless",
+      "scripts",
+      "websec",
+      "deploy",
+      "deploytrouble",
+      "customers",
+      "livecoding",
+      "api",
+      "aws-core",
+      "llm",
+      "containers",
+      "health",
+      "python"
     ],
     "roles": [
       "support",
@@ -1454,6 +1480,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "term": "HTTP 403",
     "full": "Forbidden",
     "topic": "networking",
+    "local": true,
     "match": [
       "403",
       "HTTP 403"
@@ -1470,7 +1497,24 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "api-gateway"
     ],
     "topics": [
-      "networking"
+      "networking",
+      "netdeep",
+      "webbase",
+      "web",
+      "serverless",
+      "scripts",
+      "websec",
+      "deploy",
+      "deploytrouble",
+      "customers",
+      "livecoding",
+      "api",
+      "aws-core",
+      "aiml",
+      "ops",
+      "design",
+      "containers",
+      "python"
     ],
     "roles": [
       "support",
@@ -1485,6 +1529,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "term": "HTTP 404",
     "full": "Not Found",
     "topic": "networking",
+    "local": true,
     "match": [
       "404"
     ],
@@ -1499,7 +1544,23 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "target-group"
     ],
     "topics": [
-      "networking"
+      "networking",
+      "netdeep",
+      "webbase",
+      "web",
+      "serverless",
+      "scripts",
+      "websec",
+      "deploy",
+      "deploytrouble",
+      "customers",
+      "livecoding",
+      "api",
+      "aws-core",
+      "design",
+      "k8s",
+      "python",
+      "looker"
     ],
     "roles": [
       "support",
@@ -1514,6 +1575,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "term": "HTTP 429",
     "full": "Too Many Requests",
     "topic": "networking",
+    "local": true,
     "match": [
       "429",
       "HTTP 429",
@@ -1531,7 +1593,25 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "http-503"
     ],
     "topics": [
-      "networking"
+      "networking",
+      "netdeep",
+      "webbase",
+      "web",
+      "serverless",
+      "scripts",
+      "websec",
+      "deploy",
+      "deploytrouble",
+      "customers",
+      "livecoding",
+      "api",
+      "aws-core",
+      "aiml",
+      "llm",
+      "design",
+      "crmadmin",
+      "seloop",
+      "ipaas"
     ],
     "roles": [
       "support",
@@ -1589,6 +1669,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "term": "HTTP 502",
     "full": "Bad Gateway",
     "topic": "networking",
+    "local": true,
     "match": [
       "502",
       "HTTP 502"
@@ -1605,7 +1686,22 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "tcp-reset"
     ],
     "topics": [
-      "networking"
+      "networking",
+      "netdeep",
+      "webbase",
+      "web",
+      "serverless",
+      "scripts",
+      "websec",
+      "deploy",
+      "deploytrouble",
+      "customers",
+      "livecoding",
+      "api",
+      "aws-core",
+      "deployops",
+      "linux",
+      "k8s"
     ],
     "roles": [
       "support",
@@ -1620,6 +1716,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "term": "HTTP 503",
     "full": "Service Unavailable",
     "topic": "networking",
+    "local": true,
     "match": [
       "503",
       "HTTP 503"
@@ -1636,7 +1733,25 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "http-429"
     ],
     "topics": [
-      "networking"
+      "networking",
+      "netdeep",
+      "webbase",
+      "web",
+      "serverless",
+      "scripts",
+      "websec",
+      "deploy",
+      "deploytrouble",
+      "customers",
+      "livecoding",
+      "api",
+      "aws-core",
+      "deployops",
+      "aiml",
+      "llm",
+      "design",
+      "k8s",
+      "oatests"
     ],
     "roles": [
       "support",
@@ -1651,6 +1766,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "term": "HTTP 504",
     "full": "Gateway Timeout",
     "topic": "networking",
+    "local": true,
     "match": [
       "504",
       "HTTP 504"
@@ -1667,7 +1783,24 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "alb-idle-timeout"
     ],
     "topics": [
-      "networking"
+      "networking",
+      "netdeep",
+      "webbase",
+      "web",
+      "serverless",
+      "scripts",
+      "websec",
+      "deploy",
+      "deploytrouble",
+      "customers",
+      "livecoding",
+      "api",
+      "aws-core",
+      "deployops",
+      "linux",
+      "k8s",
+      "design",
+      "databases"
     ],
     "roles": [
       "support",
@@ -1808,6 +1941,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "id": "proxy",
     "term": "Proxy",
     "topic": "networking",
+    "local": true,
     "match": [
       "proxy",
       "reverse proxy"
@@ -1824,7 +1958,19 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "x-forwarded-for"
     ],
     "topics": [
-      "networking"
+      "networking",
+      "netdeep",
+      "webbase",
+      "web",
+      "serverless",
+      "scripts",
+      "k8s",
+      "llm",
+      "api",
+      "events",
+      "linuxnet",
+      "aws-core",
+      "websec"
     ],
     "roles": [
       "support",

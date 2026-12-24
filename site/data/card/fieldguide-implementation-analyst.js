@@ -155,6 +155,13 @@ window.CARD["fieldguide-implementation-analyst"] = {
    "why": "the hiring manager or team round, step 2."
   },
   {
+   "tier": "more",
+   "ids": [
+    "audit-controls"
+   ],
+   "why": "trial balances, chart of accounts mapping, control matrices and how SOC 2 and SOX engagements run, all named in the posting."
+  },
+  {
    "tier": "less",
    "ids": [
     "tests",
@@ -189,7 +196,6 @@ window.CARD["fieldguide-implementation-analyst"] = {
   }
  ],
  "missing": [
-  "Audit data basics: trial balance, chart of accounts mapping, control matrix, and how SOC 2 and SOX engagements are organized. No subject mentions trial balances or control matrices.",
   "Setting up a customer's account in a SaaS product: engagement templates and role-based permissions for a firm's own staff (`design-access` covers keeping customers apart, not this). Now on the site: a short glossary entry on role-based access (rights belong to a role, taken from the customer's sign-in groups) in How to answer a design question; engagement templates are still missing."
  ]
 };

@@ -43,7 +43,7 @@ Live coding or a hands-on lab: no reports either way at Navy Federal. Take-home:
 
 ### Recruiter screen (More important)
 - Prepare the elevator pitch the guide asks for: who you are, your goals, what you add (as of 2026-12-23; [1]).
-- Expect your Kubernetes years, AKS or not, Azure or another cloud, the hybrid schedule in Vienna or Pensacola, Monday to Friday 8:00 to 4:30 (as of 2026-12; [4]). The posting gives no number of office days. If asked about pay, give the same number you gave on the form (see `private/status-cleanup-2026-12-23/pay-answers-by-employer.md`, which is not in git).
+- Expect your Kubernetes years, AKS or not, Azure or another cloud, the hybrid schedule in Vienna or Pensacola, Monday to Friday 8:00 to 4:30 (as of 2026-12; [4]). The posting gives no number of office days. If asked about pay, give the same number you gave on the form (see `private/career-profile/pay-answers-by-employer.md`, which is not in git).
 - Follow-up depth: not reported.
 
 ### Technical interview: Kubernetes and AKS operations (More important)

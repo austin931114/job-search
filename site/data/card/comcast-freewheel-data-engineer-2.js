@@ -264,10 +264,17 @@ window.CARD["comcast-freewheel-data-engineer-2"] = {
     "oa-video"
    ],
    "why": "third-party guides say Comcast's first interview is often a HireVue video (all Comcast roles); no FreeWheel report has one."
+  },
+  {
+   "tier": "less",
+   "ids": [
+    "objstore"
+   ],
+   "why": "minIO, the on-premises object store in the posting's second duty list, and pointing S3 tools at it. Low priority."
   }
  ],
  "missing": [
   "Reading a Spark job in Scala, the language of the team's log application: no match for Scala beyond a few lines on Datasets (`langs` covers Java, JavaScript and Go, not Scala). Low priority, since the posting accepts Python.",
-  "Teradata and minIO, the on-premises warehouse and object store in the posting's second duty list: no match for either as a tool (Teradata appears only as an employer in the AI engineer guide; an earlier check counted a data center page, but that match was inside the word \"Dominion\"). `worktools` gives the general way to talk about an unused tool. Low priority."
+  "Teradata, the on-premises warehouse in the posting's second duty list: no match as a tool (Teradata appears only as an employer in the AI engineer guide and in the note on this posting in Object storage outside AWS: B2, R2 and MinIO (`objstore`), which now covers minIO; an earlier check counted a data center page, but that match was inside the word \"Dominion\"). `worktools` gives the general way to talk about an unused tool. Low priority."
  ]
 };

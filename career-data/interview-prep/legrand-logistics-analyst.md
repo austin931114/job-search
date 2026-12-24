@@ -42,7 +42,7 @@ Typical: 2 to 4 interviews after the application (an HR interview, a hiring mana
 - Follow-up depth: not reported.
 - What a strong answer shows:
   - One example for each of the five values (see Values below).
-  - On pay, give the same number you gave on the form (see `private/status-cleanup-2026-12-23/pay-answers-by-employer.md`, which is not in git). The posting gives no range ([1]).
+  - On pay, give the same number you gave on the form (see `private/career-profile/pay-answers-by-employer.md`, which is not in git). The posting gives no range ([1]).
   - Ask how the 25% travel is spread and which site the team calls home (the posting lists Mascoutah, IL).
 
 ### Hiring manager interview (More important)

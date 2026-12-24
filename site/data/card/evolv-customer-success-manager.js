@@ -148,6 +148,13 @@ window.CARD["evolv-customer-success-manager"] = {
    "why": "the posting says the recruiter shares the pay range for your location."
   },
   {
+   "tier": "more",
+   "ids": [
+    "training"
+   ],
+   "why": "the job runs onsite and virtual training and certifications for frontline staff who change often."
+  },
+  {
    "tier": "less",
    "ids": [
     "discovery"
@@ -183,12 +190,15 @@ window.CARD["evolv-customer-success-manager"] = {
     "ind-sec"
    ],
    "why": "it has a sentence for Evolv, its four-year subscriptions and the FTC order."
+  },
+  {
+   "tier": "less",
+   "ids": [
+    "market-evolv"
+   ],
+   "why": "venue screening, alert rates against settings, lane staffing and what Evolv may claim about detection; every QBR and training session is about this."
   }
  ],
- "missing": [
-  "Venue security screening: walk-through screening, secondary bag checks, alert rate against sensitivity setting, lane staffing. Every QBR and training session is about this.",
-  "Training delivery for frontline staff who change often: the job runs onsite and virtual sessions and certifications.",
-  "What a vendor may and may not claim about detection performance, in detail. Now on the site: the 2024 FTC order in short (no money, a bar on misleading or unsubstantiated claims) in Security and identity."
- ],
+ "missing": [],
  "market": "market-evolv"
 };

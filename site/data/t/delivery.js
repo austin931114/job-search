@@ -326,6 +326,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "id": "velocity",
     "term": "Velocity",
     "topic": "delivery",
+    "local": true,
     "match": [
       "velocity",
       "sprint velocity"
@@ -340,7 +341,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "scrum-of-scrums"
     ],
     "topics": [
-      "delivery"
+      "delivery",
+      "stats"
     ],
     "roles": [
       "pm"

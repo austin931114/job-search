@@ -121,6 +121,20 @@ window.CARD["penn-foster-group-client-success-manager-veterinary"] = {
    "why": "."
   },
   {
+   "tier": "more",
+   "ids": [
+    "renewals"
+   ],
+   "why": "the posting scores renewals, NRR and relationship depth; a 30-60-90 plan for the book and several contacts per account."
+  },
+  {
+   "tier": "more",
+   "ids": [
+    "market-penn-foster"
+   ],
+   "why": "who pays for staff training, the vet tech credential path (CVTEA, VTNE, externships) and the rivals, for \"why Penn Foster\"."
+  },
+  {
    "tier": "less",
    "ids": [
     "rounds-similar",
@@ -141,12 +155,6 @@ window.CARD["penn-foster-group-client-success-manager-veterinary"] = {
    "why": ". Evidence: the posting names no coding, and none of the Penn Foster reports found, 2010 to 2026, mentions a coding test."
   }
  ],
- "missing": [
-  "Any industry text on education or veterinary work: no industry guide covers either (`ind-how` is only the general method), and the site has no \"veterinar\" or \"vet tech\".",
-  "Veterinary workforce basics: credentialed technicians, the VTNE, AVMA CVTEA accreditation, externships, hospital groups.",
-  "Employer-paid education: tuition assistance, sponsorships, scholarships, and the learner numbers clients judge (enrollments, active learners, completions). No \"tuition\" on the site.",
-  "A 30-60-90 day plan for a book of accounts: \"first 90 days\" appears only as a question to ask a manager; no \"30-60-90\".",
-  "Multi-threading (several contacts per account across business, operations, procurement and executives): no \"multi-thread\" on the site."
- ],
+ "missing": [],
  "market": "market-penn-foster"
 };

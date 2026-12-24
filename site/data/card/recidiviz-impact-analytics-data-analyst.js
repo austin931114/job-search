@@ -102,6 +102,13 @@ window.CARD["recidiviz-impact-analytics-data-analyst"] = {
   {
    "tier": "more",
    "ids": [
+    "time-to-event"
+   ],
+   "why": "the share of a release year that returned within 12 months, people still being followed, and rollouts that reached states at different times."
+  },
+  {
+   "tier": "more",
+   "ids": [
     "metrics"
    ],
    "why": "usage and impact metrics, denominators and cohorts."
@@ -119,6 +126,13 @@ window.CARD["recidiviz-impact-analytics-data-analyst"] = {
     "ind-gov"
    ],
    "why": "its Recidiviz facts (agency revenue plus philanthropy, the Bureau of Prisons and New York City's jails added in 2026, no AI that classifies people, First Step Act time credits) for \"What do you know about our industry?\" (added to the site 2026-12-23)."
+  },
+  {
+   "tier": "more",
+   "ids": [
+    "market-recidiviz"
+   ],
+   "why": "how Recidiviz earns from agencies and gifts, and criminal justice data basics: admissions, releases, revocations, early discharge and sentence dates."
   },
   {
    "tier": "more",
@@ -164,10 +178,8 @@ window.CARD["recidiviz-impact-analytics-data-analyst"] = {
   }
  ],
  "missing": [
-  "Criminal justice data basics (admissions and releases, parole and probation, revocations, early discharge eligibility, sentence time computation). `ind-gov` notes the First Step Act's time credits (topic \"Public sector rules: checks, records, access and security\"), and the Industry knowledge guide (`site/interview.html?guide=industry`) has one practice question on defining recidivism.",
-  "Causal inference for staggered rollouts (event studies, synthetic control); difference in differences and parallel trends are already on the Statistics page.",
+  "Causal inference for staggered rollouts: event-study regressions and synthetic control. Difference in differences and parallel trends are already on the Statistics page, and comparing groups by time since their own launch is in Time to event: return within a window, and cohorts still in progress.",
   "Counterfactual impact estimates with ranges (people home sooner, life years, costs avoided).",
-  "Time-to-event analysis (return within a follow-up window, people still being followed).",
   "Bias in risk tools (checking a score for unequal error rates across groups)."
  ],
  "market": "market-recidiviz"

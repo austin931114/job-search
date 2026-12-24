@@ -148,6 +148,13 @@ window.CARD["deepgram-people-ai-operations-specialist"] = {
   {
    "tier": "more",
    "ids": [
+    "ipaas"
+   ],
+   "why": "the People tools the posting names (Ashby, BambooHR, Lattice, Pave and Carta), what each holds, how a hire's record moves between them through APIs and webhooks, and onboarding and offboarding as one flow."
+  },
+  {
+   "tier": "more",
+   "ids": [
     "code-data"
    ],
    "why": "working Python is required, and a light hands-on task is possible [inferred from JD]."
@@ -232,9 +239,16 @@ window.CARD["deepgram-people-ai-operations-specialist"] = {
   {
    "tier": "more",
    "ids": [
+    "access-life"
+   ],
+   "why": "onboarding is a named duty : accounts from the HR record on day one, and the leaver's last day, with the laptop and data handover."
+  },
+  {
+   "tier": "more",
+   "ids": [
     "worktools"
    ],
-   "why": "Ashby, BambooHR, Lattice, Pave, Carta and the identity stack are named and not in your CV."
+   "why": "Ashby, BambooHR, Lattice, Pave, Carta and the identity stack are named and not in your CV; its Google Workspace part covers Apps Script, a plus in the posting."
   },
   {
    "tier": "more",
@@ -343,9 +357,8 @@ window.CARD["deepgram-people-ai-operations-specialist"] = {
   }
  ],
  "missing": [
-  "People systems: what an applicant tracking system (Ashby), an HR system of record or HRIS (BambooHR), performance reviews (Lattice), pay bands (Pave), equity (Carta) and interview notes (Metaview) each hold, and how a hire's record moves between them through APIs and webhooks. No subject names HRIS, BambooHR, Lattice, Pave, Carta or Metaview.",
-  "Employee onboarding and offboarding as one workflow across those systems: signed offer, HR record, accounts, laptop, first-week tasks and policy questions, and the reverse on the last day. `onboarding` covers customer onboarding only; `signin` (SCIM) and `it-desk` (accounts and a laptop for a new hire) cover only the IT steps.",
-  "A Slack app or bot that asks a person to approve before it acts (slash commands, buttons, events): no match for Slack app, Slack bot or slash command anywhere in site/data.",
-  "Google Apps Script, named as a plus: no match; `langs` covers Java, JavaScript and Go."
+  "Interview notes (Metaview): what the tool holds and how it fits beside the applicant tracking system; no match for Metaview. Narrowed on 2026-12-23: Integration platforms: iPaaS, managed ELT and system flows (`ipaas`) now covers the other people systems (Ashby, BambooHR as the HRIS, Lattice, Pave and Carta): what each holds and how a hire's record moves between them through APIs and webhooks.",
+  "First-week tasks and a new hire's policy questions as steps of the onboarding workflow. Narrowed on 2026-12-23: `ipaas` now treats onboarding and offboarding as one workflow (one trigger per event, one ID through every system, the BambooHR termination as the leaver's trigger), and Access lifecycle: joiners, movers and leavers (`access-life`) covers accounts from the HR record, the laptop and the reverse on the last day.",
+  "A Slack app or bot that asks a person to approve before it acts (slash commands, buttons, events): no match for Slack app, Slack bot or slash command anywhere in site/data."
  ]
 };

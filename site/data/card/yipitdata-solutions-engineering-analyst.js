@@ -155,6 +155,13 @@ window.CARD["yipitdata-solutions-engineering-analyst"] = {
    "why": "context for YipitData's B2B software and AI spend data; nothing on alternative data."
   },
   {
+   "tier": "more",
+   "ids": [
+    "market-yipitdata"
+   ],
+   "why": "card and receipt panels, coverage, scaling, backtests, retail calendars and MNPI, the job's whole domain."
+  },
+  {
    "tier": "less",
    "ids": [
     "metrics",
@@ -183,7 +190,7 @@ window.CARD["yipitdata-solutions-engineering-analyst"] = {
   }
  ],
  "missing": [
-  "Alternative data basics: what a card or receipt panel is; panel size, coverage and who is missing; how a panel estimate is scaled to a company's revenue; backtesting an estimate against reported results; seasonality and calendar shifts in weekly data; and MNPI (material non-public information) as a term investors use. This is the job's whole domain. Where the record differs: report 060 says email receipts; YipitData's own pages say consumer receipts."
+  "none. Where the record differs: report 060 says email receipts; YipitData's own pages say consumer receipts."
  ],
  "market": "market-yipitdata"
 };

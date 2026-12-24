@@ -39,7 +39,7 @@ Typical: 5 steps; an answer within 4 weeks of applying (as of 2026-12-23; [2]). 
 - OVHcloud's own advice for any interview: be curious, be yourself, and research the company through its press and its website (as of 2026-12-23, date read; [14]).
 - Likely questions: why enablement after engineering; the 4 years the posting asks for; hybrid in Reston or remote [inferred from JD].
 - Follow-up depth: not reported for this title. A data center technician in Germany described a relaxed interview with no rapid-fire follow-up questions (as of 2023-10; [15]) [candidate reports only, 1 of 4].
-- Pay: give the same number you gave on the form (see `private/status-cleanup-2026-12-23/pay-answers-by-employer.md`, which is not in git). The posted base is $130,000 to $150,000 (as of 2026-12-23; [1]).
+- Pay: give the same number you gave on the form (see `private/career-profile/pay-answers-by-employer.md`, which is not in git). The posted base is $130,000 to $150,000 (as of 2026-12-23; [1]).
 
 ### Team manager interview (More important)
 - Not reported. Likely: walk through an enablement program you built and how you measured it; how you would support a launch; the largest group you have presented to (report 028) [inferred from JD].

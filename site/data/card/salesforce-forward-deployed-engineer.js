@@ -161,6 +161,13 @@ window.CARD["salesforce-forward-deployed-engineer"] = {
    "why": "Salesforce's agent prices and latest quarter, for \"What do you know about our industry?\"."
   },
   {
+   "tier": "more",
+   "ids": [
+    "crm-admin"
+   ],
+   "why": "Flow, Salesforce's no-code automation, and how an org's objects, fields and access are set up; 2026 finals asked for Salesforce experience."
+  },
+  {
    "tier": "less",
    "ids": [
     "limit",
@@ -192,10 +199,17 @@ window.CARD["salesforce-forward-deployed-engineer"] = {
     "hire-offer"
    ],
    "why": "(a 2025 report of a first offer one level down)."
+  },
+  {
+   "tier": "less",
+   "ids": [
+    "ipaas"
+   ],
+   "why": "Informatica, and how Salesforce pairs it with Data 360 and MuleSoft."
   }
  ],
  "missing": [
-  "Agentforce in depth (the reasoning engine, Agent Script, testing, Observability), Flow (Salesforce's no-code automation) and Data 360 with zero-copy access to Snowflake and Databricks: the site's Salesforce topic gives Agentforce one row.",
-  "Informatica and Agentic Work Units, one paragraph each. Where the site differs: `rounds-fde` cites one report for Salesforce's timed test (the roadmap and four FDE reports now back it) and leaves out the on-site rule."
+  "Agentforce in depth (the reasoning engine, Agent Script, testing, Observability) and Data 360 with zero-copy access to Snowflake and Databricks: the site's Salesforce topic gives Agentforce one row.",
+  "Agentic Work Units, one paragraph. Where the site differs: `rounds-fde` cites one report for Salesforce's timed test (the roadmap and four FDE reports now back it) and leaves out the on-site rule."
  ]
 };

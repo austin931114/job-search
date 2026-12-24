@@ -39,7 +39,7 @@ Typical: not reported for data roles. Company-wide statistics, unverified, seen 
 ### Recruiter or HR screen (Less important)
 - What they probe: not reported. The application form asked for a target salary and whether you can work core hours of 9:00 am to 6:00 pm Eastern ([1] [12]). Likely: why BaubleBar, the remote setup, pay [inferred from JD].
 - Follow-up depth: none found (no data-role report in two searches).
-- What a strong answer shows: for pay, give the same number you gave on the form (see `private/status-cleanup-2026-12-23/pay-answers-by-employer.md`, which is not in git); the posted starting range is $105,000 to $115,000 ([1]). Then ask for the steps and whether there is a SQL test or a take-home.
+- What a strong answer shows: for pay, give the same number you gave on the form (see `private/career-profile/pay-answers-by-employer.md`, which is not in git); the posted starting range is $105,000 to $115,000 ([1]). Then ask for the steps and whether there is a SQL test or a take-home.
 
 ### SQL and data modeling (More important)
 - What they probe [inferred from JD]: joins, CTEs, aggregations, window functions, conditional logic and multi-step transformations; grain, relationships, cardinality, duplication, nulls and unexpected results; staging, intermediate, dimensional, fact and reporting layers; refactoring models as needs change (as of 2026-10-20; [1]).
@@ -115,6 +115,7 @@ In order of importance:
 - More important: [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile`: discrepancies between reports and source systems.
 - More important: [Data quality](../../site/subject.html?id=quality) `quality`: tests and documentation are a listed duty.
 - More important: [Data pipelines: load, schedule, repair](../../site/subject.html?id=pipes) `pipes`: the posting names failed transformations and scheduled jobs.
+- More important: [Integration platforms: iPaaS, managed ELT and system flows](../../site/subject.html?id=ipaas) `ipaas`: Fivetran is in the stack; it covers managed ELT into Snowflake: connectors, initial and incremental syncs, sync frequency, schema changes, deleted rows and a full reload.
 - More important: [Read and repair code you did not write](../../site/subject.html?id=code-read) `code-read`: the posting asks you to refactor existing SQL and models and troubleshoot failed transformations.
 - More important: [Git](../../site/subject.html?id=git) `git`: practical Git is a required qualification, and branches, pull requests and reviews are a listed duty.
 - More important: [dbt](../../site/subject.html?id=dbt) `dbt`: in the stack and the team's standards, and not in cv.md.
@@ -136,7 +137,6 @@ In order of importance:
 
 Missing from the site:
 - Retail and wholesale business data (what sell-through reports from retail partners, NetSuite records and Klaviyo events contain, and how they join to Shopify orders): the posting lists retail, wholesale and inventory data and these platforms as helpful. `model`, `payments` and `design-connect` cover a retail sales star, the online order flow and file feeds, `products` covers NetSuite only as the ledger a spend tool syncs to, and `worktools` covers only how to answer about a platform you have not used.
-- Fivetran basics (connectors, sync schedules, schema changes, re-syncs): Fivetran is in the stack; the site has one line on its default sync and one on its 2026 merger with dbt Labs, and `worktools` covers only how to answer about a tool you have not used.
 
 ## Gaps and how to answer them (Less important)
 

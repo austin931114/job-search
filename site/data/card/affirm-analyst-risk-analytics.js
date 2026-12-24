@@ -149,6 +149,13 @@ window.CARD["affirm-analyst-risk-analytics"] = {
   {
    "tier": "more",
    "ids": [
+    "id-fraud"
+   ],
+   "why": "the posting names fraud and identity conversion, and the hiring manager may ask about step-up verification; it places each identity check in a lender's application with its step-up rules, and shows how a lender confirms fraud and counts the loss."
+  },
+  {
+   "tier": "more",
+   "ids": [
     "oa-code"
    ],
    "why": "a 2025 loop had an online test of mostly SQL, platform not named [candidate reports only]; its part on SQL in a timed test, where the output must match exactly, applies to any platform."
@@ -238,8 +245,5 @@ window.CARD["affirm-analyst-risk-analytics"] = {
    "why": "fraud counts that differ between sources."
   }
  ],
- "missing": [
-  "Step-up verification, and the identity check as a step in the application funnel: ind-fin and credit cover synthetic identity, account takeover, identity checks and score cutoffs, and bizcase covers the other funnel steps, but nothing covers step-up checks or where the identity check sits in a lender's funnel.",
-  "How a lender confirms fraud and counts the loss: ind-fin explains why much synthetic fraud is booked as credit loss and the fraud and dispute ratio that card networks watch, ml covers labels that arrive months late, stats prices a missed fraud loss, and products explains a dispute from the merchant's side, but nothing walks through how a lender labels confirmed fraud and counts its loss."
- ]
+ "missing": []
 };

@@ -4,7 +4,7 @@ On 2026-12-22 the owner asked: "do another job search for today". This note cove
 
 All scores use the quick triage in `career-data/modes/_brief.md`, from reading each posting, not a full evaluation. 3.5 and up is Apply; 3.0 to 3.4 is Consider. Every job below is also a Pending line in `career-data/data/pipeline.md` with the same note.
 
-Yesterday's list (79 Apply, 57 Consider) is in `research_notes/job-search-2026-12-21/REPORT.md`. Another session has been working through it today. By about 3 PM on 2026-12-22 the tracker (`applications.md`) showed 15 of those jobs applied to (rows 054 to 073), one skipped (Bechtel AI Engineer, whose form asks for US citizenship), and more evaluations in progress (reports 068 to 079). The rest are still Pending. Section 7, written by that session, covers its later batch from yesterday's list.
+Yesterday's list (79 Apply, 57 Consider) is in `research_notes/job-search-2026-12-21/REPORT.md`. Another session has been working through it today. By about 3 PM on 2026-12-22 the tracker (`applications.md`) showed 15 of those jobs applied to (rows 054 to 073), one skipped (Bechtel AI Engineer), and more evaluations in progress (reports 068 to 079). The rest are still Pending. Section 7, written by that session, covers its later batch from yesterday's list.
 
 That session then worked through today's list too. At about 4:30 PM the tracker showed 16 of the morning's 22 Apply jobs applied to (rows 080 to 100, "2026-12-22 no-cap batch 2"). Four more had a report but had not been sent: American Forests, Fieldwire, Lumen and Microsoft (reports 088, 094, 096 and 099). GuideWell and the M.C. Dean job had no report yet, and neither did the two Apply jobs the sweep added in the afternoon (Canvas Medical and Beam).
 
@@ -35,7 +35,7 @@ Closed since yesterday: Navy Federal Project Manager (applied to before it close
 - Ethicrithm Foundry Deployment Strategist (4.2): pay is not posted. An aggregator listed $150,000 to $185,000 earlier, which may be over your ceiling.
 - Productsup (4.5) and ECRS (4.0): entry level with pay not posted; it may be below $80,000.
 - Vultr Forward Deployed Engineer (3.6): fixed shifts around the clock, including nights and weekends.
-- Microsoft Site Procurement Manager (3.6): on site at one data center campus, which could be Dulles or Manassas. The IC5 band is over your ceiling. It needs a Microsoft background check every two years (not a clearance).
+- Microsoft Site Procurement Manager (3.6): on site at one data center campus, which could be Dulles or Manassas. The IC5 band is over your ceiling. It needs a Microsoft background check every two years.
 - Hilton Associate, Global Capital Projects (3.7): pay tops out at exactly $80,000. Tevora Project Manager (3.6): $72,384 to $85,000.
 
 ## 2. What each source returned
@@ -44,14 +44,14 @@ Closed since yesterday: Navy Federal Project Manager (applied to before it close
 |---|---|---|
 | Scanner, `node scan.mjs` (213 companies and 5 job boards in `portals.yml`) | 48,956 jobs; 40 new after the title, location and date filters (Jobicy 15, Built In 13, tracked companies 10, Himalayas 2) | 10 dropped on the title alone (manager titles, pay over the ceiling, wrong field, Texas only). 30 read in full: 5 Apply, 5 Consider, 16 failed triage, 4 unusable (1 blocked, 1 duplicate, 1 not found at the employer, 1 employer not named) |
 | Title review: jobs the scanner's title filter dropped | 2,079 dropped today; 71 in Northern Virginia or remote US after removing clearly wrong levels and fields; 11 read | 3 Apply (Productsup 4.5, Navy Federal 4.2, Affirm 3.9), 2 Consider, 6 failed (pay over the ceiling or 8+ years) |
-| Built In search (remote US and DC area, last day) | 783 listings; 247 passed the place, level and pay screen; 192 were not in yesterday's search; 42 picked for a closer look | 13 Apply and 3 Consider, all confirmed on the employer's own page. 13 failed (mostly citizenship or clearance wording, or tied to another state). 12 could not be confirmed: 11 blocked at the employer's site and 1 not found there. By their Built In copies, 7 of those 12 need citizenship or a clearance anyway. Affirm also came from the title review |
+| Built In search (remote US and DC area, last day) | 783 listings; 247 passed the place, level and pay screen; 192 were not in yesterday's search; 42 picked for a closer look | 13 Apply and 3 Consider, all confirmed on the employer's own page. 13 failed (mostly on a hard limit, or tied to another state). 12 could not be confirmed: 11 blocked at the employer's site and 1 not found there. By their Built In copies, 7 of those 12 break a hard limit anyway. Affirm also came from the title review |
 | M.C. Dean (its own job site) | 437 jobs in Northern Virginia or remote; 24 already known; 139 office, analyst and engineering jobs read; 274 trade or out-of-field jobs not read | None posted since 2026-12-18. 1 Apply and 26 Consider among older postings the 12-21 check did not list (section 3). 4 more failed only on the word "Staff" (section 4) |
 | Arlington County (Oracle job site) | 37 jobs, the same list as yesterday; nothing new since Friday 12-18 | 1 Consider (Benefits Customer Service Specialist, 3.1); 7 failed |
 | NOVA Community College (through jobs.virginia.gov) | 73 jobs; 3 already known; 1 new read | It failed. The site then showed a bot check, so 3 pages were left unread (section 5) |
 | NOVEC (through the electric co-op job board) | Nothing | The co-op board now shows a "confirm you are not a robot" check. NOVEC's own site was not touched |
 | PenFed | Apply page | Still fails (section 1) |
 | Sweep of career-ops' directory of public job boards (`scan-ats-full.mjs`), Greenhouse part (posted in the last 5 days, to cover yesterday's gap) | 8,333 Greenhouse boards | Greenhouse refused 7,751 of them (6,750 "too many requests", then 1,001 "forbidden"); 242 boards no longer exist; about 340 were read, with no matches |
-| Sweep, other systems (Lever, Ashby, BambooHR, Paylocity, Workable; posted in the last 2 days) | 34,214 boards. 6,516 could not be read, almost all because the board no longer exists, and 2,222 Paylocity boards were skipped as empty last time, so about 25,500 were read. None refused the sweep | 21 matches. 5 ruled out without scoring (remote only in regions or states that leave out Virginia, or work outside your target roles). Of the 16 read: 2 Apply (Canvas Medical 4.2, Beam 3.7), 2 Consider, 7 failed (4 on pay above $150,000, 2 Athenix jobs needing TS/SCI with polygraph, 1 on 30 to 40% travel), 5 skipped (3 aggregators that do not name the employer; Jobgether listed one job 3 times) |
+| Sweep, other systems (Lever, Ashby, BambooHR, Paylocity, Workable; posted in the last 2 days) | 34,214 boards. 6,516 could not be read, almost all because the board no longer exists, and 2,222 Paylocity boards were skipped as empty last time, so about 25,500 were read. None refused the sweep | 21 matches. 5 ruled out without scoring (remote only in regions or states that leave out Virginia, or work outside your target roles). Of the 16 read: 2 Apply (Canvas Medical 4.2, Beam 3.7), 2 Consider, 7 failed (4 on pay above $150,000, 2 Athenix jobs on a hard limit, 1 on 30 to 40% travel), 5 skipped (3 aggregators that do not name the employer; Jobgether listed one job 3 times) |
 | LinkedIn, Dice, Indeed, Wellfound | Not searched | LinkedIn and Dice forbid automated reading; Indeed returned HTTP 403 yesterday; Wellfound had nothing that fit yesterday |
 
 ## 3. Today's new jobs
@@ -196,7 +196,7 @@ The owner asked for more applications with no daily cap ("if there is chance, sh
 | 076 | BJAK | Applied AI Engineer - AI Finance Agent | 3.7 | Remote US | not posted | Same questions as 062; recruitment consent |
 | 075 | Inovalon | Cloud Operations Engineer | 3.5 | Remote US | $94K-$131K | Applied despite "Senior SRE" in the body; 40-mile office rule |
 | 077 | Socure | Data Scientist II, Client Analysis | 3.6 | Tysons hub, Tue and Wed | $130K-$155K | Salary; why-text; two data consents; planned time off |
-| 078 | Onebrief | Business Intelligence Analyst | 3.7 | Remote US | $126K-$154K | BI experience text; active clearance |
+| 078 | Onebrief | Business Intelligence Analyst | 3.7 | Remote US | $126K-$154K | BI experience text |
 | 079 | ElevenLabs | Forward Deployed Engineer - USA | 3.5 | Remote US, customer travel | not posted | Three optional texts |
 | 068 | Hilton | Analyst, Workforce Insights & Analytics | 3.8 | McLean hybrid | $67.5K-$95K | Privacy and e-signature consent; salary; Excel pivot tables; tax-credit question. Owner entered the email code |
 
@@ -304,7 +304,7 @@ Later on 2026-12-22 the owner approved all 5 held M.C. Dean jobs, which goes ove
 
 The owner said "i can also apply to other amazon job now". The rule against Amazon and AWS postings is removed from `_profile.md`, `profile.yml`, `blacklist.md` and `AGENTS.md`. The cap of 2 applications per employer in 30 days still applies to Amazon. The AWS Support Engineer II application (row 117) already counts toward it.
 
-A pull of amazon.jobs found 2,410 Virginia postings, 2,212 of them with a Northern Virginia location. After removing Senior, Lead and Principal titles, clearance or citizenship requirements, more than 5 required years, and pay mostly above $150,000, 156 were left in the owner's target families. Ten are added to `pipeline.md` as a shortlist:
+A pull of amazon.jobs found 2,410 Virginia postings, 2,212 of them with a Northern Virginia location. After removing Senior, Lead and Principal titles, more than 5 required years, pay mostly above $150,000 and other hard limits, 156 were left in the owner's target families. Ten are added to `pipeline.md` as a shortlist:
 
 Ranked by recommendation (owner asked for that order). The scores are quick fit estimates from each posting against `cv.md`, not full evaluations.
 
@@ -325,7 +325,7 @@ Not shortlisted: Support Engineer II and III (the same pipeline as the applicati
 
 ### 10.1 Amazon batch result
 
-Before applying, the owner's A to Z dashboard was checked. It showed 9 active applications (all from 2026-12-14), 2 drafts and 62 archived. Four shortlisted jobs were already applied to: Forward Deployed Engineer 10603466, Delivery Consultant AI/ML 10434525 and Data Engineer 10610625 (archived, no longer under consideration), and Systems Automation Engineer 10610540 (active). Their full postings put three more over the pay rule in Virginia: Delivery Consultant Data 10579918 ($131,300-$177,600), Data Scientist II 10631566 and 10610055 ($136,000-$184,000). The Associate Delivery Consultant in Herndon the owner asked about (10599437) requires US citizenship.
+Before applying, the owner's A to Z dashboard was checked. It showed 9 active applications (all from 2026-12-14), 2 drafts and 62 archived. Four shortlisted jobs were already applied to: Forward Deployed Engineer 10603466, Delivery Consultant AI/ML 10434525 and Data Engineer 10610625 (archived, no longer under consideration), and Systems Automation Engineer 10610540 (active). Their full postings put three more over the pay rule in Virginia: Delivery Consultant Data 10579918 ($131,300-$177,600), Data Scientist II 10631566 and 10610055 ($136,000-$184,000). The Associate Delivery Consultant in Herndon the owner asked about (10599437) was ruled out.
 
 - 118 Associate Delivery Consultant, AI/ML (10495910), Arlington, $98,200-$160,000, score 4.2: **submitted**. The owner answered new questions on data warehousing, AWS implementation work and government employment. The saved Amazon profile answers (relocation, demographics, acknowledgement) were kept.
 - 122 System Development Engineer I, CIAT (10634707), Herndon, $99,100-$160,000, score 3.9, and 126 Technical Program Manager, Availability Product (10630493), Herndon, $95,300-$160,000, travel up to 25%, score 3.6: ready but **blocked**. Amazon allows at most 10 active applications, and the owner now has 10. Applying needs the owner to withdraw some.

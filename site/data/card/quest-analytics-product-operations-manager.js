@@ -119,6 +119,13 @@ window.CARD["quest-analytics-product-operations-manager"] = {
   {
    "tier": "more",
    "ids": [
+    "pm-intake"
+   ],
+   "why": "prioritization is named, and the manager round likely asks for your scoring method; RICE against WSJF and MoSCoW."
+  },
+  {
+   "tier": "more",
+   "ids": [
     "vague"
    ],
    "why": "the posting asks you to bring structure to ambiguity."
@@ -151,7 +158,14 @@ window.CARD["quest-analytics-product-operations-manager"] = {
    "ids": [
     "ind-health"
    ],
-   "why": "how health plans, Quest's buyers, earn and spend money, and the 2027 changes; nothing on network adequacy."
+   "why": "how health plans, Quest's buyers, earn and spend money, and the 2027 changes; network adequacy is in Health plans, networks and the numbers behind them."
+  },
+  {
+   "tier": "more",
+   "ids": [
+    "hc-plans"
+   ],
+   "why": "network adequacy, the rule Quest's software measures: time and distance, minimum counts and provider directory data."
   },
   {
    "tier": "more",

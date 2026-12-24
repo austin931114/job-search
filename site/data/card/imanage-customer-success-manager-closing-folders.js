@@ -154,6 +154,20 @@ window.CARD["imanage-customer-success-manager-closing-folders"] = {
    "why": "."
   },
   {
+   "tier": "more",
+   "ids": [
+    "market-imanage"
+   ],
+   "why": "how a deal closes (checklist, signature pages, closing book), how a law firm works and buys, what workspaces, versions and ethical walls are, and why adoption is hard."
+  },
+  {
+   "tier": "more",
+   "ids": [
+    "training"
+   ],
+   "why": "training and webinars from partners to IT administrators are named duties; plan a session, train the trainer and prove adoption."
+  },
+  {
    "tier": "less",
    "ids": [
     "metrics",
@@ -190,11 +204,6 @@ window.CARD["imanage-customer-success-manager-closing-folders"] = {
    "why": ". Evidence: the posting asks for no technical skill beyond a passion for technology; Glassdoor's summary says iManage's non-engineering rounds focus on scenarios, experience and fit; even a 2025 engineering intern reported no coding problem [candidate reports only]."
   }
  ],
- "missing": [
-  "How a deal closes: closing checklist, conditions precedent, signature pages and packets, wet ink and e-signature, counterparts, closing books. A site search finds neither \"closing checklist\" nor \"signature page\" (2026-12-23).",
-  "How a law firm works and buys: partners, associates, paralegals, knowledge management and innovation teams, IT; billable hours and why adoption is hard.",
-  "Document management basics: workspaces and matters, versions, ethical walls.",
-  "Running a training or webinar: train-the-trainer and the webinar itself. \"Rolling out an enterprise assistant: adoption, training and return on investment\" (`ai-biz`) now has waves, short sessions on each team's own tasks, a champion per team and active-user counts, for an AI assistant; `demo` covers a sales demo, not training."
- ],
+ "missing": [],
  "market": "market-imanage"
 };

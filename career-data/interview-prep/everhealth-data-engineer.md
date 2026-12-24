@@ -43,7 +43,7 @@ Typical: not published. Four reports describe 2 to 4 conversations, sometimes wi
 - Follow-up depth: not reported.
 - What a strong answer shows:
   - Years: give your true total, then point to scope: production ETL, data quality results, and leading a small team as technical lead (report 106).
-  - Pay: give the same number you gave on the form (see `private/status-cleanup-2026-12-23/pay-answers-by-employer.md`, which is not in git). The posting gives a target base of $130,000 to $150,000 in most US locations (as of 2026-12-18; [1]); report 106 compares it with your targets.
+  - Pay: give the same number you gave on the form (see `private/career-profile/pay-answers-by-employer.md`, which is not in git). The posting gives a target base of $130,000 to $150,000 in most US locations (as of 2026-12-18; [1]); report 106 compares it with your targets.
   - Travel: the posting says the job may require travel to Denver or other North American offices, with no frequency given (as of 2026-12-18; [1]); ask how often.
 
 ### Team fit or culture interview (More important)
