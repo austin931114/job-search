@@ -42,8 +42,9 @@
 //         site/concepts.js) stays out by itself.
 // skip    Texts of a topic that the sheet leaves out, because they are no knowledge to read: a list of one person's applications or dates.
 // rows    The lines of the tables, by table (facts, commands, pairs), and those of the facts by group: ports, codes, addresses, limits. A
-//         line is [version, concept, left, right, where it stands], or [version, concept, left, where it stands] to show that sentence, or
-//         [version, concept, row of a table]. The version is the first one that may show the line.
+//         line is [version, concept, left, right, where it stands], or [version, concept, left, where it stands] to show that sentence or
+//         the second cell of that row, or [version, concept, row of a table]. The version is the first one that may show the line. A line
+//         is read alone, so its left cell says what it is about: "Xid 79" and not "79".
 window.CONCEPTS = {
   areas: {
     tech: 'net linux web aws ship db data ai code design dc trouble customer pm buying biz industry',
@@ -90,9 +91,26 @@ window.CONCEPTS = {
       IDIQ: ['indefinite-delivery, indefinite-quantity', 'idiq.short:1'], MPC: ['multi-party computation', 'mpc-wallet.short:1'],
       DDP: ['delivered duty paid', 'gi-tx-vat.points:4'], DAP: ['delivered at place', 'gi-tx-vat.points:4'], JSONL: ['JSON Lines', 'coding#etl.checks:1'],
       ELB: ['Elastic Load Balancing', 'load-balancer.more:1'],
+      AZ: ['Availability Zone', 'availability-zone.short'], ORM: ['object-relational mapper', 'coding#apibuild.more:3'],
+      KEV: ['Known Exploited Vulnerabilities', 'kev.short'], XSS: ['cross-site scripting', 'xss.short'], OIDC: ['OpenID Connect', 'devops#cisecret.what:2'],
+      CORS: ['cross-origin resource sharing', 'web#web-cors.what:2'], VBA: ['Visual Basic for Applications', 'revops#sheettest.more:7'],
+      LLM: ['large language model', 'foundation-model.short:1'], RPC: ['remote procedure call', 'json-rpc.short'],
+      TP: ['true positives', 'confusion-matrix.short:1'], FP: ['false positives', 'confusion-matrix.short:1'], FN: ['false negatives', 'confusion-matrix.short:1'],
+      MRR: ['monthly recurring revenue', 'arr.more:1'], VM: ['virtual machine', 'linux#container.points:1'], SSD: ['solid-state drive', 'drive.short:1'],
+      MLR: ['medical loss ratio', 'medical-loss-ratio.short'], CPT: ['Current Procedural Terminology', 'cpt-code.short'], HL7: ['Health Level Seven', 'hl7-v2.short'],
+      DRG: ['Diagnosis Related Group', 'ms-drg.short'], SSN: ['Social Security number', 'synthetic-identity.short:2'],
       SQS: ['Simple Queue Service', 'https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html'], CHIP: ['Children\'s Health Insurance Program', 'industry#hc-data.table:8'],
       // machines and software
       GPU: ['graphics processing unit', 'https://aws.amazon.com/what-is/gpu/'],
+      HTTPS: ['Hypertext Transfer Protocol Secure', 'https://developer.mozilla.org/en-US/docs/Glossary/HTTPS'],
+      SSL: ['Secure Sockets Layer', 'https://www.rfc-editor.org/rfc/rfc6101.txt'],
+      SOAP: ['Simple Object Access Protocol', 'https://www.w3.org/TR/2000/NOTE-SOAP-20000508/'],
+      EFS: ['Elastic File System', 'https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html'],
+      EMR: ['Elastic MapReduce', 'https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-what-is-emr.html'],
+      CDK: ['Cloud Development Kit', 'https://docs.aws.amazon.com/cdk/v2/guide/home.html'],
+      EKS: ['Amazon Elastic Kubernetes Service', 'https://docs.aws.amazon.com/eks/latest/userguide/what-is-eks.html'],
+      HDD: ['hard disk drive', 'https://csrc.nist.gov/glossary/term/hard_disk_drive'],
+      SOC: ['System and Organization Controls', 'https://www.aicpa-cima.com/topic/audit-assurance/audit-and-assurance-greater-than-soc-2'],
       OS: ['operating system', 'https://csrc.nist.gov/glossary/term/operating_system'],
       UI: ['user interface', 'https://developer.mozilla.org/en-US/docs/Glossary/UI'],
       IDE: ['integrated development environment', 'https://aws.amazon.com/what-is/ide/'],
@@ -127,6 +145,9 @@ window.CONCEPTS = {
       OSHA: ['Occupational Safety and Health Administration', 'https://www.osha.gov/aboutosha'],
       NOAA: ['National Oceanic and Atmospheric Administration', 'https://www.noaa.gov/about-our-agency'],
       USGS: ['US Geological Survey', 'https://www.usgs.gov/about/about-us'], NIH: ['National Institutes of Health', 'https://www.nih.gov/about-nih'],
+      CFTC: ['Commodity Futures Trading Commission', 'https://www.cftc.gov/About/AboutTheCommission'],
+      FINRA: ['Financial Industry Regulatory Authority', 'https://www.finra.org/about'],
+      PMI: ['Project Management Institute', 'https://www.pmi.org/about'],
       IETF: ['Internet Engineering Task Force', 'https://www.ietf.org/about/introduction/'],
       ISO: ['International Organization for Standardization', 'https://csrc.nist.gov/glossary/term/iso'],
       IEC: ['International Electrotechnical Commission', 'https://csrc.nist.gov/glossary/term/iec'],

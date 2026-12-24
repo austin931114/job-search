@@ -210,10 +210,10 @@
   function cardOf(id) { return at(D().cards, id) || {}; }
   // The short line of a concept, in a version that shows lines.
   function lineOf(id, v) { return VERSIONS[RANK[v]].line ? at(D().lines, id) || '' : ''; }
-  // The second name of a concept. Where a concept has only one line, it is there only when the name is a short form: "TCP, Transmission Control
+  // The second name of a concept. A name that was chosen here has the one of the word only when it is its long form. Where a concept has only one line, it is there only when the name is a short form: "TCP, Transmission Control
   // Protocol", and not "CloudWatch, Amazon CloudWatch".
   function fullOf(id, v) {
-    var c = cardOf(id), g = word(id) || {}, full = c.full || (c.name ? '' : g.full) || '';
+    var c = cardOf(id), g = word(id) || {}, full = c.full || (!c.name || c.name === g.term || pair(c.name, g.full) ? g.full : '') || '';
     return VERSIONS[RANK[v]].line && !pair(nameOf(id), full) ? '' : full;
   }
   // card(id, v, parts): a concept as the version v shows it: { id, name, full, parts: [{ id, name, pieces or list }] }.
@@ -250,14 +250,17 @@
 
   // ------------------------------------------------------------ short forms
   // pair('Network ACL', 'Network access control list') is ['ACL', 'access control list']: the short form and its long form, without the words
-  // that both names have. null when the second name is no long form of the first: its letters must stand there in the same order.
+  // that both names have. null when the second name is no long form of the first: its letters must stand there in the same order. With other
+  // words beside the short form ("RICE score") each letter has to start a word of the long one ("reach, impact, confidence, effort").
   function pair(name, full) {
-    var a = split(name), b = split(full), i = 0, letters;
+    var a = split(name), b = split(full), i = 0, letters, short;
     function same(x, y) { return String(x).toLowerCase() === String(y).toLowerCase(); }
     while (a.length > 1 && same(a[0], b[0])) { a.shift(); b.shift(); }
     while (a.length > 1 && same(a[a.length - 1], b[b.length - 1])) { a.pop(); b.pop(); }
-    if (a.length !== 1 || !/^[A-Z][A-Za-z]*[A-Z0-9][A-Za-z0-9]*$/.test(a[0]) || b.some(function (x) { return same(x, a[0]); })) return null;
-    letters = a[0].toLowerCase().replace(/\d/g, '');
+    short = a.filter(function (x) { return /^[A-Z][A-Za-z&]*[A-Z0-9][A-Za-z0-9]*$/.test(x); });
+    if (short.length !== 1 || b.some(function (x) { return same(x, short[0]); })) return null;
+    if (a.length > 1) return b.map(function (x) { return x.charAt(0); }).join('').toUpperCase() === short[0] ? [short[0], b.join(' ')] : null;
+    letters = a[0].toLowerCase().replace(/[\d&]/g, '');
     b.join(' ').toLowerCase().split('').forEach(function (c) { if (c === letters.charAt(i)) i++; });
     return i === letters.length ? [a[0], b.join(' ')] : null;
   }
@@ -290,20 +293,25 @@
   }
   // speller(area, ids): a function for one page or one area of it. It gives a text back with the long form behind each short form that the
   // page shows for the first time: "an ALB (Application Load Balancer)". ids: concepts that stand there and explain theirs beside the name.
+  // Its beside(name) gives only the long forms, for a name or the first cell of a line: "slowly changing dimension" for "SCD type 2".
   function speller(area, ids) {
     var by = longs(area), told = {};
     ids.forEach(function (id) { var x = card(id, VERSIONS[0].id), p = pair(x.name, x.full); if (p) told[p[0]] = true; });
-    return function (s) {
+    // each(s, f, isName): s with f(short, long) in the place of each short form that is new. isName: s is a name, and its words stay as they are.
+    function each(s, f, isName) {
       return String(s).split(/(`[^`]*`)/).map(function (x, i) {
-        return i % 2 ? x : x.replace(/[A-Za-z0-9]+(?:['’]s\b)?/g, function (w, at) {
-          var before = x.charAt(at - 1), after = x.slice(at + w.length), name = w.replace(/['’]s$/, ''), one = !own(by, name) && /^[A-Z0-9]{2,}s$/.test(name) ? name.slice(0, -1) : name;
-          // Not in "TCP/IP" or "SYN-ACK", not in the name Power BI, and not in front of a bracket with a number, as in "HTTPS (443)".
-          if (!own(by, one) || own(told, one) || /[\/-]/.test(before) || (one === 'BI' && /Power $/.test(x.slice(0, at))) || /^[\/-]\w|^ \([^A-Za-z]/.test(after)) return w;
+        return i % 2 ? x : x.replace(/[A-Za-z0-9]+(?:&[A-Za-z0-9]+)?(?:-[a-z]+)?(?:['’]s\b)?/g, function (w, at) {
+          var before = x.charAt(at - 1), after = x.slice(at + w.length), name = w.replace(/['’]s$|-[a-z]+$/, ''), one = !own(by, name) && /^[A-Z0-9]{2,}s$/.test(name) ? name.slice(0, -1) : name;
+          // Not in the name Power BI. In a sentence also not in "TCP/IP" or "SYN-ACK", and not in front of a bracket with a number: "HTTPS (443)".
+          if (!own(by, one) || own(told, one) || (one === 'BI' && /Power $/.test(x.slice(0, at))) || (!isName && (/[\/-]/.test(before) || /^[\/-]\w|^ \([^A-Za-z]/.test(after)))) return w;
           told[one] = true;
-          return /^ \(/.test(after) || (before === '(' && after.charAt(0) === ')') ? w : w + ' (' + (one === name ? by[one] : several(by[one])) + ')';
+          return /^ \(/.test(after) || (before === '(' && after.charAt(0) === ')') ? w : f(w, one === name ? by[one] : several(by[one]));
         });
       }).join('');
-    };
+    }
+    function say(s) { return each(s, function (w, long) { return w + ' (' + long + ')'; }); }
+    say.beside = function (s) { var l = []; each(s, function (w, long) { l.push(long); return w; }, true); return l.join(', '); };
+    return say;
   }
 
   // ------------------------------------------------------------ the tables
@@ -315,10 +323,10 @@
     Object.keys(D().rows).forEach(function (t) { var x = D().rows[t]; if (Array.isArray(x)) add(t, t, x); else Object.keys(x).forEach(function (g) { add(t, g, x[g]); }); });
     return out;
   }
-  // The two cells of a line.
+  // The two cells of a line. A row of a table that has a name of its own here keeps its second cell.
   function cells(x) {
     var l = x.right ? [] : flat(x.source.map(read));
-    return x.right ? [x.left, x.right] : x.left ? [x.left, l.map(function (y) { return y.text; }).join(' ')] : l.length ? l[0].cells.slice(0, 2) : ['', ''];
+    return x.right ? [x.left, x.right] : x.left ? [x.left, l.map(function (y) { return y.cells ? y.cells[1] : y.text; }).join(' ')] : l.length ? l[0].cells.slice(0, 2) : ['', ''];
   }
 
   // ------------------------------------------------------------ how many words something takes
@@ -340,7 +348,7 @@
     return parts && !late && Object.keys(parts).length ? weigh(id, v, parts) : once('words ' + id + ' ' + v + ' ' + (late ? late.id : ''), function () { return weigh(id, v, parts); });
   }
   function weigh(id, v, parts) {
-    var c = cardOf(id), g = word(id) || {}, later = !VERSIONS[RANK[v]].line, n = count(nameOf(id)) + count(fullOf(id, v)) + (later ? 3 : 0);
+    var c = cardOf(id), g = word(id) || {}, later = !VERSIONS[RANK[v]].line, n = count(nameOf(id)) + count(fullOf(id, v) || beside(id, nameOf(id))) + (later ? 3 : 0);
     PARTS.forEach(function (p) {
       if (p.list || !shows(v, starts(p, parts))) return;
       var says = c[p.id], w = p.id === 'what' && lineOf(id, v) ? count(lineOf(id, v)) : says === '-' ? 0 : says ? sizes(points(id, p, says, RANK[v] - RANK[p.from])) : short(id, p).reduce(function (n, x) { return n + count(x.text); }, 0);
@@ -348,7 +356,9 @@
     });
     return n;
   }
-  function lineWords(x) { return x.right ? count(x.left + ' ' + x.right) : count(x.left) + sizes(x.source); }
+  function lineWords(x) { return (x.right ? count(x.left + ' ' + x.right) : count(x.left) + sizes(x.source)) + count(beside(x.id, x.left)); }
+  // The long forms that may stand beside a name. They count, although the sheet leaves them out when it has explained them before.
+  function beside(id, name) { return name ? once('beside ' + id + ' ' + name, function () { return speller(at(D().home, id) || areaOf(id), []).beside(name); }) : ''; }
 
   // ------------------------------------------------------------ the sheet of a plan
   // mixOf(o): what the reader chose for a saved plan. null for the standard plan of a job, which has its round in o.

@@ -281,9 +281,9 @@ window.CONCEPTS.add('biz', {
   rows: {
     facts: {
       codes: [
-        ['15', 'x12-transactions', '270 and 271', 'Check coverage', 'x12-transactions.short:1'],
-        ['15', 'x12-transactions', '837 and 835', '837 is the claim, 835 explains the payment', 'x12-transactions.short:1'],
-        ['60', 'x12-transactions', '278', 'Prior authorization', 'x12-transactions.short:1'],
+        ['15', 'x12-transactions', 'X12 270 and 271', 'Check coverage', 'x12-transactions.short:1'],
+        ['15', 'x12-transactions', 'X12 837 and 835', 'The claim, and what explains the payment', 'x12-transactions.short:1'],
+        ['60', 'x12-transactions', 'X12 278', 'Prior authorization', 'x12-transactions.short:1'],
         ['full', 'x12-transactions', 'industry#hc-data.table:3'],
         ['15', 'cpt-code', 'industry#hc-data.table:4']
       ],

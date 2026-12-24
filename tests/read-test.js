@@ -3,7 +3,7 @@
 // tests/read-page-test.js. It needs no browser and touches no file. Run from the repository root:
 //   node tests/read-test.js
 'use strict';
-const { page, count: nw, plain: bareText, split } = require('../tools/check-concepts.js');
+const { page, count: nw, plain: bareText, split, unexplained } = require('../tools/check-concepts.js');
 let pass = 0, fail = 0;
 function check(name, ok, detail) {
   if (ok) pass++; else fail++;
@@ -85,10 +85,14 @@ check('... also when its word has more than the short form', spell('A network AC
 check('... but not inside a command', spell('Run `dig EC2`.') === 'Run `dig EC2`.', spell('Run `dig EC2`.'));
 say = C.speller('net', []);
 check('... and not when the sentence explains it itself', say('An EC2 (virtual server) or a Simple Storage Service (S3) works.') === 'An EC2 (virtual server) or a Simple Storage Service (S3) works.' && say('EC2 and S3 again.') === 'EC2 and S3 again.', spell('An EC2 (virtual server) works.'));
+check('... and behind both parts of a word such as "IAM-protected"', C.speller('web', [])('An IAM-protected method.') === 'An IAM-protected (' + C.word('iam').full + ') method.', C.speller('web', [])('An IAM-protected method.'));
 check('... and not as a part of another name', spell('EC2/S3 and EC2-S3.') === 'EC2/S3 and EC2-S3.', spell('EC2/S3 and EC2-S3.'));
 check('several of them have a long form for several, and one that owns something has it behind the ending', spell('Two SLAs and an SLA.') === 'Two SLAs (service level agreements) and an SLA.' && spell('RFPs.') === 'RFPs (requests for proposal).' && spell("CISA's list.") === "CISA's (Cybersecurity and Infrastructure Security Agency) list.", [spell('Two SLAs and an SLA.'), spell('RFPs.'), spell("CISA's list.")]);
 check('... and the name Power BI stays as it is', spell('Power BI is one of the BI tools.') === 'Power BI is one of the BI (business intelligence) tools.', spell('Power BI is one of the BI tools.'));
 check('... and only with a meaning from its own area', spell('A POST request over DX.') === 'A POST request over DX.' && C.speller('no-such-area', [])('An ALB.') === 'An ALB.', spell('A POST request over DX.'));
+say = C.speller('data', []);
+check('a name keeps its words, and the long form stands beside it', say.beside('SCD type 2') === 'Slowly changing dimension' && say.beside('SCD type 2') === '' && say('An SCD.') === 'An SCD.', C.speller('data', []).beside('SCD type 2'));
+check('... of each short form in it, and none that the name explains itself', C.speller('net', []).beside('ALB and NLB') === 'Application Load Balancer, Network Load Balancer' && C.speller('net', []).beside('ALB (Application Load Balancer)') === '', C.speller('net', []).beside('ALB and NLB'));
 
 // ---------------------------------------------------------------- the page: from data to HTML
 const count = (h, re) => (h.match(re) || []).length;
@@ -137,14 +141,8 @@ check('one kind: the count is of that kind', /^<p class="one-line sum">\d+ comma
 check('the kind Charts draws the charts, each with the concept it belongs to', (() => { const x = R.context(AWS, V('60'), {}, { kind: 'charts' }), h = R.list(x); return count(h, /<div class="fig">/g) === R.areas(x).reduce((n, a) => n + a.n, 0) && count(h, /<svg/g) >= count(h, /<div class="fig">/g) && !/class="pt"|<table/.test(h); })());
 check('the kind Comparisons shows only what a concept is not', (() => { const h = R.list(R.context(AWS, V('60'), {}, { kind: 'pairs' })); return /Not the same as UDP:/.test(h) && !/What it is:|How it works:|Example:|Facts to remember/.test(h); })());
 check('A to Z has one list for each area, without headings of topics', (() => { const h = R.list(R.context(AWS, V('60'), {}, { sort: 'az' })); return !/class="topic"/.test(h) && count(h, /<li class="c"/g) === count(R.list(ctx(AWS, '60')), /<li class="c"/g); })());
-// Names and signs that need no long form: AWS and URL are plain words here, RFC 1918 is the name of a document, SYN, ACK and DROP are signs
-// in a packet or in the output of a command, and the types of a DNS record have their meaning in brackets.
-const PLAIN = new Set('AWS URL RFC SYN ACK DROP SQL AAAA TXT MX NS SOA PTR'.split(' '));
-['15', '60'].forEach((v) => {
-  const a = area(C.sheet(AWS), 'net'), page = bareText(R.list(R.context(AWS, V(v), {}, { area: 'net' })).replace(/<code>[\s\S]*?<\/code>/g, ' ')), entries = shown(a, v).map((id) => C.card(id, '15')).filter((x) => x.full).map((x) => x.name);
-  const short = [...new Set(page.match(/\b[A-Z][A-Z0-9]+\b/g))].filter((w) => !PLAIN.has(w) && !entries.some((n) => n.split(/\W+/).includes(w)) && !new RegExp('\\b' + w + ' \\(|\\(' + w + '\\)').test(page));
-  check(v + ' min explains every short form', !short.length, short);
-});
+// What every sheet explains is in tests/sheet-test.js. An area can be opened alone, so it explains its short forms alone.
+['15', '60'].forEach((v) => { const short = unexplained(R.list(R.context(AWS, V(v), {}, { area: 'net' })), ['net']); check(v + ' min explains every short form', !short.length, short); });
 html = R.list(R.context(AWS, V('60'), {}, { area: 'net' }));
 odd = ['Application Load Balancer', 'Network Load Balancer', 'Amazon Elastic Compute Cloud', 'Amazon Simple Storage Service', 'access control list', 'Secure Shell', 'Media Access Control', 'Top-level domain'].filter((x) => count(html, new RegExp('\\(' + x + '\\)', 'g')) > 1);
 check('... once, also when it stands in the text and in a table', !odd.length && /\(Amazon Elastic Compute Cloud\)/.test(html), odd);

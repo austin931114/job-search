@@ -237,8 +237,9 @@ window.CONCEPTS.add('design', {
     'design#p-why': 'Why one option and not the other',
     'design#p-breaks': 'When a part breaks'
   },
-  short: 'nat http erp uuid rest-api https vpc rds ecs dms scd-type-1 tls alb ip-address',
+  short: 'nat http erp uuid rest-api vpc rds ecs dms scd-type-1 tls alb ip-address',
   skip: 'design#kinds design#graded design#defense',
+  forms: { SAML: ['Security Assertion Markup Language', 'saml.short'], SCIM: ['System for Cross-domain Identity Management', 'scim.short'] },
   drop: 'system-comparison.test:1 queue-backlog.test:1-3 role-based-access.test:1 tenant.test:1 message-queue.test:1 nalsd.more:1 design#structure.breaks design#structure.more:1 design#structure.more:4 design#structure.more:6 design#structure.deep:1 design#structure.deep:2 design#structure.deep:3 design#structure.deep:4 design#structure.deep:5 design#clarify.breaks:2 design#clarify.breaks:3 design#pushback.what design#pushback.table design#pushback.breaks design#pushback.deep design#production.more:1 design#production.deep:3 design#production.ex design#basics.what design#basics.more design#basics.breaks design#basics.ex',
   heads: {
     'Ask first': 'To settle first',
@@ -280,20 +281,20 @@ window.CONCEPTS.add('design', {
         ['60', 'ds-ha', '99.99% uptime', '52 minutes of downtime a year', 'design#app.deep:6/2'],
         ['60', 'ds-ha', 'Five parts at 99.9% each', 'The whole is up 99.5%', 'design#numbers.deep:4/2'],
         ['full', 'ds-load', 'A row in a table', 'Often under 1 KB', 'design#numbers.deep:5/4'],
-        ['60', 'exponential-backoff', 'Five layers with three tries each', '243 times the load on the last one', 'design#retries.deep:2/2'],
+        ['60', 'exponential-backoff', 'Retries in five layers, three tries each', '243 times the load on the last one', 'design#retries.deep:2/2'],
         ['full', 'ds-upload', 'S3 parts', 'Up to 10,000 parts, each 5 MiB to 5 GiB', 'design#filestore.deep:1']
       ],
       choices: [
-        ['15', 'ds-scaleup', 'design#basics.table:13'],
-        ['15', 'ds-scaleup', 'SQL or NoSQL?', 'SQL: records belong together and must follow rules, such as orders and payments. NoSQL: the same lookup, very often, and no rule that connects the records', 'design#basics.table:1 design#basics.points:4'],
-        ['60', 'ds-scaleup', 'design#basics.table:2']
+        ['15', 'ds-scaleup', 'Bigger server or more servers', 'design#basics.table:13'],
+        ['15', 'ds-scaleup', 'SQL or NoSQL', 'SQL: records belong together and must follow rules, such as orders and payments. NoSQL: the same lookup, very often, and no rule that connects the records', 'design#basics.table:1 design#basics.points:4'],
+        ['60', 'ds-scaleup', 'Object, block or file storage', 'design#basics.table:2']
       ],
       codes: [
         ['15', 'exponential-backoff', 'design#retries.table:1'],
-        ['15', 'exponential-backoff', 'design#retries.table:2'],
-        ['15', 'exponential-backoff', 'design#retries.table:4'],
-        ['60', 'exponential-backoff', 'design#retries.table:5'],
-        ['full', 'exponential-backoff', 'design#retries.table:7']
+        ['15', 'exponential-backoff', 'HTTP 429', 'Too many requests', 'design#retries.table:2 http-429.short:1'],
+        ['15', 'exponential-backoff', 'HTTP 400, 422', 'Your request is wrong', 'design#retries.table:4 http-400.short:1'],
+        ['60', 'exponential-backoff', 'HTTP 401', 'The sign-in ran out', 'design#retries.table:5 http-401.short:1'],
+        ['full', 'exponential-backoff', 'HTTP 409', 'It clashes with the current state', 'design#retries.table:7 http-400.short:1']
       ]
     },
     commands: [],

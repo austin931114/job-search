@@ -305,8 +305,10 @@ window.CONCEPTS.add('linux', {
     'linux#strace': 'strace and /proc',
     'linux#pubkey': 'A rejected SSH key and a lost key'
   },
-  short: 'ec2 ebs iam iops ip-address dns network-acl http dhcp tpm',
+  short: 'ec2 ebs iam iops ip-address dns network-acl http dhcp tpm tcp',
   forms: {
+    IIS: ['Internet Information Services', 'https://learn.microsoft.com/en-us/iis/get-started/introduction-to-iis/introduction-to-iis-architecture'],
+    NTFS: ['New Technology File System', 'https://csrc.nist.gov/glossary/term/new_technology_file_system'],
     PHP: ['scripting language for web development', 'https://www.php.net/manual/en/introduction.php'],
     RAM: ['random-access memory', 'dram.short:1'],
     JVM: ['Java virtual machine', 'web#code-cs.next:2'],
@@ -411,12 +413,12 @@ window.CONCEPTS.add('linux', {
         ['60', 'signal', 'Exit code 143', '128 + 15: SIGTERM', 'linux#process.breaks:3']
       ],
       numbers: [
-        ['15', 'file-permissions', '644', 'Owner reads and writes, all others only read', 'linux#perms.points:2 linux#perms.what:2'],
-        ['15', 'file-permissions', '755', 'Adds execute, to run a program or enter a folder', 'linux#perms.points:3'],
-        ['60', 'file-permissions', '600 or 400', 'A private key: only the owner can read it', 'linux#perms.points:4'],
+        ['15', 'file-permissions', 'File with 644', 'Owner reads and writes, all others only read', 'linux#perms.points:2 linux#perms.what:2'],
+        ['15', 'file-permissions', 'File or folder with 755', 'Adds execute, to run a program or enter a folder', 'linux#perms.points:3'],
+        ['60', 'file-permissions', 'Private key with 600 or 400', 'Only the owner can read it', 'linux#perms.points:4'],
         ['full', 'sudo', 'Exit code 127', '`command not found`', 'linux#typels.table:2'],
         ['full', 'fork-exec', 'Exit code 126', '`Permission denied`', 'linux#typels.table:4 linux#typels.table:2'],
-        ['60', 'open-files-limit', '1024', 'Open files that systemd gives a service without `LimitNOFILE=`', 'open-files-limit.more:2 open-files-limit.more:1']
+        ['60', 'open-files-limit', 'Open files of a service under systemd', '1024 without `LimitNOFILE=`', 'open-files-limit.more:2 open-files-limit.more:1']
       ],
       files: [
         ['15', 'fstab', '`/etc/fstab`', 'The list of mounts that Linux does at every boot', 'linux#fstab.what:2'],
@@ -429,18 +431,18 @@ window.CONCEPTS.add('linux', {
         ['60', 'ssh-key', '`~/.ssh/authorized_keys`', 'The public key, on the server', 'linux#pubkey.what:2']
       ],
       states: [
-        ['15', 'process', '`R`', 'Runs or is ready to run', 'linux#process.next:1/1'],
-        ['15', 'process', '`S`', 'Sleeps and waits for something', 'linux#process.next:1/2'],
-        ['15', 'process', '`D`', 'Waits, mostly for a disk, and can\'t be interrupted', 'linux#process.next:1/3'],
-        ['15', 'process', '`Z`', 'Dead, but the parent has not collected its exit code', 'linux#process.next:1/4'],
-        ['full', 'process', '`T`', 'Stopped', 'linux#process.next:1/5']
+        ['15', 'process', 'State `R`', 'Runs or is ready to run', 'linux#process.next:1/1 process.more:1'],
+        ['15', 'process', 'State `S`', 'Sleeps and waits for something', 'linux#process.next:1/2 process.more:1'],
+        ['15', 'process', 'State `D`', 'Waits, mostly for a disk, and can\'t be interrupted', 'linux#process.next:1/3 process.more:1'],
+        ['15', 'process', 'State `Z`', 'Dead, but the parent has not collected its exit code', 'linux#process.next:1/4 process.more:1'],
+        ['full', 'process', 'State `T`', 'Stopped', 'linux#process.next:1/5 process.more:1']
       ],
       load: [
         ['15', 'load-average', 'Load above the number of CPUs', 'Tasks have to wait', 'linux#load.breaks:1'],
         ['15', 'available-memory', 'Low `free`', 'Normal: judge memory by `available`', 'free.test:1 linux#vmstat.points:3'],
         ['60', 'swap', '`si` and `so` above zero all the time', 'Real memory pressure', 'linux#memory.cmds:2'],
         ['60', 'iowait', 'High `wa`', 'Storage is too slow for the work', 'iowait.more:1'],
-        ['full', 'sar', 'Every 10 minutes', '`sar` saves numbers, by default', 'linux#history.what:1']
+        ['full', 'sar', '`sar` saves numbers', 'Every 10 minutes by default', 'linux#history.what:1']
       ]
     },
     commands: [

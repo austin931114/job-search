@@ -140,7 +140,7 @@ window.CONCEPTS.add('web', {
     'wb-app-signin': 'Uses the phone\'s browser and PKCE, not a web view',
     'cert-pinning': 'App accepts only one exact certificate or key',
     'wb-device-farm': 'Tests apps and websites on real phones that AWS hosts',
-    'ssl-proxying': 'Debugging proxy reads HTTPS with a root certificate the device trusts',
+    'ssl-proxying': 'Debugging proxy decrypts chosen hosts with a root certificate the device trusts',
     'charles-proxy': 'Desktop proxy: shows, pauses and changes HTTP and HTTPS traffic',
     'network-security-config': 'Android XML file that says which certificates the app trusts',
     iframe: 'Web page inside another web page',
@@ -330,8 +330,11 @@ window.CONCEPTS.add('web', {
     'bounce-email': { how: 'web#email.deep:4/2', ex: '-', vs: '-' }
   },
   titles: {},
-  short: 's3 cloudfront lambda iam https sigterm aws-sdk uuid kms ssh ec2 sbom sast dast tls csp dns vpc nat hmac-key service-level-agreement',
+  short: 's3 cloudfront lambda iam sigterm aws-sdk uuid kms ssh ec2 sbom sast dast tls csp dns vpc nat hmac-key service-level-agreement http',
   forms: {
+    SSE: ['server-sent events', 'server-sent-events.short'],
+    SAML: ['Security Assertion Markup Language', 'saml.short'],
+    SCIM: ['System for Cross-domain Identity Management', 'scim.short'],
     CSP: ['Content Security Policy', 'ginf-proxy.deep:26'],
     HMAC: ['hash-based message authentication code', 'hmac-key.short:1'],
     JML: ['joiner, mover, leaver', 'ginf-access.deep:1'],
@@ -359,12 +362,12 @@ window.CONCEPTS.add('web', {
   rows: {
     facts: {
       codes: [
-        ['15', 'http-401', '401', 'http-401.short:1'],
-        ['15', 'http-403', '403', 'http-403.short:1'],
-        ['15', 'wb-rate-limit', '429', 'http-429.short:1'],
+        ['15', 'http-401', 'HTTP 401', 'Unauthorized: the request lacks valid credentials, such as a missing or expired token', 'http-401.short:1'],
+        ['15', 'http-403', 'HTTP 403', 'Forbidden: the server understood the request but refuses to carry it out', 'http-403.short:1'],
+        ['15', 'wb-rate-limit', 'HTTP 429', 'Too Many Requests: the client sent more requests in a period than the server accepts', 'http-429.short:1'],
         ['15', 'wb-apigw-timeout', '504 from a REST API', 'web#apigw-timeout.what:2'],
-        ['60', 'proxy-integration', '502', 'web#apigw-integrations.breaks:1'],
-        ['full', 'wb-gateway-codes', '413', 'web#s3-upload.points:4/1']
+        ['60', 'proxy-integration', '502 from API Gateway', 'On a REST API, `body` is an object and not a string', 'web#apigw-integrations.breaks:1'],
+        ['full', 'wb-gateway-codes', 'HTTP 413', 'Too large', 'web#s3-upload.points:4/1 http-429.short:1']
       ],
       limits: [
         ['15', 'wb-apigw-timeout', 'REST API wait for the backend', '29 seconds by default', 'web#apigw-timeout.what:1'],
@@ -380,7 +383,7 @@ window.CONCEPTS.add('web', {
         ['60', 'authorization-code-grant', 'Authorization code', 'Works once, should expire within 10 minutes', 'authorization-code-grant.more:4'],
         ['60', 'cognito-trigger', 'Cognito trigger reply', 'Within 5 seconds', 'cognito-trigger.more:1'],
         ['60', 'wb-ses', 'SES sandbox', '200 emails a day, verified addresses only', 'web#email.what:2'],
-        ['full', 'multipart-upload', 'One PUT', '5 GB at most', 'web#s3-upload.checks:2/1']
+        ['full', 'multipart-upload', 'One PUT to S3', '5 GB at most', 'web#s3-upload.checks:2/1 multipart-upload.short:1']
       ]
     },
     commands: [

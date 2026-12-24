@@ -3,7 +3,7 @@
 // texts and the page in tests/read-test.js. It needs no browser and touches no file. Run from the repository root:
 //   node tests/sheet-test.js
 'use strict';
-const { page, count: nw, plain: bareText, split } = require('../tools/check-concepts.js');
+const { page, count: nw, plain: bareText, split, unexplained } = require('../tools/check-concepts.js');
 let pass = 0, fail = 0;
 function check(name, ok, detail) {
   if (ok) pass++; else fail++;
@@ -190,19 +190,24 @@ check('no table of an area has two lines with the same name', !odd.length, [...n
 
 // ---------------------------------------------------------------- the word limits
 // The limits hold for everything that stands on the page: names, labels, tags, tables and links.
-const long = [], broken = [];
+const long = [], broken = [], short = {};
 PLANS.forEach((p) => C.VERSIONS.forEach((v) => {
-  try { const x = nw(bareText(R.list({ o: p.o, v, mine: {}, sheet: p.s }))); if (v.words && x > v.words) long.push(p.name + ' ' + v.id + ': ' + x); } catch (e) { broken.push(p.name + ' ' + v.id + ': ' + e.message); }
+  try {
+    const html = R.list({ o: p.o, v, mine: {}, sheet: p.s }), x = nw(bareText(html));
+    if (v.words && x > v.words) long.push(p.name + ' ' + v.id + ': ' + x);
+    if (v.words) unexplained(html, p.s.areas.map((a) => a.id)).forEach((w) => { short[w] = (short[w] || 0) + 1; });
+  } catch (e) { broken.push(p.name + ' ' + v.id + ': ' + e.message); }
 }));
 check('all three versions of every plan can be drawn', !broken.length, broken);
+check('... and 15 and 60 min explain each short form that they show', !Object.keys(short).length, Object.keys(short).sort((a, b) => short[b] - short[a]).map((w) => w + ' ' + short[w]).join(', '));
 check('the row on the start page and in My plan names the lengths that there are', C.VERSIONS.every((v) => W.Ask.sheetRow(AWS).includes(v.name)), W.Ask.sheetRow(AWS));
 check('in every plan of ' + JOBS.length + ' jobs, 15 min has 1,500 words at most and 60 min 10,000', JOBS.length === 24 && V('15').words === 1500 && V('60').words === 10000 && !long.length, long);
 console.log('      AWS support, technical round: ' + ['15', '60'].map((v) => v + ' min ' + nw(bareText(R.list(ctx(AWS, v)))) + ' of ' + V(v).words + ' words').join(', '));
 check('15 min for AWS support tells TCP from UDP', R.list(ctx(AWS, '15')).includes('TCP and UDP'));
-check('... and 60 min a refused connection from a timeout, the gateway errors from each other, and 401 from 403', ['Refused and timeout', '502', '503', '504', '401 and 403'].every((x) => R.list(ctx(AWS, '60')).includes('<th scope="row">' + x + '</th>')));
+check('... and 60 min a refused connection from a timeout, the gateway errors from each other, and 401 from 403', ['Refused and timeout', 'HTTP 502', 'HTTP 503', 'HTTP 504', '401 and 403'].every((x) => R.list(ctx(AWS, '60')).includes('<th scope="row">' + x + '<')));
 odd = PLANS.filter((p) => p.kind === 'tech' && !p.s.areas.some((a) => a.rows.filter((r) => r.table === 'facts' && r.from === '15').length > 1)).map((p) => p.name);
 check('... 15 min has facts to remember in the areas that are asked about most', !odd.length, odd);
-check('... and facts of three kinds: ports, status codes and limits', (() => { const h = R.list(ctx(AWS, '60')).split('Facts to remember')[1].split('</table>')[0]; return /Ports? \d/.test(h) && /<th scope="row">\d\d\d</.test(h) && /\d+ seconds/.test(h); })());
+check('... and facts of three kinds: ports, status codes and limits', (() => { const h = R.list(ctx(AWS, '60')).split('Facts to remember')[1].split('</table>')[0]; return /Ports? \d/.test(h) && /<th scope="row">HTTP \d\d\d</.test(h) && /\d+ seconds/.test(h); })());
 
 console.log('\n' + pass + ' passed, ' + fail + ' failed');
 process.exit(fail ? 1 : 0);

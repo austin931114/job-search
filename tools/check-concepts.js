@@ -52,22 +52,42 @@ const bare = (s) => String(s).replace(/[`*"“”()]/g, ' ').split(/[\s,:;]+/).m
 // Short forms that need no long form: names, plain words of today, signs in the output of a command, and words written in capitals.
 const PLAIN = new Set(('AWS URL URLS RFC SYN ACK FIN RST DROP SQL AAAA TXT MX NS SOA PTR US USA UK EU OK ID IDS PC PCS TV AI IT HR PDF CSV JSON XML YAML HTML CSS API APIS CEO CFO CTO AM PM IBM SAP NASA NOT NULL AND OR SELECT FROM WHERE JOIN GROUP BY ORDER INSERT UPDATE DELETE GET POST PUT PATCH HEAD OPTIONS UTC CREATE TABLE ON INTO ' +
   'DNSSEC QUIC DORA KB MB GB TB PB KIB MIB GIB TIB TIME WAIT CLOSE II III IV COUNT SUM AVG MIN MAX LEFT RIGHT INNER OUTER FULL HAVING LIMIT WITH PARTITION OVER MERGE ASCII ' +
-  'CPU VPN FAQ LLC ZIP QR PIN SMS LED B2B EUR ET ACME SHA').split(' '));
+  'CPU VPN FAQ LLC ZIP QR PIN SMS LED B2B EUR ET ACME SHA README EXISTS UNION ALL CASE FILTER IN EXPLAIN DISTINCT').split(' '));
 // Names of one area: companies, products, the number of a standard, a code that the sentence itself explains.
 const NAMES = {
   ai: 'BLEU ROUGE',
-  biz: 'IQ GENIUS USDC SR ICD CM MD KFF SNOMED CT LOINC IL RVO SP NICE ARCHIVE FIPS',
+  biz: 'HITRUST CSF IQ GENIUS USDC SR ICD CM MD KFF SNOMED CT LOINC IL RVO SP NICE ARCHIVE FIPS',
   buying: 'PRO NVIDIA BGI MGI EAR99 SEMI',
   customer: 'STAR CCM',
-  dc: 'CFCI ATA SCSI GS HPE PASSED NVIDIA DGX NDR GB200 NVL72 SP OM3 OM4 SR LR TIA UL',
+  dc: 'T568A T568B CFCI ATA SCSI GS HPE PASSED NVIDIA DGX NDR GB200 NVL72 SP OM3 OM4 SR LR TIA UL',
   design: 'TLS AUTO APPLY CHANGES',
-  industry: 'SNOMED CT LOINC FIRST SR GENIUS USDC HBM3E KFF ICD CM FY2025 FY2027 AA SP NICE OASIS COMPASS CIO SP3 ETH VELO AERO CME NGN25 ESZ6 FUT OPT SC BT BR CO CFDI GS1 EAN CA EA FIDO RIDA AFAI IDFA SF',
+  industry: 'PJM GS SNOMED CT LOINC FIRST SR GENIUS USDC HBM3E KFF ICD CM FY2025 FY2027 AA SP NICE OASIS COMPASS CIO SP3 ETH VELO AERO CME NGN25 ESZ6 FUT OPT SC BT BR CO CFDI GS1 EAN CA EA FIDO RIDA AFAI IDFA SF',
   market: 'NIQ NAND SK CXMT YMTC CME ICE FIS KORE GSMA SGP SF UMC CEIA OPENGATE ON24 OSARO CEVA JXL REALTOR RPR VCA NVA KCD NIPR JWICS',
+  net: 'NXDOMAIN SERVFAIL',
+  data: 'XLOOKUP SUMIFS IMPORTRANGE CALCULATE RANKX',
+  code: 'SOLID',
   pm: 'HTTP CR CD3 PLAT WEB RUP',
-  screens: 'VS CTRS',
+  screens: 'SHL VS CTRS',
   talk: 'CLEAR BILL',
   trouble: 'SK0'
 };
+
+// unexplained(html, areas): the short forms on a page that it never explains. What explains one is its long form: behind it or in front of it ("AMI
+// (Amazon Machine Image)", "Amazon Machine Image (AMI)"), or beside it in the name of a concept or in the first cell of a line. areas: whose NAMES count.
+function unexplained(html, areas) {
+  const page = html.replace(/<code>[\s\S]*?<\/code>|<span class="lv[\s\S]*?<\/span>/g, ' '), text = plain(page).replace(/Power BI/g, ' '), fine = new Set(areas.flatMap((a) => split(NAMES[a])));
+  // A line may also start with the long form: "TTL. Time to live: a limit".
+  const names = [...page.matchAll(/<p class="ch">[\s\S]*?<\/p>(?=([\s\S]{0,200}))|<th[\s\S]*?<\/th>|<dt>[\s\S]*?<\/dt>|<h[34][\s\S]*?<\/h[34]>/g)].map((m) => plain(m[0]) + ' ' + plain(m[1] || '').replace(/^\s*What it is:/, '').split(':')[0]);
+  // The letters of the short form, in their order, from the start of a word on: "Simple Queue Service" for SQS. An X may stand for "Ex".
+  const spelled = (w, name) => {
+    const s = name.replace(new RegExp('\\b' + w + '\\b', 'g'), ' ').toLowerCase(), l = w.toLowerCase().replace(/[\d&]/g, '');
+    let i = 0;
+    for (const c of s.slice(Math.max(0, s.search(new RegExp('\\b' + (l[0] === 'x' ? 'e?' : '') + l[0]))))) if (c === l[i]) i++;
+    return i >= l.length;
+  };
+  return [...new Set((text.match(/\b[A-Z][A-Z0-9&]*[A-Z0-9]s?\b/g) || []).map((w) => w.replace(/s$/, '')))].filter((w) => !/^[A-Z]\d+$/.test(w) && !PLAIN.has(w) && !fine.has(w) &&
+    !new RegExp('\\b' + w + "(?:['’]?s)? \\([A-Za-z]|\\(" + w + 's?\\)').test(text) && !names.some((n) => new RegExp('\\b' + w + 's?\\b').test(n) && spelled(w, n)));
+}
 
 // The words of a short line that the text of its concept does not have. A small word, another form of a word, or the month of a date is none of them.
 function strange(C, id, line) {
@@ -177,6 +197,11 @@ function problems(W, area, draft) {
     const src = new Set(x.source.flatMap((p) => C.read(p)).map((y) => (y.cells ? y.cells.join(' ') : y.text)).concat(about).flatMap(bare).map(stem));
     return [x.left, x.right].filter(Boolean).flatMap(bare).filter((w) => !src.has(stem(w))).map((w) => x.id + ', ' + (x.left || x.source[0]) + ': "' + w + '"');
   }));
+  // A reader sees a line alone, without its concept: "79" and "Daily" say nothing there. An address is its own name (0.0.0.0/0, /24).
+  const lefts = rows.map((x) => { const y = C.cells(x).map((c) => String(c || '').replace(/[`*]/g, '').trim()); return { id: x.id, table: x.table, left: y[0], right: y[1] }; });
+  say('the left cell of a line is only a number or a sign', lefts.filter((x) => !/[a-z]/i.test(x.left) && !/^(\d+\.)+\d+|^\/\d+$/.test(x.left)).map((x) => x.id + ': ' + x.left));
+  say('the left cell of a line is a question', lefts.filter((x) => /\?$/.test(x.left)).map((x) => x.id + ': ' + x.left));
+  say('the right cell of a line starts with the left one', lefts.filter((x) => x.table === 'facts' && x.right.toLowerCase().startsWith(x.left.toLowerCase()) && !/^\w/.test(x.right.slice(x.left.length))).map((x) => x.id + ': ' + x.left + ' | ' + x.right.slice(0, 60)));
   say('a line of a table is empty', rows.filter((x) => { const y = C.cells(x); return !y[0] || !y[1]; }).map((x) => x.id + ': ' + x.source.join(' ')));
   note('a line of a table has more than 40 words', rows.map((x) => [x, count(C.cells(x).join(' '))]).filter((x) => x[1] > 40).map(([x, n]) => x.table + ' ' + x.id + ' ' + n));
 
@@ -227,7 +252,7 @@ function twice(files) {
   return out;
 }
 
-module.exports = { partsOf, twice, page, problems, show, strange, pointer, split, count, plain, FOUR, RECORD };
+module.exports = { partsOf, twice, unexplained, page, problems, show, strange, pointer, split, count, plain, FOUR, RECORD };
 if (require.main === module) {
   const args = process.argv.slice(2), i = args.indexOf('--file'), file = i < 0 ? '' : path.resolve(args.splice(i, 2)[1]), s = args.indexOf('--show'), only = s < 0 ? [] : args.splice(s).slice(1), area = args[0];
   if (!area) { console.log('Name an area, such as linux. The lines at the top of this file show how.'); process.exit(1); }

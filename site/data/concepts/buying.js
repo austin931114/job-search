@@ -158,6 +158,8 @@ window.CONCEPTS.add('buying', {
   drop: 'dcc-case.points:2 dcc-case.trap:3 dcc-freight.html:90 dcc-case.html:13 dcc-case.html:57',
   titles: { 'dcc-case': 'Supply chain cases: a method and three examples', 'analytics#arima': 'ARIMA and random forest' },
   forms: {
+    'T&M': ['time and materials', 'time-and-materials.short'],
+    ARIMA: ['autoregressive integrated moving average', 'https://otexts.com/fpp3/non-seasonal-arima.html'],
     AP: ['accounts payable', 'freight-accrual.vs:1'],
     BOL: ['bill of lading', 'bill-of-lading.short:1'],
     WIP: ['work in progress', 'wip-limit.short:1'],

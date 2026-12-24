@@ -312,12 +312,12 @@ window.CONCEPTS.add('net', {
         ['60', 'ephemeral-port', 'network#numbers.table:10']
       ],
       codes: [
-        ['full', 'http-status-code', '400', 'Bad Request: the server will not process the request as sent', 'http-400.short'],
-        ['60', 'http-status-code', '404', 'Not Found: nothing at that path, or the server does not want to say', 'http-404.short'],
-        ['60', 'http-status-code', '500', 'Internal Server Error', 'http-500.short'],
-        ['15', 'http-502', '502', 'Bad Gateway: the server behind sent an invalid response or closed the connection', 'http-502.short http-502.more:1'],
-        ['15', 'http-503', '503', 'Service Unavailable: overloaded, or no registered targets', 'http-503.short http-503.more:1 http-503.more:3'],
-        ['15', 'http-504', '504', 'Gateway Timeout: the server behind did not answer in time', 'http-504.short http-504.more:1']
+        ['full', 'http-status-code', 'HTTP 400', 'Bad Request: the server will not process the request as sent', 'http-400.short'],
+        ['60', 'http-status-code', 'HTTP 404', 'Not Found: nothing at that path, or the server does not want to say', 'http-404.short'],
+        ['60', 'http-status-code', 'HTTP 500', 'Internal Server Error', 'http-500.short'],
+        ['15', 'http-502', 'HTTP 502', 'Bad Gateway: the server behind sent an invalid response or closed the connection', 'http-502.short http-502.more:1'],
+        ['15', 'http-503', 'HTTP 503', 'Service Unavailable: overloaded, or no registered targets', 'http-503.short http-503.more:1 http-503.more:3'],
+        ['15', 'http-504', 'HTTP 504', 'Gateway Timeout: the server behind did not answer in time', 'http-504.short http-504.more:1']
       ],
       addresses: [
         ['60', 'private-ip-range', 'Private ranges', '10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16', 'network#ip.points:5'],
@@ -331,8 +331,8 @@ window.CONCEPTS.add('net', {
         ['15', 'time-limits', 'network#numbers.table:1/1'],
         ['60', 'time-limits', 'network#numbers.table:4'],
         ['60', 'time-limits', 'network#numbers.table:5'],
-        ['60', 'mtu', 'network#numbers.table:11'],
-        ['60', 'subnet', 'network#numbers.table:12']
+        ['60', 'mtu', 'Biggest packet', '9001 inside a VPC, 8500 transit gateway, 1500 internet, 1446 Site-to-Site VPN', 'network#numbers.table:11'],
+        ['60', 'subnet', 'Addresses that AWS keeps in every subnet', '5', 'network#numbers.table:12']
       ]
     },
     commands: [

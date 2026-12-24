@@ -235,12 +235,12 @@ window.CONCEPTS.add('customer', {
   rows: {
     facts: {
       response: [
-        ['15', 'case-severity', 'General guidance', '24-hour first-response target', 'sev-general-guidance.short:1'],
-        ['60', 'case-severity', 'System impaired', '12-hour first-response target', 'sev-system-impaired.short:1'],
-        ['60', 'case-severity', 'Production system impaired', '4-hour first-response target', 'sev-production-impaired.short:1'],
-        ['15', 'case-severity', 'Production system down', '1-hour first-response target', 'sev-production-down.short:1'],
-        ['60', 'case-severity', 'Business-critical system down', 'less than 30 minutes on Business Support+, less than 15 on Enterprise Support', 'sev-business-critical-down.more:1'],
-        ['full', 'case-severity', 'Business Support+', 'from $29 a month per account (December 2026)', 'business-support-plus.short:1'],
+        ['15', 'case-severity', 'AWS Support case: general guidance', '24-hour first-response target', 'sev-general-guidance.short:1'],
+        ['60', 'case-severity', 'AWS Support case: system impaired', '12-hour first-response target', 'sev-system-impaired.short:1'],
+        ['60', 'case-severity', 'AWS Support case: production system impaired', '4-hour first-response target', 'sev-production-impaired.short:1'],
+        ['15', 'case-severity', 'AWS Support case: production system down', '1-hour first-response target', 'sev-production-down.short:1'],
+        ['60', 'case-severity', 'AWS Support case: business-critical system down', 'less than 30 minutes on Business Support+, less than 15 on Enterprise Support', 'sev-business-critical-down.more:1 sev-business-critical-down.short:1'],
+        ['full', 'case-severity', 'AWS Business Support+ plan', 'from $29 a month per account (December 2026)', 'business-support-plus.short:1'],
         ['60', 'cu-status-update', 'Updates in a big outage, for example', 'every 20 or 30 minutes', 'incident#inc-update.next:1']
       ],
       words: [
@@ -252,7 +252,6 @@ window.CONCEPTS.add('customer', {
         ['15', 'cu-plain', 'support#p-plain.table:7']
       ],
       formulas: [
-        ['60', 'churn', 'Churn rate', 'churned revenue divided by the starting revenue', 'churn.more:1'],
         ['60', 'payback-period', 'Payback period', 'one-time cost divided by what is left each month', 'payback-period.more:1']
       ],
       numbers: [

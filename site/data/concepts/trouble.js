@@ -161,9 +161,9 @@ window.CONCEPTS.add('trouble', {
         ['60', 'tr-nines', '99% in a year', '3 days and 15 hours down, at most', 'incident#res-nines.table:1'],
         ['60', 'tr-nines', '99.95% in a year', '4 hours and 22 minutes down, at most', 'incident#res-nines.table:3'],
         ['60', 'tr-nines', '99.999% in a year', '5 minutes down, at most', 'incident#res-nines.table:5'],
-        ['full', 'tr-tries', '29 tries', 'support#r-method.next:6/3'],
-        ['60', 'tr-limit', '429', 'incident#res-quota.points:2'],
-        ['full', 'tr-limit', '80 percent', 'incident#res-quota.checks:2']
+        ['full', 'tr-tries', 'Tries for a 95% chance of seeing one failure', '29 when 10% fail, 299 when 1% fail', 'support#r-method.next:6/3'],
+        ['60', 'tr-limit', 'Error that confirms a limit', '"throttled", "rate exceeded" or a 429', 'incident#res-quota.points:2'],
+        ['full', 'tr-limit', 'Alarm on a limit', 'At 80 percent, which gives you time to ask for more', 'incident#res-quota.checks:2']
       ],
       clues: [
         ['15', 'tr-suspect', 'One request in four', 'One bad server of four', 'support#r-method.deep:6/2'],
@@ -174,13 +174,13 @@ window.CONCEPTS.add('trouble', {
         ['full', 'tr-suspect', 'One customer with all users', "That customer's settings", 'support#r-method.deep:6/7']
       ],
       steps: [
-        ['15', 'tr-questions', 'incident#inc-lead.table:1'],
-        ['60', 'incident-lead', 'incident#inc-lead.table:2'],
-        ['60', 'tr-questions', 'incident#inc-lead.table:3'],
-        ['15', 'mitigation', 'incident#inc-lead.table:4'],
-        ['full', 'tr-guess', 'incident#inc-lead.table:5'],
-        ['full', 'tr-timeline', 'incident#inc-lead.table:6'],
-        ['60', 'mitigation', 'incident#inc-lead.table:7']
+        ['15', 'tr-questions', 'Size it', "Who can't do what, since when, and how many?", 'incident#inc-lead.table:1'],
+        ['60', 'incident-lead', 'Give out roles', 'One person leads, one writes the updates, and each of the others checks one thing', 'incident#inc-lead.table:2'],
+        ['60', 'tr-questions', 'Ask what changed', 'A release, a setting, a certificate, more traffic?', 'incident#inc-lead.table:3'],
+        ['15', 'mitigation', 'Stop the harm', 'Roll back, switch over, turn off the broken part or add capacity', 'incident#inc-lead.table:4'],
+        ['full', 'tr-guess', 'Test two or three ideas at the same time', 'One idea for each person, with a time to report back', 'incident#inc-lead.table:5'],
+        ['full', 'tr-timeline', 'Write down the times', 'What you did, and what changed. You need it for the review', 'incident#inc-lead.table:6'],
+        ['60', 'mitigation', "Check that it's really over", 'The numbers are back to normal, and real users confirm it', 'incident#inc-lead.table:7']
       ],
       severity: [
       ]

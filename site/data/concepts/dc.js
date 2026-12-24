@@ -216,6 +216,7 @@ window.CONCEPTS.add('dc', {
   titles: {},
   short: 'rpp dx sas-sata bios-uefi udp rest-api erp reorder-point purchase-order service-level-agreement',
   forms: {
+    CMMS: ['computerized maintenance management system', 'https://www.ibm.com/think/topics/what-is-a-cmms'],
     SU: ['scalable unit', 'ginf-gpu.deep:17'],
     ROP: ['reorder point', 'reorder-point.short:1'],
     BIOS: ['Basic Input/Output System', 'bios-uefi.short:1'],
@@ -243,11 +244,11 @@ window.CONCEPTS.add('dc', {
   rows: {
     facts: {
       levels: [
-        ['15', 'dh-levels', 'pm-dcbuild.table:1'],
-        ['15', 'dh-levels', 'pm-dcbuild.table:2'],
-        ['15', 'dh-levels', 'pm-dcbuild.table:3'],
-        ['15', 'dh-levels', 'pm-dcbuild.table:4'],
-        ['15', 'dh-levels', 'pm-dcbuild.table:5']
+        ['15', 'dh-levels', 'Commissioning level 1', 'pm-dcbuild.table:1'],
+        ['15', 'dh-levels', 'Commissioning level 2', 'pm-dcbuild.table:2'],
+        ['15', 'dh-levels', 'Commissioning level 3', 'pm-dcbuild.table:3'],
+        ['15', 'dh-levels', 'Commissioning level 4', 'pm-dcbuild.table:4'],
+        ['15', 'dh-levels', 'Commissioning level 5', 'pm-dcbuild.table:5']
       ],
       redundancy: [
         ['15', 'n-plus-1', 'N', 'n.short'],
@@ -264,11 +265,11 @@ window.CONCEPTS.add('dc', {
         ['full', 'ab-feed', 'Three-phase kVA', 'three-phase.more:1']
       ],
       numbers: [
-        ['15', 'rack-unit', '1U', '1.75 inches', 'rack-unit.short'],
+        ['15', 'rack-unit', 'Rack unit, 1U', '1.75 inches', 'rack-unit.short'],
         ['15', 'ab-feed', '30 A breaker', '24 A of continuous load', 'eighty-percent.ex:1'],
         ['60', 'hot-aisle', 'ASHRAE recommended inlet', '18 to 27 °C, classes A1 to A4', 'ashrae-range.short:1'],
         ['60', 'pue', 'Industry average PUE', 'pue.more:3'],
-        ['full', 'interval-data', 'Intervals in a day', 'ginf-dcdata.points:3/1'],
+        ['full', 'interval-data', 'Fifteen-minute intervals in a day', '96, except on daylight saving days', 'ginf-dcdata.points:3/1'],
         ['60', 'iec-c13-c19', 'C13 and C19 ratings', 'iec-c13-c19.more:2-3'],
         ['full', 'dh-links', 'ginf-gpu.table:13']
       ],
@@ -280,12 +281,12 @@ window.CONCEPTS.add('dc', {
         ['15', 'raid', 'RAID 10', '4 minimum, half the capacity', 'raid.more:5']
       ],
       codes: [
-        ['60', 'xid-error', 'ginf-gpu.table:4'],
-        ['60', 'xid-error', 'ginf-gpu.table:5'],
-        ['15', 'xid-error', 'ginf-gpu.table:7'],
-        ['60', 'xid-error', 'ginf-gpu.table:3'],
-        ['full', 'xid-error', 'ginf-gpu.table:9'],
-        ['full', 'xid-error', 'ginf-gpu.table:10']
+        ['60', 'xid-error', 'Xid 63', 'ginf-gpu.table:4'],
+        ['60', 'xid-error', 'Xid 64', 'ginf-gpu.table:5'],
+        ['15', 'xid-error', 'Xid 79', 'ginf-gpu.table:7'],
+        ['60', 'xid-error', 'Xid 48', 'ginf-gpu.table:3'],
+        ['full', 'xid-error', 'Xid 94', 'ginf-gpu.table:9'],
+        ['full', 'xid-error', 'Xid 95', 'ginf-gpu.table:10']
       ]
     },
     commands: [

@@ -246,27 +246,27 @@ window.CONCEPTS.add('data', {
     facts: {
       formulas: [
         ['15', 'mrr', 'ARR', 'usually MRR x 12', 'mrr.short:2'],
-        ['15', 'churn', 'Revenue churn rate', 'churn.more:1'],
+        ['15', 'churn', 'Churn rate', 'What was lost in a period divided by what was there at its start', 'churn.more:1'],
         ['15', 'nrr', 'NRR', 'nrr.short:1'],
-        ['15', 'customer-ltv', 'Lifetime value', 'analytics#c-churn.what:1'],
+        ['15', 'customer-ltv', 'Lifetime value', 'About the margin per month divided by a steady monthly churn rate', 'analytics#c-churn.what:1'],
         ['60', 'nrr', 'GRR', 'grr.short:1'],
         ['60', 'cac', 'CAC', 'cac.more:1'],
-        ['60', 'churn', 'Contraction rate', 'contraction.more:1'],
-        ['60', 'customer-ltv', 'Customer lifetime', 'analytics#c-churn.points:1'],
+        ['60', 'churn', 'Contraction rate', 'Contraction revenue divided by starting revenue', 'contraction.more:1'],
+        ['60', 'customer-ltv', 'Customer lifetime', 'At 5% churn a month, 1 / 0.05 = 20 months on average', 'analytics#c-churn.points:1'],
         ['full', 'cohort-retention', 'Turnover rate', 'turnover-rate.short:1'],
         ['full', 'funnel-conversion', 'Step conversion', 'funnel-conversion.ex:1']
       ],
       numbers: [
-        ['60', 'dm-dashboard-review', 'Views on one dashboard', 'bi#dashboard.deep:1'],
-        ['60', 'contrast-ratio', 'Text contrast', 'bi#dashboard.deep:5/1'],
-        ['full', 'dm-chart-choice', 'Pie charts', 'bi#dashboard.deep:3'],
+        ['60', 'dm-dashboard-review', 'Views on one dashboard', '2 or 3', 'bi#dashboard.deep:1'],
+        ['60', 'contrast-ratio', 'Text contrast', 'At least 4.5 to 1, or 3 to 1 for large text', 'bi#dashboard.deep:5/1'],
+        ['full', 'dm-chart-choice', 'Pie charts', 'Fewer than 8 categories', 'bi#dashboard.deep:3'],
         ['60', 'dm-active-users', 'Average error in Snowflake', 'dataeng#active.points:5/2'],
         ['full', 'airflow-dag', 'Airflow `default_pool`', 'airflow-pool.more:2'],
         ['15', 'airflow-dag', 'Airflow 3 catchup', 'airflow-catchup.more:1'],
-        ['full', 'dm-dbt', 'dbt v2.0', 'chg-dbt.points:1'],
+        ['full', 'dm-dbt', 'dbt v2.0', 'Came out on September 14, 2026: the former Fusion engine', 'chg-dbt.points:1'],
         ['60', 'packed-decimal', 'Packed decimal', 'packed-decimal.more:2'],
         ['60', 'ebcdic', 'EBCDIC bytes', 'ebcdic.short:1'],
-        ['full', 'consent-mode', 'Consent signals', 'consent-mode.more:1'],
+        ['full', 'consent-mode', 'Signals of consent mode', '4: ad_storage, analytics_storage, ad_user_data and ad_personalization', 'consent-mode.more:1'],
         ['full', 'dm-event', 'GA4 event limits', 'gdb-events.deep:19/1']
       ]
     },

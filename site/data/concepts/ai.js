@@ -208,7 +208,7 @@ window.CONCEPTS.add('ai', {
   },
   titles: { 'ginf-mcp': 'Building an MCP server, step by step', 'aieng#r-defend': 'Reasons and numbers for RAG choices', 'aieng#r-explain': 'RAG on one screen', 'design#aieval': 'Proof that the AI works: test sets and graders', 'aieng#r-debug': 'Finding the failed half of a wrong answer' },
   short: 'oec',
-  forms: { EEOC: ['Equal Employment Opportunity Commission', 'gdb-hrdata.table:9'], SSE: ['server-sent events', 'aieng#d-chat.more:1'], PR: ['precision-recall', 'pr-auc.short:1'], ML: ['machine learning', 'aieng#ps-nollm.more:2'] },
+  forms: { ROC: ['receiver operating characteristic', 'roc-auc.short'], AUC: ['area under the curve', 'roc-auc.short'], EEOC: ['Equal Employment Opportunity Commission', 'gdb-hrdata.table:9'], SSE: ['server-sent events', 'aieng#d-chat.more:1'], PR: ['precision-recall', 'pr-auc.short:1'], ML: ['machine learning', 'aieng#ps-nollm.more:2'] },
   drop: 'model-routing.test:1-2 step-limit.test:1 eval-set.vs:1 rubric.vs:1 aieng#a-context.more:3/2 design#guardrails.more:1 aieng#r-explain.checks aieng#r-code.checks aieng#r-code.breaks:1 aieng#a-kinds.checks:1 aieng#a-kinds.checks:2 aieng#a-kinds.checks:3 aieng#a-graph.checks:1 aieng#a-graph.checks:2 aieng#a-mcp.checks:1 aieng#d-chat.checks:1 aieng#d-chat.checks:3 aieng#b-enc.checks:1 aieng#b-kv.checks:2 aieng#b-nn.checks:1 aieng#b-nn.checks:2 aieng#b-nn.checks:3 aieng#b-scratch.checks:1 aieng#b-pca.checks:1 aieng#b-pca.checks:2 aieng#b-fit.checks:1 aieng#b-fit.checks:2 aieng#b-measure.checks:2 aieng#b-measure.checks:3 aieng#b-lab.breaks:2 aieng#b-transformer.breaks:1',
   heads: {
     'How you would defend it (made-up numbers)': 'Reason (made-up numbers)',
@@ -236,21 +236,21 @@ window.CONCEPTS.add('ai', {
         ['15', 'llm-token', 'Characters per token', 'about four, for common OpenAI models', 'llm-token.ex:1'],
         ['15', 'rag-chunking', 'Chunk to start with', '512 tokens with 25% overlap (Microsoft)', 'aieng#r-chunk.more:1/1'],
         ['15', 'am-rerank', 'Reranker', '50 to 100 candidates, the best 5', 'aieng#r-rerank.what:3'],
-        ['15', 'eval-set', 'Real cases', '30 to 60', 'design#aieval.points:1'],
+        ['15', 'eval-set', 'Cases in an eval', '30 to 60 from real use', 'design#aieval.points:1'],
         ['15', 'pass-at-k', '75% per run, three in a row', '42%', 'aieng#e-agent.points:3'],
         ['60', 'am-semcache', 'Semantic cache: similarity to start with', 'about 0.95', 'aieng#d-cache.points:3 aieng#d-cache.points:4'],
-        ['60', 'am-selfhost', '8 billion parameters', '16 GB with 16 bits, 4 GB with 4 bits', 'aieng#d-own.points:1'],
+        ['60', 'am-selfhost', 'Weights of 8 billion parameters', '16 GB with 16 bits, 4 GB with 4 bits', 'aieng#d-own.points:1'],
         ['60', 'prompt-caching', 'Claude prompt cache lifetime', '5 minutes, a one-hour version exists (December 2026)', 'aieng#d-cost.more:7/1 aieng#d-cost.more:7/4 aieng#d-cost.more:7/6 prompt-caching.more:3'],
         ['60', 'message-batches', 'Batch price', 'half the normal price', 'message-batches.short:1'],
         ['full', 'context-window', "Context window, Claude's current models", 'one million tokens (December 2026)', 'aieng#b-tokens.points:4'],
         ['full', 'am-stream', 'Idle timeout, nginx and AWS load balancer', '60 seconds by default', 'aieng#d-lb.points:4'],
-        ['full', 'eval-set', '40 of 40 right, at 95%', 'true rate of 91% or more', 'design#aieval.deep:1/2']
+        ['full', 'eval-set', 'Eval with 40 of 40 right', 'true rate of 91% or more, at a 95% level', 'design#aieval.deep:1/2']
       ],
       protocol: [
         ['60', 'mcp', 'Current MCP version', '2026-07-28, stateless (December 2026)', 'mcp.more:4'],
-        ['60', 'json-rpc', '-32601', 'method not found', 'json-rpc.more:2'],
-        ['60', 'json-rpc', '-32602', 'invalid params', 'json-rpc.more:2'],
-        ['full', 'json-rpc', '-32700', 'parse error', 'json-rpc.more:2']
+        ['60', 'json-rpc', 'JSON-RPC error -32601', 'method not found', 'json-rpc.more:2'],
+        ['60', 'json-rpc', 'JSON-RPC error -32602', 'invalid params', 'json-rpc.more:2'],
+        ['full', 'json-rpc', 'JSON-RPC error -32700', 'parse error', 'json-rpc.more:2']
       ]
     },
     commands: [

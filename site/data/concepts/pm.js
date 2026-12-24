@@ -325,6 +325,16 @@ window.CONCEPTS.add('pm', {
   },
   short: 'wbs planned-value earned-value actual-cost eac spi cpi change-control-board erp ups uuid ecs ofci',
   forms: {
+    DCMA: ['Defense Contract Management Agency', 'https://www.usa.gov/agencies/defense-contract-management-agency'],
+    RAID: ['risks, assumptions, issues, dependencies', 'raid-log.short'],
+    EAC: ['estimate at completion', 'eac.short'],
+    FS: ['finish-to-start', 'logic-link.test:1'],
+    SS: ['start-to-start', 'logic-link.more:2'],
+    FF: ['finish-to-finish', 'logic-link.more:2'],
+    SF: ['start-to-finish', 'logic-link.more:3'],
+    EVT: ['engineering validation test', 'pm-sense.table:10'],
+    DVT: ['design validation test', 'pm-sense.table:11'],
+    PVT: ['production validation test', 'pm-sense.table:12'],
     CPM: ['per thousand ads shown', 'pm-sysdesign.deep:95'],
     WBS: ['work breakdown structure', 'wbs.short:1'],
     PV: ['planned value', 'planned-value.short:1'],
@@ -394,7 +404,7 @@ window.CONCEPTS.add('pm', {
         ['60', 'pj-evt', 'pm-sense.table:12']
       ],
       checks: [
-        ['15', 'pj-dcma', 'Open end', 'pm-p6.deep:76'],
+        ['15', 'pj-dcma', 'Open end', 'An unfinished activity with no predecessor or no successor', 'pm-p6.deep:76'],
         ['60', 'pj-dcma', 'Logic: open ends', '5% or less', 'pm-p6.table:11'],
         ['full', 'pj-dcma', 'High float: total float over 44 working days', '5% or less', 'pm-p6.table:16'],
         ['full', 'pj-dcma', 'Negative float', 'None', 'pm-p6.table:17']

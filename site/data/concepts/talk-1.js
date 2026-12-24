@@ -314,7 +314,7 @@ window.CONCEPTS.add('talk', {
         ['60', 'interview-loop', 'Amazon\'s loop', 'four to six interviews of 45 to 60 minutes', 'interview-loop.short:1']
       ],
       numbers: [
-        ['15', 'tk-intro-length', 'One minute', 'about 150 words', 'hire#intro.checks:2'],
+        ['15', 'tk-intro-length', 'One minute out loud', 'about 150 words', 'hire#intro.checks:2'],
         ['15', 'tk-principles', 'Amazon Leadership Principles', '16', 'se#delivery.more:1/2'],
         ['60', 'one-way-video-interview', 'HireVue', '5 to 8 questions in 20 to 30 minutes', 'one-way-video-interview.more:1'],
         ['full', 'recruiter-screen', 'Pass the recruiter screen, in Ashby\'s data', 'about 35%', 'hire#intro.more:6/2']

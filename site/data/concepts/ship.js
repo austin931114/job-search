@@ -307,8 +307,11 @@ window.CONCEPTS.add('ship', {
     'sh-live-fix': { name: 'Fixing a fault step by step', what: 'devops#p-live.frame:1/2', how: 'devops#p-live.frame:2 devops#p-live.frame:4', ex: 'devops#p-live.frame:5', vs: '-', texts: 'devops#p-live' }
   },
   titles: { 'devops#p-why': 'Explaining a design choice', 'devops#p-live': 'Fixing a broken system' },
-  short: 'tcp http ec2 rds vpc ssh otlp',
+  short: 'tcp http ec2 rds vpc ssh otlp iam',
   forms: {
+    CD: ['continuous delivery', 'ci-cd.short:1'],
+    SLI: ['service level indicator', 'sli.short'],
+    SLO: ['service level objective', 'slo.short'],
     CPU: ['processor', 'cpu.short:1'],
     VM: ['virtual machine', 'linux#container.points:1'],
     VPA: ['Vertical Pod Autoscaler', 'vpa.short:1'],
@@ -339,12 +342,12 @@ window.CONCEPTS.add('ship', {
   rows: {
     facts: {
       codes: [
-        ['15', 'exit-status', 'devops#dexit.table:5'],
-        ['60', 'exit-status', 'devops#dexit.table:6'],
-        ['full', 'exit-status', 'devops#dexit.table:4'],
-        ['60', 'k8s-ingress', '502', 'From a load balancer: the app closed or reset the connection', 'devops#ingress.table:1 http-502.short:1'],
-        ['60', 'k8s-ingress', '503', 'From a load balancer: no targets are registered', 'devops#ingress.table:2 http-503.short:1'],
-        ['60', 'k8s-ingress', '504', 'From a load balancer: no answer in time', 'devops#ingress.table:3 http-504.short:1']
+        ['15', 'exit-status', 'Exit code 137', 'devops#dexit.table:5'],
+        ['60', 'exit-status', 'Exit code 143', 'devops#dexit.table:6'],
+        ['full', 'exit-status', 'Exit code 126 or 127', 'devops#dexit.table:4'],
+        ['60', 'k8s-ingress', 'HTTP 502 from a load balancer', 'The app closed or reset the connection', 'devops#ingress.table:1 http-502.short:1'],
+        ['60', 'k8s-ingress', 'HTTP 503 from a load balancer', 'No targets are registered', 'devops#ingress.table:2 http-503.short:1'],
+        ['60', 'k8s-ingress', 'HTTP 504 from a load balancer', 'No answer in time', 'devops#ingress.table:3 http-504.short:1']
       ],
       states: [
         ['60', 'rollback-complete', 'devops#cfn.table:1'],
@@ -352,8 +355,8 @@ window.CONCEPTS.add('ship', {
         ['full', 'change-set', 'devops#cfn-stuck.table:1']
       ],
       plan: [
-        ['15', 'terraform-plan', 'devops#apply.table:2'],
-        ['15', 'terraform-plan', 'devops#apply.table:4']
+        ['15', 'terraform-plan', '`~` in the plan', 'devops#apply.table:2'],
+        ['15', 'terraform-plan', '`-/+` in the plan', 'devops#apply.table:4']
       ],
       targets: [
         ['15', 'error-budget', '99.9% over 30 days', '43 minutes of full outage', 'devops#slo.table:3 slo.ex:1'],
@@ -375,8 +378,8 @@ window.CONCEPTS.add('ship', {
         ['full', 'rke2', 'Upgrades on RKE2', 'Yours: servers, then agents', 'ginf-k8s-self.table:3']
       ],
       updates: [
-        ['60', 'configmap', 'devops#config.table:1'],
-        ['60', 'configmap', 'devops#config.table:3']
+        ['60', 'configmap', 'Changed ConfigMap, read as an environment variable', 'devops#config.table:1'],
+        ['60', 'configmap', 'Changed ConfigMap, a single file with `subPath`', 'devops#config.table:3']
       ],
       workloads: [
         ['15', 'pod', 'devops#pods.table:2'],

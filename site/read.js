@@ -60,17 +60,19 @@
   }
   // "Must know": the tag of a concept of the sheet.
   function tag(c) { return ' <span class="lv' + (c.tag === C().VERSIONS[0].id ? ' top' : '') + '">' + versionOf(c.tag).tag + '</span>'; }
-  // The long form of a name, unless the text starts with it: "TTL. Time to live: a limit attached to data".
-  function named(x, link) {
+  // What stands beside a name: its long form, unless the text starts with it: "TTL. Time to live: a limit attached to data". Without one, the
+  // long forms of the short forms in it that the page has not explained yet (say, a speller).
+  function named(x, link, say) {
     var p = (x.parts || []).filter(function (y) { return y.pieces; })[0], twice = p && x.full && p.pieces[0].text.replace(/\*/g, '').toLowerCase().indexOf(x.full.toLowerCase()) === 0;
-    return link + (x.full && !twice ? ' <span class="fn">' + text(x.full) + '</span>' : '');
+    return link + beside(x.full ? (twice ? '' : say(x.full)) : say.beside(x.name));
   }
+  function beside(long) { return long ? ' <span class="fn">' + text(long) + '</span>' : ''; }
   function link(id, ctx, name) { return '<a class="cn" href="' + esc(address(ctx, { c: id })) + '" data-c="' + esc(id) + '">' + text(name) + '</a>'; }
   // In the list: the name, which opens the concept in full, and short lines. 15 min has no tags: it has a line for every topic.
   // brief: only the line of the concept, for the matches in Full.
   function entry(c, ctx, say, brief) {
     var x = brief ? C().card(c.id, C().VERSIONS[0].id) : C().view(c, ctx.v.id, filters(ctx).kind, ctx.parts), labels = x.parts.length > 1 || (x.parts[0] || {}).id !== 'what';
-    return '<li class="c" id="c-' + esc(c.id) + '"><p class="ch"><span>' + named(x, link(c.id, ctx, x.name)) + '</span>' + (ctx.v.line ? '' : tag(c)) + '</p>' + lines(x, labels, say) + '</li>';
+    return '<li class="c" id="c-' + esc(c.id) + '"><p class="ch"><span>' + named(x, link(c.id, ctx, x.name), say) + '</span>' + (ctx.v.line ? '' : tag(c)) + '</p>' + lines(x, labels, say) + '</li>';
   }
   // In full: the same lines, then the checked texts with their charts, tables, faults and commands, the smaller words and the sources.
   // seen: the texts that stand on the page already, each with the concept that shows it. all: a list that collects the sources, for a page with
@@ -90,7 +92,7 @@
       });
       if (p.id === 'also') html += '<div class="also"><h5>' + p.name + '</h5><dl>' + p.list.map(function (w) {
         var s = C().word(w) && C().card(w, last().id);
-        return s ? '<div data-from="' + esc(w) + '.short"><dt>' + named(s, text(s.name)) + '</dt><dd>' + (s.parts[0] && s.parts[0].pieces ? pieces(s.parts[0], say) : '') + '</dd></div>' : '';
+        return s ? '<div data-from="' + esc(w) + '.short"><dt>' + named(s, text(s.name), say) + '</dt><dd>' + (s.parts[0] && s.parts[0].pieces ? pieces(s.parts[0], say) : '') + '</dd></div>' : '';
       }).join('') + '</dl></div>';
     });
     return html + (all ? '' : origin(sources));
@@ -104,7 +106,7 @@
     var html = TABLES.map(function (T) {
       return table(T[0], T[1], a.rows.filter(function (x) { return x.table === T[0]; }).map(function (x) {
         var y = C().cells(x);
-        return '<tr data-from="' + esc(x.source.join(' ')) + '"><th scope="row">' + text(y[0]) + '</th><td>' + text(say(y[1])) + '</td></tr>';
+        return '<tr data-from="' + esc(x.source.join(' ')) + '"><th scope="row">' + text(y[0]) + beside(say.beside(y[0])) + '</th><td>' + text(say(y[1])) + '</td></tr>';
       }).join(''));
     }).join('');
     return html ? '<div class="tbs">' + html + '</div>' : '';
@@ -119,7 +121,7 @@
       return '<li><a href="' + esc(address(ctx, { t: t.id })) + '" data-t="' + esc(t.id) + '"><b>' + esc(t.name) + '</b> <small>' + t.concepts.map(function (c) { return text(C().nameOf(c.id)); }).join(', ') + '</small></a></li>';
     }
     return (full && cards && !f.q ? '<ul class="tl">' + a.topics.map(row).join('') + '</ul>' : ctx.v.line || f.sort === 'az' ? list(conceptsOf(a)) : a.topics.map(function (t) {
-      return '<div class="topic" id="t-' + esc(t.id) + '"><h3>' + esc(t.name) + ' ' + questions(t) + '</h3>' + list(t.concepts) + '</div>';
+      return '<div class="topic" id="t-' + esc(t.id) + '"><h3>' + esc(t.name) + beside(say.beside(t.name)) + ' ' + questions(t) + '</h3>' + list(t.concepts) + '</div>';
     }).join('')) + tables(a, say) + a.charts.map(function (x) {
       return '<div class="fig"><p class="ch">' + link(x.id, ctx, C().nameOf(x.id)) + '</p>' + A().q(x.ref, null).chart + '</div>';
     }).join('');
@@ -132,7 +134,7 @@
     // On a topic about the interview itself, what you see is what the interviewer asks. That belongs to the questions.
     var see = C().talks(t.id) ? [] : more.see.filter(function (x) { return !C().advises('', plain([x.see, x.check, x['do']].join(' '))); });
     function step(name, html) { return html ? '<p><span class="k">' + name + ':</span> ' + html + '</p>' : ''; }
-    return t.concepts.map(function (c) { var x = C().card(c.id, last().id); return '<article class="full" id="c-' + esc(c.id) + '"><h4>' + named(x, text(x.name)) + tag(c) + '</h4>' + whole(c.id, ctx, seen, say, sources) + '</article>'; }).join('') +
+    return t.concepts.map(function (c) { var x = C().card(c.id, last().id); return '<article class="full" id="c-' + esc(c.id) + '"><h4>' + named(x, text(x.name), say) + tag(c) + '</h4>' + whole(c.id, ctx, seen, say, sources) + '</article>'; }).join('') +
       table('commands', 'Commands', more.cmds.map(function (x) { return '<tr><th scope="row">' + x.c + '</th><td>' + x.m + '</td></tr>'; }).join('')) +
       table('signs', 'What you see, and what to do', see.map(function (x) { return '<tr><th scope="row">' + x.see + '</th><td>' + step('Check', x.check) + step('Do', x['do']) + '</td></tr>'; }).join('')) + origin(sources);
   }
