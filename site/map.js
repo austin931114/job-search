@@ -202,6 +202,8 @@
     var s = subject(id);
     return '<input type="checkbox"' + (cls ? ' class="' + cls + '"' : '') + ' data-done="' + id + '"' + (done(id) ? ' checked' : '') + ' aria-label="I can do this: ' + window.Prep.esc(s.name) + '">';
   }
+  // The same box in a list, inside a label as big as a finger.
+  function tickbox(id) { return '<label class="tickbox">' + box(id) + '</label>'; }
   // Every box with data-done saves its tick. Boxes of the same subject follow, and then after(id, on) runs.
   function wire(root, after) {
     root.addEventListener('change', function (e) {
@@ -219,6 +221,6 @@
     done: done, tick: tick, dayName: dayName, useLog: useLog, states: states, stat: stat, statText: statText, minutes: minutes, quizIds: quizIds,
     subjectHref: subjectHref, quizHref: quizHref, exHref: exHref, sheetHref: sheetHref, placeHref: placeHref,
     stems: stems, findWords: findWords, fit: fit, bestOf: bestOf, teacherOf: teacherOf, readHref: readHref,
-    words: words, hasAll: hasAll, findJobs: findJobs, findSubjects: findSubjects, box: box, wire: wire, plural: plural
+    words: words, hasAll: hasAll, findJobs: findJobs, findSubjects: findSubjects, box: box, tickbox: tickbox, wire: wire, plural: plural
   };
 })();

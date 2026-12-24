@@ -138,6 +138,20 @@ mark.blank { background: var(--warn-soft); color: inherit; border-radius: 4px; p
 @media (min-width: 72rem) { .iv-bar, .guide-body > .iv-tools, .guide-body > .mode-switch { display: none; } }
 @media (max-width: 47.99rem) { .iv-bar [data-tool] { display: none; } }
 
+/* Fingers: at least 44 px high, as in style.css. */
+@media (pointer: coarse) {
+  .iv-guides a, .jump { display: inline-flex; align-items: center; min-height: 2.75rem; padding-top: 0; padding-bottom: 0; }
+  .iv-bar { padding-top: 0.2rem; padding-bottom: 0.2rem; }
+  .iv-links a, .iv [data-tool] { min-height: 2.75rem; }
+  .index a, .toc-side .sub-links a { display: flex; align-items: center; min-height: 2.75rem; padding-top: 0; padding-bottom: 0; }
+  .src li { margin: 0; }
+  .src li > a { display: inline-block; padding: 0.65rem 0; }
+  .iv details.model[open] > summary { margin-bottom: -0.3rem; }
+  /* Say the command: rows without a box around them. */
+  .iv .say details.model > summary { margin: 0; padding: 0.6rem 0 0.6rem 0.95rem; }
+  .iv .say > li { padding: 0; }
+}
+
 /* On a phone, each table row becomes a small block with its column names. */
 @media (max-width: 40rem) {
   .iv .stack thead { display: none; }

@@ -67,7 +67,7 @@
       group: "process",
       imp: "more",
       title: "The forward deployed engineer rounds, in order",
-      why: "Knowing these rounds is the plan for everything else you practice: code, a vague problem, a design and the customer. Exercises that employers publish show the same mix of code and customer. [[cassi coframe ethyca]] The difference is asked too: why forward deployed work, and not a regular software engineer job, comes up in 8 Palantir reports in our question bank, sometimes with a check that you know how the two differ. [[qb1_tally qb1_pal_fde1]]",
+      why: "Knowing these rounds is the plan for everything else you practice. Exercises that employers publish show the same mix of code and customer. [[cassi coframe ethyca]] The difference is asked too: why forward deployed work, and not a regular software engineer job, comes up in 8 Palantir reports in our question bank, sometimes with a check that you know how the two differ. [[qb1_tally qb1_pal_fde1]]",
       terms: ["forward-deployed-engineer", "decomposition", "live-coding", "take-home"],
       see: "design#t-kinds devops#t-rounds",
       what: "A forward deployed engineer (FDE) builds with the customer, inside the customer's systems. The first calls are the same as for a solutions engineer. After that there is more building: code, a vague problem to break down, a design, and often a take-home. Not every job with this title is that job. Vultr's forward deployed engineer posting of December 22, 2026 is for a 24/7 shift group that troubleshoots customers' GPU, bare metal, storage and network faults, so read the posting first, and where it fits, use the sheets under Support and operations. [[vultr_fde]]",
@@ -114,8 +114,8 @@
       ],
       q: "What is the difference between a solutions engineer and a forward deployed engineer, and which one are you?",
       a: "Both are technical, and both work with customers. The difference is when they join and what they leave behind. A solutions engineer works before the sale. They learn the problem, show that the product solves it, and win the technical yes. What they leave behind is a decision. A forward deployed engineer works mostly after the sale, inside the customer's systems. They write code that runs there, and they bring back what the product is missing. What they leave behind is working software. So the first is measured by deals won, and the second by use and results. I'm closer to [one of the two], because [what you enjoy most: many customers and short cycles, or one customer and something that runs on Monday]. My proof is [one project in a sentence]. Titles are not always reliable, though. So I'd like to ask you: who owns the code when the project ends, and what would you measure me on after six months?",
-      short: "The difference is when they join and what they leave behind. A solutions engineer works before the sale and wins the technical yes, so they leave a decision and are measured by deals won. A forward deployed engineer works mostly after it, inside the customer's systems, and leaves working software, measured by use and results. I'm closer to [one of the two], because [what you enjoy most].",
-      points: ["**When and what.** The difference is when each one joins and what they leave behind.", "**Solutions engineer.** Before the sale: wins the technical yes, leaves a decision, measured by deals won.", "**Forward deployed.** After the sale: code inside the customer's systems, leaves working software, measured by use.", "**Your side.** Which one you are closer to, why, and one project as proof.", "**Ask back.** Who owns the code at the end, and what would you measure me on after six months?"],
+      short: "The difference is when they join and what they leave behind. A solutions engineer works before the sale and wins the technical yes, so they leave a decision and are measured by deals won. A forward deployed engineer works mostly after the sale, inside the customer's systems, and leaves working software, measured by use and results. I'm closer to [one of the two], because [what you enjoy most].",
+      points: ["**When and what.** The difference is when each one joins and what they leave behind.", "**Solutions engineer.** Before the sale: wins the technical yes, leaves a decision, measured by deals won.", "**Forward deployed.** Mostly after the sale: code inside the customer's systems, leaves working software, measured by use and results.", "**Your side.** Which one you are closer to, why, and one project as proof.", "**Ask back.** Who owns the code at the end, and what would you measure me on after six months?"],
       basis: "frame",
       own: "Fill the blanks before the first call. If the job is the other kind, change the third blank, not the truth.",
       s: "firstround cresta tally ramp",
@@ -130,10 +130,10 @@
       group: "process",
       imp: "more",
       title: "The recruiter call",
-      why: "It is the most common round in the reports, in 56 of 76. [[tally]] The recruiter checks pay, place and dates, and writes down what you say for the hiring manager to read, so your answer has to be short, plain and easy to note.",
+      why: "It is the most common round in the reports, in 56 of 76. [[tally]] The recruiter writes down what you say, and the hiring manager then reads those notes, so your answer has to be short, plain and easy to note.",
       terms: ["recruiter-screen", "on-target-earnings"],
       see: "support#t-y-why support#t-y-resume hire#t-screen hire#t-intro",
-      what: "This is a call of about 30 minutes with someone who is often not an engineer. They check pay, place and dates, and they write down what you say. The hiring manager then reads those notes.",
+      what: "This is a call of about 30 minutes with someone who is often not an engineer. They check pay, place and dates.",
       table: {
         head: ["They need to write down", "So give them"],
         rows: [
@@ -175,7 +175,7 @@
       q: "Tell me about yourself.",
       a: "I'm a [your role], and for the past [number] years I've built [what] for [who used it]. The work I'm proudest of is [project]. The problem was [the problem, in words a customer would use]. I [what you did yourself], and [the number] went from [before] to [after]. The part I liked best was [the customer side: watching people use it, explaining it, changing it with them]. That's why this job caught my eye. You need someone who can [the first need in the posting], and the closest thing I've done is [your proof]. What I haven't done yet is [your gap], and I've started on that by [what you are doing about it]. I tried your product this week, and [one thing you noticed]. I'd love to hear how your team works with customers after the first call.",
       short: "I'm a [your role], and for [number] years I've built [what] for [who used it]. My proudest project: I [what you did], and [the number] went from [before] to [after]. The customer side was the part I liked best, and you need someone who can [the first need in the posting]. My gap is [your gap], and I've started on it by [what you are doing].",
-      points: ["**Now.** Your role, how many years, and what you built for whom.", "**One project.** What you did yourself, and the number before and after.", "**Why this job.** The customer side you liked, matched to the first need in the posting.", "**Your gap.** Name it, and what you have started doing about it.", "**Short and plain.** Under 90 seconds, with no tool names the listener would have to look up."],
+      points: ["**Now.** Your role, how many years, and what you built for whom.", "**One project.** What you did yourself, and the number before and after.", "**Why this job.** The customer side you liked, matched to the first need in the posting.", "**Your gap.** Name it, and what you have started doing about it.", "**Their product.** You tried it this week, and one thing you noticed."],
       basis: "frame",
       own: "Keep it under 90 seconds. Leave out every tool name that the listener would have to look up.",
       s: "cresta gl_loop"
@@ -188,7 +188,7 @@
       why: "About 95% of the managers in the survey published in 2023 used this interview, and about 88% rated it a strong or good way to judge people. [[survey]] Some managers go deep into one project until they reach the end of what you did yourself, so they learn your real part in it.",
       terms: ["trade-off", "starting-value", "technical-win"],
       see: "design#t-ownproject support#t-y-resume bi#t-walkthrough",
-      what: "You spend 30 to 60 minutes with your future manager. GitLab and Databricks print an hour, and Mistral 30 minutes. [[gl_hm dbx_pdf mistral]] Expect questions about why you want this job, what you did before, and how you handled real situations. [[gl_hm]] Some managers go deep into one project, until they reach the end of what you did yourself.",
+      what: "You spend 30 to 60 minutes with your future manager. GitLab and Databricks print an hour, and Mistral 30 minutes. [[gl_hm dbx_pdf mistral]] Expect questions about why you want this job, what you did before, and how you handled real situations. [[gl_hm]]",
       table: {
         head: ["Level", "They ask", "Have ready"],
         rows: [

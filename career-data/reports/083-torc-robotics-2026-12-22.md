@@ -21,7 +21,7 @@
 
 Designs, builds and supports secure data flows between enterprise systems (HCM, ERP, CRM, IAM), handles integration tickets and incidents, works with vendors, writes API security standards and runbooks, and supports IT automation tooling (Ansible, GitHub). Joins the weekly change board.
 
-**Gates passed:** remote US; level 1; pay $89,600 to $107,500 (reaches $80,000, not above $150,000). Export control question is about Cuba, Iran, North Korea, Syria and occupied Ukraine regions only.
+**Gates passed:** remote US; level 1; pay $89,600 to $107,500 (reaches $80,000, not above $150,000).
 
 ## B) CV Match
 

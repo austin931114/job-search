@@ -148,7 +148,7 @@
       s: "jira-levels jira-types jira-wf wiki-elicit meet-agile meet-ba" },
 
     { id: "ba-scrum", group: "ba", imp: "less", title: "The business analyst in Scrum and SAFe",
-      why: "Rows BI-121 (what a business analyst does in SAFe, 2 interviews), BI-123 (the Scrum events and the analyst's part in each) and BI-154 (a change request in the middle of a sprint, 4 interviews). Our count: 3 rows, all from MeetAssist. Agile against waterfall (BI-151) is in Agile, Scrum and requirements on this site. [[meet-ba meet-agile]]",
+      why: "Rows BI-121 (what a business analyst does in SAFe, 2 interviews), BI-123 (the Scrum events and the analyst's part in each) and BI-154 (a change request in the middle of a sprint, 4 interviews). Our count: 3 rows, all from MeetAssist. Agile against waterfall (BI-151) is in Agile basics and writing a user story on this site. [[meet-ba meet-agile]]",
       what: "Scrum names three accountabilities, the Product Owner, the Scrum Master and the Developers, and no business analyst. An analyst usually works with the Product Owner on the backlog. SAFe runs many teams as one Agile Release Train that plans together at PI Planning. A PI, a Planning Interval, is the 8 to 12 weeks being planned; older material calls it a Program Increment. [[scrum safe-pi safe-int]]",
       more: [
         { title: "The events, refinement, and the analyst's part [[scrum]]", head: ["Event or activity", "What it is for", "The analyst's part"], rows: [

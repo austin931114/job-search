@@ -926,6 +926,9 @@ a.over::after { content: ""; position: absolute; inset: 0; border-radius: inheri
 .prio-steps .time { text-align: right; }
 .prio-steps .time small { display: block; font-size: 0.75rem; }
 .prio-steps input[data-done] { width: 1.35rem; height: 1.35rem; margin-top: 0.1rem; }
+/* The box of a subject in a list: the label around it is as big as a finger (map.js tickbox()), and the text stays where it is. */
+.prio-steps label.tickbox, .subjects label.tickbox { display: flex; justify-content: center; align-items: flex-start; width: 2.75rem; min-height: 2.75rem; margin: -0.55rem -0.7rem 0; padding-top: 0.55rem; cursor: pointer; }
+.prio-steps label.tickbox { grid-column: 1; grid-row: 1 / 3; }
 /* The menu fits in one row on an iPad: without the site's name, and closer together. On a phone the pages scroll sideways. */
 @media (max-width: 60rem) {
   header.top { flex-wrap: nowrap; gap: 0.4rem; padding-left: max(0.75rem, env(safe-area-inset-left)); padding-right: 0; }
@@ -1066,3 +1069,29 @@ ol.rows.follow details.model > summary { min-height: 2.75rem; }
 .mix-edit .found li button small { color: var(--muted); font-weight: 400; }
 .mix-edit input[type="search"], .mix-edit input[type="text"] { font: inherit; font-size: 1rem; width: 100%; max-width: 36rem; min-height: 2.75rem; padding: 0.4rem 0.8rem; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--card); color: var(--text); }
 .mix-edit .row { margin-top: 0.6rem; }
+
+/* ---------- Fingers (an iPad, a phone): what can be tapped is at least 44 px high (2.75rem) ----------
+   Words underlined inside a sentence and source numbers stay in their line. A tag, a menu item or a crumb keeps its look:
+   only the space around it that answers a tap grows. interview.css has the rest for the guides. */
+@media (pointer: coarse) {
+  button:not(.term), .btn, select, .chips a, .toc-top a, .toc-side a, .prio-steps .links a, a.term-chip { min-height: 2.75rem; }
+  header.top { padding-top: 0.15rem; padding-bottom: 0.15rem; }
+  header.top .brand, header.top nav a, .crumb a, .tier-line a, .gp-all, label.check a.small { display: inline-flex; align-items: center; min-height: 2.75rem; }
+  /* The pill keeps its height: the rest of the target is a border you do not see. */
+  header.top nav { gap: 0; }
+  header.top nav a { border: 0.3rem solid transparent; background-clip: padding-box; padding: 0 0.55rem; }
+  header.top .role-chip { border: 0.45rem solid transparent; background-clip: padding-box; margin: 0 -0.15rem 0 -0.45rem; padding: 0 0.65rem; line-height: 1.85rem; }
+  .crumb a { margin: -0.55rem 0; }
+  .tier-line a { margin: -0.7rem 0; }
+  label.check a.small { margin: -0.75rem 0; padding: 0 0.6rem; }
+  label.check { min-height: 2.75rem; padding-top: 0.5rem; padding-bottom: 0.5rem; }
+  label.check input { width: 1.35rem; height: 1.35rem; margin-top: 0.18rem; }
+  .row > label.check { align-items: center; }
+  .row > label.check input { margin-top: 0; }
+  /* A heading that opens and closes: with the space above and below it, and in a box, the whole box. */
+  summary { padding-top: 0.65rem; padding-bottom: 0.65rem; margin-top: -0.35rem; margin-bottom: -0.35rem; }
+  details.model > summary { margin: -0.75rem -0.95rem; padding: 0.75rem 0.95rem 0.75rem 1.9rem; }
+  details.model[open] > summary { margin-bottom: -0.3rem; }
+  button.gp-close { width: 2.75rem; margin: -0.6rem -0.65rem 0 0; }
+}
+@media (pointer: coarse) and (max-width: 60rem) { header.top nav a { padding: 0 0.32rem; } }

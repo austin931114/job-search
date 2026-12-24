@@ -83,7 +83,7 @@
       next: [
         { q: "Why is the slow query log empty?", a: "Because no single query is slow. In the statement list, the pattern is a tiny average time and a huge number of calls. [[pg_stmt]]" },
         { q: "Why does only one customer complain?", a: "The number of queries grows with the size of the customer: 10 projects are fine, 1,200 are not. Distance makes it worse, because an app in another Region pays the network time for each query." },
-        { q: "What does the fix look like in SQLAlchemy?", a: "Load the children together with `selectinload`, which needs one second query instead of one per parent. [[sa_load]] In my test with 500 parents, that was 2 queries instead of 501." }
+        { q: "What does the fix look like in SQLAlchemy?", a: "Load the children together with `selectinload`, which needs one second query instead of one per parent. [[sa_load]] With 500 parents, that's 2 queries instead of 501." }
       ] },
     cpu: {
       next: [

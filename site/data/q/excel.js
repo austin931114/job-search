@@ -349,7 +349,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       1
     ],
-    "e": "XLOOKUP's fifth argument, match_mode, decides what happens when there is no exact match. The default, 0, is exact match only, so 23,500 returns #N/A. Match mode -1 returns the exact match or, if there is none, the next smaller item: 10,000, so 3%. Match mode 1 takes the next larger item instead. Microsoft's own tax rate example uses 1 because its table lists each bracket by its top income. This table lists each tier by its starting amount, so -1 fits.",
+    "e": "XLOOKUP's fifth argument, match_mode, decides what happens when there is no exact match. The default, 0, gives #N/A for 23,500. Match mode -1 returns the next smaller item, 10,000, so 3%. Match mode 1 takes the next larger item instead: Microsoft's tax rate example uses it, because its table lists each bracket by its top income. This table lists each tier by its starting amount, so -1 fits.",
     "w": [
       "The default match mode is exact match, so 23,500 finds nothing and returns #N/A.",
       "",
@@ -417,7 +417,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       2
     ],
-    "e": "A dollar sign fixes the part it stands in front of. $A2 keeps column A as you fill right, and lets the row change as you fill down. B$1 keeps row 1 as you fill down, and lets the column change as you fill right. Microsoft's table shows the same: copied two rows down and two columns right, A$1 becomes C$1 and $A1 becomes $A3. In Excel for Windows, pressing F4 while the reference is selected cycles through the four forms.",
+    "e": "A dollar sign fixes the part it stands in front of. $A2 keeps column A as you fill right, and lets the row change as you fill down. B$1 keeps row 1 as you fill down, and lets the column change as you fill right. Copied two rows down and two columns right, A$1 becomes C$1 and $A1 becomes $A3. In Excel for Windows, F4 cycles a selected reference through the four forms.",
     "w": [
       "Both references move: filled right, A2 becomes B2, and filled down, B1 becomes B2.",
       "Fully fixed, so every cell shows the same product, A2 times B1.",
@@ -519,7 +519,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       2
     ],
-    "e": "A worksheet holds at most 1,048,576 rows by 16,384 columns, and 24 x 150,000 = 3.6 million rows. Power Query can append tables that share the same columns, and it records each step, so the next refresh repeats them. In 64-bit Excel the Data Model has no fixed size limit beyond your computer's memory, and you can build a PivotTable on it. When the data keeps growing, or several people need it, a database queried with SQL is the better home.",
+    "e": "A worksheet holds at most 1,048,576 rows, and 24 x 150,000 is 3.6 million. Power Query can append tables that share the same columns, and it records each step, so the next refresh repeats them. In 64-bit Excel the Data Model has no fixed size limit beyond your computer's memory, and you can build a PivotTable on it. When several people need the data, a database queried with SQL is the better home.",
     "w": [
       "A worksheet holds at most 1,048,576 rows. 24 x 150,000 = 3.6 million.",
       "It would fit, but every monthly refresh means pasting and checking by hand, and totals across sheets are easy to break.",
@@ -771,7 +771,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "VLOOKUP looks for A2 in the first column of the range, B, and counts the column number from there: B is 1, C is 2 and D, the price, is 3. FALSE asks for an exact match, which is what an ID needs. The 3 is a fixed number, so if someone inserts a column inside B:E, the formula quietly returns a different column. XLOOKUP, or INDEX with MATCH, names the return column itself, so an inserted column does not move it.",
+    "e": "VLOOKUP looks for A2 in the first column of the range, B, and counts from there: B is 1, C is 2 and D, the price, is 3. FALSE asks for an exact match, which is what an ID needs. The 3 is a fixed number, so after someone inserts a column inside B:E, the formula quietly returns a different column. XLOOKUP, or INDEX with MATCH, names the return column itself.",
     "w": [
       "",
       "That counts from column A. Column 4 of B:E is E, so this returns the stock, 130 for P-10.",
@@ -880,7 +880,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "The sixth argument of XLOOKUP is search_mode. 1, the default, searches from the first item to the last, and -1 from the last to the first. 2 is a binary search, which halves a sorted list at each step and so is fast on long lists; -2 does the same on a list sorted in descending order. Microsoft warns that a binary search on unsorted data returns invalid results. The fourth argument, \"Not found\", is shown when nothing matches, in place of #N/A. XLOOKUP is not in Excel 2016 or Excel 2019, so a file for those versions needs INDEX with MATCH.",
+    "e": "The sixth argument of XLOOKUP is search_mode. 1, the default, searches from the first item to the last, and -1 from the last to the first. 2 is a binary search, which halves a sorted list at each step and so is fast on long lists; -2 does the same on a list sorted in descending order. Microsoft warns that a binary search on unsorted data returns invalid results.",
     "w": [
       "",
       "XLOOKUP returns the first match it finds. No argument picks the second one.",
@@ -917,7 +917,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "COUNTIF(range, criteria) counts the cells in a range that meet one condition. In `$A$2:A2` the $ signs keep the start fixed, and the end moves down as you fill, so each row counts its ID in the rows above it and itself. The first 101 gives 1 (FALSE), and each later copy gives 2 or more (TRUE). So TRUE marks only the extra copies: filter on TRUE to remove them and keep the first. To mark every copy, the first one included, fix both ends: `$A$2:$A$6`.",
+    "e": "COUNTIF counts the cells in a range that meet one condition. In `$A$2:A2` the start stays fixed and the end moves down as you fill, so each row counts its ID in the rows above it and itself. The first 101 gives 1 (FALSE), and each later copy gives 2 or more (TRUE). So TRUE marks only the extra copies. To mark every copy, the first one included, fix both ends: `$A$2:$A$6`.",
     "w": [
       "",
       "That is what `=COUNTIF($A$2:$A$6, A2)>1` gives. It counts the whole list, so the first 101 is marked too.",
@@ -953,7 +953,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "Trace Precedents draws arrows from the cells that feed the active cell, and Trace Dependents draws arrows to the cells that use it. A black arrow to a small sheet icon means the formula uses another sheet or workbook, and Excel can trace into another workbook only while it is open. Remove Arrows clears them. A full check before sharing (our advice): look for hidden rows, make sure each SUM range reaches the last row of data, and compare the total with the source system. Data > Queries and Connections > Workbook Links lists the files the workbook links to.",
+    "e": "Trace Precedents draws arrows from the cells that feed the active cell, and Trace Dependents draws arrows to the cells that use it. A black arrow to a small sheet icon means the formula uses another sheet or workbook; Excel can trace into another workbook only while it is open. Before sharing (our advice), also look for hidden rows, check that each SUM range reaches the last row, and compare the total with the source.",
     "w": [
       "",
       "Trace Dependents goes the other way. It shows the cells that use D40.",
@@ -990,7 +990,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "Each test, such as `(A2:A4=F2)`, gives TRUE or FALSE for every row. Multiplying two tests gives 1 only where both are TRUE, so * works as AND, and + works as OR; Microsoft's FILTER page shows both. Here only row 3 passes, so the result is 26. If two rows matched, FILTER would return both, which shows you a duplicate instead of hiding it, and \"Not found\" covers a missing match. FILTER is in Excel 2021, Excel 2024 and Microsoft 365. In Excel 2019 and older, use the same two tests in `=INDEX(C2:C4, MATCH(1, (A2:A4=F2)*(B2:B4=G2), 0))`, entered with Ctrl+Shift+Enter as an array formula, or a helper column that joins the two keys.",
+    "e": "Each test, such as `(A2:A4=F2)`, gives TRUE or FALSE for every row. Multiplying two tests gives 1 only where both are TRUE, so * works as AND, and + works as OR. Here only row 3 passes, so the result is 26. If two rows matched, FILTER would return both, which shows a duplicate instead of hiding it. FILTER is in Excel 2021, Excel 2024 and Microsoft 365, but not in Excel 2019.",
     "w": [
       "",
       "+ means OR. It returns every row with P-10 or West: 24 and 26.",
@@ -1027,7 +1027,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "COUNT counts cells that hold numbers or dates. It skips blank cells, text and errors, so the 120 stored as text and the blank are left out: 250, 80, 300 and 90 make 4. COUNTIF counts the cells that meet one condition: three East rows. COUNTIFS counts the rows where all its conditions are met, East and over 100: 250 and 300. Each extra range in COUNTIFS must be the same size as the first. A COUNT lower than the number of filled rows is a quick sign that some numbers are stored as text.",
+    "e": "COUNT counts cells that hold numbers or dates, and skips blank cells, text and errors. So the 120 stored as text and the blank are left out: 250, 80, 300 and 90 make 4. COUNTIF counts the cells that meet one condition: three East rows. COUNTIFS counts the rows where all its conditions are met: 250 and 300. A COUNT lower than the number of filled rows often means numbers stored as text.",
     "w": [
       "",
       "5 counts the 120 stored as text. COUNT skips text; COUNTA, which counts every cell that is not empty, gives 5.",
@@ -1063,7 +1063,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "Excel stores a real date as a serial number, where 1 January 1900 is 1. ISNUMBER returns TRUE only for a number, and it does not convert text first, so it is FALSE for a date stored as text. For a quick total, compare `=COUNT(A2:A500)` with `=COUNTA(A2:A500)`: the gap is the number of text cells. To fix them: for a text date with a two-digit year, the Error Checking button offers to convert it. For the others, use DATEVALUE in a helper column, then paste the values back and apply a date format. Refresh the PivotTable and check the counts again.",
+    "e": "Excel stores a real date as a serial number, and ISNUMBER returns TRUE only for a number, so it is FALSE for a date stored as text. For a quick total, compare `=COUNT(A2:A500)` with `=COUNTA(A2:A500)`: the gap is the number of text cells. To fix them, use DATEVALUE in a helper column, paste the values back and apply a date format. Then refresh the PivotTable and check the counts again.",
     "w": [
       "",
       "A format changes how a number is shown. Text stays text, so the problem cells don't change.",
@@ -1099,7 +1099,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "Power Query is for preparing data, and a PivotTable is for summarizing it. Power Query records each change as an Applied Step and runs every step again when you refresh the query. The PivotTable reads the query's output table, so the query has to finish first. A query can refresh in the background, which hands Excel back to you before it is done; in the connection's properties, clear Enable background refresh to make it finish while you wait. Data > Refresh All (Ctrl+Alt+F5) refreshes everything in the workbook.",
+    "e": "Power Query prepares data, and a PivotTable summarizes it. Power Query records each change as an Applied Step and runs every step again when you refresh the query. The PivotTable reads the query's output table, so the query has to finish first. A query can refresh in the background; clear Enable background refresh in the connection's properties to make it finish while you wait. Data > Refresh All (Ctrl+Alt+F5) refreshes everything in the workbook.",
     "w": [
       "",
       "Power Query already recorded those steps. Refreshing the query runs them again on the new file.",
@@ -1135,7 +1135,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "A slicer filters only the PivotTables connected to it. Report Connections lists the PivotTables it can join, and Microsoft notes that a slicer can connect only to PivotTables that share the same data source. A timeline does the same job for dates, by year, quarter, month or day. For drill-down, readers can double-click a value to see the rows behind it on a new sheet. Keep the source table on its own sheet and change only the PivotTables on the dashboard (our advice).",
+    "e": "A slicer filters only the PivotTables connected to it. Report Connections lists the PivotTables it can join, and Microsoft notes that a slicer can connect only to PivotTables that share the same data source. A timeline does the same job for dates, by year, quarter, month or day. For drill-down, readers can double-click a value to see the rows behind it on a new sheet.",
     "w": [
       "",
       "That works, but readers must change three drop-downs, which can fall out of step.",
@@ -1173,7 +1173,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "Microsoft's page says a calculated field works on the sum of the data for each field in its formula. Its own example: `=Sales * 1.2` multiplies the sum of sales by 1.2, not each sale. So East shows 12 times 25, which is 300, while the real revenue is 10 times 5 plus 2 times 20, which is 90. Fix it by adding a Revenue column to the source data and summing it, or with a DAX measure in Power Pivot, such as `=SUMX(Sales, Sales[Units] * Sales[Price])`, which works row by row. Any PivotTable in the workbook can then use that measure, so finance KPIs belong in measures.",
+    "e": "A calculated field works on the sum of each field in its formula. Microsoft's own example, `=Sales * 1.2`, multiplies the sum of sales, not each sale. So East shows 12 times 25, which is 300, while the real revenue is 10 times 5 plus 2 times 20, which is 90. Fix it with a Revenue column in the source data, or a DAX measure that works row by row: `=SUMX(Sales, Sales[Units] * Sales[Price])`.",
     "w": [
       "",
       "90 is the right revenue, but a calculated field does not work row by row. It multiplies the sums.",
@@ -1210,7 +1210,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "The IF checks for a blank first and returns \"\", which is empty text, so rows 3 and 6 stay empty. For the other rows, the growing range `$A$2:A2` counts the ID in the rows above and in the row itself, so only the second 101 (row 4) and the second 102 (row 7) show TRUE. Count the extra copies with `=COUNTIF(B2:B7, TRUE)`, which gives 2, and the blank IDs with `=COUNTBLANK(A2:A7)`, also 2. Report the blanks as missing IDs to fix at the source, not as customers (our advice). The formulas were tested in LibreOffice Calc.",
+    "e": "The IF checks for a blank first and returns \"\", which is empty text, so rows 3 and 6 stay empty. The growing range `$A$2:A2` counts the ID in the rows above and in the row itself, so only the second 101 (row 4) and the second 102 (row 7) show TRUE. `=COUNTIF(B2:B7, TRUE)` then counts the extra copies, and `=COUNTBLANK(A2:A7)` the blank IDs. Report the blanks as missing IDs, not as customers (our advice).",
     "w": [
       "",
       "The blank rows show FALSE, the same as a first copy, so they pass as real IDs. Microsoft's COUNTIFS page says an empty criteria cell counts as 0, and no ID is 0, so the count is 0.",
@@ -1247,7 +1247,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "Agree on the limit first, here 10% either way, so a colored month means the same thing every time (our advice). The variance column shows the size and the sign of each gap: Jan 5%, Feb -14%, Mar 18%, Apr -8%. A formula rule must start with = and return TRUE or FALSE. ABS drops the sign, so a miss and a beat both pass, and the $ before D keeps every cell in the row looking at column D. So Feb and Mar are colored, and Jan and Apr are not. Say on the sheet what the color means. The formulas were tested in LibreOffice Calc.",
+    "e": "The variance column shows the size and the sign of each gap: Jan 5%, Feb -14%, Mar 18%, Apr -8%. A formula rule must start with = and return TRUE or FALSE. ABS drops the sign, so a miss and a beat both pass, and the $ before D keeps every cell in the row looking at column D. So Feb and Mar are colored. Say on the sheet what the color means (our advice).",
     "w": [
       "",
       "That colors Mar only. Feb missed by 14%, but -14% is not greater than 10%.",

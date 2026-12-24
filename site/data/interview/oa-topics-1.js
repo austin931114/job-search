@@ -151,6 +151,8 @@
       ],
       q: "Write the short email that you send the recruiter when an assessment link arrives.",
       a: "Thank you for the link. Before I start, I'd like to check a few things so that I follow the rules exactly. Which test is it, by name, and how long does it take? Is it one sitting? May I use AI tools, and if so only the platform's assistant or my own? Are the documentation and web search allowed? Will the platform use a webcam, screen recording or a locked browser, so that I can set up my computer the day before? How many attempts are there, and what should I do if my connection drops in the middle? I plan to take it by [date], within the deadline. If the test allows AI tools, would you like a short note on how I used them? Thank you, [name].",
+      short: "Thank you for the link; I plan to take the test by [date]. Before I start, which test is it, by name, how long does it take, and is it one sitting? May I use AI tools, documentation or web search, and will the platform use a webcam, screen recording or a locked browser? How many attempts are there, and what should I do if my connection drops?",
+      points: ["**Which test.** Its name, how long it takes, and whether it's one sitting.", "**What you may use.** AI tools (the platform's or your own), the documentation, and web search.", "**Monitoring.** A webcam, screen recording or a locked browser, so you can set up the computer the day before.", "**Attempts and drops.** How many tries there are, and what to do if the connection drops.", "**Your date.** Say when you plan to take it, within the deadline."],
       basis: "frame",
       s: "twilio_ai cs_cooldown hr_app"
     },
@@ -193,6 +195,8 @@
       ],
       q: "Your Wi-Fi drops 25 minutes into a timed test. What do you do, in order?",
       a: "First I reconnect and go back in the way the platform says, not through a new attempt. On CodeSignal I refresh the page, on HireVue I reopen the same link, and on a Criteria test I open ondemandassessment.com and enter my Event ID. Alex lets you restart a paused interview. On CodeSignal and Codility the clock keeps running, so every minute counts. I don't start a fresh attempt on a platform that limits attempts, because CodeSignal allows only 1 to 3 tries in 180 days. Once I'm back in, I submit what I have before I go on, so that nothing is lost if it happens again. If I can't get back in, I take screenshots of the error and the time, and I email the recruiter at once, and on CodeSignal its support team too, since an attempt that it rules a technical problem doesn't count. Otherwise retakes are the employer's decision, so I ask politely. Next time I'd use a wired connection.",
+      short: "I reconnect and go back in the way the platform says: on CodeSignal I refresh the page, on HireVue I reopen the same link. I don't start a new attempt, because some platforms limit them. Once I'm back in, I submit what I have before I go on. If I can't get back in, I take screenshots of the error and the time, and I email the recruiter at once.",
+      points: ["**The platform's way.** Refresh CodeSignal, reopen HireVue's link, or enter your Event ID on a Criteria test.", "**No new attempt.** CodeSignal allows only 1 to 3 tries in 180 days.", "**Submit first.** Once you're back in, submit what you have, so that nothing is lost if it drops again.", "**Proof.** Take screenshots of the error and the time.", "**Email at once.** Write to the recruiter, and on CodeSignal to its support team too."],
       basis: "know",
       s: "cs_interrupt cs_cooldown hv_faq alex_faq ccat_faq cs_faq"
     },
@@ -271,7 +275,14 @@
       ],
       q: "A CCAT has 50 items in 15 minutes. After 5 minutes you are on item 12. What do you change?",
       a: "The pace is 18 seconds an item, so after 5 minutes, which is 300 seconds, I should be near item 17. I'm about five items behind. I don't panic and I don't skip ahead at random, because the items are mixed and an easy one may come next. I set a hard cap: if I can't see the way in about 15 seconds, I pick the most likely answer and move on, since the CCAT gives no penalty for a wrong answer. I do arithmetic in my head or with a quick sketch, because no calculator is allowed. I also keep in mind that almost nobody finishes: the median is 24 right, and fewer than 1% answer all 50. So I aim for a steady pace, and in the last minute I make sure that every item I've reached has an answer.",
+      short: "At 18 seconds an item, I should be near item 17 after 5 minutes, so I'm about five behind. I set a hard cap: if I can't see the way in about 15 seconds, I pick the most likely answer and move on, because a wrong answer costs nothing. I don't aim to finish, because fewer than 1% do. I aim for a steady pace and an answer on every item I reach.",
+      points: ["**Where you stand.** At 18 seconds an item you should be near item 17, so you're about five behind.", "**Set a cap.** After about 15 seconds without a way in, pick the most likely answer and move on.", "**Guessing is free.** The CCAT gives no penalty for a wrong answer.", "**Stay in order.** The items are mixed, so an easy one may come next.", "**Steady, not finished.** The median is 24 right, and fewer than 1% answer all 50."],
       basis: "know",
+      next: [
+        { q: "The invitation gives no time per item?", a: "Divide the minutes by the number of items before you start, then check the clock every 10 items. Speed tests give 14 to 30 seconds an item, and coding tests 15 to 20 minutes a task." },
+        { q: "Should you ever leave a blank?", a: "Not where a wrong answer costs nothing, as on the CCAT [[ccat_prep]]. PI counts only right answers [[pi_score]] and TestGorilla scores a skip as wrong [[tg_guide tg_settings]], so a blank can't score there either. Wonderlic is the exception: its scoring weighs the effect of guessing [[wl_cog]]." },
+        { q: "One coding task eats all the time?", a: "Submit the version that works, then move to a task that you can finish cleanly. Only submitted code counts in CodeSignal's general test, which gives about 17 minutes a task [[cs_gca_rules]]. If time is left, come back and improve the first one." }
+      ],
       s: "ccat_prep ccat_brief"
     },
     {
@@ -352,7 +363,14 @@
       ],
       q: "A Boomi recruiter writes that a SQL test comes next. What do you do in the next hour?",
       a: "First I ask the recruiter three things in writing: which platform it runs on, how long it is, and whether AI tools or documentation are allowed. Boomi's card has older reports of a SQL test with 3 questions in 30 to 45 minutes, but reports from 2023 and 2024 may not match today's test. Then I practice under a timer: three SQL questions in 40 minutes, with joins, a GROUP BY with HAVING, and one window function, checking the exact columns, the rounding and the row order that each task asks for, because a platform such as HackerRank scores a SQL answer all or nothing by default. Last, I plan the station for the day before the test: the Mac, the latest Chrome, and every other app closed.",
+      short: "First I ask the recruiter in writing which platform it runs on, how long it is, and whether AI tools or documentation are allowed. Then I practice three SQL questions in 40 minutes, with joins, a GROUP BY with HAVING and one window function, and I check the exact columns, rounding and row order. Last, I plan the station for the day before: the Mac, the latest Chrome, and every other app closed.",
+      points: ["**Ask first.** The platform, the length, and whether AI tools or documentation are allowed, in writing.", "**Old reports.** Take them as a hint, because reports from 2023 and 2024 may not match today's test.", "**Timed practice.** Three SQL questions in 40 minutes: joins, GROUP BY with HAVING, and one window function.", "**Exact output.** Check the columns, the rounding and the row order, because HackerRank scores SQL all or nothing by default.", "**Plan the station.** The Mac, the latest Chrome, and every other app closed."],
       basis: "know",
+      next: [
+        { q: "The only report is two years old?", a: "Treat it as a hint, not as the employer's rule. Most of these steps rest on one or two candidate reports, often old or for another role, so confirm the format with the recruiter [[cards]]." },
+        { q: "The test has a deadline?", a: "Find out when it starts, because some run from the moment the link is sent: one Hilton report gave 7 days for the video. Take-homes in the cards give 24 to 48 hours at Testlio and Affirm, for example, and about a week at CircleCI, Telnyx and YipitData [[cards]]." },
+        { q: "The next step is a case or a demo, not a test?", a: "Open that employer's own card, and ask the recruiter whether your process has the step. Cards such as Dataiku's and Talkdesk's report a case, a demo or a role play, often only \"if applicable\" [[cards]]." }
+      ],
       s: "cards hr_db"
     },
 
@@ -448,6 +466,8 @@
       ],
       q: "The invitation says that the test is AI-assisted with Cosmo. What does that change about how you work?",
       a: "It changes the tools, not the standard. I may use Cosmo as the test allows. Search summaries of CodeSignal's October 2026 notes say that text pasted from Cosmo's own chat is no longer flagged, while pasting from any other tool still is, so I keep other AI apps closed. I still read the task myself first and decide the approach, because the employer sees how I worked, not only the result. I ask Cosmo for small, checkable pieces, such as a parsing step or a syntax reminder, and I test every piece before I submit it. If its code is wrong, I fix it and I know why. Before I start, I also ask whether a score from this test could later stand in for a test without AI, since prep sites say a shared score must match the AI setting.",
+      short: "It changes the tools, not the standard. I use Cosmo as the test allows, keep other AI apps closed, and paste from nothing else. I still read the task and decide the approach myself, ask Cosmo for small, checkable pieces, and test each one before I submit it. Before I start, I ask whether the score could later stand in for a test without AI.",
+      points: ["**Only Cosmo.** Use it as the test allows, and keep other AI apps closed.", "**You decide.** Read the task and choose the approach first, because the employer sees how you worked.", "**Small pieces.** Ask for things you can check, such as a parsing step or a syntax reminder.", "**Test each piece.** If its code is wrong, fix it and know why.", "**Ask about sharing.** Prep sites say that a shared score must match the AI setting."],
       basis: "know",
       s: "cs_oct26 cs_jul26 cs_ai2025"
     },
@@ -541,6 +561,8 @@
       ],
       q: "The task says \"list each region with its average order amount, rounded to 2 decimals, highest first\". Your query returns the right numbers but scores zero. Name the likely reasons.",
       a: "Because the grader matches the output exactly, I'd check formatting before logic. First, the order: if I left out ORDER BY, or sorted by region instead of the average, the rows don't match, and with two regions on the same average I need a tie-breaker. Second, the rounding: if I printed AVG without ROUND, I get extra decimals, and 9.0 is not 9, so the format must match the sample. Third, the columns: an extra column, such as a count I used for checking, or the columns in another order, fails the match. Fourth, the engine: a function that works in MySQL may fail in PostgreSQL. So I'd compare my output with the sample row by row, fix the order, the rounding and the columns, run it once more, and submit.",
+      short: "The grader matches the output exactly, so I check formatting before logic. The likely reasons are a missing ORDER BY or tie-breaker, an average printed without ROUND, an extra column or columns in another order, and a function that the test's engine doesn't have. I compare my output with the sample row by row, fix what differs, run it once more, and submit.",
+      points: ["**Row order.** ORDER BY is missing, sorts by region, or has no tie-breaker for equal averages.", "**Rounding.** AVG without ROUND prints extra decimals, and 9.0 is not 9.", "**Columns.** A helper column is left in, or the columns come in another order.", "**Engine.** A function that works in MySQL may fail in PostgreSQL.", "**Compare by row.** Check your output against the sample, fix it, run it once more, and submit."],
       basis: "know",
       s: "hr_db hr_env"
     },
@@ -576,7 +598,14 @@
       ],
       q: "In a CoderPad Screen test, your function passes all the visible checks with 10 minutes left. What do you do with the time?",
       a: "I don't stop, because the graders are not the same as the checks I can see. I write a few cases of my own: an empty input, one item, duplicates, the largest input that the task allows, and any special value it mentions, such as zero or a negative number. I run each one and compare the result with what I work out by hand. If one fails, I fix it and run all the visible checks again, so that I don't break them. I keep the code runnable at every step, because if time runs out CoderPad submits whatever is there. If the test runs in full screen, I stay in it the whole time. And I make sure that I can explain each part of my code, since the employer can turn on a follow-up question that an AI asks about it.",
+      short: "I don't stop, because the graders are not the same as the checks I can see. I write a few cases of my own: an empty input, one item, duplicates, and the largest input that the task allows. I run each one, compare the result with what I work out by hand, and rerun the visible checks after any fix. I keep the code runnable, because if time runs out CoderPad submits whatever is there.",
+      points: ["**Don't stop.** The graders are not the same as the checks you can see.", "**Your own cases.** An empty input, one item, duplicates, the largest input, and any special value the task mentions.", "**Check by hand.** Compare each result with what you work out yourself, and rerun the visible checks.", "**Keep it runnable.** If time runs out, CoderPad submits whatever is there.", "**Explain your code.** The employer can turn on a follow-up question that an AI asks about it."],
       basis: "know",
+      next: [
+        { q: "May you look things up?", a: "In a Screen test, yes: Stack Overflow and Google are allowed for programming help, but nobody else may solve it [[cp_screen]]. AI Assist is allowed only where the employer turns it on [[cp_cand]]." },
+        { q: "A question times out before you finish?", a: "It's submitted as it stands and keeps its points, so keep the code runnable at every moment. Some employers add a Request retake button to the results email [[cp_screen]]." },
+        { q: "It's a live pad with an interviewer?", a: "Say what you ask AI Assist, if it's on, and why you accept or reject its answer. Every prompt is saved in the playback, so the interviewer can replay it [[cp_ai]]. Practice first in CoderPad's free sandbox, which has no AI Assist [[cp_prep]]." }
+      ],
       s: "cp_screen cp_cheat"
     },
     {
@@ -611,7 +640,14 @@
       ],
       q: "In a Karat interview, part 1 works, and you can see a faster approach. What do you do?",
       a: "I say it out loud in one sentence, and then I move on to part 2 with the code that works. Karat scores mainly how far I get through the parts, and part 2 opens only once part 1 works, so a faster version of part 1 earns less than reaching part 2. Before I move on, I take 30 to 60 seconds to check the edge cases, such as an empty list or a tie, because there is a slight penalty if the interviewer has to point one out. If time is left at the end, I come back and improve part 1, and I explain the trade-off: what it costs now and what it saves on large inputs. I keep to plain lists, dictionaries and sets, which is all the problems need.",
+      short: "I say the faster approach out loud in one sentence, then move on to part 2 with the code that works, because Karat scores mainly how far I get. Before I move on, I take 30 to 60 seconds to check the edge cases, since there's a slight penalty if the interviewer has to point one out. If time is left at the end, I come back and improve part 1.",
+      points: ["**Say it.** Name the faster approach in one sentence.", "**Move on.** Karat scores mainly how far you get, and part 2 opens only once part 1 works.", "**Check the edges.** Take 30 to 60 seconds, because there's a slight penalty if the interviewer points one out.", "**Come back.** With time left, improve part 1 and explain the trade-off.", "**Plain structures.** Lists, dictionaries and sets are all the problems need."],
       basis: "know",
+      next: [
+        { q: "May you use ChatGPT or a web search?", a: "In the classic interview, ChatGPT only to look up documentation, and only if you tell the interviewer [[karat_faq karat_best]]. In NextGen you may use only Karat's built-in AI assistant, with no web search [[karat_nextgen]]." },
+        { q: "You get stuck on a part?", a: "Get something working first, because the next part opens only when the current one works. Spend no more than a minute or two hunting for a better approach, and run your code as often as you like: running isn't penalized [[karat_best]]." },
+        { q: "The interview goes badly?", a: "Look for an email afterwards: where the employer offers a Redo, you have 24 hours to ask for one. Both results go to the employer [[karat_redo]]." }
+      ],
       s: "karat_best"
     },
     {
@@ -647,7 +683,14 @@
       ],
       q: "Your Codility solution is correct but uses a loop inside a loop on a list that can hold 100,000 items. You have 25 minutes left. What do you do?",
       a: "I keep the working version safe first: I copy it into a comment or note the approach, so that I can go back if the new version breaks. Then I look for a way to avoid the inner loop, because Codility tests scalability separately, and 100,000 items times 100,000 is ten billion steps, far too slow. Often a dictionary or a set makes the lookup constant time, or sorting once lets me walk the list with two pointers. I write the faster version, test it on the same small cases as before, and add one large case to see that it runs quickly. Since the time I use doesn't affect the score, I use the 25 minutes fully. Two minutes before the end I make sure that the final code compiles.",
+      short: "I keep the working version safe, then look for a way to avoid the inner loop, because Codility tests scalability separately and 100,000 times 100,000 is ten billion steps. Often a dictionary or a set does it, or sorting once and walking the list with two pointers. I test the faster version on the same small cases plus one large one. Two minutes before the end, I make sure it compiles.",
+      points: ["**Save a copy.** Keep the working version, so that you can go back.", "**Why change it.** Scalability is tested on its own, and the inner loop means ten billion steps.", "**Drop the loop.** Use a dictionary or a set, or sort once and walk the list with two pointers.", "**Test again.** Run the same small cases, plus one large case for speed.", "**Use the time.** It doesn't change the score, so use it all, and check at the end that the code compiles."],
       basis: "know",
+      next: [
+        { q: "You need a break halfway?", a: "There isn't one: the clock never pauses, and the test submits itself at the end [[cod_time]]. Plan to sit for the whole length, 30 minutes to 2 hours." },
+        { q: "The test is proctored?", a: "Unplug the second display, because it stops a proctored test from starting, and run the setup check first, since the clock starts only after it [[cod_setup]]. If the invitation asks for the Codility App, install it the day before [[cod_cand]]." },
+        { q: "May you use AI or import a library?", a: "AI only on a task where it's switched on, and standard libraries only [[cod_ai cod_libs]]. Write your own code too: coding tasks go through a similarity check against more than 12 million assessments [[cod_integrity]]." }
+      ],
       s: "cod_score cod_time"
     },
     {
@@ -682,7 +725,14 @@
       ],
       q: "A TestGorilla question stumps you after 25 seconds. Do you skip it or guess?",
       a: "I guess. On TestGorilla a skipped question counts as wrong, a wrong answer costs nothing extra, and I can't go back to it later. So a guess can only help. I rule out the options that I know are wrong, pick the most likely of the rest, and move on, because the next question has its own time and may be easy. I don't move the mouse off the page to think, since the question hides and the timer keeps running. If it's a coding test instead, the logic is different: I make sure that my code never throws an exception and never times out on any case, and I don't touch the function signature, because any of those gives 0% for the whole test.",
+      short: "I guess. On TestGorilla a skipped question counts as wrong, a wrong answer costs nothing extra, and I can't go back to it later. So I rule out the options that I know are wrong, pick the most likely of the rest, and move on. I keep the mouse on the page, because if it leaves, the question hides and the timer keeps running.",
+      points: ["**Guess.** A skip counts as wrong, and a wrong answer costs nothing extra.", "**No way back.** You can't return to a question later.", "**Rule out first.** Drop the options you know are wrong, then pick the most likely one.", "**Mouse on the page.** If it leaves, the question hides and the timer keeps running.", "**Coding differs.** An exception, a time-out or a changed function signature gives 0% for the whole test."],
       basis: "know",
+      next: [
+        { q: "You need more time?", a: "Ask the employer before you start, because it can add up to 90% extra time to a test [[tg_settings]]. Once you begin, submit each written answer before time runs out: only submitted answers are kept [[tg_retake]]." },
+        { q: "May you use AI or a second monitor?", a: "No to both: the honesty agreement bans AI, and a second monitor is blocked by default. Expect full screen too, and webcam snapshots every 15 seconds unless the employer turns them off [[tg_snap tg_notes]]." },
+        { q: "The link won't open a second time?", a: "Write to the employer, because the link works once, and a retake happens only if the employer allows it [[tg_retake]]." }
+      ],
       s: "tg_guide tg_coding"
     }
   ];

@@ -26,7 +26,7 @@ Prep.ready(function () {
     '<div id="map"><div class="chips">' + G.map(function (g) { return '<a href="#' + g.id + '">' + esc(g.name) + '</a>'; }).join('') + '</div>' +
     G.map(function (g) {
       return '<section id="' + g.id + '" class="group"><div class="spread"><h2>' + esc(g.name) + '</h2><span class="small muted" data-count="' + g.id + '"></span></div><ul class="subjects card">' + g.list.map(function (s) {
-        return '<li data-id="' + s.id + '">' + M.box(s.id) + '<a href="' + esc(M.subjectHref(s.id)) + '"><b>' + esc(s.name) + '</b><small>' + esc(s.can) + '</small></a><span class="time">' + M.minutes(s.id) + ' min</span></li>';
+        return '<li data-id="' + s.id + '">' + M.tickbox(s.id) + '<a href="' + esc(M.subjectHref(s.id)) + '"><b>' + esc(s.name) + '</b><small>' + esc(s.can) + '</small></a><span class="time">' + M.minutes(s.id) + ' min</span></li>';
       }).join('') + '</ul></section>';
     }).join('') + '</div>';
   var find = document.getElementById('find'), hits = document.getElementById('hits'), note = document.getElementById('note'), map = document.getElementById('map');

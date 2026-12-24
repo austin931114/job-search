@@ -78,12 +78,11 @@ Ruled out:
   - Braid Technologies, DevOps Engineer, remote US only, $110,000-$135,000 plus equity (braidfi.com).
   - Radar Labs, engineers in SRE, machine learning and other areas, remote US or New York (radar.com).
 - **Ruled out:**
-  - GovStar: not a match.
   - DocsDocs pays $20 an hour in the US.
   - Habi Labs is part-time at $25 an hour.
   - Mokarran Industries is part-time and starts around mid-2027 if its research proposal is funded.
   - Taskdesk mixes part-time and student roles.
-  - Mary & Pip, CLASSIC.COM and Osean Labs post general software jobs, and Osean Labs' is a contract.
+  - GovStar, Mary & Pip, CLASSIC.COM and Osean Labs: not a match.
 
 **Remote OK.** The one match was CrowdStrike, Software Engineer III, AI SDLC Engineer, remote US only. The feed holds only the newest 100 jobs and runs about a day behind the site. Its terms say: link back to each job's Remote OK page with a normal link and name Remote OK, "If you do not we'll have to suspend API access". The scanner logs every posting it sees, matched or not, in `career-data/data/scan-history.tsv`, which is public in this repository. So each scan would republish all 100 listings. One match does not justify that.
 

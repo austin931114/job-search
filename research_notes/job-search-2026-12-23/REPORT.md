@@ -234,7 +234,7 @@ Ruled out (40):
 - Pay below the floor: Orases Digital Project Coordinator ($60,000-$72,000).
 - Lead titles: Talkiatry, Agile Defense, Crux Climate, Pulse Learning (3 postings) and BJAK (4 Product Lead postings).
 - Requirements the CV does not meet: MeridianLink Software Engineer L2 (production Elixir and Phoenix), Sardine Fraud Ops Analyst (4+ years in fraud), Lighting Maintenance Project Manager/Estimator in Alexandria (5+ years estimating for a roadway or electrical contractor), BJAK mobile developers (3).
-- Outside the target roles: 5 bilingual call-center postings (Frontline Call Center, Central BDC), a SANS event planner, a temporary content project manager (Come and See).
+- Not a match: 5 bilingual call-center postings (Frontline Call Center, Central BDC), a SANS event planner, a temporary content project manager (Come and See).
 - Held at the employer cap: 12 BJAK product engineer, product manager and technical product owner postings. BJAK already has 2 applications in 30 days (062 on 12-21, 076 on 12-22), so these wait for the owner's yes or for 2027-01-20.
 
 ## 5. Batch 5

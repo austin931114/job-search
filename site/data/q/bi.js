@@ -618,7 +618,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "The top N filter and the city filter are both dimension filters, and Tableau's help says filters like these run at the same time, each on all the rows. So the top 3 is chosen from every station, and the view shows only the rows that pass both filters: the one Reston station in that top 3. Make the city filter a context filter. Context filters run before dimension filters, so the top 3 is then chosen from Reston only.",
+    "e": "The top N filter and the city filter are both dimension filters, and Tableau's help says filters like these run at the same time, each on all the rows. So the top 3 is chosen from every station, and the view shows only the rows that pass both filters. Make the city filter a context filter: context filters run before dimension filters, so the top 3 is then chosen from Reston only.",
     "w": [
       "",
       "Tableau does not hide a row because it is small. The other Reston stations are not in the top 3 of all stations, so the top N filter drops them.",
@@ -688,7 +688,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "A calculated column has a row context: the current row. A row context does not filter other tables, so `SUM(Sales[Amount])` adds the whole Sales column on every row, as Microsoft's DAX overview describes. CALCULATE with no filter arguments turns the current row into a filter, which Microsoft calls context transition. That filter flows through the relationship to Sales, so Ana gets 150 and Ben 30. A measure used in a row context does this on its own, so a column `= [Total Sales]` would also work. Filter context is the other kind: the filters that visuals, slicers and CALCULATE put on the model.",
+    "e": "A calculated column has a row context: the current row. A row context does not filter other tables, so `SUM(Sales[Amount])` adds the whole Sales column on every row. CALCULATE with no filter arguments turns the current row into a filter, which Microsoft calls context transition. That filter flows through the relationship to Sales, so Ana gets 150 and Ben 30. A measure used in a row context does this on its own.",
     "w": [
       "",
       "That splits 180 evenly, 90 each. Ana's real total is 150 and Ben's is 30.",
@@ -760,11 +760,11 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "SAMEPERIODLASTYEAR returns the dates in the current context shifted back one year. In the March 2026 row, the current context is every date in March, including the 22 days with no sales yet. So Sales LY is all of March 2025, 31 days at 1,000 a day. Compare the same days instead: 9 days at 1,000 is 9,000, and 9,900 against 9,000 is a 10% rise. One fix (our advice): add a true or false column to the Date table, `HasSales = 'Date'[Date] <= MAX(Sales[OrderDate])`, and keep only those dates before shifting: `CALCULATE([Sales], CALCULATETABLE(SAMEPERIODLASTYEAR('Date'[Date]), 'Date'[HasSales] = TRUE))`. Growth is then `DIVIDE([Sales] - [Sales LY], [Sales LY])`.",
+    "e": "In the March 2026 row, the current context is every date in March, including the 22 days with no sales yet. So Sales LY is all of March 2025, 31 days at 1,000 a day. Compare the same days instead: 9 days at 1,000 is 9,000, and 9,900 is 10% more. One fix (our advice): mark the dates up to the last order, `HasSales = 'Date'[Date] <= MAX(Sales[OrderDate])`, and shift only those.",
     "w": [
       "",
       "It shifts the dates back one year. Microsoft notes it equals DATEADD(dates, -1, year).",
-      "ALL('Date') removes the date filter, so the measure would return the sales of every year.",
+      "ALL('Date') removes the date filter, so the measure would return the sales of every year. The fix keeps the shift and adds a filter: `CALCULATE([Sales], CALCULATETABLE(SAMEPERIODLASTYEAR('Date'[Date]), 'Date'[HasSales] = TRUE))`.",
       "That compares 9 days with 31. At 1,100 a day against 1,000 a day last March, sales are up 10%."
     ],
     "s": "https://learn.microsoft.com/en-us/dax/sameperiodlastyear-function-dax",
@@ -796,7 +796,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "RANKX works out the measure for each row of the table you give it, then finds where the current value falls; by default the highest value is 1. ALL(Customer[Name]) clears only the filter on Name, so the region filter from the matrix still applies. Customers from other regions get a blank profit, which RANKX treats as 0, so they fall below everyone with a profit, and the rank works within the region. Ties: by default (Skip), two customers tied for 5th are both 5 and the next is 7, so a filter of rank 5 or less shows six customers. Use Dense if the next rank should be 6. If some profits are negative, the blanks, counted as 0, rank above them, so check a region with losses.",
+    "e": "RANKX works out the measure for each row of the table you give it, then ranks the current value. ALL(Customer[Name]) clears only the filter on Name, so the region filter still applies. Customers from other regions get a blank profit, which RANKX treats as 0, so they rank below every profit but above a loss: check a region with losses. After a tie for 5th, the next rank is 7, or 6 with Dense.",
     "w": [
       "",
       "ALL(Customer) clears every filter on the Customer table, Region included, so each customer is ranked against all regions.",
@@ -832,7 +832,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "Power Query tries to promote headers by itself for text files, but Microsoft says it does not find the pattern every time. Remove top rows takes out the rows above the real header. Promote headers, on the Home tab in the Transform group, then turns the new first row into column names. In Microsoft's example the columns are Text before this, and get date and number types after it, so check each column's type. If two header cells hold the same text, Power Query adds a dot and a number to make the names unique.",
+    "e": "Remove top rows takes out the rows above the real header. Promote headers, on the Home tab in the Transform group, then turns the new first row into column names. Power Query tries to promote headers by itself for text files, but Microsoft says it does not find the pattern every time. In Microsoft's example the columns are Text before this, and get date and number types after it, so check each column's type.",
     "w": [
       "",
       "The first row is the report title, so the title would become the header. Remove the rows above the real header first.",
@@ -869,7 +869,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "Microsoft's guidance relates a fact stored at a higher grain, such as Target by Category, with a many-to-many relationship that filters one way, from the dimension to the fact. Grouping by a column the targets do not have, such as Color, then misleads: each color picks up the whole target of every category it touches. Microsoft's fix is a measure that returns BLANK unless the visual is at category level, for example `IF(NOT ISFILTERED('Product'[Color]) && NOT ISFILTERED('Product'[Product]), SUM(Target[Target]))`, and hiding Target's own columns. A many-to-many relationship is a limited relationship: it adds no blank row for unmatched values, and RELATED does not work across it.",
+    "e": "Microsoft's guidance relates targets by category with a many-to-many relationship that filters one way, from Product to Target. Grouping by a column the targets do not have, such as Color, then misleads: each color picks up the whole target of every category it touches. The fix is a measure that returns BLANK unless the visual is at category level, for example with `NOT ISFILTERED('Product'[Color])`. RELATED does not work across a many-to-many relationship.",
     "w": [
       "",
       "They are allowed. Microsoft suggests one for facts stored at a higher grain, such as targets by category.",
@@ -905,7 +905,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "Cardinality says how many rows on each side can match: one-to-many (or many-to-one, the same thing seen from the other table), one-to-one, or many-to-many. With both tables in one source group (tables from the same storage source, such as all Import tables), a one-to-many relationship is a regular relationship. Power BI treats it like a LEFT OUTER JOIN from the many side, Sales, to the one side, Product, and adds a blank row to Product for values that match nothing. So the total stays right, and the blank category tells you which products to fix. Microsoft notes that a one-to-one relationship is likely a sign of a weak design.",
+    "e": "With both tables in one source group, such as all Import tables, a one-to-many relationship is a regular relationship. Power BI treats it like a LEFT OUTER JOIN from the many side, Sales, to the one side, Product, and adds a blank row to Product for values that match nothing. So the total stays right, and the blank category tells you which products to fix.",
     "w": [
       "",
       "That is what a limited relationship does, such as a many-to-many one or one across source groups. A regular one-to-many relationship keeps them.",
@@ -942,7 +942,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "Row-level security limits which rows each person sees. Dynamic RLS uses one role whose rule compares a column with the signed-in user, such as `[Email] = USERPRINCIPALNAME()`. Microsoft calls it the most common approach, because one role filters each user differently through a mapping table. People are added to roles in the service, and Microsoft recommends security groups, so a new manager joins through the group. Test it with Test as role, and remember that RLS limits only Viewers; Admins, Members and Contributors see all rows.",
+    "e": "Dynamic RLS uses one role whose rule compares a column with the signed-in user. Microsoft calls it the most common approach, because a mapping table then filters each user differently. People are added to roles in the service, and Microsoft recommends security groups, so a new manager joins through the group. Test it with Test as role, and remember that RLS limits only Viewers: Admins, Members and Contributors see all rows.",
     "w": [
       "",
       "That is static RLS, one role per region. It works, but every change needs a model edit, and the dynamic role already covers Cara once the row exists.",
@@ -978,7 +978,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "RLS adds its filters to every DAX query, so the rule's cost is paid by every visual. Microsoft's guidance: filter dimension tables, not fact tables; let active relationships carry the filter; prefer one role per user, because roles add up; and map security groups to roles. Measure the cost with Performance Analyzer, with and without View as. Test expected and unexpected cases, such as a manager with no row in the mapping table, who should see nothing.",
+    "e": "RLS adds its filters to every DAX query, so every visual pays for the rule. Microsoft's guidance: filter dimension tables, not fact tables; let active relationships carry the filter; prefer one role per user, because roles add up; and map security groups to roles. Measure the cost with Performance Analyzer, with and without View as. Also test a manager with no row in the mapping table, who should see nothing.",
     "w": [
       "",
       "Every new store or manager would need a model change, and roles add up: a person in two roles sees both stores.",
@@ -1014,12 +1014,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "Direct Lake loads Delta tables from OneLake into memory and answers with the same engine as Import (VertiPaq), so it is usually as fast as Import without a full copy. DirectQuery sends each query to the source. Direct Lake on SQL falls back to DirectQuery for a SQL view, for tables with SQL-level security, or when a size limit (a guardrail) is passed, if fallback is allowed; the Direct Lake behavior property controls this. Direct Lake on OneLake never falls back. A common fix (our advice) is to write the view's result to a Delta table. As of December 2026, Direct Lake needs a Fabric capacity (an F SKU), or an older Premium (P) capacity until its subscription ends, because Microsoft is retiring P SKUs.",
+    "e": "Direct Lake loads Delta tables from OneLake into memory, so it is usually as fast as Import without a full copy. Direct Lake on SQL falls back to DirectQuery for a SQL view, for tables with SQL-level security, or when a size limit (a guardrail) is passed, if fallback is allowed. Direct Lake on OneLake never falls back. A common fix (our advice) is to write the view's result to a Delta table.",
     "w": [
       "",
       "A Direct Lake refresh copies only metadata, which Microsoft calls framing. The data is read from the Delta tables when a query needs it.",
       "Direct Lake runs in memory, like Import. It turns to DirectQuery only in certain cases, such as a view.",
-      "Direct Lake can't use a gateway at all. It reads OneLake directly."
+      "Direct Lake can't use a gateway at all. It reads OneLake directly. What it does need is a Fabric capacity (an F SKU), or an older Premium one until its subscription ends (as of December 2026)."
     ],
     "s": "https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-overview",
     "from": [
@@ -1050,7 +1050,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "Incremental refresh splits a table into partitions by date. The first refresh in the service creates them, and each scheduled refresh reloads only the recent ones. On a Fabric or Premium capacity, Premium Per User or Embedded, you can refresh one older partition: in SSMS or Tabular Editor over the XMLA endpoint, or with the enhanced refresh REST API, naming the table and the partition. The policy filters on two date/time parameters, RangeStart and RangeEnd. That filter should fold, meaning Power Query turns it into a query the source runs; if it does not, the refresh may read every row.",
+    "e": "Incremental refresh splits a table into partitions by date, and each scheduled refresh reloads only the recent ones. On a Fabric or Premium capacity, Premium Per User or Embedded, you can refresh one older partition by itself. The policy filters on two date/time parameters, RangeStart and RangeEnd. That filter should fold, meaning Power Query turns it into a query the source runs; if it does not, the refresh may read every row.",
     "w": [
       "",
       "After the first refresh in the service, republishing from Desktop removes the partitions and the data in them.",
@@ -1086,7 +1086,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "An on-premises data gateway is Windows software that lets the Power BI service reach data inside your network. The service matches a semantic model to a gateway connection by the server and database names, so an IP address in one place and a name in the other do not match. Fix the connection in Manage connections and gateways, then check Gateway connections in the model's settings. Every source in the model needs its own connection on the gateway, or the gateway is not offered. Your account must also be on the connection's user list.",
+    "e": "A gateway lets the Power BI service reach data inside your network. The service matches a semantic model to a gateway connection by the server and database names, so an IP address in one place and a name in the other do not match. Fix it in Manage connections and gateways. Every source in the model needs its own connection on the gateway, and your account must be on the connection's user list.",
     "w": [
       "",
       "Microsoft does not require that. It asks for a Windows computer that stays on and connected, and not a domain controller.",
@@ -1159,7 +1159,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "LOOKUP(expression, offset) returns the value of the expression in another row, counted from the current row, and -1 is the previous row. So 2026 is (432 - 480) / 480, which is -10%, and 2025 is (480 - 400) / 400, which is 20%. 2024 has no earlier row, so LOOKUP returns null and its growth is blank. Tableau's own example wraps each SUM in ZN(), which turns a null into zero. The quick table calculation Year over Year Growth builds the same idea for you.",
+    "e": "LOOKUP(expression, offset) returns the value of the expression in another row, and -1 is the previous row. So 2026 is (432 - 480) / 480, which is -10%, and 2025 is (480 - 400) / 400, which is 20%. 2024 has no earlier row, so LOOKUP returns null and its growth is blank. The quick table calculation Year over Year Growth builds the same idea for you.",
     "w": [
       "",
       "That divides by 2026's sales, 432. Growth divides by the earlier year, 480.",
@@ -1195,7 +1195,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "A field parameter lets readers change the measures or dimensions a visual shows, by picking from a slicer. Create it with Modeling > New parameter > Fields. It can't use implicit measures, so write explicit measures for Sales, Profit and Quantity first. For the rest of the migration (our advice): recreate the Tableau data sources as one semantic model with a star schema, turn calculated fields into DAX measures, and check each new visual's totals against the Tableau original.",
+    "e": "A field parameter lets readers change the measures or dimensions a visual shows, by picking from a slicer. Create it with Modeling > New parameter > Fields. It can't use implicit measures, so write explicit measures for Sales, Profit and Quantity first. For the rest of the move (our advice): one semantic model with a star schema, calculated fields as DAX measures, and each visual's totals checked against the Tableau original.",
     "w": [
       "",
       "Edit interactions decides how visuals on a page filter each other. It does not change which measure a chart shows.",
@@ -1231,7 +1231,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "Tableau's help says a join merges tables into one, so it can drop unmatched values and duplicate totals when the tables are at different levels of detail. A relationship keeps the tables separate and picks the join for each view from the fields in use, so you don't need FIXED expressions to remove the duplicates. Since version 2024.2, relationships can also link several fact tables. Power BI builds the same model as a star schema: Orders and Targets stay separate fact tables, linked through shared dimension tables such as Region and Date, never directly to each other.",
+    "e": "Tableau's help says a join merges tables into one, so it can drop unmatched values and duplicate totals when the tables are at different levels of detail. A relationship keeps the tables separate and picks the join for each view from the fields in use, so you don't need FIXED expressions to remove the duplicates. Power BI does it with a star schema: Orders and Targets share dimension tables such as Region and Date.",
     "w": [
       "",
       "A left join still repeats each order line once per matching target row.",

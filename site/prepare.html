@@ -67,7 +67,7 @@ Prep.ready(function (R) {
     if (nq) links.push('<a href="' + esc(M.quizHref(x.id, 10, at)) + '">Quiz: ' + (nq > 10 ? '10 of ' + nq : nq) + '</a>');
     if (k.cases) links.push('<a href="' + esc(M.subjectHref(x.id, at, '#cases')) + '">' + M.plural(k.cases, 'case') + '</a>');
     if (ne) links.push('<a href="' + esc(M.exHref(x.id, at)) + '">' + M.plural(ne, 'exercise') + '</a>');
-    return '<li data-id="' + x.id + '">' + M.box(x.id) + '<a class="st" href="' + esc(M.subjectHref(x.id, at)) + '"><span>' + esc(s.name) + '</span><small>' + esc(s.can) + '</small>' +
+    return '<li data-id="' + x.id + '">' + M.tickbox(x.id) + '<a class="st" href="' + esc(M.subjectHref(x.id, at)) + '"><span>' + esc(s.name) + '</span><small>' + esc(s.can) + '</small>' +
       (x.why ? '<small class="note">' + esc(x.why) + '</small>' : '') + '<small class="stat">' + esc(M.statText(x.id)) + '</small></a>' +
       '<span class="time">' + m + ' min' + (sum > m ? '<small>' + P.mins(sum) + ' so far</small>' : '') + '</span><span class="links">' + links.join('') + '</span></li>';
   }
@@ -87,7 +87,7 @@ Prep.ready(function (R) {
     '<section class="card prio" id="sheet"><div class="spread"><h2>Study sheet</h2><span class="small muted" id="count"></span></div>' +
     '<div class="bar" id="bar" role="progressbar" aria-label="Important subjects done" aria-valuemin="0" aria-valuemax="' + more.length + '"><span style="width:0"></span></div>' +
     '<div class="row go"><span id="next"></span><a class="btn" href="' + esc(M.quizHref(more, 20, at)) + '">Mixed quiz: 20 questions</a><a class="btn" href="' + esc(planOf(SP.kindOf(j.id, r.id))) + '">Short on time? A plan</a></div>' +
-    '<p class="small muted">Say it out loud first. If you can do what the line says, tick it and go on. A tick stays for other interviews too.</p>' + groups + '</section>' +
+    '<p>Say it out loud first. If you can do what the line says, tick it and go on. <span class="muted">A tick stays for other interviews too.</span></p>' + groups + '</section>' +
     (r.ask.length ? '<div class="card"><h2>Ask the recruiter</h2>' + ask(r.ask) + '</div>' : '') +
     '<div class="card"><h2>Right before the call</h2><div class="row">' + before.join('') + '</div></div>' +
     '<nav class="card" aria-label="Rounds"><h2>The other rounds</h2><div class="chips">' + j.rounds.filter(function (x) { return x.id !== r.id; }).map(function (x) {

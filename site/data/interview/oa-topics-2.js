@@ -46,6 +46,8 @@
       ],
       q: "Which word is most nearly the opposite of LENIENT: tolerant, strict, generous or quiet? Then say how long it should take, and what you do if you are unsure.",
       a: "Strict. Lenient means easygoing about rules or punishment, so the opposite is holding firmly to the rules. Tolerant is close to a synonym, generous often goes with lenient but isn't its opposite, and quiet is unrelated. It should take about 5 to 8 seconds: I define the stem word in my head in two or three words, then look for the option that reverses it. If I'm torn between two options, I pick the one that reverses the meaning most directly and move on, because the CCAT gives no penalty for a wrong answer and an average of 18 seconds an item leaves no room to linger. The seconds I save go to the word problems and the spatial items, which take longer.",
+      short: "Strict. Lenient means easygoing about rules or punishment, so the opposite is holding firmly to the rules. It should take about 5 to 8 seconds: I define the word in my head, then look for the option that reverses it. If I'm unsure, I pick the one that reverses the meaning most directly and move on, because the CCAT gives no penalty for a wrong answer.",
+      points: ["**Strict.** Lenient means easygoing about rules, so the opposite holds firmly to them.", "**The traps.** Tolerant is close to a synonym, and generous often goes with lenient.", "**The method.** Define the word in two or three words, then look for the option that reverses it.", "**5 to 8 seconds.** The average is 18, and the seconds you save go to word problems and spatial items.", "**Unsure.** Pick the most direct reversal and move on, because a wrong answer costs nothing."],
       basis: "know",
       s: "ccat_prep"
     },
@@ -86,7 +88,14 @@
       ],
       q: "You're 9 minutes into a PI Cognitive Assessment and have just reached item 30, with two hard items skipped. How do you spend the last 3 minutes?",
       a: "Three minutes for 20 items is 9 seconds each, so I won't solve them all, and I change the goal from finishing to banking the most right answers. Only right answers count and a wrong one costs nothing, so a blank is the only real loss. First I move through the remaining items and answer the quick ones: word meanings, simple number patterns and short sums. Anything that needs more than about 15 seconds gets my best guess, and I move on rather than leave it blank. With about 30 seconds left I stop solving and make sure every item has an answer, including the two I skipped, using Previous and Next if the test shows them. I don't spend the last minute on one hard item, because the same minute answers three or four easy ones. And I don't count on a retake: PI gives one attempt unless the employer sends another.",
+      short: "Three minutes for 20 items is 9 seconds each, so I stop trying to finish and bank the most right answers. I answer the quick items first, and anything that needs more than about 15 seconds gets my best guess. With about 30 seconds left, I make sure every item has an answer, including the two I skipped, because only right answers count and a wrong one costs nothing.",
+      points: ["**Do the math.** Three minutes for 20 items is 9 seconds each, so you won't solve them all.", "**Quick ones first.** Word meanings, simple number patterns and short sums.", "**Cap the rest.** Anything over about 15 seconds gets your best guess, not a blank.", "**Last 30 seconds.** Put an answer on every item, including the two you skipped.", "**No retake.** PI gives one attempt unless the employer sends another."],
       basis: "know",
+      next: [
+        { q: "You only want a look at the test first?", a: "Take PI's official 20-item sample instead, because opening the real link and closing it uses your attempt [[pi_sample pi_attempts]]. An invitation that expires unstarted uses one too, so start it when you have 15 quiet minutes." },
+        { q: "Can you go back to a skipped item?", a: "Probably: the official sample and PI's 2019 guide for employers show Previous and Next buttons, with five items a page [[pi_sample pi_admin2019]]. PI's current pages don't say, so leave a guess on any item you pass." },
+        { q: "You need extra time?", a: "Ask for it as an accommodation: the employer can give time and a half or double time, 18 or 24 minutes [[pi_cog pi_score pi_send]]." }
+      ],
       s: "pi_score pi_attempts"
     },
     {
@@ -124,7 +133,14 @@
       ],
       q: "A backup job copies 18 gigabytes in 4 minutes. At the same rate, how many minutes does it take to copy 45 gigabytes? Say the fast method and how long it should take.",
       a: "10 minutes. The fast way is to compare the sizes instead of finding the rate: 45 is 2.5 times 18, because twice 18 is 36, half of 18 is 9, and 36 plus 9 is 45. So the time is 2.5 times 4 minutes, which is 10. The other way is the rate: 18 divided by 4 is 4.5 gigabytes a minute, and 45 divided by 4.5 is 10. Either takes about 10 to 12 seconds in my head, since these tests allow no calculator. I also check the size of the answer: 45 is between twice and three times 18, so the time must be between 8 and 12 minutes, and a result like 1 or 100 tells me at once that I slipped a decimal. If two options are close, I multiply back to check the one I picked, which takes two seconds.",
+      short: "10 minutes. The fast way is to compare the sizes: 45 is 2.5 times 18, so the time is 2.5 times 4 minutes, which is 10. It takes about 10 to 12 seconds in my head. I also check the size of the answer: 45 is between twice and three times 18, so the time must be between 8 and 12 minutes.",
+      points: ["**10 minutes.** 45 is 2.5 times 18, and 2.5 times 4 is 10.", "**The fast method.** Compare the sizes instead of finding the rate.", "**The other way.** 18 divided by 4 is 4.5 gigabytes a minute, and 45 divided by 4.5 is 10.", "**10 to 12 seconds.** Do it in your head, because these tests allow no calculator.", "**Check the size.** Between twice and three times 18 means between 8 and 12 minutes."],
       basis: "know",
+      next: [
+        { q: "An item takes more than 20 seconds?", a: "Give your best guess and move on, and don't plan to come back: that's Wonderlic's own advice [[wl_cog wl_faq]]. Its scoring weighs the effect of guessing [[wl_cog]], so avoid blind clicks at the end." },
+        { q: "You'd like to put it off?", a: "Not for long: the link stays active for up to 14 days, and the employer can turn it off sooner [[wl_faq]]. First take the official practice, 5 questions in 72 seconds, on the same computer [[wl_takers]]." },
+        { q: "The timed part ends, but more questions come?", a: "Those are the motivation and personality parts, 58 and 150 items, and they are untimed. Don't race through them: the whole test takes about 35 minutes [[wl_faq]]." }
+      ],
       s: "wl_cog wl_faq"
     },
     {
@@ -165,7 +181,14 @@
       ],
       q: "All the analysts on a team know SQL. Some people who know SQL also know Spark. Dana is an analyst on the team. Which must be true: Dana knows Spark, Dana knows SQL, Dana doesn't know Spark, or nobody on the team knows Spark?",
       a: "Only \"Dana knows SQL\" must be true. The first statement puts every analyst on the team inside the group that knows SQL, and Dana is one of them. The second says only that some SQL users know Spark, not which ones, so Dana may or may not know Spark. That rules out the two options about Dana and Spark, which both claim more than the facts give. \"Nobody on the team knows Spark\" isn't forced either: the facts allow it but don't require it. The quick method is to ask of each option whether some case fits every statement but makes the option false. If one does, the option doesn't have to be true. With practice this takes 20 to 30 seconds, well inside SHL's 67 seconds per deductive item.",
+      short: "Only \"Dana knows SQL\" must be true, because every analyst on the team knows SQL and Dana is one of them. The second statement says only that some SQL users know Spark, not which ones, so Dana may or may not know it. The quick method is to ask of each option whether some case fits every statement but makes the option false. With practice this takes 20 to 30 seconds.",
+      points: ["**Dana knows SQL.** Every analyst on the team does, and Dana is one of them.", "**Some, not all.** Some SQL users know Spark, but the facts don't say which ones.", "**Allowed, not forced.** \"Nobody on the team knows Spark\" fits the facts, but they don't require it.", "**The method.** Look for a case that fits every statement but makes the option false.", "**The time.** 20 to 30 seconds with practice, inside SHL's 67 seconds per deductive item."],
       basis: "know",
+      next: [
+        { q: "The invitation says only SHL?", a: "Ask which test it is, and whether the style is interactive or standard. Then take SHL's free practice tests in that style [[shl_practice]], and do the examples before the timed part starts [[shl_advice]]." },
+        { q: "The timer makes you nervous?", a: "You can hide it: SHL has let candidates hide the clock since June 2026 [[shl_notes]]. Then check it every few items, against the 67 to 108 seconds an item that your test allows." },
+        { q: "Another test follows the Deductive one?", a: "That's the verification test, which an employer can add to check your deductive score [[shl_ded]]. Read its instructions before you start, as with any timed part [[shl_advice]]." }
+      ],
       s: "shl_ded"
     },
     {
@@ -205,7 +228,14 @@
       ],
       q: "Column A holds regions, column B months as text, and column C sales. Write one formula for the total sales of the East region in March, and say why it beats filtering by hand in a simulation.",
       a: "=SUMIFS(C:C, A:A, \"East\", B:B, \"March\"). SUMIFS takes the column to add first, then pairs of a column and a condition, and adds only the rows where every condition holds. In a simulation it beats filtering and adding by hand for three reasons. First, the task usually checks the cell, and a typed total from a manual sum may not count as finishing the task as asked. Second, the formula updates if the data changes. Third, it's faster: one formula instead of two filters, a selection and a sum. If the months were real dates instead of text, I'd use two date conditions, \">=\"&DATE(2026,3,1) and \"<\"&DATE(2026,4,1), because a date never equals the word March.",
+      short: "`=SUMIFS(C:C, A:A, \"East\", B:B, \"March\")`: the column to add first, then pairs of a column and a condition. In a simulation it beats filtering by hand for three reasons. The task usually checks the cell, where a typed total may not count; the formula updates if the data changes; and one formula is faster than two filters, a selection and a sum.",
+      points: ["**The formula.** `=SUMIFS(C:C, A:A, \"East\", B:B, \"March\")` adds only the rows where both conditions hold.", "**Argument order.** The column to add comes first, then pairs of a column and a condition.", "**The cell counts.** The task usually checks it, and a typed total may not count as finishing the task.", "**Live and faster.** It updates if the data changes, and replaces two filters, a selection and a sum.", "**Real dates.** Use two date conditions, because a date never equals the word March."],
       basis: "know",
+      next: [
+        { q: "How does a simulation score a task?", a: "It counts only if it's done exactly as worded, and partial work scores nothing [[kx_catalog shl_ibm shl_kx]]. So avoid trial and error, and use the fastest method you know: most shortcuts work." },
+        { q: "It's multiple choice, and you're unsure?", a: "It depends on the test: guess on TestGorilla, but on IKM add an option only when you have a reason. TestGorilla has no going back and counts a skip as wrong [[tg_guide]]. IKM can have up to three right options, and badly wrong answers lose substantial credit [[ikm]]." },
+        { q: "You don't know which Excel it runs?", a: "Check the version, and whether the test is timed, before you start. Kenexa's timed Excel 2010 test for normal users allows 45 minutes [[kx_catalog shl_ibm shl_kx]], and SHL also has a newer Excel 365 simulation among its practice tests [[shl_practice]]." }
+      ],
       s: "kx_catalog crit_excel"
     },
 
@@ -246,7 +276,14 @@
       ],
       q: "In a work simulation, your queue shows a customer whose production dashboard has been blank for an hour, a teammate asking for a review of their documentation, and a manager asking for a weekly report due tomorrow. What do you do first, and what do you send?",
       a: "The customer with the blank production dashboard comes first, because they're blocked right now and the other two can wait a few hours. I'd check the facts the simulation gives, such as the status page or the logs, and then reply to the customer within minutes: I'm on it, here is what I know, and here is when you'll hear from me next. If the cause is beyond my access, I escalate to the right team with what I found, so they don't start over. Then I tell my manager that the weekly report may slip by a few hours because of a live customer issue, which is better than missing it silently. The documentation review comes last, and I tell my teammate when I'll get to it. That's the pattern these items reward: the customer first, facts before action, and the right people kept informed.",
+      short: "The customer with the blank production dashboard comes first, because they're blocked right now and the other two can wait. I check the facts that the simulation gives, then reply within minutes: I'm on it, here is what I know, and here is when you'll hear from me next. Then I tell my manager that the report may slip a few hours. The review comes last, and I tell my teammate when.",
+      points: ["**Customer first.** They're blocked right now, and the other two can wait a few hours.", "**Facts before action.** Check what the simulation gives, such as the status page or the logs.", "**The reply.** I'm on it, here is what I know, and here is when you'll hear from me next.", "**Escalate with facts.** If the cause is beyond your access, send the right team what you found.", "**Tell the others.** Warn the manager that the report may slip, and tell the teammate when you'll review."],
       basis: "know",
+      next: [
+        { q: "The survey comes back to the same theme?", a: "Answer the way you really work, and the same way each time the theme comes back. Answering to look ideal instead of consistent is how people lose points." },
+        { q: "May you use an AI tool?", a: "No: Amazon asks candidates to confirm that they won't use unauthorized tools in interviews or assessments [[nbc_amazon]]. Its reimagined software engineer test lets candidates work with an AI assistant, but no page says that the support or consultant tests have one [[amazon_ai]]." },
+        { q: "The test lets you choose technical profiles?", a: "Pick only areas you can go deep in, and set the depth from AWS's own lists. For support that's the Cloud Support Associate skills map, and for data the four domains of the Data Engineer Associate exam [[aws_skills dea_guide]]." }
+      ],
       s: "aws_hire amazon_lp"
     },
     {
@@ -286,7 +323,14 @@
       ],
       q: "A forced-choice block asks you to rank three statements from most like you to least like you: I finish tasks ahead of schedule. I enjoy meeting new people. I stay calm when plans change. How do you choose, and why not rank by what the job wants?",
       a: "I rank them by what is true of me at work. For me that's staying calm when plans change, then finishing ahead of schedule, then enjoying meeting new people. A forced-choice block is meant to make its statements sound about equally good, and a test like SHL's OPQ32r reads my preferences relative to each other across 104 blocks, not one block at a time. If I guess what the job wants, I'll rank the same trait first in one block and last in another, and that inconsistency is what the scoring notices. The true order also matches my interviews, where the same traits come up in my stories. So I decide quickly, in about 10 seconds a block, and I don't go back to second-guess earlier blocks.",
+      short: "I rank them by what is true of me at work: staying calm when plans change, then finishing ahead of schedule, then meeting new people. If I guess what the job wants, I'll rank the same trait first in one block and last in another, and the scoring notices that inconsistency. The true order also matches my interview stories. So I decide quickly, in about 10 seconds a block.",
+      points: ["**What's true.** Rank by what is true of you at work, not by what the job wants.", "**Guessing shows.** If you rank for the job, the same trait ends up first in one block and last in another.", "**Read together.** SHL's OPQ32r compares your preferences across 104 blocks, not one block at a time.", "**Matches your stories.** The same traits come up in your interviews.", "**Decide quickly.** Take about 10 seconds a block, and don't go back to second-guess."],
       basis: "know",
+      next: [
+        { q: "Two items ask nearly the same thing?", a: "Answer both the same way, for how you behave at work. These questionnaires look for answers that don't hang together, so being consistent counts for more than looking ideal." },
+        { q: "How much time do you have?", a: "Usually as much as you need, because most of these questionnaires have no timer. Expect about 6 minutes for PI Behavioral [[pi_beh]] and 15 to 25 for OPQ32r [[shl_opq shl_opq_ex]]. Each Hogan test takes 15 to 20 and saves your answers, so you can stop and resume [[hogan_faq]]." },
+        { q: "Most adjectives on the PI list fit you?", a: "Pick at least 6 but not nearly all: first how others expect you to act, then how you really are [[pi_beh]]. Picking too few, or nearly all of them, is how people lose points here." }
+      ],
       s: "shl_opq landers2011"
     },
     {
@@ -325,7 +369,14 @@
       ],
       q: "A risk game pays a few cents for each pump of a balloon, and the balloon may pop and lose that round's money. What is it measuring, and how do you play it?",
       a: "It's measuring how I take risks and learn from feedback, not whether I win the most money, so there's no single right way to play. I play the way I actually make decisions at work: a few careful pumps at first to learn how the game behaves, an adjustment after a pop, and a steady approach instead of switching at random. Trying to look bold or careful usually backfires, because these games read patterns across many rounds, and a forced style tends to look inconsistent. What I can control is the setup: I read the instructions, use the practice round, play on a laptop with a mouse and a stable connection, and rest between games rather than during one. And because prep sites report that a retake may be about a year away, I treat the first attempt as the real one.",
+      short: "It's measuring how I take risks and learn from feedback, not whether I win the most money. I play the way I make decisions at work: a few careful pumps first to learn the game, an adjustment after a pop, then a steady approach. I don't force a bold or careful style, because these games read patterns across many rounds. And I treat the first attempt as the real one.",
+      points: ["**What it measures.** How you take risks and learn from feedback, not whether you win the most money.", "**Play your way.** A few careful pumps, an adjustment after a pop, then a steady approach.", "**No forced style.** These games read patterns across many rounds, and acting tends to look inconsistent.", "**Set up well.** Read the instructions, use the practice round, and play on a laptop with a mouse.", "**One real try.** Prep sites report that a retake may be about a year away."],
       basis: "know",
+      next: [
+        { q: "It's a cognitive game, not a trait game?", a: "Then work for speed and accuracy, as in a timed test. Trait games have no correct answer, but Harver's 4 cognitive games test quantitative reasoning and numerical agility [[harver_games]]." },
+        { q: "You want to practice first?", a: "Use each game's own practice round, and don't hunt for copies. HireVue says its games can't be tried in advance, so read the directions instead [[hv_games_blog]]." },
+        { q: "You need an accommodated version?", a: "At Harver you choose it yourself, without disclosing a disability: there are versions for color blindness, dyslexia and ADHD. For another need, such as blindness, ask the recruiter before you start [[harver_accom]]." }
+      ],
       s: "harver_games mcc_pymetrics"
     },
 
@@ -380,6 +431,8 @@
       ],
       q: "A recorded question asks, \"Tell us about a time you made data easier for others to use.\" You have 1 minute to prepare and 3 to answer. Outline your answer.",
       a: "Situation: at [company], [team] spent [hours] a week pulling the same numbers by hand from [system]. Task: I was asked to [goal], so that [who] could answer their own questions. Action: I built [the pipeline or dashboard] in [tool], added [one check that kept the numbers right], and showed [the users] how to use it in a 20-minute session. Result: manual pulls dropped from [number] to [number] a week, and [one decision] was made from it within [time]. What I'd do again: [one lesson]. Spoken, this runs about 90 seconds, inside the 3-minute limit and long enough to give the scoring a full answer to read.",
+      short: "At [company], [team] spent [hours] a week pulling the same numbers by hand, and I was asked to [goal]. I built [the pipeline or dashboard] in [tool], added [one check that kept the numbers right], and showed [the users] how to use it. Manual pulls dropped from [number] to [number] a week, and [one decision] was made from it within [time]. What I'd do again: [one lesson].",
+      points: ["**Situation.** Who pulled the same numbers by hand, and how many hours a week it took.", "**Task.** What you were asked to do, and who could then answer their own questions.", "**Action.** What you built, in which tool, one check, and how you showed the users.", "**Result.** A number before and after, and one decision made from it.", "**The length.** About 90 seconds: inside the 3-minute limit, and a full answer for the scoring to read."],
       basis: "frame",
       s: "hv_explain liff"
     },
@@ -415,7 +468,14 @@
       ],
       q: "A Spark Hire question gives you 30 seconds to think and 2 minutes to answer: \"Why this role?\" Write the outline you'd keep on a sticky note, and the answer it stands for.",
       a: "The answer: the posting asks for [two must-haves], and I have done both: [one line of proof for each]. Why this company: [one specific thing about the product or its customers], which I learned from [source]. What I'd do first: in my first months I would [one concrete contribution]. So this is a role where my [skill] helps [their customers or team] from the start. On the sticky note go only four words: must-haves, proof, company, first. That keeps the answer spoken rather than read, which matters on a tool that flags scripted answers, and it fits easily in 2 minutes.",
+      short: "My note has four words: must-haves, proof, company, first. The posting asks for [two must-haves], and I have done both: [one line of proof for each]. I chose this company for [one specific thing about the product or its customers]. In my first months I would [one concrete contribution], so my [skill] helps [their customers or team] from the start.",
+      points: ["**The note.** Four words only: must-haves, proof, company, first.", "**Must-haves and proof.** Two from the posting, with one line of proof for each.", "**Why this company.** One specific thing about its product or customers, and where you learned it.", "**What comes first.** One concrete contribution in your first months.", "**Spoken, not read.** Four words keep you from reading, which matters on a tool that flags scripted answers."],
       basis: "frame",
+      next: [
+        { q: "How many notes can you keep in view?", a: "Three or four words on a sticky note, not a script. Willo flags answers that sound scripted or AI-written, though it says it can miss cases [[willo_faq]]." },
+        { q: "You slip while recording?", a: "Finish the answer, because the employer decides whether you get a retake at all. In Spark Hire, clarity and job words count for more than small grammar slips, by a search summary of its help center [[sparkhire_eng]]." },
+        { q: "They want a video that you record yourself?", a: "Treat it like an interview, not a casual message: check the light, the sound and the framing, and keep to the time. Nash's customer success posting, for one, asks for a Loom video of 2 to 3 minutes [[nash_job]]." }
+      ],
       s: "sparkhire_ow willo_int"
     },
     {
@@ -459,7 +519,14 @@
       ],
       q: "A Vervoe task asks you to record a 2-minute video: \"A teammate's script that loads daily sales data failed this morning, and the report is due at noon. What do you do?\" Outline your answer.",
       a: "I'd answer in four parts and keep it under two minutes. First, the impact and the time: the report is due at noon, so I tell its owner now that it may be late and when I'll update them. Second, the facts: I read the script's error and its log, and check whether the source file arrived, changed its format or has bad rows, because most failed loads are a missing file or a changed column. Third, the fix: if it's bad data, I load the good rows and set the bad ones aside with a note; if it's the script, I make the smallest safe fix, test it on a copy, and rerun it. Fourth, the follow-up: I tell my teammate what I found, add a check that would have caught it, and confirm that the report went out. I'd tie it to one real example from my own work, with a number, such as how long the fix took.",
+      short: "First I tell the report's owner that it may be late, and when I'll update them. Then I read the script's error and log, and check whether the source file arrived or changed. If it's bad data, I load the good rows and set the bad ones aside; if it's the script, I make the smallest safe fix, test it and rerun it. Last, I tell my teammate and add a check.",
+      points: ["**Impact and time.** Tell the report's owner now that it may be late, and when you'll update them.", "**The facts.** Read the error and the log, and check the source file.", "**The fix.** Load the good rows if it's bad data, or make the smallest safe fix to the script.", "**The follow-up.** Tell your teammate, add a check, and confirm that the report went out.", "**One real example.** Tie it to your own work, with a number, in under two minutes."],
       basis: "know",
+      next: [
+        { q: "You need a break in the middle?", a: "Take one only if a Complete Later button shows, and keep it short, because the timers keep running [[vervoe_expect]]." },
+        { q: "You can't finish before the deadline?", a: "Write to the employer, because only the employer can extend or resend it. If it does, the timers reset and your saved answers stay [[vervoe_deadline vervoe_cheat vervoe_settings]]. The deadline is 4 days by default [[vervoe_settings vervoe_deadline]], but Lumen asks you to finish within 3 days of applying [[lumen_faq]]." },
+        { q: "May you use AI or paste text?", a: "Only if the employer allows it, so read the whole first screen before you start. With plagiarism checks on, a screen says no AI tools and no pasting, and flagged answers go to the employer [[vervoe_aiexp vervoe_cheat]]." }
+      ],
       s: "vervoe_expect vervoe_ai lumen_faq"
     },
     {
@@ -501,7 +568,14 @@
       ],
       q: "An AI interviewer asks, \"Walk me through how you would check a dashboard number that a stakeholder says is wrong,\" then follows up: \"What if the source data is correct?\" Answer both, briefly.",
       a: "First I'd ask which number, on which date and filter, and what they expected, because a wrong number is often a different definition. Then I'd trace it back: rerun the dashboard's query, compare it with a direct count from the source table, and check the filters, the joins and the refresh time. If the counts differ, I've found a pipeline or query problem: I'd fix it, tell the stakeholder, and note what changed. To the follow-up: if the source data is correct and the query matches it, the gap is in the definition. For example, the dashboard counts orders by ship date while the stakeholder counts them by order date. I'd show both numbers side by side, agree on one definition with the owner of the metric, and label the dashboard so the question doesn't come back. A follow-up like this doesn't mean my first answer was wrong. It's how these tools probe for depth.",
+      short: "First I'd ask which number, on which date and filter, and what they expected. Then I'd rerun the dashboard's query, compare it with a direct count from the source table, and check the filters, the joins and the refresh time. If the source is correct and the query matches it, the gap is in the definition. I'd show both numbers, agree on one definition with the metric's owner, and label the dashboard.",
+      points: ["**Ask first.** Which number, on which date and filter, and what they expected.", "**Trace it back.** Rerun the query, compare it with a direct source count, and check filters, joins and refresh time.", "**If counts differ.** Fix the pipeline or query problem, tell the stakeholder, and note what changed.", "**Source is right.** The gap is in the definition, such as ship date against order date.", "**Settle it.** Show both numbers, agree on one definition with the metric's owner, and label the dashboard."],
       basis: "know",
+      next: [
+        { q: "The AI cuts in before you finish?", a: "Say that you weren't finished, and go on. Mercor's AI may cut in during a long silence [[mercor]], so don't leave one." },
+        { q: "It asks a follow-up question?", a: "Treat it as normal: on HackerRank's Chakra, a follow-up doesn't mean that your answer was wrong. Give one specific example, because examples count more there and longer answers don't score higher [[hr_chakra]]." },
+        { q: "You want to practice, or to redo it?", a: "On Mercor you can do both: practice interviews are unlimited and don't affect applications, and each interview allows up to 3 retakes. Every application that uses the interview shares them, and hiring managers see the count, so don't waste one [[mercor]]." }
+      ],
       s: "hr_chakra"
     }
   ]);

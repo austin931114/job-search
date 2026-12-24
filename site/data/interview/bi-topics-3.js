@@ -170,7 +170,7 @@
           a: "Build one shared model, and let both teams connect their reports to it." },
         { q: "Who should be able to edit?", a: "As few people as possible. Everyone else gets the app." },
         { q: "How do you set up a gateway?",
-          a: "Install the gateway in standard mode on a Windows computer that stays on and is wired, not a laptop, and keep its recovery key safe: you need it to move or restore the gateway later. In Manage connections and gateways, add a connection whose server and database names match the ones in Desktop exactly. Then pick that connection in the semantic model's settings and schedule the refresh. Add a second gateway to a cluster so one failure does not stop refreshes. [[pbi-gw-install]] [[pbi-gw-source]]" },
+          a: "Install the gateway in standard mode on a wired Windows computer that stays on, not a laptop, and keep its recovery key safe: you need it to move or restore the gateway. In Manage connections and gateways, add a connection whose server and database names match the ones in Desktop exactly. Then pick it in the semantic model's settings and schedule the refresh. A second gateway in a cluster keeps refreshes going when one fails. [[pbi-gw-install]] [[pbi-gw-source]]" },
         { q: "Personal or standard gateway?",
           a: "Personal mode serves one person, can't be shared, and refreshes only that person's import models. Standard mode serves many users and also handles DirectQuery, live connections and clusters. [[pbi-gate]]" },
         { q: "One old partition has wrong data.",
