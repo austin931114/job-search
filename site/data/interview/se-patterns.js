@@ -126,7 +126,7 @@
         "**One person, one number.** Who feels it daily, and what would move if it improved?",
         "**Today, step by step.** Where is the slowest or weakest step?",
         "**The data.** What exists, who writes it down, what is missing?",
-        "**A two-week first version** for that step: a list, a message or a form.",
+        "**A two-week first version** for that step: maybe a list, a message or a form.",
         "**What you leave out, what could fail, and what comes next.**"
       ],
       word: "Do it out loud with a timer, or with a friend who plays the customer and answers only what you ask. Then compare. A different path is fine, if it has a person, a number and a small first version.",

@@ -1054,8 +1054,8 @@ ol.rows.follow details.model > summary { min-height: 2.75rem; }
 [data-unsure][aria-pressed="true"] { background: var(--warn-soft); border-color: var(--warn); color: var(--warn); font-weight: 600; }
 [data-hide-defs][aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 /* Plan page: the mode of each subject, one tap to change. */
-.mode-list { list-style: none; padding: 0; margin: 0.6rem 0 0; grid-column: 2 / 4; }
-.mode-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.6rem; padding: 0.25rem 0 !important; border-top: 0 !important; counter-increment: none; }
+.prio-steps.plan ul.mode-list { list-style: none; padding: 0; margin: 0.6rem 0 0; grid-column: 2 / 4; }
+.prio-steps.plan .mode-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.6rem; margin: 0; padding: 0.2rem 0; border-top: 0; counter-increment: none; }
 .mode-list li .nm { font-weight: 600; }
 .mode-list li button { min-height: 2.75rem; padding: 0 0.9rem; font-size: 0.875rem; }
 .mode-all { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.6rem 0 0.2rem; }

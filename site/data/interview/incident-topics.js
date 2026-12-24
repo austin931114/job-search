@@ -128,7 +128,10 @@
           a: "Not later because they're technical. Use the same signals: the harm grows, you've had no new idea for about 20 minutes, the next step needs access or approval you don't have, or the code belongs to another team. Bring the specialist your six-line handover, and stay on as the customer's contact. A prep vendor's guide to Cloudflare support interviews lists this question. [[r_qtsea]]" }
       ] },
     { id: "inc-review", group: "lead", imp: "more", title: "After the incident: the review", terms: ["post-incident-analysis", "coe", "five-whys", "blameless", "root-cause"],
-      what: "A review after an incident asks why it happened, why it took time to see and to fix, and what will stop it next time. It looks for several causes that worked together, not for one root cause and not for a guilty person. [[wa_pia coe_why]] Sources for the table: [[wa_pia coe_doc]]",
+      why: "More important: a post on a prep vendor's forum says that Datadog's on-call round for a senior SRE in 2026 walked through a past incident, decision by decision. Apple's iCloud SRE hiring manager asked about incident experience in 2025. [[r_qsre]] The AWS Support Engineer II posting lists leading post-incident reviews as a preferred qualification.",
+      what: "A review after an incident asks why it happened, why it took time to see and to fix, and what will stop it next time. It looks for several causes that worked together, not for one root cause and not for a guilty person. [[wa_pia coe_why]] Most of the parts in the table come from AWS's own pages about this review. [[wa_pia coe_doc]]",
+      short: "I'd hold it within a few days, with one rule: we look for what made this possible, not for who did it. We build the timeline and keep asking why until we reach something we can change. I'd also ask why we didn't see it before the users, and how to undo it faster. We end with a few actions, each with a name and a date, and tell the customer plainly what we found.",
+      points: ["Say one rule first: you look for what made it possible, not for who did it.", "Build the timeline: when it started, when you noticed, when it stopped.", "Keep asking why until you reach something you can change.", "Ask why nobody saw it before the user did, and how to undo it faster.", "Give each action a name and a date, and tell the customer plainly what you found."],
       table: { head: ["Part", "For example"],
         rows: [
           ["Effect on customers", "214 uploads looked fine but were lost, from 9:38 to 11:38"],
@@ -158,7 +161,7 @@
         { q: "You never find the cause. What do you write?",
           a: "That, honestly: what we ruled out, what we still suspect, and which log or alarm we added so that we'll know next time." },
         { q: "Walk me through a real incident you were part of, one decision at a time.",
-          a: "Pick one that you saw from inside, even a small one, such as a failed nightly data load. For each decision say what you knew then, what you chose, and what you'd choose now. End with what changed afterwards. A candidate on a prep vendor's forum says that a Datadog on-call round in 2026 walked through one of Datadog's own past incidents and asked where each decision point was, so be ready to do the same with theirs. [[r_qsre]]" }
+          a: "Pick one you saw from inside, even a small one, such as a failed nightly data load. For each decision say what you knew then, what you chose, and what you'd choose now. End with what changed afterwards. A candidate on a prep vendor's forum says that a Datadog on-call round in 2026 walked through one of Datadog's own past incidents and asked for each decision point, so be ready to do that with theirs. [[r_qsre]]" }
       ] },
     { id: "adv-leaders", group: "people", imp: "more", title: "Talk to leaders about risk and cost", terms: ["rto", "rpo", "single-point-of-failure", "blast-radius"],
       what: "Leaders decide about money, risk and time, so tell them the effect on the business first and the technology last. Give them two or three choices, and say which one you'd take. [[wa_trade]]",
@@ -185,7 +188,10 @@
           a: "Their goals first, then the outage told straight: what happened, what is fixed, what is still open, with dates. Then one risk they haven't asked about, and three actions with owners. GitLab's handbook calls its version a review of outcomes, not a renewal conversation, and follows up within one business day. [[gl_ebr]]" }
       ] },
     { id: "adv-hard", group: "people", imp: "more", title: "Angry customers, and requests you have to refuse", terms: ["workaround", "known-issue", "csat"],
+      why: "More important: 14 questions in this site's question bank (2024 to 2026), 3 of them from prep sites, are about an angry, upset or difficult customer, in support, account manager and IT interviews at employers such as Cloudflare, Salesforce, Microsoft and New Relic. [[r_qtsea r_qtam]] This topic adds the case where you also have to say no.",
       what: "An angry customer usually wants two things: to know that you understand what it costs them, and to see that something is happening. When you have to refuse a request, start from what they need, say why, and offer the nearest safe thing that you can do. [[z_lp]]",
+      short: "I'd start with the need, going live tonight. Then I'd look at what the check is stopping: it's often one rule, one address or one missing permission, and once that's fixed, the check can stay on. If there's no time for a clean fix, I'd offer the smallest exception: one rule, written down, with an end date and an approver on their side. I won't switch it all off, and I'd say why.",
+      points: ["Start with the need: they have to go live tonight.", "See what the check is stopping: often one rule, one address or one permission.", "Fix that one thing, so the check can stay on.", "No time for a clean fix: one exception, written down, with an end date and an approver.", "Don't switch it all off, and say openly what that would risk."],
       breaks: [
         "You defend yourself or AWS before you've said one word about their problem.",
         "You say \"calm down\", or you read the rules aloud.",
@@ -193,6 +199,13 @@
         "You say \"that's not my area\", and the customer starts again somewhere else."
       ],
       checks: ["Did I say the effect back to them, in their words?", "Did I give one next step, with a time?", "If I refused: did I say what is possible?"],
+      deep: [
+        "First say back what the problem costs them, in their words. Defend nothing before that.",
+        "Then separate the request from the need. The request is \"turn off the check\", and the need is to go live tonight. Ask one more question before you say yes or no.",
+        "Look at what the check is stopping. If it's one rule, one address or one missing permission, fix that, and the check can stay on.",
+        "If a clean fix takes too long, keep the exception small: for one rule only, written down, with an end date and someone on their side who approves it.",
+        "If you refuse, say why and say what is possible. Then give one next step, with a time."
+      ],
       q: "A customer shouts: \"Turn off the security check. We go live tonight!\" What do you do?",
       a: "I'd start with what they need, and that isn't \"no security check\". They need to go live tonight. So I'd say: \"I want you live tonight too. Let's see what the check is stopping.\" Very often it blocks one thing: one rule, one address, one missing permission. Then we fix that one thing, and the check can stay on. If there's no time for a clean fix, I'd look for the smallest exception, for one rule only, written down, with an end date and someone who approves it on their side. What I won't do is switch it all off and hope. I'd say that openly: if something happens tonight, you'd have no protection on your biggest day. What people ask for often isn't what they need, so I'd ask one more question before I say yes or no.",
       basis: "know",
@@ -203,7 +216,10 @@
           a: "Say it once, clearly: \"You're right, we lost two hours yesterday.\" Then ask for the next step: \"Here's what we do now.\"" }
       ] },
     { id: "adv-write", group: "people", imp: "more", title: "A written reply that needs no second one", terms: ["first-meaningful-response", "repro-steps", "workaround"],
+      why: "More important: a Datadog support interview in 2026 asked how you'd write a reply to a ticket. GitLab's written assessment holds customer scenarios and checks your written English. [[r_qtsea]] Of 13 detailed US postings for AWS support engineers, 10 ask for writing, such as updates for customers.",
       what: "A written reply is often the only part of your work that a customer sees, and they may read it at night and forward it to their boss. So the answer comes first, then the evidence, then the exact steps and a way to test them. The facts in it: a browser's check call never carries a sign-in, and a changed method works only after a new deployment. [[w_cors a_deploy]]",
+      short: "I'd start with the problem that stops their business, and say where the other two stand. Each one gets four parts: what I saw, why it happens, what to do and how to test it, with the exact setting and value. If I don't know a cause yet, I'd say what I've ruled out and when I'll write again. The anger gets one honest sentence, and I'd read the reply as the customer before sending.",
+      points: ["Start with the problem that stops their business, and say where the others stand.", "Use the same four parts for each: what you saw, why, what to do, how to test it.", "Name the exact setting and value, so they don't have to write back.", "If the cause is unknown, say what you've ruled out and when you'll write again.", "Answer the anger with one honest sentence."],
       ex: { label: "The same case, answered twice",
         code: "WEAK\nHi, thanks for contacting us. This looks like a CORS issue. Please check\nyour CORS configuration and let us know if the problem persists.\n\nBETTER\nYour page is fine. API Gateway refuses the browser's check call, so your\nfunction is never called.\n\nWe saw:  OPTIONS /orders got a 401 at 10:42 UTC (request ID 8c1f2e90).\nWhy:     this method asks for a sign-in. Browsers never send one with it.\nTo do:   set the authorization of OPTIONS /orders to NONE, then deploy.\nTest:    curl -i -X OPTIONS https://api.example.com/orders\n         should say 200 and show access-control-allow-origin.\n\nIf it still fails, send us the new request ID and the time." },
       breaks: [
