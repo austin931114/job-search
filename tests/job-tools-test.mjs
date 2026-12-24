@@ -4,7 +4,7 @@
 // The postings here are made up. It asks no site for anything, touches no file and does not need career-ops.
 import { LIMITS, checkJob, checkPlace, payHere, specialField, toolsIn, travelPercent, yearsNeeded } from '../tools/job-rules.mjs';
 import { fromAshby, fromBamboo, fromGreenhouse, fromLever, fromPage, fromPaylocity, fromWorkable, openReader, paylocityJobs, postingKey, textOf } from '../tools/read-posting.mjs';
-import { bestFirst, foldRepeats, markPipeline, openRecords, readPipeline, readTracker, reason } from '../tools/prescreen.mjs';
+import { bestFirst, foldRepeats, markPipeline, openRecords, readPipeline, readTracker, reason, readLine } from '../tools/prescreen.mjs';
 import { dueBoards, looksRight, sweep, SYSTEMS } from '../tools/board-sweep.mjs';
 
 let pass = 0, fail = 0;
@@ -195,6 +195,7 @@ const found = [
 foldRepeats(found);
 same('a repeated posting counts once', [found[0].copies, found[1].verdict, found[1].line], [2, 'skip', 'skip: repeated posting of u1']);
 same('what to add: `read` first, the last week first in it, and never a job the add-on rules out', [bestFirst(found).map((j) => j.url), bestFirst(found, 1).map((j) => j.url)], [['u3', 'u1', 'u4'], ['u3']]);
+same('a line of a list: only a real date counts as one', [readLine('https://x.co/1 | Acme | Data Analyst | Remote | 2026-12-20'), readLine('- [ ] https://x.co/2 | Acme | Data Analyst | Remote | soon').posted, readLine('https://x.co/3')], [{ url: 'https://x.co/1', company: 'Acme', title: 'Data Analyst', place: 'Remote', posted: '2026-12-20' }, '', { url: 'https://x.co/3', company: '', title: '', place: '', posted: '' }]);
 
 // ---------------------------------------------------------------- the board sweep
 const known = { busy: [200, '2026-12-22', '2026-12-20'], quiet: [200, '2026-12-20', ''], old: [200, '2026-12-10', '2026-10-01'], gone: [404, '2026-12-20', ''], today: [200, '2026-12-23', '2026-12-22'] };

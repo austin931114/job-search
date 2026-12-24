@@ -21,7 +21,7 @@
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { openRecords } from './prescreen.mjs';
+import { openRecords, readLine } from './prescreen.mjs';
 import { each, openReader, postingKey } from './read-posting.mjs';
 
 const FOLDER = join(dirname(fileURLToPath(import.meta.url)), '..', 'private', 'pre-read');
@@ -79,7 +79,7 @@ async function main() {
   const max = Number(value('--max') ?? MAX), file = value('--file');
   if (!max || argv.some((a) => a.startsWith('--') && !['--max', '--file'].includes(a))) { console.error('Usage: node tools/pre-read.mjs [--max 90] [--file list.txt] | --show'); process.exit(1); }
   const list = file
-    ? readFileSync(file, 'utf8').split('\n').filter((l) => /^https?:/.test(l)).map((l) => { const [url, company = '', title = '', place = '', posted = ''] = l.split('|').map((x) => x.trim()); return { url, company, title, place, posted }; }).slice(0, max)
+    ? readFileSync(file, 'utf8').split('\n').filter((l) => /^https?:/.test(l)).map(readLine).slice(0, max)
     : toRead(openRecords().pipeline, max);
   if (!list.length) return console.log('Nothing to pack: no pending job has a note of the rules ("rules read 3.9: ..."). prescreen.mjs --write and board-sweep.mjs write them.');
   const reader = openReader(), read = new Map();

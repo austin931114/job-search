@@ -9,7 +9,7 @@
 //                                            pass the title and place rules here
 //   node tools/prescreen.mjs --dropped --days 3   the last 3 days, today included
 //   node tools/prescreen.mjs <link> ...      these links
-//   node tools/prescreen.mjs --file jobs.txt one job a line: link | employer | title | place
+//   node tools/prescreen.mjs --file jobs.txt one job a line: link | employer | title | place | posted
 //
 // Options:
 //   --write        save the result: a job the rules stop moves to Processed with the reason, the others
@@ -225,6 +225,12 @@ function parseArgs(argv) {
   return [opts.days, opts.max, opts.add].some(Number.isNaN) ? null : opts;
 }
 
+// One line of a list: link | employer | title | place | posted. Only the link has to be there.
+export function readLine(line) {
+  const [url, company = '', title = '', place = '', posted = ''] = line.replace(/^- \[[ x]\]\s*/, '').split('|').map((x) => x.trim());
+  return { url, company, title, place, posted: /^\d{4}-\d\d-\d\d$/.test(posted) ? posted : '' };
+}
+
 // Jobs the scanner dropped on title or place that pass the title and place rules here.
 export async function droppedJobs(records, { today, days }) {
   const { parseScanHistoryLine, scanHistoryDataLines } = await load('lib/scan-history-columns.mjs');
@@ -263,11 +269,8 @@ async function main() {
   if (opts.links.length || opts.file) {
     const lines = opts.file ? readText(opts.file).split('\n').filter((l) => /https?:\/\//.test(l)) : opts.links;
     const byKey = new Map(records.pipeline.map((j) => [postingKey(j.url), j]));
-    list = lines.map((l) => {
-      const c = l.replace(/^- \[[ x]\]\s*/, '').split('|').map((x) => x.trim());
-      const known = byKey.get(postingKey(c[0]));
-      return { url: c[0], company: c[1] ?? known?.company ?? '', title: c[2] ?? known?.title ?? '', place: c[3] ?? known?.place ?? '', posted: known?.posted ?? '' };
-    });
+    // What a line leaves out comes from pipeline.md, if the job is there.
+    list = lines.map((l) => { const job = readLine(l), known = byKey.get(postingKey(job.url)); return Object.fromEntries(Object.entries(job).map(([k, v]) => [k, v || known?.[k] || ''])); });
   } else if (opts.dropped) {
     const found = await droppedJobs(records, { today, days: opts.days });
     log(`${found.rows} jobs dropped on title or place; ${found.jobs.length} pass the title and place rules here`);
