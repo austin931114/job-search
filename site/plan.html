@@ -8,7 +8,9 @@
 <link rel="stylesheet" href="ui.css">
 <link rel="icon" href="data:,">
 <style>
-/* This page only: a set that opens in place, and the closed parts at the end. */
+/* This page only. */
+:root { --between: #fafafa; }
+@media (prefers-color-scheme: dark) { :root { --between: #161617; } }
 main.one { padding-bottom: 3rem; }
 main.one > h1 { font-size: clamp(1.6rem, 1.3rem + 1.4vw, 2.1rem); line-height: 1.15; }
 .quiet { display: inline-flex; align-items: center; min-height: 44px; }
@@ -29,6 +31,16 @@ main.one > .segs { margin: 0 0 1.1rem; }
 .sets .ny { color: var(--warn); }
 .sets .hd { padding: 0.9rem 1rem 0.35rem; }
 .sets .hd h3 { margin: 0; color: var(--muted); font-size: 0.9rem; font-weight: 600; }
+/* Between the sets: a break, a repeat, your stories. They are grey and lower, stand under the titles, and have their time under the other times. */
+.sets .m.at { color: var(--muted); font-weight: 400; font-variant-numeric: tabular-nums; }
+.sets .m.at.act { color: var(--accent); font-weight: 600; }
+.rows2.sets .gap { background: var(--between); }
+.rows2.sets .gap + .gap { border-top: 0; }
+.sets .gap > a, .sets .gap > span { display: flex; align-items: center; gap: 0.9rem; min-height: 36px; padding: 0.1rem 1rem 0.1rem calc(1.9rem + 26px); color: var(--muted); font-size: 0.94rem; }
+.sets .gap > a { min-height: 44px; }
+.sets .gap a .t { color: var(--accent); }
+.sets .gap i { color: var(--muted); font-style: normal; white-space: nowrap; }
+.sets .gap.end .t { color: var(--text); font-weight: 600; }
 .all { margin: 0 0 1rem; }
 #pane { display: none; }
 .qs { list-style: none; margin: 0; padding: 0; }
@@ -50,7 +62,7 @@ main.one > .segs { margin: 0 0 1.1rem; }
 @media (min-width: 46rem) {
   main.one.plan { max-width: 52rem; }
   .plan > .when, .plan > .lead { max-width: none; }
-  .split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 1.25rem; align-items: start; }
+  .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.25rem; align-items: start; }
   #pane { display: block; position: sticky; top: 4.75rem; box-sizing: border-box; max-height: calc(100dvh - 6rem); overflow: auto; padding: 1.1rem 1.25rem; border-radius: var(--radius); background: var(--card); box-shadow: var(--shadow); }
   #pane h2 { margin: 0 0 0.35rem; font-size: 1.2rem; letter-spacing: -0.012em; line-height: 1.3; }
   .rows2.sets li > a[aria-current] { background: var(--accent-soft); }
@@ -103,6 +115,7 @@ main.one > .segs { margin: 0 0 1.1rem; }
 <script src="ask.js"></script>
 <script src="focus.js"></script>
 <script src="practice.js"></script>
+<script src="day.js"></script>
 <script>
 // The plan for one interview: its questions in sets of 5, the most asked first (Ask.plan in ask.js), with the next step on top.
 //   plan.html?card=<id> or job=<family>, with kind= and time=, or mix=<name> with time=. An address without a plan opens the
@@ -112,8 +125,9 @@ main.one > .segs { margin: 0 0 1.1rem; }
 (function () {
   'use strict';
   var P = window.Prep, M = window.StudyMap, SP = window.StudyPlan, A = window.Ask, F = window.Focus, esc = P.esc, plural = M.plural;
-  // A plan of up to ALL sets shows them all. A longer one shows AHEAD sets, from the one before the next, until a tap on "Show all".
-  var ALL = 12, AHEAD = 10, LEFT = 15, MORE = 30;
+  // A plan of up to ALL sets shows them all. A longer one shows AHEAD sets, from the one before the next, until a tap on "Show all". A list of up
+  // to ROWS rows has all its times. In a longer one, the days after today have only those of their sets until then.
+  var ALL = 12, AHEAD = 10, ROWS = 28, LEFT = 15, MORE = 30;
 
   function uniq(a) { return a.filter(function (x, i) { return a.indexOf(x) === i; }); }
   function flat(a) { return [].concat.apply([], a); }
@@ -149,9 +163,11 @@ main.one > .segs { margin: 0 0 1.1rem; }
   function notYet(p) { return refsOf(p).filter(function (r) { return A.state(r) === 'again'; }); }
 
   // ------------------------------------------------------------ the top: what, how much, when
+  // How many nights lie between now and that time: 0 is today, 1 tomorrow.
+  function nights(t, now) { return Math.round((new Date(t).setHours(0, 0, 0, 0) - new Date(now).setHours(0, 0, 0, 0)) / 86400000); }
   // exact: the owner typed the time. Else it is the time left, counted from the day the plan was made.
   function whenText(t, exact, now) {
-    var d = new Date(t), h = (t - now) / 3600000, days = Math.round((new Date(t).setHours(0, 0, 0, 0) - new Date(now).setHours(0, 0, 0, 0)) / 86400000);
+    var d = new Date(t), h = (t - now) / 3600000, days = nights(t, now);
     if (!exact) return 'in about ' + (h < 0.9 ? Math.max(5, Math.round(h * 12) * 5) + ' minutes' : h < 36 ? plural(Math.round(h), 'hour') : plural(Math.round(h / 24), 'day'));
     return (days === 0 ? 'today' : days === 1 ? 'tomorrow' : d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })) + ', ' + d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
   }
@@ -160,15 +176,20 @@ main.one > .segs { margin: 0 0 1.1rem; }
     var x = xs[0], round = x && x.kind.name.toLowerCase();
     return xs.length > 1 ? xs.map(nameOf).join('. ') + '. ' : !x ? '' : (m && m.name.slice(-round.length).toLowerCase() !== round ? nameOf(x) + '. ' : '') + (x.card ? x.card.title + '. ' : '');
   }
+  // The minutes are those of all steps that are left, without the breaks (day.js). A plan without an interview time has the minutes of its sets.
+  // When some sets don't fit before the interview any more, it says how many do.
   function top(p, now) {
-    var xs = interviews(p), x = xs[0], m = mixOf(p), y = own(p), done = y.sets.filter(isDone).length, extra = y.more.filter(isDone).length, on = extra ? y.more : y.sets;
-    var line = !p.sets.length ? '' : done === y.sets.length ? p.doneName + (extra ? ', and ' + extra + ' extra' : '') + '.'
-      : done ? done + ' of ' + plural(y.sets.length, 'set') + ' done. About ' + P.mins(y.sets.reduce(function (a, s) { return a + s.left; }, 0)) + ' left.'
-      : plural(y.n, 'question') + ' in ' + plural(y.sets.length, 'set') + (y.sets.length > 1 ? ', the most asked first' : '') + '. About ' + P.mins(minutes(y.sets)) + '.' +
-        (y.more.length ? ' That\'s enough. ' + (y.more.length > 1 ? 'The other ' + y.more.length + ' sets are extra.' : 'One more set is extra.') : '');
-    var over = SP.over(p.o, now);
+    var xs = interviews(p), x = xs[0], m = mixOf(p), y = own(p), done = y.sets.filter(isDone).length, extra = y.more.filter(isDone).length, on = extra ? y.more : y.sets, S = p.at ? steps(p, now) : [], all = S.work || 0, late = all ? S.late.length : 0, fit = y.sets.length - done - late;
+    var also = [['repeat', 'repeats'], ['story', 'your stories']].filter(function (k) { return S.some(function (s) { return s.kind === k[0]; }); }).map(function (k) { return k[1]; });
+    var time = 'bout ' + P.mins(all || y.sets.reduce(function (a, s) { return a + s.left; }, 0)), what = (also.length ? ' with ' + also.join(' and ') : '') + '.';
+    var room = !fit ? ' There is no time left for ' + (done ? 'another one.' : 'one of them.') : ' You have time for ' + (done ? fit + ' more' : fit > 1 ? 'the first ' + fit : 'the first one') + ', a' + time + what;
+    var line = !p.sets.length ? '' : done === y.sets.length ? p.doneName + (extra ? ', and ' + extra + ' extra' : '') + '.' + (all ? ' A' + time + ' left' + what : '')
+      : done ? done + ' of ' + plural(y.sets.length, 'set') + ' done.' + (late ? room : ' A' + time + ' left' + what)
+      : plural(y.n, 'question') + ' in ' + plural(y.sets.length, 'set') + (y.sets.length > 1 ? ', the most asked first' : '') + '.' + (late ? room : ' A' + time + what +
+        (y.more.length ? ' That\'s enough. ' + (y.more.length > 1 ? 'The other ' + y.more.length + ' sets are extra.' : 'One more set is extra.') : ''));
+    var over = SP.over(p.o, now), exact = (SP.clockOf(p.o, now) || {}).set;
     return '<h1>' + esc(m ? m.name : nameOf(x)) + '</h1><p class="lead">' + esc(who(m, xs) + line) + '</p>' +
-      '<p class="when"><span>' + (p.at ? 'Interview: ' + esc(whenText(p.at, (SP.clockOf(p.o, now) || {}).set, now)) + '.' : over ? 'Your interview time has passed.' : 'No interview time yet.') + ' <a class="quiet" href="#at"' + data('open', 'at') + '>' + (p.at ? 'Change' : over ? 'Set a new time' : 'Set it') + '</a></span><a class="btn" href="' + esc(A.href.edit(p.o)) + '">Edit topics</a></p>' +
+      '<p class="when"><span>' + (p.at ? 'Interview: ' + esc(whenText(p.at, exact, now)) + '.' : over ? 'Your interview time has passed.' : 'No interview time yet.') + ' <a class="quiet" href="#at"' + data('open', 'at') + '>' + (exact ? 'Change' : p.at ? 'Set the exact time' : over ? 'Set a new time' : 'Set it') + '</a></span><a class="btn" href="' + esc(A.href.edit(p.o)) + '">Edit topics</a></p>' +
       (p.setsDone && on.length <= 24 ? '<div class="segs" aria-hidden="true">' + on.map(function (s) { return '<i' + (s.done ? ' class="' + (missed(s) ? 'again' : 'on') + '"' : p.next && s.num === p.next.set ? ' class="now"' : '') + '></i>'; }).join('') + '</div>' : '');
   }
 
@@ -218,30 +239,53 @@ main.one > .segs { margin: 0 0 1.1rem; }
   }
   // How many questions of a set are rated Not yet. A set that was gone through has the green tick when there are none.
   function missed(s) { return s.refs.filter(function (r) { return A.state(r) === 'again'; }).length; }
-  function row(p, s, sel, off) {
+  // at: when it begins, or 0.
+  function row(p, s, sel, off, at) {
     var n = s.done ? missed(s) : 0, go = !s.done && window.Practice.goingOn(p.o, s);
-    return '<li id="set-' + s.num + '" class="' + (n ? 'again' : s.done ? 'done' : p.next && p.next.set === s.num ? 'now' : '') + '"' + (off ? ' hidden' : '') + '><a href="#set-' + s.num + '"' + data('show', s.num) + (sel === s.num ? ' aria-current="true"' : '') + '><span class="tick" aria-hidden="true">' + s.num + '</span>' +
-      '<span class="t"><span class="sr-only">Set ' + s.num + ': </span>' + esc(s.title) + '</span>' + (s.done ? '<span class="sr-only">, done' + (n ? ', ' : '') + '</span>' + (n ? '<span class="m ny">' + n + ' Not yet</span>' : '') : go ? '<span class="m act">' + window.Practice.progress(go.f).count.replace(' answered', '<span class="sr-only"> answered</span>') + '</span>' : s.learned ? '<span class="m">Learned</span>' : '') + '</a></li>';
+    return '<li id="set-' + s.num + '" class="' + (n ? 'again' : s.done ? 'done' : p.next && !p.roundDone && p.next.set === s.num ? 'now' : '') + '"' + (off ? ' hidden' : '') + '><a href="#set-' + s.num + '"' + data('show', s.num) + (sel === s.num ? ' aria-current="true"' : '') + '><span class="tick" aria-hidden="true">' + s.num + '</span>' +
+      '<span class="t"><span class="sr-only">Set ' + s.num + ': </span>' + esc(s.title) + '</span>' + (s.done ? '<span class="sr-only">, done' + (n ? ', ' : '') + '</span>' + (n ? '<span class="m ny">' + n + ' Not yet</span>' : '') : go ? '<span class="m act">' + window.Practice.progress(go.f).count.replace(' answered', '<span class="sr-only"> answered</span>') + '</span>' : s.learned ? '<span class="m">Learned</span>' : at ? '<span class="m at' + (at === 'Now' ? ' act' : '') + '">' + at + '</span>' : '') + '</a></li>';
   }
-  // Sets by day: most of a day of study (set.day in data/plans.js). The rest is for what comes back from Review.
-  function days(sets) {
-    var most = window.PLANS.set.day * 5 / 6, out = [], m = 0;
-    sets.forEach(function (s) { if (!out.length || m + s.minutes > most) { out.push([]); m = 0; } m += s.minutes; out[out.length - 1].push(s); });
-    return out;
+  // The steps that are left, with their times (day.js). None when the interview is over.
+  function steps(p, now) {
+    if (!p.day || p.day.now !== now) p.day = { now: now, list: SP.over(p.o, now) ? Object.assign([], { late: [], work: 0 }) : window.Day.list(p, now) };
+    return p.day.list;
   }
-  // One flat list: the sets by day, the extra ones, and what is in no set. st: { sel, all }, the selected set and whether all are shown.
-  function list(p, st) {
-    st = st || {};
-    var y = own(p), now = p.next ? p.next.set : 0, extra = now > y.sets.length, ds = days(y.sets), n = p.sets.length, long = y.sets.length > ALL, from = extra ? now - 1 : long ? Math.max(0, now - 2) : 0, to = extra || long ? from + AHEAD : y.sets.length, h = '', rest = y.left.length, shown = 0;
+  function clock(t) { return new Date(t).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }); }
+  // Something between two sets: a break, a repeat, your stories. It says how long it takes, and is a link when it can be done at once.
+  function between(s, now, off) {
+    var free = s.id === 'free', go = s.href && (s.kind !== 'repeat' || now) ? s.kind === 'employer' ? '#about"' + data('open', 'about') : esc(s.href) + '"' : '';
+    return '<li class="gap"' + (off ? ' hidden' : '') + '>' + (go ? '<a href="' + go + '>' : '<span>') + '<span class="t">' + esc(free ? 'Free until ' + clock(s.at + s.min * 60000) : s.name) + (free || s.kind === 'last' ? '' : '<i>, ' + P.mins(s.min) + '</i>') + '</span><span class="m at' + (now ? ' act' : '') + '">' + (now ? 'Now' : clock(s.at)) + '</span>' + (go ? '</a>' : '</span>') + '</li>';
+  }
+  // The name of a day of the list, by the date of its first step: after midnight, the morning that comes is today.
+  function dayName(p, at, now) {
+    var k = nights(at, now);
+    return k < 1 ? 'Today' : k === 1 ? 'Tomorrow' : !p.at ? 'Day ' + (k + 1) : new Date(at).toLocaleDateString('en-US', k < 7 ? { weekday: 'long' } : { weekday: 'long', month: 'long', day: 'numeric' });
+  }
+  // One flat list: what is done, then the day from now on, with the times of the sets and of what comes between them, the sets that have no time
+  // left, the extra ones, and what is in no set. st: { sel, all }, the selected set and whether all are shown. Without an interview time only
+  // today has times.
+  function list(p, st, now) {
+    st = st || {}; now = now || Date.now();
+    var y = own(p), next = p.next ? p.next.set : 0, extra = next > y.sets.length, n = p.sets.length, long = y.sets.length > ALL, from = extra ? next - 1 : long ? Math.max(0, next - 2) : 0, to = extra || long ? from + AHEAD : y.sets.length, h = '', rest = y.left.length, shown = 0, on = true, S = steps(p, now), short = !st.all && !!p.at && S.length > ROWS, days = [], begins = [], had = {}, named;
     if (!extra) to = Math.min(to, y.sets.length);
-    function put(name, sets) {
-      var some = sets.some(function (s) { return st.all || (s.num > from && s.num <= to); });
-      if (name) h += '<li class="hd"' + (some ? '' : ' hidden') + '><h3>' + esc(name) + '</h3></li>';
-      sets.forEach(function (s) { var on = st.all || (s.num > from && s.num <= to); if (on) shown++; h += row(p, s, st.sel, !on); });
-    }
-    ds.forEach(function (d, i) { put(ds.length > 1 ? 'Day ' + (i + 1) : '', d); });
-    if (y.more.length) put('Extra: ' + plural(y.more.length, 'set') + ', ' + P.mins(minutes(y.more)), y.more);
-    return '<ol class="rows2 sets">' + h + '</ol>' + (shown < n || (st.all && (long || y.more.length)) ? '<p class="all"><button type="button" class="btn"' + data('all', st.all ? '' : '1') + '>' + (st.all ? 'Show fewer' : 'Show all ' + n + ' sets' + (y.more.length && !extra ? ', also the extra ones' : '')) + '</button></p>' : '') +
+    function seen(num) { return !!st.all || (num > from && num <= to); }
+    function set(s, at) { var yes = seen(s.num); had[s.num] = true; if (yes) shown++; return row(p, s, st.sel, !yes, at); }
+    function put(name, rows) { if (rows.length) h += (name ? '<li class="hd"' + (rows.every(function (r) { return /^<li [^>]* hidden>/.test(r); }) ? ' hidden' : '') + '><h3>' + esc(name) + '</h3></li>' : '') + rows.join(''); }
+    function left(sets) { return sets.filter(function (s) { return !had[s.num]; }); }
+    S.forEach(function (s, i) {
+      var d = days[s.day] = days[s.day] || [];
+      if (!d.length) begins[s.day] = s.at;
+      if (s.day && (!p.at || short) && s.kind !== 'set') return;
+      if (s.kind === 'set') { on = seen(s.set); d.push(set(p.sets[s.set - 1], s.day && !p.at ? 0 : i || s.day ? clock(s.at) : 'Now')); } else d.push(between(s, !i && !s.day, !on));
+    });
+    if (p.at && S.length) days[days.length - 1].push('<li class="gap end"' + (on ? '' : ' hidden') + '><span><span class="t">' + (p.test ? 'Online test' : 'Interview') + '</span><span class="m at">' + clock(Math.floor(p.at / 300000) * 300000) + '</span></span></li>');
+    days = days.map(function (d) { return d.length ? d : null; });
+    named = days.filter(Boolean).length > 1 || !!(days.length && !days[0]);
+    put(named ? 'Done' : '', left(y.sets.filter(isDone)).map(function (s) { return set(s); }));
+    days.forEach(function (d, k) { if (d) put(named ? dayName(p, begins[k], now) : '', d); });
+    put(S.length ? 'No time left for these' : '', left(y.sets).map(function (s) { return set(s); }));
+    if (left(y.more).length) put('Extra: ' + plural(left(y.more).length, 'set') + ', ' + P.mins(minutes(left(y.more))), left(y.more).map(function (s) { return set(s); }));
+    return '<ol class="rows2 sets">' + h + '</ol>' + (shown < n || short || (st.all && (long || y.more.length || S.length > ROWS)) ? '<p class="all"><button type="button" class="btn"' + data('all', st.all ? '' : '1') + '>' + (st.all ? 'Show fewer' : shown === n ? 'Show all times' : 'Show all ' + n + ' sets' + (short ? ' and all times' : y.more.length && !extra ? ', also the extra ones' : '')) + '</button></p>' : '') +
       (rest ? '<ul class="rows2 sets"><li id="left"><a href="#left"' + data('show', 'left') + (st.sel === 'left' ? ' aria-current="true"' : '') + '><span class="t">Not in this plan</span><span class="m plain">' + plural(rest, 'question') + '</span></a></li></ul>' : '');
   }
   // ------------------------------------------------------------ change this plan
@@ -398,7 +442,7 @@ main.one > .segs { margin: 0 0 1.1rem; }
     var view = p.sets.length ? st.view : st.view === 'sets' ? 'change' : st.view, views = VIEWS.filter(function (v) { return v[0] !== 'sets' || p.sets.length; });
     function tab(id, html) { return '<div class="tab" id="v-' + id + '"' + (view === id ? '' : ' hidden') + '>' + html + '</div>'; }
     return top(p, now) + '<div class="side">' + next(p, now) + A.sheetRow(p.o) + '</div><div class="views"><div class="pick four" role="group" aria-label="What to show">' + views.map(function (v) { return '<button type="button"' + data('view', v[0]) + ' aria-pressed="' + (v[0] === view) + '">' + v[1] + '</button>'; }).join('') + '</div>' +
-      (p.sets.length ? tab('sets', '<h2 class="sr-only">The sets</h2><div class="split"><div>' + list(p, st) + '</div>' + pane(p, st) + '</div>') : '') + tab('day', '<div class="parts2">' + about(p) + morning(p) + '</div>') + tab('change', change(p, now)) + '</div><div id="plans"></div>';
+      (p.sets.length ? tab('sets', '<h2 class="sr-only">The sets</h2><div class="split"><div>' + list(p, st, now) + '</div>' + pane(p, st) + '</div>') : '') + tab('day', '<div class="parts2">' + about(p) + morning(p) + '</div>') + tab('change', change(p, now)) + '</div><div id="plans"></div>';
   }
 
   // ------------------------------------------------------------ changes to a plan. Its topics are changed in edit.html.
@@ -435,7 +479,7 @@ main.one > .segs { margin: 0 0 1.1rem; }
 
   window.PlanPage = {
     address: address, linked: linked,
-    body: body, top: top, next: next, list: list, days: days, inside: inside, detail: detail, foot: foot, pane: pane, change: change, left: left, about: about, aboutOne: aboutOne, stepsOf: stepsOf, morning: morning,
+    body: body, top: top, next: next, list: list, steps: steps, inside: inside, detail: detail, foot: foot, pane: pane, change: change, left: left, about: about, aboutOne: aboutOne, stepsOf: stepsOf, morning: morning,
     whenText: whenText, tidy: tidy, clip: clip, fact: fact, own: own, notYet: notYet, interviews: interviews, nameOf: nameOf,
     withInterview: withInterview, withRound: withRound, moved: moved, mark: mark, carry: carry
   };
@@ -469,7 +513,11 @@ Ask.ready(function () {
   }
   function others() { Practice.going(document.getElementById('plans'), { title: 'My other plans', plans: true, skip: SP.key(o), max: 2 }); }
   // Another tab, or another device, went on. Only what changed is drawn again, and nothing is saved: two open pages would never rest.
-  Practice.fresh(function () { p = Ask.plan(o); if (!p || !document.getElementById('plans')) return; Practice.swap(main, X.body(p, Date.now(), st), ['.lead', '.nextup', '.sets', '#pane']); others(); });
+  // The clock goes on too, so the times of the list are drawn again while the page is open.
+  function again() { p = Ask.plan(o); if (!p || !document.getElementById('plans')) return false; Practice.swap(main, X.body(p, Date.now(), st), ['.lead', '.nextup', '.sets', '#pane']); return true; }
+  Practice.fresh(function () { if (again()) others(); });
+  setInterval(function () { if (!document.hidden) again(); }, 60000);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) again(); });
   // Draws the page again, on the same tab and with the same set, and the page stays where it was.
   function redraw(focus) {
     var y = window.scrollY, t;

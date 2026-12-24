@@ -59,6 +59,11 @@ The order is my judgment of the effect on passing an interview.
 - **My advice.** About 40 questions for one day and 70 for two, with a repeat after every third set, an hour for stories, a mock interview and a short morning. Section 3 shows such a day.
 - **Needs a decision first.** `AGENTS.md` says that a plan holds "no steps of its own". Times between the sets would fit that rule. Steps with a tick for stories, repeats and breaks would not.
 - **Files.** `site/data/plans.js` (`set.day`), `site/ask.js` lines 731 and 831 (`ROOM`, `LEARN`, `SAY`, `TASK`), `site/plan.html` line 220 (`days`).
+- **Built on 2026-12-24,** after the owner said yes to times for breaks, repeats and stories. My plan shows them between the sets, from now until the interview. Steps with a progress of their own were not added.
+  - **How:** `site/day.js` works out the list each time from the clock and the answers. After a late start or a long pause, the list has new times, and the sets that no longer fit stand under "No time left for these".
+  - **One day for cloud support, from 9:00:** the five sets, a break of 10 minutes after each 40 to 60 minutes of work, an hour at 12:40, stories twice for 25 minutes, a repeat at 20:00, and the last 65 minutes before the interview. That is 6 hours of work. Note 73 has 5 h 45 min for it.
+  - **Tested** with 816 simulated readers. They begin at 9:00, 13:10, 18:20 or 22:10, some have less time than the plan says, and 144 lose 7 or 20 minutes after every step. Before the last part of the plan, no list had more than 85 minutes of work without a break. None had a new set right before the interview, or work between 23:00 and 9:00, except before an early interview.
+  - **Not measured:** whether this day brings more than another one. The length of a block, the hour of the evening repeat and the end of the day are habit and opinion.
 
 ### 3. Choose tasks by what the round asks
 

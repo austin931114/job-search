@@ -399,7 +399,16 @@ run('plan.js');
 const SP = W.StudyPlan, kindIds = (PL.kinds || []).map((k) => k.id), groupIds = new Set((W.SUBJECTS || []).map((g) => g.id));
 if (kindIds.join(' ') !== 'recruiter test tech final') bad('data/plans.js', 'kinds must be recruiter, test, tech and final, in that order');
 if ((PL.times || []).map((t) => t.id).join(' ') !== '1h 4h 1d 2d all') bad('data/plans.js', 'times must be 1h, 4h, 1d, 2d and all, in that order');
-if (!((PL.set || {}).day > 0)) bad('data/plans.js', 'set.day must be a number above 0');
+// The numbers for the times of a plan (clock, read by day.js).
+const CL = PL.clock || {}, over0 = (x) => typeof x === 'number' && x > 0;
+'from to evening late short block rest pause meal mealAfter miss due again fresh story tell'.split(' ').forEach((k) => { if (!over0(CL[k])) bad('data/plans.js clock', k + ' must be a number above 0'); });
+if (!(CL.from < CL.evening && CL.evening < CL.to && CL.to <= CL.late && CL.late < 24)) bad('data/plans.js clock', 'from, evening, to and late must follow each other');
+['1h', '4h', '1d', '2d'].forEach((id) => {
+  if (!over0((CL.keep || {})[id]) || !over0((CL.quiet || {})[id]) || !((CL.old || {})[id] >= 0)) bad('data/plans.js clock ' + id, 'keep, quiet and old each need a number');
+  Object.keys((CL.close || {})[id] || {}).forEach((k) => { if (!/^(repeat|story|sheet|ready|last)$/.test(k) || !over0(CL.close[id][k])) bad('data/plans.js clock close ' + id, 'no part ' + k + ' with minutes'); });
+  if (!((CL.close || {})[id] || {}).last) bad('data/plans.js clock close ' + id, 'last is missing: the last page always comes');
+});
+if (!over0((CL.keep || {}).all)) bad('data/plans.js clock', 'keep.all must be a number above 0');
 const subj = (ids, where) => SP.split(ids).forEach((id) => { if (!subjectIds.has(id)) bad(where, 'no subject ' + id); });
 PT.jobs.forEach((j) => {
   const r = (PL.rounds || {})[j.id], w = 'data/plans.js rounds ' + j.id;

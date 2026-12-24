@@ -1180,11 +1180,12 @@
     P().update(function (s) { s.scen = s.scen || { items: {}, drafts: {} }; (s.scen.items = s.scen.items || {})[ref] = { got: good, max: 1, at: P().today() }; });
   }
   // What the schedules of learn/review.js need to know: the next interview, from the clocks of all plans (state.planAt of plan.js, 0 when
-  // none is known), and for the last round before it, which questions its sets are about.
-  function clocks(now) {
-    var at = P().load().planAt || {}, key = '', t = 0, w = null;
+  // none is known), and for the last round before it, which questions its sets are about. was: what the calls before this one found, for many
+  // calls in a row.
+  function clocks(now, was) {
+    var at = P().load().planAt || {}, key = '', t = 0, w = was || {};
     Object.keys(at).forEach(function (k) { var x = (at[k] || {}).t || 0; if (x > now && (!t || x < t)) { t = x; key = k; } });
-    return { now: now, interviewAt: t, lastRound: function (ref) { w = w || within(SP().ofKey(key, at[key].time), true); return w.has(ref); } };
+    return { now: now, interviewAt: t, lastRound: function (ref) { w[key] = w[key] || within(SP().ofKey(key, at[key].time), true); return w[key].has(ref); } };
   }
   // The questions to say again now, by the two schedules of learn/review.js: the ones rated Not yet first, then the longest wait first.
   // With an interview in the next 48 hours: 10 minutes after Not yet, then 1 hour and 4 hours after each Got it, until it went well 3
@@ -1192,15 +1193,26 @@
   // 36 hours before the interview, each question of its plan comes once more (last: how many of the list are here for that).
   // o: only what belongs to this plan (within). Without it, all questions.
   function due(now, o) {
-    now = now || Date.now();
     if (!SAID) useLog();
-    var L = window.Learn, c = clocks(now), st = L.states(HEARD, c), when = table(), wait = L.SETTINGS.short.missSteps[0] * 60000, out;
-    HEARD.forEach(function (e) { when[e.id] = Math.max(when[e.id] || 0, e.at); });
-    out = L.redo(st, Object.keys(when).filter(function (r) { return topicOf(r) && !isTask(r) && (st[r].status !== 'missed' || now - when[r] >= wait); })
-      .sort(function (a, b) { return when[a] - when[b]; }), c).filter(o ? within(o).has : Boolean);
+    return dueOf(HEARD, clocks(now || Date.now()), o ? within(o).has : Boolean);
+  }
+  function dueOf(log, c, has) {
+    var L = window.Learn, st = L.states(log, c), when = table(), wait = L.SETTINGS.short.missSteps[0] * 60000, out;
+    log.forEach(function (e) { when[e.id] = Math.max(when[e.id] || 0, e.at); });
+    out = L.redo(st, Object.keys(when).filter(function (r) { return topicOf(r) && !isTask(r) && (st[r].status !== 'missed' || c.now - when[r] >= wait); })
+      .sort(function (a, b) { return when[a] - when[b]; }), c).filter(has);
     out.last = out.filter(function (r) { return st[r].lastRound; }).length;
     return out;
   }
+  // The answers to the questions of a plan so far, for the script that looks at a whole day (day.js): { list: [{ id, ok, at, repeat }], due(at) }.
+  // due(at): the questions that are due at a time from now on, as due() says it then. since(t): everything that was answered since t (ms), the
+  // oldest first.
+  function answers(o) {
+    if (!SAID) useLog();
+    var has = within(o).has, was = {}, l = HEARD.filter(function (e) { return has(e.id); });
+    return { list: l, due: function (at) { return dueOf(l, clocks(at, was), Boolean); } };
+  }
+  function since(t) { if (!SAID) useLog(); var i = RAW.length; while (i > 0 && ms(RAW[i - 1].at) >= t) i--; return RAW.slice(i); }
 
   // The link that repeats the n questions that are due, for the card "Next" of the start page and of a plan. '' when there are none.
   // In the last round before an interview most of them went well before, so they are not called open.
@@ -1289,7 +1301,7 @@
   function fix(root) { var O = window.OldLinks; if (O && O.fix) O.fix(root); }
 
   window.Ask = {
-    q: q, load: load, files: files, ready: ready, minutes: minutes, topic: topic, topicOf: topicOf, list: list, plan: plan, topics: topics, questions: questions, change: change, move: move, often: often, names: names, nameIn: nameIn, state: state, rate: rate, due: due, dueTasks: dueTasks, thin: thin, missed: missed, within: within, comes: comes, last: last, useLog: useLog,
+    q: q, load: load, files: files, ready: ready, minutes: minutes, topic: topic, topicOf: topicOf, list: list, plan: plan, topics: topics, questions: questions, change: change, move: move, often: often, names: names, nameIn: nameIn, state: state, rate: rate, due: due, dueTasks: dueTasks, answers: answers, since: since, thin: thin, missed: missed, within: within, comes: comes, last: last, useLog: useLog,
     mark: mark, unmark: unmark, reset: reset, unreset: unreset, started: started, counted: counted, saidNow: saidNow, statsNow: statsNow, itemsNow: itemsNow, setDone: setDone, href: href, fix: fix, old: old, moved: moved, shortName: shortName, areaName: areaName, capital: capital, employer: employer, keyOf: keyOf, refOf: refOf, FREQ: FREQ, repeat: repeat,
     hasChart: function (ref) { return !!chartKey(ref); }, 'case': task, cases: tasks, KINDS: KINDS, more: more, loadMore: loadMore, how: how, read: read, sourceList: sourceList, sheetRow: sheetRow
   };
