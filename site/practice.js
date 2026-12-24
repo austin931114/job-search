@@ -35,18 +35,17 @@
   }
   // Without a plan: the most asked questions of this job.
   function mockHref(o, n) { return P.href('mock.html', (o ? SP.ctx(o).slice(1) + '&' : '') + 'n=' + (n || 5), roleOf(o)); }
-  // The next step of a plan: { set, what, title, line, href, label }. null: there is no plan. After the last set of the round itself
-  // it leads to the plan page, which has the full mock interview and the sets with other questions for this job. A plan that is done
-  // offers its questions once more, mixed.
+  // The next step of a plan: { set, what, title, line, href, label }. null: there is no plan. After the sets that are enough it leads to
+  // the plan page, which has the full mock interview and the extra sets. A plan that is done offers its questions once more, mixed.
   function next(o) {
     var p = o && A().plan(o), s, n;
     if (!p || !p.sets.length) return null;
     if (!p.next) return { set: 0, what: 'again', title: 'You finished your plan', line: 'Say 5 of its questions once more, mixed.', href: mockHref(o, 5), label: 'Start the mock interview' };
-    if (p.roundDone) return { set: 0, what: 'plan', title: 'Every set of this round is done', line: 'Your plan has ' + (p.test ? 'a quick quiz on all of it' : 'a full mock interview') + ' now, and more questions for this job.', href: A().href.plan(o), label: 'Back to my plan' };
+    if (p.roundDone) return { set: 0, what: 'plan', title: p.doneName, line: 'Now ' + (p.test ? 'one quick quiz on all of it' : 'a full mock interview') + '.', href: A().href.plan(o), label: 'Back to my plan' };
     s = p.sets[p.next.set - 1]; n = s.refs.length;
-    if (p.next.what === 'learn' && !p.test) return { set: s.num, what: 'learn', title: 'Set ' + s.num + ': ' + s.title, line: 'Learn ' + many(n, 'question') + ', about ' + many(Math.max(1, s.minutes - n), 'minute') + '.', href: A().href.learn({ set: s.num, plan: o }), label: 'Start' };
+    if (p.next.what === 'learn' && !p.test) return { set: s.num, what: 'learn', title: 'Set ' + s.num + ': ' + s.title, line: many(n, 'question') + ', about ' + P.mins(s.minutes), href: A().href.learn({ set: s.num, plan: o }), label: 'Start' };
     if (p.test) return { set: s.num, what: 'quiz', title: 'Set ' + s.num + ': ' + s.title, line: 'Quick quiz, 10 questions.', href: quizHref({ set: s.num, plan: o }), label: 'Start the quick quiz' };
-    return { set: s.num, what: 'mock', title: 'Set ' + s.num + ': ' + s.title, line: 'Mock interview, ' + many(n, 'question') + '.', href: A().href.mock({ set: s.num, plan: o }), label: 'Start the mock interview' };
+    return { set: s.num, what: 'mock', title: 'Set ' + s.num + ': ' + s.title, line: 'Mock interview, ' + many(n, 'question') + ', about ' + P.mins(s.left), href: A().href.mock({ set: s.num, plan: o }), label: 'Start the mock interview' };
   }
   function card(eyebrow, title, line, href, label) {
     return '<section class="nextup"><p class="eyebrow">' + P.esc(eyebrow) + '</p><h2>' + P.esc(title) + '</h2>' + (line ? '<p>' + P.esc(line) + '</p>' : '') +

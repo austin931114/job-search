@@ -72,10 +72,10 @@ details.fold > summary { margin: 0; padding: 0; text-indent: 0; }
   }
 
   // ------------------------------------------------------------ the job, as one word: "card:<id>", "job:<id>", "mix:<name>", or
-  // "new:" for a plan without a job
+  // "new:" for a round without a job
   function nameOf(v) {
     var at = v.indexOf(':'), what = v.slice(0, at), id = v.slice(at + 1), x = what === 'card' ? SP.card(id) : what === 'job' ? M.job(id) : null;
-    if (what === 'new') return { name: 'No job yet', sub: 'You pick the topics yourself' };
+    if (what === 'new') return { name: 'No job yet', sub: 'The questions that all jobs ask most' };
     if (what === 'mix') return SP.mixOf(id) ? { name: id, sub: 'Your own plan' } : null;
     return x ? { name: x.employer || x.name, sub: x.employer ? x.title : '' } : null;
   }
@@ -89,15 +89,16 @@ details.fold > summary { margin: 0; padding: 0; text-indent: 0; }
     return plain ? out : out.concat('new:');
   }
   // Is there a round to pick? A plan you made yourself has its rounds already.
-  function hasRound(v) { return !/^(mix|new):/.test(v); }
+  function hasRound(v) { return !/^mix:/.test(v); }
   // What is chosen before a tap: the job and round of the page that the old site opened last, or a technical round in a day.
   function first() {
     var h = P.load().home || {}, j = h.job && M.job(h.job);
     return { job: j ? 'job:' + j.id : '', kind: j && h.round ? SP.kindOf(j.id, h.round) : 'tech', time: '1d' };
   }
-  // The plan that the choices make, in the shape of StudyPlan.here().
+  // The plan that the choices make, in the shape of StudyPlan.here(). Without a job it is a plan of your own with the name of the round.
   function planOf(p) {
     var at = p.job.indexOf(':'), what = p.job.slice(0, at), id = p.job.slice(at + 1), o = { kind: p.kind, time: p.time }, m, c;
+    if (what === 'new') { id = SP.freeName(SP.kind(p.kind).name); SP.saveMix({ name: id, kind: p.kind }); what = 'mix'; }
     if (what === 'mix') { m = SP.mixOf(id); c = m && m.card && SP.card(m.card); return { mix: id, time: p.time, role: (M.job(c ? c.job : (m || {}).job) || { role: P.role }).role }; }
     if (what === 'card') { o.card = id; o.job = SP.card(id).job; } else o.job = id;
     o.role = M.job(o.job).role;
@@ -127,15 +128,9 @@ details.fold > summary { margin: 0; padding: 0; text-indent: 0; }
     var c = !p.o.mix && p.o.card && SP.card(p.o.card);
     return p.o.mix ? p.o.mix : (c ? c.employer : M.job(p.o.job).name) + ', ' + p.kindName.toLowerCase();
   }
-  // The next set, or null when the sets of the round are done: a set after them, with later questions only (Ask.list), comes after
-  // the full mock interview that the plan page offers.
-  function setNow(p) {
-    var s = p.next && p.sets[p.next.set - 1], later = {};
-    A.list(p.o).forEach(function (x) { if (x.later) later[x.ref] = true; });
-    function extra(y) { return y.refs.every(function (r) { return later[r]; }); }
-    return s && s.num > 1 && !s.learned && extra(s) && !extra(p.sets[s.num - 2]) ? null : s;
-  }
-  // Where "Go on" leads: the next step of the plan. With every set done, the plan page says what comes then.
+  // The next set, or null when the sets that are enough are done: before the extra ones, the plan page offers a full mock interview.
+  function setNow(p) { return p.next && !p.roundDone ? p.sets[p.next.set - 1] : null; }
+  // Where "Go on" leads: the next step of the plan. With these sets done, the plan page says what comes then.
   function step(p) {
     var s = setNow(p);
     if (!s) return A.href.plan(p.o);
@@ -146,8 +141,8 @@ details.fold > summary { margin: 0; padding: 0; text-indent: 0; }
   // The card "Next" of the plan opened last. p: Ask.plan(). due: how many questions rated Not yet wait to be repeated.
   function next(p, due) {
     var s = setNow(p), learn = s && p.next.what === 'learn' && !p.test, say = p.test ? 'quick quiz' : 'mock interview';
-    var head = s ? 'Set ' + s.num + ': ' + s.title : p.sets.length ? 'Every set is done' : 'Your plan is empty';
-    var line = !p.sets.length ? 'Add a topic or an interview.' : !s ? 'Now a full ' + say + '.' : learn ? M.plural(s.refs.length, 'question') + ', about ' + P.mins(s.minutes) : p.test ? 'A quick quiz, 10 questions.' : 'You learned it. Now the ' + say + ', about ' + P.mins(s.refs.length) + '.';
+    var head = s ? 'Set ' + s.num + ': ' + s.title : p.sets.length ? p.doneName : 'Your plan is empty';
+    var line = !p.sets.length ? 'Add a topic or an interview.' : !s ? 'Now a full ' + say + '.' : learn ? M.plural(s.refs.length, 'question') + ', about ' + P.mins(s.minutes) : p.test ? 'A quick quiz, 10 questions.' : 'You learned it. Now the ' + say + ', about ' + P.mins(s.left) + '.';
     return '<section class="nextup"><p class="eyebrow">Next: ' + esc(title(p)) + '</p><h2>' + esc(head) + '</h2><p>' + esc(line) + '</p><div class="go"><a class="btn primary big" href="' + esc(step(p)) + '">Go on</a><a class="quiet" href="' + esc(A.href.plan(p.o)) + '">Whole plan</a></div>' +
       (due ? '<p class="again">' + repeat(due) + '</p>' : '') + '</section>';
   }
@@ -195,7 +190,6 @@ Ask.ready(function () {
   function make() {
     if (!p.job) { document.getElementById('say').textContent = 'Pick the job first.'; field.focus(); return; }
     if (also) { location.href = Ask.href.plan(also) + '&add=' + encodeURIComponent(p.job + ':' + p.kind); return; }
-    if (p.job === 'new:') { var name = SP.freeName('My plan'); SP.saveMix({ name: name, add: [], drop: [] }); p.job = 'mix:' + name; }
     location.href = Ask.href.plan(X.planOf(p));
   }
   main.addEventListener('click', function (e) {

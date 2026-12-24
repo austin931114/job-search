@@ -198,12 +198,10 @@ const refs = [...new Set(named.map(A.moved))], jobs = W.StudyMap.jobs().map((j) 
     const k = job + ' ' + kind, s = p.sets.map((x) => x.refs.join());
     if (cut[k] && cut[k].some((x, i) => s[i] !== x)) bad.push(id + ' cuts other sets than a shorter plan');
     cut[k] = s;
-    // Most asked first, apart from the questions of later rounds, which come last.
-    const l = A.list(o), f = l.filter((x) => !x.later).map((x) => x.freq);
-    if (f.some((x, i) => i && x > f[i - 1]) || l.some((x, i) => i && l[i - 1].later && !x.later)) bad.push(id + ' is not in order');
-    // later: a set without a question of the round itself. These sets come last, and a plan never has only such sets.
-    const own = new Set(l.filter((x) => !x.later).map((x) => x.ref));
-    if (p.sets.some((s, i) => s.later !== (own.size > 0 && !s.refs.some((r) => own.has(r))) || (i && p.sets[i - 1].later && !s.later)) || p.sets[0].later || p.roundDone) bad.push(id + ' has a wrong flag');
+    // The questions of other rounds come last. later marks the sets that are extra, after the ones that are enough.
+    const l = A.list(o);
+    if (l.some((x, i) => i && l[i - 1].later && !x.later)) bad.push(id + ' is not in order');
+    if (!(p.enough >= 1 && p.enough <= p.sets.length) || p.sets.some((s) => s.later !== (s.num > p.enough)) || p.roundDone) bad.push(id + ' has a wrong flag');
   })));
   check('each of the ' + plans + ' plans has sets of at most 5, no question twice, and a time that adds up', !bad.length, some(bad));
   const deep = A.plan({ job: 'aws-support', kind: 'tech', time: '1d', depth: 'deep' }), quick = A.plan({ job: 'aws-support', kind: 'tech', time: '1d' });
@@ -211,16 +209,71 @@ const refs = [...new Set(named.map(A.moved))], jobs = W.StudyMap.jobs().map((j) 
   check('a plan that names nothing is no plan', A.plan({}) === null && A.plan(null) === null && A.plan({ mix: 'none', time: '1d' }) === null && A.plan({ job: 'none', kind: 'tech', time: '1d' }) === null);
 }
 
+// ---------------------------------------------------------------- the order of a plan, its sets, their titles, and how many are enough
+{
+  const order = [], five = [], far = [], twice = [], title = [], enough = [], short = [], many = {}, of = (job, kind) => ((W.ASKED.of || {})[job] || {})[kind] || 0;
+  const area = (r) => (W.StudyMap.groupOf(A.topicOf(r)) || {}).id, about = (r) => /^(talk|hire)$/.test(area(r));
+  jobs.forEach((job) => KINDS.forEach((kind) => {
+    const o = { job, kind, time: 'all' }, id = job + ' ' + kind, p = A.plan(o), l = A.list(o), row = {}, n = {}, total = {}, place = {}, first = {}, all = {};
+    ((W.ASKED.jobs[job] || {})[kind] || []).forEach((x) => { const r = A.moved(x[0]); n[r] = (n[r] || 0) + x[1]; all[r] = (all[r] || 0) + x[1] + (x[2] || 0) / 50; });
+    l.forEach((x, i) => { place[x.ref] = i; row[x.ref] = x; const t = A.topicOf(x.ref); total[t] = (total[t] || 0) + (all[x.ref] || 0); });
+    l.forEach((x, i) => {
+      const t = A.topicOf(x.ref), before = first[t];
+      // In a topic: most reported first. Between topics: a question never waits for a topic that has fewer reports in all
+      // its questions. 50 reports on other rounds count as one.
+      if (before && (n[x.ref] || 0) > (n[before] || 0) && n[x.ref] > 1) order.push(id + ' ' + before + ' before ' + x.ref);
+      if (!before && !about(x.ref) && n[x.ref]) l.slice(0, i).forEach((y) => { if (!about(y.ref) && total[A.topicOf(y.ref)] < n[x.ref]) order.push(id + ' ' + y.ref + ' before ' + x.ref); });
+      first[t] = x.ref;
+    });
+    p.sets.forEach((s, i) => {
+      const c = {}, says = ' ' + s.title.toLowerCase().replace(/,/g, '') + ' ', w = s.title.split(' ').length;
+      s.refs.forEach((r) => { const t = A.topicOf(r); c[t] = (c[t] || 0) + 1; if (Math.abs(i - Math.floor(place[r] / 5)) > 3) far.push(id + ' ' + r); });
+      // In the first 6 sets, the other questions of a topic wait when there is something else to ask.
+      if (i < 6 && kind !== 'test' && Object.keys(c).some((t) => c[t] > (/^(stories|lp)$/.test(t) ? 3 : 2))) five.push(id + ' set ' + s.num);
+      if (w < 2 || w > 6 || !/^[A-Z]/.test(s.title) || /[\u2013\u2014+]/.test(s.title)) title.push(id + ' ' + s.num + ' ' + s.title);
+      if (s.refs.filter((r) => says.includes(' ' + A.shortName(A.topicOf(r)).toLowerCase() + ' ') || says.includes(' ' + A.areaName(area(r)).toLowerCase() + ' ')).length * 2 <= s.refs.length) title.push(id + ' ' + s.num + ' names something else: ' + s.title);
+      many[s.title] = (many[s.title] || 0) + 1;
+    });
+    // Enough: at most half of the time left (4 sets are always possible). With 50 reports on a round to go by, no set after them holds a
+    // question that such a report names, unless the time ends there. An online test has too few reports, or reports on the test itself.
+    ['1h', '4h', '1d', '2d', 'all'].forEach((time) => {
+      const q = A.plan({ job, kind, time }), half = Math.max(4, Math.ceil(q.sets.length / 2)), rest = [].concat(...q.sets.slice(q.enough).map((s) => s.refs));
+      if (time !== 'all' && q.enough > half) enough.push(id + ' ' + time + ' ' + q.enough + ' of ' + q.sets.length);
+      if (kind !== 'test' && of(job, kind) >= 50 && (time === 'all' || q.enough < half) && rest.some((r) => n[r])) enough.push(id + ' ' + time + ' leaves out ' + rest.filter((r) => n[r])[0]);
+      if (time === '1h' && q.enough !== q.sets.length) short.push(id);
+    });
+  }));
+  check('the most reported questions come first: in a topic, and between topics', !order.length, some(order));
+  check('one topic does not fill a set: at most 2 of its questions, or 3 stories', !five.length, some(five));
+  check('no question moves more than 3 sets from its place in the list', !far.length, some(far));
+  check('a title has 2 to 6 words, and names what most questions of its set are about', !title.length, some(title));
+  check('titles tell sets apart: ' + Object.keys(many).length + ' different ones', Object.keys(many).length > 1500);
+  check('a plan says how many of its sets are enough', !enough.length, some(enough));
+  check('a plan of 1 hour has nothing extra', !short.length, some(short));
+  const day = A.plan({ job: 'aws-support', kind: 'tech', time: '1d' }), two = A.plan({ job: 'aws-support', kind: 'tech', time: '2d' });
+  check('1 day is 6 hours of sets and 3 are enough, 2 days are 11 and 5 and a half', day.minutes === 360 && day.enough * 15 === 180 && two.minutes === 660 && two.enough * 15 === 330, [day.minutes, day.enough, two.minutes, two.enough].join());
+  // The first set of a technical round, for a person with one day: the question that the most reports name is in it, and it has 3 topics or more.
+  const start = ['aws-support', 'ai-eng', 'swe', 'support', 'data-analyst', 'data-eng', 'solutions', 'devops'].filter((job) => {
+    const s = A.plan({ job, kind: 'tech', time: '1d' }).sets[0].refs, rows = W.ASKED.jobs[job].tech.filter((x) => !about(x[0])).sort((a, b) => b[1] - a[1]);
+    return s.indexOf(A.moved(rows[0][0])) < 0 || new Set(s.map(A.topicOf)).size < 3;
+  });
+  check('a technical round starts with what is asked most, from 3 topics or more', !start.length, start.join());
+}
+
 // ---------------------------------------------------------------- employer cards and mixes
 {
   const ids = (W.CARDS || []).map((c) => c.id), bad = [];
+  let more = 0;
   ids.filter((x, i) => i % Math.ceil(ids.length / 6) === 0).forEach((id) => {
     const w = open('?card=' + id + '&kind=tech&time=1d'), p = w.Ask.plan(w.StudyPlan.here());
     if (!w.on || !p || !p.sets.length || p.o.card !== id || p.sets.some((s) => s.refs.length > 5)) { bad.push(id); return; }
-    const from = w.StudyPlan.ranked(p.o.job, 'tech', w.StudyPlan.cardText(id)).from, l = w.Ask.list(p.o).filter((x) => !x.later);
-    if (l.some((x, i) => i && x.freq === l[i - 1].freq && from[w.Ask.topicOf(x.ref)] === 'card' && from[w.Ask.topicOf(l[i - 1].ref)] !== 'card')) bad.push(id + ' order');
+    // The questions of its topics stand earlier than in the plan of the job without the card.
+    const from = w.StudyPlan.ranked(p.o.job, 'tech', w.StudyPlan.cardText(id)).from, at = (x) => { const l = w.Ask.list(x).filter((y) => !y.later).slice(0, 60), mine = l.filter((y) => from[w.Ask.topicOf(y.ref)] === 'card'); return mine.length; };
+    const with1 = at(p.o), without = at({ job: p.o.job, kind: 'tech' }), named = Object.keys(from).some((t) => from[t] === 'card');
+    if (named && with1 < without) bad.push(id + ' ' + with1 + ' of 60, without the card ' + without);
+    if (named && with1 > without) more++;
   });
-  check('the plan for an employer card puts its topics first', ids.length > 50 && !bad.length, some(bad));
+  check('the plan for an employer card has more questions on its topics', ids.length > 50 && !bad.length && more > 2, more + '; ' + some(bad));
   const box = {}, w = open('?mix=both&time=2d', box);
   w.Prep.update((s) => { s.mixes = { both: { job: 'support', kind: 'tech', also: [], add: ['excel', 'sql'], drop: ['dns'] } }; });
   const p = w.Ask.plan({ mix: 'both', time: '2d' }), all = [].concat(...p.sets.map((s) => s.refs)), early = all.slice(0, 60).map(w.Ask.topicOf);

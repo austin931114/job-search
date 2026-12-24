@@ -228,10 +228,10 @@ same('a day', [X.day(P.today()), X.day('2026-03-04 10:00')], ['Today', 'Mar 4'])
 {
   const box = { local: {}, session: {} }, w = open('practice.html?' + PLAN + '&role=support', box).w, S = w.Practice, Q = w.Ask, sets = Q.plan(o).sets;
   const a = S.next(o);
-  check('first learn set 1', a.set === 1 && a.what === 'learn' && /^learn\.html\?set=1&job=aws-support/.test(a.href), JSON.stringify(a));
+  check('first learn set 1, with the time that the plan page shows for the set', a.set === 1 && a.what === 'learn' && /^learn\.html\?set=1&job=aws-support/.test(a.href) && a.line === '5 questions, about 15 min' && sets[0].minutes === 15, JSON.stringify(a));
   sets[0].refs.forEach((r) => Q.rate(r, 'got'));
   const b = S.next(o);
-  check('then its mock interview', b.set === 1 && b.what === 'mock' && /^mock\.html\?set=1&/.test(b.href), JSON.stringify(b));
+  check('then its mock interview, with the time that is left of the set', b.set === 1 && b.what === 'mock' && /^mock\.html\?set=1&/.test(b.href) && b.line === 'Mock interview, 5 questions, about 5 min', JSON.stringify(b));
   Q.mark(o, 1, 'mocked');
   const c = S.next(o);
   check('then set 2', c.set === 2 && c.what === 'learn', JSON.stringify(c));
@@ -247,7 +247,7 @@ same('a day', [X.day(P.today()), X.day('2026-03-04 10:00')], ['Today', 'Mar 4'])
   const call = Object.assign({}, o, { kind: 'recruiter' });
   Q.plan(call).sets.filter((s) => !s.later).forEach((s) => Q.mark(call, s.num, 'mocked'));
   const g = S.next(call);
-  check('after the last set of the round: back to the plan', g.what === 'plan' && g.label === 'Back to my plan' && /^plan\.html\?job=aws-support&kind=recruiter/.test(g.href), JSON.stringify(g));
+  check('after the sets that are enough: back to the plan', g.what === 'plan' && g.title === 'Your ' + Q.plan(call).enough + ' sets are done' && g.label === 'Back to my plan' && /^plan\.html\?job=aws-support&kind=recruiter/.test(g.href), JSON.stringify(g));
   same('no plan, no next step', S.next(null), null);
 }
 

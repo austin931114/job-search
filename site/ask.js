@@ -1,5 +1,5 @@
 // The question engine: window.Ask. The unit is one interview question with its answer. learn.html, mock.html, plan.html,
-// practice.html and topics.html draw their pages from it. It holds no texts of its own:
+// practice.html and topics.html draw their pages from it. It holds no texts of its own, only short names for the titles of sets:
 //   the answers    the topics and patterns of data/interview/ and the sections of data/guide/, found through data/subjects.js
 //   how often      data/asked.js, and where in data/asked-src.js (tools/build-asked.mjs makes both from the reports in
 //                  research_notes/Asked questions by job)
@@ -475,13 +475,37 @@
   // follow, then the rest of its topics, then the questions of the job families next to it. They have later: true.
   var NEAR = { 'it-gov': 'support aws-support', 'dc-tech': 'dc-capacity support', gtm: 'bizops fde', controls: 'pm dc-capacity implementation', pm: 'controls implementation', procure: 'logistics ie dc-capacity pm bizops', logistics: 'procure ie dc-capacity pm bizops', ie: 'logistics procure dc-capacity pm bizops', 'dc-capacity': 'pm procure ie bizops', calls: 'support implementation' };
   var FULL = 220, LATER = { recruiter: ['final', 'tech', 'test'], test: ['tech', 'final', 'recruiter'], tech: ['final', 'test', 'recruiter'], final: ['tech', 'recruiter', 'test'] };
+  // The order. A question is worth its reports for the round. 50 reports on the job's other rounds count as one (OTHER).
+  // The most reported questions alone are a bad start, because five of them can be puzzles. So:
+  //   HELP    One answer helps with the next one of its topic. A question is worth a part of the reports on the rest of its topic too,
+  //           and takes as much from the next one. SQL then comes early when many reports name it, each with another query.
+  //   ABOUT   Every job has reports on questions about you. In a test or a technical round they count half, unless a study sheet of the
+  //           round names their topic.
+  // The topics that an employer card names count double.
+  var HELP = 0.4, OTHER = 0.02, ABOUT = /^(talk|hire)$/, STORIES = /^(stories|lp)$/;
+  function areaIn(id) { return (M().groupOf(id) || {}).id || ''; }
+  function worth(rows, r, kind) {
+    var by = table(), sheet = table(), skill = kind === 'tech' || kind === 'test';
+    r.more.concat(r.less).forEach(function (id) { sheet[id] = true; });
+    rows.forEach(function (x) {
+      var t = topicOf(x[0]);
+      x.w = (x[1] * (skill && !sheet[t] && ABOUT.test(areaIn(t)) ? 0.5 : 1) + x[3] * OTHER) * (r.from[t] === 'card' ? 2 : 1);
+      (by[t] = by[t] || []).push(x);
+    });
+    Object.keys(by).forEach(function (t) {
+      // A story doesn't help with another story: each needs its own.
+      var help = STORIES.test(t) ? 0 : HELP, l = sorted(by[t], function (a, b) { return b.w - a.w; }), rest = 0, i;
+      for (i = l.length - 1; i >= 0; i--) { l[i].v = Math.pow(1 - help, i) * (l[i].w + help * rest); rest += l[i].w; }
+    });
+    return sorted(rows, function (a, b) { return b.v - a.v; });
+  }
   // The part of a list that a job family and a kind of round give. text: the employer card's text, when there is one.
   function famList(fam, kind, text) {
     var seen = {}, out = [], r = SP().ranked(fam, kind, text), ids = r.more.concat(r.less), later = false;
     // A list has each question once, also when two answers go with the same words, such as "Tell me about yourself."
-    function add(ref, n, freq) {
+    function add(ref, n, freq, v, hit) {
       ref = moved(ref);
-      var x = { ref: ref, n: n, freq: freq }, says = 'says ' + (asked(ref).ask || ref);
+      var x = { ref: ref, n: n, freq: freq, v: v || 0, hit: !!hit }, says = 'says ' + (asked(ref).ask || ref);
       if (own(seen, ref) || own(seen, says) || !topicOf(ref)) return;
       if (later) x.later = true;
       seen[ref] = seen[says] = true; out.push(x);
@@ -492,10 +516,8 @@
       function some(l) { return l.length; }
       while (left.some(some)) left = left.map(function (l) { l.slice(0, 2).forEach(function (ref) { add(ref, 0, 0); }); return l.slice(2); });
     }
-    reported(fam, kind).forEach(function (x) { add(x[0], x[1] || x[3], x[2]); });
+    worth(reported(fam, kind), r, kind).forEach(function (x) { add(x[0], x[1] || x[3], x[2], x.v, x[1]); });
     core(r.more); core(r.less);
-    // An employer card: the questions of its topics come first among the questions asked as often.
-    if (text) out = sorted(out, function (a, b) { return b.freq - a.freq || (r.from[topicOf(b.ref)] === 'card') - (r.from[topicOf(a.ref)] === 'card'); });
     if (out.length >= FULL) return out;
     later = true;
     function round(f, k) {
@@ -507,8 +529,15 @@
     split(NEAR[fam]).forEach(function (f) { if (out.length < FULL) [kind, 'tech'].forEach(function (k) { round(f, k); }); });
     return out.slice(0, FULL);
   }
+  // No job yet: what is asked in this round in all jobs, each job with about the same weight, and less when it has few reports.
+  function anyJob(kind) {
+    var n = table(), part = table(), A = window.ASKED || {};
+    Object.keys(A.jobs || {}).forEach(function (f) { reported(f, kind).forEach(function (x) { var r = moved(x[0]); if (x[1] && topicOf(r)) { n[r] = (n[r] || 0) + x[1]; part[r] = (part[r] || 0) + x[1] / (A.of[f][kind] + 20); } }); });
+    return worth(Object.keys(n).map(function (r) { return [r, part[r], best(r), 0]; }), { more: [], less: [], from: {} }, kind).slice(0, FULL).map(function (x) { return { ref: x[0], n: n[x[0]], freq: x[2], v: x.v, hit: true }; });
+  }
   function textOf(id) { return id ? SP().cardText(id) : null; }
-  // list(o): [{ ref, n, freq, later }], most asked first. o: { job, card or mix, kind }.
+  // list(o): [{ ref, n, freq, later, v, hit }], the ones worth most first. v: what it is worth in the order, 0 in a mix. hit: a report on
+  // this round names it. o: { job, card or mix, kind }.
   function list(o) {
     var id = (o.mix ? 'mix:' + o.mix + JSON.stringify(mixOf(o.mix)) : key(o)) + ' ' + Object.keys(window.CARD || {}).length, L = index().lists;
     if (!L[id]) { L[id] = makeList(o); LAST = { o: null, by: null }; }
@@ -522,11 +551,11 @@
     c = m.card && SP().card(m.card); fam = c ? c.job : m.job;
     // The lists of a mix take turns, so that each interview and each topic added by hand gets its share of a short plan. The questions
     // of other rounds come after those of every list.
-    lists = [fam ? famList(fam, m.kind || 'tech', textOf(m.card)) : []].concat(SP().alsoOf(m).map(function (a) { return famList(a.job.id, a.kind.id, a.text); }),
+    lists = [fam ? famList(fam, m.kind || 'tech', textOf(m.card)) : m.kind ? anyJob(m.kind) : []].concat(SP().alsoOf(m).map(function (a) { return famList(a.job.id, a.kind.id, a.text); }),
       [flat(uniq((m.add || []).map(movedTopic)).map(topic).filter(Boolean).map(function (t) { return t.core.map(function (r) { return { ref: r, n: asked(r).n, freq: best(r) }; }); }))]);
     lists = lists.map(function (l) { return l.filter(function (x) { if (drop[topicOf(x.ref)]) return false; var y = own(by, x.ref) ? by[x.ref] : null; if (!y || (y.later && !x.later) || (!y.later === !x.later && (y.freq < x.freq || (y.freq === x.freq && y.n < x.n)))) by[x.ref] = x; return true; }).map(function (x) { return x.ref; }); });
     function part(later) { return SP().turns(lists.map(function (l) { return l.filter(function (r) { return !by[r].later === !later; }); })); }
-    return part(false).concat(part(true)).map(function (r) { return by[r]; });
+    return part(false).concat(part(true)).map(function (r) { by[r].v = 0; return by[r]; });
   }
   // How often a question was reported: for the plan o, or for the one in the address, or in all reports.
   // The last plan is kept by ref (LAST), and so is the one in the address (HERE), because a page asks for many questions in a row.
@@ -538,59 +567,107 @@
   }
 
   // ------------------------------------------------------------ the plan
+  // ROOM: the minutes of study that the time left gives. The sets fill it, but half of it is enough (see setsOf).
   var SIZE = 5, ROOM = { '1h': 50, '4h': 200, '1d': 360, '2d': 660 }, LEARN = { quick: 2, deep: 5 }, SAY = 1;
-  // The list in sets of 5, in order. Questions of one topic go into the same set when that moves them by at most one set. The
-  // sets depend on nothing else, so they are the same for every time left, on every day, and after every rating.
-  function cut(refs) {
-    var home = {}, left = refs.slice(), out = [];
-    refs.forEach(function (r, i) { home[r] = Math.floor(i / SIZE); });
+  // The list in sets of 5, in order. A set has at most 2 questions of one topic, but one of a topic about you, and 3 stories. A question
+  // comes one set earlier when it is worth nearly as much as the next one and its area is in the set already. The sets depend on nothing
+  // else, so they are the same for every time left, on every day, and after every rating.
+  function most(x) { return STORIES.test(x.topic) ? 3 : ABOUT.test(x.area) ? 1 : 2; }
+  function cut(l) {
+    var left = l.map(function (x, i) { var t = topicOf(x.ref); return { ref: x.ref, v: x.v, later: x.later, topic: t, area: areaIn(t), home: Math.floor(i / SIZE) }; }), out = [], set, free, x;
+    function fits(y) { return y.home <= out.length + 1 && y.v * 2 >= left[0].v && set.filter(function (z) { return z.topic === y.topic; }).length < most(y); }
+    function near(y) { return y.later === x.later && y.v * 1.25 >= x.v && set.some(function (z) { return z.area === y.area; }); }
     while (left.length) {
-      var at = out.length, near = left.slice(0, 2 * SIZE), set = near.filter(function (r) { return home[r] < at; });
-      while (set.length < SIZE && set.length < left.length) {
-        var free = near.filter(function (r) { return set.indexOf(r) < 0 && home[r] <= at + 1; }), have = set.map(topicOf);
-        set.push(free.filter(function (r) { return have.indexOf(topicOf(r)) >= 0; })[0] || free[0]);
+      set = [];
+      while (set.length < SIZE && left.length) {
+        free = left.filter(fits); x = free[0] || left[0];
+        if (x.home >= out.length) x = free.filter(near)[0] || x;
+        set.push(x); left.splice(left.indexOf(x), 1);
       }
-      left = left.filter(function (r) { return set.indexOf(r) < 0; });
-      out.push(grouped(set));
+      out.push(grouped(set.map(function (y) { return y.ref; })));
     }
     return out;
   }
-  // The sets of a list, cut once. l.own: how many of them hold a question of the round itself.
-  function setsOf(l) {
+  // The sets of a list, cut once. l.own: how many of them hold a question of the round itself. l.need: how many are enough when there is
+  // time for all. With reports enough to go by, the sets after the last reported question are extra. An online test and a mix need their
+  // own sets.
+  var PROOF = 50;
+  function setsOf(l, of) {
     if (l.sets) return l.sets;
-    var later = table(), own = 0, sets = cut(l.map(function (x) { if (x.later) later[x.ref] = true; return x.ref; }));
-    sets.forEach(function (refs, i) { if (refs.some(function (r) { return !later[r]; })) own = i + 1; });
+    var row = table(), own = 0, need = 0, sets = cut(l);
+    l.forEach(function (x) { row[x.ref] = x; });
+    sets.forEach(function (refs, i) { if (refs.some(function (r) { return !row[r].later; })) own = i + 1; if (refs.some(function (r) { return row[r].hit; })) need = i + 1; });
     Object.defineProperty(l, 'own', { value: own });
+    Object.defineProperty(l, 'need', { value: of >= PROOF && need ? need : own });
     Object.defineProperty(l, 'sets', { value: sets });
     return sets;
   }
   function grouped(set) { var ids = uniq(set.map(topicOf)); return sorted(set, function (a, b) { return ids.indexOf(topicOf(a)) - ids.indexOf(topicOf(b)); }); }
+  // Short names of the topics and of the areas, for the titles of sets. A topic that is not here has its name up to the first comma.
+  var NAMES = {
+    recruiter: 'your background', why: 'why this job', project: 'your project', stories: 'stories', lp: 'leadership principles', leader: 'senior leaders', limit: 'deep questions', 'tech-talk': 'technical talks', 'ai-tools': 'AI tools', 'code-ai': 'AI coding', worktools: 'new tools', takehome: 'take-home work', 'takehome-data': 'data take-home', tests: 'online tests', questions: 'your questions', offer: 'offers', practice: 'weaknesses', 'rounds-support': 'support interviews', 'rounds-devops': 'DevOps interviews', 'rounds-solutions': 'solutions interviews', 'rounds-fde': 'forward deployed interviews', 'rounds-similar': 'related jobs', 'rounds-data': 'analytics interviews', 'rounds-pm': 'program manager interviews', 'rounds-analyst': 'analyst interviews', 'rounds-ai': 'AI engineer interviews', 'rounds-revops': 'sales interviews', 'rounds-dc': 'data center interviews', 'rounds-it': 'county IT interviews',
+    'hire-intro': 'introduction', 'hire-manager': 'why this job', 'hire-leaving': 'why you left', 'hire-fit': 'changing fields', 'hire-auth': 'work authorization', 'hire-agency': 'staffing agencies', 'hire-rtr': 'agency submissions', 'hire-pay': 'pay', 'hire-offer': 'comparing offers', 'hire-checks': 'after the offer', 'hire-follow': 'thank-you notes', 'hire-mandarin': 'Mandarin',
+    'oa-start': 'test setup', 'oa-code': 'HackerRank', 'oa-code-other': 'other code tests', 'oa-speed': 'speed tests', 'oa-self': 'work style tests', 'oa-video': 'recorded video', 'oa-ai': 'AI rules', 'oa-gov': 'county tests',
+    roleplay: 'role play', reply: 'customer updates', writing: 'written answers', angry: 'angry customers', advise: 'saying no', explain: 'simple explanations', training: 'customer training', discovery: 'customer needs', demo: 'the demo', objections: 'objections', pilot: 'customer trials', onboarding: 'onboarding', 'tam-account': 'keeping customers', renewals: 'renewals', vague: 'vague problems', products: 'employer products',
+    patterns: 'tricky faults', method: 'troubleshooting', incident: 'incidents', postmortem: 'incident reviews', risk: 'hard decisions', ready: 'risk checks', survive: 'disaster recovery',
+    'net-short': 'networking', open: 'opening websites', ip: 'IP addresses', tcp: 'TCP', dns: 'DNS', 'dns-aws': 'Route 53', tls: 'TLS', http: 'HTTP', lb: 'load balancers', vpc: 'VPC', firewalls: 'security groups', endpoints: 'VPC endpoints', hybrid: 'VPNs', cdn: 'CloudFront', 'net-run': 'container networks', 'net-tools': 'network commands',
+    'linux-short': 'Linux', boot: 'Linux boot', process: 'processes', disk: 'full disks', load: 'memory', 'linux-inside': 'inside Linux', 'linux-net': 'Linux networking', 'linux-logs': 'logs', 'linux-in': 'instance access', os: 'slow servers', windows: 'Windows servers', patch: 'patches', 'it-desk': 'PC problems', 'it-analyst': 'county applications',
+    browser: 'browsers', frontend: 'frontend', api: 'APIs', django: 'Django', 'api-fault': 'API faults', apigw: 'API Gateway', signin: 'sign-in', cognito: 'Cognito', 'access-life': 'user access', websec: 'web security', vuln: 'vulnerabilities', mobile: 'mobile apps', 'proxy-debug': 'proxy debugging', hosting: 'web hosting',
+    'aws-core': 'AWS services', lambda: 'Lambda', 'lambda-ship': 'Lambda releases', messages: 'queues', dynamo: 'DynamoDB', iam: 'IAM', watch: 'CloudWatch', compute: 'Auto Scaling', 'cloud-cost': 'cloud cost', 'aws-news': 'AWS news', azure: 'Azure', gcp: 'Google Cloud', objstore: 'object storage',
+    deploy: 'deployment', release: 'releases', 'deploy-cases': 'deployment cases', docker: 'Docker', k8s: 'Kubernetes', 'k8s-bad': 'failing Pods', 'k8s-self': 'running Kubernetes', 'ecs-eks': 'ECS', pipeline: 'build pipelines', ci: 'build machines', git: 'Git', terraform: 'Terraform', cfn: 'CloudFormation', monitoring: 'monitoring', otel: 'OpenTelemetry', 'why-that': 'your choices',
+    sql: 'SQL', 'sql-more': 'harder SQL', 'db-slow': 'slow queries', 'db-locks': 'database locks', 'db-connect': 'database connections', 'db-copies': 'database copies', 'db-change': 'table changes', 'db-release': 'data fixes', 'db-choose': 'database types', 'db-server': 'database servers', 'db-products': 'NoSQL', distsql: 'distributed SQL',
+    reconcile: 'wrong numbers', model: 'data models', 'model-worked': 'data model cases', metrics: 'metrics', dbt: 'dbt', quality: 'data quality', events: 'event tracking', pipes: 'data pipelines', 'legacy-move': 'old systems', stream: 'Spark', hadoop: 'Hadoop', warehouse: 'data warehouses', 'snowflake-more': 'Snowflake', powerbi: 'Power BI', looker: 'Tableau', 'bi-other': 'other BI tools', dash: 'dashboards', excel: 'Excel', stats: 'A/B tests', 'stats-basics': 'statistics', 'time-to-event': 'cohorts', bizcase: 'business cases', 'case-worth': 'payback cases',
+    rag: 'RAG', agents: 'agents', 'mcp-build': 'MCP servers', aieval: 'testing AI', 'ai-live': 'live AI', aicost: 'AI cost', ml: 'language models', 'ml-basics': 'machine learning', aidata: 'data for AI', 'ai-biz': 'AI use cases',
+    'code-data': 'messy data', 'code-build': 'small programs', 'code-puzzle': 'code puzzles', 'python-deep': 'Python', 'code-sre': 'SRE code', 'code-read': 'reading code', langs: 'programming languages', scripts: 'scripts',
+    'design-how': 'design questions', 'design-defend': 'design changes', 'design-ask': 'design reasons', 'design-connect': 'connecting systems', ipaas: 'integration platforms', 'design-blocks': 'rate limits', 'design-backend': 'backend design', 'design-access': 'customer access', 'design-cloud': 'app uptime', 'design-live': 'going live', 'design-infra': 'infrastructure design',
+    plan: 'project schedules', 'pm-risk': 'project risk', 'pm-people': 'stakeholders', 'pm-intake': 'priorities', 'pm-budget': 'project budgets', 'pm-agile': 'Agile', vendors: 'vendors', p6: 'Primavera P6', 'pm-tools': 'tracking tools', changes: 'change orders', delay: 'delays', capex: 'capex', procore: 'Procore', 'pm-sysdesign': 'system design', 'pm-forecast': 'cost forecasts', 'pm-commissioning': 'commissioning', 'pm-techbasics': 'technical basics', 'program-sense': 'program plans', 'pm-implement': 'go-live', 'pm-capital': 'capital projects',
+    'dc-basics': 'data centers', 'dc-build': 'data center construction', 'dc-power': 'power and cooling', 'dc-capacity': 'capacity planning', 'dc-data': 'facility data', 'dc-supply': 'lead times', hw: 'server hardware', 'hw-diag': 'hardware faults', gpu: 'GPU clusters', 'hw-safety': 'rack safety', fab: 'chip fabs',
+    negotiate: 'negotiation', bids: 'construction bids', qmsr: 'supplier controls', mrp: 'MRP', freight: 'freight costs', 'dc-forecast': 'delivery forecasts', ie: 'industrial engineering', 'sc-case': 'supply chain cases', demand: 'demand forecasts', 'ship-data': 'shipment data', 'last-mile': 'last-mile delivery', 'trade-risk': 'supplier risk',
+    salesops: 'sales forecasts', 'crm-data': 'CRM data', 'crm-admin': 'CRM setup', routing: 'lead routing', 'ops-case': 'sales operations', 'gtm-build': 'lead tools', attribution: 'attribution', 'growth-ops': 'contract awards', payments: 'payment networks', credit: 'credit risk', 'id-fraud': 'identity fraud', 'fraud-score': 'fraud scores', health: 'healthcare data', 'hc-exchange': 'health records', 'hc-payment': 'Medicare claims', 'hc-plans': 'health plans', 'hr-data': 'HR data', adtech: 'ad tech', gov: 'public sector data', 'audit-controls': 'audits', 'fin-records': 'message records', 'sec-frameworks': 'security frameworks', 'privacy-laws': 'privacy laws',
+    'ind-how': 'the industry', 'ind-fin': 'fintech', 'ind-dc': 'cloud and chips', 'ind-health': 'healthcare', 'ind-saas': 'B2B SaaS', 'ind-gov': 'public sector', 'ind-sec': 'security', 'ind-ad': 'ad fees', 'ind-build': 'construction', 'ind-voice': 'voice agents', 'ind-human': 'human services', 'ind-grants': 'grants', 'ind-fedbuy': 'federal buying', 'ind-crypto': 'crypto', 'ind-market': 'order books', 'ind-tax': 'sales tax', 'ind-retail': 'retail data', 'ind-commerce': 'ecommerce', 'ind-xslt': 'XSLT', 'ind-ctv': 'connected TV'
+  }, AREAS = { talk: 'interview', hire: 'first call', screens: 'online test', customer: 'customer', trouble: 'troubleshooting', net: 'networking', linux: 'Linux', web: 'web', aws: 'AWS', ship: 'deployment', db: 'database', data: 'data', ai: 'AI', code: 'coding', design: 'system design', pm: 'project', dc: 'data center', buying: 'buying', biz: 'business', industry: 'industry', market: 'market' };
+  function shortName(id) { var x = M().subject(id).name.split(': '); return at(NAMES, id) || (x[0] === 'Employer market' ? x[1] + ' market' : x[0].split(/, | \(/)[0]); }
+  function areaName(area) { return at(AREAS, area) || 'other'; }
+  function joined(l) { var s = l.join(l.length === 2 && !/ and /.test(l.join()) ? ' and ' : ', '); return s.charAt(0).toUpperCase() + s.slice(1); }
+  // The title of a set names more than half of its questions, in 2 to 6 words: up to 3 of its topics, the ones with most questions first,
+  // or else its areas.
   function setTitle(refs) {
-    var n = {}; refs.forEach(function (r) { var t = topicOf(r); n[t] = (n[t] || 0) + 1; });
-    var ids = sorted(uniq(refs.map(topicOf)), function (a, b) { return n[b] - n[a]; });
-    // The name of a topic up to its colon. "and" joins two plain names, "+" two names that hold an "and" or a comma.
-    var names = uniq(ids.map(function (id) { var x = M().subject(id).name.split(': '); return x[0] === 'Employer market' ? x[1] : x[0]; })).slice(0, 2);
-    return names.join(/,| and /.test(names.join(' ')) ? ' + ' : ' and ');
+    function title(of, name, end) {
+      var n = table(), says = refs.map(function (r) { return name(of(r)); }), all;
+      says.forEach(function (x) { n[x] = (n[x] || 0) + 1; });
+      all = sorted(uniq(says), function (a, b) { return n[b] - n[a]; });
+      function find(from, names, had) {
+        var one = names.length === 1 && names[0].indexOf(' ') < 0, text = joined(names) + (end || one ? ' questions' : ''), i, found = '';
+        if (had * 2 > refs.length && split(text).length <= 6 && (end || !one || all.length === 1)) return text;
+        for (i = from; names.length < 3 && i < all.length && !found; i++) found = find(i + 1, names.concat(all[i]), had + n[all[i]]);
+        return found;
+      }
+      return find(0, [], 0);
+    }
+    return title(topicOf, shortName) || title(function (r) { return areaIn(topicOf(r)); }, areaName, true) || 'Mixed questions';
   }
   function depth() { return P().load().studyMode === 'deep' ? 'deep' : 'quick'; }
   // plan(o): o is what StudyPlan.here() gives, or the same made by hand: { job, card or mix, kind, time }.
-  // A round with few questions doesn't fill a long plan. Its last sets then hold only questions of other rounds: later is true on
-  // these. roundDone: every set of the round itself is done and none of the later ones is begun, or every set is done.
+  // enough: how many of the sets are enough for the time left. The others are extra: later is true on these. roundDone: the sets that are
+  // enough are done and none of the extra ones is begun, or every set is done. doneName: what a screen says then.
+  // minutes of a set: learn its questions, then say them in a mock interview. left: what of it is still to do.
   function plan(o) {
     if (!o || (o.mix && !mixOf(o.mix)) || (!o.mix && !o.card && !o.job)) return null;
     var T = SP().time(o.time) || SP().time('1d'), mix = o.mix && mixOf(o.mix), deep = o.depth === 'deep' || o.depth === 'quick' ? o.depth : depth(), K = SP().kind(mix ? mix.kind : o.kind) || SP().kind('tech'), c = !mix && o.card && SP().card(o.card), J = M().job(c ? c.job : o.job);
     if (!mix && !J) return null;
-    var room = ROOM[T.id] || 0, each = LEARN[deep] + SAY, l = list(o), all = setsOf(l), done = ticks(o), sets = [], used = 0;
+    var room = ROOM[T.id] || 0, each = LEARN[deep] + SAY, l = list(o), all = setsOf(l, mix || K.id === 'test' ? 0 : at(at((window.ASKED || {}).of, J.id), K.id)), done = ticks(o), sets = [], used = 0, enough;
     all.some(function (refs, i) {
       if (room && sets.length && used + refs.length * each > room) return true;
       used += refs.length * each;
       var learned = refs.every(function (r) { return done['l:' + r] || state(r) === 'got'; }), mocked = refs.every(function (r) { return done['m:' + r]; });
-      sets.push({ num: sets.length + 1, key: 'set:' + refs.join('+'), title: setTitle(refs), refs: refs, minutes: refs.length * each, learned: learned, mocked: mocked, done: learned && mocked, later: l.own > 0 && i >= l.own });
+      sets.push({ num: sets.length + 1, key: 'set:' + refs.join('+'), title: setTitle(refs), refs: refs, minutes: refs.length * each, left: refs.length * (learned ? mocked ? 0 : SAY : each), learned: learned, mocked: mocked, done: learned && mocked });
       return false;
     });
+    enough = Math.min(sets.length, l.need || sets.length, room ? Math.max(4, Math.ceil(sets.length / 2)) : sets.length);
+    sets.forEach(function (s) { s.later = s.num > enough; });
     var refs = flat(sets.map(function (s) { return s.refs; })), now = sets.filter(function (s) { return !s.done; })[0];
     return { o: o, name: mix ? o.mix : c ? c.employer + ': ' + c.title : J.name, kind: K.id, kindName: K.name, when: T.name, at: SP().interviewAt(o), depth: deep, test: K.id === 'test',
-      count: refs.length, doneCount: refs.filter(function (r) { return state(r) === 'got'; }).length, minutes: used, sets: sets, setsDone: sets.filter(function (s) { return s.done; }).length,
+      count: refs.length, enough: enough, doneName: 'Your ' + (enough > 1 ? enough + ' sets are' : 'set is') + ' done', doneCount: refs.filter(function (r) { return state(r) === 'got'; }).length, minutes: used, sets: sets, setsDone: sets.filter(function (s) { return s.done; }).length,
       next: now ? { set: now.num, what: now.learned ? 'mock' : 'learn' } : null, roundDone: !!sets.length && (!now || (now.later && !now.learned && !sets[now.num - 2].later)), left: flat(all.slice(sets.length)) };
   }
   // The two steps of a set are ticked question by question, in the storage of plan.js (state.planDone), so a tick stays with its
@@ -706,7 +783,7 @@
 
   window.Ask = {
     q: q, load: load, files: files, ready: ready, topic: topic, topicOf: topicOf, list: list, plan: plan, state: state, rate: rate, due: due, last: last, useLog: useLog,
-    mark: mark, unmark: unmark, setDone: setDone, href: href, fix: fix, old: old, moved: moved, keyOf: keyOf, refOf: refOf, FREQ: FREQ,
+    mark: mark, unmark: unmark, setDone: setDone, href: href, fix: fix, old: old, moved: moved, shortName: shortName, areaName: areaName, keyOf: keyOf, refOf: refOf, FREQ: FREQ,
     'case': task, cases: tasks, KINDS: KINDS, more: more, loadMore: loadMore, how: how
   };
 })();
