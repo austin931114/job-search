@@ -6,7 +6,7 @@ How to use a card (15 minutes): read its header and "The 15-minute version", the
 
 Site links and each card's list of missing topics were checked against the study site again on the evening of 2026-12-23, after it gained its gap topics that day. A subject added since then may cover a topic still listed as missing.
 
-Cards: 43 of 43 jobs (42 employers).
+Cards: 44 of 44 jobs (43 employers).
 
 | Score | Employer and role | Evidence | Process in one line | Biggest risk |
 |---|---|---|---|---|
@@ -53,6 +53,7 @@ Cards: 43 of 43 jobs (42 employers).
 | 3.1 | [Penn Foster Group, Client Success Manager, Veterinary Vertical](penn-foster-group-client-success-manager-veterinary.md) (#179) | Weak | likely a recruiter screen, the hiring manager (probably a client success leader or the Director of Strategic Accounts), a second leader or panel, maybe a presentation such as a mock business review; every video interview is recorded; about 3 to 4 rounds; a 2025 product loop ran 4 interviews over about 6 weeks. | pay is not posted, so the $80,000 floor cannot be checked until the recruiter screen, and the job is scored on renewals, net revenue retention and forecasts, which your CV does not show. |
 | 3.1 | [Shift5, Revenue Operations Specialist](shift5-revenue-operations-specialist.md) (#175) | Weak | not published; search summaries of reports for other roles (2021 to 2025) describe a recruiter screen, the hiring manager, a technical assessment or take-home, team interviews, and a final with a senior engineering leader or, once, the CEO, over about 2 weeks to 2 months [candidate reports only]. | the posting requires 3+ years of revenue operations, deep Salesforce administration, federal sales and sales enablement, and your CV shows none of them, so expect the hiring manager to test exactly those (as of 2026-12-23; [1] [2]). |
 | 3.0 | [Sardine, IT Helpdesk Technician](sardine-it-helpdesk-technician.md) (#168) | Weak | likely a recruiter call, the hiring manager (probably the IT Operations Lead), a practical troubleshooting talk, maybe on a shared screen with AI allowed, then a final talk; about 3 to 4 rounds; time to offer not reported. | fit: the core asks (Jamf, Okta and Google Workspace administration, 2 to 4 years of Mac helpdesk work) are not in your CV, and the application form asked about two of them. |
+| 3.0 | [Workyard, Software Implementation Specialist (United States)](workyard-software-implementation-specialist.md) (#207) | Weak | not published; one engineering report (April 2026) had a recruiter screen and a technical interview within 3 days [candidate reports only; not re-read]; for this job expect a recruiter screen, the hiring manager, perhaps a practical part such as a mock kickoff or a support ticket, and a last talk [inferred]. | the job is two jobs, onboarding and support, so an answer that covers only one half falls short; and payroll for field crews has rules that sound simple and are not, such as overtime counted by the day in one state and by the week in another [inferred from JD]. |
 
 ## Study first, card by card (More important)
 
@@ -99,6 +100,7 @@ Cards: 43 of 43 jobs (42 employers).
 - **Penn Foster Group, Client Success Manager, Veterinary Vertical** (3.1): [Keeping a customer: account interviews](../../site/subject.html?id=tam-account), [A book of accounts: renewals, contacts and upsell](../../site/subject.html?id=renewals), [Onboarding and customer success](../../site/subject.html?id=onboarding)
 - **Shift5, Revenue Operations Specialist** (3.1): [Sales and revenue operations: the rounds](../../site/subject.html?id=rounds-revops), [Pipeline and award numbers at a government contractor](../../site/subject.html?id=growth-ops), [CRM data: duplicates, clean records and safe bulk changes](../../site/subject.html?id=crm-data), [Tableau and Looker](../../site/subject.html?id=looker)
 - **Sardine, IT Helpdesk Technician** (3.0): [Tools in the posting that you have not used](../../site/subject.html?id=worktools), [Windows accounts, PCs and the IT service desk](../../site/subject.html?id=it-desk), [How to search for a fault, out loud](../../site/subject.html?id=method)
+- **Workyard, Software Implementation Specialist (United States)** (3.0): [Related jobs: architect, implementation, integration, delivery](../../site/subject.html?id=rounds-similar), [Implementation delivery: test, go live, hand over](../../site/subject.html?id=pm-implement), [Moving data off a legacy system](../../site/subject.html?id=legacy-move), [First reply, updates and handover](../../site/subject.html?id=reply)
 
 ## Jobs in this range with no card (Can skip)
 
@@ -129,3 +131,4 @@ A second check of all 43 cards, their research notes and this index, done the sa
 - Reports: 011 (SingleStore: ARR up 23%, not 34%; the Vector Capital purchase closed on 2025-10-16) and 056 (Spreedly: High Confidence, since the posting was live) were corrected.
 - This index: 29 of its 43 table rows and the Verisign study line were changed to match their cards' headers again, and 18 lines of the list of missing topics were updated.
 - Tracker: 43 Applied rows in this range, each with a card. Six tracker notes differ from the live postings (listed in the findings file); no tracker field was changed.
+- Added after this review, the same evening: Workyard, Software Implementation Specialist (#207), evidence Weak, from public pages. It has no research note or review file; its source list names every page it uses. With it, the set is 12 Medium and 32 Weak.
