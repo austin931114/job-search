@@ -22,6 +22,7 @@
     "j-jcmd": { t: "Oracle, Java 25: the jcmd command", u: "https://docs.oracle.com/en/java/javase/25/docs/specs/man/jcmd.html" },
     "j-java": { t: "Oracle, Java 25: the java command and its options", u: "https://docs.oracle.com/en/java/javase/25/docs/specs/man/java.html" },
     "j-heap": { t: "Oracle, Java 25: the default size of the heap", u: "https://docs.oracle.com/en/java/javase/25/gctuning/ergonomics.html" },
+    "j-coll": { t: "Oracle, Java 25: the collectors, and which one is the default", u: "https://docs.oracle.com/en/java/javase/25/gctuning/available-collectors.html" },
     "j-state": { t: "Oracle, Java 25: the states of a thread", u: "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Thread.State.html" },
     "j-virt": { t: "Oracle, Java 25: virtual threads", u: "https://docs.oracle.com/en/java/javase/25/core/virtual-threads.html" },
     "j-atl": { t: "Atlassian support: how to take thread dumps", u: "https://confluence.atlassian.com/kb/generating-a-thread-dump-794369342.html" },
@@ -259,7 +260,7 @@
       table: { head: ["The process", "What you see", "What it means"],
         rows: [
           ["Busy", "One thread stands at the same line in every dump, and its `cpu=` time grows", "A loop in the code. The developers start at that line"],
-          ["Busy", "In `top -H`, the names of the busiest threads start with `GC` or `G1`", "Garbage collection, Java's own cleanup of memory, runs all the time: the heap is nearly full"],
+          ["Busy", "In `top -H`, the names of the busiest threads start with `GC` or `G1`. With one CPU or only 1 GB of memory, it's `VM Thread` [[j-coll]]", "Garbage collection, Java's own cleanup of memory, runs all the time: the heap is nearly full"],
           ["Idle", "The dump says `Found one Java-level deadlock`", "Two threads block each other: each one holds a lock that the other one needs [[j-hang]]"],
           ["Idle", "Many threads stand at the same line, for example reading from the network", "They wait for another system, such as the database"]
         ] },
@@ -268,7 +269,7 @@
         note: "From a test with Java 21, shortened. `report-export` is in a loop: it used the CPU for all of its 2.44 seconds. `nid` is the number that `top` shows. Java 17 and older write it in hex, so 1759 becomes `0x6df`." },
       breaks: [
         "**A restart comes first.** The app works again, and nobody knows why it hung. Take the dumps, then restart.",
-        "**`RUNNABLE` doesn't always mean busy.** A thread that waits for an answer from the network shows as `RUNNABLE` too. Compare its `cpu=` time in two dumps: if it doesn't grow, the thread waits. [[j-state]]",
+        "**`RUNNABLE` doesn't always mean busy.** A thread that waits for an answer from the network shows as `RUNNABLE` too. Compare its `cpu=` time in two dumps: if it doesn't grow, the thread waits. Java 8 doesn't print `cpu=`, so look at the thread in `top -H`. [[j-state]]",
         "**The wrong user.** `jcmd` has to run as the user of the app: `sudo -u APPUSER jcmd PID Thread.print`. With Java 8 and 11, even root gets an error. [[j-jcmd]]",
         "**A heap dump holds secrets.** It is a copy of the app's memory, so passwords and customer data can be read in it. Agree on a safe way to send it."
       ],

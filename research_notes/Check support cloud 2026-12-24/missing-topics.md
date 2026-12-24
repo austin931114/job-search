@@ -11,6 +11,8 @@ The areas that count: net, linux, web, aws, trouble, customer. The site was read
 - *missing*: nothing answers it. *thin*: named, but without cause, check or fix, or without an answer to the first follow-up. *covered*: a candidate who learned the text passes the question and one follow-up.
 - *must have*: several independent reports for these jobs, or one report and many postings, and a candidate without it fails a question. *useful*: some evidence. *skip*: rare, trivia, or another job.
 
+**Update, same day:** G1 and G2 are on the site now, as `linux#java` and `web#lamp` in the topic CPU, memory and load. This note describes the site before that. Three things were wrong here and are corrected below: the date of the LAMP review (December 2021, not October 2025), a second Java report from HP that I could not confirm, and the commands that were "not run".
+
 ## 1. The short list
 
 | | Gap | Area, topic | Site today | Rank |
@@ -39,7 +41,7 @@ G1 to G11 (without G3) are not in note 63 or 64, except that note 63 names VLAN 
 - **Found:** thread dump, heap dump, jcmd: none. `jstack` stands once, by name only, in the quiz answer `sp-08` (`site/data/q/customers.js`, line 264: "For Java, add `jstack`"). In the six areas, JVM or garbage collection stands in 5 items, always in passing (`sup-web-cases`, `sp-08`, `network#ttl`, `network#curl` and the term `oom-killer`). Elsewhere: the term `java-heap-oom` and `spk-*` (Spark, area data), `psk-langs` in the area code (what the JVM and its heap are, and what `OutOfMemoryError: Java heap space` means), the term `stack-trace` with `web#code-read` (reading one trace). `linux#strace` explains what a hung process does, but for a Java app it mostly shows threads that wait for a lock.
 - **Reports:**
   - [Atlassian, senior product support engineer, Aug 2024](https://prachub.com/interview-experiences/atlassian-senior-product-support-engineer-interview-on-jvm-and-sql-diagnostics-21122): explain how to find JVM performance problems with heap dumps and thread dumps. The clearest report: the right job, and a company whose support asks for these files.
-  - Wiz, senior solutions support engineer, June 2025, [Glassdoor list](https://static-pc.glassdoor.fr/Entretien/senior-support-engineer-questions-entretien-d-embauche-SRCH_KO0,23_IP50.htm), search text only: a Linux server that runs a Java application is slow; which methods do you use to find the cause? The same question stands there for HP (2021).
+  - Wiz, senior solutions support engineer, June 2025, [Glassdoor list](https://static-pc.glassdoor.fr/Entretien/senior-support-engineer-questions-entretien-d-embauche-SRCH_KO0,23_IP50.htm), search text only: a Linux server that runs a Java application is slow; which methods do you use to find the cause? A second report of this question, from HP in 2021, could not be confirmed and does not count.
   - Confluent, technical support engineer, [Glassdoor](https://www.glassdoor.com.au/Interview/Confluent-Technical-Support-Engineer-Interview-Questions-EI_IE1048428.0,9_KO10,36.htm), page updated in Aug 2025, search text only: JVM, jar files, thread and heap dumps, memory management.
   - Two Glassdoor lists without a date, search text only: how do you troubleshoot a hang in a Java application ([list](https://clear.glassdoor.nl/Interview/senior-support-engineer-interview-questions-SRCH_KO0,23_IP86.htm)), and how do you find the thread that causes it ([list](https://clear.glassdoor.nl/Interview/technical-support-interview-questions-SRCH_KO0,17_IP69.htm)).
   - Near it: [Northern Trust, Java support engineer, Feb 2024](https://prachub.com/interview-experiences/northern-trust-java-support-engineer-interview-with-two-rounds-27269) (an hour of practical Java and PL/SQL cases), [Dataiku, technical solutions engineer, June 2024](https://prachub.com/interview-experiences/dataiku-technical-solutions-engineer-interview-with-a-take-home-exercise-24539) (deep into stack traces), [Netflix, technical support engineer, July 2025](https://prachub.com/interview-experiences/netflix-technical-support-engineer-l5-interview-with-a-flexible-recruiter-screen-24993) (Java and Spring Boot), [Elastic, cloud and platform engineer, Mar 2026](https://prachub.com/interview-experiences/elastic-cloud-and-platform-engineer-interview-on-kubernetes-and-jvm-fundamentals-37218) (JVM garbage collection), [BNY Mellon, software service engineer, Mar 2024](https://prachub.com/interview-experiences/bny-mellon-software-service-engineer-interview-on-networking-fundamentals-26348) (garbage collection).
@@ -67,7 +69,7 @@ G1 to G11 (without G3) are not in note 63 or 64, except that note 63 names VLAN 
 - Source: https://docs.oracle.com/en/java/javase/21/troubleshoot/troubleshooting-memory-leaks.html | "If the live set increases over time after the application has reached a stable state and is under a stable load, that could be a strong indication of a memory leak."
 - Source: https://docs.oracle.com/en/java/javase/21/troubleshoot/troubleshooting-memory-leaks.html | "GC overhead limit exceeded indicates that the garbage collector (GC) is running most of the time, and the Java application is making very slow progress."
 - Source: https://docs.oracle.com/en/java/javase/21/docs/specs/man/java.html | "Enables the dumping of the Java heap to a file in the current directory"
-- Not run: neither test container has Java. The commands are from the manual pages only.
+- Run: later the same day with Amazon Corretto 8, 11, 17, 21 and 25. The dump names the deadlock. `kill -3` prints it too, and the app goes on. The number behind `nid=` is hex in Java 8, 11 and 17, and decimal in 21 and 25. `jcmd` works for the user of the app; root gets an error with Java 8 and 11. Java 8 prints no `cpu=` and no `elapsed=`. With a nearly full heap, the busiest threads in `top -H` are `GC Thread` or `G1 Conc`, with Java 8 `GC task`, and with one CPU or 1 GB of memory `VM Thread` in all five versions. With Java 21, a heap dump of 1.5 GB stopped the app for 0.66 seconds.
 
 ### G2. must have: a web server with PHP and a database is slow. Which part is it?
 
@@ -76,11 +78,13 @@ G1 to G11 (without G3) are not in note 63 or 64, except that note 63 names VLAN 
 - **Searched on the site:** LAMP, slow LAMP server, how does Nginx work, Apache workers, PHP-FPM, max_children, MaxRequestWorkers, worker_connections, request_time, slow query log, all workers busy.
 - **Found:** `web#web-servers` (what a web server and an application server do, and Nginx errors 403, 404, 413, 502, 504), `sup-osbasics` (a server is slow: CPU, memory, disk, network), `linux#sim-slow` (the disk is the cause), `support#s-live-slow` (the name server is the cause), `web#api-slow` (API Gateway and Lambda), `db#slowcase` (area db, in both plans), `devops#iis` (`linux/windows`: how Microsoft's web server handles a request, and why a full or stopped pool gives 503). LAMP, PHP-FPM, busy workers, times in the Nginx log: none.
 - **Reports:**
-  - Amazon, cloud support engineer, October 2025, offer accepted, [Glassdoor list](https://static.glassdoor.com.ar/Interview/cloud-support-engineer-interview-questions-SRCH_KO0,22_IP105.htm), search text only: a slow LAMP server "was definitely a hot one", so brush up on how Nginx works.
+  - Amazon, cloud support engineer, December 3, 2021, [Glassdoor](https://www.glassdoor.com/Interview/Amazon-Interview-RVW56157133.htm), search text only: a slow LAMP server "was definitely a hot one", so brush up on how Nginx works.
+  - Amazon, cloud support engineer (Linux), December 14, 2023, [Glassdoor](https://www.glassdoor.com.au/Interview/Amazon-Interview-E6036-RVW82591037.htm), search text only: how do you troubleshoot a slow LAMP server?
+  - Amazon, cloud support engineer (Linux), August 31, 2021, [Glassdoor list](https://static.glassdoor.fr/Interview/cloud-support-interview-questions-SRCH_KO0,13_IP937.htm), search text only: the same question.
   - [Apple, site reliability engineer, 2025](https://prachub.com/interview-experiences/apple-site-reliability-engineer-interview-on-linux-networking-and-nginx-37385): Nginx server blocks, 403 and 404 (known, answered).
   - The bigger family: "a server is slow, how do you find out why?" has 9 rows for cloud support jobs (2020, 2024 twice, 2025 and five without a date), and "a customer's page or three-tier app is slow" has 3 (2021, 2026, no date). The LAMP question is the same question on a real stack.
 - **Postings:** web servers by name (Nginx, Apache, IIS, Tomcat): 5 of 123 outside Amazon ([Elastic](https://jobs.elastic.co/jobs?gh_jid=8346174&gh_jid=8346174), [Cloudflare](https://boards.greenhouse.io/cloudflare/jobs/8229993?gh_jid=8229993), JFrog twice, [Veeva](https://jobs.lever.co/veeva/0de34a06-2a19-4806-bd75-cd7b9d54c80c)).
-- **Rank, why:** must have: the newest dated report for exactly this job at AWS calls it a hot question, and it's a form of the question that is reported most often.
+- **Rank, why:** must have: three reports for exactly this job at AWS name it, one of them calls it a hot question, and it's a form of the question that is reported most often. The reports are from 2021 and 2023.
 
 **Question:** A customer's LAMP server is slow. How do you find the slow part?
 
@@ -103,6 +107,7 @@ G1 to G11 (without G3) are not in note 63 or 64, except that note 63 names VLAN 
 - Source: https://httpd.apache.org/docs/2.4/mod/mpm_common.html | "Any connection attempts over the MaxRequestWorkers limit will normally be queued"
 - Run: `nginx -t` in the Ubuntu container (Nginx 1.28.3) accepts a log format with `$request_time` and `$upstream_response_time`.
 - "Each worker needs memory" and "more queries" are my own conclusion, not a sentence from a page.
+- Run: later the same day as a full LAMP server on Amazon Linux 2023, with five PHP workers and a query over 2.5 million rows. With 20 slow requests at once, a plain file took less than 1 ms, and a PHP page that does nothing took 5.8 seconds. With Apache and `mod_php`, the plain file took 5.3 seconds.
 
 ### G3. dropped: the study plans do lead to databases, and to a user's own computer and network
 
@@ -712,12 +717,12 @@ The two rows without a split were counted by reading every line.
 
 ## 8. What I could not reach or confirm
 
-- **Glassdoor** answers 403 to automated readers. Everything marked "Glassdoor, search text" is what a search engine showed. The exact words and sometimes the page that holds them are not certain. This matters most for G2 (the LAMP report of October 2025 stands on one of two list pages, the one linked or the same list no. 45), and for the Wiz, Confluent and Verkada reports.
+- **Glassdoor** answers 403 to automated readers. Everything marked "Glassdoor, search text" is what a search engine showed. The exact words and sometimes the page that holds them are not certain. This matters most for G2 (all three LAMP reports), and for the Wiz, Confluent and Verkada reports.
 - **PracHub** pages are second-hand and edited with AI. I read 203 of them. Four pages that I wanted refused my script (Stripe technical account manager twice, Visa site reliability, Rakuten DevOps). The Atlassian page (G1) refused the script too, and I read it through another reader.
 - **Not read:** Dcard and Wikidocs (403), Jobplanet (403), Reddit, YouTube, and pages that sell test questions (left out on purpose).
 - **Newest reports:** I found no interview report dated November or December 2026 for the three jobs.
 - **Support at AI companies (G4):** two second-hand reports on Anthropic, none on OpenAI, LangChain, ElevenLabs or Together AI.
-- **Not run:** Java commands (neither container has Java), PHP-FPM, Apache, MariaDB, and everything on AWS. Those facts come from the manuals only.
+- **Not run:** everything on AWS. Those facts come from the manuals only. Java, PHP-FPM, Apache and MariaDB were run later the same day, for G1 and G2.
 - **No official page found** for "call back the number on file" (the PDF of the US health department refuses my script), and none read for the names policy-based and route-based VPN.
 - **AWS Well-Architected:** the page on incidents and problems says that it is kept "for historical reference only". Its new address in the Framework gave a 404. The sentence is quoted from the old page.
 - **Amazon's postings:** 16 texts, because many offices use the same text. Note 63 read 26 texts by area, so its counts for AWS are better than mine. Mine are for the other 55 employers.

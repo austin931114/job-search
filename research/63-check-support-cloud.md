@@ -2,7 +2,9 @@
 
 This report covers six areas of the study site: net, linux, web, aws, trouble and customer. Part 1 lists wrong facts. Part 2 lists missing topics. The texts were read at commit `1059107c`, and the texts added later that day at `f31af2b5`. The line numbers were checked again at `00663b61`. Paths start at `site/data/`.
 
-**Status:** the 14 errors of Part 1 were corrected on the site on the same day, in commit `9862ad0f`. "Now" and the line numbers show the texts from before. The missing topics of Part 2 are still open.
+**Status:** the 14 errors of Part 1 were corrected on the site on the same day, in commit `9862ad0f`. "Now" and the line numbers show the texts from before. The two must-have topics of Part 2 were added on the same day, in commits `5ab4ade4` and `c4ee03c7`. The other gaps of Part 2 are still open.
+
+**Corrected date:** the first version of this report dated a review on the slow LAMP server to late 2025. It is from December 3, 2021.
 
 The number 63 stands twice in this folder. `63-cloud-support-specialties-2026-12-24.md` is another report. It lists the gaps of the special areas of AWS support, which are not repeated here.
 
@@ -10,7 +12,7 @@ The number 63 stands twice in this folder. `63-cloud-support-specialties-2026-12
 
 - **No answer is badly wrong.** There are 14 errors: 2 medium, 12 low.
 - **No quiz question has a wrong answer key.** All 771 questions of the six areas were read.
-- **Two topics are missing that candidates should know:** a slow LAMP server with Nginx, and a Java app that hangs.
+- **Two topics were missing that candidates should know:** a slow LAMP server with Nginx, and a Java app that hangs. Both are on the site now.
 - 8 more topics are thin, and 11 need one follow-up or one line.
 - 1,376 facts were compared with an official page or with a command. On 4 points AWS's own pages disagree.
 
@@ -158,20 +160,20 @@ Nobody needs to check these again: S3 serves 11,000 reads per second for each pr
 
 ### Must have
 
-**1. A web server with PHP and a database is slow (LAMP), and how Nginx works.** Area `net`, topic HTTP. A new question next to `web#web-servers` (place 183, too late for a question that is asked often).
+**1. Done: a web server with PHP and a database is slow (LAMP), and how Nginx works.** The new question is `web#lamp`, in the topic CPU, memory and load (area `linux`). With 3 reports it stands at place 111 for AWS support, and at place 148 for software support.
 
-- **On the site:** nothing on LAMP, PHP workers or the times in the Nginx log. Searched: LAMP, PHP-FPM, Apache workers, worker process, slow query log, request time. `web#web-servers` explains the errors of Nginx, not a slow page. `sup-osbasics` covers the slow machine, `db#slowcase` the slow database.
-- **Reports:** AWS cloud support engineer (Linux), ["how to troubleshoot a slow LAMP server"](https://www.glassdoor.com/Interview/Amazon-Cloud-Support-Engineer-Linux-Interview-Questions-EI_IE6036.0,6_KO7,35.htm). A [review from late 2025](https://static.glassdoor.com.ar/Interview/cloud-support-engineer-interview-questions-SRCH_KO0,22_IP105.htm) for the same job calls it "definitely a hot one" and advises to learn how Nginx works. Both were seen as search text only. No row in the question lists names LAMP.
+- **On the site before:** nothing on LAMP, PHP workers or the times in the Nginx log. Searched: LAMP, PHP-FPM, Apache workers, worker process, slow query log, request time. `web#web-servers` explains the errors of Nginx, not a slow page. `sup-osbasics` covers the slow machine, `db#slowcase` the slow database.
+- **Reports:** three for AWS cloud support. Two ask how to troubleshoot a slow LAMP server: [August 31, 2021](https://static.glassdoor.fr/Interview/cloud-support-interview-questions-SRCH_KO0,13_IP937.htm) and [December 14, 2023](https://www.glassdoor.com.au/Interview/Amazon-Interview-E6036-RVW82591037.htm). The third, from [December 3, 2021](https://www.glassdoor.com/Interview/Amazon-Interview-RVW56157133.htm), calls it "definitely a hot one" and advises to learn how Nginx works. All three were seen as search text only. I found no newer report that names LAMP.
 - **Explanation:** LAMP means Linux, Apache, MySQL and PHP. Look at the machine first: CPU, memory, disk. Then ask the web server for a plain file and for a PHP page. If the file is fast and the page is slow, the time goes into PHP or the database. A PHP worker handles one request at a time. If all workers are busy, new requests wait in line, and a few slow queries are enough for that. Nginx itself stays fast: a master process reads the settings, and a few worker processes each handle many connections, because they react to events. In the Nginx log, `$request_time` is the whole request and `$upstream_response_time` is the app's part. Both high: the app. Only the first high: the client or the network. Then the slow logs of PHP and of the database name the script or the query. Don't just raise the number of workers. First find out what they wait for.
-- **Checked:** run with Nginx 1.28 and PHP 8.5 with two PHP workers. During six slow requests, a plain file took less than 1 ms, a quick PHP page took 8 seconds, and the status page of PHP showed 4 requests in line. The slow log of PHP was only read about, not run. Sources: [Nginx guide](https://nginx.org/en/docs/beginners_guide.html), [request time](https://nginx.org/en/docs/http/ngx_http_log_module.html), [upstream time](https://nginx.org/en/docs/http/ngx_http_upstream_module.html), [PHP workers and slow log](https://www.php.net/manual/en/install.fpm.configuration.php), [Apache workers](https://httpd.apache.org/docs/2.4/mod/mpm_common.html).
+- **Checked:** run as a full LAMP server on Amazon Linux 2023, with Apache 2.4.72, Nginx 1.30.8, PHP 8.6.1, MariaDB 10.11 and five PHP workers. The slow page runs a query over 2.5 million rows. With 20 requests for it at once, a plain file took less than 1 ms, but a PHP page that does nothing took 5.8 seconds, and 15 requests stood in line. PHP's slow log named the file and the line, and the database's slow log named the query. With an index, the page took less than a millisecond. In the older setup, where Apache runs PHP inside its own processes (`mod_php`), even the plain file took 5.3 seconds. Sources: [Nginx guide](https://nginx.org/en/docs/beginners_guide.html), [request time](https://nginx.org/en/docs/http/ngx_http_log_module.html), [upstream time](https://nginx.org/en/docs/http/ngx_http_upstream_module.html), [PHP workers and slow log](https://www.php.net/manual/en/install.fpm.configuration.php), [Apache workers](https://httpd.apache.org/docs/2.4/mod/mpm_common.html).
 
-**2. A Java app hangs or runs out of memory.** Area `linux`, topic Processes. A new question. Must have for support at software companies, useful for AWS support.
+**2. Done: a Java app hangs or runs out of memory.** The new question is `linux#java`, in the topic CPU, memory and load (area `linux`). With 4 reports it stands at place 4 for software support, and at place 286 for AWS support. Must have for support at software companies, useful for AWS support.
 
-- **On the site:** no question. Searched: thread dump, heap dump, jstack, jcmd, garbage collection, OutOfMemoryError, JVM. `jstack` stands once in a quiz explanation (`q/customers.js:264`), and "Java heap space" only for Spark and in the area code. `linux#strace` explains a hung process, but for a Java app it mostly shows threads that wait.
+- **On the site before:** no question. Searched: thread dump, heap dump, jstack, jcmd, garbage collection, OutOfMemoryError, JVM. `jstack` stands once in a quiz explanation (`q/customers.js:264`), and "Java heap space" only for Spark and in the area code. `linux#strace` explains a hung process, but for a Java app it mostly shows threads that wait.
 - **Reports:** Wiz, senior support engineer, June 2025, [a Linux server that runs a Java application is slow](https://static-pc.glassdoor.fr/Entretien/senior-support-engineer-questions-entretien-d-embauche-SRCH_KO0,23_IP50.htm). Glassdoor, senior support engineer, no date, ["How would you troubleshoot a hang issue in a Java application?"](https://clear.glassdoor.nl/Interview/senior-support-engineer-interview-questions-SRCH_KO0,23_IP86.htm). Confluent, technical support engineer, [thread dumps and heap dumps](https://www.glassdoor.com.au/Interview/Confluent-Technical-Support-Engineer-Interview-Questions-EI_IE1048428.0,9_KO10,36.htm). PracHub, [Atlassian, senior product support engineer, 2024](https://prachub.com/interview-experiences/atlassian-senior-product-support-engineer-interview-on-jvm-and-sql-diagnostics-21122).
 - **Postings:** 34 of 139 name Java, 5 stack traces, 2 thread dumps or JVM settings.
 - **Explanation:** First see with `top` if the process is busy or idle. Busy means a thread in a loop, or Java cleaning up memory all the time. Idle means threads that wait for something. Take a thread dump, a list of all threads with the line of code where each one is: `jcmd PID Thread.print`. Take several, some seconds apart, and compare. A thread that stands at the same line in all of them is the suspect, and the dump names two threads that block each other. Without `jcmd`, `kill -3 PID` prints the same dump to the app's own output and does not end it. For `OutOfMemoryError: Java heap space`, the heap is too small or the app keeps objects that it no longer needs. A heap dump shows which ones: `jcmd PID GC.heap_dump FILE`. It can stop the app for a while, so ask first.
-- **Checked:** run with OpenJDK 21. The dump named the deadlock, the app went on after `kill -3`, and `-XX:+HeapDumpOnOutOfMemoryError` wrote the file. Sources: [Oracle on hangs](https://docs.oracle.com/en/java/javase/26/troubleshoot/troubleshoot-process-hangs-loops.html), [Oracle on memory](https://docs.oracle.com/en/java/javase/21/troubleshoot/troubleshooting-memory-leaks.html), [jcmd](https://docs.oracle.com/en/java/javase/21/docs/specs/man/jcmd.html).
+- **Checked:** run with Java 8, 11, 17, 21 and 25 (Amazon Corretto). The dump named the deadlock, the app went on after `kill -3`, and `-XX:+HeapDumpOnOutOfMemoryError` wrote the file. Java 8 prints no `cpu=` time in the dump. With one CPU or 1 GB of memory, the cleanup runs in `VM Thread`, not in a thread with `GC` in its name. With Java 21, a heap dump of 1.5 GB stopped the app for 0.7 seconds, and a test token from its memory could be read in the file. Sources: [Oracle on hangs](https://docs.oracle.com/en/java/javase/26/troubleshoot/troubleshoot-process-hangs-loops.html), [Oracle on memory](https://docs.oracle.com/en/java/javase/21/troubleshoot/troubleshooting-memory-leaks.html), [jcmd](https://docs.oracle.com/en/java/javase/21/docs/specs/man/jcmd.html).
 
 ### Useful: a new question or two follow-ups
 
@@ -273,7 +275,7 @@ Nobody needs to check these again: S3 serves 11,000 reads per second for each pr
 - **Quiz:** all 771 questions, with every option.
 - **Charts, cheat sheet, tasks and words:** all 64 charts, all 62 rows of the cheat sheet tables, all 39 technical tasks, 28 customer tasks for support jobs, all word explanations.
 - **AWS news:** the titles of 644 AWS announcements from October to December 2026 were compared with the site. Nothing on the site was overtaken.
-- **Run:** Amazon Linux 2023, Ubuntu 26.04, Nginx 1.28 with PHP 8.5, OpenJDK 21, `tcpdump`, a Linux bridge.
+- **Run:** Amazon Linux 2023, Ubuntu 26.04, a LAMP server with Nginx, Java 8 to 25, `tcpdump`, a Linux bridge.
 
 ## What was not checked
 
@@ -282,16 +284,16 @@ Nobody needs to check these again: S3 serves 11,000 reads per second for each pr
 - **50 customer tasks** for sales and solutions jobs were only skimmed.
 - **Counts of interview reports and surveys** on the site can't be checked on an official page.
 - **Troubleshooting** has the thinnest cover: 33 of its 110 items have a compared fact among the older texts.
-- **Pages that refuse a script:** Glassdoor, MySQL, some pages of GitLab and PracHub. The report on the slow LAMP server rests on search text.
+- **Pages that refuse a script:** Glassdoor, MySQL, some pages of GitLab and PracHub. The three reports on the slow LAMP server rest on search text.
 - **No test questions:** sites that sell or leak test content were not opened.
 
 The lists of all checked facts and the full evidence for the gaps are in `research_notes/Check support cloud 2026-12-24/`.
 
 ## The 10 most important fixes
 
-1. Open: **add the slow LAMP server and how Nginx works** (net, next to `web#web-servers`). Reported for AWS support in late 2025, and nowhere on the site.
+1. Done: **add the slow LAMP server and how Nginx works** (`web#lamp`). Reported three times for AWS support, in 2021 and 2023.
 2. Done: **correct the cloned Beanstalk environment** in three places (`web#eb`, `cicd-12`, word Platform branch). A clone stays on the retired branch.
-3. Open: **add the Java app that hangs or runs out of memory** (linux, topic Processes). It counts most for software companies.
+3. Done: **add the Java app that hangs or runs out of memory** (`linux#java`). It counts most for software companies.
 4. Done: **correct `web#trail`:** CloudTrail Lake takes no new customers, so set up a trail.
 5. Done: **correct the log line after a Lambda crash** (`web#api-codes`).
 6. Done: **say that `last` is missing on Debian 13 and Ubuntu 26.04** (`linux#sc-restarted`, `linux#reboots`).
