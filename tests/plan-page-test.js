@@ -193,7 +193,7 @@ SP.remember(tech); P.update((s) => { s.planRecent = [{ job: 'aws-support', kind:
 same('the last plan comes back', H.lastPlan(), { time: '1d', job: 'aws-support', kind: 'tech', role: M.job('aws-support').role });
 p = plan(H.lastPlan()); h = H.body(p, 4, { job: '', kind: 'tech', time: '1d' }, null);
 check('with a plan: the next step, and the choices are closed', /Next: Cloud support engineer, technical round/.test(h) && /Prepare for another interview/.test(visible(h)) && !/data-field/.test(visible(h)) && count(visible(h), / primary/g) === 1 && controls(h) === 4, controls(h));
-check('it offers the questions to repeat', /4 questions to repeat/.test(h) && hrefs(h).some((x) => /mock\.html\?again=1/.test(x)));
+check('it offers the questions to repeat', /Repeat 4 questions/.test(h) && hrefs(h).some((x) => /mock\.html\?again=1/.test(x)));
 check('"Go on" is the next step of the plan', H.step(p) === hrefs(X.next(p))[0].replace(/&amp;/g, '&'), H.step(p));
 check('an online test goes on with its quiz', /^quiz\.html\?subjects=.*&set=1&/.test(H.step(plan(test))), H.step(plan(test)));
 check('the jobs of the last plans are one tap away, and "No job yet"', H.offers().slice(0, 2).join() === 'job:aws-support,card:' + W.CARDS[2].id && H.offers().slice(-1)[0] === 'new:', H.offers().join());
