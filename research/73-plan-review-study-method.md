@@ -19,7 +19,7 @@
 - The first two columns are my calculation, not the result of a study. Report 70 says 40 for one day, but it counts stories too and has a longer day (section 1.3). You can set these numbers on the site today (section 3).
 - "In the site's plan" is the plan of a cloud support engineer. The middle value of all 23 jobs is 15, 35, 60 and 95.
 
-**The first change to make:** let the main button follow the clock, and give repeats their own minutes. Section 6 has all ten.
+**The first change to make:** let the main button follow the clock, and give repeats their own minutes. Section 6 has all ten, and says which of them were built on the same day.
 
 **What was reviewed:** commit `2371503e` (2026-12-24, 16:47), in a copy on another port with an empty answer log. All line numbers are from this commit. I measured the plans of all 23 jobs and went through one 1-day and one 2-day plan. The site was not changed.
 
@@ -378,6 +378,17 @@ What the check cannot do:
 By hand today: Practice, My plan, Mock interview, 5. In a new plan these are its first five questions. The missed ones come once more at the end of the check, but its result counts the first try. If all five were right, set 1 counts as done. At the end of a plan the site takes the missed ones first (`site/practice.js:396`), so that check is harder than a fair one.
 
 ## 6. The 10 most valuable changes
+
+**Built on 2026-12-24.** The owner said yes to the three points at the end of this section. Since then the site has 1, 2, 3, 4, 8 and 10, most of 6, and the first half of 7 (commits `6951da3d`, `d08f688a`, `d1a9ca4b` and `48b6b8b3`). The short cheat sheet now begins set 1 and comes once more before the interview, which is a part of 9.
+
+Still open:
+
+- 5: the 5-minute check.
+- 6: technical sets in the final loop of a technical job.
+- 7: a missed quiz question that brings back the spoken question of its topic.
+- 9: a line that says when to read the 60 min and the Full version.
+
+A script played 384 readers (24 jobs, four rounds, four times) who only follow the main button. In 381 plans they finish all sets. The other three are online tests with 4 hours, where one set is left. That shows that the timetable fits together, and not that it helps in an interview.
 
 In this order. The first four belong together. Reports 70, 71 and 72 reviewed other plans on the same day and found the same gaps: minutes that are too low, and no time for stories, repeats and breaks. So 2, 4 and 6 are the safest changes.
 
