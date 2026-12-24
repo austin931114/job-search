@@ -41,6 +41,8 @@
       .replace(/(^|\s)<(?=\s?\d)/g, '$1under ').replace(/(^|\s)>(?=\s?\d)/g, '$1over ')
       .replace(/=/g, ' equals ').replace(/&+/g, ' and ').replace(/\s\|\s|\|/g, ' pipe ').replace(/×/g, ' times ')
       .replace(/~(?=\d)/g, 'about ').replace(/\+/g, ' plus ').replace(/#(?=\d)/g, 'number ')
+      // A path is said with its slashes: /var/log, ~/notes.
+      .replace(/(^|[\s("'])(~?(?:\/[\w.-]*)+)/g, function (m, pre, path) { return pre + path.replace('~', 'home').replace(/\//g, ' slash '); })
       .replace(/\band\/or\b/g, 'and or')
       .replace(/\b([A-Z]{1,5}|[A-Z] [A-Z])\/(?=[A-Z])/g, '$1 ')
       .replace(/([A-Za-z]{2,})\/(?=[A-Za-z]{2,}(?![\w/.]))/g, function (m, a) { return a + ' or '; })
