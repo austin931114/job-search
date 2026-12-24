@@ -5,7 +5,7 @@
 **Report:** [184](../reports/184-nice-2026-12-23.md)
 **Tracker:** #184, score 3.0/5, status Applied (as of 2026-12-23)
 **Researched:** 2026-12-23
-**Sources:** 10 Glassdoor reviews, 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts, 1 other candidate report (an Indeed summary), 12 employer pages, 14 news and other (11 candidate reports in all, 2 of them from 2025 or 2026)
+**Sources:** 10 Glassdoor reviews, 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts, 1 other candidate report (an Indeed summary), 12 employer pages, 15 news and other (11 candidate reports in all, 2 of them from 2025 or 2026)
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
 **Evidence strength:** Weak: NICE publishes no hiring steps; 10 Glassdoor reports for NICE presales, sales engineer, solution architect and older engineering roles (read as search summaries, only 2 dated 2025 or 2026) and one Indeed summary; none for this exact title; no Mandarin post found.
 **Process in one line:** no published steps; NICE presales and sales engineer reports describe 3 to 5 interviews: a recruiter screen, a hiring manager call, peer and technical calls, then a demo or presentation of 30 to 60 minutes; about two weeks for NICE Actimize on Indeed (candidate reports only; none for this title).
@@ -17,7 +17,7 @@
 - No published steps. NICE presales and sales engineer reports describe 3 to 5 interviews that end in a demo or presentation of 30 to 60 minutes to several NICE people, in two reports on a product of the candidate's choice ([27] [28]); a 2025 Actimize sales engineer loop had five interviews, one of them with peers ([29]) [candidate reports only, 3 of 11]. Expect the demo to decide it.
 - The one thing to practice: a 20-minute storyboard demo for a compliance officer and an IT architect at a broker-dealer. Open with discovery (which channels do staff use: Teams, phones, mobile, WhatsApp?), then show capture, archive, a supervisor's review, a search and export of one conversation and a legal hold, and close with POC success criteria [inferred from JD].
 - Biggest gap: no presales years, no deal wins, no DCGA or financial regulation work (report 184). Honest answer: say so, then show the client-facing solution engineering, cloud architecture and secure deployment work you have done, and that you already learned the buyer's rules (see Gaps).
-- News to use: on 2026-12-10 the SEC proposed a safe harbor for off-channel messages. A firm whose written policies are reasonably designed to detect and prevent them, with training, annual reviews and prompt fixes, would not be in violation; comments are due 2027-02-12, and FINRA still brings cases (as of 2026-12-14; [18] [20]). Buyers move from fear of fines to proving their controls work.
+- News to use: on 2026-12-10 the SEC proposed a safe harbor for off-channel messages. A firm would not be in violation if its written policies are reasonably designed to detect and prevent them. The policies must include a list of approved platforms, keeping approved messages and any unapproved ones it detects, training at least once a year, a yearly review and prompt fixes ([35]). Comments are due 2027-02-12, and FINRA still brings cases (as of 2026-12-14; [18] [20]). Buyers move from fear of fines to proving their controls work.
 - Know the risk: NICE is selling Actimize, the unit this job sits in. Brookfield was reported in exclusive talks at about $2 billion, not finalized (as of 2026-09-23; [14]); NICE said it had no further update (as of 2026-11-04; [10]); no sale had been announced by 2026-12-23 (news search and NICE's releases, 2026-12-23).
 - For "why NICE": one cloud platform for compliance recording, archiving and surveillance (Compliancentral), and NICE says its Teams recording is certified by Microsoft for every Teams communication type (as of 2026-12-23; [5] [6] [8]).
 - If pay comes up: give the same number you gave on the form (see `private/status-cleanup-2026-12-23/pay-answers-by-employer.md`, which is not in git). The posted range is $104,793 to $141,471 a year, and the role may also be eligible for a bonus (as of 2026-12-23; [1]).
@@ -119,6 +119,7 @@ Study sheet for the job family: [Solutions engineer](../../site/prepare.html?job
 In order of importance:
 - More important: [The mock demo](../../site/subject.html?id=demo) `demo`: the demo or presentation is the most reported round.
 - More important: [Discovery: what does the customer need?](../../site/subject.html?id=discovery) `discovery`: the posting leads with discovery and requirements.
+- More important: [Recordkeeping rules for messages at financial firms](../../site/subject.html?id=fin-records) `fin-records`: capture, archiving, retention, supervision, eDiscovery and legal holds, SEC and FINRA rules, CFTC rules and off-channel messages, all named in the posting ([1]).
 - More important: [Proof of concept, business case and questionnaires](../../site/subject.html?id=pilot) `pilot`: POC success criteria and sign-off, RFI and RFP answers.
 - More important: [Solutions engineer interviews, round by round](../../site/subject.html?id=rounds-solutions) `rounds-solutions`: how these loops run elsewhere.
 - More important: [Objections, competitors and salespeople](../../site/subject.html?id=objections) `objections`: team selling with account executives; rivals in the Gartner report.
@@ -139,9 +140,8 @@ In order of importance:
 - Can skip: none. No source shows a round that leaves one of these out.
 
 Missing from the site:
-- DCGA basics: capture, archiving, retention by record type, legal holds, supervision reviews, eDiscovery export and communications surveillance. No subject covers them (keyword check, 2026-12-23: no "FINRA", "off-channel" or "SIPREC" on the site).
-- US rules for financial communications: SEC Rule 17a-4, FINRA Rule 3110, CFTC Rule 1.35, the off-channel cases and the December 2026 SEC proposal.
-- Voice and Teams capture: SIPREC, session border controllers, trader turrets and Teams compliance recording.
+- Communications surveillance: alerts on risky words or behavior in captured messages and calls, and how a reviewer closes them. `fin-records` covers supervisor reviews, not surveillance.
+- Voice and Teams capture: SIPREC, session border controllers and Teams compliance recording. `fin-records` lists phones, turrets and Teams as channels to capture, not how they are recorded.
 
 ## Gaps and how to answer them (Less important)
 
@@ -188,3 +188,4 @@ Missing from the site:
 32. Indeed, NICE Actimize interviews (fewer than 10 reviews; about two weeks; difficulty about 5 of 10), https://sg.indeed.com/cmp/Nice-Actimize-1/interviews, read 2026-12-23 as a search summary. candidate report
 33. Glassdoor, NiCE interview aggregate (12 days to hire across NiCE, 6 days across 39 software engineer interviews; an earlier summary gave about 20 days), https://www.glassdoor.com.au/Interview/NiCE-Interview-E5674-RVW101211626.htm, read 2026-12-23 as a search summary. candidate report
 34. Glassdoor, two older NiCE engineering reports (a Pune aptitude test of verbal and quantitative questions; a 2017 recruiter call and numeracy test), https://www.glassdoor.co.uk/Interview/NiCE-Support-Engineer-Interview-Questions-EI_IE5674.0,4_KO5,21.htm, read 2026-12-23 as search summaries (source 17 of the NICE AI Interactions Engineer card). candidate report
+35. Federal Register, SEC proposed rule 2026-25395 (off-channel communications safe harbor; proposed 17 CFR 240.17a-4(m)), https://www.govinfo.gov/content/pkg/FR-2026-12-14/pdf/2026-25395.pdf, 2026-12-14, read 2026-12-23. other (official text)

@@ -9,7 +9,7 @@
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech
 **Evidence strength:** Weak: three short Glassdoor reports that do not name their roles; everything else comes from the posting and the nearby Production Fleet postings.
 **Process in one line:** no published process; the January 2026 Vultr report had four video interviews (recruiter, a peer, the hiring manager, a director) on Zoom or Google Meet, no puzzles, one listed question on a conflict with another engineer, about 2 weeks.
-**Study first:** [Support interviews, round by round](../../site/subject.html?id=rounds-support), [Find a hardware fault](../../site/subject.html?id=hw-diag), [Server hardware, drives and RAID](../../site/subject.html?id=hw)
+**Study first:** [GPU clusters: health, fabrics and sharing](../../site/subject.html?id=gpu), [Support interviews, round by round](../../site/subject.html?id=rounds-support), [Find a hardware fault](../../site/subject.html?id=hw-diag)
 **Biggest risk:** the job needs hands-on GPU server, BMC/IPMI and InfiniBand or RoCE skills you do not have yet, on fixed 24/7 shifts that include weekends and may include nights.
 
 ## The 15-minute version (More important)
@@ -92,6 +92,7 @@ Stories to have ready:
 Study sheet: [Support engineer at a software company](../../site/prepare.html?job=support), not the forward deployed sheet the title suggests; add [Data center technician](../../site/prepare.html?job=dc-tech) for the hardware.
 
 - More important: [Support interviews, round by round](../../site/subject.html?id=rounds-support) `rounds-support`: the closest round guide.
+- More important: [GPU clusters: health, fabrics and sharing](../../site/subject.html?id=gpu) `gpu`: the core of the job: nvidia-smi, DCGM and XID codes, ECC errors, when to drain a node and send it back (RMA), NVLink, InfiniBand and RoCE, and Slurm next to Kubernetes ([1]).
 - More important: [Find a hardware fault](../../site/subject.html?id=hw-diag) `hw-diag` and [Server hardware, drives and RAID](../../site/subject.html?id=hw) `hw`: GPU node faults, RMAs, BMC and IPMI, ECC memory.
 - More important: [How to search for a fault, out loud](../../site/subject.html?id=method) `method` and [It stops halfway, fails sometimes, or works only here](../../site/subject.html?id=patterns) `patterns`: fast, methodical troubleshooting; link flaps and slow nodes.
 - More important: [Kubernetes: how it works](../../site/subject.html?id=k8s) `k8s` and [Kubernetes: the four bad states](../../site/subject.html?id=k8s-bad) `k8s-bad`: cordon and drain, and a GPU job that stays Pending.
@@ -106,11 +107,11 @@ Study sheet: [Support engineer at a software company](../../site/prepare.html?jo
 - Not on the list (outside the posting; no reports either way): cloud design, AI agents and RAG, SQL and BI.
 
 Missing from the site:
-- GPU server operations, the core of the job: nvidia-smi and rocm-smi output, DCGM health checks, XID codes, GPU ECC errors, NVLink and PCIe faults, drivers and firmware.
-- GPU fabrics: InfiniBand, RDMA and RoCE, and finding the bad cable, port or driver behind a link flap.
-- Slurm basics, bare metal provisioning (PXE, BMC, Redfish), NVIDIA HGX/DGX versus AMD Instinct (ROCm next to CUDA), and the RMA flow with a vendor.
+- AMD GPU servers: rocm-smi, ROCm next to CUDA, and Instinct nodes. `gpu` teaches the NVIDIA side only.
+- A link flap on a GPU fabric: how to find the bad cable, port or driver. `gpu` explains the fabrics, not this search.
+- Bare metal provisioning: network boot (PXE), and setting up a node through its BMC (IPMI, Redfish). The glossary defines BMC and Redfish; no subject walks through it.
 
-Where the site and the record differ: the site's forward deployed guide is built on software FDE loops with coding and vague-problem cases ([15]), which do not fit this job. The repo's industry note gives one-line definitions of XID errors, ECC errors and link flaps, not checked against NVIDIA documentation ([16]).
+Where the site and the record differ: the site's forward deployed guide is built on software FDE loops with coding and vague-problem cases ([15]), which do not fit this job. For XID and ECC errors, use the site's `gpu` subject, not the one-line definitions in the repo's industry note ([16]).
 
 ## Gaps and how to answer them (Less important)
 

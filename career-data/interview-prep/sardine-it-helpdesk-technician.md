@@ -5,7 +5,7 @@
 **Report:** [168](../reports/168-sardine-2026-12-23.md)
 **Tracker:** #168, score 3.0/5, status Applied (as of 2026-12-23); applied 2026-12-23, batch 5 ([4])
 **Researched:** 2026-12-23
-**Sources:** 3 Glassdoor reviews (snippets only: Glassdoor blocks automated reading; a snippet showed 11 interview ratings), 1 Blind post (2023; not re-read: blocked), 0 Reddit threads (one search, nothing), 0 LeetCode Discuss posts (not searched), 1 1point3acres or other Mandarin post (2022, engineering, snippet only; searches "Sardine 面经" and "Sardine 面试"), 3 other candidate reports (Okta and help desk reviews, for the role archetype), 5 employer pages, 16 news and other (8 candidate reports in all, 2 probably from 2026; none for an IT job at Sardine); plus 4 repository files. Not searched or blocked: Indeed, Comparably, RepVue, Glassdoor full text, 1point3acres pages (Cloudflare).
+**Sources:** 3 Glassdoor reviews (snippets only: Glassdoor blocks automated reading; a snippet showed 11 interview ratings), 1 Blind post (2023; not re-read: blocked), 0 Reddit threads (one search, nothing), 0 LeetCode Discuss posts (not searched), 1 1point3acres or other Mandarin post (2022, engineering, snippet only; searches "Sardine 面经" and "Sardine 面试"), 3 other candidate reports (Okta and help desk reviews, for the role archetype), 7 employer pages, 16 news and other (8 candidate reports in all, 2 probably from 2026; none for an IT job at Sardine); plus 4 repository files. Not searched or blocked: Indeed, Comparably, RepVue, Glassdoor full text, 1point3acres pages (Cloudflare).
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
 **Evidence strength:** Weak: no report exists for any IT job at Sardine; round content comes from the posting, Sardine's 2025 post on engineer interviews, and IT support reports at other employers.
 **Process in one line:** likely a recruiter call, the hiring manager (probably the IT Operations Lead), a practical troubleshooting talk, maybe on a shared screen with AI allowed, then a final talk; about 3 to 4 rounds; time to offer not reported.
@@ -75,7 +75,7 @@ Likely questions [inferred from JD], with the follow-ups to expect:
 
 ## Company facts (Less important; the first three bullets More important)
 
-- (More important) Product: an agentic risk platform for fighting financial crime, in its own words the leader: fraud prevention, AML and KYC on a consortium of 6 billion+ devices, 800 million consumers and 3 million businesses; customers include FIS, GoDaddy, Intuit, Edward Jones, ZoomInfo and Checkout.com (as of 2026-12-22; [1]); AI agents for KYC, sanctions, merchant risk and disputes ([8]).
+- (More important) Product: an agentic risk platform for fighting financial crime, in its own words the leader: fraud prevention, AML and KYC on data shared by its customers (a consortium). Sardine's own numbers differ: the posting says 6 billion+ devices, 800 million consumers and 3 million businesses ([1]); its home page says 622.5 million consumers and 2.2 million businesses ([33]), and its device page 8.8 billion+ devices ([34]) (all read 2026-12-23). Customers include FIS, GoDaddy, Intuit, Edward Jones, ZoomInfo and Checkout.com ([1]); AI agents for KYC, sanctions, merchant risk and disputes ([8]).
 - (More important) Team: Security and IT has three open jobs: this one, a GRC Security Analyst and an Application Security Engineer (as of 2026-12-23; [5]); you work with IT Operations, Security and People ([1]). The GRC job runs SOC 2 Type II controls and supports the PCI DSS and FedRAMP programs, working with IT ([5]).
 - (More important) Money: a $70M Series C led by Activant Capital (2025-02-11; [9]); since then customers doubled and ARR grew 130%, with 300+ enterprises in 70 countries ([8]); a $25M extension led by National Bank of Canada, $170M in all (2026-05-21; [10]).
 - 2026: Sardine AI Labs and five fellowships; an early card model raised fraud detection accuracy 68% for consumer card issuers (2026-09-30; [11]); named a Leader in a Forrester Wave for financial crime software, Q3 2026 (site banner; [6]).
@@ -97,21 +97,19 @@ Ask the recruiter first whether there is a hands-on round and whether AI tools a
 Study sheet for the job family: [IT technician or IT analyst, as at a county](../../site/prepare.html?job=it-gov); second, [Support engineer at a software company](../../site/prepare.html?job=support)
 
 - More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools` (Jamf, Okta, Google Workspace); [Windows accounts, PCs and the IT service desk](../../site/subject.html?id=it-desk) `it-desk` (ticket order and the identity check before a reset; Windows, but the logic carries over).
+- More important: [Access lifecycle: joiners, movers and leavers](../../site/subject.html?id=access-life) `access-life`: onboarding and offboarding, a leaver checklist in order, and the record an auditor checks; [Patch management: rings, pilots and compliance](../../site/subject.html?id=patch) `patch`: failed Mac updates in Jamf and getting Macs back into compliance.
 - More important: [How to search for a fault, out loud](../../site/subject.html?id=method) `method`; [Networking in short](../../site/subject.html?id=net-short) `net-short`; [DNS](../../site/subject.html?id=dns) `dns`; [Network commands](../../site/subject.html?id=net-tools) `net-tools`.
 - More important: [Sign-in: OAuth, OpenID Connect, SAML and tokens](../../site/subject.html?id=signin) `signin` (SSO and SCIM behind app access and offboarding); [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`; [AI at work: use cases, value and rules](../../site/subject.html?id=ai-biz) `ai-biz`.
 - More important: [First reply, updates and handover](../../site/subject.html?id=reply) `reply`; [Written answers and ticket exercises](../../site/subject.html?id=writing) `writing`; [Explain it in plain words](../../site/subject.html?id=explain) `explain`; [The interviewer plays the customer](../../site/subject.html?id=roleplay) `roleplay`.
 - More important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`; [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay` (the US tier starts at $82,400, near your floor); [The recruiter call](../../site/subject.html?id=recruiter) `recruiter`; [Tell me about yourself](../../site/subject.html?id=hire-intro) `hire-intro`; [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`; [Your questions to them](../../site/subject.html?id=questions) `questions`.
+- Less important: [Identity fraud and verification checks](../../site/subject.html?id=id-fraud) `id-fraud`: device and behavior signals, which are Sardine's product; no round is known to test them.
 - Less important: [Fintech: payments, lending, identity and insurance](../../site/subject.html?id=ind-fin) `ind-fin` (what Sardine's customers buy; account takeover numbers); [Security and identity](../../site/subject.html?id=ind-sec) `ind-sec` (what SOC 2 proves); [Log files and small scripts](../../site/subject.html?id=scripts) `scripts`; [Thank-you notes and follow-up](../../site/subject.html?id=hire-follow) `hire-follow`.
 - Can skip: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`. Evidence: Sardine dropped LeetCode-style puzzles even for engineers in June 2025 ([7]); the posting names no coding ([1]); the only puzzle reports are 2022 and 2023 engineering jobs ([16], [17]).
 
 Missing from the site:
-Site searches on 2026-12-23:
-- Mac fleet work in Jamf: enrollment, smart groups, configuration profiles, Self Service, FileVault keys, the Bootstrap Token, DDM updates. No "Jamf" on the site; MDM appears only for Microsoft Intune.
-- Okta for a help desk: Okta Verify, FastPass, YubiKeys, factor resets, Temporary Access Codes, group rules. No "YubiKey" on the site.
-- Google Workspace administration: groups, shared drive roles, licenses, moving Calendar and Drive data at departure. No "shared drive" on the site.
-- Onboarding and offboarding runbooks, and their audit record. No "offboarding" on the site.
+- Mac fleet work in Jamf beyond updates: enrollment, smart groups, configuration profiles, Self Service and FileVault keys. `patch` covers enforced updates and the bootstrap token.
+- Okta for a help desk: Okta Verify, FastPass, YubiKeys, factor resets, Temporary Access Codes and group rules. `access-life` covers what Okta does when an account is deactivated, suspended or deleted.
 - Mac network tools (Wireless Diagnostics, `networkQuality`, `scutil --dns`); `net-tools` covers curl, dig and traceroute.
-- Device intelligence, Sardine's core product: `ind-fin` covers identity fraud and account takeover, not device data.
 
 ## Gaps and how to answer them (Less important)
 
@@ -156,5 +154,7 @@ Compiled from research_notes/Employer cards Onebrief to vCluster/sardine.md (res
 30. Jamf Nation, questions for IT Engineer candidates, https://community.jamf.com/general-discussions-2/what-questions-to-ask-job-candidates-for-it-engineer-24536, search results only. news and other
 31. 6figr and Tracxn headcount estimates, https://6figr.com/company/sardine, search results only. news and other
 32. Repository file: research_notes/Employer cards Onebrief to vCluster/sardine.md (searches run and what they did not find).
+33. Sardine, home page, https://www.sardine.ai/, read 2026-12-23. employer page
+34. Sardine, Device Intelligence page, https://www.sardine.ai/device-intelligence, read 2026-12-23. employer page
 
 The 2 reports probably from 2026: [14] and [15] (undated; their Glassdoor review numbers fall between reviews dated April and June 2026). The other 6 are older or undated.

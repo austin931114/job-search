@@ -5,7 +5,7 @@
 **Report:** [163](../reports/163-hologram-2026-12-23.md)
 **Tracker:** #163, score 3.8/5, status Applied (as of 2026-12-23)
 **Researched:** 2026-12-23
-**Sources:** 2 Glassdoor reviews (read as search summaries; the pages returned HTTP 403), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts, 0 other candidate reports, 16 employer pages, 5 news and other (2 candidate reports in all, 0 of them from 2025 or 2026)
+**Sources:** 2 Glassdoor reviews (read as search summaries; the pages returned HTTP 403), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts, 0 other candidate reports, 17 employer pages, 5 news and other (2 candidate reports in all, 0 of them from 2025 or 2026)
 **Audiences covered:** hiring-manager, take-home, peer-tech, cross-team, leadership, executive
 **Evidence strength:** Medium: Hologram prints all six steps and their lengths for this posting, but no candidate has reported a solutions engineer loop; the 2 Glassdoor reports found are for data engineering (2022 and 2023). Mandarin sources searched 2026-12-23, none found.
 **Process in one line:** six printed steps: a 15-minute hiring manager intro, a 45 to 60 minute take-home, a 60-minute peer technical interview, a 30-minute cross-team interview, a 60-minute area leadership interview and a 30-minute executive interview, with no recruiter screen printed and time to offer not reported (as of 2026-12-11; [1]).
@@ -105,7 +105,7 @@ Typical: the six steps printed on the posting, with no recruiter screen printed 
 
 ## Company facts (Less important; first three bullets More important)
 
-- (More important) What it sells: cellular IoT connectivity: SIMs (Hyper eUICC SIMs), a dashboard and an API, for more than 6,000 businesses in 190 countries over 550 carrier networks; more than 3 TB of data a day; a contractual 99.95% uptime SLA (as of 2026-04-29; [16]). The posting cites more than 5 billion transactions a month (as of 2026-12-11; [1]).
+- (More important) What it sells: cellular IoT connectivity: SIMs (Hyper eUICC SIMs), a dashboard and an API, for over 8,000 customers in more than 190 countries, through over 550 carrier partners; more than 3 TB of data a day; a guaranteed 99.95% uptime (as of 2026-12-23; [24]). An April 2026 article still said 6,000 businesses ([16]). The posting cites more than 5 billion transactions a month (as of 2026-12-11; [1]).
 - (More important) The team: Customer Solutions Engineering, under Revenue (as of 2026-12-23; [2]); post-sales; remote-first, with a $1,000 hiring bonus and a $250 monthly home-office stipend (as of 2026-12-11; [1]). A staff solutions engineer described customers whose devices have no Wi-Fi or Ethernet (e-scooters, remote patient monitors, container trackers), each different by country, carrier and modem ([17]) [2022 source, fact unchanged].
 - (More important) Conductor (April 2026): policy-based SIM orchestration that provisions, switches and audits eUICC profiles over the air, with rules-based failover and profile switches triggered by API; in alpha on current Hyper SIMs; new SGP.32 Hyper SIMs in limited supply, with full Conductor API support expected in summer 2026 ([16]). Hologram's own Conductor guide still said "available now in alpha", with full API support "expected this summer" and a dashboard view "later in 2026", when read on 2026-12-23 (page undated; [23]), so check what has shipped before you talk about it. SGP.32 is the GSMA's eSIM standard, first published in July 2023, for loading SIM profiles over the air onto IoT devices with limited networks or screens ([22]).
 - News: a May 2026 product update (proactive alerts, cleaner billing, coverage visibility, faster device setup) ([13]); Hologram's 2026 trends post counts 37 operators phasing out 2G and 39 retiring 3G during 2025 and 2026 ([14]); customers quoted include Verkada and Farmer's Fridge, which cut connectivity cost 50% across 2,000 smart fridges (as of 2026-04-29; [16]).
@@ -127,6 +127,7 @@ In order of importance:
 - More important: [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome`: step 2 of 6.
 - More important: [How to search for a fault, out loud](../../site/subject.html?id=method) `method` and [It stops halfway, fails sometimes, or works only here](../../site/subject.html?id=patterns) `patterns`: the core of the peer technical round.
 - More important: [TCP, UDP and ports](../../site/subject.html?id=tcp) `tcp` and [Layers, IP addresses and subnet math](../../site/subject.html?id=ip) `ip`: TCP/IP and UDP are named requirements.
+- More important: [Employer market: Hologram](../../site/subject.html?id=market-hologram) `market-hologram`: cellular networks, radio technologies and eUICC are named requirements ([1]): SIM and device numbers, registration and the data session, the APN, roaming profiles, LTE-M and NB-IoT, the 2G and 3G shutdowns, SGP.32 and AT commands.
 - More important: [Queues, events and workflows](../../site/subject.html?id=messages) `messages`: has MQTT, under AWS IoT Core.
 - More important: [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api` and [An API call fails, or is slow](../../site/subject.html?id=api-fault) `api-fault`.
 - More important: [SQL](../../site/subject.html?id=sql) `sql`, [Log files and small scripts](../../site/subject.html?id=scripts) `scripts` and [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`.
@@ -147,7 +148,6 @@ In order of importance:
 - Can skip: none. The posting names the steps without saying what happens in them, so no source shows a round that leaves one of these out.
 
 Missing from the site:
-- Cellular IoT basics: SIM identifiers (ICCID, IMSI, IMEI), network registration and the data session, the APN, roaming and multi-carrier profiles, radio technologies (2G, 3G, LTE Cat-1, LTE-M, NB-IoT) and the network shutdowns, eUICC and SGP.32, and AT commands to query a modem. A word search of the site finds no "eUICC", "LTE-M", "NB-IoT" or "roaming".
 - MQTT on unreliable links: brokers, topics, QoS levels, keep-alive and reconnects (the site covers MQTT only inside AWS IoT Core).
 
 ## Gaps and how to answer them (Less important)
@@ -182,5 +182,6 @@ Missing from the site:
 21. Glassdoor, Hologram interview questions page (Senior Data Engineer, 2023-10-03, no detail), https://www.glassdoor.com/Interview/Hologram-Interview-Questions-E2083338.htm, read as a search summary 2026-12-23. candidate report
 22. GSMA, "SGP.32 v1.0.1, eSIM IoT technical specification", https://www.gsma.com/solutions-and-impact/technologies/esim/gsma_resources/sgp-32-v1-0/, July 2023 (later versions to v1.3, 2026-05-22), read as a search summary 2026-12-23. news and other
 23. Hologram Docs, "Conductor", https://docs.hologram.io/guides/sims/conductor, undated, read 2026-12-23. employer page
+24. Hologram, About, https://www.hologram.io/about/, undated, read 2026-12-23. employer page
 
 Notes: neither candidate report is from 2025 or 2026 or for a solutions engineer. Searches for Reddit, Blind, LeetCode Discuss and Mandarin posts (面经, 面试) on Hologram interviews found none (2026-12-23). The take-home's content was not sought from leaked sources.
