@@ -43,7 +43,7 @@ All scores use the quick triage in `career-data/modes/_brief.md`, from reading e
 | Title review: jobs the title filter dropped | 827 local or remote-US jobs listed; 66 with promising titles read | 14 Apply, 11 Consider, 36 Skip, 5 blocked or closed |
 | M.C. Dean (its own job site, not scannable) | All open Northern Virginia jobs | 11 Apply, 13 Consider; 5 more failed only on the word "Staff" (section 4) |
 | NOVEC, NOVA Community College, Arlington County | Through the co-op job board, jobs.virginia.gov and Arlington's Oracle site | 1 Consider each from NOVA and NOVEC; nothing from Arlington |
-| Built In search (remote US and DC area, last few days) | 1,455 listings (673 DC area, 782 remote US), screened by title, level and place | 28 confirmed on the employer's own page: 21 Apply, 7 Consider |
+| Built In search (remote US and DC area, last few days) | 1,455 listings (673 DC area, 782 remote US), screened by title, level and place | 26 confirmed on the employer's own page: 19 Apply, 7 Consider |
 | Wellfound | 830 listings | Nothing that fits |
 | LinkedIn, Dice, Indeed | Not read | LinkedIn and Dice forbid automated reading; Indeed returns HTTP 403 |
 | Sweep of career-ops' directory of public job boards (`scan-ats-full.mjs`, posted in the last 4 days, Workday left out) | 58,408 boards listed on Greenhouse, Lever, Ashby, iCIMS, BambooHR, Paylocity, JOIN and Workable; 30,101 could not be read, mostly because Greenhouse throttled the sweep and iCIMS was unreachable (section 6) | 101 matches: 4 already known, 21 dropped on the title, 76 read: 11 Apply, 9 Consider, 26 failed triage, 30 unusable (24 Jobgether and 3 Weekday AI listings that hide the employer, 2 agency listings with an unnamed client, 1 duplicate) |
@@ -52,7 +52,7 @@ All scores use the quick triage in `career-data/modes/_brief.md`, from reading e
 
 Sorted by score. "Found by" says where it came from: Scanner (`node scan.mjs`), Built In (search, then confirmed on the employer's page), M.C. Dean site, Hand check (NOVA and NOVEC), Title review (jobs the scanner's title filter had dropped; see section 5), Sweep (career-ops' directory of public job boards).
 
-### Apply (3.5 and up): 79
+### Apply (3.5 and up): 77
 
 | Score | Company | Role | Where | Pay posted | Note | Found by |
 |---|---|---|---|---|---|---|
@@ -108,7 +108,6 @@ Sorted by score. "Found by" says where it came from: Scanner (`node scan.mjs`), 
 | 3.8 | M.C. Dean | [Project Scheduler 2 (29929)](https://mcdean.dejobs.org/tysons-va/project-scheduler-2-tysons-va/9B73BEC260384486A6471475B5BF5A72/job/) | Tysons, VA | $90,640-$113,300 | older copy of 33744; apply to one only | M.C. Dean site |
 | 3.8 | M.C. Dean | [Project Scheduler 2 (33744)](https://mcdean.dejobs.org/tysons-va/project-scheduler-2-tysons-va/0052C2E1426149A09120784ADFF027F1/job/) | Tysons, VA | $90,640-$113,300 | critical path and earned value; lacks 2 years of scheduling | M.C. Dean site |
 | 3.8 | Wildix | [Sales Engineer - USA, remote](https://wildix.bamboohr.com/careers/378) | Remote US | $100K-$140K total incl. commission | UCaaS gap; travel amount not stated | Built In |
-| 3.8 | Xentity | [Junior Business Analyst - Aviation Data and Reporting](https://xentity.bamboohr.com/careers/85) | Remote | $75K-$85K | USDOT contract | Built In |
 | 3.7 | ArmorCode | [Forward Deployed Engineer (US)](https://job-boards.greenhouse.io/armorcode/jobs/5312352007) | Remote US, travel up to 25% | not posted | FDE direct hit (Python, APIs, LLM agents); 7+ years and AppSec domain are stretches | Scanner |
 | 3.7 | Coinbase | [Specialist, Custody Product Operations](https://www.coinbase.com/careers/positions/8477722?gh_jid=8477722) | Remote US (quarterly in-person sessions) | $95,030-$111,800 | Remote launch-readiness ops; pay on target; lacks crypto custody knowledge; uses one of Coinbase's 3 applications per 6 months | Title review |
 | 3.7 | Evolv Technology | [Customer Success Manager, Sports & Entertainment](https://apply.workable.com/j/761ECA3985) | Remote, Central or Eastern US (ideally Chica… | $79,000-$129,000 base + bonus, equity | Adjacent non-technical CSM role. Eastern US remote accepted, pay fits; 25-30% travel flagged | Sweep |
@@ -126,7 +125,6 @@ Sorted by score. "Found by" says where it came from: Scanner (`node scan.mjs`), 
 | 3.6 | M.C. Dean | [Subcontracts Administrator 2 (30595)](https://mcdean.dejobs.org/tysons-va/subcontracts-administrator-2-tysons-va/7BDFF46D572147B282449C22EB7F9C77/job/) | Tysons, VA | pay not posted | procurement match, no procurement history | M.C. Dean site |
 | 3.6 | Mercury | [Revenue Strategy Associate - AI Solutions Consulting](https://job-boards.greenhouse.io/mercury/jobs/5806201004) | Remote US | $112,100-$126,100 | AI finance-workflow consulting; lacks 3+ yrs finance | Scanner |
 | 3.6 | Mews | [Customer Success Manager](https://www.mews.com/en/careers/jobs/5080815101?gh_jid=5080815101) | Remote US (Virginia eligible), 20% travel | $82,000-$109,000 | Hotel SMB CSM (adjacent); values AI fluency | Scanner |
-| 3.6 | SOSi | [Data Analyst](https://jobs.smartrecruiters.com/SOSi1/3743990017521066-data-analyst) | Reston, VA, office | pay not on employer page | Read the full posting first | Built In |
 | 3.6 | UserGems | [Customer Success Manager](https://job-boards.greenhouse.io/usergems/jobs/5353624004) | Remote (Americas) | $100,000-$125,000 | Adjacent CSM, pay on target | Scanner |
 | 3.5 | Appian | [Software Engineer II - Customer Networking](https://job-boards.greenhouse.io/appian/jobs/8473884) | McLean, office | $100,000-$200,000 | Infra SWE on Kubernetes/Terraform VPN platform; likely coding interview; midpoint $150K | Scanner |
 | 3.5 | Expensify | [Customer Success Manager](https://jobs.ashbyhq.com/expensify/924c1b98-5f5f-4035-ba60-175e1ffbb097) | Remote US | $90K-$150K | Technical CSM (APIs, SSO, integrations); lacks renewals experience | Scanner |

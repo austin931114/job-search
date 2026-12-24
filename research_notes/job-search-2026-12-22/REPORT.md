@@ -4,7 +4,7 @@ On 2026-12-22 the owner asked: "do another job search for today". This note cove
 
 All scores use the quick triage in `career-data/modes/_brief.md`, from reading each posting, not a full evaluation. 3.5 and up is Apply; 3.0 to 3.4 is Consider. Every job below is also a Pending line in `career-data/data/pipeline.md` with the same note.
 
-Yesterday's list (79 Apply, 57 Consider) is in `research_notes/job-search-2026-12-21/REPORT.md`. Another session has been working through it today. By about 3 PM on 2026-12-22 the tracker (`applications.md`) showed 15 of those jobs applied to (rows 054 to 073), one skipped, and more evaluations in progress (reports 068 to 079). The rest are still Pending. Section 7, written by that session, covers its later batch from yesterday's list.
+Yesterday's list (77 Apply, 57 Consider) is in `research_notes/job-search-2026-12-21/REPORT.md`. Another session has been working through it today. By about 3 PM on 2026-12-22 the tracker (`applications.md`) showed 15 of those jobs applied to (rows 054 to 073), one skipped, and more evaluations in progress (reports 068 to 079). The rest are still Pending. Section 7, written by that session, covers its later batch from yesterday's list.
 
 That session then worked through today's list too. At about 4:30 PM the tracker showed 16 of the morning's 22 Apply jobs applied to (rows 080 to 100, "2026-12-22 no-cap batch 2"). Four more had a report but had not been sent: American Forests, Fieldwire, Lumen and Microsoft (reports 088, 094, 096 and 099). GuideWell and the M.C. Dean job had no report yet, and neither did the two Apply jobs the sweep added in the afternoon (Canvas Medical and Beam).
 

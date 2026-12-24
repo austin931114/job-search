@@ -76,9 +76,9 @@ Helpers read each posting on the employer's own site and built a report, a tailo
 - **133 Zillow, Applications Analyst (3.3):** needs Anaplan and a Workday account.
 - **155 TEKsystems, Network Deployment Planner (3.3):** a W2 contract with onsite work in Herndon. The client may be AWS.
 
-### 1.4 Stopped during preparation (9)
+### 1.4 Stopped during preparation (7)
 
-129 Agilent, 131 Xentity, 132 Bechtel, 142 SOSi, 143 Mews, 144 Mercury, 145 GE HealthCare, 150 PostHog and 152 Northramp. Some had closed, and the others did not fit on a full read.
+129 Agilent, 132 Bechtel, 143 Mews, 144 Mercury, 145 GE HealthCare, 150 PostHog and 152 Northramp. Some had closed, and the others did not fit on a full read.
 
 ## 2. Housekeeping
 

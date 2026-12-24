@@ -1,0 +1,180 @@
+// Tests My stories, Words and Work Styles practice, as far as that works without a browser: what older pages saved is read,
+// nothing of it is lost or renamed, no story leaves the browser, and every word that other pages link to is there.
+// Run from the repository root: node tests/stories-test.js
+// It touches no file, starts no server and sends nothing.
+'use strict';
+const fs = require('fs'), path = require('path'), vm = require('vm');
+const SITE = path.join(__dirname, '..', 'site');
+let pass = 0, fail = 0;
+function check(name, ok, detail) {
+  if (ok) pass++; else fail++;
+  console.log((ok ? 'ok    ' : 'FAIL  ') + name + (ok || detail == null ? '' : ' (' + (typeof detail === 'string' ? detail : JSON.stringify(detail)).slice(0, 400) + ')'));
+}
+const read = (f) => fs.readFileSync(path.join(SITE, f), 'utf8');
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+const copy = (x) => JSON.parse(JSON.stringify(x));
+
+// ---------------------------------------------------------------- the stand-in for a browser
+// open(page, query, box): runs the scripts of a page at this address, with the saved progress in box. The page draws into nodes
+// that only keep their HTML. html() gives what is on the screen.
+function open(page, query, box) {
+  const text = read(page), nodes = {}, w = {};
+  const node = (id) => ({
+    id, innerHTML: '', textContent: '', value: '', className: '', hidden: false, tagName: 'DIV', style: {}, dataset: {}, children: [], parentNode: { hidden: false },
+    classList: { add() {}, remove() {}, toggle() {}, contains: () => false }, querySelector: () => null, querySelectorAll: () => [], closest: () => null, matches: () => false,
+    setAttribute() {}, getAttribute: () => null, hasAttribute: () => false, removeAttribute() {}, addEventListener() {}, removeEventListener() {}, appendChild() {}, insertBefore() {}, removeChild() {}, remove() {}, focus() {}, blur() {}, scrollIntoView() {},
+    getBoundingClientRect: () => ({ top: 0, height: 0 }), insertAdjacentHTML(at, h) { this.innerHTML += h; }
+  });
+  // Whatever a page looks for in its own HTML is there, as an empty node.
+  const get = (id) => (nodes[id] = nodes[id] || Object.assign(node(id), { querySelector: (s) => (/^h1|textarea|summary|span|button|\.stop|details/.test(s) ? node('') : null) }));
+  const u = new URL('http://localhost:8411/site/' + page + (query || ''));
+  const go = (h) => { if (h) { const x = new URL(h, w.location.href); Object.assign(w.location, { search: x.search, pathname: x.pathname, hash: x.hash, href: x.href }); } };
+  Object.assign(w, {
+    console, URLSearchParams, setTimeout: () => 0, clearTimeout() {}, setInterval: () => 0, clearInterval() {}, scrollTo() {}, scrollY: 0, innerHeight: 800, innerWidth: 1180, confirm: () => true, sent: [], navigator: {}, addEventListener() {},
+    history: { replaceState: (s, t, h) => go(h), pushState: (s, t, h) => go(h) }, matchMedia: () => ({ matches: false, addEventListener() {} }),
+    location: { protocol: u.protocol, host: u.host, hostname: u.hostname, search: u.search, pathname: u.pathname, hash: u.hash, href: u.href },
+    localStorage: { getItem: (k) => (k in box ? box[k] : null), setItem: (k, v) => { box[k] = String(v); }, removeItem: (k) => { delete box[k]; } },
+    sessionStorage: { getItem: () => null, setItem() {}, removeItem() {} },
+    fetch: (url, o) => { w.sent.push([url, o && o.body]); return { then: () => ({ then() {}, catch() {} }) }; }
+  });
+  w.document = Object.assign(node('document'), { getElementById: get, createElement: node, head: node('head'), body: node('body'), documentElement: node('html'), title: '', readyState: 'complete', createTreeWalker: () => ({ nextNode: () => null }) });
+  w.window = w;
+  vm.createContext(w);
+  w.run = (f) => vm.runInContext(read(f), w, { filename: f });
+  w.load = () => JSON.parse(box['prepSite.v1'] || '{}');
+  // The files of the page in their order. Prep.ready loads no files here, and calls the page when all its scripts ran.
+  const calls = [];
+  const scripts = [...text.matchAll(/<script(?: id="([^"]*)")?(?: src="([^"]*)")?>([\s\S]*?)<\/script>/g)];
+  w.run('data/files.js'); w.run('common.js');
+  w.DATA_FILES.base.forEach(w.run);
+  w.Prep.ready = (fn, o) => {
+    ((o && o.need) || []).forEach((k) => { if (!w['had_' + k]) { w['had_' + k] = true; w.DATA_FILES[k].forEach(w.run); } });
+    const more = o && o.more; (more ? more(w.Prep.R) || [] : []).forEach((f) => { if (fs.existsSync(path.join(SITE, f))) w.run(f); });
+    w.GLOSSARY_ALL = w.GLOSSARY;
+    calls.push(() => fn(w.Prep.R));
+  };
+  w.Prep.answers = (fn) => fn(w.Prep.load().log || []);
+  w.Prep.nav = () => {};
+  scripts.forEach((s) => { if (s[2] && s[2] !== 'data/files.js' && s[2] !== 'common.js') w.run(s[2]); else if (!s[2]) vm.runInContext(s[3], w, { filename: page }); });
+  while (calls.length) calls.shift()();
+  w.nodes = nodes; w.get = get;
+  w.html = () => Object.keys(nodes).map((k) => (nodes[k].hidden ? '' : nodes[k].innerHTML)).join('\n');
+  return w;
+}
+const plain = (h) => h.replace(/<[^>]+>/g, ' ').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/\s+/g, ' ');
+
+// ---------------------------------------------------------------- what the page of 2026 saved: made with that page, then copied here
+const OLD = {
+  beh: {
+    stories: {
+      'pm-s09': { s: 'I sent a price list to 40 customers with last year\'s prices.', t: 'I had to correct it before anyone ordered.', a: 'I told my manager in the first ten minutes, and wrote to all 40 customers.', r: 'No order used the wrong price.', at: '2026-12-23 22:36' },
+      'all-b07': { s: 'Another team wanted to change the shared calendar on Friday.', t: 'I had to keep the front desk working.', a: 'I showed the 3 bookings that would break.', r: 'We changed one desk first, with no lost booking.', at: '2026-12-23 22:36' },
+      'all-b02': { s: 'I run the booking desk of a small hotel group.', t: 'Before that I ran a help desk.', r: 'I want this job because of the training you give.', at: '2026-12-23 22:36' },
+      'dct-b04': { text: 'S: a label was wrong on 1 of 60 cables.\nA: I read each label out loud with a colleague.\nR: we found 2 more.', at: '2026-12-23 22:36' },
+      'nf-01': { bank: 'The parcel sorter', notes: 'Say the number 1 in 200 first.', at: '2026-12-23 22:36' },
+      p08: { bank: 'Story 2', at: '2026-12-23 22:36' }
+    },
+    bank: [
+      { title: 'The parcel sorter', st: 'A parcel shop sorted 300 parcels a day by hand, and 1 in 20 went to the wrong shelf.', a: 'I grouped the shelves by street.', r: 'Wrong shelves fell from 1 in 20 to 1 in 200.' },
+      { title: '', st: 'A teacher could not open the grades file the day before the exam.', a: 'I opened a copy and found one broken row.', r: 'The file opened in 20 minutes.' }
+    ],
+    done: { 'nf-01': { got: 3, max: 4, at: '2026-12-23 22:36' }, p08: { got: 2, max: 3, at: '2026-12-23 22:36' } },
+    emp: { 'dc-capacity': 'microsoft' }, choices: { pick: { at: '2026-12-20 10:00', right: 8, n: 10 } }
+  },
+  // The pages for one job family, before the site of 2026. common.js keeps what they saved here.
+  behOld: { 'dc-capacity': { beh: { emp: 'microsoft', stories: { b04: { S: 'A forecast missed a holiday week.', T: 'Fix the plan by Tuesday.', A: 'I compared it with the last 3 years.', R: 'The next forecast was 2% off.', at: '2026-10-02 09:10' } }, match: { at: '2026-10-01 10:00', ok: 7, n: 10 } } } }
+};
+const box = (s) => ({ 'prepSite.v1': JSON.stringify(s) });
+const textsOf = (s) => { const out = []; (function walk(x) { if (typeof x === 'string') out.push(x); else if (x && typeof x === 'object') Object.keys(x).forEach((k) => { if (k !== 'at') walk(x[k]); }); })(s); return out; };
+
+// ---------------------------------------------------------------- My stories: the saved stories
+const b1 = box(OLD), W = open('behavioral.html', '', b1), S = W.Stories.make(W.BEHAVIORAL), now = W.load();
+check('old stories stay as they were', Object.keys(OLD.beh.stories).every((k) => same(now.beh.stories[k], OLD.beh.stories[k])), now.beh.stories);
+check('old bank stories stay as they were, with an id', now.beh.bank.length === 2 && now.beh.bank.every((x, i) => x.id && ['title', 'st', 'a', 'r'].every((k) => x[k] === OLD.beh.bank[i][k])), now.beh.bank);
+check('old results and choices stay', same(now.beh.done, OLD.beh.done) && now.beh.emp['dc-capacity'] === 'microsoft' && same(now.beh.choices.pick, OLD.beh.choices.pick), now.beh);
+const converted = now.beh.stories['dcc-b04'] || {};
+check('a story from the pages for one job family comes over', converted.s === OLD.behOld['dc-capacity'].beh.stories.b04.S && converted.r === 'The next forecast was 2% off.', converted);
+check('and its drill result', same(now.beh.choices.match, { at: '2026-10-01 10:00', right: 7, n: 10 }), now.beh.choices);
+check('it comes over once', S.convert(copy(now), 'later') === false);
+const list = S.list(now.beh), said = JSON.stringify(list);
+check('every old text is in a story, or stays saved as a note', textsOf([OLD.beh.stories, OLD.beh.bank]).filter(Boolean).every((t) => said.indexOf(JSON.stringify(t).slice(1, -1)) >= 0 || ['The parcel sorter', 'Story 2', 'Say the number 1 in 200 first.'].indexOf(t) >= 0));
+check('a question shows its own story', S.forQ(now.beh, 'pm-s09').s === OLD.beh.stories['pm-s09'].s);
+check('a question shows the bank story noted for it', S.forQ(now.beh, 'nf-01').title === 'The parcel sorter' && /grades file/.test(S.forQ(now.beh, 'p08').s));
+check('a draft in one field is a story too', /1 of 60 cables/.test(S.forQ(now.beh, 'dct-b04').text));
+check('an answer about yourself does not count as a story', S.count(now.beh) === list.length - 1, [S.count(now.beh), list.length]);
+
+const b2 = copy(now.beh), before = copy(b2.stories['pm-s09']);
+const key = S.fresh(b2, 'pm-s09');
+S.write(b2, key, { s: 'A second story.', t: '', a: 'I wrote it down.', r: '' }, '2026-12-24 08:00'); S.use(b2, 'pm-s09', key);
+check('a second story for a question keeps the first one', key === 's:pm-s09.2' && same(b2.stories['pm-s09'], before) && S.forQ(b2, 'pm-s09').s === 'A second story.', key);
+S.remove(b2, key);
+check('after it is deleted, the first one is back', S.forQ(b2, 'pm-s09').s === before.s && !b2.stories['pm-s09.2'] && !(b2.use || {})['pm-s09']);
+S.remove(b2, 'b:' + b2.bank[0].id);
+check('deleting one bank story leaves the other one', b2.bank.length === 1 && /grades file/.test(S.forQ(b2, 'p08').s) && b2.stories['nf-01'].notes === 'Say the number 1 in 200 first.');
+
+// ---------------------------------------------------------------- My stories: the screens
+const seen = (q) => open('behavioral.html', q, box(OLD));
+const home = W.html(), ask = seen('?q=pm-s09').html(), bank = seen('?view=bank').html();
+check('the first screen lists the questions, and marks the ones with a story', (home.match(/<li/g) || []).length >= 11 && /class="done"/.test(home) && /Practice: tell a story/.test(home));
+check('a new reader gets one button to start', /Write my first story/.test(open('behavioral.html', '', {}).html()));
+check('a question opens with the saved text in its 4 fields', ['s', 't', 'a', 'r'].every((k) => plain(ask).indexOf(before[k]) >= 0) && (ask.match(/<textarea/g) || []).length === 4, plain(ask).slice(0, 300));
+check('the notes of the old page are still there', plain(seen('?q=nf-01').html()).indexOf('Say the number 1 in 200 first.') >= 0);
+check('the story bank shows every story', S.list(now.beh).filter((x) => x.pid !== 'all-b02').every((x) => plain(bank).indexOf(x.name) >= 0) && /booking desk/.test(bank));
+check('an employer that was chosen before is open', /<option value="microsoft" selected/.test(seen('?role=dc-capacity&view=employer').html()));
+check('text of a story is never read as HTML', !/<img/.test(open('behavioral.html', '?q=pm-s09', box({ beh: { stories: { 'pm-s09': { s: '<img src=x>', a: '</textarea><img src=x>' } } } })).html()));
+['', '?q=pm-s09', '?q=pm-s09&tell=1', '?view=bank', '?view=all', '?view=pick', '?employer=amazon', '?drill=pick', '?drill=pair', '?drill=match', '?story=s:pm-s09', '?practice=1', '?q=unknown', '?employer=unknown'].forEach((q) => {
+  let err = '', x = null;
+  try { x = seen(q); } catch (e) { err = e.message; }
+  check('opens: behavioral.html' + q, x && /<h1/.test(x.html()) && !/undefined|\[object|NaN/.test(plain(x.html())) && !x.sent.length, err || (x && (plain(x.html()).match(/.{30}(undefined|\[object|NaN).{30}/) || x.sent)[0]));
+});
+
+// ---------------------------------------------------------------- My stories: nothing leaves the browser
+const src = read('behavioral.html'), fields = [...src.matchAll(/P\.record\(\{([^}]*)\}\)/g)].map((m) => m[1].split(',').map((x) => x.trim().split(':')[0]));
+check('the answer log gets numbers and ids, never the text of a story', fields.length === 2 && fields.every((l) => l.every((f) => ['kind', 'id', 'type', 'rate', 'secs', 'checks', 'of', 'words', 'drill', 'chosen', 'ok'].indexOf(f) >= 0)), fields);
+check('the page sends no request of its own', !/\bfetch\s*\(|XMLHttpRequest|sendBeacon|new WebSocket|new Image/.test(src));
+
+// ---------------------------------------------------------------- My stories: the questions
+const B = W.BEHAVIORAL, at = {}, kinds = S.kinds;
+kinds.forEach((k) => k.ids.forEach((id) => { at[id] = (at[id] || 0) + 1; }));
+check('every question of the data belongs to exactly one kind', B.prompts.every((p) => at[p.id] === 1) && Object.keys(at).length === B.prompts.length, B.prompts.filter((p) => at[p.id] !== 1).map((p) => p.id));
+check('the first list has about 10 questions, the most asked first', S.top.length >= 10 && S.top.length <= 12 && S.freq(S.top[0]) === 3 && S.top.every((k) => S.freq(k) > 0), S.top.map((k) => k.id));
+const all = [].concat(...kinds.map((k) => k.ids.map((id) => S.question(id, 'all', true))));
+check('each question says what they want to hear, a mistake, and what comes next', all.every((q) => q.ask && q.want && q.trap && q.look.length > 1 && q.next.length && q.fields.length === 4), all.filter((q) => !(q.trap && q.look.length > 1 && q.next.length)).map((q) => q.id));
+check('each value of an employer has a question', B.employers.every((e) => S.expect(e, 'all').every((x) => S.prompt[x.pid])));
+const shown = [];
+kinds.forEach((k) => k.ids.forEach((id) => ['all'].concat(S.prompt[id].roles).forEach((r) => [true, false].forEach((own) => { const q = S.question(id, r, own); shown.push(...[q.ask, q.want, q.trap].concat(q.look, q.frames, q.also, ...q.next.map((n) => [n.q, n.a]), q.example ? q.example.parts || [q.example.text] : []).map((t) => [id, t])); }))));
+B.employers.forEach((e) => { e.about.forEach((a) => shown.push([e.id, S.clean(a.text)])); (S.would[e.id] || []).forEach((x) => x.forEach((t) => shown.push([e.id, t]))); });
+const find = (re) => [...new Set(shown.filter((x) => re.test(x[1])).map((x) => x[0] + ': ' + String(x[1]).match(re)[0]))];
+check('no names of the older pages in the texts', !find(/\b(study guides?|study sheets?|this page|the prompt on|more important|less important|can skip)\b/i).length, find(/\b(study guides?|study sheets?|this page|the prompt on|more important|less important|can skip)\b/i));
+check('no long dashes', !find(/[\u2013\u2014]/).length && !/[\u2013\u2014]/.test(src + read('terms.html') + read('workstyles.html')), find(/[\u2013\u2014]/));
+
+// ---------------------------------------------------------------- Words
+const T = open('terms.html', '#g-dns', {}), V = T.Words.make(T.GLOSSARY, T.PICKS, (T.MOVED || {}).topics, T.Prep.impOf);
+const files = []; (function walk(d) { fs.readdirSync(path.join(SITE, d), { withFileTypes: true }).forEach((f) => { const p = d ? d + '/' + f.name : f.name; if (f.isDirectory()) walk(p); else if (/\.(js|html)$/.test(f.name)) files.push(p); }); })('');
+const links = [...new Set([].concat(...files.map((f) => [...read(f).matchAll(/terms\.html[^"'\s\\)]*#g-([a-z0-9][a-z0-9-]*)/g)].map((m) => m[1]))))];
+check('every word that a page links to exists', links.every((id) => V.has(id)), links.filter((id) => !V.has(id)));
+check('a word opens under the anchor that other pages use', /<article[^>]* id="g-dns"/.test(T.html()) && /IP address/.test(plain(T.html())) && /Example/.test(T.html()));
+const ids = T.GLOSSARY.map((g) => g.id), step = Math.ceil(ids.length / 6);
+check('so does any other word', ids.filter((x, i) => i % step === 0).every((id) => new RegExp('id="g-' + id + '"').test(open('terms.html', '#g-' + id, {}).html())));
+check('ids are unique and safe in an address', new Set(ids).size === ids.length && ids.every((id) => /^[a-z0-9][a-z0-9-]*$/.test(id)));
+const letters = V.letters(), rows = [].concat(...letters.map((l) => l.list)), there = new Set([].concat(...rows.map((id) => [id].concat(V.twins(id)))));
+check('each word is under a letter, or under a word with the same name', ids.every((id) => there.has(id)) && rows.length === new Set(rows).size && letters.length <= 27, ids.filter((id) => !there.has(id)).slice(0, 5));
+check('each word leads to a topic', ids.every((id) => V.topics(id).length && T.StudyMap.subject(V.topics(id)[0])), ids.filter((id) => !V.topics(id).length).slice(0, 5));
+const top = (q) => V.find(q).slice(0, 1).map((id) => V.by[id].term)[0];
+[['dns', 'DNS'], ['What is DNS?', 'DNS'], ['tcp', 'TCP'], ['partition', 'Partition'], ['indexes', 'Index'], ['network address translation', 'NAT'], ['critical path', 'Critical path']].forEach((x) => check('search for "' + x[0] + '" finds ' + x[1], top(x[0]) === x[1], top(x[0])));
+check('no hits for a word that is not there', V.find('qqqq zzzz').length === 0 && V.find('  ').length === 0);
+const planned = open('terms.html', '', box({ planPick: { card: '', job: 'aws-support', kind: 'tech', time: '1d' }, log: [{ uid: 'a', kind: 'term', id: 'ttl', rate: 'missed', at: '2026-12-22 10:00' }] })).html();
+check('the words of the last plan come first, then the letters', planned.indexOf('Words of my last plan') > 0 && planned.indexOf('Words of my last plan') < planned.indexOf('data-letter="A"'));
+check('a word marked Not sure is still marked', /Words I was not sure about/.test(planned) && /data-term="ttl"/.test(planned));
+const quizTopic = open('terms.html', '?topic=networking&brief=1', {}).html(), few = open('terms.html', '?ids=dns,ttl,no-such-word&hide=1', {}).html();
+check('addresses of the older pages still work', /data-term="dns"/.test(quizTopic) && !/data-letter/.test(quizTopic) && (few.match(/data-term=/g) || []).length === 2 && /class="asked"/.test(few));
+check('no links to pages that are gone', !/href="[^"]*(guide|subject|subjects|interview|study|prepare)\.html/.test([planned, quizTopic, T.html(), home, ask, bank, seen('?employer=amazon').html()].join('')));
+
+// ---------------------------------------------------------------- Work Styles practice
+const ws = open('workstyles.html', '', box({ ws: { pairs: { at: '2026-12-01 09:00', n: 18, avg: 7.4 } } })).html(), lead = plain((ws.match(/<p class="lead">([\s\S]*?)<\/p>/) || [])[1] || '');
+check('Work Styles says in 2 sentences who needs it', (lead.match(/[.!?](\s|$)/g) || []).length === 2 && /online assessment/.test(lead), lead);
+check('the last result of the old page is shown', /2026-12-01, 18 pairs, 7\.4 seconds/.test(plain(ws)), plain(ws).slice(0, 300));
+check('both parts open', (open('workstyles.html', '?part=pairs', {}).html().match(/class="opt"/g) || []).length === 2 && (open('workstyles.html', '?part=rate', {}).html().match(/class="opt"/g) || []).length === 5);
+
+console.log('\n' + pass + ' passed, ' + fail + ' failed');
+process.exit(fail ? 1 : 0);

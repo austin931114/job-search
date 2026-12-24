@@ -201,7 +201,7 @@
   function taskResults(log) {
     var s = P.load(), v = s.scen || {}, out = {}, k;
     for (k in v.items || {}) if (Object.prototype.hasOwnProperty.call(v.items, k)) out[k] = v.items[k];
-    (log || s.log || []).forEach(function (e) { if (e && e.kind === 'scen' && e.id && e.max && !(v.since && String(e.at) < v.since)) out[e.id] = { got: e.got, max: e.max, at: e.at }; });
+    (log || s.log || []).forEach(function (e) { if (e && e.kind === 'scen' && e.id && e.max && !(v.since && String(e.at) <= v.since)) out[e.id] = { got: e.got, max: e.max, at: e.at }; });
     return out;
   }
   // The list of the kinds, for practice.html and scenarios.html: the first 6, and the others closed. done: what taskResults gives.

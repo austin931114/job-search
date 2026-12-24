@@ -287,8 +287,8 @@ h1 + .field { margin: 1rem 0 1.5rem; }
   function stop(t) { return /[.!?'"]$/.test(t) || !t ? t : t + '.'; }
   // Takes out of a text of the data what only made sense on the older pages, or for one person.
   function clean(t) {
-    return str(t).replace(/^\*\*(More|Less) important\.\*\*\s*/, '').replace(/ \(see the prompt on [^)]*\)/g, '').replace(/, such as the layoff,/g, ',')
-      .replace(/; the employer picker on this page has some of them/, '; "For one employer" on this site has some of them').replace(/; your invitation said about \d+/g, '').replace(/ All 16 principles are in the study guide section[^.]*\./, '').replace(/\bThe lesson:/g, 'What you learned:').replace(/^Lesson:/, 'What you learned:')
+    return str(t).replace(/^\*\*(More|Less) important\.\*\*\s*/, '').replace(/ \(see the prompt on [^)]*\)/g, '').replace(/, such as the \w+, then /g, ', then ')
+      .replace(/; the employer picker on this page has some of them/, '; "For one employer" on this site has some of them').replace(/; your \w+ said about \d+/g, '').replace(/ All 16 principles are in the study guide section[^.]*\./, '').replace(/\bThe lesson:/g, 'What you learned:').replace(/^Lesson:/, 'What you learned:')
       .replace(/\ba piece of (work|advice)\b/g, function (all, x) { return x === 'work' ? 'a task' : 'advice'; }).replace(/\bOne piece of advice\b/g, 'The advice').replace(/\bpiece of advice\b/g, 'advice').replace(/\bpieces of (work|advice)\b/g, function (all, x) { return x === 'work' ? 'tasks' : 'advice'; })
       .replace(/\bone lesson\b/g, 'what you learned').replace(/\bOne honest lesson\b/g, 'One honest thing that you learned').replace(/\bthe lesson\b/g, 'what you learned').replace(/\ba lesson\b/g, 'something you learned')
       .replace(/^How you noticed the pattern\./, 'How you noticed that the cases were alike.');
@@ -369,13 +369,13 @@ h1 + .field { margin: 1rem 0 1.5rem; }
       (b.bank || []).forEach(function (x, i) { if (x.id) return; var k = i + 1; while (had['k' + k]) k++; x.id = 'k' + k; had[x.id] = 1; n++; });
       return n > 0;
     }
-    // The bank story that an older page noted for a question: by its title, or "Story 3" for one without a title.
+    // The bank story that an older page noted for a question: by its title, or "Story 3" for one without a title, which has the id k3 (see ids).
     function noted(b, pid) {
       var t = str(((b.stories || {})[pid] || {}).bank).trim(), l = b.bank || [], i, m;
       if (!t) return null;
       for (i = 0; i < l.length; i++) if (str(l[i].title).trim() === t) return read(b, 'b:' + l[i].id);
       m = /^Story (\d+)$/.exec(t);
-      return m && l[m[1] - 1] ? read(b, 'b:' + l[m[1] - 1].id) : null;
+      return m ? read(b, 'b:k' + m[1]) : null;
     }
     // The story of one prompt itself: the one chosen for it, its own, or the bank story noted for it.
     function own(b, pid) {

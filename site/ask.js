@@ -18,6 +18,12 @@
   function M() { return window.StudyMap; }
   function SP() { return window.StudyPlan; }
   function own(o, k) { return !!o && Object.prototype.hasOwnProperty.call(o, k); }
+  // Names come from addresses too, and "constructor" is a name that every plain object has. So: look up only what an object owns,
+  // and keep the engine's own tables without a prototype.
+  function at(o, k) { return own(o, k) ? o[k] : undefined; }
+  function table() { return Object.create(null); }
+  function subject(id) { var s = M().subject(id); return s && s.id === id ? s : null; }
+  function mixOf(name) { return own(SP().mixes(), name) ? SP().mixOf(name) : null; }
   function split(s) { return (s || '').split(/\s+/).filter(Boolean); }
   function uniq(a) { var seen = {}; return a.filter(function (x) { if (own(seen, x)) return false; seen[x] = true; return true; }); }
   function flat(a) { return [].concat.apply([], a); }
@@ -31,13 +37,13 @@
   // The key of a question in the answer log (saidKeys in plan.js). A pattern had none before: its key is its ref.
   function keyOf(ref) { var i = ref.indexOf('#'); return i < 0 ? 'sec:' + ref : ref.slice(i + 1).indexOf('p-') === 0 ? ref : ref.slice(0, i) + '#t-' + ref.slice(i + 1); }
   function refOf(key) { return moved(key.indexOf('sec:') === 0 ? key.slice(4) : key.replace('#t-', '#')); }
-  function place(ref) { return (window.PLACES || {})[ref.indexOf('#') < 0 ? ref : keyOf(ref)] || null; }
+  function place(ref) { return at(window.PLACES, ref.indexOf('#') < 0 ? ref : keyOf(ref)) || null; }
 
   // Everything that depends only on the data files: the topic of each ref, and the reports of each ref.
   var IX = null;
   function index() {
     if (IX && IX.s === window.SUBJECTS && IX.m === window.MOVED && IX.a === window.ASKED) return IX;
-    IX = { s: window.SUBJECTS, m: window.MOVED, a: window.ASKED, topicOf: {}, read: {}, deeper: {}, cases: {}, caseOf: {}, asked: {}, lists: {} };
+    IX = { s: window.SUBJECTS, m: window.MOVED, a: window.ASKED, topicOf: table(), read: table(), deeper: table(), cases: table(), caseOf: table(), asked: table(), lists: table() };
     var all = flat((window.SUBJECTS || []).map(function (g) { return g.list; }));
     // First the refs that are still in use, then the merged ones, so that a question stays in its own topic.
     [false, true].forEach(function (merged) {
@@ -74,13 +80,13 @@
   function freqOf(n, of) { return n >= 4 && n * 10 >= of ? 3 : n >= 2 && n * 20 >= of ? 2 : n ? 1 : 0; }
   // The rows of a job family and round in asked.js, as [ref, reports for this round, freq, reports for its other rounds].
   function reported(fam, kind) {
-    var A = window.ASKED || {}, of = ((A.of || {})[fam] || {})[kind] || 0;
-    return (((A.jobs || {})[fam] || {})[kind] || []).map(function (x) { return [x[0], x[1], x[1] ? freqOf(x[1], of) : x[2] ? 1 : 0, x[2] || 0]; });
+    var A = window.ASKED || {}, of = at(at(A.of, fam), kind) || 0;
+    return (at(at(A.jobs, fam), kind) || []).map(function (x) { return [x[0], x[1], x[1] ? freqOf(x[1], of) : x[2] ? 1 : 0, x[2] || 0]; });
   }
   // Without a plan, a question is asked as often as in the job family and round where it comes most.
   function best(ref) {
     var I = index();
-    if (!I.best) { I.best = {}; Object.keys((window.ASKED || {}).jobs || {}).forEach(function (f) { Object.keys(window.ASKED.jobs[f]).forEach(function (k) { reported(f, k).forEach(function (x) { var r = moved(x[0]); I.best[r] = Math.max(I.best[r] || 0, x[2]); }); }); }); }
+    if (!I.best) { I.best = table(); Object.keys((window.ASKED || {}).jobs || {}).forEach(function (f) { Object.keys(window.ASKED.jobs[f]).forEach(function (k) { reported(f, k).forEach(function (x) { var r = moved(x[0]); I.best[r] = Math.max(I.best[r] || 0, x[2]); }); }); }); }
     return I.best[ref] || (asked(ref).n ? 1 : 0);
   }
 
@@ -121,7 +127,7 @@
   function part(ref) {
     var i = ref.indexOf('#'), G, x;
     if (i < 0) return (window.GUIDE || []).filter(function (s) { return s.id === ref; })[0] || null;
-    G = (window.INTERVIEW || {})[ref.slice(0, i)]; x = ref.slice(i + 1);
+    G = at(window.INTERVIEW, ref.slice(0, i)); x = ref.slice(i + 1);
     if (!G) return null;
     return x.indexOf('p-') === 0 ? (G.patterns || []).filter(function (p) { return 'p-' + p.id === x; })[0] || null : (G.topics || []).filter(function (t) { return t.id === x; })[0] || null;
   }
@@ -263,7 +269,7 @@
   var MISTAKE = 'Common mistake', EMPTY = { short: '', shortKind: 'answer', points: [], trap: [], trapName: MISTAKE, next: [], deep: '', media: '', sources: '' };
   function q(ref, o) {
     ref = moved(ref);
-    var id = isTask(ref) ? '' : topicOf(ref), s = id && M().subject(id), p = place(ref), a = asked(ref), x = null, c = null;
+    var id = isTask(ref) ? '' : topicOf(ref), s = id && subject(id), p = place(ref), a = asked(ref), x = null, c = null;
     if (!s) return null;
     var out = { ref: ref, topic: id, topicName: s.name, title: plain(p ? p[0] : ref).replace(/^Follow-up chains?: /, '').split(': ')[0], also: a.also, src: a.src, imp: impOf(ref) };
     function get(k, f) { Object.defineProperty(out, k, { enumerable: true, get: f }); }
@@ -288,7 +294,7 @@
   // core: the questions that were reported or that the site calls More important, most asked first. extra: the rest.
   function topic(id) {
     id = movedTopic(id);
-    var s = M().subject(id), g = s && M().groupOf(id), k, read, all, most;
+    var s = subject(id), g = s && M().groupOf(id), k, read, all, most;
     if (!s) return null;
     k = M().picks(id); read = index().read[id] || []; all = read.concat(index().deeper[id] || []);
     most = all.filter(function (r) { return asked(r).n || (read.indexOf(r) >= 0 && impOf(r) === 'more'); });
@@ -299,17 +305,22 @@
 
   // ------------------------------------------------------------ tasks: the cases of the guides, by their ref ("network#nsc-17")
   var KINDS = { fault: 'Find the cause', role: 'Answer the customer', design: 'Design a solution', write: 'Write it yourself' };
-  function kindOf(ref) { var g = ref.split('#'); return g[0] === 'incident' || g[0] === 'se' ? 'role' : g[0] === 'design' ? 'design' : g[0] === 'devops' && /^(wr|sc)-/.test(g[1]) ? 'write' : 'fault'; }
+  function kindOf(ref) { var g = ref.split('#'); return g[0] === 'incident' || g[0] === 'se' || g[1] === 's-live-role' ? 'role' : g[0] === 'design' ? 'design' : g[0] === 'devops' && /^(wr|sc)-/.test(g[1]) ? 'write' : 'fault'; }
   function command(c) {
     c = String(c);
     if (/^(EC2 console|CloudTrail|CloudWatch|Browser:|Phone:)/.test(c)) return '<b>' + P().esc(c) + '</b>';
     return c.length <= 28 ? '<code>' + P().esc(c) + '</code>' : '<code class="long">' + c.split(' ').map(function (w) { return w.length > 1 && w.length <= 34 ? '<span>' + P().esc(w) + '</span>' : P().esc(w); }).join(' ') + '</code>';
   }
+  // A guide has one title for the steps of all its tasks. Three kinds of tasks need another one.
+  function stepsName(x, k, name) {
+    if (name !== 'Order of checks') return name;
+    return k === 'role' ? 'What to do, in order' : k === 'write' || /^Hands-on/.test(x.title) ? 'How to do it' : name;
+  }
   // task(ref): title, says, first (what to ask first), example, steps, fix and tell are HTML. sim: open the steps one by one.
   // stepsName, fixName and tellName are the titles for these parts. loaded says whether the texts are there.
   function task(ref) {
     ref = moved(ref);
-    var id = index().caseOf[ref], g = ref.split('#'), G = (window.INTERVIEW || {})[g[0]], p = (window.PLACES || {})[ref], k = kindOf(ref);
+    var id = index().caseOf[ref], g = ref.split('#'), G = at(window.INTERVIEW, g[0]), p = at(window.PLACES, ref), k = kindOf(ref);
     if (!id) return null;
     var x = window.InterviewGuide && G && (G.scenarios || []).filter(function (s) { return s.id === g[1]; })[0];
     var o = { ref: ref, topic: id, topicName: M().subject(id).name, kind: k, kindName: KINDS[k], title: P().fmt(x ? x.title : p ? p[0] : ref), loaded: !!x, sim: !!(x && x.sim), says: '', first: '', example: '', steps: [], fix: '', tell: '', sources: '' };
@@ -320,7 +331,7 @@
     o.says = P().fmt(x.says); o.first = txt(x.first); o.fix = txt(x.fix); o.tell = txt(x.tell);
     o.example = x.ex ? '<h3>' + P().fmt(x.ex.label) + '</h3>' + pre(x.ex.code) : '';
     o.steps = x.steps.map(function (s) { return typeof s === 'string' ? { 'do': txt(s), cmd: '', code: '', tells: '' } : { 'do': txt(s['do']), cmd: s.cmd ? command(s.cmd) : '', code: pre(s.code), tells: txt(s.tells) }; });
-    o.stepsName = L.steps || 'Order of checks'; o.fixName = (L.fix || 'Then').replace(/:$/, ''); o.tellName = (L.tell || 'Tell the customer').replace(/:$/, '');
+    o.stepsName = stepsName(x, k, L.steps || 'Order of checks'); o.fixName = (L.fix || 'Then').replace(/:$/, ''); o.tellName = (L.tell || 'Tell the customer').replace(/:$/, '');
     if (x.s) pen.cite(x.s);
     o.sources = sourceList(page.order);
     return o;
@@ -372,7 +383,7 @@
   function moreFiles(id) {
     id = movedTopic(id);
     var known = (window.ASKED || {}).more, t = topic(id), guides = {};
-    if (known) return split(known[id]).map(function (f) { return 'data/interview/' + f + '.js'; });
+    if (known) return split(at(known, id)).map(function (f) { return 'data/interview/' + f + '.js'; });
     if (t) t.core.concat(t.extra, t.cases).forEach(function (r) { if (r.indexOf('#') > 0) guides[r.split('#')[0]] = true; });
     return P().kinds(['interview']).filter(function (f) { var m = /interview\/([a-z]+)-(\w+)/.exec(f); return guides[m[1]] && (m[1] === 'industry' || /sources|review|practice|cases/.test(m[2])); });
   }
@@ -419,13 +430,13 @@
   function textOf(id) { return id ? SP().cardText(id) : null; }
   // list(o): [{ ref, n, freq, later }], most asked first. o: { job, card or mix, kind }.
   function list(o) {
-    var id = (o.mix ? 'mix:' + o.mix + JSON.stringify(SP().mixOf(o.mix)) : key(o)) + ' ' + Object.keys(window.CARD || {}).length, L = index().lists;
+    var id = (o.mix ? 'mix:' + o.mix + JSON.stringify(mixOf(o.mix)) : key(o)) + ' ' + Object.keys(window.CARD || {}).length, L = index().lists;
     if (!L[id]) { L[id] = makeList(o); LAST = { o: null, by: null }; }
     return L[id];
   }
   function makeList(o) {
-    var m = o.mix ? SP().mixOf(o.mix) : null, c, fam, by = {}, drop = {}, lists;
-    if (!o.mix) { c = o.card && SP().card(o.card); fam = c ? c.job : o.job; return fam ? famList(fam, o.kind || 'tech', textOf(o.card)) : []; }
+    var m = o.mix ? mixOf(o.mix) : null, c, fam, by = table(), drop = table(), lists;
+    if (!o.mix) { c = o.card && SP().card(o.card); fam = c ? c.job : o.job; return M().job(fam) ? famList(fam, (SP().kind(o.kind) || SP().kind('tech')).id, textOf(c && c.id)) : []; }
     if (!m) return [];
     (m.drop || []).forEach(function (id) { drop[movedTopic(id)] = true; });
     c = m.card && SP().card(m.card); fam = c ? c.job : m.job;
@@ -440,7 +451,7 @@
   var LAST = { o: null, by: null }, HERE = null;
   function count(ref, o) {
     if (o === undefined && window.PLANS) o = HERE = HERE || SP().here();
-    if (o && (LAST.o !== o || !LAST.by)) { LAST = { o: o, by: {} }; list(o).forEach(function (x) { LAST.by[x.ref] = x; }); }
+    if (o && (LAST.o !== o || !LAST.by)) { LAST = { o: o, by: table() }; list(o).forEach(function (x) { LAST.by[x.ref] = x; }); }
     return (o && LAST.by[ref]) || { ref: ref, n: asked(ref).n, freq: best(ref) };
   }
 
@@ -475,10 +486,10 @@
   function depth() { return P().load().studyMode === 'deep' ? 'deep' : 'quick'; }
   // plan(o): o is what StudyPlan.here() gives, or the same made by hand: { job, card or mix, kind, time }.
   function plan(o) {
-    if (!o || (o.mix && !SP().mixOf(o.mix)) || (!o.mix && !o.card && !o.job)) return null;
-    var T = SP().time(o.time) || SP().time('1d'), mix = o.mix && SP().mixOf(o.mix), K = SP().kind(mix ? mix.kind : o.kind) || SP().kind('tech'), c = !mix && o.card && SP().card(o.card), J = M().job(c ? c.job : o.job);
+    if (!o || (o.mix && !mixOf(o.mix)) || (!o.mix && !o.card && !o.job)) return null;
+    var T = SP().time(o.time) || SP().time('1d'), mix = o.mix && mixOf(o.mix), deep = o.depth === 'deep' || o.depth === 'quick' ? o.depth : depth(), K = SP().kind(mix ? mix.kind : o.kind) || SP().kind('tech'), c = !mix && o.card && SP().card(o.card), J = M().job(c ? c.job : o.job);
     if (!mix && !J) return null;
-    var room = ROOM[T.id] || 0, each = LEARN[o.depth || depth()] + SAY, all = setsOf(list(o)), done = ticks(o), sets = [], used = 0;
+    var room = ROOM[T.id] || 0, each = LEARN[deep] + SAY, all = setsOf(list(o)), done = ticks(o), sets = [], used = 0;
     all.some(function (refs) {
       if (room && sets.length && used + refs.length * each > room) return true;
       used += refs.length * each;
@@ -487,7 +498,7 @@
       return false;
     });
     var refs = flat(sets.map(function (s) { return s.refs; })), now = sets.filter(function (s) { return !s.done; })[0];
-    return { o: o, name: mix ? o.mix : c ? c.employer + ': ' + c.title : J.name, kind: K.id, kindName: K.name, when: T.name, at: SP().interviewAt(o), depth: o.depth || depth(), test: K.id === 'test',
+    return { o: o, name: mix ? o.mix : c ? c.employer + ': ' + c.title : J.name, kind: K.id, kindName: K.name, when: T.name, at: SP().interviewAt(o), depth: deep, test: K.id === 'test',
       count: refs.length, doneCount: refs.filter(function (r) { return state(r) === 'got'; }).length, minutes: used, sets: sets, setsDone: sets.filter(function (s) { return s.done; }).length,
       next: now ? { set: now.num, what: now.learned ? 'mock' : 'learn' } : null, left: flat(all.slice(sets.length)) };
   }
@@ -523,7 +534,7 @@
   function useLog(log) {
     log = log || P().load().log || [];
     var by = window.Learn.said(log, P().load().said), done = (P().load().scen || {}).items || {};
-    SAID = {}; HEARD = [];
+    SAID = table(); HEARD = [];
     Object.keys(by).forEach(function (k) { by[k].forEach(function (x) { heard(refOf(k), x.r, ms(x.at)); }); });
     function result(id, x) { if (id && id.indexOf('#') > 0 && isTask(moved(id))) note(moved(id), x.got >= x.max ? 'got' : 'missed', ms(x.at)); }
     Object.keys(done).forEach(function (id) { result(id, done[id]); });
@@ -558,7 +569,7 @@
   function due(now) {
     now = now || Date.now();
     if (!SAID) useLog();
-    var L = window.Learn, at = nextInterview(now), st = L.states(HEARD, { now: now, interviewAt: at }), when = {}, wait = L.SETTINGS.short.missSteps[0] * 60000;
+    var L = window.Learn, at = nextInterview(now), st = L.states(HEARD, { now: now, interviewAt: at }), when = table(), wait = L.SETTINGS.short.missSteps[0] * 60000;
     HEARD.forEach(function (e) { when[e.id] = Math.max(when[e.id] || 0, e.at); });
     return L.redo(st, Object.keys(when).filter(function (r) { return topicOf(r) && !isTask(r) && (st[r].status !== 'missed' || now - when[r] >= wait); })
       .sort(function (a, b) { return when[a] - when[b]; }), { interviewAt: at, now: now });

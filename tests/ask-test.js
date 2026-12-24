@@ -292,6 +292,24 @@ const refs = [...new Set(named.map(A.moved))], jobs = W.StudyMap.jobs().map((j) 
   check('an address of the new pages stays as it is', A.old('learn.html?topic=dns') === 'learn.html?topic=dns' && A.old('https://example.com/a') === 'https://example.com/a');
 }
 
+// ---------------------------------------------------------------- names from an address that nobody knows
+{
+  const bad = [], w = full(''), a = w.Ask, tryIt = (what, f, ok) => { let r; try { r = f(); } catch (e) { bad.push(what + ' throws ' + e.message); return; } if (!ok(r)) bad.push(what + ' gives ' + (JSON.stringify(r) || String(r)).slice(0, 80)); };
+  const none = (r) => r === null, empty = (r) => r.length === 0, text = (r) => typeof r === 'string', any = () => true;
+  ['constructor', 'toString', '__proto__', 'hasOwnProperty', 'nothing', '', 'constructor#name', 'network#constructor', 'network#p-constructor'].forEach((x) => {
+    tryIt('topic ' + x, () => a.topic(x), none); tryIt('q ' + x, () => a.q(x), none); tryIt('case ' + x, () => a.case(x), none); tryIt('last ' + x, () => a.last(x), none);
+    tryIt('topicOf ' + x, () => a.topicOf(x), empty); tryIt('state ' + x, () => a.state(x), (r) => r === 'new'); tryIt('moved ' + x, () => a.moved(x), (r) => r === x);
+    tryIt('cases of the topic ' + x, () => a.cases({ topic: x || 'nothing' }), empty); tryIt('case with the id ' + x, () => a.cases({ id: x || 'nothing' }), empty); tryIt('cases of the kind ' + x, () => a.cases({ kind: x || 'nothing', n: 5 }), empty);
+    tryIt('more ' + x, () => a.more(x), (r) => !r.short.length && !r.cmds.length); tryIt('load ' + x, () => a.load([x], () => {}), any); tryIt('loadMore ' + x, () => a.loadMore(x, () => {}), any);
+    tryIt('list of the job ' + x, () => a.list({ job: x, kind: 'tech' }), empty); tryIt('plan of the job ' + x, () => a.plan({ job: x, kind: 'tech', time: '1d' }), none);
+    tryIt('plan of the card ' + x, () => a.plan({ card: x, kind: 'tech', time: '1d' }), none); tryIt('plan of the mix ' + x, () => a.plan({ mix: x, time: '1d' }), none);
+    tryIt('round and time ' + x, () => a.plan({ job: 'support', kind: x, time: x, depth: x }), (p) => p.sets.length > 5 && p.kind === 'tech' && p.minutes > 60 && p.minutes <= 360);
+    tryIt('set ' + x, () => a.setDone({ job: 'support', kind: 'tech', time: '1d' }, x), (r) => r === false); tryIt('tick of set ' + x, () => a.mark({ job: 'support', kind: 'tech', time: '1d' }, x, 'learned'), any);
+    tryIt('address ' + x, () => a.href.learn({ topic: x, q: x }) + a.href.mock({ topic: x }) + a.href.case({ id: x }) + a.href.plan({ job: x, kind: x, time: x }), text);
+  });
+  check('a name that nobody knows gives nothing, and no error', !bad.length, some(bad));
+}
+
 // ---------------------------------------------------------------- questions that were merged
 {
   const w = full(''), a = w.Ask, from = 'network#dns', to = refs.filter((r) => a.topicOf(r) === 'tls')[0];

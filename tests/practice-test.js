@@ -417,6 +417,19 @@ function work(t, how) {
   check('a task that is done well is not among the missed ones', /None$/.test(text(open('scenarios.html?role=support', box).one('[data-go="missed"]'))));
 }
 {
+  // Clearing the results: they stay away after a reload, and a task of case.html keeps its own.
+  const id = full.w.SCEN.filter((x) => x.type === 'judge')[0].id, live = A.cases({ kind: 'design' })[0], box = { local: {} }, t = open('scenarios.html?ids=' + id + '&start=1&role=support', box);
+  work(t, 'w'); t.w.Ask.rate(live, 'got');
+  const again = open('scenarios.html?role=support', box), missed = () => text(again.one('[data-go="missed"]'));
+  const kind = (x) => x.w.Practice.kindList(x.w.SCEN, x.w.Practice.taskResults()), done = (h, name) => new RegExp('<b>' + name + '</b></span><span class="m">1 of').test(h);
+  check('a missed task and a task of case.html count for their own kinds', /1 task$/.test(missed()) && done(kind(again), 'Pick the best answer') && done(kind(again), A.KINDS.design) && !done(kind(again), 'Write a design'), missed());
+  again.body.querySelector('#mine').open = true;
+  again.click('#reset');
+  const after = open('scenarios.html?role=support', box);
+  check('cleared results stay away after a reload', /None$/.test(missed()) && /None$/.test(text(after.one('[data-go="missed"]'))) && /No results yet/.test(after.body.querySelector('#history').textContent) && !done(kind(after), 'Pick the best answer'));
+  check('and the results of case.html stay', done(kind(after), A.KINDS.design));
+}
+{
   const of = (id) => full.w.PICKS[id].ex.split(/\s+/), dns = open('scenarios.html?subjects=dns&start=1&role=support');
   check('the old address with a topic starts its tasks', taskAt(dns) === 'run' && of('dns').includes(taskOn(dns).id), taskAt(dns));
   const kind = open('scenarios.html?types=judge&count=5&start=1&role=support');
