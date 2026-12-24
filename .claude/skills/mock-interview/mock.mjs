@@ -127,6 +127,7 @@ const OWN = ['project', 'stories', 'lp', 'leader', 'limit', 'model-worked'], TAL
 const TASK_MIN = 6, EACH = 3; // minutes, with the follow-up and the feedback
 function kindOf(W, ref) {
   const id = W.Ask.topicOf(ref), t = W.Ask.topic(id);
+  if (W.Ask.case(ref)) return 'find the cause';
   return OWN.includes(id) ? 'own story' : TALK.includes(id) || /^(System and solution design|Working with customers)$/.test(t ? t.group : '') ? 'case' : 'technical';
 }
 function closest(all, word) {
@@ -158,9 +159,10 @@ function choose(W) {
   }
   const mine = P ? [].concat(...P.sets.map((s) => s.refs)) : [];
   if (opt.again) {
-    const every = P ? mine : [].concat(...topicsOf(W).map((x) => { const t = A.topic(x[0]); return t ? t.core.concat(t.extra) : []; }));
+    const every = P ? mine : [].concat(...topicsOf(W).map((x) => { const t = A.topic(x[0]); return t ? t.core.concat(t.extra, t.cases.filter((r) => A.case(r).kind === 'fault')) : []; }));
     refs = every.filter((r, i) => every.indexOf(r) === i && A.state(r) === 'again');
-    if (!P) refs.sort((a, b) => A.q(b, null).n - A.q(a, null).n);
+    const n = (r) => (A.q(r, null) || { n: 0 }).n;
+    if (!P) refs.sort((a, b) => n(b) - n(a));
     if (!refs.length) fail('No question is rated Not yet' + (P ? ' in this round' : '') + '. Start a round with --job, --card or --topic.');
     out.label = 'Questions rated Not yet' + (P ? ', ' + out.label : '');
     refs = refs.slice(0, Math.max(1, Math.floor(minutes / EACH)));
@@ -246,9 +248,9 @@ function facts() {
   W.Ask.load([it.ref], () => {});
   const c = W.Ask.case(it.ref);
   say('FOR YOU ONLY. Give a fact when it is asked for, one at a time. Never say the cause.');
-  c.steps.forEach((x, i) => say((i + 1) + '. Check: ' + [x.do, x.cmd, x.code].map(plain).filter(Boolean).join(' ') + (x.tells ? '\n   Fact: ' + plain(x.tells) : '')));
+  c.steps.forEach((x, i) => say((i + 1) + '. Check: ' + [x.do, x.cmd, x.code].map(plain).filter(Boolean).join(' ') + (x.tells ? '\n   What it tells: ' + plain(x.tells) : '')));
   say('Cause and fix: ' + plain(c.fix));
-  say('Where a check has no fact, answer in a way that fits this cause. When they name a cause, or give up, run: followup');
+  say('Pick the one result of each check that fits this cause, and keep to it. When they name a cause, or give up, run: followup');
 }
 function followup() {
   const s = load(), it = now(s), W = site(), A = W.Ask;
@@ -284,7 +286,7 @@ async function rate() {
   const task = it.kind === 'find the cause', pts = task ? A.case(ref).steps.map((x) => plain(x.do)) : A.q(ref, null).points.map(plain);
   let said = s.empty ? [] : null;
   if (opt.points && !s.empty) {
-    said = opt.points === 'none' ? [] : opt.points.split(',').map((x) => Number(x) - 1);
+    said = opt.points === 'none' ? [] : opt.points.split(',').map((x) => Number(x) - 1).filter((x, i, a) => a.indexOf(x) === i).sort((a, b) => a - b);
     if (said.some((x) => !Number.isInteger(x) || !pts[x])) fail('--points takes numbers from 1 to ' + pts.length + ', or none.');
   }
   if (r === 'got' && said && said.length * 2 < pts.length && !task) fail('Got it needs at least half of the ' + pts.length + ' key points. Rate it again, or correct --points.');
