@@ -42,7 +42,7 @@ Typical: not known for this title. A senior software engineer's process took abo
 - Follow-up depth: not reported.
 - What a strong answer shows:
   - A plain "no" on audit experience, followed by what you learned: what a trial balance and a control matrix are, and how a SOC 2 or SOX engagement runs.
-  - The form asked no salary question. Before any call, read the salary note in [the application draft](../application-drafts/037-fieldguide-2026-12-18.md); the posted range was $84K to $99K plus equity (as of 2026-12-18; report 037) (the tracked draft is now a short stub; the full draft is in `private/application-drafts/037-fieldguide-2026-12-18.md`, not in git).
+  - The form asked no salary question. Before any call, read the salary note in the full application draft (`private/application-drafts/037-fieldguide-2026-12-18.md`, not in git); the posted range was $84K to $99K plus equity (as of 2026-12-18; report 037).
 
 ### Hiring manager or implementation team (More important)
 - What they probe [inferred from JD]: configuring engagement templates, user roles and permissions; data migration and validation; translating documented requirements into configuration; QA; testing cycles and issue write-ups for Support, Product and Engineering; go-live prep; customer calls; AI "vibe coding" agents (as of 2026-12-18; [1]).

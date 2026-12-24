@@ -34,7 +34,7 @@
 | Culture screen | **pass.** Your `culture_screen.require` item is a practical interview process. The posting itself states a panel interview and possibly an exercise; no algorithm rounds. |
 | TL;DR | A mid-level county data analyst seat in Fairfax that turns domestic violence program and grant data into Power BI dashboards and reports for leadership, staff and funders; the analysis skills fit, the tool (Power BI), the domain and the starting pay are the questions. |
 
-**Work-authorization check:** ➖ Not needed. The role is in the United States, which is in your `authorized_in`, and `needs_sponsorship` is false. The posting has no sponsorship or citizenship sentence.
+**Work-authorization check:** Passes. The posting has no sponsorship or citizenship sentence.
 
 **Gates passed:** blacklist (Amazon and AWS only). Dealbreakers: Hard Limit 1, Fairfax is a borderline city (include, flag "borderline commute"). Hard Limit 2, the posting requires "a criminal background check and a Child Protective Services Registry check"; that is not a security clearance, clearance eligibility or a public trust designation, and there is no citizenship line, so it is not a hit (you answer the background questions yourself). Hard Limit 3, no 3+ year requirement in cloud architecture, program management or critical facilities. Hard Limit 4, "II" level; the top of the range is $134,721.60, below the $150,000 signal. Hard Limit 5, the physical line (lift up to 30 pounds) is general office wording, not technician work. Hard Limits 6 to 8: not a software development engineer role, no travel stated, not Amazon. Pay floor: the range top ($134,721.60) is above your $90,000 minimum, so the floor rule does not fire; the starting-pay risk is scored in Block D.
 
@@ -106,7 +106,7 @@ Pass 1 (Importance from the JD alone) was written before cv.md was read; Importa
 - **Variable or conditional cash:** none stated.
 - **Expected stable cash:** base only.
 - **Non-cash benefits:** "W BN" means with benefits; the saved posting does not list them.
-- **Fit with your targets:** the top of the range is above your $90,000 floor and the midpoint is above your $100,000 target, but the normal starting point ($76,983.71) is $13,016.29 under your floor. **Risk: an offer may land under $90,000.** Your form answer ($110,000 to $130,000) sits above the usual cap for a new hire (the midpoint) and would need extra approvals.
+- **Fit with your targets:** the top of the range is above your $90,000 floor and the midpoint is above your $100,000 target, but the normal starting point ($76,983.71) is $13,016.29 under your floor. **Risk: an offer may land under $90,000.**
 - **Demand:** Fairfax County posts many data and analyst roles (Data Analyst III at the Park Authority, Statistical and Data Specialist II at the Sheriff's Office in 2024). This posting is a re-advertisement.
 - **Comp score:** 2.5/5 (the full range is market level for a county analyst, but the likely starting band, minimum to midpoint, sits partly below your floor).
 

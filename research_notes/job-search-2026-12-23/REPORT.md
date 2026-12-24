@@ -14,7 +14,6 @@ Helpers read each posting on the employer's own site and built a report, a tailo
 
 **What the owner approved:**
 - All 13 Apply jobs.
-- All the consents they needed.
 - 4 of the 6 Consider jobs: ArmorCode, RFA, Expensify and Coinbase.
 - The 4 Expensify essays, after reading them.
 
@@ -38,35 +37,32 @@ Helpers read each posting on the employer's own site and built a report, a tailo
 | 138 | Coinbase | Specialist, Custody Product Operations | 3.4 | Greenhouse | Thank you page (owner entered the email code) |
 | 135 | SentiLink | Fraud Intelligence Analyst, Insurance | 3.7 | Ashby | "successfully submitted" (owner typed the human check and submitted) |
 
-**Answers worth knowing for later calls:**
+**Worth knowing for later calls (the answers themselves are kept private):**
 - **Oddball:** a federal Medicare (CMS) contract. The posting says some roles "may" require citizenship. If this one does, withdraw.
 - **Appian:**
   - McLean office, pay $100K to $200K.
-  - Basic Qualifications: Yes. Preferred: "Yes - some".
-- **Ping Identity:** "I Agree" to the NDA and the privacy statement. Preferred first name "Yong Nan".
+  - The form asks whether you meet the basic and the preferred qualifications.
+- **Ping Identity:** the form asks for agreement to an NDA and a privacy statement, and for a preferred first name.
 - **Acquia:**
-  - "I agree" to the AI screening and CLEAR ID consent, and to the truth certification.
-  - Disability: "I do not want to answer". Veteran: "I don't wish to answer".
+  - The form asks for consent to AI screening and a CLEAR ID check, and for a truth certification.
+  - It also asks about disability and veteran status.
 - **Affirm:** the second Affirm application in 30 days (after 087). The next slot opens 2027-01-21.
 - **Chooch and Evolv:** the cover notes from the drafts were sent.
   - Chooch's note says Django and TypeScript would be new and asks how often travel happens.
-  - Evolv: travel answered Yes (25-30%, with some nights and weekends). Experience: "primarily in another customer-facing function". Customer type: "enterprise customers".
+  - Evolv: the form asks about travel (25-30%, with some nights and weekends), the kind of customer-facing experience, and the customer type.
 - **Solen:**
-  - Phone left blank, because giving it on that form counts as agreeing to texts.
-  - Salary left blank.
+  - On that form, giving a phone number counts as agreeing to texts.
+  - The form asks for a salary.
   - The resume reader got three job titles wrong. They were corrected to match cv.md.
 - **Beam:**
-  - Salary 110000. Driver's license: Yes. Not based in CA, NY or PA.
+  - The form asks for a salary, a driver's license, and whether you are based in CA, NY or PA.
   - The mission answer was sent as text, not a Loom video.
 - **ArmorCode:**
-  - "No" to 7+ years customer-facing.
-  - "Yes" to cybersecurity experience (CrowdStrike).
-  - Languages: Python and Bash. Travel 25%: Yes.
+  - The form asks about 7+ years customer-facing, cybersecurity experience, programming languages and 25% travel.
 - **Coinbase:**
-  - "Confirmed" for the privacy notice and arbitration. "Yes" to the AI tools notice.
-  - The form also required one job and one school. Filled from cv.md: Self-Employed, Freelance AI Engineer & Technical Lead, since August 2023; UC Berkeley, Master's, Engineering.
+  - The form asks for consent to the privacy notice and arbitration, and to an AI tools notice.
+  - The form also required one job and one school, filled from cv.md.
   - This is the second Coinbase application in 30 days and the second of the 3 Coinbase allows in 6 months. 043 is still held.
-- Demographic questions were left blank wherever they were optional. No text-message consent was given anywhere.
 
 ### 1.2 Approved but not sent (2)
 
@@ -113,7 +109,7 @@ These were moved to Processed in `pipeline.md`:
   - M.C. Dean (5 jobs) and PenFed, once iCIMS is back.
 - From batch 5 (section 5), waiting on the owner:
   - Robot checks on JazzHR, then Submit: Infinitive 160 and 173, Assured Data Protection 199, Axiom Cloud 191. Each form is filled in its own Chrome tab.
-  - Higher Logic 192 is filled. Its form asks the applicant to certify that they personally completed it, so the owner ticks that box and presses Submit.
+  - Higher Logic 192 is filled. Its form asks the applicant to certify that they personally completed it, so the owner finishes it and presses Submit.
   - Sign-ins, then the forms get filled: MWAA 177 first (closes 11:59 p.m. on 12-25), Alexandria 189 (12-29), Navy Federal 164 (12:55 a.m. on 12-30), Vienna 197 (2027-01-10), Equinix 165, Capital One 194, Best Friends 196, Merative 204 and 183, Cambium 171 and Exostar 182. Robert Half 188 needs an account and an email code.
   - Braid 180: the owner emails the CV or applies on Wellfound.
   - ISC 185: its form asks the applicant to certify that it was filled out without AI and without another person's input, so only the owner can fill it, or skip it.

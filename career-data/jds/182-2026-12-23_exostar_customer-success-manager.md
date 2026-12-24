@@ -59,5 +59,5 @@ Pay: "The annual base salary range for this position is $100,000k - $115,000k/yr
 
 Qualifications block at the bottom of the UKG page: "Experience, Required, 5 years: Customer Success or Customer Facing Role" [Lead's note: this conflicts with the body's 3 or more years.].
 
-[Lead's note: no citizenship, clearance or sponsorship wording. The work touches CUI for defense suppliers. A green card holder counts as a U.S. person under export rules, so this is not a stop.]
+[Lead's note: no citizenship, clearance or sponsorship wording, so this is not a stop. The work touches CUI for defense suppliers; check the export rules that apply to you before accepting.]
 [Lead's note: apply is on UKG (UltiPro); the form likely needs the owner's sign-in or an account.]

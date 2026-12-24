@@ -173,7 +173,7 @@ Missing from the site (checked 2026-12-23 with greps of site/data/subjects.js, t
 - The People domain is new ([22]). The posting welcomes early-career engineers and career resetters ([1]). Give your true reason for wanting People work; the build work itself matches the posting closely ([22]).
 - Level: right or slightly below your experience, which is fine ([22]); the posting asks 1 to 3 years ([1]). See `hire-fit`.
 - The posting was about 5 weeks old at the evaluation, so the pipeline may already be strong ([22]). Be ready for a first call at short notice.
-- Pay: the posted tiers are under Company facts. If a recruiter asks for a number, give the one planned in the application draft (../application-drafts/158-deepgram-2026-12-23.md) and keep it the same in every round (the tracked draft is now a short stub; the full draft is in `private/application-drafts/158-deepgram-2026-12-23.md`, not in git).
+- Pay: the posted tiers are under Company facts. If a recruiter asks for a number, give the one planned in the full application draft (`private/application-drafts/158-deepgram-2026-12-23.md`, not in git) and keep it the same in every round.
 
 ## Sources (Can skip)
 

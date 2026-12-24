@@ -121,7 +121,7 @@
 - **Expected stable cash:** the base alone, about $110,000 - $115,000 before tax, until Virginia is confirmed.
 - **Non-cash benefits:** medical, dental and vision; life and AD&D; short and long-term disability; paid time off; employee assistance; 401k with company match; voluntary benefits.
 
-**Read:** the base sits above the candidate's target (about $100,000), inside the acceptable range ($90,000 to $130,000), and at the bottom of the form range ($110,000 to $130,000). Against Northern Virginia data roles it sits near the middle of the market. Comp scores about 3.5/5.
+**Read:** the base sits above the candidate's target (about $100,000) and inside the acceptable range ($90,000 to $130,000). Against Northern Virginia data roles it sits near the middle of the market. Comp scores about 3.5/5.
 
 **HR verification questions:**
 1. What is the base range if the role is based at the Ashburn site, since the posted range uses Colorado data?

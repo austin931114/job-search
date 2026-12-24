@@ -31,7 +31,7 @@
 
 **Geo-mismatch check:** the structured location ("Manassas, VA") and the body ("our project in Manassas, VA") agree. No flag.
 
-**Work-authorization check:** ➖ Not needed. The role is in the United States, which is in your `authorized_in`. The JD says "Holder Construction does not sponsor applicants for immigration status or benefits." Your green card covers this ("No sponsorship needed now or later").
+**Work-authorization check:** Passes. The JD says "Holder Construction does not sponsor applicants for immigration status or benefits."
 
 **Gates passed:** no agency (Holder's own board). Blacklist: no match (only Amazon and AWS). Dealbreakers: no JD sentence breaks any of the 8 hard rules.
 - Hard Limit 5 (no hands-on technician, electrical, mechanical or cabling work), checked closely as asked: every duty is office work (collect, analyze, respond, communicate, comply, review billing). "Review, update, and ensure accuracy of MEP manifest billing" is billing review for mechanical, electrical and plumbing subcontractors, not trade work. No sentence asks for hands-on or field work. Not a hit. Two things to confirm on the first call: the seat is on an active construction site (expect site safety rules and protective gear), and the benefits list mentions "Night and swing shift differential pay for select roles", which is company boilerplate shared with the field and hourly postings; ask which shift this seat works.

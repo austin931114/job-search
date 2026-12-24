@@ -185,20 +185,20 @@ The owner asked for more applications with no daily cap ("if there is chance, sh
 
 ### 7.1 Applications submitted (12)
 
-| # | Company | Role | Score | Where | Pay | New answers the owner approved |
+| # | Company | Role | Score | Where | Pay | New form questions (answers kept private) |
 |---|---|---|---|---|---|---|
-| 069 | Alarm.com | Program Manager, Corporate IT | 3.9 | Tysons, office 4 days | $90K-$115K | Office 4 days a week; band $100K-$110K |
-| 066 | Woolpert | Business Intelligence Developer | 3.6 | Remote US | $75.4K-$94.3K | Salary $90,000; privacy and CLEAR identity-check acknowledgements |
-| 065 | NICE | AI Interactions Engineer, CX | 4.1 | Remote US | $102K-$125K | Salary "$100,000 to $120,000"; research questions; 120-word Proptimal agent text. Owner entered the email code |
+| 069 | Alarm.com | Program Manager, Corporate IT | 3.9 | Tysons, office 4 days | $90K-$115K | Office 4 days a week; pay band |
+| 066 | Woolpert | Business Intelligence Developer | 3.6 | Remote US | $75.4K-$94.3K | Salary; privacy and CLEAR identity-check acknowledgements |
+| 065 | NICE | AI Interactions Engineer, CX | 4.1 | Remote US | $102K-$125K | Salary; research questions; 120-word Proptimal agent text. Owner entered the email code |
 | 073 | Confiant | Support Engineer | 3.7 | Remote US | $85K-$160K (level III) | none |
-| 070 | Kin Insurance | Revenue Operations Analyst, AI Agents | 4.1 | Remote (VA allowed) | $70K-$80K | Privacy policy agreed; texts No |
+| 070 | Kin Insurance | Revenue Operations Analyst, AI Agents | 4.1 | Remote (VA allowed) | $70K-$80K | Privacy policy; text messages |
 | 071 | MeridianLink | Implementation Analyst | 3.8 | Remote US | $69.8K-$90K | Applicant certification (credit check, drug screen, overtime) |
-| 076 | BJAK | Applied AI Engineer - AI Finance Agent | 3.7 | Remote US | not posted | Same answers as 062; recruitment consent |
-| 075 | Inovalon | Cloud Operations Engineer | 3.5 | Remote US | $94K-$131K | Applied despite "Senior SRE" in the body; 40-mile office rule Yes |
-| 077 | Socure | Data Scientist II, Client Analysis | 3.6 | Tysons hub, Tue and Wed | $130K-$155K | Salary $130K-$140K; why-text; two data consents; no long time off |
-| 078 | Onebrief | Business Intelligence Analyst | 3.7 | Remote US | $126K-$154K | BI experience text; no clearance |
+| 076 | BJAK | Applied AI Engineer - AI Finance Agent | 3.7 | Remote US | not posted | Same questions as 062; recruitment consent |
+| 075 | Inovalon | Cloud Operations Engineer | 3.5 | Remote US | $94K-$131K | Applied despite "Senior SRE" in the body; 40-mile office rule |
+| 077 | Socure | Data Scientist II, Client Analysis | 3.6 | Tysons hub, Tue and Wed | $130K-$155K | Salary; why-text; two data consents; planned time off |
+| 078 | Onebrief | Business Intelligence Analyst | 3.7 | Remote US | $126K-$154K | BI experience text; active clearance |
 | 079 | ElevenLabs | Forward Deployed Engineer - USA | 3.5 | Remote US, customer travel | not posted | Three optional texts |
-| 068 | Hilton | Analyst, Workforce Insights & Analytics | 3.8 | McLean hybrid | $67.5K-$95K | Privacy and e-signature consent; salary $85,000; Excel pivot tables Yes; tax-credit question declined. Owner entered the email code |
+| 068 | Hilton | Analyst, Workforce Insights & Analytics | 3.8 | McLean hybrid | $67.5K-$95K | Privacy and e-signature consent; salary; Excel pivot tables; tax-credit question. Owner entered the email code |
 
 Each one is recorded in the tracker (`career-data/data/applications.md`, status Applied, note "2026-12-22 no-cap batch"), the first line of its draft, and the Status line of its report.
 
@@ -230,27 +230,27 @@ The owner said "Yes, keep going" to a second no-cap batch: jobs 080 to 100 from 
 
 ### 8.1 Applications submitted (19)
 
-| # | Company | Role | Score | Where | Pay | New answers the owner approved |
+| # | Company | Role | Score | Where | Pay | New form questions (answers kept private) |
 |---|---|---|---|---|---|---|
-| 080 | Exiger | Technical Account Manager | 4.3 | McLean, hybrid | not posted | Salary $100K-$125K (standing answer) |
+| 080 | Exiger | Technical Account Manager | 4.3 | McLean, hybrid | not posted | Salary |
 | 082 | Sovos | AI Growth Engineer | 4.3 | Remote US | not posted | none |
 | 085 | Nash | Technical Support Specialist, US East Coast | 4.2 | Remote US Eastern | $75K-$95K + equity | Friday to Tuesday 8 to 5 ET shift, weekends included |
-| 081 | Productsup | Delivery Consultant | 4.0 | Remote US East Coast | not posted | Salary $100,000; the form's consent box |
-| 083 | Torc Robotics | Application Integration Engineer 1 | 4.0 | Remote US | $89.6K-$107.5K | Salary $100,000 |
-| 086 | Navy Federal Credit Union | Technology Product Analyst | 4.0 | Vienna, 3 days on site | $97.1K-$143.2K | 3 days on site; $110,000 noted (the form had no salary question) |
-| 088 | American Forests | Data Systems Administrator | 3.8 | Remote US | $85K-$95K | $90,000 noted (the form had no salary question); databases answer taken from the CV |
-| 091 | TherapyNotes | Cloud Systems Engineer - Infrastructure | 3.8 | Remote (Virginia allowed) | $110K-$130K | Salary $115,000; on-call |
-| 096 | Lumen Technologies | Software Engineer II - AI-Native Development | 3.8 | Remote US | $73K-$97.4K (Virginia band) | Base $95,000 |
-| 087 | Affirm | Analyst (Risk & Analytics) | 3.6 | Remote US | not posted | Pronouns: prefer not to say |
-| 089 | ECRS | Implementation Database Specialist | 3.6 | Remote US | not posted | Salary "$80,000 to $90,000"; essays from the drafts; AI resume review left on |
+| 081 | Productsup | Delivery Consultant | 4.0 | Remote US East Coast | not posted | Salary; the form's consent box |
+| 083 | Torc Robotics | Application Integration Engineer 1 | 4.0 | Remote US | $89.6K-$107.5K | Salary |
+| 086 | Navy Federal Credit Union | Technology Product Analyst | 4.0 | Vienna, 3 days on site | $97.1K-$143.2K | 3 days on site; the form had no salary question |
+| 088 | American Forests | Data Systems Administrator | 3.8 | Remote US | $85K-$95K | The form had no salary question; databases answer taken from the CV |
+| 091 | TherapyNotes | Cloud Systems Engineer - Infrastructure | 3.8 | Remote (Virginia allowed) | $110K-$130K | Salary; on-call |
+| 096 | Lumen Technologies | Software Engineer II - AI-Native Development | 3.8 | Remote US | $73K-$97.4K (Virginia band) | Base pay |
+| 087 | Affirm | Analyst (Risk & Analytics) | 3.6 | Remote US | not posted | Pronouns |
+| 089 | ECRS | Implementation Database Specialist | 3.6 | Remote US | not posted | Salary; essays from the drafts; AI resume review setting |
 | 084 | Bold Orange | Snowflake Data Engineer | 3.5 | Remote US | $95K-$130K | Applied despite the Snowflake and dbt gap |
-| 092 | Hilton | Associate, Global Capital Projects | 3.5 | McLean, on site | $57.5K-$80K + bonus | Privacy and e-signature terms; screeners (office Yes, PM and budgeting Yes, on site Yes, corporate real estate No, PM certification No, vendor contracts No); tax-credit question declined; minimum salary $80,000 |
+| 092 | Hilton | Associate, Global Capital Projects | 3.5 | McLean, on site | $57.5K-$80K + bonus | Privacy and e-signature terms; screeners (office work, PM and budgeting, on site, corporate real estate, PM certification, vendor contracts); tax-credit question; minimum salary |
 | 093 | Adaption | GTM Engineer | 3.5 | Remote US | not posted | Applied despite low odds |
-| 095 | Tevora | Project Manager | 3.5 | Fairfax, hybrid | $72.4K-$85K | Salary $85,000; 1 year of PM; 4 projects at once |
-| 099 | Microsoft | Site Procurement Manager | 3.5 | On site, Dulles campus | $97.6K-$188.4K | Dulles only (no Manassas option); required demographics "I prefer not to answer"; three acknowledgment boxes |
-| 100 | Vultr | Forward Deployed Engineer | 3.5 | Remote US | $135K-$160K | Fixed 24/7 shifts, weekends included; $135,000 |
+| 095 | Tevora | Project Manager | 3.5 | Fairfax, hybrid | $72.4K-$85K | Salary; years of project management; number of projects at once |
+| 099 | Microsoft | Site Procurement Manager | 3.5 | On site, Dulles campus | $97.6K-$188.4K | Dulles only (no Manassas option); required demographics; three acknowledgment boxes |
+| 100 | Vultr | Forward Deployed Engineer | 3.5 | Remote US | $135K-$160K | Fixed 24/7 shifts, weekends included; salary |
 | 097 | Nebius | Logistics Planning Specialist | 3.2 | United States | $30-$40/hr | Consider tier; owner chose to apply |
-| 098 | Ethicrithm | Foundry Deployment Strategist - USA | 3.2 | Remote US, about 5% travel | not posted | Consider tier; desired pay left blank; no Foundry experience, said plainly |
+| 098 | Ethicrithm | Foundry Deployment Strategist - USA | 3.2 | Remote US, about 5% travel | not posted | Consider tier; desired pay; Foundry experience |
 
 Each one is recorded in the tracker (`career-data/data/applications.md`, status Applied, note "2026-12-22 no-cap batch 2"), the first line of its draft, and the Status line of its report.
 
@@ -275,17 +275,17 @@ The owner asked whether anything else should be applied to and chose "only 3.8 a
 
 ### 9.1 Submitted (3)
 
-| # | Company | Role | Score | Where | Pay | New answers the owner approved |
+| # | Company | Role | Score | Where | Pay | New form questions (answers kept private) |
 |---|---|---|---|---|---|---|
 | 101 | Canvas Medical | Technical Support Specialist | 4.2 | Remote US | $80K-$100K (estimated) | none (name, email and resume only) |
-| 110 | Alarm.com | DevOps Engineer | 3.8 | Tysons, office 4 days | $90K-$135K | Office 4 days Yes; pay band $100K-$110K. The second opening (8828043002) is the same job, so it was not sent twice |
-| 106 | EverHealth (EverCommerce) | Data Engineer (Remote, US) | 3.7 | Remote US | $130K-$150K | Two essays (company values; definition of success); salary within range Yes ($130,000); terms consent (calls and emails, privacy policy, E-Verify) |
+| 110 | Alarm.com | DevOps Engineer | 3.8 | Tysons, office 4 days | $90K-$135K | Office 4 days; pay band. The second opening (8828043002) is the same job, so it was not sent twice |
+| 106 | EverHealth (EverCommerce) | Data Engineer (Remote, US) | 3.7 | Remote US | $130K-$150K | Two essays (company values; definition of success); salary within range; terms consent (calls and emails, privacy policy, E-Verify) |
 
 ### 9.2 Ready, waiting on the owner (5)
 
 - 108 Hambleton Handyman, Business Operations Analyst (3.8, Manassas office, $65K-$80K): the form is filled in Chrome. It needs the "I'm not a robot" box ticked right before submitting; the box expired or was not registered twice.
-- 102 Elliott Davis, Associate Data Engineer (3.8), 103 TTM Technologies, Procurement Buyer (3.6), and 115 Agilent, Procurement Buyer (3.5): each needs a Workday account the owner creates. Answers are approved (salaries $100K-$125K, $85,000 and $100,000). Agilent accepts applications until at least 2026-12-24.
-- 107 Prince William County, IT Analyst (3.7, Woodbridge hybrid, closes 2027-01-06): needs a governmentjobs.com sign-in. Approved: SQL reporting "1-2" years; driver's license Yes.
+- 102 Elliott Davis, Associate Data Engineer (3.8), 103 TTM Technologies, Procurement Buyer (3.6), and 115 Agilent, Procurement Buyer (3.5): each needs a Workday account the owner creates. Answers are approved. Agilent accepts applications until at least 2026-12-24.
+- 107 Prince William County, IT Analyst (3.7, Woodbridge hybrid, closes 2027-01-06): needs a governmentjobs.com sign-in. Answers are approved (the form asks about years of SQL reporting and a driver's license).
 
 ### 9.3 Held until M.C. Dean's application site is back (5)
 
@@ -327,5 +327,5 @@ Not shortlisted: Support Engineer II and III (the same pipeline as the applicati
 
 Before applying, the owner's A to Z dashboard was checked. It showed 9 active applications (all from 2026-12-14), 2 drafts and 62 archived. Four shortlisted jobs were already applied to: Forward Deployed Engineer 10603466, Delivery Consultant AI/ML 10434525 and Data Engineer 10610625 (archived, no longer under consideration), and Systems Automation Engineer 10610540 (active). Their full postings put three more over the pay rule in Virginia: Delivery Consultant Data 10579918 ($131,300-$177,600), Data Scientist II 10631566 and 10610055 ($136,000-$184,000). The Associate Delivery Consultant in Herndon the owner asked about (10599437) requires US citizenship.
 
-- 118 Associate Delivery Consultant, AI/ML (10495910), Arlington, $98,200-$160,000, score 4.2: **submitted**. New answers from the owner: data warehousing Yes; AWS implementation Yes; government employee "NEVER" (the UC Berkeley Haas work was as a contractor). Saved profile answers kept (relocate Yes, demographics, acknowledgement).
+- 118 Associate Delivery Consultant, AI/ML (10495910), Arlington, $98,200-$160,000, score 4.2: **submitted**. The owner answered new questions on data warehousing, AWS implementation work and government employment. The saved Amazon profile answers (relocation, demographics, acknowledgement) were kept.
 - 122 System Development Engineer I, CIAT (10634707), Herndon, $99,100-$160,000, score 3.9, and 126 Technical Program Manager, Availability Product (10630493), Herndon, $95,300-$160,000, travel up to 25%, score 3.6: ready but **blocked**. Amazon allows at most 10 active applications, and the owner now has 10. Applying needs the owner to withdraw some.
