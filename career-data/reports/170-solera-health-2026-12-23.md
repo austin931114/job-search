@@ -13,7 +13,7 @@
 **Closing date:** not stated. Posted 2026-12-22; still listed on 2026-12-23.
 **PDF:** output/170-solera-health-csm-cv-yong-nan-chang-2026-12-23.pdf
 **Batch ID:** 170
-**Status:** Applied 2026-12-23 (owner approved in chat, 2026-12-23 batch 5). Greenhouse; healthcare No; startup Yes; salary $100,000 to $125,000; EEO left blank (owner approved)
+**Status:** Applied 2026-12-23 (owner approved in chat, 2026-12-23 batch 5). Greenhouse
 
 **Consider.** A remote support role inside Solera Health's client success team: you would help Client Success Directors run new-client implementations, keep the CRM current, prepare client reports and pull data for client requests. The years bar is low (1 to 3) and your reporting, Excel and data analysis fit. It is not technical, health tech is preferred, PowerPoint is not in your CV, and pay is not posted; with a 1 to 3 year bar it may sit under your floor.
 
@@ -27,7 +27,7 @@ Solera matches people in employer and health plan programs to digital and commun
 
 | Requirement | Importance | Match | Evidence / gap |
 |---|---|---|---|
-| 1 to 3 years in client support, client services or account management | required | ✅ Strong | Client-facing consultant and solution engineer work since 2023 (standing answer: 1+ year of support or customer success) |
+| 1 to 3 years in client support, client services or account management | required | ✅ Strong | Client-facing consultant and solution engineer work since 2023 |
 | Health tech experience | preferred | ⚠️ Partial | One health project: a cancer detection model (91% accuracy) for a freelance client; no health tech employer |
 | Strong PowerPoint and Excel | required | ⚠️ Partial | Formula-driven Excel export (Proptimal); PowerPoint is not in cv.md |
 | Manage projects in a matrixed company | required | ⚠️ Partial | Led a 4-engineer team as technical lead and product owner; no formal project management |
@@ -43,7 +43,7 @@ You are above the level asked (1 to 3 years), which helps your chances but may m
 
 ## D) Compensation and Demand
 
-**Pay not posted.** The form asks for salary requirements. The standing answer is $100,000 to $125,000; a 1 to 3 year client success role may pay less than that, possibly under the $80,000 floor, so ask the range at the first call. **Comp score:** 2.8/5 (unknown, may be under the floor).
+**Pay not posted.** The form asks for salary requirements. A 1 to 3 year client success role may pay less than the $100,000 to $125,000 target, possibly under the $80,000 floor, so ask the range at the first call. **Comp score:** 2.8/5 (unknown, may be under the floor).
 
 ## E) Personalization Plan
 

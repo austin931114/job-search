@@ -1,5 +1,6 @@
 // Written by tools/card-digest.js from career-data/interview-prep/imanage-customer-success-manager-closing-folders.md. Do not edit by hand: change the card, then
-// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the 15-minute version
+// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the employer's market
+// subject when the site has one (market), the 15-minute version
 // (short), the interview steps (steps: lead, head, rows, notes), the questions to ask, the study list (study: tier and subject
 // ids, in the card's order) and what the site is missing for this job. Citation numbers are left out; the card has the sources.
 window.CARD = window.CARD || {};
@@ -194,5 +195,6 @@ window.CARD["imanage-customer-success-manager-closing-folders"] = {
   "How a law firm works and buys: partners, associates, paralegals, knowledge management and innovation teams, IT; billable hours and why adoption is hard.",
   "Document management basics: workspaces and matters, versions, ethical walls.",
   "Running a training or webinar: train-the-trainer and the webinar itself. \"Rolling out an enterprise assistant: adoption, training and return on investment\" (`ai-biz`) now has waves, short sessions on each team's own tasks, a champion per team and active-user counts, for an AI assistant; `demo` covers a sales demo, not training."
- ]
+ ],
+ "market": "market-imanage"
 };

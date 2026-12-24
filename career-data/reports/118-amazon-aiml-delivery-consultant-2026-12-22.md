@@ -6,14 +6,14 @@
 **Score:** 4.2/5
 **Decision:** Apply
 **Legitimacy:** High Confidence (posted August 7, 2026 and updated about 3 months ago, so it may be a standing requisition that hires on a rolling basis)
-**Work Auth:** ➖ Not needed (no citizenship, clearance or sponsorship line)
+**Work Auth:** Passes (no citizenship, clearance or sponsorship line)
 **URL:** https://www.amazon.jobs/en/jobs/10495910/assoc-delivery-cons-ai-ml-a2c-proserve-shared-delivery
 **Job number:** 10495910
 **Location:** on-site in Arlington, VA (building WAS17) is the Northern Virginia office; the other choices are Jersey City, New York and Dallas. The owner would work from Arlington, no relocation. Longer commute from Aldie, no penalty.
 **Closing date:** not stated.
 **PDF:** output/118-amazon-aiml-delivery-cv-yong-nan-chang-2026-12-22.pdf
 **Batch ID:** 118 (Amazon batch, jobs 118 to 127)
-**Status:** Applied 2026-12-22 (owner approved in chat, 2026-12-22 Amazon batch). amazon.jobs (A to Z); owner signed in; owner answered warehousing Yes, AWS implementation Yes, government employee NEVER (UC Berkeley work was as a contractor); kept the saved profile answers (relocate Yes, demographics, acknowledgement)
+**Status:** Applied 2026-12-22 (owner approved in chat, 2026-12-22 Amazon batch). amazon.jobs (A to Z); owner signed in
 
 **Apply.** An entry-level AWS Professional Services consultant job for AI/ML delivery. The CV meets all three basic qualifications. The gap is AWS depth: most of the cloud architecture work is on Azure.
 
@@ -53,7 +53,7 @@ Right level: an associate consultant job with a wide pay range. Lead with Python
 
 ## D) Compensation and Demand
 
-Posted for Arlington, VA (confirmed on the live posting page 2026-12-22): $98,200 to $160,000 base, plus sign-on payments and RSUs. Midpoint $129,100. All of it is above the $80,000 floor and it is not mostly above $150,000. Salary answer if asked: $110,000 to $125,000. **Comp score:** 4.5/5.
+Posted for Arlington, VA (confirmed on the live posting page 2026-12-22): $98,200 to $160,000 base, plus sign-on payments and RSUs. Midpoint $129,100. All of it is above the $80,000 floor and it is not mostly above $150,000. **Comp score:** 4.5/5.
 
 ## E) Personalization Plan
 

@@ -59,7 +59,7 @@ High confidence: county's own NEOGOV page, job number, grade, posted pay and clo
 
 ## Risk Summary
 
-- No Oracle HCM, HRIS or Fast Formula experience (supplemental question 5 will show "No experience").
+- No Oracle HCM, HRIS or Fast Formula experience (supplemental question 5 asks about it).
 - "The most competitive candidate" has 5 or more years in computer information systems; your work history alone is under 5 years, so the degree counts.
 - Background check includes a credit history check; valid driver's license required.
 - Hybrid in Woodbridge, a longer commute from Aldie.

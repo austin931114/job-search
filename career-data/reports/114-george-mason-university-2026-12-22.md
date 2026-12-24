@@ -6,7 +6,7 @@
 **Score:** 3.7/5
 **Decision:** Apply
 **Legitimacy:** High Confidence
-**Work Auth:** ✅ Green card holder: no sponsorship needed ("Not eligible for visa sponsorship"). No citizenship or clearance line. Criminal background check.
+**Work Auth:** Passes (the posting says "Not eligible for visa sponsorship"). No citizenship or clearance line. Criminal background check.
 **URL:** https://listings.jobs.gmu.edu/jobs/consultant-fairfax-va-virginia-united-states-other-05c8f9fd-029c-48a0-8309-4fe5a7539cf0
 **Job number:** requisition 10004863
 **Location:** Fairfax, VA (Fairfax County), Hybrid Eligible

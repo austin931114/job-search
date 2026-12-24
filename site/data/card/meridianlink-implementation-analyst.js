@@ -1,5 +1,6 @@
 // Written by tools/card-digest.js from career-data/interview-prep/meridianlink-implementation-analyst.md. Do not edit by hand: change the card, then
-// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the 15-minute version
+// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the employer's market
+// subject when the site has one (market), the 15-minute version
 // (short), the interview steps (steps: lead, head, rows, notes), the questions to ask, the study list (study: tier and subject
 // ids, in the card's order) and what the site is missing for this job. Citation numbers are left out; the card has the sources.
 window.CARD = window.CARD || {};
@@ -232,5 +233,6 @@ window.CARD["meridianlink-implementation-analyst"] = {
   "Lending workflow basics: loan origination, indirect auto lending through dealer portals, stipulations, dealer reserve and funding. No site text mentions them.",
   "Now on the site: adverse action rules for lenders (Regulation B notices and reasons, and FCRA) in Fintech: payments, lending, identity and insurance.",
   "Billable professional services: utilization targets and tracking time on client projects. Now on the site: revenue and margin on a services project, including hours that cannot be billed, in Budget and earned value."
- ]
+ ],
+ "market": "market-meridianlink"
 };

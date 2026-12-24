@@ -1,5 +1,6 @@
 // Written by tools/card-digest.js from career-data/interview-prep/micron-industrial-engineer-new-college-grad.md. Do not edit by hand: change the card, then
-// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the 15-minute version
+// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the employer's market
+// subject when the site has one (market), the 15-minute version
 // (short), the interview steps (steps: lead, head, rows, notes), the questions to ask, the study list (study: tier and subject
 // ids, in the card's order) and what the site is missing for this job. Citation numbers are left out; the card has the sources.
 window.CARD = window.CARD || {};
@@ -195,5 +196,6 @@ window.CARD["micron-industrial-engineer-new-college-grad"] = {
   "Discrete-event simulation of a tool group: the posting names simulation; `ie` covers tool counts, critical ratio and control charts, and says to test a dispatching change in a simulation, but does not teach building one.",
   "Now on the site: queue-time limits and how a fab manages them, a More important part of Industrial engineering: bottlenecks, dispatching, lean and SPC.",
   "Semiconductor memory basics (DRAM versus NAND, and what HBM is): the site names these chips only in a table row. Now on the site: the front-end process flow at outline level (deposition, lithography, etch, implant, polishing, measurement), cycle time, X-factor and equipment states in Semiconductor fab basics; and what Manassas makes (DDR4 and LPDDR4) and why memory is scarce in 2026, in Cloud, data centers and chips."
- ]
+ ],
+ "market": "market-micron"
 };

@@ -263,7 +263,8 @@ window.DATA_FILES = {
     "data/q/oatests.js",
     "data/q/gaps-markets.js",
     "data/q/gaps-data-biz.js",
-    "data/q/gaps-infra.js"
+    "data/q/gaps-infra.js",
+    "data/q/gaps-health-risk.js"
   ],
   "scenarios": [
     "data/scen/calc.js",
@@ -388,7 +389,8 @@ window.DATA_FILES = {
     "data/t/industry-build.js",
     "data/t/gaps-markets.js",
     "data/t/gaps-data-biz.js",
-    "data/t/gaps-infra.js"
+    "data/t/gaps-infra.js",
+    "data/t/gaps-health-risk.js"
   ],
   "guide": [
     "data/guide/support.js",
@@ -413,7 +415,8 @@ window.DATA_FILES = {
     "data/guide/changes.js",
     "data/guide/gaps-markets.js",
     "data/guide/gaps-data-biz.js",
-    "data/guide/gaps-infra.js"
+    "data/guide/gaps-infra.js",
+    "data/guide/gaps-health-risk.js"
   ],
   "diagrams": [
     "data/diagrams.js"

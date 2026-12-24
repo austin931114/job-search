@@ -6,7 +6,7 @@
 **Score:** 3.8/5
 **Decision:** Apply
 **Legitimacy:** High Confidence
-**Work Auth:** ➖ Not needed (no citizenship or clearance wording)
+**Work Auth:** Passes (no citizenship or clearance wording)
 **URL:** https://hambletonhandyman.bamboohr.com/careers/95
 **Job number:** 95 (BambooHR opening)
 **Location:** Manassas, VA 20110, full-time office employee, on-site

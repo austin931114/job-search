@@ -1,5 +1,6 @@
 // Written by tools/card-digest.js from career-data/interview-prep/onebrief-business-intelligence-analyst.md. Do not edit by hand: change the card, then
-// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the 15-minute version
+// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the employer's market
+// subject when the site has one (market), the 15-minute version
 // (short), the interview steps (steps: lead, head, rows, notes), the questions to ask, the study list (study: tier and subject
 // ids, in the card's order) and what the site is missing for this job. Citation numbers are left out; the card has the sources.
 window.CARD = window.CARD || {};
@@ -172,5 +173,6 @@ window.CARD["onebrief-business-intelligence-analyst"] = {
   "Pricing and packaging analytics (feature adoption, depth of use, cohort profit): a named duty.",
   "Product event tracking (what to log, who owns the spec, how events are tested): a named duty.",
   "Government contracts as revenue: how orders and licenses become ARR and renewals. `ind-gov` now explains backlog, funded backlog and book-to-bill (topic \"Public sector money: taxes, budgets and contracts\"), and `growth-ops` explains an IDIQ."
- ]
+ ],
+ "market": "market-onebrief"
 };

@@ -27,7 +27,7 @@ Front-line technical support for healthcare organizations that build on the Canv
 
 | Requirement | Importance | Match | Evidence / gap |
 |---|---|---|---|
-| 2+ years in technical support or a solutions builder role | required | ✅ Strong | Solution engineer for Aden since Oct 2024; Volvo Cars support chatbot and GPT support classifier; standing answer: 1+ year of support or customer success |
+| 2+ years in technical support or a solutions builder role | required | ✅ Strong | Solution engineer for Aden since Oct 2024; Volvo Cars support chatbot and GPT support classifier |
 | Manages many concurrent customer issues by urgency | required | ⚠️ Partial | Led a 4-engineer team and assigned work; no ticket queue named in cv.md |
 | Working knowledge of SQL and REST APIs (HTTP codes, JSON) | required | ✅ Strong | SQL throughout; FastAPI backend; ETL from OAuth REST APIs |
 | Co-pilot assisted stack tracing | required | ✅ Strong | Claude Code (AI coding agents); traced lost rows in a PDF pipeline to the root cause |

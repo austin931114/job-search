@@ -6,7 +6,7 @@
 **Score:** 3.6/5
 **Decision:** Apply
 **Legitimacy:** High Confidence
-**Work Auth:** ➖ Not needed (no citizenship or clearance wording; background check and drug test only)
+**Work Auth:** Passes (no citizenship or clearance wording; background check and drug test only)
 **URL:** https://www.governmentjobs.com/careers/vienna/jobs/5588838/erp-systems-operations-specialist
 **Job number:** 00639
 **Location:** Town Hall, 127 Center Street South, Vienna, VA (Fairfax County). On site Monday through Friday, 8:00 AM to 4:30 PM; telework is not mentioned.
@@ -34,7 +34,7 @@ Finance Department, Administration division. Works "under limited supervision". 
 | Automation and process improvement | core duty | ✅ Strong | Validation time cut 50% with automation scripts (Stampin' Up!); GPT classification (Volvo Cars) |
 | Tyler Munis ERP subject matter expert | core duty | ❌ Missing | Not in cv.md |
 | Finance and accounting operations, revenue rules | core duty | ⚠️ Partial | Built a financial modeling platform (Proptimal); no accounting or revenue work |
-| Financial software suite or database administration (form question) | screened | ⚠️ Partial | About 2 years 7 months of database work as a data engineer, plus about 10 months building Proptimal's financial modeling software |
+| Financial software suite or database administration (form question) | screened | ⚠️ Partial | Database work as a data engineer, plus building Proptimal's financial modeling software |
 | Vendor coordination on software problems and upgrades | core duty | ⚠️ Partial | Not named in cv.md; nearest is solution engineer work for Aden |
 | Knowledge base documentation | core duty | ⚠️ Partial | Turned requirements into specs; set CI/CD best practices for an open-source project. No knowledge base named |
 | Finance web pages on the Town site | core duty | ⚠️ Partial | Next.js and React in the skills list |

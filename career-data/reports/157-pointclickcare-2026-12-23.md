@@ -6,7 +6,7 @@
 **Score:** 4.0/5
 **Decision:** Apply
 **Legitimacy:** High Confidence
-**Work Auth:** ➖ Not needed (no citizenship or clearance line)
+**Work Auth:** Passes (no citizenship or clearance line)
 **URL:** https://jobs.lever.co/pointclickcare/e4bde500-bef3-4e53-a52e-f4caf5e1b754
 **Job number:** Lever e4bde500-bef3-4e53-a52e-f4caf5e1b754
 **Location:** "Remote - US", no state limits stated. A second Lever copy (Remote or Mississauga, Canada) exists; this US copy is the one to use.

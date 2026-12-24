@@ -1,5 +1,6 @@
 // Written by tools/card-digest.js from career-data/interview-prep/yipitdata-solutions-engineering-analyst.md. Do not edit by hand: change the card, then
-// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the 15-minute version
+// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the employer's market
+// subject when the site has one (market), the 15-minute version
 // (short), the interview steps (steps: lead, head, rows, notes), the questions to ask, the study list (study: tier and subject
 // ids, in the card's order) and what the site is missing for this job. Citation numbers are left out; the card has the sources.
 window.CARD = window.CARD || {};
@@ -183,5 +184,6 @@ window.CARD["yipitdata-solutions-engineering-analyst"] = {
  ],
  "missing": [
   "Alternative data basics: what a card or receipt panel is; panel size, coverage and who is missing; how a panel estimate is scaled to a company's revenue; backtesting an estimate against reported results; seasonality and calendar shifts in weekly data; and MNPI (material non-public information) as a term investors use. This is the job's whole domain. Where the record differs: report 060 says email receipts; YipitData's own pages say consumer receipts."
- ]
+ ],
+ "market": "market-yipitdata"
 };

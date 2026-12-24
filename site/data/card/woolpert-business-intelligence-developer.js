@@ -1,5 +1,6 @@
 // Written by tools/card-digest.js from career-data/interview-prep/woolpert-business-intelligence-developer.md. Do not edit by hand: change the card, then
-// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the 15-minute version
+// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the employer's market
+// subject when the site has one (market), the 15-minute version
 // (short), the interview steps (steps: lead, head, rows, notes), the questions to ask, the study list (study: tier and subject
 // ids, in the card's order) and what the site is missing for this job. Citation numbers are left out; the card has the sources.
 window.CARD = window.CARD || {};
@@ -167,5 +168,6 @@ window.CARD["woolpert-business-intelligence-developer"] = {
   "Microsoft Fabric parts named in the posting beyond OneLake, lakehouses and Direct Lake: Data Warehouse, Dataflows Gen2, Notebooks.",
   "Project financial reporting for engineering firms: the site now has backlog and margins for builders (\"How builders make money: contracts, margins, backlog\"), the work-in-progress schedule (\"Cost forecasting, billing and month-end\", `pm-forecast`) and budget against actual (\"Capex, opex and budget reports\", `capex`); staff utilization and project profitability at a design firm are still missing.",
   "Geospatial basics for a BI developer (lidar, map layers, coordinate systems, Esri tools)."
- ]
+ ],
+ "market": "market-woolpert"
 };

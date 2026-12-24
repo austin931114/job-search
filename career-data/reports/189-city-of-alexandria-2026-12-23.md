@@ -6,7 +6,7 @@
 **Score:** 3.0/5
 **Decision:** Consider
 **Legitimacy:** High Confidence
-**Work Auth:** ➖ Not needed (no citizenship, clearance, background check or drug test wording)
+**Work Auth:** Passes (no citizenship, clearance, background check or drug test wording)
 **URL:** https://www.governmentjobs.com/careers/alexandria/jobs/5580589/hris-technician-ii
 **Job number:** 2027-00654
 **Location:** Alexandria, VA (City Hall, 421 King Street, is the employer address). Work model not stated. Longer commute from Aldie.
@@ -15,7 +15,7 @@
 **Batch ID:** 189
 **Status:** Evaluated 2026-12-23; not submitted yet.
 
-**Consider.** An HR systems technician job in the city's Comp and HRIS division: enter and audit employee data, process personnel actions (hires, transfers, promotions, terminations), run reports, validate data, help test system changes and support HR staff. The data accuracy, validation, reporting and support parts match your CV. HR data entry, HRIS platforms and Munis do not, and the form asks about exactly those: the honest answer to "at least three (3) years of directly relevant HRIS data entry experience" is No. It is also a step down from your recent work.
+**Consider.** An HR systems technician job in the city's Comp and HRIS division: enter and audit employee data, process personnel actions (hires, transfers, promotions, terminations), run reports, validate data, help test system changes and support HR staff. The data accuracy, validation, reporting and support parts match your CV. HR data entry, HRIS platforms and Munis do not, and the form asks about exactly those, including "at least three (3) years of directly relevant HRIS data entry experience". It is also a step down from your recent work.
 
 ## A) Role Summary
 
@@ -41,7 +41,7 @@ Technician level. Supports the Human Resources Information Systems "by performin
 
 ## C) Level and Strategy
 
-Below your level: a technician job built around data entry. If you apply, lead with data accuracy (validation automation, data quality checks, finding lost rows), reports and support. Answer the HRIS and Munis questions honestly and briefly. Your chance depends on whether the city counts your degrees and data work as meeting the minimum, since question 2 will be No.
+Below your level: a technician job built around data entry. If you apply, lead with data accuracy (validation automation, data quality checks, finding lost rows), reports and support. Answer the HRIS and Munis questions honestly and briefly. Your chance depends on whether the city counts your degrees and data work as meeting the minimum.
 
 ## D) Compensation and Demand
 
@@ -61,7 +61,7 @@ High confidence: the city's own governmentjobs.com board, job number, posted pay
 
 ## Risk Summary
 
-- The form screens for 3 years of HRIS data entry and asks about Munis; honest answers are No.
+- The form screens for 3 years of HRIS data entry and asks about Munis; cv.md shows neither.
 - Data entry work, a step down from your recent roles.
 - City offers often start low in a range whose midpoint is under your floor.
 - Work model not stated; long commute to Alexandria.

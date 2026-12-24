@@ -6,7 +6,7 @@
 **Score:** 3.6/5
 **Decision:** Apply
 **Legitimacy:** High Confidence (confirmed on the employer's own pages on 2026-12-23)
-**Work Auth:** ➖ Not needed (no citizenship or clearance line)
+**Work Auth:** Passes (no citizenship or clearance line)
 **URL:** https://zeronetworks.com/careers/details?uid=F5.778
 **Job number:** F5.778 (Comeet)
 **Location:** Comeet lists "North Carolina, US" with workplace type Remote. Exact wording: "Ideal candidate is based in Charlotte, but we are open to other remote locations." Counted as remote US with Charlotte preferred.

@@ -34,7 +34,7 @@
 | Culture screen | **pass.** Your `culture_screen.require` asks for a practical interview process. A program manager role at Verizon carries no coding test; no algorithm rounds are suggested. |
 | TL;DR | A mid-level program manager seat in the control office of Verizon's AI Connect fiber build, in Ashburn hybrid with good pay, asking for telecom outside plant, vendor and material planning experience you do not have. |
 
-**Work-authorization check:** ➖ Not needed. The role is in the United States, which is in your `authorized_in`, and `needs_sponsorship` is false. The posting has no sponsorship, citizenship, clearance, polygraph or public trust sentence.
+**Work-authorization check:** Passes. The posting has no sponsorship, citizenship, clearance, polygraph or public trust sentence.
 
 **Gates passed (today's rules):** blacklist (Amazon and AWS only; AWS appears only as a Verizon customer in news, not the employer). Hard Limit 1: Ashburn, VA is on your OK list. Hard Limit 2: no citizenship, clearance or public trust line in the posting or the Workday record. Hard Limit 3: title is not Senior; top of range is $150,000, so base is not "mostly above $150,000". Hard Limit 4: Verizon, not Amazon. Hard Limit 5: an office program role, not remote-hands or trade work. Travel "on occasion" is within 30%. The earlier triage (PASS 3.8) was re-judged here against the full must-have list.
 

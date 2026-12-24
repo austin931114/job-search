@@ -1,5 +1,6 @@
 // Written by tools/card-digest.js from career-data/interview-prep/torc-robotics-application-integration-engineer-1.md. Do not edit by hand: change the card, then
-// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the 15-minute version
+// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the employer's market
+// subject when the site has one (market), the 15-minute version
 // (short), the interview steps (steps: lead, head, rows, notes), the questions to ask, the study list (study: tier and subject
 // ids, in the card's order) and what the site is missing for this job. Citation numbers are left out; the card has the sources.
 window.CARD = window.CARD || {};
@@ -174,5 +175,6 @@ window.CARD["torc-robotics-application-integration-engineer-1"] = {
   "HR to identity to finance flows: joiner, mover and leaver, and Workday feeding an identity platform through SCIM.",
   "GitHub organization administration: branch protection, rulesets, required reviews and audit logs.",
   "Self-driving truck basics for \"why Torc\": Level 4, hub-to-hub lanes, driver-out, the safety case."
- ]
+ ],
+ "market": "market-torc"
 };

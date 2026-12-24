@@ -30,7 +30,7 @@
 | Culture screen (informal, not scored in batch) | **caution.** Your one `culture_screen.require` item is a practical interview process. Nothing in the JD states the format. Verizon program manager interviews are usually behavioral rounds with a recruiter and the hiring manager, not coding rounds, so the LeetCode risk is low, but this was not verified for this team. |
 | TL;DR | A Verizon hybrid program manager seat that runs contract administration, quality and compliance for the AI Connect fiber build: vendor management, Engineering Work Orders, OSP network tools, supply and material planning, budgets, and automation of the workflow. |
 
-**Work-authorization check:** ➖ Not needed. The role is in the United States, which is in your `authorized_in`, and `needs_sponsorship` is false. The JD says nothing about sponsorship.
+**Work-authorization check:** Passes. The JD says nothing about sponsorship.
 
 **Gates passed (dealbreakers, rules as of 2026-12-18):**
 - Location: hybrid, and Ashburn, Virginia is a listed location. Not a hit (OK list). The other listed sites (Basking Ridge NJ, Irving TX, Temple Terrace FL, Walnut Creek CA) would be hits, so the defined location must be Ashburn.
@@ -113,7 +113,7 @@
 | Program Manager at Verizon, US average | about $133,000 (20 postings) | [Indeed](https://www.indeed.com/cmp/Verizon/salaries/Program-Manager) |
 | Program Manager, all companies, Ashburn | about $125,000 average total comp | [Levels.fyi](https://www.levels.fyi/t/program-manager/locations/ashburn-usa-1) |
 
-**Reading:** the posted range is in line with market for program managers in Ashburn, and the midpoint (about $114,000) sits above your $100,000 target. Your form answer ($110,000 to $130,000) sits inside the posted range. Comp score: 4/5.
+**Reading:** the posted range is in line with market for program managers in Ashburn, and the midpoint (about $114,000) sits above your $100,000 target. Comp score: 4/5.
 
 **Demand and company signals:**
 - AI Connect is real and growing: Verizon reported a Google dark fiber deal "well in excess of a billion dollars" and new long-haul fiber routes for AWS data centers ([TechRadar](https://www.techradar.com/pro/verizon-scores-usd1-billion-google-deal-to-connect-its-data-centers-to-dark-fiber-but-is-this-only-the-beginning), [Lightwave](https://www.lightwaveonline.com/home/news/55416396/verizon-advances-ai-presence-with-4b-in-ai-connect-contracts)), and a multi-year fiber supply deal with Corning in September 2026 ([Corning](https://www.corning.com/worldwide/en/about-us/news-events/news-releases/2026/09/verizon-and-corning-announce-multi-year-multi-billion-dollar-supply-agreement-for-broadband-expansion-and-next-gen-ai-infrastructure.html)). A new contract administration seat fits a fiber build that buys a lot of material and contractor work.

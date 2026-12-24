@@ -6,7 +6,7 @@
 **Score:** 3.6/5
 **Decision:** Apply (borderline)
 **Legitimacy:** High Confidence
-**Work Auth:** ➖ Not needed (the form asks about work authorization and sponsorship; Keeper uses E-Verify and a post-offer background check by a vendor; no citizenship or clearance line)
+**Work Auth:** Passes (the form asks about work authorization and sponsorship; Keeper uses E-Verify and a post-offer background check by a vendor; no citizenship or clearance line)
 **URL:** https://job-boards.greenhouse.io/keepersecurity/jobs/4566217009
 **Job number:** Greenhouse 4566217009 (requisition 400)
 **Location:** "Remote, US": "a 100% remote position from select locations", with a hybrid option for the Chicago area. The form's list of hiring states includes Virginia. Passes.
@@ -15,7 +15,7 @@
 **Batch ID:** 162
 **Status:** Applied 2026-12-23 (owner approved in chat, 2026-12-23 batch 5). Greenhouse
 
-**Apply, borderline.** A customer-facing rollout job for Keeper's security platform: discovery with customers, product configuration, and troubleshooting with Bash, Docker, APIs and JSON while reading Python code on GitHub. Those tools fit you. The posting also requires 4+ years in SaaS implementation, support or systems administration, PowerShell, Windows and macOS administration, and Active Directory, LDAP and DNS knowledge, which cv.md does not show. A required screening question asks whether you have personally led an enterprise SaaS implementation; an honest "No" may end the application.
+**Apply, borderline.** A customer-facing rollout job for Keeper's security platform: discovery with customers, product configuration, and troubleshooting with Bash, Docker, APIs and JSON while reading Python code on GitHub. Those tools fit you. The posting also requires 4+ years in SaaS implementation, support or systems administration, PowerShell, Windows and macOS administration, and Active Directory, LDAP and DNS knowledge, which cv.md does not show. A required screening question asks whether you have personally led an enterprise SaaS implementation, which cv.md does not show; it may end the application.
 
 ## A) Role Summary
 
@@ -51,7 +51,7 @@ Mid level with a 4+ year bar in customer implementation. Pitch yourself as an en
 
 ## D) Compensation and Demand
 
-Not posted ("Above market annual bonuses"). The form asks for compensation expectations: $100,000 to $125,000 base (standing answer). **Comp score:** 3.5/5 (unknown).
+Not posted ("Above market annual bonuses"). The form asks for compensation expectations. **Comp score:** 3.5/5 (unknown).
 
 ## E) Personalization Plan
 
@@ -67,10 +67,10 @@ High confidence: employer's Greenhouse board, requisition number, posted a day b
 
 ## Risk Summary
 
-- A required screening question about leading an enterprise SaaS implementation; an honest "No" may screen you out.
+- A required screening question about leading an enterprise SaaS implementation, which cv.md does not show, may screen you out.
 - Active Directory, LDAP, PowerShell, Windows and macOS administration are missing.
 - Pay not posted.
-- E-Verify and a post-offer background check (you have consented to background checks before).
+- E-Verify and a post-offer background check.
 
 ## Score Evidence
 

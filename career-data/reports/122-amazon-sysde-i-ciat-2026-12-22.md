@@ -6,7 +6,7 @@
 **Score:** 3.9/5
 **Decision:** Apply
 **Legitimacy:** High Confidence
-**Work Auth:** ✅ Green card holder: unrestricted authorization, no sponsorship now or later. No citizenship or clearance line.
+**Work Auth:** Passes (no citizenship or clearance line)
 **URL:** https://www.amazon.jobs/en/jobs/10634707/system-development-engineer-i-central-infrastructure-analytics-team-ciat
 **Job number:** 10634707 (Amazon Data Services, Inc.)
 **Location:** on-site, Herndon, VA (building IAD28, Fairfax County, Northern Virginia) or Seattle, WA. You would work from Herndon; no relocation. Travel not stated.

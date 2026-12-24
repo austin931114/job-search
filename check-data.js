@@ -370,7 +370,7 @@ PT.jobs.forEach((j) => {
   });
 });
 PT.groups.forEach((g) => g.jobs.forEach((id) => { if (!PT.jobs.some((j) => j.id === id)) bad('job group ' + g.name, 'missing job ' + id); }));
-notes.push('study map: ' + SUBJECTS.length + ' subjects, ' + PT.jobs.length + ' job families, ' + PT.jobs.reduce((a, j) => a + j.rounds.length, 0) + ' study sheets. On no sheet: ' + (SUBJECTS.filter((s) => !onSheet.has(s.id)).map((s) => s.id).join(', ') || 'none'));
+notes.push('study map: ' + SUBJECTS.length + ' subjects, ' + PT.jobs.length + ' job families, ' + PT.jobs.reduce((a, j) => a + j.rounds.length, 0) + ' study sheets. On no sheet (an employer market subject, reached through its card, is left out): ' + (SUBJECTS.filter((s) => !onSheet.has(s.id) && !/^market-/.test(s.id)).map((s) => s.id).join(', ') || 'none'));
 
 // ---------------------------------------------------------------- short plans (data/plans.js, data/cards.js, data/card/, plan.js)
 // The kinds of round name rounds the family has, the rankings name subjects, every employer card has its file and a job family,
@@ -420,7 +420,17 @@ CARDS.forEach((c) => {
   if (!(t.short || []).length) bad(w, 'no 15-minute version');
   if (!((t.steps || {}).rows || []).length) bad(w, 'no interview steps');
   (t.first || []).forEach((id) => { if (!subjectIds.has(id)) bad(w, 'first names no subject ' + id); });
+  if (t.market && !subjectIds.has(t.market)) bad(w, 'market names no subject ' + t.market);
   (t.study || []).forEach((e) => (e.ids || []).forEach((id) => { if (!subjectIds.has(id)) bad(w, 'study list names no subject ' + id); }));
+});
+// A study guide section for one employer names its card files (cards: the ids of data/cards.js plus .md), and one subject
+// reads it: card-digest.js gives that subject to the card's plans as the employer's market.
+GD.filter((sec) => sec.cards).forEach((sec) => {
+  const w = 'study guide section ' + sec.id;
+  if (!Array.isArray(sec.cards) || !sec.cards.length) return bad(w, 'cards must be a list of card files');
+  sec.cards.forEach((f) => { if (!CARDS.some((c) => c.id + '.md' === f)) bad(w, 'cards names no card ' + f + ' (a card id from data/cards.js plus .md)'); });
+  const readers = SUBJECTS.filter((x) => SP.split(x.read).indexOf(sec.id) >= 0);
+  if (readers.length !== 1) bad(w, 'a section with cards must be read by exactly one subject, not ' + readers.length);
 });
 // While the cards are still being reviewed this is a note. The site keeps working with older card files.
 try {

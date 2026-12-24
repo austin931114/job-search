@@ -13,7 +13,7 @@
 **Closing date:** not stated. Posted 2026-12-11.
 **PDF:** output/138-coinbase-custody-ops-cv-yong-nan-chang-2026-12-22.pdf
 **Batch ID:** 138
-**Status:** Applied 2026-12-23 (owner approved in chat, 2026-12-23 batch 4). Greenhouse; privacy and arbitration Confirmed, AI tools Yes (owner approved); employment and education entered from cv.md; owner entered the email code
+**Status:** Applied 2026-12-23 (owner approved in chat, 2026-12-23 batch 4). Greenhouse; employment and education entered from cv.md; owner entered the email code
 
 **Consider.** An operations specialist who gets Coinbase's institutional custody products (Prime Custody, Vault) ready for launches, asset migrations and delistings: procedures, client communications, Legal and Compliance checkpoints, runbooks and handoffs. Your technical lead and product owner work, automation with human oversight, and the crypto market data agent help. But two required items are not in cv.md: 2+ years coordinating launches across product, engineering, support and risk in a financial or tech company, and working knowledge of institutional digital asset custody. Your rule for Coinbase is to apply only where the chance is good.
 

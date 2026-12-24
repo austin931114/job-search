@@ -57,7 +57,7 @@ window.PLANS = {
     morning: 15         // the morning of the interview: the missed pile and the card, nothing new
   },
   // Subjects of these groups (data/subjects.js) that a card names but no round of its family has, by kind.
-  groupKinds: { talk: 'recruiter final', hire: 'recruiter final', screens: 'test' },
+  groupKinds: { talk: 'recruiter final', hire: 'recruiter final', market: 'recruiter final', screens: 'test' },
   otherKinds: 'tech final',
   // Talk and hire subjects are said out loud as a story or a short answer about you.
   storyGroups: 'talk hire',

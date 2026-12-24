@@ -6,7 +6,7 @@
 **Score:** 3.6/5
 **Decision:** Apply
 **Legitimacy:** High Confidence
-**Work Auth:** ✅ Green card holder; no citizenship or clearance line. "Capital One will not sponsor a new applicant for employment authorization": you need no sponsorship, so this is not a stop.
+**Work Auth:** Passes (no citizenship or clearance line). The posting says "Capital One will not sponsor a new applicant for employment authorization".
 **URL:** https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/McLean-VA/Associate-Project-Manager--Regulatory-Affairs_R1004762-2
 **Job number:** R1004762
 **Location:** McLean, VA (or Richmond, VA); hybrid under Capital One's hybrid policy. Office days are not stated in the posting.

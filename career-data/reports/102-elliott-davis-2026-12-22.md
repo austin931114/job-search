@@ -6,7 +6,7 @@
 **Score:** 3.8/5
 **Decision:** Apply (check pay and remote states early)
 **Legitimacy:** High Confidence
-**Work Auth:** ✅ Green card holder: unrestricted authorization, no sponsorship now or later (posting says nothing about sponsorship)
+**Work Auth:** Passes (the posting says nothing about sponsorship)
 **URL:** https://elliottdavis.wd5.myworkdayjobs.com/en-US/ED/job/Greenville-SC/Associate-Data-Engineer_R1237
 **Job number:** R1237 (Workday)
 **Location:** "US Remote" is one of 8 listed locations (the others are offices in SC, NC and TN). The posting does not list allowed remote states and does not name Virginia; it carries a #LI-HYBRID tag.

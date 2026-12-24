@@ -6,7 +6,7 @@
 **Score:** 3.6/5
 **Decision:** Apply
 **Legitimacy:** High Confidence
-**Work Auth:** ➖ Not needed (no citizenship or clearance line; work authorization that needs no sponsorship now or later, which a green card meets)
+**Work Auth:** Passes (no citizenship or clearance line; the posting asks for work authorization that needs no sponsorship now or later)
 **URL:** https://bestfriends.org/careers/job-posting/national-operations-data-analyst-jr101388
 **Job number:** JR101388
 **Location:** Remote; all duties must be done in the continental US. Travel up to 15% with overnight stays. Passes the location rule.
@@ -44,7 +44,7 @@ Right level, perhaps a little under it. Lead with data quality checks, the root-
 
 ## D) Compensation and Demand
 
-Posted: $75,000 to $80,000, plus a discretionary performance bonus. The range reaches your $80,000 floor, so it passes, but it is $20,000 under your $100,000 target. If asked: $80,000 (inside the range). **Comp score:** 3.0/5.
+Posted: $75,000 to $80,000, plus a discretionary performance bonus. The range reaches your $80,000 floor, so it passes, but it is $20,000 under your $100,000 target. **Comp score:** 3.0/5.
 
 ## E) Personalization Plan
 

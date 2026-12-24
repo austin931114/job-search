@@ -16,7 +16,7 @@
 **PDF:** output/032-verizon-budget-reporting-cv-yong-nan-chang-2026-12-18.pdf
 **Batch ID:** 2026-12-18-032
 
-**Consider.** Ashburn is an allowed location, the title is on your target list, the pay range ($78,000 to $150,000) covers your form answer, and Verizon's AI Connect is the data center and fiber work you want to move toward, but five of the eight "You'll need to have" items (budget oversight, vendor management, reading Engineering Work Orders and OSP network applications, supply planning and material allocation, Google Workspace) are not in cv.md.
+**Consider.** Ashburn is an allowed location, the title is on your target list, the pay range ($78,000 to $150,000) covers your $100,000 target, and Verizon's AI Connect is the data center and fiber work you want to move toward, but five of the eight "You'll need to have" items (budget oversight, vendor management, reading Engineering Work Orders and OSP network applications, supply planning and material allocation, Google Workspace) are not in cv.md.
 
 ---
 
@@ -33,7 +33,7 @@
 | Culture screen | not evaluated. No interview format stated in the posting, and no team-specific source was searched. |
 | TL;DR | A mid-level program manager seat on Verizon's AI Connect fiber program, hybrid with Ashburn as one possible base, paying $78,000 to $150,000; the posting wants telecom outside plant, vendor and budget experience that you do not yet have. |
 
-**Work-authorization check:** ➖ Not needed. The role is in the United States, which is in your `authorized_in`, and `needs_sponsorship` is false. The posting has no sponsorship sentence and no citizenship, clearance, polygraph or public trust line (checked in the saved JD and in the live text from the Workday API).
+**Work-authorization check:** Passes. The posting has no sponsorship sentence and no citizenship, clearance, polygraph or public trust line (checked in the saved JD and in the live text from the Workday API).
 
 **Gates passed (today's hard limits, 2026-12-18):**
 1. Location: Ashburn, VA is a listed location and on your OK list. Not a hit; flag "confirm Ashburn".
@@ -102,7 +102,7 @@ Pass 1 (Importance from the JD alone) was written before cv.md was read; Importa
 
 1. **Level detected:** mid-level individual program manager (4+ years, no "Senior"), pay $78,000 to $150,000. **Your natural level:** entry to mid; "Program Manager (non-senior)" at a large enterprise is in your profile. On level by title; the telecom must-haves make it a stretch by content.
 2. **Sell it without overselling:** you are the person who builds the reporting and automation a new program office needs. Lead with the 4-engineer team you ran as technical lead and product owner, the automation results (90% and 50%), the KPI dashboards and the IEOR degree. Tie it to the posting's line about transforming operations "by leveraging automation tools to develop scalable workflows". Say plainly that telecom outside plant is new to you.
-3. **If they downlevel you:** the range starts at $78,000, below your $80,000 floor. Your answer: $110,000 to $130,000; a long-term program role on AI infrastructure could justify going toward $90,000, but not below $80,000.
+3. **If they downlevel you:** the range starts at $78,000, below your $80,000 floor. A long-term program role on AI infrastructure could justify going toward $90,000, but not below $80,000.
 
 ## D) Compensation and Demand
 
@@ -121,7 +121,7 @@ Pass 1 (Importance from the JD alone) was written before cv.md was read; Importa
 - **Variable or conditional cash:** "incentive based position with the potential to earn more"; no target stated. Premium pay (overtime and others) "depending on the role".
 - **Expected stable cash:** base only.
 - **Non-cash benefits (from the posting):** medical, dental, vision, disability and life insurance; matched 401(k); up to 8 company holidays and up to 6 personal days; up to 15 vacation days for new hires; paid parental leave; tuition assistance.
-- **Fit with your targets:** midpoint $114,000 is above your $100,000 target; your form answer ($110,000 to $130,000) sits inside the range; the bottom ($78,000) is under your $80,000 floor; the top is $150,000, not mostly above it.
+- **Fit with your targets:** midpoint $114,000 is above your $100,000 target; the bottom ($78,000) is under your $80,000 floor; the top is $150,000, not mostly above it.
 - **Demand:** Verizon is investing in AI Connect (AWS fiber build, Google dark fiber deal, Corning fiber supply agreement). At the same time Verizon cut about 13,000 jobs in late 2025 and smaller rounds in 2026 under a $5 billion cost plan ([Yahoo Finance](https://finance.yahoo.com/markets/stocks/articles/verizon-layoffs-2026-hundreds-more-190352303.html), [Light Reading](https://www.lightreading.com/operations/verizon-to-unload-274-stores-lay-off-500-corporate-employees)). AI Connect is a growth area inside a shrinking company.
 - **Comp score:** 3.5/5 (range covers target; wide; senior market figures are higher but not comparable).
 
@@ -189,7 +189,7 @@ Stories stay in this block; not added to `interview-prep/story-bank.md`.
 
 ## Verdict (lead)
 
-**Consider.** Ashburn is an allowed location, the title is on your target list, the pay range ($78,000 to $150,000) covers your form answer, and Verizon's AI Connect is the data center and fiber work you want to move toward, but five of the eight "You'll need to have" items (budget oversight, vendor management, reading Engineering Work Orders and OSP network applications, supply planning and material allocation, Google Workspace) are not in cv.md.
+**Consider.** Ashburn is an allowed location, the title is on your target list, the pay range ($78,000 to $150,000) covers your $100,000 target, and Verizon's AI Connect is the data center and fiber work you want to move toward, but five of the eight "You'll need to have" items (budget oversight, vendor management, reading Engineering Work Orders and OSP network applications, supply planning and material allocation, Google Workspace) are not in cv.md.
 
 ## Risk Summary
 

@@ -6,7 +6,7 @@
 **Score:** 3.5/5
 **Decision:** Apply
 **Legitimacy:** High Confidence
-**Work Auth:** ✅ Green card holder; no citizenship, clearance or sponsorship line (E-Verify)
+**Work Auth:** Passes (no citizenship, clearance or sponsorship line; E-Verify)
 **URL:** https://merative.wd12.myworkdayjobs.com/en-US/External_Career_Site/job/Remote--United-States/Analyst--Technical-Support-Engineering_JR01840-1
 **Job number:** JR01840
 **Location:** Remote, United States. Travel up to 10%. Customer support or call-center setting.

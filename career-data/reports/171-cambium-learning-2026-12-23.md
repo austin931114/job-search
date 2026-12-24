@@ -6,7 +6,7 @@
 **Score:** 3.2/5
 **Decision:** Consider (the owner chose to apply to the Consider jobs on 2026-12-23)
 **Legitimacy:** High Confidence
-**Work Auth:** ➖ Not needed (no citizenship, clearance or sponsorship line)
+**Work Auth:** Passes (no citizenship, clearance or sponsorship line)
 **URL:** https://jobs.cambiumlearning.com/jobs/customer-support/remote/lifecycle-customer-success-manager/REQ-4738
 **Job number:** REQ-4738
 **Location:** "USA, Remote". Passes the location rule. Remote First company; needs cable or fiber broadband and camera on in meetings. No travel stated.
@@ -41,7 +41,7 @@ Right level on paper, light on customer success history. Lead with usage-data an
 
 ## D) Compensation and Demand
 
-Pay not posted. Standing answer if asked: $100,000 to $125,000. Ask the recruiter for the range at the first call, since your floor is $80,000. **Comp score:** 3.0/5 (unknown).
+Pay not posted. Ask the recruiter for the range at the first call, since your floor is $80,000. **Comp score:** 3.0/5 (unknown).
 
 ## E) Personalization Plan
 

@@ -515,5 +515,21 @@ window.TOPIC_LIST = [
   {
     "id": "bitools",
     "name": "Other BI tools"
+  },
+  {
+    "id": "health-claims",
+    "name": "Health claims, plans and record exchange"
+  },
+  {
+    "id": "fraud",
+    "name": "Identity fraud and fraud scores"
+  },
+  {
+    "id": "audits",
+    "name": "Audits, controls and compliance frameworks"
+  },
+  {
+    "id": "privacy-laws",
+    "name": "Privacy laws beyond HIPAA"
   }
 ];

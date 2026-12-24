@@ -11,6 +11,8 @@
 //   the header       Tracker (number, score, status), Process in one line, Study first, Biggest risk
 //   the 15-minute version, the interview steps (the lead line, the table without its # and Evidence columns, the notes
 //   under it), the five questions to ask, and the study list (tier, subject ids, why) with its job family.
+// From the site itself: the employer's market subject (market), when a study guide section names the card's file in its
+// cards field and one subject reads that section (site/data/guide/gaps-markets.js and the group market of subjects.js).
 // The values, company facts, gaps and sources stay on the card. Links to pages outside the site (reports, sources) keep
 // only their text, and citation numbers such as [3] are dropped, because the site has no source list for them. Tags such
 // as [candidate reports only] and [inferred from JD] stay: they say how far to trust a line.
@@ -106,8 +108,22 @@ function read(file) {
   };
 }
 
+// The market subject of each card file: the subject that reads the study guide section whose cards field names the file.
+function markets() {
+  const ctx = { window: {} }, out = {}, dir = path.join(ROOT, 'site', 'data', 'guide');
+  vm.createContext(ctx);
+  fs.readdirSync(dir).filter((f) => f.endsWith('.js')).sort().forEach((f) => vm.runInContext(fs.readFileSync(path.join(dir, f), 'utf8'), ctx, { filename: f }));
+  vm.runInContext(fs.readFileSync(path.join(ROOT, 'site', 'data', 'subjects.js'), 'utf8'), ctx, { filename: 'subjects.js' });
+  const subjects = [].concat(...(ctx.window.SUBJECTS || []).map((g) => g.list));
+  (ctx.window.GUIDE || []).forEach((sec) => (sec.cards || []).forEach((file) => {
+    const readers = subjects.filter((x) => String(x.read || '').split(/\s+/).indexOf(sec.id) >= 0);
+    if (readers.length === 1) out[file.replace(/\.md$/, '')] = readers[0].id;
+  }));
+  return out;
+}
 function all() {
-  return fs.readdirSync(CARDS).filter((f) => f.endsWith('.md')).sort().map(read).filter(Boolean);
+  const mk = markets();
+  return fs.readdirSync(CARDS).filter((f) => f.endsWith('.md')).sort().map(read).filter(Boolean).map((c) => { if (mk[c.id]) c.market = mk[c.id]; return c; });
 }
 // Two kinds of file, so that the start page stays small: data/cards.js lists every card in a few words (the start page
 // loads it), and data/card/<id>.js holds one card's text (the plan page loads only the card it shows).
@@ -121,7 +137,8 @@ function draw(cards) {
 }
 function drawOne(c) {
   return '// Written by tools/card-digest.js from career-data/interview-prep/' + c.id + '.md. Do not edit by hand: change the card, then\n' +
-    '// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the 15-minute version\n' +
+    '// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the employer\'s market\n' +
+    '// subject when the site has one (market), the 15-minute version\n' +
     '// (short), the interview steps (steps: lead, head, rows, notes), the questions to ask, the study list (study: tier and subject\n' +
     '// ids, in the card\'s order) and what the site is missing for this job. Citation numbers are left out; the card has the sources.\n' +
     'window.CARD = window.CARD || {};\nwindow.CARD[' + JSON.stringify(c.id) + '] = ' + JSON.stringify(c, null, 1) + ';\n';

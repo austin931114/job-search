@@ -1,5 +1,6 @@
 // Written by tools/card-digest.js from career-data/interview-prep/penn-foster-group-client-success-manager-veterinary.md. Do not edit by hand: change the card, then
-// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the 15-minute version
+// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the employer's market
+// subject when the site has one (market), the 15-minute version
 // (short), the interview steps (steps: lead, head, rows, notes), the questions to ask, the study list (study: tier and subject
 // ids, in the card's order) and what the site is missing for this job. Citation numbers are left out; the card has the sources.
 window.CARD = window.CARD || {};
@@ -146,5 +147,6 @@ window.CARD["penn-foster-group-client-success-manager-veterinary"] = {
   "Employer-paid education: tuition assistance, sponsorships, scholarships, and the learner numbers clients judge (enrollments, active learners, completions). No \"tuition\" on the site.",
   "A 30-60-90 day plan for a book of accounts: \"first 90 days\" appears only as a question to ask a manager; no \"30-60-90\".",
   "Multi-threading (several contacts per account across business, operations, procurement and executives): no \"multi-thread\" on the site."
- ]
+ ],
+ "market": "market-penn-foster"
 };

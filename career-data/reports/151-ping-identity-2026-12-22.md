@@ -6,14 +6,14 @@
 **Score:** 3.5/5
 **Decision:** Apply (at the bar)
 **Legitimacy:** High Confidence
-**Work Auth:** ➖ Not needed (no citizenship or clearance line; the form asks only about right to work and sponsorship)
+**Work Auth:** Passes (no citizenship or clearance line; the form asks only about right to work and sponsorship)
 **URL:** https://job-boards.greenhouse.io/pingidentity/jobs/8912619002
 **Job number:** Greenhouse 8912619002
 **Location:** "USA - Remote". Passes the location rule. Occasional travel to customer sites, plus some after-hours or weekend coverage.
 **Closing date:** not stated. Posted November 9, 2026; still listed on 2026-12-22.
 **PDF:** output/151-ping-identity-csm-cv-yong-nan-chang-2026-12-22.pdf
 **Batch ID:** 151
-**Status:** Applied 2026-12-23 (owner approved in chat, 2026-12-23 batch 4). Greenhouse; NDA and privacy I Agree (owner approved); owner entered the email code
+**Status:** Applied 2026-12-23 (owner approved in chat, 2026-12-23 batch 4). Greenhouse; owner entered the email code
 
 **Apply, at the bar.** A technical CSM job for an identity security company: incidents, support-case data and cloud solutions fit you well. The posting wants 4 years of customer success, plus Salesforce or Gainsight, which you do not have.
 

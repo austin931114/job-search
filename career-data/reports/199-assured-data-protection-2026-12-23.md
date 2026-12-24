@@ -6,7 +6,7 @@
 **Score:** 3.5/5
 **Decision:** Apply (at the bar)
 **Legitimacy:** High Confidence
-**Work Auth:** ➖ Not needed (no citizenship or clearance line; the form asks only about work authorization and sponsorship)
+**Work Auth:** Passes (no citizenship or clearance line; the form asks only about work authorization and sponsorship)
 **URL:** https://assureddataprotection.applytojob.com/apply/HDjd9YVoZ9/Technical-Account-Manager
 **Job number:** JazzHR HDjd9YVoZ9
 **Location:** Herndon, VA, hybrid: 3 days a week in the office; "This is NOT a remote position." Herndon is in Fairfax County, so it passes the location rule.
@@ -43,7 +43,7 @@ Right level on the customer side; the domain is new. Lead with the infrastructur
 
 ## D) Compensation and Demand
 
-Not posted. The form requires a salary expectation: $100,000 to $125,000 (standing answer when none is posted). No commission or quota. **Comp score:** 3.5/5 (unknown).
+Not posted. The form requires a salary expectation. No commission or quota. **Comp score:** 3.5/5 (unknown).
 
 ## E) Personalization Plan
 

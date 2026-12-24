@@ -1,5 +1,6 @@
 // Written by tools/card-digest.js from career-data/interview-prep/databento-technical-support-engineer-l1.md. Do not edit by hand: change the card, then
-// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the 15-minute version
+// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the employer's market
+// subject when the site has one (market), the 15-minute version
 // (short), the interview steps (steps: lead, head, rows, notes), the questions to ask, the study list (study: tier and subject
 // ids, in the card's order) and what the site is missing for this job. Citation numbers are left out; the card has the sources.
 window.CARD = window.CARD || {};
@@ -363,5 +364,6 @@ window.CARD["databento-technical-support-engineer-l1"] = {
   "gdb, perf and eBPF, named in the tools list: `linux-inside` covers strace and /proc; eBPF appears only in one line of a what-changed note, and gdb and perf commands appear nowhere.",
   "Developer community and DevRel work: answering in Slack and Reddit communities, and writing tutorials and blog posts for developers. No match for DevRel, developer advocate or Discord; `writing` covers help articles, runbooks and READMEs.",
   "Sentry and Loki, named as a plus: `monitoring` covers Prometheus and Grafana; Sentry has no match, and Loki appears only in a what-changed note about Promtail."
- ]
+ ],
+ "market": "market-databento"
 };

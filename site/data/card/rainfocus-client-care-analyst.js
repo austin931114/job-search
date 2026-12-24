@@ -1,5 +1,6 @@
 // Written by tools/card-digest.js from career-data/interview-prep/rainfocus-client-care-analyst.md. Do not edit by hand: change the card, then
-// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the 15-minute version
+// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the employer's market
+// subject when the site has one (market), the 15-minute version
 // (short), the interview steps (steps: lead, head, rows, notes), the questions to ask, the study list (study: tier and subject
 // ids, in the card's order) and what the site is missing for this job. Citation numbers are left out; the card has the sources.
 window.CARD = window.CARD || {};
@@ -197,5 +198,6 @@ window.CARD["rainfocus-client-care-analyst"] = {
   "Event technology basics: registration paths and attendee types, payments and refunds, session catalogs, speaker and exhibitor portals, meetings, lead retrieval, badges and check-in, the mobile app, hybrid streaming, post-event reports. A site search finds no \"event registration\" or \"lead retrieval\" (2026-12-23).",
   "Running a 24/7 support desk: a severity matrix, SLA clocks, Salesforce Service Cloud cases, knowledge-centered service, average handle time, shift handover. `reply` and `incident` cover replies and severity, and `writing` covers knowledge-centered service; no subject covers Service Cloud or handle time.",
   "Marketing automation and CRM integrations: Marketo, Eloqua, Salesforce campaigns and leads, Adobe; how registrations sync, and why a sync silently stops. A site search finds no \"Marketo\" or \"Eloqua\" (2026-12-23)."
- ]
+ ],
+ "market": "market-rainfocus"
 };

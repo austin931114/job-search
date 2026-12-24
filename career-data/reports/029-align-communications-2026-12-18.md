@@ -29,7 +29,7 @@
 | Culture screen | not evaluated in batch. No interview-process evidence was gathered. The JD says "some interviews may be recorded", with consent asked in advance. |
 | TL;DR | Run Procore for a data center construction business and keep it in sync with the accounting system, from a Sterling office two days a week, at $100,000 to $115,000. |
 
-**Work-authorization check:** ➖ Not needed. The role is in the United States, which is in your `authorized_in`. The JD says nothing about sponsorship. The form asks "Do you now or in the future require sponsorship for work authorization?", a lawful screening question; your answer is No.
+**Work-authorization check:** Passes. The JD says nothing about sponsorship. The form asks "Do you now or in the future require sponsorship for work authorization?", a lawful screening question.
 
 **Gates passed:** no agency (Align's own board). Blacklist: no match. Dealbreakers, rechecked under the 2026-12-18 rules:
 - Location: Sterling, hybrid: OK.
@@ -107,7 +107,7 @@
 - **Non-cash benefits:** medical, dental and vision; HSA and FSA; 401(k) with "a dollar-for-dollar company match at 3% up to an annual maximum of $5k"; paid time off and holidays; ClassPass; cellphone reimbursement; commuter benefits; "paid training".
 - **Compensation reliability:** High. Base is stated as a salaried range, separate from bonuses.
 
-**Against your targets:** the posted range sits around your target base of about $100,000 and inside your acceptable $90,000 to $130,000. Your form answer ($110,000 to $130,000) overlaps the posted range only from $110,000 to $115,000.
+**Against your targets:** the posted range sits around your target base of about $100,000 and inside your acceptable $90,000 to $130,000.
 
 **Market context (not this posting's pay):** public data on Procore administrator pay in Virginia is thin. A remote Northrop Grumman "Principal Procore Administrator" posting supporting its Falls Church office lists $113,900 to $170,900, a senior seat ([Remotive listing](https://remotive.com/remote/jobs/all-others/principal-procore-administrator-6293976)). ZipRecruiter's Procore title pages ([Virginia](https://www.ziprecruiter.com/Jobs/Procore-Administrator/--in-Virginia)) mix many titles and gave no clean figure. On that thin evidence, $100,000 to $115,000 for a mid-level administrator looks at or above market.
 

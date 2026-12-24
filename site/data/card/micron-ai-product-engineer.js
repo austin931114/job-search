@@ -1,5 +1,6 @@
 // Written by tools/card-digest.js from career-data/interview-prep/micron-ai-product-engineer.md. Do not edit by hand: change the card, then
-// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the 15-minute version
+// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the employer's market
+// subject when the site has one (market), the 15-minute version
 // (short), the interview steps (steps: lead, head, rows, notes), the questions to ask, the study list (study: tier and subject
 // ids, in the card's order) and what the site is missing for this job. Citation numbers are left out; the card has the sources.
 window.CARD = window.CARD || {};
@@ -221,5 +222,6 @@ window.CARD["micron-ai-product-engineer"] = {
  "missing": [
   "Semiconductor memory basics (what DRAM, NAND and HBM are and how they differ): the posting asks for semiconductor industry experience, and the site names these chips only in a table row. Now on the site: a fab's front end at outline level (deposition, lithography, etch, implant, polishing, measurement) in Semiconductor fab basics, and why memory is scarce in 2026 and HBM is sold out for 2027, with a sentence for this job, in Cloud, data centers and chips.",
   "Now on the site: product owner work after launch for an internal AI tool (training, rollout in waves, adoption measures) in AI at work: use cases, value and rules."
- ]
+ ],
+ "market": "market-micron"
 };

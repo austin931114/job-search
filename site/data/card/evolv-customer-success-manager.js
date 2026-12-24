@@ -1,5 +1,6 @@
 // Written by tools/card-digest.js from career-data/interview-prep/evolv-customer-success-manager.md. Do not edit by hand: change the card, then
-// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the 15-minute version
+// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the employer's market
+// subject when the site has one (market), the 15-minute version
 // (short), the interview steps (steps: lead, head, rows, notes), the questions to ask, the study list (study: tier and subject
 // ids, in the card's order) and what the site is missing for this job. Citation numbers are left out; the card has the sources.
 window.CARD = window.CARD || {};
@@ -188,5 +189,6 @@ window.CARD["evolv-customer-success-manager"] = {
   "Venue security screening: walk-through screening, secondary bag checks, alert rate against sensitivity setting, lane staffing. Every QBR and training session is about this.",
   "Training delivery for frontline staff who change often: the job runs onsite and virtual sessions and certifications.",
   "What a vendor may and may not claim about detection performance, in detail. Now on the site: the 2024 FTC order in short (no money, a bar on misleading or unsubstantiated claims) in Security and identity."
- ]
+ ],
+ "market": "market-evolv"
 };

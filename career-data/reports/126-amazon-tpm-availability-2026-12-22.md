@@ -6,7 +6,7 @@
 **Score:** 3.6/5
 **Decision:** Apply
 **Legitimacy:** High Confidence
-**Work Auth:** ➖ Not needed (no citizenship, clearance or public trust line)
+**Work Auth:** Passes (no citizenship, clearance or public trust line)
 **URL:** https://www.amazon.jobs/en/jobs/10630493/technical-program-manager-aws-availability-product-team
 **Job number:** 10630493
 **Location:** Herndon, VA (building IAD28, Fairfax County), on site. The only location listed. The owner would work from Herndon; no relocation. Travel up to 25%.

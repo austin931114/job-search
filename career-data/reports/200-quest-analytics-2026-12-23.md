@@ -6,22 +6,22 @@
 **Score:** 3.4/5
 **Decision:** Consider (the owner chose to prepare Consider jobs too)
 **Legitimacy:** High Confidence
-**Work Auth:** ✅ Met. The form says the role "requires US Citizenship or a Permanent Resident (Green Card) status", and you hold a green card. No sponsorship offered or needed. No clearance line.
+**Work Auth:** Passes. The form says the role "requires US Citizenship or a Permanent Resident (Green Card) status". No sponsorship offered. No clearance line.
 **URL:** https://jobs.lever.co/questanalytics/2e79439f-d92b-4977-aaad-76c1844df445
 **Job number:** Lever 2e79439f-d92b-4977-aaad-76c1844df445
 **Location:** Remote (Lever location Overland Park, KS). Virginia is on the posting's list of preferred states. The form adds in-person attendance in Overland Park, KS for interviews, orientation and quarterly meetings. Passes the location rule; the travel is flagged.
 **Closing date:** not stated. Posted 2026-12-11; still open on 2026-12-23.
 **PDF:** output/200-quest-analytics-product-ops-cv-yong-nan-chang-2026-12-23.pdf
 **Batch ID:** 200
-**Status:** Applied 2026-12-23 (owner approved in chat, 2026-12-23 batch 5). Lever; healthcare No; Overland Park onsite visits Yes; 3 to 5 years (owner approved)
+**Status:** Applied 2026-12-23 (owner approved in chat, 2026-12-23 batch 5). Lever
 
-**Consider.** A product operations job reporting to the Chief Product Officer of a healthcare software company, with a clear ask to use AI and automation in how the product team works. Your AI automation and product owner work fit. The years in product, operations or program roles, the healthcare background and business-case work do not. Re-scored from the quick 3.5 to 3.4: the full form screens for healthcare and health insurance work (No for you on both), and the 3+ years in product, operations or program roles counts as a gap.
+**Consider.** A product operations job reporting to the Chief Product Officer of a healthcare software company, with a clear ask to use AI and automation in how the product team works. Your AI automation and product owner work fit. The years in product, operations or program roles, the healthcare background and business-case work do not. Re-scored from the quick 3.5 to 3.4: the full form screens for healthcare and health insurance work, and the 3+ years in product, operations or program roles counts as a gap.
 
 ## A) Role Summary
 
 Runs how the Product organization works: planning, portfolio reviews, prioritization, operational metrics, processes and tools across the product development life cycle, and product communications. Also owns exploratory product initiatives from discovery to delivery, and finds ways to use AI and automation in the product team's own work. Quest Analytics makes provider network software; the posting says 90% of US health plans use its tools. Interviews: recruiter video call, hiring manager, panel, possibly a case study or presentation, reference checks, and a final round with executives. Cameras must be on.
 
-**Gates passed:** remote with Virginia allowed; green card accepted, no clearance; not senior; not Amazon or AWS; pay not posted, so the pay gates cannot be checked.
+**Gates passed:** remote with Virginia allowed; limited to citizens and permanent residents (passes), no clearance; not senior; not Amazon or AWS; pay not posted, so the pay gates cannot be checked.
 
 ## B) CV Match
 
@@ -45,7 +45,7 @@ A step sideways from engineering into product operations, at the right level. Le
 
 ## D) Compensation and Demand
 
-Not posted ("competitive salary and success sharing bonus"). The form requires a number: 100000 (standing $100,000 to $125,000 when none is posted). **Comp score:** 3.5/5 (unknown).
+Not posted ("competitive salary and success sharing bonus"). The form requires a number. **Comp score:** 3.5/5 (unknown).
 
 ## E) Personalization Plan
 

@@ -1,5 +1,6 @@
 // Written by tools/card-digest.js from career-data/interview-prep/recidiviz-impact-analytics-data-analyst.md. Do not edit by hand: change the card, then
-// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the 15-minute version
+// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the employer's market
+// subject when the site has one (market), the 15-minute version
 // (short), the interview steps (steps: lead, head, rows, notes), the questions to ask, the study list (study: tier and subject
 // ids, in the card's order) and what the site is missing for this job. Citation numbers are left out; the card has the sources.
 window.CARD = window.CARD || {};
@@ -168,5 +169,6 @@ window.CARD["recidiviz-impact-analytics-data-analyst"] = {
   "Counterfactual impact estimates with ranges (people home sooner, life years, costs avoided).",
   "Time-to-event analysis (return within a follow-up window, people still being followed).",
   "Bias in risk tools (checking a score for unequal error rates across groups)."
- ]
+ ],
+ "market": "market-recidiviz"
 };

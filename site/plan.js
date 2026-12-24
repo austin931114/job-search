@@ -76,6 +76,8 @@
     function mine(id) { return inKind(fam, k, id); }
     if (text) {
       (text.first || []).filter(mine).forEach(function (id) { add(id, 'card'); });
+      // The employer's market (tools/card-digest.js): what the company sells and to whom, for "why us", right after study first.
+      if (text.market && mine(text.market)) add(text.market, 'card');
       (text.study || []).forEach(function (e) { if (e.tier === 'more') e.ids.filter(mine).forEach(function (id) { add(id, 'card'); }); });
     }
     split((PL().rank[fam] || {})[k] || (PL().rank._any || {})[k]).forEach(function (id) { add(id, 'rank'); });

@@ -1,5 +1,6 @@
 // Written by tools/card-digest.js from career-data/interview-prep/lone-wolf-customer-success-manager-mls-associations.md. Do not edit by hand: change the card, then
-// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the 15-minute version
+// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the employer's market
+// subject when the site has one (market), the 15-minute version
 // (short), the interview steps (steps: lead, head, rows, notes), the questions to ask, the study list (study: tier and subject
 // ids, in the card's order) and what the site is missing for this job. Citation numbers are left out; the card has the sources.
 window.CARD = window.CARD || {};
@@ -194,5 +195,6 @@ window.CARD["lone-wolf-customer-success-manager-mls-associations"] = {
   "MLS and REALTOR association basics: what an MLS does, how associations govern it (boards, committees, member dues), and why products are bought as member benefits. A word search of the site finds no \"MLS\".",
   "Renewals in governance-driven customers: board approval, budget cycles, formal reviews and requests for proposals.",
   "Residential real estate transaction software: forms, eSignature, transaction management and comparative market analyses, in plain words."
- ]
+ ],
+ "market": "market-lone-wolf"
 };

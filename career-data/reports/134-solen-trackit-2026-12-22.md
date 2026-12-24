@@ -13,7 +13,7 @@
 **Closing date:** not stated. Posted 2026-12-17, status published on 2026-12-22.
 **PDF:** output/134-trackit-customer-success-cv-yong-nan-chang-2026-12-22.pdf
 **Batch ID:** 134
-**Status:** Applied 2026-12-23 (owner approved in chat, 2026-12-23 batch 4). Breezy; salary and phone left blank (phone implies SMS consent); parsed work titles corrected to cv.md
+**Status:** Applied 2026-12-23 (owner approved in chat, 2026-12-23 batch 4). Breezy; parsed work titles corrected to cv.md
 
 **Apply, on the bar.** A remote support and implementation job for Trackit, software that public transit agencies use for workforce management and compliance. You would answer customer requests by phone, email and ticket, escalate to engineers, run implementation meetings, train customer staff and test releases. Your support chatbot, the 90% support processing cut and your solution engineer work fit; the role is less technical than your usual target, and pay is not posted.
 

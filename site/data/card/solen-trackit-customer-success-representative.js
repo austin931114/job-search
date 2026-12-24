@@ -1,5 +1,6 @@
 // Written by tools/card-digest.js from career-data/interview-prep/solen-trackit-customer-success-representative.md. Do not edit by hand: change the card, then
-// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the 15-minute version
+// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the employer's market
+// subject when the site has one (market), the 15-minute version
 // (short), the interview steps (steps: lead, head, rows, notes), the questions to ask, the study list (study: tier and subject
 // ids, in the card's order) and what the site is missing for this job. Citation numbers are left out; the card has the sources.
 window.CARD = window.CARD || {};
@@ -181,5 +182,6 @@ window.CARD["solen-trackit-customer-success-representative"] = {
   "Transit agency and PTASP basics: Safety Management Systems, safety reporting, FTA drug and alcohol testing records, attendance and discipline, accidents and claims, vehicle inspections. The customers live by these records.",
   "Training non-technical staff, a named duty: planning a session and recording a short how-to video. The onboarding plan in Implementation delivery: test, go live, hand over `pm-implement` has one training row (train the trainers, then all users, until they finish their key tasks unaided).",
   "A career-history deep dive: going job by job through goal, result, low point and reason for leaving. It is one of Solen's six steps."
- ]
+ ],
+ "market": "market-solen"
 };

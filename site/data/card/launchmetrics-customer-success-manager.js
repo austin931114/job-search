@@ -1,5 +1,6 @@
 // Written by tools/card-digest.js from career-data/interview-prep/launchmetrics-customer-success-manager.md. Do not edit by hand: change the card, then
-// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the 15-minute version
+// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the employer's market
+// subject when the site has one (market), the 15-minute version
 // (short), the interview steps (steps: lead, head, rows, notes), the questions to ask, the study list (study: tier and subject
 // ids, in the card's order) and what the site is missing for this job. Citation numbers are left out; the card has the sources.
 window.CARD = window.CARD || {};
@@ -234,5 +235,6 @@ window.CARD["launchmetrics-customer-success-manager"] = {
  "missing": [
   "Brand and media measurement: MIV, earned media value, share of voice, media tiers and influencer measurement, and why two vendors' numbers differ (keyword check, 2026-12-23: no \"share of voice\", \"earned media\" or \"influencer\" on the site).",
   "Fashion industry basics: the fashion week calendar and seasons, samples and showrooms, PR agencies, and how brands buy measurement tools."
- ]
+ ],
+ "market": "market-launchmetrics"
 };

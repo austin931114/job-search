@@ -1,5 +1,6 @@
 // Written by tools/card-digest.js from career-data/interview-prep/hologram-solutions-engineer-i.md. Do not edit by hand: change the card, then
-// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the 15-minute version
+// run node tools/card-digest.js. The process in one line, the biggest risk, the subjects to study first, the employer's market
+// subject when the site has one (market), the 15-minute version
 // (short), the interview steps (steps: lead, head, rows, notes), the questions to ask, the study list (study: tier and subject
 // ids, in the card's order) and what the site is missing for this job. Citation numbers are left out; the card has the sources.
 window.CARD = window.CARD || {};
@@ -240,5 +241,6 @@ window.CARD["hologram-solutions-engineer-i"] = {
  "missing": [
   "Cellular IoT basics: SIM identifiers (ICCID, IMSI, IMEI), network registration and the data session, the APN, roaming and multi-carrier profiles, radio technologies (2G, 3G, LTE Cat-1, LTE-M, NB-IoT) and the network shutdowns, eUICC and SGP.32, and AT commands to query a modem. A word search of the site finds no \"eUICC\", \"LTE-M\", \"NB-IoT\" or \"roaming\".",
   "MQTT on unreliable links: brokers, topics, QoS levels, keep-alive and reconnects (the site covers MQTT only inside AWS IoT Core)."
- ]
+ ],
+ "market": "market-hologram"
 };
