@@ -345,7 +345,8 @@ details.fold > .fold { margin-bottom: 0; }
     else if (sheets.length) {
       h += '<ul class="about">' + sheets.slice(0, 2).map(function (s) { return '<li><b>' + esc(tidy(s.name)) + '</b>' + line('', s.time, 120) + line('', plainOf(s.what), 280) + '</li>'; }).join('') + '</ul>' +
         (sheets.length > 2 ? '<p>It can also be: ' + esc(sheets.slice(2).map(function (s) { return tidy(s.name); }).join('; ')) + '.</p>' : '');
-    } else h += '<p>Timed questions on a website, before you talk to anyone. Ask which test it is, how long it takes, and if AI tools are allowed.</p>';
+    } else h += '<p>Timed questions on a website, before you talk to anyone.</p>';
+    if (k === 'test' && !/\bask\b/i.test(h)) h += '<p>Ask which test it is, how long it takes, and if AI tools are allowed.</p>';
     if (k === 'tech' || k === 'final') h += para('What decides it:', fact(t, 'decides', 230));
     if (k === 'tech') h += para('Practice this:', fact(t, 'practice', 260));
     if (k === 'recruiter' || k === 'final') h += para('For "Why us?":', fact(t, 'why', 230));

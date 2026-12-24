@@ -513,13 +513,14 @@ header.top { position: sticky; }
     A.rate(Q.ref, r, returned() && L.soon(Q.ref) ? { repeat: true } : null);
     if (back || o.pos >= o.seq.length) go(R.refs.length); else go(o.seq[o.pos], o);
   }
-  function depth(d) {
+  // keys: the switch was used with the keyboard, so it keeps the focus. After a tap the space bar opens the answer.
+  function depth(d, keys) {
     P.update(function (s) { s.studyMode = d; });
     R.visit = '';
     history.replaceState(state(), '', L.to(R, R.at));
     show();
     var b = box.querySelector('[data-depth="' + d + '"]');
-    if (b) b.focus({ preventScroll: true });
+    if (b && keys) b.focus({ preventScroll: true });
   }
   function end(mine) {
     var done = R.refs.every(function (ref) { return A.state(ref) !== 'new'; }), t = R.topic;
@@ -613,7 +614,7 @@ header.top { position: sticky; }
       show();
     } else if (b.hasAttribute('data-act')) reveal();
     else if (b.hasAttribute('data-rate')) rate(b.getAttribute('data-rate'));
-    else depth(b.getAttribute('data-depth'));
+    else depth(b.getAttribute('data-depth'), !e.detail);
   }
   function key(e) {
     var t = e.target.closest ? e.target : document.body, asking = Q && !!R && R.at >= 0 && R.at < R.refs.length;

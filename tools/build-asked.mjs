@@ -66,6 +66,10 @@ const rows = [], every = [], said = {}, same = (s) => String(s || '').toLowerCas
 // The report behind a row: its page without the parts of the address that vary, or its label when it has no address.
 const pageOf = (r) => { const s = r.src || []; return (/^https?:/.test(s[1] || '') ? s[1].replace(/^https?:\/\/(www\.)?/, '').replace(/#.*$|[?&]utm_[^&]*/g, '').replace(/^(leetcode\.com\/discuss\/post\/\d+).*/, '$1').replace(/\/$/, '') : s[0] || '') + ' ' + (r.year || ''); };
 const distinct = (list) => new Set(list.map((r) => r.page)).size;
+// The employer that an address names, or the page itself.
+const MAKER = [/glassdoor\.[a-z.]+\/.*?\bE(?:I_IE)?(\d+)/i, /ambitionbox\.com\/interviews\/([a-z0-9-]+?)-interview/, /(?:prachub\.com|aced\.io)\/(?:interview-)?experiences\/([a-z0-9]+)/, /(?:datadriven\.io|jointaro\.com\/interviews)\/companies\/([a-z0-9-]+)/,
+  /prepfully\.com\/interview-(?:questions|guides)\/((?!r\/)[a-z0-9]+)/, /interview-experiences\/([a-z0-9-]+)\//];
+const maker = (r) => MAKER.map((e) => (e.exec(r.url) || [])[1]).filter(Boolean)[0] || r.page;
 banks.forEach((b) => {
   const mine = {};
   b.rows.forEach((r) => {
@@ -114,6 +118,8 @@ if (rows.length) families.forEach((fam) => {
     // Asked as often: first the topics that matter most for this round on the study sheets, then the other topics on them, then the rest.
     const near = (r) => { const t = Ask.topicOf(r); return more.indexOf(t) >= 0 ? 0 : sheet.indexOf(t) >= 0 ? 1 : 2; }, rank = (r) => (r in order ? order[r] : 1e6);
     const tie = (a, b) => near(a) - near(b) || total[b] - total[a] || all[b] - all[a] || rank(a) - rank(b) || (a < b ? -1 : 1);
+    // Several reports of one employer on a topic that matters less for this round, such as its own product, count once.
+    Object.keys(n).forEach((r) => { if (n[r] > 1 && near(r) && new Set(here.filter((x) => x.ref === r).map(maker)).size === 1) n[r] = 1; });
     const list = Object.keys(n).sort((a, b) => n[b] - n[a] || tie(a, b)).map((r) => [r, n[r]]);
     const other = Object.keys(total).filter((r) => !n[r] && sheet.indexOf(Ask.topicOf(r)) >= 0).sort((a, b) => total[b] - total[a] || tie(a, b)).map((r) => [r, 0, total[r]]);
     if (list.length || other.length) jobs[fam][kind] = list.concat(other);

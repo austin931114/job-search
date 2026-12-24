@@ -288,7 +288,10 @@ h1 + .field { margin: 1rem 0 1.5rem; }
   // Takes out of a text of the data what only made sense on the older pages, or for one person.
   function clean(t) {
     return str(t).replace(/^\*\*(More|Less) important\.\*\*\s*/, '').replace(/ \(see the prompt on [^)]*\)/g, '').replace(/, such as the layoff,/g, ',')
-      .replace(/; the employer picker on this page has some of them/, '; "For one employer" on this site has some of them').replace(/; your invitation said about \d+/g, '').replace(/ All 16 principles are in the study guide section[^.]*\./, '').replace(/\bThe lesson:/g, 'What you learned:').replace(/^Lesson:/, 'What you learned:');
+      .replace(/; the employer picker on this page has some of them/, '; "For one employer" on this site has some of them').replace(/; your invitation said about \d+/g, '').replace(/ All 16 principles are in the study guide section[^.]*\./, '').replace(/\bThe lesson:/g, 'What you learned:').replace(/^Lesson:/, 'What you learned:')
+      .replace(/\ba piece of (work|advice)\b/g, function (all, x) { return x === 'work' ? 'a task' : 'advice'; }).replace(/\bOne piece of advice\b/g, 'The advice').replace(/\bpiece of advice\b/g, 'advice').replace(/\bpieces of (work|advice)\b/g, function (all, x) { return x === 'work' ? 'tasks' : 'advice'; })
+      .replace(/\bone lesson\b/g, 'what you learned').replace(/\bOne honest lesson\b/g, 'One honest thing that you learned').replace(/\bthe lesson\b/g, 'what you learned').replace(/\ba lesson\b/g, 'something you learned')
+      .replace(/^How you noticed the pattern\./, 'How you noticed that the cases were alike.');
   }
 
   // B: window.BEHAVIORAL
@@ -306,7 +309,7 @@ h1 + .field { margin: 1rem 0 1.5rem; }
     // The prompt of a kind that this job family asks, or else its best one.
     function lead(id, role) { var ids = KIND[id].ids; return ids.filter(function (x) { return inRole(PROMPT[x], role); })[0] || ids[0]; }
     function ofRole(id, role) { return KIND[id].ids.some(function (x) { return inRole(PROMPT[x], role); }); }
-    function wording(pid, role) { var p = PROMPT[pid], v = ((p && p.variants) || []).filter(function (x) { return x.role === role; })[0]; return ASK[pid] || (v && v.q) || p.q; }
+    function wording(pid, role) { var p = PROMPT[pid], v = ((p && p.variants) || []).filter(function (x) { return x.role === role; })[0]; return ASK[pid] || clean((v && v.q) || p.q); }
     // The first field that a prompt of the kind has: this prompt first, then the others in their order.
     function field(pid, name) {
       var k = kindOf(pid), ids = [pid].concat(k.ids.filter(function (x) { return x !== pid; })), i, v;
@@ -733,6 +736,7 @@ h1 + .field { margin: 1rem 0 1.5rem; }
     // A full or blocked storage gives no error, so the text is read back.
     var x = S.read(beh(), f.sid), ok = Object.keys(v).every(function (k) { return !v[k].trim() || k === 'notes' || (x && x[k] === v[k]); }), box = $('saved');
     if (ok) f.last = now;
+    if (x && $('tools')) { $('tools').hidden = false; if ($('open')) $('open').outerHTML = openLink(f.sid); }
     if (!box) return;
     box.className = ok ? '' : 'bad';
     box.innerHTML = ok ? 'Saved.' : 'Not saved: this browser has no room left. <button type="button" class="btn" id="rescue">Copy it now</button>';
@@ -742,6 +746,7 @@ h1 + .field { margin: 1rem 0 1.5rem; }
     return 'I am preparing for a behavioral interview' + (o.emp ? ' at ' + o.emp.name : '') + '. Please review my ' + (q.talk ? 'answer' : 'story') + '. Be direct. Say where the action is vague, where "we" hides my own part, and where the result has no number. Then ask me the three questions an interviewer would ask next. Invent nothing.' +
       '\n\nQUESTION\n' + q.ask + (o.value ? '\n\nIT TESTS\n' + o.emp.name + ': ' + o.value.name : '') + '\n\n' + plain(x, q) + '\n\nWHAT A GOOD ANSWER HAS\n' + q.look.map(function (l) { return '- ' + l; }).join('\n');
   }
+  function openLink(sid) { return '<a class="btn" id="open" ' + to('story=' + encodeURIComponent(sid)) + '>Use it for more questions</a>'; }
   function plain(x, q) { return (x.text ? x.text + '\n\n' : '') + S.fields.map(function (k, i) { return x[k] ? q.fields[i][0].toUpperCase() + '\n' + x[k] : ''; }).filter(Boolean).join('\n\n'); }
   function drop(x, back) {
     if (!confirm('Delete this ' + (x.pid && S.question(x.pid, ROLE).talk ? 'answer' : 'story') + '? It is only in this browser, so you cannot get it back.')) return;
@@ -761,7 +766,7 @@ h1 + .field { margin: 1rem 0 1.5rem; }
     if (q.frames.length) more += '<h2>Sentences to start with</h2>' + ul(q.frames);
     if (q.also.length) more += '<h2>Other ways they ask it</h2>' + ul(q.also);
     if (old.notes) more += '<label class="field"><b>My notes</b><textarea data-f="notes" rows="2">' + esc(old.notes) + '</textarea></label>';
-    more += '<p class="tools" id="tools"' + (x ? '' : ' hidden') + '><button type="button" class="btn" id="copy">Copy for feedback</button>' + (q.talk ? '' : '<a class="btn" id="open" ' + to('story=' + encodeURIComponent(x ? x.id : 's:' + pid)) + '>Use it for more questions</a>') + '<button type="button" class="btn" id="drop">Delete</button></p>';
+    more += '<p class="tools" id="tools"' + (x ? '' : ' hidden') + '><button type="button" class="btn" id="copy">Copy for feedback</button>' + (q.talk ? '' : openLink(x ? x.id : 's:' + pid)) + '<button type="button" class="btn" id="drop">Delete</button></p>';
     put(top(at.back, at.name, at.where) + '<article class="q"><p class="freq f' + q.freq + '">' + freq(q.freq) + '</p><h1>' + esc(q.ask) + '</h1>' +
       (o.value ? '<p class="hint"><b>' + esc(o.value.name) + '.</b> ' + fmt(o.value.text || o.value.quote || '') + '</p>' : '') +
       '<p class="hint"><b>They want to hear:</b> ' + esc(q.want) + '</p>' +
@@ -776,7 +781,6 @@ h1 + .field { margin: 1rem 0 1.5rem; }
     var notes = main.querySelector('[data-f="notes"]');
     // The notes belong to this question, not to the story that may come from another one.
     if (notes) { notes.removeAttribute('data-f'); notes.onchange = function () { P.update(function (s) { S.write(s.beh, 's:' + pid, { notes: notes.value }, P.today()); }); }; }
-    if (form.bind) main.addEventListener('focusout', function once() { if ($('tools') && S.read(beh(), 's:' + pid)) { $('tools').hidden = false; main.removeEventListener('focusout', once); } });
     each('[data-use]', function (z) {
       z.onclick = function () {
         var id = z.getAttribute('data-use');
@@ -897,7 +901,7 @@ h1 + .field { margin: 1rem 0 1.5rem; }
         fold('More detail', '', details(e, l, sure));
     }
     put(h);
-    $('emp').onchange = function () { go(this.value ? 'employer=' + this.value : 'view=employer', true); if (!this.value) P.update(function (s) { s.beh.emp[ROLE] = ''; }); };
+    $('emp').onchange = function () { go(this.value ? 'employer=' + this.value : 'view=employer', true); if (!this.value) P.update(function (s) { var y = s.beh = s.beh || {}; (y.emp = y.emp || {})[ROLE] = ''; }); };
   }
   function links(l, name) { return [].concat(l || []).filter(Boolean).map(function (u, i) { return '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc((!i && name) || P.sourceLabel(u)) + '</a>'; }).join(', '); }
   function details(e, l, sure) {
