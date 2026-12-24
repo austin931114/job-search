@@ -60,7 +60,7 @@ main h2 { margin: 1.4rem 0 0.6rem; font-size: 1.1rem; }
 (function () {
   'use strict';
   var P = window.Prep, A = window.Ask, SP = window.StudyPlan, X = window.Practice, M = window.StudyMap, esc = P.esc, main = document.getElementById('main');
-  var HOW = [['read', 'Read the answers', 'See each question with its answer. Start here when a topic is new.'], ['mock', 'Mock interview', 'Real questions. Answer out loud, then rate yourself.'],
+  var HOW = [['read', 'Read the answers', 'See each question with its answer. Start here when a topic is new.'], ['mock', 'Mock interview', P.served() ? 'Real questions. Speak or type, and the site checks your answer.' : 'Real questions. Answer out loud, then rate yourself.'],
     ['quiz', 'Quick quiz', 'Multiple choice. Checks if you know the facts.'], ['tasks', 'Tasks', 'Solve a real problem: find a fault, write SQL, answer a customer.']];
   var FIRST = { read: 5, mock: 5, quiz: 10, tasks: 5 }, KEY = { read: 'read', mock: 'mock', quiz: 'quiz', tasks: 'task' };
   // The way back from a session can show the page as it was: load it again, with the new results.

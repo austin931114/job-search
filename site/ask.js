@@ -912,8 +912,9 @@
   function ms(at) { return typeof at === 'number' ? at : new Date(String(at).replace(' ', 'T')).getTime(); }
   function note(ref, r, at) { if (at && (!SAID[ref] || at >= SAID[ref].at)) SAID[ref] = { r: r, at: at }; }
   // Got it, but with less than half of the key points ticked. The rating stays, and the schedule counts it as Not yet: people pass too
-  // many of their own weak answers, and the ticks say more than the button. Nothing ticked says nothing (the old pages saved that too).
-  function thin(x) { return !!(x && x.of && x.pts && x.pts.length && x.pts.length * 2 < x.of); }
+  // many of their own weak answers, and the ticks say more than the button. Nothing ticked says nothing (the old pages saved that too),
+  // except when the site itself looked for the points (by: 'check' in mock.html): then none was said.
+  function thin(x) { return !!(x && x.of && x.pts && (x.pts.length || x.by) && x.pts.length * 2 < x.of); }
   function heard(ref, r, at, repeat, x) {
     if (at) HEARD.push({ kind: 'quiz', id: ref, ok: r === 'got' && !thin(x), at: at, repeat: !!repeat });
     if (!repeat) note(ref, r, at);

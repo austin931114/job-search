@@ -38,7 +38,8 @@ during an interview.
    to say. The good part must be something they did say. The better sentence is short enough to repeat. For their own story,
    never make up facts: give the sentence with a gap, such as "say here how many tickets".
 4. Run `rate <ref> got` or `rate <ref> again`, with `--points 1,3` for the key points they said (follow-up included, `none` for
-   none) and `--note "..."` with the one thing to fix. If the script says NOT SAVED, tell them.
+   none) and `--note "..."` with the one thing to fix. If the script says NOT SAVED, tell them. The site shows the note under Review,
+   History, so write it to the owner: one sentence in plain English that they can use next time, not a remark about them.
 5. Run `next` and ask the next question in the same turn as the feedback, or first ask "Ready for the next one?" when the
    feedback was long.
 

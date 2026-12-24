@@ -358,9 +358,9 @@ const refs = [...new Set(named.map(A.moved))], jobs = W.StudyMap.jobs().map((j) 
   const MIN = 60000, HOUR = 60, DAY = 24 * HOUR, T0 = new Date(2026, 11, 20, 9, 0).getTime(), ref = refs.filter((r) => /^network#(?!p-)/.test(r))[0];
   // list: the ratings [rate, minutes after T0, repeat]. hours: from T0 to the interview, 0 without one. Gives the first of these minutes
   // at which the question is due, or -1.
-  // The rating can have a fourth part: the key points that were ticked, of 5. id: another question than ref.
+  // The rating can have a fourth part: the key points that were ticked, of 5, and a fifth: who found them. id: another question than ref.
   const box = (list, hours, id) => ({ 'prepSite.v1': JSON.stringify({ v: 1, planAt: hours ? { 'job:support:tech': { t: T0 + hours * HOUR * MIN, time: '2d' }, 'job:devops:tech': { t: T0 + 40 * DAY * MIN, set: true } } : {},
-    log: list.map((x, i) => ({ v: 1, uid: 'u' + i, kind: 'say', id: A.keyOf(id || ref), rate: x[0], at: new Date(T0 + x[1] * MIN).toISOString(), repeat: x[2], pts: x[3], of: x[3] && 5 })) }) });
+    log: list.map((x, i) => ({ v: 1, uid: 'u' + i, kind: 'say', id: A.keyOf(id || ref), rate: x[0], at: new Date(T0 + x[1] * MIN).toISOString(), repeat: x[2], pts: x[3], of: x[3] && 5, by: x[4] })) }) });
   const back = (list, hours, minutes, id) => { const a = open('', box(list, hours, id)).Ask, on = minutes.filter((m) => a.due(T0 + m * MIN).indexOf(id || ref) >= 0); return on.length ? on[0] : -1; };
   const all = [5, 9, 10, 11, 20, 60, 69, 70, 71, 120, 239, 240, 250, 309, 310, 311, 400, 600];
   check('before an interview: 10 minutes after Not yet', back([['missed', 0]], 30, all) === 10);
@@ -392,6 +392,7 @@ const refs = [...new Set(named.map(A.moved))], jobs = W.StudyMap.jobs().map((j) 
   // Got it, but few of the key points were ticked.
   check('Got it with 1 of 5 key points comes back like a Not yet, and stays Got it', back([['got', 0, undefined, [2]]], 0, all) === 10 && open('', box([['got', 0, undefined, [2]]], 0)).Ask.state(ref) === 'got');
   check('with 3 of 5 it does not, and not with nothing ticked', [[0, 1, 3], [], undefined].every((l) => back([['got', 0, undefined, l]], 0, all.concat(days)) === DAY));
+  check('but nothing found by the check of the site does: then none was said', back([['got', 0, undefined, [], 'check']], 0, all) === 10 && back([['got', 0, undefined, [0, 1, 3], 'check']], 0, all.concat(days)) === DAY);
   // The same sitting: 4 questions later the missed one comes back and goes well.
   const w = open('', box([['missed', 0]], 0)), a = w.Ask, b2 = box([['missed', 0]], 0);
   a.rate(ref, 'got', { repeat: true });

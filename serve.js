@@ -11,7 +11,8 @@
 // GET /site/files?f=data/a.js,data/b.js gives many files of the site in one zipped answer, so that a page asks once and not 200 times.
 // They send the plan, the stories and the drafts to /api/state the same way (site/sync.js), which keeps them in private/state.json. A
 // text that another device replaced is kept in private/state-history.jsonl.
-// With RESTART=1 the server ends when this file changes, so that a service such as launchd starts the new version.
+// POST /api/check checks one answer (check-answer.js): what was said, by Claude Code on this computer, or a query, on a database in memory.
+// With RESTART=1 the server ends when this file or check-answer.js changes, so that a service such as launchd starts the new version.
 // It needs no packages.
 'use strict';
 const http = require('http');
@@ -20,6 +21,7 @@ const path = require('path');
 const os = require('os');
 const zlib = require('zlib');
 const crypto = require('crypto');
+const check = require('./check-answer.js');
 
 const root = __dirname;
 const SITE = 'site';
@@ -72,6 +74,7 @@ const FIELDS = {
   conf: (v) => CONF.indexOf(v) >= 0, rate: (v) => RATE.indexOf(v) >= 0,
   pts: (v) => Array.isArray(v) && v.length <= 40 && v.every((x) => Number.isInteger(x) && x >= 0 && x < 100),
   on: (v) => typeof v === 'boolean', text: WORDS(600), before: WORDS(30),
+  by: SHORT, note: WORDS(600), // of an answer said out loud: who found the key points (check: Claude), and what to change next time
   secs: NUM, got: NUM, max: NUM, n: NUM, avg: NUM, checks: NUM, of: NUM, words: NUM
 };
 const REQUIRED = ['uid', 'at', 'role', 'kind'];
@@ -198,7 +201,8 @@ function merge(s, changes, now) {
   }
   return lost;
 }
-function apiState(req, res) {
+// post(req, res, most, then): who may send JSON here, and how much of it. Then then(what was sent).
+function post(req, res, most, then) {
   if (!privateAddress(req.socket.remoteAddress)) return json(res, 403, { error: 'Only this computer and the private network may use this.' });
   if (!ownName(req.headers.host)) return json(res, 403, { error: 'Open the site at the address of this computer.' });
   if (req.method !== 'POST') { res.setHeader('Allow', 'POST'); return json(res, 405, { error: 'Method not allowed' }); }
@@ -206,11 +210,16 @@ function apiState(req, res) {
   if (req.headers.origin && req.headers.origin !== 'http://' + req.headers.host) return json(res, 403, { error: 'Cross-site request refused.' });
   if (!logIgnored()) return json(res, 500, { error: 'private/ is not in .gitignore, so nothing is written.' });
   let size = 0, chunks = [], over = false;
-  req.on('data', (c) => { if (over) return; size += c.length; if (size > MAX_STATE) { over = true; res.setHeader('Connection', 'close'); return json(res, 413, { error: 'Too large.' }); } chunks.push(c); });
+  req.on('data', (c) => { if (over) return; size += c.length; if (size > most) { over = true; res.setHeader('Connection', 'close'); return json(res, 413, { error: 'Too large.' }); } chunks.push(c); });
   req.on('end', () => {
     if (over) return;
     let b;
     try { b = JSON.parse(Buffer.concat(chunks).toString('utf8')); } catch (e) { return json(res, 400, { error: 'Not JSON.' }); }
+    then(b);
+  });
+}
+function apiState(req, res) {
+  post(req, res, MAX_STATE, (b) => {
     const now = Date.now(), ok = b && Array.isArray(b.changes) && b.changes.every((c) => c && goodPath(c.p) && Number.isFinite(c.at) && c.at > 0);
     if (!ok) return json(res, 400, { error: 'A change has a missing or invalid field.' });
     try {
@@ -225,6 +234,25 @@ function apiState(req, res) {
       const since = same ? Number(b.since) || 0 : 0;
       json(res, 200, { id: s.id, rev: s.rev, changes: Object.keys(s.parts).filter((p) => s.parts[p].r > since).map((p) => ('v' in s.parts[p] ? { p, v: s.parts[p].v } : { p })) });
     } catch (e) { console.error('State: ' + e.message); json(res, 500, { error: 'Cannot read or write the state.' }); }
+  });
+}
+
+// ---------------------------------------------------------------- the check of one answer (POST /api/check, check-answer.js)
+// { kind: 'say', ... } or { kind: 'sql', ... }. When the reader goes on before it is ready, the check ends too. error is one word that the
+// page puts into a sentence: signin, limit, slow, none, busy or failed.
+const CHECKS = path.join(path.dirname(ANSWERS), 'checks.jsonl');
+let checking = 0;
+function apiCheck(req, res) {
+  post(req, res, MAX_BODY, async (b) => {
+    const query = !!b && b.kind === 'sql';
+    if (!(query ? check.goodSql(b) : check.goodSay(b))) return json(res, 400, { error: 'A field is missing or too long.' });
+    if (checking >= 3) return json(res, 503, { error: 'busy' });
+    const gone = new AbortController();
+    res.on('close', () => { if (!res.writableEnded) gone.abort(); });
+    checking++;
+    try { json(res, 200, await (query ? check.sql(b, gone.signal) : check.say(b, CHECKS, gone.signal))); }
+    catch (e) { if (!res.destroyed) { console.error('Check: ' + e.message); json(res, 503, { error: e.message }); } }
+    finally { checking--; }
   });
 }
 
@@ -257,6 +285,7 @@ const server = http.createServer((req, res) => {
   try { const u = new URL(req.url, 'http://localhost'); rel = decodeURIComponent(u.pathname); query = u.search; } catch (e) { return send(res, 400, 'Bad request'); }
   if (rel === '/api/answers') return api(req, res);
   if (rel === '/api/state') return apiState(req, res);
+  if (rel === '/api/check') return apiCheck(req, res);
   if (req.method !== 'GET' && req.method !== 'HEAD') return send(res, 405, 'Method not allowed');
   if (rel === '/' + SITE + '/files') return files(req, res, new URLSearchParams(query).get('f') || '').catch(() => send(res, 500, 'Cannot read the files'));
   // An address without its last slash, such as /site, goes to the folder's page.
@@ -287,7 +316,7 @@ const server = http.createServer((req, res) => {
 // the same fields. Only node serve.js starts the server.
 module.exports = { clean };
 if (require.main === module) {
-  if (process.env.RESTART === '1') fs.watchFile(__filename, { interval: 5000 }, () => { console.log('serve.js changed: starting again.'); process.exit(0); });
+  if (process.env.RESTART === '1') [__filename, require.resolve('./check-answer.js')].forEach((f) => fs.watchFile(f, { interval: 5000 }, () => { console.log(path.basename(f) + ' changed: starting again.'); process.exit(0); }));
   server.on('error', (e) => {
     const busy = e.code === 'EADDRINUSE' || e.code === 'EACCES';
     console.error(busy ? 'Port ' + port + ' is in use or reserved by Windows. Try another one: node serve.js ' + (port + 1) : e.message);

@@ -4,7 +4,8 @@
 // and each rating goes to the site's answer log in the site's own form. The answer stays closed until the learner has answered.
 // Answers go to the log file named by --log or ANSWERS_FILE when one is set (and no --server or MOCK_SERVER is), else to
 // POST /api/answers of a running serve.js, else to private/answers.jsonl, which .gitignore keeps out of git.
-// Notes stay in the session file, in the temporary folder of this computer. Node 18 or later, no packages.
+// The note of a rating goes along, and each interview has a name (run), so the site shows it with its notes under Review, History.
+// Node 18 or later, no packages.
 //
 //   node mock.mjs find <words>             ids of job families, employer cards and topics that match the words
 //   node mock.mjs start [choice] [options] choose the questions, say where the ratings go, and show the first question
@@ -233,7 +234,7 @@ async function start() {
   // A set or a plan that started again on the site: older answers don't count.
   W.Prep.update((x) => { x.resetAt = at; });
   W.Ask.useLog(log);
-  const c = choose(W), s = { v: 1, target: t, startedAt: Date.now(), idx: 0, results: [], role: (c.o && (W.StudyMap.job((c.o.card ? W.StudyPlan.card(c.o.card) : c.o).job || '') || {}).role) || 'all', ...c };
+  const c = choose(W), s = { v: 1, target: t, run: Date.now().toString(36) + crypto.randomBytes(3).toString('hex'), startedAt: Date.now(), idx: 0, results: [], role: (c.o && (W.StudyMap.job((c.o.card ? W.StudyPlan.card(c.o.card) : c.o).job || '') || {}).role) || 'all', ...c };
   if (t.kind === 'none') say('RATINGS ARE NOT SAVED: ' + t.why + '. TELL THE OWNER THIS BEFORE THE FIRST QUESTION.');
   say('Mock interview: ' + s.label + (s.set ? ', from set ' + s.set : '') + '. ' + many(s.queue.length, 'question') + ', about ' + s.minutes + ' minutes.');
   if (t.kind !== 'none') say('Ratings go to ' + (t.kind === 'server' ? t.server : where(t.file)) + '.');
@@ -295,7 +296,9 @@ async function rate() {
   }
   if (r === 'got' && said && said.length * 2 < pts.length && !task) fail('Got it needs at least half of the ' + pts.length + ' key points. Rate it again, or correct --points.');
   const secs = Math.min(3600, Math.round((Date.now() - s.shownAt) / 1000)), good = r === 'got' ? 1 : 0;
-  const base = { v: 1, uid: Date.now().toString(36) + crypto.randomBytes(6).toString('hex'), at: new Date().toISOString(), dev: 'mockinterview', role: s.role, mode: 'voice', secs };
+  const base = { v: 1, uid: Date.now().toString(36) + crypto.randomBytes(6).toString('hex'), at: new Date().toISOString(), dev: 'mockinterview', role: s.role, mode: 'voice', run: s.run, secs };
+  // One line of at most 600 characters, as serve.js takes it. An empty one is left out.
+  if (opt.note) base.note = opt.note.replace(/[\u0000-\u001f\u007f]+/g, ' ').slice(0, 600);
   // The same two forms that Ask.rate saves.
   const why = await send(s.target, Object.assign(base, task ? { kind: 'scen', id: ref, type: 'fault', topic: A.topicOf(ref), got: good, max: 1, rate: good ? 'got' : 'missed' }
     : { kind: 'say', id: A.keyOf(ref), rate: good ? 'got' : 'missed', of: said ? pts.length : undefined, pts: said || undefined }));

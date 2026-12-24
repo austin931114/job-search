@@ -41,6 +41,7 @@ class El {
   get options() { return this.querySelectorAll('option'); }
   get firstChild() { return this.kids[0] || null; }
   get lastElementChild() { return this.children[this.children.length - 1] || null; }
+  get nextElementSibling() { const l = this.parentNode ? this.parentNode.children : []; return l[l.indexOf(this) + 1] || null; }
   get textContent() { return this.kids.map((k) => (k instanceof El ? k.textContent : k)).join(''); }
   set textContent(v) { this.kids = v === '' ? [] : [String(v)]; }
   get innerHTML() { return this.html || ''; }
@@ -121,11 +122,33 @@ PAGES.forEach((f) => {
   TAGS[f] = (HTML[f].match(/<script src="[^"]+"/g) || []).map((x) => x.slice(13, -1));
   OWN[f] = new vm.Script(HTML[f].match(/<script>[\s\S]*?<\/script>/g).map((x) => x.slice(8, -9)).join('\n'), { filename: f });
 });
-// open(address, box, how): a page. box: the saved progress of the browser ({ local, session }), which outlives the page. how: the
-// type of the visit ('navigate', 'reload' or 'back_forward').
+// A promise that goes on at once, so that a test can look at the page in its next line.
+class Soon {
+  done(v, bad) { this.is = [v, bad]; (this.todo || []).forEach((f) => f()); return this; }
+  then(yes, no) {
+    const next = new Soon(), go = () => {
+      const [v, bad] = this.is, f = bad ? no : yes;
+      if (!f) return next.done(v, bad);
+      try { const r = f(v); if (r instanceof Soon) r.then((x) => { next.done(x); }, (e) => { next.done(e, true); }); else next.done(r); } catch (e) { next.done(e, true); }
+    };
+    if (this.is) go(); else (this.todo = this.todo || []).push(go);
+    return next;
+  }
+  catch(no) { return this.then(null, no); }
+}
+// The server of a page: it has no log and no packed files. Each answer that the page wants to have checked (POST /api/check) goes into the
+// list asked, and waits there until the test gives the result: reply(true, result), or reply(false, { error }).
+const server = (asked) => (url, how) => {
+  const r = new Soon();
+  if (url === '/api/check') asked.push(Object.assign(JSON.parse(how.body), { reply: (ok, x) => { r.done({ ok, json: () => new Soon().done(x) }); } }));
+  else if (!how || how.method !== 'POST') r.done({ ok: false });
+  return r;
+};
+// open(address, box, how): a page. box: the saved progress of the browser ({ local, session }), which outlives the page. With asked, a list,
+// the page comes from a server (see above), else from a file. how: the type of the visit ('navigate', 'reload' or 'back_forward').
 function open(address, box, how) {
   box = box || {}; box.local = box.local || {}; box.session = box.session || {};
-  const u = new URL('file:///site/' + address), page = u.pathname.split('/').pop(), store = (b) => ({ getItem: (k) => (k in b ? b[k] : null), setItem: (k, v) => { b[k] = String(v); }, removeItem: (k) => { delete b[k]; } });
+  const u = new URL((box.asked ? 'http://localhost/site/' : 'file:///site/') + address), page = u.pathname.split('/').pop(), store = (b) => ({ getItem: (k) => (k in b ? b[k] : null), setItem: (k, v) => { b[k] = String(v); }, removeItem: (k) => { delete b[k]; } });
   const body = new El('body'), onDocument = {}, t = { box, went: null, address };
   body.up = onDocument;
   body.innerHTML = /<body>([\s\S]*?)<script/.exec(HTML[page])[1];
@@ -135,9 +158,10 @@ function open(address, box, how) {
   const w = t.w = { console, URLSearchParams, setTimeout: () => 0, clearTimeout() {}, setInterval: (fn) => { t.tick = fn; return 1; }, clearInterval: () => { t.tick = null; }, navigator: {}, scrollTo() {}, addEventListener() {}, confirm: () => true, alert() {},
     Event: function (type, o) { Object.assign(this, { type }, o); }, performance: { getEntriesByType: () => [{ type: how || 'navigate' }] }, localStorage: store(box.local), sessionStorage: store(box.session), history: { replaceState() {}, pushState() {} }, location,
     document: { title: '', readyState: 'complete', body, documentElement: new El('html'), createElement: (x) => new El(x), createDocumentFragment: () => new El('#all'), createTextNode: (x) => x, addEventListener: (k, fn) => { (onDocument[k] = onDocument[k] || []).push(fn); },
-      head: { appendChild: (s) => { if (s.tag !== 'script') return; if (s.src === 'gloss.js' || s.src === 'search.js') { s.onload && s.onload(); return; } if (fs.existsSync(path.join(SITE, s.src))) { w.run(s.src); s.onload(); } else s.onerror(); } },
+      head: { appendChild: (s) => { if (s.tag !== 'script') return; if (/^(gloss|search|sync)\.js$/.test(s.src)) { s.onload && s.onload(); return; } if (fs.existsSync(path.join(SITE, s.src))) { w.run(s.src); s.onload(); } else s.onerror(); } },
       getElementById: (id) => body.querySelector('#' + id), querySelector: (s) => body.querySelector(s), querySelectorAll: (s) => body.querySelectorAll(s), get activeElement() { return El.active; } } };
   w.window = w;
+  if (box.asked) w.fetch = server(box.asked);
   vm.createContext(w);
   w.run = (f) => script(f).runInContext(w);
   // The search and the word marks draw into the page from outside: their own tests look at them. Only the start page needs the search.
@@ -350,12 +374,14 @@ const how = (t, h) => { const on = (b) => b.getAttribute('aria-pressed') === 'tr
 }
 
 // ---------------------------------------------------------------- mock.html
+// Taps the button under a question of the mock interview, 6 seconds after it came: in less than 5, nobody can have said an answer.
+function answered(t) { t.w.Date = class extends Date { static now() { return Date.now() + 6000; } }; t.click('#done'); delete t.w.Date; }
 // Goes through a mock interview. how: a letter for each question, g (Got it) or a (Not yet). The last one repeats.
 function mock(t, how, ticks) {
   const seenRefs = [];
   for (let i = 0; t.body.querySelector('#done') && i < 40; i++) {
     seenRefs.push(t.at('h1'));
-    t.click('#done');
+    answered(t);
     t.all('[data-i]').slice(0, ticks).forEach((c) => t.click(c));
     t.click('[data-r="' + (how[Math.min(i, how.length - 1)] === 'g' ? 'got' : 'again') + '"]');
   }
@@ -365,7 +391,7 @@ function mock(t, how, ticks) {
   const address = 'mock.html?set=1&' + PLAN + '&role=support', box = { local: {} }, t = look(open(address, box), 'mock, a question', 7), n = A.plan(o).sets[0].refs.length;
   check('one question with its number and one button', t.at('.where') === 'Question 1 of ' + n && t.all('button').filter((b) => !b.hasAttribute('data-step') && !b.hasAttribute('data-q')).map(text).join() === 'I have answered', t.at('.where'));
   check('no part of the answer before the tap', !t.body.querySelector('.answer') && !t.body.querySelector('[data-i]'));
-  t.click('#done');
+  answered(t);
   look(t, 'mock, the answer', 24);
   check('then the points to tick, the short answer, the next question without its answer, and two buttons', t.all('[data-i]').length > 1 && t.at('.answer h2') === 'What a good answer has' && !t.all('.answer details').length && /30-second/.test(t.at('.extra h2')) && t.all('[data-show]').length <= 1 && t.all('.then p').every((p) => /asks|eyebrow/.test(p.className)) && t.all('#dock button').map(text).join() === 'Not yet,Got it');
   t.click(t.all('[data-i]')[0]); t.click('[data-r="again"]');
@@ -408,6 +434,70 @@ function mock(t, how, ticks) {
   const slow = open('mock.html?topic=dns&n=5&role=support');
   slow.w.Date = class extends Date { static now() { return NOW + 121000 + (Date.now() - NOW); } };
   check('the clock counts up', /^\d+:\d\d$/.test(slow.at('#clock')), slow.at('#clock'));
+}
+
+// ---------------------------------------------------------------- mock.html: the check of what was said (POST /api/check, check-answer.js)
+const write = (t, sel, words) => { const e = t.one(sel); e.value = words; fire('input', e); return t; };
+const buttons = (t) => t.all('#dock button').map((b) => text(b) + (b.classList.contains('primary') ? '!' : '')).join(); // ! is the main one
+// The result of a check. is: a letter for each key point, s (said), p (partly) or m (missing).
+const found = (is, wrong, fix) => ({ points: is.split('').map((c, i) => ({ is: { s: 'said', p: 'partly', m: 'missing' }[c], quote: c === 'm' ? '' : 'my words ' + (i + 1) })), wrong: wrong || [], fix: fix || '' });
+{
+  const file = open('mock.html?topic=dns&n=3&role=support');
+  same('from a file nobody can check, so there is no box', [!!file.body.querySelector('#said'), file.at('#q .hint')], [false, 'Say your answer out loud.']);
+  file.click('#done');
+  same('an answer after 0 seconds is no answer: only Not yet, and the page says why', [buttons(file), file.at('#how')], ['Not yet!', 'You took 0 seconds, so this one counts as Not yet.']);
+}
+{
+  const box = { local: {}, asked: [] }, t = look(open('mock.html?topic=dns&n=3&role=support', box), 'mock with a box', 9), wide = (n) => 's'.repeat(n);
+  same('from the server the question has a box, and it is one button', [t.all('textarea').length, t.at('label.hint'), buttons(t)], [1, 'Say your answer. Tap the box, then the microphone on the keyboard, or type.', 'I have answered!']);
+  write(t, '#said', '  '); same('blanks are no answer', t.at('#done'), 'I have answered');
+  write(t, '#said', ' DNS turns a name into an address, <b>and</b> the TTL says how long. '); same('with words in it the button checks them', t.at('#done'), 'Check my answer');
+  t.click('#done');
+  const ask = box.asked[0], of = ask.points.length, q = t.w.Ask.q(ask.ref);
+  check('it asks for the check of these words, with the question and its key points as plain text', box.asked.length === 1 && ask.kind === 'say' && ask.said === 'DNS turns a name into an address, <b>and</b> the TTL says how long.' && ask.ask === q.ask && t.at('h1').includes(q.ask) && of === q.points.length && of > 2 && ask.short.length > 40 && !/<\/?[a-z]+[ >]|&\w+;/.test(ask.points.concat(ask.short, ask.trap).join(' ')), JSON.stringify(ask).slice(0, 300));
+  same('meanwhile the good answer is there, and no button stands out', [t.at('#how'), t.all('[data-i]').length, /30-second/.test(t.at('.extra h2')), buttons(t), t.at('.spoken')], ['Checking your answer.', of, true, 'Not yet,Got it', ask.said]);
+  t.click(t.all('[data-i]')[of - 1]);
+  ask.reply(true, found('sp' + 'm'.repeat(of - 2), [{ said: 'the <i>TTL</i>', fact: 'It is in seconds.' }], 'The TTL is the time in seconds that an answer is kept.'));
+  look(t, 'mock, the checked answer', 26);
+  same('then the points that were said are ticked, also the one that was ticked by hand', t.all('[data-i]').map((c) => c.checked), t.all('[data-i]').map((c, i) => i < 2 || i === of - 1));
+  same('each with the words that show it', t.all('.quote').map(text), ['\u201cmy words 1\u201d', 'Partly. \u201cmy words 2\u201d']);
+  check('what was not right, as text and not as HTML, and the sentence for the next time', /^Not right You said \u201cthe <i>TTL<\/i>\u201d\. It is in seconds\. I didn't say that$/.test(t.at('.wrong')) && t.at('.fix') === 'Say next time The TTL is the time in seconds that an answer is kept.', t.at('.wrong') + ' | ' + t.at('.fix'));
+  same('something that is not right makes it Not yet', [t.at('#how'), buttons(t)], ['Not yet: you said 3 of ' + of + ' points, but one thing was not right. Tap a point to change it.', 'Not yet!,Got it']);
+  t.click('[data-no]');
+  same('but the keyboard can hear something else, so one tap takes it away', [t.at('#how'), buttons(t), !!t.body.querySelector('.wrong')], ['Got it: you said 3 of ' + of + ' points. Tap a point to change it.', 'Not yet,Got it!', false]);
+  [0, 1].forEach((i) => t.click(t.all('[data-i]')[i]));
+  same('and so does a tick', [t.at('#how'), buttons(t)], ['Not yet: you said 1 of ' + of + ' points. Tap a point to change it.', 'Not yet!,Got it']);
+  [0, 1].forEach((i) => t.click(t.all('[data-i]')[i]));
+  t.click('[data-r="got"]');
+  const e = t.state.log[0];
+  same('the log has the points, who found them, and the note', [e.kind, e.rate, e.of, e.pts, e.by, e.note], ['say', 'got', of, [0, 1, of - 1], 'check', 'The TTL is the time in seconds that an answer is kept.']);
+  same('the words are kept for the history', t.state.wrote, { [e.run + ':' + e.id]: ask.said });
+  // The second: nothing of it was said, one thing is wrong, and the reader has the last word.
+  write(t, '#said', 'I would ask a colleague.').click('#done');
+  box.asked[1].reply(true, found('m'.repeat(box.asked[1].points.length), [{ said: 'ask a colleague', fact: 'Look at the record first.' }], 'I look up the record first.'));
+  check('few points and a mistake', new RegExp('^Not yet: you said 0 of \\d points, and one thing was not right\\.').test(t.at('#how')), t.at('#how'));
+  t.click('[data-r="got"]');
+  same('the note names the mistake too', t.state.log[1].note, 'Not right: \u201cask a colleague\u201d. Look at the record first. I look up the record first.');
+  // The third: no check. The reader ticks, as before.
+  write(t, '#said', 'Something else.').click('#done');
+  box.asked[2].reply(false, { error: 'signin' });
+  same('without a check it says why, and the reader ticks', [t.at('#how'), buttons(t), t.all('[data-i]').filter((c) => c.checked).length], ['No check this time. Claude Code on your Mac needs a new sign-in. Tick what you said.', 'Not yet,Got it!', 0]);
+  t.click('[data-r="again"]');
+  check('and nobody claims that a check found nothing', t.state.log[2].by === undefined && t.state.log[2].of === undefined && t.state.log[2].note === undefined, JSON.stringify(t.state.log[2]));
+  // The same one again: the reader goes on before the check is ready.
+  same('it comes once more, with an empty box', [t.at('.where'), t.one('#said').value], ['Once more: 1 of 1', '']);
+  write(t, '#said', 'A second try.').click('#done').click('[data-r="got"]');
+  box.asked[3].reply(true, found('s'));
+  same('a check that comes too late changes nothing', [t.at('.score h1'), t.state.log.length, t.state.log[3].by], ['You had 2 of 3', 4, undefined]);
+  look(t, 'mock with checks, the last screen');
+  const over = t.all('.over').map(text);
+  check('Got it with none of the points comes back like a Not yet', over.some((x) => /^Got it, but more than half was left out/.test(x) && x.includes('Say next time I look up the record first.')), over.join(' | '));
+  check('and each checked answer has its sentence', over.some((x) => /^The ones you had/.test(x) && x.includes('Say next time The TTL is the time in seconds')), over.join(' | '));
+  // Review, History: the words, how many points, and the sentence.
+  const list = open('review.html?tab=history&role=support', { local: box.local }), s = open(list.one('#list .rows2 a').getAttribute('href'), { local: box.local }), pane = (i) => { s.click(s.all('.past [data-area]')[i]); return s.at('.pane'); };
+  check('the history shows what you said, the count and the sentence', pane(0).includes('Your answer ' + ask.said + ' You said 3 of ' + of + ' key points. Next time The TTL is the time in seconds that an answer is kept. Read the answer') && !s.body.querySelector('.pane i'), pane(0));
+  same('its other errors have a word of their own', ['limit', 'slow', 'none', 'busy', 'failed'].map((w) => { const b = { asked: [] }, m = open('mock.html?topic=dns&n=1&role=support', b); write(m, '#said', wide(9000)).click('#done'); b.asked[0].reply(false, { error: w }); return b.asked[0].said.length + ' ' + m.at('#how'); }),
+    ['The limit of your Claude plan is reached. ', 'It took too long. ', 'Claude Code is not on the computer that runs this site. ', '', ''].map((x) => '8000 No check this time. ' + x + 'Tick what you said.'));
 }
 
 // ---------------------------------------------------------------- quiz.html
@@ -570,11 +660,35 @@ function work(t, how) {
   t.click('[data-from="job"]'); same('another choice has its own ways', on(), ['mock']);
 }
 
+// ---------------------------------------------------------------- scenarios.html: SQL on a real database (POST /api/check)
+{
+  const start = (id, sql, reply) => { const b = { local: {}, asked: [] }, t = open('scenarios.html?role=all&start=1&ids=' + id, b); write(t, '#reply', sql).click('#submit'); const a = b.asked[0]; if (reply) a.reply(...reply); return Object.assign(t, { a }); };
+  const task = full.w.SCEN.find((x) => x.type === 'sql' && x.checks[0].re), own = full.w.SCEN.find((x) => x.type === 'sql' && typeof x.checks[0] === 'string'), score = (t) => { const e = (t.state.log || []).find((x) => x.kind === 'scen'); return e && e.got + ' of ' + e.max; };
+  const wait = start(task.id, 'select 1');
+  same('a query goes to the server with the name of its task, and nothing else', Object.keys(wait.a).filter((k) => k !== 'reply').map((k) => k + ' ' + wait.a[k]), ['kind sql', 'id ' + task.id, 'sql select 1']);
+  check('and one tap is enough', wait.one('#submit').disabled && !wait.at('#fb') && !score(wait));
+  const right = look(start(task.id, 'select 1', [true, { ran: true, right: true, order: true, got: 'a\n1', want: 'a\n1' }]), 'a right query');
+  check('the right rows are right, in any words', /^Right\. Your query ran on a real database and gave the right rows\./.test(right.at('#fb')) && score(right) === '1 of 1', right.at('#fb').slice(0, 100) + ' ' + score(right));
+  check('another order gets a remark', /Only their order is different/.test(start(task.id, 'select 1', [true, { ran: true, right: true, order: false, got: 'a\n1', want: 'a\n1' }]).at('#fb')));
+  const other = look(start(task.id, task.model, [true, { ran: true, right: false, order: true, got: 'a | b\n1 | <i>x</i>', want: 'a | b\n1 | y' }]), 'a wrong query');
+  check('other rows are not, whatever the query looks like', /^Not yet\. .* Your rows a b 1 <i>x<\/i> The right rows a b 1 y /.test(other.at('#fb')) && score(other) === '0 of 1', other.at('#fb').slice(0, 160) + ' ' + score(other));
+  const typo = start(task.id, 'selec 1', [true, { ran: false, error: 'near "selec": syntax error', other: false }]);
+  check('a query that did not run shows the message of the database', typo.at('#fb').includes('Your query did not run: near "selec": syntax error.') && score(typo) === '0 of 1', typo.at('#fb').slice(0, 120));
+  const pg = start(task.id, task.model + ' ::int', [true, { ran: false, error: 'unrecognized token: ":"', other: true }]);
+  check('words of another database: the page looks for the parts, and says why', /points found/.test(pg.at('#fb')) && pg.at('#fb').includes('The database here is SQLite, and it can\'t run your query: unrecognized token: ":".'), pg.at('#fb').slice(0, 200));
+  check('no database, or no server: the same without a reason', [[true, { ran: null }], [false, { error: 'failed' }]].every((r) => { const t = start(task.id, task.model, r); return /points found/.test(t.at('#fb')) && !/SQLite, and/.test(t.at('#fb')); }));
+  const tick = start(own.id, own.model, [true, { ran: null }]);
+  check('or you tick the points yourself', !!tick.body.querySelector('#saveR') && !score(tick), tick.at('#fb').slice(0, 100));
+  check('a task that you had to tick is checked too', /^Right\./.test(start(own.id, own.model, [true, { ran: true, right: true, order: true, got: 'a\n1', want: 'a\n1' }]).at('#fb')));
+  const empty = { local: {}, asked: [] }, e = open('scenarios.html?role=all&start=1&ids=' + task.id, empty); e.click('#submit');
+  same('nothing written: nothing to run', [empty.asked.length, score(e)], [0, '0 of ' + task.checks.length]);
+}
+
 // ---------------------------------------------------------------- jumping between questions and parts (steps.js)
 {
   const here = (t) => t.body.querySelectorAll('.track [data-q]').findIndex((b) => b.getAttribute('aria-current') === 'step'), to = (t, i) => t.click(t.body.querySelectorAll('.track [data-q]')[i]), next = (t) => to(t, here(t) + 1), back = (t) => to(t, here(t) - 1);
   // Mock interview: skip the first, answer the others, and it comes back to the first before the end.
-  const m = open('mock.html?topic=dns&n=3&role=support'), q1 = m.at('h1'), got = () => { m.click('#done'); m.click('[data-r="got"]'); };
+  const m = open('mock.html?topic=dns&n=3&role=support'), q1 = m.at('h1'), got = () => { answered(m); m.click('[data-r="got"]'); };
   same('a number for each question, the first is open', [m.body.querySelectorAll('.track [data-q]').map(text), here(m)], [['1', '2', '3'], 0]);
   next(m); same('one tap goes to the next question', m.at('.where'), 'Question 2 of 3');
   got(); same('then the third, and the number says how it went', [m.at('.where'), text(m.body.querySelectorAll('.track [data-q]')[1]), m.body.querySelectorAll('.track [data-q]')[1].getAttribute('aria-label')], ['Question 3 of 3', '\u2713', 'Number 2, Got it']); got();
@@ -599,7 +713,7 @@ function work(t, how) {
 {
   const box = { local: {}, session: {} }, start = (h) => { const t = open('practice.html?role=support', box); t.click('[data-from="job"]'); how(t, h); return open(leads(t), box); }, list = () => open('practice.html?role=support', box);
   check('nothing is going on at first', !list().at('#going'));
-  const m = start('mock'); m.click('#done'); m.click('[data-r="got"]'); const q1 = m.at('h1');
+  const m = start('mock'); answered(m); m.click('[data-r="got"]'); const q1 = m.at('h1');
   start('quiz'); same('a practice without an answer is not in the list', list().body.querySelectorAll('.going li').length, 1);
   const q = start('quiz'); q.click('#reveal'); q.click('.opt'); q.click('[data-conf="sure"]'); q.click('#next');
   let l = list(), rows = l.body.querySelectorAll('.going li');
@@ -650,6 +764,13 @@ function work(t, how) {
   const talk = open(h.all('#list .rows2 a').concat(open('review.html?tab=history&role=support', box).all('#list .rows2 a')).find((a) => /^Mock interview/.test(text(a))).getAttribute('href'), box);
   check('a mock interview of the past has a way to each answer', talk.all('.past [data-area]').length === 3 && talk.all('.past [data-area]').every((b) => { talk.click(b); return talk.all('.pane a').map(text).join() === 'Read the answer'; }), text(talk.main).slice(0, 200));
   one.click('[data-again="all"]'); check('and asks the same ones again', /of 4\b/.test(open(one.went, box).at('#qProgress')), one.went);
+  // An interview in Claude Code (.claude/skills/mock-interview) is only in the log. It can hold a task, which a mock interview on the site can't ask.
+  const live = A.cases({ topic: 'dns' })[0] || A.cases({})[0], say = (id, rate, more) => Object.assign({ kind: 'say', id, rate, at: new Date().toISOString(), uid: 'voice' + id, role: 'support', mode: 'voice', run: 'voice12345' }, more);
+  const voice = { local: { 'prepSite.v1': JSON.stringify({ log: [say(A.keyOf('network#dns'), 'missed', { of: 5, pts: [1], note: 'Say <b>what</b> a resolver does.' }), say(A.keyOf('network#tls'), 'got'), { kind: 'scen', id: live, type: 'fault', got: 1, max: 1, at: new Date().toISOString(), uid: 'voicetask', role: 'support', mode: 'voice', run: 'voice12345', note: 'Ask when it started.' }] }) } };
+  const all = open('review.html?tab=history&role=support', voice), last = look(open(all.one('#list .rows2 a').getAttribute('href'), voice), 'an interview in Claude Code'), areas = last.all('.past [data-area]').map((b) => { last.click(b); return last.at('.pane'); });
+  check('an interview in Claude Code is in the history, as finished', /^Mock interview in Claude Code /.test(text(all.one('#list .rows2 li'))) && !/Not finished/.test(all.at('#list')) && last.at('h1') === '2 of 3', all.at('#list'));
+  check('with the note for each answer', areas.length === 3 && areas[0].endsWith('Your answer You said 1 of 5 key points. Next time Say <b>what</b> a resolver does. Read the answer') && /[^.] Next time Ask when it started\. Open the task$/.test(areas[2]), areas.join(' | '));
+  last.click('[data-again="all"]'); same('and its questions can be asked again', open(last.went, voice).at('.where'), 'Question 1 of 2');
   // Older sessions have no name in the log: found by their time only when the result fits.
   const old = { local: { 'prepSite.v1': JSON.stringify({ quizHistory: [{ when: '2026-03-04 10:00', mode: 'mock', right: 1, total: 2, topics: ['dns'] }, { when: '2026-03-05 10:00', mode: 'quiz', right: 7, total: 10, topics: ['dns'] }],
     log: ['got', 'missed'].map((r, i) => ({ kind: 'say', id: 'network#t-dns', rate: r, at: new Date(2026, 2, 4, 9, 50 + i).toISOString(), uid: 'aaaaaaa' + i, role: 'support' })) }) } };

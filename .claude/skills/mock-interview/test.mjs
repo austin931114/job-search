@@ -43,7 +43,7 @@ ok('a good, a weak and an empty answer', () => {
   // weak
   const b = L.run('next').out; assert.ok(!CLOSED.test(b)); ref = L.now().ref;
   L.run('followup');
-  assert.match(L.run('rate ' + ref + ' again --points 1', ['--note', 'say the reason']).out, /Not yet/);
+  assert.match(L.run('rate ' + ref + ' again --points 1', ['--note', 'say the reason\n first']).out, /Not yet/);
   // empty
   L.run('next'); ref = L.now().ref;
   const e = L.run('followup --empty').out;
@@ -54,7 +54,8 @@ ok('a good, a weak and an empty answer', () => {
   assert.deepStrictEqual(g.map((x) => x.rate), ['got', 'missed', 'missed']);
   assert.deepStrictEqual(g.map((x) => x.pts), [[0, 1, 2], [0], []]);
   assert.ok(g.every((x) => x.kind === 'say' && /#t-|^sec:|#p-/.test(x.id)), JSON.stringify(g));
-  assert.ok(!JSON.stringify(g).includes('say the reason'), 'the note stays out of the log');
+  assert.deepStrictEqual(g.map((x) => x.note), [undefined, 'say the reason  first', undefined], 'the note goes to the site, in one line');
+  assert.ok(/^[a-z0-9]{6,40}$/.test(g[0].run) && g.every((x) => x.run === g[0].run), 'one interview has one name');
   const end = L.run('end').out;
   assert.match(end, /WENT WELL/); assert.match(end, /TO REPEAT/); assert.match(end, /say the reason/); assert.match(end, /mock\.html\?again=1/);
   // The next interview knows them.

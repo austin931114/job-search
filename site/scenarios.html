@@ -96,7 +96,8 @@
           <li>Choices show a reason under every option.</li>
           <li>Numbers are checked one by one, and you see how to work them out.</li>
           <li>For a written answer the page looks for the points that it should have, and shows a good one.</li>
-          <li>SQL, commands and scripts are not run. The page looks for the parts that a working answer needs, and shows a tested one.</li>
+          <li>SQL runs on a real database when the site comes from your own computer. Its rows count, not the words of the query.</li>
+          <li>Commands and scripts are not run. The page looks for the parts that a working answer needs, and shows a tested one.</li>
           <li>With nothing written you see the answer, and the task comes again later.</li>
         </ul>
         <div id="how"></div>
@@ -592,7 +593,7 @@ Prep.ready(function (R) {
     return { got: got, miss: miss, html: h + '</ul>' };
   }
 
-  /* write, sql, script and design: a box to write in. The page never runs a query or a script. */
+  /* write, sql, script and design: a box to write in. The page runs no script, and a query only through the server (submitSql). */
   function tabIndent(ta) {
     ta.addEventListener('keydown', function (e) {
       if (e.key !== 'Tab' || e.shiftKey || e.altKey || e.ctrlKey || e.metaKey) return;
@@ -633,6 +634,36 @@ Prep.ready(function (R) {
     return ['feedback', 'Get feedback', '<p>Copy my ' + w + ', and paste it into a chat with Claude. The copy has the task too.</p><p><button type="button" class="btn" id="copyW">Copy my ' + w + '</button></p>'];
   }
   function ownChecks() { return cur.rubric && cur.rubric.length ? ['check', 'Check yourself', '<p>Compare your answer with these points.</p>' + points(cur.rubric), cur.rubric.length] : null; }
+  // SQL runs on a real database, in the memory of the computer that serves the site (POST /api/check, check-answer.js), with the tables of the
+  // task. Its rows decide, so a query in other words is right too. When this task or this query can't run there, or without the server, the
+  // page looks for the parts of a good query (submitWrite), or you tick them (submitTicks).
+  function submitSql() {
+    var at = cur;
+    $('submit').disabled = true;
+    function back(x) {
+      if (cur !== at || view.submitted) return; // another task is open
+      view.refused = x && x.ran === false && x.other ? x.error : '';
+      if (x && (x.ran || x.ran === false && !x.other)) showRows(x); else if (selfScored(cur)) submitTicks(); else submitWrite();
+    }
+    fetch('/api/check', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ kind: 'sql', id: cur.id, sql: $('reply').value }) })
+      .then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }).then(back);
+  }
+  function rowsOf(text) { return '<div data-nogloss>' + P.table(text) + '</div>'; }
+  function showRows(x) {
+    var long = cur.model.length > 700, good = code(cur.model);
+    $('fb').innerHTML = (x.right ? result('good', 'Right.', 'Your query ran on a real database and gave the right rows.' + (x.order ? '' : ' Only their order is different, so check what the task asks for.'))
+      : x.ran ? result('bad', 'Not yet.', 'Your query ran on a real database, but it gave other rows.') + '<h3>Your rows</h3>' + rowsOf(x.got) + '<h3>The right rows</h3>' + rowsOf(x.want)
+      : result('bad', 'Not yet.', 'Your query did not run: ' + P.esc(x.error) + '.')) + (long ? '' : '<h3>A good query</h3>' + good) + (cur.e || cur.notes ? '<p>' + P.fmt(cur.e || cur.notes) + '</p>' : '');
+    more([long && ['good', 'A good query', good], (x.right || !x.ran) && ['result', 'The result', rowsOf(cur.expect || cur.result)], ownChecks(), askSql()]);
+    finish(x.right ? 1 : 0, 1, x.right ? '' : x.ran ? 'It gave other rows.' : 'It did not run.');
+    locked(true);
+  }
+  function askSql() {
+    return feedback('Please review my SQL for a practice task for this role: %. Say whether it returns the expected result on the sample rows, name any bug, and show the smallest fix.',
+      cur.checks.map(function (c) { return '- ' + (c.label || c); }).concat((cur.rubric || []).map(function (r) { return '- ' + r; })).join('\n') + '\n\nA GOOD QUERY\n' + cur.model + '\n\nEXPECTED RESULT\n' + (cur.expect || cur.result));
+  }
+  // The database here refused a query with words of another kind of database.
+  function refused(or) { return view.refused ? 'The database here is SQLite, and it can\'t run your query: ' + P.esc(view.refused) + '. So compare it with the good one.' : or; }
   // write, sql and script: what the page finds in the answer, then the model answer. Without an answer only what a good one has.
   function submitWrite() {
     var text = $('reply').value, own = !!text.trim(), w = noun(cur), n = cur.checks.length, names = cur.checks.map(function (c) { return c.label; }), sql = cur.type === 'sql', reads = text, model, shut, c;
@@ -643,7 +674,7 @@ Prep.ready(function (R) {
     // The good answer stands under the points. A text and a long script are the first tab under them.
     shut = cur.type === 'write' || cur.model.length > 700;
     model = (shut ? '' : '<h3>A good ' + w + '</h3>' + code(cur.model)) + (cur.e ? '<p>' + P.fmt(cur.e) + '</p>' : '');
-    $('fb').innerHTML = (own ? result(c.got === n ? 'good' : 'note', c.got + ' of ' + n + ' points found.', cur.type === 'write' ? 'The page looks for words, so it can miss a point that you made in other words.' : 'The page doesn\'t run your ' + w + ', so compare it with the good one.') + c.html
+    $('fb').innerHTML = (own ? result(c.got === n ? 'good' : 'note', c.got + ' of ' + n + ' points found.', cur.type === 'write' ? 'The page looks for words, so it can miss a point that you made in other words.' : refused('The page can\'t run your ' + w + ', so compare it with the good one.')) + c.html
       : '<h3>What a good ' + w + ' has</h3>' + points(names)) + model;
     more([shut && ['good', 'A good ' + w, cur.type === 'write' ? prose(cur.model) + '<p class="muted small">' + P.esc(MODEL_HINT[home(cur)] || 'Compare the structure with yours.') + '</p>' : code(cur.model)],
       cur.result && ['result', sql ? 'The result' : 'What it prints', sql ? '<div data-nogloss>' + P.table(cur.result) + '</div>' : code(cur.result)], terminal(), ownChecks(), feedback(sql ? 'Please review my SQL for a practice task for this role: %. Say whether it returns the expected result on the sample rows, name any bug, and show the smallest fix.'
@@ -656,7 +687,7 @@ Prep.ready(function (R) {
   // Designs and SQL with a setup script: tick the points, then save the score.
   function submitTicks() {
     var own = !!$('reply').value.trim(), sql = cur.type === 'sql', w = noun(cur), n = cur.checks.length;
-    $('fb').innerHTML = '<h3>' + (own ? 'Which of these does your ' + w + ' have?' : 'Which of these did you have?') + '</h3><div id="rub">' +
+    $('fb').innerHTML = (view.refused ? result('note', 'Not run.', refused()) : '') + '<h3>' + (own ? 'Which of these does your ' + w + ' have?' : 'Which of these did you have?') + '</h3><div id="rub">' +
       cur.checks.map(function (c, i) { return '<label class="check"><input type="checkbox" data-r="' + i + '"> <span>' + P.fmt(c) + '</span></label>'; }).join('') + '</div>';
     more([['good', 'A good ' + w, (sql ? code(cur.model) : prose(cur.model)) + (cur.notes ? '<p>' + P.fmt(cur.notes) + '</p>' : '')],
       cur.expect && ['result', 'The result', code(cur.expect)],
@@ -753,6 +784,7 @@ Prep.ready(function (R) {
 
   // ---------------------------------------------------------------- buttons
   $('submit').addEventListener('click', function () {
+    if (cur.type === 'sql' && P.served() && !empty()) return submitSql();
     if (selfScored(cur)) return submitTicks();
     ({ judge: submitJudge, mc: submitMc, debug: submitMc, rank: submitRank, write: submitWrite, sql: submitWrite, script: submitWrite, calc: submitCalc, 'case': submitCase })[cur.type]();
   });
