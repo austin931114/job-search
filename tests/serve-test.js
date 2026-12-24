@@ -44,6 +44,9 @@ const entry = (n, extra) => Object.assign({ v: 1, uid: uid(n), at: '2026-12-16T1
       '/check-data.js', '/tests/serve-test.js', '/site/../serve.js', '/%2e%2e/serve.js', '/aws-support-prep/data/sim.js']) {
       const r = await req(port, 'GET', p); check('GET ' + p + ' is 404', r.status === 404, r.status);
     }
+    for (const [p, to] of [['/site', '/site/'], ['/site?role=support', '/site/?role=support'], ['/pm-prep', '/pm-prep/']]) {
+      const r = await req(port, 'GET', p); check('GET ' + p + ' goes to ' + to, r.status === 302 && r.headers.location === to, r.status + ' ' + (r.headers && r.headers.location));
+    }
     // The log starts empty.
     let r = await req(port, 'GET', '/api/answers');
     check('GET /api/answers on an empty log is 200 and empty', r.status === 200 && r.body === '', r.status + ' ' + r.body.slice(0, 40));
