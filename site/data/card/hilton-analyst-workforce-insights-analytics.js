@@ -178,9 +178,9 @@ window.CARD["hilton-analyst-workforce-insights-analytics"] = {
   {
    "tier": "more",
    "ids": [
-    "hire-manager"
+    "why"
    ],
-   "why": "a hiring manager interview follows the recruiter screen in Hilton analyst reports, with past data work and a tool-rating question [candidate reports only]."
+   "why": "a hiring manager interview follows the recruiter screen in Hilton analyst reports, with past data work and a tool-rating question [candidate reports only]; the 130,000 hires fact; the evaluation says you may be seen as over-qualified."
   },
   {
    "tier": "more",
@@ -220,20 +220,6 @@ window.CARD["hilton-analyst-workforce-insights-analytics"] = {
   {
    "tier": "less",
    "ids": [
-    "why"
-   ],
-   "why": "the 130,000 hires fact."
-  },
-  {
-   "tier": "less",
-   "ids": [
-    "hire-fit"
-   ],
-   "why": "the evaluation says you may be seen as over-qualified."
-  },
-  {
-   "tier": "less",
-   "ids": [
     "gov"
    ],
    "why": "its rules for suppressing small counts so that no person can be identified apply to HR reports too; the rest of the topic is about public data."
@@ -241,7 +227,7 @@ window.CARD["hilton-analyst-workforce-insights-analytics"] = {
   {
    "tier": "less",
    "ids": [
-    "hire-follow"
+    "questions"
    ],
    "why": "Hilton's own tips ask for a thank-you note after the interview."
   },

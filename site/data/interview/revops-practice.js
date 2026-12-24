@@ -14,7 +14,7 @@
       a: "It is a field that holds the record's ID in another system, such as a facility code. An upsert on it can find the record again, so a nightly job updates records instead of creating copies." },
     { at: "crm-data", level: "easy", imp: "less", q: "What is the difference between a lead and a contact in Salesforce?",
       a: "A lead is a person who is not qualified yet and belongs to no account. A contact is a person at an account. Converting a lead creates or matches the account and the contact." },
-    { same: "ana-sales", level: "easy", imp: "less", q: "What is a forecast category?",
+    { same: "revops#coverage", level: "easy", imp: "less", q: "What is a forecast category?",
       a: "A label that groups deals by how likely they are to close: Pipeline, Best Case, Commit, Closed, or Omitted for lost deals. Each sales stage maps to one category." },
     { at: "crm-data", level: "easy", imp: "less", q: "What is a sandbox, and which kinds hold a copy of the data?",
       a: "A copy of a Salesforce org for testing without touching live data. Partial Copy and Full sandboxes hold data. Developer sandboxes copy only the setup, so they are no good for rehearsing a change to records." },

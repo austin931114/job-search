@@ -1,0 +1,15 @@
+flowchart TD
+  accTitle: Generative AI or an agent?
+  accDescr: Generative AI turns a prompt into a draft and stops, and a person decides what to do. An agent picks a step, calls a tool and looks at the result, again and again, until the goal is reached.
+  subgraph s2 [Agent]
+    direction TB
+    g[Pick a step] --> t[Call a tool]:::key
+    t -->|result| l{{Goal<br/>reached?}}
+    l -->|no| g
+    l -->|yes| z[Done]
+  end
+  subgraph s1 [Generative AI]
+    direction TB
+    p[Prompt] --> d[Draft]
+    d --> h[A person<br/>decides]
+  end

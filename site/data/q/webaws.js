@@ -722,41 +722,6 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   ]
  },
  {
-  "id": "webaws-22",
-  "t": "web",
-  "topics": [
-   "web"
-  ],
-  "roles": [
-   "support"
-  ],
-  "imp": {
-   "support": "more"
-  },
-  "q": "A page takes five seconds. You time one request with curl. Where do you look next?",
-  "x": "step | seconds since the start\nname lookup | 0.004\nconnected | 0.021\nTLS finished | 0.058\nfirst byte | 4.912\ntotal | 4.930",
-  "o": [
-   "At the DNS settings and the name servers",
-   "At the server's log or a trace of this request",
-   "At the size of the download and the user's bandwidth",
-   "At the certificate and the TLS settings"
-  ],
-  "a": [
-   1
-  ],
-  "e": "Between \"TLS finished\" and \"first byte\", the server is thinking. That took almost five seconds, so the network is fine and the work on the server is slow. Open a trace or the log of this request, and then look at its slowest query.",
-  "w": [
-   "The name was found in 4 milliseconds.",
-   "",
-   "After the first byte, the rest arrived in 18 milliseconds.",
-   "The secure connection was ready after 58 milliseconds."
-  ],
-  "s": "https://curl.se/docs/manpage.html",
-  "from": [
-   "support-interview:webaws-22"
-  ]
- },
- {
   "id": "webaws-23",
   "t": "web",
   "topics": [

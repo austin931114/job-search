@@ -96,7 +96,7 @@
       basis: "know",
       s: "c-meta-grocery pg-expr pg-window pg-srf pg-select dbt-tests",
       terms: ["sql-window-frame", "sql-rows-frame", "sql-range-frame", "sql-lag-lead", "dbt-data-test"],
-      see: "bi#t-dashboard dataeng#t-monitor" },
+      see: "bi#t-dashboard bi#t-quality" },
     { id: "reconcile", group: "sql", imp: "less", title: "Reconcile two money tables when both hold copies",
       why: "In 3 of 87 reported SQL questions: two sources with duplicates and dirty data (Coinbase) [[p-iq-coinbase]], records that do not match (Stripe) [[p-iq-stripe]], and a daily table against a cumulative one (Meta). [[p-prachub-de2]] Ramp asked to match receipts to card charges in Python, which is the last block here. [[c-ramp-ai]]",
       what: "Bring each side to one row per id first, keeping one copy with `ROW_NUMBER` rather than summing the copies. Then `FULL OUTER JOIN` on the id and give every row a status: match, only ours, only theirs, currency differs, amount differs.",
@@ -303,7 +303,11 @@
             ["All jobs of one user request", "A dict from request id to its job ids", "The request is done when all its jobs are"]
           ] },
         [
-          "**With no framework at all.** A `ThreadingHTTPServer` handler that wrote one chunk every 20 ms learned that the client had left only when a write failed: the client read 3 chunks and closed, the server's next write still went through, and the one after raised `BrokenPipeError` (tested 3 times in Python 3.14). Stop the job in that `except`. The docs warn that `http.server` is not for production. [[py-httpserver]]"
+          "**With no framework at all.** A `ThreadingHTTPServer` handler that wrote one chunk every 20 ms learned that the client had left only when a write failed: the client read 3 chunks and closed, the server's next write still went through, and the one after raised `BrokenPipeError` (tested 3 times in Python 3.14). Stop the job in that `except`. The docs warn that `http.server` is not for production. [[py-httpserver]]",
+          "**Ask two things first.** Does anything else call this endpoint? Should a closed tab stop the work, or should the answer be saved? In this round the interviewer plays the product manager and brings one change after another [[elicit]]. So say what you will change, keep the old behavior, and run the tests after each step.",
+          "**Write the allowed moves down as a table:** pending to running or cancelled; running to done, failed or cancelled; the last three to nothing. A late cancel is then an error and not a silent overwrite. The same check can protect the update in the database.",
+          "**End the stream with a done event,** so the client knows that the answer is complete. Then test it through the real proxy with `curl -N`, because a proxy can hold the parts back until the end. The header `X-Accel-Buffering: no` stops that in nginx, and FastAPI's `EventSourceResponse` sends it by itself. [[fa-sse]]",
+          "**Test a client that leaves after two events:** the job ends as cancelled, and the model call stops early."
         ]
       ],
       breaks: [
@@ -327,7 +331,8 @@
         { q: "How would this scale, and what breaks first?",
           a: "Memory: the queue and the records live in one process, so a restart loses them and a second server cannot see them. Records go to a database, the queue to a broker, the workers to separate processes, and the web part, holding no state, can then be copied. Make each job safe to run twice: a worker can die after the work, before saving it. Limit the model calls; see Pattern: a rate limiter." },
         { q: "Two endpoints: create a workflow and run it. What do you test?",
-          a: "Create returns an id and stores the steps; run executes them in order and records each step's result. Test a good workflow, an unknown id, a step that fails (later steps do not run, and the status names the failed step) and running the same workflow twice. Write these before asking the AI tool for code, and run them after each change. [[c-further]]" }
+          a: "Create returns an id and stores the steps; run executes them in order and records each step's result. Test a good workflow, an unknown id, a step that fails (later steps do not run, and the status names the failed step) and running the same workflow twice. Write these before asking the AI tool for code, and run them after each change. [[c-further]]" },
+        { q: "Now the answer has to keep going after the tab closes, so people can come back to it. What changes?", a: "A background job saves its text as it goes, and the stream only reads what is saved. A cancel button sends its own request. A reopened tab gets the saved text first, then the rest." }
       ],
       q: "Build a small service: submit a slow job and get an id at once, then ask for its status: pending, running, done or failed.",
       a: "I separate taking the job from doing it. Submit makes an id, stores a record with the status pending, puts the id on a queue and returns the id at once, so the client never waits on the slow call. A few worker tasks take ids from the queue, set the status to running, call the model with a time limit, and write done with the result, or failed with the error. Status is a lookup in the dict of records, and an unknown id gives not found. For cancel, I keep each running job's task, so I can cancel that one task; a pending job is only marked cancelled, and the worker skips it. I test it with a fake model call that sleeps, including one that times out and one that raises. Then I say what is not ready for production: everything sits in one process's memory, so the records belong in a database, the queue in a broker, and the workers in separate processes.",
@@ -388,7 +393,8 @@
           "**FastAPI with an ORM, at the level these rounds ask (tested with FastAPI 0.168.4 and SQLModel 0.0.51: a create returned the new id, and an unknown id gave a 404).** An ORM (object-relational mapper) maps classes to tables and objects to rows. FastAPI's tutorial uses SQLModel, built on SQLAlchemy and pydantic: a table model is a class with `table=True`; a dependency that `yield`s a `Session` gives each request its own; a create handler calls `session.add`, `session.commit` and `session.refresh`; and a read calls `session.get` and raises `HTTPException(status_code=404)` when nothing is found. [[fa-sql]]",
           "**Docs that do not match the library.** Check what is installed first: `importlib.metadata.version('pydantic')` returned '2.14.4' here (tested). [[py-importlib]] Then read the docs for that version, and try one small call in the interpreter before building on it.",
           "**Providers behind one interface.** Write the interface first (create, list, delete), one class per provider, and a fake provider for the tests, as in **Design a small bank in code, with rules kept as data**."
-        ]
+        ],
+        "**Give each new field a type:** a time as ISO 8601 text, a token count as a whole number, a status from a fixed list of values."
       ],
       breaks: [
         "**Renaming or retyping a field.** Old clients break. Add the new field and keep the old one. [[aip-180]]",
@@ -405,7 +411,7 @@
       ],
       next: [
         { q: "The client timed out and sent the refund again.",
-          a: "With the same key, the server returns the saved answer and does nothing new: the second k1 call returned refund r1 again and the total stayed 2,000 (tested). Without a key, a retry cannot be told apart from a second refund." },
+          a: "With the same key, the server returns the saved answer and does nothing new: the second k1 call returned refund r1 again and the total stayed 2,000 (tested). Without a key, a retry cannot be told apart from a second refund. If the first call is still running, answer with a conflict (409), so the client sends the same key again a little later. [[stripe-idem]]" },
         { q: "Add a progress field and a priority to the job endpoints without breaking the web page.",
           a: "Progress is new in the response, optional and empty until known; priority is new in the request, with the default 'normal', the old behavior. Rename nothing, and stub the page to show progress when it is there. In the test, old requests still passed and old client code still read the status (tested)." },
         { q: "You have 30 minutes and docs for an API you have never used.",
@@ -607,6 +613,6 @@
       basis: "know",
       s: "p-shopify-hello p-scale-sched p-rippling-logger p-ramp-records p-rippling-cards p-rippling-poker p-rippling-courier p-rippling-courier2 p-amzn-drone p-stripe-reviewers py-graphlib py-logging",
       terms: ["inverted-index", "heap", "big-o"],
-      see: "se#t-aicoding se#t-algo" }
+      see: "coding#t-airound coding#t-cue" }
   ]);
 })();

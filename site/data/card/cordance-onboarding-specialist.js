@@ -16,7 +16,7 @@ window.CARD["cordance-onboarding-specialist"] = {
  "risk": "the posting requires 2 to 5 years in implementation, onboarding or customer success and several implementations at once, and you hold no such title, so lead with the client builds you ran as technical lead and product owner and bring the 12-week launch plan.",
  "first": [
   "pm-implement",
-  "onboarding",
+  "tam-account",
   "pm-risk"
  ],
  "short": [
@@ -89,9 +89,9 @@ window.CARD["cordance-onboarding-specialist"] = {
   {
    "tier": "more",
    "ids": [
-    "onboarding"
+    "tam-account"
    ],
-   "why": "your approach to customer success was asked in a 2026 Cordance HR interview [candidate reports only], and the job is bringing customers from contract to daily use."
+   "why": "your approach to customer success was asked in a 2026 Cordance HR interview [candidate reports only], and the job is bringing customers from contract to daily use; its mock onboarding presentation overlaps the implementation topic above, and the rest is about renewals, which the posting does not name; no reports either way."
   },
   {
    "tier": "more",
@@ -166,7 +166,7 @@ window.CARD["cordance-onboarding-specialist"] = {
   {
    "tier": "more",
    "ids": [
-    "advise"
+    "angry"
    ],
    "why": "being the voice of the customer and handling change requests are named."
   },
@@ -208,23 +208,16 @@ window.CARD["cordance-onboarding-specialist"] = {
   {
    "tier": "more",
    "ids": [
-    "hire-intro"
-   ],
-   "why": "background is a reported question."
-  },
-  {
-   "tier": "more",
-   "ids": [
     "recruiter"
    ],
-   "why": "an HR screen is the reported first step."
+   "why": "background is a reported question; an HR screen is the reported first step."
   },
   {
    "tier": "more",
    "ids": [
     "why"
    ],
-   "why": "you applied to two Aldrich jobs on the same day, so expect \"why onboarding\" and \"why both\"; the reports name only background and customer success questions."
+   "why": "you applied to two Aldrich jobs on the same day, so expect \"why onboarding\" and \"why both\"; the reports name only background and customer success questions; a General Manager call was the second step in the President-level loop, and a hiring manager round is likely here [inferred]; no onboarding title on your CV; no reports either way."
   },
   {
    "tier": "more",
@@ -232,13 +225,6 @@ window.CARD["cordance-onboarding-specialist"] = {
     "hire-pay"
    ],
    "why": "no pay is posted, and the form asks your expectations."
-  },
-  {
-   "tier": "more",
-   "ids": [
-    "hire-manager"
-   ],
-   "why": "a General Manager call was the second step in the President-level loop, and a hiring manager round is likely here [inferred]."
   },
   {
    "tier": "more",
@@ -257,23 +243,9 @@ window.CARD["cordance-onboarding-specialist"] = {
   {
    "tier": "less",
    "ids": [
-    "tam-account"
-   ],
-   "why": "its mock onboarding presentation overlaps the implementation topic above, and the rest is about renewals, which the posting does not name; no reports either way."
-  },
-  {
-   "tier": "less",
-   "ids": [
     "reconcile"
    ],
    "why": "a site price that does not match the ERP is a likely launch bug [inferred]; no reports either way."
-  },
-  {
-   "tier": "less",
-   "ids": [
-    "hire-fit"
-   ],
-   "why": "no onboarding title on your CV; no reports either way."
   },
   {
    "tier": "less",
@@ -308,14 +280,7 @@ window.CARD["cordance-onboarding-specialist"] = {
    "ids": [
     "questions"
    ],
-   "why": "no reports either way; start with which product the team serves."
-  },
-  {
-   "tier": "less",
-   "ids": [
-    "hire-follow"
-   ],
-   "why": "the April 2026 report says \"no follow-up\", which may mean no word after the HR call [candidate reports only], so a short note and one polite check-in fit."
+   "why": "no reports either way; start with which product the team serves; the April 2026 report says \"no follow-up\", which may mean no word after the HR call [candidate reports only], so a short note and one polite check-in fit."
   },
   {
    "tier": "less",

@@ -182,7 +182,6 @@ window.CARD["everhealth-data-engineer"] = {
   {
    "tier": "more",
    "ids": [
-    "aidata",
     "ai-tools"
    ],
    "why": "agentic engineering, and data served to AI agents."
@@ -211,7 +210,7 @@ window.CARD["everhealth-data-engineer"] = {
   {
    "tier": "more",
    "ids": [
-    "hire-manager"
+    "why"
    ],
    "why": "one DrChrono process started with the hiring manager."
   },
@@ -258,7 +257,6 @@ window.CARD["everhealth-data-engineer"] = {
    "ids": [
     "leader",
     "stories",
-    "why",
     "questions"
    ],
    "why": "."

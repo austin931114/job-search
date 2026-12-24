@@ -278,7 +278,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "s": "https://handbook.gitlab.com/handbook/solutions-architects/processes/technical-win/",
     "from": [
-      "solutions-prep:demo-09"
+      "solutions-prep:demo-09",
+      "solutions-prep:disc-11"
     ]
   },
   {

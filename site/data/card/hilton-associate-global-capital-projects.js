@@ -15,7 +15,7 @@ window.CARD["hilton-associate-global-capital-projects"] = {
  "line": "application, then a recruiter prescreen, possibly a one-way recorded video (some Hilton jobs; about 3 days to finish in several reports, 7 in one), and a hiring manager interview, perhaps followed by a case or a talk with the wider team: 2 to 3 steps, a few days to several weeks to an offer [candidate reports only, from other Hilton corporate jobs, 2015 to 2026; the steps for this team are inferred]; the posting closes 2027-01-22.",
  "risk": "with no facilities, real estate, construction or procurement work behind you (report 092), the hiring manager may prefer someone who has run office projects, so a clear budget tracker and capital approval answer have to carry the interview [inferred from JD and report 092].",
  "first": [
-  "capex",
+  "pm-budget",
   "vendors",
   "excel"
  ],
@@ -80,16 +80,16 @@ window.CARD["hilton-associate-global-capital-projects"] = {
   {
    "tier": "more",
    "ids": [
-    "capex"
+    "pm-budget"
    ],
-   "why": "budget tracking, variance, accruals and the capital request; the site's guide names office fit-outs."
+   "why": "budget tracking, variance, accruals and the capital request; the site's guide names office fit-outs; forecasting a budget; earned value itself is not in the posting."
   },
   {
    "tier": "more",
    "ids": [
     "vendors"
    ],
-   "why": "RFPs, scorecards and the three-way match for invoice and PO work."
+   "why": "RFPs, scorecards and the three-way match for invoice and PO work; comparing contractor bids fairly."
   },
   {
    "tier": "more",
@@ -129,13 +129,6 @@ window.CARD["hilton-associate-global-capital-projects"] = {
   {
    "tier": "more",
    "ids": [
-    "pm-budget"
-   ],
-   "why": "forecasting a budget; earned value itself is not in the posting."
-  },
-  {
-   "tier": "more",
-   "ids": [
     "stories"
    ],
    "why": "behavioral answers with numbers."
@@ -157,9 +150,9 @@ window.CARD["hilton-associate-global-capital-projects"] = {
   {
    "tier": "more",
    "ids": [
-    "hire-manager"
+    "why"
    ],
-   "why": "the hiring manager interview is where the missing facilities background will be tested [inferred from JD and report 092]."
+   "why": "the hiring manager interview is where the missing facilities background will be tested [inferred from JD and report 092]; the headquarters plan and the workplace ranking; no facilities, real estate, construction or procurement work yet."
   },
   {
    "tier": "less",
@@ -167,13 +160,6 @@ window.CARD["hilton-associate-global-capital-projects"] = {
     "changes"
    ],
    "why": "contractor change orders on renovations; the posting does not name them."
-  },
-  {
-   "tier": "less",
-   "ids": [
-    "bids"
-   ],
-   "why": "comparing contractor bids fairly."
   },
   {
    "tier": "less",
@@ -199,13 +185,6 @@ window.CARD["hilton-associate-global-capital-projects"] = {
   {
    "tier": "less",
    "ids": [
-    "why"
-   ],
-   "why": "the headquarters plan and the workplace ranking."
-  },
-  {
-   "tier": "less",
-   "ids": [
     "ind-build"
    ],
    "why": "it has a sentence for this team's office projects; contract types and lead times."
@@ -213,14 +192,7 @@ window.CARD["hilton-associate-global-capital-projects"] = {
   {
    "tier": "less",
    "ids": [
-    "hire-fit"
-   ],
-   "why": "no facilities, real estate, construction or procurement work yet."
-  },
-  {
-   "tier": "less",
-   "ids": [
-    "hire-follow"
+    "questions"
    ],
    "why": "Hilton's own tips ask for a thank-you note after the interview."
   },

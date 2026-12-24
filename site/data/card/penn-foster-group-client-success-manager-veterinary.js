@@ -15,9 +15,7 @@ window.CARD["penn-foster-group-client-success-manager-veterinary"] = {
  "line": "likely a recruiter screen, the hiring manager (probably a client success leader or the Director of Strategic Accounts), a second leader or panel, maybe a presentation such as a mock business review; every video interview is recorded; about 3 to 4 rounds; a 2025 product loop ran 4 interviews over about 6 weeks.",
  "risk": "pay is not posted, so the $80,000 floor cannot be checked until the recruiter screen, and the job is scored on renewals, net revenue retention and forecasts, which your CV does not show.",
  "first": [
-  "tam-account",
-  "renewals",
-  "onboarding"
+  "tam-account"
  ],
  "short": [
   "What decides it: being the business owner of a book of strategic veterinary accounts: account plans and joint success plans, regular business reviews, health and adoption tracking, early risk plans, renewal planning \"to protect recurring bookings\", expansion with Sales, and clean CRM records and forecasts (as of 2026-11-12).",
@@ -83,10 +81,9 @@ window.CARD["penn-foster-group-client-success-manager-veterinary"] = {
   {
    "tier": "more",
    "ids": [
-    "tam-account",
-    "onboarding"
+    "tam-account"
    ],
-   "why": "(from contract to daily use, and spotting a client about to leave)."
+   "why": "(an account that may not renew, a week across many accounts, a mock business review) (from contract to daily use, and spotting a client about to leave); the posting scores renewals, NRR and relationship depth; a 30-60-90 plan for the book and several contacts per account."
   },
   {
    "tier": "more",
@@ -111,21 +108,12 @@ window.CARD["penn-foster-group-client-success-manager-veterinary"] = {
    "tier": "more",
    "ids": [
     "hire-pay",
-    "hire-fit",
-    "recruiter",
-    "hire-intro",
     "why",
+    "recruiter",
     "stories",
     "questions"
    ],
    "why": "."
-  },
-  {
-   "tier": "more",
-   "ids": [
-    "renewals"
-   ],
-   "why": "the posting scores renewals, NRR and relationship depth; a 30-60-90 plan for the book and several contacts per account."
   },
   {
    "tier": "more",

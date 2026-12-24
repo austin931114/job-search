@@ -100,7 +100,7 @@ In order of importance:
 - More important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`: reading and mapping data files.
 - More important: [Connect two systems](../../site/subject.html?id=design-connect) `design-connect`: integrations that keep the new system and the old one in step.
 - More important: [Data pipelines: load, schedule, repair](../../site/subject.html?id=pipes) `pipes`: ingestion and pipelines on AWS, named in the posting.
-- More important: [Data quality](../../site/subject.html?id=quality) `quality`: troubleshooting data issues during testing.
+- More important: [Data quality and event tracking](../../site/subject.html?id=quality) `quality`: troubleshooting data issues during testing.
 - More important: [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile`: proving the new claims flow agrees with the legacy one.
 - More important: [An API call fails, or is slow](../../site/subject.html?id=api-fault) `api-fault`: interoperability problems, named in the posting.
 - More important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: Copilot and Claude Code, named in the posting.

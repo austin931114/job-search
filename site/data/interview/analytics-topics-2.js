@@ -6,7 +6,7 @@
 
   G.topics = (G.topics || []).concat([
     { id: "ab-design", group: "ab", imp: "more", title: "Designing an A/B test: effect size, sample and length",
-      why: "Test design is the second biggest group in our count: 17 of 128 reported questions, 7 of them at Meta. 6 of the 13 saved analyst postings name statistics or experiments. The topic Experiments and basic statistics has the first answer, and this one the follow-ups. [[gd-meta aced-meta pc-chime pc-cap-ab]]",
+      why: "Test design is the second biggest group in our count: 17 of 128 reported questions, 7 of them at Meta. 6 of the 13 saved analyst postings name statistics or experiments. [[gd-meta aced-meta pc-chime pc-cap-ab]]",
       what: "A test design is a chain: the goal, the hypothesis, one primary metric, guardrails, the unit of randomization, the minimum detectable effect (the smallest effect the test is built to find), the sample size and the length. Each follow-up questions one link of it.",
       more: [
         { title: "The chain, for a progress bar in onboarding", head: ["Link", "Say", "Why"], rows: [
@@ -34,8 +34,9 @@
           "**Offline first.** On held-out logs, check how well the model's predicted click chances rank what users later clicked. AUC is the chance that a random clicked ad is ranked above a random unclicked one. [[google-auc]] Also check that predicted and actual click rates match.",
           "**Then online.** An A/B test with a metric for each side: users (ads hidden, engagement over weeks), advertisers (conversions, cost per conversion) and the platform (revenue per 1,000 impressions). The number of ads shown is a guardrail.",
           "**The catch.** Advertisers' budgets are shared by both groups, so a model that spends budget faster in treatment can starve control. For advertiser metrics, split budgets or randomize by advertiser.",
-          "Offline and online evaluation of an AI feature is covered in more depth in the Applied AI engineering guide, in An offline test set from real cases, and a golden set."
-        ] }
+          "Offline and online evaluation of an AI feature is covered in more depth in How do you know that the AI works: test sets and graders."
+        ] },
+        "**For 90% power,** use 21 in place of 16. [[ai-2009controlledexperimentsonthewebsurvey]]"
       ],
       breaks: [
         "**Choosing the effect size from the users you have.** Choose it from the business, then say if the traffic cannot reach it.",
@@ -57,10 +58,11 @@
         { q: "How do you choose the minimum detectable effect?", a: "From the business: the lift that pays for building and keeping the feature. Power is the chance of catching an effect that big, usually 80%, and the two together set the sample size. If that needs more users than we have, I say so and suggest a bolder version, a longer test or a metric that moves more." },
         { q: "The base rate is 2% and the PM wants to find a 10% relative lift. How many users?", a: "That is 0.2 points: 16 x 0.02 x 0.98 / 0.002^2 = 78,400 per group (tested). Rare outcomes need large tests." },
         { q: "Why two full weeks instead of 7.2 days?", a: "People behave differently on different days of the week, so every weekday should count the same number of times. It also gives returning users time to come back." },
-        { q: "Who should be in the test?", a: "Only users who could see the change, such as new sign-ups who reach step 1. Users who never reach it add noise and no effect, so the test needs more people." }
+        { q: "Who should be in the test?", a: "Only users who could see the change, such as new sign-ups who reach step 1. Users who never reach it add noise and no effect, so the test needs more people." },
+        { q: "You assign drivers, but you count sessions. What can go wrong?", a: "The sessions of one driver are alike. If each one counts as new evidence, the result looks more certain than it is. So I compare what I assigned: one number for each driver." }
       ],
       terms: ["power", "oec", "guardrail-metric", "triggered-filtering"],
-      see: "bi#t-stats aieng#t-e-offline",
+      see: "design#t-aieval",
       s: "miller em-mde psu-size google-auc gd-meta aced-meta pc-chime pc-cap-ab" },
 
     { id: "ab-pitfalls", group: "ab", imp: "more", title: "What goes wrong in A/B tests: peeking, many metrics, novelty and a bad split",
@@ -102,7 +104,7 @@
         { q: "Can we ever look early?", a: "Yes, if the rule was set before the test: a method built for repeated looks, with a stricter threshold at each look, or a rule to stop early only for harm. Miller shows how much stricter the threshold must be. [[miller]]" }
       ],
       terms: ["sample-ratio-mismatch", "multiple-testing", "chi-square-test"],
-      see: "bi#t-stats",
+      see: "analytics#t-ab-design",
       s: "miller psu-bonf novelty ms-srm pc-search pc-kikoff4 pc-chime aced-st2" },
 
     { id: "ab-strat", group: "ab", imp: "less", title: "Stratified randomization, uneven splits, ramps and several versions",
@@ -162,7 +164,8 @@
           "The between-city part is (4.58 - 2.5) / 5 = 0.42, so ICC = 0.42 / (0.42 + 2.5), about 0.14. The ICC is the share of the variance that lies between clusters. [[de-icc]]",
           "Use many more clusters than four in practice: an ICC from a handful of clusters is itself very uncertain."
         ] },
-        "**Contamination check.** During the test, measure how many control users dealt with treated ones, such as orders served by a driver from a treated area. If that share is large, the clusters were too small."
+        "**Contamination check.** During the test, measure how many control users dealt with treated ones, such as orders served by a driver from a treated area. If that share is large, the clusters were too small.",
+        "**Few places to choose from?** Pair similar ones, and change one of each pair. The size of the sample is the number of places, not of customers, so expect a wide range."
       ],
       breaks: [
         "**Randomizing riders when drivers are shared.**",

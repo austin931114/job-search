@@ -103,7 +103,6 @@ Typical: 2 to 3 rounds after the application; from about 3 weeks (intern, April 
 Study sheet for the job family: [Implementation, technical account and customer success](../../site/prepare.html?job=implementation)
 
 In order of importance:
-- More important: [Related jobs: architect, implementation, integration, delivery](../../site/subject.html?id=rounds-similar) `rounds-similar`: names the TAM loop directly.
 - More important: [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api`: REST and webhooks are named.
 - More important: [An API call fails, or is slow](../../site/subject.html?id=api-fault) `api-fault`: integrations that break after a change.
 - More important: [How to search for a fault, out loud](../../site/subject.html?id=method) `method`: the technical round's likely shape.
@@ -111,18 +110,18 @@ In order of importance:
 - More important: [SQL](../../site/subject.html?id=sql) `sql` and [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`: Python and SQL are required.
 - More important: [Data pipelines: load, schedule, repair](../../site/subject.html?id=pipes) `pipes`: Airflow, Spark and dbt are named.
 - More important: [How sign-in works: Google login, company login and tokens](../../site/subject.html?id=signin) `signin`: SSO/SAML and credential rotation.
-- More important: [Release strategies and rollback](../../site/subject.html?id=release) `release`: release readiness is a named duty.
+- More important: [Releases: strategy, failure and rollback](../../site/subject.html?id=release) `release`: release readiness is a named duty.
 - More important: [Lead an incident](../../site/subject.html?id=incident) `incident`: escalation owner under SLAs.
 - More important: [Logs and scheduled jobs](../../site/subject.html?id=linux-logs) `linux-logs`: reading logs is required.
-- More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: non-technical audiences are named.
-- More important: [Keeping a customer: account interviews](../../site/subject.html?id=tam-account) `tam-account`: the job title; technical account health at QBRs, and a first-90-days plan.
+- More important: [Explain it in plain words, and train a customer](../../site/subject.html?id=explain) `explain`: non-technical audiences are named.
+- More important: [Keeping a customer: onboarding, accounts at risk, renewals](../../site/subject.html?id=tam-account) `tam-account`: the job title; technical account health at QBRs, and a first-90-days plan.
 - More important: [Security and identity](../../site/subject.html?id=ind-sec) `ind-sec`: the phone screen tests industry knowledge; it has a sentence for Exiger and explains third-party risk.
 - More important: [Supplier risk, sanctions and export controls](../../site/subject.html?id=trade-risk) `trade-risk`: what Exiger's clients screen for: suppliers below the first tier, the forced labor import rules, and how a sanctions match is worked.
 - More important: [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay`: the phone screen asks for salary expectations.
 - More important: [Security frameworks: PCI DSS, HITRUST, CMMC and FedRAMP](../../site/subject.html?id=sec-frameworks) `sec-frameworks`: its FedRAMP section says what FedRAMP means for a government client's data; the phone screen tests industry knowledge.
-- More important: [Saying no, and feedback to the product team](../../site/subject.html?id=advise) `advise`: a change order with a client, a written change to the agreed scope priced and approved before the work starts; the posting names change orders.
-- More important: [Warehouses: speed and cost](../../site/subject.html?id=warehouse) `warehouse`, [Monitoring, targets and alerts](../../site/subject.html?id=monitoring) `monitoring` and [Onboarding and customer success](../../site/subject.html?id=onboarding) `onboarding`: Snowflake, watching machine learning models in the cloud, and quarterly business reviews are all named in the posting; no reports either way.
-- Less important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`, [Why this job, and why them?](../../site/subject.html?id=why) `why`, [Your questions to them](../../site/subject.html?id=questions) `questions`.
+- More important: [Angry customers, and saying no](../../site/subject.html?id=angry) `angry`: a change order with a client, a written change to the agreed scope priced and approved before the work starts; the posting names change orders.
+- More important: [Warehouses and Snowflake: speed, cost and sharing](../../site/subject.html?id=warehouse) `warehouse` and [Monitoring, targets and alerts](../../site/subject.html?id=monitoring) `monitoring`: Snowflake, watching machine learning models in the cloud, and quarterly business reviews are all named in the posting; no reports either way.
+- Less important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`, [Why this job, why them, and why you?](../../site/subject.html?id=why) `why` and [Your questions at the end, and the follow-up](../../site/subject.html?id=questions) `questions`.
 - Less important: [Work authorization and citizenship](../../site/subject.html?id=hire-auth) `hire-auth`: the authorization questions on the form.
 - Can skip: none. No source shows a round that leaves a topic out.
 

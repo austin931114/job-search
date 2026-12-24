@@ -1,0 +1,9 @@
+flowchart TD
+  accTitle: Redis died: what brings the data back?
+  accDescr: After a restart, the AOF log loses about one second of writes by default, and an RDB snapshot loses everything since it was made. If the machine is gone, only a replica helps, and the last writes can still be lost.
+  a([Redis died]) --> q{{Machine gone?}}:::key
+  q -->|no| f{{Which file?}}
+  q -->|yes| r[Promote a replica]
+  f -->|AOF log| o[Lose about<br/>1 second]
+  f -->|RDB only| s[Lose writes<br/>since snapshot]
+  r --> l[Last writes<br/>may be lost]

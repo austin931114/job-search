@@ -15,9 +15,8 @@ window.CARD["beam-customer-success-manager"] = {
  "line": "careers page: a talent partner call, an interview about your past work, one or two hands-on exercises (a take-home, perhaps then a role-play or presentation), then the final round with leaders, probably two interviews (inferred from Beam's Account Manager postings and one London report [candidate reports only]); time to offer not published.",
  "risk": "your CV shows no account portfolio or public sector work, so the take-home and the finals will test whether you can lift adoption and show value to a budget holder; prepare a short 30-60-90 adoption plan with one measure per step and a value case with numbers, and say plainly that account management is new.",
  "first": [
-  "onboarding",
-  "takehome",
-  "tam-account"
+  "tam-account",
+  "takehome"
  ],
  "short": [
   "What decides this loop: the hands-on exercise and, probably, two finals. Beam's careers page lists four stages: a talent partner call, an interview about your past work, one or two role-specific hands-on exercises, and a conversation with one of its leaders (as of 2026-12-23). Its US Account Manager postings print a 30-minute talent call, a take-home task, a role-play or presentation, then individual finals with the CEO and the CCO; its US Account Executive postings end with one final round with both (as of 2026-12-23). New on 2026-12-23: a London Customer Success Manager report on Glassdoor's \"Beam (UK)\" page (dated April 2026 in one search summary, June 2026 in others) describes a take-home, then two final-round interviews, and says the loop tested commercial thinking, implementation logic and stakeholder communication [candidate reports only, 1 report]. Corrected on 2026-12-23 (review): two finals is the best guess, not a confirmed step; the careers page names one leader, an older US CSM posting ended with one final with the COO, and an older UK CSM posting with three culture and values meetings.",
@@ -81,9 +80,9 @@ window.CARD["beam-customer-success-manager"] = {
   {
    "tier": "more",
    "ids": [
-    "onboarding"
+    "tam-account"
    ],
-   "why": "adoption, champions, health scores and renewals are the job."
+   "why": "adoption, champions, health scores and renewals are the job; the posting names a portfolio of accounts, early risk and evidence ahead of renewals and expansions, and the London report says the loop tested commercial thinking; it covers an account that may not renew and a mock business review."
   },
   {
    "tier": "more",
@@ -95,13 +94,6 @@ window.CARD["beam-customer-success-manager"] = {
   {
    "tier": "more",
    "ids": [
-    "tam-account"
-   ],
-   "why": "the posting names a portfolio of accounts, early risk and evidence ahead of renewals and expansions, and the London report says the loop tested commercial thinking; it covers an account that may not renew and a mock business review."
-  },
-  {
-   "tier": "more",
-   "ids": [
     "pm-implement"
    ],
    "why": "the London report says the loop tested implementation logic, and the posting names launches; it covers an onboarding plan, hypercare and users who resist."
@@ -109,9 +101,9 @@ window.CARD["beam-customer-success-manager"] = {
   {
    "tier": "more",
    "ids": [
-    "training"
+    "explain"
    ],
-   "why": "the posting names training among the levers for frontline staff; it plans a session on the learners' own cases for staff who never asked for the tool, with a follow-up visit and usage numbers that prove adoption."
+   "why": "the posting names training among the levers for frontline staff; it plans a session on the learners' own cases for staff who never asked for the tool, with a follow-up visit and usage numbers that prove adoption; making technology relevant to people who never asked for it."
   },
   {
    "tier": "more",
@@ -167,28 +159,14 @@ window.CARD["beam-customer-success-manager"] = {
    "ids": [
     "why"
    ],
-   "why": "the posting asks for mission-driven people, and the form asked how you would help Beam's mission."
-  },
-  {
-   "tier": "more",
-   "ids": [
-    "explain"
-   ],
-   "why": "making technology relevant to people who never asked for it."
-  },
-  {
-   "tier": "more",
-   "ids": [
-    "advise"
-   ],
-   "why": "the posting names being the voice of the customer to Product and Engineering."
+   "why": "the posting asks for mission-driven people, and the form asked how you would help Beam's mission; the careers page names a first interview that digs into your past work, how you approached it and the trade-offs; walk through one project in depth (added 2026-12-23, review); the posting says you need not have done this exact role, and the report lists no account portfolio as a risk; give the pull toward the work and proof you have done some of it."
   },
   {
    "tier": "more",
    "ids": [
     "angry"
    ],
-   "why": "the posting wants you to challenge when it is right for the customer."
+   "why": "the posting names being the voice of the customer to Product and Engineering; the posting wants you to challenge when it is right for the customer."
   },
   {
    "tier": "more",
@@ -214,23 +192,9 @@ window.CARD["beam-customer-success-manager"] = {
   {
    "tier": "more",
    "ids": [
-    "hire-manager"
-   ],
-   "why": "the careers page names a first interview that digs into your past work, how you approached it and the trade-offs; walk through one project in depth (added 2026-12-23, review)."
-  },
-  {
-   "tier": "more",
-   "ids": [
     "questions"
    ],
    "why": "the careers page asks you to come to the first call with questions, and calls the first interview your chance to learn about the role."
-  },
-  {
-   "tier": "more",
-   "ids": [
-    "hire-fit"
-   ],
-   "why": "the posting says you need not have done this exact role, and the report lists no account portfolio as a risk; give the pull toward the work and proof you have done some of it."
   },
   {
    "tier": "more",

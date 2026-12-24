@@ -32,7 +32,7 @@
   },
   {
    "id": "rq-aws-support-003",
-   "ref": "sup-db",
+   "ref": "db#dbtypes",
    "jobs": [
     "aws-support"
    ],
@@ -244,7 +244,7 @@
   },
   {
    "id": "rq-aws-support-018",
-   "ref": "sup-osbasics",
+   "ref": "coding#deadlock",
    "jobs": [
     "support",
     "aws-support"
@@ -274,7 +274,7 @@
   },
   {
    "id": "rq-aws-support-020",
-   "ref": "devops#coding",
+   "ref": "coding#linked",
    "jobs": [
     "support",
     "aws-support"
@@ -394,7 +394,7 @@
   },
   {
    "id": "rq-aws-support-028",
-   "ref": "sup-dep-basics",
+   "ref": "sup-dep-terraform",
    "jobs": [
     "aws-support"
    ],
@@ -450,7 +450,7 @@
   },
   {
    "id": "rq-aws-support-032",
-   "ref": "web#code-write",
+   "ref": "coding#cue",
    "jobs": [
     "aws-support"
    ],
@@ -730,7 +730,7 @@
   },
   {
    "id": "rq-aws-support-052",
-   "ref": "analytics#ba-process",
+   "ref": "hire#faster",
    "jobs": [
     "aws-support"
    ],
@@ -1073,7 +1073,7 @@
   },
   {
    "id": "rq-aws-support-075",
-   "ref": "network#lb47",
+   "ref": "network#elb",
    "jobs": [
     "implementation",
     "aws-support"
@@ -1103,7 +1103,7 @@
   },
   {
    "id": "rq-aws-support-077",
-   "ref": "sup-linux",
+   "ref": "linux#cmds",
    "jobs": [
     "implementation",
     "aws-support"
@@ -1208,7 +1208,7 @@
   },
   {
    "id": "rq-aws-support-084",
-   "ref": "devops#windows",
+   "ref": "devops#iis",
    "jobs": [
     "support",
     "aws-support"
@@ -1238,7 +1238,7 @@
   },
   {
    "id": "rq-aws-support-086",
-   "ref": "web#web-status",
+   "ref": "network#http",
    "jobs": [
     "support",
     "aws-support"
@@ -1268,7 +1268,7 @@
   },
   {
    "id": "rq-aws-support-088",
-   "ref": "support#y-why",
+   "ref": "hire#switch",
    "jobs": [
     "support",
     "aws-support"
@@ -1526,7 +1526,7 @@
   },
   {
    "id": "rq-aws-support-106",
-   "ref": "network#lb47",
+   "ref": "network#elb",
    "jobs": [
     "implementation",
     "aws-support"
@@ -1601,7 +1601,7 @@
   },
   {
    "id": "rq-aws-support-111",
-   "ref": "sup-net",
+   "ref": "network#dns",
    "jobs": [
     "implementation",
     "aws-support"
@@ -1744,7 +1744,7 @@
   },
   {
    "id": "rq-aws-support-121",
-   "ref": "se#p-story",
+   "ref": "hire#notmyjob",
    "jobs": [
     "aws-support"
    ],
@@ -1842,7 +1842,7 @@
   },
   {
    "id": "rq-aws-support-128",
-   "ref": "support#r-learn",
+   "ref": "se#learning",
    "jobs": [
     "aws-support"
    ],
@@ -1856,7 +1856,7 @@
   },
   {
    "id": "rq-aws-support-129",
-   "ref": "se#p-story",
+   "ref": "hire#nopower",
    "jobs": [
     "aws-support"
    ],
@@ -1996,7 +1996,7 @@
   },
   {
    "id": "rq-aws-support-139",
-   "ref": "se#stories",
+   "ref": "hire#disagree",
    "jobs": [
     "aws-support"
    ],
@@ -2052,7 +2052,7 @@
   },
   {
    "id": "rq-aws-support-143",
-   "ref": "se#stories",
+   "ref": "hire#disagree",
    "jobs": [
     "aws-support"
    ],
@@ -2066,7 +2066,7 @@
   },
   {
    "id": "rq-aws-support-144",
-   "ref": "analytics#ba-process",
+   "ref": "hire#faster",
    "jobs": [
     "aws-support"
    ],
@@ -2080,7 +2080,7 @@
   },
   {
    "id": "rq-aws-support-145",
-   "ref": "se#stories",
+   "ref": "hire#disagree",
    "jobs": [
     "aws-support"
    ],
@@ -2662,7 +2662,7 @@
   },
   {
    "id": "rq-aws-support-184",
-   "ref": "se#stories",
+   "ref": "hire#disagree",
    "jobs": [
     "implementation",
     "aws-support"
@@ -2707,7 +2707,7 @@
   },
   {
    "id": "rq-aws-support-187",
-   "ref": "network#lb47",
+   "ref": "network#elb",
    "jobs": [
     "implementation",
     "aws-support"
@@ -3002,7 +3002,7 @@
   },
   {
    "id": "rq-aws-support-207",
-   "ref": "se#stories",
+   "ref": "hire#conflict",
    "jobs": [
     "implementation",
     "aws-support"
@@ -3191,7 +3191,7 @@
   },
   {
    "id": "rq-aws-support-220",
-   "ref": "se#stories",
+   "ref": "hire#conflict",
    "jobs": [
     "aws-support",
     "solutions"
@@ -3410,7 +3410,7 @@
   },
   {
    "id": "rq-aws-support-235",
-   "ref": "web#code-write",
+   "ref": "se#coding",
    "jobs": [
     "support"
    ],
@@ -3594,7 +3594,7 @@
   },
   {
    "id": "rq-aws-support-248",
-   "ref": "",
+   "ref": "devops#firstpipe",
    "jobs": [
     "devops"
    ],
@@ -3811,7 +3811,7 @@
   },
   {
    "id": "rq-aws-support-263",
-   "ref": "incident#inc-sev",
+   "ref": "support#u-queue",
    "jobs": [
     "devops",
     "aws-support"
@@ -4605,7 +4605,7 @@
   },
   {
    "id": "rq-aws-support-317",
-   "ref": "",
+   "ref": "web#s3-types",
    "jobs": [
     "devops",
     "aws-support"
@@ -4911,7 +4911,7 @@
   },
   {
    "id": "rq-aws-support-338",
-   "ref": "web#code-git",
+   "ref": "devops#git",
    "jobs": [
     "devops"
    ],
@@ -4927,10 +4927,7 @@
  "refs": {
   "analytics#ba-process": {
    "ask": "How do you improve a process, and how do you find where it loses time?",
-   "also": [
-    "Tell me about a time you automated something.",
-    "Tell me about a process that you brought in to make the work better."
-   ]
+   "also": []
   },
   "bi#scd": {
    "ask": "Explain slowly changing dimensions.",
@@ -4969,14 +4966,17 @@
     "SQL or NoSQL: how do they differ, and when would you pick each one?",
     "Compare SQL and NoSQL databases.",
     "How do OLAP and OLTP differ?",
-    "When did you use RDS and when DynamoDB, and why?"
+    "When did you use RDS and when DynamoDB, and why?",
+    "How would you set up a database for a customer?",
+    "How would you create a SQL database?"
    ]
   },
   "db#failover": {
    "ask": "How do you make a database highly available, and what happens in a failover?",
    "also": [
     "How do you make a database highly available?",
-    "What happens when an RDS database fails over?"
+    "What happens when an RDS database fails over?",
+    "What is the difference between Multi-AZ and a read replica?"
    ]
   },
   "db#scaledb": {
@@ -5091,7 +5091,7 @@
     "How do you keep secrets safe in a pipeline?"
    ]
   },
-  "devops#coding": {
+  "coding#cue": {
    "ask": "Here is a small coding task. Explain how you go about it.",
    "also": [
     "Swap two nodes of a linked list by changing the links."
@@ -5273,7 +5273,7 @@
     "Your own change took down production. What do you do?"
    ]
   },
-  "incident#inc-sev": {
+  "support#u-queue": {
    "ask": "Two problems come in at once. Who comes first, and what do you tell the other one?",
    "also": [
     "How do you decide how urgent an alert is?"
@@ -5293,8 +5293,9 @@
    ]
   },
   "linux#boot": {
-   "ask": "An EC2 instance does not come back after a reboot. How do you find out why?",
+   "ask": "Walk me through the Linux boot.",
    "also": [
+    "An EC2 instance does not come back after a reboot. How do you find out why?",
     "Explain how an operating system boots.",
     "Explain the Linux boot process from firmware to init.",
     "Linux does not start: a kernel panic, or the boot loader is missing. What do you do?",
@@ -5309,7 +5310,8 @@
     "Which Linux commands do you know?",
     "Thirty minutes of quick recall questions on Linux and networks.",
     "Write down all the Linux commands that you know.",
-    "How do you copy files from one server to another?"
+    "How do you copy files from one server to another?",
+    "Which Linux commands do you use to troubleshoot?"
    ]
   },
   "linux#container": {
@@ -5462,7 +5464,11 @@
    "also": [
     "What is the difference between an Application Load Balancer and a Network Load Balancer?",
     "Which types of load balancers does AWS have?",
-    "Which types of load balancers are there?"
+    "Which types of load balancers are there?",
+    "When do you choose layer 4, and when layer 7?",
+    "What are sticky sessions?",
+    "How do load balancers at layer 4 and layer 7 differ, and which protocols do they handle?",
+    "How many TCP connections are there when a load balancer stands in front of web servers?"
    ]
   },
   "network#handshake": {
@@ -5477,7 +5483,8 @@
   "network#http": {
    "ask": "What is the difference between a 401 and a 403? And between a 502 and a 504?",
    "also": [
-    "What are HTTP and HTTPS?"
+    "What are HTTP and HTTPS?",
+    "How do you troubleshoot HTTP errors of the 400 and 500 series?"
    ]
   },
   "network#ife": {
@@ -5500,14 +5507,6 @@
     "Explain the OSI model."
    ]
   },
-  "network#lb47": {
-   "ask": "When do you choose layer 4, and when layer 7?",
-   "also": [
-    "What are sticky sessions?",
-    "How do load balancers at layer 4 and layer 7 differ, and which protocols do they handle?",
-    "How many TCP connections are there when a load balancer stands in front of web servers?"
-   ]
-  },
   "network#mon": {
    "ask": "A customer wants to monitor the network. Which tools would you use?",
    "also": []
@@ -5526,7 +5525,9 @@
     "What is DNS, and what happens when you enter amazon.com?",
     "What happens behind the scenes when a user opens a website?",
     "What happens when you try to open a website?",
-    "What happens behind the scenes when you enter a domain name?"
+    "What happens behind the scenes when you enter a domain name?",
+    "What happens when you type a web address and press Enter?",
+    "What are primary and secondary DNS servers?"
    ]
   },
   "network#peer": {
@@ -5639,9 +5640,7 @@
     "Tell me about a time you took a risk.",
     "Describe a decision you made before you had enough information.",
     "Tell me about a time you went above and beyond for a customer.",
-    "Tell me about a time you gave a customer more than they expected.",
-    "Tell me about something you achieved outside your own role.",
-    "Tell me about something you achieved by getting others to join in."
+    "Tell me about a time you gave a customer more than they expected."
    ]
   },
   "se#stories": {
@@ -5649,10 +5648,7 @@
    "also": [
     "Tell me about a time you could not meet a customer's expectations.",
     "Tell me about something you achieved although people around you were against it.",
-    "Tell me about a time you won over people who disagreed with you.",
-    "How did you hand over a project?",
-    "Tell me about a time you disagreed with how things are done.",
-    "Have you disagreed with a manager or a colleague? How did you settle it?"
+    "How did you hand over a project?"
    ]
   },
   "sup-ch-ec2": {
@@ -5661,16 +5657,9 @@
     "You can't reach an EC2 instance. What do you check?"
    ]
   },
-  "sup-db": {
-   "ask": "How would you set up a database for a customer?",
-   "also": [
-    "How would you create a SQL database?"
-   ]
-  },
   "sup-dep-basics": {
    "ask": "What is CI/CD, and when would you use a blue/green, canary or rolling deployment?",
    "also": [
-    "What is Infrastructure as Code, and why is it important?",
     "What is CI/CD?",
     "What is CI/CD, and which tools have you used?",
     "Why does a team use CI/CD?"
@@ -5700,22 +5689,10 @@
     "Explain CodePipeline, with a push to GitHub as the example."
    ]
   },
-  "sup-linux": {
-   "ask": "Walk me through the Linux boot.",
-   "also": [
-    "Which Linux commands do you use to troubleshoot?"
-   ]
-  },
   "sup-lp": {
    "ask": "Which Leadership Principle matters most in support, and why?",
    "also": [
     "How have you used Amazon's Leadership Principles in your own work?"
-   ]
-  },
-  "sup-net": {
-   "ask": "What happens when you type a web address and press Enter?",
-   "also": [
-    "What are primary and secondary DNS servers?"
    ]
   },
   "sup-osbasics": {
@@ -5762,7 +5739,7 @@
     "Solve a small exercise on a Linux test server over SSH."
    ]
   },
-  "support#r-learn": {
+  "se#learning": {
    "ask": "Tell me about something that was hard to learn.",
    "also": []
   },
@@ -5837,7 +5814,7 @@
     "What was your hardest technical problem, and how did you solve it?"
    ]
   },
-  "support#y-why": {
+  "hire#switch": {
    "ask": "Why do you want support, DevOps or cloud work, and not software development?",
    "also": [
     "Why did you choose a support role?"
@@ -5871,17 +5848,10 @@
     "Explain CloudFront."
    ]
   },
-  "web#code-git": {
+  "devops#git": {
    "ask": "A bad commit is on main, and others have pulled it. How do you undo it?",
    "also": [
     "When do you merge directly, and when do you ask for a review?"
-   ]
-  },
-  "web#code-write": {
-   "ask": "Write a function that counts the status codes in a log file, and talk while you write.",
-   "also": [
-    "Explain the solution of a coding question without writing code.",
-    "Solve a small coding task, then explain your choices in a live review."
    ]
   },
   "web#compute": {
@@ -5958,9 +5928,72 @@
     "Nginx answers with a 403 or a 404. How do you fix it?"
    ]
   },
-  "web#web-status": {
-   "ask": "How do you troubleshoot HTTP errors of the 400 and 500 series?",
-   "also": []
+  "coding#deadlock": {
+   "ask": "What is a deadlock, and how do you prevent one?",
+   "also": [
+    "Which conditions does a deadlock need?",
+    "What is the difference between a deadlock and a livelock?",
+    "A program hangs. How do you find out if it is a deadlock?"
+   ]
+  },
+  "hire#faster": {
+   "ask": "Tell me about a process that you made faster or better.",
+   "also": [
+    "Tell me about a time you found waste in a project and fixed it.",
+    "Tell me about a time technology helped you make a process better.",
+    "Tell me about a rule that was wrong, but not worth the work to change."
+   ]
+  },
+  "devops#iis": {
+   "ask": "How does IIS handle a web request, step by step?"
+  },
+  "hire#notmyjob": {
+   "ask": "Tell me about a problem that was not your job, and that you took on anyway.",
+   "also": [
+    "Tell me about something that you started without being asked.",
+    "Tell me about important work without an owner that you took over.",
+    "What did you do to make your workplace better?"
+   ]
+  },
+  "hire#nopower": {
+   "ask": "Tell me about a time you needed help from people who did not report to you.",
+   "also": [
+    "You need help from another team, and they refuse. What do you do?",
+    "How do you get people from different teams to work together?",
+    "You made an unpopular decision. How did you win people over?",
+    "Tell me about a big result you got without any authority."
+   ]
+  },
+  "hire#disagree": {
+   "ask": "Tell me about a time you disagreed with your manager.",
+   "also": [
+    "How do you deal with a conflict with your manager?",
+    "Management decided something that you thought was wrong. What did you do?",
+    "Tell me about a time you changed somebody's mind.",
+    "Tell me about a time you convinced your leaders to do something they did not want."
+   ]
+  },
+  "hire#conflict": {
+   "ask": "Tell me about a conflict with a coworker. How did it end?",
+   "also": [
+    "How do you handle conflict at work?",
+    "How do you deal with a difficult stakeholder?",
+    "You and a stakeholder did not agree. What happened?",
+    "Tell me about a time you clashed with the engineers.",
+    "Tell me about a conflict that never got solved."
+   ]
+  },
+  "devops#firstpipe": {
+   "ask": "Releases are done by hand here. How would you bring in CI/CD, step by step?"
+  },
+  "web#s3-types": {
+   "ask": "Which types of S3 buckets are there, and when do you use each one?"
+  },
+  "sup-dep-terraform": {
+   "ask": "What is Terraform state, and how do you keep it safe for a team?",
+   "also": [
+    "What is Infrastructure as Code, and why is it important?"
+   ]
   }
  },
  "missing": [
@@ -5987,43 +6020,6 @@
     "support"
    ],
    "why": "Nothing on the inside of Oracle databases. One report, for Oracle's own database support.",
-   "part": "",
-   "problems": []
-  },
-  {
-   "ask": "Explain step by step how IIS handles a request.",
-   "rows": [
-    "rq-aws-support-084"
-   ],
-   "jobs": [
-    "support"
-   ],
-   "why": "The Windows part covers services and logs, not the way of a request through IIS. One report without a date, from Microsoft.",
-   "part": "",
-   "problems": []
-  },
-  {
-   "ask": "Which types of S3 buckets are there?",
-   "rows": [
-    "rq-aws-support-317"
-   ],
-   "jobs": [
-    "aws-support",
-    "devops"
-   ],
-   "why": "The site explains classes and rights, not bucket types (general purpose, directory, table, vector). One report, not from AWS support.",
-   "part": "",
-   "problems": []
-  },
-  {
-   "ask": "How would you bring in CI/CD where releases are still done by hand?",
-   "rows": [
-    "rq-aws-support-248"
-   ],
-   "jobs": [
-    "devops"
-   ],
-   "why": "The pipeline part starts with a team that already has one. One report, for a DevOps job.",
    "part": "",
    "problems": []
   }
@@ -6136,7 +6132,7 @@
   },
   {
    "id": "cp-009",
-   "ref": "sup-ch-apigw",
+   "ref": "web#api-codes",
    "jobs": [
     "aws-support"
    ],
@@ -6500,7 +6496,7 @@
   },
   {
    "id": "cp-037",
-   "ref": "sup-dep-elb",
+   "ref": "network#5xx",
    "jobs": [
     "aws-support"
    ],
@@ -6656,7 +6652,7 @@
   },
   {
    "id": "cp-049",
-   "ref": "web#cf-cache",
+   "ref": "web#web-cache",
    "jobs": [
     "aws-support"
    ],
@@ -6747,7 +6743,7 @@
   },
   {
    "id": "cp-056",
-   "ref": "sup-dep-elb",
+   "ref": "network#5xx",
    "jobs": [
     "aws-support"
    ],

@@ -56,7 +56,7 @@
       why: "19 reports of our second count ask about LangChain, LangGraph or CrewAI [[bank2]]. Millennium asked what the first two are [[n_millennium]], Tredence when to use each [[n_tredence]], and Accenture what CrewAI is made of [[n_accenture_ops]].",
       what: "LangChain gives you ready parts: models, tools and a finished agent loop. LangGraph is the layer below, where you draw the steps yourself as a graph with a shared state. LangChain's agents run on LangGraph.",
       terms: ["ai-agent", "agentic-loop", "workflow-or-agent", "tool-use"],
-      see: "design#t-agents",
+      see: "aieng#t-a-design",
       table: { head: ["Word", "What it is", "Example"], rows: [
         ["State", "The shared data of one run", "Messages, notes, a counter"],
         ["Node", "A function: reads the state, does one step, returns what changed", "\"search\", \"write\""],
@@ -68,7 +68,9 @@
         "LangChain sorts the tools into three kinds. Frameworks give you parts (LangChain, CrewAI, OpenAI Agents SDK, LlamaIndex). Runtimes keep long runs alive (LangGraph, Temporal). Harnesses are finished agents that you configure (Claude Agent SDK, Deep Agents) [[k_products]].",
         "In LangGraph, nodes that run at the same time share one step, called a super-step. That is where reducers matter: two nodes add to the same list in one step [[k_lgraph]].",
         "CrewAI thinks in roles. A crew is a team of agents with tasks, and a flow is the fixed process around it, with events and state [[k_crew]].",
-        "Old tutorials use `create_react_agent`. Since version 1.0 (October 2025), the function is LangChain's `create_agent`, and it runs on LangGraph [[lg_overview]]."
+        "Old tutorials use `create_react_agent`. Since version 1.0 (October 2025), the function is LangChain's `create_agent`, and it runs on LangGraph [[lg_overview]]. You give it a model, a prompt, tools and middleware. A tool is a Python function marked `@tool`, and its docstring tells the model what it does. Middleware is code that runs around each model or tool call. It can limit the calls, summarize older turns, or ask a person before the actions you choose (`HumanInTheLoopMiddleware`) [[lc_agents]].",
+        "**Compile first.** You compile a LangGraph graph before you run it. Compiling checks the structure, for example that there is a starting point and that every edge leads to a node that exists. It is also where you attach the checkpointer [[k_lgraph]].",
+        "**Have one agent of your own ready:** what it did, why you used a framework or a plain loop, and how you traced and tested it. One candidate's interviews at LangChain itself were about debugging, tracing and testing, more than about the inside of a framework [[lc_fde]]."
       ],
       ex: { label: "The idea of a graph without the library: state, nodes, a deciding edge, a reducer (tested with python3 -I)", code: "END = \"end\"\n\ndef run(nodes, edges, reducers, state, start, max_steps=10):\n    name = start\n    for _ in range(max_steps):\n        for key, new in nodes[name](state).items():          # a node returns only what it changed\n            join = reducers.get(key)\n            state[key] = join(state[key], new) if join else new     # no reducer: overwrite\n        go = edges[name]\n        name = go(state) if callable(go) else go             # a fixed edge, or a function that decides\n        if name == END:\n            return state\n    raise RuntimeError(\"step limit reached\")\n\nPAGES = [\"Refunds take 5 days.\", \"Gift cards are not refunded.\"]\n\ndef search(s):\n    return {\"notes\": [PAGES[s[\"round\"] ] ], \"round\": s[\"round\"] + 1}\n\ndef write(s):\n    return {\"answer\": \" \".join(s[\"notes\"])}\n\nnodes = {\"search\": search, \"write\": write}\nedges = {\"search\": lambda s: \"write\" if len(s[\"notes\"]) >= 2 else \"search\", \"write\": END}\nstart = {\"notes\": [], \"round\": 0}\n\nprint(run(nodes, edges, {\"notes\": lambda old, new: old + new}, dict(start), \"search\")[\"answer\"])\n# Refunds take 5 days. Gift cards are not refunded.\ntry:\n    run(nodes, edges, {}, dict(start), \"search\")             # without the reducer, each note overwrites the last\nexcept IndexError:\n    print(\"never two notes, so it searched past the last page\")", note: "This shows what LangGraph does for you, and it is not LangGraph code. The second run has no reducer: each note replaces the one before, the edge never sees two notes, and the search runs past the last page." },
       breaks: [
@@ -96,7 +98,10 @@
         { q: "How does a conditional edge work?", a: "It's a function that gets the state and returns the name of the next node. For example, if there are fewer than two notes, go back to search, otherwise go to write. I always add a counter to the state, so a loop has an end." },
         { q: "How do you pause for a person's approval?", a: "The graph stops before the risky step and saves its state. The person sees what is about to happen, says yes or no, and the run continues from there with the answer. That can be hours later, because the state is in a database and not in memory." },
         { q: "And CrewAI?", a: "CrewAI starts from roles: a researcher, a writer, a reviewer, each with a goal and tasks. That's quick for a prototype. For production, I care more about control over each step, the logs and the limits. So I'd check if its flows give me that, or I'd use a graph." },
-        { q: "Would you build your own framework?", a: "Not a framework. But I'd write the loop myself if the agent is small, because it's maybe fifty lines and I can see everything. I'd use a library when I need saved state, pauses and parallel steps. Those parts are hard to get right." }
+        { q: "Would you build your own framework?", a: "Not a framework. But I'd write the loop myself if the agent is small, because it's maybe fifty lines and I can see everything. I'd use a library when I need saved state, pauses and parallel steps. Those parts are hard to get right." },
+        { q: "How do LangChain, LangGraph and LangSmith fit together?", a: "LangChain gives the ready-made agent. LangGraph is the layer under it for state and control flow, and it also works without LangChain [[lg_overview]]. LangSmith is the tool for tracing and evaluation: it records every model call and tool call of a run, and it scores runs, on saved examples before you ship (offline) or on real traffic (online) [[ls_eval]]." },
+        { q: "What stops a LangChain agent from looping forever?", a: "A step limit. The default of 9,999 steps is far higher than most tasks need, so I set a lower one, or use `ModelCallLimitMiddleware`. [[lc_agents]]" },
+        { q: "A customer wants to leave LangSmith for another tracing tool. What do you say?", a: "I ask why first: cost, a rule, or a tool they already run. Then I list what has to move, such as traces, test sets and graders, and what they would lose." }
       ],
       s: "bank2 n_millennium n_tredence n_accenture_ops k_products k_lgraph k_crew lg_overview"
     },
@@ -107,7 +112,7 @@
       why: "18 reports of our second count ask for a difference between two of these words [[bank2]]: agentic against generative AI at Infosys [[n_infosys_gen]], a skill against an agent at J.P. Morgan [[n_jpm]], deep agents and the harness at LangChain [[n_langchain]].",
       what: "Generative AI makes something from a prompt. An agent uses such a model to reach a goal: it picks the next step, uses tools, looks at the result, and goes on. The other words are parts of that.",
       terms: ["ai-agent", "workflow-or-agent", "tool-use", "agentic-loop", "foundation-model"],
-      see: "design#t-agents",
+      see: "aieng#t-a-design",
       table: { head: ["Word", "In one sentence", "In a support team"], rows: [
         ["Generative AI", "A model makes text, images or code", "Draft a reply to this mail"],
         ["Workflow", "The steps are fixed in code, and a model does some of them", "Sort the mail, look up the order, draft a reply"],
@@ -157,7 +162,7 @@
       why: "17 reports of our second count ask about several agents [[bank2]]: when at Apple [[n_apple]] and Ant Group [[n_ant]], and whose answer wins in a conflict at JD [[n_jd]]. At Harvey, the lesson was the opposite: a design with many agents where one was enough [[n_harvey]].",
       what: "Start with one agent and good tools. Several agents pay when parts of the work are independent, or when one context can't hold everything. They cost many more tokens, and the hard part is what they pass to each other.",
       terms: ["ai-agent", "agentic-loop", "context-window", "workflow-or-agent"],
-      see: "design#t-agents",
+      see: "aieng#t-a-design",
       table: { head: ["Pattern", "How it works", "Good for"], rows: [
         ["A lead with helpers", "The lead gives out tasks, helpers send back short results", "Research, several sources at the same time"],
         ["Handoff", "One agent passes the whole conversation to another", "Support that goes from sales to billing"],
@@ -208,7 +213,7 @@
       why: "22 reports of our second count name MCP [[bank2]]. Mastercard wanted the roles of host, client and server [[n_mastercard]], Infosys the security [[n_infosys_mcp]], and Meituan asked whether one app with two fixed tools needs MCP at all [[n_meituan]].",
       what: "Tool calling is how a model asks for a function. MCP (Model Context Protocol) is a standard for where the functions come from: a server offers tools, and any app that speaks MCP can use them. You can have the first without the second.",
       terms: ["mcp", "tool-use", "json-rpc", "tool-annotation", "indirect-prompt-injection"],
-      see: "design#t-agents",
+      see: "aieng#t-a-design",
       table: { head: ["", "Tool calling", "MCP"], rows: [
         ["Between whom", "Your app and the model", "Your app and a server with tools"],
         ["What it settles", "How the model asks, and how the result goes back", "How to list tools, call them, and read data"],
@@ -221,17 +226,18 @@
         "What really happens: the client asks the server `tools/list`. The app puts names, descriptions and input schemas into the request to the model. The model answers with a tool call. The client sends `tools/call` to the server and gives the result back to the model. The messages are JSON-RPC, over standard input and output on one machine or over HTTP [[k_mcptools mcp_arch]].",
         "Since the version of July 2026, MCP keeps no session: every request carries the protocol version and what the client can do, so any copy of the server can answer it [[mcp_2026]]. Old tutorials still start with an `initialize` step.",
         { title: "Security, the part that Infosys asked for", items: [
-          "A server must accept only tokens that were issued for it. Passing on a token from another service is forbidden [[mcp_sec]].",
+          "A server must accept only tokens that were issued for it. Passing a user's token on to another API is called token passthrough, and it is forbidden [[mcp_sec]].",
           "Give each token as few rights as possible.",
           "Names and descriptions of tools come from the server. Treat them as text from a stranger, unless you trust the server [[k_mcptools]].",
           "A person should be able to say no to a call [[k_mcptools]].",
-          "A tool result can hold instructions. Check the rights before each action, and not only the text."
+          "A tool result can hold instructions. Check the rights before each action, and not only the text.",
+          "MCP does not check rights for you. It describes how to sign in to a server, but that part is optional [[mcp_auth]]. The server must still check who may do what."
         ] }
       ],
       breaks: [
         "**\"MCP replaces function calling.\"** The model still makes a normal tool call. MCP is behind it, between the app and the tools.",
         "**MCP for two fixed tools in one app.** That's an extra server without a gain. Call the functions directly.",
-        "**Trusting a server because it speaks MCP.** The standard says how to talk. It doesn't say that the server is honest."
+        "**Trusting a server because it speaks MCP.** The standard says how to talk. It doesn't say that the server is honest. It is code with access to your data, so check who wrote it."
       ],
       checks: [
         "Draw one question on its way: user, app, model, client, server, and back.",

@@ -287,38 +287,6 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ]
   },
   {
-    "id": "cost-10",
-    "t": "cost",
-    "topics": [
-      "cost"
-    ],
-    "roles": [
-      "pm"
-    ],
-    "q": "Use reorder point = expected lead-time demand + z x (standard deviation of lead-time demand). At what inventory position should you reorder the optics?",
-    "x": "Optics for a server ramp\nAverage demand                       25 units per day\nSupplier lead time                    8 days (fixed)\nStd dev of demand over the lead time 40 units\nTarget cycle service level           95% (z = 1.65)",
-    "o": [
-      "200 units",
-      "266 units",
-      "387 units",
-      "66 units"
-    ],
-    "a": [
-      1
-    ],
-    "e": "Expected lead-time demand = 25 x 8 = 200 units. Safety stock = 1.65 x 40 = 66 units. Reorder point = 200 + 66 = 266 units. With this reorder point there is a 95% chance of not running out before the order arrives.",
-    "w": [
-      "200 units covers average lead-time demand only. With no safety stock you would run out in about half of the cycles.",
-      "",
-      "387 units multiplies the 40-unit figure by the square root of 8, but 40 units is already the standard deviation over the whole lead time.",
-      "66 units is the safety stock alone, not the reorder point."
-    ],
-    "s": "https://user.engineering.uiowa.edu/~dbricker/Lecture_Slides/Reorder_Point.pdf",
-    "from": [
-      "pm-prep:cost-10"
-    ]
-  },
-  {
     "id": "cost-11",
     "t": "cost",
     "topics": [
@@ -409,37 +377,6 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://www.irs.gov/publications/p946",
     "from": [
       "pm-controls-2026-12-23:cost-13"
-    ]
-  },
-  {
-    "id": "cost-14",
-    "t": "cost",
-    "topics": [
-      "cost"
-    ],
-    "roles": [
-      "pm"
-    ],
-    "q": "A contractor finished $45,000 of cabling in June, and its invoice will arrive in July. At the June close, what should June's actual cost show for this work?",
-    "o": [
-      "Nothing until the invoice arrives in July",
-      "$45,000, recorded as an accrual",
-      "$22,500 now and $22,500 in July",
-      "$45,000 in July only, when the invoice is paid"
-    ],
-    "a": [
-      1
-    ],
-    "e": "An accrual records a cost when the work is done, even if the invoice comes later, so June's report shows the real cost of June's work.",
-    "w": [
-      "Waiting for the invoice makes June's actual cost $45,000 too low.",
-      "",
-      "All of the work was done in June, so all of its cost belongs to June. Splitting it has no basis.",
-      "The month of the cost follows the work done, not the date of payment."
-    ],
-    "s": "https://en.wikipedia.org/wiki/Accrual",
-    "from": [
-      "pm-controls-2026-12-23:cost-14"
     ]
   },
   {
@@ -739,7 +676,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "s": "https://www.irs.gov/publications/p538",
     "from": [
-      "pm-rounds-2026-12-23:cost-23"
+      "pm-rounds-2026-12-23:cost-23",
+      "pm-controls-2026-12-23:cost-14"
     ]
   }
 ]);

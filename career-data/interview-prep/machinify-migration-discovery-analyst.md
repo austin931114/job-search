@@ -9,7 +9,7 @@
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
 **Evidence strength:** Weak: no candidate report covers this title or any analyst or implementation role; 2 Machinify software engineer reports from 2022 and 4 Performant reports (recovery, collector and office roles, 3 from 2025) were read as search summaries, and Indeed refused the read; Machinify's candidate notice and its "How we hire" page describe how its interviews are run. Mandarin sources searched 2026-12-23, none found.
 **Process in one line:** application questions, a recruiter screen by video, a hiring manager interview, possibly a work sample or assessment, then a final round [steps 3 to 5 inferred from JD and Machinify's candidate notice; no report for this title or any analyst role]; time to offer not reported.
-**Study first:** [The recruiter call](../../site/subject.html?id=recruiter), [Discovery: what does the customer need?](../../site/subject.html?id=discovery), [Written answers and ticket exercises](../../site/subject.html?id=writing), [Moving data off a legacy system](../../site/subject.html?id=legacy-move)
+**Study first:** [The recruiter call: tell me about yourself](../../site/subject.html?id=recruiter), [Discovery call and mock demo](../../site/subject.html?id=discovery), [Write to a customer: first reply, updates, handover](../../site/subject.html?id=reply), [Moving data off a legacy system](../../site/subject.html?id=legacy-move)
 **Biggest risk:** the job data lists the office as Dallas, TX and the work arrangement as On-site, which means withdrawing unless the recruiter confirms remote work (as of 2026-12-23; [2]).
 
 **Location (read first):** the visible posting says only "US", but the job data behind it lists the office as Dallas, TX and the work arrangement as On-site (as of 2026-12-23; [2]). It is the only Dallas on-site job on the board (two other Dallas jobs are tagged Hybrid), and it lacks the "Work from anywhere in the US!" line that 34 of 54 Machinify jobs carry (as of 2026-12-23; [3]). Machinify's notice says it verifies applicants' location and may ask for an interview in person (as of 2026-12-01; [6]). Under the location rule in the tracker note, an on-site Dallas job means withdrawing unless the recruiter confirms remote work. Machinify's tags are not fully consistent (an onsite DRG Reviewer job near Nashville is coded "Remote - US"; as of 2026-12-23; [5]), so ask before deciding.
@@ -106,16 +106,16 @@ Typical: not reported for this title; no candidate report was found for any anal
 Study sheet for the job family: [Implementation, technical account and customer success](../../site/prepare.html?job=implementation)
 
 In order of importance:
-- More important: [The recruiter call](../../site/subject.html?id=recruiter) `recruiter`: the location question comes first.
-- More important: [Discovery: what does the customer need?](../../site/subject.html?id=discovery) `discovery`: discovery is in the job title.
-- More important: [Written answers and ticket exercises](../../site/subject.html?id=writing) `writing`: structured requirements and templates.
+- More important: [The recruiter call: tell me about yourself](../../site/subject.html?id=recruiter) `recruiter`: the location question comes first.
+- More important: [Discovery call and mock demo](../../site/subject.html?id=discovery) `discovery`: discovery is in the job title.
+- More important: [Write to a customer: first reply, updates, handover](../../site/subject.html?id=reply) `reply`: structured requirements and templates.
 - More important: [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile`: sources that contradict each other; old and new outputs compared.
 - More important: [Agile basics and writing a user story](../../site/subject.html?id=pm-agile) `pm-agile`: requirements that can be tested, and Jira tickets.
 - More important: [Risk, issues and change control](../../site/subject.html?id=pm-risk) `pm-risk`: open items, workarounds and changes.
-- More important: [Data quality](../../site/subject.html?id=quality) `quality`: data readiness and letter checks.
-- More important: [Onboarding and customer success](../../site/subject.html?id=onboarding) `onboarding`: training and go-live.
-- More important: [Saying no, and feedback to the product team](../../site/subject.html?id=advise) `advise`: feature requests to Product with evidence.
-- More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: plain-language explanations are named.
+- More important: [Data quality and event tracking](../../site/subject.html?id=quality) `quality`: data readiness and letter checks.
+- More important: [Keeping a customer: onboarding, accounts at risk, renewals](../../site/subject.html?id=tam-account) `tam-account`: training and go-live.
+- More important: [Angry customers, and saying no](../../site/subject.html?id=angry) `angry`: feature requests to Product with evidence.
+- More important: [Explain it in plain words, and train a customer](../../site/subject.html?id=explain) `explain`: plain-language explanations are named.
 - More important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: Claude and Copilot daily, and the rule against AI in interviews unless allowed.
 - More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: Jira; Notion, Smartsheet and Miro.
 - More important: [Healthcare data and privacy rules](../../site/subject.html?id=health) `health`: HIPAA and claims data basics.
@@ -124,13 +124,12 @@ In order of importance:
 - More important: [AI tools, proctoring and disclosure in tests](../../site/subject.html?id=oa-ai) `oa-ai`: a gate that can end the application: Machinify may stop considering an applicant who uses AI tools in an interview or assessment without the interviewer's permission (as of 2026-12-01; [6]).
 - More important: [Medicare claims, drug claims and payment checks](../../site/subject.html?id=hc-payment) `hc-payment`: its payment integrity section: DRG and APC audits, coordination of benefits, subrogation and reading an explanation of benefits (EOB), which a 2025 Performant interview asked about ([25]).
 - More important: [Moving data off a legacy system](../../site/subject.html?id=legacy-move) `legacy-move`: discovery for a client migration after a merger, the field map and the proof that nothing was lost; the job is this work.
-- Less important: [Moves, upgrades and table changes](../../site/subject.html?id=db-change) `db-change`: migration plans with a way back.
-- Less important: [Scope, schedule and critical path](../../site/subject.html?id=plan) `plan` and [Stakeholders and status reports](../../site/subject.html?id=pm-people) `pm-people`: go-live dates and updates.
+- Less important: [Database changes: fixes, table changes, releases, upgrades and moves](../../site/subject.html?id=db-change) `db-change`: migration plans with a way back.
+- Less important: [Scope, schedule, critical path and delays](../../site/subject.html?id=plan) `plan` and [Stakeholders, priorities and status reports](../../site/subject.html?id=pm-people) `pm-people`: go-live dates and updates.
 - Less important: [SQL](../../site/subject.html?id=sql) `sql` and [Excel](../../site/subject.html?id=excel) `excel`: not named in the posting; this site's implementation sheet counts SQL tests in 6 of 8 and Excel tests in 4 of 8 implementation analyst loops at other employers (as of 2026-12-23; [21]).
 - Less important: [Related jobs: architect, implementation, integration, delivery](../../site/subject.html?id=rounds-similar) `rounds-similar` and [Analyst interviews: what each employer does](../../site/subject.html?id=rounds-analyst) `rounds-analyst`: how such loops run elsewhere.
 - Less important: [From the offer to your first day](../../site/subject.html?id=hire-checks) `hire-checks`: background, drug, credit and exclusion list checks after an offer.
-- Less important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`, [Why this job, and why them?](../../site/subject.html?id=why) `why`, [Your questions to them](../../site/subject.html?id=questions) `questions`.
-- Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: your titles were in engineering, not analyst roles.
+- Less important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`, [Why this job, why them, and why you?](../../site/subject.html?id=why) `why` and [Your questions at the end, and the follow-up](../../site/subject.html?id=questions) `questions`: your titles were in engineering, not analyst roles.
 - Less important: [Before any online test: the rules, the setup and the pace](../../site/subject.html?id=oa-start) `oa-start`: Machinify runs technical assessments and coding exercises on online platforms (as of 2026-12-01; [6]); none is known for this role.
 - Can skip: none. No source shows a round that leaves a topic out.
 

@@ -15,10 +15,9 @@ window.CARD["confiant-support-engineer"] = {
  "line": "no report covers a Confiant support role, so every step is inferred from the posting: a recruiter screen, a hiring manager from Customer Operations, a practical investigation (a redirect, a HAR file, ad markup), a written update, a product demo or whiteboard, perhaps a talk with Security (inferred); engineering reports give about four weeks to six months, with no offer in any of them [candidate reports only].",
  "risk": "ad operations or ad tech experience is required and missing from your CV: learn how a header-bidding auction and a forced redirect work, practice one HAR walkthrough in Chrome DevTools, and say plainly that ad tech is new to you.",
  "first": [
-  "adtech",
+  "ind-ad",
   "browser",
-  "proxy-debug",
-  "ind-ad"
+  "proxy-debug"
  ],
  "short": [
   "The evidence is thin. Confiant publishes no interview process and no list of values. The only three reports are Glassdoor snippets for engineering roles, all negative in tone, none for support, and none of the three got an offer. A second search in English and Mandarin found nothing more. Every step and question below is [inferred from JD].",
@@ -90,16 +89,9 @@ window.CARD["confiant-support-engineer"] = {
   {
    "tier": "more",
    "ids": [
-    "adtech"
-   ],
-   "why": "ad tech is required and your biggest gap; it covers the auction, header bidding, VAST and impression counts that differ."
-  },
-  {
-   "tier": "more",
-   "ids": [
     "ind-ad"
    ],
-   "why": "the posting requires ad tech experience and staying current with malvertising and industry trends; this topic gives Confiant's malvertising rate for 2025, a practice answer on a forced redirect, who keeps which fee, and the privacy strings each ad request carries."
+   "why": "ad tech is required and your biggest gap; it covers the auction, header bidding, VAST and impression counts that differ; the posting requires ad tech experience and staying current with malvertising and industry trends; this topic gives Confiant's malvertising rate for 2025, a practice answer on a forced redirect, who keeps which fee, and the privacy strings each ad request carries."
   },
   {
    "tier": "more",
@@ -155,7 +147,7 @@ window.CARD["confiant-support-engineer"] = {
    "ids": [
     "reply"
    ],
-   "why": "a high-volume queue and clear updates during live incidents are required."
+   "why": "a high-volume queue and clear updates during live incidents are required; excellent written communication is required; the written incident update."
   },
   {
    "tier": "more",
@@ -174,14 +166,7 @@ window.CARD["confiant-support-engineer"] = {
   {
    "tier": "more",
    "ids": [
-    "writing"
-   ],
-   "why": "excellent written communication is required; the written incident update."
-  },
-  {
-   "tier": "more",
-   "ids": [
-    "demo"
+    "discovery"
    ],
    "why": "the posting asks for a product demo or whiteboard."
   },
@@ -223,7 +208,7 @@ window.CARD["confiant-support-engineer"] = {
   {
    "tier": "less",
    "ids": [
-    "hire-fit"
+    "why"
    ],
    "why": "a gap is that you have never held a support desk title."
   },

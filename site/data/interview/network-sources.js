@@ -62,7 +62,6 @@ window.INTERVIEW.network = {
       u: "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-troubleshooting.html"
     },
     "alb-rule-action-types": { t: "ALB: Action types for listener rules", u: "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/rule-action-types.html" },
-    "alb-rule-transforms": { t: "ALB: Transforms for listener rules", u: "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/rule-transforms.html" },
     "alb-target-group-health-checks": {
       t: "ALB: Health checks for Application Load Balancer target groups",
       u: "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-health-checks.html"
@@ -92,23 +91,10 @@ window.INTERVIEW.network = {
       u: "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-NetworkFlowMonitor-What-is-NetworkFlowMonitor.html"
     },
     "amazonecr-userguide-vpc-endpoints": { t: "ECR: Amazon ECR interface VPC endpoints (AWS PrivateLink)", u: "https://docs.aws.amazon.com/AmazonECR/latest/userguide/vpc-endpoints.html" },
-    "amazonecs-developerguide-fargate-task-networking": {
-      t: "ECS: Amazon ECS task networking options for Fargate",
-      u: "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/fargate-task-networking.html"
-    },
-    "amazonecs-developerguide-networking-networkmode-bridge": {
-      t: "ECS: Use Docker's virtual network for Amazon ECS Linux tasks",
-      u: "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/networking-networkmode-bridge.html"
-    },
-    "amazonecs-developerguide-networking-networkmode-host": {
-      t: "ECS: Map Amazon ECS container ports to the EC2 instance network interface",
-      u: "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/networking-networkmode-host.html"
-    },
     "amazonecs-developerguide-resource-initialization-error": {
       t: "ECS: Troubleshooting Amazon ECS ResourceInitializationError errors",
       u: "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/resource-initialization-error.html"
     },
-    "amazonecs-developerguide-stopped-task-errors": { t: "ECS: Viewing Amazon ECS stopped task errors", u: "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/stopped-task-errors.html" },
     "amazonecs-developerguide-task-cannot-pull-image": {
       t: "ECS: CannotPullContainer task errors in Amazon ECS",
       u: "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_cannot_pull_image.html"
@@ -189,10 +175,6 @@ window.INTERVIEW.network = {
     "cf-cnames-and-https-requirements": {
       t: "CloudFront: Requirements for using SSL/TLS certificates with CloudFront",
       u: "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/cnames-and-https-requirements.html"
-    },
-    "cf-downloaddistvaluescachebehavior": {
-      t: "CloudFront: Cache behavior settings",
-      u: "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/DownloadDistValuesCacheBehavior.html"
     },
     "cf-downloaddistvaluesorigin": { t: "CloudFront: Origin settings", u: "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/DownloadDistValuesOrigin.html" },
     "cf-expiration": {
@@ -365,26 +347,9 @@ window.INTERVIEW.network = {
     },
     "ec2-using-eni": { t: "EC2: Elastic network interfaces", u: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-eni.html" },
     "ec2-using-instance-addressing": { t: "EC2: Amazon EC2 instance IP addressing", u: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-instance-addressing.html" },
-    "eks-userguide-alb-ingress": {
-      t: "EKS: Route application and HTTP traffic with Application Load Balancers",
-      u: "https://docs.aws.amazon.com/eks/latest/userguide/alb-ingress.html"
-    },
-    "eks-userguide-aws-load-balancer-controller": {
-      t: "EKS: Route internet traffic with AWS Load Balancer Controller",
-      u: "https://docs.aws.amazon.com/eks/latest/userguide/aws-load-balancer-controller.html"
-    },
     "eks-userguide-cni-increase-ip-addresses": {
       t: "EKS: Assign more IP addresses to Amazon EKS nodes with prefixes",
       u: "https://docs.aws.amazon.com/eks/latest/userguide/cni-increase-ip-addresses.html"
-    },
-    "eks-userguide-cni-network-policy": { t: "EKS: Limit Pod traffic with Kubernetes network policies", u: "https://docs.aws.amazon.com/eks/latest/userguide/cni-network-policy.html" },
-    "eks-userguide-cni-network-policy-configure": {
-      t: "EKS: Restrict Pod network traffic with Kubernetes network policies",
-      u: "https://docs.aws.amazon.com/eks/latest/userguide/cni-network-policy-configure.html"
-    },
-    "eks-userguide-network-load-balancing": {
-      t: "EKS: Route TCP and UDP traffic with Network Load Balancers",
-      u: "https://docs.aws.amazon.com/eks/latest/userguide/network-load-balancing.html"
     },
     "eks-userguide-troubleshooting": { t: "EKS: Troubleshoot problems with Amazon EKS clusters and nodes", u: "https://docs.aws.amazon.com/eks/latest/userguide/troubleshooting.html" },
     "elasticbeanstalk-dg-troubleshooting": {
@@ -463,12 +428,7 @@ window.INTERVIEW.network = {
     "man-curl": { t: "curl manual", u: "https://curl.se/docs/manpage.html" },
     "man-curlerr": { t: "curl error codes", u: "https://curl.se/libcurl/c/libcurl-errors.html" },
     "man-dig": { t: "dig and nslookup manual", u: "https://bind9.readthedocs.io/en/latest/manpages.html" },
-    "man-dockerbridge": { t: "Docker: bridge network", u: "https://docs.docker.com/engine/network/drivers/bridge/" },
-    "man-dockerhost": { t: "Docker: host network", u: "https://docs.docker.com/engine/network/drivers/host/" },
-    "man-dockernet": { t: "Docker: networking", u: "https://docs.docker.com/engine/network/" },
     "man-dockerports": { t: "Docker: published ports", u: "https://docs.docker.com/engine/network/port-publishing/" },
-    "man-dockerfw": { t: "Docker: packet filtering and firewalls", u: "https://docs.docker.com/engine/network/packet-filtering-firewalls/" },
-    "man-dockertrouble": { t: "Docker: troubleshooting", u: "https://docs.docker.com/engine/daemon/troubleshoot/" },
     "man-gafaq": { t: "Global Accelerator FAQ", u: "https://aws.amazon.com/global-accelerator/faqs/" },
     "man-getent": { t: "getent manual", u: "https://man7.org/linux/man-pages/man1/getent.1.html" },
     "man-hosts": { t: "hosts file manual", u: "https://man7.org/linux/man-pages/man5/hosts.5.html" },
@@ -482,12 +442,7 @@ window.INTERVIEW.network = {
     "man-iptablesext": { t: "iptables: reject and drop", u: "https://man7.org/linux/man-pages/man8/iptables-extensions.8.html" },
     "man-kbridge": { t: "Linux kernel: how a bridge (switch) works", u: "https://docs.kernel.org/networking/bridge.html" },
     "man-kdebugsvc": { t: "Kubernetes: debug Services", u: "https://kubernetes.io/docs/tasks/debug/debug-application/debug-service/" },
-    "man-kdns": { t: "Kubernetes: names of Services and pods", u: "https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/" },
-    "man-kingress": { t: "Kubernetes: Ingress", u: "https://kubernetes.io/docs/concepts/services-networking/ingress/" },
-    "man-knetpol": { t: "Kubernetes: network policies", u: "https://kubernetes.io/docs/concepts/services-networking/network-policies/" },
-    "man-kpodlife": { t: "Kubernetes: life of a pod", u: "https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/" },
     "man-ksvc": { t: "Kubernetes: Services", u: "https://kubernetes.io/docs/concepts/services-networking/service/" },
-    "man-kubectl": { t: "Kubernetes: debug running pods", u: "https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/" },
     "man-loop": { t: "Amazon: the interview loop", u: "https://atoz.amazon/en-us/jobs/hiring-process/interview-loop" },
     "man-lpguide": { t: "Amazon interview guide", u: "https://www.aboutamazon.com/news/workplace/amazon-interview-guide" },
     "man-mtr": { t: "mtr project page", u: "https://github.com/traviscross/mtr" },
@@ -527,7 +482,6 @@ window.INTERVIEW.network = {
     "man-wifiwin": { t: "Microsoft: fix Wi-Fi connection issues in Windows", u: "https://support.microsoft.com/en-us/windows/experience/connectivity-networking/fix-wi-fi-connection-issues-in-windows" },
     "man-osiwin": { t: "Microsoft: Windows network architecture and the OSI model", u: "https://learn.microsoft.com/en-us/windows-hardware/drivers/network/windows-network-architecture-and-the-osi-model" },
     "rfc-6265": { t: "RFC 6265: cookies", u: "https://www.rfc-editor.org/rfc/rfc6265.html" },
-    "b-idem": { t: "Amazon Builders' Library: making retries safe with idempotent APIs", u: "https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/" },
     "k-stats": { t: "Linux kernel: interface statistics", u: "https://docs.kernel.org/networking/statistics.html" },
     "k-portrange41": { t: "Linux 4.1 kernel documentation: the older local port range, 32768 to 61000", u: "https://github.com/torvalds/linux/blob/v4.1/Documentation/networking/ip-sysctl.txt" },
     "codedeploy-agent-config": { t: "CodeDeploy: agent configuration reference", u: "https://docs.aws.amazon.com/codedeploy/latest/userguide/reference-agent-configuration.html" },
@@ -642,10 +596,6 @@ window.INTERVIEW.network = {
     },
     "r53-resourcerecordtypes": { t: "Route 53: Supported DNS record types", u: "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/ResourceRecordTypes.html" },
     "r53-routing-policy": { t: "Route 53: Choosing a routing policy", u: "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy.html" },
-    "r53-routing-policy-edns0": {
-      t: "Route 53: How Amazon Route 53 uses EDNS0 to estimate the location of a user",
-      u: "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-edns0.html"
-    },
     "r53-routing-policy-geo": { t: "Route 53: Geolocation routing", u: "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-geo.html" },
     "r53-routing-policy-multivalue": { t: "Route 53: Multivalue answer routing", u: "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-multivalue.html" },
     "r53-routing-policy-simple": { t: "Route 53: Simple routing", u: "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-simple.html" },
@@ -752,7 +702,6 @@ window.INTERVIEW.network = {
     "vpc-flow-logs-records-examples": { t: "VPC: Flow log record examples", u: "https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs-records-examples.html" },
     "vpc-infrastructure-security": { t: "VPC: Infrastructure security in Amazon VPC", u: "https://docs.aws.amazon.com/vpc/latest/userguide/infrastructure-security.html" },
     "vpc-metrics-dimensions-nat-gateway": { t: "VPC: NAT gateway metrics and dimensions", u: "https://docs.aws.amazon.com/vpc/latest/userguide/metrics-dimensions-nat-gateway.html" },
-    "vpc-mirroring-what-is-traffic-mirroring": { t: "Traffic Mirroring: What is Traffic Mirroring?", u: "https://docs.aws.amazon.com/vpc/latest/mirroring/what-is-traffic-mirroring.html" },
     "vpc-nacl-rules": { t: "VPC: Network ACL rules", u: "https://docs.aws.amazon.com/vpc/latest/userguide/nacl-rules.html" },
     "vpc-nat-gateway-basics": { t: "VPC: NAT gateway basics", u: "https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-basics.html" },
     "vpc-nat-gateway-nat64-dns64": { t: "VPC: DNS64 and NAT64", u: "https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-nat64-dns64.html" },
@@ -790,7 +739,6 @@ window.INTERVIEW.network = {
       u: "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html"
     },
     "vpc-what-is-amazon-vpc": { t: "VPC: What is Amazon VPC?", u: "https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html" },
-    "vpc-whatsnew": { t: "VPC: Document history", u: "https://docs.aws.amazon.com/vpc/latest/userguide/WhatsNew.html" },
     "vpc-workwithroutetables": { t: "VPC: Manage subnet route tables", u: "https://docs.aws.amazon.com/vpc/latest/userguide/WorkWithRouteTables.html" },
     "vpn-cgw-best-practice": {
       t: "Site-to-Site VPN: Best practices for an AWS Site-to-Site VPN customer gateway device",
@@ -866,6 +814,53 @@ window.INTERVIEW.network = {
     "wp-building-scalable-secure-multi-vpc-network-infrastructure-vpc-peering": {
       t: "AWS whitepaper: VPC peering",
       u: "https://docs.aws.amazon.com/whitepapers/latest/building-scalable-secure-multi-vpc-network-infrastructure/vpc-peering.html"
-    }
+    },
+    c_gtse: { t: "Google Cloud technical solutions engineer: two short replies (Blind, 2021)", u: "https://www.teamblind.com/post/cloud-tse-troubleshooting-questions-vjvmnqsj" },
+    c_nx25: { t: "Nutanix support role, hired (2024, for 2025)", u: "https://www.geeksforgeeks.org/interview-experiences/nutanix-interview-experience-systems-reliability-engineer-2025/" },
+    c_netapp: { t: "NetApp technical support engineer, hired (2020)", u: "https://www.geeksforgeeks.org/interview-experiences/netapp-interview-experience/" },
+    c_tamloop: { t: "AWS technical account manager, hired: the loop (2025)", u: "https://newsletter.bigtechcareers.com/p/the-aws-loop-interview-experience" },
+    c_dep21: { t: "AWS Cloud Support Engineer, Deployment: before a fourth interview at Amazon, with advice from someone who passed a virtual loop (Blind, 2021)", u: "https://www.teamblind.com/post/tips-for-clearing-amz-cloud-support-engineer-deployment-4efdxxdr" },
+    c_ms2: { t: "Microsoft support engineer, web apps (2022)", u: "https://www.geeksforgeeks.org/interview-experiences/microsoft-interview-experience-for-support-engineer-2/" },
+    c_tam22: { t: "AWS technical account manager: how deep the questions go, and what rating yourself does (Blind, 2022)", u: "https://www.teamblind.com/post/aws-sr-tam-loop-technical-questions-depth-s5t5yr41" },
+    "iana-files": { t: "IANA root trust anchors", u: "https://www.iana.org/dnssec/files" },
+    "root-servers-root-servers": { t: "root-servers.org", u: "https://root-servers.org/" },
+    "rfc-editor-rfc5011": { t: "RFC 5011 (trust anchor updates)", u: "https://www.rfc-editor.org/rfc/rfc5011.html" },
+    "rfc-editor-rfc9525": { t: "RFC 9525", u: "https://www.rfc-editor.org/rfc/rfc9525.html" },
+    "developer-strict-transport-security": { t: "MDN: Strict Transport Security", u: "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Strict-Transport-Security" },
+    "requests-advanced": { t: "Requests: advanced", u: "https://requests.readthedocs.io/en/latest/user/advanced/" },
+    "nginx-configuring-https-servers": { t: "nginx: HTTPS servers and certificate chains", u: "https://nginx.org/en/docs/http/configuring_https_servers.html" },
+    "developers-error-526": { t: "error 526", u: "https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-526/" },
+    "developers-cache-responses": { t: "Cloudflare: cache responses", u: "https://developers.cloudflare.com/cache/concepts/cache-responses/" },
+    "developers-default-cache-behavior": { t: "Cloudflare: default cache behavior", u: "https://developers.cloudflare.com/cache/concepts/default-cache-behavior/" },
+    "developers-gathering-information-for-troubleshoo": { t: "Cloudflare: gathering information for troubleshooting sites", u: "https://developers.cloudflare.com/support/troubleshooting/general-troubleshooting/gathering-information-for-troubleshooting-sites/" },
+    "nginx-ngx-http-proxy-module": { t: "nginx documentation: the proxy module (proxy_buffering, proxy_read_timeout)", u: "https://nginx.org/en/docs/http/ngx_http_proxy_module.html" },
+    "aws-programming-errors": { t: "DynamoDB: error codes", u: "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Programming.Errors.html" },
+    "aws-troubleshooting-and-common-mistakes": { t: "AppSync: common mistakes", u: "https://docs.aws.amazon.com/appsync/latest/devguide/troubleshooting-and-common-mistakes.html" },
+    "aws-handle-errors-in-lambda-integration": { t: "API Gateway: Lambda errors", u: "https://docs.aws.amazon.com/apigateway/latest/developerguide/handle-errors-in-lambda-integration.html" },
+    "fastapi-handling-errors": { t: "FastAPI: handling errors", u: "https://fastapi.tiangolo.com/tutorial/handling-errors/" },
+    "aws-routetables": { t: "AWS, route table concepts", u: "https://docs.aws.amazon.com/vpc/latest/userguide/RouteTables.html" },
+    "aws-api-route": { t: "AWS, the Route fields Origin and State", u: "https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_Route.html" },
+    "aws-example-bucket-policies-vpc-endpoint": { t: "AWS, bucket policies for VPC endpoints", u: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-bucket-policies-vpc-endpoint.html" },
+    "aws-pricing": { t: "Amazon VPC pricing", u: "https://aws.amazon.com/vpc/pricing/" },
+    "repost-alb-troubleshoot-503-errors": { t: "AWS re:Post: Troubleshoot 503 errors from an Application Load Balancer", u: "https://repost.aws/knowledge-center/alb-troubleshoot-503-errors" },
+    "aws-target-group-register-targets": { t: "NLB target security groups", u: "https://docs.aws.amazon.com/elasticloadbalancing/latest/network/target-group-register-targets.html" },
+    "raw-ngx-http-request": { t: "nginx source: ngx http request.h", u: "https://raw.githubusercontent.com/nginx/nginx/master/src/http/ngx_http_request.h" },
+    "aws-vpn-static-dynamic": { t: "AWS, static and dynamic routing", u: "https://docs.aws.amazon.com/vpn/latest/s2svpn/vpn-static-dynamic.html" },
+    "aws-tgw-route-tables": { t: "AWS, transit gateway route tables", u: "https://docs.aws.amazon.com/vpc/latest/tgw/tgw-route-tables.html" },
+    "aws-resolver-forwarding-inbound-queries-values": { t: "AWS, inbound endpoint settings", u: "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resolver-forwarding-inbound-queries-values.html" },
+    "youtube-watch": { t: "Video, 5 min: What happens when you type a URL into your browser? (ByteByteGo)", u: "https://www.youtube.com/watch?v=AlkDbnbv7dk" },
+    "youtube-watch-2": { t: "Video, 9 min: DNS 101 Miniseries #3 - How DNS actually works ... walking the tree (LearnCantrill)", u: "https://www.youtube.com/watch?v=xf01fJQsagQ" },
+    "youtube-watch-3": { t: "Video, 44 min: TCP - 12 simple ideas to explain the Transmission Control Protocol (Practical Networking)", u: "https://www.youtube.com/watch?v=JFch3ctY6nE" },
+    "youtube-watch-4": { t: "Video, 6 min: SSL, TLS, HTTPS Explained (ByteByteGo)", u: "https://www.youtube.com/watch?v=j9QmMEWmcfo" },
+    "youtube-watch-5": { t: "Video, 5 min: HTTP Status Codes Explained In 5 Minutes (ByteByteGo)", u: "https://www.youtube.com/watch?v=qmpUfWN7hh4" },
+    "youtube-watch-6": { t: "Video, 9 min: What is Subnetting? - Subnetting Mastery - Part 1 of 7 (Practical Networking)", u: "https://www.youtube.com/watch?v=BWZ-MHIhqjM" },
+    "youtube-watch-7": { t: "Video, 5 min: What is OSI Model | Real World Examples (ByteByteGo)", u: "https://www.youtube.com/watch?v=0y6FtKsg6J4" },
+    "youtube-watch-8": { t: "Video, 14 min: How to Use the dig Command in Linux | DNS Lookup Tutorial (Learn Linux TV)", u: "https://www.youtube.com/watch?v=_6aL4m8aDjc" },
+    "youtube-watch-9": { t: "Video, 9 min: How do I fix Connection refused or Connection timed out errors when connecting to an EC2 instance? (Amazon Web Services)", u: "https://www.youtube.com/watch?v=b1K0CNYxtC0" },
+    "aws-what-happens-when-you-type-a-url-into-your-b": { t: "What happens when you type a URL into your browser?", u: "https://aws.amazon.com/blogs/mobile/what-happens-when-you-type-a-url-into-your-browser/" },
+    "learn-three-way-handshake-via-tcpip": { t: "The three-way handshake via TCP/IP", u: "https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/three-way-handshake-via-tcpip" },
+    "cloudflare-what-happens-in-a-tls-handshake": { t: "What happens in a TLS handshake?", u: "https://www.cloudflare.com/learning/ssl/what-happens-in-a-tls-handshake/" },
+    "developer-status": { t: "HTTP response status codes", u: "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status" },
+    "everything-verbose": { t: "curl: verbose output", u: "https://everything.curl.dev/usingcurl/verbose/" }
   }
 };

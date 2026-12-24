@@ -119,7 +119,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "roles": [
       "bi-ae",
-      "data-ai"
+      "data-ai",
+      "support"
     ],
     "q": "You want every order that is in only one of two systems, whichever side it is missing from. Which join do you start with?",
     "o": [
@@ -140,11 +141,13 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "s": "https://www.postgresql.org/docs/current/queries-table-expressions.html",
     "from": [
-      "bi-ae:ae-rec-04"
+      "bi-ae:ae-rec-04",
+      "infra-bank-2026-12-23:sup-sql-01"
     ],
     "imp": {
       "bi-ae": "more",
-      "data-ai": "more"
+      "data-ai": "more",
+      "support": "more"
     }
   },
   {

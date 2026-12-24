@@ -108,12 +108,12 @@ In order of importance:
 - More important: [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome`: the time-boxed exercise and its debrief.
 - More important: [Read and repair code you did not write](../../site/subject.html?id=code-read) `code-read`: the pull request review screen and older code in the exercise.
 - More important: [After the incident](../../site/subject.html?id=postmortem) `postmortem`: post-incident review, named in the posting.
-- More important: [Discovery: what does the customer need?](../../site/subject.html?id=discovery) `discovery`: agreeing the outcome and success criteria with each customer.
+- More important: [Discovery call and mock demo](../../site/subject.html?id=discovery) `discovery`: agreeing the outcome and success criteria with each customer.
 - More important: [Kubernetes: how it works](../../site/subject.html?id=k8s) `k8s`, [Terraform](../../site/subject.html?id=terraform) `terraform` and [Pipelines: build, test, release](../../site/subject.html?id=pipeline) `pipeline`: Kubernetes, Terraform, Helm and CI/CD are named in the requirements; no reports either way.
 - More important: [OpenTelemetry by hand, sampling and tools by name](../../site/subject.html?id=otel) `otel`: hands-on spans and semantic conventions, Refinery and dynamic sampling, and Honeycomb's boards, triggers and SLOs; the posting names all of it.
-- More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain` and [Written answers and ticket exercises](../../site/subject.html?id=writing) `writing`: working sessions and training for customer teams, and clear documentation and handovers, are named in the posting.
+- More important: [Explain it in plain words, and train a customer](../../site/subject.html?id=explain) `explain` and [Write to a customer: first reply, updates, handover](../../site/subject.html?id=reply) `reply`: working sessions and training for customer teams, and clear documentation and handovers, are named in the posting.
 - Less important: [Walk me through your project](../../site/subject.html?id=project) `project`: the hiring manager talk.
-- Less important: [The hiring manager screen](../../site/subject.html?id=hire-manager) `hire-manager`: one report has talks with managers before the exercise.
+- Less important: [Why this job, why them, and why you?](../../site/subject.html?id=why) `why`: one report has talks with managers before the exercise.
 - Less important: [AI tools, proctoring and disclosure in tests](../../site/subject.html?id=oa-ai) `oa-ai`: a prep site says AI is allowed in the exercise; ask.
 - Less important: [B2B SaaS: seats, usage and outcome prices](../../site/subject.html?id=ind-saas) `ind-saas`: for "why Honeycomb": pricing by events, and why vendors hire forward deployed engineers.
 - Less important: [Forward deployed interviews, round by round](../../site/subject.html?id=rounds-fde) `rounds-fde`: how forward deployed loops usually run elsewhere; Honeycomb's loop for this title is not reported.

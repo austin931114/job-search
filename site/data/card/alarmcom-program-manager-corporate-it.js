@@ -164,9 +164,9 @@ window.CARD["alarmcom-program-manager-corporate-it"] = {
   {
    "tier": "more",
    "ids": [
-    "hire-manager"
+    "why"
    ],
-   "why": "the 2025 Product Manager II loop had a call with the hiring manager, then one with a team member; say why this team and show how you run work."
+   "why": "the 2025 Product Manager II loop had a call with the hiring manager, then one with a team member; say why this team and show how you run work; the move from engineering into program management is the biggest gap; no reports either way on how hard they probe it; one 2023 Product Manager report asked \"why Alarm.com\"; the \"why us\" bullet above gives the company part."
   },
   {
    "tier": "more",
@@ -216,20 +216,6 @@ window.CARD["alarmcom-program-manager-corporate-it"] = {
     "audit-controls"
    ],
    "why": "the posting prefers audited environments (SOX, SOC 2, ISO 27001), and a panel may ask how change control works in an audited company; it covers the IT general controls auditors test: change approval, access reviews and separation of duties."
-  },
-  {
-   "tier": "less",
-   "ids": [
-    "hire-fit"
-   ],
-   "why": "the move from engineering into program management is the biggest gap; no reports either way on how hard they probe it."
-  },
-  {
-   "tier": "less",
-   "ids": [
-    "why"
-   ],
-   "why": "one 2023 Product Manager report asked \"why Alarm.com\"; the \"why us\" bullet above gives the company part."
   },
   {
    "tier": "less",

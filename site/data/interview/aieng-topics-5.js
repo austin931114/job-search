@@ -67,7 +67,7 @@
       why: "The most common question of our second count: 230 of 521 reports ask about a past project, more than anything else [[bank2]]. Infosys went from the documents to the tables, the chunks and how the search was measured [[n_infosys]]. An interviewer writes that most candidates get vague by the second question [[n_redflags]].",
       what: "Tell one project in about a minute: the problem, what you built, one hard choice, a number with its \"before\", and what you would change. Then the real test starts: five to ten short questions, each one level deeper.",
       terms: ["rag", "rag-chunking", "recall-at-k", "eval-set", "fine-tuning"],
-      see: "design#t-ownproject",
+      see: "se#t-manager",
       table: { head: ["They ask", "Weak answer", "Strong answer (made-up numbers)"], rows: [
         ["Why RAG, and not fine-tuning or only a prompt?", "\"RAG is the standard way.\"", "\"The pages change every week, and each answer must show its source.\""],
         ["How did you choose the chunk size?", "\"512 tokens, the default.\"", "\"I tried three sizes on 60 real questions and kept the best recall at 5.\""],

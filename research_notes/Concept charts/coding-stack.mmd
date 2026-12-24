@@ -1,0 +1,8 @@
+flowchart TD
+  accTitle: Find the first bracket that doesn't match
+  accDescr: An open bracket goes on the stack with its position. A closing one must fit the top, which is then taken off. If it doesn't fit or the stack is empty, that is the mistake. What is left at the end was never closed.
+  a([Each bracket]) -->|open| p[Push with position]
+  a -->|close| t{{Fits the top?}}:::key
+  a -->|"end, some left"| n[Never closed]:::bad
+  t -->|yes| o[Take the top off]
+  t -->|"no, or empty"| m[Mistake is here]:::bad

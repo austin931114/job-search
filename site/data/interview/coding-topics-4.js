@@ -400,8 +400,8 @@
       ],
       q: "You get a small repo with five tests, and four fail. How do you work?",
       a: "I run the whole suite before touching anything, and I read each failure's error, not just its name. In my practice repo, two tests failed with the same ValueError from parsing a dollar amount with a comma, so one fix to the shared parser was likely to clear both. I fix that first, rerun, and look again. Next, a month-boundary test failed because the code used less than or equal against the first day of the next month, which counted 1 December in November. The last bug was sneaky: a default argument that is an empty list is created once and shared between calls, so a second call skipped every row. After the first fix, the test that a second run gives the same answer passed anyway, because both calls returned zero. So a green test is not proof. I also run a failing test on its own, since shared state can make results depend on order. I explain each bug in one sentence as I fix it.",
-      short: "I run the whole suite before touching anything and read each error, not just the test names. One cause can fail several tests, so I fix the shared cause first, then one change at a time, rerunning everything. A green test is not proof: in my practice repo, one passed only because both calls returned zero. I also run a failing test alone, since shared state can make results depend on order.",
-      points: ["**Run everything first.** Read each failure's error and line, not only the test name.", "**Shared cause first.** Two tests failed with the same `ValueError`, so one fix to the shared parser came first.", "**One change, rerun all.** Fix one thing at a time, and rerun everything after each change.", "**Green is not proof.** A test passed only because both calls returned zero.", "**Explain each bug.** One sentence per bug as you fix it, such as the shared default list."],
+      short: "I run the whole suite first, and I read each error, not just the test names. One cause can fail several tests, so I fix the shared cause first, then one thing at a time, and rerun everything after each change. I don't trust the green test either: it can pass because both sides are zero. And I run a failing test alone, because shared state can make the result depend on the order.",
+      points: ["**Run everything first.** Read each failure's error and line, not only the test name.", "**Shared cause first.** Two tests with the same error often need one fix.", "**One change, rerun all.** Fix one thing at a time, and rerun everything after each change.", "**Green is not proof.** A test can pass only because both sides are zero.", "**Explain each bug.** One sentence per bug as you fix it."],
       basis: "know",
       s: "c-stripe-swe c-bloomberg c-capone-swe c-salesforce c-capone-swe2 p-amzn-watch mdn-truthy cdt-network",
       terms: ["trace-by-hand", "unit-test"],
@@ -485,7 +485,10 @@
             "No new library, file or setting that the task did not ask for.",
             "No secret, key or personal data in the code or the prompt."
           ] },
-        "Canva's own words: \"This isn't about letting AI do all the work.\" [[canva]] Which employers allow which tools changes often; ask the recruiter before the round, and see the topic Coding with an AI assistant."
+        "Canva's own words: \"This isn't about letting AI do all the work.\" [[canva]] Which employers allow which tools changes often; ask the recruiter before the round, and see the answer on AI rules in 2026.",
+        "**What candidates met.** Four Mistral reports describe a small app that they built with AI tools and then defended [[qb2_mis_vibe qb2_mis_vibe2]], and another Mistral round allowed none. [[qb2_mis_rev]] OpenAI's screen allowed AI on an easy problem. [[c_openai]] At Stripe, the round was less about a finished answer, and more about breaking the work down, steering the model and catching its mistakes. [[c_stripe]] Sierra also asks how you used AI when you walk through your own work. [[sierra]] A prep guide for Google describes a loose task that changes midway. [[qb1_ac_goog]]",
+        "**Practice both ways.** One hour with the tool and one hour without it, on the same kind of task. Read every change out loud: what it does, what you don't trust, and how you will test it.",
+        "**Be ready for:** \"Please change this line now, without the tool.\" So keep only lines that you could change yourself."
       ],
       breaks: [
         "**Pasting the whole task and accepting the result.** You cannot defend code you did not read.",
@@ -502,10 +505,12 @@
           a: "Give the concrete reason: it changed a test, it broke another case, it added a library, or you could not explain it." },
         { q: "The tool has been wrong twice.",
           a: "Stop asking it for that part. Write the small piece yourself, then ask the tool to review it." },
-        { q: "The requirements change halfway.",
-          a: "Say the new requirement back, update or add the test first, then ask for the change." },
+        { q: "The requirements change halfway. Do you ask the tool, or write it yourself?", a: "Say the new requirement back, and update or add the test first. A small, local change I write myself, because explaining it takes longer. For a larger one, I ask for that one piece. Then I run the old tests and the new case." },
         { q: "How do you know the AI's code is right?",
-          a: "Tests you wrote or read, an edge case or two run by hand, and reading the diff line by line." }
+          a: "Tests you wrote or read, an edge case or two run by hand, and reading the diff line by line." },
+        { q: "How much of this did the tool write?", a: "Say it honestly. Then explain any line that they point at." },
+        { q: "Before you run it: what do you expect it to do, and why?", a: "Say the input, the output that you expect, and the one case that would show the code is wrong. One Mistral candidate was asked this. [[qb2_mis_vibe]]" },
+        { q: "It got this part wrong. How did you notice?", a: "Name the check that caught it: a test that failed, a field that the API does not have, or output that did not match your small example. Then say what you changed: the request to the tool, or the code by hand. [[c_stripe]]" }
       ],
       q: "You have 60 minutes and an AI assistant to fix a bug and add a feature in an unfamiliar repo. How do you use the tool?",
       a: "For the first 5 to 10 minutes I generate no code. I read the task, run the tests, and skim the entry point and the files the bug touches, and I say my plan out loud. Then I use the assistant for narrow asks: explain this module, find where the user id is checked, write a test that reproduces this bug. I read every change before I accept it, and I run the tests after each one. If it edits a test to make it pass, or adds code I cannot explain, I reject it and say why. For the feature, I give it the interface I decided on and ask for one function at a time. I watch the clock: one reported candidate ran short of time while the tool was reasoning, so if an answer is slow, I write the small part myself. At the end I walk through the diff and explain each change, because the grade is about my judgment, not the tool's output.",
@@ -513,8 +518,8 @@
       points: ["**Plan before prompting.** First 5 to 10 minutes: read the task, run the tests, skim, say the plan.", "**Narrow asks.** Explain this module, find where the user id is checked, write a failing test.", "**Read and run everything.** Run the tests after each change; reject edits to tests or code you cannot explain.", "**Watch the clock.** If the tool is slow, write the small part yourself.", "**Explain the diff.** Walk through each change at the end: they grade your judgment, not the tool's output."],
       basis: "know",
       s: "canva c-capone-swe2 p-shopify-hello p-ramp-defend angellist elicit elicit-ai",
-      terms: ["agentic-loop", "live-coding"],
-      see: "se#t-aicoding devops#t-ai bi#t-live" },
+      terms: ["agentic-loop", "live-coding", "edge-case"],
+      see: "oa#t-airules incident#t-ai-work bi#t-live" },
     { id: "tests", group: "practical", imp: "more", title: "Tests and edge cases as the follow-up",
       why: "In 5 of 100 reported Python questions: a unit test for the feature you added (Apple) [[c-apple-ai]], an exercise whose second part hid a bug (Coinbase) [[c-coinbase]], and tests in a nested JSON task. [[p-meta-json]] All 6 software engineer postings in our count name tests.",
       what: "When they ask how you would test it, name the cases before the code: normal, empty, one item, ties, boundaries, bad input and very large input. Write the fixed cases as one parametrized test, and compare with a slow version on random input.",

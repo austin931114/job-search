@@ -171,7 +171,7 @@
   },
   {
    "id": "DEV-17",
-   "ref": "",
+   "ref": "web#iam-role",
    "jobs": [
     "devops"
    ],
@@ -465,7 +465,7 @@
   },
   {
    "id": "DEV-43",
-   "ref": "sup-dep-tools",
+   "ref": "devops#image",
    "jobs": [
     "devops"
    ],
@@ -633,7 +633,7 @@
   },
   {
    "id": "DEV-61",
-   "ref": "sup-chd-docker",
+   "ref": "linux#container",
    "jobs": [
     "devops"
    ],
@@ -661,7 +661,7 @@
   },
   {
    "id": "DEV-63",
-   "ref": "se#algo",
+   "ref": "coding#cue",
    "jobs": [
     "devops"
    ],
@@ -717,7 +717,7 @@
   },
   {
    "id": "DEV-67",
-   "ref": "",
+   "ref": "design#appplatform",
    "jobs": [
     "devops"
    ],
@@ -731,7 +731,7 @@
   },
   {
    "id": "DEV-68",
-   "ref": "se#algo",
+   "ref": "coding#cue",
    "jobs": [
     "devops"
    ],
@@ -1165,7 +1165,7 @@
   },
   {
    "id": "SRE-26",
-   "ref": "",
+   "ref": "coding#wordrules",
    "jobs": [
     "devops"
    ],
@@ -1235,7 +1235,7 @@
   },
   {
    "id": "SRE-34",
-   "ref": "",
+   "ref": "coding#robot",
    "jobs": [
     "devops"
    ],
@@ -1589,7 +1589,7 @@
   },
   {
    "id": "SRE-93",
-   "ref": "design#structure",
+   "ref": "coding#solid",
    "jobs": [
     "devops"
    ],
@@ -1790,7 +1790,7 @@
   },
   {
    "id": "TSEA-21",
-   "ref": "support#r-code",
+   "ref": "devops#script",
    "jobs": [
     "support"
    ],
@@ -1894,7 +1894,7 @@
   },
   {
    "id": "TSEC-43",
-   "ref": "se#algo",
+   "ref": "coding#cue",
    "jobs": [
     "aws-support",
     "support"
@@ -2151,7 +2151,7 @@
   },
   {
    "id": "ZH-09",
-   "ref": "",
+   "ref": "coding#wordrules",
    "jobs": [
     "devops"
    ],
@@ -2179,7 +2179,7 @@
   },
   {
    "id": "ZH-14",
-   "ref": "se#algo",
+   "ref": "coding#cue",
    "jobs": [
     "devops"
    ],
@@ -2257,7 +2257,7 @@
     "Design a service that has to run at large scale."
    ]
   },
-  "se#algo": {
+  "coding#cue": {
    "ask": "You get a problem that you have never seen. Talk me through your first minutes.",
    "also": [
     "Solve a data structure problem, and say what it costs.",
@@ -2285,7 +2285,9 @@
    "also": [
     "What do several stages in a Dockerfile give you?",
     "We have a React app. What would its Dockerfile look like?",
-    "What is an image registry?"
+    "What is an image registry?",
+    "What is the difference between CMD and ENTRYPOINT in a Dockerfile?",
+    "What are the exec form and the shell form in a Dockerfile?"
    ]
   },
   "devops#ansible": {
@@ -2351,7 +2353,8 @@
    "ask": "A container stopped. What does exit code 137 tell you, and what doesn't it tell you?",
    "also": [
     "A container starts and stops at once. What do you check?",
-    "Walk me through the life of a container, and name the parts of Docker."
+    "Walk me through the life of a container, and name the parts of Docker.",
+    "Why does a container ignore the stop signal?"
    ]
   },
   "devops#signals": {
@@ -2424,7 +2427,10 @@
    "ask": "Here's a web server's log. Tell me which pages fail most often. Talk while you work.",
    "also": [
     "Here is a log. Write a script that pulls out the facts we need.",
-    "Write code that reads logs or trade data and computes results."
+    "Write code that reads logs or trade data and computes results.",
+    "Here's a log file with a million lines. Which hour had the most errors? Talk me through it.",
+    "Write a small script, and talk while you work.",
+    "Count the errors in this log, hour by hour."
    ]
   },
   "devops#sre-metricsys": {
@@ -2459,7 +2465,8 @@
    "ask": "Explain what a container is to a customer who knows only virtual machines.",
    "also": [
     "In simple words, what does Docker do?",
-    "How is a Kubernetes pod different from a virtual machine?"
+    "How is a Kubernetes pod different from a virtual machine?",
+    "How is a container different from a virtual machine, and how does it work inside?"
    ]
   },
   "web#s3-web": {
@@ -2487,7 +2494,8 @@
    "ask": "A container is running, but the browser can't reach it. What do you check?",
    "also": [
     "What does Docker Compose do, and how does it work?",
-    "How do containers find each other by name?"
+    "How do containers find each other by name?",
+    "What are Docker's bridge, host and none network modes?"
    ]
   },
   "devops#azure": {
@@ -2510,13 +2518,6 @@
     "How do you delete a Git branch, and what is the reflog for?"
    ]
   },
-  "sup-dep-tools": {
-   "ask": "What is the difference between CMD and ENTRYPOINT in a Dockerfile?",
-   "also": [
-    "Why does a container ignore the stop signal?",
-    "What are the exec form and the shell form in a Dockerfile?"
-   ]
-  },
   "devops#jenkins": {
    "ask": "We use Jenkins, and you've used GitHub Actions. How would you get started here?",
    "also": [
@@ -2535,13 +2536,6 @@
    "ask": "How would you write a PowerShell script that safely changes 500 users or 50 servers?",
    "also": [
     "What have you done with PowerShell?"
-   ]
-  },
-  "sup-chd-docker": {
-   "ask": "How is a container different from a virtual machine, and how does it work inside?",
-   "also": [
-    "What are Docker's bridge, host and none network modes?",
-    "Two containers keep stopping. How do you find out why?"
    ]
   },
   "oa#hackerrank": {
@@ -2630,13 +2624,6 @@
     "What does our company do, and who uses it?"
    ]
   },
-  "support#r-code": {
-   "ask": "Here's a log file with a million lines. Which hour had the most errors? Talk me through it.",
-   "also": [
-    "Write a small script, and talk while you work.",
-    "Count the errors in this log, hour by hour."
-   ]
-  },
   "dai-ops": {
    "ask": "A request to an Azure resource is denied. How do you find the cause?",
    "also": [
@@ -2681,66 +2668,34 @@
    "also": [
     "Count each user's sessions in a log that does not fit in memory."
    ]
+  },
+  "design#appplatform": {
+   "ask": "Design a platform where users upload their app, and it scales by itself.",
+   "also": [
+    "Design something like Heroku.",
+    "How do you run code of strangers safely?"
+   ]
+  },
+  "coding#wordrules": {
+   "ask": "Change every word of a sentence by a few rules, and print the new sentence.",
+   "also": [
+    "Move the first letter of each word to its end.",
+    "Rewrite every word of a sentence by a few simple rules."
+   ]
+  },
+  "coding#robot": {
+   "ask": "A robot can only move, turn and clean. How does it clean a whole room that it can't see?",
+   "also": [
+    "Make a cleaning robot cover an unknown room."
+   ]
   }
  },
- "missing": [
-  {
-   "ask": "What is an IAM role, and when do you use one instead of an access key?",
-   "rows": [
-    "DEV-17"
-   ],
-   "jobs": [
-    "devops"
-   ],
-   "why": "No part says in plain words what a role is, who may take it on (the trust policy), and that it gives keys that run out. web#sdk-creds, web#lam-perm, devops#cisecret and chg-iam each use roles for one case only."
-  },
-  {
-   "ask": "Design a platform where users upload their app, and it scales with the load by itself.",
-   "rows": [
-    "DEV-67"
-   ],
-   "jobs": [
-    "devops"
-   ],
-   "why": "No worked design of a platform that runs other people's apps: upload, image build, walls between users, limits, and scaling up and down. devops#rbac and devops#scale cover single pieces."
-  },
-  {
-   "ask": "Rewrite every word of a sentence by a few simple rules.",
-   "rows": [
-    "ZH-09",
-    "SRE-26"
-   ],
-   "jobs": [
-    "devops"
-   ],
-   "why": "No small text task: split a sentence, change each word, join it again, and test odd input. Two reports have it."
-  },
-  {
-   "ask": "A robot can only move, turn and clean. Make it clean the whole unknown room.",
-   "rows": [
-    "SRE-34"
-   ],
-   "jobs": [
-    "devops"
-   ],
-   "why": "coding#bfs searches a grid that is known from the start. No part shows a depth-first search that walks back by itself."
-  },
-  {
-   "ask": "Which design patterns have you used, and when would you use a Factory?",
-   "rows": [
-    "SRE-93"
-   ],
-   "jobs": [
-    "devops"
-   ],
-   "why": "design#structure answers the first half of this row. No part explains a named pattern such as Factory; web#code-cs stops at inheritance and polymorphism."
-  }
- ],
+ "missing": [],
  "dupes": [
   {
    "refs": [
     "devops#apply",
-    "sup-dep-core"
+    "devops#apply"
    ],
    "why": "Both ask what is true after a Terraform apply that stops halfway, and how you go on."
   },
@@ -2761,42 +2716,42 @@
   {
    "refs": [
     "devops#git",
-    "web#code-git"
+    "devops#git"
    ],
    "why": "Both answer how to take a bad commit out of main with git revert."
   },
   {
    "refs": [
     "devops#git",
-    "sup-dep-tools"
+    "devops#image"
    ],
    "why": "Both teach git revert next to git reset for a change that others already have."
   },
   {
    "refs": [
     "devops#image",
-    "sup-dep-tools"
+    "devops#image"
    ],
    "why": "Both teach the order of the steps in a Dockerfile, so that the cache is used."
   },
   {
    "refs": [
     "devops#dnet",
-    "network#docker"
+    "devops#dnet"
    ],
    "why": "Both answer why nobody outside can open an app that runs in a container."
   },
   {
    "refs": [
     "devops#svc",
-    "network#k8s"
+    "devops#svc"
    ],
    "why": "Both follow a request to healthy pods: Service, endpoints, labels, then the entry from outside."
   },
   {
    "refs": [
     "network#5xx",
-    "sup-dep-elb"
+    "network#5xx"
    ],
    "why": "Both explain what 502, 503 and 504 from an AWS load balancer mean."
   },
@@ -2810,7 +2765,7 @@
   {
    "refs": [
     "linux#container",
-    "sup-chd-docker"
+    "linux#container"
    ],
    "why": "Both explain a container next to a virtual machine, with namespaces and cgroups."
   },
@@ -2824,14 +2779,14 @@
   {
    "refs": [
     "sup-dep-eks",
-    "dev-k8s"
+    "sup-dep-eks"
    ],
    "why": "Both teach how to read the states of a pod that does not run."
   },
   {
    "refs": [
     "devops#dexit",
-    "dev-docker"
+    "devops#dexit"
    ],
    "why": "Both teach the exit codes of a stopped container, with 137 first."
   },
@@ -2852,35 +2807,35 @@
   {
    "refs": [
     "web#sdk-creds",
-    "sup-ch-iam-app"
+    "web#iam"
    ],
    "why": "Both explain why the SDK uses other credentials than you expect."
   },
   {
    "refs": [
-    "linux#textlogs",
-    "web#code-logs"
+    "sup-scripts",
+    "sup-scripts"
    ],
    "why": "Both answer what to do first with a log of a million lines or more."
   },
   {
    "refs": [
-    "web#code-logs",
-    "support#t-count"
+    "sup-scripts",
+    "sup-scripts"
    ],
    "why": "Both count the status codes of an access log, then look at what the errors share."
   },
   {
    "refs": [
     "sup-scripts",
-    "support#r-code"
+    "devops#script"
    ],
    "why": "Both count the errors of a large log with awk, sort and uniq, then in Python."
   },
   {
    "refs": [
-    "devops#coding",
-    "se#algo"
+    "coding#cue",
+    "coding#cue"
    ],
    "why": "Both answer how to start on a task that you have never seen."
   }

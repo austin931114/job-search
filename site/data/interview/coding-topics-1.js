@@ -62,8 +62,8 @@
         { q: "A new employee has no sales yet. Are they in the share?",
           a: "Not with an inner join: West still counted 2 people. With a `LEFT JOIN` and `COALESCE(this_yr, 0)` they count as missing target, and West fell from 0.5 to 0.33 (tested). Ask which one the business means." },
         { q: "Find the values that user 7 owns and nobody else owns.",
-          a: "`GROUP BY value HAVING COUNT(DISTINCT owner_id) = 1 AND MIN(owner_id) = 7`. A `NOT EXISTS` for another owner gives the same rows, a and d on the example (tested)." }
-      ],
+          a: "`GROUP BY value HAVING COUNT(DISTINCT owner_id) = 1 AND MIN(owner_id) = 7`. A `NOT EXISTS` for another owner gives the same rows, a and d on the example (tested)." },
+        { q: "Here is a table of loan applications. How would you find the approval rate by channel for each month?", a: "First say the output: one row for each channel and month, with the number of applications, the number approved and the rate. Then ask two things: can one application appear twice, for example after it was sent again, and does approved mean the first or the final decision? The rate is `avg(case when status = 'approved' then 1.0 else 0.0 end)`, grouped by channel and month. Then compare the row count with the raw table, and trace two or three applications by hand. If you join a table of channel names, check that the join does not repeat applications." }, { q: "Why not average the growth of the departments?", a: "Because a small department would count as much as a big one. A team that goes from 1 to 2 grew 100 percent, but it hardly moves the company. So I add up both years first and divide the totals." }],
       q: "Find the departments where more than half of the employees met their sales target, but whose sales growth is below the company's growth.",
       a: "First I fix the grain. Targets are per employee, so I total sales to one row per employee before I join anything; otherwise an employee with several sales rows counts several times. In that same pass I use CASE inside SUM to get this year's and last year's sales as two columns. Then I group by department. More than half met target is the average of a one-or-zero flag, so AVG of CASE WHEN this year is at least the target goes in HAVING, compared with 0.5. Growth is total this year over total last year, minus one, with a decimal so integer division cannot round it to zero. The company number is a scalar subquery over the same per-employee totals. Company growth means total over total, not the average of the department rates: on my sample those were 8.78% and 8.60%. Last, I check one department by hand.",
       short: "First I fix the grain: one row per employee, with this year's and last year's sales as two `CASE` sums in one pass. Then I group by department and filter in `HAVING`: the average of a one-or-zero met-target flag over 0.5, and growth below the company's, from a scalar subquery. Growth is total over total, with a decimal so integer division cannot round it to zero. Company growth is never the average of department rates.",
@@ -127,7 +127,7 @@
       q: "Table a has the keys 1, 1, 2 and NULL. Table b has 1, 2, 2, 3 and NULL. How many rows do the inner, left, right and full joins return?",
       a: "I count per key value. Key 1 is twice in a and once in b, so two times one is two rows. Key 2 is once in a and twice in b, two more rows. Key 3 is only in b. NULL never equals anything, not even another NULL, so the two NULL rows never match. The inner join is 4. A left join keeps every row of a at least once, so it adds a's unmatched NULL row: 5. A right join adds b's unmatched 3 and NULL: 6. A full join adds all three unmatched rows: 7. I ran it to be sure, and those are the counts. The habit behind it: before any join I check whether the key is unique on each side, because a repeated key multiplies the rows and every sum after it.",
       short: "Inner 4, left 5, right 6, full 7. Per key, rows multiply: key 1 gives 2 times 1, key 2 gives 1 times 2, and NULL never equals anything, not even NULL, so the inner join is 4. Each outer join adds back its unmatched rows: a's NULL for the left, b's 3 and NULL for the right, all three for the full. Before any join, I check whether a key repeats.",
-      points: ["**The four counts.** Inner 4, left 5, right 6, full 7.", "**Rows multiply per key.** Left rows times right rows: key 1 gives 2, key 2 gives 2.", "**NULL never matches.** Comparing with NULL is never true, so both NULL rows stay unmatched.", "**Outer joins add back.** Left adds a's NULL; right adds b's 3 and NULL; full adds all three.", "**Check the key first.** A repeated key multiplies the rows and every sum after the join."],
+      points: ["**The four counts.** Inner 4, left 5, right 6, full 7.", "**Rows multiply per key.** Left rows times right rows: key 1 gives 2, key 2 gives 2. So an inner join returns between none and all pairs.", "**NULL never matches.** Comparing with NULL is never true, so both NULL rows stay unmatched.", "**Outer joins add back.** Left adds a's NULL; right adds b's 3 and NULL; full adds all three.", "**Check the key first.** A repeated key multiplies the rows and every sum after the join."],
       basis: "know",
       s: "c-amzn-bie-b c-homedepot pg-join",
       terms: ["join-fan-out", "inner-join", "left-join", "full-outer-join", "composite-key", "sql-anti-join"],
@@ -265,80 +265,6 @@
       see: "db#t-window",
       deep: [
         "**Top N per group with ties.** `DENSE_RANK() <= 3` can return more than 3 rows per group. `ROW_NUMBER() <= 3` returns at most 3, and when a tie crosses the cut, which tied row stays is not fixed unless you add a tie-breaker. Say which one you chose and why."
-      ] },
-    { id: "latest", group: "sql", imp: "more", title: "The latest row per key, and a cheap upsert",
-      why: "In 7 of 87 reported SQL questions: each customer's most recent loan (Remitly) [[p-remitly]], who follows whom now, from a log of follow and unfollow events (Meta) [[p-prachub-de3]], and duplicate rows (Coinbase). [[p-iq-coinbase]] Only one asks about a cheap upsert.",
-      what: "Number each key's rows with ROW_NUMBER, newest first, with a tie-breaker, and keep row 1. Do the same to a new batch before a MERGE: a key that appears twice makes the MERGE fail, load the key twice or keep the wrong row, depending on the engine.",
-      more: [
-        { title: "Latest loan per customer (tested)",
-          code: [
-            "SELECT customer_id, loan_id",
-            "FROM (",
-            "  SELECT l.*, ROW_NUMBER() OVER (",
-            "           PARTITION BY customer_id",
-            "           ORDER BY opened_at DESC, loan_id DESC) AS rn   -- loan_id breaks ties",
-            "  FROM loans l",
-            ") x",
-            "WHERE rn = 1;",
-            "",
-            "-- PostgreSQL and DuckDB only, same result:",
-            "SELECT DISTINCT ON (customer_id) customer_id, loan_id",
-            "FROM loans ORDER BY customer_id, opened_at DESC, loan_id DESC;"
-          ].join("\n"),
-          note: "Customer 8 opened loans 3 and 4 on the same day. Both queries return loan 4 for that customer (tested in PostgreSQL 16 and DuckDB 2.0.1; SQLite has no `DISTINCT ON`, and the first query gave the same there). A join to `MAX(opened_at)` per customer returned both 3 and 4 (tested)." },
-        { title: "A cheap upsert in PostgreSQL: one row per key, newer rows only (tested)",
-          code: [
-            "MERGE INTO dim d",
-            "USING (",
-            "  SELECT id, city, updated_at",
-            "  FROM (SELECT b.*, ROW_NUMBER() OVER (PARTITION BY id ORDER BY updated_at DESC) AS rn",
-            "        FROM batch b) x",
-            "  WHERE rn = 1",
-            ") s ON s.id = d.id",
-            "WHEN MATCHED AND s.updated_at > d.updated_at THEN",
-            "  UPDATE SET city = s.city, updated_at = s.updated_at",
-            "WHEN NOT MATCHED THEN",
-            "  INSERT (id, city, updated_at) VALUES (s.id, s.city, s.updated_at);"
-          ].join("\n"),
-          note: "The batch had two rows for id 1. Run on the raw batch, PostgreSQL 16 stopped with \"MERGE command cannot affect row a second time\" (tested). Its manual says the join must give at most one source row for each target row. [[pg-merge]] Snowflake returns an error in the same case by default, and suggests grouping the source. [[sf-merge]] DuckDB 2.0.1 raised no error and kept the older of the two rows (tested), although its manual says this MERGE should fail. [[duck-merge]] SQLite has no MERGE; `INSERT ... ON CONFLICT (id) DO UPDATE ... WHERE excluded.updated_at > dim.updated_at` gave the same 3 rows (tested)." },
-        [
-          "**Why it is cheap.** It touches only the keys in the batch. Dedup the batch, match on the key, and update only when the incoming row is newer.",
-          "**History instead of overwrite.** For a type 2 slowly changing dimension, close the current row and insert a new one; see the topic Keeping history when a value changes."
-        ]
-      ],
-      breaks: [
-        "**Ordering by the date only.** Two rows on the same date come back in any order, so the answer can change between runs.",
-        "**MERGE straight from the raw batch.** One key twice in the source, when that key is already in the target, is an error in PostgreSQL and, by default, in Snowflake. A new key is inserted twice, unless a primary key stops the second copy (tested in PostgreSQL). [[sf-merge]]",
-        "**Updating every matched row.** A late, older row then overwrites newer data. Compare the timestamps.",
-        "**`SELECT DISTINCT` to remove duplicates.** It only removes rows that are identical in every column."
-      ],
-      checks: [
-        "**Upsert:** insert a row if its key is new, update it if the key exists.",
-        "**Tie-breaker:** a second sort column, such as an id, so the order is always the same.",
-        "**`DISTINCT ON`:** a PostgreSQL extension, also in DuckDB, that keeps the first row of each group in the `ORDER BY` order. [[pg-select]]"
-      ],
-      next: [
-        { q: "Delete duplicate transactions, keeping the smallest id for each customer, date and amount.",
-          a: "`DELETE FROM tx WHERE id IN (SELECT id FROM (SELECT id, ROW_NUMBER() OVER (PARTITION BY customer_id, day, amount ORDER BY id) AS rn FROM tx) x WHERE rn > 1)`. On six rows it kept ids 1, 3 and 4 (tested in PostgreSQL). Run the inner `SELECT` first and count what will go." },
-        { q: "Count the active follows from a log of follow and unfollow events.",
-          a: "Keep each follower and followee pair's latest event with `ROW_NUMBER`, then count the pairs whose latest action is follow. The example has 3 (tested)." },
-        { q: "The batch has two rows for one key. What does your MERGE do?",
-          a: "If that key is already in the target, PostgreSQL stops with an error, which is the safe outcome (tested). A new key is inserted twice, or stopped by the primary key, and DuckDB 2.0.1 kept one of the two rows with no error (tested). So dedup the batch first with a rule you can state, such as the latest `updated_at` wins." },
-        { q: "A late row arrives that is older than the one you have.",
-          a: "`WHEN MATCHED AND s.updated_at > d.updated_at` skips it. Without that guard, the old value would overwrite the new one." }
-      ],
-      q: "Return each customer's most recent loan. Two loans can share an open date.",
-      a: "I number each customer's loans with ROW_NUMBER, partitioned by customer and ordered by open date from newest to oldest, then by loan id from highest to lowest as a tie-breaker, and keep row number 1. The tie-breaker matters: without it, two loans on the same date come back in any order, and the answer can change from one run to the next. The other common answer, a join to the maximum open date per customer, returns both tied loans; on my sample, customer 8 came back twice. That might be what they want, so I ask. In PostgreSQL, DISTINCT ON with the same order is a shorter way to write it. The same pattern answers the current follows from a log of follow and unfollow events: keep each pair's latest event, then count the ones whose action is follow.",
-      short: "I number each customer's loans with `ROW_NUMBER`, newest open date first and the loan id as a tie-breaker, and keep row 1. Without the tie-breaker, two loans on one date come back in any order, so the answer can change between runs. A join to each customer's latest date returns both tied loans, which may be what they want, so I ask. In PostgreSQL, `DISTINCT ON` with the same order is shorter.",
-      points: ["**`ROW_NUMBER`, keep row 1.** Partition by customer, newest open date first.", "**Tie-breaker.** Order by loan id too, so two loans on one date always come back the same way.", "**Max date join.** It returns both tied loans; ask whether that is wanted.", "**`DISTINCT ON`.** A shorter PostgreSQL way with the same order.", "**Same pattern.** Current follows: keep each pair's latest event, then count those whose action is follow."],
-      basis: "know",
-      s: "p-remitly p-prachub-de3 p-iq-coinbase pg-merge sf-merge pg-window",
-      terms: ["upsert", "snowflake-nondeterministic-merge", "scd-type-2", "window-function", "sql-qualify"],
-      see: "bi#t-incremental bi#t-scd",
-      deep: [
-        "**`QUALIFY` in a warehouse.** Snowflake, BigQuery, DuckDB and Spark SQL from 4.2 filter on a window result directly: `QUALIFY ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY opened_at DESC, loan_id DESC) = 1` returned loans 2, 4 and 5 in DuckDB 2.0.1, and PostgreSQL 16 and SQLite rejected it (tested). [[sf-qualify]] [[spark-select]] Use the subquery when you do not know the engine.",
-        "**Two rows that MERGE would change.** PostgreSQL's manual says a later attempt to change a row already changed by the same MERGE causes an error, and that you should make the join give at most one candidate row per target row. [[pg-merge]]",
-        "**Insert and delete in one statement.** A MERGE can also delete with `WHEN MATCHED AND ... THEN DELETE`, which is how a cumulative table can drop closed accounts in the same pass. [[pg-merge]]"
       ] },
     { id: "speed", group: "sql", imp: "more", title: "Speed follow-ups: one pass, CTEs and correlated subqueries",
       why: "Making a query faster is in 7 of 87 reported SQL questions, and CTEs or subqueries in 6, among them at Meta [[p-prachub-de2]], Visa [[c-visa]] and Amazon. [[c-amzn-de]] The topics on databases teach plans and indexes, and those on BI teach warehouse cost.",

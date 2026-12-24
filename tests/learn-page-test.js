@@ -400,7 +400,9 @@ const four = topics.filter((id) => A.topic(id).core.length === 5 && A.topic(id).
   same('the deep dive is for one question: the next one opens as a quick review', [one.at('[data-depth][aria-pressed="true"]'), one.key('ArrowRight').at('[data-depth][aria-pressed="true"]')], ['Deep dive', 'Quick review']);
   const deepPlan = Object.assign({}, t.local, { 'prepSite.v1': JSON.stringify(Object.assign(JSON.parse(t.local['prepSite.v1']), { studyMode: 'deep' })) });
   same('the choice on My plan counts for every question, and an address can ask for another mode', [goto('learn.html?topic=dns&role=support', deepPlan).key('ArrowRight').key('ArrowRight').at('[data-depth][aria-pressed="true"]'), goto('learn.html?topic=dns&depth=quick&role=support', deepPlan).key('ArrowRight').at('[data-depth][aria-pressed="true"]')], ['Deep dive', 'Quick review']);
-  const code = goto('learn.html?q=' + encodeURIComponent('coding#spring') + '&role=support').click('[data-depth="deep"]').click('[data-act]').box.querySelector('.deep pre');
+  const spring = goto('learn.html?q=' + encodeURIComponent('coding#spring') + '&role=support').click('[data-depth="deep"]').click('[data-act]').box;
+  spring.querySelectorAll('details[data-fill]').forEach((e) => { e.open = true; });
+  const code = spring.querySelector('pre');
   same('code is drawn line by line, and no word in it gets an explanation', [code && code.getAttribute('data-nogloss'), code && code.querySelectorAll('.ln').length > 5], ['', true]);
   const more = goto('learn.html?q=sup-dep-basics&role=support').click('[data-depth="deep"]').click('[data-act]');
   more.box.querySelectorAll('details[data-fill]').forEach((e) => { e.open = true; });

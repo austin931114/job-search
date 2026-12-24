@@ -170,39 +170,5 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "from": [
       "support-deploy:dtr-05"
     ]
-  },
-  {
-    "id": "dtr-06",
-    "t": "deploytrouble",
-    "topics": [
-      "deploytrouble"
-    ],
-    "roles": [
-      "support"
-    ],
-    "imp": {
-      "support": "more"
-    },
-    "q": "A CI job running `terraform apply` was killed by a timeout. What do you do before running apply again?",
-    "o": [
-      "Make sure no run is active, release a leftover lock, and check a new plan",
-      "Delete the state file, initialize the backend again, and start with an empty state",
-      "Turn off locking with `-lock=false` for this run, and leave the old lock in place",
-      "Nothing, because Terraform resumes the killed run where it stopped"
-    ],
-    "a": [
-      0
-    ],
-    "e": "A killed run can leave the state lock held, and objects created in the cloud but not saved in state. `terraform force-unlock` releases the lock. Plan shows what Terraform believes is missing. If it wants to create something that already exists, import it.",
-    "w": [
-      "",
-      "Without state, Terraform tries to create everything again.",
-      "Turning off locking invites two runs to corrupt state.",
-      "Terraform has no resume. The next run starts from the state as saved."
-    ],
-    "s": "https://developer.hashicorp.com/terraform/language/state/locking",
-    "from": [
-      "support-deploy:dtr-06"
-    ]
   }
 ]);

@@ -35,7 +35,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   ],
   "s": "https://www.gnu.org/software/coreutils/manual/html_node/uniq-invocation.html",
   "from": [
-   "support-reports:scr-01"
+   "support-reports:scr-01",
+   "linux-interview:lin-48"
   ]
  },
  {
@@ -135,7 +136,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "a": [
    0
   ],
-  "e": "By default, a pipeline ends with the status of its last command. `gzip` compressed what it got, so the result was 0. Put `set -o pipefail` at the top of a `bash` script: then the pipeline fails if any command in it fails. Plain `sh` on Ubuntu 24.04 and older doesn't know this setting. Check the size of the file as well, because a status of 0 is no proof of a good backup.",
+  "e": "By default, a pipeline ends with the status of its last command. `gzip` compressed what it got, so the result was 0. Put `set -o pipefail` at the top of a `bash` script: then the pipeline fails if any command in it fails. Plain `sh` on Ubuntu 24.04 and older doesn't know this setting. Check the size of the file as well, because a status of 0 is no proof of a good backup. `set -e` alone does not help, because the pipeline counts as a success. The best test of a backup is still to restore it.",
   "w": [
    "",
    "It does report a failure in its exit status. The pipe hides that status.",
@@ -144,7 +145,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   ],
   "s": "https://www.gnu.org/software/bash/manual/html_node/Pipelines.html",
   "from": [
-   "support-reports:scr-04"
+   "support-reports:scr-04",
+   "exam-course-2026-12-23:xlin-09"
   ]
  },
  {
@@ -1095,7 +1097,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "a": [
    0
   ],
-  "e": "`flock -n` takes the lock or fails at once (exit code 1 by default) instead of waiting. Without it, cron starts another copy every 5 minutes, and two cleanups may work on the same files. `*/5` in the first field means every 5 minutes. cron mails a job's output to its owner, or to `MAILTO`, so send the output to a log file if nobody reads that mail.",
+  "e": "`flock -n` takes the lock or fails at once (exit code 1 by default) instead of waiting. Without it, cron starts another copy every 5 minutes, and two cleanups may work on the same files. `*/5` in the first field means every 5 minutes. cron mails a job's output to its owner, or to `MAILTO`, so send the output to a log file if nobody reads that mail. Then also ask why the job became slow.",
   "w": [
    "",
    "That is `flock` without `-n`: it waits. The runs would pile up one behind the other.",
@@ -1104,7 +1106,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   ],
   "s": "https://man7.org/linux/man-pages/man1/flock.1.html",
   "from": [
-   "support-infra-2026-12-23:scr-30"
+   "support-infra-2026-12-23:scr-30",
+   "linux-interview:lin-56"
   ]
  },
  {

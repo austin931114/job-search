@@ -165,7 +165,6 @@ window.INTERVIEW = window.INTERVIEW || {};
       aws_er: { g: INT, t: "AWS Entity Resolution: matching records", u: AWS + "entityresolution/latest/userguide/what-is-service.html" },
 
       anth_agents: { g: AIS, t: "Anthropic: building effective agents", u: "https://www.anthropic.com/research/building-effective-agents" },
-      anth_multi: { g: AIS, t: "Anthropic: how we built our multi-agent research system", u: "https://www.anthropic.com/research/multi-agent-research-system" },
       anth_evals: { g: AIS, t: "Anthropic: evaluations for AI agents", u: "https://www.anthropic.com/research/demystifying-evals-for-ai-agents" },
       ctx_retrieval: { g: AIS, t: "Anthropic: contextual retrieval", u: "https://www.anthropic.com/research/contextual-retrieval" },
       openai_evals: { g: AIS, t: "OpenAI: evaluation best practices", u: "https://developers.openai.com/api/docs/guides/evaluation-best-practices" },
@@ -181,9 +180,6 @@ window.INTERVIEW = window.INTERVIEW || {};
       claude_think: { g: AIS, t: "Claude: what thinking costs", u: "https://platform.claude.com/docs/en/build-with-claude/thinking/pricing" },
       claude_batch: { g: AIS, t: "Claude: batch processing", u: "https://platform.claude.com/docs/en/build-with-claude/batch-processing" },
       claude_rl: { g: AIS, t: "Claude: rate limits", u: "https://platform.claude.com/docs/en/api/rate-limits" },
-      claude_tools: { g: AIS, t: "Claude: tool use", u: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview" },
-      mcp: { g: AIS, t: "Model Context Protocol: introduction", u: "https://modelcontextprotocol.io/docs/getting-started/intro" },
-      mcp_auth: { g: AIS, t: "Model Context Protocol: signing in", u: "https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization" },
       llm01: { g: AIS, t: "OWASP LLM01: prompt injection", u: "https://genai.owasp.org/llmrisk/llm01-prompt-injection/" },
       llm06: { g: AIS, t: "OWASP LLM06: excessive agency", u: "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/" },
       llm08: { g: AIS, t: "OWASP LLM08: vector and embedding weaknesses", u: "https://genai.owasp.org/llmrisk/llm082025-vector-and-embedding-weaknesses/" },
@@ -216,13 +212,10 @@ window.INTERVIEW = window.INTERVIEW || {};
 
       aws_avail: { g: ARC, t: "AWS: availability in numbers", u: AWS + "wellarchitected/latest/framework/rel-availability-and-recovery-objectives.html" },
       aws_dr: { g: ARC, t: "AWS: recovery strategies", u: AWS + "wellarchitected/latest/framework/rel13-bp02.html" },
-      aws_drobj: { g: ARC, t: "AWS: recovery targets", u: AWS + "wellarchitected/latest/framework/rel13-bp01.html" },
       aws_static: { g: ARC, t: "AWS: static stability", u: AWS + "wellarchitected/latest/framework/rel11-bp05.html" },
       asg_target: { g: ARC, t: "AWS: scaling to a target", u: AWS + "autoscaling/ec2/userguide/as-scaling-target-tracking.html" },
       elb: { g: ARC, t: "AWS: how load balancing works", u: AWS + "elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html" },
-      rds_multiaz: { g: ARC, t: "Amazon RDS: a standby in a second zone", u: "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZSingleStandby.html" },
       rds_failover: { g: ARC, t: "Amazon RDS: failover", u: AWS + "AmazonRDS/latest/UserGuide/Concepts.MultiAZ.Failover.html" },
-      rds_pitr: { g: ARC, t: "Amazon RDS: back to a point in time", u: AWS + "AmazonRDS/latest/UserGuide/USER_PIT.html" },
       rds_replica: { g: ARC, t: "Amazon RDS: read replicas", u: AWS + "AmazonRDS/latest/UserGuide/USER_ReadRepl.html" },
       gcp_map: { g: ARC, t: "Google Cloud: the same service at AWS and Azure", u: "https://docs.cloud.google.com/docs/get-started/aws-azure-gcp-service-comparison" },
       cloudfront: { g: ARC, t: "Amazon CloudFront: introduction", u: AWS + "AmazonCloudFront/latest/DeveloperGuide/Introduction.html" },
@@ -285,7 +278,6 @@ window.INTERVIEW = window.INTERVIEW || {};
       qb3_prep_se: { g: PPL, t: "Prepfully: questions that candidates say solutions engineers were asked (prep site)", u: "https://prepfully.com/interview-questions/r/solutions-engineer" },
       qb3_prep_sa: { g: PPL, t: "Prepfully: questions that candidates say solutions architects were asked (prep site)", u: "https://prepfully.com/interview-questions/r/solutions-architect" },
       qb3_aced_gfde: { g: PPL, t: "aced.io: guide to the Google forward deployed engineer interview (prep site)", u: "https://www.aced.io/guides/google-forward-deployed-engineer-interview" },
-      qb3_gitlab_peer: { g: EMP, t: "GitLab: instructions for the technical peer interview of solutions architects", u: "https://gitlab-com.gitlab.io/customer-success/solutions-architecture/sa-candidate-experience/peer_instructions/" },
       qb3_attn: { g: AIS, t: "Vaswani and others: Attention Is All You Need (the transformer paper, 2017)", u: "https://arxiv.org/abs/1706.03762" },
       qb3_paged: { g: AIS, t: "Kwon and others: memory for LLM serving with PagedAttention (the vLLM paper, 2023)", u: "https://arxiv.org/abs/2309.06180" },
       qb3_hfcache: { g: AIS, t: "Hugging Face Transformers: how the KV cache works", u: "https://huggingface.co/docs/transformers/en/cache_explanation" },
@@ -297,8 +289,6 @@ window.INTERVIEW = window.INTERVIEW || {};
       qb3_mlflow: { g: AIS, t: "MLflow: Model Registry", u: "https://mlflow.org/docs/latest/ml/model-registry/" },
       qb3_monitor: { g: AIS, t: "Amazon SageMaker: Model Monitor", u: AWS + "sagemaker/latest/dg/model-monitor.html" },
       qb3_deprec: { g: AIS, t: "Claude: model deprecations and retirements", u: "https://platform.claude.com/docs/en/about-claude/model-deprecations" },
-      qb3_gitlabduo: { g: AIS, t: "GitLab: Duo Agent Platform", u: "https://docs.gitlab.com/user/duo_agent_platform/" },
-      qb3_gitlabfix: { g: AIS, t: "GitLab: the Fix CI/CD Pipeline flow, whose fix comes as suggestions or a merge request that you review", u: "https://docs.gitlab.com/ci/pipelines/fix_pipeline/" },
       qb3_ratelim: { g: INT, t: "Stripe engineering: scaling your API with rate limiters (2017)", u: "https://stripe.com/blog/rate-limiters" },
       qb3_hold: { g: INT, t: "Stripe: place a hold on a card (authorize now, capture later)", u: "https://docs.stripe.com/payments/place-a-hold-on-a-payment-method" },
       qb3_cardflow: { g: INT, t: "Stripe: how card authorization and settlement work", u: "https://stripe.com/resources/more/credit-card-payment-authorization-and-transaction-settlement-process" },
@@ -319,7 +309,6 @@ window.INTERVIEW = window.INTERVIEW || {};
       qb3_dbxarch: { g: ARC, t: "Databricks: high-level architecture, and what runs in your account", u: "https://docs.databricks.com/aws/en/getting-started/high-level-architecture" },
       qb3_fabric: { g: ARC, t: "Microsoft Fabric: overview", u: "https://learn.microsoft.com/en-us/fabric/fundamentals/microsoft-fabric-overview" },
       qb3_helm: { g: ARC, t: "Helm: the helm upgrade command", u: "https://helm.sh/docs/helm/helm_upgrade/" },
-      qb3_pricing: { g: AIS, t: "Claude: pricing, with the two Haiku 5.5 prices by prompt length", u: "https://platform.claude.com/docs/en/about-claude/pricing" },
       // Added in the second fix round of 2026-12-23. Each page was opened and checked that day.
       qb6_accts: { g: SEC, t: "AWS whitepaper: why to use several AWS accounts, such as separate accounts for production and the rest", u: AWS + "whitepapers/latest/organizing-your-aws-environment/benefits-of-using-multiple-aws-accounts.html" },
       qb6_ipplan: { g: SEC, t: "AWS whitepaper: networks of many VPCs, and planning address ranges that never overlap", u: AWS + "whitepapers/latest/building-scalable-secure-multi-vpc-network-infrastructure/welcome.html" },
@@ -334,7 +323,17 @@ window.INTERVIEW = window.INTERVIEW || {};
       qb6_invlog: { g: AIS, t: "Amazon Bedrock: model invocation logging, which is off by default", u: AWS + "bedrock/latest/userguide/model-invocation-logging.html" },
       qb6_abuse: { g: AIS, t: "Amazon Bedrock: abuse detection, and the models whose traffic is kept for up to 30 days", u: AWS + "bedrock/latest/userguide/abuse-detection.html" },
       qb6_llm02: { g: AIS, t: "OWASP LLM02: sensitive information disclosure", u: "https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/" },
-      qb6_awsrai: { g: AIS, t: "AWS Responsible AI Policy: uses that are not allowed, and human oversight for consequential decisions", u: "https://aws.amazon.com/ai/responsible-ai/policy/" }
+      qb6_awsrai: { g: AIS, t: "AWS Responsible AI Policy: uses that are not allowed, and human oversight for consequential decisions", u: "https://aws.amazon.com/ai/responsible-ai/policy/" },
+      "stripe-upgrades": { g: "Integrations, APIs and queues", t: "Stripe Docs: Upgrade your integration", u: "https://docs.stripe.com/upgrades" },
+      az_cap: { g: "AI systems", t: "Foundry IQ (Azure AI Search): capacity, with replicas for queries and partitions for storage", u: "https://learn.microsoft.com/en-us/azure/search/search-capacity-planning" },
+      az_vquery: { g: "AI systems", t: "Foundry IQ (Azure AI Search): vector queries, made with the same embedding model as the index", u: "https://learn.microsoft.com/en-us/azure/search/vector-search-how-to-query" },
+      teradata: { g: "Candidates, interviewers and prep sites", t: "Teradata senior AI engineer interview with a RAG design round (March 2026)", u: "https://leetcode.com/discuss/post/7704844/senior-ai-engineer-teradata-by-anonymous-a79y/" },
+      epam: { g: "Candidates, interviewers and prep sites", t: "EPAM senior AI engineer interview: RAG, agents, evaluation and observability (April 2026)", u: "https://leetcode.com/discuss/post/7876633/epam-systems-senior-ai-engineer-intervie-4l0h/" },
+      mmlu: { g: "AI systems", t: "Hendrycks and others: MMLU, measuring massive multitask language understanding (2020)", u: "https://arxiv.org/abs/2009.03300" },
+      gpqa: { g: "AI systems", t: "Rein and others: GPQA, a graduate-level Google-proof Q and A benchmark (2023)", u: "https://arxiv.org/abs/2311.12022" },
+      swebench: { g: "AI systems", t: "Jimenez and others: SWE-bench, can language models resolve real GitHub issues? (2023)", u: "https://arxiv.org/abs/2310.06770" },
+      humaneval: { g: "AI systems", t: "Chen and others: evaluating large language models trained on code, which introduced HumanEval (2021)", u: "https://arxiv.org/abs/2107.03374" },
+      gsm1k: { g: "AI systems", t: "Zhang and others: a careful examination of LLM performance on grade school arithmetic, GSM1k (2024)", u: "https://arxiv.org/abs/2405.00332" }
     }
   };
 })();

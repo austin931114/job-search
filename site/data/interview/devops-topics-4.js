@@ -10,7 +10,7 @@
       short: "I'd start with what users notice: how long requests take, how many come in, how many fail, and how full the system is. I'd take the time as a percentile, because an average hides the slow requests. Then I'd add one check from outside that does what a user does, such as signing in, because everything inside can look healthy while the certificate has run out. Single machines come after that.",
       points: ["Start with what users notice, and only then look at single machines.", "The four signals are latency, traffic, errors and saturation, which is how full the system is.", "Take response times as a percentile, because an average hides the slow requests.", "Add a check from outside that does what a user does, such as signing in.", "Ask which failure hurt the team most in the last year, so the first alert catches that one."],
       table: { head: ["Signal", "It means", "Example for a web API"], rows: [
-        ["Latency", "How long a request takes. Look at failed ones separately [[s-mon]]", "99% of requests finish in 400 ms"],
+        ["Latency", "How long a request takes. Look at failed ones separately, because a quick error looks fast [[s-mon]]", "99% of requests finish in 400 ms"],
         ["Traffic", "How much is asked of it [[s-mon]]", "Requests per second"],
         ["Errors", "How many fail, also wrong answers with a 200 [[s-mon]]", "Share of 5xx answers"],
         ["Saturation", "How full it is. Many systems get slow before 100% [[s-mon]]", "Connections in use, queue length"]
@@ -21,6 +21,9 @@
         "**The graph is empty.** The collector may be down. No data isn't good news. [[cw-missing]]"
       ],
       checks: ["Ask of every graph: what would I do if this line went up? If there's no answer, it doesn't belong on the first page."],
+      deep: [
+        "**A sudden drop in traffic** is a warning too: users may not get in any more."
+      ],
       q: "You take over a service that has no monitoring. What do you measure first, and why?",
       a: "I start with what its users notice. For a web service that's four numbers: how long requests take, how many come in, how many fail, and how full the system is. I'd take the time as a percentile, because an average hides the slow ones. I'd split the errors by type, so a customer's typing mistake doesn't look like our outage. For how full it is, I'd pick the thing that runs out first here. Often that's database connections or a queue, and less often the CPU. Then I'd add one check from outside that does what a user does, such as signing in, because everything inside can look healthy while the certificate has run out. Only after that do I go down to single machines. And before I choose a tool, I'd ask the team which failure hurt them most in the last year, because the first alert should catch that one.",
       basis: "know", s: "s-mon s-slo" },
@@ -55,10 +58,11 @@
         ["99%", "7.2 hours [[s-avail]]", "3.65 days"],
         ["99.5%", "3.6 hours [[s-avail]]", "1.83 days"],
         ["99.9%", "43 minutes [[s-avail]]", "8.8 hours"],
-        ["99.95%", "22 minutes", "4.4 hours [[s-avail]]"]
+        ["99.95%", "22 minutes", "4.4 hours [[s-avail]]"],
+        ["99.99%", "4.3 minutes [[s-avail]]", "53 minutes"]
       ] },
       breaks: [
-        "**The target is 100%.** Nobody can keep it, and every change becomes a risk. Google calls it the wrong target. [[s-risk s-slo]]",
+        "**The target is 100%.** Nobody can keep it, it costs too much, and every change becomes a risk. Users can't tell it from 99.999% anyway. Google calls it the wrong target. [[s-risk s-slo]]",
         "**It measures the wrong thing.** The server was up, but nobody could pay. Pick what users came to do.",
         "**The budget is spent, and nothing changes.** Agree before on what happens then, for example that only urgent and security fixes go out. [[w-budget]]"
       ],
@@ -91,28 +95,6 @@
       a: "This is dangerous, because the one that matters is in there too. I'd take a week of alerts and put each one in a group. Did a user notice anything? Did a person have to do something? If both answers are no, it goes to a graph or gets deleted. If somebody did the same three steps each time, a script should do them. If it can wait until morning, it becomes a ticket. What's left should wake somebody up, and each of those needs a page that says what to do first. Then I'd change what we alert on. Many of those 60 are probably about causes, like CPU or disk, and a few alerts on errors and response times would catch the same problems. I wouldn't do it alone or in secret. The people on call should agree to each one we remove, and after a month we look at what we missed.",
       basis: "know", s: "s-mon p-alerting w-alert" },
 
-    { id: "incident", group: "ops", imp: "more", title: "Running an incident",
-      terms: ["incident", "incident-lead", "blast-radius", "rollback"],
-      why: "More important: reported SRE interviews asked about incidents at Bloomberg (2025, a website down after a deployment), Cisco ThousandEyes (2025, scenarios on incident management) and Datadog (2026, a real past incident, decision by decision). On-call or incidents are named in 55% of the DevOps and platform postings counted for this guide.",
-      what: "In a big outage, one person leads and doesn't fix. They keep the overview, give out the work and decide. One group changes the system, and nobody else does. Someone tells customers and managers what's going on, at fixed times. [[s-manage w-inc pd-roles]]",
-      short: "First I say in the channel that there's an incident, check if it's every customer or some, and make sure one person leads. Then I look at what changed in the last hour, and if there was a release, we save the logs and roll it back, even before we understand it. Meanwhile someone tells customers what's broken and when they'll hear from us again. When it's back, I test it like a customer would.",
-      points: ["Say early, in the channel where people look, that there's an incident.", "Check how bad it is: every customer or some, and since when.", "If it's big, ask for help and make sure one person leads, which in your first week may be somebody else.", "Look at what changed in the last hour, save the logs, and roll a release back even before you understand the cause.", "Tell customers what doesn't work, that you're on it, and when they'll hear from you again."],
-      table: { head: ["Role", "Does", "Doesn't"], rows: [
-        ["Incident commander", "Leads, decides, keeps the overview [[pd-roles s-manage]]", "Fix things [[pd-roles]]"],
-        ["Operations", "The only ones who change the system [[s-manage]]", "Write to customers"],
-        ["Communications", "Regular updates, inside and outside [[s-manage pd-roles]]", "Guess at a cause"],
-        ["Scribe", "Writes down the times and the decisions [[pd-roles]]", "Tidy up the story"]
-      ] },
-      breaks: [
-        "**Everybody fixes at once.** Two changes at the same time, and nobody knows which one helped. [[s-manage]]",
-        "**Looking for the cause while users wait.** First make it work again: roll back, move the traffic, turn a feature off. [[s-trouble w-inc]]",
-        "**Nobody says anything.** Write to customers at fixed times, even if there's nothing new. [[sre-atl]] PagerDuty also tells its managers about every 30 minutes how things stand. [[pd-during]]"
-      ],
-      checks: ["If you aren't sure how serious it is, treat it as the more serious one. Don't discuss the level during the incident. Do that in the review. [[pd-sev]]"],
-      q: "It's your first week on call, and the shop is down. Take me through the first 30 minutes.",
-      a: "First I say out loud that there's an incident, in the channel where people look. Declaring it early costs little. I check how bad it is: is it every customer or some, and since when? If it's big, I ask for help and make sure that one person leads. In my first week that may be somebody else, and I'll say that openly. Then I look at what changed in the last hour, because a release or a setting is the usual suspect. If there was one, rolling it back is our first move, even before we understand it. I save the logs before that. While we work, someone writes a short update for customers: what doesn't work, that we're on it, and when they'll hear from us again. I write down each step with the time. When it's back, I test it the way a customer would, and I keep watching for a while. After that comes the question of why.",
-      basis: "know", own: "The Proptimal crash: who told the user, and what you said.", s: "w-inc s-manage s-trouble pd-during" },
-
     { id: "post", group: "ops", imp: "more", title: "The postmortem",
       terms: ["blameless", "post-incident-analysis", "incident"],
       why: "More important: a reported Datadog SRE on-call round (2026) went through a real past incident and asked for each decision point, and an Apple SRE hiring manager (2025) asked about incident management experience. A Google SRE question in a prep guide (2026) asks for both the short-term and the long-term fix after a bad release.",
@@ -125,13 +107,6 @@
         "**It's written only after big outages.** Agree before on what needs one: users were hit, data was lost, someone had to step in, it took too long, or your monitoring missed it. [[s-post]]"
       ],
       checks: ["Read it as somebody who wasn't there. Can you tell when it started, who noticed, what helped, and what's different now?"],
-      deep: [
-        "**Agree before on what needs one.** Users were hit, data was lost, someone had to step in, it took too long, or your monitoring missed it. [[s-post]]",
-        "**Write down what happened,** so somebody who wasn't there can tell when it started, who noticed, what helped, and what it did to users. [[s-post]]",
-        "**Ask why the system let it happen.** If the answer is \"human error\", ask one more question: why was it so easy to do that? [[s-post]]",
-        "**Choose a few actions,** each with one owner, a date and a ticket. The ones that lower the risk most come first.",
-        "**Have it reviewed, then share it** as widely as it would help, without customer data or secrets. Google's SRE book says that a postmortem nobody reviewed might as well not exist. [[s-post]]"
-      ],
       q: "Tell me about a time something of yours broke in production. What changed afterwards?",
       a: "At Proptimal, a user's app crashed. The data in the database had a type that the new code didn't expect. My first job was to get the user working again, so I rolled production back to the last good version and restored the data from a backup and the entry history. Then I looked for the reason with less pressure. The app had trusted that the data would always have the right type, and nothing checked it on the way in. I ran a migration that repaired the data, and we released again. What changed afterwards is the part I care about. We added strict type checks, so a mistake like that stops in the pipeline and doesn't reach a user. What I'd add today is an alert on errors, so we hear about it before a user has to tell us. Those are the two questions I'd ask after any incident: how could we have known sooner, and what would have stopped it?",
       basis: "work", own: "How long it took from the crash to the rollback, and what you told the user.", s: "s-post" },
@@ -235,6 +210,7 @@
     // ---------------------------------------------------------------- real reports, scripts, tickets, AI tools
     { id: "rounds", group: "live", imp: "more", title: "What people report about these interviews",
       terms: ["recruiter-screen", "panel-interview", "bar-raiser", "interview-ai-policy"],
+      see: "devops#t-sre-files devops#t-sre-patterns devops#t-sre-bigdata devops#t-sre-kv",
       why: "More important: it shows which rounds to expect. Five reported platform and support interviews from 2024 and 2025 (Capgemini, Couchbase, dunnhumby, Palo Alto Networks and Svitla) all cover Kubernetes, and three of them add coding or Python. The rules on AI tools differ by company and by round, so ask the recruiter before you prepare.",
       what: "Reports from candidates and interviewers, 2020 to 2026. Most rows are one person's view, and most people are anonymous. Glassdoor, Taro, Blind and PracHub block automated reading, so those were read only through the text that search results show.",
       short: "Yes, four short ones: what will we do in that hour, which area will the technical part go into, may I use documentation or an AI tool, and who will I be talking to? Then I know which tools to have ready, what to prepare, and which examples from my work to bring. Could you also send me the format in writing, so I don't get a detail wrong?",
@@ -262,43 +238,15 @@
         "**What comes up.** Nine longer accounts by people with experience are linked here. [[e-etsy e-te e-bb e-meta1 e-meta2]] [[e-apple1 e-apple2 e-goog1 e-appledo]] All of them had some coding, almost all a round about behavior or with the manager, and most had Linux. A design task, a troubleshooting problem, and monitoring or incidents each came up in about half. Four of the accounts hide a part behind a paywall, so each of these may have come up more often. The Apple account from 2024 is by the same person as the last row of the table.",
         "**What an employer reads in your resume.** GitLab tells candidates for infrastructure jobs what it pays special attention to: Linux administration, CI/CD, a language such as Ruby or Go, monitoring, cloud and containers, and being on call. Then comes one technical interview of 90 minutes, and three talks about behavior or situations: with the manager, a colleague and a senior manager. The page changed in November 2026. [[e-gl-infra]]",
         "**Why people think they got a no.** One person at AWS and one at Bloomberg blame their answers about behavior. At Nvidia, the no came after that round, the last of five. [[e-gd-aws2 e-bb e-nvidia]] One more candidate names details of how Linux works inside, and an application log that they opened too late.",
-        "**How people with an offer prepared.** For Meta, one person learned alone for four weeks without much progress. Then practice interviews with a person made the difference. For Apple, somebody did 116 easy and medium puzzles, wrote hundreds of flash cards, repaired broken servers on SadServers, and used the stories they had prepared for Amazon's Leadership Principles. [[e-meta2 e-apple1]]"
+        "**How people with an offer prepared.** For Meta, one person learned alone for four weeks without much progress. Then practice interviews with a person made the difference. For Apple, somebody did 116 easy and medium puzzles, wrote hundreds of flash cards, repaired broken servers on SadServers, and used the stories they had prepared for Amazon's Leadership Principles. [[e-meta2 e-apple1]]",
+        "**What the coding round asks.** Our question bank has 57 coding tasks from reliability, DevOps and support interviews: 29 puzzles and 28 scripts. 25 of the 29 puzzles come from Google, Meta, Apple and Bloomberg. Outside those four, most tasks are scripts. Google, reliability and technical support: 11 puzzles and 5 scripts, such as merging sorted lists, a wildcard pattern, a graph, an LRU cache, and a file to parse that is then empty, huge or broken. The follow-ups turn a small task into a question about size, up to many machines. [[r-goog-dub r-pf-goog r-aced-gq]] Meta, mostly production engineer: 8 puzzles and 9 scripts, such as the top words with arguments and errors, words shared by several files, two CSV files joined, the top stories above a cutoff, a grid, a palindrome, and a sentence rewritten by rules. [[r-meta-int r-meta-pe r-meta-e5 r-pf-meta]]",
+        "**More employers.** Apple and Bloomberg: easy and medium puzzles with two pointers, breadth-first or depth-first search, compression, or a store for IP addresses. Then how Python works inside. [[e-apple1 e-apple2 e-blind e-bb]] Others: a log parser in shell and then in Python, a restart script and how to schedule it, AWS tasks in Python, a grep of your own, a small TCP server. [[e-etsy e-te r-medianet]]",
+        "**If there is coding, ask the recruiter also:** Is it a puzzle, a script or a small tool? Which language, and only the standard library? Will tests run my code, or will the interviewer read it?"
       ],
       checks: ["After each interview, write down the topics within an hour, and what you couldn't explain. That's your list for the next one."],
       q: "The recruiter asks if you have any questions about the next round. What do you ask?",
       a: "Yes, I have four short ones. First, what will we do in that hour: talk, work in a terminal, or write something? I'd like to have my tools ready. Second, which area will the technical part go into? I've prepared deployments and containers the most, so I'd like to know if networking or Linux gets the same weight. Third, may I use the documentation, a search engine or an AI tool while we work, and how should I say it when I do? If the answer is no, that's fine, and I'd rather know before. And last, who will I be talking to, an engineer from the team or a manager? Then I can bring the right examples from my work. Thank you, that helps. Could you send me the format in writing, so that I don't get a detail wrong?",
       basis: "know", s: "e-gd-aws e-gd-aws2" },
-
-    { id: "coding", group: "live", imp: "more", title: "The coding round",
-      terms: ["live-coding", "clarifying-question", "edge-case", "big-o", "sliding-window"],
-      why: "More important: the question bank behind this site holds 57 reported coding tasks from SRE, DevOps and support interviews: 29 puzzles and 28 practical scripts. One interviewer's guide from 2025 looks at how you split the problem, explain your thinking and stay calm, so how you go about a task counts there too, not only the code.",
-      what: "Ask the recruiter if there is one, and which kind. Every longer account linked here, by people with experience, had some coding. More than half had an algorithm puzzle. Some describe a practical script: read a log or a CSV file, or build a small tool. Others only say \"scripting\". But most of these accounts are about Apple, Meta, Google or Bloomberg. [[e-etsy e-te e-meta1 e-meta2 e-bb]] [[e-apple1 e-apple2 e-goog1 e-appledo]] Two people who talked to many companies disagree. One had no coding at all in six months. The other one, after about 32 companies in 2025, says that they want puzzles of medium difficulty, and not only scripts. [[e-hn-none e-many2]]",
-      short: "I start with an example before any code: a few lines of input, the answer I'd expect, and the odd cases, such as an empty file. Then I say my plan in two sentences and write the simple version first, even if it's slow. I run it with my example and one odd case, and then talk about size. If I'm stuck, I say where, so you can help and still see how I think.",
-      points: ["Agree on an example first: a few lines of input and the answer you expect.", "Ask about odd cases, such as an empty file, a broken line or two entries at the same second.", "Say the plan in two sentences, and take the simple way first, even if it's slow.", "Run it with the example and one odd case, then talk about size.", "If you're stuck, say where, so they can help and still see how you think."],
-      table: { head: ["What you may get", "What to take care of", "How to practice"], rows: [
-        ["Read a log or a CSV file, and count or compare something [[e-etsy e-meta1]]", "Does it survive a huge file and a broken line?", "The topic A script that reads a log, and the tasks under Practice"],
-        ["Build a small version of a Linux tool [[e-te]]", "The same, and how you handle options and errors", "Write your own `tail -n` and `uniq -c`"],
-        ["A puzzle, mostly easy or medium: lists, text, dictionaries. One, at Apple, was harder [[e-bb e-meta2 e-apple1 e-apple2]]", "Do you ask about odd input? Can you explain your idea?", "Eight ideas and small programs, in the topic When the coding round is a puzzle"],
-        ["Write a small file, or review one [[e-prac e-honey]]", "Do you know why each line is there?", "The files to write and to review in the cases"],
-        ["Call a web API page by page, or repair a broken program. None of the longer accounts has one, but a writer who collects such reports lists both [[e-many-levels]]", "The last page, and an answer that says \"too many requests\". For broken code: run it, and read the message first", "The task \"Get all pages\" under Practice, and the topic \"Working in code you did not write\""]
-      ] },
-      breaks: [
-        "**You type before you agreed on an example.** At Apple, the interviewer kept asking about odd input. So first write down two lines of input and the answer you expect. [[e-apple2]]",
-        "**You read the whole file into memory.** It works with the sample, and it fails with the real log. One candidate did read line by line, and the interviewer still asked for a sliding window: keep a fixed number of lines, and let each new one push out the oldest. In Python, `deque(maxlen=10)` does that. [[py-coll]]",
-        "**You look for the best solution first.** One person with an offer from Meta chose simple solutions that they could explain well. A candidate at Bloomberg, who didn't get the job, also started with a simple one, and then talked about how to make it faster. [[e-meta2 e-bb]]"
-      ],
-      deep: [
-        "**Which kind is for whom.** One writer, who collects such reports, calls log scripts, small tools and API calls a must for every DevOps and reliability job. Hard puzzles are for the largest companies. It's one person's view. [[e-many-levels]]",
-        "**What may be graded.** One interviewer's guide from 2025 starts with a small task and goes on with a longer one. It looks at how you split the problem, how clean the code is, how you take a new task, whether you explain your thinking, and whether you stay calm. After 15 to 20 minutes without progress, the interviewer should change to another task, and a good second one can still show that you're strong. So don't give up after a bad first task. [[e-many-grade]]"
-      ],
-      checks: ["Which language may I use, and may I look things up?", "What does one line of the input look like?", "What should happen with an empty file, or with a broken line?", "How big can it get?"],
-      q: "Here's a task you haven't seen before. How do you go about it?",
-      a: "I start with an example, before I write any code. I write down a few lines of input and the answer I'd expect, and I ask if that's right. Then I ask about the odd cases: an empty file, a broken line, two entries at the same second. After that I say my plan in two sentences, and I take the simple way first, even if it's slow. I'd rather have something that runs after ten minutes than a clever idea that's half done. While I type, I say what each part is for. Then I run it with my example and with one odd case. If there's time, I talk about size: does it read line by line, and what do I keep in memory? And if I'm stuck, I say where. \"I need the last value here, and I'm not sure where to keep it.\" Then you can help me, and you still see how I think.",
-      basis: "know", s: "e-etsy e-te e-meta1 e-meta2 e-bb e-apple1 e-apple2 e-goog1 e-appledo e-hn-none",
-      next: [
-        { q: "How do you explain what it costs?", a: "In plain words. \"I look at every line once, so twice the lines take twice the time. In memory I only keep one number for each address.\" If you sort first, that's usually the slowest part." },
-        { q: "What if you've forgotten the name of a function?", a: "Say so. Ask if you may look it up, or write what it does by hand. The plan counts more than the name." }
-      ] },
 
     { id: "script", group: "live", imp: "more", title: "A script that reads a log",
       terms: ["regular-expression", "sort-uniq", "edge-case", "pipefail"],
@@ -312,7 +260,9 @@
         "**It loads the whole file.** `read()` on a 20 GB log fills the memory. Go line by line.",
         "**It dies on the first odd line.** Real logs have broken lines. Skip them, but count them.",
         "**It splits on commas.** Names can have commas in them. Use the `csv` module. [[py-csv]]",
-        "**`uniq -c` without `sort`** counts only lines that are next to each other. [[man-uniq man-sort]]"
+        "**`uniq -c` without `sort`** counts only lines that are next to each other. [[man-uniq man-sort]]",
+        "**You start before you've understood the text.** A Stripe candidate found the code easy, and the long task hard to read. The given tests passed, and then the interviewer tried other inputs. [[c_st]] Read the task twice, say it back, and try an odd input yourself: nothing, one line, a broken line.",
+        "**You practice puzzles for weeks,** and then you can't count lines in a log."
       ],
       cmds: [
         { c: "awk '$9 ~ /^5/ {print $7}' access.log | sort | uniq -c | sort -rn | head -5", m: "Nearly the same in the shell, for a quick look. Column 9 is the status, and column 7 is the path. It counts `/cart?id=1` and `/cart?id=2` as two pages. [[man-awk man-uniq man-sort nginx-log]]" }
@@ -353,51 +303,6 @@
         "**Two numbers for the board.** 99.9% in 30 days leaves about 43 minutes of downtime. 100 requests a second are about 8.6 million a day.",
         "**A zone is gone.** AWS plans for that before it happens. With three zones, it runs 50% more than the busiest hour needs, so nothing has to start in the middle of the outage. [[a-static]]",
         "**Google goes further.** You add up storage, traffic and machines until you have a list of parts. [[sre-nalsd]]"
-      ] },
-
-    { id: "ticket", group: "live", imp: "more", title: "The written update",
-      terms: ["support-case", "case-severity", "escalation"],
-      why: "More important: GitLab's written assessment has customer scenarios to answer, a Datadog support interview (2026) asked how you'd write a reply to a ticket, and a Cloudflare question in a prep guide is about a customer whose fix takes longer than expected. 11 of 17 saved support engineer postings ask for written replies or live calls.",
-      what: "Support work ends with writing: a reply to a customer, or a note for the colleague who takes over. GitLab's hiring starts with a written task, and PostHog looks for people who can explain a complex fix in plain words. [[e-gl-cs e-ph]]",
-      short: "I'd write now, because silence is worse than \"not yet\". I'd say what I know for sure, what I've ruled out and what I'm looking at next, without guessing at a cause. I'd give them something they can do meanwhile, and a time when they'll hear from me again, even if I have nothing new. In the ticket I'd leave my colleagues the exact time, the request IDs and the commands I ran.",
-      points: ["Write now, because silence is worse than \"not yet\".", "Say what you know for sure and what you've ruled out, and don't guess at a cause.", "Give them something they can do until it's fixed.", "Name the time when they'll hear from you again, even if there's nothing new.", "Leave colleagues a note in the ticket with the exact time, the request IDs and the commands you ran."],
-      table: { head: ["For a customer", "For a colleague"], rows: [
-        ["What doesn't work, in their words", "What's broken, for whom, since when"],
-        ["What we've done, and what they can do now", "What you know for sure, with the command that showed it"],
-        ["What we don't know yet", "What you've ruled out"],
-        ["When they'll hear from us again", "The next check, and who does it"]
-      ] },
-      breaks: [
-        "**The cause comes first, and the help last.** Turn it around. Start with what they can do now.",
-        "**A guess written as a fact.** \"We think\" and \"we know\" are different sentences.",
-        "**No next step.** Then they write again an hour later to ask."
-      ],
-      checks: ["Read it once as the customer. Do you know if you have to do something, and when you'll hear more?"],
-      q: "You've looked into a customer's problem for an hour and haven't found the cause. What do you write to them?",
-      a: "I'd write now, because silence is worse than \"not yet\". Something like this. \"I'm still working on the failed uploads you reported this morning. So far I know that they fail only for files over ten megabytes, and that small files are safe to send. I've checked your account settings and the storage, and both are fine. Next I'm looking at the part that receives the files, together with a colleague. Until it's fixed, you can split large files, or send me one and I'll add it for you. I'll write again by three o'clock, also if I have nothing new.\" So it says what I know, what I've ruled out, what they can do meanwhile, and when they'll hear from me. It doesn't guess at a cause. In the ticket itself, I'd add a note for my colleagues with the exact time, the request IDs and the commands I ran, so nobody has to start again.",
-      basis: "know", s: "e-gl-cs e-ph" },
-
-    { id: "ai", group: "live", imp: "more", title: "AI tools, in the interview and at work",
-      terms: ["interview-ai-policy", "ai-overreliance", "package-hallucination", "log-redaction"],
-      why: "More important: Datadog, Red Hat, GitLab and PostHog publish their own rules on AI in interviews. 14 of 32 saved postings for support, DevOps and IT jobs name AI tools, and three say to check the output before using it.",
-      what: "The rules differ, so ask before the round. Datadog says no in live interviews, unless you're told in advance. Red Hat forbids it in business and panel interviews. In technical interviews some of its teams allow it, so you ask first and say what you use. PostHog allows it on the paid trial day, and looks at how you use it. [[e-dd e-rh e-ph]] GitLab wants you to say when you've used it, and to answer in your own words. [[e-gl-ai]] Amazon told CNBC in 2025 that candidates have to confirm they won't use unauthorized tools in an interview or an assessment. [[e-cnbc]]",
-      short: "I use them for things I can check, such as a first version of a script or a summary of long documentation, and a line I can't explain doesn't go in. On a live system I'm stricter: I look up what a command does, try it somewhere safe, and start with commands that only read. Customer data, keys and internal addresses never go in. The tool suggests, and I decide and answer for it.",
-      points: ["Use them for things you can check, such as a first version of a script or an unfamiliar error message.", "Read every line before it runs, and leave out what you can't explain.", "On a live system, look up what a command does, try it somewhere safe, and start with commands that only read.", "Never paste in customer data, keys or internal addresses.", "The tool suggests, and you decide and answer for it."],
-      breaks: [
-        "**You use it for every step.** One team allowed ChatGPT in its test. A candidate asked it everything, and the team learned next to nothing about them. [[e-hn-ai]]",
-        "**You can't explain a line of your own take-home.** Expect a talk about it afterwards. [[e-dd]]",
-        "**You paste a customer's data or a key into it.** That's a real mistake at work too."
-      ],
-      checks: ["Ask the recruiter in one sentence: \"May I use search or AI tools in this round?\" Without a clear yes, don't. Amazon's own page says that you have to do its assessments alone. [[e-atoz]]"],
-      deep: [
-        "**Ask for the rule first.** Before the round, ask the recruiter in one sentence whether you may use search or AI tools. Without a clear yes, don't.",
-        "**Plan the steps yourself, out loud.** Then ask the tool for one detail, such as a flag or a syntax, and say that you're using it and for what.",
-        "**Check it before it runs.** Read every line and look up the flags in the manual, because these tools can make up flags and names that look real.",
-        "**Start where nothing can break.** Try the command on a test system or as a dry run, and on a live system begin with commands that only read.",
-        "**Keep private data out.** Replace customer data, keys and internal addresses with placeholders, or use the tool the company approved for that kind of data."
-      ],
-      q: "How do you use AI tools when you work on a live system?",
-      a: "I use them a lot, and I have some rules. I use them to go faster at things I can check: a first version of a script, an unfamiliar error message, a summary of long documentation. I read every line before it runs. If I can't explain a line, it doesn't go in. On a live system I'm stricter. The tool can suggest a command, but I look up what it does and try it somewhere safe, and I start with commands that only read. I don't paste in customer data, keys or internal addresses. With infrastructure code, I look for the things that often go wrong there: access that's too open, old versions, names that don't exist. The product I built at Proptimal works the same way. The model suggests a change, a person approves it, and fixed code does the calculation. I like that split at work too: the tool suggests, and I decide and answer for it.",
-      basis: "work", s: "e-dd e-rh" }
+      ] }
   ]);
 })();

@@ -94,7 +94,7 @@ window.CARD["deepgram-people-ai-operations-specialist"] = {
    "ids": [
     "ai-tools"
    ],
-   "why": "the posting's AI-first block asks you to verify and stand behind what an agent produces, and to say where AI stopped and your judgment began."
+   "why": "the posting's AI-first block asks you to verify and stand behind what an agent produces, and to say where AI stopped and your judgment began; people analytics that an AI tool reads; not named; no reports either way."
   },
   {
    "tier": "more",
@@ -120,7 +120,7 @@ window.CARD["deepgram-people-ai-operations-specialist"] = {
   {
    "tier": "more",
    "ids": [
-    "demo"
+    "discovery"
    ],
    "why": "the walk-through may be live; Deepgram's one published process ends with a live demo of a past win, and an engineering loop had a 90-minute demo adding features."
   },
@@ -232,7 +232,7 @@ window.CARD["deepgram-people-ai-operations-specialist"] = {
   {
    "tier": "more",
    "ids": [
-    "writing"
+    "reply"
    ],
    "why": "documenting what you build so others can maintain it is named; its help-article and runbook parts fit."
   },
@@ -260,37 +260,16 @@ window.CARD["deepgram-people-ai-operations-specialist"] = {
   {
    "tier": "more",
    "ids": [
-    "hire-fit"
+    "why"
    ],
-   "why": "People is a new domain for you, and the role asks 1 to 3 years."
+   "why": "People is a new domain for you, and the role asks 1 to 3 years; interest in the role was asked in the same screen; the published process and the sales and customer success loops have a manager talk; here, probably the Director of People Operations [inferred from JD]."
   },
   {
    "tier": "more",
    "ids": [
     "recruiter"
    ],
-   "why": "Deepgram's one published process starts with a recruiter screen on experience, motivation and logistics, and most reported Deepgram loops start with a recruiter."
-  },
-  {
-   "tier": "more",
-   "ids": [
-    "hire-intro"
-   ],
-   "why": "background and experience were asked in a January 2026 Deepgram screen."
-  },
-  {
-   "tier": "more",
-   "ids": [
-    "why"
-   ],
-   "why": "interest in the role was asked in the same screen."
-  },
-  {
-   "tier": "more",
-   "ids": [
-    "hire-manager"
-   ],
-   "why": "the published process and the sales and customer success loops have a manager talk; here, probably the Director of People Operations [inferred from JD]."
+   "why": "Deepgram's one published process starts with a recruiter screen on experience, motivation and logistics, and most reported Deepgram loops start with a recruiter; background and experience were asked in a January 2026 Deepgram screen."
   },
   {
    "tier": "less",
@@ -330,13 +309,6 @@ window.CARD["deepgram-people-ai-operations-specialist"] = {
   {
    "tier": "less",
    "ids": [
-    "aidata"
-   ],
-   "why": "people analytics that an AI tool reads; not named; no reports either way."
-  },
-  {
-   "tier": "less",
-   "ids": [
     "gov"
    ],
    "why": "written for public data, but its personal data rules and its hiding of small counts apply to people dashboards, which must protect employee data; no reports either way."
@@ -365,7 +337,7 @@ window.CARD["deepgram-people-ai-operations-specialist"] = {
   {
    "tier": "less",
    "ids": [
-    "hire-follow"
+    "questions"
    ],
    "why": "five 2026 reports describe slow or no follow-up."
   }

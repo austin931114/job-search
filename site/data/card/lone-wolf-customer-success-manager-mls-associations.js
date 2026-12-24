@@ -15,7 +15,7 @@ window.CARD["lone-wolf-customer-success-manager-mls-associations"] = {
  "line": "Lone Wolf publishes no steps; reports for other roles describe an HR screen, then the hiring manager (with a second manager in 2025), then a final round, and 3 to 4 rounds in a 2024 report [candidate reports only, 2025, 2024 and 2017]; a presentation or success plan is possible, since the posting names both [inferred from JD].",
  "risk": "the posting asks for 3+ years in a SaaS customer success or account management role, a portfolio and renewals, none of which you have held (report 176); and a 2025 candidate was dropped without follow-up before the final round (as of 2025-06-28) [candidate reports only, 1 of 3].",
  "first": [
-  "onboarding",
+  "tam-account",
   "discovery",
   "metrics"
  ],
@@ -80,9 +80,9 @@ window.CARD["lone-wolf-customer-success-manager-mls-associations"] = {
   {
    "tier": "more",
    "ids": [
-    "onboarding"
+    "tam-account"
    ],
-   "why": "success plans, QBRs, health scores and renewals."
+   "why": "success plans, QBRs, health scores and renewals; the posting names a portfolio, renewal risk with recovery plans, and presenting to boards; renewing customers run by boards, on their budget calendar, with formal reviews and requests for proposals; the posting names renewal risk, governance and budget cycles."
   },
   {
    "tier": "more",
@@ -97,13 +97,6 @@ window.CARD["lone-wolf-customer-success-manager-mls-associations"] = {
     "metrics"
    ],
    "why": "churn, retention and renewal numbers."
-  },
-  {
-   "tier": "more",
-   "ids": [
-    "rounds-similar"
-   ],
-   "why": "what a customer success loop asks."
   },
   {
    "tier": "more",
@@ -143,14 +136,7 @@ window.CARD["lone-wolf-customer-success-manager-mls-associations"] = {
     "why",
     "stories"
    ],
-   "why": "."
-  },
-  {
-   "tier": "more",
-   "ids": [
-    "tam-account"
-   ],
-   "why": "the posting names a portfolio, renewal risk with recovery plans, and presenting to boards."
+   "why": "you have not held a customer success title, and the posting asks for 3+ years in one."
   },
   {
    "tier": "more",
@@ -158,13 +144,6 @@ window.CARD["lone-wolf-customer-success-manager-mls-associations"] = {
     "market-lone-wolf"
    ],
    "why": "what an MLS and a REALTOR association do, dues and member benefits, who decides and approves, and home sale software (forms, e-signature, transaction management, comparative market analyses) in plain words."
-  },
-  {
-   "tier": "more",
-   "ids": [
-    "renewals"
-   ],
-   "why": "renewing customers run by boards, on their budget calendar, with formal reviews and requests for proposals; the posting names renewal risk, governance and budget cycles."
   },
   {
    "tier": "less",
@@ -181,14 +160,7 @@ window.CARD["lone-wolf-customer-success-manager-mls-associations"] = {
     "objections",
     "questions"
    ],
-   "why": "."
-  },
-  {
-   "tier": "less",
-   "ids": [
-    "hire-fit"
-   ],
-   "why": "you have not held a customer success title, and the posting asks for 3+ years in one."
+   "why": "a 2025 candidate heard nothing after the second interview; follow up politely if a step goes quiet."
   },
   {
    "tier": "less",
@@ -196,13 +168,6 @@ window.CARD["lone-wolf-customer-success-manager-mls-associations"] = {
     "ind-saas"
    ],
    "why": "Lone Wolf sells subscription software that associations buy for their members; retention and renewal numbers."
-  },
-  {
-   "tier": "less",
-   "ids": [
-    "hire-follow"
-   ],
-   "why": "a 2025 candidate heard nothing after the second interview; follow up politely if a step goes quiet."
   }
  ],
  "missing": [],

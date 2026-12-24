@@ -16,8 +16,7 @@ window.CARD["microsoft-site-procurement-manager"] = {
  "risk": "no procurement, contract or construction work to point to, in structured conversations that ask for real examples from past work.",
  "first": [
   "stories",
-  "vendors",
-  "negotiate"
+  "vendors"
  ],
  "short": [
   "Microsoft's loop: an application review, sometimes a short screening call, then 2 to 4 structured conversations of up to an hour each, by phone, Teams or in person, judged on one consistent framework (as of 2026-12-23). Answer in STAR(R): Situation, Task, Action, Result, and Reflection, what you learned (as of 2026-12-23).",
@@ -89,7 +88,7 @@ window.CARD["microsoft-site-procurement-manager"] = {
    "ids": [
     "vendors"
    ],
-   "why": "RFI and RFP, supplier evaluation and scorecards are named."
+   "why": "RFI and RFP, supplier evaluation and scorecards are named; pricing and negotiation strategy is named; the role buys for construction projects."
   },
   {
    "tier": "more",
@@ -101,23 +100,9 @@ window.CARD["microsoft-site-procurement-manager"] = {
   {
    "tier": "more",
    "ids": [
-    "negotiate"
-   ],
-   "why": "pricing and negotiation strategy is named."
-  },
-  {
-   "tier": "more",
-   "ids": [
     "changes"
    ],
    "why": "routing change orders and watching their impact is named."
-  },
-  {
-   "tier": "more",
-   "ids": [
-    "bids"
-   ],
-   "why": "the role buys for construction projects."
   },
   {
    "tier": "more",
@@ -136,7 +121,7 @@ window.CARD["microsoft-site-procurement-manager"] = {
   {
    "tier": "more",
    "ids": [
-    "delay"
+    "plan"
    ],
    "why": "communicating delays and running contingency measures is named."
   },
@@ -171,8 +156,7 @@ window.CARD["microsoft-site-procurement-manager"] = {
   {
    "tier": "less",
    "ids": [
-    "capex",
-    "mrp"
+    "pm-budget"
    ],
    "why": "budget and material planning context."
   },
@@ -193,7 +177,7 @@ window.CARD["microsoft-site-procurement-manager"] = {
   {
    "tier": "less",
    "ids": [
-    "hire-fit"
+    "why"
    ],
    "why": "why you are moving into procurement, a likely screening topic."
   },

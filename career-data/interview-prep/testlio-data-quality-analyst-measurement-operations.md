@@ -9,7 +9,7 @@
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
 **Evidence strength:** Medium: Testlio prints its six steps and "3-4 weeks" in the posting, but its about 10 candidate reports (2 from 2025 or 2026) are for testing, engineering and management roles, none for analytics QA.
 **Process in one line:** printed in the posting: application, recruiter interview, hiring manager interview, stakeholder interview, reference checks, then offer and background check, which "typically takes 3-4 weeks"; no test is listed for this role, though two 2025 reports for other Testlio roles had online tests before the interviews.
-**Study first:** [Proxy and SDK debugging on web and mobile](../../site/subject.html?id=proxy-debug), [Analytics event tracking: the tracking plan and proving each event fires](../../site/subject.html?id=events), [Data quality](../../site/subject.html?id=quality), [The browser: cookies, CORS and developer tools](../../site/subject.html?id=browser)
+**Study first:** [Proxy and SDK debugging on web and mobile](../../site/subject.html?id=proxy-debug), [Data quality and event tracking](../../site/subject.html?id=quality), [The browser: cookies, CORS and developer tools](../../site/subject.html?id=browser)
 **Biggest risk:** this is an hourly contractor seat in a candidate pool, not a salaried job: weekly pay through PayPal or Payoneer, your own taxes, no benefits, your own MacBook and test device, through 2027-12-31, with pay not posted, so it may not meet your $80,000 salaried floor at all (as of 2026-12-23; [1] [2]).
 
 ## The 15-minute version (More important)
@@ -85,26 +85,24 @@ Typical: "our interview process typically takes 3-4 weeks to complete" ([1]); re
 
 Study sheet for the job family: [Data analyst](../../site/prepare.html?job=data-analyst) (its title match covers "data quality") ([15]).
 
-- More important: [Data quality](../../site/subject.html?id=quality) `quality` and [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile`: gaps, duplicates and undercounts.
+- More important: [Data quality and event tracking](../../site/subject.html?id=quality) `quality` and [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile`: gaps, duplicates and undercounts; tracking specs and proving each event fires as specified, the core duty.
 - More important: [The browser: cookies, CORS and developer tools](../../site/subject.html?id=browser) `browser` and [HTTP: methods, headers and status codes](../../site/subject.html?id=http) `http`: the network panel, and reading requests and payloads.
 - More important: [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api` and [An API call fails, or is slow](../../site/subject.html?id=api-fault) `api-fault`: Postman and reading calls and responses.
 - More important: [TLS and certificates](../../site/subject.html?id=tls) `tls`: a proxy needs a trusted root certificate to read HTTPS; the "Certificate pinning" term explains why a pinned app hides its traffic ([15]).
 - More important: [When a mobile app fails](../../site/subject.html?id=mobile) `mobile`: iPhone and Android testing.
-- More important: [Ad tech: the auction, the impression and two counts that disagree](../../site/subject.html?id=adtech) `adtech`: media measurement and counts that disagree.
-- More important: [Written answers and ticket exercises](../../site/subject.html?id=writing) `writing` and [How to search for a fault, out loud](../../site/subject.html?id=method) `method`: reproducible bug reports, and the root cause, not the symptom.
-- More important: [Log files and small scripts](../../site/subject.html?id=scripts) `scripts` and [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: raw logs and session data, and AI in testing.
+- More important: [Ad tech: the auction, the fees and the 2026 rules](../../site/subject.html?id=ind-ad) `ind-ad`: media measurement and counts that disagree; CTV ad prices, unmeasured CTV spend and video viewability, for "What do you know about our industry?" at a media client (added to the site 2026-12-23).
+- More important: [Write to a customer: first reply, updates, handover](../../site/subject.html?id=reply) `reply` and [How to search for a fault, out loud](../../site/subject.html?id=method) `method`: reproducible bug reports, and the root cause, not the symptom.
+- More important: [Log files, scripts and SRE coding tasks](../../site/subject.html?id=scripts) `scripts` and [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: raw logs and session data, and AI in testing.
 - More important: [Staffing agency calls, contracts and rates](../../site/subject.html?id=hire-agency) `hire-agency`: hourly contractor terms; its "1099 contract" term covers self-employment tax and insurance ([15]).
 - More important: [Before any online test: the rules, the setup and the pace](../../site/subject.html?id=oa-start) `oa-start`, [CoderPad, Karat, Codility and TestGorilla](../../site/subject.html?id=oa-code-other) `oa-code-other` and [Work style surveys, simulations and games](../../site/subject.html?id=oa-self) `oa-self`: two 2025 reports for other Testlio roles had tests before the interviews, including likely TestGorilla logic, reading and personality tests ([13], [14]).
 - More important: [Proxy and SDK debugging on web and mobile](../../site/subject.html?id=proxy-debug) `proxy-debug`: Charles Proxy setup on iPhone and Android, which the posting requires.
-- More important: [Analytics event tracking: the tracking plan and proving each event fires](../../site/subject.html?id=events) `events`: tracking specs and proving each event fires as specified, the core duty.
 - More important: [Connected TV and video ads](../../site/subject.html?id=ind-ctv) `ind-ctv`: connected TV is named in the posting: getting a test build onto Roku, Fire TV, Apple TV and Chromecast, and checking the ad calls in order.
 - Less important: [SQL](../../site/subject.html?id=sql) `sql` and [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`: finding duplicates in session data at scale.
 - Less important: [Three shapes of a fault: halfway, sometimes, only here](../../site/subject.html?id=patterns) `patterns`: events that fire only sometimes.
-- Less important: [Improve a dashboard](../../site/subject.html?id=dash) `dash`, [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics) `metrics` and [Statistics questions: p-values, spread and regression](../../site/subject.html?id=stats-basics) `stats-basics`: what a dashboard drop means.
+- Less important: [Improve a dashboard](../../site/subject.html?id=dash) `dash`, [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics) `metrics` and [Statistics questions: p-values, spread, regression and time to event](../../site/subject.html?id=stats-basics) `stats-basics`: what a dashboard drop means.
 - Less important: [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay`: an hourly rate is asked.
 - Less important: [Online tests](../../site/subject.html?id=tests) `tests` and [Speed reasoning tests: CCAT, Wonderlic, PI and SHL](../../site/subject.html?id=oa-speed) `oa-speed`: no reports either way for this role; the 2025 logic and reading tests were likely TestGorilla's ([13]).
-- Less important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories` and [Why this job, and why them?](../../site/subject.html?id=why) `why`.
-- Less important: [Ad tech: fees, privacy signals and the Google case](../../site/subject.html?id=ind-ad) `ind-ad`: CTV ad prices, unmeasured CTV spend and video viewability, for "What do you know about our industry?" at a media client (added to the site 2026-12-23).
+- Less important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories` and [Why this job, why them, and why you?](../../site/subject.html?id=why) `why`.
 - Can skip: none. No report shows that a Testlio round leaves any of these out.
 
 Missing from the site:

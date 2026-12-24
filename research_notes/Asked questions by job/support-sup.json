@@ -1,274 +1,3074 @@
 {
-"bank": "support-sup",
-"rows": [
-{"id":"ZH-10","ref":"support#r-method","jobs":["devops"],"kind":"tech","words":"A system misbehaves, and nobody knows why. How would you troubleshoot it, out loud?","src":["1point3acres, production engineer, 2026","https://www.1point3acres.com/interview/thread/1171189"],"year":2026},
-{"id":"DEV-01","ref":"support#y-resume","jobs":["devops"],"kind":"tech","words":"What do you work on every day in your current project?","src":["Blog post, DevOps engineer, 2025",""],"year":2025},
-{"id":"DEV-29","ref":"support#y-why","jobs":["devops"],"kind":"recruiter","words":"Why DevOps, and what are you strong and weak at?","src":["Hashnode, junior DevOps engineer, 2025","https://opsverse.hashnode.dev/my-devops-interview-experience-and-questions-2025"],"year":2025},
-{"id":"DEV-38","ref":"se#manager","jobs":["devops"],"kind":"tech","words":"Walk me through an automation project you owned: your design decisions and what the business got.","src":["Medium, DevOps engineer, 2025","https://medium.com/@sre-devops-interview/pwc-devops-interview-experience-questions-asked-badeea8eeda8"],"year":2025},
-{"id":"DEV-47","ref":"hire#intro","jobs":["devops"],"kind":"final","words":"Introduce yourself, and tell me why you want to join us.","src":["Medium, DevOps engineer, 2026","https://medium.com/@sre-devops-interview/siemens-devops-engineer-interview-experience-questions-099a6d962de1"],"year":2026},
-{"id":"DEV-53","ref":"support#y-reflect","jobs":["devops"],"kind":"final","words":"Tell me about a time the requirements changed halfway. What did you do?","src":["Taro, senior DevOps engineer, 2025","https://www.jointaro.com/interviews/companies/capital-one/experiences/senior-devops-engineer-mclean-va-june-1-2025-no-offer-positive-d09e0879/"],"year":2025},
-{"id":"DEV-54","ref":"incident#res-dr","jobs":["devops"],"kind":"tech","words":"Explain what RPO and RTO mean.","src":["Glassdoor, platform engineer, 2025","https://www.glassdoor.ca/Interview/Capital-One-Interview-E3736-RVW100285566.htm"],"year":2025},
-{"id":"DEV-56","ref":"support#y-why","jobs":["devops"],"kind":"recruiter","words":"What draws you to cloud work?","src":["Glassdoor, cloud engineer, 2025","https://www.glassdoor.com.au/Interview/Booz-Allen-Hamilton-Interview-E2735-RVW98662057.htm"],"year":2025},
-{"id":"DEV-60","ref":"support#y-resume","jobs":["devops"],"kind":"tech","words":"Which tools does your project use now, and what do you do with each one?","src":["Glassdoor, DevOps engineer, 2025","https://www.glassdoor.ie/Interview/JPMorganChase-Interview-E5224839-RVW95453055.htm"],"year":2025},
-{"id":"DEV-71","ref":"hire#manager","jobs":["devops"],"kind":"recruiter","words":"What makes you want to join this company?","src":["Taro, DevOps engineer, 2025","https://www.jointaro.com/interviews/companies/veeva-systems/experiences/devops-engineer-united-states-august-29-2025-no-offer-negative-160a23c1"],"year":2025},
-{"id":"DEV-72","ref":"support#g-fail","jobs":["devops"],"kind":"final","words":"Which weakness do you have, and what do you do about it?","src":["Taro, DevOps engineer, 2025","https://www.jointaro.com/interviews/companies/nasa/experiences/devops-engineer-united-states-february-22-2025-no-offer-neutral-5a8a0180"],"year":2025},
-{"id":"DEV-73","ref":"hire#intro","jobs":["devops"],"kind":"recruiter","words":"Tell me about yourself.","src":["Taro, DevOps engineer, 2025","https://www.jointaro.com/interviews/companies/meta/experiences/devops-engineer-united-states-june-24-2025-no-offer-neutral-14922eb2/"],"year":2025},
-{"id":"DEV-74","ref":"support#y-resume","jobs":["devops"],"kind":"tech","words":"What have you done with Kubernetes and Docker, and how did you keep them secure?","src":["Glassdoor, DevOps engineer, 2024","https://www.glassdoor.co.nz/Interview/Walmart-Interview-E715-RVW90498875.htm"],"year":2024},
-{"id":"DEV-76","ref":"devops#p-why","jobs":["devops"],"kind":"tech","words":"Take one project from your experience. What did you do, and why that way?","src":["Glassdoor, senior DevOps engineer, 2024","https://www.glassdoor.ie/Interview/Oracle-Interview-E1737-RVW92935713.htm"],"year":2024},
-{"id":"DEV-93","ref":"devops#cisecret","jobs":["devops"],"kind":"final","words":"How do you build security checks into CI/CD, and get a team to adopt them?","src":["Dataford, DevOps engineer, 2026","https://dataford.io/interview-guides/fannie-mae/devops-engineer"],"year":2026},
-{"id":"IT-04","ref":"it-hire","jobs":["it-gov"],"kind":"final","words":"Tell us about a difficult customer you dealt with. What did you do?","src":["Glassdoor, IT field technician, 2024","https://www.glassdoor.ca/Interview/canada-it-field-technician-interview-questions-SRCH_IL.0,6_KO7,26_SDRD.htm"],"year":2024},
-{"id":"IT-05","ref":"it-hire","jobs":["it-gov"],"kind":"final","words":"Describe a time you helped a customer who was upset.","src":["Glassdoor, desktop support technician, 2024","https://www.glassdoor.ca/Interview/offutt-a-f-b-desktop-support-technician-interview-questions-SRCH_IL.0,12_KO13,39_SDRD.htm"],"year":2024},
-{"id":"IT-06","ref":"support#u-angry","jobs":["it-gov"],"kind":"final","words":"An executive needs IT help. How do you contact them and set it up?","src":["Glassdoor, desktop support, 2024","https://www.glassdoor.ca/Interview/offutt-a-f-b-desktop-support-technician-interview-questions-SRCH_IL.0,12_KO13,39_SDRD.htm"],"year":2024},
-{"id":"IT-07","ref":"support#y-stories","jobs":["it-gov"],"kind":"tech","words":"How did you solve a technical problem, and how did you work with a difficult colleague?","src":["Glassdoor, desktop support, 2024","https://www.glassdoor.ca/Interview/offutt-a-f-b-desktop-support-technician-interview-questions-SRCH_IL.0,12_KO13,39_SDRD.htm"],"year":2024},
-{"id":"IT-10","ref":"it-hire","jobs":["it-gov"],"kind":"final","words":"What experience do you have with helping customers or users?","src":["Glassdoor, IT help desk technician, 2025","https://www.glassdoor.com/Interview/it-help-desk-technician-interview-questions-SRCH_KO0,23.htm"],"year":2025},
-{"id":"IT-12","ref":"support#g-how","jobs":["it-gov","support"],"kind":"tech","words":"What do you think about VMware since Broadcom bought it?","src":["Glassdoor, system administrator, 2024","https://www.glassdoor.com/Interview/new-jersey-us-systems-administrator-interview-questions-SRCH_IL.0,13_IS39_KO14,35_SDRD.htm"],"year":2024},
-{"id":"IT-13","ref":"support#y-stories","jobs":["it-gov"],"kind":"final","words":"Tell us about something you finished on your own, without much help.","src":["Glassdoor, county analyst, 2025","https://www.glassdoor.com/Interview/Allegheny-County-Interview-Questions-E131666.htm"],"year":2025},
-{"id":"IT-14","ref":"it-apps","jobs":["it-gov","bizops"],"kind":"tech","words":"You find that part of a business system is set up badly. What steps do you take?","src":["Glassdoor, application analyst, 2025","https://www.glassdoor.com/Interview/epic-applications-analyst-interview-questions-SRCH_KO0,25.htm"],"year":2025},
-{"id":"IT-15","ref":"hire#gap","jobs":["it-gov","bizops"],"kind":"recruiter","words":"What makes you look for something new right now?","src":["Glassdoor, application analyst, 2025","https://www.glassdoor.com/Interview/epic-applications-analyst-interview-questions-SRCH_KO0,25.htm"],"year":2025},
-{"id":"IT-19","ref":"support#y-resume","jobs":["it-gov"],"kind":"tech","words":"What help desk work have you done?","src":["Glassdoor, IT specialist, 2025","https://www.glassdoor.com/Interview/information-technology-specialist-interview-questions-SRCH_KO0,33_SDRD.htm"],"year":2025},
-{"id":"IT-20","ref":"hire#screen","jobs":["it-gov"],"kind":"final","words":"How does your experience match what this job needs?","src":["Glassdoor, IT specialist, 2025","https://www.glassdoor.com/Interview/State-of-California-Information-Technology-Specialist-Interview-Questions-EI_IE769657.0,19_KO20,53.htm"],"year":2025},
-{"id":"IT-23","ref":"hire#screen","jobs":["it-gov"],"kind":"recruiter","words":"Why did you apply, what are you good at, and how do you plan your time?","src":["Glassdoor, computer technician, 2025","https://www.glassdoor.com/Interview/Allentown-School-District-Interview-Questions-E390809.htm"],"year":2025},
-{"id":"IT-24","ref":"support#y-stories","jobs":["it-gov"],"kind":"final","words":"How do you share the work with other people on one project?","src":["Glassdoor, IT analyst, 2024","https://www.glassdoor.com/Interview/Chick-fil-A-Corporate-IT-Analyst-I-Interview-Questions-EI_IE5873.0,21_KO22,34.htm"],"year":2024},
-{"id":"IT-25","ref":"support#y-reflect","jobs":["it-gov"],"kind":"final","words":"What do you do when somebody criticizes your work?","src":["Glassdoor, IT analyst, 2024","https://www.glassdoor.com/Interview/Chick-fil-A-Corporate-IT-Analyst-Interview-Questions-EI_IE5873.0,21_KO22,32.htm"],"year":2024},
-{"id":"IT-26","ref":"hire#gap","jobs":["it-gov"],"kind":"recruiter","words":"What made you leave your last job?","src":["Glassdoor, IT service desk analyst, 2025","https://www.glassdoor.com.au/Interview/it-service-desk-analyst-interview-questions-SRCH_KO0,23.htm"],"year":2025},
-{"id":"IT-28","ref":"it-hire","jobs":["it-gov"],"kind":"final","words":"Where have you worked with customers, and what did you do for them?","src":["Glassdoor, IT service desk technician, 2025","https://www.glassdoor.com/Interview/it-support-services-technician-interview-questions-SRCH_KO0,30.htm"],"year":2025},
-{"id":"IT-29","ref":"support#u-angry","jobs":["it-gov"],"kind":"final","words":"A client is angry with you. How do you react?","src":["Glassdoor, IT support, 2025","https://www.glassdoor.com/Interview/it-support-services-technician-interview-questions-SRCH_KO0,30.htm"],"year":2025},
-{"id":"IT-30","ref":"support#y-resume","jobs":["it-gov"],"kind":"tech","words":"What do you do in your job now?","src":["Glassdoor, help desk or desktop support, 2025","https://www.glassdoor.com/Interview/Wisconsin-DOR-Interview-Questions-E42852.htm"],"year":2025},
-{"id":"IT-31","ref":"support#g-day","jobs":["it-gov"],"kind":"recruiter","words":"This job is onsite, with some travel. Does that work for you?","src":["Glassdoor, IT help desk technician, 2024","https://www.glassdoor.com.au/Interview/help-desk-technician-interview-questions-SRCH_KO0,20.htm"],"year":2024},
-{"id":"IT-34","ref":"incident#inc-sev","jobs":["it-gov"],"kind":"tech","words":"One user is locked out, another may be losing data. Who comes first, and what do you say?","src":["MeetAssist, IT support, 2026","https://meetassist.io/interview-questions/it-support"],"year":2026},
-{"id":"IT-46","ref":"support#u-angry","jobs":["it-gov"],"kind":"final","words":"An important person calls in a panic: everything is down. What do you say and do?","src":["Tracker.cv, IT technician, 2025","https://tracker.cv/en/interview-questions/it-technician"],"year":2025},
-{"id":"SRE-07","ref":"support#y-stories","jobs":["devops"],"kind":"final","words":"Give me one story each about conflict, ownership and a hard decision at work.","src":["LeetCode, SRE, 2026","https://leetcode.com/discuss/post/8301757/"],"year":2026},
-{"id":"SRE-08","ref":"hire#screen","jobs":["devops"],"kind":"recruiter","words":"What do you do in your job now, and why do you want this one?","src":["aced.io, SRE, 2025","https://www.aced.io/experiences/google-site-reliability-engineer-interview-3f10d4"],"year":2025},
-{"id":"SRE-09","ref":"","jobs":["devops"],"kind":"recruiter","words":"Which track do you want, software or systems? And Linux or networking for the deep round?","src":["aced.io, SRE, 2025","https://www.aced.io/experiences/google-site-reliability-engineer-interview-3f10d4"],"year":2025},
-{"id":"SRE-11","ref":"bi#walkthrough","jobs":["devops"],"kind":"recruiter","words":"Which piece of your work are you most proud of, and what did you do this year?","src":["aced.io, SRE, 2026","https://www.aced.io/experiences/google-site-reliability-engineer-interview-1cd797"],"year":2026},
-{"id":"SRE-30","ref":"support#y-stories","jobs":["devops"],"kind":"final","words":"Tell me about a conflict at work, and how you led the team through it.","src":["Reliability Whisperer, production engineer, 2025","https://reliabilitywhisperer.substack.com/p/2025meta-e4-production-engineer-interview"],"year":2025},
-{"id":"SRE-38","ref":"support#y-reflect","jobs":["devops"],"kind":"final","words":"Tell me about a time you changed someone's mind, and then saw that you were wrong.","src":["LeetCode, production engineer, 2025","https://leetcode.com/discuss/post/6763822/"],"year":2025},
-{"id":"SRE-65","ref":"hire#manager","jobs":["devops"],"kind":"tech","words":"What drives you, and why do you want to help this team with its problems?","src":["Blind, SRE, 2024","https://www.teamblind.com/post/apple-sre-interview-experience-offer-uwt0l2vp"],"year":2024},
-{"id":"SRE-66","ref":"devops#post","jobs":["devops"],"kind":"tech","words":"Tell me about an incident you handled with little help. What did you do?","src":["Reliability Whisperer, SRE, 2025","https://reliabilitywhisperer.substack.com/p/05-2025apple-icloud-sre-interview"],"year":2025},
-{"id":"SRE-71","ref":"incident#inc-lead","jobs":["devops","swe"],"kind":"tech","words":"A website is down right after a release, and you don't know the system. Where do you start?","src":["Reliability Whisperer, senior SRE, 2025","https://reliabilitywhisperer.substack.com/p/2025-bloomberg-senior-swesre-interview"],"year":2025},
-{"id":"SRE-72","ref":"incident#inc-lead","jobs":["devops","swe"],"kind":"tech","words":"Is it down for everyone, whom do you tell, and whom do you bring in?","src":["Reliability Whisperer, senior SRE, 2025","https://reliabilitywhisperer.substack.com/p/2025-bloomberg-senior-swesre-interview"],"year":2025},
-{"id":"SRE-75","ref":"design#ownproject","jobs":["devops","swe"],"kind":"tech","words":"Pick an automation project you liked, and tell me how you built it.","src":["Reliability Whisperer, senior SRE, 2025","https://reliabilitywhisperer.substack.com/p/2025-bloomberg-senior-swesre-interview"],"year":2025},
-{"id":"SRE-76","ref":"support#p-plain","jobs":["devops","swe"],"kind":"final","words":"How do you explain technical ideas to other people, and how do you like to work?","src":["Reliability Whisperer, senior SRE, 2025","https://reliabilitywhisperer.substack.com/p/2025-bloomberg-senior-swesre-interview"],"year":2025},
-{"id":"SRE-77","ref":"support#y-stories","jobs":["devops","swe"],"kind":"tech","words":"How do you work with a team in other places, and what if you disagree?","src":["Reliability Whisperer, senior SRE, 2025","https://reliabilitywhisperer.substack.com/p/2025-bloomberg-senior-swesre-interview"],"year":2025},
-{"id":"SRE-80","ref":"devops#p-why","jobs":["devops"],"kind":"tech","words":"Take one past project. What did you decide, why, and what would you change?","src":["Reliability Whisperer, SRE, 2025","https://reliabilitywhisperer.substack.com/p/2025etsy-sre-2-interview-experience"],"year":2025},
-{"id":"SRE-81","ref":"support#y-stories","jobs":["devops"],"kind":"final","words":"Tell me about a time you showed one of our company values.","src":["Reliability Whisperer, SRE, 2025","https://reliabilitywhisperer.substack.com/p/2025etsy-sre-2-interview-experience"],"year":2025},
-{"id":"SRE-83","ref":"incident#pre-launch","jobs":["devops"],"kind":"tech","words":"How do you check that a service is ready, and handle changes and incidents after that?","src":["Reliability Whisperer, senior production engineer, 2025","https://reliabilitywhisperer.substack.com/p/05-2025cisco-thousandeyes-production"],"year":2025},
-{"id":"SRE-96","ref":"devops#post","jobs":["devops"],"kind":"tech","words":"Walk me through a real incident, and tell me each decision you made and why.","src":["Final Round AI, senior SRE, 2026","https://www.finalroundai.com/community/t/datadog-sre-onsite-2026-the-observability-system-design-round-tests-a-mindset-shift-that-swe-candidates-almost-never-prep-for/258"],"year":2026},
-{"id":"SRE-97","ref":"","jobs":["devops"],"kind":"tech","words":"What do you know about network cards for very low latency?","src":["Reliability Whisperer, SRE, 2025","https://reliabilitywhisperer.substack.com/p/the-state-of-sredevops-interviews"],"year":2025},
-{"id":"TAM-03","ref":"support#u-hand","jobs":["support","implementation"],"kind":"final","words":"A customer is annoyed that a setup or a fix takes so long. What do you do?","src":["Glassdoor, technical account manager, 2025","https://www.glassdoor.co.nz/Interview/New-Relic-Technical-Account-Manager-Interview-Questions-EI_IE461657.0,9_KO10,35.htm"],"year":2025},
-{"id":"TAM-04","ref":"support#a-present","jobs":["support","implementation"],"kind":"final","words":"Pitch to this panel as if we were the client, then answer our business questions.","src":["Glassdoor, technical account manager, 2024","https://www.glassdoor.co.nz/Interview/New-Relic-Technical-Account-Manager-Interview-Questions-EI_IE461657.0,9_KO10,35.htm"],"year":2024},
-{"id":"TAM-08","ref":"support#a-churn","jobs":["implementation"],"kind":"tech","words":"A customer has gone quiet and hardly uses the product. What do you do?","src":["Glassdoor, customer success account manager, 2024","https://www.glassdoor.com/Interview/Microsoft-Interview-Questions-E1651.htm"],"year":2024},
-{"id":"TAM-09","ref":"support#a-present","jobs":["implementation"],"kind":"final","words":"Give us a short mock presentation, and say which assumptions you made.","src":["Glassdoor, customer success manager, 2025","https://www.glassdoor.com/Interview/Cloudflare-Interview-Questions-E430862.htm"],"year":2025},
-{"id":"TAM-10","ref":"support#a-book","jobs":["support","implementation"],"kind":"tech","words":"Two critical incident calls run at the same time, and both need you. What do you do?","src":["Glassdoor, support account manager, 2025","https://www.glassdoor.com/Interview/ServiceNow-Interview-Questions-E403326.htm"],"year":2025},
-{"id":"TAM-12","ref":"support#a-book","jobs":["implementation"],"kind":"tech","words":"How do you decide which customers come first, and plan your week?","src":["Glassdoor, customer success manager, 2024 to 2026","https://www.glassdoor.com/Interview/MongoDB-Interview-Questions-E433703.htm"],"year":0},
-{"id":"TAM-13","ref":"support#a-churn","jobs":["implementation"],"kind":"tech","words":"How do you lower the risk that a customer leaves?","src":["Glassdoor, customer success manager, 2024 to 2026","https://www.glassdoor.com/Interview/MongoDB-Interview-Questions-E433703.htm"],"year":0},
-{"id":"TAM-14","ref":"support#a-plan","jobs":["implementation"],"kind":"final","words":"Tell me about an account plan you made with sales that helped the customer.","src":["Glassdoor, customer success manager, 2024 to 2026","https://www.glassdoor.com/Interview/MongoDB-Interview-Questions-E433703.htm"],"year":0},
-{"id":"TAM-15","ref":"support#u-angry","jobs":["implementation"],"kind":"final","words":"A customer is hard to deal with. How do you handle it?","src":["Glassdoor, customer success manager, 2024 to 2026","https://www.glassdoor.com/Interview/MongoDB-Interview-Questions-E433703.htm"],"year":0},
-{"id":"TAM-17","ref":"se#why","jobs":["implementation"],"kind":"recruiter","words":"What draws you to technology, and why databases?","src":["Glassdoor, customer success manager, 2024 to 2026","https://www.glassdoor.com/Interview/MongoDB-Interview-Questions-E433703.htm"],"year":0},
-{"id":"TAM-19","ref":"hire#manager","jobs":["support","implementation"],"kind":"tech","words":"How have you helped customers with technical problems, and why do you want to join us?","src":["Glassdoor, technical customer role, 2026","https://www.glassdoor.com/Interview/MongoDB-Interview-Questions-E433703.htm"],"year":2026},
-{"id":"TAM-20","ref":"support#a-role","jobs":["implementation"],"kind":"recruiter","words":"Why this company, and why do you want to manage customer accounts?","src":["Glassdoor, customer success account manager, about 2024 to 2026","https://www.glassdoor.com/Interview/Microsoft-Interview-Questions-E1651.htm"],"year":0},
-{"id":"TAM-21","ref":"support#u-angry","jobs":["implementation"],"kind":"final","words":"Tell me about a difficult customer you worked with.","src":["Glassdoor, customer success account manager, about 2024 to 2026","https://www.glassdoor.com/Interview/Microsoft-Interview-Questions-E1651.htm"],"year":0},
-{"id":"TAM-23","ref":"support#a-book","jobs":["implementation"],"kind":"final","words":"You are behind on your targets. What do you do?","src":["Glassdoor, customer success account manager, about 2024 to 2026","https://www.glassdoor.com/Interview/Microsoft-Interview-Questions-E1651.htm"],"year":0},
-{"id":"TAM-24","ref":"incident#inc-lead","jobs":["implementation"],"kind":"tech","words":"A customer has critical issues. How do you support them, and stay calm under stress?","src":["Glassdoor, customer success account manager, about 2024 to 2026","https://www.glassdoor.com/Interview/Microsoft-Interview-Questions-E1651.htm"],"year":0},
-{"id":"TAM-26","ref":"se#manager","jobs":["implementation"],"kind":"final","words":"Describe a project you led that went well. What could have been better?","src":["Glassdoor, customer success account manager, about 2024 to 2026","https://www.glassdoor.com/Interview/Microsoft-Interview-Questions-E1651.htm"],"year":0},
-{"id":"TAM-27","ref":"support#u-angry","jobs":["implementation"],"kind":"final","words":"A customer is unhappy with our support. How do you talk to them?","src":["Glassdoor, customer success account manager, about 2024 to 2026","https://www.glassdoor.com/Interview/Microsoft-Interview-Questions-E1651.htm"],"year":0},
-{"id":"TAM-28","ref":"incident#inc-escalate","jobs":["implementation"],"kind":"final","words":"Tell me about a critical problem you solved together with another team.","src":["Glassdoor, customer success account manager, about 2024 to 2026","https://www.glassdoor.com/Interview/Microsoft-Interview-Questions-E1651.htm"],"year":0},
-{"id":"TAM-29","ref":"support#a-review","jobs":["implementation"],"kind":"final","words":"Run a service review with us as the customer. Then we talk about it.","src":["Glassdoor, customer success account manager, about 2024 to 2026","https://www.glassdoor.com/Interview/Microsoft-Interview-Questions-E1651.htm"],"year":0},
-{"id":"TAM-30","ref":"support#a-review","jobs":["implementation"],"kind":"final","words":"Present a review of the work we delivered for this customer.","src":["Glassdoor, customer success account manager, about 2024 to 2026","https://www.glassdoor.com/Interview/Microsoft-Interview-Questions-E1651.htm"],"year":0},
-{"id":"TAM-31","ref":"support#a-churn","jobs":["implementation"],"kind":"tech","words":"A customer is afraid of any risk or change. How do you work with them?","src":["Glassdoor, customer success account manager, about 2024 to 2026","https://www.glassdoor.com/Interview/Microsoft-Interview-Questions-E1651.htm"],"year":0},
-{"id":"TAM-34","ref":"gdb-worktools","jobs":["support","implementation"],"kind":"tech","words":"Which tools have you used to manage projects?","src":["Prepfully, technical account manager, 2026","https://prepfully.com/interview-questions/google/technical-account-manager"],"year":2026},
-{"id":"TAM-35","ref":"gdb-legacy","jobs":["support","implementation"],"kind":"tech","words":"You move a customer's data. How do you make sure that nothing is lost or changed?","src":["Prepfully, technical account manager, 2026","https://prepfully.com/interview-questions/google/technical-account-manager"],"year":2026},
-{"id":"TAM-37","ref":"support#p-plain","jobs":["support","implementation"],"kind":"tech","words":"Explain one of our products to a client who is not technical.","src":["Prepfully, technical account manager, 2026","https://prepfully.com/interview-questions/google/technical-account-manager"],"year":2026},
-{"id":"TAM-38","ref":"incident#inc-update","jobs":["support","implementation"],"kind":"tech","words":"A system is down. How do you keep the engineers and the client informed?","src":["Prepfully, technical account manager, 2026","https://prepfully.com/interview-questions/google/technical-account-manager"],"year":2026},
-{"id":"TAM-39","ref":"se#objections","jobs":["support","implementation"],"kind":"tech","words":"How do you answer a customer's objections during a sale?","src":["Prepfully, technical account manager, 2025","https://prepfully.com/interview-questions/google/technical-account-manager"],"year":2025},
-{"id":"TAM-40","ref":"support#a-plan","jobs":["support","implementation"],"kind":"final","words":"Give an example of selling more to a customer you already had.","src":["Prepfully, technical account manager, 2025","https://prepfully.com/interview-questions/google/technical-account-manager"],"year":2025},
-{"id":"TAM-42","ref":"support#a-plan","jobs":["support","implementation"],"kind":"tech","words":"How do you keep your most important accounts growing year after year?","src":["Prepfully, technical account manager, 2025","https://prepfully.com/interview-questions/google/technical-account-manager"],"year":2025},
-{"id":"TAM-43","ref":"support#u-idea","jobs":["support","implementation"],"kind":"final","words":"Tell me about a time you changed a client's mind.","src":["Prepfully, technical account manager, 2024","https://prepfully.com/interview-questions/google/technical-account-manager"],"year":2024},
-{"id":"TAM-45","ref":"se#why","jobs":["support","implementation"],"kind":"recruiter","words":"What interests you about this job and our company?","src":["Prepfully, technical account manager, 2024","https://prepfully.com/interview-questions/elastic/technical-account-manager"],"year":2024},
-{"id":"TAM-46","ref":"support#a-churn","jobs":["support","implementation"],"kind":"tech","words":"A client does not want to change anything. How do you handle it?","src":["Prepfully, technical account manager, 2024","https://prepfully.com/interview-questions/elastic/technical-account-manager"],"year":2024},
-{"id":"TAM-47","ref":"support#g-how","jobs":["support","implementation"],"kind":"tech","words":"What will customers expect in a few years that they don't expect today?","src":["Prepfully, technical account manager, 2024","https://prepfully.com/interview-questions/elastic/technical-account-manager"],"year":2024},
-{"id":"TSEA-01","ref":"support#u-angry","jobs":["support"],"kind":"final","words":"Tell me about a hard case or a hard customer you had.","src":["Glassdoor, technical support engineer, 2024","https://www.glassdoor.com/Interview/Cloudflare-Technical-Support-Engineer-Interview-Questions-EI_IE430862.0,10_KO11,37.htm"],"year":2024},
-{"id":"TSEA-07","ref":"oa#invite","jobs":["support"],"kind":"test","words":"Please take a short skills test before our first talk.","src":["Glassdoor, technical support engineer, 2025","https://www.glassdoor.com/Interview/Cloudflare-Technical-Support-Engineer-Interview-Questions-EI_IE430862.0,10_KO11,37.htm"],"year":2025},
-{"id":"TSEA-10","ref":"hire#intro","jobs":["solutions"],"kind":"recruiter","words":"Introduce yourself in less than a minute.","src":["Glassdoor, solutions engineer, 2026","https://www.glassdoor.com.au/Interview/Cloudflare-Interview-E430862-RVW99022246.htm"],"year":2026},
-{"id":"TSEA-13","ref":"se#takehome","jobs":["support"],"kind":"tech","words":"Please do this technical task at home before the next interview.","src":["Glassdoor, technical support engineer, 2024","https://www.glassdoor.com/Interview/Zendesk-Technical-Support-Engineer-Interview-Questions-EI_IE360923.0,7_KO8,34.htm"],"year":2024},
-{"id":"TSEA-14","ref":"support#r-method","jobs":["support"],"kind":"test","words":"Our test gives you systems that are broken. How do you work through one?","src":["Glassdoor, technical support engineer, 2025","https://www.glassdoor.com/Interview/Zendesk-Technical-Support-Engineer-Interview-Questions-EI_IE360923.0,7_KO8,34.htm"],"year":2025},
-{"id":"TSEA-15","ref":"support#r-method","jobs":["support"],"kind":"tech","words":"How do you find the cause of a bug?","src":["Glassdoor, principal technical support engineer, 2025","https://www.glassdoor.com/Interview/Zendesk-Technical-Support-Engineer-Interview-Questions-EI_IE360923.0,7_KO8,34.htm"],"year":2025},
-{"id":"TSEA-16","ref":"support#r-method","jobs":["support"],"kind":"tech","words":"How do you get a bug fixed, and keep the customer and your teams informed?","src":["Glassdoor, principal technical support engineer, 2025","https://www.glassdoor.com/Interview/Zendesk-Technical-Support-Engineer-Interview-Questions-EI_IE360923.0,7_KO8,34.htm"],"year":2025},
-{"id":"TSEA-17","ref":"support#g-day","jobs":["support"],"kind":"final","words":"How would you make work easier for the rest of the team?","src":["Glassdoor, premier support engineer, 2025","https://www.glassdoor.com/Interview/Zendesk-Premier-Support-Engineer-Interview-Questions-EI_IE360923.0,7_KO8,32.htm"],"year":2025},
-{"id":"TSEA-20","ref":"support#p-plain","jobs":["support"],"kind":"tech","words":"Explain a technical problem to someone who knows little about technology.","src":["Glassdoor, technical support, 2025","https://www.glassdoor.com/Interview/Twilio-Technical-Support-Engineer-Interview-Questions-EI_IE410790.0,6_KO7,33.htm"],"year":2025},
-{"id":"TSEA-22","ref":"support#r-method","jobs":["support"],"kind":"tech","words":"Here is a case from a customer. What would you do?","src":["Glassdoor, technical support engineer, 2025","https://www.glassdoor.com/Interview/ServiceNow-Technical-Support-Engineer-Interview-Questions-EI_IE403326.0,10_KO11,37.htm"],"year":2025},
-{"id":"TSEA-23","ref":"web#code-cs","jobs":["support"],"kind":"tech","words":"What do inheritance and polymorphism mean in code?","src":["Glassdoor, technical support engineer, 2025 to 2026","https://www.glassdoor.com/Interview/Salesforce-Technical-Support-Engineer-Interview-Questions-EI_IE11159.0,10_KO11,37.htm"],"year":0},
-{"id":"TSEA-24","ref":"web#code-cs","jobs":["support"],"kind":"tech","words":"When do you overload a method, and when do you override it?","src":["Glassdoor, technical support engineer, 2025 to 2026","https://www.glassdoor.com/Interview/Salesforce-Technical-Support-Engineer-Interview-Questions-EI_IE11159.0,10_KO11,37.htm"],"year":0},
-{"id":"TSEA-28","ref":"se#sfdc","jobs":["support"],"kind":"tech","words":"Which lifecycle hooks does a Lightning web component have, and when does each one run?","src":["Glassdoor, technical support engineer, 2025 to 2026","https://www.glassdoor.com/Interview/Salesforce-Technical-Support-Engineer-Interview-Questions-EI_IE11159.0,10_KO11,37.htm"],"year":0},
-{"id":"TSEA-29","ref":"se#sfdc","jobs":["support"],"kind":"tech","words":"What does an Apex trigger do, and when does it run?","src":["Glassdoor, technical support engineer, 2025 to 2026","https://www.glassdoor.com/Interview/Salesforce-Technical-Support-Engineer-Interview-Questions-EI_IE11159.0,10_KO11,37.htm"],"year":0},
-{"id":"TSEA-30","ref":"support#u-queue","jobs":["support"],"kind":"final","words":"How do you work under pressure when everything is urgent?","src":["Glassdoor, technical support engineer, 2025 to 2026","https://www.glassdoor.com/Interview/Salesforce-Technical-Support-Engineer-Interview-Questions-EI_IE11159.0,10_KO11,37.htm"],"year":0},
-{"id":"TSEA-31","ref":"support#u-angry","jobs":["support"],"kind":"final","words":"What do you do with a customer who is difficult?","src":["Glassdoor, technical support engineer, 2025 to 2026","https://www.glassdoor.com/Interview/Salesforce-Technical-Support-Engineer-Interview-Questions-EI_IE11159.0,10_KO11,37.htm"],"year":0},
-{"id":"TSEA-32","ref":"support#r-tickets","jobs":["support"],"kind":"test","words":"Answer these customer tickets in writing, clearly and in good English.","src":["Employer's hiring page, support engineer, 2026","https://handbook.gitlab.com/handbook/hiring/candidate-faq"],"year":2026},
-{"id":"TSEA-35","ref":"support#r-role","jobs":["support"],"kind":"tech","words":"I'm the customer, and this is my problem. What do you ask me?","src":["Employer's hiring page, support engineer, 2026","https://handbook.gitlab.com/job-description-library/engineering/support-engineer/"],"year":2026},
-{"id":"TSEA-36","ref":"support#u-queue","jobs":["support"],"kind":"tech","words":"You have several tasks. Which one needs you first, and why?","src":["Prepfully, support engineer, 2026","https://prepfully.com/interview-questions/atlassian/support-engineer"],"year":2026},
-{"id":"TSEA-37","ref":"support#u-angry","jobs":["support"],"kind":"final","words":"How do you calm a frustrated customer and work on the problem at the same time?","src":["Prepfully, support engineer, 2026","https://prepfully.com/interview-questions/atlassian/support-engineer"],"year":2026},
-{"id":"TSEA-38","ref":"sup-websec","jobs":["support"],"kind":"tech","words":"You think that someone broke into a customer's account. What do you do first?","src":["Prepfully, support engineer, 2026","https://prepfully.com/interview-questions/atlassian/support-engineer"],"year":2026},
-{"id":"TSEA-39","ref":"sup-web","jobs":["support"],"kind":"tech","words":"You meet a technical problem that is new to you. What do you use to solve it?","src":["Prepfully, support engineer, 2025","https://prepfully.com/interview-questions/atlassian/support-engineer"],"year":2025},
-{"id":"TSEA-43","ref":"support#g-day","jobs":["support"],"kind":"tech","words":"What does a normal day in support look like?","src":["Prepfully, support engineer, 2024","https://prepfully.com/interview-questions/atlassian/support-engineer"],"year":2024},
-{"id":"TSEA-44","ref":"web#web-render","jobs":["support"],"kind":"tech","words":"Server-side or client-side rendering: how do they differ, and when do you pick which?","src":["Prepfully, support engineer, 2024","https://prepfully.com/interview-questions/atlassian/support-engineer"],"year":2024},
-{"id":"TSEA-46","ref":"psk-virt","jobs":["support"],"kind":"tech","words":"How does virtualization work, and which types do you know?","src":["Prepfully, technical support engineer, 2026","https://prepfully.com/interview-questions/cloudflare/technical-support-engineer"],"year":2026},
-{"id":"TSEA-47","ref":"incident#inc-escalate","jobs":["support"],"kind":"tech","words":"A customer's case is very technical. When do you escalate it?","src":["Prepfully, technical support engineer, 2026","https://prepfully.com/interview-questions/cloudflare/technical-support-engineer"],"year":2026},
-{"id":"TSEA-49","ref":"support#u-angry","jobs":["support"],"kind":"final","words":"How do you show an upset customer that you are listening?","src":["Prepfully, technical support engineer, 2025","https://prepfully.com/interview-questions/cloudflare/technical-support-engineer"],"year":2025},
-{"id":"TSEA-50","ref":"support#u-hand","jobs":["support"],"kind":"final","words":"A fix takes longer than you said. How do you keep the customer's trust?","src":["Prepfully, technical support engineer, 2025","https://prepfully.com/interview-questions/cloudflare/technical-support-engineer"],"year":2025},
-{"id":"TSEC-08","ref":"support#g-fail","jobs":["support","aws-support"],"kind":"final","words":"What are you good at, and what are you weak at?","src":["AmbitionBox, technical support engineer, 2024","https://www.ambitionbox.com/interviews/microsoft-corporation-interview-questions/technical-support-engineer"],"year":2024},
-{"id":"TSEC-09","ref":"support#y-stories","jobs":["support","aws-support"],"kind":"final","words":"Tell me about a hard moment at work and how you got through it.","src":["AmbitionBox, technical support engineer, 2024","https://www.ambitionbox.com/interviews/microsoft-corporation-interview-questions/technical-support-engineer"],"year":2024},
-{"id":"TSEC-10","ref":"support#y-resume","jobs":["support","aws-support"],"kind":"tech","words":"What do you do on a normal day in your job?","src":["AmbitionBox, technical support engineer, 2024","https://www.ambitionbox.com/interviews/microsoft-corporation-interview-questions/technical-support-engineer"],"year":2024},
-{"id":"TSEC-11","ref":"hire#intro","jobs":["support","aws-support"],"kind":"tech","words":"Tell me about yourself.","src":["AmbitionBox, technical support engineer, 2024","https://www.ambitionbox.com/interviews/microsoft-corporation-interview-questions/technical-support-engineer"],"year":2024},
-{"id":"TSEC-14","ref":"db#backup","jobs":["support","aws-support"],"kind":"tech","words":"Which kinds of backup do you know, and when do you use each one?","src":["AmbitionBox, support engineer, 2024","https://www.ambitionbox.com/interviews/microsoft-corporation-interview-questions/support-engineer"],"year":2024},
-{"id":"TSEC-15","ref":"db#backup","jobs":["support","aws-support"],"kind":"tech","words":"How do incremental, differential, synthetic full and active full backups differ?","src":["AmbitionBox, support engineer, 2024","https://www.ambitionbox.com/interviews/microsoft-corporation-interview-questions/support-engineer"],"year":2024},
-{"id":"TSEC-16","ref":"hire#intro","jobs":["support","aws-support"],"kind":"final","words":"Introduce yourself, and take us through your resume.","src":["Glassdoor, AI and ML support engineer, 2024","https://static.glassdoor.com.ar/Interview/Microsoft-Technical-Support-Engineer-Interview-Questions-EI_IE1651.0,9_KO10,36_IP9.htm"],"year":2024},
-{"id":"TSEC-17","ref":"it-pc","jobs":["support","it-gov"],"kind":"tech","words":"A Mac has become slow. What are the usual causes, and how do you fix them?","src":["Prepfully, support engineer, 2026","https://prepfully.com/interview-questions/microsoft/support-engineer"],"year":2026},
-{"id":"TSEC-19","ref":"support#r-method","jobs":["support","aws-support"],"kind":"final","words":"Tell me about a problem your usual steps didn't solve. What did you try then?","src":["Prepfully, support engineer, 2025","https://prepfully.com/interview-questions/microsoft/support-engineer"],"year":2025},
-{"id":"TSEC-21","ref":"sup-web","jobs":["support","aws-support"],"kind":"tech","words":"You know nothing about this issue. What is your first step?","src":["Prepfully, support engineer, 2024","https://prepfully.com/interview-questions/microsoft/support-engineer"],"year":2024},
-{"id":"TSEC-24","ref":"support#r-method","jobs":["support","aws-support"],"kind":"tech","words":"A problem comes and goes. What information do you collect?","src":["Prepfully, support engineer, 2024","https://prepfully.com/interview-questions/microsoft/support-engineer"],"year":2024},
-{"id":"TSEC-26","ref":"support#u-queue","jobs":["support","aws-support"],"kind":"tech","words":"Several things are broken at once. Which one do you fix first?","src":["Prepfully, support engineer, 2024","https://prepfully.com/interview-questions/microsoft/support-engineer"],"year":2024},
-{"id":"TSEC-30","ref":"support#u-unsure","jobs":["support","aws-support"],"kind":"tech","words":"A customer asks something you can't answer. What do you say?","src":["Prepfully, support engineer, 2024","https://prepfully.com/interview-questions/microsoft/support-engineer?page=2"],"year":2024},
-{"id":"TSEC-35","ref":"support#u-unsure","jobs":["support","aws-support"],"kind":"tech","words":"In five minutes a customer calls about a technology you don't know. What do you do?","src":["Prepfully, support engineer, 2024","https://prepfully.com/interview-guides/microsoft-support-engineer.md"],"year":2024},
-{"id":"TSEC-36","ref":"support#u-angry","jobs":["support","aws-support"],"kind":"final","words":"When it gets hard, who comes first: the customer or the product?","src":["Prepfully, support engineer, 2024","https://prepfully.com/interview-guides/microsoft-support-engineer.md"],"year":2024},
-{"id":"TSEC-38","ref":"support#u-angry","jobs":["support","aws-support"],"kind":"final","words":"How do you deal with customers when things get difficult?","src":["Glassdoor, cloud support engineer, 2026","https://www.glassdoor.co.uk/Interview/Google-Cloud-Interview-E3162960-RVW97209663.htm"],"year":2026},
-{"id":"TSEC-44","ref":"psk-langs","jobs":["support","aws-support"],"kind":"tech","words":"What is Java, and what is it used for?","src":["AmbitionBox, technical support engineer, 2026","https://www.ambitionbox.com/interviews/google-interview-questions/technical-support-engineer"],"year":2026},
-{"id":"TSEC-56","ref":"sup-ml","jobs":["support","solutions"],"kind":"tech","words":"How does a machine learning model learn, and how would you use one on text?","src":["Medium, technical solutions consultant, 2025",""],"year":2025},
-{"id":"TSEC-60","ref":"revops#objects","jobs":["support"],"kind":"tech","words":"How does a sale move from a lead to a closed deal in a CRM?","src":["AmbitionBox, technical support engineer, 2024","https://www.ambitionbox.com/interviews/oracle-interview-questions/technical-support-engineer"],"year":2024},
-{"id":"TSEC-61","ref":"support#p-plain","jobs":["aws-support"],"kind":"recruiter","words":"How do you make sure that people understand you when you explain something?","src":["AmbitionBox, cloud support engineer, 2024","https://www.ambitionbox.com/interviews/ibm-interview-questions/cloud-support-engineer"],"year":2024},
-{"id":"TSEC-62","ref":"hire#screen","jobs":["aws-support"],"kind":"recruiter","words":"Tell me about your projects and your time at college.","src":["AmbitionBox, cloud support engineer, 2024","https://www.ambitionbox.com/interviews/ibm-interview-questions/cloud-support-engineer"],"year":2024},
-{"id":"TSEC-63","ref":"hire#intro","jobs":["support"],"kind":"recruiter","words":"Please introduce yourself.","src":["AmbitionBox, technical support engineer, 2025","https://www.ambitionbox.com/interviews/akamai-technologies-interview-questions/technical-support-engineer"],"year":2025},
-{"id":"TSEC-64","ref":"hire#screen","jobs":["support"],"kind":"recruiter","words":"What are your main skills?","src":["AmbitionBox, technical support engineer, 2025","https://www.ambitionbox.com/interviews/akamai-technologies-interview-questions/technical-support-engineer"],"year":2025},
-{"id":"TSEC-65","ref":"hire#screen","jobs":["support"],"kind":"recruiter","words":"What would you bring to our company?","src":["AmbitionBox, technical support engineer, 2025","https://www.ambitionbox.com/interviews/akamai-technologies-interview-questions/technical-support-engineer"],"year":2025},
-{"id":"TSED-04","ref":"support#r-role","jobs":["support"],"kind":"tech","words":"I'm a customer with a problem right now. Ask me questions; you may use our docs.","src":["Glassdoor, technical support engineer, 2026","https://www.glassdoor.co.uk/Interview/Datadog-Technical-Support-Engineer-Interview-Questions-EI_IE762009.0,7_KO8,34.htm"],"year":2026},
-{"id":"TSED-05","ref":"incident#adv-write","jobs":["support"],"kind":"tech","words":"A customer opened a ticket. What does your written reply look like?","src":["Glassdoor, technical support engineer, 2026","https://www.glassdoor.co.uk/Interview/Datadog-Technical-Support-Engineer-Interview-Questions-EI_IE762009.0,7_KO8,34.htm"],"year":2026},
-{"id":"TSED-06","ref":"support#y-stories","jobs":["support"],"kind":"final","words":"Tell me about a hard project you finished with little help.","src":["Glassdoor, technical support engineer, 2024","https://www.glassdoor.co.in/Interview/Datadog-Interview-E762009-RVW97247107.htm"],"year":2024},
-{"id":"TSED-07","ref":"support#u-angry","jobs":["support"],"kind":"final","words":"You are on a call, and the customer gets more and more frustrated. What do you do?","src":["Glassdoor, technical support engineer, 2024","https://www.glassdoor.co.uk/Interview/Datadog-Technical-Support-Engineer-Interview-Questions-EI_IE762009.0,7_KO8,34.htm"],"year":2024},
-{"id":"TSED-08","ref":"support#r-method","jobs":["support"],"kind":"tech","words":"Something is broken. Walk me through how you troubleshoot.","src":["AmbitionBox, technical support engineer, 2025","https://www.ambitionbox.com/interviews/datadog-interview-questions/technical-support-engineer"],"year":2025},
-{"id":"TSED-09","ref":"support#y-resume","jobs":["support"],"kind":"tech","words":"Tell me about a project you worked on.","src":["AmbitionBox, technical support engineer, 2025","https://www.ambitionbox.com/interviews/datadog-interview-questions/technical-support-engineer"],"year":2025},
-{"id":"TSED-11","ref":"support#y-resume","jobs":["support"],"kind":"tech","words":"What have you done with Linux and Oracle databases?","src":["Glassdoor, technical services engineer, 2025","https://www.glassdoor.co.in/Interview/MongoDB-Technical-Support-Engineer-Interview-Questions-EI_IE433703.0,7_KO8,34.htm"],"year":2025},
-{"id":"TSED-12","ref":"support#r-method","jobs":["support"],"kind":"tech","words":"Which steps do you follow when you troubleshoot?","src":["Glassdoor, technical services engineer, 2025","https://www.glassdoor.co.in/Interview/MongoDB-Technical-Support-Engineer-Interview-Questions-EI_IE433703.0,7_KO8,34.htm"],"year":2025},
-{"id":"TSED-15","ref":"support#y-stories","jobs":["support"],"kind":"final","words":"What was a hard moment in your last support job, and what did you do?","src":["Glassdoor, support engineer, 2026","https://www.glassdoor.co.uk/Interview/Elastic-Support-Engineer-Interview-Questions-EI_IE751551.0,7_KO8,24.htm"],"year":2026},
-{"id":"TSED-17","ref":"db#dbtypes","jobs":["support","aws-support"],"kind":"tech","words":"What is the difference between OLAP and OLTP?","src":["Glassdoor, cloud support engineer, 2024","https://www.glassdoor.com/Interview/Snowflake-Interview-RVW87694935.htm"],"year":2024},
-{"id":"TSED-19","ref":"dataeng#sfchange","jobs":["support","aws-support"],"kind":"tech","words":"How do you load and transform data in a cloud warehouse, and how good is your SQL?","src":["Glassdoor, cloud support engineer, 2024","https://www.glassdoor.com/Interview/Snowflake-Interview-RVW88076205.htm"],"year":2024},
-{"id":"TSED-21","ref":"support#y-resume","jobs":["support"],"kind":"tech","words":"Let's go through your resume. Tell me more about this line.","src":["Glassdoor, support engineer, 2025","https://www.glassdoor.com/Interview/Snowflake-Interview-E928471-RVW100896135.htm"],"year":2025},
-{"id":"TSED-23","ref":"design#clouds","jobs":["support"],"kind":"tech","words":"Which cloud services do you know, and what does each one do?","src":["Glassdoor, senior support engineer, 2025","https://www.glassdoor.com.au/Interview/Snowflake-Interview-E928471-RVW103483587.htm"],"year":2025},
-{"id":"TSED-24","ref":"support#y-stories","jobs":["support","aws-support"],"kind":"final","words":"When did something at work go badly, and how did you handle it?","src":["AmbitionBox, senior cloud support engineer, 2025","https://www.ambitionbox.com/interviews/snowflake-interview-questions/senior-cloud-support-engineer"],"year":2025},
-{"id":"TSED-25","ref":"support#u-hand","jobs":["support","aws-support"],"kind":"final","words":"How do you speak up for a customer inside your own company?","src":["AmbitionBox, senior cloud support engineer, 2025","https://www.ambitionbox.com/interviews/snowflake-interview-questions/senior-cloud-support-engineer"],"year":2025},
-{"id":"TSED-26","ref":"support#r-method","jobs":["support","aws-support"],"kind":"tech","words":"How would you troubleshoot a problem with the tools in this job description?","src":["AmbitionBox, senior cloud support engineer, 2025","https://www.ambitionbox.com/interviews/snowflake-interview-questions/senior-cloud-support-engineer"],"year":2025},
-{"id":"TSED-37","ref":"web#code-js","jobs":["support"],"kind":"tech","words":"How does JavaScript work? Explain the basics.","src":["Glassdoor, technical support engineer, 2025","https://www.glassdoor.ie/Interview/New-Relic-Interview-E461657-RVW96604163.htm"],"year":2025},
-{"id":"TSED-38","ref":"support#u-angry","jobs":["support"],"kind":"final","words":"A customer is difficult and will not calm down. What do you do?","src":["Glassdoor, technical support engineer, 2025","https://api.glassdoor.com/Interview/New-Relic-Technical-Support-Engineer-Interview-Questions-EI_IE461657.0,9_KO10,36.htm"],"year":2025},
-{"id":"TSED-42","ref":"support#r-method","jobs":["support"],"kind":"tech","words":"Here is a customer problem. How would you troubleshoot it, step by step?","src":["Glassdoor, technical support engineer, 2024","https://www.glassdoor.ca/Interview/Splunk-Interview-E117313-RVW70123889.htm"],"year":2024},
-{"id":"TSED-49","ref":"support#y-resume","jobs":["support"],"kind":"tech","words":"What was your own part in the projects on your resume?","src":["AmbitionBox, technical support engineer, 2024","https://www.ambitionbox.com/interviews/redis-labs-interview-questions"],"year":2024},
-{"id":"TSED-50","ref":"sup-dep-basics","jobs":["support"],"kind":"tech","words":"What is CI/CD, and how does a release get to production?","src":["AmbitionBox, technical support engineer, 2024","https://www.ambitionbox.com/interviews/redis-labs-interview-questions"],"year":2024},
-{"id":"TSED-54","ref":"support#y-resume","jobs":["support"],"kind":"tech","words":"Tell me more about the work on your resume.","src":["AmbitionBox, technical support engineer, 2024","https://www.ambitionbox.com/interviews/couchbase-interview-questions/technical-support-engineer"],"year":2024},
-{"id":"TSED-58","ref":"hire#aiscreen","jobs":["support"],"kind":"final","words":"Tell me about a hard technical problem you solved, step by step.","src":["CleverPrep, support engineer, 2025","https://www.cleverprep.com/companies/snowflake/support-engineer"],"year":2025},
-{"id":"TSED-60","ref":"support#r-role","jobs":["support","implementation"],"kind":"final","words":"One of us plays the customer. Find the fault, and keep the customer calm.","src":["Dataford, customer success engineer, 2026","https://dataford.io/interview-guides/datadog/customer-success-engineer"],"year":2026},
-{"id":"B121","ref":"linux#kernel","jobs":["aws-support"],"kind":"tech","words":"What does the kernel do, and how is its own work different from a normal program's?","src":["Glassdoor, cloud support engineer, no date","https://www.glassdoor.com/Interview/Technical-Deployment-Strategies-how-to-use-them-How-to-configure-servers-Docker-Docker-networking-Host-Bridge-Docke-QTN_6901876.htm"],"year":0},
-{"id":"B133","ref":"linux#lvm","jobs":["aws-support"],"kind":"tech","words":"What is LVM, and why would you use it?","src":["Glassdoor, cloud support engineer, 2025","https://www.glassdoor.co.uk/Interview/Amazon-Cloud-Support-Engineer-Interview-Questions-EI_IE6036.0,6_KO7,29.htm"],"year":2025},
-{"id":"B134","ref":"linux#fstab","jobs":["aws-support"],"kind":"tech","words":"Users say the shared folder is slow, over NFS or SMB. What do you check?","src":["Glassdoor, cloud support engineer, 2025","https://www.glassdoor.co.uk/Interview/Amazon-Cloud-Support-Engineer-Interview-Questions-EI_IE6036.0,6_KO7,29.htm"],"year":2025},
-{"id":"B145","ref":"it-pc","jobs":["aws-support"],"kind":"tech","words":"A Windows PC crashes with a blue screen. How do you find the cause?","src":["AmbitionBox, cloud support engineer, 2024","https://www.ambitionbox.com/interviews/amazon-web-services-interview-questions/cloud-support-engineer"],"year":2024},
-{"id":"B146","ref":"it-accounts","jobs":["aws-support"],"kind":"tech","words":"What are Group Policy, organizational units and the registry, and what do you do with them?","src":["Glassdoor, cloud support engineer, 2015","https://www.glassdoor.com/Interview/Amazon-Cloud-Support-Engineer-DevOps-Interview-Questions-EI_IE6036.0,6_KO7,36.htm"],"year":2015},
-{"id":"B163","ref":"sup-osbasics","jobs":["aws-support"],"kind":"tech","words":"In PowerShell, how do you read a file and keep only the lines you need?","src":["Glassdoor, cloud support engineer, 2015","https://www.glassdoor.com/Interview/Amazon-Cloud-Support-Engineer-DevOps-Interview-Questions-EI_IE6036.0,6_KO7,36.htm"],"year":2015}
-],
-"refs": {
-"support#u-angry": {"ask":"How do you handle an angry or difficult customer?","also":["A customer is shouting at you on the phone. What do you do?","A VIP calls in a panic: everything is down. What do you say?","Who comes first, the customer or the product?"]},
-"support#r-method": {"ask":"How do you troubleshoot? Walk me through your method.","also":["A problem comes and goes. What information do you collect?","Tell me about a problem that your usual steps didn't solve.","How do you get a bug fixed and keep everybody informed?"]},
-"support#y-resume": {"ask":"Pick a project from your resume. What did you do yourself, and which tools did you use?","also":["What do you do day to day in your current job?","Pick one project from your resume and tell me how it broke.","Tell me more about this line on your resume."]},
-"support#y-stories": {"ask":"Tell me about a difficult situation or a conflict at work, and how you handled it.","also":["Tell me about a conflict with a colleague.","Tell me about a hard project you finished with little help.","Tell me about a time when you had to give someone bad news."]},
-"hire#intro": {"ask":"Tell me about yourself.","also":["Introduce yourself in less than a minute.","Take us through your resume.","Tell me about yourself, and why you want to join us."]},
-"hire#screen": {"ask":"Walk me through your background, and tell me why you're looking.","also":["What are your main skills?","What would you bring to our company?","How does your experience match this job?"]},
-"it-hire": {"ask":"Tell us about a time you helped a user who was upset.","also":["What experience do you have with helping customers or users?","Tell us about a difficult customer you dealt with."]},
-"support#a-churn": {"ask":"A customer hardly uses the product and may leave. What do you do?","also":["A customer has gone quiet. How do you win them back?","How do you lower the risk that a customer leaves?","How do you work with a customer who is afraid of change?"]},
-"support#p-plain": {"ask":"Explain something technical, such as DNS, to someone who is not technical.","also":["Explain one of our products to a client who is not technical.","How do you explain technical ideas to other people?"]},
-"hire#manager": {"ask":"Why do you want to work on this team?","also":["What makes you want to join this company?","What motivates you in your work?"]},
-"incident#inc-lead": {"ask":"A website is down right after a release. What do you do in the first minutes?","also":["Whom do you tell, and whom do you bring in?","A customer has critical issues. How do you support them and stay calm?","A customer's checkout is down. Ten people are on the call, all talking. What do you do?"]},
-"support#a-book": {"ask":"You own 30 accounts. How do you decide where your time goes each week?","also":["How do you decide which customers come first?","Two critical incident calls need you at the same time. What do you do?","You are behind on your targets. What do you do?"]},
-"support#a-plan": {"ask":"How would you build an account plan together with the account executive?","also":["Tell me about an account plan you made with sales.","Give an example of selling more to a customer you already had.","How do you keep an important account growing?"]},
-"support#g-day": {"ask":"What do you think you'd do here on a normal Tuesday?","also":["What does a normal day in support look like?","Can you work onsite, and are you able to travel?","How would you help the rest of the team?"]},
-"support#r-role": {"ask":"I'm your customer, and nobody in our office can open the dashboard. Go.","also":["I'm the customer, and this is my problem. What do you ask me?","Find the fault, and keep the customer calm. You may use our docs."]},
-"support#u-hand": {"ask":"A fix takes longer than the customer expected. What do you tell them?","also":["A customer is annoyed that it takes so long. What do you do?","How do you speak up for a customer inside your own company?"]},
-"support#u-queue": {"ask":"Three tickets arrive at once. How do you decide where to start?","also":["Several things are broken at once. Which one do you fix first?","How do you work under pressure when everything is urgent?"]},
-"support#y-reflect": {"ask":"Tell me about a time you convinced others, and then found out that you were wrong.","also":["Tell me about feedback that was hard to hear.","The requirements changed halfway. What did you do?","You missed a target. What did you do?"]},
-"db#backup": {"ask":"Which kinds of backup do you know, and how would you get deleted rows back?","also":["How do incremental and differential backups differ?","What is a synthetic full backup?","Someone deleted the wrong rows at 14:32. How do you get them back?"]},
-"devops#p-why": {"ask":"Walk me through a release process or project you built: the decisions, why, and what you'd change.","also":["Take one project from your experience. Why did you build it that way?","What would you do differently in that project today?"]},
-"devops#post": {"ask":"Walk me through a real incident: what broke, what did you decide, and what changed afterwards?","also":["Tell me about a time something of yours broke in production. What changed afterwards?","Tell me about an incident you handled with little help."]},
-"hire#gap": {"ask":"Why did you leave your last job, and what have you done since?","also":["What makes you look for something new right now?"]},
-"incident#inc-escalate": {"ask":"When do you escalate a case, and how do you hand it over?","also":["You've worked on a case for an hour, and you're stuck. What do you do?","Tell me about a critical problem you solved together with another team."]},
-"it-pc": {"ask":"A user says their computer is not working. Walk me through what you do.","also":["A Mac has become slow. What do you check?","A Windows PC shows a blue screen. How do you find the cause?"]},
-"se#manager": {"ask":"Walk me through a project that you led.","also":["What did you decide in that project, and what did the business get?","What could you have done better in that project?"]},
-"se#sfdc": {"ask":"What is an Apex trigger, and why can one fail when 5,000 records are loaded?","also":["When does an Apex trigger run?","Which lifecycle hooks does a Lightning web component have?"]},
-"se#why": {"ask":"Why do you want this job, and why with us?","also":["You are an engineer. Why do you want to spend your day with customers?","What interests you about this job and our company?","What draws you to technology?"]},
-"sup-web": {"ask":"How do you approach a problem you have never seen?","also":["You know nothing about this issue. What is your first step?","What do you use to solve a technical problem that is new to you?"]},
-"support#a-present": {"ask":"You'll present a mock onboarding for a new customer. How do you prepare, and what's in it?","also":["Pitch to this panel as if we were the client.","Give a short mock presentation, and say which assumptions you made."]},
-"support#a-review": {"ask":"Run a short service review for this customer. We're their leadership team.","also":["Present a review of the work we delivered for this customer."]},
-"support#g-fail": {"ask":"What is your biggest weakness, and what do you do about it?","also":["What are you good at, and what are you weak at?","If we decide against you, what will the reason be?"]},
-"support#g-how": {"ask":"How do you learn something new, and keep up with changes in this field?","also":["How do you learn something new when there isn't much time?","What do you think about VMware since Broadcom bought it?","What will customers expect in a few years that they don't expect today?"]},
-"support#u-unsure": {"ask":"A customer asks something that you don't know. What do you say?","also":["In five minutes a customer calls about a technology you don't know. What do you do?","The customer asks why it happened, and you don't know yet. What do you write?"]},
-"support#y-why": {"ask":"Why do you want support, DevOps or cloud work, and not software development?","also":["Your resume looks like a developer's. Why support?","What draws you to cloud work?"]},
-"web#code-cs": {"ask":"Our export takes 2 seconds for 1,000 rows and more than 3 minutes for 10,000. Why?","also":["What do inheritance and polymorphism mean in code?","What is the difference between overloading and overriding a method?"]},
-"bi#walkthrough": {"ask":"Walk me through a project you are proud of.","also":["Which piece of your work are you most proud of?","What did you do in the last year of work?"]},
-"dataeng#sfchange": {"ask":"How would you load and change data in Snowflake with a stream and a task?","also":["How do you load and transform data in a cloud warehouse?","Write a Snowflake flow that uses a stream, a task and Time Travel."]},
-"db#dbtypes": {"ask":"When do you choose SQL or NoSQL, and how do OLTP and OLAP differ?","also":["What is the difference between OLAP and OLTP?","Should a customer use a relational database or NoSQL?"]},
-"design#clouds": {"ask":"Which cloud services do you know, and what if we use a different cloud?","also":["We are on a cloud that you have not used much. Is that a problem?"]},
-"design#ownproject": {"ask":"Tell me about a system you built.","also":["Pick an automation project you liked, and tell me how you built it."]},
-"devops#cisecret": {"ask":"How do you build security into CI/CD, and keep secrets out of the pipeline?","also":["A pipeline still uses an access key from two years ago. What would you change?","How did you get a team to adopt security checks?"]},
-"gdb-legacy": {"ask":"How do you move a client's data to a new system, and prove that nothing was lost?","also":["How would you approach moving a client's data off a legacy system?"]},
-"gdb-worktools": {"ask":"Which project tools have you used, and how would you track two teams in them?","also":["Have you used Jira, Asana or Smartsheet, and for what?"]},
-"hire#aiscreen": {"ask":"Tell me about a time you solved a hard technical problem.","also":["Tell me about a complex problem you fixed, step by step."]},
-"incident#adv-write": {"ask":"How do you write a good reply to a customer's ticket?","also":["A customer sends a long, angry message with three problems in it. How do you answer in writing?"]},
-"incident#inc-sev": {"ask":"Two problems come in at once. Who comes first, and what do you tell the other one?","also":["One user is locked out, another may be losing data. Who comes first?"]},
-"incident#inc-update": {"ask":"A system is down. How do you keep the customer informed while the engineers work?","also":["How do you keep the engineers and the client informed?","The customer's director asks: \"When will it be fixed?\" You don't know. What do you say?"]},
-"incident#pre-launch": {"ask":"How do you check that a service is ready for a launch or a very busy day?","also":["We expect 20 times our normal traffic tonight. Are we ready?"]},
-"incident#res-dr": {"ask":"What are RPO and RTO, and how do you choose them with a customer?","also":["How much data may you lose, and how long may you be down?","A customer wants no data loss and no downtime, on a small budget. What do you say?"]},
-"it-accounts": {"ask":"A user calls and says they cannot sign in. What do you do?","also":["What are Group Policy and organizational units, and what do you do with them?"]},
-"it-apps": {"ask":"Part of a business system is set up badly. How do you change and test it safely?","also":["How would you test a change to the HR or payroll system before it goes live?"]},
-"linux#fstab": {"ask":"Why can one wrong line in /etc/fstab stop an EC2 instance from booting?","also":["Users say an NFS share is slow. What do you check?"]},
-"linux#kernel": {"ask":"What is the kernel, and how is a kernel thread different from a user process?","also":["What does the kernel do that a normal program can't?"]},
-"linux#lvm": {"ask":"What is LVM, and how do you give more space to a file system on it?","also":["Why would you use LVM and not plain partitions?"]},
-"oa#invite": {"ask":"A test link arrives before the first call. What do you ask the recruiter?","also":["Please take a short skills test before our first talk.","Write the short email that you send the recruiter when an assessment link arrives."]},
-"psk-langs": {"ask":"Do you know Java?","also":["What is Java, and what is it used for?"]},
-"psk-virt": {"ask":"What is virtualization, and how do type 1 and type 2 hypervisors differ?","also":["How does virtualization work, and which types do you know?"]},
-"revops#objects": {"ask":"How many customers do we have in the CRM, and how does a lead become a deal?","also":["How does a sale move from a lead to a closed deal in a CRM?","How many customers do we have? Write me the logic."]},
-"se#objections": {"ask":"A customer says: \"Your competitor does the same for half the price.\" What do you answer?","also":["How do you answer a customer's objections during a sale?"]},
-"se#takehome": {"ask":"Present your take-home in three minutes.","also":["Please do this technical task at home before the next interview."]},
-"sup-dep-basics": {"ask":"What is CI/CD, and when would you use a blue/green, canary or rolling deployment?","also":["How does a release get to production?"]},
-"sup-ml": {"ask":"A model does well in training but badly on new data. What is going on?","also":["How does a machine learning model learn?","How would you use machine learning on text?"]},
-"sup-osbasics": {"ask":"A customer says the server is slow. How do you begin?","also":["In PowerShell, how do you read a file and keep only the lines you need?"]},
-"sup-websec": {"ask":"Traffic is ten times higher than normal. Is it an attack?","also":["You think that someone broke into a customer's account. What do you do first?"]},
-"support#a-role": {"ask":"Why technical account management, and how is it different from support?","also":["Why this company, and why do you want to manage customer accounts?"]},
-"support#r-tickets": {"ask":"You have one hour and eight tickets. How do you spend it?","also":["Answer these customer tickets in writing."]},
-"support#u-idea": {"ask":"How do you change a customer's mind when they are sure about the cause?","also":["Tell me about a time you changed a client's mind.","The customer is certain that your database is the problem. You don't think so. What do you say?"]},
-"web#code-js": {"ask":"A list is sometimes empty, and no request failed. What in the JavaScript is wrong?","also":["How does JavaScript work? Explain the basics.","How can JavaScript do many things on one thread?"]},
-"web#web-render": {"ask":"How do client-side and server-side rendering differ, and why can a refresh give a 404?","also":["When do you pick server-side rendering?","The home page loads, but refreshing any other page gives a 404. What's wrong?"]}
-},
-"missing": [
-{"ask":"What do you know about network cards for very low latency, and kernel bypass?","rows":["SRE-97"],"jobs":["devops"],"why":"No part covers fast network cards: driver queues, interrupts, kernel bypass, and why trading firms need them. One report, at a trading firm."},
-{"ask":"Which SRE track do you want, software or systems, and which topic for the deep round?","rows":["SRE-09"],"jobs":["devops"],"why":"No part explains the two SRE tracks, or how to choose the topic of a deep round. One report, at one large employer, so low priority."}
-],
-"dupes": [
-{"refs":["hire#intro","se#recruiter"],"why":"Both answer: Tell me about yourself."},
-{"refs":["hire#intro","support#p-why"],"why":"The first question of the second one is also: Tell me about yourself. Two more of its questions repeat hire#gap and hire#manager."},
-{"refs":["hire#ask","se#ask"],"why":"Both answer: What questions do you have for us?"},
-{"refs":["hire#ask","support#g-ask"],"why":"Both answer: What questions do you have for us?"},
-{"refs":["support#y-why","se#why"],"why":"Both answer why an engineer wants to spend the day with customers."},
-{"refs":["support#y-why","hire#switch"],"why":"Both answer why you want this kind of job after a different one, and whether you will stay."},
-{"refs":["support#a-churn","se#tam"],"why":"Both answer the same case: a customer hardly uses the product, and the contract ends in four months."},
-{"refs":["support#u-angry","se#upset"],"why":"Both teach how to calm an angry customer: listen, say the damage back, name the next step and a time."},
-{"refs":["support#u-angry","incident#adv-hard"],"why":"Both teach the angry customer. Only the refusal in the second one is new: do not switch off the security check."},
-{"refs":["support#u-queue","it-tickets"],"why":"Both answer which of several open tickets comes first."},
-{"refs":["support#u-queue","incident#inc-sev"],"why":"Both put the worst damage first and send the others a short message with a time."},
-{"refs":["support#u-unsure","incident#inc-update"],"why":"Both answer what to tell a customer when you do not know yet: the facts, no guess, the time of the next update."},
-{"refs":["support#r-role","network#roleplay"],"why":"In both, the interviewer plays a customer whose app has been down since this morning."},
-{"refs":["support#r-method","sup-web"],"why":"Both answer how you troubleshoot an unknown problem. Only the HTTP part of the second one is different."},
-{"refs":["support#p-plain","network#explain"],"why":"Both teach how to explain a technical thing, with DNS as the example, to a customer who is not technical."},
-{"refs":["support#y-stories","se#stories"],"why":"Both use the same story: telling a customer bad news early."},
-{"refs":["support#y-reflect","se#p-story"],"why":"Both hold the stories about a mistake, hard feedback and a plan that changed."},
-{"refs":["ana-behav","sol-values"],"why":"Both teach how to build a STAR story that shows an employer's value."},
-{"refs":["bi#walkthrough","se#manager"],"why":"Both answer: walk me through a project."},
-{"refs":["se#manager","design#ownproject"],"why":"Both answer: tell me about something you built or led. The second one tells it like a design."},
-{"refs":["devops#post","incident#inc-review"],"why":"Both teach the review after an outage: the timeline, no blame, and a few actions with an owner and a date."},
-{"refs":["incident#inc-lead","sup-dep-incident"],"why":"Both answer what to do first when a release breaks things: check the scope, roll back, then look for the cause."},
-{"refs":["incident#res-dr","design#recovery"],"why":"Both teach RPO and RTO, and the choice between backups, a pilot light, a warm standby and a second live Region."},
-{"refs":["gdb-legacy","design#migrate"],"why":"Both answer how to move a client off an old system: copy, compare counts and sums, switch with a way back."}
-]
+ "bank": "support-sup",
+ "rows": [
+  {
+   "id": "ZH-10",
+   "ref": "support#r-method",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "A system misbehaves, and nobody knows why. How would you troubleshoot it, out loud?",
+   "src": [
+    "1point3acres, production engineer, 2026",
+    "https://www.1point3acres.com/interview/thread/1171189"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "DEV-01",
+   "ref": "support#y-resume",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "What do you work on every day in your current project?",
+   "src": [
+    "Blog post, DevOps engineer, 2025",
+    ""
+   ],
+   "year": 2025
+  },
+  {
+   "id": "DEV-29",
+   "ref": "hire#switch",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "recruiter",
+   "words": "Why DevOps, and what are you strong and weak at?",
+   "src": [
+    "Hashnode, junior DevOps engineer, 2025",
+    "https://opsverse.hashnode.dev/my-devops-interview-experience-and-questions-2025"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "DEV-38",
+   "ref": "se#manager",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "Walk me through an automation project you owned: your design decisions and what the business got.",
+   "src": [
+    "Medium, DevOps engineer, 2025",
+    "https://medium.com/@sre-devops-interview/pwc-devops-interview-experience-questions-asked-badeea8eeda8"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "DEV-47",
+   "ref": "hire#intro",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "final",
+   "words": "Introduce yourself, and tell me why you want to join us.",
+   "src": [
+    "Medium, DevOps engineer, 2026",
+    "https://medium.com/@sre-devops-interview/siemens-devops-engineer-interview-experience-questions-099a6d962de1"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "DEV-53",
+   "ref": "support#y-reflect",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "final",
+   "words": "Tell me about a time the requirements changed halfway. What did you do?",
+   "src": [
+    "Taro, senior DevOps engineer, 2025",
+    "https://www.jointaro.com/interviews/companies/capital-one/experiences/senior-devops-engineer-mclean-va-june-1-2025-no-offer-positive-d09e0879/"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "DEV-54",
+   "ref": "incident#res-dr",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "Explain what RPO and RTO mean.",
+   "src": [
+    "Glassdoor, platform engineer, 2025",
+    "https://www.glassdoor.ca/Interview/Capital-One-Interview-E3736-RVW100285566.htm"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "DEV-56",
+   "ref": "hire#switch",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "recruiter",
+   "words": "What draws you to cloud work?",
+   "src": [
+    "Glassdoor, cloud engineer, 2025",
+    "https://www.glassdoor.com.au/Interview/Booz-Allen-Hamilton-Interview-E2735-RVW98662057.htm"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "DEV-60",
+   "ref": "support#y-resume",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "Which tools does your project use now, and what do you do with each one?",
+   "src": [
+    "Glassdoor, DevOps engineer, 2025",
+    "https://www.glassdoor.ie/Interview/JPMorganChase-Interview-E5224839-RVW95453055.htm"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "DEV-71",
+   "ref": "hire#manager",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "recruiter",
+   "words": "What makes you want to join this company?",
+   "src": [
+    "Taro, DevOps engineer, 2025",
+    "https://www.jointaro.com/interviews/companies/veeva-systems/experiences/devops-engineer-united-states-august-29-2025-no-offer-negative-160a23c1"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "DEV-72",
+   "ref": "support#g-fail",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "final",
+   "words": "Which weakness do you have, and what do you do about it?",
+   "src": [
+    "Taro, DevOps engineer, 2025",
+    "https://www.jointaro.com/interviews/companies/nasa/experiences/devops-engineer-united-states-february-22-2025-no-offer-neutral-5a8a0180"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "DEV-73",
+   "ref": "hire#intro",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "recruiter",
+   "words": "Tell me about yourself.",
+   "src": [
+    "Taro, DevOps engineer, 2025",
+    "https://www.jointaro.com/interviews/companies/meta/experiences/devops-engineer-united-states-june-24-2025-no-offer-neutral-14922eb2/"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "DEV-74",
+   "ref": "support#y-resume",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "What have you done with Kubernetes and Docker, and how did you keep them secure?",
+   "src": [
+    "Glassdoor, DevOps engineer, 2024",
+    "https://www.glassdoor.co.nz/Interview/Walmart-Interview-E715-RVW90498875.htm"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "DEV-76",
+   "ref": "devops#p-why",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "Take one project from your experience. What did you do, and why that way?",
+   "src": [
+    "Glassdoor, senior DevOps engineer, 2024",
+    "https://www.glassdoor.ie/Interview/Oracle-Interview-E1737-RVW92935713.htm"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "DEV-93",
+   "ref": "devops#cisecret",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "final",
+   "words": "How do you build security checks into CI/CD, and get a team to adopt them?",
+   "src": [
+    "Dataford, DevOps engineer, 2026",
+    "https://dataford.io/interview-guides/fannie-mae/devops-engineer"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "IT-04",
+   "ref": "it-hire",
+   "jobs": [
+    "it-gov"
+   ],
+   "kind": "final",
+   "words": "Tell us about a difficult customer you dealt with. What did you do?",
+   "src": [
+    "Glassdoor, IT field technician, 2024",
+    "https://www.glassdoor.ca/Interview/canada-it-field-technician-interview-questions-SRCH_IL.0,6_KO7,26_SDRD.htm"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "IT-05",
+   "ref": "it-hire",
+   "jobs": [
+    "it-gov"
+   ],
+   "kind": "final",
+   "words": "Describe a time you helped a customer who was upset.",
+   "src": [
+    "Glassdoor, desktop support technician, 2024",
+    "https://www.glassdoor.ca/Interview/offutt-a-f-b-desktop-support-technician-interview-questions-SRCH_IL.0,12_KO13,39_SDRD.htm"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "IT-06",
+   "ref": "support#u-angry",
+   "jobs": [
+    "it-gov"
+   ],
+   "kind": "final",
+   "words": "An executive needs IT help. How do you contact them and set it up?",
+   "src": [
+    "Glassdoor, desktop support, 2024",
+    "https://www.glassdoor.ca/Interview/offutt-a-f-b-desktop-support-technician-interview-questions-SRCH_IL.0,12_KO13,39_SDRD.htm"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "IT-07",
+   "ref": "se#stories",
+   "jobs": [
+    "it-gov"
+   ],
+   "kind": "tech",
+   "words": "How did you solve a technical problem, and how did you work with a difficult colleague?",
+   "src": [
+    "Glassdoor, desktop support, 2024",
+    "https://www.glassdoor.ca/Interview/offutt-a-f-b-desktop-support-technician-interview-questions-SRCH_IL.0,12_KO13,39_SDRD.htm"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "IT-10",
+   "ref": "it-hire",
+   "jobs": [
+    "it-gov"
+   ],
+   "kind": "final",
+   "words": "What experience do you have with helping customers or users?",
+   "src": [
+    "Glassdoor, IT help desk technician, 2025",
+    "https://www.glassdoor.com/Interview/it-help-desk-technician-interview-questions-SRCH_KO0,23.htm"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "IT-12",
+   "ref": "support#g-how",
+   "jobs": [
+    "it-gov",
+    "support"
+   ],
+   "kind": "tech",
+   "words": "What do you think about VMware since Broadcom bought it?",
+   "src": [
+    "Glassdoor, system administrator, 2024",
+    "https://www.glassdoor.com/Interview/new-jersey-us-systems-administrator-interview-questions-SRCH_IL.0,13_IS39_KO14,35_SDRD.htm"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "IT-13",
+   "ref": "se#stories",
+   "jobs": [
+    "it-gov"
+   ],
+   "kind": "final",
+   "words": "Tell us about something you finished on your own, without much help.",
+   "src": [
+    "Glassdoor, county analyst, 2025",
+    "https://www.glassdoor.com/Interview/Allegheny-County-Interview-Questions-E131666.htm"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "IT-14",
+   "ref": "it-apps",
+   "jobs": [
+    "it-gov",
+    "bizops"
+   ],
+   "kind": "tech",
+   "words": "You find that part of a business system is set up badly. What steps do you take?",
+   "src": [
+    "Glassdoor, application analyst, 2025",
+    "https://www.glassdoor.com/Interview/epic-applications-analyst-interview-questions-SRCH_KO0,25.htm"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "IT-15",
+   "ref": "hire#gap",
+   "jobs": [
+    "it-gov",
+    "bizops"
+   ],
+   "kind": "recruiter",
+   "words": "What makes you look for something new right now?",
+   "src": [
+    "Glassdoor, application analyst, 2025",
+    "https://www.glassdoor.com/Interview/epic-applications-analyst-interview-questions-SRCH_KO0,25.htm"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "IT-19",
+   "ref": "support#y-resume",
+   "jobs": [
+    "it-gov"
+   ],
+   "kind": "tech",
+   "words": "What help desk work have you done?",
+   "src": [
+    "Glassdoor, IT specialist, 2025",
+    "https://www.glassdoor.com/Interview/information-technology-specialist-interview-questions-SRCH_KO0,33_SDRD.htm"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "IT-20",
+   "ref": "hire#intro",
+   "jobs": [
+    "it-gov"
+   ],
+   "kind": "final",
+   "words": "How does your experience match what this job needs?",
+   "src": [
+    "Glassdoor, IT specialist, 2025",
+    "https://www.glassdoor.com/Interview/State-of-California-Information-Technology-Specialist-Interview-Questions-EI_IE769657.0,19_KO20,53.htm"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "IT-23",
+   "ref": "hire#intro",
+   "jobs": [
+    "it-gov"
+   ],
+   "kind": "recruiter",
+   "words": "Why did you apply, what are you good at, and how do you plan your time?",
+   "src": [
+    "Glassdoor, computer technician, 2025",
+    "https://www.glassdoor.com/Interview/Allentown-School-District-Interview-Questions-E390809.htm"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "IT-24",
+   "ref": "hire#split",
+   "jobs": [
+    "it-gov"
+   ],
+   "kind": "final",
+   "words": "How do you share the work with other people on one project?",
+   "src": [
+    "Glassdoor, IT analyst, 2024",
+    "https://www.glassdoor.com/Interview/Chick-fil-A-Corporate-IT-Analyst-I-Interview-Questions-EI_IE5873.0,21_KO22,34.htm"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "IT-25",
+   "ref": "support#y-reflect",
+   "jobs": [
+    "it-gov"
+   ],
+   "kind": "final",
+   "words": "What do you do when somebody criticizes your work?",
+   "src": [
+    "Glassdoor, IT analyst, 2024",
+    "https://www.glassdoor.com/Interview/Chick-fil-A-Corporate-IT-Analyst-Interview-Questions-EI_IE5873.0,21_KO22,32.htm"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "IT-26",
+   "ref": "hire#gap",
+   "jobs": [
+    "it-gov"
+   ],
+   "kind": "recruiter",
+   "words": "What made you leave your last job?",
+   "src": [
+    "Glassdoor, IT service desk analyst, 2025",
+    "https://www.glassdoor.com.au/Interview/it-service-desk-analyst-interview-questions-SRCH_KO0,23.htm"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "IT-28",
+   "ref": "it-hire",
+   "jobs": [
+    "it-gov"
+   ],
+   "kind": "final",
+   "words": "Where have you worked with customers, and what did you do for them?",
+   "src": [
+    "Glassdoor, IT service desk technician, 2025",
+    "https://www.glassdoor.com/Interview/it-support-services-technician-interview-questions-SRCH_KO0,30.htm"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "IT-29",
+   "ref": "support#u-angry",
+   "jobs": [
+    "it-gov"
+   ],
+   "kind": "final",
+   "words": "A client is angry with you. How do you react?",
+   "src": [
+    "Glassdoor, IT support, 2025",
+    "https://www.glassdoor.com/Interview/it-support-services-technician-interview-questions-SRCH_KO0,30.htm"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "IT-30",
+   "ref": "support#y-resume",
+   "jobs": [
+    "it-gov"
+   ],
+   "kind": "tech",
+   "words": "What do you do in your job now?",
+   "src": [
+    "Glassdoor, help desk or desktop support, 2025",
+    "https://www.glassdoor.com/Interview/Wisconsin-DOR-Interview-Questions-E42852.htm"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "IT-31",
+   "ref": "support#g-day",
+   "jobs": [
+    "it-gov"
+   ],
+   "kind": "recruiter",
+   "words": "This job is onsite, with some travel. Does that work for you?",
+   "src": [
+    "Glassdoor, IT help desk technician, 2024",
+    "https://www.glassdoor.com.au/Interview/help-desk-technician-interview-questions-SRCH_KO0,20.htm"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "IT-34",
+   "ref": "support#u-queue",
+   "jobs": [
+    "it-gov"
+   ],
+   "kind": "tech",
+   "words": "One user is locked out, another may be losing data. Who comes first, and what do you say?",
+   "src": [
+    "MeetAssist, IT support, 2026",
+    "https://meetassist.io/interview-questions/it-support"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "IT-46",
+   "ref": "support#u-angry",
+   "jobs": [
+    "it-gov"
+   ],
+   "kind": "final",
+   "words": "An important person calls in a panic: everything is down. What do you say and do?",
+   "src": [
+    "Tracker.cv, IT technician, 2025",
+    "https://tracker.cv/en/interview-questions/it-technician"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "SRE-07",
+   "ref": "hire#conflict",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "final",
+   "words": "Give me one story each about conflict, ownership and a hard decision at work.",
+   "src": [
+    "LeetCode, SRE, 2026",
+    "https://leetcode.com/discuss/post/8301757/"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "SRE-08",
+   "ref": "hire#intro",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "recruiter",
+   "words": "What do you do in your job now, and why do you want this one?",
+   "src": [
+    "aced.io, SRE, 2025",
+    "https://www.aced.io/experiences/google-site-reliability-engineer-interview-3f10d4"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "SRE-09",
+   "ref": "",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "recruiter",
+   "words": "Which track do you want, software or systems? And Linux or networking for the deep round?",
+   "src": [
+    "aced.io, SRE, 2025",
+    "https://www.aced.io/experiences/google-site-reliability-engineer-interview-3f10d4"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "SRE-11",
+   "ref": "se#manager",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "recruiter",
+   "words": "Which piece of your work are you most proud of, and what did you do this year?",
+   "src": [
+    "aced.io, SRE, 2026",
+    "https://www.aced.io/experiences/google-site-reliability-engineer-interview-1cd797"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "SRE-30",
+   "ref": "hire#conflict",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "final",
+   "words": "Tell me about a conflict at work, and how you led the team through it.",
+   "src": [
+    "Reliability Whisperer, production engineer, 2025",
+    "https://reliabilitywhisperer.substack.com/p/2025meta-e4-production-engineer-interview"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "SRE-38",
+   "ref": "support#y-reflect",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "final",
+   "words": "Tell me about a time you changed someone's mind, and then saw that you were wrong.",
+   "src": [
+    "LeetCode, production engineer, 2025",
+    "https://leetcode.com/discuss/post/6763822/"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "SRE-65",
+   "ref": "hire#manager",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "What drives you, and why do you want to help this team with its problems?",
+   "src": [
+    "Blind, SRE, 2024",
+    "https://www.teamblind.com/post/apple-sre-interview-experience-offer-uwt0l2vp"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "SRE-66",
+   "ref": "devops#post",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "Tell me about an incident you handled with little help. What did you do?",
+   "src": [
+    "Reliability Whisperer, SRE, 2025",
+    "https://reliabilitywhisperer.substack.com/p/05-2025apple-icloud-sre-interview"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "SRE-71",
+   "ref": "incident#inc-lead",
+   "jobs": [
+    "devops",
+    "swe"
+   ],
+   "kind": "tech",
+   "words": "A website is down right after a release, and you don't know the system. Where do you start?",
+   "src": [
+    "Reliability Whisperer, senior SRE, 2025",
+    "https://reliabilitywhisperer.substack.com/p/2025-bloomberg-senior-swesre-interview"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "SRE-72",
+   "ref": "incident#inc-lead",
+   "jobs": [
+    "devops",
+    "swe"
+   ],
+   "kind": "tech",
+   "words": "Is it down for everyone, whom do you tell, and whom do you bring in?",
+   "src": [
+    "Reliability Whisperer, senior SRE, 2025",
+    "https://reliabilitywhisperer.substack.com/p/2025-bloomberg-senior-swesre-interview"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "SRE-75",
+   "ref": "se#manager",
+   "jobs": [
+    "devops",
+    "swe"
+   ],
+   "kind": "tech",
+   "words": "Pick an automation project you liked, and tell me how you built it.",
+   "src": [
+    "Reliability Whisperer, senior SRE, 2025",
+    "https://reliabilitywhisperer.substack.com/p/2025-bloomberg-senior-swesre-interview"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "SRE-76",
+   "ref": "support#p-plain",
+   "jobs": [
+    "devops",
+    "swe"
+   ],
+   "kind": "final",
+   "words": "How do you explain technical ideas to other people, and how do you like to work?",
+   "src": [
+    "Reliability Whisperer, senior SRE, 2025",
+    "https://reliabilitywhisperer.substack.com/p/2025-bloomberg-senior-swesre-interview"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "SRE-77",
+   "ref": "hire#conflict",
+   "jobs": [
+    "devops",
+    "swe"
+   ],
+   "kind": "tech",
+   "words": "How do you work with a team in other places, and what if you disagree?",
+   "src": [
+    "Reliability Whisperer, senior SRE, 2025",
+    "https://reliabilitywhisperer.substack.com/p/2025-bloomberg-senior-swesre-interview"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "SRE-80",
+   "ref": "devops#p-why",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "Take one past project. What did you decide, why, and what would you change?",
+   "src": [
+    "Reliability Whisperer, SRE, 2025",
+    "https://reliabilitywhisperer.substack.com/p/2025etsy-sre-2-interview-experience"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "SRE-81",
+   "ref": "se#stories",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "final",
+   "words": "Tell me about a time you showed one of our company values.",
+   "src": [
+    "Reliability Whisperer, SRE, 2025",
+    "https://reliabilitywhisperer.substack.com/p/2025etsy-sre-2-interview-experience"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "SRE-83",
+   "ref": "incident#pre-launch",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "How do you check that a service is ready, and handle changes and incidents after that?",
+   "src": [
+    "Reliability Whisperer, senior production engineer, 2025",
+    "https://reliabilitywhisperer.substack.com/p/05-2025cisco-thousandeyes-production"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "SRE-96",
+   "ref": "devops#post",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "Walk me through a real incident, and tell me each decision you made and why.",
+   "src": [
+    "Final Round AI, senior SRE, 2026",
+    "https://www.finalroundai.com/community/t/datadog-sre-onsite-2026-the-observability-system-design-round-tests-a-mindset-shift-that-swe-candidates-almost-never-prep-for/258"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "SRE-97",
+   "ref": "",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "What do you know about network cards for very low latency?",
+   "src": [
+    "Reliability Whisperer, SRE, 2025",
+    "https://reliabilitywhisperer.substack.com/p/the-state-of-sredevops-interviews"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "TAM-03",
+   "ref": "support#u-hand",
+   "jobs": [
+    "support",
+    "implementation"
+   ],
+   "kind": "final",
+   "words": "A customer is annoyed that a setup or a fix takes so long. What do you do?",
+   "src": [
+    "Glassdoor, technical account manager, 2025",
+    "https://www.glassdoor.co.nz/Interview/New-Relic-Technical-Account-Manager-Interview-Questions-EI_IE461657.0,9_KO10,35.htm"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "TAM-04",
+   "ref": "support#a-present",
+   "jobs": [
+    "support",
+    "implementation"
+   ],
+   "kind": "final",
+   "words": "Pitch to this panel as if we were the client, then answer our business questions.",
+   "src": [
+    "Glassdoor, technical account manager, 2024",
+    "https://www.glassdoor.co.nz/Interview/New-Relic-Technical-Account-Manager-Interview-Questions-EI_IE461657.0,9_KO10,35.htm"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "TAM-08",
+   "ref": "support#a-churn",
+   "jobs": [
+    "implementation"
+   ],
+   "kind": "tech",
+   "words": "A customer has gone quiet and hardly uses the product. What do you do?",
+   "src": [
+    "Glassdoor, customer success account manager, 2024",
+    "https://www.glassdoor.com/Interview/Microsoft-Interview-Questions-E1651.htm"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "TAM-09",
+   "ref": "support#a-present",
+   "jobs": [
+    "implementation"
+   ],
+   "kind": "final",
+   "words": "Give us a short mock presentation, and say which assumptions you made.",
+   "src": [
+    "Glassdoor, customer success manager, 2025",
+    "https://www.glassdoor.com/Interview/Cloudflare-Interview-Questions-E430862.htm"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "TAM-10",
+   "ref": "support#a-book",
+   "jobs": [
+    "support",
+    "implementation"
+   ],
+   "kind": "tech",
+   "words": "Two critical incident calls run at the same time, and both need you. What do you do?",
+   "src": [
+    "Glassdoor, support account manager, 2025",
+    "https://www.glassdoor.com/Interview/ServiceNow-Interview-Questions-E403326.htm"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "TAM-12",
+   "ref": "support#a-book",
+   "jobs": [
+    "implementation"
+   ],
+   "kind": "tech",
+   "words": "How do you decide which customers come first, and plan your week?",
+   "src": [
+    "Glassdoor, customer success manager, 2024 to 2026",
+    "https://www.glassdoor.com/Interview/MongoDB-Interview-Questions-E433703.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "TAM-13",
+   "ref": "support#a-churn",
+   "jobs": [
+    "implementation"
+   ],
+   "kind": "tech",
+   "words": "How do you lower the risk that a customer leaves?",
+   "src": [
+    "Glassdoor, customer success manager, 2024 to 2026",
+    "https://www.glassdoor.com/Interview/MongoDB-Interview-Questions-E433703.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "TAM-14",
+   "ref": "support#a-plan",
+   "jobs": [
+    "implementation"
+   ],
+   "kind": "final",
+   "words": "Tell me about an account plan you made with sales that helped the customer.",
+   "src": [
+    "Glassdoor, customer success manager, 2024 to 2026",
+    "https://www.glassdoor.com/Interview/MongoDB-Interview-Questions-E433703.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "TAM-15",
+   "ref": "support#u-angry",
+   "jobs": [
+    "implementation"
+   ],
+   "kind": "final",
+   "words": "A customer is hard to deal with. How do you handle it?",
+   "src": [
+    "Glassdoor, customer success manager, 2024 to 2026",
+    "https://www.glassdoor.com/Interview/MongoDB-Interview-Questions-E433703.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "TAM-17",
+   "ref": "hire#manager",
+   "jobs": [
+    "implementation"
+   ],
+   "kind": "recruiter",
+   "words": "What draws you to technology, and why databases?",
+   "src": [
+    "Glassdoor, customer success manager, 2024 to 2026",
+    "https://www.glassdoor.com/Interview/MongoDB-Interview-Questions-E433703.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "TAM-19",
+   "ref": "hire#manager",
+   "jobs": [
+    "support",
+    "implementation"
+   ],
+   "kind": "tech",
+   "words": "How have you helped customers with technical problems, and why do you want to join us?",
+   "src": [
+    "Glassdoor, technical customer role, 2026",
+    "https://www.glassdoor.com/Interview/MongoDB-Interview-Questions-E433703.htm"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "TAM-20",
+   "ref": "support#a-role",
+   "jobs": [
+    "implementation"
+   ],
+   "kind": "recruiter",
+   "words": "Why this company, and why do you want to manage customer accounts?",
+   "src": [
+    "Glassdoor, customer success account manager, about 2024 to 2026",
+    "https://www.glassdoor.com/Interview/Microsoft-Interview-Questions-E1651.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "TAM-21",
+   "ref": "support#u-angry",
+   "jobs": [
+    "implementation"
+   ],
+   "kind": "final",
+   "words": "Tell me about a difficult customer you worked with.",
+   "src": [
+    "Glassdoor, customer success account manager, about 2024 to 2026",
+    "https://www.glassdoor.com/Interview/Microsoft-Interview-Questions-E1651.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "TAM-23",
+   "ref": "support#a-book",
+   "jobs": [
+    "implementation"
+   ],
+   "kind": "final",
+   "words": "You are behind on your targets. What do you do?",
+   "src": [
+    "Glassdoor, customer success account manager, about 2024 to 2026",
+    "https://www.glassdoor.com/Interview/Microsoft-Interview-Questions-E1651.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "TAM-24",
+   "ref": "incident#inc-lead",
+   "jobs": [
+    "implementation"
+   ],
+   "kind": "tech",
+   "words": "A customer has critical issues. How do you support them, and stay calm under stress?",
+   "src": [
+    "Glassdoor, customer success account manager, about 2024 to 2026",
+    "https://www.glassdoor.com/Interview/Microsoft-Interview-Questions-E1651.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "TAM-26",
+   "ref": "se#manager",
+   "jobs": [
+    "implementation"
+   ],
+   "kind": "final",
+   "words": "Describe a project you led that went well. What could have been better?",
+   "src": [
+    "Glassdoor, customer success account manager, about 2024 to 2026",
+    "https://www.glassdoor.com/Interview/Microsoft-Interview-Questions-E1651.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "TAM-27",
+   "ref": "support#u-angry",
+   "jobs": [
+    "implementation"
+   ],
+   "kind": "final",
+   "words": "A customer is unhappy with our support. How do you talk to them?",
+   "src": [
+    "Glassdoor, customer success account manager, about 2024 to 2026",
+    "https://www.glassdoor.com/Interview/Microsoft-Interview-Questions-E1651.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "TAM-28",
+   "ref": "incident#inc-escalate",
+   "jobs": [
+    "implementation"
+   ],
+   "kind": "final",
+   "words": "Tell me about a critical problem you solved together with another team.",
+   "src": [
+    "Glassdoor, customer success account manager, about 2024 to 2026",
+    "https://www.glassdoor.com/Interview/Microsoft-Interview-Questions-E1651.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "TAM-29",
+   "ref": "support#a-review",
+   "jobs": [
+    "implementation"
+   ],
+   "kind": "final",
+   "words": "Run a service review with us as the customer. Then we talk about it.",
+   "src": [
+    "Glassdoor, customer success account manager, about 2024 to 2026",
+    "https://www.glassdoor.com/Interview/Microsoft-Interview-Questions-E1651.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "TAM-30",
+   "ref": "support#a-review",
+   "jobs": [
+    "implementation"
+   ],
+   "kind": "final",
+   "words": "Present a review of the work we delivered for this customer.",
+   "src": [
+    "Glassdoor, customer success account manager, about 2024 to 2026",
+    "https://www.glassdoor.com/Interview/Microsoft-Interview-Questions-E1651.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "TAM-31",
+   "ref": "support#a-churn",
+   "jobs": [
+    "implementation"
+   ],
+   "kind": "tech",
+   "words": "A customer is afraid of any risk or change. How do you work with them?",
+   "src": [
+    "Glassdoor, customer success account manager, about 2024 to 2026",
+    "https://www.glassdoor.com/Interview/Microsoft-Interview-Questions-E1651.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "TAM-34",
+   "ref": "gdb-worktools",
+   "jobs": [
+    "support",
+    "implementation"
+   ],
+   "kind": "tech",
+   "words": "Which tools have you used to manage projects?",
+   "src": [
+    "Prepfully, technical account manager, 2026",
+    "https://prepfully.com/interview-questions/google/technical-account-manager"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "TAM-35",
+   "ref": "gdb-legacy",
+   "jobs": [
+    "support",
+    "implementation"
+   ],
+   "kind": "tech",
+   "words": "You move a customer's data. How do you make sure that nothing is lost or changed?",
+   "src": [
+    "Prepfully, technical account manager, 2026",
+    "https://prepfully.com/interview-questions/google/technical-account-manager"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "TAM-37",
+   "ref": "support#p-plain",
+   "jobs": [
+    "support",
+    "implementation"
+   ],
+   "kind": "tech",
+   "words": "Explain one of our products to a client who is not technical.",
+   "src": [
+    "Prepfully, technical account manager, 2026",
+    "https://prepfully.com/interview-questions/google/technical-account-manager"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "TAM-38",
+   "ref": "incident#inc-update",
+   "jobs": [
+    "support",
+    "implementation"
+   ],
+   "kind": "tech",
+   "words": "A system is down. How do you keep the engineers and the client informed?",
+   "src": [
+    "Prepfully, technical account manager, 2026",
+    "https://prepfully.com/interview-questions/google/technical-account-manager"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "TAM-39",
+   "ref": "se#objections",
+   "jobs": [
+    "support",
+    "implementation"
+   ],
+   "kind": "tech",
+   "words": "How do you answer a customer's objections during a sale?",
+   "src": [
+    "Prepfully, technical account manager, 2025",
+    "https://prepfully.com/interview-questions/google/technical-account-manager"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "TAM-40",
+   "ref": "support#a-plan",
+   "jobs": [
+    "support",
+    "implementation"
+   ],
+   "kind": "final",
+   "words": "Give an example of selling more to a customer you already had.",
+   "src": [
+    "Prepfully, technical account manager, 2025",
+    "https://prepfully.com/interview-questions/google/technical-account-manager"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "TAM-42",
+   "ref": "support#a-plan",
+   "jobs": [
+    "support",
+    "implementation"
+   ],
+   "kind": "tech",
+   "words": "How do you keep your most important accounts growing year after year?",
+   "src": [
+    "Prepfully, technical account manager, 2025",
+    "https://prepfully.com/interview-questions/google/technical-account-manager"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "TAM-43",
+   "ref": "support#u-idea",
+   "jobs": [
+    "support",
+    "implementation"
+   ],
+   "kind": "final",
+   "words": "Tell me about a time you changed a client's mind.",
+   "src": [
+    "Prepfully, technical account manager, 2024",
+    "https://prepfully.com/interview-questions/google/technical-account-manager"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "TAM-45",
+   "ref": "hire#manager",
+   "jobs": [
+    "support",
+    "implementation"
+   ],
+   "kind": "recruiter",
+   "words": "What interests you about this job and our company?",
+   "src": [
+    "Prepfully, technical account manager, 2024",
+    "https://prepfully.com/interview-questions/elastic/technical-account-manager"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "TAM-46",
+   "ref": "support#a-churn",
+   "jobs": [
+    "support",
+    "implementation"
+   ],
+   "kind": "tech",
+   "words": "A client does not want to change anything. How do you handle it?",
+   "src": [
+    "Prepfully, technical account manager, 2024",
+    "https://prepfully.com/interview-questions/elastic/technical-account-manager"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "TAM-47",
+   "ref": "support#g-how",
+   "jobs": [
+    "support",
+    "implementation"
+   ],
+   "kind": "tech",
+   "words": "What will customers expect in a few years that they don't expect today?",
+   "src": [
+    "Prepfully, technical account manager, 2024",
+    "https://prepfully.com/interview-questions/elastic/technical-account-manager"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "TSEA-01",
+   "ref": "support#u-angry",
+   "jobs": [
+    "support"
+   ],
+   "kind": "final",
+   "words": "Tell me about a hard case or a hard customer you had.",
+   "src": [
+    "Glassdoor, technical support engineer, 2024",
+    "https://www.glassdoor.com/Interview/Cloudflare-Technical-Support-Engineer-Interview-Questions-EI_IE430862.0,10_KO11,37.htm"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "TSEA-07",
+   "ref": "oa#invite",
+   "jobs": [
+    "support"
+   ],
+   "kind": "test",
+   "words": "Please take a short skills test before our first talk.",
+   "src": [
+    "Glassdoor, technical support engineer, 2025",
+    "https://www.glassdoor.com/Interview/Cloudflare-Technical-Support-Engineer-Interview-Questions-EI_IE430862.0,10_KO11,37.htm"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "TSEA-10",
+   "ref": "hire#intro",
+   "jobs": [
+    "solutions"
+   ],
+   "kind": "recruiter",
+   "words": "Introduce yourself in less than a minute.",
+   "src": [
+    "Glassdoor, solutions engineer, 2026",
+    "https://www.glassdoor.com.au/Interview/Cloudflare-Interview-E430862-RVW99022246.htm"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "TSEA-13",
+   "ref": "se#takehome",
+   "jobs": [
+    "support"
+   ],
+   "kind": "tech",
+   "words": "Please do this technical task at home before the next interview.",
+   "src": [
+    "Glassdoor, technical support engineer, 2024",
+    "https://www.glassdoor.com/Interview/Zendesk-Technical-Support-Engineer-Interview-Questions-EI_IE360923.0,7_KO8,34.htm"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "TSEA-14",
+   "ref": "support#r-method",
+   "jobs": [
+    "support"
+   ],
+   "kind": "test",
+   "words": "Our test gives you systems that are broken. How do you work through one?",
+   "src": [
+    "Glassdoor, technical support engineer, 2025",
+    "https://www.glassdoor.com/Interview/Zendesk-Technical-Support-Engineer-Interview-Questions-EI_IE360923.0,7_KO8,34.htm"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "TSEA-15",
+   "ref": "support#r-method",
+   "jobs": [
+    "support"
+   ],
+   "kind": "tech",
+   "words": "How do you find the cause of a bug?",
+   "src": [
+    "Glassdoor, principal technical support engineer, 2025",
+    "https://www.glassdoor.com/Interview/Zendesk-Technical-Support-Engineer-Interview-Questions-EI_IE360923.0,7_KO8,34.htm"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "TSEA-16",
+   "ref": "support#r-method",
+   "jobs": [
+    "support"
+   ],
+   "kind": "tech",
+   "words": "How do you get a bug fixed, and keep the customer and your teams informed?",
+   "src": [
+    "Glassdoor, principal technical support engineer, 2025",
+    "https://www.glassdoor.com/Interview/Zendesk-Technical-Support-Engineer-Interview-Questions-EI_IE360923.0,7_KO8,34.htm"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "TSEA-17",
+   "ref": "support#g-day",
+   "jobs": [
+    "support"
+   ],
+   "kind": "final",
+   "words": "How would you make work easier for the rest of the team?",
+   "src": [
+    "Glassdoor, premier support engineer, 2025",
+    "https://www.glassdoor.com/Interview/Zendesk-Premier-Support-Engineer-Interview-Questions-EI_IE360923.0,7_KO8,32.htm"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "TSEA-20",
+   "ref": "support#p-plain",
+   "jobs": [
+    "support"
+   ],
+   "kind": "tech",
+   "words": "Explain a technical problem to someone who knows little about technology.",
+   "src": [
+    "Glassdoor, technical support, 2025",
+    "https://www.glassdoor.com/Interview/Twilio-Technical-Support-Engineer-Interview-Questions-EI_IE410790.0,6_KO7,33.htm"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "TSEA-22",
+   "ref": "support#r-method",
+   "jobs": [
+    "support"
+   ],
+   "kind": "tech",
+   "words": "Here is a case from a customer. What would you do?",
+   "src": [
+    "Glassdoor, technical support engineer, 2025",
+    "https://www.glassdoor.com/Interview/ServiceNow-Technical-Support-Engineer-Interview-Questions-EI_IE403326.0,10_KO11,37.htm"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "TSEA-23",
+   "ref": "web#code-cs",
+   "jobs": [
+    "support"
+   ],
+   "kind": "tech",
+   "words": "What do inheritance and polymorphism mean in code?",
+   "src": [
+    "Glassdoor, technical support engineer, 2025 to 2026",
+    "https://www.glassdoor.com/Interview/Salesforce-Technical-Support-Engineer-Interview-Questions-EI_IE11159.0,10_KO11,37.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "TSEA-24",
+   "ref": "web#code-cs",
+   "jobs": [
+    "support"
+   ],
+   "kind": "tech",
+   "words": "When do you overload a method, and when do you override it?",
+   "src": [
+    "Glassdoor, technical support engineer, 2025 to 2026",
+    "https://www.glassdoor.com/Interview/Salesforce-Technical-Support-Engineer-Interview-Questions-EI_IE11159.0,10_KO11,37.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "TSEA-28",
+   "ref": "se#sfdc",
+   "jobs": [
+    "support"
+   ],
+   "kind": "tech",
+   "words": "Which lifecycle hooks does a Lightning web component have, and when does each one run?",
+   "src": [
+    "Glassdoor, technical support engineer, 2025 to 2026",
+    "https://www.glassdoor.com/Interview/Salesforce-Technical-Support-Engineer-Interview-Questions-EI_IE11159.0,10_KO11,37.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "TSEA-29",
+   "ref": "se#sfdc",
+   "jobs": [
+    "support"
+   ],
+   "kind": "tech",
+   "words": "What does an Apex trigger do, and when does it run?",
+   "src": [
+    "Glassdoor, technical support engineer, 2025 to 2026",
+    "https://www.glassdoor.com/Interview/Salesforce-Technical-Support-Engineer-Interview-Questions-EI_IE11159.0,10_KO11,37.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "TSEA-30",
+   "ref": "support#u-queue",
+   "jobs": [
+    "support"
+   ],
+   "kind": "final",
+   "words": "How do you work under pressure when everything is urgent?",
+   "src": [
+    "Glassdoor, technical support engineer, 2025 to 2026",
+    "https://www.glassdoor.com/Interview/Salesforce-Technical-Support-Engineer-Interview-Questions-EI_IE11159.0,10_KO11,37.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "TSEA-31",
+   "ref": "support#u-angry",
+   "jobs": [
+    "support"
+   ],
+   "kind": "final",
+   "words": "What do you do with a customer who is difficult?",
+   "src": [
+    "Glassdoor, technical support engineer, 2025 to 2026",
+    "https://www.glassdoor.com/Interview/Salesforce-Technical-Support-Engineer-Interview-Questions-EI_IE11159.0,10_KO11,37.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "TSEA-32",
+   "ref": "support#r-tickets",
+   "jobs": [
+    "support"
+   ],
+   "kind": "test",
+   "words": "Answer these customer tickets in writing, clearly and in good English.",
+   "src": [
+    "Employer's hiring page, support engineer, 2026",
+    "https://handbook.gitlab.com/handbook/hiring/candidate-faq"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "TSEA-35",
+   "ref": "support#r-role",
+   "jobs": [
+    "support"
+   ],
+   "kind": "tech",
+   "words": "I'm the customer, and this is my problem. What do you ask me?",
+   "src": [
+    "Employer's hiring page, support engineer, 2026",
+    "https://handbook.gitlab.com/job-description-library/engineering/support-engineer/"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "TSEA-36",
+   "ref": "support#u-queue",
+   "jobs": [
+    "support"
+   ],
+   "kind": "tech",
+   "words": "You have several tasks. Which one needs you first, and why?",
+   "src": [
+    "Prepfully, support engineer, 2026",
+    "https://prepfully.com/interview-questions/atlassian/support-engineer"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "TSEA-37",
+   "ref": "support#u-angry",
+   "jobs": [
+    "support"
+   ],
+   "kind": "final",
+   "words": "How do you calm a frustrated customer and work on the problem at the same time?",
+   "src": [
+    "Prepfully, support engineer, 2026",
+    "https://prepfully.com/interview-questions/atlassian/support-engineer"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "TSEA-38",
+   "ref": "web#web-attacks",
+   "jobs": [
+    "support"
+   ],
+   "kind": "tech",
+   "words": "You think that someone broke into a customer's account. What do you do first?",
+   "src": [
+    "Prepfully, support engineer, 2026",
+    "https://prepfully.com/interview-questions/atlassian/support-engineer"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "TSEA-39",
+   "ref": "support#r-method",
+   "jobs": [
+    "support"
+   ],
+   "kind": "tech",
+   "words": "You meet a technical problem that is new to you. What do you use to solve it?",
+   "src": [
+    "Prepfully, support engineer, 2025",
+    "https://prepfully.com/interview-questions/atlassian/support-engineer"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "TSEA-43",
+   "ref": "support#g-day",
+   "jobs": [
+    "support"
+   ],
+   "kind": "tech",
+   "words": "What does a normal day in support look like?",
+   "src": [
+    "Prepfully, support engineer, 2024",
+    "https://prepfully.com/interview-questions/atlassian/support-engineer"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "TSEA-44",
+   "ref": "web#web-render",
+   "jobs": [
+    "support"
+   ],
+   "kind": "tech",
+   "words": "Server-side or client-side rendering: how do they differ, and when do you pick which?",
+   "src": [
+    "Prepfully, support engineer, 2024",
+    "https://prepfully.com/interview-questions/atlassian/support-engineer"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "TSEA-46",
+   "ref": "psk-virt",
+   "jobs": [
+    "support"
+   ],
+   "kind": "tech",
+   "words": "How does virtualization work, and which types do you know?",
+   "src": [
+    "Prepfully, technical support engineer, 2026",
+    "https://prepfully.com/interview-questions/cloudflare/technical-support-engineer"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "TSEA-47",
+   "ref": "incident#inc-escalate",
+   "jobs": [
+    "support"
+   ],
+   "kind": "tech",
+   "words": "A customer's case is very technical. When do you escalate it?",
+   "src": [
+    "Prepfully, technical support engineer, 2026",
+    "https://prepfully.com/interview-questions/cloudflare/technical-support-engineer"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "TSEA-49",
+   "ref": "support#u-angry",
+   "jobs": [
+    "support"
+   ],
+   "kind": "final",
+   "words": "How do you show an upset customer that you are listening?",
+   "src": [
+    "Prepfully, technical support engineer, 2025",
+    "https://prepfully.com/interview-questions/cloudflare/technical-support-engineer"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "TSEA-50",
+   "ref": "support#u-hand",
+   "jobs": [
+    "support"
+   ],
+   "kind": "final",
+   "words": "A fix takes longer than you said. How do you keep the customer's trust?",
+   "src": [
+    "Prepfully, technical support engineer, 2025",
+    "https://prepfully.com/interview-questions/cloudflare/technical-support-engineer"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "TSEC-08",
+   "ref": "hire#strengths",
+   "jobs": [
+    "support",
+    "aws-support"
+   ],
+   "kind": "final",
+   "words": "What are you good at, and what are you weak at?",
+   "src": [
+    "AmbitionBox, technical support engineer, 2024",
+    "https://www.ambitionbox.com/interviews/microsoft-corporation-interview-questions/technical-support-engineer"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "TSEC-09",
+   "ref": "se#stories",
+   "jobs": [
+    "support",
+    "aws-support"
+   ],
+   "kind": "final",
+   "words": "Tell me about a hard moment at work and how you got through it.",
+   "src": [
+    "AmbitionBox, technical support engineer, 2024",
+    "https://www.ambitionbox.com/interviews/microsoft-corporation-interview-questions/technical-support-engineer"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "TSEC-10",
+   "ref": "support#y-resume",
+   "jobs": [
+    "support",
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "What do you do on a normal day in your job?",
+   "src": [
+    "AmbitionBox, technical support engineer, 2024",
+    "https://www.ambitionbox.com/interviews/microsoft-corporation-interview-questions/technical-support-engineer"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "TSEC-11",
+   "ref": "hire#intro",
+   "jobs": [
+    "support",
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "Tell me about yourself.",
+   "src": [
+    "AmbitionBox, technical support engineer, 2024",
+    "https://www.ambitionbox.com/interviews/microsoft-corporation-interview-questions/technical-support-engineer"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "TSEC-14",
+   "ref": "db#backup",
+   "jobs": [
+    "support",
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "Which kinds of backup do you know, and when do you use each one?",
+   "src": [
+    "AmbitionBox, support engineer, 2024",
+    "https://www.ambitionbox.com/interviews/microsoft-corporation-interview-questions/support-engineer"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "TSEC-15",
+   "ref": "db#backup",
+   "jobs": [
+    "support",
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "How do incremental, differential, synthetic full and active full backups differ?",
+   "src": [
+    "AmbitionBox, support engineer, 2024",
+    "https://www.ambitionbox.com/interviews/microsoft-corporation-interview-questions/support-engineer"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "TSEC-16",
+   "ref": "hire#intro",
+   "jobs": [
+    "support",
+    "aws-support"
+   ],
+   "kind": "final",
+   "words": "Introduce yourself, and take us through your resume.",
+   "src": [
+    "Glassdoor, AI and ML support engineer, 2024",
+    "https://static.glassdoor.com.ar/Interview/Microsoft-Technical-Support-Engineer-Interview-Questions-EI_IE1651.0,9_KO10,36_IP9.htm"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "TSEC-17",
+   "ref": "it-pc",
+   "jobs": [
+    "support",
+    "it-gov"
+   ],
+   "kind": "tech",
+   "words": "A Mac has become slow. What are the usual causes, and how do you fix them?",
+   "src": [
+    "Prepfully, support engineer, 2026",
+    "https://prepfully.com/interview-questions/microsoft/support-engineer"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "TSEC-19",
+   "ref": "support#r-method",
+   "jobs": [
+    "support",
+    "aws-support"
+   ],
+   "kind": "final",
+   "words": "Tell me about a problem your usual steps didn't solve. What did you try then?",
+   "src": [
+    "Prepfully, support engineer, 2025",
+    "https://prepfully.com/interview-questions/microsoft/support-engineer"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "TSEC-21",
+   "ref": "support#r-method",
+   "jobs": [
+    "support",
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "You know nothing about this issue. What is your first step?",
+   "src": [
+    "Prepfully, support engineer, 2024",
+    "https://prepfully.com/interview-questions/microsoft/support-engineer"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "TSEC-24",
+   "ref": "support#r-method",
+   "jobs": [
+    "support",
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "A problem comes and goes. What information do you collect?",
+   "src": [
+    "Prepfully, support engineer, 2024",
+    "https://prepfully.com/interview-questions/microsoft/support-engineer"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "TSEC-26",
+   "ref": "support#u-queue",
+   "jobs": [
+    "support",
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "Several things are broken at once. Which one do you fix first?",
+   "src": [
+    "Prepfully, support engineer, 2024",
+    "https://prepfully.com/interview-questions/microsoft/support-engineer"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "TSEC-30",
+   "ref": "support#u-unsure",
+   "jobs": [
+    "support",
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "A customer asks something you can't answer. What do you say?",
+   "src": [
+    "Prepfully, support engineer, 2024",
+    "https://prepfully.com/interview-questions/microsoft/support-engineer?page=2"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "TSEC-35",
+   "ref": "support#u-unsure",
+   "jobs": [
+    "support",
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "In five minutes a customer calls about a technology you don't know. What do you do?",
+   "src": [
+    "Prepfully, support engineer, 2024",
+    "https://prepfully.com/interview-guides/microsoft-support-engineer.md"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "TSEC-36",
+   "ref": "support#u-angry",
+   "jobs": [
+    "support",
+    "aws-support"
+   ],
+   "kind": "final",
+   "words": "When it gets hard, who comes first: the customer or the product?",
+   "src": [
+    "Prepfully, support engineer, 2024",
+    "https://prepfully.com/interview-guides/microsoft-support-engineer.md"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "TSEC-38",
+   "ref": "support#u-angry",
+   "jobs": [
+    "support",
+    "aws-support"
+   ],
+   "kind": "final",
+   "words": "How do you deal with customers when things get difficult?",
+   "src": [
+    "Glassdoor, cloud support engineer, 2026",
+    "https://www.glassdoor.co.uk/Interview/Google-Cloud-Interview-E3162960-RVW97209663.htm"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "TSEC-44",
+   "ref": "psk-langs",
+   "jobs": [
+    "support",
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "What is Java, and what is it used for?",
+   "src": [
+    "AmbitionBox, technical support engineer, 2026",
+    "https://www.ambitionbox.com/interviews/google-interview-questions/technical-support-engineer"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "TSEC-56",
+   "ref": "sup-ml",
+   "jobs": [
+    "support",
+    "solutions"
+   ],
+   "kind": "tech",
+   "words": "How does a machine learning model learn, and how would you use one on text?",
+   "src": [
+    "Medium, technical solutions consultant, 2025",
+    ""
+   ],
+   "year": 2025
+  },
+  {
+   "id": "TSEC-60",
+   "ref": "revops#objects",
+   "jobs": [
+    "support"
+   ],
+   "kind": "tech",
+   "words": "How does a sale move from a lead to a closed deal in a CRM?",
+   "src": [
+    "AmbitionBox, technical support engineer, 2024",
+    "https://www.ambitionbox.com/interviews/oracle-interview-questions/technical-support-engineer"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "TSEC-61",
+   "ref": "support#p-plain",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "recruiter",
+   "words": "How do you make sure that people understand you when you explain something?",
+   "src": [
+    "AmbitionBox, cloud support engineer, 2024",
+    "https://www.ambitionbox.com/interviews/ibm-interview-questions/cloud-support-engineer"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "TSEC-62",
+   "ref": "hire#intro",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "recruiter",
+   "words": "Tell me about your projects and your time at college.",
+   "src": [
+    "AmbitionBox, cloud support engineer, 2024",
+    "https://www.ambitionbox.com/interviews/ibm-interview-questions/cloud-support-engineer"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "TSEC-63",
+   "ref": "hire#intro",
+   "jobs": [
+    "support"
+   ],
+   "kind": "recruiter",
+   "words": "Please introduce yourself.",
+   "src": [
+    "AmbitionBox, technical support engineer, 2025",
+    "https://www.ambitionbox.com/interviews/akamai-technologies-interview-questions/technical-support-engineer"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "TSEC-64",
+   "ref": "hire#intro",
+   "jobs": [
+    "support"
+   ],
+   "kind": "recruiter",
+   "words": "What are your main skills?",
+   "src": [
+    "AmbitionBox, technical support engineer, 2025",
+    "https://www.ambitionbox.com/interviews/akamai-technologies-interview-questions/technical-support-engineer"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "TSEC-65",
+   "ref": "hire#intro",
+   "jobs": [
+    "support"
+   ],
+   "kind": "recruiter",
+   "words": "What would you bring to our company?",
+   "src": [
+    "AmbitionBox, technical support engineer, 2025",
+    "https://www.ambitionbox.com/interviews/akamai-technologies-interview-questions/technical-support-engineer"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "TSED-04",
+   "ref": "support#r-role",
+   "jobs": [
+    "support"
+   ],
+   "kind": "tech",
+   "words": "I'm a customer with a problem right now. Ask me questions; you may use our docs.",
+   "src": [
+    "Glassdoor, technical support engineer, 2026",
+    "https://www.glassdoor.co.uk/Interview/Datadog-Technical-Support-Engineer-Interview-Questions-EI_IE762009.0,7_KO8,34.htm"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "TSED-05",
+   "ref": "incident#adv-write",
+   "jobs": [
+    "support"
+   ],
+   "kind": "tech",
+   "words": "A customer opened a ticket. What does your written reply look like?",
+   "src": [
+    "Glassdoor, technical support engineer, 2026",
+    "https://www.glassdoor.co.uk/Interview/Datadog-Technical-Support-Engineer-Interview-Questions-EI_IE762009.0,7_KO8,34.htm"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "TSED-06",
+   "ref": "se#stories",
+   "jobs": [
+    "support"
+   ],
+   "kind": "final",
+   "words": "Tell me about a hard project you finished with little help.",
+   "src": [
+    "Glassdoor, technical support engineer, 2024",
+    "https://www.glassdoor.co.in/Interview/Datadog-Interview-E762009-RVW97247107.htm"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "TSED-07",
+   "ref": "support#u-angry",
+   "jobs": [
+    "support"
+   ],
+   "kind": "final",
+   "words": "You are on a call, and the customer gets more and more frustrated. What do you do?",
+   "src": [
+    "Glassdoor, technical support engineer, 2024",
+    "https://www.glassdoor.co.uk/Interview/Datadog-Technical-Support-Engineer-Interview-Questions-EI_IE762009.0,7_KO8,34.htm"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "TSED-08",
+   "ref": "support#r-method",
+   "jobs": [
+    "support"
+   ],
+   "kind": "tech",
+   "words": "Something is broken. Walk me through how you troubleshoot.",
+   "src": [
+    "AmbitionBox, technical support engineer, 2025",
+    "https://www.ambitionbox.com/interviews/datadog-interview-questions/technical-support-engineer"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "TSED-09",
+   "ref": "support#y-resume",
+   "jobs": [
+    "support"
+   ],
+   "kind": "tech",
+   "words": "Tell me about a project you worked on.",
+   "src": [
+    "AmbitionBox, technical support engineer, 2025",
+    "https://www.ambitionbox.com/interviews/datadog-interview-questions/technical-support-engineer"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "TSED-11",
+   "ref": "support#y-resume",
+   "jobs": [
+    "support"
+   ],
+   "kind": "tech",
+   "words": "What have you done with Linux and Oracle databases?",
+   "src": [
+    "Glassdoor, technical services engineer, 2025",
+    "https://www.glassdoor.co.in/Interview/MongoDB-Technical-Support-Engineer-Interview-Questions-EI_IE433703.0,7_KO8,34.htm"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "TSED-12",
+   "ref": "support#r-method",
+   "jobs": [
+    "support"
+   ],
+   "kind": "tech",
+   "words": "Which steps do you follow when you troubleshoot?",
+   "src": [
+    "Glassdoor, technical services engineer, 2025",
+    "https://www.glassdoor.co.in/Interview/MongoDB-Technical-Support-Engineer-Interview-Questions-EI_IE433703.0,7_KO8,34.htm"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "TSED-15",
+   "ref": "se#stories",
+   "jobs": [
+    "support"
+   ],
+   "kind": "final",
+   "words": "What was a hard moment in your last support job, and what did you do?",
+   "src": [
+    "Glassdoor, support engineer, 2026",
+    "https://www.glassdoor.co.uk/Interview/Elastic-Support-Engineer-Interview-Questions-EI_IE751551.0,7_KO8,24.htm"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "TSED-17",
+   "ref": "db#dbtypes",
+   "jobs": [
+    "support",
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "What is the difference between OLAP and OLTP?",
+   "src": [
+    "Glassdoor, cloud support engineer, 2024",
+    "https://www.glassdoor.com/Interview/Snowflake-Interview-RVW87694935.htm"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "TSED-19",
+   "ref": "dataeng#sfchange",
+   "jobs": [
+    "support",
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "How do you load and transform data in a cloud warehouse, and how good is your SQL?",
+   "src": [
+    "Glassdoor, cloud support engineer, 2024",
+    "https://www.glassdoor.com/Interview/Snowflake-Interview-RVW88076205.htm"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "TSED-21",
+   "ref": "support#y-resume",
+   "jobs": [
+    "support"
+   ],
+   "kind": "tech",
+   "words": "Let's go through your resume. Tell me more about this line.",
+   "src": [
+    "Glassdoor, support engineer, 2025",
+    "https://www.glassdoor.com/Interview/Snowflake-Interview-E928471-RVW100896135.htm"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "TSED-23",
+   "ref": "design#clouds",
+   "jobs": [
+    "support"
+   ],
+   "kind": "tech",
+   "words": "Which cloud services do you know, and what does each one do?",
+   "src": [
+    "Glassdoor, senior support engineer, 2025",
+    "https://www.glassdoor.com.au/Interview/Snowflake-Interview-E928471-RVW103483587.htm"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "TSED-24",
+   "ref": "se#stories",
+   "jobs": [
+    "support",
+    "aws-support"
+   ],
+   "kind": "final",
+   "words": "When did something at work go badly, and how did you handle it?",
+   "src": [
+    "AmbitionBox, senior cloud support engineer, 2025",
+    "https://www.ambitionbox.com/interviews/snowflake-interview-questions/senior-cloud-support-engineer"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "TSED-25",
+   "ref": "support#u-hand",
+   "jobs": [
+    "support",
+    "aws-support"
+   ],
+   "kind": "final",
+   "words": "How do you speak up for a customer inside your own company?",
+   "src": [
+    "AmbitionBox, senior cloud support engineer, 2025",
+    "https://www.ambitionbox.com/interviews/snowflake-interview-questions/senior-cloud-support-engineer"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "TSED-26",
+   "ref": "support#r-method",
+   "jobs": [
+    "support",
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "How would you troubleshoot a problem with the tools in this job description?",
+   "src": [
+    "AmbitionBox, senior cloud support engineer, 2025",
+    "https://www.ambitionbox.com/interviews/snowflake-interview-questions/senior-cloud-support-engineer"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "TSED-37",
+   "ref": "web#code-js",
+   "jobs": [
+    "support"
+   ],
+   "kind": "tech",
+   "words": "How does JavaScript work? Explain the basics.",
+   "src": [
+    "Glassdoor, technical support engineer, 2025",
+    "https://www.glassdoor.ie/Interview/New-Relic-Interview-E461657-RVW96604163.htm"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "TSED-38",
+   "ref": "support#u-angry",
+   "jobs": [
+    "support"
+   ],
+   "kind": "final",
+   "words": "A customer is difficult and will not calm down. What do you do?",
+   "src": [
+    "Glassdoor, technical support engineer, 2025",
+    "https://api.glassdoor.com/Interview/New-Relic-Technical-Support-Engineer-Interview-Questions-EI_IE461657.0,9_KO10,36.htm"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "TSED-42",
+   "ref": "support#r-method",
+   "jobs": [
+    "support"
+   ],
+   "kind": "tech",
+   "words": "Here is a customer problem. How would you troubleshoot it, step by step?",
+   "src": [
+    "Glassdoor, technical support engineer, 2024",
+    "https://www.glassdoor.ca/Interview/Splunk-Interview-E117313-RVW70123889.htm"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "TSED-49",
+   "ref": "support#y-resume",
+   "jobs": [
+    "support"
+   ],
+   "kind": "tech",
+   "words": "What was your own part in the projects on your resume?",
+   "src": [
+    "AmbitionBox, technical support engineer, 2024",
+    "https://www.ambitionbox.com/interviews/redis-labs-interview-questions"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "TSED-50",
+   "ref": "sup-dep-basics",
+   "jobs": [
+    "support"
+   ],
+   "kind": "tech",
+   "words": "What is CI/CD, and how does a release get to production?",
+   "src": [
+    "AmbitionBox, technical support engineer, 2024",
+    "https://www.ambitionbox.com/interviews/redis-labs-interview-questions"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "TSED-54",
+   "ref": "support#y-resume",
+   "jobs": [
+    "support"
+   ],
+   "kind": "tech",
+   "words": "Tell me more about the work on your resume.",
+   "src": [
+    "AmbitionBox, technical support engineer, 2024",
+    "https://www.ambitionbox.com/interviews/couchbase-interview-questions/technical-support-engineer"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "TSED-58",
+   "ref": "hire#aiscreen",
+   "jobs": [
+    "support"
+   ],
+   "kind": "final",
+   "words": "Tell me about a hard technical problem you solved, step by step.",
+   "src": [
+    "CleverPrep, support engineer, 2025",
+    "https://www.cleverprep.com/companies/snowflake/support-engineer"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "TSED-60",
+   "ref": "support#r-role",
+   "jobs": [
+    "support",
+    "implementation"
+   ],
+   "kind": "final",
+   "words": "One of us plays the customer. Find the fault, and keep the customer calm.",
+   "src": [
+    "Dataford, customer success engineer, 2026",
+    "https://dataford.io/interview-guides/datadog/customer-success-engineer"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "B121",
+   "ref": "linux#kernel",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "What does the kernel do, and how is its own work different from a normal program's?",
+   "src": [
+    "Glassdoor, cloud support engineer, no date",
+    "https://www.glassdoor.com/Interview/Technical-Deployment-Strategies-how-to-use-them-How-to-configure-servers-Docker-Docker-networking-Host-Bridge-Docke-QTN_6901876.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B133",
+   "ref": "linux#lvm",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "What is LVM, and why would you use it?",
+   "src": [
+    "Glassdoor, cloud support engineer, 2025",
+    "https://www.glassdoor.co.uk/Interview/Amazon-Cloud-Support-Engineer-Interview-Questions-EI_IE6036.0,6_KO7,29.htm"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "B134",
+   "ref": "linux#fstab",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "Users say the shared folder is slow, over NFS or SMB. What do you check?",
+   "src": [
+    "Glassdoor, cloud support engineer, 2025",
+    "https://www.glassdoor.co.uk/Interview/Amazon-Cloud-Support-Engineer-Interview-Questions-EI_IE6036.0,6_KO7,29.htm"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "B145",
+   "ref": "it-pc",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "A Windows PC crashes with a blue screen. How do you find the cause?",
+   "src": [
+    "AmbitionBox, cloud support engineer, 2024",
+    "https://www.ambitionbox.com/interviews/amazon-web-services-interview-questions/cloud-support-engineer"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "B146",
+   "ref": "it-accounts",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "What are Group Policy, organizational units and the registry, and what do you do with them?",
+   "src": [
+    "Glassdoor, cloud support engineer, 2015",
+    "https://www.glassdoor.com/Interview/Amazon-Cloud-Support-Engineer-DevOps-Interview-Questions-EI_IE6036.0,6_KO7,36.htm"
+   ],
+   "year": 2015
+  },
+  {
+   "id": "B163",
+   "ref": "sup-osbasics",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "In PowerShell, how do you read a file and keep only the lines you need?",
+   "src": [
+    "Glassdoor, cloud support engineer, 2015",
+    "https://www.glassdoor.com/Interview/Amazon-Cloud-Support-Engineer-DevOps-Interview-Questions-EI_IE6036.0,6_KO7,36.htm"
+   ],
+   "year": 2015
+  }
+ ],
+ "refs": {
+  "support#u-angry": {
+   "ask": "How do you handle an angry or difficult customer?",
+   "also": [
+    "A customer is shouting at you on the phone. What do you do?",
+    "A VIP calls in a panic: everything is down. What do you say?",
+    "Who comes first, the customer or the product?"
+   ]
+  },
+  "support#r-method": {
+   "ask": "How do you troubleshoot? Walk me through your method.",
+   "also": [
+    "A problem comes and goes. What information do you collect?",
+    "Tell me about a problem that your usual steps didn't solve.",
+    "How do you get a bug fixed and keep everybody informed?",
+    "How do you approach a problem you have never seen?",
+    "You know nothing about this issue. What is your first step?",
+    "What do you use to solve a technical problem that is new to you?"
+   ]
+  },
+  "support#y-resume": {
+   "ask": "Pick a project from your resume. What did you do yourself, and which tools did you use?",
+   "also": [
+    "What do you do day to day in your current job?",
+    "Pick one project from your resume and tell me how it broke.",
+    "Tell me more about this line on your resume."
+   ]
+  },
+  "se#stories": {
+   "ask": "Tell me about a difficult situation at work, and how you handled it.",
+   "also": [
+    "Tell me about a hard project you finished with little help.",
+    "Tell me about a time when you had to give someone bad news."
+   ]
+  },
+  "hire#intro": {
+   "ask": "Tell me about yourself.",
+   "also": [
+    "Introduce yourself in less than a minute.",
+    "Take us through your resume.",
+    "Tell me about yourself, and why you want to join us.",
+    "Walk me through your background, and tell me why you're looking.",
+    "What are your main skills?",
+    "What would you bring to our company?",
+    "How does your experience match this job?"
+   ]
+  },
+  "it-hire": {
+   "ask": "Tell us about a time you helped a user who was upset.",
+   "also": [
+    "What experience do you have with helping customers or users?",
+    "Tell us about a difficult customer you dealt with."
+   ]
+  },
+  "support#a-churn": {
+   "ask": "A customer hardly uses the product and may leave. What do you do?",
+   "also": [
+    "A customer has gone quiet. How do you win them back?",
+    "How do you lower the risk that a customer leaves?",
+    "How do you work with a customer who is afraid of change?"
+   ]
+  },
+  "support#p-plain": {
+   "ask": "A customer asks: What is DNS, and why does it matter to my shop?",
+   "also": [
+    "Explain something technical, such as DNS, to someone who is not technical.",
+    "Explain one of our products to a client who is not technical.",
+    "How do you explain technical ideas to other people?"
+   ]
+  },
+  "hire#manager": {
+   "ask": "Why do you want to work on this team?",
+   "also": [
+    "What makes you want to join this company?",
+    "What motivates you in your work?",
+    "Why do you want this job, and why with us?",
+    "You are an engineer. Why do you want to spend your day with customers?",
+    "What interests you about this job and our company?",
+    "What draws you to technology?"
+   ]
+  },
+  "incident#inc-lead": {
+   "ask": "A website is down right after a release. What do you do in the first minutes?",
+   "also": [
+    "Whom do you tell, and whom do you bring in?",
+    "A customer has critical issues. How do you support them and stay calm?",
+    "A customer's checkout is down. Ten people are on the call, all talking. What do you do?"
+   ]
+  },
+  "support#a-book": {
+   "ask": "You own 30 accounts. How do you decide where your time goes each week?",
+   "also": [
+    "How do you decide which customers come first?",
+    "Two critical incident calls need you at the same time. What do you do?",
+    "You are behind on your targets. What do you do?"
+   ]
+  },
+  "support#a-plan": {
+   "ask": "How would you build an account plan together with the account executive?",
+   "also": [
+    "Tell me about an account plan you made with sales.",
+    "Give an example of selling more to a customer you already had.",
+    "How do you keep an important account growing?"
+   ]
+  },
+  "support#g-day": {
+   "ask": "What do you think you'd do here on a normal Tuesday?",
+   "also": [
+    "What does a normal day in support look like?",
+    "Can you work onsite, and are you able to travel?",
+    "How would you help the rest of the team?"
+   ]
+  },
+  "support#r-role": {
+   "ask": "I'm your customer, and nobody in our office can open the dashboard. Go.",
+   "also": [
+    "I'm the customer, and this is my problem. What do you ask me?",
+    "Find the fault, and keep the customer calm. You may use our docs."
+   ]
+  },
+  "support#u-hand": {
+   "ask": "A fix takes longer than the customer expected. What do you tell them?",
+   "also": [
+    "A customer is annoyed that it takes so long. What do you do?",
+    "How do you speak up for a customer inside your own company?"
+   ]
+  },
+  "support#u-queue": {
+   "ask": "Three tickets arrive at once. How do you decide where to start?",
+   "also": [
+    "Several things are broken at once. Which one do you fix first?",
+    "How do you work under pressure when everything is urgent?",
+    "Two problems come in at once. Who comes first, and what do you tell the other one?",
+    "One user is locked out, another may be losing data. Who comes first?"
+   ]
+  },
+  "support#y-reflect": {
+   "ask": "Tell me about a time you convinced others, and then found out that you were wrong.",
+   "also": [
+    "Tell me about feedback that was hard to hear.",
+    "The requirements changed halfway. What did you do?",
+    "You missed a target. What did you do?"
+   ]
+  },
+  "db#backup": {
+   "ask": "Which kinds of backup do you know, and how would you get deleted rows back?",
+   "also": [
+    "How do incremental and differential backups differ?",
+    "What is a synthetic full backup?",
+    "Someone deleted the wrong rows at 14:32. How do you get them back?"
+   ]
+  },
+  "devops#p-why": {
+   "ask": "Walk me through a release process or project you built: the decisions, why, and what you'd change.",
+   "also": [
+    "Take one project from your experience. Why did you build it that way?",
+    "What would you do differently in that project today?"
+   ]
+  },
+  "devops#post": {
+   "ask": "Walk me through a real incident: what broke, what did you decide, and what changed afterwards?",
+   "also": [
+    "Tell me about a time something of yours broke in production. What changed afterwards?",
+    "Tell me about an incident you handled with little help."
+   ]
+  },
+  "hire#gap": {
+   "ask": "Why did you leave your last job, and what have you done since?",
+   "also": [
+    "What makes you look for something new right now?"
+   ]
+  },
+  "incident#inc-escalate": {
+   "ask": "When do you escalate a case, and how do you hand it over?",
+   "also": [
+    "You've worked on a case for an hour, and you're stuck. What do you do?",
+    "Tell me about a critical problem you solved together with another team."
+   ]
+  },
+  "it-pc": {
+   "ask": "A user says their computer is not working. Walk me through what you do.",
+   "also": [
+    "A Mac has become slow. What do you check?",
+    "A Windows PC shows a blue screen. How do you find the cause?"
+   ]
+  },
+  "se#manager": {
+   "ask": "Walk me through a project that you led.",
+   "also": [
+    "What did you decide in that project, and what did the business get?",
+    "What could you have done better in that project?",
+    "Walk me through a project you are proud of.",
+    "Which piece of your work are you most proud of?",
+    "What did you do in the last year of work?",
+    "Tell me about a system you built.",
+    "Pick an automation project you liked, and tell me how you built it."
+   ]
+  },
+  "se#sfdc": {
+   "ask": "What is an Apex trigger, and why can one fail when 5,000 records are loaded?",
+   "also": [
+    "When does an Apex trigger run?",
+    "Which lifecycle hooks does a Lightning web component have?"
+   ]
+  },
+  "support#a-present": {
+   "ask": "You'll present a mock onboarding for a new customer. How do you prepare, and what's in it?",
+   "also": [
+    "Pitch to this panel as if we were the client.",
+    "Give a short mock presentation, and say which assumptions you made."
+   ]
+  },
+  "support#a-review": {
+   "ask": "Run a short service review for this customer. We're their leadership team.",
+   "also": [
+    "Present a review of the work we delivered for this customer."
+   ]
+  },
+  "support#g-fail": {
+   "ask": "What is your biggest weakness, and what do you do about it?",
+   "also": [
+    "If we decide against you, what will the reason be?"
+   ]
+  },
+  "support#g-how": {
+   "ask": "How do you learn something new, and keep up with changes in this field?",
+   "also": [
+    "How do you learn something new when there isn't much time?",
+    "What do you think about VMware since Broadcom bought it?",
+    "What will customers expect in a few years that they don't expect today?"
+   ]
+  },
+  "support#u-unsure": {
+   "ask": "A customer asks something that you don't know. What do you say?",
+   "also": [
+    "In five minutes a customer calls about a technology you don't know. What do you do?",
+    "The customer asks why it happened, and you don't know yet. What do you write?"
+   ]
+  },
+  "hire#switch": {
+   "ask": "Why do you want support, DevOps or cloud work, and not software development?",
+   "also": [
+    "Your resume looks like a developer's. Why support?",
+    "What draws you to cloud work?"
+   ]
+  },
+  "web#code-cs": {
+   "ask": "Our export takes 2 seconds for 1,000 rows and more than 3 minutes for 10,000. Why?",
+   "also": [
+    "What do inheritance and polymorphism mean in code?",
+    "What is the difference between overloading and overriding a method?"
+   ]
+  },
+  "dataeng#sfchange": {
+   "ask": "How would you load and change data in Snowflake with a stream and a task?",
+   "also": [
+    "How do you load and transform data in a cloud warehouse?",
+    "Write a Snowflake flow that uses a stream, a task and Time Travel."
+   ]
+  },
+  "db#dbtypes": {
+   "ask": "When do you choose SQL or NoSQL, and how do OLTP and OLAP differ?",
+   "also": [
+    "What is the difference between OLAP and OLTP?",
+    "Should a customer use a relational database or NoSQL?"
+   ]
+  },
+  "design#clouds": {
+   "ask": "Which cloud services do you know, and what if we use a different cloud?",
+   "also": [
+    "We are on a cloud that you have not used much. Is that a problem?"
+   ]
+  },
+  "devops#cisecret": {
+   "ask": "How do you build security into CI/CD, and keep secrets out of the pipeline?",
+   "also": [
+    "A pipeline still uses an access key from two years ago. What would you change?",
+    "How did you get a team to adopt security checks?"
+   ]
+  },
+  "gdb-legacy": {
+   "ask": "How do you move a client's data to a new system, and prove that nothing was lost?",
+   "also": [
+    "How would you approach moving a client's data off a legacy system?"
+   ]
+  },
+  "gdb-worktools": {
+   "ask": "Which project tools have you used, and how would you track two teams in them?",
+   "also": [
+    "Have you used Jira, Asana or Smartsheet, and for what?"
+   ]
+  },
+  "hire#aiscreen": {
+   "ask": "Tell me about a time you solved a hard technical problem.",
+   "also": [
+    "Tell me about a complex problem you fixed, step by step."
+   ]
+  },
+  "incident#adv-write": {
+   "ask": "How do you write a good reply to a customer's ticket?",
+   "also": [
+    "A customer sends a long, angry message with three problems in it. How do you answer in writing?"
+   ]
+  },
+  "incident#inc-update": {
+   "ask": "A system is down. How do you keep the customer informed while the engineers work?",
+   "also": [
+    "How do you keep the engineers and the client informed?",
+    "The customer's director asks: \"When will it be fixed?\" You don't know. What do you say?"
+   ]
+  },
+  "incident#pre-launch": {
+   "ask": "How do you check that a service is ready for a launch or a very busy day?",
+   "also": [
+    "We expect 20 times our normal traffic tonight. Are we ready?"
+   ]
+  },
+  "incident#res-dr": {
+   "ask": "What are RPO and RTO, and how do you choose them with a customer?",
+   "also": [
+    "How much data may you lose, and how long may you be down?",
+    "A customer wants no data loss and no downtime, on a small budget. What do you say?"
+   ]
+  },
+  "it-accounts": {
+   "ask": "A user calls and says they cannot sign in. What do you do?",
+   "also": [
+    "What are Group Policy and organizational units, and what do you do with them?"
+   ]
+  },
+  "it-apps": {
+   "ask": "Part of a business system is set up badly. How do you change and test it safely?",
+   "also": [
+    "How would you test a change to the HR or payroll system before it goes live?"
+   ]
+  },
+  "linux#fstab": {
+   "ask": "Why can one wrong line in /etc/fstab stop an EC2 instance from booting?",
+   "also": [
+    "Users say an NFS share is slow. What do you check?"
+   ]
+  },
+  "linux#kernel": {
+   "ask": "What is the kernel, and how is a kernel thread different from a user process?",
+   "also": [
+    "What does the kernel do that a normal program can't?"
+   ]
+  },
+  "linux#lvm": {
+   "ask": "What is LVM, and how do you give more space to a file system on it?",
+   "also": [
+    "Why would you use LVM and not plain partitions?"
+   ]
+  },
+  "oa#invite": {
+   "ask": "A test link arrives before the first call. What do you ask the recruiter?",
+   "also": [
+    "Please take a short skills test before our first talk.",
+    "Write the short email that you send the recruiter when an assessment link arrives."
+   ]
+  },
+  "psk-langs": {
+   "ask": "Do you know Java?",
+   "also": [
+    "What is Java, and what is it used for?"
+   ]
+  },
+  "psk-virt": {
+   "ask": "What is virtualization, and how do type 1 and type 2 hypervisors differ?",
+   "also": [
+    "How does virtualization work, and which types do you know?"
+   ]
+  },
+  "revops#objects": {
+   "ask": "How many customers do we have in the CRM, and how does a lead become a deal?",
+   "also": [
+    "How does a sale move from a lead to a closed deal in a CRM?",
+    "How many customers do we have? Write me the logic."
+   ]
+  },
+  "se#objections": {
+   "ask": "A customer says: \"Your competitor does the same for half the price.\" What do you answer?",
+   "also": [
+    "How do you answer a customer's objections during a sale?"
+   ]
+  },
+  "se#takehome": {
+   "ask": "Present your take-home in three minutes.",
+   "also": [
+    "Please do this technical task at home before the next interview."
+   ]
+  },
+  "sup-dep-basics": {
+   "ask": "What is CI/CD, and when would you use a blue/green, canary or rolling deployment?",
+   "also": [
+    "How does a release get to production?"
+   ]
+  },
+  "sup-ml": {
+   "ask": "A model does well in training but badly on new data. What is going on?",
+   "also": [
+    "How does a machine learning model learn?",
+    "How would you use machine learning on text?"
+   ]
+  },
+  "sup-osbasics": {
+   "ask": "A customer says the server is slow. How do you begin?",
+   "also": [
+    "In PowerShell, how do you read a file and keep only the lines you need?"
+   ]
+  },
+  "web#web-attacks": {
+   "ask": "Traffic is ten times higher than normal. Is it an attack?",
+   "also": [
+    "You think that someone broke into a customer's account. What do you do first?"
+   ]
+  },
+  "support#a-role": {
+   "ask": "Why technical account management, and how is it different from support?",
+   "also": [
+    "Why this company, and why do you want to manage customer accounts?"
+   ]
+  },
+  "support#r-tickets": {
+   "ask": "You have one hour and eight tickets. How do you spend it?",
+   "also": [
+    "Answer these customer tickets in writing."
+   ]
+  },
+  "support#u-idea": {
+   "ask": "How do you change a customer's mind when they are sure about the cause?",
+   "also": [
+    "Tell me about a time you changed a client's mind.",
+    "The customer is certain that your database is the problem. You don't think so. What do you say?"
+   ]
+  },
+  "web#code-js": {
+   "ask": "A list is sometimes empty, and no request failed. What in the JavaScript is wrong?",
+   "also": [
+    "How does JavaScript work? Explain the basics.",
+    "How can JavaScript do many things on one thread?"
+   ]
+  },
+  "web#web-render": {
+   "ask": "How do client-side and server-side rendering differ, and why can a refresh give a 404?",
+   "also": [
+    "When do you pick server-side rendering?",
+    "The home page loads, but refreshing any other page gives a 404. What's wrong?"
+   ]
+  },
+  "hire#split": {
+   "ask": "Your team has many tasks. How would you split them up?",
+   "also": [
+    "Tell me about a time you handed work to other people.",
+    "How do you share the work with other people on one project?"
+   ]
+  },
+  "hire#conflict": {
+   "ask": "Tell me about a conflict with a coworker. How did it end?",
+   "also": [
+    "How do you handle conflict at work?",
+    "How do you deal with a difficult stakeholder?",
+    "You and a stakeholder did not agree. What happened?",
+    "Tell me about a time you clashed with the engineers.",
+    "Tell me about a conflict that never got solved."
+   ]
+  },
+  "hire#strengths": {
+   "ask": "What are your strengths, and why should we hire you?",
+   "also": [
+    "What are your strengths and weaknesses?",
+    "What score would your manager give you, and why?",
+    "How would your teammates describe you?",
+    "What does your ideal team look like?",
+    "In your last job, how was your work measured?"
+   ]
+  }
+ },
+ "missing": [
+  {
+   "ask": "What do you know about network cards for very low latency, and kernel bypass?",
+   "rows": [
+    "SRE-97"
+   ],
+   "jobs": [
+    "devops"
+   ],
+   "why": "No part covers fast network cards: driver queues, interrupts, kernel bypass, and why trading firms need them. One report, at a trading firm."
+  },
+  {
+   "ask": "Which SRE track do you want, software or systems, and which topic for the deep round?",
+   "rows": [
+    "SRE-09"
+   ],
+   "jobs": [
+    "devops"
+   ],
+   "why": "No part explains the two SRE tracks, or how to choose the topic of a deep round. One report, at one large employer, so low priority."
+  }
+ ],
+ "dupes": [
+  {
+   "refs": [
+    "hire#intro",
+    "hire#intro"
+   ],
+   "why": "Both answer: Tell me about yourself."
+  },
+  {
+   "refs": [
+    "hire#intro",
+    "support#p-why"
+   ],
+   "why": "The first question of the second one is also: Tell me about yourself. Two more of its questions repeat hire#gap and hire#manager."
+  },
+  {
+   "refs": [
+    "hire#ask",
+    "hire#ask"
+   ],
+   "why": "Both answer: What questions do you have for us?"
+  },
+  {
+   "refs": [
+    "hire#ask",
+    "hire#ask"
+   ],
+   "why": "Both answer: What questions do you have for us?"
+  },
+  {
+   "refs": [
+    "hire#switch",
+    "hire#manager"
+   ],
+   "why": "Both answer why an engineer wants to spend the day with customers."
+  },
+  {
+   "refs": [
+    "hire#switch",
+    "hire#switch"
+   ],
+   "why": "Both answer why you want this kind of job after a different one, and whether you will stay."
+  },
+  {
+   "refs": [
+    "support#a-churn",
+    "support#a-churn"
+   ],
+   "why": "Both answer the same case: a customer hardly uses the product, and the contract ends in four months."
+  },
+  {
+   "refs": [
+    "support#u-angry",
+    "support#u-angry"
+   ],
+   "why": "Both teach how to calm an angry customer: listen, say the damage back, name the next step and a time."
+  },
+  {
+   "refs": [
+    "support#u-angry",
+    "incident#adv-hard"
+   ],
+   "why": "Both teach the angry customer. Only the refusal in the second one is new: do not switch off the security check."
+  },
+  {
+   "refs": [
+    "support#u-queue",
+    "it-tickets"
+   ],
+   "why": "Both answer which of several open tickets comes first."
+  },
+  {
+   "refs": [
+    "support#u-queue",
+    "support#u-queue"
+   ],
+   "why": "Both put the worst damage first and send the others a short message with a time."
+  },
+  {
+   "refs": [
+    "support#u-unsure",
+    "incident#inc-update"
+   ],
+   "why": "Both answer what to tell a customer when you do not know yet: the facts, no guess, the time of the next update."
+  },
+  {
+   "refs": [
+    "support#r-role",
+    "support#r-role"
+   ],
+   "why": "In both, the interviewer plays a customer whose app has been down since this morning."
+  },
+  {
+   "refs": [
+    "support#r-method",
+    "support#r-method"
+   ],
+   "why": "Both answer how you troubleshoot an unknown problem. Only the HTTP part of the second one is different."
+  },
+  {
+   "refs": [
+    "support#p-plain",
+    "support#p-plain"
+   ],
+   "why": "Both teach how to explain a technical thing, with DNS as the example, to a customer who is not technical."
+  },
+  {
+   "refs": [
+    "se#stories",
+    "se#stories"
+   ],
+   "why": "Both use the same story: telling a customer bad news early."
+  },
+  {
+   "refs": [
+    "support#y-reflect",
+    "se#p-story"
+   ],
+   "why": "Both hold the stories about a mistake, hard feedback and a plan that changed."
+  },
+  {
+   "refs": [
+    "se#stories",
+    "sol-values"
+   ],
+   "why": "Both teach how to build a STAR story that shows an employer's value."
+  },
+  {
+   "refs": [
+    "se#manager",
+    "se#manager"
+   ],
+   "why": "Both answer: walk me through a project."
+  },
+  {
+   "refs": [
+    "se#manager",
+    "se#manager"
+   ],
+   "why": "Both answer: tell me about something you built or led. The second one tells it like a design."
+  },
+  {
+   "refs": [
+    "devops#post",
+    "incident#inc-review"
+   ],
+   "why": "Both teach the review after an outage: the timeline, no blame, and a few actions with an owner and a date."
+  },
+  {
+   "refs": [
+    "incident#inc-lead",
+    "sup-dep-incident"
+   ],
+   "why": "Both answer what to do first when a release breaks things: check the scope, roll back, then look for the cause."
+  },
+  {
+   "refs": [
+    "incident#res-dr",
+    "incident#res-dr"
+   ],
+   "why": "Both teach RPO and RTO, and the choice between backups, a pilot light, a warm standby and a second live Region."
+  },
+  {
+   "refs": [
+    "gdb-legacy",
+    "design#migrate"
+   ],
+   "why": "Both answer how to move a client off an old system: copy, compare counts and sums, switch with a way back."
+  }
+ ]
 }

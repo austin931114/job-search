@@ -192,7 +192,7 @@ window.CARD["fairfax-county-statistical-and-data-specialist-ii"] = {
   {
    "tier": "more",
    "ids": [
-    "hire-intro"
+    "recruiter"
    ],
    "why": "\"tell us about yourself\" is reported at Fairfax panels for other jobs."
   },
@@ -213,7 +213,7 @@ window.CARD["fairfax-county-statistical-and-data-specialist-ii"] = {
   {
    "tier": "less",
    "ids": [
-    "writing"
+    "reply"
    ],
    "why": "for a written exercise."
   },

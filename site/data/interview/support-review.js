@@ -5,8 +5,8 @@
   G.ideas = [
     { same: "support#r-broken", imp: "more", t: "They watch how you search", d: "The way to the answer counts as much as the answer. Say what you expect, check it, and say what it ruled out. [[e_gl i_sre]]" },
     { same: "support#r-method", imp: "more", t: "Ask three things before you touch anything", d: "Since when? Who else has it? What changed just before?" },
-    { same: "support#r-ladder", imp: "more", t: "Reaching your limit is part of the plan", d: "The questions get harder until you stop. An AWS interviewer's public advice counts a wrong answer four times worse than \"I don't know\". Say what's sure, where it ends, and how you'd find out." },
-    { same: "support#y-why", imp: "more", t: "Have a true answer to \"why support?\"", d: "It came up in 10 of 15 accounts, or somebody pointed at a developer background. One real person whom you helped is worth more than any reason." },
+    { same: "network#limit", imp: "more", t: "Reaching your limit is part of the plan", d: "The questions get harder until you stop. An AWS interviewer's public advice counts a wrong answer four times worse than \"I don't know\". Say what's sure, where it ends, and how you'd find out." },
+    { same: "hire#switch", imp: "more", t: "Have a true answer to \"why support?\"", d: "It came up in 10 of 15 accounts, or somebody pointed at a developer background. One real person whom you helped is worth more than any reason." },
     { same: "support#y-resume", imp: "more", t: "Every line of your resume is a question", d: "10 of 15 accounts had questions about the person's own resume or projects. Take out what you couldn't talk about for three minutes." },
     { same: "support#r-broken", imp: "more", t: "Talk while you work", d: "They can only judge what they hear. If you're reading, say what you're reading." },
     { same: "support#r-method", imp: "more", t: "First stop the damage, then find the cause", d: "Go back to the last version, switch over, or work around it. One published scoring guide counts this step by itself. [[i_sre]]" },
@@ -16,7 +16,7 @@
     { same: "incident#inc-escalate", imp: "more", t: "Escalating means getting help", d: "The customer stays yours. Send the damage, what you saw, what you ruled out, and one question." },
     { same: "support#g-labs", imp: "more", t: "Practice out loud, and with a person", d: "Someone hired at Meta calls four weeks alone slow, and practice interviews the turning point. [[c_meta]]" },
     { same: "support#r-path", imp: "more", t: "Ask which rounds you'll get", d: "Rounds are built from the same few parts in different orders: a recruiter call, a test, a technical talk, a hands-on round, a writing task and a talk about you. Ask which ones, how long, and who is in the room." },
-    { same: "support#y-stories", imp: "more", t: "Bring five true stories in STAR order", d: "14 of 15 accounts had a round, or part of one, about the person. Situation, task, action, result: say \"I\" for your part, end with a number, and keep it to 2 to 3 minutes, as Amazon's guide says. [[a_guide]]" },
+    { same: "se#stories", imp: "more", t: "Bring five true stories in STAR order", d: "14 of 15 accounts had a round, or part of one, about the person. Situation, task, action, result: say \"I\" for your part, end with a number, and keep it to 2 to 3 minutes, as Amazon's guide says. [[a_guide]]" },
     { same: "support#g-fail", imp: "more", t: "People who weren't hired name two reasons", d: "A gap in the basics, or a weak round about the person. Prepare both halves, not only the technical one." },
     { same: "support#r-broken", imp: "less", t: "Expect a second fault", d: "Exercises often hide more than one. After each fix, run the first test again and read the new error from the start. [[i_hn]]" },
     { same: "support#r-broken", imp: "less", t: "Look into the log early, and count before you read", d: "One candidate who wasn't hired names the log they opened too late. Group equal lines first. A thousand errors are often three." },
@@ -24,7 +24,7 @@
     { same: "network#numbers", imp: "less", t: "The same number every time is a clue", d: "Exactly 100 rows is a page size. Exactly 5 seconds is a timer. Exactly one hour is a token." },
     { same: "network#p-here", imp: "less", t: "\"Works here, fails there\" is half the answer", d: "List what's different between the two places: network, account, version, time, data. The cause is on that list." },
     { same: "support#y-ai", imp: "less", t: "Ask what you may use", d: "Notes, the web, AI tools: the rules differ from company to company, and even from round to round. [[e_ddai e_ph]]" },
-    { same: "support#g-ask", imp: "less", t: "Bring real questions", d: "What happens when the same bug brings the tenth ticket? The answer tells you whether you want the job." }
+    { same: "hire#ask", imp: "less", t: "Bring real questions", d: "What happens when the same bug brings the tenth ticket? The answer tells you whether you want the job." }
   ];
 
   G.patternLines = [
@@ -34,22 +34,22 @@
   ];
 
   G.symptoms = [
-    { at: "hire-intro", imp: "more", see: "Tell me about yourself.", check: "Can you sum up? One AWS interviewer's public advice: three to four minutes, and they don't read the resume before.", do: "What you do, one example with a person in it, why you're here. Stop after a minute or two and ask if they want more." },
-    { same: "support#y-why", imp: "more", see: "Why support?", check: "Will you be bored, and will you leave?", do: "The part of your work that's already like this, with one real case." },
+    { at: "recruiter", imp: "more", see: "Tell me about yourself.", check: "Can you sum up? One AWS interviewer's public advice: three to four minutes, and they don't read the resume before.", do: "What you do, one example with a person in it, why you're here. Stop after a minute or two and ask if they want more." },
+    { same: "hire#switch", imp: "more", see: "Why support?", check: "Will you be bored, and will you leave?", do: "The part of your work that's already like this, with one real case." },
     { same: "support#y-resume", imp: "more", see: "Tell me more about this line.", check: "Did you do it yourself?", do: "What it was for, your part, and what broke." },
-    { same: "support#r-ladder", imp: "more", see: "How does that work underneath?", check: "Where does your knowledge end?", do: "One layer down. Then what's sure, where it ends, and how you'd find out." },
-    { same: "support#r-ladder", imp: "more", see: "Are you sure?", check: "Do you give in, or can you say why?", do: "Your reason, and the check that would prove you wrong." },
+    { same: "network#limit", imp: "more", see: "How does that work underneath?", check: "Where does your knowledge end?", do: "One layer down. Then what's sure, where it ends, and how you'd find out." },
+    { same: "network#limit", imp: "more", see: "Are you sure?", check: "Do you give in, or can you say why?", do: "Your reason, and the check that would prove you wrong." },
     { same: "support#r-method", imp: "more", see: "What else could it be?", check: "Do you have a second idea?", do: "One more cause, and the check that tells the two apart." },
-    { same: "support#r-ladder", imp: "more", see: "That didn't work.", check: "Do you have a next step, or do you get stuck?", do: "What it rules out. Then your next idea." },
+    { same: "network#limit", imp: "more", see: "That didn't work.", check: "Do you have a next step, or do you get stuck?", do: "What it rules out. Then your next idea." },
     { same: "support#p-plain", imp: "more", see: "Say that without the technical words.", check: "Could a customer follow you?", do: "What it's for, one picture, what goes wrong." },
     { same: "devops#p-live", imp: "more", see: "You share your screen, please.", check: "Is there an order in your work?", do: "Your plan in two sentences, before you type." },
     { same: "support#u-queue", imp: "more", see: "The customer says that it's urgent.", check: "Do you ask, or do you only react?", do: "\"What can't they do right now, and how many people is that?\"" },
     { same: "support#r-broken", imp: "less", see: "What are you looking at now?", check: "They've lost you.", do: "What's on the screen, and what you'd hoped to see." },
     { at: "rounds-support", imp: "less", see: "(Silence after your answer)", check: "They're writing. Or they'd like more.", do: "Wait three seconds. \"Shall I go deeper into one part?\"" },
-    { same: "support#r-learn", imp: "less", see: "Here's a page. You have ten minutes.", check: "How fast do you learn, and what do you do with a gap?", do: "The headings, then the limits and errors. Prepare one open question." },
+    { same: "se#learning", imp: "less", see: "Here's a page. You have ten minutes.", check: "How fast do you learn, and what do you do with a gap?", do: "The headings, then the limits and errors. Prepare one open question." },
     { same: "network#limit", imp: "less", see: "Have you worked with this tool?", check: "Are you honest, and how far away are you?", do: "\"No. The closest I know is this one. Here's what I think is the same, and what I'd read first.\"" },
     { same: "support#y-product", imp: "less", see: "What do you know about us?", check: "Have you tried it?", do: "Who uses it for what, one thing you tried, one thing that confused you." },
-    { same: "support#y-stories", imp: "less", see: "What would you do differently?", check: "Can you judge your own work?", do: "One concrete change, and a time when you've made it since." },
+    { same: "se#stories", imp: "less", see: "What would you do differently?", check: "Can you judge your own work?", do: "One concrete change, and a time when you've made it since." },
     { at: "rounds-support", imp: "less", see: "We're nearly out of time.", check: "Can you close?", do: "What you know, what you'd check next, what you'd tell the customer. Three sentences." }
   ];
 

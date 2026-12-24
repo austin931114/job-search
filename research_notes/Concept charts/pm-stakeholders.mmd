@@ -1,0 +1,10 @@
+flowchart TD
+  accTitle: A milestone will slip: who hears what, and when
+  accDescr: Change the status now: at risk if help can still save the date, off track if not. Tell the people closest to it first, then ask one decider, with options and a date. Record the decision and keep reporting.
+  a([A milestone will slip]) --> h{{Can help still<br/>save it?}}
+  h -->|yes| r[Status now:<br/>at risk]:::key
+  h -->|no| o[Status now:<br/>off track]
+  r --> t[First: people<br/>closest to it]
+  o --> t
+  t --> d[Ask one decider:<br/>options, date]
+  d --> l[Record decision,<br/>keep reporting]

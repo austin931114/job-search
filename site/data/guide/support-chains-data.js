@@ -145,7 +145,7 @@ window.GUIDE = (window.GUIDE || []).concat([
             <li>Split brain is stopped by epochs: each new leader gets a higher number, and requests that carry an old number are refused.</li>
           </ul>
         </div>
-        <p class="small"><b>Read first:</b> the topic <a href="subject.html?id=stream">Spark and Kafka</a>, and in it <a href="guide.html#sup-spark">Spark: how a job runs and why it fails</a> (one line on the three APIs) and <a href="guide.html#dai-strm">Batch and streaming: Spark, Kafka, and Flink</a> (acks, min.insync.replicas, idempotence and consumer groups). This text does not explain those again.</p>
+        <p class="small"><b>Read first:</b> the topic <a href="subject.html?id=stream">Spark and Kafka</a>, and in it <a href="guide.html#sup-spark">Spark: how a job runs and why it fails</a> (one line on the three APIs) and <a href="interview.html?guide=dataeng#t-kafka">Kafka: partitions, consumer groups, lag and delivery</a> (acks, min.insync.replicas, idempotence and consumer groups). This text does not explain those again.</p>
       </div>
 
       <div class="card" data-imp="less">
@@ -233,7 +233,7 @@ window.GUIDE = (window.GUIDE || []).concat([
             <li>Some tables still use only IAM, through the default grant to IAMAllowedPrincipals. That is why one table works and the next one fails.</li>
           </ul>
         </div>
-        <p class="small"><b>Read first:</b> the topic <a href="subject.html?id=warehouse">Warehouses: speed and cost</a>, and in it <a href="guide.html#sup-an">Analytics</a> (Redshift, Athena, Glue and Kinesis). For the kinds of database, read <a href="interview.html?guide=db#t-dbtypes">Which kind of database, and why</a> in the topic <a href="subject.html?id=db-choose">How a database works, and which kind to choose</a>. This text does not explain those again.</p>
+        <p class="small"><b>Read first:</b> the topic <a href="subject.html?id=warehouse">Warehouses and Snowflake: speed, cost and sharing</a>, and in it <a href="guide.html#sup-an">Analytics</a> (Redshift, Athena, Glue and Kinesis). For the kinds of database, read <a href="interview.html?guide=db#t-dbtypes">Which kind of database, and why</a> in the topic <a href="subject.html?id=db-choose">How a database works, and which kind to choose</a>. This text does not explain those again.</p>
       </div>
 
       <div class="card" data-imp="less">

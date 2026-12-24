@@ -670,7 +670,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "Safety stock = z × σd × √L = 1.65 × 8 × √16 = 1.65 × 8 × 4 = 52.8, so about 53. The reorder point is 30 × 16 + 53 = 533.",
+    "e": "Safety stock = z × σd × √L = 1.65 × 8 × √16 = 1.65 × 8 × 4 = 52.8, so about 53. The reorder point is 30 × 16 + 53 = 533. If the spread that you are given is already for the whole lead time, do not multiply by √L again.",
     "w": [
       "",
       "That uses L instead of √L: 1.65 × 8 × 16. The spread over the lead time grows with the square root of its length.",
@@ -679,7 +679,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "s": "https://scm.ncsu.edu/scm-articles/article/safety-stock-analysis-inventory-management-models-a-tutorial",
     "from": [
-      "supply-gaps-2026-12-23:su-20"
+      "supply-gaps-2026-12-23:su-20",
+      "pm-prep:cost-10"
     ]
   },
   {

@@ -198,7 +198,7 @@ window.CARD["chooch-forward-deployed-engineer"] = {
   {
    "tier": "more",
    "ids": [
-    "advise"
+    "angry"
    ],
    "why": "customer-requested features, and feedback turned into shipped changes."
   },
@@ -247,7 +247,7 @@ window.CARD["chooch-forward-deployed-engineer"] = {
   {
    "tier": "less",
    "ids": [
-    "hire-manager"
+    "why"
    ],
    "why": "the intro call may be with the hiring manager [inferred from JD]; walk through one Kubernetes and Helm project in depth; no reports either way."
   },

@@ -196,7 +196,7 @@ window.CARD["lattice-gtm-engineer-temporary"] = {
    "ids": [
     "looker"
    ],
-   "why": "the first two of the example BI tools in the posting."
+   "why": "the first two of the example BI tools in the posting; Hex and Sigma are two of the four example tools in the posting; Looker and Tableau come first."
   },
   {
    "tier": "less",
@@ -227,7 +227,7 @@ window.CARD["lattice-gtm-engineer-temporary"] = {
     "why",
     "questions"
    ],
-   "why": "."
+   "why": "your years are in AI and data engineering, not revenue operations."
   },
   {
    "tier": "less",
@@ -235,20 +235,6 @@ window.CARD["lattice-gtm-engineer-temporary"] = {
     "ind-saas"
    ],
    "why": "a 2025 recruiter screen asked about SaaS experience; NRR and seat prices."
-  },
-  {
-   "tier": "less",
-   "ids": [
-    "hire-fit"
-   ],
-   "why": "your years are in AI and data engineering, not revenue operations."
-  },
-  {
-   "tier": "less",
-   "ids": [
-    "bi-other"
-   ],
-   "why": "Hex and Sigma are two of the four example tools in the posting; Looker and Tableau come first."
   }
  ],
  "missing": [

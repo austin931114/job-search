@@ -143,7 +143,7 @@
       ] },
     { id: "cfn-stuck", group: "iac", imp: "more", title: "CloudFormation: REVIEW_IN_PROGRESS, a missing role, or \"already exists\"",
       terms: ["cfn-stack", "change-set", "rollback-complete", "deletion-policy", "iam-role"],
-      what: "Three states that confuse customers, because the template isn't the problem: a stack that was never really created, a stack whose role is gone, and a name that somebody else already uses. For missing signals, failed rollbacks and stacks that can't be deleted, see CloudFormation stuck states: follow-up chains.",
+      what: "Three states that confuse customers, because the template isn't the problem: a stack that was never really created, a stack whose role is gone, and a name that somebody else already uses. For missing signals, failed rollbacks and stacks that can't be deleted, see CloudFormation and CDK: stacks, rollbacks and stuck states.",
       why: "More important: CloudFormation belongs to the Deployment area, where an interview can go deep. No report names these three states, and the posting for that team names no AWS deployment tool. They're customer problems with 32,000 to 100,000 views each on Stack Overflow. [[x6-so-review x6-so-role x6-so-exists]]",
       table: { head: ["What you see", "What it means", "What to do"],
         rows: [

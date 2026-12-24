@@ -207,9 +207,10 @@ window.CARD["rfa-automation-engineer"] = {
     "git",
     "pipeline",
     "code-read",
-    "net-short",
+    "open",
+    "tcp",
     "dns",
-    "linux-short",
+    "boot",
     "sql",
     "excel"
    ],
@@ -224,7 +225,7 @@ window.CARD["rfa-automation-engineer"] = {
     "design-access",
     "os",
     "discovery",
-    "hire-fit",
+    "why",
     "hire-pay",
     "stories"
    ],

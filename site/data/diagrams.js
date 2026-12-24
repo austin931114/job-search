@@ -83,7 +83,7 @@
     title: 'Where does the connection fail?',
     caption: 'Test one layer at a time, from the name down to the HTTP reply. The first test that fails tells you where to look. A timeout means packets are dropped on the way. A refusal means the host answered but nothing listens on that port.',
     w: 760, h: 390,
-    qs: ['net-07', 'net-08', 'net-13', 'net-34', 'net-16', 'net-17', 'net-21', 'lin-26', 'lin-33', 'core-38', 'net-29', 'net-30'],
+    qs: ['net-07', 'net-08', 'net-13', 'dops-15', 'net-16', 'net-17', 'net-21', 'lin-26', 'lin-33', 'core-38', 'net-29', 'net-30'],
     body: function () {
       var s = '';
       s += box(20, 12, 230, 40, 'gray', ['*The site does not load']);
@@ -443,7 +443,7 @@
     title: 'A Spark job: stages, shuffle, and skew',
     caption: 'Transformations are lazy: an action makes the driver build stages and send tasks to the executors, one task per partition. Narrow steps run inside each partition. Wide steps such as groupByKey, join, and repartition shuffle data across the network into a new stage. When one key holds most of the rows, one partition and one task get most of the work.',
     w: 760, h: 300,
-    qs: ['bd-04', 'bd-05', 'bd-06', 'bd-07', 'strm-01', 'bd-09', 'bd-16', 'bd-19'],
+    qs: ['spk-17', 'bd-05', 'bd-06', 'bd-07', 'strm-01', 'bd-09', 'bd-16', 'bd-19'],
     body: function () {
       var s = '', ys = [68, 120, 172, 224], ends = [90, 168, 246];
       s += box(10, 112, 150, 76, 'purple', ['*Driver', 'builds stages,', 'schedules tasks']);
@@ -507,7 +507,7 @@
     title: 'The power chain, from the utility to the server',
     caption: 'Power steps down in voltage as it moves toward the rack. The generator backs up the utility, and the UPS battery carries the load for the seconds or minutes the generator needs to start. A failure anywhere on a single path drops every rack behind it, which is why paths are duplicated. Voltages are common North American examples; each site differs.',
     w: 760, h: 372,
-    qs: ['pw-01', 'pw-10', 'pw-11'],
+    qs: ['pw-01', 'pw-14', 'pw-11'],
     body: function () {
       var s = '', r1 = [10, 196, 382, 568], r2 = [10, 162, 314, 466, 618];
       s += txt(10, 18, '*Outside the building and the electrical rooms');
@@ -643,7 +643,7 @@
     title: 'Hot aisle and cold aisle',
     caption: 'Racks stand in rows that face each other. Cold air enters the fronts from the cold aisle, and hot exhaust leaves the backs into the hot aisle. Containment is a physical barrier around one of the aisles, so the two air streams do not mix. Mixing wastes cooling: the cooling unit then gets cooler return air and does less work per unit of airflow.',
     w: 760, h: 270,
-    qs: ['cl-01', 'cl-02', 'cl-03', 'cl-06', 'cl-12'],
+    qs: ['cl-01', 'dc-11', 'cl-03', 'cl-06', 'cl-12'],
     body: function () {
       var s = '';
       s += rect(4, 206, 752, 40, 'band blue', 6) + txt(380, 231, '*Raised floor: cold supply air under the tiles', 'tc');
@@ -1005,7 +1005,7 @@
     title: 'A rack, front view: positions, weight, and power',
     caption: 'Rack units are numbered from the bottom. One rack unit (1U) is 1.75 inches (44.45 mm) high. Heavy equipment goes low so the rack does not tip, and the network switches usually sit at the top. Two rack PDUs on separate feeds run up the rear, and each server has one cord to each. Blanking panels close empty positions so hot air does not flow back to the front.',
     w: 760, h: 452,
-    qs: ['rk-01','rk-02','rk-03','dc-12'],
+    qs: ['rk-01','rk-02','rk-03','cl-12'],
     body: function () {
       var s = '', top = 28, u = 9.5, bottom = top + 42 * u, n;
       function y(pos) { return bottom - pos * u; }               // top edge of position pos

@@ -1,0 +1,10 @@
+flowchart TD
+  accTitle: The longest path sets the finish
+  accDescr: Site survey takes 3 days, commissioning 2. In between, power takes 4 and 6 days, the cage and racks 5 and 3. The power path is the longest with 15 days, so it is critical. The cage path takes 13. One with 14 is not shown.
+  a([Site survey: 3 days]) -->|15 days in all| b[Power design: 4]
+  a -->|13 days in all| c[Cage build: 5]
+  b --> e[Power install: 6]
+  c --> f[Rack install: 3]
+  e -->|decides| g[Commissioning: 2]
+  f -->|waits| g
+  g --> z([Finish: day 15]):::key

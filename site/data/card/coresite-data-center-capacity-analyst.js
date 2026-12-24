@@ -16,8 +16,7 @@ window.CARD["coresite-data-center-capacity-analyst"] = {
  "risk": "AutoCAD and Revit, the posting's first skill, and facility space and power data are both new to you, so the hiring manager and the panel may doubt that you can keep the inventory and the drawings accurate soon after you start.",
  "first": [
   "dc-capacity",
-  "dc-power",
-  "dc-basics"
+  "dc-power"
  ],
  "short": [
   "What decides this loop: a few conversations, not a coding test. Reports for other CoreSite roles in 2025 and 2026 describe 2 to 4 conversational rounds (a recruiter, the hiring manager, then a team interview, a panel or an on-site day) and no algorithm round. The follow-ups they describe are conversation only: no report mentions chains of why or what-if questions, code, a numbers exercise or a whiteboard (as of 2026-12-23; [candidate reports only]). The evidence for this job is thin: no report exists for a capacity, inventory or analyst role, so every step below is borrowed from other roles.",
@@ -101,14 +100,7 @@ window.CARD["coresite-data-center-capacity-analyst"] = {
    "ids": [
     "dc-power"
    ],
-   "why": "the power path from the utility to the rack, for the schematics and for the highly utilized equipment duty."
-  },
-  {
-   "tier": "more",
-   "ids": [
-    "dc-basics"
-   ],
-   "why": "racks, power, cooling and cross-connects in plain words, for the recruiter and the panel; one CoreSite question page reports several data center questions."
+   "why": "the power path from the utility to the rack, for the schematics and for the highly utilized equipment duty; racks, power, cooling and cross-connects in plain words, for the recruiter and the panel; one CoreSite question page reports several data center questions."
   },
   {
    "tier": "more",
@@ -127,7 +119,7 @@ window.CARD["coresite-data-center-capacity-analyst"] = {
   {
    "tier": "more",
    "ids": [
-    "dc-forecast"
+    "ship-data"
    ],
    "why": "the posting asks for trends in capacity use and order tracking."
   },
@@ -183,7 +175,7 @@ window.CARD["coresite-data-center-capacity-analyst"] = {
   {
    "tier": "more",
    "ids": [
-    "hire-intro"
+    "recruiter"
    ],
    "why": "\"walk me through your resume\" is reported at the CoreSite recruiter screen (Jun 2026)."
   },
@@ -192,7 +184,7 @@ window.CARD["coresite-data-center-capacity-analyst"] = {
    "ids": [
     "why"
    ],
-   "why": "candidates report being asked what they know about CoreSite."
+   "why": "candidates report being asked what they know about CoreSite; the evaluation's red-flag question on moving from AI engineering to an analyst seat."
   },
   {
    "tier": "more",
@@ -207,13 +199,6 @@ window.CARD["coresite-data-center-capacity-analyst"] = {
     "excel"
    ],
    "why": "not named in the posting, but a quick table task in a skills test may use it [inferred from JD]."
-  },
-  {
-   "tier": "less",
-   "ids": [
-    "hire-fit"
-   ],
-   "why": "the evaluation's red-flag question on moving from AI engineering to an analyst seat."
   },
   {
    "tier": "less",
@@ -253,7 +238,7 @@ window.CARD["coresite-data-center-capacity-analyst"] = {
   {
    "tier": "less",
    "ids": [
-    "hire-follow"
+    "questions"
    ],
    "why": "2 of the 3 reports read in full describe no reply after the last round."
   }

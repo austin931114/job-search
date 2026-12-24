@@ -750,40 +750,6 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   ]
  },
  {
-  "id": "sp-23",
-  "t": "customers",
-  "topics": [
-   "customers"
-  ],
-  "roles": [
-   "support"
-  ],
-  "imp": {
-   "support": "more"
-  },
-  "q": "A scenario question names a task you've never done. Which approach do Microsoft's interview tips suggest?",
-  "o": [
-   "Ask clarifying questions, say your assumptions, and work through it out loud",
-   "Say that you haven't done it, and ask for a different question",
-   "Give the most detailed answer you can, so that you sound sure",
-   "Wait for the interviewer to give you the first step"
-  ],
-  "a": [
-   0
-  ],
-  "e": "The page says that Microsoft doesn't expect candidates to know everything, and that asking clarifying questions and stating assumptions helps. It's the same thing that works with a real customer: find out what's needed, then say what you'd do first.",
-  "w": [
-   "",
-   "Saying that you're new to it is fine. Refusing to try ends the question.",
-   "Sounding sure about things you don't know is the risk, not the strength.",
-   "They want to see how you start on your own."
-  ],
-  "s": "https://careers.microsoft.com/v2/global/en/hiring-tips/interview-tips.html",
-  "from": [
-   "sup-bank-2026-12-23:sp-23"
-  ]
- },
- {
   "id": "sp-24",
   "t": "customers",
   "topics": [

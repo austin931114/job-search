@@ -77,8 +77,9 @@
       d: "Loudoun County's data centers draw at least 3 gigawatts (GW); since March 18, 2025 new ones need a vote of the county board, and on November 17, 2026 the board paused those votes for up to 12 months [[dc_lcenergy dc_lcstd dc_lcpause]]. PJM's capacity auctions cleared at the price cap four times in a row, and the latest, posted December 22, 2026, came up 16,313 megawatts (MW) short [[dc_pjm2627 dc_pjm2728 dc_pjm2829 dc_pjm2930]]. From January 1, 2027, Dominion's GS-5 rate bills customers of 25 MW or more for at least 85% of the demand they contract for transmission and distribution and 60% for generation, even if they draw less [[dc_sccgs5]]; the Supreme Court of Virginia upheld it in an opinion of December 23, 2026 (the court's own text; no news report yet) [[dc_gs5]]." },
     { same: "industry#dc-new", imp: "more", t: "Data centers: AI spending is enormous, and long contracts back it",
       d: "For 2026, Amazon expects about $220 billion of cash capital spending and Microsoft about $170 billion [[dc_amzn dc_msft]]. Much of the demand is under long contracts: Nebius has about $17.4 billion from Microsoft through 2031, and CoreWeave had about $132.5 billion of backlog on September 30, 2026 [[dc_nbms dc_crwv]]. Microsoft said its estimate came in lower because capacity leased from others was delayed, so the risk now sits in delivery: power, equipment and memory [[dc_msft]]." },
-    { at: "ind-dc", imp: "more", t: "Data centers: memory is the other bottleneck",
-      d: "Micron's revenue for the quarter that ended December 3, 2026 was $63.61 billion, up 366% from a year earlier, at an 87.0% gross margin on its adjusted (non-GAAP) basis, and its HBM is sold out for 2027 [[dc_mu dc_murem]]. TrendForce forecast conventional DRAM contract prices up another 10% to 15% in the fourth quarter of 2026 [[dc_tfdram]]. Prices downstream rose too: OVHcloud adjusted its prices for rising memory and storage costs, and Backblaze raised its pay-as-you-go storage price from May 1, 2026 [[dc_ovh dc_blze]]." }
+    { imp: "more", t: "Data centers: memory is the other bottleneck",
+      d: "Micron's revenue for the quarter that ended December 3, 2026 was $63.61 billion, up 366% from a year earlier, at an 87.0% gross margin on its adjusted (non-GAAP) basis, and its HBM is sold out for 2027 [[dc_mu dc_murem]]. TrendForce forecast conventional DRAM contract prices up another 10% to 15% in the fourth quarter of 2026 [[dc_tfdram]]. Prices downstream rose too: OVHcloud adjusted its prices for rising memory and storage costs, and Backblaze raised its pay-as-you-go storage price from May 1, 2026 [[dc_ovh dc_blze]].",
+      same: "industry#dc-money" }
   );
 
   G.topics.push(
@@ -88,7 +89,7 @@
       imp: "more",
       title: "How the money flows: landlords, clouds, networks and chips",
       terms: ["neocloud", "take-or-pay", "colo-pricing", "flat-rate-power", "cross-connect", "vacancy", "ana-rpo"],
-      see: "support#t-y-product se#t-why",
+      see: "support#t-y-product hire#t-manager",
       what: "Everyone here sells scarce capacity that is slow to build, mostly on long contracts: power in a building (CoreSite, Vantage), GPUs (Vultr, Nebius), cloud servers and storage (OVHcloud, Backblaze), fiber (Lumen), and memory and electrical equipment (Micron, Legrand). The **hyperscalers**, the largest cloud companies, such as Amazon and Microsoft, set the pace.",
       why: "This group has 11 employers in the tracker, including the AWS Support Engineer II interview. Of its 15 saved postings, 10 name AI, 10 data centers, 8 Python, 6 supply chain, 5 SQL, 5 capacity and 4 GPUs, and none names a standard. So the industry question here is about the business: who pays whom, and what limits growth. [[count]]",
       table: {
@@ -132,7 +133,7 @@
       ],
       checks: [
         "Read the employer's newest quarterly release, or a private company's newsroom, and note one number with its date.",
-        "Go deeper where the job needs it: \"Data center and colocation basics\", \"Capacity planning\", \"Lead times, stock and freight\", \"Data center construction and commissioning\" or \"Semiconductor fab basics\"."
+        "Go deeper where the job needs it: \"Data center power and cooling\", \"Capacity planning\", \"Lead times, stock, MRP and shortages\", \"Data center construction and commissioning\" or \"Industrial engineering and chip fabs\"."
       ],
       next: [
         { q: "\"How does a cloud like AWS earn its money?\"", a: "It rents computing, storage and other services from data centers it builds or leases. Most are pay-as-you-go, and Savings Plans charge less for committed use [[dc_awsprice]]. In Q3 2026, AWS sales were $46.0 billion, up 39% in a year, and operating income $17.8 billion, up from $11.4 billion [[dc_amzn]]. Amazon's backlog, mostly AWS, was about $578 billion on September 30, 2026, over about 6 years on average [[dc_amzn10q]]; it expects about $220 billion of 2026 cash capital spending [[dc_amzn]]." },
@@ -162,7 +163,7 @@
         ]
       },
       more: [
-        "**Standards (Less important).** Uptime tier certification covers a design (TCDD), a finished building (TCCF) or how a site is run (TCOS), so \"designed to Tier III\" may mean drawings only [[dc_uptier]]. SOC 2 is an auditor's report on a provider's controls, with draft 2027 criteria dated November 16, 2026 [[dc_soc2]]. For Tiers, PUE and the 80% rule, see \"Power and cooling\".",
+        "**Standards (Less important).** Uptime tier certification covers a design (TCDD), a finished building (TCCF) or how a site is run (TCOS), so \"designed to Tier III\" may mean drawings only [[dc_uptier]]. SOC 2 is an auditor's report on a provider's controls, with draft 2027 criteria dated November 16, 2026 [[dc_soc2]]. For Tiers, PUE and the 80% rule, see \"Data center power and cooling\".",
         "**Background check (Less important).** Microsoft's posting asks for one [[dc_jobmsft]]."
       ],
       breaks: [

@@ -15,7 +15,6 @@ window.CARD["launchmetrics-customer-success-manager"] = {
  "line": "five printed steps: an intro call with People Ops, a meet and greet with the hiring manager, a skills assessment project, a culture fit interview with possible teammates, then a leadership interview (as of 2026-12-23); for a talent pool they start only when an opening arises.",
  "risk": "this is a talent pool, not an opening, so nothing may happen; the one open CSM job, in London, is for applicants based in the UK (as of 2026-11-20); and you have no customer success or media data background (report 187).",
  "first": [
-  "onboarding",
   "tam-account",
   "metrics"
  ],
@@ -80,16 +79,9 @@ window.CARD["launchmetrics-customer-success-manager"] = {
   {
    "tier": "more",
    "ids": [
-    "onboarding"
-   ],
-   "why": "adoption, training and early signs that a client may leave."
-  },
-  {
-   "tier": "more",
-   "ids": [
     "tam-account"
    ],
-   "why": "account reviews, an account that may not renew, a book of accounts."
+   "why": "adoption, training and early signs that a client may leave; account reviews, an account that may not renew, a book of accounts."
   },
   {
    "tier": "more",
@@ -125,7 +117,7 @@ window.CARD["launchmetrics-customer-success-manager"] = {
    "ids": [
     "discovery"
    ],
-   "why": "the client's goals and measurement needs."
+   "why": "the client's goals and measurement needs; the posting strongly prefers training, webinars or pre-sales demos."
   },
   {
    "tier": "more",
@@ -137,14 +129,7 @@ window.CARD["launchmetrics-customer-success-manager"] = {
   {
    "tier": "more",
    "ids": [
-    "demo"
-   ],
-   "why": "the posting strongly prefers training, webinars or pre-sales demos."
-  },
-  {
-   "tier": "more",
-   "ids": [
-    "writing",
+    "reply",
     "roleplay"
    ],
    "why": "the posting names phone troubleshooting and email writing."
@@ -152,10 +137,10 @@ window.CARD["launchmetrics-customer-success-manager"] = {
   {
    "tier": "more",
    "ids": [
-    "advise",
+    "angry",
     "objections"
    ],
-   "why": "product feedback, and upsell together with sales."
+   "why": "product feedback, and upsell together with sales; the posting names client risks, not angry clients."
   },
   {
    "tier": "more",
@@ -204,13 +189,6 @@ window.CARD["launchmetrics-customer-success-manager"] = {
   {
    "tier": "less",
    "ids": [
-    "angry"
-   ],
-   "why": "the posting names client risks, not angry clients."
-  },
-  {
-   "tier": "less",
-   "ids": [
     "crm-data"
    ],
    "why": "Gainsight records are named, the cleanup work is not."
@@ -225,8 +203,6 @@ window.CARD["launchmetrics-customer-success-manager"] = {
   {
    "tier": "less",
    "ids": [
-    "hire-fit",
-    "rounds-similar",
     "questions"
    ],
    "why": "."

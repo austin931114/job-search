@@ -15,7 +15,7 @@ window.CARD["nebius-logistics-planning-specialist"] = {
  "line": "application, then a recruiter call (about 30 minutes for engineers; raise location and remote needs here), several one-hour Zoom interviews whose number depends on the role, and a final meeting with a team leader or heads of teams, with contact within a week after the interviews; these are Nebius's published steps for engineers, and technical-role reports (dates not shown) give 5 weeks to 2 months [inferred for this job; no report for any Nebius logistics job].",
  "risk": "the job's base is not stated, so if the recruiter ties it to a site or office outside Northern Virginia, it fails your location rule; settle that in the first call.",
  "first": [
-  "dc-forecast",
+  "ship-data",
   "dc-supply",
   "excel"
  ],
@@ -86,23 +86,16 @@ window.CARD["nebius-logistics-planning-specialist"] = {
   {
    "tier": "more",
    "ids": [
-    "dc-forecast"
+    "ship-data"
    ],
-   "why": "the core of the job; the site's guide was built from this posting."
+   "why": "the core of the job; the site's guide was built from this posting; the posting names a TMS, Project44, slot booking and pre-arrival information: where tracking data comes from, how far to trust an ETA, and how an RMA return works; freight is a bonus skill in the posting; no reports either way."
   },
   {
    "tier": "more",
    "ids": [
     "dc-supply"
    ],
-   "why": "lead times per lane and mode, Incoterms, FOB and customs codes."
-  },
-  {
-   "tier": "more",
-   "ids": [
-    "ship-data"
-   ],
-   "why": "the posting names a TMS, Project44, slot booking and pre-arrival information: where tracking data comes from, how far to trust an ETA, and how an RMA return works."
+   "why": "lead times per lane and mode, Incoterms, FOB and customs codes; shortages and what to do when a part runs short."
   },
   {
    "tier": "more",
@@ -142,13 +135,6 @@ window.CARD["nebius-logistics-planning-specialist"] = {
   {
    "tier": "more",
    "ids": [
-    "mrp"
-   ],
-   "why": "shortages and what to do when a part runs short."
-  },
-  {
-   "tier": "more",
-   "ids": [
     "recruiter"
    ],
    "why": "the location and scope questions go here."
@@ -173,13 +159,6 @@ window.CARD["nebius-logistics-planning-specialist"] = {
     "stories"
    ],
    "why": "ownership and raising problems early."
-  },
-  {
-   "tier": "more",
-   "ids": [
-    "freight"
-   ],
-   "why": "freight is a bonus skill in the posting; no reports either way."
   },
   {
    "tier": "more",
@@ -254,7 +233,7 @@ window.CARD["nebius-logistics-planning-specialist"] = {
   {
    "tier": "less",
    "ids": [
-    "hire-fit"
+    "why"
    ],
    "why": "logistics planning is new to you, and the pay is hourly."
   }

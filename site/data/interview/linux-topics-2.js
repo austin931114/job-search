@@ -68,19 +68,25 @@
         "The app listens only on `127.0.0.1`. It works on the server, and everybody else gets `Connection refused`. [[m-ip7 m-connect]]",
         "Another program already uses the port: `Address already in use`. [[x-bind]]",
         "The app wants a port below 1024, such as 80, but does not run as root: `Permission denied`. [[m-ip7]]",
-        "The app is running, but it is still starting, so nothing listens yet."
+        "The app is running, but it is still starting, so nothing listens yet.",
+        "In a container, run it inside the container. The machine around it has its own list.",
+        "Without root rights, you may not see the names of the programs."
       ],
       cmds: [
         { c: "sudo ss -tlnp", m: "Address, port and program. No line for your port: nobody listens. [[m-ss]]" },
         { c: "curl -v http://localhost:8080/", m: "Tests the app on the server itself. [[m-curl]]" },
         { c: "nc -zv SERVER 8080", m: "Tests the port from another machine. The standard Amazon Linux 2023 image has no `nc`. There, `curl -v http://SERVER:8080/` shows the same: connected, refused or a timeout. [[u-nc2 w-alimage]]" },
-        { c: "sudo lsof -i :8080", m: "Which process holds the port. [[m-lsof]]" }
+        { c: "sudo lsof -i :8080", m: "Which process holds the port. [[m-lsof]]" },
+        { c: "ss -tan", m: "All connections with their state. Many SYN-SENT: the app calls somebody who does not answer. Many TIME-WAIT: normal after many short connections." }
       ],
       next: [
         { q: "What happens when a TCP connection opens?", a: "Three packets: the client sends SYN, the server answers SYN and ACK, the client sends ACK. No answer to the SYN is a timeout. An answer with RST is \"refused\". [[n-rfc9293 m-connect]]" },
         { q: "`ss` shows thousands of CLOSE-WAIT. What does that mean?", a: "The other side has closed the connection, but our program has not. That is mostly a mistake in the program, and one day it runs out of open files. TIME-WAIT is different: it is normal after a connection closes. [[m-netstat n-rfc9293]]" },
         { q: "A new connection sometimes needs a bit more than 1 second, or 2, or 3. What does this number tell you?", a: "The first packet got no answer. TCP sends it again after 1 second. From kernel 6.5 on, the first four retries come 1 second apart (`tcp_syn_linear_timeouts`, default 4), and then the wait doubles. Kernels before 6.5 double it each time: 1, then 2, then 4 seconds. So I look for lost packets, for a limit, or for a program that accepts new connections too slowly. [[k-ipsysctl x-tcp7 x-listen]]" },
-        { q: "A busy server drops new connections, but the CPU is fine. Which Linux limits do you check?", a: "First the listen queue: connections that finished the handshake wait there until the app calls `accept`. When it is full, Linux by default ignores new connections instead of refusing them, and clients retry later. Its length is the backlog the app asked for, capped at `net.core.somaxconn`. Next the app's open file limit, because each connection is a file descriptor. On a server with many outgoing connections, also the range of local ports, `net.ipv4.ip_local_port_range`. [[x-listen k-ipsysctl v-proclimits]]" }
+        { q: "A busy server drops new connections, but the CPU is fine. Which Linux limits do you check?", a: "First the listen queue: connections that finished the handshake wait there until the app calls `accept`. When it is full, Linux by default ignores new connections instead of refusing them, and clients retry later. Its length is the backlog the app asked for, capped at `net.core.somaxconn`. Next the app's open file limit, because each connection is a file descriptor. On a server with many outgoing connections, also the range of local ports, `net.ipv4.ip_local_port_range`. [[x-listen k-ipsysctl v-proclimits]]" },
+        { q: "The app runs, but the load balancer says that the target is unhealthy. What do you check on the machine?", a: "First, that the app listens where I think: `ss -ltnp` shows the port and the address. An app on 127.0.0.1 passes my test on the machine and fails every test from outside. If it listens on all addresses, I compare the port with the target group. Then I call the health path on the private address, and after that from another machine in the VPC. I also check that the security group allows the load balancer. [[elb-trouble]]" },
+        { q: "How do you see only the connections to one port, for example the database?", a: "ss takes a filter: `ss -tn state established '( dport = :5432 )'` lists the open connections to port 5432. Count them, and compare with the pool size in the app and the limit of the database. [[m-ss]]" },
+        { q: "One connection is slow. Can ss tell you why?", a: "`ss -ti` prints TCP details for each connection: the round-trip time, the congestion window and more. `ss -to` adds the timers, with a count of retransmissions. A long round trip points to distance, and many retransmissions point to loss on the way. [[m-ss]]" }
       ],
       deep: [
         "**A hundred users are connected to port 443. How does the server tell them apart?** By four values: the address and the port of the client, and the address and the port of the server. Every client has another address or another port. [[n-rfc9293]]",
@@ -107,14 +113,17 @@
       breaks: [
         "No filter: thousands of lines run over the screen. Always give a host or a port. [[n-pcapfilter]]",
         "The packets can hold customer data. Ask before you record them, and delete the file afterwards.",
-        "HTTPS is encrypted. You see that data flows, but not what is in it."
+        "HTTPS is encrypted. You see that data flows, but not what is in it.",
+        "You see nothing and blame the network, but the filter or the interface was wrong. Try `-i any` and a wider filter first."
       ],
       cmds: [
         { c: "sudo tcpdump -nn -i any host 10.0.1.5 and port 443", m: "Only the packets from and to one address, on one port. [[n-tcpdump n-pcapfilter]]" },
         { c: "sudo tcpdump -i any -c 1000 -w /tmp/case.pcap port 443", m: "Writes 1,000 packets to a file, to open it later in Wireshark (a program that shows packets). [[n-tcpdump]]" }
       ],
       next: [
-        { q: "A security group blocks the port. Do you see the packet in `tcpdump`?", a: "No. The security group stops it before it reaches the instance. If VPC Flow Logs are switched on, they show it as `REJECT`. [[vpc-sg n-vpcflow]]" }
+        { q: "A security group blocks the port. Do you see the packet in `tcpdump`?", a: "No. The security group stops it before it reaches the instance. If VPC Flow Logs are switched on, they show it as `REJECT`. [[vpc-sg n-vpcflow]]" },
+        { q: "The client gets a timeout. On the server, tcpdump shows the SYN arriving and nothing going out. What does this tell you?", a: "The way in works: the route, the network ACL and the security group let the SYN through. So the problem is inside the machine, and I change nothing in the VPC. If nothing listened on the port, the server would normally send a reset, and the client would see \"refused\". Silence points to a firewall in the operating system that drops the packet, or to a wrong route on the machine that sends the reply elsewhere. The way back is not tested yet, because no answer has left the machine." },
+        { q: "You cannot log in to the server to run tcpdump. What else is there in a VPC?", a: "Traffic Mirroring copies the packets of a network interface to another machine, where you capture them. Flow logs show the accept and reject decisions, but not the packets. [[aws-what-is-traffic-mirroring aws-flow-logs-basics]]" }
       ],
       deep: [
         "**What do `S`, `S.`, `R` and `F` mean?** They are the flags of TCP. `S` (SYN) opens a connection, `S.` is the answer to it, `R` (RST) breaks it off, and `F` (FIN) closes it normally. The dot means ACK: received. [[n-tcpdump]]"
@@ -147,7 +156,7 @@
         { q: "How do you switch on `ufw` without locking yourself out?", a: "Allow SSH first, then switch it on. Change one rule at a time and keep a second session open. [[u-ufw]]" },
         { q: "`ufw` has no rule for a port, but a Docker container still answers on it. Why?", a: "Ports that Docker publishes go around the `ufw` rules. [[d-runcli]]" }
       ],
-      basis: "bridge", s: "m-iptables x-fwrun u-ufw m-ss" },
+      basis: "know", s: "m-iptables x-fwrun u-ufw m-ss" },
 
     // ------------------------------------------------------------ logs and scheduled jobs
     { id: "logs", group: "logs", imp: "more", title: "Logs: journalctl, /var/log and app logs",
@@ -187,36 +196,7 @@
       ],
       q: "How do you use logs to find the cause of a crash?",
       a: "I start with the time. When exactly did it fail? Then I read the logs around that time, in order, and I look for the first error, not the last one. The last errors are often only a result. On a Linux server I use journalctl with the service name and a time range. I also read the kernel log, because it shows things that the app can't see, such as the OOM killer. Then I compare with what changed: a deployment, an update, more traffic. At Proptimal, where I was the freelance tech lead, we had a crash in production, and I debugged it from the logs. The app ran in containers on Render, not on a Linux server that I managed, but the method is the same. Before I change anything, I want to have one log line that explains the failure. If there is no such line, I add better logging first, because then the next crash will explain itself.",
-      basis: "work", own: "What the first useful log line said, what the cause was, and what you changed so it does not come back.", s: "m-journalctl k-oom" },
-
-    { id: "textlogs", group: "logs", imp: "more", title: "Find the pattern in a big log",
-      terms: ["grep", "awk", "sort-uniq", "regular-expression", "zgrep", "logrotate"],
-      why: "More important: an Amazon support engineer loop (2020) gave a log file to work through, and so did a console round at a large cloud provider (2024), a junior DevOps interview (2025) and an Etsy SRE round (2025). A newer AWS support report, read only as search text, says the same. 12 of 32 saved postings name logs too.",
-      what: "A big log is too long to read. You filter lines with `grep`, take out one column with `awk`, and count equal values with `sort` and `uniq -c`. [[m-grep n-gawk n-uniq]]",
-      short: "I don't read it from the top. I ask since when it's slow and for which page, and check that the log covers that time. Then I take one hour with `grep`, pull out one column with `awk`, such as the status code, and count the values with `sort` and `uniq -c`. I compare that with a good hour from yesterday, and read in full only the few lines that stand out.",
-      points: ["Ask since when it is slow and for which page, and check that the log covers that time, because the older part can be in a rotated file.", "Filter the lines of one hour with `grep`.", "Take out one column with `awk`, such as the status code or the address, and count the values with `sort` and `uniq -c`.", "Compare the counts with a good hour from yesterday, and look at the slowest requests if the log has the response time.", "Read the small group that is left in full, together with the app's log at the same second."],
-      ex: { label: "Two lines worth remembering, for the log of a web server", code: "# the 10 addresses with the most requests\nawk '{print $1}' access.log | sort | uniq -c | sort -rn | head\n\n# errors with 5xx per minute (column 9 is the status code)\nawk '$9 ~ /^5/ {print substr($4, 2, 17)}' access.log | sort | uniq -c",
-        note: "The column numbers fit the default log format of nginx. `sort` must come before `uniq`, because `uniq` compares only neighbours. [[n-ngxlog n-uniq]]" },
-      breaks: [
-        "`uniq -c` without `sort` counts wrong. [[n-uniq]]",
-        "The time you look for is in an older file, such as `access.log.1` on Ubuntu or `access.log-20261222` on Amazon Linux. Compressed files end in `.gz`: use `zgrep`. [[m-logrotate n-zgrep]]",
-        "The log is in UTC, but the customer tells you the local time. Ask for the time zone."
-      ],
-      cmds: [
-        { c: "grep -c \" 502 \" access.log", m: "How many lines contain it. [[m-grep]]" },
-        { c: "grep -C 3 \"ERROR\" app.log", m: "Each hit with 3 lines before and after. [[m-grep]]" },
-        { c: "journalctl -u NAME --since \"10:00\" --until \"10:05\"", m: "The log of one service, for five minutes. [[m-journalctl]]" },
-        { c: "tail -F app.log | grep ERROR", m: "The errors in the last 10 lines, and then each new one. [[m-tail m-grep]]" }
-      ],
-      next: [
-        { q: "How do you search the logs of 50 servers?", a: "Not one by one. An agent sends them to one place, for example CloudWatch Logs, and I search there. The logs also survive when a server is deleted. [[n-awslogs cwagent]]" }
-      ],
-      deep: [
-        "**Why `sort` before `uniq`?** `uniq` only compares a line with the line before it. Equal lines must stand next to each other, and `sort` does that. [[n-uniq]]"
-      ],
-      q: "You get a log with two million lines. The website has been slow since this morning. How do you use the log?",
-      a: "I do not read it from the top. First I ask since when it is slow, and for which page. I check that the log covers this time, because the older part can be in a rotated file. Then I filter. With grep I take only the lines of one hour. With awk I take out one column, for example the status code or the address. With sort and uniq minus c I count how often each value comes. This shows me quickly if the errors went up, when it started, and if one address or one page stands out. Then I compare with a good hour from yesterday. If the log has the response time, I look at the slowest requests. Now I have a small group of lines, and I read those in full, together with the log of the app at the same second. On a busy server I copy the log to another machine first, so that my search does not make it even slower. At Proptimal I debugged a production crash from the logs, so working from log lines is not new to me.",
-      basis: "work", s: "m-grep n-gawk v-sort n-uniq n-ngxlog" },
+      basis: "work", own: "What the first useful log line said, what the cause was, and what you changed so it does not come back.", s: "m-journalctl k-oom youtube-watch-5" },
 
     { id: "rotate", group: "logs", imp: "less", title: "Log rotation",
       why: "Less important: rotation is one part of a full disk, which 5 of 16 AWS support interview reports name, so read the topic \"Disk full and inodes full\" first. The method here, comparing the clocks, works for every failure at a fixed time.",
@@ -241,7 +221,7 @@
         { q: "How do you test a rotation rule without changing anything?", a: "`sudo logrotate -d /etc/logrotate.conf` is a dry run: it shows what would happen and changes nothing. [[m-logrotate]]" },
         { q: "Container logs fill the disk of a Docker host. What do you set?", a: "`max-size` and `max-file`, because Docker's default log files have no size limit. [[d-jsonfile]]" }
       ],
-      basis: "bridge", s: "m-logrotate m-systemctl m-journalctl" },
+      basis: "know", s: "m-logrotate m-systemctl m-journalctl" },
 
     { id: "cron", group: "logs", imp: "more", title: "Scheduled jobs: cron and systemd timers",
       terms: ["cron", "systemd-timer", "path-variable", "environment-variable", "redirection", "shell"],
@@ -312,7 +292,7 @@
         "Instance check failed: wrong network or startup settings, memory used up, a damaged file system, or a kernel that does not fit. You fix it. [[ec2-status]]",
         "Attached EBS check failed: the instance can't reach a volume or can't finish reads and writes. The check runs on every instance, but its metric exists only on Nitro types. [[ec2-status]]",
         "The instance check also fails for a short time during a normal reboot. Wait some minutes. [[ec2-status]]",
-        "Both checks are fine, but the app is down. That is normal: the instance check only tests if the operating system answers on the network, not if your app works. An optional application status check can test the app over HTTP. [[ec2-status]]"
+        "Both checks are fine, but the app is down. That is normal: the instance check only tests if the operating system answers on the network, not if your app works. So a full disk often breaks the app while both checks stay green. An optional application status check can test the app over HTTP. [[ec2-status]]"
       ],
       cmds: [
         { c: "EC2 console: Status and alarms", m: "The result of each check for this instance. [[ec2-trouble-inst]]" },
@@ -333,14 +313,17 @@
       terms: ["ssh-key", "ec2-instance-connect", "session-manager", "ec2-serial-console", "rescue-instance", "instance-profile"],
       why: "More important: SSH that does not answer is named in 5 of 16 AWS support interview reports, and an Apple SRE round (2024) gave a server with broken SSH and a working console. Knowing each way in, and what it needs, helps with both.",
       what: "You can log in with SSH and a key, with EC2 Instance Connect (AWS adds a temporary key), with Session Manager (through an agent, no open port) or with the EC2 serial console (works without any network). Each one needs different things, so if one fails, try the next. [[ec2-connecting ec2-eic-pre ssm-sm ec2-serial]]",
-      short: "Three, and I choose by what's broken. Session Manager needs the agent, an IAM role and a way out on port 443, but no open port and no key. EC2 Instance Connect needs port 22 open, and puts a temporary key on the instance for 60 seconds. If the network or the boot is broken, I use the serial console, which needs a Linux user with a password set before.",
-      points: ["Session Manager needs the agent, an IAM role and a way out on port 443, but no open port and no key.", "EC2 Instance Connect needs port 22 open and puts a temporary public key on the instance for 60 seconds.", "The EC2 serial console works when the network or the boot is broken.", "The serial console needs a Linux user with a password that was set before, and an admin must switch it on for the account.", "If nothing works, attach the root volume to a helper instance."],
+      short: "I read the exact error first. A timeout means that nothing answered, so I check the security group, the route, the address and a firewall on the server. Refused means that the server answered, but nothing listens on the port. With `Permission denied (publickey)`, the network is fine, and the user name, the key or the file rights are wrong. If SSH stays broken, Session Manager or the serial console gets me in. EC2 Instance Connect helps only with a missing key, because it needs port 22 too.",
+      points: ["`Connection timed out`: no answer came back. Check the security group, the network ACL, the route, the public IP and a firewall on the server.", "`Connection refused`: the server answered, but nothing listens on that port, or its firewall rejects the connection.", "`Permission denied (publickey)`: the network is fine. The user name, the key or the rights on the server are wrong.", "Session Manager needs no open port and no key, but the agent, an IAM role and a way out on port 443.", "If the network or the boot is broken, use the serial console, or attach the root volume to a helper instance."],
       table: { head: ["Way in", "Needs", "Best when"], rows: [
         ["SSH", "Port 22 open for you, the right user name, your private key [[ec2-connecting]]", "The normal case"],
         ["EC2 Instance Connect", "Port 22 open for the AWS range, the package on the instance, an IAM permission. The key works for 60 seconds [[ec2-eic-pre ec2-eic-methods]]", "You have no key file"],
         ["Session Manager", "The SSM Agent, an IAM role on the instance, a way out on port 443 [[ssm-prereq]]", "Port 22 is closed, or the key is lost"],
         ["Serial console", "Switched on for the account in this Region, a Nitro instance, a Linux user with a password that was set before [[ec2-serial-access ec2-serial-pre]]", "The network, the firewall or the boot is broken"]
       ] },
+      more: [
+        { title: "The other ways in, and what each one needs", items: ["Session Manager needs the agent, an IAM role and a way out on port 443, but no open port and no key.", "EC2 Instance Connect needs port 22 open and puts a temporary public key on the instance for 60 seconds.", "The EC2 serial console works when the network or the boot is broken.", "The serial console needs a Linux user with a password that was set before, and an admin must switch it on for the account.", "If nothing works, attach the root volume to a helper instance."] }
+      ],
       breaks: [
         "Session Manager shows `TargetNotConnected`: the agent does not run, has no role, or can't reach the Systems Manager service on port 443. [[ssm-trouble ssm-prereq]]",
         "A full disk or no free memory can stop the agent too. [[ssm-trouble]]",
@@ -352,6 +335,7 @@
         { c: "ssh -v -i key.pem ec2-user@HOST", m: "Shows every step of the SSH login, and where it stops. [[ec2-connecting m-ssh]]" }
       ],
       next: [
+        { q: "You can't use SSH to reach an instance. What other ways in do you have, and what does each one need?", a: "Three, and I choose by what's broken. Session Manager needs the agent, an IAM role and a way out on port 443, but no open port and no key. EC2 Instance Connect needs port 22 open, and puts a temporary key on the instance for 60 seconds. If the network or the boot is broken, I use the serial console, which needs a Linux user with a password set before." },
         { q: "How does Session Manager work without an open port?", a: "The agent on the instance opens a connection from the inside to Systems Manager, on port 443. Your session uses this connection. So no incoming rule is needed, but the way out must be open. [[ssm-sm ssm-prereq]]" }
       ],
       deep: [
@@ -359,9 +343,9 @@
         "**The serial console wants a password, but no user has one. What can you do?** The runbook `AWSSupport-ResetLinuxUserPassword` sets one. It stops the instance, attaches its root volume to a temporary instance, sets the password, and puts the volume back. [[n-ssmpw]]",
         "**And on Oracle Cloud (OCI)?** The ideas are the same, with other names. Traffic rules sit in security lists, which apply to every network card in a subnet, and in network security groups (NSGs), which apply only to the cards you put in them; a packet is allowed if any of them allows it. The default security list has no rule for ping, so a ping that fails proves little until you add one (ICMP type 8). When the network or the boot is broken, an instance console connection gives you the serial console, for example from Cloud Shell. [[oci-rules oci-console]]"
       ],
-      q: "You can't use SSH to reach an instance. What other ways in do you have, and what does each one need?",
-      a: "I have three other ways, and I choose by what is broken. If only port 22 is closed or the key is lost, Session Manager is my first choice. It needs the Systems Manager agent on the instance, an IAM role, and a way out on port 443, but no open port and no key. If I have no key file but port 22 is open, EC2 Instance Connect works: AWS puts a temporary public key on the instance for 60 seconds. If the network or the boot itself is broken, both are useless. Then I use the EC2 serial console, which works like a screen and keyboard on the machine. One thing must be prepared before: a Linux user with a password. The console is also off by default, but an admin can switch it on for the account at any time. If nothing works, I attach the root volume to a helper instance. I have set up an EC2 instance myself, but I have not needed the serial console in an emergency yet. So for a customer I would check these points before there is a problem.",
-      basis: "bridge", s: "ssm-prereq ec2-eic-methods ec2-serial ec2-serial-access" },
+      q: "SSH to a server fails. How do you narrow it down, and how else can you get in?",
+      a: "I read the exact error first, because each points to a different layer. If the connection timed out, no answer came back, so I check the security group, the network ACL, the route table, the public IP and a firewall on the server. If it was refused, the server answered, but nothing listens on that port: sshd is not running, it listens on another port, or a firewall on the server rejects the connection. If it says permission denied, publickey, the network is fine, and the user name, the key or the rights on the server are wrong. If the host key check fails, the server shows another key than the one in known_hosts, so I find out why before I remove the old entry. ssh -v shows which keys my side offered. If SSH stays broken, I choose another way in. Session Manager needs no open port and no key, but the agent, an IAM role and a way out on port 443. If only my key is missing and port 22 is open, EC2 Instance Connect puts a temporary key on the instance for 60 seconds. If the network or the boot is broken, I use the serial console, which needs a Linux user with a password set before. If nothing works, I attach the root volume to a helper instance.",
+      basis: "know", s: "ssm-prereq ec2-eic-methods ec2-serial ec2-serial-access ec2-connecting m-ssh kc-sshconn" },
 
     { id: "pubkey", group: "ec2", imp: "more", title: "\"Permission denied (publickey)\" and a lost key",
       terms: ["ssh-permission-denied", "ssh-key", "authorized-keys", "session-manager", "ec2-instance-connect", "rescue-instance"],
@@ -371,7 +355,7 @@
       points: ["Look for a way without a stop first: Session Manager opens a shell without any key.", "In that shell, the customer adds a new public key to `authorized_keys`.", "EC2 Instance Connect is the second way, if it is installed and port 22 is open.", "If neither works, use the runbook `AWSSupport-ResetAccess`, or attach the root volume to a helper instance and add the key there.", "Before any stop, warn the customer: instance store data is lost, and the public IP can change."],
       breaks: [
         "Wrong user name. Amazon Linux uses `ec2-user`, Ubuntu uses `ubuntu`, Debian uses `admin`. [[ec2-connecting]]",
-        "Wrong private key, or its file is open to other users. `chmod 400 key.pem` fixes the second one. [[ec2-connecting]]",
+        "Wrong private key, or its file is open to other users. Then `ssh` prints `UNPROTECTED PRIVATE KEY FILE` and refuses it, and `chmod 400 key.pem` fixes it. [[ec2-connecting]]",
         "Wrong rights on the server. The home folder, `.ssh` and `authorized_keys` must belong to the user, and nobody else may write to them. A safe repair is 700 for the two folders and 600 for the file. [[m-sshd ec2-connecting]]",
         "The private key is lost. Then you add a new public key through another way in. [[kc-key]]",
         "An old DSA key no longer works. OpenSSH 10.0 (April 2025) dropped DSA keys and uses a post-quantum key exchange by default (a way to agree on the session key that a future quantum computer can't break). Since 10.1 (October 2025), the client warns when the server can't do that; the fix is a newer OpenSSH on the server. Ubuntu 26.04 has OpenSSH 10.2. [[u-sshrel u-rel2604]]"
@@ -391,7 +375,7 @@
       ],
       q: "A customer has lost the private key of a running instance. How do you get them back in?",
       a: "First I look for a way without a stop. If the instance has the Systems Manager agent and a role, Session Manager opens a shell without any key. Then the customer adds a new public key to authorized_keys, and it is done. EC2 Instance Connect is the second way, if it is installed and port 22 is open. If neither works, there is an AWS runbook, a ready-made script, called AWSSupport-ResetAccess. It makes a new key, but it stops the instance. The manual way is to attach the root volume to a helper instance in the same Availability Zone, add the new public key, and attach the volume again with the same device name. Before any stop I warn the customer: data on instance store disks is lost, and the public IP can change. I have not done this recovery at work. But I helped users with sign-in and access at Volvo Cars, and I would treat this customer the same way: the safest option first, and a clear warning before any downtime.",
-      basis: "work", s: "kc-key ssm-runbook-reset ec2-connecting" },
+      basis: "work", s: "kc-key ssm-runbook-reset ec2-connecting youtube-watch-7 repost-ec2-linux-fix-permission-denied-errors" },
 
     { id: "userdata", group: "ec2", imp: "more", title: "User data and cloud-init",
       terms: ["user-data", "cloud-init", "shebang", "instance-profile", "nat-gateway"],
@@ -415,7 +399,9 @@
         { q: "Can the script run at every start, and not only the first time?", a: "Yes, but you must set it up. AWS shows a file with two parts, where cloud-init gets the setting `[scripts-user, always]`. For something that must always run, a systemd service is clearer. [[kc-userdata]]" }
       ],
       deep: [
-        "**Can you put a password into user data?** No. It is not protected: every program on the instance can read it. Give the instance a role, and let the script read the secret from Secrets Manager. [[n-ec2meta]]"
+        "**Can you put a password into user data?** No. It is not protected: every program on the instance can read it. Give the instance a role, and let the script read the secret from Secrets Manager. [[n-ec2meta]]",
+        "On an instance that you must keep, run the missing steps by hand or with Systems Manager.",
+        "The last line of `/var/log/cloud-init-output.log` says when cloud-init finished. If that is the day of the first boot, the script did not run again. [[s-cloudinit]]"
       ],
       q: "You launch an instance with a user data script, but the app is not installed. What do you check?",
       a: "I log in and check cloud-init, because it runs the script. Cloud-init status with the long option tells me if it finished or if there was an error. But even if it says done, a command in the middle of my script can have failed. So I also read cloud-init-output.log, which has the output of my script, and I look for the first error. The usual reasons are: the first line with the shell is missing, a command waited for a yes, a package could not be downloaded because the subnet has no way to the internet, or an AWS command had no role. If I stopped the instance, changed the script and started it again, that is the reason, because user data runs only at the first boot. After the fix I launch a new instance instead of repairing the old one. Then I know that the script works from start to end. I set up an EC2 GPU instance with drivers and several containers, so I know that such a setup has many steps. So I would let the script stop at the first error.",
@@ -479,7 +465,14 @@
       next: [
         { q: "A customer moved from Amazon Linux 2 to 2023, and their nightly job no longer runs. `crontab` is not found. What do you tell them?", a: "Amazon Linux 2023 does not install cron by default; AWS suggests systemd timers instead. The quick fix is `sudo dnf install cronie` and `sudo systemctl enable --now crond`, and the old crontab works again. For new jobs, use a systemd timer, as the AWS guide suggests. [[al-crontimers m-crontab5]]" },
         { q: "A script runs fine on Amazon Linux, but on Ubuntu it fails with a syntax error or a `not found` error. Why?", a: "Look at its first line. If it says `#!/bin/sh`, Ubuntu runs it with dash, a small shell without bash features such as arrays or the test in double square brackets. On Amazon Linux 2023, `/bin/sh` leads to bash, so the same script works there. `readlink -f /bin/sh` shows which shell a server really uses. Change the first line to `#!/bin/bash`, or remove the bash features. [[z-ubsh w-alimage]]" },
-        { q: "A command is missing. How do you find the package that brings it, on each system?", a: "On Amazon Linux, `dnf provides /usr/bin/NAME` searches all packages, installed or not. On Ubuntu, `dpkg -S` searches only installed packages, so for a missing command use `apt-file search /usr/bin/NAME`, after `sudo apt install apt-file` and `sudo apt update`. For a file that is already there, `dpkg -S /path/file` on Ubuntu and `rpm -qf /path/file` on Amazon Linux name the package that owns it. Package names often differ between the two, so search instead of guessing. [[s-dnf u-aptfile u-dpkg m-rpm]]" }
+        { q: "A command is missing. How do you find the package that brings it, on each system?", a: "On Amazon Linux, `dnf provides /usr/bin/NAME` searches all packages, installed or not. On Ubuntu, `dpkg -S` searches only installed packages, so for a missing command use `apt-file search /usr/bin/NAME`, after `sudo apt install apt-file` and `sudo apt update`. For a file that is already there, `dpkg -S /path/file` on Ubuntu and `rpm -qf /path/file` on Amazon Linux name the package that owns it. Package names often differ between the two, so search instead of guessing. [[s-dnf u-aptfile u-dpkg m-rpm]]" },
+        { q: "An old service starts from `/etc/init.d`. What happens on newer systems?", a: "It needs a systemd unit file. systemd 260 (March 2026) removed SysV init scripts, and Ubuntu 26.04 is the last Ubuntu that runs them." }
+      ],
+      deep: [
+        "Amazon Linux 2023 is supported until June 2029. Its systemd is version 252. [[al2-faq w-alami]]",
+        "systemd 258 (September 2025) removed cgroup v1, the old way to limit a group of processes.",
+        "Debian 13 (August 2025) and Ubuntu 26.04 keep `/tmp` in memory, so files there are gone after a reboot. A new Debian 13 server also deletes files in `/tmp` 10 days after their last use, and files in `/var/tmp` after 30 days.",
+        "Ubuntu 26.04 has APT 3, which comes without `apt-key`, so old setup instructions that use it fail. [[u-rel2604]]"
       ],
       q: "Which differences between Amazon Linux and Ubuntu matter when you support a customer?",
       a: "The basics are the same. Both use systemd, so systemctl and journalctl work on both. A few differences cause most of the trouble. The login user is ec2-user on Amazon Linux and ubuntu on Ubuntu, so the wrong name gives a publickey error. The package tools are dnf and apt, and some packages have other names. The SSH service is called sshd on one and ssh on the other. The extra security layer is SELinux on Amazon Linux and AppArmor on Ubuntu. And Amazon Linux 2023 has no cron and no /var/log/messages by default. That surprises people who come from Amazon Linux 2, which has been out of support since June 2026. So the first thing I ask a customer for is the output of cat /etc/os-release. I use Docker every day, and there it is the same question: the base image decides which tools and names I have.",
@@ -504,73 +497,19 @@
       ],
       next: [
         { q: "Is a container as well separated as a virtual machine?", a: "No. All containers share the kernel of the host. So don't run the app as root, don't use `--privileged`, and keep the host updated. [[n-dockersec d-container]]" },
-        { q: "Why is it special to be PID 1 in a container?", a: "When PID 1 ends, the kernel ends every other process in the container. It also gets only the signals that it has a handler for. So an app that has no handler for SIGTERM is killed after the waiting time: 10 seconds by default on Linux. [[x-pidns d-stop]]" }
+        { q: "Why is it special to be PID 1 in a container?", a: "When PID 1 ends, the kernel ends every other process in the container. It also gets only the signals that it has a handler for. So an app that has no handler for SIGTERM is killed after the waiting time: 10 seconds by default on Linux. [[x-pidns d-stop]]" },
+        { q: "What happens when a container goes over its CPU limit, and over its memory limit?", a: "Over the CPU limit, such as `--cpus 1.5`, it is slowed down, not killed. Over the memory limit, such as `-m 512m`, the kernel kills processes in the container. Don't turn off the OOM killer unless a memory limit is set too, or the host can run out of memory. [[d-resource]]" },
+        { q: "What is the difference between an image and a container?", a: "An image is the template: the program, its libraries and its files, in layers that don't change. A container is a running copy of it, with a thin layer on top where it can write. One image can start many containers. If you remove a container, its own layer is gone, but the image stays. [[d-image d-storagedrv]]" },
+        { q: "You fixed a file inside a running container, and after the next deployment the fix is gone. Why?", a: "The new container starts from the image, and the fix was only in the old container. Change the Dockerfile and build a new image instead. [[d-storage d-image]]" },
+        { q: "You changed the Dockerfile, but the old version still runs. What did you forget?", a: "To build a new image, or to replace the old container. `docker ps` shows the image that each running container uses. [[d-image d-ps]]" }
       ],
       deep: [
-        "**Which namespaces are there?** The important ones: PID (its own process list), network (its own addresses and ports), mount (its own files), user, and UTS (its own host name). [[m-namespaces]]",
-        "**How do you see if you are in a container, in a virtual machine or on real hardware?** `systemd-detect-virt` prints `docker` in a Docker container, `amazon` on a Nitro instance, and `none` on real hardware. `hostnamectl` shows the same in the line Virtualization. [[n-detectvirt n-hostnamectl]]"
+        "**Which namespaces are there?** Eight: PID (its own process list: inside, the app is process 1, and on the host the same process has another number), network (its own addresses and ports), mount (its own files), UTS (its own host name), user, IPC, cgroup and time. [[m-namespaces]]",
+        "**How do you see if you are in a container, in a virtual machine or on real hardware?** `systemd-detect-virt` prints `docker` in a Docker container, `amazon` on a Nitro instance, and `none` on real hardware. `hostnamectl` shows the same in the line Virtualization. [[n-detectvirt n-hostnamectl]]",
+        "**A flaw in the shared kernel can reach every container on the host.** That's why a virtual machine is the stronger wall, and why AWS Fargate gives each task its own: it shares no kernel, CPU, memory or network interface with another task. On hosts that you run yourself, think about which workloads share a host."
       ],
       q: "Explain what a container is to a customer who knows only virtual machines.",
       a: "A virtual machine is like a whole computer in software. It has its own operating system with its own kernel. A container is much lighter. It is a normal process on the host, with two kinds of limits. Namespaces are like walls: the process sees only its own files, its own network and its own process list. Cgroups are like a budget: how much memory and CPU it may use. All containers on one host share the same kernel. That is why they start fast, and also why an image for one CPU type does not run on another. For a customer, two practical points are important. The container lives only as long as its main process. And files written inside it are lost when it is removed, unless they are on a volume. I use Docker every day. At Proptimal, the back end and the front end ran in containers, and at Volvo Cars I worked on a data platform with Spark on Kubernetes.",
-      basis: "work", s: "m-namespaces m-cgroups d-container d-storage" },
-
-    { id: "image", group: "box", imp: "more", title: "Image or container",
-      why: "More important: a Chainguard support interview (2024), read only as search text, had this question, and 8 of 32 saved postings name Docker or containers. It's one definition, so it's quick to learn. DevOps interviews at IBM (2025) and Siemens (2026) went deeper: see \"Images, layers and the build cache\" and \"A container that stops: read the exit code\".",
-      what: "An image is the template: the program and everything it needs, in layers that do not change. A container is a running copy of an image, with a thin layer on top where it can write. [[d-image d-overview d-storagedrv]]",
-      short: "An image is the template: the program, its libraries and its files, in layers that don't change. A container is a running copy of it, with a thin layer on top where it can write. One image can start many containers, and removing a container deletes its own layer but not the image. So I never fix only the running container, and data that must survive goes to a volume or a database.",
-      points: ["An image is the template: the program, its libraries and its files, in layers that don't change.", "A container is a running copy of an image, with a thin layer on top where it can write.", "One image can start many containers.", "Don't repair only the running container: change the Dockerfile, build a new image and start a new container.", "Data that must survive goes to a volume or a database, because the container's own layer is gone when it is removed."],
-      breaks: [
-        "You fix something inside a running container. After the next deployment the fix is gone, because the new container starts from the image. [[d-storage]]",
-        "You change the Dockerfile but do not build a new image, or you do not replace the old container. The old version keeps running. [[d-image]]",
-        "Data is written into the container instead of a volume, and it is lost when the container is removed. [[d-storage]]"
-      ],
-      cmds: [
-        { c: "docker image ls", m: "The images on this machine, with name, tag and size. [[d-storagedrv]]" },
-        { c: "docker ps", m: "The running containers, and the image each one uses. [[d-ps]]" },
-        { c: "docker system df", m: "How much disk space images, containers and volumes use. [[d-df]]" }
-      ],
-      q: "What is the difference between an image and a container?",
-      a: "An image is the template. It holds the program, its libraries and its files, in layers that do not change. A container is a running copy of that image, with a thin layer on top where it can write. From one image I can start many containers. When I remove a container, its own layer is gone, but the image stays. This has two results for daily work. First, I never repair only the running container. I change the Dockerfile, build a new image and start a new container. Second, data that must survive goes to a volume or a database, not into the container. I worked with this at Proptimal, where the front end and the back end were Docker containers on Render, with Postgres as the database.",
-      next: [
-        { q: "You fixed a file inside a running container, and after the next deployment the fix is gone. Why?", a: "The new container starts from the image, and the fix was only in the old container. Change the Dockerfile and build a new image instead. [[d-storage d-image]]" },
-        { q: "You changed the Dockerfile, but the old version still runs. What did you forget?", a: "To build a new image, or to replace the old container. `docker ps` shows the image that each running container uses. [[d-image d-ps]]" },
-        { q: "How do you see how much disk space Docker uses?", a: "`docker system df` shows the space of images, containers and volumes. [[d-df]]" }
-      ],
-      basis: "work", s: "d-image d-overview d-storage" },
-
-    { id: "exits", group: "box", imp: "more", title: "Why a container exits: ps, logs, exec",
-      terms: ["exit-status", "sigkill", "oomkilled", "restart-policy", "dockerfile", "environment-variable"],
-      why: "More important: a PwC DevOps interview (2025) asked what you do when a container starts and exits at once, a prep site's list for Amazon cloud support has seven containers of which two stop, and a 2026 prep guide lists exit code 137 among the questions Google SRE candidates reported.",
-      what: "A container runs only as long as its main process runs. When this process ends, the container exits, and the exit code tells you how. [[d-run]]",
-      short: "Three things in order: `docker ps -a` for the exit code, `docker logs` for the last lines, and `docker inspect` for the settings. The code gives the direction: 0 means the command finished, 1 is an error in the app, 127 means the start command wasn't found, and 137 means it was killed, often for memory. If the logs are empty, I start the image with a shell and run the command by hand.",
-      points: ["`docker ps -a` shows the exit code.", "`docker logs` shows the last lines, also after the container stopped.", "`docker inspect` shows the settings and if it was killed for memory.", "The code gives the direction: 0 finished, 1 an error in the app, 127 command not found, 137 killed.", "If the logs are empty, start the same image with a shell and run the start command by hand."],
-      table: { head: ["Exit code", "Meaning", "Look at"], rows: [
-        ["0", "The command finished normally. Maybe it was never a long-running service", "The start command"],
-        ["1 or another small number", "The app stopped with its own error [[d-run]]", "`docker logs`"],
-        ["126 or 127", "The command can't be run, or was not found [[d-run]]", "Path, rights and spelling in the start command"],
-        ["137", "Killed by signal 9: memory limit, or it did not stop in time [[m-bash d-stop]]", "`OOMKilled`, memory limit"],
-        ["143", "Stopped by signal 15, a normal stop [[m-bash d-stop]]", "Who stopped it: a deployment or a health check"]
-      ] },
-      breaks: [
-        "A setting or a password is missing, so the app stops at the start. The reason is in the last log lines. [[d-logs]]",
-        "The app writes its log to a file inside the container, so `docker logs` is empty. It shows only the normal output and the error output. [[d-viewlogs]]",
-        "A restart policy such as `always` hides the crash: `docker ps` shows `Up`, but the container started only a minute ago. [[d-restart]]"
-      ],
-      cmds: [
-        { c: "docker ps -a", m: "Status and exit code, also for stopped containers. [[d-ps]]" },
-        { c: "docker logs --tail 50 NAME", m: "The last output, also after the container stopped. [[d-logs]]" },
-        { c: "docker inspect -f \"{{.State.ExitCode}} {{.State.OOMKilled}} {{.RestartCount}}\" NAME", m: "Exit code, killed for memory or not, number of restarts. If the container runs again, the first two start again at 0 and `false`. Then `docker events --since 24h` still shows the old code. [[y-dockerevents w-swagger d-inspect d-restart]]" },
-        { c: "docker exec -it NAME sh", m: "A shell inside a running container. [[d-exec]]" },
-        { c: "docker run --rm -it --entrypoint sh IMAGE", m: "Starts the image with a shell, to look around when the app stops at once. [[d-runcli]]" }
-      ],
-      next: [
-        { q: "The exit code is 137, but `OOMKilled` is `false`. What was it?", a: "137 is 128 plus 9, so something sent SIGKILL. For example `docker stop` after its waiting time, `docker kill`, or a platform that found the container unhealthy. If the whole host ran out of memory, look in the kernel log of the host. [[d-stop w-swagger m-journalctl]]" }
-      ],
-      deep: [
-        "**The container has no shell. How do you look inside?** Many small images have none. Use `docker logs` and `docker inspect`, copy files out with `docker cp`, or start a second container with tools in the same network: `docker run -it --network container:NAME IMAGE`. [[d-logs d-inspect d-network d-runcli]]"
-      ],
-      q: "A container exits right after it starts. What do you do?",
-      a: "I do three things in order. First, docker ps minus a, to see the exit code. Second, docker logs, to read the last lines. Third, docker inspect, to see the settings and if it was killed for memory. The code tells me the direction. Zero means that the command finished, so maybe the container has no long-running process. One is an error in the app, very often a missing variable or a database that it can't reach. 127 means that the start command was not found, for example a wrong path in the Dockerfile. 137 means that it was killed, often because of the memory limit. If the logs are empty, I start the same image with a shell instead of the app, and I run the start command by hand. Then I see the error directly. I use Docker every day, and at Proptimal the back end and the front end ran as containers on Render, so this order is close to my daily work.",
-      basis: "work", s: "d-run d-ps d-logs d-inspect" }
+      basis: "work", s: "m-namespaces m-cgroups d-container d-storage" }
   ]);
 })();

@@ -9,7 +9,7 @@
 **Audiences covered:** recruiter-screen, hiring-manager, panel-mixed
 **Evidence strength:** Medium: 3 Glassdoor reports read in full, the page's statistics and about 5 search fragments agree with each other, but all of them are for other CoreSite roles; a second search on 2026-12-23 still found none for a capacity, inventory or analyst role. Review 2026-12-23: the Procurement Manager (Jun 2026) and Salesforce Developer (Apr 2026) reports were found again as search summaries; the Business Development Representative report (Nov 2026) was not.
 **Process in one line:** reports for other CoreSite roles show a recruiter phone screen, the hiring manager (once after a team member), then a team panel or an on-site day with several departments [candidate reports only]; a skills test is possible (inferred); a background check and a drug test follow the offer; about 17 days on average across all roles.
-**Study first:** [Capacity planning](../../site/subject.html?id=dc-capacity), [Power and cooling](../../site/subject.html?id=dc-power), [Data center and colocation basics](../../site/subject.html?id=dc-basics)
+**Study first:** [Capacity planning](../../site/subject.html?id=dc-capacity), [Data center power and cooling](../../site/subject.html?id=dc-power)
 **Biggest risk:** AutoCAD and Revit, the posting's first skill, and facility space and power data are both new to you, so the hiring manager and the panel may doubt that you can keep the inventory and the drawings accurate soon after you start.
 
 ## The 15-minute version (More important)
@@ -114,29 +114,27 @@ Study sheet for the job family: [Data center capacity](../../site/prepare.html?j
 
 In order of importance:
 - More important: [Capacity planning](../../site/subject.html?id=dc-capacity) `dc-capacity`: when a hall runs out and whether space or power ends first, the core of the inventory and dashboard work; its longer text now covers DCIM tools (space, power and cooling records, stranded capacity).
-- More important: [Power and cooling](../../site/subject.html?id=dc-power) `dc-power`: the power path from the utility to the rack, for the schematics and for the highly utilized equipment duty.
-- More important: [Data center and colocation basics](../../site/subject.html?id=dc-basics) `dc-basics`: racks, power, cooling and cross-connects in plain words, for the recruiter and the panel; one CoreSite question page reports several data center questions.
+- More important: [Data center power and cooling](../../site/subject.html?id=dc-power) `dc-power`: the power path from the utility to the rack, for the schematics and for the highly utilized equipment duty; racks, power, cooling and cross-connects in plain words, for the recruiter and the panel; one CoreSite question page reports several data center questions.
 - More important: [Cloud, data centers and chips](../../site/subject.html?id=ind-dc) `ind-dc`: the business behind the building: who pays whom from the cloud to the landlord, why power limits growth in 2026, and what Virginia changes on January 1, 2027; it has a CoreSite row and cites this posting, and one CoreSite question page reports several data center questions.
 - More important: [Improve a dashboard](../../site/subject.html?id=dash) `dash`: the capacity and inventory dashboards for three teams.
-- More important: [Delivery and capacity forecasts](../../site/subject.html?id=dc-forecast) `dc-forecast`: the posting asks for trends in capacity use and order tracking.
-- More important: [Tableau and Looker](../../site/subject.html?id=looker) `looker`: Tableau is named in the posting and is in your CV; the dashboards may be built in it or in Power BI.
+- More important: [Freight, shipment records and deliveries](../../site/subject.html?id=ship-data) `ship-data`: the posting asks for trends in capacity use and order tracking.
+- More important: [Tableau, Looker and other BI tools](../../site/subject.html?id=looker) `looker`: Tableau is named in the posting and is in your CV; the dashboards may be built in it or in Power BI.
 - More important: [Power BI](../../site/subject.html?id=powerbi) `powerbi`: named in the posting, not in your CV.
 - More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: the honest answer about AutoCAD, Revit, an inventory (DCIM) tool and Power BI, the posting's tools that are not in your CV.
 - More important: [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile`: inventory records, drawings and readings that do not match.
-- More important: [Data quality](../../site/subject.html?id=quality) `quality`: the posting asks for accurate reports and dashboards, and process changes that improve data accuracy.
-- More important: [Stakeholders and status reports](../../site/subject.html?id=pm-people) `pm-people`: the posting asks you to present findings to stakeholders at all levels, General Management included; its guide has a follow-up chain on competing priorities, a question reported at CoreSite (Nov 2025).
+- More important: [Data quality and event tracking](../../site/subject.html?id=quality) `quality`: the posting asks for accurate reports and dashboards, and process changes that improve data accuracy.
+- More important: [Stakeholders, priorities and status reports](../../site/subject.html?id=pm-people) `pm-people`: the posting asks you to present findings to stakeholders at all levels, General Management included; its guide has a follow-up chain on competing priorities, a question reported at CoreSite (Nov 2025).
 - More important: [Walk me through your project](../../site/subject.html?id=project) `project`: candidates report past project examples in the hiring manager round, and one reviewer advises preparing strong ones.
-- More important: [Tell me about yourself](../../site/subject.html?id=hire-intro) `hire-intro`: "walk me through your resume" is reported at the CoreSite recruiter screen (Jun 2026).
-- More important: [Why this job, and why them?](../../site/subject.html?id=why) `why`: candidates report being asked what they know about CoreSite.
+- More important: [The recruiter call: tell me about yourself](../../site/subject.html?id=recruiter) `recruiter`: "walk me through your resume" is reported at the CoreSite recruiter screen (Jun 2026).
+- More important: [Why this job, why them, and why you?](../../site/subject.html?id=why) `why`: candidates report being asked what they know about CoreSite; the evaluation's red-flag question on moving from AI engineering to an analyst seat.
 - More important: [What do you know about our industry?](../../site/subject.html?id=ind-how) `ind-how`: the same reported question; this gives the one-minute answer: how the employer earns its money, one number with its date, one change from 2025 or 2026, and where your work fits.
 - Less important: [Excel](../../site/subject.html?id=excel) `excel`: not named in the posting, but a quick table task in a skills test may use it [inferred from JD].
-- Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: the evaluation's red-flag question on moving from AI engineering to an analyst seat.
 - Less important: [Data center interviews](../../site/subject.html?id=rounds-dc) `rounds-dc`: what planners are asked, and in which order.
 - Less important: [Data center construction and commissioning](../../site/subject.html?id=dc-build) `dc-build`: how new halls such as DE3 come online.
 - Less important: [Construction and engineering](../../site/subject.html?id=ind-build) `ind-build`: only its part on lead times fits: long-lead electrical gear and scarce electricians now set the pace of many builds, data centers among them, which bears on how far ahead a capacity forecast must look; the posting names no construction work, and there are no reports either way.
 - Less important: [The owner's side of capital projects](../../site/subject.html?id=pm-capital) `pm-capital`: only its MEP part fits, the mechanical and electrical systems behind the schematics; the posting names no capital project work.
 - Less important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: CoreSite is cautious about AI tools.
-- Less important: [Thank-you notes and follow-up](../../site/subject.html?id=hire-follow) `hire-follow`: 2 of the 3 reports read in full describe no reply after the last round.
+- Less important: [Your questions at the end, and the follow-up](../../site/subject.html?id=questions) `questions`: 2 of the 3 reports read in full describe no reply after the last round.
 
 Missing from the site:
 - AutoCAD and Revit drawing work: reading and updating a floor plan, a cage or cabinet layout, and electrical and mechanical schematics. The site explains the systems behind the schematics and what as-built drawings are, not how to read or update a drawing.

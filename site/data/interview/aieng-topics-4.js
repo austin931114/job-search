@@ -11,7 +11,7 @@
       why: "Every other design answer depends on this judgment. An Autodesk engineer asked a candidate to justify an LLM where if-else rules could do the job [[autodesk]]. 3 of the 7 AI engineer postings ask for this judgment [[depth]].",
       what: "Use plain code when the answer is already known or the rule is simple. Use an LLM when the input is messy language that rules cannot cover. Prove the choice by running both on the same test set and comparing accuracy, cost and speed.",
       terms: ["workflow-or-agent", "text-to-sql"],
-      see: "design#t-agents",
+      see: "aieng#t-a-design",
       table: { head: ["Use rules or code when", "Use an LLM when"], rows: [
         ["The input is a form, a code or a fixed menu", "The input is free text in many forms"],
         ["A wrong answer is costly and the rule is clear, as in tax, refunds or access", "Some errors are acceptable, or a person checks"],

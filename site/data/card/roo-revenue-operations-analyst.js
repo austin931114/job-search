@@ -148,8 +148,7 @@ window.CARD["roo-revenue-operations-analyst"] = {
    "tier": "more",
    "ids": [
     "dash",
-    "bizcase",
-    "case-worth"
+    "bizcase"
    ],
    "why": "the weekly scorecard, and what fixing each stalled step is worth."
   },
@@ -171,7 +170,7 @@ window.CARD["roo-revenue-operations-analyst"] = {
   {
    "tier": "more",
    "ids": [
-    "time-to-event"
+    "stats-basics"
    ],
    "why": "the likely case is a new cohort with a lower placement rate; mark young cohorts as in progress and draw a time-to-placement curve."
   },
@@ -200,7 +199,7 @@ window.CARD["roo-revenue-operations-analyst"] = {
    "tier": "less",
    "ids": [
     "pm-agile",
-    "writing"
+    "reply"
    ],
    "why": "invoicing requirements and clear, concise writing."
   },
@@ -225,8 +224,7 @@ window.CARD["roo-revenue-operations-analyst"] = {
   {
    "tier": "less",
    "ids": [
-    "ai-tools",
-    "hire-fit"
+    "ai-tools"
    ],
    "why": "fluency with AI as a way of working, and a move from engineering into operations."
   },

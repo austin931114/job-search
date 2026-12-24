@@ -18,8 +18,8 @@
       terms: ["explain", "db-index", "db-lock", "transaction-log", "max-connections"],
       why: "More important: 27 of the 116 candidate reports behind this guide name database basics, such as keys and transactions, and 8 ask how one engine is built. [[r22]] A Couchbase support interview, reported in 2024, also asked about database basics.",
       what: "A database server is a few programs around some files. If you can name the parts, you can say which one is in trouble. [[pg_over pg_arch]]",
-      short: "First the app needs a connection. The database then reads the SQL and checks the tables and the user's rights, the planner picks how to run it, and the executor does the work, from memory where it can and from disk for what's missing. A change goes to the log before the data files, which is how it survives a crash. When something is slow, I ask which of these steps takes the time.",
-      points: ["The app needs a connection first, which in PostgreSQL is its own process on the server.", "The database reads the SQL, and checks that the tables exist and that this user may use them.", "The planner picks the way to run it: which index, which join, in which order.", "The executor looks for the pages in memory first, and reads from disk only what's missing.", "A change is written to the log before the data files, which is how it survives a crash."],
+      short: "First the app needs a connection. The database then reads the SQL and looks up the tables, the planner picks how to run it, and the executor does the work, from memory where it can and from disk for what's missing. A change goes to the log before the data files, which is how it survives a crash. When something is slow, I ask which of these steps takes the time.",
+      points: ["The app needs a connection first, which in PostgreSQL is its own process on the server.", "The database reads the SQL and checks that the tables exist. PostgreSQL checks this user's rights later, when the run starts.", "The planner picks the way to run it: which index, which join, in which order.", "The executor looks for the pages in memory first, and reads from disk only what's missing.", "A change is written to the log before the data files, which is how it survives a crash."],
       table: { head: ["Part", "What it does", "When it's in trouble"],
         rows: [
           ["Connection", "PostgreSQL starts one server process per connection. [[pg_arch]] MySQL uses a thread. [[kc_lowmem]]", "Too many, or none left"],
@@ -40,14 +40,14 @@
         "Saying that a change goes straight into the table's file. It's written to the log first, and that's how it survives a crash. [[pg_wal]]"
       ],
       q: "What happens inside the database when an app runs a query?",
-      a: "First the app needs a connection. In PostgreSQL that's its own process on the server. Then the database reads the SQL and checks that the tables exist and that this user may use them. Next the planner picks a way to run it: which index, which join, in which order. Then the executor does the work. It looks for the pages in memory first, and reads from disk only what's missing. If the query changes data, the change is written to the log before the data files. That's how it survives a crash. This helps me with a slow query, because each step fails in its own way. Too many connections, a bad plan, a lock, or a slow disk all look like \"it's slow\" from outside. So I ask which step is taking the time.",
+      a: "First the app needs a connection. In PostgreSQL that's its own process on the server. Then the database reads the SQL and checks that the tables exist. Next the planner picks a way to run it: which index, which join, in which order. Then the executor checks that this user may use the tables, and does the work. It looks for the pages in memory first, and reads from disk only what's missing. If the query changes data, the change is written to the log before the data files. That's how it survives a crash. This helps me with a slow query, because each step fails in its own way. Too many connections, a bad plan, a lock, or a slow disk all look like \"it's slow\" from outside. So I ask which step is taking the time.",
       basis: "know", s: "pg_path pg_arch pg_wal" },
 
     { id: "dbtypes", group: "basics", imp: "more", title: "Which kind of database, and why",
       terms: ["relational-database", "nosql", "dynamodb", "acid", "oltp", "data-warehouse"],
       why: "More important: AWS lists this question in its interview advice for people early in a cloud career. [[aws_prep]] A MongoDB customer success interview (between 2024 and 2026) had general questions on SQL and NoSQL, and a prep vendor's question list for Elastic account managers (about 2024) asks for the difference.",
       what: "Start from the questions the app will ask, not from the product. [[aws_pick]]",
-      short: "I'd ask what the app needs to look up, and how often. If the data is connected, like customers, orders and payments, and new questions will come later, I'd start with a relational database. If the app always fetches one item by its key, at very high volume, a key-value store like DynamoDB fits, but a new question can then mean a new index or table. I wouldn't choose one only because it's popular.",
+      short: "A relational database keeps data in tables and joins them with SQL. NoSQL covers several kinds, such as key-value and document stores. So I'd ask what the app looks up, and how often. For connected data, like customers, orders and payments, I'd start relational. If it always fetches one item by its key, at very high volume, DynamoDB fits, but a new kind of question can then need a new index.",
       points: ["Ask what the app needs to look up, and how often, before you name a product.", "Connected data and new questions later point to a relational database.", "One item by its key, at very high volume, points to a key-value store such as DynamoDB.", "The catch of a key-value store is that a new question can mean a new index or a new table.", "Big reports belong in a separate warehouse, so they don't slow down the app."],
       table: { head: ["Kind", "Good at", "Weak at", "Example"],
         rows: [
@@ -59,12 +59,14 @@
         ] },
       checks: [
         "Ask five things: what shape is the data, which questions, how many per second, how fresh must it be, and what happens if a write is lost?",
-        "If nobody knows the questions yet, a relational database is the safe start."
+        "If nobody knows the questions yet, a relational database is the safe start.",
+        "Ask for the three most common questions of the app, and see if they match the keys and the indexes."
       ],
       breaks: [
         "Answering with a product first. You can't choose before you know the shape of the data, the questions, how many per second, how fresh it must be, and what a lost write costs.",
         "Choosing a key-value store while nobody knows the questions yet. The table is designed around its lookups, so a relational database is the safe start.",
-        "Running big reports on the app's own database. They slow down the app, so keep a separate warehouse for them."
+        "Running big reports on the app's own database. They slow down the app, so keep a separate warehouse for them.",
+        "Designing a DynamoDB table like a SQL one. Then each page has to scan the whole table."
       ],
       q: "A customer asks if they should use a relational database or NoSQL. What do you say?",
       a: "I'd ask what the app needs to look up, and how often. If the data is connected, like customers, orders and payments, and people will ask new questions later, I'd start with a relational database. It keeps the rules, and SQL can answer things nobody planned. If the app always fetches one item by its key, at very high volume, a key-value store like DynamoDB fits well. The catch is that you design the table around those lookups, so a new question can mean a new index or a new table. For records with different shapes, a document database such as MongoDB is comfortable. And for big reports I'd keep a separate warehouse, so the reports don't slow down the app. I've used PostgreSQL, SQL Server, MongoDB, BigQuery and Azure Synapse, so I can compare them from experience. I wouldn't choose one only because it's popular.",
@@ -163,7 +165,7 @@
       ],
       q: "A customer writes: \"Your database is slow. Please fix it.\" What do you do?",
       a: "I'd answer within minutes and ask three things: what exactly is slow, since when, and what changed. While they type, I look at the database. A slow query is either working or waiting, so I list the sessions. If they wait, I find out on what: a lock or the disk. If they work, I sort the statements by total time and read the plan of the top one. If the list is quiet, I look at the app's connection pool and the network. That gives me one suspect and some evidence. Then I choose the smallest safe fix, such as ending one blocked migration or adding one index, and I say what could go wrong. Afterwards I check the same number that was bad at the start. Last, I write to the customer: what happened, what I changed, and how we stop it from coming back. If data is at risk, or I'm stuck, I escalate early with what I've ruled out.",
-      basis: "know", s: "pg_act pg_stmt h_gitlab" },
+      basis: "know", s: "pg_act pg_stmt h_gitlab youtube-watch-4 youtube-watch-5 aws-user-perfinsights repost-rds-mysql-slow-query" },
 
     { id: "plans", group: "slow", imp: "more", title: "Reading a query plan",
       terms: ["explain", "sequential-scan", "db-index", "selective-filter", "planner-statistics", "transaction"],
@@ -236,7 +238,7 @@
       ],
       q: "A report is fast for every day except today. Nobody changed it. What do you think?",
       a: "I'd guess that the database hasn't noticed today's data. The planner works from a sample of the table. If last night's load added a small share of new rows, the automatic refresh may not have run yet. So for today's date it expects almost nothing, and picks a plan that's good for one row and terrible for two hundred thousand. I'd compare the plan for yesterday with the plan for today, and look at estimated against actual rows. If they're far apart, I run ANALYZE on that table. It takes seconds and doesn't block reads or writes. Then I check the plan again. To stop it from coming back, I'd make ANALYZE the last step of the nightly load. I've built data pipelines, and I think of it this way: a load isn't finished when the rows are in. It's finished when the database knows about them.",
-      basis: "bridge", s: "pg_stats pg_autovac" },
+      basis: "know", s: "pg_stats pg_autovac" },
 
     { id: "nplus1", group: "slow", imp: "less", title: "Too many small queries (N+1)",
       why: "Less important: GitLab's support workflow for slow databases names N+1 among the patterns to look for. [[h_gitlabdb]] If you write Python it's easy to show, because you can explain both the symptom and the code. [[r22]]",

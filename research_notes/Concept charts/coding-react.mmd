@@ -1,0 +1,8 @@
+flowchart TD
+  accTitle: What makes a component render again
+  accDescr: A change of the component's own state, a render of its parent, or a change of a context it reads makes React call the function again. React compares the result with the last one and changes only what differs on the page.
+  s[Own state<br/>changes] --> r[React calls<br/>the component]:::key
+  p[Parent<br/>renders] --> r
+  c[Context it<br/>reads changes] --> r
+  r --> d[Compare with<br/>last result]
+  d --> u[Page: change only<br/>what differs]:::good

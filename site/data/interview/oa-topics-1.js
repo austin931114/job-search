@@ -402,14 +402,19 @@
         "**The data tests fit you better.** The SQL Assessment gives 4 tasks in 60 minutes, from basic SELECT to aggregations, nested queries and complex joins [[cs_sql]]. The Data Science and Data Engineering assessments give 4 tasks in 90 minutes [[cs_ds cs_de]]. The Data Analytics Assessment gives 1 coding task and 14 quiz questions in 70 minutes on downloaded data files. You may explore the files in Excel, Sheets, R or Python, but you write the coding answer in CodeSignal's editor, and outside coding tools are not allowed [[cs_daa]].",
         "**AI-assisted versions have other formats.** The AI-assisted General Coding Assessment is 1 task in 1 hour, the AI-assisted Data Analytics and Data Science tests are 4 tasks in 90 minutes, and AI-assisted Data Engineering is 1 task in 1 hour [[cs_catalog]]. Since April 2026 agentic coding tests have you build with Claude Code, Cursor or Codex inside the test [[cs_agentic_ds]]. Ask which version the invitation is for.",
         "**Capital One.** A data scientist reported four CodeSignal tasks in 90 minutes in August 2026: Python data handling, table work, feature engineering, and a classification or regression model on unbalanced data, judged by precision and recall [[c1_ds_report]]. Its page for AI and machine learning engineers describes a 70-minute test of four data structure and algorithm questions, graded pass or fail, with 10 days to start it but done in one sitting, and its live coding round runs on CodeSignal too [[c1_aiml]].",
-        "**Coinbase.** Engineers described one problem in 4 levels, the format that CodeSignal calls the Industry Coding Assessment: 90 minutes, each level building on the last, and Level 4 forcing a refactor that keeps the earlier behavior working [[cs_ica]]. Coinbase's own post says that since March 2026 the first engineering test is an AI-assisted coding test, without naming the platform [[cb_blog_ai]]. A senior analytics engineer reported a screen of 4 SQL and 2 Python questions [[cb_blind]]."
+        "**Coinbase.** Engineers described one problem in 4 levels, the format that CodeSignal calls the Industry Coding Assessment: 90 minutes, each level building on the last, and Level 4 forcing a refactor that keeps the earlier behavior working [[cs_ica]]. Coinbase's own post says that since March 2026 the first engineering test is an AI-assisted coding test, without naming the platform [[cb_blog_ai]]. A senior analytics engineer reported a screen of 4 SQL and 2 Python questions [[cb_blind]].",
+        "**Changes in 2026.** A proctored result that is rejected expires at once (January) [[cs_jan26]]. Employers can let Cosmo build a test from a job description (April) [[cs_apr26]]. The end of Python 2 has started (September), so write Python 3 only [[cs_sep26]]. November brought a minimum rule for proctoring, languages limited per question, and up to 10 custom practice questions [[cs_nov26]]. December brought nothing new for candidates [[cs_dec26]]. CodeSignal's notes of January, October, November and December were read only as search summaries, so check the live page if one of them matters to you.",
+        "**New tests in the catalog:** Kubernetes administration, RAG, agentic RAG, and LLM prompt evaluation (3 tasks in 1 hour). [[cs_catalog]]",
+        "**Live interviews too.** One question type has you work next to Claude Code, Codex or Cursor. [[cs_agentic]]",
+        "**Why the rules got tighter.** CodeSignal says that the share of proctored attempts flagged for cheating or fraud rose from 16% in 2024 to 35% in 2025. [[cs_fraud]]"
       ],
       breaks: [
         "Leaving a task without submitting it. Unsubmitted code is lost.",
         "Pressing Decline in the Assessment Hub. You can't undo it, though the employer can reactivate the invitation.",
         "Spending one of only 1 to 3 attempts in 180 days on a test you haven't prepared for.",
         "Switching languages halfway, which raises the Suspicion Score.",
-        "Expecting the clock to stop when the connection drops."
+        "Expecting the clock to stop when the connection drops.",
+        "Using advice from 2024, which does not know the AI settings."
       ],
       checks: [
         "Read all four tasks first. Finish the ones that you can solve cleanly before the rest, because base points come per completed task and the bonus needs a whole module.",
@@ -421,7 +426,9 @@
       ],
       next: [
         { q: "Which language?", a: "The one you're fastest in, for you Python 3. Stay with it for the whole test." },
-        { q: "A test case fails and you can't see why?", a: "Check the edge cases in the task text first: empty input, ties, the largest size. Then submit what passes and move on." }
+        { q: "A test case fails and you can't see why?", a: "Check the edge cases in the task text first: empty input, ties, the largest size. Then submit what passes and move on." },
+        { q: "The invitation says that the test is AI-assisted with Cosmo. What does that change about how you work?", a: "The tools, not the standard. First ask which AI setting it is: none, guided support or a full co-pilot [[cs_ai2025]]. Use Cosmo as the test allows, keep other AI apps closed, and paste from nothing else: search summaries of CodeSignal's notes from October 2026 say that text pasted from Cosmo's own chat is no longer flagged, while a paste from any other tool still is [[cs_oct26]]. Read the task and choose the approach yourself, because the employer sees how you worked, not only the result. Ask Cosmo for small parts that you can check, such as a parsing step or a reminder about syntax, and test each one before you submit it. If its code is wrong, fix it and know why." },
+        { q: "Can you share an old score instead of a new attempt?", a: "Ask the employer, and ask whether the AI setting has to match [[cs_hub]]. Prep sites say that since July 2026 a score can be shared only into a test with the same AI setting, so a score from a test with AI may not count for one without it. CodeSignal's own notes could not be read to confirm this [[cs_jul26]]." }
       ],
       q: "40 minutes into the GCA, tasks 1 and 2 are solved and submitted, task 3 is half done, and task 4 is unread. How do you spend the last 30 minutes?",
       a: "First I read task 4 for two minutes, so that I know whether it's quicker than finishing task 3. The tasks vary in difficulty, but usually task 3 is the better bet, because a completed task adds base points and I already know half of it. So I spend about 20 minutes finishing task 3, and I submit each time a version passes more cases, because the best submission counts even if a later one breaks. If task 3 works with 8 minutes left, I submit it and try the simplest version of task 4, even a slow one, since a partly correct submission may still earn points and an empty one earns none. I don't paste code or switch languages, which would raise the Suspicion Score. In the last minute I make sure that everything I've written is submitted, because unsubmitted code is lost.",
@@ -429,50 +436,6 @@
       points: ["**Read task 4.** Two minutes show whether it's quicker than finishing task 3.", "**Finish task 3.** A completed task adds base points, and you already know half of it.", "**Submit every gain.** The best submission counts, even if a later version breaks.", "**Simple task 4.** With time left, try even a slow version, because an empty task earns nothing.", "**Last-minute check.** Make sure that everything is submitted, because unsubmitted code is lost."],
       basis: "know",
       s: "cs_gca_rules cs_score cs_suspicion"
-    },
-    {
-      id: "cschanges",
-      group: "coding",
-      imp: "less",
-      title: "What CodeSignal changed in 2025 and 2026",
-      terms: ["suspicion-score", "proctoring"],
-      what: "CodeSignal changed more in these two years than any other vendor: tests with an AI assistant, tighter proctoring, and new rules on sharing a score. If an invitation names one of these features, read this first. CodeSignal's monthly update pages refuse automated reading, so the rows from January, July, October, November and December 2026 rest on search summaries of them: check the live page if a row decides what you do.",
-      table: {
-        head: ["When", "What changed"],
-        rows: [
-          ["May 2025", "Tests with its AI assistant Cosmo, as a full co-pilot or as lighter guided support [[cs_ai2025]]"],
-          ["January 2026", "A rejected proctored result expires at once [[cs_jan26]]. The catalog now has a Kubernetes Administration Assessment, a RAG Assessment and an Agentic RAG Pipelines test [[cs_catalog]]"],
-          ["April 2026", "Employers can have Cosmo build a test from a job description [[cs_apr26]]"],
-          ["July 2026", "Prep sites say that a score can now be shared again only into a test with the same AI setting. CodeSignal's own notes on it couldn't be read to confirm this [[cs_jul26]]"],
-          ["September 2026", "Newly written conversation questions for its AI interviewers come one at a time. The retirement of Python 2 has started [[cs_sep26]]"],
-          ["October 2026", "Text pasted from Cosmo's chat is no longer flagged. The practice area gets the same question types as the real test [[cs_oct26]]. A new LLM Prompt Evaluation Assessment: 3 tasks in 1 hour [[cs_catalog]]"],
-          ["November 2026", "A minimum proctoring rule, languages limited per question, and up to 10 custom practice questions [[cs_nov26]]"],
-          ["December 2026", "No change for candidates [[cs_dec26]]"]
-        ]
-      },
-      why: "Less important: these change how a test runs, not what it asks. They matter on the day if the invitation names an AI setting or proctoring.",
-      more: [
-        "**Agentic Interviewing.** In a live interview, one question type has you work alongside Claude Code, Codex or Cursor [[cs_agentic]]. Since April 2026 agentic coding tests do the same inside an assessment [[cs_agentic_ds]].",
-        "**Why the rules got tighter.** CodeSignal says the share of proctored attempts flagged for cheating or fraud rose from 16% in 2024 to 35% in 2025. [[cs_fraud]]"
-      ],
-      breaks: [
-        "Using a 2024 guide that doesn't know about AI settings.",
-        "Counting on an old score being shared into a test with a different AI setting.",
-        "Coding in Python 2 syntax."
-      ],
-      checks: [
-        "Ask which AI setting the test uses: none, guided support, or a full co-pilot.",
-        "In an AI-assisted test, use the assistant's own chat and paste from nothing else.",
-        "Ask whether a recent certified score can be shared instead of a new attempt, and whether the AI setting has to match [[cs_hub]].",
-        "Use the practice area, which now has the same question types as the real test.",
-        "Write Python 3 only."
-      ],
-      q: "The invitation says that the test is AI-assisted with Cosmo. What does that change about how you work?",
-      a: "It changes the tools, not the standard. I may use Cosmo as the test allows. Search summaries of CodeSignal's October 2026 notes say that text pasted from Cosmo's own chat is no longer flagged, while pasting from any other tool still is, so I keep other AI apps closed. I still read the task myself first and decide the approach, because the employer sees how I worked, not only the result. I ask Cosmo for small, checkable pieces, such as a parsing step or a syntax reminder, and I test every piece before I submit it. If its code is wrong, I fix it and I know why. Before I start, I also ask whether a score from this test could later stand in for a test without AI, since prep sites say a shared score must match the AI setting.",
-      short: "It changes the tools, not the standard. I use Cosmo as the test allows, keep other AI apps closed, and paste from nothing else. I still read the task and decide the approach myself, ask Cosmo for small, checkable pieces, and test each one before I submit it. Before I start, I ask whether the score could later stand in for a test without AI.",
-      points: ["**Only Cosmo.** Use it as the test allows, and keep other AI apps closed.", "**You decide.** Read the task and choose the approach first, because the employer sees how you worked.", "**Small pieces.** Ask for things you can check, such as a parsing step or a syntax reminder.", "**Test each piece.** If its code is wrong, fix it and know why.", "**Ask about sharing.** Prep sites say that a shared score must match the AI setting."],
-      basis: "know",
-      s: "cs_oct26 cs_jul26 cs_ai2025"
     },
     {
       id: "hackerrank",
@@ -529,7 +492,7 @@
       imp: "more",
       title: "SQL in a timed test: exact output",
       terms: ["hidden-test-case"],
-      see: "coding#t-nth coding#t-latest",
+      see: "coding#t-nth db#t-window",
       what: "HackerRank compares your SQL output with the expected output exactly: the values and the columns, and the row order when the task asks for one. By default a SQL question earns full marks or zero, though the employer can give partial credit by hand, and 9.0 does not match 9. Most lost points are formatting, not logic. [[hr_db hr_sqltime]]",
       table: {
         head: ["Habit", "Why it keeps points"],

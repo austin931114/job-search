@@ -310,7 +310,7 @@
           imp: "less",
           m: "What programs on this Linux machine really use. It also reads the hosts file. Compare it with `dig NAME @DNS-SERVER`. [[man-getent]]"
         },
-        { same: "network#nslookup", c: "nslookup NAME", imp: "less", m: "A simple check that also works on Windows. [[man-dig]]" }
+        { same: "network#dig", c: "nslookup NAME", imp: "less", m: "A simple check that also works on Windows. [[man-dig]]" }
       ]
     },
     {
@@ -340,12 +340,12 @@
       q: "Who listens on this server, and who is connected?",
       rows: [
         {
-          same: "network#ss", c: "sudo ss -ltnp",
+          same: "linux#ports", c: "sudo ss -ltnp",
           imp: "more",
           m: "The open ports, their address and the program. `127.0.0.1` means that nobody from outside can connect. [[man-ss]]"
         },
         {
-          same: "network#docker", c: "docker ps",
+          same: "devops#dnet", c: "docker ps",
           imp: "less",
           m: "The published ports of each container. `0.0.0.0:8080->80/tcp`: port 8080 of the machine leads to port 80 of the container. [[man-dockerports]]"
         },
@@ -354,7 +354,7 @@
           imp: "less",
           m: "The firewall inside the machine. AWS does not show it. On newer systems use `sudo nft list ruleset`. [[man-iptables]]"
         },
-        { same: "network#ss", c: "ss -tan", imp: "less", m: "The state of each connection. Many in `CLOSE-WAIT` point to a bug in the app. [[man-ss rfc-9293]]" }
+        { same: "linux#ports", c: "ss -tan", imp: "less", m: "The state of each connection. Many in `CLOSE-WAIT` point to a bug in the app. [[man-ss rfc-9293]]" }
       ]
     },
     {
@@ -382,7 +382,7 @@
       q: "Does the packet arrive at all?",
       rows: [
         {
-          same: "network#tcpdump", c: "sudo tcpdump -ni any port 443",
+          same: "linux#tcpdump", c: "sudo tcpdump -ni any port 443",
           imp: "less",
           m: "`[S]` without `[S.]`: the packet arrives, and the machine stays silent. [[man-tcpdump]]"
         }

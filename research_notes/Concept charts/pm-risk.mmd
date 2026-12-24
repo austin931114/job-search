@@ -1,0 +1,10 @@
+flowchart TD
+  accTitle: The life of a risk
+  accDescr: Give the risk one owner and a score. A high risk gets a trigger and a planned response. When the trigger fires, the owner runs the response. If it happens, it is an issue. If the score drops, lower or close it.
+  a([Risk, with one owner]) --> s[Score probability<br/>and impact]
+  s --> h{{High?}}
+  h -->|no| k[Review it in<br/>status meetings]
+  h -->|yes| t[Set trigger<br/>and response]:::key
+  t -->|trigger fires| o[Owner runs response]
+  o -->|it happens| i[Move to issue log]
+  o -->|score drops| c[Lower or close]:::good

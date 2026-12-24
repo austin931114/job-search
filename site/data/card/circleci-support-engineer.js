@@ -255,14 +255,7 @@ window.CARD["circleci-support-engineer"] = {
    "ids": [
     "why"
    ],
-   "why": "\"why support\" after engineering work."
-  },
-  {
-   "tier": "less",
-   "ids": [
-    "hire-fit"
-   ],
-   "why": "a gap is that your CV has no support title, and the posted band is below your usual target (report 022)."
+   "why": "\"why support\" after engineering work; a gap is that your CV has no support title, and the posted band is below your usual target (report 022)."
   },
   {
    "tier": "less",

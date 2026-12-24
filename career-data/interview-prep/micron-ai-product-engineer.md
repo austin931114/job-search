@@ -117,7 +117,7 @@ In order of importance:
 - More important: [Agents that act, and their limits](../../site/subject.html?id=agents) `agents`: agentic AI, tool calling and workflow agents are named in the posting.
 - More important: [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api`: connecting LLMs through APIs and tool calling is a named duty, and API design is a named skill; this topic is more about using APIs.
 - More important: [Does the AI work? Test sets and graders](../../site/subject.html?id=aieval) `aieval`: the posting asks you to test and validate agents.
-- More important: [Discovery: what does the customer need?](../../site/subject.html?id=discovery) `discovery`: user research, personas and requirements are named.
+- More important: [Discovery call and mock demo](../../site/subject.html?id=discovery) `discovery`: user research, personas and requirements are named.
 - More important: [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics) `metrics`: adoption and measurable outcomes are part of the named duty.
 - More important: [Agile basics and writing a user story](../../site/subject.html?id=pm-agile) `pm-agile`: user stories, acceptance criteria and sprint planning are named.
 - More important: [SQL](../../site/subject.html?id=sql) `sql`: a minimum qualification.
@@ -126,10 +126,10 @@ In order of importance:
 - More important: [Cloud, data centers and chips](../../site/subject.html?id=ind-dc) `ind-dc`: the posting asks for semiconductor industry experience; why memory is scarce, and a sentence for this job.
 - More important: [AI at work: use cases, value and rules](../../site/subject.html?id=ai-biz) `ai-biz`: adoption is named; the case to practice is an AI assistant for a business team, with a rollout plan.
 - More important: [Employer market: Micron](../../site/subject.html?id=market-micron) `market-micron`: what DRAM, NAND and HBM are and how they differ, who makes them and why prices swing; the posting asks for semiconductor industry experience.
-- More important: [Data for AI tools, and AI-written SQL](../../site/subject.html?id=aidata) `aidata`: Snowflake Cortex is preferred in the posting.
-- More important: [Data pipelines: load, schedule, repair](../../site/subject.html?id=pipes) `pipes` and [Data quality](../../site/subject.html?id=quality) `quality`: working with data engineering on pipelines and data quality is a named duty.
+- More important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: Snowflake Cortex is preferred in the posting.
+- More important: [Data pipelines: load, schedule, repair](../../site/subject.html?id=pipes) `pipes` and [Data quality and event tracking](../../site/subject.html?id=quality) `quality`: working with data engineering on pipelines and data quality is a named duty.
 - Less important: [AI app design: cost, speed and streaming](../../site/subject.html?id=aicost) `aicost`: Micron measures AI payback, so cost can come up.
-- Less important: [Semiconductor fab basics](../../site/subject.html?id=fab) `fab`: the posting asks for semiconductor or related experience, but this team serves business functions.
+- Less important: [Industrial engineering and chip fabs](../../site/subject.html?id=ie) `ie`: the posting asks for semiconductor or related experience, but this team serves business functions.
 - Less important: [AI and software engineer interviews, and the rules on AI tools](../../site/subject.html?id=rounds-ai) `rounds-ai`: its row for this job says no process is printed; Micron's only AI rule found covers application materials.
 - Less important: [CodeSignal and HackerRank](../../site/subject.html?id=oa-code) `oa-code` and [AI tools, proctoring and disclosure in tests](../../site/subject.html?id=oa-ai) `oa-ai`: a prep site says the online test is on HackerRank, 60 to 90 minutes, with no AI assistants allowed; Micron has not confirmed it.
 - Less important: [Speed reasoning tests: CCAT, Wonderlic, PI and SHL](../../site/subject.html?id=oa-speed) `oa-speed`: a test-prep vendor claims SHL; not confirmed.

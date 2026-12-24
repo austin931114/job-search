@@ -1,0 +1,9 @@
+flowchart TD
+  accTitle: A delivery is six weeks late: what now?
+  accDescr: Add the delay to a copy of the schedule and compare the finish. If float covers it, record it. If the finish moves, price ways to win time back and report the options. If it is not your fault, also check the notice rule early.
+  a([Delivery 6 weeks late]) --> c[Test it in<br/>a copy]:::key
+  c --> q{{Does the finish<br/>move?}}
+  q -->|"no, float covers it"| ab[Absorb and<br/>record it]
+  q -->|yes| p[Price ways<br/>to recover]
+  q -->|"yes, and not<br/>our fault"| n[Also check notice<br/>rule early]
+  p --> r[Report options,<br/>your pick]

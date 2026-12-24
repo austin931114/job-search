@@ -53,46 +53,6 @@
       terms: ["metric-definition", "ratio-metric", "guardrail-metric", "leading-indicator"],
       s: "cfpb-dispute aced-meta gd-meta gd-affirm aced-google pc-kikoff4 pc-chime" },
 
-    { id: "pr-drop", group: "product", imp: "more", title: "Diagnosing a metric drop: the follow-ups",
-      why: "Five reports, such as calls per user fell and you must argue it may be fine (Meta), and orders fell in one city (DoorDash). The topic Business cases: why did this number move? has the first answer, and this one the follow-ups. [[blind-meta pc-pa aced-st pc-meta-pa]]",
-      what: "First check that the drop is real, then split the metric into parts (funnel steps, platform, region, new and returning users) until one part explains most of it, then test the cause that part points to.",
-      more: [
-        { title: "Browse-to-order conversion, split by step (worked out)", head: ["Step", "Last week", "This week"], rows: [
-          ["Sessions that view a menu", "60%", "60%"],
-          ["Add to cart, of menu views", "30%", "30%"],
-          ["Order, of carts", "70%", "56%"],
-          ["Browse to order", "12.6%", "10.1%"]
-        ] },
-        "All of the drop is at the last step, so look at checkout: payment errors, a new fee, an app release, one payment method.",
-        "**Many entry points with uneven traffic.** For each entry point, multiply its change in rate by its share of traffic. That product is its contribution to the total change, so a big swing in a tiny entry point matters little. Sort by contribution and explain the top few. This holds while the traffic shares stay about the same; if the shares moved too, the rest of the change is a mix shift.",
-        "**A drop that may be fine.** Calls per user fell after messaging got better: if messages rose and people still reach the people they wanted, fewer calls may mean the need is met faster. Check a metric of the goal, not the activity."
-      ],
-      breaks: [
-        "**Guessing causes before splitting the number.**",
-        "**Splitting by everything at once.** Start with the funnel, then the split the funnel points to.",
-        "**Ranking entry points by their change in rate alone.** Weight by traffic.",
-        "**Treating every drop as bad.** Ask what the metric is for."
-      ],
-      checks: [
-        "Write a three-step funnel for a product you use, and do the multiplication.",
-        "Have a list of \"is it real?\" checks: logging, a holiday, a release, a change in a definition.",
-        "Practice the contribution rule on a table of five segments."
-      ],
-      q: "Browse-to-order conversion at a food delivery app fell from 12.6% to 10.1% week over week. How would you find out why?",
-      a: "First I would check that the drop is real: that tracking did not change with an app release, that it is not a holiday week, and that the definition of a session is the same. Then I would split conversion into the steps of the funnel: sessions that view a menu, menu views that add to cart, and carts that turn into orders. Multiplying the three gives the 12.6% and the 10.1%, so I can see which step moved. Say the first two are flat and orders per cart fell from 70% to 56%. Then the problem is at checkout, and I would split that step by platform, app version and payment method, and line it up with anything that changed that week: a release, a new fee, a payment provider issue. If it is one app version, I would ask the team to roll back or fix it, and estimate the lost orders so they know how urgent it is.",
-      short: "First I check the drop is real: tracking, a holiday, and the session definition. Then I split it into funnel steps, menu views, adds to cart and orders per cart, which multiply to the 12.6% and 10.1%. If only orders per cart fell, from 70% to 56%, the problem is checkout, so I split that by platform, app version and payment method and match it to that week's changes.",
-      points: ["**Check it is real.** Tracking after a release, a holiday week, and the session definition.", "**Split the funnel.** Menu views, adds to cart and orders per cart multiply to the total.", "**Find the step.** If orders per cart fell from 70% to 56%, look at checkout.", "**Split that step.** By platform, app version and payment method, against what changed that week.", "**Act.** If it is one app version, roll back or fix it, and estimate the lost orders."],
-      basis: "know",
-      next: [
-        { q: "The drop is all at checkout, on one app version. Next?", a: "Look at errors on that version's payment screen and at what changed in the release. Roll back if you can, and count the orders lost per day to set the urgency." },
-        { q: "Calls per user fell. Argue that this may be fine.", a: "If a new messaging feature solves the same need faster, calls fall while people still reach each other. Check messages, replies and whether active users stayed the same." },
-        { q: "There are 15 entry points with very uneven traffic.", a: "Multiply each entry point's change in rate by its share of traffic, and sort. The top two or three usually explain most of the change." },
-        { q: "Successful orders fell in one city only.", a: "Look for local causes: fewer couriers, weather, a big restaurant leaving, a local outage. Compare with nearby cities in the same week to rule out a company-wide cause." }
-      ],
-      terms: ["funnel-conversion", "metric-tree", "mix-shift"],
-      see: "bi#t-case",
-      s: "blind-meta pc-pa aced-st pc-meta-pa" },
-
     { id: "pr-north", group: "product", imp: "less", title: "North star metrics and guardrails",
       why: "Four reports, such as propose a north star, guardrails and secondary metrics (Meta), and the one metric that best shows the company is succeeding (Affirm). Less important as a topic of its own, but it starts many product cases. [[gd-meta2 gd-affirm blind-meta]]",
       what: "A north star metric is the one number that best shows users getting the product's core value, in a way that leads to revenue. Guardrails are metrics that must not get worse while you push it up.",
@@ -175,7 +135,8 @@
         { q: "How big is the opportunity, roughly?", a: "Users who could use it, times the share who will, times the value of each. Here 400,000 small accounts x 25% gives 100,000 new buyers; the value per buyer comes from what similar users are worth after a year." },
         { q: "Two leaders disagree: one wants more notifications, the other a better first week. How do you choose?", a: "Estimate each from past data: how many users it reaches, how much it moved similar metrics before, and the cost. Run a small test of each if you can, and pick the higher expected gain per week of work, with guardrails on both." },
         { q: "A feature only subscribers can use. What is its goal? You choose.", a: "Look at where people who do not subscribe meet it. If they see it locked, its job is to make them subscribe, and the metric is conversion to paid among those who saw it; if only subscribers ever see it, its job is to keep them, and the metric is subscriber churn. Revenue comes from both, so it is the result, not the goal of one feature." },
-        { q: "What would make you say no?", a: "If small accounts who buy fractions leave as fast as those who do not, the feature brings activity, not value. That is what the month after the test would show." }
+        { q: "What would make you say no?", a: "If small accounts who buy fractions leave as fast as those who do not, the feature brings activity, not value. That is what the month after the test would show." },
+        { q: "A card issuer thinks about launching a cash-back card. Should it?", a: "Ask what it wants: new customers or more spending. Profit for each account is interchange, interest and fees, minus rewards, credit losses, funding and the cost of winning the customer. Someone who spends $12,000 a year at 2.0% interchange and 1.5% rewards brings $240 - $180 = $60 a year, so $150 to win them takes 2.5 years to earn back. Test it on a small group, and measure the spending for each account and how many would have joined anyway." }
       ],
       terms: ["sizing-estimate", "funnel-conversion"],
       s: "aced-meta pc-meta-pa pc-kikoff4 pc-nda pc-da aced-st" },
@@ -210,8 +171,8 @@
       ],
       q: "Legal review means we cannot run an experiment on this recommendation change. How would you decide whether to launch it?",
       a: "I would still try to make the launch measurable, because that is where most of the value is. First, I would ask whether a small holdout is allowed: launch to 95% of users and keep 5% on the old version for a month. That is almost as good as a test. If not, I would look for a natural comparison, such as a region or an app version that gets it later, and compare the change there with the change where it launched, which is difference in differences. If even that is impossible, I would compare against a forecast built from the weeks before, and say clearly that the season or other changes could explain any gap. Then the decision. If the change is low risk and easy to undo, I would launch in stages and watch the guardrails closely. If it is hard to undo, I would want stronger evidence first.",
-      short: "I would ask for a small holdout first: launch to 95% and keep 5% on the old version for a month, almost as good as a test. If not, a region or app version that gets it later allows a difference in differences, and failing that, a forecast from the weeks before. If the change is low risk and easy to undo, I launch in stages; if not, I want stronger evidence first.",
-      points: ["**Holdout first.** Launch to 95% and keep 5% on the old version for a month.", "**Natural comparison.** A region or app version that gets it later allows difference in differences.", "**Last resort.** A forecast from the weeks before, saying the season or other changes could explain any gap.", "**Fit the risk.** Low risk and easy to undo means a staged launch with close watch on guardrails; hard to undo needs stronger evidence."],
+      short: "I'd ask Legal what exactly is ruled out, because giving it to one group later is often allowed. If so, I'd release it by region, and compare the change there with regions that don't have it yet. That's a difference in differences. If even that's out, I'd compare with a forecast. If the change is low risk and easy to undo, I'd launch in stages. If it isn't, I'd want stronger evidence first.",
+      points: ["**Ask what is ruled out.** A later start for one group is often allowed.", "**Difference in differences.** Compare regions with it and regions without it yet.", "**Forecast.** The weeks before show what would have happened.", "**Risk decides.** Low risk and easy to undo: launch in stages.", "**Hard to undo.** Ask for stronger evidence first."],
       basis: "know",
       next: [
         { q: "What is a holdout?", a: "A small random group kept on the old version after launch, so you can keep comparing. It costs a little of the gain for that group, in exchange for knowing the effect." },
@@ -263,12 +224,7 @@
       why: "Four reports: three questions from US Census Bureau interviews for mathematical statisticians, and a data task sent before a Fairfax County panel, which the panel never discussed. Less important unless you apply to a county or federal statistics job. [[gd-census gd-fairfax]]",
       what: "For federal jobs, the Merit Hiring Plan of May 2025, posted by the US Office of Personnel Management (OPM), says hiring managers should conduct structured interviews. [[opm-merit]] That means every applicant gets the same questions, scored against the same benchmarks, usually by a panel; in the most structured kind, the follow-ups are the same too. [[opm-def opm]] Fairfax County usually interviews with a panel of three or more, and some of its processes add a job-related exercise or a written test. [[fairfax]]",
       more: [
-        { title: "Fairfax County's process, from its own page [[fairfax]]", items: [
-          "Screening takes about 10 business days. The list sent to the hiring manager usually has 10 to 15 names, and at least half plus one are interviewed.",
-          "Interviews are usually by a panel of three or more people. There may be a job-related exercise, a written test, an oral exam, a performance test or an assessment center.",
-          "References come before the offer and a background check before the start; selection takes about 6 to 8 weeks."
-        ] },
-        "**Structured interviews.** The same questions for everyone, answers scored on one scale with set benchmarks, situational or behavioral questions. The most structured kind fixes the probes (follow-ups) too. [[opm-def opm]] Answer each question fully, because a panel scores what you say, not what it guesses you meant.",
+        "**Structured interviews.** The same questions for everyone, answers scored on one scale with set benchmarks, situational or behavioral questions. The most structured kind fixes the probes (follow-ups) too. [[opm-def opm]] Answer each question fully, also when an earlier answer touched on it, because a panel scores what you say, not what it guesses you meant.",
         "**SAS in a statistics interview.** PROC FREQ makes one-way to n-way frequency and cross tables; TABLES a*b gives a two-way table, and the CHISQ option asks for chi-square tests. [[sas-freq]]"
       ],
       breaks: [
@@ -291,43 +247,6 @@
         { q: "They sent a data task before the panel, and nobody asked about it.", a: "Offer a two-minute summary at the end: the question, the method, the answer and one limit. It shows the work and costs the panel nothing." },
         { q: "Which SAS procedure makes a frequency table?", a: "PROC FREQ. TABLES region*answer gives a cross table, and the CHISQ option tests whether the two are related. [[sas-freq]]" }
       ],
-      s: "opm-merit opm-def opm fairfax sas-freq gd-census gd-fairfax" },
-
-    { id: "rd-takehome", group: "rounds", imp: "less", title: "Presenting a take-home analysis",
-      why: "Three reports: outcome rates between groups (Capital One), a data task before a Fairfax County panel, and a case tied to the job (Prosper). Capital One's own page describes its Data Science Challenge. The topic Take-homes: formats and grading has the rest. This one is the five-minute talk. [[cap-expect pc-cap-da gd-fairfax aced-prosper]]",
-      what: "Present a take-home the way you would present to the business: the answer first, then the data and the checks, the method, the result with its range, and what you would do with more time.",
-      more: [
-        { title: "Five minutes (the times are a suggestion)", head: ["Part", "Say", "Time"], rows: [
-          ["Answer", "The question and your recommendation in two sentences", "45 seconds"],
-          ["Data and checks", "What one row is, what you removed and why, one total you checked", "60 seconds"],
-          ["Method", "What you compared or modeled, and why that method", "90 seconds"],
-          ["Result", "The number with its range, and what it means for the decision", "60 seconds"],
-          ["Limits and next", "What could be wrong, and the next step", "45 seconds"]
-        ] },
-        "Then stop and ask which part they want to go into. Do not practice on another candidate's published take-home or solution; use public data of your own choosing."
-      ],
-      breaks: [
-        "**Walking through the notebook cell by cell.** Start with the answer.",
-        "**Hiding the rows you dropped.** Say how many and why.",
-        "**A result with no range.**",
-        "**No limits.** Name one before they do."
-      ],
-      checks: [
-        "Time your talk: five minutes, then stop.",
-        "Prepare answers to \"why did you drop those rows?\" and \"what if the data were ten times bigger?\"",
-        "Keep one slide or one page per part."
-      ],
-      q: "Walk us through your take-home analysis in five minutes.",
-      a: "You asked whether [the question]. My answer is [the recommendation], because [the main number]. The data has one row per [unit], about [count] rows. I removed [what], [how many] rows, because [reason], and I checked that [one total] matched [the source]. To answer the question I [compared or modeled what], because [why that method fits]. The result is [the number], with a range of [interval], which means [what it means for the decision]. Two limits: [the main limit], and [a second one]. With more time I would [next step]. Which part would you like to go into?",
-      short: "You asked whether [the question], and my answer is [the recommendation], because [the main number]. The data has one row per [unit]; I removed [how many] rows because [reason], and checked [one total] against [the source]. I [compared or modeled what] because [why], and the result is [the number], with a range of [interval]. The main limit is [limit], and with more time I would [next step].",
-      points: ["**Answer first.** The question and your recommendation in two sentences.", "**Data and checks.** What one row is, what you removed and why, and one total you checked.", "**Method and result.** Why that method, and the number with its range.", "**Limits and next.** Name the main limit before they do, and the next step.", "**Hand over.** Stop, and ask which part they want to go into."],
-      basis: "frame",
-      next: [
-        { q: "Why did you drop those rows?", a: "Give the rule, the count, and the result with them kept. If the answer does not change, say so; if it does, explain which version you trust." },
-        { q: "What would you do with another week?", a: "One check that would most change your confidence, such as a holdout period or a second data source. Not a longer list of features." },
-        { q: "Your model is a black box to us. Explain it.", a: "Say what goes in, what comes out, how good it is on data it had not seen, and one example: \"for this customer it predicts 12%, mostly because of the late payment\"." }
-      ],
-      see: "bi#t-takehome",
-      s: "cap-expect pc-cap-da gd-fairfax aced-prosper" }
+      s: "opm-merit opm-def opm fairfax sas-freq gd-census gd-fairfax" }
   ]);
 })();

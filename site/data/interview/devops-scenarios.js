@@ -36,7 +36,9 @@
         { do: "Test it like a user", cmd: "curl -s -o /dev/null -w \"%{http_code}\\n\" https://shop.example.com/cart", code: "200",
           tells: "Two healthy Pods aren't the proof. A page that loads is." }
       ],
-      fix: "Write three lines: what broke, what you did, what's next. Then name what you'd change. The pipeline checks that the image exists before it deploys. A setting gets its new name next to the old one first. And the strategy `Recreate` becomes a rolling update. `Recreate` stops all old Pods before it starts new ones, and that's why nobody was left. [[k-deploy]]",
+      cause: "Two faults from one release: the new image isn't in the registry, and a setting got a new name that the old version doesn't know.",
+      proof: "`kubectl describe pod` said `not found` for the image, and the log of the old version said `KeyError: 'DB_HOST'`.",
+      fix: "Go back to the version before, and put the old name of the setting back next to the new one. Write three lines: what broke, what you did, what's next. Then name what you'd change. The pipeline checks that the image exists before it deploys. A setting gets its new name next to the old one first. And the strategy `Recreate` becomes a rolling update. `Recreate` stops all old Pods before it starts new ones, and that's why nobody was left. [[k-deploy]]",
       tell: "The shop works again since 10:52. A release contained a mistake, so we went back to this morning's version. If anybody still sees an error, please send us the time and the page. I'll write to you tomorrow about why it wasn't caught earlier." },
 
     { id: "round-2", group: "round", imp: "more", sim: true, title: "Live round 2: the container runs, and nobody reaches it",
@@ -56,7 +58,9 @@
         { do: "Let the app listen on all addresses, and test again", cmd: "docker run -d --name booking3 -p 8082:8000 -e ADDR=0.0.0.0 IMAGE", code: "$ curl http://localhost:8082/\nok",
           tells: "Now try it from another computer, because that's how the users come in." }
       ],
-      fix: "Why did it work on the old server? Somebody had typed other options there, and nobody wrote them down. So put the port, the address, a volume and a restart policy in a Compose file, and keep that in Git. [[d-restart d-vol]]",
+      cause: "The app only listens to its own container: on `127.0.0.1`, and on port 8000 instead of 80.",
+      proof: "Its log says `listening on 127.0.0.1:8000`, while Docker sends port 8080 to port 80.",
+      fix: "Let the app listen on `0.0.0.0`, and send the traffic to the port that it really uses. Why did it work on the old server? Somebody had typed other options there, and nobody wrote them down. So put the port, the address, a volume and a restart policy in a Compose file, and keep that in Git. [[d-restart d-vol]]",
       tell: "The app was running, but it only listened to itself. We've changed one setting, and the page loads now. Please test a booking and tell me what you see." },
 
     { id: "round-3", group: "round", imp: "more", sim: true, title: "Live round 3: the pipeline is red, and nobody changed the code",
@@ -74,7 +78,10 @@
           tells: "Somebody started it by hand from the new branch, and the role trusts only main. So this isn't a fault. It's the protection doing its job. Don't open the role. [[g-oidcaws]]" },
         { do: "Merge, and check what's live", tells: "The run on main deploys. Then ask the running service for its version, because a green job only says that the commands ended well." }
       ],
-      fix: "For good: a lock file with exact versions, and updates that arrive as pull requests. Give the deploy job a condition, `if: github.ref == 'refs/heads/main'`, so it's skipped on other branches and nobody hunts this error again. [[g-expr]]" },
+      cause: "`requirements.txt` names no version, so the build took a new `tablelib` that no longer has `parse_rows`.",
+      proof: "Friday's log installed `tablelib-3.4.1`, and today's log installed `tablelib-4.0.0`.",
+      fix: "Name the version, `tablelib==3.4.1`, merge it, and let the run on main deploy. For good: a lock file with exact versions, and updates that arrive as pull requests. Give the deploy job a condition, `if: github.ref == 'refs/heads/main'`, so it's skipped on other branches and nobody hunts this error again. [[g-expr]]",
+      tell: "Your code is fine. A package that the service uses got a new version, and that one works differently. We went back to the version from Friday, and the builds are green again. From now on, we decide ourselves when to update it." },
 
     { id: "round-4", group: "round", imp: "more", sim: true, title: "Live round 4: the Terraform job was stopped halfway",
       says: "Someone canceled our Terraform job because it took too long. Now every run fails.",
@@ -97,7 +104,10 @@
         { do: "Apply, then plan once more", cmd: "terraform plan", code: "No changes. Your infrastructure matches the configuration.",
           tells: "That's the proof. Then say what you'd change." }
       ],
-      fix: "Give the job more time than its slowest run needs, and allow one run at a time. A cancel on GitHub isn't gentle. The signal goes to the shell of that step, so Terraform may never get it, and about 10 seconds later everything is killed. So Terraform may not get to save what it did. [[g-cancel g-conc t-auto]]" },
+      cause: "The canceled job left its lock behind. It had also made a role that it couldn't write into the state any more.",
+      proof: "The error shows the lock of the job from 10:14, and AWS says that the role was created at 10:20, while that job ran.",
+      fix: "When the old run is surely dead, remove its lock with `force-unlock`, import the role, and apply again. Give the job more time than its slowest run needs, and allow one run at a time. A cancel on GitHub isn't gentle. The signal goes to the shell of that step, so Terraform may never get it, and about 10 seconds later everything is killed. So Terraform may not get to save what it did. [[g-cancel g-conc t-auto]]",
+      tell: "The job was stopped in the middle, so it left a lock and half of the new service behind. Nothing old was changed. We removed the lock and finished the rest, and the last check shows no difference any more. Next time, please call us before you cancel it." },
 
     { id: "round-5", group: "round", imp: "more", sim: true, title: "Live round 5: you only have the customer",
       says: "Since yesterday about half of our requests fail.",
@@ -117,6 +127,8 @@
         { do: "Compare an old and a new node", code: "node-old-1:  sg-app, sg-db-client\nnode-new-1:  sg-app",
           tells: "The new nodes miss the security group that the database lets in." }
       ],
+      cause: "The two new nodes don't have the security group that the database lets in, so half of the Pods can't connect to it.",
+      proof: "On a new node the log says `timed out`, on an old node the same port is `open`, and only the old one has `sg-db-client`.",
       fix: "Add the group to the new nodes. Test the database port from the node itself, with `kubectl debug node/node-new-1 -it --image=busybox`, because normal Pods can't start there yet. Then allow new Pods again with `kubectl uncordon`. [[k-dbgnode]] Should readiness check the database? Here it would have hidden the two bad Pods. But when the database itself is down, it takes all Pods out at once. Name both sides, and let the team choose. [[k-probes k-drain]]",
       tell: "We found it. The two servers from yesterday can't reach your database, because a network rule is missing. Your app now runs on the older servers only, so pages should load again. Your platform team has to add the rule before they use the new ones. I'll send them the exact name." },
 
@@ -137,7 +149,9 @@
         { do: "Now look for the cause, in one failed request", code: "POST /checkout             812 ms   500\n  get customer               9 ms   ok\n  load saved card           14 ms   ok\n  call payment provider    771 ms   422: field card_token is missing",
           tells: "This is a trace: one request with all its steps. The new version forgets a field for customers with a saved card. That's why it was 62% and not 100%. [[o-traces]]" }
       ],
-      fix: "Add a test with a saved card. Send only a small share of the traffic to a new version first, and stop it when it does worse than the old one in the same minutes. [[w-canary]]",
+      cause: "The new version of the checkout forgets the field `card_token` for customers with a saved card.",
+      proof: "Only version 5.2 has the errors, and one failed request shows `422: field card_token is missing`.",
+      fix: "Go back to version 5.1 with `kubectl rollout undo`. Add a test with a saved card. Send only a small share of the traffic to a new version first, and stop it when it does worse than the old one in the same minutes. [[w-canary]]",
       tell: "Between 14:05 and 14:31, about one in three payments failed. We went back to the earlier version, and payments work again. If one of your customers thinks they paid twice, please send us the order number, and we'll check it." },
 
     // ------------------------------------------------------------ write it from memory
@@ -234,7 +248,10 @@
         { do: "Read the reason.", cmd: "kubectl describe pod POD", tells: "Access denied, or the login has expired." },
         { do: "How old is the pull secret?", cmd: "kubectl get secret -n shop", tells: "One day. An ECR login lasts 12 hours, and somebody put one into a Secret by hand. [[a-ecr]]" }
       ],
-      fix: "Now: make the Secret again with a fresh login. For good: a credential provider on the nodes, which asks for new access by itself. On EKS, the role of the node does this for you. Keep a list of everything with an end date. [[k-credprov a-ecrpull]]" },
+      cause: "The login in the pull secret has expired. An ECR login lasts only 12 hours.",
+      proof: "`kubectl describe pod` says that access was denied, the Secret is one day old, and only new pulls fail.",
+      fix: "Now: make the Secret again with a fresh login. For good: a credential provider on the nodes, which asks for new access by itself. On EKS, the role of the node does this for you. Keep a list of everything with an end date. [[k-credprov a-ecrpull]]",
+      tell: "Your running Pods are fine. The login for the image registry was made by hand on Monday, and it only lasts 12 hours. We made a new one, so new Pods start again. Next, we let the nodes renew it by themselves." },
 
     { id: "cs-start", group: "kube", imp: "more", title: "The model server never finishes starting",
       says: "Our text model runs fine in the test cluster. In production it goes to CrashLoopBackOff and never answers.",
@@ -244,7 +261,10 @@
         { do: "Who stopped it?", cmd: "kubectl describe pod POD", tells: "`Liveness probe failed` in the events, and exit code 137 or 143. By default, the probe gives up after about 30 seconds. [[k-probes k-life]]" },
         { do: "Time the start.", tells: "In test, 20 seconds, because the file is already on the node. In production, 100, because it comes over the network." }
       ],
-      fix: "A startup probe with 30 tries, 10 seconds apart. That allows 5 minutes. Leave the liveness probe as it is. Later, keep the model file in the image or on a volume, because a fast start also helps when you add Pods. [[k-probes]]" },
+      cause: "The liveness probe stops the container before the model is loaded.",
+      proof: "The log ends at `loading weights` without an error, the events say `Liveness probe failed`, and in production the start takes 100 seconds.",
+      fix: "A startup probe with 30 tries, 10 seconds apart. That allows 5 minutes. Leave the liveness probe as it is. Later, keep the model file in the image or on a volume, because a fast start also helps when you add Pods. [[k-probes]]",
+      tell: "Your model is fine. In production it needs 100 seconds to load, and after about 30 the platform thinks that it hangs and starts it again. We now give it up to 5 minutes for the start." },
 
     { id: "cs-oom", group: "kube", imp: "more", title: "Fine in tests, OOMKilled with real users",
       says: "Our API serves a small model with a memory limit of 8 GiB. All tests pass. With 50 users, the containers die.",
@@ -254,7 +274,10 @@
         { do: "Read the start command.", tells: "`--workers 4`. Each worker is a process of its own and loads its own copy: 4 x 1.5 GiB. [[uvicorn]]" },
         { do: "Do the math for four large requests at once.", tells: "6 + 4 x 0.7 = 8.8 GiB. The limit is 8. In the tests there was only one request at a time." }
       ],
-      fix: "Run 2 workers per Pod and twice as many Pods: 2 x 1.5 + 2 x 0.7 = 4.4 GiB at the peak. Also limit how many requests a worker takes at once, because Uvicorn sets no limit by itself. Then test with as many users as you have. [[uvi-beh]]" },
+      cause: "Each of the four workers loads its own copy of the model. With four large requests at once, that's more than the limit of 8 GiB.",
+      proof: "`kubectl describe pod` says `OOMKilled`, and even without traffic `kubectl top` shows 6 GiB.",
+      fix: "Run 2 workers per Pod and twice as many Pods: 2 x 1.5 + 2 x 0.7 = 4.4 GiB at the peak. Also limit how many requests a worker takes at once, because Uvicorn sets no limit by itself. Then test with as many users as you have. [[uvi-beh]]",
+      tell: "With one user there was enough memory, and with 50 there isn't, because every worker loads the whole model. We run fewer workers in each Pod, and more Pods. Before you open it again, we test it with 50 users." },
 
     { id: "cs-502", group: "kube", imp: "more", title: "Ten seconds of errors in every release",
       says: "Every release of checkout gives users about ten seconds of 502 errors. All Pods look healthy before and after.",
@@ -265,7 +288,10 @@
         { do: "No SIGTERM in the log at all?", tells: "Then look for a shell-form `ENTRYPOINT`. The app may never get the signal. [[d-ref]]" },
         { do: "Check the new Pods too: do they have a readiness probe?", tells: "Without one they get traffic too early, and users see the same error. [[k-probes]]" }
       ],
-      fix: "Let the app keep serving for some seconds: a `preStop` hook with a sleep of 10 seconds, and `terminationGracePeriodSeconds` long enough for that and for the open requests. Then send steady traffic during a test release, and let the pipeline fail if one request fails. [[k-hooks k-term]]" },
+      cause: "The app stops at once when Kubernetes tells it to, while the Service still sends it requests for a moment.",
+      proof: "The errors come when old Pods stop, and the log of an old Pod ends right after SIGTERM.",
+      fix: "Let the app keep serving for some seconds: a `preStop` hook with a sleep of 10 seconds, and `terminationGracePeriodSeconds` long enough for that and for the open requests. Then send steady traffic during a test release, and let the pipeline fail if one request fails. [[k-hooks k-term]]",
+      tell: "With each release, the old copies of the app closed a few seconds too early, and some of your customers got an error. Now they finish their work first. We test this with steady traffic before the next release." },
 
     { id: "cs-pf", group: "kube", imp: "more", title: "Port-forward works, the Service doesn't",
       says: "Our new API answers through kubectl port-forward. Through its Service we get connection refused. The endpoints are there, and the ports match.",
@@ -274,7 +300,10 @@
         { do: "On which address does the app listen?", cmd: "kubectl logs POD", tells: "\"Running on http://127.0.0.1:8000\". So it passes the first test and fails the second." },
         { do: "Prove it from another Pod.", cmd: "kubectl exec OTHER_POD -- curl -sS POD_IP:8000", tells: "Refused as well. So the Service isn't the problem." }
       ],
-      fix: "Start the app with `--host 0.0.0.0`. And add a readiness probe. It calls the Pod's IP address, so this Pod would never have become ready, and the rollout would have stopped by itself. [[k-probes]]" },
+      cause: "The app only listens on `127.0.0.1` in its Pod, so nothing outside the Pod can connect to it.",
+      proof: "The log says `Running on http://127.0.0.1:8000`, and a call to the IP address of the Pod is refused as well.",
+      fix: "Start the app with `--host 0.0.0.0`. And add a readiness probe. It calls the Pod's IP address, so this Pod would never have become ready, and the rollout would have stopped by itself. [[k-probes]]",
+      tell: "Your Service is set up right. The app only takes calls from inside its own Pod, and port-forward counts as one of those. Please start it with `--host 0.0.0.0`. Then the Service works too." },
 
     { id: "cs-zone", group: "kube", imp: "less", title: "Three nodes are empty, and the database Pod stays Pending",
       says: "A node failed, and we removed it. Now postgres-0 stays Pending, although three nodes are almost empty.",
@@ -283,7 +312,10 @@
         { do: "In which zone is the disk?", cmd: "kubectl describe pv NAME", tells: "A cloud disk belongs to one zone, and it can't follow the Pod to another. [[k-pv k-sc]]" },
         { do: "Which nodes are in that zone?", cmd: "kubectl get nodes -L topology.kubernetes.io/zone", tells: "The three full ones. The empty ones are elsewhere." }
       ],
-      fix: "Add a node in that zone, or move something less important out of it. For good: one node group per zone, and a copy of the database in a second one." },
+      cause: "The disk of the database is in one zone, and all nodes in that zone are full.",
+      proof: "The message says `3 Insufficient memory` and `3 node(s) didn't match PersistentVolume's node affinity`, and the zones of the nodes explain the rest.",
+      fix: "Add a node in that zone, or move something less important out of it. For good: one node group per zone, and a copy of the database in a second one.",
+      tell: "Your data is safe. The database can only run in the zone where its disk is, and the free servers are in other zones. We add a server in the right one, and then it starts there." },
 
     { id: "cs-gpu", group: "kube", imp: "less", title: "The GPU job that nobody picks up",
       says: "A training job is Pending for an hour. We have two GPU nodes, and both are idle.",
@@ -292,7 +324,10 @@
         { do: "What does the taint say?", cmd: "kubectl describe node GPU_NODE", tells: "GPU nodes usually have one, so that ordinary Pods stay away. [[k-taint]]" },
         { do: "Look at the job's YAML.", tells: "It has no toleration for it. It does ask for a GPU, or the other nodes wouldn't be in the message." }
       ],
-      fix: "Add the toleration. It only allows the Pod onto those nodes. The GPU under `limits` is what makes it need one. Give the team a template with both parts. [[k-taint k-gpu]]" },
+      cause: "The GPU nodes have a taint that keeps other Pods away, and the job has no toleration for it.",
+      proof: "`kubectl describe pod` says `2 node(s) had untolerated taint(s)`, and the YAML of the job has no toleration.",
+      fix: "Add the toleration. It only allows the Pod onto those nodes. The GPU under `limits` is what makes it need one. Give the team a template with both parts. [[k-taint k-gpu]]",
+      tell: "The two GPU machines only take jobs that say they may run there, and yours doesn't say it yet. It's a few lines in the file of the job. I'll send you a template that has them." },
 
     { id: "cs-deny", group: "kube", imp: "less", title: "One policy, and nothing finds anything",
       says: "The security team added a network policy that denies everything. A minute later, every app says that it could not resolve the host.",
@@ -301,7 +336,10 @@
         { do: "Compare a Pod here with one in another namespace.", cmd: "kubectl exec POD -n shop -- nslookup orders.shop.svc.cluster.local", tells: "It fails here and works there. A DNS lookup is outgoing traffic too, so the policy blocks it. [[k-netpol]]" },
         { do: "Which connections does each app need?", tells: "Make that list with the security team. Don't just delete their policy." }
       ],
-      fix: "Allow DNS first: port 53, UDP and TCP, to the namespace `kube-system`. Then allow the few connections that each app needs. Next time, put the \"allow\" rules in before the \"deny\" rule. [[k-netpol]]" },
+      cause: "The new policy also stops DNS, because a lookup is outgoing traffic too.",
+      proof: "The policy is one minute older than the first error, and the same `nslookup` works in another namespace.",
+      fix: "Allow DNS first: port 53, UDP and TCP, to the namespace `kube-system`. Then allow the few connections that each app needs. Next time, put the \"allow\" rules in before the \"deny\" rule. [[k-netpol]]",
+      tell: "The new rule does what it says: it stops all traffic, also the lookup of names. We allow DNS first, and then the few connections that each app needs. The rule itself stays." },
 
     { id: "cs-conn", group: "kube", imp: "less", title: "More Pods, more errors",
       says: "At peak time the autoscaler goes from 4 to 12 Pods, and then the error rate jumps. The errors say that the database refuses new connections.",
@@ -310,7 +348,10 @@
         { do: "What does the database allow?", cmd: "SHOW max_connections;", tells: "100, and 3 of them are kept for administrators. So 97 are left. [[pg-conn]]" },
         { do: "Do the math for a rollout too.", tells: "With 7 copies, a rolling update can run 9 at once. The old Pods that are still shutting down come on top, and Kubernetes doesn't count them. So you quickly reach 10 Pods, and that's 100 connections. [[k-deploy]]" }
       ],
-      fix: "Now: a smaller pool, for example 4 connections for each Pod in place of 10. Then even 12 new Pods and 12 old ones need only 96. Later: a pooler in front of the database. Write the rule down: all Pods that can exist at the same moment, also the ones that are shutting down, times the pool size, have to stay under the limit. [[k-hpa pg-conn]]" },
+      cause: "Each Pod opens up to 10 connections, so with the tenth Pod the database has none left.",
+      proof: "`SHOW max_connections;` says 100, 3 of them are kept for administrators, and the errors start with the tenth Pod.",
+      fix: "Now: a smaller pool, for example 4 connections for each Pod in place of 10. Then even 12 new Pods and 12 old ones need only 96. Later: a pooler in front of the database. Write the rule down: all Pods that can exist at the same moment, also the ones that are shutting down, times the pool size, have to stay under the limit. [[k-hpa pg-conn]]",
+      tell: "Your database isn't too slow. It takes 100 connections, and at peak your Pods ask for more. We give each Pod fewer of them today. Later, a pooler in front of the database lets you add more Pods." },
 
     { id: "cs-evict", group: "kube", imp: "less", title: "Evicted in the middle of the night",
       says: "Three nights a week our export job dies. The Pod says Evicted, and the memory graph looks normal.",
@@ -319,7 +360,10 @@
         { do: "What does the job write?", tells: "38 GB of files into its own folder, before it uploads them." },
         { do: "Did it ask for that space?", tells: "No. So the scheduler didn't know, and the node ran full. [[k-eph]]" }
       ],
-      fix: "Write to a persistent volume or straight to object storage, and set a request and a limit for `ephemeral-storage`. An `emptyDir` doesn't help, because it's on the same disk. [[k-eph]]" },
+      cause: "The job writes 38 GB of files to the disk of the node, and then the node is full.",
+      proof: "The message on the Pod says `The node was low on resource: ephemeral-storage`.",
+      fix: "Write to a persistent volume or straight to object storage, and set a request and a limit for `ephemeral-storage`. An `emptyDir` doesn't help, because it's on the same disk. [[k-eph]]",
+      tell: "Your export didn't run out of memory. It ran out of disk space: it writes 38 GB before the upload, and the server doesn't have that much room. We give the job a volume of its own, and then it can finish." },
 
     { id: "cs-drain", group: "kube", imp: "less", title: "The cluster update hangs on one node",
       says: "We're updating our own cluster, and it has been stuck on the same node for two hours.",
@@ -328,7 +372,10 @@
         { do: "Read the budget and the number of copies.", tells: "It asks for at least 1 available, and there's only 1 copy. So the answer is always no. [[k-pdb]]" },
         { do: "Can the app run twice?", cmd: "kubectl scale deployment/NAME --replicas=2", tells: "Once the second one is ready, the first may go, and the update moves on." }
       ],
-      fix: "Keep two copies of everything with a budget. If an app can only run once, agree on a time with its owner, and accept a short stop. Don't force the drain without telling them." },
+      cause: "The app has only one copy, and its disruption budget asks for at least one, so this Pod may never be moved.",
+      proof: "`kubectl get pdb -A` shows 0 allowed disruptions for it.",
+      fix: "Keep two copies of everything with a budget. If an app can only run once, agree on a time with its owner, and accept a short stop. Don't force the drain without telling them.",
+      tell: "The update waits for one app that may never stop, and there's only one copy of it. With a second copy, the first one can move and the update goes on. Your users won't notice." },
 
     // ------------------------------------------------------------ Docker
     { id: "cs-lost", group: "box", imp: "more", title: "The uploads are gone after the update",
@@ -339,6 +386,8 @@
         { do: "Was there a volume?", cmd: "docker inspect -f '{{json .Mounts}}' NAME", tells: "`[]` means no. The app saved the pictures inside the container." },
         { do: "Is the old container still in the list?", cmd: "docker cp OLD:/app/uploads ./uploads", tells: "If it was only stopped, copy the files out. That works with a stopped container too. If it was removed, only a backup helps. [[d-cp]]" }
       ],
+      cause: "The app saved the pictures inside its container, and the update replaced that container.",
+      proof: "`docker inspect` shows `[]` for the mounts, and the container was created last night.",
       fix: "Put the uploads on a volume or in object storage. Then replace the container once on purpose, and check that a test file is still there. Keep `docker container prune` off this server until you have the files, because it removes stopped containers. [[d-vol d-prune]]",
       tell: "We found your pictures in the old container and are copying them back. They were stored in a place that an update replaces. We're moving them to storage that stays. I'll write again at 11, when the copy is done." },
 
@@ -349,7 +398,10 @@
         { do: "Is it Docker's images?", cmd: "docker system df", tells: "Images and build cache are small. So deleting them can't help for long. [[d-df]]" },
         { do: "What grows every day? Logs.", cmd: "sudo sh -c 'ls -lhS /var/lib/docker/containers/*/*-json.log' | head -3", tells: "One file has 61 GB. The default log driver never cuts its files. [[d-json d-log]]" }
       ],
-      fix: "Make that container again with `--log-opt max-size=10m --log-opt max-file=3`, and set both in `/etc/docker/daemon.json` for all new ones. Don't delete the log of a running container. Docker still has it open, so the space doesn't come back. [[d-json man-unlink]]" },
+      cause: "One container writes a log without any limit.",
+      proof: "One `-json.log` file has 61 GB, while `docker system df` shows that images and build cache are small.",
+      fix: "Make that container again with `--log-opt max-size=10m --log-opt max-file=3`, and set both in `/etc/docker/daemon.json` for all new ones. Don't delete the log of a running container. Docker still has it open, so the space doesn't come back. [[d-json man-unlink]]",
+      tell: "Your images aren't the problem. One container has written a log of 61 GB, because it has no limit. We start it again with a limit, and after that the server doesn't fill up any more." },
 
     { id: "cs-big", group: "box", imp: "less", title: "No space left, but only in CI",
       says: "The image for our model service builds on a laptop. On GitHub's machine it ends with no space left on device.",
@@ -358,7 +410,10 @@
         { do: "Which step is the big one?", cmd: "docker history IMAGE", tells: "On the laptop you can see it: several gigabytes for the AI framework. [[d-history]]" },
         { do: "Does the service need a GPU?", tells: "If not, it doesn't need the GPU build. PyTorch has a smaller one for the CPU. [[torch-prev]]" }
       ],
-      fix: "Install the CPU build, use a multi-stage build, and keep the model file out of the image. Let the build fail if the image grows past a size that you agreed on. [[d-multi]]" },
+      cause: "The image installs an AI framework for a GPU, which has several gigabytes, and GitHub's machine has only 14 GB.",
+      proof: "`df -h` shows how much room there is, and `docker history` shows the one step that takes it.",
+      fix: "Install the CPU build, use a multi-stage build, and keep the model file out of the image. Let the build fail if the image grows past a size that you agreed on. [[d-multi]]",
+      tell: "GitHub's machine has less room than your laptop, and the image brings software for a GPU that the service doesn't use. With the smaller version for the CPU it fits." },
 
     // ------------------------------------------------------------ pipelines
     { id: "cs-green", group: "build", imp: "more", title: "Both pull requests were green, and main is red",
@@ -368,7 +423,10 @@
         { do: "Why was each of them green?", tells: "Each was tested against the main branch of that moment, without the other. Git merges both without a conflict, because they touch other lines. [[git-conflict]]" },
         { do: "Get main green again.", tells: "Either fix the one call, if that takes two minutes, or revert the second merge. [[git-revert]]" }
       ],
-      fix: "Turn on the rule that a branch must be up to date before it's merged. With many merges a day, use a merge queue, which tests each change together with the ones before it. [[g-protect]]" },
+      cause: "One pull request renamed a function, the other one still calls the old name, and each was tested without the other.",
+      proof: "The error is a call to `get_price()`. Git saw no conflict, because the two changes touch other lines.",
+      fix: "Turn on the rule that a branch must be up to date before it's merged. With many merges a day, use a merge queue, which tests each change together with the ones before it. [[g-protect]]",
+      tell: "Both changes were fine on their own, but not together. We repair that one call now, so that everybody can go on. And from now on, each change is tested with the newest main before it is merged." },
 
     { id: "cs-key", group: "build", imp: "more", title: "An access key is in the public log",
       says: "A colleague printed all settings to debug a job. Now our AWS key is in the log, and the repository is public.",
@@ -378,7 +436,10 @@
         { do: "Then remove the log.", tells: "On the page of the run, delete the logs. Look for other copies too, such as an artifact or a chat message. [[g-logs]]" },
         { do: "Why wasn't it hidden?", tells: "GitHub hides the exact values that it knows as secrets. It misses a value that nobody stored as a secret, one part of a secret that was stored as a block of JSON, and a value in another form. [[g-secure]]" }
       ],
-      fix: "Don't just make a new key. Let the job get short-lived access through OIDC, so there's nothing to leak next time. And tell the security team early, also if nothing seems to have happened. [[g-oidcaws]]" },
+      cause: "The job printed its settings, and GitHub only hides the values that it knows as secrets.",
+      proof: "The key stands in the log in plain text, and CloudTrail shows what was done with it.",
+      fix: "First make the key inactive, then read CloudTrail, then delete the log. Don't just make a new key. Let the job get short-lived access through OIDC, so there's nothing to leak next time. And tell the security team early, also if nothing seems to have happened. [[g-oidcaws]]",
+      tell: "One of our access keys was on a public page for a while. We switched it off at once, and we're checking every call that was made with it. I'll write to you today at five with what we found, also if it's nothing." },
 
     { id: "cs-old", group: "build", imp: "less", title: "The old version comes back",
       says: "Two pull requests were merged two minutes apart. Both deployments are green. An hour later, users see the version from the first one.",
@@ -387,7 +448,10 @@
         { do: "When did each run deploy?", tells: "The first was merged at 14:02 and deployed at 14:13, because its cache was empty. The second was merged at 14:04 and deployed at 14:09. So the older one came last." },
         { do: "Get the newer one back.", cmd: "gh run rerun RUN_ID", tells: "A re-run uses the same commit as the first time. [[g-rerun]]" }
       ],
-      fix: "Let the deploy step check that its commit is still the newest on main, and stop if it isn't. A `concurrency` group keeps two deployments from running at once, but GitHub doesn't promise the order. [[g-conc g-syntax]]" },
+      cause: "The older run was slower and deployed last, so it replaced the newer version.",
+      proof: "The merge from 14:02 deployed at 14:13, and the one from 14:04 already at 14:09.",
+      fix: "Run the newer deployment again. Let the deploy step check that its commit is still the newest on main, and stop if it isn't. A `concurrency` group keeps two deployments from running at once, but GitHub doesn't promise the order. [[g-conc g-syntax]]",
+      tell: "For a while you saw the version before the newest one, because two releases overtook each other. The newest one is back now. From now on, a release checks that no newer one is live before it goes out." },
 
     { id: "cs-rename", group: "build", imp: "less", title: "Access denied after a new name",
       says: "We renamed a repository last week. Since then its deployments to AWS fail with Not authorized to perform sts:AssumeRoleWithWebIdentity.",
@@ -396,7 +460,10 @@
         { do: "What does the role trust?", cmd: "aws iam get-role --role-name NAME", tells: "It starts with `repo:acme/shop:`, the old name." },
         { do: "What does the token say now?", tells: "`repo:acme@123456/shop-api@456789:ref:refs/heads/main`. A repository created, renamed or transferred after July 15, 2026 gets ID numbers in its subject. [[g-oidc]]" }
       ],
-      fix: "Put the exact new value into the trust policy. Don't use a wildcard because it's quicker. And add \"update the cloud roles\" to the list for renaming a repository. [[g-oidcaws]]" },
+      cause: "The role in AWS still trusts the old name of the repository.",
+      proof: "The trust policy starts with `repo:acme/shop:`, and the token now says `repo:acme@123456/shop-api@456789`.",
+      fix: "Put the exact new value into the trust policy. Don't use a wildcard because it's quicker. And add \"update the cloud roles\" to the list for renaming a repository. [[g-oidcaws]]",
+      tell: "The deployments stopped because AWS only knows the repository by its old name. We put in the new one, and then they run again. What is live now was never touched." },
 
     { id: "cs-night", group: "build", imp: "less", title: "The test that only fails at night",
       says: "A test passes all day. In the nightly run at 01:00 UTC it says: expected 1 order for today, found 0.",
@@ -405,7 +472,10 @@
         { do: "What's special about those hours?", tells: "At 1 a.m. UTC it's 8 p.m. of the day before in New York. One part of the code uses the UTC date, another the local one. [[g-events py-dt]]" },
         { do: "Make it fail on purpose.", tells: "Fix the clock at 01:00 UTC, with the time zone of New York. Now it fails every time, and you can repair it." }
       ],
-      fix: "Store times in UTC, convert them in one place, and test both sides of midnight. If somebody had marked this test as flaky, users would still see the wrong day every evening." },
+      cause: "One part of the code uses the UTC date, another one the local date. At 1 a.m. UTC these are two different days.",
+      proof: "All failures are between 00:00 and 05:00 UTC, and with the clock set to 01:00 UTC the test fails every time.",
+      fix: "Store times in UTC, convert them in one place, and test both sides of midnight. If somebody had marked this test as flaky, users would still see the wrong day every evening.",
+      tell: "The test is right, and it found a real mistake: in the evening in New York, one part of the app is already on the next day. We correct that in one place, and then \"today\" means the same everywhere." },
 
     { id: "cs-agent", group: "build", imp: "less", title: "The Jenkins build that fails now and then",
       says: "The same commit usually passes. Now and then it fails with python3.13: command not found.",
@@ -414,7 +484,10 @@
         { do: "Why only now and then?", tells: "Jenkins chooses the agent by the job's name, so a job usually lands on the same one. Only when that one is busy, it takes another with the same label. [[j-lb]]" },
         { do: "Compare the two agents.", cmd: "which python3.13", tells: "On `linux-3` there's nothing." }
       ],
-      fix: "Take that agent offline for now. Then run the build in a container, for example with the image `python:3.13-slim`, so the tools come with the pipeline and not with the machine. [[j-docker j-nodes]]" },
+      cause: "One of the build machines, `linux-3`, has no Python 3.13.",
+      proof: "All failed builds ran on `linux-3`, and `which python3.13` finds nothing there.",
+      fix: "Take that agent offline for now. Then run the build in a container, for example with the image `python:3.13-slim`, so the tools come with the pipeline and not with the machine. [[j-docker j-nodes]]",
+      tell: "Your code is fine. One of our build machines misses a tool, and now and then your build runs on that one. We took it out for now. Soon, each build brings its own tools." },
 
     // ------------------------------------------------------------ infrastructure as code and rollbacks
     { id: "cs-empty", group: "code", imp: "more", title: "The plan wants to create everything again",
@@ -425,7 +498,10 @@
         { do: "What else is in the pull request?", tells: "Somebody tidied up the backend key, from `orders/prod.tfstate` to `orders-prod.tfstate`." },
         { do: "Why was there no warning?", tells: "Each job starts in an empty folder and doesn't know the old key. On a laptop, `terraform init` would have noticed it. [[t-init]]" }
       ],
-      fix: "Put the key back and plan again: 0 to add, 1 to change. If you want the new name, do that in a change of its own, with `terraform init -migrate-state`. And let the pipeline stop any plan that adds or destroys more than a few things, until a person has read it. [[t-init]]" },
+      cause: "Somebody changed the name of the state file, so Terraform opened an empty one and thinks that nothing exists.",
+      proof: "`terraform state list` says `No state file was found!`, and the pull request also changes the backend key.",
+      fix: "Put the key back and plan again: 0 to add, 1 to change. If you want the new name, do that in a change of its own, with `terraform init -migrate-state`. And let the pipeline stop any plan that adds or destroys more than a few things, until a person has read it. [[t-init]]",
+      tell: "Nothing has happened to your environment. Terraform looked into a new, empty file and thought that everything was missing. We put the old name back, and then the plan shows only your one change." },
 
     { id: "cs-crypt", group: "code", imp: "more", title: "One changed line, and the plan destroys the database",
       says: "Security wants our database encrypted. I changed one line from false to true. The plan says 1 to add, 1 to destroy.",
@@ -435,6 +511,8 @@
         { do: "Is that Terraform's idea, or a rule of AWS?", tells: "A rule of AWS. You can't turn on encryption for an RDS database that already exists. [[a-rdsenc]]" },
         { do: "What would apply do?", tells: "Delete the database, then create an empty one with the same name. The data isn't in the plan." }
       ],
+      cause: "AWS can't encrypt a database that already exists, so Terraform plans to delete it and to create an empty one.",
+      proof: "The plan says `storage_encrypted = false -> true # forces replacement`.",
       fix: "Make it a planned move. Take a snapshot, make an encrypted copy of it, restore a new database from the copy, and switch the app over in a quiet hour. Then bring the new one into the state. And add `prevent_destroy` and deletion protection today. [[a-rdsencnew t-life]]",
       tell: "This can't be switched on for an existing database. We'll make an encrypted copy and move you to it. That needs a short time without new orders. When would that be least trouble for you?" },
 
@@ -445,7 +523,10 @@
         { do: "What was written since then?", tells: "Find that out before you touch the table, so you don't lose it." },
         { do: "Which way out is quicker and safe?", tells: "Either rename the column back, or go forward with a small fix. Stop all other releases until it's done." }
       ],
-      fix: "Next time, spread such a change over several releases: add the new column, write to both, copy the old rows, move the readers, and drop the old column at the very end. Then every version works with the database it finds." },
+      cause: "The release renamed a column in the database, and the rollback only brought back the code.",
+      proof: "The old code asks for `fullname`, and the error says that this column doesn't exist.",
+      fix: "Rename the column back, or go forward with a small fix, and stop all other releases until then. Next time, spread such a change over several releases: add the new column, write to both, copy the old rows, move the readers, and drop the old column at the very end. Then every version works with the database it finds.",
+      tell: "We went back to the version before, but the database had already changed, so some pages still fail. We're putting the old name of the column back now. What you saved since the release isn't lost." },
 
     { id: "cs-two", group: "code", imp: "more", title: "Same mistake, two tools",
       says: "Two teams set up the same new service: a network, a database, a load balancer. Both miss one permission, so the last rule fails. One team uses Terraform, the other CloudFormation. What does each of them find an hour later?",
@@ -466,7 +547,9 @@
         { do: "Give them a way through today.", tells: "Raise the limit to 1 GiB. Say that it's a stopgap: if memory keeps climbing, the restarts come back later." },
         { do: "Ask the two questions that decide the rest.", cmd: "kubectl top pod --containers", tells: "What changed yesterday? And does memory climb slowly, or jump? Slowly points to a leak, and a jump to one big request or file. [[k-top]]" }
       ],
-      fix: "Don't argue about whose fault it is. Check the platform side as well, and say so. Promise a time for your next message, and keep it.",
+      cause: "Their containers use more memory than the limit of 512 MiB, so they're stopped and started again.",
+      proof: "The output says `OOMKilled` and `Exit Code: 137`, and it counts 187 restarts.",
+      fix: "Raise the limit to 1 GiB for today, and find out whether the memory climbs slowly or jumps. Don't argue about whose fault it is. Check the platform side as well, and say so. Promise a time for your next message, and keep it.",
       tell: "Thank you, this output helps. Your containers use more memory than the limit set for them, so they're restarted. To get through today, you can raise the limit to 1 GiB. That buys time, but it may not be the cure. What changed yesterday, and does memory climb slowly or jump? I'm checking our side meanwhile, and I'll write again by 3 p.m." },
 
     { id: "cs-dash", group: "users", imp: "more", title: "All dashboards are green, and customers complain",
@@ -478,7 +561,10 @@
         { do: "Who's in the slow 1%?", tells: "Split by customer and by size. All of them are documents over 20 MB." },
         { do: "Do it yourself.", tells: "Save a 25 MB document and time it. Now you've seen what they see." }
       ],
-      fix: "Tell the three customers that they're right. Then measure saving a document from the user's side, with the slowest 1% on the graph, and set a target for it. An alert on that would have rung before the first letter came. [[w-slo]]" },
+      cause: "The dashboards measure the CPU and a health page, and not how long a customer waits. Only large documents are slow, and that's why nobody saw it.",
+      proof: "On average, saving takes 300 ms. The slowest 1% takes 14 seconds, and all of those are documents over 20 MB.",
+      fix: "Tell the three customers that they're right. Then measure saving a document from the user's side, with the slowest 1% on the graph, and set a target for it. An alert on that would have rung before the first letter came. [[w-slo]]",
+      tell: "You're right, and thank you for writing. Saving a document over 20 MB takes about 14 seconds at the moment. Our own graphs only showed the average, so we didn't see it. We measure it now, and I'll write again on Friday." },
 
     { id: "cs-three", group: "users", imp: "less", title: "The alert that rings every night at three",
       says: "Every night at 3:10 somebody is woken up because the CPU is over 90%. By 3:30 it's gone. What do you do?",
@@ -487,7 +573,10 @@
         { do: "What runs at 3:10?", tells: "The backup. High CPU is what a good backup looks like." },
         { do: "What was the alert for?", tells: "Ask who wrote it. Maybe there was once a real problem that it should catch, such as slow answers. Then alert on that. [[s-mon p-alerting]]" }
       ],
-      fix: "Delete the alert, or turn it into one that users would feel. A pause of 20 minutes would only hide the wrong question. And count how many pages last month needed a person. That number convinces a team faster than an argument. [[s-oncall]]" },
+      cause: "Nothing is broken: the backup starts at 3:10, and a backup uses a lot of CPU.",
+      proof: "The backup runs at exactly that time, and response times and errors at 3:15 are the same as at noon.",
+      fix: "Delete the alert, or turn it into one that users would feel. A pause of 20 minutes would only hide the wrong question. And count how many pages last month needed a person. That number convinces a team faster than an argument. [[s-oncall]]",
+      tell: "The alarm rings because of the nightly backup, and your users don't notice anything. We replace it with one that watches slow answers. Then nobody has to get up for nothing." },
 
     { id: "cs-404", group: "users", imp: "less", title: "The new domain shows 404",
       says: "We moved our app to shop.example.com. The certificate is fine, but every page is a 404. The old address still works.",
@@ -496,6 +585,8 @@
         { do: "Which names does that layer know?", cmd: "kubectl get ingress -A", tells: "Only the old one. No rule matches the new host name. [[k-ing]]" },
         { do: "Test with the name, before and after.", cmd: "curl -sI https://shop.example.com/", tells: "404 now, and 200 after the change." }
       ],
+      cause: "The ingress only knows the old address, so no rule fits the new one.",
+      proof: "The test request isn't in the logs of the Pods, and `kubectl get ingress -A` shows only the old name.",
       fix: "Add a rule for the new host. Keep one list for a new domain: DNS, certificate, routing rule. [[k-ing]]",
       tell: "Your new domain reaches us, but our routing only knew the old address. We added the new one at 14:20. Could you reload the page and tell me what you see? The old address keeps working." },
 

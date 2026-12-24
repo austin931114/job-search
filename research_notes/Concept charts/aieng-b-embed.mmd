@@ -1,0 +1,8 @@
+flowchart TD
+  accTitle: Match a receipt to a card transaction
+  accDescr: Hard filters on amount and date come first. The candidates left are ranked by how similar the merchant text is. The best one is taken only above a threshold, and the rest go to review.
+  r([Receipt]) --> f[Filter by amount and date]:::key
+  f -->|few candidates| e[Compare merchant<br/>embeddings]
+  e --> t{{Best one above<br/>the threshold?}}
+  t -->|yes| m[Match]:::good
+  t -->|no| p[Send to review]

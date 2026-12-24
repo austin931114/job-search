@@ -39,7 +39,7 @@
         "`CPUUtilization` high, and a few queries take most of the time: start with step 1.",
         "`DatabaseConnections` near the limit, and most of them idle: step 2.",
         "`ReadIOPS` high all the time: the data in use doesn't fit in memory. More memory helps, so step 4. [[x5_best]]",
-        "Many reads, few writes: steps 3 and 5. Many writes: steps 4 and 6."
+        "Many reads, few writes: steps 3 and 5. Many writes: write in bigger batches first, then steps 4 and 6. After step 6, every query has to know where its data is."
       ],
       q: "Can you scale a relational database? How would you do it for a customer who is growing fast?",
       a: "Yes, but not the way you scale web servers, because one server takes all the writes. So I go step by step, from cheap to hard. First I measure: is it the CPU, the memory, the disk or the number of connections? Are these reads or writes? Often a few slow queries cause most of the load, and an index fixes them. Next I look at connections. If many small clients open their own, a pool or RDS Proxy lets them share a few. Then I'd put a cache in front of data that's read all the time and rarely changes. If that isn't enough, I take a bigger instance. That's simple, and it helps with writes too, but it needs a short downtime, and there's a biggest size. For a lot of reading, I add read replicas and send the reports there. The app has to know that a replica can be a little behind. Only when the writes are too many for the biggest server would I split the data, for example by customer. That's the last step, because joins across the parts get hard. And I'd tell the customer at which number we take the next step.",

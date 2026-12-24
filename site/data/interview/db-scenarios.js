@@ -28,7 +28,9 @@
           tells: "Cancel the migration, not the report. It can be run again, and the site is back at once. [[pg_admin]]" },
         { do: "Remove the cause", tells: "Ask the owner of the report before you end that session. Then run the migration again with `set lock_timeout = '2s'`, so it gives up instead of blocking everyone. [[pg_client]]" }
       ],
-      fix: "Every migration gets a lock timeout and a retry. The reporting user gets a limit for idle transactions.",
+      cause: "The new column had to wait for a report that was never closed, and every other request waited behind it.",
+      proof: "`pg_blocking_pids` shows the chain: the site waits for the migration, and the migration waits for `report_job`, which is `idle in transaction`.",
+      fix: "Cancel the migration first, then ask the owner to close the report. Every migration gets a lock timeout and a retry. The reporting user gets a limit for idle transactions.",
       tell: "Adding a column is quick, but this one had to wait for a report that was never closed, and your site waited behind it. I stopped the change, so you're back up. We can add the column tonight in a safe way.",
       s: "pg_info pg_lock pg_client" },
 
@@ -47,6 +49,8 @@
           tells: "The query is as fast as before. It runs 45 times more often, since Tuesday." },
         { do: "Ask what changed in the code", tells: "Tuesday's release removed a cache in front of the price lookup." }
       ],
+      cause: "Tuesday's release removed a cache, so a small price lookup now runs 45 times more often.",
+      proof: "`pg_stat_statements` shows 9 million calls an hour at 3 ms each. Last week it was 200,000.",
       fix: "Roll back the release or put the cache back. Then read the plan of the lookup, because 3 ms for one row can mean that an index is missing. And alert on calls per hour, not only on slow queries.",
       tell: "The report isn't the reason. Since Tuesday, a small price lookup runs 45 times more often, and it uses almost all of the CPU. Your release removed the cache in front of it.",
       s: "pg_stmt pg_act" },
@@ -66,7 +70,9 @@
           tells: "The next order gets 500002. [[pg_seq]]" },
         { do: "Look at every other table", tells: "All tables with such a counter have the same problem. Check them now, before customers find them one by one. Then check indexes, foreign keys and rights too. [[dms_best]]" }
       ],
-      fix: "Put \"set the counters\" on the list for the switch, right after the last changes are copied. Test one insert per table before you let the users in.",
+      cause: "The rows were copied, but not the counter for new numbers. It started at 1 again, and those numbers are taken.",
+      proof: "`orders_id_seq` is at 214, and the highest `id` in the table is 500001.",
+      fix: "Set the counter to the highest number with `setval`, in every table that has one. Put \"set the counters\" on the list for the switch, right after the last changes are copied. Test one insert per table before you let the users in.",
       tell: "Your data is complete. The new database started counting orders at 1 again, and those numbers are taken. I've set the counters, so orders work now. I'm checking the other tables for the same problem.",
       s: "pg_lrlim pg_seq dms_best" },
 
@@ -85,6 +91,8 @@
           tells: "It reads for a millisecond, then waits 40 seconds for the language model, and keeps the connection the whole time." },
         { do: "Do the sum", tells: "20 people, 15 connections, 40 seconds each. Five people wait longer than 30 seconds and get the error. A limit of 30 moves the problem to 40 people. [[sa_pool]]" }
       ],
+      cause: "The app keeps its database connection while it waits 40 seconds for the language model.",
+      proof: "All 15 connections are `idle in transaction`, and in the code the call to the model comes right after the query.",
       fix: "Read, give the connection back, call the model, then connect again to save. With that change, the same 15 connections are enough for many more people.",
       tell: "Your database isn't busy. Each request borrows a connection and keeps it while the model writes the summary. If the app gives it back first, you don't need a higher limit.",
       s: "sa_err sa_pool pg_act" },
@@ -104,6 +112,8 @@
           tells: "The VPN takes 1,400 bytes. Something after it doesn't answer. (Example output.) [[m_trace]]" },
         { do: "Ask about the firewall", tells: "Full-size packets are dropped, and the message \"please send smaller ones\" is blocked, so the sender never learns. [[ec2_mtu]]" }
       ],
+      cause: "The VPN can't take packets of the full size, and a firewall hides the message that says so.",
+      proof: "`select 1` answers after 40 ms, a large answer without any table hangs, and the session waits in `ClientWrite`.",
       fix: "Let those control messages (ICMP) through the firewall, or set a smaller packet size on the VPN. Then run the export again from the office.",
       tell: "The database starts to send your export, but the VPN from the new office can't carry packets of that size, and a firewall hides the warning. Your network team can allow that warning, or set a smaller packet size on the VPN.",
       s: "ec2_mtu m_trace pg_act" },
@@ -123,7 +133,9 @@
           tells: "`&&` stops if the dump fails, and `-1` undoes everything after an error. A file that was cut off often gives no error, so compare the count and the newest payment. [[pg_psql]]" },
         { do: "What is still missing?", tells: "Payments after 10:07:40 aren't in the copy. They have to come from the payment provider. Say it clearly." }
       ],
-      fix: "Run the script as a user that doesn't own the tables, so it can't drop them. Then plan a restore test every few months, and write down how long it takes.",
+      cause: "The script ran as a user that owns the tables, so it was able to drop one.",
+      proof: "The log of the script shows `DROP TABLE payments` at 10:07:41, New York time.",
+      fix: "Restore a copy of the database up to 10:07:40, and bring only this table back. Run the script as a user that doesn't own the tables, so it can't drop them. Then plan a restore test every few months, and write down how long it takes.",
       tell: "Your payments up to 10:07 are back, and this morning's orders were never touched. Payments after 10:07 must be loaded from your payment provider. I'll help you with that next.",
       s: "rds_pit pg_psql" },
 
@@ -136,7 +148,9 @@
         { do: "Say what the plan does", tells: "It walks through everyone's tickets from new to old, until it has 20 for this client. This client hasn't opened one for a long time, so it walks through almost all of them." },
         { do: "Suggest an index that starts with the client", cmd: "create index concurrently on tickets (account_id, created_at desc);", tells: "The database goes straight to this client's newest tickets. Read the plan again, because the planner may still like the old index. [[pg_create]]" }
       ],
-      fix: "When you test a list page, include an account that has only old data.",
+      cause: "The query goes through everybody's tickets from new to old until it has 20 for this client, and theirs are all very old.",
+      proof: "The plan is the same as for a normal client, but the filter removes 1,980,000 rows instead of about 2,000.",
+      fix: "Create an index on `(account_id, created_at desc)`. When you test a list page, include an account that has only old data.",
       tell: "The page looks through everyone's newest tickets until it finds this client's. They've been quiet for a long time, so it looks through almost all of them. A better index goes straight to theirs.",
       s: "pg_explain pg_idx pg_create" },
     { id: "s-today", group: "slow", imp: "less", title: "The report is slow only for today",
@@ -147,7 +161,9 @@
         { do: "When were the statistics refreshed?", cmd: "select last_analyze, last_autoanalyze, n_mod_since_analyze from pg_stat_user_tables where relname = 'events';", tells: "Before the load. It added 5% of new rows, and the automatic refresh waits for about 10%. [[pg_autovac]]" },
         { do: "Refresh them, and look at the plan again", cmd: "ANALYZE events;", tells: "In my test, it took 0.05 seconds, and the report went from 157 ms to 22 ms." }
       ],
-      fix: "Make `ANALYZE` the last step of the nightly load.",
+      cause: "The statistics are older than last night's load, so the planner expects 1 row for today and gets 200,000.",
+      proof: "`explain (analyze)` shows 1 row expected and 200,000 found, and `last_autoanalyze` is from before the load.",
+      fix: "Refresh the statistics with `ANALYZE`. Make `ANALYZE` the last step of the nightly load.",
       tell: "The database hadn't noticed last night's data yet, so it planned for one row and got 200,000. I refreshed its statistics. That should be part of the load from now on.",
       s: "pg_stats pg_autovac" },
     { id: "s-nplus1", group: "slow", imp: "less", title: "Slow for big customers only",
@@ -158,6 +174,8 @@
         { do: "Count the queries of one page", tells: "1 for the list, then 1,200 more, one for each project." },
         { do: "Multiply by the time of one round trip", tells: "2.4 ms from the app to the database and back, 1,201 times, is 2.9 seconds. The database itself is almost idle." }
       ],
+      cause: "The page asks the database once for each project, so 1,201 times for this account.",
+      proof: "`pg_stat_statements` shows a query of 0.1 ms with millions of calls. 1,201 round trips of 2.4 ms make 2.9 seconds.",
       fix: "Load all tasks with one or a few queries, for example with `selectinload` in SQLAlchemy. Add a test that fails if the number of queries grows with the number of projects. [[sa_load]]",
       tell: "The database answers each question in a tenth of a millisecond, but the page asks 1,201 of them, one after another. We'll ask four instead.",
       s: "pg_stmt sa_load" },
@@ -170,6 +188,8 @@
         { do: "How many threads run at once?", cmd: "SHOW GLOBAL STATUS LIKE 'Threads_running';", tells: "Far more than the number of CPU cores? Then they fight for the same cores, and each one looks harmless." },
         { do: "Look at `sy` and `wa` in top too", cmd: "vmstat 1", tells: "High system time points to the operating system, for example many new connections per second. High wait time means the disk. [[m_vmstat]]" }
       ],
+      cause: "One short query runs thousands of times a second. Each run is quick, so the slow query log never shows it.",
+      proof: "In `sys.statement_analysis` it has the highest total time and a huge count, and `Threads_running` is far above the number of cores.",
       fix: "Fix what you found: put back a cache, use a pool instead of a new connection for each request, or move the other program to its own time or machine.",
       tell: "No single query is slow. One small query runs 6,000 times a second, and together that fills the CPU. I'd like to see what changed in the code that calls it.",
       s: "my_sys my_slow m_vmstat" },
@@ -184,7 +204,9 @@
         { do: "Try to reach the owner for two minutes", tells: "They can commit or roll back themselves. That's the best way out." },
         { do: "If you can't reach them, end that one session", cmd: "select pg_terminate_backend(4412);", tells: "Its update is undone, and the others go on. Ask the person who leads the incident first. [[pg_admin]]" }
       ],
-      fix: "Set `idle_in_transaction_session_timeout` for people's own logins. Tell the owner what was undone.",
+      cause: "A colleague's update was never finished, and it stops everyone else who wants to save.",
+      proof: "`pg_blocking_pids` names session 4412 for every save, and that one has been `idle in transaction` for 24 minutes.",
+      fix: "Ask its owner to finish it. If you get no answer, end that one session. Set `idle_in_transaction_session_timeout` for people's own logins. Tell the owner what was undone.",
       tell: "A colleague's update was never finished, and everyone else had to wait for it. It's closed now, and saving works. That update was undone, so it has to be run again.",
       s: "pg_info pg_admin pg_client" },
     { id: "s-metadata", group: "locks", imp: "less", title: "MySQL: \"Waiting for table metadata lock\"",
@@ -194,7 +216,9 @@
         { do: "Find the one they wait for", cmd: "SELECT * FROM sys.schema_table_lock_waits\\G", tells: "A connection that shows `Sleep`. It has an open transaction that read this table. [[my_meta my_tlw]]" },
         { do: "Bring the site back", cmd: "KILL ID_OF_THE_ALTER;", tells: "The `SELECT`s were waiting behind the `ALTER`, so they go on." }
       ],
-      fix: "Find the owner of the sleeping connection. Before the next try, run `SET SESSION lock_wait_timeout = 5;`, because the default is one year. [[my_vars]]",
+      cause: "An old connection still uses the table, so the change waits for it, and all other queries wait behind the change.",
+      proof: "The process list says `Waiting for table metadata lock`, and `sys.schema_table_lock_waits` names a connection that sleeps.",
+      fix: "Stop the `ALTER TABLE` first, and the site is back. Find the owner of the sleeping connection. Before the next try, run `SET SESSION lock_wait_timeout = 5;`, because the default is one year. [[my_vars]]",
       tell: "The change is instant once it starts. It couldn't start, because an old connection was still using the table, and everything lined up behind it.",
       s: "my_meta my_vars" },
     { id: "s-bloat", group: "locks", imp: "less", title: "Slower every day since Friday",
@@ -204,6 +228,8 @@
         { do: "Who holds it back?", cmd: "select application_name, state, xact_start, backend_xid, backend_xmin from pg_stat_activity order by xact_start;", tells: "A session named `notebook`, idle in a transaction since Friday, 17:40. It has a number in `backend_xid`, so it changed something and never committed. [[pg_act]]" },
         { do: "No old session? Then check the slots", cmd: "select slot_name, active, xmin, catalog_xmin from pg_replication_slots;", tells: "A slot can hold cleanup back in the same way. [[pg_slots]]" }
       ],
+      cause: "A notebook left a transaction open on Friday, and as long as it's open, the database may not remove any dead rows.",
+      proof: "The cleanup ran minutes ago, and there are still more dead rows than live ones. `pg_stat_activity` shows the session `notebook`, open since Friday, 17:40.",
       fix: "Ask the owner, then end the session. The next cleanup removes the dead rows. Set a limit for idle transactions.",
       tell: "A notebook left a transaction open on Friday. While it was open, the database couldn't clean up anywhere. It's closed now, and we've set a limit so it can't last a weekend again.",
       s: "pg_vac pg_act" },
@@ -218,6 +244,8 @@
         { do: "Read the database's security group", tells: "It allows the group `app-old`. The new servers have the group `app-new`. That's the reason. [[kc_conn]]" },
         { do: "If the group is right, look at the subnet", tells: "The network ACL in both directions, and the route table. [[kc_conn]]" }
       ],
+      cause: "The security group of the database only allows the group of the old servers, and the new ones are in another group.",
+      proof: "`nc -zv HOST 5432` works on an old server and times out on a new one, and the rule only names `app-old`.",
       fix: "Allow the new group on the database port. Allow the group, not single addresses, so the next server works at once.",
       tell: "Your database only accepts servers from one group, and the new servers are in another one. I've added a rule for them. Please try again.",
       s: "kc_conn" },
@@ -228,6 +256,8 @@
         { do: "What changed in the new version?", tells: "From version 15, RDS refuses connections without encryption by default (`rds.force_ssl` is 1). In 14 it was off. [[rds_ssl]]" },
         { do: "Prove it", cmd: "psql \"host=HOST dbname=DB user=USER sslmode=disable\" ; psql \"... sslmode=require\"", tells: "The first one fails, the second one works. So it's only encryption. [[pg_ssl]]" }
       ],
+      cause: "From version 15, RDS only accepts encrypted connections by default, and the old service connects without encryption.",
+      proof: "The error ends with `no encryption`. With `sslmode=require` the login works, and with `sslmode=disable` it doesn't.",
       fix: "Turn on encryption in the old service's connection settings. If that needs a new driver, set the parameter to 0 for a short time in your own parameter group, with a date to turn it back on. If the instance still uses the default group, the change needs a restart. [[rds_ssl]]",
       tell: "The new version only accepts encrypted connections, and this old service still connects without encryption. One setting in its connection string fixes it. I can allow the old way until Friday, if you need the time.",
       s: "rds_ssl pg_ssl pg_hba" },
@@ -239,7 +269,9 @@
         { do: "Put something in between", tells: "RDS Proxy lets many functions share a few database connections. [[rds_proxy]]" },
         { do: "The number barely drops?", tells: "The code runs `SET timezone` on each connection. That ties each function to one connection, which is called pinning. Make it a default of the user instead. [[rds_pin]]" }
       ],
-      fix: "Test it with 1,500 functions before the next sale. Watch the connections and the number of pinned sessions.",
+      cause: "Each function keeps a connection of its own, and 1,500 functions need more than the limit of 800.",
+      proof: "The error names the limit of the server, and `pg_stat_activity` shows most connections as idle.",
+      fix: "Put RDS Proxy between the functions and the database. Test it with 1,500 functions before the next sale. Watch the connections and the number of pinned sessions.",
       tell: "I wouldn't go to 5,000. Each connection costs memory, and most of yours do nothing. If the functions share them, today's limit is enough.",
       s: "rds_proxy rds_pin pg_conn" },
 
@@ -277,6 +309,8 @@
         { do: "What does the replica wait for?", cmd: "select backend_type, wait_event_type, wait_event from pg_stat_activity;", tells: "The process that replays the log waits for a conflict with a query. [[pg_hot]]" },
         { do: "Which query?", tells: "A long report from 8:15 to 9:00. Someone had told the replica to wait forever for reports, because they used to be cancelled. [[pg_repl]]" }
       ],
+      cause: "A long report runs on the same replica every morning, and the replica waits for it before it applies new changes.",
+      proof: "Everything has arrived, and only `not_replayed` is huge. The process that applies the log waits for a query that runs from 8:15 to 9:00.",
       fix: "Give the report its own replica, and set the dashboard's replica back to a short wait. Alert on the amount of log that waits to be applied.",
       tell: "A long morning report makes this copy stop and wait, so the dashboard falls behind. I'd run them on separate copies.",
       s: "pg_hot pg_repl" },
@@ -288,6 +322,8 @@
         { do: "Compare that row on both sides", tells: "If it's the same row, removing it on the replica lets the change through. If you find many differences, don't repair them one by one." },
         { do: "After the repair, compare the data", tells: "\"It runs again\" doesn't mean that it's right. Compare row counts and a sum per table. Percona's `pt-table-checksum` does that for every table, in small pieces. [[pt_sum]]" }
       ],
+      cause: "Somebody probably wrote directly to the replica, so the next change from the primary didn't fit, and it stopped applying them.",
+      proof: "`Replica_SQL_Running` says `No`, and `Last_SQL_Error` says `Duplicate entry '88121'`.",
       fix: "If you can't be sure that both sides match, build the replica again from the primary. Then set `super_read_only` on it, and alert when one of the two threads stops.",
       tell: "Someone wrote directly to the copy, so it couldn't apply the next change and stopped. I'd rather build it again than skip errors, because otherwise you can't trust its numbers.",
       s: "my_rep" },
@@ -298,6 +334,8 @@
         { do: "Connect from an app server and write a row", cmd: "psql \"host=HOST dbname=DB user=USER\"", tells: "It works, with the same name. So the database, its address and the way there are fine." },
         { do: "Read the app's log", tells: "Once \"server closed the connection\", then \"connection already closed\" for every request. It opened one connection at the start and never tried again." }
       ],
+      cause: "The app opened one connection when it started, and it never opened a new one after the failover.",
+      proof: "`psql` from the app server works with the same name, while the log of the app repeats `connection already closed`.",
       fix: "Restart the app servers one by one, so each one connects again. Then use a pool that tests connections before use, and practice a failover in a test system.",
       tell: "The database was back within a minute. The app kept using its old, dead connection. The restart fixes it for now. With a small change, it will recover by itself next time.",
       s: "rds_fail sa_pool" },
@@ -310,6 +348,8 @@
         { do: "Is it only an index?", cmd: "reindex index concurrently NAME;", tells: "An index can be built again from the table. A table can't." },
         { do: "Look for a clean copy", tells: "After the first copy, a replica gets the changes and not the files, so it often has a good page. It did in my own test. Otherwise use the last clean backup." }
       ],
+      cause: "One page of one table is damaged on the disk. Why it happened is the second question: check the disk, the memory and the system log.",
+      proof: "`pg_amcheck` names the damaged table, and all other tables are fine.",
       fix: "Copy the table from the replica or the restored backup. Then find out why: check the disk, the memory and the system log, and move the database if the hardware is in doubt.",
       tell: "One block of one table is damaged on the disk. The other tables are readable, and your replica has a clean copy of this one. We'll bring it back from there. Please don't run a repair, because it can throw rows away.",
       s: "pg_amcheck pg_sum pg_reindex" },
@@ -324,6 +364,8 @@
         { do: "Other usual reasons", tells: "Triggers and foreign keys on the target, Multi-AZ and backups turned on too early, or a target that is too small. [[dms_best]]" },
         { do: "If both delays are high", tells: "Then look at the old database and the DMS instance: a huge open transaction, a full disk, or a slow network. [[kc_dms]]" }
       ],
+      cause: "The largest table in the new database has no keys, so every update reads the whole table.",
+      proof: "`CDCLatencySource` is 5 seconds and `CDCLatencyTarget` is 4 hours, so the reading is fine and the writing is slow.",
       fix: "Create the missing keys and indexes, and watch how fast the delay falls. If it won't reach zero before tonight, choose a later date for the switch. A calm new date is better than missing orders.",
       tell: "The copy reads fast enough but writes slowly, because the new database is missing some keys. I'm adding them now. At 6 PM I'll tell you if tonight is still safe. If not, I'd recommend another date.",
       s: "kc_dms dms_lat dms_best" },
@@ -334,6 +376,8 @@
         { do: "Read the settings of the DMS task", tells: "Limited LOB mode with a maximum of 32 KB, which is the default. Longer values are cut. [[dms_best]]" },
         { do: "Find the longest value on the old side", tells: "Set the limit above it, or use the mode for values of any size, which is slower. [[dms_best]]" }
       ],
+      cause: "The DMS task cuts every value over 32 KB. That's its default setting.",
+      proof: "On the new side nothing is longer than 32 KB, and the old side has longer texts.",
       fix: "Load these tables again with the right limit. Then compare the sum of `char_length` on both sides, not only the number of rows. Turn on data validation next time. [[dms_valid]]",
       tell: "The tool cut texts longer than 32 KB. The complete ones are still in the old database, so nothing is lost. I'll copy these two tables again and compare the lengths.",
       s: "dms_best dms_valid" },
@@ -346,7 +390,9 @@
         { do: "Still slow? Compare the settings", tells: "A new version can come with a default parameter group, so your memory settings are gone." },
         { do: "Compare the plans of the top three queries", tells: "With a copy of the old version, you see the exact step that changed. [[pg_explain]]" }
       ],
-      fix: "Put `ANALYZE` and \"check the parameter group\" on the upgrade list. Next time, rehearse with a copy, and measure the ten most important queries.",
+      cause: "After the upgrade, the planner has no statistics for the tables, so it chooses bad plans.",
+      proof: "In `pg_stat_user_tables`, no table has a date for its last `ANALYZE`.",
+      fix: "Run `ANALYZE` on the whole database. Put `ANALYZE` and \"check the parameter group\" on the upgrade list. Next time, rehearse with a copy, and measure the ten most important queries.",
       tell: "After an upgrade, the database first has to learn your data again. I've started that, and it takes about ten minutes. If one query is still slow after that, I'll look at it on its own.",
       s: "rds_major pg_stats" },
 
@@ -359,7 +405,9 @@
         { do: "Ask who used it", tells: "Nine days ago, the team tried a tool that copies changes into a warehouse. It was turned off, but its slot stayed." },
         { do: "Remove it, after they agree", cmd: "select pg_drop_replication_slot('cdc_trial');", tells: "The log shrinks after the next checkpoint. [[pg_repl]]" }
       ],
-      fix: "Set a limit with `max_slot_wal_keep_size`, alert on inactive slots, and never delete files in `pg_wal` by hand. [[pg_repl]]",
+      cause: "A tool that nobody uses any more still has a replication slot, so the database keeps every change for it.",
+      proof: "`pg_replication_slots` shows `cdc_trial`, inactive, with 760 GB.",
+      fix: "Make room first. Then drop the slot, when its owner agrees. Set a limit with `max_slot_wal_keep_size`, alert on inactive slots, and never delete files in `pg_wal` by hand. [[pg_repl]]",
       tell: "Your data is fine. A tool you stopped using was still registered as a reader, so the database saved every change for it. We've removed it, and now we'll get a warning long before the disk is full.",
       s: "pg_slots pg_repl rds_store" },
     { id: "s-tempdb", group: "server", imp: "less", title: "SQL Server: tempdb is full",
@@ -369,6 +417,8 @@
         { do: "What does it run?", tells: "A new report that sorts a very large table without an index, or a job that fills a temporary table." },
         { do: "Or is it row versions?", tells: "A very old open transaction can keep old row versions in tempdb. Then find that transaction. [[ms_tempdb]]" }
       ],
+      cause: "One session uses nearly all of tempdb, for example a new report that sorts a very large table without an index.",
+      proof: "`sys.dm_db_task_space_usage` shows one session far above all others.",
       fix: "End that one session. Then fix its query, or run it at another time. A restart does empty tempdb, but it stops everyone, and the same query fills it again. [[ms_tempdb]]",
       tell: "One report used all of the shared work space. I've stopped that report, and everything else works again. Let's give it a better index before it runs next time.",
       s: "ms_tempdb" },
@@ -379,6 +429,8 @@
         { do: "Do they take log backups?", tells: "Only full ones. In the full recovery model, a full backup doesn't free the log. [[ms_rec]]" },
         { do: "If it says `ACTIVE_TRANSACTION`", tells: "Then one long transaction holds the log. Find it, and ask its owner. [[ms_full]]" }
       ],
+      cause: "The log never had a backup of its own. In the full recovery model, only a log backup frees its space.",
+      proof: "`log_reuse_wait_desc` says `LOG_BACKUP`.",
       fix: "Take a log backup now, then every 15 minutes or so. If they really don't need to go back to a moment in time, the simple model is enough. That's their decision, so explain it first. [[ms_rec]]",
       tell: "Your nightly backup is fine, but the log needs its own backup, and it never had one. I've taken one, and you can write again. If it runs every 15 minutes, you also lose less in the worst case.",
       s: "ms_full ms_rec" },
@@ -389,6 +441,8 @@
         { do: "What runs at two?", tells: "A big report with eight parallel jobs, and the backup." },
         { do: "Do the sum", cmd: "show work_mem;", tells: "Someone set it to 1 GB for everyone. It counts for each sort in each session, so eight jobs can use far more than eight times that. [[pg_mem]]" }
       ],
+      cause: "Each sort may use 1 GB, and at two in the morning eight jobs sort at once. The memory ran out, and Linux stopped the database.",
+      proof: "The kernel log says `Out of memory: Killed process 8123 (postgres)`, and `show work_mem` says 1 GB.",
       fix: "Put the setting back to a small value, and give only the report's user more. Move the backup to another time.",
       tell: "The server ran out of memory at night, and Linux stopped the biggest program, which was the database. No data was lost. I've lowered one setting and moved the backup, and I'll watch it for a week.",
       s: "pg_kernel pg_mem" },
@@ -402,6 +456,8 @@
         { do: "Count the rows before and after the join", cmd: "select count(*) from orders; select count(*) from orders o join payments p on p.order_id = o.id;", tells: "The second number is higher. The join repeats an order for each of its payments." },
         { do: "Say why the sum is wrong", tells: "The report adds up the order's amount once per payment." }
       ],
+      cause: "The join repeats an order for each of its payments, so its amount is added more than once.",
+      proof: "An order of 50 that was paid in two parts shows up as 100, and the join has more rows than there are orders.",
       fix: "Add up the payments for each order first, then join that one row. If you only need to know that a payment exists, use `exists`. Then compare the total with the trusted number. [[pg_join pg_agg]]",
       tell: "Orders that were paid in several parts are counted several times. The orders themselves are right. I've changed the report so that each order counts once, and it now matches your accounting.",
       s: "pg_join pg_agg" },
@@ -412,6 +468,8 @@
         { do: "Look at the times", tells: "The two uses, 30 and 50, are a few milliseconds apart." },
         { do: "Read the code", tells: "It reads the balance, subtracts in the app, and writes the result. Both read 100. One wrote 70, the other wrote 50 over it. [[pg_iso]]" }
       ],
+      cause: "Two requests read the same balance at the same moment, and the second one wrote over the first.",
+      proof: "The log says 80 credits used, and the balance fell by only 50. The two uses are a few milliseconds apart.",
       fix: "One statement does it all: `update wallet set credits = credits - 50 where id = 1 and credits >= 50`. If no row changes, refuse. Then compare all balances with the log, and let the customer decide what to do about the difference.",
       tell: "Two requests at the same moment both saw the old balance, and the second one overwrote the first. We'll let the database do the subtraction, so no charge gets lost.",
       s: "pg_iso" },
@@ -422,6 +480,8 @@
         { do: "Find the second load", tells: "In the query history, the same file was loaded at 02:00 and, after a timeout, at 02:40 with `FORCE = TRUE`. Without that, Snowflake skips a file that it has already loaded. [[sf_copy]]" },
         { do: "Remove the copies", cmd: "row_number() over (partition by order_id order by loaded_at desc)", tells: "Keep number 1 for each order. Check the list before you delete." }
       ],
+      cause: "The same file was loaded twice after a timeout, and Snowflake doesn't enforce a primary key on standard tables.",
+      proof: "The query history shows the same file at 02:00 and again at 02:40, with `FORCE = TRUE`.",
       fix: "Change the load to a `MERGE`, so a second run updates rows instead of adding them. Add a daily check for duplicates.",
       tell: "It isn't a bug. Snowflake doesn't refuse duplicates here, and the same file was loaded twice after a timeout. I'll clean them up, and change the load so that a second run does no harm.",
       s: "sf_cons" },
@@ -432,6 +492,8 @@
         { do: "What is the key?", tells: "Today's date. So all writes of the day go to one place. One partition takes about 1,000 per second. [[dd_part]]" },
         { do: "Would more capacity help?", tells: "No. On-demand mode doesn't change this limit. [[dd_hot]]" }
       ],
+      cause: "All writes of a day have the same key, today's date, so they all go to one partition.",
+      proof: "The error says `TableWriteKeyRangeThroughputExceeded`. That is the limit of one partition, not of the table.",
       fix: "Spread the writes: add a number from 0 to 9 to the date. Each key then gets about 300 per second. Reading a full day takes ten queries after that, so agree on it first. [[dd_hot]]",
       tell: "The table has plenty of room. All of today's writes carry the same key, so they all go to one place. We need to spread them out.",
       s: "dd_throttle dd_hot" }

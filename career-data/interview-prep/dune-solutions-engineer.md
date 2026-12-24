@@ -9,7 +9,7 @@
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed (of the two Dune reports with steps, one starts with a screening call and one describes no recruiters)
 **Evidence strength:** Weak: no candidate report exists for any Dune go-to-market role; the two reports with steps are both apparently for engineering (a software engineer, Oct 2024, and a French-language review, role and date not shown) and were seen only as search summaries, so this card rests mostly on the posting.
 **Process in one line:** two engineering reports show a screening call or none, the engineering lead or manager, technical rounds (pair programming, system design), then a last call with the founders or the CEO or CTO, about three weeks in 2024 [candidate reports only]; for this job, expect the Solutions Engineering Lead and a practical exercise before that last call (inferred).
-**Study first:** [SQL](../../site/subject.html?id=sql), [Crypto: keys, custody and onchain data](../../site/subject.html?id=ind-crypto), [Warehouses: speed and cost](../../site/subject.html?id=warehouse), [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api)
+**Study first:** [SQL](../../site/subject.html?id=sql), [Crypto: keys, custody and onchain data](../../site/subject.html?id=ind-crypto), [Warehouses and Snowflake: speed, cost and sharing](../../site/subject.html?id=warehouse), [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api)
 **Biggest risk:** no report exists for a Dune go-to-market role, and onchain data, a must-have in the posting, is the gap in your CV, so a hands-on DuneSQL or datashare exercise could expose it unless you practice from Dune's docs first.
 
 ## The 15-minute version (More important)
@@ -58,7 +58,7 @@ Typical: not reported for this role. Of the two Dune reports with steps, the 202
 - Likely topics [inferred from JD]: how you split a deal with an Account Executive, how you close the loop on a data issue with Engineering, how you bring feedback to Product, and what you do when a customer asks for more than a trial covers.
 - Follow-up depth: not reported.
 - An earlier Dune solutions role (Solutions Architect, Sim IDX, removed 2025-07-21) listed technical discovery calls, quick prototypes, security and architecture reviews with customer engineers, and tracking engagements in HubSpot [14].
-- A strong answer: one piece of feedback you took to a product team, with the evidence behind it and what changed; the topic "Saying no, and feedback to the product team" covers the method.
+- A strong answer: one piece of feedback you took to a product team, with the evidence behind it and what changed; the topic "Angry customers, and saying no" covers the method.
 
 ### Founder call (More important)
 - Both Dune reports with steps end with leadership: the founders in the 2024 engineering loop [12], and the CEO or CTO in the French-language review [16] ([candidate reports only, 2 of 2]). Changed on 2026-12-23 from Less important, because a second report now shows this round. Checked on 2026-12-23 (review): the CTO is co-founder Mats Olsen, so both reports end with a founder [21]. Prepare a short "why onchain finance" answer tied to the institutional customers: banks, asset managers, regulators and government agencies (as of 2026-12-21; [1]).
@@ -106,28 +106,25 @@ Study sheet for the job family: [Solutions engineer](../../site/prepare.html?job
 In order of importance:
 - More important: [SQL](../../site/subject.html?id=sql) `sql` and [SQL follow-ups: broken queries, speed and self joins](../../site/subject.html?id=sql-more) `sql-more`: joins, groupings and window functions you can trust; DuneSQL is Trino SQL.
 - More important: [Crypto: keys, custody and onchain data](../../site/subject.html?id=ind-crypto) `ind-crypto`: working knowledge of blockchain data is a must-have: transactions, event logs and token transfers as table rows, and a DuneSQL query that stays fast.
-- More important: [Warehouses: speed and cost](../../site/subject.html?id=warehouse) `warehouse`: why a query is slow or costly in Snowflake or BigQuery, where datashares land; the same thinking as Dune's partition filters.
-- More important: [Snowflake beyond SQL: Cortex, Streamlit and data shares](../../site/subject.html?id=snowflake-more) `snowflake-more`: how a customer receives Dune's tables by share in Snowflake, BigQuery or Databricks, or as files, and what to check when a share is stale or missing rows ([1]).
+- More important: [Warehouses and Snowflake: speed, cost and sharing](../../site/subject.html?id=warehouse) `warehouse`: why a query is slow or costly in Snowflake or BigQuery, where datashares land; the same thinking as Dune's partition filters; how a customer receives Dune's tables by share in Snowflake, BigQuery or Databricks, or as files, and what to check when a share is stale or missing rows ([1]).
 - More important: [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api`: the API is one of the three delivery channels.
 - More important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`: working Python is a must-have; for a hands-on exercise.
-- More important: [Onboarding and customer success](../../site/subject.html?id=onboarding) `onboarding`: getting customers from contract to production is half the job.
-- More important: [Data quality](../../site/subject.html?id=quality) `quality`: missing-data complaints and freshness checks.
+- More important: [Keeping a customer: onboarding, accounts at risk, renewals](../../site/subject.html?id=tam-account) `tam-account`: getting customers from contract to production is half the job.
+- More important: [Data quality and event tracking](../../site/subject.html?id=quality) `quality`: missing-data complaints and freshness checks.
 - More important: [An API call fails, or is slow](../../site/subject.html?id=api-fault) `api-fault`: delivery issues to investigate with Engineering.
-- More important: [The mock demo](../../site/subject.html?id=demo) `demo`: queries, dashboards and demos that prove a use case.
+- More important: [Discovery call and mock demo](../../site/subject.html?id=discovery) `discovery`: queries, dashboards and demos that prove a use case; the first call with an institution.
 - More important: [Fintech: payments, lending, identity and insurance](../../site/subject.html?id=ind-fin) `ind-fin`: Dune's customers include banks, asset managers, trading firms and regulators; the posting names stablecoin payments, tokenized assets, trading and compliance as use cases and prefers experience with financial institutions. This has a Dune row and covers the GENIUS Act on payment stablecoins, which takes effect on January 18, 2027.
-- More important: [Written answers and ticket exercises](../../site/subject.html?id=writing) `writing`: clear writing is a must-have, coverage statements and long-form guides are duties, and its longer text now covers help articles, runbooks and READMEs.
+- More important: [Write to a customer: first reply, updates, handover](../../site/subject.html?id=reply) `reply`: clear writing is a must-have, coverage statements and long-form guides are duties, and its longer text now covers help articles, runbooks and READMEs.
 - More important: [Proof of concept, business case and questionnaires](../../site/subject.html?id=pilot) `pilot`: trials and POCs with senior SEs and Account Executives.
-- More important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: fluent AI tool use is a must-have, and the GTM team is AI first.
-- More important: [Data for AI tools, and AI-written SQL](../../site/subject.html?id=aidata) `aidata`: the posting asks you to build AI tools the GTM team uses, and Dune Agent writes DuneSQL that you will check.
-- More important: [Saying no, and feedback to the product team](../../site/subject.html?id=advise) `advise`: feedback to Product as clear, prioritized themes, which the posting names, and a customer request beyond what a trial covers.
+- More important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: fluent AI tool use is a must-have, and the GTM team is AI first; the posting asks you to build AI tools the GTM team uses, and Dune Agent writes DuneSQL that you will check.
+- More important: [Angry customers, and saying no](../../site/subject.html?id=angry) `angry`: feedback to Product as clear, prioritized themes, which the posting names, and a customer request beyond what a trial covers.
 - More important: [Google Cloud for an AWS person](../../site/subject.html?id=gcp) `gcp`: BigQuery is a datashare target the posting names; this covers Google Cloud access (projects, IAM, service accounts).
 - More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: the honest answer for Snowflake, Databricks and dbt, named in the posting and not in your CV.
 - More important: [dbt](../../site/subject.html?id=dbt) `dbt`: a nice-to-have, and Dune has a dbt connector.
 - More important: [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader`: the founder call; both Dune reports with steps end with a founder, the CEO or the CTO.
 - Less important: [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile`: when a customer's figure differs from Dune's.
-- Less important: [Discovery: what does the customer need?](../../site/subject.html?id=discovery) `discovery`: the first call with an institution.
 - Less important: [B2B SaaS: seats, usage and outcome prices](../../site/subject.html?id=ind-saas) `ind-saas`: it does not name Dune, but it explains credit and usage prices, which Dune brought to its self-serve plans in Feb 2026, and what a buyer's security and legal teams ask before signing; the posting names neither, and there are no reports either way.
-- Less important: [Tell me about yourself](../../site/subject.html?id=hire-intro) `hire-intro`: for the screening call that opens one of the two reports with steps, and for the intro call.
+- Less important: [The recruiter call: tell me about yourself](../../site/subject.html?id=recruiter) `recruiter`: for the screening call that opens one of the two reports with steps, and for the intro call.
 - Less important: [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay`: pay is not posted, so ask for the range first.
 - Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: no reports either way for this role; the posting names SQL, Python and APIs, and the two Dune reports with steps, both apparently for engineers, describe pair programming, system design and technical rounds.
 

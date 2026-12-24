@@ -313,37 +313,6 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ]
   },
   {
-    "id": "disc-11",
-    "t": "discovery",
-    "topics": [
-      "discovery"
-    ],
-    "roles": [
-      "solutions"
-    ],
-    "q": "The customer's architects and DevOps leads confirmed your product meets their required capabilities, named it their preferred option, and a staff engineer is advocating for it. Then the deal is lost because the budget was frozen. How should the solutions engineer record the technical result?",
-    "o": [
-      "As a technical loss, because the deal was lost",
-      "As a technical win: the technical team validated fit and preference, and the loss was not technical",
-      "As no result: a technical win only counts when the deal closes, and this deal was lost before a contract was signed",
-      "As a technical win only if the economic buyer also signed off"
-    ],
-    "a": [
-      1
-    ],
-    "e": "GitLab defines a technical win as the customer's technical stakeholders validating fit, gaining confidence, choosing the product as preferred, having risks addressed, and a technical champion emerging. It states that a technical win is not the financial close, and a deal can be lost on budget or organizational changes after one.",
-    "w": [
-      "Losing the deal on budget says nothing about whether the technical team validated the product.",
-      "",
-      "GitLab says explicitly that a technical win and the commercial close are separate.",
-      "Economic buyer sign-off is part of the commercial close, not the technical win."
-    ],
-    "s": "https://handbook.gitlab.com/handbook/solutions-architects/processes/technical-win/",
-    "from": [
-      "solutions-prep:disc-11"
-    ]
-  },
-  {
     "id": "disc-12",
     "t": "discovery",
     "topics": [

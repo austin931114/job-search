@@ -17,7 +17,7 @@ window.CARD["machinify-migration-discovery-analyst"] = {
  "first": [
   "recruiter",
   "discovery",
-  "writing",
+  "reply",
   "legacy-move"
  ],
  "short": [
@@ -94,7 +94,7 @@ window.CARD["machinify-migration-discovery-analyst"] = {
   {
    "tier": "more",
    "ids": [
-    "writing"
+    "reply"
    ],
    "why": "structured requirements and templates."
   },
@@ -129,14 +129,14 @@ window.CARD["machinify-migration-discovery-analyst"] = {
   {
    "tier": "more",
    "ids": [
-    "onboarding"
+    "tam-account"
    ],
    "why": "training and go-live."
   },
   {
    "tier": "more",
    "ids": [
-    "advise"
+    "angry"
    ],
    "why": "feature requests to Product with evidence."
   },
@@ -247,13 +247,6 @@ window.CARD["machinify-migration-discovery-analyst"] = {
     "stories",
     "why",
     "questions"
-   ],
-   "why": "."
-  },
-  {
-   "tier": "less",
-   "ids": [
-    "hire-fit"
    ],
    "why": "your titles were in engineering, not analyst roles."
   },

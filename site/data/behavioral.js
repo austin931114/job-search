@@ -4674,7 +4674,7 @@ window.BEHAVIORAL = {
    "theme": "Government contract experience",
    "emp": [],
    "values": [],
-   "tip": "**Less important.** More important for federal contractor jobs; a vendor list of Peraton questions has it. If you have not worked on a government contract, say so in the first sentence. Then show the parts of your work that carry over: a written scope and deliverables, status reported on a schedule, records that someone audits, and security or compliance rules. Then say what you have learned about how federal contracts work, naming only what you can explain. The topic Vendors, contracts and buying has the basics. Write the parts as short notes in the boxes, in order. The automatic checks are made for 2-minute stories, so treat them only as a rough guide here.",
+   "tip": "**Less important.** More important for federal contractor jobs; a vendor list of Peraton questions has it. If you have not worked on a government contract, say so in the first sentence. Then show the parts of your work that carry over: a written scope and deliverables, status reported on a schedule, records that someone audits, and security or compliance rules. Then say what you have learned about how federal contracts work, naming only what you can explain. The topic \"Vendors and buying: sourcing, bids, contracts and negotiation\" has the basics. Write the parts as short notes in the boxes, in order. The automatic checks are made for 2-minute stories, so treat them only as a rough guide here.",
    "look": [
     "An honest first sentence: what you have done, and what you have not.",
     "Work that carries over: a written scope and deliverables, status on a schedule, records someone audits, security or compliance rules.",

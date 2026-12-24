@@ -308,7 +308,6 @@ window.INTERVIEW = window.INTERVIEW || {};
       hogan2007: { g: DATA, t: "Hogan, Barrett and Hogan (2007): personality faking on a retest by real applicants", u: PUB + "17845085/" },
       landers2011: { g: DATA, t: "Landers, Sackett and Tuzinski (2011): more extreme answers among internal applicants after a coaching rumor", u: PUB + "20718510/" },
       liff: { g: DATA, t: "Liff and others: psychometric properties of HireVue's automated competency scores (PDF)", u: "https://www.fisherphillips.com/a/web/5pa7UFPYmcygooLJEwwDgW/88Pn9s/psychometric-properties-of-automated-video-interview-competency-assessments.pdf" },
-      greenhouse26: { g: DATA, t: "Greenhouse: 2026 candidate AI interview report", u: "https://www.greenhouse.com/blog/2026-candidate-ai-interview-report" },
       karat_trends: { g: DATA, t: "Karat: engineering interview trends 2026", u: "https://karat.com/engineering-interview-trends-2026/" },
       iio: { g: DATA, t: "interviewing.io: how hard is it to cheat with ChatGPT in technical interviews?", u: "https://interviewing.io/blog/how-hard-is-it-to-cheat-with-chatgpt-in-technical-interviews" },
       talogy: { g: DATA, t: "Talogy: research on generative AI in assessments", u: "https://talogy.com/en/why-talogy/news-press/talogy-finds-trust-disconnect-in-genai-research/" },
@@ -356,7 +355,27 @@ window.INTERVIEW = window.INTERVIEW || {};
       fortune_gs: { g: PREP, t: "Fortune: Goldman Sachs bans AI in its HireVue interviews (2025-06-11)", u: "https://fortune.com/2025/06/11/goldman-sachs-students-ai-chatgpt-interviews-amazon-anthropic/" },
       entrepreneur: { g: PREP, t: "Entrepreneur: Google and McKinsey bring back in-person interviews", u: "https://www.entrepreneur.com/business-news/google-mckinsey-reintroduce-in-person-interviews-due-to-ai/496041" },
       heise: { g: PREP, t: "heise: Cisco adds in-person interviews", u: "https://www.heise.de/en/news/Cheating-with-AI-US-companies-return-to-face-to-face-interviews-10530833.html" },
-      cappfinity: { g: PREP, t: "PR Newswire: Cappfinity's platform for assessing and developing leaders (2026-07-14)", u: "https://www.prnewswire.com/apac/news-releases/cappfinity-announces-launch-of-new-leadership-contribution-platform-302824236.html" }
+      cappfinity: { g: PREP, t: "PR Newswire: Cappfinity's platform for assessing and developing leaders (2026-07-14)", u: "https://www.prnewswire.com/apac/news-releases/cappfinity-announces-launch-of-new-leadership-contribution-platform-302824236.html" },
+      "e-rh": { t: "Red Hat: AI rules for job candidates", u: "https://www.redhat.com/en/jobs/ai-usage-guidelines" },
+      "e-cnbc": { t: "CNBC: AI cheating in job interviews, March 2025", u: "https://www.cnbc.com/2025/03/09/google-ai-interview-coder-cheat.html" },
+      "e-atoz": { g: "Employers' own postings and hiring pages", t: "Amazon: assessments", u: "https://atoz.amazon/en-us/jobs/hiring-process/assessments" },
+      anth_ai: { t: "Anthropic: guidance on candidates' use of AI", u: "https://www.anthropic.com/candidate-ai-guidance" },
+      google: { t: "Google: how we hire", u: "https://www.google.com/about/careers/applications/how-we-hire/" },
+      ac_pal: { g: "Prep sites and the press", t: "Aced: Palantir FDE guide", u: "https://www.aced.io/guides/palantir-forward-deployed-engineer-interview" },
+      c_mstw2: { g: "Candidate reports, including our own", t: "Microsoft Taiwan: short reports on several jobs, one of them technical support engineer in November 2023 (interview.tw, 2024, in Chinese)", u: "https://interview.tw/insights/article/ff887f7e-b997-4e79-8a10-71e12c95a4e2" },
+      openai: { t: "OpenAI: interview guide", u: "https://openai.com/interview-guide/" },
+      ac_stripe: { g: "Prep sites and the press", t: "Aced: Stripe FDE guide", u: "https://www.aced.io/guides/stripe-forward-deployed-engineer-interview" },
+      provectus: { g: "Employers' own postings and hiring pages", t: "Provectus: forward deployed posting that prints its steps (December 2026)", u: "https://jobs.lever.co/provectus/5c0f91d1-9a44-49db-a3a8-248bb0522074" },
+      workos: { g: "Candidate reports, including our own", t: "WorkOS: solutions engineer live interview", u: "https://github.com/workos/se-live-interview" },
+      algolia: { g: "Candidate reports, including our own", t: "Algolia: solutions engineer assignment and next steps", u: "https://github.com/algolia/solutions-hiring-assignment" },
+      clicks: { t: "Clicks Health: forward deployed strategist posting that prints its steps", u: "https://www.ycombinator.com/companies/clicks-health/jobs/YsqWAXA-forward-deployed-strategist" },
+      sierra: { t: "Sierra: the AI-native interview", u: "https://sierra.ai/blog/the-ai-native-interview" },
+      e_ph: { t: "PostHog handbook: Technical Support Engineer hiring", u: "https://posthog.com/handbook/people/hiring-process/support-hiring" },
+      elastic_hire: { g: "Employers' own postings and hiring pages", t: "Elastic: how we hire", u: "https://www.elastic.co/careers/how-we-hire" },
+      lumana: { g: "Employers' own postings and hiring pages", t: "Lumana: GTM engineer posting with its rule on AI in interviews (December 2026)", u: "https://jobs.ashbyhq.com/lumana/4a239c10-63e0-4fb7-8587-dbf13081d59c" },
+      matic: { g: "Candidate reports, including our own", t: "Matic: solution architect work sample, with its grading list", u: "https://github.com/Matic-Tribe-AB/matic-take-home-assignment" },
+      cassi: { g: "Candidate reports, including our own", t: "Cassi: forward deployed exercise in a broken connector, with its grading list", u: "https://github.com/cassi-home/pawtrack-integration-challenge" },
+      loudoun_post: { g: "Laws and government hiring rules", t: "Loudoun County: a posting with its rules for the application", u: "https://www.governmentjobs.com/careers/loudoun/jobs/newprint/5583384" }
     }
   };
 })();

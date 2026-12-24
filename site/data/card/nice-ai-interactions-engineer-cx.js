@@ -104,14 +104,7 @@ window.CARD["nice-ai-interactions-engineer-cx"] = {
    "ids": [
     "discovery"
    ],
-   "why": "design workshops and turning business goals into solutions are named."
-  },
-  {
-   "tier": "more",
-   "ids": [
-    "demo"
-   ],
-   "why": "a design exercise or presentation is likely."
+   "why": "design workshops and turning business goals into solutions are named; a design exercise or presentation is likely."
   },
   {
    "tier": "more",
@@ -123,7 +116,7 @@ window.CARD["nice-ai-interactions-engineer-cx"] = {
   {
    "tier": "more",
    "ids": [
-    "onboarding"
+    "tam-account"
    ],
    "why": "customer and partner onboarding is named."
   },
@@ -151,7 +144,7 @@ window.CARD["nice-ai-interactions-engineer-cx"] = {
   {
    "tier": "less",
    "ids": [
-    "writing"
+    "reply"
    ],
    "why": "dialog scripts and prompts are written work."
   },
@@ -208,7 +201,7 @@ window.CARD["nice-ai-interactions-engineer-cx"] = {
   {
    "tier": "less",
    "ids": [
-    "hire-fit"
+    "why"
    ],
    "why": "no conversation designer title (report 065)."
   }

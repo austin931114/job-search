@@ -1,0 +1,9 @@
+flowchart TD
+  accTitle: Exact search or HNSW?
+  accDescr: For a few thousand vectors, exact search compares every one and is always right. For millions, HNSW makes long jumps in its top layers and short steps at the bottom. It is fast but approximate, so measure its recall.
+  q([Question as a vector]) --> n{{How many vectors?}}
+  n -->|a few thousand| e[Exact: compare<br/>with every one]
+  e --> r[Always right]:::good
+  n -->|millions| t[HNSW, top layers:<br/>long jumps]
+  t --> b[Bottom layer:<br/>short steps]
+  b --> m[Approximate:<br/>measure recall]:::key

@@ -1334,7 +1334,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "id": "nd-40",
     "t": "netdeep",
     "topics": [
-      "netdeep"
+      "netdeep",
+      "cicd"
     ],
     "roles": [
       "support"
@@ -1352,7 +1353,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "When all events are skipped, the instance never started the work. The agent on the instance asks CodeDeploy for work, over HTTPS on port 443. In a private subnet it needs a way out: a NAT gateway or VPC endpoints. A wrong clock on the instance also breaks it, with the message `Signature expired`.",
+    "e": "When all events are skipped, the instance never started the work. The agent on the instance asks CodeDeploy for work, over HTTPS on port 443. In a private subnet it needs a way out: a NAT gateway or VPC endpoints. A wrong clock on the instance also breaks it, with the message `Signature expired`. Check the agent with `sudo systemctl status codedeploy-agent`, and read its log.",
     "w": [
       "",
       "A script error fails at one event. Here no event started.",
@@ -1361,7 +1362,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "s": "https://docs.aws.amazon.com/codedeploy/latest/userguide/troubleshooting-deployments.html#troubleshooting-skipped-lifecycle-events",
     "from": [
-      "support-interview:nd-40"
+      "support-interview:nd-40",
+      "support-deploy:cicd-02"
     ]
   },
   {
@@ -1977,40 +1979,6 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ]
   },
   {
-    "id": "nd-59",
-    "t": "netdeep",
-    "topics": [
-      "netdeep"
-    ],
-    "roles": [
-      "support"
-    ],
-    "imp": {
-      "support": "more"
-    },
-    "q": "A POST with a JSON body gets the answer `415`. The same call works in another tool. Which part of the request do you compare first?",
-    "o": [
-      "The header `Content-Type`",
-      "The header `Host`",
-      "The path in the request line",
-      "The port on the side of the client"
-    ],
-    "a": [
-      0
-    ],
-    "e": "An HTTP request has a request line, headers and an empty line, and often a body. `Content-Type` tells the server how to read the body, and 415 means that the server does not accept this type. A typical case: `curl -d` calls its data a web form, so JSON needs the extra header `Content-Type: application/json`.",
-    "w": [
-      "",
-      "A wrong host leads you to another site. You would see a 404 or a strange page.",
-      "A wrong path normally gives a 404. API Gateway can give a 403 for it.",
-      "The system picks it by chance for each connection. The server does not care."
-    ],
-    "s": "https://www.rfc-editor.org/rfc/rfc9110.html#section-15.5.16",
-    "from": [
-      "support-interview:nd-59"
-    ]
-  },
-  {
     "id": "nd-60",
     "t": "netdeep",
     "topics": [
@@ -2076,40 +2044,6 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://docs.docker.com/engine/network/port-publishing/",
     "from": [
       "support-interview:nd-61"
-    ]
-  },
-  {
-    "id": "nd-62",
-    "t": "netdeep",
-    "topics": [
-      "netdeep"
-    ],
-    "roles": [
-      "support"
-    ],
-    "imp": {
-      "support": "more"
-    },
-    "q": "On one Linux laptop, www.example.com leads to an old server, even after a restart. All other laptops are fine. `dig www.example.com @DNS-SERVER` asks the DNS server of the office directly and shows the new address. Where does the old address most likely come from?",
-    "o": [
-      "From the hosts file of this laptop",
-      "From the DNS server of the office",
-      "From a long TTL of the DNS record",
-      "From the route table of the laptop"
-    ],
-    "a": [
-      0
-    ],
-    "e": "Programs can read the hosts file before they ask DNS. `dig` with an `@` asks only that DNS server. So the two can disagree. `getent ahosts www.example.com` shows what programs on this laptop really use.",
-    "w": [
-      "",
-      "`dig` asked exactly this server and got the new address.",
-      "The other laptops would see the old address too, and `dig` would show it.",
-      "Routes decide on the way to an address. They do not turn a name into an address."
-    ],
-    "s": "https://man7.org/linux/man-pages/man5/hosts.5.html",
-    "from": [
-      "support-interview:nd-62"
     ]
   },
   {
@@ -2555,40 +2489,6 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ]
   },
   {
-    "id": "nd-76",
-    "t": "netdeep",
-    "topics": [
-      "netdeep"
-    ],
-    "roles": [
-      "support"
-    ],
-    "imp": {
-      "support": "more"
-    },
-    "q": "Which of these works at layer 7, so that it can choose a server by the address in the web request?",
-    "o": [
-      "An Application Load Balancer",
-      "A switch with several VLANs",
-      "A router between two networks",
-      "A Network Load Balancer"
-    ],
-    "a": [
-      0
-    ],
-    "e": "The layers are most useful as a way to look for a fault from the bottom up: is there a link, an address, a route, an open port, a TLS connection, an HTTP answer? Name the first layer that fails, and you know which tool and which team you need.",
-    "w": [
-      "",
-      "It works at layer 2, with MAC addresses.",
-      "It works at layer 3, with IP addresses.",
-      "It works at layer 4, with IP addresses and ports. It doesn't read the web request."
-    ],
-    "s": "https://aws.amazon.com/elasticloadbalancing/features/",
-    "from": [
-      "support-reports:nd-76"
-    ]
-  },
-  {
     "id": "nd-77",
     "t": "netdeep",
     "topics": [
@@ -2654,40 +2554,6 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://www.rfc-editor.org/rfc/rfc7766.html",
     "from": [
       "support-reports:nd-78"
-    ]
-  },
-  {
-    "id": "nd-79",
-    "t": "netdeep",
-    "topics": [
-      "netdeep"
-    ],
-    "roles": [
-      "support"
-    ],
-    "imp": {
-      "support": "more"
-    },
-    "q": "On one Linux server, every new connection to a name takes 5 seconds longer than on the others. After that it's fast. `/etc/resolv.conf` lists two DNS servers. What do you check?",
-    "o": [
-      "Whether the first DNS server in the list answers",
-      "Whether the website is slow",
-      "Whether the disk is full",
-      "Whether the certificate of the website is still valid"
-    ],
-    "a": [
-      0
-    ],
-    "e": "Linux asks the first server, waits 5 seconds by default, and then asks the second one. So everything works, only late. Test each one with `dig @ADDRESS example.com`, and remove or replace the dead one. A delay with a round number is nearly always a timeout.",
-    "w": [
-      "",
-      "The other servers reach the same website quickly.",
-      "That gives an error, not an even 5 seconds.",
-      "A bad certificate fails. It doesn't wait."
-    ],
-    "s": "https://man7.org/linux/man-pages/man5/resolv.conf.5.html",
-    "from": [
-      "support-reports:nd-79"
     ]
   },
   {

@@ -1,0 +1,9 @@
+flowchart TD
+  accTitle: b = a, shallow copy or deep copy: what is shared?
+  accDescr: With b = a, both names point to the same outer list. A shallow copy is a new outer list that points to the same inner list, so a change there shows up in both. A deep copy has its own inner list.
+  n(["b = a"]) -->|second name| o[Old outer list]
+  s([Shallow copy]) --> s1[New outer list]
+  d([Deep copy]) --> d1[New outer list]
+  o --> i[Same inner list]:::key
+  s1 --> i
+  d1 --> j[New inner list]

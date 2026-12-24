@@ -176,21 +176,20 @@ window.CARD["coinbase-data-analytics-engineer"] = {
   {
    "tier": "more",
    "ids": [
-    "hire-manager"
+    "why"
    ],
    "why": "a 2025 data scientist loop had a hiring manager round on data that changed a decision, poor data quality and unclear requests, and a late-2026 engineering onsite had one too. Added on 2026-12-23 (review)."
   },
   {
    "tier": "more",
    "ids": [
-    "aidata"
+    "ai-tools"
    ],
    "why": "a Manager modeling round asked for tables that LLMs can query."
   },
   {
    "tier": "more",
    "ids": [
-    "ai-tools",
     "code-ai"
    ],
    "why": "responsible generative AI with human oversight is required; the AI questions and the AI-assisted round."
@@ -207,7 +206,7 @@ window.CARD["coinbase-data-analytics-engineer"] = {
    "ids": [
     "looker"
    ],
-   "why": "Looker and Tableau are named; you prepare the datasets behind them."
+   "why": "Looker and Tableau are named; you prepare the datasets behind them; Hex, one of the three BI tools the posting names: where its data, shared logic and cost live. Low priority."
   },
   {
    "tier": "more",
@@ -313,13 +312,6 @@ window.CARD["coinbase-data-analytics-engineer"] = {
     "bizcase"
    ],
    "why": "the BTC volatility case and the revenue drop theme are data scientist cases; the posting names none."
-  },
-  {
-   "tier": "less",
-   "ids": [
-    "bi-other"
-   ],
-   "why": "Hex, one of the three BI tools the posting names: where its data, shared logic and cost live. Low priority."
   },
   {
    "tier": "less",

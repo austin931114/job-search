@@ -105,40 +105,6 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ]
   },
   {
-    "id": "bd-04",
-    "t": "bigdata",
-    "topics": [
-      "bigdata"
-    ],
-    "roles": [
-      "support"
-    ],
-    "imp": {
-      "support": "more"
-    },
-    "q": "A Spark job on EMR fails with \"Container killed by YARN for exceeding memory limits\". Which change usually helps?",
-    "o": [
-      "Raise executor memory or memory overhead",
-      "Lower the HDFS replication factor to free memory on the nodes",
-      "Turn off speculative execution, so tasks do not run twice",
-      "Delete old cluster logs to free space on the nodes"
-    ],
-    "a": [
-      0
-    ],
-    "e": "YARN gives each container a memory limit, the executor heap plus its overhead, and kills the container when its process goes over it. Give executors more memory or overhead (`spark.executor.memory`, `spark.executor.memoryOverhead`), use fewer cores per executor, or split the work into more partitions so each task holds less data.",
-    "w": [
-      "",
-      "Replication sets how many copies HDFS keeps on disk. It does not change executor memory.",
-      "Speculation reruns slow tasks. The rerun needs the same memory and is killed the same way.",
-      "Logs sit on disk and in S3. Deleting them frees no executor memory and removes the evidence."
-    ],
-    "s": "https://repost.aws/knowledge-center/emr-spark-yarn-memory-limit",
-    "from": [
-      "aws-support-prep:bd-04"
-    ]
-  },
-  {
     "id": "bd-19",
     "t": "bigdata",
     "topics": [

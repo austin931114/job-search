@@ -15,7 +15,7 @@ window.CARD["micron-industrial-engineer-new-college-grad"] = {
  "line": "a recruiter screen, an online assessment (reported in 2 Micron IE reports; platform not confirmed), a manager round, then a team panel or a director round; about 4 weeks to an offer in one Manassas report (candidate reports only; none for this title).",
  "risk": "Micron publishes no graduation window for new college grad roles, so the recruiter may decide that your graduation date and work years put you outside the program.",
  "first": [
-  "hire-fit",
+  "why",
   "ie",
   "tests"
  ],
@@ -79,7 +79,7 @@ window.CARD["micron-industrial-engineer-new-college-grad"] = {
   {
    "tier": "more",
    "ids": [
-    "hire-fit"
+    "why"
    ],
    "why": "the eligibility gate; a new college grad job with work years behind you can bring \"overqualified\", and the recruiter's answer can end the application."
   },
@@ -88,7 +88,7 @@ window.CARD["micron-industrial-engineer-new-college-grad"] = {
    "ids": [
     "ie"
    ],
-   "why": "the core of every technical round; the posting names cycle time, throughput, utilization and dispatching."
+   "why": "the core of every technical round; the posting names cycle time, throughput, utilization and dispatching; shifts, cleanroom pace and how a fab runs come up at Manassas."
   },
   {
    "tier": "more",
@@ -110,13 +110,6 @@ window.CARD["micron-industrial-engineer-new-college-grad"] = {
     "sql"
    ],
    "why": "a minimum qualification."
-  },
-  {
-   "tier": "more",
-   "ids": [
-    "fab"
-   ],
-   "why": "shifts, cleanroom pace and how a fab runs come up at Manassas."
   },
   {
    "tier": "more",

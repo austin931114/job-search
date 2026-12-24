@@ -131,7 +131,7 @@ window.CARD["freestar-data-support-engineer"] = {
   {
    "tier": "more",
    "ids": [
-    "writing",
+    "reply",
     "explain"
    ],
    "why": "root cause write-ups for non-technical readers."
@@ -155,9 +155,9 @@ window.CARD["freestar-data-support-engineer"] = {
   {
    "tier": "more",
    "ids": [
-    "adtech"
+    "ind-ad"
    ],
-   "why": "the posting names ad tech, and every ticket is about ad revenue."
+   "why": "the posting names ad tech, and every ticket is about ad revenue; for \"why Freestar\": who keeps how much of an ad dollar, the Google case and the Stagwell deal."
   },
   {
    "tier": "more",
@@ -189,13 +189,6 @@ window.CARD["freestar-data-support-engineer"] = {
     "questions"
    ],
    "why": "; no reports either way."
-  },
-  {
-   "tier": "less",
-   "ids": [
-    "ind-ad"
-   ],
-   "why": "for \"why Freestar\": who keeps how much of an ad dollar, the Google case and the Stagwell deal."
   },
   {
    "tier": "less",

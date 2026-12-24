@@ -345,7 +345,8 @@
           "**Spark**: `partitionBy` makes one directory per value and has limited use for columns with many values. `bucketBy` uses a fixed number of buckets and works only on tables saved with `saveAsTable`. [[spark_bucket]] Storage Partition Join extends the bucket join idea to tables such as Iceberg's. [[spark_tune]]",
           "**Count the parts**: two years of daily partitions is 730. By day and by 500 cities it would be 365,000, mostly tiny.",
           "**Hash partitioning** spreads rows by a hash of a key, so each part gets about the same share. It spreads load; it does not help a date filter."
-        ]
+        ],
+        "**Liquid clustering** (`CLUSTER BY`) takes the place of partitions and of `ZORDER` on Databricks. You cannot combine it with them."
       ],
       breaks: [
         "Partitioning by a column with thousands of values, which makes huge numbers of tiny files.",
@@ -398,7 +399,8 @@
         "Closing the old row and inserting the new one in separate transactions, so a failure leaves a customer with no current row.",
         "Facts that hold only the natural key, so every query needs a date-range join.",
         "Rebuilding the whole dimension from today's extract, which throws away all history.",
-        "Leaving a fact's key empty when its customer has not arrived, which drops the fact from inner joins, so totals fall and nobody notices."
+        "Leaving a fact's key empty when its customer has not arrived, which drops the fact from inner joins, so totals fall and nobody notices.",
+        "Loading every fact with the row where `is_current` is true. That works for facts that arrive on time, but a late fact gets the wrong version. Match the date of the event to the start and end dates."
       ],
       checks: [
         "**Natural key**: the source's id (customer_id). **Surrogate key**: the warehouse's id for one version.",

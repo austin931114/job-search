@@ -54,7 +54,7 @@ check('deep dives come only when every important subject fits as a quick review'
 const pm = SP.build({ job: 'pm', kind: 'tech', time: '2d' });
 check('a plan with time to spare gives new subjects deep dives', deepIn(pm).length > 0 && full(pm) === pm.more.length, deepIn(pm).length + ' of ' + pm.more.length);
 check('a plan with no time to spare reviews quickly (Amazon, 2 days)', !deepIn(d2).length && full(d2) === full(q2), deepIn(d2).join(' '));
-check('a deep dive of a subject takes its full reading time', SP.pieces('deploy', 'support', 'deep').reduce((a, x) => a + x.learn, 0) >= M.picks('deploy').more - 1);
+check('a deep dive of a subject takes its full reading time', SP.pieces('release', 'support', 'deep').reduce((a, x) => a + x.learn, 0) >= M.picks('release').more - 1);
 // One tap changes the mode of one subject in this plan only.
 SP.setMode(Object.assign({ time: '2d' }, job), id0, 'deep');
 let again = SP.build(Object.assign({ time: '2d' }, job));

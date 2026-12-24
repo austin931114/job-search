@@ -31,7 +31,8 @@
           ["$32", "10,000", "$320,000", "$50,000"]
         ] },
         "Profit is (price - $9) x lamps - $180,000. The most revenue is at $20, the most profit at $24.",
-        "**Numbers heard, not seen.** One candidate reported a Capital One profit case read aloud, with many numbers and nothing on screen. [[aced-cap-ba]] Capital One's own page says the interviewer looks for \"thinking out loud, asking clarifying questions and staying organized\". Write a four-line table as you listen: price, variable cost, fixed cost, volume. [[cap-ba]]"
+        "**Numbers heard, not seen.** One candidate reported a Capital One profit case read aloud, with many numbers and nothing on screen. [[aced-cap-ba]] Capital One's own page says the interviewer looks for \"thinking out loud, asking clarifying questions and staying organized\". Write a four-line table as you listen: price, variable cost, fixed cost, volume. [[cap-ba]]",
+        "**Percentages in your head.** 1.5% of $12,000 is 1% plus half of it: $120 + $60 = $180. 0.13% of $50 million is $65,000. Rates of groups do not average: 90 of 100 and 100 of 400 are 190 of 500, which is 38%, not 57.5%."
       ],
       breaks: [
         "**Dividing the fixed cost by the price.** Divide by the margin. $180,000 / $24 gives 7,500, far too few.",
@@ -218,8 +219,8 @@
       ],
       q: "A streaming service can renew a series for $8 million, which brings $10 million of value, or start a new series for $6 million: a 40% chance of a hit worth $20 million, otherwise $3 million. Which would you pick?",
       a: "Let me put both on the same footing, expected profit. Renewing costs 8 and brings 10 for sure, so it makes $2 million. The new series costs 6. It brings 20 with a 40% chance and 3 with a 60% chance, which is an expected 8 plus 1.8, so 9.8. Minus the cost, that is $3.8 million. So on expected value the new series wins by $1.8 million. But it is much riskier: 60% of the time it brings only 3 against a cost of 6, a $3 million loss. So I would ask two things. First, where the 40% comes from, because the new series ties with the renewal at about a 29% hit chance, so the estimate matters. Second, whether the company can take a loss on one show. A service with many shows can, and should take the better bet. If this is its only big show this year, I would renew.",
-      short: "On expected profit, the new series: 0.4 times 20 plus 0.6 times 3 is 9.8, minus 6 is $3.8 million, against $2 million for renewing. But 60% of the time it loses $3 million, and it ties at about a 29% hit chance. So a service with many shows should take it, but if this is its only big show this year, I would renew.",
-      points: ["**Same footing.** Compare expected profit, value minus cost, for both options.", "**Renew.** $10 million minus $8 million is $2 million for sure.", "**New series.** 0.4 x 20 + 0.6 x 3 = 9.8, minus 6, is $3.8 million.", "**Name the risk.** 60% of the time it loses $3 million, and it ties at about a 29% hit chance.", "**Fit the owner.** A service with many shows takes the bet; with one big show this year, renew."],
+      short: "I'd first ask what a flop still brings in. Say $3 million. Then the new series is worth 0.4 times 20 plus 0.6 times 3, which is 9.8, minus the 6 it costs: $3.8 million, against $2 million for renewing. But 60 percent of the time it loses 3 million. So a service with many shows should take it. If a flop brings in nothing, the two are equal, and I'd renew.",
+      points: ["**Ask for the missing number.** What does a flop bring in?", "**Expected profit.** 0.4 times 20 plus 0.6 times 3, minus 6, is $3.8 million.", "**Compare.** $2 million for sure if they renew.", "**Risk.** 60 percent of the time the new series loses $3 million.", "**Break-even.** With $3 million from a flop, the two tie at a hit chance of about 29 percent."],
       basis: "know",
       next: [
         { q: "How sure must we be of a hit for the new series to tie?", a: "p x 20 + (1 - p) x 3 - 6 = 2 gives 17p = 5, so p is about 29% (worked out)." },
@@ -317,7 +318,8 @@
         { q: "Visits fall 10%. What happens to profit?", a: "Revenue falls $7.5 million and cost of sales only $0.8 million, so operating profit falls from $15 million to $8.3 million, about 45%." },
         { q: "Which line would you grow first?", a: "Spending in the park: here it keeps 60% as gross profit and needs no new rides. $2 more per visit adds $1.2 million of gross profit (worked out)." },
         { q: "What is the gross margin here?", a: "Gross profit divided by revenue: 67 / 75, about 89%. A park's gross margin is high because most of its costs sit below gross profit, in operating expenses." },
-        { q: "Should the park sell more season passes?", a: "A $150 pass sold to someone who would have come twice anyway ($140 in single tickets) brings $10 more. One sold to someone who would have come five times ($350) loses $200. Passes pay when they bring extra visits, and the spending on those visits." }
+        { q: "Should the park sell more season passes?", a: "A $150 pass sold to someone who would have come twice anyway ($140 in single tickets) brings $10 more. One sold to someone who would have come five times ($350) loses $200. Passes pay when they bring extra visits, and the spending on those visits." },
+        { q: "Which three numbers show that a company is healthy?", a: "One each for growth, quality and profit, and I define each. For a lender: the loan volume against the same period last year, the share of loans that are 30 or more days late, and the revenue for each loan after losses and the cost of funding. I compare late loans at the same age, because older loans had more time to go bad." }
       ],
       s: "sec-fs aced-cap-ds pc-cap-ab" },
 

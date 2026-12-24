@@ -220,9 +220,8 @@ window.CARD["telnyx-forward-deployed-engineer-gtm-revops"] = {
   {
    "tier": "less",
    "ids": [
-    "hire-fit",
-    "hire-auth",
     "why",
+    "hire-auth",
     "questions"
    ],
    "why": "."

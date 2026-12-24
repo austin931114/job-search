@@ -151,7 +151,10 @@ window.INTERVIEW = window.INTERVIEW || {};
       qb4_nora: { g: PREP, t: "Nora, a prep vendor: Clay GTM engineer interview guide (July 2026)", u: "https://interview.norahq.com/interview-guides/clay-gtm-engineer-interview-guide-2026" },
       qb4_hs_community: { g: PREP, t: "HubSpot Community: people who hire for RevOps teams describe their process, one with a dashboard task in a sandbox (posts 2022 to 2024; that one June 2024)", u: "https://community.hubspot.com/t/how-do-you-hire-new-revenue-operations-team-members/51714" },
       qb4_prepfully: { g: PREP, t: "Prepfully, a prep site: solutions architect questions, one on Salesforce governor limits (August 2026)", u: "https://prepfully.com/interview-questions/r/solutions-architect" },
-      varicent: { g: PREP, t: "Varicent, a seller of sales pay software: sales compensation terms", u: "https://www.varicent.com/blog/sales-comp-terms" }
+      varicent: { g: PREP, t: "Varicent, a seller of sales pay software: sales compensation terms", u: "https://www.varicent.com/blog/sales-comp-terms" },
+      "s21-cisco-reports-fourth-quarter-and-fiscal-year": { t: "Cisco: Fiscal 2026 fourth quarter results", u: "https://s21.q4cdn.com/812015656/files/doc_news/CISCO-REPORTS-FOURTH-QUARTER-AND-FISCAL-YEAR-2026-EARNINGS-2026.pdf" },
+      "a16z-16-startup-metrics": { t: "a16z: 16 startup metrics (bookings, revenue, ARR)", u: "https://a16z.com/16-startup-metrics/" },
+      "help-articleview": { g: "How the tools and the government data work", t: "Salesforce: report formats", u: "https://help.salesforce.com/s/articleView?id=analytics.reports_changing_format.htm&type=5" }
     }
   };
 })();

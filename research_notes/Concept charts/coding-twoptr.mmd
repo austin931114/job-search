@@ -1,0 +1,9 @@
+flowchart TD
+  accTitle: Two lines that hold the most water
+  accDescr: Start with the first and the last line. Record the area, distance times the shorter height, then move the pointer at the shorter line inward. Repeat until the pointers meet. The best area is the answer.
+  s([First and last line]) --> r[Area: distance times<br/>shorter height]
+  r --> b[Keep the best area]
+  b --> m[Move the shorter<br/>line inward]:::key
+  m --> q{{Pointers met?}}
+  q -->|no| r
+  q -->|yes| d[Return the best]:::good

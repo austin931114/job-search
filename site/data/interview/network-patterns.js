@@ -18,7 +18,7 @@
           imp: "more",
           q: "A route table change reached only some of the subnets. What state is the network in, and how do you recover?",
           a: "Each subnet uses exactly one route table. So the network is now split in two. The changed subnets take the new path, and the others still take the old one. Two instances with the same security group behave differently, only because of their subnet. First I list every subnet with the route table it really uses. A subnet without its own table falls back to the main route table. So if somebody changed the main one, all of those subnets moved with it, and the others did not. Then I ask who is affected. If production is hurt, I put the old route table back. That is one quick change, and it is easy to undo. If not, I finish the change one subnet at a time and test after each one. I have not run a large AWS network in production. At Volvo Cars I worked with Azure Kubernetes. The same question helps there: which rules does this workload really get?",
-          basis: "bridge",
+          basis: "know",
           c: ["aws ec2 describe-route-tables --filters Name=vpc-id,Values=VPC_ID"],
           s: "vpc-subnet-route-tables vpc-workwithroutetables"
         },
@@ -36,7 +36,7 @@
           imp: "more",
           q: "A script replaces the rules of a network ACL and stops halfway. The whole subnet goes silent. Why?",
           a: "A network ACL ends with a rule that denies everything else. If the script removed the old rules and did not add the new ones, only that last rule is left. So the subnet is closed in both directions. It hits at once, also for open connections, because a network ACL does not remember them. AWS describes one way to get there. If you delete rules and add new ones at the same time, the new ones may go over the quota. Then the old ones are removed, and the new ones are not added. The default quota is 20 rules for each direction. To recover fast, I link the subnet to a network ACL with known good rules. The security groups still protect the instances. Then I rebuild the rules in peace and test them on one subnet. I have not had this case myself. At Volvo Cars I worked with Azure Kubernetes. There too, I would ask first which rule allows this traffic.",
-          basis: "bridge",
+          basis: "know",
           c: ["aws ec2 describe-network-acls --filters Name=association.subnet-id,Values=subnet-0abc"],
           s: "vpc-nacl-rules vpc-vpc-network-acls vpc-amazon-vpc-limits ec2-security-group-connection-tracking"
         },
@@ -45,7 +45,7 @@
           imp: "more",
           q: "A peering connection is active, but only one side added its route. What do users see, and why?",
           a: "They see timeouts, not \"refused\". From the side that has the route, the request arrives, but the reply has no way back. From the other side, the request never gets there. \"Active\" only means that both owners agreed to the link. Each side must still add a route to the other side's address range. So I check both sides in the same order: route tables, then security groups, then network ACLs. Flow logs, the VPC's record of its traffic, help here. If the target accepted the request and the client still gets nothing, I suspect the way back. The repair is one route. It is a safe change, because it only touches traffic for that one range. Then I test in both directions. I have not set up VPC peering yet. At Volvo Cars I supported more than 1,000 platform users with VPN, sign-in and network problems. The question carries over: can the answer find its way home?",
-          basis: "bridge",
+          basis: "know",
           c: ["aws ec2 describe-route-tables"],
           s: "peer-vpc-peering-routing peer-troubleshoot-vpc-peering-connections"
         },
@@ -54,7 +54,7 @@
           imp: "less",
           q: "One of the two VPN tunnels is down. Is this an outage?",
           a: "Not if the customer's device uses both tunnels. AWS gives every Site-to-Site VPN connection two tunnels, and they end in different Availability Zones, which are separate locations. One can be down while the other carries the traffic. But the backup is gone, so I treat it as urgent. AWS also replaces tunnel endpoints for maintenance, one at a time. A customer who set up only one tunnel has an outage at that moment. So I look at the state of both tunnels, and I ask if the second one was ever set up on their device. Then I find out why it is down: the key, the settings, a firewall or a quiet tunnel that timed out. When it is back, I test a switch from one to the other at a quiet hour, and set an alarm. I have not run a Site-to-Site VPN on AWS. I have supported people whose VPN did not work, at Volvo Cars, so I know what it means for them.",
-          basis: "bridge",
+          basis: "know",
           c: ["aws ec2 describe-vpn-connections --query \"VpnConnections[].VgwTelemetry\""],
           s: "vpn-vpntunnels vpn-endpoint-replacements vpn-monitoring-cloudwatch-vpn"
         },
@@ -90,7 +90,7 @@
           imp: "less",
           q: "A CloudFormation update failed, and then the rollback failed too. What state is the network in?",
           a: "CloudFormation builds AWS resources from a template. When an update fails, it normally goes back by itself. If that fails too, the state is called UPDATE_ROLLBACK_FAILED. Some resources have new settings and some have old ones. Nobody can update the stack until this is solved. I read the stack events and look for the first real error. A typical reason: somebody changed or deleted a resource by hand, so CloudFormation cannot go back to it. I fix that, and then I choose \"Continue update rollback\". Skipping a resource is my last option, because then the template and the real network no longer match. Afterwards I run drift detection, which lists manual changes. A resource that I skipped shows as not checked, so I look at that one by itself. I have not had to rescue a stack like this. My way for any half-finished change is the same: find out what is real, make it safe, then go on.",
-          basis: "bridge",
+          basis: "know",
           c: ["aws cloudformation describe-stack-events --stack-name my-stack", "aws cloudformation continue-update-rollback --stack-name my-stack"],
           s: "cfn-using-cfn-updating-stacks-continueupdaterollback cfn-using-cfn-stack-drift cfn-stack-failure-options"
         },
@@ -99,7 +99,7 @@
           imp: "less",
           q: "You move traffic from VPC peering to a transit gateway. Halfway, small requests work and big transfers hang. Why?",
           a: "Two things differ between the two paths. The first is packet size. Peering in the same Region carries packets of up to 9001 bytes. A transit gateway, the central router for many VPCs, carries 8500. The second is direction. If only one VPC has the new route, the request goes one way and the reply comes back the other way. AWS warns that big packets can be dropped in this half-done state. So I compare the routes on both sides. AWS says to update both VPCs at the same time, so I do that in one short window. To get back to a good state fast, I point the changed side back to the peering connection, which is still there. To prove that size is the problem, I send pings of a fixed size that may not be split, and see where they stop. I have not done this move myself. But \"small works, big hangs\" always makes me think of packet size first.",
-          basis: "bridge",
+          basis: "know",
           c: ["ping -M do -s 8472 10.1.0.20"],
           s: "tgw-transit-gateway-quotas peer-vpc-peering-basics ec2-network-mtu man-ping"
         },
@@ -108,7 +108,7 @@
           imp: "less",
           q: "A Lambda function that updates 100 DNS records timed out in the middle. Can you just run it again?",
           a: "Only if it is safe to repeat. AWS says it clearly: after an error, the code may have run completely, partly or not at all. So first I find out how far it got, from the logs and from the records themselves. In Route 53, the DNS service of AWS, one batch of changes is all or nothing. So the cut can only be between two batches. An \"upsert\", which means create or update, is safe to repeat. A plain \"create\" is not, because the record may already be there. Then I ask why it timed out. The default limit is 3 seconds, which is short for this job. I raise it, send bigger batches and write down the progress. If the function was started asynchronously, which means nobody waits for the answer, Lambda tries two more times by itself. So the work may already be repeated. I have not built a function like this. But \"is it safe to run twice?\" is the first thing I would ask.",
-          basis: "bridge",
+          basis: "know",
           c: ["aws route53 list-resource-record-sets --hosted-zone-id Z123"],
           s: "lam-invocation-retries lam-configuration-timeout route53-apireference-api-changeresourcerecordsets"
         },
@@ -149,7 +149,7 @@
           imp: "more",
           q: "At busy times, private instances time out when they call one partner API. Other sites work. Why?",
           a: "This sounds like a NAT gateway that runs out of ports. One address of a NAT gateway can hold 55,000 connections at the same time to one destination. The partner API is one destination, so the limit is reached there first. Connections that are already open go on, but new ones fail. Other sites have their own count, so they still work. I prove it with a CloudWatch metric. ErrorPortAllocation goes above zero when the gateway finds no free port. The best fix is in the app: reuse connections instead of opening a new one for each call. Then I can add more addresses to the NAT gateway, or use one gateway in each zone. For S3 and other AWS services, a VPC endpoint takes that traffic off the NAT gateway. I have not reached this limit in my own work. I would recognise it by its shape: only at busy times, and only to one destination.",
-          basis: "bridge",
+          basis: "know",
           c: ["CloudWatch, NAT gateway metrics: ErrorPortAllocation, ActiveConnectionCount"],
           s: "vpc-nat-gateway-basics vpc-metrics-dimensions-nat-gateway vpc-nat-gateway-troubleshooting"
         },
@@ -193,14 +193,14 @@
           imp: "more",
           q: "A job opens a database connection through a NAT gateway and then calculates for ten minutes. The next query fails. Why?",
           a: "The connection was quiet for too long. A NAT gateway drops a connection after 350 seconds without traffic. The job does not know that. When it uses the connection again, it gets a reset, and the query fails. Short jobs never see this, so it looks random. I compare the pause in good and in failed runs. If it fails only after about six minutes of silence, I have the cause. The fix is TCP keepalive: a tiny packet now and then, more often than every 350 seconds, so that the connection stays open. Or the job closes the connection and opens a new one after the calculation. And the code should try once more when a connection is broken. A Network Load Balancer has the same 350 seconds by default. An Application Load Balancer has 60. I have not hit this one myself. But \"how long was it quiet before it failed?\" is a question I would ask early.",
-          basis: "bridge",
+          basis: "know",
           s: "vpc-nat-gateway-troubleshooting vpc-metrics-dimensions-nat-gateway nlb-update-idle-timeout alb-application-load-balancers"
         },
         {
           id: "nq-n7",
           imp: "more",
           q: "Under load, the load balancer returns a few 502 errors. The app's log shows nothing. What do you suspect?",
-          a: "I suspect two timeouts that do not fit together. The load balancer keeps connections to the app open, so that it can use them again. The app has its own limit, the keep-alive time. Sometimes the app closes a connection at the moment when the load balancer sends a request on it. Then the load balancer gets no valid answer and returns a 502. The app never saw the request, so its log is clean. The load balancer's limit is 60 seconds by default. AWS says that the app's limit should be longer than that. So I check the web server's keep-alive setting and raise it. In the access log, I look for 502 lines where the target gave no status code at all. Other causes are an app that crashes in the middle of a request, or a target that was removed too early in a deployment. I have run a web service in containers on EC2, so I would check for container restarts as well.",
+          a: "I suspect two timeouts that do not fit together. The load balancer keeps connections to the app open, so that it can use them again. The app has its own limit, the keep-alive time. Sometimes the app closes a connection at the moment when the load balancer sends a request on it. This also happens at quiet hours, because connections sit idle then. Then the load balancer gets no valid answer and returns a 502. The app never saw the request, so its log is clean. The load balancer's limit is 60 seconds by default. AWS says that the app's limit should be longer than that. So I check the web server's keep-alive setting and raise it. In the access log, I look for 502 lines where the target gave no status code at all. Other causes are an app that crashes in the middle of a request, or a target that was removed too early in a deployment. I have run a web service in containers on EC2, so I would check for container restarts as well.",
           basis: "work",
           c: ["CloudWatch: HTTPCode_ELB_502_Count, and the access log fields elb_status_code and target_status_code"],
           s: "alb-load-balancer-troubleshooting alb-edit-load-balancer-attributes alb-load-balancer-access-logs"
@@ -210,7 +210,7 @@
           imp: "less",
           q: "Client VPN users sometimes reach a peered VPC and sometimes do not. Reconnecting helps. Why?",
           a: "Client VPN is the AWS VPN for single laptops. The customer links it to one or more subnets. Each time a user connects, they land on one of them. If the route to the peered VPC exists for subnet A but not for subnet B, only the users on B have a problem. Reconnecting is like rolling the dice again. AWS describes exactly this case. Each linked subnet needs the same routes. So I list the routes of the Client VPN endpoint and compare them for each subnet. Then I check the authorization rules, which say who may reach which network. The fix is to add the missing route. At Volvo Cars I supported more than 1,000 platform users with VPN, sign-in and network problems. I have not run AWS Client VPN myself. But if reconnecting helps, I ask what is different after each new connection, and here that question leads to the answer.",
-          basis: "bridge",
+          basis: "know",
           c: ["aws ec2 describe-client-vpn-routes --client-vpn-endpoint-id cvpn-endpoint-0abc"],
           s: "cvpn-intermittent-access cvpn-cvpn-working-routes cvpn-cvpn-working-rules"
         },
@@ -228,7 +228,7 @@
           imp: "less",
           q: "On one very busy instance, DNS lookups fail now and then. Other instances are fine. Why?",
           a: "There is a fixed limit. Each network interface can send 1,024 packets per second to the VPC's own DNS server, and AWS cannot raise it. A busy instance that looks up the same names again and again can reach it. Then some lookups are lost. Quiet instances never come close. I check a counter on the instance, called linklocal_allowance_exceeded. If it grows while lookups fail, that is the proof. I do not search in the flow logs, because they do not record questions to the Amazon DNS server. The fix is to ask less often. A small DNS cache on the instance helps. Connections that stay open help too, because then the app does not look up the name for each call. More, smaller instances also help. I have not seen this limit in my own work. What leads me there is the comparison: same VPC, same DNS server, and only the busy machine fails.",
-          basis: "bridge",
+          basis: "know",
           c: ["ethtool -S eth0 | grep linklocal_allowance_exceeded"],
           s: "vpc-amazondns-concepts vpc-amazon-vpc-limits ec2-monitoring-network-performance-ena vpc-flow-logs-limitations"
         },
@@ -246,7 +246,7 @@
           imp: "less",
           q: "A busy server drops new connections, but its processor and memory look fine. What else can be full?",
           a: "The network has its own limits, and the processor graph does not show them. Each EC2 instance has an allowance for bandwidth, for packets per second and for tracked connections. A tracked connection is one that the security group remembers. When that table is full, new connections are dropped, while old ones go on. I read the counters on the instance. If conntrack_allowance_exceeded grows, the table is full. If bw_out_allowance_exceeded grows, it is bandwidth. I compare a good time with a bad time. Some instances can also send faster for a while by using credits. When the credits are gone, they slow down. That is another thing that works first and fails later. The fix is a bigger instance, more instances or fewer quiet connections. I have run a web service on one EC2 instance, but I have not worked with these counters yet. I would let the numbers decide.",
-          basis: "bridge",
+          basis: "know",
           c: ["ethtool -S eth0 | grep allowance_exceeded"],
           s: "ec2-monitoring-network-performance-ena ec2-security-group-connection-tracking ec2-ec2-instance-network-bandwidth"
         },
@@ -276,7 +276,8 @@
           basis: "know",
           c: ["aws elbv2 describe-load-balancer-attributes --load-balancer-arn <arn>"],
           s: "alb-load-balancer-listeners alb-edit-load-balancer-attributes apigw-apigateway-execution-service-websocket-limits-table cf-cloudfront-limits man-nginxws"
-        }
+        },
+        { id: "some-m16", imp: "less", q: "How do you prove that it is one bad server, and what do you compare on it?", a: "The access log names the target of each request. Without that log, send 40 requests yourself and write down which server answered each one. If all the failures share one server, it is that one. Take it out of service first, so that users are fine. Then compare it with a good one: its version and settings, a deployment that failed only there, a full disk, another version of the launch template, or another Availability Zone or subnet.", basis: "know" }
       ]
     },
     {
@@ -316,7 +317,7 @@
           imp: "less",
           q: "Through a transit gateway, instances in zone a reach the other VPC. Instances in zone b do not. Why?",
           a: "A transit gateway is a central router for many VPCs. A VPC joins it through an attachment, and for each Availability Zone you choose one subnet for it. Instances can use the transit gateway only if their own zone is part of the attachment. If somebody picked only zone a, then zone b is cut off, even when its route table looks right. So I check the subnets of the attachment first. Then the route table in zone b: is there a route to the other VPC that points to the transit gateway? The Reachability Analyzer has its own code for this case, so it can prove it. The fix is to add a subnet of zone b to the attachment. I have not run a transit gateway myself. I would get there by comparing: same VPC, same rules, other zone. So I look for a part that exists once per zone.",
-          basis: "bridge",
+          basis: "know",
           c: ["aws ec2 describe-transit-gateway-vpc-attachments"],
           s: "tgw-how-transit-gateways-work tgw-tgw-vpc-attachments ra-explanation-codes"
         },
@@ -361,7 +362,7 @@
           imp: "less",
           q: "VPC A reaches S3 through its gateway endpoint. VPC B is peered with A but cannot use it. Is this a bug?",
           a: "No, this is how peering works. A peering connection joins two VPCs and nothing more. It does not pass traffic on to something behind the other VPC. So B cannot use A's gateway endpoint, its NAT gateway, its internet gateway or its VPN. The simple fix is a gateway endpoint in VPC B. It costs nothing. If many VPCs need the same private services, I would think of interface endpoints in one shared VPC. They have normal private addresses, so other networks can reach them over peering or a transit gateway. I would explain it with a picture: peering opens a door between two houses, but you cannot walk through the second house to the street. I have not run peered VPCs myself. So I would show the customer the AWS page that lists these limits, and not ask them to trust only my word.",
-          basis: "bridge",
+          basis: "know",
           c: ["aws ec2 describe-route-tables --filters Name=vpc-id,Values=VPC_B"],
           s: "peer-vpc-peering-basics pl-gateway-endpoints s3-privatelink-interface-endpoints"
         },
@@ -370,7 +371,7 @@
           imp: "more",
           q: "The same deployment works in one Region and fails in another. What do you compare?",
           a: "A Region is a separate copy of AWS in another part of the world. Most things that I create exist only in one Region. So I go through what the deployment expects to find. The machine image: it must be copied to the new Region first. The certificate: ACM certificates belong to one Region. Endpoints, subnets and security groups: they belong to one VPC, so they must be made again. IDs written into the template: a subnet ID from the first Region means nothing in the second. And quotas: many limits count per Region. I read the first error in the log, because later errors often only follow from it. Then I change the template, so that these values are inputs and not fixed text. I have not run one deployment in several AWS Regions. So I would work from this list and not from memory.",
-          basis: "bridge",
+          basis: "know",
           c: ["aws cloudformation describe-stack-events --stack-name my-stack --region eu-west-1"],
           s: "ec2-amis acm-managed-renewal vpc-amazon-vpc-limits pl-gateway-endpoints"
         },
@@ -415,7 +416,7 @@
           imp: "less",
           q: "The site works for most users, but not for those with IPv6. Why?",
           a: "IPv6 is the newer and longer kind of IP address. A VPC treats IPv4 and IPv6 as two separate things. So everything that I did for IPv4, I must do again for IPv6. I check four things. DNS: is there an AAAA record, the one that holds an IPv6 address? If so, clients will try IPv6. Route: the route for all IPv4 traffic does not cover IPv6, so I need a second one, for colon colon slash zero. Security group: it needs its own IPv6 rule. Network ACL: the same. To prove it, I run curl once with minus 4 and once with minus 6. If only the second one fails, I have found the difference. To help users fast, I can remove the AAAA record until IPv6 is ready. I have not run IPv6 in a VPC. I would hold on to the fact that the two are separate, and check each layer twice.",
-          basis: "bridge",
+          basis: "know",
           c: ["curl -4 -v https://www.example.com", "curl -6 -v https://www.example.com"],
           s: "vpc-vpc-migrate-ipv6-add vpc-subnet-route-tables vpc-custom-network-acl man-curl"
         },
@@ -424,7 +425,7 @@
           imp: "more",
           q: "A public name opens on my laptop, but inside the VPC I get NXDOMAIN. Why?",
           a: "Probably somebody created a private hosted zone with the same domain name. My laptop asks public DNS and gets the answer. The VPC looks in the private zone first. If the name is not there, the answer is NXDOMAIN, \"no such name\". By default the VPC does not ask public DNS after that. I check which private zones are linked to this VPC, and if the name is in them. A zone for example.com catches everything under it. The usual fix is to add the missing record to the private zone. Route 53 now also has a setting to ask public DNS next. It is off by default, and it exists only for one type of zone. A cleaner design is a separate name for internal things, such as internal.example.com. I have not had this in Route 53. The site I work on at Proptimal uses Cloudflare for DNS. But two answers for one name would make me look for a second zone.",
-          basis: "bridge",
+          basis: "know",
           c: ["aws route53 list-hosted-zones-by-vpc --vpc-id vpc-0abc --vpc-region us-east-1"],
           s: "r53-hosted-zone-private-considerations r53-hosted-zone-private-public-dns-fallback"
         },
@@ -433,7 +434,7 @@
           imp: "more",
           q: "The code works on my laptop but times out as a Lambda function in a VPC. Why?",
           a: "My laptop has internet. A Lambda function that is connected to a VPC uses the network of that VPC, and it gets no internet by itself. Even a public subnet does not help. So the call just waits until the function reaches its time limit. I ask what the code calls. Something on the internet? Then the function belongs in a private subnet with a route to a NAT gateway. An AWS service? Then a VPC endpoint can do it without internet. Something inside the VPC? Then I check the security groups on both sides. If the function does not need the VPC at all, the easiest fix is to take it out. I also log a line before and after the call, so that I can see where it hangs. I have not run Lambda in a VPC in production. I have run a service on EC2, and the first question is the same: which way out does this subnet have?",
-          basis: "bridge",
+          basis: "know",
           c: ["aws lambda get-function-configuration --function-name my-function --query VpcConfig"],
           s: "lam-configuration-vpc-internet lam-configuration-vpc lam-troubleshooting-networking"
         },

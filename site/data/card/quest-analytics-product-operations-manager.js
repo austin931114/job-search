@@ -16,7 +16,7 @@ window.CARD["quest-analytics-product-operations-manager"] = {
  "risk": "the application form says this remote role \"requires in-person attendance in Overland Park, KS for interviews, orientation, and quarterly meetings\", so it is not fully remote; ask on the first call which steps are in person, who pays for travel, and how long the quarterly visits are (as of 2026-12-23).",
  "first": [
   "rounds-pm",
-  "pm-intake",
+  "pm-people",
   "plan",
   "health"
  ],
@@ -107,7 +107,7 @@ window.CARD["quest-analytics-product-operations-manager"] = {
     "pm-risk",
     "pm-people"
    ],
-   "why": "planning, risks, influence and status reports."
+   "why": "planning, risks, influence and status reports; prioritization is named, and the manager round likely asks for your scoring method; RICE against WSJF and MoSCoW."
   },
   {
    "tier": "more",
@@ -115,13 +115,6 @@ window.CARD["quest-analytics-product-operations-manager"] = {
     "pm-agile"
    ],
    "why": "the PDLC and requirements; it holds the MoSCoW term."
-  },
-  {
-   "tier": "more",
-   "ids": [
-    "pm-intake"
-   ],
-   "why": "prioritization is named, and the manager round likely asks for your scoring method; RICE against WSJF and MoSCoW."
   },
   {
    "tier": "more",
@@ -134,7 +127,7 @@ window.CARD["quest-analytics-product-operations-manager"] = {
    "tier": "more",
    "ids": [
     "pilot",
-    "case-worth"
+    "bizcase"
    ],
    "why": "business cases are required; the second topic has the topic \"A required return, payback and NPV\"."
   },
@@ -203,7 +196,6 @@ window.CARD["quest-analytics-product-operations-manager"] = {
   {
    "tier": "less",
    "ids": [
-    "offer",
     "hire-checks"
    ],
    "why": "SkillSurvey references come before the final."
@@ -211,7 +203,7 @@ window.CARD["quest-analytics-product-operations-manager"] = {
   {
    "tier": "less",
    "ids": [
-    "advise",
+    "angry",
     "discovery"
    ],
    "why": "client requests feed the roadmap."
@@ -220,8 +212,7 @@ window.CARD["quest-analytics-product-operations-manager"] = {
    "tier": "less",
    "ids": [
     "excel",
-    "stats-basics",
-    "hire-fit"
+    "stats-basics"
    ],
    "why": "case numbers and the career move."
   }

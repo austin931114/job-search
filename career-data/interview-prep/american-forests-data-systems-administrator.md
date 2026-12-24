@@ -9,7 +9,7 @@
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
 **Evidence strength:** Weak: Glassdoor holds only 7 interview ratings for American Forests, read as search summaries; three reports are from 2025, but none is for a data or technology role, and the careers page lists no steps.
 **Process in one line:** A screen of about 30 minutes with a recruiter or HR, then about a week later an interview with the hiring manager and a colleague [candidate reports only]; a practical exercise and a final talk with leadership may follow (inferred); time to offer not reported.
-**Study first:** [Data modeling](../../site/subject.html?id=model), [Grants and program evaluation: reports, allocations and outcomes](../../site/subject.html?id=ind-grants), [Why this job, and why them?](../../site/subject.html?id=why), [Tell me about yourself](../../site/subject.html?id=hire-intro)
+**Study first:** [Data modeling](../../site/subject.html?id=model), [Grants and program evaluation: reports, allocations and outcomes](../../site/subject.html?id=ind-grants), [Why this job, why them, and why you?](../../site/subject.html?id=why), [The recruiter call: tell me about yourself](../../site/subject.html?id=recruiter)
 **Biggest risk:** Airtable, the main tool, is not on your CV and 263 people had applied by 2026-12-23, so do a short Airtable tutorial now and bring a sketch of a base for agreements and tree allocations to the first call.
 
 ## The 15-minute version (More important)
@@ -111,14 +111,14 @@ Study sheet for the job family: [Data engineer](../../site/prepare.html?job=data
 In order of importance:
 - More important: [Data modeling](../../site/subject.html?id=model) `model`: what one row means, and a bridge table for allocations across agreements and projects.
 - More important: [Grants and program evaluation: reports, allocations and outcomes](../../site/subject.html?id=ind-grants) `ind-grants`: the core of the job: one tracker for agreements, deliverables and tree allocations that counts nothing twice and stays in step with Unanet and Raiser's Edge.
-- More important: [Why this job, and why them?](../../site/subject.html?id=why) `why`: the reported questions ask about your interest in the role and what excites you about working with trees ([12]) [candidate reports only]; give a reason from your past and one thing about American Forests you looked up.
-- More important: [Tell me about yourself](../../site/subject.html?id=hire-intro) `hire-intro`: the screens asked about your past experience ([12]) [candidate reports only]; have a 60-second version for a data systems job.
+- More important: [Why this job, why them, and why you?](../../site/subject.html?id=why) `why`: the reported questions ask about your interest in the role and what excites you about working with trees ([12]) [candidate reports only]; give a reason from your past and one thing about American Forests you looked up.
+- More important: [The recruiter call: tell me about yourself](../../site/subject.html?id=recruiter) `recruiter`: the screens asked about your past experience ([12]) [candidate reports only]; have a 60-second version for a data systems job.
 - More important: [Why you left, and what you have done since](../../site/subject.html?id=hire-leaving) `hire-leaving`: a December 2025 screen asked why the candidate was leaving their job ([12]) [candidate reports only].
 - More important: [Work tracking tools by name: Jira, Asana, Airtable, Smartsheet, MS Project](../../site/subject.html?id=pm-tools) `pm-tools`: Airtable is the main tool; it covers base design with linked records, lookups and rollups, automations, interfaces and sync, with a grants and tree planting base as its worked example.
 - More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: Airtable, Unanet, Raiser's Edge, Zapier and Make are named, and none is on your CV; it shows how to answer for a tool you have not used.
 - More important: [Connect two systems](../../site/subject.html?id=design-connect) `design-connect`: keep Airtable, Unanet and Raiser's Edge in step and prove they agree; its deeper reading, No-code automation, covers Zapier, Make and n8n: triggers, failed steps and retries, and when to write code instead.
 - More important: [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile`: agreements, funding and impact must match across programs, finance and development.
-- More important: [Data quality](../../site/subject.html?id=quality) `quality`: scheduled checks so that Impact Hub numbers stay accurate.
+- More important: [Data quality and event tracking](../../site/subject.html?id=quality) `quality`: scheduled checks so that Impact Hub numbers stay accurate.
 - More important: [CRM data: duplicates, clean records and safe bulk changes](../../site/subject.html?id=crm-data) `crm-data`: de-duplication, data entry standards and safe bulk changes.
 - More important: [How a database works, and which kind to choose](../../site/subject.html?id=db-choose) `db-choose`: keys and normalization, and when a relational database is the wrong choice; both help when you judge whether Airtable still fits.
 - More important: [Data pipelines: load, schedule, repair](../../site/subject.html?id=pipes) `pipes`: the posting names scheduled imports, exports and syncs; make each one safe to run twice.
@@ -127,19 +127,19 @@ In order of importance:
 - More important: [AI at work: use cases, value and rules](../../site/subject.html?id=ai-biz) `ai-biz`: the posting names AI governance, human review, sensitive data and simple solutions over elaborate ones; this covers when an LLM is the wrong tool, ranking use cases, and rules for data risk.
 - More important: [Public sector: budgets, contracts and deadlines](../../site/subject.html?id=ind-gov) `ind-gov`: the posting names funding sources, funders and grant reporting; this explains how nonprofits mix agency contracts, grants and donations, outcome against output measures, and what a grant changes in data work.
 - More important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`: the reported question on what DEI means to you is best answered with a true story ([12]) [candidate reports only]; its practice prompts include a group overlooked in an analysis.
-- More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: explain systems to non-technical staff and train them.
-- More important: [Moves, upgrades and table changes](../../site/subject.html?id=db-change) `db-change`: the posting asks you to lead data mapping, migration and testing.
+- More important: [Explain it in plain words, and train a customer](../../site/subject.html?id=explain) `explain`: explain systems to non-technical staff and train them.
+- More important: [Database changes: fixes, table changes, releases, upgrades and moves](../../site/subject.html?id=db-change) `db-change`: the posting asks you to lead data mapping, migration and testing.
 - More important: [Improve a dashboard](../../site/subject.html?id=dash) `dash`: the posting asks for reports, views and dashboards that staff use on their own.
 - More important: [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics) `metrics`: the posting asks that impact data stay consistently defined; give each impact number one definition.
 - More important: [Public sector data: rates, privacy and small counts](../../site/subject.html?id=gov) `gov`: the posting names grant reporting; check a grant report's numbers before it goes out, when each funder defines its own measures.
-- More important: [Warehouses: speed and cost](../../site/subject.html?id=warehouse) `warehouse`: the posting names a warehouse or lakehouse such as Databricks; its deeper reading, Cloud data platforms, covers Delta Lake on Databricks and the lakehouse building blocks.
+- More important: [Warehouses and Snowflake: speed, cost and sharing](../../site/subject.html?id=warehouse) `warehouse`: the posting names a warehouse or lakehouse such as Databricks; its deeper reading, Cloud data platforms, covers Delta Lake on Databricks and the lakehouse building blocks.
 - More important: [Agents that act, and their limits](../../site/subject.html?id=agents) `agents`: the posting asks for automation and AI with a clear sense of their limits; keep AI actions behind a person.
 - More important: [County application analyst jobs](../../site/subject.html?id=it-analyst) `it-analyst`: the posting names user access, permissions and testing a change; this covers access reviews and tests before release.
 - More important: [Access lifecycle: joiners, movers and leavers](../../site/subject.html?id=access-life) `access-life`: managing user access and permissions is a named duty: what happens at a hire, a job change and a departure, and the record an auditor checks.
 - More important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`: Python for data transformation is a nice-to-have in the posting.
 - Less important: [Spark and Kafka](../../site/subject.html?id=stream) `stream`: no reports either way; the posting names Databricks, which runs on Spark, but no streaming work [inferred from JD].
 - Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: no reports either way; no test or coding round is reported, and the posting names none.
-- Less important: [Prioritization and intake: RICE, one front door and a capacity budget](../../site/subject.html?id=pm-intake) `pm-intake`: staff will ask for new fields, views and reports; one front door and a simple score keep that queue fair; no reports either way.
+- Less important: [Stakeholders, priorities and status reports](../../site/subject.html?id=pm-people) `pm-people`: staff will ask for new fields, views and reports; one front door and a simple score keep that queue fair; no reports either way.
 
 Missing from the site:
 - Airtable permissions: who may create, edit, comment on or only read a base. The site covers base design, automations, interfaces and synced tables.

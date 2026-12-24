@@ -123,7 +123,7 @@ function save(s) { fs.mkdirSync(path.dirname(SESSION), { recursive: true }); fs.
 // ------------------------------------------------------------------ choosing the questions
 const ROUNDS = { recruiter: 'recruiter', screen: 'recruiter', call: 'recruiter', test: 'test', tech: 'tech', technical: 'tech', final: 'final', loop: 'final', manager: 'final' };
 // Topics where the answer is a story of the learner's own work, and topics where it is a talk through a case.
-const OWN = ['project', 'stories', 'lp', 'leader', 'limit', 'model-worked'], TALK = ['bizcase', 'sc-case', 'ops-case', 'case-worth'];
+const OWN = ['project', 'stories', 'lp', 'leader', 'limit', 'model-worked'], TALK = ['bizcase', 'sc-case', 'ops-case'];
 const TASK_MIN = 6, EACH = 3; // minutes, with the follow-up and the feedback
 function kindOf(W, ref) {
   const id = W.Ask.topicOf(ref), t = W.Ask.topic(id);

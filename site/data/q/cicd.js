@@ -36,40 +36,6 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ]
   },
   {
-    "id": "cicd-02",
-    "t": "cicd",
-    "topics": [
-      "cicd"
-    ],
-    "roles": [
-      "support"
-    ],
-    "imp": {
-      "support": "more"
-    },
-    "q": "A CodeDeploy deployment to EC2 shows no lifecycle events at all on the instances, then fails. What do you check first?",
-    "o": [
-      "Whether the CodeDeploy agent is installed and running",
-      "Whether the AppSpec file in the revision has a ValidateService hook",
-      "Whether the load balancer in front of the instances uses an HTTPS listener",
-      "Whether the deployment configuration is AllAtOnce or OneAtATime"
-    ],
-    "a": [
-      0
-    ],
-    "e": "On EC2 and on-premises servers, the agent asks CodeDeploy for work and runs the hooks. If it is stopped, missing, or cannot reach CodeDeploy and S3, no event ever starts. Check `sudo systemctl status codedeploy-agent` and the agent log.",
-    "w": [
-      "",
-      "A missing hook does not stop the other events from running.",
-      "The listener protocol does not decide whether events start on the instance.",
-      "The configuration decides how many instances deploy at once, not whether events start."
-    ],
-    "s": "https://docs.aws.amazon.com/codedeploy/latest/userguide/codedeploy-agent-operations-verify.html",
-    "from": [
-      "support-deploy:cicd-02"
-    ]
-  },
-  {
     "id": "cicd-03",
     "t": "cicd",
     "topics": [

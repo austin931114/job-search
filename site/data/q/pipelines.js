@@ -354,42 +354,6 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     }
   },
   {
-    "id": "pipe-11",
-    "t": "pipelines",
-    "topics": [
-      "pipelines"
-    ],
-    "roles": [
-      "data-ai",
-      "bi-ae"
-    ],
-    "q": "A dbt `unique` test on `orders.order_id` must warn when there are 1 to 100 duplicates and error above 100. Which test config does that?",
-    "o": [
-      "`severity: warn` with `error_if: '>100'`",
-      "`severity: error` with no conditions",
-      "`severity: error` with `warn_if: '>100'`",
-      "`severity: error` with `error_if: '>100'`"
-    ],
-    "a": [
-      3
-    ],
-    "e": "With `severity: error`, dbt checks `error_if` first, then `warn_if`, and both default to `!=0`. So `error_if: '>100'` errors above 100 and falls through to the default `warn_if` for 1 to 100. With `severity: warn`, dbt skips `error_if` entirely, so the test can only warn.",
-    "w": [
-      "With `severity: warn`, dbt ignores `error_if`, so the test never errors.",
-      "`error_if` defaults to `!=0`, so a single duplicate is an error.",
-      "`error_if` still defaults to `!=0`, so 1 to 100 duplicates error instead of warn.",
-      ""
-    ],
-    "s": "https://docs.getdbt.com/reference/resource-configs/severity",
-    "from": [
-      "data-ai-prep:pipe-11"
-    ],
-    "imp": {
-      "bi-ae": "less",
-      "data-ai": "less"
-    }
-  },
-  {
     "id": "pipe-12",
     "t": "pipelines",
     "topics": [

@@ -116,18 +116,17 @@ In order of importance:
 - More important: [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api`: API usage is the first named issue, and the docs cover rate and size limits ([1] [7]).
 - More important: [Order books and market data](../../site/subject.html?id=ind-market) `ind-market`: the product's own questions: which schema to use, live against historical access, timestamps and prices, and why a symbol returns nothing.
 - More important: [HTTP: methods, headers and status codes](../../site/subject.html?id=http) `http`: an API error starts with its status code ([1]) [inferred from JD].
-- More important: [First reply, updates and handover](../../site/subject.html?id=reply) `reply`: accurate ticket status and escalations with context are named duties ([1]).
-- More important: [Written answers and ticket exercises](../../site/subject.html?id=writing) `writing`: docs, FAQ and onboarding improvements and occasional tutorials are duties ([1]), and the FAQ grades written work on writing, organization, correctness and research ([3]).
-- More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: Databento weighs concise and honest communication ([3]), and the posting asks for strong technical communication ([1]).
+- More important: [Write to a customer: first reply, updates, handover](../../site/subject.html?id=reply) `reply`: accurate ticket status and escalations with context are named duties ([1]); docs, FAQ and onboarding improvements and occasional tutorials are duties ([1]), and the FAQ grades written work on writing, organization, correctness and research ([3]).
+- More important: [Explain it in plain words, and train a customer](../../site/subject.html?id=explain) `explain`: Databento weighs concise and honest communication ([3]), and the posting asks for strong technical communication ([1]).
 - More important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`: the behavioral interview runs about an hour ([3]).
 - More important: [How sign-in works: Google login, company login and tokens](../../site/subject.html?id=signin) `signin`: authentication is a named L1 issue, and the docs cover API keys ([1] [7]).
 - More important: [Three shapes of a fault: halfway, sometimes, only here](../../site/subject.html?id=patterns) `patterns`: a download that stops halfway, a live session that drops sometimes, a script that works on one machine only; troubleshooting is the named duty ([1]) [inferred from JD].
 - More important: [Why you left, and what you have done since](../../site/subject.html?id=hire-leaving) `hire-leaving`: the FAQ says frequent job changes count against a candidate and resume consistency can matter ([3]).
 - More important: [Walk me through your project](../../site/subject.html?id=project) `project`: Databento weighs the quality of your work and hands-on practice over titles ([3]); bring the market data agent ([13]).
-- More important: [Why this job, and why them?](../../site/subject.html?id=why) `why`: the form asked why you are interested ([2]).
+- More important: [Why this job, why them, and why you?](../../site/subject.html?id=why) `why`: the form asked why you are interested ([2]); an L1 title sits below your engineering level ([13]); the posting does not name it; no reports either way; the first round is probably with the hiring manager or a support lead [inferred]; no reports either way.
 - More important: [Employer market: Databento](../../site/subject.html?id=market-databento) `market-databento`: what Databento sells and to whom, its rivals, and the market data basics behind its schemas: the order book, MBO to OHLCV, venues, symbology and timestamps.
 - More important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`: working Python is preferred ([1]).
-- More important: [Log files and small scripts](../../site/subject.html?id=scripts) `scripts`: jq is named, and a small script often reproduces a fault ([1]).
+- More important: [Log files, scripts and SRE coding tasks](../../site/subject.html?id=scripts) `scripts`: jq is named, and a small script often reproduces a fault ([1]).
 - More important: [Network commands](../../site/subject.html?id=net-tools) `net-tools`: curl, nc, ss, tcpdump and telnet are named ([1]).
 - More important: [TCP, UDP and ports](../../site/subject.html?id=tcp) `tcp`: tcpdump and Wireshark show the handshake, and refused versus timed out separates the causes of a failed connection ([1]) [inferred].
 - More important: [Networking on a Linux server](../../site/subject.html?id=linux-net) `linux-net`: ss and lsof show whether a process holds a connection, and on which address ([1]).
@@ -135,12 +134,10 @@ In order of importance:
 - More important: [SQL](../../site/subject.html?id=sql) `sql`: SQL is in the named tools list ([1]).
 - More important: [Monitoring, targets and alerts](../../site/subject.html?id=monitoring) `monitoring`: Grafana and Prometheus are named as a plus ([1]).
 - More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: gdb, perf, eBPF, Wireshark, Loki and Sentry are named and not in your CV ([13]).
-- More important: [Onboarding and customer success](../../site/subject.html?id=onboarding) `onboarding`: customer onboarding is a named L1 issue, and onboarding materials are a named duty ([1]).
-- More important: [Pay, references and the offer](../../site/subject.html?id=offer) `offer`: two references, usually former managers, come near the offer ([3]), and an L1 offer may land low in a wide range ([1] [13]).
-- Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: an L1 title sits below your engineering level ([13]); the posting does not name it; no reports either way.
+- More important: [Keeping a customer: onboarding, accounts at risk, renewals](../../site/subject.html?id=tam-account) `tam-account`: customer onboarding is a named L1 issue, and onboarding materials are a named duty ([1]).
+- More important: [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay`: two references, usually former managers, come near the offer ([3]), and an L1 offer may land low in a wide range ([1] [13]).
 - Less important: [Support interviews, round by round](../../site/subject.html?id=rounds-support) `rounds-support`: the usual support rounds at other employers; no reports either way for Databento.
-- Less important: [The hiring manager screen](../../site/subject.html?id=hire-manager) `hire-manager`: the first round is probably with the hiring manager or a support lead [inferred]; no reports either way.
-- Less important: [The recruiter call](../../site/subject.html?id=recruiter) `recruiter`: Databento uses no external recruiters ([3]), but the one-minute introduction and "which rounds come next" still apply; no reports either way.
+- Less important: [The recruiter call: tell me about yourself](../../site/subject.html?id=recruiter) `recruiter`: Databento uses no external recruiters ([3]), but the one-minute introduction and "which rounds come next" still apply; no reports either way.
 - Less important: [What do you know about our industry?](../../site/subject.html?id=ind-how) `ind-how`: the posting prefers familiarity with trading and market data ([1]); use its one-minute shape with the facts from Employer market: Databento, Order books and market data, and Company facts; no reports either way.
 - Less important: [When the questions go deeper than you know](../../site/subject.html?id=limit) `limit`: market data and the deeper tools (gdb, perf, eBPF) can pass what you know; no reports either way.
 - Less important: [The interviewer plays the customer](../../site/subject.html?id=roleplay) `roleplay`: plausible for a first point of contact, but not reported; no reports either way.
@@ -151,9 +148,9 @@ In order of importance:
 - Less important: [AI tools, proctoring and disclosure in tests](../../site/subject.html?id=oa-ai) `oa-ai`: the FAQ says most take-homes were dropped because of AI ([3]), so if a written exercise or test comes, ask its AI rule first; no reports either way.
 - Less important: [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome`: the FAQ says most roles no longer have one; where used, about an hour ([3]).
 - Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: not named; no reports either way.
-- Less important: [Thank-you notes and follow-up](../../site/subject.html?id=hire-follow) `hire-follow`: only selected candidates are contacted, with no feedback before the first round ([3]), so a note before then gets no answer.
+- Less important: [Your questions at the end, and the follow-up](../../site/subject.html?id=questions) `questions`: only selected candidates are contacted, with no feedback before the first round ([3]), so a note before then gets no answer.
 
-Changed on 2026-12-23 (review): `api-fault`, `api`, `http`, `reply`, `writing`, `explain` and `stories` moved above `signin` and `patterns`, since the API case and the written work decide the loop; `hire-fit` moved to Less important, because the posting does not name it; `ind-how` and `oa-ai` were added.
+Changed on 2026-12-23 (review): `api-fault`, `api`, `http`, `reply`, `reply`, `explain` and `stories` moved above `signin` and `patterns`, since the API case and the written work decide the loop; `why` moved to Less important, because the posting does not name it; `ind-how` and `oa-ai` were added.
 
 Missing from the site:
 - Reading binary data: Databento's DBN format, hex dumps with xxd, and byte order.
@@ -167,7 +164,7 @@ Missing from the site:
 - Troubleshooting tools are partial: SQL, Linux, Bash and Postman, but Wireshark, tcpdump, ss, nc, strace, gdb, perf, eBPF, lsof, xxd and jq are not in your CV ([13]). Say which you have used, and what question each tool answers (`net-tools`, `linux-inside`).
 - Observability is partial: Kubernetes services with logging and metrics at Volvo Cars, but Grafana, Prometheus, Loki and Sentry are not named in your CV ([13]). Say exactly that.
 - DevRel is partial: you reviewed community pull requests for an 11,000+ star project, but have no blog posts or videos ([13]). Say so; tutorials are an occasional duty ([1]).
-- Level: an L1 title sits below your engineering level ([13]). Lead with support automation (the 90% cut in support processing time), the market data agent, Python and API debugging ([13]); see `hire-fit`.
+- Level: an L1 title sits below your engineering level ([13]). Lead with support automation (the 90% cut in support processing time), the market data agent, Python and API debugging ([13]); see `why`.
 - An old listing, first posted 2026-03-23 ([13]): it may be always open. Ask how many people they plan to hire.
 - Pay: the posted base is $65,000 to $150,000, benchmarked to Tier 1 locations, plus possible bonuses, commissions and equity ([1]); an L1 offer may land in the lower half ([13]). The form did not ask for pay ([13]). If asked for a number, give the one in report 161, section D, and keep it the same in every round.
 

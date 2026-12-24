@@ -15,7 +15,8 @@ window.CARD["zero-networks-customer-success-engineer"] = {
  "line": "likely an HR or recruiter screen, a Customer Engineering manager with firewall and Windows questions, a senior director, the CEO, then HR; about 4 to 5 conversations over 2 to 4 weeks (company average 13 days).",
  "risk": "Active Directory, PowerShell and Windows are listed under \"Must have\" and your CV shows none of them; Comeet also tags the job Senior (Built In says Mid level), and Charlotte is preferred.",
  "first": [
-  "net-short",
+  "open",
+  "dns",
   "tcp",
   "it-desk"
  ],
@@ -91,7 +92,8 @@ window.CARD["zero-networks-customer-success-engineer"] = {
   {
    "tier": "more",
    "ids": [
-    "net-short",
+    "open",
+    "dns",
     "ip",
     "tcp"
    ],
@@ -124,7 +126,7 @@ window.CARD["zero-networks-customer-success-engineer"] = {
   {
    "tier": "more",
    "ids": [
-    "onboarding"
+    "tam-account"
    ],
    "why": "from purchase to protected assets."
   },
@@ -156,12 +158,11 @@ window.CARD["zero-networks-customer-success-engineer"] = {
    "tier": "more",
    "ids": [
     "recruiter",
-    "hire-manager",
     "why",
     "stories",
     "questions"
    ],
-   "why": "."
+   "why": "why move from engineering into post-sale customer success, with no CSM title yet."
   },
   {
    "tier": "more",
@@ -177,7 +178,7 @@ window.CARD["zero-networks-customer-success-engineer"] = {
     "websec",
     "net-tools",
     "linux-net",
-    "demo"
+    "discovery"
    ],
    "why": "(presales overlap in 2024)."
   },
@@ -194,13 +195,6 @@ window.CARD["zero-networks-customer-success-engineer"] = {
     "ind-sec"
    ],
    "why": "how security companies earn renewals (NRR, GRR, customer health) and what changed in 2025 and 2026 (platform deals, stolen app tokens), for \"What do you know about our industry?\"; it does not name Zero Networks (added to the site 2026-12-23)."
-  },
-  {
-   "tier": "less",
-   "ids": [
-    "hire-fit"
-   ],
-   "why": "why move from engineering into post-sale customer success, with no CSM title yet."
   }
  ],
  "missing": [

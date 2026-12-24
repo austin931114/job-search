@@ -74,7 +74,7 @@
       imp: "more",
       title: "Security money: subscriptions, renewals and trust",
       terms: ["nrr", "grr", "arr", "health-score", "remediation-sla", "kev", "third-party-risk"],
-      see: "se#t-tam bi#t-saas support#t-a-churn",
+      see: "support#t-a-churn bi#t-saas",
       what: "At least 9 of the 11 employers sell something that repeats: software subscriptions, monthly cloud fees billed through dealers, or a yearly fee for each domain name. Tevora sells projects, and Shift5's model was not checked [[count]]. Customers pay for trust, so renewals depend on reliable service, fast fixes and proof.",
       why: "More important: the money here runs on renewals, and the 12 postings name renewal (4 of them), adoption (4), SLAs (4) and customer health (3) more often than any standard. [[count]]",
       table: {
@@ -159,9 +159,7 @@
         ]
       },
       more: [
-        "**Who does the work.** Customer success and account managers share the SOC 2 report, often through a trust center, and answer security questionnaires. Support, SRE and DevOps produce the evidence: change tickets, access reviews and incident records.",
-        "**Beyond ranking (More important for ArmorCode).** EPSS, from FIRST, the global incident response forum, gives every CVE a daily estimate from 0 to 1 of the chance it is exploited in the next 30 days; use it beside KEV and CVSS [[sec_epss]]. One flaw found by three tools is one finding, so platforms remove duplicates, link each finding to an asset and an owner, and add business context: ArmorCode \"correlates them with business context\" and routes and verifies fixes. Its posting also names SAST (reads source code), DAST (tests the running app), SCA (checks open source packages), CSPM (checks cloud settings) and ASPM (gathers all their findings in one place). [[sec_armor_job]]",
-        "**Why two scanners disagree, and is my image affected? (More important for Chainguard.)** Scanners read different vulnerability data, and one that compares only version numbers flags flaws that a Linux distribution already fixed by copying the patch into the older version, called backporting [[sec_redhat]]. A VEX statement is a supplier's machine-readable answer for one CVE: not affected, affected, fixed or under investigation; \"not affected\" needs a reason, such as the vulnerable code not being in the execution path. [[sec_vex]]"
+        "**Who does the work.** Customer success and account managers share the SOC 2 report, often through a trust center, and answer security questionnaires. Support, SRE and DevOps produce the evidence: change tickets, access reviews and incident records."
       ],
       breaks: [
         "Saying \"we are SOC 2 certified\". SOC 2 is a report that an auditor writes; ISO 27001 is a certification.",
@@ -186,7 +184,7 @@
       deep: [
         "FedRAMP now mostly writes \"certification\" where it used to write \"authorization\", though some names keep the old word. Its Class D and Class G pilots start in January 2027, and the first full 20x Class C certification came in October 2026. [[sec_fedramp15]]",
         "CISA says to use KEV \"as an input to their vulnerability management prioritization framework\", not as the whole plan. [[sec_kev]]",
-        "What NIST changed: since April 15, 2026 it enriches CVEs in KEV within one business day, and otherwise mainly CVEs in federal software or in critical software; older backlogged CVEs published before March 1, 2026 were set to \"Not Scheduled\". NIST gave no count for them. [[sec_nvd]]",
+        "What NIST changed: since April 15, 2026 it enriches CVEs in KEV (adds its own score and product data) within one business day, and otherwise mainly CVEs in federal software or in critical software; older backlogged CVEs published before March 1, 2026 were set to \"Not Scheduled\". NIST gave no count for them. [[sec_nvd]]",
         "**Secure by Design pledge (Less important).** CISA's pledge for software makers is voluntary: CISA \"does not enforce nor verify adherence\", and \"hundreds of companies\" signed it. [[sec_pledge]]"
       ]
     },
@@ -207,12 +205,8 @@
           ["February 11, 2026", "Palo Alto Networks completes its CyberArk purchase, valued at about $25 billion when announced in July 2025 [[sec_panw sec_panw_deal]]", "Ping's market"],
           ["March 9, 2026", "CSO Online reports that the CVE contract was renegotiated, and that its funding appears to have moved to a protected budget line [[sec_cso]]", "Chainguard and ArmorCode (More important)"],
           ["March 11, 2026", "Google completes its $32 billion purchase of Wiz, which keeps its brand and keeps working on other clouds [[sec_wiz sec_wiz_tc]]", "Every cloud security seller"],
-          ["April 15, 2026", "NIST stops routinely adding its own scores and product data to most CVEs, and enriches KEV entries first [[sec_nvd]]", "Chainguard and ArmorCode"],
-          ["June 10, 2026", "CISA's BOD 26-04 replaces BOD 22-01: federal fix-by dates now follow risk, as short as 3 days [[sec_bod]]", "Chainguard and ArmorCode (More important)"],
           ["June 2026", "Accenture agrees to buy most of Dragos, plus runZero and NetRise, about $4.18 billion [[sec_recap]]", "Industrial security, where Shift5 and Zero Networks also sell (Less important)"],
-          ["July 13, 2026", "The Pentagon suspends CMMC Phase 2 [[sec_hunton]]", "Tevora and Exiger"],
           ["September 22, 2026", "CISA's plan for better CVE data calls the program an essential public good, and counts over 67,000 new CVEs in 2026 by September 18 [[sec_cvequality]]", "Chainguard and ArmorCode"],
-          ["December 9, 2026", "FedRAMP reports 92 new certifications in fiscal 2026, 26 of them under 20x [[sec_fedramp15]]", "Exiger and Tevora"],
           ["December 12, 2026", "A stopgap funding law extends, to March 19, 2027, the 2015 law that protects companies sharing threat data with the government [[sec_cisa15_hunton sec_ermer sec_crfb]]", "Every security vendor (Less important)"],
           ["December 17, 2026", "CISA adds a flaw in PingAM, Ping's access management product, to KEV, with a federal fix-by date of December 20 [[sec_kev sec_securecom]]", "Ping (More important)"]
         ]

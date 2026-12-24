@@ -15,9 +15,8 @@ window.CARD["legrand-logistics-analyst"] = {
  "line": "application, then an HR interview (personality, motivation, values) and a manager interview meant to confirm technical skills, per Legrand's own page; reports for other Legrand jobs add a panel, a case or practical exercise presented on site, or an Excel test (Brazil): 2 to 4 interviews, 2 weeks in three reports and 30 days to 4 months in others [candidate reports only, 2017 to 2026 and undated; no report for this title]; the posting has no end date.",
  "risk": "the manager interview is meant to confirm technical skills, and you have no transportation job (report 012), so freight vocabulary and a freight savings or variance analysis must be ready before that call.",
  "first": [
-  "freight",
-  "excel",
-  "ship-data"
+  "ship-data",
+  "excel"
  ],
  "short": [
   "What decides it: the manager interview on freight and numbers. Legrand's own steps are an HR interview on personality, motivation and values, then a manager interview on technical skills and background (as of 2026-12-23). The job is freight spend, carrier performance, lane and mode studies, budget, accruals and variance, and carrier bids (as of 2026-12-23).",
@@ -86,16 +85,9 @@ window.CARD["legrand-logistics-analyst"] = {
   {
    "tier": "more",
    "ids": [
-    "freight"
-   ],
-   "why": "the core of the job; the site's guide was built from this posting."
-  },
-  {
-   "tier": "more",
-   "ids": [
     "ship-data"
    ],
-   "why": "the posting names TMS, ERP, and freight audit and payment data: how one shipment's records join from tender to payment, how audit exceptions are worked, and the accrual."
+   "why": "the core of the job; the site's guide was built from this posting; the posting names TMS, ERP, and freight audit and payment data: how one shipment's records join from tender to payment, how audit exceptions are worked, and the accrual; a rolling forecast and what each miss teaches, told for data center deliveries."
   },
   {
    "tier": "more",
@@ -116,7 +108,7 @@ window.CARD["legrand-logistics-analyst"] = {
    "ids": [
     "dc-supply"
    ],
-   "why": "LTL, freight class, accessorials, Incoterms and FOB."
+   "why": "LTL, freight class, accessorials, Incoterms and FOB; expedites and shortages from the plant side."
   },
   {
    "tier": "more",
@@ -135,7 +127,7 @@ window.CARD["legrand-logistics-analyst"] = {
   {
    "tier": "more",
    "ids": [
-    "capex"
+    "pm-budget"
    ],
    "why": "budget variance and accruals, named in the posting."
   },
@@ -144,14 +136,7 @@ window.CARD["legrand-logistics-analyst"] = {
    "ids": [
     "vendors"
    ],
-   "why": "RFQs, RFPs and supplier scorecards for carriers."
-  },
-  {
-   "tier": "more",
-   "ids": [
-    "bids"
-   ],
-   "why": "bid analysis for carriers is a named duty; this topic levels construction bids, the same idea."
+   "why": "RFQs, RFPs and supplier scorecards for carriers; bid analysis for carriers is a named duty; this topic levels construction bids, the same idea; carrier negotiations are named; no reports either way."
   },
   {
    "tier": "more",
@@ -159,13 +144,6 @@ window.CARD["legrand-logistics-analyst"] = {
     "dash"
    ],
    "why": "the KPI scorecards in the posting."
-  },
-  {
-   "tier": "more",
-   "ids": [
-    "negotiate"
-   ],
-   "why": "carrier negotiations are named; no reports either way."
   },
   {
    "tier": "more",
@@ -198,23 +176,9 @@ window.CARD["legrand-logistics-analyst"] = {
   {
    "tier": "more",
    "ids": [
-    "hire-manager"
+    "why"
    ],
-   "why": "Legrand's own second step is a manager interview meant to confirm technical skills."
-  },
-  {
-   "tier": "less",
-   "ids": [
-    "dc-forecast"
-   ],
-   "why": "a rolling forecast and what each miss teaches, told for data center deliveries."
-  },
-  {
-   "tier": "less",
-   "ids": [
-    "mrp"
-   ],
-   "why": "expedites and shortages from the plant side."
+   "why": "Legrand's own second step is a manager interview meant to confirm technical skills; no transportation job yet."
   },
   {
    "tier": "less",
@@ -229,13 +193,6 @@ window.CARD["legrand-logistics-analyst"] = {
     "ind-dc"
    ],
    "why": "for \"why Legrand\": it has a sentence on Legrand's data center sales."
-  },
-  {
-   "tier": "less",
-   "ids": [
-    "hire-fit"
-   ],
-   "why": "no transportation job yet."
   },
   {
    "tier": "skip",

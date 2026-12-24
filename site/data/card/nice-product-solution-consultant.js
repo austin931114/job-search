@@ -15,9 +15,8 @@ window.CARD["nice-product-solution-consultant"] = {
  "line": "no published steps; NICE presales and sales engineer reports describe 3 to 5 interviews: a recruiter screen, a hiring manager call, peer and technical calls, then a demo or presentation of 30 to 60 minutes; about two weeks for NICE Actimize on Indeed (candidate reports only; none for this title).",
  "risk": "the posting asks for 5+ years of presales, deal wins and DCGA knowledge that you do not have, and the Actimize unit this job sits in is up for sale.",
  "first": [
-  "demo",
-  "fin-records",
-  "discovery"
+  "discovery",
+  "fin-records"
  ],
  "short": [
   "No published steps. NICE presales and sales engineer reports describe 3 to 5 interviews that end in a demo or presentation of 30 to 60 minutes to several NICE people, in two reports on a product of the candidate's choice; a 2025 Actimize sales engineer loop had five interviews, one of them with peers [candidate reports only, 3 of 11]. Expect the demo to decide it.",
@@ -87,16 +86,9 @@ window.CARD["nice-product-solution-consultant"] = {
   {
    "tier": "more",
    "ids": [
-    "demo"
-   ],
-   "why": "the demo or presentation is the most reported round."
-  },
-  {
-   "tier": "more",
-   "ids": [
     "discovery"
    ],
-   "why": "the posting leads with discovery and requirements."
+   "why": "the demo or presentation is the most reported round; the posting leads with discovery and requirements."
   },
   {
    "tier": "more",
@@ -188,7 +180,7 @@ window.CARD["nice-product-solution-consultant"] = {
   {
    "tier": "more",
    "ids": [
-    "writing",
+    "reply",
     "vendors"
    ],
    "why": "answering RFIs and RFPs is a named skill; the second topic shows them from the buyer's side."
@@ -218,11 +210,10 @@ window.CARD["nice-product-solution-consultant"] = {
   {
    "tier": "less",
    "ids": [
-    "hire-fit",
     "stories",
     "questions"
    ],
-   "why": "."
+   "why": "a 2025 Actimize loop ended with no reply after its fifth interview; follow up politely if a step goes quiet."
   },
   {
    "tier": "less",
@@ -230,13 +221,6 @@ window.CARD["nice-product-solution-consultant"] = {
     "oa-speed"
    ],
    "why": "older NICE engineering reports had aptitude or numeracy tests; none reported for presales."
-  },
-  {
-   "tier": "less",
-   "ids": [
-    "hire-follow"
-   ],
-   "why": "a 2025 Actimize loop ended with no reply after its fifth interview; follow up politely if a step goes quiet."
   }
  ],
  "missing": [

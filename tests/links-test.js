@@ -23,8 +23,10 @@ const GROUPS = W.SUBJECTS, TOPICS = [].concat(...GROUPS.map((g) => g.list)), GUI
 const topicIds = ids(TOPICS), groupIds = ids(GROUPS), sectionIds = ids(W.GUIDE), wordIds = ids(W.GLOSSARY), quizIds = ids(W.QUESTIONS), quizTopics = ids(W.TOPIC_LIST),
   roleIds = ids(W.ROLES), cardIds = ids(W.CARDS), kindIds = ids(W.PLANS.kinds), timeIds = ids(W.PLANS.times), employerIds = ids(W.BEHAVIORAL.employers), taskTypes = new Set(W.SCEN.map((s) => s.type));
 // Where each question and each case is told: the topic that lists it, after the merges in data/moved.js.
-const MOVED = W.MOVED || {}, now = (x) => { const m = MOVED.parts || MOVED.topics ? Object.assign({}, MOVED.parts, MOVED.topics) : MOVED; for (let i = 0; i < 10 && m[x] && m[x] !== x; i++) x = m[x]; return x; };
-const listedIn = (field) => { const at = {}; TOPICS.forEach((s) => split(s[field]).forEach((r) => { (at[now(r)] = at[now(r)] || []).push(now(s.id)); })); return at; };
+// A text and a topic can have the same id (pm-forecast), so each has its own list.
+const MOVED = W.MOVED || {}, follow = (m, x) => { for (let i = 0; i < 10 && m[x] && m[x] !== x; i++) x = m[x]; return x; };
+const now = (x) => follow(MOVED.parts || {}, x), nowTopic = (x) => follow(MOVED.topics || {}, x);
+const listedIn = (field) => { const at = {}; TOPICS.forEach((s) => split(s[field]).forEach((r) => { (at[now(r)] = at[now(r)] || []).push(nowTopic(s.id)); })); return at; };
 const told = listedIn('read'), deeper = listedIn('deeper'), cases = listedIn('cases');
 const exists = (ref) => { const i = ref.indexOf('#'), g = GUIDES[ref.slice(0, i)], x = ref.slice(i + 1); return i < 0 ? sectionIds.has(ref) : !!g && (/^p-/.test(x) && (g.patterns || []).some((p) => 'p-' + p.id === x) || g.topics.some((t) => t.id === x)); };
 const caseExists = (ref) => { const g = GUIDES[ref.split('#')[0]]; return !!g && (g.scenarios || []).some((s) => s.id === ref.split('#')[1]); };
@@ -60,7 +62,7 @@ function faults(href) {
     // Without topic=, the page finds the topic. A question that was merged opens the one that took its place.
     const ref = now(q.q), at = told[ref] || deeper[ref];
     is(exists(ref), 'a question that does not exist', q.q);
-    is(at && (!q.topic || at.indexOf(now(q.topic)) >= 0), 'a question of another topic', q.q + ' is in ' + (at || ['no topic']).join(', ') + (q.topic ? ', not in ' + q.topic : ''));
+    is(at && (!q.topic || at.indexOf(nowTopic(q.topic)) >= 0), 'a question of another topic', q.q + ' is in ' + (at || ['no topic']).join(', ') + (q.topic ? ', not in ' + q.topic : ''));
   }
   if (a.page === 'case.html' && q.id) is(caseExists(q.id) && cases[q.id], 'a task that does not exist', q.id);
   if (a.page === 'quiz.html') each('ids', quizIds, 'a quiz question that does not exist');

@@ -46,6 +46,9 @@
       cmds: [
         { c: "docker buildx build --platform linux/amd64 -t REGISTRY/app:TAG --push .", m: "Builds for the server's CPU type and pushes the result. [[d-plat]]" }
       ],
+      deep: [
+        "**`exec format error` on the right CPU type.** Then the start script has no first line such as `#!/bin/sh`. [[man-execve]]"
+      ],
       q: "The same Dockerfile builds on your laptop and fails in the pipeline. What do you compare?",
       a: "I compare the inputs, because the Dockerfile is the same. The pipeline starts from a clean checkout, with an empty cache, and maybe on another CPU type. So I have three suspects. First, a file that's on my laptop but not in Git, for example because it's in the ignore list. Second, a step that's been cached on my laptop for months. The command may be broken by now, and I'd never see it. Third, a package that has no ready-made build for that CPU. To test it, I clone the repository into a new folder and build with no cache. If that fails too, it was never a pipeline problem, and now I can fix it on my own machine, which is much faster. If it works, I compare the build arguments and the CPU type next.",
       basis: "know", c: ["docker build --no-cache ."], s: "d-inval d-plat d-ctx" },
@@ -57,7 +60,7 @@
       short: "It tells me the process was killed: 137 is 128 plus 9, and 9 is the kill signal. It doesn't tell me who sent it. I'd check the `OOMKilled` flag for memory first. If that's false, a common cause is an app that ignores the stop signal, so Docker kills it, on Linux after 10 seconds by default, and in Kubernetes a failed liveness probe is a third case.",
       points: ["137 is 128 plus 9, so the process got the kill signal.", "The code doesn't say who sent the signal.", "Check the `OOMKilled` flag first: if it's true, the container ran out of memory.", "If it's false, think of a stop that took too long, or in Kubernetes a failed liveness probe.", "Save the logs and the flag before you restart anything, because the next start resets the flag."],
       table: { head: ["Code", "Meaning", "Look at"], rows: [
-        ["0", "The process finished normally [[d-runref]]", "Did the server go to the background?"],
+        ["0", "The process finished normally [[d-runref]]", "The start command: was it ever a long-running service, or did the server go to the background?"],
         ["1 or another small number", "The app stopped with its own error [[d-exit]]", "The last lines of `docker logs`"],
         ["125", "Docker itself failed, for example because the port was taken [[d-exit]]", "The message from `docker run`"],
         ["126 or 127", "The command can't be run, or doesn't exist [[d-exit]]", "Execute permission, spelling, base image"],
@@ -66,7 +69,8 @@
       ] },
       breaks: [
         "**A restart policy hides a crash.** `docker ps` says `Up`, but the container started 20 seconds ago. Each start also resets the exit code and the memory flag. [[d-restart d-src-state]]",
-        "**`docker stop` always takes 10 seconds.** The app never gets the stop signal, often because a shell script starts it without `exec`. On Linux, Docker waits 10 seconds by default and then kills it, and requests in progress are lost. [[d-stop d-ref]]"
+        "**`docker stop` always takes 10 seconds.** The app never gets the stop signal, often because a shell script starts it without `exec`. On Linux, Docker waits 10 seconds by default and then kills it, and requests in progress are lost. [[d-stop d-ref]]",
+        "**A setting or a password is missing,** so the app stops right at the start. The last log lines say which one."
       ],
       cmds: [
         { c: "docker ps -a", m: "Stopped containers too, with their exit code." },
@@ -76,8 +80,8 @@
       a: "It tells me the process was killed. 137 is 128 plus 9, and 9 is the kill signal. It doesn't tell me who sent the signal. Memory is my first guess, so I check the OOMKilled flag. If it's true, the container ran out of memory, and I compare the highest use with the limit before I raise anything. If it's false, something else killed it. A common case is a normal stop: Docker asks the app to stop, waits 10 seconds by default on Linux, and then kills it. So 137 after every deployment often means that the app ignores the stop signal. In Kubernetes there's a third case, a failed liveness probe. One thing I'd do before I restart anything is save the logs and the flag, because the next start resets the flag.",
       basis: "know", s: "bash-exit d-stop d-src-state k-probes" },
 
-    { id: "dnet", group: "docker", imp: "less", title: "Docker networking: names and ports",
-      why: "Less important: 53% of DevOps postings name networking in general, and one reported interview, for a junior DevOps job in 2025, asked what Docker Compose is and how it works, a follow-up here. The same checks of port and address come back in Services and DNS: finding a Pod, which is More important.",
+    { id: "dnet", group: "docker", imp: "more", title: "Docker networking: names and ports",
+      why: "More important: 53% of DevOps postings name networking in general, and one reported interview, for a junior DevOps job in 2025, asked what Docker Compose is and how it works, a follow-up here. The same checks of port and address come back in Services and DNS: finding a Pod, which is More important.",
       what: "Containers on the same network that you created find each other by name. Containers on the default network don't. From outside, nothing gets in until you publish a port with `-p HOST:CONTAINER`. [[d-bridge d-port]]",
       short: "I'd check three things in order: whether the port is published, which address the app listens on, and whether it answers from inside. `docker ps` shows the published ports, the host port first. If the app listens on 127.0.0.1, only that container can reach it, so I'd change it to 0.0.0.0. If a request inside the container works, the app is fine, and the problem is the port, the address or a cloud firewall.",
       points: ["Check that the port is published: `docker ps` shows the host port first, then the container's port.", "Check the address: an app that listens on 127.0.0.1 can be reached only inside its own container, so it needs 0.0.0.0.", "Run a request inside the container: if that works and the outside doesn't, the app is fine.", "If it fails inside too, stop looking at the network and read the app's log.", "On a cloud server, also check the firewall around it, such as the security group."],
@@ -86,7 +90,8 @@
         "**`EXPOSE` was taken for a published port.** It's only a note in the Dockerfile. [[d-ref]]",
         "**The wrong port between two services.** From one container to another, use the container's port, such as `db:5432`, even when the host port is different. [[d-composenet]]",
         "**`localhost` was used for another container.** It means the container itself. With Docker Desktop, the laptop is `host.docker.internal`. [[d-hostint]]",
-        "**An open database.** `-p 5432:5432` opens the port on every address of the server, and Ubuntu's `ufw` firewall may not stop it. [[d-port d-pf]]"
+        "**An open database.** `-p 5432:5432` opens the port on every address of the server, and Ubuntu's `ufw` firewall may not stop it. [[d-port d-pf]]",
+        "Two containers want the same port of the machine. Only one can have it. [[aws-networking-networkmode-host]]"
       ],
       cmds: [
         { c: "docker ps", m: "The published ports, for example `0.0.0.0:8080->80/tcp`." },

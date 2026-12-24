@@ -124,14 +124,7 @@ window.CARD["databento-technical-support-engineer-l1"] = {
    "ids": [
     "reply"
    ],
-   "why": "accurate ticket status and escalations with context are named duties."
-  },
-  {
-   "tier": "more",
-   "ids": [
-    "writing"
-   ],
-   "why": "docs, FAQ and onboarding improvements and occasional tutorials are duties, and the FAQ grades written work on writing, organization, correctness and research."
+   "why": "accurate ticket status and escalations with context are named duties; docs, FAQ and onboarding improvements and occasional tutorials are duties, and the FAQ grades written work on writing, organization, correctness and research."
   },
   {
    "tier": "more",
@@ -180,7 +173,7 @@ window.CARD["databento-technical-support-engineer-l1"] = {
    "ids": [
     "why"
    ],
-   "why": "the form asked why you are interested."
+   "why": "the form asked why you are interested; an L1 title sits below your engineering level; the posting does not name it; no reports either way; the first round is probably with the hiring manager or a support lead [inferred]; no reports either way."
   },
   {
    "tier": "more",
@@ -255,23 +248,16 @@ window.CARD["databento-technical-support-engineer-l1"] = {
   {
    "tier": "more",
    "ids": [
-    "onboarding"
+    "tam-account"
    ],
    "why": "customer onboarding is a named L1 issue, and onboarding materials are a named duty."
   },
   {
    "tier": "more",
    "ids": [
-    "offer"
+    "hire-pay"
    ],
    "why": "two references, usually former managers, come near the offer, and an L1 offer may land low in a wide range."
-  },
-  {
-   "tier": "less",
-   "ids": [
-    "hire-fit"
-   ],
-   "why": "an L1 title sits below your engineering level; the posting does not name it; no reports either way."
   },
   {
    "tier": "less",
@@ -279,13 +265,6 @@ window.CARD["databento-technical-support-engineer-l1"] = {
     "rounds-support"
    ],
    "why": "the usual support rounds at other employers; no reports either way for Databento."
-  },
-  {
-   "tier": "less",
-   "ids": [
-    "hire-manager"
-   ],
-   "why": "the first round is probably with the hiring manager or a support lead [inferred]; no reports either way."
   },
   {
    "tier": "less",
@@ -367,7 +346,7 @@ window.CARD["databento-technical-support-engineer-l1"] = {
   {
    "tier": "less",
    "ids": [
-    "hire-follow"
+    "questions"
    ],
    "why": "only selected candidates are contacted, with no feedback before the first round, so a note before then gets no answer."
   }

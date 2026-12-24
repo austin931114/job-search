@@ -103,7 +103,7 @@ The old folders now hold only small pages with the old file names, which open th
 | Path | Content |
 |---|---|
 | `site/data/files.js` | The data files of each kind, in load order. A new data file must be listed here |
-| `site/data/subjects.js` | The subject map: 314 subjects in 21 groups. For each one, what to be able to do, what to read (the best place first), what stays closed until there is time, the same subject in other guides, and which cases, questions, exercises and terms belong to it. The comment at the top explains the fields |
+| `site/data/subjects.js` | The subject map: 275 subjects in 21 groups. For each one, what to be able to do, what to read (the best place first), what stays closed until there is time, the same subject in other guides, and which cases, questions, exercises and terms belong to it. The comment at the top explains the fields |
 | `site/data/paths.js` | The study sheets: 23 job families with the titles that belong to them, their rounds, and the subjects of each round in order of importance |
 | `site/data/picks.js` | Written by `tools/subject-picks.js` from the map and the data: which items each subject shows and which files its page has to load. Don't edit it by hand |
 | `site/ask.js`, `site/data/asked.js` | The question engine: every text of the guides as one interview question, how often candidates report it, and the plan made from them. `asked.js` is written by `tools/build-asked.mjs`. Don't edit it by hand |
@@ -251,6 +251,7 @@ Every number is a labelled setting in `site/learn/review.js`. They are design ch
 | `research/52-gaps-industries-2026-12-23.md` | Industry topics that the employer cards found missing: voice agents, public sector work, shipment tracking, crypto, export controls, sales tax and more |
 | `research/53-gaps-markets-2026-12-23.md` | Market primers for 22 employers: what the company sells, to whom, how it earns money and who it competes with |
 | `research/54-learning-skills-2026-12-23.md` | Learning skills for AI assistants that were read and checked, and what they changed on the site |
+| `research/55-interview-first-rebuild-2026-12-23.md` | The rebuild around the interview question: which duplicate parts, topics and quiz questions were merged, and what was compared and kept apart |
 
 ## How reliable the content is
 

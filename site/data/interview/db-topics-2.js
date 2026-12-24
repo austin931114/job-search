@@ -65,7 +65,8 @@
         ] },
       checks: [
         "\"The numbers are wrong, but nothing failed\" is the typical complaint.",
-        "Look for code that reads a value, calculates in the app, and writes the result back."
+        "Look for code that reads a value, calculates in the app, and writes the result back.",
+        "For a change that vanished, compare the times of the two writes."
       ],
       breaks: [
         "Saying \"it was in a transaction, so it can't happen\". At the default level, a transaction alone doesn't prevent a lost update.",
@@ -101,7 +102,7 @@
     { id: "cantconnect", group: "connect", imp: "more", title: "The app can't connect",
       terms: ["name-resolution-error", "connection-timed-out", "connection-refused", "security-group", "database-port", "loopback-address"],
       why: "More important: 8 of the 25 support roles at database companies behind this guide name connections, pools or proxies, and 51 of the 116 candidate reports name networking. In 2024 an AWS support candidate got a case about an app that can't reach its database. [[r22]]",
-      what: "The error tells you how far the connection got. For the path inside AWS, see also \"RDS: when the app can't connect\" in the Web and mobile guide. [[kc_conn pg_start]]",
+      what: "The error tells you how far the connection got. [[kc_conn pg_start]]",
       short: "I read the error first, because it says how far the connection got. A name that can't be found is DNS or a typo; a timeout means nothing answered, so I check the security group, the route and the address; refused means nothing listens on that port. A password or permission error is good news, because the network works. I test from the app's own server, and ask what changed.",
       points: ["Read the error first, because it tells you how far the connection got.", "A timeout means that nothing answered, so check the security group, the route and the address.", "Refused means that you reached a machine but nothing listens on that port, so check that the database is running and listening there.", "A password or permission error is good news, because the network works and the database answered.", "Test from the same server as the app, and ask what changed, such as a new subnet or a new password."],
       table: { head: ["What you see", "How far it got", "Check"],
@@ -114,8 +115,8 @@
           ["`remaining connection slots are reserved`", "The database answered", "It's full. See the topic Too many connections [[pg_conn]]"]
         ] },
       checks: [
-        "Test from the machine that has the problem. `nc -zv HOST 5432` for the port, then `psql` for the login.",
-        "On RDS, a new subnet or a new security group on the app's side is the classic reason. The database's group must allow the app's group. [[kc_conn]]",
+        "Test from the machine that has the problem. `nc -zv HOST 5432` for the port, then `psql` for the login. Ping proves nothing, because RDS does not answer it. The ports: PostgreSQL 5432, MySQL 3306, SQL Server 1433. [[kc_conn]]",
+        "On RDS, a new subnet or a new security group on the app's side is the classic reason. The database's group must allow the app's group. If the client is outside the VPC, check the public access setting too. [[kc_conn]]",
         "AWS has a runbook that checks this path for you: `AWSSupport-TroubleshootConnectivityToRDS`. [[kc_conn]]"
       ],
       breaks: [
@@ -167,17 +168,20 @@
         "Many `idle in transaction`: the code holds a connection while it does something else, such as calling an API.",
         "Many `active`: slow queries, or a lock.",
         "Do the sum: 10 containers x 4 workers x 15 connections = 600. PostgreSQL's limit is typically 100. [[pg_conn]]",
-        "Many short clients, such as Lambda functions, need a proxy or a pooler between them and the database. [[rds_proxy]]",
-        "In .NET, every different connection string gets its own pool. One login per customer means one pool per customer. [[ms_pool]]"
+        "Many short clients need a proxy or a pooler in front. Each copy of a Lambda function opens its own connection, so 500 copies want 500, and a pool inside the function does not help much. RDS Proxy shares a smaller set among them. [[rds_proxy]]",
+        "In .NET, every different connection string gets its own pool. One login per customer means one pool per customer. [[ms_pool]]",
+        "On RDS, put the CloudWatch metric `DatabaseConnections` next to the traffic. If it climbs while the traffic falls, suspect a leak. [[kc_metrics]]",
+        "`select application_name, state, count(*) from pg_stat_activity where state is not null group by application_name, state order by count(*) desc;` counts the connections by app and state. Without the `where`, the server's own processes show up too. [[pg_act]]"
       ],
       breaks: [
         "Raising the limit to 2,000 straight away. Every PostgreSQL connection is its own process, so it costs memory and a restart, and the same CPU cores still do the work. [[pg_arch pg_conn]]",
         "Taking every \"too many connections\" message for the server's limit. `QueuePool limit` comes from the app's own pool, so look at what the code does with a connection. [[sa_err]]",
-        "Forgetting to do the sum. 10 containers with 4 workers and 15 connections each are 600, and PostgreSQL's limit is typically 100. [[pg_conn]]"
+        "Forgetting to do the sum. 10 containers with 4 workers and 15 connections each are 600, and PostgreSQL's limit is typically 100. [[pg_conn]]",
+        "Blaming the limit when one slow query holds its connections, so that all others wait."
       ],
       q: "The customer wants max_connections raised from 100 to 2,000. What do you say?",
       a: "I'd ask what those connections are for, and look at them before I change anything. I group the sessions by app and by state. If most are idle, the database isn't busy. It just has too many visitors, so a pooler or RDS Proxy in front lets many clients share a few connections. If they're idle in a transaction, the code borrows a connection and then does something slow, like calling another service. That's a fix in the code: read, give the connection back, make the call, and then connect again to save. If they're active, there's a slow query or a lock behind it. Two thousand would cost memory, because every PostgreSQL connection is its own process, and it needs a restart. It also wouldn't help, because the same CPU cores do the work. I can raise it a little to get them through today, which needs a restart too, and say clearly that it's not the fix.",
-      basis: "know", s: "pg_conn pg_arch rds_proxy sa_err" },
+      basis: "know", s: "pg_conn pg_arch rds_proxy sa_err youtube-watch-3" },
 
     { id: "timeouts", group: "connect", imp: "less", title: "Timeouts: who gave up?",
       why: "Less important: one of the 25 support roles at database companies behind this guide names timeouts, and GitLab's support workflow lists repeated timeouts as a sign of a database problem. [[r22 h_gitlabdb]] Learn it anyway, because every slow system ends in a timeout.",
@@ -205,24 +209,6 @@
       q: "An export always fails after exactly 60 seconds. What does that tell you?",
       a: "The round number tells me that a timer stopped it. The work didn't break by itself. So I look for who has a limit of 60 seconds. It's often the web server or the load balancer, and the browser then shows a 504. I'd check whether the database logged an error at the same time. If it didn't, the database never stopped anything, and the query may still be running. That's worth checking right away, because every new click starts another copy, and soon the whole site is slow. I'd cancel the extra copies first. Then I have two choices. Make the query faster, if the plan shows waste. Or run the export in the background, and send a link when it's ready. I'd raise the timeout only to buy time. And I'd set a statement limit in the database that is shorter than the web server's, so forgotten queries stop by themselves.",
       basis: "know", s: "pg_client" },
-
-    { id: "bigresult", group: "connect", imp: "less", title: "It connects, but big results hang",
-      why: "Less important: one Elastic support candidate (2025) reports a case like this, a port test that works while a transfer fails. [[r22]] Amazon Redshift's documentation describes the same problem. [[rs_hang]]",
-      what: "Small packets get through and full-size ones don't. It looks like a slow query, but the database is only waiting to send the rows. [[rs_hang]]",
-      short: "I'd suspect the network path, and packet size in particular. A small query fits in one small packet, but a big result fills whole packets, and the VPN has a lower limit. If a firewall blocks the message that asks for smaller packets, the big ones just disappear, and the client waits forever. I'd test with a long text that reads no table, then use `tracepath` to find the largest packet that gets through.",
-      points: ["Suspect the network path, and packet size in particular.", "A small query fits in one small packet, but a big result fills whole packets, and the VPN has a lower limit.", "If a firewall blocks the message about the size, the big packets disappear and the client waits forever.", "Test with a long text that reads no table: if that hangs too, the tables and the plan are innocent.", "Find the largest packet with `tracepath`, then allow those messages through the firewall, or use smaller packets on the VPN."],
-      breaks: [
-        "Inside a VPC, packets can be 9,001 bytes. Over an internet gateway or a VPN, the limit is 1,500. [[ec2_mtu]]",
-        "Database traffic normally marks its packets \"don't fragment\". A too large one is dropped, and the sender gets a message. If a firewall blocks that message, the sender never learns, and the transfer hangs. [[ec2_mtu]]",
-        "Looks similar: a firewall or NAT gateway forgets quiet connections. A NAT gateway does that after 350 seconds, so a long, silent query loses its connection. [[vpc_nat]]"
-      ],
-      cmds: [
-        { c: "tracepath HOST", m: "The largest packet that fits, step by step. [[m_trace]]" },
-        { c: "psql ... -c \"select repeat('x', 100000)\"", m: "A big answer without any table. If `select 1` works and this hangs, it isn't your query." }
-      ],
-      q: "SELECT 1 works, but a bigger query hangs, and only over the VPN. What do you suspect?",
-      a: "I'd suspect the network path, and packet size in particular. A small query fits in one small packet. A big result fills whole packets, and the VPN has a lower limit than the network behind it. Normally the network tells the sender to use smaller packets. If a firewall blocks that message, the big packets just disappear, and the client waits forever. I'd test it in two steps. First, a query that returns a long text without reading any table. If that hangs too, the tables and the plan are innocent. Then I check in the database what the session is doing. If it's waiting to send to the client, the query isn't the slow part. Next, I use tracepath, or pings of a fixed size, to find the largest packet that gets through. The fix is to allow those control messages through the firewall, or to use a smaller packet size on the VPN.",
-      basis: "know", s: "ec2_mtu m_trace" },
 
     // ------------------------------------------------------------ copies, failover, recovery
     { id: "replica", group: "copies", imp: "more", title: "How replication works, and building a replica",
@@ -279,8 +265,8 @@
     { id: "failover", group: "copies", imp: "more", title: "Failover: the database is back, the app isn't",
       why: "More important: 9 of the 25 support roles at database companies behind this guide name replication, high availability or failover, and two of them use the word failover. An AWS support posting in Seattle lists a failed failover. The usual support case is an app that stays down after the database is back. [[r22]]",
       what: "On RDS with one standby, a failover usually takes 60 to 120 seconds. The app often stays down much longer. [[rds_fail]]",
-      short: "The database was fine after a minute, so I'd look at the app. It kept dead connections to the old server, or something remembered the old IP address for too long, or the code connects once at the start and never tries again. Somebody probably restarted it at 14:20. The real fix is a pool that tests connections before use, a connect timeout, a short DNS cache and a retry.",
-      points: ["The database was fine after a minute, so look at the app.", "It kept dead connections, remembered the old IP address, or never tried to connect again.", "Prove it with the exact times in the RDS events and the app's own errors.", "\"Connection closed\" means dead connections, and a connect timeout means the old address.", "Fix it with a pool that tests connections, a connect timeout, a short DNS cache and a retry."],
+      short: "I keep a second copy in another zone that is always up to date. On RDS, that is Multi-AZ: every write goes to both copies, and RDS switches by itself, usually in 60 to 120 seconds. The name then points to the new server, so the app must reconnect and not keep the old address. A read replica is for more reading. It can be behind, and it takes over only when somebody promotes it. Neither one is a backup.",
+      points: ["Multi-AZ keeps a standby in another Availability Zone, and every write goes to both.", "When the primary fails, RDS switches by itself, usually in 60 to 120 seconds.", "The name stays the same and points to the new server, so the app has to connect again.", "A read replica is for reading. It can be behind, and it takes over only when somebody promotes it. Then it is a separate database.", "Neither is a backup, because both copy mistakes too."],
       table: { head: ["", "Multi-AZ standby", "Read replica"],
         rows: [
           ["Made for", "Staying up", "More reading"],
@@ -288,6 +274,9 @@
           ["Can you read from it?", "No, not with a single standby [[rds_maz]]", "Yes"],
           ["Takes over", "By itself: same name, new IP address", "Only when someone promotes it"]
         ] },
+      more: [
+        { title: "An app that stays down after a failover: what to check", items: ["The database was fine after a minute, so look at the app.", "It kept dead connections, remembered the old IP address, or never tried to connect again.", "Prove it with the exact times in the RDS events and the app's own errors.", "\"Connection closed\" means dead connections, and a connect timeout means the old address.", "Fix it with a pool that tests connections, a connect timeout, a short DNS cache and a retry."] }
+      ],
       checks: [
         "Did the failover finish? Look at the RDS events.",
         "Can you connect with the same name and write a row? Then the database is fine.",
@@ -298,9 +287,9 @@
         "Stopping after somebody restarted the app. That fixed it for now, but the dead connections, the DNS cache and the missing retry are still there.",
         "Counting on a read replica as the standby. It may be behind, and it only takes over when someone promotes it. [[rds_rr]]"
       ],
-      q: "RDS failed over at 14:02 and was ready at 14:03. The app was down until 14:20. Why?",
-      a: "The database was fine after a minute, so I'd look at the app. There are three usual reasons. It still held connections to the old server and kept using them, although they were dead. Or something remembered the old IP address for too long, because the name now points to the other server. Or the code opens one connection when it starts and never tries again. Somebody probably restarted it at 14:20, and that fixed it for now. I'd prove it with two things: the RDS events with the exact times, and the app's own errors. \"Connection closed\" means dead connections, and a connect timeout means the old address. The real fix is a connection pool that tests a connection before use, a connect timeout, a short DNS cache, and a retry. Then I'd suggest a planned failover in a test system. AWS lets you start one yourself, so you can see if the app recovers alone.",
-      basis: "know", s: "rds_fail rds_maz rds_rr" },
+      q: "How do you make a database highly available, and what happens in a failover?",
+      a: "I keep a second copy in another Availability Zone, so that one broken server or zone doesn't stop the business. On RDS, that is Multi-AZ. Every write goes to the primary and to the standby before it counts as saved, so no confirmed write is lost. When the primary fails, RDS promotes the standby by itself. That usually takes 60 to 120 seconds, and with Aurora and a replica often less than 60. The name of the database stays the same, but it now points to another server. So the app must notice the broken connections, look the name up again and try again. If it doesn't, it stays down although the database is back. A read replica is something else. It's for more reading, it can be a moment behind, and it takes over only when somebody promotes it. Neither one is a backup, because both copy a wrong delete too. So I also keep automated backups. Then I test it: RDS lets you start a failover yourself, and you see if the app recovers alone.",
+      basis: "know", s: "rds_fail rds_maz rds_rr youtube-watch youtube-watch-2 aws-read-replicas aws-faqs" },
 
     { id: "backup", group: "copies", imp: "more", title: "Backups, and going back to a moment in time",
       terms: ["pitr", "automated-backups", "transaction-log", "rpo", "rto", "transaction"],
@@ -315,7 +304,7 @@
           ["Retention", "How far back you can go. RDS keeps up to 35 days [[rds_ret]]", "\"How late do you usually notice mistakes?\""]
         ] },
       checks: [
-        "On RDS the log is saved every five minutes, so the newest moment you can restore is usually about five minutes ago. [[rds_pit]]",
+        "On RDS the log is saved every five minutes, so the newest moment you can restore is usually about five minutes ago. `aws rds describe-db-instances` shows it as `LatestRestorableTime`. [[rds_pit]]",
         "After an RDS restore, check the security group and the parameter group. By default it gets the standard ones, not yours. [[rds_pit]]",
         "A new RDS copy can be slow at first, because it still loads data in the background. [[rds_pit]]",
         "Test it: a backup that nobody has restored is only a hope. In 2017, GitLab found out during an outage that its regular dumps had been failing. [[gl_2017]]"

@@ -1,0 +1,9 @@
+flowchart TD
+  accTitle: One agent or several?
+  accDescr: Start with one agent. Split only for independent work, too much to read, or separate rights. Then a lead gives each helper a clear task, helpers read and report back, and only the lead writes.
+  o{{A reason to split?}}
+  o -->|no| s[Stay with<br/>one agent]:::good
+  o -->|"parallel work, much reading, or separate rights"| l[Lead gives<br/>clear tasks]
+  l --> h1[Helper reads]
+  l --> h2[Helper reads]
+  h1 & h2 -->|"short result, source"| w[Only the lead writes]:::key

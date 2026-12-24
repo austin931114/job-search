@@ -15,9 +15,9 @@ window.CARD["imanage-customer-success-manager-closing-folders"] = {
  "line": "likely a recruiter or HR screen, the hiring manager, one or two team interviews, sometimes a department head; about 3 to 5 short video rounds over 3 to 5 weeks (company average 24 days).",
  "risk": "the job needs Pacific hours and you work on Eastern time, so the screen may end early unless you offer a fixed window of Pacific hours.",
  "first": [
-  "training",
-  "onboarding",
-  "demo"
+  "explain",
+  "tam-account",
+  "discovery"
  ],
  "short": [
   "\"West Coast\" means hours, not a location. The job is remote in the United States; the posting wants someone in Pacific time or able to cover some Pacific hours, with location flexible; pay is $90,000 to $125,000; and it asks for travel to company events, offices and customers 4 to 5 times a year (as of 2026-12-23). Offer a fixed window, for example 11:00 to 19:30 Eastern (8:00 to 16:30 Pacific) on set days.",
@@ -84,37 +84,23 @@ window.CARD["imanage-customer-success-manager-closing-folders"] = {
   {
    "tier": "more",
    "ids": [
-    "onboarding"
-   ],
-   "why": "rollout, adoption, health scores, renewals."
-  },
-  {
-   "tier": "more",
-   "ids": [
-    "demo"
-   ],
-   "why": "webinars and demos are named duties; presentations are 9% of iManage stages."
-  },
-  {
-   "tier": "more",
-   "ids": [
     "tam-account"
    ],
-   "why": "a mock business review, and an account that may not renew."
-  },
-  {
-   "tier": "more",
-   "ids": [
-    "explain"
-   ],
-   "why": "one feature told to a partner, a paralegal and IT."
+   "why": "rollout, adoption, health scores, renewals; a mock business review, and an account that may not renew."
   },
   {
    "tier": "more",
    "ids": [
     "discovery"
    ],
-   "why": "journey maps and account plans start here."
+   "why": "webinars and demos are named duties; presentations are 9% of iManage stages; journey maps and account plans start here."
+  },
+  {
+   "tier": "more",
+   "ids": [
+    "explain"
+   ],
+   "why": "one feature told to a partner, a paralegal and IT; training and webinars from partners to IT administrators are named duties; plan a session, train the trainer and prove adoption."
   },
   {
    "tier": "more",
@@ -140,7 +126,7 @@ window.CARD["imanage-customer-success-manager-closing-folders"] = {
   {
    "tier": "more",
    "ids": [
-    "hire-fit"
+    "why"
    ],
    "why": "no customer success title."
   },
@@ -148,7 +134,6 @@ window.CARD["imanage-customer-success-manager-closing-folders"] = {
    "tier": "more",
    "ids": [
     "recruiter",
-    "why",
     "questions"
    ],
    "why": "."
@@ -161,23 +146,13 @@ window.CARD["imanage-customer-success-manager-closing-folders"] = {
    "why": "how a deal closes (checklist, signature pages, closing book), how a law firm works and buys, what workspaces, versions and ethical walls are, and why adoption is hard."
   },
   {
-   "tier": "more",
-   "ids": [
-    "training"
-   ],
-   "why": "training and webinars from partners to IT administrators are named duties; plan a session, train the trainer and prove adoption."
-  },
-  {
    "tier": "less",
    "ids": [
     "metrics",
     "angry",
-    "advise",
     "leader",
     "ai-tools",
-    "hire-intro",
-    "hire-leaving",
-    "hire-follow"
+    "hire-leaving"
    ],
    "why": "."
   },

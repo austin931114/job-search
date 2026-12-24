@@ -333,8 +333,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "datacenter"
     ],
     "roles": [
-      "pm"
+      "pm",
+      "dc-capacity"
     ],
+    "imp": {
+      "dc-capacity": "skip"
+    },
     "q": "A data hall holds Class A1 enterprise servers. A sensor at the server air inlets reads 29 C. Which statement is right under ASHRAE thermal guidelines?",
     "o": [
       "29 C is inside the recommended range, so no action is needed",
@@ -345,7 +349,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       2
     ],
-    "e": "Facilities should be designed and operated to the recommended range, 18 to 27 C at the IT inlet. The allowable range for A1, 15 to 32 C, is where vendors test that equipment still functions. It is not a design target. 29 C is a warning to fix, not an outage.",
+    "e": "Facilities should be designed and operated to the recommended range, 18 to 27 C at the IT inlet. The allowable range for A1, 15 to 32 C, is where vendors test that equipment still functions. It is not a design target. 29 C is a warning to fix, not an outage. The allowable range is for short times: running there for long can cost reliability, fan power and noise.",
     "w": [
       "The recommended range tops out at 27 C, so 29 C is outside it.",
       "The A1 allowable range goes up to 32 C, so 29 C is still inside it.",
@@ -354,41 +358,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "s": "https://www.ashrae.org/file%20library/technical%20resources/bookstore/supplemental%20files/therm-gdlns-5th-r-e-refcard.pdf",
     "from": [
-      "pm-prep:dc-11"
-    ]
-  },
-  {
-    "id": "dc-12",
-    "t": "datacenter",
-    "topics": [
-      "datacenter",
-      "rack"
-    ],
-    "roles": [
-      "pm",
-      "dc-tech"
-    ],
-    "q": "In a hot aisle and cold aisle layout, the top servers in several racks show high inlet temperatures. A walk-through finds empty rack slots with no blanking panels. What is the most likely cause and fix?",
-    "o": [
-      "Hot exhaust recirculates through the open slots to the server intakes. Install blanking panels and seal openings",
-      "The cold aisle is too cold. Raise the supply air temperature",
-      "The servers face the wrong way. Turn every rack around",
-      "The UPS is overloaded. Move servers to another power path"
-    ],
-    "a": [
-      0
-    ],
-    "e": "Hot aisle and cold aisle layouts work only if hot exhaust cannot mix with cold supply air. Vacant slots let hot air short-circuit back to the intake side. Blocking them off on the intake side, and sealing cable openings, reduces this recirculation.",
-    "w": [
-      "",
-      "A colder cold aisle would not cause hot inlets. Raising supply temperature would make the hot spots worse.",
-      "Nothing points to reversed racks. The open slots explain the symptom directly.",
-      "Inlet temperature is an airflow problem. A UPS overload causes alarms or transfers, not hot intakes."
-    ],
-    "s": "https://www.energy.gov/sites/default/files/2024-07/best-practice-guide-data-center-design.pdf",
-    "from": [
-      "pm-prep:dc-12",
-      "technician-prep:rk-05"
+      "pm-prep:dc-11",
+      "datacenter-ops-prep:cl-02"
     ]
   },
   {

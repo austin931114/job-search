@@ -209,7 +209,7 @@ window.CARD["lumen-software-engineer-ii-ai-native"] = {
   {
    "tier": "less",
    "ids": [
-    "hire-fit"
+    "why"
    ],
    "why": "the posting asks for 0 to 2 years; say why this level and this work."
   },

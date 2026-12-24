@@ -136,7 +136,7 @@ window.CARD["carrot-bi-analytics-engineer"] = {
   {
    "tier": "more",
    "ids": [
-    "hire-manager"
+    "why"
    ],
    "why": "the posting names a 45-minute hiring manager interview; walk through one data model or dashboard in depth."
   },
@@ -159,7 +159,7 @@ window.CARD["carrot-bi-analytics-engineer"] = {
    "ids": [
     "looker"
    ],
-   "why": "two of the four BI tools the posting lists; Tableau is in your CV."
+   "why": "two of the four BI tools the posting lists; Tableau is in your CV; Domo is one of the four example tools in the posting; the others have their own topics."
   },
   {
    "tier": "more",
@@ -222,7 +222,7 @@ window.CARD["carrot-bi-analytics-engineer"] = {
    "ids": [
     "ai-tools"
    ],
-   "why": "the posting's note on AI asks you to use AI responsibly at work."
+   "why": "the posting's note on AI asks you to use AI responsibly at work; checking the SQL that an AI tool writes is what careful AI use means for a BI engineer; no reports either way, and the posting names AI use only in general."
   },
   {
    "tier": "less",
@@ -230,13 +230,6 @@ window.CARD["carrot-bi-analytics-engineer"] = {
     "reconcile"
    ],
    "why": "two teams with two numbers."
-  },
-  {
-   "tier": "less",
-   "ids": [
-    "aidata"
-   ],
-   "why": "checking the SQL that an AI tool writes is what careful AI use means for a BI engineer; no reports either way, and the posting names AI use only in general."
   },
   {
    "tier": "less",
@@ -262,7 +255,7 @@ window.CARD["carrot-bi-analytics-engineer"] = {
   {
    "tier": "less",
    "ids": [
-    "hire-follow"
+    "questions"
    ],
    "why": "two of three Glassdoor reports for other Carrot jobs end in silence or a sour ending."
   },
@@ -272,13 +265,6 @@ window.CARD["carrot-bi-analytics-engineer"] = {
     "gov"
    ],
    "why": "its small cell terms fit reports that employers see."
-  },
-  {
-   "tier": "less",
-   "ids": [
-    "bi-other"
-   ],
-   "why": "Domo is one of the four example tools in the posting; the others have their own topics."
   }
  ],
  "missing": [

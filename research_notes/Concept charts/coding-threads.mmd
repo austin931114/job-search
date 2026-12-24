@@ -1,0 +1,8 @@
+flowchart TD
+  accTitle: Threads, asyncio or processes?
+  accDescr: If the program waits for a network or disk, use threads or asyncio, so the waits overlap. If it computes, the GIL lets only one thread run Python code at a time, so use several processes.
+  a([Slow Python program]) --> q{{Waits or computes?}}
+  q -->|waits| w[Threads or asyncio]
+  q -->|"computes: GIL"| g["Threads take<br/>turns: no gain"]:::key
+  w -->|20 waits| o["0.1 s, not 2 s"]:::good
+  g --> p[Several processes]:::good

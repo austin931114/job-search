@@ -9,7 +9,7 @@
 **Audiences covered:** recruiter-screen, hiring-manager, panel-mixed
 **Evidence strength:** Weak: Lone Wolf publishes no interview steps; 3 Glassdoor reports read as search summaries (2017, 2024 and 2025), none for customer success. Mandarin sources searched 2026-12-23, none found.
 **Process in one line:** Lone Wolf publishes no steps; reports for other roles describe an HR screen, then the hiring manager (with a second manager in 2025), then a final round, and 3 to 4 rounds in a 2024 report [candidate reports only, 2025, 2024 and 2017]; a presentation or success plan is possible, since the posting names both [inferred from JD].
-**Study first:** [Onboarding and customer success](../../site/subject.html?id=onboarding), [Discovery: what does the customer need?](../../site/subject.html?id=discovery), [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics)
+**Study first:** [Keeping a customer: onboarding, accounts at risk, renewals](../../site/subject.html?id=tam-account), [Discovery call and mock demo](../../site/subject.html?id=discovery), [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics)
 **Biggest risk:** the posting asks for 3+ years in a SaaS customer success or account management role, a portfolio and renewals, none of which you have held (report 176); and a 2025 candidate was dropped without follow-up before the final round (as of 2025-06-28; [21]) [candidate reports only, 1 of 3].
 
 ## The 15-minute version (More important)
@@ -100,23 +100,18 @@ Typical: Lone Wolf publishes no steps (as of 2026-12-23; [1], [3]). Reports for 
 Study sheet for the job family: [Implementation, technical account and customer success](../../site/prepare.html?job=implementation)
 
 In order of importance:
-- More important: [Onboarding and customer success](../../site/subject.html?id=onboarding) `onboarding`: success plans, QBRs, health scores and renewals.
-- More important: [Discovery: what does the customer need?](../../site/subject.html?id=discovery) `discovery`: goals, governance and member needs.
+- More important: [Keeping a customer: onboarding, accounts at risk, renewals](../../site/subject.html?id=tam-account) `tam-account`: success plans, QBRs, health scores and renewals; the posting names a portfolio, renewal risk with recovery plans, and presenting to boards; renewing customers run by boards, on their budget calendar, with formal reviews and requests for proposals; the posting names renewal risk, governance and budget cycles.
+- More important: [Discovery call and mock demo](../../site/subject.html?id=discovery) `discovery`: goals, governance and member needs.
 - More important: [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics) `metrics`: churn, retention and renewal numbers.
-- More important: [Related jobs: architect, implementation, integration, delivery](../../site/subject.html?id=rounds-similar) `rounds-similar`: what a customer success loop asks.
-- More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain` and [Talk to leaders about risk and cost](../../site/subject.html?id=risk) `risk`: board and executive updates.
+- More important: [Explain it in plain words, and train a customer](../../site/subject.html?id=explain) `explain` and [Talk to leaders about risk and cost](../../site/subject.html?id=risk) `risk`: board and executive updates.
 - More important: [The interviewer plays the customer](../../site/subject.html?id=roleplay) `roleplay` and [Angry customers, and saying no](../../site/subject.html?id=angry) `angry`: constructive challenge and recovery plans.
-- More important: [Stakeholders and status reports](../../site/subject.html?id=pm-people) `pm-people`: owning communication across Support, implementation, Product and Sales.
-- More important: [Improve a dashboard](../../site/subject.html?id=dash) `dash` and [Business cases: why did this number move?](../../site/subject.html?id=bizcase) `bizcase`: usage data and health.
-- More important: [The recruiter call](../../site/subject.html?id=recruiter) `recruiter`, [Why this job, and why them?](../../site/subject.html?id=why) `why`, [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`.
-- More important: [Keeping a customer: account interviews](../../site/subject.html?id=tam-account) `tam-account`: the posting names a portfolio, renewal risk with recovery plans, and presenting to boards.
+- More important: [Stakeholders, priorities and status reports](../../site/subject.html?id=pm-people) `pm-people`: owning communication across Support, implementation, Product and Sales.
+- More important: [Improve a dashboard](../../site/subject.html?id=dash) `dash` and [Business cases](../../site/subject.html?id=bizcase) `bizcase`: usage data and health.
+- More important: [The recruiter call: tell me about yourself](../../site/subject.html?id=recruiter) `recruiter`, [Why this job, why them, and why you?](../../site/subject.html?id=why) `why` and [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`: you have not held a customer success title, and the posting asks for 3+ years in one.
 - More important: [Employer market: Lone Wolf](../../site/subject.html?id=market-lone-wolf) `market-lone-wolf`: what an MLS and a REALTOR association do, dues and member benefits, who decides and approves, and home sale software (forms, e-signature, transaction management, comparative market analyses) in plain words.
-- More important: [A book of accounts: renewals, contacts and upsell](../../site/subject.html?id=renewals) `renewals`: renewing customers run by boards, on their budget calendar, with formal reviews and requests for proposals; the posting names renewal risk, governance and budget cycles.
 - Less important: [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader`: a possible final round; no reports either way.
-- Less important: [First reply, updates and handover](../../site/subject.html?id=reply) `reply`, [Break down a vague problem](../../site/subject.html?id=vague) `vague`, [Objections, competitors and salespeople](../../site/subject.html?id=objections) `objections` (renewal pushback), [Your questions to them](../../site/subject.html?id=questions) `questions`.
-- Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: you have not held a customer success title, and the posting asks for 3+ years in one.
+- Less important: [Write to a customer: first reply, updates, handover](../../site/subject.html?id=reply) `reply`, [Break down a vague problem](../../site/subject.html?id=vague) `vague`, [Objections, competitors and salespeople](../../site/subject.html?id=objections) `objections` (renewal pushback), [Your questions at the end, and the follow-up](../../site/subject.html?id=questions) `questions`: a 2025 candidate heard nothing after the second interview; follow up politely if a step goes quiet.
 - Less important: [B2B SaaS: seats, usage and outcome prices](../../site/subject.html?id=ind-saas) `ind-saas`: Lone Wolf sells subscription software that associations buy for their members; retention and renewal numbers.
-- Less important: [Thank-you notes and follow-up](../../site/subject.html?id=hire-follow) `hire-follow`: a 2025 candidate heard nothing after the second interview; follow up politely if a step goes quiet.
 - Can skip: none. No source shows a round that leaves one of these out.
 
 Missing from the site: none.

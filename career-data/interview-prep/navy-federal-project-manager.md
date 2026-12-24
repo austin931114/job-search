@@ -9,7 +9,7 @@
 **Audiences covered:** recruiter-screen, hiring-manager, panel-mixed
 **Evidence strength:** Medium: Navy Federal publishes its hiring steps and an interview guide; 8 candidate reports read as search summaries, one of them a 2024 project manager panel; the 2025 reports are for technical jobs.
 **Process in one line:** Navy Federal's own steps: apply (a test only if a link came after you applied), a recruiter screen, interviews with the hiring manager and team (several rounds possible; the stage takes about 2 to 3 weeks), then a verbal offer, a letter and a background check. The one project manager report (2024) had a phone screen, then one formal behavioral panel of the hiring manager and a neutral person from another department: 2 rounds (candidate reports only). The posting has closed; your application is in.
-**Study first:** [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories), [Scope, schedule and critical path](../../site/subject.html?id=plan), [Risk, issues and change control](../../site/subject.html?id=pm-risk)
+**Study first:** [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories), [Scope, schedule, critical path and delays](../../site/subject.html?id=plan), [Risk, issues and change control](../../site/subject.html?id=pm-risk)
 **Biggest risk:** report 054 finds no project manager title, no PMP and no MS Project or Smartsheet, and the panel is behavioral, so each story has to show project work (a schedule, a risk, a status report) that you did inside your technical lead and product owner role.
 
 ## The 15-minute version (More important)
@@ -93,25 +93,22 @@ Study sheet for the job family: [Program or project manager](../../site/prepare.
 
 In order of importance:
 - More important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`: every reported Navy Federal panel was behavioral.
-- More important: [Scope, schedule and critical path](../../site/subject.html?id=plan) `plan`: schedules are named in the posting.
+- More important: [Scope, schedule, critical path and delays](../../site/subject.html?id=plan) `plan`: schedules are named in the posting; for the late-project question.
 - More important: [Risk, issues and change control](../../site/subject.html?id=pm-risk) `pm-risk`: risk is named in the posting.
-- More important: [Stakeholders and status reports](../../site/subject.html?id=pm-people) `pm-people`: stakeholder communication is named.
-- More important: [Budget and earned value](../../site/subject.html?id=pm-budget) `pm-budget`: budgets are named.
+- More important: [Stakeholders, priorities and status reports](../../site/subject.html?id=pm-people) `pm-people`: stakeholder communication is named.
+- More important: [Budget, earned value and cost forecasts](../../site/subject.html?id=pm-budget) `pm-budget`: budgets are named.
 - More important: [Work tracking tools by name: Jira, Asana, Airtable, Smartsheet, MS Project](../../site/subject.html?id=pm-tools) `pm-tools`: MS Project and Smartsheet are named in the posting.
 - More important: [Program manager interviews, employer by employer](../../site/subject.html?id=rounds-pm) `rounds-pm`: how panels judge project managers.
-- More important: [Why this job, and why them?](../../site/subject.html?id=why) `why`: no project manager title means "why this job" will come.
+- More important: [Why this job, why them, and why you?](../../site/subject.html?id=why) `why`: no project manager title means "why this job" will come; you have not held a project manager title; give the pull toward the work and proof you have done some of it.
 - More important: [Fintech: payments, lending, identity and insurance](../../site/subject.html?id=ind-fin) `ind-fin`: the guide asks you to know what sets Navy Federal apart from other financial firms; it explains credit unions, with a sentence for Navy Federal.
-- More important: [Tell me about yourself](../../site/subject.html?id=hire-intro) `hire-intro`: the guide asks for an elevator pitch about you, your goals and how you will contribute.
+- More important: [The recruiter call: tell me about yourself](../../site/subject.html?id=recruiter) `recruiter`: the guide asks for an elevator pitch about you, your goals and how you will contribute.
 - More important: [What do you know about our industry?](../../site/subject.html?id=ind-how) `ind-how`: the one-minute shape for the guide's top tip, what sets Navy Federal apart; "Fintech: payments, lending, identity and insurance" has the facts.
 - Less important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: Navy Federal asks you to avoid AI tools in interviews.
-- Less important: [Delays and recovery schedules](../../site/subject.html?id=delay) `delay`: for the late-project question.
 - Less important: [Agile basics and writing a user story](../../site/subject.html?id=pm-agile) `pm-agile`: not named in the summary of the posting; no reports either way.
-- Less important: [Vendors, contracts and buying](../../site/subject.html?id=vendors) `vendors`, [Talk to leaders about risk and cost](../../site/subject.html?id=risk) `risk`, [Excel](../../site/subject.html?id=excel) `excel`.
-- Less important: [Your questions to them](../../site/subject.html?id=questions) `questions`.
-- Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: you have not held a project manager title; give the pull toward the work and proof you have done some of it.
+- Less important: [Vendors and buying: sourcing, bids, contracts and negotiation](../../site/subject.html?id=vendors) `vendors`, [Talk to leaders about risk and cost](../../site/subject.html?id=risk) `risk` and [Excel](../../site/subject.html?id=excel) `excel`.
+- Less important: [Your questions at the end, and the follow-up](../../site/subject.html?id=questions) `questions`: the guide asks for a thank-you email to the recruiter the next day.
 - Less important: [Before any online test: the rules, the setup and the pace](../../site/subject.html?id=oa-start) `oa-start`: only if a test link came after you applied; the FAQ says it must be done before the application counts.
 - Less important: [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay`: the posting gave the range; give the same number as on the form.
-- Less important: [Thank-you notes and follow-up](../../site/subject.html?id=hire-follow) `hire-follow`: the guide asks for a thank-you email to the recruiter the next day.
 - Less important: [From the offer to your first day](../../site/subject.html?id=hire-checks) `hire-checks`: a verbal offer, a letter, then a check of employment, education, criminal and credit history.
 - Can skip: none.
 

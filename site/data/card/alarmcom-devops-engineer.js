@@ -16,8 +16,7 @@ window.CARD["alarmcom-devops-engineer"] = {
  "risk": "the build and release tools the posting names and the CV lacks (Jenkins, Bamboo, ArgoCD, RKE2, Grafana, PowerShell, Windows Server), in a loop where coding can come early; map each one to a tool you have run, and practice a short log-parsing script out loud.",
  "first": [
   "pipeline",
-  "k8s-bad",
-  "k8s"
+  "k8s-bad"
  ],
  "short": [
   "The evidence is thin. After two searches, no DevOps report exists at Alarm.com (as of 2026-12-23). The nearest, a Build and Release Engineer report from September 2024, says positive experience and average difficulty, offer declined, and shows no questions [candidate reports only]. The loop below is pieced together from software, device, embedded and quality engineer reports and the posting.",
@@ -142,8 +141,7 @@ window.CARD["alarmcom-devops-engineer"] = {
   {
    "tier": "more",
    "ids": [
-    "scripts",
-    "code-sre"
+    "scripts"
    ],
    "why": "Bash or PowerShell scripting, and the likely test."
   },
@@ -164,7 +162,9 @@ window.CARD["alarmcom-devops-engineer"] = {
   {
    "tier": "more",
    "ids": [
-    "linux-short"
+    "boot",
+    "process",
+    "disk"
    ],
    "why": "Windows Server or Linux administration is required, and Alarm.com engineering loops report Linux questions."
   },
@@ -206,7 +206,7 @@ window.CARD["alarmcom-devops-engineer"] = {
   {
    "tier": "more",
    "ids": [
-    "hire-manager"
+    "why"
    ],
    "why": "Alarm.com reports describe a call or interview with the hiring manager before the final rounds; walk through one pipeline you built in depth and say why the Tooling Team."
   },
@@ -278,7 +278,7 @@ window.CARD["alarmcom-devops-engineer"] = {
    "ids": [
     "linux-inside"
    ],
-   "why": "the posting asks for Linux administration and troubleshooting, which \"Linux quick review\" covers first; no Alarm.com report goes down to signals, file descriptors or strace; no reports either way."
+   "why": "the posting asks for Linux administration and troubleshooting, which \"Boot, services and user data\" and \"Processes, users and permissions\" cover first; no Alarm.com report goes down to signals, file descriptors or strace; no reports either way."
   },
   {
    "tier": "less",

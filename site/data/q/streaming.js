@@ -606,7 +606,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       2
     ],
-    "e": "Kinesis maps each partition key through an MD5 hash to one shard, and a shard accepts up to 1 MB/s or 1,000 records/s of writes. All of one key's records go to one shard, so splitting shards cannot help a single key over that limit. Adding a suffix to the key spreads the load. The cost is that order is kept only per new key.",
+    "e": "Kinesis maps each partition key through an MD5 hash to one shard, and a shard accepts up to 1 MB/s or 1,000 records/s of writes. All of one key's records go to one shard, so splitting shards cannot help a single key over that limit. Adding a suffix to the key spreads the load. The cost is that order is kept only per new key. A slow consumer is something else: it raises the age of the records and does not throttle writes.",
     "w": [
       "On-demand mode does not isolate a hot hash key, and one key over 1 MB/s still gets throttled.",
       "Enhanced fan-out adds read throughput; this is a write limit.",
@@ -616,7 +616,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://docs.aws.amazon.com/streams/latest/dev/how-do-i-size-a-stream.html#hotshards",
     "from": [
       "data-ai-prep:strm-18",
-      "aws-support-prep:an-15"
+      "aws-support-prep:an-15",
+      "support-interview:an-32"
     ]
   }
 ]);

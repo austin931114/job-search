@@ -1073,7 +1073,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "The times add up from the start, so look at the differences. DNS took 12 ms, TCP about 22 ms and TLS about 61 ms. From there to the first byte took about 4.1 seconds, and that is the server working. Look at the application and its database, not at the network. The option is `-w` with names such as `%{time_starttransfer}`.",
+    "e": "The times add up from the start, so look at the differences. DNS took 12 ms, TCP about 22 ms and TLS about 61 ms. From there to the first byte took about 4.1 seconds, and that is the server working. Look at the application and its database, not at the network. The option is `-w` with names such as `%{time_starttransfer}`. Open a trace or the log of this request next.",
     "w": [
       "",
       "The name was resolved after 0.012 seconds.",
@@ -1082,7 +1082,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "s": "https://man7.org/linux/man-pages/man1/curl.1.html",
     "from": [
-      "support-interview:lin-41"
+      "support-interview:lin-41",
+      "support-interview:webaws-22"
     ]
   },
   {
@@ -1302,42 +1303,6 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ]
   },
   {
-    "id": "lin-48",
-    "t": "linux",
-    "topics": [
-      "linux"
-    ],
-    "roles": [
-      "support",
-      "devops"
-    ],
-    "imp": {
-      "support": "more",
-      "devops": "more"
-    },
-    "q": "The first column of `access.log` is the address of the client. Which command shows the ten addresses with the most requests?",
-    "o": [
-      "`awk '{print $1}' access.log | sort | uniq -c | sort -rn | head`",
-      "`awk '{print $1}' access.log | uniq -c | sort -rn | head`",
-      "`grep -c '$1' access.log | sort -rn | head`",
-      "`sort access.log | uniq -c | awk '{print $1}' | sort -rn | head -n 10`"
-    ],
-    "a": [
-      0
-    ],
-    "e": "`awk` takes the first column. `uniq -c` counts equal lines, but only if they stand next to each other. So `sort` must come first. Then `sort -rn` puts the highest numbers on top.",
-    "w": [
-      "",
-      "Without the first `sort`, the same address is counted many times in small groups.",
-      "`grep -c` counts lines that contain a text. It does not know columns.",
-      "This counts whole lines that are equal, and then it prints only the numbers."
-    ],
-    "s": "https://man7.org/linux/man-pages/man1/uniq.1.html",
-    "from": [
-      "linux-interview:lin-48"
-    ]
-  },
-  {
     "id": "lin-49",
     "t": "linux",
     "topics": [
@@ -1551,7 +1516,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "s": "https://man7.org/linux/man-pages/man5/nsswitch.conf.5.html",
     "from": [
-      "linux-interview:lin-54"
+      "linux-interview:lin-54",
+      "support-interview:nd-62"
     ]
   },
   {
@@ -1588,42 +1554,6 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://man7.org/linux/man-pages/man5/journald.conf.5.html",
     "from": [
       "linux-interview:lin-55"
-    ]
-  },
-  {
-    "id": "lin-56",
-    "t": "linux",
-    "topics": [
-      "linux"
-    ],
-    "roles": [
-      "support",
-      "devops"
-    ],
-    "imp": {
-      "support": "less",
-      "devops": "less"
-    },
-    "q": "A cron job runs every 5 minutes. On busy days it needs 12 minutes, and then its report has double lines. What is the simplest safe fix?",
-    "o": [
-      "Start it with `flock -n`, so that only one copy runs at a time",
-      "Run it every minute, so that each run has less to do and ends sooner",
-      "Restart cron before each run, so that the old copy ends",
-      "Give the job more rights with sudo, so that it works faster"
-    ],
-    "a": [
-      0
-    ],
-    "e": "Cron does not check if the last run is finished. So two or three copies work on the same data. `flock -n LOCKFILE COMMAND` starts the command only if nobody holds the lock. Then also ask why the job became slow.",
-    "w": [
-      "",
-      "Then even more copies run at the same time.",
-      "This does not stop the copy that is still running.",
-      "Rights are not the problem. Two copies are."
-    ],
-    "s": "https://man7.org/linux/man-pages/man1/flock.1.html",
-    "from": [
-      "linux-interview:lin-56"
     ]
   },
   {
@@ -1797,7 +1727,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "The numbers count from the start. The lookup of the name needs 5.01 seconds, and the rest only 0.11 seconds. By default, the system waits 5 seconds for a DNS server and then asks the next one. So the first server probably does not answer any more.",
+    "e": "The numbers count from the start. The lookup of the name needs 5.01 seconds, and the rest only 0.11 seconds. By default, the system waits 5 seconds for a DNS server and then asks the next one. So the first server probably does not answer any more. Test each server with `dig @ADDRESS example.com`. A delay with a round number is nearly always a timeout.",
     "w": [
       "",
       "From the connection to the first byte it takes only 0.09 seconds. The partner is fast.",
@@ -1806,7 +1736,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "s": "https://man7.org/linux/man-pages/man5/resolv.conf.5.html",
     "from": [
-      "linux-interview:lin-61"
+      "linux-interview:lin-61",
+      "support-reports:nd-79"
     ]
   },
   {

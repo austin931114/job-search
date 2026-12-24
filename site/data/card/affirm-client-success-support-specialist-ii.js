@@ -83,7 +83,7 @@ window.CARD["affirm-client-success-support-specialist-ii"] = {
    "ids": [
     "tam-account"
    ],
-   "why": "the reported mock QBR (Toronto, November 2024) is its business review role play, and it also covers an account at risk, like the reported client who wants to leave (2019), and a book of many accounts handled in tiers [candidate reports only]; the posting itself asks for merchant business reviews and retention."
+   "why": "the reported mock QBR (Toronto, November 2024) is its business review role play, and it also covers an account at risk, like the reported client who wants to leave (2019), and a book of many accounts handled in tiers [candidate reports only]; the posting itself asks for merchant business reviews and retention; account health, expansion, and seeing early when a merchant may leave."
   },
   {
    "tier": "more",
@@ -98,13 +98,6 @@ window.CARD["affirm-client-success-support-specialist-ii"] = {
     "takehome"
    ],
    "why": "a take-home exercise (2019), a mock QBR (November 2024) and a 2 to 3 day data take-home presented to a panel (January 2025, for a QA Manager in Customer Success) are reported [candidate reports only]."
-  },
-  {
-   "tier": "more",
-   "ids": [
-    "onboarding"
-   ],
-   "why": "account health, expansion, and seeing early when a merchant may leave."
   },
   {
    "tier": "more",
@@ -139,7 +132,7 @@ window.CARD["affirm-client-success-support-specialist-ii"] = {
    "ids": [
     "why"
    ],
-   "why": "why Affirm is a reported opening question [candidate reports only]; one fact, such as the 48 percent growth in active merchants."
+   "why": "why Affirm is a reported opening question [candidate reports only]; one fact, such as the 48 percent growth in active merchants; a recruiter may ask why a technical person wants this job; give the pull toward merchant work, proof from your client work, and a reason to stay."
   },
   {
    "tier": "more",
@@ -158,7 +151,7 @@ window.CARD["affirm-client-success-support-specialist-ii"] = {
   {
    "tier": "more",
    "ids": [
-    "hire-intro"
+    "recruiter"
    ],
    "why": "walk through your background and tell me about yourself are reported opening questions [candidate reports only]."
   },
@@ -188,7 +181,7 @@ window.CARD["affirm-client-success-support-specialist-ii"] = {
    "ids": [
     "reply"
    ],
-   "why": "the posting asks you to coordinate fixes with internal teams and communicate progress."
+   "why": "the posting asks you to coordinate fixes with internal teams and communicate progress; the posting asks for clear writing, such as answers to merchants."
   },
   {
    "tier": "more",
@@ -200,23 +193,9 @@ window.CARD["affirm-client-success-support-specialist-ii"] = {
   {
    "tier": "more",
    "ids": [
-    "writing"
-   ],
-   "why": "the posting asks for clear writing, such as answers to merchants."
-  },
-  {
-   "tier": "more",
-   "ids": [
     "excel"
    ],
    "why": "Google Workspace is named, and its spreadsheet uses the same lookups and pivot tables for performance reviews."
-  },
-  {
-   "tier": "less",
-   "ids": [
-    "hire-fit"
-   ],
-   "why": "a recruiter may ask why a technical person wants this job; give the pull toward merchant work, proof from your client work, and a reason to stay."
   },
   {
    "tier": "less",

@@ -27,7 +27,7 @@ window.CARD["boomi-data-engineer-i"] = {
   "Biggest gap: Snowflake, dbt and Airflow, the core of the stack, are not in your CV; you have Azure Synapse, BigQuery and GitHub Actions. Honest answer: \"I haven't used Snowflake, dbt or Airflow at work. The SQL, ETL and data quality work is the same, and here is how each of them works.\"",
   "Why us: the team builds the data that every Boomi department uses, and Boomi sells data integration itself: it bought Rivery, which the team runs, and in October 2026 bought Elementary Data, a data observability company, which Boomi now lists among its products. The form asked what excites you most about Boomi, so give the same answer again.",
   "Corrected on 2026-12-23 (review): the card said Boomi had only agreed to buy Elementary Data. Constellation Research reported on 2026-10-19 that Boomi \"has acquired\" it.",
-  "Level and pay: the title asks 1 to 2 years and pay is not posted. Ask for the range in the first call, and have a short answer on why this level (`hire-fit`)."
+  "Level and pay: the title asks 1 to 2 years and pay is not posted. Ask for the range in the first call, and have a short answer on why this level (`why`)."
  ],
  "steps": {
   "lead": "Typical: Boomi's 2023 blog lists a recruiter call, a hiring manager round and 1 to 3 more interviews, with a HackerRank technical interview or a presentation on an assignment possible (2023-03-16, as of 2026-12-23) [2023 source; no newer employer page found]; time to offer not reported. No report covers Data Engineer I. The details below come from that page and from Glassdoor search summaries for a Sr Data Engineer (June 2023 and May 2024) and a Senior Advisor, Business Intelligence (2024), plus other roles [candidate reports only]. Where the online test falls against the hiring manager round is not known [inferred]. The 2025 and 2026 reports, all for other roles, skew negative: slow processes, a hiring freeze after several rounds, a rushed interviewer [candidate reports only].",
@@ -176,9 +176,9 @@ window.CARD["boomi-data-engineer-i"] = {
   {
    "tier": "more",
    "ids": [
-    "hire-manager"
+    "why"
    ],
-   "why": "Boomi's first round is up to about an hour, usually with the hiring manager [2023 source]."
+   "why": "Boomi's first round is up to about an hour, usually with the hiring manager [2023 source]; the form asked what excites you most about Boomi, and Boomi's tips say to research its platform and customers; the title asks 1 to 2 years, and you have more."
   },
   {
    "tier": "more",
@@ -248,21 +248,7 @@ window.CARD["boomi-data-engineer-i"] = {
    "ids": [
     "ai-tools"
    ],
-   "why": "AI tools for development, documentation and analysis are a duty, and the form asked about AI use."
-  },
-  {
-   "tier": "more",
-   "ids": [
-    "why"
-   ],
-   "why": "the form asked what excites you most about Boomi, and Boomi's tips say to research its platform and customers."
-  },
-  {
-   "tier": "more",
-   "ids": [
-    "hire-fit"
-   ],
-   "why": "the title asks 1 to 2 years, and you have more."
+   "why": "AI tools for development, documentation and analysis are a duty, and the form asked about AI use; Boomi sells itself as the data company for AI; not in the duties; no reports either way."
   },
   {
    "tier": "more",
@@ -304,7 +290,7 @@ window.CARD["boomi-data-engineer-i"] = {
    "ids": [
     "db-slow"
    ],
-   "why": "Snowflake tuning is in \"Warehouses: speed and cost\"; this one covers plans and indexes; no reports either way."
+   "why": "Snowflake tuning is in \"Warehouses and Snowflake: speed, cost and sharing\"; this one covers plans and indexes; no reports either way."
   },
   {
    "tier": "less",
@@ -344,13 +330,6 @@ window.CARD["boomi-data-engineer-i"] = {
   {
    "tier": "less",
    "ids": [
-    "aidata"
-   ],
-   "why": "Boomi sells itself as the data company for AI; not in the duties; no reports either way."
-  },
-  {
-   "tier": "less",
-   "ids": [
     "pm-techbasics"
    ],
    "why": "its answer on master data fits Boomi Data Hub and MDM, named in a closed senior posting; no reports either way."
@@ -372,7 +351,7 @@ window.CARD["boomi-data-engineer-i"] = {
   {
    "tier": "less",
    "ids": [
-    "hire-follow"
+    "questions"
    ],
    "why": "2025 and 2026 reports describe slow processes and a freeze after several rounds."
   }

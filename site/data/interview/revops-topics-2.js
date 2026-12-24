@@ -116,7 +116,8 @@
       ],
       checks: [
         "Work all three examples in the table from memory.",
-        "Explain in one sentence why coverage needs the win rate measured from the same stage."
+        "Explain in one sentence why coverage needs the win rate measured from the same stage.",
+        "Halfway through the quarter, two teams report different coverage for the same open pipeline. Say why: one divides by the target of the whole quarter, the other by the part that is left to close."
       ],
       q: "\"We need $2 million more this quarter, and our win rate is 25%. Do we have enough pipeline?\"",
       a: "At a 25% win rate, we need about four times the gap, so roughly $8 million of open pipeline that can still close this quarter. I'd check three things before giving a yes or no. First, the win rate: is that 25% measured by value, and from the same stage where we start counting this pipeline? If it's measured from proposal but our pipeline includes early deals, we need more than 4x. Second, timing: only deals with a realistic close date in this quarter count. A deal created last week with a 90-day sales cycle won't close in time. Third, quality: I'd remove deals with close dates in the past or no activity in a month. If what's left is below $8 million, I'd say how big the gap is, and which segment or seller is short, so leaders know where to push.",
@@ -126,9 +127,10 @@
       next: [
         { q: "\"Everyone says 3x coverage is enough. Is it?\"", a: "Only if you win about a third of your deals or more, because the coverage you need is about one divided by the win rate. [[hs_coverage]] At a 25% win rate it takes about 4x. So I'd use our own win rate, not the rule of thumb." },
         { q: "\"We had 4x coverage and still missed the target. How?\"", a: "Coverage says how much pipeline there is, not whether the deals close in time. [[hs_coverage]] I'd check three things: deals created too late to close in the quarter, deals whose close date was already in the next one, and a win rate counted from a different stage than the pipeline." },
-        { q: "\"Our sales velocity is $1,250 a day. How would you raise it?\"", a: "With one of four levers: more qualified deals, larger deals, a higher win rate, or a shorter cycle. For example, 150 deals times $1,000 times 25%, divided by 30 days, is $1,250 a day. [[sf_velocity]] I'd work out what each lever could add here, and start with the one that is easiest to move." }
+        { q: "\"Our sales velocity is $1,250 a day. How would you raise it?\"", a: "With one of four levers: more qualified deals, larger deals, a higher win rate, or a shorter cycle. For example, 150 deals times $1,000 times 25%, divided by 30 days, is $1,250 a day. [[sf_velocity]] I'd work out what each lever could add here, and start with the one that is easiest to move." },
+        { q: "What is the difference between bookings, revenue, ARR and RPO?", a: "Bookings are the contracts signed in the period. Revenue is the amount recognized under accounting rules. ARR, annual recurring revenue, is the yearly value of recurring contracts at one point in time. RPO, remaining performance obligations, is contracted revenue that is not recognized yet: Cisco reported $46.7 billion at the end of fiscal 2026 (July 25, 2026), up 7% from a year earlier. A contract signed today counts in bookings now and in revenue later. I use the company's definitions, and I say which one a report shows. [[s21-cisco-reports-fourth-quarter-and-fiscal-year a16z-16-startup-metrics]]" }
       ],
-      s: "hs_coverage sf_velocity"
+      s: "hs_coverage sf_velocity help-articleview a16z-16-startup-metrics"
     },
     {
       id: "forecast",
@@ -156,7 +158,7 @@
         "**Names changed.** As of December 2026, Salesforce Help calls the feature Salesforce Forecasting and says some places still call it Collaborative Forecasts. Some Help pages say Pipeline Forecasts, so know all three names. [[sf_forecasting sf_map]]"
       ],
       breaks: [
-        "Adding Commit and Best Case as if both will close.",
+        "Adding Commit and Best Case as if both will close. In cumulative totals, Best Case already includes Commit and Closed, so the sum counts those deals twice.",
         "Comparing a cumulative total with a single-category one.",
         "Using the forecast as the base of the error in one report and the actual in another."
       ],
@@ -634,8 +636,8 @@
       ],
       q: "\"Here's a sheet of 500 deals, and you have 15 minutes. First task: split the owner's full name into first and last name.\"",
       a: "Before I touch anything, I'll copy the raw tab, so I can always go back. Let me look at the column first. Most names are written \"Last, First\", a few have no comma, and two have a middle name, which can stay with the first name. So I'll use TEXTSPLIT to split where the comma and space are, into two new columns next to the original, and keep the original. Now the check: I'll count the rows where the second part is empty. There are four, the names with no comma. I won't guess those, because a wrong split puts a person under the wrong name in every report. I'll mark them and come back at the end if there's time. If this version of Excel doesn't have TEXTSPLIT, I'd use Text to Columns on a copy of the column instead, with only the comma ticked, and then TRIM, which removes the space left before each first name. That one's done, so on to the next task. For each task, I'll say the check I used, so you can stop me if you'd like it done another way.",
-      short: "First I copy the raw tab, so I can always go back. Most names are \"Last, First\", so TEXTSPLIT splits them at the comma and space into two new columns, and I keep the original. Then I count the rows with an empty second part: the four names with no comma, which I mark, not guess. If this Excel has no TEXTSPLIT, I use Text to Columns, then TRIM.",
-      points: ["**Copy the raw tab.** Then you can always go back.", "**Look, then split.** Most names are \"Last, First\", so TEXTSPLIT at the comma and space, into new columns.", "**Say your check.** Count the rows where the second part is empty.", "**Don't guess.** Mark the names with no comma, and come back at the end if there's time.", "**Plan B.** Without TEXTSPLIT: Text to Columns on a copy of the column, then TRIM."],
+      short: "First I copy the raw tab, so I can go back. Then I look at how the names are written. If they're \"Last, First\", I use TEXTSPLIT at the comma and space, into two new columns, and I keep the original. Then I count the rows with an empty second part: those had no comma, so I mark them and don't guess. If this Excel has no TEXTSPLIT, I use Text to Columns, then TRIM.",
+      points: ["**Copy the raw tab.** Then you can always go back.", "**Look, then split.** For \"Last, First\", TEXTSPLIT at the comma and space, into new columns.", "**Say your check.** Count the rows where the second part is empty.", "**Don't guess.** Mark the names with no comma, and come back at the end if there's time.", "**Plan B.** Without TEXTSPLIT: Text to Columns on a copy of the column, then TRIM."],
       basis: "sample",
       s: "qb4_g_enforce qb4_ms_textsplit"
     }

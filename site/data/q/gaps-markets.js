@@ -1103,7 +1103,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       1
     ],
-    "e": "In federal records the order shows $2,499,994 obligated for 2026-03-16 to 2027-03-15 and $7,462,493 with all options, to 2028-03-15. ARR counts the yearly value of terms that are active and funded; an option becomes ARR only when the Army exercises and funds it.",
+    "e": "In federal records the order shows $2,499,994 obligated for 2026-03-16 to 2027-03-15 and $7,462,493 with all options, to 2028-03-15. ARR counts the yearly value of terms that are active and funded; an option becomes ARR only when the Army exercises and funds it. Until then it belongs in a pipeline or backlog view, with its date and a probability.",
     "w": [
       "Options are a price list for later years. Until they are exercised and funded they are not revenue or ARR.",
       "",
@@ -1112,7 +1112,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "s": "https://api.usaspending.gov/api/v2/awards/CONT_AWD_W56ZLW26P0006_9700_-NONE-_-NONE-/",
     "from": [
-      "gaps-markets-2026-12-23:mkt-onebrief-1"
+      "gaps-markets-2026-12-23:mkt-onebrief-1",
+      "gaps-industries-2026-12-23:gi-fed-06"
     ]
   },
   {
@@ -1139,7 +1140,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       1
     ],
-    "e": "Both records name licenses for Air Combat Command, at $3.0 million each, with a seven-day gap (federal records, pulled 2026-12-23). Military buyers can renew on a new contract, so retention and ARR must join on the customer and the license, not the contract number.",
+    "e": "Both records name licenses for Air Combat Command, at $3.0 million each, with a seven-day gap (federal records, pulled 2026-12-23). Military buyers can renew on a new contract, so retention and ARR must join on the customer and the license, not the contract number. Set a grace period, such as 30 days, and write it down: a new order that starts within it is a renewal.",
     "w": [
       "That would show false churn and a false new logo, and it would make retention look worse and new sales look better.",
       "",
@@ -1148,7 +1149,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "s": "https://api.usaspending.gov/api/v2/awards/CONT_IDV_FA440723D0003_9700/",
     "from": [
-      "gaps-markets-2026-12-23:mkt-onebrief-2"
+      "gaps-markets-2026-12-23:mkt-onebrief-2",
+      "gaps-industries-2026-12-23:gi-fed-05"
     ]
   },
   {

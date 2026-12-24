@@ -9,7 +9,7 @@
 **Audiences covered:** recruiter-screen, hiring-manager, panel-mixed
 **Evidence strength:** Weak: the employer prints its five steps, but only one thin, undated candidate report exists (Madrid, role not shown), and no source describes the customer success skills assessment.
 **Process in one line:** five printed steps: an intro call with People Ops, a meet and greet with the hiring manager, a skills assessment project, a culture fit interview with possible teammates, then a leadership interview (as of 2026-12-23; [1], [2]); for a talent pool they start only when an opening arises.
-**Study first:** [Onboarding and customer success](../../site/subject.html?id=onboarding), [Keeping a customer: account interviews](../../site/subject.html?id=tam-account), [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics)
+**Study first:** [Keeping a customer: onboarding, accounts at risk, renewals](../../site/subject.html?id=tam-account), [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics)
 **Biggest risk:** this is a talent pool, not an opening, so nothing may happen; the one open CSM job, in London, is for applicants based in the UK (as of 2026-11-20; [3]); and you have no customer success or media data background (report 187).
 
 ## The 15-minute version (More important)
@@ -110,27 +110,24 @@ Typical: five steps, printed by the employer; the London opening prints four, wi
 Study sheet for the job family: [Implementation, technical account and customer success](../../site/prepare.html?job=implementation)
 
 In order of importance:
-- More important: [Onboarding and customer success](../../site/subject.html?id=onboarding) `onboarding`: adoption, training and early signs that a client may leave.
-- More important: [Keeping a customer: account interviews](../../site/subject.html?id=tam-account) `tam-account`: account reviews, an account that may not renew, a book of accounts.
+- More important: [Keeping a customer: onboarding, accounts at risk, renewals](../../site/subject.html?id=tam-account) `tam-account`: adoption, training and early signs that a client may leave; account reviews, an account that may not renew, a book of accounts.
 - More important: [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics) `metrics`: churn, retention and NRR, and a measure two people compute the same way.
-- More important: [Improve a dashboard](../../site/subject.html?id=dash) `dash` and [Business cases: why did this number move?](../../site/subject.html?id=bizcase) `bizcase`: a brand performance report, and "why did MIV drop?".
+- More important: [Improve a dashboard](../../site/subject.html?id=dash) `dash` and [Business cases](../../site/subject.html?id=bizcase) `bizcase`: a brand performance report, and "why did MIV drop?".
 - More important: [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome`: the skills assessment project.
-- More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: training for data literacy.
-- More important: [Discovery: what does the customer need?](../../site/subject.html?id=discovery) `discovery`: the client's goals and measurement needs.
+- More important: [Explain it in plain words, and train a customer](../../site/subject.html?id=explain) `explain`: training for data literacy.
+- More important: [Discovery call and mock demo](../../site/subject.html?id=discovery) `discovery`: the client's goals and measurement needs; the posting strongly prefers training, webinars or pre-sales demos.
 - More important: [Excel](../../site/subject.html?id=excel) `excel`: the London opening names Excel.
-- More important: [The mock demo](../../site/subject.html?id=demo) `demo`: the posting strongly prefers training, webinars or pre-sales demos.
-- More important: [Written answers and ticket exercises](../../site/subject.html?id=writing) `writing` and [The interviewer plays the customer](../../site/subject.html?id=roleplay) `roleplay`: the posting names phone troubleshooting and email writing.
-- More important: [Saying no, and feedback to the product team](../../site/subject.html?id=advise) `advise` and [Objections, competitors and salespeople](../../site/subject.html?id=objections) `objections`: product feedback, and upsell together with sales.
+- More important: [Write to a customer: first reply, updates, handover](../../site/subject.html?id=reply) `reply` and [The interviewer plays the customer](../../site/subject.html?id=roleplay) `roleplay`: the posting names phone troubleshooting and email writing.
+- More important: [Angry customers, and saying no](../../site/subject.html?id=angry) `angry` and [Objections, competitors and salespeople](../../site/subject.html?id=objections) `objections`: product feedback, and upsell together with sales; the posting names client risks, not angry clients.
 - More important: [Connect two systems](../../site/subject.html?id=design-connect) `design-connect`: the posting asks for thinking about system integration.
-- More important: [The recruiter call](../../site/subject.html?id=recruiter) `recruiter`, [Why this job, and why them?](../../site/subject.html?id=why) `why` and [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`.
+- More important: [The recruiter call: tell me about yourself](../../site/subject.html?id=recruiter) `recruiter`, [Why this job, why them, and why you?](../../site/subject.html?id=why) `why` and [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`.
 - More important: [Employer market: Launchmetrics](../../site/subject.html?id=market-launchmetrics) `market-launchmetrics`: how MIV, earned media value and share of voice are built and why vendors' numbers differ, and the fashion calendar, samples and showrooms.
 - More important: [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay`: the People Ops intro call covers location and pay.
 - More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: Gainsight is named in the posting and new to you.
 - More important: [Implementation delivery: test, go live, hand over](../../site/subject.html?id=pm-implement) `pm-implement`: implementations are named, done with the pre-sales team.
-- Less important: [Angry customers, and saying no](../../site/subject.html?id=angry) `angry`: the posting names client risks, not angry clients.
 - Less important: [CRM data: duplicates, clean records and safe bulk changes](../../site/subject.html?id=crm-data) `crm-data`: Gainsight records are named, the cleanup work is not.
 - Less important: [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile`: when a client's own numbers differ from yours.
-- Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`, [Related jobs: architect, implementation, integration, delivery](../../site/subject.html?id=rounds-similar) `rounds-similar` and [Your questions to them](../../site/subject.html?id=questions) `questions`.
+- Less important: [Your questions at the end, and the follow-up](../../site/subject.html?id=questions) `questions`.
 - Less important: [B2B SaaS: seats, usage and outcome prices](../../site/subject.html?id=ind-saas) `ind-saas`: net revenue retention and renewals, for how a CSM is measured.
 - Can skip: none. No source shows a round that leaves one of these out.
 

@@ -15,7 +15,6 @@ window.CARD["dataiku-sales-engineer-east"] = {
  "line": "reports for nearby roles show a recruiter or HR screen, the hiring manager, a sales engineer peer interview, a prepared demo run as a mock sales meeting with competing personas, then a final with a director [candidate reports only]; Comparably gives 4 rounds on average and a reply in 2 to 4 weeks.",
  "risk": "you have no sales or pre-sales history, and the role-play demo with competing personas is where that gap shows, so an unrehearsed demo or a weak answer to the open-source objection could end the loop.",
  "first": [
-  "demo",
   "discovery",
   "objections"
  ],
@@ -92,16 +91,9 @@ window.CARD["dataiku-sales-engineer-east"] = {
   {
    "tier": "more",
    "ids": [
-    "demo"
-   ],
-   "why": "one thing that solves their problem in the time you have; the round that decides this loop."
-  },
-  {
-   "tier": "more",
-   "ids": [
     "discovery"
    ],
-   "why": "the step before the demo; its longer text covers MEDDPICC and BANT qualification."
+   "why": "one thing that solves their problem in the time you have; the round that decides this loop; the step before the demo; its longer text covers MEDDPICC and BANT qualification."
   },
   {
    "tier": "more",
@@ -127,7 +119,7 @@ window.CARD["dataiku-sales-engineer-east"] = {
   {
    "tier": "more",
    "ids": [
-    "advise"
+    "angry"
    ],
    "why": "leading the agreed course of action in a POC, which the posting names, and a customer request beyond it."
   },
@@ -212,23 +204,16 @@ window.CARD["dataiku-sales-engineer-east"] = {
   {
    "tier": "more",
    "ids": [
-    "hire-intro"
+    "recruiter"
    ],
    "why": "a background question is reported for a nearby role (Customer Success Manager); for this job, your background in pre-sales is the biggest gap."
   },
   {
    "tier": "less",
    "ids": [
-    "hire-fit"
-   ],
-   "why": "the pull toward pre-sales and proof you have done some of it, for the biggest gap (no quota or deal history)."
-  },
-  {
-   "tier": "less",
-   "ids": [
     "why"
    ],
-   "why": "why Dataiku."
+   "why": "the pull toward pre-sales and proof you have done some of it, for the biggest gap (no quota or deal history); why Dataiku."
   },
   {
    "tier": "less",

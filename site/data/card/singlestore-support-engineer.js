@@ -129,7 +129,7 @@ window.CARD["singlestore-support-engineer"] = {
   {
    "tier": "more",
    "ids": [
-    "writing",
+    "reply",
     "roleplay",
     "rounds-support"
    ],
@@ -146,7 +146,7 @@ window.CARD["singlestore-support-engineer"] = {
   {
    "tier": "more",
    "ids": [
-    "hire-fit"
+    "why"
    ],
    "why": "why support after engineering titles, against the posting's 4+ years."
   },
@@ -167,14 +167,13 @@ window.CARD["singlestore-support-engineer"] = {
   {
    "tier": "more",
    "ids": [
-    "distsql"
+    "db-products"
    ],
    "why": "aggregators, leaves, shard keys and skew, rowstore against columnstore, and reading EXPLAIN and PROFILE for rows moving between leaves."
   },
   {
    "tier": "more",
    "ids": [
-    "reply",
     "incident",
     "explain",
     "aws-core",
@@ -187,7 +186,6 @@ window.CARD["singlestore-support-engineer"] = {
    "ids": [
     "db-copies",
     "db-change",
-    "db-products",
     "db-locks",
     "db-connect"
    ],
@@ -216,11 +214,9 @@ window.CARD["singlestore-support-engineer"] = {
     "design-cloud",
     "design-blocks",
     "recruiter",
-    "hire-manager",
-    "why",
     "stories",
     "questions",
-    "offer",
+    "hire-pay",
     "limit"
    ],
    "why": "."

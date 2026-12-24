@@ -1,0 +1,10 @@
+flowchart TD
+  accTitle: How to reduce made-up answers
+  accDescr: Retrieve facts first. If they do not answer the question, the model says it does not know. If they do, it answers only from them, each claim is checked against a source, and a person reviews high-stakes answers.
+  q([Question]) --> f[Retrieve the facts]
+  f --> k{{Do they answer it?}}
+  k -->|no| i["Say: I don't know"]:::good
+  k -->|yes| a[Answer only from them]
+  a --> c{{Each claim has a source?}}:::key
+  c -->|no| x[Flag the claim]:::bad
+  c -->|yes| h[High stakes?<br/>A person reviews]

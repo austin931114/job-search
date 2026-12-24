@@ -142,9 +142,9 @@ In order of importance:
 - More important: [Network commands](../../site/subject.html?id=net-tools) `net-tools`: packet captures are named; tcpdump and the other tools for one-sided debugging.
 - More important: [Kubernetes: how it works](../../site/subject.html?id=k8s) `k8s`: basic Kubernetes is required; node drains matter for pods that hold tunnels.
 - More important: [Running Kubernetes yourself: RKE2, controllers and support bundles](../../site/subject.html?id=k8s-self) `k8s-self`: Stratus is built on Crossplane and Kubernetes; it explains how a controller reconciles, and how Crossplane XRDs and compositions turn a request into cloud resources.
-- More important: [Release strategies and rollback](../../site/subject.html?id=release) `release`: changing a live system with staged rollouts and a way back is required.
+- More important: [Releases: strategy, failure and rollback](../../site/subject.html?id=release) `release`: changing a live system with staged rollouts and a way back is required.
 - More important: [When the questions go deeper than you know](../../site/subject.html?id=limit) `limit`: the networking will go past what you know, and the posting wants learners.
-- More important: [Why this job, and why them?](../../site/subject.html?id=why) `why`: "why Appian" is a reported question, and the recruiter call covers your motivation ([27]).
+- More important: [Why this job, why them, and why you?](../../site/subject.html?id=why) `why`: "why Appian" is a reported question, and the recruiter call covers your motivation ([27]).
 - More important: [What do you know about our industry?](../../site/subject.html?id=ind-how) `ind-how`: "what you know about Appian" is a reported question (date not shown; [17]); it builds a one-minute answer on how the employer earns its money, one number with its date and one change from 2025 or 2026.
 - More important: [Many customers, sign-in and the security review](../../site/subject.html?id=design-access) `design-access`: keeping tenants apart on shared gateways.
 - More important: [VPC: subnets, route tables and gateways](../../site/subject.html?id=vpc) `vpc`: Elastic IPs and ENIs for fixed egress.

@@ -63,7 +63,7 @@
       ],
       s: "qlist_sa elb rds_failover aws_static",
       own: "an app or a service you ran in a cloud: its parts, and the one that failed first.",
-      see: "incident#t-res-area web#t-rds-conn db#t-replica web#t-waf"
+      see: "incident#t-res-area db#t-pool db#t-replica web#t-waf"
     },
     {
       id: "clouds",
@@ -122,61 +122,6 @@
       ],
       s: "gcp_map",
       own: "the cloud you know best, one system you ran there, and two parts you have used in another cloud."
-    },
-    {
-      id: "recovery",
-      group: "cloud",
-      imp: "less",
-      title: "Disaster recovery: how much may you lose, how long may it take?",
-      why: "Disaster recovery is named in 2 of the 269 postings, and in the parts of the reports that we can read, no question is about recovery alone [[postings accounts]]. One prep guide for Amazon architects says that candidates were asked about recovery targets and about several regions [[amazonguide]]. For that round, treat this topic as important.",
-      what: "Two numbers decide the design: how much data you may lose (RPO), and how long you may be down (RTO). Small numbers cost real money. So the business chooses, not you.",
-      terms: ["rpo", "rto", "pilot-light", "warm-standby", "failover"],
-      table: {
-        head: ["Way", "What waits in the other region", "Data lost", "Back in"],
-        rows: [
-          ["Backup and restore", "Only the copies", "Hours, or about 5 minutes with continuous backups", "Up to 24 hours"],
-          ["Pilot light", "The data runs. The servers are off", "Minutes", "Tens of minutes"],
-          ["Warm standby", "A small version that works", "Seconds", "Minutes"],
-          ["Active in both", "Everything", "Near zero", "Near zero"]
-        ]
-      },
-      more: [
-        "The four ways and their ranges are from AWS [[aws_dr]]. The 5 minutes are from the Amazon RDS guide [[rds_pitr]]. How to choose the two numbers is on a page of its own [[aws_drobj]]."
-      ],
-      ex: {
-        label: "Worked scenario: the wrong 40,000 leases",
-        code: "A property manager has 900 buildings. Thursday, 10:40: a script deletes\n40,000 leases. The standby database deletes them too, at the same moment.\n\nSO        A standby helps when a machine dies.\n          It does not help when the data is wrong.\n\n10:52     Stop the script. Stop the nightly export, so it does not\n          spread the hole to other systems.\n11:05     Restore a copy as it was at 10:39, next to the live database.\n12:10     Copy the 40,000 leases back. Keep today's other changes.\n12:30     Compare: number of leases, sum of rents, 20 leases by hand.\n\nCHOICE    Rent system: lose at most 5 minutes, back within 4 hours.\n          Old reports: lose a day, back tomorrow. That is much cheaper.",
-        note: "Two systems, two answers. One number for the whole company is a sign that nobody asked."
-      },
-      breaks: [
-        "**The backup does not restore.** Nobody ever tried. Restore one every quarter, with a clock running.",
-        "**The other region has the data, but not the rest.** Secrets, certificates, network rules and limits are missing. Build both from the same scripts.",
-        "**Nobody dares to switch.** Write down who decides, and after how many minutes.",
-        "**Going back is harder than going over.** New data was written on the other side. Plan the way home too."
-      ],
-      checks: [
-        "\"We have backups\", without how long a restore takes.",
-        "\"Active in both regions\" for an internal tool.",
-        "Mixing up the two numbers. RPO is about data, RTO is about time."
-      ],
-      next: [
-        { q: "The customer wants zero loss and zero downtime.", a: "Zero loss means that each write is saved in both regions before the user sees \"saved\". Some databases can do that, and every write gets slower. I show the price of each step and ask which part needs it. Usually it is the orders, and not the reports." },
-        { q: "How do you test it?", a: "Twice a year we switch over on a planned day, and the team uses the system from there. A plan that nobody tried is only a hope." }
-      ],
-      q: "What happens if the whole region goes down?",
-      a: "That depends on two numbers, so I ask for them first. How much data can you lose, and how long can you be down? If the answer is \"a day is fine\", I keep backups in a second region and rebuild from scripts. That is cheap, and it takes hours. If it is \"under an hour\", the data is copied to the second region all the time, and the servers there are ready to start. If it is minutes, a small version is always running there and only has to grow. Running fully in both places is the most expensive and the hardest, because two sides can change the same record. I would not offer that first. When it happens, one named person decides, and then we point the address of the site to the second region. And one thing people forget: copying is not a backup. If someone deletes the wrong records, the copy deletes them too. So I also keep backups that let me go back to a point in time. Then we test a restore, with a clock.",
-      short: "Two numbers decide, so I ask first: how much data can you lose, and how long can you be down? A day means backups in a second region and a rebuild from scripts. Under an hour means data copied all the time and servers ready to start, and minutes means a small version always running there. Copying is not a backup, so I keep point-in-time backups too, and test a restore with a clock.",
-      points: ["**Two numbers.** How much data they may lose, and how long they may be down.", "**Match the cost.** Backups for a day, constant copies for an hour, a small running version for minutes.", "**Not offered first.** Running fully in both places is the most expensive and hardest, since both sides can change the same record.", "**One person decides.** Then we point the site's address to the second region.", "**Copies are not backups.** Keep backups to a point in time, and test a restore with a clock."],
-      basis: "sample",
-      deep: [
-        "**Pilot light or warm standby?** The first can't answer requests until you do something. The second can handle traffic at once, only less of it [[aws_dr]].",
-        "**Copying is not enough.** AWS says it plainly: \"Continuous replication copies corruption and deletion to the recovery site as faithfully as it copies good data\" [[aws_dr]].",
-        "**Zone or region?** A standby in a second zone has every saved change, because Amazon RDS copies each write before it counts [[rds_multiaz]]. A copy in a second region is further away and usually runs a little behind.",
-        "**A sum that helps to choose.** Loss for each hour x hours saved x chance of the event in a year. If the second region costs more than that, say so."
-      ],
-      s: "aws_dr aws_drobj",
-      own: "a restore you did or saw, and how long it took.",
-      see: "incident#t-res-dr incident#t-res-area db#t-backup db#t-failover"
     },
     {
       id: "migrate",
@@ -702,64 +647,7 @@
       ],
       s: "workos cassi rfc9110",
       own: "a check of yours that found a real error before anyone else did.",
-      see: "se#t-aicoding se#t-coding"
-    },
-    {
-      id: "ownproject",
-      group: "show",
-      imp: "more",
-      title: "Your own project as a design answer",
-      why: "Own projects are the subject in 8 of our 42 reports with a design round, and 18 of the 69 reports we read on aced.io mention them [[accounts]]. It is also the one round that you can write in advance.",
-      what: "\"Tell me about something you built\" is a design round where you know all the answers. Tell it like a design: the need, one record from start to end, one choice, what broke, one number.",
-      terms: ["problem-statement", "starting-value", "trade-off"],
-      table: {
-        head: ["Part", "One or two sentences", "Often missing"],
-        rows: [
-          ["The need", "Who had which problem", "A person. Not \"the business\""],
-          ["The picture", "Three to five boxes, one record goes through", "Where it starts and where it ends"],
-          ["Your part", "\"I built the import and the tests\"", "\"I\", and not only \"we\""],
-          ["A choice", "What you took, and what you did not take", "The second option"],
-          ["What broke", "One real fault and what you changed", "Almost everybody leaves it out"],
-          ["The result", "One number, before and after", "The \"before\""],
-          ["Today", "What you would do differently", "A real answer"]
-        ]
-      },
-      ex: {
-        label: "Worked scenario: a small project, told well",
-        code: "NEED      A food bank had 11 pickup sites. Volunteers typed the stock into\n          11 sheets. The truck left with the wrong boxes twice a week.\n\nPICTURE   11 sheets --> nightly import --> one table --> list for the driver\n\nMY PART   The import and the checks. A colleague made the list.\n\nCHOICE    I kept the sheets. A new app would be cleaner, but the volunteers\n          change every week, and they know sheets.\n\nBROKE     One site renamed a column. For two days its stock was zero.\n          Since then the import stops for that site and writes to me.\n\nRESULT    Wrong boxes went from twice a week to once a month.\n\nTODAY     I would agree on the column names with the sites first.",
-        note: "An invented example. Small is fine. A small project with a real fault beats a big one without any."
-      },
-      breaks: [
-        "**\"What exactly did you do?\"** Have one sentence ready with \"I\", and one part that you can explain down to the last line.",
-        "**The project is confidential.** Change the names and the exact numbers, and say that you did. Keep the technical part true.",
-        "**They change it.** \"Now it is 100 times bigger.\" That is a gift. Say which part breaks first."
-      ],
-      checks: [
-        "A list of tools.",
-        "Five minutes about the company before the first box.",
-        "Numbers that you can't explain. \"How did you measure that?\" is the next question.",
-        "A project without a fault."
-      ],
-      next: [
-        { q: "Why did you not use a standard tool?", a: "We looked at two. The first could not read the old format, and the second cost more than the time it saved. Today I would check again." },
-        { q: "What would you do differently?", a: "I would talk to the people who type the data in before I write the import. I learned about the renamed columns in week three. I could have asked in week one." },
-        { q: "What did you change after the renamed columns?", a: "The import now checks the file's columns against what it expects before it loads a single row, and stops with a clear message when they differ. A renamed column became a two-minute fix instead of a bad morning." },
-        { q: "How did you know the numbers were right after that?", a: "I compared the totals with the source system every day for two weeks, by count and by sum. When they matched, the users stopped checking by hand, and that was the real sign." }
-      ],
-      q: "Tell me about a system you built.",
-      a: "A food bank had eleven pickup sites, and each one kept its stock in its own sheet. Twice a week the truck left with the wrong boxes. I built an import that reads the eleven sheets each night, checks them, and puts them in one table. A colleague made the list for the driver from it. The main choice was to keep the sheets. A proper app would have been cleaner, but the volunteers change every week, and they all know how to use a sheet. What broke? In the third week, one site renamed a column, and for two days its stock looked like zero. Since then, the import stops for that one site and sends me a message. Wrong boxes went from twice a week to about once a month. If I did it again, I would agree on the column names with the sites first. Would you like to see the checks, or how we changed the driver's list?",
-      short: "A food bank's eleven sites each kept stock in their own sheet, and twice a week the truck left with the wrong boxes. I built a nightly import that checks the sheets and puts them in one table. I kept the sheets, because the volunteers change every week and all know them. When one site renamed a column, I made the import stop for that site; overall, wrong boxes fell to about once a month.",
-      points: ["**The need.** Eleven sheets, and the truck left with the wrong boxes twice a week.", "**My part.** A nightly import that reads, checks and combines the eleven sheets into one table.", "**One choice.** Keep the sheets, because the volunteers change every week and all know them.", "**What broke.** A renamed column made one site's stock look like zero, so the import now stops for that site.", "**One number.** Wrong boxes went from twice a week to about once a month."],
-      basis: "sample",
-      deep: [
-        "**Three lengths.** One minute (the answer above), five minutes with the drawing, and twenty with the details. Practice the first two out loud.",
-        "**Five questions they will ask.** Why this way? What if it fails? How did you know that it was right? What was hard with the people? What would you do for 100 times the size?",
-        "**Pick two.** One with an AI or data system, and one where another team or a customer said no at first.",
-        "**A drawing on paper.** Draw it from memory in two minutes. If you can't, pick another project."
-      ],
-      s: "accounts",
-      own: "your best project in these seven lines, and then said out loud in one minute.",
-      see: "se#t-manager se#t-stories se#t-present"
+      see: "coding#t-airound se#t-coding"
     }
   ]);
 })();

@@ -39,59 +39,56 @@ window.ROLES.push({
       "name": "When two numbers disagree",
       "tier": "more",
       "minutes": 30,
-      "guide": "ae-rec"
+      "interview": "bi"
     },
     {
       "id": "modeling",
       "name": "Dimensional modeling",
       "tier": "more",
       "minutes": 35,
-      "guide": "dai-mod"
+      "interview": "bi"
     },
     {
       "id": "metrics",
       "name": "Metric definitions and semantic layers",
       "tier": "more",
       "minutes": 25,
-      "guide": "ae-met"
+      "interview": "bi"
     },
     {
       "id": "case",
       "name": "Business cases: why did this number move?",
       "tier": "more",
       "minutes": 25,
-      "guide": "ana-case"
+      "interview": "bi"
     },
     {
       "id": "dbt",
       "name": "dbt",
       "tier": "more",
       "minutes": 40,
-      "guide": "dai-dbt"
+      "interview": "bi"
     },
     {
       "id": "bi",
       "name": "Power BI and Tableau",
       "tier": "more",
       "minutes": 35,
-      "guide": "ana-bi"
+      "interview": "bi"
     },
     {
       "id": "birounds",
       "name": "Interview rounds, take-homes and AI rules",
       "tier": "more",
       "minutes": 35,
-      "guide": "ae-rnd",
-      "guides": [
-        "ae-how"
-      ]
+      "guide": "ae-how"
     },
     {
       "id": "pipelines",
       "name": "Data quality, freshness and scheduling",
       "tier": "more",
       "minutes": 25,
-      "guide": "dai-pipe"
+      "interview": "dataeng"
     },
     {
       "id": "python",
@@ -105,42 +102,42 @@ window.ROLES.push({
       "name": "Critiquing and improving a dashboard",
       "tier": "more",
       "minutes": 25,
-      "guide": "ae-dash"
+      "interview": "bi"
     },
     {
       "id": "cloud",
       "name": "Query speed and warehouse cost",
       "tier": "less",
       "minutes": 20,
-      "guide": "dai-cloud"
+      "interview": "dataeng"
     },
     {
       "id": "stats",
       "name": "Experiments and basic statistics",
       "tier": "less",
       "minutes": 25,
-      "guide": "ana-stats"
+      "interview": "analytics"
     },
     {
       "id": "saas",
       "name": "SaaS and finance metrics",
       "tier": "less",
       "minutes": 20,
-      "guide": "ae-saas"
+      "interview": "bi"
     },
     {
       "id": "looker",
       "name": "Looker and LookML",
       "tier": "less",
       "minutes": 20,
-      "guide": "ae-look"
+      "interview": "bi"
     },
     {
       "id": "aidata",
       "name": "Data for AI tools, and checking AI-written SQL",
       "tier": "less",
       "minutes": 20,
-      "guide": "ae-aid"
+      "interview": "bi"
     },
     {
       "id": "excel",
@@ -249,7 +246,7 @@ window.ROLES.push({
         ],
         [
           "Guide",
-          "guide.html#ae-rec"
+          "interview.html?guide=bi#t-reconcile"
         ],
         [
           "Cases",
@@ -282,7 +279,7 @@ window.ROLES.push({
         ],
         [
           "Guide",
-          "guide.html#dai-mod"
+          "interview.html?guide=bi#t-star"
         ],
         [
           "Cases",
@@ -311,7 +308,7 @@ window.ROLES.push({
         ],
         [
           "Model answers",
-          "interview.html?guide=bi#t-walkthrough"
+          "interview.html?guide=se#t-manager"
         ]
       ],
       "behavioral": true
@@ -333,7 +330,7 @@ window.ROLES.push({
         ],
         [
           "Guide",
-          "guide.html#ae-met"
+          "interview.html?guide=bi#t-semantic"
         ],
         [
           "Cases",
@@ -366,7 +363,7 @@ window.ROLES.push({
         ],
         [
           "Guide",
-          "guide.html#ana-case"
+          "interview.html?guide=bi#t-case"
         ],
         [
           "Cases",
@@ -399,7 +396,7 @@ window.ROLES.push({
         ],
         [
           "Guide",
-          "guide.html#dai-dbt"
+          "interview.html?guide=bi#t-dbt"
         ],
         [
           "Cases",
@@ -432,7 +429,7 @@ window.ROLES.push({
         ],
         [
           "Guide",
-          "guide.html#ana-bi"
+          "interview.html?guide=bi#t-powerbi"
         ],
         [
           "Cases",
@@ -465,7 +462,7 @@ window.ROLES.push({
         ],
         [
           "Guide",
-          "guide.html#ae-rnd"
+          "interview.html?guide=bi#t-live"
         ],
         [
           "Cases",
@@ -511,7 +508,7 @@ window.ROLES.push({
         ],
         [
           "Guide",
-          "guide.html#dai-pipe"
+          "interview.html?guide=dataeng#t-daily"
         ],
         [
           "Cases",
@@ -579,7 +576,7 @@ window.ROLES.push({
         ],
         [
           "Guide",
-          "guide.html#ae-dash"
+          "interview.html?guide=bi#t-dashboard"
         ],
         [
           "Cases",
@@ -641,7 +638,7 @@ window.ROLES.push({
         ],
         [
           "Guide",
-          "guide.html#ana-stats"
+          "interview.html?guide=analytics#t-st-pvalue"
         ],
         [
           "Cases",
@@ -649,7 +646,7 @@ window.ROLES.push({
         ],
         [
           "Model answers",
-          "interview.html?guide=bi#t-stats"
+          "interview.html?guide=analytics#t-ab-design"
         ]
       ],
       "topics": [
@@ -674,7 +671,7 @@ window.ROLES.push({
         ],
         [
           "Guide",
-          "guide.html#ae-saas"
+          "interview.html?guide=bi#t-saas"
         ],
         [
           "Cases",
@@ -707,7 +704,7 @@ window.ROLES.push({
         ],
         [
           "Guide",
-          "guide.html#ae-look"
+          "interview.html?guide=bi#t-looker"
         ],
         [
           "Cases",
@@ -740,7 +737,7 @@ window.ROLES.push({
         ],
         [
           "Guide",
-          "guide.html#ae-aid"
+          "interview.html?guide=bi#t-ai"
         ],
         [
           "Cases",

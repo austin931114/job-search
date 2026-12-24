@@ -9,7 +9,7 @@
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
 **Evidence strength:** Weak: no published process and no named values, and the only three candidate reports are Glassdoor snippets for engineering roles (2023 to 2025), none for support; a second search in English and Mandarin on 2026-12-23 found nothing more.
 **Process in one line:** no report covers a Confiant support role, so every step is inferred from the posting: a recruiter screen, a hiring manager from Customer Operations, a practical investigation (a redirect, a HAR file, ad markup), a written update, a product demo or whiteboard, perhaps a talk with Security (inferred); engineering reports give about four weeks to six months, with no offer in any of them [candidate reports only].
-**Study first:** [Ad tech: the auction, the impression and two counts that disagree](../../site/subject.html?id=adtech), [The browser: cookies, CORS and developer tools](../../site/subject.html?id=browser), [Proxy and SDK debugging on web and mobile](../../site/subject.html?id=proxy-debug), [Ad tech: fees, privacy signals and the Google case](../../site/subject.html?id=ind-ad)
+**Study first:** [Ad tech: the auction, the fees and the 2026 rules](../../site/subject.html?id=ind-ad), [The browser: cookies, CORS and developer tools](../../site/subject.html?id=browser), [Proxy and SDK debugging on web and mobile](../../site/subject.html?id=proxy-debug)
 **Biggest risk:** ad operations or ad tech experience is required and missing from your CV: learn how a header-bidding auction and a forced redirect work, practice one HAR walkthrough in Chrome DevTools, and say plainly that ad tech is new to you.
 
 ## The 15-minute version (More important)
@@ -100,8 +100,7 @@ Typical: not reported for support. Glassdoor snippets give six months (a Jr Engi
 Study sheet for the job family: [Support engineer at a software company](../../site/prepare.html?job=support)
 
 In order of importance:
-- More important: [Ad tech: the auction, the impression and two counts that disagree](../../site/subject.html?id=adtech) `adtech`: ad tech is required and your biggest gap; it covers the auction, header bidding, VAST and impression counts that differ.
-- More important: [Ad tech: fees, privacy signals and the Google case](../../site/subject.html?id=ind-ad) `ind-ad`: the posting requires ad tech experience and staying current with malvertising and industry trends; this topic gives Confiant's malvertising rate for 2025, a practice answer on a forced redirect, who keeps which fee, and the privacy strings each ad request carries.
+- More important: [Ad tech: the auction, the fees and the 2026 rules](../../site/subject.html?id=ind-ad) `ind-ad`: ad tech is required and your biggest gap; it covers the auction, header bidding, VAST and impression counts that differ; the posting requires ad tech experience and staying current with malvertising and industry trends; this topic gives Confiant's malvertising rate for 2025, a practice answer on a forced redirect, who keeps which fee, and the privacy strings each ad request carries.
 - More important: [The browser: cookies, CORS and developer tools](../../site/subject.html?id=browser) `browser`: DevTools and HAR analysis are required, and both are gaps.
 - More important: [Proxy and SDK debugging on web and mobile](../../site/subject.html?id=proxy-debug) `proxy-debug`: reading ad tags and iframes in DevTools, and in-app SDK ad debugging with Charles, a nice to have in the posting.
 - More important: [Connected TV and video ads](../../site/subject.html?id=ind-ctv) `ind-ctv`: the posting asks for VAST and video ad debugging: read a VAST response, its wrappers and its events in order.
@@ -109,17 +108,16 @@ In order of importance:
 - More important: [How to search for a fault, out loud](../../site/subject.html?id=method) `method`: reproducing a report step by step.
 - More important: [Three shapes of a fault: halfway, sometimes, only here](../../site/subject.html?id=patterns) `patterns`: cloaked ads show up only for some users and places.
 - More important: [Lead an incident](../../site/subject.html?id=incident) `incident`: live malvertising incidents and timely updates.
-- More important: [First reply, updates and handover](../../site/subject.html?id=reply) `reply`: a high-volume queue and clear updates during live incidents are required.
-- More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: root causes for non-technical publishers.
+- More important: [Write to a customer: first reply, updates, handover](../../site/subject.html?id=reply) `reply`: a high-volume queue and clear updates during live incidents are required; excellent written communication is required; the written incident update.
+- More important: [Explain it in plain words, and train a customer](../../site/subject.html?id=explain) `explain`: root causes for non-technical publishers.
 - More important: [Angry customers, and saying no](../../site/subject.html?id=angry) `angry`: false-positive disputes and calm judgment during escalations are named.
-- More important: [Written answers and ticket exercises](../../site/subject.html?id=writing) `writing`: excellent written communication is required; the written incident update.
-- More important: [The mock demo](../../site/subject.html?id=demo) `demo`: the posting asks for a product demo or whiteboard.
+- More important: [Discovery call and mock demo](../../site/subject.html?id=discovery) `discovery`: the posting asks for a product demo or whiteboard.
 - More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: Google Ad Manager, Prebid.js and APS are named and new to you.
-- More important: [Log files and small scripts](../../site/subject.html?id=scripts) `scripts`: Python or PHP scripting and regular expressions for blocklists are nice to haves.
+- More important: [Log files, scripts and SRE coding tasks](../../site/subject.html?id=scripts) `scripts`: Python or PHP scripting and regular expressions for blocklists are nice to haves.
 - More important: [SQL](../../site/subject.html?id=sql) `sql`: basic SQL for discrepancy analysis is a nice to have.
 - More important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: debugging with Claude is a nice to have.
 - More important: [Attacks, encryption and hashing](../../site/subject.html?id=websec) `websec`: security concepts are a nice to have; this covers web app attacks such as XSS, not ad attacks.
-- Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: a gap is that you have never held a support desk title.
+- Less important: [Why this job, why them, and why you?](../../site/subject.html?id=why) `why`: a gap is that you have never held a support desk title.
 - Less important: [The interviewer plays the customer](../../site/subject.html?id=roleplay) `roleplay`: a likely way to test the escalation work; no reports either way.
 - Less important: [Security and identity](../../site/subject.html?id=ind-sec) `ind-sec`: Confiant sells security, and this topic explains how security vendors keep customers (trust, fast fixes and proof); the posting's security items (malware, phishing, cloaking, redirects) are attacks it does not teach, and the posting names none of its audits or flaw lists; no reports either way.
 - Less important: [Support interviews, round by round](../../site/subject.html?id=rounds-support) `rounds-support`: how support loops usually run, since Confiant publishes none.

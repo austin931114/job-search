@@ -60,7 +60,7 @@
       imp: "more",
       title: "Why this kind of job, after a different one?",
       why: "Every application in a new job family invites this question, from the recruiter and again from the manager. Behind it are three worries: you will leave soon, you lack the experience, or you will slow the team while you learn. [[bu_change]]",
-      see: "se#t-why support#t-y-why",
+      see: "hire#t-manager",
       what: "The question asks why you want a different kind of job. The answer that works has four parts: the pull toward the new work, proof you have done some of it, your plan for the gaps, and a reason to stay. The last part matters: in a 2025 Harris Poll of 1,000 hiring decision makers for Express Employment Professionals, a staffing firm, 74% worried that an overqualified hire will leave when something better comes along. [[express]]",
       table: {
         head: ["Part", "What it sounds like", "Why it works"],
@@ -75,26 +75,40 @@
         "**An example: angles that are true for an AI and data engineer.** Technical support: you debug production problems and you write things down. Solutions: you can build what you demo and explain it to buyers. Data analyst or BI: you already work with SQL, pipelines and metrics, and you want to answer business questions instead of running the infrastructure. Supply chain or operations: use it only with a true link, such as a client project or a degree in the field. Every other background has its own angles; find the true ones the same way. [[bu_change]]",
         "**Job hopping is the top red flag.** It was named by 65% of 1,500 hiring managers in Resume Genius's 2026 poll, so the answer must point to staying. [[rgtrends]]",
         "**Don't promise never to leave.** It isn't believable. Name a realistic next step inside this job family instead.",
-        "**If the market played a part, one clause is enough.** \"The market made me think hard about what I want\" is honest. Then move to the pull."
+        "**If the market played a part, one clause is enough.** \"The market made me think hard about what I want\" is honest. Then move to the pull.",
+        "**Support, after development.** \"What I like most is when something is broken, someone is waiting, and I find out why. In [your last role] I [one real example]. I know that I'd write less new code, and answer some questions more than once. I can read code and logs, reproduce a bug, and hand your engineers a report they can use.\" In 5 of 15 support interview accounts, the question was clearly about a developer's background. [[c_ms2 c_nx21 c_nx23 c_nx25 c_netapp]] One person who reached the last round names it as one reason for the no. [[c_nx21]]",
+        "**Solutions and forward deployed jobs, after engineering.** \"The part I like best is finding out what the problem really is. On [a project] I spent time with its users, and learned [something no ticket had said]. It changed what we built.\" Then say how you tested it: a demo, a class or a workshop. Managers of presales teams rate motivation 9.3 out of 10, and the technical skills that a person has on the first day 6.1. [[survey]]",
+        "**What employers look for.** Baseten's lead looks for people who choose this job on purpose, over another technical one. [[baseten]] A staffing firm says that former software engineers are among the best and the worst people it places in presales. The difference is whether they enjoy the customer's problem more than the code. [[kore1]] One support manager wants every hiring process to find out whether you even want to deal with customers. [[i_process]]",
+        "**You're not unusual.** Elastic's support director names developers who want more contact with people as one of the usual kinds of hire. [[i_elastic]] Former developers at GitLab and MongoDB describe the move. [[j_gldev j_mdbts]] One of them built a browser extension that sorted the files from customers' tickets for the whole team, so the old skills still count. [[j_gldev]] Others had been the customer first, and then joined the vendor. [[infisical hn_move]] So start with the vendors whose products you have used.",
+        "**Know the other side.** Support can feel closer to a service job than to solving interesting technical problems, and some people leave for that reason. Know which part you'd find hard, and say it before they do."
       ],
       breaks: [
         "Explaining why the old field was bad.",
         "\"I'm open to anything\", which sounds like a stopgap.",
-        "An angle with no true link to your past work."
+        "An angle with no true link to your past work.",
+        "\"I couldn't find a developer job.\" Even when it's true, it says that you'll leave. \"It's a way into the company\" has the same problem.",
+        "\"I like helping people\" or \"I'm a people person\", with no example. Everybody says it."
       ],
       checks: [
         "Pick the one part of your past work that looks most like this job, with its number.",
         "Name the biggest gap the posting shows, and what you are doing about it.",
-        "Write one sentence about where you'd like to be in two years, inside this job family."
+        "Write one sentence about where you'd like to be in two years, inside this job family.",
+        "Do one thing that shows you mean it, and name it: use the product, read a support team's handbook, give a demo, teach a short class, or talk to someone who does the job.",
+        "Prepare one real moment when you helped someone with a technical problem, and what they could do afterwards."
       ],
       next: [
         { q: "\"Won't you go back to your old field when the market recovers?\"", a: "\"I've thought about that. What I'm choosing is this work itself, and my background makes me better at it, not restless.\" Then name a next step inside this job family." },
-        { q: "\"Why not stay in your old field?\"", a: "The pull first, then at most one clause about the market. No complaints." }
+        { q: "\"Why not stay in your old field?\"", a: "The pull first, then at most one clause about the market. No complaints." },
+        { q: "\"You are an engineer. Why do you want to spend your day with customers?\"", a: "Finding out what the problem really is, with one moment with users that changed what you built. Then the trade: less code, and some things that you start are finished by others. Then your gap, such as how a deal is run from start to end: \"In my first weeks I'd ask to sit in on as many customer calls as I can.\"" },
+        { q: "\"And if a developer job opens here in a year?\"", a: "\"I'd want to be good at this first. What I look for is hard problems, and people who need them solved. That's here.\"" },
+        { q: "\"What won't you like about support?\"", a: "Something true and small, and what you do about it." },
+        { q: "\"What did your friends say about this change?\"", a: "The honest version. It's a friendly way to ask if you've thought it through." },
+        { q: "\"Why DevOps or cloud work, then, and not support?\"", a: "The same frame works. For a data engineer the link is often the pipelines you kept running, the failures you debugged at night, and the scripts that made a manual step go away. Then say which part you want more of: building the platform, or keeping it running." }
       ],
       q: "\"You've been a [your last kind of job]. Why move into [this kind of role]?\"",
       a: "In my work as a [your last title], the part I did best and enjoyed most was [one true example, for an engineer: debugging production problems with users, turning messy data into answers, or explaining systems to customers]. At [employer], for example, I [one piece of work that looks like this job], and [its result, with a number]. I want a job where that is the center of the work, not a side task. The gap I see for this role is [one honest gap], and I'm closing it by [what you are doing: a course, practice, a project]. My background helps here, because [one way your past work makes you better at this job]. I'm looking for a team to grow with: in two years I'd like to be [a realistic next step inside this job family].",
       short: "The part of my work as a [your last title] I enjoyed most was [one true example]. At [employer] I [work that looks like this job], with [its result, with a number], and I want that at the center of my job. The gap I see is [one honest gap], and I'm closing it by [what you are doing]. In two years I'd like to be [a next step inside this job family].",
-      points: ["**Pull.** The part of your past work you liked best: a move toward something.", "**Proof.** One piece of work like this job, with its result and number.", "**Plan for the gap.** One honest gap, and what you're doing to close it.", "**Reason to stay.** A realistic next step inside this job family, not a promise never to leave."],
+      points: ["**Pull.** The part of your past work you liked best: a move toward something.", "**Proof.** One piece of work like this job, with its result and number.", "**Plan for the gap.** One honest gap, and what you're doing to close it.", "**Reason to stay.** A realistic next step inside this job family, not a promise never to leave.", "**The trade.** What you give up, such as writing less new code, and why that is fine. An answer with only good sides is hard to believe."],
       basis: "frame",
       s: "bu_change express rgtrends"
     },
@@ -352,7 +366,7 @@
       title: "Negotiating the offer, and the sign-on bonus",
       why: "It comes with every offer, and most people who negotiate get something: in ZipRecruiter's survey of people hired in late 2025, 90.2% of those who negotiated got some added benefit, and 69% got better base pay. Yet only 30.4% negotiated. [[zip_q4]]",
       terms: ["sign-on-clawback"],
-      see: "se#t-pay",
+      see: "hire#t-expect",
       what: "Negotiating an offer means asking once, for one number, with a reason. In a 2026 Resume Genius survey of 1,000 hiring managers (its dates were not stated), the median raise they would accept over a first offer was about 22%, and only 10% would accept 40% or more. [[rg_insights]]",
       table: {
         head: ["Step", "What to say or do"],
@@ -399,7 +413,6 @@
       title: "From the verbal offer to your start date",
       why: "Every offer goes through these steps. A contingent offer can be withdrawn until its conditions are met, so resigning too early is the costly mistake.",
       terms: ["contingent-offer", "exploding-offer"],
-      see: "se#t-close",
       what: "An offer often comes first by phone, then in writing, and most are contingent on a background check, references and Form I-9. A verbal number can change: only the written offer shows the bonus terms, the level, the start date and the contingencies.",
       table: {
         head: ["Stage", "Do", "Don't"],
@@ -416,19 +429,23 @@
         "**Asking for time is normal.** \"Could I have until Friday to decide? I have a final round on Thursday and want to give you a firm answer.\"",
         "**Tell the other employers.** If you have an offer with a deadline, tell the companies you are still talking with. Some can speed up.",
         "**Wait for the check to clear.** A contingent offer can be withdrawn until its conditions are met, so if you have a job to resign from, resign after written clearance when the timeline allows.",
-        "**Read the restrictive clauses before you sign.** \"What you sign: non-compete and invention clauses\" lists what to check."
+        "**Read the restrictive clauses before you sign.** \"What you sign: non-compete and invention clauses\" lists what to check.",
+        "**What employers print about timing.** OpenAI answers within a week after the final interviews. [[openai]] PostHog aims for 48 hours after its paid day. [[posthog]] Databricks aims to give feedback within 48 hours after the last interview, and says that the whole process typically takes two to three months. [[dbx_prep]]"
       ],
       breaks: [
         "Resigning on a verbal offer.",
         "Accepting an exploding offer in a panic.",
-        "Letting a deadline pass without a word."
+        "Letting a deadline pass without a word.",
+        "Using another offer as a threat."
       ],
       checks: [
         "Ask which contingencies apply: the background check company, references, a drug test, Form I-9, E-Verify.",
         "Ask when benefits start."
       ],
       next: [
-        { q: "\"We need an answer by tomorrow.\"", a: "\"I want to give you a real yes. Could I have until Friday? I'm finishing one other process.\" If they refuse, decide on what you know." }
+        { q: "\"We need an answer by tomorrow.\"", a: "\"I want to give you a real yes. Could I have until Friday? I'm finishing one other process.\" If they refuse, decide on what you know." },
+        { q: "\"Another company has made you an offer. How do you tell the one you like more?\"", a: "On the same day, simply and truthfully: \"I have another offer that needs an answer by the 14th. Your job is the one I'd like most, because of the work with customers. Can we finish the last step before then?\" The date is what they can work with. Name the other company only if they ask and you don't mind. Don't name the pay unless it helps, and never invent an offer." },
+        { q: "\"We can't move any faster.\"", a: "Ask the other company for a few more days. That's a normal request. If they do speed up, still prepare the last round as if there were no offer." }
       ],
       q: "You get a verbal offer on a Tuesday, and you have a final round elsewhere on Thursday. What do you say?",
       a: "Thank you so much, I'm really glad to hear it, and this team is one of my top choices. Could you send the offer in writing, so I can read the details carefully, including the bonus terms, the level, the start date and any contingencies? I want to be open with you: I have one final round on Thursday that I committed to before this. Could I give you a firm answer by Friday afternoon? If anything in the written offer needs a conversation, I'll raise it as soon as I've read it, so we don't lose time. And please tell me the next steps, such as the background check, so I can start any forms right away.",
@@ -461,7 +478,8 @@
         "**What a former employer may say in Virginia.** When another employer asks, a Virginia employer that shares your performance, conduct or reasons for leaving can't be held liable unless it acted in bad faith. Good faith is presumed, and overcoming it takes clear and convincing evidence that it knew the information was false, didn't care whether it was, or meant to mislead. [[va_ref]] Some employers give only dates and title, by their own policy; no source we found says how many.",
         "**Virginia's Clean Slate rule.** Since July 1, 2026, public employers, and private employers that no federal law or rule governs in hiring, may not require you to disclose sealed criminal records, with exceptions such as police jobs and federal national security positions. [[va_seal ml_cleanslate]]",
         "**Above $75,000 the seven-year limit doesn't apply.** For a job paying $75,000 or more, a background check may report items older than seven years, and convictions are never time-limited. [[fcra_c]]",
-        "**Who to pick as references.** A recent direct manager first, then a senior peer or partner team, then someone you supported, such as a client. For a manager abroad, say which time zone they are in."
+        "**Who to pick as references.** A recent direct manager first, then a senior peer or partner team, then someone you supported, such as a client. For a manager abroad, say which time zone they are in.",
+        "**References can come before the offer.** Databricks asks for them after the presentation, before the offer. [[dbx_pdf]] OpenAI may ask after the final interviews. [[openai]] Anthropic may ask early, says a prep guide. [[ac_anth]] In a survey of presales managers published in 2023, about 67% asked people they knew about a candidate, and about 60% took formal references. [[survey]]"
       ],
       breaks: [
         "A date on the resume that doesn't match the employer's records.",
@@ -470,7 +488,7 @@
       ],
       checks: [
         "Make the list of employers with exact dates now.",
-        "Ask your references, and send them the posting.",
+        "Ask your three people now, not on the day you need them: a manager, a close colleague, and somebody from the customer's side. A salesperson who worked with you is a good choice as well. [[psc_inside]] Send each of them the posting and two things that they saw you do.",
         "If you worked abroad, start any record requests early."
       ],
       next: [

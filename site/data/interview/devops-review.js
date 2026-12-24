@@ -6,7 +6,7 @@
       d: "Docker reuses the steps up to the first one that changed. So copy the package list and install the packages before you copy the code. [[d-inval d-opt]]" },
     { same: "devops#dfail", imp: "more", t: "`exec format error` means the wrong CPU type.",
       d: "An image built on an Apple laptop is for ARM, and most servers need `linux/amd64`. Build with `--platform`. [[man-execve d-plat]]" },
-    { same: "dev-k8s", imp: "more", t: "Say which stage failed.",
+    { same: "sup-dep-eks", imp: "more", t: "Say which stage failed.",
       d: "Placing the Pod, pulling the image, starting it, keeping it running, or sending it traffic. Each stage leaves its evidence in its own place. [[k-dbgpod]]" },
     { same: "devops#pending", imp: "more", t: "No logs? Read the events.",
       d: "A Pod that is Pending usually has no logs yet, and `kubectl describe pod` shows what Kubernetes tried. If an init container hangs, it has a log of its own: `kubectl logs POD -c NAME`. [[k-life k-dbgpod k-dbginit]]" },
@@ -48,7 +48,7 @@
       d: "Google's own advice for a major outage is to ignore the urge to look for the cause first. Save the logs while you restore service. [[s-trouble]]" },
     { same: "devops#rounds", imp: "more", t: "Answer in one line, then offer the detail.",
       d: "\"Terraform builds the servers, Ansible sets them up. Shall I go deeper?\" Long first answers and silence are both hard to score." },
-    { same: "devops#ai", imp: "more", t: "Ask before you use an AI tool.",
+    { same: "oa#airules", imp: "more", t: "Ask before you use an AI tool.",
       d: "The rules differ by company and by round. Datadog says no in live rounds unless you're told in advance. Red Hat forbids it in panel interviews, and some of its teams allow it in technical ones. [[e-dd e-rh]]" }
   ];
   G.patternLines = [
@@ -62,8 +62,8 @@
     { same: "devops#crash", imp: "more", see: "`CrashLoopBackOff`", check: "The exit code, and the log of the container that died", s: "k-life k-dbgrun", cmd: "kubectl logs POD --previous" },
     { same: "devops#oomk", imp: "more", see: "`OOMKilled`", check: "Does memory climb without end, or peak at the same level each time?", s: "k-mem k-top", cmd: "kubectl top pod POD --containers" },
     { same: "sup-dep-eks", imp: "more", see: "`Running`, but `0/1` ready", check: "The readiness probe: path, port and timeout", s: "k-probes", cmd: "kubectl describe pod POD" },
-    { same: "dev-k8s", imp: "more", see: "The rollout never finishes", check: "Status and events of the newest Pod", s: "k-deploy", cmd: "kubectl rollout status deployment/NAME" },
-    { same: "dev-k8s", imp: "more", see: "Service says \"connection refused\"", check: "`targetPort` first, then the address the app listens on", s: "k-dbgsvc", cmd: "kubectl describe svc NAME" },
+    { same: "sup-chd-k8s", imp: "more", see: "The rollout never finishes", check: "Status and events of the newest Pod", s: "k-deploy", cmd: "kubectl rollout status deployment/NAME" },
+    { same: "devops#svc", imp: "more", see: "Service says \"connection refused\"", check: "`targetPort` first, then the address the app listens on", s: "k-dbgsvc", cmd: "kubectl describe svc NAME" },
     { same: "devops#svc", imp: "more", see: "Service has no endpoints", check: "The Pods' labels against the selector, then readiness", s: "k-dbgsvc k-svc", cmd: "kubectl get pods --show-labels" },
     { at: "k8s", imp: "more", see: "`CreateContainerConfigError`", check: "A ConfigMap, Secret or key that doesn't exist in this namespace", s: "k-src-ctr k-secret", cmd: "kubectl get configmap,secret -n NS" },
     { at: "k8s-bad", imp: "less", see: "`ContainerCreating` for minutes", check: "A volume that can't be mounted, often because its Secret is missing", s: "k-src-mount", cmd: "kubectl events --for pod/POD" },
@@ -76,7 +76,7 @@
     { same: "devops#dfail", imp: "less", see: "`no space left on device`", check: "Images, build cache and volumes, then the log files", s: "d-df d-json", cmd: "docker system df" },
     { same: "devops#dfail", imp: "more", see: "Builds here, fails in CI", check: "Files missing from Git, a cached step, or another CPU type", s: "d-inval d-plat", cmd: "docker build --no-cache ." },
     { at: "pipeline", imp: "more", see: "A secret is empty in the job", check: "A fork, Dependabot, or a secret that belongs to an environment", s: "g-usesecrets g-secrets", cmd: "gh run view RUN_ID --log-failed" },
-    { same: "dev-pipe", imp: "less", see: "Jenkins build waits in the queue", check: "Is an agent with that label online, with a free executor?", s: "j-nodes", do: "Open the agent's page in Jenkins" },
+    { same: "devops#jenkins", imp: "less", see: "Jenkins build waits in the queue", check: "Is an agent with that label online, with a free executor?", s: "j-nodes", do: "Open the agent's page in Jenkins" },
     { at: "terraform", imp: "more", see: "`Error acquiring the state lock`", check: "Is there a Lock Info part? Who took it, and is that run still alive?", s: "t-src-lock t-force", cmd: "terraform plan" },
     { same: "devops#state", imp: "more", see: "The plan wants to create everything", check: "Terraform opened an empty state: backend key, workspace or folder", s: "t-src-list t-state", cmd: "terraform state list" },
     { at: "terraform", imp: "more", see: "`already exists` during apply", check: "The object is real, but the state doesn't know it. Import it", s: "t-import", cmd: "terraform state list" },
@@ -123,7 +123,7 @@
       ] },
     { q: "Does traffic reach it?",
       rows: [
-        { same: "network#k8s", c: "kubectl get pods -l app=NAME -o wide", imp: "more", m: "Do the labels match, and are the Pods ready?" },
+        { same: "devops#svc", c: "kubectl get pods -l app=NAME -o wide", imp: "more", m: "Do the labels match, and are the Pods ready?" },
         { same: "devops#svc", c: "kubectl port-forward pod/POD 8080:8080", imp: "more", m: "Talks to the app without the Service. If this works, look at the Service. [[k-portfwd k-dbgsvc]]" },
         { same: "devops#svc", c: "kubectl describe svc NAME", imp: "more", m: "Selector, ports, and the ready Pods behind it. [[k-dbgsvc]]" },
         { at: "k8s", c: "kubectl run tmp --rm -it --image=busybox:1.28 --restart=Never -- nslookup NAME", imp: "less", m: "Does the name resolve from inside the cluster? [[k-dbgsvc]]" }
@@ -133,7 +133,7 @@
         { same: "devops#rollout", c: "kubectl rollout status deployment/NAME --timeout=5m", imp: "more", m: "Waits, and fails if the rollout does. Good for a pipeline. [[k-deploy]]" },
         { same: "devops#rollout", c: "kubectl rollout undo deployment/NAME", imp: "more", m: "Back to the previous Pod template. Not the database. [[k-deploy]]" },
         { same: "devops#helm", c: "helm history RELEASE -n NS", imp: "less", m: "The last revisions, 10 unless somebody changed that, and their status. [[h-hist h-up]]" },
-        { same: "dev-k8s", c: "helm get values RELEASE -n NS --all", imp: "less", m: "Every value in effect. Without `--all` you only see your own. [[h-getval]]" }
+        { same: "devops#helm", c: "helm get values RELEASE -n NS --all", imp: "less", m: "Every value in effect. Without `--all` you only see your own. [[h-getval]]" }
       ] },
     { q: "Is it short of CPU, memory or room?",
       rows: [
@@ -143,8 +143,8 @@
       ] },
     { q: "What's in this image or container?",
       rows: [
-        { same: "dev-docker", c: "docker logs NAME", imp: "more", m: "What the app printed, also after it stopped. [[d-runref]]" },
-        { same: "sup-chd-docker", c: "docker inspect -f '{{.State.ExitCode}} {{.State.OOMKilled}}' NAME", imp: "more", m: "How it ended, and whether memory was the reason. [[d-inspect d-src-api]]" },
+        { same: "devops#dexit", c: "docker logs NAME", imp: "more", m: "What the app printed, also after it stopped. [[d-runref]]" },
+        { same: "devops#dexit", c: "docker inspect -f '{{.State.ExitCode}} {{.State.OOMKilled}}' NAME", imp: "more", m: "How it ended, and whether memory was the reason. [[d-inspect d-src-api]]" },
         { same: "devops#dexit", c: "docker run -it --entrypoint sh IMAGE", imp: "more", m: "A shell in place of the app, so you can look around. [[d-runref]]" },
         { same: "devops#image", c: "docker history IMAGE", imp: "less", m: "The size of every step. [[d-history]]" }
       ] },

@@ -17,7 +17,7 @@ window.CARD["acquia-cloud-financial-analyst-finops"] = {
  "first": [
   "cloud-cost",
   "bizcase",
-  "capex"
+  "pm-budget"
  ],
  "short": [
   "Acquia publishes its steps: recruiter conversations, a hiring manager meeting, role and culture meetings (a coding assessment, case studies or presentations, depending on the role), a final check-in with leadership, then the offer (undated page read 2026-12-23). For a finance role, expect the role step to be a case study or a presentation [inferred from source 17]. No candidate report covers a finance role; the nearest, a customer success loop in September 2025 (HR, the hiring manager, then a VP), was behavioral and scenario based [candidate reports only].",
@@ -86,16 +86,9 @@ window.CARD["acquia-cloud-financial-analyst-finops"] = {
   {
    "tier": "more",
    "ids": [
-    "capex"
+    "pm-budget"
    ],
-   "why": "it explains an accrual and a budget variance, your biggest gap."
-  },
-  {
-   "tier": "more",
-   "ids": [
-    "pm-forecast"
-   ],
-   "why": "the posting names accruals, month-end bills and the monthly forecast; its month-end part works an accrual for work done before the invoice and its reversal, and it explains budget against forecast, with construction examples rather than cloud bills."
+   "why": "it explains an accrual and a budget variance, your biggest gap; the posting names accruals, month-end bills and the monthly forecast; its month-end part works an accrual for work done before the invoice and its reversal, and it explains budget against forecast, with construction examples rather than cloud bills."
   },
   {
    "tier": "more",
@@ -114,7 +107,7 @@ window.CARD["acquia-cloud-financial-analyst-finops"] = {
   {
    "tier": "more",
    "ids": [
-    "bi-other"
+    "looker"
    ],
    "why": "the posting asks for Domo and CloudZero dashboards as the one trusted source for cloud cost; it covers where Domo keeps the data, the shared logic and the cost."
   },
@@ -142,9 +135,9 @@ window.CARD["acquia-cloud-financial-analyst-finops"] = {
   {
    "tier": "more",
    "ids": [
-    "hire-manager"
+    "why"
    ],
-   "why": "Acquia publishes a Hiring Manager Meeting as its second step, with the FP&A director named in the posting; walk through one project in depth, here your prompt caching cost cut, and say why this team."
+   "why": "Acquia publishes a Hiring Manager Meeting as its second step, with the FP&A director named in the posting; walk through one project in depth, here your prompt caching cost cut, and say why this team; the move from data and AI engineering into FinOps and FP&A is a likely recruiter question [inferred from JD]; give the pull toward finance, the cost work you have done (prompt caching), and a reason to stay; one thing about Acquia you looked up, such as Acquia AI or Cloud Next on Amazon EKS."
   },
   {
    "tier": "more",
@@ -226,23 +219,9 @@ window.CARD["acquia-cloud-financial-analyst-finops"] = {
   {
    "tier": "more",
    "ids": [
-    "hire-intro"
+    "recruiter"
    ],
    "why": "candidates in non-engineering roles describe questions about their past experience at the recruiter step [candidate reports only]; have a 60-second version for FinOps."
-  },
-  {
-   "tier": "less",
-   "ids": [
-    "hire-fit"
-   ],
-   "why": "the move from data and AI engineering into FinOps and FP&A is a likely recruiter question [inferred from JD]; give the pull toward finance, the cost work you have done (prompt caching), and a reason to stay."
-  },
-  {
-   "tier": "less",
-   "ids": [
-    "why"
-   ],
-   "why": "one thing about Acquia you looked up, such as Acquia AI or Cloud Next on Amazon EKS."
   },
   {
    "tier": "less",

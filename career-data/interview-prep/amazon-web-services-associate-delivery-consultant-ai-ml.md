@@ -120,25 +120,25 @@ In order of importance:
 - More important: [Assistants over documents (RAG)](../../site/subject.html?id=rag) `rag`: A2C Delivery says its consultants use generative AI on customer work.
 - More important: [Agents that act, and their limits](../../site/subject.html?id=agents) `agents`: agentic AI in the A2C pages, and the Delivery Agent.
 - More important: [Data pipelines: load, schedule, repair](../../site/subject.html?id=pipes) `pipes`: the posting names data or ML pipelines and data platforms.
-- More important: [Discovery: what does the customer need?](../../site/subject.html?id=discovery) `discovery`: gathering requirements and assessing current systems are duties.
-- More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: the posting prefers someone who explains technical ideas to technical and non-technical audiences.
+- More important: [Discovery call and mock demo](../../site/subject.html?id=discovery) `discovery`: gathering requirements and assessing current systems are duties.
+- More important: [Explain it in plain words, and train a customer](../../site/subject.html?id=explain) `explain`: the posting prefers someone who explains technical ideas to technical and non-technical audiences.
 - More important: [How to answer a design question](../../site/subject.html?id=design-how) `design-how`: the whiteboard session.
 - More important: [A web app that stays up](../../site/subject.html?id=design-cloud) `design-cloud`: scalable, secure AWS solutions; its topic Replace an old system: move, check, switch, and a way back lists AWS's seven migration choices.
-- More important: [Moves, upgrades and table changes](../../site/subject.html?id=db-change) `db-change`: migration strategies are a duty, and you have no migration project.
-- More important: [Saying no, and feedback to the product team](../../site/subject.html?id=advise) `advise`: the trusted advisor duty.
+- More important: [Database changes: fixes, table changes, releases, upgrades and moves](../../site/subject.html?id=db-change) `db-change`: migration strategies are a duty, and you have no migration project.
+- More important: [Angry customers, and saying no](../../site/subject.html?id=angry) `angry`: the trusted advisor duty.
 - More important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: a 2025 associate phone screen had a medium LeetCode-style problem, and a November 2025 Glassdoor summary that the site cites names 2 coding rounds in the loop [candidate reports only].
 - More important: [SQL](../../site/subject.html?id=sql) `sql`: the posting names SQL and PostgreSQL.
 - More important: [How a database works, and which kind to choose](../../site/subject.html?id=db-choose) `db-choose`: RDS is named in the posting, not in your CV, and this topic's terms cover RDS.
 - More important: [DynamoDB and caches](../../site/subject.html?id=dynamo) `dynamo`: named in the posting, not in your CV.
 - More important: [Spark and Kafka](../../site/subject.html?id=stream) `stream` and [Hadoop, YARN, Hive and HBase](../../site/subject.html?id=hadoop) `hadoop`: Hadoop is named in the posting, not in your CV; your Spark work is close.
-- More important: [Warehouses: speed and cost](../../site/subject.html?id=warehouse) `warehouse`: large-scale data analytics and warehousing.
-- More important: [Networking in short](../../site/subject.html?id=net-short) `net-short`: the site's AWS round lists it, and a 2022 phone screen covered networking (search summary; [24]) [candidate reports only].
+- More important: [Warehouses and Snowflake: speed, cost and sharing](../../site/subject.html?id=warehouse) `warehouse`: large-scale data analytics and warehousing.
+- More important: [What happens when you open a website](../../site/subject.html?id=open) `open`, [DNS](../../site/subject.html?id=dns) `dns` and [TCP, UDP and ports](../../site/subject.html?id=tcp) `tcp`: the site's AWS round lists it, and a 2022 phone screen covered networking (search summary; [24]) [candidate reports only].
 - Less important: [Does the AI work? Test sets and graders](../../site/subject.html?id=aieval) `aieval`: how you would show a customer that an AI build works; no reports either way.
 - Less important: [Zones, Regions and disaster recovery](../../site/subject.html?id=survive) `survive`: resilience questions in a design round; no reports either way.
 - Less important: [Terraform](../../site/subject.html?id=terraform) `terraform`: your strength; say how its state compares with CloudFormation's stacks.
-- Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: an early-career program, for "why an associate seat?".
+- Less important: [Why this job, why them, and why you?](../../site/subject.html?id=why) `why`: an early-career program, for "why an associate seat?".
 - Less important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: Amazon's rule against generative AI during interviews ([19]).
-- Less important: [Pay, references and the offer](../../site/subject.html?id=offer) `offer`: pay talks of a few days to a week and a half ([6]).
+- Less important: [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay`: pay talks of a few days to a week and a half ([6]).
 
 Missing from the site:
 - AWS Transform, the ProServe Delivery Agent and AI-DLC, which no site text names ([14], [15]). Learn what each is in one sentence.
@@ -149,7 +149,7 @@ Missing from the site:
 - RDS, IAM, VPC and CloudFormation not in the CV (partial; [30]): learn each to the level of its site topic (`db-choose` for RDS, then `iam`, `vpc` and `cfn`): what it is for, and one common fault. For CloudFormation, start from Terraform.
 - DynamoDB and Hadoop not in the CV (partial; [30]): say plainly you have not run them; your Spark and SQL work is the closest, and `stream` and `dynamo` cover the rest.
 - No cloud migration project (missing; [30]): "I have not led a cloud migration. This is how I would plan one: inventory and dependencies, a choice for each application, waves, testing and a way back." Use the topic Replace an old system: move, check, switch, and a way back, and `db-change`.
-- An early-career seat (likely question; [3], [4]): say what draws you to it, such as customer work on AI and ML and the chance to build AWS depth; `hire-fit`.
+- An early-career seat (likely question; [3], [4]): say what draws you to it, such as customer work on AI and ML and the chance to build AWS depth; `why`.
 - On site in Arlington, travel unknown (flag; [1], [4], [30]): settle your answer on five office days and on travel before the recruiter call.
 
 ## Sources (Can skip)

@@ -1,0 +1,11 @@
+flowchart TD
+  accTitle: A customer is shouting: what do you do?
+  accDescr: Let them finish and take notes. Say the damage back, name the next step and a time, and call then, even with nothing new. If they insult you, say once where the line is. If it goes on, bring in your manager.
+  a([Customer is shouting]) --> l[Let them finish,<br/>take notes]
+  l --> q{{Anger or insults?}}
+  q -->|anger| s[Say the damage back]
+  s --> n[Next step, with<br/>a time]:::key
+  n --> c[Call then, even<br/>without news]
+  q -->|insults| o[Set a limit,<br/>once]
+  o -->|it stops| s
+  o -->|it goes on| m[Bring in manager]

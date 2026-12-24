@@ -9,7 +9,7 @@
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
 **Evidence strength:** Medium: Navy Federal publishes its hiring steps and an interview guide; 7 candidate reports read as search summaries, 4 from 2025, none for a product analyst or data governance job.
 **Process in one line:** Navy Federal's own steps: apply (a test only if a link came after you applied), a recruiter screen, interviews with the hiring manager and team (several rounds possible; the stage takes about 2 to 3 weeks), then a verbal offer, a letter and a background check. 2025 reports for other Vienna technical jobs describe a recruiter call, sometimes a video call with one team member, then a panel of three or four mixing technical and behavioral questions, a few weeks to about 3 months in all (candidate reports only; none for this job family).
-**Study first:** [SQL](../../site/subject.html?id=sql), [Practical code on messy data](../../site/subject.html?id=code-data), [Data quality](../../site/subject.html?id=quality)
+**Study first:** [SQL](../../site/subject.html?id=sql), [Practical code on messy data](../../site/subject.html?id=code-data), [Data quality and event tracking](../../site/subject.html?id=quality)
 **Biggest risk:** the posting says typically 5 to 8 years and names six governance and modeling tools that report 086 does not find in your work, so the screen can stop on years and tools unless you show the governance work inside your pipeline jobs.
 
 ## The 15-minute version (More important)
@@ -112,31 +112,31 @@ Study sheet for the job family: [Data engineer](../../site/prepare.html?job=data
 In order of importance:
 - More important: [SQL](../../site/subject.html?id=sql) `sql`: named in the posting; the core of quality rules.
 - More important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`: Python is named.
-- More important: [Data quality](../../site/subject.html?id=quality) `quality`: data quality and observability are named.
+- More important: [Data quality and event tracking](../../site/subject.html?id=quality) `quality`: data quality and observability are named.
 - More important: [Data pipelines: load, schedule, repair](../../site/subject.html?id=pipes) `pipes`: pipelines and integrations are named.
 - More important: [Data modeling](../../site/subject.html?id=model) `model`: data structures and modeling tools are named.
-- More important: [Discovery: what does the customer need?](../../site/subject.html?id=discovery) `discovery`: discovery talks with business units are named.
-- More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: "clear business language" is named.
+- More important: [Discovery call and mock demo](../../site/subject.html?id=discovery) `discovery`: discovery talks with business units are named.
+- More important: [Explain it in plain words, and train a customer](../../site/subject.html?id=explain) `explain`: "clear business language" is named.
 - More important: [Agile basics and writing a user story](../../site/subject.html?id=pm-agile) `pm-agile`: requirements are a main duty.
 - More important: [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api`, [Git](../../site/subject.html?id=git) `git` and [Pipelines: build, test, release](../../site/subject.html?id=pipeline) `pipeline`: APIs, Git and CI/CD are named.
 - More important: [Read and repair code you did not write](../../site/subject.html?id=code-read) `code-read`: debugging and code reviews are named.
-- More important: [Warehouses: speed and cost](../../site/subject.html?id=warehouse) `warehouse`: cloud data lakes and warehouses are named.
+- More important: [Warehouses and Snowflake: speed, cost and sharing](../../site/subject.html?id=warehouse) `warehouse`: cloud data lakes and warehouses are named.
 - More important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`: every panel is partly behavioral.
 - More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: the posting names Ataccama, Alation, Collibra, Unity Catalog, Erwin and Hackolade; how to say plainly which you have not used.
 - More important: [Fintech: payments, lending, identity and insurance](../../site/subject.html?id=ind-fin) `ind-fin`: the guide asks you to know what sets Navy Federal apart from other financial firms; it explains credit unions, with a sentence for Navy Federal.
-- More important: [Tell me about yourself](../../site/subject.html?id=hire-intro) `hire-intro`: the guide asks for an elevator pitch about you, your goals and how you will contribute.
+- More important: [The recruiter call: tell me about yourself](../../site/subject.html?id=recruiter) `recruiter`: the guide asks for an elevator pitch about you, your goals and how you will contribute.
 - More important: [What do you know about our industry?](../../site/subject.html?id=ind-how) `ind-how`: the one-minute shape for the guide's top tip, what sets Navy Federal apart; "Fintech: payments, lending, identity and insurance" has the facts.
 - More important: [Azure operations](../../site/subject.html?id=azure) `azure`: experience with Microsoft Azure or Databricks is preferred.
 - Less important: [Technical basics for TPM interviews](../../site/subject.html?id=pm-techbasics) `pm-techbasics`: its master data section explains data stewards, golden records and lineage, the words of this job.
 - Less important: [Analyst interviews: what each employer does](../../site/subject.html?id=rounds-analyst) `rounds-analyst`: it has a Navy Federal row (steps, the assessment rule, the AI rule); the start page files this title under the Data analyst sheet.
 - Less important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: Navy Federal asks you to avoid AI tools in interviews.
-- Less important: [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile`, [How a database works, and which kind to choose](../../site/subject.html?id=db-choose) `db-choose`, [Data for AI tools, and AI-written SQL](../../site/subject.html?id=aidata) `aidata`.
+- Less important: [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile` and [How a database works, and which kind to choose](../../site/subject.html?id=db-choose) `db-choose`.
 - Less important: [dbt](../../site/subject.html?id=dbt) `dbt` and [Spark and Kafka](../../site/subject.html?id=stream) `stream`: not named in the posting.
 - Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: no reports either way.
-- Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: the product analyst title is new to you; show the requirements half from your product owner work.
+- Less important: [Why this job, why them, and why you?](../../site/subject.html?id=why) `why`: the product analyst title is new to you; show the requirements half from your product owner work.
 - Less important: [Before any online test: the rules, the setup and the pace](../../site/subject.html?id=oa-start) `oa-start`: only if a test link came after you applied; the FAQ says it must be done before the application counts.
 - Less important: [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay`: the posting gives the range; give the same number as on the form.
-- Less important: [Thank-you notes and follow-up](../../site/subject.html?id=hire-follow) `hire-follow`: the guide asks for a thank-you email to the recruiter the next day.
+- Less important: [Your questions at the end, and the follow-up](../../site/subject.html?id=questions) `questions`: the guide asks for a thank-you email to the recruiter the next day.
 - Less important: [From the offer to your first day](../../site/subject.html?id=hire-checks) `hire-checks`: the start waits on a check of employment, education, criminal and credit history.
 - Can skip: none.
 

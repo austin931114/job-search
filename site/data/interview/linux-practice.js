@@ -65,7 +65,7 @@
       a: "Add `>> \"$HOME/job.log\" 2>&1` at the end of the line. `2>&1` sends the errors to the same file. A normal user may not write into `/var/log`, and then the job would not even start. [[m-crontab5 m-bash]]" },
     { same: "linux#typels", level: "medium", imp: "less", q: "Exit code 127 and exit code 126: what is the difference?",
       a: "127: the command was not found. 126: it was found, but it can't be run, for example because `x` is missing. [[m-bash d-run]]" },
-    { same: "sup-linux", level: "medium", imp: "more", q: "Port 80 is open on `0.0.0.0`, and curl works on the server. From outside you get a timeout. What do you check next?",
+    { same: "linux#firewall", level: "medium", imp: "more", q: "Port 80 is open on `0.0.0.0`, and curl works on the server. From outside you get a timeout. What do you check next?",
       a: "The path in front of the server: security group, network ACL, route and public IP. Then the local firewall. [[ec2-connecting m-iptables]]" },
     { at: "boot", level: "medium", imp: "less", q: "What does `Wants=` do, and what does `After=` do, in a unit file?",
       a: "`Wants=` starts the other unit too. `After=` sets the order. You often need both. [[m-systemdunit]]" },
@@ -125,7 +125,7 @@
       a: "`trap ''` makes the shell ignore SIGHUP, and a signal that is ignored stays ignored after exec. So the program starts with SIGHUP ignored, unless it sets its own handler. [[m-bash m-execve]]" },
     { at: "disk", level: "hard", imp: "less", q: "The volume group is full, and the file system you want to shrink is XFS. What now?",
       a: "XFS can grow but in practice not shrink. Make a new, smaller volume, copy the data over, and remove the old one, or add space to the group. ext4 could shrink with `lvreduce -r`, while it is not mounted. [[m-xfsgrowfs m-lvreduce]]" },
-    { same: "sup-linux", level: "medium", imp: "less", q: "How do you see the last five logins on a server?",
+    { same: "linux#cmds", level: "medium", imp: "less", q: "How do you see the last five logins on a server?",
       a: "`last -n 5` reads the history of logins and logouts and shows the newest five. On Ubuntu 26.04, util-linux no longer brings `last`; it comes from the package wtmpdb. [[m-last u-last u-wtmpdb]]" }
   ];
 })();

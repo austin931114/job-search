@@ -16,8 +16,8 @@ window.CARD["yugabyte-technical-support-engineer"] = {
  "risk": "on-call and weekend work are possible, not settled: the current posting says Monday to Friday, but the 2025 US posting for this title required a global rotation with weekend support.",
  "first": [
   "method",
-  "writing",
-  "distsql"
+  "reply",
+  "db-products"
  ],
  "short": [
   "What decides this job: methodical troubleshooting you can write down. The posting asks you to read logs, run queries, trace replication issues, find the root cause and not just the fix, and write notes every time: what you found, what you tried, what you plan next (as of 2026-12-23).",
@@ -89,7 +89,6 @@ window.CARD["yugabyte-technical-support-engineer"] = {
   {
    "tier": "more",
    "ids": [
-    "writing",
     "reply"
    ],
    "why": "notes, handovers to offshore teams, escalations."
@@ -121,7 +120,7 @@ window.CARD["yugabyte-technical-support-engineer"] = {
   {
    "tier": "more",
    "ids": [
-    "distsql"
+    "db-products"
    ],
    "why": "tablets and how they split, Raft leaders and majorities, hybrid logical clocks and read restarts, xCluster and read replicas."
   },
@@ -129,7 +128,7 @@ window.CARD["yugabyte-technical-support-engineer"] = {
    "tier": "more",
    "ids": [
     "linux-logs",
-    "linux-short",
+    "boot",
     "tls"
    ],
    "why": "find, grep, large logs, expiring certificates."
@@ -141,7 +140,7 @@ window.CARD["yugabyte-technical-support-engineer"] = {
     "stories",
     "why"
    ],
-   "why": "."
+   "why": "support after engineering titles"
   },
   {
    "tier": "more",
@@ -162,7 +161,6 @@ window.CARD["yugabyte-technical-support-engineer"] = {
    "ids": [
     "db-locks",
     "db-change",
-    "db-products",
     "db-choose",
     "db-server",
     "disk",
@@ -177,7 +175,8 @@ window.CARD["yugabyte-technical-support-engineer"] = {
     "k8s-bad",
     "k8s-self",
     "survive",
-    "net-short",
+    "open",
+    "dns",
     "tcp",
     "linux-net",
     "firewalls",
@@ -188,8 +187,7 @@ window.CARD["yugabyte-technical-support-engineer"] = {
   {
    "tier": "less",
    "ids": [
-    "hire-intro",
-    "hire-fit",
+    "recruiter",
     "hire-auth"
    ],
    "why": "(the posting has a paragraph on sponsorship)."
@@ -201,10 +199,8 @@ window.CARD["yugabyte-technical-support-engineer"] = {
     "explain",
     "roleplay",
     "scripts",
-    "recruiter",
     "limit",
-    "questions",
-    "offer"
+    "questions"
    ],
    "why": "."
   },

@@ -9,7 +9,7 @@
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech (all inferred; nothing is reported for Ethicrithm)
 **Evidence strength:** Weak: Ethicrithm (21 people, founded 2025) publishes no hiring steps and no candidate has reported its interviews; everything below about rounds comes from Palantir, not Ethicrithm, and is labeled so. Mandarin sources searched 2026-12-23, none found.
 **Process in one line:** not known for Ethicrithm; Palantir's own strategist loop, which this job copies, runs recruiter calls, a strategist screen, sometimes an SQL or technical screen, a decomposition case, a learning round and hiring manager calls, over weeks to months [Palantir, not Ethicrithm; candidate reports and prep guides].
-**Study first:** [Break down a vague problem](../../site/subject.html?id=vague), [SQL](../../site/subject.html?id=sql), [Discovery: what does the customer need?](../../site/subject.html?id=discovery)
+**Study first:** [Break down a vague problem](../../site/subject.html?id=vague), [SQL](../../site/subject.html?id=sql), [Discovery call and mock demo](../../site/subject.html?id=discovery)
 **Biggest risk:** the posting prefers Foundry or AIP experience, which is new to you, and nothing is known about Ethicrithm's own interviews (report 098).
 
 ## The 15-minute version (More important)
@@ -100,11 +100,11 @@ Study sheet for the job family: [Forward deployed engineer](../../site/prepare.h
 In order of importance:
 - More important: [Break down a vague problem](../../site/subject.html?id=vague) `vague`: the decomposition round in Palantir loops.
 - More important: [SQL](../../site/subject.html?id=sql) `sql`: the technical and learning rounds start from plain SQL.
-- More important: [Discovery: what does the customer need?](../../site/subject.html?id=discovery) `discovery`: scoping workshops and interviews, named in the posting.
+- More important: [Discovery call and mock demo](../../site/subject.html?id=discovery) `discovery`: scoping workshops and interviews, named in the posting.
 - More important: [Proof of concept, business case and questionnaires](../../site/subject.html?id=pilot) `pilot`: decomposition ends with a pilot design.
-- More important: [Onboarding and customer success](../../site/subject.html?id=onboarding) `onboarding`: driving user adoption, named in the posting.
+- More important: [Keeping a customer: onboarding, accounts at risk, renewals](../../site/subject.html?id=tam-account) `tam-account`: driving user adoption, named in the posting.
 - More important: [Walk me through your project](../../site/subject.html?id=project) `project` and [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`: the behavioral follow-ups.
-- More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: present to technical and non-technical people, named in the posting.
+- More important: [Explain it in plain words, and train a customer](../../site/subject.html?id=explain) `explain`: present to technical and non-technical people, named in the posting.
 - More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: the posting prefers Foundry or AIP, and the form asked about Foundry.
 - More important: [AI at work: use cases, value and rules](../../site/subject.html?id=ai-biz) `ai-biz`: the posting names AI solutions, adoption and measuring the value delivered.
 - More important: [Data modeling](../../site/subject.html?id=model) `model`: deep experience with data, modeling included, is named in the posting; no reports either way.

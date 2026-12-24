@@ -30,7 +30,7 @@
       ],
       q: "A customer wants to move a large database to AWS with very little downtime. How would you plan it?",
       a: "I'd start with questions: which engine and version, how big, how many changes per second, and how much downtime is really allowed. If a few hours are fine, a dump and restore is simple and safe. If not, I copy everything once and keep the new one up to date by following the change log. On AWS that's the job of DMS, or of the engine's own replication when both sides are the same engine. Then I test before the real date: a full rehearsal with a copy, to see how long it takes and what breaks. The usual surprises are missing indexes, ID counters that start again at one, users and permissions, and very long texts that get cut. For the switch, I stop writes, wait until the copy is up to date, compare the numbers, and point the app at the new address. And I agree on a way back first: until when can we return, and what happens to new data?",
-      basis: "know", s: "dms_best dms_lat dms_valid pg_lrlim" },
+      basis: "know", s: "dms_best dms_lat dms_valid pg_lrlim youtube-watch-6 aws-chap-introduction-components aws-chap-task-cdc" },
 
     { id: "upgrade", group: "change", imp: "less", title: "Upgrading the database",
       why: "Less important: one AWS database support candidate (2019) names upgrades among the topics of a written test. It's also part of a database support engineer's daily work. [[r22]]",
@@ -96,7 +96,7 @@
       checks: [
         "Look at the shape of the free space graph. A steady slope is something that always grows. A cliff is one job.",
         "On RDS, storage can grow in place but not shrink. For that you need a new copy, for example a blue/green deployment. [[rds_store rds_bgnew]]",
-        "RDS autoscaling has a maximum, and it waits between two increases. One big load can outrun it. [[rds_auto]]"
+        "On RDS, a full disk shows as the status `storage-full`. Storage autoscaling and an alarm on `FreeStorageSpace` help to prevent it. But autoscaling has a maximum, and it waits between two increases, so one big load can outrun it. [[rds_auto]]"
       ],
       breaks: [
         "Deleting log files by hand to make room. The database may need them to start, so find out what keeps them instead.",
@@ -107,9 +107,9 @@
       a: "First I get it writing again, so I add storage. On RDS I choose the size carefully, because making it smaller later means moving to a new copy. Then I look for the other 800 gigabytes. My first guess is the change log. PostgreSQL keeps it for every registered reader, and if a tool was switched off but its replication slot stayed, the log grows forever. I list the slots and look for one that's inactive and holds a lot. Before I drop it, I ask the team if anything still needs it. I never delete log files by hand, because the database may need them to start. If it isn't the log, I check temporary files, server logs and other databases on the same machine. Last, I add alerts at several levels, and one for inactive slots, so next time we hear about it days earlier.",
       basis: "know", s: "pg_slots rds_store rds_trouble" },
 
-    { id: "iostat", group: "server", imp: "less", title: "Reading iostat and vmstat",
+    { id: "iostat", group: "server", imp: "less", title: "Reading iostat",
       why: "Less important: in 2 of the 116 candidate reports behind this guide, the interviewer handed over raw output to read, and at Elastic in 2025 it was `iostat` from two machines. [[r22]]",
-      what: "\"Here is the output. What do you see?\" `iostat` shows how busy the disks are and how long each request takes. `vmstat` shows the CPU, the memory, and how many programs run or wait. [[m_iostat m_vmstat]]",
+      what: "\"Here is the output. What do you see?\" `iostat` shows how busy the disks are and how long each request takes. [[m_iostat]]",
       short: "Server B. Both finish about the same number of reads and writes per second, but A answers each in about a millisecond, while B needs around forty and has more than a hundred requests in line. B's total is a round three thousand per second, which looks like a limit of the disk, not broken hardware. Next I'd compare the disk type and its limits, then look for a query that suddenly reads far more.",
       points: ["Compare line by line: both finish about the same number of reads and writes per second.", "Server B has the problem, because each request takes around forty milliseconds, with more than a hundred in line.", "B's total is a round three thousand per second, which looks like a limit of the disk, not broken hardware.", "Next, compare the disk type and its limits, and on AWS look at the queue depth and the IOPS metrics.", "Then look for a query that suddenly reads far more than before, and only then talk about a faster disk."],
       ex: { label: "Two servers, same workload (example numbers)",
@@ -119,9 +119,7 @@
         rows: [
           ["`r_await`, `w_await`", "Milliseconds per read and write, including the time in line", "Compare with a good server, not with a fixed number"],
           ["`aqu-sz`", "How many requests stand in line", "A long line with a short wait is fine"],
-          ["`%util`", "How much of the time the disk was busy", "On SSDs, 100% doesn't mean that it can't do more [[m_iostat]]"],
-          ["vmstat `r`", "Programs that want CPU now", "More than the number of cores means a line"],
-          ["vmstat `si`, `so`", "Memory moved from and to swap", "Steady numbers there mean too little memory"]
+          ["`%util`", "How much of the time the disk was busy", "On SSDs, 100% doesn't mean that it can't do more [[m_iostat]]"]
         ] },
       checks: [
         "The first report shows the average since boot. Skip it, or use `-y`. [[m_iostat]]",
@@ -191,7 +189,8 @@
         "`count(*)` counts rows. `count(column)` skips NULLs. The two numbers can differ.",
         "`100 * 1 / 3` is 33 in many databases, because whole numbers stay whole. Write `100.0`.",
         "`partition by` and `group by` put all empty values (NULL) into one group. Without `where email is not null`, the delete keeps only one of all the people without an email. I tried it.",
-        "A delete without checking. First run the inner select, look at the rows, then delete inside a transaction."
+        "A delete without checking. First run the inner select, look at the rows, then delete inside a transaction.",
+        "Selecting a column that is neither in `group by` nor inside an aggregate. PostgreSQL stops with `must appear in the GROUP BY clause or be used in an aggregate function`. [[pg_agg]]"
       ],
       checks: [
         "Ask what counts as a duplicate: the same email, or the same email and the same day?",
@@ -205,9 +204,9 @@
       what: "They calculate over a group of rows but keep every row. Use them for \"the latest per customer\" and \"compared with the row before\". [[pg_win]]",
       short: "In words: for each customer, sort the orders by date, newest first, and take the first one. In SQL, that's `row_number()`, partitioned by customer and ordered by date descending, inside an inner query, because the number doesn't exist yet when `WHERE` runs. Outside, I keep the rows with number one. If two orders can have the same time, I add the order ID to the sorting, so the answer is the same every time.",
       points: ["Say it in words first: for each customer, sort by date, newest first, take the first.", "Use `row_number()`, partitioned by customer and ordered by date descending.", "Filter on number one in an outer query, because the number doesn't exist yet when `WHERE` runs.", "Add the order ID to the sorting, so two orders with the same time give the same answer every time.", "On a big table, an index on customer and date helps, because the rows are already in the right order."],
-      why: "More important since 2026-12-23: in one reported Google technical solutions consultant interview, a role close to support, two rounds asked about window functions, the second with `rank` and `dense_rank`. SQL is the most reported database topic in the question bank, with 17 reported questions from 2024 to 2026, 15 of them from technical support and solutions interviews.",
+      why: "More important since 2026-12-23: in one reported Google technical solutions consultant interview, a role close to support, two rounds asked about window functions, the second with `rank` and `dense_rank`. SQL is the most reported database topic in the question bank, with 17 reported questions from 2024 to 2026, 15 of them from technical support and solutions interviews. In 7 of 87 reported SQL questions for data jobs, the task is the latest row for each key, or who follows whom now.",
       ex: { label: "The newest order of each customer (tested)",
-        code: "select customer_id, id, amount\nfrom (\n  select o.*, row_number() over\n    (partition by customer_id\n     order by created_at desc) as rn\n  from orders o\n) t\nwhere rn = 1;",
+        code: "select customer_id, id, amount\nfrom (\n  select o.*, row_number() over\n    (partition by customer_id\n     order by created_at desc, id desc) as rn\n  from orders o\n) t\nwhere rn = 1;",
         note: "You can't write `where row_number() ... = 1` directly, because window functions run after `WHERE`. That's why there is an outer query. [[pg_win]]" },
       table: { head: ["Function", "Scores 90, 90, 80 become", "Use it for"],
         rows: [
@@ -223,7 +222,8 @@
       breaks: [
         "Writing `where row_number() ... = 1` in the same query. Window functions run after `WHERE`, so the number has to come from an inner query. [[pg_win]]",
         "Using `rank()` to get one row per customer. Two orders with the same time share place 1, so that customer appears twice.",
-        "Leaving ties open. With the same time twice, `row_number()` picks one by chance, so add the order ID to the sorting."
+        "Leaving ties open. With the same time twice, `row_number()` picks one by chance, so add the order ID to the sorting.",
+        "Using `select distinct` to get one row per customer. It only removes rows that are the same in every column."
       ],
       q: "How would you get the latest order for every customer?",
       a: "In words: for each customer, sort the orders by date, newest first, and take the first one. That's a window function. I use row number, partitioned by customer and ordered by date descending, and keep the rows with number one. It has to be in an inner query, because the number doesn't exist yet when the where clause runs. Then I ask one question: what if two orders have the same time? Row number picks one of them by chance, so I'd add the order ID to the sorting to get the same answer every time. If the table is big, I also think about speed. An index on customer and date helps, because the rows are then already in the right order. In PostgreSQL there's a shorter way with distinct on. But row number works in nearly every database, so I'd write that one in an interview.",
@@ -258,36 +258,10 @@
       basis: "work", s: "ms_exec ms_block ora_awr ora_dg",
       own: "Say which database the warehouse ran on, and what you changed to make it 20% faster. They will ask." },
 
-    { id: "nosql", group: "engines", imp: "more", title: "MongoDB, DynamoDB, Redis and Snowflake in one page",
-      why: "More important: 56 of 78 AWS support postings name DynamoDB, and of 25 support roles at database and data companies, 7 name MongoDB and 4 name Snowflake. Go deep only on the engine that the posting names. [[r22]]",
-      what: "Learn one typical failure for each. That's usually enough, unless the job is at that company.",
-      short: "The limit isn't only for the table: each partition has its own, about a thousand small writes per second. The partition key decides where an item goes, so with today's date as the key, every write lands in one partition while the rest is idle. I'd ask for the key and the exact reason in the error, then spread the writes, for example with a number from zero to nine in the key.",
-      points: ["Each partition has its own limit, about a thousand small writes per second.", "The partition key decides where an item goes, so with today's date as the key, every write lands in one place.", "Ask for the exact reason in the error: the table, an index or a key range.", "Spread the writes, for example with a number from zero to nine in the key, or with a key that already varies.", "Agree on the price with the customer first, because reading a full day then takes ten queries."],
-      table: { head: ["Engine", "Where to look first", "The typical failure"],
-        rows: [
-          ["MongoDB", "`db.currentOp()`, `.explain(\"executionStats\")` [[mg_op mg_plan]]", "`COLLSCAN`: four million documents read to return fifty. Index order: equality, sort, range [[mg_esr]]"],
-          ["DynamoDB", "The reason in the throttling error [[dd_throttle]]", "All writes use one key, such as today's date. One partition takes about 1,000 writes of up to 1 KB per second [[dd_part]]"],
-          ["Redis", "`SLOWLOG GET`, memory use [[rd_lat]]", "One slow command holds up everyone, because it does one thing at a time [[rd_lat]]"],
-          ["Snowflake", "Query History, then the query profile [[sf_prof]]", "The query waits in line, reads too many partitions, or spills to disk. Each needs a different fix [[sf_queue]]"]
-        ] },
-      checks: [
-        "Redis: if the primary keeps nothing on disk and restarts by itself, it comes back empty, and its replicas copy the empty state. [[rd_rep]]",
-        "MongoDB: a member that was away longer than the change log (oplog) reaches back needs a full new copy. [[mg_resync]]",
-        "DynamoDB: one Query or Scan call returns at most 1 MB. If rows are missing, the code probably reads only the first page. [[dd_page]]"
-      ],
-      breaks: [
-        "Raising the table's capacity. If one key takes most of the writes, more capacity hardly helps, because the limit is in one partition. [[dd_throttle]]",
-        "Adding a number to the key without telling the customer. Reading a full day then takes ten queries, so agree on it first.",
-        "Thinking that rows are missing when a Query returns too few. One call returns at most 1 MB, so the code probably reads only the first page. [[dd_page]]"
-      ],
-      q: "DynamoDB refuses some writes, but the table is far below its capacity. How can that be?",
-      a: "The limit isn't only for the table. Each partition has its own, about a thousand small writes per second. The partition key decides where an item goes. If the key is today's date, every write of the day lands in the same place, and that one partition is full while the rest of the table is idle. So I'd ask for the key and for the exact reason in the error, because DynamoDB says whether the table, an index or a key range is over the limit. If it's a key range and one key takes most of the writes, more capacity hardly helps. The writes have to be spread out. A quick way is to add a number from zero to nine to the key, so there are ten places. The price is that reading a full day now takes ten queries, so I'd agree on that with the customer first. In the long run, a key that already varies, like the device or the customer, is better.",
-      basis: "know", s: "dd_throttle dd_hot" },
-
     { id: "redis", group: "engines", imp: "less", title: "Redis: persistence, copies and Cluster",
       what: "Redis keeps all data in memory. Two optional files bring it back after a restart: RDB snapshots and the AOF log of writes. Replicas keep copies, Sentinel promotes a replica when the primary dies, and Redis Cluster splits the keys over several primaries. [[rd_pers rd_sent rd_clus]]",
-      short: "Redis holds everything in memory, so it needs a file to come back from. RDB is a snapshot, and whatever changed since then is lost in a crash; AOF is a log of every write and by default loses about one second. If the whole machine is gone, you need a replica, with Sentinel or Redis Cluster to promote it. So I first ask how many seconds of writes they can afford to lose.",
-      points: ["Everything is in memory, so Redis needs a file to come back from.", "RDB is a snapshot of one moment, and whatever changed since is lost in a crash.", "AOF is a log of every write, and with the default setting a crash loses about one second.", "If the whole machine is gone, its files don't help, so you need replicas, with Sentinel or Redis Cluster to promote one.", "Ask the customer first how many seconds of writes they can afford to lose."],
+      short: "Redis keeps everything in memory, so it needs a file to come back from. RDB is a snapshot, and whatever changed since then is lost in a crash. AOF logs every write, once you turn it on, and usually loses about one second. If the whole machine is gone, you need a replica, with Sentinel or Redis Cluster to promote it. So I first ask how many seconds of writes they can lose.",
+      points: ["Everything is in memory, so Redis needs a file to come back from.", "RDB is a snapshot of one moment, and whatever changed since is lost in a crash.", "AOF is a log of every write. It's off until you turn it on, and saving once a second loses about one second.", "If the whole machine is gone, you need replicas, with Sentinel or Redis Cluster to promote one.", "Ask the customer first how many seconds of writes they can afford to lose."],
       why: "Less important for most support jobs: the reported questions on persistence, high availability, clustering and data types all came from one interview at Redis itself. More important if the employer makes Redis or runs it as a service.",
       table: { head: ["Part", "What it does", "What goes wrong"],
         rows: [
@@ -300,13 +274,15 @@
         "`INFO persistence`: `rdb_last_bgsave_status` and `aof_last_write_status` say whether the last snapshot and the last log write worked, and `aof_enabled` whether the log is on. [[rd_info]]",
         "`INFO replication`: `role` is `master` on a primary and `slave` on a replica (the field keeps the old word), and on a replica `master_link_status` says whether the link to the primary is up or down. [[rd_info]]",
         "`SENTINEL get-master-addr-by-name mymaster` asks Sentinel which server is the primary now. Apps should ask Sentinel instead of keeping an old address. [[rd_sent]]",
-        "`redis-cli -c` follows the cluster's redirects to the node that holds the key. [[rd_clus]]"
+        "`redis-cli -c` follows the cluster's redirects to the node that holds the key. [[rd_clus]]",
+        "`SLOWLOG GET` lists the slow commands. Redis does one thing at a time, so one slow command holds up everyone. [[rd_lat]]"
       ],
       terms: ["redis-rdb", "redis-aof", "redis-sentinel", "redis-hash-slot", "asynchronous-replication"],
       breaks: [
         "Promising that a confirmed write is safe after a failover. Copies are made asynchronously, so writes the old primary had confirmed can be lost. [[rd_sent]]",
         "Relying on the files alone. They don't help if the whole machine is gone, so you also need replicas.",
-        "Running `redis-check-aof` with `--fix` straight away on a damaged log. Keep a copy of the file first, and run it without `--fix` before you change anything. [[rd_pers]]"
+        "Running `redis-check-aof` with `--fix` straight away on a damaged log. Keep a copy of the file first, and run it without `--fix` before you change anything. [[rd_pers]]",
+        "Letting a primary that keeps nothing on disk restart by itself. It comes back empty, and its replicas copy the empty state. [[rd_rep]]"
       ],
       q: "How does Redis keep data safe if the server restarts or dies?",
       a: "Redis holds everything in memory, so it needs a file to come back from. There are two kinds, and you can use both. RDB is a snapshot of all the data at one moment. It's compact and quick to load, but whatever changed since the last snapshot is lost in a crash. AOF is a log of every write, which Redis replays at start. How much you can lose depends on how often it flushes the log to disk: always is the safest and slowest, every second is the default and loses about one second, and no leaves it to the operating system. The log keeps growing, so Redis rewrites it in the background into a shorter list of commands that builds the same data. When both are on, Redis loads the AOF at restart, because it's the more complete one. Files don't help if the whole machine is gone. For that there are replicas, and Sentinel or Redis Cluster to promote one. So my first question to the customer is how many seconds of writes they can afford to lose.",
@@ -327,7 +303,8 @@
       checks: [
         "In `executionStats`, compare `totalDocsExamined` with `nReturned`. Many examined for few returned means a missing or poor index. [[mg_plan]]",
         "The Performance Advisor, on M10 clusters and larger, suggests indexes from the slow queries it sees. [[mg_pa]]",
-        "Drivers can notice a lost primary and retry certain writes once, so many apps see a pause during an election, not an error. [[mg_elec]]"
+        "Drivers can notice a lost primary and retry certain writes once, so many apps see a pause during an election, not an error. [[mg_elec]]",
+        "`db.currentOp()` shows the operations that run right now. [[mg_op]]"
       ],
       terms: ["mongodb-replica-set", "mongodb-shard-key"],
       breaks: [
@@ -341,8 +318,8 @@
 
     { id: "cap", group: "copies", imp: "less", title: "Data on many machines: CAP, quorums and consistent hashing",
       what: "When data lives on several machines, two questions come up. Where does each key live? Consistent hashing answers that. And what happens when the machines can't reach each other? The CAP theorem says that during such a split, called a partition, a system has to choose between answering every request (availability) and giving every reader the latest data (consistency). [[cap_brewer cas_dyn]]",
-      short: "Hash modulo the number of servers is simple, but one new server then moves nearly every key. So I'd use consistent hashing: servers and keys sit on one ring, and a new server takes over only the keys next to it. When the machines lose contact, a system can't both answer every request and give every reader the latest write. A bank balance should refuse, while a shopping cart can accept and merge later.",
-      points: ["With hash modulo the number of servers, one new server moves nearly every key.", "With consistent hashing, servers and keys sit on one ring, so a new server moves only the keys next to it.", "When the network splits, a system can't both answer every request and give every reader the latest write.", "Give an example of each choice: a bank balance refuses, and a shopping cart accepts and merges later.", "Quorums are the middle way: with three copies, write to two and read from two."],
+      short: "Hash modulo the number of servers is simple, but one new server then moves nearly every key. So I'd use consistent hashing: servers and keys sit on one ring, and a new server takes over only the keys next to it. When the machines lose contact, a system can't both answer every request and give every reader the latest write. The sale of the last seat should refuse, while a shopping cart can accept and merge later.",
+      points: ["With hash modulo the number of servers, one new server moves nearly every key.", "With consistent hashing, servers and keys sit on one ring, so a new server moves only the keys next to it.", "When the network splits, a system can't both answer every request and give every reader the latest write.", "Give an example of each choice: the sale of the last seat refuses, and a shopping cart accepts and merges later.", "Quorums are the middle way: with three copies, write to two and read from two."],
       why: "Less important: two reported questions, both from SRE interviews. Know the idea and one example of each.",
       table: { head: ["Idea", "What it means", "Example"],
         rows: [
@@ -363,7 +340,7 @@
         "Reading and writing with `ONE` and expecting the newest value. With three copies, write to two and read from two, so every read reaches a copy that has it. [[cas_dyn]]"
       ],
       q: "How do you decide which machine holds a key, and what happens when the machines lose contact?",
-      a: "The simple way to place a key is its hash modulo the number of servers. The problem is that adding one server changes the answer for nearly every key, so nearly all the data moves. Consistent hashing puts servers and keys on one ring of hash values, and a key belongs to the next server on the ring. Add a server and only the keys between it and its neighbor move. Real systems give each server many points on the ring, called virtual nodes, so the load stays even. For lost contact there's the CAP theorem. When the network splits, a system can't both answer every request and give every reader the latest write, so it has to choose. A bank balance should refuse rather than be wrong. A shopping cart can accept and merge later. Brewer, who stated it, later pointed out that splits are rare, so the choice only applies while one lasts. Quorums are the usual middle way: with three copies, write to two and read from two, and every read sees the newest write.",
+      a: "The simple way to place a key is its hash modulo the number of servers. The problem is that adding one server changes the answer for nearly every key, so nearly all the data moves. Consistent hashing puts servers and keys on one ring of hash values, and a key belongs to the next server on the ring. Add a server and only the keys between it and its neighbor move. Real systems give each server many points on the ring, called virtual nodes, so the load stays even. For lost contact there's the CAP theorem. When the network splits, a system can't both answer every request and give every reader the latest write, so it has to choose. The sale of the last seat should refuse rather than sell it twice. A shopping cart can accept and merge later. Brewer, who stated it, later pointed out that splits are rare, so the choice only applies while one lasts. Quorums are the usual middle way: with three copies, write to two and read from two, and every read sees the newest write.",
       basis: "know", s: "cas_dyn cap_brewer" }
   ]);
 })();

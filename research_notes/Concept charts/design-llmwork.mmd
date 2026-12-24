@@ -1,0 +1,9 @@
+flowchart TD
+  accTitle: A language model writes one token at a time
+  accDescr: The prompt is cut into tokens. Prefill reads them all in one pass, then decode writes one token per step. Each new token joins the text for the next step, until the answer is finished.
+  a([Your prompt]) --> t[Cut into tokens]
+  t --> p[Prefill: read<br/>them all]
+  p -->|time to first word| d[Decode: write<br/>one token]:::key
+  d --> e{{Finished?}}
+  e -->|"no, token goes back in"| d
+  e -->|yes| z[The full answer]:::good

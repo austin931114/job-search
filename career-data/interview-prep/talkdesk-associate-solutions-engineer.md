@@ -9,7 +9,7 @@
 **Audiences covered:** recruiter-screen, hiring-manager, panel-mixed
 **Evidence strength:** Medium: Talkdesk's own hiring page and several solutions engineering reports from 2023 to 2026 agree on the steps and on a demo built on a Talkdesk instance, but every report comes through Glassdoor search summaries, none is for this associate title, and no follow-up depth is recorded.
 **Process in one line:** recruiter, hiring manager and/or team (sometimes a director or VP), then the "Challenge/Panel": a demo you build on a Talkdesk instance for a made-up client and present to a panel, sometimes followed by a sales director; then a verbal and a written offer; 4 weeks to more than 2 months; no coding or online test reported.
-**Study first:** [The mock demo](../../site/subject.html?id=demo), [Discovery: what does the customer need?](../../site/subject.html?id=discovery), [Voice agents and contact centers](../../site/subject.html?id=ind-voice)
+**Study first:** [Discovery call and mock demo](../../site/subject.html?id=discovery), [Voice agents and contact centers](../../site/subject.html?id=ind-voice)
 **Biggest risk:** the panel demo is the main test, and you have not given a sales demo or worked on a contact center platform before.
 
 ## The 15-minute version (More important)
@@ -97,20 +97,19 @@ Stories to have ready:
 
 Study sheet for the job family: [Solutions engineer](../../site/prepare.html?job=solutions)
 
-- More important: [The mock demo](../../site/subject.html?id=demo) `demo`: the Challenge/Panel.
-- More important: [Discovery: what does the customer need?](../../site/subject.html?id=discovery) `discovery`: the demo must start from the client's pain; the site's clinic call center role-play fits.
+- More important: [Discovery call and mock demo](../../site/subject.html?id=discovery) `discovery`: the Challenge/Panel; the demo must start from the client's pain; the site's clinic call center role-play fits.
 - More important: [Voice agents and contact centers](../../site/subject.html?id=ind-voice) `ind-voice`: the words every demo uses (IVR, routing, handle time, first contact resolution), Talkdesk's products in a few lines, and how its main competitors describe themselves.
-- More important: [Solutions engineer: the rounds](../../site/subject.html?id=rounds-solutions) `rounds-solutions`: the loop, including its junior SE part.
+- More important: [Solutions engineer: the rounds, and the technical talk](../../site/subject.html?id=rounds-solutions) `rounds-solutions`: the loop, including its junior SE part.
 - More important: [Objections, competitors and salespeople](../../site/subject.html?id=objections) `objections`: the Salesforce-integration objection and the competitors the posting names.
-- More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: the posting asks for it.
+- More important: [Explain it in plain words, and train a customer](../../site/subject.html?id=explain) `explain`: the posting asks for it.
 - More important: [Agents that act, and their limits](../../site/subject.html?id=agents) `agents`: CXA is agents, and the CXA question is asked.
 - More important: [The interviewer plays the customer](../../site/subject.html?id=roleplay) `roleplay`: the panel plays the client.
-- More important: [Why this job, and why them?](../../site/subject.html?id=why) `why`, [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`, [Walk me through your project](../../site/subject.html?id=project) `project` and [The recruiter call](../../site/subject.html?id=recruiter) `recruiter`: the early rounds.
+- More important: [Why this job, why them, and why you?](../../site/subject.html?id=why) `why`, [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`, [Walk me through your project](../../site/subject.html?id=project) `project` and [The recruiter call: tell me about yourself](../../site/subject.html?id=recruiter) `recruiter`: the early rounds.
 - More important: [B2B SaaS: seats, usage and outcome prices](../../site/subject.html?id=ind-saas) `ind-saas`: it names Talkdesk among contact center vendors: AI agents take the simple calls, vendors charge per resolution, and since 2026-08-02 the EU AI Act requires telling people they are talking to an AI.
 - More important: [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay`: only OTE is posted, not the base.
-- More important: [CRM data: duplicates, clean records and safe bulk changes](../../site/subject.html?id=crm-data) `crm-data`, [Connect two systems](../../site/subject.html?id=design-connect) `design-connect` and [Written answers and ticket exercises](../../site/subject.html?id=writing) `writing`: CRM systems, integrations, and follow-up and technical documents are named in the posting.
+- More important: [CRM data: duplicates, clean records and safe bulk changes](../../site/subject.html?id=crm-data) `crm-data`, [Connect two systems](../../site/subject.html?id=design-connect) `design-connect` and [Write to a customer: first reply, updates, handover](../../site/subject.html?id=reply) `reply`: CRM systems, integrations, and follow-up and technical documents are named in the posting.
 - Less important: [Does the AI work? Test sets and graders](../../site/subject.html?id=aieval) `aieval` (Agent Builder tests agents before launch), [Assistants over documents (RAG)](../../site/subject.html?id=rag) `rag`, [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api`, [Proof of concept, business case and questionnaires](../../site/subject.html?id=pilot) `pilot`; no reports either way.
-- Less important: [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader`, [Break down a vague problem](../../site/subject.html?id=vague) `vague`, [Onboarding and customer success](../../site/subject.html?id=onboarding) `onboarding`, [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics) `metrics`, [Your questions to them](../../site/subject.html?id=questions) `questions`, [Pay, references and the offer](../../site/subject.html?id=offer) `offer`, [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools` (it covers the BrightHire recording), [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit` (why an associate role).
+- Less important: [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader`, [Break down a vague problem](../../site/subject.html?id=vague) `vague`, [Keeping a customer: onboarding, accounts at risk, renewals](../../site/subject.html?id=tam-account) `tam-account`, [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics) `metrics`, [Your questions at the end, and the follow-up](../../site/subject.html?id=questions) `questions`, [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools` (it covers the BrightHire recording) (why an associate role).
 - Can skip: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`, [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`, [Read and repair code you did not write](../../site/subject.html?id=code-read) `code-read` and [Online tests](../../site/subject.html?id=tests) `tests`. Evidence: the accounts from 2023, 2025 and 2026 list each step and none includes code or an online test [candidate reports only] ([12] [13] [14]); the site's own tally of junior SE loops at Talkdesk and Salesforce finds no coding round ([23]); the posting asks for no code ([1]).
 - Can skip: [How to answer a design question](../../site/subject.html?id=design-how) `design-how` and [Queues, retries, limits and caches](../../site/subject.html?id=design-blocks) `design-blocks`. Evidence: no design round in any of the same accounts [candidate reports only] ([12] [13] [14] [23]).
 - Not on the list: networking, Linux, cloud and data center topics. They are outside the posting; there are no reports either way.
@@ -123,7 +122,7 @@ Missing from the site:
 
 - No sales demo experience (report 023, section B; [19]). Answer: show the demo itself, then point to the customer-facing work you have done, such as product owner calls at Proptimal ([Leadership]).
 - No contact center platform work: learn the basic terms above, and tie them to support work at Volvo Cars [inferred from JD].
-- More years than the associate level: say why the developmental seat is the right entry to pre-sales, and that you want the training and certifications it brings ([1]); see `hire-fit`.
+- More years than the associate level: say why the developmental seat is the right entry to pre-sales, and that you want the training and certifications it brings ([1]); see `why`.
 - The West hiring region: ask in the first call (see the 15-minute version).
 
 ## Sources (Can skip)

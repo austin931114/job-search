@@ -165,7 +165,7 @@ window.CARD["yipitdata-solutions-engineering-analyst"] = {
   {
    "tier": "more",
    "ids": [
-    "onboarding"
+    "tam-account"
    ],
    "why": "guiding the onboarding journey and early customer success is a named duty."
   },
@@ -177,7 +177,6 @@ window.CARD["yipitdata-solutions-engineering-analyst"] = {
     "code-data",
     "ai-tools",
     "hire-pay",
-    "offer",
     "hire-checks"
    ],
    "why": "(reference calls are required)."
@@ -190,8 +189,7 @@ window.CARD["yipitdata-solutions-engineering-analyst"] = {
     "questions",
     "dash",
     "vague",
-    "writing",
-    "demo"
+    "reply"
    ],
    "why": "(no reports either way on a demo)."
   }

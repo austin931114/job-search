@@ -86,45 +86,6 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ]
   },
   {
-    "id": "sql-05",
-    "t": "sql",
-    "topics": [
-      "sql",
-      "databases"
-    ],
-    "roles": [
-      "analyst",
-      "support",
-      "bi-ae"
-    ],
-    "imp": {
-      "support": "less",
-      "bi-ae": "more",
-      "analyst": "more"
-    },
-    "q": "Four reps have scores 90, 90, 80, and 70. What does `RANK() OVER (ORDER BY score DESC)` give the rep with 80?",
-    "o": [
-      "3",
-      "2",
-      "1",
-      "4"
-    ],
-    "a": [
-      0
-    ],
-    "e": "RANK gives tied rows the same rank and then skips: 1, 1, 3, 4. DENSE_RANK gives tied rows the same rank without gaps: 1, 1, 2, 3. ROW_NUMBER numbers every row 1, 2, 3, 4 and breaks ties in an arbitrary order unless the ORDER BY decides them.",
-    "w": [
-      "",
-      "2 is what DENSE_RANK returns, because it leaves no gap after a tie.",
-      "Only the two rows with 90 share rank 1.",
-      "4 belongs to the rep with 70."
-    ],
-    "s": "https://www.postgresql.org/docs/current/functions-window.html",
-    "from": [
-      "analyst-prep:sql-05"
-    ]
-  },
-  {
     "id": "sql-07",
     "t": "sql",
     "topics": [
@@ -675,7 +636,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "roles": [
       "data-ai",
-      "bi-ae"
+      "bi-ae",
+      "analyst",
+      "support"
     ],
     "q": "A leaderboard query ranks players by points. What are `rn`, `rk` and `drk` for player cy?",
     "x": "scores\nplayer | pts\nana    | 90\nben    | 90\ncy     | 85\ndee    | 80\n\nSELECT player, pts,\n  ROW_NUMBER() OVER (ORDER BY pts DESC, player) AS rn,\n  RANK()       OVER (ORDER BY pts DESC) AS rk,\n  DENSE_RANK() OVER (ORDER BY pts DESC) AS drk\nFROM scores;",
@@ -697,11 +660,14 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "s": "https://www.postgresql.org/docs/current/functions-window.html",
     "from": [
-      "data-ai-prep:sql-01"
+      "data-ai-prep:sql-01",
+      "analyst-prep:sql-05"
     ],
     "imp": {
       "bi-ae": "more",
-      "data-ai": "more"
+      "data-ai": "more",
+      "analyst": "more",
+      "support": "less"
     }
   },
   {
@@ -1541,7 +1507,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "s": "https://www.postgresql.org/docs/current/functions-comparison.html",
     "from": [
-      "bi-ae:ae-sql-06"
+      "bi-ae:ae-sql-06",
+      "bi-ae:ae-aid-07"
     ],
     "imp": {
       "analyst": "more",
@@ -1587,41 +1554,6 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "bi-ae": "more",
       "data-ai": "more"
     }
-  },
-  {
-    "id": "sup-sql-01",
-    "t": "sql",
-    "topics": [
-      "sql",
-      "databases"
-    ],
-    "roles": [
-      "support"
-    ],
-    "imp": {
-      "support": "more"
-    },
-    "q": "You compare a `customers` table with a `billing_accounts` table and need every customer without an account and every account without a customer, in one result. Which join?",
-    "o": [
-      "`FULL OUTER JOIN`, keeping only rows with a null on either side",
-      "`INNER JOIN` on the customer id",
-      "`LEFT JOIN` from customers, keeping only rows with a null account",
-      "`CROSS JOIN` of the two tables"
-    ],
-    "a": [
-      0
-    ],
-    "e": "A full outer join keeps matched pairs and the unmatched rows of both tables, with nulls on the missing side. Filtering for `c.id is null or b.customer_id is null` leaves only the rows that have no partner.",
-    "w": [
-      "",
-      "An inner join keeps only the matches, so it drops exactly the rows you want.",
-      "A left join keeps customers without accounts, but drops accounts without customers.",
-      "A cross join pairs every row with every row and matches nothing."
-    ],
-    "s": "https://www.postgresql.org/docs/current/sql-select.html",
-    "from": [
-      "infra-bank-2026-12-23:sup-sql-01"
-    ]
   },
   {
     "id": "sup-sql-02",

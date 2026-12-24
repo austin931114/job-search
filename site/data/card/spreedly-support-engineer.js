@@ -110,7 +110,6 @@ window.CARD["spreedly-support-engineer"] = {
   {
    "tier": "more",
    "ids": [
-    "writing",
     "reply"
    ],
    "why": "the escalation, the work sample, long investigations."
@@ -212,7 +211,7 @@ window.CARD["spreedly-support-engineer"] = {
    "ids": [
     "hire-checks",
     "hire-auth",
-    "hire-fit"
+    "why"
    ],
    "why": "(support after engineering titles)."
   },
@@ -224,12 +223,11 @@ window.CARD["spreedly-support-engineer"] = {
     "credit",
     "reconcile",
     "sql",
-    "net-short",
+    "open",
     "tcp",
     "dns",
     "pm-people",
     "stories",
-    "why",
     "recruiter",
     "questions"
    ],

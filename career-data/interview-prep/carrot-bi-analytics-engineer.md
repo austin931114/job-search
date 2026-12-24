@@ -107,14 +107,14 @@ In order of importance:
 - More important: [Data modeling](../../site/subject.html?id=model) `model`: models built for correctness, clarity and reuse.
 - More important: [Improve a dashboard](../../site/subject.html?id=dash) `dash`: dashboards that leaders trust and use.
 - More important: [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics) `metrics`: one definition, the same number for every team.
-- More important: [Statistics questions: p-values, spread and regression](../../site/subject.html?id=stats-basics) `stats-basics`: the basic statistics must-have.
-- More important: [Data quality](../../site/subject.html?id=quality) `quality`: data quality and documentation are part of the job.
+- More important: [Statistics questions: p-values, spread, regression and time to event](../../site/subject.html?id=stats-basics) `stats-basics`: the basic statistics must-have.
+- More important: [Data quality and event tracking](../../site/subject.html?id=quality) `quality`: data quality and documentation are part of the job.
 - More important: [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome`: the 60-minute performance task.
-- More important: [The hiring manager screen](../../site/subject.html?id=hire-manager) `hire-manager`: the posting names a 45-minute hiring manager interview; walk through one data model or dashboard in depth.
-- More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: results explained to non-technical partners.
+- More important: [Why this job, why them, and why you?](../../site/subject.html?id=why) `why`: the posting names a 45-minute hiring manager interview; walk through one data model or dashboard in depth.
+- More important: [Explain it in plain words, and train a customer](../../site/subject.html?id=explain) `explain`: results explained to non-technical partners.
 - More important: [dbt](../../site/subject.html?id=dbt) `dbt`: named twice in the posting, as daily tooling and as a nice-to-have.
-- More important: [Tableau and Looker](../../site/subject.html?id=looker) `looker`: two of the four BI tools the posting lists; Tableau is in your CV.
-- More important: [Business cases: why did this number move?](../../site/subject.html?id=bizcase) `bizcase`: the posting's ad hoc analyses of business questions, such as why a number moved.
+- More important: [Tableau, Looker and other BI tools](../../site/subject.html?id=looker) `looker`: two of the four BI tools the posting lists; Tableau is in your CV; Domo is one of the four example tools in the posting; the others have their own topics.
+- More important: [Business cases](../../site/subject.html?id=bizcase) `bizcase`: the posting's ad hoc analyses of business questions, such as why a number moved.
 - More important: [Healthcare data and privacy rules](../../site/subject.html?id=health) `health`: claims data, claims that arrive late, HIPAA and Safe Harbor de-identification; healthcare data is a nice-to-have in the posting.
 - More important: [Healthcare: who pays whom, health data and the 2027 deadlines](../../site/subject.html?id=ind-health) `ind-health`: Carrot sells its benefit to employers, health plans and unions; member months and PMPM worked by hand, the medical loss ratio, and reports that show buyers better outcomes and lower claims spend; healthcare data is a nice-to-have in the posting.
 - More important: [HR and benefits data: recruiting funnels, headcount plans and enrollment](../../site/subject.html?id=hr-data) `hr-data`: eligibility files, and enrollment and engagement rates for one employer, behind the reports employers see; healthcare data is a nice-to-have in the posting.
@@ -122,15 +122,13 @@ In order of importance:
 - More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: how to answer about Looker, DOMO or Power BI, which you have not used, with a short part on DOMO.
 - More important: [Power BI](../../site/subject.html?id=powerbi) `powerbi`: another tool the posting lists; which BI tool Carrot uses is not stated.
 - More important: [Git](../../site/subject.html?id=git) `git`: the posting names Git as its preferred version control.
-- More important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: the posting's note on AI asks you to use AI responsibly at work.
+- More important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: the posting's note on AI asks you to use AI responsibly at work; checking the SQL that an AI tool writes is what careful AI use means for a BI engineer; no reports either way, and the posting names AI use only in general.
 - Less important: [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile`: two teams with two numbers.
-- Less important: [Data for AI tools, and AI-written SQL](../../site/subject.html?id=aidata) `aidata`: checking the SQL that an AI tool writes is what careful AI use means for a BI engineer; no reports either way, and the posting names AI use only in general.
 - Less important: [AI tools, proctoring and disclosure in tests](../../site/subject.html?id=oa-ai) `oa-ai`: get the AI rule for the performance task in writing before you start; no reports either way, and the posting names AI use only in general.
 - Less important: [Analytics and BI interviews, round by round](../../site/subject.html?id=rounds-data) `rounds-data`: timed tasks and the rules on AI at other employers.
-- Less important: [Warehouses: speed and cost](../../site/subject.html?id=warehouse) `warehouse`: Snowflake is in Carrot's data engineering postings.
-- Less important: [Thank-you notes and follow-up](../../site/subject.html?id=hire-follow) `hire-follow`: two of three Glassdoor reports for other Carrot jobs end in silence or a sour ending ([22]).
+- Less important: [Warehouses and Snowflake: speed, cost and sharing](../../site/subject.html?id=warehouse) `warehouse`: Snowflake is in Carrot's data engineering postings.
+- Less important: [Your questions at the end, and the follow-up](../../site/subject.html?id=questions) `questions`: two of three Glassdoor reports for other Carrot jobs end in silence or a sour ending ([22]).
 - Less important: [Public sector data: rates, privacy and small counts](../../site/subject.html?id=gov) `gov`: its small cell terms fit reports that employers see.
-- Less important: [Other BI tools: Domo, Hex, Sigma and ThoughtSpot](../../site/subject.html?id=bi-other) `bi-other`: Domo is one of the four example tools in the posting; the others have their own topics.
 
 Missing from the site:
 - Eligibility periods in benefits data: each member's coverage dates under each employer, which per-member metrics are counted from. Carrot sells to employers and health plans ([1]). The site covers eligibility files, enrollment rates and member months, but not coverage that starts and stops.

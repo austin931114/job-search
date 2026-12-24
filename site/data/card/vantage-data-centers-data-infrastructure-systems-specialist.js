@@ -101,14 +101,7 @@ window.CARD["vantage-data-centers-data-infrastructure-systems-specialist"] = {
     "db-change",
     "db-slow"
    ],
-   "why": "changes with a way back; a year of interval data."
-  },
-  {
-   "tier": "more",
-   "ids": [
-    "db-release"
-   ],
-   "why": "Liquibase changesets, the tracking and lock tables, contexts, rollback and checksums, and a database release through a pipeline."
+   "why": "changes with a way back; Liquibase changesets, the tracking and lock tables, contexts, rollback and checksums, and a database release through a pipeline; a year of interval data."
   },
   {
    "tier": "more",
@@ -136,8 +129,7 @@ window.CARD["vantage-data-centers-data-infrastructure-systems-specialist"] = {
   {
    "tier": "more",
    "ids": [
-    "dc-power",
-    "dc-basics"
+    "dc-power"
    ],
    "why": "where meters sit between the utility and the rack; how customers pay for power."
   },
@@ -175,7 +167,7 @@ window.CARD["vantage-data-centers-data-infrastructure-systems-specialist"] = {
     "azure",
     "incident",
     "postmortem",
-    "writing"
+    "reply"
    ],
    "why": "Python, watching the data pipelines, CI/CD and GitHub, Azure Data Lake, critical incidents and their root causes, and CoreDB documentation are all named in the posting."
   },

@@ -27,21 +27,21 @@ window.ROLES.push({
       "name": "Kubernetes and Helm",
       "tier": "more",
       "minutes": 60,
-      "guide": "dev-k8s"
+      "guide": "sup-dep-eks"
     },
     {
       "id": "docker",
       "name": "Docker",
       "tier": "more",
       "minutes": 35,
-      "guide": "dev-docker"
+      "interview": "devops"
     },
     {
       "id": "pipetools",
       "name": "GitHub Actions, Jenkins and Git",
       "tier": "more",
       "minutes": 40,
-      "guide": "dev-pipe"
+      "interview": "devops"
     },
     {
       "id": "iac",
@@ -58,21 +58,21 @@ window.ROLES.push({
       "name": "Monitoring and SLOs",
       "tier": "more",
       "minutes": 40,
-      "guide": "dev-sre"
+      "interview": "devops"
     },
     {
       "id": "linux",
       "name": "Linux",
       "tier": "more",
       "minutes": 60,
-      "guide": "sup-linux"
+      "interview": "linux"
     },
     {
       "id": "networking",
       "name": "Networking",
       "tier": "more",
       "minutes": 35,
-      "guide": "sup-net"
+      "interview": "network"
     },
     {
       "id": "scripts",
@@ -100,10 +100,7 @@ window.ROLES.push({
       "name": "Releases and rollbacks",
       "tier": "more",
       "minutes": 30,
-      "guide": "sup-dep-basics",
-      "guides": [
-        "sup-dep-tools"
-      ]
+      "guide": "sup-dep-basics"
     },
     {
       "id": "containers",
@@ -121,7 +118,6 @@ window.ROLES.push({
       "name": "Databases",
       "tier": "less",
       "minutes": 35,
-      "guide": "sup-db",
       "interview": "db"
     },
     {
@@ -187,7 +183,7 @@ window.ROLES.push({
       "links": [
         [
           "Study guide",
-          "guide.html#dev-k8s"
+          "guide.html#sup-dep-eks"
         ],
         [
           "Quiz: More important only",
@@ -219,7 +215,7 @@ window.ROLES.push({
       "links": [
         [
           "Study guide",
-          "guide.html#dev-docker"
+          "interview.html?guide=devops#t-dexit"
         ],
         [
           "Quiz: More important only",
@@ -251,7 +247,7 @@ window.ROLES.push({
       "links": [
         [
           "Study guide",
-          "guide.html#dev-pipe"
+          "interview.html?guide=devops#t-failed"
         ],
         [
           "Quiz: More important only",
@@ -319,7 +315,7 @@ window.ROLES.push({
       "links": [
         [
           "Study guide",
-          "guide.html#dev-sre"
+          "interview.html?guide=devops#t-alert"
         ],
         [
           "Quiz: More important only",
@@ -375,7 +371,7 @@ window.ROLES.push({
       "links": [
         [
           "How it works",
-          "interview.html?guide=devops#t-coding"
+          "interview.html?guide=coding#t-cue"
         ],
         [
           "Study guide",
@@ -415,7 +411,7 @@ window.ROLES.push({
       "links": [
         [
           "Eight patterns",
-          "interview.html?guide=se#t-algo"
+          "interview.html?guide=coding#t-cue"
         ],
         [
           "Small programs",
@@ -468,7 +464,7 @@ window.ROLES.push({
       "links": [
         [
           "Study guide",
-          "guide.html#sup-linux"
+          "interview.html?guide=linux#t-boot"
         ],
         [
           "Quiz: More important only",
@@ -500,7 +496,7 @@ window.ROLES.push({
       "links": [
         [
           "Study guide",
-          "guide.html#sup-net"
+          "interview.html?guide=network#t-open"
         ],
         [
           "Quiz",
@@ -532,7 +528,7 @@ window.ROLES.push({
         ],
         [
           "Tools",
-          "guide.html#sup-dep-tools"
+          "interview.html?guide=devops#t-image"
         ],
         [
           "Quiz",
@@ -682,7 +678,7 @@ window.ROLES.push({
       "links": [
         [
           "Study guide",
-          "guide.html#sup-db"
+          "interview.html?guide=db#t-failover"
         ],
         [
           "Quiz",

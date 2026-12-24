@@ -33,7 +33,7 @@
       ],
       basis: "know" },
 
-    { id: "u-angry", group: "customer", imp: "more", title: "The angry customer", terms: ["csat", "workaround", "known-issue", "blast-radius"],
+    { id: "u-angry", group: "customer", imp: "more", title: "The angry customer", terms: ["csat", "workaround", "known-issue", "blast-radius", "escalation"],
       why: "More important: 14 questions from 2024 to 2026 in the question bank are about an angry or unhappy customer, 11 of them from candidates, at Cloudflare, Salesforce, Datadog, New Relic and Microsoft among others. 6 of the 15 support interview accounts counted for this guide had a question or a role play about handling a customer. [[r_bank]]",
       what: "The skill is to take the problem seriously and not take the anger personally. In 2 of 15 support interview accounts, the question was directly about an upset customer. [[c_ms2 c_git]] Two short reports about Microsoft in Taiwan name such a question too. [[c_mstw]] Elastic's support director names it too: being able to calm a heated situation and talk it through is key. [[i_elastic]]",
       short: "I let them finish and take notes, because there are usually facts inside the anger. I say the damage back, such as \"Your shop hasn't taken an order since six\", and if part of it is our fault, I say so in one sentence. I name the next step and a time, and call then, even with nothing new. If they insult me, I say once where the line is, then bring in my manager.",
@@ -43,7 +43,9 @@
         "\"I understand your frustration\", and then nothing that proves it.",
         "Five sentences of explanation before the first step.",
         "A promise you can't keep, just to end the moment.",
-        "You argue about who's right."
+        "You argue about who's right.",
+        "You blame another team or a supplier.",
+        "You go quiet until it is solved."
       ],
       checks: [
         "Let them finish. Write down the facts inside the anger.",
@@ -51,7 +53,8 @@
         "Own what's yours in one sentence.",
         "Say what happens now, who does it, and when you'll be back. Then be back at that minute.",
         "Anger is fine. Abuse isn't. Say once where the line is, then bring in your manager.",
-        "Watch the quiet ones too. An unhappy, polite customer can still leave. Tell the person who looks after the account what happened. [[j_quiet]]"
+        "Watch the quiet ones too. An unhappy, polite customer can still leave. Tell the person who looks after the account what happened. [[j_quiet]]",
+        "Practice with a friend who raises their voice. The first ten seconds are the hard part."
       ],
       q: "A customer is shouting at you on the phone. What do you do?",
       a: "I let them finish, and I take notes, because there are usually facts inside the anger. I don't tell them to calm down. When there's a gap, I say back what I heard, with the damage in it: \"Your shop hasn't taken an order since six, and this is the second time this month.\" That's often the moment when the voice changes, because somebody finally understood. If part of it is our fault, I say so in one sentence, without a story around it. Then I give a next step they can hold me to: \"I'm staying on this. In twenty minutes I'll call you with what I know.\" And I call after twenty minutes, even if I know nothing new. If they're angry, that's fine. If they insult me, I say once that I want to help and can't do it like this. If it goes on, I bring in my manager.",
@@ -59,20 +62,26 @@
         { q: "\"Do you even know what you're doing?\"", a: "\"I know this part well, and for the database I'm getting a colleague. Here's what I've found so far.\" Facts, not feelings." },
         { q: "What if the customer is wrong?", a: "\"The fact may be wrong. The damage is still real. I deal with the damage first, and correct the fact after that.\"" },
         { q: "A VIP or an executive calls in a panic: \"Everything is down!\"", a: "Calm them and move the fix in the same minute: \"I'm on it. What can't you do right now?\" Often everything is one thing, such as email on one laptop. Fix or work around that first, and give them a time. To visit an executive, you might book the slot through their assistant, so that you don't break into a meeting. That was the answer one candidate reported from a 2024 desktop support interview. [[r_qit]]" },
-        { q: "Is the customer always right? Do you put the customer or the product first?", a: "\"About what hurts, yes. About the cause, not always.\" Take the damage as true, test the cause like any other idea, and show the evidence. When the request would break a rule or a safety check, say no to the request and yes to the need: what's the nearest safe thing you can do today? A prep vendor's guide to Microsoft support interviews, from 2024, lists the question of the customer or the product first. [[r_qtsec]]" }
+        { q: "Is the customer always right? Do you put the customer or the product first?", a: "\"About what hurts, yes. About the cause, not always.\" Take the damage as true, test the cause like any other idea, and show the evidence. When the request would break a rule or a safety check, say no to the request and yes to the need: what's the nearest safe thing you can do today? A prep vendor's guide to Microsoft support interviews, from 2024, lists the question of the customer or the product first. [[r_qtsec]]" },
+        { q: "\"This is the third time this month. Why should we stay with you?\"", a: "\"You're right to ask that. Three times in a month is not what you pay for. Before I say anything about the cause, tell me what it did to you today.\" Listen, write it down and say it back, without defending anybody. Then give only what you know, with times: \"By four o'clock I'll send you what happened, and by Friday what we change so that it can't happen the same way again.\" Ask what would help until then. Don't argue about staying: \"I'd like to earn that with the next four weeks. Let's agree now on what you'd need to see.\" After that, every small thing on time is the answer that counts." },
+        { q: "\"When will it be fixed?\"", a: "\"I don't know yet, and I won't guess. I'll know more after this test, and I'll call you at 10:30.\"" },
+        { q: "\"I want to speak to your boss.\"", a: "\"Of course. I'll set it up now. Is there something I can do for you in the meantime?\" Then really set it up." },
+        { q: "How do you stay calm when a customer escalates?", a: "Say what you do in the first minute: let them finish, write down their words, and say back the damage. Then tell one true story, and what you did on time afterwards. A list of questions that users report has this one from PwC." }
       ],
       deep: [
         "What to pass on about an unhappy customer: what the original problem was, whether it's technical, since when they've been annoyed, and why it's still open. The account's owner takes the relationship, you keep the technical part. [[j_quiet]]",
         "Support managers look for calm. Slowing down on purpose is part of it: speak slower, do one thing at a time. [[i_calm]]",
-        "After the call, write five lines: what happened, the damage, what you promised, by when, who else needs to know."
+        "After the call, write five lines: what happened, the damage, what you promised, by when, who else needs to know.",
+        "**An update in five lines, for a made-up fault.** What you see: orders placed since 9:10 are missing from your dashboard. What we know: the orders are safe, and the copy to the dashboard has stopped. What we are doing: two people are testing a restart now. What you can do: use the order list in the shop system until then. Next update: 10:30, even if nothing has changed. Write one like it, and cut every word that the customer does not need.",
+        "**In other jobs with customers too.** 7 of 417 reported questions are about a difficult or unhappy customer, for example at Adyen, Google and Stripe. In 9 of the 54 jobs that print their steps, somebody plays a customer for you, and 3 of 24 employers of implementation jobs run a role play. A posting of Ashby for a manager of implementations has a 45-minute mock escalation call, and one of Sira for customer success has a played customer too. A prep site says that Stripe mixes a played support call into a design round, and a task that Ethyca has published asks for the reply to the customer as well as the technical finding. Most of them ask for a true story, so prepare one."
       ],
       basis: "know" },
 
     { id: "u-hand", group: "customer", imp: "more", title: "Handing over without losing the customer",
       why: "More important: 5 of 17 saved support engineer postings name hand-offs between people, shifts or teams, and 8 more ask you to escalate cases to another team (our count). Questions from 2025 come close: keep the customer and internal teams informed (Zendesk), a customer annoyed by slow progress (New Relic), and speaking up for the customer (Snowflake). [[r_depth r_qtsea r_qtam r_qtsed]]",
       what: "What goes into the note for the next engineer is in the guide Incidents on this site. This is the other half: the customer. A handover can be silent, with an introduction in the ticket, or in a short call for all three of you. The harder the case, the warmer the handover. [[j_handoff]]",
-      short: "First I ask the product team one clear question: is somebody working on it, and when will you look at it next? Then I answer the customer the same day, even if the news is thin: what we know, that I can't promise a date yet, when I'll write again, and what works until then. I ask if that's still good enough, because the damage may have grown, and take new numbers to the team.",
-      points: ["I find out what's true first: one clear question to the product team, then a call or their lead.", "I answer the customer the same day, even if the news is thin.", "I say what's certain, and that I don't have a date yet that I can promise.", "I say when I'll write again, and what still works until then.", "I ask if that's still good enough, and take new numbers to the product team."],
+      short: "I'd tell them before they have to ask: it isn't fixed yet, here's what we know, and I can't promise a date that I don't have. I'd say when I'll write again, and what they can use until then. Then I'd ask if that's still good enough, because the damage may have grown. If it has, I'd take the new numbers to the product team and ask them to move it up.",
+      points: ["I write before they ask, even if the news is thin.", "I say what's certain, and that I have no date to promise yet.", "I say when I'll write again, and what works until then.", "I ask if that's still good enough for them.", "I take new numbers to the product team, with one clear question."],
       breaks: [
         "Nobody tells the customer, because each side thinks that the other did.",
         "The customer has to tell the whole story again.",
@@ -99,19 +108,23 @@
       basis: "know" },
 
     { id: "u-unsure", group: "customer", imp: "more", title: "When you don't know yet",
+      terms: ["workaround", "request-id"],
       why: "More important since 2026-12-23. Four questions from 2024 to 2026, in prep vendor guides to Atlassian and Microsoft support interviews, ask what you do with a problem, a question or a product that you don't know. [[r_qtsea r_qtsec]]",
       what: "\"I don't know\" is fine. \"I don't know\" and nothing else isn't. Add what you do know, what you'll do next, and when they'll hear from you. The same three parts work in the interview when a question is too hard.",
-      short: "I'd tell them what's true now: it's running again, I don't know yet why it stopped, and I don't want to guess. Then I'd split it into what's certain, what's likely and why I think so, and what's still open. I'd say whom I've asked, and that they'll hear from me by [time], with the cause or with where we are. And I'd say what to send me if it fails again before then.",
-      points: ["I say plainly that I don't know yet, and that I don't want to guess.", "I say what's certain: when it stopped, for whom, and since when it works again.", "I say what's likely, and why I think so.", "I say what's still open, and whom I've asked.", "I give a time for my next message, with the cause or with where we are."],
+      short: "I'd say it plainly: \"I don't know that yet, and I don't want to guess. Let me check and come back to you.\" Then I'd ask one or two questions, so I know what they need and how urgent it is. I'd read the documentation, try it in a test account, and ask a colleague who knows the product. And I'd call back when I said I would, even without the full answer.",
+      points: ["I say plainly that I don't know yet, and I don't guess.", "I ask what they need it for, and how urgent it is.", "I check the documentation, try it in a test account, then ask a colleague.", "I give a time, and I keep it, even without the full answer.", "Afterwards I write the answer down, so the next person finds it."],
       breaks: [
-        "You guess, and the customer builds on it.",
+        "You write a guess as a fact, and the customer builds on it. \"We think\" and \"we know\" are different sentences.",
         "You go quiet until you have the full answer.",
-        "\"We're looking into it\", for the third day."
+        "\"We're looking into it\", for the third day.",
+        "The cause comes first, and the help last. Start with what they can do now.",
+        "There is no next step, so they write again an hour later to ask."
       ],
       checks: [
         "Split it: what's certain, what's likely, what's open.",
         "Give a time for the next message, not for the solution.",
-        "Write at that time, even with no news. One support manager's rule: at most two days between updates, and in an outage at least once a day. [[j_updates]] For people who can't work right now, Atlassian says never more than an hour. [[j_atlcomm]] PostHog also writes when there's nothing to report. [[j_ph]]"
+        "Write at that time, even with no news. One support manager's rule: at most two days between updates, and in an outage at least once a day. [[j_updates]] For people who can't work right now, Atlassian says never more than an hour. [[j_atlcomm]] PostHog also writes when there's nothing to report. [[j_ph]]",
+        "Read it once as the customer. Do you know if you have to do something, and when you'll hear more?"
       ],
       q: "The customer asks why it happened, and you don't know yet. What do you write?",
       a: "Hi [name], your exports have been running again since 10:40. I don't know yet why they stopped, and I don't want to guess. Here's what's certain: they stopped at 08:15, for your account only. The number of rows is the same as before, so I see no sign of missing data. What's likely: it's connected to the change you made to the schedule at 08:10, because that's the only thing that changed. What's open: why that change would stop all exports and not just one. I've asked the team that owns this part, with the exact times. You'll hear from me by 16:00 your time today, with the cause or with where we are. You don't need to do anything until then. If an export fails again before that, please send me its name and the time.",
@@ -119,12 +132,17 @@
         { q: "\"So you don't know?\"", a: "\"Not yet. I know A and B for certain. By four o'clock I'll know whether it's C.\"" },
         { q: "\"Can you at least give me a guess?\"", a: "\"My best guess is C, and I'd call it a guess. Please don't change anything because of it yet.\"" },
         { q: "A customer calls in five minutes about a product you've never used. What do you do?", a: "Use the five minutes for three things: read the ticket and its history, open the product's overview page for its main parts, and search for the error text. On the call, say it plainly: \"I'm new to this part, so I'll ask a few questions, and bring in a colleague if we need one.\" Then use the method: what's broken, since when, what changed." },
-        { q: "Where do you start on an issue you know nothing about?", a: "With what the user sees, not with the product's insides: the exact error, the steps, the time. Then look for the same error in the known issues and the docs, and find out who owns that part. Tell the customer what you know, what you're checking, and when you'll be back." }
-      ],
+        { q: "Where do you start on an issue you know nothing about?", a: "With what the user sees, not with the product's insides: the exact error, the steps, the time. Then look for the same error in the known issues and the docs, and find out who owns that part. Tell the customer what you know, what you're checking, and when you'll be back." },
+        { q: "You've looked into it for an hour and haven't found the cause. What do you write to them?", a: "I write now, because silence is worse than \"not yet\". \"Only files over ten megabytes fail, and small files are safe to send. I've checked your account settings and the storage, and both are fine. Next I'm looking at the part that receives the files, together with a colleague. Until it's fixed, you can split large files, or send me one and I'll add it for you. I'll write again by three o'clock, also if I have nothing new.\" So they know what is certain, what I have ruled out, what they can do, and when they hear from me." },
+        { q: "The customer is angry and wants a call now.", a: "Answer quickly and briefly, say that you understand what it costs them, and give the time of the next message. If a call would help, offer one at a set time. In the call, first repeat their problem in their own words. Afterwards write in the ticket what you agreed." },
+        { q: "It turns out that the cause was our bug. What do you write?", a: "Say it plainly: what happened, what it did to them, whether it's fixed or when it will be, and what changes so that it doesn't happen again. No blame on a person, no internal names, and no date for a fix that isn't planned yet." },
+        { q: "The workaround that you sent doesn't work.", a: "Correct it at once, in the same thread, before they find out alone: what was wrong, what to do instead, and when they'll hear from you next. A quick correction keeps more trust than a silent one." }, { q: "The customer asks why it happened, and you don't know yet. What do you write?", a: "I'd tell them what's true now: it's running again, I don't know yet why it stopped, and I don't want to guess. Then I'd say what's certain, what's likely and why I think so, and what's still open. And I'd give a time for my next message." }],
       deep: [
         "Practice the call in five minutes about a product you've never used. A prep vendor places it in the problem-solving round of Microsoft support interviews. [[r_qtsec]]",
         "Even \"we're still working on it\" is an update, as long as it comes when you said it would. [[j_ph]]",
-        "If you're waiting for the customer, it's still your ticket. Send a friendly reminder. Your request isn't at the top of their list. [[j_updates]]"
+        "If you're waiting for the customer, it's still your ticket. Send a friendly reminder. Your request isn't at the top of their list. [[j_updates]]",
+        "**One ticket, two readers.** For the customer: what doesn't work, in their words, what you've done, what they can do now, what you don't know yet, and when they'll hear from you again. For a colleague: what's broken, for whom and since when, what you know for sure with the command that showed it, what you've ruled out, the exact times and request IDs, the next check and who does it. Then nobody has to start again.",
+        "**Reported:** a prep site lists a Cloudflare question about a customer whose fix takes longer than expected. GitLab starts its hiring for support with a written task [[e_gl]], and PostHog looks for people who can explain a complex fix in plain words [[e_ph]]."
       ],
       basis: "know" },
 
@@ -167,7 +185,7 @@
       ],
       checks: [
         "Ask what made them think of it. There may be a fact in it that you don't have.",
-        "Find the one test that would prove them right, and offer to run it.",
+        "Find the one test that would prove them right, offer to run it, and say before it what each result would mean.",
         "Show the result, not your opinion.",
         "Leave a door open for them: \"It looked like that to me too at first.\""
       ],
@@ -215,6 +233,7 @@
       basis: "know" },
 
     { id: "u-queue", group: "customer", imp: "more", title: "Several tickets at once",
+      terms: ["case-severity"],
       why: "More important since 2026-12-23. Prioritizing is asked in 2024 to 2026 candidate reports and prep vendor guides for Microsoft, Atlassian, Salesforce, Zendesk, Cloudflare and ServiceNow, and 14 of 32 saved postings ask for it. [[r_qtsea r_qtsec r_qtam r_depth]]",
       what: "Sort by damage first, then by the promise you've made, then by age. Loud isn't the same as urgent. Teams set targets: PostHog aims for a first reply in 8 hours for its largest customers and 72 for the smallest. [[j_ph]] GitLab aims to answer at least 95% of priority tickets in time. [[j_glresp]]",
       short: "I ask the same three questions about each: can they still work, how many people are affected, and is there a way around it? The worst damage goes first, and if two are equally bad, I take the one whose deadline is closer. Before I go deep, I send the other two a short message with a time. I also check whether all three are the same problem, because then it's one incident.",
@@ -222,13 +241,16 @@
       breaks: [
         "You start with the easiest, because it feels good.",
         "You start with the loudest.",
-        "You work on one for three hours, and nobody else hears from you."
+        "You work on one for three hours, and nobody else hears from you.",
+        "Everything is called critical, and then nothing is.",
+        "Nobody changes the severity when the facts change."
       ],
       checks: [
         "Three questions for each: can they still work, how many people, is there a way around it?",
         "Send the others a short message with a time before you go deep.",
         "Look for the same error in several tickets. Then it's one problem.",
-        "Say it early when you can't keep a target. A colleague can take one."
+        "Say it early when you can't keep a target. A colleague can take one.",
+        "Two more questions when it is serious: is money or safety at risk, and is it getting worse?"
       ],
       q: "Three tickets arrive at once. How do you decide where to start?",
       a: "I ask the same three questions about each. Can they still work? How many people are affected? Is there a way around it? A shop that can't take payments comes before a report that looks wrong, even if the report's owner writes in capital letters. If two are equally bad, I take the one whose deadline is closer. Before I go deep into the first, I send the other two a short message: I've read it, this is what I think, and you'll hear from me by eleven. That takes four minutes, and it saves two more emails. I also check whether the three are the same problem. If they are, it's one incident, and I say so to my team at once. And if I see that I can't do all three in time, I ask a colleague now, not five minutes before the deadline.",
@@ -236,49 +258,16 @@
         { q: "\"They're all urgent.\"", a: "\"Then I compare the damage. Who can't work at all right now?\"" },
         { q: "You promised an update at ten, and you're in an outage call.", a: "\"I ask a colleague to send two sentences for me. The promise counts, not who types.\"" },
         { q: "How do you handle the pressure?", a: "Say what you do, not how you feel: \"I write the list, decide the order out loud, and tell each person when they'll hear from me. Then I work on one thing at a time.\" Add one real day when that worked, and one thing you stopped doing, such as reading every new message the moment it comes in." },
-        { q: "Here are six tickets. Rank them out loud.", a: "Read all six first. Then sort by damage: an outage or a security report first, then whoever can't work, then deadlines, then questions and feature requests. Say what each one hears from you while it waits. Undated ServiceNow reports describe a prioritization discussion as a round of its own, with priority 1 and priority 2 cases. [[r_qtsea]]" }
+        { q: "Here are six tickets. Rank them out loud.", a: "Read all six first. Then sort by damage: an outage or a security report first, then whoever can't work, then deadlines, then questions and feature requests. Say what each one hears from you while it waits. Undated ServiceNow reports describe a prioritization discussion as a round of its own, with priority 1 and priority 2 cases. [[r_qtsea]]" },
+        { q: "Two customers call at the same time. One is angry about a slow report page. The other says calmly that some payments fail. Who comes first?", a: "The payments. A failed payment costs money right now and may get worse, while people can still work with a slow report. Ask the payments customer two quick questions: since when, and how many fail? Write to the angry one right away: \"I saw your message, I know what it means for your team, and I'll look at it at two o'clock.\" Then keep that time. If you can't do both well, ask a colleague to take one." },
+        { q: "Here are two tickets, one priority 1 and one priority 2. Which first, and what does the other one get?", a: "The one with more harm now, which is usually the priority 1: people can't work, or money is lost. The other still gets a short reply with a time, and a workaround if you have one. Check the levels again when the facts change." }
       ],
       deep: [
         "PostHog's targets, first and next replies alike: 8, 24, 48 or 72 hours, by plan, on weekdays. [[j_ph]]",
         "A customer may pick the shortest response time because of their own deadline, not because something is down. Ask for the effect, then agree on the level.",
-        "Note for each open ticket what it waits for: me, the customer, or another team. The first group is your work list. [[j_updates]]"
-      ],
-      basis: "know" },
-
-    { id: "t-count", group: "tools", imp: "more", title: "Counting things in a log",
-      why: "More important: 27 of 47 employers with US support postings name logs (research note 24), and so do 10 of 17 saved support engineer postings (our count). Candidates describe a task like this at Amazon and at a large cloud provider. Most log tasks in the question bank come from reliability and DevOps interviews. [[c_amz c_beops r_bank]]",
-      what: "Two accounts outside the 15 describe tasks like this. One person had met it three times in six months. [[c_beops]] At Amazon, another worked on a log file in one round and on other text files in a second. [[c_amz]] You need four small tools: `grep` finds lines, `awk` picks a column, `sort` puts equal lines together, and `uniq -c` counts them.",
-      short: "First I look at one line to find the column with the status, the ninth in this log. Then I count by status code with `awk`, `sort` and `uniq -c`, and look for what the failures share: address, path and minute. Here that's 312 times 502, nearly all on `/cart`, all since 14:02 and from many addresses, so my next question is what changed at 14:02. I check the sum against `wc -l`.",
-      points: ["I look at one line first, to see which column holds the status.", "I count by status code: `awk` for the column, then `sort`, `uniq -c`, `sort -rn`.", "I look for what the failures share: address, path, minute.", "I say the answer in words: how many, which page, since when, for whom.", "I check the sum of all codes against `wc -l`, so no lines are missing."],
-      ex: { label: "A web server log, and three questions to it",
-        code: "203.0.113.7 - - [22/Dec/2026:14:03:11 +0000] \"GET /cart HTTP/1.1\" 502 157\n\n# How many of each status code?\nawk '{print $9}' access.log | sort | uniq -c | sort -rn\n\n# Which addresses got the most 502s?\nawk '$9 == 502 {print $1}' access.log | sort | uniq -c | sort -rn | head -5\n\n# Since when? The number of 502s per minute\nawk '$9 == 502 {print substr($4, 2, 17)}' access.log | uniq -c",
-        note: "In this format, column 9 is the status code. Count the columns in one line before you trust that." },
-      breaks: [
-        "`uniq -c` without `sort` before it. It only counts equal lines that stand next to each other.",
-        "`grep 502` also finds a page of 502 bytes, or a path with 502 in it.",
-        "You count in one file, and yesterday's part is in `access.log.1`."
-      ],
-      checks: [
-        "Look at one line first. Count its columns out loud.",
-        "Build it step by step, and add `| head` until it looks right.",
-        "Check the sum: do all the counts together make the number of lines?",
-        "Answer in words at the end: \"312 errors, all since 14:02, nearly all from one address.\""
-      ],
-      cmds: [
-        { c: "wc -l access.log", m: "How many lines there are. Compare your counts with this." },
-        { c: "grep -c ' 502 ' access.log", m: "A quick count. The spaces help, but `awk` on the right column is safer." },
-        { c: "zgrep -h ' 502 ' access.log.*.gz", m: "The same in older, compressed files." }
-      ],
-      q: "How many requests failed today, and what do they have in common?",
-      a: "First one line, to see which column holds the status. In this log it's the ninth. Then I count by status code: `awk` for column nine, `sort`, `uniq -c`, `sort -rn`. Say that I see 312 times 502, and before today there were two or three a day. Now I look for what those lines share, one column at a time. By address: spread over many, so it isn't one customer. By path: nearly all are `/cart`. By minute: they start at 14:02, and there's none before that. So my answer is: 312 failed requests, all on the cart page, since 14:02, for everyone. That's already most of a diagnosis, because my next question is what changed at 14:02. I'd check the sum of all codes against `wc -l`, so I know that I haven't missed lines in another format.",
-      next: [
-        { q: "Only between 14:00 and 14:15, please.", a: "`awk '$4 >= \"[22/Dec/2026:14:00\" && $4 < \"[22/Dec/2026:14:15\"' access.log`. It compares text, so it only works within one day." },
-        { q: "Can you do it without sorting the whole file?", a: "`awk '{n[$9]++} END {for (s in n) print n[s], s}' access.log`. It counts while it reads." }
-      ],
-      deep: [
-        "For JSON logs, use `jq`: `jq -r .status app.json | sort | uniq -c` counts, and `jq -c 'select(.ms > 1000)' app.json` shows the slow ones.",
-        "Look for the first error, not the most frequent one. The frequent ones are often its fallout.",
-        "A count needs something to compare it with: the same hour yesterday, or the share of all requests."
+        "Note for each open ticket what it waits for: me, the customer, or another team. The first group is your work list. [[j_updates]]",
+        "**Severity** says how much the business is hurt, not how hard the problem is. It decides how fast people respond, so get it right in the first minutes.",
+        "**Also reported:** prep sites list such a question for Microsoft support (which of several problems first) and for IT support (a clinician who is locked out against possible data loss)."
       ],
       basis: "know" },
 
@@ -472,39 +461,8 @@
       ],
       basis: "know" },
 
-    { id: "g-ask", group: "ready", imp: "less", title: "Questions to ask them",
-      why: "Less important: our judgment, not a count. You pick three questions once and can reuse them. Don't skip them: someone in the room takes notes on this part too, and a 2024 report on a senior manager call at Apple names the team's challenges as a topic next to your motivations. [[r_qsre]]",
-      what: "At the end, they ask if you have questions for them. Good ones show that you've thought about the work. They also tell you whether you want it.",
-      short: "Yes, three: when the same bug brings in the tenth ticket, what happens? What do new people here find hardest in the first two months, and who do they ask? And for you personally, what was the last case you enjoyed, and why? Before we finish, is there a part of my answers that you'd like to hear more about?",
-      points: ["The work: what happens when the same bug brings in the tenth ticket?", "Learning: what do new people find hardest in the first two months, and who do they ask?", "The person: what was the last case you enjoyed, and why?", "Good work: do they count closed tickets, or whether the customer had to write again?", "The end: is there a part of my answers you'd like to hear more about?"],
-      breaks: [
-        "\"No, I think you've answered everything.\"",
-        "A question that the job posting answers.",
-        "Only questions about time off and pay. Ask those too, but ask the recruiter."
-      ],
-      checks: [
-        "To an engineer: \"What was the last ticket that you enjoyed?\"",
-        "To the manager: \"How do you see that someone is doing well after three months?\"",
-        "About the work: \"What happens when the same bug brings the tenth ticket?\"",
-        "About access: \"May support look into a customer's system here, or do we work with what they send?\"",
-        "About the hours: \"Who's on call, how often, and what happens the day after a bad night?\"",
-        "About the future: \"Where are the people now who did this job two years ago?\""
-      ],
-      q: "Do you have any questions for us?",
-      a: "Yes, three. The first is about the work: when the same bug brings in the tenth ticket, what happens? I'd like to know how support gets heard by the people who build the product. The second is about learning: what do new people here find hardest in the first two months, and who do they ask? And the third is for you personally: what was the last case you enjoyed, and why? If there's time for one more, I'd like to know how you measure good work. Some teams count closed tickets, others look at whether the customer had to write again, and I think that changes how people behave. And before we finish: is there a part of my answers that you'd like to hear more about?",
-      next: [
-        { q: "We only have time for one. Which one?", a: "\"When the same bug brings in the tenth ticket, what happens?\" The answer shows how support gets heard by the people who build the product." },
-        { q: "Why do you ask how we measure good work?", a: "\"Because it changes how people behave.\" Some teams count closed tickets, others look at whether the customer had to write again." },
-        { q: "Do you have questions about the hours or the pay?", a: "Ask about the hours here: \"Who's on call, how often, and what happens the day after a bad night?\" Keep pay and time off for the recruiter." }
-      ],
-      deep: [
-        "Should you ask how you did? Amazon's prep page for student jobs says that it can't give feedback on how the interview went. [[a_nofb]] Two people who were hired for AWS support asked for feedback anyway, in 2017 and 2019. The one in Japan heard later that it had counted in their favor. [[c_jp17 c_csa19]] The last question in the answer above is a safe way to do it.",
-        "Write down the answers right after the call. You'll need them for the next round, and for your decision.",
-        "Someone who passed at AWS warns against basic questions about what the role is. By the last round you should know that. [[c_tamloop]]"
-      ],
-      basis: "know" },
-
     { id: "a-role", group: "account", imp: "more", title: "What a technical account manager does, and how the loops differ", terms: ["tam", "csm", "health-score", "churn"],
+      see: "support#t-a-churn",
       why: "More important: for account jobs. The question bank has 48 questions from 2024 to 2026 for technical account and customer success jobs, and a Microsoft candidate was asked why Microsoft and why the customer success account manager role. The rounds differ by employer, so find yours in the table first. [[r_qtam]]",
       what: "A technical account manager (TAM) or customer success manager (CSM) owns a small set of customers for months or years. Support fixes one case. The TAM watches all of them, plans with the customer, and is measured on whether the customer stays and grows. At GitLab, CSMs are measured on net ARR, which means keeping and growing the yearly revenue of their accounts, and they write success plans and run executive business reviews. [[e_glcsm]] In the reports collected for this site, 48 TAM and customer success questions from 2024 to 2026 fall into four kinds: technical and product knowledge (18 of the 48), the account (adoption, risk, priorities), a presentation or role play, and the same stories as support. [[r_qtam]]",
       short: "Support fixes the problem in front of you, and the case ends. A technical account manager keeps the same customers for a long time, and makes sure that they use the product well, problems are caught early, and the next renewal is easy. I want that longer view, because what I've liked most in my work was [a real example of users I kept talking to]. What I'd need to learn is the commercial side.",
@@ -536,10 +494,13 @@
         { q: "What's the difference between a CSM and an account executive?", a: "The account executive owns the deal and the contract. The CSM or TAM owns the use of the product after the deal: adoption, health, and the case for the renewal. They plan the account together." }
       ],
       deep: [
-        "The topic \"Technical account manager and customer success\" has the same job from the solutions side, with a model answer for a quiet customer. Read it with this one.",
-        "Cloud vendors also have TAM roles inside their premium support plans. The AWS material on this site covers that version."
+        "Cloud vendors also have TAM roles inside their premium support plans. The AWS material on this site covers that version.",
+        "**AWS (TAM):** an assessment, a one-hour technical screen, then four to five final interviews without coding. One person who passed describes four one-hour rounds over two days: one was a fast quiz over six areas, another went deeper after each right answer [[c_tamloop]]. Being pushed until you do not know is normal there. Go wide over the main areas first, and choose two or three that you can defend in depth.",
+        "**PostHog:** for customer success, a short pitch and \"what would you do\" questions, then a paid day with a demo. For technical account managers, a demo of your current product for 15 to 20 minutes, then a paid day. It shared its numbers for one job: about 6,000 people applied or were contacted, 479 had a first call, 187 a technical interview, 41 a paid day, 12 an offer. Silence after an application says little about you.",
+        "**ClickHouse (TAM):** four to five hours of work at home, then SQL written and tuned live, without AI tools.",
+        "**One title, two jobs.** A customer success manager at Amazon works with the companies whose products Amazon.com sells, not with AWS customers."
       ],
-      basis: "frame", see: "se#t-tam" },
+      basis: "frame" },
 
     { id: "a-churn", group: "account", imp: "more", title: "An account at risk: low adoption, a quiet customer, a lost champion", terms: ["churn", "health-score", "champion", "use-case-adoption"],
       why: "More important: for account jobs, a customer who might leave is the most common account question. In the question bank it comes from Microsoft, MongoDB, Elastic and New Relic, as a customer who goes quiet, may leave, resists change or is annoyed. 6 of 32 saved postings name account work, 5 of them for account and customer success jobs. [[r_qtam r_depth]]",
@@ -550,13 +511,16 @@
         "You start with a discount, or with a call that pushes the renewal.",
         "You plan without looking at the data: usage by team, open cases, the last meetings.",
         "You talk only to your champion. When that person leaves, nobody knows you.",
-        "Your plan has no date and no number, so nobody can see whether it worked."
+        "Your plan has no date and no number, so nobody can see whether it worked.",
+        "You only make friendly calls. PostHog asks whether the customer set the product up and uses it.",
+        "You say \"I'll raise a ticket\" when something breaks. PostHog wants you to look into it yourself first."
       ],
       checks: [
         "Name three warning signs and where you'd see them: usage falling, more severe cases, the sponsor missing meetings.",
         "Write a 30-day plan: find out why, agree on one goal with the customer, and show progress before the renewal talk.",
         "Prepare one sentence for when a champion leaves: who you'd meet next, and what you'd show them.",
-        "Know a health score: a few weighted signs, such as product use, support cases and sentiment, combined into one rating per account."
+        "Know a health score: a few weighted signs, such as product use, support cases and sentiment, combined into one rating per account.",
+        "Prepare one story where you noticed a problem before the customer did."
       ],
       q: "One of your accounts uses less than half of what it bought, and renewal is in four months. What do you do?",
       a: "First I'd find out why, before I talk about the renewal. I'd look at usage by team and by feature, the open and recent cases, and the notes from the last meetings. Low use often has a plain cause: one team never finished the setup, a key person left, or an outage hurt trust. Then I'd ask the customer for 30 minutes, with a short agenda: what they hoped for when they bought it, what's in the way, and what success would look like by the renewal. From that I'd agree on one or two goals with a number and a date, such as getting the second team live by next month. I'd bring in what it takes: a workshop, a support engineer for the blocking problem, or a product specialist. Every two weeks I'd send them a short note on progress. I'd also widen the contacts: meet the sponsor and one more team lead, so the account doesn't rest on one person. By the renewal talk, the account executive and I can point to real use.",
@@ -567,10 +531,13 @@
         { q: "They had a bad outage and say that they're looking at a competitor.", a: "Don't argue. Send the written review of what happened and what changed, offer a call with the engineering owner, and agree on how they'll see that it doesn't happen again. Then go back to their goals. The guide Incidents has the topic \"Talk to leaders about risk and cost\" for that talk." }
       ],
       deep: [
-        "GitLab's handbook page on customer health scoring builds the score from weighted measures, with product use worth half of it, and asks the CSM to read the score against where the customer is in its life with the product. The topic \"Customer success and onboarding\" covers that. [[e_glhealth]]",
-        "A strong answer names who does what: the TAM owns the plan, the account executive owns the commercial talk, support owns the cases."
+        "GitLab's handbook page on customer health scoring builds the score from weighted measures, with product use worth half of it, and asks the CSM to read the score against where the customer is in its life with the product. \"Customer success and onboarding\" covers that, in the same topic. [[e_glhealth]]",
+        "A strong answer names who does what: the TAM owns the plan, the account executive owns the commercial talk, support owns the cases.",
+        "**Look at when the use dropped and what they tried last.** Then call the person who uses it, not only the one who signed: \"Show me how you did this task last week.\" Often the cause is small.",
+        "**One job, not ten features.** Get one job that matters working with them in two weeks. After a month, show their manager the number, such as hours saved a week.",
+        "**Be honest about the renewal.** If it isn't working, say so. A smaller contract can be the right answer. PostHog tells of a customer whose bill they helped to cut by about a fifth, and who later signed again for about double."
       ],
-      basis: "frame", see: "se#t-tam" },
+      basis: "frame" },
 
     { id: "a-book", group: "account", imp: "more", title: "Many accounts at once: where your week goes", terms: ["health-score", "nrr", "churn"],
       why: "More important: for account jobs. A MongoDB candidate was asked how to prioritize a set of customers, MongoDB's specialist loop gave candidates mock accounts with mock data (2021), and ServiceNow asked about two critical incident calls at the same time (2025). [[r_qtam e_mdbcs]]",
@@ -588,13 +555,6 @@
         "Say what each group gets: the top few weekly time, the middle monthly reviews, the rest a shared program such as webinars and newsletters.",
         "For two emergencies at once, say who covers the second one, and how both customers hear from you on time.",
         "Practice a mock-accounts exercise: five made-up accounts with usage, cases and renewal dates. Rank them out loud and say why."
-      ],
-      deep: [
-        "Make one line per account: how its use is changing, open severe cases, whether the sponsor still comes, the renewal date, and what could grow.",
-        "Rank the lines: the account with damage now, then the one near renewal with falling use, then the one with a growth opening, then the healthy ones.",
-        "Make three groups. At risk or near renewal: a call and a plan every week, with someone from engineering if needed. The middle: a review every month or quarter, and a look at the numbers every week. The rest: office hours, a newsletter and training.",
-        "Look again every Monday, because one bad outage can move an account to the top. Write down what you won't do this week.",
-        "When two customers have an emergency at once, support or engineering runs each fix. You join the one with more damage, a colleague or your manager stays on the other, and both customers get updates at named times."
       ],
       q: "You own 30 accounts. How do you decide where your time goes each week?",
       a: "I'd sort them by two things: how much is at risk, and how much could grow. For risk I'd look at the health signs: falling use, open severe cases, a sponsor who stopped coming, and how close the renewal is. For growth I'd look at teams that aren't on the product yet, and new projects the customer has told us about. That gives me three groups. The few accounts at risk or near renewal get real time every week: a call, a plan, someone from engineering if needed. The middle group gets a review every month or quarter, and a check on their numbers every week. The rest, the healthy and small accounts, get shared help, such as office hours, a newsletter and training, so they're not ignored. Each Monday I'd look again, because one bad outage can move an account to the top. And I'd write down what I won't do this week, and tell my manager, so nobody is surprised.",

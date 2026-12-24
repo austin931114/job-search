@@ -1,0 +1,10 @@
+flowchart TD
+  accTitle: When @Transactional silently does nothing
+  accDescr: A call from another bean goes through the proxy, which begins a transaction, runs save and commits. A call inside the same class goes straight to save and skips the proxy, so the annotation does nothing.
+  a{{Who calls the<br/>@Transactional save?}}
+  a -->|another bean| p[Proxy: BEGIN]:::key
+  a -->|same class| x[Skips the proxy]
+  p --> m[save runs]
+  m --> c[Proxy: COMMIT]:::good
+  x --> y[save runs]
+  y --> n[Annotation<br/>does nothing]:::bad

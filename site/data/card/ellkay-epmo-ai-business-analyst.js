@@ -164,7 +164,7 @@ window.CARD["ellkay-epmo-ai-business-analyst"] = {
    "ids": [
     "pm-people"
    ],
-   "why": "executive reporting and stakeholder engagement, both named in the posting."
+   "why": "executive reporting and stakeholder engagement, both named in the posting; automating project intake and keeping a prioritized backlog are named duties: scoring requests, one front door, and saying \"not now\" with a reason."
   },
   {
    "tier": "more",
@@ -172,13 +172,6 @@ window.CARD["ellkay-epmo-ai-business-analyst"] = {
     "pm-risk"
    ],
    "why": "risk identification is one of the four automation targets."
-  },
-  {
-   "tier": "more",
-   "ids": [
-    "pm-intake"
-   ],
-   "why": "automating project intake and keeping a prioritized backlog are named duties: scoring requests, one front door, and saying \"not now\" with a reason."
   },
   {
    "tier": "more",
@@ -253,7 +246,7 @@ window.CARD["ellkay-epmo-ai-business-analyst"] = {
   {
    "tier": "more",
    "ids": [
-    "hire-intro"
+    "recruiter"
    ],
    "why": "a 2021 data role's first round covered work history and the job's basics."
   },
@@ -274,7 +267,7 @@ window.CARD["ellkay-epmo-ai-business-analyst"] = {
   {
    "tier": "less",
    "ids": [
-    "hire-follow"
+    "questions"
    ],
    "why": "one candidate said the recruiter stopped replying, and 884 people had applied by 2026-12-23."
   },

@@ -135,52 +135,6 @@
       s: "c_compact a_ctx c_ctx sierra_ai"
     },
     {
-      id: "d-live", group: "design", imp: "more",
-      title: "Make a streaming endpoint, cancel on disconnect, and track job states",
-      why: "Elicit's hiring post describes a 60-minute round where you change a small web app: make an endpoint stream, cancel work when the user closes the tab, and pick a structure for pending, active and done work [[elicit]]. The same parts sit under every streaming chat feature.",
-      what: "Four small changes, each testing one skill: an API change that keeps old clients working, a streamed response, stopping work that nobody waits for any more, and a job record with explicit states and allowed moves.",
-      terms: ["long-running-operation", "latency-and-throughput"],
-      see: "design#t-apidesign",
-      table: { head: ["Change", "What to do", "Watch out for"], rows: [
-        ["Add metadata to an endpoint", "Add fields instead of renaming them, and give each a type: an ISO 8601 time as a string, token counts as integers, a fixed list of values for a status", "Breaking a front end that reads the old field names"],
-        ["Make it stream", "Return `text/event-stream`, send each piece as a `data:` line as soon as it arrives, and end with a done event [[mdn_sse]]", "A proxy that holds the stream back: see the topic Streamed answers behind a proxy and a load balancer"],
-        ["Cancel when the user leaves", "Watch the connection next to the stream, and when it closes, cancel the task that runs the model call", "A model call that keeps running, and billing, after the tab is closed"],
-        ["Job states", "queued, running, done, failed, cancelled, with a table of the moves allowed between them", "A late cancel that overwrites done, or a job finished twice"]
-      ] },
-      ex: {
-        label: "A streaming endpoint that stops the model call when the user leaves, with job states (Python standard library only, tested with python3 -I)",
-        code: "import asyncio, json\n\nMOVES = {\"queued\": {\"running\", \"cancelled\"},              # which state may follow which\n         \"running\": {\"done\", \"failed\", \"cancelled\"},\n         \"done\": set(), \"failed\": set(), \"cancelled\": set()}\njobs, made = {}, {}                                       # job id -> state, job id -> words made\n\ndef move(job, state):\n    if state not in MOVES[jobs[job]]:\n        raise ValueError(f\"{job}: {jobs[job]} to {state} is not allowed\")\n    jobs[job] = state\n\nasync def fake_model(job):                                # stands in for a streaming model call\n    for word in \"Refunds take 5 to 7 business days.\".split():\n        await asyncio.sleep(0.05)\n        made[job] = made.get(job, 0) + 1\n        yield word\n\nasync def answer(job, writer):\n    move(job, \"running\")\n    async for word in fake_model(job):\n        writer.write(f\"data: {json.dumps({'job': job, 'text': word})}\\n\\n\".encode())\n        await writer.drain()\n    writer.write(b\"event: done\\ndata: {}\\n\\n\")\n    await writer.drain()\n    move(job, \"done\")\n\nasync def handle(reader, writer):                         # one request, one event stream\n    await reader.readuntil(b\"\\r\\n\\r\\n\")\n    job = f\"job-{len(jobs) + 1}\"\n    jobs[job] = \"queued\"\n    writer.write(b\"HTTP/1.1 200 OK\\r\\nContent-Type: text/event-stream\\r\\n\"\n                 b\"Cache-Control: no-cache\\r\\n\\r\\n\")\n    work = asyncio.create_task(answer(job, writer))\n    gone = asyncio.create_task(reader.read(1))            # gives b\"\" when the client hangs up\n    await asyncio.wait({work, gone}, return_when=asyncio.FIRST_COMPLETED)\n    if not work.done():                                   # the user left first\n        work.cancel()                                     # stops the model call at its next await\n        await asyncio.gather(work, return_exceptions=True)\n        move(job, \"cancelled\")\n    elif work.exception():\n        move(job, \"failed\")\n    gone.cancel()\n    writer.close()\n\nasync def user(port, leave_after=None):                   # a browser tab, in miniature\n    reader, writer = await asyncio.open_connection(\"127.0.0.1\", port)\n    writer.write(b\"GET /ask HTTP/1.1\\r\\nHost: localhost\\r\\n\\r\\n\")\n    await reader.readuntil(b\"\\r\\n\\r\\n\")\n    words = []\n    while leave_after is None or len(words) < leave_after:\n        line = await reader.readline()\n        if line in (b\"\", b\"event: done\\n\"):\n            break\n        if line.startswith(b\"data: \"):\n            words.append(json.loads(line[6:])[\"text\"])\n    writer.close()\n    return words\n\nasync def main():\n    server = await asyncio.start_server(handle, \"127.0.0.1\", 0)\n    port = server.sockets[0].getsockname()[1]\n    print(await user(port, leave_after=2))                # ['Refunds', 'take']\n    print(await user(port))                               # all 7 words\n    await asyncio.sleep(0.3)\n    print(jobs)                                           # {'job-1': 'cancelled', 'job-2': 'done'}\n    print(made[\"job-1\"] < 7, made[\"job-2\"])               # True 7\n    try:\n        move(\"job-2\", \"running\")\n    except ValueError as e:\n        print(e)                                          # job-2: done to running is not allowed\n    server.close()\n\nasyncio.run(main())",
-        note: "The fake model writes one word every 50 ms. The first user leaves after two words, so the job ends cancelled and the model stops early. The second user reads to the end. asyncio's own server stands in for a web framework, so nothing has to be installed."
-      },
-      more: [
-        "Expect one change request after another: the interviewer plays product manager, and the post lists several example changes [[elicit]]. Say what you will change, keep the old behavior working, and run the tests after each step.",
-        "FastAPI 0.135.0 and later stream server-sent events from a path function that yields items, with `response_class=EventSourceResponse`. It sends a keep-alive comment every 15 seconds and the `X-Accel-Buffering: no` header on its own [[fa_sse]]. For work that runs beside the stream, Starlette's docs suggest `await request.is_disconnected()` [[st_req]]. (Checked against the docs, not run.)",
-        "Python's docs: `Task.cancel()` only asks a task to stop. The task gets a `CancelledError` at its next `await`, and code that catches it should re-raise it once its clean-up is done [[py_asyncio]]."
-      ],
-      breaks: [
-        "Streaming to the browser while the model call runs on after the tab is closed, so you pay for tokens nobody reads.",
-        "Catching `CancelledError` and carrying on, so the task never stops [[py_asyncio]].",
-        "Job states as free strings with no checks, so a late cancel overwrites done.",
-        "Renaming a field that the front end already reads."
-      ],
-      checks: [
-        "Test with a client that leaves after two events: the job must end cancelled and the model must stop early, as in the example.",
-        "Test a full run, which must end done, and a move that is not allowed, which must raise an error.",
-        "Run the stream through the real proxy with `curl -N` before you call it done."
-      ],
-      q: "The interviewer, acting as product manager, says: this endpoint waits 15 seconds, then returns the whole answer. Make it stream, and stop the work when the user closes the tab.",
-      a: "First I would ask two things: does anything else call this endpoint, and should a closed tab really stop the work, or should the answer be saved for later? Then I would change it in small steps and run the tests after each one.\n\nStep one is the stream. The endpoint returns text/event-stream and sends each piece of the model's answer as a data line the moment it arrives, then a done event. If there is a proxy in front, I check that it does not buffer the response.\n\nStep two is cancellation. Next to the stream, I watch the connection. When the client hangs up, I cancel the task that runs the model call, so it stops at its next await and we stop paying for tokens nobody will read. The clean-up goes in a finally block.\n\nStep three is job states. Each request gets a job record with an explicit state, queued, running, done, failed or cancelled, and a table of the moves allowed between them. A cancel that arrives after done is then an error, not a silent overwrite.",
-      short: "First I ask whether anything else calls the endpoint, and whether a closed tab should stop the work or save the answer. Then, in small steps with tests: return text/event-stream and send each piece as a data line, then a done event. When the client hangs up, I cancel the task running the model call, so we stop paying for unread tokens. Each job gets explicit states and a table of allowed moves.",
-      points: ["**Ask two things.** Does anything else call this endpoint, and should a closed tab stop the work or save the answer?", "**Stream it.** Return `text/event-stream`, send each piece as a `data:` line as it arrives, then a done event.", "**Cancel on hang-up.** Watch the connection, and cancel the model call's task so it stops at its next await.", "**Job states.** Queued, running, done, failed and cancelled, with a table of allowed moves, so a late cancel raises an error.", "**Small steps.** Change one thing at a time, run the tests after each, and check the proxy does not buffer."],
-      basis: "know",
-      next: [
-        { q: "How does the server notice that the user left?", a: "The connection closes, so a read on it returns nothing, or the next write fails. In the example, a second task waits on a read and wins the race when the client hangs up. In Starlette and FastAPI you can also ask `await request.is_disconnected()` [[st_req]]." },
-        { q: "Why a table of allowed moves instead of a plain status string?", a: "A bug then shows up as an error at the moment it happens, such as a job moved from done back to running. The table also documents the states, and the same check can guard the database update." },
-        { q: "Now the product manager wants the answer to keep going after the tab closes, so users can come back to it. What changes?", a: "The work moves to a background job that saves its text as it goes. The stream only reads that saved text, so closing the tab no longer cancels anything, and a cancel button sends an explicit cancel. A reopened tab fetches what is saved and streams the rest." }
-      ],
-      s: "elicit fa_sse st_req py_asyncio mdn_sse"
-    },
-    {
       id: "d-docs", group: "design", imp: "less",
       title: "Document Q and A at scale, with large uploads",
       why: "4 questions in our count, each with a different twist: large uploads, mixed document types, an asynchronous service at OpenAI, and a RAG design [[aced_ai openai_app ph_harvey]].",
@@ -224,25 +178,37 @@
       id: "d-cost", group: "design", imp: "more",
       title: "Cost and latency: time to first token, caching, batching, a smaller model, and checks under load",
       why: "In 14 questions of our count [[bank]]. Infosys asked how to cut token latency under high load [[infosys_rag]], and Handshake how you trade latency against accuracy when you pick a model [[handshake]]. Lendistry's posting names model routing, caching and token budgets [[depth]].",
+      table: { head: ["Lever", "Effect", "Price"], rows: [
+          ["Do not call the model", "Known cases go through a rule: free and instant", "You keep the rules up to date"],
+          ["A smaller model for easy cases", "Often many times cheaper, and faster", "You need a way to tell easy from hard"],
+          ["A shorter prompt", "Less cost, less delay", "Too short, and the answer gets worse"],
+          ["Keep the fixed start in the cache", "Reading it costs a tenth or less", "Only helps with frequent calls"],
+          ["Run it overnight as a batch", "Half price", "Nobody can wait for it"],
+          ["Show the answer word by word", "It feels faster", "You can't check it before they read it"]
+        ] },
       what: "Cost is tokens times price. Latency is mostly the time to the first token plus the time to write the rest. Measure both for every request, at p50 and p95, then pull the levers that help most.",
-      terms: ["prompt-caching", "model-routing", "message-batches", "latency-and-throughput", "tpm-quota"],
-      see: "design#t-modelcost design#t-cache",
+      terms: ["prompt-caching", "model-routing", "message-batches", "latency-and-throughput", "tpm-quota", "llm-token"],
+      see: "design#t-cache",
       ex: {
         label: "What caching saves, and what running checks side by side saves (tested with python3 -I)",
         code: "# Made-up traffic. Claude Sonnet 5.6 list prices, per million tokens, read 2026-12-23:\n# input $2, 5-minute cache write $2.50, cache hit $0.10, output $10.\nIN, WRITE, HIT, OUT, M = 2.00, 2.50, 0.10, 10.00, 1_000_000\nrequests, fixed, per_user, answer = 50_000, 6_000, 1_000, 300      # tokens per request\n\nno_cache = requests * (fixed + per_user) / M * IN + requests * answer / M * OUT\nwrites = 24 * 60 // 5                     # worst case: the cache is rewritten every 5 minutes\ncached = (requests * fixed / M * HIT + requests * per_user / M * IN\n          + requests * answer / M * OUT + writes * fixed / M * WRITE)\nprint(round(no_cache, 2), round(cached, 2))   # 850.0 284.32  (dollars a day)\n\n# Time to first token, in milliseconds (made up): checks in a row, then in parallel\nauth, retrieve, input_check, model_first_token = 50, 250, 300, 700\nprint(auth + retrieve + input_check + model_first_token)        # 1300\nprint(auth + max(retrieve, input_check) + model_first_token)    # 1050",
         note: "Made-up traffic with real list prices. Caching the 6,000 fixed tokens cuts the daily bill from $850 to about $284, even if the cache is rewritten every 5 minutes. Running the input check at the same time as retrieval cuts 250 ms from the time to first token."
       },
       more: [
-        "Prices on 2026-12-23, per million tokens, from Claude's pricing page: Sonnet 5.6 input $2, cache hits $0.10, output $10. Haiku 5.5 input $0.10 and output $0.50 for prompts up to 100,000 tokens. Batch requests cost half [[c_pricing]] [[c_models]].",
+        "**First find out where the money goes:** many cheap calls, or a few very long ones? Get it right with a good model first. Then change one thing at a time, and run the test set after each step.",
+        "Prices on 2026-12-23, per million tokens, from Claude's pricing page: Sonnet 5.6 input $2, cache hits $0.10, output $10. Haiku 5.5 input $0.10 and output $0.50 for prompts up to 100,000 tokens, and $0.50 and $2.50 for longer ones. So the small model is about 20 times cheaper for short prompts, and 4 times cheaper for long ones. Batch requests cost half [[c_pricing]] [[c_models]].",
         "OpenAI's latency guide lists seven principles: process tokens faster, generate fewer tokens, use fewer input tokens, make fewer requests, parallelize, make users wait less, and don't default to an LLM [[o_latency]].",
         "Checks under load: a check that reads the output before it is shown must buffer enough text to judge it, and a check before an action such as a refund must finish first [[o_latency]]. Run input checks in parallel with retrieval, on a small fast model.",
-        "Claude's latency page: choose the fastest model that does the job, stream the answer, and keep `max_tokens` to what you need, because it cuts the reply off at that limit [[c_latency]]."
+        "Claude's latency page: choose the fastest model that does the job, stream the answer, and keep `max_tokens` to what you need, because it cuts the reply off at that limit [[c_latency]].",
+        "**A monthly bill, worked out.** 30,000 questions with 6,000 tokens in and 400 out cost $360 plus $120, so $480, at $2 in and $10 out per million tokens. With 4,000 of the 6,000 tokens read from the cache it is about $252. With half of the questions on a small model, about $135. If each question also needs 3,000 thinking tokens, the first bill is $1,380, because thinking counts as output, and output costs five times as much as input here [[claude_think]]. So ask for short answers, and test a lower effort setting.",
+        "**The cache in numbers (Claude, December 2026).** It keeps an exact start of the prompt, in the order tools, system prompt, messages. A change before the point that you mark as its end misses the cache. It stays for 5 minutes, and each use renews it, so it helps only with frequent calls. Writing it costs 1.25 times the input price, and reading it a tenth or less. A one-hour version exists, and writing that costs twice the input price. [[c_cache]]"
       ],
       breaks: [
         "Quoting prices from memory. They change every few months.",
         "Measuring only the average latency. Users feel the p95.",
         "A prompt whose first lines change per user, so the cache never hits. The fixed part must come first.",
-        "Dropping the safety check under load to save time."
+        "Dropping the safety check under load to save time.",
+        "\"We use the best model for everything\", or \"we train our own\" for a task that a prompt can do. And changing the model without running the test set."
       ],
       checks: [
         "Log input tokens, cached tokens, output tokens, the model and the time to first token for every request.",
@@ -254,11 +220,14 @@
       short: "I measure first: tokens, cached tokens, the model, time to first token and total time, at p50 and p95. Then the levers, cheapest first: cache the long fixed part of the prompt, cap the output, send easy requests to a smaller model, and batch work that can wait. The safety checks stay but get cheaper: a small model runs the input check alongside retrieval. Under load I queue requests, never skip checks.",
       points: ["**Measure first.** Log tokens, cached tokens, model, time to first token and total time per request, at p50 and p95.", "**Cache the fixed part.** Put instructions and tool definitions first and cache them; cached input does not count toward Claude's input token rate limit.", "**Smaller and later.** Cap the output, route easy requests to a smaller model, and move work that can wait to the batch API.", "**Cheaper checks.** Run the input check on a small model at the same time as retrieval, not before it.", "**Never skip.** A check before an action such as a refund still finishes first, and under load requests queue."],
       basis: "know",
+      own: "one time you made something cheaper or faster, with both numbers.",
       next: [
         { q: "What is time to first token, and why does it matter more than total time?", a: "The time until the first piece of the answer appears. With streaming, users judge speed by it, so a 1-second first token and a 6-second answer feel faster than a 4-second wait for all of it [[o_latency]]." },
         { q: "Why is p95 better than the average?", a: "The average hides the slow requests. p95 is the time that 95 of 100 requests beat, so it shows what the unlucky users get." },
         { q: "How would you batch requests for one GPU that you run yourself?", a: "Collect requests for a few milliseconds or until the batch is full, run them together, and return each result to its waiting caller. Tune the wait against latency. This is a model-team question more than a product one." },
-        { q: "How do you measure efficiency on GPUs you run yourself?", a: "For speed, time to first token and the time between tokens; for throughput, output tokens per second for the whole system [[nv_bench]]. Compare both with the cost per successful task. Raise the number of requests in flight until total tokens per second stops growing: past that point, extra requests mostly wait in a queue and each one takes longer [[nv_bench]]." }
+        { q: "How do you measure efficiency on GPUs you run yourself?", a: "For speed, time to first token and the time between tokens; for throughput, output tokens per second for the whole system [[nv_bench]]. Compare both with the cost per successful task. Raise the number of requests in flight until total tokens per second stops growing: past that point, extra requests mostly wait in a queue and each one takes longer [[nv_bench]]." },
+        { q: "The cost per request suddenly jumps, and the answers are fine. What do you check?", a: "What changed that day: the prompt, the model, or the traffic. Then the logged numbers: input tokens, cached tokens, output tokens, calls for each task. Cached tokens at zero mean that the start of the prompt changes, for example a time in the first line. More output can be thinking tokens. More calls for each task point to retries or a loop. Then I look at which customer or which run it is, and set a daily limit for each. The worst bills come from a loop that nobody noticed." },
+        { q: "The document has 900 pages. Do you send it all?", a: "Not with each question. I search in it first, or send the chapter that is needed with a short summary of the rest." }
       ],
       s: "c_pricing c_models o_latency c_latency c_rl infosys_rag nv_bench"
     },
@@ -291,7 +260,7 @@
       ],
       q: "Your support agent has launched. What would you put on its dashboard?",
       a: "Four rows of numbers. The first is health: the error rate, rate-limit errors from the provider, p95 time to first token and total time, and the error rate of each tool. Those page someone when they break.\n\nThe second is quality, which is harder, because live chats have no stored right answer. I would track the share of chats resolved without a person, hand-offs, repeat contacts within a week, and thumbs down. Every day a sample of conversations is scored by our judge, which we checked against people, and the score is compared with last week's.\n\nThe third is cost: tokens and cost per resolved chat, and the cache hit rate, because a prompt change can quietly break caching and double the bill. The fourth is safety: refusals, hits on the injection screen, and any personal data found in the logs.\n\nUnder the dashboard sits a trace of every request, with personal data masked. Every number can be split by prompt version and model, so after a release I can see at once what changed. And someone reads twenty real conversations a week.",
-      short: "Four rows. Health is errors, rate-limit errors, p95 time to first token and tool errors, and quality is the share of chats resolved without a person, hand-offs, thumbs down and a daily judge score. Cost is cost per resolved chat and the cache hit rate, and safety is refusals, injection screen hits and personal data in logs. Under it sits a masked trace of every request, and every number splits by prompt version and model.",
+      short: "I'd start with one number: the share of chats solved without a person. Next to it I'd put repeat contacts, so a chat that people just gave up on doesn't count as solved. Then errors and the time to the first word, the cost per solved chat, and personal data found in the logs. I'd split it all by prompt version and model, because that's what usually changed. And I'd read twenty chats every week.",
       points: ["**Health.** Errors, rate-limit errors, p95 time to first token and tool error rates, which page someone when they break.", "**Quality.** Share of chats resolved without a person, hand-offs, repeat contacts, thumbs down, and a daily judge score against last week.", "**Cost.** Tokens and cost per resolved chat, and the cache hit rate, since a prompt change can break caching.", "**Safety.** Refusals, hits on the injection screen, and any personal data found in the logs.", "**Traces and reading.** A masked trace per request, numbers split by prompt version and model, and 20 chats read weekly."],
       basis: "know",
       next: [
@@ -409,7 +378,7 @@
         "For more creative output today, change the prompt (ask for several distinct options, give a style, show a varied example) more than the sampling settings."
       ],
       breaks: [
-        "\"Temperature 0 makes it correct.\" It makes it repeatable, not right.",
+        "\"Temperature 0 makes it correct.\" It makes it more repeatable, not right. Even at 0, the same input can give another answer.",
         "Setting temperature and top_p together on an API that rejects it.",
         "Saying top-k and top-p are the same thing."
       ],
@@ -488,7 +457,7 @@
         "The formula from the 2017 paper: attention(Q, K, V) = softmax(Q K^T / sqrt(d_k)) V. Each token's query is compared with every token's key, the scores become weights, and the output is a weighted mix of the values [[attention]].",
         "Why divide by sqrt(d_k): with long vectors the dot products get large, which pushes softmax into regions with tiny gradients [[attention]].",
         "Multi-head attention runs several of these side by side with their own learned projections, so each head can attend to a different kind of relation [[attention]].",
-        "A model that generates text uses a causal mask, so a token can look only at earlier tokens, as in the example [[attention]]."
+        "A model that generates text uses a causal mask, so a token can look only at itself and at earlier tokens, as in the example [[attention]]."
       ],
       breaks: [
         "Saying a transformer \"understands\" text. Say what it computes.",
@@ -615,9 +584,9 @@
       ],
       q: "Have you heard of GRPO, or DPO? How do they relate to RLHF?",
       a: "Yes, at the level of the idea. RLHF is the classic recipe: people rank several answers, a reward model learns to predict their rankings, and then reinforcement learning tunes the language model to get high rewards while staying close to where it started. InstructGPT is the well-known example.\n\nDPO, direct preference optimization, removes two moving parts. It skips the separate reward model and the reinforcement learning loop, and tunes the model directly on pairs of a preferred and a rejected answer, which is simpler to run.\n\nGRPO comes from the DeepSeekMath paper. It is a reinforcement learning method that drops the separate value model. Instead, it samples a group of answers to the same question and scores each one against the group's average reward. That saves memory, and the paper used it to improve math reasoning.\n\nIf I have not trained models this way myself, I would say so plainly. In product work I adapt models with prompts, retrieval and evals, and I would be honest about that boundary.",
-      short: "Yes, at the level of the idea: RLHF trains a reward model on people's rankings, then tunes the model with reinforcement learning to score well. DPO skips the reward model and the reinforcement learning, tuning directly on pairs of preferred and rejected answers. GRPO, a reinforcement learning method from DeepSeekMath, drops the value model and scores each answer against its group's average reward. If I have not trained models this way, I say so.",
+      short: "All three tune a model after its first training. RLHF trains a reward model on people's rankings, then uses reinforcement learning to score well on it. DPO skips both and learns directly from pairs of preferred and rejected answers. GRPO is still reinforcement learning, but it drops the value model and compares each answer with the average of its group. I know them [from reading, or from the project where you used one].",
       points: ["**RLHF.** People rank answers, a reward model learns the rankings, then reinforcement learning tunes the model, as in InstructGPT.", "**DPO.** No separate reward model or reinforcement learning loop; it tunes on preferred and rejected answer pairs.", "**GRPO.** A reinforcement learning method from DeepSeekMath: no value model, and each answer is scored against its group's average reward.", "**Where it fits.** These are training methods; product work adapts models with prompts, retrieval and evals.", "**Be honest.** Say \"I know the idea, not the derivation\" if you have not trained models this way."],
-      basis: "bridge",
+      basis: "know",
       next: [
         { q: "Explain LoRA from first principles.", a: "A weight matrix W0 of size d by k is frozen. The change is learned as B times A, with B of size d by r and A of size r by k, and r small. You train about r(d + k) numbers instead of d times k [[lora]]." },
         { q: "Why does quantization make inference cheaper?", a: "Fewer bits per weight means less memory, so the model fits on fewer or smaller GPUs: about 8 GB instead of 16 GB for an 8-billion-parameter model at 8 bits [[hf_quant]]. The cost is some loss of accuracy, which you measure on your own test set." }

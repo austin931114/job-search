@@ -16,7 +16,7 @@ window.CARD["vultr-technical-program-manager-dc-architecture"] = {
  "risk": "the posting's first ideal-candidate line asks for a background in data center architecture and program management, and you have no data center design work; the role sits beside the Director, Data Center Architecture, who will test whether you understand the designs well enough to schedule them.",
  "first": [
   "rounds-pm",
-  "pm-intake",
+  "pm-people",
   "dc-data"
  ],
  "short": [
@@ -104,7 +104,7 @@ window.CARD["vultr-technical-program-manager-dc-architecture"] = {
    "ids": [
     "pm-people"
    ],
-   "why": "status to Construction, Infrastructure & Operations, Procurement and leaders."
+   "why": "status to Construction, Infrastructure & Operations, Procurement and leaders; intake and a prioritized queue for a pooled team of architects, the posting's bar."
   },
   {
    "tier": "more",
@@ -117,7 +117,6 @@ window.CARD["vultr-technical-program-manager-dc-architecture"] = {
   {
    "tier": "more",
    "ids": [
-    "dc-basics",
     "dc-capacity"
    ],
    "why": "the vocabulary, MW and rack density."
@@ -161,22 +160,14 @@ window.CARD["vultr-technical-program-manager-dc-architecture"] = {
    "why": "what goes into a GPU cluster build and its BOM: power and cooling first, then GPUs, fabric and storage."
   },
   {
-   "tier": "more",
-   "ids": [
-    "pm-intake"
-   ],
-   "why": "intake and a prioritized queue for a pooled team of architects, the posting's bar."
-  },
-  {
    "tier": "less",
    "ids": [
     "vendors",
     "dc-supply",
     "hw",
     "changes",
-    "delay",
-    "capex",
-    "dc-forecast"
+    "pm-budget",
+    "ship-data"
    ],
    "why": "."
   },
@@ -191,9 +182,7 @@ window.CARD["vultr-technical-program-manager-dc-architecture"] = {
     "why",
     "recruiter",
     "questions",
-    "hire-pay",
-    "offer",
-    "hire-fit"
+    "hire-pay"
    ],
    "why": "."
   },

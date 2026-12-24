@@ -113,14 +113,7 @@ window.CARD["dune-solutions-engineer"] = {
    "ids": [
     "warehouse"
    ],
-   "why": "why a query is slow or costly in Snowflake or BigQuery, where datashares land; the same thinking as Dune's partition filters."
-  },
-  {
-   "tier": "more",
-   "ids": [
-    "snowflake-more"
-   ],
-   "why": "how a customer receives Dune's tables by share in Snowflake, BigQuery or Databricks, or as files, and what to check when a share is stale or missing rows."
+   "why": "why a query is slow or costly in Snowflake or BigQuery, where datashares land; the same thinking as Dune's partition filters; how a customer receives Dune's tables by share in Snowflake, BigQuery or Databricks, or as files, and what to check when a share is stale or missing rows."
   },
   {
    "tier": "more",
@@ -139,7 +132,7 @@ window.CARD["dune-solutions-engineer"] = {
   {
    "tier": "more",
    "ids": [
-    "onboarding"
+    "tam-account"
    ],
    "why": "getting customers from contract to production is half the job."
   },
@@ -160,9 +153,9 @@ window.CARD["dune-solutions-engineer"] = {
   {
    "tier": "more",
    "ids": [
-    "demo"
+    "discovery"
    ],
-   "why": "queries, dashboards and demos that prove a use case."
+   "why": "queries, dashboards and demos that prove a use case; the first call with an institution."
   },
   {
    "tier": "more",
@@ -174,7 +167,7 @@ window.CARD["dune-solutions-engineer"] = {
   {
    "tier": "more",
    "ids": [
-    "writing"
+    "reply"
    ],
    "why": "clear writing is a must-have, coverage statements and long-form guides are duties, and its longer text now covers help articles, runbooks and READMEs."
   },
@@ -190,19 +183,12 @@ window.CARD["dune-solutions-engineer"] = {
    "ids": [
     "ai-tools"
    ],
-   "why": "fluent AI tool use is a must-have, and the GTM team is AI first."
+   "why": "fluent AI tool use is a must-have, and the GTM team is AI first; the posting asks you to build AI tools the GTM team uses, and Dune Agent writes DuneSQL that you will check."
   },
   {
    "tier": "more",
    "ids": [
-    "aidata"
-   ],
-   "why": "the posting asks you to build AI tools the GTM team uses, and Dune Agent writes DuneSQL that you will check."
-  },
-  {
-   "tier": "more",
-   "ids": [
-    "advise"
+    "angry"
    ],
    "why": "feedback to Product as clear, prioritized themes, which the posting names, and a customer request beyond what a trial covers."
   },
@@ -244,13 +230,6 @@ window.CARD["dune-solutions-engineer"] = {
   {
    "tier": "less",
    "ids": [
-    "discovery"
-   ],
-   "why": "the first call with an institution."
-  },
-  {
-   "tier": "less",
-   "ids": [
     "ind-saas"
    ],
    "why": "it does not name Dune, but it explains credit and usage prices, which Dune brought to its self-serve plans in Feb 2026, and what a buyer's security and legal teams ask before signing; the posting names neither, and there are no reports either way."
@@ -258,7 +237,7 @@ window.CARD["dune-solutions-engineer"] = {
   {
    "tier": "less",
    "ids": [
-    "hire-intro"
+    "recruiter"
    ],
    "why": "for the screening call that opens one of the two reports with steps, and for the intro call."
   },

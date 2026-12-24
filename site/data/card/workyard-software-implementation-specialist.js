@@ -110,14 +110,14 @@ window.CARD["workyard-software-implementation-specialist"] = {
    "ids": [
     "reply"
    ],
-   "why": "you are the main contact for support questions, and you pass faults on to engineering."
+   "why": "you are the main contact for support questions, and you pass faults on to engineering; improving the self-service content is a duty; read \"Documentation people use: help articles, runbooks and READMEs\"."
   },
   {
    "tier": "more",
    "ids": [
-    "onboarding"
+    "tam-account"
    ],
-   "why": "the stages after the sale, and what to do when a new customer goes quiet."
+   "why": "the stages after the sale, and what to do when a new customer goes quiet; handling many tasks at once is required; read \"Many accounts at once: where your week goes\" and \"The presentation round: a mock review, onboarding or demo\"."
   },
   {
    "tier": "more",
@@ -131,7 +131,7 @@ window.CARD["workyard-software-implementation-specialist"] = {
    "ids": [
     "discovery"
    ],
-   "why": "understanding a customer's process starts with the questions at kickoff."
+   "why": "understanding a customer's process starts with the questions at kickoff; a walkthrough of a product could be the exercise [inferred]; no reports either way."
   },
   {
    "tier": "more",
@@ -139,21 +139,14 @@ window.CARD["workyard-software-implementation-specialist"] = {
     "angry",
     "roleplay"
    ],
-   "why": "patience with hard cases or customers is required, and a mock call is possible [inferred]."
+   "why": "patience with hard cases or customers is required, and a mock call is possible [inferred]; feedback to the product team is a duty, and an out-of-scope request is a reported question elsewhere."
   },
   {
    "tier": "more",
    "ids": [
-    "writing"
+    "explain"
    ],
-   "why": "improving the self-service content is a duty; read \"Documentation people use: help articles, runbooks and READMEs\"."
-  },
-  {
-   "tier": "more",
-   "ids": [
-    "training"
-   ],
-   "why": "the office gets a walkthrough of approvals, payroll and reports during onboarding."
+   "why": "the office gets a walkthrough of approvals, payroll and reports during onboarding; excellent communication is required."
   },
   {
    "tier": "more",
@@ -180,20 +173,6 @@ window.CARD["workyard-software-implementation-specialist"] = {
   {
    "tier": "more",
    "ids": [
-    "advise"
-   ],
-   "why": "feedback to the product team is a duty, and an out-of-scope request is a reported question elsewhere."
-  },
-  {
-   "tier": "more",
-   "ids": [
-    "tam-account"
-   ],
-   "why": "handling many tasks at once is required; read \"Many accounts at once: where your week goes\" and \"The presentation round: a mock review, onboarding or demo\"."
-  },
-  {
-   "tier": "more",
-   "ids": [
     "mobile"
    ],
    "why": "crews use the product on their phones, and the help center has whole articles on battery and location."
@@ -215,13 +194,6 @@ window.CARD["workyard-software-implementation-specialist"] = {
   {
    "tier": "more",
    "ids": [
-    "explain"
-   ],
-   "why": "excellent communication is required."
-  },
-  {
-   "tier": "more",
-   "ids": [
     "recruiter",
     "why"
    ],
@@ -230,7 +202,6 @@ window.CARD["workyard-software-implementation-specialist"] = {
   {
    "tier": "more",
    "ids": [
-    "hire-manager",
     "stories"
    ],
    "why": "patience, several tasks at once and a changing pace are all shown through stories."
@@ -270,13 +241,6 @@ window.CARD["workyard-software-implementation-specialist"] = {
     "ai-tools"
    ],
    "why": "a sister posting says Claude is used across the business; this one asks only for an appetite for new technology."
-  },
-  {
-   "tier": "less",
-   "ids": [
-    "demo"
-   ],
-   "why": "a walkthrough of a product could be the exercise [inferred]; no reports either way."
   },
   {
    "tier": "less",

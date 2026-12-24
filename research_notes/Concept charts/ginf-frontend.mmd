@@ -1,0 +1,12 @@
+sequenceDiagram
+  accTitle: How a streamed AI answer gets to the page
+  accDescr: The page posts the question to a small backend, which holds the model key and calls the model. The answer comes back in pieces, and the page adds each piece as it arrives.
+  participant P as Page
+  participant B as Backend
+  participant M as Model
+  P->>B: POST /api/ask
+  Note over B: Key never goes to page
+  B->>M: Question and key
+  M-->>B: Pieces of text
+  B-->>P: Stream of pieces
+  P->>P: Buffer, show each event

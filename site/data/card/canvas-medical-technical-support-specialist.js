@@ -160,9 +160,9 @@ window.CARD["canvas-medical-technical-support-specialist"] = {
   {
    "tier": "more",
    "ids": [
-    "writing"
+    "reply"
    ],
-   "why": "escalations and knowledge base articles."
+   "why": "escalations and knowledge base articles; ranking 10 to 20 open issues by urgency, and updates on urgent clinical tickets."
   },
   {
    "tier": "more",
@@ -170,13 +170,6 @@ window.CARD["canvas-medical-technical-support-specialist"] = {
     "worktools"
    ],
    "why": "how to answer \"have you used Sentry or Elastic?\" honestly; the posting asks for familiarity with both."
-  },
-  {
-   "tier": "more",
-   "ids": [
-    "reply"
-   ],
-   "why": "ranking 10 to 20 open issues by urgency, and updates on urgent clinical tickets."
   },
   {
    "tier": "more",
@@ -218,7 +211,7 @@ window.CARD["canvas-medical-technical-support-specialist"] = {
    "ids": [
     "incident"
    ],
-   "why": "setting how bad a problem is, as Canvas's help center does on its Patient Safety Scale; no reports either way, and the posting names triage by urgency and impact, which \"First reply, updates and handover\" covers. Added on 2026-12-23 (review)."
+   "why": "setting how bad a problem is, as Canvas's help center does on its Patient Safety Scale; no reports either way, and the posting names triage by urgency and impact, which \"Write to a customer: first reply, updates, handover\" covers. Added on 2026-12-23 (review)."
   },
   {
    "tier": "less",

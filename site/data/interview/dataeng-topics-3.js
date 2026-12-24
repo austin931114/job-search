@@ -27,7 +27,9 @@
         { title: "Warehouse sizes and credits per hour (standard warehouses, first generation)", head: ["Size", "Credits per hour"], rows: [
           ["X-Small", "1"], ["Small", "2"], ["Medium", "4"], ["Large", "8"], ["X-Large", "16"]
         ] },
-        "Billing is per second, with a 60-second minimum each time a warehouse starts. Snowflake's own page says a larger warehouse is not necessarily faster for small, basic queries. [[sf_wh]]"
+        "Billing is per second, with a 60-second minimum each time a warehouse starts. Snowflake's own page says a larger warehouse is not necessarily faster for small, basic queries. [[sf_wh]]",
+        "The first place to look is Query History: it shows if the query waited in the queue or ran long. Only a long run needs the query profile. A separate warehouse also helps when queries wait. [[snowflake-ui-snowsight-activity snowflake-performance-query-warehouse-queue]]",
+        "The `bytes_spilled` columns in `account_usage.query_history` show which queries write to disk. In the query profile, `UNION` shows up as an extra aggregation, because it removes duplicates. `UNION ALL` skips that step. [[sf_profile snowflake-performance-query-warehouse-memory]]"
       ],
       breaks: [
         "Making the warehouse bigger before reading the profile.",
@@ -42,9 +44,10 @@
       ],
       next: [
         { q: "Explain clustering in Snowflake.", a: "Data is stored in the order it was loaded. A clustering key tells Snowflake to keep rows with similar key values in the same micro-partitions, and to recluster in the background, which costs credits. It pays off on multi-terabyte tables whose queries share a filter. [[sf_ckey]]" },
-        { q: "Would a bigger warehouse help?", a: "For spilling and big scans, yes: each size up doubles the credits per hour and the compute. For poor pruning, it only pays more to read the same data. For many users at once, use a multi-cluster warehouse. [[sf_wh]]" },
+        { q: "Queries are slow every morning. Do you take a bigger warehouse or a multi-cluster warehouse?", a: "First I find out whether they wait or run slowly. If many small queries wait in line at the busy hour, a multi-cluster warehouse adds clusters by itself. If one heavy query is slow, a larger size helps, mostly for spilling and big scans, and each step up doubles the credits per hour. For poor pruning, a larger size only pays more to read the same data. [[sf_wh]]" },
         { q: "Are there indexes in Snowflake?", a: "For ordinary tables, pruning on micro-partition metadata does that job, and clustering improves it. For selective lookups on a few values, the search optimization service helps, at extra storage and compute cost, on Enterprise edition. [[sf_sos]]" },
-        { q: "How do you keep the cost down?", a: "Find the queries with the most partitions scanned, fix their pruning, and size each warehouse for its own work. The topic Query speed and warehouse cost has more." }
+        { q: "How do you keep the cost down?", a: "Find the queries with the most partitions scanned, fix their pruning, and size each warehouse for its own work. The topic Query speed and warehouse cost has more." },
+        { q: "How does Snowflake store data, and how does it run a query?", a: "It has three layers. Storage keeps each table in micro-partitions, stored by column. Compute is the warehouses: each one is a cluster of its own, so a heavy load job does not slow the dashboards if each has its own warehouse. The cloud services layer plans the queries and keeps the metadata, so a warehouse reads only the micro-partitions that a filter needs." }
       ],
       s: "sf_micro sf_ckey sf_profile sf_wh sf_sos b_dd_snow b_gd_snowde b_gd_snowcons",
       terms: ["snowflake-micro-partition", "snowflake-clustering-key", "snowflake-virtual-warehouse", "snowflake-multi-cluster-warehouse"],
@@ -80,7 +83,8 @@
           "Ownership. The owner role has all privileges on the object, and ownership cannot be revoked, only moved to another role with GRANT OWNERSHIP. [[sf_acl]] [[sf_grantown]]",
           "A future grant. Revoking it keeps the rights already given on existing tables, and while it stands, every table created later gets the right, including one rebuilt with CREATE OR REPLACE. Revoke both. [[sf_revoke]] [[sf_grantpriv]]",
           "Drill: an analyst still reads `fct_orders` after `REVOKE SELECT ... FROM ROLE analyst_ro`. Run `SHOW GRANTS ON TABLE sales.mart.fct_orders` and `SHOW GRANTS TO USER` for the analyst, and name the path before you remove it. The practice question on the same case has an answer."
-        ] }
+        ] },
+        "**Lists inside JSON.** `FLATTEN` turns a VARIANT, OBJECT or ARRAY into rows. It drops rows with an empty list unless you set `OUTER => TRUE`."
       ],
       breaks: [
         "Reading a stream with SELECT and expecting the offset to move.",
@@ -99,58 +103,12 @@
         { q: "What happens if nobody reads a stream for weeks?", a: "It goes stale once its offset is older than the table's retention period. Snowflake extends retention for an unread stream, up to 14 days by default; after that the stream must be recreated and the gap reloaded. [[sf_streams]]" },
         { q: "How does Snowpipe avoid loading a file twice?", a: "It keeps load metadata on each file's path and name for 14 days and skips files it has loaded. A file staged again after that can load twice, so the target still needs a dedupe key. [[sf_pipe]]" },
         { q: "Who pays for a share?", a: "The provider pays for storage, and for any reader accounts it creates. The consumer pays only for the compute it uses to query. [[sf_share]]" },
-        { q: "Merge live point of sale sales with history?", a: "Stream the sales in with Snowpipe Streaming or the Kafka connector, keep history in a clustered table, and merge with a stream and a task, or define a dynamic table over both with a target lag. [[sf_dt]] The topic **Keep the history of a changing row: the daily type 2 load** shows the order of loads that keeps a star schema fresh within minutes." }
+        { q: "Merge live point of sale sales with history?", a: "Stream the sales in with Snowpipe Streaming or the Kafka connector, keep history in a clustered table, and merge with a stream and a task, or define a dynamic table over both with a target lag. [[sf_dt]] The topic **Keep the history of a changing row: the daily type 2 load** shows the order of loads that keeps a star schema fresh within minutes." },
+        { q: "Someone dropped a production table an hour ago. What do you do?", a: "Run `UNDROP TABLE`. It works within the Time Travel period, 1 day by default. If somebody already made a new table with the same name, rename that one first. After that, only Snowflake can help, for 7 days of Fail-safe." },
+        { q: "`COPY INTO` or Snowpipe?", a: "`COPY INTO` loads a batch on your own warehouse, and each statement is one transaction. Snowpipe loads files as they land, on compute that Snowflake provides. Use COPY for a nightly load, and Snowpipe when files come all day." }
       ],
       s: "sf_streams sf_tasks sf_atbefore sf_tt sf_pipe sf_clone sf_clonestore sf_share sf_autofill sf_autofillcost sf_dt sf_spstream sf_kafka4 sf_kafka sf_revoke sf_showgrants sf_acl sf_secroles sf_grantpriv sf_grantown b_gd_accenture b_gd_snowcons b_dd_snow b_ph_amzn_sql",
       terms: ["snowflake-stream", "snowflake-task", "snowflake-time-travel", "snowpipe", "snowflake-zero-copy-clone", "snowflake-dynamic-table", "snowflake-load-metadata", "snowflake-access-control", "snowflake-future-grant"] },
-
-    { id: "dbtinc", group: "tools", imp: "more", title: "dbt incremental models in depth",
-      why: "6 of our 8 saved data engineer postings name dbt. Two interviews asked what an incremental model is or whether you have used one [[b_gd_paperless b_gd_tala]], and a consultancy asked about problems with Data Factory, Snowflake and dbt [[b_gd_das42]].",
-      what: "The follow-ups after the basics: which strategy each warehouse supports, how to catch late rows without scanning the whole target, what a schema change does, and when to run a full refresh. The topic Incremental models covers the basics.",
-      q: "Tell me about a dbt incremental model you would build for a large events table.",
-      a: "Events arrive all day, and the table is far too large to rebuild on every run, so I make it incremental. On the first run, dbt builds the whole table. After that, is_incremental is true, as long as the table exists, the model is set to incremental and nobody passed full refresh. Then my filter selects only events newer than the latest one already loaded, minus a lookback of three days, so late events are picked up. The lookback brings some rows back a second time, so I set a unique key, the event id, and use the merge strategy on Snowflake, so those rows are updated, not duplicated. Without a unique key, most adapters only append. To keep the merge cheap, I add incremental predicates, so the merge scans only the last week of the target, not years of it. For new columns, I set on schema change to append new columns, and I remember that it does not fill old rows; that takes a full refresh or a targeted backfill. Last, I test the key for uniqueness and nulls, because a bad key can make the merge fail or duplicate rows.",
-      short: "After the first full build, the filter takes only events newer than the latest loaded, minus a three day lookback for late events. The lookback repeats rows, so I set the event id as the unique key and use merge on Snowflake, with incremental predicates so the merge scans only the last week of the target. I set `append_new_columns` for new columns and test the key for uniqueness and nulls.",
-      points: ["**Incremental filter.** Take events newer than the latest loaded, minus a three day lookback for late rows.", "**Unique key and merge.** The event id key with merge updates repeats instead of duplicating them.", "**Cheaper merges.** Incremental predicates limit the merge to the last week of the target.", "**Schema changes.** `append_new_columns` adds columns but never fills old rows; that needs a full refresh or backfill.", "**Test the key.** Unique and not null, because a bad key can fail the merge or duplicate rows."],
-      basis: "know",
-      more: [
-        { title: "The model (checked against the docs, not run)", code: "{{ config(\n    materialized = 'incremental',\n    unique_key = 'event_id',\n    incremental_strategy = 'merge',\n    on_schema_change = 'append_new_columns',\n    incremental_predicates = [\n      \"DBT_INTERNAL_DEST.event_date >= dateadd(day, -7, current_date)\"\n    ]\n) }}\n\nselect event_id, user_id, event_type, event_ts, to_date(event_ts) as event_date\nfrom {{ ref('stg_events') }}\n{% if is_incremental() %}\n  where event_ts >= (select dateadd(day, -3, max(event_ts)) from {{ this }})\n{% endif %}", note: "`>=` with a 3-day lookback picks up late rows. The unique key makes the repeats harmless. The predicate limits how much of the target the merge reads. [[dbt_inc]] [[dbt_strat]]" },
-        { title: "The strategies each adapter supports", head: ["Adapter", "Supports", "Missing"], rows: [
-          ["Snowflake, Databricks", "append, merge, delete+insert, insert_overwrite, microbatch", "None"],
-          ["Postgres, Redshift", "append, merge, delete+insert, microbatch", "insert_overwrite"],
-          ["BigQuery", "merge, insert_overwrite, microbatch", "append, delete+insert"],
-          ["Spark", "append, merge, insert_overwrite, microbatch", "delete+insert"]
-        ] },
-        "From dbt's page on incremental strategy. [[dbt_strat]]",
-        { title: "on_schema_change, when a column is added or removed", head: ["Value", "What happens"], rows: [
-          ["ignore (the default)", "Nothing; new columns are not added"],
-          ["fail", "The run stops with an error"],
-          ["append_new_columns", "New columns are added, none removed"],
-          ["sync_all_columns", "New columns are added, missing ones removed"]
-        ] },
-        "None of them fills the new column for old rows. `dbt run --full-refresh` drops and rebuilds the table, and a model's `full_refresh` config overrides the flag, which protects a huge table from an accidental rebuild. [[dbt_inc]]"
-      ],
-      breaks: [
-        "A filter with `>` and no lookback, which loses rows that arrive late or share the latest timestamp.",
-        "No unique key with a lookback, so repeats pile up.",
-        "A unique key with nulls, which makes duplicates.",
-        "Expecting a new column to be filled for old rows after `append_new_columns`."
-      ],
-      checks: [
-        "**is_incremental()**: true when the table exists, the model is incremental, and no full refresh was asked for.",
-        "**unique_key**: the column or columns that name one row. They must not be null.",
-        "**incremental_predicates**: extra filters on the target, so the merge reads less of it.",
-        "**microbatch**: a strategy that processes the data in time batches.",
-        "**Azure Data Factory**: Microsoft's cloud service that moves and transforms data with pipelines of activities. Microsoft calls Data Factory in Microsoft Fabric its next generation. [[adf_intro]]"
-      ],
-      next: [
-        { q: "merge or delete+insert?", a: "merge updates matching rows and inserts the rest, by key. delete+insert removes the matching keys and inserts the new rows, which can be faster when whole periods change. Both depend on a correct key. [[dbt_strat]]" },
-        { q: "How do you rebuild one month without a full refresh?", a: "Pass the start and end dates as variables and use them in the incremental filter, or use the microbatch strategy, which processes the data in time batches. Run it as a backfill with its own limits." },
-        { q: "What problems have you hit with Data Factory, Snowflake and dbt?", a: "Tell one problem of your own as cause, fix, and the check that catches it, such as late rows lost by a `>` filter, or a merge that slowed until predicates were added. Name Data Factory's parts if you used it: pipelines group activities, a Copy activity moves data, linked services hold connections, triggers start runs. If not, say so, then map it: a pipeline is close to an Airflow DAG, an activity to a task. [[adf_intro]]" },
-        { q: "How do you test it?", a: "Unique and not null on the key, a unit test with given input rows and the expected output, and a row count compared with the source for recent days. [[dbt_unit]]" }
-      ],
-      s: "dbt_inc dbt_strat dbt_unit adf_intro b_gd_paperless b_gd_tala b_gd_das42",
-      terms: ["dbt-incremental-model", "dbt-unique-key", "dbt-incremental-strategy", "dbt-on-schema-change", "dbt-full-refresh"],
-      see: "bi#t-incremental bi#t-snapshots" },
 
     { id: "spark", group: "tools", imp: "more", title: "Spark: shuffles, skew, joins and AQE",
       why: "5 of our 8 saved data engineer postings name Spark, and 3 require it. Netflix asked about broadcast joins [[b_dd_nflx]], Uber about skew and partitions [[b_dd_uber]], and Amazon about join types [[b_lc_amzn]]. None of our 5 analytics engineer and BI postings names it, so it is Less important there.",
@@ -177,7 +135,10 @@
           "If that is not enough, salt the hot key: add a random number from 0 to N minus 1, aggregate by key and salt, then aggregate again by key. In a SQLite test of the two steps, a hot key of 8 rows went through 4 partial groups and gave the same total, 36 (tested)."
         ] },
         "**GROUP BY or a window?** GROUP BY returns one row per group. A window keeps every row and adds the group's value: 2 rows against 10 in our test (tested). In Spark both shuffle by the key. A window with no PARTITION BY moves all the data to one partition, and Spark logs a warning that says so. [[spark_window_src]]",
-        "**Why narrow is cheap**: in the paper that introduced Spark's RDDs, a narrow dependency means each parent partition feeds at most one child partition, so the steps run in a pipeline on one machine, and a lost partition is cheap to recompute. [[rdd_paper]] [[spark_rdd]]"
+        "**Why narrow is cheap**: in the paper that introduced Spark's RDDs, a narrow dependency means each parent partition feeds at most one child partition, so the steps run in a pipeline on one machine, and a lost partition is cheap to recompute. [[rdd_paper]] [[spark_rdd]]",
+        "**Where AQE does not help.** It splits skewed partitions only in joins. For a skewed group by, salt the key and aggregate twice.",
+        "**How many tasks when Spark reads files?** About one for each 128 MB, set by `spark.sql.files.maxPartitionBytes`.",
+        "**When to cache.** Each action may compute its input again from the source. Cache or persist a DataFrame that several actions use."
       ],
       breaks: [
         "Calling `collect()` on a big result, which pulls all of it to the driver.",
@@ -226,7 +187,9 @@
           "**Lag**: `records-lag-max` is the largest lag in records for any partition, from the consumer's current position. Growing lag means the consumers are slower than the producers. [[kafka_mon]]",
           "**Retention**: a topic keeps messages for 7 days by default (`retention.ms`), with no size limit (`retention.bytes` is -1), so Kafka is not the place to keep two years of data. [[kafka_topic]]",
           "**Schema Registry**: producers register each message schema, and the registry rejects a new version that breaks the compatibility rule, BACKWARD by default. The topic Data contracts and schema changes has the rules. [[sr_evo]]"
-        ]
+        ],
+        "**Do not lose a write.** `acks` is `all` by default, but `min.insync.replicas` is only 1, so one copy is enough. A common setup is 3 copies, `min.insync.replicas=2` and `acks=all`. With fewer than 2 copies in sync, the write fails with `NotEnoughReplicas` instead of being lost.",
+        "**Without a key,** the producer sends a batch to one partition, then picks another. **To keep only the latest value for each key,** set `cleanup.policy=compact`."
       ],
       breaks: [
         "Expecting order across partitions.",
@@ -247,7 +210,7 @@
         { q: "What does the replication factor do?", a: "It keeps copies of each partition on several brokers, commonly 3, so a broker can fail without losing data. [[kafka_intro]]" },
         { q: "What changed in Kafka 4?", a: "Kafka 4.0, in March 2025, runs without ZooKeeper: KRaft mode, where Kafka keeps its own cluster metadata, is the only mode. It made the new consumer group protocol, which rebalances on the brokers, generally available: opt in with `group.protocol=consumer`, as `classic` is the default. Since 4.2, production-ready share groups, or queues, let several consumers read one partition and acknowledge each record, so partitions no longer cap consumers; use them when per-key order does not matter. [[kafka_40]] [[kafka_42]] [[kafka_cons]] [[kafka_design]]" }
       ],
-      s: "kafka_intro kafka_design kafka_cons kafka_mon kafka_topic kafka_ops kafka_40 kafka_42 sr_evo b_aced_meta2 b_dd_uber b_gd_appfolio b_gd_google",
+      s: "kafka_intro kafka_design kafka_cons kafka_mon kafka_topic kafka_ops kafka_40 kafka_42 sr_evo b_aced_meta2 b_dd_uber b_gd_appfolio b_gd_google kafka-producer-configs",
       terms: ["kafka-partition", "kafka-consumer-group", "kafka-consumer-lag", "kafka-offset-commit", "exactly-once-semantics", "idempotent-producer"] },
 
     { id: "lakehouse", group: "tools", imp: "more", title: "Lakehouse, warehouse and the medallion layers",
@@ -275,7 +238,13 @@
           "**The definition**: Databricks describes the lakehouse as combining the benefits of data lakes and data warehouses, and Delta Lake as a storage layer with transactions and schema enforcement. [[dbx_lh]]",
           "**Snowflake and Iceberg**: Snowflake can keep Iceberg tables as Parquet in your own cloud storage, tracked by Snowflake's catalog or an outside one. [[sf_iceberg]]",
           "**OLTP and OLAP**: an app database (OLTP) handles many small reads and writes of single rows. An analytics store (OLAP) handles big scans and totals over many rows."
-        ]
+        ],
+        "**Delta commands to know.** `DESCRIBE HISTORY sales` lists the versions, `SELECT * FROM sales VERSION AS OF 40` reads an old one, `RESTORE TABLE sales TO VERSION AS OF 38` goes back, `OPTIMIZE sales` joins small files, and `VACUUM sales DRY RUN` lists the old files that would be deleted.",
+        "**When columns change.** A write fails when a type cannot be converted safely. An INSERT with a new column fails unless you allow it with `mergeSchema` or `WITH SCHEMA EVOLUTION`. A MERGE with `INSERT *` or `UPDATE SET *` ignores extra columns.",
+        "**Two Databricks names.** Unity Catalog holds the tables as catalog.schema.object, with access rights, lineage and audit logs. Auto Loader (`cloudFiles`) loads new files as they arrive, and remembers in a checkpoint which ones it has read.",
+        "**Parquet or Avro?** Parquet stores data by column, with the lowest and highest value of each part, so a query skips what it does not need. Avro stores data by row and suits messages, such as in Kafka. Schema Registry also takes Protobuf and JSON Schema.",
+        "**On Azure:** ADLS Gen2 is storage with real folders, so renaming one is a single step. You cannot switch it back to flat storage. Data Factory moves and transforms data. Synapse has the same engine, and Fabric Data Factory is the next version, on OneLake.",
+        "**Apache Iceberg** has time travel too, and columns can change. Its partitions are hidden: a query filters on the date, and Iceberg finds the right files by itself."
       ],
       breaks: [
         "Calling a folder of Parquet files a lakehouse, with no table format.",
@@ -290,12 +259,14 @@
         "**OLTP and OLAP**: systems built for many small writes, and for big reads."
       ],
       next: [
-        { q: "What is Delta Lake?", a: "An open storage layer on Parquet files that adds transactions and schema enforcement, so a failed write does not leave half a table, and data of the wrong shape is refused. Each commit to its transaction log makes a new table version, so you can read an older version (time travel). It is Databricks' default table format. The part Delta Lake on Databricks, in the topic Cloud data platforms, has the commands. [[dbx_lh dbx_delta dbx_hist]]" },
+        { q: "What is Delta Lake?", a: "An open storage layer on Parquet files that adds transactions and schema enforcement, so a failed write does not leave half a table, and data of the wrong shape is refused. Each commit to its transaction log makes a new table version, so you can read an older version (time travel). It is Databricks' default table format. [[dbx_lh dbx_delta dbx_hist]]" },
         { q: "Why keep bronze at all?", a: "To rebuild silver and gold when a rule was wrong, without asking the source again. It is also the record of what really arrived." },
         { q: "Where do the data quality checks go?", a: "Between bronze and silver for types, keys and allowed values. Between silver and gold for totals that must match." },
-        { q: "How do you partition these tables?", a: "The topic Partitioning, clustering and bucketing past 1 TB has the rules. In short: under 1 TB do not partition, and on Databricks prefer liquid clustering. [[dbx_part]]" }
+        { q: "How do you partition these tables?", a: "The topic Partitioning, clustering and bucketing past 1 TB has the rules. In short: under 1 TB do not partition, and on Databricks prefer liquid clustering. [[dbx_part]]" },
+        { q: "Time travel to a version that is 12 days old fails, but the history still lists it. Why?", a: "The history is kept for 30 days, but old data files only for 7 days by default, and VACUUM deletes them. On Databricks Runtime 18.0 and above, and from 12.2 LTS on Unity Catalog managed tables, older versions cannot be read even before VACUUM runs. To go back further, raise `delta.deletedFileRetentionDuration` before you need it." },
+        { q: "A table has 200,000 small files and reads slowly. What do you run?", a: "OPTIMIZE, which joins small files into larger ones. VACUUM only deletes old files and does not help here. On Unity Catalog managed tables, predictive optimization does it for you." }
       ],
-      s: "dbx_lh dbx_medal dbx_part sf_iceberg b_aced_list b_aced_amzn",
+      s: "dbx_lh dbx_medal dbx_part sf_iceberg b_aced_list b_aced_amzn databricks-clustering learn-data-lake-storage-namespace",
       terms: ["medallion-architecture", "delta-lake", "apache-iceberg", "data-lake", "data-warehouse", "oltp", "olap"] }
   ]);
 })();

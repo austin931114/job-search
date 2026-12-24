@@ -32,16 +32,13 @@ window.ROLES.push({
       "name": "Deployment basics and the three core questions",
       "tier": "more",
       "minutes": 155,
-      "guide": "sup-dep",
+      "guide": "sup-dep-scenarios",
       "guides": [
         "sup-dep-map",
-        "sup-dep-core",
         "sup-dep-lp",
         "sup-dep-incident",
         "sup-dep-basics",
-        "sup-dep-tools",
         "sup-dep-compare",
-        "sup-chd-release",
         "sup-chd-config"
       ]
     },
@@ -53,8 +50,6 @@ window.ROLES.push({
       "guide": "sup-dep-terraform",
       "guides": [
         "sup-dep-cfn",
-        "sup-chd-terraform",
-        "sup-chd-cfn",
         "sup-chd-cfn2"
       ]
     },
@@ -65,9 +60,7 @@ window.ROLES.push({
       "minutes": 45,
       "guide": "sup-dep-pipeline",
       "guides": [
-        "sup-dep-codedeploy",
-        "sup-dep-beanstalk",
-        "sup-chd-pipeline"
+        "sup-dep-codedeploy"
       ]
     },
     {
@@ -78,7 +71,6 @@ window.ROLES.push({
       "guide": "sup-dep-ecs",
       "guides": [
         "sup-dep-eks",
-        "sup-chd-ecs",
         "sup-chd-eks"
       ]
     },
@@ -87,17 +79,14 @@ window.ROLES.push({
       "name": "Docker",
       "tier": "more",
       "minutes": 25,
-      "guide": "dev-docker",
-      "guides": [
-        "sup-chd-docker"
-      ]
+      "interview": "devops"
     },
     {
       "id": "k8s",
       "name": "Kubernetes and Helm",
       "tier": "more",
       "minutes": 35,
-      "guide": "dev-k8s",
+      "guide": "sup-dep-eks",
       "guides": [
         "sup-chd-k8s"
       ]
@@ -110,9 +99,7 @@ window.ROLES.push({
       "guide": "sup-dep-lambda",
       "guides": [
         "sup-ch-lambda",
-        "sup-ch-apigw",
-        "sup-ch-messages",
-        "sup-ch-dynamo"
+        "sup-ch-messages"
       ]
     },
     {
@@ -124,7 +111,6 @@ window.ROLES.push({
       "guides": [
         "sup-dep-ssm",
         "sup-dep-asg",
-        "sup-dep-elb",
         "sup-chd-auto"
       ]
     },
@@ -135,8 +121,7 @@ window.ROLES.push({
       "minutes": 165,
       "guide": "sup-dep-scenarios",
       "guides": [
-        "sup-dep-patterns",
-        "sup-dep-practice"
+        "sup-dep-patterns"
       ]
     },
     {
@@ -152,13 +137,7 @@ window.ROLES.push({
       "name": "Networking in depth",
       "tier": "more",
       "minutes": 55,
-      "guide": "sup-netfirst",
-      "guides": [
-        "sup-netdeep",
-        "sup-ch-route",
-        "sup-ch-hybrid",
-        "sup-ch-aws-path"
-      ]
+      "interview": "network"
     },
     {
       "id": "scripts",
@@ -200,10 +179,7 @@ window.ROLES.push({
       "name": "Databases",
       "tier": "more",
       "minutes": 90,
-      "guide": "sup-db",
-      "guides": [
-        "sup-ch-db"
-      ],
+      "guide": "sup-ch-db",
       "interview": "db"
     },
     {
@@ -211,18 +187,13 @@ window.ROLES.push({
       "name": "AI tools at work",
       "tier": "more",
       "minutes": 30,
-      "guide": "sup-aitools"
+      "guide": "psk-aicode"
     },
     {
       "id": "web",
       "name": "Web and mobile apps on AWS",
       "tier": "more",
       "minutes": 40,
-      "guides": [
-        "sup-ch-apifault",
-        "sup-ch-iam-app",
-        "sup-ch-code"
-      ],
       "interview": "web"
     },
     {
@@ -230,24 +201,14 @@ window.ROLES.push({
       "name": "Web basics: HTTP, browsers, certificates and DNS",
       "tier": "more",
       "minutes": 135,
-      "guide": "sup-web",
-      "guides": [
-        "sup-web-browser",
-        "sup-web-path",
-        "sup-web-cases",
-        "sup-ch-web-basics"
-      ]
+      "guide": "sup-web-cases"
     },
     {
       "id": "api",
       "name": "APIs, webhooks and sign-in",
       "tier": "more",
       "minutes": 80,
-      "guide": "sup-api",
-      "guides": [
-        "sup-auth",
-        "sup-ch-signin"
-      ]
+      "guide": "sup-api"
     },
     {
       "id": "spark",
@@ -274,17 +235,14 @@ window.ROLES.push({
       "name": "Networking",
       "tier": "more",
       "minutes": 35,
-      "guide": "sup-net"
+      "interview": "network"
     },
     {
       "id": "linux",
       "name": "Linux",
       "tier": "more",
       "minutes": 45,
-      "guide": "sup-linux",
-      "guides": [
-        "sup-ch-ec2"
-      ]
+      "guide": "sup-ch-ec2"
     },
     {
       "id": "bigdata",
@@ -298,10 +256,7 @@ window.ROLES.push({
       "name": "Attacks and protection",
       "tier": "less",
       "minutes": 35,
-      "guide": "sup-websec",
-      "guides": [
-        "sup-labs"
-      ]
+      "guide": "sup-labs"
     },
     {
       "id": "analytics",
@@ -335,14 +290,14 @@ window.ROLES.push({
       "name": "GitHub Actions, Jenkins and Git",
       "tier": "less",
       "minutes": 20,
-      "guide": "dev-pipe"
+      "interview": "devops"
     },
     {
       "id": "sre",
       "name": "Monitoring and SLOs",
       "tier": "less",
       "minutes": 20,
-      "guide": "dev-sre"
+      "interview": "devops"
     }
   ],
   "related": [
@@ -367,7 +322,7 @@ window.ROLES.push({
       "links": [
         [
           "Guide",
-          "guide.html#sup-dep"
+          "guide.html#sup-dep-scenarios"
         ],
         [
           "What the interviews cover",
@@ -387,7 +342,7 @@ window.ROLES.push({
       "links": [
         [
           "Guide",
-          "guide.html#sup-dep-core"
+          "interview.html?guide=devops#t-apply"
         ],
         [
           "Pattern practice",
@@ -432,7 +387,7 @@ window.ROLES.push({
         ],
         [
           "Git, Docker and Ansible",
-          "guide.html#sup-dep-tools"
+          "interview.html?guide=devops#t-image"
         ],
         [
           "Comparisons",
@@ -496,7 +451,7 @@ window.ROLES.push({
         ],
         [
           "Beanstalk",
-          "guide.html#sup-dep-beanstalk"
+          "interview.html?guide=web#t-eb"
         ],
         [
           "Quiz, More important",
@@ -548,11 +503,11 @@ window.ROLES.push({
       "links": [
         [
           "Docker",
-          "guide.html#dev-docker"
+          "interview.html?guide=devops#t-dexit"
         ],
         [
           "Kubernetes",
-          "guide.html#dev-k8s"
+          "guide.html#sup-dep-eks"
         ],
         [
           "Quiz: More important only",
@@ -621,7 +576,7 @@ window.ROLES.push({
         ],
         [
           "Load balancers",
-          "guide.html#sup-dep-elb"
+          "interview.html?guide=network#t-5xx"
         ],
         [
           "Quiz, More important",
@@ -661,7 +616,7 @@ window.ROLES.push({
       "tier": "more",
       "minutes": 45,
       "name": "Pattern practice",
-      "why": "32 questions in the three patterns, with spoken answers.",
+      "why": "28 deployment faults to find, with spoken answers.",
       "links": [
         [
           "Guide",
@@ -678,7 +633,7 @@ window.ROLES.push({
       "links": [
         [
           "Guide",
-          "guide.html#sup-dep-practice"
+          "guide.html#sup-dep-scenarios"
         ]
       ]
     },
@@ -744,7 +699,7 @@ window.ROLES.push({
       "links": [
         [
           "Start here",
-          "guide.html#sup-netfirst"
+          "interview.html?guide=network#t-handshake"
         ],
         [
           "Interview guide",
@@ -764,7 +719,7 @@ window.ROLES.push({
         ],
         [
           "Guide",
-          "guide.html#sup-netdeep"
+          "interview.html?guide=network#t-mtu"
         ]
       ],
       "topics": [
@@ -804,7 +759,7 @@ window.ROLES.push({
         ],
         [
           "Guide",
-          "guide.html#sup-linux"
+          "interview.html?guide=linux#t-boot"
         ]
       ],
       "topics": [
@@ -1019,7 +974,7 @@ window.ROLES.push({
         ],
         [
           "Guide",
-          "guide.html#sup-db"
+          "interview.html?guide=db#t-failover"
         ]
       ],
       "topics": [
@@ -1035,7 +990,7 @@ window.ROLES.push({
       "links": [
         [
           "Guide",
-          "guide.html#sup-aitools"
+          "interview.html?guide=incident#t-ai-work"
         ],
         [
           "Quiz",
@@ -1091,11 +1046,11 @@ window.ROLES.push({
       "links": [
         [
           "Requests",
-          "guide.html#sup-web"
+          "interview.html?guide=support#t-r-method"
         ],
         [
           "The browser",
-          "guide.html#sup-web-browser"
+          "interview.html?guide=web#t-web-cors"
         ],
         [
           "Quiz, More important",
@@ -1118,15 +1073,15 @@ window.ROLES.push({
       "key": "webpath",
       "tier": "more",
       "minutes": 60,
-      "name": "Web basics, part 2: certificates, DNS and 30 cases",
+      "name": "Web basics, part 2: certificates, DNS and 27 faults",
       "why": "What can fail between the browser and the app. Then 30 short cases in the two patterns \"works here, fails there\" and \"only sometimes\". Say your first check out loud before you open each one.",
       "links": [
         [
           "On the way",
-          "guide.html#sup-web-path"
+          "interview.html?guide=network#t-open"
         ],
         [
-          "30 cases",
+          "27 faults",
           "guide.html#sup-web-cases"
         ],
         [
@@ -1152,7 +1107,7 @@ window.ROLES.push({
         ],
         [
           "Sign-in",
-          "guide.html#sup-auth"
+          "interview.html?guide=web#t-web-oauth"
         ],
         [
           "Quiz, More important",
@@ -1244,7 +1199,7 @@ window.ROLES.push({
         ],
         [
           "Guide",
-          "guide.html#sup-net"
+          "interview.html?guide=network#t-open"
         ],
         [
           "Interview guide",
@@ -1341,11 +1296,11 @@ window.ROLES.push({
       "links": [
         [
           "Pipelines",
-          "guide.html#dev-pipe"
+          "interview.html?guide=devops#t-failed"
         ],
         [
           "Monitoring",
-          "guide.html#dev-sre"
+          "interview.html?guide=devops#t-alert"
         ],
         [
           "Quiz",
@@ -1390,7 +1345,7 @@ window.ROLES.push({
       "links": [
         [
           "Guide",
-          "guide.html#sup-websec"
+          "interview.html?guide=web#t-web-attacks"
         ],
         [
           "Quiz",

@@ -21,13 +21,13 @@
       a: "An interview with another senior leader (about 89%), then a panel (82%) and a demo exercise (81%). The survey asked 103 managers, mostly in late 2022. [[survey]]"
     },
     {
-      same: "se#loopse", level: "easy",
+      same: "sol-loop", level: "easy",
       imp: "more",
       q: "You get a product demo as a task. What is the first thing that you ask the recruiter?",
       a: "Who will be in the room, and may I choose the product? After that: how long, is there a brief, and may I ask questions before the day?"
     },
     {
-      same: "hire#screen", level: "easy",
+      same: "hire#intro", level: "easy",
       imp: "more",
       q: "How long should your answer to \"Tell me about yourself\" be?",
       a: "About 90 seconds. What you do, one result with a number, why this job. For other questions, three minutes is the limit. [[cresta]]"
@@ -51,19 +51,19 @@
       a: "Written tests for success, one named person who judges them, and an end date with a decision. [[kore1]]"
     },
     {
-      at: "demo", level: "easy",
+      at: "discovery", level: "easy",
       imp: "more",
       q: "The customer asks for something that your product cannot do. What is the first word of your answer?",
       a: "\"No.\" Then ask what they need it for. A long introduction sounds like hiding, and \"not today\" sounds like a promise."
     },
     {
-      at: "offer", level: "easy",
+      at: "hire-pay", level: "easy",
       imp: "less",
       q: "What are on-target earnings?",
       a: "Base pay plus the variable part that you get if the target is met in full. Common splits for solutions engineers are 70/30, 75/25 and 80/20. [[psc_pay]]"
     },
     {
-      same: "sol-disc", level: "easy",
+      same: "se#discovery", level: "easy",
       imp: "less",
       q: "What is the difference between a champion and a friendly contact?",
       a: "A champion has influence, gains something from your success, and speaks for you when you are not in the room. A friendly contact only likes you."
@@ -99,13 +99,13 @@
       a: "\"How much time, in a normal week?\" \"Whose time is it?\" \"What would they do with it instead?\" The first gives a number, the second a person, the third the value."
     },
     {
-      at: "demo", level: "medium",
+      at: "discovery", level: "medium",
       imp: "more",
       q: "Turn this into the first sentence of a demo: \"Our platform has a powerful real-time alerting engine.\"",
       a: "\"When a delivery is going to miss its slot, your dispatcher knows it 40 minutes before the customer does.\" A person, a moment and a number, and no feature name."
     },
     {
-      at: "demo", level: "medium",
+      at: "discovery", level: "medium",
       imp: "more",
       q: "You have 25 minutes for a demo and five pains to cover. What do you do?",
       a: "Choose two, and say so. \"You named five things. I'll show the two that cost you the most, and I'll tell you in one sentence each how we'd handle the others.\" Then check that you chose the right two."
@@ -147,7 +147,7 @@
       a: "24 calls, and the last one has 50 records. Stop when the API says that there is no next page, not after a fixed count. Wait and try again after a temporary error. Also decide what happens if a record is added while you read."
     },
     {
-      same: "se#why", level: "medium",
+      same: "hire#switch", level: "medium",
       imp: "more",
       q: "\"Why do you want to leave engineering for a customer job?\" What are the two halves of a believable answer?",
       a: "What draws you to it, with a real moment as proof. And what you give up, and why that is fine for you. With only the first half it sounds like a speech."
@@ -195,7 +195,7 @@
       a: "Yes. You learn what they care about, and you show that you can use advice. One company saw a \"no\" as a warning sign. [[pslc]] Then change something visible, so that they notice it in the real one."
     },
     {
-      at: "hire-manager", level: "medium",
+      at: "project", level: "medium",
       imp: "less",
       q: "How much of a \"hiring manager\" hour should you talk?",
       a: "About half to two thirds, in short parts. Answer in two or three minutes, then let them ask. If you hear yourself for five minutes, stop and say, \"Shall I go on, or is there something else that you'd like to know?\""
@@ -219,7 +219,7 @@
       a: "Look at the questions where the two differ. Say B fixes 5 and breaks 2. Seven questions are too few to be sure that B is better. Read the two that broke. If they are harmless, trying B with a small group is fine. If one is about money, wait. Then add more questions."
     },
     {
-      at: "demo", level: "hard",
+      at: "discovery", level: "hard",
       imp: "more",
       q: "You find out in the demo that the person who asked for it is not the one with the problem. What do you do?",
       a: "Ask them on the spot: \"Who would use this every day? Could we get that person for five minutes, or could you answer as if you were them?\" Then shorten the demo. Your next step is a call with the real user, not another demo."
@@ -261,7 +261,7 @@
       a: "Nothing, unless it says where the number comes from. Most employers publish none, and a site that looked for the source of this one found nothing. [[fde_decomp]] PostHog is an exception. For one customer success job, 479 first calls led to 187 technical interviews and 12 offers. [[posthog_csm]] For facts about a process, trust the employer's page first, then several candidate reports, then guides that name their sources. [[aced_fde fdeprep]]"
     },
     {
-      at: "demo", level: "hard",
+      at: "discovery", level: "hard",
       imp: "less",
       q: "You must show the value of your product in five minutes, before the demo itself. What is the structure?",
       a: "The problem in their words, what it costs them, what changes with the product, and one proof from a similar customer. Then the question, \"Is this the right problem?\" One pre-sales manager asks for this in the first interview, in three to five minutes, and for a demo of 15 to 20 minutes in the second. [[psc_best]]"

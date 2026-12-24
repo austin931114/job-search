@@ -65,7 +65,7 @@
       a: "One number, with a reason: \"Given the scope we discussed, and the range, I was hoping for $109,000. Is there room to get there?\" If the base is fixed, ask about a sign-on bonus or a review at six months." },
     { same: "hire#ask", level: "medium", imp: "more", q: "The hiring manager asks: \"What questions do you have for me?\" Give two strong ones.",
       a: "\"What would the person in this role need to do in the first 90 days for you to call it a good hire?\" and \"What is the hardest problem on the team right now?\" Then ask for the next steps." },
-    { at: "hire-follow", level: "medium", imp: "more", q: "It has been a week since the final round, with no word. What do you do?",
+    { at: "questions", level: "medium", imp: "more", q: "It has been a week since the final round, with no word. What do you do?",
       a: "If they gave you a date, wait until it passes, then send one short email: thanks again, still very interested, and a polite ask for an update. If they gave no date, a week is a fair time to ask. Keep applying meanwhile." },
     { same: "hire#aiscreen", level: "medium", imp: "less", q: "You find out the first interview is with an AI interviewer. How do you answer?",
       a: "Like a structured interview: answer the exact question, in full sentences, with one example and its result. The tool scores what you say, so don't skip the result or the numbers." },

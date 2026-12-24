@@ -125,22 +125,22 @@ In order of importance:
 - More important: [Windows accounts, PCs and the IT service desk](../../site/subject.html?id=it-desk) `it-desk`: Active Directory, Entra ID, Group Policy and device management.
 - More important: [Operating system basics](../../site/subject.html?id=os) `os`: Windows and PowerShell for a Linux person; macOS differences.
 - More important: [Windows administration: PowerShell scripts, Active Directory and Windows Server](../../site/subject.html?id=windows) `windows`: PowerShell and Windows troubleshooting are named in the posting, and Active Directory is a required concept.
-- More important: [Discovery: what does the customer need?](../../site/subject.html?id=discovery) `discovery`: technical discovery is the first named duty.
-- More important: [Onboarding and customer success](../../site/subject.html?id=onboarding) `onboarding`: from contract to daily use, and the handoff.
+- More important: [Discovery call and mock demo](../../site/subject.html?id=discovery) `discovery`: technical discovery is the first named duty.
+- More important: [Keeping a customer: onboarding, accounts at risk, renewals](../../site/subject.html?id=tam-account) `tam-account`: from contract to daily use, and the handoff.
 - More important: [Docker](../../site/subject.html?id=docker) `docker`: run and troubleshoot containers and their logs.
 - More important: [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api` and [An API call fails, or is slow](../../site/subject.html?id=api-fault) `api-fault`: inspect requests, responses and JSON.
 - More important: [How to search for a fault, out loud](../../site/subject.html?id=method) `method`: the likely shape of the technical round.
 - More important: [Read and repair code you did not write](../../site/subject.html?id=code-read) `code-read`: read Python on GitHub.
-- More important: [Log files and small scripts](../../site/subject.html?id=scripts) `scripts`: Bash for diagnosis.
+- More important: [Log files, scripts and SRE coding tasks](../../site/subject.html?id=scripts) `scripts`: Bash for diagnosis.
 - More important: [DNS](../../site/subject.html?id=dns) `dns` and [Security groups, network ACLs and flow logs](../../site/subject.html?id=firewalls) `firewalls`: DNS and firewalls are named requirements.
-- More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: training admins and end users.
+- More important: [Explain it in plain words, and train a customer](../../site/subject.html?id=explain) `explain`: training admins and end users.
 - More important: [Implementation delivery: test, go live, hand over](../../site/subject.html?id=pm-implement) `pm-implement`: the job runs the rollout through training and a clean handoff.
-- More important: [Stakeholders and status reports](../../site/subject.html?id=pm-people) `pm-people`, [Risk, issues and change control](../../site/subject.html?id=pm-risk) `pm-risk` and [Scope, schedule and critical path](../../site/subject.html?id=plan) `plan`: tracking milestones, owners, risks and decisions across several projects is a named duty; no reports either way.
-- More important: [Written answers and ticket exercises](../../site/subject.html?id=writing) `writing`: writing runbooks and handoff notes is a named duty.
+- More important: [Stakeholders, priorities and status reports](../../site/subject.html?id=pm-people) `pm-people`, [Risk, issues and change control](../../site/subject.html?id=pm-risk) `pm-risk` and [Scope, schedule, critical path and delays](../../site/subject.html?id=plan) `plan`: tracking milestones, owners, risks and decisions across several projects is a named duty; no reports either way.
+- More important: [Write to a customer: first reply, updates, handover](../../site/subject.html?id=reply) `reply`: writing runbooks and handoff notes is a named duty.
 - More important: [Kubernetes: how it works](../../site/subject.html?id=k8s) `k8s` and [Terraform](../../site/subject.html?id=terraform) `terraform`: experience with Kubernetes or Terraform is preferred in the posting.
 - Less important: [Attacks, encryption and hashing](../../site/subject.html?id=websec) `websec` and [Permissions: IAM, credentials and secrets](../../site/subject.html?id=iam) `iam`: encryption and secrets ideas behind the product.
 - Less important: [Network commands](../../site/subject.html?id=net-tools) `net-tools` and [TLS and certificates](../../site/subject.html?id=tls) `tls`: for a connection or a certificate that fails; not named in the posting.
-- Less important: [The interviewer plays the customer](../../site/subject.html?id=roleplay) `roleplay`, [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`, [Why this job, and why them?](../../site/subject.html?id=why) `why`, [Your questions to them](../../site/subject.html?id=questions) `questions`.
+- Less important: [The interviewer plays the customer](../../site/subject.html?id=roleplay) `roleplay`, [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`, [Why this job, why them, and why you?](../../site/subject.html?id=why) `why` and [Your questions at the end, and the follow-up](../../site/subject.html?id=questions) `questions`.
 - Less important: [Security and identity](../../site/subject.html?id=ind-sec) `ind-sec`: for "why security software": how security companies earn renewals.
 - Less important: [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay`: Keeper posts no range, and the form asked for your expectations.
 - Less important: [From the offer to your first day](../../site/subject.html?id=hire-checks) `hire-checks`: references with your consent before the final offer, then a vendor background check (as of 2026-12-22; [1]).

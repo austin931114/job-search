@@ -5107,7 +5107,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "part": "deep",
     "h": "Deep dive: how it works, step by step",
     "ol": [
-     "**Scope.** Start from the significant accounts in the financial statements (revenue, receivables, cash), find the processes and systems behind them, and test only the IT general controls those systems need.",
+     "**Scope.** Start from the significant accounts in the financial statements (revenue, receivables, cash), find the processes and systems behind them, and test only the IT general controls those systems need. Auditors call this the top-down approach.",
      "**Walk-through.** The auditor follows one transaction from start to the ledger through the same documents and systems the staff use, and checks that the described controls exist.",
      "**Design test.** For each control: would it, done as described by a person with the right authority and skill, prevent or detect the error?",
      "**Operating test.** The auditor asks for the full population, such as every production change to billing in the period, pulled from the system, and checks that the list is complete. It picks a sample and inspects each item: approval before release, testing, who released it. It may also watch the control run or redo it. Asking staff is never enough on its own.",
@@ -5618,16 +5618,12 @@ window.GUIDE = (window.GUIDE || []).concat([
    },
    {
     "part": "deep",
-    "h": "Deep dive: how it works, step by step",
+    "h": "Deep dive: how a SOC 2 runs, step by step",
     "ol": [
      "**SOC 2, scope**: agree on the system (product, infrastructure, people, data) and which of the five Trust Services categories the report covers.",
      "**SOC 2, readiness (optional)**: a practice review before the real period that finds missing controls and missing evidence.",
      "**SOC 2, the period**: a Type I tests the design as of one date; a Type II needs an observation period, often 12 months, in which each control runs and leaves evidence.",
-     "**SOC 2, requests and testing**: the auditor sends the request list, samples each population, inspects the evidence and writes up exceptions with management's responses; the report comes out after the period ends.",
-     "**SOX, planning and risk assessment**: start from the financial statements, pick the significant accounts and their risks, and choose the controls to test from the top down.",
-     "**SOX, walk-throughs**: follow one transaction from start to the ledger through the real documents and systems, and confirm the controls exist as described.",
-     "**SOX, interim testing**: test controls partway through the year, then gather evidence for the remaining months (the roll-forward).",
-     "**SOX, year-end testing and reporting**: test the year-end close and the roll-forward, then rate the deficiencies and report them: material weaknesses to management and the audit committee, significant deficiencies to the audit committee, all deficiencies to management."
+     "**SOC 2, requests and testing**: the auditor sends the request list, samples each population, inspects the evidence and writes up exceptions with management's responses; the report comes out after the period ends."
     ],
     "tier": "skip"
    },
@@ -7902,7 +7898,7 @@ window.GUIDE = (window.GUIDE || []).concat([
    },
    {
     "part": "deep",
-    "p": "Now the tools. A tracking pixel is a small piece of code from an ad or analytics company that runs in the visitor's browser and sends events (page views, clicks, form entries) with identifiers (cookies, IP address, device ID, hashed email) straight to that company. In an app the same job is done by an SDK, a vendor's code library built into the app. On a health site the page URL or title alone can name a condition. Server-side tagging, such as a Google Tag Manager server container, sends events first to a server you control, where you choose which fields go to each vendor; it does not decide whether you may send them. Google's consent mode has two settings: basic loads no Google tags until the visitor agrees, and advanced loads them with consent denied and still sends measurements without cookies, with full page URLs. Consent flags in event data record the visitor's choice for analytics, ads and Global Privacy Control (a browser signal that says do not sell or share my data) on every event, so each export can filter on them. Ad tech: fees, privacy signals and the Google case explains consent strings and Global Privacy Control.",
+    "p": "Now the tools. A tracking pixel is a small piece of code from an ad or analytics company that runs in the visitor's browser and sends events (page views, clicks, form entries) with identifiers (cookies, IP address, device ID, hashed email) straight to that company. In an app the same job is done by an SDK, a vendor's code library built into the app. On a health site the page URL or title alone can name a condition. Server-side tagging, such as a Google Tag Manager server container, sends events first to a server you control, where you choose which fields go to each vendor; it does not decide whether you may send them. Google's consent mode has two settings: basic loads no Google tags until the visitor agrees, and advanced loads them with consent denied and still sends measurements without cookies, with full page URLs. Consent flags in event data record the visitor's choice for analytics, ads and Global Privacy Control (a browser signal that says do not sell or share my data) on every event, so each export can filter on them. Ad tech: the auction, the fees and the 2026 rules explains consent strings and Global Privacy Control.",
     "tier": "less"
    },
    {

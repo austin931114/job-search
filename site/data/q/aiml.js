@@ -544,42 +544,6 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ]
   },
   {
-    "id": "ml-22",
-    "t": "aiml",
-    "topics": [
-      "aiml"
-    ],
-    "roles": [
-      "support",
-      "data-ai"
-    ],
-    "imp": {
-      "support": "less",
-      "data-ai": "less"
-    },
-    "q": "In supervised learning, what is the difference between classification and regression?",
-    "o": [
-      "Classification predicts a category. Regression predicts a number",
-      "Classification needs no labels. Regression needs labels",
-      "Classification uses GPUs. Regression uses CPUs",
-      "There is no difference"
-    ],
-    "a": [
-      0
-    ],
-    "e": "Both learn from labeled examples, and the type of label decides the problem. If the answer is a category, such as spam or not spam, it is classification. If the answer is a number, such as a price or an amount of rain, it is regression.",
-    "w": [
-      "",
-      "Both are supervised, so both need labeled examples. Learning from data without labels is unsupervised learning, such as clustering.",
-      "The hardware depends on model size and data volume, not on the problem type. Either kind can run on CPUs or GPUs.",
-      "They differ in output and in metrics: precision and recall for categories, error measures such as mean squared error for numbers."
-    ],
-    "s": "https://developers.google.com/machine-learning/intro-to-ml/what-is-ml",
-    "from": [
-      "aws-support-prep:ml-22"
-    ]
-  },
-  {
     "id": "ml-23",
     "t": "aiml",
     "topics": [
@@ -783,7 +747,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "The answer is a number, a count of tickets, so this is regression. The past weeks with known counts are the labeled examples, which makes it supervised learning. A regression model is judged by how far its predictions fall from the actual values, for example with mean squared error.",
+    "e": "The answer is a number, a count of tickets, so this is regression. The past weeks with known counts are the labeled examples, which makes it supervised learning. A regression model is judged by how far its predictions fall from the actual values, for example with mean squared error. If the answer were a category, such as spam or not spam, it would be classification.",
     "w": [
       "",
       "Precision and recall judge predictions of categories. A ticket count is a number, so the model is judged by its numeric error.",
@@ -792,7 +756,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "s": "https://developers.google.com/machine-learning/intro-to-ml/what-is-ml",
     "from": [
-      "aws-support-prep:ml-28"
+      "aws-support-prep:ml-28",
+      "aws-support-prep:ml-22"
     ]
   },
   {

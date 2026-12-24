@@ -9,7 +9,7 @@
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech
 **Evidence strength:** Weak: Chainguard publishes no interview steps, the only reports for this job are 2 Glassdoor reviews posted in 2025 (one describes a January 2024 interview), seen as search summaries, that stop before the in-depth technical round, and pooled summaries for other roles add only the general shape of the loop.
 **Process in one line:** a recruiter call, a hiring manager interview (behavioral with light technical questions), a technical assessment of unreported format, then an in-depth technical interview, perhaps a senior leader at the end [candidate reports only, 2 for this job, the fuller one from a January 2024 interview]; two to six weeks across other roles; Chainguard publishes no steps.
-**Study first:** [Kubernetes: a Pod that will not run](../../site/subject.html?id=k8s-bad), [Docker](../../site/subject.html?id=docker), [Kubernetes: how it works](../../site/subject.html?id=k8s)
+**Study first:** [Kubernetes: a Pod that will not run](../../site/subject.html?id=k8s-bad), [Docker](../../site/subject.html?id=docker)
 **Biggest risk:** a screen-out on "how many years in support?" (no support title against 3+ years asked), followed by a hands-on assessment on minimal images, so lead with an honest count and the Volvo Cars support results, and practice breaking and fixing public Chainguard images first.
 
 ## The 15-minute version (More important)
@@ -118,19 +118,17 @@ In order of importance:
 - More important: [Docker](../../site/subject.html?id=docker) `docker`: what a container is, exit codes, multi-stage builds, and image scanning, SBOMs and signing.
 - More important: [Kubernetes: how it works](../../site/subject.html?id=k8s) `k8s`: Pods, Services and Helm, the posting's daily tools.
 - More important: [How to search for a fault, out loud](../../site/subject.html?id=method) `method`: one change at a time, said aloud.
-- More important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: your answer to "no support title": the pull toward support, and proof that you have done some of it.
-- More important: [The hiring manager screen](../../site/subject.html?id=hire-manager) `hire-manager`: the one reported hiring manager round for this job mixed behavioral and light technical questions ([15]) [candidate reports only, 1].
+- More important: [Why this job, why them, and why you?](../../site/subject.html?id=why) `why`: your answer to "no support title": the pull toward support, and proof that you have done some of it; the one reported hiring manager round for this job mixed behavioral and light technical questions ([15]) [candidate reports only, 1].
 - More important: [Processes, users and permissions](../../site/subject.html?id=process) `process`: non-root users and "Permission denied" in minimal images.
-- More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: a container and an image, for two audiences.
-- More important: [Written answers and ticket exercises](../../site/subject.html?id=writing) `writing`: write-ups of new issues and knowledge base articles.
-- More important: [First reply, updates and handover](../../site/subject.html?id=reply) `reply`: updates that keep customers informed and SLAs met, and ranking your own queue.
+- More important: [Explain it in plain words, and train a customer](../../site/subject.html?id=explain) `explain`: a container and an image, for two audiences.
+- More important: [Write to a customer: first reply, updates, handover](../../site/subject.html?id=reply) `reply`: write-ups of new issues and knowledge base articles; updates that keep customers informed and SLAs met, and ranking your own queue.
 - More important: [Lead an incident](../../site/subject.html?id=incident) `incident`: the after-hours, weekend and holiday on-call rotation.
 - More important: [ECS, ECR and EKS](../../site/subject.html?id=ecs-eks) `ecs-eks`: EKS is a plus, and premium images are now in ECR Public.
 - More important: [Pipelines: build, test, release](../../site/subject.html?id=pipeline) `pipeline`: CI/CD and GitHub, and scanner terms such as SBOM.
 - More important: [Security and identity](../../site/subject.html?id=ind-sec) `ind-sec`: supply chain security and vulnerability scanning are the posting's bonus points: fix flaws in CISA's KEV list first rather than by CVSS score alone, what an SBOM answers, what SOC 2 proves, and how security vendors earn renewals.
 - More important: [Vulnerability management: EPSS, VEX, scanners and ASPM](../../site/subject.html?id=vuln) `vuln`: the likely ticket where two scanners report different CVE counts for one image, and how to tell whether an image is affected by a CVE; vulnerability scanning is a bonus point in the posting.
 - More important: [Terraform](../../site/subject.html?id=terraform) `terraform`: named in the requirements.
-- More important: [Saying no, and feedback to the product team](../../site/subject.html?id=advise) `advise`: bugs and feature requests passed on to Engineering with evidence.
+- More important: [Angry customers, and saying no](../../site/subject.html?id=angry) `angry`: bugs and feature requests passed on to Engineering with evidence.
 - More important: [Logs and scheduled jobs](../../site/subject.html?id=linux-logs) `linux-logs`: Linux is a requirement; read its logs when a container will not start.
 - More important: [Inside Linux: signals, open files and tracing](../../site/subject.html?id=linux-inside) `linux-inside`: the posting asks for 3+ years of Linux; why `docker stop` waits 10 seconds when the app runs as PID 1, and strace and /proc to see which file a process looks for and cannot open.
 - More important: [Git](../../site/subject.html?id=git) `git`: GitHub is named in the posting.
@@ -139,7 +137,7 @@ In order of importance:
 - Less important: [Support interviews, round by round](../../site/subject.html?id=rounds-support) `rounds-support`: the usual rounds, since Chainguard publishes none.
 - Less important: [Before any online test: the rules, the setup and the pace](../../site/subject.html?id=oa-start) `oa-start`: the technical assessment's format is not reported, so ask which test it is and what its rules are; no reports either way.
 - Less important: [Three shapes of a fault: halfway, sometimes, only here](../../site/subject.html?id=patterns) `patterns`: an image that runs on a laptop but not in the customer's cluster is the works-only-here shape; no reports either way, and the posting does not name it.
-- Less important: [Thank-you notes and follow-up](../../site/subject.html?id=hire-follow) `hire-follow`: both reports for this job end without a clear answer or with a generic rejection ([15], [16]).
+- Less important: [Your questions at the end, and the follow-up](../../site/subject.html?id=questions) `questions`: both reports for this job end without a clear answer or with a generic rejection ([15], [16]).
 - Less important: [B2B SaaS: seats, usage and outcome prices](../../site/subject.html?id=ind-saas) `ind-saas`: Chainguard sells subscriptions, and an active subscription is checked on every pull of premium images ([9]); how subscription software earns renewals and expansion; no reports either way, and the posting does not name it.
 
 Missing from the site:
@@ -148,7 +146,7 @@ Missing from the site:
 ## Gaps and how to answer them (Less important)
 
 - Support work on container issues (critical, partial; [3]): the tools match; the gap is the support role itself. Before the screen, pull a few public Chainguard images, break and fix them (no shell, a non-root user, a missing library, a -dev multi-stage build), and describe it as practice, not job experience. The report also suggests a one-page case study: move a small Python app to a Chainguard image, scan both images with a free scanner, and write up what broke and how you fixed it ([3]).
-- 3+ years supporting enterprise customers (high, partial; [3]): no support title; client-facing work since August 2023; at Volvo Cars you built the classifier that cut support processing time 90% and a chatbot that answers support requests. Give the honest count; `hire-fit` shows how to frame a move into a new kind of job.
+- 3+ years supporting enterprise customers (high, partial; [3]): no support title; client-facing work since August 2023; at Volvo Cars you built the classifier that cut support processing time 90% and a chatbot that answers support requests. Give the honest count; `why` shows how to frame a move into a new kind of job.
 - 3+ years with Linux, Docker and Kubernetes (high, partial; [3]): about 1 year 7 months of Kubernetes and Helm at Volvo Cars, plus Docker and Linux across roles. Review image pull and signature failures, `imagePullSecrets`, debugging images without a shell, and Helm value overrides.
 - On-call (missing; [3]): a willingness question, not a skill gap. You decide; ask how often it comes around and whether it is paid.
 - Knowledge base writing, EKS, a vulnerability scanner, CKA (not in your CV; [3]): say so plainly, then describe only practice you have done (`worktools`). Your normalized CVE database at CrowdStrike is the nearest experience; `ind-sec` covers why a KEV flaw comes before a high CVSS score.

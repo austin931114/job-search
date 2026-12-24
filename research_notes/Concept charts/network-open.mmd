@@ -1,0 +1,11 @@
+flowchart TD
+  accTitle: Open a website: each step has its own error
+  accDescr: DNS finds the address, or the host can't be resolved. TCP connects on port 443, or times out. TLS checks the certificate, or shows a warning. The HTTP request gets the page, or a status such as 403 or 502.
+  d[DNS: name to<br/>IP address]:::key --> t[TCP, port 443]
+  d -->|stops| e1[Could not<br/>resolve host]:::bad
+  t -->|stops| e2[Timeout]:::bad
+  t --> c[TLS: check<br/>certificate]
+  c --> h[HTTP request]
+  c -->|stops| e3[Certificate<br/>warning]:::bad
+  h -->|stops| e4[403 or 502]:::bad
+  h --> ok[200: the page]:::good

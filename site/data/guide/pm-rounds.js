@@ -689,7 +689,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "part": "deep",
-        "p": "The topics on design rounds go deeper in Your own project as a design answer and in Find the fault in a design: who, since when, what changed, one record. Keep the story to work you may talk about in public."
+        "p": "The topics on design rounds go deeper in Walk me through a past project and in Find the fault in a design: who, since when, what changed, one record. Keep the story to work you may talk about in public."
       },
       {
         "part": "deep",
@@ -1765,7 +1765,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "part": "deep",
         "ul": [
           "**Reactance** comes from inductors and capacitors. An inductor's reactance grows with frequency and a capacitor's falls. In series they work against each other, so X is the difference between the two.",
-          "**Why a TPM cares**: the gap between VA and W is why data center equipment is rated in both kVA and kW. See Units that trip people up in Data center and colocation basics."
+          "**Why a TPM cares**: the gap between VA and W is why data center equipment is rated in both kVA and kW. See \"Units and the 80% rule\" in Power chain and redundancy."
         ]
       },
       {
@@ -2822,7 +2822,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "ul": [
           "**MEP coordination**: the trades model their pipes, ducts and conduit in one 3D model, find the clashes, and agree routes before anyone fabricates. Track the open clashes each week.",
           "**Inspections**: rough-in inspections happen before walls and ceilings close, so a late inspection holds up the finishes.",
-          "**Data centers** are mostly MEP: the power chain and the cooling in Data center and colocation basics are the same systems at a larger scale, and the tests are in Commissioning: test scripts, failed tests and turnover."
+          "**Data centers** are mostly MEP: the power chain and the cooling in Data center power and cooling are the same systems at a larger scale, and the tests are in Commissioning: test scripts, failed tests and turnover."
         ]
       },
       {

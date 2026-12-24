@@ -53,7 +53,11 @@
           a: "Say what you ruled out, give the range that is normal for this number, and say what you would watch." },
         { q: "Two things changed at once.", a: "Look for a place or group that got only one of them." },
         { q: "Give me a number.",
-          a: "Give a rough one with the assumptions said out loud, then say which assumption matters most." }
+          a: "Give a rough one with the assumptions said out loud, then say which assumption matters most." },
+        { q: "The drop is all at checkout, on one app version. What next?", a: "Look at the errors on the payment screen of that version, and at what the release changed. Recommend to roll it back today, and say how many orders are lost each day, so that everybody sees how urgent it is." },
+        { q: "Calls per user fell. Argue that this may be fine.", a: "A new messaging feature may do the same job faster. Check messages, replies and active users. If those rose and people stay, fewer calls are no loss." },
+        { q: "People come in through 15 places, with very uneven traffic. Where do you start?", a: "For each place, multiply the change in its rate by its share of the traffic, and sort. The top two or three usually explain most of the drop. A big swing in a tiny one matters little. If the shares moved too, the rest is a change in the mix." },
+        { q: "Successful orders fell in one city only. What do you check?", a: "What is local: fewer couriers, weather, a large restaurant that left, an outage. Compare with nearby cities on the same days." }
       ],
       q: "Charging sessions fell 15% last week. How would you find out why?",
       a: "First, what counts as a session, and 15% compared with what: last week or the same week last year? Next I rule out a data problem. Did every station send data, and did anything change in the pipeline? If the data is fine, I split the number. Sessions are active drivers times sessions per driver, so I see which one fell. Then I split by station, by day and by app or card. Usually one slice explains most of the drop. Say it is one station, starting on Wednesday. Now I can form two or three causes, such as a broken charger, a price change or road work, and name the check for each. I start with the cheapest check. At the end I say what I would do today, how sure I am, and what would change my mind.",
@@ -66,71 +70,10 @@
         "**Normal range first.** Look at the last 8 to 12 same weekdays. If sessions move 10% most weeks, a 6% drop may be nothing (our advice).",
         "**Simpson's paradox.** Every group can improve while the total gets worse, because the mix changed. Always look at one level below the total.",
         "**What a case round scores.** Monzo's page lists clear structure, assumptions said out loud, trade-offs, and links to customer impact. [[monzo]] Capital One tells candidates to think aloud, and to keep track of the numbers. [[c1-ba]] For take-home cases, a prep company says panels score your structure, your assumptions, the analysis, the recommendations and how you communicate [[b-exponent]] (blog only).",
-        "**Length varies a lot.** About 30 minutes for Capital One's mini-cases, [[capitalone]] one hour at Monzo, [[monzo]] and two hours for the final Capital One case one candidate described [[c-capone]] (candidate report only)."
-      ] },
-    { id: "stats", group: "case", imp: "less", title: "Experiments and basic statistics",
-      why: "Move it to More important if the posting names experiments or statistics, or if the title is data analyst or product analyst. 28% of postings name one of them (our count). Amazon checks that BI engineers \"understand basic statistics and can apply statistical methods to business problems\" [[amazon-bie]], and one 2025 candidate had to read an A/B test there [[c-amzn-blind]].",
-      what: "Decide the metric, the unit and the length before you start. Check the split before you read the result. Report a range, not only \"significant\".",
-      more: [
-        { head: ["Decision", "Good default", "Why"],
-          rows: [
-            ["Unit", "The person, not the visit", "One person seeing both versions blurs the result"],
-            ["Primary metric", "One, tied to the goal", "Ten metrics give you ten chances of a false win"],
-            ["Harm metrics", "One or two", "A win that loses money is not a win"],
-            ["Size", "Work it out first", "See the rule in Level 3"],
-            ["Length", "Whole weeks, fixed in advance", "Weekdays differ, and stopping early misleads [[miller]]"],
-            ["First check", "Group sizes", "About 6% of Microsoft's tests had the wrong split [[ms-srm]]"],
-            ["Report", "The difference and its range", "A p-value does not tell you the size of the effect [[asa-p]]"]
-          ] },
-        { title: "Three more ideas Amazon names, with the example data [[amazon-bie-video]]",
-          items: [
-            "**Average or median?** Six sessions average 18.3 kWh, and the median is 17.5. A seventh arrives as 25,000, because the charger sent watt-hours. The average jumps to 3,587. The median moves to 20 (tested).",
-            "**Outliers.** First ask whether the value is wrong or only rare. Fix a wrong one at the source. Keep a real one, and show the result with and without it.",
-            "**Regression.** Fit a line to all fees, and it says $4.53 plus about $0.24 per kWh. Fit it to energy fees only, and it says $0.40 per kWh, which is the real price (tested). Idle and session fees had bent the first line. A line shows what goes together. It does not show why."
-          ] },
-        "**What Amazon's prep video names:** distributions, outliers, significance, regression and A/B tests [[amazon-bie-video]]. In one count of 2,585 data analyst ads, 38% name statistics and 7% name A/B testing [[b-istack-da]]."
-      ],
-      breaks: [
-        "**\"p is 0.05, so there is a 95% chance it works.\"** That is not what it means. [[asa-p]]",
-        "**\"Not significant, so it had no effect.\"** You did not find a clear one. The test may have been too small.",
-        "**\"Run it until it is significant.\"** That makes false wins common. [[miller]]",
-        "**\"Conversion went up, ship it.\"** Check the split, the harm metric and the cost first."
-      ],
-      checks: [
-        "**A/B test:** Two groups chosen at random see different versions, and you compare them.",
-        "**Unit:** What you assign at random: a driver, a session, a station.",
-        "**Primary metric:** The one number that decides the test, chosen before it starts.",
-        "**p-value:** How surprising data like this would be if the change did nothing. It is not the chance that the idea works. [[asa-p]]",
-        "**Confidence interval:** A range of effects that fit the data.",
-        "**Power:** The chance that the test finds an effect that is really there.",
-        "**Median:** The middle value when you sort them. A few huge values hardly move it.",
-        "**Outlier:** A value far from the rest, by mistake or for real. [[nist-outlier]]",
-        "**Regression:** Fitting a line that says how much one number goes up when another goes up by one.",
-        "**Sample ratio mismatch:** The groups are not the size you planned, which points to a fault in the test. [[ms-srm]]"
-      ],
-      next: [
-        { q: "We cannot assign people at random.",
-          a: "Assign whole stations. With only a few, pair similar ones and change one of each pair. Your sample is then the number of stations, so expect a wide range." },
-        { q: "The team wants to stop early because it is winning.",
-          a: "Early leads are often noise. Agree on the end date before you start." },
-        { q: "The effect is real but tiny.",
-          a: "Compare it with the cost. With enough people, a useless change can still be statistically significant." }
-      ],
-      q: "How would you test a cheaper overnight price?",
-      a: "The goal is to move charging to quiet hours, so my main number is the share of drivers who charge overnight at least once in the test period. I pick drivers at random, not sessions, because the same person should always see the same price. I also watch one number for harm, which is revenue per driver. Before I start, I work out how many drivers I need to spot a change worth having, and I run for whole weeks, so weekdays and weekends both count. When it ends, I first check that the two groups are the size I planned. Then I report the difference with its range, and compare that with the cost of the discount. If the range includes zero, I say we did not see a clear effect. I do not keep running it until it looks good.",
-      short: "The goal is to move charging to quiet hours, so my main number is the share of drivers who charge overnight at least once in the test, and revenue per driver is the harm metric. I assign drivers at random, not sessions, so each person always sees one price. I calculate the sample size first and run whole weeks. Afterward I check group sizes, then compare the difference and its range with the discount's cost.",
-      points: ["**One main metric.** Share of drivers who charge overnight at least once in the test, tied to the goal.", "**Drivers, not sessions.** Assign at random by driver, so each person always sees the same price.", "**Harm metric.** Watch revenue per driver alongside the main number.", "**Size and length.** Work out the drivers needed first, and run whole weeks.", "**Read it honestly.** Check group sizes, report the range against the cost, and do not keep running it until it looks good."],
-      basis: "know",
-      s: "miller ms-srm asa-p",
-      deep: [
-        "**Sample size rule.** People per group is about 16 x variance / (smallest change you care about) squared [[miller]] (a well-known blog by a statistician). For a rate, the variance is p x (1 - p).",
-        "**From a 10% starting rate** you need about 3,600 people per group to detect a change of 2 points, 14,400 for 1 point, and 57,600 for half a point. Half the effect needs four times the people (worked out).",
-        "**Checking too often.** If you test after every new person, up to 150 people, and stop at the first \"significant\" result, you get a false win 26.1% of the time, not 5%. [[miller]]",
-        "**Is the split broken?** Planned 5,000 and 5,000, got 5,210 and 4,790. A chi-square test gives p = 0.00003 (worked out). Microsoft uses p below 0.0005 as its alarm. [[ms-srm]] Do not read the result until you find the cause. A split of 5,040 and 4,960 is fine (p = 0.42, worked out).",
-        "**What a p-value is not.** It does not give the probability that the idea is true, and it does not measure how big or important the effect is. [[asa-p]]",
-        "**A rule for outliers.** Take the middle half of the values and measure how wide it is. A value more than 1.5 times that width beyond either end is a mild outlier, and more than 3 times is an extreme one. [[nist-outlier]] In the example the middle half runs from 11.25 to 23.75 kWh, so anything above 42.5 is worth a look (worked out).",
-        "**One bad point can bend a line.** NIST says one or two outliers can seriously skew a least squares fit, and that predicting beyond your data is risky. [[nist-reg]] Plot the points before you trust the line.",
-        "**Analyze the same unit you assigned.** If you assign drivers, compare drivers. Sessions from one driver are alike, so counting sessions makes the result look more certain than it is."
+        "**Length varies a lot.** About 30 minutes for Capital One's mini-cases, [[capitalone]] one hour at Monzo, [[monzo]] and two hours for the final Capital One case one candidate described [[c-capone]] (candidate report only).",
+        "**When the number is the end of a funnel,** multiply the steps. 60% see a menu, 30% of those add to the cart, 70% of those order: 12.6%. This week the last step is 56%, so 10.1%. Only checkout moved, so look at payment errors, a new fee, an app release, or one payment method.",
+        "**Is the drop real?** Four checks: did all the data load, did a release break the tracking, did a definition change, and is it a holiday week?",
+        "**Loan approvals work the same way:** visits, applications started, applications sent, approvals. Divide each step by the one before it, find the step that fell, then split it by channel, device, and new or returning customers. If only 40% finish the form that they started, and it was 50%, find the field where they stop, on which device, and whether a release changed the form."
       ] },
     { id: "ai", group: "case", imp: "less", title: "Data that AI tools can use, and checking AI-written SQL",
       why: "Move it up if the posting names AI tools or a semantic layer. 7 of 21 analytics engineer postings want data that AI tools can query, and 10 of all 46 want people who use AI tools in the work (our count). Onebrief wants people who \"verify every output against underlying data before trusting it\" [[j-onebrief]].",
@@ -185,13 +128,15 @@
         { q: "Semantic layer, or let the tool write SQL?",
           a: "For numbers people rely on, define the metric and let the tool ask for it. For exploring, SQL is fine if a person reads it." },
         { q: "When is the tool good enough to release?",
-          a: "When it answers your test questions correctly several times in a row. Start with a small group." }
+          a: "When it answers your test questions correctly several times in a row. Start with a small group." },
+        { q: "How do you get a table ready for an AI tool?", a: "As for a new analyst: one row per thing, clear names, descriptions with units and with what is left out, and each metric defined once. Then I test it with ten questions whose answers I know, and again after every change." }
       ],
-      q: "How do you use AI in your work?",
-      a: "I use it for first drafts: a query outline, a test, or a table description. I give it the tables, what one row means, and the rule I want. Then I check it the way I would check a new teammate. I read every line, run it, and compare one total with a number I already trust. The mistakes are usually quiet ones. The query runs, but a join repeats rows, or the last day of the month is missing. I do not let it decide what a metric means, because that is a business decision. I do not paste customer data into a tool the company has not approved. And if I cannot explain a line, it does not go in. The time I save goes into checking, and into talking to the people who use the number.",
-      short: "I use it for first drafts: a query outline, a test or a table description. I check it like a new teammate's work: read every line, run it, and compare one total with a number I trust. It does not decide what a metric means, and customer data stays out of tools the company has not approved. If I cannot explain a line, it does not go in.",
-      points: ["**First drafts.** A query outline, a test or a table description, given the tables, what one row means and the rule.", "**Check like a teammate.** Read every line, run it, and compare one total with a trusted number.", "**Quiet mistakes.** The query runs, but a join repeats rows or the last day is missing.", "**Limits.** It does not decide what a metric means, and customer data stays out of unapproved tools.", "**Explain every line.** If I cannot explain a line, it does not go in."],
+      q: "How do you use AI in your analysis work, and how do you check the SQL it writes?",
+      a: "I use it for first drafts: a query outline, a test, or a table description. I give it the tables, what one row means, and the rule I want. Then I check it the way I would check a new teammate. I read every line, because a query that runs is valid SQL, not a right number. First the grain: what is one row, before and after each join? If a join repeats rows, every total after it is too high. Then one total against the raw table, or against a number I already trust. Is the last day of the month in, and in which time zone? Is a rate total over total, or an average of averages? What did a filter leave out without telling me, and what happened to rows with no match? If a result is exactly double, I look for repeated rows first. I do not let the tool decide what a metric means, because that is a business decision. I do not paste customer data into a tool the company has not approved. And if I cannot explain a line, it does not go in. The time I save goes into checking, and into talking to the people who use the number.",
+      short: "I use it for first drafts: a query outline, a test or a table description. A query that runs isn't a right number yet, so I check it like a new teammate's work. What is one row, before and after each join? Does one total match the raw table? Is the last day in, and what did a filter drop? It doesn't decide what a metric means, and customer data stays out of unapproved tools.",
+      points: ["**First drafts.** A query outline, a test or a table description, given the tables and what one row means.", "**The grain first.** What is one row, before and after each join? Repeated rows make every total too high.", "**One total, dates, rates.** It matches the raw table, the last day is in, and a rate is total over total.", "**What is missing.** What did a filter leave out, and what happened to rows with no match?", "**Limits.** It doesn't decide what a metric means. No customer data in unapproved tools, and no line I can't explain."],
       basis: "sample",
+      own: "one query that an AI tool got wrong, and how you noticed.",
       s: "i-trustwill i-vercel",
       deep: [
         "**A doubled total that looked fine.** In Snowflake's worked example, one table held both daily and monthly rows for the same sales. Two of the assistant's totals came out exactly 2.00 times too high, and a third 1.94 times. Asked which stores missed their target, it said none did. Snowflake's comment: \"Nothing in the answers signals a problem.\" The assistant scored 1 of 4 and 0 of 4. With a grain column, written rules and verified queries, it scored 4 of 4 twice. [[sf-grain]]",
@@ -199,92 +144,8 @@
         "**How each one fails.** When a semantic layer cannot answer, you get an error message. When AI-written SQL fails, you get a wrong number that looks right. [[dbt-bench]]",
         "**Same question, new answer.** Microsoft says Copilot \"doesn't always produce the exact same response, even with the same input\". [[pbi-ai]] Copilot also answers the exact same prompt from a cache for 24 hours if the model has not changed, and Clear chat does not reset that. [[pbi-copilot]] So test each question in two or three different wordings, and again after the model refreshes.",
         "**Size.** Snowflake suggests keeping one semantic view under about 100,000 tokens. A token is a few characters of text. [[sf-best]]",
-        "**Power BI.** You can mark a model \"Approved for Copilot\", a setting called Prepped for AI until January 2026. [[pbi-ai pbi-archive]] Microsoft plans to retire standalone Copilot (the full-screen one in the left menu) and Copilot in apps by the end of January 2027; Copilot inside a report stays. [[pbi-new]] The older Q&A feature is being retired. Microsoft's Q&A page, as updated on September 10, 2026, says it goes away in February 2027, later than the December 2026 first announced. [[pbi-qna]]"
-      ] },
-    { id: "walkthrough", group: "rounds", imp: "more", title: "Project walkthroughs and stakeholder rounds",
-      why: "Monzo's first interview after the recruiter call is 45 minutes about one or two of your projects, and behavioral questions get a full hour [[monzo]]. At Amazon, each interviewer asks two or three behavioral questions [[amazon-bie]]. Candidates report rounds with stakeholders at Netflix and Instacart [[c-netflix2 c-instacart]], and 78% of postings name stakeholders (our count).",
-      what: "Tell one project as a problem, a choice, a result and a lesson. Say \"I\" for your part.",
-      more: [
-        { title: "A five-minute walkthrough (the times are a suggestion)",
-          head: ["Part", "What to say", "Time"],
-          rows: [
-            ["Problem", "Who needed what, and what went wrong without it", "45 seconds"],
-            ["Your part", "\"I did this. A teammate did that.\"", "15 seconds"],
-            ["The data", "The main table and what one row means", "45 seconds"],
-            ["The hard choice", "Two options, the one you picked, what you gave up", "90 seconds"],
-            ["Result", "What people do now that they did not do before", "45 seconds"],
-            ["Lesson", "One thing you would change", "30 seconds"]
-          ] },
-        "Then stop and ask, \"Which part would you like to go into?\"",
-        { title: "Five stories to have ready",
-          head: ["Story", "What they listen for"],
-          rows: [
-            ["You found a wrong number and fixed it", "How you noticed, whom you told, what stops it happening again"],
-            ["You disagreed about a definition", "Both sides, and how it was settled"],
-            ["You said no, or \"not yet\"", "A reason tied to their goal, and another option"],
-            ["You explained something technical to someone who is not", "The plain words you used"],
-            ["A project that did not go well", "An honest cause, and what you changed"]
-          ] },
-        "A recruiting firm's 2026 guide opens every data analyst interview with almost the same list: your last project, a stakeholder talk that went badly, your worst data problem, a metric definition you argued for, and a request you pushed back on [[k-da]] (blog only).",
-        { title: "Employers near Washington, on their own pages",
-          head: ["Employer", "How the interviews run"],
-          rows: [
-            [
-              "Booz Allen [[bah-process]]",
-              "A recruiter may contact you. Some roles have a skills-based technical test. Then \"a combo of technical screens and individual or panel interviews\", online or in person"
-            ],
-            [
-              "Deloitte US [[deloitte-tips]]",
-              "Two to three rounds: \"a mix of behavioral, technical, and case-based interviews, depending on the role\""
-            ],
-            [
-              "Navy Federal [[nfcu-faq]]",
-              "A test only if the posting says so, maybe a talk with a recruiter, then a panel that the hiring team picks. It may ask \"a mix of opinion-based, hypothetical and behavioral-style questions\" [[nfcu-guide]]"
-            ],
-            ["Peraton [[peraton]]", "A first screening with the hiring team, then more interviews with the same team"]
-          ] },
-        "**What candidates say about contractors there.** We found eleven short reports: four from Booz Allen, three from Guidehouse, two from Deloitte, and one each from SAIC and CACI. Where they give a number, there were one to three talks. Six were about the person's own resume or past work. Both at Deloitte had a case, one at Guidehouse asked about Excel and Power BI, and one there in 2022 had a live Python round [[c-bah c-bah-rds c-saic c-caci c-dgps c-guide-da c-guide-an c-guide-ds]] (candidate reports only). We read them only as search summaries, so treat them as hints.",
-        "**A meeting, played.** A dbt Labs manager and a former Vercel manager describe a round that copies a meeting with a stakeholder [[i-dbtlabs i-vercel]] (both on one coach's blog). Hilton's recruiters say that they ask behavioral questions [[hilton-tips]]."
-      ],
-      breaks: [
-        "**\"We built...\" from start to finish.** They cannot tell what you did.",
-        "**Starting with the tools.** Start with who needed what.",
-        "**A perfect story.** With no trade-off in it, there is nothing for them to ask about.",
-        "**Saying yes to every request.** In the role-play, asking first is the skill being tested."
-      ],
-      checks: [
-        "**Project walkthrough:** You explain one past project while they ask \"why?\" at each step.",
-        "**Stakeholder:** Anyone who uses your numbers or depends on them.",
-        "**Role-play:** The interviewer acts as a stakeholder, and you run the meeting.",
-        "**STAR:** Situation, task, action, result: an order for telling a story.",
-        "**Trade-off:** What you gave up to get what you chose.",
-        "**Scope:** What the work includes, and what it does not."
-      ],
-      next: [
-        { q: "How many stories do I need?",
-          a: "Five cover most loops. For Amazon, prepare about ten. Five interviews with two or three behavioral questions each make 10 to 15 [[amazon-bie]] (our arithmetic). Match each story to one of its Leadership Principles." },
-        { q: "What was your part?",
-          a: "Monzo says \"we're interviewing you, not your team\". [[monzo]] Say \"I\" for your work and name what others did." },
-        { q: "Why not something simpler?", a: "Have the option you turned down ready, with the reason." },
-        { q: "How do you know it helped?",
-          a: "Use something people did differently: a report they dropped, a question they stopped asking. Do not invent a percentage." }
-      ],
-      q: "Walk me through a project you are proud of.",
-      a: "Our operations team had two different numbers for how busy each station was, so nobody trusted either one. My job was to give them one number. I met the two people who used it most and found that one counted failed starts and the other did not. We agreed to count completed charges only. I built one table with a row per charge, and a check that compares its total with the raw data every morning. The hard choice was how far back to go. I fixed six months, not two years, because six months is all they compare against. The weekly meeting stopped arguing about the number and started talking about two slow stations. One thing I would do differently: I told people about the change on the day it went live. A week of notice would have saved a lot of questions.",
-      short: "Operations had two numbers for how busy each station was, so nobody trusted either. I found one counted failed starts and the other did not, so we agreed on completed charges, and I built one table checked daily against raw data. I fixed six months of history, not two years, because that is all they compare against. The meeting moved on to two slow stations, and next time I would tell people a week ahead.",
-      points: ["**The problem.** Who needed what, and what went wrong without it.", "**Say \"I\".** Name my part: meeting the two main users, finding the difference, building the table.", "**The hard choice.** Two options, the one I picked, and what I gave up: six months, not two years.", "**The result.** What people do now: the meeting talks about slow stations, not the number.", "**One lesson.** What I would change, like telling people a week ahead."],
-      basis: "sample",
-      s: "monzo",
-      deep: [
-        "**How depth is judged.** The dbt Labs manager describes four levels: you do not know the idea, you know the theory, you have done it, or you have done it, thought about the edge cases, and could teach them something. [[i-dbtlabs]] To reach the fourth, bring one edge case that surprised you.",
-        "**Failure is a real question.** The same manager wants to see whether you can be honest about what went wrong. [[i-dbtlabs]] Monzo says examples that did not go perfectly are \"often the most insightful\". [[monzo]]",
-        "**This is the easiest round to prepare for.** A former Meta director is \"always surprised at how little people prepare\" for it, \"because these are stories you already have\". [[i-metadir]] The advice in that interview: write down answers to 20 likely questions, practice them out loud, then do 20 more.",
-        "**They ask about your resume line by line.** One head of data marks lines on the printed resume and asks about each. A resume that repeats the posting's exact wording makes that manager suspicious. [[i-gldn]]",
-        "**Prepare three lengths** (our advice): one minute, five minutes, and 15 minutes with slides. A course site puts the walkthrough at 10 to 15 minutes with interruptions [[b-aecom]] (blog only). One Coinbase candidate had a 25-minute deck and 20 minutes of questions [[c-coinbase]] (candidate report only).",
-        "**A technical talk to a panel.** Several people who interviewed at MITRE in McLean describe one, often 20 minutes long and on a topic they could choose, and then questions about the talk and about themselves [[c-mitre]] (candidate reports only, read as a search summary).",
-        "**Slides for a remote panel** (our advice): put the answer on the first slide, one chart per slide, and the model and tests at the back.",
-        "**Numbers you cannot share.** Say \"a mid-size retailer\", and give a ratio: \"the refresh went from an hour to ten minutes\".",
-        "**A tool you have not used at work.** Say so, then show the bridge: \"I have not used Looker in a job. I have defined the same kind of metric in SQL views. The part I would need to learn is how Explores control joins.\""
+        "**Power BI.** You can mark a model \"Approved for Copilot\", a setting called Prepped for AI until January 2026. [[pbi-ai pbi-archive]] Microsoft plans to retire standalone Copilot (the full-screen one in the left menu) and Copilot in apps by the end of January 2027; Copilot inside a report stays. [[pbi-new]] The older Q&A feature is being retired. Microsoft's Q&A page, as updated on September 10, 2026, says it goes away in February 2027, later than the December 2026 first announced. [[pbi-qna]]",
+        "**Two more good uses.** Let it explain a function that you don't know, or draft the text around a chart, and edit that text yourself. Run a new query on a small sample first."
       ] },
     { id: "live", group: "rounds", imp: "more", title: "Live rounds, timed tests and AI rules",
       why: "Amazon's online assessment for BI engineers has two SQL parts, and its phone screens last 60 minutes [[amazon-bie]]. Capital One says that some roles take an hour-long online test [[capitalone]]. Candidates report timed or live SQL at Instacart, Netflix, Coinbase and Capital One [[c-instacart c-netflix2 c-coinbase c-capone]].",
@@ -371,7 +232,8 @@
         "**Typing at once.** You may solve the wrong problem quickly.",
         "**Going quiet.** They can only grade what they can see and hear.",
         "**\"It runs, so it is done.\"** Check the total.",
-        "**Guessing the AI rule.** Ask the recruiter, for each round."
+        "**Guessing the AI rule.** Ask the recruiter, for each round.",
+        "**Saying yes to every request.** In the played meeting, asking first is the skill that they test."
       ],
       checks: [
         "**Live coding:** You write code while someone watches, and you talk as you go.",
@@ -387,7 +249,10 @@
         { q: "What if I do not finish?",
           a: "Say how you would finish it. One Instacart candidate ran out of time on the last question and still reached the later rounds [[c-instacart]] (candidate report only)." },
         { q: "What if the interviewer says nothing?",
-          a: "Keep talking, and check in: \"Does this match what you had in mind?\"" }
+          a: "Keep talking, and check in: \"Does this match what you had in mind?\"" },
+        { q: "I run sales. I need a dashboard of rep performance by Friday. Can you do it?", a: "\"Yes, and a few questions first. What will you decide with it: coaching, quotas or bonuses? And by performance, do you mean bookings, revenue or the number of deals closed? They rank people differently. By Friday I can show bookings by rep for this quarter next to last quarter, from data that we already trust. The full version, with win rates, comes by the 15th. Commissions will not be in it. I will check the totals with your operations lead before you share it.\"" },
+        { q: "Your join returns too many rows. What happened?", a: "\"A fan-out: several rows of one table match each row of the other. I total that table to one row per key before I join.\"" },
+        { q: "Why not something simpler?", a: "Name the simpler option that you turned down, and the reason. Then say what your choice costs." }
       ],
       q: "How do you work through a live SQL question?",
       a: "I read the question twice and say it back in my own words. Then I ask what one row of each table means, and what to do with ties, missing values and canceled orders. I say my plan before I type. For example: total the fees to one row per session, then join. I build the query in steps and look at a few rows after each one, so a mistake shows up early. While I type, I say what I am doing and why. If I forget a function name, I say what it should do and ask if I can look it up. When I have a result, I check it. Does the total match the table I started from? Does the number of rows make sense? If I get stuck, I say what I know, what I am unsure of, and what I would try next.",
@@ -407,7 +272,15 @@
         "**When nobody mentions AI,** assume it is not allowed [[b-fpds]] (blog only). In a survey of 400 engineering leaders by Karat, which sells interviews, 62% of US organizations still ban it in technical interviews. [[b-fpds]]",
         "**Camera on, photo ID ready.** Booz Allen wants your camera on in interviews and in online assessments, and may take your picture to check who you are. [[bah-faq]]",
         "**Never use a hidden helper.** Datadog and Elastic both say that misuse or misrepresentation can end your application. [[ai-datadog ai-elastic]]",
-        "**If you freeze under a clock,** practice the clock. Meta's advice to software engineers: practice under time pressure, do a mock interview with a friend if you can, and think out loud in the round. [[meta-prep]] One data engineer who kept freezing in live rounds says that explaining answers out loud under time pressure is what helped (a personal blog, not linked)."
+        "**If you freeze under a clock,** practice the clock. Meta's advice to software engineers: practice under time pressure, do a mock interview with a friend if you can, and think out loud in the round. [[meta-prep]] One data engineer who kept freezing in live rounds says that explaining answers out loud under time pressure is what helped (a personal blog, not linked).",
+        "**Which rounds to expect.** There is no standard set. Plan for six kinds: a SQL test, a data modeling talk, a take-home or timed task, a talk about a past project, a business case, and a behavioral or stakeholder round. Ask the recruiter which ones you will get.",
+        "**What employers print: Monzo and GitLab.** Monzo, analytics engineer (UK): a recruiter call, 45 minutes about one or two projects, a take-home with a week of time, a one-hour case study, a one-hour behavioral round. It judges how you structure work, think about trade-offs and explain decisions, and it wants work that is not over-engineered. [[monzo]] GitLab: a 30-minute recruiter screen, a data manager or director, a take-home, the data team, business partners, possibly a vice president. [[gitlab]]",
+        "**What employers print: Amazon and incident.io.** Amazon, BI engineer: an online assessment with two SQL parts and a work style part, one or two phone screens of 60 minutes, five interviews of 55 minutes. They judge SQL and basic scripting, metrics and reports, business questions with basic statistics, and the Leadership Principles. [[amazon-bie]] incident.io in 2022: a one-hour technical call, a take-home of two hours at most, a 45-minute skills interview, an hour on culture. [[incident]]",
+        "**What candidates add.** Netflix: a SQL screen, and then mostly conversation. [[c-netflix2]] Capital One: a final business case of two hours. [[c-capone]] Each is one anonymous report.",
+        "**Near Washington.** Booz Allen: a recruiter may call, some roles have a technical test, then technical screens and single or panel interviews. [[bah-process]] Deloitte US: two to three rounds, behavioral, technical or with a case, depending on the role. [[deloitte-tips]] Navy Federal: a test only if the posting says so, perhaps a recruiter, then a panel that the hiring team picks. It may mix questions about your opinion, \"what if\" questions and questions about your past. [[nfcu-faq nfcu-guide]] Peraton: a first screening with the hiring team, then more interviews with the same team. [[peraton]] Hilton's recruiters say that they ask behavioral questions. [[hilton-tips]]",
+        "**What candidates say about contractors there.** Eleven short reports, read only as search summaries, so take them as hints. Where they give a number, there were one to three talks. Six were about the person's own resume or past work. Both at Deloitte had a case. One at Guidehouse asked about Excel and Power BI, and one there had live Python in 2022. [[c-bah c-bah-rds c-saic c-caci c-dgps c-guide-da c-guide-an c-guide-ds]]",
+        "**An example out loud.** \"We want each customer's total fees for November, and customers with no fees should show zero. Is that right? What is one row in each table? I think `sessions` has one row for each charging session, and `session_fees` can have several, so I total the fees for each session before I join. Do canceled sessions and refunds count? Then I use a left join from customers, so that customers with no fees stay in, and `COALESCE` turns their empty total into zero. At the end, the grand total must match the raw fees for November, with one row for each customer.\"",
+        "**The meeting with a stakeholder, played.** Managers from dbt Labs and Vercel describe a round that copies such a meeting [[i-dbtlabs i-vercel]], and candidates report one at Netflix and Instacart. [[c-netflix2 c-instacart]] Ask what they want to decide, and what they use today. Agree on what one word means, such as \"customer\" or \"active\". Offer two options with dates: something small by Friday, the full version by the 15th. Say what will not be in it. Repeat the agreement in one sentence."
       ] },
     { id: "takehome", group: "rounds", imp: "more", title: "Take-homes: formats and grading",
       why: "Monzo, GitLab and incident.io all include one [[monzo gitlab incident]], and we read 17 that employers have published. For BI titles they vary more: we found a take-home of about 2 hours, an online assessment at Amazon [[amazon-bie]], and a 60-minute task at Carrot [[j-carrot]]. Some teams use none [[i-dbtlabs i-vercel]], so ask the recruiter.",
@@ -459,7 +332,9 @@
         "**Building too much.** Monzo asks for pragmatic work. [[monzo]] Extra models are extra things to defend.",
         "**Hiding a gap.** They will find it in the debrief.",
         "**No instructions.** If they cannot run it, they cannot score it.",
-        "**Fixing data silently.** Every removed or changed row needs a line in the README."
+        "**Fixing data silently.** Every removed or changed row needs a line in the README.",
+        "**Walking through the notebook cell by cell.** Start with the answer.",
+        "**A result with no range, and no limit.** Name the main limit before they do."
       ],
       checks: [
         "**Take-home:** An exercise you do in your own time and send back.",
@@ -472,7 +347,10 @@
       next: [
         { q: "What if the data were 100 times bigger?", a: "Name the slowest step first, then the fix." },
         { q: "Why did you remove those rows?", a: "Give the count, the reason, and the effect on the total." },
-        { q: "Change this rule for us.", a: "Say what else the change affects before you type." }
+        { q: "Change this rule for us.", a: "Say what else the change affects before you type." },
+        { q: "Does your answer change if you keep the rows that you dropped?", a: "Give the result both ways. If it does not change, say so. If it does, explain which version you trust." },
+        { q: "What would you do with another week?", a: "The one check that would most change your confidence, such as a holdout period or a second data source. Not a longer list of features." },
+        { q: "Your model is a black box to us. Explain it.", a: "Say what goes in, what comes out, how good it is on data it had not seen, and one example: \"for this customer it predicts 12%, mostly because of the late payment\"." }
       ],
       q: "Walk us through your take-home.",
       a: "The question was [one sentence]. The short answer is [number], and I trust it because it matches [source total]. The main table has one row per [thing]. I chose that because [question] needs it. I found [count] problems in the raw data. The biggest was [problem], and it would have changed the answer by [amount]. I handled it by [rule], and that is written in the README. There was one real judgment call: [call]. I chose [option]. If the business sees it the other way, the change is one line, here. I did not get to [gap]. With another day I would do that first. Before running this every day, I would add [check] and [alert]. I can show you the tests or make a change live, whichever is more useful.",
@@ -490,7 +368,12 @@
         "**What sinks a submission.** One employer lists a project that does not run, a grain never stated, tests that check nothing, and README claims the code does not support.",
         "**Unfinished can win.** One says an incomplete solution with clear reasoning beats a complete one with none.",
         "**The costliest mistake is a wrong number that looks fine.** Two rubrics warn about exactly that.",
-        "**Oversized ones exist.** One candidate reported an oversized take-home, passing it, and then silence [[c-fetch]] (candidate report only). It is fair to ask how long it should take and what happens next."
+        "**Oversized ones exist.** One candidate reported an oversized take-home, passing it, and then silence [[c-fetch]] (candidate report only). It is fair to ask how long it should take and what happens next.",
+        "**A five-minute talk (our advice).** The question and your recommendation in two sentences (45 seconds). What one row is, what you removed and why, and one total that you checked (60). What you compared or modeled, and why that method (90). The number with its range, and what it means for the decision (60). What could be wrong, and the next step (45). Then stop, and ask which part they want to go into. One slide or one page for each part is enough.",
+        "**Analyst jobs have it too.** Capital One's Data Science Challenge asked one candidate to compare outcome rates between groups. A data task came before a Fairfax County panel. Prosper gave a case tied to the job. [[capitalone pc-cap-da gd-fairfax aced-prosper]]",
+        "**Practice on public data that you choose yourself,** not on another candidate's published solution.",
+        "**The README for a data task, in this order:** the answers to their questions, how to run it, what one row is in each table, the problems that you found with their effect, and your assumptions.",
+        "**An example (made up).** \"The question was which stations lose money. The answer is the first line of my README: three stations, with the amount for each. Some sessions had two fee rows, and 40 sessions had no station. So I built one table with one row per session and the fees totaled, and a table of stations. The total fees match the raw table to the cent. I assumed that a refund belongs to the month of its session, and I wrote that down. With another day, I would fill in the missing stations from the operations team's list.\""
       ] }
   ]);
 })();

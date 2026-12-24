@@ -9,7 +9,7 @@
 **Audiences covered:** recruiter-screen, hiring-manager
 **Evidence strength:** Weak: Hilton publishes interview tips only; no report exists for this title, this team or any Hilton real estate or capital projects job; 5 reports for other Hilton corporate jobs (2 from 2025 or 2026), plus at least 3 older reports on the video step for other Hilton jobs, read only as search summaries.
 **Process in one line:** application, then a recruiter prescreen, possibly a one-way recorded video (some Hilton jobs; about 3 days to finish in several reports, 7 in one), and a hiring manager interview, perhaps followed by a case or a talk with the wider team: 2 to 3 steps, a few days to several weeks to an offer [candidate reports only, from other Hilton corporate jobs, 2015 to 2026; the steps for this team are inferred]; the posting closes 2027-01-22.
-**Study first:** [Capex, opex and budget tracking](../../site/subject.html?id=capex), [Vendors, contracts and buying](../../site/subject.html?id=vendors), [Excel](../../site/subject.html?id=excel)
+**Study first:** [Budget, earned value and cost forecasts](../../site/subject.html?id=pm-budget), [Vendors and buying: sourcing, bids, contracts and negotiation](../../site/subject.html?id=vendors), [Excel](../../site/subject.html?id=excel)
 **Biggest risk:** with no facilities, real estate, construction or procurement work behind you (report 092), the hiring manager may prefer someone who has run office projects, so a clear budget tracker and capital approval answer have to carry the interview [inferred from JD and report 092].
 
 ## The 15-minute version (More important)
@@ -97,27 +97,23 @@ Typical: 2 to 3 steps after the application (a recruiter screen, a hiring manage
 Study sheet for the job family: [Program or project manager](../../site/prepare.html?job=pm)
 
 In order of importance:
-- More important: [Capex, opex and budget tracking](../../site/subject.html?id=capex) `capex`: budget tracking, variance, accruals and the capital request; the site's guide names office fit-outs.
-- More important: [Vendors, contracts and buying](../../site/subject.html?id=vendors) `vendors`: RFPs, scorecards and the three-way match for invoice and PO work.
+- More important: [Budget, earned value and cost forecasts](../../site/subject.html?id=pm-budget) `pm-budget`: budget tracking, variance, accruals and the capital request; the site's guide names office fit-outs; forecasting a budget; earned value itself is not in the posting.
+- More important: [Vendors and buying: sourcing, bids, contracts and negotiation](../../site/subject.html?id=vendors) `vendors`: RFPs, scorecards and the three-way match for invoice and PO work; comparing contractor bids fairly.
 - More important: [Excel](../../site/subject.html?id=excel) `excel`: the budget tracker and occupancy numbers.
-- More important: [Stakeholders and status reports](../../site/subject.html?id=pm-people) `pm-people`: status notes and slides for a senior director.
-- More important: [Scope, schedule and critical path](../../site/subject.html?id=plan) `plan`: several projects from planning to move-in.
+- More important: [Stakeholders, priorities and status reports](../../site/subject.html?id=pm-people) `pm-people`: status notes and slides for a senior director.
+- More important: [Scope, schedule, critical path and delays](../../site/subject.html?id=plan) `plan`: several projects from planning to move-in.
 - More important: [Improve a dashboard](../../site/subject.html?id=dash) `dash`: the occupancy and project dashboards in the posting.
 - More important: [Risk, issues and change control](../../site/subject.html?id=pm-risk) `pm-risk`: risks and changes on renovations.
-- More important: [Budget and earned value](../../site/subject.html?id=pm-budget) `pm-budget`: forecasting a budget; earned value itself is not in the posting.
 - More important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`: behavioral answers with numbers.
 - More important: [The owner's side of capital projects](../../site/subject.html?id=pm-capital) `pm-capital`: closeout, occupancy analysis and move readiness are named in the posting; who signs what, desk ratios, and work in an occupied building.
 - More important: [What do you know about our industry?](../../site/subject.html?id=ind-how) `ind-how`: why Hilton and a question about hospitality are reported at the recruiter prescreen.
-- More important: [The hiring manager screen](../../site/subject.html?id=hire-manager) `hire-manager`: the hiring manager interview is where the missing facilities background will be tested [inferred from JD and report 092].
+- More important: [Why this job, why them, and why you?](../../site/subject.html?id=why) `why`: the hiring manager interview is where the missing facilities background will be tested [inferred from JD and report 092]; the headquarters plan and the workplace ranking; no facilities, real estate, construction or procurement work yet.
 - Less important: [Change orders and cost reports](../../site/subject.html?id=changes) `changes`: contractor change orders on renovations; the posting does not name them.
-- Less important: [Construction bids and subcontracts](../../site/subject.html?id=bids) `bids`: comparing contractor bids fairly.
 - Less important: [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile`: invoices against purchase orders.
 - Less important: [Recorded video and AI interviewers](../../site/subject.html?id=oa-video) `oa-video`: the one-way video some Hilton jobs use, with about 3 days to finish in several reports for other jobs [candidate reports only]; not reported for this team.
 - Less important: [Program manager interviews, employer by employer](../../site/subject.html?id=rounds-pm) `rounds-pm`: general program manager rounds; no Hilton entry.
-- Less important: [Why this job, and why them?](../../site/subject.html?id=why) `why`: the headquarters plan and the workplace ranking.
 - Less important: [Construction and engineering](../../site/subject.html?id=ind-build) `ind-build`: it has a sentence for this team's office projects; contract types and lead times.
-- Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: no facilities, real estate, construction or procurement work yet.
-- Less important: [Thank-you notes and follow-up](../../site/subject.html?id=hire-follow) `hire-follow`: Hilton's own tips ask for a thank-you note after the interview ([2]).
+- Less important: [Your questions at the end, and the follow-up](../../site/subject.html?id=questions) `questions`: Hilton's own tips ask for a thank-you note after the interview ([2]).
 - Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: no reports either way: no report describes a technical round for this team or any Hilton real estate job, and the posting asks for no coding, so a puzzle is unlikely but not ruled out.
 - Can skip: none.
 

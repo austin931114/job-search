@@ -9,7 +9,7 @@
 **Audiences covered:** recruiter-screen, hiring-manager, panel-mixed
 **Evidence strength:** Weak: Holder publishes no interview steps; no report exists for this title; 9 to 11 Glassdoor reports for other Holder jobs (2 from 2025 or 2026, 1 for project controls), read only as search summaries; the posting and three sister postings are detailed; one Mandarin search found no post.
 **Process in one line:** application, then a short recruiter or HR phone screen, then interviews at an office or project with several people (often about five, up to VP level), then a drug test and background screening: 2 interview steps and 4 weeks to 2 months to an offer [candidate reports only, from other Holder jobs, 2015 to 2026; no report for this title]; no test or take-home is reported.
-**Study first:** [Change orders and cost reports](../../site/subject.html?id=changes), [When two numbers disagree](../../site/subject.html?id=reconcile), [Cost forecasting, billing and month-end](../../site/subject.html?id=pm-forecast)
+**Study first:** [Change orders and cost reports](../../site/subject.html?id=changes), [When two numbers disagree](../../site/subject.html?id=reconcile), [Budget, earned value and cost forecasts](../../site/subject.html?id=pm-budget)
 **Biggest risk:** the posting is about five months old and its 2026-12-02 refresh was a board-wide update, so the Manassas seat may already be filled; ask the recruiter, and keep the Bristow Cost Engineer posting (same duties, opened 2026-11-03) as the alternative.
 
 ## The 15-minute version (More important)
@@ -98,21 +98,18 @@ Study sheet for the job family: [Project controls and scheduling](../../site/pre
 In order of importance:
 - More important: [Change orders and cost reports](../../site/subject.html?id=changes) `changes`: the first duty; it covers pay applications, the schedule of values and retainage, how Holder's SCOs and PCCOs map to Procore, and billing for MEP equipment before it is installed (the MEP manifest).
 - More important: [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile`: the cash flow discrepancy question and billing against work done.
-- More important: [Cost forecasting, billing and month-end](../../site/subject.html?id=pm-forecast) `pm-forecast`: cost projections and owner billing are named; it works a cash flow check and over and under billing, the closest site text to the one reported technical question.
-- More important: [Budget and earned value](../../site/subject.html?id=pm-budget) `pm-budget`: cost projections and forecasts to complete.
+- More important: [Budget, earned value and cost forecasts](../../site/subject.html?id=pm-budget) `pm-budget`: cost projections and owner billing are named; it works a cash flow check and over and under billing, the closest site text to the one reported technical question; cost projections and forecasts to complete.
 - More important: [Excel](../../site/subject.html?id=excel) `excel`: change logs and cost data.
 - More important: [Data center construction and commissioning](../../site/subject.html?id=dc-build) `dc-build`: what drives a data center build and late equipment.
 - More important: [Procore administration](../../site/subject.html?id=procore) `procore`: Holder names Procore in its cost manager posting.
 - More important: [Risk, issues and change control](../../site/subject.html?id=pm-risk) `pm-risk`: the posting asks you to mind company and project risk.
 - More important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`: conflict with an outside party, calmly.
-- More important: [Why this job, and why them?](../../site/subject.html?id=why) `why`: why construction is asked in most reports.
+- More important: [Why this job, why them, and why you?](../../site/subject.html?id=why) `why`: why construction is asked in most reports; a move into construction, and "why construction" comes up in most reports.
 - More important: [Construction and engineering](../../site/subject.html?id=ind-build) `ind-build`: why Holder and why construction are asked; it has a sentence for Holder and the data center market.
-- More important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: a move into construction, and "why construction" comes up in most reports.
-- Less important: [Delays and recovery schedules](../../site/subject.html?id=delay) `delay`: late equipment and its cost.
-- Less important: [Scope, schedule and critical path](../../site/subject.html?id=plan) `plan`: schedule basics for change time impact.
+- Less important: [Scope, schedule, critical path and delays](../../site/subject.html?id=plan) `plan`: late equipment and its cost; schedule basics for change time impact.
 - Less important: [Primavera P6 schedules](../../site/subject.html?id=p6) `p6`: Holder's schedulers use it; not named for this job; no reports either way.
-- Less important: [Construction bids and subcontracts](../../site/subject.html?id=bids) `bids`: how subcontracts are bought.
-- Less important: [Data center and colocation basics](../../site/subject.html?id=dc-basics) `dc-basics`: vocabulary for the MEP scope.
+- Less important: [Vendors and buying: sourcing, bids, contracts and negotiation](../../site/subject.html?id=vendors) `vendors`: how subcontracts are bought.
+- Less important: [Data center power and cooling](../../site/subject.html?id=dc-power) `dc-power`: vocabulary for the MEP scope.
 - Less important: [Data center interviews](../../site/subject.html?id=rounds-dc) `rounds-dc`: what planners are asked elsewhere.
 - Less important: [From the offer to your first day](../../site/subject.html?id=hire-checks) `hire-checks`: the drug test and background screening after the offer.
 - Can skip: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: the one project controls report describes its technical questions, finding discrepancies in cash flow projections and reasoning to a solution (2024; [8]), the other reports describe fit and experience questions ([9]), and the posting asks only for "computer skills" ([1]); none of this is an algorithm puzzle.

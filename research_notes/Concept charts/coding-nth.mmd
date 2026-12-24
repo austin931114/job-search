@@ -1,0 +1,10 @@
+flowchart TD
+  accTitle: Third highest salary with a tie at 90
+  accDescr: The salaries are 100, 90, 90 and 80. ROW_NUMBER 3 is a 90, which is wrong. RANK has no 3, so no rows. DENSE_RANK 3 is 80, and MAX around it gives NULL when there are too few salaries.
+  s(["Salaries: 100, 90, 90, 80"]) --> n[ROW_<br/>NUMBER]
+  s --> d[DENSE_<br/>RANK]:::key
+  s --> r[RANK]
+  n -->|"1, 2, 3, 4"| x["Third: 90"]:::bad
+  d -->|"1, 2, 2, 3"| y["Third: 80"]
+  r -->|"1, 2, 2, 4"| z[No rank 3]:::bad
+  y --> m["MAX: NULL if too few"]:::good

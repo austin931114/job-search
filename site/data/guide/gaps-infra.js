@@ -521,7 +521,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep",
      "h": "Deep dive: why the job needs it",
      "tier": "more",
-     "p": "PointClickCare's Database Analyst posting asks for scripts for data fixes, imports and other data changes in SQL Server, with transactions, error handling, backups, validation and batches, and the Database Analyst reports on the card all include a SQL test (candidate reports, not rechecked). Vantage names approved schema changes through change management and CI/CD, including Liquibase, with GitHub and Azure DevOps. Woolpert names deployment pipelines and prefers CI/CD for Power BI with Azure DevOps. Moves, upgrades and table changes already covers PostgreSQL and MySQL table changes; this section is the SQL Server and release side."
+     "p": "PointClickCare's Database Analyst posting asks for scripts for data fixes, imports and other data changes in SQL Server, with transactions, error handling, backups, validation and batches, and the Database Analyst reports on the card all include a SQL test (candidate reports, not rechecked). Vantage names approved schema changes through change management and CI/CD, including Liquibase, with GitHub and Azure DevOps. Woolpert names deployment pipelines and prefers CI/CD for Power BI with Azure DevOps. \"Changing a table that is in use\" covers PostgreSQL and MySQL; this part is the SQL Server and release side."
     },
     {
      "part": "deep",
@@ -607,7 +607,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       "Schema change: `liquibase rollback --tag=before-BUILD` runs the `--rollback` lines of the changesets deployed after that tag. Preview it with `rollback-sql`. Roll back before anyone edits a changeset, or the checksums no longer match.",
       "Formatted SQL changesets roll back only if they have `--rollback` lines; `update-testing-rollback` in the test stage proves those lines work.",
       "A rollback that reverses a DROP, DELETE or TRUNCATE can't bring the data back. Liquibase's docs say to keep the data yourself, so copy it or take a backup first.",
-      "Often the safer way back is forward: a new changeset that fixes the problem, through the same pipeline. Release strategies and rollback covers expand and contract.",
+      "Often the safer way back is forward: a new changeset that fixes the problem, through the same pipeline. \"Releases: strategy, failure and rollback\" covers expand and contract.",
       "Data fix: the audit table and the backup table are the way back."
      ]
     },
@@ -1456,7 +1456,9 @@ window.GUIDE = (window.GUIDE || []).concat([
       "**What about apps with no single sign-on or provisioning?** List them, each with an owner. Microsoft advises a set process for apps that need manual deprovisioning, such as a ticket raised for the app owner.",
       "**Someone moves from Finance to Sales. When does the Finance access go?** After a handover window. Entra's job change templates remove all of the person's access package assignments, after 15 days by default.",
       "**What does an auditor want to see for a leaver?** The HR termination time, the time each account was disabled, and the ticket. NIST SP 800-53 control PS-4 asks you to disable access within a set time of termination.",
-      "**A service account's owner leaves. What then?** Name a new owner. Microsoft asks you to record each service account's owner, purpose, permissions and expected lifetime, and to confirm it on a schedule."
+      "**A service account's owner leaves. What then?** Name a new owner. Microsoft asks you to record each service account's owner, purpose, permissions and expected lifetime, and to confirm it on a schedule.",
+      "**What does SCIM add, if a company already has single sign-on?** Single sign-on checks people at the door. SCIM keeps the guest list up to date, and takes names off it. The identity provider calls the app's SCIM API: GET `/Users` with a filter to find someone, POST to create, PATCH or PUT to change or switch off. Without it, a person who left can't sign in, but the account, its data and its API tokens may stay.",
+      "**Someone who left still has access to one app. What do you check?** I treat it as urgent and switch the account off by hand first. Then I look for the cause in three steps. Did the identity provider send the change? Its provisioning log says so. Did the app act on `active=false`? An app can answer 200 and still ignore it. Did the open sessions and API tokens end too?"
      ]
     },
     {
@@ -1651,6 +1653,15 @@ window.GUIDE = (window.GUIDE || []).concat([
        ]
       ]
      }
+    },
+    {
+      "h": "More to know",
+      "ul": [
+        "Okta and Entra ID do not send the same thing. Okta sends \"replace\" with `{\"active\": false}`. It never sends DELETE, and it sends nothing when a user is only suspended. By default, Entra ID sends \"Replace\" with a capital R and the text \"False\"; the flag `aadOptscim062020` in the address switches to the standard form. If most calls fail, Entra ID tries only once a day, and stops after more than four weeks.",
+        "Three details for people who build or debug SCIM. Pages start at 1, not at 0. For a user that exists already, Okta expects a 409. And SCIM and SAML must name the user in the same way: on GitHub, the SCIM `userName` has to match the SAML `NameID`."
+      ],
+      "tier": "more",
+      "part": "deep"
     }
    ],
    "check": [
@@ -1737,6 +1748,22 @@ window.GUIDE = (window.GUIDE || []).concat([
      "title": "Introduction to Active Directory service accounts",
      "url": "https://learn.microsoft.com/en-us/entra/architecture/service-accounts-on-premises",
      "why": "One account per service, no privileged groups, and what to document for each service account. Page updated 2026-02-26. Read 2026-12-23."
+    },
+    {
+      "title": "Okta: scim 20",
+      "url": "https://developer.okta.com/docs/api/openapi/okta-scim/guides/scim-20/"
+    },
+    {
+      "title": "Microsoft: application provisioning config problem scim compatibility",
+      "url": "https://learn.microsoft.com/en-us/entra/identity/app-provisioning/application-provisioning-config-problem-scim-compatibility"
+    },
+    {
+      "title": "Microsoft: how provisioning works",
+      "url": "https://learn.microsoft.com/en-us/entra/identity/app-provisioning/how-provisioning-works"
+    },
+    {
+      "title": "RFC 7644: the SCIM protocol",
+      "url": "https://www.rfc-editor.org/rfc/rfc7644.html"
     }
    ]
   },
@@ -2749,12 +2776,12 @@ window.GUIDE = (window.GUIDE || []).concat([
      "h": "What goes into a GPU cluster build",
      "tier": "more",
      "ul": [
-      "Power and cooling first. A DGX B200 draws up to 14.3 kW, so three need up to 42.9 kW before switches and storage. GB200 NVL72 racks cool their GPUs and CPUs with liquid. The room side is in Power and cooling and in Capacity planning.",
+      "Power and cooling first. A DGX B200 draws up to 14.3 kW, so three need up to 42.9 kW before switches and storage. GB200 NVL72 racks cool their GPUs and CPUs with liquid. The room side is in Data center power and cooling and in Capacity planning.",
       "Compute, counted in scalable units: 32 DGX B200 per SU in NVIDIA's reference design.",
       "The compute fabric: leaf and spine switches, NICs, cables and optics. The one-SU B200 build lists 252 compute and UFM cables and 256 spine-leaf cables.",
       "Storage and its fabric, sized by speed: NVIDIA's B200 guide gives 40 GBps reads and 20 GBps writes per SU (standard) up to 125 and 62 (enhanced).",
       "In-band and out-of-band networks, management servers, racks, PDUs and, for liquid cooling, coolant distribution.",
-      "The bill of materials (BOM) lists every part with its quantity. Lead times change with the market, so ask each supplier and quote the date; see Lead times, stock and freight."
+      "The bill of materials (BOM) lists every part with its quantity. Lead times change with the market, so ask each supplier and quote the date; see Lead times, stock, MRP and shortages."
      ]
     },
     {

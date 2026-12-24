@@ -15,7 +15,7 @@ window.CARD["meridianlink-implementation-analyst"] = {
  "line": "a confirmation email, then Talent Acquisition sets up a virtual interview on camera that may include a skills-based exercise; Glassdoor shows a recruiter screen, one or two interviews and sometimes a final round, about 2 weeks in older reports [candidate reports only, 2021 and undated]; any offer depends on background, credit and drug screens.",
  "risk": "no bank, credit union or lending software work, and no project manager title (report 071).",
  "first": [
-  "onboarding",
+  "tam-account",
   "plan",
   "pm-risk"
  ],
@@ -79,7 +79,7 @@ window.CARD["meridianlink-implementation-analyst"] = {
   {
    "tier": "more",
    "ids": [
-    "onboarding"
+    "tam-account"
    ],
    "why": "client deployments and onboarding are the job."
   },
@@ -150,7 +150,6 @@ window.CARD["meridianlink-implementation-analyst"] = {
   {
    "tier": "more",
    "ids": [
-    "writing",
     "reply"
    ],
    "why": "proactive client communication."
@@ -158,9 +157,9 @@ window.CARD["meridianlink-implementation-analyst"] = {
   {
    "tier": "more",
    "ids": [
-    "advise"
+    "angry"
    ],
-   "why": "best practice advice and client requests."
+   "why": "best practice advice and client requests; clients who miss deadlines or ask for too much."
   },
   {
    "tier": "more",
@@ -186,13 +185,6 @@ window.CARD["meridianlink-implementation-analyst"] = {
   {
    "tier": "less",
    "ids": [
-    "angry"
-   ],
-   "why": "clients who miss deadlines or ask for too much."
-  },
-  {
-   "tier": "less",
-   "ids": [
     "sql"
    ],
    "why": "not named in the posting; common in implementation loops elsewhere (as of 2026-12-23)."
@@ -207,7 +199,6 @@ window.CARD["meridianlink-implementation-analyst"] = {
   {
    "tier": "less",
    "ids": [
-    "demo",
     "roleplay"
    ],
    "why": "case sessions are possible; no reports either way."
@@ -218,13 +209,6 @@ window.CARD["meridianlink-implementation-analyst"] = {
     "stories",
     "why",
     "questions"
-   ],
-   "why": "."
-  },
-  {
-   "tier": "less",
-   "ids": [
-    "hire-fit"
    ],
    "why": "no lending work and no project manager title."
   },

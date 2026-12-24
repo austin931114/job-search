@@ -18,7 +18,7 @@
       why: "It opens most of the 27 agent questions in our count [[bank]]. Cisco, Morgan Stanley and Autodesk asked for a definition [[cisco morgan autodesk]], and all 7 AI engineer postings we read ask for agents [[depth]].",
       what: "An agent is a model that decides its own next step: it calls a tool, reads the result, and repeats until the task is done or a limit stops it. A workflow runs fixed steps that your code decides, and the model does one part of each step.",
       terms: ["agent", "agentic-loop", "workflow-or-agent", "tool-use", "step-limit"],
-      see: "design#t-agents",
+      see: "aieng#t-a-design",
       table: { head: ["", "Workflow (fixed steps)", "Agent (the model picks the steps)"], rows: [
         ["Who decides the next step", "Your code", "The model"],
         ["Good when", "The steps are known ahead, such as classify an email, then route it", "The number of steps cannot be known ahead, such as research across many sources"],
@@ -59,8 +59,8 @@
       title: "Design an agent for a claims, support or finance task",
       why: "The most common agent question in our count [[bank]]: a design round or a case at Chubb (insurance claims), Microsoft, Datadog, American Express and Hippocratic AI [[chubb msft datadog amex hippo]]. One guide for interviewers watches how you break down the problem, the flow between steps, and error handling [[promptlayer]].",
       what: "A design answer names the tools, the state the agent keeps, the routing between steps, and the prompt and output format for each step. It also says which steps a person checks, and how you would test it.",
-      terms: ["tool-allowlist", "human-approval", "structured-outputs", "model-routing", "audit-log"],
-      see: "design#t-agents design#t-guardrails",
+      terms: ["tool-allowlist", "human-approval", "structured-outputs", "model-routing", "audit-log", "workflow-or-agent", "agentic-loop", "step-limit"],
+      see: "design#t-guardrails",
       table: { head: ["Part", "For a claims agent (made-up example)"], rows: [
         ["Tools", "`get_claim(claim_id)`, `get_policy(policy_id)`, `search_similar_claims(text)`, `draft_letter(...)`. There is no tool that pays."],
         ["State", "The claim id, the facts found so far, the step count, and a status such as `waiting_for_approval`."],
@@ -71,29 +71,37 @@
       more: [
         "Write each tool description for a new colleague: what it does, when to use it, and what it does not return. Claude's tool docs call the description by far the most important factor in tool performance [[c_define]].",
         "A few sharp tools work better than one tool per API endpoint. Anthropic's example is a `search_contacts` tool instead of `list_contacts`, with pagination or filters on long results [[a_tools]].",
-        "Ask each step for structured output, so code can check it. OpenAI's structured outputs make a reply follow your JSON Schema, but your app still has to handle refusals, replies cut off at the token limit, and API errors [[o_struct]]."
+        "Ask each step for structured output, so code can check it. OpenAI's structured outputs make a reply follow your JSON Schema, but your app still has to handle refusals, replies cut off at the token limit, and API errors [[o_struct]].",
+        "**Five levels. Start at the lowest that does the job, and say so.** 1. One call to a model: summarize, sort, extract. 2. A call with search: questions about documents. 3. Fixed steps in code: you know the steps, as with forms and invoices. 4. One agent with tools: the way differs from case to case. 5. Several agents: rare, only for parts that are truly separate. Microsoft calls one agent with tools often the right default for companies [[az_agents]].",
+        "**Draw the customer's steps first,** from the first message to the result, and write under each step which system has the answer. The tools follow from that.",
+        "**Small errors add up.** Ten steps that are each right 95% of the time are all right only 60% of the time. At 99% for each step it is 90%. So use fewer steps, and check in between.",
+        "**A second example: move a delivery.** A shop gets 700 emails a week: \"Can you come on Friday instead?\" Five tools: read the order, read the free slots, ask the customer (twice at most), move the delivery, hand over. The tool itself allows only the next 14 days and one move for each order, and a key such as order plus new date stops a second move after a lost reply. A run stops after 8 steps, 60 seconds or 20 cents. The test is 60 old emails, and one number counts most: how often the delivery ends up on the right day."
       ],
       breaks: [
         "One giant prompt that does everything. It is hard to test, and one change breaks other cases.",
         "Letting the model call a payment tool directly. Payments go through code with limits and a person's approval [[owasp06]].",
         "No status for \"waiting for a person\". The run then has to start again from scratch after approval.",
-        "Designing only the happy path. Say what happens when a document is missing or a tool fails."
+        "Designing only the happy path. Say what happens when a document is missing or a tool fails.",
+        "\"The agent figures it out.\" That is not a design. Name the tools, the limits and the person who approves."
       ],
       checks: [
         "Walk one real claim through the design out loud, step by step.",
         "For each tool, say what happens if it times out, returns nothing, or returns an error.",
         "Build a test set of about 30 claims (simple, complex, missing documents, possible fraud) and check that each takes the right route."
       ],
-      q: "Design an agent that helps process insurance claims.",
-      a: "First I would ask what the agent may do on its own. I would assume it may gather facts and draft a decision, but a person approves every payment.\n\nThen I would route first. A small, cheap model sorts each claim into simple, complex or possible fraud. Simple claims follow fixed steps: read the claim, check the policy, check the amount against the limit, draft the letter. Only complex claims go to the agent loop, and possible fraud goes straight to a person.\n\nThe agent gets four tools: get the claim, get the policy, search similar past claims, and draft a letter. There is no tool that pays. Each step returns JSON, so code can check that the amount is under the policy limit and that the clause it cites exists.\n\nState lives in a database: the claim id, the facts found, the step count and a status such as waiting for approval. I cap the loop at about ten steps and log every tool call. To test it, I would run 30 past claims with known outcomes and compare the routes and the decisions.",
-      short: "The agent gathers facts and drafts a decision, but a person approves every payment. First a small model routes each claim: simple ones follow fixed steps, complex ones go to the agent loop, possible fraud goes to a person. The agent has four tools, none that pays, and returns JSON that code checks. State lives in a database, the loop stops at about ten steps, and I test on 30 past claims.",
-      points: ["**Ask the limits.** Agree what it may do alone: gather facts and draft, with a person approving every payment.", "**Route first.** A small, cheap model sorts claims into simple, complex or possible fraud, and only complex ones reach the loop.", "**Tools and checks.** Four tools, none that pays, and JSON from each step so code can check the amount and the cited clause.", "**State and limits.** State sits in a database, the loop stops at about ten steps, and every tool call is logged.", "**Test on history.** Run 30 past claims with known outcomes and compare the routes and the decisions."],
+      q: "Design an agent that answers customers, looks up orders and handles returns.",
+      a: "First I ask what the agent may do on its own. I assume it may look things up and prepare a return, but a person approves the refund.\n\nThen I look for the simplest design. A small, cheap model sorts the messages. \"Where is my order?\" follows fixed steps: check who it is, read the order, answer. Returns differ more: one has no order number, one names two orders. Those go to one agent with a few tools. Possible fraud goes straight to a person.\n\nThe agent can find this customer's orders, check the return rules, ask back, prepare a return, or hand over. The rules are in the tools, not in the prompt: only within the return period, once for each order, and not above a set amount. A sender address can be faked, so the customer confirms through the contact we have on file.\n\nThe state is in a database, with a status such as waiting for approval. A run stops after ten steps, a minute, or a set cost, and a person gets the case. Every step is logged.\n\nI test it on 30 to 60 old cases: the right route, and the right thing in the system at the end. For the first two weeks it only proposes, and our staff click yes.",
+      short: "I ask first what it may do alone. Then the simplest design: fixed steps for simple cases, one agent with a few tools where cases differ, and a person for the rest. The agent reads only this customer's orders and prepares a return, and a person approves the refund. The rules are in the tools, not in the prompt. A run stops after ten steps, and I test it on 30 to 60 old cases.",
+      points: ["**Ask the limits.** It may look things up and prepare a return. A person approves the refund.", "**Simplest design first.** Fixed steps for simple cases, one agent where they differ, a person for possible fraud.", "**Few tools, rules inside.** Read, check, ask back, prepare, hand over. Only this customer's orders, an amount limit, once for each order.", "**State and limits.** The state sits in a database. A run stops after ten steps, a minute or a set cost.", "**Test on old cases.** 30 to 60 with known results: the right route, and the right result in the system."],
       basis: "sample",
+      own: "an agent or AI feature you built: its tools, its limits, and what you would take away.",
       next: [
         { q: "Why not one agent for everything?", a: "Routing gives each part a short, focused prompt and the cheapest model that works [[a_agents]]. You can test each route on its own, and simple claims never pay for an agent loop." },
         { q: "How do you pick the model for each step?", a: "Start with a strong model everywhere and build the test set. Then try a smaller model one step at a time, and keep it where the pass rate holds." },
         { q: "What happens when the person rejects the draft?", a: "The rejection and its reason go into the claim's state, the run goes back one step, and the case joins the test set. The rejection rate per route is also a launch number." },
-        { q: "How would it change for support or finance?", a: "The shape stays: route, fixed steps for common cases, a loop for the rest, and limits in code. The tools and checks change, such as a refund cap for support, or a rule that matches invoices to payments for finance." }
+        { q: "How would it change for insurance claims or finance?", a: "The shape stays: sort first, fixed steps for common cases, an agent for the rest, and limits in code. The tools and checks change. For claims, the agent reads the policy and drafts a letter, and no tool pays. For finance, a rule matches invoices to payments." },
+        { q: "A person takes over from the agent. What do they see?", a: "One page: the request, what the agent tried, each tool result, and why it stopped. They finish the task or send it back with a note. Their fix becomes a new case in the test set." },
+        { q: "One run takes ten minutes. What does the user see?", a: "It runs in the background. The page shows the current step, and a message comes when it is done. The run is saved after each step, so it can go on after a crash." }
       ],
       s: "a_agents c_define a_tools o_struct owasp06 promptlayer chubb"
     },
@@ -103,7 +111,7 @@
       why: "It is the usual follow-up when you describe your own project. Point72, Infosys and Microsoft asked it [[point72 infosys_agent msft]]. Only 2 of the 7 AI engineer postings name a framework, and 1 names MCP as a plus [[depth]].",
       what: "A framework gives you ready parts for the tool loop: state, retries, streaming, saved progress and pauses for a person. MCP (Model Context Protocol) is a standard way for an AI app to connect to tools and data that other servers offer.",
       terms: ["mcp", "agentic-loop", "tool-use"],
-      see: "design#t-agents",
+      see: "aieng#t-a-design",
       table: { head: ["Choice", "What it gives you", "Pick it when"], rows: [
         ["A plain loop in your own code", "Full control. You see every prompt and every response.", "The flow is short and you want to debug it easily."],
         ["LangGraph", "A graph of shared state, nodes and edges, with saved progress, streaming and pauses for a person [[lg_overview]].", "Runs are long, must resume after a crash, or wait for a person's approval."],
@@ -111,20 +119,14 @@
         ["MCP", "One standard protocol between your app and tool servers [[mcp_arch]].", "You want many tools from many teams or vendors without glue code for each."]
       ] },
       more: [
-        "Anthropic's guide warns that frameworks can hide the prompts and responses, which makes bugs harder to find, and suggests starting with direct API calls [[a_agents]]. It dates from December 2024, and a note on it now says much of the tooling it describes has changed since.",
-        "MCP in plain words: the host (your AI app) runs one client for each server. A server offers tools, resources (data to read) and prompts. A local server talks over standard input and output, a remote one over HTTP, and the messages are JSON-RPC 2.0 [[mcp_arch]].",
-        "MCP changes fast. Its 2026-07-28 version (the current one as of December 2026) is stateless: there is no `initialize` handshake and no session, every request carries its own protocol version and the client's capabilities, and a client asks a server what it offers with `server/discover`. So a remote server can sit behind an ordinary load balancer with no sticky sessions [[mcp_arch mcp_2026]].",
-        "The same version marks roots, sampling and logging as deprecated. Under MCP's new policy of at least 12 months' notice, they can be removed in the first version released on or after July 28, 2027 [[mcp_deprec]]. Check the current version before you claim a detail."
+        "Anthropic's guide warns that frameworks can hide the prompts and responses, which makes bugs harder to find, and suggests starting with direct API calls [[a_agents]]. It dates from December 2024, and a note on it now says much of the tooling it describes has changed since."
       ],
       breaks: [
-        "Saying MCP replaces tool calling. The model still calls tools. MCP standardizes where the tools come from and how they are called.",
-        "Choosing LangGraph for a three-step flow because it is popular. Say what it buys you: resume after a crash, or a pause for a person.",
-        "Trusting any MCP server. A server is code with access to your data. Check who wrote it, and give it only the scopes it needs [[mcp_sec]]."
+        "Choosing LangGraph for a three-step flow because it is popular. Say what it buys you: resume after a crash, or a pause for a person."
       ],
       checks: [
         "Write the plain loop first (see \"Writing the tool loop yourself\"). Move to a framework when resuming or pausing gets hard.",
-        "List what the framework does that your loop does not. If the list is short, keep the loop.",
-        "Before you connect an MCP server, list its tools and the scopes its token asks for."
+        "List what the framework does that your loop does not. If the list is short, keep the loop."
       ],
       q: "Why would you use LangGraph instead of a plain loop or a ReAct agent? And where does MCP fit?",
       a: "A plain loop is my default. The model returns either text or a tool call, my code runs the tool, sends back the result, and repeats, with a step limit. It is about thirty lines, and I can see every prompt and response, which makes debugging easy.\n\nI move to LangGraph when the run has to survive things a loop does not handle well: it runs for minutes or hours, it must resume after a crash, or a person has to approve a step while the run waits. LangGraph saves the state at each step, so I can pause at a node and resume the same thread later. ReAct is a pattern, not a framework: reason, act, read the result, repeat. A plain loop and LangGraph can both run it.\n\nMCP is about where the tools come from. Instead of writing connection code for every system, my app connects to MCP servers that offer tools and data in one standard format. I would still review each server and give it the smallest scopes it needs.",
@@ -133,10 +135,9 @@
       basis: "know",
       next: [
         { q: "What is the difference between a checkpointer and a store in LangGraph?", a: "A checkpointer saves one thread's state at each step, for resuming and for a person's approval. A store keeps data across threads, such as a user's preferences [[lg_persist]]." },
-        { q: "Which checkpointer would you run in production?", a: "Not the in-memory one, which is lost on a restart. LangGraph's docs name a Postgres saver for production and SQLite for local development [[lg_persist]]." },
-        { q: "What can go wrong with MCP security?", a: "A server can pass a user's token on to another API without checking it was issued for itself, which the MCP guide calls token passthrough. Ask only for the scopes a task needs [[mcp_sec]]." }
+        { q: "Which checkpointer would you run in production?", a: "Not the in-memory one, which is lost on a restart. LangGraph's docs name a Postgres saver for production and SQLite for local development [[lg_persist]]." }
       ],
-      s: "a_agents lg_overview lg_persist llamaindex mcp_arch mcp_deprec mcp_2026 mcp_sec point72 infosys_agent"
+      s: "a_agents lg_overview lg_persist llamaindex mcp_arch point72 infosys_agent"
     },
     {
       id: "a-state", group: "agents", imp: "more",
@@ -144,7 +145,7 @@
       why: "It comes up in most agent design answers: inside design rounds at Distyl and Cisco [[distyl cisco]], and as live coding at Sierra [[sierra_ai]]. Infosys asked why LangGraph, whose main gain is saved state [[infosys_agent]]. One posting asks for audit trails and a person in the loop [[depth]].",
       what: "Short-term memory is what the current run needs: the messages, the facts found and the step count. Long-term memory is what should outlive the run, such as a user's preferences. The audit log is a separate record of every step that nobody edits.",
       terms: ["audit-log", "context-window", "agent-tracing"],
-      see: "design#t-agents",
+      see: "aieng#t-a-design",
       table: { head: ["What", "Lives in", "Kept for"], rows: [
         ["The current run: messages, facts found, step count, status", "A checkpoint row per step in a database such as Postgres", "Until the run ends, so any worker can resume it"],
         ["A summary of older turns", "A text field on the run, sent in the system prompt", "The rest of the conversation"],
@@ -312,7 +313,8 @@
       more: [
         "Claude's docs: when a reply stops with `stop_reason` set to `tool_use`, run the tools, then send a user message whose content starts with one `tool_result` per `tool_use`, matched by id [[c_tools]].",
         "The SDKs also ship a tool runner that runs this loop for you [[c_tools]]. In a take-home, say why you wrote your own: control over limits, logs and errors.",
-        "In a take-home, the README counts: what you built, what you left out under time pressure, how to run the tests, and what you would do next. AngelList's take-home provides an AI assistant on purpose and checks whether you verify its output [[angellist]]."
+        "In a take-home, the README counts: what you built, what you left out under time pressure, how to run the tests, and what you would do next. AngelList's take-home provides an AI assistant on purpose and checks whether you verify its output [[angellist]].",
+        "**Server tools and client tools.** Some tools run at the provider, such as web search and code execution at Claude. Your loop runs only the others, the client tools [[claude_tools]]."
       ],
       breaks: [
         "Sending tool results as plain text without the call id. The API rejects it, or the model mixes up the results.",

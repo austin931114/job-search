@@ -1,0 +1,10 @@
+flowchart TD
+  accTitle: Join first, or total first?
+  accDescr: Joining sessions to fee lines first repeats a session for each fee line, so its energy is counted too often. Total the fees to one row per session, then join, group by station and check the total against the source.
+  a([Sessions and fee lines])
+  a -->|total first| f[Fees: one row<br/>per session]:::key
+  a -->|join first| x[Session repeats<br/>per fee line]
+  f --> j[Join]
+  j --> g[Group by station]
+  g --> ok[Energy matches<br/>source table]:::good
+  x --> b[Energy too high]:::bad

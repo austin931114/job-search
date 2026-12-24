@@ -24,28 +24,20 @@ import fs from 'node:fs'; import path from 'node:path'; import vm from 'node:vm'
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'), SITE = path.join(ROOT, 'site'), OUT = process.argv[3] || path.join(SITE, 'data', 'asked.js'), OUT2 = OUT.replace(/\.js$/, '') + '-src.js';
 const DIR = process.argv[2] || path.join(ROOT, 'research_notes', 'Asked questions by job'), KINDS = ['recruiter', 'test', 'tech', 'final'];
 
-// Questions for the texts that have none of their own.
+// Questions for the texts that have none of their own, and for three whose reported wording is less clear.
 const OWN = {
-  'sol-api': 'One API call returns 401, another one 403. What does each code tell you?',
-  'sol-design': 'Design a small solution for this customer. How do you start?',
   'sol-values': 'Which of our values fits you best? Give me an example.',
-  'sol-sql': 'This query gives a total that is too high. What went wrong?',
   'sol-obs': 'How do logs get from a customer\'s servers into Sumo Logic?',
   'sol-devsecops': 'What is GitLab, and what does it do for a team?',
   'sol-dsml': 'How does a project in Dataiku work?',
-  'sol-decomp': 'A customer gives you one vague sentence. What do you do with it?',
-  'sol-code': 'Read all the pages of this API, and write the code while I watch.',
-  'sol-evals': 'How do you show a customer that an AI assistant works?',
+  'sol-code': 'Build a small API in Python with these endpoints.',
   'sup-dep-map': 'Which topics come up in a support interview?',
   'sup-dep-patterns': 'An update failed halfway. What state is the system in now?',
-  'sup-dep-practice': 'How do you answer a short question about a deployment?',
   'sup-web-cases': 'It works in one place and fails in another. Where do you look first?',
   'ae-how': 'How do people prepare for a data interview?',
-  'ae-rec': 'Two reports show different numbers. How do you find out why?',
-  'ae-met': 'How do you define a metric so that everybody uses the same number?',
-  'ae-saas': 'What is recurring revenue, and how do you count a yearly plan?',
-  'ae-look': 'What are a view and an Explore in Looker?',
-  'ae-aid': 'How do you prepare data so that an AI tool gives the right answer?',
+  'bi#star': 'How do you design a data model, such as a star schema?',
+  'bi#incremental': 'What is an incremental model, and when would you use one?',
+  'bi#case': 'Charging sessions fell 15% last week. How would you find out why?',
   'industry#fin-pay': 'What do you know about the payments and card industry?',
   'industry#fin-lend': 'What do you know about lending and insurance?',
   'industry#gov-money': 'What do you know about how the public sector gets and spends its money?',
@@ -54,6 +46,11 @@ const OWN = {
 // "What do you know about our industry?" and "What changed this year?" exist for each industry, so they name it.
 const INDUSTRY = { ad: 'advertising technology', con: 'construction', dc: 'data center', fin: 'financial technology', hc: 'healthcare', saas: 'software', sec: 'security' };
 // The wording that goes before every other one, and the one for the texts on an employer's market.
+// The question that the answer was written for. A reported wording may ask for something else, so it goes to "also".
+function writtenFor(ref) {
+  const i = ref.indexOf('#'), G = i > 0 && (w.INTERVIEW || {})[ref.slice(0, i)], t = G && (G.topics || []).find((x) => x.id === ref.slice(i + 1));
+  return t && t.q ? String(t.q).replace(/\s*\[\[[^\]]*\]\]/g, '').replace(/<[^>]+>/g, ' ').replace(/[`]|\*\*/g, '').replace(/\s+/g, ' ').trim() : '';
+}
 function ownAsk(ref) {
   const m = /^industry#(\w+)-(money|new)$/.exec(ref);
   return OWN[ref] || (m && INDUSTRY[m[1]] ? (m[2] === 'new' ? 'What changed in the ' + INDUSTRY[m[1]] + ' industry this year?' : 'What do you know about the ' + INDUSTRY[m[1]] + ' industry?') : '');
@@ -121,8 +118,8 @@ function sources(list) {
 const q = {}, q2 = {}, all = {};
 refs.forEach((ref) => {
   const words = (said[ref] || []).slice().sort((a, b) => b.n - a.n), best = words.find((x) => x.ask), mine = byRef[ref] || [];
-  const title = ((w.PLACES || {})[ref] || [''])[0], o = { ask: bare(ownAsk(ref) || (best && best.ask) || marketAsk(ref, title) || Ask.q(ref, null).ask) };
-  const also = [...new Map(words.flatMap((x) => (x === best ? [] : [x.ask]).concat(x.also)).filter((x) => x && !INVITE.test(x) && same(x) !== same(o.ask)).map((x) => [same(x), x])).values()].slice(0, 3);
+  const title = ((w.PLACES || {})[ref] || [''])[0], o = { ask: bare(ownAsk(ref) || writtenFor(ref) || (best && best.ask) || marketAsk(ref, title) || Ask.q(ref, null).ask) };
+  const also = [...new Map(words.flatMap((x) => [x.ask].concat(x.also)).concat(((w.MOVED || {}).also || {})[ref] || []).filter((x) => x && !INVITE.test(x) && same(x) !== same(o.ask)).map((x) => [same(x), x])).values()].slice(0, 3);
   all[ref] = distinct(mine);
   if (also.length) o.also = also;
   if (mine.length) { o.n = all[ref]; const src = sources(mine); if (src.length) q2[ref] = src; }

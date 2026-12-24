@@ -15,7 +15,6 @@ window.CARD["talkdesk-associate-solutions-engineer"] = {
  "line": "recruiter, hiring manager and/or team (sometimes a director or VP), then the \"Challenge/Panel\": a demo you build on a Talkdesk instance for a made-up client and present to a panel, sometimes followed by a sales director; then a verbal and a written offer; 4 weeks to more than 2 months; no coding or online test reported.",
  "risk": "the panel demo is the main test, and you have not given a sales demo or worked on a contact center platform before.",
  "first": [
-  "demo",
   "discovery",
   "ind-voice"
  ],
@@ -94,16 +93,9 @@ window.CARD["talkdesk-associate-solutions-engineer"] = {
   {
    "tier": "more",
    "ids": [
-    "demo"
-   ],
-   "why": "the Challenge/Panel."
-  },
-  {
-   "tier": "more",
-   "ids": [
     "discovery"
    ],
-   "why": "the demo must start from the client's pain; the site's clinic call center role-play fits."
+   "why": "the Challenge/Panel; the demo must start from the client's pain; the site's clinic call center role-play fits."
   },
   {
    "tier": "more",
@@ -176,7 +168,7 @@ window.CARD["talkdesk-associate-solutions-engineer"] = {
    "ids": [
     "crm-data",
     "design-connect",
-    "writing"
+    "reply"
    ],
    "why": "CRM systems, integrations, and follow-up and technical documents are named in the posting."
   },
@@ -195,14 +187,12 @@ window.CARD["talkdesk-associate-solutions-engineer"] = {
    "ids": [
     "leader",
     "vague",
-    "onboarding",
+    "tam-account",
     "metrics",
     "questions",
-    "offer",
-    "ai-tools",
-    "hire-fit"
+    "ai-tools"
    ],
-   "why": "(why an associate role)."
+   "why": "(it covers the BrightHire recording) (why an associate role)."
   },
   {
    "tier": "skip",

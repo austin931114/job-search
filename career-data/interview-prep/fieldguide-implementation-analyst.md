@@ -9,7 +9,7 @@
 **Audiences covered:** recruiter-screen, hiring-manager, panel-mixed
 **Evidence strength:** Weak: Fieldguide publishes no interview steps; 4 Glassdoor reports read as search summaries and 1 1point3acres post read as its visible summary, all for engineering, recruiting or forward deployed roles, none for implementation. Zhihu and Xiaohongshu searched 2026-12-23, none found.
 **Process in one line:** not known for this title; for this job expect a first screen, a hiring manager or team interview on the Director of Implementation's team, and perhaps a SQL or Excel test, about 3 rounds [inferred from JD and other employers]; engineering reports add a coding round and once a CTO call [candidate reports only, 2024 to 2026], and one engineer's process took about 1 week.
-**Study first:** [SOX controls, SOC reports and audit data](../../site/subject.html?id=audit-controls), [Onboarding and customer success](../../site/subject.html?id=onboarding), [Data quality](../../site/subject.html?id=quality)
+**Study first:** [SOX controls, SOC reports and audit data](../../site/subject.html?id=audit-controls), [Keeping a customer: onboarding, accounts at risk, renewals](../../site/subject.html?id=tam-account), [Data quality and event tracking](../../site/subject.html?id=quality)
 **Biggest risk:** the posting came down by 2026-12-23 (HTTP 404), so the role may be closed, and if it is open, no implementation title and no financial audit work are the gaps the form already asked about.
 
 **Posting status (read first):** the posting is no longer listed. On 2026-12-23 it is missing from Fieldguide's Ashby job list of 30 jobs, and its page returns HTTP 404 while other Fieldguide job pages load (as of 2026-12-23; [1], [2]). When it was listed, it was remote in the US (San Francisco or Remote (USA), with Salt Lake City also named), asked for 2+ years, and paid $84K to $99K plus equity; it was published 2026-12-11 (as of 2026-12-18; [1]; pay from report 037). The application sent on 2026-12-18 may still be in review. The same title was also posted in April 2026 ([4]), so it may come back.
@@ -103,22 +103,21 @@ Typical: not known for this title. A senior software engineer's process took abo
 Study sheet for the job family: [Implementation, technical account and customer success](../../site/prepare.html?job=implementation)
 
 In order of importance:
-- More important: [Onboarding and customer success](../../site/subject.html?id=onboarding) `onboarding`: the job is onboarding firms onto the platform.
-- More important: [Data quality](../../site/subject.html?id=quality) `quality`: "quality gatekeeper" is a named duty.
+- More important: [Keeping a customer: onboarding, accounts at risk, renewals](../../site/subject.html?id=tam-account) `tam-account`: the job is onboarding firms onto the platform.
+- More important: [Data quality and event tracking](../../site/subject.html?id=quality) `quality`: "quality gatekeeper" is a named duty.
 - More important: [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile`: validating migrated data against the source.
 - More important: [Excel](../../site/subject.html?id=excel) `excel`: spreadsheets are named; Excel tests are common at other employers.
 - More important: [SQL](../../site/subject.html?id=sql) `sql`: not named in the posting, but timed SQL tests appear in 6 of 8 implementation analyst loops elsewhere (as of 2026-12-23; [20]).
 - More important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: AI coding agents with checked output are named.
 - More important: [Agents that act, and their limits](../../site/subject.html?id=agents) `agents`: building and using AI coding agents for configuration tasks is a named duty.
 - More important: [Many customers, sign-in and the security review](../../site/subject.html?id=design-access) `design-access`: the roles and access parts, since roles and permissions are named.
-- More important: [Written answers and ticket exercises](../../site/subject.html?id=writing) `writing` and [Explain it in plain words](../../site/subject.html?id=explain) `explain`: clear writing and client calls are named.
+- More important: [Write to a customer: first reply, updates, handover](../../site/subject.html?id=reply) `reply` and [Explain it in plain words, and train a customer](../../site/subject.html?id=explain) `explain`: clear writing and client calls are named.
 - More important: [Related jobs: architect, implementation, integration, delivery](../../site/subject.html?id=rounds-similar) `rounds-similar`: how implementation loops usually run.
 - More important: [Implementation delivery: test, go live, hand over](../../site/subject.html?id=pm-implement) `pm-implement`: testing cycles and go-live prep are named duties.
-- More important: [The hiring manager screen](../../site/subject.html?id=hire-manager) `hire-manager`: the hiring manager or team round, step 2.
+- More important: [Why this job, why them, and why you?](../../site/subject.html?id=why) `why`: the hiring manager or team round, step 2; no implementation title and no audit work; "why implementation?" is a likely question.
 - More important: [SOX controls, SOC reports and audit data](../../site/subject.html?id=audit-controls) `audit-controls`: trial balances, chart of accounts mapping, control matrices and how SOC 2 and SOX engagements run, all named in the posting.
 - Less important: [Online tests](../../site/subject.html?id=tests) `tests`, [CRM data: duplicates, clean records and safe bulk changes](../../site/subject.html?id=crm-data) `crm-data` and [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader`: not named in the posting; no reports either way.
-- Less important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`, [Why this job, and why them?](../../site/subject.html?id=why) `why`, [Your questions to them](../../site/subject.html?id=questions) `questions`.
-- Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: no implementation title and no audit work; "why implementation?" is a likely question.
+- Less important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories` and [Your questions at the end, and the follow-up](../../site/subject.html?id=questions) `questions`.
 - Less important: [B2B SaaS: seats, usage and outcome prices](../../site/subject.html?id=ind-saas) `ind-saas`: the site files Fieldguide under software for one industry, and explains SOC 2 reports.
 - Can skip: none. No source shows a round that leaves a topic out.
 

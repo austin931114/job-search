@@ -16,7 +16,6 @@ window.CARD["solen-trackit-customer-success-representative"] = {
  "risk": "pay is not posted; \"may be under $80,000\" is the evaluation report's own guess, not a sourced figure, and two other Solen postings, a software developer and a renewals specialist, list $65,000 to $85,000; the job is also less technical than your background, so interviewers may doubt you will stay.",
  "first": [
   "reply",
-  "writing",
   "explain"
  ],
  "short": [
@@ -88,8 +87,7 @@ window.CARD["solen-trackit-customer-success-representative"] = {
   {
    "tier": "more",
    "ids": [
-    "reply",
-    "writing"
+    "reply"
    ],
    "why": "owning requests and writing escalation tickets are the first duties, and a written case study is likely; the writing page also covers help articles."
   },
@@ -99,19 +97,19 @@ window.CARD["solen-trackit-customer-success-representative"] = {
     "roleplay",
     "angry"
    ],
-   "why": "phone and video support for agencies."
+   "why": "phone and video support for agencies; customer feedback to product"
   },
   {
    "tier": "more",
    "ids": [
     "explain"
    ],
-   "why": "training non-technical users."
+   "why": "training non-technical users; training agency staff, a named duty: planning a session and recording a short how-to video."
   },
   {
    "tier": "more",
    "ids": [
-    "onboarding"
+    "tam-account"
    ],
    "why": "module rollouts and training."
   },
@@ -148,7 +146,7 @@ window.CARD["solen-trackit-customer-success-representative"] = {
   {
    "tier": "more",
    "ids": [
-    "hire-fit",
+    "why",
     "hire-pay"
    ],
    "why": "a less technical job with no posted pay."
@@ -157,10 +155,9 @@ window.CARD["solen-trackit-customer-success-representative"] = {
    "tier": "more",
    "ids": [
     "recruiter",
-    "why",
     "questions"
    ],
-   "why": "."
+   "why": "two Solen candidates never heard back"
   },
   {
    "tier": "more",
@@ -170,23 +167,13 @@ window.CARD["solen-trackit-customer-success-representative"] = {
    "why": "what Trackit sells to transit agencies, the safety plan and drug and alcohol testing rules behind its records, and its rivals."
   },
   {
-   "tier": "more",
-   "ids": [
-    "training"
-   ],
-   "why": "training agency staff, a named duty: planning a session and recording a short how-to video."
-  },
-  {
    "tier": "less",
    "ids": [
     "it-analyst",
-    "advise",
     "browser",
     "excel",
     "vague",
     "rounds-similar",
-    "hire-follow",
-    "offer",
     "oa-self"
    ],
    "why": "(a 2026 Solen sales candidate got a personality assessment; no reports either way for this job)."

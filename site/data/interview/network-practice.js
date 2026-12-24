@@ -9,7 +9,7 @@
       a: "251. A /24 has 256 addresses, and AWS keeps 5 of them. [[vpc-subnet-sizing]]"
     },
     {
-      same: "sup-net", level: "easy",
+      same: "network#open", level: "easy",
       imp: "more",
       q: "And how many in a /28?",
       a: "11. It has 16 addresses, minus 5. A /28 is also the smallest subnet that AWS allows. [[vpc-subnet-sizing]]"
@@ -27,7 +27,7 @@
       a: "The security group. It is stateful. The network ACL is stateless and needs a rule for the reply. [[vpc-infrastructure-security]]"
     },
     {
-      same: "sup-ch-route", level: "easy",
+      same: "network#route", level: "easy",
       imp: "more",
       q: "What does 0.0.0.0/0 mean in a route table?",
       a: "All IPv4 addresses. This route is used only when no more specific route matches. [[vpc-subnet-route-tables vpc-route-tables-priority]]"
@@ -51,7 +51,7 @@
       a: "The path works. Something that speaks HTTP got the request and said no. Look at permissions, policies or a web firewall. [[rfc-9110 s3-troubleshoot-403-errors]]"
     },
     {
-      same: "network#ss", level: "easy",
+      same: "linux#ports", level: "easy",
       imp: "more",
       q: "Which command shows the ports on which a Linux machine listens?",
       a: "`ss -ltnp`. Check the address as well: 127.0.0.1 means that nobody from outside can connect. [[man-ss rfc-1122]]"
@@ -105,7 +105,7 @@
       a: "The MAC address, at each router. The IP address stays the same, unless NAT changes it. [[rfc-1812 rfc-826]]"
     },
     {
-      same: "network#methods", level: "easy",
+      same: "web#api-compare", level: "easy",
       imp: "more",
       q: "The answer to a POST got lost. May the program simply send it again?",
       a: "Not without a check. The first POST may have done its work, and the second one could create the same order twice. GET, PUT and DELETE may be repeated. [[rfc-9110]]"
@@ -117,7 +117,7 @@
       a: "The request line with the method, the path and the version. Then the headers. Then an empty line. Then the body, if there is one. [[rfc-9112]]"
     },
     {
-      same: "network#docker", level: "easy",
+      same: "devops#dnet", level: "easy",
       imp: "more",
       q: "What does `-p 8080:80` mean when you start a container?",
       a: "Port 8080 of the machine leads to port 80 of the container. So the security group must allow 8080, not 80. [[man-dockerports vpc-security-group-rules]]"
@@ -129,7 +129,7 @@
       a: "It sends packets with a small number, the TTL: first 1, then 2, and so on. Each router lowers it by one. The router where it reaches 0 throws the packet away and reports back. [[man-traceroute rfc-791 rfc-792]]"
     },
     {
-      same: "network#k8s", level: "easy",
+      same: "devops#svc", level: "easy",
       imp: "more",
       q: "What is a Service in Kubernetes, and why do you not call a pod directly?",
       a: "A Service is one fixed name and address in front of a group of pods. A pod gets a new address when it is replaced, so its own address does not last. [[man-ksvc]]"
@@ -171,7 +171,7 @@
       a: "Yes. The security group remembers the connection and lets the reply out. But the instance cannot start a connection by itself. [[vpc-infrastructure-security ec2-security-group-connection-tracking]]"
     },
     {
-      same: "sup-ch-route", level: "medium",
+      same: "network#route", level: "medium",
       imp: "more",
       q: "A network ACL allows port 443 in and allows nothing out. Does the client get the page?",
       a: "No. The reply is blocked, so the client sees a timeout. The ACL needs an outbound rule for the ports 1024 to 65535. [[vpc-custom-network-acl]]"
@@ -195,7 +195,7 @@
       a: "A CNAME is not allowed at the top of a domain, because other records must live there. In Route 53 you use an alias record. [[r53-resource-record-sets-choosing-alias-non-alias rfc-1034]]"
     },
     {
-      same: "network#explain", level: "medium",
+      same: "support#p-plain", level: "medium",
       imp: "more",
       q: "A record has a TTL of 86,400. You change its address now. How long can users see the old one?",
       a: "Up to 24 hours. That is how long a resolver may keep the old answer. [[r53-best-practices-dns rfc-1034]]"
@@ -207,7 +207,7 @@
       a: "No, if you ran `nc` on the app's own machine with the same name. Then the name, the route and the port are fine. Check the user, the password, the encryption setting and the connection limit. [[rds-chap-troubleshooting man-nc]]"
     },
     {
-      same: "sup-dep-elb", level: "medium",
+      same: "network#5xx", level: "medium",
       imp: "more",
       q: "Right after a deployment the site shows a 503. What is your first check?",
       a: "Does the target group have any registered targets in use? The deployment may have removed the old ones before the new ones were added. [[alb-load-balancer-troubleshooting]]"
@@ -237,7 +237,7 @@
       a: "Turn on TCP keepalive in the app, with less than 350 seconds. Then the connection is never quiet for too long. [[vpc-nat-gateway-troubleshooting vpc-metrics-dimensions-nat-gateway]]"
     },
     {
-      same: "sup-net", level: "medium",
+      same: "network#open", level: "medium",
       imp: "more",
       q: "A customer says: \"I can ping the server, so the network is fine.\" What do you answer?",
       a: "Ping proves only that ICMP gets through. The app needs TCP on its own port, and that can still be blocked. Test it with `nc -vz host port`. [[man-ping man-nc vpc-security-group-rules]]"
@@ -267,19 +267,19 @@
       a: "A Network Load Balancer. It can have one Elastic IP in each zone. The addresses of an ALB change. [[nlb-network-load-balancers elb-how-elastic-load-balancing-works]]"
     },
     {
-      same: "network#methods", level: "medium",
+      same: "web#api-compare", level: "medium",
       imp: "more",
       q: "API Gateway answers 403 \"Missing Authentication Token\". Your token is correct. What else can it be?",
       a: "The path or the method does not exist in the API. Check the path, and GET or POST. Or this method needs an AWS signature, and the request has none. [[apigw-supported-gateway-response-types iam-reference-sigv-troubleshooting]]"
     },
     {
-      same: "network#ctr", level: "medium",
+      same: "sup-dep-ecs", level: "medium",
       imp: "more",
       q: "An app needs 90 seconds to start. ECS stops each new task before it is ready. Which setting do you change?",
       a: "The health check grace period of the service. It is 0 by default. Set it to more than 90 seconds. [[amazonecs-developerguide-troubleshoot-service-load-balancers]]"
     },
     {
-      same: "network#ctr", level: "medium",
+      same: "sup-dep-ecs", level: "medium",
       imp: "less",
       q: "An ECS task with its own network interface runs on an EC2 machine in a public subnet. It has no internet. Why?",
       a: "Such a task never gets a public address there. It needs a private subnet with a route to a NAT gateway. [[amazonecs-developerguide-task-networking-awsvpc]]"
@@ -345,7 +345,7 @@
       a: "In the body of the answer. A batch call reports each message alone, and the code 200 is for the whole call. Read the reason for each one. If the message itself is wrong, repair it first. Then send only the failed ones again. [[awssimplequeueservice-apireference-api-sendmessagebatch]]"
     },
     {
-      same: "network#k8s", level: "medium",
+      same: "devops#svc", level: "medium",
       imp: "more",
       q: "The pods of an app are ready, but the list of pods behind its Service is empty. What is wrong?",
       a: "The labels. The Service looks for pods with a label, for example `app=orders`, and no pod has it. Often it is a typing mistake. Compare the selector of the Service with the labels of the pods. [[man-kdebugsvc]]"
@@ -423,7 +423,7 @@
       a: "The ALB works, because it sends traffic across zones by default. The NLB does not do that by default. Its address in zone B is taken out of DNS, but clients that still remember it fail for a while. [[elb-how-elastic-load-balancing-works nlb-network-load-balancers]]"
     },
     {
-      same: "network#lambda", level: "hard",
+      same: "web#lam-vpc", level: "hard",
       imp: "more",
       q: "A Lambda function uses two subnets. Calls to an outside API time out about half of the time. What do you suspect?",
       a: "One of the two subnets has no route to a NAT gateway. Compare the two route tables, and then the two network ACLs. [[lam-configuration-vpc-internet lam-troubleshooting-networking]]"
@@ -459,13 +459,13 @@
       a: "The traffic does not use the endpoint. Private DNS is off for the endpoint, or one of the DNS settings of the VPC is off, or the machine asks another DNS server. [[pl-privatelink-access-aws-services vpc-amazondns-concepts]]"
     },
     {
-      same: "sup-dep-elb", level: "hard",
+      same: "network#5xx", level: "hard",
       imp: "skip",
       q: "The ALB log shows the status 460. Who gave up?",
       a: "The client. It closed the connection before the load balancer could answer. Compare the client's timeout with the response time of the app. [[alb-load-balancer-troubleshooting]]"
     },
     {
-      same: "network#ss", level: "hard",
+      same: "linux#ports", level: "hard",
       imp: "more",
       q: "An app listens on 127.0.0.1:8080. `curl localhost:8080` works on the machine. What does the load balancer say?",
       a: "Unhealthy. The health check comes from outside, and the app accepts only connections from its own machine. Let it listen on 0.0.0.0. [[rfc-1122 alb-target-group-health-checks]]"

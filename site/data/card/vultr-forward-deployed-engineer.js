@@ -17,7 +17,7 @@ window.CARD["vultr-forward-deployed-engineer"] = {
  "first": [
   "gpu",
   "rounds-support",
-  "hw-diag"
+  "hw"
  ],
  "short": [
   "What the job is: despite the title, a 24/7 infrastructure shift job, not a software forward deployed job. A shift group gives Vultr's largest GPU customers an engineer within 5 minutes at any hour, watches GPU health, XID and ECC errors (GPU driver error codes and memory errors) and link flaps, and owns each issue to the end; the manager posting describes three shift groups, each led by two Senior FDEs (as of 2026-12-22 and 2026-12-23). Prepare with \"Support interviews, round by round\", not the forward deployed guide.",
@@ -102,7 +102,6 @@ window.CARD["vultr-forward-deployed-engineer"] = {
   {
    "tier": "more",
    "ids": [
-    "hw-diag",
     "hw"
    ],
    "why": "GPU node faults, RMAs, BMC and IPMI, ECC memory."
@@ -126,7 +125,7 @@ window.CARD["vultr-forward-deployed-engineer"] = {
   {
    "tier": "more",
    "ids": [
-    "linux-short",
+    "boot",
     "load",
     "linux-logs",
     "linux-net"
@@ -136,7 +135,8 @@ window.CARD["vultr-forward-deployed-engineer"] = {
   {
    "tier": "more",
    "ids": [
-    "net-short",
+    "open",
+    "dns",
     "tcp",
     "ip",
     "net-tools",
@@ -172,10 +172,9 @@ window.CARD["vultr-forward-deployed-engineer"] = {
   {
    "tier": "less",
    "ids": [
-    "writing",
     "angry",
     "roleplay",
-    "dc-basics",
+    "dc-power",
     "hw-safety",
     "ready"
    ],
@@ -190,7 +189,6 @@ window.CARD["vultr-forward-deployed-engineer"] = {
     "recruiter",
     "questions",
     "hire-pay",
-    "offer",
     "rounds-fde"
    ],
    "why": "(title only; its software loops do not fit)."

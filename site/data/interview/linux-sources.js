@@ -71,7 +71,6 @@ window.INTERVIEW.linux = {
     "d-stop": { t: "Docker docs: docker container stop", u: "https://docs.docker.com/reference/cli/docker/container/stop/" },
     "d-storage": { t: "Docker docs: Storage", u: "https://docs.docker.com/engine/storage/" },
     "d-storagedrv": { t: "Docker docs: Storage drivers", u: "https://docs.docker.com/engine/storage/drivers/" },
-    "d-viewlogs": { t: "Docker docs: View container logs", u: "https://docs.docker.com/engine/logging/" },
     "ebs-extend": { t: "EBS guide: Extend the file system after resizing an Amazon EBS volume", u: "https://docs.aws.amazon.com/ebs/latest/userguide/recognize-expanded-volume-linux.html" },
     "ebs-gp": { t: "EBS guide: Amazon EBS General Purpose SSD volumes", u: "https://docs.aws.amazon.com/ebs/latest/userguide/general-purpose.html" },
     "ebs-init": { t: "EBS guide: Initialize Amazon EBS volumes", u: "https://docs.aws.amazon.com/ebs/latest/userguide/initalize-volume.html" },
@@ -228,7 +227,6 @@ window.INTERVIEW.linux = {
     "n-60s": { t: "Brendan Gregg, Netflix: Linux performance analysis in 60 seconds (PDF)", u: "https://www.brendangregg.com/Articles/Netflix_Linux_Perf_Analysis_60s.pdf" },
     "n-accept": { t: "man page: accept(2)", u: "https://man7.org/linux/man-pages/man2/accept.2.html" },
     "n-anacron": { t: "man page: anacron(8)", u: "https://man7.org/linux/man-pages/man8/anacron.8.html" },
-    "n-awslogs": { t: "CloudWatch guide: What is Amazon CloudWatch Logs?", u: "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/WhatIsCloudWatchLogs.html" },
     "n-chattr": { t: "man page: chattr(1)", u: "https://man7.org/linux/man-pages/man1/chattr.1.html" },
     "n-cwactions": { t: "CloudWatch guide: Stop, terminate, reboot, or recover an EC2 instance", u: "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/UsingAlarmActions.html" },
     "n-detectvirt": { t: "man page: systemd-detect-virt(1)", u: "https://man7.org/linux/man-pages/man1/systemd-detect-virt.1.html" },
@@ -258,7 +256,6 @@ window.INTERVIEW.linux = {
     "n-mmconcepts": { t: "Linux kernel docs: Memory management concepts", u: "https://docs.kernel.org/admin-guide/mm/concepts.html" },
     "n-mpstat": { t: "man page: mpstat(1)", u: "https://man7.org/linux/man-pages/man1/mpstat.1.html" },
     "n-mtr": { t: "mtr manual", u: "https://manpages.ubuntu.com/manpages/noble/man8/mtr.8.html" },
-    "n-ngxlog": { t: "nginx docs: Module ngx_http_log_module", u: "https://nginx.org/en/docs/http/ngx_http_log_module.html" },
     "n-nice": { t: "man page: nice(1)", u: "https://man7.org/linux/man-pages/man1/nice.1.html" },
     "n-nohup": { t: "man page: nohup(1)", u: "https://man7.org/linux/man-pages/man1/nohup.1.html" },
     "n-oomscore": { t: "man page: proc_pid_oom_score(5)", u: "https://man7.org/linux/man-pages/man5/proc_pid_oom_score.5.html" },
@@ -462,6 +459,18 @@ window.INTERVIEW.linux = {
     "u-aptfile": { t: "Ubuntu man page: apt-file(1)", u: "https://manpages.ubuntu.com/manpages/noble/man1/apt-file.1.html" },
     "gl-arch": { t: "GitLab docs: GitLab architecture overview (GitLab Shell asks the GitLab API)", u: "https://docs.gitlab.com/development/architecture/" },
     "x-shim": { t: "shim: README of the first-stage UEFI boot loader", u: "https://github.com/rhboot/shim/blob/main/README.md" },
-    "ms-sbcerts": { t: "Microsoft: Windows Secure Boot certificate expiration and CA updates (KB5062710)", u: "https://support.microsoft.com/en-us/servicing/os/secure-boot/2025/06/windows-secure-boot-certificate-expiration-and-ca-updates" }
+    "ms-sbcerts": { t: "Microsoft: Windows Secure Boot certificate expiration and CA updates (KB5062710)", u: "https://support.microsoft.com/en-us/servicing/os/secure-boot/2025/06/windows-secure-boot-certificate-expiration-and-ca-updates" },
+    "aws-what-is-traffic-mirroring": { t: "Traffic Mirroring: What is Traffic Mirroring?", u: "https://docs.aws.amazon.com/vpc/latest/mirroring/what-is-traffic-mirroring.html" },
+    "aws-flow-logs-basics": { t: "VPC: Flow logs basics", u: "https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs-basics.html" },
+    "youtube-watch": { t: "Video, 5 min: How Does Linux Boot Process Work? (ByteByteGo)", u: "https://www.youtube.com/watch?v=XpFsMB6FoOs" },
+    "youtube-watch-2": { t: "Video, 15 min: How to Interpret Load Average in Linux (Linux Crash Course Series) (Learn Linux TV)", u: "https://www.youtube.com/watch?v=4bJmzHh4pg0" },
+    "youtube-watch-3": { t: "Video, 7 min: How to find and free up Linux disk space | RHEL Field Guide (Red Hat)", u: "https://www.youtube.com/watch?v=ZjqF6aJBAKc" },
+    "youtube-watch-4": { t: "Video, 9 min: Linux inodes Explained (tutoriaLinux)", u: "https://www.youtube.com/watch?v=6KjMlm8hhFA" },
+    "youtube-watch-5": { t: "Video, 8 min: How to use Linux log files for troubleshooting errors | RHEL Field Guide (Red Hat)", u: "https://www.youtube.com/watch?v=LNnGV8pmROk" },
+    "youtube-watch-6": { t: "Video, 13 min: Linux file permissions and chmod explained | RHEL Field Guide (Red Hat)", u: "https://www.youtube.com/watch?v=cBeHlHlIf5c" },
+    "youtube-watch-7": { t: "Video, 7 min: How do I fix \"Permission denied (publickey)\" or \"Authentication failed, permission denied\" errors? (Amazon Web Services)", u: "https://www.youtube.com/watch?v=R38SqEtYM9Y" },
+    "brendangregg-linux-load-averages": { t: "Linux load averages: solving the mystery", u: "https://www.brendangregg.com/blog/2017-08-08/linux-load-averages.html" },
+    "redhat-introduction-chmod": { t: "Linux permissions: an introduction to chmod", u: "https://www.redhat.com/en/blog/introduction-chmod" },
+    "repost-ec2-linux-fix-permission-denied-errors": { t: "Troubleshoot permission errors when I access an EC2 instance", u: "https://repost.aws/knowledge-center/ec2-linux-fix-permission-denied-errors" }
   }
 };

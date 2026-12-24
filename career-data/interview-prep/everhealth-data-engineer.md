@@ -113,28 +113,28 @@ Study sheet for the job family: [Data engineer](../../site/prepare.html?job=data
 In order of importance:
 - More important: [Data pipelines: load, schedule, repair](../../site/subject.html?id=pipes) `pipes`: the core of the job; loads that can run twice without harm.
 - More important: [SQL](../../site/subject.html?id=sql) `sql`, [SQL follow-ups: broken queries, speed and self joins](../../site/subject.html?id=sql-more) `sql-more` and [Slow queries, plans and indexes](../../site/subject.html?id=db-slow) `db-slow`: strong SQL and tuning on large datasets are required.
-- More important: [Data quality](../../site/subject.html?id=quality) `quality` and [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile`: validation, monitoring, and checking a load against its source.
+- More important: [Data quality and event tracking](../../site/subject.html?id=quality) `quality` and [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile`: validation, monitoring, and checking a load against its source.
 - More important: [Data modeling](../../site/subject.html?id=model) `model`: star schema and normalization are required.
-- More important: [Moves, upgrades and table changes](../../site/subject.html?id=db-change) `db-change`: migrations are named.
+- More important: [Database changes: fixes, table changes, releases, upgrades and moves](../../site/subject.html?id=db-change) `db-change`: migrations are named.
 - More important: [Moving data off a legacy system](../../site/subject.html?id=legacy-move) `legacy-move`: the likely design question: a new practice's export from its old EHR, two patients who share a name and a date of birth, and an import that cannot be undone.
 - More important: [How to answer a design question](../../site/subject.html?id=design-how) `design-how` and [Connect two systems](../../site/subject.html?id=design-connect) `design-connect`: designing intake from EHRs and third-party APIs.
 - More important: [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome`, [A data take-home: layout, loading and the review call](../../site/subject.html?id=takehome-data) `takehome-data` and [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`: take-homes and live coding are reported for DrChrono engineers.
 - More important: [Healthcare data and privacy rules](../../site/subject.html?id=health) `health`: HIPAA, FHIR resources and EHR data are named.
 - More important: [Health record exchange and rejected claims](../../site/subject.html?id=hc-exchange) `hc-exchange`: HL7 and claims are named in the posting: what a C-CDA document holds, why an exchange of records fails, and why a claim is rejected before the payer sees it.
-- More important: [Warehouses: speed and cost](../../site/subject.html?id=warehouse) `warehouse`: a warehouse is required, and this topic's terms include Glue crawlers and the Data Catalog.
+- More important: [Warehouses and Snowflake: speed, cost and sharing](../../site/subject.html?id=warehouse) `warehouse`: a warehouse is required, and this topic's terms include Glue crawlers and the Data Catalog.
 - More important: [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api`: REST, GraphQL, webhooks and MCP servers.
 - More important: [Building an MCP server](../../site/subject.html?id=mcp-build) `mcp-build`: the posting names MCP servers as one way to expose processed data.
-- More important: [Data for AI tools, and AI-written SQL](../../site/subject.html?id=aidata) `aidata` and [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: agentic engineering, and data served to AI agents.
+- More important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: agentic engineering, and data served to AI agents.
 - More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: AWS Glue and MariaDB.
 - More important: [Frontend basics: a streamed AI answer, Angular, React and Node.js](../../site/subject.html?id=frontend) `frontend`: small internal screens in React are a named duty.
 - More important: [Healthcare: who pays whom, health data and the 2027 deadlines](../../site/subject.html?id=ind-health) `ind-health`: claims and revenue cycle data are named; it has a sentence for EverHealth and explains C-CDA.
-- More important: [The hiring manager screen](../../site/subject.html?id=hire-manager) `hire-manager`: one DrChrono process started with the hiring manager.
+- More important: [Why this job, why them, and why you?](../../site/subject.html?id=why) `why`: one DrChrono process started with the hiring manager.
 - More important: [Monitoring, targets and alerts](../../site/subject.html?id=monitoring) `monitoring`, [Pipelines: build, test, release](../../site/subject.html?id=pipeline) `pipeline` and [Docker](../../site/subject.html?id=docker) `docker`: monitoring and alerting are a duty; CI/CD and containers are named as experience.
 - More important: [dbt](../../site/subject.html?id=dbt) `dbt`: dbt or a similar framework is named in the posting.
 - More important: [Spark and Kafka](../../site/subject.html?id=stream) `stream`: streaming or real-time frameworks (Kafka, Kinesis, Spark Streaming) are named in the posting.
 - Less important: [Agents that act, and their limits](../../site/subject.html?id=agents) `agents`: you build pipelines with agents, not agents themselves.
 - Less important: [Online tests](../../site/subject.html?id=tests) `tests` and [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: not named; no reports either way for data engineers.
-- Less important: [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader`, [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`, [Why this job, and why them?](../../site/subject.html?id=why) `why`, [Your questions to them](../../site/subject.html?id=questions) `questions`.
+- Less important: [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader`, [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories` and [Your questions at the end, and the follow-up](../../site/subject.html?id=questions) `questions`.
 - Less important: [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay`: the first screen covers pay; give the number from the form.
 - Less important: [Technical basics for TPM interviews](../../site/subject.html?id=pm-techbasics) `pm-techbasics`: only its data governance part fits: an owner, a catalog entry and checks before a new source goes live, and one line on lineage.
 - Can skip: none. No source shows a round that leaves a topic out.

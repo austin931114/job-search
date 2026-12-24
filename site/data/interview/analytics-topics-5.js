@@ -20,10 +20,12 @@
           "**4. Pending debit.** Given a balance of $250 and a pending debit of $100, when I transfer $200, then it is blocked, because $150 is available."
         ] },
         "Criterion 4 came from a question to the business: which balance does the rule use, the ledger balance or the available one? Write the answer into the story.",
-        "**Ready and done.** A Definition of Ready lists what a story must meet before the team accepts it into an iteration, often based on INVEST. [[aa-dor]] The Definition of Done is the quality bar every finished increment meets. [[scrum]]"
+        "**Ready and done.** A Definition of Ready lists what a story must meet before the team accepts it into an iteration, often based on INVEST. [[aa-dor]] The Definition of Done is the quality bar every finished increment meets. [[scrum]]",
+        "**INVEST** is the check for a good story: Independent, Negotiable, Valuable, Estimable, Small, Testable. A hiring platform's page on interviewing business analysts (March 2026) names it, together with acceptance criteria and process maps. [[offerzen-14133944-interview-guide-for-business-a]]",
+        "**MoSCoW** sorts scope into Must, Should, Could, and Won't have this time. The Agile Business Consortium suggests that the Must Haves take no more than about 60% of the effort."
       ],
       breaks: [
-        "**Criteria that cannot fail.** \"The transfer is fast\" needs a number.",
+        "**Criteria that cannot fail.** \"The page should load fast\" needs a number, such as under 2 seconds on a phone on a 4G connection.",
         "**Only the happy path.** Testers find the blocked case and the boundary anyway.",
         "**A story that names a screen, not a need.** \"Add a button\" is a solution.",
         "**Guessing a business rule.** Ask, then write the answer down."
@@ -183,7 +185,7 @@
         { q: "How does the team decide how much work fits in the sprint?", a: "From velocity and capacity: velocity is the points the team finished in recent sprints, and capacity is how much of the team is there this sprint. If velocity averages 30 points and holidays leave 40 of 50 person-days, plan about 30 x 0.8 = 24 points. The Scrum Guide says knowing past performance and upcoming capacity makes the forecast more confident. [[scrum]]" }
       ],
       terms: ["product-owner", "sprint-goal", "sprint-review", "velocity"],
-      s: "scrum safe-pi safe-int meet-ba meet-agile" },
+      s: "scrum safe-pi safe-int meet-ba meet-agile agilemanifesto-agilemanifesto" },
 
     { id: "ba-uat", group: "ba", imp: "less", title: "Running user acceptance testing",
       why: "Two reported questions, both from one prep vendor: how you run UAT with business users, and how you handle requirements that are not clear. [[meet-ba]]",
@@ -373,7 +375,8 @@
         ] },
         "The work adds up to 40 minutes, but the invoice takes about 10 working days from start to end, so the work is under 1% of the time (40 of 4,800 working minutes). The biggest wait is approval. Lean thinking counts waiting as waste that adds no value. [[wiki-vsm]]",
         "**Test one change.** For example, approve invoices under $1,000 automatically, in one region first. If the median days to pay fall from 10 to 6 there, and from 10 to 9.5 in a region without the change, the change is worth about 3.5 days (worked out). That comparison is explained in Difference in differences, when you cannot run a test.",
-        "**Where to get the times.** Timestamps in the system (logged, matched, approved, paid) are better than estimates. Watch the work once to find the steps that leave no timestamp, such as emails to chase an approval."
+        "**Where to get the times.** Timestamps in the system (logged, matched, approved, paid) are better than estimates. Watch the work once to find the steps that leave no timestamp, such as emails to chase an approval.",
+        "**Drawing it.** A process map in BPMN (Business Process Model and Notation) shows steps as boxes and decisions as diamonds, called gateways. Each role has its own lane, called a swimlane. Draw the process as it is today first (as-is), then as it should be (to-be)."
       ],
       breaks: [
         "**Mapping the process as the manual says it works.** Map what people do.",

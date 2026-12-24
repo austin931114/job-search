@@ -1,0 +1,11 @@
+flowchart TD
+  accTitle: 100 requests in 10 seconds: one shared counter
+  accDescr: All workers send their batches through one counter. If the budget has room, the call goes to the API. If not, it waits. After a 429 it waits as long as the API says and goes through the counter again.
+  a([Ten workers,<br/>in batches]) --> c[One shared counter]:::key
+  c --> q{{Room in<br/>the budget?}}
+  q -->|yes| p[Call their API]
+  q -->|no| w[Wait, then<br/>ask again]
+  w --> c
+  p --> r{{429?}}
+  r -->|no| ok[Done]:::good
+  r -->|"yes, wait<br/>as told"| w

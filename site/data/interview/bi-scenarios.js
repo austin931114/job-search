@@ -18,6 +18,8 @@
           tells: "Group the joined rows by `session_id` and keep counts above 1. Sessions 101, 103 and 105 show up." },
         { do: "Find what changed.", tells: "Someone added a fees column this week, which brought in the fee table." }
       ],
+      cause: "The join to the fee table repeats every session with more than one fee line, so its energy counts twice.",
+      proof: "6 sessions go into the join and 9 rows come out. Sessions 101, 103 and 105 are there twice.",
       fix: "Fix and protect. Total the fees first, rerun, confirm 110, and add a daily check that the report total equals the source total.",
       tell: "Last week's energy was overstated by 36%. It is fixed, and a new check will catch it next time." },
     { id: "s-gap", group: "num", imp: "more", title: "The gap is only one dollar",
@@ -37,6 +39,8 @@
         { do: "Add it up.",
           tells: "6 - 5 = 1. The gap is fully explained, and it was never \"close\". In a month with no late payments it would have been $6." }
       ],
+      cause: "Two differences hide each other: a refund of $6 that the dashboard doesn't subtract, and an October charge of $5 that was paid in November.",
+      proof: "Compared by session, 105 is 6 too high and 103 is 5 too low. Together that's the one dollar.",
       fix: "Agree on a rule: show fees net of refunds, by charge date, with a small line for payments that belong to an earlier month.",
       tell: "November fees are $20 after a $6 refund, by charge date. Finance shows $25 because it also includes $5 for an October charge paid in November. Please use $20 for station performance and $25 for cash received." },
     { id: "s-twofees", group: "num", imp: "more", title: "Finance says $53, operations says $45",
@@ -52,7 +56,10 @@
           tells: "Name the columns `total_fees` and `fees_excluding_idle`, so nobody has to guess." },
         { do: "Test it.", tells: "`session_id` is unique and not null, and `total_fees` adds up to the raw fee table." }
       ],
-      fix: "Agree on words. Ask finance and operations which number \"revenue\" means, and write it down (**Metric definitions and semantic layers**)." },
+      cause: "The two reports use different rules: finance counts every fee, and operations leaves out the idle fees.",
+      proof: "The idle fees are $8, and 53 minus 8 is 45.",
+      fix: "Build the sum once, and let both reports use it. Agree on words. Ask finance and operations which number \"revenue\" means, and write it down (**Metric definitions and semantic layers**).",
+      tell: "Both numbers are right. Finance counts all fees, and operations leaves out the $8 for cars that stay plugged in. From now on, the names say what's in them. Which of the two do you mean by revenue?" },
     { id: "s-25025", group: "num", imp: "more", title: "November shows 25,025 kWh",
       says: "October energy was 60 kWh. November shows 25,025. Every test passed.",
       sim: true,
@@ -66,7 +73,9 @@
         { do: "Fix in two places.",
           tells: "Correct the value in staging, with a comment and a date. Ask the source team to fix the unit." }
       ],
-      fix: "Add the missing check. `kwh` must be between 0 and 250, a limit to confirm with the hardware team.",
+      cause: "One station sent its energy in watt-hours instead of kilowatt-hours, so one session counts 1,000 times too much.",
+      proof: "Session 104 shows 25,000 kWh, and that is exactly 1,000 times 25.",
+      fix: "Correct the value in staging, and ask the source team to fix the unit. Add the missing check. `kwh` must be between 0 and 250, a limit to confirm with the hardware team.",
       tell: "November energy was overstated from 9:00 to 10:30 today. It is fixed. Fees were not affected." },
     { id: "s-fell", group: "num", imp: "more", title: "Sessions fell 15% in a week",
       says: "Sessions fell from 1,000 to 850 last week. What happened?",
@@ -83,7 +92,10 @@
         { do: "Recommend.",
           tells: "\"Send a technician today. Tell drivers in the app. If sessions do not recover within two days of the fix, I am wrong, and I would look at the new garage fee next.\"" }
       ],
-      fix: "Prevent it. Add an alert for a port with no completed sessions in 12 hours during the day." },
+      cause: "One of the two ports in Reston most likely broke on Tuesday.",
+      proof: "Reston lost 135 of the 150 sessions. One port has had none since Tuesday at noon, and its failed starts are up. The other port still reports.",
+      fix: "Send a technician today, and tell the drivers in the app. Prevent it. Add an alert for a port with no completed sessions in 12 hours during the day.",
+      tell: "Almost all of the drop comes from one station, Reston. One of its two ports has had no session since Tuesday at noon, so it's probably broken. I'd send a technician today. If the sessions don't come back within two days, I'll look at the new garage fee." },
     { id: "s-green", group: "build", imp: "more", title: "Every test passed, and the total is wrong",
       says: "The station totals passed all four tests, but the energy looks too high.",
       first: "What does each test check: the keys, or the amount?",
@@ -98,6 +110,8 @@
         { do: "Run `dbt build`.",
           tells: "It reported 12 passed, 1 error, 1 skipped (tested). The skipped item was the next model downstream. But dbt tests a model after building it, so this table already holds the wrong total." }
       ],
+      cause: "The join repeats a session for each of its fee lines, so its energy is added more than once. The tests only look at the keys.",
+      proof: "The model shows 90, 45 and 15, and the source has 60, 35 and 15.",
       fix: "Total the fees to one row per session before the join. Keep the new test. To keep a bad table away from dashboards, build and test in a separate schema first, then publish.",
       tell: "Four tests passed because they all check the shape of the table. I added one that checks the amount." },
     { id: "s-late", group: "build", imp: "less", title: "Late and corrected rows go missing",
@@ -113,7 +127,10 @@
         { do: "Try 4: filter on the load time, with a `unique_key`.",
           tells: "8 rows and 132 kWh. Right after every load." }
       ],
-      fix: "Use the fourth. If the source has no load time, ask for one. Until then, use a lookback plus a daily count against the source. All four versions were run (tested)." },
+      cause: "The load only asks for rows after the latest start time, so it misses every row that comes late.",
+      proof: "After three loads the table has 6 rows and 110 kWh. The truth is 8 rows and 132 kWh.",
+      fix: "Use the fourth. If the source has no load time, ask for one. Until then, use a lookback plus a daily count against the source. All four versions were run (tested).",
+      tell: "Some sessions arrive a day or more late, and our load didn't look for those any more. Now it asks when a row came in, not when the session started. After each load, the table matches the source." },
     { id: "s-gone", group: "build", imp: "less", title: "A plan change is missing from the history",
       says: "Driver D3 was on the Plus plan last week. Your history shows only Basic.",
       steps: [
@@ -124,7 +141,9 @@
         { do: "What to do now.",
           tells: "Look for an event log or billing record that has the change. The snapshot cannot recover it." }
       ],
-      fix: "What to change. Run the snapshot more often if one day is too coarse. If every change matters, ask for a change log from the source.",
+      cause: "The plan changed and changed back between two snapshot runs, and a snapshot only keeps what it finds when it runs.",
+      proof: "The history has no row with Plus. With the timestamp strategy it has two rows, and both say Basic.",
+      fix: "Look for the change in an event log or in the billing records, because the snapshot can't bring it back. What to change. Run the snapshot more often if one day is too coarse. If every change matters, ask for a change log from the source.",
       tell: "Our history is a daily picture. It misses anything that changes and changes back on the same day." },
     { id: "s-copies", group: "build", imp: "less", title: "The same 12 lines in three models",
       says: "A new fee type, reservation, starts next month. Three models each have their own copy of the code that splits fees by type.",
@@ -152,7 +171,10 @@
         { do: "Add the missing check.",
           tells: "The model's total must match the raw total. The tests looked only at keys, so they passed." }
       ],
-      fix: "Open it again, with old and new totals in the description." },
+      cause: "The new inner join dropped a station that opened last week and isn't in the station list yet.",
+      proof: "The total is 4% lower, and the pull request expected about 0.5%. All the missing rows belong to that one station.",
+      fix: "Revert the merge first. Then use a left join, and test the total against the raw data. Open it again, with old and new totals in the description.",
+      tell: "Revenue on the dashboard was too low on Tuesday morning, because my change left out a station that opened last week. The old version is back, so the numbers are right again. I bring the change back with a check on the total." },
     { id: "s-55", group: "build", imp: "less", title: "A ten-minute job now takes 55",
       says: "The nightly Snowflake job used to take 10 minutes. Since Tuesday it takes 55.",
       steps: [
@@ -167,7 +189,10 @@
         { do: "Prove it.",
           tells: "Same total fees as last Monday's run for the same dates. 28 partitions read. 9 minutes." }
       ],
-      fix: "Prevent it. Add a test that each station has one current price, and an alert when the job takes over 20 minutes." },
+      cause: "The new filter gets its date from a subquery, so Snowflake can't skip any data and reads almost the whole table.",
+      proof: "The profile shows 1,990 of 2,000 partitions read. Before Tuesday it was 30.",
+      fix: "Look up the date first and pass it in as a fixed value, and keep only the current price for each station. Prevent it. Add a test that each station has one current price, and an alert when the job takes over 20 minutes.",
+      tell: "Since the change on Tuesday, the job reads almost the whole table. Before, it read a small part. We corrected the filter, and it takes 9 minutes again. The total of the fees is the same as before." },
     { id: "s-inuse", group: "model", imp: "more", title: "What share of the time are chargers in use?",
       says: "What share of the time are our chargers in use?",
       steps: [
@@ -191,7 +216,9 @@
         { do: "Show it on one driver.", tells: "D1's $15 from October moved from Basic to Plus." },
         { do: "Fix it going forward.", tells: "Track plan with a snapshot and join by session date." }
       ],
-      fix: "Repair the past. The snapshot has no older history. Look for plan changes in billing records and load them as old versions. If there are none, say so in the report.",
+      cause: "The driver table only keeps each driver's current plan, so an upgrade in November also changed October.",
+      proof: "October's total is the same. Driver D1 upgraded on November 10, and D1's $15 moved from Basic to Plus.",
+      fix: "From now on, keep the plan in a snapshot and join it by the date of the session. Repair the past. The snapshot has no older history. Look for plan changes in billing records and load them as old versions. If there are none, say so in the report.",
       tell: "Your October total was right. The split changed because we only kept each driver's current plan. From today we keep the history." },
     { id: "s-three", group: "model", imp: "more", title: "Three prices for the same energy",
       says: "Finance says $0.48 per kWh, the city lead says $0.45, and operations says $0.40. Who is right?",
@@ -204,6 +231,8 @@
           tells: "The second is a mistake, because small cities count as much as big ones. The first and third are both fair, but they answer different questions." },
         { do: "Name them.", tells: "\"Revenue per kWh\" for all fees. \"Energy price per kWh\" for energy fees." }
       ],
+      cause: "They use three formulas: all fees by all energy, energy fees only, and the average of three cities. The last one is a mistake.",
+      proof: "53 / 110 is 0.48, and 44 / 110 is 0.40. The plain average of the three city rates is 0.45, and it counts a small city as much as a big one.",
       fix: "Write them once in the semantic layer, with an owner for each.",
       tell: "Two of these are right and need different names. One is a math error. Here is the new definition page." },
     { id: "s-arr", group: "model", imp: "less", title: "Two figures for yearly recurring revenue",
@@ -217,6 +246,8 @@
           tells: "One customer downgraded on the last day of the month, which only finance recorded: $4,000." },
         { do: "Check it adds up.", tells: "36,000 + 4,000 = 40,000, which is the whole gap." }
       ],
+      cause: "Sales counts a contract on the day it's signed, and finance counts it when the service starts.",
+      proof: "Three signed contracts that haven't started make $36,000, and one downgrade makes $4,000. That's the whole gap.",
       fix: "Fix the cause. Record the start date and the downgrade date in the shared model, so both figures come from one place.",
       tell: "Live ARR is $1.26 million. Signed ARR is $1.296 million, which includes three contracts that start next month." },
     { id: "s-slow", group: "tools", imp: "more", title: "A report page so slow that nobody uses it",
@@ -230,7 +261,10 @@
           tells: "One flat table with 80 columns? Split it into a star and drop the columns nobody uses." },
         "**If the mode is DirectQuery,** check the source query time. Consider Import or a summary table."
       ],
-      fix: "Report the result. \"It went from 14 seconds to 3. Most of it was 18 visuals on one page. I moved the detail to a second page.\" (Example wording. Use your real numbers.)" },
+      cause: "Most often there are too many visuals on one page, and they wait for each other.",
+      proof: "Performance Analyzer splits the time of each visual. A high \"other\" means waiting, and a high \"DAX query\" means a slow formula.",
+      fix: "Cut the number of visuals on the page, and look at the slowest formula next. Report the result. \"It went from 14 seconds to 3. Most of it was 18 visuals on one page. I moved the detail to a second page.\" (Example wording. Use your real numbers.)",
+      tell: "The page loads 18 visuals at once, and they wait for each other. I move the detail to a second page. Then the first one opens in a few seconds." },
     { id: "s-sees", group: "tools", imp: "less", title: "The wrong manager can see the fees",
       says: "The Reston manager can see Ashburn's fees.",
       steps: [
@@ -243,7 +277,10 @@
         { do: "Tell the right person.",
           tells: "Say who could see what, and since when. Do not decide alone that it does not matter." }
       ],
-      fix: "Prevent it. Give access through groups, not one person at a time, and review the list every three months." },
+      cause: "The manager is a Contributor in the workspace, and there the rule doesn't count.",
+      proof: "A test account that is only a Viewer sees just Reston, so the rule itself works.",
+      fix: "Take them out of the workspace, and give them the app. Prevent it. Give access through groups, not one person at a time, and review the list every three months.",
+      tell: "The rule works, but this account had a role that goes past it. I've changed that, and I'm checking all other accounts now. You get a list of who could see what, and since when." },
     { id: "s-share", group: "tools", imp: "less", title: "The share does not change when I filter",
       says: "I filtered the dashboard to Ashburn. Why does its share still say 60.4%?",
       steps: [
@@ -254,7 +291,10 @@
           tells: "Share of the whole network? Then 60.4% is right, and the title should say so." },
         "**If they want the share of what is shown,** make the filter a context filter, or use a table calculation. The answer is then 100% (tested in SQL)."
       ],
-      fix: "Prevent the question. Title the chart \"Share of all network revenue\"." },
+      cause: "The total in the formula is `FIXED`, so it still counts all cities when you filter to one.",
+      proof: "Ashburn is $32 of $53, and that's 60.4%.",
+      fix: "If they want the share of what's shown, make the filter a context filter. Prevent the question. Title the chart \"Share of all network revenue\".",
+      tell: "60.4% is Ashburn's share of the whole network, and a filter doesn't change that. I'll write it into the title. If you want the share of what's on the screen, I can change it." },
     { id: "s-explore", group: "tools", imp: "less", title: "Energy grows when I add a field",
       says: "The Explore shows 110 kWh. When I add fee type, the total row says 150.",
       steps: [
@@ -264,7 +304,10 @@
         { do: "Fix both.", tells: "Set `one_to_many`, and mark `fee_id` as the primary key." },
         { do: "Test.", tells: "Energy should be 110 with and without fee type in the query." }
       ],
-      fix: "Explain the rows. By fee type, energy still reads 110, 30 and 10, which adds up to 150 (tested in SQL). A session with two kinds of fee belongs in both rows. Add a note, or do not offer energy next to fee type." },
+      cause: "Looker doesn't know that a session can have several fee lines, so it adds the energy once per fee line.",
+      proof: "The join has no `relationship`, and the fees view has no `primary_key`.",
+      fix: "Set `one_to_many`, and mark `fee_id` as the primary key. Explain the rows. By fee type, energy still reads 110, 30 and 10, which adds up to 150 (tested in SQL). A session with two kinds of fee belongs in both rows. Add a note, or do not offer energy next to fee type.",
+      tell: "110 is the right number. A session with two kinds of fee stands in both rows, so its energy is there twice when you add fee type. I corrected the total, and a note explains the rows." },
     { id: "s-tile", group: "tools", imp: "more", title: "One tile, one number, no meaning",
       says: "This tile says Utilization 29.2% and nothing else. Make it better.",
       steps: [
@@ -304,7 +347,10 @@
         { do: "Fix it.", tells: "Total the fees to one row per session, then join." },
         { do: "Check again.", tells: "110 kWh and $53. Both match the raw tables (tested)." }
       ],
-      fix: "Close with what happened: \"The first version was wrong because the join repeated three sessions. Checking the total is how I caught it.\" Catching your own mistake out loud shows the habit they are looking for (our advice)." },
+      cause: "The join to the fees repeats three sessions, so their energy is counted twice.",
+      proof: "The sessions table has 6 rows, and after the join there are 9. Sessions 101, 103 and 105 have two fee lines each.",
+      fix: "Total the fees to one row per session, then join. Close with what happened: \"The first version was wrong because the join repeated three sessions. Checking the total is how I caught it.\" Catching your own mistake out loud shows the habit they are looking for (our advice).",
+      tell: "My total says 150 and the source says 110, so something repeats. It's the join to the fees: three sessions have two lines each. I add up the fees per session first, and now both totals match." },
     { id: "s-3pct", group: "people", imp: "more", title: "Bad station IDs with one hour left",
       says: "You are two hours into a three-hour take-home. 3% of the rows have a station ID that does not exist.",
       steps: [
@@ -327,6 +373,8 @@
         { do: "Look for the cause.",
           tells: "Compare the groups by app version, city and sign-up date. Say drivers on an old app version were never counted in the old-price group." }
       ],
+      cause: "Something added or lost drivers in one of the two groups, so the groups can't be compared.",
+      proof: "The plan was half and half. A split of 5,210 to 4,790 would almost never happen by luck (p = 0.00003).",
       fix: "Fix and rerun, or limit the comparison to app versions that were counted properly in both groups, and say that this is weaker.",
       tell: "I cannot trust this result yet. The groups came out uneven because of a counting fault. I will have a clean answer in two weeks. If we must launch on Monday, start with one city, so that we can still compare." },
     { id: "s-assistant", group: "people", imp: "less", title: "Let the sales team ask an AI assistant",

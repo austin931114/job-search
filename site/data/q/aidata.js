@@ -208,41 +208,6 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     }
   },
   {
-    "id": "ae-aid-07",
-    "t": "aidata",
-    "topics": [
-      "aidata",
-      "sql"
-    ],
-    "roles": [
-      "bi-ae"
-    ],
-    "q": "An AI tool wrote `WHERE started_at BETWEEN '2026-10-01' AND '2026-10-31'` for October sessions. `started_at` is a timestamp. What is wrong?",
-    "o": [
-      "`BETWEEN` leaves out both end dates",
-      "Nothing, because October has 31 days",
-      "It also counts November 1",
-      "Almost all of October 31 is missing"
-    ],
-    "a": [
-      3
-    ],
-    "e": "`'2026-10-31'` becomes midnight at the start of that day, so every later session on the 31st is dropped. Write `started_at >= '2026-10-01' AND started_at < '2026-11-01'`. This is a common fault in SQL written by people, too.",
-    "w": [
-      "It includes both ends. The trouble is what the second end means.",
-      "The date alone means midnight at the start of the 31st.",
-      "The range ends before that.",
-      ""
-    ],
-    "s": "https://www.postgresql.org/docs/current/functions-comparison.html",
-    "from": [
-      "bi-ae:ae-aid-07"
-    ],
-    "imp": {
-      "bi-ae": "more"
-    }
-  },
-  {
     "id": "ae-aid-08",
     "t": "aidata",
     "topics": [

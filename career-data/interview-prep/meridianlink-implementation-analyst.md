@@ -9,7 +9,7 @@
 **Audiences covered:** recruiter-screen, hiring-manager, panel-mixed
 **Evidence strength:** Weak: MeridianLink describes its interviews only in general (virtual, on camera, a possible skills exercise); 12 Glassdoor entries read as search summaries, 1 for this exact title (2021), 4 for integration or programmer roles and 2 from 2025 or 2026; 2 Mandarin posts from 1point3acres cover software roles only, one of them from 2016.
 **Process in one line:** a confirmation email, then Talent Acquisition sets up a virtual interview on camera that may include a skills-based exercise; Glassdoor shows a recruiter screen, one or two interviews and sometimes a final round, about 2 weeks in older reports [candidate reports only, 2021 and undated]; any offer depends on background, credit and drug screens.
-**Study first:** [Onboarding and customer success](../../site/subject.html?id=onboarding), [Scope, schedule and critical path](../../site/subject.html?id=plan), [Risk, issues and change control](../../site/subject.html?id=pm-risk)
+**Study first:** [Keeping a customer: onboarding, accounts at risk, renewals](../../site/subject.html?id=tam-account), [Scope, schedule, critical path and delays](../../site/subject.html?id=plan), [Risk, issues and change control](../../site/subject.html?id=pm-risk)
 **Biggest risk:** no bank, credit union or lending software work, and no project manager title (report 071).
 
 ## The 15-minute version (More important)
@@ -108,27 +108,25 @@ Typical: MeridianLink's careers FAQ describes a confirmation email after you app
 Study sheet for the job family: [Implementation, technical account and customer success](../../site/prepare.html?job=implementation)
 
 In order of importance:
-- More important: [Onboarding and customer success](../../site/subject.html?id=onboarding) `onboarding`: client deployments and onboarding are the job.
-- More important: [Scope, schedule and critical path](../../site/subject.html?id=plan) `plan`: project schedules and the deployment life cycle.
+- More important: [Keeping a customer: onboarding, accounts at risk, renewals](../../site/subject.html?id=tam-account) `tam-account`: client deployments and onboarding are the job.
+- More important: [Scope, schedule, critical path and delays](../../site/subject.html?id=plan) `plan`: project schedules and the deployment life cycle.
 - More important: [Risk, issues and change control](../../site/subject.html?id=pm-risk) `pm-risk`: issues solved before they become escalations.
-- More important: [Stakeholders and status reports](../../site/subject.html?id=pm-people) `pm-people`: internal and external stakeholder communication.
-- More important: [Discovery: what does the customer need?](../../site/subject.html?id=discovery) `discovery`: requirements at kickoff.
+- More important: [Stakeholders, priorities and status reports](../../site/subject.html?id=pm-people) `pm-people`: internal and external stakeholder communication.
+- More important: [Discovery call and mock demo](../../site/subject.html?id=discovery) `discovery`: requirements at kickoff.
 - More important: [Connect two systems](../../site/subject.html?id=design-connect) `design-connect` and [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api`: core connectivity and third-party integrations.
 - More important: [How to search for a fault, out loud](../../site/subject.html?id=method) `method`: researching issues on your own.
-- More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: educating client staff.
+- More important: [Explain it in plain words, and train a customer](../../site/subject.html?id=explain) `explain`: educating client staff.
 - More important: [Credit and fraud risk](../../site/subject.html?id=credit) `credit`: lending words and score cutoffs.
 - More important: [Excel](../../site/subject.html?id=excel) `excel`: strong skill with Microsoft systems is required.
-- More important: [Written answers and ticket exercises](../../site/subject.html?id=writing) `writing` and [First reply, updates and handover](../../site/subject.html?id=reply) `reply`: proactive client communication.
-- More important: [Saying no, and feedback to the product team](../../site/subject.html?id=advise) `advise`: best practice advice and client requests.
+- More important: [Write to a customer: first reply, updates, handover](../../site/subject.html?id=reply) `reply`: proactive client communication.
+- More important: [Angry customers, and saying no](../../site/subject.html?id=angry) `angry`: best practice advice and client requests; clients who miss deadlines or ask for too much.
 - More important: [Fintech: payments, lending, identity and insurance](../../site/subject.html?id=ind-fin) `ind-fin`: a 2025 recruiter screen for another role asked why MeridianLink; it covers how lenders and MeridianLink earn money, and decline notices under Regulation B.
 - More important: [Implementation delivery: test, go live, hand over](../../site/subject.html?id=pm-implement) `pm-implement`: client deployments through testing and go-live are the job.
 - More important: [From the offer to your first day](../../site/subject.html?id=hire-checks) `hire-checks`: a gate that can end the offer: the application form says every offer depends on passing a credit check, a background screen and a drug screen (as of 2026-12-23; [24]).
-- Less important: [Angry customers, and saying no](../../site/subject.html?id=angry) `angry`: clients who miss deadlines or ask for too much.
 - Less important: [SQL](../../site/subject.html?id=sql) `sql`: not named in the posting; common in implementation loops elsewhere (as of 2026-12-23; [19]).
 - Less important: [Related jobs: architect, implementation, integration, delivery](../../site/subject.html?id=rounds-similar) `rounds-similar`: how such loops run elsewhere.
-- Less important: [The mock demo](../../site/subject.html?id=demo) `demo` and [The interviewer plays the customer](../../site/subject.html?id=roleplay) `roleplay`: case sessions are possible; no reports either way.
-- Less important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`, [Why this job, and why them?](../../site/subject.html?id=why) `why`, [Your questions to them](../../site/subject.html?id=questions) `questions`.
-- Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: no lending work and no project manager title.
+- Less important: [The interviewer plays the customer](../../site/subject.html?id=roleplay) `roleplay`: case sessions are possible; no reports either way.
+- Less important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`, [Why this job, why them, and why you?](../../site/subject.html?id=why) `why` and [Your questions at the end, and the follow-up](../../site/subject.html?id=questions) `questions`: no lending work and no project manager title.
 - Less important: [Employer market: MeridianLink](../../site/subject.html?id=market-meridianlink) `market-meridianlink`: loan origination and an indirect auto loan from dealer portal to funding, with stipulations and dealer reserve, in the product this job sets up.
 - Can skip: none. No source shows a round that leaves a topic out.
 

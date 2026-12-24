@@ -168,7 +168,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       1
     ],
-    "e": "dbt materializes models as views by default. Views store no data and always show the latest rows, but views that do heavy work or are stacked on other views are slow to query. Tables are fast to query but must be rebuilt to pick up new data, so a mart read by a dashboard is usually a table, or incremental when rebuilds are slow.",
+    "e": "dbt materializes models as views by default. Views store no data and always show the latest rows, but views that do heavy work or are stacked on other views are slow to query. Tables are fast to query but must be rebuilt to pick up new data, so a mart read by a dashboard is usually a table, or incremental when rebuilds are slow. dbt's advice: start with a view, take a table when dashboards read it, and go incremental only when the full build takes too long.",
     "w": [
       "The default is view, not ephemeral. Ephemeral models cannot be selected directly, so a dashboard could not read one at all.",
       "",
@@ -177,7 +177,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "s": "https://docs.getdbt.com/docs/build/materializations",
     "from": [
-      "data-ai-prep:dbt-05"
+      "data-ai-prep:dbt-05",
+      "bi-ae:ae-dbt-04"
     ],
     "imp": {
       "bi-ae": "more",
@@ -205,7 +206,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       2
     ],
-    "e": "With `severity: error`, dbt checks `error_if` first. If it is not met, dbt checks `warn_if`: if that is met the test warns, otherwise it passes. With `severity: warn`, dbt skips `error_if` and checks only `warn_if`. Both thresholds default to `!=0`.",
+    "e": "With `severity: error`, dbt checks `error_if` first. If it is not met, dbt checks `warn_if`: if that is met the test warns, otherwise it passes. With `severity: warn`, dbt skips `error_if` and checks only `warn_if`. Both thresholds default to `!=0`. So `severity: error` with `error_if: '>100'` warns about 1 to 100 bad rows and fails above 100.",
     "w": [
       "`severity: error` means `error_if` is evaluated. Here `error_if` is `>1000`, so 50 rows do not raise an error.",
       "Not meeting `error_if` does not mean pass. dbt then checks `warn_if`, and 50 is above 10.",
@@ -214,7 +215,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "s": "https://docs.getdbt.com/reference/resource-configs/severity",
     "from": [
-      "data-ai-prep:dbt-06"
+      "data-ai-prep:dbt-06",
+      "data-ai-prep:pipe-11"
     ],
     "imp": {
       "bi-ae": "more",
@@ -607,40 +609,6 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://docs.getdbt.com/docs/build/data-tests",
     "from": [
       "bi-ae:ae-dbt-03"
-    ],
-    "imp": {
-      "bi-ae": "more"
-    }
-  },
-  {
-    "id": "ae-dbt-04",
-    "t": "dbt",
-    "topics": [
-      "dbt"
-    ],
-    "roles": [
-      "bi-ae"
-    ],
-    "q": "A model is a view with heavy joins. Five dashboards read it, and they are slow. What is the next step?",
-    "o": [
-      "Make it incremental right away",
-      "Copy the SQL into each dashboard",
-      "Store it as a table",
-      "Make it ephemeral"
-    ],
-    "a": [
-      2
-    ],
-    "e": "A view runs its joins every time someone opens a dashboard. A table runs them once per build. dbt's advice is to start with a view, use a table when BI tools query it, and go incremental only when the full rebuild takes too long.",
-    "w": [
-      "It may be needed one day. It adds ways to be wrong, so try the simple step first.",
-      "Then you have five copies of the same rule.",
-      "",
-      "dbt does not build an ephemeral model in the database, so a dashboard cannot read it."
-    ],
-    "s": "https://docs.getdbt.com/docs/build/materializations",
-    "from": [
-      "bi-ae:ae-dbt-04"
     ],
     "imp": {
       "bi-ae": "more"

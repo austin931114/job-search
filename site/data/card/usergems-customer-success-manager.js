@@ -16,7 +16,6 @@ window.CARD["usergems-customer-success-manager"] = {
  "risk": "a commercial CSM job (renewals, finding upsell and a net retention target from day 60, while an expansion account manager closes the upsells) that requires customer success years and Salesforce, which you do not have.",
  "first": [
   "tam-account",
-  "renewals",
   "attribution",
   "metrics"
  ],
@@ -84,14 +83,7 @@ window.CARD["usergems-customer-success-manager"] = {
    "ids": [
     "tam-account"
    ],
-   "why": "the closest practice for the mock account review: a renewal at risk, finding upsell, a mock business review."
-  },
-  {
-   "tier": "more",
-   "ids": [
-    "onboarding"
-   ],
-   "why": "health scores, success plans, EBRs, churn. The site's CSM card puts renewal strategy \"in support of the AE or Renewals Manager, not as a salesperson\"; at UserGems the CSM owns renewals and a net retention target and finds upsell, which an expansion account manager closes, so practice the commercial version."
+   "why": "the closest practice for the mock account review: a renewal at risk, finding upsell, a mock business review; health scores, success plans, EBRs, churn. The site's CSM card puts renewal strategy \"in support of the AE or Renewals Manager, not as a salesperson\"; at UserGems the CSM owns renewals and a net retention target and finds upsell, which an expansion account manager closes, so practice the commercial version; a book run against a net retention target, renewal and upsell talks, and mutual action plans, which the posting names."
   },
   {
    "tier": "more",
@@ -132,7 +124,6 @@ window.CARD["usergems-customer-success-manager"] = {
   {
    "tier": "more",
    "ids": [
-    "hire-intro",
     "recruiter"
    ],
    "why": "a recorded video screen is on record for a 2025 sales candidate, and a recorded recruiter call for a 2024 CSM candidate."
@@ -144,7 +135,7 @@ window.CARD["usergems-customer-success-manager"] = {
     "why",
     "questions"
    ],
-   "why": "."
+   "why": "slow replies"
   },
   {
    "tier": "more",
@@ -159,13 +150,6 @@ window.CARD["usergems-customer-success-manager"] = {
     "attribution"
    ],
    "why": "pipeline sourced, return on cost, and credit when several tools touched a deal, for the mock account review."
-  },
-  {
-   "tier": "more",
-   "ids": [
-    "renewals"
-   ],
-   "why": "a book run against a net retention target, renewal and upsell talks, and mutual action plans, which the posting names."
   },
   {
    "tier": "more",
@@ -185,14 +169,12 @@ window.CARD["usergems-customer-success-manager"] = {
   {
    "tier": "less",
    "ids": [
-    "demo",
     "discovery",
     "leader",
     "bizcase",
     "dash",
     "ai-tools",
-    "hire-follow",
-    "offer",
+    "hire-pay",
     "oa-video"
    ],
    "why": "(the 2025 Loom video screen for a sales job; no reports either way for this job)."

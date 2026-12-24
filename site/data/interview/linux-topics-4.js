@@ -235,7 +235,8 @@
         { q: "How do you copy a file to a server that has no open SSH port?",
           a: "Through Session Manager. `scp` can use it as a tunnel, so no port is open to the outside, but you still need an SSH key. Or put the file into S3, and fetch it from the server. [[x4-ssmssh]]" },
         { q: "How do you leave vi without saving?",
-          a: "Press Escape, then type `:q!` and press Enter. With `:wq` you save first. [[x4-vim]]" }
+          a: "Press Escape, then type `:q!` and press Enter. With `:wq` you save first. [[x4-vim]]" },
+        { q: "How do you see the last five logins on a server?", a: "`last -n 5` reads the history of logins and logouts and shows the newest five. On Ubuntu 26.04 it comes from the package `wtmpdb`, which the cloud image leaves out, so install it first. [[m-last u-wtmpdb]]" }
       ] },
     { id: "paging", group: "inside", imp: "more", title: "Paging, segmentation and swapping",
       terms: ["virtual-memory", "page-fault", "swap", "oom-killer", "process"],
@@ -269,8 +270,7 @@
         "On a slow server, look at `si` and `so` in `vmstat`."
       ],
       next: [
-        { q: "What is a page fault?",
-          a: "A program touches a page that isn't in its memory map yet. A minor fault is solved without the disk. A major fault has to read from the disk, so it's much slower. [[x4-rusage]]" },
+        { q: "What is a page fault?", a: "A program touches a page that isn't in its memory map yet. A minor fault is solved without the disk. A major fault has to read from the disk, so it's much slower. Many major faults can mean that memory is short, but the start of a program or a big file causes them too. [[x4-rusage n-sar]]" },
         { q: "What is demand paging?",
           a: "The system loads a page only when the program touches it for the first time. So a big program starts quickly and uses less memory than its size. [[n-mmconcepts]]" },
         { q: "What does it mean when a system is thrashing?",

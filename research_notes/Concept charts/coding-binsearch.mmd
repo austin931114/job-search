@@ -1,0 +1,10 @@
+flowchart TD
+  accTitle: Binary search for the first yes
+  accDescr: Ask the question at the middle. Yes means the first yes is there or to the left, so hi becomes mid. No means it is to the right, so lo becomes mid plus 1. Repeat while lo is under hi. Then lo is the first yes.
+  s([no, no, no, yes, yes]) --> m{{Is the middle a yes?}}
+  m -->|"yes: there or left"| l["hi = mid"]:::key
+  m -->|"no: to the right"| r["lo = mid + 1"]
+  l --> q{{lo under hi?}}
+  r --> q
+  q -->|yes, again| m
+  q -->|no| d["lo: the first yes"]:::good

@@ -1,0 +1,12 @@
+flowchart TD
+  accTitle: Top 2 per category with a small min-heap
+  accDescr: Each item goes to the heap of its category. With fewer than 2 entries it is pushed. In a full heap it replaces the smallest only if it beats it, otherwise it is dropped. After the last item, sort each heap best first.
+  a([Each item]) --> h[(Min-heap of<br/>its category)]
+  h --> q{{Fewer than 2 in it?}}
+  q -->|yes| p[Push it]
+  q -->|no| b{{Beats the smallest?}}
+  b -->|yes| r[Replace the smallest]:::key
+  b -->|no| d[Drop it]
+  p --> s["At the end:<br/>sort each"]:::good
+  r --> s
+  d --> s

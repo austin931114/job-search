@@ -177,7 +177,7 @@ window.CARD["micron-ai-product-engineer"] = {
   {
    "tier": "more",
    "ids": [
-    "aidata"
+    "ai-tools"
    ],
    "why": "Snowflake Cortex is preferred in the posting."
   },
@@ -199,7 +199,7 @@ window.CARD["micron-ai-product-engineer"] = {
   {
    "tier": "less",
    "ids": [
-    "fab"
+    "ie"
    ],
    "why": "the posting asks for semiconductor or related experience, but this team serves business functions."
   },

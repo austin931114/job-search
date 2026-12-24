@@ -1,0 +1,9 @@
+flowchart TD
+  accTitle: A search tree check needs both bounds
+  accDescr: Under the root 5 on the left is a 3, and right under the 3 is a 6. Compared only with its parent the 6 looks fine. With the bounds passed down it must be over 3 and under 5, so the broken tree is caught.
+  r([Root: 5]) -->|"left: under 5"| t([3])
+  t -->|"right: over 3"| s([6])
+  s --> c[Compare with 3 only]
+  s --> b["Bounds: over 3,<br/>under 5"]:::key
+  c --> x[Passes, but broken]:::bad
+  b --> y[Mistake caught]:::good

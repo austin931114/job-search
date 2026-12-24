@@ -119,7 +119,6 @@ window.CARD["productsup-delivery-consultant"] = {
   {
    "tier": "more",
    "ids": [
-    "writing",
     "reply"
    ],
    "why": "ticket work, escalation and internal documentation."
@@ -127,7 +126,7 @@ window.CARD["productsup-delivery-consultant"] = {
   {
    "tier": "more",
    "ids": [
-    "hire-intro",
+    "recruiter",
     "stories",
     "explain"
    ],
@@ -136,7 +135,7 @@ window.CARD["productsup-delivery-consultant"] = {
   {
    "tier": "more",
    "ids": [
-    "hire-fit",
+    "why",
     "hire-pay"
    ],
    "why": "an IC1 job whose pay comes in the first call."
@@ -185,14 +184,11 @@ window.CARD["productsup-delivery-consultant"] = {
     "sql",
     "excel",
     "api-fault",
-    "onboarding",
+    "tam-account",
     "takehome",
     "http",
     "dns",
-    "recruiter",
-    "why",
-    "questions",
-    "offer"
+    "questions"
    ],
    "why": "."
   }

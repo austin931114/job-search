@@ -9,7 +9,7 @@
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
 **Evidence strength:** Weak: the OVHcloud group publishes five generic hiring steps; no report exists for OVHcloud US or for this title; the round content comes from 12 sources on similar enablement jobs at other employers. OVHcloud's careers site also has a short interview advice article. Mandarin sources searched 2026-12-23, none found.
 **Process in one line:** the group's five steps: a chat with Talent Acquisition, the team manager, a practical assessment if relevant, a meeting with a peer or manager, then a debrief, with an answer within 4 weeks of applying (about 2027-01-15 for you; group FAQ, not confirmed for OVHcloud US); the practical step is likely a short teaching session or a demo [inferred from similar jobs].
-**Study first:** [Related jobs: architect, implementation, integration, delivery](../../site/subject.html?id=rounds-similar), [Explain it in plain words](../../site/subject.html?id=explain), [The mock demo](../../site/subject.html?id=demo)
+**Study first:** [Related jobs: architect, implementation, integration, delivery](../../site/subject.html?id=rounds-similar), [Explain it in plain words, and train a customer](../../site/subject.html?id=explain), [Discovery call and mock demo](../../site/subject.html?id=discovery)
 **Biggest risk:** you have not run a formal training or enablement program, which is the core of this job (report 028).
 
 ## The 15-minute version (More important)
@@ -94,21 +94,19 @@ Study sheet for the job family: [Forward deployed engineer](../../site/prepare.h
 
 In order of importance:
 - More important: [Related jobs: architect, implementation, integration, delivery](../../site/subject.html?id=rounds-similar) `rounds-similar`: start with the topic "Product enablement engineer".
-- More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: training sales teams is the core of the job.
-- More important: [Customer training: run a session, build a program, prove adoption](../../site/subject.html?id=training) `training`: the posting names training sessions, battle cards, short videos, quizzes and tracking completion and win rates.
-- More important: [The mock demo](../../site/subject.html?id=demo) `demo`: pre-sales demos, named in the posting.
+- More important: [Explain it in plain words, and train a customer](../../site/subject.html?id=explain) `explain`: training sales teams is the core of the job; the posting names training sessions, battle cards, short videos, quizzes and tracking completion and win rates.
+- More important: [Discovery call and mock demo](../../site/subject.html?id=discovery) `discovery`: pre-sales demos, named in the posting; turning customer requirements into solutions, named in the posting.
 - More important: [Proof of concept, business case and questionnaires](../../site/subject.html?id=pilot) `pilot`: proofs of concept and pilot setups, named in the posting.
-- More important: [Written answers and ticket exercises](../../site/subject.html?id=writing) `writing`: whitepapers, FAQs and knowledge-base articles, named in the posting.
+- More important: [Write to a customer: first reply, updates, handover](../../site/subject.html?id=reply) `reply`: whitepapers, FAQs and knowledge-base articles, named in the posting.
 - More important: [Objections, competitors and salespeople](../../site/subject.html?id=objections) `objections`: battle cards against alternatives, named in the posting.
-- More important: [Discovery: what does the customer need?](../../site/subject.html?id=discovery) `discovery`: turning customer requirements into solutions, named in the posting.
 - More important: [Walk me through your project](../../site/subject.html?id=project) `project`: the manager interview.
 - Less important: [AWS core services](../../site/subject.html?id=aws-core) `aws-core`: to compare OVHcloud with a hyperscaler.
 - Less important: [Kubernetes: how it works](../../site/subject.html?id=k8s) `k8s`: Managed Kubernetes is one of the products to teach (report 028).
 - Less important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: 4 of 12 similar jobs had an AI or low-code build.
 - Less important: [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics) `metrics`: adoption and win-rate metrics.
 - Less important: [Cloud, data centers and chips](../../site/subject.html?id=ind-dc) `ind-dc`: OVHcloud US is in its table: public cloud grew 18.9% in fiscal 2026, and prices rose with memory and storage costs; for "why OVHcloud".
-- Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: "why enablement after engineering" is a likely first question.
-- Less important: [Thank-you notes and follow-up](../../site/subject.html?id=hire-follow) `hire-follow`: the group promises an answer within 4 weeks, about 2027-01-15 for you; if nothing comes by then, send one short follow-up.
+- Less important: [Why this job, why them, and why you?](../../site/subject.html?id=why) `why`: "why enablement after engineering" is a likely first question.
+- Less important: [Your questions at the end, and the follow-up](../../site/subject.html?id=questions) `questions`: the group promises an answer within 4 weeks, about 2027-01-15 for you; if nothing comes by then, send one short follow-up.
 - Can skip: none. No source shows a round that leaves a listed topic out.
 
 Missing from the site:

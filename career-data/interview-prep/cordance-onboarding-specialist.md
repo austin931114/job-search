@@ -9,7 +9,7 @@
 **Audiences covered:** recruiter-screen, hiring-manager, executive (all three seen only in other Cordance roles); peer and panel rounds not reported
 **Evidence strength:** Weak: neither Cordance nor Aldrich publishes interview steps, the only reports are probably 3 Glassdoor reports for other Cordance roles, seen as search summaries (2 or 3 from 2026, none for onboarding, implementation, support or Aldrich), and the business unit this job serves is an inference.
 **Process in one line:** candidate reports only, for other Cordance roles (2026 and undated): an HR or recruiter call, then probably the hiring manager and perhaps an executive talk or a short panel with a launch-plan scenario (inferred), then a background check for the final candidate (posting); no test reported; time to offer not reported.
-**Study first:** [Implementation delivery: test, go live, hand over](../../site/subject.html?id=pm-implement), [Onboarding and customer success](../../site/subject.html?id=onboarding), [Risk, issues and change control](../../site/subject.html?id=pm-risk)
+**Study first:** [Implementation delivery: test, go live, hand over](../../site/subject.html?id=pm-implement), [Keeping a customer: onboarding, accounts at risk, renewals](../../site/subject.html?id=tam-account), [Risk, issues and change control](../../site/subject.html?id=pm-risk)
 **Biggest risk:** the posting requires 2 to 5 years in implementation, onboarding or customer success and several implementations at once, and you hold no such title, so lead with the client builds you ran as technical lead and product owner and bring the 12-week launch plan.
 
 ## The 15-minute version (More important)
@@ -120,43 +120,38 @@ Study sheet for the job family: [Implementation, technical account and customer 
 
 In order of importance:
 - More important: [Implementation delivery: test, go live, hand over](../../site/subject.html?id=pm-implement) `pm-implement`: the posting's lifecycle from requirements to the post-launch review; its part on users who resist answers the one reported change-management question ([17]), and the posting asks for experience guiding customers through process or system changes ([1]).
-- More important: [Onboarding and customer success](../../site/subject.html?id=onboarding) `onboarding`: your approach to customer success was asked in a 2026 Cordance HR interview ([17]) [candidate reports only], and the job is bringing customers from contract to daily use.
+- More important: [Keeping a customer: onboarding, accounts at risk, renewals](../../site/subject.html?id=tam-account) `tam-account`: your approach to customer success was asked in a 2026 Cordance HR interview ([17]) [candidate reports only], and the job is bringing customers from contract to daily use; its mock onboarding presentation overlaps the implementation topic above, and the rest is about renewals, which the posting does not name; no reports either way.
 - More important: [Risk, issues and change control](../../site/subject.html?id=pm-risk) `pm-risk`: scope control, change requests and early risk escalation are named.
-- More important: [Scope, schedule and critical path](../../site/subject.html?id=plan) `plan`: timelines, milestones and several implementations at once are named.
-- More important: [Discovery: what does the customer need?](../../site/subject.html?id=discovery) `discovery`: requirements gathering, use cases and success criteria are named.
+- More important: [Scope, schedule, critical path and delays](../../site/subject.html?id=plan) `plan`: timelines, milestones and several implementations at once are named.
+- More important: [Discovery call and mock demo](../../site/subject.html?id=discovery) `discovery`: requirements gathering, use cases and success criteria are named.
 - More important: [Connect two systems](../../site/subject.html?id=design-connect) `design-connect`: integrations and data mapping are named, and the product keeps a web store in step with the ERP.
 - More important: [Integration platforms: iPaaS, managed ELT and system flows](../../site/subject.html?id=ipaas) `ipaas`: integrations and data mapping are named: the distributor web store and its ERP (contract prices, stock, web orders, ship-tos, punchout and PIM), and invoice payments with dunning.
 - More important: [CRM data: duplicates, clean records and safe bulk changes](../../site/subject.html?id=crm-data) `crm-data`: data imports are named; it shows a bulk load with a backup and a dry run.
-- More important: [Data quality](../../site/subject.html?id=quality) `quality`: proving that a test import arrived complete and its totals match.
+- More important: [Data quality and event tracking](../../site/subject.html?id=quality) `quality`: proving that a test import arrived complete and its totals match.
 - More important: [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api`: integration concepts and APIs are required.
 - More important: [Products of six employers: Outreach, Affirm, Ramp, NetSuite, Rescale, Schneider Electric](../../site/subject.html?id=products) `products`: NetSuite is named; read only the Ramp and NetSuite part and the Schneider Electric order-to-cash part, the site's closest match to ERP records, ship-tos, prices and backorders.
-- More important: [Stakeholders and status reports](../../site/subject.html?id=pm-people) `pm-people`: reporting implementation metrics, customer satisfaction and launch readiness is named.
-- More important: [Saying no, and feedback to the product team](../../site/subject.html?id=advise) `advise`: being the voice of the customer and handling change requests are named.
-- More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: turning technical detail into clear guidance for non-technical people is named.
+- More important: [Stakeholders, priorities and status reports](../../site/subject.html?id=pm-people) `pm-people`: reporting implementation metrics, customer satisfaction and launch readiness is named.
+- More important: [Angry customers, and saying no](../../site/subject.html?id=angry) `angry`: being the voice of the customer and handling change requests are named.
+- More important: [Explain it in plain words, and train a customer](../../site/subject.html?id=explain) `explain`: turning technical detail into clear guidance for non-technical people is named.
 - More important: [Agile basics and writing a user story](../../site/subject.html?id=pm-agile) `pm-agile`: requirements gathering is named; it shows a requirement that can be tested, and its Jira part covers one of the preferred tools.
 - More important: [Work tracking tools by name: Jira, Asana, Airtable, Smartsheet, MS Project](../../site/subject.html?id=pm-tools) `pm-tools`: Asana, Jira and Monday.com are the project tools the posting names; how the same work is set up in each.
 - More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: Salesforce, HubSpot, NetSuite, Asana, Jira and Monday.com are named, and they are gaps ([18]).
 - More important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: AI literacy is a listed competency: check AI-generated steps before advising a customer.
-- More important: [Tell me about yourself](../../site/subject.html?id=hire-intro) `hire-intro`: background is a reported question ([17]).
-- More important: [The recruiter call](../../site/subject.html?id=recruiter) `recruiter`: an HR screen is the reported first step ([17]).
-- More important: [Why this job, and why them?](../../site/subject.html?id=why) `why`: you applied to two Aldrich jobs on the same day ([19]), so expect "why onboarding" and "why both"; the reports name only background and customer success questions ([17]).
+- More important: [The recruiter call: tell me about yourself](../../site/subject.html?id=recruiter) `recruiter`: background is a reported question ([17]); an HR screen is the reported first step ([17]).
+- More important: [Why this job, why them, and why you?](../../site/subject.html?id=why) `why`: you applied to two Aldrich jobs on the same day ([19]), so expect "why onboarding" and "why both"; the reports name only background and customer success questions ([17]); a General Manager call was the second step in the President-level loop ([17]), and a hiring manager round is likely here [inferred]; no onboarding title on your CV ([18]); no reports either way.
 - More important: [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay`: no pay is posted, and the form asks your expectations ([1]).
-- More important: [The hiring manager screen](../../site/subject.html?id=hire-manager) `hire-manager`: a General Manager call was the second step in the President-level loop ([17]), and a hiring manager round is likely here [inferred].
 - More important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`: the change-management question is behavioral, and Aldrich's values stress owning mistakes ([6] [17]).
 - More important: [From the offer to your first day](../../site/subject.html?id=hire-checks) `hire-checks`: the posting requires a background check for the final candidate ([1]).
-- Less important: [Keeping a customer: account interviews](../../site/subject.html?id=tam-account) `tam-account`: its mock onboarding presentation overlaps the implementation topic above, and the rest is about renewals, which the posting does not name; no reports either way.
 - Less important: [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile`: a site price that does not match the ERP is a likely launch bug [inferred]; no reports either way.
-- Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: no onboarding title on your CV ([18]); no reports either way.
 - Less important: [AI at work: use cases, value and rules](../../site/subject.html?id=ai-biz) `ai-biz`: Aldrich's plans list three AI features ([8]); no reports either way.
 - Less important: [B2B SaaS: seats, usage and outcome prices](../../site/subject.html?id=ind-saas) `ind-saas`: Cordance buys B2B SaaS companies and the posting prefers a SaaS background ([1]), but this topic covers SaaS prices and metrics, which the posting does not name; no reports either way.
 - Less important: [Related jobs: architect, implementation, integration, delivery](../../site/subject.html?id=rounds-similar) `rounds-similar`: how implementation loops run elsewhere; no Cordance report for this kind of role.
 - Less important: [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader`: an executive (the COO) closed only the President-level loop ([17]); not reported for any other Cordance role, and the posting does not name it.
-- Less important: [Your questions to them](../../site/subject.html?id=questions) `questions`: no reports either way; start with which product the team serves.
-- Less important: [Thank-you notes and follow-up](../../site/subject.html?id=hire-follow) `hire-follow`: the April 2026 report says "no follow-up", which may mean no word after the HR call ([17]) [candidate reports only], so a short note and one polite check-in fit.
+- Less important: [Your questions at the end, and the follow-up](../../site/subject.html?id=questions) `questions`: no reports either way; start with which product the team serves; the April 2026 report says "no follow-up", which may mean no word after the HR call ([17]) [candidate reports only], so a short note and one polite check-in fit.
 - Less important: [When the questions go deeper than you know](../../site/subject.html?id=limit) `limit`: for ERP detail you have not used; no reports either way.
 - Can skip: none; no source shows a round that leaves a topic out.
 
-Changed on 2026-12-23 (review): `leader` moved to Less important, because the posting does not name it and the only executive call reported was in a President-level loop; `hire-follow` was added; the reasons for `pm-implement`, `onboarding`, `why` and `hire-manager` were corrected to match the reports and the posting.
+Changed on 2026-12-23 (review): `leader` moved to Less important, because the posting does not name it and the only executive call reported was in a President-level loop; `questions` was added; the reasons for `pm-implement`, `tam-account`, `why` and `why` were corrected to match the reports and the posting.
 
 Missing from the site:
 - Epicor Prophet 21, TrulinX and Acumatica, the three ERPs Aldrich integrates with, on their own screens. The site says what the web store syncs with them (prices, stock, ship-tos, orders and payments).

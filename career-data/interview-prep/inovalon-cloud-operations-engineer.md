@@ -120,20 +120,20 @@ In order of importance:
 - More important: [Permissions: IAM, credentials and secrets](../../site/subject.html?id=iam) `iam`: AWS security and governance.
 - More important: [Pipelines: build, test, release](../../site/subject.html?id=pipeline) `pipeline` and [Azure operations](../../site/subject.html?id=azure) `azure`: CI/CD in Azure DevOps or Azure Pipelines.
 - More important: [Zones, Regions and disaster recovery](../../site/subject.html?id=survive) `survive`: backup, DR and business continuity.
-- More important: [Log files and small scripts](../../site/subject.html?id=scripts) `scripts`: Python, PowerShell or shell scripting.
+- More important: [Log files, scripts and SRE coding tasks](../../site/subject.html?id=scripts) `scripts`: Python, PowerShell or shell scripting.
 - More important: [Windows administration: PowerShell scripts, Active Directory and Windows Server](../../site/subject.html?id=windows) `windows`: PowerShell scripting and Windows administration are named: safe scripts, running them on many servers, and service accounts.
-- More important: [Operating system basics](../../site/subject.html?id=os) `os` and [Linux quick review](../../site/subject.html?id=linux-short) `linux-short`: Windows and Linux administration; the first topic leads to the DevOps guide's section on Windows Server and PowerShell.
+- More important: [Operating system basics](../../site/subject.html?id=os) `os`, [Boot, services and user data](../../site/subject.html?id=boot) `boot`, [Processes, users and permissions](../../site/subject.html?id=process) `process` and [Disks, mounts and full disks](../../site/subject.html?id=disk) `disk`: Windows and Linux administration; the first topic leads to the DevOps guide's section on Windows Server and PowerShell.
 - More important: [AWS core services](../../site/subject.html?id=aws-core) `aws-core`: hands-on AWS is required.
 - More important: [Talk to leaders about risk and cost](../../site/subject.html?id=risk) `risk`: cost efficiency and governance.
-- More important: [The recruiter call](../../site/subject.html?id=recruiter) `recruiter`: the level and office questions come first.
+- More important: [The recruiter call: tell me about yourself](../../site/subject.html?id=recruiter) `recruiter`: the level and office questions come first.
 - More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: Azure DevOps and PowerShell.
-- More important: [The hiring manager screen](../../site/subject.html?id=hire-manager) `hire-manager`: the hiring manager talk, which in one 2024 report became a technical interview.
+- More important: [Why this job, why them, and why you?](../../site/subject.html?id=why) `why`: the hiring manager talk, which in one 2024 report became a technical interview.
 - More important: [Cloud cost: allocation, commitments and egress](../../site/subject.html?id=cloud-cost) `cloud-cost`: Savings Plans and other commitments on the steady base, and anomaly and budget alerts; the posting names cost efficiency.
 - Less important: [Find risks before they hurt](../../site/subject.html?id=ready) `ready` and [A web app that stays up](../../site/subject.html?id=design-cloud) `design-cloud`: governance reviews and resilient design.
 - Less important: [Kubernetes: how it works](../../site/subject.html?id=k8s) `k8s`, [Docker](../../site/subject.html?id=docker) `docker` and [ECS, ECR and EKS](../../site/subject.html?id=ecs-eks) `ecs-eks`: not named in this posting; Inovalon's developer postings name containers and Kubernetes [inferred].
 - Less important: [DevOps and platform interviews, round by round](../../site/subject.html?id=rounds-devops) `rounds-devops`: how such loops run elsewhere; no Inovalon reports either way.
 - Less important: [Online tests](../../site/subject.html?id=tests) `tests` and [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: a test was reported only for an internship.
-- Less important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`, [Why this job, and why them?](../../site/subject.html?id=why) `why`, [Your questions to them](../../site/subject.html?id=questions) `questions`.
+- Less important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories` and [Your questions at the end, and the follow-up](../../site/subject.html?id=questions) `questions`.
 - Less important: [Healthcare: who pays whom, health data and the 2027 deadlines](../../site/subject.html?id=ind-health) `ind-health`: for "why Inovalon": it has a sentence for Inovalon and the 2027 CMS FHIR deadline.
 - Less important: [Infrastructure design with numbers](../../site/subject.html?id=design-infra) `design-infra`: the posting's body calls the person a Senior Software Reliability Engineer; no design round is reported.
 - Less important: [CoderPad, Karat, Codility and TestGorilla](../../site/subject.html?id=oa-code-other) `oa-code-other`: Codility was reported only for an internship.

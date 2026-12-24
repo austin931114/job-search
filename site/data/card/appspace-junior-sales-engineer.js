@@ -16,7 +16,6 @@ window.CARD["appspace-junior-sales-engineer"] = {
  "risk": "the pay may sit below your $80,000 floor and the loop will probe a pre-sales record you do not have, so ask for the range at the first call and back every customer-facing claim with one concrete client story.",
  "first": [
   "discovery",
-  "demo",
   "explain"
  ],
  "short": [
@@ -94,14 +93,7 @@ window.CARD["appspace-junior-sales-engineer"] = {
    "ids": [
     "discovery"
    ],
-   "why": "discovery and technical qualification are the first duties named."
-  },
-  {
-   "tier": "more",
-   "ids": [
-    "demo"
-   ],
-   "why": "the most likely special round."
+   "why": "discovery and technical qualification are the first duties named; the most likely special round."
   },
   {
    "tier": "more",
@@ -127,9 +119,9 @@ window.CARD["appspace-junior-sales-engineer"] = {
   {
    "tier": "more",
    "ids": [
-    "hire-fit"
+    "why"
    ],
-   "why": "the posting asks for 1 to 2 years, and the evaluation's first red-flag question is why a junior role after 4+ years of engineering."
+   "why": "the posting asks for 1 to 2 years, and the evaluation's first red-flag question is why a junior role after 4+ years of engineering; moved up 2026-12-23, because Appspace Customer Success Manager loops asked who the clients are (date uncertain); know the customer facts in the \"why us\" bullet above."
   },
   {
    "tier": "more",
@@ -148,7 +140,7 @@ window.CARD["appspace-junior-sales-engineer"] = {
   {
    "tier": "more",
    "ids": [
-    "advise"
+    "angry"
    ],
    "why": "a consultative approach and work with Product and Sales are named."
   },
@@ -158,13 +150,6 @@ window.CARD["appspace-junior-sales-engineer"] = {
     "design-connect"
    ],
    "why": "integrations and solution design are named; keep Appspace and a customer's systems in step."
-  },
-  {
-   "tier": "more",
-   "ids": [
-    "why"
-   ],
-   "why": "moved up 2026-12-23, because Appspace Customer Success Manager loops asked who the clients are (date uncertain); know the customer facts in the \"why us\" bullet above."
   },
   {
    "tier": "more",
@@ -192,7 +177,7 @@ window.CARD["appspace-junior-sales-engineer"] = {
    "ids": [
     "rounds-solutions"
    ],
-   "why": "how these loops run elsewhere, including junior SE loops, since Appspace has no report."
+   "why": "how these loops run elsewhere, including junior SE loops, since Appspace has no report; how content gets from an editor to a screen."
   },
   {
    "tier": "less",
@@ -200,13 +185,6 @@ window.CARD["appspace-junior-sales-engineer"] = {
     "roleplay"
    ],
    "why": "a mock discovery call is a role-play."
-  },
-  {
-   "tier": "less",
-   "ids": [
-    "tech-talk"
-   ],
-   "why": "how content gets from an editor to a screen."
   },
   {
    "tier": "less",

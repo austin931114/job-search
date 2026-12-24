@@ -9,7 +9,7 @@
 **Audiences covered:** HR application screen, panel-mixed (hiring supervisor and staff), possible exercise
 **Evidence strength:** Medium: the county publishes every hiring step and its personnel rules; 6 candidate reports read as search summaries (2011 to 2025), only 1 from 2025, none for this title or division.
 **Process in one line:** the county publishes its steps: DHR and the hiring supervisor review the application and supplemental answers (about 10 business days after the 2026-12-18 close), usually 10 to 15 people go on a Referred List, at least half plus one of them get a panel interview of usually three or more people, which may include an exercise, then references, the offer and background checks; the county puts the whole selection at 6 to 8 weeks without saying when it starts counting (situational questions asked in turn rest on candidate reports for other jobs; the exercise topics are not published).
-**Study first:** [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories), [Public sector data: rates, privacy and small counts](../../site/subject.html?id=gov), [Explain it in plain words](../../site/subject.html?id=explain)
+**Study first:** [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories), [Public sector data: rates, privacy and small counts](../../site/subject.html?id=gov), [Explain it in plain words, and train a customer](../../site/subject.html?id=explain)
 **Biggest risk:** the Referred List is drawn from the application and supplemental answers alone, ranked on the preferred qualifications, and the first of them is Power BI dashboard work, a gap in report 020, so a referral is not certain.
 
 ## The 15-minute version (More important)
@@ -103,21 +103,21 @@ Study sheet for the job family: [Data analyst](../../site/prepare.html?job=data-
 In order of importance:
 - More important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`: the panel is mostly behavioral and situational questions.
 - More important: [Public sector data: rates, privacy and small counts](../../site/subject.html?id=gov) `gov`: rules for personal data and denominators; the job handles survivor data.
-- More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: the first duty in the posting.
+- More important: [Explain it in plain words, and train a customer](../../site/subject.html?id=explain) `explain`: the first duty in the posting.
 - More important: [Power BI](../../site/subject.html?id=powerbi) `powerbi`: named in the duties and the preferred qualifications.
-- More important: [Data quality](../../site/subject.html?id=quality) `quality`: data cleansing and quality assurance are a main duty.
+- More important: [Data quality and event tracking](../../site/subject.html?id=quality) `quality`: data cleansing and quality assurance are a main duty.
 - More important: [Improve a dashboard](../../site/subject.html?id=dash) `dash`: the job builds and maintains dashboards.
-- More important: [Statistics questions: p-values, spread and regression](../../site/subject.html?id=stats-basics) `stats-basics`: the posting names statistical analysis skills.
+- More important: [Statistics questions: p-values, spread, regression and time to event](../../site/subject.html?id=stats-basics) `stats-basics`: the posting names statistical analysis skills.
 - More important: [Excel](../../site/subject.html?id=excel) `excel`: named in the posting; the likeliest tool for an exercise.
 - More important: [SQL](../../site/subject.html?id=sql) `sql`: the posting lists query development and maintaining data queries, and the county's class specification for this title says it "Designs and runs database queries" and names SQL among its tools (as of 2026-12-23; [8] [20]).
 - More important: [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile`: "accurate, auditable reporting" for grants.
-- More important: [County and state applications and tests](../../site/subject.html?id=oa-gov) `oa-gov`: the posting names a panel that may include an exercise; supplemental answers are checked against your history.
-- More important: [Tell me about yourself](../../site/subject.html?id=hire-intro) `hire-intro`: "tell us about yourself" is reported at Fairfax panels for other jobs.
+- More important: [County and state jobs: the application, the tests and the panel](../../site/subject.html?id=oa-gov) `oa-gov`: the posting names a panel that may include an exercise; supplemental answers are checked against your history.
+- More important: [The recruiter call: tell me about yourself](../../site/subject.html?id=recruiter) `recruiter`: "tell us about yourself" is reported at Fairfax panels for other jobs.
 - More important: [Public sector: budgets, contracts and deadlines](../../site/subject.html?id=ind-gov) `ind-gov`: grant reporting is named; county money, grants and a sentence for Fairfax.
 - More important: [Grants and program evaluation: reports, allocations and outcomes](../../site/subject.html?id=ind-grants) `ind-grants`: grant data, metric development and outcome tracking are named duties: agreements, deliverables, numbers that trace to a source, and logic models.
-- Less important: [Written answers and ticket exercises](../../site/subject.html?id=writing) `writing`: for a written exercise.
+- Less important: [Write to a customer: first reply, updates, handover](../../site/subject.html?id=reply) `reply`: for a written exercise.
 - Less important: [Analyst interviews: what each employer does](../../site/subject.html?id=rounds-analyst) `rounds-analyst`: Fairfax's steps in short.
-- Less important: [Why this job, and why them?](../../site/subject.html?id=why) `why` and [Your questions to them](../../site/subject.html?id=questions) `questions`.
+- Less important: [Why this job, why them, and why you?](../../site/subject.html?id=why) `why` and [Your questions at the end, and the follow-up](../../site/subject.html?id=questions) `questions`.
 - Less important: [From the offer to your first day](../../site/subject.html?id=hire-checks) `hire-checks`: 3 business days to accept, then criminal background and Child Protective Services Registry checks.
 - Less important: [Employer market: Woolpert](../../site/subject.html?id=market-woolpert) `market-woolpert`: only its words to know and its trap on coordinate systems: what GIS, map layers and coordinate systems are, for ArcGIS, which the posting names among other tools.
 - Less important: [County human services: casework, records and sign-off](../../site/subject.html?id=ind-human) `ind-human`: background on county human services: how a Virginia county runs social services and what a caseworker records; the job sits in the Department of Family Services.

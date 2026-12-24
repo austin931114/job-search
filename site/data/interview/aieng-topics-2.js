@@ -15,7 +15,7 @@
       table: { head: ["Step", "When", "What happens"], rows: [
         ["1. Load and split", "Ahead of time", "Read the files, clean them, and split them into chunks of a few hundred tokens with a small overlap."],
         ["2. Index", "Ahead of time", "Turn each chunk into an embedding (a list of numbers for its meaning) and store it with its text, source and permissions. Build a keyword index too."],
-        ["3. Retrieve", "For each question", "Search both indexes, merge the results, and keep the best few chunks that this user may see."],
+        ["3. Retrieve", "For each question", "Search both indexes with this user's rights as a filter, merge the results, and keep the best few chunks."],
         ["4. Generate", "For each question", "Send the question and the chunks to the model. Ask it to answer only from them and to cite them."]
       ] },
       more: [
@@ -33,8 +33,8 @@
         "Name one number for each half: recall at 5 for retrieval, faithfulness for the answer."
       ],
       q: "Explain RAG to me as if I were a new engineer on the team.",
-      a: "RAG means the model answers from our documents instead of from memory. It has two halves.\n\nThe first half runs ahead of time. We load the documents, clean them, and split them into chunks of a few hundred tokens. For each chunk we compute an embedding, which is a list of numbers that captures its meaning, and store it in a vector index with the text, the source and who may read it. We usually build a keyword index too, because embeddings miss exact codes and names.\n\nThe second half runs for each question. We search both indexes, merge the results, drop anything this user may not see, and keep the best few chunks. Then we send the question and those chunks to the model, and ask it to answer only from them and to cite which chunk each claim came from.\n\nWhy bother? The model's memory is out of date and it cannot cite it. With RAG, updating a document updates the answers, and every answer shows its sources.",
-      short: "RAG means the model answers from our documents instead of from memory. It has two halves. Ahead of time, we split the documents into chunks, embed each one, and index it with its source and who may read it, plus a keyword index. For each question, we search both indexes, drop what the user may not see, and send the best chunks to the model, asking it to answer only from them and cite them.",
+      a: "RAG means the model answers from our documents instead of from memory. It has two halves.\n\nThe first half runs ahead of time. We load the documents, clean them, and split them into chunks of a few hundred tokens. For each chunk we compute an embedding, which is a list of numbers that captures its meaning, and store it in a vector index with the text, the source and who may read it. We usually build a keyword index too, because embeddings miss exact codes and names.\n\nThe second half runs for each question. We search both indexes, only among the chunks that this user may see, merge the results, and keep the best few. Then we send the question and those chunks to the model, and ask it to answer only from them and to cite which chunk each claim came from.\n\nWhy bother? The model's memory is out of date and it cannot cite it. With RAG, updating a document updates the answers, and every answer shows its sources.",
+      short: "RAG means the model answers from our documents instead of from memory. It has two halves. Ahead of time, we split the documents into chunks, embed each one, and index it with its source and who may read it, plus a keyword index. For each question, we search both indexes, only among what the user may see, and send the best chunks to the model, asking it to answer only from them and cite them.",
       points: ["**Two halves.** The model answers from our documents, with an indexing half ahead of time and a search half per question.", "**Chunks and embeddings.** Split into chunks of a few hundred tokens; an embedding is a list of numbers for meaning.", "**Keyword index too.** Embeddings miss exact codes and names, so a keyword index sits beside the vector index.", "**Answer with sources.** Send the best chunks the user may see, and ask for an answer only from them, with citations.", "**Why bother.** The model's memory is out of date and cannot be cited; with RAG, updating a document updates the answers."],
       basis: "know",
       next: [
@@ -206,98 +206,12 @@
       s: "ragas lost c_halluc humana infosys_agent"
     },
     {
-      id: "r-design", group: "rag", imp: "more",
-      title: "An enterprise RAG design round",
-      why: "Teradata asked for a basic version first and then scale [[teradata]], and EPAM for a RAG design, too [[epam]]. 17 questions in our count are LLM system design, many of them RAG [[bank]].",
-      what: "A design round wants the whole system: ingestion of many file types, the index, retrieval with permissions, the answer with citations, the test set, and how it scales and is watched. Start with a small version, then grow it.",
-      terms: ["rag", "hybrid-search", "permission-filter", "eval-set", "prompt-caching"],
-      see: "design#t-rag design#t-aieval",
-      table: { head: ["Stage", "Version 1 (one team, 10,000 documents)", "At scale (the whole company)"], rows: [
-        ["Ingestion", "A nightly job over one document site", "A sync per source driven by change events, a queue, a parser per file type, and OCR for scans"],
-        ["Index", "One hybrid index", "Split by tenant or business unit, with versioned documents"],
-        ["Retrieval", "Hybrid search with a permission filter, top 5", "Add a reranker, rewriting of the question, and a cache for common questions"],
-        ["Answer", "One model, citing chunk ids", "Send easy questions to a smaller model, and stream the answers"],
-        ["Quality", "50 labeled questions", "A growing test set, user feedback, and a weekly review of bad answers"]
-      ] },
-      more: [
-        "Scaling ingestion is mostly ordinary data engineering: a queue between the sources and the parsers, retries, and a dead-letter queue for files that fail to parse.",
-        "Mixed document types: parse tables as tables, keep headings with their sections, run OCR on scans, and keep page numbers for citations.",
-        "Prompt caching helps when the same long instructions go with every question: the cached part is cheaper and faster on later calls [[c_cache]]."
-      ],
-      breaks: [
-        "Drawing only the question path and leaving out ingestion and permissions.",
-        "Starting with a large multi-agent design before a simple version works.",
-        "No numbers: how many documents, users and questions per second."
-      ],
-      checks: [
-        "Say the size you design for at the start: documents, users, questions per second.",
-        "For each box, say how it fails and what the user sees then.",
-        "End with the two numbers you would watch: recall at 5 on the test set, and the share of answers users mark as wrong."
-      ],
-      q: "Design a question-answering assistant over a company's internal documents. Start simple, then scale it.",
-      a: "I would ask three things first: how many documents and of which kinds, who may see what, and how fresh the answers must be. Say 10,000 documents to start, PDFs and wiki pages, with permissions per team.\n\nVersion one: a nightly job loads the documents, splits them on headings, and builds a hybrid index, keywords plus embeddings, with each chunk's permissions and source. At question time I search with a permission filter, keep the top 5, and ask the model to answer only from them, citing chunk ids. I would build a test set of 50 real questions before tuning anything.\n\nTo scale to the whole company, the nightly job becomes a sync per source driven by change events, with a queue and a parser per file type, including OCR for scans. The index is split by business unit. I add a reranker, a cache for common questions, and a smaller model for easy ones, and I stream the answers. Then I watch two numbers: recall at 5 on the test set, and the share of answers users mark as wrong.",
-      short: "I ask how many documents of which kinds, who may see what, and how fresh answers must be. Version one: a nightly job builds a hybrid index, search filters by the user's permissions, and the model answers from the top 5 with citations, tested on 50 real questions. To scale, I add syncs driven by change events, a parser per file type, a reranker, a cache, and an index split by business unit.",
-      points: ["**Ask first.** How many documents of which kinds, who may see what, and how fresh the answers must be.", "**Version one.** A nightly job, a hybrid index, a permission filter, the top 5 with citations, and 50 test questions.", "**Scale ingestion.** Syncs driven by change events, a queue, and a parser per file type, with OCR for scans.", "**Scale the rest.** Split the index by business unit, add a reranker, a cache and a smaller model for easy questions, and stream answers.", "**Two numbers.** Watch recall at 5 on the test set and the share of answers users mark as wrong."],
-      basis: "sample",
-      next: [
-        { q: "Where is the bottleneck at scale?", a: "Usually ingestion and parsing, not search. Scanned PDFs and large spreadsheets are slow and fail often, so queue them, retry them, and park the failures for a person." },
-        { q: "How would you cut the cost per question?", a: "Cache common answers per permission set, cache the fixed part of the prompt, send easy questions to a smaller model, and send fewer, better chunks [[c_cache]]." },
-        { q: "How do you handle a 300-page upload?", a: "Process it in the background as a long-running job, show progress, and index it page by page, so the user can ask about the first pages before the last ones finish." },
-        { q: "How do you scale the vector store itself?", a: "A service such as Foundry IQ (Azure AI Search) gives you two levers: replicas, copies of the index that share the queries, and partitions, which split the index for storage and indexing speed [[az_cap]]. Splitting the index by tenant also means each search scans less. To change the embedding model, build a new index beside the old one and switch once it passes the test set, since queries must be embedded with the documents' model [[az_vquery]]." }
-      ],
-      s: "c_cache az_cap az_vquery teradata ph_harvey bank"
-    },
-    // ------------------------------------------------------------ evals
-    {
-      id: "e-offline", group: "evals", imp: "more",
-      title: "An offline test set from real cases, and a golden set",
-      why: "In 14 questions of our count [[bank]]. Microsoft asked for an evaluation pipeline [[msft]], Distyl how to evaluate the system when it fails [[distyl]], and Amazon which benchmarks you used [[amazon]]. 6 of the 7 AI engineer postings ask for evaluating AI output [[depth]].",
-      what: "An offline test set is a fixed list of real inputs, each with what a good output must contain or do. You run it on every change and compare the scores. A golden set is its small, carefully checked core that must always pass.",
-      terms: ["eval-set", "eval-harness", "grader", "outcome-check", "pass-at-k", "error-analysis"],
-      see: "design#t-aieval se#t-evals",
-      table: { head: ["Step", "What to do"], rows: [
-        ["1. Collect", "Pull 20 to 50 real cases, most of them from real failures, plus cases where the system should refuse or do nothing [[a_evals]]."],
-        ["2. Define pass", "For each case write checks that two experts would agree on: the right refund amount, the right clause cited, valid JSON."],
-        ["3. Grade", "Code checks first, a model judge only for what code cannot check, and people to check the judge [[c_tests]]."],
-        ["4. Run and compare", "Run before and after each change, and read the failures, not only the score."],
-        ["5. Grow", "Every production bug becomes a new case."]
-      ] },
-      more: [
-        "Anthropic: a good task is one where two domain experts would reach the same pass or fail verdict. Test both the cases where a behavior should happen and the cases where it should not [[a_evals]].",
-        "Claude's docs compare graders: code-based grading is the fastest and most reliable, human grading the most flexible but slow and expensive, and a model grader needs its reliability tested before you scale it [[c_tests]].",
-        "For agents, grade the outcome, not only the words. A flight agent that says \"booked\" passes only if the booking exists in the database [[a_evals]].",
-        "pass@k is the chance that at least one of k tries succeeds. pass^k is the chance that all k succeed. At 75% per try, all three of three tries succeed about 42% of the time [[a_evals]]."
-      ],
-      breaks: [
-        "\"It looked good on ten examples I tried.\" OpenAI's guide calls this vibe-based evals [[o_evals]].",
-        "A test set of easy, made-up questions only.",
-        "One score for everything, so you cannot see which kind of case got worse.",
-        "Testing only that it acts when it should, and never that it holds back when it should not."
-      ],
-      checks: [
-        "Tag each case with its kind (refund, cancel, out of scope) and report the pass rate per kind.",
-        "Run the set twice on the same version. If the scores move a lot, the graders or the model are noisy, so run more trials.",
-        "Read every failed case after each run."
-      ],
-      q: "How would you know whether your AI assistant actually works?",
-      a: "I would build a test set before I tune anything. I start with 20 to 50 real cases, mostly from real failures and support tickets, plus some where the assistant should refuse or hand off to a person. For each case I write down what a good answer must contain or do, clearly enough that two experts would agree: the right refund amount, the right policy clause, valid JSON, a hand-off for anything legal.\n\nThen I grade. Where code can check, code checks: the amount, the JSON, whether the booking exists in the database. For tone or helpfulness I use a model judge with a clear rubric, and compare it with human labels on a sample before I trust it.\n\nI run the set before and after every prompt or model change, and report pass rates per kind of case, not one average, so I can see what got worse. I read every failure. Every bug that users find in production becomes a new case, so the set grows with the product.",
-      short: "I build a test set before tuning anything: 20 to 50 real cases, mostly from real failures, plus some where it should refuse or hand off. Each case says what a good answer must contain, clearly enough that two experts would agree. Code grades what it can, and a judge checked against people grades the rest. I run it on every change, report pass rates per kind of case, and read every failure.",
-      points: ["**Real cases.** 20 to 50, mostly from real failures and tickets, plus cases where it should refuse or hand off.", "**Clear pass rule.** Each case says what a good answer must contain or do, so two experts would agree.", "**Code first.** Code checks the amount, the JSON and whether the booking exists; a judge checked against people grades tone.", "**Per kind, every change.** Run before and after each change and report pass rates per kind of case, not one average.", "**Read and grow.** Read every failure, and turn every production bug into a new case."],
-      basis: "know",
-      next: [
-        { q: "How many cases do you need?", a: "20 to 50 real ones is a good start, because early changes have big effects [[a_evals]]. Add more when you need to see small differences, such as between two similar models." },
-        { q: "What is the difference between a capability eval and a regression eval?", a: "A capability eval holds hard tasks the system fails today, as a hill to climb. A regression eval holds tasks it already passes, and should stay near 100% [[a_evals]]." },
-        { q: "Which benchmarks have you used?", a: "Name a few: MMLU, multiple-choice questions in 57 subjects [[mmlu]]; GPQA, expert-written science questions, hard to look up [[gpqa]]; SWE-bench, real GitHub issues whose fix must pass the tests [[swebench]]; HumanEval, Python functions graded by tests [[humaneval]]. Weak points: test questions leak into training data, and on a fresh GSM8K-style test some models scored up to 8% lower [[gsm1k]], while top models crowd near the ceiling, as on SWE-bench Verified [[a_evals]]. Say your own test set made the final choice." }
-      ],
-      s: "a_evals c_tests o_evals mmlu gpqa swebench humaneval gsm1k msft promptlayer"
-    },
-    {
       id: "e-judge", group: "evals", imp: "more",
       title: "Graders and LLM as judge: biases, and checking the judge against people",
       why: "It usually follows \"how do you evaluate?\" No US report in our count names it, but postings do: Lendistry's asks for LLM as judge and golden sets, and Twilio's for evals before and after launch with a judge [[bank depth]].",
       what: "An LLM judge is a model call that grades another model's output against a rubric. It is cheap and fast, but it has biases, so you measure how often it agrees with people before you trust it.",
       terms: ["llm-as-judge", "judge-bias", "rubric", "grader"],
-      see: "se#t-evals",
+      see: "design#t-aieval",
       table: { head: ["Bias", "What it does", "Counter"], rows: [
         ["Position", "Prefers the answer shown first", "Run both orders, and keep a verdict only if it holds in both"],
         ["Length", "Prefers longer answers", "Say in the rubric that length is not quality, and compare answers of similar length"],
@@ -342,7 +256,7 @@
       why: "It is the second half of every answer about a test set. Interviews ask it inside evaluation questions, not alone [[msft promptlayer]], and one posting names golden sets [[depth]]. Anthropic notes that evals, once they exist, give you regression tests for free [[a_evals]].",
       what: "A regression test runs the test set on every prompt, model or retrieval change, and blocks the change if cases that passed before now fail. It is the AI version of a test suite in CI.",
       terms: ["regression-set", "eval-harness", "continuous-evaluation"],
-      see: "se#t-evals",
+      see: "design#t-aieval",
       ex: {
         label: "A small regression gate: the old and the new prompt on the same cases (tested with python3 -I)",
         code: "import json, re\n\ncases = [   # each case: an input, and checks that code can grade\n    {'id': 'refund-01', 'input': 'Refund for order 881?', 'must': [r'\\border 881\\b'], 'must_not': [r'(?i)guarantee']},\n    {'id': 'cancel-01', 'input': 'Cancel my plan', 'must': [r'(?i)cancel'], 'must_not': []},\n    {'id': 'json-01', 'input': 'Return the fields', 'json_keys': ['intent', 'order_id']},\n]\n\ndef grade(case, output):\n    if 'json_keys' in case:                        # the whole reply must be JSON\n        try:\n            data = json.loads(output)\n        except ValueError:\n            return False\n        return all(k in data for k in case['json_keys'])\n    return (all(re.search(p, output) for p in case['must'])\n            and not any(re.search(p, output) for p in case['must_not']))\n\nold = {'refund-01': 'I opened a refund for order 881.', 'cancel-01': 'Your plan will cancel on the 30th.',\n       'json-01': '{\"intent\": \"refund\", \"order_id\": \"881\"}'}\nnew = {'refund-01': 'We guarantee a refund for order 881!', 'cancel-01': 'Your plan will cancel on the 30th.',\n       'json-01': 'Happy to help! {\"intent\": \"refund\", \"order_id\": \"881\"}'}\nfor name, outs in (('old', old), ('new', new)):\n    print(name, sum(grade(c, outs[c['id']]) for c in cases), 'of', len(cases))\nprint('broke:', [c['id'] for c in cases if grade(c, old[c['id']]) and not grade(c, new[c['id']])])\n# old 3 of 3\n# new 1 of 3\n# broke: ['refund-01', 'json-01']",

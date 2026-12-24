@@ -5,7 +5,7 @@
 
   G.topics = (G.topics || []).concat([
     { id: "st-pvalue", group: "stats", imp: "more", title: "p-values and confidence intervals, and how people misread them",
-      why: "Four reports: explain a p-value, a p-value and power in an email test (Kikoff), p = 0.10 at a 0.05 level, and 95% intervals for two conversion rates (Capital One). Six more, on reading a result, need the same idea. The topic Experiments and basic statistics has the first definition. [[aced-st pc-kikoff pc-nda pc-cap-da]]",
+      why: "Four reports: explain a p-value, a p-value and power in an email test (Kikoff), p = 0.10 at a 0.05 level, and 95% intervals for two conversion rates (Capital One). Six more, on reading a result, need the same idea. [[aced-st pc-kikoff pc-nda pc-cap-da]]",
       what: "A p-value is the chance of data at least this extreme if there were no effect. A 95% confidence interval is the range of effects the data fit, so it gives the size of the effect, which the p-value does not.",
       more: [
         { title: "What the American Statistical Association says, in short [[asa-p]]", items: [
@@ -14,13 +14,14 @@
           "Decisions should not rest only on whether p passes a threshold.",
           "It does not measure the size of an effect or how important a result is."
         ] },
-        { title: "Two conversion rates, 6,000 users each (tested in python3)", head: ["", "Rate", "95% interval", "Width"], rows: [
+        { title: "Two conversion rates, 6,000 users each (tested in python3)", head: ["Group", "Rate", "95% interval", "Width"], rows: [
           ["Control", "8.0%", "7.3% to 8.7%", "plus or minus 0.69 points"],
           ["New version", "9.0%", "8.3% to 9.7%", "plus or minus 0.72 points"],
           ["Difference", "+1.0 point", "0.0 to 2.0 points", "plus or minus 1.0 point"]
         ] },
         "Each interval is p plus or minus 1.96 x the square root of p(1 - p) / n. The difference uses the square root of the sum of both variances. [[psu-twoprop]] Here z is 1.96 and p is about 0.049, just under 0.05. The two single intervals overlap, yet the difference is significant: overlap is not a test.",
-        "**What 95% means.** If you drew many samples and built an interval from each, about 95% of those intervals would contain the true value. [[psu-ci]]"
+        "**What 95% means.** If you drew many samples and built an interval from each, about 95% of those intervals would contain the true value. [[psu-ci]]",
+        "**Before you recommend it,** check that both groups have the planned size. Then look at the main segments, such as new and returning users, and at the guardrails, such as page speed. Last, turn the lift into customers or dollars a month, and put it next to the cost."
       ],
       breaks: [
         "**\"p = 0.03, so there is a 97% chance it works.\"** [[asa-p]]",
@@ -45,8 +46,8 @@
         { q: "How many users would halve the width of the interval?", a: "Four times as many, because the width shrinks with the square root of the sample size. [[psu-se]]" }
       ],
       terms: ["p-value", "confidence-interval"],
-      see: "bi#t-stats",
-      s: "asa-p psu-twoprop psu-ci psu-se aced-st pc-kikoff pc-nda pc-cap-da" },
+      see: "analytics#t-ab-design",
+      s: "asa-p psu-twoprop psu-ci psu-se aced-st pc-kikoff pc-nda pc-cap-da itl-prc131 itl-eda352" },
 
     { id: "st-errors", group: "stats", imp: "less", title: "Type I and Type II errors, and power",
       why: "It is the usual second question after a p-value. Two reports: which mistake costs more in a product case (Meta), and power in an email test (Kikoff). [[gd-meta pc-kikoff]]",
@@ -92,7 +93,8 @@
           ["Do three regions have the same mean?", "One-way ANOVA, then Tukey for the pairs [[psu-anova]]", "Similar spread in each group"],
           ["Are plan type and churn related?", "Chi-square test for independence [[psu-chisq]]", "Expected counts of 5 or more in most cells"]
         ] },
-        "**Worked out (tested in python3).** 400 users spend $52 on average with a standard deviation of $40, against a target of $48. The standard error is 40 / 20 = $2, so t = (52 - 48) / 2 = 2.0, and the one-sided p is about 0.023."
+        "**Worked out (tested in python3).** 400 users spend $52 on average with a standard deviation of $40, against a target of $48. The standard error is 40 / 20 = $2, so t = (52 - 48) / 2 = 2.0, and the one-sided p is about 0.023.",
+        "**Two more tests.** Fisher's exact test when a cell of the table expects fewer than 5. A paired t-test when the same users are measured twice."
       ],
       breaks: [
         "**A t-test on a yes or no outcome per user with tiny groups.** Check the counts first.",
@@ -156,10 +158,11 @@
         { q: "How is that different from the standard error?", a: "The standard error is how much the average itself would move from one sample to the next: the standard deviation divided by the square root of the sample size. 400 customers with a standard deviation of $40 give a standard error of $2. [[psu-se]]" },
         { q: "Why can we use a normal test when spending is not normal?", a: "The central limit theorem: averages of large samples are close to normal even when single values are skewed. [[psu-clt]]" },
         { q: "What does daily minutes per user look like, and how would you summarize it?", a: "Right-skewed, with a spike at zero and a long tail of heavy users. I would give the median, the 90th percentile and the share of users at zero, not only the mean." },
-        { q: "When would you report the median instead of the mean?", a: "When the data are skewed or have extreme values, such as income or order size. If you need a total, such as revenue, you still need the mean, so give both." }
+        { q: "When would you report the median instead of the mean?", a: "When the data are skewed or have extreme values, such as income or order size. If you need a total, such as revenue, you still need the mean, so give both." },
+        { q: "How do you handle outliers?", a: "First ask whether the value is wrong or only rare. Six sessions average 18.3 kWh. A seventh arrives as 25,000, because the charger sent watt-hours: the average jumps to 3,587, while the median moves only from 17.5 to 20. Fix a wrong value at the source. Keep a real one, and show the result with and without it. A common rule: more than 1.5 times the width of the middle half beyond either end of it is a mild outlier, more than 3 times is an extreme one. [[itl-prc16]]" }
       ],
       terms: ["median-value", "outlier-value"],
-      s: "nist-sd psu-emp psu-se psu-clt gd-census aced-st aced-st2" },
+      s: "nist-sd psu-emp psu-se psu-clt gd-census aced-st aced-st2 openintro-os" },
 
     { id: "st-regression", group: "stats", imp: "more", title: "Regression output, read aloud to a business partner",
       why: "Eight reports, six at Capital One: explain a regression table, its p-value and its R-squared to a business partner, or critique and fix a model. Google asks how to rank features, and OpenAI what to do with highly correlated inputs. [[pc-cap-stat pc-cap-ab aced-cap-ds aced-st]]",
@@ -174,7 +177,8 @@
         "**R-squared of 0.04** means the model explains 4% of the differences in spend between users. That is normal, because people spend differently for many reasons. It does not weaken the treatment estimate, which rests on the random split. In large data a result can also be significant and still small. [[psu-corr]]",
         "**Categories.** A variable with c groups goes in as c - 1 indicator (0 or 1) columns, and the group left out is the reference. With regions North, South and West and North as the reference, the South coefficient is the difference from North. [[psu-dummy]]",
         "**A number that should not be a straight line.** Hour of day entered as 0 to 23 forces the effect to change by the same amount every hour, from midnight to 11 pm. Delays peak in the evening, so that line fits badly. Put the hour in as bands (morning, midday, evening, night), each an indicator column, or as connected straight pieces that change slope at chosen points, called a piecewise linear model or a simple spline. [[psu-dummy]] A plot of the residuals against the hour shows the problem: a curve instead of random scatter.",
-        "**Correlated inputs (multicollinearity).** The variance inflation factor is VIF = 1 / (1 - R squared of that input on the others). Above 4 deserves a look, above 10 is serious. It inflates the standard errors, but does not stop good predictions. Remedies: drop or combine inputs, or collect more data. [[psu-vif]]"
+        "**Correlated inputs (multicollinearity).** The variance inflation factor is VIF = 1 / (1 - R squared of that input on the others). Above 4 deserves a look, above 10 is serious. It inflates the standard errors, but does not stop good predictions. Remedies: drop or combine inputs, or collect more data. [[psu-vif]]",
+        "**A line can mislead.** One line through all charging fees says $4.53 plus $0.24 per kWh. A line through the energy fees alone says $0.40, the real price. Outliers bend the line too, and a prediction beyond the data is risky. [[itl-pmd141]]"
       ],
       breaks: [
         "**Reading a coefficient without its units.**",
@@ -200,7 +204,7 @@
         { q: "Plan an analysis of flight delays, and say how you would cut them.", a: "Define the outcome first: minutes late on arrival, or the share of flights more than 15 minutes late. Compare delay rates by airline with chi-square and mean delay by hour band with ANOVA. Then fit a regression with hour bands, airline, airport and weather, reading each with the others held fixed, and plot the residuals. If delays build through the day, recommend more slack between afternoon flights, tested first on a few routes. [[psu-dummy psu-chisq psu-anova]]" }
       ],
       terms: ["regression"],
-      s: "psu-corr psu-dummy psu-vif psu-chisq psu-anova pc-cap-stat pc-cap-ab aced-cap-ds aced-st" },
+      s: "psu-corr psu-dummy psu-vif psu-chisq psu-anova pc-cap-stat pc-cap-ab aced-cap-ds aced-st itl-scatterp" },
 
     { id: "st-logistic", group: "stats", imp: "more", title: "Logistic regression and odds",
       why: "Five reports, four at Capital One: the chance of default for a new card segment, models with a yes or no target, and who will donate. Google asks to explain precision and recall to a non-technical person. [[pc-cap-stat pc-cap-ab pc-cap-ba aced-st]]",

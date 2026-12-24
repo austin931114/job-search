@@ -538,7 +538,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "h": "Deep dive: how the market works",
-        "p": "Each day, the buyers that won impressions (Google, Amazon and SSPs, the sell-side exchanges) report estimated revenue after their own fees. At month end each fixes its final number: invalid traffic comes out, currency is converted at its own rates, and the amount is invoiced and paid on its own terms, often weeks later. Freestar checks each payment against its logs and the partner's report, keeps its share, and pays the publisher one sum on fixed terms, such as Mediavine's Net 65 (65 days after the month ends). It pays publishers on time even when a partner is late, and a partner's report during the month is not always what arrives (Freestar, 2026-07-23). Numbers break on time zones, date ranges, currency, unmapped sites and late deductions. How one ad is sold is in \"Ad tech: the auction, the impression and two counts that disagree\", the fees in \"Ad tech: fees, privacy signals and the Google case\", and the method for a gap in \"When two numbers disagree\".",
+        "p": "Each day, the buyers that won impressions (Google, Amazon and SSPs, the sell-side exchanges) report estimated revenue after their own fees. At month end each fixes its final number: invalid traffic comes out, currency is converted at its own rates, and the amount is invoiced and paid on its own terms, often weeks later. Freestar checks each payment against its logs and the partner's report, keeps its share, and pays the publisher one sum on fixed terms, such as Mediavine's Net 65 (65 days after the month ends). It pays publishers on time even when a partner is late, and a partner's report during the month is not always what arrives (Freestar, 2026-07-23). Numbers break on time zones, date ranges, currency, unmapped sites and late deductions. How one ad is sold and who keeps which fee is in \"Ad tech: the auction, the fees and the 2026 rules\", and the method for a gap in \"When two numbers disagree\".",
         "tier": "less",
         "part": "deep"
       },
@@ -1306,7 +1306,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Deep dive: where this job sits",
         "tier": "less",
-        "p": "The Implementation Analyst runs DecisionLender deployments: the project plan, configuration of decision rules and dealer settings, connections to the core and third-party services, training and go-live. That work is billed as professional services, and a clean go-live starts the subscription and volume fees. For the delivery method, see \"Implementation delivery: test, go live, hand over\"; utilization and billable hours are in \"Budget and earned value\".",
+        "p": "The Implementation Analyst runs DecisionLender deployments: the project plan, configuration of decision rules and dealer settings, connections to the core and third-party services, training and go-live. That work is billed as professional services, and a clean go-live starts the subscription and volume fees. For the delivery method, see \"Implementation delivery: test, go live, hand over\"; utilization and billable hours are in \"Budget, earned value and cost forecasts\".",
         "part": "deep"
       }
     ],
@@ -3922,7 +3922,7 @@ window.GUIDE = (window.GUIDE || []).concat([
           "**Users:** agents and brokers; association or MLS staff train and support members.",
           "**Deciders:** the chief executive and staff choose, committees review, and a board of members approves budgets and contracts.",
           "**Buying:** multi-year deals (C.A.R.'s runs five years), then a formal review or an RFP; answering one is in \"Proof of concept, business case and questionnaires\".",
-          "**Judging:** members pay dues and elect the board, so it asks what members got; the general method is in \"Onboarding and customer success\"."
+          "**Judging:** members pay dues and elect the board, so it asks what members got; the general method is in \"Keeping a customer: onboarding, accounts at risk, renewals\"."
         ],
         "tier": "less",
         "part": "deep"
@@ -4156,7 +4156,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "h": "Deep dive: where this job sits",
-        "p": "The Client Success Manager owns a book of strategic veterinary accounts with the Director of Strategic Accounts, measured on net revenue retention and renewals, churn risk, client outcomes and adoption, account plans, and forecast and CRM accuracy. A degree takes years, so business reviews must show progress in between: enrollments, active learners, externships done, completions and VTNE results. The review skills are in \"Keeping a customer: account interviews\".",
+        "p": "The Client Success Manager owns a book of strategic veterinary accounts with the Director of Strategic Accounts, measured on net revenue retention and renewals, churn risk, client outcomes and adoption, account plans, and forecast and CRM accuracy. A degree takes years, so business reviews must show progress in between: enrollments, active learners, externships done, completions and VTNE results. The review skills are in \"Keeping a customer: onboarding, accounts at risk, renewals\".",
         "tier": "less",
         "part": "deep"
       }
@@ -4268,7 +4268,7 @@ window.GUIDE = (window.GUIDE || []).concat([
           "**Why us?** Launchmetrics holds data built for fashion, from samples and shows to MIV; this job turns it into decisions a PR team can defend.",
           "**Who are our competitors?** Lefty, CreatorIQ, Traackr, Meltwater, and Cision with Brandwatch; the pitch is one platform from pre-launch to measurement.",
           "**What would you improve?** From the outside: a one-line note on each report saying what MIV counts, so clients stop comparing it with EMV.",
-          "**MIV fell 30% after Paris. Why?** Split it by voice, market and channel, check the tracked dates, then compare rivals in the same week, as in Business cases: why did this number move?"
+          "**MIV fell 30% after Paris. Why?** Split it by voice, market and channel, check the tracked dates, then compare rivals in the same week, as in Business cases"
         ],
         "tier": "more",
         "part": "followups"
@@ -4365,7 +4365,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "h": "Deep dive: where this job sits",
-        "p": "The CSM sits in Post-Sales and looks after the Metrics products for a set of brands: account reviews of adoption and value, training, early risks, product feedback, and upsell to Insights & Advisory services, all logged in Gainsight. The hiring steps include a skills assessment; an account review built from MIV data is a likely exercise. Onboarding and customer success and \"Keeping a customer: account interviews\" cover the general method.",
+        "p": "The CSM sits in Post-Sales and looks after the Metrics products for a set of brands: account reviews of adoption and value, training, early risks, product feedback, and upsell to Insights & Advisory services, all logged in Gainsight. The hiring steps include a skills assessment; an account review built from MIV data is a likely exercise. \"Keeping a customer: onboarding, accounts at risk, renewals\" covers the general method.",
         "tier": "less",
         "part": "deep"
       }

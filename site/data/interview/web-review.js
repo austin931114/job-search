@@ -5,7 +5,7 @@
   G.ideas = [
     { at: "api-fault", imp: "more", t: "Find the layer first.",
       d: "A request passes from the browser or app to DNS (the name lookup), CloudFront (AWS's network of caches), API Gateway (the front door for APIs), Lambda (code that runs on demand), and then a database. Work out which one answered last. Start there." },
-    { same: "web#web-status", imp: "more", t: "Read the status code, then ask who sent it.",
+    { same: "network#http", imp: "more", t: "Read the status code, then ask who sent it.",
       d: "400 to 499 means the request was refused as sent. 500 to 599 means a server failed. CloudFront, API Gateway and the app can all send the same number. [[w_status]]" },
     { same: "web#api-compare", imp: "more", t: "Compare a good call with a bad call.",
       d: "Put them side by side. Change one thing at a time until the bad one works. The last thing you changed points to the cause." },
@@ -19,7 +19,7 @@
       d: "Errors counts calls that ran and failed, timeouts included. Throttles counts calls that never started. Duration shows how close you are to the timeout. [[l_metrics]]" },
     { same: "web#lam-how", imp: "more", t: "Lambda reuses its environment.",
       d: "The copy of your function that just ran often serves the next call too. Anything left in memory or in the `/tmp` folder is still there. [[l_env]]" },
-    { same: "web#web-status", imp: "more", t: "502 is a bad answer, 504 is no answer in time.",
+    { same: "network#http", imp: "more", t: "502 is a bad answer, 504 is no answer in time.",
       d: "From a REST API in API Gateway, 502 usually means that the Lambda function crashed or replied in the wrong shape. 504 means the backend was slower than the limit (29 seconds by default) or couldn't be reached. [[l_apigw a_gwtypes a_limits]]" },
     { same: "web#api-codes", imp: "more", t: "401 is \"who are you?\" and 403 is \"you can't do that\".",
       d: "One trap: API Gateway's 403 \"Missing Authentication Token\" often means a wrong path or method, even when your token is fine. [[w_401 a_gwtypes]]" },
@@ -29,7 +29,7 @@
       d: "Cognito is AWS's sign-in service. A user pool signs people in and gives them tokens. An identity pool swaps a token for temporary AWS credentials. [[c_what]]" },
     { same: "web#lam-vpc", imp: "more", t: "A Lambda function in a VPC has no internet by default.",
       d: "A VPC is your private network in AWS. The function needs a private subnet (a slice of that network) with a route to a NAT gateway, the device that lets private machines call out. [[l_vpc]]" },
-    { same: "web#cf-cache", imp: "more", t: "A release has two caches to get past.",
+    { same: "web#web-cache", imp: "more", t: "A release has two caches to get past.",
       d: "CloudFront keeps a copy and so does the browser. An invalidation, the command that clears CloudFront's copies, doesn't touch the browser. [[f_inv]]" },
     { same: "incident#inc-lead", imp: "more", t: "Restore first, explain second, prevent third.",
       d: "In an incident, get the customer working again. Then find the root cause. Then make sure it can't come back. The job posting asks for people who lead the fix and go deep on the root cause. [[z_job]]" }
@@ -154,7 +154,7 @@
           m: "The status, the headers and the body, without a browser. If this works and the page doesn't, look at browser rules. [[w_cors]]" },
         { same: "network#curl", c: "curl -s -o /dev/null -w \"dns %{time_namelookup} tls %{time_appconnect} first %{time_starttransfer} total %{time_total}\" URL",
           imp: "more", m: "Where the time goes: the name, the secure connection, then the server. [[f_504]]" },
-        { same: "web#cf-cache", c: "curl -I URL", imp: "more",
+        { same: "web#web-cache", c: "curl -I URL", imp: "more",
           m: "Headers only. Behind CloudFront, `x-cache` says hit or miss, and `age` says how old the copy is. [[w_cache]]" }
       ] },
     { q: "Is it the name or the certificate?",
@@ -194,7 +194,7 @@
           m: "Whether the file exists, its size and its content type. Run it as someone who may list the bucket, or a missing file gives 403 too. [[s_head]]" },
         { same: "web#cf-oac", c: "aws s3api get-bucket-policy --bucket NAME", imp: "more",
           m: "Who may read the bucket. For CloudFront, look for your distribution's ID. [[f_oac]]" },
-        { same: "web#cf-cache", c: "aws cloudfront create-invalidation --distribution-id ID --paths \"/index.html\"", imp: "less",
+        { same: "web#web-cache", c: "aws cloudfront create-invalidation --distribution-id ID --paths \"/index.html\"", imp: "less",
           m: "Clears the old copy in CloudFront. It can't clear a browser. If your server answers `/` itself, add that path too. [[f_inv f_root]]" }
       ] },
     { q: "Can the app reach the database?",

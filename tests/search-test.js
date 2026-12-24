@@ -17,35 +17,35 @@ function check(name, ok, detail) {
 //   network#ip  this question                         card:kin   an employer, by the start of its name
 //   word:p95    a word                                task:sup-w-01
 const SEARCHES = [
-  ['dns', 'dns'], ['what happens when you type a url', 'open net-short'], ['kuberntes', 'k8s'], ['slow query', 'db-slow'], ['angry customer', 'angry'],
-  ['tell me about yourself', 'hire-intro'], ['stakeholder', 'pm-people'], ['window functions', 'db#window dai-sql'], ['why do you want to work here', 'why'],
-  ['aws-support', 'job:aws-support'], ['databento', 'card:databento'], ['rag', 'rag'], ['p95', 'word:p99'], ['salary', 'hire-pay offer'],
-  ['sql joins', 'db#joins coding#fanout ana-sql word:sql-join'], ['502', 'network#5xx sup-dep-elb'], ['load balancer', 'lb'], ['terraform state', 'devops#state sup-dep-terraform'],
+  ['dns', 'dns'], ['what happens when you type a url', 'open'], ['kuberntes', 'k8s'], ['slow query', 'db-slow'], ['angry customer', 'angry'],
+  ['tell me about yourself', 'recruiter'], ['stakeholder', 'pm-people'], ['window functions', 'db#window dai-sql'], ['why do you want to work here', 'why'],
+  ['aws-support', 'job:aws-support'], ['databento', 'card:databento'], ['rag', 'rag'], ['p95', 'word:p99'], ['salary', 'hire-pay'],
+  ['sql joins', 'db#joins coding#fanout dai-sql word:sql-join'], ['502', 'network#5xx'], ['load balancer', 'lb'], ['terraform state', 'devops#state sup-dep-terraform'],
   ['conflict with a coworker', 'stories'], ['revenue dropped', 'bizcase'], ['a/b test', 'stats'], ['p value', 'stats-basics word:p-value'], ['earned value', 'pm-budget'],
   ['critical path', 'plan'], ['docker image too big', 'docker'], ['crashloopbackoff', 'devops#crash'], ['disk full', 'disk'], ['cannot ssh', 'linux-in'], ['subnet mask', 'network#cidr word:subnet-mask'],
   ['tcp vs udp', 'network#tcpudp'], ['certificate expired', 'tls'], ['cors', 'web#web-cors browser'], ['idempotent', 'design#idempotency dataeng#daily'], ['s3 access denied', 'iam'],
-  ['lambda timeout', 'lambda'], ['deadlock', 'db#deadlock'], ['replication lag', 'db#lag'], ['star schema', 'model model-worked'], ['slowly changing dimension', 'bi#scd dataeng#scd2'],
-  ['dbt incremental', 'dbt'], ['dax', 'powerbi'], ['vlookup', 'excel'], ['prompt injection', 'aieng#a-secure'], ['why are you leaving your job', 'hire-leaving'], ['overqualified', 'hire-fit'],
+  ['lambda timeout', 'lambda'], ['deadlock', 'db#deadlock coding#deadlock'], ['replication lag', 'db#lag'], ['star schema', 'model model-worked'], ['slowly changing dimension', 'bi#scd dataeng#scd2'],
+  ['dbt incremental', 'dbt'], ['dax', 'powerbi'], ['vlookup', 'excel'], ['prompt injection', 'aieng#a-secure'], ['why are you leaving your job', 'hire-leaving'], ['overqualified', 'why'],
   ['questions to ask the interviewer', 'questions'], ['capacity planning', 'dc-capacity'], ['pue', 'dcc-cooling word:pue'], ['raid', 'dct-stor word:raid'], ['outage', 'incident'], ['postmortem', 'postmortem'],
-  ['demo', 'demo'], ['discovery call', 'discovery'], ['too expensive', 'objections'], ['data engineer', 'job:data-eng'], ['technical account manager', 'job:implementation'], ['negotiate offer', 'hire-offer'],
+  ['demo', 'discovery'], ['discovery call', 'discovery'], ['too expensive', 'objections'], ['data engineer', 'job:data-eng'], ['technical account manager', 'job:implementation'], ['negotiate offer', 'hire-offer'],
   ['take home', 'takehome takehome-data'], ['url shortener', 'devops#sre-shortener'], ['leadership principles', 'lp'], ['load average', 'load'], ['connection refused', 'task:network#nsc-5 network#handshake db-connect'],
-  ['undo git commit', 'git'], ['snowflake', 'warehouse snowflake-more'], ['churn', 'metrics word:churn'], ['mandarin', 'hire-mandarin'],
+  ['undo git commit', 'git'], ['snowflake', 'warehouse'], ['churn', 'metrics word:churn'], ['mandarin', 'hire-mandarin'],
   // What nearly every interview asks.
-  ['why should we hire you', 'hire-intro hire-manager'], ['where do you see yourself in 5 years', 'why'], ['what is your greatest weakness', 'support#g-fail'], ['strengths and weaknesses', 'support#g-fail'],
+  ['why should we hire you', 'hire#strengths recruiter why'], ['where do you see yourself in 5 years', 'why'], ['what is your greatest weakness', 'support#g-fail'], ['strengths and weaknesses', 'support#g-fail'],
   ['why are you leaving your current job', 'hire-leaving'], ['how do you handle stress', 'support#u-queue'], ['tell me about a time you made a mistake', 'stories'], ['tell me about a time you failed', 'stories'],
-  ['tell me about a time you had a conflict with a coworker', 'stories'], ['a project you are proud of', 'project'], ['when can you start', 'hire-checks'], ['background check', 'hire-checks'], ['thank you email', 'hire-follow'],
-  ['counter offer', 'hire-offer'], ['learn a new technology', 'support#g-how'], ['time management', 'pm-intake'], ['attention to detail', 'ana-behav'], ['second interview', 'hire-manager'], ['phone interview', 'recruiter'],
+  ['tell me about a time you had a conflict with a coworker', 'stories'], ['a project you are proud of', 'project'], ['when can you start', 'hire-checks'], ['background check', 'hire-checks'], ['thank you email', 'questions'],
+  ['counter offer', 'hire-offer'], ['learn a new technology', 'support#g-how'], ['time management', 'pm-people'], ['attention to detail', 'se#stories'], ['second interview', 'why project'], ['phone interview', 'recruiter'],
   ['what do you know about our company', 'why'], ['troubleshooting', 'method'], ['explain a technical topic to a customer', 'explain'], ['system design interview', 'design-how'],
   // Words of the work, and typing mistakes.
-  ['oauth', 'signin word:oauth'], ['sql injection', 'websec'], ['cold start', 'lambda'], ['readiness probe', 'k8s k8s-bad'], ['blue green', 'release deploy'], ['terraform drift', 'terraform'], ['scope creep', 'word:scope-creep pm-risk plan'], ['change order', 'changes'],
-  ['active directory', 'windows it-desk'], ['password reset', 'it-desk signin'], ['cohort retention', 'time-to-event metrics sql'], ['hallucination', 'rag aieval word:hallucination'], ['terrafrom', 'terraform'], ['salery', 'hire-pay'], ['permision denied', 'process iam'], ['loadbalancer', 'lb']
+  ['oauth', 'signin word:oauth'], ['sql injection', 'websec'], ['cold start', 'lambda'], ['readiness probe', 'k8s k8s-bad'], ['blue green', 'release'], ['terraform drift', 'terraform'], ['scope creep', 'word:scope-creep pm-risk plan'], ['change order', 'changes'],
+  ['active directory', 'windows it-desk'], ['password reset', 'it-desk signin'], ['cohort retention', 'stats-basics metrics sql'], ['hallucination', 'rag aieval word:hallucination'], ['terrafrom', 'terraform'], ['salery', 'hire-pay'], ['permision denied', 'process iam'], ['loadbalancer', 'lb']
 ];
 // What people type the day before an interview: here the very first row must be the right one.
 const FIRST = [
-  ['dns', 'dns'], ['s3', 'web#aws-storage'], ['502', 'sup-dep-elb lb'], ['slow website', 'web#web-perf'], ['kubernetes', 'k8s'], ['pod crash', 'devops#crash'], ['sql join', 'ana-sql db#joins'], ['window function', 'db#window'], ['deadlock', 'db#deadlock'],
+  ['dns', 'dns'], ['s3', 'web#aws-storage'], ['502', 'network#5xx lb network#http'], ['slow website', 'web#web-perf'], ['kubernetes', 'k8s'], ['pod crash', 'devops#crash'], ['sql join', 'db#joins dai-sql'], ['window function', 'db#window'], ['deadlock', 'db#deadlock coding#deadlock'],
   ['rag', 'rag'], ['embedding', 'aieng#b-embed'], ['hallucination', 'aieng#e-halluc'], ['prompt injection', 'aieng#a-secure'], ['agent', 'agents'], ['fine tuning', 'aieng#b-choose aieng#b-tune'], ['lru cache', 'coding#lru'], ['rate limiter', 'design#ratelimits'],
-  ['big o', 'web#code-cs'], ['python gil', 'coding#threads'], ['tell me about yourself', 'hire#intro'], ['weakness', 'support#g-fail'], ['conflict', 'support#y-stories'], ['angry customer', 'angry support#u-angry'], ['amazon', 'lp'], ['cisco', 'net-short'],
-  ['ssl', 'tls'], ['linux', 'linux-short'], ['vector database', 'aieng#r-index'], ['ups', 'dc-power'], ['pagination', 'coding#api api'], ['two sum', 'coding#hashmap'], ['gantt chart', 'plan'], ['claude', 'ai-tools']
+  ['big o', 'web#code-cs'], ['python gil', 'coding#threads'], ['tell me about yourself', 'hire#intro'], ['weakness', 'support#g-fail'], ['conflict', 'hire#conflict'], ['angry customer', 'angry support#u-angry'], ['amazon', 'lp'], ['cisco', 'open'],
+  ['ssl', 'tls'], ['linux', 'boot'], ['vector database', 'aieng#r-index'], ['ups', 'dc-power'], ['pagination', 'coding#api api'], ['two sum', 'coding#hashmap'], ['gantt chart', 'plan'], ['claude', 'ai-tools']
 ];
 // Two ways to say the same thing find the same thing first.
 const SAME = [['k8s', 'kubernetes'], ['lb', 'load balancer'], ['tf', 'terraform'], ['pg', 'postgres'], ['502', 'bad gateway'], ['sql join', 'sql joins'], ['data center', 'data centers'], ['cicd', 'ci/cd'], ['Terraform', 'teraform'], ['dns record', 'record dns'], ['datacenter', 'data center'], ['front end', 'frontend'], ['dynamo db', 'dynamodb']];
@@ -114,7 +114,7 @@ check('the index has at most 700 KB', Buffer.byteLength(disk) <= 700000, Math.ro
   const me = S.find('tell me about yourself', {}).groups[0];
   check('"tell me about yourself" finds this question, and not everything with "tell me about"', me.kind === 'questions' && me.total < 4, me.kind + ' ' + me.total);
   const also = (t) => one(t).also || '';
-  check('the other wording of a question shows only when it explains the result', !also('tell me about yourself') && !also('weakness') && /GIL/.test(also('python gil')) && /complexity/.test(also('big o')), [also('tell me about yourself'), also('weakness'), also('python gil'), also('big o')].join(' | '));
+  check('the other wording of a question shows only when it explains the result', !also('tell me about yourself') && /weakness/.test(also('weakness')) && /GIL/.test(also('python gil')) && /complexity/.test(also('big o')), [also('tell me about yourself'), also('weakness'), also('python gil'), also('big o')].join(' | '));
 }
 SAME.forEach(([x, y]) => {
   const a = S.find(x, {}), c = S.find(y, {}), first = (r) => (r.groups[0] || { kind: '', list: [] }).list.slice(0, 3).map((z) => z.id);

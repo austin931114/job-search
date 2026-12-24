@@ -9,7 +9,7 @@
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
 **Evidence strength:** Weak: after two searches, no DevOps, build, SRE or platform report with questions exists at Alarm.com; one Build and Release Engineer report (September 2024) shows no content, and the rest are software, device, embedded and quality engineer reports from 2019 to 2026, all read as search summaries.
 **Process in one line:** no DevOps report; Alarm.com engineering reports [candidate reports only] show possibly a HackerRank test, a recruiter or HR screen, a phone or video interview with an engineer or the hiring manager, 2 or 3 technical interviews ending in an onsite day in Tysons, and sometimes a final behavioral round with directors; about 2 to 5 weeks.
-**Study first:** [Pipelines: build, test, release](../../site/subject.html?id=pipeline), [Kubernetes: a Pod that will not run](../../site/subject.html?id=k8s-bad), [Kubernetes: how it works](../../site/subject.html?id=k8s)
+**Study first:** [Pipelines: build, test, release](../../site/subject.html?id=pipeline), [Kubernetes: a Pod that will not run](../../site/subject.html?id=k8s-bad)
 **Biggest risk:** the build and release tools the posting names and the CV lacks (Jenkins, Bamboo, ArgoCD, RKE2, Grafana, PowerShell, Windows Server), in a loop where coding can come early; map each one to a tool you have run, and practice a short log-parsing script out loud.
 
 Same employer, other card: [Alarm.com, Program Manager, Corporate IT](alarmcom-program-manager-corporate-it.md), applied the same day.
@@ -137,18 +137,18 @@ In order of importance:
 - More important: [Kubernetes: how it works](../../site/subject.html?id=k8s) `k8s`: RKE2 and AKS clusters; it includes Helm and node drains.
 - More important: [Running Kubernetes yourself: RKE2, controllers and support bundles](../../site/subject.html?id=k8s-self) `k8s-self`: the posting names RKE2 next to AKS; it says who runs the control plane, etcd backups, certificates and upgrades on each.
 - More important: [Terraform](../../site/subject.html?id=terraform) `terraform`: state, plan and apply in CI, drift.
-- More important: [Release strategies and rollback](../../site/subject.html?id=release) `release`: deployments and the way back.
+- More important: [Releases: strategy, failure and rollback](../../site/subject.html?id=release) `release`: deployments and the way back.
 - More important: [Monitoring, targets and alerts](../../site/subject.html?id=monitoring) `monitoring`: Grafana dashboards and alerts.
-- More important: [Log files and small scripts](../../site/subject.html?id=scripts) `scripts` and [Coding for SRE rounds: files that grow, and small puzzles](../../site/subject.html?id=code-sre) `code-sre`: Bash or PowerShell scripting, and the likely test.
+- More important: [Log files, scripts and SRE coding tasks](../../site/subject.html?id=scripts) `scripts`: Bash or PowerShell scripting, and the likely test.
 - More important: [Windows administration: PowerShell scripts, Active Directory and Windows Server](../../site/subject.html?id=windows) `windows`: PowerShell scripting and Windows Server are named: a script that is safe to run twice, running it on many servers, and service accounts.
 - More important: [How to search for a fault, out loud](../../site/subject.html?id=method) `method`: troubleshooting escalations with limited direction.
-- More important: [Linux quick review](../../site/subject.html?id=linux-short) `linux-short`: Windows Server or Linux administration is required, and Alarm.com engineering loops report Linux questions.
+- More important: [Boot, services and user data](../../site/subject.html?id=boot) `boot`, [Processes, users and permissions](../../site/subject.html?id=process) `process` and [Disks, mounts and full disks](../../site/subject.html?id=disk) `disk`: Windows Server or Linux administration is required, and Alarm.com engineering loops report Linux questions.
 - More important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: the posting asks for a programming language, HackerRank tests appear in Alarm.com engineering loops, and one 2024 technical interview held a coding problem from each of two interviewers ([18]).
 - More important: [CodeSignal and HackerRank](../../site/subject.html?id=oa-code) `oa-code`: HackerRank is the test platform named in Alarm.com engineering reports from 2019 to 2025 ([10], [13]).
 - More important: [Before any online test: the rules, the setup and the pace](../../site/subject.html?id=oa-start) `oa-start`: ask which test this team sends and its rules; one reported test ran 90 minutes ([10]).
 - More important: [What happens when you open a website](../../site/subject.html?id=open) `open`: a 2024 Alarm.com technical interview, probably for a device engineer intern, asked how the internet works ([18]).
 - More important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`: engineering loops end with a behavioral round, held by directors in two reports ([12], [20], [25]).
-- More important: [The hiring manager screen](../../site/subject.html?id=hire-manager) `hire-manager`: Alarm.com reports describe a call or interview with the hiring manager before the final rounds ([25]); walk through one pipeline you built in depth and say why the Tooling Team.
+- More important: [Why this job, why them, and why you?](../../site/subject.html?id=why) `why`: Alarm.com reports describe a call or interview with the hiring manager before the final rounds ([25]); walk through one pipeline you built in depth and say why the Tooling Team.
 - More important: [Docker](../../site/subject.html?id=docker) `docker`: containers in build and release environments.
 - More important: [Azure operations](../../site/subject.html?id=azure) `azure`: Azure and AKS are named; its Azure topic covers AKS, ACR and Azure Pipelines.
 - More important: [Operating system basics](../../site/subject.html?id=os) `os`: Windows Server and PowerShell are named, with a topic on them for a Linux person; it also covers threads and race conditions, which came up in Alarm.com intern and embedded loops ([21], [20]).
@@ -158,7 +158,7 @@ In order of importance:
 - Less important: [After the incident](../../site/subject.html?id=postmortem) `postmortem`: blameless reviews.
 - Less important: [Git](../../site/subject.html?id=git) `git`: GitOps starts with Git; the GitOps topics themselves are in "Pipelines: build, test, release".
 - Less important: [Why did you build it that way?](../../site/subject.html?id=why-that) `why-that`: defending tool choices.
-- Less important: [Inside Linux: signals, open files and tracing](../../site/subject.html?id=linux-inside) `linux-inside`: the posting asks for Linux administration and troubleshooting, which "Linux quick review" covers first; no Alarm.com report goes down to signals, file descriptors or strace; no reports either way.
+- Less important: [Inside Linux: signals, open files and tracing](../../site/subject.html?id=linux-inside) `linux-inside`: the posting asks for Linux administration and troubleshooting, which "Boot, services and user data" and "Processes, users and permissions" cover first; no Alarm.com report goes down to signals, file descriptors or strace; no reports either way.
 - Less important: [Infrastructure design with numbers](../../site/subject.html?id=design-infra) `design-infra`: the posting asks you to design pipelines, not systems; a 2024 onsite covered higher-level topics ([12]), but no report names an infrastructure design prompt.
 - Less important: [DevOps and platform interviews, round by round](../../site/subject.html?id=rounds-devops) `rounds-devops`: how these loops run elsewhere.
 - Less important: [CloudFormation and CDK](../../site/subject.html?id=cfn) `cfn`: the posting names Terraform for infrastructure as code and Azure or AWS as clouds, not CloudFormation; no reports either way.

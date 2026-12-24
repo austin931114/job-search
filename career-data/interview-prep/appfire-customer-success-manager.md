@@ -9,7 +9,7 @@
 **Audiences covered:** recruiter-screen, hiring-manager, craft exercise (a case study, a technical assessment or an interview deep-dive), peer (meet the team), senior leader (the CRO in one 2026 loop)
 **Evidence strength:** Medium: Appfire publishes six hiring steps and the three forms its craft step takes (seen only as search summaries), and 5 Glassdoor search summaries from 2025 and 2026, 2 of them for this title, describe the loop; but only one 2025 report gives questions, and which craft form a CSM gets is not known.
 **Process in one line:** Appfire's careers page: a talent acquisition call, the hiring manager, "show us your craft" (a case study, technical assessment or interview deep-dive), meet the team, the background check and offer; a senior leader came last in one 2026 loop [candidate reports only]; about two weeks to offer in one 2025 CSM report, 27 days on average for all roles [candidate reports only].
-**Study first:** [Keeping a customer: account interviews](../../site/subject.html?id=tam-account), [Onboarding and customer success](../../site/subject.html?id=onboarding), [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics)
+**Study first:** [Keeping a customer: onboarding, accounts at risk, renewals](../../site/subject.html?id=tam-account), [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics)
 **Biggest risk:** the posting is built on renewals, forecasts and Salesforce, none of which you have done, so a weak craft case would show it; prepare the case as a renewal plan at 90, 60 and 30 days with GRR and NRR worked out, and say plainly what is new to you.
 
 ## The 15-minute version (More important)
@@ -113,9 +113,7 @@ Typical: six steps on Appfire's join and careers pages (as of 2026-12-23; [2] [3
 Study sheet for the job family: [Implementation, technical account and customer success](../../site/prepare.html?job=implementation)
 
 In order of importance:
-- More important: [Keeping a customer: account interviews](../../site/subject.html?id=tam-account) `tam-account`: a renewal at risk, many accounts at once, a joint plan with Sales, and the business review and presentation rounds; the posting names renewals, risk and business reviews, and the craft step may be a case study ([3]), most likely about an account [inferred from JD].
-- More important: [Onboarding and customer success](../../site/subject.html?id=onboarding) `onboarding`: health, adoption, renewals and GRR against NRR are named; its risk part fits the reported question on a struggling customer ([12]).
-- More important: [A book of accounts: renewals, contacts and upsell](../../site/subject.html?id=renewals) `renewals`: renewal plans, the renewal talks and a retention forecast; the CSM forecasts renewals each week ([1]).
+- More important: [Keeping a customer: onboarding, accounts at risk, renewals](../../site/subject.html?id=tam-account) `tam-account`: a renewal at risk, many accounts at once, a joint plan with Sales, and the business review and presentation rounds; the posting names renewals, risk and business reviews, and the craft step may be a case study ([3]), most likely about an account [inferred from JD]; health, adoption, renewals and GRR against NRR are named; its risk part fits the reported question on a struggling customer ([12]); renewal plans, the renewal talks and a retention forecast; the CSM forecasts renewals each week ([1]).
 - More important: [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics) `metrics`: GRR, NRR and ARR are named.
 - More important: [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome`: Appfire's craft step is a case study, a technical assessment or an interview deep-dive, and Appfire says how to prepare ([3]); a case study needs the same planning (moved up on 2026-12-23, review).
 - More important: [B2B SaaS: seats, usage and outcome prices](../../site/subject.html?id=ind-saas) `ind-saas`: net revenue retention and renewal talks; the posting names SaaS metrics.
@@ -123,26 +121,21 @@ In order of importance:
 - More important: [CRM data: duplicates, clean records and safe bulk changes](../../site/subject.html?id=crm-data) `crm-data`: keeping Salesforce the source of truth is named.
 - More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: Salesforce and Sigma are named and Atlassian is a bonus; its Jira and Confluence, HubSpot and Gainsight, and BI tool parts fit, and these are gaps ([14]).
 - More important: [Objections, competitors and salespeople](../../site/subject.html?id=objections) `objections`: cross-sell and upsell with Sales is named.
-- More important: [Discovery: what does the customer need?](../../site/subject.html?id=discovery) `discovery`: learning each customer's business objectives is named.
-- More important: [Angry customers, and saying no](../../site/subject.html?id=angry) `angry`: escalations and customer concerns are named, and a struggling customer is a reported question ([12]).
-- More important: [Saying no, and feedback to the product team](../../site/subject.html?id=advise) `advise`: sharing customer feedback and product needs is named.
-- More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: educating customers on the products is named.
+- More important: [Discovery call and mock demo](../../site/subject.html?id=discovery) `discovery`: learning each customer's business objectives is named.
+- More important: [Angry customers, and saying no](../../site/subject.html?id=angry) `angry`: escalations and customer concerns are named, and a struggling customer is a reported question ([12]); sharing customer feedback and product needs is named.
+- More important: [Explain it in plain words, and train a customer](../../site/subject.html?id=explain) `explain`: educating customers on the products is named.
 - More important: [Improve a dashboard](../../site/subject.html?id=dash) `dash`: monitoring account health in Sigma and other analytics tools is named.
 - More important: [Implementation delivery: test, go live, hand over](../../site/subject.html?id=pm-implement) `pm-implement`: Data Center to Cloud migrations are named; read its go or no-go, rollback and hypercare parts.
 - More important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`: the struggling-customer question is reported ([12]).
-- More important: [Why this job, and why them?](../../site/subject.html?id=why) `why`: "what made you apply" is reported ([12]).
+- More important: [Why this job, why them, and why you?](../../site/subject.html?id=why) `why`: "what made you apply" is reported ([12]); the hiring manager is Appfire's second step ([2]); a commercial CSM job is new to you ([14]); no reports either way.
 - More important: [Employer market: Appfire](../../site/subject.html?id=market-appfire) `market-appfire`: how the Atlassian Marketplace works and pays, the end of Data Center on 2029-03-28, and how app makers move customers to Cloud.
-- More important: [The recruiter call](../../site/subject.html?id=recruiter) `recruiter`: Appfire's first step is a talk with a Talent Acquisition Partner about the role, your experience and what you want next ([3]).
-- More important: [Tell me about yourself](../../site/subject.html?id=hire-intro) `hire-intro`: that first talk covers your experience and what you want next ([3]); moved up from Less important on 2026-12-23 (review).
-- More important: [The hiring manager screen](../../site/subject.html?id=hire-manager) `hire-manager`: the hiring manager is Appfire's second step ([2]).
+- More important: [The recruiter call: tell me about yourself](../../site/subject.html?id=recruiter) `recruiter`: Appfire's first step is a talk with a Talent Acquisition Partner about the role, your experience and what you want next ([3]); that first talk covers your experience and what you want next ([3]); moved up from Less important on 2026-12-23 (review).
 - More important: [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader`: the CRO closed one 2026 loop ([12]).
 - More important: [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay`: the form asked for desired pay in fixed bands, and part of the pay is commission ([1]).
 - More important: [From the offer to your first day](../../site/subject.html?id=hire-checks) `hire-checks`: Appfire lists a background check before the offer ([2]).
-- More important: [Other BI tools: Domo, Hex, Sigma and ThoughtSpot](../../site/subject.html?id=bi-other) `bi-other`: Sigma is the analytics tool the posting names for watching account health; the topic gives it a few lines.
-- Less important: [Business cases: why did this number move?](../../site/subject.html?id=bizcase) `bizcase`: why NRR moved in a quarter [inferred]; no reports either way.
+- More important: [Tableau, Looker and other BI tools](../../site/subject.html?id=looker) `looker`: Sigma is the analytics tool the posting names for watching account health; the topic gives it a few lines.
+- Less important: [Business cases](../../site/subject.html?id=bizcase) `bizcase`: why NRR moved in a quarter [inferred]; no reports either way.
 - Less important: [Talk to leaders about risk and cost](../../site/subject.html?id=risk) `risk`: two options with cost and risk for a customer's leader [inferred]; no reports either way.
-- Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: a commercial CSM job is new to you ([14]); no reports either way.
-- Less important: [Related jobs: architect, implementation, integration, delivery](../../site/subject.html?id=rounds-similar) `rounds-similar`: how account manager loops run elsewhere; no reports either way.
 - Less important: [When the questions go deeper than you know](../../site/subject.html?id=limit) `limit`: Atlassian detail you have not used; no reports either way.
 - Can skip: none; no source shows a round that leaves a topic out.
 

@@ -37,40 +37,6 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     }
   },
   {
-    "id": "ae-rnd-02",
-    "t": "birounds",
-    "topics": [
-      "birounds"
-    ],
-    "roles": [
-      "bi-ae"
-    ],
-    "q": "Tomorrow you have a live round. Nobody has said whether AI tools are allowed. What do you do?",
-    "o": [
-      "Use one, and mention it only if they ask",
-      "Use one only for syntax, since that is not really cheating",
-      "Ask the recruiter, and use none unless they say yes",
-      "Skip the question, because asking makes you look unsure"
-    ],
-    "a": [
-      2
-    ],
-    "e": "Rules differ between employers, and between rounds at one employer. Datadog allows none in live rounds unless it tells you in advance. GitLab welcomes open use in technical assessments if you can explain it. So ask before each round.",
-    "w": [
-      "Datadog says that failing to disclose it can end your application.",
-      "The rule is theirs to set, and many live rounds allow no AI at all.",
-      "",
-      "Asking about the rules is normal. Employers publish these rules because people ask."
-    ],
-    "s": "https://careers.datadoghq.com/candidate-experience/interviewing-at-datadog-ai-guidelines/",
-    "from": [
-      "bi-ae:ae-rnd-02"
-    ],
-    "imp": {
-      "bi-ae": "more"
-    }
-  },
-  {
     "id": "ae-rnd-03",
     "t": "birounds",
     "topics": [

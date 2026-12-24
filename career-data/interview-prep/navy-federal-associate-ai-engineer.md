@@ -116,20 +116,20 @@ In order of importance:
 - More important: [How to answer a design question](../../site/subject.html?id=design-how) `design-how`: for "how would you build" questions.
 - More important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`: every panel has behavioral questions.
 - More important: [Pipelines: build, test, release](../../site/subject.html?id=pipeline) `pipeline`: CI/CD is named.
-- More important: [An AI feature in production: metrics and monitoring](../../site/subject.html?id=ai-live) `ai-live`, [Data pipelines: load, schedule, repair](../../site/subject.html?id=pipes) `pipes`, [Azure operations](../../site/subject.html?id=azure) `azure` and [Explain it in plain words](../../site/subject.html?id=explain) `explain`: monitoring AI solutions, data pipelines, Azure AI Foundry, and presenting to business and technical people are named in the posting.
+- More important: [An AI feature in production: metrics and monitoring](../../site/subject.html?id=ai-live) `ai-live`, [Data pipelines: load, schedule, repair](../../site/subject.html?id=pipes) `pipes`, [Azure operations](../../site/subject.html?id=azure) `azure` and [Explain it in plain words, and train a customer](../../site/subject.html?id=explain) `explain`: monitoring AI solutions, data pipelines, Azure AI Foundry, and presenting to business and technical people are named in the posting.
 - More important: [AI and software engineer interviews, and the rules on AI tools](../../site/subject.html?id=rounds-ai) `rounds-ai`: round patterns across employers.
 - More important: [Fintech: payments, lending, identity and insurance](../../site/subject.html?id=ind-fin) `ind-fin`: the guide asks you to know what sets Navy Federal apart; it has a sentence for Navy Federal and SR 26-2, the 2026 model risk guidance.
 - More important: [AI at work: use cases, value and rules](../../site/subject.html?id=ai-biz) `ai-biz`: the posting names AI governance and Responsible AI (report 013); fairness tests and when to delay a launch.
-- More important: [Tell me about yourself](../../site/subject.html?id=hire-intro) `hire-intro`: the guide asks for an elevator pitch about you, your goals and how you will contribute.
+- More important: [The recruiter call: tell me about yourself](../../site/subject.html?id=recruiter) `recruiter`: the guide asks for an elevator pitch about you, your goals and how you will contribute.
 - More important: [What do you know about our industry?](../../site/subject.html?id=ind-how) `ind-how`: the guide's top tip is to know what sets Navy Federal apart from other financial firms; this gives the one-minute shape, and "Fintech: payments, lending, identity and insurance" the facts.
-- Less important: [From a demo to real use](../../site/subject.html?id=design-live) `design-live`, [Pushback, changes and proof](../../site/subject.html?id=design-defend) `design-defend`, [AI app design: cost, speed and streaming](../../site/subject.html?id=aicost) `aicost`.
+- Less important: [From a demo to real use](../../site/subject.html?id=design-live) `design-live`, [Defend a design: why this, what if it breaks, what if it changes](../../site/subject.html?id=design-defend) `design-defend` and [AI app design: cost, speed and streaming](../../site/subject.html?id=aicost) `aicost`.
 - Less important: [Machine learning basics: trees, metrics and an ML system](../../site/subject.html?id=ml-basics) `ml-basics`: one 2025 data scientist report asked about classic models.
-- Less important: [Data for AI tools, and AI-written SQL](../../site/subject.html?id=aidata) `aidata`, [Read and repair code you did not write](../../site/subject.html?id=code-read) `code-read`.
+- Less important: [Read and repair code you did not write](../../site/subject.html?id=code-read) `code-read`.
 - Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: no reports either way.
 - Less important: [Online tests](../../site/subject.html?id=tests) `tests` and [Before any online test: the rules, the setup and the pace](../../site/subject.html?id=oa-start) `oa-start`: only if a test link came; the FAQ says it must be done before the application counts.
 - Less important: [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay`: the posting gives the range; give the same number as on the form.
-- Less important: [Thank-you notes and follow-up](../../site/subject.html?id=hire-follow) `hire-follow`: the guide asks for a thank-you email to the recruiter the next day.
-- Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: the recruiter may ask why an associate title (report 013).
+- Less important: [Your questions at the end, and the follow-up](../../site/subject.html?id=questions) `questions`: the guide asks for a thank-you email to the recruiter the next day.
+- Less important: [Why this job, why them, and why you?](../../site/subject.html?id=why) `why`: the recruiter may ask why an associate title (report 013).
 - Less important: [From the offer to your first day](../../site/subject.html?id=hire-checks) `hire-checks`: a verbal offer, a letter, then a check of employment, education, criminal and credit history.
 - Can skip: none.
 

@@ -166,7 +166,7 @@ window.CARD["baublebar-analytics-engineer"] = {
   {
    "tier": "more",
    "ids": [
-    "aidata"
+    "ai-tools"
    ],
    "why": "the posting asks for metadata and semantic context for Snowflake Cortex AI."
   },
@@ -222,9 +222,9 @@ window.CARD["baublebar-analytics-engineer"] = {
   {
    "tier": "less",
    "ids": [
-    "hire-manager"
+    "why"
    ],
-   "why": "the role works closely with analytics leadership, so a hiring manager round is likely; walk through one modeling project in depth (no reports either way; added 2026-12-23, review)."
+   "why": "the role works closely with analytics leadership, so a hiring manager round is likely; walk through one modeling project in depth (no reports either way; added 2026-12-23, review); the report reads the seat as a little junior for you; have a true reason this seat fits."
   },
   {
    "tier": "less",
@@ -250,14 +250,7 @@ window.CARD["baublebar-analytics-engineer"] = {
   {
    "tier": "less",
    "ids": [
-    "hire-fit"
-   ],
-   "why": "the report reads the seat as a little junior for you; have a true reason this seat fits."
-  },
-  {
-   "tier": "less",
-   "ids": [
-    "bi-other"
+    "looker"
    ],
    "why": "Sigma is one of the example tools in the posting; Power BI is the one in the stack."
   }

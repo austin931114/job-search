@@ -215,7 +215,7 @@
       why: "EY asked how you choose an LLM [[n_ey]], HCLTech why you chose yours [[n_hcl]], and Baseten had a sum: how much traffic must go to the large model to reach 90%, and what does it cost? [[n_baseten]] 15 reports of our second count ask about model choice [[bank2]].",
       what: "Set the bar first: quality, time, price, and where the data may go. Then test two or three models on your own cases, and take the cheapest one that passes. A router sends easy requests to a small model and hard ones to a large one.",
       terms: ["foundation-model", "eval-set", "llm-token", "prompt-caching"],
-      see: "design#t-modelcost",
+      see: "aieng#t-d-cost",
       table: { head: ["Question", "Why it matters", "How to check"], rows: [
         ["Is it good enough at my task?", "Public rankings test other tasks", "Your own 50 to 100 cases"],
         ["Is it fast enough?", "People leave, or a call center waits", "Time to the first word, and to the end, at a busy hour"],
@@ -255,7 +255,8 @@
         { q: "A small model is right in 80% of cases at cost 1, a large one in 95% at cost 10. You need 90%. How much goes to the large one?", a: "With a random router: 80 plus 15 times p must be 90, so p is two thirds. The cost is one third times 1 plus two thirds times 10, so 7. That's 30% cheaper than using only the large one. A router that knows which questions are hard would need less." },
         { q: "Open model or an API?", a: "I start with an API, because it's running on the first day and the quality is high. I'd look at an open model when the data may not leave our network, when the volume is so high and steady that our own machines pay off, or when we have to tune the model deeply." },
         { q: "The provider releases a new version. Do you switch?", a: "Not blindly. I run the test set on both, and look at the cases that got worse, not only at the average. Then the new one gets a small share of the traffic. Prompts often need small changes too, so I plan a day or two for it." },
-        { q: "How does a router decide?", a: "The simplest way is rules: the length, the type of request, the customer. The next step is a small classifier trained on past cases, where I know which model was right. I measure one thing above all: how often a hard question went to the small model." }
+        { q: "How does a router decide?", a: "The simplest way is rules: the length, the type of request, the customer. The next step is a small classifier trained on past cases, where I know which model was right. I measure one thing above all: how often a hard question went to the small model." },
+        { q: "The customer insists on another model than the one you proposed. What do you do?", a: "I run the same test set on that model and show them the difference in quality, cost and time. If only models in their own cloud are allowed, I pick from what it offers and test the same way. Then they decide with the numbers in front of them." }
       ],
       s: "bank2 n_ey n_hcl n_baseten c_choose"
     },
@@ -266,7 +267,7 @@
       why: "Infosys asked what goes wrong when you run an LLM yourself [[n_infosys_local]], Capgemini about Ollama and quantization [[n_capgemini_llm]], and Point72 how to split a model over several GPUs [[n_point72]]. 11 reports of our second count ask this [[bank2]].",
       what: "First comes the memory: the weights, plus the KV cache for every open chat. Ollama is the quick way to run a model on one machine. vLLM is made to serve many users at the same time.",
       terms: ["ml-inference", "llm-token", "context-window"],
-      see: "design#t-modelcost",
+      see: "aieng#t-d-cost",
       table: { head: ["", "Ollama", "vLLM"], rows: [
         ["Made for", "One developer, a demo, a small team", "Many users at once, on GPU servers"],
         ["Strength", "Runs in minutes, also on a laptop", "High throughput: requests share the GPU, and memory is used in blocks [[vllm]]"],
@@ -314,7 +315,7 @@
       why: "Snowflake wanted a queue with workers, retries and a place for failed jobs [[n_snowflake]], Sierra retries around a failing call [[n_sierra_retry]], EY the idea behind backoff [[n_ey]]. ByteDance asked how 10,000 videos continue after a crash without running twice [[n_bytedance]]. 7 reports of our second count ask this [[bank2]].",
       what: "Run a fixed number of calls at the same time, wait and try again when the server is busy, and save each result at once. Then a crash costs you a few items and not the night.",
       terms: ["rate-limit", "exponential-backoff", "retry-after", "idempotent", "message-batches"],
-      see: "design#t-modelcost",
+      see: "aieng#t-d-cost",
       table: { head: ["Error", "Try again?", "Why"], rows: [
         ["429, too many requests", "Yes, after a pause", "The limit frees up. Use the time in the `retry-after` header"],
         ["500, 503, overloaded", "Yes, a few times", "Usually short"],
@@ -323,7 +324,7 @@
         ["401 or 403", "No, and stop everything", "The key or the rights are wrong for all items"]
       ] },
       more: [
-        "If nobody waits for the result, use the provider's batch service. It costs half and has its own limits, and you get the results later [[c_batch]]. Say this first, because it's often the better answer than clever code.",
+        "If nobody waits for the result, use the provider's batch service. It costs half and has its own limits. At Claude, one batch takes up to 100,000 requests, most finish within an hour, and it ends after 24 hours (December 2026) [[c_batch]]. Say this first, because it's often the better answer than clever code.",
         "A semaphore is a counter with places. Each call takes a place and gives it back at the end, so never more than n run at the same time [[k_sync]].",
         "Why a random pause? If a hundred calls fail together and all wait exactly two seconds, they come back together and fail again. The random part (jitter) spreads them out.",
         "The SDKs of the providers already retry some errors by themselves [[c_errors]]. Know their setting before you add your own, or three tries turn into nine."
@@ -365,7 +366,7 @@
       why: "Qualified Health wanted answers in under 3 seconds over 200 documents per session, and a semantic cache was part of the talk [[n_qualified]]. 2 reports of our second count ask about caching for LLM features [[bank2]].",
       what: "Three different caches. An exact cache returns a stored answer for the same text. A semantic cache does it for a similar question. A prompt cache at the provider makes a repeated beginning of the prompt cheaper, and the model still answers fresh.",
       terms: ["prompt-caching", "cache-key", "embedding"],
-      see: "design#t-modelcost",
+      see: "aieng#t-d-cost",
       table: { head: ["Cache", "It hits when", "You save", "The risk"], rows: [
         ["Exact", "The text is the same", "The whole call", "Old answers"],
         ["Semantic", "The meaning is close enough", "The whole call", "A wrong answer that looks right"],
@@ -412,7 +413,7 @@
       why: "Two reports of our first count ask how to group live requests for a model on a GPU [[bank]], and Datadog had candidates review code that groups 40 requests and crashes under load [[n_datadog]].",
       what: "A GPU can often run eight small requests in little more time than one. So a small service collects the requests for a few milliseconds, runs them together, and gives each caller their own answer.",
       terms: ["ml-inference", "batch-call", "ml-batch-size"],
-      see: "design#t-modelcost",
+      see: "aieng#t-d-cost",
       table: { head: ["Way", "How", "Good for"], rows: [
         ["Fixed batches", "Wait until 32 are there", "Work at night, nobody waits"],
         ["Dynamic batches", "Up to 8, or 20 milliseconds, whatever comes first", "Embeddings, classifiers, reranking"],

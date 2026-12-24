@@ -120,7 +120,7 @@ In order of importance:
 - More important: [Walk me through your project](../../site/subject.html?id=project) `project`: Adaption cares most about what you built and its impact.
 - More important: [CRM data: duplicates, clean records and safe bulk changes](../../site/subject.html?id=crm-data) `crm-data`: one clean source of truth for every account.
 - More important: [Data modeling](../../site/subject.html?id=model) `model`: the posting asks you to design clean data models.
-- More important: [Data quality](../../site/subject.html?id=quality) `quality`: the posting asks you to notice when a number looks wrong.
+- More important: [Data quality and event tracking](../../site/subject.html?id=quality) `quality`: the posting asks you to notice when a number looks wrong.
 - More important: [Territories, lead routing and sales capacity](../../site/subject.html?id=routing) `routing`: route the right people to the right next step.
 - More important: [Agents that act, and their limits](../../site/subject.html?id=agents) `agents`: agents for sellers, and when a person must take over.
 - More important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: Claude Code, agents and MCP every day; it explains how MCP works and how to work with a coding agent such as Claude Code.
@@ -131,14 +131,13 @@ In order of importance:
 - More important: [Pipeline and forecast numbers](../../site/subject.html?id=salesops) `salesops`: meetings booked and pipeline created are the scorecard.
 - More important: [A/B tests: design, pitfalls and the readout](../../site/subject.html?id=stats) `stats`: the posting asks for experiments on every play; test each one against a holdout group.
 - More important: [AI at work: use cases, value and rules](../../site/subject.html?id=ai-biz) `ai-biz`: the posting measures the work in hours saved and asks you to know when automation should step aside for a human; this covers when an LLM is the wrong tool, ranking use cases by value and risk, and measuring a rollout.
-- Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: why a GTM role after data and AI engineering; give the pull toward GTM, the parts you have built, and a reason to stay.
-- Less important: [Why this job, and why them?](../../site/subject.html?id=why) `why`: one thing about Adaption you looked up, such as the AutoScientist launch.
+- Less important: [Why this job, why them, and why you?](../../site/subject.html?id=why) `why`: why a GTM role after data and AI engineering; give the pull toward GTM, the parts you have built, and a reason to stay; one thing about Adaption you looked up, such as the AutoScientist launch.
 - Less important: [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader`: a founding hire often meets the CEO [inferred from JD].
 - Less important: [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome`: a practical exercise is likely [inferred from JD].
 - Less important: [Does the AI work? Test sets and graders](../../site/subject.html?id=aieval) `aieval`: check account research before sellers use it.
 - Less important: [Negotiating and comparing offers](../../site/subject.html?id=hire-offer) `hire-offer`: pay is not posted ([1]), and a seed-stage startup's offer may include stock options [inferred]; this shows how to compare offers on one year of cash and why to value startup options at zero.
 - Less important: [Languages in the posting that you do not use yet](../../site/subject.html?id=langs) `langs`: TypeScript is named only as an alternative to Python, which you use; have an honest answer ready if asked.
-- Less important: [The mock demo](../../site/subject.html?id=demo) `demo`: no reports either way; the posting names no demo, and the job builds tools for sellers rather than selling.
+- Less important: [Discovery call and mock demo](../../site/subject.html?id=discovery) `discovery`: no reports either way; the posting names no demo, and the job builds tools for sellers rather than selling.
 - Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: no reports either way; the posting asks for SQL plus Python or TypeScript but names no puzzle round.
 - Less important: [B2B SaaS: seats, usage and outcome prices](../../site/subject.html?id=ind-saas) `ind-saas`: no reports either way, and the posting names no pricing or retention topic; it explains why AI agents now do research and outreach that once needed more sales seats, and how software prices moved to usage and outcomes, which can help with why Adaption.
 

@@ -9,7 +9,7 @@
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech
 **Evidence strength:** Weak: neither this posting nor Chooch's 10 other Workable postings describe a process, and the only candidate report in English or Mandarin is a Glassdoor review of an April 2022 interview for an ML Ops job in Istanbul, read as a search summary.
 **Process in one line:** not published, and no report exists for this job or the current team; expect (inferred) an intro call, a technical deep dive on Django, PostgreSQL and Helm, a practical exercise in an existing codebase, a customer scenario and a leadership talk; time to offer not reported (about two weeks for a 2022 interview for another job [candidate reports only, 1]).
-**Study first:** [Slow queries, plans and indexes](../../site/subject.html?id=db-slow), [Moves, upgrades and table changes](../../site/subject.html?id=db-change), [Read and repair code you did not write](../../site/subject.html?id=code-read)
+**Study first:** [Slow queries, plans and indexes](../../site/subject.html?id=db-slow), [Database changes: fixes, table changes, releases, upgrades and moves](../../site/subject.html?id=db-change), [Read and repair code you did not write](../../site/subject.html?id=code-read)
 **Biggest risk:** Django, DRF, Celery and TypeScript are must-haves that your CV lacks, so build a small Django, DRF and Celery practice app before the technical round, and settle how often you would travel on the first call.
 
 ## The 15-minute version (More important)
@@ -121,9 +121,9 @@ Study sheet for the job family: [Forward deployed engineer](../../site/prepare.h
 
 In order of importance:
 - More important: [Slow queries, plans and indexes](../../site/subject.html?id=db-slow) `db-slow`: query plans and indexing are must-haves.
-- More important: [Moves, upgrades and table changes](../../site/subject.html?id=db-change) `db-change`: data migrations on a live database.
+- More important: [Database changes: fixes, table changes, releases, upgrades and moves](../../site/subject.html?id=db-change) `db-change`: data migrations on a live database.
 - More important: [Read and repair code you did not write](../../site/subject.html?id=code-read) `code-read`: taking over an existing codebase safely.
-- More important: [Release strategies and rollback](../../site/subject.html?id=release) `release`: staged rollouts with customer sign-off.
+- More important: [Releases: strategy, failure and rollback](../../site/subject.html?id=release) `release`: staged rollouts with customer sign-off.
 - More important: [Implementation delivery: test, go live, hand over](../../site/subject.html?id=pm-implement) `pm-implement`: the 90-day goal is to lead a customer rollout or integration, with customer sign-off and current onboarding notes; go or no-go criteria, cutover, rollback and hypercare.
 - More important: [Languages in the posting that you do not use yet](../../site/subject.html?id=langs) `langs`: JavaScript, TypeScript and React basics, a must-have; your CV has React but no TypeScript project.
 - More important: [Python web backends with Django: requests, migrations, DRF and Celery](../../site/subject.html?id=django) `django`: the backend: Django, DRF, the ORM and migrations, Celery schedules, and the drf-spectacular contract with generated TypeScript types; Django is a must-have.
@@ -133,17 +133,17 @@ In order of importance:
 - More important: [Kubernetes: how it works](../../site/subject.html?id=k8s) `k8s`: basic Kubernetes is a must-have, and releases go out with Helm; one of your strengths.
 - More important: [Lead an incident](../../site/subject.html?id=incident) `incident`: production incidents, and on-call from day 60.
 - More important: [Connect two systems](../../site/subject.html?id=design-connect) `design-connect`: PAR and ERP integrations that must agree.
-- More important: [Discovery: what does the customer need?](../../site/subject.html?id=discovery) `discovery`: requirements from hospital supply-chain and IT teams.
+- More important: [Discovery call and mock demo](../../site/subject.html?id=discovery) `discovery`: requirements from hospital supply-chain and IT teams.
 - More important: [After the incident](../../site/subject.html?id=postmortem) `postmortem`: the incident notes the posting asks for.
 - More important: [Data pipelines: load, schedule, repair](../../site/subject.html?id=pipes) `pipes`: daily rollups on Celery schedules that can run twice without harm.
-- More important: [Saying no, and feedback to the product team](../../site/subject.html?id=advise) `advise`: customer-requested features, and feedback turned into shipped changes.
+- More important: [Angry customers, and saying no](../../site/subject.html?id=angry) `angry`: customer-requested features, and feedback turned into shipped changes.
 - More important: [Many customers, sign-in and the security review](../../site/subject.html?id=design-access) `design-access`: tenants, HIPAA and SOC 2.
-- More important: [Lead times, stock and freight](../../site/subject.html?id=dc-supply) `dc-supply`: reorder points, the nearest idea to PAR levels and replenishment.
+- More important: [Lead times, stock, MRP and shortages](../../site/subject.html?id=dc-supply) `dc-supply`: reorder points, the nearest idea to PAR levels and replenishment.
 - More important: [Azure operations](../../site/subject.html?id=azure) `azure`: Azure Container Registry, AKS, and a dedicated Microsoft cloud.
 - More important: [Healthcare data and privacy rules](../../site/subject.html?id=health) `health`: HIPAA awareness, a nice-to-have; the product processes no patient data.
 - More important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: the posting names AI coding tools used with strong testing and review.
 - Less important: [Forward deployed interviews, round by round](../../site/subject.html?id=rounds-fde) `rounds-fde`: how FDE loops run elsewhere, since Chooch publishes none.
-- Less important: [The hiring manager screen](../../site/subject.html?id=hire-manager) `hire-manager`: the intro call may be with the hiring manager [inferred from JD]; walk through one Kubernetes and Helm project in depth; no reports either way.
+- Less important: [Why this job, why them, and why you?](../../site/subject.html?id=why) `why`: the intro call may be with the hiring manager [inferred from JD]; walk through one Kubernetes and Helm project in depth; no reports either way.
 - Less important: [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome`: whether the practical exercise is live, a take-home or a trial is not reported; the posting names none.
 - Less important: [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile`: ERP counts against Chooch's counts.
 - Less important: [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader`: a talk with the CEO of a small company.

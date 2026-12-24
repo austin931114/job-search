@@ -311,7 +311,7 @@
   },
   {
    "id": "TPM-23",
-   "ref": "design#ownproject",
+   "ref": "se#manager",
    "jobs": [
     "pm"
    ],
@@ -563,7 +563,7 @@
   },
   {
    "id": "TPM-77",
-   "ref": "design#ownproject",
+   "ref": "se#manager",
    "jobs": [
     "pm"
    ],
@@ -717,7 +717,7 @@
   },
   {
    "id": "TPM-88",
-   "ref": "design#ownproject",
+   "ref": "se#manager",
    "jobs": [
     "pm"
    ],
@@ -759,7 +759,7 @@
   },
   {
    "id": "TPM-38",
-   "ref": "",
+   "ref": "hire#standard",
    "jobs": [
     "pm"
    ],
@@ -773,7 +773,7 @@
   },
   {
    "id": "TPM-39",
-   "ref": "",
+   "ref": "hire#notmyjob",
    "jobs": [
     "pm"
    ],
@@ -787,7 +787,7 @@
   },
   {
    "id": "TPM-40",
-   "ref": "",
+   "ref": "hire#lead",
    "jobs": [
     "pm"
    ],
@@ -801,7 +801,7 @@
   },
   {
    "id": "TPM-41",
-   "ref": "pm-stakeholders",
+   "ref": "hire#lowperf",
    "jobs": [
     "pm"
    ],
@@ -899,7 +899,7 @@
   },
   {
    "id": "TPM-48",
-   "ref": "ana-behav",
+   "ref": "se#stories",
    "jobs": [
     "pm"
    ],
@@ -927,7 +927,7 @@
   },
   {
    "id": "TPM-50",
-   "ref": "support#y-stories",
+   "ref": "hire#conflict",
    "jobs": [
     "pm"
    ],
@@ -941,7 +941,7 @@
   },
   {
    "id": "TPM-51",
-   "ref": "support#y-stories",
+   "ref": "hire#conflict",
    "jobs": [
     "pm"
    ],
@@ -1067,7 +1067,7 @@
   },
   {
    "id": "TPM-60",
-   "ref": "design#ownproject",
+   "ref": "se#manager",
    "jobs": [
     "pm"
    ],
@@ -1109,7 +1109,7 @@
   },
   {
    "id": "TPM-63",
-   "ref": "se#p-story",
+   "ref": "hire#nopower",
    "jobs": [
     "pm"
    ],
@@ -1123,7 +1123,7 @@
   },
   {
    "id": "TPM-64",
-   "ref": "se#p-story",
+   "ref": "hire#nopower",
    "jobs": [
     "pm"
    ],
@@ -1137,7 +1137,7 @@
   },
   {
    "id": "TPM-65",
-   "ref": "analytics#ba-process",
+   "ref": "hire#faster",
    "jobs": [
     "pm"
    ],
@@ -1193,7 +1193,7 @@
   },
   {
    "id": "TPM-69",
-   "ref": "",
+   "ref": "hire#standard",
    "jobs": [
     "pm"
    ],
@@ -1207,7 +1207,7 @@
   },
   {
    "id": "TPM-70",
-   "ref": "support#y-stories",
+   "ref": "se#stories",
    "jobs": [
     "pm"
    ],
@@ -1221,7 +1221,7 @@
   },
   {
    "id": "TPM-71",
-   "ref": "support#y-stories",
+   "ref": "se#stories",
    "jobs": [
     "pm"
    ],
@@ -1291,7 +1291,7 @@
   },
   {
    "id": "TPM-93",
-   "ref": "pm-stakeholders",
+   "ref": "hire#lowperf",
    "jobs": [
     "pm"
    ],
@@ -1333,7 +1333,7 @@
   },
   {
    "id": "TPM-96",
-   "ref": "",
+   "ref": "hire#datachoice",
    "jobs": [
     "pm"
    ],
@@ -1375,7 +1375,7 @@
   },
   {
    "id": "TPM-99",
-   "ref": "support#y-stories",
+   "ref": "hire#conflict",
    "jobs": [
     "pm"
    ],
@@ -1389,7 +1389,7 @@
   },
   {
    "id": "TPM-100",
-   "ref": "support#y-stories",
+   "ref": "se#stories",
    "jobs": [
     "pm"
    ],
@@ -1460,7 +1460,7 @@
   },
   {
    "id": "TPM-105",
-   "ref": "support#y-stories",
+   "ref": "hire#disagree",
    "jobs": [
     "pm"
    ],
@@ -1614,7 +1614,7 @@
   },
   {
    "id": "TPM-U10",
-   "ref": "design#ownproject",
+   "ref": "se#manager",
    "jobs": [
     "pm"
    ],
@@ -2059,7 +2059,7 @@
   },
   {
    "id": "TPM-U41",
-   "ref": "design#ownproject",
+   "ref": "se#manager",
    "jobs": [
     "pm"
    ],
@@ -2087,7 +2087,7 @@
   },
   {
    "id": "TPM-U43",
-   "ref": "analytics#ba-process",
+   "ref": "hire#faster",
    "jobs": [
     "pm"
    ],
@@ -2255,7 +2255,7 @@
   },
   {
    "id": "TPM-U55",
-   "ref": "support#y-stories",
+   "ref": "hire#conflict",
    "jobs": [
     "pm"
    ],
@@ -2269,7 +2269,7 @@
   },
   {
    "id": "TPM-U56",
-   "ref": "support#y-stories",
+   "ref": "hire#conflict",
    "jobs": [
     "pm"
    ],
@@ -2325,7 +2325,7 @@
   },
   {
    "id": "TPM-U60",
-   "ref": "pm-stakeholders",
+   "ref": "hire#lowperf",
    "jobs": [
     "pm"
    ],
@@ -2774,7 +2774,7 @@
   },
   {
    "id": "CTL-C27",
-   "ref": "support#y-stories",
+   "ref": "se#stories",
    "jobs": [
     "controls"
    ],
@@ -2816,7 +2816,7 @@
   },
   {
    "id": "CTL-C30",
-   "ref": "analytics#ba-process",
+   "ref": "hire#faster",
    "jobs": [
     "controls"
    ],
@@ -3308,7 +3308,7 @@
   },
   {
    "id": "CTL-C65",
-   "ref": "hire#screen",
+   "ref": "hire#intro",
    "jobs": [
     "controls"
    ],
@@ -3322,7 +3322,7 @@
   },
   {
    "id": "CTL-C66",
-   "ref": "support#y-stories",
+   "ref": "hire#disagree",
    "jobs": [
     "controls"
    ],
@@ -3476,7 +3476,7 @@
   },
   {
    "id": "CTL-C77",
-   "ref": "hire#screen",
+   "ref": "hire#intro",
    "jobs": [
     "pm"
    ],
@@ -3505,7 +3505,7 @@
   },
   {
    "id": "CTL-C79",
-   "ref": "pm-datacenter",
+   "ref": "dcc-power",
    "jobs": [
     "pm",
     "dc-tech"
@@ -3548,7 +3548,7 @@
   },
   {
    "id": "CTL-C82",
-   "ref": "pm-stakeholders",
+   "ref": "hire#lead",
    "jobs": [
     "pm"
    ],
@@ -3562,7 +3562,7 @@
   },
   {
    "id": "CTL-C83",
-   "ref": "pm-stakeholders",
+   "ref": "hire#lead",
    "jobs": [
     "pm"
    ],
@@ -3731,7 +3731,7 @@
   },
   {
    "id": "CTL-C95",
-   "ref": "bi#walkthrough",
+   "ref": "hire#datachoice",
    "jobs": [
     "dc-capacity"
    ],
@@ -4336,7 +4336,7 @@
   },
   {
    "id": "CTL-O03",
-   "ref": "",
+   "ref": "analytics#arima",
    "jobs": [
     "dc-capacity"
    ],
@@ -4365,7 +4365,7 @@
   },
   {
    "id": "CTL-O05",
-   "ref": "hire#screen",
+   "ref": "hire#intro",
    "jobs": [
     "pm"
    ],
@@ -4407,7 +4407,7 @@
   },
   {
    "id": "CTL-O08",
-   "ref": "pm-datacenter",
+   "ref": "dcc-power",
    "jobs": [
     "pm",
     "dc-capacity"
@@ -4548,7 +4548,7 @@
   },
   {
    "id": "IMP-P02",
-   "ref": "analytics#ba-process",
+   "ref": "hire#faster",
    "jobs": [
     "pm"
    ],
@@ -4688,7 +4688,7 @@
   },
   {
    "id": "IMP-P12",
-   "ref": "hire#screen",
+   "ref": "hire#intro",
    "jobs": [
     "pm"
    ],
@@ -4814,7 +4814,7 @@
   },
   {
    "id": "IMP-P21",
-   "ref": "",
+   "ref": "hire#strengths",
    "jobs": [
     "pm"
    ],
@@ -5038,7 +5038,7 @@
   },
   {
    "id": "IMP-P37",
-   "ref": "ana-ba",
+   "ref": "design#clarify",
    "jobs": [
     "implementation"
    ],
@@ -5094,7 +5094,7 @@
   },
   {
    "id": "IMP-P41",
-   "ref": "",
+   "ref": "support#a-load",
    "jobs": [
     "implementation"
    ],
@@ -5108,7 +5108,7 @@
   },
   {
    "id": "IMP-P42",
-   "ref": "",
+   "ref": "hire#strengths",
    "jobs": [
     "implementation"
    ],
@@ -5122,7 +5122,7 @@
   },
   {
    "id": "IMP-P43",
-   "ref": "ana-case",
+   "ref": "analytics#pr-case",
    "jobs": [
     "implementation"
    ],
@@ -5150,7 +5150,7 @@
   },
   {
    "id": "IMP-P45",
-   "ref": "support#y-stories",
+   "ref": "se#stories",
    "jobs": [
     "implementation"
    ],
@@ -5164,7 +5164,7 @@
   },
   {
    "id": "IMP-P46",
-   "ref": "support#y-stories",
+   "ref": "se#stories",
    "jobs": [
     "implementation"
    ],
@@ -5276,7 +5276,7 @@
   },
   {
    "id": "IMP-P54",
-   "ref": "ana-ba",
+   "ref": "design#clarify",
    "jobs": [
     "implementation"
    ],
@@ -5290,7 +5290,7 @@
   },
   {
    "id": "IMP-P55",
-   "ref": "ana-ba",
+   "ref": "gdb-legacy",
    "jobs": [
     "implementation",
     "bizops"
@@ -5702,7 +5702,7 @@
   },
   {
    "id": "IMP-UA02",
-   "ref": "se#p-story",
+   "ref": "hire#nopower",
    "jobs": [
     "pm"
    ],
@@ -5744,7 +5744,7 @@
   },
   {
    "id": "IMP-UA05",
-   "ref": "ana-case",
+   "ref": "analytics#pr-case",
    "jobs": [
     "pm"
    ],
@@ -5758,7 +5758,7 @@
   },
   {
    "id": "IMP-UA06",
-   "ref": "ana-case",
+   "ref": "analytics#pr-case",
    "jobs": [
     "pm"
    ],
@@ -5800,7 +5800,7 @@
   },
   {
    "id": "IMP-UA09",
-   "ref": "pm-stakeholders",
+   "ref": "hire#lead",
    "jobs": [
     "pm"
    ],
@@ -5870,7 +5870,7 @@
   },
   {
    "id": "IMP-UA14",
-   "ref": "support#y-stories",
+   "ref": "se#stories",
    "jobs": [
     "pm"
    ],
@@ -5912,7 +5912,7 @@
   },
   {
    "id": "IMP-UA17",
-   "ref": "pm-stakeholders",
+   "ref": "hire#lead",
    "jobs": [
     "pm"
    ],
@@ -5926,7 +5926,7 @@
   },
   {
    "id": "IMP-UA18",
-   "ref": "hire#screen",
+   "ref": "hire#intro",
    "jobs": [
     "pm"
    ],
@@ -6248,7 +6248,7 @@
   },
   {
    "id": "IMP-UB20",
-   "ref": "",
+   "ref": "support#a-load",
    "jobs": [
     "implementation"
    ],
@@ -6346,7 +6346,7 @@
   },
   {
    "id": "IMP-UB27",
-   "ref": "se#algo",
+   "ref": "coding#cue",
    "jobs": [
     "implementation"
    ],
@@ -6431,7 +6431,7 @@
   },
   {
    "id": "IMP-UB33",
-   "ref": "",
+   "ref": "se#o2c",
    "jobs": [
     "implementation",
     "bizops"
@@ -6460,7 +6460,7 @@
   },
   {
    "id": "IMP-UB35",
-   "ref": "support#y-stories",
+   "ref": "hire#disagree",
    "jobs": [
     "implementation"
    ],
@@ -6715,7 +6715,7 @@
   },
   {
    "id": "SUP-Q1",
-   "ref": "support#y-stories",
+   "ref": "hire#disagree",
    "jobs": [
     "procure"
    ],
@@ -6729,7 +6729,7 @@
   },
   {
    "id": "SUP-Q2",
-   "ref": "",
+   "ref": "hire#notmyjob",
    "jobs": [
     "procure"
    ],
@@ -6771,7 +6771,7 @@
   },
   {
    "id": "SUP-Q5",
-   "ref": "support#y-stories",
+   "ref": "hire#conflict",
    "jobs": [
     "procure"
    ],
@@ -6785,7 +6785,7 @@
   },
   {
    "id": "SUP-Q6",
-   "ref": "support#y-stories",
+   "ref": "hire#disagree",
    "jobs": [
     "procure"
    ],
@@ -6841,7 +6841,7 @@
   },
   {
    "id": "SUP-Q10",
-   "ref": "hire#screen",
+   "ref": "hire#intro",
    "jobs": [
     "procure"
    ],
@@ -6855,7 +6855,7 @@
   },
   {
    "id": "SUP-Q11",
-   "ref": "hire#screen",
+   "ref": "hire#intro",
    "jobs": [
     "procure"
    ],
@@ -6957,7 +6957,7 @@
   },
   {
    "id": "SUP-Q18",
-   "ref": "support#y-stories",
+   "ref": "se#stories",
    "jobs": [
     "procure"
    ],
@@ -6985,7 +6985,7 @@
   },
   {
    "id": "SUP-Q20",
-   "ref": "hire#screen",
+   "ref": "hire#intro",
    "jobs": [
     "procure",
     "logistics"
@@ -7292,7 +7292,7 @@
   },
   {
    "id": "SUP-Q41",
-   "ref": "hire#screen",
+   "ref": "hire#intro",
    "jobs": [
     "procure",
     "logistics"
@@ -7393,7 +7393,7 @@
   },
   {
    "id": "SUP-Q48",
-   "ref": "pm-stakeholders",
+   "ref": "hire#lead",
    "jobs": [
     "logistics"
    ],
@@ -7482,7 +7482,7 @@
   },
   {
    "id": "SUP-Q54",
-   "ref": "support#y-stories",
+   "ref": "hire#conflict",
    "jobs": [
     "procure",
     "logistics"
@@ -7497,7 +7497,7 @@
   },
   {
    "id": "SUP-Q55",
-   "ref": "",
+   "ref": "hire#datachoice",
    "jobs": [
     "logistics",
     "ie"
@@ -7527,7 +7527,7 @@
   },
   {
    "id": "SUP-Q57",
-   "ref": "support#g-fail",
+   "ref": "hire#strengths",
    "jobs": [
     "logistics"
    ],
@@ -7614,7 +7614,7 @@
   },
   {
    "id": "SUP-Q63",
-   "ref": "",
+   "ref": "hire#split",
    "jobs": [
     "ie"
    ],
@@ -7642,7 +7642,7 @@
   },
   {
    "id": "SUP-Q65",
-   "ref": "hire#screen",
+   "ref": "hire#strengths",
    "jobs": [
     "ie"
    ],
@@ -7754,7 +7754,7 @@
   },
   {
    "id": "SUP-Q75",
-   "ref": "hire#screen",
+   "ref": "hire#intro",
    "jobs": [
     "ie"
    ],
@@ -8429,7 +8429,7 @@
   },
   {
    "id": "SUP-U28",
-   "ref": "ana-case",
+   "ref": "analytics#pr-case",
    "jobs": [
     "logistics"
    ],
@@ -8715,7 +8715,7 @@
   },
   {
    "id": "SUP-U48",
-   "ref": "",
+   "ref": "hire#datachoice",
    "jobs": [
     "ie"
    ],
@@ -8787,7 +8787,7 @@
   },
   {
    "id": "SUP-U53",
-   "ref": "pm-stakeholders",
+   "ref": "hire#lead",
    "jobs": [
     "ie"
    ],
@@ -8862,7 +8862,6 @@
    "ask": "A milestone will slip. How do you tell the leaders?",
    "also": [
     "The main priorities change. How do you keep expectations realistic?",
-    "A teammate does not perform well. What do you do?",
     "How do you lead a team that works in several time zones?"
    ]
   },
@@ -8890,20 +8889,18 @@
     "Design a news feed that recommends posts."
    ]
   },
-  "support#y-stories": {
-   "ask": "Tell me about a difficult situation or a conflict at work, and how you handled it.",
-   "also": [
-    "Tell me about a time you disagreed with your manager.",
-    "Tell me about a challenge that you overcame.",
-    "Tell me about a time you missed a deadline."
-   ]
-  },
   "se#manager": {
    "ask": "Walk me through a project that you led.",
    "also": [
     "Which of your projects was the most complex, and what was your part?",
     "Tell me about an implementation that you led.",
-    "Which problems have you solved at work, and why that way?"
+    "Which problems have you solved at work, and why that way?",
+    "Tell me about a system you built.",
+    "How was your last program designed, and why that way?",
+    "What was your hardest technical project, and which decisions were yours?",
+    "Go deep into one technical project that you did.",
+    "Walk me through a project you are proud of.",
+    "Tell me about a time you used a lot of data to solve a problem."
    ]
   },
   "dcc-proc": {
@@ -8981,7 +8978,6 @@
   "se#p-story": {
    "ask": "Tell me about a decision that you made without all the information.",
    "also": [
-    "Tell me about a time you worked with people from other teams.",
     "Tell me about a time when the plan changed in the middle of a project.",
     "Tell me about working with someone whose goal was different from yours."
    ]
@@ -9008,14 +9004,6 @@
     "Which KPIs matter most for a planner?",
     "What does a planner do, from start to end?",
     "A supplier phones: no deliveries for three months. What do you tell them?"
-   ]
-  },
-  "hire#screen": {
-   "ask": "Walk me through your background, and tell me why you're looking.",
-   "also": [
-    "Walk me through your resume.",
-    "Why should we hire you?",
-    "This job means a lot of travel. Are you ready for that?"
    ]
   },
   "pm-delivery": {
@@ -9130,14 +9118,6 @@
     "Which method do you use to find security threats in a design?"
    ]
   },
-  "design#ownproject": {
-   "ask": "Tell me about a system you built.",
-   "also": [
-    "How was your last program designed, and why that way?",
-    "What was your hardest technical project, and which decisions were yours?",
-    "Go deep into one technical project that you did."
-   ]
-  },
   "psk-advise": {
    "ask": "A customer asks for more than the contract covers. What do you do?",
    "also": [
@@ -9162,27 +9142,17 @@
     "Explain linear regression."
    ]
   },
-  "ana-case": {
-   "ask": "Here is a business case. How do you work through it?",
-   "also": [
-    "Should a bank launch a new credit card?",
-    "A product fails in a hard market. How would you launch it again?",
-    "A new product starts in six months. Estimate its sales in the first year."
-   ]
-  },
   "analytics#ba-process": {
    "ask": "How do you improve a process, and how do you find where it loses time?",
-   "also": [
-    "Tell me about a process that you made faster or better.",
-    "Tell me about a time technology helped you make a process better.",
-    "Tell me about waste that you found in the middle of a project."
-   ]
+   "also": []
   },
   "dcc-power": {
    "ask": "Walk me through how power gets from the utility to a server.",
    "also": [
     "Walk me through the electrical chain.",
-    "How much power does this rack need?"
+    "How much power does this rack need?",
+    "What do N+1 and 2N mean, and why do they matter to a program manager?",
+    "Why do data centers need redundancy?"
    ]
   },
   "support#y-resume": {
@@ -9193,11 +9163,12 @@
     "Something technical failed. How did you find the cause?"
    ]
   },
-  "ana-ba": {
-   "ask": "How do you gather requirements? Give an example.",
+  "design#clarify": {
+   "ask": "How do you gather requirements from a customer, and what do you ask first?",
    "also": [
-    "The requirements are unclear. What do you do?",
-    "How do you find the gaps between the old system and the new one?"
+    "What do you do when a client's requirements are vague?",
+    "How do you find out what technical and non-technical people need?",
+    "You have five minutes with the customer's operations lead. What do you ask?"
    ]
   },
   "dcc-cooling": {
@@ -9211,6 +9182,7 @@
   "gdb-legacy": {
    "ask": "How would you approach moving a client's data off a legacy system?",
    "also": [
+    "How do you find the gaps between the old system and the new one?",
     "How do you map, clean, check and move a customer's data?",
     "Have you worked on a data migration?"
    ]
@@ -9241,7 +9213,12 @@
    "ask": "Tell me about a time you had to tell a customer something they did not want to hear.",
    "also": [
     "Tell me about a problem a client had. What did you do?",
-    "You can't give the customer a good outcome. What do you tell them?"
+    "You can't give the customer a good outcome. What do you tell them?",
+    "Tell me about a difficult situation at work, and how you handled it.",
+    "Tell me about a challenge that you overcame.",
+    "Tell me about a time you missed a deadline.",
+    "Tell me about a time you found an error in data that other people relied on.",
+    "Tell me about a time the data misled you."
    ]
   },
   "ana-excel": {
@@ -9282,7 +9259,10 @@
    "ask": "Tell me about yourself.",
    "also": [
     "Introduce yourself to the group in five minutes.",
-    "Introduce yourself and your projects, and tell us how you understand this job."
+    "Introduce yourself and your projects, and tell us how you understand this job.",
+    "Walk me through your background, and tell me why you're looking.",
+    "Walk me through your resume.",
+    "This job means a lot of travel. Are you ready for that?"
    ]
   },
   "incident#adv-trade": {
@@ -9310,12 +9290,6 @@
    "also": [
     "Take an online coding test that is mostly SQL.",
     "Write SQL queries in an online test, then solve a case."
-   ]
-  },
-  "pm-datacenter": {
-   "ask": "What do N+1 and 2N mean, and why do they matter to a program manager?",
-   "also": [
-    "Why do data centers need redundancy?"
    ]
   },
   "psk-tools": {
@@ -9346,12 +9320,6 @@
     "How do you feel about nights, weekends and overtime?"
    ]
   },
-  "ana-behav": {
-   "ask": "Tell me about a time you found an error in data that other people relied on.",
-   "also": [
-    "Tell me about a time the data misled you."
-   ]
-  },
   "ana-pay": {
    "ask": "What happens when a customer pays a store by card, and who earns money from it?",
    "also": [
@@ -9373,7 +9341,11 @@
   "bi#case": {
    "ask": "Charging sessions fell 15% last week. How would you find out why?",
    "also": [
-    "Customers send back one product very often. Use metrics to find out why."
+    "Customers send back one product very often. Use metrics to find out why.",
+    "Here is a business case. How do you work through it?",
+    "Should a bank launch a new credit card?",
+    "A product fails in a hard market. How would you launch it again?",
+    "A new product starts in six months. Estimate its sales in the first year."
    ]
   },
   "bi#dashboard": {
@@ -9386,12 +9358,6 @@
    "ask": "Explain slowly changing dimensions.",
    "also": [
     "How do you change a product's price without changing the old sales records?"
-   ]
-  },
-  "bi#walkthrough": {
-   "ask": "Walk me through a project you are proud of.",
-   "also": [
-    "Tell me about a time you used a lot of data to solve a problem."
    ]
   },
   "dataeng#kafka": {
@@ -9527,7 +9493,7 @@
     "An import contains the same customer several times. What do you do?"
    ]
   },
-  "se#algo": {
+  "coding#cue": {
    "ask": "You get a problem that you have never seen. Talk me through your first minutes.",
    "also": [
     "Write pseudo code, and solve a few logic questions."
@@ -9589,9 +9555,7 @@
   },
   "support#g-fail": {
    "ask": "What is your greatest weakness, and what do you do about it?",
-   "also": [
-    "What are your strengths and weaknesses?"
-   ]
+   "also": []
   },
   "support#p-plain": {
    "ask": "Explain something technical, such as DNS, to someone who is not technical.",
@@ -9610,142 +9574,116 @@
    "also": [
     "Which of our products do you like best, and how would you make it better?"
    ]
+  },
+  "hire#standard": {
+   "ask": "Tell me about a time you raised the standard of your team's work.",
+   "also": [
+    "Tell me about raising the standards of a group under a tight deadline.",
+    "Tell me about a team that worked better after you gave it a new method or routine.",
+    "What makes a very senior engineer great?"
+   ]
+  },
+  "hire#notmyjob": {
+   "ask": "Tell me about a problem that was not your job, and that you took on anyway.",
+   "also": [
+    "Tell me about something that you started without being asked.",
+    "Tell me about important work without an owner that you took over.",
+    "What did you do to make your workplace better?"
+   ]
+  },
+  "hire#lead": {
+   "ask": "How would you describe your leadership style?",
+   "also": [
+    "How do you lead people?",
+    "Tell me about a team that you led well.",
+    "How do you keep your best people motivated?",
+    "You run several programs. How deep do you go into the technology of each?"
+   ]
+  },
+  "hire#lowperf": {
+   "ask": "Tell me about someone on your team who was not doing well. What did you do?",
+   "also": [
+    "How do you manage someone who performs badly?",
+    "Did you ever have to let someone go?",
+    "Tell me about a colleague who needed help to get back on track.",
+    "How do you get your team to do better work?"
+   ]
+  },
+  "hire#conflict": {
+   "ask": "Tell me about a conflict with a coworker. How did it end?",
+   "also": [
+    "How do you handle conflict at work?",
+    "How do you deal with a difficult stakeholder?",
+    "You and a stakeholder did not agree. What happened?",
+    "Tell me about a time you clashed with the engineers.",
+    "Tell me about a conflict that never got solved."
+   ]
+  },
+  "hire#nopower": {
+   "ask": "Tell me about a time you needed help from people who did not report to you.",
+   "also": [
+    "You need help from another team, and they refuse. What do you do?",
+    "How do you get people from different teams to work together?",
+    "You made an unpopular decision. How did you win people over?",
+    "Tell me about a big result you got without any authority."
+   ]
+  },
+  "hire#faster": {
+   "ask": "Tell me about a process that you made faster or better.",
+   "also": [
+    "Tell me about a time you found waste in a project and fixed it.",
+    "Tell me about a time technology helped you make a process better.",
+    "Tell me about a rule that was wrong, but not worth the work to change."
+   ]
+  },
+  "hire#datachoice": {
+   "ask": "Tell me about a decision that you made with data.",
+   "also": [
+    "Tell me about a time you used a lot of data to solve a problem.",
+    "When did data help you decide something?",
+    "Which equation did you use in your work, and how did you get to it?"
+   ]
+  },
+  "hire#disagree": {
+   "ask": "Tell me about a time you disagreed with your manager.",
+   "also": [
+    "How do you deal with a conflict with your manager?",
+    "Management decided something that you thought was wrong. What did you do?",
+    "Tell me about a time you changed somebody's mind.",
+    "Tell me about a time you convinced your leaders to do something they did not want."
+   ]
+  },
+  "analytics#arima": {
+   "ask": "When would you use ARIMA, and when a model such as a random forest?",
+   "also": [
+    "What is an ARIMA model, and when would you use one?"
+   ]
+  },
+  "hire#strengths": {
+   "ask": "What are your strengths, and why should we hire you?",
+   "also": [
+    "What are your strengths and weaknesses?",
+    "What score would your manager give you, and why?",
+    "How would your teammates describe you?",
+    "What does your ideal team look like?",
+    "In your last job, how was your work measured?"
+   ]
+  },
+  "support#a-load": {
+   "ask": "How many customers or projects did you look after at once, and how large were they?"
+  },
+  "se#o2c": {
+   "ask": "Walk me through the order to cash process."
+  },
+  "hire#split": {
+   "ask": "Your team has many tasks. How would you split them up?",
+   "also": [
+    "Tell me about a time you handed work to other people.",
+    "How do you share the work with other people on one project?"
+   ]
   }
  },
  "missing": [
-  {
-   "ask": "Tell me about a process that you made faster or better.",
-   "rows": [
-    "TPM-65",
-    "TPM-U43",
-    "CTL-C30",
-    "IMP-P02"
-   ],
-   "jobs": [
-    "pm",
-    "controls"
-   ],
-   "why": "analytics#ba-process shows how to find the slow step and prove a gain, but no part tells it as your own story: the old way, what you changed, who had to agree, and the number before and after. The rows are matched to analytics#ba-process until a part exists."
-  },
-  {
-   "ask": "Tell me about a time you disagreed with your manager.",
-   "rows": [
-    "TPM-105",
-    "CTL-C66",
-    "SUP-Q1",
-    "SUP-Q6",
-    "IMP-UB35"
-   ],
-   "jobs": [
-    "pm",
-    "controls",
-    "procure",
-    "implementation"
-   ],
-   "why": "support#y-stories has one short follow-up on a conflict, but its 30-second answer is about bad news on a late date. Needed as its own question: the risk you saw, your evidence, their best reason, the decision, and how you helped it work. The rows are matched to support#y-stories until a part exists."
-  },
-  {
-   "ask": "How would you describe your leadership style?",
-   "rows": [
-    "CTL-C82",
-    "CTL-C83",
-    "IMP-UA09",
-    "IMP-UA17",
-    "SUP-Q48"
-   ],
-   "jobs": [
-    "pm",
-    "logistics"
-   ],
-   "why": "pm-stakeholders has one paragraph on it, deep in the text. No part has it as its own question with a 30-second answer. The rows are matched to pm-stakeholders until a part exists."
-  },
-  {
-   "ask": "Tell me about a decision that you made with data.",
-   "rows": [
-    "TPM-96",
-    "SUP-Q55"
-   ],
-   "jobs": [
-    "pm",
-    "logistics",
-    "ie"
-   ],
-   "why": "dcc-interview only names the theme. No part shows the story: the question, the data you used, what it showed, the decision and the result."
-  },
-  {
-   "ask": "Tell me about something you did that was not your job.",
-   "rows": [
-    "SUP-Q2",
-    "TPM-39"
-   ],
-   "jobs": [
-    "procure",
-    "pm"
-   ],
-   "why": "No part has this story. Needed: what nobody owned, why you stepped in, what you did, and who took it over later."
-  },
-  {
-   "ask": "Tell me about a time you raised the standard of your team's work.",
-   "rows": [
-    "TPM-38",
-    "TPM-69"
-   ],
-   "jobs": [
-    "pm"
-   ],
-   "why": "sup-dep-lp only links the principle on high standards to stories about deployments. No part tells how a team took on a higher standard: what was not good enough, the new rule, who had to agree, and what changed."
-  },
-  {
-   "ask": "How many customers or projects did you run at once, and how much revenue?",
-   "rows": [
-    "IMP-P41",
-    "IMP-UB20"
-   ],
-   "jobs": [
-    "implementation"
-   ],
-   "why": "No part helps to answer with your own numbers: how many at once, their size, your part in them, and what to say when the number is small."
-  },
-  {
-   "ask": "In your last job, how was your work measured?",
-   "rows": [
-    "IMP-P42"
-   ],
-   "jobs": [
-    "implementation"
-   ],
-   "why": "No part says which measures to name, such as days to go-live, projects on time or happy customers, and how to give your own result."
-  },
-  {
-   "ask": "How would your teammates describe you?",
-   "rows": [
-    "IMP-P21"
-   ],
-   "jobs": [
-    "pm"
-   ],
-   "why": "No part answers it. support#p-why has only the other half: what your last manager would tell you to work on."
-  },
-  {
-   "ask": "Your team has many tasks. How would you split them up?",
-   "rows": [
-    "SUP-Q63"
-   ],
-   "jobs": [
-    "ie"
-   ],
-   "why": "pm-planning has only one line on a RACI chart, for programs. No part says how to share out work in a small team or a group interview: by strength, by what depends on what, and with one owner for each task."
-  },
-  {
-   "ask": "You moved between programs. How did you adjust how deep you went into the technology?",
-   "rows": [
-    "TPM-40"
-   ],
-   "jobs": [
-    "pm"
-   ],
-   "why": "No part says how a program manager decides how deep to go, and how to learn enough of a new field in the first weeks."
-  },
   {
    "ask": "How do you work beside a large consulting firm on the same implementation?",
    "rows": [
@@ -9765,17 +9703,6 @@
     "implementation"
    ],
    "why": "No part explains approval chains in a purchasing system: conditions, priority, limits and exceptions. One report without a date, on one product."
-  },
-  {
-   "ask": "Walk me through order to cash.",
-   "rows": [
-    "IMP-UB33"
-   ],
-   "jobs": [
-    "implementation",
-    "bizops"
-   ],
-   "why": "sol-products lists four SAP documents, deep in a text about several products. No part walks through all the steps: order, credit check, delivery, invoice, payment, and what goes wrong at each."
   },
   {
    "ask": "How do cap rates for hotels compare with cap rates for apartments?",
@@ -9807,26 +9734,6 @@
     "logistics"
    ],
    "why": "dcc-mrp only names old stock as a measure. No part weighs a sale today against the cost and the risk of keeping it."
-  },
-  {
-   "ask": "What is an ARIMA model, and when would you use one?",
-   "rows": [
-    "CTL-O03"
-   ],
-   "jobs": [
-    "dc-capacity"
-   ],
-   "why": "dcc-demand stops at smoothing and regression. No part explains a forecast from the past values and errors of one series. One old report."
-  },
-  {
-   "ask": "Which equation did you use in your work, and how did you get to it?",
-   "rows": [
-    "SUP-U48"
-   ],
-   "jobs": [
-    "ie"
-   ],
-   "why": "No part prepares for it: pick one formula that you used, name each part, say where it comes from and when it stops being true. One report without a date."
   }
  ],
  "dupes": [
@@ -9840,7 +9747,7 @@
   {
    "refs": [
     "hire#intro",
-    "se#recruiter"
+    "hire#intro"
    ],
    "why": "Both answer: Tell me about yourself."
   },
@@ -9854,27 +9761,27 @@
   {
    "refs": [
     "hire#intro",
-    "hire#screen"
+    "hire#intro"
    ],
    "why": "Both walk through your background in about a minute."
   },
   {
    "refs": [
     "hire#manager",
-    "se#why"
+    "hire#manager"
    ],
    "why": "Both answer why you want this job and this company."
   },
   {
    "refs": [
     "se#manager",
-    "bi#walkthrough"
+    "se#manager"
    ],
    "why": "Both answer: Walk me through a project."
   },
   {
    "refs": [
-    "support#y-stories",
+    "se#stories",
     "se#stories"
    ],
    "why": "Both hold the story about bad news that you had to give."
@@ -9896,7 +9803,7 @@
   {
    "refs": [
     "support#u-angry",
-    "se#upset"
+    "support#u-angry"
    ],
    "why": "Both calm an angry customer: listen, say the damage back, name the next step and a time."
   },
@@ -9910,7 +9817,7 @@
   {
    "refs": [
     "se#discovery",
-    "sol-disc"
+    "se#discovery"
    ],
    "why": "Both teach how to run a first call with a new customer."
   },
@@ -9931,14 +9838,14 @@
   {
    "refs": [
     "bi#dashboard",
-    "ae-dash"
+    "bi#dashboard"
    ],
    "why": "Both ask what you would change in a dashboard, and check it in the same order."
   },
   {
    "refs": [
     "bi#case",
-    "analytics#pr-drop"
+    "bi#case"
    ],
    "why": "Both ask why a number fell, and split it the same way."
   },
@@ -9986,7 +9893,7 @@
   },
   {
    "refs": [
-    "pm-datacenter",
+    "dcc-power",
     "dcc-power"
    ],
    "why": "Both explain N+1, 2N and the way of the power to the rack."

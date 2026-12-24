@@ -1,11 +1,11 @@
 flowchart TD
-  accTitle: An agent for insurance claims
-  accDescr: A small model routes each claim: fixed steps, the agent, or a person for possible fraud. Code checks the draft, and a person approves every payment.
-  c([New claim]) --> r{{Small model: which route?}}
+  accTitle: An agent for orders and returns
+  accDescr: A small model routes each message: fixed steps, the agent, or a person for possible fraud. The tools check the rules, and a person approves the refund.
+  c([New message]) --> r{{Small model: which route?}}
   r -->|simple| f[Fixed steps]
-  r -->|complex| a[Agent drafts a decision]
+  r -->|cases differ| a[Agent prepares a return]
   r -->|fraud?| h[A person looks]
-  f --> j[Code checks the JSON]
-  a --> j
+  f --> s[Answer with the order status]:::good
+  a --> j[The tool checks the rules]
   j --> p[A person approves]:::key
-  p --> y[Payment]:::good
+  p --> y[Refund]:::good

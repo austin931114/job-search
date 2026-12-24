@@ -1,0 +1,14 @@
+sequenceDiagram
+  accTitle: A closure keeps the variable
+  accDescr: Your code calls the outer function, which makes a counter with a private count and returns it. The outer function is over, but the count stays. Each call of the counter changes the same count: 1, then 2.
+  participant Y as Your code
+  participant O as Outer function
+  participant C as Counter
+  Y->>O: Call
+  O->>C: Make it: count 0
+  O-->>Y: The counter
+  Note over O,C: Outer is over, count stays
+  Y->>C: Call
+  C-->>Y: 1
+  Y->>C: Call again
+  C-->>Y: 2

@@ -9,7 +9,7 @@
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
 **Evidence strength:** Weak: Evio publishes no interview steps and no candidate report exists for Evio Pharmacy Solutions (the Glassdoor page named "EVIO" belongs to another company); the round notes rest on this posting, Evio's other 2026 engineering postings and one prep-site snapshot from another health insurer.
 **Process in one line:** application review (AI-assisted tools, with people involved), then a recruiter or HR call by phone or video, then technical rounds on SQL, Python and AWS data design [inferred from JD]; the number of rounds, any test and the time to offer are not reported, and the posting gives no deadline.
-**Study first:** [Data pipelines: load, schedule, repair](../../site/subject.html?id=pipes), [SQL](../../site/subject.html?id=sql), [Warehouses: speed and cost](../../site/subject.html?id=warehouse)
+**Study first:** [Data pipelines: load, schedule, repair](../../site/subject.html?id=pipes), [SQL](../../site/subject.html?id=sql), [Warehouses and Snowflake: speed, cost and sharing](../../site/subject.html?id=warehouse)
 **Biggest risk:** the form asked for continuous, exclusive AWS use over multiple years, and your CV shows most of your cloud work on Azure, with Glue, Step Functions and MWAA not in it (report 186).
 
 ## The 15-minute version (More important)
@@ -114,22 +114,22 @@ In order of importance:
 - More important: [Data pipelines: load, schedule, repair](../../site/subject.html?id=pipes) `pipes`: daily claims loads that can run twice without harm; MWAA is Airflow.
 - More important: [SQL](../../site/subject.html?id=sql) `sql` and [SQL follow-ups: broken queries, speed and self joins](../../site/subject.html?id=sql-more) `sql-more`: advanced SQL with window functions, and totals you can check.
 - More important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`: Python is the main language of the posting, so a live task on messy data is possible; no reports either way.
-- More important: [Warehouses: speed and cost](../../site/subject.html?id=warehouse) `warehouse`: Redshift speed and cost; its deeper texts cover Glue and Redshift on AWS.
+- More important: [Warehouses and Snowflake: speed, cost and sharing](../../site/subject.html?id=warehouse) `warehouse`: Redshift speed and cost; its deeper texts cover Glue and Redshift on AWS.
 - More important: [Spark and Kafka](../../site/subject.html?id=stream) `stream`: Glue runs Spark; Kinesis is named.
 - More important: [Queues, events and workflows](../../site/subject.html?id=messages) `messages`, [Lambda](../../site/subject.html?id=lambda) `lambda` and [Ship a Lambda function: packages, versions and limits](../../site/subject.html?id=lambda-ship) `lambda-ship`: Step Functions and serverless functions.
 - More important: [Healthcare data and privacy rules](../../site/subject.html?id=health) `health`: HIPAA, PHI, HL7, and a short note on 837 and NCPDP claims.
 - More important: [Permissions: IAM, credentials and secrets](../../site/subject.html?id=iam) `iam`: access control and data protection.
-- More important: [Data quality](../../site/subject.html?id=quality) `quality` and [Data modeling](../../site/subject.html?id=model) `model`: checks on each load; members, claims and slowly changing provider data.
-- More important: [How to answer a design question](../../site/subject.html?id=design-how) `design-how`, [Pushback, changes and proof](../../site/subject.html?id=design-defend) `design-defend` and [Why this, and what happens when it breaks?](../../site/subject.html?id=design-ask) `design-ask`: an AWS data design round is likely [inferred from JD].
+- More important: [Data quality and event tracking](../../site/subject.html?id=quality) `quality` and [Data modeling](../../site/subject.html?id=model) `model`: checks on each load; members, claims and slowly changing provider data.
+- More important: [How to answer a design question](../../site/subject.html?id=design-how) `design-how` and [Defend a design: why this, what if it breaks, what if it changes](../../site/subject.html?id=design-defend) `design-defend`: an AWS data design round is likely [inferred from JD].
 - More important: [Azure operations](../../site/subject.html?id=azure) `azure` and [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: say your Azure work in AWS terms, honestly.
 - More important: [Terraform](../../site/subject.html?id=terraform) `terraform` and [Pipelines: build, test, release](../../site/subject.html?id=pipeline) `pipeline`: infrastructure as code and CI/CD are named.
-- More important: [Walk me through your project](../../site/subject.html?id=project) `project` and [The hiring manager screen](../../site/subject.html?id=hire-manager) `hire-manager`.
+- More important: [Walk me through your project](../../site/subject.html?id=project) `project` and [Why this job, why them, and why you?](../../site/subject.html?id=why) `why`.
 - More important: [Healthcare: who pays whom, health data and the 2027 deadlines](../../site/subject.html?id=ind-health) `ind-health`: claims data is required; how a claim moves from provider to payer, and what one claim line holds.
 - More important: [Medicare claims, drug claims and payment checks](../../site/subject.html?id=hc-payment) `hc-payment`: claims data is required: NDC codes, paid against reversed pharmacy claims, real-time adjudication, PBMs and rebates.
 - More important: [Slow queries, plans and indexes](../../site/subject.html?id=db-slow) `db-slow` and [Queues, retries, limits and caches](../../site/subject.html?id=design-blocks) `design-blocks`: tuning, caching and batching are named.
 - More important: [CloudWatch, X-Ray and CloudTrail](../../site/subject.html?id=watch) `watch` and [API Gateway](../../site/subject.html?id=apigw) `apigw`: monitoring, and the API layer the posting names.
 - Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle` and [Online tests](../../site/subject.html?id=tests) `tests`: no reports either way, and the posting names no test.
-- Less important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`, [Why this job, and why them?](../../site/subject.html?id=why) `why`, [Your questions to them](../../site/subject.html?id=questions) `questions`.
+- Less important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories` and [Your questions at the end, and the follow-up](../../site/subject.html?id=questions) `questions`.
 - Less important: [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay`: the recruiter call may cover pay; name a figure inside the posted range.
 - Less important: [AI and software engineer interviews, and the rules on AI tools](../../site/subject.html?id=rounds-ai) `rounds-ai`: how software engineer loops run elsewhere, since no Evio report exists.
 - Can skip: none. No source shows a round that leaves a topic out.

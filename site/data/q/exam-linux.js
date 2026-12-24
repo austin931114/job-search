@@ -197,30 +197,6 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "from": ["exam-course-2026-12-23:xlin-08"]
   },
   {
-    "id": "xlin-09",
-    "t": "scripts",
-    "topics": ["scripts", "linux"],
-    "roles": ["support", "devops"],
-    "imp": { "support": "more", "devops": "more" },
-    "q": "A script runs `pg_dump shop | gzip > shop.gz` and then checks `$?`. The dump failed last night, but the script reported success. Which line at the top of the script helps?",
-    "o": [
-      "`set -u`, so that empty names are refused",
-      "`set -e`, so that the script stops at an error",
-      "`set -x`, so that each command is shown",
-      "`set -o pipefail`, so that any failed part counts"
-    ],
-    "a": [3],
-    "e": "Without it, a pipeline returns the exit code of its last command, and `gzip` worked. With `pipefail`, the dump's error comes through. The best test of a backup is still to restore it.",
-    "w": [
-      "It stops at variables that were never set. That isn't the problem here.",
-      "On its own it doesn't help: the pipeline counts as a success, because `gzip` worked.",
-      "You would see the commands, but `$?` stays 0.",
-      ""
-    ],
-    "s": "https://www.gnu.org/software/bash/manual/html_node/Pipelines.html",
-    "from": ["exam-course-2026-12-23:xlin-09"]
-  },
-  {
     "id": "xlin-10",
     "t": "linux",
     "topics": ["linux", "networking"],

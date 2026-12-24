@@ -116,11 +116,10 @@
         { q: "Count the people who checked out a book on a day someone else returned one.",
           a: "`EXISTS` on the same loans table: a return on the same day by a different user. Count distinct users: 2 on the example (tested). `EXISTS` cannot count a person twice when several people returned books that day." },
         { q: "Show each person's level under the CEO.",
-          a: "The recursive CTE carries `depth + 1` from each manager to their reports." }
-      ],
+          a: "The recursive CTE carries `depth + 1` from each manager to their reports." }, { q: "How do you show everybody under one manager, at every level?", a: "With a recursive CTE. I start with the manager, then add the people who report to anybody already in the list, and repeat until nobody new comes. I add a depth limit, because a wrong row can make two people each other's manager." }],
       q: "From one employees table with id, name and manager id, list every employee with their manager's name.",
       a: "I use the table twice with two aliases: e for the employee and m for the manager, joined on m dot id equals e dot manager id. It has to be a LEFT JOIN. The top boss has no manager, so their manager id is NULL, and an inner join would drop them: on my sample of five people, the inner join returned 4 rows and the left join 5. I would show the boss's manager as NULL, or as a word like none with COALESCE if they want text. The usual follow-up is who earns more than their manager. That one is an inner join, because the boss has nobody to compare with, plus a filter on the two salaries. If they ask for the whole chain up to the top, I use a recursive CTE: start from the person with no manager, then keep joining the people whose manager is in the step before, with a depth limit in case the data has a loop.",
-      short: "I join the table to itself with two aliases, e for the employee and m for the manager, matching m's id to e's manager id. It must be a `LEFT JOIN`: the top boss has no manager, and an inner join drops them, 4 rows instead of 5 on my sample. For who earns more than their manager, an inner join is right; for the whole chain, a recursive CTE with a depth limit.",
+      short: "I join the table to itself with two names: e for the employee and m for the manager. It must be a left join, because the top boss has no manager, and an inner join would drop them. If you ask who earns more than their manager, an inner join is right. For the whole chain up to the boss, I'd use a recursive CTE.",
       points: ["**Two aliases.** The employee as e, the manager as m, joined on m's id equals e's manager id.", "**`LEFT JOIN`.** The top boss has a NULL manager id, and an inner join drops them.", "**The boss row.** The boss's manager shows as NULL, or as a word like none with `COALESCE`.", "**Earns more than manager.** An inner join this time, plus a filter on the two salaries.", "**The whole chain.** A recursive CTE from the person with no manager, with a depth limit for loops."],
       basis: "know",
       s: "c-visa p-aced-meta pg-with",
@@ -500,7 +499,7 @@
         [
           "**Idempotent** means that running it twice has the same result as running it once. Replacing a whole day does that; appending does not.",
           "`json.loads` raises `JSONDecodeError`, a subclass of `ValueError`. [[py-json]] With pandas, `json_normalize` flattens nested records, joining names with a dot by default. [[pd-jsonnorm]]",
-          "In a warehouse, the same idea is a MERGE on the key, or deleting and inserting the day in one transaction; see The latest row per key, and a cheap upsert."
+          "In a warehouse, the same idea is a MERGE on the key, or deleting and inserting the day in one transaction; see An idempotent daily load, backfills and late data."
         ]
       ],
       breaks: [
@@ -656,7 +655,9 @@
           "**The status codes.** 429 means too many requests, and the server may send `Retry-After`. [[rfc6585]] `Retry-After` is either a number of seconds or a date. [[mdn-retry]]",
           "**Backoff and jitter.** Wait longer after each failure, add randomness so clients do not retry in step, cap the wait, and limit the tries, because retries can make an overload worse. [[aws-backoff]]",
           "**With the standard library.** `urllib`'s `HTTPError` carries the status `code`, the `reason` and the response `headers`. [[py-urlerr]]"
-        ]
+        ],
+        "Catch `HTTPError` before `URLError`, because it is a kind of URLError. In the wrong order, a 429 looks like a network error, and you never read `e.code` and `Retry-After`. [[py-urlerr]]",
+        "**The `requests` library has its own errors.** Catch `requests.ConnectionError` and `requests.Timeout`, or one broken connection stops the program."
       ],
       breaks: [
         "**Retrying every error.** A 400 or a 404 will fail the same way every time.",
@@ -765,7 +766,10 @@
             "    .sort('job')",
             "    .show())"
           ].join("\n"),
-          note: "pandas gave analyst 2 rows, 2 known and an average of 3.0, and engineer 3 rows, 2 known and 5.0, because the mean skips the missing value (tested). PySpark is not installed here. Its docs show `agg` taking aggregate columns [[spark-agg]], `count` of a column skipping nulls while `count(expr('*'))` counts every row [[spark-count]], and `avg` skipping a null [[spark-avg]], so it should print the same numbers, in columns named `count(1)`, `count(years)` and `avg(years)`." }
+          note: "pandas gave analyst 2 rows, 2 known and an average of 3.0, and engineer 3 rows, 2 known and 5.0, because the mean skips the missing value (tested). PySpark is not installed here. Its docs show `agg` taking aggregate columns [[spark-agg]], `count` of a column skipping nulls while `count(expr('*'))` counts every row [[spark-count]], and `avg` skipping a null [[spark-avg]], so it should print the same numbers, in columns named `count(1)`, `count(years)` and `avg(years)`." },
+        "**Missing values.** `NaN == NaN` is False, so use `isna()`. After a left merge, a column of whole numbers with gaps turns into float64. Use the type `Int64` to keep it.",
+        "**Two small options.** `how='left_anti'` (pandas 3.0 and later) returns the rows with no match. `drop_duplicates(keep=False)` drops every row that has a repeat.",
+        "**Something for each row?** Operations on a whole column first, then `apply`, and a loop with `iterrows` last: it is slow, and a row does not keep the types of its columns."
       ],
       breaks: [
         "**Merging first and checking never.** The total grows and nobody notices.",

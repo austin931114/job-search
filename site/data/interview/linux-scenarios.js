@@ -24,7 +24,10 @@
         { do: "Try from another network, for example a phone hotspot.", cmd: "nc -zv HOST 22", tells: "First allow the address of the hotspot in the security group. If it works there, your company firewall blocks port 22. [[ec2-connecting u-nc2]]" },
         { do: "Does a firewall on the server drop the packets?", tells: "Look through Session Manager. A `DROP` rule gives a timeout. [[kc-sshconn m-iptables]]" }
       ],
-      fix: "Mostly: allow your current address in the security group. Or use Session Manager, which needs no open port. [[ssm-sm]]" },
+      cause: "Most often, the security group still allows an old address of yours, not the one you have today.",
+      proof: "The rule for port 22 names another address than the one you have now. And SSH gets no answer at all, so something on the way drops the packets.",
+      fix: "Mostly: allow your current address in the security group. Or use Session Manager, which needs no open port. [[ssm-sm]]",
+      tell: "Your server runs fine. Its firewall only lets in the address you had before, and yours has changed. Please allow the new one in the security group, then try again." },
 
     { id: "sc-refused", group: "access", imp: "more", title: "SSH says \"Connection refused\"",
       says: "It worked yesterday. Today SSH answers at once with: Connection refused.",
@@ -36,7 +39,10 @@
         { do: "On which port does it listen?", cmd: "sudo ss -tlnp | grep -E \":22|ssh\"", tells: "No line: nothing listens on port 22. Another port than 22: somebody changed the settings. [[m-ss]]" },
         { do: "Does a local firewall refuse the connection?", cmd: "sudo iptables -L -n -v", tells: "Look for a rule that rejects port 22. With other tools: `sudo firewall-cmd --list-all`, or `sudo ufw status` on Ubuntu. [[m-iptables x-fwcmd u-ufw]]" }
       ],
-      fix: "Correct the settings, start the service, and test a second login before you close the first one." },
+      cause: "The server answers, but SSH isn't running on it, often because of a mistake in its settings.",
+      proof: "`systemctl status sshd` shows failed or stopped, `sudo sshd -t` names the wrong line, and `ss -tlnp` has no line for port 22.",
+      fix: "Correct the settings, start the service, and test a second login before you close the first one.",
+      tell: "Your server is up, and the network is fine. Only the login service didn't start, because of a mistake in its settings. We go in through Session Manager, correct that line and start it again." },
 
     { id: "sc-pubkey", group: "access", imp: "more", title: "SSH says \"Permission denied (publickey)\"",
       says: "I have the right IP address and the key file, but the server does not let me in.",
@@ -47,7 +53,10 @@
         { do: "Get in another way and check the rights on the server.", cmd: "sudo ls -ld /home/ec2-user /home/ec2-user/.ssh /home/ec2-user/.ssh/authorized_keys", tells: "700, 700 and 600 are safe. The login user must own all three, and nobody else may write to them. In Session Manager you are `ssm-user`, so write the full path, not `~`. [[ec2-connecting m-sshd ssm-prereq]]" },
         { do: "Do the two halves of the key belong together?", cmd: "ssh-keygen -y -f key.pem", tells: "The result must be in `authorized_keys` on the server. [[t-keygen]]" }
       ],
-      fix: "Correct the user name or the rights. If the public key is missing, add it through Session Manager. [[ssm-sm]]" },
+      cause: "The server doesn't accept this key for this user name. Most often the name is wrong, or the public key isn't on the server.",
+      proof: "`ssh -v` shows which key your computer offers and that the server says no. The line from `ssh-keygen -y -f key.pem` must stand in `authorized_keys`.",
+      fix: "Correct the user name or the rights. If the public key is missing, add it through Session Manager. [[ssm-sm]]",
+      tell: "The connection works, but the server doesn't accept this key for this name. On Amazon Linux the name is `ec2-user`, on Ubuntu it's `ubuntu`. Please try that first. If it still says no, we add your key again through Session Manager." },
 
     { id: "sc-ssm", group: "access", imp: "more", title: "Session Manager does not show the instance",
       says: "The instance is running, but I can't choose it in Session Manager.",
@@ -58,7 +67,10 @@
         { do: "What does the system log say?", tells: "Search for `SSM Agent unable to acquire credentials`. If the line ends with `send request failed`, the agent can't reach the service: check port 443 and the endpoints. If not, check the role and its policy. [[ssm-trouble kc-ssmnot]]" },
         { do: "Is the disk or the memory full?", cmd: "df -h; free -h", tells: "A full server can stop the agent from reporting. [[ssm-trouble]]" }
       ],
-      fix: "Add the role or the network way, then restart the agent. AWS also has the runbook `AWSSupport-TroubleshootManagedInstance`. [[kc-ssmnot]]" },
+      cause: "The agent on the server can't report to Systems Manager. It has no role, or no way to the service on port 443.",
+      proof: "The log of the agent says `unable to acquire credentials`. If the line ends with `send request failed`, it is the network. If not, it is the role.",
+      fix: "Add the role or the network way, then restart the agent. AWS also has the runbook `AWSSupport-TroubleshootManagedInstance`. [[kc-ssmnot]]",
+      tell: "Your server runs, but it can't talk to Systems Manager. Please attach a role with the policy `AmazonSSMManagedInstanceCore`, and check that the server can go out on port 443. Then restart the agent, and the server shows up." },
 
     { id: "sc-locked", group: "access", imp: "less", title: "Locked out after a firewall or SSH change",
       says: "I changed the firewall on the server. Now my session is frozen.",
@@ -68,7 +80,10 @@
         { do: "Undo the change.", cmd: "sudo firewall-cmd --reload", tells: "In firewalld, this drops every change that was not made permanent. On Ubuntu: `sudo ufw disable`. [[x-fwrun u-ufw]]" },
         { do: "No way in at all? Use the serial console, or a helper instance.", tells: "The serial console works without the network, if it was prepared. [[ec2-serial ec2-serial-access]]" }
       ],
-      fix: "Next time: test the settings first, keep a second session open, and make the rule permanent only after a new login works. [[m-sshd x-fwrun]]" },
+      cause: "The new firewall rule shuts out SSH, and your own session with it.",
+      proof: "Session Manager still gets in, because it doesn't use port 22. And SSH works again as soon as the change is undone.",
+      fix: "Go in through Session Manager or the serial console, and undo the change. Next time: test the settings first, keep a second session open, and make the rule permanent only after a new login works. [[m-sshd x-fwrun]]",
+      tell: "Your server is fine, and your data is safe. The new rule also shut out SSH. We can still get in through Session Manager and take it back. Next time, keep a second session open until a new login works." },
 
     // ------------------------------------------------------------ boot and disks
     { id: "sc-check", group: "boot", imp: "more", title: "The instance fails its status check after a reboot",
@@ -80,7 +95,10 @@
         { do: "Take a snapshot of the root volume before you repair.", tells: "Then you can always come back to this point. [[kc-status]]" },
         { do: "Repair through the serial console, if it is switched on. On Amazon Linux, root also needs a password. Or stop the instance and use a helper instance in the same Availability Zone.", cmd: "sudo mount -o nouuid /dev/nvme1n1p1 /mnt", tells: "`nouuid` is only for XFS disks. Then correct the file under `/mnt/etc`. [[kc-emergency kc-panic]]" }
       ],
-      fix: "Correct the cause, attach the volume again with the same device name, and start. The runbook `AWSSupport-ExecuteEC2Rescue` does many of these steps for you, but not with an encrypted root volume. [[ec2-connecting x-ec2rescue]]" },
+      cause: "The server stopped in the middle of its start, most often because of a wrong line in `/etc/fstab`.",
+      proof: "The last lines of the system log. `Dependency failed for Local File Systems` means fstab, and `Unable to mount root fs` means the kernel or its initramfs.",
+      fix: "Correct the cause, attach the volume again with the same device name, and start. The runbook `AWSSupport-ExecuteEC2Rescue` does many of these steps for you, but not with an encrypted root volume. [[ec2-connecting x-ec2rescue]]",
+      tell: "Your server stopped while it was starting, and the log shows where. Your data is still on the volume. Please take a snapshot first. Then we repair that line and start the server again." },
 
     { id: "sc-restarted", group: "boot", imp: "more", title: "The server restarted at night, and nobody did it",
       says: "Our server restarted at 3:12 last night. Nobody touched it. We need the reason.",
@@ -94,6 +112,8 @@
         { do: "A clean stop: who gave the order?", tells: "Inside: a person, a script, or automatic updates. From outside: Systems Manager after a patch, or a call in CloudTrail. A forced stop is a call there, too. Search for `RebootInstances`, `StopInstances` and `CreateImage`, because making an image restarts the instance by default. [[f-kcreboot u-unattended f-patchreboot y-cloudtrail]]" },
         { do: "Not clean, and AWS was fine: was it the kernel?", tells: "Look for `Kernel panic` in the system log, and at memory and CPU in the minutes before. If kdump was set up, there is also a memory dump, often in `/var/crash`. [[ec2-trouble-inst n-ec2diag f-ubkdump]]" }
       ],
+      cause: "The host under the server failed, and AWS moved the server to a healthy one.",
+      proof: "`journalctl` ends in the middle of normal work, `last -x` has no `shutdown` line, and AWS reports a problem with the host for that minute.",
       fix: "Keep the journal on the disk or send it to CloudWatch Logs, so that the next restart leaves a trace. Check that every service is `enabled`, so that it comes back by itself. If one restart must not stop the business, use two servers. [[m-journaldconf m-systemctl]]",
       tell: "The log ends in the middle of normal work. At that minute, AWS reports a problem with the host and moved your server to a healthy one. CloudTrail shows no order to stop or restart it. Your EBS volumes are still attached. What was only in memory is lost, so please check your application. I recommend an alarm for this case, and a second server." },
 
@@ -107,7 +127,10 @@
         { do: "Does it still work as root?", tells: "ext4 keeps 5 percent for root by default. `df` already shows 100 percent when only this rest is left. [[y-mke2fs]]" },
         { do: "Make space now.", cmd: "sudo journalctl --vacuum-size=200M", tells: "This deletes old journal files, so first save the lines you still need. Then empty a big log with `truncate -s 0 FILE`; its content is gone for good. Do not delete a log that is in use. [[m-journalctl t-truncate m-unlink]]" }
       ],
-      fix: "Set up log rotation, grow the volume if the need is real, and add an alarm on `disk_used_percent` with the CloudWatch agent. [[m-logrotate ebs-extend cwagent]]" },
+      cause: "Something filled the disk: most often logs, old Docker data, or a deleted file that a program still has open.",
+      proof: "`df -h` shows the full disk, and `du` shows the biggest folder. If `du` finds much less than `df`, `lsof +L1` shows the deleted file.",
+      fix: "Make space first: delete old journal files, or restart the program that holds the deleted file. Set up log rotation, grow the volume if the need is real, and add an alarm on `disk_used_percent` with the CloudWatch agent. [[m-logrotate ebs-extend cwagent]]",
+      tell: "The disk is full, so the app can't write anything. An old log took most of the space. We've made room, and the app works again. I suggest an alarm, so you hear about it earlier next time." },
 
     { id: "sc-inodes", group: "boot", imp: "more", title: "\"No space left on device\", but df shows free space",
       says: "df -h says 40 percent used. Why can't I create a file?",
@@ -116,7 +139,10 @@
         { do: "Which folder has so many files?", cmd: "sudo du --inodes -x -d 1 /var | sort -n | tail", tells: "Often sessions, cache or mail. [[m-du]]" },
         { do: "Do you look at the right file system?", cmd: "findmnt -T /tmp", tells: "On Amazon Linux 2023, `/tmp` is in memory and is much smaller than the disk. [[al-tmpfs m-findmnt]]" }
       ],
-      fix: "Delete the old small files, and correct the program that makes them. On ext4, a bigger file system also gets more inodes: grow the volume, the partition and the file system. [[y-mke2fs ebs-extend]]" },
+      cause: "There are too many small files, so the file system has no inodes left. The space itself is fine.",
+      proof: "`df -i` shows `IUse%` at 100, while `df -h` shows free space.",
+      fix: "Delete the old small files, and correct the program that makes them. On ext4, a bigger file system also gets more inodes: grow the volume, the partition and the file system. [[y-mke2fs ebs-extend]]",
+      tell: "Your disk has space, but it can only hold a certain number of files, and that number is reached. One folder has a huge number of small ones. We delete the old files, and then we correct the program that makes them." },
 
     { id: "sc-volume", group: "boot", imp: "less", title: "A new EBS volume is attached, but its folder is empty after a reboot",
       says: "Yesterday the data was there. After the reboot the folder is empty.",
@@ -126,7 +152,10 @@
         { do: "Did an app write into the empty folder?", tells: "Then there are new files on the root disk, and a mount will hide them. Move them first. [[m-mount]]" },
         { do: "Add a line with UUID and `nofail`, then mount the disk with this line.", cmd: "sudo mount -a; findmnt /data", tells: "The disk is shown: the line also works at the next reboot. [[ebs-using m-findmnt]]" }
       ],
-      fix: "The data is not lost. Never run `mkfs` on a disk that may hold data, because it makes a new, empty file system. [[ebs-using]]" },
+      cause: "The disk isn't mounted after the reboot, because it has no line in `/etc/fstab`. The data is still on it.",
+      proof: "`lsblk -f` shows the disk without a mount point, and `/etc/fstab` has no line for it.",
+      fix: "Add a line with the UUID and `nofail`, then run `sudo mount -a`. The data is not lost. Never run `mkfs` on a disk that may hold data, because it makes a new, empty file system. [[ebs-using]]",
+      tell: "Your data isn't lost. The disk is still there, but after the reboot nobody connected it to the folder. We add one line to the settings, and from then on it comes back by itself." },
 
     { id: "sc-readonly", group: "boot", imp: "less", title: "\"Read-only file system\"",
       says: "Suddenly nothing can be saved, but the disk is not full.",
@@ -137,7 +166,10 @@
         { do: "Take a snapshot before any repair.", tells: "A repair can change the data." },
         { do: "Check the file system while it is not mounted.", tells: "For the root disk, use a helper instance. Use `fsck` for ext4 and `xfs_repair` for XFS, the root disk of Amazon Linux 2023. On XFS, `fsck` does nothing and still reports success. [[x-fsck x-fsckxfs al-gp3]]" }
       ],
-      fix: "Repair the file system or restore the last good snapshot. Only then switch it back to writing." },
+      cause: "The kernel found errors on the disk and switched it to read-only, to protect the data.",
+      proof: "`findmnt` shows `ro`, and `dmesg` has the disk errors from just before.",
+      fix: "Repair the file system or restore the last good snapshot. Only then switch it back to writing.",
+      tell: "The server found errors on the disk and stopped all writing, so that nothing gets damaged. Please take a snapshot first. Then we repair the disk, or we go back to the last good snapshot." },
 
     { id: "sc-nitro", group: "boot", imp: "less", title: "No boot after a change of the instance type",
       says: "I changed from an old type to a new one, and now it does not start.",
@@ -147,7 +179,10 @@
         { do: "Are the network driver (ENA) and the disk driver (NVMe) installed?", tells: "Nitro types need both. [[kc-nitroboot w-resize]]" },
         { do: "Does fstab use device names?", cmd: "cat /etc/fstab", tells: "The names change on Nitro. Use the UUID. [[kc-nitroboot ebs-nvme]]" }
       ],
-      fix: "Install the drivers on the old type, correct fstab, then change again. The runbook `AWSSupport-MigrateXenToNitroLinux` helps. [[kc-nitroboot]]" },
+      cause: "The new type needs drivers for the network and the disk that this system doesn't have, or fstab uses device names that have changed.",
+      proof: "On the old type it starts again. There you see that `enaSupport` is off, that a driver is missing, or that `/etc/fstab` has names such as `/dev/xvdf` instead of UUIDs.",
+      fix: "Install the drivers on the old type, correct fstab, then change again. The runbook `AWSSupport-MigrateXenToNitroLinux` helps. [[kc-nitroboot]]",
+      tell: "Your server and its data are fine. The new type has newer hardware, and your system doesn't have the drivers for it yet. Please change back to the old type. We install them there, and then you can change again." },
 
     // ------------------------------------------------------------ slow or crashing
     { id: "sc-cpu", group: "speed", imp: "more", title: "The CPU is at 100 percent",
@@ -159,7 +194,10 @@
         { do: "What is it doing?", cmd: "top -H -p PID", tells: "One busy thread: maybe a loop. Many busy threads: maybe just a lot of traffic. [[m-top]]" },
         { do: "Save the log lines and the numbers before you restart it.", tells: "After a restart the evidence is gone." }
       ],
-      fix: "Stop a wild job, go back to the last version, or add servers if the traffic is real." },
+      cause: "One process uses all the CPU: a job that runs wild, a bad release, or simply more visitors.",
+      proof: "`top` names the process. In CloudWatch, the rise starts together with a deployment, a scheduled job or the traffic.",
+      fix: "Stop a wild job, go back to the last version, or add servers if the traffic is real.",
+      tell: "One program uses all the CPU, so the website has to wait. It started together with your last release. I'd go back to the version before, and then look for the reason. The logs are saved." },
 
     { id: "sc-slow", group: "speed", imp: "more", title: "The server is slow, but the CPU is low",
       says: "Everything takes long, even a simple ls. The CPU is at 5 percent.",
@@ -172,7 +210,10 @@
         { do: "Is the volume new, from a snapshot?", tells: "The first read of each block is slow. [[ebs-init]]" },
         { do: "Is it really this server?", cmd: "curl -s -o /dev/null -w \"%{time_namelookup} %{time_connect} %{time_starttransfer}\\n\" URL", tells: "Shows if the time goes into DNS, the connection or the answer. [[m-curl]]" }
       ],
-      fix: "Move heavy jobs to another time, fix the memory, or give the volume more speed." },
+      cause: "The server waits for something, and most often that's the disk. Meanwhile the CPU has nothing to do.",
+      proof: "`vmstat 1` shows high numbers under `b` and `wa`, and `iostat -xz 1` shows slow requests. On a T type, look at `CPUCreditBalance` as well.",
+      fix: "Move heavy jobs to another time, fix the memory, or give the volume more speed.",
+      tell: "The CPU is free, but the disk can't keep up, so every command waits for it. We can move the heavy job to another time, or give the volume more speed." },
 
     { id: "sc-unknown", group: "speed", imp: "more", title: "An unknown program writes to the disk",
       says: "The disk is busy all day. We don't know which program does it, and nobody wants to touch it.",
@@ -185,7 +226,10 @@
         { do: "Does it talk to the network?", cmd: "sudo ss -tunp | grep pid=PID", tells: "It shows with which addresses it is connected. [[m-ss]]" },
         { do: "Does nobody know this program?", tells: "Then it can be an attack. Do not just delete it. Tell the customer and the security team first. If they agree, take a snapshot, and isolate the instance with its own security group. Connections that are already open can go on, so tell them that, too. [[n-guardduty f-forensic]]" }
       ],
-      fix: "A known program: move its work to a quiet hour, lower its log level, or give it its own disk. Agree this with the owner of the program." },
+      cause: "One process writes all day. Often a timer or cron starts it, and nobody remembers who set it up.",
+      proof: "`pidstat -d` names the process, `systemctl status PID` its service, and `ps` shows who started it and when.",
+      fix: "A known program: move its work to a quiet hour, lower its log level, or give it its own disk. Agree this with the owner of the program.",
+      tell: "I've found the program that writes to the disk, and the service it belongs to. I won't stop it before we know who needs it. Can you ask your team about this name? If nobody knows it, we tell your security team before we touch it." },
 
     { id: "sc-vanish", group: "speed", imp: "more", title: "A service stops at night without an error",
       says: "In the morning the app is down. Its log just ends at 03:12.",
@@ -195,7 +239,10 @@
         { do: "Was it the OOM killer?", cmd: "sudo journalctl -k | grep -i \"killed process\"", tells: "The line names the process and its memory. [[y-oomkill k-oom]]" },
         { do: "What else ran at that time?", cmd: "systemctl list-timers", tells: "Backups, log rotation and updates run at night. [[m-systemctl m-logrotate u-unattended]]" }
       ],
-      fix: "Fix the leak or add memory, set limits for the night job, and use `Restart=on-failure` as a safety net. [[m-systemdservice]]" },
+      cause: "Most often, the server ran out of memory during a night job, and Linux stopped the app to save itself.",
+      proof: "`journalctl -k` has a line `Killed process` with the name of the app at 03:12, and a backup or another timer ran at the same time.",
+      fix: "Fix the leak or add memory, set limits for the night job, and use `Restart=on-failure` as a safety net. [[m-systemdservice]]",
+      tell: "Your app didn't crash by itself. At 03:12 the server had no memory left, and Linux stopped the biggest program. The backup ran at that moment. We limit the memory of the backup, and we let the app start again by itself." },
 
     { id: "sc-hang", group: "speed", imp: "less", title: "Commands such as ls or df hang",
       says: "df never comes back. I can't even stop it.",
@@ -205,7 +252,10 @@
         { do: "Can the server reach it?", cmd: "nc -zv EFS-HOST 2049", tells: "A timeout: the security group does not allow port 2049. [[t-efs t-efsnet]]" },
         { do: "What does the kernel say?", cmd: "sudo dmesg -T | tail", tells: "Messages about a server that does not answer, or a disk with errors. [[m-dmesg]]" }
       ],
-      fix: "Bring the storage back. By default an NFS client tries again without end, so the commands go on when the server answers. [[w-nfs]]" },
+      cause: "The commands wait for network storage that doesn't answer, most often because port 2049 to EFS is closed.",
+      proof: "`ps` shows the state `D`, `findmnt -t nfs4,nfs` shows the storage, and `nc -zv EFS-HOST 2049` ends in a timeout.",
+      fix: "Bring the storage back. By default an NFS client tries again without end, so the commands go on when the server answers. [[w-nfs]]",
+      tell: "Your server is waiting for the shared storage, and the storage doesn't answer. Please allow port 2049 from this server in the security group of the storage. The commands go on by themselves when it's back." },
 
     // ------------------------------------------------------------ services and jobs
     { id: "sc-service", group: "service", imp: "more", title: "A service will not start",
@@ -217,7 +267,10 @@
         { do: "Run the start command by hand, as the user of the service.", cmd: "sudo -u app /full/path/app", tells: "You see the error directly. [[s-sudo]]" },
         { do: "Did somebody change the unit file?", cmd: "sudo systemctl daemon-reload", tells: "Needed after every change of a unit file. [[m-systemctl]]" }
       ],
-      fix: "Correct the cause and start it again. After too many failed starts, run `sudo systemctl reset-failed NAME` first. [[m-systemctl]]" },
+      cause: "Most often the unit file has a wrong path, user or folder, or the app doesn't like its own settings.",
+      proof: "`systemctl status` shows the code: `203/EXEC` is the path or a missing x, `217/USER` is the user, and `1` is the app itself. The first error in `journalctl -u NAME` has the rest.",
+      fix: "Correct the cause and start it again. After too many failed starts, run `sudo systemctl reset-failed NAME` first. [[m-systemctl]]",
+      tell: "The service starts and stops again at once. Its log names the reason: a wrong path in the settings. We correct that line and start it. Then I check that it also comes back after a reboot." },
 
     { id: "sc-cron", group: "service", imp: "more", title: "A cron job does not run",
       says: "The backup should run at two at night. There is no new file.",
@@ -228,7 +281,10 @@
         { do: "Which clock does the server use?", cmd: "timedatectl", tells: "Many servers use UTC, so \"two at night\" is another time than yours. [[m-timedatectl]]" },
         { do: "Run it like cron does.", cmd: "env -i HOME=\"$HOME\" LOGNAME=\"$USER\" PATH=/usr/bin:/bin /bin/sh -c '/opt/jobs/backup.sh'", tells: "Do this as the user of the job. `command not found`: use full paths. [[t-env m-crontab5]]" }
       ],
-      fix: "Use full paths, write the output to a log with `>> FILE 2>&1`, and add an alarm for a missing result." },
+      cause: "Most often the script fails under cron, because cron doesn't know the paths that your own shell knows.",
+      proof: "`journalctl -u crond` has a line at 02:00, so cron did start it. Run with `env -i`, the script says `command not found`.",
+      fix: "Use full paths, write the output to a log with `>> FILE 2>&1`, and add an alarm for a missing result.",
+      tell: "Cron started your backup on time, but the script stopped, because it couldn't find one of its commands. With full paths it runs. I'd also like an alarm for a morning without a new file." },
 
     { id: "sc-denied", group: "service", imp: "more", title: "\"Permission denied\" on a file",
       says: "The file is there, but the app can't read it.",
@@ -239,7 +295,10 @@
         { do: "The rights are fine? Look at the extra security layer.", cmd: "getenforce; sudo ausearch -m avc -ts recent", tells: "On Amazon Linux: `Enforcing` and a denial at the same time mean that SELinux is the reason. `Permissive`, the default on 2023, only logs. On Ubuntu, `sudo dmesg | grep DENIED` shows AppArmor. [[x-getenforce x-ausearch al-selinux u-apparmor]]" },
         { do: "It is a program that can't start?", cmd: "findmnt -T /path/to/file", tells: "The option `noexec` forbids programs on this disk. [[m-execve m-findmnt]]" }
       ],
-      fix: "Give the right owner or group, or the one missing `x`. Never 777. [[m-chmod m-chown]]" },
+      cause: "The user of the app may not enter one of the folders on the way to the file.",
+      proof: "`namei -l` shows the first folder without `x` for this user, and `sudo -u app cat FILE` fails in the same way.",
+      fix: "Give the right owner or group, or the one missing `x`. Never 777. [[m-chmod m-chown]]",
+      tell: "The file is fine. The app runs as its own user, and that user isn't allowed into one of the folders above the file. We open this one folder for it, and nothing else." },
 
     { id: "sc-nocreate", group: "service", imp: "more", title: "A program can't create a file",
       says: "My app can't write its export file. The folder is there, and it worked last week.",
@@ -253,7 +312,10 @@
         { do: "`Too many open files`", cmd: "cat /proc/PID/limits", tells: "The process has reached its own limit. The disk is fine. [[m-open]]" },
         { do: "`Disk quota exceeded`", tells: "This user has a limit for space or for the number of files. On EFS (the shared file system of AWS), it is a limit of the service, for example for open files. [[m-open f-efserr]]" }
       ],
-      fix: "Repair the one thing that the text names. Then test as the user of the service: `sudo -u app touch /srv/app/export/test`. [[s-sudo]]" },
+      cause: "The error text names the cause. Most often it is a missing right on the folder, or a full disk.",
+      proof: "With `Permission denied`, `namei -l` shows the folder without `w` and `x` for the user of the service. With `No space left on device`, `df -h` and `df -i` show what is full.",
+      fix: "Repair the one thing that the text names. Then test as the user of the service: `sudo -u app touch /srv/app/export/test`. [[s-sudo]]",
+      tell: "The log says exactly what's missing: the app may not write to this folder any more. We give that right back to the user of the app, and we test it with a small file." },
 
     { id: "sc-port", group: "service", imp: "less", title: "\"Address already in use\"",
       says: "My app does not start, because the port is taken.",
@@ -263,7 +325,10 @@
         { do: "Is it an old copy of the same app, or a container?", cmd: "docker ps", tells: "The column `PORTS` shows published ports. [[d-ps]]" },
         { do: "Stop it in the clean way.", cmd: "sudo systemctl stop NAME", tells: "If you only kill it, systemd may start it again. [[m-systemdservice]]" }
       ],
-      fix: "Decide which of the two may use the port, and disable the other one." },
+      cause: "Another program already uses this port, often an old copy of the same app.",
+      proof: "`sudo ss -tlnp` shows the name and the PID of the program next to the port.",
+      fix: "Decide which of the two may use the port, and disable the other one.",
+      tell: "Your app is fine, but another program has its port. It is an old copy that was never stopped. We stop it, and then your app starts." },
 
     { id: "sc-userdata", group: "service", imp: "more", title: "The user data script did not work",
       says: "My new instance is running, but nothing is installed.",
@@ -275,7 +340,10 @@
         { do: "Does a command wait for an answer?", tells: "Nobody can type yes. Use an option such as `-y`. [[ec2-userdata]]" },
         { do: "Did the server have what it needed?", tells: "A way out for downloads, and a role for AWS commands. [[ec2-userdata]]" }
       ],
-      fix: "Correct the script and launch a new instance, so that you test the whole way." },
+      cause: "The script stopped at an error, or it never ran: the first line `#!/bin/bash` was missing, or it wasn't the first boot.",
+      proof: "`/var/log/cloud-init-output.log` shows the first error. If your script isn't in there at all, it didn't run.",
+      fix: "Correct the script and launch a new instance, so that you test the whole way.",
+      tell: "The setup script runs only once, at the very first start, and it stopped at an error in the middle. The log shows the line. Please correct it and launch a new instance, so that we test the whole way." },
 
     { id: "sc-nochange", group: "service", imp: "less", title: "\"I changed the setting, but nothing happens\"",
       says: "The new value is in the file. The app still uses the old one.",
@@ -286,7 +354,10 @@
         { do: "Does another place win?", tells: "An environment variable or an override file can be stronger. `systemctl cat` shows overrides. [[m-systemctl]]" },
         { do: "Is the app in a container?", tells: "If the file was copied into the image, build a new image and replace the container. If it comes from the host (`docker inspect NAME`, part `Mounts`), restart the container. [[d-image d-bind]]" }
       ],
-      fix: "Change the right file, reload the service, and check the result as the user sees it." },
+      cause: "The service still works with the old settings, because nobody restarted it after the change.",
+      proof: "The line `Active` in `systemctl status` shows a start before your change.",
+      fix: "Change the right file, reload the service, and check the result as the user sees it.",
+      tell: "Your change is right, but the program reads its settings only when it starts, and it has been running since before your change. One restart, and it uses the new value." },
 
     { id: "sc-dnf", group: "service", imp: "less", title: "dnf says \"Nothing to do\", but there are updates",
       says: "The security team says that my Amazon Linux 2023 server is old. dnf finds nothing.",
@@ -296,7 +367,10 @@
         { do: "Move to it.", cmd: "sudo dnf upgrade --releasever=VERSION", tells: "Try it on one test server first. [[al-determ-usage]]" },
         { do: "Reboot at a planned time.", cmd: "uname -r", tells: "A new kernel is used only after a reboot. [[m-uname al-kernelupd]]" }
       ],
-      fix: "Explain to the customer that this lock is on purpose: all servers get the same, tested versions. [[al-determ]]" },
+      cause: "Nothing is broken: Amazon Linux 2023 stays on one release until you choose a newer one.",
+      proof: "`sudo dnf check-release-update` lists newer versions, while a normal update finds nothing.",
+      fix: "Move to the new release with `sudo dnf upgrade --releasever=VERSION`, first on a test server, and plan the reboot. Explain to the customer that this lock is on purpose: all servers get the same, tested versions. [[al-determ]]",
+      tell: "Your server isn't broken. Amazon Linux 2023 stays on one tested release until you move it to the next one, so that all your servers stay the same. Please try the new release on a test server. Then update this one, and plan a reboot." },
 
     { id: "sc-gitlab", group: "service", imp: "less", title: "A self-managed GitLab shows 502",
       says: "Our own GitLab server shows a 502 page since this morning. Pushing over SSH fails too.",
@@ -308,7 +382,10 @@
         { do: "Was a setting changed?", cmd: "sudo gitlab-ctl reconfigure", tells: "Settings live in `/etc/gitlab/gitlab.rb` and take effect only after `reconfigure`. Ask what changed before you run it. [[gl-config]]" },
         { do: "Run GitLab's own checks.", cmd: "sudo gitlab-rake gitlab:check SANITIZE=true", tells: "It checks the setup and says what is wrong. `SANITIZE=true` leaves out project names, so the output can go into a ticket. [[gl-rake]]" }
       ],
-      fix: "Fix the cause (space, memory or a setting), restart the broken part, for example `sudo gitlab-ctl restart puma`, and check that the web page and a push work. GitLab's support interview has a live break-fix round on a Linux server over SSH, so practice these commands on a test install. [[gl-maint gl-job]]" },
+      cause: "Puma, the app behind nginx, doesn't answer. Most often the server has no memory or no disk space left, or a setting was changed.",
+      proof: "`gitlab-ctl status` shows puma with a very short time, and `free -h`, `df -h` or its log shows why. Git over SSH fails too, because it asks the same app.",
+      fix: "Fix the cause (space, memory or a setting), restart the broken part, for example `sudo gitlab-ctl restart puma`, and check that the web page and a push work. GitLab's support interview has a live break-fix round on a Linux server over SSH, so practice these commands on a test install. [[gl-maint gl-job]]",
+      tell: "The web server is up, but the GitLab app behind it isn't. That's why the page and the push fail at the same time. The server has run out of memory. We restart the app now, and then we talk about the size of the server." },
 
     // ------------------------------------------------------------ network
     { id: "sc-db", group: "net", imp: "more", title: "The app can't reach the database",
@@ -321,7 +398,10 @@
         { do: "Refused?", tells: "The database does not run, or it listens only on its own local address. [[pg-start]]" },
         { do: "\"Password authentication failed\" or \"no pg_hba.conf entry\"?", tells: "The network is fine. The user, the password or the access rule is wrong. [[pg-errors]]" }
       ],
-      fix: "Correct the layer that failed. If the error is \"too many clients\", look at the connection pool. [[pg-conn]]" },
+      cause: "After a deployment, most often the security group of the database doesn't allow the new app servers, or the new settings have a wrong name or password.",
+      proof: "The exact error tells you: a timeout is the security group, an unknown name is DNS or a typing mistake, and `password authentication failed` means that the network is fine.",
+      fix: "Correct the layer that failed. If the error is \"too many clients\", look at the connection pool. [[pg-conn]]",
+      tell: "The database is fine, but the new app servers aren't on its list, so nobody answers them. Please allow their security group on port 5432, then try again." },
 
     { id: "sc-dns", group: "net", imp: "more", title: "Names do not work, IP addresses do",
       says: "curl says: Could not resolve host.",
@@ -332,7 +412,10 @@
         { do: "Is there an old line in the hosts file?", cmd: "cat /etc/hosts", tells: "This file is read before DNS. [[u-netcfg]]" },
         { do: "Is DNS switched on for the VPC?", tells: "The setting is called `enableDnsSupport`. [[vpc-dns]]" }
       ],
-      fix: "Put the DNS server into the settings of systemd-resolved, not into `/etc/resolv.conf`. [[kc-dns]]" },
+      cause: "The server asks a DNS server that is wrong or doesn't answer.",
+      proof: "`getent hosts` fails for every name, while `dig @169.254.169.253 NAME`, the Amazon DNS server, gives an answer.",
+      fix: "Put the DNS server into the settings of systemd-resolved, not into `/etc/resolv.conf`. [[kc-dns]]",
+      tell: "The network works, only the names don't: your server asks a DNS server that doesn't answer. Please set the Amazon DNS server again, or correct the DHCP options of the VPC." },
 
     { id: "sc-netslow", group: "net", imp: "more", title: "The network suddenly became slow",
       says: "Since ten o'clock, every call to our partner takes seconds. Nobody changed anything.",
@@ -346,6 +429,8 @@
         { do: "Is it one target, or all of them?", cmd: "sudo mtr -rwc 50 HOST", tells: "It shows loss and time for each router on the way. Loss at one router alone means little, loss from there to the end is real. Compare with another target and another server. On Amazon Linux, install it first: `sudo dnf install mtr`. [[n-mtr]]" },
         { do: "Has the instance reached a network limit?", cmd: "ip -br link; ethtool -S ens5 | grep exceeded", tells: "The first command shows the name of the interface. If a number grows, the instance has reached a limit. A bigger type helps for bandwidth and packets, but not for `linklocal_allowance_exceeded`. This limit for DNS and metadata is the same for every type. [[ec2-ena vpc-dns]]" }
       ],
+      cause: "The first DNS server doesn't answer, so every call waits 5 seconds until the next one is asked.",
+      proof: "`curl` shows 5.01 seconds for the lookup, and the connection after it needs only 0.02.",
       fix: "Repair the step that takes the time: the DNS server, the way, the limit, or the app on the other side. The topics on networking have the AWS side: limits, routes and the monitors in CloudWatch.",
       tell: "Your measurement shows each step of the call. The connection is fast, but five seconds go into the lookup of the name. So the next thing to check is the DNS servers." },
 
@@ -358,7 +443,10 @@
         { do: "Does it listen where the web server looks for it?", cmd: "sudo ss -tlnp", tells: "Compare the port with the settings of the web server. [[m-ss]]" },
         { do: "Is it 504 instead?", tells: "504 means no answer in time. The app is too slow, or the load balancer can't connect to it: check the security group and the network ACL. [[elb-trouble]]" }
       ],
-      fix: "Bring the app back first. Then read its log to find out why it stopped." },
+      cause: "The app behind the web server is down, or it listens on another port.",
+      proof: "The error log of nginx says `Connection refused` for the address of the app, and `ss -tlnp` has no line for its port.",
+      fix: "Bring the app back first. Then read its log to find out why it stopped.",
+      tell: "The web server is fine, but the program behind it has stopped. We start it again now, so that the page is back first. Then I read its log to find out why it stopped." },
 
     { id: "sc-target", group: "net", imp: "more", title: "The load balancer says the server is unhealthy, but the app works",
       says: "On the server, curl shows the page. The target group shows: unhealthy.",
@@ -368,7 +456,10 @@
         { do: "Does the security group of the server allow the load balancer?", tells: "On the port of the health check. If not: a timeout. [[elb-trouble]]" },
         { do: "Does the app listen for other machines?", cmd: "sudo ss -tlnp", tells: "`127.0.0.1` is not enough. [[m-ip7 m-ss]]" }
       ],
-      fix: "Correct the path, the port, the code or the security group. If the page is slow, use a simpler page or a longer timeout. If Auto Scaling replaces servers that are still starting, make its health check grace period longer. [[elb-health elb-trouble w-asgsusp]]" },
+      cause: "The load balancer asks for something else than you do: another path, the private address, or a port that the security group doesn't allow.",
+      proof: "`curl -i http://PRIVATE-IP:8080/health` doesn't give a 200, or the target group gives `Request timed out` as the reason.",
+      fix: "Correct the path, the port, the code or the security group. If the page is slow, use a simpler page or a longer timeout. If Auto Scaling replaces servers that are still starting, make its health check grace period longer. [[elb-health elb-trouble w-asgsusp]]",
+      tell: "Your app works, but the load balancer checks another page than the one you looked at, and that page doesn't answer with 200. Please point the check at a page that does. Then the server counts as healthy." },
 
     { id: "sc-private", group: "net", imp: "less", title: "A private server can't download updates",
       says: "dnf update hangs and then gives a timeout.",
@@ -378,7 +469,10 @@
         { do: "Does the security group allow outgoing traffic on port 443?", tells: "Check the network ACL too, in both directions. [[w-yum vpc-nacl]]" },
         { do: "Is it only for Amazon Linux packages?", tells: "They are stored in S3. A gateway endpoint for S3 is enough, without internet. [[w-yum]]" }
       ],
-      fix: "Add the route to a NAT gateway, or the S3 endpoint." },
+      cause: "The subnet has no way out: there is no route to a NAT gateway.",
+      proof: "`curl -v` finds the address, then hangs at the connection. The route table has no line for `0.0.0.0/0` to a NAT gateway.",
+      fix: "Add the route to a NAT gateway, or the S3 endpoint.",
+      tell: "Your server is in a private subnet without a way out, so downloads hang. Please add a route to a NAT gateway. If it only needs Amazon Linux packages, an S3 endpoint is enough, without internet." },
 
     { id: "sc-clock", group: "net", imp: "less", title: "The clock is wrong",
       says: "AWS commands say \"Signature expired\", and HTTPS says that a certificate is not valid yet.",
@@ -387,7 +481,10 @@
         { do: "Is the clock synchronized?", cmd: "timedatectl", tells: "`System clock synchronized: no` is the reason. [[m-timedatectl]]" },
         { do: "Which time servers are used?", cmd: "chronyc sources -v", tells: "On EC2, the Amazon time service is `169.254.169.123`. `*` marks the one in use. Ubuntu 26.04 uses chrony on new installs, with NTS (Network Time Security, which checks that the time comes from the real server) turned on, so `chronyc` works there too. On Ubuntu 24.04, which uses systemd-timesyncd, use `timedatectl timesync-status`. [[y-ec2ntp s-chrony m-timedatectl u-rel2604]]" }
       ],
-      fix: "Start the time service and check it again. Then find out who stopped it. [[y-ec2ntp]]" },
+      cause: "The clock of the server is wrong, because the time service isn't running.",
+      proof: "`timedatectl` says `System clock synchronized: no`, and `date -u` differs from the real time.",
+      fix: "Start the time service and check it again. Then find out who stopped it. [[y-ec2ntp]]",
+      tell: "The clock of your server is wrong. AWS and certificates both check the time, so both say no. We start the time service, and then both errors are gone." },
 
     { id: "sc-cert", group: "net", imp: "less", title: "The browser warns about the certificate",
       says: "Since today the browser says that the website is not safe.",
@@ -398,7 +495,10 @@
         { do: "Where does HTTPS end?", tells: "With a load balancer, the certificate is on the load balancer, not on the server." },
         { do: "Only one computer has the problem?", cmd: "date", tells: "Its clock can be wrong." }
       ],
-      fix: "Install the right certificate, reload, and add an alarm some weeks before the last day." },
+      cause: "The certificate has expired, or it was renewed and the web server still sends the old one.",
+      proof: "`openssl s_client` shows the last valid day of the certificate that the server really sends.",
+      fix: "Install the right certificate, reload, and add an alarm some weeks before the last day.",
+      tell: "Your website is fine, but its certificate has run out. We install the new one and reload the web server. I suggest an alarm some weeks before the next date." },
 
     // ------------------------------------------------------------ containers
     { id: "sc-loop", group: "box", imp: "more", title: "A container keeps restarting",
@@ -410,7 +510,10 @@
         { do: "No useful log? Start the image with a shell.", cmd: "docker run --rm -it --entrypoint sh IMAGE", tells: "Run the start command by hand and read the error. [[d-runcli]]" },
         { do: "What changed?", tells: "A new image, a new variable, or a new version of a base image. Go back to the last good tag." }
       ],
-      fix: "Correct the setting or the image. The restart policy only repeats the start; it does not repair anything. [[d-restart]]" },
+      cause: "The program in the container stops right after its start, most often because a setting is missing or it can't reach its database.",
+      proof: "`docker logs --tail 50 NAME` ends with the error, and `docker ps -a` shows the exit code.",
+      fix: "Correct the setting or the image. The restart policy only repeats the start; it does not repair anything. [[d-restart]]",
+      tell: "The container starts, finds that a setting is missing, and stops. Then Docker starts it again, and again. We add the setting, and it stays up." },
 
     { id: "sc-arch", group: "box", imp: "less", title: "The image works on the laptop but not on the server",
       says: "On my laptop the container is fine. On EC2 it says: exec format error.",
@@ -419,7 +522,10 @@
         { do: "For which CPU type is the image?", cmd: "docker image inspect -f \"{{.Architecture}}\" IMAGE", tells: "`amd64` fits `x86_64`, and `arm64` fits `aarch64`. [[w-swagger d-multiplat]]" },
         { do: "The types are the same? Look at the start script.", cmd: "head -n 1 start.sh", tells: "A missing first line such as `#!/bin/sh` gives the same error. [[m-execve]]" }
       ],
-      fix: "Build for the right type: `docker buildx build --platform linux/amd64 -t NAME .` for a normal server, and `linux/arm64` for Graviton. [[d-multiplat]]" },
+      cause: "The image was built for another type of CPU than the one of the server.",
+      proof: "`uname -m` on the server says `x86_64`, and `docker image inspect` says `arm64`.",
+      fix: "Build for the right type: `docker buildx build --platform linux/amd64 -t NAME .` for a normal server, and `linux/arm64` for Graviton. [[d-multiplat]]",
+      tell: "Your laptop and your server have different types of CPU, and the image only fits the laptop. Please build it once more for the server. It's one option in the build command." },
 
     { id: "sc-oldver", group: "box", imp: "less", title: "After a deploy, one server still runs the old version",
       says: "We deployed version 2.4 an hour ago. One of our servers still answers with 2.3.",
@@ -431,7 +537,10 @@
         { do: "Did the deploy restart the service?", cmd: "systemctl status NAME", tells: "The line `Active` shows since when it runs. A deploy that only copies files does not restart anything. [[m-systemctl]]" },
         { do: "In a container, which image runs?", cmd: "docker inspect -f '{{.Config.Image}} {{.Image}}' NAME", tells: "The tag and the image ID. A tag such as `latest` can point to an old image on this host. [[d-inspect]]" }
       ],
-      fix: "Restart the service on the old server and check its version. Then make the deploy restart each server and check its version, so the next old server is caught at once." },
+      cause: "The new files are on the server, but the program was never restarted, so the old version still runs in memory.",
+      proof: "`ps -o lstart` shows a start before the deploy, and `/proc/PID/exe` says `(deleted)`.",
+      fix: "Restart the service on the old server and check its version. Then make the deploy restart each server and check its version, so the next old server is caught at once.",
+      tell: "Your release is on every server, but on one of them the program has been running since before it. We restart it now. I'd also let the deploy check the version of every server at the end." },
 
     { id: "sim-502", group: "sim", imp: "more", sim: true, title: "Simulation 1: the shop shows 502 Bad Gateway",
       says: "Our shop shows 502 Bad Gateway since this morning. Nobody deployed anything.",
@@ -468,7 +577,9 @@
           code: "HTTP/1.1 200 OK",
           tells: "systemd had given up after 5 starts, so it needs `reset-failed` first. The shop is back. [[m-systemctl]]" }
       ],
-      fix: "Prevent it: an alarm on the disk space, log rotation, and no debug log in production without an end date. [[cwagent m-logrotate]]",
+      cause: "A forgotten debug log had filled the disk, so the shop couldn't start.",
+      proof: "`lsof +L1` showed a deleted log of 6.6 GB that a worker still had open, and the settings of the worker said `DEBUG=1`.",
+      fix: "Switch debug off and restart the worker, then start the shop. Prevent it: an alarm on the disk space, log rotation, and no debug log in production without an end date. [[cwagent m-logrotate]]",
       tell: "The disk of the server was full, so the shop could not start. A forgotten debug log had filled it. It is switched off now, and the shop works again. I suggest an alarm at 80 percent, so that you see it earlier next time." },
 
     { id: "sim-slow", group: "sim", imp: "more", sim: true, title: "Simulation 2: the shop is slow, but the CPU is idle",
@@ -497,6 +608,8 @@
           code: "200 after 0.003052 s\nload average: 43.53, 16.86, 6.72",
           tells: "The shop is fast at once. This is the proof. The load falls slowly, because it is an average." }
       ],
+      cause: "The sales report wrote so much that the disk was at its limit, and the shop had to wait for it.",
+      proof: "`iostat` showed more than half a second for each write, `pidstat -d` named the processes, and without the report the shop was fast at once.",
       fix: "Move the report to a quiet hour, give it its own volume, or limit its writes with `IOWriteIOPSMax=` in its unit. If the shop itself needs more, raise the IOPS of the volume. [[n-resourcectl ebs-modify]]",
       tell: "You are right, the CPU is fine. But the disk is at its limit. The sales report writes so much that the shop has to wait. If we move the report, the shop stays fast." },
 
@@ -532,7 +645,9 @@
           code: "HTTP/1.1 200 OK",
           tells: "The page is back. [[m-chmod]]" }
       ],
-      fix: "If the lock was there on purpose, set it again with `sudo chattr +i`. Keep the settings in Git, and run `nginx -t` before every reload. [[n-chattr w-nginx]]",
+      cause: "Three things at once: a missing semicolon, a lock on the file, and a folder that nginx couldn't enter.",
+      proof: "`nginx -t` named the file and the line, `lsattr` showed the `i`, and `namei -l` showed `drwx------` for the folder.",
+      fix: "Unlock the file, add the semicolon, and open the folder with `chmod 755`. If the lock was there on purpose, set it again with `sudo chattr +i`. Keep the settings in Git, and run `nginx -t` before every reload. [[n-chattr w-nginx]]",
       tell: "The website is back. There were three things: a missing semicolon, a lock on the file, and a folder that nginx could not enter. I suggest a test before every change goes live." },
 
     { id: "sim-dns", group: "sim", imp: "more", sim: true, title: "Simulation 4: every call takes five seconds longer",
@@ -558,7 +673,9 @@
           code: "lookup 0.001646  connect 0.033134  first byte 0.088106",
           tells: "On EC2, the addresses usually come from the DHCP options of the VPC. A change there reaches every instance in the VPC, so plan it with the customer. If you change only the file, the old value can come back. [[kc-dns vpc-dns f-dhcp]]" }
       ],
-      fix: "Explain the ping: the times that it prints are only for the packets, not for the lookup before them. After a network change, test every DNS server, not only the first answer.",
+      cause: "The first DNS server in the list is dead, so every lookup waits 5 seconds before the second one answers.",
+      proof: "`curl` showed 5.0 of 5.1 seconds in the lookup, and `dig` to the first server ended in a timeout.",
+      fix: "Take the dead server out where the setting comes from, usually the DHCP options of the VPC. Explain the ping: the times that it prints are only for the packets, not for the lookup before them. After a network change, test every DNS server, not only the first answer.",
       tell: "Your network is fast. The server first asks a DNS server that does not answer any more, and it waits five seconds each time. Please take this server out of the settings. Then the calls are fast again." },
 
     { id: "sim-boot", group: "sim", imp: "more", sim: true, title: "Simulation 5: no login after a reboot",
@@ -580,7 +697,9 @@
           code: "UUID=6a1f0c52-8a39-4c1e-9d6a-2f5c1f0e7b11  /data  xfs  defaults,nofail  0 2",
           tells: "With `nofail`, the server boots even when this disk is missing. [[kc-emergency m-systemdmount]]" }
       ],
-      fix: "Check with `findmnt /data` that the disk is there, because `nofail` hides a missing disk. After every change in `/etc/fstab`, test it without a reboot: `sudo umount /data`, `sudo findmnt --verify`, `sudo mount -a`, `findmnt /data`. The runbook `AWSSupport-ExecuteEC2Rescue` can do much of the repair. It stops the instance, too, and it does not work with an encrypted root volume. [[m-mount m-findmnt x-ec2rescue]]",
+      cause: "A line in `/etc/fstab` waited for a data disk that wasn't there, so the start stopped before SSH was up.",
+      proof: "The system log says `Timed out waiting for device`, and at the end `You are in emergency mode`.",
+      fix: "Add `nofail` to that line on a rescue instance, and attach the right data disk. Check with `findmnt /data` that the disk is there, because `nofail` hides a missing disk. After every change in `/etc/fstab`, test it without a reboot: `sudo umount /data`, `sudo findmnt --verify`, `sudo mount -a`, `findmnt /data`. The runbook `AWSSupport-ExecuteEC2Rescue` can do much of the repair. It stops the instance, too, and it does not work with an encrypted root volume. [[m-mount m-findmnt x-ec2rescue]]",
       tell: "The server waits for a data disk that is not there, so it stops in the middle of the start. Your root disk is fine. Please take a snapshot first. Then correct one line in the settings, and it starts again. I send you the exact steps." }
   ];
 })();

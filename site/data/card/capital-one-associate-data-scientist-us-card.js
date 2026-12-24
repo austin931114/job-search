@@ -108,8 +108,7 @@ window.CARD["capital-one-associate-data-scientist-us-card"] = {
   {
    "tier": "more",
    "ids": [
-    "bizcase",
-    "case-worth"
+    "bizcase"
    ],
    "why": "every 2025 and 2026 report that describes its case has arithmetic; its deeper guide has mental math practice."
   },
@@ -230,16 +229,9 @@ window.CARD["capital-one-associate-data-scientist-us-card"] = {
   {
    "tier": "less",
    "ids": [
-    "hire-manager"
+    "why"
    ],
-   "why": "Capital One's page names a 30-minute phone interview with the hiring manager, and a May 2026 intern's covered experience and recent projects."
-  },
-  {
-   "tier": "less",
-   "ids": [
-    "hire-fit"
-   ],
-   "why": "\"why Associate?\" and \"why data science, after engineering titles?\", both likely questions in the report."
+   "why": "Capital One's page names a 30-minute phone interview with the hiring manager, and a May 2026 intern's covered experience and recent projects; \"why Associate?\" and \"why data science, after engineering titles?\", both likely questions in the report."
   },
   {
    "tier": "less",

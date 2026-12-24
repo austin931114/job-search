@@ -326,7 +326,7 @@
   },
   {
    "id": "rq-developer-0024",
-   "ref": "design#ownproject",
+   "ref": "se#manager",
    "jobs": [
     "swe"
    ],
@@ -816,7 +816,7 @@
   },
   {
    "id": "rq-developer-0059",
-   "ref": "design#ownproject",
+   "ref": "se#manager",
    "jobs": [
     "swe"
    ],
@@ -1418,7 +1418,7 @@
   },
   {
    "id": "rq-developer-0102",
-   "ref": "design#ownproject",
+   "ref": "se#manager",
    "jobs": [
     "swe"
    ],
@@ -1600,7 +1600,7 @@
   },
   {
    "id": "rq-developer-0115",
-   "ref": "",
+   "ref": "design#auction",
    "jobs": [
     "swe"
    ],
@@ -2552,7 +2552,7 @@
   },
   {
    "id": "rq-developer-0183",
-   "ref": "design#ownproject",
+   "ref": "se#manager",
    "jobs": [
     "swe"
    ],
@@ -2838,7 +2838,7 @@
   },
   {
    "id": "rq-developer-0203",
-   "ref": "aieng#r-design",
+   "ref": "design#rag",
    "jobs": [
     "ai-eng",
     "swe"
@@ -3387,7 +3387,7 @@
   },
   {
    "id": "rq-developer-0242",
-   "ref": "coding#heap",
+   "ref": "coding#select",
    "jobs": [
     "swe"
    ],
@@ -3639,7 +3639,7 @@
   },
   {
    "id": "rq-developer-0260",
-   "ref": "design#ownproject",
+   "ref": "se#manager",
    "jobs": [
     "swe"
    ],
@@ -4325,7 +4325,7 @@
   },
   {
    "id": "rq-developer-0309",
-   "ref": "",
+   "ref": "design#risk",
    "jobs": [
     "swe"
    ],
@@ -5039,7 +5039,7 @@
   },
   {
    "id": "rq-developer-0360",
-   "ref": "",
+   "ref": "design#crawler",
    "jobs": [
     "swe"
    ],
@@ -5333,7 +5333,7 @@
   },
   {
    "id": "rq-developer-0381",
-   "ref": "coding#dp",
+   "ref": "coding#lcs",
    "jobs": [
     "swe"
    ],
@@ -5445,7 +5445,7 @@
   },
   {
    "id": "rq-developer-0389",
-   "ref": "coding#dp",
+   "ref": "coding#lcs",
    "jobs": [
     "swe"
    ],
@@ -5543,7 +5543,7 @@
   },
   {
    "id": "rq-developer-0396",
-   "ref": "aieng#r-design",
+   "ref": "design#rag",
    "jobs": [
     "swe"
    ],
@@ -5781,7 +5781,7 @@
   },
   {
    "id": "rq-developer-0413",
-   "ref": "design#ownproject",
+   "ref": "se#manager",
    "jobs": [
     "swe"
    ],
@@ -6859,7 +6859,7 @@
   },
   {
    "id": "rq-developer-0490",
-   "ref": "",
+   "ref": "design#risk",
    "jobs": [
     "swe"
    ],
@@ -7083,7 +7083,7 @@
   },
   {
    "id": "rq-developer-0506",
-   "ref": "coding#binsearch",
+   "ref": "coding#select",
    "jobs": [
     "swe"
    ],
@@ -7713,7 +7713,7 @@
   },
   {
    "id": "rq-developer-0551",
-   "ref": "",
+   "ref": "design#auction",
    "jobs": [
     "swe"
    ],
@@ -7811,7 +7811,7 @@
   },
   {
    "id": "rq-developer-0558",
-   "ref": "sup-core",
+   "ref": "web#compute",
    "jobs": [
     "swe"
    ],
@@ -8077,7 +8077,7 @@
   },
   {
    "id": "rq-developer-0577",
-   "ref": "",
+   "ref": "coding#gobasics",
    "jobs": [
     "swe"
    ],
@@ -8091,7 +8091,7 @@
   },
   {
    "id": "rq-developer-0578",
-   "ref": "",
+   "ref": "coding#goroutines",
    "jobs": [
     "swe"
    ],
@@ -8301,7 +8301,7 @@
   },
   {
    "id": "rq-developer-0593",
-   "ref": "coding#dp",
+   "ref": "coding#lcs",
    "jobs": [
     "swe"
    ],
@@ -8329,7 +8329,7 @@
   },
   {
    "id": "rq-developer-0595",
-   "ref": "",
+   "ref": "coding#goroutines",
    "jobs": [
     "swe"
    ],
@@ -8469,7 +8469,7 @@
   },
   {
    "id": "rq-developer-0605",
-   "ref": "",
+   "ref": "coding#gobasics",
    "jobs": [
     "swe"
    ],
@@ -8483,7 +8483,7 @@
   },
   {
    "id": "rq-developer-0606",
-   "ref": "",
+   "ref": "coding#gobasics",
    "jobs": [
     "swe"
    ],
@@ -8497,7 +8497,7 @@
   },
   {
    "id": "rq-developer-0607",
-   "ref": "design#ownproject",
+   "ref": "se#manager",
    "jobs": [
     "swe"
    ],
@@ -8539,7 +8539,7 @@
   },
   {
    "id": "rq-developer-0610",
-   "ref": "",
+   "ref": "coding#gobasics",
    "jobs": [
     "swe"
    ],
@@ -8553,7 +8553,7 @@
   },
   {
    "id": "rq-developer-0611",
-   "ref": "",
+   "ref": "coding#gobasics",
    "jobs": [
     "swe"
    ],
@@ -8623,7 +8623,7 @@
   },
   {
    "id": "rq-developer-0616",
-   "ref": "",
+   "ref": "coding#cpp",
    "jobs": [
     "swe"
    ],
@@ -8637,7 +8637,7 @@
   },
   {
    "id": "rq-developer-0617",
-   "ref": "",
+   "ref": "coding#cpp",
    "jobs": [
     "swe"
    ],
@@ -8651,7 +8651,7 @@
   },
   {
    "id": "rq-developer-0618",
-   "ref": "",
+   "ref": "coding#cpp",
    "jobs": [
     "swe"
    ],
@@ -8665,7 +8665,7 @@
   },
   {
    "id": "rq-developer-0619",
-   "ref": "",
+   "ref": "design#livevideo",
    "jobs": [
     "swe"
    ],
@@ -8679,7 +8679,7 @@
   },
   {
    "id": "rq-developer-0620",
-   "ref": "",
+   "ref": "design#livevideo",
    "jobs": [
     "swe"
    ],
@@ -8735,7 +8735,7 @@
   },
   {
    "id": "rq-developer-0624",
-   "ref": "design#ownproject",
+   "ref": "se#manager",
    "jobs": [
     "swe"
    ],
@@ -8749,7 +8749,7 @@
   },
   {
    "id": "rq-developer-0625",
-   "ref": "design#ownproject",
+   "ref": "se#manager",
    "jobs": [
     "swe"
    ],
@@ -8903,7 +8903,7 @@
   },
   {
    "id": "rq-developer-0636",
-   "ref": "",
+   "ref": "coding#goroutines",
    "jobs": [
     "swe"
    ],
@@ -8917,7 +8917,7 @@
   },
   {
    "id": "rq-developer-0637",
-   "ref": "",
+   "ref": "coding#gobasics",
    "jobs": [
     "swe"
    ],
@@ -9197,7 +9197,7 @@
   },
   {
    "id": "rq-developer-0657",
-   "ref": "design#ownproject",
+   "ref": "se#manager",
    "jobs": [
     "swe"
    ],
@@ -9295,7 +9295,7 @@
   },
   {
    "id": "rq-developer-0664",
-   "ref": "",
+   "ref": "coding#goroutines",
    "jobs": [
     "swe"
    ],
@@ -9309,7 +9309,7 @@
   },
   {
    "id": "rq-developer-0665",
-   "ref": "",
+   "ref": "coding#gobasics",
    "jobs": [
     "swe"
    ],
@@ -9323,7 +9323,7 @@
   },
   {
    "id": "rq-developer-0666",
-   "ref": "",
+   "ref": "coding#goroutines",
    "jobs": [
     "swe"
    ],
@@ -9337,7 +9337,7 @@
   },
   {
    "id": "rq-developer-0667",
-   "ref": "",
+   "ref": "coding#goroutines",
    "jobs": [
     "swe"
    ],
@@ -9351,7 +9351,7 @@
   },
   {
    "id": "rq-developer-0668",
-   "ref": "",
+   "ref": "coding#gobasics",
    "jobs": [
     "swe"
    ],
@@ -9547,7 +9547,7 @@
   },
   {
    "id": "rq-developer-0682",
-   "ref": "",
+   "ref": "design#crawler",
    "jobs": [
     "swe"
    ],
@@ -9575,7 +9575,7 @@
   },
   {
    "id": "rq-developer-0684",
-   "ref": "design#ownproject",
+   "ref": "se#manager",
    "jobs": [
     "swe"
    ],
@@ -9645,7 +9645,7 @@
   },
   {
    "id": "rq-developer-0689",
-   "ref": "",
+   "ref": "coding#deadlock",
    "jobs": [
     "swe"
    ],
@@ -9659,7 +9659,7 @@
   },
   {
    "id": "rq-developer-0690",
-   "ref": "design#ownproject",
+   "ref": "se#manager",
    "jobs": [
     "swe"
    ],
@@ -9673,7 +9673,7 @@
   },
   {
    "id": "rq-developer-0691",
-   "ref": "",
+   "ref": "coding#gobasics",
    "jobs": [
     "swe"
    ],
@@ -9687,7 +9687,7 @@
   },
   {
    "id": "rq-developer-0692",
-   "ref": "",
+   "ref": "coding#goroutines",
    "jobs": [
     "swe"
    ],
@@ -9701,7 +9701,7 @@
   },
   {
    "id": "rq-developer-0693",
-   "ref": "",
+   "ref": "coding#gobasics",
    "jobs": [
     "swe"
    ],
@@ -9729,7 +9729,7 @@
   },
   {
    "id": "rq-developer-0695",
-   "ref": "",
+   "ref": "coding#gobasics",
    "jobs": [
     "swe"
    ],
@@ -9771,7 +9771,7 @@
   },
   {
    "id": "rq-developer-0698",
-   "ref": "",
+   "ref": "design#filestore",
    "jobs": [
     "swe"
    ],
@@ -9827,7 +9827,7 @@
   },
   {
    "id": "rq-developer-0702",
-   "ref": "",
+   "ref": "coding#gobasics",
    "jobs": [
     "swe"
    ],
@@ -9841,7 +9841,7 @@
   },
   {
    "id": "rq-developer-0703",
-   "ref": "",
+   "ref": "coding#gobasics",
    "jobs": [
     "swe"
    ],
@@ -9855,7 +9855,7 @@
   },
   {
    "id": "rq-developer-0704",
-   "ref": "",
+   "ref": "coding#goroutines",
    "jobs": [
     "swe"
    ],
@@ -9883,7 +9883,7 @@
   },
   {
    "id": "rq-developer-0706",
-   "ref": "design#ownproject",
+   "ref": "se#manager",
    "jobs": [
     "swe"
    ],
@@ -9967,7 +9967,7 @@
   },
   {
    "id": "rq-developer-0712",
-   "ref": "",
+   "ref": "coding#goroutines",
    "jobs": [
     "swe"
    ],
@@ -10065,7 +10065,7 @@
   },
   {
    "id": "rq-developer-0719",
-   "ref": "design#modelcost",
+   "ref": "aieng#d-model",
    "jobs": [
     "swe"
    ],
@@ -10079,7 +10079,7 @@
   },
   {
    "id": "rq-developer-0720",
-   "ref": "",
+   "ref": "coding#goroutines",
    "jobs": [
     "swe"
    ],
@@ -10093,7 +10093,7 @@
   },
   {
    "id": "rq-developer-0721",
-   "ref": "",
+   "ref": "coding#goroutines",
    "jobs": [
     "swe"
    ],
@@ -10135,7 +10135,7 @@
   },
   {
    "id": "rq-developer-0724",
-   "ref": "aieng#a-frame",
+   "ref": "aieng#a-multi",
    "jobs": [
     "ai-eng",
     "swe"
@@ -10441,7 +10441,7 @@
   },
   {
    "id": "rq-developer-0745",
-   "ref": "design#ownproject",
+   "ref": "se#manager",
    "jobs": [
     "ai-eng",
     "swe"
@@ -10583,7 +10583,7 @@
   },
   {
    "id": "rq-developer-0755",
-   "ref": "support#y-stories",
+   "ref": "hire#nopower",
    "jobs": [
     "swe"
    ],
@@ -10696,7 +10696,7 @@
   },
   {
    "id": "rq-developer-0763",
-   "ref": "design#agents",
+   "ref": "aieng#a-design",
    "jobs": [
     "fde",
     "swe"
@@ -10711,7 +10711,7 @@
   },
   {
    "id": "rq-developer-0764",
-   "ref": "design#ownproject",
+   "ref": "se#manager",
    "jobs": [
     "swe"
    ],
@@ -10753,7 +10753,7 @@
   },
   {
    "id": "rq-developer-0767",
-   "ref": "design#ownproject",
+   "ref": "se#manager",
    "jobs": [
     "swe"
    ],
@@ -11019,7 +11019,7 @@
   },
   {
    "id": "rq-developer-0786",
-   "ref": "",
+   "ref": "design#livevideo",
    "jobs": [
     "swe"
    ],
@@ -11033,7 +11033,7 @@
   },
   {
    "id": "rq-developer-0787",
-   "ref": "design#ownproject",
+   "ref": "se#manager",
    "jobs": [
     "swe"
    ],
@@ -11117,7 +11117,7 @@
   },
   {
    "id": "rq-developer-0793",
-   "ref": "design#modelcost",
+   "ref": "aieng#d-model",
    "jobs": [
     "swe"
    ],
@@ -11299,7 +11299,7 @@
   },
   {
    "id": "rq-developer-0806",
-   "ref": "design#ownproject",
+   "ref": "se#manager",
    "jobs": [
     "swe"
    ],
@@ -11383,7 +11383,7 @@
   },
   {
    "id": "rq-developer-0812",
-   "ref": "aieng#r-design",
+   "ref": "design#rag",
    "jobs": [
     "swe"
    ],
@@ -11439,7 +11439,7 @@
   },
   {
    "id": "rq-developer-0816",
-   "ref": "design#ownproject",
+   "ref": "se#manager",
    "jobs": [
     "swe"
    ],
@@ -11509,7 +11509,7 @@
   },
   {
    "id": "rq-developer-0821",
-   "ref": "sup-core",
+   "ref": "support#y-aws",
    "jobs": [
     "swe"
    ],
@@ -11593,7 +11593,7 @@
   },
   {
    "id": "rq-developer-0827",
-   "ref": "design#ownproject",
+   "ref": "se#manager",
    "jobs": [
     "swe"
    ],
@@ -11691,7 +11691,7 @@
   },
   {
    "id": "rq-developer-0834",
-   "ref": "coding#threads",
+   "ref": "coding#deadlock",
    "jobs": [
     "swe"
    ],
@@ -11705,7 +11705,7 @@
   },
   {
    "id": "rq-developer-0835",
-   "ref": "design#ownproject",
+   "ref": "se#manager",
    "jobs": [
     "swe"
    ],
@@ -11747,7 +11747,7 @@
   },
   {
    "id": "rq-developer-0838",
-   "ref": "",
+   "ref": "coding#gobasics",
    "jobs": [
     "swe"
    ],
@@ -11761,7 +11761,7 @@
   },
   {
    "id": "rq-developer-0839",
-   "ref": "",
+   "ref": "coding#gobasics",
    "jobs": [
     "swe"
    ],
@@ -11775,7 +11775,7 @@
   },
   {
    "id": "rq-developer-0840",
-   "ref": "",
+   "ref": "coding#gobasics",
    "jobs": [
     "swe"
    ],
@@ -11789,7 +11789,7 @@
   },
   {
    "id": "rq-developer-0841",
-   "ref": "",
+   "ref": "coding#goroutines",
    "jobs": [
     "swe"
    ],
@@ -11803,7 +11803,7 @@
   },
   {
    "id": "rq-developer-0842",
-   "ref": "",
+   "ref": "coding#gobasics",
    "jobs": [
     "swe"
    ],
@@ -11831,7 +11831,7 @@
   },
   {
    "id": "rq-developer-0844",
-   "ref": "",
+   "ref": "coding#goroutines",
    "jobs": [
     "swe"
    ],
@@ -11887,7 +11887,7 @@
   },
   {
    "id": "rq-developer-0848",
-   "ref": "",
+   "ref": "coding#gobasics",
    "jobs": [
     "swe"
    ],
@@ -11901,7 +11901,7 @@
   },
   {
    "id": "rq-developer-0849",
-   "ref": "",
+   "ref": "coding#gobasics",
    "jobs": [
     "swe"
    ],
@@ -11915,7 +11915,7 @@
   },
   {
    "id": "rq-developer-0850",
-   "ref": "sup-core",
+   "ref": "support#y-aws",
    "jobs": [
     "swe"
    ],
@@ -11957,7 +11957,7 @@
   },
   {
    "id": "rq-developer-0853",
-   "ref": "",
+   "ref": "coding#gobasics",
    "jobs": [
     "swe"
    ],
@@ -11971,7 +11971,7 @@
   },
   {
    "id": "rq-developer-0854",
-   "ref": "design#ownproject",
+   "ref": "se#manager",
    "jobs": [
     "swe"
    ],
@@ -12013,7 +12013,7 @@
   },
   {
    "id": "rq-developer-0857",
-   "ref": "web#code-python",
+   "ref": "coding#pyquick",
    "jobs": [
     "swe"
    ],
@@ -12041,7 +12041,7 @@
   },
   {
    "id": "rq-developer-0859",
-   "ref": "design#ownproject",
+   "ref": "se#manager",
    "jobs": [
     "swe"
    ],
@@ -12069,7 +12069,7 @@
   },
   {
    "id": "rq-developer-0861",
-   "ref": "",
+   "ref": "coding#gobasics",
    "jobs": [
     "swe"
    ],
@@ -12125,7 +12125,7 @@
   },
   {
    "id": "rq-developer-0865",
-   "ref": "network#methods",
+   "ref": "network#http",
    "jobs": [
     "swe"
    ],
@@ -12153,7 +12153,7 @@
   },
   {
    "id": "rq-developer-0867",
-   "ref": "",
+   "ref": "coding#gobasics",
    "jobs": [
     "swe"
    ],
@@ -12209,7 +12209,7 @@
   },
   {
    "id": "rq-developer-0871",
-   "ref": "design#ownproject",
+   "ref": "se#manager",
    "jobs": [
     "swe"
    ],
@@ -12251,7 +12251,7 @@
   },
   {
    "id": "rq-developer-0874",
-   "ref": "coding#threads",
+   "ref": "coding#deadlock",
    "jobs": [
     "swe"
    ],
@@ -12461,7 +12461,7 @@
   },
   {
    "id": "rq-developer-0889",
-   "ref": "design#ownproject",
+   "ref": "se#manager",
    "jobs": [
     "swe"
    ],
@@ -12573,7 +12573,7 @@
   },
   {
    "id": "rq-developer-0897",
-   "ref": "design#ownproject",
+   "ref": "se#manager",
    "jobs": [
     "swe"
    ],
@@ -12797,7 +12797,7 @@
   },
   {
    "id": "rq-developer-0913",
-   "ref": "design#ownproject",
+   "ref": "se#manager",
    "jobs": [
     "swe"
    ],
@@ -13091,7 +13091,7 @@
   },
   {
    "id": "rq-developer-0934",
-   "ref": "",
+   "ref": "coding#riddles",
    "jobs": [
     "swe"
    ],
@@ -13511,7 +13511,7 @@
   },
   {
    "id": "rq-developer-0964",
-   "ref": "",
+   "ref": "design#feed",
    "jobs": [
     "swe"
    ],
@@ -13665,7 +13665,7 @@
   },
   {
    "id": "rq-developer-0975",
-   "ref": "coding#threads",
+   "ref": "coding#deadlock",
    "jobs": [
     "swe"
    ],
@@ -13833,7 +13833,7 @@
   },
   {
    "id": "rq-developer-0987",
-   "ref": "network#methods",
+   "ref": "network#http",
    "jobs": [
     "swe"
    ],
@@ -13917,7 +13917,7 @@
   },
   {
    "id": "rq-developer-0993",
-   "ref": "sup-auth",
+   "ref": "web#web-oauth",
    "jobs": [
     "swe"
    ],
@@ -13945,7 +13945,7 @@
   },
   {
    "id": "rq-developer-0995",
-   "ref": "design#ownproject",
+   "ref": "se#manager",
    "jobs": [
     "swe"
    ],
@@ -14295,7 +14295,7 @@
   },
   {
    "id": "rq-developer-1020",
-   "ref": "coding#stack",
+   "ref": "coding#parse",
    "jobs": [
     "swe"
    ],
@@ -14309,7 +14309,7 @@
   },
   {
    "id": "rq-developer-1021",
-   "ref": "",
+   "ref": "design#feed",
    "jobs": [
     "swe"
    ],
@@ -14533,7 +14533,7 @@
   },
   {
    "id": "rq-developer-1037",
-   "ref": "support#y-stories",
+   "ref": "hire#lowperf",
    "jobs": [
     "swe"
    ],
@@ -14858,7 +14858,7 @@
   },
   {
    "id": "rq-developer-1060",
-   "ref": "coding#warmups",
+   "ref": "coding#parse",
    "jobs": [
     "swe"
    ],
@@ -14886,7 +14886,7 @@
   },
   {
    "id": "rq-developer-1062",
-   "ref": "support#y-stories",
+   "ref": "hire#disagree",
    "jobs": [
     "swe"
    ],
@@ -14900,7 +14900,7 @@
   },
   {
    "id": "rq-developer-1063",
-   "ref": "design#ownproject",
+   "ref": "se#manager",
    "jobs": [
     "swe"
    ],
@@ -15054,7 +15054,7 @@
   },
   {
    "id": "rq-developer-1074",
-   "ref": "support#y-stories",
+   "ref": "se#stories",
    "jobs": [
     "swe"
    ],
@@ -15082,7 +15082,7 @@
   },
   {
    "id": "rq-developer-1076",
-   "ref": "design#ownproject",
+   "ref": "se#manager",
    "jobs": [
     "swe"
    ],
@@ -15096,7 +15096,7 @@
   },
   {
    "id": "rq-developer-1077",
-   "ref": "support#y-stories",
+   "ref": "se#stories",
    "jobs": [
     "swe"
    ],
@@ -15320,7 +15320,7 @@
   },
   {
    "id": "rq-developer-1093",
-   "ref": "web#code-python",
+   "ref": "coding#pyquick",
    "jobs": [
     "swe"
    ],
@@ -15474,7 +15474,7 @@
   },
   {
    "id": "rq-developer-1104",
-   "ref": "sup-core",
+   "ref": "web#compute",
    "jobs": [
     "swe"
    ],
@@ -15698,7 +15698,7 @@
   },
   {
    "id": "rq-developer-1120",
-   "ref": "sup-auth",
+   "ref": "web#web-oauth",
    "jobs": [
     "swe"
    ],
@@ -15782,7 +15782,7 @@
   },
   {
    "id": "rq-developer-1126",
-   "ref": "web#code-git",
+   "ref": "devops#git",
    "jobs": [
     "swe"
    ],
@@ -15824,7 +15824,7 @@
   },
   {
    "id": "rq-developer-1129",
-   "ref": "sup-core",
+   "ref": "web#compute",
    "jobs": [
     "swe"
    ],
@@ -15978,7 +15978,7 @@
   },
   {
    "id": "rq-developer-1140",
-   "ref": "sup-ch-signin",
+   "ref": "web#web-jwt",
    "jobs": [
     "support"
    ],
@@ -16076,7 +16076,7 @@
   },
   {
    "id": "rq-developer-1147",
-   "ref": "network#methods",
+   "ref": "network#http",
    "jobs": [
     "swe"
    ],
@@ -16328,7 +16328,7 @@
   },
   {
    "id": "rq-developer-1165",
-   "ref": "coding#threads",
+   "ref": "coding#deadlock",
    "jobs": [
     "swe"
    ],
@@ -16552,7 +16552,7 @@
   },
   {
    "id": "rq-developer-1181",
-   "ref": "coding#threads",
+   "ref": "coding#deadlock",
    "jobs": [
     "swe"
    ],
@@ -16664,7 +16664,7 @@
   },
   {
    "id": "rq-developer-1189",
-   "ref": "coding#threads",
+   "ref": "coding#deadlock",
    "jobs": [
     "swe"
    ],
@@ -16790,7 +16790,7 @@
   },
   {
    "id": "rq-developer-1198",
-   "ref": "web#code-python",
+   "ref": "coding#pyquick",
    "jobs": [
     "swe"
    ],
@@ -16832,7 +16832,7 @@
   },
   {
    "id": "rq-developer-1201",
-   "ref": "design#ownproject",
+   "ref": "se#manager",
    "jobs": [
     "swe"
    ],
@@ -16944,7 +16944,7 @@
   },
   {
    "id": "rq-developer-1209",
-   "ref": "design#ownproject",
+   "ref": "se#manager",
    "jobs": [
     "swe"
    ],
@@ -17000,7 +17000,7 @@
   },
   {
    "id": "rq-developer-1213",
-   "ref": "support#y-stories",
+   "ref": "hire#nopower",
    "jobs": [
     "swe"
    ],
@@ -17630,7 +17630,7 @@
   },
   {
    "id": "rq-developer-1258",
-   "ref": "web#code-python",
+   "ref": "coding#pyquick",
    "jobs": [
     "swe"
    ],
@@ -17756,7 +17756,7 @@
   },
   {
    "id": "rq-developer-1267",
-   "ref": "sup-core",
+   "ref": "support#y-aws",
    "jobs": [
     "swe"
    ],
@@ -17784,7 +17784,7 @@
   },
   {
    "id": "rq-developer-1269",
-   "ref": "design#ownproject",
+   "ref": "se#manager",
    "jobs": [
     "swe"
    ],
@@ -17798,7 +17798,7 @@
   },
   {
    "id": "rq-developer-1270",
-   "ref": "design#ownproject",
+   "ref": "se#manager",
    "jobs": [
     "swe"
    ],
@@ -18036,7 +18036,7 @@
   },
   {
    "id": "rq-developer-1287",
-   "ref": "design#ownproject",
+   "ref": "se#manager",
    "jobs": [
     "swe"
    ],
@@ -18148,7 +18148,7 @@
   },
   {
    "id": "rq-developer-1295",
-   "ref": "support#y-stories",
+   "ref": "hire#conflict",
    "jobs": [
     "swe"
    ],
@@ -18218,7 +18218,7 @@
   },
   {
    "id": "rq-developer-1300",
-   "ref": "design#ownproject",
+   "ref": "se#manager",
    "jobs": [
     "swe"
    ],
@@ -18288,7 +18288,7 @@
   },
   {
    "id": "rq-developer-1305",
-   "ref": "sup-core",
+   "ref": "psk-gcp",
    "jobs": [
     "swe"
    ],
@@ -18428,7 +18428,7 @@
   },
   {
    "id": "rq-developer-1315",
-   "ref": "web#web-status",
+   "ref": "network#http",
    "jobs": [
     "swe"
    ],
@@ -18442,7 +18442,7 @@
   },
   {
    "id": "rq-developer-1316",
-   "ref": "web#web-status",
+   "ref": "network#http",
    "jobs": [
     "swe"
    ],
@@ -18484,7 +18484,7 @@
   },
   {
    "id": "rq-developer-1319",
-   "ref": "design#ownproject",
+   "ref": "se#manager",
    "jobs": [
     "swe"
    ],
@@ -18750,7 +18750,7 @@
   },
   {
    "id": "rq-developer-1338",
-   "ref": "",
+   "ref": "design#filestore",
    "jobs": [
     "swe"
    ],
@@ -19240,7 +19240,7 @@
   },
   {
    "id": "rq-developer-1373",
-   "ref": "web#code-git",
+   "ref": "devops#git",
    "jobs": [
     "swe"
    ],
@@ -19618,7 +19618,7 @@
   },
   {
    "id": "rq-developer-1400",
-   "ref": "web#code-python",
+   "ref": "coding#pyquick",
    "jobs": [
     "swe"
    ],
@@ -20444,7 +20444,7 @@
   },
   {
    "id": "rq-developer-1459",
-   "ref": "network#methods",
+   "ref": "network#http",
    "jobs": [
     "swe"
    ],
@@ -20696,7 +20696,7 @@
   },
   {
    "id": "rq-developer-1477",
-   "ref": "web#code-python",
+   "ref": "coding#pyquick",
    "jobs": [
     "swe"
    ],
@@ -20780,7 +20780,7 @@
   },
   {
    "id": "rq-developer-1483",
-   "ref": "web#code-python",
+   "ref": "coding#pyquick",
    "jobs": [
     "swe"
    ],
@@ -21200,7 +21200,7 @@
   },
   {
    "id": "rq-developer-1513",
-   "ref": "web#code-git",
+   "ref": "devops#git",
    "jobs": [
     "swe"
    ],
@@ -21536,7 +21536,7 @@
   },
   {
    "id": "rq-developer-1537",
-   "ref": "",
+   "ref": "coding#semhtml",
    "jobs": [
     "swe"
    ],
@@ -21648,7 +21648,7 @@
   },
   {
    "id": "rq-developer-1545",
-   "ref": "",
+   "ref": "coding#semhtml",
    "jobs": [
     "swe"
    ],
@@ -21774,7 +21774,7 @@
   },
   {
    "id": "rq-developer-1554",
-   "ref": "sup-auth",
+   "ref": "web#web-oauth",
    "jobs": [
     "swe"
    ],
@@ -21872,7 +21872,7 @@
   },
   {
    "id": "rq-developer-1561",
-   "ref": "network#methods",
+   "ref": "network#http",
    "jobs": [
     "swe"
    ],
@@ -22110,7 +22110,7 @@
   },
   {
    "id": "rq-developer-1578",
-   "ref": "network#methods",
+   "ref": "network#http",
    "jobs": [
     "swe"
    ],
@@ -22586,7 +22586,7 @@
   },
   {
    "id": "rq-developer-1612",
-   "ref": "",
+   "ref": "coding#semhtml",
    "jobs": [
     "swe"
    ],
@@ -22908,7 +22908,7 @@
   },
   {
    "id": "rq-developer-1635",
-   "ref": "web#web-status",
+   "ref": "network#http",
    "jobs": [
     "swe"
    ],
@@ -23146,7 +23146,7 @@
   },
   {
    "id": "rq-developer-1652",
-   "ref": "network#methods",
+   "ref": "network#http",
    "jobs": [
     "swe"
    ],
@@ -23615,7 +23615,7 @@
   },
   {
    "id": "rq-developer-1685",
-   "ref": "web#code-python",
+   "ref": "coding#pyquick",
    "jobs": [
     "data-eng",
     "swe"
@@ -23660,7 +23660,7 @@
   },
   {
    "id": "rq-developer-1688",
-   "ref": "",
+   "ref": "coding#cpp",
    "jobs": [
     "data-eng",
     "swe"
@@ -23910,7 +23910,7 @@
   },
   {
    "id": "rq-developer-1705",
-   "ref": "network#methods",
+   "ref": "network#http",
    "jobs": [
     "swe"
    ],
@@ -24008,7 +24008,7 @@
   },
   {
    "id": "rq-developer-1712",
-   "ref": "web#web-status",
+   "ref": "network#http",
    "jobs": [
     "swe"
    ],
@@ -24106,7 +24106,7 @@
   },
   {
    "id": "rq-developer-1719",
-   "ref": "sup-auth",
+   "ref": "web#web-oauth",
    "jobs": [
     "swe"
    ],
@@ -24120,7 +24120,7 @@
   },
   {
    "id": "rq-developer-1720",
-   "ref": "web#web-status",
+   "ref": "network#http",
    "jobs": [
     "swe"
    ],
@@ -24246,7 +24246,7 @@
   },
   {
    "id": "rq-developer-1729",
-   "ref": "",
+   "ref": "coding#cpp",
    "jobs": [
     "swe"
    ],
@@ -24288,7 +24288,7 @@
   },
   {
    "id": "rq-developer-1732",
-   "ref": "network#methods",
+   "ref": "network#http",
    "jobs": [
     "swe"
    ],
@@ -24344,7 +24344,7 @@
   },
   {
    "id": "rq-developer-1736",
-   "ref": "coding#threads",
+   "ref": "coding#deadlock",
    "jobs": [
     "swe"
    ],
@@ -24386,7 +24386,7 @@
   },
   {
    "id": "rq-developer-1739",
-   "ref": "",
+   "ref": "coding#cpp",
    "jobs": [
     "swe"
    ],
@@ -24792,7 +24792,7 @@
   },
   {
    "id": "rq-developer-1768",
-   "ref": "network#methods",
+   "ref": "network#http",
    "jobs": [
     "swe"
    ],
@@ -24988,7 +24988,7 @@
   },
   {
    "id": "rq-developer-1782",
-   "ref": "",
+   "ref": "coding#cpp",
    "jobs": [
     "swe"
    ],
@@ -25016,7 +25016,7 @@
   },
   {
    "id": "rq-developer-1784",
-   "ref": "network#methods",
+   "ref": "network#http",
    "jobs": [
     "swe"
    ],
@@ -25030,7 +25030,7 @@
   },
   {
    "id": "rq-developer-1785",
-   "ref": "web#web-status",
+   "ref": "network#http",
    "jobs": [
     "swe"
    ],
@@ -25422,7 +25422,7 @@
   },
   {
    "id": "rq-developer-1813",
-   "ref": "web#web-status",
+   "ref": "network#http",
    "jobs": [
     "swe"
    ],
@@ -25898,7 +25898,7 @@
   },
   {
    "id": "rq-developer-1847",
-   "ref": "sup-core",
+   "ref": "support#y-aws",
    "jobs": [
     "swe"
    ],
@@ -25912,7 +25912,7 @@
   },
   {
    "id": "rq-developer-1848",
-   "ref": "web#code-git",
+   "ref": "devops#git",
    "jobs": [
     "swe"
    ],
@@ -26038,7 +26038,7 @@
   },
   {
    "id": "rq-developer-1857",
-   "ref": "sup-auth",
+   "ref": "web#web-oauth",
    "jobs": [
     "swe"
    ],
@@ -26122,7 +26122,7 @@
   },
   {
    "id": "rq-developer-1863",
-   "ref": "design#ownproject",
+   "ref": "se#manager",
    "jobs": [
     "swe"
    ],
@@ -26136,7 +26136,7 @@
   },
   {
    "id": "rq-developer-1864",
-   "ref": "design#ownproject",
+   "ref": "se#manager",
    "jobs": [
     "swe"
    ],
@@ -26178,7 +26178,7 @@
   },
   {
    "id": "rq-developer-1867",
-   "ref": "",
+   "ref": "design#feed",
    "jobs": [
     "swe"
    ],
@@ -26234,7 +26234,7 @@
   },
   {
    "id": "rq-developer-1871",
-   "ref": "design#ownproject",
+   "ref": "se#manager",
    "jobs": [
     "swe"
    ],
@@ -26304,7 +26304,7 @@
   },
   {
    "id": "rq-developer-1876",
-   "ref": "design#ownproject",
+   "ref": "se#manager",
    "jobs": [
     "swe"
    ],
@@ -26360,7 +26360,7 @@
   },
   {
    "id": "rq-developer-1880",
-   "ref": "design#ownproject",
+   "ref": "se#manager",
    "jobs": [
     "swe"
    ],
@@ -26374,7 +26374,7 @@
   },
   {
    "id": "rq-developer-1881",
-   "ref": "design#ownproject",
+   "ref": "se#manager",
    "jobs": [
     "swe"
    ],
@@ -26556,7 +26556,7 @@
   },
   {
    "id": "rq-developer-1894",
-   "ref": "design#ownproject",
+   "ref": "se#manager",
    "jobs": [
     "swe"
    ],
@@ -26612,7 +26612,7 @@
   },
   {
    "id": "rq-developer-1898",
-   "ref": "design#ownproject",
+   "ref": "se#manager",
    "jobs": [
     "swe"
    ],
@@ -26892,7 +26892,7 @@
   },
   {
    "id": "rq-developer-1918",
-   "ref": "design#ownproject",
+   "ref": "se#manager",
    "jobs": [
     "swe"
    ],
@@ -26906,7 +26906,7 @@
   },
   {
    "id": "rq-developer-1919",
-   "ref": "support#y-stories",
+   "ref": "hire#teammate",
    "jobs": [
     "swe"
    ],
@@ -27102,7 +27102,7 @@
   },
   {
    "id": "rq-developer-1933",
-   "ref": "design#ownproject",
+   "ref": "se#manager",
    "jobs": [
     "swe"
    ],
@@ -27228,7 +27228,7 @@
   },
   {
    "id": "rq-developer-1942",
-   "ref": "design#ownproject",
+   "ref": "se#manager",
    "jobs": [
     "swe"
    ],
@@ -27354,7 +27354,7 @@
   },
   {
    "id": "rq-developer-1951",
-   "ref": "",
+   "ref": "hire#notmyjob",
    "jobs": [
     "swe"
    ],
@@ -27368,7 +27368,7 @@
   },
   {
    "id": "rq-developer-1952",
-   "ref": "support#y-stories",
+   "ref": "hire#conflict",
    "jobs": [
     "swe"
    ],
@@ -27522,7 +27522,7 @@
   },
   {
    "id": "rq-developer-1963",
-   "ref": "",
+   "ref": "design#filestore",
    "jobs": [
     "swe"
    ],
@@ -27704,7 +27704,7 @@
   },
   {
    "id": "rq-developer-1976",
-   "ref": "support#y-stories",
+   "ref": "hire#conflict",
    "jobs": [
     "swe"
    ],
@@ -27816,7 +27816,7 @@
   },
   {
    "id": "rq-developer-1984",
-   "ref": "support#y-stories",
+   "ref": "hire#conflict",
    "jobs": [
     "swe"
    ],
@@ -27844,7 +27844,7 @@
   },
   {
    "id": "rq-developer-1986",
-   "ref": "design#ownproject",
+   "ref": "se#manager",
    "jobs": [
     "swe"
    ],
@@ -27928,7 +27928,7 @@
   },
   {
    "id": "rq-developer-1992",
-   "ref": "design#ownproject",
+   "ref": "se#manager",
    "jobs": [
     "swe"
    ],
@@ -28166,7 +28166,7 @@
   },
   {
    "id": "rq-developer-2009",
-   "ref": "design#ownproject",
+   "ref": "se#manager",
    "jobs": [
     "swe"
    ],
@@ -28180,7 +28180,7 @@
   },
   {
    "id": "rq-developer-2010",
-   "ref": "support#y-stories",
+   "ref": "hire#conflict",
    "jobs": [
     "swe"
    ],
@@ -28320,7 +28320,7 @@
   },
   {
    "id": "rq-developer-2020",
-   "ref": "support#y-stories",
+   "ref": "hire#conflict",
    "jobs": [
     "swe"
    ],
@@ -28404,7 +28404,7 @@
   },
   {
    "id": "rq-developer-2026",
-   "ref": "hire#manager",
+   "ref": "hire#strengths",
    "jobs": [
     "swe"
    ],
@@ -28740,7 +28740,7 @@
   },
   {
    "id": "rq-developer-2050",
-   "ref": "",
+   "ref": "design#aggregator",
    "jobs": [
     "swe"
    ],
@@ -28782,7 +28782,7 @@
   },
   {
    "id": "rq-developer-2053",
-   "ref": "network#methods",
+   "ref": "network#http",
    "jobs": [
     "swe"
    ],
@@ -29132,7 +29132,7 @@
   },
   {
    "id": "rq-developer-2078",
-   "ref": "",
+   "ref": "coding#riddles",
    "jobs": [
     "swe"
    ],
@@ -29202,7 +29202,7 @@
   },
   {
    "id": "rq-developer-2083",
-   "ref": "support#y-stories",
+   "ref": "se#stories",
    "jobs": [
     "swe"
    ],
@@ -29286,7 +29286,7 @@
   },
   {
    "id": "rq-developer-2089",
-   "ref": "design#ownproject",
+   "ref": "se#manager",
    "jobs": [
     "swe"
    ],
@@ -29300,7 +29300,7 @@
   },
   {
    "id": "rq-developer-2090",
-   "ref": "",
+   "ref": "design#feed",
    "jobs": [
     "swe"
    ],
@@ -29846,7 +29846,7 @@
   },
   {
    "id": "rq-developer-2129",
-   "ref": "support#y-stories",
+   "ref": "se#stories",
    "jobs": [
     "swe"
    ],
@@ -29860,7 +29860,7 @@
   },
   {
    "id": "rq-developer-2130",
-   "ref": "design#ownproject",
+   "ref": "se#manager",
    "jobs": [
     "swe"
    ],
@@ -30084,7 +30084,7 @@
   },
   {
    "id": "rq-developer-2146",
-   "ref": "support#y-stories",
+   "ref": "hire#conflict",
    "jobs": [
     "swe"
    ],
@@ -30168,7 +30168,7 @@
   },
   {
    "id": "rq-developer-2152",
-   "ref": "design#ownproject",
+   "ref": "se#manager",
    "jobs": [
     "swe"
    ],
@@ -30182,7 +30182,7 @@
   },
   {
    "id": "rq-developer-2153",
-   "ref": "design#ownproject",
+   "ref": "se#manager",
    "jobs": [
     "swe"
    ],
@@ -30364,7 +30364,7 @@
   },
   {
    "id": "rq-developer-2166",
-   "ref": "",
+   "ref": "design#aggregator",
    "jobs": [
     "swe"
    ],
@@ -30378,7 +30378,7 @@
   },
   {
    "id": "rq-developer-2167",
-   "ref": "design#ownproject",
+   "ref": "se#manager",
    "jobs": [
     "swe"
    ],
@@ -30406,7 +30406,7 @@
   },
   {
    "id": "rq-developer-2169",
-   "ref": "design#ownproject",
+   "ref": "se#manager",
    "jobs": [
     "swe"
    ],
@@ -30490,7 +30490,7 @@
   },
   {
    "id": "rq-developer-2175",
-   "ref": "design#ownproject",
+   "ref": "se#manager",
    "jobs": [
     "swe"
    ],
@@ -30532,7 +30532,7 @@
   },
   {
    "id": "rq-developer-2178",
-   "ref": "",
+   "ref": "design#crawler",
    "jobs": [
     "swe"
    ],
@@ -30574,7 +30574,7 @@
   },
   {
    "id": "rq-developer-2181",
-   "ref": "",
+   "ref": "design#feed",
    "jobs": [
     "swe"
    ],
@@ -30770,7 +30770,7 @@
   },
   {
    "id": "rq-developer-2195",
-   "ref": "design#ownproject",
+   "ref": "se#manager",
    "jobs": [
     "swe"
    ],
@@ -30910,7 +30910,7 @@
   },
   {
    "id": "rq-developer-2205",
-   "ref": "design#ownproject",
+   "ref": "se#manager",
    "jobs": [
     "swe"
    ],
@@ -30924,7 +30924,7 @@
   },
   {
    "id": "rq-developer-2206",
-   "ref": "coding#stack",
+   "ref": "coding#parse",
    "jobs": [
     "swe"
    ],
@@ -30938,7 +30938,7 @@
   },
   {
    "id": "rq-developer-2207",
-   "ref": "design#ownproject",
+   "ref": "se#manager",
    "jobs": [
     "swe"
    ],
@@ -30980,7 +30980,7 @@
   },
   {
    "id": "rq-developer-2210",
-   "ref": "support#y-stories",
+   "ref": "se#stories",
    "jobs": [
     "swe"
    ],
@@ -31092,7 +31092,7 @@
   },
   {
    "id": "rq-developer-2218",
-   "ref": "design#ownproject",
+   "ref": "se#manager",
    "jobs": [
     "swe"
    ],
@@ -31148,7 +31148,7 @@
   },
   {
    "id": "rq-developer-2222",
-   "ref": "design#ownproject",
+   "ref": "se#manager",
    "jobs": [
     "swe"
    ],
@@ -31344,7 +31344,7 @@
   },
   {
    "id": "rq-developer-2236",
-   "ref": "design#ownproject",
+   "ref": "se#manager",
    "jobs": [
     "swe"
    ],
@@ -31414,7 +31414,7 @@
   },
   {
    "id": "rq-developer-2241",
-   "ref": "design#ownproject",
+   "ref": "se#manager",
    "jobs": [
     "swe"
    ],
@@ -31912,7 +31912,7 @@
     "Find all nodes at distance k."
    ]
   },
-  "design#ownproject": {
+  "se#manager": {
    "ask": "Walk me through a project that you built.",
    "also": [
     "What was the hardest part of your project?",
@@ -32142,12 +32142,9 @@
     "How does a sliding window limiter work?"
    ]
   },
-  "support#y-stories": {
-   "ask": "Tell me about a conflict with a colleague.",
-   "also": [
-    "When did you disagree with a technical decision?",
-    "How do you work with several teams?"
-   ]
+  "se#stories": {
+   "ask": "Tell me about a difficult situation at work, and how you handled it.",
+   "also": []
   },
   "coding#micro": {
    "ask": "Monolith or microservices: what would you choose, and why?",
@@ -32247,12 +32244,6 @@
    "ask": "What is virtual memory?",
    "also": [
     "How do processes and memory work in an operating system?"
-   ]
-  },
-  "network#methods": {
-   "ask": "What is the difference between GET and POST?",
-   "also": [
-    "What is the difference between PUT and PATCH?"
    ]
   },
   "coding#slowcode": {
@@ -32379,139 +32370,207 @@
   "coding#tests": {
    "ask": "Take an online coding test before the interviews.",
    "also": []
+  },
+  "design#auction": {
+   "ask": "Design an auction platform.",
+   "also": [
+    "Hundreds of people bid in the last second. Who wins?",
+    "Build an auction in memory where the highest bid that nobody else made wins."
+   ]
+  },
+  "coding#select": {
+   "ask": "Find the k-th largest number without sorting the whole list.",
+   "also": [
+    "Find the median of a billion unordered numbers.",
+    "How does quickselect work, and what does it cost?"
+   ]
+  },
+  "design#risk": {
+   "ask": "Design a check that blocks risky payments or bookings.",
+   "also": [
+    "Design a risk engine.",
+    "Customers book now and pay later. How do you stop stolen cards?"
+   ]
+  },
+  "design#crawler": {
+   "ask": "Design a web crawler.",
+   "also": [
+    "Design a web scraper.",
+    "With 1 MB of memory, how do you skip addresses that you've seen?"
+   ]
+  },
+  "coding#lcs": {
+   "ask": "How long is the longest common subsequence of two strings?",
+   "also": [
+    "Find the longest increasing subsequence.",
+    "Explain Kadane's algorithm.",
+    "Find the longest common substring of several strings."
+   ]
+  },
+  "coding#gobasics": {
+   "ask": "What is the difference between an array and a slice in Go?",
+   "also": [
+    "What does defer do, and in which order do deferred calls run?",
+    "How does garbage collection work in Go?",
+    "What is escape analysis?",
+    "What is an interface in Go?"
+   ]
+  },
+  "coding#goroutines": {
+   "ask": "What is a goroutine, and how does Go run so many of them at once?",
+   "also": [
+    "How does a goroutine differ from a thread?",
+    "What is the difference between a buffered and an unbuffered channel?",
+    "How do you stop a goroutine, and how do you find one that never ends?",
+    "How do you make a map safe for several goroutines?"
+   ]
+  },
+  "coding#cpp": {
+   "ask": "How do new and delete differ from malloc and free in C++?",
+   "also": [
+    "How do you avoid memory leaks in C++?",
+    "What is a virtual function table?",
+    "Compare a compiled and an interpreted language, such as C++ and Python.",
+    "What is the difference between JIT and AOT compilation?"
+   ]
+  },
+  "design#livevideo": {
+   "ask": "Design a live video stream. How do RTMP and HLS differ?",
+   "also": [
+    "Picture and sound don't match. What do you do?",
+    "Design a video or data streaming system."
+   ]
+  },
+  "coding#deadlock": {
+   "ask": "What is a deadlock, and how do you prevent one?",
+   "also": [
+    "Which conditions does a deadlock need?",
+    "What is the difference between a deadlock and a livelock?",
+    "A program hangs. How do you find out if it is a deadlock?"
+   ]
+  },
+  "design#filestore": {
+   "ask": "Design a service like Dropbox, and store the same file only once.",
+   "also": [
+    "Design an upload service for large files that also finds duplicates.",
+    "Upload a file over TCP and show live progress.",
+    "Design an upload API for very many files with Node and Postgres."
+   ]
+  },
+  "hire#nopower": {
+   "ask": "Tell me about a time you needed help from people who did not report to you.",
+   "also": [
+    "You need help from another team, and they refuse. What do you do?",
+    "How do you get people from different teams to work together?",
+    "You made an unpopular decision. How did you win people over?",
+    "Tell me about a big result you got without any authority."
+   ]
+  },
+  "coding#pyquick": {
+   "ask": "A few quick Python questions first. What do args and kwargs do?",
+   "also": [
+    "Why does Python round 6.5 to 6, but 7.5 to 8?",
+    "What is the walrus operator?",
+    "What is the difference between a list and an array?",
+    "Is Python compiled or interpreted?",
+    "What is a lambda in Python?",
+    "When would you use Python rather than Java?"
+   ]
+  },
+  "coding#riddles": {
+   "ask": "Three boxes hold screws, nails and a mix, and every label is wrong. How many pieces must you take out?",
+   "also": [
+    "Four people cross a bridge at night with one lamp. What is the shortest time?",
+    "Measure nine minutes with two hourglasses.",
+    "Ten people shake hands once with each other. How many handshakes are there?"
+   ]
+  },
+  "design#feed": {
+   "ask": "Design a news feed with posts and follows.",
+   "also": [
+    "Design Twitter.",
+    "Post, follow, unfollow, and show the latest ten posts.",
+    "Which tables does a photo app need?",
+    "Design an app for short videos."
+   ]
+  },
+  "coding#parse": {
+   "ask": "Check whether a string is a valid IPv4 address.",
+   "also": [
+    "Build a basic calculator for a string such as 2 + 3 * (4 - 1).",
+    "Multiply two very big numbers that are given as strings."
+   ]
+  },
+  "hire#lowperf": {
+   "ask": "Tell me about someone on your team who was not doing well. What did you do?",
+   "also": [
+    "How do you manage someone who performs badly?",
+    "Did you ever have to let someone go?",
+    "Tell me about a colleague who needed help to get back on track.",
+    "How do you get your team to do better work?"
+   ]
+  },
+  "hire#disagree": {
+   "ask": "Tell me about a time you disagreed with your manager.",
+   "also": [
+    "How do you deal with a conflict with your manager?",
+    "Management decided something that you thought was wrong. What did you do?",
+    "Tell me about a time you changed somebody's mind.",
+    "Tell me about a time you convinced your leaders to do something they did not want."
+   ]
+  },
+  "hire#conflict": {
+   "ask": "Tell me about a conflict with a coworker. How did it end?",
+   "also": [
+    "How do you handle conflict at work?",
+    "How do you deal with a difficult stakeholder?",
+    "You and a stakeholder did not agree. What happened?",
+    "Tell me about a time you clashed with the engineers.",
+    "Tell me about a conflict that never got solved."
+   ]
+  },
+  "coding#semhtml": {
+   "ask": "What is semantic HTML, and how do you make a page accessible?",
+   "also": [
+    "When do you use ARIA roles?",
+    "Why is my menu behind another box, although its z-index is 9999?",
+    "What is the difference between relative, absolute, fixed and sticky?"
+   ]
+  },
+  "hire#teammate": {
+   "ask": "Tell me about a teammate who did not do their part. What did you do?",
+   "also": [
+    "Tell me about someone who let you down. How did you react?",
+    "Tell me about hard feedback that you had to give someone."
+   ]
+  },
+  "hire#notmyjob": {
+   "ask": "Tell me about a problem that was not your job, and that you took on anyway.",
+   "also": [
+    "Tell me about something that you started without being asked.",
+    "Tell me about important work without an owner that you took over.",
+    "What did you do to make your workplace better?"
+   ]
+  },
+  "hire#strengths": {
+   "ask": "What are your strengths, and why should we hire you?",
+   "also": [
+    "What are your strengths and weaknesses?",
+    "What score would your manager give you, and why?",
+    "How would your teammates describe you?",
+    "What does your ideal team look like?",
+    "In your last job, how was your work measured?"
+   ]
+  },
+  "design#aggregator": {
+   "ask": "Design a news site that collects articles from many sources.",
+   "also": [
+    "Design a news aggregator.",
+    "How do you show the same story only once?"
+   ]
   }
  },
  "missing": [
-  {
-   "ask": "How does Go schedule goroutines, and how does its garbage collector work?",
-   "rows": [
-    "rq-developer-0577",
-    "rq-developer-0578",
-    "rq-developer-0595",
-    "rq-developer-0605",
-    "rq-developer-0606",
-    "rq-developer-0610",
-    "rq-developer-0611",
-    "rq-developer-0636",
-    "rq-developer-0637",
-    "rq-developer-0664",
-    "rq-developer-0665",
-    "rq-developer-0666",
-    "rq-developer-0667",
-    "rq-developer-0668",
-    "rq-developer-0691",
-    "rq-developer-0692",
-    "rq-developer-0693",
-    "rq-developer-0695",
-    "rq-developer-0702",
-    "rq-developer-0703",
-    "rq-developer-0704",
-    "rq-developer-0712",
-    "rq-developer-0720",
-    "rq-developer-0721",
-    "rq-developer-0838",
-    "rq-developer-0839",
-    "rq-developer-0840",
-    "rq-developer-0841",
-    "rq-developer-0842",
-    "rq-developer-0844",
-    "rq-developer-0848",
-    "rq-developer-0849",
-    "rq-developer-0853",
-    "rq-developer-0861",
-    "rq-developer-0867"
-   ],
-   "jobs": [
-    "swe"
-   ],
-   "why": "The site has nothing on the language Go. Not written: nearly all reports come from China and Taiwan. Write it when a posting names Go.",
-   "reports": 16
-  },
-  {
-   "ask": "Design a news feed, such as the one of Twitter.",
-   "rows": [
-    "rq-developer-0964",
-    "rq-developer-1021",
-    "rq-developer-1867",
-    "rq-developer-2050",
-    "rq-developer-2090",
-    "rq-developer-2166",
-    "rq-developer-2181"
-   ],
-   "jobs": [
-    "swe"
-   ],
-   "why": "The site has it only as the case design#s-feed (\"A social app: posts, follows and the home feed\"), and a list can not point to a case. Best: turn that case into a part.",
-   "reports": 7
-  },
-  {
-   "ask": "How do new and delete differ from malloc and free in C++?",
-   "rows": [
-    "rq-developer-0616",
-    "rq-developer-0617",
-    "rq-developer-0618",
-    "rq-developer-1688",
-    "rq-developer-1729",
-    "rq-developer-1739"
-   ],
-   "jobs": [
-    "swe"
-   ],
-   "why": "The site has nothing on C++. Not written, because the postings behind this site ask for Python, JavaScript or Java.",
-   "reports": 4
-  },
-  {
-   "ask": "Design an upload service for large files that also finds duplicates.",
-   "rows": [
-    "rq-developer-0698",
-    "rq-developer-1338",
-    "rq-developer-1963"
-   ],
-   "jobs": [
-    "swe"
-   ],
-   "why": "Only pieces: coding#bigfile, and web#api-files of rq-aws-support. Three different tasks, so no single answer was written.",
-   "reports": 3
-  },
-  {
-   "ask": "Design a web crawler.",
-   "rows": [
-    "rq-developer-0360",
-    "rq-developer-0682",
-    "rq-developer-2178"
-   ],
-   "jobs": [
-    "swe"
-   ],
-   "why": "Not on the site. Three reports, each with another focus.",
-   "reports": 3
-  },
-  {
-   "ask": "What is semantic HTML, and how do you make a page accessible?",
-   "rows": [
-    "rq-developer-1537",
-    "rq-developer-1545",
-    "rq-developer-1546",
-    "rq-developer-1612"
-   ],
-   "jobs": [
-    "swe"
-   ],
-   "why": "ginf-frontend covers browsers and frameworks, not HTML and CSS. All four reports are from India.",
-   "reports": 3
-  },
-  {
-   "ask": "Design an auction.",
-   "rows": [
-    "rq-developer-0115",
-    "rq-developer-0551"
-   ],
-   "jobs": [
-    "swe"
-   ],
-   "why": "Not on the site. design#booking has the hard part, one winner when two people bid at the same second.",
-   "reports": 2
-  },
   {
    "ask": "How does IQueryable differ from IEnumerable?",
    "rows": [
@@ -32523,57 +32582,20 @@
    ],
    "why": "The site has nothing on .NET.",
    "reports": 2
-  },
-  {
-   "ask": "Design a check that blocks risky bookings or payments.",
-   "rows": [
-    "rq-developer-0309",
-    "rq-developer-0490"
-   ],
-   "jobs": [
-    "swe"
-   ],
-   "why": "Not on the site as a design. Two reports.",
-   "reports": 2
-  },
-  {
-   "ask": "How do live streams stay in time, and how do RTMP and HLS differ?",
-   "rows": [
-    "rq-developer-0619",
-    "rq-developer-0620",
-    "rq-developer-0786"
-   ],
-   "jobs": [
-    "swe"
-   ],
-   "why": "Not on the site. Two of the three questions come from one employer in China.",
-   "reports": 2
-  },
-  {
-   "ask": "Solve this logic puzzle: three jars with wrong labels.",
-   "rows": [
-    "rq-developer-0934",
-    "rq-developer-2078"
-   ],
-   "jobs": [
-    "swe"
-   ],
-   "why": "Not on the site. Two reports, no program needed.",
-   "reports": 2
   }
  ],
  "dupes": [
   {
    "refs": [
     "coding#cue",
-    "se#algo"
+    "coding#cue"
    ],
    "why": "Both say how to find an approach to a puzzle. coding#cue is new and has the clues, the counts and an example for each; se#algo is shorter."
   },
   {
    "refs": [
     "coding#nth",
-    "coding#latest"
+    "db#window"
    ],
    "why": "Asked as one question in the reports: the second highest salary, and the newest or highest row of each group."
   },

@@ -25,7 +25,10 @@
         "Security group of the instance: is outgoing traffic allowed?",
         "Network ACLs of both subnets: the request out, the reply in on ports 1024 to 65535."
       ],
+      cause: "The private subnet has no route to a NAT gateway that works.",
+      proof: "The route table of the subnet has no line for `0.0.0.0/0` to a NAT gateway, or the gateway is in a subnet without a route to the internet gateway.",
       fix: "Add the missing route, or create a public NAT gateway in a public subnet.",
+      tell: "Your server is in a private subnet, and at the moment it has no way out. Please add a route to a NAT gateway in a public subnet. This opens the way out only. Nobody can come in through it.",
       s: "vpc-nat-gateway-troubleshooting vpc-custom-network-acl vpc-vpc-nat-gateway"
     },
     {
@@ -44,7 +47,10 @@
         "On Windows it is remote desktop (RDP) with port 3389. The checks are the same.",
         "All of this is right? Then look inside with Session Manager or the EC2 serial console. The machine can have its own firewall, or it has no memory left."
       ],
-      fix: "Usually the security group still allows your old address. For private instances use Session Manager or an EC2 Instance Connect Endpoint, so that no port has to be open to the internet. The older way is a **bastion host**: a machine with a public address that you log in to first.",
+      cause: "Most often, the security group still allows your old address, or the instance got a new public address after a stop and start.",
+      proof: "Compare the address in the rule for port 22 with the one you have today, and the address you type with the one in the console.",
+      fix: "Allow your present address for port 22. Usually the security group still allows your old address. For private instances use Session Manager or an EC2 Instance Connect Endpoint, so that no port has to be open to the internet. The older way is a **bastion host**: a machine with a public address that you log in to first.",
+      tell: "Your server runs, but the rule for port 22 still names the address you had before. Please put in the one you have now. If yours changes often, use Session Manager. Then no port has to be open.",
       s: "ec2-troubleshootinginstancesconnecting systems-manager-userguide-session-manager ec2-connect-with-ec2-instance-connect-endpoint ec2-ec2-serial-console ec2-troubleshootinginstances man-iptables"
     },
     {
@@ -61,7 +67,10 @@
         "On the server: are the permissions of the home folder and the .ssh folder right?",
         "Run `ssh -vvv` to see which key is offered."
       ],
+      cause: "The user name or the private key is wrong. The network is fine.",
+      proof: "The server answers at once, and `ssh -vvv` shows that it says no to each key you offer.",
       fix: "Use the right user name and key.",
+      tell: "You do get to the server, so nothing is wrong with the network. It doesn't know this key for this name. Please try the name `ec2-user`, or `ubuntu` on Ubuntu, with the key that was chosen when the server was made.",
       s: "ec2-troubleshootinginstancesconnecting"
     },
     {
@@ -78,7 +87,10 @@
         "Network ACL of those subnets: 443 in, ports 1024 to 65535 out.",
         "If it connects and then waits, look at the targets and the app."
       ],
+      cause: "Something drops the packets before the app: most often port 443 isn't open in the security group, or the subnet has no route to the internet gateway.",
+      proof: "`curl -v` hangs at `Trying`, so the connection never opens.",
       fix: "Open port 443 in the security group, or fix the route of the subnet.",
+      tell: "Your app isn't the problem. Visitors can't get in, because port 443 isn't open on your load balancer. Please allow it from everywhere, then the page loads.",
       s: "alb-load-balancer-troubleshooting ec2-troubleshootinginstancesconnecting"
     },
     {
@@ -96,7 +108,10 @@
         "Read the app's log. Did it crash at the start?",
         "Rare: a firewall inside the machine rejects the packet and does not drop it. The client then gets the same error."
       ],
+      cause: "Nothing listens on this port: the app is down, or it listens only on `127.0.0.1`.",
+      proof: "The error comes at once, and `ss -ltnp` has no line for the port, or one with `127.0.0.1`.",
       fix: "Start the app, or make it listen on the right port and address.",
+      tell: "Your server answers, so the network is fine. The program on this port isn't running. Please start it again, and send me the last lines of its log, so that we see why it stopped.",
       s: "rfc-9293 rfc-1122 man-ss man-iptablesext"
     },
     {
@@ -112,7 +127,10 @@
         "Remind the customer of the TTL. Some users need a little longer.",
         "Check allow lists at partners."
       ],
-      fix: "Use an Elastic IP or a load balancer, so that this cannot happen again.",
+      cause: "The server was stopped and started, and that gave it a new public address. The DNS record still has the old one.",
+      proof: "`dig` gives another address than the one that the instance has now.",
+      fix: "Put the new address into the DNS record. Use an Elastic IP or a load balancer, so that this cannot happen again.",
+      tell: "When your server was stopped and started at the weekend, it got a new address. Its name still leads to the old one. Please update the DNS record. Some visitors need a little longer after that. With a fixed address, this can't happen again.",
       s: "ec2-using-instance-addressing ec2-elastic-ip-addresses-eip r53-best-practices-dns"
     },
     {
@@ -128,7 +146,10 @@
         "Is there an exclusion for this VPC or subnet?",
         "Run the Reachability Analyzer from the internet gateway to the instance."
       ],
+      cause: "VPC Block Public Access is on. It stops the traffic, whatever the routes and rules say.",
+      proof: "The flow logs give BPA as the `reject-reason`, and `aws ec2 describe-vpc-block-public-access-options` shows that the setting is on.",
       fix: "If the traffic is wanted, add an exclusion for this subnet. Ask the security team first.",
+      tell: "Your routes and rules are right. But somebody switched on a setting that closes your VPCs to the internet. Please ask your security team if this subnet may be an exception.",
       s: "vpc-security-vpc-bpa vpc-flow-log-records ra-how-reachability-analyzer-works"
     },
     {
@@ -144,7 +165,10 @@
         "To cut the open one now, use a \"deny\" rule in the network ACL, which remembers nothing.",
         "Or end the session on the machine."
       ],
+      cause: "Nothing is broken: a security group lets connections go on that are already open.",
+      proof: "A new SSH connection gets no answer, while the old one still works.",
       fix: "Explain it. In an emergency, use the network ACL.",
+      tell: "The rule is gone, and nobody new can get in. The connection that was already open goes on until it ends. If it has to stop now, we can cut it with a rule in the network ACL.",
       s: "ec2-security-group-connection-tracking vpc-vpc-network-acls"
     },
     {
@@ -161,7 +185,10 @@
         "It connects: check the user, the password, the encryption setting and the connection limit.",
         "Is the app in another VPC? Then check peering, routes and overlapping ranges."
       ],
+      cause: "Most often, the security group of the database doesn't let the app in.",
+      proof: "`nc -vz` from the app's own machine ends in a timeout. `refused` would mean the database itself, and an unknown name would mean DNS.",
       fix: "Allow the app's security group as the source, not a single address.",
+      tell: "The app doesn't get through to the database, because the security group of the database doesn't let it in. Please allow the security group of the app there, not a single address. Then new servers work as well.",
       s: "rds-chap-troubleshooting vpc-security-group-rules"
     },
     {
@@ -179,7 +206,10 @@
         "Does the app expect a certain host name? The check sends the target's private address.",
         "Network ACLs: the check port in, ports 1024 to 65535 out."
       ],
+      cause: "After a deployment, most often the app answers on another port or path than the health check asks for.",
+      proof: "`aws elbv2 describe-target-health` gives the reason: `Target.ResponseCodeMismatch` is the path, and `Target.Timeout` is the port or the security group.",
       fix: "Correct the port, the path or the rule. If it started with a deployment, roll back first.",
+      tell: "Since the deployment, the app doesn't answer the test of the load balancer as expected. I'd go back to the version before, so that your site is up. Then we compare the path of the test with the new version.",
       s: "alb-target-group-health-checks alb-load-balancer-troubleshooting"
     },
     {
@@ -197,7 +227,10 @@
         "HTTPS to the target: does the TLS handshake work?",
         "A Lambda target: did it fail, time out, or send more than 1 MB?"
       ],
+      cause: "The app crashes, or it closes connections that the load balancer still uses, because its keep-alive time is shorter than 60 seconds.",
+      proof: "The access log has no status code from the target. If the app restarts at that second, it crashed. If only some requests fail and the app runs on, it is the keep-alive time.",
       fix: "Repair the app, or make its keep-alive time longer than the load balancer's idle timeout.",
+      tell: "Some requests fail, because your app hangs up a moment before the load balancer sends the next one. Please set the keep-alive time of the app to more than 60 seconds. I look at the numbers again after the change.",
       s: "alb-load-balancer-troubleshooting alb-edit-load-balancer-attributes alb-load-balancer-access-logs"
     },
     {
@@ -213,7 +246,10 @@
         "Does the listener rule send the request to the right target group?",
         "If the targets are only unhealthy, a 503 is not the normal result. The load balancer then tries all of them."
       ],
+      cause: "The load balancer has no target: the target group is empty, or the rule points to an empty one.",
+      proof: "`aws elbv2 describe-target-health` shows an empty list, or targets that are `unused`.",
       fix: "Start or register the targets, or point the rule to the right group.",
+      tell: "The load balancer works, but it has no server to send your visitors to. Please add the servers to the group again. Then we find out why they were taken out.",
       s: "alb-load-balancer-troubleshooting alb-target-group-health-checks"
     },
     {
@@ -229,7 +265,10 @@
         "What does the app wait for? A database, or an outside service without a way out?",
         "Is it one path only, or all?"
       ],
+      cause: "The big reports take longer than the 60 seconds that the load balancer waits.",
+      proof: "The error comes after about 60 seconds, and `TargetResponseTime` is just as high. After about 10 seconds, it would be the connection.",
       fix: "Repair the path or make the request faster. Raise the idle timeout only if the work is really long.",
+      tell: "Small reports are ready in time. Big ones need more than a minute, and then the load balancer gives up. The report has to become faster, or be made in the background. Until then, please choose a shorter period.",
       s: "alb-load-balancer-troubleshooting alb-load-balancer-cloudwatch-metrics alb-application-load-balancers"
     },
     {
@@ -246,7 +285,10 @@
         "\"EC2 instance status check failure\" means that the machine has a fault. Look at its status checks and its system log. \"EC2 health check\" with the words \"terminated or stopped\" means that somebody or something ended the machine: a person, a script, or AWS, because it took back a Spot instance. CloudTrail shows who made the call.",
         "You need time to look? Put one instance on standby. The group then stops checking it and sends it no traffic, so you can test it."
       ],
+      cause: "The health check fails while the app is still starting, so the group replaces servers that would be fine.",
+      proof: "The activity history says `ELB system health check failure`, and each server lives only for some minutes.",
       fix: "Repair the health check or the app, or give the app more time to start. Do not just turn the check off.",
+      tell: "Your servers aren't broken. They need longer to start than the group waits, so it replaces them too early. Please give them more time before the first check.",
       s: "aws-autoscaling-ec2-userguide-ts-as-healthchecks aws-autoscaling-ec2-userguide-health-check-grace-period aws-autoscaling-ec2-userguide-attach-load-balancer-asg aws-autoscaling-ec2-userguide-as-enter-exit-standby"
     },
     {
@@ -262,7 +304,10 @@
         "Is the right certificate on the listener, or only the default one?",
         "Does an old client not send the host name (SNI)?"
       ],
+      cause: "The name in the browser isn't on the certificate that the server sends.",
+      proof: "`openssl x509 -noout -text` lists the names on it. Yours is missing, or it is one level deeper than the wildcard covers.",
       fix: "Add a certificate that covers the name to the listener.",
+      tell: "Your certificate is valid, but it was made for other names. Please request one that covers this name too, and put it on the load balancer. Then the warning is gone.",
       s: "alb-https-listener-certificates acm-acm-concepts alb-load-balancer-troubleshooting"
     },
     {
@@ -279,7 +324,10 @@
         "Was it validated by email? Then the owner of the domain must click a link for every renewal. From September 30, 2027, ACM plans to stop renewing these, so switch them to DNS validation before then.",
         "Check every Region. Each one has its own certificate."
       ],
+      cause: "ACM couldn't renew it: the CNAME record for the validation is gone from DNS, or the certificate was imported.",
+      proof: "The console shows the type `Imported`, or `dig` doesn't find the CNAME record any more.",
       fix: "ACM does not renew an expired certificate. Request a new one with DNS validation, add the CNAME record, and put the new certificate on the load balancer. Leave the record in place. As of December 2026, a public certificate from ACM is valid for 198 days. Until February 2026 it was 395. So a broken renewal shows sooner. The public limit falls to 100 days on March 15, 2027, and ACM had announced no change for that by December 23, 2026.",
+      tell: "ACM renews a certificate only while one record stays in your DNS, and that record is gone. Please request a new certificate, add the record that it names, and leave it there. Then the next renewal works by itself.",
       s: "acm-managed-renewal acm-troubleshooting-renewal acm-dns-validation acm-email-to-dns-migration man-acmemail man-acm198 man-acmhistory man-cabsc081"
     },
     {
@@ -294,7 +342,10 @@
         "If both are true, it fails each time the load balancer picks the same machine.",
         "Is it only about one in N calls, with N targets? That fits."
       ],
+      cause: "The load balancer sometimes sends the call back to the machine that it came from. With client IP preservation on, that can't work.",
+      proof: "With N targets, about one in N calls fails, and the setting is on for this target group.",
       fix: "Turn client IP preservation off, or call the service directly.",
+      tell: "When your service calls itself through the load balancer, the call sometimes comes back to the same machine, and then it hangs. Please switch off client IP preservation for this group, or call the service directly.",
       s: "nlb-load-balancer-troubleshooting nlb-edit-target-group-attributes"
     },
     {
@@ -310,7 +361,10 @@
         "Does the app read the header `X-Forwarded-Proto`? It says how the client connected to the load balancer. With a CDN in front, this client is the CDN and not the user.",
         "With a CDN in front: does the CDN connect to your server with HTTP or with HTTPS?"
       ],
+      cause: "HTTPS ends at the load balancer, so the app sees plain HTTP and sends every visitor to HTTPS, again and again.",
+      proof: "`curl -sIL` shows the same address in each redirect, and the app doesn't read `X-Forwarded-Proto`.",
       fix: "Without a CDN: let the load balancer send port 80 to 443, and let the app trust `X-Forwarded-Proto`. With a CDN: let the CDN connect to your server with HTTPS, and let the CDN send the users from HTTP to HTTPS.",
+      tell: "Your visitors already come with HTTPS, but the app doesn't notice it and sends them there again. It has to read one header from the load balancer. That's a small change in its settings.",
       s: "alb-x-forwarded-headers alb-rule-action-types man-cfredirect cf-requestandresponsebehaviorcustomorigin"
     },
     {
@@ -326,7 +380,10 @@
         "It hangs without an error, and only on one network, such as a VPN? Think of the packet size (MTU).",
         "Try files of different sizes until you know the exact limit."
       ],
+      cause: "One of the machines on the way has a limit for the size of an upload.",
+      proof: "The answer is a 413, or a 403 from a web firewall. The largest file that works tells you which limit it is: 1 MB is typical for nginx, 10 MB for API Gateway.",
       fix: "On your own web server, raise the limit. The limits of API Gateway and Lambda are fixed. For big files, give the browser a **presigned URL**, a signed address with which it uploads directly to S3.",
+      tell: "Your users have hit a size limit, and videos are above it. For large files, the usual way is an upload directly to S3 with a signed address. Photos can stay as they are.",
       s: "apigw-api-gateway-execution-service-limits-table lam-gettingstarted-limits alb-lambda-functions man-nginx man-cf413 waf-developerguide-aws-managed-rule-groups-baseline s3-presignedurluploadobject vpc-path-mtu-discovery"
     },
     {
@@ -342,7 +399,10 @@
         "In the middle of an answer: did the app on the other side crash or restart? Read its log at this second.",
         "Who sent the reset? Record on both machines: `sudo tcpdump -ni any 'tcp[tcpflags] & tcp-rst != 0'`. This filter sees only IPv4. If neither machine sent it, a device between them did."
       ],
+      cause: "Most often, one side closes a connection after a quiet time, and the other side uses it once more.",
+      proof: "It happens after a pause, and the length of the pause fits a limit: 75 seconds for nginx, 350 for a NAT gateway.",
       fix: "Send keepalives, or close unused connections before the shortest idle timeout. Repair the app if it crashes. Let the client try again, but only for requests that may be repeated.",
+      tell: "Your app keeps connections open and uses them again later. After a quiet time, the other side has closed them. Please let the app send a keepalive now and then, or close connections that it doesn't use.",
       s: "rfc-9293 vpc-nat-gateway-troubleshooting man-nginx man-pcapfilter man-tcpdump rfc-9110"
     },
     {
@@ -359,7 +419,10 @@
         "Is the record brand new? \"No such name\" may be saved for a while.",
         "Is the domain expired or suspended?"
       ],
+      cause: "The record stands in a zone that nobody asks, because the domain points to other name servers.",
+      proof: "`dig NS domain` gives other name servers than the hosted zone that has your record.",
       fix: "Add the record to the zone that is really in use, or correct the name servers at the registrar.",
+      tell: "Your record is there, but in a zone that nobody asks. Please add it to the zone that is in use, or correct the name servers at the company where you bought the domain.",
       s: "r53-troubleshooting-new-dns-settings-not-in-effect r53-troubleshooting-domain-unavailable r53-hosted-zone-private-considerations rfc-2308"
     },
     {
@@ -375,7 +438,10 @@
         "Did somebody change DNSSEC, the signature on DNS records? The key at the registrar and in the zone must match.",
         "Inside a VPC: does a Resolver rule send the question to a server that does not answer?"
       ],
+      cause: "The domain points to name servers that don't answer for it any more, or its DNSSEC key no longer matches.",
+      proof: "`dig +trace` stops at the last step, at the name servers of your domain.",
       fix: "Make the name servers at the registrar match the zone, and repair DNSSEC.",
+      tell: "The questions for your domain get lost at the last step, because the registrar still names the old name servers. Please enter the ones of your present zone there. It can take up to two days until everybody has the change.",
       s: "r53-dns-configuring-dnssec-troubleshoot r53-troubleshooting-domain-unavailable man-dig rfc-1035"
     },
     {
@@ -392,7 +458,10 @@
         "Is the private zone linked to this VPC?",
         "Does the DHCP option set name another DNS server that does not know the zone?"
       ],
+      cause: "This machine asks a DNS server that doesn't know the private zone, or the zone isn't linked to the VPC.",
+      proof: "`dig name` gives no address here. If `dig name @169.254.169.253` does, the machine asks the wrong server. If not, the zone isn't linked.",
       fix: "Link the zone to the VPC, turn on the settings, or add forwarding on the custom DNS server.",
+      tell: "The app is fine, and so is the way to it. Only its name isn't known here. Please link the private zone to this VPC. Then the name works on every machine in it.",
       s: "vpc-amazondns-concepts vpc-dhcpoptionsetconcepts r53-hosted-zone-private-considerations"
     },
     {
@@ -408,7 +477,10 @@
         "Is it the domain's name servers that changed? That can take up to two days.",
         "Keep the old server running until then."
       ],
+      cause: "Nothing is broken: DNS servers keep the old address until its TTL ends.",
+      proof: "An authoritative name server already gives the new value. A public resolver still gives the old one, with some TTL left.",
       fix: "Wait for the TTL. Next time, lower it before the change.",
+      tell: "Your change is right, and it is active. Many providers still remember the old address, and that ends by itself. Please leave the old server on until then. Next time, lower the TTL before the change.",
       s: "r53-troubleshooting-new-dns-settings-not-in-effect r53-best-practices-dns r53-migrate-dns-domain-in-use"
     },
     {
@@ -424,7 +496,10 @@
         "How long is the TTL? Users keep the old answer until it ends.",
         "Does the app or its runtime save addresses for too long?"
       ],
+      cause: "Route 53 doesn't know that the main site is down: the record has no health check, or the check tests something that still works.",
+      proof: "The health check is green or missing, although the site is down.",
       fix: "Link a real health check to the main record and use a TTL of 60 seconds.",
+      tell: "The backup is ready, but DNS never heard that the main site is down. The check tests something that still works. Please let it test a page that your users need, and set the TTL to 60 seconds.",
       s: "r53-dns-failover-problems r53-dns-failover-simple-configs r53-best-practices-dns"
     },
     {
@@ -440,7 +515,10 @@
         "Does the check use the right port, path and host name?",
         "Does the page answer within 2 seconds after the connection, with a code from 200 to 399?"
       ],
+      cause: "The health checkers can't get to the site: a firewall stops them, or the check has the wrong port, path or host name.",
+      proof: "`aws route53 get-health-check-status` names the reason, for example a timeout or a code outside 200 to 399.",
       fix: "Allow the prefix list of the health checkers, or point the check to a fast and simple path.",
+      tell: "Your site is fine. The test from Route 53 doesn't get through, because your firewall doesn't know its addresses. Please allow their list, or let the test ask for a small, fast page.",
       s: "r53-dns-failover-determining-health-of-endpoints r53-dns-failover-router-firewall-rules r53-health-checks-private-endpoints"
     },
     {
@@ -457,7 +535,10 @@
         "Does the origin listen on the port in the CloudFront settings?",
         "Does the error name `NonS3OriginDnsError`? Then the origin's name does not resolve."
       ],
+      cause: "CloudFront doesn't accept the certificate of your server, most often because it has expired or has another name.",
+      proof: "`openssl s_client` to the origin shows the dates and the names on its certificate.",
       fix: "Put a valid certificate with the right name on the origin.",
+      tell: "Visitors get to CloudFront, but CloudFront doesn't accept the certificate on your own server any more. Please put a valid one with the right name there. Then the pages are back.",
       s: "cf-http-502-bad-gateway"
     },
     {
@@ -472,7 +553,10 @@
         "Can CloudFront reach the origin at all? A private origin needs the feature \"VPC origins\".",
         "Is the origin slow under load? Look at its response time."
       ],
+      cause: "CloudFront gets no answer from your server: its firewall doesn't let CloudFront in, or the server is too slow.",
+      proof: "`curl` with times to the origin: either it never connects, or the first byte takes very long.",
       fix: "Open the firewall for CloudFront, or make the origin faster.",
+      tell: "CloudFront waits for your server and gets no answer in time. Please check that the firewall of the server still lets CloudFront in. If it does, the server is too slow, and we look at that next.",
       s: "cf-http-504-gateway-timeout cf-private-content-vpc-origins cf-downloaddistvaluesorigin"
     },
     {
@@ -487,7 +571,10 @@
         "Did the web firewall (AWS WAF) block the request?",
         "Is there a rule that blocks the user's country?"
       ],
+      cause: "The new domain isn't added to the distribution yet, so CloudFront says no.",
+      proof: "The old domain works, and the new one isn't in the list of names in the distribution.",
       fix: "Add the domain name to the distribution, or correct the bucket policy.",
+      tell: "Your site is fine, and the old address still works. CloudFront just doesn't know the new name yet. Please add it to the distribution, together with a certificate for it.",
       s: "cf-http-403-permission-denied cf-cnames-and-https-requirements amazons3-api-api-getobject"
     },
     {
@@ -503,7 +590,10 @@
         "Is the copy in the user's browser old as well?",
         "Do different users need different answers, but the cache does not separate them? Look at the cache key."
       ],
+      cause: "CloudFront still has the old copy, and keeps it until its time ends or you remove it.",
+      proof: "The origin already gives the new page, while the answer through CloudFront says `x-cache: Hit from cloudfront`.",
       fix: "Invalidate the changed pages now. For the future, use file names with a version for images and scripts. Give the page itself a short cache time, because its name stays the same.",
+      tell: "The new version is on your server, but CloudFront still sends its saved copy. We remove the copies of the changed pages now. For later, please give images and scripts a new name with each version.",
       s: "cf-expiration cf-invalidation cf-updatingexistingobjects cf-understanding-the-cache-key"
     },
     {
@@ -520,7 +610,10 @@
         "Does its security group allow the traffic out?",
         "Network ACL: ports 1024 to 65535 back in."
       ],
+      cause: "In the VPC the function has no way out, because its subnets have no route to a NAT gateway.",
+      proof: "The route table of one of its subnets has no line for `0.0.0.0/0` to a NAT gateway. A public subnet doesn't help a Lambda function.",
       fix: "Use private subnets with a route to a NAT gateway, or VPC endpoints.",
+      tell: "When you connected the function to your VPC, it lost its own way to the internet. Please use private subnets with a route to a NAT gateway. If it only calls AWS services, endpoints are enough.",
       s: "lam-configuration-vpc-internet lam-troubleshooting-networking"
     },
     {
@@ -538,7 +631,10 @@
         "Does a custom network ACL allow all of 1024 to 65535?",
         "Do retries hide or repeat the failure?"
       ],
+      cause: "The run that fails differs in one thing: a subnet without a way out, an old connection that is dead, or the limit for copies at the same time.",
+      proof: "A good and a bad run next to each other in the log: the duration, the pause before it, the subnet and `Throttles`.",
       fix: "Follow the difference. Make the code safe to run twice.",
+      tell: "It isn't by chance. I've compared good runs with bad ones, and the bad ones all start in the same subnet. That one has no way out. Please give it the same route as the others.",
       s: "lam-lambda-concurrency lam-lambda-runtime-environment lam-invocation-retries lam-troubleshooting-networking lam-best-practices"
     },
     {
@@ -555,7 +651,10 @@
         "Bucket policy: does it demand another endpoint ID?",
         "The role of the instance: does it have the permission? `aws sts get-caller-identity`"
       ],
+      cause: "A policy says no: the one of the endpoint, or a bucket policy that checks for a public address. Through the endpoint you come with a private one.",
+      proof: "A 403 means that S3 answered, so the network is fine. The full error text names the policy.",
       fix: "Correct the policy that the error names. Use `aws:SourceVpce` or `aws:VpcSourceIp` in the bucket policy.",
+      tell: "The way to S3 works. But a rule on the bucket only lets in your public address, and through the endpoint you come with a private one. Please allow the endpoint in the bucket policy.",
       s: "s3-troubleshoot-403-errors pl-vpc-endpoints-access pl-vpc-endpoints-s3"
     },
     {
@@ -571,7 +670,10 @@
         "If private: create an interface endpoint for S3, and allow port 443 from the office.",
         "Which name do the servers use? The normal S3 name still leads to the public address. Use the endpoint's own DNS name, or send the office's DNS questions to a Route 53 inbound endpoint."
       ],
+      cause: "A gateway endpoint works only from inside its own VPC, not over a VPN.",
+      proof: "The endpoint has the type `Gateway`, and the calls come from the office.",
       fix: "Use an interface endpoint with its own DNS name for the office. Keep the free gateway endpoint for the VPC.",
+      tell: "Nothing is broken. This type of endpoint only works for machines inside the VPC. For the office you need an interface endpoint. The free one can stay for the servers in the VPC.",
       s: "pl-gateway-endpoints s3-privatelink-interface-endpoints"
     },
     {
@@ -588,7 +690,10 @@
         "The clients' security group: port 443 out?",
         "Is it the right service and the right Region?"
       ],
+      cause: "The security group of the endpoint doesn't allow port 443 from the clients.",
+      proof: "`dig` gives a private address, so DNS is fine, and `nc -vz name 443` ends in a timeout.",
       fix: "Allow port 443 from the clients in the endpoint's security group.",
+      tell: "The endpoint is there, and the name leads to it. But its security group doesn't let your servers in. Please allow port 443 from them there.",
       s: "pl-create-interface-endpoint pl-privatelink-access-aws-services vpc-amazondns-concepts"
     },
     {
@@ -606,7 +711,10 @@
         "Does the S3 endpoint belong to the route table of this subnet?",
         "Does the role have permission to pull? On Fargate it is the task execution role, on EC2 the role of the instance."
       ],
-      fix: "Often the S3 endpoint was forgotten. The layers of the image are stored in S3.",
+      cause: "The private subnet has no way to the image store. Often the S3 endpoint was forgotten, and the layers of the image are stored in S3.",
+      proof: "The error is a timeout, not `denied` or `not found`, and the route table of the subnet has neither a NAT gateway nor the S3 endpoint.",
+      fix: "Add the endpoints for `ecr.api`, `ecr.dkr` and S3, or a route to a NAT gateway. Often the S3 endpoint was forgotten. The layers of the image are stored in S3.",
+      tell: "The image is fine. Your tasks run in a subnet without internet, and of the endpoints that they need, the one for S3 is missing. Please add it to the route table of this subnet.",
       s: "amazonecs-developerguide-task-cannot-pull-image amazonecr-userguide-vpc-endpoints"
     },
     {
@@ -623,7 +731,10 @@
         "Do big transfers fail more often? NAT gateways drop pieces of TCP packets.",
         "Is a custom network ACL open for all of 1024 to 65535?"
       ],
+      cause: "At busy times the NAT gateway has no free ports left, or a connection stays quiet for more than 350 seconds.",
+      proof: "`ErrorPortAllocation` is above zero at busy times, or `IdleTimeoutCount` goes up after a pause.",
       fix: "Reuse connections, add addresses to the NAT gateway, use keepalive.",
+      tell: "The timeouts come at your busy times. Then too many connections go through one gateway at once. Please let the app reuse its connections, and add an address to the gateway.",
       s: "vpc-nat-gateway-troubleshooting vpc-metrics-dimensions-nat-gateway vpc-nat-gateway-basics"
     },
     {
@@ -641,7 +752,10 @@
         "Should the traffic go further than the other VPC? That is not possible.",
         "Run the Reachability Analyzer."
       ],
+      cause: "A route is missing, usually the way back in the second VPC.",
+      proof: "One route table has the range of the other VPC with the peering connection as its target, and the other table doesn't.",
       fix: "Add the missing route, usually on the second side.",
+      tell: "The connection between the two networks is fine, but only one side knows the way. Please add the route on the second side, in the route table that its subnets really use.",
       s: "peer-troubleshoot-vpc-peering-connections peer-vpc-peering-routing peer-vpc-peering-basics"
     },
     {
@@ -659,7 +773,10 @@
         "Do the two ranges overlap?",
         "Security groups and network ACLs."
       ],
+      cause: "A route is missing, in one of the VPCs or in the route table of the transit gateway.",
+      proof: "Search the route table of the transit gateway for the exact address in the other VPC. No result means no way. Then check the way back.",
       fix: "Add the missing route, or turn on propagation for the attachment.",
+      tell: "Both networks are connected to the transit gateway, but it doesn't know the way to the second one. Please turn on propagation for that attachment. Then the route is there.",
       s: "tgw-how-transit-gateways-work tgw-tgw-vpc-attachments ra-explanation-codes"
     },
     {
@@ -677,7 +794,10 @@
         "Phase 2: the same encryption settings and address ranges?",
         "With BGP: the tunnel counts as \"up\" only when BGP works too. Check TCP port 179, the network number (ASN) and the neighbor address."
       ],
+      cause: "The settings on the two sides don't match, or the customer's device never starts the talk and AWS waits.",
+      proof: "The tunnel log in CloudWatch Logs shows the phase that fails: phase 1 is the key and its settings, phase 2 the encryption settings and the address ranges.",
       fix: "Load the sample configuration from the console for the customer's device and compare line by line.",
+      tell: "The two sides don't agree on their settings yet. In the console there is a sample configuration for your device. Please download it, and we compare it with yours, line by line.",
       s: "vpn-generic-troubleshooting vpn-firewallrules vpn-monitoring-logs vpn-initiate-vpn-tunnels vpn-your-cgw vpn-monitoring-cloudwatch-vpn"
     },
     {
@@ -696,7 +816,10 @@
         "Does the customer's device send this address range into the tunnel?",
         "Does AWS answer through the other tunnel? The device must accept it."
       ],
-      fix: "Usually a missing route on one side.",
+      cause: "A route is missing, usually on one side only.",
+      proof: "With test traffic, one of `TunnelDataIn` and `TunnelDataOut` doesn't go up. That's the direction with the gap.",
+      fix: "Add the route on the side where the numbers stay flat. Usually a missing route on one side.",
+      tell: "The tunnel itself is fine. Your packets arrive at AWS, but the answers don't find the way back. Please add the range of your office to the route table of the VPC.",
       s: "vpn-generic-troubleshooting vpn-monitoring-cloudwatch-vpn vpn-vpn-route-priority vpn-tunnel-configure vpn-generic-troubleshooting-nobgp vpn-firewallrules"
     },
     {
@@ -712,7 +835,10 @@
         "Did AWS replace the tunnel endpoint at that time? This is normal maintenance.",
         "Is the second tunnel set up, so that one drop does not hurt?"
       ],
+      cause: "The tunnel is quiet, the lifetimes on the two sides differ, or AWS replaces its end of the tunnel, which is normal maintenance.",
+      proof: "The log and the clock tell you: `DPD timed out` means that the other side didn't answer, and regular intervals mean the lifetimes.",
       fix: "Set up both tunnels, keep traffic flowing and make the settings the same.",
+      tell: "A single tunnel can always drop for some minutes, also when AWS does its maintenance. Please set up the second tunnel too, so that your work goes on. Then we make the settings the same on both sides.",
       s: "vpn-initiate-vpn-tunnels vpn-monitoring-logs vpn-endpoint-replacements vpn-tunnel-configure"
     },
     {
@@ -728,7 +854,10 @@
         "What segment size (MSS) does the customer's device use? 1406 is the highest value. Some encryption settings need less, down to 1366.",
         "Compare with a path without the VPN."
       ],
+      cause: "The packets are too big for the tunnel, and the sender never hears about it.",
+      proof: "`ping -M do` works with small sizes and fails with large ones.",
       fix: "Set the segment size on the customer's device to the value for its encryption settings. AWS has a table for it.",
+      tell: "Small things get through and large ones hang, because the tunnel needs some room of its own in each packet. Please set a smaller segment size on your VPN device. AWS has a table with the right number.",
       s: "vpn-vpn-limits vpn-cgw-best-practice vpc-path-mtu-discovery"
     },
     {
@@ -745,7 +874,10 @@
         "Security groups and network ACLs: is the office range allowed?",
         "Is a VPN or another route more specific?"
       ],
+      cause: "The line is fine, but a route is missing: the office range isn't announced, or the route table of the VPC doesn't have it.",
+      proof: "`aws directconnect list-virtual-interface-routes` shows which routes arrive, and the route table of the VPC shows whether the office is in it.",
       fix: "Announce the office range, turn on route propagation, and allow the VPC range on the Direct Connect gateway.",
+      tell: "Your line works. What's missing is the route: the VPC doesn't know the way to your office. Please turn on route propagation in its route table, and check that your router announces the office range.",
       s: "dx-ts-routing dx-allowed-to-prefixes vpc-route-tables-priority vpc-amazon-vpc-limits"
     },
     {
@@ -761,7 +893,10 @@
         "Is new addressing for one side possible in the long run?",
         "Start one shared list of address ranges."
       ],
+      cause: "Both networks use 10.0.0.0/16, so a router can't tell which side is meant.",
+      proof: "The two ranges are the same. With ranges that overlap, a peering connection isn't possible at all.",
       fix: "Choose the smallest solution that covers the real need.",
+      tell: "Both networks use the same addresses, so we can't simply join them. How many systems really have to talk? For a single service there is a small solution. In the long run, one side should get new addresses.",
       s: "peer-vpc-peering-basics wp-building-scalable-secure-multi-vpc-network-infrastructure-private-nat-gateway wp-building-scalable-secure-multi-vpc-network-infrastructure-aws-privatelink tgw-tgw-nat"
     },
     {
@@ -778,7 +913,10 @@
         "Compare with the normal delay between these Regions in AWS Network Manager, \"Infrastructure Performance\".",
         "Is the instance at its bandwidth limit?"
       ],
+      cause: "The distance: each question to the database goes from Virginia to Frankfurt and back, and one page asks many of them.",
+      proof: "`mtr --tcp -P 5432` shows the delay. Multiplied by the number of queries, it gives the time that the page needs.",
       fix: "Move the data closer to the app, ask fewer and bigger questions, use copies in the second Region or a CDN. Use several connections at once for big files.",
+      tell: "Nothing is broken. Each question to the database crosses the ocean, and one page asks many, one after the other. Please ask fewer and bigger questions, or keep a copy of the data close to the app.",
       s: "rds-chap-troubleshooting rds-chap-mysql man-mtr man-iperf rfc-7323 network-manager-infrastructure-performance-what-is-nmip ec2-ec2-instance-network-bandwidth ec2-network-mtu ec2-monitoring-network-performance-ena"
     },
     {
@@ -794,7 +932,10 @@
         "Does the app's security group allow the VPN's security group?",
         "Does it work for a colleague? Then look at the group or the laptop."
       ],
+      cause: "Most often, the authorization rule or the route for this network is missing. Without a rule, everything is denied.",
+      proof: "The name gives a private address, so DNS is fine. But no rule names this network and your user group.",
       fix: "Add the authorization rule or the route. Without a rule, everything is denied.",
+      tell: "You're connected, but your group has no permission for this network yet. I've asked the team that runs the VPN to add the rule. I'll tell you when you can try again.",
       s: "cvpn-cvpn-working-rules cvpn-cvpn-working-routes cvpn-how-it-works cvpn-no-internet-access cvpn-ad-group-auth-rules"
     },
     {
@@ -810,7 +951,10 @@
         "Do names resolve? Check the DNS server of the VPN.",
         "Small pages work, big ones hang? Lower the packet size in the client file."
       ],
+      cause: "Split tunnel is off, so all traffic goes through the VPN, and from there it has no way to the internet.",
+      proof: "Internal sites work and websites fail, and the settings of the endpoint show split tunnel as off.",
       fix: "Turn on split tunnel, so that only company traffic uses the VPN.",
+      tell: "The VPN takes all your traffic, also the part for normal websites. We change one setting, so that only company traffic goes through it. Please connect again after that.",
       s: "cvpn-split-tunnel-vpn cvpn-no-internet-access cvpn-cvpn-working-routes"
     },
     {
@@ -826,7 +970,10 @@
         "Security group: IPv6 rules?",
         "Network ACL: IPv6 rules, in and out?"
       ],
+      cause: "The route table has no route for `::/0`. The route `0.0.0.0/0` only counts for IPv4.",
+      proof: "The instance has an IPv6 address, but its route table has no line for `::/0`.",
       fix: "Add the ::/0 route and the IPv6 rules.",
+      tell: "IPv6 needs its own route and its own rules, and yours exist only for IPv4. Please add a route for `::/0` and rules for IPv6. Nothing changes for IPv4.",
       s: "vpc-vpc-migrate-ipv6-add vpc-egress-only-internet-gateway vpc-subnet-route-tables"
     },
     {
@@ -841,7 +988,10 @@
         "Try TCP on the real port: `traceroute -T -p 443 host`.",
         "Go back to the real symptom: what does the user see?"
       ],
+      cause: "Nothing is broken: this router just doesn't answer test messages.",
+      proof: "The lines after it do answer, and the last one is your target.",
       fix: "Explain that this router does not answer test messages.",
+      tell: "Line 5 is a router that doesn't answer tests. The lines after it do, so the way is fine. What do your users see when they open the site? Let's look at that.",
       s: "man-traceroute vpc-path-mtu-discovery"
     },
     {
@@ -857,7 +1007,10 @@
         "The gateway answers: try a site by IP address, then by name. Only the name fails: DNS. Read the DNS servers in the same output, and try `ipconfig /flushdns`.",
         "Wi-Fi drops again and again: power saving on the adapter, the driver, or the band. Forget the network and join it again."
       ],
+      cause: "Most often, the laptop got no address from the network, or its DNS server doesn't answer.",
+      proof: "`ipconfig /all` shows an address that starts with 169.254, or sites open by their address but not by their name.",
       fix: "Fix the step that failed: the lease, the link, or the DNS servers. Then open the page the user needs, while they watch.",
+      tell: "Your laptop is on the Wi-Fi, but it didn't get a working address. We ask for a new one, which takes a minute. Then please open the page that you need, while I'm still here.",
       s: "man-ipconfig rfc-3927 man-ping man-wifiwin"
     },
     {
@@ -872,7 +1025,10 @@
         "The internet fails as well: the VPN probably sends all traffic into the tunnel, and the other side gives it no way out.",
         "Ask what changed: a new network, a new VPN profile, or a change to the endpoint's routes. With split tunnel on, such a change resets every user's connection."
       ],
+      cause: "The laptop asks a DNS server that doesn't know the internal names, or the VPN has no route to that network.",
+      proof: "The internal server opens by its address and not by its name: that's DNS. It opens with neither: that's the route.",
       fix: "Add the missing route or the internal DNS server to the VPN's settings, then have the user connect again.",
+      tell: "Your VPN is up, but it doesn't know our internal names yet. We correct its settings now. After that, please disconnect once and connect again.",
       s: "cvpn-split-tunnel-vpn cvpn-no-internet-access man-resolvedns"
     }
   ];

@@ -17,7 +17,7 @@ window.CARD["onebrief-business-intelligence-analyst"] = {
  "first": [
   "sql",
   "metrics",
-  "aidata"
+  "ai-tools"
  ],
  "short": [
   "What decides it: whether you can own a metrics catalog in which every number traces to its source: reviewable SQL, bad data caught early, SaaS metrics that match finance reports, and AI-written SQL checked against the data. Six-month goals: a versioned catalog, a pipeline map, no conflicting definitions, automated checks (as of 2026-12-22).",
@@ -106,7 +106,7 @@ window.CARD["onebrief-business-intelligence-analyst"] = {
     "quality",
     "reconcile"
    ],
-   "why": "bad data caught early; usage tied to finance reports."
+   "why": "bad data caught early; usage tied to finance reports; product event tracking is a named duty; what to log, who owns the spec and how events are tested."
   },
   {
    "tier": "more",
@@ -115,16 +115,16 @@ window.CARD["onebrief-business-intelligence-analyst"] = {
     "warehouse",
     "looker",
     "explain",
-    "writing"
+    "reply"
    ],
    "why": "dashboards, a cloud database, a BI tool, plain explanations and documentation are all named."
   },
   {
    "tier": "more",
    "ids": [
-    "aidata"
+    "ai-tools"
    ],
-   "why": "checked AI-written SQL is required; the study sheet already flags Onebrief here."
+   "why": "checked AI-written SQL is required; the study sheet already flags Onebrief here; the AI rule to ask about."
   },
   {
    "tier": "more",
@@ -140,13 +140,6 @@ window.CARD["onebrief-business-intelligence-analyst"] = {
     "vague"
    ],
    "why": "a catalog needs a clear grain, and scoping vague questions is required."
-  },
-  {
-   "tier": "more",
-   "ids": [
-    "ai-tools"
-   ],
-   "why": "the AI rule to ask about."
   },
   {
    "tier": "more",
@@ -171,13 +164,6 @@ window.CARD["onebrief-business-intelligence-analyst"] = {
     "market-onebrief"
    ],
    "why": "staff planning, NGC2 and the NIPR, SIPR and JWICS networks, and how yearly license orders become ARR and renewals."
-  },
-  {
-   "tier": "more",
-   "ids": [
-    "events"
-   ],
-   "why": "product event tracking is a named duty; what to log, who owns the spec and how events are tested."
   },
   {
    "tier": "less",

@@ -1,0 +1,15 @@
+sequenceDiagram
+  accTitle: One tool call through MCP
+  accDescr: The app's MCP client lists the server's tools, and the app passes them to the model. The model makes a normal tool call, the client calls the server, and the result goes back to the model, which answers.
+  participant M as Model
+  participant A as App with<br/>MCP client
+  participant S as MCP server
+  A->>S: tools/list
+  S-->>A: Tools and inputs
+  A->>M: Question and tools
+  M-->>A: Tool call
+  Note over M,A: To the model, a normal function
+  A->>S: tools/call
+  S-->>A: Result
+  A->>M: Result
+  M-->>A: Answer

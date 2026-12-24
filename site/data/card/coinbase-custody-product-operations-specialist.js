@@ -126,7 +126,7 @@ window.CARD["coinbase-custody-product-operations-specialist"] = {
   {
    "tier": "more",
    "ids": [
-    "writing"
+    "reply"
    ],
    "why": "procedures and client notices."
   },
@@ -177,7 +177,7 @@ window.CARD["coinbase-custody-product-operations-specialist"] = {
    "ids": [
     "why"
    ],
-   "why": "Coinbase's guide says the recruiter asks how the mission resonates and about crypto; why custody, honestly."
+   "why": "Coinbase's guide says the recruiter asks how the mission resonates and about crypto; why custody, honestly; a 2025 Analyst met a hiring manager first and a second manager after the case, and a 2025 operations loop added an interview after the work trial; the gaps are launch coordination and custody; report 138 calls it the right level with the wrong background so far."
   },
   {
    "tier": "more",
@@ -192,13 +192,6 @@ window.CARD["coinbase-custody-product-operations-specialist"] = {
     "ind-fin"
    ],
    "why": "the posting names Legal and Compliance checkpoints, controls and risk partners in financial services; this topic says what each fintech rule changes in your work, including the GENIUS Act's stablecoin rules, and how Coinbase earns money from USDC and staking. It does not explain custody."
-  },
-  {
-   "tier": "more",
-   "ids": [
-    "hire-manager"
-   ],
-   "why": "a 2025 Analyst met a hiring manager first and a second manager after the case, and a 2025 operations loop added an interview after the work trial."
   },
   {
    "tier": "more",
@@ -241,13 +234,6 @@ window.CARD["coinbase-custody-product-operations-specialist"] = {
     "oa-video"
    ],
    "why": "a 2025 posting for this same team said an AI tool runs first screens for some roles, and a Senior Analytics Engineer's first screen was run by AI."
-  },
-  {
-   "tier": "less",
-   "ids": [
-    "hire-fit"
-   ],
-   "why": "the gaps are launch coordination and custody; report 138 calls it the right level with the wrong background so far."
   },
   {
    "tier": "less",

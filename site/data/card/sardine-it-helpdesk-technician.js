@@ -107,7 +107,8 @@ window.CARD["sardine-it-helpdesk-technician"] = {
    "tier": "more",
    "ids": [
     "method",
-    "net-short",
+    "open",
+    "tcp",
     "dns",
     "net-tools"
    ],
@@ -126,7 +127,6 @@ window.CARD["sardine-it-helpdesk-technician"] = {
    "tier": "more",
    "ids": [
     "reply",
-    "writing",
     "explain",
     "roleplay"
    ],
@@ -135,10 +135,9 @@ window.CARD["sardine-it-helpdesk-technician"] = {
   {
    "tier": "more",
    "ids": [
-    "hire-fit",
+    "why",
     "hire-pay",
     "recruiter",
-    "hire-intro",
     "stories",
     "questions"
    ],
@@ -156,8 +155,7 @@ window.CARD["sardine-it-helpdesk-technician"] = {
    "ids": [
     "ind-fin",
     "ind-sec",
-    "scripts",
-    "hire-follow"
+    "scripts"
    ],
    "why": "."
   },

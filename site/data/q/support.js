@@ -79,11 +79,13 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   ],
   "roles": [
    "support",
-   "devops"
+   "devops",
+   "solutions"
   ],
   "imp": {
    "support": "more",
-   "devops": "more"
+   "devops": "more",
+   "solutions": "less"
   },
   "q": "A faulty script deletes all orders in a production table. The data is also copied to a second Region at all times. What gets the orders back?",
   "o": [
@@ -104,7 +106,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   ],
   "s": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/PointInTimeRecovery_Howitworks.html",
   "from": [
-   "support-interview:supq-03"
+   "support-interview:supq-03",
+   "solutions-design:q36"
   ]
  },
  {
@@ -115,11 +118,13 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   ],
   "roles": [
    "support",
-   "devops"
+   "devops",
+   "solutions"
   ],
   "imp": {
    "support": "more",
-   "devops": "more"
+   "devops": "more",
+   "solutions": "less"
   },
   "q": "A system runs in two Availability Zones, and the servers in each are about 80 percent busy. The customer says: \"We're safe if one zone fails.\" Are they?",
   "o": [
@@ -140,7 +145,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   ],
   "s": "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel11-bp05.html",
   "from": [
-   "support-interview:supq-04"
+   "support-interview:supq-04",
+   "solutions-design:q35"
   ]
  },
  {
@@ -417,42 +423,6 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "s": "https://docs.aws.amazon.com/wellarchitected/latest/userguide/wa-framework-review.html",
   "from": [
    "support-interview:supq-12"
-  ]
- },
- {
-  "id": "supq-13",
-  "t": "support",
-  "topics": [
-   "support"
-  ],
-  "roles": [
-   "support",
-   "devops"
-  ],
-  "imp": {
-   "support": "more",
-   "devops": "more"
-  },
-  "q": "A click passes through three layers, and each layer tries a failed call three times. The service at the bottom is down. How many calls does one click cause there?",
-  "o": [
-   "27, because the tries multiply",
-   "3, because the last layer makes three tries",
-   "9, because each layer adds three tries",
-   "6, because the two lower layers make three tries each"
-  ],
-  "a": [
-   0
-  ],
-  "e": "Three times three times three is 27. That's how a small problem grows into a big one. Let one layer do the retries, with growing and random waits, and a limit.",
-  "w": [
-   "",
-   "That's only the last layer. The layers above repeat the whole chain.",
-   "That's three plus three plus three. The tries multiply.",
-   "That's three plus three. One layer is missing, and the tries multiply."
-  ],
-  "s": "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel05-bp03.html",
-  "from": [
-   "support-interview:supq-13"
   ]
  },
  {

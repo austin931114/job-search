@@ -78,7 +78,7 @@ window.CARD["woolpert-business-intelligence-developer"] = {
    "ids": [
     "powerbi"
    ],
-   "why": "DAX, Power Query, semantic models, row-level security, the service; required and missing."
+   "why": "DAX, Power Query, semantic models, row-level security, the service; required and missing; how Power BI content moves from development to production, with a rule per stage for the data source, and from Azure DevOps through the REST APIs or the Power BI automation tools extension."
   },
   {
    "tier": "more",
@@ -121,13 +121,6 @@ window.CARD["woolpert-business-intelligence-developer"] = {
   {
    "tier": "more",
    "ids": [
-    "db-release"
-   ],
-   "why": "how Power BI content moves from development to production, with a rule per stage for the data source, and from Azure DevOps through the REST APIs or the Power BI automation tools extension."
-  },
-  {
-   "tier": "more",
-   "ids": [
     "limit"
    ],
    "why": "DAX questions past what you know."
@@ -166,7 +159,7 @@ window.CARD["woolpert-business-intelligence-developer"] = {
     "pipeline",
     "git",
     "explain",
-    "writing"
+    "reply"
    ],
    "why": "fast queries, Excel, Azure Data Factory, CI/CD and version control, work with business stakeholders, and documentation are all named in the posting."
   },

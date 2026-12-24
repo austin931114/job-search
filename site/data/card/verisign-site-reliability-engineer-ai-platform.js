@@ -16,7 +16,7 @@ window.CARD["verisign-site-reliability-engineer-ai-platform"] = {
  "risk": "Ansible is required and is not on your CV; build a small playbook before the screen.",
  "first": [
   "k8s",
-  "linux-short",
+  "boot",
   "terraform",
   "dns"
  ],
@@ -90,7 +90,6 @@ window.CARD["verisign-site-reliability-engineer-ai-platform"] = {
   {
    "tier": "more",
    "ids": [
-    "linux-short",
     "process",
     "boot",
     "disk",
@@ -166,7 +165,7 @@ window.CARD["verisign-site-reliability-engineer-ai-platform"] = {
   {
    "tier": "more",
    "ids": [
-    "net-short",
+    "open",
     "docker",
     "scripts"
    ],
@@ -192,13 +191,11 @@ window.CARD["verisign-site-reliability-engineer-ai-platform"] = {
    "tier": "less",
    "ids": [
     "hw",
-    "hw-diag",
     "pm-risk",
     "explain",
     "ai-tools",
     "ready",
     "why-that",
-    "why",
     "recruiter",
     "questions",
     "hire-pay",
@@ -216,8 +213,7 @@ window.CARD["verisign-site-reliability-engineer-ai-platform"] = {
   {
    "tier": "less",
    "ids": [
-    "code-puzzle",
-    "code-sre"
+    "code-puzzle"
    ],
    "why": "no reports either way for SRE; one light session."
   }

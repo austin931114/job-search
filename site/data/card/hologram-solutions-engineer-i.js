@@ -147,14 +147,13 @@ window.CARD["hologram-solutions-engineer-i"] = {
   {
    "tier": "more",
    "ids": [
-    "onboarding"
+    "tam-account"
    ],
    "why": "first order to production."
   },
   {
    "tier": "more",
    "ids": [
-    "writing",
     "reply",
     "explain"
    ],
@@ -170,7 +169,7 @@ window.CARD["hologram-solutions-engineer-i"] = {
   {
    "tier": "more",
    "ids": [
-    "hire-manager"
+    "why"
    ],
    "why": "the 15-minute hiring manager intro, step 1 of 6."
   },
@@ -210,7 +209,6 @@ window.CARD["hologram-solutions-engineer-i"] = {
    "ids": [
     "leader",
     "stories",
-    "why",
     "limit",
     "questions"
    ],
@@ -240,7 +238,7 @@ window.CARD["hologram-solutions-engineer-i"] = {
   {
    "tier": "less",
    "ids": [
-    "demo"
+    "discovery"
    ],
    "why": "no step is named a demo, but the posting lists the steps by name and length only and does not rule one out (as of 2026-12-11); the peer technical or area leadership interview could ask you to walk through your take-home or show how you would set up a customer's devices [inferred]."
   }

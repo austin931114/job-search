@@ -9,7 +9,7 @@
 **Audiences covered:** recruiter-screen, hiring-manager, panel-mixed
 **Evidence strength:** Weak: Evolv publishes no interview steps, and the only candidate report is a 2023 sales interview; the posting and Evolv's SEC filings are detailed on the job and the company. Mandarin sources searched 2026-12-23, none found.
 **Process in one line:** not known for this title; the posting confirms a recruiter screen that covers the pay range for your location, and the one report (Senior Account Executive) had recruiter contact, then 3 interviews, with an offer about 1 week after the first interview [candidate reports only, April 2023].
-**Study first:** [Onboarding and customer success](../../site/subject.html?id=onboarding), [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics), [Improve a dashboard](../../site/subject.html?id=dash)
+**Study first:** [Keeping a customer: onboarding, accounts at risk, renewals](../../site/subject.html?id=tam-account), [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics), [Improve a dashboard](../../site/subject.html?id=dash)
 **Biggest risk:** no account portfolio, CRM or renewal history in your record, in a job that also needs 25 to 30 percent travel with some nights, weekends and holidays, which the recruiter will check first.
 
 ## The 15-minute version (More important)
@@ -111,21 +111,17 @@ No report covers customer success at Evolv. Steps 1 to 3 come from one sales int
 Study sheet for the job family: [Implementation, technical account and customer success](../../site/prepare.html?job=implementation)
 
 In order of importance:
-- More important: [Onboarding and customer success](../../site/subject.html?id=onboarding) `onboarding`: the core of the job, and where the site covers QBRs and health scores.
+- More important: [Keeping a customer: onboarding, accounts at risk, renewals](../../site/subject.html?id=tam-account) `tam-account`: the core of the job, and where the site covers QBRs and health scores; QBRs, at-risk accounts and renewals are named duties; it has a mock business review.
 - More important: [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics) `metrics`: renewal, churn and retention, defined so two people get the same number.
 - More important: [Improve a dashboard](../../site/subject.html?id=dash) `dash`: value reviews are built on customer dashboards.
-- More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: alerts and settings explained to security staff and venue leaders.
+- More important: [Explain it in plain words, and train a customer](../../site/subject.html?id=explain) `explain`: alerts and settings explained to security staff and venue leaders; the job runs onsite and virtual training and certifications for frontline staff who change often.
 - More important: [The interviewer plays the customer](../../site/subject.html?id=roleplay) `roleplay`: escalations are a named duty; no reports either way on a role play.
 - More important: [Angry customers, and saying no](../../site/subject.html?id=angry) `angry`: at-risk accounts and get-well plans are named duties.
 - More important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`: the one reported question is about how others see you.
 - More important: [CRM data: duplicates, clean records and safe bulk changes](../../site/subject.html?id=crm-data) `crm-data`: the posting asks for clean CRM records; the record-keeping parts matter most.
-- More important: [Keeping a customer: account interviews](../../site/subject.html?id=tam-account) `tam-account`: QBRs, at-risk accounts and renewals are named duties; it has a mock business review.
 - More important: [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay`: the posting says the recruiter shares the pay range for your location.
-- More important: [Customer training: run a session, build a program, prove adoption](../../site/subject.html?id=training) `training`: the job runs onsite and virtual training and certifications for frontline staff who change often.
-- Less important: [Discovery: what does the customer need?](../../site/subject.html?id=discovery) `discovery`: success plans start from the customer's goals; no reports either way.
-- Less important: [Related jobs: architect, implementation, integration, delivery](../../site/subject.html?id=rounds-similar) `rounds-similar`: how these loops usually run; no reports either way for Evolv.
-- Less important: [The recruiter call](../../site/subject.html?id=recruiter) `recruiter`, [Why this job, and why them?](../../site/subject.html?id=why) `why` and [Your questions to them](../../site/subject.html?id=questions) `questions`.
-- Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: "Why customer success now?" is a likely question.
+- Less important: [Discovery call and mock demo](../../site/subject.html?id=discovery) `discovery`: success plans start from the customer's goals; no reports either way.
+- Less important: [The recruiter call: tell me about yourself](../../site/subject.html?id=recruiter) `recruiter`, [Why this job, why them, and why you?](../../site/subject.html?id=why) `why` and [Your questions at the end, and the follow-up](../../site/subject.html?id=questions) `questions`: "Why customer success now?" is a likely question.
 - Less important: [Security and identity](../../site/subject.html?id=ind-sec) `ind-sec`: it has a sentence for Evolv, its four-year subscriptions and the FTC order.
 - Less important: [Employer market: Evolv](../../site/subject.html?id=market-evolv) `market-evolv`: venue screening, alert rates against settings, lane staffing and what Evolv may claim about detection; every QBR and training session is about this.
 - Can skip: none. No source shows a round that leaves a topic out.

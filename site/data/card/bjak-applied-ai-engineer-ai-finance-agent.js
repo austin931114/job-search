@@ -76,7 +76,7 @@ window.CARD["bjak-applied-ai-engineer-ai-finance-agent"] = {
    "ids": [
     "code-puzzle"
    ],
-   "why": "heaps and graphs came up in AI test reports; it covers heaps and breadth-first search, and its topic \"When the coding round is a puzzle\" walks through Dijkstra's method with a heap."
+   "why": "heaps and graphs came up in AI test reports; it covers heaps and breadth-first search, and its topic \"A puzzle you have not seen: choose the approach from its words\" walks through Dijkstra's method with a heap."
   },
   {
    "tier": "more",
@@ -273,7 +273,7 @@ window.CARD["bjak-applied-ai-engineer-ai-finance-agent"] = {
   {
    "tier": "less",
    "ids": [
-    "hire-follow"
+    "questions"
    ],
    "why": "reports describe silence after tests, no feedback and a booked HR call that never took place [candidate reports only]; follow up at set times without pestering (added 2026-12-23 in the review)."
   }

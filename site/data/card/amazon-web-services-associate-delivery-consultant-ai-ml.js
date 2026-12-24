@@ -213,7 +213,7 @@ window.CARD["amazon-web-services-associate-delivery-consultant-ai-ml"] = {
   {
    "tier": "more",
    "ids": [
-    "advise"
+    "angry"
    ],
    "why": "the trusted advisor duty."
   },
@@ -263,7 +263,9 @@ window.CARD["amazon-web-services-associate-delivery-consultant-ai-ml"] = {
   {
    "tier": "more",
    "ids": [
-    "net-short"
+    "open",
+    "dns",
+    "tcp"
    ],
    "why": "the site's AWS round lists it, and a 2022 phone screen covered networking (search summary) [candidate reports only]."
   },
@@ -291,7 +293,7 @@ window.CARD["amazon-web-services-associate-delivery-consultant-ai-ml"] = {
   {
    "tier": "less",
    "ids": [
-    "hire-fit"
+    "why"
    ],
    "why": "an early-career program, for \"why an associate seat?\"."
   },
@@ -305,7 +307,7 @@ window.CARD["amazon-web-services-associate-delivery-consultant-ai-ml"] = {
   {
    "tier": "less",
    "ids": [
-    "offer"
+    "hire-pay"
    ],
    "why": "pay talks of a few days to a week and a half."
   }

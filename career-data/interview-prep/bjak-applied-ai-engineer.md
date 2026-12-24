@@ -111,7 +111,7 @@ No report covers a US Applied AI Engineer. The test and interview details come f
 Study sheet for the job family: [AI engineer](../../site/prepare.html?job=ai-eng)
 
 In order of importance (reordered on 2026-12-23 in the review, so that what the test asks comes before how tests work):
-- More important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: heaps and graphs came up in AI test reports; it covers heaps and breadth-first search, and its topic "When the coding round is a puzzle" walks through Dijkstra's method with a heap.
+- More important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: heaps and graphs came up in AI test reports; it covers heaps and breadth-first search, and its topic "A puzzle you have not seen: choose the approach from its words" walks through Dijkstra's method with a heap.
 - More important: [How language models work](../../site/subject.html?id=ml) `ml` and [Machine learning basics: trees, metrics and an ML system](../../site/subject.html?id=ml-basics) `ml-basics`: ML questions came up in three AI test reports and PyTorch in two, one dated November 2025 [candidate reports only]. The longer text of the first topic, "PyTorch basics for an LLM application engineer", covers tensors, the training loop, eval mode and no_grad (site text added 2026-12-23).
 - More important: [CoderPad, Karat, Codility and TestGorilla](../../site/subject.html?id=oa-code-other) `oa-code-other`: candidate reports name TestGorilla; its topic "TestGorilla: short tests where a skip counts as wrong" covers no going back, webcam snapshots and one display.
 - More important: [Before any online test: the rules, the setup and the pace](../../site/subject.html?id=oa-start) `oa-start`: HR once quoted far too short a length, and a product designer's clock started when the email was sent [candidate reports only]; it covers what to ask, the setup the day before, and the time per item.
@@ -129,7 +129,7 @@ In order of importance (reordered on 2026-12-23 in the review, so that what the 
 - More important: [Identity fraud and verification checks](../../site/subject.html?id=id-fraud) `id-fraud`: the posting names KYC and risk review, and the technical interview may ask you to design a KYC review agent; it covers sanctions screening and which checks an agent may clear on its own and which go to a person.
 - More important: [Languages in the posting that you do not use yet](../../site/subject.html?id=langs) `langs`: TypeScript and JavaScript are named in the posting, and cv.md lists Next.js and React but not the languages; answer at your true level.
 - More important: [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader`: the last round is with a CEO.
-- More important: [The recruiter call](../../site/subject.html?id=recruiter) `recruiter`: one 2026 report describes an HR call with behavioral and past-experience questions, before or after the test [candidate reports only].
+- More important: [The recruiter call: tell me about yourself](../../site/subject.html?id=recruiter) `recruiter`: one 2026 report describes an HR call with behavioral and past-experience questions, before or after the test [candidate reports only].
 - More important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`: the behavioral questions in that HR call; give each story your own part and a number.
 - More important: [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome`: the first step may be a practical task instead of a test.
 - More important: [AI and software engineer interviews, and the rules on AI tools](../../site/subject.html?id=rounds-ai) `rounds-ai`: it has a row on BJAK's printed steps.
@@ -138,7 +138,7 @@ In order of importance (reordered on 2026-12-23 in the review, so that what the 
 - Less important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: ask the rules before the test.
 - Less important: [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay`: no US posting shows pay, and the report says it may be below US norms; ask for the range first.
 - Less important: [From the offer to your first day](../../site/subject.html?id=hire-checks) `hire-checks`: a US product designer's verbal offer was withdrawn a day later when the job was canceled (October 2025) [candidate reports only]; get any offer in writing (added 2026-12-23 in the review).
-- Less important: [Thank-you notes and follow-up](../../site/subject.html?id=hire-follow) `hire-follow`: reports describe silence after tests, no feedback and a booked HR call that never took place [candidate reports only]; follow up at set times without pestering (added 2026-12-23 in the review).
+- Less important: [Your questions at the end, and the follow-up](../../site/subject.html?id=questions) `questions`: reports describe silence after tests, no feedback and a booked HR call that never took place [candidate reports only]; follow up at set times without pestering (added 2026-12-23 in the review).
 
 Missing from the site: none.
 

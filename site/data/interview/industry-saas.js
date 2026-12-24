@@ -95,7 +95,7 @@
       imp: "more",
       title: "How SaaS makes money: seats, usage and outcomes",
       terms: ["usage-pricing", "outcome-pricing", "saas-gross-margin", "nrr", "grr", "arr", "churn", "contraction", "expansion-mrr", "time-to-first-value"],
-      see: "bi#t-saas se#t-value design#t-modelcost",
+      see: "bi#t-saas se#t-value aieng#t-d-cost",
       what: "Business software sold as a service over the internet (SaaS) earns most of its money from subscriptions, often a price per user, called a **seat**, paid a year ahead. Since 2025, prices have moved toward **usage**, **credits** and **outcomes**, because AI agents now do work that used to need a paid seat. The two numbers to know are net revenue retention and gross margin.",
       why: "The 44 saved postings of 41 employers in this group name APIs at 33, demos at 22 and Python at 16, but rarely a revenue metric [[count]]. So the metrics matter most for customer success, sales operations, GTM and FinOps, and less for support and software jobs. Appfire's customer success posting names ARR and retention, and UserGems sets a net retention target [[count saas_usergems_job]].",
       table: {
@@ -206,7 +206,7 @@
       imp: "more",
       title: "SaaS in 2025 and 2026: the selloff, prices, AI laws",
       terms: ["seat-compression", "mcp", "ai-agent"],
-      see: "design#t-agents",
+      see: "aieng#t-a-design",
       what: "In early 2026 investors feared that AI agents would cut the number of paid seats, and software stocks fell hard. Vendors answered with prices for agent actions and outcomes. New laws and standards for AI followed: new EU dates, a draft of the next SOC 2 criteria, a new MCP version, and FOCUS billing data that covers AI.",
       why: "More important: seat compression touches every seat-priced employer in this group, such as Salesforce, NICE, Talkdesk, Appian, Appspace, UserGems and Acquia, and every renewal talk. AI agents appear in the postings of 15 of the 41 employers and MCP in 6 [[count]].",
       table: {
@@ -263,7 +263,7 @@
       a: "No: 18 + 15 = 33, short of 40. It needs faster growth or a better margin. For comparison, the public software medians on December 18, 2026 were 13% expected growth and a 22% free cash flow margin [[saas_cj]]." },
     { at: "ind-saas", level: "medium", imp: "more", q: "SaaS: A customer questions this month's charge for 4,000 AI outcomes and says many chats were not solved. How do you handle it?",
       a: "Start from the contract's definition of an outcome. At Intercom, for example, it is a confirmed answer, a customer who stops asking after the answer, or a finished workflow; each conversation is charged at most once, nothing is charged when the customer asks for a person, and a reopened conversation is refunded [[saas_intercom]]. Pull the logs for a sample of the charged chats, look for double charges, chats passed to a person and reopened chats, and answer in writing with what you confirmed. Then fix the cause: a vague definition, or AI answers that look final but are not." },
-    { at: "renewals", level: "medium", imp: "more", q: "SaaS: A customer plans to cut its seats by 30% at renewal because AI agents now do part of the work. As its customer success manager, what do you do?",
+    { at: "tam-account", level: "medium", imp: "more", q: "SaaS: A customer plans to cut its seats by 30% at renewal because AI agents now do part of the work. As its customer success manager, what do you do?",
       a: "Find out which work moved to agents and what result it produced. Show value in results instead of seats: adoption, outcomes and cost per outcome. Offer an agent or usage plan if the product has one; Salesforce, for example, sells Flex Credits for agent actions beside its seats [[saas_sfprice]]. Look for teams that could grow, and bring the numbers to the renewal talk." },
     { at: "ind-saas", level: "hard", imp: "more", q: "SaaS: Your AI support product runs at a 25% gross margin. What would you look at to raise it?",
       a: "Cost per completed task, not price per million tokens, because models with the same token price can use very different numbers of tokens for the same task [[saas_cj]]. Then send easy requests to a smaller model, cache repeated context, cut tokens in prompts and retrieved text, and price by use or outcome so that revenue rises with cost. For scale: about 25% is where Bessemer found the fastest-growing AI startups, against a 76% median for public software [[saas_bvp saas_cj]]." },

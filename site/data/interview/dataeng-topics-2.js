@@ -21,13 +21,29 @@
           ["A dbt strategy", "`delete+insert`, `insert_overwrite` or `merge`", "dbt, depending on the adapter"]
         ] },
         "Airflow's best practices say the same: a rerun must not make duplicates, so use UPSERT instead of INSERT, read the partition named by `data_interval_start`, and never use the current time for the task's logic. [[af_best]]",
-        "**Backfill in Airflow 3**: `airflow backfill create --dag-id orders_daily --from-date 2026-10-01 --to-date 2026-10-31`, or Trigger and then Backfill in the UI. A backfill can rerun none, only failed, or all completed runs, and it has its own limit on active runs. [[af_backfill]]"
+        "**Backfill in Airflow 3**: `airflow backfill create --dag-id orders_daily --from-date 2026-10-01 --to-date 2026-10-31`, or Trigger and then Backfill in the UI. A backfill can rerun none, only failed, or all completed runs, and it has its own limit on active runs. [[af_backfill]]",
+        "**Upsert:** insert a row if its key is new, and update it if the key exists. It is cheap because it touches only the keys in the batch. A MERGE can also delete, with `when matched and ... then delete`, for example closed accounts.",
+        { title: "A cheap upsert in PostgreSQL: one row per key, newer rows only (tested)", code: [
+            "MERGE INTO dim d",
+            "USING (",
+            "  SELECT id, city, updated_at",
+            "  FROM (SELECT b.*, ROW_NUMBER() OVER (PARTITION BY id ORDER BY updated_at DESC) AS rn",
+            "        FROM batch b) x",
+            "  WHERE rn = 1",
+            ") s ON s.id = d.id",
+            "WHEN MATCHED AND s.updated_at > d.updated_at THEN",
+            "  UPDATE SET city = s.city, updated_at = s.updated_at",
+            "WHEN NOT MATCHED THEN",
+            "  INSERT (id, city, updated_at) VALUES (s.id, s.city, s.updated_at);"
+          ].join("\n"), note: "The batch had two rows for id 1, and one of them was older. The inner query keeps the newest row for each id. Run on the raw batch, PostgreSQL 16 stopped with \"MERGE command cannot affect row a second time\" (tested)." },
+        "**On Delta tables,** `INSERT INTO TABLE events REPLACE WHERE ...` replaces the matching rows in one step."
       ],
       breaks: [
         "Using today's date in the query, so a rerun for last Tuesday loads today.",
         "Appending with INSERT, so every retry adds a copy.",
         "Deleting in one transaction and inserting in another, so a failure in between leaves the day empty.",
-        "A backfill of 365 days all at once, which floods the warehouse and the source."
+        "A backfill of 365 days all at once, which floods the warehouse and the source.",
+        "Setting retries to 0 because rows doubled. Retries are fine: the fix is a write that can run twice."
       ],
       checks: [
         "**Idempotent**: running it again gives the same result.",
@@ -39,7 +55,10 @@
         { q: "A source file is missing today. What happens?", a: "The run waits for it with a sensor and a timeout, then fails loudly instead of loading an empty day. Downstream tables keep yesterday's data, and the freshness check tells users." },
         { q: "The provider changed the file's columns. Now what?", a: "Land the file as it is in the raw layer, and let the cleaning step fail on the changed shape instead of loading wrong data. The topic Data contracts and schema changes has the rules." },
         { q: "Add a column to a billion row table and backfill it with no downtime?", a: "Add the column as nullable, so current readers and writers keep working. Fill it in batches by date partition, each batch idempotent, and watch the load. Switch readers to it after a check shows no nulls left." },
-        { q: "How late can data be before you stop reloading?", a: "Measure the share of rows that arrive one, two or three days late. Pick a lookback that covers almost all of them, and catch the rare later rows with a weekly repair run." }
+        { q: "How late can data be before you stop reloading?", a: "Measure the share of rows that arrive one, two or three days late. Pick a lookback that covers almost all of them, and catch the rare later rows with a weekly repair run." },
+        { q: "You load a batch of changed customers with MERGE, and one customer is in the batch twice. What happens?", a: "If that customer is already in the table, PostgreSQL stops with an error, and by default Snowflake does too. A new customer is inserted twice, unless a primary key stops the second row. DuckDB 2.0.1 raised no error and kept the older of the two rows (tested). So keep only the newest row of each customer in the batch first, with `row_number()`, and then run the MERGE." },
+        { q: "A changed row arrives late, and it is older than the one in the table. What does your MERGE do?", a: "With `when matched and s.updated_at > d.updated_at` it skips the old row. Without that test, the old value goes over the new one. SQLite has no MERGE: there, use `insert ... on conflict (id) do update ... where excluded.updated_at > dim.updated_at`." },
+        { q: "A backfill finished green, but every date shows the same numbers. What went wrong?", a: "The task reads the clock, for example `datetime.now()`, so every run loads today. Each run must read its own `data_interval_start`. If the runs load no rows at all after a move to Airflow 3, the interval is empty: a plain cron string now gives one that starts and ends at the same time." }
       ],
       s: "af_best af_backfill b_lc_amzn b_dd_amzn b_dd_uber b_dd_dash b_gd_google b_ph_meta",
       terms: ["pipe-idempotency", "airflow-data-interval", "airflow-backfill", "late-arriving-fact"],
@@ -61,7 +80,8 @@
           ["Load on the source", "A query on every run", "Reads the log"],
           ["Needs", "An updated_at that every write sets", "Log access and a connector such as Debezium"]
         ] },
-        "Debezium lists the gains of log-based capture: all changes including deletes, low delay, no change to the data model, and the old state of each row. It can also take a first snapshot of the table. [[deb]] Inside Snowflake, a stream does the same job for a table; the topic **Snowflake features: streams, tasks, Time Travel and sharing** covers it."
+        "Debezium lists the gains of log-based capture: all changes including deletes, low delay, no change to the data model, and the old state of each row. It can also take a first snapshot of the table. [[deb]] Inside Snowflake, a stream does the same job for a table; the topic **Snowflake features: streams, tasks, Time Travel and sharing** covers it.",
+        "**On Databricks,** the AUTO CDC commands (formerly APPLY CHANGES) apply a change feed for you. `SEQUENCE BY` names the column that puts the events in order."
       ],
       breaks: [
         "A watermark on a column that some writes do not update.",
@@ -107,7 +127,9 @@
           "**Poke and reschedule**: in poke mode, the default, a sensor holds a worker slot the whole time. In reschedule mode it holds one only while it checks. A sensor's timeout counts from its first try, and `soft_fail` skips the task instead of failing it. [[af_sensors]]",
           "**Callbacks**: `on_failure_callback` runs when a task fails, and `on_retry_callback` when it is up for retry. Marking a task failed by hand in the UI or the CLI does not run them. [[af_callbacks]]",
           "**Deadline Alerts**, new in Airflow 3.1 and still experimental, call a function when a DAG run is not done by a set time, such as 15 minutes after it was queued. [[af_deadline]]"
-        ]
+        ],
+        "**Deferrable mode** moves a wait out of the worker to a process called the triggerer, so a waiting task holds no worker slot. It needs a running triggerer.",
+        "**Four small things.** Airflow reads the DAG file again and again, and code outside the tasks runs each time, so keep it light. `expand()` makes one task for each input at run time. `depends_on_past` runs a task only if the same task of the run before succeeded or was skipped. For a whole DAG there are only two callbacks, success and failure."
       ],
       breaks: [
         "Scheduling the second DAG an hour after the first and hoping, so a slow night builds reports on old data.",
@@ -126,9 +148,11 @@
         { q: "How are alerts raised?", a: "An `on_failure_callback` on the task, or in default_args for every task, sends the DAG, task, date and log link to the team's channel. A retry callback can send a quieter warning first. [[af_sdk]]" },
         { q: "How do you stop a slow task from blocking the night?", a: "Set `execution_timeout` on the task, and a Deadline Alert on the DAG run, so someone hears before the reports are due." },
         { q: "Can a task pass data to the next one?", a: "Only small values through XCom, such as a file path or a row count. Large data goes through storage, and the task passes its location. [[af_best]]" },
-        { q: "The team schedules its work in Databricks, not Airflow. Now what?", a: "Lakeflow Jobs covers the same cases. If one team owns both, make them two tasks in one job: the second depends on the first and, by default, runs only if it succeeded. Across teams, give the second job a table update trigger, so it runs when the first job's table changes; a wait after the last change lets a burst of updates start one run. A Run Job task can also start another job. [[dbx_dep dbx_trig]]" }
+        { q: "The team schedules its work in Databricks, not Airflow. Now what?", a: "Lakeflow Jobs covers the same cases. If one team owns both, make them two tasks in one job: the second depends on the first and, by default, runs only if it succeeded. Across teams, give the second job a table update trigger, so it runs when the first job's table changes; a wait after the last change lets a burst of updates start one run. A Run Job task can also start another job. [[dbx_dep dbx_trig]]" },
+        { q: "The task after a branch is skipped. Why?", a: "The default rule, `all_success`, passes the skip on. Set `none_failed_min_one_success` on the task that joins the branches. For a cleanup task that must always run, use `all_done`." },
+        { q: "Tasks wait in the queue, and all workers are busy. What do you check?", a: "Sensors first: in poke mode each one holds a worker slot while it waits, so change them to reschedule or deferrable. Then look for one slow source that takes all slots, and limit its tasks with a pool. The default pool has 128 slots." }
       ],
-      s: "af_assets af_ext af_sensors af_sdk af_tasks af_callbacks af_deadline af_best dbx_dep dbx_trig b_aced_list b_gd_c1 b_gd_adecco",
+      s: "af_assets af_ext af_sensors af_sdk af_tasks af_callbacks af_deadline af_best dbx_dep dbx_trig b_aced_list b_gd_c1 b_gd_adecco airflow-dags airflow-deferring",
       terms: ["airflow-asset", "airflow-sensor", "exponential-backoff", "airflow-deadline-alert"],
       see: "design#t-retries" },
 
@@ -167,46 +191,6 @@
       s: "b_aced_list af_tasks",
       terms: ["exponential-backoff", "pipe-idempotency"],
       see: "design#t-retries" },
-
-    { id: "monitor", group: "pipes", imp: "more", title: "Data quality tests and pipeline monitoring",
-      why: "All 8 of our saved data engineer postings name data quality. Ellipsis Health asked how to monitor a pipeline and raise alerts, then how the candidate used Great Expectations [[b_gd_ellipsis]]. AppFolio asked about validation in a Kafka and Spark project [[b_gd_appfolio]].",
-      what: "Watch four things: did it run, is the data fresh, is the volume normal, and are the values valid. Value tests live in dbt or Great Expectations. Freshness and volume checks compare today with normal days.",
-      q: "How would you set up monitoring and alerting for this pipeline?",
-      a: "I watch four things, in order. First, did it run: task failures go to the team's channel through a failure callback. Second, is the data fresh: the newest row in each important table should be younger than an agreed limit, such as two hours, checked on its own schedule, because a pipeline can succeed and load nothing. Third, is the volume normal: today's row count against the same weekday over the last four weeks. In my test, 430 rows against a usual 1,010 gave a ratio of 0.43, which raised an alert; below 0.8 would have been a warning. Fourth, are the values valid: keys unique and not null, links found, values in their allowed set. In dbt those are the generic tests. In Great Expectations they are expectations in a suite, run by a checkpoint, whose actions can post to Slack. Each check has an owner and a severity: errors stop the models downstream, warnings just tell someone. And each alert says what to look at first, so the person on call does not start from nothing.",
-      short: "I watch four things, first whether it ran: a failure callback posts to the team's channel. Second, is it fresh: the newest row younger than an agreed limit, since a run can succeed and load nothing. Third, is the row count normal against the same weekday in past weeks. Fourth, are the values valid, through dbt tests or Great Expectations, and each check has an owner and a severity.",
-      points: ["**Did it run.** A failure callback sends task failures to the team's channel.", "**Freshness.** Check the newest row's age on its own schedule, because a successful run can load nothing.", "**Volume.** Compare today's rows with the same weekday over four weeks, not with yesterday.", "**Valid values.** Unique and not null keys, found links and allowed values, in dbt or Great Expectations.", "**Owner and severity.** Errors stop downstream models, warnings just tell someone, and each alert says where to look first."],
-      basis: "sample",
-      more: [
-        { title: "Volume against the same weekday (tested)", code: "select t.load_date, t.n, round(avg(h.n)) as usual,\n       round(1.0 * t.n / avg(h.n), 2) as ratio,\n       case when 1.0 * t.n / avg(h.n) < 0.5 then 'alert'\n            when 1.0 * t.n / avg(h.n) < 0.8 then 'warn' else 'ok' end as status\nfrom load_count t\njoin load_count h\n  on h.load_date < t.load_date\n and h.load_date >= date(t.load_date, '-28 days')\n and strftime('%w', h.load_date) = strftime('%w', t.load_date)\nwhere t.load_date = '2026-11-10'\ngroup by t.load_date, t.n;", note: "430 rows against 1,010 on the four Tuesdays before: 0.43, alert. Without the weekday filter, a quiet Saturday of 300 rows pulled the usual count down to 868." },
-        { title: "Where each check lives", head: ["Check", "dbt", "Great Expectations"], rows: [
-          ["Keys unique and not null", "`unique`, `not_null` tests", "Expectations in a suite"],
-          ["Allowed values, links", "`accepted_values`, `relationships`", "Expectations in a suite"],
-          ["Results kept", "`store_failures` saves the failing rows", "Data Docs show each run"],
-          ["Run and alert", "`dbt build`, with `severity`, `warn_if`, `error_if`", "A checkpoint with actions, such as Slack"]
-        ] },
-        "In dbt, severity is error by default, and `error_if` and `warn_if` both default to `!=0`, so one failing row fails the test. A rule of your own is a singular test: a query that returns the failing rows. [[dbt_sev]] [[dbt_tests]] In GX Core, a checkpoint is the main way to validate data in production, its actions send alerts, and Data Docs show the results. [[gx]]"
-      ],
-      breaks: [
-        "Alerting only on failed tasks, so a run that loaded zero rows looks fine.",
-        "Comparing today with yesterday, so every Monday looks like an outage.",
-        "Hundreds of warnings that nobody reads, so the real alert is missed.",
-        "Tests with no owner."
-      ],
-      checks: [
-        "**Freshness**: how old the newest row is.",
-        "**Volume check**: today's row count against normal days.",
-        "**Expectation** (Great Expectations): one rule about the data, such as a column is never null.",
-        "**Checkpoint**: runs a set of expectations on a batch of data and acts on the result."
-      ],
-      next: [
-        { q: "How did you use Great Expectations?", a: "One suite per important table, run by a checkpoint after each load, with a Slack action on failure and Data Docs for the results. If you have not used it, say so, and say how you did the same job with dbt tests. [[gx]]" },
-        { q: "Which tests first, with little time?", a: "Unique and not null on the key, then freshness, then one total compared with the source. The topic dbt tests, unit tests and contracts has more." },
-        { q: "A test fails at 3 AM. What should happen?", a: "Severity decides. An error stops the models that depend on the table, so bad data does not spread, and calls the owner. A warning waits for the morning." },
-        { q: "How do you avoid alert fatigue?", a: "Every alert must call for an action. Review them each month: fix the cause, change the limit, or delete the check." }
-      ],
-      s: "dbt_tests dbt_sev gx b_gd_ellipsis b_gd_appfolio",
-      terms: ["dq-freshness", "dq-expectations", "dbt-data-test"],
-      see: "bi#t-quality bi#t-dbttests" },
 
     { id: "contracts", group: "pipes", imp: "less", title: "Data contracts and schema changes",
       why: "Uber asked what happens when a provider changes its schema [[b_dd_uber]], and DoorDash how to add a column to a table with a billion rows [[b_dd_dash]]. Only 1 of our 8 saved postings names data contracts, so it is Less important.",

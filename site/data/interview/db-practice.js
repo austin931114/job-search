@@ -2,7 +2,7 @@
 (function () {
   window.INTERVIEW.db.practice = [
     // easy
-    { same: "web#code-sql", level: "easy", imp: "more", q: "What is an index, in one sentence?", a: "A sorted copy of some columns that points to the rows, so the database can find a few of them without reading the whole table." },
+    { same: "db#indexes", level: "easy", imp: "more", q: "What is an index, in one sentence?", a: "A sorted copy of some columns that points to the rows, so the database can find a few of them without reading the whole table." },
     { same: "db#indexes", level: "easy", imp: "more", q: "What is the cost of having many indexes?", a: "Every insert has to change all of them, and many updates do too. They also need disk and memory." },
     { same: "db#acid", level: "easy", imp: "more", q: "What is a transaction?", a: "A group of changes that count as one: all of them happen, or none." },
     { same: "db#acid", level: "easy", imp: "less", q: "What do the four letters in ACID stand for?", a: "Atomic, consistent, isolated, durable: all or nothing, the rules hold, no half-finished work is visible, and a committed change survives a crash." },
@@ -11,9 +11,9 @@
     { same: "db#grouping", level: "easy", imp: "more", q: "WHERE or HAVING: which one can use count(*)?", a: "`HAVING`. `WHERE` runs before the rows are grouped, so there is nothing to count yet. [[pg_agg]]" },
     { same: "db#grouping", level: "easy", imp: "less", q: "What does count(email) do with NULLs?", a: "It skips them. `count(*)` counts every row." },
     { same: "db#blocking", level: "easy", imp: "more", q: "What does \"idle in transaction\" mean?", a: "The session started a transaction, and is doing nothing now. Its locks stay until it commits, rolls back or is ended. [[pg_act]]" },
-    { same: "sup-db", level: "easy", imp: "more", q: "What is a connection pool?", a: "A set of open connections that the app reuses, so it doesn't have to open a new one for each request." },
-    { same: "sup-db", level: "easy", imp: "more", q: "Which ports do PostgreSQL, MySQL and SQL Server use by default?", a: "5432, 3306 and 1433. Know them, because security group rules show only the number." },
-    { same: "sup-db", level: "easy", imp: "more", q: "What is a replica good for, and what not?", a: "Good for more reading and for taking over. Not a backup, because a wrong `DELETE` is copied too." },
+    { same: "db#pool", level: "easy", imp: "more", q: "What is a connection pool?", a: "A set of open connections that the app reuses, so it doesn't have to open a new one for each request." },
+    { same: "db#cantconnect", level: "easy", imp: "more", q: "Which ports do PostgreSQL, MySQL and SQL Server use by default?", a: "5432, 3306 and 1433. Know them, because security group rules show only the number." },
+    { same: "db#failover", level: "easy", imp: "more", q: "What is a replica good for, and what not?", a: "Good for more reading and for taking over. Not a backup, because a wrong `DELETE` is copied too." },
     { same: "db#backup", level: "easy", imp: "more", q: "What are RPO and RTO?", a: "RPO is how much recent data may be lost. RTO is how long it may be down. [[aws_rto]]" },
     { same: "db#dbtypes", level: "easy", imp: "less", q: "What is the difference between OLTP and OLAP?", a: "OLTP: many small reads and writes, like a shop. OLAP: a few big questions over lots of data, like a yearly report." },
     { at: "db-change", level: "easy", imp: "less", q: "What is a schema change, also called DDL?", a: "A statement that changes the structure, such as `CREATE TABLE` or `ALTER TABLE`, and not the rows." },

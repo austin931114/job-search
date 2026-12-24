@@ -15,7 +15,7 @@ window.CARD["loudoun-county-it-technician"] = {
  "line": "the posting was listed as Continuous but closed at 8:20 AM Eastern on 2026-12-21; by the county's guide, HR screens within about 3 days of a close and puts everyone who meets the minimum on the eligible list, the PRCS hiring manager may take up to two weeks after the close to pick whom to interview, some jobs add a phone screen, then one or more panels with PRCS staff, HR and stakeholders, then fingerprint, criminal, credit and DMV checks, 3 references and a formal offer (no candidate report covers an IT job at Loudoun).",
  "risk": "the posting closed five days after it opened, so the shortlist comes from applications already in, and a panel will probe the gaps report 052 lists: internal IT support years, RecTrac and ServiceNow.",
  "first": [
-  "rounds-it",
+  "oa-gov",
   "it-desk",
   "stories"
  ],
@@ -122,9 +122,9 @@ window.CARD["loudoun-county-it-technician"] = {
   {
    "tier": "more",
    "ids": [
-    "rounds-it"
+    "oa-gov"
    ],
-   "why": "how a county runs this exact process."
+   "why": "how a county runs this exact process; the panel may add an exercise; its row for Loudoun's IT Technician II class gives a likely one."
   },
   {
    "tier": "more",
@@ -166,7 +166,7 @@ window.CARD["loudoun-county-it-technician"] = {
    "ids": [
     "reply"
    ],
-   "why": "reporting the status of service requests."
+   "why": "reporting the status of service requests; tip sheets and FAQs are a duty."
   },
   {
    "tier": "more",
@@ -178,16 +178,9 @@ window.CARD["loudoun-county-it-technician"] = {
   {
    "tier": "more",
    "ids": [
-    "writing"
-   ],
-   "why": "tip sheets and FAQs are a duty."
-  },
-  {
-   "tier": "more",
-   "ids": [
     "why"
    ],
-   "why": "a data background will raise this question."
+   "why": "a data background will raise this question; a data background in an hourly technician job can bring \"why this job\" and \"overqualified\"."
   },
   {
    "tier": "more",
@@ -199,7 +192,8 @@ window.CARD["loudoun-county-it-technician"] = {
   {
    "tier": "less",
    "ids": [
-    "net-short",
+    "open",
+    "tcp",
     "ip",
     "dns"
    ],
@@ -219,20 +213,6 @@ window.CARD["loudoun-county-it-technician"] = {
     "questions"
    ],
    "why": "."
-  },
-  {
-   "tier": "less",
-   "ids": [
-    "hire-fit"
-   ],
-   "why": "a data background in an hourly technician job can bring \"why this job\" and \"overqualified\"."
-  },
-  {
-   "tier": "less",
-   "ids": [
-    "oa-gov"
-   ],
-   "why": "the panel may add an exercise; its row for Loudoun's IT Technician II class gives a likely one."
   },
   {
    "tier": "less",

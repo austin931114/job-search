@@ -1,0 +1,10 @@
+flowchart TD
+  accTitle: The largest sum of k numbers in a row
+  accDescr: If k is zero or bigger than the list, return None. Otherwise the first k numbers give the first best sum. For each next number, add it, subtract the one that left, and update the best. At the end, return the best.
+  a{{Does k fit the list?}} -->|no| x[Return None]
+  a -->|yes| f["Best: first k numbers"]
+  f --> q{{Another number?}}
+  q -->|yes| s["Add new,<br/>subtract old"]:::key
+  q -->|no| d[Return the best]:::good
+  s --> u[Update the best]
+  u --> q

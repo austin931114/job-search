@@ -385,7 +385,7 @@
       id: "hirevue",
       group: "video",
       imp: "more",
-      title: "HireVue: recorded answers scored from the transcript",
+      title: "Recorded video answers: HireVue, Spark Hire and Willo",
       terms: ["one-way-video-interview", "bias-audit", "accommodation-request"],
       what: "In a HireVue one-way interview you record answers to 5 to 8 questions on your own, in 20 to 30 minutes: plan for 45. Where AI scores it, it scores the transcript of what you say. Face, body, background and tone are left out. [[hv_faq hv_explain]]",
       table: {
@@ -408,7 +408,11 @@
         ] },
         "**Clean audio is part of the score.** HireVue reports a word error rate under 10% for US English, against 15 to 25% for other services it tested, and a transcription error goes straight into the score. [[hv_explain]]",
         "**What changed in 2025 and 2026.** Interview Insights in October 2025, and the purchase of Hireguide in March 2026 [[hv_insights hv_hireguide]]. In June 2026 an AI Interviewer: a two-way voice conversation, not a recording, that asks follow-ups and scores on a 1 to 5 rubric, a meets-or-not check or HireVue's competencies, with an opt-out and paths without AI [[hv_aiint_pr hv_aiint]]. In November 2026 the ID checks [[hv_fraud]].",
-        "**Ask for feedback.** Employers can turn on HireVue's Candidate Feedback Report, and HireVue's sample email offers feedback on request, so ask the recruiter for it. [[hv_explain]]"
+        "**Ask for feedback.** Employers can turn on HireVue's Candidate Feedback Report, and HireVue's sample email offers feedback on request, so ask the recruiter for it. [[hv_explain]]",
+        "**Spark Hire:** up to 10 questions [[sparkhire_ow]]. It has AI Video Review since August 2025 [[sparkhire_ai]]. A search summary of its help pages says that it rates six factors as Strong, Neutral or Weak and gives a score from 1 to 5. Since March 2026, clarity and job words count more than small slips in grammar [[sparkhire_eng]]. Since April 2026, employers mark each factor as required or not [[sparkhire_req]].",
+        "**Willo:** it runs in a browser on a phone, tablet or computer, and you can practice before you record. It scores the transcript against the employer's own list [[willo_int]]. A feature called Real Talk flags answers that sound read aloud or written by AI, and Willo says that it can miss some [[willo_faq]].",
+        "**For both tools,** the employer sets the number of questions, the time to think, the time to answer and the retakes, and the vendors say that a person makes the decision. None of the employers behind this site is known to use them.",
+        "**A video that you record yourself,** such as the Loom video of 2 to 3 minutes that a customer success posting of Nash asks for [[nash_job]]. Treat it like an interview: check the light, the sound and the framing, and keep to the time."
       ],
       breaks: [
         "Answers that are too short, which the AI doesn't score at all.",
@@ -424,10 +428,13 @@
         "Name the competency and the posting's must-haves in plain words, each backed by a specific example. HireVue says its model reads meaning, which makes keyword stuffing harder to game. [[hv_explain]]",
         "Use the practice question, and outline each answer in the preparation time you get. UnitedHealth Group says its practice question can be repeated and isn't sent to recruiters. [[uhg_video]]",
         "Get clean audio first: a headset or an external microphone, in a quiet room.",
-        "Keep your photo ID at hand and your VPN off. [[hv_fraud]]"
+        "Keep your photo ID at hand and your VPN off. [[hv_fraud]]",
+        "Speak from three or four words on a sticky note, not from a script, and check the light and the framing in the practice question."
       ],
       next: [
-        { q: "Should you opt out of AI scoring?", a: "You may. People then rate you on the same scales. It can make sense if a transcript may mangle how you speak." }
+        { q: "Should you opt out of AI scoring?", a: "You may. People then rate you on the same scales. It can make sense if a transcript may mangle how you speak." },
+        { q: "\"Why this role?\" You have 30 seconds to think and 2 minutes to answer.", a: "Write four words on a sticky note: must-haves, proof, company, first. Then speak: two must-haves from the posting with one line of proof for each, one specific thing about the product or its customers and where you learned it, and one thing that you would do in your first months. Close with how that helps their customers or their team from the start." },
+        { q: "You slip while recording. What now?", a: "Finish the answer, because the employer decides whether you get another try at all." }
       ],
       q: "A recorded question asks, \"Tell us about a time you made data easier for others to use.\" You have 1 minute to prepare and 3 to answer. Outline your answer.",
       a: "Situation: at [company], [team] spent [hours] a week pulling the same numbers by hand from [system]. Task: I was asked to [goal], so that [who] could answer their own questions. Action: I built [the pipeline or dashboard] in [tool], added [one check that kept the numbers right], and showed [the users] how to use it in a 20-minute session. Result: manual pulls dropped from [number] to [number] a week, and [one decision] was made from it within [time]. What I'd do again: [one lesson]. Spoken, this runs about 90 seconds, inside the 3-minute limit and long enough to give the scoring a full answer to read.",
@@ -435,48 +442,6 @@
       points: ["**Situation.** Who pulled the same numbers by hand, and how many hours a week it took.", "**Task.** What you were asked to do, and who could then answer their own questions.", "**Action.** What you built, in which tool, one check, and how you showed the users.", "**Result.** A number before and after, and one decision made from it.", "**The length.** About 90 seconds: inside the 3-minute limit, and a full answer for the scoring to read."],
       basis: "frame",
       s: "hv_explain liff"
-    },
-    {
-      id: "oneway",
-      group: "video",
-      imp: "less",
-      title: "Spark Hire, Willo and other recorded interviews",
-      terms: ["one-way-video-interview"],
-      what: "Spark Hire and Willo are one-way video tools too. The employer sets the number of questions, the thinking time, the answer time and the retakes, and both vendors say a person makes the decision. Both now add AI scoring, and Willo says it scores the transcript [[willo_faq]].",
-      table: {
-        head: ["Tool", "What is new", "What to know"],
-        rows: [
-          ["Spark Hire", "AI Video Review, since August 2025 [[sparkhire_ai]]. Its help center, read only as a search summary, describes six factors rated Strong, Neutral or Weak and an overall score from 1 to 5. Since March 2026 an English factor rewards clarity and job words over small grammar slips, and since April 2026 employers mark each factor required or not [[sparkhire_eng sparkhire_req]]", "Up to 10 questions [[sparkhire_ow]]"],
-          ["Willo", "Scores answers against the employer's Blueprint [[willo_int]]. Real Talk flags answers that sound scripted or AI-written, and Willo says it can miss cases [[willo_faq]]", "Runs in a browser on a phone, tablet or computer, and lets you practice before recording [[willo_faq]]"],
-          ["A video you record yourself", "Nash's customer success posting asks for a Loom video of 2 to 3 minutes, though its support posting doesn't [[nash_job]]", "You record it and send a link"]
-        ]
-      },
-      why: "Neither vendor is known at an employer in your tracker. The habits in the topic \"HireVue: recorded answers scored from the transcript\" carry over unchanged.",
-      more: [
-        "**Two additions to the HireVue habits:** use the practice before recording, and speak from an outline, not a script, since Willo flags answers that sound read aloud. [[willo_faq]]"
-      ],
-      breaks: [
-        "Reading a script on a tool that flags scripted answers.",
-        "Skipping the practice question.",
-        "Treating a video you record yourself as a casual message."
-      ],
-      checks: [
-        "Use the practice until the setup feels routine.",
-        "Speak from three or four words on a sticky note, not a script.",
-        "Keep to the answer time.",
-        "Check light, sound and framing in the practice."
-      ],
-      q: "A Spark Hire question gives you 30 seconds to think and 2 minutes to answer: \"Why this role?\" Write the outline you'd keep on a sticky note, and the answer it stands for.",
-      a: "The answer: the posting asks for [two must-haves], and I have done both: [one line of proof for each]. Why this company: [one specific thing about the product or its customers], which I learned from [source]. What I'd do first: in my first months I would [one concrete contribution]. So this is a role where my [skill] helps [their customers or team] from the start. On the sticky note go only four words: must-haves, proof, company, first. That keeps the answer spoken rather than read, which matters on a tool that flags scripted answers, and it fits easily in 2 minutes.",
-      short: "My note has four words: must-haves, proof, company, first. The posting asks for [two must-haves], and I have done both: [one line of proof for each]. I chose this company for [one specific thing about the product or its customers]. In my first months I would [one concrete contribution], so my [skill] helps [their customers or team] from the start.",
-      points: ["**The note.** Four words only: must-haves, proof, company, first.", "**Must-haves and proof.** Two from the posting, with one line of proof for each.", "**Why this company.** One specific thing about its product or customers, and where you learned it.", "**What comes first.** One concrete contribution in your first months.", "**Spoken, not read.** Four words keep you from reading, which matters on a tool that flags scripted answers."],
-      basis: "frame",
-      next: [
-        { q: "How many notes can you keep in view?", a: "Three or four words on a sticky note, not a script. Willo flags answers that sound scripted or AI-written, though it says it can miss cases [[willo_faq]]." },
-        { q: "You slip while recording?", a: "Finish the answer, because the employer decides whether you get a retake at all. In Spark Hire's AI review, clarity and job words have counted for more than small grammar slips since March 2026 [[sparkhire_eng]]." },
-        { q: "They want a video that you record yourself?", a: "Treat it like an interview, not a casual message: check the light, the sound and the framing, and keep to the time. Nash's customer success posting, for one, asks for a Loom video of 2 to 3 minutes [[nash_job]]." }
-      ],
-      s: "sparkhire_ow willo_int"
     },
     {
       id: "vervoe",
@@ -548,7 +513,6 @@
       },
       why: "Several of your employers use AI in some step. Lumen's FAQ names Vervoe when it answers whether Lumen uses AI or automated interviewing [[lumen_faq]]. One Coinbase report describes an AI-run recruiter screen [[cb_blind]]. CircleCI may use AI to score applications, and gives a review by a person if you ask [[circleci]]. Talkdesk may record interviews, with consent that you can withdraw [[talkdesk_job]].",
       more: [
-        "**Candidates are uneasy.** In Greenhouse's 2026 survey of 2,950 job seekers in 5 countries, 63% of US job seekers had faced an AI interview, 70% of those who had one said it wasn't clearly disclosed beforehand, and 38% had withdrawn from a process because of one. [[greenhouse26]]",
         "**Your rights depend on where the job is based.** Virginia has no AI hiring law: a 2025 bill was vetoed, and a 2026 bill on public employers died in committee [[va_veto va_hb1514]]. Virginia's law requires reasonable accommodation, with an interactive process for employees who ask. For a test while you apply, the federal disability law, the ADA, is the clearer right [[va_accom ada_ai]]. The topic \"When the first interviewer is an AI\" in First calls and final steps covers the laws and the human path.",
         "**AI also reads applications.** Oddball's posting says that it uses AI to review them [[oddball]]. In a 2025 copy of a Coinbase posting, an AI tool ran the initial screening interviews for select roles as a pilot, and AI would not make employment decisions [[cb_custody]]."
       ],

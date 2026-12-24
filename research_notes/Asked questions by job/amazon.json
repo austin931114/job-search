@@ -123,7 +123,7 @@
   },
   {
    "id": "B005",
-   "ref": "network#docker",
+   "ref": "devops#dnet",
    "jobs": [
     "aws-support",
     "devops"
@@ -138,7 +138,7 @@
   },
   {
    "id": "B005-2",
-   "ref": "network#docker",
+   "ref": "devops#dnet",
    "jobs": [
     "aws-support",
     "devops"
@@ -468,7 +468,7 @@
   },
   {
    "id": "B024",
-   "ref": "sup-chd-cfn",
+   "ref": "sup-dep-cfn",
    "jobs": [
     "aws-support",
     "devops"
@@ -483,7 +483,7 @@
   },
   {
    "id": "B025",
-   "ref": "sup-chd-cfn",
+   "ref": "sup-dep-cfn",
    "jobs": [
     "aws-support",
     "devops"
@@ -498,7 +498,7 @@
   },
   {
    "id": "B026",
-   "ref": "sup-chd-cfn",
+   "ref": "sup-dep-cfn",
    "jobs": [
     "aws-support",
     "devops"
@@ -543,7 +543,7 @@
   },
   {
    "id": "B029",
-   "ref": "sup-chd-cfn",
+   "ref": "sup-dep-cfn",
    "jobs": [
     "aws-support",
     "devops"
@@ -708,7 +708,7 @@
   },
   {
    "id": "B040",
-   "ref": "sup-chd-ecs",
+   "ref": "sup-dep-ecs",
    "jobs": [
     "aws-support",
     "devops"
@@ -1179,7 +1179,7 @@
   },
   {
    "id": "B063",
-   "ref": "network#lambda",
+   "ref": "web#lam-vpc",
    "jobs": [
     "aws-support"
    ],
@@ -1375,7 +1375,7 @@
   },
   {
    "id": "B077",
-   "ref": "sup-ch-iam-app",
+   "ref": "web#iam",
    "jobs": [
     "aws-support"
    ],
@@ -1389,7 +1389,7 @@
   },
   {
    "id": "B077-2",
-   "ref": "sup-ch-iam-app",
+   "ref": "web#iam",
    "jobs": [
     "aws-support"
    ],
@@ -1487,7 +1487,7 @@
   },
   {
    "id": "B082",
-   "ref": "web#code-git",
+   "ref": "devops#git",
    "jobs": [
     "aws-support"
    ],
@@ -1501,7 +1501,7 @@
   },
   {
    "id": "B082-2",
-   "ref": "web#code-git",
+   "ref": "devops#git",
    "jobs": [
     "aws-support"
    ],
@@ -2117,7 +2117,7 @@
   },
   {
    "id": "B093",
-   "ref": "sup-netfirst",
+   "ref": "network#handshake",
    "jobs": [
     "aws-support"
    ],
@@ -2131,7 +2131,7 @@
   },
   {
    "id": "B093-2",
-   "ref": "sup-netfirst",
+   "ref": "network#handshake",
    "jobs": [
     "aws-support"
    ],
@@ -2145,7 +2145,7 @@
   },
   {
    "id": "B093-3",
-   "ref": "sup-netfirst",
+   "ref": "network#handshake",
    "jobs": [
     "aws-support"
    ],
@@ -2159,7 +2159,7 @@
   },
   {
    "id": "B093-4",
-   "ref": "sup-netfirst",
+   "ref": "network#handshake",
    "jobs": [
     "aws-support"
    ],
@@ -2173,7 +2173,7 @@
   },
   {
    "id": "B093-5",
-   "ref": "sup-netfirst",
+   "ref": "network#handshake",
    "jobs": [
     "aws-support"
    ],
@@ -2187,7 +2187,7 @@
   },
   {
    "id": "B093-6",
-   "ref": "sup-netfirst",
+   "ref": "network#handshake",
    "jobs": [
     "aws-support"
    ],
@@ -2201,7 +2201,7 @@
   },
   {
    "id": "B093-7",
-   "ref": "sup-netfirst",
+   "ref": "network#handshake",
    "jobs": [
     "aws-support"
    ],
@@ -2215,7 +2215,7 @@
   },
   {
    "id": "B094",
-   "ref": "sup-netfirst",
+   "ref": "network#handshake",
    "jobs": [
     "aws-support"
    ],
@@ -2229,7 +2229,7 @@
   },
   {
    "id": "B094-2",
-   "ref": "sup-netfirst",
+   "ref": "network#handshake",
    "jobs": [
     "aws-support"
    ],
@@ -2943,7 +2943,7 @@
   },
   {
    "id": "B109",
-   "ref": "network#lb47",
+   "ref": "network#elb",
    "jobs": [
     "aws-support"
    ],
@@ -2957,7 +2957,7 @@
   },
   {
    "id": "B109-2",
-   "ref": "network#lb47",
+   "ref": "network#elb",
    "jobs": [
     "aws-support"
    ],
@@ -3027,7 +3027,7 @@
   },
   {
    "id": "B114",
-   "ref": "sup-core",
+   "ref": "network#igw",
    "jobs": [
     "aws-support"
    ],
@@ -3055,7 +3055,7 @@
   },
   {
    "id": "B116",
-   "ref": "",
+   "ref": "network#ospf",
    "jobs": [
     "aws-support"
    ],
@@ -3069,7 +3069,7 @@
   },
   {
    "id": "B117",
-   "ref": "",
+   "ref": "network#cable",
    "jobs": [
     "aws-support"
    ],
@@ -3083,7 +3083,7 @@
   },
   {
    "id": "B118",
-   "ref": "sup-linux",
+   "ref": "linux#boot",
    "jobs": [
     "aws-support",
     "devops"
@@ -3098,7 +3098,7 @@
   },
   {
    "id": "B118-2",
-   "ref": "sup-linux",
+   "ref": "linux#boot",
    "jobs": [
     "aws-support",
     "devops"
@@ -3113,7 +3113,7 @@
   },
   {
    "id": "B118-3",
-   "ref": "sup-linux",
+   "ref": "linux#boot",
    "jobs": [
     "aws-support",
     "devops"
@@ -3128,7 +3128,7 @@
   },
   {
    "id": "B118-4",
-   "ref": "sup-linux",
+   "ref": "linux#boot",
    "jobs": [
     "aws-support",
     "devops"
@@ -3143,7 +3143,7 @@
   },
   {
    "id": "B118-5",
-   "ref": "sup-linux",
+   "ref": "linux#boot",
    "jobs": [
     "aws-support",
     "devops"
@@ -3158,7 +3158,7 @@
   },
   {
    "id": "B118-6",
-   "ref": "sup-linux",
+   "ref": "linux#boot",
    "jobs": [
     "aws-support",
     "devops"
@@ -3173,7 +3173,7 @@
   },
   {
    "id": "B118-7",
-   "ref": "sup-linux",
+   "ref": "linux#boot",
    "jobs": [
     "aws-support",
     "devops"
@@ -3188,7 +3188,7 @@
   },
   {
    "id": "B118-8",
-   "ref": "sup-linux",
+   "ref": "linux#boot",
    "jobs": [
     "aws-support",
     "devops"
@@ -3203,7 +3203,7 @@
   },
   {
    "id": "B118-9",
-   "ref": "sup-linux",
+   "ref": "linux#boot",
    "jobs": [
     "aws-support",
     "devops"
@@ -3648,7 +3648,7 @@
   },
   {
    "id": "B129",
-   "ref": "sup-osbasics",
+   "ref": "coding#deadlock",
    "jobs": [
     "aws-support"
    ],
@@ -4268,7 +4268,7 @@
   },
   {
    "id": "B148",
-   "ref": "",
+   "ref": "linux#hot",
    "jobs": [
     "aws-support"
    ],
@@ -4282,7 +4282,7 @@
   },
   {
    "id": "B149",
-   "ref": "",
+   "ref": "linux#cachefiles",
    "jobs": [
     "aws-support"
    ],
@@ -4553,7 +4553,7 @@
   },
   {
    "id": "B162",
-   "ref": "se#algo",
+   "ref": "coding#cue",
    "jobs": [
     "aws-support",
     "devops"
@@ -4568,7 +4568,7 @@
   },
   {
    "id": "B162-2",
-   "ref": "se#algo",
+   "ref": "coding#cue",
    "jobs": [
     "aws-support",
     "devops"
@@ -4583,7 +4583,7 @@
   },
   {
    "id": "B162-3",
-   "ref": "se#algo",
+   "ref": "coding#cue",
    "jobs": [
     "aws-support",
     "devops"
@@ -4598,7 +4598,7 @@
   },
   {
    "id": "B162-4",
-   "ref": "se#algo",
+   "ref": "coding#cue",
    "jobs": [
     "aws-support",
     "devops"
@@ -5474,7 +5474,7 @@
     "An image is 3 GB and builds are slow. How do you improve it?"
    ]
   },
-  "network#docker": {
+  "devops#dnet": {
    "ask": "How does Docker networking work? A container runs, but nobody can open it. What do you check?",
    "also": [
     "What is the difference between bridge and host networking in Docker?"
@@ -5564,12 +5564,8 @@
    "also": [
     "A stack is stuck in UPDATE_ROLLBACK_FAILED. What do you do?",
     "What does ROLLBACK_COMPLETE mean, and what can you do next?",
-    "One of twenty resources fails. What happens to the rest?"
-   ]
-  },
-  "sup-chd-cfn": {
-   "ask": "Stack creation fails because CloudFormation never got a signal from the instance. How do you find the cause?",
-   "also": [
+    "One of twenty resources fails. What happens to the rest?",
+    "Stack creation fails because CloudFormation never got a signal from the instance. How do you find the cause?",
     "A stack waits an hour for a custom resource. Why?",
     "A stack will not delete. What do you check?",
     "Two resources depend on each other, and the update fails. What do you do?"
@@ -5600,7 +5596,10 @@
    "ask": "During a deployment, the new ECS tasks stop right after they start. What do you check?",
    "also": [
     "An ECS service never becomes stable. Why?",
-    "A container image cannot be pulled. What do you check?"
+    "A container image cannot be pulled. What do you check?",
+    "A Fargate service starts tasks, and each stops after a few seconds. How do you find out why?",
+    "New tasks cannot start because the subnet has no free IP addresses. What now?",
+    "The service is unable to place a task. What do you check?"
    ]
   },
   "sup-chd-eks": {
@@ -5615,13 +5614,6 @@
    "also": [
     "A pod is stuck in Pending or CrashLoopBackOff. What do you do?",
     "What does ImagePullBackOff mean?"
-   ]
-  },
-  "sup-chd-ecs": {
-   "ask": "A Fargate service starts tasks, and each stops after a few seconds. How do you find out why?",
-   "also": [
-    "New tasks cannot start because the subnet has no free IP addresses. What now?",
-    "The service is unable to place a task. What do you check?"
    ]
   },
   "sup-dep-lambda": {
@@ -5728,7 +5720,7 @@
     "Lambda logs are missing. Where do you look?"
    ]
   },
-  "network#lambda": {
+  "web#lam-vpc": {
    "ask": "A Lambda function lost its internet access after somebody connected it to a VPC. Why?",
    "also": [
     "A function in a VPC cannot call an outside API. What do you check?"
@@ -5750,9 +5742,8 @@
    ]
   },
   "sup-ch-lambda": {
-   "ask": "A Lambda function fails on some calls but not on others. How do you find out why?",
+   "ask": "One bad record blocks a stream that a Lambda function reads. What do you change?",
    "also": [
-    "One bad record blocks a stream that a Lambda function reads. What do you change?",
     "One bad SQS message makes good ones repeat. Why?",
     "What is a partial batch response?"
    ]
@@ -5804,12 +5795,8 @@
   "web#iam": {
    "ask": "An app gets AccessDenied, but the role \"has S3 full access\". What else can block it?",
    "also": [
-    "S3 uploads fail with 403 Access Denied. What do you check?"
-   ]
-  },
-  "sup-ch-iam-app": {
-   "ask": "An app gets AccessDenied from S3 when it writes a file. How do you troubleshoot it?",
-   "also": [
+    "S3 uploads fail with 403 Access Denied. What do you check?",
+    "An app gets AccessDenied from S3 when it writes a file. How do you troubleshoot it?",
     "An app must read a bucket in another account and gets 403. What has to be true?",
     "AccessDenied: how do you find which policy denied it?"
    ]
@@ -5846,7 +5833,7 @@
     "You cleared the CDN, and users still see old content. Why?"
    ]
   },
-  "web#code-git": {
+  "devops#git": {
    "ask": "A bad commit is on main, and others have pulled it. How do you undo it?",
    "also": [
     "How do you undo a commit?",
@@ -5911,12 +5898,8 @@
    "ask": "Explain the TCP handshake. What do \"connection refused\" and a timeout tell you?",
    "also": [
     "What does \"connection refused\" tell you?",
-    "One client gets \"connection refused\", another gets a timeout. What is the difference?"
-   ]
-  },
-  "sup-netfirst": {
-   "ask": "Explain the TCP three-way handshake.",
-   "also": [
+    "One client gets \"connection refused\", another gets a timeout. What is the difference?",
+    "Explain the TCP three-way handshake.",
     "How does TCP open a connection, step by step?",
     "What are sequence and acknowledgement numbers for?"
    ]
@@ -6011,7 +5994,7 @@
     "Which kind of VPN would you choose?"
    ]
   },
-  "network#lb47": {
+  "network#elb": {
    "ask": "Layer 4 or layer 7 load balancer: what is the difference, and when do you choose each?",
    "also": [
     "When do you choose a layer 4 load balancer, and when layer 7?"
@@ -6037,9 +6020,9 @@
    ]
   },
   "sup-core": {
-   "ask": "An EC2 instance cannot reach the internet. How do you work through it?",
+   "ask": "How does AWS decide if a call is allowed?",
    "also": [
-    "How do you troubleshoot a connection in a VPC?"
+    "What is the difference between an explicit and an implicit deny?"
    ]
   },
   "network#ping": {
@@ -6049,15 +6032,11 @@
     "A website does not open. Which tool do you use first?"
    ]
   },
-  "sup-linux": {
+  "linux#boot": {
    "ask": "Walk me through the Linux boot.",
    "also": [
-    "Explain the Linux boot process, from power on to the login."
-   ]
-  },
-  "linux#boot": {
-   "ask": "A server does not come back after a reboot. How do you find where it stopped?",
-   "also": [
+    "Explain the Linux boot process, from power on to the login.",
+    "A server does not come back after a reboot. How do you find where it stopped?",
     "What is a kernel panic, and how do you recover?",
     "Linux will not boot. Which logs do you read?"
    ]
@@ -6279,7 +6258,7 @@
     "How many requests failed today, and what do they have in common?"
    ]
   },
-  "se#algo": {
+  "coding#cue": {
    "ask": "You get a problem that you have never seen. Talk me through your first minutes.",
    "also": [
     "Solve a small array or string problem in any language."
@@ -6424,82 +6403,67 @@
    "also": [
     "What is the difference between RAG and fine-tuning?"
    ]
+  },
+  "network#ospf": {
+   "ask": "What is OSPF, and how does it find the best path?"
+  },
+  "network#cable": {
+   "ask": "Which order do the wires in an Ethernet cable have?"
+  },
+  "coding#deadlock": {
+   "ask": "What is a deadlock, and how do you prevent one?",
+   "also": [
+    "Which conditions does a deadlock need?",
+    "What is the difference between a deadlock and a livelock?",
+    "A program hangs. How do you find out if it is a deadlock?"
+   ]
+  },
+  "linux#hot": {
+   "ask": "A device gets too hot. How do you find out why?"
+  },
+  "linux#cachefiles": {
+   "ask": "Where does an operating system keep cached files, and where does a browser?"
+  },
+  "network#igw": {
+   "ask": "An instance has a public IP address but cannot reach the internet. What do you check?",
+   "also": [
+    "How do you troubleshoot a connection in a VPC?"
+   ]
   }
  },
- "missing": [
-  {
-   "ask": "What is OSPF, and how does it find the best path?",
-   "rows": [
-    "B116"
-   ],
-   "jobs": [
-    "aws-support"
-   ],
-   "why": "The part on BGP names OSPF in one line. No part explains link state, cost, areas or neighbors."
-  },
-  {
-   "ask": "What is the color order of the wires in an Ethernet cable?",
-   "rows": [
-    "B117"
-   ],
-   "jobs": [
-    "aws-support"
-   ],
-   "why": "The section on racks says to wire both ends as T568A or T568B, but no part gives the order of the colors."
-  },
-  {
-   "ask": "A device is overheating. What do you check?",
-   "rows": [
-    "B148"
-   ],
-   "jobs": [
-    "aws-support"
-   ],
-   "why": "The data center sections name an overheat light and explain airflow. No part covers dust, fans, temperature readings or a CPU that slows down."
-  },
-  {
-   "ask": "Where do the operating system and the browser keep their cache files?",
-   "rows": [
-    "B149"
-   ],
-   "jobs": [
-    "aws-support"
-   ],
-   "why": "The parts explain browser caching and the main Linux folders, but no part says where the cache files are."
-  }
- ],
+ "missing": [],
  "dupes": [
   {
    "refs": [
-    "sup-linux",
+    "linux#boot",
     "linux#boot"
    ],
    "why": "Both walk through the Linux boot and name the same places to look when it stops."
   },
   {
    "refs": [
-    "sup-netfirst",
+    "network#handshake",
     "network#handshake"
    ],
    "why": "Both explain the TCP handshake and what a refused connection and a timeout mean."
   },
   {
    "refs": [
-    "network#lb47",
+    "network#elb",
     "network#elb"
    ],
    "why": "Both compare load balancers of layer 4 and layer 7, and when to choose which."
   },
   {
    "refs": [
-    "network#docker",
+    "devops#dnet",
     "devops#dnet"
    ],
    "why": "Both explain why nobody can open a running container: published ports, the listening address and the bridge network."
   },
   {
    "refs": [
-    "network#lambda",
+    "web#lam-vpc",
     "web#lam-vpc"
    ],
    "why": "Both explain why a Lambda function in a VPC cannot reach the internet."
@@ -6507,7 +6471,7 @@
   {
    "refs": [
     "web#iam",
-    "sup-ch-iam-app"
+    "web#iam"
    ],
    "why": "Both work through AccessDenied from S3: which policy denies, and what must be true for another account."
   },
@@ -6520,7 +6484,7 @@
   },
   {
    "refs": [
-    "web#code-git",
+    "devops#git",
     "devops#git"
    ],
    "why": "Both undo a bad commit that others have already pulled."
@@ -6528,62 +6492,62 @@
   {
    "refs": [
     "sup-dep-cfn",
-    "sup-chd-cfn"
+    "sup-dep-cfn"
    ],
    "why": "Both troubleshoot a CloudFormation stack that fails, hangs or cannot roll back."
   },
   {
    "refs": [
     "sup-dep-ecs",
-    "sup-chd-ecs"
+    "sup-dep-ecs"
    ],
    "why": "Both find out why ECS tasks stop right after they start."
   },
   {
    "refs": [
     "sup-dep-ecs",
-    "network#ctr"
+    "sup-dep-ecs"
    ],
    "why": "Both cover tasks that cannot start or cannot be reached because of their network."
   },
   {
    "refs": [
     "web#eb",
-    "sup-dep-beanstalk"
+    "web#eb"
    ],
    "why": "Both cover an Elastic Beanstalk release that turns the environment red."
   },
   {
    "refs": [
     "sup-dep-eks",
-    "dev-k8s"
+    "sup-dep-eks"
    ],
    "why": "Both troubleshoot a pod that stays Pending, cannot pull its image or keeps crashing."
   },
   {
    "refs": [
     "devops#dexit",
-    "dev-docker"
+    "devops#dexit"
    ],
    "why": "Both read the exit code of a container that stopped."
   },
   {
    "refs": [
     "linux#container",
-    "sup-chd-docker"
+    "linux#container"
    ],
    "why": "Both explain a container against a virtual machine, with namespaces and cgroups."
   },
   {
    "refs": [
     "devops#apply",
-    "sup-dep-core"
+    "devops#apply"
    ],
    "why": "Both answer what to do when a Terraform apply stops partway."
   },
   {
    "refs": [
-    "web#web-status",
+    "network#http",
     "network#http"
    ],
    "why": "Both explain the HTTP status codes."
@@ -6591,14 +6555,14 @@
   {
    "refs": [
     "web#web-cors",
-    "sup-web-browser"
+    "web#web-cors"
    ],
    "why": "Both explain why a call works in a tool but fails in the browser."
   },
   {
    "refs": [
     "web#web-cache",
-    "web#cf-cache"
+    "web#web-cache"
    ],
    "why": "Both answer why a user still sees the old page after a release or an invalidation."
   },
@@ -6612,77 +6576,77 @@
   {
    "refs": [
     "web#ddb-throttle",
-    "db#nosql"
+    "web#ddb-throttle"
    ],
    "why": "Both explain throttling by a hot key in DynamoDB."
   },
   {
    "refs": [
     "web#web-attacks",
-    "sup-websec"
+    "web#web-attacks"
    ],
    "why": "Both explain the common web attacks and how to stop them."
   },
   {
    "refs": [
     "network#open",
-    "sup-net"
+    "network#open"
    ],
    "why": "Both walk through what happens when you open a website."
   },
   {
    "refs": [
     "network#5xx",
-    "sup-dep-elb"
+    "network#5xx"
    ],
    "why": "Both tell 502, 503 and 504 from a load balancer apart."
   },
   {
    "refs": [
     "network#limit",
-    "support#r-ladder"
+    "network#limit"
    ],
    "why": "Both prepare for questions that go deeper until you do not know the answer."
   },
   {
    "refs": [
     "sup-scripts",
-    "support#t-count"
+    "sup-scripts"
    ],
    "why": "Both count the errors in a log with awk, sort and uniq."
   },
   {
    "refs": [
-    "web#code-logs",
-    "linux#textlogs"
+    "sup-scripts",
+    "sup-scripts"
    ],
    "why": "Both search a very large log by counting first."
   },
   {
    "refs": [
     "devops#script",
-    "web#code-write"
+    "devops#script"
    ],
    "why": "Both write a small Python script that counts one field of a log."
   },
   {
    "refs": [
-    "se#algo",
-    "devops#coding"
+    "coding#cue",
+    "coding#cue"
    ],
    "why": "Both explain how to start on a coding task that you have never seen."
   },
   {
    "refs": [
     "incident#res-dr",
-    "design#recovery"
+    "incident#res-dr"
    ],
    "why": "Both choose a disaster recovery plan from the cost of downtime and lost data."
   },
   {
    "refs": [
     "db#dbtypes",
-    "web#code-sql"
+    "db#dbtypes"
    ],
    "why": "Both compare relational and NoSQL databases."
   }

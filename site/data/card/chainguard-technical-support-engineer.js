@@ -16,8 +16,7 @@ window.CARD["chainguard-technical-support-engineer"] = {
  "risk": "a screen-out on \"how many years in support?\" (no support title against 3+ years asked), followed by a hands-on assessment on minimal images, so lead with an honest count and the Volvo Cars support results, and practice breaking and fixing public Chainguard images first.",
  "first": [
   "k8s-bad",
-  "docker",
-  "k8s"
+  "docker"
  ],
  "short": [
   "Evidence is thin. Two Glassdoor reviews for this job, posted in March and December 2025 and read only as search summaries, describe a recruiter call, a hiring manager interview (behavioral with light technical questions) and a technical assessment, with an in-depth technical interview planned after it [candidate reports only, 2]. The steps after the recruiter call come from the December review, which dates its interview January 2024, so that loop may have changed since. Across other Chainguard roles, search summaries describe a recruiter, then the hiring manager, then a practical step (a take-home, a mock call or a technical assessment), sometimes a senior leader at the end, over two to six weeks [candidate reports only]. The assessment's format is not reported, so ask the recruiter.",
@@ -114,16 +113,9 @@ window.CARD["chainguard-technical-support-engineer"] = {
   {
    "tier": "more",
    "ids": [
-    "hire-fit"
+    "why"
    ],
-   "why": "your answer to \"no support title\": the pull toward support, and proof that you have done some of it."
-  },
-  {
-   "tier": "more",
-   "ids": [
-    "hire-manager"
-   ],
-   "why": "the one reported hiring manager round for this job mixed behavioral and light technical questions [candidate reports only, 1]."
+   "why": "your answer to \"no support title\": the pull toward support, and proof that you have done some of it; the one reported hiring manager round for this job mixed behavioral and light technical questions [candidate reports only, 1]."
   },
   {
    "tier": "more",
@@ -142,16 +134,9 @@ window.CARD["chainguard-technical-support-engineer"] = {
   {
    "tier": "more",
    "ids": [
-    "writing"
-   ],
-   "why": "write-ups of new issues and knowledge base articles."
-  },
-  {
-   "tier": "more",
-   "ids": [
     "reply"
    ],
-   "why": "updates that keep customers informed and SLAs met, and ranking your own queue."
+   "why": "write-ups of new issues and knowledge base articles; updates that keep customers informed and SLAs met, and ranking your own queue."
   },
   {
    "tier": "more",
@@ -198,7 +183,7 @@ window.CARD["chainguard-technical-support-engineer"] = {
   {
    "tier": "more",
    "ids": [
-    "advise"
+    "angry"
    ],
    "why": "bugs and feature requests passed on to Engineering with evidence."
   },
@@ -261,7 +246,7 @@ window.CARD["chainguard-technical-support-engineer"] = {
   {
    "tier": "less",
    "ids": [
-    "hire-follow"
+    "questions"
    ],
    "why": "both reports for this job end without a clear answer or with a generic rejection."
   },

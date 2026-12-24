@@ -13,12 +13,19 @@
     dbtypes: {
       next: [
         { q: "When is DynamoDB the wrong choice?", a: "When nobody knows the questions yet, or when reports need sums over everything. A scan reads the whole table, and you pay for all of it. [[dd_scan]]" },
-        { q: "What is the difference between OLTP and OLAP?", a: "OLTP is many small reads and writes, like a shop. OLAP is few, large questions, like a yearly report. One stores rows together, the other usually columns." }
+        { q: "What is the difference between OLTP and OLAP?", a: "OLTP is many small reads and writes, like a shop. OLAP is few, large questions, like a yearly report. One stores rows together, the other usually columns." },
+        { q: "What does \"eventually consistent\" mean for a user?", a: "For a moment, a read can show the old value. For a like counter that is fine, for a bank balance it isn't. In DynamoDB you can ask for a strongly consistent read of a table, and it costs more. [[dd_read]]" },
+        { q: "How would you set up a SQL database for a customer on AWS?", a: "First ask which engine they know, how much data and how many reads and writes there are, and how long the database may be down. Then RDS or Aurora in private subnets, with a security group that lets in only the app on the database port. Multi-AZ if it must stay up, automated backups (RDS keeps up to 35 days), storage autoscaling, and an alarm on `FreeStorageSpace`. At the end, connect from the app's own server, and restore a backup once to see that it works. [[rds_maz rds_ret rds_auto]]" }
+      ],
+      deep: [
+        "**Four questions for the customer.** Do you know your questions in advance? Reports that change every week point to SQL, and lookups always by customer ID point to NoSQL. Do several records change together, as when money moves? That points to SQL. Does it fit on one strong server? SQL. Does it grow without a clear end? NoSQL. Are the records alike? SQL. Is each one different? NoSQL.",
+        "Ask who will run it. A small team that already knows SQL moves faster with SQL."
       ] },
     acid: {
       next: [
         { q: "Does Redis or DynamoDB have transactions?", a: "DynamoDB does, across several items. If two of them conflict, one fails and the app has to retry. Redis runs a group of commands together with `MULTI` and `EXEC`, but it doesn't undo them if one fails. [[dd_tx rd_tx]]" },
-        { q: "What happens to an open transaction if the app crashes?", a: "The server notices the lost connection and undoes it. Until it notices, the locks stay." }
+        { q: "What happens to an open transaction if the app crashes?", a: "The server notices the lost connection and undoes it. Until it notices, the locks stay." },
+        { q: "You run an UPDATE without `BEGIN`. Can you still take it back?", a: "No. Without `BEGIN`, PostgreSQL commits each statement on its own, so the change is final at once. Inside a transaction, `ROLLBACK` undoes everything since `BEGIN`. [[postgresql-tutorial-transactions]]" }
       ] },
     keys: {
       next: [
@@ -56,7 +63,7 @@
         { q: "What are nested loop, hash and merge joins?", a: "A nested loop reads the inner table once for each outer row, which is fine when the outer side is small and the inner has an index. A hash join loads one side into a hash table, then looks up each row of the other. A merge join walks both sides sorted on the join key. [[pg_joinplan]]" }
       ],
       deep: [
-        "Cost is the planner's own unit. Actual time is in milliseconds. Don't mix them up. [[pg_explain]]",
+        "Cost is the planner's own unit, and actual time is in milliseconds, so don't mix them up. The two numbers in `cost=0.00..445.00` are the cost before the first row can come out, and the cost of all rows. [[pg_explain]]",
         "**Join order.** Up to a set number of tables, PostgreSQL tries nearly every join order. Above it, it uses a faster, rougher search. [[pg_joinplan]]",
         "`work_mem` is 4 MB by default, for each sort or hash step. A hash may use twice as much. [[pg_mem]]",
         "In MySQL 8.4, a full scan shows as `type: ALL`, and extra work as `Using filesort` or `Using temporary`. From 9.5 on, plain `EXPLAIN` prints a tree instead, and a full scan reads `Table scan on orders`. `EXPLAIN FORMAT=TRADITIONAL` brings the table back. [[my_expout my_95]]"
@@ -89,12 +96,12 @@
     cpu: {
       next: [
         { q: "How do you count what the database can handle at once?", a: "Roughly the number of CPU cores. If 60 sessions all need the CPU on 8 cores, 52 of them wait for their turn." },
-        { q: "Would you scale up?", a: "To get them through today, maybe. But first I want to know if the work is useful. A bigger server makes a bad plan more expensive." },
-        { q: "The app has outgrown one server. What are the options?", a: "First: reads or writes? For reads, better queries, a cache, then replicas. For writes, bigger batches, then a bigger server. Splitting the data over several servers comes last, because then every query has to know where its data is." }
+        { q: "Would you scale up?", a: "To get them through today, maybe. But first I want to know if the work is useful. A bigger server makes a bad plan more expensive." }
       ],
       deep: [
         "SQL Server: compare a query's CPU time with its total time. If they're close, it's working. If CPU time is much lower, it's waiting. [[ms_slow]]",
-        "Common SQL Server causes: old statistics, a missing index, a plan that fits only some values, or simply more load. First check that it's `sqlservr` that uses the CPU. [[ms_cpu]]"
+        "Common SQL Server causes: old statistics, a missing index, a plan that fits only some values, or simply more load. First check that it's `sqlservr` that uses the CPU. [[ms_cpu]]",
+        "On RDS, CloudWatch Database Insights shows the load by SQL statement and by wait, so you see which statement uses the CPU. [[rds_ins]]"
       ] },
     blocking: {
       next: [
@@ -114,7 +121,8 @@
       next: [
         { q: "What are the default levels?", a: "Read Committed in PostgreSQL, SQL Server and Oracle, and Repeatable Read in MySQL. In Read Committed, two queries in one transaction can disagree. [[pg_iso ms_iso ora_iso my_iso]]" },
         { q: "Would Repeatable Read have saved the purchase?", a: "In PostgreSQL yes, if the app retries, because it stops with error 40001 when somebody else changed your row. In MySQL no, because it updates the newest version, so read, calculate and write can still lose one. [[pg_iso my_read]]" },
-        { q: "When do you need Serializable?", a: "When each change is fine alone, but together they break a rule, like two doctors who both sign off because the other is on call. In PostgreSQL only Serializable catches that, and the app must be ready to retry. [[pg_iso]]" }
+        { q: "When do you need Serializable?", a: "When each change is fine alone, but together they break a rule, like two doctors who both sign off because the other is on call. In PostgreSQL only Serializable catches that, and the app must be ready to retry. [[pg_iso]]" },
+        { q: "How do you stop two people from overwriting each other's changes, without holding a lock?", a: "Give each row a version number, and save only if it is still the one you read: `update docs set body = 'new text', version = version + 1 where id = 1 and version = 3`. If somebody saved before you, no row matches: load the row again and repeat the change. This is called optimistic locking." }
       ],
       deep: [
         "PostgreSQL's Repeatable Read stops you with error 40001 if somebody changed your row. MySQL's applies your update to the newest version, so read, calculate and write can still lose an update. [[pg_iso my_read]]",
@@ -149,26 +157,25 @@
     pool: {
       next: [
         { q: "How many connections does an app need?", a: "Requests per second times the seconds each one holds a connection. 200 requests per second at 20 ms each need about 4. If each holds it for 2 seconds, they need 400." },
-        { q: "When doesn't RDS Proxy help?", a: "When the app changes session settings, for example with `SET`. Then the proxy keeps that client on one connection, which is called pinning. [[rds_pin]]" }
+        { q: "RDS Proxy is on, and connections still pile up. Why?", a: "The app changes session settings, for example with `SET`. Then the proxy keeps that client on one connection, which is called pinning. [[rds_pin]]" },
+        { q: "How does a connection leak happen?", a: "The code borrows a connection, an error happens, and the line that gives it back never runs. In Python, take it from the pool with `with`, or give it back in `finally`. To test it, set the pool to one connection: if one request leaks it, the next one waits until the timeout." },
+        { q: "You changed a setting in the RDS parameter group, but the new value is not in effect. Why?", a: "Static parameters need a reboot. Until then, the parameter group shows `pending-reboot`. Dynamic parameters apply at once." }
       ],
       deep: [
         "PostgreSQL keeps three connections for administrators, so the app should never log in as one. [[pg_conn]]",
         "PgBouncer in transaction mode lets many clients share a few connections. It breaks things that live in a session, such as `SET` or `LISTEN`. [[pgb_feat]]",
-        "A leak: connections that were borrowed and never given back. In Python, the usual reason is a session opened without a `with` block. Test it with a pool of one."
+        "To get people working again, restart the part that leaks, or run fewer copies of the app. Then look for the cause.",
+        "A connection pool is a set of open connections that the app uses again and again, so it doesn't open a new one for each request.",
+        "On RDS, the default of `max_connections` is worked out from the memory of the instance class, so a smaller instance allows fewer connections."
       ] },
     timeouts: {
       next: [
-        { q: "Is it safe to try a write again after a timeout?", a: "Only if a second copy can't do harm. The first one may have been saved. Send a unique ID with each request, and make it a unique key." }
+        { q: "Is it safe to try a write again after a timeout?", a: "Only if a second copy can't do harm. The first one may have been saved. Send a unique ID with each request, and make it a unique key." },
+        { q: "A long query that sends nothing for minutes loses its connection. What do you suspect?", a: "Something on the way forgot the quiet connection. A NAT gateway drops a connection after 350 seconds without traffic, while the query may still run in the database. Turn on TCP keepalive with a time below 350 seconds, because Linux waits two hours by default. [[vpc_nat]]" }
       ],
       deep: [
         "PostgreSQL's own limits are all off by default. Set them for one user, not for the whole server: `alter role web set statement_timeout = '15s';`. Sessions that are already open keep the old value. [[pg_client]]",
         "A statement that waits for a lock also uses up its statement timeout. So check for a lock before you tune the query."
-      ] },
-    bigresult: {
-      next: [
-        { q: "Why does `SELECT 1` still work?", a: "Its answer fits in one small packet. Inside a VPC packets can be 9,001 bytes, but over a VPN the limit is 1,500, so only big results hit it. [[ec2_mtu]]" },
-        { q: "Why doesn't the sender just use smaller packets?", a: "Normally the network tells it to, but a firewall can block that message, so it never learns. Database traffic normally marks its packets \"don't fragment\", so one that's too large is dropped. [[ec2_mtu]]" },
-        { q: "What if a long, silent query loses its connection instead?", a: "Then I'd suspect a firewall or NAT gateway that forgets quiet connections. A NAT gateway does that after 350 seconds. [[vpc_nat]]" }
       ] },
     replica: {
       next: [
@@ -192,12 +199,14 @@
       ] },
     failover: {
       next: [
+        { q: "RDS failed over at 14:02 and was ready at 14:03. The app was down until 14:20. Why?", a: "The database was fine after a minute, so I'd look at the app. It kept dead connections to the old server, or something remembered the old IP address for too long, or the code connects once at the start and never tries again. Somebody probably restarted it at 14:20. The real fix is a pool that tests connections before use, a connect timeout, a short DNS cache and a retry." },
         { q: "RDS or Aurora?", a: "Aurora's replicas share one storage, so they lag less, and a failover usually takes under a minute. But it only speaks PostgreSQL and MySQL. RDS has more engines and runs the normal version of each. I'd ask how long they can be down and how much they read, then test both with their own queries. [[aur_ha aur_rep rds_fail]]" },
         { q: "Did we lose data?", a: "With a synchronous standby, no confirmed write is lost. With an asynchronous one, the last moments may be missing. I'd check the newest records." }
       ],
       deep: [
         "PostgreSQL by itself doesn't notice that the primary is dead. A tool such as Patroni does that. The hard part is to be sure that the old one is really off, so there are never two. [[pg_fail]]",
-        "MongoDB elects a new primary, normally within 12 seconds. Writes that only the old one had can be rolled back, unless they were confirmed by a majority. [[mg_elec mg_roll]]"
+        "MongoDB elects a new primary, normally within 12 seconds. Writes that only the old one had can be rolled back, unless they were confirmed by a majority. [[mg_elec mg_roll]]",
+        "Aurora keeps 6 copies of the data in 3 zones. They protect the data, not the server that writes. With an Aurora Replica, a failover usually takes under 60 seconds, often under 30. Without one, Aurora makes a new writer, usually in under 10 minutes, and the database is down until then. Use the cluster endpoint for writes and the reader endpoint for reads. [[aur_ha]]"
       ] },
     backup: {
       next: [
@@ -211,7 +220,9 @@
         "On your own PostgreSQL server you need a base backup and an unbroken archive of the log. You restore the whole server, not one table. [[pg_pitr]]",
         "SQL Server and Oracle use the same idea: full backup, then differential or incremental ones, then the log up to the chosen moment. Oracle's tool is called RMAN. [[ms_rec ora_rman]]",
         "`pg_dump` makes a consistent copy while people work, but it can't take you to a chosen second. [[pg_dump]]",
-        "In Veeam Backup & Replication, if an active full and a synthetic full are scheduled on the same day, the synthetic one is not created. [[veeam_synth]]"
+        "In Veeam Backup & Replication, if an active full and a synthetic full are scheduled on the same day, the synthetic one is not created. [[veeam_synth]]",
+        "**Stop what would spread the hole.** A nightly export or a sync job would copy the missing rows to other systems, so stop it before you restore. At the end compare more than the row count: a sum, such as all rents, and 20 rows by hand.",
+        "To keep copies longer than 35 days, take manual snapshots or use AWS Backup."
       ] },
     corrupt: {
       next: [
@@ -222,7 +233,8 @@
     migrate: {
       next: [
         { q: "MySQL to SQL Server. What changes?", a: "It's a different engine, so data types, functions, stored code and the app's SQL all need a check. I'd convert the schema first, and test the app before I copy the data. One AWS candidate reports a question about this move. [[r22]]" },
-        { q: "The copy is behind and doesn't catch up. What now?", a: "Is it reading or writing? If only the target delay is high, look at the new database first: missing keys or indexes, triggers, or too small a server. If both are high, start at the source. [[kc_dms dms_tr]]" }
+        { q: "The copy is behind and doesn't catch up. What now?", a: "Is it reading or writing? If only the target delay is high, look at the new database first: missing keys or indexes, triggers, or too small a server. If both are high, start at the source. [[kc_dms dms_tr]]" },
+        { q: "How do you prove that the new database has the same data?", a: "From cheap to exact. First the row count of each table. Then `count(column)` for each column, because a column that was mapped to NULL keeps every row. Then the sums of the number columns. Last, a hash of all rows in a fixed order: `select md5(string_agg(t::text, ',' order by id)) from orders t;` (tested). Without the `order by` inside, the hash can differ for the same data. Set the same time zone in both sessions, because times are hashed as they print. Another engine prints a row in its own way, so use the hash only between two PostgreSQL databases. DMS can also compare the rows for you. [[dms_valid]]" }
       ],
       deep: [
         "For a full copy plus ongoing changes, create the extra indexes before the change phase starts. An update that finds no fitting index on the target reads the whole table. [[dms_best]]",
@@ -253,14 +265,11 @@
       ] },
     iostat: {
       next: [
-        { q: "`%util` shows 100%. Is the disk the problem?", a: "Not by itself, because on SSDs 100% doesn't mean that the disk can't do more. Look at the time per request, and compare it with a good server. [[m_iostat]]" },
-        { q: "What do you look at in `vmstat`?", a: "The column `r`, and the swap columns `si` and `so`. More in `r` than the number of cores means a line for the CPU, and steady numbers in `si` and `so` mean too little memory. [[m_vmstat]]" },
-        { q: "What do `wa` and `st` mean in `vmstat`?", a: "`wa` is time in which the CPU had nothing to do but wait for the disk. `st` is time that the host took away from your virtual machine. [[m_vmstat]]" }
+        { q: "`%util` shows 100%. Is the disk the problem?", a: "Not by itself, because on SSDs 100% doesn't mean that the disk can't do more. Look at the time per request, and compare it with a good server. [[m_iostat]]" }
       ],
       deep: [
         "On RDS, look at `DiskQueueDepth`, `ReadLatency`, `WriteLatency` and the IOPS metrics. For smaller gp2 volumes, `BurstBalance` shows if the credit ran out. [[kc_iops]]",
-        "On RDS for PostgreSQL and MySQL, a gp3 volume under 400 GiB has 3,000 IOPS, and you can't buy more. From 400 GiB on, it starts at 12,000, and you can. [[rds_storage]]",
-        "In `vmstat`, `wa` is time in which the CPU had nothing to do but wait for the disk. `st` is time that the host took away from your virtual machine. [[m_vmstat]]"
+        "On RDS for PostgreSQL and MySQL, a gp3 volume under 400 GiB has 3,000 IOPS, and you can't buy more. From 400 GiB on, it starts at 12,000, and you can. [[rds_storage]]"
       ] },
     memory: {
       next: [
@@ -270,29 +279,25 @@
       ] },
     joins: {
       next: [
-        { q: "How many rows can a join return?", a: "Between none and all pairs. If a key appears 3 times on one side and 4 times on the other, you get 12 rows for it." },
         { q: "How do you fix a sum that got too high?", a: "Sum first, then join. Or use `exists` if I only need to know that a payment is there." },
         { q: "What kinds of join are there?", a: "Inner keeps only matching pairs. Left keeps every row of the left table, with nulls where nothing matches, and right is the mirror. Full outer keeps the matching pairs plus the unmatched rows of both sides. Cross pairs every row with every row. A self join joins a table to itself, like employees to their managers. For \"has at least one\" or \"has none\", `exists` and `not exists` don't multiply rows. [[pg_sel]]" }
       ] },
     grouping: {
       next: [
         { q: "What is the difference between WHERE and HAVING?", a: "`WHERE` throws rows away before they're grouped. `HAVING` throws groups away afterwards. So a condition on a count has to be in `HAVING`. [[pg_agg]]" },
-        { q: "How would you rewrite several subqueries that each count something as one query?", a: "With conditional aggregation: one pass over the table, and a `case` inside each sum, like `sum(case when status = 'paid' then 1 else 0 end) as paid`. PostgreSQL also has `count(*) filter (where status = 'paid')`. The table is read once instead of once per count. [[pg_agg]]" }
+        { q: "How would you rewrite several subqueries that each count something as one query?", a: "With conditional aggregation: one pass over the table, and a `case` inside each sum, like `sum(case when status = 'paid' then 1 else 0 end) as paid`. PostgreSQL also has `count(*) filter (where status = 'paid')`. The table is read once instead of once per count. [[pg_agg]]" },
+        { q: "How do you delete the copies and keep the lowest ID?", a: "Sort by `id` and not by `id desc` in the window, so that number 1 is the lowest ID. A shorter way is `delete from tx where id not in (select min(id) from tx group by customer_id, day, amount);` (both tested in PostgreSQL). The columns in the `group by` say what a copy is. Run a `select` with the same condition first." }
       ] },
     window: {
       next: [
-        { q: "How do you find the second highest salary?", a: "Number the rows with `dense_rank() over (order by salary desc)` and keep number 2. `dense_rank` gives ties the same number and leaves no gap, so two people sharing the top salary still leave the next salary as number 2. With `rank`, it would be 3. For each department, add `partition by department_id`. [[pg_winfn]]" },
         { q: "How do you get a running total?", a: "`sum(amount) over (order by created_at)`. With an `order by` and no frame, the frame runs from the first row of the partition to the current row, plus any rows with the same date, so rows that tie all get the same total. Write `rows between unbounded preceding and current row` if each row must add only itself. [[pg_win]]" },
-        { q: "How do you compare each row with the one before?", a: "`lag(amount) over (partition by customer_id order by created_at)` gives the previous amount of the same customer, or null for the first row. Subtract it to get the change. `lead` looks at the next row instead. [[pg_winfn]]" }
-      ] },
-    nosql: {
-      next: [
-        { q: "A Snowflake query is slow. What do you look at?", a: "First Query History: did it wait in the queue, or run long? Time in the queue means the warehouse is busy, so more clusters or a separate warehouse help. If it ran long, open the query profile and its most expensive steps. Then compare partitions scanned with partitions total, look for bytes spilled to local or remote storage, and for joins that put out far more rows than they take in. [[sf_prof sf_qp sf_queue]]" },
-        { q: "What does spilling mean, and how do you fix it?", a: "The warehouse ran out of memory for a step and wrote to its local disk, then to remote storage, and each is much slower. The fixes are a larger warehouse, which has more memory, or smaller batches of data. The `bytes_spilled` columns in `account_usage.query_history` show which queries do it. [[sf_spill]]" },
-        { q: "Why can UNION make a query slower?", a: "`union` removes duplicates, which takes an extra step over all the rows. If duplicates can't occur, or don't matter, `union all` skips that step. The query profile shows it as an extra aggregation. [[sf_qp]]" }
+        { q: "How do you compare each row with the one before?", a: "`lag(amount) over (partition by customer_id order by created_at)` gives the previous amount of the same customer, or null for the first row. Subtract it to get the change. `lead` looks at the next row instead. [[pg_winfn]]" },
+        { q: "From a log of follow and unfollow events, how do you count who follows whom now?", a: "Keep the latest event of each pair of follower and followed person with `row_number()`, and then count the pairs whose latest action is follow." },
+        { q: "Find the latest month with bookings, and total it by country.", a: "Find the month in the data, not in the calendar, because the current month may have no rows yet: `select country, sum(amount) from bookings where date_trunc('month', booked_at) = (select max(date_trunc('month', booked_at)) from bookings) group by country;`. On a big table, write a range, so that an index on `booked_at` helps: `booked_at >= (select date_trunc('month', max(booked_at)) from bookings)`." }
       ],
       deep: [
-        "Partitions scanned close to partitions total means the filter skipped almost nothing, so the query read nearly the whole table. [[sf_qp]]"
+        "A join to each customer's latest date returns both rows when two orders share that date. That may be what they want, so ask. `row_number()` keeps only one.",
+        "In PostgreSQL and DuckDB, `select distinct on (customer_id) * from orders order by customer_id, created_at desc, id desc` is a shorter way: it keeps the first row of each customer, which is the newest. [[pg_sel]]"
       ] },
     redis: {
       next: [
@@ -312,6 +317,9 @@
         { q: "What is Atlas, in one minute?", a: "MongoDB's own cloud service. It runs replica sets and sharded clusters for you, with monitoring and the Performance Advisor built in. Connections are accepted only from addresses on the project's IP access list, so a new app server that can't connect is usually missing from it. Temporary entries can expire after up to a week. [[mg_atlasip mg_pa]]" },
         { q: "How does a replica set elect a new primary?", a: "If the members lose contact with the primary for 10 seconds, one calls an election and needs votes from a majority. A set can have up to 50 members, but only 7 of them vote. The median election should not normally take more than 12 seconds, and nothing is written until it ends. Writes that only the old primary had can be rolled back, unless a majority confirmed them. [[mg_elec mg_roll]]" },
         { q: "How do you choose a shard key?", a: "One with many different values, where no single value is very common, and that most queries include. Queries with the shard key go to one shard, and the others ask every shard. Avoid a key that only grows, like a time: every insert lands on the last range, on one shard. A hashed shard key spreads such inserts. Since MongoDB 5.0 a collection can get a new key with `reshardCollection`. [[mg_skey]]" }
+      ],
+      deep: [
+        "A member that was away longer than the change log (oplog) reaches back needs a full new copy. [[mg_resync]]"
       ] },
     cap: {
       next: [

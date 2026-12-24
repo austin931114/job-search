@@ -9,7 +9,7 @@
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, client-style presentation, founder-or-CEO (one report)
 **Evidence strength:** Weak: Bold Orange publishes no interview steps, and the few Glassdoor summaries with content (2022 and 2025, for analyst, SEO or unnamed roles) give only the shape of the process (four people over about 3 weeks; up to 5 rounds with the CEO last), with no questions; only the posting's duties and its no-AI rule are firm.
 **Process in one line:** not published; reports for other roles describe four interviewers over about 3 weeks, or up to 5 rounds with the CEO last [candidate reports only]; for this job expect a recruiter screen, a Snowflake, dbt and SQL interview, a client-style round and a final (inferred), with no AI help in any of them; time to offer not reported.
-**Study first:** [Warehouses: speed and cost](../../site/subject.html?id=warehouse), [Snowflake beyond SQL: Cortex, Streamlit and data shares](../../site/subject.html?id=snowflake-more), [dbt](../../site/subject.html?id=dbt), [SQL](../../site/subject.html?id=sql)
+**Study first:** [Warehouses and Snowflake: speed, cost and sharing](../../site/subject.html?id=warehouse), [dbt](../../site/subject.html?id=dbt), [SQL](../../site/subject.html?id=sql)
 **Biggest risk:** the required 1+ year of hands-on Snowflake and the required dbt experience are missing from cv.md, and any suspected AI help in an interview ends the candidacy, so learn Snowflake and dbt basics well enough to explain them aloud with no notes, and say plainly what you have not used in a job.
 
 ## The 15-minute version (More important)
@@ -109,8 +109,7 @@ Study sheet for the job family: [Data engineer](../../site/prepare.html?job=data
 No candidate report exists for any Bold Orange engineering interview, so the tags follow the job description: a topic the posting names is More important, any other is Less important (no reports either way).
 
 In order of importance:
-- More important: [Warehouses: speed and cost](../../site/subject.html?id=warehouse) `warehouse`: its topics cover Snowpipe, streams and tasks, dynamic tables and Snowflake access roles, and its study guide section names Bold Orange.
-- More important: [Snowflake beyond SQL: Cortex, Streamlit and data shares](../../site/subject.html?id=snowflake-more) `snowflake-more`: the posting's GenAI duties name Cortex Search, Cortex AI functions, retrieval quality checks and Streamlit in Snowflake apps; it covers a Cortex Search service and how to test its retrieval, AI functions called from SQL, and who can see what in a Streamlit app.
+- More important: [Warehouses and Snowflake: speed, cost and sharing](../../site/subject.html?id=warehouse) `warehouse`: its topics cover Snowpipe, streams and tasks, dynamic tables and Snowflake access roles, and its study guide section names Bold Orange; the posting's GenAI duties name Cortex Search, Cortex AI functions, retrieval quality checks and Streamlit in Snowflake apps; it covers a Cortex Search service and how to test its retrieval, AI functions called from SQL, and who can see what in a Streamlit app.
 - More important: [dbt](../../site/subject.html?id=dbt) `dbt`: required here and missing from cv.md.
 - More important: [SQL](../../site/subject.html?id=sql) `sql` and [SQL follow-ups: broken queries, speed and self joins](../../site/subject.html?id=sql-more) `sql-more`: write, debug and optimize complex queries.
 - More important: [Data modeling](../../site/subject.html?id=model) `model`: Kimball is named; say what one row means.
@@ -119,22 +118,21 @@ In order of importance:
 - More important: [Data pipelines: load, schedule, repair](../../site/subject.html?id=pipes) `pipes`: ELT that reruns safely and loads that arrive late.
 - More important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`: strong Python is required.
 - More important: [Connect two systems](../../site/subject.html?id=design-connect) `design-connect`: the posting asks you to integrate Salesforce, Adobe and HubSpot, APIs, files and streams.
-- More important: [Data quality](../../site/subject.html?id=quality) `quality`: data quality is required, with test strategy, data validation and UAT support.
+- More important: [Data quality and event tracking](../../site/subject.html?id=quality) `quality`: data quality is required, with test strategy, data validation and UAT support.
 - More important: [Pipelines: build, test, release](../../site/subject.html?id=pipeline) `pipeline`: DevOps and CI/CD practices are required.
 - More important: [Spark and Kafka](../../site/subject.html?id=stream) `stream`: streaming sources are a named duty and Kafka and Spark a plus; your Spark work fits.
-- More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: you are the client's day-to-day technical contact, and you answer without AI help.
+- More important: [Explain it in plain words, and train a customer](../../site/subject.html?id=explain) `explain`: you are the client's day-to-day technical contact, and you answer without AI help.
 - More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: Snowflake (1+ year required), dbt, Streamlit and the MarTech platforms are not in cv.md; say plainly what you have used and tie each tool to one you know.
-- More important: [The mock demo](../../site/subject.html?id=demo) `demo`: presentations and demos to clients are a named duty.
-- More important: [Discovery: what does the customer need?](../../site/subject.html?id=discovery) `discovery`: the posting asks you to turn client requirements into designs and support pre-sales POCs.
+- More important: [Discovery call and mock demo](../../site/subject.html?id=discovery) `discovery`: presentations and demos to clients are a named duty; the posting asks you to turn client requirements into designs and support pre-sales POCs.
 - More important: [Agile basics and writing a user story](../../site/subject.html?id=pm-agile) `pm-agile`: user stories, estimates, task breakdowns and Agile or Kanban work are named.
-- More important: [Saying no, and feedback to the product team](../../site/subject.html?id=advise) `advise`: consulting, agency or project-based delivery is required, with estimates and recommendations to clients.
+- More important: [Angry customers, and saying no](../../site/subject.html?id=angry) `angry`: consulting, agency or project-based delivery is required, with estimates and recommendations to clients.
 - More important: [AI at work: use cases, value and rules](../../site/subject.html?id=ai-biz) `ai-biz`: the posting asks you to turn client business requirements into GenAI applications and to support pre-sales POCs, and the practice's accelerator sets use case priorities ([6]); it covers when an LLM is the wrong tool and how to rank use cases by value and risk.
 - More important: [CRM data: duplicates, clean records and safe bulk changes](../../site/subject.html?id=crm-data) `crm-data`: the posting names Salesforce and HubSpot as sources, where duplicate customer records are the usual problem.
 - More important: [Languages in the posting that you do not use yet](../../site/subject.html?id=langs) `langs`: Java or Scala is a plus; it covers Java, not Scala.
 - Less important: [Integration platforms: iPaaS, managed ELT and system flows](../../site/subject.html?id=ipaas) `ipaas`: the practice sells Customer 360; it builds one golden record per customer from several systems with match rules and source ranking, and covers managed ELT into Snowflake.
 - Less important: [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader`: one January 2025 report (role not named) says the last of up to 5 rounds was with the CEO [candidate reports only] ([15]); the posting names no such round (added 2026-12-23 in the review).
 - Less important: [Git](../../site/subject.html?id=git) `git`: the posting names code review and CI/CD, but not Git itself.
-- Less important: [Other BI tools: Domo, Hex, Sigma and ThoughtSpot](../../site/subject.html?id=bi-other) `bi-other`: Sigma and ThoughtSpot are two of the example tools in the posting; any one BI tool is enough.
+- Less important: [Tableau, Looker and other BI tools](../../site/subject.html?id=looker) `looker`: Sigma and ThoughtSpot are two of the example tools in the posting; any one BI tool is enough.
 
 Missing from the site:
 - Reading a secret from code in a Streamlit in Snowflake app. The posting asks you to build and deploy these apps; the site covers the app, its rights and runtimes, and how a secret is attached to it.

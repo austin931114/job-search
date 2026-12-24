@@ -70,7 +70,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "s": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
     "from": [
-      "se-fde:ev-02"
+      "se-fde:ev-02",
+      "solutions-design:q33"
     ]
   },
   {
@@ -133,7 +134,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       3
     ],
-    "e": "What counts is the state of the system at the end, not what the assistant says about it. Anthropic's guide calls this the outcome. The text and the steps are worth a look as well, but after that.",
+    "e": "What counts is the state of the system at the end, not what the assistant says about it. Anthropic's guide calls this the outcome. The text and the steps are worth a look as well, but after that. A second model that reads only the text would believe it as well.",
     "w": [
       "A friendly sentence about a pause that never happened is the worst case.",
       "It can call the right tool with the wrong month.",
@@ -142,7 +143,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "s": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
     "from": [
-      "se-fde:ev-04"
+      "se-fde:ev-04",
+      "solutions-design:q32"
     ]
   },
   {

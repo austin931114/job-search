@@ -17,7 +17,7 @@ window.CARD["holder-construction-project-controls-engineer"] = {
  "first": [
   "changes",
   "reconcile",
-  "pm-forecast"
+  "pm-budget"
  ],
  "short": [
   "What decides it: whether you can explain how a subcontractor's potential change is reviewed, priced, logged and turned into a change order, and why billing must match the work. That is the first duty, followed by MEP manifest billing and exposure to subcontractor cash flow and owner billing (as of 2026-12-23).",
@@ -95,16 +95,9 @@ window.CARD["holder-construction-project-controls-engineer"] = {
   {
    "tier": "more",
    "ids": [
-    "pm-forecast"
-   ],
-   "why": "cost projections and owner billing are named; it works a cash flow check and over and under billing, the closest site text to the one reported technical question."
-  },
-  {
-   "tier": "more",
-   "ids": [
     "pm-budget"
    ],
-   "why": "cost projections and forecasts to complete."
+   "why": "cost projections and owner billing are named; it works a cash flow check and over and under billing, the closest site text to the one reported technical question; cost projections and forecasts to complete."
   },
   {
    "tier": "more",
@@ -146,7 +139,7 @@ window.CARD["holder-construction-project-controls-engineer"] = {
    "ids": [
     "why"
    ],
-   "why": "why construction is asked in most reports."
+   "why": "why construction is asked in most reports; a move into construction, and \"why construction\" comes up in most reports."
   },
   {
    "tier": "more",
@@ -156,25 +149,11 @@ window.CARD["holder-construction-project-controls-engineer"] = {
    "why": "why Holder and why construction are asked; it has a sentence for Holder and the data center market."
   },
   {
-   "tier": "more",
-   "ids": [
-    "hire-fit"
-   ],
-   "why": "a move into construction, and \"why construction\" comes up in most reports."
-  },
-  {
-   "tier": "less",
-   "ids": [
-    "delay"
-   ],
-   "why": "late equipment and its cost."
-  },
-  {
    "tier": "less",
    "ids": [
     "plan"
    ],
-   "why": "schedule basics for change time impact."
+   "why": "late equipment and its cost; schedule basics for change time impact."
   },
   {
    "tier": "less",
@@ -186,14 +165,14 @@ window.CARD["holder-construction-project-controls-engineer"] = {
   {
    "tier": "less",
    "ids": [
-    "bids"
+    "vendors"
    ],
    "why": "how subcontracts are bought."
   },
   {
    "tier": "less",
    "ids": [
-    "dc-basics"
+    "dc-power"
    ],
    "why": "vocabulary for the MEP scope."
   },

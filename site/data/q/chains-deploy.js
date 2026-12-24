@@ -196,7 +196,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "A killed run cannot release its lock. Make sure it is really dead, unlock with the ID, and plan first, because the killed apply may have created objects that are not in the state, or left some tainted.",
+    "e": "A killed run cannot release its lock. Make sure it is really dead, unlock with the ID, and plan first, because the killed apply may have created objects that are not in the state, or left some tainted. If the plan wants to create something that already exists, import it.",
     "w": [
       "",
       "Skipping the lock lets two runs write the state at once, and it skips checking what the killed run left half done.",
@@ -205,7 +205,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "s": "https://developer.hashicorp.com/terraform/language/state/locking",
     "from": [
-      "chains-deploy:chd-06"
+      "chains-deploy:chd-06",
+      "support-deploy:dtr-06"
     ]
   },
   {

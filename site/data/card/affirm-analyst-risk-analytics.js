@@ -122,10 +122,9 @@ window.CARD["affirm-analyst-risk-analytics"] = {
   {
    "tier": "more",
    "ids": [
-    "bizcase",
-    "case-worth"
+    "bizcase"
    ],
-   "why": "the reported metric cases, a small case with the hiring manager (2024), and a probability question that came down to an expected value (2024), which the second topic covers [candidate reports only]; plus a loan application funnel and a drop in approvals to break down by step and segment."
+   "why": "the reported metric cases, a small case with the hiring manager (2024), and a probability question that came down to an expected value (2024), which it covers too [candidate reports only]; plus a loan application funnel and a drop in approvals to break down by step and segment."
   },
   {
    "tier": "more",

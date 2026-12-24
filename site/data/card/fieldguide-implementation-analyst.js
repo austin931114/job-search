@@ -16,7 +16,7 @@ window.CARD["fieldguide-implementation-analyst"] = {
  "risk": "the posting came down by 2026-12-23 (HTTP 404), so the role may be closed, and if it is open, no implementation title and no financial audit work are the gaps the form already asked about.",
  "first": [
   "audit-controls",
-  "onboarding",
+  "tam-account",
   "quality"
  ],
  "short": [
@@ -79,7 +79,7 @@ window.CARD["fieldguide-implementation-analyst"] = {
   {
    "tier": "more",
    "ids": [
-    "onboarding"
+    "tam-account"
    ],
    "why": "the job is onboarding firms onto the platform."
   },
@@ -135,7 +135,7 @@ window.CARD["fieldguide-implementation-analyst"] = {
   {
    "tier": "more",
    "ids": [
-    "writing",
+    "reply",
     "explain"
    ],
    "why": "clear writing and client calls are named."
@@ -157,9 +157,9 @@ window.CARD["fieldguide-implementation-analyst"] = {
   {
    "tier": "more",
    "ids": [
-    "hire-manager"
+    "why"
    ],
-   "why": "the hiring manager or team round, step 2."
+   "why": "the hiring manager or team round, step 2; no implementation title and no audit work; \"why implementation?\" is a likely question."
   },
   {
    "tier": "more",
@@ -181,17 +181,9 @@ window.CARD["fieldguide-implementation-analyst"] = {
    "tier": "less",
    "ids": [
     "stories",
-    "why",
     "questions"
    ],
    "why": "."
-  },
-  {
-   "tier": "less",
-   "ids": [
-    "hire-fit"
-   ],
-   "why": "no implementation title and no audit work; \"why implementation?\" is a likely question."
   },
   {
    "tier": "less",

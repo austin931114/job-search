@@ -16,7 +16,6 @@ window.CARD["navy-federal-platform-engineer"] = {
  "risk": "the core duty is running and repairing AKS clusters, and report 040 finds cluster administration depth and scale numbers the weakest part of the match, so the question whether your past clusters were AKS, and how big they were, needs a true and exact answer.",
  "first": [
   "k8s-bad",
-  "k8s",
   "azure"
  ],
  "short": [
@@ -190,7 +189,7 @@ window.CARD["navy-federal-platform-engineer"] = {
   {
    "tier": "more",
    "ids": [
-    "hire-intro"
+    "recruiter"
    ],
    "why": "the guide asks for an elevator pitch about you, your goals and how you will contribute."
   },
@@ -263,7 +262,7 @@ window.CARD["navy-federal-platform-engineer"] = {
   {
    "tier": "less",
    "ids": [
-    "hire-follow"
+    "questions"
    ],
    "why": "the guide asks for a thank-you email to the recruiter the next day."
   },

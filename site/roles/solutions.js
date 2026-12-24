@@ -35,21 +35,20 @@ window.ROLES.push({
       "name": "Discovery and qualification",
       "tier": "more",
       "minutes": 30,
-      "guide": "sol-disc"
+      "interview": "se"
     },
     {
       "id": "demo",
       "name": "Demos, proof of value, and objections",
       "tier": "more",
       "minutes": 30,
-      "guide": "sol-demo"
+      "interview": "se"
     },
     {
       "id": "decomp",
       "name": "Vague problems, broken down",
       "tier": "more",
       "minutes": 60,
-      "guide": "sol-decomp",
       "interview": "se"
     },
     {
@@ -72,14 +71,13 @@ window.ROLES.push({
       "name": "APIs and integrations",
       "tier": "more",
       "minutes": 35,
-      "guide": "sol-api"
+      "guide": "sup-api"
     },
     {
       "id": "design",
       "name": "Solution design",
       "tier": "more",
       "minutes": 140,
-      "guide": "sol-design",
       "interview": "design"
     },
     {
@@ -87,7 +85,6 @@ window.ROLES.push({
       "name": "Testing AI assistants",
       "tier": "less",
       "minutes": 45,
-      "guide": "sol-evals",
       "interview": "se"
     },
     {
@@ -95,7 +92,7 @@ window.ROLES.push({
       "name": "SQL and scripting",
       "tier": "less",
       "minutes": 20,
-      "guide": "sol-sql"
+      "guide": "sol-ch-dates"
     },
     {
       "id": "obs",
@@ -214,7 +211,7 @@ window.ROLES.push({
         ],
         [
           "Guide",
-          "guide.html#sol-disc"
+          "interview.html?guide=se#t-discovery"
         ]
       ],
       "topics": [
@@ -238,7 +235,7 @@ window.ROLES.push({
         ],
         [
           "Guide",
-          "guide.html#sol-demo"
+          "interview.html?guide=se#t-demo"
         ]
       ],
       "topics": [
@@ -254,7 +251,7 @@ window.ROLES.push({
       "links": [
         [
           "Guide",
-          "guide.html#sol-decomp"
+          "interview.html?guide=se#t-decomp"
         ],
         [
           "Ten problems",
@@ -363,7 +360,7 @@ window.ROLES.push({
         ],
         [
           "Guide",
-          "guide.html#sol-api"
+          "guide.html#sup-api"
         ]
       ],
       "topics": [
@@ -383,7 +380,7 @@ window.ROLES.push({
         ],
         [
           "In short",
-          "guide.html#sol-design"
+          "interview.html?guide=design#t-structure"
         ],
         [
           "Quiz, More important",
@@ -489,7 +486,7 @@ window.ROLES.push({
       "links": [
         [
           "Eight patterns",
-          "interview.html?guide=se#t-algo"
+          "interview.html?guide=coding#t-cue"
         ],
         [
           "Small programs",
@@ -506,7 +503,7 @@ window.ROLES.push({
       "links": [
         [
           "Guide",
-          "guide.html#sol-evals"
+          "interview.html?guide=design#t-aieval"
         ],
         [
           "Quiz",
@@ -610,7 +607,7 @@ window.ROLES.push({
         ],
         [
           "Guide",
-          "guide.html#sol-sql"
+          "guide.html#sol-ch-dates"
         ]
       ],
       "topics": [

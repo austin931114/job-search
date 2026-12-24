@@ -1,0 +1,9 @@
+flowchart TD
+  accTitle: The shelter is always full: make it small
+  accDescr: Take one person and one number: the shelter manager and days until adoption. Follow one dog to see where it waits. If it waits nine days for a photo, start with a list, oldest first. After two weeks, see if nine became three.
+  a([Shelter is always full]) --> m[Shelter manager: days<br/>until adoption]
+  m --> q{{Where does one<br/>dog wait?}}
+  q -->|"say, 9 days"| p[Waiting for<br/>first photo]:::key
+  q -->|other causes?| o[Rule out<br/>with data]
+  p --> v[A list,<br/>oldest first]
+  v --> t[In two weeks:<br/>3 days?]

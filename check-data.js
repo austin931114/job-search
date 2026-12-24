@@ -97,6 +97,7 @@ function checkLink(href, where) {
   const asks = /^(learn|mock|case)\.html$/.test(page);
   ['topics', 'topic'].forEach((k) => (q.get(k) || '').split(',').filter((t) => t && t !== 'all').forEach((t) => { if (!(asks ? subjectIds : topicIds).has(t)) bad(where, 'link to missing topic ' + t); }));
   (q.get('types') || '').split(',').filter(Boolean).forEach((t) => { if (!S.some((s) => s.type === t)) bad(where, 'link to missing scenario type ' + t); });
+  if (page === 'quiz.html') (q.get('ids') || '').split(',').filter(Boolean).forEach((id) => { if (!Q.some((x) => x.id === id)) bad(where, 'link to missing question ' + id); });
   if (q.get('imp') && q.get('imp') !== 'more') bad(where, 'imp in a link can only be more: ' + href);
   if (page === 'subject.html' && !subjectIds.has(q.get('id'))) bad(where, 'link to missing subject ' + href);
   (q.get('subjects') || '').split(',').filter(Boolean).forEach((s) => { if (!subjectIds.has(s)) bad(where, 'link to missing subject ' + s); });
@@ -249,7 +250,8 @@ GD.forEach((s) => {
   if (!nSrc && !/href=\\?"https:/.test(body) && !MEDIA[s.id]) bad(w, 'no source link');
 });
 Object.keys(MEDIA).forEach((k) => {
-  if (!gdIds.has(k)) bad('media ' + k, 'no guide section with this id');
+  // A question of an interview guide may have a list too, for the videos that the quiz shows (guide#id).
+  if (!gdIds.has(k) && !((W.INTERVIEW[k.split('#')[0]] || {}).topics || []).some((t) => t.id === k.split('#')[1])) bad('media ' + k, 'no guide section and no question with this id');
   (MEDIA[k].videos || []).forEach((v) => (v.qs || []).forEach((id) => { if (!qIds.has(id)) bad('media ' + k, 'video ' + v.id + ' lists missing question ' + id); }));
   (MEDIA[k].docs || []).forEach((d) => { if (!isUrl(d.url)) bad('media ' + k, 'reading without an https link'); });
 });

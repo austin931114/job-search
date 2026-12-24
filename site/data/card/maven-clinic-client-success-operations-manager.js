@@ -15,7 +15,7 @@ window.CARD["maven-clinic-client-success-operations-manager"] = {
  "line": "Maven publishes no steps; one report (date not shown) gives a recruiter phone screen, a hiring manager video interview, then three cross-functional video interviews, about 30 days in all, and some loops for other roles add a case [candidate reports only].",
  "risk": "the posting asks for 5+ years in account management or customer success, a revenue target, and HubSpot and Salesforce, none of which you have held (report 172), so the hiring manager will test whether reporting and data work can stand in for them.",
  "first": [
-  "onboarding",
+  "tam-account",
   "metrics",
   "crm-data"
  ],
@@ -79,9 +79,9 @@ window.CARD["maven-clinic-client-success-operations-manager"] = {
   {
    "tier": "more",
    "ids": [
-    "onboarding"
+    "tam-account"
    ],
-   "why": "adoption, QBRs, health scores and upsell."
+   "why": "adoption, QBRs, health scores and upsell; the posting names a whole book of clients, quarterly reporting and upsell leads; whitespace across a book of employer clients, a qualified lead for Sales, and buyers in HR, Benefits and Finance; the posting names whitespace and a revenue target."
   },
   {
    "tier": "more",
@@ -123,24 +123,10 @@ window.CARD["maven-clinic-client-success-operations-manager"] = {
   {
    "tier": "more",
    "ids": [
-    "rounds-similar"
-   ],
-   "why": "what an account manager loop asks."
-  },
-  {
-   "tier": "more",
-   "ids": [
     "explain",
-    "writing"
+    "reply"
    ],
-   "why": "employer communications and webinars."
-  },
-  {
-   "tier": "more",
-   "ids": [
-    "training"
-   ],
-   "why": "monthly webinars and the video library are named duties: planning a remote session, short videos, and proof that people used it."
+   "why": "employer communications and webinars; monthly webinars and the video library are named duties: planning a remote session, short videos, and proof that people used it."
   },
   {
    "tier": "more",
@@ -149,14 +135,7 @@ window.CARD["maven-clinic-client-success-operations-manager"] = {
     "why",
     "stories"
    ],
-   "why": "."
-  },
-  {
-   "tier": "more",
-   "ids": [
-    "tam-account"
-   ],
-   "why": "the posting names a whole book of clients, quarterly reporting and upsell leads."
+   "why": "the posting asks for 5+ years in account management or customer success, and your client work is consulting."
   },
   {
    "tier": "more",
@@ -178,13 +157,6 @@ window.CARD["maven-clinic-client-success-operations-manager"] = {
     "hr-data"
    ],
    "why": "eligibility files, enrollment and engagement rates, open enrollment and benefits brokers, the numbers behind the quarterly reports."
-  },
-  {
-   "tier": "more",
-   "ids": [
-    "renewals"
-   ],
-   "why": "whitespace across a book of employer clients, a qualified lead for Sales, and buyers in HR, Benefits and Finance; the posting names whitespace and a revenue target."
   },
   {
    "tier": "more",
@@ -237,13 +209,6 @@ window.CARD["maven-clinic-client-success-operations-manager"] = {
     "hc-plans"
    ],
    "why": "who benefits brokers and consultants are and how they are paid, since they advise the employers that buy Maven."
-  },
-  {
-   "tier": "less",
-   "ids": [
-    "hire-fit"
-   ],
-   "why": "the posting asks for 5+ years in account management or customer success, and your client work is consulting."
   }
  ],
  "missing": []

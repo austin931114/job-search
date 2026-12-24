@@ -164,14 +164,14 @@ window.CARD["armorcode-forward-deployed-engineer"] = {
   {
    "tier": "more",
    "ids": [
-    "advise"
+    "angry"
    ],
    "why": "choosing between custom code, configuration and a product change, and turning field builds into product features, are named duties."
   },
   {
    "tier": "more",
    "ids": [
-    "hire-manager"
+    "why"
    ],
    "why": "an informal hiring manager call came first in the March 2026 director of customer success loop; walk through one integration or agent build in depth and say why this team."
   },
@@ -214,16 +214,9 @@ window.CARD["armorcode-forward-deployed-engineer"] = {
   {
    "tier": "more",
    "ids": [
-    "onboarding"
-   ],
-   "why": "time to first value, CSAT or NPS and net revenue retention are the success measures."
-  },
-  {
-   "tier": "more",
-   "ids": [
     "tam-account"
    ],
-   "why": "supporting renewals, executive readouts and customer health are named; its account at risk, business review and presentation topics fit; no reports either way."
+   "why": "time to first value, CSAT or NPS and net revenue retention are the success measures; supporting renewals, executive readouts and customer health are named; its account at risk, business review and presentation topics fit; no reports either way."
   },
   {
    "tier": "more",
@@ -298,7 +291,7 @@ window.CARD["armorcode-forward-deployed-engineer"] = {
   {
    "tier": "less",
    "ids": [
-    "design-ask"
+    "design-defend"
    ],
    "why": "an engineering loop asked why microservices matter; it has the question on one application against microservices."
   },
@@ -319,7 +312,7 @@ window.CARD["armorcode-forward-deployed-engineer"] = {
   {
    "tier": "less",
    "ids": [
-    "hire-follow"
+    "questions"
    ],
    "why": "candidates report slow or missing replies from HR, and one 2026 process ended with no formal response."
   }

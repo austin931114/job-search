@@ -13,18 +13,9 @@
       ],
       word: "Write the examples down once. Then practice without the page, so that it sounds like you and not like a text.",
       qs: [
-        { id: "w-self", imp: "more", q: "Tell me about yourself.",
-          a: "I'm [what you do], with [number] years of experience, most of it in [area]. If you remember one thing, make it this: in [role], [who] came to me when [kind of problem], and I was the one who found out why. For example, [one sentence about a fault], and afterwards they could [what changed for them]. I noticed that I like this more than anything else in my work. Someone is stuck, the reason isn't clear, and at the end it works and they know why. On the technical side I'm strongest in [two things]. I'm learning [one thing] at the moment, because your customers use it. And that's why I'm here: you have [kind of customers], and the problems they bring are the ones I'd like to be good at. Shall I say more about one of these?",
-          basis: "frame", own: "Time it. Between one and two minutes is right." },
-        { id: "w-now", imp: "more", q: "Why are you looking for something new right now?",
-          a: "I'm looking because [one true sentence, short and without blame]. I used the change to think about what I'd like to do more of, and it's [the part of your work that's closest to support]. In my last job that was [how much of your time]. Here it would be most of the day. I don't want to take the first offer that comes along. So I'm applying where I find two things: [first thing you need] and [second thing you need]. As far as I can tell from outside, your team has both, because [one thing you've read or tried]. I could start [date]. Is there anything in my last few years that you'd like me to explain?",
-          basis: "frame", own: "One reason is enough. Nothing bad about the old employer, even if it's true." },
         { id: "w-never", imp: "more", q: "You've never had a support job. Why should we believe that you can do it?",
           a: "The title is new to me. Much of the work isn't. In [role], [kind of people] came to me with problems, often with one sentence and a screenshot. I asked, I tried it myself, I looked into the logs, and I wrote back what it was. One example: [who, what was broken, what you found]. New for me are the number of cases, customers whom I can't see, and fixed response times. I've prepared for that by [what you practiced, such as writing replies, or repairing broken servers against the clock]. What I bring from the first day is that I read code, logs and SQL without help. And I'd ask you for one thing in the first month: let me listen to how your best people talk to customers.",
           basis: "frame" },
-        { id: "w-company", imp: "more", q: "Why us, and not one of the others?",
-          a: "Three reasons, and the first is the product. I tried [product], and [one concrete thing that you liked or that surprised you]. It's something that I'd enjoy explaining to people. The second is how you do support. I read [page, post or talk], and you [one specific thing, such as letting support engineers fix small bugs]. I don't find that everywhere. The third is your customers. They're [who], and I know their problems, because I [your link to them]. To be honest, you aren't the only company I'm talking to. But for most of the others I couldn't say these three sentences. What I'd like to find out today is [one open question], because I can't see that from outside.",
-          basis: "frame", own: "If the three reasons would fit any other company, look for better ones." },
         { id: "w-stuck", imp: "more", q: "What do you do when you've been stuck for an hour?",
           a: "By then I've asked, because I set myself a limit before I start. For most problems it's about 30 minutes without anything new. Before I ask, I write down three things: what I see, what I've ruled out, and what I think it is. Quite often I find the answer while I'm writing. If not, I know whom to ask, and I don't waste their time: \"It fails only for accounts from before June. The settings and the permissions are fine. Do you know what changed in June?\" The person who's waiting hears from me in the meantime as well. And once it's solved, I add it to our notes. The last time I was really stuck, it was [short example], and I'd looked in the wrong place because [why].",
           basis: "frame" },
@@ -33,7 +24,8 @@
           basis: "frame" },
         { id: "w-three", imp: "less", q: "Where do you want to be in three years?",
           a: "I'd like to be the person whom others here ask about [part of the product]. The first year is clear to me: learn the product, get fast with the common cases, and need help less often. After that I'd like to take the hard ones, which touch several parts at once. And I'd like to make some of them disappear, by writing a small tool, or by working on the cause with your engineers. What that's called on paper isn't so important to me. I know that some people use support as a door and leave after a year. I've thought about that, and it isn't my plan, because [your honest reason]. What are the people doing now who started in this role three years ago?",
-          basis: "frame" },
+          basis: "frame",
+          own: "For a job with customers, name a direction that this job leads to, such as harder customers, one industry, or teaching others." },
         { id: "w-gap", imp: "less", q: "Which line on your resume would you rather not be asked about?",
           a: "[One line, such as a tool]. It's there because I used it, and that's true. But it was [how much: one project, two months], and I wouldn't call myself good at it. If you ask me about [something basic], I can answer. If you ask about [something deep], I'd have to look it up. I'd rather say that now than let you find out in half an hour. What I know much better is [another tool], because I used it [how often], and I had to repair it when it broke. If your customers need the first one a lot, I'd plan [something concrete: two weekends, a course, a small project] for it. How important is it for this team?",
           basis: "frame" },
@@ -42,17 +34,20 @@
           basis: "frame", own: "No strength in disguise. Pick something that somebody really told you." },
         { id: "w-hours", imp: "less", q: "How do you feel about evenings, weekends and being on call?",
           a: "I'd like to know exactly what it means here, and then you'll get a clear yes or no. What I can do well is [for example weekends in turn, or a late shift for a week]. What doesn't work for me for long is [your limit, such as nights for several weeks]. I've done it before in [role], [how often], and two things helped: a clear handover, and knowing whom I may wake up. So I have three questions about it. How often is one person on call? How many calls come in on a normal night? And what happens on the morning after a bad one? If the answers fit, you won't hear me complain about it later, because I knew it.",
-          basis: "frame", own: "Decide your limit before the call. A yes that you don't mean comes back." }
+          basis: "frame", own: "Decide your limit before the call. A yes that you don't mean comes back." },
+        { id: "w-stay", imp: "less", q: "If we hired you, how long would you stay?", a: "Say what you want to learn and do there over two or three years, and what would keep you longer. Do not promise a number of years. A Google sales engineer was asked this. [[qb1_pf_se]]", basis: "points" }
       ] },
 
     { id: "plain", name: "Explain it simply",
       ask: "They name a technical thing, and you explain it to somebody who isn't technical. 2 of the 15 accounts had this. [[c_nx24 c_cisco]] An AWS interviewer's public advice has the same question: what does that mean for a person who doesn't know this area? In the job it's every day.",
       frame: [
+        "Answer their real question first, such as \"nothing is broken\", and say what that means for them.",
         "What it's for, in one sentence, without a technical word.",
         "One picture from daily life. Only one, and don't stretch it.",
         "What goes wrong, as the other person would see it.",
-        "Stop, and offer the next step."
+        "Stop, and offer the next step: one thing to do now, and a time for your next message that you can keep."
       ],
+      word: "**Test yourself:** can a person who is not technical repeat your answer in their own words? The usual mistakes: you explain the technology and not what it means for them, or you use a word that they do not know, such as TTL.",
       table: { head: ["Instead of", "Say"],
         rows: [
           ["latency", "how long you wait for an answer"],
@@ -94,7 +89,9 @@
           basis: "know" },
         { id: "e-bill", imp: "less", q: "What's a container? I only see that we pay for 40 of them.",
           a: "A container is a box with one program in it, together with everything that this program needs. The box makes sure that it runs the same way on your developer's laptop and in the data center. You pay for 40 because your shop isn't one big program. It's several small ones, for search, for payments and so on. And each one runs in a few copies, so that one can fail without anybody noticing. Whether you need 40 is a good question. On a quiet night you probably don't. There's a setting that starts more boxes when visitors come, and stops them when they leave. I can look up how busy yours were last week. If most of them had nothing to do, your developers could lower the smallest number, and your bill would go down.",
-          basis: "know" }
+          basis: "know" },
+        { id: "plai-m11", imp: "less", q: "We moved our website yesterday. Half of my customers still see the old page. Is it broken?", a: "I checked your settings, and nothing is broken. It needs a little more time. Think of an address book. Yesterday your website moved, and we wrote the new address into the official book. But many computers keep a copy of the old page, and they use it until it runs out. With your old settings, this takes up to one day. Please do one thing: keep the old website running until tomorrow evening. Then nobody sees an error, only the old version. I'll check it tomorrow and write to you at ten in the morning. (For a technical customer, say the same in their language: the TTL of the old record was 86,400 seconds, so resolvers may keep it for a day.)", basis: "know" },
+        { id: "plai-m12", imp: "less", q: "What is the difference between a timeout and \"connection refused\", in plain words?", a: "A timeout is ringing a doorbell and nobody comes: something on the way, or a guard, stops you, and you never hear back. Refused is a sign on the door that says closed: you reached the building, but nobody works at that door. So a timeout makes me look at the way, and refused at the program.", basis: "points" }
       ] },
 
     { id: "line", name: "The customer on the line",

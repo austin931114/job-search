@@ -629,8 +629,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "id": "fix-27",
     "t": "hiring",
     "topics": ["hiring"],
-    "roles": ["support"],
-    "imp": { "support": "more" },
+    "roles": ["support", "analyst"],
+    "imp": { "support": "more", "analyst": "more" },
     "q": "Fairfax County tells an applicant that the application is on the Referred List. There is no interview date yet. What does this mean, and what comes next?",
     "o": [
       "It is the short list: more than half of it gets an interview, so prepare now",
@@ -639,7 +639,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "It is an invitation: everybody on the list is interviewed within a few days"
     ],
     "a": [0],
-    "e": "HR passes the closest matches to the hiring department, usually 10 to 15 applications. At least half of them plus one get an interview. The others hear at the end, after 6 to 8 weeks (county page read in December 2026). So start to practice before the invitation comes.",
+    "e": "HR checks the minimum qualifications first, then the preferred ones, and passes the closest matches to the hiring department, usually 10 to 15 applications. At least half of them plus one get an interview. The others hear at the end, after 6 to 8 weeks (county page read in December 2026). So start to practice before the invitation comes.",
     "w": [
       "",
       "The list is made before the interviews, so there is no first choice yet.",
@@ -647,7 +647,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Not everybody on the list is interviewed, and the county promises no such date."
     ],
     "s": "https://www.fairfaxcounty.gov/hr/hiring-process-overview",
-    "from": ["quiz-2026-12-24:fix-27"]
+    "from": ["quiz-2026-12-24:fix-27", "analyst-prep:gv-01"]
   },
   {
     "id": "fix-28",

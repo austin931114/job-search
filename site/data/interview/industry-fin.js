@@ -68,8 +68,6 @@
     fin_sentilink: { g: OWN, t: "SentiLink: Synthetic Fraud Score product page", u: "https://www.sentilink.com/product/synthetic" },
     fin_lendistry: { g: OWN, t: "Lendistry: About Lendistry", u: "https://lendistry.com/about/" },
     fin_socure_q3: { g: OWN, t: "Socure: Q3 2026 results, October 15, 2026", u: "https://www.socure.com/resources/news-and-press/q3-2026-results" },
-    fin_socure_ins: { g: OWN, t: "Socure: Insurance identity verification, the carrier's defense against application fraud (blog), June 25, 2026", u: "https://www.socure.com/blog/insurance-identity-verification-the-carriers-defense-against-application-fraud" },
-    fin_sentilink_fpf: { g: OWN, t: "SentiLink: First-party fraud, what is it and how do you stop it? (blog), September 14, 2026", u: "https://www.sentilink.com/resources/blog/first-party-fraud-what-is-it-and-how-do-you-stop-it" },
     fin_kin_q3: { g: OWN, t: "Kin Insurance: Q3 2026 results, record policy sales, November 10, 2026", u: "https://www.kin.com/news/kin-q3-2026-record-policy-sales/" },
     fin_kin_webmcp: { g: OWN, t: "Kin Insurance: Kin becomes the first US home insurer to enable WebMCP for AI shopping, October 23, 2026", u: "https://www.kin.com/news/kin-enables-webmcp-ai-shopping/" },
     fin_sardine: { g: OWN, t: "Sardine: Home page", u: "https://www.sardine.ai/" },
@@ -187,7 +185,7 @@
       imp: "more",
       title: "Lending, identity and insurance: how they make money",
       terms: ["net-charge-off", "synthetic-identity", "combined-ratio", "fico", "precision-recall", "score-cutoff"],
-      see: "design#t-aieval se#t-evals",
+      see: "design#t-aieval",
       what: "Banks and credit unions earn the spread between what loans pay and what deposits cost, and they lose money on bad loans and fraud. Their vendors, such as loan software and identity checks, charge per application or per check, so they sell more fraud caught and more good customers approved. A home insurer earns when premiums beat claims and expenses.",
       why: "6 employers: Navy Federal, MeridianLink, SentiLink, Socure, Kin and Sardine, plus Lendistry, approved but not yet sent. Of the 12 postings for this group, Capital One's and Lendistry's included, 4 name credit unions, 4 AI agents, 4 governance, fairness or explainability, 4 fraud and 3 personal data (PII). [[count]]",
       table: {
@@ -206,7 +204,7 @@
         "**Vendors earn on volume.** MeridianLink charges a base fee plus fees per application, credit pull or closed loan; its 2024 data verification revenue fell $4.4 million on low mortgage volume. [[fin_mlnk_10k]] Socure charges per check and reported $364 million of annual recurring revenue in Q2 2026, up 63% (its own figure). [[fin_socure_q2]] In October it said it was on track for about $450 million by the end of 2026. [[fin_socure_q3]]",
         "**Data and AI work.** Socure's client data scientists run backtests, out-of-time tests (on a later period than the training data), threshold tuning and SHAP (each input's share of a score). [[fin_job_socure]] Lendistry and Navy Federal want AI agents with audit trails, human review and AI governance. [[fin_job_lendistry fin_job_nfcu_ai]]",
         "**Kin** manages reciprocal exchanges, insurers that carry the risk and collect the premiums, and it earns management fees: $63.7 million of revenue in Q3 2026, up 24% (its own figures). [[fin_ib_kin fin_kin_q3]]",
-        "**Fraud types (More important at SentiLink and Socure).** Identity theft and synthetic identity fraud usually use at least one identifier that is not the applicant's own. First-party fraud uses a real identity with false financial details, as in a bust-out (maxing out credit with no intent to repay) or credit washing (then falsely claiming identity theft), so it often shows only later, as a loss. [[fin_sentilink_fpf]] At insurers, stolen and synthetic identities buy policies that later feed staged auto claims or false life payouts, so Socure puts the main check at the application and a second one at policy changes and claims. [[fin_socure_ins]]",
+        "The kinds of identity fraud, and how each one shows up, are in \"Identity fraud types: how each shows up in an application\".",
         "Before a call, replace the bold sentence in the spoken answer of this topic with your employer's line.",
         {
           title: "One sentence for each employer",
@@ -271,7 +269,8 @@
         "**A fair lending case at Navy Federal (Less important).** A proposed class action says Navy Federal's semi-automated mortgage underwriting hurt minority applicants. On February 9, 2026 a federal appeals court let the class claims for a court order go on, without ruling on the merits. Know it as the reason fairness testing matters there; don't raise it yourself. [[fin_oliver]]",
         "**Insurance AI (More important at Kin).** By December 3, 2026, 30 jurisdictions had adopted the NAIC model bulletin on AI. It asks for a written AI program, testing, vendor oversight and records for examiners, like the QA work in the Kin posting. [[fin_naic fin_naic_text fin_job_kin]]",
         "**Small business data (More important at Lendistry).** The Section 1071 rule of May 1, 2026 starts on January 1, 2028, for lenders with 1,000 or more covered loans in each of two years. Lendistry's count is not public. [[fin_1071]]",
-        "**The CFPB** pulled back in 2025 and got a confirmed director, Brian Johnson, on December 20, 2026. [[fin_bs_johnson fin_ab_johnson]] Sources disagree on the state of the court cases over its funding, so don't quote one."
+        "**The CFPB** pulled back in 2025 and got a confirmed director, Brian Johnson, on December 20, 2026. [[fin_bs_johnson fin_ab_johnson]] Sources disagree on the state of the court cases over its funding, so don't quote one.",
+        "**Interest rate risk at a credit union, for a job in asset liability management.** NCUA, the regulator of credit unions, reads the net economic value (NEV), the value of the assets minus the value of the liabilities, after a shock: rates up by 3 percentage points (+300 basis points). Two measures get a class each, and the worse one counts. Low: an NEV ratio after the shock above 7%, and a sensitivity below 40%. Moderate: 4% to 7%, or 40% to 65%. High: below 4%, or above 65%. NCUA took the class Extreme away in September 2022 (Supervisory Letter 22-01), and a high class alone does not require a Document of Resolution or a plan of action. Every federally insured credit union with more than $50 million in assets needs a written interest rate risk policy and an effective program (12 CFR 741.3). In the CAMELS rating, the S stands for sensitivity to market risk, since April 2022. [[ncua-updates-interest-rate-risk-supervisory-fram ecfr-section-741]]"
       ],
       breaks: [
         "Reciting law names instead of their effect: \"Every decline needs specific reasons that the customer can read.\"",

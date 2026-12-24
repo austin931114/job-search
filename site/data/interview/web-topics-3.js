@@ -43,44 +43,6 @@
         "**On a miss, it asks further back.** The edge location usually asks a larger regional edge cache first, then the origin. Requests such as PUT, POST and DELETE go straight to the origin. [[f_how]]",
         "**The reply is stored.** CloudFront passes the object to the user as it arrives and keeps a copy for as long as its time to live allows. [[f_how f_expire]]"
       ] },
-    { id: "cf-cache", group: "hosting", imp: "more", title: "CloudFront caching and invalidation",
-      terms: ["cloudfront", "cloudfront-invalidation", "cache-control", "private-window", "curl"],
-      what: "CloudFront keeps a file until its time runs out, which is 24 hours by default if nothing else says so. An invalidation removes files early, but only from CloudFront and not from browsers. [[f_expire f_inv]] **Best habit:** put a version in the file name, like `app.4f2c.js`. AWS recommends this over invalidation when files change often. For files without a version, such as HTML, give browsers a short time with `max-age` and CloudFront a longer one with `s-maxage`. [[f_update f_expire]]",
-      why: "\"I released a fix and users still see the old page\" is a common CDN case. Knowing which cache still holds the copy, CloudFront or the browser, decides the fix.",
-      breaks: [
-        "You upload a new file under the same name. CloudFront keeps serving the old one. [[f_update]]",
-        "You invalidate, and one user still sees the old page. Their own browser has it. [[f_inv]]",
-        "You invalidate only `/index.html`, but users ask for `/`. If your server answers `/` itself, as an S3 website address does, those are two copies. Invalidate both. [[f_root]]",
-        "Many errors, such as 404 and 502, get cached too, for 10 seconds by default. The site looks broken just after you fixed it. [[f_errcache f_status]]"
-      ],
-      checks: [
-        "`curl -I <url>` and read `x-cache` and `age`. A hit with a high age is an old copy.",
-        "`aws cloudfront create-invalidation --distribution-id <id> --paths \"/\" \"/index.html\"`"
-      ],
-      q: "You ran an invalidation and one customer still sees the old page. What now?",
-      a: "The invalidation only cleared CloudFront. That customer's browser can have its own copy, and I can't reach that from the server. First I'd check my own view, with curl, to see that CloudFront really serves the new page. Then I'd ask the customer to try a private window. If that shows the new page, it's their browser's cache, and a hard reload fixes it for them. Then I'd fix the reason, so it doesn't happen on each release. I'd look at the `Cache-Control` header on the HTML page. If it says to keep the page for a day, some users will see old pages for a day. HTML should be checked each time, and script files should have a version in their name.",
-      basis: "know",
-      short: "The invalidation cleared CloudFront, but not the customer's browser, which can keep its own copy. First I'd check with curl that CloudFront serves the new page, reading `x-cache` and `age`. Then I'd ask the customer to try a private window. If that shows the new page, a hard reload fixes it. To stop it coming back, HTML gets a short `max-age`, and files that change often get a version in their name.",
-      points: [
-        "An invalidation clears CloudFront, not the user's browser.",
-        "Check with curl that CloudFront serves the new page.",
-        "A private window shows whether the browser's cache is the cause.",
-        "Give HTML a short `max-age`, so browsers check again soon.",
-        "Put a version in the names of files that change often."
-      ],
-      deep: [
-        "**CloudFront works out a lifetime when it stores a file.** The file's `Cache-Control` header sets it, kept between the minimum and maximum TTL of the behavior. With no header, the default TTL applies. [[f_expire]]",
-        "**`s-maxage` is for CloudFront.** If a file sends both `max-age` and `s-maxage`, CloudFront uses `s-maxage` and browsers use `max-age`. [[f_expire]]",
-        "**After the lifetime ends, CloudFront checks with the origin.** The origin answers `304 Not Modified` if the copy is still current, or `200` with the new file. [[f_expire]]",
-        "**Changing settings doesn't touch stored files.** Files already in the cache keep the lifetime they were stored with. Only an invalidation removes them early. [[f_expire f_inv]]",
-        "**A new file name skips all of this.** The HTML points to `app.5b1d.js`, which no cache has seen yet, so everyone who loads the new HTML gets the new file. [[f_update]]"
-      ],
-      next: [
-        { q: "What decides whether two requests get the same copy?",
-          a: "The cache key: the path, plus the query strings, headers and cookies you chose. Leave out one that matters, and people see the wrong page. [[f_key]]" },
-        { q: "You cleared CloudFront, and one user still sees the old page. Why?",
-          a: "Their own browser has a copy, and you can't clear that. A new file name for each release solves it. [[f_update]]" }
-      ] },
     { id: "cf-oac", group: "hosting", imp: "more", title: "Origin Access Control for S3",
       terms: ["oac", "bucket-policy", "cloudfront-origin", "kms-key-policy", "s3-access-denied"],
       what: "Origin Access Control (OAC) lets CloudFront read a private S3 bucket, so nobody can go around CloudFront. The bucket's policy must allow CloudFront, and name your distribution. [[f_oac]]",
@@ -230,7 +192,8 @@
         { q: "Behind CloudFront, the website address or the normal bucket address?",
           a: "The normal address with OAC, so the bucket stays private. Use the website address only if you need its redirect rules or index pages in folders, and then the files must be public. [[s_web f_oac]]" },
         { q: "Refreshing `/settings` gives 403 through CloudFront. Why, and what's the fix?",
-          a: "There's no file called `settings`, and S3 answers 403 because CloudFront may not list the bucket. Add a custom error response that returns `/index.html` with status 200, or rewrite the path with a CloudFront Function. [[s_get f_errpage f_spafn]]" }
+          a: "There's no file called `settings`, and S3 answers 403 because CloudFront may not list the bucket. Add a custom error response that returns `/index.html` with status 200, or rewrite the path with a CloudFront Function. [[s_get f_errpage f_spafn]]" },
+        { q: "Since autumn 2026, users see a warning before a customer's site opens. After a click it works. What changed?", a: "Chrome 154 (September 22, 2026) asks the user before it opens a page over plain HTTP, when it cannot get the site over HTTPS. One HTTP step in a chain of redirects is enough. An S3 website address speaks only HTTP, so put CloudFront or Amplify Hosting with a certificate in front, and use HTTPS in every step. `localhost` and local IP addresses do not get the warning. [[developer-154]]" }
       ],
       deep: [
         "**You turn on website hosting** for the bucket and name an index document, such as `index.html`, and an optional error document. [[s_web]]",
@@ -349,10 +312,19 @@
     { id: "eb", group: "hosting", imp: "less", title: "Elastic Beanstalk for web apps",
       what: "Elastic Beanstalk runs your web app on servers that it sets up for you: EC2 machines, a load balancer and scaling. You upload the code, and it shows the environment's health as a color. [[e_health]] **Safer releases:** \"immutable\" starts new servers next to the old ones. \"Blue/green\" builds a second environment and swaps the addresses, so going back is one more swap. [[e_deploy e_swap]]",
       why: "Elastic Beanstalk still runs many web apps. Its cases are usually a red environment after a release, a 502, or users who see two versions at once.",
+      table: { head: ["Policy", "How it works", "If it fails"], rows: [
+          ["All at once (the default)", "Every instance at the same time", "Downtime. Deploy the previous version again"],
+          ["Rolling", "One batch at a time, with less capacity during the deployment", "Finished batches run the new version. Deploy the previous version to go back"],
+          ["Rolling with additional batch", "Adds a new batch first, so capacity stays full", "The same mix as rolling"],
+          ["Immutable", "New instances in a temporary Auto Scaling group. The old ones stay until the new ones pass their health checks", "The new instances are terminated, and the old ones keep serving"],
+          ["Traffic splitting", "Sends a share of the traffic to new instances for a test time, which is a canary test", "Traffic goes back to the old instances, and the new ones are terminated"],
+          ["Blue/green", "A second environment, then a swap of the two addresses", "Swap back"]
+        ] },
       breaks: [
         "**Health turns red after a deployment.** The app didn't start, or its health check page returns an error. [[e_trouble]]",
         "**502 from the environment.** The web server in front can't reach your app. By default it expects the app on port 5000, or 8000 on the Python platform. [[e_proxy e_py]]",
-        "**Some requests get the old version.** A rolling deployment updates the servers in groups, so for a while some still run the old version. Or one server failed to update. [[e_deploy]]"
+        "**Some requests get the old version.** A rolling deployment updates the servers in groups, so for a while some still run the old version. Or one server failed to update. [[e_deploy]]",
+        "**Someone changed the environment's resources in the EC2 or Auto Scaling console.** Beanstalk manages them with CloudFormation, so later updates can fail. Change them only through Beanstalk."
       ],
       checks: [
         "Look at the Events page, the Health page and then the logs. `/var/log/eb-engine.log` covers the deployment, and `/var/log/web.stdout.log` has your app's own output. [[e_trouble]]",
@@ -375,14 +347,21 @@
         { q: "Immutable or traffic splitting: what's the difference?",
           a: "Both start a full new set of servers next to the old ones. Traffic splitting also sends only a share of users to the new version for a test period, and moves them back if health checks fail. [[e_deploy]]" },
         { q: "A rolling release failed halfway. What runs now?",
-          a: "The finished batches run the new version, and the rest still run the old one. Deploy a known good version to bring them all back to one. [[e_deploy]]" }
+          a: "The finished batches run the new version, and the rest still run the old one. Deploy a known good version to bring them all back to one. [[e_deploy]]" },
+        { q: "Which deployment policy would you suggest for production, and why?", a: "It depends on what they accept: downtime, less capacity, or paying for extra instances for a while. All at once is only for development. Rolling keeps the app up, but a failure leaves two versions. For production I'd suggest immutable: if the new instances fail their health checks, Beanstalk terminates them, and the old ones never changed. Traffic splitting does the same and first sends a share of the users to the new version, but it needs an Application Load Balancer. When the platform itself changes, I'd use blue/green: a second environment, then a swap of the addresses. [[e_deploy e_swap]]" },
+        { q: "A platform branch is retired. What does that mean for a running environment?", a: "A branch is a line of platform versions for one language version, such as Node.js 22 on Amazon Linux 2023. The environment keeps running, but it gets no more updates, no security fixes and no technical support, and over time an API action can stop working for it. New environments can't use the branch; customers with active environments get 90 days of grace. The console no longer shows it, but the CLI and the API do, and Clone environment and Rebuild environment still work. Move to a supported branch: test it in a cloned environment, then swap the addresses. [[e_swap]]" }
       ],
       deep: [
         "**You upload your code,** and it becomes an application version. Earlier versions are kept, so you can deploy one again. [[e_deploy]]",
-        "**An environment runs it:** EC2 servers in an Auto Scaling group, usually behind a load balancer. [[e_deploy]]",
+        "**An environment runs it:** EC2 servers in an Auto Scaling group, usually behind a load balancer. There are also worker environments, for jobs in the background. [[e_deploy]]",
         "**On each server, nginx is the reverse proxy.** It takes requests on port 80 and forwards them to your app on port 5000 (8000 on the Python platform), unless you set `PORT`. [[e_proxy e_py]]",
         "**A health agent watches each server** and the requests it serves. The environment turns yellow or red when failures pile up, and grey when there's no data. [[e_health]]",
-        "**The deployment policy decides how new code arrives:** on all servers at once, in batches, on a fresh set of servers, or to a share of the traffic first. [[e_deploy]]"
+        "**Platform dates (as of December 2026).** The last Amazon Linux 2 branches retired on August 6, 2026, and Windows Server 2016 with IIS 10 on October 8, 2026. Next: PHP 8.2, .NET 9 and .NET 8 on Amazon Linux 2023 on March 31, 2027, then Ruby 3.3 and Node.js 22 on July 31, 2027.",
+        "**Defaults and limits.** The default policy is all at once; a scalable environment that the EB CLI creates uses rolling. Abort current operation (`AbortEnvironmentUpdate`) stops traffic splitting during its test time. `Command timeout` is how long a batch may take to get healthy. `Healthy threshold` accepts a lower health, such as Warning. `Ignore health check` goes on anyway. With enhanced health, a web server must pass 12 checks in a row with OK within 2 minutes. [[e_deploy e_health]]",
+        "**After a failed rolling deployment,** an instance that you terminate is replaced with one that runs the version of the last successful deployment. [[e_deploy]]",
+        "**Configuration files.** `.ebextensions/*.config` sets options and runs steps: `commands` before the app is unpacked, `container_commands` after that and before it goes live. `leader_only: true` runs a command on one instance only, which suits a database migration. On Amazon Linux 2 and later, scripts in `.platform/hooks/prebuild`, `predeploy` and `postdeploy` run at those points. A step that fails makes the deployment fail.",
+        "**Logs and health.** Ask for the last 100 lines or the full bundle in the console, or stream the logs to CloudWatch Logs. Enhanced health has the levels OK, Warning, Degraded, Severe, Info, Pending, Unknown and Suspended, and names causes, such as a share of 5xx errors. Suspended means that Beanstalk stopped watching, for example because it can't use its service role. [[e_health]]",
+        "**Beanstalk Cluster** (September 2026) runs the app as containers on an Amazon EKS cluster that Beanstalk creates and runs. It deploys with a rolling update or by making everything new, and it has no health view for each instance."
       ] },
     { id: "domains", group: "hosting", imp: "less", title: "Custom domains and certificates",
       what: "To use your own name, a DNS record must point to CloudFront or API Gateway, and a certificate must cover that name. AWS Certificate Manager (ACM) gives out free certificates and checks that you own the domain. [[m_dns f_cert]]",
@@ -509,7 +488,8 @@
         "The app looks for data by something that isn't a key. Unless there's an index for it, it must scan, which means reading the whole table. That's slow and gets slower as data grows.",
         "**You save and read at once, and the old value comes back.** Reads are \"eventually consistent\" by default, meaning they can lag a little. Ask for a strongly consistent read when it matters. [[d_read]]",
         "**A read from an index can lag too.** An index is a second copy of the data, sorted by another key. A global secondary index can't do strongly consistent reads. A local one can. [[d_read]]",
-        "A batch write saves some items and hands back the rest as `UnprocessedItems`. The app ignores that list and loses data. [[d_batch]]"
+        "A batch write saves some items and hands back the rest as `UnprocessedItems`. The app ignores that list and loses data. [[d_batch]]",
+        "Thinking that rows are missing when a Query returns too few. One Query or Scan call returns at most 1 MB, so the code probably reads only the first page. [[d_page]]"
       ],
       checks: ["Is the code calling GetItem and Query, or Scan?", "Does the app read `UnprocessedItems` and send them again? [[d_batch]]"],
       q: "A user saves their profile, the page reloads, and the old name shows. It's right a second later. Why?",
@@ -528,15 +508,19 @@
         "**The partition key picks the partition,** a slice of the table with its own limits of 3,000 read units and 1,000 write units a second. [[d_key]]",
         "**A sort key keeps related items together** in order, so one Query can read a range, such as one customer's orders by date. [[ddb_nosql]]",
         "**A Scan reads every item** and filters afterwards, so it gets slower and costs more as the table grows. [[d_scan]]",
-        "**An index is a second copy** sorted by another key. A global one is updated in the background, so it can be a moment behind the table. [[d_read]]"
+        "**An index is a second copy** sorted by another key. A global one is updated in the background, so it can be a moment behind the table. [[d_read]]",
+        "One item can hold at most 400 KB. Keep large objects in S3, and store a pointer to them."
       ],
       next: [
         { q: "Query or Scan?", a: "Query reads one partition key, so it's fast. Scan reads the whole table and gets slower as it grows. [[ddb_nosql d_scan]]" },
         { q: "You need to search by email, but the key is the user ID. What do you do?",
-          a: "Add a global secondary index with the email as its key. It's a copy that is a moment behind. [[d_read]]" }
-      ] },
+          a: "Add a global secondary index with the email as its key. It's a copy that is a moment behind. [[d_read]]" },
+        { q: "What is the difference between a global and a local secondary index?", a: "A global one (GSI) can have any key and can be added at any time, but its reads are only eventually consistent. A local one (LSI) has the same partition key as the table, must be made together with the table, and can give strongly consistent reads. With a local one, all items that share one partition key value are limited to 10 GB. [[aws-secondaryindexes]]" }
+      ],
+      s: "youtube-watch-2" },
     { id: "ddb-throttle", group: "data", imp: "more", title: "DynamoDB throttling and hot keys",
       terms: ["ddb-partition", "partition-key", "hot-partition", "throttling", "wcu", "gsi-back-pressure"],
+      s: "youtube-watch",
       what: "DynamoDB refuses requests above the table's capacity or above what one partition, a slice of the table, can take. Each partition handles up to 3,000 read units and 1,000 write units per second, so one very busy key can be throttled while the table looks quiet. [[d_key]]",
       why: "Throttling is a common DynamoDB case, and the surprise is that the table can look quiet while one key is overloaded. Customers often ask for more capacity when the real fix is a better key.",
       breaks: [
@@ -547,7 +531,8 @@
       checks: [
         "The error says `ProvisionedThroughputExceededException` or `ThrottlingException`, and gives a reason. `KeyRangeThroughputExceeded` in the reason means that one partition is too busy, often because of a hot key. [[d_throttle]]",
         "CloudWatch: ReadThrottleEvents and WriteThrottleEvents, for the table and for each index.",
-        "Contributor Insights lists the most throttled keys. To see the busiest keys too, choose the mode for accessed and throttled keys. [[d_ci]]"
+        "Contributor Insights lists the most throttled keys. To see the busiest keys too, choose the mode for accessed and throttled keys. [[d_ci]]",
+        "A throttling reason that starts with `Index` points to a global secondary index, not to the table itself. [[d_throttle d_gsi]]"
       ],
       q: "DynamoDB throttles writes, but the table uses only 20% of its capacity. How is that possible?",
       a: "The table's total can look fine while one slice of it is overloaded. DynamoDB splits a table into partitions, and each one has its own limit. If most writes use the same partition key, they all land in one place. I'd read the throttling reason in the error. Then I'd turn on Contributor Insights, which lists the keys that are throttled most. If one key stands out, that's the answer. I'd also check the indexes, because a slow index can hold back writes to the main table. Raising the capacity doesn't help much with a hot key. The fix is to spread the writes, for example by adding a suffix to the key, or by collecting updates and writing less often.",
@@ -565,52 +550,21 @@
         "**Each partition has a ceiling** of 3,000 read units and 1,000 write units a second, however much the table has in total. [[d_key]]",
         "**Unused capacity is saved for bursts,** up to 5 minutes' worth, so a spike can succeed for a while before throttling starts. [[d_burst]]",
         "**Adaptive capacity helps busy partitions** by giving them more of the table's capacity, and it can move a very busy item to a partition of its own. It still can't go past one partition's ceiling. [[d_burst]]",
-        "**A throttled request fails with an error,** and the SDK retries it after a wait. If the retries run out, the app sees the error. [[d_throttle k_retry]]"
+        "**A throttled request fails with an error,** and the SDK retries it after a wait. So a few throttles are normal, but a steady stream isn't: when the retries run out, the app sees the error. [[d_throttle k_retry]]",
+        "The price of a suffix: with ten of them, reading a full day takes ten queries, so agree on it with the customer first. In the long run, a key that already varies, such as the device or the customer, is better. [[d_shard]]",
+        "Sizes round up for each item. A strongly consistent read of 6 KB costs 2 read units, not 1.5, and a write of 3.5 KB costs 4 write units. [[aws-provisioned-capacity-mode]]",
+        "**The reason names the limit.** `TableWriteKeyRangeThroughputExceeded` is one busy key range. `TableWriteProvisionedThroughputExceeded` is the capacity that you set for the table. `TableWriteMaxOnDemandThroughputExceeded` is a maximum that you set for an on-demand table, and `TableWriteAccountLimitExceeded` is the account's limit. [[d_throttle]]",
+        "**On-demand can throttle too.** It takes up to double the previous peak at once. If traffic grows past double within 30 minutes, it can throttle. [[d_ondemand]]",
+        "**An index on a field with few values,** such as a status, is a classic hot key, and it holds back the writes to the table. This is called back pressure. [[d_gsi]]"
       ],
       next: [
         { q: "How do you spread one very popular key?",
           a: "If it's written a lot, add a suffix, such as `product#1` to `product#10`, write to one at random, and read all ten. If it's read a lot, put a cache such as DAX in front. [[d_shard d_dax]]" },
         { q: "Would on-demand mode have saved them?",
-          a: "Partly. It grows with traffic, but one hot key still has its own limit. [[d_ondemand d_key]]" }
-      ] },
-    { id: "rds-conn", group: "data", imp: "more", title: "RDS: when the app can't connect",
-      terms: ["rds", "max-connections", "connection-pool", "connection-leak", "rds-proxy", "security-group"],
-      what: "RDS runs databases like Postgres and MySQL for you. An app usually fails to connect for one of two reasons: the network blocks it, or the database has no free connections left. [[r_trouble r_limits]]",
-      why: "RDS is in the job posting's list of services, and \"the app can't connect\" is a common case. The exact error text sorts it into network, credentials or connection limits in one step.",
-      table: { head: ["What you see", "What it means"],
-        rows: [
-          ["Timeout", "The security group, subnet or route blocks it [[r_trouble]]"],
-          ["\"Connection refused\"", "Wrong port, or the database isn't running"],
-          ["\"Password authentication failed\"", "The network is fine. The user or password is wrong"],
-          ["\"Too many connections\" or \"remaining connection slots are reserved\"", "No free connections. Share them with a pool or RDS Proxy"],
-          ["Errors for a minute or two, then fine", "A failover: the standby took over. The app must reconnect [[r_failover]]"]
-        ] },
-      breaks: [
-        "Each Lambda copy opens its own connection. 500 copies want 500 connections. RDS Proxy shares a smaller set among them. [[l_rds r_proxy]]",
-        "After a failover, the app keeps using the old address it remembered. A failover usually takes 1 to 2 minutes. [[r_failover]]",
-        "One slow query holds connections, so the others wait."
-      ],
-      checks: [
-        "From the app's own network: `nc -zv <endpoint> 5432`. It tells you if the port can be reached. [[r_trouble]]",
-        "CloudWatch: DatabaseConnections, next to the app's own scale.",
-        "In Postgres: `select state, count(*) from pg_stat_activity where state is not null group by state;`"
-      ],
-      q: "The app says \"too many connections\" at peak time. What do you do?",
-      a: "First I'd look at who holds the connections. In Postgres I'd check `pg_stat_activity`, which shows each connection and what it's doing. Many idle ones means the app opens them and doesn't give them back. Many busy ones means slow queries. To get people working, I might restart the part of the app that leaks, or limit how many copies of the app run. I'd be careful with raising the maximum, because each connection uses memory on the database. The lasting fix is a connection pool, a small set of connections that the app shares. With Lambda, each copy has its own, so a pool inside the function doesn't help much. There I'd put RDS Proxy in between.",
-      basis: "know",
-      short: "First I'd look at who holds the connections, in `pg_stat_activity` on Postgres. Many idle ones mean the app doesn't give them back. Many busy ones mean slow queries. To get people working, I'd restart the part that leaks or run fewer copies of the app. Raising the maximum costs memory on the database. The lasting fix is a connection pool, or RDS Proxy for Lambda, where each copy opens its own connection.",
-      points: [
-        "See who holds the connections in `pg_stat_activity`.",
-        "Many idle ones suggest a leak. Many busy ones, slow queries.",
-        "For now, restart the leaking part or limit the app's copies.",
-        "Be careful raising the maximum: each connection uses memory.",
-        "Share connections with a pool, or RDS Proxy for Lambda."
-      ],
-      next: [
-        { q: "What's a normal way for a connection to leak?",
-          a: "The code opens one, an error happens, and the line that gives it back is never reached. In Python, close it in `finally`, or take it from a pool with `with`. [[pg_with]]" },
-        { q: "RDS Proxy is on, and connections still pile up. Why?",
-          a: "Some sessions get pinned: they use settings that tie them to one connection, so the proxy can't share it. [[r_proxy]]" }
+          a: "Partly. It grows with traffic, but one hot key still has its own limit. [[d_ondemand d_key]]" },
+        { q: "The app gets `ConditionalCheckFailedException`. Is DynamoDB broken?", a: "No. The write had a condition, the condition was false, and DynamoDB refused it on purpose. `attribute_not_exists` on the key creates an item only if it isn't there yet, which stops a duplicate order. With optimistic locking, a version number stops two writers from overwriting each other: the update says \"only if the version is still 3\". If that fails, read the item again and retry. With `ReturnValuesOnConditionCheckFailure` set to `ALL_OLD`, the error brings the current item. This lock doesn't protect across the Regions of a global table. [[d_err]]" },
+        { q: "`TransactWriteItems` fails with `TransactionCanceledException`. How do you read it?", a: "Read `CancellationReasons`. It has one entry for each action, in the order of the request, and `None` means that this action had no problem. A transaction is all or nothing, so nothing was written. Limits: up to 100 actions and 4 MB, and each item costs two reads or writes." },
+        { q: "The client timed out and sent the transaction again. Is it applied twice?", a: "Not if both calls have the same `ClientRequestToken`. For 10 minutes, a repeat with the same token counts as the same request." }
       ] },
     { id: "sqs", group: "data", imp: "more", title: "SQS: queues between parts of an app",
       terms: ["sqs-queue", "visibility-timeout", "dlq", "at-least-once", "idempotent"],
@@ -642,11 +596,11 @@
         "**A worker receives it,** and SQS hides it from other workers for the visibility timeout. The message stays in the queue. [[q_vis]]",
         "**The worker deletes it when the work is done.** If the timeout ends first, the message shows up again for another try. A slow job can extend its own timeout with `ChangeMessageVisibility`, up to 12 hours from the first receive. [[q_vis]]",
         "**Each receive is counted.** After more receives than the `maxReceiveCount` in the queue's redrive policy, SQS moves the message to the dead-letter queue. [[q_dlq]]",
-        "**From there, you look and replay.** Find what the failed messages share, fix the worker, then move them back to the source queue with a redrive. [[q_dlq]]"
+        "**From there, you look and replay.** Find what the failed messages share, fix the worker, then move them back to the source queue with a redrive. [[q_dlq]]",
+        "**A whole batch can come back.** If a Lambda function fails on one message, every message of the batch is handled again, unless it returns only the IDs of the failed ones (`ReportBatchItemFailures`). [[l_sqs]]"
       ],
       next: [
-        { q: "How do you make a worker safe to run twice?",
-          a: "Give each message a business ID, such as the order number. Save the ID with the result, and skip it if it's already there." },
+        { q: "How do you make a worker safe to run twice?", a: "Give each message a business ID, such as the order number, and save it with a conditional write. In DynamoDB, that's the condition `attribute_not_exists`. If the write fails with `ConditionalCheckFailedException`, the order was handled already, so the code skips it. Powertools for AWS Lambda has an idempotency utility that does this for you. [[d_err pt_idem]]" },
         { q: "Standard or FIFO?",
           a: "Standard is faster and may repeat or mix up messages. FIFO keeps the order within a group and removes copies sent within 5 minutes. [[q_std q_fifo]]" },
         { q: "The backlog grows. How do you tell if it's too much work or a stuck worker?",
@@ -841,12 +795,12 @@
       breaks: [
         "**Works on the laptop, fails on the server.** The laptop has a developer's keys. The server uses a role with fewer rights.",
         "**Old keys win.** An environment variable from last year is found first, and the role you just fixed is never used. [[k_creds]]",
-        "**Wrong Region.** The error says \"not found\" for a table or queue that you can see in the console. You're looking in two different Regions.",
+        "**Wrong Region.** The error says \"not found\" for a table or queue that you can see in the console. You're looking in two different Regions or accounts. DynamoDB gives the same error, `ResourceNotFoundException`, for a table that is still being created. [[d_err]]",
         "**`ExpiredToken`.** Temporary credentials ran out, and the app kept a copy instead of letting the SDK renew them.",
         "**Wrong clock.** Requests are signed with the time. If the clock is off, AWS refuses them. [[k_cli]]"
       ],
       checks: [
-        "`aws sts get-caller-identity` shows who you really are. Run it in the place that fails. [[i_whoami]]",
+        "`aws sts get-caller-identity` shows who you really are, and it needs no permissions. Run it in the place that fails. [[i_whoami]]",
         "`aws configure list` shows which keys and which Region are used, and where they came from."
       ],
       q: "The same code reads from S3 on the developer's laptop and gets AccessDenied on the server. Why?",
@@ -923,6 +877,10 @@
           ["\"with an explicit deny in...\"", "Something forbids it", "Find that policy. Adding an allow won't help"],
           ["\"because no permissions boundary allows\"", "A ceiling set on the role", "Ask whoever owns the boundary"]
         ] },
+      more: [
+        "**Listing and reading are two permissions.** `s3:ListBucket` is for the bucket, and `s3:GetObject` is for the files in it. So a program can list a bucket and still get a 403 for each file. With a KMS key, reading also needs `kms:Decrypt`, and writing needs `kms:GenerateDataKey`. [[s_403]]",
+        "**A bucket's policy can also deny on a condition,** for example when the upload isn't encrypted the way it wants, or when the request doesn't come through the company's VPC endpoint."
+      ],
       breaks: [
         "Reading works and writing doesn't. The policy probably covers `GetObject` but not `PutObject`. A deny rule or the encryption key can look the same. [[s_403]]",
         "The policy names the bucket but not the files in it. Files need `arn:aws:s3:::my-bucket/*`.",
@@ -948,7 +906,10 @@
         { q: "The role allows it and there's no deny in the role. What else can say no?",
           a: "The bucket's or key's own policy, a permissions boundary, a session policy, a VPC endpoint policy, or a rule for the whole organization. [[i_denied]]" },
         { q: "How do you give access without giving too much?",
-          a: "Start from the exact action and resource in the error message. Allow that, test it, and stop there." }
+          a: "Start from the exact action and resource in the error message. Allow that, test it, and stop there." },
+        { q: "An app in account A must read files from a bucket in account B, and it gets a 403. What has to be true?", a: "Both sides must say yes. In account B, the bucket's policy allows account A's role, by its ARN, to call `s3:GetObject` on the files. In account A, the role's own policy allows the same. If a KMS key encrypts the files, the key's policy must let the role use the key, and the role needs `kms:Decrypt`. And the bucket's owner must own the files, which the setting Bucket owner enforced, the default for new buckets, makes sure of. [[i_denied s_403]]" },
+        { q: "How do you prove which side is missing?", a: "In account A, run `aws sts get-caller-identity`, then read one file with `aws s3api get-object`. When the message names the kind of policy, it tells you the side: an identity-based policy is account A, a resource-based policy is account B. [[i_denied]]" },
+        { q: "Account A wrote files into account B's bucket, and now account B can't read them. Why?", a: "With access control lists turned on, the account that writes a file can own it. Bucket owner enforced turns the lists off. Then the bucket's owner owns every file, also the ones that are already there." }
       ] },
     { id: "cw-logs", group: "watch", imp: "more", title: "CloudWatch Logs: finding the one line that matters",
       terms: ["cloudwatch", "logs-insights", "request-id", "access-log", "utc"],
@@ -1128,18 +1089,27 @@
             "App Runner is the easy way to run a container",
             "It's closed to new customers. AWS suggests ECS Express Mode [[nw_apprun nw_apprel]]",
             "April"
-          ]
+          ],
+          ["A private hosted zone always hides the public records of the same name", "That is still the default. An advanced hosted zone can ask public DNS next", "November"],
+          ["Two networks with the same range can't talk through a transit gateway", "They can, with its 1:1 NAT, which gives each network a second range", "October"],
+          ["A NAT gateway lives in one zone", "There is also a regional one for all zones", "November 2025"],
+          ["Direct Connect takes 100 routes from the office", "100 is only the default. You can raise it to 1,000", "August"],
+          ["Client VPN needs a VPC", "It can also be linked to a transit gateway", "April"]
         ] },
+      more: [
+        "**If you are not sure, say so,** and promise a time when you come back. A wrong \"that is not possible\" can send a customer into weeks of extra work."
+      ],
       breaks: [
         "**You quote an old limit from memory.** The customer builds a workaround that nobody needs any more.",
         "**The limit was raised, but it still fails.** Many new limits must be switched on first, such as the topic's size or the log delivery.",
-        "**A template or an old library still has the old value.** The service could do more, but the setting says no."
+        "**A template or an old library still has the old value.** The service could do more, but the setting says no.",
+        "**You recommend something new that isn't in the customer's Region yet.** Check the Region first."
       ],
       checks: [
         "Open the quota page of the service before you tell a customer a number.",
-        "AWS lists every change by date. Filter it by service. [[nw_feed]]",
+        "AWS lists every change by date at `aws.amazon.com/new`. Filter it by service. [[nw_feed]]",
         "Ask what the customer set, not only what the service allows.",
-        "Changes to networks, such as load balancers and private endpoints, are in the topic \"Older notes that are out of date\"."
+        "The page \"Document history\" of an AWS service shows what changed, and when."
       ],
       q: "How do you keep up with changes in AWS?",
       a: "I don't try to remember every change. I do two things. I look at AWS's list of new features, and I read only the lines about the services I work with. [Open the list once before the interview, so that this is true.] And before I give someone a limit, I open the documentation. That habit matters, because the numbers move. Most material still says that a Lambda function can run for 15 minutes. Since November it's 30. When something new looks useful, I test it before I trust it. I run it next to the old way on the same cases, and compare speed, cost and answers. I'd do the same with a new AWS feature: one small test, on a real case, and then a recommendation.",
@@ -1158,7 +1128,9 @@
         { q: "A customer still validates certificates by email. What do you tell them?",
           a: "Switch to DNS soon. AWS plans to stop issuing ACM certificates that way on March 31, 2027, and to stop renewing them on September 30, 2027. [[nw_acm]]" },
         { q: "The interviewer says 15 minutes, and you know it's 30. What do you do?",
-          a: "I'd stay friendly and give the date: \"It was 15 until November 2026. The documentation says 30 now.\" Then I'd go on with the question." }
+          a: "I'd stay friendly and give the date: \"It was 15 until November 2026. The documentation says 30 now.\" Then I'd go on with the question." },
+        { q: "A customer says: \"Route 53 cannot check a private address, so we cannot have failover inside our VPC.\" You remember it the same way. What do you do?", a: "I don't answer from memory, even if I agree. I open the current AWS page and look at its date or its document history. Here we would both be wrong: since November 2026 there is a private kind of health check that runs from inside the VPC. I tell the customer that it was true and has changed, send the link, and say what they need: a source for the checks in their VPC, and security groups that let it reach the server. The older way is a health check that follows a CloudWatch alarm. [[nw_r53]]" },
+        { q: "Why must the renewal of a public ACM certificate now work without a person?", a: "Public certificates are valid for 198 days now, not 395, so renewals come about twice as often. One manual step that fails leaves an expired certificate. [[nw_acm198 acm_renew]]" }
       ] },
     { id: "trail", group: "watch", imp: "less", title: "What changed? CloudTrail, AWS Health and quotas",
       what: "CloudTrail lists who changed what in the account, and AWS Health tells you if AWS itself has a problem that affects you. Service Quotas shows the limits on your account. [[o_trail o_health o_quotas]]",

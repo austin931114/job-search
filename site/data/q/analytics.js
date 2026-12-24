@@ -720,40 +720,6 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ]
   },
   {
-    "id": "an-32",
-    "t": "analytics",
-    "topics": [
-      "analytics"
-    ],
-    "roles": [
-      "support"
-    ],
-    "imp": {
-      "support": "more"
-    },
-    "q": "A Kinesis stream has 20 shards and uses 7% of its total write capacity, but writers still get `ProvisionedThroughputExceededException`. Most records use the same partition key. What is happening?",
-    "o": [
-      "That key sends its records to one shard, and that shard is over its limit",
-      "The stream has too few shards for the total amount of data",
-      "The consumers read too slowly, so the shards have filled up",
-      "The retention period is too short, so writes are blocked"
-    ],
-    "a": [
-      0
-    ],
-    "e": "A hash of the partition key picks the shard, so equal keys always go to the same one. A shard accepts 1 MB or 1,000 records per second (as of December 2026). Use a key with many different values, or add a suffix to the busy key if order across those records does not matter. On-demand mode does not solve this either if a single key goes over the limit of one shard.",
-    "w": [
-      "",
-      "The stream uses only 7% of its total. Adding shards does not divide one key.",
-      "A slow consumer raises the iterator age. It does not cause write throttling.",
-      "Retention decides how long records are kept. It does not limit writes."
-    ],
-    "s": "https://docs.aws.amazon.com/streams/latest/dev/key-concepts.html#partition-key",
-    "from": [
-      "support-interview:an-32"
-    ]
-  },
-  {
     "id": "an-33",
     "t": "analytics",
     "topics": [

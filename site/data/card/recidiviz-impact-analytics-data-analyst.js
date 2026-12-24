@@ -17,8 +17,7 @@ window.CARD["recidiviz-impact-analytics-data-analyst"] = {
  "first": [
   "sql",
   "code-data",
-  "time-to-event",
-  "stats"
+  "stats-basics"
  ],
  "short": [
   "Recidiviz's own order, which it says varies by role (candidates get some or all of the stages): a 30-minute intro call with people operations; a technical stage (a 45-minute technical interview, or a take-home project with a follow-up interview); then 3 to 4 video experience interviews, with a decision within a few days after each stage (as of 2026-12-23). For this job the form says the technical part is live coding in SQL and Python with pandas, so it comes after the intro call, not first (as of 2026-12-23).",
@@ -100,14 +99,7 @@ window.CARD["recidiviz-impact-analytics-data-analyst"] = {
     "stats",
     "stats-basics"
    ],
-   "why": "experimental rollouts, difference in differences and parallel trends."
-  },
-  {
-   "tier": "more",
-   "ids": [
-    "time-to-event"
-   ],
-   "why": "the share of a release year that returned within 12 months, people still being followed, and rollouts that reached states at different times."
+   "why": "experimental rollouts, difference in differences and parallel trends; the share of a release year that returned within 12 months, people still being followed, and rollouts that reached states at different times."
   },
   {
    "tier": "more",
@@ -181,7 +173,7 @@ window.CARD["recidiviz-impact-analytics-data-analyst"] = {
     "dash",
     "limit",
     "questions",
-    "offer"
+    "hire-pay"
    ],
    "why": "(fixed pay)."
   },

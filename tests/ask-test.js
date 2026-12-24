@@ -87,8 +87,8 @@ const refs = [...new Set(named.map(A.moved))], jobs = W.StudyMap.jobs().map((j) 
   check('every question has a short answer', !bad.short.length, some(bad.short));
   const kind = (ref) => (A.q(ref, null) || {}).shortKind;
   check('short answers: ' + kinds.frame + ' with blanks to fill in, ' + kinds.sample + ' samples, ' + kinds.answer + ' to say as they are', kinds.frame + kinds.sample + kinds.answer === refs.length && kinds.frame > 40 && kinds.sample > 100 && kinds.answer > 500, JSON.stringify(kinds));
-  check('hire#intro has blanks, also without a mark in the data', ['hire#intro', 'ana-hiring', 'dcc-interview', 'dct-hire', 'it-hire', 'support#p-why'].every((r) => kind(r) === 'frame'), ['hire#intro', 'ana-hiring', 'dcc-interview', 'dct-hire', 'it-hire', 'support#p-why'].map((r) => r + ' ' + kind(r)).join());
-  check('se#demo and linux#boot are samples, network#dns is an answer', kind('se#demo') === 'sample' && kind('linux#boot') === 'sample' && kind('network#dns') === 'answer' && kind('dai-py') === 'answer');
+  check('hire#intro has blanks, also without a mark in the data', ['hire#intro', 'dcc-interview', 'dct-hire', 'it-hire', 'support#p-why'].every((r) => kind(r) === 'frame'), ['hire#intro', 'dcc-interview', 'dct-hire', 'it-hire', 'support#p-why'].map((r) => r + ' ' + kind(r)).join());
+  check('se#demo is a sample, linux#boot and network#dns are answers', kind('se#demo') === 'sample' && kind('linux#boot') === 'answer' && kind('network#dns') === 'answer' && kind('dai-py') === 'answer');
   check('no short answer is longer than a minute', !bad.long.length, some(bad.long));
   check('every question has 3 to 5 key points', !bad.points.length, some(bad.points));
   check('every question says how often it was asked', !bad.freq.length, some(bad.freq));
@@ -221,16 +221,20 @@ const refs = [...new Set(named.map(A.moved))], jobs = W.StudyMap.jobs().map((j) 
       const t = A.topicOf(x.ref), before = first[t];
       // In a topic: most reported first. Between topics: a question never waits for a topic that has fewer reports in all
       // its questions. 50 reports on other rounds count as one.
-      if (before && (n[x.ref] || 0) > (n[before] || 0) && n[x.ref] > 1) order.push(id + ' ' + before + ' before ' + x.ref);
+      if (before && (all[x.ref] || 0) > (all[before] || 0) && n[x.ref] > 1) order.push(id + ' ' + before + ' before ' + x.ref);
       if (!before && !about(x.ref) && n[x.ref]) l.slice(0, i).forEach((y) => { if (!about(y.ref) && total[A.topicOf(y.ref)] < n[x.ref]) order.push(id + ' ' + y.ref + ' before ' + x.ref); });
       first[t] = x.ref;
     });
+    const asked = new Set();
     p.sets.forEach((s, i) => {
       const c = {}, says = ' ' + s.title.toLowerCase().replace(/,/g, '') + ' ', w = s.title.split(' ').length;
       s.refs.forEach((r) => { const t = A.topicOf(r); c[t] = (c[t] || 0) + 1; if (Math.abs(i - Math.floor(place[r] / 5)) > 3) far.push(id + ' ' + r); });
-      // In the first 6 sets, the other questions of a topic wait when there is something else to ask.
-      if (i < 6 && kind !== 'test' && Object.keys(c).some((t) => c[t] > (/^(stories|lp)$/.test(t) ? 3 : 2))) five.push(id + ' set ' + s.num);
-      if (w < 2 || w > 6 || !/^([A-Z]|dbt )/.test(s.title) || /[\u2013\u2014+]/.test(s.title)) title.push(id + ' ' + s.num + ' ' + s.title);
+      // In the first 6 sets, the other questions of a topic wait when there is something else to ask: a question of the list that is in no
+      // set yet, at most one set away, and of a topic that has room in this set.
+      const most = (t) => (/^(stories|lp)$/.test(t) ? 3 : 2);
+      s.refs.forEach((r) => { asked.add(r); });
+      if (i < 6 && kind !== 'test' && Object.keys(c).some((t) => c[t] > most(t)) && l.slice(0, (i + 2) * 5).some((x) => !asked.has(x.ref) && (c[A.topicOf(x.ref)] || 0) < most(A.topicOf(x.ref)))) five.push(id + ' set ' + s.num);
+      if (w < 2 || w > 6 || !/^([A-Z]|dbt\b)/.test(s.title) || /[\u2013\u2014+]/.test(s.title)) title.push(id + ' ' + s.num + ' ' + s.title);
       if (s.refs.filter((r) => says.includes(' ' + A.shortName(A.topicOf(r)).toLowerCase() + ' ') || says.includes(' ' + A.areaName(area(r)).toLowerCase() + ' ')).length * 2 <= s.refs.length) title.push(id + ' ' + s.num + ' names something else: ' + s.title);
       many[s.title] = (many[s.title] || 0) + 1;
     });

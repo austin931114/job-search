@@ -16,7 +16,7 @@ window.CARD["pointclickcare-database-analyst-data-operations"] = {
  "risk": "two required screening questions ask your years writing SQL in Microsoft SQL Server (less than 3, or 3+) and whether you have changed live production data with SQL scripts; your CV names SQL Server at one employer, and the core of the job (transaction-safe production data fixes) is not described in your CV, so a SQL test will decide it (as of 2026-12-23).",
  "first": [
   "sql",
-  "db-release",
+  "db-change",
   "db-locks",
   "quality"
  ],
@@ -97,16 +97,9 @@ window.CARD["pointclickcare-database-analyst-data-operations"] = {
   {
    "tier": "more",
    "ids": [
-    "db-release"
-   ],
-   "why": "SQL Server fix scripts that roll back on error, keep backup and audit rows, and run in batches."
-  },
-  {
-   "tier": "more",
-   "ids": [
     "db-change"
    ],
-   "why": "large changes and batches."
+   "why": "SQL Server fix scripts that roll back on error, keep backup and audit rows, and run in batches, and large changes."
   },
   {
    "tier": "more",
@@ -134,7 +127,7 @@ window.CARD["pointclickcare-database-analyst-data-operations"] = {
    "tier": "more",
    "ids": [
     "code-read",
-    "aidata"
+    "ai-tools"
    ],
    "why": "scripts from teammates, Git or AI tools."
   },
@@ -142,7 +135,7 @@ window.CARD["pointclickcare-database-analyst-data-operations"] = {
    "tier": "more",
    "ids": [
     "explain",
-    "advise",
+    "angry",
     "reply"
    ],
    "why": "the consultant role, notes, due dates and updates."
@@ -216,7 +209,7 @@ window.CARD["pointclickcare-database-analyst-data-operations"] = {
   {
    "tier": "less",
    "ids": [
-    "onboarding"
+    "tam-account"
    ],
    "why": "imports for new customers."
   },

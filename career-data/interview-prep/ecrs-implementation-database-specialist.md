@@ -9,7 +9,7 @@
 **Audiences covered:** recruiter-screen, hiring-manager, panel-mixed (a final with a senior leader)
 **Evidence strength:** Weak: two or three Glassdoor reports, all read as search summaries and none for an implementation or database role; the only recent one is a 2025 customer care report, since the 2015 and 2011 reports may be one review of a 2011 interview; the rest comes from the posting.
 **Process in one line:** from other ECRS jobs only: an HR or phone screen, a department interview with a director or manager (with job shadowing in 2025), a lunch interview only in a 2011 report, then a final with the CEO in 2025; about 4 to 6 weeks to an offer; no test reported [candidate reports only].
-**Study first:** [Excel](../../site/subject.html?id=excel), [Data quality](../../site/subject.html?id=quality), [Retail item data, EDI and sell-through](../../site/subject.html?id=ind-retail)
+**Study first:** [Excel](../../site/subject.html?id=excel), [Data quality and event tracking](../../site/subject.html?id=quality), [Retail item data, EDI and sell-through](../../site/subject.html?id=ind-retail)
 **Biggest risk:** With 255 applicants by 2026-12-23 and no retail or point-of-sale work on the CV, a vague answer on item data loses: bring a step-by-step plan for cleaning a supplier file, learn the item data terms in the Missing list, and ask for the pay range in the first call.
 
 ## The 15-minute version (More important)
@@ -103,28 +103,27 @@ Study sheet for the job family: [Implementation, technical account and customer 
 
 In order of importance:
 - More important: [Excel](../../site/subject.html?id=excel) `excel`: advanced Excel is required, and an Excel task is the likeliest test.
-- More important: [Data quality](../../site/subject.html?id=quality) `quality`: evaluating supplier data, and checking that an import is complete and its totals right.
+- More important: [Data quality and event tracking](../../site/subject.html?id=quality) `quality`: evaluating supplier data, and checking that an import is complete and its totals right.
 - More important: [Retail item data, EDI and sell-through](../../site/subject.html?id=ind-retail) `ind-retail`: the data this job loads: barcodes, store and supplier item codes, packs, prices and price batches, and supplier EDI.
 - More important: [CRM data: duplicates, clean records and safe bulk changes](../../site/subject.html?id=crm-data) `crm-data`: manipulating and importing customer data, which the posting names: duplicates, bad data at entry, bulk changes with a backup and a dry run.
 - More important: [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile`: when the supplier's item count and the customer's do not match.
-- More important: [Onboarding and customer success](../../site/subject.html?id=onboarding) `onboarding`: bringing a new store and its suppliers to go-live.
+- More important: [Keeping a customer: onboarding, accounts at risk, renewals](../../site/subject.html?id=tam-account) `tam-account`: bringing a new store and its suppliers to go-live.
 - More important: [Implementation delivery: test, go live, hand over](../../site/subject.html?id=pm-implement) `pm-implement`: customer implementation and supplier onboarding are the posting's core duties; this covers go or no-go, hand-over and an onboarding plan, though the posting does not name UAT or hypercare.
-- More important: [First reply, updates and handover](../../site/subject.html?id=reply) `reply`: the email updates and data requests the job sends every day.
-- More important: [Stakeholders and status reports](../../site/subject.html?id=pm-people) `pm-people`: regular status updates to project managers.
+- More important: [Write to a customer: first reply, updates, handover](../../site/subject.html?id=reply) `reply`: the email updates and data requests the job sends every day.
+- More important: [Stakeholders, priorities and status reports](../../site/subject.html?id=pm-people) `pm-people`: regular status updates to project managers.
 - More important: [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api`: data set management via API is required.
 - More important: [Connect two systems](../../site/subject.html?id=design-connect) `design-connect`: supplier connections to the Universal Product Database, which the posting names; its text touches file exchange.
-- More important: [Moves, upgrades and table changes](../../site/subject.html?id=db-change) `db-change`: importing a customer's data to create its CATAPULT database, which the posting names, with a way back.
+- More important: [Database changes: fixes, table changes, releases, upgrades and moves](../../site/subject.html?id=db-change) `db-change`: importing a customer's data to create its CATAPULT database, which the posting names, with a way back.
 - More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: the honest answer about CATAPULT and point-of-sale systems, which you have not used.
 - More important: [Angry customers, and saying no](../../site/subject.html?id=angry) `angry`: de-escalation is one of the two topics the only recent ECRS report names (2025, for a customer care job; which round asked it is not shown; [11]) [candidate reports only], and this job keeps customers informed by phone when their data is late ([1]).
-- Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: expect "why this role", since the evaluation calls it below your level.
-- Less important: [Why this job, and why them?](../../site/subject.html?id=why) `why`: why ECRS, for the final.
+- Less important: [Why this job, why them, and why you?](../../site/subject.html?id=why) `why`: expect "why this role", since the evaluation calls it below your level; why ECRS, for the final.
 - Less important: [B2B SaaS: seats, usage and outcome prices](../../site/subject.html?id=ind-saas) `ind-saas`: it lists ECRS among software vendors for one industry, whose edge is deep knowledge of that industry's rules, which helps for why ECRS; its pricing and contract parts are far from the posting's data work, and there are no reports either way.
 - Less important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`: reading a messy product file, joining it to another and counting it, if Python is allowed; the posting names Excel and APIs, not code.
 - Less important: [SQL](../../site/subject.html?id=sql) `sql`: in case the role writes SQL; ask.
 - Less important: [Related jobs: architect, implementation, integration, delivery](../../site/subject.html?id=rounds-similar) `rounds-similar`: what implementation interviews ask at other employers.
 - Less important: [Online tests](../../site/subject.html?id=tests) `tests`: if the recruiter names an Excel or data test.
 - Less important: [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay`: pay is not posted and may be low, so ask for the range first.
-- Less important: [Thank-you notes and follow-up](../../site/subject.html?id=hire-follow) `hire-follow`: the short recap after each round, with 190 applicants in the first day and 255 by the second.
+- Less important: [Your questions at the end, and the follow-up](../../site/subject.html?id=questions) `questions`: the short recap after each round, with 190 applicants in the first day and 255 by the second.
 
 Missing from the site: none.
 

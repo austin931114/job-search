@@ -9,11 +9,11 @@
     { id: "ready", title: "Before the big day, and AI" }
   ];
   G.topics = (G.topics || []).concat([
-    { id: "inc-lead", group: "lead", imp: "more", title: "Lead an incident: the first 15 minutes", terms: ["incident-lead", "mitigation", "blast-radius", "health-dashboard"],
+    { id: "inc-lead", group: "lead", imp: "more", title: "Lead an incident: the first 15 minutes", terms: ["incident-lead", "mitigation", "blast-radius", "health-dashboard", "incident", "rollback"],
       why: "More important: a Bloomberg reliability interview in 2025 went from a site that's down after a deploy to whom you tell and whom you bring in. [[r_qsre]] An undated question list for AWS cloud support asks how you respond when production is down, and the Support Engineer II posting has the engineer lead critical incidents.",
       what: "In an incident, the first job is to stop the harm, and finding the cause comes second. One person leads: they decide, hand out tasks and keep everyone informed.",
-      short: "I'd say who I am and that I lead the technical part, and ask for one person who speaks for the business. Then three questions: what can't customers do, since when, and what changed just before? If something changed, I'd ask for a rollback now, while we keep looking. I'd give each check to one person with a time to report back, and update the customer at a fixed time, even without news.",
-      points: ["Take the lead out loud, and ask one person to speak for the business.", "Ask three things: what can't customers do, since when, and what changed.", "If something changed, ask for a rollback now, while you keep looking.", "Give each person one thing to check and a time to report back.", "Update the customer at a fixed time, even without news."],
+      short: "I'd ask for a rollback first, because the release is the likeliest cause and customers are waiting. While that runs, I check what users really see, since when, and if it's all of them. One person does the rollback, one watches the errors, and I tell the customer now, with a time for my next update. If the rollback doesn't help, we look at what else changed. The exact cause can wait.",
+      points: ["Roll back first, while you keep looking.", "Check what users see, since when, and how many.", "Give each person one job and a time to report back.", "Tell the customer now, and say when you'll write next.", "If the release changed the database, ask if a rollback is safe before you start it."],
       table: { head: ["Step", "What happens"],
         rows: [
           ["1", "**Size it.** Who can't do what, since when, and how many?"],
@@ -34,7 +34,8 @@
       checks: [
         "Is it on AWS's side? The public status page shows only public events. The customer's own AWS Health Dashboard also shows events for their account. [[health_dash]]",
         "What still works? The answer narrows the search at once.",
-        "Which number shows the harm, such as failed checkouts per minute? Watch that one, not twenty."
+        "Which number shows the harm, such as failed checkouts per minute? Watch that one, not twenty.",
+        "If you are not sure how serious it is, treat it as the more serious one. Do not discuss the level during the incident. Do that in the review."
       ],
       q: "A customer's checkout is down. Ten people are on the call, all talking. What do you do?",
       a: "First I'd bring order. I'd say who I am and that I'll lead the technical part, and I'd ask one person on their side to speak for the business. Then I'd ask three questions. What can't your customers do? Since when? What changed just before that? If something changed, I'd ask for a rollback now, while we keep looking. Getting checkout back matters more than knowing why it broke. Then I'd split the work. One person checks the database, one checks the API errors, and both report back in ten minutes. I'd write down each step with its time. And the customer gets an update at a fixed time, even if the news is \"we're still looking\". The order is the same for one user and for a million: stop the harm, repair the data, then close the gap.",
@@ -53,39 +54,13 @@
         { q: "Should our alerts have caught this before a user did?",
           a: "Say what alert would have, in one sentence: the error rate on checkout above a limit for five minutes, for example. Add it to the review as an action with an owner. Don't argue about it during the outage." },
         { q: "Two critical incidents at once. You can't be on both calls.",
-          a: "Each one gets its own lead. Hand one over out loud, so that nobody wonders who's in charge. Google's SRE book gives the example of saying that the other person is now the incident commander, and waiting for them to agree. [[sre_mi]] Then keep both customers on the same update times. A ServiceNow account role asked this in 2025. [[r_qtam]]" }
-      ] },
-    { id: "inc-sev", group: "lead", imp: "more", title: "How bad is it? Set the severity", terms: ["case-severity", "sev-business-critical-down", "sev-production-down", "first-response-target"],
-      why: "More important: prep vendors list such questions for Microsoft support (which of several problems first) and IT support (a locked-out clinician against possible data loss, in 5 of one vendor's 134 interviews). Undated ServiceNow reports describe priority 1 and 2 cases. [[r_qtsea]] Of 32 saved support and infrastructure postings, 14 ask you to set priorities or decide what to escalate.",
-      what: "Severity says how much the customer's business is hurt, not how hard the problem is. It decides how fast people respond, so get it right in the first minutes. The table shows AWS's times for a first answer as of December 2026, not times for a fix. [[sup_case]]",
-      short: "The payments come first, because I go by the damage and not by the volume. A failed payment costs money right now and may get worse, while people can still work with a slow report. I'd ask the payments customer since when and how many fail, and write to the angry one right away with a time that I keep. If I can't do both well, I'd ask a colleague to take one.",
-      points: ["Payments first: go by the damage, not by the volume.", "Say why: a failed payment costs money now, and it may get worse.", "Ask two quick questions: since when, and how many fail?", "Give the angry customer a time right away, and keep it.", "If you can't do both well, ask a colleague to take one."],
-      table: { head: ["Severity", "What it means", "First answer within"],
-        rows: [
-          [
-            "Business-critical system down",
-            "The business is at risk",
-            "5 minutes on Unified Operations, 15 on Enterprise Support, 30 on Business Support+"
-          ],
-          ["Production system down", "Important functions are gone", "1 hour"],
-          ["Production system impaired", "Important functions are slow or limited", "4 hours"],
-          ["System impaired", "Something less important is wrong", "12 hours"],
-          ["General guidance", "A question", "24 hours"]
-        ] },
-      breaks: [
-        "Everything is called critical, and then nothing is.",
-        "The loud customer goes first, and the quiet one who is losing money waits.",
-        "Nobody changes the severity when the facts change."
-      ],
-      checks: ["Four questions: Is money or safety at risk? How many users? Is there a way around it? Is it getting worse?"],
-      q: "Two customers call at the same time. One is very angry about a slow report page. The other says calmly that some payments fail. Who comes first?",
-      a: "The payments come first. I'd go by the damage, not by the volume. A slow report is annoying, but people can still work. A failed payment costs money right now, and it may get worse. If I can't do both well, I'd ask a colleague to take one. That's better than doing both badly. But \"first\" doesn't mean that I ignore the other one. I'd ask the payments customer two quick questions: since when, and how many fail? And I'd write to the angry customer right away: \"I saw your message, I know what it means for your team, and I'll look at it at two o'clock.\" Then I'd keep that time.",
-      basis: "know",
-      next: [
-        { q: "The customer insists on the highest severity, and you don't agree. What do you do?",
-          a: "On an AWS case, the customer picks the level. So ask what stops working for their users. If there's real harm, the level is right. If not, explain what it's for, and give them a firm time for the next step. Don't argue about the label while something burns. [[sup_case]]" },
-        { q: "Here are two cases, one priority 1 and one priority 2. Which first, and what does the other one get?",
-          a: "The one with more harm now, which is usually the priority 1: people can't work, or money is lost. The priority 2 still gets a short reply with a time for the next update, and a workaround if you have one. Check the levels again if the facts change. Undated ServiceNow support reports describe questions built on priority 1 and priority 2 cases. [[r_qtsea]]" }
+          a: "Each one gets its own lead. Hand one over out loud, so that nobody wonders who's in charge. Google's SRE book gives the example of saying that the other person is now the incident commander, and waiting for them to agree. [[sre_mi]] Then keep both customers on the same update times. A ServiceNow account role asked this in 2025. [[r_qtam]]" },
+        { q: "What does SEV-1 mean?", a: "The most serious class. The lower the number, the more urgent it is." }, { q: "The release also changed the database, and a rollback isn't safe. What now?", a: "Then I'd turn the new feature off if there's a switch, or ship a small fix forward. I'd ask the person who wrote the change what the old code can still read, before anybody touches the data." }, { q: "Ten people are on the call, all talking. What do you do?", a: "I'd say who I am and that I lead the technical part, and ask for one person who speaks for the business. Then I'd give each check to one person, with a time to report back." }],
+      deep: [
+        "**Four roles in a big outage.** The incident commander leads and decides, and does not fix anything. Operations are the only ones who change the system. Communications writes the updates, and does not guess at a cause. The scribe writes down the times and the decisions. [[sre_mi]]",
+        "**In your first week on call,** say in the channel where people look that there is an incident. Declaring it early costs little. Ask for help, and make sure that one person leads. That may be somebody else, and you can say so openly. When it is back, test it the way a customer would, and keep watching for a while.",
+        "**One shared document** stays open during the incident, with the state, the roles and the times. [[sre_mi]] PagerDuty also tells its managers about every 30 minutes how things stand.",
+        "**Also reported:** Cisco ThousandEyes asked scenarios about running an incident in 2025, and Datadog went through a real past incident in 2026, decision by decision."
       ] },
     { id: "inc-update", group: "lead", imp: "more", title: "Updates that keep people calm", terms: ["incident-lead", "mitigation", "workaround"],
       why: "More important: a prep list for Google technical account managers (2026) asks how you keep communication smooth between engineers and the client during a failure. A Bloomberg reliability interview in 2025 asked how you inform stakeholders. [[r_qtam r_qsre]] Of 13 detailed US postings for AWS support engineers, 10 ask for writing, updates for customers included.",
@@ -160,7 +135,8 @@
       ],
       checks: [
         "Could the same thing happen tomorrow? Which action makes the answer no?",
-        "How could we have seen it sooner? How could we have stopped it faster?"
+        "How could we have seen it sooner? How could we have stopped it faster?",
+        "What else had to be true for this to happen? A deployment, a hidden setting, a missing alarm and a slow escalation can combine."
       ],
       q: "After an outage, the customer asks for the root cause. How do you lead that review?",
       a: "I'd do it within a few days, while people still remember, and I'd say one rule at the start: we're looking for what made this possible, not for who did it. First the timeline: when it started, when we noticed, when it stopped. Then I'd keep asking why. For example, an app crashed. Why? A record had the wrong type of data. Why? The field accepted any type. Why? Nobody checked the data before saving it. That's something we can change. But I wouldn't stop there. I'd ask two more questions. Why didn't we see it before the user did? And could we have undone it faster? The answers to those often help more than the bug fix, because they work for the next problem too. At the end there are three or four actions, each with a name and a date. And I'd tell the customer in plain words what we found, even if part of it was our mistake.",
@@ -202,7 +178,7 @@
         { q: "Their four-hour outage was last month, and the quarterly business review is next week. What do you bring?",
           a: "Their goals first, then the outage told straight: what happened, what is fixed, what is still open, with dates. Then one risk they haven't asked about, and three actions with owners. GitLab's handbook calls its version a review of outcomes, not a renewal conversation, and follows up within one business day. [[gl_ebr]]" }
       ] },
-    { id: "adv-hard", group: "people", imp: "more", title: "Angry customers, and requests you have to refuse", terms: ["workaround", "known-issue", "csat"],
+    { id: "adv-hard", group: "people", imp: "more", title: "A risky request that you have to refuse", terms: ["workaround", "known-issue", "csat"],
       why: "More important: 14 questions in this site's question bank (2024 to 2026), 3 of them from prep sites, are about an angry, upset or difficult customer, in support, account manager and IT interviews at employers such as Cloudflare, Salesforce, Microsoft and New Relic. [[r_qtsea r_qtam]] This topic adds the case where you also have to say no.",
       what: "An angry customer usually wants two things: to know that you understand what it costs them, and to see that something is happening. When you have to refuse a request, start from what they need, say why, and offer the nearest safe thing that you can do. [[z_lp]]",
       short: "I'd start with the need, going live tonight. Then I'd look at what the check is stopping: it's often one rule, one address or one missing permission, and once that's fixed, the check can stay on. If there's no time for a clean fix, I'd offer the smallest exception: one rule, written down, with an end date and an approver on their side. I won't switch it all off, and I'd say why.",
@@ -214,13 +190,6 @@
         "You say \"that's not my area\", and the customer starts again somewhere else."
       ],
       checks: ["Did I say the effect back to them, in their words?", "Did I give one next step, with a time?", "If I refused: did I say what is possible?"],
-      deep: [
-        "First say back what the problem costs them, in their words. Defend nothing before that.",
-        "Then separate the request from the need. The request is \"turn off the check\", and the need is to go live tonight. Ask one more question before you say yes or no.",
-        "Look at what the check is stopping. If it's one rule, one address or one missing permission, fix that, and the check can stay on.",
-        "If a clean fix takes too long, keep the exception small: for one rule only, written down, with an end date and someone on their side who approves it.",
-        "If you refuse, say why and say what is possible. Then give one next step, with a time."
-      ],
       q: "A customer shouts: \"Turn off the security check. We go live tonight!\" What do you do?",
       a: "I'd start with what they need, and that isn't \"no security check\". They need to go live tonight. So I'd say: \"I want you live tonight too. Let's see what the check is stopping.\" Very often it blocks one thing: one rule, one address, one missing permission. Then we fix that one thing, and the check can stay on. If there's no time for a clean fix, I'd look for the smallest exception, for one rule only, written down, with an end date and someone who approves it on their side. What I won't do is switch it all off and hope. I'd say that openly: if something happens tonight, you'd have no protection on your biggest day. What people ask for often isn't what they need, so I'd ask one more question before I say yes or no.",
       basis: "know",
@@ -407,12 +376,15 @@
         "**Nobody has ever restored the backup.** Then you don't have a backup. You have a hope.",
         "**The mistake was copied too.** Rows deleted by mistake are gone in the copy a second later. You also need backups from earlier points in time. [[wa_dr]]",
         "**The limits in the second Region are too low.** The servers can't start. [[wa_quotagap]]",
-        "**There's no plan for the way back.** Moving home again needs a plan too. [[wa_dr]]"
+        "**There's no plan for the way back.** It is harder than the way over, because new data was written on the other side. [[wa_dr]]",
+        "**The second Region has the data, but not the rest:** secrets, certificates and network rules are missing. Build both from the same scripts.",
+        "**Nobody dares to switch.** Write down who decides, and after how many minutes."
       ],
       checks: [
         "\"When did you last practice it, and how long did it take?\" Compare that with the RTO. [[wa_drtest]]",
         "`aws dynamodb describe-continuous-backups --table-name NAME` shows whether a DynamoDB table can go back to an earlier moment. Read `PointInTimeRecoveryStatus`. The other line, `ContinuousBackupsStatus`, always says ENABLED. [[ddb_pitr]]",
-        "A restore creates a new table or a new database, so the app must be pointed to it. Include that time. [[ddb_pitr rds_pitr]]"
+        "A restore creates a new table or a new database, so the app must be pointed to it. Include that time. [[ddb_pitr rds_pitr]]",
+        "A rhythm to suggest: restore a backup every quarter, and twice a year switch over on a planned day and run the system from there."
       ],
       q: "A customer wants no data loss and no downtime, on a small budget. What do you say?",
       a: "I'd turn it into numbers together with them. \"What does one hour of downtime cost you? And if you lost the last five minutes of orders, could you get them back in another way?\" Zero sounds nice until people see the price, and then most find out that they need zero for one small part only, like payments. So I'd split the system. The payment data gets the strong plan. The product pictures get a simple backup. That usually fits the budget. Then I'd say the most important sentence: a plan that nobody has practiced isn't a plan. So we'd restore one backup this month and time it. Restoring is only half of the work. The restored data also has to fit the app that's running now, so a migration may have to follow.",
@@ -423,7 +395,16 @@
         { q: "Someone deletes a production table by mistake. Does the second Region help?",
           a: "Don't count on it. Deleted rows are copied, and so is a table dropped in a relational database. Only a DynamoDB table that's deleted in one Region stays in the other. The safe way is point-in-time recovery: it brings back a moment before the mistake, in a new table or database. [[ddb_pitr ddb_gtfaq]]" },
         { q: "How do you test it without hurting users?",
-          a: "Start with a restore into an empty place and check the data. Then switch over a test system. Then practice the real switch at a quiet hour." }
+          a: "Start with a restore into an empty place and check the data. Then switch over a test system. Then practice the real switch at a quiet hour." },
+        { q: "What happens if the whole Region goes down?", a: "It depends on two numbers, and the business chooses them, not you: how much data may be lost, and how long it may be down. \"A day is fine\": backups in a second Region, and a rebuild from scripts. \"Under an hour\": the data is copied all the time, and the servers there are ready to start. Minutes: a small version always runs there and only has to grow. When it happens, one named person decides, and then the address of the site points to the second Region." }
+      ],
+      deep: [
+        "**Two systems, two answers.** A rent system may lose at most 5 minutes and must be back within 4 hours, while its old reports may lose a day. One number for the whole company is a sign that nobody asked.",
+        "**Zero loss has a price.** Each write must be saved in both Regions before the user sees \"saved\". Some databases can do that, and every write gets slower. Usually the orders need it, and not the reports.",
+        "**Active in both is not the first offer,** least of all for an internal tool. It is the most expensive and the hardest, because two sides can change the same record.",
+        "**A sum that helps to choose:** loss for each hour x hours saved x chance of the event in a year. If the second Region costs more than that, say so.",
+        "**Zone or Region?** With Amazon RDS, a standby in a second zone has every saved change, because each write is copied before it counts. A copy in a second Region usually runs a little behind. With continuous backups, backup and restore can lose as little as about 5 minutes. [[rds_pitr]]",
+        "**Also reported:** a prep page for Amazon architects says that candidates were asked about recovery targets and about several Regions."
       ] },
     { id: "res-protect", group: "survive", imp: "more", title: "Keep one slow part from taking down the rest", terms: ["circuit-breaker", "exponential-backoff", "load-shedding", "graceful-degradation"],
       why: "More important: the AWS Support Engineer II posting asks for troubleshooting in distributed systems and for leading critical incidents that cross several AWS services. This is such a case: one slow service takes down the others, and you explain the cause, stop the harm and change the design.",
@@ -499,13 +480,6 @@
         "An alarm at 80 percent gives you time to ask for more.",
         "Before a big day, list the quotas on the path of one request."
       ],
-      deep: [
-        "A quota limits one of two things: how many resources you can have, or how fast you can call a service. [[wa_quota]]",
-        "At the limit, the service refuses new calls, and your own servers stay quiet. For example, by default an account's ordinary Lambda functions together run at most 1,000 copies in a Region, and after that new calls are refused. [[l_conc]]",
-        "Teams that share an account also share its limits. So one team's test can use up what another team's product needs.",
-        "A second Region needs its own check. If nobody raised the quota there, the new servers can't start after a switch. [[wa_quotagap]]",
-        "Some quotas can be raised if you ask, others are fixed, and a request takes time. An alarm at 80 percent leaves you that time. [[wa_quota]]"
-      ],
       q: "The new product launched, and after an hour some requests failed. No server was busy. What do you check?",
       a: "Nothing is busy, but requests fail. That sounds like a limit and not like a lack of power. So I'd look at the error itself. Words like \"throttled\", \"rate exceeded\" or a 429 would confirm it. Then I'd find out which limit. I'd follow one request through each service and compare the use with the quota. The metric that goes flat at a round number, like exactly 1,000, is usually the one. For now I'd slow the callers down, or move less important work to later. I'd ask for a higher quota at the same time, because that can take a while. After that, I'd set an alarm at 80 percent, and put quotas on the checklist for the next launch. It's a good habit to ask, for each service on the path: how many calls can we make, and what happens at the limit?",
       basis: "know",
@@ -521,7 +495,7 @@
       why: "More important: the AWS Support Engineer II posting lists game days and recovery exercises among the duties, so a customer who has never practiced a failure is a fair question.",
       what: "A game day is a planned practice: the team handles a made-up failure with the real people, tools and steps. A fault test, also called chaos engineering, breaks one part on purpose to check that the system survives it. [[wa_game wa_fis]]",
       short: "I'd start so small that nobody can say no. The first time we break nothing: we sit at a table for an hour, I tell a story about a database that doesn't answer, and we write down each gap we find. The second time we do one real thing in a test system, like a timed restore. Only then comes production, with one clear question, a small part of the traffic and an automatic stop.",
-      points: ["First time, break nothing: one hour at a table with a made-up failure.", "Ask who notices, who decides, and where the restore guide is.", "Second time, do one real thing in a test system, like a timed restore.", "Only then production: one question, a small part of the traffic, an automatic stop.", "Invite the business side, because they call the customers on a real day."],
+      points: ["First time, break nothing: one hour at a table with a made-up failure.", "Ask who notices, who decides, and where the restore guide is.", "Second time, do one real thing in a test system, like a timed restore.", "Only then production: one question, a small part of the traffic, an automatic stop.", "Invite the business side too, because they call the customers on a real day, and tell everybody the date and the story before."],
       table: { head: ["Step", "What happens"],
         rows: [
           ["1", "**Pick one question.** \"If this zone is gone, do orders still work?\""],
@@ -536,7 +510,7 @@
         "Only the engineers take part. On the real day, nobody knows who calls the customers.",
         "The findings go into a document, and the next game day finds the same ones."
       ],
-      checks: ["AWS has a service for controlled faults, the Fault Injection Service. It can stop by itself when an alarm goes off. [[fis_what]]"],
+      checks: ["AWS has a service for controlled faults, the Fault Injection Service (FIS). It can stop by itself when an alarm goes off, or roll the change back. AWS advises to run such tests outside production first. [[fis_what wa_fis]]"],
       q: "A customer has never practiced a failure, and they're nervous about it. How do you start?",
       a: "I'd start so small that nobody can say no. The first time, we break nothing. We sit at a table for an hour, and I tell a story: \"It's Monday, 9 o'clock, the database doesn't answer. Who notices? Who decides? Where's the restore guide?\" Usually we find three gaps in the first half hour, and it costs nothing. The second time, we do one real thing in a test system, like restoring a backup, and we time it. Only after that would I talk about breaking something in production, with one clear question, a small part of the traffic and an automatic stop. And I'd invite the business side, because on a real day they're the ones who call the customers. Rolling back and restoring for the first time in a real incident is exactly what a practice day should save you from.",
       basis: "know",
@@ -590,11 +564,7 @@
         "Does it say how to check that it worked, and how to undo it?"
       ],
       deep: [
-        "Pick a problem that comes back often and that only the expert can solve today.",
-        "Write during a real case, in the order the work happens: what to look at first, what the answer means, what to do then.",
-        "Add how to check that it worked, and how to undo it.",
-        "Let someone who has never done it follow the page without help. Each question they ask is a missing line.",
-        "Link each alarm to its own page, so that people find it at 3 in the morning. When a script takes over the steps, keep the page for the day when the script fails. [[wa_alert]]"
+        "On AWS, Systems Manager Automation can run the steps of a runbook as code. A runbook for a deployment also needs the steps back, and somebody has to have run them once."
       ],
       q: "A customer's team depends on one expert who knows everything. How do you help them?",
       a: "I'd start with the five problems that come back most often, not with a big project. For each one, I'd sit next to the expert during the next real case and write down what they do: what they look at first, what the answer means, and what they do then. One page each. Then the test: a colleague solves the next case with only that page. Where they get stuck, a line is missing. After that I'd ask which steps are always the same. Those can become a script, and then nobody has to follow a page at all. In support, the same questions come back again and again. If you write the answer down well once, the next person can solve it without waiting for you.",
@@ -603,7 +573,7 @@
         { q: "When is a script better than a page?",
           a: "When the steps are always the same and mistakes are costly. Keep the page as well, for the day when the script fails." }
       ] },
-    { id: "ai-work", group: "ready", imp: "more", title: "AI in daily support work", terms: ["hallucination", "ai-overreliance", "human-approval", "log-redaction", "ops-agent"],
+    { id: "ai-work", group: "ready", imp: "more", title: "AI in your daily work", terms: ["hallucination", "ai-overreliance", "human-approval", "log-redaction", "ops-agent"],
       why: "More important: all 48 open US postings for AWS Support Engineer II and III on December 22, 2026 required experience building with AI and AI agents. No account that was found says how AWS interviews test it, so have one true example ready. A forward deployed candidate at Sierra reported in 2026 being asked how they use AI regularly.",
       what: "AI is good at the slow parts of this job, such as reading long logs, writing queries and drafting answers. What it says is a proposal, so check it against real data before anybody acts on it. [[wa_ai]]",
       short: "I let AI do the slow parts, such as [only what's true: reading a long log, or drafting a query]. One example: for [the task], it gave me [the result], and I checked it by [how, such as opening the lines myself or counting]. What has to be exact goes to tested code. I don't trust it to change a customer's system, or to answer a customer, before a person has read what it wrote.",
@@ -612,7 +582,8 @@
         "**It sounds sure, and it's wrong.** It can name a setting that doesn't exist.",
         "**Private data goes into a tool that isn't approved for it.** Logs hold names, tokens and addresses.",
         "**An agent can do too much.** It \"fixes\" the wrong thing at full speed.",
-        "**Nobody can say later what it changed.**"
+        "**Nobody can say later what it changed.**",
+        "\"I just ask the AI.\" It sounds as if you had no way to check the answer. \"I never use it\" is just as weak when the posting asks for the experience."
       ],
       checks: [
         "Ask it for the evidence: which log line, which page? Then open that line or page yourself.",
@@ -624,7 +595,15 @@
         "Use only a tool that's approved for the data, because logs hold names, tokens and addresses.",
         "Treat the answer as a proposal. [[wa_ai]] Ask which log line or which page it comes from, then open that line or page yourself.",
         "Give an agent the smallest rights that work: read the logs, yes; delete resources, no.",
-        "Let an agent act alone only when the step is small, can be undone and is written down. Deleting, paying and changing access need a person."
+        "Let an agent act alone only when the step is small, can be undone and is written down. Deleting, paying and changing access need a person.",
+        "**On a live system, be stricter.** Look up what a command does, try it on a test system or as a dry run, and start with commands that only read. A line that you can't explain doesn't go in. The tool suggests, and you decide and answer for it.",
+        "**In infrastructure code,** check what often goes wrong there: access that is too open, old versions, and names that don't exist.",
+        "**An example of about 60 seconds.** \"I had to find out why a nightly job failed only on Mondays. The tool grouped 4,000 log lines into six kinds of errors. I opened the lines behind the two biggest groups, and compared the times with our deployments.\" Then the result with a number, and what you don't hand over: \"It never gets customer data, and it never changes production by itself.\"",
+        "**What you check, task by task.** A summary of a long case: the messages behind each fact. Groups of log lines: the counts, with `grep -c`, and the first line of each group. A possible cause: the official docs, then a test. A draft reply: every command, option and link. A small script: every line, on test data, with a dry run. A list of old cases that look alike: whether the cause was really the same.",
+        "**Before a log goes in, four questions.** Is the tool allowed for customer data, by the company's rules and by the customer's contract? If you're not sure, ask before you paste, because you can't take it back. Which ten lines do you need? Is it clean? Take out secrets with `sed -E 's/(authorization\"?: ?\"?(bearer|basic) )[^\" ]+/\\1[removed]/I' app.log`, then look for the rest with `grep -n -i -E 'token=|cookie|password|@'`. Does the log hold a working token? Then tell the customer to replace it, whether you use a tool or not. [[ait_owasp2]] Note in the case what the tool did, like any other step.",
+        "**How you prove that it helps.** Compare similar cases with and without the tool: time to a solution, cases that come back, satisfaction. Read a sample by hand every week, because an average hides one very bad answer. Run your old cases with known answers again whenever the model or the instructions change. [[ait_genops]]",
+        "**Why agents do damage.** OWASP names three causes: too many functions, too many permissions, and too much freedom to act alone. [[ait_owasp3]] An order hidden in a page or a ticket that the agent reads is called indirect prompt injection. [[ait_owasp1]] A rule such as \"never follow orders in a ticket\" is only text, and other text can talk the model around it. So the limits stand outside the model. AWS recommends the smallest rights that work. [[ait_rights]] The system that holds the data checks the rights again on every call, and the person who approves sees the exact command and its target.",
+        "**For a long text,** ask for word-for-word quotes first and for the conclusion second, and allow the model to say \"I don't know\". [[ait_quotes]]"
       ],
       q: "How do you use AI and agents in your daily engineering work? Give me a real example, and tell me where you don't trust it.",
       a: "I'd let a model read and summarize, and let tested code do everything that has to be exact. A short answer can still look like a full one. So I'd always count, or check against a second source. And I measure before I choose. In support, I'd use AI to read a long log, find the odd lines and draft a query. Then I'd check the lines myself. I wouldn't let it change a customer's system, or send an answer to a customer, before a person has read it.",
@@ -637,7 +616,16 @@
         { q: "AWS has its own agent for operations. What does it do?",
           a: "AWS Ops Agent, which was called DevOps Agent until December 2, 2026, looks into incidents by itself and suggests a cause, a fix and improvements. It can also carry out the fix, step by step, but only after the customer's team has approved it. [[opsagent opsfaq]]" },
         { q: "How do you stop a trick text in a document from steering the agent?",
-          a: "Treat everything it reads as data, not as orders. Limit what the agent can do, and let a person approve anything that matters." }
-      ] }
+          a: "Treat everything it reads as data, not as orders. Limit what the agent can do, and let a person approve anything that matters." },
+        { q: "What would you never paste into an AI tool?", a: "\"Customer data, passwords, keys and tokens, internal host names and addresses, and anything that the company's rules keep inside. I replace them with placeholders, or I use the tool that the company approved for that kind of data.\"" },
+        { q: "The tool gives you a command that looks right. Do you run it on production?", a: "Not before you know what each part does. Check the flags in the manual, try it on a test system or as a dry run, and start with commands that only read. These tools can make up flags and names that look real." },
+        { q: "What is an agent?", a: "A chat tool answers one question at a time, and you copy what you need. An agent gets a goal and a set of tools, such as reading files or calling an API. The model picks a step, a tool carries it out, the model reads the result and picks the next step, until the job is done or it needs you. In a workflow, your code decides the steps. Take the workflow when the steps are always the same, and the agent when nobody knows them beforehand, such as an investigation. Building with agents means choosing the tools, giving them the smallest rights that work, and checking what they did." },
+        { q: "Where would AI help you in this job, and where not?", a: "It helps where there is a lot of text and the check is quick. It doesn't help where one wrong step can't be taken back, or where it would need data that it isn't allowed to see." },
+        { q: "Tell me about a time it was wrong.", a: "Have one ready: what it said, how you noticed, and what you changed in your way of working." },
+        { q: "What did you build with AI?", a: "The AWS postings say \"building with\", not only \"using\". Name one small thing that you made: a script that calls a model, an agent with two tools, or a check in a pipeline." },
+        { q: "Would you let it answer customers?", a: "Drafts, yes. Sending without a person only for simple, checked answers, and with an easy way to reach a person." },
+        { q: "The tool says that the last deployment is the cause. What do you do?", a: "Check two things. Did the errors start after the deployment, and do they stop after a rollback? If the errors began earlier, the suggestion is wrong. Should it roll back by itself? At first, no. After many correct suggestions, perhaps for one service with a tested rollback." }
+      ],
+      see: "aieng#t-a-define aieng#t-a-secure support#t-y-ai" }
   ]);
 })();

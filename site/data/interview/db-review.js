@@ -64,7 +64,7 @@
     { same: "db#blocking", imp: "less", see: "MySQL 1205, `Lock wait timeout exceeded`", check: "The session that holds the row", s: "my_waits", cmd: "SELECT * FROM sys.innodb_lock_waits\\G" },
     { same: "db#blocking", imp: "less", see: "MySQL: `Waiting for table metadata lock`", check: "An open transaction that used the table", s: "my_meta", cmd: "SELECT * FROM sys.schema_table_lock_waits\\G" },
     { same: "db#vacuum", imp: "less", see: "Huge table, few rows", check: "Dead rows, then the oldest open transaction", s: "pg_vac", cmd: "select relname, n_live_tup, n_dead_tup from pg_stat_user_tables order by 3 desc;" },
-    { same: "db#bigresult", imp: "less", see: "Small queries work, big results hang", check: "Packet size on the way", s: "ec2_mtu", cmd: "tracepath HOST" },
+    { same: "network#mtu", imp: "less", see: "Small queries work, big results hang", check: "Packet size on the way", s: "ec2_mtu", cmd: "tracepath HOST" },
     { at: "db-server", imp: "less", see: "SQL Server 9002: the log is full", check: "What the log is waiting for", s: "ms_full", cmd: "SELECT name, log_reuse_wait_desc FROM sys.databases;" },
     { same: "db#corrupt", imp: "less", see: "`invalid page in block`", check: "Damaged data. Protect the files first, then look for a clean copy. The check needs the `amcheck` extension", s: "pg_sum", cmd: "pg_amcheck -d DB" }
   ];
@@ -116,7 +116,7 @@
           m: "Every session, the oldest transaction first. An active session with no wait event is normally using CPU. [[pg_act]]" },
         { at: "db-slow", c: "SHOW FULL PROCESSLIST;", imp: "more", m: "The same question in MySQL. Look at `State` and `Time`." },
         { at: "db-locks", c: "SELECT session_id, status, wait_type, blocking_session_id FROM sys.dm_exec_requests;", imp: "less", m: "SQL Server, but only what runs right now. An idle session with an open transaction is in `sys.dm_exec_sessions`. [[ms_exec ms_block]]" },
-        { same: "db#nosql", c: "db.currentOp()", imp: "less", m: "The same question in MongoDB. [[mg_op]]" }
+        { same: "db#mongo", c: "db.currentOp()", imp: "less", m: "The same question in MongoDB. [[mg_op]]" }
       ] },
     { q: "Who blocks whom, and how do I end it?",
       rows: [
@@ -195,7 +195,7 @@
           m: "Inner keeps only the pairs that match. Left keeps every row of the first table too. Full keeps the rows of both. Cross pairs every row with every row: 1,000 times 1,000 is a million. If a query suddenly returns far too many rows, look for a missing join condition. [[pg_join]]" },
         { at: "db-choose", q: "`DELETE`, `TRUNCATE` or `DROP`?", imp: "more",
           m: "`DELETE` removes the rows you choose. `TRUNCATE` empties the whole table, gives the disk space back, and locks everyone out until your transaction ends. `DROP` removes the table itself. In PostgreSQL you can undo all three with `rollback`, but only if you typed `begin` first. MySQL commits `TRUNCATE` and `DROP` at once. [[pg_trunc pg_lock my_implicit]]" },
-        { at: "db-release", q: "Wrong rows must go, in production. What do you do first?", imp: "more",
+        { at: "db-change", q: "Wrong rows must go, in production. What do you do first?", imp: "more",
           m: "Look, before you delete. Run a `select` with the same condition and count the rows. Ask for the backup, and if anyone has restored it. Often it's safer to mark the rows as deleted in a column, because you can undo that." },
         { at: "db-choose", q: "Primary key or unique key?", imp: "more",
           m: "Both refuse duplicates. A primary key also refuses NULL, and a table can have only one. A unique column may hold NULLs: many in PostgreSQL, one in SQL Server. [[pg_cons ms_uniq]]" },

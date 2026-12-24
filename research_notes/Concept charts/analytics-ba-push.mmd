@@ -1,0 +1,11 @@
+flowchart TD
+  accTitle: Three urgent requests: who goes first?
+  accDescr: Put all three on one list. Ask what happens if each waits two weeks and how long each takes. Suggest an order, let the owner of the priorities decide, and tell all three in writing. Who disagrees goes to the same owner.
+  a([Three urgent requests]) --> l[One list]
+  l --> w[Harm if it<br/>waits?]
+  l --> s[How long does<br/>it take?]
+  w --> o[Suggest an order]
+  s --> o
+  o --> d[Owner of priorities<br/>decides]:::key
+  d --> t[Tell all three<br/>in writing]
+  t -->|disagrees| d

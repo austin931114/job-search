@@ -1,0 +1,9 @@
+flowchart TD
+  accTitle: Good in training, bad on new data?
+  accDescr: A low training score with a low validation score is underfitting. A high training score with a much lower validation score is overfitting. If both are high, do one final check on the test set.
+  t{{Training score?}}
+  t -->|low| u[Underfitting:<br/>low on both]:::bad
+  t -->|high| v{{Validation score?}}
+  v -->|much lower| o[Overfitting:<br/>learned the noise]:::key
+  v -->|also high| f[Final check:<br/>test set]:::good
+  o --> x[More data, or<br/>simpler model]

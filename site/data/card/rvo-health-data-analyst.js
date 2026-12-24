@@ -132,7 +132,7 @@ window.CARD["rvo-health-data-analyst"] = {
     "project",
     "stories"
    ],
-   "why": "."
+   "why": "the posted top is below your target"
   },
   {
    "tier": "more",
@@ -151,7 +151,7 @@ window.CARD["rvo-health-data-analyst"] = {
   {
    "tier": "more",
    "ids": [
-    "events"
+    "quality"
    ],
    "why": "the posting asks you to set up tracking upstream: what to log, who owns the spec, how events are tested."
   },
@@ -168,7 +168,6 @@ window.CARD["rvo-health-data-analyst"] = {
     "looker",
     "warehouse",
     "code-data",
-    "aidata",
     "ai-tools"
    ],
    "why": "LookML and Tableau, BigQuery or Snowflake, Python or R, and AI assistants whose work you check are all named in the posting."
@@ -177,14 +176,12 @@ window.CARD["rvo-health-data-analyst"] = {
    "tier": "less",
    "ids": [
     "dash",
-    "quality",
     "reconcile",
     "explain",
     "vague",
     "takehome",
     "health",
     "hire-pay",
-    "hire-fit",
     "questions"
    ],
    "why": "."

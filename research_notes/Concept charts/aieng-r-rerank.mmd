@@ -1,0 +1,9 @@
+flowchart TD
+  accTitle: Search fast, then sort with care
+  accDescr: The bi-encoder compares vectors made in advance and finds 50 to 100 candidates. The cross-encoder reads the question with each candidate and picks the best 5. It can't help if the right passage is not among them.
+  q([Question]) --> b[Bi-encoder: compare<br/>ready vectors]
+  v[(A million<br/>passages)] --> b
+  b --> c[50 to 100 candidates]
+  c --> x[Cross-encoder: reads<br/>question with each]:::key
+  c -.->|right one missing| f[Reranking<br/>can't help]:::bad
+  x --> t[Best 5]:::good

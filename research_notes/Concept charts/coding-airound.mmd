@@ -1,0 +1,12 @@
+flowchart TD
+  accTitle: 60 minutes with an AI assistant
+  accDescr: For 5 to 10 minutes, no code: read the task, run the tests, say the plan. Then ask for one small thing, read it, run the tests. Reject what fails, edits a test or can't be explained. At the end, walk through the diff.
+  a([First minutes:<br/>plan, no code]) --> k[Ask for one<br/>small thing]
+  k --> r[Read it, run tests]:::key
+  r --> q{{Passes, and you<br/>can explain?}}
+  q -->|"no, or it edits a test"| x[Reject, say why]
+  q -->|yes| y[Keep it]
+  x --> n{{More to do?}}
+  y --> n
+  n -->|yes| k
+  n -->|no| d[Explain the diff]

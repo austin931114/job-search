@@ -348,37 +348,6 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ]
   },
   {
-    "id": "plan-12",
-    "t": "planning",
-    "topics": [
-      "planning"
-    ],
-    "roles": [
-      "pm"
-    ],
-    "q": "A cutover RACI lists both the network lead and the facilities lead as \"A\" for the go/no-go decision. On cutover night they disagree, and the decision stalls for two hours. Which change to the RACI fixes the cause?",
-    "o": [
-      "Make both leads \"R\" and leave the decision to the whole team",
-      "Remove the go/no-go row, because decisions do not belong in a RACI",
-      "Add more people as \"I\" so that everyone sees the decision sooner",
-      "Name exactly one person as \"A\" for the decision and make the other lead \"C\""
-    ],
-    "a": [
-      3
-    ],
-    "e": "Each row should have exactly one Accountable person, who owns the end result. That keeps decision authority clear. The other lead can be Consulted, meaning their opinion is sought before the decision.",
-    "w": [
-      "Making both \"R\" still leaves nobody owning the result, so the deadlock remains.",
-      "A RACI can cover decisions as well as tasks and deliverables. The problem is two owners, not the row.",
-      "Informed people only receive updates. Adding more of them does not make a decision.",
-      ""
-    ],
-    "s": "https://it.cornell.edu/index.php/it-service-management/raci-and-rasci-definitions",
-    "from": [
-      "pm-prep:plan-12"
-    ]
-  },
-  {
     "id": "plan-13",
     "t": "planning",
     "topics": [

@@ -9,7 +9,7 @@
 **Audiences covered:** recruiter-screen, hiring-manager, panel-mixed
 **Evidence strength:** Medium: Sereact prints one interview plan on 18 of its 47 postings, including its two closest customer-facing jobs, but not on this one, and no customer-facing candidate has reported a question, so every question here is inferred.
 **Process in one line:** likely a 30 to 40 minute cultural fit call, a short take-home with a deadline, a 45 minute technical fit interview, then an on-site visit to work on a real problem and meet a founder; about 4 steps over 5 to 8 weeks (Glassdoor average 39 days).
-**Study first:** [Onboarding and customer success](../../site/subject.html?id=onboarding), [Business cases: why did this number move?](../../site/subject.html?id=bizcase), [Industrial engineering: bottlenecks, scheduling, lean, quality charts](../../site/subject.html?id=ie)
+**Study first:** [Keeping a customer: onboarding, accounts at risk, renewals](../../site/subject.html?id=tam-account), [Business cases](../../site/subject.html?id=bizcase), [Industrial engineering and chip fabs](../../site/subject.html?id=ie)
 **Biggest risk:** the job asks for a proven record of growing enterprise accounts through renewals and expansion, which your CV does not show; and the travel share is not stated, while Sereact's Europe-based customer jobs state about 50% and its North America sales jobs say only that travel is as needed or occasional.
 
 ## The 15-minute version (More important)
@@ -98,22 +98,20 @@ Typical: about 4 steps after the application; plan for 5 to 8 weeks. Glassdoor's
 
 Study sheet for the job family: [Implementation, technical account and customer success](../../site/prepare.html?job=implementation); for the warehouse side, [Industrial engineering](../../site/prepare.html?job=ie)
 
-- More important: [Onboarding and customer success](../../site/subject.html?id=onboarding) `onboarding`: handover, go-live, ramp-up, health scores, NRR and renewals.
-- More important: [Business cases: why did this number move?](../../site/subject.html?id=bizcase) `bizcase`: a KPI that dropped.
-- More important: [Industrial engineering: bottlenecks, scheduling, lean, quality charts](../../site/subject.html?id=ie) `ie`: station throughput and bottlenecks; your IEOR degree is your best "why me".
-- More important: [Keeping a customer: account interviews](../../site/subject.html?id=tam-account) `tam-account`: a mock business review, and an account that may not renew.
+- More important: [Keeping a customer: onboarding, accounts at risk, renewals](../../site/subject.html?id=tam-account) `tam-account`: handover, go-live, ramp-up, health scores, NRR and renewals; a mock business review, and an account that may not renew.
+- More important: [Business cases](../../site/subject.html?id=bizcase) `bizcase`: a KPI that dropped.
+- More important: [Industrial engineering and chip fabs](../../site/subject.html?id=ie) `ie`: station throughput and bottlenecks; your IEOR degree is your best "why me".
 - More important: [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics) `metrics`: define a KPI the way the customer does.
 - More important: [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome`: a take-home and an on-site working session.
 - More important: [Proof of concept, business case and questionnaires](../../site/subject.html?id=pilot) `pilot`: sites go from pilot to production in about six months.
-- More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: a missed pick explained to an operator.
-- More important: [Objections, competitors and salespeople](../../site/subject.html?id=objections) `objections` and [Discovery: what does the customer need?](../../site/subject.html?id=discovery) `discovery`: operators who distrust the robots; expansion with Sales.
-- More important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: an engineer moving into a commercial seat.
+- More important: [Explain it in plain words, and train a customer](../../site/subject.html?id=explain) `explain`: a missed pick explained to an operator; the posting asks you to drive adoption: training shift leads to train each crew, and frontline staff who never asked for the tool.
+- More important: [Objections, competitors and salespeople](../../site/subject.html?id=objections) `objections` and [Discovery call and mock demo](../../site/subject.html?id=discovery) `discovery`: operators who distrust the robots; expansion with Sales.
+- More important: [Why this job, why them, and why you?](../../site/subject.html?id=why) `why`: an engineer moving into a commercial seat.
 - More important: [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader`: the founder at the on-site.
-- More important: [The recruiter call](../../site/subject.html?id=recruiter) `recruiter`, [Why this job, and why them?](../../site/subject.html?id=why) `why`, [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`, [Your questions to them](../../site/subject.html?id=questions) `questions`.
+- More important: [The recruiter call: tell me about yourself](../../site/subject.html?id=recruiter) `recruiter`, [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories` and [Your questions at the end, and the follow-up](../../site/subject.html?id=questions) `questions`.
 - More important: [Employer market: Sereact](../../site/subject.html?id=market-sereact) `market-sereact`: what Sereact sells and how customers pay for it, warehouse basics such as goods-to-person ports, WCS and induction, the station numbers, and how a second site is sold.
-- More important: [Customer training: run a session, build a program, prove adoption](../../site/subject.html?id=training) `training`: the posting asks you to drive adoption: training shift leads to train each crew, and frontline staff who never asked for the tool.
 - More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools` (HubSpot or Salesforce) and [CRM data: duplicates, clean records and safe bulk changes](../../site/subject.html?id=crm-data) `crm-data`: experience with a CRM is named in the posting.
-- Less important: [How language models work](../../site/subject.html?id=ml) `ml` (Cortex in plain words), [How to search for a fault, out loud](../../site/subject.html?id=method) `method`, [The interviewer plays the customer](../../site/subject.html?id=roleplay) `roleplay` (no reports either way), [Thank-you notes and follow-up](../../site/subject.html?id=hire-follow) `hire-follow` (silences are reported).
+- Less important: [How language models work](../../site/subject.html?id=ml) `ml` (Cortex in plain words), [How to search for a fault, out loud](../../site/subject.html?id=method) `method`, [The interviewer plays the customer](../../site/subject.html?id=roleplay) `roleplay` (no reports either way) (silences are reported).
 - Less important: [Work authorization and citizenship](../../site/subject.html?id=hire-auth) `hire-auth`: the form asks for your work authorization status (as of 2026-12-23; [3]).
 - Can skip: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`. Evidence: Sereact's plans for its customer-facing jobs describe a role-relevant take-home and a technical fit interview about skills for the role, with no coding step ([5]); coding and design take-homes are reported only for engineering ([9]) [candidate reports only].
 

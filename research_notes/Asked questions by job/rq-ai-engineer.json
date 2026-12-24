@@ -4,7 +4,7 @@
  "rows": [
   {
    "id": "rq-ai-engineer-0001",
-   "ref": "se#why",
+   "ref": "hire#manager",
    "jobs": [
     "ai-eng"
    ],
@@ -200,7 +200,7 @@
   },
   {
    "id": "rq-ai-engineer-0015",
-   "ref": "se#algo",
+   "ref": "coding#cue",
    "jobs": [
     "ai-eng"
    ],
@@ -214,7 +214,7 @@
   },
   {
    "id": "rq-ai-engineer-0016",
-   "ref": "se#why",
+   "ref": "hire#manager",
    "jobs": [
     "ai-eng"
    ],
@@ -256,7 +256,7 @@
   },
   {
    "id": "rq-ai-engineer-0019",
-   "ref": "",
+   "ref": "design#labeling",
    "jobs": [
     "ai-eng"
    ],
@@ -284,7 +284,7 @@
   },
   {
    "id": "rq-ai-engineer-0021",
-   "ref": "aieng#r-design",
+   "ref": "design#rag",
    "jobs": [
     "ai-eng"
    ],
@@ -424,7 +424,7 @@
   },
   {
    "id": "rq-ai-engineer-0031",
-   "ref": "se#why",
+   "ref": "hire#manager",
    "jobs": [
     "ai-eng"
    ],
@@ -438,7 +438,7 @@
   },
   {
    "id": "rq-ai-engineer-0032",
-   "ref": "hire#screen",
+   "ref": "hire#intro",
    "jobs": [
     "ai-eng"
    ],
@@ -466,7 +466,7 @@
   },
   {
    "id": "rq-ai-engineer-0034",
-   "ref": "se#why",
+   "ref": "hire#manager",
    "jobs": [
     "ai-eng"
    ],
@@ -620,7 +620,7 @@
   },
   {
    "id": "rq-ai-engineer-0045",
-   "ref": "se#algo",
+   "ref": "coding#cue",
    "jobs": [
     "ai-eng"
    ],
@@ -634,7 +634,7 @@
   },
   {
    "id": "rq-ai-engineer-0046",
-   "ref": "hire#screen",
+   "ref": "hire#expect",
    "jobs": [
     "devops",
     "ai-eng"
@@ -694,7 +694,7 @@
   },
   {
    "id": "rq-ai-engineer-0050",
-   "ref": "se#why",
+   "ref": "hire#manager",
    "jobs": [
     "ai-eng"
    ],
@@ -834,7 +834,7 @@
   },
   {
    "id": "rq-ai-engineer-0060",
-   "ref": "se#why",
+   "ref": "hire#manager",
    "jobs": [
     "ai-eng"
    ],
@@ -848,7 +848,7 @@
   },
   {
    "id": "rq-ai-engineer-0061",
-   "ref": "hire#screen",
+   "ref": "hire#intro",
    "jobs": [
     "ai-eng"
    ],
@@ -862,7 +862,7 @@
   },
   {
    "id": "rq-ai-engineer-0062",
-   "ref": "se#algo",
+   "ref": "coding#cue",
    "jobs": [
     "ai-eng"
    ],
@@ -1142,7 +1142,7 @@
   },
   {
    "id": "rq-ai-engineer-0082",
-   "ref": "se#why",
+   "ref": "hire#manager",
    "jobs": [
     "ai-eng"
    ],
@@ -1170,7 +1170,7 @@
   },
   {
    "id": "rq-ai-engineer-0084",
-   "ref": "se#stories",
+   "ref": "hire#conflict",
    "jobs": [
     "ai-eng"
    ],
@@ -1212,7 +1212,7 @@
   },
   {
    "id": "rq-ai-engineer-0087",
-   "ref": "",
+   "ref": "design#searchbox",
    "jobs": [
     "ai-eng"
    ],
@@ -1226,7 +1226,7 @@
   },
   {
    "id": "rq-ai-engineer-0088",
-   "ref": "hire#screen",
+   "ref": "hire#intro",
    "jobs": [
     "ai-eng"
    ],
@@ -1254,7 +1254,7 @@
   },
   {
    "id": "rq-ai-engineer-0090",
-   "ref": "sol-api",
+   "ref": "sup-api",
    "jobs": [
     "ai-eng"
    ],
@@ -1324,7 +1324,7 @@
   },
   {
    "id": "rq-ai-engineer-0095",
-   "ref": "",
+   "ref": "design#filestore",
    "jobs": [
     "ai-eng"
    ],
@@ -1380,7 +1380,7 @@
   },
   {
    "id": "rq-ai-engineer-0099",
-   "ref": "",
+   "ref": "design#searchbox",
    "jobs": [
     "ai-eng"
    ],
@@ -1436,7 +1436,7 @@
   },
   {
    "id": "rq-ai-engineer-0103",
-   "ref": "se#why",
+   "ref": "hire#manager",
    "jobs": [
     "ai-eng"
    ],
@@ -1464,7 +1464,7 @@
   },
   {
    "id": "rq-ai-engineer-0105",
-   "ref": "aieng#r-design",
+   "ref": "design#rag",
    "jobs": [
     "ai-eng"
    ],
@@ -1478,7 +1478,7 @@
   },
   {
    "id": "rq-ai-engineer-0106",
-   "ref": "se#stories",
+   "ref": "hire#conflict",
    "jobs": [
     "ai-eng"
    ],
@@ -1576,7 +1576,7 @@
   },
   {
    "id": "rq-ai-engineer-0113",
-   "ref": "hire#screen",
+   "ref": "hire#intro",
    "jobs": [
     "ai-eng"
    ],
@@ -1590,7 +1590,7 @@
   },
   {
    "id": "rq-ai-engineer-0114",
-   "ref": "se#algo",
+   "ref": "coding#cue",
    "jobs": [
     "ai-eng"
    ],
@@ -1676,7 +1676,7 @@
   },
   {
    "id": "rq-ai-engineer-0120",
-   "ref": "se#algo",
+   "ref": "coding#cue",
    "jobs": [
     "swe",
     "ai-eng"
@@ -1766,7 +1766,7 @@
   },
   {
    "id": "rq-ai-engineer-0126",
-   "ref": "se#why",
+   "ref": "hire#manager",
    "jobs": [
     "swe",
     "ai-eng"
@@ -1811,7 +1811,7 @@
   },
   {
    "id": "rq-ai-engineer-0129",
-   "ref": "coding#stack",
+   "ref": "coding#apibuild",
    "jobs": [
     "swe",
     "ai-eng"
@@ -1868,7 +1868,7 @@
   },
   {
    "id": "rq-ai-engineer-0133",
-   "ref": "se#why",
+   "ref": "hire#manager",
    "jobs": [
     "ai-eng"
    ],
@@ -1911,7 +1911,7 @@
   },
   {
    "id": "rq-ai-engineer-0136",
-   "ref": "se#why",
+   "ref": "hire#manager",
    "jobs": [
     "swe",
     "ai-eng"
@@ -1971,7 +1971,7 @@
   },
   {
    "id": "rq-ai-engineer-0140",
-   "ref": "se#why",
+   "ref": "hire#manager",
    "jobs": [
     "ai-eng"
    ],
@@ -2069,7 +2069,7 @@
   },
   {
    "id": "rq-ai-engineer-0147",
-   "ref": "se#why",
+   "ref": "hire#manager",
    "jobs": [
     "swe"
    ],
@@ -2083,7 +2083,7 @@
   },
   {
    "id": "rq-ai-engineer-0148",
-   "ref": "hire#screen",
+   "ref": "hire#intro",
    "jobs": [
     "swe"
    ],
@@ -2167,7 +2167,7 @@
   },
   {
    "id": "rq-ai-engineer-0154",
-   "ref": "se#stories",
+   "ref": "hire#conflict",
    "jobs": [
     "swe",
     "ai-eng"
@@ -2269,7 +2269,7 @@
   },
   {
    "id": "rq-ai-engineer-0161",
-   "ref": "se#why",
+   "ref": "hire#manager",
    "jobs": [
     "swe"
    ],
@@ -2353,7 +2353,7 @@
   },
   {
    "id": "rq-ai-engineer-0167",
-   "ref": "",
+   "ref": "design#workflow",
    "jobs": [
     "swe"
    ],
@@ -2367,7 +2367,7 @@
   },
   {
    "id": "rq-ai-engineer-0168",
-   "ref": "se#why",
+   "ref": "hire#manager",
    "jobs": [
     "swe",
     "ai-eng"
@@ -2468,7 +2468,7 @@
   },
   {
    "id": "rq-ai-engineer-0175",
-   "ref": "aieng#r-design",
+   "ref": "design#rag",
    "jobs": [
     "ai-eng"
    ],
@@ -2636,7 +2636,7 @@
   },
   {
    "id": "rq-ai-engineer-0187",
-   "ref": "aieng#r-design",
+   "ref": "design#rag",
    "jobs": [
     "ai-eng"
    ],
@@ -2776,7 +2776,7 @@
   },
   {
    "id": "rq-ai-engineer-0197",
-   "ref": "",
+   "ref": "coding#pyquick",
    "jobs": [
     "ai-eng"
    ],
@@ -2818,7 +2818,7 @@
   },
   {
    "id": "rq-ai-engineer-0200",
-   "ref": "aieng#a-frame",
+   "ref": "aieng#a-graph",
    "jobs": [
     "ai-eng"
    ],
@@ -2902,7 +2902,7 @@
   },
   {
    "id": "rq-ai-engineer-0206",
-   "ref": "network#methods",
+   "ref": "network#http",
    "jobs": [
     "ai-eng"
    ],
@@ -2973,7 +2973,7 @@
   },
   {
    "id": "rq-ai-engineer-0211",
-   "ref": "se#algo",
+   "ref": "coding#cue",
    "jobs": [
     "fde",
     "ai-eng"
@@ -3268,7 +3268,7 @@
   },
   {
    "id": "rq-ai-engineer-0232",
-   "ref": "se#algo",
+   "ref": "coding#cue",
    "jobs": [
     "ai-eng"
    ],
@@ -3282,7 +3282,7 @@
   },
   {
    "id": "rq-ai-engineer-0233",
-   "ref": "se#algo",
+   "ref": "coding#cue",
    "jobs": [
     "ai-eng"
    ],
@@ -3534,7 +3534,7 @@
   },
   {
    "id": "rq-ai-engineer-0251",
-   "ref": "coding#dp",
+   "ref": "coding#lcs",
    "jobs": [
     "ai-eng"
    ],
@@ -3576,7 +3576,7 @@
   },
   {
    "id": "rq-ai-engineer-0254",
-   "ref": "coding#oop",
+   "ref": "coding#solid",
    "jobs": [
     "ai-eng"
    ],
@@ -3734,7 +3734,7 @@
   },
   {
    "id": "rq-ai-engineer-0265",
-   "ref": "se#algo",
+   "ref": "coding#cue",
    "jobs": [
     "fde"
    ],
@@ -4016,7 +4016,7 @@
   },
   {
    "id": "rq-ai-engineer-0285",
-   "ref": "design#scheduler",
+   "ref": "design#booking",
    "jobs": [
     "fde",
     "ai-eng"
@@ -4159,7 +4159,7 @@
   },
   {
    "id": "rq-ai-engineer-0295",
-   "ref": "aieng#r-design",
+   "ref": "design#rag",
    "jobs": [
     "ai-eng"
    ],
@@ -4243,7 +4243,7 @@
   },
   {
    "id": "rq-ai-engineer-0301",
-   "ref": "aieng#e-offline",
+   "ref": "design#aieval",
    "jobs": [
     "ai-eng"
    ],
@@ -4285,7 +4285,7 @@
   },
   {
    "id": "rq-ai-engineer-0304",
-   "ref": "aieng#r-design",
+   "ref": "design#rag",
    "jobs": [
     "ai-eng"
    ],
@@ -4313,7 +4313,7 @@
   },
   {
    "id": "rq-ai-engineer-0306",
-   "ref": "se#aicoding",
+   "ref": "coding#airound",
    "jobs": [
     "ai-eng"
    ],
@@ -4411,7 +4411,7 @@
   },
   {
    "id": "rq-ai-engineer-0313",
-   "ref": "se#algo",
+   "ref": "coding#cue",
    "jobs": [
     "ai-eng"
    ],
@@ -4453,7 +4453,7 @@
   },
   {
    "id": "rq-ai-engineer-0316",
-   "ref": "aieng#e-offline",
+   "ref": "design#aieval",
    "jobs": [
     "ai-eng"
    ],
@@ -4481,7 +4481,7 @@
   },
   {
    "id": "rq-ai-engineer-0318",
-   "ref": "aieng#e-offline",
+   "ref": "design#aieval",
    "jobs": [
     "ai-eng"
    ],
@@ -4607,7 +4607,7 @@
   },
   {
    "id": "rq-ai-engineer-0327",
-   "ref": "se#aicoding",
+   "ref": "coding#airound",
    "jobs": [
     "ai-eng"
    ],
@@ -4621,7 +4621,7 @@
   },
   {
    "id": "rq-ai-engineer-0328",
-   "ref": "design#ownproject",
+   "ref": "se#manager",
    "jobs": [
     "ai-eng"
    ],
@@ -4789,7 +4789,7 @@
   },
   {
    "id": "rq-ai-engineer-0340",
-   "ref": "se#aicoding",
+   "ref": "coding#airound",
    "jobs": [
     "ai-eng"
    ],
@@ -4901,7 +4901,7 @@
   },
   {
    "id": "rq-ai-engineer-0348",
-   "ref": "aieng#e-offline",
+   "ref": "design#aieval",
    "jobs": [
     "ai-eng"
    ],
@@ -4943,7 +4943,7 @@
   },
   {
    "id": "rq-ai-engineer-0351",
-   "ref": "design#agents",
+   "ref": "aieng#a-design",
    "jobs": [
     "ai-eng"
    ],
@@ -5125,7 +5125,7 @@
   },
   {
    "id": "rq-ai-engineer-0364",
-   "ref": "hire#screen",
+   "ref": "hire#intro",
    "jobs": [
     "data-sci",
     "ai-eng"
@@ -5198,7 +5198,7 @@
   },
   {
    "id": "rq-ai-engineer-0369",
-   "ref": "aieng#r-design",
+   "ref": "design#rag",
    "jobs": [
     "ai-eng"
    ],
@@ -5380,7 +5380,7 @@
   },
   {
    "id": "rq-ai-engineer-0382",
-   "ref": "se#upset",
+   "ref": "support#u-angry",
    "jobs": [
     "ai-eng"
    ],
@@ -5436,7 +5436,7 @@
   },
   {
    "id": "rq-ai-engineer-0386",
-   "ref": "se#algo",
+   "ref": "coding#cue",
    "jobs": [
     "ai-eng"
    ],
@@ -5478,7 +5478,7 @@
   },
   {
    "id": "rq-ai-engineer-0389",
-   "ref": "se#algo",
+   "ref": "coding#cue",
    "jobs": [
     "ai-eng"
    ],
@@ -5562,7 +5562,7 @@
   },
   {
    "id": "rq-ai-engineer-0395",
-   "ref": "se#algo",
+   "ref": "coding#cue",
    "jobs": [
     "ai-eng"
    ],
@@ -5590,7 +5590,7 @@
   },
   {
    "id": "rq-ai-engineer-0397",
-   "ref": "se#why",
+   "ref": "hire#manager",
    "jobs": [
     "ai-eng"
    ],
@@ -5604,7 +5604,7 @@
   },
   {
    "id": "rq-ai-engineer-0398",
-   "ref": "",
+   "ref": "coding#pyquick",
    "jobs": [
     "ai-eng"
    ],
@@ -5660,7 +5660,7 @@
   },
   {
    "id": "rq-ai-engineer-0402",
-   "ref": "se#algo",
+   "ref": "coding#cue",
    "jobs": [
     "ai-eng"
    ],
@@ -5674,7 +5674,7 @@
   },
   {
    "id": "rq-ai-engineer-0403",
-   "ref": "se#algo",
+   "ref": "coding#cue",
    "jobs": [
     "ai-eng"
    ],
@@ -5786,7 +5786,7 @@
   },
   {
    "id": "rq-ai-engineer-0411",
-   "ref": "se#algo",
+   "ref": "coding#cue",
    "jobs": [
     "ai-eng"
    ],
@@ -5884,7 +5884,7 @@
   },
   {
    "id": "rq-ai-engineer-0418",
-   "ref": "se#algo",
+   "ref": "coding#cue",
    "jobs": [
     "ai-eng"
    ],
@@ -5954,7 +5954,7 @@
   },
   {
    "id": "rq-ai-engineer-0423",
-   "ref": "aieng#r-design",
+   "ref": "design#rag",
    "jobs": [
     "ai-eng"
    ],
@@ -5982,7 +5982,7 @@
   },
   {
    "id": "rq-ai-engineer-0425",
-   "ref": "se#algo",
+   "ref": "coding#cue",
    "jobs": [
     "ai-eng"
    ],
@@ -6038,7 +6038,7 @@
   },
   {
    "id": "rq-ai-engineer-0429",
-   "ref": "",
+   "ref": "coding#pyquick",
    "jobs": [
     "ai-eng"
    ],
@@ -6150,7 +6150,7 @@
   },
   {
    "id": "rq-ai-engineer-0437",
-   "ref": "se#algo",
+   "ref": "coding#cue",
    "jobs": [
     "ai-eng"
    ],
@@ -6318,7 +6318,7 @@
   },
   {
    "id": "rq-ai-engineer-0449",
-   "ref": "se#stories",
+   "ref": "hire#lead",
    "jobs": [
     "ai-eng"
    ],
@@ -6570,7 +6570,7 @@
   },
   {
    "id": "rq-ai-engineer-0467",
-   "ref": "se#why",
+   "ref": "hire#manager",
    "jobs": [
     "ai-eng"
    ],
@@ -6668,7 +6668,7 @@
   },
   {
    "id": "rq-ai-engineer-0474",
-   "ref": "",
+   "ref": "coding#pyquick",
    "jobs": [
     "ai-eng"
    ],
@@ -6920,7 +6920,7 @@
   },
   {
    "id": "rq-ai-engineer-0492",
-   "ref": "coding#linked",
+   "ref": "coding#gen",
    "jobs": [
     "ai-eng"
    ],
@@ -6934,7 +6934,7 @@
   },
   {
    "id": "rq-ai-engineer-0493",
-   "ref": "se#algo",
+   "ref": "coding#cue",
    "jobs": [
     "ai-eng"
    ],
@@ -6962,7 +6962,7 @@
   },
   {
    "id": "rq-ai-engineer-0495",
-   "ref": "coding#stack",
+   "ref": "se#manager",
    "jobs": [
     "ai-eng"
    ],
@@ -6976,7 +6976,7 @@
   },
   {
    "id": "rq-ai-engineer-0496",
-   "ref": "hire#screen",
+   "ref": "hire#intro",
    "jobs": [
     "ai-eng"
    ],
@@ -7005,7 +7005,7 @@
   },
   {
    "id": "rq-ai-engineer-0498",
-   "ref": "se#algo",
+   "ref": "coding#cue",
    "jobs": [
     "swe",
     "ai-eng"
@@ -7245,7 +7245,7 @@
   },
   {
    "id": "rq-ai-engineer-0515",
-   "ref": "se#why",
+   "ref": "hire#manager",
    "jobs": [
     "ai-eng"
    ],
@@ -7371,7 +7371,7 @@
   },
   {
    "id": "rq-ai-engineer-0524",
-   "ref": "se#why",
+   "ref": "hire#manager",
    "jobs": [
     "ai-eng"
    ],
@@ -7413,7 +7413,7 @@
   },
   {
    "id": "rq-ai-engineer-0527",
-   "ref": "aieng#r-design",
+   "ref": "design#rag",
    "jobs": [
     "ai-eng"
    ],
@@ -7595,7 +7595,7 @@
   },
   {
    "id": "rq-ai-engineer-0540",
-   "ref": "hire#screen",
+   "ref": "hire#intro",
    "jobs": [
     "ai-eng"
    ],
@@ -7819,7 +7819,7 @@
   },
   {
    "id": "rq-ai-engineer-0556",
-   "ref": "hire#screen",
+   "ref": "hire#intro",
    "jobs": [
     "ai-eng"
    ],
@@ -7945,7 +7945,7 @@
   },
   {
    "id": "rq-ai-engineer-0565",
-   "ref": "se#algo",
+   "ref": "coding#cue",
    "jobs": [
     "ai-eng"
    ],
@@ -8029,7 +8029,7 @@
   },
   {
    "id": "rq-ai-engineer-0571",
-   "ref": "se#stories",
+   "ref": "hire#lead",
    "jobs": [
     "ai-eng"
    ],
@@ -8141,7 +8141,7 @@
   },
   {
    "id": "rq-ai-engineer-0579",
-   "ref": "se#why",
+   "ref": "hire#manager",
    "jobs": [
     "ai-eng"
    ],
@@ -8225,7 +8225,7 @@
   },
   {
    "id": "rq-ai-engineer-0585",
-   "ref": "se#algo",
+   "ref": "coding#cue",
    "jobs": [
     "ai-eng"
    ],
@@ -8295,7 +8295,7 @@
   },
   {
    "id": "rq-ai-engineer-0590",
-   "ref": "se#algo",
+   "ref": "coding#cue",
    "jobs": [
     "ai-eng"
    ],
@@ -8701,7 +8701,7 @@
   },
   {
    "id": "rq-ai-engineer-0619",
-   "ref": "",
+   "ref": "coding#pyquick",
    "jobs": [
     "ai-eng"
    ],
@@ -9065,7 +9065,7 @@
   },
   {
    "id": "rq-ai-engineer-0645",
-   "ref": "se#algo",
+   "ref": "coding#cue",
    "jobs": [
     "ai-eng"
    ],
@@ -9191,7 +9191,7 @@
   },
   {
    "id": "rq-ai-engineer-0654",
-   "ref": "se#why",
+   "ref": "hire#manager",
    "jobs": [
     "ai-eng"
    ],
@@ -9401,7 +9401,7 @@
   },
   {
    "id": "rq-ai-engineer-0669",
-   "ref": "hire#screen",
+   "ref": "hire#intro",
    "jobs": [
     "ai-eng"
    ],
@@ -9443,7 +9443,7 @@
   },
   {
    "id": "rq-ai-engineer-0672",
-   "ref": "",
+   "ref": "coding#pyquick",
    "jobs": [
     "ai-eng"
    ],
@@ -9527,7 +9527,7 @@
   },
   {
    "id": "rq-ai-engineer-0678",
-   "ref": "se#algo",
+   "ref": "coding#cue",
    "jobs": [
     "ai-eng"
    ],
@@ -9541,7 +9541,7 @@
   },
   {
    "id": "rq-ai-engineer-0679",
-   "ref": "aieng#r-design",
+   "ref": "design#rag",
    "jobs": [
     "ai-eng"
    ],
@@ -9653,7 +9653,7 @@
   },
   {
    "id": "rq-ai-engineer-0687",
-   "ref": "aieng#r-design",
+   "ref": "design#rag",
    "jobs": [
     "ai-eng"
    ],
@@ -9877,7 +9877,7 @@
   },
   {
    "id": "rq-ai-engineer-0703",
-   "ref": "aieng#a-frame",
+   "ref": "aieng#a-graph",
    "jobs": [
     "ai-eng"
    ],
@@ -10003,7 +10003,7 @@
   },
   {
    "id": "rq-ai-engineer-0712",
-   "ref": "",
+   "ref": "coding#pyquick",
    "jobs": [
     "ai-eng"
    ],
@@ -10367,7 +10367,7 @@
   },
   {
    "id": "rq-ai-engineer-0738",
-   "ref": "aieng#r-design",
+   "ref": "design#rag",
    "jobs": [
     "ai-eng"
    ],
@@ -10479,7 +10479,7 @@
   },
   {
    "id": "rq-ai-engineer-0746",
-   "ref": "se#algo",
+   "ref": "coding#cue",
    "jobs": [
     "ai-eng"
    ],
@@ -10563,7 +10563,7 @@
   },
   {
    "id": "rq-ai-engineer-0752",
-   "ref": "se#algo",
+   "ref": "coding#cue",
    "jobs": [
     "ai-eng"
    ],
@@ -10633,7 +10633,7 @@
   },
   {
    "id": "rq-ai-engineer-0757",
-   "ref": "aieng#r-design",
+   "ref": "design#rag",
    "jobs": [
     "ai-eng"
    ],
@@ -10759,7 +10759,7 @@
   },
   {
    "id": "rq-ai-engineer-0766",
-   "ref": "coding#dp",
+   "ref": "coding#lcs",
    "jobs": [
     "ai-eng"
    ],
@@ -10773,7 +10773,7 @@
   },
   {
    "id": "rq-ai-engineer-0767",
-   "ref": "se#algo",
+   "ref": "coding#cue",
    "jobs": [
     "ai-eng"
    ],
@@ -11378,7 +11378,7 @@
   },
   {
    "id": "rq-ai-engineer-0810",
-   "ref": "se#algo",
+   "ref": "coding#cue",
    "jobs": [
     "ai-eng"
    ],
@@ -11420,7 +11420,7 @@
   },
   {
    "id": "rq-ai-engineer-0813",
-   "ref": "aieng#r-design",
+   "ref": "design#rag",
    "jobs": [
     "ai-eng"
    ],
@@ -11434,7 +11434,7 @@
   },
   {
    "id": "rq-ai-engineer-0814",
-   "ref": "se#algo",
+   "ref": "coding#cue",
    "jobs": [
     "ai-eng"
    ],
@@ -11602,7 +11602,7 @@
   },
   {
    "id": "rq-ai-engineer-0826",
-   "ref": "se#algo",
+   "ref": "coding#cue",
    "jobs": [
     "ai-eng"
    ],
@@ -11630,7 +11630,7 @@
   },
   {
    "id": "rq-ai-engineer-0828",
-   "ref": "se#why",
+   "ref": "hire#manager",
    "jobs": [
     "ai-eng"
    ],
@@ -11966,7 +11966,7 @@
   },
   {
    "id": "rq-ai-engineer-0852",
-   "ref": "aieng#r-design",
+   "ref": "design#rag",
    "jobs": [
     "ai-eng"
    ],
@@ -12036,7 +12036,7 @@
   },
   {
    "id": "rq-ai-engineer-0857",
-   "ref": "hire#screen",
+   "ref": "hire#intro",
    "jobs": [
     "ai-eng"
    ],
@@ -12050,7 +12050,7 @@
   },
   {
    "id": "rq-ai-engineer-0858",
-   "ref": "se#why",
+   "ref": "hire#manager",
    "jobs": [
     "ai-eng"
    ],
@@ -12162,7 +12162,7 @@
   },
   {
    "id": "rq-ai-engineer-0866",
-   "ref": "aieng#r-design",
+   "ref": "design#rag",
    "jobs": [
     "ai-eng"
    ],
@@ -12204,7 +12204,7 @@
   },
   {
    "id": "rq-ai-engineer-0869",
-   "ref": "se#algo",
+   "ref": "coding#cue",
    "jobs": [
     "ai-eng"
    ],
@@ -12288,7 +12288,7 @@
   },
   {
    "id": "rq-ai-engineer-0875",
-   "ref": "aieng#r-design",
+   "ref": "design#rag",
    "jobs": [
     "ai-eng"
    ],
@@ -12375,7 +12375,7 @@
   },
   {
    "id": "rq-ai-engineer-0881",
-   "ref": "hire#screen",
+   "ref": "hire#intro",
    "jobs": [
     "swe",
     "ai-eng"
@@ -12418,7 +12418,7 @@
   },
   {
    "id": "rq-ai-engineer-0884",
-   "ref": "se#stories",
+   "ref": "hire#conflict",
    "jobs": [
     "ai-eng"
    ],
@@ -12432,7 +12432,7 @@
   },
   {
    "id": "rq-ai-engineer-0885",
-   "ref": "se#algo",
+   "ref": "coding#cue",
    "jobs": [
     "ai-eng"
    ],
@@ -12516,7 +12516,7 @@
   },
   {
    "id": "rq-ai-engineer-0891",
-   "ref": "se#why",
+   "ref": "hire#manager",
    "jobs": [
     "ai-eng"
    ],
@@ -12628,7 +12628,7 @@
   },
   {
    "id": "rq-ai-engineer-0899",
-   "ref": "aieng#r-design",
+   "ref": "design#rag",
    "jobs": [
     "ai-eng"
    ],
@@ -12642,7 +12642,7 @@
   },
   {
    "id": "rq-ai-engineer-0900",
-   "ref": "coding#stack",
+   "ref": "coding#react",
    "jobs": [
     "swe",
     "ai-eng"
@@ -12874,7 +12874,7 @@
   },
   {
    "id": "rq-ai-engineer-0916",
-   "ref": "se#why",
+   "ref": "hire#manager",
    "jobs": [
     "ai-eng"
    ],
@@ -12902,7 +12902,7 @@
   },
   {
    "id": "rq-ai-engineer-0918",
-   "ref": "se#why",
+   "ref": "hire#manager",
    "jobs": [
     "ai-eng"
    ],
@@ -13129,7 +13129,7 @@
   },
   {
    "id": "rq-ai-engineer-0934",
-   "ref": "se#algo",
+   "ref": "coding#cue",
    "jobs": [
     "swe",
     "ai-eng"
@@ -13173,7 +13173,7 @@
   },
   {
    "id": "rq-ai-engineer-0937",
-   "ref": "hire#screen",
+   "ref": "hire#intro",
    "jobs": [
     "ai-eng"
    ],
@@ -13201,7 +13201,7 @@
   },
   {
    "id": "rq-ai-engineer-0939",
-   "ref": "se#algo",
+   "ref": "coding#cue",
    "jobs": [
     "ai-eng"
    ],
@@ -13369,7 +13369,7 @@
   },
   {
    "id": "rq-ai-engineer-0951",
-   "ref": "se#stories",
+   "ref": "hire#conflict",
    "jobs": [
     "ai-eng"
    ],
@@ -13397,7 +13397,7 @@
   },
   {
    "id": "rq-ai-engineer-0953",
-   "ref": "se#algo",
+   "ref": "coding#cue",
    "jobs": [
     "ai-eng"
    ],
@@ -13439,7 +13439,7 @@
   },
   {
    "id": "rq-ai-engineer-0956",
-   "ref": "aieng#r-design",
+   "ref": "design#rag",
    "jobs": [
     "ai-eng"
    ],
@@ -13467,7 +13467,7 @@
   },
   {
    "id": "rq-ai-engineer-0958",
-   "ref": "hire#screen",
+   "ref": "hire#intro",
    "jobs": [
     "ai-eng"
    ],
@@ -13495,7 +13495,7 @@
   },
   {
    "id": "rq-ai-engineer-0960",
-   "ref": "se#why",
+   "ref": "hire#manager",
    "jobs": [
     "ai-eng"
    ],
@@ -13607,7 +13607,7 @@
   },
   {
    "id": "rq-ai-engineer-0968",
-   "ref": "hire#screen",
+   "ref": "hire#intro",
    "jobs": [
     "ai-eng"
    ],
@@ -13663,7 +13663,7 @@
   },
   {
    "id": "rq-ai-engineer-0972",
-   "ref": "coding#oop",
+   "ref": "coding#solid",
    "jobs": [
     "ai-eng"
    ],
@@ -13761,7 +13761,7 @@
   },
   {
    "id": "rq-ai-engineer-0979",
-   "ref": "se#algo",
+   "ref": "coding#cue",
    "jobs": [
     "ai-eng"
    ],
@@ -14125,7 +14125,7 @@
   },
   {
    "id": "rq-ai-engineer-1005",
-   "ref": "",
+   "ref": "coding#pyquick",
    "jobs": [
     "ai-eng"
    ],
@@ -14237,7 +14237,7 @@
   },
   {
    "id": "rq-ai-engineer-1013",
-   "ref": "hire#screen",
+   "ref": "hire#expect",
    "jobs": [
     "ai-eng"
    ],
@@ -14251,7 +14251,7 @@
   },
   {
    "id": "rq-ai-engineer-1014",
-   "ref": "se#algo",
+   "ref": "coding#cue",
    "jobs": [
     "ai-eng"
    ],
@@ -14307,7 +14307,7 @@
   },
   {
    "id": "rq-ai-engineer-1018",
-   "ref": "hire#screen",
+   "ref": "hire#intro",
    "jobs": [
     "ai-eng"
    ],
@@ -14321,7 +14321,7 @@
   },
   {
    "id": "rq-ai-engineer-1019",
-   "ref": "se#algo",
+   "ref": "coding#cue",
    "jobs": [
     "ai-eng"
    ],
@@ -14349,7 +14349,7 @@
   },
   {
    "id": "rq-ai-engineer-1021",
-   "ref": "",
+   "ref": "coding#pyquick",
    "jobs": [
     "ai-eng"
    ],
@@ -14517,7 +14517,7 @@
   },
   {
    "id": "rq-ai-engineer-1033",
-   "ref": "",
+   "ref": "coding#pyquick",
    "jobs": [
     "ai-eng"
    ],
@@ -14601,7 +14601,7 @@
   },
   {
    "id": "rq-ai-engineer-1039",
-   "ref": "se#why",
+   "ref": "hire#manager",
    "jobs": [
     "ai-eng"
    ],
@@ -14713,7 +14713,7 @@
   },
   {
    "id": "rq-ai-engineer-1047",
-   "ref": "se#algo",
+   "ref": "coding#cue",
    "jobs": [
     "ai-eng"
    ],
@@ -14937,7 +14937,7 @@
   },
   {
    "id": "rq-ai-engineer-1063",
-   "ref": "se#why",
+   "ref": "hire#manager",
    "jobs": [
     "ai-eng"
    ],
@@ -15009,7 +15009,7 @@
   },
   {
    "id": "rq-ai-engineer-1068",
-   "ref": "se#algo",
+   "ref": "coding#cue",
    "jobs": [
     "swe",
     "ai-eng"
@@ -15114,7 +15114,7 @@
   },
   {
    "id": "rq-ai-engineer-1075",
-   "ref": "hire#screen",
+   "ref": "hire#intro",
    "jobs": [
     "swe",
     "ai-eng"
@@ -15143,7 +15143,7 @@
   },
   {
    "id": "rq-ai-engineer-1077",
-   "ref": "se#algo",
+   "ref": "coding#cue",
    "jobs": [
     "ai-eng"
    ],
@@ -15171,7 +15171,7 @@
   },
   {
    "id": "rq-ai-engineer-1079",
-   "ref": "se#why",
+   "ref": "hire#manager",
    "jobs": [
     "ai-eng"
    ],
@@ -15213,7 +15213,7 @@
   },
   {
    "id": "rq-ai-engineer-1082",
-   "ref": "hire#screen",
+   "ref": "hire#intro",
    "jobs": [
     "ai-eng"
    ],
@@ -15227,7 +15227,7 @@
   },
   {
    "id": "rq-ai-engineer-1083",
-   "ref": "se#algo",
+   "ref": "coding#cue",
    "jobs": [
     "ai-eng"
    ],
@@ -15241,7 +15241,7 @@
   },
   {
    "id": "rq-ai-engineer-1084",
-   "ref": "se#algo",
+   "ref": "coding#cue",
    "jobs": [
     "ai-eng"
    ],
@@ -15353,7 +15353,7 @@
   },
   {
    "id": "rq-ai-engineer-1092",
-   "ref": "coding#dp",
+   "ref": "coding#lcs",
    "jobs": [
     "ai-eng"
    ],
@@ -15367,7 +15367,7 @@
   },
   {
    "id": "rq-ai-engineer-1093",
-   "ref": "hire#screen",
+   "ref": "hire#intro",
    "jobs": [
     "ai-eng"
    ],
@@ -15535,7 +15535,7 @@
   },
   {
    "id": "rq-ai-engineer-1105",
-   "ref": "sol-api",
+   "ref": "sup-api",
    "jobs": [
     "ai-eng"
    ],
@@ -15622,7 +15622,7 @@
   },
   {
    "id": "rq-ai-engineer-1111",
-   "ref": "coding#warmups",
+   "ref": "coding#parse",
    "jobs": [
     "swe",
     "ai-eng"
@@ -15951,7 +15951,7 @@
   },
   {
    "id": "rq-ai-engineer-1134",
-   "ref": "se#why",
+   "ref": "hire#manager",
    "jobs": [
     "fde",
     "ai-eng"
@@ -16116,7 +16116,7 @@
   },
   {
    "id": "rq-ai-engineer-1145",
-   "ref": "coding#stack",
+   "ref": "coding#crud",
    "jobs": [
     "swe",
     "ai-eng"
@@ -16290,7 +16290,7 @@
   },
   {
    "id": "rq-ai-engineer-1157",
-   "ref": "aieng#r-design",
+   "ref": "design#rag",
    "jobs": [
     "swe",
     "ai-eng"
@@ -16305,7 +16305,7 @@
   },
   {
    "id": "rq-ai-engineer-1158",
-   "ref": "se#algo",
+   "ref": "coding#cue",
    "jobs": [
     "swe",
     "ai-eng"
@@ -16365,7 +16365,7 @@
   },
   {
    "id": "rq-ai-engineer-1162",
-   "ref": "se#algo",
+   "ref": "coding#cue",
    "jobs": [
     "swe",
     "ai-eng"
@@ -16455,7 +16455,7 @@
   },
   {
    "id": "rq-ai-engineer-1168",
-   "ref": "se#algo",
+   "ref": "coding#cue",
    "jobs": [
     "data-sci",
     "ai-eng"
@@ -16500,7 +16500,7 @@
   },
   {
    "id": "rq-ai-engineer-1171",
-   "ref": "hire#screen",
+   "ref": "hire#intro",
    "jobs": [
     "data-sci",
     "ai-eng"
@@ -16544,7 +16544,7 @@
   },
   {
    "id": "rq-ai-engineer-1174",
-   "ref": "se#algo",
+   "ref": "coding#cue",
    "jobs": [
     "data-analyst",
     "ai-eng"
@@ -16619,7 +16619,7 @@
   },
   {
    "id": "rq-ai-engineer-1179",
-   "ref": "se#algo",
+   "ref": "coding#cue",
    "jobs": [
     "swe",
     "ai-eng"
@@ -16799,7 +16799,7 @@
   },
   {
    "id": "rq-ai-engineer-1191",
-   "ref": "se#algo",
+   "ref": "coding#cue",
    "jobs": [
     "data-sci",
     "ai-eng"
@@ -17024,7 +17024,7 @@
   },
   {
    "id": "rq-ai-engineer-1206",
-   "ref": "aieng#r-design",
+   "ref": "design#rag",
    "jobs": [
     "swe",
     "ai-eng"
@@ -17039,7 +17039,7 @@
   },
   {
    "id": "rq-ai-engineer-1207",
-   "ref": "se#algo",
+   "ref": "coding#cue",
    "jobs": [
     "swe",
     "ai-eng"
@@ -17188,7 +17188,7 @@
   },
   {
    "id": "rq-ai-engineer-1217",
-   "ref": "se#stories",
+   "ref": "hire#conflict",
    "jobs": [
     "swe"
    ],
@@ -17321,7 +17321,7 @@
   },
   {
    "id": "rq-ai-engineer-1226",
-   "ref": "se#stories",
+   "ref": "hire#strengths",
    "jobs": [
     "swe",
     "ai-eng"
@@ -17380,7 +17380,7 @@
   },
   {
    "id": "rq-ai-engineer-1230",
-   "ref": "se#algo",
+   "ref": "coding#cue",
    "jobs": [
     "swe"
    ],
@@ -17408,7 +17408,7 @@
   },
   {
    "id": "rq-ai-engineer-1232",
-   "ref": "design#ownproject",
+   "ref": "se#manager",
    "jobs": [
     "swe"
    ],
@@ -17437,7 +17437,7 @@
   },
   {
    "id": "rq-ai-engineer-1234",
-   "ref": "se#algo",
+   "ref": "coding#cue",
    "jobs": [
     "swe",
     "ai-eng"
@@ -17542,7 +17542,7 @@
   },
   {
    "id": "rq-ai-engineer-1241",
-   "ref": "",
+   "ref": "coding#pyquick",
    "jobs": [
     "data-sci",
     "ai-eng"
@@ -17587,7 +17587,7 @@
   },
   {
    "id": "rq-ai-engineer-1244",
-   "ref": "se#why",
+   "ref": "hire#manager",
    "jobs": [
     "data-sci",
     "ai-eng"
@@ -17662,7 +17662,7 @@
   },
   {
    "id": "rq-ai-engineer-1249",
-   "ref": "se#stories",
+   "ref": "hire#lead",
    "jobs": [
     "data-sci",
     "ai-eng"
@@ -17692,7 +17692,7 @@
   },
   {
    "id": "rq-ai-engineer-1251",
-   "ref": "se#stories",
+   "ref": "hire#conflict",
    "jobs": [
     "data-sci",
     "ai-eng"
@@ -17707,7 +17707,7 @@
   },
   {
    "id": "rq-ai-engineer-1252",
-   "ref": "",
+   "ref": "coding#pyquick",
    "jobs": [
     "data-sci",
     "ai-eng"
@@ -17901,7 +17901,7 @@
   },
   {
    "id": "rq-ai-engineer-1265",
-   "ref": "coding#dp",
+   "ref": "coding#lcs",
    "jobs": [
     "swe",
     "ai-eng"
@@ -18021,7 +18021,7 @@
   },
   {
    "id": "rq-ai-engineer-1273",
-   "ref": "se#algo",
+   "ref": "coding#cue",
    "jobs": [
     "swe",
     "ai-eng"
@@ -18181,7 +18181,7 @@
   },
   {
    "id": "rq-ai-engineer-1284",
-   "ref": "aieng#r-design",
+   "ref": "design#rag",
    "jobs": [
     "swe",
     "ai-eng"
@@ -18376,7 +18376,7 @@
   },
   {
    "id": "rq-ai-engineer-1297",
-   "ref": "hire#screen",
+   "ref": "hire#intro",
    "jobs": [
     "swe",
     "ai-eng"
@@ -18481,7 +18481,7 @@
   },
   {
    "id": "rq-ai-engineer-1304",
-   "ref": "se#why",
+   "ref": "hire#manager",
    "jobs": [
     "swe",
     "ai-eng"
@@ -18616,7 +18616,7 @@
   },
   {
    "id": "rq-ai-engineer-1313",
-   "ref": "se#algo",
+   "ref": "coding#cue",
    "jobs": [
     "data-sci",
     "ai-eng"
@@ -18646,7 +18646,7 @@
   },
   {
    "id": "rq-ai-engineer-1315",
-   "ref": "hire#screen",
+   "ref": "hire#intro",
    "jobs": [
     "data-sci",
     "ai-eng"
@@ -18661,7 +18661,7 @@
   },
   {
    "id": "rq-ai-engineer-1316",
-   "ref": "",
+   "ref": "coding#lld",
    "jobs": [
     "swe",
     "ai-eng"
@@ -18721,7 +18721,7 @@
   },
   {
    "id": "rq-ai-engineer-1320",
-   "ref": "se#algo",
+   "ref": "coding#cue",
    "jobs": [
     "data-sci",
     "ai-eng"
@@ -18826,7 +18826,7 @@
   },
   {
    "id": "rq-ai-engineer-1327",
-   "ref": "aieng#r-design",
+   "ref": "design#rag",
    "jobs": [
     "swe",
     "ai-eng"
@@ -18961,7 +18961,7 @@
   },
   {
    "id": "rq-ai-engineer-1336",
-   "ref": "se#why",
+   "ref": "hire#manager",
    "jobs": [
     "data-sci",
     "ai-eng"
@@ -19169,7 +19169,7 @@
   },
   {
    "id": "rq-ai-engineer-1350",
-   "ref": "se#algo",
+   "ref": "coding#cue",
    "jobs": [
     "data-sci",
     "ai-eng"
@@ -19184,7 +19184,7 @@
   },
   {
    "id": "rq-ai-engineer-1351",
-   "ref": "design#agents",
+   "ref": "aieng#a-design",
    "jobs": [
     "data-sci",
     "ai-eng"
@@ -19304,7 +19304,7 @@
   },
   {
    "id": "rq-ai-engineer-1359",
-   "ref": "se#algo",
+   "ref": "coding#cue",
    "jobs": [
     "data-sci",
     "ai-eng"
@@ -19319,7 +19319,7 @@
   },
   {
    "id": "rq-ai-engineer-1360",
-   "ref": "",
+   "ref": "coding#pyquick",
    "jobs": [
     "data-sci",
     "ai-eng"
@@ -19364,7 +19364,7 @@
   },
   {
    "id": "rq-ai-engineer-1363",
-   "ref": "se#algo",
+   "ref": "coding#cue",
    "jobs": [
     "swe",
     "ai-eng"
@@ -19379,7 +19379,7 @@
   },
   {
    "id": "rq-ai-engineer-1364",
-   "ref": "se#stories",
+   "ref": "hire#conflict",
    "jobs": [
     "swe",
     "ai-eng"
@@ -19570,7 +19570,7 @@
   },
   {
    "id": "rq-ai-engineer-1377",
-   "ref": "se#why",
+   "ref": "hire#manager",
    "jobs": [
     "ai-eng"
    ],
@@ -19846,7 +19846,7 @@
   },
   {
    "id": "rq-ai-engineer-1396",
-   "ref": "se#algo",
+   "ref": "coding#cue",
    "jobs": [
     "swe",
     "ai-eng"
@@ -19876,7 +19876,7 @@
   },
   {
    "id": "rq-ai-engineer-1398",
-   "ref": "",
+   "ref": "coding#deadlock",
    "jobs": [
     "swe",
     "ai-eng"
@@ -20171,7 +20171,7 @@
   },
   {
    "id": "rq-ai-engineer-1418",
-   "ref": "se#algo",
+   "ref": "coding#cue",
    "jobs": [
     "data-analyst",
     "ai-eng"
@@ -20303,7 +20303,7 @@
   },
   {
    "id": "rq-ai-engineer-1427",
-   "ref": "se#algo",
+   "ref": "coding#cue",
    "jobs": [
     "ai-eng"
    ],
@@ -20373,7 +20373,7 @@
   },
   {
    "id": "rq-ai-engineer-1432",
-   "ref": "se#algo",
+   "ref": "coding#cue",
    "jobs": [
     "ai-eng"
    ],
@@ -20683,7 +20683,7 @@
   },
   {
    "id": "rq-ai-engineer-1454",
-   "ref": "se#algo",
+   "ref": "coding#cue",
    "jobs": [
     "swe",
     "ai-eng"
@@ -20755,7 +20755,7 @@
   },
   {
    "id": "rq-ai-engineer-1459",
-   "ref": "se#why",
+   "ref": "hire#manager",
    "jobs": [
     "data-sci",
     "ai-eng"
@@ -20845,7 +20845,7 @@
   },
   {
    "id": "rq-ai-engineer-1465",
-   "ref": "se#why",
+   "ref": "hire#manager",
    "jobs": [
     "data-sci",
     "ai-eng"
@@ -20905,7 +20905,7 @@
   },
   {
    "id": "rq-ai-engineer-1469",
-   "ref": "coding#stack",
+   "ref": "coding#parse",
    "jobs": [
     "swe",
     "ai-eng"
@@ -20950,7 +20950,7 @@
   },
   {
    "id": "rq-ai-engineer-1472",
-   "ref": "se#algo",
+   "ref": "coding#cue",
    "jobs": [
     "devops",
     "ai-eng"
@@ -21040,7 +21040,7 @@
   },
   {
    "id": "rq-ai-engineer-1478",
-   "ref": "se#why",
+   "ref": "hire#manager",
    "jobs": [
     "devops",
     "ai-eng"
@@ -21055,7 +21055,7 @@
   },
   {
    "id": "rq-ai-engineer-1479",
-   "ref": "design#ownproject",
+   "ref": "se#manager",
    "jobs": [
     "devops",
     "ai-eng"
@@ -21190,7 +21190,7 @@
   },
   {
    "id": "rq-ai-engineer-1488",
-   "ref": "se#why",
+   "ref": "hire#manager",
    "jobs": [
     "data-sci",
     "ai-eng"
@@ -21280,7 +21280,7 @@
   },
   {
    "id": "rq-ai-engineer-1494",
-   "ref": "aieng#r-design",
+   "ref": "design#rag",
    "jobs": [
     "data-sci",
     "ai-eng"
@@ -21310,7 +21310,7 @@
   },
   {
    "id": "rq-ai-engineer-1496",
-   "ref": "coding#dp",
+   "ref": "coding#lcs",
    "jobs": [
     "swe",
     "ai-eng"
@@ -21400,7 +21400,7 @@
   },
   {
    "id": "rq-ai-engineer-1502",
-   "ref": "se#algo",
+   "ref": "coding#cue",
    "jobs": [
     "swe",
     "ai-eng"
@@ -21514,7 +21514,7 @@
   },
   {
    "id": "rq-ai-engineer-1510",
-   "ref": "se#algo",
+   "ref": "coding#cue",
    "jobs": [
     "swe",
     "ai-eng"
@@ -21684,7 +21684,7 @@
   },
   {
    "id": "rq-ai-engineer-1522",
-   "ref": "aieng#r-design",
+   "ref": "design#rag",
    "jobs": [
     "ai-eng"
    ],
@@ -21754,7 +21754,7 @@
   },
   {
    "id": "rq-ai-engineer-1527",
-   "ref": "se#stories",
+   "ref": "hire#conflict",
    "jobs": [
     "ai-eng"
    ],
@@ -21782,7 +21782,7 @@
   },
   {
    "id": "rq-ai-engineer-1529",
-   "ref": "se#algo",
+   "ref": "coding#cue",
    "jobs": [
     "ai-eng"
    ],
@@ -22237,7 +22237,7 @@
   },
   {
    "id": "rq-ai-engineer-1561",
-   "ref": "se#algo",
+   "ref": "coding#cue",
    "jobs": [
     "swe",
     "ai-eng"
@@ -22357,7 +22357,7 @@
   },
   {
    "id": "rq-ai-engineer-1569",
-   "ref": "se#algo",
+   "ref": "coding#cue",
    "jobs": [
     "swe",
     "ai-eng"
@@ -22515,7 +22515,7 @@
   },
   {
    "id": "rq-ai-engineer-1580",
-   "ref": "se#stories",
+   "ref": "hire#conflict",
    "jobs": [
     "ai-eng"
    ],
@@ -22684,7 +22684,7 @@
   },
   {
    "id": "rq-ai-engineer-1592",
-   "ref": "se#algo",
+   "ref": "coding#cue",
    "jobs": [
     "ai-eng"
    ],
@@ -22886,7 +22886,7 @@
   },
   {
    "id": "rq-ai-engineer-1606",
-   "ref": "se#algo",
+   "ref": "coding#cue",
    "jobs": [
     "swe"
    ],
@@ -22988,7 +22988,7 @@
   },
   {
    "id": "rq-ai-engineer-1613",
-   "ref": "coding#heap",
+   "ref": "coding#cpp",
    "jobs": [
     "swe"
    ],
@@ -23269,7 +23269,7 @@
   },
   {
    "id": "rq-ai-engineer-1632",
-   "ref": "se#algo",
+   "ref": "coding#cue",
    "jobs": [
     "swe",
     "ai-eng"
@@ -23313,7 +23313,7 @@
   },
   {
    "id": "rq-ai-engineer-1635",
-   "ref": "se#algo",
+   "ref": "coding#cue",
    "jobs": [
     "swe"
    ],
@@ -23385,7 +23385,7 @@
   },
   {
    "id": "rq-ai-engineer-1640",
-   "ref": "se#algo",
+   "ref": "coding#cue",
    "jobs": [
     "swe",
     "ai-eng"
@@ -23415,7 +23415,7 @@
   },
   {
    "id": "rq-ai-engineer-1642",
-   "ref": "se#algo",
+   "ref": "coding#cue",
    "jobs": [
     "swe"
    ],
@@ -23457,7 +23457,7 @@
   },
   {
    "id": "rq-ai-engineer-1645",
-   "ref": "se#algo",
+   "ref": "coding#cue",
    "jobs": [
     "ai-eng"
    ],
@@ -23529,7 +23529,7 @@
   },
   {
    "id": "rq-ai-engineer-1650",
-   "ref": "se#algo",
+   "ref": "coding#cue",
    "jobs": [
     "swe",
     "ai-eng"
@@ -23661,7 +23661,7 @@
   },
   {
    "id": "rq-ai-engineer-1659",
-   "ref": "se#algo",
+   "ref": "coding#cue",
    "jobs": [
     "swe",
     "ai-eng"
@@ -23837,7 +23837,7 @@
   },
   {
    "id": "rq-ai-engineer-1671",
-   "ref": "network#methods",
+   "ref": "network#http",
    "jobs": [
     "swe",
     "ai-eng"
@@ -23852,7 +23852,7 @@
   },
   {
    "id": "rq-ai-engineer-1672",
-   "ref": "",
+   "ref": "coding#deadlock",
    "jobs": [
     "swe",
     "ai-eng"
@@ -23867,7 +23867,7 @@
   },
   {
    "id": "rq-ai-engineer-1673",
-   "ref": "coding#dp",
+   "ref": "coding#lcs",
    "jobs": [
     "swe",
     "ai-eng"
@@ -23912,7 +23912,7 @@
   },
   {
    "id": "rq-ai-engineer-1676",
-   "ref": "hire#screen",
+   "ref": "hire#intro",
    "jobs": [
     "swe",
     "ai-eng"
@@ -24167,7 +24167,7 @@
   },
   {
    "id": "rq-ai-engineer-1693",
-   "ref": "se#stories",
+   "ref": "hire#lead",
    "jobs": [
     "swe",
     "ai-eng"
@@ -24197,7 +24197,7 @@
   },
   {
    "id": "rq-ai-engineer-1695",
-   "ref": "",
+   "ref": "design#workflow",
    "jobs": [
     "swe",
     "ai-eng"
@@ -24242,7 +24242,7 @@
   },
   {
    "id": "rq-ai-engineer-1698",
-   "ref": "se#why",
+   "ref": "hire#manager",
    "jobs": [
     "swe",
     "ai-eng"
@@ -24329,7 +24329,7 @@
   },
   {
    "id": "rq-ai-engineer-1704",
-   "ref": "se#algo",
+   "ref": "coding#cue",
    "jobs": [
     "swe",
     "ai-eng"
@@ -24463,7 +24463,7 @@
   },
   {
    "id": "rq-ai-engineer-1713",
-   "ref": "se#algo",
+   "ref": "coding#cue",
    "jobs": [
     "ai-eng"
    ],
@@ -24535,7 +24535,7 @@
   },
   {
    "id": "rq-ai-engineer-1718",
-   "ref": "se#algo",
+   "ref": "coding#cue",
    "jobs": [
     "swe",
     "ai-eng"
@@ -24652,7 +24652,7 @@
   },
   {
    "id": "rq-ai-engineer-1726",
-   "ref": "se#algo",
+   "ref": "coding#cue",
    "jobs": [
     "swe",
     "ai-eng"
@@ -24868,7 +24868,7 @@
   },
   {
    "id": "rq-ai-engineer-1741",
-   "ref": "design#agents",
+   "ref": "aieng#a-design",
    "jobs": [
     "swe",
     "ai-eng"
@@ -24943,7 +24943,7 @@
   },
   {
    "id": "rq-ai-engineer-1746",
-   "ref": "aieng#r-design",
+   "ref": "design#rag",
    "jobs": [
     "swe",
     "ai-eng"
@@ -25033,7 +25033,7 @@
   },
   {
    "id": "rq-ai-engineer-1752",
-   "ref": "se#why",
+   "ref": "hire#manager",
    "jobs": [
     "swe",
     "ai-eng"
@@ -25048,7 +25048,7 @@
   },
   {
    "id": "rq-ai-engineer-1753",
-   "ref": "hire#screen",
+   "ref": "hire#intro",
    "jobs": [
     "swe",
     "ai-eng"
@@ -25078,7 +25078,7 @@
   },
   {
    "id": "rq-ai-engineer-1755",
-   "ref": "se#why",
+   "ref": "se#manager",
    "jobs": [
     "swe",
     "ai-eng"
@@ -25299,7 +25299,7 @@
   },
   {
    "id": "rq-ai-engineer-1770",
-   "ref": "se#algo",
+   "ref": "coding#cue",
    "jobs": [
     "swe"
    ],
@@ -25433,7 +25433,7 @@
   },
   {
    "id": "rq-ai-engineer-1779",
-   "ref": "",
+   "ref": "design#leaderboard",
    "jobs": [
     "swe",
     "ai-eng"
@@ -25491,7 +25491,7 @@
   },
   {
    "id": "rq-ai-engineer-1783",
-   "ref": "se#why",
+   "ref": "hire#manager",
    "jobs": [
     "fde"
    ],
@@ -25505,7 +25505,7 @@
   },
   {
    "id": "rq-ai-engineer-1784",
-   "ref": "se#algo",
+   "ref": "coding#cue",
    "jobs": [
     "fde"
    ],
@@ -25547,7 +25547,7 @@
   },
   {
    "id": "rq-ai-engineer-1787",
-   "ref": "se#algo",
+   "ref": "coding#cue",
    "jobs": [
     "fde"
    ],
@@ -25590,7 +25590,7 @@
   },
   {
    "id": "rq-ai-engineer-1790",
-   "ref": "design#agents",
+   "ref": "aieng#a-design",
    "jobs": [
     "fde",
     "ai-eng"
@@ -25650,7 +25650,7 @@
   },
   {
    "id": "rq-ai-engineer-1794",
-   "ref": "se#algo",
+   "ref": "coding#cue",
    "jobs": [
     "fde"
    ],
@@ -25664,7 +25664,7 @@
   },
   {
    "id": "rq-ai-engineer-1795",
-   "ref": "se#why",
+   "ref": "hire#manager",
    "jobs": [
     "fde"
    ],
@@ -25751,7 +25751,7 @@
   },
   {
    "id": "rq-ai-engineer-1801",
-   "ref": "",
+   "ref": "design#workflow",
    "jobs": [
     "fde"
    ],
@@ -25905,7 +25905,7 @@
   },
   {
    "id": "rq-ai-engineer-1812",
-   "ref": "",
+   "ref": "coding#closure",
    "jobs": [
     "ai-eng"
    ],
@@ -25947,7 +25947,7 @@
   },
   {
    "id": "rq-ai-engineer-1815",
-   "ref": "aieng#d-live",
+   "ref": "ginf-frontend",
    "jobs": [
     "ai-eng"
    ],
@@ -26087,7 +26087,7 @@
   },
   {
    "id": "rq-ai-engineer-1825",
-   "ref": "design#agents",
+   "ref": "aieng#a-design",
    "jobs": [
     "ai-eng"
    ],
@@ -26241,7 +26241,7 @@
   },
   {
    "id": "rq-ai-engineer-1836",
-   "ref": "design#ownproject",
+   "ref": "se#manager",
    "jobs": [
     "ai-eng"
    ],
@@ -26311,7 +26311,7 @@
   },
   {
    "id": "rq-ai-engineer-1841",
-   "ref": "",
+   "ref": "design#shortlink",
    "jobs": [
     "ai-eng"
    ],
@@ -26325,7 +26325,7 @@
   },
   {
    "id": "rq-ai-engineer-1842",
-   "ref": "design#agents",
+   "ref": "aieng#a-design",
    "jobs": [
     "ai-eng"
    ],
@@ -27417,7 +27417,7 @@
   },
   {
    "id": "rq-ai-engineer-1920",
-   "ref": "aieng#d-live",
+   "ref": "aieng#d-chat",
    "jobs": [
     "ai-eng"
    ],
@@ -27809,7 +27809,7 @@
   },
   {
    "id": "rq-ai-engineer-1948",
-   "ref": "se#why",
+   "ref": "chg-aicost",
    "jobs": [
     "ai-eng"
    ],
@@ -27956,7 +27956,7 @@
   },
   {
    "id": "rq-ai-engineer-1958",
-   "ref": "coding#warmups",
+   "ref": "coding#parse",
    "jobs": [
     "swe",
     "ai-eng"
@@ -27971,7 +27971,7 @@
   },
   {
    "id": "rq-ai-engineer-1959",
-   "ref": "aieng#e-offline",
+   "ref": "design#aieval",
    "jobs": [
     "ai-eng"
    ],
@@ -28083,7 +28083,7 @@
   },
   {
    "id": "rq-ai-engineer-1967",
-   "ref": "",
+   "ref": "design#lock",
    "jobs": [
     "ai-eng"
    ],
@@ -28097,7 +28097,7 @@
   },
   {
    "id": "rq-ai-engineer-1968",
-   "ref": "coding#sortkey",
+   "ref": "coding#select",
    "jobs": [
     "ai-eng"
    ],
@@ -28489,7 +28489,7 @@
   },
   {
    "id": "rq-ai-engineer-1996",
-   "ref": "se#algo",
+   "ref": "coding#cue",
    "jobs": [
     "ai-eng"
    ],
@@ -28559,7 +28559,7 @@
   },
   {
    "id": "rq-ai-engineer-2001",
-   "ref": "",
+   "ref": "coding#pyquick",
    "jobs": [
     "ai-eng"
    ],
@@ -28881,7 +28881,7 @@
   },
   {
    "id": "rq-ai-engineer-2024",
-   "ref": "aieng#e-offline",
+   "ref": "design#aieval",
    "jobs": [
     "ai-eng"
    ],
@@ -29245,7 +29245,7 @@
   },
   {
    "id": "rq-ai-engineer-2050",
-   "ref": "aieng#d-live",
+   "ref": "aieng#d-chat",
    "jobs": [
     "ai-eng"
    ],
@@ -29343,7 +29343,7 @@
   },
   {
    "id": "rq-ai-engineer-2057",
-   "ref": "aieng#d-live",
+   "ref": "aieng#d-chat",
    "jobs": [
     "ai-eng"
    ],
@@ -29637,7 +29637,7 @@
   },
   {
    "id": "rq-ai-engineer-2078",
-   "ref": "coding#dp",
+   "ref": "coding#lcs",
    "jobs": [
     "ai-eng"
    ],
@@ -29847,7 +29847,7 @@
   },
   {
    "id": "rq-ai-engineer-2093",
-   "ref": "",
+   "ref": "design#lock",
    "jobs": [
     "ai-eng"
    ],
@@ -29897,7 +29897,7 @@
     "Walk through a complete RAG pipeline, from the document to the answer."
    ]
   },
-  "aieng#r-design": {
+  "design#rag": {
    "ask": "Design a RAG system for a company with documents and business data.",
    "also": [
     "Design a RAG assistant for customer support.",
@@ -29971,13 +29971,6 @@
     "Which biases does an LLM judge have?"
    ]
   },
-  "aieng#e-offline": {
-   "ask": "How did you build your test set, and what makes it a good one?",
-   "also": [
-    "A prompt works for you and fails for 8% of users. What do you do?",
-    "How big is your test set, and where do the examples come from?"
-   ]
-  },
   "aieng#e-regress": {
    "ask": "A new model version is out. How do you decide whether to switch?",
    "also": [
@@ -30005,7 +29998,7 @@
     "How would you make this ten times faster?"
    ]
   },
-  "aieng#d-live": {
+  "coding#service": {
    "ask": "How do you stream an answer to the browser, and what happens when the connection breaks?",
    "also": [
     "Server-sent events or WebSocket: which one, and why?"
@@ -30119,7 +30112,10 @@
   "design#aieval": {
    "ask": "How do you evaluate the answers of an LLM?",
    "also": [
-    "Which metrics would you use for an LLM system?"
+    "Which metrics would you use for an LLM system?",
+    "How did you build your test set, and what makes it a good one?",
+    "A prompt works for you and fails for 8% of users. What do you do?",
+    "How big is your test set, and where do the examples come from?"
    ]
   },
   "design#guardrails": {
@@ -30190,7 +30186,7 @@
     "Which decision in your take-home would you change?"
    ]
   },
-  "design#ownproject": {
+  "se#manager": {
    "ask": "Explain the architecture of a system that you built.",
    "also": [
     "If you built it again, what would you do differently?"
@@ -30464,238 +30460,124 @@
     "Read a CSV file and fill the missing values with the median.",
     "How do you work with missing data?"
    ]
+  },
+  "design#labeling": {
+   "ask": "Users bring data, and your server labels it with functions. Design it.",
+   "also": [
+    "Design a system that makes a training set with labeling functions."
+   ]
+  },
+  "hire#conflict": {
+   "ask": "Tell me about a conflict with a coworker. How did it end?",
+   "also": [
+    "How do you handle conflict at work?",
+    "How do you deal with a difficult stakeholder?",
+    "You and a stakeholder did not agree. What happened?",
+    "Tell me about a time you clashed with the engineers.",
+    "Tell me about a conflict that never got solved."
+   ]
+  },
+  "design#searchbox": {
+   "ask": "Design a search box with suggestions while people type.",
+   "also": [
+    "Design autocomplete.",
+    "Design a search system that supports several kinds of queries."
+   ]
+  },
+  "design#filestore": {
+   "ask": "Design a service like Dropbox, and store the same file only once.",
+   "also": [
+    "Design an upload service for large files that also finds duplicates.",
+    "Upload a file over TCP and show live progress.",
+    "Design an upload API for very many files with Node and Postgres."
+   ]
+  },
+  "design#workflow": {
+   "ask": "Design a process over eight systems that can stop halfway and go on by itself.",
+   "also": [
+    "Somebody leaves the company. Close all their access with one call.",
+    "Design a refund process.",
+    "Design a system that shows the state of a tax refund.",
+    "What is a saga?"
+   ]
+  },
+  "coding#pyquick": {
+   "ask": "A few quick Python questions first. What do args and kwargs do?",
+   "also": [
+    "Why does Python round 6.5 to 6, but 7.5 to 8?",
+    "What is the walrus operator?",
+    "What is the difference between a list and an array?",
+    "Is Python compiled or interpreted?",
+    "What is a lambda in Python?",
+    "When would you use Python rather than Java?"
+   ]
+  },
+  "coding#lcs": {
+   "ask": "How long is the longest common subsequence of two strings?",
+   "also": [
+    "Find the longest increasing subsequence.",
+    "Explain Kadane's algorithm.",
+    "Find the longest common substring of several strings."
+   ]
+  },
+  "hire#lead": {
+   "ask": "How would you describe your leadership style?",
+   "also": [
+    "How do you lead people?",
+    "Tell me about a team that you led well.",
+    "How do you keep your best people motivated?",
+    "You run several programs. How deep do you go into the technology of each?"
+   ]
+  },
+  "coding#parse": {
+   "ask": "Check whether a string is a valid IPv4 address.",
+   "also": [
+    "Build a basic calculator for a string such as 2 + 3 * (4 - 1).",
+    "Multiply two very big numbers that are given as strings."
+   ]
+  },
+  "hire#strengths": {
+   "ask": "What are your strengths, and why should we hire you?",
+   "also": [
+    "What are your strengths and weaknesses?",
+    "What score would your manager give you, and why?",
+    "How would your teammates describe you?",
+    "What does your ideal team look like?",
+    "In your last job, how was your work measured?"
+   ]
+  },
+  "coding#deadlock": {
+   "ask": "What is a deadlock, and how do you prevent one?",
+   "also": [
+    "Which conditions does a deadlock need?",
+    "What is the difference between a deadlock and a livelock?",
+    "A program hangs. How do you find out if it is a deadlock?"
+   ]
+  },
+  "coding#cpp": {
+   "ask": "How do new and delete differ from malloc and free in C++?",
+   "also": [
+    "How do you avoid memory leaks in C++?",
+    "What is a virtual function table?",
+    "Compare a compiled and an interpreted language, such as C++ and Python.",
+    "What is the difference between JIT and AOT compilation?"
+   ]
+  },
+  "design#leaderboard": {
+   "ask": "Design the leaderboard of an online game.",
+   "also": [
+    "Show the first ten players and my own place.",
+    "How do you keep a ranking almost live?"
+   ]
+  },
+  "coding#select": {
+   "ask": "Find the k-th largest number without sorting the whole list.",
+   "also": [
+    "Find the median of a billion unordered numbers.",
+    "How does quickselect work, and what does it cost?"
+   ]
   }
  },
- "missing": [
-  {
-   "ask": "Python in depth: lists and tuples, decorators, generators, threads, processes and asyncio, the GIL.",
-   "rows": [
-    "rq-ai-engineer-0197",
-    "rq-ai-engineer-0362",
-    "rq-ai-engineer-0398",
-    "rq-ai-engineer-0429",
-    "rq-ai-engineer-0474",
-    "rq-ai-engineer-0619",
-    "rq-ai-engineer-0672",
-    "rq-ai-engineer-0712",
-    "rq-ai-engineer-0748",
-    "rq-ai-engineer-0987",
-    "rq-ai-engineer-1005",
-    "rq-ai-engineer-1021",
-    "rq-ai-engineer-1033",
-    "rq-ai-engineer-1224",
-    "rq-ai-engineer-1241",
-    "rq-ai-engineer-1252",
-    "rq-ai-engineer-1288",
-    "rq-ai-engineer-1325",
-    "rq-ai-engineer-1360",
-    "rq-ai-engineer-1545",
-    "rq-ai-engineer-1646",
-    "rq-ai-engineer-1670",
-    "rq-ai-engineer-1674",
-    "rq-ai-engineer-1849",
-    "rq-ai-engineer-1929",
-    "rq-ai-engineer-1957",
-    "rq-ai-engineer-2001"
-   ],
-   "jobs": [
-    "ai-eng",
-    "swe",
-    "data-sci"
-   ],
-   "why": "No part of the site answers this. The session rq-developer has claimed the answer."
-  },
-  {
-   "ask": "What are the four ideas of object-oriented programming? Explain the SOLID principles.",
-   "rows": [
-    "rq-ai-engineer-0166",
-    "rq-ai-engineer-0205",
-    "rq-ai-engineer-0254",
-    "rq-ai-engineer-0533",
-    "rq-ai-engineer-0538",
-    "rq-ai-engineer-0547",
-    "rq-ai-engineer-0942",
-    "rq-ai-engineer-0972",
-    "rq-ai-engineer-1002",
-    "rq-ai-engineer-1272",
-    "rq-ai-engineer-1280",
-    "rq-ai-engineer-1289",
-    "rq-ai-engineer-1294",
-    "rq-ai-engineer-1394",
-    "rq-ai-engineer-1400",
-    "rq-ai-engineer-1453",
-    "rq-ai-engineer-1458",
-    "rq-ai-engineer-1487"
-   ],
-   "jobs": [
-    "ai-eng",
-    "swe"
-   ],
-   "why": "No part of the site answers this. The session rq-developer has claimed the answer."
-  },
-  {
-   "ask": "Design a classic system: file storage, a scheduler, a ride service or a leaderboard.",
-   "rows": [
-    "rq-ai-engineer-0019",
-    "rq-ai-engineer-0087",
-    "rq-ai-engineer-0095",
-    "rq-ai-engineer-0099",
-    "rq-ai-engineer-0153",
-    "rq-ai-engineer-0167",
-    "rq-ai-engineer-0279",
-    "rq-ai-engineer-0285",
-    "rq-ai-engineer-0890",
-    "rq-ai-engineer-1316",
-    "rq-ai-engineer-1567",
-    "rq-ai-engineer-1695",
-    "rq-ai-engineer-1779",
-    "rq-ai-engineer-1801",
-    "rq-ai-engineer-1841",
-    "rq-ai-engineer-1967",
-    "rq-ai-engineer-2093"
-   ],
-   "jobs": [
-    "ai-eng",
-    "swe",
-    "fde"
-   ],
-   "why": "No part of the site answers this. The session rq-developer has claimed the answer."
-  },
-  {
-   "ask": "A small dynamic programming task, such as the longest common subsequence.",
-   "rows": [
-    "rq-ai-engineer-0251",
-    "rq-ai-engineer-0368",
-    "rq-ai-engineer-0455",
-    "rq-ai-engineer-0546",
-    "rq-ai-engineer-0766",
-    "rq-ai-engineer-0794",
-    "rq-ai-engineer-1092",
-    "rq-ai-engineer-1173",
-    "rq-ai-engineer-1265",
-    "rq-ai-engineer-1293",
-    "rq-ai-engineer-1307",
-    "rq-ai-engineer-1392",
-    "rq-ai-engineer-1496",
-    "rq-ai-engineer-1673",
-    "rq-ai-engineer-2078"
-   ],
-   "jobs": [
-    "ai-eng",
-    "swe",
-    "data-analyst"
-   ],
-   "why": "No part of the site answers this. The session rq-developer has claimed the answer."
-  },
-  {
-   "ask": "Check whether the brackets in a string are balanced.",
-   "rows": [
-    "rq-ai-engineer-0129",
-    "rq-ai-engineer-0454",
-    "rq-ai-engineer-0495",
-    "rq-ai-engineer-0900",
-    "rq-ai-engineer-0935",
-    "rq-ai-engineer-1145",
-    "rq-ai-engineer-1264",
-    "rq-ai-engineer-1390",
-    "rq-ai-engineer-1469",
-    "rq-ai-engineer-1631",
-    "rq-ai-engineer-1859",
-    "rq-ai-engineer-2076"
-   ],
-   "jobs": [
-    "ai-eng",
-    "swe"
-   ],
-   "why": "No part of the site answers this. The session rq-developer has claimed the answer."
-  },
-  {
-   "ask": "Reverse a string without the built-in function.",
-   "rows": [
-    "rq-ai-engineer-0846",
-    "rq-ai-engineer-1062",
-    "rq-ai-engineer-1102",
-    "rq-ai-engineer-1111",
-    "rq-ai-engineer-1287",
-    "rq-ai-engineer-1958"
-   ],
-   "jobs": [
-    "ai-eng",
-    "swe"
-   ],
-   "why": "No part of the site answers this. The session rq-developer has claimed the answer."
-  },
-  {
-   "ask": "Write merge sort, or sort version numbers.",
-   "rows": [
-    "rq-ai-engineer-0928",
-    "rq-ai-engineer-1386",
-    "rq-ai-engineer-1688",
-    "rq-ai-engineer-1968",
-    "rq-ai-engineer-1985"
-   ],
-   "jobs": [
-    "ai-eng",
-    "swe"
-   ],
-   "why": "No part of the site answers this. The session rq-developer has claimed the answer."
-  },
-  {
-   "ask": "Reverse a linked list.",
-   "rows": [
-    "rq-ai-engineer-0492",
-    "rq-ai-engineer-1912",
-    "rq-ai-engineer-1972"
-   ],
-   "jobs": [
-    "ai-eng"
-   ],
-   "why": "No part of the site answers this. The session rq-developer has claimed the answer."
-  },
-  {
-   "ask": "Solve an array task with XOR.",
-   "rows": [
-    "rq-ai-engineer-1324",
-    "rq-ai-engineer-1389"
-   ],
-   "jobs": [
-    "swe",
-    "ai-eng"
-   ],
-   "why": "No part of the site answers this. The session rq-developer has claimed the answer."
-  },
-  {
-   "ask": "What is a deadlock?",
-   "rows": [
-    "rq-ai-engineer-1398",
-    "rq-ai-engineer-1672"
-   ],
-   "jobs": [
-    "swe",
-    "ai-eng"
-   ],
-   "why": "No part of the site answers this. The session rq-developer has claimed the answer."
-  },
-  {
-   "ask": "Write a debounce function in JavaScript.",
-   "rows": [
-    "rq-ai-engineer-1812"
-   ],
-   "jobs": [
-    "ai-eng"
-   ],
-   "why": "No part of the site answers this. The session rq-developer has claimed the answer."
-  },
-  {
-   "ask": "Search a rotated sorted array.",
-   "rows": [
-    "rq-ai-engineer-1906"
-   ],
-   "jobs": [
-    "ai-eng"
-   ],
-   "why": "No part of the site answers this. The session rq-developer has claimed the answer."
-  }
- ],
+ "missing": [],
  "dupes": []
 }

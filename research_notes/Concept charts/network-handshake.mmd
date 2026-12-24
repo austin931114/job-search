@@ -1,0 +1,9 @@
+flowchart TD
+  accTitle: Connection refused or timeout?
+  accDescr: The client sends a SYN. A SYN-ACK means a program listens and the connection opens. A reset means refused: usually nothing listens, so check the app. Silence means a timeout: check the route and the firewall.
+  a([Client sends SYN]) --> q{{What comes back?}}:::key
+  q -->|reset| r[Connection<br/>refused]:::bad
+  q -->|SYN-ACK| ok[ACK, then<br/>data flows]:::good
+  q -->|nothing| t[Timeout]:::bad
+  r --> r2[Check the app<br/>and port]
+  t --> t2[Check route<br/>and firewall]

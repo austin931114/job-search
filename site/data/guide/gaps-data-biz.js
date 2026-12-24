@@ -321,7 +321,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       "**Queues, retries, limits and caches:** Queues, retries, idempotency and dead letter queues in general",
       "**Data pipelines: load, schedule, repair:** Schedules, Airflow retries, change data capture and repairs",
       "**dbt:** The transforms that run after the load",
-      "**Warehouses: speed and cost:** Snowflake load options and cost",
+      "**Warehouses and Snowflake: speed, cost and sharing:** Snowflake load options and cost",
       "**Related jobs: architect, implementation, integration, delivery:** Integration engineer and Salesforce platform rounds",
       "**Tools in the posting that you have not used:** Power Automate, and how to answer for a tool you have not used",
       "**CRM data: duplicates, clean records and safe bulk changes:** Matching and merging duplicates inside a CRM",
@@ -871,7 +871,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       "**How sign-in works: Google login, company login and tokens:** Accounts and access when people join and leave",
       "**Windows accounts, PCs and the IT service desk:** New hire accounts and groups in Microsoft 365",
       "**Products of six employers: Outreach, Affirm, Ramp, NetSuite, Rescale, Schneider Electric:** Order to cash in SAP: sold-to, ship-to, pricing and credit blocks",
-      "**Onboarding and customer success:** Launching a customer: plans and success measures"
+      "**Keeping a customer: onboarding, accounts at risk, renewals:** launching a customer: plans and success measures"
      ],
      "tier": "less",
      "part": "deep"
@@ -1504,7 +1504,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       "**Scope, schedule and critical path:** link types, lags and leads, and finding the critical path by hand",
       "**Agile basics and writing a user story:** Jira's levels, epics and Kanban",
       "**Connect two systems:** no-code automation with Zapier, Make and n8n, and what to do when a step fails",
-      "**Prioritization and intake: RICE, one front door and a capacity budget:** the intake and scoring process that these tools hold"
+      "**Stakeholders, priorities and status reports:** the intake and scoring process that these tools hold"
      ],
      "tier": "less",
      "part": "deep"
@@ -1860,7 +1860,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep"
     },
     {
-     "p": "Cost of delay, WSJF with a worked example, and the answer when every manager says theirs is urgent are in Stakeholders and status reports. MoSCoW and Kanban are in \"Agile basics and writing a user story\", and scoring AI ideas is in AI at work: use cases, value and rules. This subject adds RICE and the mechanics of one front door for a shared team; building that front door in Asana or Jira is in Work tracking tools by name: Jira, Asana, Airtable, Smartsheet, MS Project.",
+     "p": "Cost of delay, WSJF with a worked example, and the answer when every manager says theirs is urgent are in \"Pushing back: urgent requests, conflicting dashboards, and Excel habits\". MoSCoW and Kanban are in \"Agile basics and writing a user story\", and scoring AI ideas is in AI at work: use cases, value and rules. This part adds RICE and the mechanics of one front door for a shared team; building that front door in Asana or Jira is in Work tracking tools by name: Jira, Asana, Airtable, Smartsheet, MS Project.",
      "tier": "less",
      "part": "deep"
     },
@@ -1919,7 +1919,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "Cost of delay in money (CD3)",
         "Money lost per week of waiting, divided by weeks of work",
         "Cases where you can put a trusted money figure on waiting",
-        "It needs numbers that people believe; the worked example is in Stakeholders and status reports"
+        "It needs numbers that people believe; the worked example is in \"Pushing back: urgent requests, conflicting dashboards, and Excel habits\""
        ]
       ]
      },
@@ -2102,7 +2102,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     {
      "h": "Deep dive: what other topics add",
      "ul": [
-      "**Stakeholders and status reports:** cost of delay, WSJF with a worked example, and the answer when every manager says theirs is urgent",
+      "**Pushing back: urgent requests, conflicting dashboards, and Excel habits:** cost of delay, WSJF with a worked example, and the answer when every manager says theirs is urgent",
       "**Agile basics and writing a user story:** MoSCoW, Kanban and the backlog",
       "**AI at work: use cases, value and rules:** an intake form and scoring for AI use cases",
       "**Work tracking tools by name: Jira, Asana, Airtable, Smartsheet, MS Project:** building the front door in Asana, Jira or Airtable",
@@ -2232,9 +2232,11 @@ window.GUIDE = (window.GUIDE || []).concat([
      "h": "Follow-up questions",
      "ul": [
       "**When would you create a custom object instead of adding fields?** When the business tracks a thing with its own life and many records per account, such as contract vehicles or installed devices. Extra facts about an existing record are fields.",
-      "**Our org still runs Workflow Rules. Is that a problem?** They still run, but support ended on 2025-12-31, so bugs stay unfixed. List them, rebuild each with Migrate to Flow, test it in a sandbox, then turn the rule off.",
+      "**Our org still runs Workflow Rules. Is that a problem?** They still run, but support ended on 2025-12-31, so bugs stay unfixed, and Salesforce does not help with them in a support case. List them, rebuild each with Migrate to Flow, test it in a sandbox, then turn the rule off.",
       "**How do you let finance read opportunity amounts without changing the sales profile?** Create a permission set with read access to Opportunity and the fields finance needs, and assign it to them. Sharing settings still decide which records they see, so check those.",
-      "**How does a change get from a sandbox to production?** Upload an outbound change set from the sandbox, then validate and deploy the inbound change set in production. Flows arrive switched off, so activate the right version and test again."
+      "**How does a change get from a sandbox to production?** Upload an outbound change set from the sandbox, then validate and deploy the inbound change set in production. Flows arrive switched off, so activate the right version and test again.",
+      "**How would you automate something in Salesforce today?** With a record-triggered flow. For example, when a deal is saved as Closed Won, the flow creates a follow-up task for the account owner. For a busy object with complex logic I use Apex, Salesforce's own programming language. I do not start a new Workflow Rule or Process Builder process.",
+      "**An integration stopped working for new users in September 2025. What changed?** Users can no longer use a connected app that the org has not installed. People who had already authorized it keep it, unless it uses the OAuth device flow. So do users with the Approve Uninstalled Connected Apps or Use Any API Client permission. An admin installs the app and sets who may use it."
      ],
      "tier": "more",
      "part": "followups"
@@ -2262,6 +2264,12 @@ window.GUIDE = (window.GUIDE || []).concat([
      "trap": "Changing production directly because the change is small. A sandbox test is where you find the new validation rule that blocks an integration before sellers find it.",
      "tier": "more",
      "part": "trap"
+    },
+    {
+      "h": "Trap",
+      "trap": "\"The integration works for me, so the connected app is fine.\" People who had authorized the app keep it. New users can be blocked until an admin installs it.",
+      "tier": "more",
+      "part": "trap"
     },
     {
      "h": "Deep dive: what it is",
@@ -2347,7 +2355,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep"
     },
     {
-     "p": "CRM data: duplicates, clean records and safe bulk changes gives the details of the 2025 Salesforce and HubSpot changes, and Integration platforms: iPaaS, managed ELT and system flows covers how marketing tools such as Marketo sync with Salesforce.",
+     "p": "Integration platforms: iPaaS, managed ELT and system flows covers how marketing tools such as Marketo sync with Salesforce.",
      "tier": "less",
      "part": "deep"
     },
@@ -2432,6 +2440,18 @@ window.GUIDE = (window.GUIDE || []).concat([
      ],
      "tier": "less",
      "part": "deep"
+    },
+    {
+      "h": "Agentforce 360",
+      "p": "Agentforce 360 (October 2025) is Salesforce's agent product. It added a builder where you describe the agent you want. Agents read the records, so clean records without duplicates matter more.",
+      "tier": "more",
+      "part": "deep"
+    },
+    {
+      "h": "What agents cost in December 2026",
+      "p": "Agentforce costs $2 per conversation, or Flex Credits at $500 for 100,000, which is about $0.10 per standard action, or a price per user. Since September 3, 2026 the Core, Advanced and Max editions ($195, $395 and $550 per user per month) include Agentforce, Slack and Flex Credits.",
+      "tier": "more",
+      "part": "deep"
     }
    ],
    "check": [
@@ -2533,6 +2553,18 @@ window.GUIDE = (window.GUIDE || []).concat([
      "title": "Revenue Operations Specialist (Shift5 posting), read 2026-12-23",
      "url": "https://job-boards.greenhouse.io/shift5/jobs/6261970004",
      "why": "Salesforce architect and Administrator wording (saved copy)"
+    },
+    {
+      "title": "Salesforce Admins: connected app usage restrictions",
+      "url": "https://admin.salesforce.com/blog/2025/get-ready-for-changes-to-connected-app-usage-restrictions"
+    },
+    {
+      "title": "Salesforce: Agentforce pricing",
+      "url": "https://www.salesforce.com/agentforce/pricing/"
+    },
+    {
+      "title": "Salesforce: new editions for 2026",
+      "url": "https://www.salesforce.com/news/stories/salesforce-simplifies-editions-2026/"
     }
    ]
   },
@@ -2705,10 +2737,16 @@ window.GUIDE = (window.GUIDE || []).concat([
       "**Tools in the posting that you have not used:** HubSpot objects, properties and workflows",
       "**CRM data: duplicates, clean records and safe bulk changes:** owners, required fields and clean records",
       "**Pipeline and forecast numbers:** stage conversion and weighted pipeline",
-      "**Moves, upgrades and table changes:** rehearsals and cutover when you move records into the new pipeline"
+      "**Database changes:** rehearsals and cutover when you move records into the new pipeline"
      ],
      "tier": "less",
      "part": "deep"
+    },
+    {
+      "h": "HubSpot Credits",
+      "p": "HubSpot Credits (June 2025) pay for usage-based AI, such as Customer Agent and Data Agent. Included credits that are not used expire each month.",
+      "tier": "more",
+      "part": "deep"
     }
    ],
    "check": [
@@ -2750,6 +2788,14 @@ window.GUIDE = (window.GUIDE || []).concat([
      "title": "Set up conditional logic for enumeration properties (HubSpot), read 2026-12-23",
      "url": "https://knowledge.hubspot.com/properties/set-up-conditional-logic-for-enumeration-properties",
      "why": "Conditional logic applies to manual edits, not to edits by workflows"
+    },
+    {
+      "title": "HubSpot: Credits and billing",
+      "url": "https://knowledge.hubspot.com/account-management/understand-hubspot-credits-and-billing"
+    },
+    {
+      "title": "HubSpot: credits for Breeze Customer Agent",
+      "url": "https://ir.hubspot.com/news-releases/news-release-details/hubspot-credits"
     }
    ]
   },
@@ -3136,7 +3182,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       "Renewals closing this quarter, by forecast category and amount.",
       "Renewals in the next 120 days with falling usage or open escalations (this needs product usage in the CRM, or a report joined to it).",
       "Contracts ending soon with no renewal opportunity: the process check.",
-      "Expansion pipeline per account against the retention target, which A book of accounts: renewals, contacts and upsell explains."
+      "Expansion pipeline per account against the retention target, which \"Keeping a customer: onboarding, accounts at risk, renewals\" explains."
      ],
      "tier": "less",
      "part": "deep"
@@ -3187,10 +3233,9 @@ window.GUIDE = (window.GUIDE || []).concat([
     {
      "h": "Deep dive: what other topics add",
      "ul": [
-      "**A book of accounts: renewals, contacts and upsell:** the renewal talks, a book of accounts and the retention target",
+      "**Keeping a customer: onboarding, accounts at risk, renewals:** the renewal talks, a book of accounts, the retention target, and account reviews before a renewal",
       "**Pipeline and forecast numbers:** forecast categories and forecast error",
-      "**B2B SaaS: seats, usage and outcome prices:** net and gross revenue retention",
-      "**Keeping a customer: account interviews:** account reviews before a renewal"
+      "**B2B SaaS: seats, usage and outcome prices:** net and gross revenue retention"
      ],
      "tier": "less",
      "part": "deep"
@@ -3305,7 +3350,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     },
     {
      "h": "Deep dive: what it is",
-     "p": "A **CRM move** (a migration) takes a team's records, history and habits from one tool to another, such as from Monday.com boards or spreadsheets to Salesforce or HubSpot. The data part is a load: map, clean, load, check. The bigger part is people: agreeing the new process, training, and retiring the old tool. Moves, upgrades and table changes covers rehearsals, cutover and a way back for any system move; this section is the sales team's version.",
+     "p": "A **CRM move** (a migration) takes a team's records, history and habits from one tool to another, such as from Monday.com boards or spreadsheets to Salesforce or HubSpot. The data part is a load: map, clean, load, check. The bigger part is people: agreeing the new process, training, and retiring the old tool. Database changes covers rehearsals, cutover and a way back for any system move; this section is the sales team's version.",
      "tier": "less",
      "part": "deep"
     },
@@ -3389,8 +3434,8 @@ window.GUIDE = (window.GUIDE || []).concat([
      "h": "Deep dive: what other topics add",
      "ul": [
       "**CRM data: duplicates, clean records and safe bulk changes:** duplicates, survivorship rules, upsert on external IDs and sandboxes",
-      "**Moves, upgrades and table changes:** rehearsals, cutover and a way back for system moves",
-      "**Customer training: run a session, build a program, prove adoption:** running training sessions and proving adoption",
+      "**Database changes:** rehearsals, cutover and a way back for system moves",
+      "**Explain it in plain words, and train a customer:** running training sessions and proving adoption",
       "**When two numbers disagree:** finding why two totals disagree"
      ],
      "tier": "less",
@@ -3540,7 +3585,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     },
     {
      "h": "Deep dive: how it works: automate the executive business review",
-     "p": "An executive business review (EBR) is a regular meeting where the vendor and the customer's leaders review results against goals and agree next steps; \"Keeping a customer: account interviews\" covers running one. To automate the preparation, pull product usage against the goals set at signing, support tickets and their response times, open opportunities and the renewal date from the CRM, and themes from recent calls. Generate a draft deck with the numbers filled in and a short summary, and leave the story and the requests to the account owner.",
+     "p": "An executive business review (EBR) is a regular meeting where the vendor and the customer's leaders review results against goals and agree next steps; \"The service or business review role play\" covers running one. To automate the preparation, pull product usage against the goals set at signing, support tickets and their response times, open opportunities and the renewal date from the CRM, and themes from recent calls. Generate a draft deck with the numbers filled in and a short summary, and leave the story and the requests to the account owner.",
      "tier": "less",
      "part": "deep"
     },
@@ -3596,7 +3641,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "h": "Deep dive: what other topics add",
      "ul": [
       "**Pipeline and forecast numbers:** forecast categories and forecast error",
-      "**Keeping a customer: account interviews:** running a business review with a customer",
+      "**Keeping a customer: onboarding, accounts at risk, renewals:** running a business review with a customer",
       "**APIs: pages, limits, retries and webhooks:** rate limits, paging and retries",
       "**Agents that act, and their limits:** where an AI step helps, and where it must not decide",
       "**Building lead tools: enrich, score, send:** GTM engineer rounds and builds"
@@ -3808,7 +3853,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "ul": [
       "**Pipeline and award numbers at a government contractor:** capture gates, PWin, win plans and federal award data",
       "**Public sector: budgets, contracts and deadlines:** how agencies fund, buy and set deadlines",
-      "**Data quality:** measuring data quality",
+      "**Data quality and event tracking:** measuring data quality",
       "**When two numbers disagree:** when the CRM and finance disagree"
      ],
      "tier": "less",
@@ -3938,7 +3983,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep"
     },
     {
-     "p": "Training is the means and **adoption** is the goal: people use the product in their daily work, so the result the customer paid for happens. So you plan from that result, and you measure use afterward, not only how people liked the class. Explain it in plain words covers teaching rounds of 3 to 15 minutes, and \"Related jobs: architect, implementation, integration, delivery\" the enablement interview round; this subject covers a full session and a program.",
+     "p": "Training is the means and **adoption** is the goal: people use the product in their daily work, so the result the customer paid for happens. So you plan from that result, and you measure use afterward, not only how people liked the class. \"Teach me something in three minutes\" covers teaching rounds of 3 to 15 minutes, and \"Related jobs: architect, implementation, integration, delivery\" the enablement interview round; this subject covers a full session and a program.",
      "tier": "less",
      "part": "deep"
     },
@@ -4253,13 +4298,13 @@ window.GUIDE = (window.GUIDE || []).concat([
     {
      "h": "Deep dive: what other topics add",
      "ul": [
-      "**Explain it in plain words:** teaching rounds of 3 to 15 minutes",
+      "**Teach me something in three minutes:** teaching rounds of 3 to 15 minutes",
       "**Related jobs: architect, implementation, integration, delivery:** the enablement round: a teaching session, quizzes for sellers, keeping training current",
       "**Implementation delivery: test, go live, hand over:** train the trainers and users who resist, inside a rollout plan",
       "**AI at work: use cases, value and rules:** rollout in waves and enabled versus active users for an AI tool",
       "**Objections, competitors and salespeople:** answering a competitor's claim in the call",
       "**The mock demo:** the show part of a session",
-      "**Onboarding and customer success:** time to first value and use-case adoption"
+      "**Keeping a customer: onboarding, accounts at risk, renewals:** time to first value and use-case adoption"
      ],
      "tier": "less",
      "part": "deep"
@@ -4456,7 +4501,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep"
     },
     {
-     "p": "Net and gross revenue retention (NRR and GRR) measure how the book did; B2B SaaS: seats, usage and outcome prices and Metric definitions and SaaS numbers define them and give benchmarks. \"Keeping a customer: account interviews\" covers one account at risk, a lost champion and splitting your week across many accounts, and Onboarding and customer success gives GitLab's renewal timeline. This subject adds the first 90 days with a new book, contact maps, the renewal talks themselves, whitespace, passing a lead to sales, and customers run by boards.",
+     "p": "Net and gross revenue retention (NRR and GRR) measure how the book did; B2B SaaS: seats, usage and outcome prices and Metric definitions and SaaS numbers define them and give benchmarks. \"An account at risk: low adoption, a quiet customer, a lost champion\" covers one account at risk and a lost champion, \"Many accounts at once: where your week goes\" covers your week, and \"Customer success and onboarding\" gives GitLab's renewal timeline. This text adds the first 90 days with a new book, contact maps, the renewal talks themselves, whitespace, passing a lead to sales, and customers run by boards.",
      "tier": "less",
      "part": "deep"
     },
@@ -4550,13 +4595,13 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep"
     },
     {
-     "p": "When a champion leaves, act that week; \"Keeping a customer: account interviews\" gives the steps. UserGems, one of the employers, sells a tool that alerts the account owner when a champion leaves a customer or a new executive arrives, and that finds missing stakeholders to add to the CRM (customer relationship management system, where accounts and contacts live). Two lessons for the interview: build the map before anyone leaves, and follow the former champion to the new company, where they may buy again.",
+     "p": "When a champion leaves, act that week; \"An account at risk: low adoption, a quiet customer, a lost champion\" gives the steps. UserGems, one of the employers, sells a tool that alerts the account owner when a champion leaves a customer or a new executive arrives, and that finds missing stakeholders to add to the CRM (customer relationship management system, where accounts and contacts live). Two lessons for the interview: build the map before anyone leaves, and follow the former champion to the new company, where they may buy again.",
      "tier": "less",
      "part": "deep"
     },
     {
      "h": "Deep dive: how it works: renewal and expansion talks against a number you own",
-     "p": "Work back from the renewal date. GitLab's public handbook (Onboarding and customer success) starts planning 4 months ahead, and Vitally's renewal template has the CSM ask \"would you renew today?\" of accounts within 90 days of renewal, then flags the account if no answer is recorded within 30 days. Those are company and vendor practices, not a standard, so use your employer's calendar if it has one.",
+     "p": "Work back from the renewal date. GitLab's public handbook (see \"Customer success and onboarding\") starts planning 4 months ahead, and Vitally's renewal template has the CSM ask \"would you renew today?\" of accounts within 90 days of renewal, then flags the account if no answer is recorded within 30 days. Those are company and vendor practices, not a standard, so use your employer's calendar if it has one.",
      "tier": "less",
      "part": "deep"
     },
@@ -4632,7 +4677,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep"
     },
     {
-     "p": "Qualify before you hand off, in plain words: what problem would this solve, who would use it, who decides and pays, and when? Discovery: what does the customer need? covers BANT and MEDDPICC for deeper qualification. Hand it off when there is a real need, a person who wants to talk and a time frame. Then log it, introduce the account executive with your notes, and stay close, because a new product that the customer doesn't use becomes next year's renewal risk. CRM data: duplicates, clean records and safe bulk changes covers converting a lead in Salesforce, and Territories, lead routing and sales capacity who gets it.",
+     "p": "Qualify before you hand off, in plain words: what problem would this solve, who would use it, who decides and pays, and when? \"Discovery call and mock demo\" covers BANT and MEDDPICC for deeper qualification. Hand it off when there is a real need, a person who wants to talk and a time frame. Then log it, introduce the account executive with your notes, and stay close, because a new product that the customer doesn't use becomes next year's renewal risk. CRM data: duplicates, clean records and safe bulk changes covers converting a lead in Salesforce, and Territories, lead routing and sales capacity who gets it.",
      "tier": "less",
      "part": "deep"
     },
@@ -4749,12 +4794,12 @@ window.GUIDE = (window.GUIDE || []).concat([
     {
      "h": "Deep dive: what other topics add",
      "ul": [
-      "**Keeping a customer: account interviews:** one account at risk, a lost champion, many accounts at once, business reviews",
-      "**Onboarding and customer success:** GitLab's renewal timeline and its expansion signals",
+      "**In the same topic:** one account at risk, a lost champion, many accounts at once, business reviews",
+      "**Customer success and onboarding:** GitLab's renewal timeline and its expansion signals",
       "**B2B SaaS: seats, usage and outcome prices:** NRR and GRR definitions, medians and seat compression",
       "**Metric definitions and SaaS numbers:** retention formulas and the kinds of churn",
       "**HR and benefits data: recruiting funnels, headcount plans and enrollment:** the eligibility file behind enrollment numbers, how enrollment and engagement rates are counted, and when open enrollment moves them",
-      "**Discovery: what does the customer need?:** qualifying with BANT and MEDDPICC",
+      "**Discovery call and mock demo:** qualifying with BANT and MEDDPICC",
       "**CRM data: duplicates, clean records and safe bulk changes:** leads, contacts, accounts and converting a lead",
       "**Territories, lead routing and sales capacity:** who gets a new lead",
       "**Proof of concept, business case and questionnaires:** requests for proposal and security questionnaires"
@@ -4885,7 +4930,8 @@ window.GUIDE = (window.GUIDE || []).concat([
       "**How do you prove the migration lost nothing?** Counts per table and client, money sums by month, keys on one side only or more than once, then 20 to 50 records someone who knows the old system checks.",
       "**The import cannot be undone. How do you protect the clinic?** Rehearse the whole load in a test account, get the clinic's sign-off, back up first, load in small identifiable batches, and stop at the first batch that fails reconciliation.",
       "**Two patients share a name and a date of birth. Merge them?** Not on those two fields alone. Compare sex, address, phone and the old chart number; if the evidence is mixed, put the pair on the clinic's review list.",
-      "**What do you ask for before you read a mainframe file?** The copybook, the record format and length, the code page (such as 037), a sample file with known totals, and someone who can explain each kind of record and code."
+      "**What do you ask for before you read a mainframe file?** The copybook, the record format and length, the code page (such as 037), a sample file with known totals, and someone who can explain each kind of record and code.",
+      "**How do you find the gaps between the old system and the new one?** I go through the old system with the people who use it, step by step: as it runs today (as-is) and as it should run in the new one (to-be). Each step and feature gets a status: the same, different, a workaround or a gap. For a gap, the product team adds the feature, or we change the process. Each decision gets an owner."
      ],
      "tier": "more",
      "part": "followups"
@@ -4926,7 +4972,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep"
     },
     {
-     "p": "Other topics cover the neighbors: Moves, upgrades and table changes moves a database between engines, A web app that stays up plans the switch of a running system with a rehearsal and a way back, and Implementation delivery: test, go live, hand over covers test plans, go-live and hand-over. This subject adds what comes before and around the data: the inventory, the field map, reconciliation, patient matching and old file formats.",
+     "p": "Other topics cover the neighbors: Database changes moves a database between engines, A web app that stays up plans the switch of a running system with a rehearsal and a way back, and Implementation delivery: test, go live, hand over covers test plans, go-live and hand-over. This subject adds what comes before and around the data: the inventory, the field map, reconciliation, patient matching and old file formats.",
      "tier": "less",
      "part": "deep"
     },
@@ -5379,13 +5425,13 @@ window.GUIDE = (window.GUIDE || []).concat([
     {
      "h": "Deep dive: what other topics add",
      "ul": [
-      "**Moves, upgrades and table changes:** moving a database between engines, with DMS and the cutover",
+      "**Database changes:** moving a database between engines, with DMS and the cutover",
       "**A web app that stays up:** switching a running system over, with a rehearsal and a way back",
       "**Implementation delivery: test, go live, hand over:** test plans, go or no-go, and the weeks after go-live",
       "**When two numbers disagree:** how to explain a gap between two numbers",
       "**Healthcare: who pays whom, health data and the 2027 deadlines:** C-CDA documents and the health data rules",
       "**Healthcare data and privacy rules:** HL7, FHIR and privacy rules for patient data",
-      "**Discovery: what does the customer need?:** how to run the discovery conversation itself",
+      "**Discovery call and mock demo:** how to run the discovery conversation itself",
       "**Written answers and ticket exercises:** written requirements and ticket exercises",
       "**Data pipelines: load, schedule, repair:** loads that are safe to rerun, and backfills",
       "**Practical code on messy data:** Python on messy files"
@@ -5650,7 +5696,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep"
     },
     {
-     "p": "Consent sets what may be sent at all. Google's consent mode passes 4 signals (ad_storage, analytics_storage, ad_user_data, ad_personalization). In basic mode tags wait for consent; in advanced mode they send calls without cookies while consent is denied, which Google uses for modeling. Since early March 2024, Google's ads features need consent signals for users in the European Economic Area; consent mode v2 added the last two. Ad tech: fees, privacy signals and the Google case covers consent strings and browser privacy signals.",
+     "p": "Consent sets what may be sent at all. Google's consent mode passes 4 signals (ad_storage, analytics_storage, ad_user_data, ad_personalization). In basic mode tags wait for consent; in advanced mode they send calls without cookies while consent is denied, which Google uses for modeling. Since early March 2024, Google's ads features need consent signals for users in the European Economic Area; consent mode v2 added the last two. Ad tech: the auction, the fees and the 2026 rules covers consent strings and browser privacy signals.",
      "tier": "less",
      "part": "deep"
     },
@@ -5661,7 +5707,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       "Watch it live. In GA4, turn on debug mode (with Tag Assistant, Tag Manager preview or `debug_mode` in the tag) and open DebugView. On the web, the browser's Network tab shows each call; for apps and TVs, a proxy such as Charles shows the calls once the device trusts its certificate.",
       "Check the code in the build. Amplitude's `ampli status` scans the code for tracking calls, compares them with the plan, and returns a nonzero exit code when planned events are missing, so a CI job can fail.",
       "Check the data as it arrives. Segment Protocols reports each violation of the plan and can block unplanned events and properties; Amplitude's Observe marks each event Valid, Invalid, Unexpected or Out of Date.",
-      "Check the warehouse every day with SQL: required properties present, no repeats from one action (the same user and event under a second apart), the expected order (a video start before its complete), and counts against the same weekday, as Data quality shows."
+      "Check the warehouse every day with SQL: required properties present, no repeats from one action (the same user and event under a second apart), the expected order (a video start before its complete), and counts against the same weekday, as \"Data quality checks\" shows."
      ],
      "tier": "less",
      "part": "deep"
@@ -5849,12 +5895,11 @@ window.GUIDE = (window.GUIDE || []).concat([
      "h": "Deep dive: what other topics add",
      "ul": [
       "**Data pipelines: load, schedule, repair:** removing duplicate events with an event id, and a schema check with a quarantine table",
-      "**Data quality:** volume, freshness and validity checks with alert thresholds, and data contracts",
       "**Attribution: who gets credit for pipeline and revenue:** how tracked touches become credit for pipeline",
       "**The browser: cookies, CORS and developer tools:** the Network tab and cookies, where you watch web events",
       "**When a mobile app fails:** app releases that stay in use for months",
       "**TLS and certificates:** certificates, which a proxy needs to read app traffic",
-      "**Ad tech: fees, privacy signals and the Google case:** consent strings and browser privacy signals"
+      "**Ad tech: the auction, the fees and the 2026 rules:** consent strings and browser privacy signals"
      ],
      "tier": "less",
      "part": "deep"
@@ -6250,7 +6295,7 @@ window.GUIDE = (window.GUIDE || []).concat([
        [
         "Adobe Analytics",
         "11 models, including participation and algorithmic",
-        "Adobe's upgrade path leads to Customer Journey Analytics, covered in Analytics event tracking: the tracking plan and proving each event fires"
+        "Adobe's upgrade path leads to Customer Journey Analytics, covered in Analytics event tracking: tracking plans, the four tools, and proving each event"
        ]
       ]
      },
@@ -6268,7 +6313,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep"
     },
     {
-     "p": "Cookies and consent decide how many touches get recorded at all. Chrome kept third-party cookies: Google dropped its plan to remove them in July 2024. Google's ads features need consent signals for users in the European Economic Area (EEA) since early March 2024. Ad tech: fees, privacy signals and the Google case covers the later cookie and consent steps.",
+     "p": "Cookies and consent decide how many touches get recorded at all. Chrome kept third-party cookies: Google dropped its plan to remove them in July 2024. Google's ads features need consent signals for users in the European Economic Area (EEA) since early March 2024. Ad tech: the auction, the fees and the 2026 rules covers the later cookie and consent steps.",
      "tier": "less",
      "part": "deep"
     },
@@ -6454,7 +6499,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "h": "Deep dive: common mistakes",
      "ul": [
       "Quoting a channel's credit without naming the model and the window: in the example, the LinkedIn ad's credit ran from $0 to $60,000 across the rules.",
-      "Adding up what each ad platform reports: each one credits itself, as the question with two ad platforms and one store in Ad tech: fees, privacy signals and the Google case shows.",
+      "Adding up what each ad platform reports: each one credits itself, as the question with two ad platforms and one store in \"Ad tech: the auction, the fees and the 2026 rules\" shows.",
       "Comparing periods across a change: in GA4 a new model rewrites past data, while a new lookback window, like a new Google Ads conversion window, applies only going forward.",
       "Leaving out touches the tracking never saw, such as a partner call or an event booth: log them in the CRM, or the model gives their credit to someone else.",
       "Mixing tag spellings: GA4 counts `utm_source=LinkedIn` and `utm_source=linkedin` as two sources, so write one naming rule for tags.",
@@ -6474,12 +6519,12 @@ window.GUIDE = (window.GUIDE || []).concat([
     {
      "h": "Deep dive: what other topics add",
      "ul": [
-      "**Analytics event tracking: the tracking plan and proving each event fires:** the tracking that records each touch",
-      "**Ad tech: fees, privacy signals and the Google case:** ad platforms that each claim the same sale, cookies and consent",
+      "**Data quality and event tracking:** the tracking that records each touch",
+      "**Ad tech: the auction, the fees and the 2026 rules:** ad platforms that each claim the same sale, cookies and consent",
       "**A/B tests: design, pitfalls and the readout:** designing and sizing the holdout",
       "**Building lead tools: enrich, score, send:** proving your own GTM project moved pipeline",
       "**Pipeline and forecast numbers:** the pipeline and stage numbers that attribution splits",
-      "**Keeping a customer: account interviews:** the account review where you show a customer its pipeline"
+      "**Keeping a customer: onboarding, accounts at risk, renewals:** the account review where you show a customer its pipeline"
      ],
      "tier": "less",
      "part": "deep"
@@ -6673,7 +6718,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     },
     {
      "h": "Deep dive: what it is",
-     "p": "Snowflake started as a SQL warehouse (Warehouses: speed and cost covers credits, Time Travel and loading). Four newer features come up in data engineering and solutions interviews. **Cortex AI Functions** are SQL functions that send each row to a language model to classify, filter, summarize, extract, translate or answer a prompt. **Cortex Search** is a managed search service over a text column, used as the retrieval step of a RAG app (an assistant that answers from your documents, explained in Assistants over documents (RAG)). **Streamlit in Snowflake** runs small Python data apps inside the account. **Secure Data Sharing** lets another Snowflake account query your tables without a copy, and BigQuery and Databricks have their own versions.",
+     "p": "Snowflake started as a SQL warehouse (credits, Time Travel and loading are in the other questions of this topic). Four newer features come up in data engineering and solutions interviews. **Cortex AI Functions** are SQL functions that send each row to a language model to classify, filter, summarize, extract, translate or answer a prompt. **Cortex Search** is a managed search service over a text column, used as the retrieval step of a RAG app (an assistant that answers from your documents, explained in Assistants over documents (RAG)). **Streamlit in Snowflake** runs small Python data apps inside the account. **Secure Data Sharing** lets another Snowflake account query your tables without a copy, and BigQuery and Databricks have their own versions.",
      "tier": "less",
      "part": "deep"
     },
@@ -6993,7 +7038,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep"
     },
     {
-     "p": "**Signing in on the consumer side.** A consumer's people query the share from their own Snowflake account, so Snowflake's end of password-only sign-in applies to them. Phase 1 (September 2025 to January 2026) required MFA for people signing in to Snowsight with a password. Phase 2 (May to July 2026) required a second factor for new human users and the type SERVICE for new non-human users. Phase 3 (August to October 2026) ends sign-in with a password alone for human users, blocks passwords for non-human users and moves LEGACY_SERVICE users to SERVICE. So a consumer's nightly job that read the share as a user with a password needs a service user with key-pair or OAuth sign-in. Snowflake says the dates can change by account, and the phases do not apply to reader accounts or trial accounts. Warehouses: speed and cost has the rest of this change.",
+     "p": "**Signing in on the consumer side.** A consumer's people query the share from their own Snowflake account, so Snowflake's end of password-only sign-in applies to them. Phase 1 (September 2025 to January 2026) required MFA for people signing in to Snowsight with a password. Phase 2 (May to July 2026) required a second factor for new human users and the type SERVICE for new non-human users. Phase 3 (August to October 2026) ends sign-in with a password alone for human users, blocks passwords for non-human users and moves LEGACY_SERVICE users to SERVICE. So a consumer's nightly job that read the share as a user with a password needs a service user with key-pair or OAuth sign-in. Snowflake says the dates can change by account, and the phases do not apply to reader accounts or trial accounts. The rest of this change is in What changed in 2025 and 2026: Snowflake, Databricks and table formats.",
      "tier": "less",
      "part": "deep"
     },
@@ -7157,11 +7202,10 @@ window.GUIDE = (window.GUIDE || []).concat([
     {
      "h": "Deep dive: what other topics add",
      "ul": [
-      "**Warehouses: speed and cost:** credits, Time Travel, streams and tasks, and the sign-in change",
       "**Assistants over documents (RAG):** chunking, embeddings and hybrid search around Cortex Search",
       "**Does the AI work? Test sets and graders:** golden sets, recall and graders for testing retrieval",
       "**Metric definitions and SaaS numbers:** semantic views, which CoWork and Cortex Agents read",
-      "**Data for AI tools, and AI-written SQL:** data for AI tools, and AI-written SQL",
+      "**AI tools, in the interview and at work:** how to check SQL that AI wrote, and how to get tables ready for AI",
       "**Google Cloud for an AWS person:** Google Cloud access for a BigQuery share",
       "**Integration platforms: iPaaS, managed ELT and system flows:** managed ELT into Snowflake with Fivetran and Boomi Data Integration",
       "**Data pipelines: load, schedule, repair:** reloading a trailing window for late data",
@@ -7521,7 +7565,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       "**Check fit.** Is the new company in your ideal customer profile (ICP), the kind of company that already buys from you? Is it already a customer, or owned by a seller?",
       "**Route.** An owned account goes to its owner, a new account goes by the routing rules, and a move into a current customer goes to its account manager as a new contact; Territories, lead routing and sales capacity covers the rules.",
       "**Reach out as a person.** Name the past work together and what it did for the old team, instead of starting a generic sequence.",
-      "**Protect the customer that was left.** Find the next champion and check usage; A book of accounts: renewals, contacts and upsell covers what to do when a champion leaves.",
+      "**Protect the customer that was left.** Find the next champion and check usage; \"An account at risk: low adoption, a quiet customer, a lost champion\" covers what to do when a champion leaves.",
       "**Measure by signal type.** Count meetings, pipeline and wins per 100 signals of each type, against similar accounts without a signal."
      ],
      "tier": "less",
@@ -7543,7 +7587,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "ol": [
       "**Agree the target account list with sales:** companies that fit the ICP, ranked by intent and by the likely size of the deal.",
       "**Tier it.** A 2021 MarTech article written with ITSMA, a B2B marketing research group, describes one-to-one programs for single big accounts, one-to-few programs for clusters of 5 to 15 accounts with similar problems, and one-to-many programs for several hundred or more named accounts (a third-party source).",
-      "**Map the buying group** in each account: who decides, who approves the spending, who could block. HubSpot's ABM tools add a Target account property, an ICP tier and a Buying role property for this; Discovery: what does the customer need? covers the roles.",
+      "**Map the buying group** in each account: who decides, who approves the spending, who could block. HubSpot's ABM tools add a Target account property, an ICP tier and a Buying role property for this; \"Discovery call and mock demo\" covers the roles.",
       "**Coordinate the touches:** ads and email from marketing, outreach from sales, with signals deciding the timing.",
       "**Measure by account:** engaged accounts, meetings, pipeline and win rate in target accounts, against similar accounts outside the list."
      ],
@@ -7633,11 +7677,10 @@ window.GUIDE = (window.GUIDE || []).concat([
     {
      "h": "Deep dive: what other topics add",
      "ul": [
-      "**Discovery: what does the customer need?:** the roles in a buying group",
-      "**A book of accounts: renewals, contacts and upsell:** what to do when a champion leaves a customer",
+      "**Discovery call and mock demo:** the roles in a buying group",
+      "**Keeping a customer: onboarding, accounts at risk, renewals:** what to do when a champion leaves a customer, and account reviews that show a customer what the product produced",
       "**Territories, lead routing and sales capacity:** sending each signal to the right owner",
-      "**A/B tests: design, pitfalls and the readout:** comparison groups, and differences that come from the mix",
-      "**Keeping a customer: account interviews:** account reviews that show a customer what the product produced"
+      "**A/B tests: design, pitfalls and the readout:** comparison groups, and differences that come from the mix"
      ],
      "tier": "less",
      "part": "deep"
@@ -7870,7 +7913,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       "**A/B tests: design, pitfalls and the readout:** holdouts, and whether a difference is real",
       "**Agents that act, and their limits:** agents that act, with a person approving",
       "**APIs: pages, limits, retries and webhooks:** reading usage data through APIs with limits and retries",
-      "**A book of accounts: renewals, contacts and upsell:** a drop in use as a churn risk"
+      "**Keeping a customer: onboarding, accounts at risk, renewals:** a drop in use as a churn risk"
      ],
      "tier": "less",
      "part": "deep"
@@ -8003,7 +8046,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     },
     {
      "h": "Deep dive: what it is",
-     "p": "The owner's postings name seven BI tools (business intelligence tools, for dashboards and reports). Power BI has Power BI, and Tableau and Looker share Tableau and Looker. Tools in the posting that you have not used explains the three layers every BI tool shares (a connection to the data, a model where joins and metric definitions live, and what people look at) and how to answer for a tool you have not used. This subject puts the other four tools on those layers.",
+     "p": "The owner's postings name seven BI tools (business intelligence tools, for dashboards and reports). Power BI has a topic of its own. Tableau and Looker are in this topic. Tools in the posting that you have not used explains the three layers every BI tool shares (a connection to the data, a model where joins and metric definitions live, and what people look at) and how to answer for a tool you have not used. This subject puts the other four tools on those layers.",
      "tier": "less",
      "part": "deep"
     },
@@ -8257,7 +8300,6 @@ window.GUIDE = (window.GUIDE || []).concat([
      "h": "Deep dive: what other topics add",
      "ul": [
       "**Tools in the posting that you have not used:** the three layers of any BI tool, Sigma and Metabase, and how to answer for a tool you have not used",
-      "**Tableau and Looker:** Tableau and Looker",
       "**Power BI:** Power BI and DAX",
       "**Cloud cost: allocation, commitments and egress:** the cloud cost side of Acquia's job: allocation, commitments, CloudZero and Cost Explorer",
       "**Improve a dashboard:** making a dashboard that leaders use",
@@ -8913,7 +8955,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep"
     },
     {
-     "p": "Between employers and health plans, the same job is done by the X12 834 enrollment transaction, which Healthcare: who pays whom, health data and the 2027 deadlines explains. A book of accounts: renewals, contacts and upsell covers who buys a benefit like Maven's (HR, Benefits and Finance), the basic enrollment rate and whitespace. Each of those rests on the eligibility file.",
+     "p": "Between employers and health plans, the same job is done by the X12 834 enrollment transaction, which Healthcare: who pays whom, health data and the 2027 deadlines explains. \"Keeping a customer: onboarding, accounts at risk, renewals\" covers who buys a benefit like Maven's (HR, Benefits and Finance), the basic enrollment rate and whitespace. Each of those rests on the eligibility file.",
      "tier": "less",
      "part": "deep"
     },
@@ -9029,10 +9071,9 @@ window.GUIDE = (window.GUIDE || []).concat([
     {
      "h": "Deep dive: what other topics add",
      "ul": [
-      "**A book of accounts: renewals, contacts and upsell:** Maven's employer buyers, whitespace and the renewal calendar",
+      "**Keeping a customer: onboarding, accounts at risk, renewals:** Maven's employer buyers, whitespace, the renewal calendar, and the numbers of adoption and customer success",
       "**Healthcare: who pays whom, health data and the 2027 deadlines:** who pays whom in US healthcare, and the X12 834 enrollment transaction",
       "**Healthcare data and privacy rules:** privacy rules for health data",
-      "**Onboarding and customer success:** adoption and customer success numbers",
       "**Metric definitions and SaaS numbers:** defining a metric so two people get the same number"
      ],
      "tier": "less",
@@ -9713,7 +9754,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep"
     },
     {
-     "p": "With logistic regression or a score sheet that is direct, because each input adds a fixed amount (\"Statistics questions: p-values, spread and regression\" reads a coefficient as odds). A boosted model needs a method such as SHAP values to split a score among inputs. The CFPB's 2022 circular on complex algorithms said such after-the-fact explanations approximate the model and must be checked for accuracy. The CFPB withdrew that circular on 2025-05-12, with 66 other guidance documents, but the duty to give specific reasons is in Regulation B itself.",
+     "p": "With logistic regression or a score sheet that is direct, because each input adds a fixed amount (\"Statistics questions: p-values, spread, regression and time to event\" reads a coefficient as odds). A boosted model needs a method such as SHAP values to split a score among inputs. The CFPB's 2022 circular on complex algorithms said such after-the-fact explanations approximate the model and must be checked for accuracy. The CFPB withdrew that circular on 2025-05-12, with 66 other guidance documents, but the duty to give specific reasons is in Regulation B itself.",
      "tier": "less",
      "part": "deep"
     },
@@ -9889,11 +9930,11 @@ window.GUIDE = (window.GUIDE || []).concat([
      "h": "Deep dive: what other topics add",
      "ul": [
       "**Machine learning basics: trees, metrics and an ML system:** data splits, leakage, and the table of feature steps in \"Data science platform (Dataiku)\"",
-      "**Statistics questions: p-values, spread and regression:** logistic regression, odds and multicollinearity",
+      "**Statistics questions: p-values, spread, regression and time to event:** logistic regression, odds and multicollinearity",
       "**Credit and fraud risk:** score cutoffs, and the profit at each cutoff",
       "**Fintech: payments, lending, identity and insurance:** Regulation B decline reasons and the SR 26-2 model risk guidance",
       "**Practical code on messy data:** the code for a model with a split, a baseline, class weights and a tuned threshold",
-      "**Explain it in plain words:** explaining a model's result to a business partner"
+      "**Explain it in plain words, and train a customer:** explaining a model's result to a business partner"
      ],
      "tier": "less",
      "part": "deep"

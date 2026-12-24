@@ -169,9 +169,6 @@ window.GUIDE = (window.GUIDE || []).concat([
           "Reading the three stages as the whole budget. They add up to 350 + 375 + 100 = 825 ms; the platform target of 885 ms leaves about 60 ms for everything else inside it, and the network and phone line get about 230 ms. The gap starts when the caller stops speaking, so a fixed 500 ms silence wait uses almost half of the 1,115 ms before anything else happens.",
           "Testing only clean audio. Test on recorded calls and simulated callers, with phone audio, background noise, accents, people who pause in the middle of a sentence, and people who interrupt.",
           "Reporting only the median. Report p95 per stage and per tool, because the slow replies are the ones callers notice. Twilio calls its own targets 'starting benchmarks, not best-in-class'.",
-          "Letting the agent read long lists, links or long numbers aloud. Speak short sentences, offer two or three choices, and read numbers in small groups.",
-          "Keeping the unsaid part of an interrupted reply in the history, so the model thinks the caller heard it.",
-          "A transfer that drops the context. Pass the reason, the details collected and a short summary, so the person does not start over.",
           "Trusting an AI grader of calls that nobody has checked. The topic \"Does the AI work? Test sets and graders\" covers how to build the test set and check the grader."
         ]
       },
@@ -237,7 +234,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "part": "deep",
         "h": "Deep dive: voice is not chat",
         "tier": "less",
-        "p": "A caller has no screen: no buttons, lists or links, and no way to scroll back. So keep each reply to one or two short sentences, offer at most three choices, and read key values back. Digits are often easier on the keypad (DTMF, the tones a phone sends) than by voice. Silence, crosstalk and interruptions do not happen in chat. Amazon Lex shows the classic design: an intent lists the slots it needs, the bot prompts for each required slot until it has a value, and every bot has a fallback intent for input it cannot match. Lex now adds an LLM option (assisted NLU) to understand more ways of saying the same thing. The duty to tell people that they are talking to an AI (EU AI Act, since 2026-08-02) is in the topic \"B2B SaaS: seats, usage and outcome prices\"."
+        "p": "A caller has no screen: no buttons, lists or links, and no way to scroll back. So keep each reply to one or two short sentences, offer at most three choices, read long numbers in small groups, and read key values back. Digits are often easier on the keypad (DTMF, the tones a phone sends) than by voice. Silence, crosstalk and interruptions do not happen in chat. Amazon Lex shows the classic design: an intent lists the slots it needs, the bot prompts for each required slot until it has a value, and every bot has a fallback intent for input it cannot match. Lex now adds an LLM option (assisted NLU) to understand more ways of saying the same thing. The duty to tell people that they are talking to an AI (EU AI Act, since 2026-08-02) is in the topic \"B2B SaaS: seats, usage and outcome prices\"."
       },
       {
         "part": "deep",
@@ -608,7 +605,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "part": "deep",
         "h": "Deep dive: using the numbers in a demo",
         "tier": "less",
-        "tip": "Open with the client's numbers, not the product: the billing queue answers 76% of calls within 30 seconds, and 13% of callers call back within a week. Then show the one flow that moves those numbers, and the report that will prove it. The topic \"The mock demo\" covers the demo itself, and \"Objections, competitors and salespeople\" covers the question of why not a rival."
+        "tip": "Open with the client's numbers, not the product: the billing queue answers 76% of calls within 30 seconds, and 13% of callers call back within a week. Then show the one flow that moves those numbers, and the report that will prove it. \"The mock demo\" covers the demo itself, and \"Objections, competitors and salespeople\" covers the question of why not a rival."
       }
     ],
     "check": [
@@ -850,11 +847,8 @@ window.GUIDE = (window.GUIDE || []).concat([
         "h": "Deep dive: common mistakes",
         "tier": "less",
         "ul": [
-          "Debugging a no-audio call in the SIP messages alone. Read the SDP addresses and check whether RTP flows both ways.",
           "Assuming any recorder works with Teams. Microsoft supports only certified compliance recording partners.",
-          "Turning off required recording to stop dropped calls. That trades a visible problem for gaps in the record; fix the redundancy instead.",
           "Forgetting the notices. Teams shows its users that compliance recording is on and plays an audio notice to callers on phones, and this mode does not ask for consent.",
-          "Treating attestation as proof that a call is wanted. It vouches for the number, not for the content.",
           "Planning a US texting launch without time for the 10DLC review. Every new campaign gets a manual review, so register well before the launch date.",
           "Starting a number transfer with details that do not match. A standard US porting request at Twilio takes 5 to 15 days, needs the customer's signed authorization, and is most often rejected because the name or address does not match the old provider's records."
         ]
@@ -1188,7 +1182,7 @@ window.GUIDE = (window.GUIDE || []).concat([
           "**The child:** age and development, the child's own account, any tests, and past reports.",
           "**The caretakers and the family:** who lives in the home, what each person said, and what helps or gets in the way at home and outside it.",
           "**Court and services:** court actions, referrals, and the supports offered.",
-          "**Data quality:** the federal CCWIS rule makes the state monitor completeness, timeliness and accuracy, alert staff to problems and review data quality every two years, so a late or partial note shows up in state reports."
+          "**Data quality and event tracking:** the federal CCWIS rule makes the state monitor completeness, timeliness and accuracy, alert staff to problems and review data quality every two years, so a late or partial note shows up in state reports."
         ]
       },
       {
@@ -1846,7 +1840,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "part": "trap",
         "h": "Trap",
         "tier": "more",
-        "trap": "Counting a vehicle award as a win in the forecast. A place on a multiple-award IDIQ, GWAC or schedule only lets you bid for orders. Track the vehicle as a stage or a field, and forecast the task orders."
+        "trap": "Counting a vehicle award as a win in the forecast. A place on a multiple-award IDIQ, GWAC or schedule only lets you bid for orders. Track the vehicle as a stage or a field, and forecast the task orders. Record the order type and the competition path too (open, set aside for small business, or sole source), because each has its own timeline."
       },
       {
         "part": "trap",
@@ -1919,17 +1913,6 @@ window.GUIDE = (window.GUIDE || []).concat([
             ]
           ]
         }
-      },
-      {
-        "part": "deep",
-        "h": "Deep dive: common mistakes",
-        "tier": "less",
-        "ul": [
-          "Using the ceiling as the deal size. SHIELD's $151 billion is shared by more than 2,400 holders; model the orders you can win.",
-          "Ignoring the vehicle's end date. A vehicle that stops taking orders ends the pipeline on it, as CIO-SP3 did on 2026-10-29.",
-          "Forecasting October like September. The new year often starts on a continuing resolution, so new awards stay slow until the full-year law passes.",
-          "Leaving the buying path out of the CRM. Record the vehicle, the order type and the competition path (open, set aside for small business, or sole source), because each has its own timeline."
-        ]
       },
       {
         "part": "deep",
@@ -2376,7 +2359,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "part": "deep",
         "h": "Deep dive: what it is",
         "tier": "less",
-        "p": "The topic \"Freight cost analysis\" says which system holds which record: the ERP (the company's main system for orders and accounting), the TMS, and the freight audit and payment provider. It also shows how to clean and match the keys that join them. This section is about the records themselves. A shipment (some systems call it a load) is the center. Around it hang a tender and its answer, a rate and the expected cost it produced, status events, the bill of lading, the carrier's invoice with its charge lines, the audit result, the payment and the general ledger coding. A freight audit and payment provider, such as Cass Information Systems, takes in the invoices (by EDI where it can), audits them, pays the carriers, and sends cost allocation and accrual files back into the company's accounting system."
+        "p": "\"Freight cost analysis\" says which system holds which record: the ERP (the company's main system for orders and accounting), the TMS, and the freight audit and payment provider. It also shows how to clean and match the keys that join them. This section is about the records themselves. A shipment (some systems call it a load) is the center. Around it hang a tender and its answer, a rate and the expected cost it produced, status events, the bill of lading, the carrier's invoice with its charge lines, the audit result, the payment and the general ledger coding. A freight audit and payment provider, such as Cass Information Systems, takes in the invoices (by EDI where it can), audits them, pays the carriers, and sends cost allocation and accrual files back into the company's accounting system."
       },
       {
         "part": "deep",
@@ -2579,7 +2562,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "part": "deep",
         "h": "Deep dive: why the job needs it",
         "tier": "less",
-        "p": "Nebius's Logistics Planning Specialist posting asks for working knowledge of a TMS, Project44, Jira or similar tools. It asks for shipment tracking on lanes such as Taiwan to Europe and Taiwan to the US and for handing confirmed deliveries to Transport Coordination for slot booking and security pre-arrival information, and it counts RMA (failed hardware sent back) as a source of demand. Its card's likely questions (inferred from the posting) include an ETA that slips two weeks past the date a site needs the hardware. The topic \"Delivery and capacity forecasts\" covers the rolling forecast and the kinds of gaps; this section covers the data behind each shipment."
+        "p": "Nebius's Logistics Planning Specialist posting asks for working knowledge of a TMS, Project44, Jira or similar tools. It asks for shipment tracking on lanes such as Taiwan to Europe and Taiwan to the US and for handing confirmed deliveries to Transport Coordination for slot booking and security pre-arrival information, and it counts RMA (failed hardware sent back) as a source of demand. Its card's likely questions (inferred from the posting) include an ETA that slips two weeks past the date a site needs the hardware. \"Delivery and capacity forecasts\" covers the rolling forecast and the kinds of gaps; this section covers the data behind each shipment."
       },
       {
         "part": "deep",
@@ -3334,7 +3317,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "part": "deep",
         "h": "Deep dive: what it is",
         "tier": "less",
-        "p": "Export controls decide who may receive certain goods, software and technology. For GPU servers the rules are the EAR (Title 15 of the Code of Federal Regulations, parts 730 to 774), run by BIS in the Department of Commerce. Each item has an ECCN, and the license need depends on the ECCN, the destination, the end user and the end use. Customs is the other side: the importing country decides whether the goods may enter and what duty they pay. Releasing controlled technology to a foreign person inside the US is a deemed export to that person's country; as of December 2026 the advanced computing license rules in section 742.6 of the EAR do not apply to deemed exports. The topic \"Lead times, stock and freight\" explains HTS codes and Incoterms, and \"Freight cost analysis\" explains customs holds and the entry fees."
+        "p": "Export controls decide who may receive certain goods, software and technology. For GPU servers the rules are the EAR (Title 15 of the Code of Federal Regulations, parts 730 to 774), run by BIS in the Department of Commerce. Each item has an ECCN, and the license need depends on the ECCN, the destination, the end user and the end use. Customs is the other side: the importing country decides whether the goods may enter and what duty they pay. Releasing controlled technology to a foreign person inside the US is a deemed export to that person's country; as of December 2026 the advanced computing license rules in section 742.6 of the EAR do not apply to deemed exports. The topic \"Lead times, stock, MRP and shortages\" explains HTS codes and Incoterms, and \"Freight cost analysis\" explains customs holds and the entry fees."
       },
       {
         "part": "deep",
@@ -3621,7 +3604,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "h": "Follow-up questions",
         "tier": "more",
         "ul": [
-          "**Why do UPCs come out wrong after a spreadsheet opens the file?** It reads the column as numbers, so the leading zero vanishes (012345678905 becomes 12345678905). Import the column as text, then check each code's length and check digit.",
+          "**Why do UPCs come out wrong after a spreadsheet opens the file?** It reads the column as numbers, so the leading zero vanishes (012345678905 becomes 12345678905) and long numbers are rounded. Import the column as text, then check each code's length and check digit.",
           "**How do you find bad barcodes in a supplier file?** Pad every code to one length, recompute check digits, find one GTIN on two items or two GTINs on one item, and compare packs and costs with the last file.",
           "**What is the difference between a case GTIN and the UPC?** A GTIN-14 names a case for ordering, receiving and invoices, and GS1 says it is not meant for the register; the UPC names the unit the shopper buys.",
           "**What do you check after a supplier's 832 loads?** The item count against the file's count segment (CTT), a SKU and department on every new item, cost changes against the last file, and no cost above its shelf price."
@@ -3757,12 +3740,8 @@ window.GUIDE = (window.GUIDE || []).concat([
         "h": "Deep dive: common mistakes",
         "tier": "less",
         "ul": [
-          "Opening the file in a spreadsheet before setting barcode columns to text, which drops leading zeros and rounds long numbers.",
           "Comparing codes of different lengths: pad every GTIN to 14 digits with leading zeros before matching, so 012345678905 and 00012345678905 meet. Leading zeros do not change the check digit.",
           "Treating a pack change (24 to 18) as a description edit: it changes the cost of each unit.",
-          "Mapping one GTIN to two store items, so a scan can ring the wrong item or price.",
-          "Applying a price batch with the wrong effective date, or changing prices outside a batch so tags and registers disagree.",
-          "Leaving out the organic PLU (the 4 digit code with a 9 in front), so organic produce can only ring at the conventional price.",
           "Mapping EDI qualifiers from the code list alone: in version 004010, `UP` is the 12 digit UPC with its check digit (1-5-5-1) and `UI` the 11 digit form without it (1-5-5), but a partner's sample can differ, so follow its guide."
         ]
       },
@@ -3771,7 +3750,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "h": "Deep dive: more follow-up questions",
         "tier": "less",
         "ul": [
-          "**What is a PLU, and what does a 9 in front mean?** A 4 or 5 digit code for loose produce, assigned by the International Federation for Produce Standards (IFPS); a 9 in front of a 4 digit code means organic.",
+          "**What is a PLU, and what does a 9 in front mean?** A 4 or 5 digit code for loose produce, assigned by the International Federation for Produce Standards (IFPS); a 9 in front of a 4 digit code means organic. Without that code in the item file, organic produce can only ring at the conventional price.",
           "**Why give a price change an effective date?** Shelf tags, ads and every store must switch together, so the batch is built and approved ahead, applied on the effective date, then checked at a register."
         ]
       }
@@ -3883,7 +3862,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tier": "more",
         "ul": [
           "**Sell-in versus sell-through:** sell-in is the brand's wholesale shipments and invoices in NetSuite, sell-through is what the retailer then sold to shoppers, and Shopify's sell-through rate is units sold divided by units sold plus units still in stock.",
-          "**Each source has its own grain:** a Shopify order line, a NetSuite transaction line, a retailer row per item, store and week, and a Klaviyo `Ordered Product` event per unit, since Klaviyo sets quantity 1 on each event.",
+          "**Each source has its own grain:** a Shopify order line, a NetSuite transaction line, a retailer row per item, store and week, and a Klaviyo `Ordered Product` event per unit, since Klaviyo sets quantity 1 on each event and sends up to 100 per line.",
           "**Money means different things:** Klaviyo's `Placed Order` value includes shipping, taxes and tips and keeps cancelled and refunded orders, while Shopify's net sales are gross sales minus discounts and sales reversals, with gift cards counted only when spent.",
           "**Keys and clocks:** join on a cleaned SKU or UPC, link NetSuite fulfillments to their sales orders, and convert Shopify's UTC times to one reporting time zone before grouping by day.",
           "**Reversals land on the day processed:** Shopify's sales report puts a refund on the day it was processed, not the order date, so a model that moves refunds to the order date will not match it."
@@ -4017,12 +3996,9 @@ window.GUIDE = (window.GUIDE || []).concat([
         "h": "Deep dive: common mistakes",
         "tier": "less",
         "ul": [
-          "Using Klaviyo revenue as sales revenue in a finance report.",
           "Joining on SKU without checking case and spaces: Shopify says the variant SKU is case sensitive, so `abc-1` and `ABC-1` are different SKUs.",
           "Counting a sales order as revenue before it is invoiced, or treating a return authorization (permission to return) as goods already back.",
           "Mixing a retailer's weeks with your calendar days without a date dimension that maps both: the retailer's week may end on another weekday.",
-          "Moving refunds to the order date in one model and leaving them on the processed date in another, so two dashboards disagree.",
-          "Treating Klaviyo `Ordered Product` events as order lines: Klaviyo sends one per unit, up to 100 per line.",
           "Looking for a returns column in Shopify's sales report: it is now called sales reversals, and a reversal lands on the day it was processed."
         ]
       },
@@ -4266,10 +4242,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tier": "less",
         "ul": [
           "Doing slow work before answering a webhook, so Shopify times out and retries, or skipping the HMAC check.",
-          "Paging through a whole catalog instead of using a bulk operation, and hitting the 25,000 object stop.",
-          "Building checkout features that need Plus for merchants who are not on Plus.",
           "Targeting a market by its ID or handle in code: Shopify says they are not stable for targeting, so use market metafields instead.",
-          "Leaving an app on a version that is about to lose support, so calls fall forward and behavior changes without an error.",
           "Writing a Function that outgrows its limits: 11 million instructions for carts up to 200 lines, a 256 KiB program and a 128 kB input."
         ]
       },
@@ -4553,11 +4526,7 @@ window.GUIDE = (window.GUIDE || []).concat([
           "Changing item ids between runs; OpenAI's feed guide, for one, asks for stable `item_id` values so updates land on the same product.",
           "Leaving `identifier_exists` as `no` on products that do have a GTIN, which Google may disapprove.",
           "Sending tax-inclusive or currency-less prices, or a sale price with wrong dates or time zone.",
-          "Fixing errors in the channel's screen instead of in the feed rule.",
-          "Building on the Content API for Shopping after its 2026-08-18 sunset.",
-          "Using one feed for every channel: Amazon, Walmart and TikTok Shop each need their own category attributes and identifier rules.",
-          "Switching off automatic item updates instead of fixing the cause: they are on by default and can correct price and availability from the page's structured data.",
-          "Building an Amazon listings integration on XML or flat-file feeds, which Amazon has deprecated in favor of `JSON_LISTINGS_FEED`."
+          "Switching off automatic item updates instead of fixing the cause: they are on by default and can correct price and availability from the page's structured data."
         ]
       },
       {
@@ -4722,7 +4691,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "part": "trap",
         "h": "Trap",
         "tier": "more",
-        "trap": "Wrong: `version=\"2.0\"` at the top lets any engine run `for-each-group`. Right: the engine decides. In a test, `xsltproc` printed `only 1.1 features are supported`, left out every group and still ended with exit code 0."
+        "trap": "Wrong: `version=\"2.0\"` at the top lets any engine run `for-each-group`. Right: the engine decides. In a test, `xsltproc` printed `only 1.1 features are supported`, left out every group and still ended with exit code 0. So read the `version` in the first lines of an example before you copy it."
       },
       {
         "part": "deep",
@@ -5138,7 +5107,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tier": "less",
         "ul": [
           "The last template matches any empty field. Its pattern has a condition, so it wins over the plain `color` and `barcode` templates. That is why `A200` has no color and `A400` has no GTIN.",
-          "The engine wrote `&amp;` in the title of `A200` by itself. Never escape by hand.",
+          "The engine wrote `&amp;` in the title of `A200` by itself. Never escape by hand: if the file holds `&amp;amp;`, the shop shows `Salt &amp; Pepper`.",
           "`A400` has no category, because no `when` was true and there is no `otherwise`. That is allowed: the attribute is optional, and Google assigns a category itself.",
           "The flag is an XML comment, so it is not product data. `xsl:message` would write the note to the log instead.",
           "Don't answer a missing GTIN with `identifier_exists` set to `no`. Google wants that only for a product that truly has no identifiers: no GTIN, and no brand with a part number.",
@@ -5242,22 +5211,6 @@ window.GUIDE = (window.GUIDE || []).concat([
           "Keep the input, the stylesheet, the output and the file of bad values ready to show.",
           "Say where your knowledge ends, for example that you have not used `for-each-group` or a 3.0 engine yet.",
           "Link it to what you do know: a filter in a path is like a `WHERE`, and a count in and out is the check you would run on any load."
-        ]
-      },
-      {
-        "part": "deep",
-        "h": "Deep dive: common mistakes",
-        "tier": "less",
-        "ul": [
-          "Leaving out the prefix. The path finds nothing, and no error tells you.",
-          "Writing `//title` inside a loop. It starts at the top again, so every row gets the first title of the file.",
-          "Testing `test=\"barcode\"` to find products with a barcode. An empty element passes too.",
-          "Forgetting the built-in rules. A stylesheet with one template for `name` still prints the text of every other field.",
-          "Sorting prices as text, so 129.99 comes before 18.",
-          "Escaping by hand. If the file holds `&amp;amp;`, the shop shows `Salt &amp; Pepper`.",
-          "Trying to change a variable. Set it once, with the `choose` inside it.",
-          "Copying a 2.0 example from the web into a 1.0 engine. Read the `version` in its first lines.",
-          "Trusting a run because it gave no error. Most faults here are silent, so count and compare."
         ]
       },
       {
@@ -5780,9 +5733,9 @@ window.GUIDE = (window.GUIDE || []).concat([
         "ul": [
           "**What did Wayfair overrule?** The physical presence rule of Quill (1992) and National Bellas Hess (1967): before 2018, a state could make a seller collect only if the seller was physically present there.",
           "**Who owes the tax if the seller does not collect it?** The buyer owes **use tax** (the same tax, paid by the buyer), and a seller that had nexus can be billed in an audit for what it failed to collect.",
-          "**Why does a sale to a business often carry no tax?** The buyer gives an **exemption certificate**, for example to resell the goods; under the Streamlined Sales and Use Tax Agreement, a complete one obtained within 90 days protects the seller.",
+          "**Why does a sale to a business often carry no tax?** The buyer gives an **exemption certificate**, for example to resell the goods; under the Streamlined Sales and Use Tax Agreement, a complete one obtained within 90 days protects the seller. Without one, an audit turns the tax-free sale into tax that the seller pays itself.",
           "**How do you check where a client has economic nexus?** Add up sales and orders per state over each state's lookback period (Kentucky uses the previous or current calendar year, Illinois a 12-month period) and compare with that state's test.",
-          "**Does Shopify's Shop channel take the whole job off the merchant?** Shopify collects, files and remits on those sales under SC Commerce Services Inc. since 2025-01-01, but says the merchant might still need to report them."
+          "**Does Shopify's Shop channel take the whole job off the merchant?** Shopify collects, files and remits on those sales under SC Commerce Services Inc. since 2025-01-01, but says the merchant might still need to report them. Reporting them is not charging them: tax that the marketplace already collected must not be charged again on the seller's own return."
         ]
       },
       {
@@ -5879,18 +5832,6 @@ window.GUIDE = (window.GUIDE || []).concat([
         "h": "Deep dive: worked example, the tax on one order",
         "tier": "less",
         "p": "The same Maryland store sends one order to Arlington, Virginia: a $120 jacket and $50 of groceries. Tax = $120 x 6% (the Northern Virginia rate) + $50 x 1% (the grocery rate) = $7.20 + $0.50 = $7.70. The same order to a locality at the 5.3% rate pays $6.36 + $0.50 = $6.86. The store files Virginia returns for these sales. Its Illinois and Kentucky orders carry no tax from this store, and those buyers may owe use tax."
-      },
-      {
-        "part": "deep",
-        "h": "Deep dive: common mistakes",
-        "tier": "less",
-        "ul": [
-          "Reading an old threshold chart: Utah, Illinois and Kentucky dropped the order count in 2025 and 2026, and some published charts still show it.",
-          "Charging the seller's home rate on remote sales instead of the rate where the buyer receives the goods.",
-          "Forgetting exemption certificates: in an audit, a tax-free sale without one becomes tax the seller pays itself.",
-          "Assuming a tax engine also files: calculation and filing are separate products, and Shopify's automated filing stops after the December 2026 sales.",
-          "Taxing marketplace sales twice: tax the marketplace already collected must not be charged again on the seller's own return."
-        ]
       },
       {
         "part": "deep",
@@ -6145,18 +6086,6 @@ window.GUIDE = (window.GUIDE || []).concat([
             ]
           ]
         }
-      },
-      {
-        "part": "deep",
-        "h": "Deep dive: common mistakes",
-        "tier": "less",
-        "ul": [
-          "Charging your own country's VAT to EU consumers after cross-border sales pass €10,000 a year: the buyer's country's rate applies, declared through the OSS.",
-          "Leaving HS codes or countries of origin blank: duty estimates go wrong, and under Managed Markets the merchant answers for them.",
-          "Treating DDU as a current Incoterms rule: since 2010 the rule is DAP.",
-          "Promising duty-inclusive prices on B2B orders through Managed Markets: B2B orders are outside it, and the merchant is its own merchant of record.",
-          "Quoting the $800 US de minimis exemption as if it still applied: it has been suspended since 2025-08-29 and ends by law on 2027-07-01."
-        ]
       },
       {
         "part": "deep",
@@ -6758,18 +6687,6 @@ window.GUIDE = (window.GUIDE || []).concat([
         "p": "A plain ETH transfer uses 21,000 units of gas. Say the base fee is 10 gwei and the tip is 2 gwei (a gwei is a billionth of an ETH). The fee is 21,000 times 12 gwei, which is 252,000 gwei or 0.000252 ETH. Of that, 210,000 gwei (0.00021 ETH) is burned and 42,000 gwei (0.000042 ETH) goes to the validator. A token transfer runs contract code, so it uses more gas than 21,000, and its fee is still paid in ETH, not in the token. So an ordinary address that holds USDC but no ETH cannot send the USDC by itself."
       },
       {
-        "part": "deep",
-        "h": "Deep dive: common mistakes",
-        "tier": "less",
-        "ul": [
-          "Saying a wallet holds coins, or that a custodian moves coins into its own wallet.",
-          "Treating a sent or pending transfer as complete.",
-          "Mixing up the units: a gwei is 10 to the 9th wei, and an ETH is 10 to the 18th wei.",
-          "Forgetting the fee coin: moving a token needs some of the chain's own coin for gas.",
-          "Using one finality rule for every chain: Ethereum finalizes, while Bitcoin only gets safer with each block."
-        ]
-      },
-      {
         "h": "Deep dive: more follow-up questions",
         "ul": [
           "**What does a transaction hash give you?** The ID of one transaction. Anyone can look it up on the chain to see the sender, the receiver, the amount, the fee and the block."
@@ -6925,7 +6842,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "h": "Trap",
-        "trap": "Wrong: \"Slashing takes everything.\" Right: Ethereum first takes 1/4096 of the balance, then a little more over 36 days, and a lot only if many validators are slashed together. Offline time there costs only missed rewards.",
+        "trap": "Wrong: \"Slashing takes everything.\" Right: slashing is rare, and Ethereum first takes 1/4096 of the balance, then a little more over 36 days, and a lot only if many validators are slashed together. Offline time there costs only missed rewards.",
         "tier": "less",
         "part": "trap"
       },
@@ -6958,17 +6875,6 @@ window.GUIDE = (window.GUIDE || []).concat([
         "p": "A client has 10,000 ATOM staked from Prime Vault and wants them on an exchange by 2027-01-31. Unbonding for ATOM takes 21 days in Coinbase's guide, so an unstake that starts on 2027-01-10 ends on the deadline itself, with no time left to move the coins. The Vault withdrawal still needs consensus approval, perhaps a video call, and a processing batch that usually takes two to three hours, and a request that misses a batch's cut-off waits for the next one. A safe plan starts on 2027-01-07, which frees the ATOM on 2027-01-28 and leaves three spare days. For those 21 days the ATOM earns nothing and cannot move.",
         "tier": "less",
         "part": "deep"
-      },
-      {
-        "part": "deep",
-        "h": "Deep dive: common mistakes",
-        "tier": "less",
-        "ul": [
-          "Promising a date for staked assets without the unbonding period.",
-          "Assuming Ethereum's exit time is fixed: it depends on the exit queue.",
-          "Treating restaking like protocol staking: the SEC's March 2026 interpretation covers liquid staking but leaves restaking out.",
-          "Calling slashing harmless, or certain and total: it is rare, usually small at first, and Coinbase's annual report says Coinbase may be responsible for such losses."
-        ]
       }
     ],
     "check": [
@@ -7146,19 +7052,6 @@ window.GUIDE = (window.GUIDE || []).concat([
         "code": "-- Decode by hand: Transfer events of the USDC contract\nSELECT\n  block_date,\n  SUM(varbinary_to_decimal(varbinary_ltrim(data))) / 1e6 AS usdc_moved\nFROM ethereum.logs\nWHERE block_date >= CURRENT_DATE - INTERVAL '30' DAY\n  AND contract_address = 0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48\n  AND topic0 = 0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef\nGROUP BY block_date\nORDER BY block_date\n-- data holds the 32-byte amount; varbinary_ltrim drops its leading zero bytes\n-- 1e6 because USDC has 6 decimals\n-- the sender is varbinary_substring(topic1, 13, 20)"
       },
       {
-        "part": "deep",
-        "h": "Deep dive: common mistakes",
-        "tier": "less",
-        "ul": [
-          "Quoting addresses or hashes as strings.",
-          "No block_date or block_time filter on a large table.",
-          "Forgetting decimals on raw values, or dividing a curated amount that already has them.",
-          "Adding up both sides of a swap as volume.",
-          "Looking in logs for ETH that a contract moved: it is in traces.",
-          "Reading an indexed address from topic1 without dropping its 12 bytes of padding."
-        ]
-      },
-      {
         "h": "Deep dive: more follow-up questions",
         "ul": [
           "**Decoded or curated table?** A decoded table, such as erc20_ethereum.evt_Transfer, is one contract event as columns. A curated table, like tokens.transfers, combines many across chains, applies decimals and adds prices."
@@ -7322,7 +7215,7 @@ window.GUIDE = (window.GUIDE || []).concat([
           "**Multisig or MPC?** Multisig: several keys, and the chain checks, say, 2 of 3 signatures. MPC (multi-party computation): shares of one key sign together, and the chain sees one signature.",
           "**What does a SOC 1 Type II report tell a client?** An outside auditor tested, over months, the custodian's controls that feed the client's financial statements, such as how balances are recorded. The topic \"Security and identity\" covers SOC 2.",
           "**How can an omnibus wallet count as segregated?** It holds only client assets, with each client's share in the books at all times, as NYDFS's 2025 guidance requires; Coinbase calls it legally segregated, operationally commingled.",
-          "**How long does a withdrawal from cold storage take?** Plan in hours. After approvals and any video call, Coinbase processes it in a batch, usually two to three hours from the batch start.",
+          "**How long does a withdrawal from cold storage take?** Plan in hours. After approvals and any video call, Coinbase processes it in a batch, usually two to three hours from the batch start. If processing runs past four hours, the Help Center says to contact the account representative.",
           "**Did the rules change in 2026?** On 2026-10-01 the SEC proposed new custody rules that would cover how advisers hold crypto, and on 2026-12-08 rules for broker-dealers. As of 2026-12-23 both are still proposals."
         ]
       },
@@ -7367,7 +7260,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "ol": [
           "The client adds the destination to its address book. The change needs consensus approval, so no single user can add an address and send to it.",
           "A user requests the withdrawal. Prime gives it a transaction ID, and it waits as \"pending approval\".",
-          "The client's approvers approve until the number in the client's policy is met. A policy can ask for more approvers for larger amounts, and Coinbase may also require a pre-withdrawal video call, which it reviews.",
+          "The client's approvers approve until the number in the client's policy is met. A policy can ask for more approvers for larger amounts, and Coinbase may also require a pre-withdrawal video call, which it reviews. Each Vault wallet's queue is first in, first out, so a transaction at the front that is neither approved nor canceled holds up the rest.",
           "Coinbase processes cold storage withdrawals in batches, usually in two to three hours from the batch start, and a request that misses a batch's cut-off goes into the next batch. Its 2025 annual report says several human approvers must agree before a private key is decrypted, and a geographically distributed team holds release authority for cold wallets.",
           "The signed transfer goes to the network, lands in a block and becomes final. The status moves to completed, and the client's balance and statement change."
         ],
@@ -7377,19 +7270,6 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Deep dive: a worked example",
         "p": "A fund holds 500 ETH in Prime Vault and wants to sell 200 ETH by 4:00 PM New York time tomorrow. Vault assets cannot trade where they sit, so the 200 ETH must first be swept to the trading balance, and a sweep is a withdrawal from cold storage: consensus approval, perhaps a video call, then a processing batch that usually takes two to three hours from the batch start. So start the sweep today, so that a slow approver or a missed batch cut-off cannot sink the trade, check that enough approvers are reachable, and tell the client that the trade waits for the sweep. If the fund trades often, Prime Custody fits better: it trades directly, but its omnibus wallet does not stake, so ETH the fund wants to keep staked stays in a segregated Vault wallet.",
-        "tier": "less",
-        "part": "deep"
-      },
-      {
-        "h": "Deep dive: common mistakes",
-        "ul": [
-          "Promising a time for a move out of cold storage without counting the approvals, any video call and the batch. Processing usually takes two to three hours from the batch start, and a missed cut-off waits for the next batch.",
-          "Waiting too long to escalate: the Help Center says to contact the account representative if processing runs past four hours.",
-          "Forgetting that a new destination needs its own address book approval before the first withdrawal can go.",
-          "Queuing several Vault withdrawals and approving only the later ones. Each Vault wallet's queue is first in, first out, so a transaction at the front that is neither approved nor canceled holds up the rest.",
-          "Saying Prime Custody stakes. Its omnibus wallet does not; staking runs from a segregated Vault wallet in the same portfolio.",
-          "Using \"qualified custodian\" for any custodian, or citing a SOC report as proof of balances."
-        ],
         "tier": "less",
         "part": "deep"
       },
@@ -7665,7 +7545,7 @@ window.GUIDE = (window.GUIDE || []).concat([
           "Set the times: cut-offs for trading, deposits and withdrawals, each with its zone, and the dates for conversion and for turning sends and receives back on.",
           "Notify: the regulator first where the rules require it, then clients, with what they must do in each product and what happens if they do nothing. Update the supported-asset list.",
           "Execute: pause sends and receives, convert or move balances, and turn them back on.",
-          "Check and close: compare each client's balance before and after at the stated ratio, follow up with clients who did not act, and file the record."
+          "Check and close: compare each client's balance before and after at the stated ratio (the topic \"When two numbers disagree\" shows how), follow up with clients who did not act, and file the record."
         ]
       },
       {
@@ -7673,19 +7553,6 @@ window.GUIDE = (window.GUIDE || []).concat([
         "p": "On 2026-10-28 Coinbase Prime announced the Aerodrome (AERO) and Velodrome (VELO) migration for November 2 to 6, 2026. In Prime Trading the conversion was automatic: legacy AERO one for one, and about 0.044 new AERO per VELO, so 10,000 VELO became about 440 AERO, with sends and receives off during the conversion. Prime Vault did not convert: before November 2 a Vault client had to move AERO or VELO to Prime Trading to be converted, or withdraw AERO to a compatible self-custody wallet. Legacy AERO was delisted from the Vault that day, while VELO sends and receives stayed supported. A good plan therefore lists every Vault client holding either token, sends a notice with the November 2 cut-off, and checks approvers early, because each move out of the Vault needs consensus approval and a processing batch, and a request that misses a batch's cut-off waits for the next one. It also repeats the tax caution that the notice carried.",
         "tier": "less",
         "part": "deep"
-      },
-      {
-        "part": "deep",
-        "h": "Deep dive: common mistakes",
-        "tier": "less",
-        "ul": [
-          "One notice for all products, when Vault and Prime Trading need different actions.",
-          "A cut-off with no time zone, or a date with no time.",
-          "Not saying what happens to a client who does nothing.",
-          "No decision record: who decided, on which facts, with which Legal and Compliance sign-offs.",
-          "Skipping the after-check. The topic \"When two numbers disagree\" shows how to compare balances before and after.",
-          "Giving Vault clients the same cut-off as everyone, with no time for approvals, a video call and the next processing batch."
-        ]
       },
       {
         "h": "Deep dive: more follow-up questions",
@@ -7920,19 +7787,6 @@ window.GUIDE = (window.GUIDE || []).concat([
         "p": "The average price is 4 at 100.75 plus 6 at 101.00, divided by 10: 1,009 / 10 = 100.90. The buyer was the aggressor, so the trade records carry side B (buy). Orders A and B leave the book, order C stays with 2, and the best bid does not change. In MBO data the event shows as trade and fill records followed by the cancels or modifies that take out A, B and 3 of C, and only the last record of the event carries F_LAST. The exact pattern after a fill differs by venue, so check the dataset's notes before writing book code."
       },
       {
-        "part": "deep",
-        "h": "Deep dive: common mistakes",
-        "tier": "less",
-        "ul": [
-          "Taking the incoming order's price as the trade price.",
-          "Forgetting the line: an order at the best price still waits behind older orders at that price.",
-          "Applying trade and fill records to the book as well as the cancels that follow.",
-          "Reading the book in the middle of an event, before the record with F_LAST.",
-          "Treating a modify as harmless: a bigger size or a new price loses the order's place in line.",
-          "Assuming every venue sends the same records after a fill."
-        ]
-      },
-      {
         "h": "Deep dive: more follow-up questions",
         "ul": [
           "**Why does the spread matter for a market order?** A market buy pays the best offer and a market sell gets the best bid, so a wide gap between them costs more to cross."
@@ -8092,7 +7946,7 @@ window.GUIDE = (window.GUIDE || []).concat([
           "**Can a live client catch up after a disconnect?** Within limits: intraday replay starts from any time in the last 24 hours, and an MBO session can start with a book snapshot. Older gaps come from history.",
           "**What is a slow reader?** A client that reads slower than data arrives. By default, MBP and BBO subscriptions skip records and send an error; MBO and trades only get a warning and lag.",
           "**How do I know a day's data is complete?** Check the dataset's condition for that date: available, degraded (it may have gaps or errors), pending (not ready yet) or missing.",
-          "**Why do ts_event and ts_recv differ?** ts_event is the matching engine's time, by the venue's clock; ts_recv is Databento's capture time. The gap is network, venue processing and any venue clock error."
+          "**Why do ts_event and ts_recv differ?** ts_event is the matching engine's time, by the venue's clock; ts_recv is Databento's capture time. The gap is network, venue processing and any venue clock error. Some venues give ts_event only in milliseconds, so do not compare it across venues."
         ]
       },
       {
@@ -8187,19 +8041,6 @@ window.GUIDE = (window.GUIDE || []).concat([
             ]
           ]
         }
-      },
-      {
-        "part": "deep",
-        "h": "Deep dive: common mistakes",
-        "tier": "less",
-        "ul": [
-          "Suggesting MBO by default: it is the largest schema and rarely needed.",
-          "Streaming a large request that the customer will pull again: each pull is charged.",
-          "Comparing ts_event across venues as if their clocks agreed: some venues give only milliseconds.",
-          "Debugging the customer's code before checking whether the date is degraded or pending.",
-          "Testing flags for equality instead of with a bit mask.",
-          "Ignoring a slow live client: MBP and BBO subscriptions skip records, while MBO and trades fall further behind."
-        ]
       },
       {
         "h": "Deep dive: more follow-up questions",
@@ -8464,19 +8305,6 @@ window.GUIDE = (window.GUIDE || []).concat([
         }
       },
       {
-        "part": "deep",
-        "h": "Deep dive: common mistakes",
-        "tier": "less",
-        "ul": [
-          "Mixing symbol types in one request.",
-          "Forgetting expiries and rolls when a date range spans months.",
-          "Treating ES.c.0 as one contract, or its prices as adjusted.",
-          "Keying stored data by instrument ID alone.",
-          "Guessing a raw symbol instead of resolving it: some products use two-digit years.",
-          "Asking a futures dataset for options or stocks."
-        ]
-      },
-      {
         "h": "Deep dive: more follow-up questions",
         "ul": [
           "**What is open interest?** The number of contracts still open, not yet closed out or delivered. ES.n.0 picks the contract that had the most at the previous day's close.",
@@ -8651,7 +8479,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "part": "deep",
         "h": "Deep dive: what it is",
         "tier": "less",
-        "p": "A VAST response is one XML document. Its root, VAST, gives the version, such as 4.2. Inside sit one or more Ad elements. An Ad holds either an InLine, the ad itself, or a Wrapper, which points to another ad server through VASTAdTagURI. An InLine carries AdSystem (who served it), AdTitle, AdServingId (an ID for this one serving), one or more Impression URLs, an Error URL, and Creatives. A Linear creative (a video ad that takes over the screen) holds its Duration, TrackingEvents, VideoClicks and MediaFiles: one MediaFile per encoding (type, size, bitrate) and, since VAST 4, a Mezzanine source file for stitching servers and an InteractiveCreativeFile for SIMID. AdVerifications lists the Open Measurement scripts. The topic \"Ad tech: the auction, the impression and two counts that disagree\" explains InLine against Wrapper and the error codes; this text adds the events, the newer files and what replaced VPAID."
+        "p": "A VAST response is one XML document. Its root, VAST, gives the version, such as 4.2. Inside sit one or more Ad elements. An Ad holds either an InLine, the ad itself, or a Wrapper, which points to another ad server through VASTAdTagURI. An InLine carries AdSystem (who served it), AdTitle, AdServingId (an ID for this one serving), one or more Impression URLs, an Error URL, and Creatives. A Linear creative (a video ad that takes over the screen) holds its Duration, TrackingEvents, VideoClicks and MediaFiles: one MediaFile per encoding (type, size, bitrate) and, since VAST 4, a Mezzanine source file for stitching servers and an InteractiveCreativeFile for SIMID. AdVerifications lists the Open Measurement scripts. \"Ad tech: the auction, the impression and two counts that disagree\" explains InLine against Wrapper and the error codes; this text adds the events, the newer files and what replaced VPAID."
       },
       {
         "part": "deep",
@@ -8664,7 +8492,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "h": "Deep dive: how it works, step by step",
         "tier": "less",
         "ol": [
-          "The app or its ad library builds the ad request URL and fills its macros, such as [TIMESTAMP], [CACHEBUSTING], the device ad ID and the app bundle.",
+          "The app or its ad library builds the ad request URL and fills its macros, such as [TIMESTAMP], [CACHEBUSTING], the device ad ID and the app bundle. If a literal [TIMESTAMP] or [CACHEBUSTING] stays in the call, the player skipped this step, and caches may merge repeated calls.",
           "The ad server answers with VAST. If it is a Wrapper, the player follows VASTAdTagURI to the next server and keeps that Wrapper's tracking URLs. VAST 4 requires players to accept only five Wrappers; past that, a player may stop and report error 302.",
           "The player picks a MediaFile it can play: the right type, size and bitrate for the device and the network.",
           "When the ad starts to show, the player calls all Impression URLs (the InLine's and every Wrapper's) at once, and start.",
@@ -8678,19 +8506,6 @@ window.GUIDE = (window.GUIDE || []).concat([
         "h": "Deep dive: a worked example",
         "tier": "less",
         "code": "<VAST version=\"4.2\" xmlns=\"http://www.iab.com/VAST\">\n  <Ad id=\"20001\">\n    <InLine>\n      <AdSystem>ExampleAdServer</AdSystem>\n      <Error><![CDATA[https://ads.example.com/err?code=[ERRORCODE]]]></Error>\n      <Impression><![CDATA[https://ads.example.com/imp?cb=[CACHEBUSTING]]]></Impression>\n      <AdServingId>a8f3c2</AdServingId>\n      <AdTitle>Spring sale 30s</AdTitle>\n      <Creatives>\n        <Creative id=\"5480\">\n          <Linear>\n            <TrackingEvents>\n              <Tracking event=\"start\"><![CDATA[https://ads.example.com/t?e=start]]></Tracking>\n              <Tracking event=\"firstQuartile\"><![CDATA[https://ads.example.com/t?e=q1]]></Tracking>\n              <Tracking event=\"midpoint\"><![CDATA[https://ads.example.com/t?e=mid]]></Tracking>\n              <Tracking event=\"thirdQuartile\"><![CDATA[https://ads.example.com/t?e=q3]]></Tracking>\n              <Tracking event=\"complete\"><![CDATA[https://ads.example.com/t?e=done]]></Tracking>\n            </TrackingEvents>\n            <Duration>00:00:30</Duration>\n            <MediaFiles>\n              <MediaFile delivery=\"progressive\" type=\"video/mp4\" width=\"1920\" height=\"1080\"><![CDATA[https://cdn.example.com/spring_1080.mp4]]></MediaFile>\n              <MediaFile delivery=\"progressive\" type=\"video/mp4\" width=\"1280\" height=\"720\"><![CDATA[https://cdn.example.com/spring_720.mp4]]></MediaFile>\n              <MediaFile delivery=\"progressive\" type=\"video/mp4\" width=\"640\" height=\"360\"><![CDATA[https://cdn.example.com/spring_360.mp4]]></MediaFile>\n            </MediaFiles>\n          </Linear>\n          <UniversalAdId idRegistry=\"ad-id.org\">EXMP1234000H</UniversalAdId>\n        </Creative>\n      </Creatives>\n    </InLine>\n  </Ad>\n</VAST>"
-      },
-      {
-        "part": "deep",
-        "h": "Deep dive: common mistakes",
-        "tier": "less",
-        "ul": [
-          "Calling the impression URLs one after another, or only the first one: VAST asks for all of them at the same time, or the ad servers disagree.",
-          "Firing quartiles by the clock instead of by play time, so a buffering ad reports midpoint too early.",
-          "Firing start or complete again after a replay, a return from the home screen or the remote's back button, which doubles counts that advertisers pay for.",
-          "Not calling the Error URL when an ad fails, so the failure looks like a normal no-show. Send the code.",
-          "Leaving a macro unreplaced: a literal [TIMESTAMP] or [CACHEBUSTING] in the call means the player skipped the step, and caches may merge repeated calls.",
-          "Reading a 200 reply as proof that the event counted: the reply only acknowledges the call."
-        ]
       },
       {
         "part": "deep",
@@ -8960,7 +8775,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "part": "deep",
         "h": "Deep dive: what it is",
         "tier": "less",
-        "p": "A TV ad break works like a commercial break on cable: several ads in a row. OpenRTB, the IAB standard for bid requests, added pod bidding in version 2.6. A structured pod is a set of fixed slots, each sent as its own impression with the same `podid` and a position, `slotinpod`: 1 first, -1 last, 2 first or last, 0 any. A dynamic pod is one impression that says how many seconds to fill and how many ads at most. A hybrid pod mixes both. Server-side ad insertion is a way to deliver the ads: instead of the player pausing the show and fetching each ad, a stitching server cuts the ads into the stream itself, so even a simple TV player shows them smoothly. The topic \"Ad tech: the auction, the impression and two counts that disagree\" explains ads.txt itself."
+        "p": "A TV ad break works like a commercial break on cable: several ads in a row. OpenRTB, the IAB standard for bid requests, added pod bidding in version 2.6. A structured pod is a set of fixed slots, each sent as its own impression with the same `podid` and a position, `slotinpod`: 1 first, -1 last, 2 first or last, 0 any. A dynamic pod is one impression that says how many seconds to fill and how many ads at most. A hybrid pod mixes both. Server-side ad insertion is a way to deliver the ads: instead of the player pausing the show and fetching each ad, a stitching server cuts the ads into the stream itself, so even a simple TV player shows them smoothly. \"Ad tech: the auction, the impression and two counts that disagree\" explains ads.txt itself."
       },
       {
         "part": "deep",
@@ -9142,7 +8957,7 @@ window.GUIDE = (window.GUIDE || []).concat([
           "Fire TV with Fire OS: turn on ADB Debugging and Apps from Unknown Sources under Developer Options, then run `adb connect` with the TV's address and port 5555.",
           "Apple TV: pair it with Xcode's Device Hub on a Mac; Charles's guide adds a proxy through a configuration profile (supervised devices only) and a trusted root certificate.",
           "Chromecast: register the device's serial number and the receiver app in the Cast Developer Console under one account, cast to it, then open chrome://inspect, or the device's IP on port 9222, to get Chrome's developer tools on the receiver.",
-          "Android apps, Fire OS included, trust a user-added certificate only if the app's network security config allows it, which usually only debug builds do; an app with certificate pinning normally refuses a proxy."
+          "Since Android 7, apps (Fire OS included) trust a user-added certificate only if the app's network security config allows it, which usually only debug builds do; an app with certificate pinning normally refuses a proxy."
         ]
       },
       {
@@ -9194,7 +9009,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "ol": [
           "Get the build on the device. Roku: press Home three times, Up twice, then Right, Left, Right, Left, Right on the remote, accept the license, set a password, and upload the zip at the TV's IP address as user rokudev. Fire OS: ADB. Fire TV devices with Vega OS: Amazon's Vega developer tools (Amazon announced Vega 2.0 on October 29, 2026). Apple TV: pair with Xcode, which shows Developer Settings on the TV, since tvOS has no Developer Mode. Chromecast: register the device and the receiver.",
           "Choose how to see the calls: a proxy where the app trusts it (a debug Fire OS build, or an Apple TV with Charles's profile and its root certificate set to full trust in Settings), the Roku debug console, Chrome's developer tools for a Chromecast receiver, or the device log (`adb logcat`, the Xcode console).",
-          "Play to the break and capture the ad request. Check that the macros are replaced: time, cache buster, device ad ID and limit flag, app bundle, break position.",
+          "Clear the app's state between runs, because a frequency cap (a limit on how often one viewer sees an ad) or a cached response can mean no ad on the second run, which looks like a bug. Then play to the break and capture the ad request. Check that the macros are replaced: time, cache buster, device ad ID and limit flag, app bundle, break position.",
           "Open the VAST response: count the Wrappers, check that a MediaFile fits the device, and note each Ad's sequence in a pod.",
           "Watch the beacons for each ad: the impressions together, then start, firstQuartile, midpoint, thirdQuartile and complete, each once and in order.",
           "Press the remote's buttons during an ad: pause, resume, back, home. Each should fire its own event or none, and never a second start.",
@@ -9250,18 +9065,6 @@ window.GUIDE = (window.GUIDE || []).concat([
             ]
           ]
         }
-      },
-      {
-        "part": "deep",
-        "h": "Deep dive: common mistakes",
-        "tier": "less",
-        "ul": [
-          "Testing only the first ad of a pod, so a broken second slot goes unseen.",
-          "Skipping the remote's Home and Back buttons and the return from the background, where events most often repeat or drop.",
-          "Not clearing state between runs: a frequency cap (a limit on how often one viewer sees an ad) or a cached response can mean no ad on the second run, which looks like a bug.",
-          "Filing a defect without the call itself, its time, or the device and app versions.",
-          "Calling a release build broken because nothing decrypts, when the build simply does not trust the proxy (since Android 7, apps trust user-added certificates only if they opt in); ask for a debug build first."
-        ]
       },
       {
         "part": "deep",

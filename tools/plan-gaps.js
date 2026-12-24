@@ -30,9 +30,8 @@ function load() {
 const LONG = 75, LONG_OPTION = 40;
 // More important topics and patterns folded on purpose: each repeats what the subject already shows in its read list, from
 // another guide. Everything else that is More important belongs in read, or in a subject of its own.
-const REPEATS = ('bi#code web#code-python network#stories support#y-stories devops#ai se#unfamiliar bi#p-numbers design#agents design#guardrails bi#quality ' +
-  'bi#case aieng#r-explain devops#ticket linux#textlogs support#u-angry bi#p-models web#api-codes design#llmwork se#loopse se#ask network#req ' +
-  'support#r-role network#deeper network#review web#web-cache').split(' ');
+const REPEATS = ('bi#code web#code-python network#stories se#unfamiliar design#guardrails aieng#r-explain web#api-codes design#llmwork ' +
+  'network#req network#deeper network#review').split(' ');
 function words(s) {
   return String(s || '').replace(/<[^>]+>/g, ' ').replace(/\[\[[^\]]*\]\]/g, ' ').replace(/&[a-z]+;/g, ' ').split(/\s+/).filter((w) => /[A-Za-z0-9]/.test(w)).length;
 }

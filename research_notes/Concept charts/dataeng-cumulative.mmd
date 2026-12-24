@@ -1,0 +1,11 @@
+flowchart TD
+  accTitle: Today's snapshot from yesterday's
+  accDescr: Yesterday's snapshot is full outer joined with today's sales per product. Products in both add up, products without a sale today are carried forward, and new ones start. The result is today's snapshot.
+  y[(Yesterday's<br/>snapshot)] --> j[Full outer join]:::key
+  s[Today's sales<br/>per product] --> j
+  j -->|only old| o[Carry<br/>forward]
+  j -->|in both| b[Add up]
+  j -->|only today| n[New<br/>product]
+  o --> t[(Today's snapshot)]:::good
+  b --> t
+  n --> t

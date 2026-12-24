@@ -15,14 +15,14 @@ window.CARD["openx-support-engineer-ii"] = {
  "line": "inferred: recruiter, hiring manager, one or two technical rounds, perhaps a partner email or mock call, then a senior leader; about 4 to 5 remote conversations, time to offer unknown.",
  "risk": "the posting asks for 3 to 5 years of technical support, support engineering or technical operations, and working knowledge of programmatic ads; you have neither a support title nor ad tech work.",
  "first": [
-  "adtech",
+  "ind-ad",
   "reconcile",
   "sql"
  ],
  "short": [
   "What decides this job [inferred from JD]: taking a partner's complaint (missing revenue, a deal that does not deliver, a page with no bids) to root cause on your own with SQL, browser developer tools and HTTP, then writing an email that needs little review (as of 2026-12-23).",
   "No OpenX support interview has been published; the 8 reports found in search summaries are engineering, so every step here is inferred (as of 2026-12-23; to). Ask the recruiter for the steps, any exercise, and the hours.",
-  "The one exercise to practice: \"A publisher's report shows 15% fewer impressions than their ad server.\" Agree on the metric and time zone, compare by day, ad unit and demand partner in SQL, then check filtered traffic, timeouts and where each system counts; then answer \"the time zones match\" and \"you cannot get their logs\" [inferred from JD]. The `adtech` topic works this case.",
+  "The one exercise to practice: \"A publisher's report shows 15% fewer impressions than their ad server.\" Agree on the metric and time zone, compare by day, ad unit and demand partner in SQL, then check filtered traffic, timeouts and where each system counts; then answer \"the time zones match\" and \"you cannot get their logs\" [inferred from JD]. The `ind-ad` topic works this case.",
   "Second exercise: \"A deal is not delivering.\" Check the deal ID setup in the buyer's DSP, the deal floor against the bids, the allowed buyer seats (`wseat`), `private_auction`, and the blocks (`bcat`, `badv`) (as of 2026-12-23).",
   "Biggest gap and the answer: the posting asks for 3 to 5 years of technical support, support engineering or technical operations, and 2 or more years facing customers (as of 2026-12-23). Say: \"My titles were engineering, but I built support tooling and chased wrong numbers to their cause. Ad tech is new; I have studied the OpenRTB auction, Prebid and deals.\" On pay, ask for the range at the recruiter screen and give a number inside the posted base, $89,000 to $105,000, plus bonus and equity (as of 2026-12-23).",
   "The posting bans \"AI slop\" in code and customer answers (as of 2026-12-23): have one story of AI output you checked.",
@@ -81,9 +81,9 @@ window.CARD["openx-support-engineer-ii"] = {
   {
    "tier": "more",
    "ids": [
-    "adtech"
+    "ind-ad"
    ],
-   "why": "the auction, OpenRTB fields, Prebid, the discrepancy case. The site now tags its ads.txt, sellers.json and VAST part Less important (as of 2026-12-23); read it anyway, because this posting names VAST and CTV and OpenX's docs list ads.txt."
+   "why": "the auction, OpenRTB fields, Prebid, the discrepancy case. The site now tags its ads.txt, sellers.json and VAST part Less important (as of 2026-12-23); read it anyway, because this posting names VAST and CTV and OpenX's docs list ads.txt; the guide's OpenX line, the 2026 Google remedies, the CEO change and OpenX's lawsuit (stay neutral), plus fee, ad quality and CTV numbers, for \"What do you know about our industry?\" (added to the site 2026-12-23)."
   },
   {
    "tier": "more",
@@ -134,7 +134,6 @@ window.CARD["openx-support-engineer-ii"] = {
   {
    "tier": "more",
    "ids": [
-    "writing",
     "reply",
     "roleplay"
    ],
@@ -143,16 +142,9 @@ window.CARD["openx-support-engineer-ii"] = {
   {
    "tier": "more",
    "ids": [
-    "hire-fit"
+    "why"
    ],
    "why": "engineering titles for a seat that asks for 3 to 5 years of support work."
-  },
-  {
-   "tier": "more",
-   "ids": [
-    "ind-ad"
-   ],
-   "why": "the guide's OpenX line, the 2026 Google remedies, the CEO change and OpenX's lawsuit (stay neutral), plus fee, ad quality and CTV numbers, for \"What do you know about our industry?\" (added to the site 2026-12-23)."
   },
   {
    "tier": "more",
@@ -168,7 +160,9 @@ window.CARD["openx-support-engineer-ii"] = {
   {
    "tier": "more",
    "ids": [
-    "net-short"
+    "open",
+    "dns",
+    "tcp"
    ],
    "why": "basic TCP/IP is named in the posting, and networking came up in 11 of 15 support accounts elsewhere."
   },
@@ -189,20 +183,11 @@ window.CARD["openx-support-engineer-ii"] = {
   {
    "tier": "less",
    "ids": [
-    "linux-short"
-   ],
-   "why": "shell scripting is named, Linux itself is not."
-  },
-  {
-   "tier": "less",
-   "ids": [
     "incident",
     "angry",
     "recruiter",
-    "why",
     "stories",
     "questions",
-    "offer",
     "hire-pay"
    ],
    "why": "(the pay question)."

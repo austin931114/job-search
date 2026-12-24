@@ -1,0 +1,9 @@
+flowchart TD
+  accTitle: 100 times the orders: what breaks first?
+  accDescr: At noon 20 orders a second arrive. The receiver gets a second copy, the queue is fine, one worker becomes ten. Their API breaks first: it allows 100 calls in 10 seconds. One call an order needs 200, groups of 100 need 2.
+  a([Noon: 20 orders<br/>a second]) --> r[Receiver:<br/>add second copy]
+  r --> q[(Queue: fine)]
+  q --> w[Workers: 1 becomes 10]
+  w --> p{{API limit: 100<br/>in 10s}}:::key
+  p -->|1 order a call| x[200 calls:<br/>too many]:::bad
+  p -->|100 orders a call| ok[2 calls: fine]:::good

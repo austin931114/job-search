@@ -83,7 +83,7 @@ window.CARD["navy-federal-project-manager"] = {
    "ids": [
     "plan"
    ],
-   "why": "schedules are named in the posting."
+   "why": "schedules are named in the posting; for the late-project question."
   },
   {
    "tier": "more",
@@ -125,7 +125,7 @@ window.CARD["navy-federal-project-manager"] = {
    "ids": [
     "why"
    ],
-   "why": "no project manager title means \"why this job\" will come."
+   "why": "no project manager title means \"why this job\" will come; you have not held a project manager title; give the pull toward the work and proof you have done some of it."
   },
   {
    "tier": "more",
@@ -137,7 +137,7 @@ window.CARD["navy-federal-project-manager"] = {
   {
    "tier": "more",
    "ids": [
-    "hire-intro"
+    "recruiter"
    ],
    "why": "the guide asks for an elevator pitch about you, your goals and how you will contribute."
   },
@@ -154,13 +154,6 @@ window.CARD["navy-federal-project-manager"] = {
     "ai-tools"
    ],
    "why": "Navy Federal asks you to avoid AI tools in interviews."
-  },
-  {
-   "tier": "less",
-   "ids": [
-    "delay"
-   ],
-   "why": "for the late-project question."
   },
   {
    "tier": "less",
@@ -183,14 +176,7 @@ window.CARD["navy-federal-project-manager"] = {
    "ids": [
     "questions"
    ],
-   "why": "."
-  },
-  {
-   "tier": "less",
-   "ids": [
-    "hire-fit"
-   ],
-   "why": "you have not held a project manager title; give the pull toward the work and proof you have done some of it."
+   "why": "the guide asks for a thank-you email to the recruiter the next day."
   },
   {
    "tier": "less",
@@ -205,13 +191,6 @@ window.CARD["navy-federal-project-manager"] = {
     "hire-pay"
    ],
    "why": "the posting gave the range; give the same number as on the form."
-  },
-  {
-   "tier": "less",
-   "ids": [
-    "hire-follow"
-   ],
-   "why": "the guide asks for a thank-you email to the recruiter the next day."
   },
   {
    "tier": "less",

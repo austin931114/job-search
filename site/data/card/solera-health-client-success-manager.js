@@ -15,7 +15,7 @@ window.CARD["solera-health-client-success-manager"] = {
  "line": "likely a recruiter screen, a hiring manager (a Client Success Director), a second leader or a small panel, then an offer and a background check; about 3 to 4 conversations over 2 to 4 weeks (company average 19 days).",
  "risk": "pay is not posted and the job asks only 1 to 3 years, so the range may sit under your $80,000 floor; ask for it at the recruiter screen.",
  "first": [
-  "onboarding",
+  "tam-account",
   "plan",
   "hire-pay"
  ],
@@ -84,7 +84,7 @@ window.CARD["solera-health-client-success-manager"] = {
   {
    "tier": "more",
    "ids": [
-    "onboarding"
+    "tam-account"
    ],
    "why": "implementation to launch, and early warning signs."
   },
@@ -157,7 +157,7 @@ window.CARD["solera-health-client-success-manager"] = {
   {
    "tier": "more",
    "ids": [
-    "hire-fit"
+    "why"
    ],
    "why": "you are above the 1 to 3 year bar."
   },
@@ -165,7 +165,6 @@ window.CARD["solera-health-client-success-manager"] = {
    "tier": "more",
    "ids": [
     "recruiter",
-    "why",
     "stories",
     "questions"
    ],
@@ -182,10 +181,9 @@ window.CARD["solera-health-client-success-manager"] = {
    "tier": "less",
    "ids": [
     "metrics",
-    "writing",
+    "reply",
     "explain",
     "discovery",
-    "hire-intro",
     "hire-leaving"
    ],
    "why": "."

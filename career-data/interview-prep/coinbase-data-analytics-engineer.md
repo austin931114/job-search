@@ -136,16 +136,16 @@ In order of importance:
 - More important: [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics) `metrics`: the posting names business metrics, and a 2025 data scientist's first SQL follow-up was how to define retention ([17]).
 - More important: [dbt](../../site/subject.html?id=dbt) `dbt`: named in the posting, and your biggest gap.
 - More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: dbt, Airflow and Snowflake are named, and all three are gaps.
-- More important: [Data quality](../../site/subject.html?id=quality) `quality`: tests and monitoring checks are a listed duty, and poor data quality came up in a hiring manager round ([17]).
+- More important: [Data quality and event tracking](../../site/subject.html?id=quality) `quality`: tests and monitoring checks are a listed duty, and poor data quality came up in a hiring manager round ([17]).
 - More important: [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile`: every leadership number must be traceable, and data issues fixed at the source.
 - More important: [Data pipelines: load, schedule, repair](../../site/subject.html?id=pipes) `pipes`: Airflow, retries and backfills.
-- More important: [Warehouses: speed and cost](../../site/subject.html?id=warehouse) `warehouse`: Snowflake, a partial gap.
+- More important: [Warehouses and Snowflake: speed, cost and sharing](../../site/subject.html?id=warehouse) `warehouse`: Snowflake, a partial gap.
 - More important: [How to answer a design question](../../site/subject.html?id=design-how) `design-how`: the design presentation round.
-- More important: [The hiring manager screen](../../site/subject.html?id=hire-manager) `hire-manager`: a 2025 data scientist loop had a hiring manager round on data that changed a decision, poor data quality and unclear requests ([17]), and a late-2026 engineering onsite had one too ([23]). Added on 2026-12-23 (review).
-- More important: [Data for AI tools, and AI-written SQL](../../site/subject.html?id=aidata) `aidata`: a Manager modeling round asked for tables that LLMs can query ([13]).
-- More important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools` and [Coding rounds that allow an AI assistant](../../site/subject.html?id=code-ai) `code-ai`: responsible generative AI with human oversight is required; the AI questions and the AI-assisted round.
+- More important: [Why this job, why them, and why you?](../../site/subject.html?id=why) `why`: a 2025 data scientist loop had a hiring manager round on data that changed a decision, poor data quality and unclear requests ([17]), and a late-2026 engineering onsite had one too ([23]). Added on 2026-12-23 (review).
+- More important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: a Manager modeling round asked for tables that LLMs can query ([13]).
+- More important: [Coding rounds that allow an AI assistant](../../site/subject.html?id=code-ai) `code-ai`: responsible generative AI with human oversight is required; the AI questions and the AI-assisted round.
 - More important: [Git](../../site/subject.html?id=git) `git`: GitHub pull requests and CI/CD are required.
-- More important: [Tableau and Looker](../../site/subject.html?id=looker) `looker`: Looker and Tableau are named; you prepare the datasets behind them.
+- More important: [Tableau, Looker and other BI tools](../../site/subject.html?id=looker) `looker`: Looker and Tableau are named; you prepare the datasets behind them; Hex, one of the three BI tools the posting names: where its data, shared logic and cost live. Low priority.
 - More important: [What do you know about our industry?](../../site/subject.html?id=ind-how) `ind-how`: Coinbase's guide says the recruiter asks about your crypto experience or interest ([4]); have a one-minute answer on how Coinbase earns money.
 - More important: [Fintech: payments, lending, identity and insurance](../../site/subject.html?id=ind-fin) `ind-fin`: the content for that answer. It explains how Coinbase earns money from trading, USDC and staking, sums up the GENIUS Act's stablecoin rules, and has a practice answer on how much crypto this job needs; it does not explain how crypto itself works.
 - More important: [Crypto: keys, custody and onchain data](../../site/subject.html?id=ind-crypto) `ind-crypto`: for the recruiter's question about crypto ([4]): what a wallet holds, how a transfer becomes final, and how staking works.
@@ -160,8 +160,7 @@ In order of importance:
 - Less important: [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome`: the work trial, if this role gets one.
 - Less important: [Analytics and BI interviews, round by round](../../site/subject.html?id=rounds-data) `rounds-data`: how these loops usually run.
 - Less important: [A/B tests: design, pitfalls and the readout](../../site/subject.html?id=stats) `stats`: A/B tests came up in both 2025 data scientist reports ([17] [18]), but the posting names no experiments and no analytics engineering report has one.
-- Less important: [Business cases: why did this number move?](../../site/subject.html?id=bizcase) `bizcase`: the BTC volatility case and the revenue drop theme are data scientist cases ([17] [21]); the posting names none.
-- Less important: [Other BI tools: Domo, Hex, Sigma and ThoughtSpot](../../site/subject.html?id=bi-other) `bi-other`: Hex, one of the three BI tools the posting names: where its data, shared logic and cost live. Low priority.
+- Less important: [Business cases](../../site/subject.html?id=bizcase) `bizcase`: the BTC volatility case and the revenue drop theme are data scientist cases ([17] [21]); the posting names none.
 - Less important: [Employer market: Databento](../../site/subject.html?id=market-databento) `market-databento`: read only its order book part, for the recruiter's crypto question: what an order book is and how an exchange's matching engine pairs buy and sell orders, written for stock and futures exchanges; no round is known to test it.
 - Less important: [Technical basics for TPM interviews](../../site/subject.html?id=pm-techbasics) `pm-techbasics`: only its data governance part fits: an owner, a catalog entry and checks before a new source goes live, and one line on lineage.
 

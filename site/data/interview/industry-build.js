@@ -84,7 +84,6 @@
     build_va_cm: { g: REG, t: "Code of Virginia, section 2.2-4382: design-build or construction management contracts for local public bodies, live text", u: "https://law.lis.virginia.gov/vacode/title2.2/chapter43.1/section2.2-4382/" },
     build_woodmac25: { g: DATA, t: "Wood Mackenzie and American Clean Power: Making the connection, executive summary, September 2025, copy posted by POWER magazine", u: "https://www.powermag.com/wp-content/uploads/2026/01/making-the-connection-executive-summary-september-2025.pdf" },
     build_bechtel: { g: OWN, t: "Bechtel: Our Services, updated October 22, 2026", u: "https://www.bechtel.com/services/" },
-    build_dcma: { g: PRESS, t: "Deltek (secondary): DCMA 14-point assessment metric descriptions, Acumen 8.11 help, undated", u: "https://help.deltek.com/Product/Acumen/8.11/GA/DCMA%2014%20Point%20Assessment%20Metric%20Descriptions.html" },
     build_bdc: { g: PRESS, t: "Building Design+Construction: The average US contractor has 8.6 months of work in the pipeline, 2026-12-18", u: "https://www.bdcnetwork.com/market-data/article/55426275/the-average-us-contractor-has-86-months-worth-of-construction-work-in-the-pipeline-as-of-november-2026" },
     build_vabiz_steel: { g: PRESS, t: "Virginia Business: M.C. Dean and a steel fabricator launch a joint venture for data center parts, 2026-12-03", u: "https://virginiabusiness.com/m-c-dean-steel-fabricator-launch-jv-for-data-center-parts/" },
     build_wtop_dg: { g: PRESS, t: "WTOP, from InsideNoVa: report that QTS withdrew its Digital Gateway appeals, 2026-07-02", u: "https://wtop.com/virginia/2026/07/digital-gateway-data-center-project-dies-after-final-developer-withdraws-appeal/" },
@@ -137,7 +136,7 @@
         "Calling the Hilton job hotel construction. It is the owner's side of corporate office projects [[build_hilton_job]]."
       ],
       checks: [
-        "Sort the posting's duties into cost, schedule and buying, and review the matching topic: \"Change orders and cost reports\", \"Primavera P6 schedules\" or \"Vendors, contracts and buying\".",
+        "Sort the posting's duties into cost, schedule and buying, and review the matching topic: \"Change orders and cost reports\", \"Primavera P6 schedules\" or \"Vendors and buying: sourcing, bids, contracts and negotiation\".",
         "Prepare one question back, such as \"Are most of your jobs GMP or lump sum?\""
       ],
       next: [
@@ -168,7 +167,7 @@
       table: {
         head: ["Rule", "What it is", "What it means for you"],
         rows: [
-          ["AACE delay practices", "Guidelines from AACE International, the cost engineering society: 52R-06 (2017-05-04) for a time impact analysis (TIA) before the fact, 29R-03 (2011-04-25) for forensic analysis after it, and the new 141R-25 (2026-10-13) for jobs with several prime contractors [[build_aace]]", "The basis of TIA reports and schedule fragments. The steps are in the topic \"Delays and recovery schedules\"."],
+          ["AACE delay practices", "Guidelines from AACE International, the cost engineering society: 52R-06 (2017-05-04) for a time impact analysis (TIA) before the fact, 29R-03 (2011-04-25) for forensic analysis after it, and the new 141R-25 (2026-10-13) for jobs with several prime contractors [[build_aace]]", "The basis of TIA reports and schedule fragments. The steps are in \"Delays and recovery schedules\"."],
           ["AACE estimate classes", "From Class 5, a screening estimate with 0% to 2% of the project defined, to Class 1, the bid or check estimate, at 65% to 100% in AACE's own table for process plants (18R-97); Class 3, the budget estimate, is at 10% to 40% [[build_aace18r build_wiki_est]]. The generic 17R-97 had an editorial revision on 2025-02-17 [[build_aace]]", "\"Class 3\" tells an owner, such as Hilton, how far the number can still move. Accuracy ranges differ by industry version, so name the class, not a range."],
           ["Critical Chain", "Eliyahu Goldratt's method (1997): plan around resources as well as logic, pool each task's safety time into buffers, and track buffer use instead of earned value [[build_wiki_ccpm]]", "Only M.C. Dean's Project Controls Engineer 2 names it [[build_mcd_pce]]."],
           ["Last Planner System", "The Lean Construction Institute's method: clear constraints ahead of time (make-ready), plan each week, and learn each week [[build_lci]]", "The method behind look-aheads; Holder lists 6-week look-aheads among its monthly deliverables [[build_holder_sched]]."],
@@ -176,7 +175,7 @@
         ]
       },
       more: [
-        "**Float and the DCMA checks (More important for scheduler and controls jobs).** Total float is how many working days an activity can slip before the finish date moves. The DCMA 14-point assessment, a schedule quality test from the Defense Contract Management Agency that tools such as Deltek Acumen run, flags float above 44 working days and any negative float. It also expects at most 5% of open tasks to miss logic, carry hard constraints or run longer than 44 days, lags on at most 5% of links, and finish-to-start links on at least 90%, as Deltek's help pages list them; DCMA's own pamphlet was not found [[build_dcma]]. M.C. Dean's Project Scheduler 2 asks for float analysis and schedule quality metrics [[build_mcd_ps2]]."
+        "M.C. Dean's Project Scheduler 2 asks for float analysis and schedule quality metrics [[build_mcd_ps2]]. The 14 DCMA checks, with their limits, are in \"Primavera P6: build, update and check a schedule\"."
       ],
       breaks: [
         "Calling an AACE practice or the DCMA 14-point schedule checks a law. They are guidelines, binding only when a contract requires them.",
@@ -279,7 +278,7 @@
     { at: "pm-budget", level: "medium", imp: "less", q: "Construction: A cable pull cost code has a $300,000 budget for 60,000 feet. By the status date the plan was 30,000 feet; 24,000 feet are pulled, at a cost of $135,000. Give EV, PV, CPI, SPI and EAC.",
       a: "EV = 24,000 / 60,000 x 300,000 = $120,000. PV = 30,000 / 60,000 x 300,000 = $150,000. CPI = 120,000 / 135,000 = 0.89. SPI = 120,000 / 150,000 = 0.80. EAC = BAC / CPI = 300,000 x 135,000 / 120,000 = $337,500, so the code ends $37,500 over. The cost is $5.63 a foot against $5.00 budgeted." },
     { at: "pm-budget", level: "hard", imp: "less", q: "Construction: A $2,000,000 fit-out at month 6 has PV $900,000, EV $800,000 and AC $1,000,000. Give CV, SV, CPI, SPI, EAC, ETC, VAC and TCPI, and say whether the budget is realistic.",
-      a: "CV = 800,000 - 1,000,000 = -$200,000 (over budget). SV = 800,000 - 900,000 = -$100,000 (behind). CPI = 0.80. SPI = 0.89. EAC = 2,000,000 / 0.80 = $2,500,000. ETC = 2,500,000 - 1,000,000 = $1,500,000. VAC = 2,000,000 - 2,500,000 = -$0.5 million. TCPI = (2,000,000 - 800,000) / (2,000,000 - 1,000,000) = 1.20. The rest of the work would have to run 20% better than plan while the job runs at 80%, so the budget is not realistic. The formulas are in the topic \"Budget and earned value\"." },
+      a: "CV = 800,000 - 1,000,000 = -$200,000 (over budget). SV = 800,000 - 900,000 = -$100,000 (behind). CPI = 0.80. SPI = 0.89. EAC = 2,000,000 / 0.80 = $2,500,000. ETC = 2,500,000 - 1,000,000 = $1,500,000. VAC = 2,000,000 - 2,500,000 = -$0.5 million. TCPI = (2,000,000 - 800,000) / (2,000,000 - 1,000,000) = 1.20. The rest of the work would have to run 20% better than plan while the job runs at 80%, so the budget is not realistic. The formulas are in the topic \"Budget, earned value and cost forecasts\"." },
     { at: "ind-build", level: "hard", imp: "less", q: "Construction: A switchgear quote is valid for 30 days and leaves tariff changes to the buyer. What goes into the procurement plan?",
       a: "The quote date, the validity window and the tariff assumption; a request for a price-adjustment or price-sharing clause, which 20% of contractors in AGC's survey added because of tariffs [[build_agc_outlook]]; an order date checked against both the need date and the validity window; an alternative product or source; and a watch on the rules, since the Section 232 tariffs changed in June 2025, August 2025, April 2026 and June 2026 [[build_232_jun25 build_232_cu build_232_apr26 build_232_jun26]]." }
   );

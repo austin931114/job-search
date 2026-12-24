@@ -17,7 +17,7 @@ window.CARD["cordance-customer-support-specialist"] = {
  "first": [
   "reply",
   "it-desk",
-  "demo"
+  "discovery"
  ],
  "short": [
   "The evidence is thin. No report exists for this title, for any support job at Cordance, or for Aldrich Web Solutions on any site, and 0 Mandarin posts were found. The steps below come from probably 3 Glassdoor reports for other Cordance roles, seen only as search summaries (a Customer Success Manager in Boston, interviewed April 2026 with a review dated 2026-06-09; a President-level role in Raleigh; and a negative January 2026 report with no steps), none read in full. How sure: Low. Treat every step as a best guess.",
@@ -84,7 +84,7 @@ window.CARD["cordance-customer-support-specialist"] = {
    "ids": [
     "reply"
    ],
-   "why": "tracking open issues with clear follow-up is named, and a 30-minute turnaround is promised."
+   "why": "tracking open issues with clear follow-up is named, and a 30-minute turnaround is promised; email and ticket replies, knowledge base articles and FAQs are named; it covers help articles."
   },
   {
    "tier": "more",
@@ -96,30 +96,16 @@ window.CARD["cordance-customer-support-specialist"] = {
   {
    "tier": "more",
    "ids": [
-    "training"
-   ],
-   "why": "leading trainings and webinars on product features is required: a 45-minute remote session in Teams or Zoom, from the agenda to the follow-up note."
-  },
-  {
-   "tier": "more",
-   "ids": [
-    "demo"
-   ],
-   "why": "leading trainings and webinars on product features is required; a training is a demo with a lesson plan."
-  },
-  {
-   "tier": "more",
-   "ids": [
     "explain"
    ],
-   "why": "simplifying complex issues for non-technical users is named; its \"teach me something\" part practices a short lesson."
+   "why": "leading trainings and webinars on product features is required: a 45-minute remote session in Teams or Zoom, from the agenda to the follow-up note; simplifying complex issues for non-technical users is named; its \"teach me something\" part practices a short lesson."
   },
   {
    "tier": "more",
    "ids": [
-    "writing"
+    "discovery"
    ],
-   "why": "email and ticket replies, knowledge base articles and FAQs are named; it covers help articles."
+   "why": "leading trainings and webinars on product features is required; a training is a demo with a lesson plan."
   },
   {
    "tier": "more",
@@ -140,7 +126,7 @@ window.CARD["cordance-customer-support-specialist"] = {
    "ids": [
     "tam-account"
    ],
-   "why": "training delivery is required; its presentation part plans a short session and covers \"teach us something in ten minutes\", and it says how account work differs from support."
+   "why": "training delivery is required; its presentation part plans a short session and covers \"teach us something in ten minutes\", and it says how account work differs from support; your approach to customer success was asked in a 2026 Cordance HR interview [candidate reports only], and this team works with Customer Success."
   },
   {
    "tier": "more",
@@ -155,13 +141,6 @@ window.CARD["cordance-customer-support-specialist"] = {
     "it-analyst"
    ],
    "why": "testing new features and releases is named; read only its part on testing a change before release."
-  },
-  {
-   "tier": "more",
-   "ids": [
-    "onboarding"
-   ],
-   "why": "your approach to customer success was asked in a 2026 Cordance HR interview [candidate reports only], and this team works with Customer Success."
   },
   {
    "tier": "more",
@@ -187,23 +166,16 @@ window.CARD["cordance-customer-support-specialist"] = {
   {
    "tier": "more",
    "ids": [
-    "hire-intro"
-   ],
-   "why": "background is a reported question."
-  },
-  {
-   "tier": "more",
-   "ids": [
     "recruiter"
    ],
-   "why": "an HR screen is the reported first step."
+   "why": "background is a reported question; an HR screen is the reported first step."
   },
   {
    "tier": "more",
    "ids": [
     "why"
    ],
-   "why": "you applied to two Aldrich jobs on the same day, so expect \"why support\" and \"why both\"; the reports name only background and customer success questions."
+   "why": "you applied to two Aldrich jobs on the same day, so expect \"why support\" and \"why both\"; the reports name only background and customer success questions; a General Manager call was the second step in the President-level loop, and a support manager round is likely here [inferred]; a support title is new to you, and the evaluation expects lower pay; no reports either way."
   },
   {
    "tier": "more",
@@ -211,13 +183,6 @@ window.CARD["cordance-customer-support-specialist"] = {
     "hire-pay"
    ],
    "why": "no pay is posted, the form asks your expectations, and frontline support may pay less."
-  },
-  {
-   "tier": "more",
-   "ids": [
-    "hire-manager"
-   ],
-   "why": "a General Manager call was the second step in the President-level loop, and a support manager round is likely here [inferred]."
   },
   {
    "tier": "more",
@@ -285,13 +250,6 @@ window.CARD["cordance-customer-support-specialist"] = {
   {
    "tier": "less",
    "ids": [
-    "hire-fit"
-   ],
-   "why": "a support title is new to you, and the evaluation expects lower pay; no reports either way."
-  },
-  {
-   "tier": "less",
-   "ids": [
     "ind-saas"
    ],
    "why": "the posting prefers experience supporting SaaS or B2B software, and Cordance buys B2B SaaS companies, but this topic covers SaaS prices and metrics, which the posting does not name; no reports either way."
@@ -308,14 +266,7 @@ window.CARD["cordance-customer-support-specialist"] = {
    "ids": [
     "questions"
    ],
-   "why": "no reports either way; start with which product the team supports."
-  },
-  {
-   "tier": "less",
-   "ids": [
-    "hire-follow"
-   ],
-   "why": "the April 2026 report says \"no follow-up\", which may mean no word after the HR call [candidate reports only], so a short note and one polite check-in fit."
+   "why": "no reports either way; start with which product the team supports; the April 2026 report says \"no follow-up\", which may mean no word after the HR call [candidate reports only], so a short note and one polite check-in fit."
   },
   {
    "tier": "less",

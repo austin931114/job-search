@@ -1,0 +1,13 @@
+sequenceDiagram
+  accTitle: What happens when you call a @timed function
+  accDescr: After the definition, the name report means the inner function. A call goes to it. It notes the time, calls the real function, gets the result, measures how long it took, and returns the result.
+  participant Y as Your code
+  participant I as Inner function
+  participant F as Real report
+  Note over Y,F: "report" is now the inner function
+  Y->>I: report()
+  I->>I: Note the time
+  I->>F: Call it
+  F-->>I: Result
+  I->>I: How long?
+  I-->>Y: Return the result

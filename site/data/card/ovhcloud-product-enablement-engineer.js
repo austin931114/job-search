@@ -17,7 +17,7 @@ window.CARD["ovhcloud-product-enablement-engineer"] = {
  "first": [
   "rounds-similar",
   "explain",
-  "demo"
+  "discovery"
  ],
  "short": [
   "Steps, group-wide: a talk with Talent Acquisition, an interview with the team manager, a practical assessment if relevant, a meeting with a peer, team member or manager, then a debrief; every applicant hears back within 4 weeks (as of 2026-12-23). You applied on 2026-12-18 (tracker), so that window ends about 2027-01-15. The FAQ is the group's and does not say whether OVHcloud US follows it.",
@@ -88,21 +88,14 @@ window.CARD["ovhcloud-product-enablement-engineer"] = {
    "ids": [
     "explain"
    ],
-   "why": "training sales teams is the core of the job."
+   "why": "training sales teams is the core of the job; the posting names training sessions, battle cards, short videos, quizzes and tracking completion and win rates."
   },
   {
    "tier": "more",
    "ids": [
-    "training"
+    "discovery"
    ],
-   "why": "the posting names training sessions, battle cards, short videos, quizzes and tracking completion and win rates."
-  },
-  {
-   "tier": "more",
-   "ids": [
-    "demo"
-   ],
-   "why": "pre-sales demos, named in the posting."
+   "why": "pre-sales demos, named in the posting; turning customer requirements into solutions, named in the posting."
   },
   {
    "tier": "more",
@@ -114,7 +107,7 @@ window.CARD["ovhcloud-product-enablement-engineer"] = {
   {
    "tier": "more",
    "ids": [
-    "writing"
+    "reply"
    ],
    "why": "whitepapers, FAQs and knowledge-base articles, named in the posting."
   },
@@ -124,13 +117,6 @@ window.CARD["ovhcloud-product-enablement-engineer"] = {
     "objections"
    ],
    "why": "battle cards against alternatives, named in the posting."
-  },
-  {
-   "tier": "more",
-   "ids": [
-    "discovery"
-   ],
-   "why": "turning customer requirements into solutions, named in the posting."
   },
   {
    "tier": "more",
@@ -177,14 +163,14 @@ window.CARD["ovhcloud-product-enablement-engineer"] = {
   {
    "tier": "less",
    "ids": [
-    "hire-fit"
+    "why"
    ],
    "why": "\"why enablement after engineering\" is a likely first question."
   },
   {
    "tier": "less",
    "ids": [
-    "hire-follow"
+    "questions"
    ],
    "why": "the group promises an answer within 4 weeks, about 2027-01-15 for you; if nothing comes by then, send one short follow-up."
   }

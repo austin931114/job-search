@@ -16,7 +16,6 @@ window.CARD["appfire-customer-success-manager"] = {
  "risk": "the posting is built on renewals, forecasts and Salesforce, none of which you have done, so a weak craft case would show it; prepare the case as a renewal plan at 90, 60 and 30 days with GRR and NRR worked out, and say plainly what is new to you.",
  "first": [
   "tam-account",
-  "onboarding",
   "metrics"
  ],
  "short": [
@@ -97,21 +96,7 @@ window.CARD["appfire-customer-success-manager"] = {
    "ids": [
     "tam-account"
    ],
-   "why": "a renewal at risk, many accounts at once, a joint plan with Sales, and the business review and presentation rounds; the posting names renewals, risk and business reviews, and the craft step may be a case study, most likely about an account [inferred from JD]."
-  },
-  {
-   "tier": "more",
-   "ids": [
-    "onboarding"
-   ],
-   "why": "health, adoption, renewals and GRR against NRR are named; its risk part fits the reported question on a struggling customer."
-  },
-  {
-   "tier": "more",
-   "ids": [
-    "renewals"
-   ],
-   "why": "renewal plans, the renewal talks and a retention forecast; the CSM forecasts renewals each week."
+   "why": "a renewal at risk, many accounts at once, a joint plan with Sales, and the business review and presentation rounds; the posting names renewals, risk and business reviews, and the craft step may be a case study, most likely about an account [inferred from JD]; health, adoption, renewals and GRR against NRR are named; its risk part fits the reported question on a struggling customer; renewal plans, the renewal talks and a retention forecast; the CSM forecasts renewals each week."
   },
   {
    "tier": "more",
@@ -174,14 +159,7 @@ window.CARD["appfire-customer-success-manager"] = {
    "ids": [
     "angry"
    ],
-   "why": "escalations and customer concerns are named, and a struggling customer is a reported question."
-  },
-  {
-   "tier": "more",
-   "ids": [
-    "advise"
-   ],
-   "why": "sharing customer feedback and product needs is named."
+   "why": "escalations and customer concerns are named, and a struggling customer is a reported question; sharing customer feedback and product needs is named."
   },
   {
    "tier": "more",
@@ -216,7 +194,7 @@ window.CARD["appfire-customer-success-manager"] = {
    "ids": [
     "why"
    ],
-   "why": "\"what made you apply\" is reported."
+   "why": "\"what made you apply\" is reported; the hiring manager is Appfire's second step; a commercial CSM job is new to you; no reports either way."
   },
   {
    "tier": "more",
@@ -230,21 +208,7 @@ window.CARD["appfire-customer-success-manager"] = {
    "ids": [
     "recruiter"
    ],
-   "why": "Appfire's first step is a talk with a Talent Acquisition Partner about the role, your experience and what you want next."
-  },
-  {
-   "tier": "more",
-   "ids": [
-    "hire-intro"
-   ],
-   "why": "that first talk covers your experience and what you want next; moved up from Less important on 2026-12-23 (review)."
-  },
-  {
-   "tier": "more",
-   "ids": [
-    "hire-manager"
-   ],
-   "why": "the hiring manager is Appfire's second step."
+   "why": "Appfire's first step is a talk with a Talent Acquisition Partner about the role, your experience and what you want next; that first talk covers your experience and what you want next; moved up from Less important on 2026-12-23 (review)."
   },
   {
    "tier": "more",
@@ -270,7 +234,7 @@ window.CARD["appfire-customer-success-manager"] = {
   {
    "tier": "more",
    "ids": [
-    "bi-other"
+    "looker"
    ],
    "why": "Sigma is the analytics tool the posting names for watching account health; the topic gives it a few lines."
   },
@@ -287,20 +251,6 @@ window.CARD["appfire-customer-success-manager"] = {
     "risk"
    ],
    "why": "two options with cost and risk for a customer's leader [inferred]; no reports either way."
-  },
-  {
-   "tier": "less",
-   "ids": [
-    "hire-fit"
-   ],
-   "why": "a commercial CSM job is new to you; no reports either way."
-  },
-  {
-   "tier": "less",
-   "ids": [
-    "rounds-similar"
-   ],
-   "why": "how account manager loops run elsewhere; no reports either way."
   },
   {
    "tier": "less",

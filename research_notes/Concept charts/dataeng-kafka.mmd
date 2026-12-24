@@ -1,0 +1,10 @@
+flowchart TD
+  accTitle: Kafka keeps order only inside a partition
+  accDescr: The message key, here the ad, picks the partition. All clicks of one ad are in order in one partition, and one consumer of the group reads it. There is no order between two partitions.
+  k[The key picks<br/>the partition]:::key
+  k -->|ad 1| p0[Partition 0:<br/>in order]
+  k -->|ad 2| p1[Partition 1:<br/>in order]
+  p0 --> c0[Consumer A]
+  p1 --> c1[Consumer B]
+  c0 -.- n[No order between<br/>partitions]
+  c1 -.- n

@@ -1304,40 +1304,6 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     }
   },
   {
-    "id": "so-39",
-    "t": "salesops",
-    "topics": [
-      "salesops"
-    ],
-    "roles": [
-      "analyst"
-    ],
-    "q": "The company won an IDIQ contract with a $500 million ceiling. Why might it bring little money this year?",
-    "o": [
-      "The ceiling is a limit. The money comes only as the government places orders under it",
-      "The government pays IDIQ contracts only at the end",
-      "The ceiling is split evenly over 20 years",
-      "IDIQ awards are not real awards until a protest ends"
-    ],
-    "a": [
-      0
-    ],
-    "e": "An indefinite-delivery, indefinite-quantity contract sets limits, and the government then places task or delivery orders under it. Ask whether the company counts the ceiling or the expected orders.",
-    "w": [
-      "",
-      "Payment follows the orders, not the end of the contract.",
-      "Nothing splits the ceiling evenly. Orders come when the government needs them.",
-      "A protest can delay an award, but that is not why the money is small."
-    ],
-    "s": "https://www.acquisition.gov/far/16.504",
-    "from": [
-      "revops-2026-12-23:so-39"
-    ],
-    "imp": {
-      "analyst": "less"
-    }
-  },
-  {
     "id": "so-40",
     "t": "salesops",
     "topics": [

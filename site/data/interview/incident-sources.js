@@ -3,7 +3,7 @@
 window.INTERVIEW = window.INTERVIEW || {};
 window.INTERVIEW.incident = { id: "incident", roles: ["support", "devops"], topic: "support", name: "Incidents", title: "Incidents and customer advice for the technical interview",
   lead: "Lead an outage, write the update, review it afterwards, and advise a customer on risk, recovery and trade-offs. It fits every support area, from Deployment to Web and mobile.",
-  checked: "2026-12-22", min: { symptoms: 12, topics: 20, scenarios: 8, practice: 20 },
+  checked: "2026-12-22", min: { symptoms: 12, topics: 19, scenarios: 8, practice: 20 },
   labels: { answerSub: "Seven steps for every \"What would you do?\" question.", symptoms: "If they say X, do Y first",
     symptomsHead: ["They say", "Do this first", "You say"], scenarios: "Role plays",
     scenariosSub: "{n} calls. Read the quote and answer as if the customer were on the phone. Then open it.", steps: "What to do, in order",
@@ -83,4 +83,10 @@ window.INTERVIEW.incident = { id: "incident", roles: ["support", "devops"], topi
       u: "https://docs.aws.amazon.com/wellarchitected/latest/framework/sec-understanding-tradeoffs.html" },
     wa_opst: { t: "Well-Architected: trade-offs in operations",
       u: "https://docs.aws.amazon.com/wellarchitected/latest/framework/ops-understanding-tradeoffs.html" },
-    wa_costt: { t: "Well-Architected: trade-offs in cost", u: "https://docs.aws.amazon.com/wellarchitected/latest/framework/cost-understanding-tradeoffs.html" } } };
+    wa_costt: { t: "Well-Architected: trade-offs in cost", u: "https://docs.aws.amazon.com/wellarchitected/latest/framework/cost-understanding-tradeoffs.html" },
+    ait_owasp2: { t: "OWASP: Sensitive information disclosure", u: "https://genai.owasp.org/llm2026/llm022026-sensitive-information-disclosure/" },
+    ait_genops: { t: "AWS Well-Architected, Generative AI Lens: test with known answers", u: "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/genops01-bp01.html" },
+    ait_owasp3: { t: "OWASP: Excessive agency", u: "https://genai.owasp.org/llm2026/llm032026-excessive-agency/" },
+    ait_owasp1: { t: "OWASP: Prompt injection", u: "https://genai.owasp.org/llm2026/llm012026-prompt-injection/" },
+    ait_rights: { t: "AWS Well-Architected, Generative AI Lens: least privilege for agents", u: "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/gensec05-bp01.html" },
+    ait_quotes: { t: "Claude docs: Reduce hallucinations", u: "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations" } } };

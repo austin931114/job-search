@@ -9,7 +9,7 @@
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
 **Evidence strength:** Weak: no candidate report exists for Client Care or any RainFocus support job; the steps come from 2024 to 2026 reports for Solutions Consultant and Project Manager jobs in the same Client Success department.
 **Process in one line:** likely a recruiter screen, a Client Care manager, then a panel or one-on-ones with analysts and a Client Success leader (sometimes HR), maybe a short work exercise; 3 to 4 rounds over about 3 weeks (company average 21 days), with reports of 2 months and of no reply.
-**Study first:** [First reply, updates and handover](../../site/subject.html?id=reply), [Three shapes of a fault: halfway, sometimes, only here](../../site/subject.html?id=patterns), [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay)
+**Study first:** [Write to a customer: first reply, updates, handover](../../site/subject.html?id=reply), [Three shapes of a fault: halfway, sometimes, only here](../../site/subject.html?id=patterns), [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay)
 **Biggest risk:** pay: the posting gives none; a job board's estimate ($50K to $75K), RainFocus's 2020 to 2023 wage filings for a Solution Analyst ($65,000 to $72,539) and Glassdoor's older Lehi salaries all sit below your $80,000 base floor; ask for the range at the recruiter screen.
 
 ## The 15-minute version (More important)
@@ -94,20 +94,19 @@ Ask the recruiter first, before these: "What is the pay range for this role?" ([
 Study sheet for the job family: [Support engineer at a software company](../../site/prepare.html?job=support)
 
 - More important: [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay`: ask for the range first.
-- More important: [First reply, updates and handover](../../site/subject.html?id=reply) `reply`: first response, update rhythm, case notes, shift handover.
-- More important: [Written answers and ticket exercises](../../site/subject.html?id=writing) `writing`: case notes and knowledge base articles; a written exercise is plausible.
+- More important: [Write to a customer: first reply, updates, handover](../../site/subject.html?id=reply) `reply`: first response, update rhythm, case notes, shift handover; case notes and knowledge base articles; a written exercise is plausible.
 - More important: [Three shapes of a fault: halfway, sometimes, only here](../../site/subject.html?id=patterns) `patterns` and [How to search for a fault, out loud](../../site/subject.html?id=method) `method`: registration that fails for some attendees.
 - More important: [The browser: cookies, CORS and developer tools](../../site/subject.html?id=browser) `browser`: a web platform's faults, HAR files and the console.
 - More important: [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api`: CRM and Adobe integrations.
 - More important: [Lead an incident](../../site/subject.html?id=incident) `incident`: an outage during a live event.
 - More important: [Angry customers, and saying no](../../site/subject.html?id=angry) `angry` and [The interviewer plays the customer](../../site/subject.html?id=roleplay) `roleplay`: the difficult-customer question.
 - More important: [Support interviews, round by round](../../site/subject.html?id=rounds-support) `rounds-support`: the usual rounds, since RainFocus prints none.
-- More important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: a step down in scope, maybe in pay.
-- More important: [The recruiter call](../../site/subject.html?id=recruiter) `recruiter`, [Why this job, and why them?](../../site/subject.html?id=why) `why`, [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`, [Your questions to them](../../site/subject.html?id=questions) `questions`.
+- More important: [Why this job, why them, and why you?](../../site/subject.html?id=why) `why`: a step down in scope, maybe in pay.
+- More important: [The recruiter call: tell me about yourself](../../site/subject.html?id=recruiter) `recruiter`, [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories` and [Your questions at the end, and the follow-up](../../site/subject.html?id=questions) `questions`.
 - More important: [Employer market: RainFocus](../../site/subject.html?id=market-rainfocus) `market-rainfocus`: what the platform does from registration to show day, who pays around an event, the rivals, and when the desk is busiest.
 - More important: [Integration platforms: iPaaS, managed ELT and system flows](../../site/subject.html?id=ipaas) `ipaas`: the likely "Salesforce or Marketo sync stopped creating leads" question; how Marketo and Eloqua sync with Salesforce and why a sync stops silently.
 - More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools` (Salesforce) and [CRM data: duplicates, clean records and safe bulk changes](../../site/subject.html?id=crm-data) `crm-data`: CRM software such as Salesforce is named in the posting.
-- Less important: [HTTP: methods, headers and status codes](../../site/subject.html?id=http) `http`, [An API call fails, or is slow](../../site/subject.html?id=api-fault) `api-fault`, [How sign-in works: Google login, company login and tokens](../../site/subject.html?id=signin) `signin` (single sign-on for event admins), [Explain it in plain words](../../site/subject.html?id=explain) `explain`, [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`, [Tell me about yourself](../../site/subject.html?id=hire-intro) `hire-intro`, [Why you left, and what you have done since](../../site/subject.html?id=hire-leaving) `hire-leaving`.
+- Less important: [HTTP: methods, headers and status codes](../../site/subject.html?id=http) `http`, [An API call fails, or is slow](../../site/subject.html?id=api-fault) `api-fault`, [How sign-in works: Google login, company login and tokens](../../site/subject.html?id=signin) `signin` (single sign-on for event admins), [Explain it in plain words, and train a customer](../../site/subject.html?id=explain) `explain`, [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`, [Why you left, and what you have done since](../../site/subject.html?id=hire-leaving) `hire-leaving`.
 - Less important: [B2B SaaS: seats, usage and outcome prices](../../site/subject.html?id=ind-saas) `ind-saas`: it does not name RainFocus, but it explains how SaaS vendors charge and keep customers (seats, usage, net revenue retention) and why a questioned AI outcome becomes a billing ticket (added to the site 2026-12-23).
 - Less important: [Voice agents and contact centers](../../site/subject.html?id=ind-voice) `ind-voice`: only its numbers: average handle time, one of the measures in the posting, and first contact resolution.
 - Can skip: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`. Evidence: no Client Success department report (Solutions Consultant 2024 and 2026, Project Manager 2024 and 2025, Implementation Analyst 2019) describes a coding test; where they describe a skills test, it was a work product or an assignment presented to a director ([16], [18], [19]); the coding tasks reported at RainFocus are for developer roles: a UI Developer built a responsive layout from a Figma file (as of 2026-09-06; [13]), and search summaries mention others ([20]) [candidate reports only]. Practical troubleshooting stays More important.
@@ -123,7 +122,7 @@ Missing from the site:
 - 1.5 years in technical support (required; partial, [3]): the Volvo Cars support classifier and chatbot, plus client-facing solution engineering; do not call them a support desk job.
 - Knowledge base writing (required; partial, [3]): specs and practices you wrote for others; offer a sample article.
 - 24/7 shifts (flag, [1]): say which shifts you can work, honestly, before the panel.
-- A step down in scope, maybe in pay ([3]): give the pull toward customer work and a reason to stay (`hire-fit`).
+- A step down in scope, maybe in pay ([3]): give the pull toward customer work and a reason to stay (`why`).
 
 ## Sources (Can skip)
 

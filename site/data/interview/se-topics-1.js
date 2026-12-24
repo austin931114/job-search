@@ -12,57 +12,6 @@
   ];
   G.topics = (G.topics || []).concat([
     {
-      id: "loopse",
-      group: "process",
-      imp: "more",
-      title: "The solutions engineer rounds, in order",
-      why: "Loops differ even between similar jobs: GrowthBook wants a demo and no algorithm puzzles, and Backblaze names no demo at all. [[growthbook backblaze]] So the recruiter call is where you learn what to prepare. Asking well also shows the skill of the job, because a first call with a customer finds out the same things: who will be in the room, what they need to see, and how they decide.",
-      terms: ["solutions-engineer", "account-executive", "recruiter-screen", "mock-discovery", "mock-demo"],
-      see: "design#t-kinds support#t-r-path",
-      what: "A solutions engineer (SE) helps win the technical yes before a sale. The interviews usually go from talking to doing: first your past, then what you know, then a round where you act with a customer. People call the whole set the **loop**.",
-      table: {
-        head: ["Round", "In 22 jobs", "Usual length", "What it decides"],
-        rows: [
-          ["Recruiter call", "15", "30 minutes [[gl_loop dbx_pdf]]", "Pay, place, dates, and whether you know the company"],
-          ["Hiring manager", "13", "30 to 60 minutes. GitLab and Databricks print an hour, Mistral 30 minutes [[gl_hm dbx_pdf mistral]]", "Your past work, and why you want this job"],
-          ["Technical: a talk, a design or live code", "A design in 6, code in 3", "45 to 90 minutes", "What you know, and how clearly you explain it"],
-          ["A case, or work at home", "10", "It varies, so ask", "How you get from a problem to a plan"],
-          ["Demo or presentation", "15", "GitLab: 60 to 90 minutes. Databricks: one hour, after two or three interviews of one hour [[gl_panel gl_loop dbx_pdf]]", "How you deal with a customer"],
-          ["Founder or senior leader", "10", "Often 30 minutes", "Whether they would send you to their best customer"],
-          ["References", "6", "Some days", "Whether your story holds"]
-        ]
-      },
-      more: [
-        "**The second column** counts 22 jobs whose employers print the steps in a posting or a guide. Most of these companies are small. [[tally]] Many write only \"technical interview\", so ask what it is. Of the 22, 12 name a recruiter or a talent team and 3 more start with an intro call. 11 name a manager and 2 more a head of team or a vice president. At several small companies a founder takes the first call. [[tally]]",
-        "**Databricks prints its steps in more than 60 postings:** recruiter, hiring manager, design and architecture, live coding, then a presentation where you build, demo and pitch. [[tally dbx_post]]",
-        "**The lists differ.** GrowthBook wants a demo of any technical product, and no algorithm puzzles. [[growthbook]] Deepgram asks for a live demo and the architecture of a technical win from your past. [[deepgram]] Fivetran ends with a mock demo, for an architect who looks after customers once they have bought. [[fivetran]] Backblaze has four conversations, asks about a proof of concept that you ran, and names no demo at all. [[backblaze]]",
-        "**How common each step is.** Employers print these steps themselves. In a survey of 103 pre-sales managers, mostly from late 2022, about 95% used a hiring manager interview, 89% a senior leader, 82% a panel and 81% a demo. [[survey]] The panel and the demo can be one meeting.",
-        "**From somebody who does the job.** A sales engineer who used to run systems and write software wrote in 2026 that these interviews are calmer than those for software engineers, without algorithm puzzles. The panel is usually the hardest part. [[hn_se]]"
-      ],
-      breaks: [
-        "They prepare only the technical part. At Eightfold, people who were flawless in the interviews often did badly in the presentation. [[pslc]]",
-        "They think that every company does the same. One has live coding, the next has none.",
-        "They come to the panel and do not know who will be in the room."
-      ],
-      checks: [
-        "Ask for five things about each round: the length, who is in it, the format, the rules on tools, and what a good result looks like.",
-        "Keep one page with all rounds, the dates, and one sentence on what each must prove.",
-        "Do one full practice run, out loud, at least two days before the demo. Then there is time to change something."
-      ],
-      next: [
-        { q: "How long does it all take?", a: "Often about three weeks, but ask. In 59 candidate reports that gave a length, the middle one was 21 days, and the range was 7 to 60. [[tally]] Databricks itself says two to three months. [[dbx_prep]] A guide to Stripe says three to eight weeks. [[ac_stripe]]" },
-        { q: "Will I have to code?", a: "Ask. Only 3 of the 22 jobs print live code, but Databricks is one of them. [[tally]] GitLab's technical round is a talk, not code. It covers how software is built and kept safe, AI, GitLab's values, and remote work. [[gl_peer]]" },
-        { q: "And in that talk: \"How do you work with a team that is spread across places and time zones?\"", a: "Name what you like about it, such as long quiet stretches for focus, and what is hard, such as slow answers. Then your habits: you write things down so that nobody needs a meeting, you keep a few hours of overlap, and you say early when you are stuck. End with one example." },
-        { q: "And \"When was writing it down not enough?\"", a: "A case where a thread went around in circles for days. You set up a 15-minute call, agreed on the decision, and wrote it down for everyone who was not there. Say what you do earlier now." }
-      ],
-      q: "You are on the first call with the recruiter. How do you find out what the rounds will be?",
-      a: "Near the end I'd say, \"Could you walk me through the rounds? For each one, I'd like to know how long it is, who I'll meet, and what they want to see.\" Then I'd ask about the two rounds where preparation helps most. \"For the demo, do I choose the product, or do you? Is there a brief? May I ask the hiring manager questions before the day?\" And, \"Is the technical round a conversation, a design, or live code? Are AI tools allowed?\" I'd say the plan back in one sentence, and ask if they can send it by email. If the recruiter doesn't know something, I'd ask who does. I like to do it this way for a second reason. It's how I'd run a first call with a customer. I want to know who will be in the room, what they need to see, and how they'll decide.",
-      short: "Near the end of the call, I ask the recruiter to walk me through the rounds: for each one, how long it is, who I'll meet, and what they want to see. Then I ask more about the demo and the technical round, where preparation helps most. I say the plan back in one sentence and ask for it by email. If they don't know something, I ask who does.",
-      points: ["**Walk me through.** For each round: the length, who I'll meet, and what they want to see.", "**The demo.** Who chooses the product, is there a brief, and may I ask the manager questions first?", "**The technical round.** A conversation, a design or live code, and are AI tools allowed?", "**Say it back.** The plan in one sentence, and ask for it by email.", "**Gaps.** If the recruiter doesn't know, ask who does."],
-      basis: "sample",
-      s: "gl_loop dbx_post tally backblaze survey"
-    },
-    {
       id: "loopfde",
       group: "process",
       imp: "more",
@@ -125,68 +74,13 @@
       ]
     },
     {
-      id: "recruiter",
-      group: "process",
-      imp: "more",
-      title: "The recruiter call",
-      why: "It is the most common round in the reports, in 56 of 76. [[tally]] The recruiter writes down what you say, and the hiring manager then reads those notes, so your answer has to be short, plain and easy to note.",
-      terms: ["recruiter-screen", "on-target-earnings"],
-      see: "support#t-y-why support#t-y-resume hire#t-screen hire#t-intro",
-      what: "This is a call of about 30 minutes with someone who is often not an engineer. They check pay, place and dates.",
-      table: {
-        head: ["They need to write down", "So give them"],
-        rows: [
-          ["What you did", "One sentence with a number, in plain words"],
-          ["Why this company", "One thing about the product, one about its customers"],
-          ["Pay", "A range you would accept, or a question about theirs"],
-          ["Place and travel", "A clear yes or no"],
-          ["Dates", "Your start date, and any other deadline"]
-        ]
-      },
-      more: ["**How long it takes.** GitLab and Databricks both print 30 minutes for it. [[gl_loop dbx_pdf]]",
-        "**The first talk may be with a machine.** In a 2026 survey, 63% of job seekers in the United States said that they had already had an interview run by AI. One in five of them noticed only when it began. That is for all kinds of jobs, and the company behind the survey sells such tools. [[gh_ai]] Prepare for it like for the recruiter: short answers, with the number first.",
-        "**What our question bank adds.** First calls also ask about an industry that you have not served. A Snowflake sales engineer was asked about financial services clients, in a search summary of one review from May 2026. [[qb1_snow_fs]] A Palantir screen asked about the main decisions that brought the person to where they are. [[qb1_pal_path]] A prep guide for Google's forward deployed jobs lists what you are learning outside your day job. [[qb1_ac_goog]] OpenAI's screens asked whether you still code. [[qb1_oai1 qb1_oai2]]"],
-      breaks: [
-        "The answer is too technical to write down. A Cresta recruiter wants detail that a person outside engineering can note, such as which systems you connected and what came out of it. [[cresta]]",
-        "They do not know the company. In one collected report, somebody had no real answer to \"What do you know about Databricks?\" and made something up. The no came minutes after the call, but the report does not say why. [[fastprep]]",
-        "They recite a prepared speech. PostHog's recruiter says that the people who do well listen to the question, and then change what they planned to say. They can also name a past choice that was wrong, and why. [[posthog_csm]]",
-        "They ask no questions at the end. Interviewers write that down as well. [[cresta]]",
-        "They behave as if it did not count: a change of time at the last minute, or no laptop. [[cresta]]",
-        "In any round: they open the code of their present employer to show it. Forward deployed engineers see customers' data, so this one is serious. [[cresta]]"
-      ],
-      checks: [
-        "Say your introduction to somebody who does not work with software. Then ask them what you do. In Sauna's first call, forward deployed engineers explain something technical as if the listener were not technical. [[sauna]]",
-        "Use the product for 30 minutes, or read one customer story. Note one thing that you liked and one question.",
-        "Decide on your pay range before the call, and write it down.",
-        "Prepare three questions: the rounds, why the job is open, and what the first months look like."
-      ],
-      next: [
-        { q: "\"Tell me about your cloud experience.\"", a: "Name the cloud and the services that you used most, what you built on them, and one number. Say plainly what you have not used. If they run another cloud, name the matching service, such as Amazon S3 and Google Cloud Storage for files." },
-        { q: "What pay do you expect?", a: "\"What range is set for this job, and how is it split between base and variable pay?\" If they need a number from you, give a range where both ends are fine for you." },
-        { q: "Are you talking to other companies?", a: "Yes or no, and any deadline. You do not have to give names." },
-        { q: "How much of your work was with customers?", a: "Give an honest share. Count users inside your own company, and say so. A Stripe candidate was asked for this share on the first call. [[c_stripe]]" },
-        { q: "And \"Do you still code?\"", a: "Give an honest share, and the last thing that you built, with its date. If it was a while ago, say what you build in your own time, and how you keep up, such as reading the release notes of the tools you use every week." },
-        { q: "And \"What have you built or learned lately that nobody asked you to?\"", a: "One thing, why you did it, what it taught you, and how it ties to this job. A small project that runs says more than a list of courses." },
-        { q: "\"Most of our customers are banks. Have you worked with any?\"", a: "Say your closest experience honestly, such as finance users inside your company, or data with strict rules. Then name two things that you know about how banks buy, such as long security reviews before they buy software, and risk and compliance teams who must approve new uses of data or AI. End with what you would learn first." },
-        { q: "And \"Why should a bank trust you with this?\"", a: "Do not argue. Say what carries over, such as careful work with sensitive data, and how you would close the gap in the first month: their main rules, three customer stories, and time with a colleague who has sold to banks." },
-        { q: "\"Walk me through the big choices in your career so far.\"", a: "Two or three choices, each with its reason and what it taught you. End with the choice in front of you now: this job." }
-      ],
-      q: "Tell me about yourself.",
-      a: "I'm a [your role], and for the past [number] years I've built [what] for [who used it]. The work I'm proudest of is [project]. The problem was [the problem, in words a customer would use]. I [what you did yourself], and [the number] went from [before] to [after]. The part I liked best was [the customer side: watching people use it, explaining it, changing it with them]. That's why this job caught my eye. You need someone who can [the first need in the posting], and the closest thing I've done is [your proof]. What I haven't done yet is [your gap], and I've started on that by [what you are doing about it]. I tried your product this week, and [one thing you noticed]. I'd love to hear how your team works with customers after the first call.",
-      short: "I'm a [your role], and for [number] years I've built [what] for [who used it]. My proudest project: I [what you did], and [the number] went from [before] to [after]. The customer side was the part I liked best, and you need someone who can [the first need in the posting]. My gap is [your gap], and I've started on it by [what you are doing].",
-      points: ["**Now.** Your role, how many years, and what you built for whom.", "**One project.** What you did yourself, and the number before and after.", "**Why this job.** The customer side you liked, matched to the first need in the posting.", "**Your gap.** Name it, and what you have started doing about it.", "**Their product.** You tried it this week, and one thing you noticed."],
-      basis: "frame",
-      own: "Keep it under 90 seconds. Leave out every tool name that the listener would have to look up.",
-      s: "cresta gl_loop"
-    },
-    {
       id: "manager",
       group: "process",
       imp: "more",
-      title: "The hiring manager, and your past work",
+      title: "Walk me through a past project",
       why: "About 95% of the managers in the survey published in 2023 used this interview, and about 88% rated it a strong or good way to judge people. [[survey]] Some managers go deep into one project until they reach the end of what you did yourself, so they learn your real part in it.",
       terms: ["trade-off", "starting-value", "technical-win"],
-      see: "design#t-ownproject support#t-y-resume bi#t-walkthrough",
+      see: "support#t-y-resume aieng#t-ps-project",
       what: "You spend 30 to 60 minutes with your future manager. GitLab and Databricks print an hour, and Mistral 30 minutes. [[gl_hm dbx_pdf mistral]] Expect questions about why you want this job, what you did before, and how you handled real situations. [[gl_hm]]",
       table: {
         head: ["Level", "They ask", "Have ready"],
@@ -199,19 +93,32 @@
       more: [
         "**In the reports.** In 11 of the 76 reports the writer's own past work is a clear part, but few of them describe a whole round on one project. [[tally]]",
         "**For solutions jobs, bring deals as well.** An older Databricks guide, from April 2025, names deals that you won and lost. [[dbx_pdf]] Two hiring guides suggest asking about a deal that you lost for a technical reason, and about one that you told your salesperson to walk away from. [[quota kore1]] No deals yet? Take a project that you stopped, or one that a customer turned down.",
-        "**Managers also ask about your risks in the new job.** A Pennylane partner architect was asked which risks they saw for themselves six months in. That comes from a search summary of one review from September 2025. [[qb1_psa_risk]] It is the same skill as a weakness question, aimed at this job."
+        "**Managers also ask about your risks in the new job.** A Pennylane partner architect was asked which risks they saw for themselves six months in. That comes from a search summary of one review from September 2025. [[qb1_psa_risk]] It is the same skill as a weakness question, aimed at this job.",
+        "**A five-minute plan.** The problem: who needed what, and what went wrong without it (45 seconds). Your part: \"I did this. A teammate did that.\" (15) The data: the main table and what one row means (45). The hard choice: two options, the one you picked, and what you gave up (90). The result: what people do now that they did not do before (45). One thing you would change (30). Then stop and ask: \"Which part would you like to go into?\"",
+        "**How deep they go.** A dbt Labs manager describes four levels: you do not know the idea, you know the theory, you have done it, or you have done it, thought about the edge cases, and could teach them something. [[i-dbtlabs]] So bring one edge case that surprised you. Monzo's first interview after the recruiter call is 45 minutes about one or two of your projects: \"we're interviewing you, not your team\". [[monzo]]",
+        "**Three lengths.** One minute, five minutes, and 15 minutes with slides. A course site says 10 to 15 minutes, with interruptions. [[b-aecom]] One Coinbase candidate had a 25-minute deck and 20 minutes of questions. [[c-coinbase]]",
+        "**An example from data work (made up).** Operations had two numbers for how busy each station was, so nobody trusted either. One counted failed starts, the other did not. They agreed on completed charges, and I built one table with one row for each charge, and a daily check against the raw data. The hard choice: I fixed six months of history, not two years, because six months is all they compare against. The meeting stopped arguing about the number and moved on to two slow stations. Next time I would tell people a week before the change.",
+        "**No number? Use what people do differently now:** a report they dropped, a question they stopped asking. Do not invent a percentage.",
+        "**\"Tell me about a system you built.\"** Tell it like a design, one or two sentences each: the need, with a person in it. The picture: three to five boxes, and one record that goes through them from start to end. Your part. One choice, and what you did not take. What broke, and what you changed. One number, before and after. What you would do differently today. Most people leave out what broke, and the number before. Own projects are the subject in 8 of our 42 reports with a design round. [[accounts]]",
+        "**A small project with a real fault beats a big one without any (a made-up example).** \"Eleven pickup sites of a food bank each kept stock in their own sheet, and twice a week the truck left with the wrong boxes. I built an import that reads the sheets each night, checks them, and puts them in one table. I kept the sheets, because the volunteers change every week and all know them. In week three, one site renamed a column, and for two days its stock looked like zero. Now the import stops for that site and tells me. Wrong boxes went from twice a week to about once a month.\"",
+        "**Pick two projects.** One with an AI or data system, and one where another team or a customer said no at first. Have one part in each that you can explain down to the last line."
       ],
       breaks: [
         "They pick the project with the best technology. Ashby asks its software engineers for one that they led, with decisions they can explain, and that people used after release. [[ashby]]",
         "They tell it in the order it happened, so the result comes last.",
         "They say \"we\" all the way, and nobody learns what they did.",
-        "They do not know a size, a date or a number for their own project."
+        "They do not know a size, a date or a number for their own project.",
+        "A perfect story. With no trade-off in it, there is nothing for them to ask about. Monzo says that examples that did not go perfectly are \"often the most insightful\". [[monzo]]",
+        "A resume that repeats the posting's exact wording. It makes one head of data suspicious, and they ask about the resume line by line. [[i-gldn]]",
+        "Five minutes about the company before the first box, or a list of tools instead of a story."
       ],
       checks: [
         "Choose two projects. For each, write down the user, the problem, the number, three decisions, one option you turned down, what broke, and what you would change.",
         "Draw each one from memory with five boxes or fewer.",
         "Ask a friend to say \"why?\" three times after every answer.",
-        "For a solutions job, prepare one test or pilot that you ran, with a result the customer did not like. Backblaze says in its posting that it will ask about this. [[backblaze]]"
+        "For a solutions job, prepare one test or pilot that you ran, with a result the customer did not like. Backblaze says in its posting that it will ask about this. [[backblaze]]",
+        "Write down answers to 20 likely questions, practice them out loud, and then do 20 more. A former Meta director is always surprised at how little people prepare for this round. [[i-metadir]]",
+        "Answer five questions about your project out loud: Why this way? What if it fails? How did you know that it was right? What was hard with the people? What would you do for 100 times the size?"
       ],
       next: [
         { q: "What was the hardest part?", a: "Name one decision where both options had a real price. Technical trouble alone is a weaker answer." },
@@ -220,12 +127,16 @@
         { q: "Why are you looking for a new job?", a: "One true sentence, then turn to this job: \"I'm looking for more work with customers, and that is what this team does all day.\"" },
         { q: "\"Six months in, what is most likely to go wrong for you here?\"", a: "One real risk tied to your gap, such as knowing the product less well than the customers' own engineers do. Then the early sign that you would watch for, and what you would do in the first month to prevent it." },
         { q: "And \"How would we know early?\"", a: "Offer one thing that your manager could check at 30 and at 90 days, such as the first customer call that you lead alone. Then ask what they would expect by then." },
-        { q: "And \"What would you need from me?\"", a: "Ask for one concrete thing: a colleague to shadow on deals, five customer calls to sit in on, or a review of your first workshop. Small and specific shows that you have thought it through." }
+        { q: "And \"What would you need from me?\"", a: "Ask for one concrete thing: a colleague to shadow on deals, five customer calls to sit in on, or a review of your first workshop. Small and specific shows that you have thought it through." },
+        { q: "The project is confidential.", a: "Change the names and the exact numbers, and say that you did. Keep the technical part true. \"A mid-size retailer\" and a ratio are enough: \"the refresh went from an hour to ten minutes\"." },
+        { q: "Now it is 100 times bigger.", a: "That is a gift. Say which part breaks first, and what you would change there." },
+        { q: "What did you change after it broke?", a: "One check that catches it early. \"The import now compares the file's columns with what it expects before it loads a row, and stops with a clear message. A renamed column became a two-minute fix instead of a bad morning.\"" },
+        { q: "How did you know that the numbers were right after that?", a: "\"I compared the totals with the source system every day for two weeks, by count and by sum. When they matched, the users stopped checking by hand, and that was the real sign.\"" }
       ],
       q: "Walk me through a project that you led.",
       a: "I cut the time our support team spent looking for answers from about six minutes a ticket to two. They had hundreds of help pages and a search that nobody liked. Before I built anything, I sat with four agents for a morning. The search wasn't the real problem. They didn't trust old answers. So my main decision was to show the source and its date next to every result. We also talked about a chatbot. I said no for the first version, because one wrong answer would have cost us that trust again. I built the first version in two weeks with one team. What went wrong was access. One folder had customer contracts in it, and I had to add permissions before we could open it to everyone. That cost a week. Now I ask about permissions on the first day. After two months, all 30 agents used it daily. I can go deeper into the search, the rollout or the numbers. Which would help you most?",
-      short: "I cut the time our support agents spent finding answers from about six minutes a ticket to two. Sitting with four agents, I found they didn't trust old answers. So I showed each result's source and date, and said no to a chatbot in the first version, because one wrong answer would cost that trust again. After two months, all 30 agents used the search daily.",
-      points: ["**Result first.** Open with the change: about six minutes a ticket down to two.", "**What you found.** Watching four agents showed the real problem was trust, not search.", "**Decision and option dropped.** Show source and date; no chatbot in the first version, because one wrong answer costs trust.", "**What broke.** A folder with contracts needed permissions and cost a week; now I ask on day one.", "**Result again.** All 30 agents used it daily after two months, then offer to go deeper."],
+      short: "I cut [the slow or costly thing] from [before] to [after] for [whom]. When I watched [the users], I saw that the real problem was [what I saw], not [what everybody thought]. So I decided to [the decision], and I said no to [the option I dropped], because [the reason]. The hardest part was [what went wrong], and it cost us [how long]. After [the period], [the result], and [what a user said about it].",
+      points: ["**Result first.** Open with the change, before and after.", "**What you found.** What you saw when you watched the users.", "**Decision and option dropped.** One of each, with the reason.", "**What broke.** What it cost, and what you do since then.", "**Result again.** Who uses it now, then offer to go deeper."],
       basis: "sample",
       own: "This story is made up. Keep its order: result, problem, what you found, decision, option turned down, what broke, result again. Put your own project into it.",
       s: "ashby backblaze survey",
@@ -237,75 +148,13 @@
       ]
     },
     {
-      id: "why",
-      group: "process",
-      imp: "more",
-      title: "Why this job, why us, why now",
-      why: "In a survey published in 2023, managers of presales teams rated motivation 9.3 out of 10, and the technical skills that a person already has on the first day 6.1 [[survey]]. Baseten's lead looks for people who choose this job on purpose, over another technical one [[baseten]]. A staffing firm says that the best former software engineers enjoy the customer's problem more than the code [[kore1]].",
-      terms: ["solutions-engineer", "forward-deployed-engineer"],
-      see: "support#t-y-why support#t-y-product hire#t-switch hire#t-citizen",
-      what: "These are three questions, and each needs its own answer: why this kind of job, why this company, and why now. Good answers here do not make technical skill optional.",
-      table: {
-        head: ["Question", "A strong answer has", "A weak answer has"],
-        rows: [
-          ["Why this kind of job?", "A moment when you enjoyed the customer's side", "\"I'm a people person\""],
-          ["Why this company?", "Something you tried, and a customer it helps", "\"You are a leader in AI\""],
-          ["Why now?", "What you have done, and what comes next", "A complaint about the last job"]
-        ]
-      },
-      more: ["**In the reports.** Values, behavior or motivation is a real part of at least 21 of the 76 reports. In 6 of them, \"why this company or role\" was pressed hard. [[tally]]",
-        "**What people say who made this move.** They had been the customer first. A DevOps engineer had run a rival product for years, and now hears customers describe problems that they know from their own work. [[infisical]] An engineering manager had bought such a product before, and the company loved that. [[hn_move]] So start with the vendors whose products you have used.",
-        "**What our question bank adds.** Of 417 questions reported from 2024 to 2026, \"why this job, this company, this kind of work\" is the largest group, with 32 rows. Questions about what the employer sells or does add 12 more. [[qb1_tally]] Palantir asks why Palantir and what you believe in, in at least three reports. [[c_palds c_palwhy qb1_pal_why]] It has also asked whether you are comfortable with all of its work, and why you want to work for the government. [[qb1_pal_all qb1_pal_gov c_palinf]] One Anthropic HR screen was mostly about AI safety and ethics. The writer, who got the offer, advises reading the CEO's essays. That rests on one report. [[qb1_anth]]",
-        "**Questions about the company and the job.** OpenAI's screens for solutions architects asked how the company started and what sets it apart, whether you still code, and how you keep up, in reports from October 2025 to July 2026. [[qb1_oai1 qb1_oai2]] Databricks and Sierra asked what you look for in your next role in the first call, and so did a Palantir screen. [[qb1_dbx_next qb1_sierra qb1_pal_next]] A Google sales engineer was asked how long they would stay. That comes from a list of users' questions. [[qb1_pf_se]] A MongoDB candidate was asked what matters most in presales, and a Salesforce operations candidate what the company's main challenges would be over five years. Both come from search summaries of single reviews. [[qb1_mongo qb1_sfops]]"],
-      breaks: [
-        "One answer for all three questions.",
-        "Praise that fits any company. If a competitor's name fits just as well, start again.",
-        "No reason for leaving pure engineering. A staffing firm says that former software engineers are among the best and the worst people it places here. The difference is whether they enjoy the customer's problem more than the code. [[kore1]]"
-      ],
-      checks: [
-        "Use the product for 30 minutes, and write down where you got stuck.",
-        "Read one customer story and one page of the documentation.",
-        "Read two postings from the same team, and mark the words that come up in both.",
-        "Write each answer in three sentences. Say each one in under 45 seconds.",
-        "Read the pages on the mission and on the customers, including customers that people argue about, and one critic. Then write down where you stand, in two sentences.",
-        "For a public company, read the risk factors in the last annual report and a summary of the last earnings call. Note two challenges, and what you would do about one of them in this job. [[qb1_sfops]]",
-        "To learn a product fast, read the getting started guide, the price page, one customer story and the last two release notes. Then say in three sentences what it sells, to whom, and how it differs."
-      ],
-      next: [
-        { q: "\"What do you care about, and why does it lead here and not to a normal software company?\"", a: "Name one belief that already changed a choice at work, such as \"software only counts when people use it\". Tie it to one line on their own mission page. Then give the example in two sentences." },
-        { q: "And \"Some of our customers are ones that people argue about. Would you work on their accounts?\"", a: "Read their own statement and one critic before the call. Say where you stand and why, in two sentences, and never give a yes that you do not mean. If one kind of work is a no for you, say so now, not after the offer." },
-        { q: "And \"What do you think about AI safety?\"", a: "Name one risk that you take seriously in a product like theirs, such as a confident wrong answer. Say what you once did about it, such as a test set or a launch that you held back. Then connect it to what the employer itself has published on safety." },
-        { q: "\"Tell me what you know about us.\"", a: "In under a minute: what they sell and to whom, one customer story with its result, and one thing that you tried yourself. The topic Homework on the product has a frame for it." },
-        { q: "And \"How did we start, and what makes us different?\"", a: "Two sentences of the founding story, from their own About page or the founder's posts. Then one difference that you can explain and check, such as how they price or how they deploy. \"Better technology\" is not one." },
-        { q: "What do you not like about our product?", a: "Name one real thing that you noticed, and who it would trouble. Then ask how the team thinks about it." },
-        { q: "And \"What will be hardest for us over the next five years?\"", a: "Name two challenges from their annual report or from their competitors, and say what you would do about one of them in this job. For a private company, use its blog, its rivals' pages and its customers' complaints." },
-        { q: "\"What are you looking for in your next role?\"", a: "Three must-haves, each with a reason, such as a share of time with customers, code that runs in production, and a field that you care about. Then one thing that you can live without, and how this job matches." },
-        { q: "And \"Why that?\", two or three times", a: "Each answer goes one level down, to a real event: the project where you learned it. If the third answer is \"I don't know\", the must-have was not really yours. Practice with a friend who asks why three times." },
-        { q: "Where do you want to be in three years?", a: "Name a direction that this job leads to, such as harder customers, one industry, or teaching others." },
-        { q: "And \"If we hired you, how long would you stay?\"", a: "Say what you want to learn and do there over two or three years, and what would keep you longer. Do not promise a number of years." },
-        { q: "Why not stay in engineering?", a: "Say what you will miss, and why the trade is worth it. An answer with only good sides is hard to believe." },
-        { q: "\"Which part of presales matters most?\"", a: "Pick one and defend it. Trust is a good pick: in a survey published in 2023, pre-sales managers rated building trust 9.4 out of 10, the top trait in the survey and above every task they rated, such as discovery at 8.4. [[survey]] Then say how you earn it: honest limits, and doing what you promised by the date." },
-        { q: "\"This team works for government agencies. Why would you want that?\"", a: "One real reason, such as work at public scale or rules that make it matter, and any work that you did with public bodies. Read the posting for clearance lines before the call. \"Are you a US citizen?\" The topic Clearances and Northern Virginia explains them." }
-      ],
-      q: "You are an engineer. Why do you want to spend your day with customers?",
-      a: "Because the part I like best is finding out what the problem really is. On [a project], I [spent time with the people who used it], and I learned [something that no ticket had said]. It changed what we built, and [the result]. I want to do that every week, not twice a year. I know what I give up. I'll write less code, and some things I start will be finished by others. I'm fine with that, because [your true reason]. I've also tested it a little. I [gave a demo, answered support questions, taught a class, or ran a workshop], and I noticed that [what you learned about yourself]. What I still have to learn is [a gap, such as how a deal is run from start to end]. So in my first weeks I'd ask to sit in on as many customer calls as I can.",
-      short: "Because the part I like best is finding out what the problem really is. On [a project], I [spent time with its users] and learned [something no ticket had said], and it changed what we built. I know I'll write less code, and I'm fine with that because [your true reason]. I've tested it by [giving a demo or teaching a class].",
-      points: ["**The reason.** You like finding out what the problem really is.", "**One real moment.** Time with users taught you something no ticket said, and changed what you built.", "**The trade.** Less code, and others finish some things; say why that is fine.", "**Tested it.** A demo, a class or a workshop, and what you learned about yourself.", "**Your gap.** Name it, and ask to sit in on many customer calls early."],
-      basis: "frame",
-      own: "The third blank decides this answer. If you cannot fill it yet, give one demo or teach one short class this week, and then write it.",
-      s: "survey kore1",
-      deep: [
-        "**A product map, with Databricks as the example.** Its own guide for field engineering, from April 2025, says that the hiring manager may ask what you know of its products, and how deep your data and AI knowledge is. [[dbx_pdf]] Its platform page in December 2026 gives the map to learn. Data sits in open table formats, Delta Lake and Apache Iceberg, so other tools can read the same files. Unity Catalog decides who may see what, and records where data came from. Then come a SQL warehouse, Lakeflow for loading data and running pipelines, Agent Bricks for building and testing AI agents, Lakebase, a managed Postgres database for apps, and Genie, which answers business questions asked in plain words. [[qb1_dbx_plat]] Write five such lines for each employer, from its own pages."
-      ]
-    },
-    {
       id: "stories",
       group: "process",
       imp: "more",
-      title: "Behavioral questions",
+      title: "How to tell a work story: a difficult situation, or bad news",
       why: "AWS says that its interviews focus on these questions, and a former AWS solutions architect counts three behavioral rounds out of five. [[aws_hire aws_hire26]] A Cresta recruiter says that this round decides more forward deployed offers than people expect. [[cresta]]",
       terms: ["bar-raiser", "root-cause"],
-      see: "support#t-y-stories support#t-g-fail",
+      see: "support#t-g-fail",
       what: "These questions start with \"Tell me about a time\". They ask for one real case, not for your opinion. They come up in every kind of loop, sometimes as a full round and sometimes inside a technical one.",
       table: {
         head: ["Have a story where", "It fits questions about"],
@@ -324,18 +173,30 @@
       more: ["**What AWS leaves out.** AWS says that it does not use brain teasers. [[aws_hire]]",
         "**Snowflake names the ones to prepare:** a conflict, a project that went off track, a hard decision, a failure, and a time when things were unclear. [[snow_tips]]",
         "**Some companies add a talk about their values,** such as GitLab, Mistral and Roboflow. [[tally]] Read their page on values, and have one story for each value that you really share. GitLab set its six CREDIT values aside in 2026. Its page on values now shows three operating principles: speed with quality, an ownership mindset, and customer outcomes. [[gl_values]]",
-        "**Stories that our question bank adds.** A time you handled an objection, at Glean. [[qb1_glean_obj]] A time you handed work to someone else, in Airbnb's values round for integration engineers. [[qb1_airbnb]] A time you helped sales win a deal, at PwC, from a list of users' questions. [[qb1_pf_sol2]] Each of these rests on one report, and the practice prompts have one for each. Palantir also asked one candidate which weakness could stop them in the job, then to go deeper, and how it would show with a customer or a team. [[c_palds]] And Stripe asked how you would make decisions on a client's behalf. [[qb1_stripe_cl]]"],
+        "**Stories that our question bank adds.** A time you handled an objection, at Glean. [[qb1_glean_obj]] A time you handed work to someone else, in Airbnb's values round for integration engineers. [[qb1_airbnb]] A time you helped sales win a deal, at PwC, from a list of users' questions. [[qb1_pf_sol2]] Each of these rests on one report, and the practice prompts have one for each. Palantir also asked one candidate which weakness could stop them in the job, then to go deeper, and how it would show with a customer or a team. [[c_palds]] And Stripe asked how you would make decisions on a client's behalf. [[qb1_stripe_cl]]",
+        "**When the bad news is partly your fault,** say which part, and ask what hurts most about the delay. Then do something for exactly that. It shows more than news that came from somebody else. Say also what they can use until the new date.",
+        "**Eight situations cover most questions:** an upset customer, a conflict, a mistake, feedback, a hard fault, too much to do, learning fast, helping a colleague. Write the two themes that each story fits next to it, so you can move it when a question surprises you.",
+        "**Five follow-ups in an AWS interviewer's public advice.** What else could you have done? What was the hard part? What did it change? What did you give up for it? What would you change today? And a test for your own part: if you hadn't been there, what would have been different?",
+        "**At Amazon, don't tell one story twice.** Each round is built on two or three principles. [[c_amz]] One person wrote 26 stories and used 16, none of them twice. [[c_nde]]",
+        "**Stories don't wait for their own round.** One person at AWS was asked for three of them in the middle of the round on technical depth. [[aws_tamloop]] Practice the jump: a technical answer, then a story, without a break.",
+        "**They can decide it.** One person with an offer for an entry-level AWS support role says that the technical interviews went poorly, and that practicing the behavioral answers got them the job. [[c_l4]] Someone hired from college saw others who knew their networks well fail in this round. [[c_csa21]] 14 of the 15 support accounts that we counted had a round, or part of one, about the person.",
+        "**STAR is the order they expect.** Situation: one sentence, where, when and what was at stake. Task: what you were responsible for. Action: three or four steps that you took, and most of the time goes here. Result: a number, and what you would do differently. About two minutes spoken is 250 to 300 words. Navy Federal's interview guidance recommends it. [[behav_nfcu]] The training that the US government gives to people who write interview questions uses it too. In such a structured interview, every candidate gets the same questions in the same order. [[behav_opm]]",
+        "**For a data or analyst job, have these ready too.** A wrong number that you found and fixed: how you noticed, whom you told, and what stops it now. A definition or a method that people disagreed about: both sides, and how it was settled. A time you said \"not yet\": the reason, tied to their goal, and another option. Something technical that you explained in plain words. A project that did not go well: an honest cause, and what you changed. A recruiting firm's 2026 guide opens every data analyst interview with almost the same list. [[k-da]] Add two more: several requests at once, and how you chose what came first, and a team that you influenced but do not manage. Freddie Mac asks behavioral questions tied to its values, Capital One's Power Day has one or two behavioral interviews, and Recidiviz has 3 to 4 interviews about your experience."],
       breaks: [
         "A general answer. \"I would have a conversation with them\" is a process, not a story. [[cresta]]",
         "Two minutes of background before anything happens.",
         "No number and no ending.",
-        "A failure that turns out to be somebody else's fault."
+        "A failure that turns out to be somebody else's fault.",
+        "\"We\" from start to end. Amazon's own tips ask for your part, with \"I\" instead of \"we\", even for work in a team. [[amz_loop]]",
+        "One story for every question."
       ],
       checks: [
         "Write six stories on one page. One line for the situation, three for what you did, one for the result.",
         "Next to each story, note two questions that it can answer.",
         "Practice with a timer. A Cresta recruiter says to keep each answer to about three minutes. [[cresta]] Aim for two, so there is time for their questions.",
-        "Someone who passed the AWS rounds for a technical account manager job had prepared 22 stories, used 13 of them, and recorded their practice more than 75 times. [[aws_tamloop]] Six good ones are a fair start."
+        "Someone who passed the AWS rounds for a technical account manager job had prepared 22 stories, used 13 of them, and recorded their practice more than 75 times. [[aws_tamloop]] Six good ones are a fair start.",
+        "Practice with interruptions. Real interviewers cut in with questions, and you need to find your way back.",
+        "End with the other person: what could they do afterwards that they couldn't before?"
       ],
       next: [
         { q: "What was your part in it?", a: "One decision that was yours, and who did the rest." },
@@ -344,12 +205,17 @@
         { q: "\"Which weakness could get in your way in this job?\"", a: "One real weakness that matters here, not a strength in disguise. Say the moment it would show, such as giving a date on a customer call too fast, and the habit that catches it now." },
         { q: "And \"When did it last show, and who noticed?\"", a: "A recent case with a cost, such as a teammate who had to redo work, or a customer who waited. Then what you changed, and how you know that it helps." },
         { q: "And \"Why do you think you do that?\"", a: "Go one level down, to the cause, such as wanting to please the customer in the moment. Name the cause and the rule that you follow now: \"I never give a date on the call. I give it by the end of the day.\"" },
-        { q: "\"The client is away, and something must be decided for them today. How do you choose?\"", a: "Weigh what they would want, whether it can be undone, and the cost and the risk. Decide alone only inside limits that you agreed with them before. Tell them the same day, and write it down." }
+        { q: "\"The client is away, and something must be decided for them today. How do you choose?\"", a: "Weigh what they would want, whether it can be undone, and the cost and the risk. Decide alone only inside limits that you agreed with them before. Tell them the same day, and write it down." },
+        { q: "How many stories do I need?", a: "Five or six cover most loops. For Amazon, prepare about ten: five interviews with two or three behavioral questions each make 10 to 15. [[amazon-bie]] Match each story to one of its Leadership Principles." },
+        { q: "\"Tell me about a time you had little help, or worked on your own.\"", a: "Show how you got unstuck without waiting: what you read, what you tried, whom you asked, and when. Name the moment you did ask, because on your own doesn't mean never asking. Datadog support asked this in 2024, and an Apple reliability manager in 2025. [[r_qtsed r_qsre]]" },
+        { q: "\"Our values are on our website. Tell me about a time you showed one of them.\"", a: "Before the interview, write each value next to one of your stories. Say in the first sentence which value you picked, tell the story, and end with what it changed. Etsy's reliability loop had a round tied to its values. [[r_qsre]]" },
+        { q: "No story fits the question.", a: "Say so, and ask for another one. The person with the 26 stories did that once, and got the offer. [[c_nde]]" },
+        { q: "Tell me about a time you found an error in data that other people relied on.", a: "An example of the shape: \"Our monthly report showed a 15% jump in new accounts, and leadership was about to present it. I owned that report. I compared the count with the source system, and found that a changed join counted every account with two addresses twice. The real rise was 4%. I told my manager the same day, sent the corrected number, and added a row count check that now runs before every report. It has caught two more problems since then.\"" }
       ],
       q: "Tell me about a time you had to tell a customer something they did not want to hear.",
       a: "A customer wanted ten years of history loaded before their launch, and I told them that it wouldn't be ready. It was a small retailer, and the launch was four weeks away. My first tests showed two date formats in the old records, and about one record in twelve was wrong. I could have said, \"We'll try.\" I called their operations lead the same day. I showed three bad records and what they would do to the first report. Then I gave two choices: launch with two clean years, or move the date by three weeks. They weren't happy. They asked for both, and I said that I couldn't promise that. They took the two years. We launched on time, and the rest was loaded five weeks later. What I learned is to test the oldest data first. Now I ask for a sample of the worst records before I name any date.",
-      short: "A retailer wanted ten years of history loaded before a launch four weeks away, and I told them it wouldn't be ready. About one record in twelve was wrong, so I called their operations lead that day and showed three of them. I offered two clean years on time, or a date three weeks later. They took the two years, and now I test the oldest data first.",
-      points: ["**Bad news first.** The first sentence says what they would not get.", "**Proof.** Real bad records, and what they would do to the first report.", "**Two choices.** Two clean years on time, or the date moved by three weeks.", "**Hold the line.** When they asked for both, I did not promise it.", "**What changed.** Test the oldest data first, and ask for a sample of the worst records before naming any date."],
+      short: "[A customer, by type] wanted [what they asked for] by [their date], and I had to tell them it wouldn't be ready. I'd found [the problem, with its number], so I called [the person] the same day and showed them [the proof]. I offered two choices: [a smaller part] on time, or all of it by [a later date]. They took [their choice], and [the result]. Now I [what I do differently].",
+      points: ["**Bad news first.** The first sentence says what they would not get.", "**Proof.** Show the real problem, with its number.", "**Two choices.** A smaller part on time, or everything later.", "**Hold the line.** If they ask for both, don't promise it.", "**What changed.** One thing you do differently since then."],
       basis: "sample",
       own: "This story is made up. Use the shape: the bad news in the first sentence, the proof, two choices, what they chose, what you changed afterwards.",
       s: "aws_hire cresta",
@@ -407,7 +273,7 @@
         { q: "\"Have you worked with senior executives?\"", a: "Give the honest share and your closest example. Then say what you change for them: you start with the decision, its cost and its risk, on one page, and you keep the detail for their questions." },
         { q: "\"What do you care about enough to do in your own time?\"", a: "One thing, proof that you really spend time on it, and why it fits this job. A list of five interests sounds like none." }
       ],
-      see: "se#t-why hire#t-switch",
+      see: "hire#t-manager hire#t-switch",
       q: "The founder has half an hour and starts with: \"So, why you, and why here?\"",
       a: "\"Because of [one customer problem that this company solves], and because [where you met this problem yourself]. At [a former company], [who had the problem] lost [what it cost them]. [Only if it is true: Nobody had asked me to look at it.] I [what you did in one sentence], and [the number] went from [before] to [after]. That taught me what I'm good at: I find out what is really in the way, and I stay until people use the thing. As for here, I tried your product this week. [One thing] was better than I expected. [One thing] stopped me for ten minutes, and I think it would stop [a kind of customer] as well. I'd like to work on problems like that, close to the people who have them. What I don't have yet is [your gap]. I'd close it by [how]. May I ask you something, too? When a customer asks for something that doesn't fit your plan, how do you decide?\" Then I'd stop. The whole answer takes about a minute and a half, and it leaves them something to pick up.",
       short: "Because of [a customer problem this company solves], which I met at [a former company]. I [what you did], and [the number] went from [before] to [after]: I find what is really in the way, and stay until people use it. I tried your product this week, and [one thing] stopped me for ten minutes. My gap is [your gap], and I'd close it by [how].",
@@ -422,7 +288,7 @@
       imp: "more",
       title: "The discovery round",
       why: "59% of solutions engineer postings name discovery, and 19% of forward deployed ones [[tally]]. In a survey published in 2023, 75% of managers rated the skill 8 or more out of 10 [[survey]]. One open guide says that offering a solution too early is the most common reason for failing this round [[dg_sa]].",
-      terms: ["discovery-call", "open-ended-question", "identify-pain", "happy-ears", "champion", "success-criteria"],
+      terms: ["discovery-call", "open-ended-question", "identify-pain", "happy-ears", "champion", "success-criteria", "meddpicc", "bant", "economic-buyer", "coach", "decision-criteria", "decision-process", "paper-process", "command-of-the-message"],
       see: "design#t-clarify support#t-u-call",
       what: "The interviewer plays a customer. You ask questions until you know what the problem costs, who decides, and what a good result would be. Sometimes it is a round of its own. At other companies it is the first part of the demo round, and GitLab gives it 10 to 15 minutes. [[gl_panel]]",
       table: {
@@ -440,13 +306,19 @@
       more: [
         "**One setup you may meet.** A staffing firm tells companies to run it for 30 minutes, plus 15 to talk about it. You get one paragraph the day before. The \"buyer\" holds back four facts. Finding two is normal, and three is good. [[kore1]]",
         "**Practice it for both kinds of job.** About 42% of managers in the survey published in 2023 used a separate discovery exercise. [[survey]] Cognition and Zymbly play a customer with forward deployed candidates, too. [[ac_cog zymbly]]",
-        "**Partner architect loops are different.** None of the partner sources in our counts has a discovery call or a demo with a buyer. [[tally_se]] The partner reports in our question bank, from Pennylane, Lakeside and older AWS pages, and Shopify's posting agree. [[qb1_partner]] For those jobs, see Partner solutions architect."
+        "**Partner architect loops are different.** None of the partner sources in our counts has a discovery call or a demo with a buyer. [[tally_se]] The partner reports in our question bank, from Pennylane, Lakeside and older AWS pages, and Shopify's posting agree. [[qb1_partner]] For those jobs, see Partner solutions architect.",
+        "**Put a number on the problem.** Get three things: the value today, the target, and who owns that number. Ask also what it costs them to change nothing.",
+        "**Four kinds of question.** Open: \"Tell me how a change gets to production today.\" Closed, to confirm one fact: \"Do you use Jenkins?\" Why, again and again, until a wish for a feature becomes a business goal: \"Why does uptime matter right now?\" And one level up, when the talk gets too technical: \"What business problem does this solve?\"",
+        "**What the first talks decide.** GitLab splits them into three parts: go on with this deal or not, what the customer needs, and how they will buy. [[gl_disc]]",
+        "**Five mistakes that GitLab names:** no preparation, pitching before you understand the problem (\"happy ears\"), not getting to the biggest problem, not finding out what it costs to do nothing, and talking to only one person. [[gl_disc]]",
+        "**Words you may hear: Command of the Message.** It is a way to talk about value: the situation today and its cost, the situation afterwards and what it brings the business, what a solution must be able to do, the numbers, what only your product does, questions that lead the buyer to see that difference (trap-setting questions), and proof such as customer stories."
       ],
       breaks: [
         "Offering a solution before the questions are done. One open guide calls this the most common reason for failing the round. [[dg_sa]]",
         "Reading a list of questions, and not following up on the answers.",
         "Talking more than the customer. A useful target is less than a third of the time. [[dg_sa]]",
-        "Never asking who decides, or by when."
+        "Never asking who decides, or by when.",
+        "Talking to only one person. A group decides: the technical people who judge the fit, the users, and the person who controls the money."
       ],
       checks: [
         "Learn the seven goals in the first column. Use your own words for the questions.",
@@ -461,7 +333,11 @@
         { q: "\"Do you use MEDDPICC or BANT?\"", a: "Both are checklists of what to know about a deal. Use them after the call, to see what is missing. Do not read them out during the call." },
         { q: "The buyer names a problem. How far do you dig?", a: "Three levels: what happens, what it costs, and who feels it. \"How often? What does one case cost you? Who gets the call?\" Stop when you have a number and a name." },
         { q: "And \"We don't know what it costs.\"", a: "Offer a guess for them to correct: \"Is it closer to an hour a week, or to a day?\" Then ask who would know, and offer to work it out with that person after the call." },
-        { q: "And \"Why are you asking so many questions?\"", a: "\"So that I show you the two things that matter to you, and not twenty. One more question, and then I'll show you something.\" Then keep that promise." }
+        { q: "And \"Why are you asking so many questions?\"", a: "\"So that I show you the two things that matter to you, and not twenty. One more question, and then I'll show you something.\" Then keep that promise." },
+        { q: "What do the letters of MEDDPICC stand for?", a: "Metrics: the gain in numbers. Economic buyer: the person whose final yes is required. Decision criteria: what each option is judged on. Decision process: the steps and dates until they buy. Paper process: contract, approvals and signatures. Identify pain: the problems of today. Champion: the person inside who sells for you. Competition, which includes a tool that they build themselves, and doing nothing. It began as MEDDIC at PTC in 1996. Competition and Paper process came later. GitLab adds one more P for Partner, such as a cloud platform, a reseller or an integrator." },
+        { q: "Why is BANT not enough for a large deal?", a: "BANT asks about budget, authority, need and timeline. It is a quick first filter. It has no champion, no paper process and no competition, so it falls short when a group of people decides." },
+        { q: "How do you tell a champion from a coach?", a: "A champion has power and influence, gains something from it, and sells for you when you are not there. A coach wants you to win, but cannot move the decision. The test: ask for an introduction to the economic buyer, who controls the money. If they will not make it, they are a coach." },
+        { q: "What if the product lacks something that they need?", a: "Look for a workaround first, then bring in product management. If it is far from what they need, say so early." }
       ],
       q: "How do you run a first call with a new customer?",
       a: "I have one goal: to leave knowing what the problem costs them and who wants it solved. Before the call I read their website and our notes, and I write down two guesses. I open with a plan. \"I'd like to ask how you do this today. Then I'll show you one thing if it fits, and we'll agree on a next step.\" Then I ask about the last time it went wrong, because a real case gets better answers than a general question. When I hear a problem, I stay on it. How often? Who has to fix it? What does that cost? I say little, and I write down their own words. Near the end I ask how they'd know that it worked, and who has to agree. Then I say it all back in three sentences, and ask what I got wrong. We agree on one next step with a date and a name. After the call I check my list for gaps, such as budget or security. Those become my first questions next time.",
@@ -498,7 +374,10 @@
       more: [
         "**This plan is ours, for 30 minutes.** GitLab's panel has 10 to 15 minutes of discovery, 20 to 30 of demo and 15 to 20 of discussion. [[gl_panel]] Sourcegraph puts discovery and demo into 20 to 30 minutes, with notes from the sales team to start from. [[sourcegraph]] An article on Salesforce's blog describes the usual round as 30 to 45 minutes with slides and a demo, and the sales leader plays the customer. [[sf_what]]",
         "**In the postings.** Demos are named in 59% of solutions engineer postings, by 29 of 32 employers, and in 20% of forward deployed ones. [[tally]]",
-        "**Two cases from our question bank.** ThoughtSpot has asked how you would change a demo for a CTO and for a product manager. That comes from a list of users' questions. [[qb1_pf_sol]] Samsara's final round for one sales engineer was a demo with the company's own devices, which the candidate installed. [[qb1_samsara]] Partner architect loops are the exception: no source that we have shows a demo to a buyer there. [[qb1_partner]] See Partner solutions architect."
+        "**Two cases from our question bank.** ThoughtSpot has asked how you would change a demo for a CTO and for a product manager. That comes from a list of users' questions. [[qb1_pf_sol]] Samsara's final round for one sales engineer was a demo with the company's own devices, which the candidate installed. [[qb1_samsara]] Partner architect loops are the exception: no source that we have shows a demo to a buyer there. [[qb1_partner]] See Partner solutions architect.",
+        "**Build it on the first talk.** GitLab wants a demo to cover at least 3 problems that the customer named, one part for each. It calls one call for questions and demo together \"suboptimal\", because you can't fit the demo to answers that you haven't heard yet.",
+        "**The parking lot** is a list that everyone can see, for questions that you can't answer now. Send a confirmed answer afterwards: GitLab suggests 24 to 48 hours.",
+        "**A feature that is missing.** Say plainly that it is not there today. Then give the reason, what the public roadmap says, or a workaround."
       ],
       breaks: [
         "A tour of features. PostHog says it does not care about the content of the demo. It wants to see how you deal with the customer. [[posthog]]",
@@ -513,7 +392,8 @@
         "If the brief says very little, ask. It may be short on purpose. The author of a survey published in 2023 tells companies to do this, and to offer a call, to see who asks questions. [[survey]]",
         "Write down the one sentence that they should repeat to a colleague afterwards.",
         "Have a backup: screenshots in the right order, a second account, one recorded minute.",
-        "Send an agenda first. One Datadog candidate invented a company and gave each of the five people in the panel a role, duties and worries. Later they heard that this had set them apart (a personal blog, 2022, not linked because its address names a private person). GitLab's panel brief has the same parts: a scenario company, the title of each person who attends, and an agenda that you set in the first minutes. [[gl_panel]]"
+        "Send an agenda first. One Datadog candidate invented a company and gave each of the five people in the panel a role, duties and worries. Later they heard that this had set them apart (a personal blog, 2022, not linked because its address names a private person). GitLab's panel brief has the same parts: a scenario company, the title of each person who attends, and an agenda that you set in the first minutes. [[gl_panel]]",
+        "Rehearse the whole demo, and test it in more than one environment."
       ],
       next: [
         { q: "\"Can it do this?\" (It cannot.)", a: "\"No, it can't do that. What would you use it for?\" Then show the closest thing, or write it down for after." },
@@ -564,7 +444,8 @@
         "**What Cognition expects.** Its session on a past project takes about 45 minutes. Speak so that an outsider understands, but expect engineers and leaders in the room, and some who play a difficult customer. Say why the project mattered in the first five minutes. [[ac_cog]]",
         "**The questions afterwards can count more than the talk.** One manager who hires solutions engineers says that you can see in 10 to 15 minutes if somebody presents well. So now they keep plenty of time to ask how the person prepares and solves problems. [[pslc]]",
         "**Some panels want more architecture, not less.** One Google Cloud customer engineer passed the round on knowledge for the role, then heard that the presentation needed more architectural depth. That rests on one Reddit post from May 2026, relayed by a prep site. [[qb1_gce_arch]] So the right level depends on the room, as the AWS advice under How people fail it shows from the other side. Bring one diagram with the choices and their costs, even to a business talk, and open it when engineers ask.",
-        "**Talks for leaders who are not technical.** Google has asked customer engineers how they would prepare a talk about the cloud for such leaders. That comes from a search summary of a review from May 2025. [[qb1_gce_gd]]"
+        "**Talks for leaders who are not technical.** Google has asked customer engineers how they would prepare a talk about the cloud for such leaders. That comes from a search summary of a review from May 2025. [[qb1_gce_gd]]",
+        "**A technical talk to a panel.** Several people who interviewed at MITRE in McLean describe one of about 20 minutes, on a topic they could choose, with questions after it. [[c-mitre]] For a remote panel, put the answer on the first slide, one chart on each slide, and the tests at the back."
       ],
       breaks: [
         "The result comes at minute 15.",
@@ -591,8 +472,8 @@
       ],
       q: "Give me the two-minute version, as if I ran the business.",
       a: "\"Your support team was losing about a day a week to one task: finding the right answer in old documents. We cut that by two thirds. An agent now types a question and sees the answer, the page it came from, and the date. We started with one team of six for two weeks, because I wanted to know if people would trust it before we paid for more. They did, but only after we showed the date. That was the one change that mattered. Two things to know before you decide on the rest. First, it's only as good as the documents, so somebody on your side has to own them. That's about two hours a week. Second, it doesn't answer customers directly, and I'd keep it that way for now. If you want to go on, the next step is the second team, and we'd know within a month if it holds there.\" Then I'd stop and ask what they'd want to see before saying yes.",
-      short: "Your support team lost about a day a week finding answers in old documents, and a tool showing each answer's page and date cut that by two thirds. One team of six tried it for two weeks, and trusted it only after we showed the date. Two things to know: someone on your side must own the documents, and it doesn't answer customers directly. Next is the second team, and we'd know within a month.",
-      points: ["**Cost, then change.** About a day a week lost, cut by two thirds.", "**How you tested it.** One team of six for two weeks, before paying for more.", "**Two things to know.** Someone owns the documents; it doesn't answer customers directly.", "**Next step.** The second team, with an answer within a month.", "**Then stop.** Ask what they would want to see before saying yes."],
+      short: "Your [team] lost about [how much time or money] every [week or month] on [the problem]. We built [the solution, in plain words], and that went down to [the number after]. [Who] tried it for [how long], and they only trusted it after [what we changed]. Two things to know: [what they must do on their side], and [what it doesn't do]. Next is [the next step], by [the date].",
+      points: ["**Cost, then change.** What it cost them, and the number after.", "**How you tested it.** Who tried it, and for how long.", "**Two things to know.** What they must do, and what it doesn't do.", "**Next step.** One step, with a date.", "**Then stop.** Ask what they would want to see before saying yes."],
       basis: "sample",
       own: "Say your own project in this order: what it cost, what changed, how you tested it, two things to know, the next step. No tool names at all.",
       s: "dg_sa ac_cog aws_hire26"
@@ -616,7 +497,7 @@
           ["\"Not now.\"", "Another project comes first", "\"What would have to change for this to matter?\""]
         ]
       },
-      more: ["**In the postings.** Competitors come up there in phrases such as \"competitive scenarios\", and more than half of the solutions engineer postings that name them are from Databricks. [[tally]] Salesforce's recruiters also look at how you close a meeting. [[sf_tips]]"],
+      more: ["**In the postings.** Competitors come up there in phrases such as \"competitive scenarios\", and more than half of the solutions engineer postings that name them are from Databricks. [[tally]] Salesforce's recruiters also look at how you close a meeting. [[sf_tips]]", "**LACE** is one technique for objections in GitLab's handbook: listen, accept the objection, agree on a commitment, then act. Lead with facts, never with fear or doubt about a competitor. [[gl_obj]]"],
       breaks: [
         "Answering at once. The first sentence is often not the real worry.",
         "Speaking badly about the competitor. Somebody in the room may have chosen it.",
@@ -652,7 +533,7 @@
       group: "customer",
       imp: "less",
       title: "Planning a proof of concept",
-      terms: ["proof-of-concept", "proof-of-value", "success-criteria", "time-box", "evaluation-plan", "scope-creep"],
+      terms: ["proof-of-concept", "proof-of-value", "success-criteria", "time-box", "evaluation-plan", "scope-creep", "technical-win", "champion"],
       see: "design#t-golive",
       what: "A proof of concept (POC) is a short test, best done with the customer's own data. Many people also say proof of value or pilot, but ask what the company means. At GitLab, a pilot is a test with a small group of real users. [[gl_pov]] The test exists to settle one decision. Interviewers ask how you would plan one, and about one that you ran.",
       why: "60% of solutions engineer postings name proofs of concept, and 19% of forward deployed ones [[tally]]. Interviews ask about them less: 2 of the 20 solutions engineer loops that print their steps do, at Backblaze and Deepgram [[tally_se backblaze deepgram]]. Treat it as More important there, and for deployment jobs where you defend a pilot's result, as at Cursor [[ac_cursor]].",
@@ -682,7 +563,10 @@
       next: [
         { q: "\"What if it fails?\"", a: "Say so plainly, and why. A clear no after three weeks saves both sides money. GitLab's playbook names three outcomes: a technical win, a technical loss, or inconclusive. Its sales record keeps only successful or unsuccessful. [[gl_pov]]" },
         { q: "\"We need one more month.\"", a: "Ask which question the month would answer. A new question gets a new test and a new date. No question means that it is time to decide." },
-        { q: "\"Do we need a test at all?\"", a: "Not always. A talk with another customer, a workshop or a test account can settle it faster." }
+        { q: "\"Do we need a test at all?\"", a: "Not always. A talk with another customer, a workshop or a test account can settle it faster." },
+        { q: "What is the difference between a demo, a workshop, a trial and a proof of value?", a: "A demo takes 30 to 60 minutes: they watch you show something for problems that you know. A workshop takes 2 to 4 hours: they try several things themselves, and it often replaces a proof of value. A trial is only access to the product for a fixed time. A proof of value is a managed test that is tied to a decision, with criteria and a last meeting for the results. GitLab's takes 30 days. [[gl_pov]] Many people use proof of concept for a narrower test: can it work at all?" },
+        { q: "What must be true before you agree to a proof of value?", a: "You know the problem and what it costs. You have a champion, the person inside who wants it. You know how and when they decide. And the criteria are written down and can be measured. Not \"developers like the new tool\", but \"the median pipeline time on 3 repositories drops from 40 minutes to under 15, from the pipeline logs\". If one is missing, finish the questions first and offer a workshop. [[gl_pov]]" },
+        { q: "The test passed, and then the budget was frozen. Did you win?", a: "Technically yes. A technical win means that their technical people confirm that it fits, prefer it and have no open worries. The signed contract is a separate result. A deal can still be lost on the budget." }
       ],
       q: "The customer asks for a free trial of 90 days, with everything switched on. What do you say?",
       a: "\"I'm glad you want to try it with your own work. Let me ask one thing first. What do you need to know at the end of it?\" Usually there are two or three real questions, and none of them takes 90 days. So I offer something shorter with a clear end. \"Let's take three weeks and the one team that has the problem today. We'll write down three tests now. For example, the report is ready by 6:30 on nine days out of ten. If they pass, we go ahead. If they don't, you've lost three weeks and not three months.\" Then I ask for what I need from them: one person with two hours a week, a sample of real data, and the name of whoever decides. If they still want 90 days, I ask what happens in the last 60. Sometimes there's a good reason, such as the end of a quarter. Then we test exactly that. A long, open trial sounds generous. But nobody looks at it after the second week.",
@@ -694,7 +578,8 @@
         "One staffing firm looks for this reply: two to four weeks, three or four written criteria, one named person who judges it, and a decision date. [[kore1]]",
         "Sourcegraph gives real numbers to people who apply to lead its team. The goal for a trial was 30 days, and it took 49. The goal was a technical yes in 80% of the trials, and the result was 77%. The numbers are from January 2023. [[sourcegraph_nums]]",
         "GitLab uses one to three measurable goals in 30 days, with a check every week. It wants a reason, named people, a scope, an owner, a decision date and a recorded result. [[gl_pov]]",
-        "AWS's playbook for one of its databases starts the same way, with setting goals for the test. [[redshift]]"
+        "AWS's playbook for one of its databases starts the same way, with setting goals for the test. [[redshift]]",
+        "**Dates in the plan.** GitLab adds a check near day 15 and a last meeting with the results. The clock starts when the customer can run the first test. A later wish changes the content or the end date only when both sides agree in writing. [[gl_pov]]"
       ]
     },
     {
@@ -781,9 +666,10 @@
         { q: "\"The demo is tomorrow, and you know nothing about the customer.\"", a: "Ask for ten minutes with the account executive or the customer today. Three questions are enough to choose what to show." },
         { q: "For a technical account executive job: \"How would you find new customers for us?\"", a: "Start from signals: free accounts that grow fast, a team that hits a limit, or a company that uses a tool next to ours. Pick ten, find the person who has the problem, and write a short note about their own use, not a pitch." },
         { q: "And \"The first call went well. How do you get to a yes?\"", a: "Agree with them on what a yes needs: the problem in their words, a test with success criteria, the person who signs, and a date. Then ask for the decision plainly: \"If the test passes by the 14th, will you sign?\"" },
-        { q: "And \"They said yes, and then nothing happened for three weeks.\"", a: "Ask your champion, the person inside who wants it, what changed and who else must agree now. Offer one small step that keeps it moving, such as a call with their security team, and set a date to decide whether to go on." }
+        { q: "And \"They said yes, and then nothing happened for three weeks.\"", a: "Ask your champion, the person inside who wants it, what changed and who else must agree now. Offer one small step that keeps it moving, such as a call with their security team, and set a date to decide whether to go on." },
+        { q: "When does a solutions engineer join a deal?", a: "At GitLab usually from the second stage, scoping, after the account executive has checked that the deal is real. Some also join a first meeting, decided case by case. Ask how it works in this team." }
       ],
-      see: "se#t-tam se#t-objections",
+      see: "support#t-a-churn se#t-objections",
       q: "On a call, the account executive tells the customer that the product can do something it cannot do. What do you do?",
       a: "If nobody is about to decide on it, I don't correct them in front of the customer. I say, \"Let me add some detail there. I want to check how it works for your case, and I'll write to you today.\" That is true, and it keeps the door open. Right after the call I talk to the account executive alone. I say what the product does today and what it doesn't. I assume it was a mistake, because it nearly always is. Then we agree on who tells the customer, and it happens the same day, in writing. \"We said this. Today it does that. Here is how other customers handle it.\" If the customer is about to sign because of that feature, I say it on the call, politely. I'd rather lose the deal than have them find out in the first week. Later I'd offer the account executive a ten-minute check before big calls. That's cheaper for both of us.",
       short: "If nobody is about to decide on it, I don't correct them in front of the customer. I say I'll check how it works for their case and write today. Right after the call, I tell the account executive alone what it does and doesn't do, and we agree on who tells the customer, in writing, that day. If the customer is about to sign because of it, I say it on the call, politely.",
@@ -797,7 +683,7 @@
       imp: "more",
       title: "Teach me something in three minutes",
       terms: ["workshop"],
-      see: "support#t-r-learn design#t-agents design#t-llmwork",
+      see: "se#t-learning aieng#t-a-design design#t-llmwork",
       what: "You explain one technical idea to someone who does not know it. It is short, but it shows the daily work: finding the right level, and noticing when the other person is lost.",
       why: "One hiring guide makes it a standard question, and calls it a small version of the whole job [[quota]]. 10 of 417 reported questions ask you to explain a technical idea simply, and 5 ask for a training session [[qb1_tally]]. Elastic, Snowflake and MongoDB asked it about AI ideas [[qb1_elastic qb1_snow_gen qb1_mongo]].",
       table: {
@@ -841,50 +727,11 @@
       s: "quota gl_peer"
     },
     {
-      id: "upset",
-      group: "customer",
-      imp: "less",
-      title: "The upset customer",
-      terms: ["account-escalation", "service-level-agreement", "root-cause"],
-      see: "support#t-u-angry incident#t-inc-update incident#t-adv-hard",
-      what: "Someone plays a customer whose system is down, or who was promised something that did not come. We found it in a guide, an exercise and a posting: at Stripe and Ethyca for forward deployed jobs, and at Sira for customer success. [[ac_stripe ethyca sira]] An Ashby posting for a manager of implementations has one too, as a 45-minute mock customer escalation call. [[qb1_ashby_esc]]",
-      why: "7 of 417 reported questions are about a difficult or unhappy customer, for example at Adyen, Google and Stripe [[qb1_tally qb1_adyen qb1_gce_gd qb1_stripe_cl]]. Most ask for a true story, so prepare one. For solutions engineers a played customer is rare, so it is Less important there. Treat it as More important for customer success jobs [[tally_se tally_fde]].",
-      ex: {
-        label: "An update in five lines, for a made-up fault",
-        code: "What you see: orders placed since 9:10 are missing from your dashboard.\nWhat we know: the orders are safe. The copy to the dashboard has stopped.\nWhat we are doing: two people are on it. They are testing a restart now.\nWhat you can do: use the order list in the shop system until then.\nNext update: 10:30, even if nothing has changed."
-      },
-      more: [
-        "**In loops that print their steps.** You act with a customer in 9 of the 54 jobs that print their steps [[tally]], and 3 of 24 implementation employers run a role play [[tally_fde]]. Stripe mixes a customer support simulation into a design round, says a prep guide [[ac_stripe]]. Ethyca's published exercise asks for the reply to the customer as well as the technical finding [[ethyca]]."
-      ],
-      breaks: [
-        "Explaining the cause before you show that you understand the damage.",
-        "Saying when it will be fixed, without knowing.",
-        "Blaming another team or a supplier.",
-        "Going quiet until it is solved."
-      ],
-      checks: [
-        "Learn the order: what they feel, what you know, what you are doing, when they hear from you again.",
-        "Practice with a friend who raises their voice. The first ten seconds are the hard part.",
-        "Write one update like the example, and cut every word that the customer does not need."
-      ],
-      next: [
-        { q: "\"When will it be fixed?\"", a: "\"I don't know yet, and I won't guess. I'll know more after this test, and I'll call you at 10:30.\"" },
-        { q: "\"I want to speak to your boss.\"", a: "\"Of course. I'll set it up now. Is there something I can do for you in the meantime?\" Then really set it up." },
-        { q: "In a behavioral round: \"How do you stay calm when a customer escalates?\"", a: "Say what you do in the first minute: let them finish, write down their words, and say back the damage. Then one real case, and what you did on time afterwards. A list of questions that users report has this one from PwC. [[qb1_pf_sol2]]" }
-      ],
-      q: "The customer is angry: \"This is the third time this month. Why should we stay with you?\"",
-      a: "\"You're right to ask that. Three times in a month is not what you pay for. Before I say anything about the cause, tell me what it did to you today.\" Then I listen, and I write it down. I don't defend us. When they're done, I say it back: \"So your drivers left without routes, twice, and you had to call each of them.\" Then I give only what I know. \"The first two had the same cause, and we fixed that on the ninth. Today is something else. I don't know what yet, and I won't guess. By four o'clock I'll send you what happened, and by Friday, what we change so that it can't happen the same way again.\" I also ask what would help until then. As for why they should stay, I wouldn't argue. \"I'd like to earn that with the next four weeks. Let's agree now on what you'd need to see.\" Then I'd do every small thing on time, because that's the only answer that counts.",
-      short: "I agree it's fair to ask, and before any cause I ask what it did to them today. I listen, write it down, and say it back without defending us. Then I give only what I know, without guessing, and promise to send what happened by four o'clock, and by Friday what we'll change. I don't argue about staying; I offer to earn it over the next four weeks.",
-      points: ["**Agree first.** Three times in a month is not what they pay for.", "**Damage before cause.** Ask what it did to them today, listen, and say it back.", "**Only what you know.** No guessing; give times for the next updates.", "**Earn it.** Don't argue about staying; agree on what they need to see in the next four weeks.", "**Small things on time.** Every promised update, on time, is the real answer."],
-      basis: "sample",
-      s: "ethyca ac_stripe"
-    },
-    {
       id: "rfp",
       group: "customer",
       imp: "less",
       title: "Security questionnaires and requests for proposal",
-      terms: ["request-for-proposal", "security-questionnaire", "soc-2-report", "data-residency"],
+      terms: ["request-for-proposal", "security-questionnaire", "soc-2-report", "data-residency", "soc-type-1-type-2"],
       see: "design#t-security",
       what: "A request for proposal (RFP) is a long list of questions that a buyer sends to several sellers. A security questionnaire is the same idea for security. Both are part of the work at larger companies, and seldom a round of their own.",
       why: "3 of the 10 solutions and presales postings that we read in depth ask you to answer requests for proposal or for information: Appspace, SAI360 and NICE [[qb1_jd]]. As an interview round it is rare [[tally_se]]. If your posting names it, treat it as More important, and say honestly if you have not answered one yet.",
@@ -899,7 +746,7 @@
           ["AI", "Is our data used to train a model? How long is it kept, and where does the model run? [[kore1]]"]
         ]
       },
-      more: ["**Where the table comes from.** The first five areas come from a pre-sales community guide. [[psc_sec]] The questions about AI are new: a staffing firm says that they now come up in nearly every security review at large companies, so practice them in plain words. [[kore1]]", "**How much it counts.** In a survey published in 2023, managers rated filling in requests for proposal second lowest of nine parts of the job, at 5.8 out of 10 [[survey]]. 2% of solutions engineer postings name such requests, and 3% name security reviews [[tally]]."],
+      more: ["**Where the table comes from.** The first five areas come from a pre-sales community guide. [[psc_sec]] The questions about AI are new: a staffing firm says that they now come up in nearly every security review at large companies, so practice them in plain words. [[kore1]]", "**How much it counts.** In a survey published in 2023, managers rated filling in requests for proposal second lowest of nine parts of the job, at 5.8 out of 10 [[survey]]. 2% of solutions engineer postings name such requests, and 3% name security reviews [[tally]].", "**Dates and roles at GitLab.** The account executive owns the answer to a request for proposal, and the solutions architect writes the technical parts. The date inside the company is at least 24 to 36 hours before the customer's date. For a security questionnaire: point to the public trust center, for example the SOC 2 Type 2 report, answer what you can from saved answers, then ask the security team. Their target is 10 business days."],
       breaks: [
         "Guessing an answer about security. It ends up in a contract.",
         "Answering every request, also the ones that you cannot win.",

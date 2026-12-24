@@ -117,7 +117,7 @@ window.CARD["shopify-partner-solutions-architect"] = {
    "tier": "more",
    "ids": [
     "payments",
-    "freight"
+    "ship-data"
    ],
    "why": "shipping, logistics, payments and duties are named in the posting; the second topic has HS codes, Incoterms and landed cost."
   },
@@ -139,7 +139,7 @@ window.CARD["shopify-partner-solutions-architect"] = {
   {
    "tier": "more",
    "ids": [
-    "onboarding",
+    "tam-account",
     "plan",
     "pm-people"
    ],
@@ -164,8 +164,7 @@ window.CARD["shopify-partner-solutions-architect"] = {
   {
    "tier": "more",
    "ids": [
-    "design-defend",
-    "design-ask"
+    "design-defend"
    ],
    "why": "the design critique."
   },
@@ -203,8 +202,7 @@ window.CARD["shopify-partner-solutions-architect"] = {
   {
    "tier": "less",
    "ids": [
-    "tam-account",
-    "advise"
+    "angry"
    ],
    "why": "the partner after launch, and a partner's need brought to the product team; no reports either way."
   },
@@ -226,8 +224,7 @@ window.CARD["shopify-partner-solutions-architect"] = {
    "tier": "less",
    "ids": [
     "recruiter",
-    "questions",
-    "offer"
+    "questions"
    ],
    "why": "(Mastery level and Flex Comp)."
   }

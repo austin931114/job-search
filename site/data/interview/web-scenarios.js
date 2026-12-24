@@ -22,6 +22,8 @@
         "Send the real call with curl. If it returns 401 or 500, CORS is only hiding that error. [[a_corscons]]",
         "Was the REST API deployed after the CORS change? [[a_deploy]]"
       ],
+      cause: "The replies of the API have no CORS header that allows this site.",
+      proof: "With curl the call works, and the answer to OPTIONS has no `access-control-allow-origin` with the exact address of the site.",
       fix: "Allow the exact site, method and headers. On a REST API with Lambda proxy integration, the function adds the header too, and API Gateway's own 4XX and 5XX replies need it as well. On an HTTP API, set CORS on the API itself. [[a_cors a_corscons a_httpcors]]",
       tell: "The browser needs your API to say that this site may read its replies. Your team has just added that. When you add a new site address, add it to that list as well." },
     { id: "s-502", group: "api", imp: "more", title: "Some requests return 502", says: "Our API returns 502 for some requests.",
@@ -32,6 +34,8 @@
         "If the run was clean, look at what the function returned. `body` must be a string. [[a_proxyerr]]",
         "Run the function with the same event and compare the reply with a good one."
       ],
+      cause: "For some input, such as an empty list, the function returns a reply in a shape that API Gateway can't read.",
+      proof: "The Lambda log shows a clean run for that call, and the `body` of its reply isn't a string.",
       fix: "Handle the odd input. Return every reply through one helper that builds the right shape. Catch errors and return a clear 4xx or 5xx yourself.",
       tell: "The code ran, but for empty orders it sent back a reply the API couldn't read. Your developers have fixed that case and added a test for it." },
     { id: "s-504", group: "api", imp: "more", title: "Large reports return 504", says: "Reports time out with 504, but small ones work.",
@@ -42,6 +46,8 @@
         "X-Ray or log times: which step takes longest? [[x_concepts]]",
         "Is the slow step a database query? Look at its plan."
       ],
+      cause: "Large reports take longer than the 29 seconds that API Gateway waits.",
+      proof: "`IntegrationLatency` is flat at about 29,000 ms, and the function finishes later with success.",
       fix: "Now: limit the report's date range. Later: start the report, return an ID and let the page check for the result. [[a_async]] A Regional or private REST API can also ask for a longer limit. [[a_limits]]",
       tell: "Large reports need longer than the API is allowed to wait. The way out is to build them in the background, and to show them when they're ready." },
     { id: "s-missing", group: "api", imp: "more", title: "403 \"Missing Authentication Token\"",
@@ -53,6 +59,8 @@
         "When was the stage last deployed? Was that after the route was added? [[a_deploy]]",
         "Does the method use IAM? Then the call must be signed. [[i_sig]]"
       ],
+      cause: "The app calls a path or a method that doesn't exist on this stage. The token is fine.",
+      proof: "The URL in the call differs from the address of the stage, or the route was added after the last deployment.",
       fix: "Correct the URL, or deploy the API to the stage.",
       tell: "The wording is confusing. Your token is fine. The app called an old path that no longer exists." },
     { id: "s-401", group: "api", imp: "more", title: "Signed in, but the API says 401",
@@ -65,6 +73,8 @@
         "Is the header exactly what the authorizer reads? Look for a wrong header name, a doubled `Bearer` or extra quotes.",
         "Test the authorizer in the console with an ID token. [[a_cognito]]"
       ],
+      cause: "The app sends the wrong type of token: an ID token, where the method wants an access token.",
+      proof: "In the decoded token, `token_use` says `id`, and the method has scopes.",
       fix: "Send the right token type, or refresh it before it expires.",
       tell: "The app sent the pass that says who the user is. This part of the API wants the pass that says what they may do. Your team has changed the app to send that one." },
     { id: "s-429", group: "api", imp: "more", title: "One customer gets 429 every morning",
@@ -76,6 +86,8 @@
         "The account's limit in this Region: did another API use it up? [[a_account]]",
         "Their client: does it retry at once, without waiting?"
       ],
+      cause: "The customer's morning job sends more calls per second than the usage plan allows.",
+      proof: "In the access log, the 429s all have the API key of this customer, and the calls per second are above the limit of the plan.",
       fix: "Raise their plan if the backend can take it. Ask them to add backoff with jitter. Spread the morning job over more minutes. [[k_retry]]",
       tell: "Your customer's 9 am sync sends more calls per second than the plan you gave them allows. Your team has raised that plan. If they spread the sync over 5 minutes, they'll stay clear of the limit." },
     { id: "s-webhook", group: "api", imp: "less", title: "A partner's webhook fails",
@@ -88,6 +100,8 @@
         "A 504, or \"timed out\" in the partner's list: the code does all the work before it answers. A 502: the code crashed, ran out of its own time, or its reply has the wrong shape. The partner tries again later. [[st_hook l_apigw]]",
         "The same event twice is normal. Does the code keep the IDs that it has already handled? [[st_hook]]"
       ],
+      cause: "The code changes the text of the message before it checks the signature, so the check fails.",
+      proof: "The tries are in your access log with a 400 from your own code, and they began with the last release.",
       fix: "Check the signature on the raw body, before any other code reads it. Then put the event in a queue, answer 200 at once, and do the work afterwards. Skip an ID you've seen before. At the end, have the failed ones sent again. Stripe tries by itself for up to three days, and older ones you resend in its dashboard. [[st_hook]]",
       tell: "Your partner signs each message, and the check needs the text exactly as it was sent. Since your last release, your framework tidies up the text first, so the check says no. Your team has moved the check to the front, and the partner is sending the missed messages again. The payments themselves went through once." },
     { id: "s-200", group: "api", imp: "more", title: "The API says 200, but orders are missing",
@@ -100,6 +114,8 @@
         "Look at the function that calls the next step. Does it catch errors and carry on without a log line?",
         "Count one hour: requests accepted against orders finished. Is it one order or 5 percent?"
       ],
+      cause: "The API accepted the orders, but the next step lost them, and nothing reported it.",
+      proof: "Follow the ID of one missing order: the API saved it, and it stops at the next step. The dead-letter queue has the same number of messages as orders are missing.",
       fix: "Repair the step that lost them, then resend the missing orders, each with its unique key so that none is done twice. Add an alarm on the dead-letter queue and on the gap between accepted and finished. [[b_idem]]",
       tell: "Your orders did reach the API. 37 of them stopped in the next step, and nothing reported it. Your team has processed them now, and gets an alert if it ever happens again." },
     { id: "s-leak", group: "api", imp: "more", title: "Slower every day until a restart", says: "Our API gets slower every day, until we restart it.",
@@ -111,6 +127,8 @@
         "When did it start? Compare with the release list. A slow leak shows up days after the release that caused it.",
         "In a container, check why it stopped the last time. \"Out of memory\" means that the platform killed it."
       ],
+      cause: "Each request leaves some memory or a connection behind, and after some days it's full.",
+      proof: "On one graph, memory or open connections climb while the traffic stays flat, and a restart sets them back.",
       fix: "Today: restart on a schedule, before it gets slow, and set an alarm on memory. Then fix the leak: give the cache a limit, or close what you open. Watch the same graph for a few days.",
       tell: "Each request leaves a little memory behind, and after two days it's full. For now it restarts every night, so your users won't notice. Your developers are fixing the code that forgets to clean up." },
     { id: "s-alb", group: "api", imp: "more", title: "A wave of 502s with each release", says: "We get a wave of 502 errors with each release.",
@@ -121,6 +139,8 @@
         "Old servers: are they stopped while they still answer requests? Compare the slowest request with the deregistration delay. [[elb_trouble]]",
         "How many servers are left at the worst moment, and can they carry all the traffic?"
       ],
+      cause: "During the release, old servers are stopped while they still answer requests.",
+      proof: "`HTTPCode_ELB_5XX_Count` goes up at the moment when old servers leave, and the slowest request takes longer than the deregistration delay.",
       fix: "Let the health check test that the app can really answer. Give old servers time to finish. Replace fewer servers at once, and add new ones before you remove old ones. [[v_health elb_trouble]]",
       tell: "During a release, your old servers were switched off in the middle of a request. They now finish their work first, so your next release shouldn't cause errors. Let's watch it together." },
     { id: "s-vpc", group: "code", imp: "more", title: "Timeouts since the function joined a VPC",
@@ -133,6 +153,8 @@
         "The network ACL: are the reply ports 1024 to 65535 allowed? [[l_net]]",
         "If it calls another AWS service: is there a VPC endpoint, a private door to it? For S3 and DynamoDB, a gateway endpoint costs nothing extra. [[l_net v_gwe]]"
       ],
+      cause: "Since it joined the VPC, the function has no way to the internet.",
+      proof: "The last log line before `Task timed out` is a call to the internet, and the subnets of the function have no route to a NAT gateway.",
       fix: "Move it to private subnets with a route to a NAT gateway, which itself sits in a public subnet. Or add the endpoint.",
       tell: "Connecting to your private network took away the function's way to the internet. Your network team has added a route out, and it works again." },
     { id: "s-throttle", group: "code", imp: "less", title: "Orders missing at peak time", says: "At peak time, some orders are never created.",
@@ -143,6 +165,8 @@
         "Did Duration go up first? Then something downstream is slow.",
         "For async calls: AsyncEventsDropped, and is there a failure destination? [[l_dlq]]"
       ],
+      cause: "At peak time, more calls come in than the function may handle at once, and the rest is turned away.",
+      proof: "`Throttles` goes up in the same minutes in which `ConcurrentExecutions` is at its limit.",
       fix: "Raise the reserved number or the account's limit. Put a queue in front, so orders wait and don't get lost. Find the missing orders and create them.",
       tell: "More orders came in at once than the function was allowed to handle. That limit is higher now, and orders wait in a queue if it's reached. Your team has also found and added the 14 missing ones." },
     { id: "s-cold", group: "code", imp: "less", title: "The first request of the day is slow",
@@ -152,6 +176,8 @@
         "How much of the time is setup, and how much is the first database connection?",
         "What does the code load at startup?"
       ],
+      cause: "After a quiet night, Lambda starts a new copy of the code. This is a cold start.",
+      proof: "The `REPORT` line of the slow call has an `Init Duration`, and the calls after it have none.",
       fix: "Load less, raise the memory, or use provisioned concurrency for working hours. [[l_memory l_prov]]",
       tell: "After a quiet night, AWS starts a fresh copy of your code, and that takes a few seconds. You can keep one copy ready during the day for a small cost." },
     { id: "s-twice", group: "code", imp: "more", title: "Customers charged twice", says: "Some customers were charged twice.",
@@ -163,6 +189,8 @@
         "Is the visibility timeout shorter than the job? [[q_vis]]",
         "Does the function take messages in batches? By default, one failed message brings the whole batch back, and the good ones run again. [[l_sqs]]"
       ],
+      cause: "The same charge ran twice, because a slow answer made the system try again.",
+      proof: "The list shows the same event ID twice, or two IDs with a timeout just before the second one.",
       fix: "Refund. Then use one unique key per payment, saved with the result, so a second try does nothing. [[b_idem]]",
       tell: "A slow reply made the system try again, and it charged a second time. Your team has refunded the 23 orders. Each order now has one payment key, so a repeat can't charge again." },
     { id: "s-dlq", group: "code", imp: "less", title: "The dead-letter queue fills up", says: "Our dead-letter queue keeps filling up.",
@@ -173,6 +201,8 @@
         "Is it bad data (always fails) or a slow service (failed at one time)?",
         "Is `maxReceiveCount` too low, so a short outage sends good messages there? [[l_sqscfg]]"
       ],
+      cause: "One kind of message always fails, here the ones with a new field. After a few tries they go to this queue.",
+      proof: "The messages in the queue share that field, and the log of the function has the same error for each of them.",
       fix: "Check the retention time first, because the clock started when the message was first sent. Fix the cause. Then move the messages back to the main queue, a few at a time. [[q_dlq]]",
       tell: "A new field in the orders broke the worker. It's fixed, and the 340 waiting orders are being processed now. None were lost." },
     { id: "s-import", group: "code", imp: "more", title: "The new version fails on every call",
@@ -185,6 +215,8 @@
         "Compare `Architectures` and `Runtime` with the computer that built it. A library with compiled parts, such as NumPy, doesn't run on Linux if it was built on a Mac. [[lam_pypkg]]",
         "With a layer: are the files in the folder that this language looks in? [[lam_layers]]"
       ],
+      cause: "A library in the package was built for another system, so the code can't start on Lambda.",
+      proof: "The log says `Unable to import module`, and the end of that line names the library.",
       fix: "Build the package in the pipeline, for Linux and the right chip, and test one call before the alias moves.",
       tell: "Your code is fine. One of its libraries was built for your laptop's system, and Lambda runs a different one. The last version is running again, and your new build is on its way." },
     { id: "s-sfn", group: "code", imp: "more", title: "200 orders stuck in a workflow",
@@ -197,6 +229,8 @@
         "What did the finished steps do? Was a card charged? Was an email sent?",
         "Is the service that failed healthy again?"
       ],
+      cause: "The stock service was down for half an hour, and every run that called it stopped at that step.",
+      proof: "All 200 runs stop at the same step, with the same error, between 1:10 and 1:40.",
       fix: "Fix the cause, and try one order. For a Standard workflow, use redrive within 14 days: it goes on from the failed step and doesn't repeat the finished ones. Stop the runs that still wait first. If you changed the workflow itself, start new runs, because redrive keeps the old version. Then add a retry, a plan B and a timeout to that step. [[sfn_redrive sfn_err sfn_best]]",
       tell: "The stock service was down from 1:10 to 1:40, and 200 orders stopped there. No customer was charged twice. All of them have continued from that step. Next time, it will wait and try again by itself." },
     { id: "s-redirect", group: "login", imp: "more", title: "redirect_mismatch after a new domain",
@@ -208,6 +242,8 @@
         "Is it HTTPS? Only an address on your own computer, such as `localhost`, may use HTTP. [[c_trouble]]",
         "If you use Google sign-in: did Cognito's own sign-in domain change too? Google's list holds that one, ending in `/oauth2/idpresponse`, and not the app's address. [[c_google]]"
       ],
+      cause: "The new address isn't in the list of callback URLs in Cognito.",
+      proof: "Compare letter by letter: the `redirect_uri` in the call to `/oauth2/authorize` isn't in the list of the app client.",
       fix: "Add the new callback and sign-out URLs. Keep the old ones until the move is done.",
       tell: "For safety, the sign-in page only sends people back to addresses on a list. The new domain wasn't on it. It is now." },
     { id: "s-expiry", group: "login", imp: "less", title: "Mobile users must sign in again and again",
@@ -219,6 +255,8 @@
         "Is refresh token rotation on? Then every refresh brings a new refresh token, and the app must save it. [[c_refresh]]",
         "The app's log at the moment of the refresh call: what error came back?"
       ],
+      cause: "The refresh token of the app is set to 3 days. After that, everybody has to sign in again.",
+      proof: "It always happens after the same number of days, and the settings of the app client show this number.",
       fix: "Set the lifetime the business wants. Fix the app if it loses the token on update.",
       tell: "Your app was set to keep people signed in for 3 days. Your team has changed it to 30, and can make it shorter if your security people prefer." },
     { id: "s-codes", group: "login", imp: "less", title: "No confirmation code arrives", says: "New users don't get their confirmation code.",
@@ -229,6 +267,8 @@
         "Text message: is the account still in the SMS sandbox, or over its spending limit? [[c_trouble]]",
         "Try it with a test user, and look at the time and Region."
       ],
+      cause: "The user pool still uses Cognito's own sender, and its daily limit is used up.",
+      proof: "The first codes of the day arrive and later ones don't, and the settings of the user pool show Cognito as the sender.",
       fix: "Use your own sender through Amazon SES, AWS's email service, and move SES out of its own test mode first. [[c_email]] Move SMS out of the sandbox. Send the code again.",
       tell: "The built-in email sender has a daily limit, and you passed it. Your team has set up a sender of your own, so codes arrive again." },
     { id: "s-saml", group: "login", imp: "more", title: "A whole company can't sign in",
@@ -241,6 +281,8 @@
         "Compare the signing certificate in it with the one in the metadata that Cognito has. [[cog_samlknow]]",
         "Compare the audience with `urn:amazon:cognito:sp:POOL_ID`, and look at the NameID and the required attributes. [[cog_saml3p cog_samlknow]]"
       ],
+      cause: "The company has a new signing certificate, and Cognito still has the old one.",
+      proof: "Only this company has the problem, and the certificate in its `SAMLResponse` isn't the one in the metadata that Cognito has.",
       fix: "A new certificate: load the company's new metadata into the identity provider settings. If Cognito reads it from a web address, it can keep the old copy for up to 6 hours. [[cog_samlknow]]",
       tell: "Your IT team renewed the certificate that signs your logins last night. The app still trusted only the old one. It knows the new one now, and sign-in works. Next time, give the app both certificates before you switch, and nobody will notice." },
     { id: "s-oac", group: "site", imp: "more", title: "AccessDenied on an S3 site", says: "Our S3 website behind CloudFront shows AccessDenied.",
@@ -252,6 +294,8 @@
         "Only one page: does the file exist with exactly that name? [[s_get]]",
         "Encrypted files: does the key's policy allow CloudFront? [[f_oac]]"
       ],
+      cause: "The bucket policy doesn't allow CloudFront to read the files.",
+      proof: "Every page fails, and the policy has no line for `cloudfront.amazonaws.com` with the ID of this distribution.",
       fix: "Correct the bucket policy, set `index.html` as the default root object, or upload the missing file.",
       tell: "Your bucket is private, which is right. It just didn't know that it may answer CloudFront. Your team has added that permission." },
     { id: "s-spa", group: "site", imp: "more", title: "Refreshing a page gives 403 or 404",
@@ -263,6 +307,8 @@
         "Amplify: is there a rewrite to `/index.html` with status 200? [[h_redir]]",
         "Does the rule also catch missing scripts? Then they come back as HTML."
       ],
+      cause: "The address exists only inside the app, so the server looks for a file that isn't there.",
+      proof: "The bucket has no file with that name. Links still work, because the app opens those pages itself.",
       fix: "Send unknown paths to `/index.html` with 200, but leave out names with a file ending. Amplify's rewrite can do that. An error page rule in CloudFront can't tell names apart, so use a CloudFront Function there. [[h_redir f_spafn]]",
       tell: "The page address is made by the app and isn't a real file. The server now opens the app for any such address." },
     { id: "s-old", group: "site", imp: "more", title: "Customers see the old version",
@@ -273,6 +319,8 @@
         "Did the release really finish? Check the files in the bucket or on the server.",
         "Is there a service worker, a script that stores the site in the browser?"
       ],
+      cause: "CloudFront and some browsers still have a copy of the old page.",
+      proof: "`curl -I` shows a hit in `x-cache` and a high `age`, while the new files are already in the bucket.",
       fix: "Now: invalidate the HTML in CloudFront. That doesn't clear browsers, so people who still see the old page must reload it. For good: short cache time for HTML, long for files with a version in the name. [[f_inv f_update]]",
       tell: "Copies of the old page were still stored near your users. Your team has cleared those. Anyone who still sees it should reload once. From now on, the page checks for a new version by itself." },
     { id: "s-white", group: "site", imp: "less", title: "White page after a release", says: "Since the release, some users get a white page.",
@@ -283,6 +331,8 @@
         "Does the script come back as HTML? A rewrite rule is hiding the 404.",
         "Does it hit one browser only? Then a new feature may not be supported there."
       ],
+      cause: "Some browsers still have yesterday's page, and it asks for script files that the release deleted.",
+      proof: "In the Network panel a `.js` file gives a 404, and a hard reload fixes it.",
       fix: "Now: put the old script files back. For good: keep the last few releases' files, and don't let HTML be cached for long. The newest Amplify has skew protection for this, which keeps an open page on its own release until the user loads a page again. [[g_skew]]",
       tell: "Some browsers had yesterday's page, which asked for files that were gone. Your team has put them back, and will keep old files for a while after each release." },
     { id: "s-cf502", group: "site", imp: "more", title: "CloudFront returns 502 for the whole site",
@@ -294,6 +344,8 @@
         "Does the origin's name still resolve in public DNS? [[f_502]]",
         "Is there an edge function that changes the request? Look for its errors. [[f_502]]"
       ],
+      cause: "The certificate on the origin has expired, so CloudFront doesn't connect to it any more.",
+      proof: "`openssl s_client` to the origin shows that the last valid day is over.",
       fix: "Renew the certificate on the origin, with the full chain.",
       tell: "The certificate on your own server ran out last night, so CloudFront refused to connect to it. It's renewed. We suggest automatic renewal and an alarm 30 days before." },
     { id: "s-cf504", group: "site", imp: "less", title: "CloudFront returns 504 after a firewall change",
@@ -303,6 +355,8 @@
         "Does the security group allow CloudFront's address list? [[f_edges]]",
         "If the firewall is fine: how long does the origin need? CloudFront waits 30 seconds by default. [[f_origin]]"
       ],
+      cause: "The new firewall rules shut out CloudFront.",
+      proof: "Your office can open the origin, and CloudFront can't. The security group has no rule for CloudFront's address list.",
       fix: "Allow the CloudFront managed prefix list, a ready-made list of its addresses. Or make the origin faster.",
       tell: "The new firewall rules also shut out CloudFront. Your network team has allowed its addresses, and everything else stays blocked." },
     { id: "s-amplify", group: "site", imp: "more", title: "The Amplify build fails", says: "Our Amplify build fails since yesterday.",
@@ -314,6 +368,8 @@
         "Is the lock file up to date? Run `npm ci` on a clean copy.",
         "Did the build pass, and only the site is broken? Check `baseDirectory`. [[h_redirtb]]"
       ],
+      cause: "A package got a new version overnight, and that one doesn't work with the Node.js version of the build.",
+      proof: "The first error in the log names the package, and nothing in your own code has changed since the last good build.",
       fix: "Pin the Node.js version, add the missing variable, or fix the lock file. The last good version stays live while you work. [[h_welcome]]",
       tell: "A package updated itself overnight and no longer works with your Node.js version. Both versions are fixed in place now, so the build is the same every time." },
     { id: "s-eb", group: "site", imp: "less", title: "Elastic Beanstalk is red after a release",
@@ -325,6 +381,8 @@
         "`/var/log/eb-engine.log` for the deployment, then the app's own log. [[e_trouble]]",
         "Does the app listen on the port the proxy expects? 5000 by default, 8000 on the Python platform. [[e_proxy e_py]]"
       ],
+      cause: "The new version needs a setting that isn't there, so the app doesn't start.",
+      proof: "The Events page shows the first red line at the release, and the log of the app ends with the missing setting.",
       fix: "Fix the setting or the start command. Use immutable or blue/green releases. [[e_deploy e_swap]]",
       tell: "The new version needed a setting that wasn't there, so it couldn't start. You're on the previous version now. The next step is to add the setting, and to release again with a safe way back." },
     { id: "s-domain", group: "site", imp: "less", title: "Certificate warning on the custom domain",
@@ -335,6 +393,8 @@
         "CloudFront: is the certificate in `us-east-1`? [[f_cert]]",
         "Still \"Pending validation\"? Check the DNS record. [[m_dns]]"
       ],
+      cause: "The certificate doesn't cover this exact name, for example the one with `www`.",
+      proof: "The certificate in the browser lists its names, and this one isn't among them. The AWS address works.",
       fix: "Request a certificate with all names, validate it by DNS and attach it. On CloudFront, also add every name to the distribution. [[f_403]]",
       tell: "The certificate covered your main address but not the www version. The new one covers both and renews by itself." },
     { id: "s-waf", group: "site", imp: "less", title: "Long tickets get 403", says: "Long support tickets fail with 403. Short ones are fine.",
@@ -344,6 +404,8 @@
         "Is the body over 8 KB? The common rule set blocks that. [[w_core]]",
         "Does the text contain code or SQL?"
       ],
+      cause: "The web firewall stops every text over 8 KB.",
+      proof: "The WAF log names the rule about the size of the body, and only long tickets fail.",
       fix: "Set that rule to Count, check what it matches, then allow larger bodies on this one path. [[w_test]]",
       tell: "The security filter blocks very long texts by default. They're allowed now, but only for the ticket form." },
     { id: "s-denied", group: "data", imp: "more", title: "AccessDenied when writing to S3", says: "Our app gets AccessDenied when it writes to S3.",
@@ -355,6 +417,8 @@
         "Is there an explicit deny in the bucket policy, such as \"must be encrypted\"? [[s_403]]",
         "Is the bucket encrypted with a KMS key the role can't use? [[s_403]]"
       ],
+      cause: "The role of the app may read from the bucket, but not write to it.",
+      proof: "The message names the role, the action `s3:PutObject` and the policy, and reading still works.",
       fix: "Add the one missing right on that one bucket.",
       tell: "The app was allowed to read files but not to save them. Your team has added that single permission and nothing more." },
     { id: "s-upload", group: "data", imp: "more", title: "Photos upload, videos fail", says: "Uploading photos works, but videos fail.",
@@ -365,6 +429,8 @@
         "Is there a WAF rule with a size limit that the customer set?",
         "Does it fail after the same number of seconds? Then it's a timeout on a slow line."
       ],
+      cause: "The videos are larger than the 10 MB that API Gateway accepts.",
+      proof: "The answer is a 413, and it starts at the same size for everybody.",
       fix: "Upload straight to S3 with a presigned URL. Use multipart for large files. A web page also needs a CORS rule on the bucket. [[s_presign s_mpu s_cors]]",
       tell: "Files went through the API, which accepts 10 MB at most. Videos now go straight to storage in small parts, so a weak signal only repeats one part." },
     { id: "s-presign", group: "data", imp: "less", title: "Download links die too early",
@@ -374,6 +440,8 @@
         "Does the error say `ExpiredToken` or `Request has expired`?",
         "Is the clock right on the server that signs?"
       ],
+      cause: "The link was signed with temporary credentials, and it ends when they end.",
+      proof: "The error says `ExpiredToken` and not `Request has expired`.",
       fix: "Create the link when the user clicks, not days before. Or serve private files through CloudFront signed URLs.",
       tell: "The link can't live longer than the key that made it, and that key lasts a few hours. The app now makes a fresh link at each click." },
     { id: "s-dbconn", group: "data", imp: "more", title: "Too many database connections", says: "At peak, the app fails with too many connections.",
@@ -384,6 +452,8 @@
         "Does the function connect inside the handler, on every call? [[l_best]]",
         "Is one slow query holding connections?"
       ],
+      cause: "Each copy of the function opens its own connection, and at peak there are more copies than the database has connections.",
+      proof: "`DatabaseConnections` is at its maximum at the time of the errors, and `pg_stat_activity` shows most connections as idle.",
       fix: "Now: cap the function's concurrency, or restart what leaks. For good: connect once outside the handler and add RDS Proxy. [[l_rds r_proxy]]",
       tell: "Each copy of your app opened its own line to the database, and it ran out of lines. A shared pool now sits in between." },
     { id: "s-hot", group: "data", imp: "less", title: "DynamoDB throttles in a flash sale", says: "DynamoDB throttles us during the flash sale.",
@@ -393,6 +463,8 @@
         "Contributor Insights: is one key far ahead of the rest? [[d_ci]]",
         "Are the indexes throttled? [[d_gsi]]"
       ],
+      cause: "Everybody buys the same product, so all the writes go to one key of the table.",
+      proof: "Contributor Insights shows one key far ahead of all others.",
       fix: "All products: the table needs more capacity. Raise it now, and warm the table up before the next sale. [[d_ondemand]] One product: retry with backoff, and let a queue smooth out the writes. For good, spread that product over ten keys, such as `product42#1` to `product42#10`, and add them up when you read. [[d_shard]]",
       tell: "Everyone bought the same item, and all those writes went to one slot in the table. They're now spread over ten." },
     { id: "s-null", group: "data", imp: "less", title: "Part of a screen is empty",
@@ -403,6 +475,8 @@
         "May this user read this field? [[y_auth]]",
         "Field-level logs for that request. [[y_mon]]"
       ],
+      cause: "This user may not read that one field, so AppSync leaves it empty.",
+      proof: "The `errors` list in the reply has a path that names the field.",
       fix: "Attach the resolver, or correct the rule for that field.",
       tell: "The rest of the data came through. One field had no rule that lets regular users read it. Your team has added it." },
     { id: "s-slow", group: "users", imp: "more", title: "Slow for some users", says: "The app is slow, but only for some users.",
@@ -414,6 +488,8 @@
         "Latency by p99 for all calls. Then the access log for the slow accounts, if it stores the customer's ID. [[o_stats]]",
         "Large accounts: how much data does the page load for them?"
       ],
+      cause: "Large accounts load all of their data at once.",
+      proof: "The slow users share only one thing, the size of their account. A slow page of theirs spends its time on waiting and on the download.",
       fix: "Far away: serve through CloudFront. Large accounts: load data in pages and fix the query. Old phones: send less JavaScript.",
       tell: "Accounts with more than 5,000 orders load everything at once. The page now loads 50 at a time, and opens in 1 second." },
     { id: "s-cell", group: "users", imp: "more", title: "Works on Wi-Fi, not on cellular", says: "Our mobile app works on Wi-Fi but not on cellular.",
@@ -426,6 +502,8 @@
         "Is it slow and not blocked? Then the app's timeout is too short for a weak signal.",
         "Device Farm can show what a slow line does to the app. For a carrier problem, test on a phone with a SIM card. [[v_remote v_faq]]"
       ],
+      cause: "The app has a private address written in, and only the office Wi-Fi can reach it.",
+      proof: "On cellular, the public name of the API opens in the browser of the phone, while the app still asks for the private address.",
       fix: "Use host names everywhere. Give calls a longer timeout with safe retries.",
       tell: "The app had a private server address written in, and only your office Wi-Fi can reach that one. The next version uses the public name, and it works on both." },
     { id: "s-push", group: "users", imp: "less", title: "Push messages stop for some users", says: "Some users stopped getting push messages.",
@@ -436,6 +514,8 @@
         "Delivery status logs: what did Apple or Google answer? [[n_status]]",
         "Has the user turned notifications off?"
       ],
+      cause: "After a new installation the phone has a new device token, and SNS still sends to the old one.",
+      proof: "The SNS endpoint is disabled, and the delivery log shows that Apple or Google doesn't accept the token.",
       fix: "Update the token and turn the endpoint back on. Send the token from the app at every start. [[n_pushbest]]",
       tell: "Phones get a new address for push messages when the app is reinstalled. The app now reports it every time it opens." },
     { id: "s-ws", group: "users", imp: "less", title: "Live prices stop updating", says: "Live prices stop updating after a while.",
@@ -445,6 +525,8 @@
         "Does the app send anything while it's quiet?",
         "Does the app reconnect, and does it fetch what it missed?"
       ],
+      cause: "The connection closes after 10 quiet minutes or after 2 hours, and the app doesn't open a new one.",
+      proof: "The Network panel shows when the socket closed, and the time fits one of these two limits.",
       fix: "Send a small message every few minutes. Reconnect with backoff, then load the latest prices once.",
       tell: "The live connection closes when it's quiet or after 2 hours. The app now opens a new one by itself and catches up." },
     { id: "s-region", group: "users", imp: "less", title: "Works in one Region, fails in another",
@@ -456,6 +538,8 @@
         "Is the service or feature offered there?",
         "Is there an AWS event? Check AWS Health. [[o_health]]"
       ],
+      cause: "Something that the code needs exists only in the old Region, here the encryption key.",
+      proof: "The error names the key, and the list of keys in the new Region doesn't have it.",
       fix: "Create what's missing, and read the Region from settings. For encrypted data in two Regions, KMS has keys that work in several. [[i_mrk]]",
       tell: "The new Region didn't have the encryption key your files need. A normal key belongs to one Region. Your team has created one there, and encrypted the files again with it." },
     { id: "s-email", group: "users", imp: "less", title: "Password emails reach staff only",
@@ -468,6 +552,8 @@
         "One person only: is the address on the suppression list? [[ses_sup]]",
         "Does mail to the staff stop too? Then sending may be paused, because of too many bounces or complaints. [[ses_rep]]"
       ],
+      cause: "The SES account is still in the sandbox, so only verified addresses get mail.",
+      proof: "Mail to your own staff arrives, and for customers the log of the app says that the address isn't verified.",
       fix: "Ask AWS for production access, verify the domain and add the records. Remove an address from the suppression list only if you know that it's valid again.",
       tell: "Your email account was still in test mode, which allows only your own addresses. The request for full access is on its way. Until then, your support team can reset passwords by hand." },
     { id: "s-iot", group: "users", imp: "less", title: "Half of the devices drop off", says: "Half of our devices go offline every few minutes.",
@@ -479,6 +565,8 @@
         "Authorization failure: is the certificate active, and does the policy allow this client ID and topic? [[iot_conn]]",
         "Was a policy changed in the last few minutes? Changes take 6 to 8 minutes. [[iot_policies]]"
       ],
+      cause: "Some devices use the same client ID, and each new connection cuts the other one.",
+      proof: "The IoT logs give `DUPLICATE_CLIENTID` as the reason.",
       fix: "Give each device its own client ID, for example its serial number. Let devices wait a random time before they connect again.",
       tell: "Some devices were set up from the same copy, so they share one name, and only one can be online at a time. Your next update should give each one its own name." },
     { id: "r01", group: "read", imp: "more", title: "A call that ends early", says: "What does this tell you?", sim: true,

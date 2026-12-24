@@ -21,7 +21,7 @@
 - Biggest gap: Snowflake, dbt and Airflow, the core of the stack, are not in your CV; you have Azure Synapse, BigQuery and GitHub Actions ([16]). Honest answer: "I haven't used Snowflake, dbt or Airflow at work. The SQL, ETL and data quality work is the same, and here is how each of them works."
 - Why us: the team builds the data that every Boomi department uses ([1]), and Boomi sells data integration itself: it bought Rivery, which the team runs, and in October 2026 bought Elementary Data, a data observability company, which Boomi now lists among its products ([7] [12] [23]). The form asked what excites you most about Boomi, so give the same answer again ([2]).
   - Corrected on 2026-12-23 (review): the card said Boomi had only agreed to buy Elementary Data. Constellation Research reported on 2026-10-19 that Boomi "has acquired" it ([12]).
-- Level and pay: the title asks 1 to 2 years and pay is not posted ([1]). Ask for the range in the first call ([16]), and have a short answer on why this level (`hire-fit`).
+- Level and pay: the title asks 1 to 2 years and pay is not posted ([1]). Ask for the range in the first call ([16]), and have a short answer on why this level (`why`).
 
 ## Interview steps, in order (More important)
 
@@ -122,7 +122,7 @@ In order of importance:
 - More important: [SQL](../../site/subject.html?id=sql) `sql` and [SQL follow-ups: broken queries, speed and self joins](../../site/subject.html?id=sql-more) `sql-more`: very strong SQL is required ([1]), and all 3 data and BI reports describe a SQL test ([9]).
 - More important: [CodeSignal and HackerRank](../../site/subject.html?id=oa-code) `oa-code`: Boomi says technical roles may have a technical interview on HackerRank ([21]), and the BI test was HackerRank-style ([9]); it covers matching SQL output exactly.
 - More important: [dbt](../../site/subject.html?id=dbt) `dbt`: named in the stack and the essential requirements ([1]), and a gap ([16]).
-- More important: [Warehouses: speed and cost](../../site/subject.html?id=warehouse) `warehouse`: Snowflake is named, with tuning for performance and cost ([1]), and a gap ([16]).
+- More important: [Warehouses and Snowflake: speed, cost and sharing](../../site/subject.html?id=warehouse) `warehouse`: Snowflake is named, with tuning for performance and cost ([1]), and a gap ([16]).
 - More important: [Data pipelines: load, schedule, repair](../../site/subject.html?id=pipes) `pipes`: Airflow is named; build, test and monitor pipelines that can rerun safely ([1]); Airflow is a gap ([16]).
 - More important: [Integration platforms: iPaaS, managed ELT and system flows](../../site/subject.html?id=ipaas) `ipaas`: what Boomi, Rivery (now Boomi Data Integration) and Boomi Data Hub do, how they load into Snowflake, and where Airflow takes over ([1]).
 - More important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`: working Python is required ([1]), and the 2023 test had 3 programming questions ([9]).
@@ -130,36 +130,33 @@ In order of importance:
 - More important: [Before any online test: the rules, the setup and the pace](../../site/subject.html?id=oa-start) `oa-start`: the form's accommodation note mentions extra time on assessments ([2]); ask which test it is and its rules; it covers accommodation requests.
 - More important: [How a database works, and which kind to choose](../../site/subject.html?id=db-choose) `db-choose`: OLAP versus OLTP was asked (2023; [9]).
 - More important: [Data modeling](../../site/subject.html?id=model) `model`: the job builds the pipelines and models behind analytics for every department, and OLAP came up ([1] [9]).
-- More important: [Data quality](../../site/subject.html?id=quality) `quality`: fixing data quality issues at the root cause is a duty ([1]).
-- More important: [The hiring manager screen](../../site/subject.html?id=hire-manager) `hire-manager`: Boomi's first round is up to about an hour, usually with the hiring manager ([21]) [2023 source].
+- More important: [Data quality and event tracking](../../site/subject.html?id=quality) `quality`: fixing data quality issues at the root cause is a duty ([1]).
+- More important: [Why this job, why them, and why you?](../../site/subject.html?id=why) `why`: Boomi's first round is up to about an hour, usually with the hiring manager ([21]) [2023 source]; the form asked what excites you most about Boomi ([2]), and Boomi's tips say to research its platform and customers ([21]); the title asks 1 to 2 years, and you have more ([1] [16]).
 - More important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`: Boomi's tips name tell-me-about-a-time behavioral questions ([21]), and a conflict question was reported ([9]).
 - More important: [Walk me through your project](../../site/subject.html?id=project) `project`: a complex data integration project was a reported question ([9]).
-- More important: [The recruiter call](../../site/subject.html?id=recruiter) `recruiter`: Boomi's process starts with a recruiter call of about 30 minutes ([21]), and the 2023 recruiter checked skills closely against the posting ([9]).
+- More important: [The recruiter call: tell me about yourself](../../site/subject.html?id=recruiter) `recruiter`: Boomi's process starts with a recruiter call of about 30 minutes ([21]), and the 2023 recruiter checked skills closely against the posting ([9]).
 - More important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: at the easy level only: the 2023 report called its programming questions easy LeetCode-style ([9]); harder puzzles have no reports either way.
 - More important: [Pipelines: build, test, release](../../site/subject.html?id=pipeline) `pipeline`: CI/CD for data code is named ([1]).
 - More important: [Git](../../site/subject.html?id=git) `git`: an essential requirement ([1]).
 - More important: [Terraform](../../site/subject.html?id=terraform) `terraform`: the team's infrastructure is managed with Terraform ([1]).
 - More important: [AWS core services](../../site/subject.html?id=aws-core) `aws-core`: AWS is in the stack ([1]).
 - More important: [Connect two systems](../../site/subject.html?id=design-connect) `design-connect`: Rivery and Boomi move data between systems, and the team builds with both ([1]).
-- More important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: AI tools for development, documentation and analysis are a duty, and the form asked about AI use ([1] [2]).
-- More important: [Why this job, and why them?](../../site/subject.html?id=why) `why`: the form asked what excites you most about Boomi ([2]), and Boomi's tips say to research its platform and customers ([21]).
-- More important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: the title asks 1 to 2 years, and you have more ([1] [16]).
-- More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: clear communication with non-technical partners is required ([1]).
+- More important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: AI tools for development, documentation and analysis are a duty, and the form asked about AI use ([1] [2]); Boomi sells itself as the data company for AI ([6]); not in the duties; no reports either way.
+- More important: [Explain it in plain words, and train a customer](../../site/subject.html?id=explain) `explain`: clear communication with non-technical partners is required ([1]).
 - More important: [How to answer a design question](../../site/subject.html?id=design-how) `design-how`: the team designs and delivers pipelines and transformations ([1]); no reports either way on a design round.
 - More important: [When the questions go deeper than you know](../../site/subject.html?id=limit) `limit`: the 2023 candidate struggled when the questions went past their ETL experience ([9]).
 - Less important: [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome`: Boomi says you may be asked to prepare a presentation on an assignment ([21]) [2023 source]; no data-role report has one, and the posting names none, so it stays Less important.
 - Less important: [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile`: a common data engineer task; not named; no reports either way.
-- Less important: [Slow queries, plans and indexes](../../site/subject.html?id=db-slow) `db-slow`: Snowflake tuning is in "Warehouses: speed and cost"; this one covers plans and indexes; no reports either way.
+- Less important: [Slow queries, plans and indexes](../../site/subject.html?id=db-slow) `db-slow`: Snowflake tuning is in "Warehouses and Snowflake: speed, cost and sharing"; this one covers plans and indexes; no reports either way.
 - Less important: [Spark and Kafka](../../site/subject.html?id=stream) `stream`: Spark is in your CV, not in the posting; no reports either way.
 - Less important: [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics) `metrics`: analytics for all departments needs shared definitions; not named; no reports either way.
 - Less important: [Analytics and BI interviews, round by round](../../site/subject.html?id=rounds-data) `rounds-data`: timed tests and AI rules in data loops; the one BI report fits ([9]); no reports either way for this title.
 - Less important: [Online tests](../../site/subject.html?id=tests) `tests`: the SDE loop in Bengaluru (late 2025) began with a multiple-choice test ([10]); ask which kind this role gets.
 - Less important: [AI tools, proctoring and disclosure in tests](../../site/subject.html?id=oa-ai) `oa-ai`: ask for the AI rule of the test in writing; the form already asked about AI use ([2]); no reports either way.
-- Less important: [Data for AI tools, and AI-written SQL](../../site/subject.html?id=aidata) `aidata`: Boomi sells itself as the data company for AI ([6]); not in the duties; no reports either way.
 - Less important: [Technical basics for TPM interviews](../../site/subject.html?id=pm-techbasics) `pm-techbasics`: its answer on master data fits Boomi Data Hub and MDM, named in a closed senior posting ([8]); no reports either way.
 - Less important: [B2B SaaS: seats, usage and outcome prices](../../site/subject.html?id=ind-saas) `ind-saas`: Boomi sells a subscription platform ([4]); no reports either way.
 - Less important: [Read and repair code you did not write](../../site/subject.html?id=code-read) `code-read`: fixing pipeline issues may mean reading code you did not write [inferred]; no reports either way.
-- Less important: [Thank-you notes and follow-up](../../site/subject.html?id=hire-follow) `hire-follow`: 2025 and 2026 reports describe slow processes and a freeze after several rounds ([10]).
+- Less important: [Your questions at the end, and the follow-up](../../site/subject.html?id=questions) `questions`: 2025 and 2026 reports describe slow processes and a freeze after several rounds ([10]).
 
 Missing from the site: none.
 
@@ -168,7 +165,7 @@ Missing from the site: none.
 - Snowflake and dbt are partial: Azure Synapse Analytics, BigQuery, data modeling and warehousing, but no Snowflake or dbt ([16]). "I've built on Synapse and BigQuery. I haven't used Snowflake or dbt at work; the modeling and SQL carry over, and here is how a dbt model, a test and an incremental model work."
 - Airflow is partial: GitHub Actions and CI/CD practice for Aden/Hive, but no Airflow ([16]). "I've scheduled and tested code with GitHub Actions, not Airflow. A DAG of tasks with retries and backfills is the part I'd learn first."
 - Rivery and the Boomi platform are missing ([16]). "I haven't used them. I've written loads from APIs into warehouses in code, which is the job these tools do without code."
-- Level: an entry title, and you are above the experience asked ([16]). Present it as wanting hands-on data platform work ([16]); see `hire-fit`.
+- Level: an entry title, and you are above the experience asked ([16]). Present it as wanting hands-on data platform work ([16]); see `why`.
 - A coding test is likely ([16]): practice timed SQL and easy Python before the recruiter call.
 - AI use: the form asked whether you used AI on your resume or application. Give the same answer you gave on the form (see the application draft; [24]); if you used it, say how in the same words each time. Your CV names Claude Code ([16]).
 - Pay: not posted, and a Data Engineer I title may pay low ([16]). Ask for the range in the first call. If asked for a number, give the one in report 159, section D, and keep it the same in every round.

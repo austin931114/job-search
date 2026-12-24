@@ -192,23 +192,16 @@ window.CARD["comcast-freewheel-data-engineer-2"] = {
   {
    "tier": "more",
    "ids": [
-    "hire-manager"
+    "why"
    ],
-   "why": "the hiring manager round is reported, with one project in depth."
-  },
-  {
-   "tier": "more",
-   "ids": [
-    "adtech"
-   ],
-   "why": "the platform's data is ad events from a demand-side platform, and ad tech is new to you."
+   "why": "the hiring manager round is reported, with one project in depth; \"Why data engineering?\""
   },
   {
    "tier": "more",
    "ids": [
     "ind-ad"
    ],
-   "why": "the posting names the programmatic ecosystem and compliance with industry regulations; this topic covers who keeps which fee, the privacy strings each ad request carries, and the 2026 Google remedy, with a one-sentence answer for FreeWheel."
+   "why": "the platform's data is ad events from a demand-side platform, and ad tech is new to you; the posting names the programmatic ecosystem and compliance with industry regulations; this topic covers who keeps which fee, the privacy strings each ad request carries, and the 2026 Google remedy, with a one-sentence answer for FreeWheel."
   },
   {
    "tier": "more",
@@ -244,13 +237,6 @@ window.CARD["comcast-freewheel-data-engineer-2"] = {
     "limit"
    ],
    "why": "streaming questions past your experience."
-  },
-  {
-   "tier": "less",
-   "ids": [
-    "why"
-   ],
-   "why": "\"Why data engineering?\""
   },
   {
    "tier": "less",

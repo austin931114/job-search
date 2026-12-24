@@ -55,7 +55,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       3
     ],
-    "e": "One session can have several fee lines. If the join has no `relationship`, Looker assumes `many_to_one` and trusts that nothing repeats. Set `one_to_many`, and give both views a primary key, so that Looker can count each session once.",
+    "e": "One session can have several fee lines. If the join has no `relationship`, Looker assumes `many_to_one` and trusts that nothing repeats. Set `one_to_many`, and give both views a primary key, so that Looker can count each session once. Looker calls this symmetric aggregates. To test it, run the measure alone, then again with a field from the joined view: the total should not move.",
     "w": [
       "An old cache shows an old number. It does not repeat rows.",
       "That moves sessions between days. The total for all days stays the same.",
@@ -64,7 +64,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "s": "https://docs.cloud.google.com/looker/docs/reference/param-explore-join-relationship",
     "from": [
-      "bi-ae:ae-look-02"
+      "bi-ae:ae-look-02",
+      "bi-ae:ae-look-04"
     ],
     "imp": {
       "bi-ae": "more"
@@ -99,40 +100,6 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://docs.cloud.google.com/looker/docs/reference/param-explore-join-relationship",
     "from": [
       "bi-ae:ae-look-03"
-    ],
-    "imp": {
-      "bi-ae": "less"
-    }
-  },
-  {
-    "id": "ae-look-04",
-    "t": "looker",
-    "topics": [
-      "looker"
-    ],
-    "roles": [
-      "bi-ae"
-    ],
-    "q": "What does Looker need in order to avoid double counting after a join?",
-    "o": [
-      "A `DISTINCT` that you add by hand to every measure in the view",
-      "A nightly copy of the joined tables",
-      "A primary key in both views, and the right `relationship`",
-      "Fewer than five joined tables in the Explore"
-    ],
-    "a": [
-      2
-    ],
-    "e": "Looker calls this symmetric aggregates. The primary key tells it which rows are repeats, so each one counts once. To test it, run the measure alone, then again with a field from the joined view. The total should not move.",
-    "w": [
-      "You do not write it. Looker adds what it needs by itself.",
-      "It works on the live query.",
-      "",
-      "The number of tables is not the point."
-    ],
-    "s": "https://docs.cloud.google.com/looker/docs/reference/param-field-primary-key",
-    "from": [
-      "bi-ae:ae-look-04"
     ],
     "imp": {
       "bi-ae": "less"

@@ -42,7 +42,7 @@ No round count is reported for IT; one guide guesses 4 or 5 rounds over 2 to 4 w
 
 ### Recruiter call (More important)
 - Reported: a pleasant first call that asked about experience with DDoS attacks (probably May 2026, for a DevOps Engineer job by an earlier read, not re-read: blocked; [14]); a candidate who chased the recruiter and then got an automated rejection the day before the interview ([15]); a recruiting candidate asked about availability ([13]) [candidate reports only]. Follow-up depth: not reported.
-- Likely [inferred from JD]: "Eastern or Central?"; "Which MDM and identity provider have you supported?"; "Why internal IT after data and AI engineering?" (use `hire-fit`).
+- Likely [inferred from JD]: "Eastern or Central?"; "Which MDM and identity provider have you supported?"; "Why internal IT after data and AI engineering?" (use `why`).
 
 ### Hiring manager: queue, identity and access (More important)
 Likely questions [inferred from JD], with the follow-ups to expect:
@@ -98,12 +98,12 @@ Study sheet for the job family: [IT technician or IT analyst, as at a county](..
 
 - More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools` (Jamf, Okta, Google Workspace); [Windows accounts, PCs and the IT service desk](../../site/subject.html?id=it-desk) `it-desk` (ticket order and the identity check before a reset; Windows, but the logic carries over).
 - More important: [Access lifecycle: joiners, movers and leavers](../../site/subject.html?id=access-life) `access-life`: onboarding and offboarding, a leaver checklist in order, and the record an auditor checks; [Patch management: rings, pilots and compliance](../../site/subject.html?id=patch) `patch`: failed Mac updates in Jamf and getting Macs back into compliance.
-- More important: [How to search for a fault, out loud](../../site/subject.html?id=method) `method`; [Networking in short](../../site/subject.html?id=net-short) `net-short`; [DNS](../../site/subject.html?id=dns) `dns`; [Network commands](../../site/subject.html?id=net-tools) `net-tools`.
+- More important: [How to search for a fault, out loud](../../site/subject.html?id=method) `method`, [What happens when you open a website](../../site/subject.html?id=open) `open`, [TCP, UDP and ports](../../site/subject.html?id=tcp) `tcp`, [DNS](../../site/subject.html?id=dns) `dns`, [Network commands](../../site/subject.html?id=net-tools) `net-tools`.
 - More important: [How sign-in works: Google login, company login and tokens](../../site/subject.html?id=signin) `signin` (SSO and SCIM behind app access and offboarding); [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`; [AI at work: use cases, value and rules](../../site/subject.html?id=ai-biz) `ai-biz`.
-- More important: [First reply, updates and handover](../../site/subject.html?id=reply) `reply`; [Written answers and ticket exercises](../../site/subject.html?id=writing) `writing`; [Explain it in plain words](../../site/subject.html?id=explain) `explain`; [The interviewer plays the customer](../../site/subject.html?id=roleplay) `roleplay`.
-- More important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`; [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay` (the US tier starts at $82,400, near your floor); [The recruiter call](../../site/subject.html?id=recruiter) `recruiter`; [Tell me about yourself](../../site/subject.html?id=hire-intro) `hire-intro`; [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`; [Your questions to them](../../site/subject.html?id=questions) `questions`.
+- More important: [Write to a customer: first reply, updates, handover](../../site/subject.html?id=reply) `reply`, [Explain it in plain words, and train a customer](../../site/subject.html?id=explain) `explain`, [The interviewer plays the customer](../../site/subject.html?id=roleplay) `roleplay`.
+- More important: [Why this job, why them, and why you?](../../site/subject.html?id=why) `why`, [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay` (the US tier starts at $82,400, near your floor), [The recruiter call: tell me about yourself](../../site/subject.html?id=recruiter) `recruiter`, [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`, [Your questions at the end, and the follow-up](../../site/subject.html?id=questions) `questions`.
 - Less important: [Identity fraud and verification checks](../../site/subject.html?id=id-fraud) `id-fraud`: device and behavior signals, which are Sardine's product; no round is known to test them.
-- Less important: [Fintech: payments, lending, identity and insurance](../../site/subject.html?id=ind-fin) `ind-fin` (what Sardine's customers buy; account takeover numbers); [Security and identity](../../site/subject.html?id=ind-sec) `ind-sec` (what SOC 2 proves); [Log files and small scripts](../../site/subject.html?id=scripts) `scripts`; [Thank-you notes and follow-up](../../site/subject.html?id=hire-follow) `hire-follow`.
+- Less important: [Fintech: payments, lending, identity and insurance](../../site/subject.html?id=ind-fin) `ind-fin` (what Sardine's customers buy; account takeover numbers), [Security and identity](../../site/subject.html?id=ind-sec) `ind-sec` (what SOC 2 proves), [Log files, scripts and SRE coding tasks](../../site/subject.html?id=scripts) `scripts`.
 - Can skip: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`. Evidence: Sardine dropped LeetCode-style puzzles even for engineers in June 2025 ([7]); the posting names no coding ([1]); the only puzzle reports are 2022 and 2023 engineering jobs ([16], [17]).
 
 Missing from the site:
@@ -116,7 +116,7 @@ Missing from the site:
 - 2 to 4 years of Mac helpdesk (required; missing, [3]): "My support work was automation for support teams, not a desk." Then the Volvo Cars classifier, the support chatbot, and Kubernetes operations with logging and metrics ([3]).
 - Google Workspace administration and MDM (required; missing, [3]): use the `worktools` answer; read the Jamf update guide ([25]) and Google's transfer steps ([23]) first.
 - Network troubleshooting (required; partial, [3]): practice a home Wi-Fi and VPN walk-through out loud.
-- Recruiter silence ([15], [16]): follow up once a week, briefly (`hire-follow`).
+- Recruiter silence ([15], [16]): follow up once a week, briefly (`questions`).
 
 ## Sources (Can skip)
 

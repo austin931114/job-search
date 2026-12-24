@@ -148,8 +148,7 @@ window.CARD["evio-software-engineer-aws-python"] = {
    "tier": "more",
    "ids": [
     "design-how",
-    "design-defend",
-    "design-ask"
+    "design-defend"
    ],
    "why": "an AWS data design round is likely [inferred from JD]."
   },
@@ -173,7 +172,7 @@ window.CARD["evio-software-engineer-aws-python"] = {
    "tier": "more",
    "ids": [
     "project",
-    "hire-manager"
+    "why"
    ],
    "why": "."
   },
@@ -219,7 +218,6 @@ window.CARD["evio-software-engineer-aws-python"] = {
    "tier": "less",
    "ids": [
     "stories",
-    "why",
     "questions"
    ],
    "why": "."

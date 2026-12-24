@@ -165,7 +165,7 @@ window.CARD["clipboard-sales-operations-analyst"] = {
    "tier": "more",
    "ids": [
     "stories",
-    "hire-manager"
+    "why"
    ],
    "why": "the manager interview is about ownership and judgment."
   },
@@ -173,7 +173,7 @@ window.CARD["clipboard-sales-operations-analyst"] = {
    "tier": "more",
    "ids": [
     "vague",
-    "pm-intake"
+    "pm-people"
    ],
    "why": "unclear requests from reps, managers and leaders are a duty."
   },
@@ -253,7 +253,6 @@ window.CARD["clipboard-sales-operations-analyst"] = {
   {
    "tier": "less",
    "ids": [
-    "why",
     "questions"
    ],
    "why": "no recruiter call is printed, so the manager may ask; no reports either way."

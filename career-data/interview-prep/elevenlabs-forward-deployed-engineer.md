@@ -102,7 +102,7 @@ In order of importance:
 - More important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: the test reportedly has grid, tree and graph tasks.
 - More important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data` and [Build a small program in stages](../../site/subject.html?id=code-build) `code-build`: the live round is a Python task with rules that interact.
 - More important: [Break down a vague problem](../../site/subject.html?id=vague) `vague`: the case starts from one vague customer pain.
-- More important: [Discovery: what does the customer need?](../../site/subject.html?id=discovery) `discovery`: the case is graded on discovery first.
+- More important: [Discovery call and mock demo](../../site/subject.html?id=discovery) `discovery`: the case is graded on discovery first.
 - More important: [Online tests](../../site/subject.html?id=tests) `tests`: the 60-minute online test (CodeSignal, or CoderPad or Codility on one prep site).
 - More important: [CodeSignal and HackerRank](../../site/subject.html?id=oa-code) `oa-code`: the 60-minute CodeSignal test, medium tasks with runnable tests.
 - More important: [Before any online test: the rules, the setup and the pace](../../site/subject.html?id=oa-start) `oa-start`: the sources disagree on the test platform, so ask which test it is and its rules, and set up the day before.

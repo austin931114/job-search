@@ -727,7 +727,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "design"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "support",
+      "devops"
     ],
     "q": "Your page calls service A, A calls B, and B calls C. The page, A and B each try a call up to three times. C is down. How many calls can one click cause at C?",
     "o": [
@@ -739,7 +741,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       2
     ],
-    "e": "Tries multiply: 3 x 3 x 3 = 27. This is how a small problem becomes a flood. Try again in one place only, wait longer each time, and stop.",
+    "e": "Tries multiply: 3 x 3 x 3 = 27. This is how a small problem becomes a flood. Try again in one place only, with growing and random waits, and a limit.",
     "w": [
       "That is four layers of tries. There are three.",
       "That is 3 x 3, for two layers, or 3 + 3 + 3. Tries multiply, and there are three layers.",
@@ -748,10 +750,13 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "s": "https://builder.aws.com/content/3EumjoZascWd1oZiEgL8ORlv3qE/timeouts-retries-and-backoff-with-jitter",
     "from": [
-      "solutions-design:q22"
+      "solutions-design:q22",
+      "support-interview:supq-13"
     ],
     "imp": {
-      "solutions": "more"
+      "solutions": "more",
+      "support": "more",
+      "devops": "more"
     }
   },
   {
@@ -961,42 +966,6 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     }
   },
   {
-    "id": "design-29",
-    "t": "design",
-    "topics": [
-      "design"
-    ],
-    "roles": [
-      "solutions",
-      "data-ai"
-    ],
-    "q": "A company wants to sort incoming invoices, read five fields, check them against the order, and book them. The steps are always the same. What fits best?",
-    "o": [
-      "Several AI agents that talk to each other, one for each of the four steps",
-      "One agent with all the tools, which decides freely what it should do next",
-      "Fixed steps in code, and a model only for the reading step",
-      "A model of their own that is trained for months on all their old invoices"
-    ],
-    "a": [
-      2
-    ],
-    "e": "If you know the steps, write them down in code. It is cheaper, easier to test, and does the same thing each time. An agent earns its place when the way differs from case to case.",
-    "w": [
-      "Each one adds cost, delay and new ways to fail, for steps that never change.",
-      "It may leave out a step. You already know the right order.",
-      "",
-      "Slow and expensive, before you have tried the simple way."
-    ],
-    "s": "https://www.anthropic.com/research/building-effective-agents",
-    "from": [
-      "solutions-design:q29"
-    ],
-    "imp": {
-      "solutions": "more",
-      "data-ai": "more"
-    }
-  },
-  {
     "id": "design-30",
     "t": "design",
     "topics": [
@@ -1036,7 +1005,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "id": "design-31",
     "t": "design",
     "topics": [
-      "design"
+      "design",
+      "llm"
     ],
     "roles": [
       "solutions",
@@ -1052,7 +1022,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       1
     ],
-    "e": "Any agent can get stuck, so plan for it. Give it an end: limits, a check for repeated calls, and a handover with everything it found so far.",
+    "e": "Any agent can get stuck, so plan for it. Give it an end: limits, a check for repeated calls, and a handover with everything it found so far. Then read the trace: often a tool gives the same unclear answer each time, and that is what to repair.",
     "w": [
       "It helps, but the model can ignore it. Only a limit in the code is sure to stop the run.",
       "",
@@ -1061,79 +1031,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "s": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/ai-agent-design-patterns",
     "from": [
-      "solutions-design:q31"
-    ],
-    "imp": {
-      "solutions": "more",
-      "data-ai": "more"
-    }
-  },
-  {
-    "id": "design-32",
-    "t": "design",
-    "topics": [
-      "design"
-    ],
-    "roles": [
-      "solutions",
-      "data-ai"
-    ],
-    "q": "You test an agent that moves deliveries. It writes: \"Done, your delivery is now on Friday.\" What do you check to score this case?",
-    "o": [
-      "Whether the text is friendly, short and without mistakes",
-      "Whether a second model finds the answer helpful and correct",
-      "Whether the answer came back in less than two seconds",
-      "Whether the delivery in the system is on Friday"
-    ],
-    "a": [
-      3
-    ],
-    "e": "The text says what the agent believes. The system says what happened. Anthropic makes the same point with a flight: what counts is whether the booking exists in the database.",
-    "w": [
-      "Nice to have. It can be friendly and wrong.",
-      "It would read the same text and believe it as well.",
-      "Speed is another number. It does not say whether it worked.",
-      ""
-    ],
-    "s": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
-    "from": [
-      "solutions-design:q32"
-    ],
-    "imp": {
-      "solutions": "more",
-      "data-ai": "more"
-    }
-  },
-  {
-    "id": "design-33",
-    "t": "design",
-    "topics": [
-      "design"
-    ],
-    "roles": [
-      "solutions",
-      "data-ai"
-    ],
-    "q": "An agent solves a task in 75% of the tries. A customer uses it three times in a row for this task. How often do all three work?",
-    "o": [
-      "75%",
-      "About 42%",
-      "25%",
-      "About 56%"
-    ],
-    "a": [
-      1
-    ],
-    "e": "0.75 x 0.75 x 0.75 = 0.42. A number that looks good for one try can feel bad for a customer who uses it every day. Ask which of the two your customer needs.",
-    "w": [
-      "That is one try.",
-      "",
-      "That is how often one try fails.",
-      "That is two tries in a row."
-    ],
-    "s": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
-    "from": [
-      "solutions-design:q33"
+      "solutions-design:q31",
+      "exam-course-2026-12-23:xai-22"
     ],
     "imp": {
       "solutions": "more",
@@ -1177,74 +1076,6 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     }
   },
   {
-    "id": "design-35",
-    "t": "design",
-    "topics": [
-      "design"
-    ],
-    "roles": [
-      "solutions"
-    ],
-    "q": "Your app needs five servers at its peak. It runs in two zones. How do you survive the loss of one zone at that moment without waiting?",
-    "o": [
-      "Five servers in each zone, so that one zone can carry it all",
-      "Three servers in one zone and two in the other, five in all",
-      "Five in one zone, and a script that starts five in the other one when it fails",
-      "Ten servers in one zone, so that there is always enough room to spare"
-    ],
-    "a": [
-      0
-    ],
-    "e": "If one zone goes, the other has to carry everything at once. AWS calls it static stability: the capacity is already there before the failure. It costs more, so say it and let the customer choose.",
-    "w": [
-      "",
-      "After the loss, two or three servers have to do the work of five.",
-      "New servers take minutes, and everyone else is asking for some at the same moment.",
-      "If that zone goes, everything is gone."
-    ],
-    "s": "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel11-bp05.html",
-    "from": [
-      "solutions-design:q35"
-    ],
-    "imp": {
-      "solutions": "less"
-    }
-  },
-  {
-    "id": "design-36",
-    "t": "design",
-    "topics": [
-      "design"
-    ],
-    "roles": [
-      "solutions"
-    ],
-    "q": "A script deletes 40,000 leases by mistake. The database has a standby in another zone. What helps?",
-    "o": [
-      "Switch to the standby, because it has a full copy of all the data",
-      "Restart the database, so that it goes back to its last safe state",
-      "Restore a copy from just before the script, and bring back these 40,000",
-      "Wait until the standby has caught up, and then compare both databases"
-    ],
-    "a": [
-      2
-    ],
-    "e": "The standby has copied the delete as well. It protects you when a machine dies, not when the data is wrong. For that you need a backup that goes back to a point in time, and you must have tried the restore.",
-    "w": [
-      "It has the same hole. It copied the delete at the same moment.",
-      "It starts again with the same data.",
-      "",
-      "It has caught up already. That is the problem."
-    ],
-    "s": "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel13-bp02.html",
-    "from": [
-      "solutions-design:q36"
-    ],
-    "imp": {
-      "solutions": "less"
-    }
-  },
-  {
     "id": "design-37",
     "t": "design",
     "topics": [
@@ -1273,40 +1104,6 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel13-bp02.html",
     "from": [
       "solutions-design:q37"
-    ],
-    "imp": {
-      "solutions": "less"
-    }
-  },
-  {
-    "id": "design-38",
-    "t": "design",
-    "topics": [
-      "design"
-    ],
-    "roles": [
-      "solutions"
-    ],
-    "q": "You switched to the new order system on Monday. On Thursday you want to go back to the old one. What is the main problem?",
-    "o": [
-      "The old system may be slower than the new one, and people have got used to it",
-      "The orders from Monday to Thursday exist only in the new system",
-      "The staff would have to be trained again for the old screens and forms",
-      "The contract for the old system would have to go on for some more weeks"
-    ],
-    "a": [
-      1
-    ],
-    "e": "A way back has an end date. After the switch, new data is only in the new system, unless you send it back to the old one as well. So agree before the switch: until when can we go back, and what do we lose?",
-    "w": [
-      "It was good enough until Monday.",
-      "",
-      "After three days, hardly.",
-      "It may be a cost, but money solves it. The orders of three days first have to be copied back, and the old system has to accept them."
-    ],
-    "s": "https://docs.aws.amazon.com/whitepapers/latest/blue-green-deployments/best-practices-for-managing-data-synchronization-and-schema-changes.html",
-    "from": [
-      "solutions-design:q38"
     ],
     "imp": {
       "solutions": "less"

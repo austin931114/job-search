@@ -92,14 +92,7 @@ window.CARD["rainfocus-client-care-analyst"] = {
    "ids": [
     "reply"
    ],
-   "why": "first response, update rhythm, case notes, shift handover."
-  },
-  {
-   "tier": "more",
-   "ids": [
-    "writing"
-   ],
-   "why": "case notes and knowledge base articles; a written exercise is plausible."
+   "why": "first response, update rhythm, case notes, shift handover; case notes and knowledge base articles; a written exercise is plausible."
   },
   {
    "tier": "more",
@@ -148,7 +141,7 @@ window.CARD["rainfocus-client-care-analyst"] = {
   {
    "tier": "more",
    "ids": [
-    "hire-fit"
+    "why"
    ],
    "why": "a step down in scope, maybe in pay."
   },
@@ -156,7 +149,6 @@ window.CARD["rainfocus-client-care-analyst"] = {
    "tier": "more",
    "ids": [
     "recruiter",
-    "why",
     "stories",
     "questions"
    ],
@@ -192,7 +184,6 @@ window.CARD["rainfocus-client-care-analyst"] = {
     "signin",
     "explain",
     "ai-tools",
-    "hire-intro",
     "hire-leaving"
    ],
    "why": "."

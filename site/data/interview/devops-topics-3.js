@@ -80,11 +80,16 @@
         ["Chance", "Passes on a second run", "Write it down as a flaky test, with an owner"]
       ] },
       breaks: [
-        "**Green build, broken tests.** `pytest | tee test.log` returns the result of `tee`, so a failed test looks like a success. Use `set -o pipefail`. In GitHub Actions, `shell: bash` turns it on. [[bash-set g-syntax]]",
-        "**Run it again until it's green.** One more run to test for chance is fine. After that you're hiding a problem."
+        "**Green build, broken tests.** `pytest | tee test.log` returns the result of `tee`, so a failed test looks like a success. Use `set -o pipefail`. In GitHub Actions, `shell: bash` turns it on. `|| true` after a test command hides a failed test too. [[bash-set g-syntax]]",
+        "**Run it again until it's green.** One more run to test for chance is fine. After that you're hiding a problem.",
+        "**Everything is green, and an older version is live.** Two runs overlapped, and the older one finished last. Use a `concurrency` group, and check that the commit is still the newest. [[g-conc]]"
       ],
       cmds: [
         { c: "gh run view RUN_ID --log-failed", m: "Only the steps that failed. [[gh-view]]" }
+      ],
+      deep: [
+        "**Three messages and what they mean.** A file from an earlier job isn't there: the next job runs on another machine, so upload it as an artifact, download it there, and use `needs`. `Resource not accessible by integration`: the run's token lacks a right, so add that one under `permissions`. `Not authorized to perform sts:AssumeRoleWithWebIdentity`: the role's trust policy names another repository, branch or environment, so compare the subject letter by letter. [[g-artifacts g-token g-oidc]]",
+        "**In CodeBuild,** the build details show which phase failed, such as DOWNLOAD_SOURCE, PRE_BUILD or BUILD. Besides packages and images, look at a secret or a parameter that got a new name, and at changes to the service role. Copy the public images you need into your own ECR repository, so that Docker Hub's pull limit (`toomanyrequests`) can't stop a build."
       ],
       q: "Nobody changed the code, but today's build fails. Where do you look?",
       a: "At everything around the code. The build also uses packages, a base image, the build machine, tokens and outside services, and any of those can move without a commit. The quickest way to find it is to put today's log next to the last good one and go down line by line until they differ. Usually that's a version number. A package got a new release last night, or the base image behind the tag was replaced. If the logs are the same up to a 401, a token ran out. If it's a timeout, I check the status page of the registry. Once I know, I do two things. I get the build working again, for example by going back to the old version. And I take away the surprise: a lock file for the packages, a digest for the base image, and a reminder before tokens run out. If I only do the first part, it happens again next month.",
@@ -164,7 +169,8 @@
         ["Job and step", "Stage and step [[j-syntax]]"],
         ["Runner, `runs-on`", "Agent with a label [[j-glossary]]"],
         ["Secret", "Credential, used with `withCredentials` [[j-creds j-file]]"],
-        ["Reusable workflow", "Shared library [[j-shared]]"]
+        ["Reusable workflow", "Shared library [[j-shared]]"],
+        ["Action, a ready-made step", "Plugin"]
       ] },
       breaks: [
         "**Builds wait and never start.** No agent with that label is online. Jenkins takes an agent offline by itself when its disk is nearly full. [[j-nodes]]",
@@ -181,7 +187,7 @@
 
     { id: "git", group: "cicd", imp: "more", title: "Git: taking a change back",
       why: "More important: three reported interviews asked about Git. Siemens (2026) asked about revert against reset, the reflog and deleting a branch, and the reports from Leidos and Palo Alto Networks (2025) name Git without details. 12% of DevOps postings name Git, and 17% name Git or version control.",
-      what: "`git revert` makes a new commit that undoes an old one, so the shared history stays as it is. `git reset` moves your branch back, so keep it for commits that nobody else has yet. [[git-revert git-reset]] A commit that seems lost can usually be found in the reflog, which records where your branch has been. [[git-reflog]]",
+      what: "Git keeps the history of your code as a chain of saved versions, called commits. A commit that seems lost can usually be found in the reflog, which records where your branch has been. [[git-reflog]]",
       short: "First I'd get production working again by deploying the last good version, which may not need Git at all. Then I'd take the change out of main with `git revert`, with `-m 1` for a merge commit. I wouldn't reset main and force a push, because my colleagues already have that commit. If the author fixes the same branch, they first have to revert my revert, because Git thinks it's already merged.",
       points: ["Get production working first, by deploying the last good version.", "Take the change out with `git revert`, which adds a new commit, so everybody's history still fits together.", "For a merge commit, add `-m 1` to say which side to keep.", "Don't reset main and force a push, because somebody's work could get lost.", "If the author fixes the same branch, they first have to revert your revert, or only the new commits come in."],
       ex: { label: "A merge conflict", code: "<<<<<<< HEAD\ntimeout=30\n=======\ntimeout=60\n>>>>>>> feature", note: "The upper part is your branch, and the lower part is the one you're merging in. Keep what's right, delete the three marker lines, then `git add` and `git commit`. [[git-conflict]]" },
@@ -189,13 +195,24 @@
         "**A forced push over a colleague's work.** Use `--force-with-lease`, which stops if the branch has moved since you looked. Better still, protect the main branch. [[git-push g-protect]]",
         "**A clean merge, and the code is broken.** One side renamed a function, and the other side still calls the old name. Git can't see that. Tests can. [[git-conflict]]",
         "**`git reset --hard`** overwrites your files. Changes that you never committed are gone. [[git-reset]]",
-        "**A committed password.** A new commit that deletes it doesn't help, because it's still in the history. Replace the password first. [[g-remove]]"
+        "**A committed password.** A new commit that deletes it doesn't help, because it's still in the history. Replace the password first. [[g-remove]]",
+        "**The code is back, but the database change is still there.** Code and data need separate undo steps."
+      ],
+      checks: [
+        "`git log --oneline -10` and `git show COMMIT` show what changed, and when. `git diff GOOD BAD -- path/` shows only the difference between the release that works and the broken one.",
+        "Is the reverted code really live? Compare the commit on the server with the one you expect."
       ],
       cmds: [
         { c: "git revert COMMIT", m: "Undoes one commit with a new one. For a merge commit, add `-m 1` to keep the main side. [[git-revert]]" },
         { c: "git merge --abort", m: "Stops a merge with conflicts and goes back to before. [[git-merge]]" },
         { c: "git bisect start", m: "Finds the commit that broke something, by cutting the list in half again and again. [[git-bisect]]" },
         { c: "git reflog", m: "Where your branch was, step by step. [[git-reflog]]" }
+      ],
+      deep: [
+        "**Undo by situation.** An edit that you haven't added yet: `git restore FILE` puts the saved version back, and your edit is gone. A local commit that nobody has seen: `git reset --soft HEAD~1` removes the commit and keeps your files. `--soft` keeps the changes staged, `--mixed`, the default, keeps them in your files, and `--hard` throws them away. [[git-reset]]",
+        "**Why both steps?** Deploying the last good version is fast, because that build already exists. Reverting the code keeps the next build from shipping the bug again.",
+        "**A commit hash** is the name of one commit, worked out from its content. `git log --oneline` shows its first characters, and they're enough for a command. `git switch --detach HASH` shows the files as they were then, and `git switch -` brings you back.",
+        "`git restore --staged FILE` takes a file out of the next commit and keeps your edit. A change that you never committed is not in the reflog, so nothing brings it back."
       ],
       q: "The last merge to main broke production. How do you take it back?",
       a: "First I get production working again, by deploying the last good version. If the old image is still there, I don't need Git for that. Then I take the change out of main with git revert. It makes a new commit that does the opposite, so everybody's history still fits together. I wouldn't reset main and force a push, because my colleagues already have that commit, and somebody's work could get lost. If it was a merge commit, revert has to know which side to keep, so I add dash m 1. There's one catch. Git now thinks that this branch is already merged. If the author fixes the bug on the same branch and merges it again, only the new commits come in. So they first have to revert my revert. I'd tell them that in the ticket. And then I'd ask why the checks let it through, and add the test that would have stopped it.",
@@ -212,7 +229,7 @@
       breaks: [
         "**`Error acquiring the state lock`.** Read to the end. With a Lock Info part, someone holds it, or a dead run left it. With \"access denied\", the role may not write the lock file, and unlocking doesn't help. [[t-src-lock t-src-s3]]",
         "**The plan wants to create everything.** Terraform opened an empty state: wrong folder, wrong workspace, wrong key. Don't apply. [[t-purpose t-ws]]",
-        "**Passwords in plain text.** `sensitive = true` only hides them on the screen. They're still in the state file. [[t-sens]]"
+        "**Passwords in plain text.** `sensitive = true` only hides them on the screen. They're still in the state file, and `terraform output -json` and `-raw` show them. [[t-sens]]"
       ],
       cmds: [
         { c: "terraform state list", m: "What Terraform thinks it owns. [[t-statecmd]]" },
@@ -274,7 +291,12 @@
       next: [
         { q: "Somebody opened a port by hand during an incident. What happens at the next apply?", a: "If the rules are written inside the security group, the next apply closes it, because it was never in the code. If each rule is a resource of its own, Terraform doesn't see the extra one, and the port stays open. [[t-drift tf-sg]]" },
         { q: "How do you bring a server that was made by hand under Terraform?", a: "With an `import` block, and then a plan. The apply that imports also makes every other change in the plan, so go on only when you expect every one of them. [[t-import t-stimport]]" },
-        { q: "How would a nightly job notice drift?", a: "`terraform plan -detailed-exitcode` returns 0 for no changes, 1 for an error and 2 for changes. A server that Terraform doesn't know about never shows up there. [[t-plan t-purpose]]" }
+        { q: "How would a nightly job notice drift?", a: "`terraform plan -detailed-exitcode` returns 0 for no changes, 1 for an error and 2 for changes. A server that Terraform doesn't know about never shows up there. [[t-plan t-purpose]]" },
+        { q: "What is configuration drift, and how do you deal with it?", a: "The real resource no longer matches its code, usually because someone changed it in the console during an incident. I find it with `terraform plan -refresh-only`, or with drift detection in CloudFormation. Then I decide which side is right. A change that was wanted goes into the code, and a normal `terraform apply` undoes the rest. In CloudFormation, deploying the same template again changes nothing, because a normal change set compares templates and not the real resources, so I use a drift-aware change set or change the resource back by hand. To prevent it, changes go through the pipeline, and most people can only read in the console. [[t-drift]]" }
+      ],
+      deep: [
+        "**Two sides keep changing it back.** Every apply removes a security group rule, and the operations team adds it again by hand. CloudTrail shows who adds it (`AuthorizeSecurityGroupIngress`). Ask why they need it, and then put the rule into the code or stop the change by hand.",
+        "**Immutable infrastructure** prevents drift on servers: you replace them with new ones built from a known image, and never change them in place."
       ],
       basis: "know", s: "t-life t-drift" },
 
@@ -300,7 +322,7 @@
       ],
       q: "What's the difference between a failed Terraform apply and a failed CloudFormation update?",
       a: "Terraform stops and keeps what worked. CloudFormation goes back to the last version that worked. So after a failed apply, the environment is half done, and the next step is mine: fix the cause, plan again, apply. After a failed stack update, the environment is usually back where it was, and my work is to find out why, in the stack's events. Each one gets stuck in its own way. With Terraform, it's often a lock that was left behind, or something that exists but isn't in the state. With CloudFormation, it's the case where the way back fails too, often because someone changed or deleted a part by hand. Then I fix that part and let the rollback continue. Neither of them brings back rows in a table. To be open about it, I used Terraform on Azure at Volvo Cars, and I know CloudFormation from its documentation, so I'd say so if you asked for a detail I haven't seen.",
-      basis: "bridge", s: "a-fail t-applytut a-cont" },
+      basis: "know", s: "a-fail t-applytut a-cont" },
 
     { id: "ansible", group: "iac", imp: "more", title: "Ansible: setting up servers",
       terms: ["ansible", "configuration-management", "idempotent"],
@@ -319,7 +341,7 @@
       ],
       q: "Where would you stop using Terraform and start using Ansible?",
       a: "Terraform makes the machine, and Ansible sets it up. That's the short answer. If you'd like more: Terraform is good at things you create and delete, such as networks, servers and databases, and it keeps a record of them. Ansible is good at what's inside a server, such as packages, files and services. It has no record like that. It looks at the server and changes only what's different. With containers, there's less for Ansible to do, because the setup is already in the image. It still helps with older servers, with network devices, and with machines that you can't simply replace. I haven't used Ansible at work, so I know it from its documentation. The part that carries over is the habit. I'd run it in check mode on one server first, read the differences, and only then run it on all of them.",
-      basis: "bridge", s: "an-intro an-play an-check" },
+      basis: "know", s: "an-intro an-play an-check" },
 
     // ---------------------------------------------------------------- Azure and Windows (added 2026-12-23)
     { id: "azure", group: "cloud", imp: "more", title: "Azure for a DevOps or platform job: AKS, Pipelines and Bicep",

@@ -578,7 +578,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "s": "https://spark.apache.org/docs/latest/configuration.html#application-properties",
     "from": [
-      "support-interview:spk-17"
+      "support-interview:spk-17",
+      "aws-support-prep:bd-04"
     ]
   },
   {

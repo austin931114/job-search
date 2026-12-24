@@ -180,7 +180,7 @@ window.CARD["navy-federal-technology-product-analyst"] = {
   {
    "tier": "more",
    "ids": [
-    "hire-intro"
+    "recruiter"
    ],
    "why": "the guide asks for an elevator pitch about you, your goals and how you will contribute."
   },
@@ -223,8 +223,7 @@ window.CARD["navy-federal-technology-product-analyst"] = {
    "tier": "less",
    "ids": [
     "reconcile",
-    "db-choose",
-    "aidata"
+    "db-choose"
    ],
    "why": "."
   },
@@ -246,7 +245,7 @@ window.CARD["navy-federal-technology-product-analyst"] = {
   {
    "tier": "less",
    "ids": [
-    "hire-fit"
+    "why"
    ],
    "why": "the product analyst title is new to you; show the requirements half from your product owner work."
   },
@@ -267,7 +266,7 @@ window.CARD["navy-federal-technology-product-analyst"] = {
   {
    "tier": "less",
    "ids": [
-    "hire-follow"
+    "questions"
    ],
    "why": "the guide asks for a thank-you email to the recruiter the next day."
   },

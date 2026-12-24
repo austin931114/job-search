@@ -1,250 +1,2751 @@
 {
  "bank": "data-sql-eng",
  "rows": [
-  {"id":"SQL-001","ref":"coding#reconcile","jobs":["analytics-eng"],"kind":"tech","words":"Two tables hold mobile and desktop logins. What share of users used only one, or both?","src":["PracHub, BI engineer, 2025","https://prachub.com/interview-experiences/amazon-business-intelligence-engineer-final-round-interview-experience-sql-analytics-case-studies-and-two-straight-rounds-of-behavioral-questions"],"year":2025},
-  {"id":"SQL-002","ref":"coding#dates","jobs":["analytics-eng"],"kind":"tech","words":"Here are clock-in and clock-out rows. How many hours did each employee work each day?","src":["PracHub, BI engineer, 2025","https://prachub.com/interview-experiences/amazon-business-intelligence-engineer-final-round-interview-experience-sql-analytics-case-studies-and-two-straight-rounds-of-behavioral-questions"],"year":2025},
-  {"id":"SQL-003","ref":"coding#fanout","jobs":["analytics-eng"],"kind":"tech","words":"Join these two tables. Is one key column enough, or do you need two?","src":["PracHub, BI engineer, 2026","https://prachub.com/interview-experiences/amazon-business-intelligence-engineer-interview-experience-deep-leadership-follow-ups-sql-and-data-visualization"],"year":2026},
-  {"id":"SQL-004","ref":"coding#fanout","jobs":["analytics-eng"],"kind":"tech","words":"Could you move this WHERE condition into the ON clause? Would the result change?","src":["PracHub, BI engineer, 2026","https://prachub.com/interview-experiences/amazon-business-intelligence-engineer-interview-experience-deep-leadership-follow-ups-sql-and-data-visualization"],"year":2026},
-  {"id":"SQL-005","ref":"coding#nth","jobs":["analytics-eng"],"kind":"tech","words":"Solve this with a window function. Is there another way to write it?","src":["PracHub, BI engineer, 2026","https://prachub.com/interview-experiences/amazon-business-intelligence-engineer-interview-experience-deep-leadership-follow-ups-sql-and-data-visualization"],"year":2026},
-  {"id":"SQL-006","ref":"coding#having","jobs":["analytics-eng"],"kind":"tech","words":"Which departments have over half their staff above target, but slower sales growth than the company?","src":["PracHub, BI engineer, 2026","https://prachub.com/interview-experiences/amazon-business-intelligence-engineer-interview-experience-sql-interrupted-and-a-shortened-phone-screen"],"year":2026},
-  {"id":"SQL-007","ref":"coding#fanout","jobs":["analytics-eng"],"kind":"tech","words":"Keys repeat and some are NULL. How many rows does each join type return?","src":["Personal blog, BI engineer, 2026",""],"year":2026},
-  {"id":"SQL-008","ref":"coding#nth","jobs":["analytics-eng"],"kind":"tech","words":"Who were the top three customers by spend in this region over the last six months?","src":["Personal blog, BI engineer, 2026",""],"year":2026},
-  {"id":"SQL-009","ref":"db#grouping","jobs":["analytics-eng"],"kind":"tech","words":"Delete the duplicate transactions, and keep the one with the lowest id.","src":["Personal blog, BI engineer, 2026",""],"year":2026},
-  {"id":"SQL-010","ref":"coding#nth","jobs":["analytics-eng"],"kind":"tech","words":"Find the third highest salary in this table.","src":["Personal blog, BI engineer, 2026",""],"year":2026},
-  {"id":"SQL-011","ref":"db#window","jobs":["analytics-eng"],"kind":"tech","words":"Show the sales growth from month to month, as a percentage.","src":["Personal blog, BI engineer, 2026",""],"year":2026},
-  {"id":"SQL-012","ref":"coding#selfjoin","jobs":["analytics-eng"],"kind":"tech","words":"List every employee next to the name of their manager, from one table.","src":["Personal blog, BI engineer, 2026",""],"year":2026},
-  {"id":"SQL-013","ref":"coding#history","jobs":["analytics-eng"],"kind":"tech","words":"Flag each sale priced below the average of that product's three sales before it.","src":["Personal blog, BI engineer, 2026",""],"year":2026},
-  {"id":"SQL-014","ref":"dai-sql","jobs":["analytics-eng"],"kind":"tech","words":"Write a few queries that use RANK, joins and UNION.","src":["Glassdoor, BI engineer, 2025","https://static.glassdoor.nl/Interview/Amazon-Interview-E6036-RVW99103231.htm"],"year":2025},
-  {"id":"SQL-015","ref":"coding#islands","jobs":["data-eng"],"kind":"tech","words":"Find the users who logged in on several days in a row.","src":["LeetCode Discuss, data engineer, 2026","https://leetcode.com/discuss/post/8401103/amazon-data-engineer-interview-experienc-ubdx/"],"year":2026},
-  {"id":"SQL-016","ref":"coding#speed","jobs":["data-eng"],"kind":"tech","words":"When do you use GROUP BY and when a window function? How do you speed up a query?","src":["LeetCode Discuss, data engineer, 2026","https://leetcode.com/discuss/post/8401103/amazon-data-engineer-interview-experienc-ubdx/"],"year":2026},
-  {"id":"SQL-017","ref":"db#joins","jobs":["data-eng"],"kind":"test","words":"Keep only the rows that have a match in a second table.","src":["PracHub, data engineer, 2026","https://prachub.com/interview-experiences/amazon-data-engineer-interview-on-sql-scenarios-and-a-leadership-principles-panel-101"],"year":2026},
-  {"id":"SQL-018","ref":"dataeng#sfchange","jobs":["data-eng"],"kind":"test","words":"Some roles have too many database rights. Take the extra rights away.","src":["PracHub, data engineer, 2026","https://prachub.com/interview-experiences/amazon-data-engineer-interview-on-sql-scenarios-and-a-leadership-principles-panel-101"],"year":2026},
-  {"id":"SQL-019","ref":"coding#having","jobs":["data-eng"],"kind":"test","words":"From yes-or-no flags for each user, work out the share that did something.","src":["PracHub, data engineer, 2026","https://prachub.com/interview-experiences/amazon-data-engineer-interview-on-sql-scenarios-and-a-leadership-principles-panel-101"],"year":2026},
-  {"id":"SQL-020","ref":"dataeng#sqlmodel","jobs":["analytics-eng"],"kind":"tech","words":"Why did you use a window function here and not a self join?","src":["LeetCode Discuss, BI engineer intern, 2026","https://leetcode.com/discuss/post/8428219/amazon-bie-intern-interview-experience-b-4oi9/"],"year":2026},
-  {"id":"SQL-021","ref":"db#joins","jobs":["data-eng"],"kind":"tech","words":"For each user, count the books that were not returned by the due date.","src":["aced.io, data engineer","https://www.aced.io/guides/meta-data-engineer-interview"],"year":0},
-  {"id":"SQL-022","ref":"bi#sql","jobs":["data-eng"],"kind":"tech","words":"How many users borrowed a book from this category, by age?","src":["aced.io, data engineer","https://www.aced.io/guides/meta-data-engineer-interview"],"year":0},
-  {"id":"SQL-023","ref":"coding#selfjoin","jobs":["data-eng"],"kind":"tech","words":"How many people borrowed a book on a day when somebody else returned one?","src":["aced.io, data engineer","https://www.aced.io/guides/meta-data-engineer-interview"],"year":0},
-  {"id":"SQL-024","ref":"bi#sql","jobs":["data-eng"],"kind":"tech","words":"How many orders are in this table, and from how many different customers?","src":["aced.io, data engineer","https://www.aced.io/guides/meta-data-engineer-interview"],"year":0},
-  {"id":"SQL-025","ref":"coding#having","jobs":["data-eng"],"kind":"tech","words":"Which users called at least three different people in the past week?","src":["aced.io, data engineer","https://www.aced.io/guides/meta-data-engineer-interview"],"year":0},
-  {"id":"SQL-026","ref":"coding#speed","jobs":["data-eng"],"kind":"tech","words":"When would you use UNION ALL in place of UNION, and is it faster?","src":["Prepfully, data engineer","https://prepfully.com/interview-guides/facebook-data-engineer"],"year":0},
-  {"id":"SQL-027","ref":"coding#nth","jobs":["data-eng"],"kind":"tech","words":"Which five products sold the most?","src":["Prepfully, data engineer","https://prepfully.com/interview-guides/facebook-data-engineer"],"year":0},
-  {"id":"SQL-028","ref":"coding#dates","jobs":["data-eng"],"kind":"tech","words":"What share of the month's sales fell on its first and last working day?","src":["Prepfully, data engineer","https://prepfully.com/interview-guides/facebook-data-engineer"],"year":0},
-  {"id":"SQL-029","ref":"coding#nth","jobs":["data-eng"],"kind":"tech","words":"Which three books were borrowed for the longest total time?","src":["PracHub, data engineer, 2025","https://prachub.com/coding-questions/find-top-3-books-by-total-borrowed-time"],"year":2025},
-  {"id":"SQL-030","ref":"db#joins","jobs":["data-eng"],"kind":"tech","words":"How many library books are out on loan right now?","src":["PracHub, data engineer, 2025","https://prachub.com/positions/data-engineer/categories/data-manipulation-sql-python?page=2"],"year":2025},
-  {"id":"SQL-031","ref":"coding#having","jobs":["data-eng"],"kind":"tech","words":"In one row, count the good copies still out, and the share that were renewed.","src":["PracHub, data engineer, 2025","https://prachub.com/positions/data-engineer/categories/data-manipulation-sql-python?page=3"],"year":2025},
-  {"id":"SQL-032","ref":"bi#sql","jobs":["data-eng"],"kind":"tech","words":"For each day, count the finished shared rides and show how full the seats were.","src":["PracHub, data engineer, 2025","https://prachub.com/positions/data-engineer/categories/data-manipulation-sql-python?page=2"],"year":2025},
-  {"id":"SQL-033","ref":"coding#dates","jobs":["data-eng"],"kind":"tech","words":"Count daily, weekly and monthly active users, and show how many come back.","src":["PracHub, data engineer, 2025","https://prachub.com/positions/data-engineer/categories/data-manipulation-sql-python?page=2"],"year":2025},
-  {"id":"SQL-034","ref":"db#window","jobs":["data-eng"],"kind":"tech","words":"Total the watch time, then show how it adds up over time.","src":["PracHub, data engineer, 2025","https://prachub.com/positions/data-engineer/categories/data-manipulation-sql-python?page=2"],"year":2025},
-  {"id":"SQL-035","ref":"coding#speed","jobs":["data-eng"],"kind":"tech","words":"This query reads the same big table many times. Rewrite it to read it less.","src":["PracHub, data engineer, 2025","https://prachub.com/positions/data-engineer/categories/data-manipulation-sql-python?page=2"],"year":2025},
-  {"id":"SQL-036","ref":"coding#islands","jobs":["data-eng"],"kind":"tech","words":"Which customer had the most rentals over full weeks in a row?","src":["PracHub, data engineer, 2025","https://prachub.com/positions/data-engineer/categories/data-manipulation-sql-python?page=2"],"year":2025},
-  {"id":"SQL-037","ref":"coding#reconcile","jobs":["data-eng"],"kind":"tech","words":"Check a daily table against a running-total table with a full outer join.","src":["PracHub, data engineer, 2025","https://prachub.com/positions/data-engineer/categories/data-manipulation-sql-python?page=2"],"year":2025},
-  {"id":"SQL-038","ref":"coding#latest","jobs":["data-eng"],"kind":"tech","words":"From a log of follows and unfollows, how many follows are active now?","src":["PracHub, data engineer, 2025","https://prachub.com/positions/data-engineer/categories/data-manipulation-sql-python?page=3"],"year":2025},
-  {"id":"SQL-039","ref":"coding#having","jobs":["data-eng"],"kind":"tech","words":"Which values belong to this user and to nobody else?","src":["PracHub, data engineer, 2026","https://prachub.com/coding-questions/find-values-owned-only-by-the-selected-user"],"year":2026},
-  {"id":"SQL-040","ref":"coding#history","jobs":["data-eng"],"kind":"tech","words":"Which departments have the most products selling at twice their usual daily revenue today?","src":["PracHub, senior data engineer, 2026","https://prachub.com/interview-experiences/meta-senior-data-engineer-interview-experience-all-new-questions-again-this-time-on-a-grocery-app-at-ic6"],"year":2026},
-  {"id":"SQL-041","ref":"coding#dates","jobs":["analytics-eng"],"kind":"tech","words":"Count the active ads for each day, for one status only.","src":["PracHub, analytics engineer, 2026","https://prachub.com/positions/analytics-engineer/categories/data-manipulation-sql-python"],"year":2026},
-  {"id":"SQL-042","ref":"coding#having","jobs":["data-eng"],"kind":"tech","words":"Which customers have used all three payment types?","src":["Interview Query, data engineer, 2026","https://www.interviewquery.com/guides/meta-data-engineer/experiences/29997"],"year":2026},
-  {"id":"SQL-043","ref":"coding#islands","jobs":["data-eng"],"kind":"tech","words":"Group each user's events into sessions.","src":["Interview Query, data engineer, 2026","https://www.interviewquery.com/guides/meta-data-engineer/experiences/40527"],"year":2026},
-  {"id":"SQL-044","ref":"bi#live","jobs":["data-eng"],"kind":"tech","words":"Here are five tables and a question. Talk me through your query as the rules change.","src":["Interview Query, data engineer, 2026","https://www.interviewquery.com/guides/meta-data-engineer"],"year":2026},
-  {"id":"SQL-045","ref":"coding#history","jobs":["data-eng"],"kind":"tech","words":"Find the returns of books that were not checked out at the time.","src":["Glassdoor, data engineer, 2025","https://static-pc.glassdoor.de/Interview/Meta-Data-Engineer-Interview-Questions-EI_IE40772.0,4_KO5,18_IP17.htm"],"year":2025},
-  {"id":"SQL-046","ref":"coding#nth","jobs":["data-eng"],"kind":"tech","words":"Give me the top N. What do you do when two rows tie?","src":["PracHub, data engineer, 2026","https://prachub.com/interview-experiences/airbnb-data-engineer-interview-experience-four-round-onsite-then-a-recruiter-who-ghosted-me"],"year":2026},
-  {"id":"SQL-047","ref":"dataeng#sqlmodel","jobs":["data-eng"],"kind":"tech","words":"How long did each user stay on a page, judged by their next event?","src":["PracHub, data engineer, 2026","https://prachub.com/interview-experiences/airbnb-data-engineer-interview-experience-four-round-onsite-then-a-recruiter-who-ghosted-me"],"year":2026},
-  {"id":"SQL-048","ref":"coding#islands","jobs":["data-eng"],"kind":"tech","words":"Which users had impressions on seven days in a row?","src":["PracHub, data engineer, 2026","https://prachub.com/interview-experiences/airbnb-data-engineer-interview-experience-four-round-onsite-then-a-recruiter-who-ghosted-me"],"year":2026},
-  {"id":"SQL-049","ref":"dataeng#cumulative","jobs":["data-eng"],"kind":"tech","words":"How would you make the tables and queries behind your running booking totals faster?","src":["PracHub, data engineer, 2026","https://prachub.com/interview-experiences/airbnb-data-engineer-interview-experience-four-round-onsite-then-a-recruiter-who-ghosted-me"],"year":2026},
-  {"id":"SQL-050","ref":"db#joins","jobs":["data-eng"],"kind":"tech","words":"Join customers to their transactions and answer a few questions about them.","src":["PracHub, data engineer, 2025","https://prachub.com/positions/data-engineer/categories/data-manipulation-sql-python?page=2"],"year":2025},
-  {"id":"SQL-051","ref":"coding#debug","jobs":["data-eng"],"kind":"tech","words":"This Hive query for daily active users is wrong. Find the problems and fix them.","src":["PracHub, data engineer, 2025","https://prachub.com/positions/data-engineer/categories/data-manipulation-sql-python?page=2"],"year":2025},
-  {"id":"SQL-052","ref":"coding#fanout","jobs":["data-eng"],"kind":"tech","words":"Here is a query on two tables. Which rows and columns will it return?","src":["PracHub, data engineer, 2025","https://prachub.com/positions/data-engineer/categories/data-manipulation-sql-python?page=2"],"year":2025},
-  {"id":"SQL-053","ref":"coding#debug","jobs":["data-eng"],"kind":"tech","words":"This Hive INSERT from a SELECT fails. Why, and how do you fix it?","src":["PracHub, data engineer, 2025","https://prachub.com/positions/data-engineer/categories/data-manipulation-sql-python?page=2"],"year":2025},
-  {"id":"SQL-054","ref":"coding#strings","jobs":["data-eng"],"kind":"tech","words":"Pull the parts you need out of the full web addresses in this column.","src":["PracHub, data engineer, 2025","https://prachub.com/positions/data-engineer/categories/data-manipulation-sql-python?page=3"],"year":2025},
-  {"id":"SQL-055","ref":"coding#strings","jobs":["data-eng"],"kind":"tech","words":"Split these key and value strings into columns, then total them.","src":["PracHub, data engineer, 2025","https://prachub.com/positions/data-engineer/categories/data-manipulation-sql-python?page=3"],"year":2025},
-  {"id":"SQL-056","ref":"bi#scd","jobs":["data-eng"],"kind":"tech","words":"Model class sales for several venues, and keep the history of who managed each venue.","src":["PracHub, data engineer, 2026","https://prachub.com/positions/data-engineer/categories/data-manipulation-sql-python?page=2"],"year":2026},
-  {"id":"SQL-057","ref":"coding#islands","jobs":["data-eng"],"kind":"tech","words":"These driving times overlap. What is the total time on the road, counted once?","src":["PracHub, data engineer, 2025","https://prachub.com/positions/data-engineer/categories/data-manipulation-sql-python?page=2"],"year":2025},
-  {"id":"SQL-058","ref":"coding#nth","jobs":["data-eng"],"kind":"tech","words":"Which projects have the most employees? Show every project that ties.","src":["PracHub, data engineer, 2026","https://prachub.com/positions/data-engineer/categories/data-manipulation-sql-python?page=2"],"year":2026},
-  {"id":"SQL-059","ref":"dai-sql","jobs":["data-eng"],"kind":"tech","words":"Explain UNION and UNION ALL, an anti-join, and the top rows in each group.","src":["PracHub, data engineer, 2026","https://prachub.com/interview-questions/answer-sql-and-data-warehouse-fundamentals-for-a-data-engineering-interview"],"year":2026},
-  {"id":"SQL-060","ref":"coding#reconcile","jobs":["data-eng"],"kind":"tech","words":"Records in two systems do not match. How do you work out why and fix it?","src":["Interview Query, data engineer, 2026","https://www.interviewquery.com/guides/stripe-data-engineer"],"year":2026},
-  {"id":"SQL-061","ref":"coding#dates","jobs":["data-eng"],"kind":"tech","words":"Show a three-day moving average of deposits for each day.","src":["Interview Query, data engineer","https://www.interviewquery.com/guides/stripe-data-engineer"],"year":0},
-  {"id":"SQL-062","ref":"coding#reconcile","jobs":["data-eng"],"kind":"tech","words":"Both of these money tables hold duplicate rows. How do you reconcile them?","src":["Interview Query, senior data engineer, 2026","https://www.interviewquery.com/guides/coinbase-data-engineer"],"year":2026},
-  {"id":"SQL-063","ref":"db#grouping","jobs":["data-eng"],"kind":"tech","words":"Show me the duplicate rows in this table.","src":["Interview Query, data engineer","https://www.interviewquery.com/guides/coinbase-data-engineer"],"year":0},
-  {"id":"SQL-064","ref":"coding#speed","jobs":["data-eng"],"kind":"tech","words":"Find the average salary in each department. How would you make the query faster?","src":["Interview Query, data engineer, 2026","https://www.interviewquery.com/guides/comcast-data-engineer"],"year":2026},
-  {"id":"SQL-065","ref":"dataeng#cumulative","jobs":["data-eng"],"kind":"tech","words":"Add today's data to a cumulative history table without rereading all of it.","src":["Glassdoor, data engineer, 2025","https://www.glassdoor.com/Interview/Snowflake-Interview-E928471-RVW95854409.htm"],"year":2025},
-  {"id":"SQL-066","ref":"coding#nth","jobs":["data-eng"],"kind":"tech","words":"Find the second highest salary.","src":["LeetCode Discuss, big data engineer, 2025","https://leetcode.com/discuss/post/7104374/big-data-engineer-interview-at-visa-by-a-p2p6/"],"year":2025},
-  {"id":"SQL-067","ref":"coding#selfjoin","jobs":["data-eng"],"kind":"tech","words":"Show each employee with their manager, using one table.","src":["LeetCode Discuss, big data engineer, 2025","https://leetcode.com/discuss/post/7104374/big-data-engineer-interview-at-visa-by-a-p2p6/"],"year":2025},
-  {"id":"SQL-068","ref":"db#joins","jobs":["data-eng"],"kind":"tech","words":"Which rows of table B are also in table A? Do not use a join.","src":["LeetCode Discuss, big data engineer, 2025","https://leetcode.com/discuss/post/7104374/big-data-engineer-interview-at-visa-by-a-p2p6/"],"year":2025},
-  {"id":"SQL-069","ref":"db#joins","jobs":["data-eng"],"kind":"tech","words":"Which employees have never worked on a project of the Marketing department?","src":["LeetCode Discuss, big data engineer, 2025","https://leetcode.com/discuss/post/7104374/big-data-engineer-interview-at-visa-by-a-p2p6/"],"year":2025},
-  {"id":"SQL-070","ref":"coding#speed","jobs":["data-eng"],"kind":"tech","words":"In one query, add up the even numbers and the odd numbers in a column.","src":["LeetCode Discuss, big data engineer, 2025","https://leetcode.com/discuss/post/7104374/big-data-engineer-interview-at-visa-by-a-p2p6/"],"year":2025},
-  {"id":"SQL-071","ref":"coding#speed","jobs":["data-eng"],"kind":"tech","words":"Explain subqueries, CTEs and correlated subqueries, what an index does, and DELETE, TRUNCATE and DROP.","src":["LeetCode Discuss, big data engineer, 2025","https://leetcode.com/discuss/post/7104374/big-data-engineer-interview-at-visa-by-a-p2p6/"],"year":2025},
-  {"id":"SQL-072","ref":"oa#exactsql","jobs":["data-analyst"],"kind":"test","words":"Filter, group and sort with one subquery or a temporary table.","src":["PracHub, senior data analyst, 2025","https://prachub.com/interview-experiences/capital-one-senior-data-analyst-interview-experience-a-70-minute-15-question-oa-with-excel-sql-and-stats"],"year":2025},
-  {"id":"SQL-073","ref":"coding#state","jobs":["data-analyst"],"kind":"test","words":"Handle requests one by one, where each result depends on the ones before.","src":["Interview Query, data analyst, 2026","https://www.interviewquery.com/guides/capital-one-data-analyst"],"year":2026},
-  {"id":"SQL-074","ref":"coding#nth","jobs":["data-analyst"],"kind":"tech","words":"What was the best-selling category in each region in one month?","src":["PracHub, data analyst, 2025","https://prachub.com/coding-questions/find-top-category-per-region-in-aug-2025"],"year":2025},
-  {"id":"SQL-075","ref":"coding#having","jobs":["data-analyst"],"kind":"tech","words":"Within the well-rated categories, what are the lowest prices?","src":["PracHub, data analyst, 2026","https://prachub.com/coding-questions/find-lowest-prices-for-highly-rated-categories"],"year":2026},
-  {"id":"SQL-076","ref":"db#joins","jobs":["data-analyst"],"kind":"tech","words":"Which neighborhoods have no users at all?","src":["Interview Query, data analyst","https://www.interviewquery.com/guides/capital-one-data-analyst"],"year":0},
-  {"id":"SQL-077","ref":"coding#dates","jobs":["data-analyst"],"kind":"tech","words":"Report bookings by month, with distinct customers and a running count, and include empty months.","src":["PracHub, data analyst, 2026","https://prachub.com/coding-questions/build-a-gap-free-monthly-booking-summary"],"year":2026},
-  {"id":"SQL-078","ref":"coding#latest","jobs":["data-analyst"],"kind":"tech","words":"Find the last month with payroll bookings, then total them by country.","src":["PracHub, data analyst, 2026","https://prachub.com/coding-questions/find-payroll-bookings-in-the-latest-active-month-by-country"],"year":2026},
-  {"id":"SQL-079","ref":"dai-sql","jobs":["data-analyst"],"kind":"tech","words":"Explain the join types and the order a query runs in. Then measure a coupon campaign.","src":["PracHub, data analyst, 2026","https://prachub.com/coding-questions/explain-joins-and-write-coupon-sql"],"year":2026},
-  {"id":"SQL-080","ref":"coding#debug","jobs":["data-analyst"],"kind":"tech","words":"This query returns far fewer rows than it should. Find the bug and explain it.","src":["PracHub, business analyst, 2025","https://prachub.com/interview-experiences/home-depot-business-analyst-interview-experience-manager-merged-two-rounds-into-one"],"year":2025},
-  {"id":"SQL-081","ref":"gdb-tte","jobs":["data-analyst"],"kind":"tech","words":"What share of users never booked again after their first cancellation?","src":["PracHub, data analyst, 2025","https://prachub.com/coding-questions/compute-percent-of-first-cancel-users-who-never-return"],"year":2025},
-  {"id":"SQL-082","ref":"coding#speed","jobs":["data-analyst"],"kind":"tech","words":"From one table of page views, write several engagement summaries.","src":["PracHub, data analyst, 2026","https://prachub.com/coding-questions/write-sql-for-content-view-analytics"],"year":2026},
-  {"id":"SQL-083","ref":"bi#sql","jobs":["data-analyst"],"kind":"tech","words":"Which five vehicle models are the most efficient? Some values are missing.","src":["PracHub, data analyst, 2026","https://prachub.com/coding-questions/top-5-most-efficient-vehicle-models"],"year":2026},
-  {"id":"SQL-084","ref":"coding#latest","jobs":["data-analyst"],"kind":"tech","words":"Find each customer's most recent loan.","src":["PracHub, product analyst, 2026","https://prachub.com/sql-interview-questions"],"year":2026},
-  {"id":"SQL-085","ref":"coding#having","jobs":["data-analyst"],"kind":"tech","words":"What share of loans missed the first payment, by loan size?","src":["PracHub, product analyst, 2026","https://prachub.com/sql-interview-questions"],"year":2026},
-  {"id":"SQL-086","ref":"db#window","jobs":["data-analyst"],"kind":"tech","words":"For each loan and date, what percentage has been paid off so far?","src":["PracHub, product analyst, 2026","https://prachub.com/sql-interview-questions"],"year":2026},
-  {"id":"SQL-087","ref":"coding#dates","jobs":["analytics-eng"],"kind":"tech","words":"Count the daily active users of an app from its users and events tables.","src":["PracHub, analytics engineer, 2025","https://prachub.com/positions/analytics-engineer/categories/data-manipulation-sql-python"],"year":2025},
-  {"id":"DE-001","ref":"bi#case","jobs":["data-eng"],"kind":"tech","words":"A number on the dashboard of a photo app dropped. How do you find out why?","src":["aced.io, data engineer, 2025","https://www.aced.io/experiences/meta-facebook-data-engineer-interview-6679f7"],"year":2025},
-  {"id":"DE-002","ref":"dataeng#method","jobs":["data-eng"],"kind":"tech","words":"Now design the data model for the product we just talked about.","src":["aced.io, data engineer, 2025","https://www.aced.io/experiences/meta-facebook-data-engineer-interview-6679f7"],"year":2025},
-  {"id":"DE-003","ref":"dataeng#lakehouse","jobs":["data-eng"],"kind":"tech","words":"Design bronze, silver and gold layers for retail data.","src":["aced.io, staff data engineer, 2026","https://www.aced.io/guides/amazon-data-engineer-interview/experiences"],"year":2026},
-  {"id":"DE-004","ref":"dataeng#cumulative","jobs":["data-eng"],"kind":"tech","words":"How do you keep a history table of total sales up to date each day?","src":["DataDriven, data engineer, 2025","https://datadriven.io/companies/snowflake/interview"],"year":2025},
-  {"id":"DE-005","ref":"dataeng#sfchange","jobs":["data-eng"],"kind":"tech","words":"Design a Snowflake pipeline that joins live store sales with years of history.","src":["DataDriven, data engineer, 2024","https://datadriven.io/companies/snowflake/interview"],"year":2024},
-  {"id":"DE-006","ref":"dataeng#snowflake","jobs":["data-eng"],"kind":"tech","words":"Our data went from 10 GB to 2 TB, and queries got slow. What do you check?","src":["DataDriven, data engineer, 2024","https://datadriven.io/companies/snowflake/interview"],"year":2024},
-  {"id":"DE-007","ref":"dataeng#lakehouse","jobs":["data-eng"],"kind":"tech","words":"What is the difference between a lakehouse and a warehouse, and when do you pick each?","src":["aced.io, data engineer","https://www.aced.io/blog/top-data-engineering-interview-questions"],"year":0},
-  {"id":"DE-008","ref":"dataeng#docs","jobs":["data-eng"],"kind":"tech","words":"Design a pipeline that takes in documents and makes them usable.","src":["aced.io, data engineer","https://www.aced.io/blog/top-data-engineering-interview-questions"],"year":0},
-  {"id":"DE-009","ref":"dataeng#fitness","jobs":["data-eng"],"kind":"tech","words":"Design the database for a fitness app.","src":["aced.io, data engineer","https://www.aced.io/blog/top-data-engineering-interview-questions"],"year":0},
-  {"id":"DE-010","ref":"dataeng#lakehouse","jobs":["data-eng"],"kind":"tech","words":"Explain the medallion architecture.","src":["aced.io, data engineer","https://www.aced.io/blog/top-data-engineering-interview-questions"],"year":0},
-  {"id":"DE-011","ref":"dataeng#lakehouse","jobs":["data-eng"],"kind":"tech","words":"What is Delta Lake?","src":["aced.io, data engineer","https://www.aced.io/blog/top-data-engineering-interview-questions"],"year":0},
-  {"id":"DE-012","ref":"dataeng#airflow","jobs":["data-eng"],"kind":"tech","words":"One nightly job must wait for another. How do you set that up?","src":["aced.io, data engineer","https://www.aced.io/blog/top-data-engineering-interview-questions"],"year":0},
-  {"id":"DE-013","ref":"dataeng#flaky","jobs":["data-eng"],"kind":"tech","words":"A nightly job fails about one time in ten. What do you do?","src":["aced.io, data engineer","https://www.aced.io/blog/top-data-engineering-interview-questions"],"year":0},
-  {"id":"DE-014","ref":"dataeng#spark","jobs":["data-eng"],"kind":"tech","words":"When would you still choose Hadoop over Spark?","src":["aced.io, data engineer","https://www.aced.io/blog/top-data-engineering-interview-questions"],"year":0},
-  {"id":"DE-015","ref":"sup-ch-dw","jobs":["data-eng"],"kind":"tech","words":"What is the difference between OLTP and OLAP?","src":["aced.io, data engineer","https://www.aced.io/blog/top-data-engineering-interview-questions"],"year":0},
-  {"id":"DE-016","ref":"dataeng#supply","jobs":["data-eng"],"kind":"tech","words":"How would you model a product's journey from supplier to warehouse to buyer?","src":["DataDriven, data engineer, 2025","https://datadriven.io/companies/amazon/interview"],"year":2025},
-  {"id":"DE-017","ref":"dataeng#scd2","jobs":["data-eng"],"kind":"tech","words":"Build a customer table that keeps the history of address and membership changes.","src":["DataDriven, data engineer, 2025","https://datadriven.io/companies/amazon/interview"],"year":2025},
-  {"id":"DE-018","ref":"dataeng#answer","jobs":["data-eng"],"kind":"tech","words":"Design a pipeline on AWS that still works when the data keeps growing.","src":["DataDriven, data engineer, 2025","https://datadriven.io/companies/amazon/interview"],"year":2025},
-  {"id":"DE-019","ref":"dataeng#answer","jobs":["data-eng"],"kind":"tech","words":"How do you design ETL for very large amounts of data?","src":["DataDriven, data engineer, 2024","https://datadriven.io/companies/amazon/interview"],"year":2024},
-  {"id":"DE-020","ref":"dataeng#rides","jobs":["data-eng"],"kind":"tech","words":"Design the tables, keys and relationships for a ride sharing app.","src":["DataDriven, data engineer, 2025","https://datadriven.io/companies/meta/interview"],"year":2025},
-  {"id":"DE-021","ref":"dataeng#clicks","jobs":["data-eng"],"kind":"tech","words":"Model click events from phones, tablets and computers, with sessions and a partition plan.","src":["DataDriven, data engineer, 2025","https://datadriven.io/companies/capital-one/interview"],"year":2025},
-  {"id":"DE-022","ref":"dataeng#rides","jobs":["data-eng"],"kind":"tech","words":"Design tables for riders, drivers, cars, trips and payments, with their keys.","src":["DataDriven, data engineer, 2025","https://datadriven.io/companies/uber/interview"],"year":2025},
-  {"id":"DE-023","ref":"dataeng#retention","jobs":["data-eng"],"kind":"tech","words":"How would you store and query 600 million events a day for two years at low cost?","src":["DataDriven, data engineer, 2025","https://datadriven.io/companies/uber/interview"],"year":2025},
-  {"id":"DE-024","ref":"dataeng#daily","jobs":["data-eng"],"kind":"tech","words":"Cities send raw files every day. Build the pipeline that turns them into clean data.","src":["DataDriven, data engineer, 2025","https://datadriven.io/companies/uber/interview"],"year":2025},
-  {"id":"DE-025","ref":"dataeng#trending","jobs":["data-eng"],"kind":"tech","words":"Show the trending dishes in each city, almost in real time. How do you build it?","src":["DataDriven, data engineer, 2025","https://datadriven.io/companies/uber/interview"],"year":2025},
-  {"id":"DE-026","ref":"dataeng#trending","jobs":["data-eng"],"kind":"tech","words":"Rank the top ten titles by category and time window. A view counts at 80% watched.","src":["DataDriven, data engineer, 2024","https://datadriven.io/companies/uber/interview"],"year":2024},
-  {"id":"DE-027","ref":"dataeng#spark","jobs":["data-eng"],"kind":"tech","words":"What is data skew in Spark, and how do partitions affect it?","src":["DataDriven, data engineer, 2024","https://datadriven.io/companies/uber/interview"],"year":2024},
-  {"id":"DE-028","ref":"dataeng#spark","jobs":["data-eng"],"kind":"tech","words":"Explain a broadcast join, and the difference between narrow and wide transformations.","src":["DataDriven, data engineer, 2024","https://datadriven.io/companies/netflix/interview"],"year":2024},
-  {"id":"DE-029","ref":"dataeng#subs","jobs":["data-eng"],"kind":"test","words":"Design a star schema for a subscription business, then query it with window functions.","src":["DataDriven, data engineer, 2025","https://datadriven.io/companies/netflix/interview"],"year":2025},
-  {"id":"DE-030","ref":"dataeng#subs","jobs":["data-eng"],"kind":"test","words":"Design a star schema for subscriptions, and write SQL on it.","src":["DataDriven, data engineer, 2025","https://datadriven.io/companies/netflix/interview"],"year":2025},
-  {"id":"DE-031","ref":"dataeng#sqlmodel","jobs":["data-eng"],"kind":"tech","words":"How would you store the times cars cross a bridge, and find today's fastest one?","src":["DataDriven, data engineer, 2025","https://datadriven.io/companies/netflix/interview"],"year":2025},
-  {"id":"DE-032","ref":"dataeng#bookings","jobs":["data-eng"],"kind":"tech","words":"Design a data model for booking homes: guests, hosts, listings, prices and reviews.","src":["DataDriven, data engineer, 2025","https://datadriven.io/companies/airbnb/interview"],"year":2025},
-  {"id":"DE-033","ref":"dataeng#scale","jobs":["data-eng"],"kind":"tech","words":"How would you design the tables, split the data into partitions and scale it?","src":["DataDriven, data engineer, 2025","https://datadriven.io/companies/airbnb/interview"],"year":2025},
-  {"id":"DE-034","ref":"dataeng#thload","jobs":["data-eng"],"kind":"tech","words":"Take-home: load nested JSON in PySpark, turn it into flat tables and answer questions about them.","src":["DataDriven, data engineer, 2024","https://datadriven.io/companies/databricks/interview"],"year":2024},
-  {"id":"DE-035","ref":"dataeng#cdc","jobs":["data-eng"],"kind":"tech","words":"Two hotel databases with different schemas change all the time. How do you show one view?","src":["DataDriven, data engineer, 2025","https://datadriven.io/companies/databricks/interview"],"year":2025},
-  {"id":"DE-036","ref":"dataeng#rides","jobs":["data-eng"],"kind":"tech","words":"Design the schema for a ride sharing app. What changes past 1 TB?","src":["aced.io, senior data engineer, 2026","https://www.aced.io/guides/meta-data-engineer-interview/experiences"],"year":2026},
-  {"id":"DE-037","ref":"dataeng#trending","jobs":["data-eng"],"kind":"tech","words":"Ride requests arrive as a stream. How many came in during each 15 minutes?","src":["aced.io, senior data engineer, 2026","https://www.aced.io/guides/meta-data-engineer-interview/experiences"],"year":2026},
-  {"id":"DE-038","ref":"dataeng#rides","jobs":["data-eng"],"kind":"tech","words":"Pick one KPI for this product and improve it. Then design a ride hailing app.","src":["aced.io, senior data engineer","https://www.aced.io/guides/meta-data-engineer-interview/experiences"],"year":0},
-  {"id":"DE-039","ref":"analytics#pr-success","jobs":["data-eng"],"kind":"tech","words":"How would you measure how much people engage with posts in a feed?","src":["aced.io, data engineer","https://www.aced.io/guides/meta-data-engineer-interview/experiences"],"year":0},
-  {"id":"DE-040","ref":"dataeng#answer","jobs":["data-eng"],"kind":"tech","words":"How do you take in, process and store data, and with which tools?","src":["Employer prep page, data engineer","https://atoz.amazon/en-us/jobs/hiring-process/interview-prep/university/data"],"year":0},
-  {"id":"DE-041","ref":"design#pipeline","jobs":["analytics-eng"],"kind":"tech","words":"How would you build an automated ETL pipeline that feeds a warehouse and its daily reports?","src":["Employer prep page, BI engineer","https://atoz.amazon/en-us/jobs/hiring-process/interview-prep/business-intelligence-engineer"],"year":0},
-  {"id":"DE-042","ref":"dataeng#fitness","jobs":["data-eng"],"kind":"tech","words":"Design the schema for a fitness tracker, and show a trend over time.","src":["DataDriven, senior data engineer, 2026","https://datadriven.io/companies/doordash/interview"],"year":2026},
-  {"id":"DE-043","ref":"dataeng#method","jobs":["data-eng"],"kind":"tech","words":"The business wants a metric that nobody has defined well. Which tables do you build?","src":["DataDriven, senior data engineer, 2025","https://datadriven.io/companies/doordash/interview"],"year":2025},
-  {"id":"DE-044","ref":"dataeng#platform","jobs":["data-eng"],"kind":"tech","words":"Design a platform where a config file sets up each new data source.","src":["DataDriven, senior data engineer, 2026","https://datadriven.io/companies/doordash/interview"],"year":2026},
-  {"id":"DE-045","ref":"dataeng#clicks","jobs":["data-eng"],"kind":"tech","words":"Design the data side of a URL shortener: which clicks do you store, and how?","src":["DataDriven, senior data engineer, 2025","https://datadriven.io/companies/doordash/interview"],"year":2025},
-  {"id":"DE-046","ref":"db#ddl","jobs":["data-eng"],"kind":"tech","words":"Add a column to a table with a billion rows, and fill it without downtime.","src":["DataDriven, data engineer, 2025","https://datadriven.io/companies/doordash/interview"],"year":2025},
-  {"id":"DE-047","ref":"dataeng#active","jobs":["data-eng"],"kind":"tech","words":"Design a pipeline for hourly, daily and weekly active users that updates every hour.","src":["DataDriven, data engineer, 2025","https://datadriven.io/companies/stripe/interview"],"year":2025},
-  {"id":"DE-048","ref":"dataeng#spark","jobs":["data-eng"],"kind":"tech","words":"Which join types does Spark use? GROUP BY or a window function?","src":["LeetCode Discuss, data engineer, 2026","https://leetcode.com/discuss/post/8401103/amazon-data-engineer-interview-experienc-ubdx/"],"year":2026},
-  {"id":"DE-049","ref":"bi#scd","jobs":["data-eng"],"kind":"tech","words":"Explain the types of slowly changing dimensions, and star against snowflake schema.","src":["LeetCode Discuss, data engineer, 2026","https://leetcode.com/discuss/post/8401103/amazon-data-engineer-interview-experienc-ubdx/"],"year":2026},
-  {"id":"DE-050","ref":"dataeng#daily","jobs":["data-eng"],"kind":"tech","words":"How do you make a load safe to rerun, and how does change data capture work?","src":["LeetCode Discuss, data engineer, 2026","https://leetcode.com/discuss/post/8401103/amazon-data-engineer-interview-experienc-ubdx/"],"year":2026},
-  {"id":"DE-051","ref":"design#ownproject","jobs":["data-eng"],"kind":"tech","words":"Walk me through a real-time pipeline you built with Kafka and Spark.","src":["Glassdoor, data engineer","https://www.glassdoor.com/Interview/They-asked-me-to-break-down-how-I-built-a-real-time-streaming-pipeline-using-Kafka-and-Spark-Streaming-including-schema-han-QTN_8226809.htm"],"year":0},
-  {"id":"DE-052","ref":"design#retries","jobs":["data-eng"],"kind":"tech","words":"An outside API that your pipeline needs keeps failing. How do you handle it?","src":["Glassdoor, data engineer","https://www.glassdoor.com/Interview/Capital-One-Data-Engineer-Interview-Questions-EI_IE3736.0,11_KO12,25.htm"],"year":0},
-  {"id":"DE-053","ref":"dataeng#answer","jobs":["data-eng"],"kind":"tech","words":"Design a pipeline that streams customer transactions from several sources into Snowflake.","src":["Glassdoor, data engineer","https://www.glassdoor.com/Interview/Adecco-Interview-Questions-E1089_P3.htm"],"year":0},
-  {"id":"DE-054","ref":"dataeng#dbtinc","jobs":["data-eng"],"kind":"tech","words":"What problems did you run into with Data Factory, Snowflake and dbt?","src":["Glassdoor, data engineer","https://www.glassdoor.com/Interview/DAS42-Interview-Questions-E2075769.htm"],"year":0},
-  {"id":"DE-055","ref":"dataeng#sfchange","jobs":["data-eng"],"kind":"tech","words":"In Snowflake SQL, use a stream and a task, and read an older version with Time Travel.","src":["Glassdoor, Snowflake developer","https://www.glassdoor.com/Interview/Accenture-Snowflake-Developer-Interview-Questions-EI_IE4138.0,9_KO10,29.htm"],"year":0},
-  {"id":"DE-056","ref":"bi#incremental","jobs":["analytics-eng","data-eng"],"kind":"tech","words":"What is an incremental model in dbt?","src":["Glassdoor, role not shown","https://www.glassdoor.com/Interview/Paperless-Post-New-York-City-Interview-Questions-EI_IE555019.0,14_IL.15,28_IM615.htm"],"year":0},
-  {"id":"DE-057","ref":"dataeng#dbtinc","jobs":["analytics-eng","data-analyst"],"kind":"tech","words":"Have you worked with incremental models in dbt? Tell me about one.","src":["Glassdoor, analyst","https://www.glassdoor.com/Interview/Tala-Interview-Questions-E1264165.htm"],"year":0},
-  {"id":"DE-058","ref":"dai-mod","jobs":["analytics-eng"],"kind":"tech","words":"Explain star and snowflake schema, and OLTP against OLAP.","src":["Glassdoor, BI report developer","https://www.glassdoor.com/Interview/MATRIX-Resources-Interview-Questions-E260750.htm"],"year":0},
-  {"id":"DE-059","ref":"dataeng#thload","jobs":["data-eng"],"kind":"tech","words":"Take-home: read CSV files, clean the data and load it into a database.","src":["Glassdoor, data engineer","https://www.glassdoor.com/Interview/Hinge-Health-Data-Engineer-Interview-Questions-EI_IE1857335.0,12_KO13,26.htm"],"year":0},
-  {"id":"DE-060","ref":"dataeng#threview","jobs":["data-eng"],"kind":"tech","words":"Present the PySpark pipeline you built at home, then change it while we watch.","src":["Glassdoor, data engineer","https://www.glassdoor.com/Interview/Uplight-Interview-Questions-E3028228.htm"],"year":0},
-  {"id":"DE-061","ref":"dataeng#thlayout","jobs":["data-eng"],"kind":"tech","words":"Take-home: build a pipeline the way you would at work, with tests and documentation.","src":["Glassdoor, data engineer","https://www.glassdoor.com/Interview/Datadog-Data-Engineer-Interview-Questions-EI_IE762009.0,7_KO8,21.htm"],"year":0},
-  {"id":"DE-062","ref":"dataeng#threview","jobs":["data-eng"],"kind":"tech","words":"Your take-home pipeline works, but would it scale?","src":["Glassdoor, data engineer","https://www.glassdoor.com/Interview/Machina-Labs-Data-Engineer-Interview-Questions-EI_IE5180689.0,12_KO13,26.htm#InterviewReview_95078472"],"year":0},
-  {"id":"DE-063","ref":"dataeng#thlayout","jobs":["data-eng"],"kind":"tech","words":"Take-home: build a data project from a short requirements document within a week.","src":["Glassdoor, data engineer","https://www.glassdoor.com/Interview/Torqata-Interview-Questions-E6727031.htm"],"year":0},
-  {"id":"DE-064","ref":"dataeng#method","jobs":["analytics-eng"],"kind":"final","words":"How would you model the data of a delivery marketplace?","src":["PracHub, analytics engineer, 2026","https://prachub.com/interview-experiences/instacart-analytics-engineer-interview-experience-seven-sql-questions-in-an-hour-then-a-three-interview-final-loop"],"year":2026},
-  {"id":"DE-065","ref":"dataeng#clicks","jobs":["data-eng"],"kind":"tech","words":"How do raw grocery app events become dashboards for analysts and leaders? Design the pipeline.","src":["PracHub, data engineer, 2026","https://prachub.com/companies/meta/positions/data-engineer"],"year":2026},
-  {"id":"DE-066","ref":"dataeng#supply","jobs":["data-eng"],"kind":"tech","words":"Model grocery purchases and prices, so we can report by store, product and price.","src":["PracHub, data engineer, 2026","https://prachub.com/companies/meta/positions/data-engineer"],"year":2026},
-  {"id":"DE-067","ref":"analytics#pr-success","jobs":["data-eng"],"kind":"tech","words":"Which metrics show that a feature works, and which tables and charts do you need?","src":["PracHub, data engineer, 2026","https://prachub.com/companies/meta/positions/data-engineer"],"year":2026},
-  {"id":"DE-068","ref":"bi#star","jobs":["data-eng"],"kind":"tech","words":"Design a star schema that shows transactions almost in real time.","src":["PracHub, data engineer, 2025","https://prachub.com/companies/meta/positions/data-engineer"],"year":2025},
-  {"id":"DE-069","ref":"dataeng#monitor","jobs":["data-eng"],"kind":"tech","words":"How would you monitor this pipeline, and who gets an alert?","src":["Glassdoor, senior data platform engineer","https://www.glassdoor.com/Interview/How-would-you-take-care-of-monitoring-and-alerting-of-the-pipeline-Asked-about-great-expectations-usage-QTN_8696490.htm"],"year":0},
-  {"id":"DE-070","ref":"dataeng#clicks","jobs":["data-eng"],"kind":"tech","words":"Design a real-time pipeline for ad clicks. What about late and repeated clicks?","src":["Glassdoor, data engineer","https://www.glassdoor.com/Interview/Google-Data-Engineer-Interview-Questions-EI_IE9079.0,6_KO7,20.htm"],"year":0},
-  {"id":"DE-071","ref":"dataeng#scd2","jobs":["data-eng"],"kind":"tech","words":"A fact arrives before its dimension row. How do you load it?","src":["Glassdoor, data engineer","https://www.glassdoor.com/Interview/Interview-Questions-1-Data-Modeling-Design-data-model-in-order-to-track-product-from-Vendor-Amazon-warehouse-Custo-QTN_1925705.htm"],"year":0},
-  {"id":"DE-072","ref":"dataeng#snowflake","jobs":["data-eng"],"kind":"tech","words":"What is clustering in Snowflake, and how does it make a query faster?","src":["Glassdoor, data engineer","https://www.glassdoor.com/Interview/data-engineer-snowflake-interview-questions-SRCH_KO0,23.htm"],"year":0},
-  {"id":"DE-073","ref":"dataeng#sfchange","jobs":["data-eng"],"kind":"tech","words":"Explain the main Snowflake features: streams, tasks, clones, Time Travel, sharing and Snowpipe.","src":["Glassdoor, Snowflake developer","https://www.glassdoor.com/Interview/united-states-snowflake-consultant-interview-questions-SRCH_IL.0,13_KO14,34.htm"],"year":0},
-  {"id":"DE-074","ref":"dataeng#rides","jobs":["data-eng"],"kind":"tech","words":"How would you link riders, drivers, vehicles and trips with keys?","src":["DataDriven, data engineer, 2025","https://datadriven.io/companies/uber/interview"],"year":2025}
+  {
+   "id": "SQL-001",
+   "ref": "coding#reconcile",
+   "jobs": [
+    "analytics-eng"
+   ],
+   "kind": "tech",
+   "words": "Two tables hold mobile and desktop logins. What share of users used only one, or both?",
+   "src": [
+    "PracHub, BI engineer, 2025",
+    "https://prachub.com/interview-experiences/amazon-business-intelligence-engineer-final-round-interview-experience-sql-analytics-case-studies-and-two-straight-rounds-of-behavioral-questions"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "SQL-002",
+   "ref": "coding#dates",
+   "jobs": [
+    "analytics-eng"
+   ],
+   "kind": "tech",
+   "words": "Here are clock-in and clock-out rows. How many hours did each employee work each day?",
+   "src": [
+    "PracHub, BI engineer, 2025",
+    "https://prachub.com/interview-experiences/amazon-business-intelligence-engineer-final-round-interview-experience-sql-analytics-case-studies-and-two-straight-rounds-of-behavioral-questions"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "SQL-003",
+   "ref": "coding#fanout",
+   "jobs": [
+    "analytics-eng"
+   ],
+   "kind": "tech",
+   "words": "Join these two tables. Is one key column enough, or do you need two?",
+   "src": [
+    "PracHub, BI engineer, 2026",
+    "https://prachub.com/interview-experiences/amazon-business-intelligence-engineer-interview-experience-deep-leadership-follow-ups-sql-and-data-visualization"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "SQL-004",
+   "ref": "coding#fanout",
+   "jobs": [
+    "analytics-eng"
+   ],
+   "kind": "tech",
+   "words": "Could you move this WHERE condition into the ON clause? Would the result change?",
+   "src": [
+    "PracHub, BI engineer, 2026",
+    "https://prachub.com/interview-experiences/amazon-business-intelligence-engineer-interview-experience-deep-leadership-follow-ups-sql-and-data-visualization"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "SQL-005",
+   "ref": "coding#nth",
+   "jobs": [
+    "analytics-eng"
+   ],
+   "kind": "tech",
+   "words": "Solve this with a window function. Is there another way to write it?",
+   "src": [
+    "PracHub, BI engineer, 2026",
+    "https://prachub.com/interview-experiences/amazon-business-intelligence-engineer-interview-experience-deep-leadership-follow-ups-sql-and-data-visualization"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "SQL-006",
+   "ref": "coding#having",
+   "jobs": [
+    "analytics-eng"
+   ],
+   "kind": "tech",
+   "words": "Which departments have over half their staff above target, but slower sales growth than the company?",
+   "src": [
+    "PracHub, BI engineer, 2026",
+    "https://prachub.com/interview-experiences/amazon-business-intelligence-engineer-interview-experience-sql-interrupted-and-a-shortened-phone-screen"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "SQL-007",
+   "ref": "coding#fanout",
+   "jobs": [
+    "analytics-eng"
+   ],
+   "kind": "tech",
+   "words": "Keys repeat and some are NULL. How many rows does each join type return?",
+   "src": [
+    "Personal blog, BI engineer, 2026",
+    ""
+   ],
+   "year": 2026
+  },
+  {
+   "id": "SQL-008",
+   "ref": "coding#nth",
+   "jobs": [
+    "analytics-eng"
+   ],
+   "kind": "tech",
+   "words": "Who were the top three customers by spend in this region over the last six months?",
+   "src": [
+    "Personal blog, BI engineer, 2026",
+    ""
+   ],
+   "year": 2026
+  },
+  {
+   "id": "SQL-009",
+   "ref": "db#grouping",
+   "jobs": [
+    "analytics-eng"
+   ],
+   "kind": "tech",
+   "words": "Delete the duplicate transactions, and keep the one with the lowest id.",
+   "src": [
+    "Personal blog, BI engineer, 2026",
+    ""
+   ],
+   "year": 2026
+  },
+  {
+   "id": "SQL-010",
+   "ref": "coding#nth",
+   "jobs": [
+    "analytics-eng"
+   ],
+   "kind": "tech",
+   "words": "Find the third highest salary in this table.",
+   "src": [
+    "Personal blog, BI engineer, 2026",
+    ""
+   ],
+   "year": 2026
+  },
+  {
+   "id": "SQL-011",
+   "ref": "db#window",
+   "jobs": [
+    "analytics-eng"
+   ],
+   "kind": "tech",
+   "words": "Show the sales growth from month to month, as a percentage.",
+   "src": [
+    "Personal blog, BI engineer, 2026",
+    ""
+   ],
+   "year": 2026
+  },
+  {
+   "id": "SQL-012",
+   "ref": "coding#selfjoin",
+   "jobs": [
+    "analytics-eng"
+   ],
+   "kind": "tech",
+   "words": "List every employee next to the name of their manager, from one table.",
+   "src": [
+    "Personal blog, BI engineer, 2026",
+    ""
+   ],
+   "year": 2026
+  },
+  {
+   "id": "SQL-013",
+   "ref": "coding#history",
+   "jobs": [
+    "analytics-eng"
+   ],
+   "kind": "tech",
+   "words": "Flag each sale priced below the average of that product's three sales before it.",
+   "src": [
+    "Personal blog, BI engineer, 2026",
+    ""
+   ],
+   "year": 2026
+  },
+  {
+   "id": "SQL-014",
+   "ref": "dai-sql",
+   "jobs": [
+    "analytics-eng"
+   ],
+   "kind": "tech",
+   "words": "Write a few queries that use RANK, joins and UNION.",
+   "src": [
+    "Glassdoor, BI engineer, 2025",
+    "https://static.glassdoor.nl/Interview/Amazon-Interview-E6036-RVW99103231.htm"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "SQL-015",
+   "ref": "coding#islands",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "Find the users who logged in on several days in a row.",
+   "src": [
+    "LeetCode Discuss, data engineer, 2026",
+    "https://leetcode.com/discuss/post/8401103/amazon-data-engineer-interview-experienc-ubdx/"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "SQL-016",
+   "ref": "coding#speed",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "When do you use GROUP BY and when a window function? How do you speed up a query?",
+   "src": [
+    "LeetCode Discuss, data engineer, 2026",
+    "https://leetcode.com/discuss/post/8401103/amazon-data-engineer-interview-experienc-ubdx/"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "SQL-017",
+   "ref": "db#joins",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "test",
+   "words": "Keep only the rows that have a match in a second table.",
+   "src": [
+    "PracHub, data engineer, 2026",
+    "https://prachub.com/interview-experiences/amazon-data-engineer-interview-on-sql-scenarios-and-a-leadership-principles-panel-101"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "SQL-018",
+   "ref": "dataeng#sfchange",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "test",
+   "words": "Some roles have too many database rights. Take the extra rights away.",
+   "src": [
+    "PracHub, data engineer, 2026",
+    "https://prachub.com/interview-experiences/amazon-data-engineer-interview-on-sql-scenarios-and-a-leadership-principles-panel-101"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "SQL-019",
+   "ref": "coding#having",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "test",
+   "words": "From yes-or-no flags for each user, work out the share that did something.",
+   "src": [
+    "PracHub, data engineer, 2026",
+    "https://prachub.com/interview-experiences/amazon-data-engineer-interview-on-sql-scenarios-and-a-leadership-principles-panel-101"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "SQL-020",
+   "ref": "dataeng#sqlmodel",
+   "jobs": [
+    "analytics-eng"
+   ],
+   "kind": "tech",
+   "words": "Why did you use a window function here and not a self join?",
+   "src": [
+    "LeetCode Discuss, BI engineer intern, 2026",
+    "https://leetcode.com/discuss/post/8428219/amazon-bie-intern-interview-experience-b-4oi9/"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "SQL-021",
+   "ref": "db#joins",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "For each user, count the books that were not returned by the due date.",
+   "src": [
+    "aced.io, data engineer",
+    "https://www.aced.io/guides/meta-data-engineer-interview"
+   ],
+   "year": 0
+  },
+  {
+   "id": "SQL-022",
+   "ref": "bi#sql",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "How many users borrowed a book from this category, by age?",
+   "src": [
+    "aced.io, data engineer",
+    "https://www.aced.io/guides/meta-data-engineer-interview"
+   ],
+   "year": 0
+  },
+  {
+   "id": "SQL-023",
+   "ref": "coding#selfjoin",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "How many people borrowed a book on a day when somebody else returned one?",
+   "src": [
+    "aced.io, data engineer",
+    "https://www.aced.io/guides/meta-data-engineer-interview"
+   ],
+   "year": 0
+  },
+  {
+   "id": "SQL-024",
+   "ref": "bi#sql",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "How many orders are in this table, and from how many different customers?",
+   "src": [
+    "aced.io, data engineer",
+    "https://www.aced.io/guides/meta-data-engineer-interview"
+   ],
+   "year": 0
+  },
+  {
+   "id": "SQL-025",
+   "ref": "coding#having",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "Which users called at least three different people in the past week?",
+   "src": [
+    "aced.io, data engineer",
+    "https://www.aced.io/guides/meta-data-engineer-interview"
+   ],
+   "year": 0
+  },
+  {
+   "id": "SQL-026",
+   "ref": "coding#speed",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "When would you use UNION ALL in place of UNION, and is it faster?",
+   "src": [
+    "Prepfully, data engineer",
+    "https://prepfully.com/interview-guides/facebook-data-engineer"
+   ],
+   "year": 0
+  },
+  {
+   "id": "SQL-027",
+   "ref": "coding#nth",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "Which five products sold the most?",
+   "src": [
+    "Prepfully, data engineer",
+    "https://prepfully.com/interview-guides/facebook-data-engineer"
+   ],
+   "year": 0
+  },
+  {
+   "id": "SQL-028",
+   "ref": "coding#dates",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "What share of the month's sales fell on its first and last working day?",
+   "src": [
+    "Prepfully, data engineer",
+    "https://prepfully.com/interview-guides/facebook-data-engineer"
+   ],
+   "year": 0
+  },
+  {
+   "id": "SQL-029",
+   "ref": "coding#nth",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "Which three books were borrowed for the longest total time?",
+   "src": [
+    "PracHub, data engineer, 2025",
+    "https://prachub.com/coding-questions/find-top-3-books-by-total-borrowed-time"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "SQL-030",
+   "ref": "db#joins",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "How many library books are out on loan right now?",
+   "src": [
+    "PracHub, data engineer, 2025",
+    "https://prachub.com/positions/data-engineer/categories/data-manipulation-sql-python?page=2"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "SQL-031",
+   "ref": "coding#having",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "In one row, count the good copies still out, and the share that were renewed.",
+   "src": [
+    "PracHub, data engineer, 2025",
+    "https://prachub.com/positions/data-engineer/categories/data-manipulation-sql-python?page=3"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "SQL-032",
+   "ref": "bi#sql",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "For each day, count the finished shared rides and show how full the seats were.",
+   "src": [
+    "PracHub, data engineer, 2025",
+    "https://prachub.com/positions/data-engineer/categories/data-manipulation-sql-python?page=2"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "SQL-033",
+   "ref": "bi#comeback",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "Count daily, weekly and monthly active users, and show how many come back.",
+   "src": [
+    "PracHub, data engineer, 2025",
+    "https://prachub.com/positions/data-engineer/categories/data-manipulation-sql-python?page=2"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "SQL-034",
+   "ref": "db#window",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "Total the watch time, then show how it adds up over time.",
+   "src": [
+    "PracHub, data engineer, 2025",
+    "https://prachub.com/positions/data-engineer/categories/data-manipulation-sql-python?page=2"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "SQL-035",
+   "ref": "coding#speed",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "This query reads the same big table many times. Rewrite it to read it less.",
+   "src": [
+    "PracHub, data engineer, 2025",
+    "https://prachub.com/positions/data-engineer/categories/data-manipulation-sql-python?page=2"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "SQL-036",
+   "ref": "coding#islands",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "Which customer had the most rentals over full weeks in a row?",
+   "src": [
+    "PracHub, data engineer, 2025",
+    "https://prachub.com/positions/data-engineer/categories/data-manipulation-sql-python?page=2"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "SQL-037",
+   "ref": "coding#reconcile",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "Check a daily table against a running-total table with a full outer join.",
+   "src": [
+    "PracHub, data engineer, 2025",
+    "https://prachub.com/positions/data-engineer/categories/data-manipulation-sql-python?page=2"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "SQL-038",
+   "ref": "db#window",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "From a log of follows and unfollows, how many follows are active now?",
+   "src": [
+    "PracHub, data engineer, 2025",
+    "https://prachub.com/positions/data-engineer/categories/data-manipulation-sql-python?page=3"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "SQL-039",
+   "ref": "coding#having",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "Which values belong to this user and to nobody else?",
+   "src": [
+    "PracHub, data engineer, 2026",
+    "https://prachub.com/coding-questions/find-values-owned-only-by-the-selected-user"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "SQL-040",
+   "ref": "coding#history",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "Which departments have the most products selling at twice their usual daily revenue today?",
+   "src": [
+    "PracHub, senior data engineer, 2026",
+    "https://prachub.com/interview-experiences/meta-senior-data-engineer-interview-experience-all-new-questions-again-this-time-on-a-grocery-app-at-ic6"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "SQL-041",
+   "ref": "coding#dates",
+   "jobs": [
+    "analytics-eng"
+   ],
+   "kind": "tech",
+   "words": "Count the active ads for each day, for one status only.",
+   "src": [
+    "PracHub, analytics engineer, 2026",
+    "https://prachub.com/positions/analytics-engineer/categories/data-manipulation-sql-python"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "SQL-042",
+   "ref": "coding#having",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "Which customers have used all three payment types?",
+   "src": [
+    "Interview Query, data engineer, 2026",
+    "https://www.interviewquery.com/guides/meta-data-engineer/experiences/29997"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "SQL-043",
+   "ref": "coding#islands",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "Group each user's events into sessions.",
+   "src": [
+    "Interview Query, data engineer, 2026",
+    "https://www.interviewquery.com/guides/meta-data-engineer/experiences/40527"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "SQL-044",
+   "ref": "bi#live",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "Here are five tables and a question. Talk me through your query as the rules change.",
+   "src": [
+    "Interview Query, data engineer, 2026",
+    "https://www.interviewquery.com/guides/meta-data-engineer"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "SQL-045",
+   "ref": "coding#history",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "Find the returns of books that were not checked out at the time.",
+   "src": [
+    "Glassdoor, data engineer, 2025",
+    "https://static-pc.glassdoor.de/Interview/Meta-Data-Engineer-Interview-Questions-EI_IE40772.0,4_KO5,18_IP17.htm"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "SQL-046",
+   "ref": "coding#nth",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "Give me the top N. What do you do when two rows tie?",
+   "src": [
+    "PracHub, data engineer, 2026",
+    "https://prachub.com/interview-experiences/airbnb-data-engineer-interview-experience-four-round-onsite-then-a-recruiter-who-ghosted-me"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "SQL-047",
+   "ref": "dataeng#sqlmodel",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "How long did each user stay on a page, judged by their next event?",
+   "src": [
+    "PracHub, data engineer, 2026",
+    "https://prachub.com/interview-experiences/airbnb-data-engineer-interview-experience-four-round-onsite-then-a-recruiter-who-ghosted-me"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "SQL-048",
+   "ref": "coding#islands",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "Which users had impressions on seven days in a row?",
+   "src": [
+    "PracHub, data engineer, 2026",
+    "https://prachub.com/interview-experiences/airbnb-data-engineer-interview-experience-four-round-onsite-then-a-recruiter-who-ghosted-me"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "SQL-049",
+   "ref": "dataeng#cumulative",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "How would you make the tables and queries behind your running booking totals faster?",
+   "src": [
+    "PracHub, data engineer, 2026",
+    "https://prachub.com/interview-experiences/airbnb-data-engineer-interview-experience-four-round-onsite-then-a-recruiter-who-ghosted-me"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "SQL-050",
+   "ref": "db#joins",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "Join customers to their transactions and answer a few questions about them.",
+   "src": [
+    "PracHub, data engineer, 2025",
+    "https://prachub.com/positions/data-engineer/categories/data-manipulation-sql-python?page=2"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "SQL-051",
+   "ref": "coding#debug",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "This Hive query for daily active users is wrong. Find the problems and fix them.",
+   "src": [
+    "PracHub, data engineer, 2025",
+    "https://prachub.com/positions/data-engineer/categories/data-manipulation-sql-python?page=2"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "SQL-052",
+   "ref": "coding#fanout",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "Here is a query on two tables. Which rows and columns will it return?",
+   "src": [
+    "PracHub, data engineer, 2025",
+    "https://prachub.com/positions/data-engineer/categories/data-manipulation-sql-python?page=2"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "SQL-053",
+   "ref": "coding#debug",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "This Hive INSERT from a SELECT fails. Why, and how do you fix it?",
+   "src": [
+    "PracHub, data engineer, 2025",
+    "https://prachub.com/positions/data-engineer/categories/data-manipulation-sql-python?page=2"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "SQL-054",
+   "ref": "coding#strings",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "Pull the parts you need out of the full web addresses in this column.",
+   "src": [
+    "PracHub, data engineer, 2025",
+    "https://prachub.com/positions/data-engineer/categories/data-manipulation-sql-python?page=3"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "SQL-055",
+   "ref": "coding#strings",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "Split these key and value strings into columns, then total them.",
+   "src": [
+    "PracHub, data engineer, 2025",
+    "https://prachub.com/positions/data-engineer/categories/data-manipulation-sql-python?page=3"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "SQL-056",
+   "ref": "bi#scd",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "Model class sales for several venues, and keep the history of who managed each venue.",
+   "src": [
+    "PracHub, data engineer, 2026",
+    "https://prachub.com/positions/data-engineer/categories/data-manipulation-sql-python?page=2"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "SQL-057",
+   "ref": "coding#islands",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "These driving times overlap. What is the total time on the road, counted once?",
+   "src": [
+    "PracHub, data engineer, 2025",
+    "https://prachub.com/positions/data-engineer/categories/data-manipulation-sql-python?page=2"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "SQL-058",
+   "ref": "coding#nth",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "Which projects have the most employees? Show every project that ties.",
+   "src": [
+    "PracHub, data engineer, 2026",
+    "https://prachub.com/positions/data-engineer/categories/data-manipulation-sql-python?page=2"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "SQL-059",
+   "ref": "dai-sql",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "Explain UNION and UNION ALL, an anti-join, and the top rows in each group.",
+   "src": [
+    "PracHub, data engineer, 2026",
+    "https://prachub.com/interview-questions/answer-sql-and-data-warehouse-fundamentals-for-a-data-engineering-interview"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "SQL-060",
+   "ref": "coding#reconcile",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "Records in two systems do not match. How do you work out why and fix it?",
+   "src": [
+    "Interview Query, data engineer, 2026",
+    "https://www.interviewquery.com/guides/stripe-data-engineer"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "SQL-061",
+   "ref": "coding#dates",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "Show a three-day moving average of deposits for each day.",
+   "src": [
+    "Interview Query, data engineer",
+    "https://www.interviewquery.com/guides/stripe-data-engineer"
+   ],
+   "year": 0
+  },
+  {
+   "id": "SQL-062",
+   "ref": "coding#reconcile",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "Both of these money tables hold duplicate rows. How do you reconcile them?",
+   "src": [
+    "Interview Query, senior data engineer, 2026",
+    "https://www.interviewquery.com/guides/coinbase-data-engineer"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "SQL-063",
+   "ref": "db#grouping",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "Show me the duplicate rows in this table.",
+   "src": [
+    "Interview Query, data engineer",
+    "https://www.interviewquery.com/guides/coinbase-data-engineer"
+   ],
+   "year": 0
+  },
+  {
+   "id": "SQL-064",
+   "ref": "coding#speed",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "Find the average salary in each department. How would you make the query faster?",
+   "src": [
+    "Interview Query, data engineer, 2026",
+    "https://www.interviewquery.com/guides/comcast-data-engineer"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "SQL-065",
+   "ref": "dataeng#cumulative",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "Add today's data to a cumulative history table without rereading all of it.",
+   "src": [
+    "Glassdoor, data engineer, 2025",
+    "https://www.glassdoor.com/Interview/Snowflake-Interview-E928471-RVW95854409.htm"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "SQL-066",
+   "ref": "coding#nth",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "Find the second highest salary.",
+   "src": [
+    "LeetCode Discuss, big data engineer, 2025",
+    "https://leetcode.com/discuss/post/7104374/big-data-engineer-interview-at-visa-by-a-p2p6/"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "SQL-067",
+   "ref": "coding#selfjoin",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "Show each employee with their manager, using one table.",
+   "src": [
+    "LeetCode Discuss, big data engineer, 2025",
+    "https://leetcode.com/discuss/post/7104374/big-data-engineer-interview-at-visa-by-a-p2p6/"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "SQL-068",
+   "ref": "db#joins",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "Which rows of table B are also in table A? Do not use a join.",
+   "src": [
+    "LeetCode Discuss, big data engineer, 2025",
+    "https://leetcode.com/discuss/post/7104374/big-data-engineer-interview-at-visa-by-a-p2p6/"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "SQL-069",
+   "ref": "db#joins",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "Which employees have never worked on a project of the Marketing department?",
+   "src": [
+    "LeetCode Discuss, big data engineer, 2025",
+    "https://leetcode.com/discuss/post/7104374/big-data-engineer-interview-at-visa-by-a-p2p6/"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "SQL-070",
+   "ref": "coding#speed",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "In one query, add up the even numbers and the odd numbers in a column.",
+   "src": [
+    "LeetCode Discuss, big data engineer, 2025",
+    "https://leetcode.com/discuss/post/7104374/big-data-engineer-interview-at-visa-by-a-p2p6/"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "SQL-071",
+   "ref": "coding#speed",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "Explain subqueries, CTEs and correlated subqueries, what an index does, and DELETE, TRUNCATE and DROP.",
+   "src": [
+    "LeetCode Discuss, big data engineer, 2025",
+    "https://leetcode.com/discuss/post/7104374/big-data-engineer-interview-at-visa-by-a-p2p6/"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "SQL-072",
+   "ref": "oa#exactsql",
+   "jobs": [
+    "data-analyst"
+   ],
+   "kind": "test",
+   "words": "Filter, group and sort with one subquery or a temporary table.",
+   "src": [
+    "PracHub, senior data analyst, 2025",
+    "https://prachub.com/interview-experiences/capital-one-senior-data-analyst-interview-experience-a-70-minute-15-question-oa-with-excel-sql-and-stats"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "SQL-073",
+   "ref": "coding#state",
+   "jobs": [
+    "data-analyst"
+   ],
+   "kind": "test",
+   "words": "Handle requests one by one, where each result depends on the ones before.",
+   "src": [
+    "Interview Query, data analyst, 2026",
+    "https://www.interviewquery.com/guides/capital-one-data-analyst"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "SQL-074",
+   "ref": "coding#nth",
+   "jobs": [
+    "data-analyst"
+   ],
+   "kind": "tech",
+   "words": "What was the best-selling category in each region in one month?",
+   "src": [
+    "PracHub, data analyst, 2025",
+    "https://prachub.com/coding-questions/find-top-category-per-region-in-aug-2025"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "SQL-075",
+   "ref": "coding#having",
+   "jobs": [
+    "data-analyst"
+   ],
+   "kind": "tech",
+   "words": "Within the well-rated categories, what are the lowest prices?",
+   "src": [
+    "PracHub, data analyst, 2026",
+    "https://prachub.com/coding-questions/find-lowest-prices-for-highly-rated-categories"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "SQL-076",
+   "ref": "db#joins",
+   "jobs": [
+    "data-analyst"
+   ],
+   "kind": "tech",
+   "words": "Which neighborhoods have no users at all?",
+   "src": [
+    "Interview Query, data analyst",
+    "https://www.interviewquery.com/guides/capital-one-data-analyst"
+   ],
+   "year": 0
+  },
+  {
+   "id": "SQL-077",
+   "ref": "coding#dates",
+   "jobs": [
+    "data-analyst"
+   ],
+   "kind": "tech",
+   "words": "Report bookings by month, with distinct customers and a running count, and include empty months.",
+   "src": [
+    "PracHub, data analyst, 2026",
+    "https://prachub.com/coding-questions/build-a-gap-free-monthly-booking-summary"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "SQL-078",
+   "ref": "db#window",
+   "jobs": [
+    "data-analyst"
+   ],
+   "kind": "tech",
+   "words": "Find the last month with payroll bookings, then total them by country.",
+   "src": [
+    "PracHub, data analyst, 2026",
+    "https://prachub.com/coding-questions/find-payroll-bookings-in-the-latest-active-month-by-country"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "SQL-079",
+   "ref": "dai-sql",
+   "jobs": [
+    "data-analyst"
+   ],
+   "kind": "tech",
+   "words": "Explain the join types and the order a query runs in. Then measure a coupon campaign.",
+   "src": [
+    "PracHub, data analyst, 2026",
+    "https://prachub.com/coding-questions/explain-joins-and-write-coupon-sql"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "SQL-080",
+   "ref": "coding#debug",
+   "jobs": [
+    "data-analyst"
+   ],
+   "kind": "tech",
+   "words": "This query returns far fewer rows than it should. Find the bug and explain it.",
+   "src": [
+    "PracHub, business analyst, 2025",
+    "https://prachub.com/interview-experiences/home-depot-business-analyst-interview-experience-manager-merged-two-rounds-into-one"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "SQL-081",
+   "ref": "bi#comeback",
+   "jobs": [
+    "data-analyst"
+   ],
+   "kind": "tech",
+   "words": "What share of users never booked again after their first cancellation?",
+   "src": [
+    "PracHub, data analyst, 2025",
+    "https://prachub.com/coding-questions/compute-percent-of-first-cancel-users-who-never-return"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "SQL-082",
+   "ref": "coding#speed",
+   "jobs": [
+    "data-analyst"
+   ],
+   "kind": "tech",
+   "words": "From one table of page views, write several engagement summaries.",
+   "src": [
+    "PracHub, data analyst, 2026",
+    "https://prachub.com/coding-questions/write-sql-for-content-view-analytics"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "SQL-083",
+   "ref": "bi#sql",
+   "jobs": [
+    "data-analyst"
+   ],
+   "kind": "tech",
+   "words": "Which five vehicle models are the most efficient? Some values are missing.",
+   "src": [
+    "PracHub, data analyst, 2026",
+    "https://prachub.com/coding-questions/top-5-most-efficient-vehicle-models"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "SQL-084",
+   "ref": "db#window",
+   "jobs": [
+    "data-analyst"
+   ],
+   "kind": "tech",
+   "words": "Find each customer's most recent loan.",
+   "src": [
+    "PracHub, product analyst, 2026",
+    "https://prachub.com/sql-interview-questions"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "SQL-085",
+   "ref": "coding#having",
+   "jobs": [
+    "data-analyst"
+   ],
+   "kind": "tech",
+   "words": "What share of loans missed the first payment, by loan size?",
+   "src": [
+    "PracHub, product analyst, 2026",
+    "https://prachub.com/sql-interview-questions"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "SQL-086",
+   "ref": "db#window",
+   "jobs": [
+    "data-analyst"
+   ],
+   "kind": "tech",
+   "words": "For each loan and date, what percentage has been paid off so far?",
+   "src": [
+    "PracHub, product analyst, 2026",
+    "https://prachub.com/sql-interview-questions"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "SQL-087",
+   "ref": "coding#dates",
+   "jobs": [
+    "analytics-eng"
+   ],
+   "kind": "tech",
+   "words": "Count the daily active users of an app from its users and events tables.",
+   "src": [
+    "PracHub, analytics engineer, 2025",
+    "https://prachub.com/positions/analytics-engineer/categories/data-manipulation-sql-python"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "DE-001",
+   "ref": "bi#case",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "A number on the dashboard of a photo app dropped. How do you find out why?",
+   "src": [
+    "aced.io, data engineer, 2025",
+    "https://www.aced.io/experiences/meta-facebook-data-engineer-interview-6679f7"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "DE-002",
+   "ref": "dataeng#method",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "Now design the data model for the product we just talked about.",
+   "src": [
+    "aced.io, data engineer, 2025",
+    "https://www.aced.io/experiences/meta-facebook-data-engineer-interview-6679f7"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "DE-003",
+   "ref": "dataeng#lakehouse",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "Design bronze, silver and gold layers for retail data.",
+   "src": [
+    "aced.io, staff data engineer, 2026",
+    "https://www.aced.io/guides/amazon-data-engineer-interview/experiences"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "DE-004",
+   "ref": "dataeng#cumulative",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "How do you keep a history table of total sales up to date each day?",
+   "src": [
+    "DataDriven, data engineer, 2025",
+    "https://datadriven.io/companies/snowflake/interview"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "DE-005",
+   "ref": "dataeng#sfchange",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "Design a Snowflake pipeline that joins live store sales with years of history.",
+   "src": [
+    "DataDriven, data engineer, 2024",
+    "https://datadriven.io/companies/snowflake/interview"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "DE-006",
+   "ref": "dataeng#snowflake",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "Our data went from 10 GB to 2 TB, and queries got slow. What do you check?",
+   "src": [
+    "DataDriven, data engineer, 2024",
+    "https://datadriven.io/companies/snowflake/interview"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "DE-007",
+   "ref": "dataeng#lakehouse",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "What is the difference between a lakehouse and a warehouse, and when do you pick each?",
+   "src": [
+    "aced.io, data engineer",
+    "https://www.aced.io/blog/top-data-engineering-interview-questions"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DE-008",
+   "ref": "dataeng#docs",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "Design a pipeline that takes in documents and makes them usable.",
+   "src": [
+    "aced.io, data engineer",
+    "https://www.aced.io/blog/top-data-engineering-interview-questions"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DE-009",
+   "ref": "dataeng#fitness",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "Design the database for a fitness app.",
+   "src": [
+    "aced.io, data engineer",
+    "https://www.aced.io/blog/top-data-engineering-interview-questions"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DE-010",
+   "ref": "dataeng#lakehouse",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "Explain the medallion architecture.",
+   "src": [
+    "aced.io, data engineer",
+    "https://www.aced.io/blog/top-data-engineering-interview-questions"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DE-011",
+   "ref": "dataeng#lakehouse",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "What is Delta Lake?",
+   "src": [
+    "aced.io, data engineer",
+    "https://www.aced.io/blog/top-data-engineering-interview-questions"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DE-012",
+   "ref": "dataeng#airflow",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "One nightly job must wait for another. How do you set that up?",
+   "src": [
+    "aced.io, data engineer",
+    "https://www.aced.io/blog/top-data-engineering-interview-questions"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DE-013",
+   "ref": "dataeng#flaky",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "A nightly job fails about one time in ten. What do you do?",
+   "src": [
+    "aced.io, data engineer",
+    "https://www.aced.io/blog/top-data-engineering-interview-questions"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DE-014",
+   "ref": "dataeng#spark",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "When would you still choose Hadoop over Spark?",
+   "src": [
+    "aced.io, data engineer",
+    "https://www.aced.io/blog/top-data-engineering-interview-questions"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DE-015",
+   "ref": "sup-ch-dw",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "What is the difference between OLTP and OLAP?",
+   "src": [
+    "aced.io, data engineer",
+    "https://www.aced.io/blog/top-data-engineering-interview-questions"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DE-016",
+   "ref": "dataeng#supply",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "How would you model a product's journey from supplier to warehouse to buyer?",
+   "src": [
+    "DataDriven, data engineer, 2025",
+    "https://datadriven.io/companies/amazon/interview"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "DE-017",
+   "ref": "dataeng#scd2",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "Build a customer table that keeps the history of address and membership changes.",
+   "src": [
+    "DataDriven, data engineer, 2025",
+    "https://datadriven.io/companies/amazon/interview"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "DE-018",
+   "ref": "dataeng#answer",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "Design a pipeline on AWS that still works when the data keeps growing.",
+   "src": [
+    "DataDriven, data engineer, 2025",
+    "https://datadriven.io/companies/amazon/interview"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "DE-019",
+   "ref": "dataeng#answer",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "How do you design ETL for very large amounts of data?",
+   "src": [
+    "DataDriven, data engineer, 2024",
+    "https://datadriven.io/companies/amazon/interview"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "DE-020",
+   "ref": "dataeng#rides",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "Design the tables, keys and relationships for a ride sharing app.",
+   "src": [
+    "DataDriven, data engineer, 2025",
+    "https://datadriven.io/companies/meta/interview"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "DE-021",
+   "ref": "dataeng#clicks",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "Model click events from phones, tablets and computers, with sessions and a partition plan.",
+   "src": [
+    "DataDriven, data engineer, 2025",
+    "https://datadriven.io/companies/capital-one/interview"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "DE-022",
+   "ref": "dataeng#rides",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "Design tables for riders, drivers, cars, trips and payments, with their keys.",
+   "src": [
+    "DataDriven, data engineer, 2025",
+    "https://datadriven.io/companies/uber/interview"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "DE-023",
+   "ref": "dataeng#retention",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "How would you store and query 600 million events a day for two years at low cost?",
+   "src": [
+    "DataDriven, data engineer, 2025",
+    "https://datadriven.io/companies/uber/interview"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "DE-024",
+   "ref": "dataeng#daily",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "Cities send raw files every day. Build the pipeline that turns them into clean data.",
+   "src": [
+    "DataDriven, data engineer, 2025",
+    "https://datadriven.io/companies/uber/interview"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "DE-025",
+   "ref": "dataeng#trending",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "Show the trending dishes in each city, almost in real time. How do you build it?",
+   "src": [
+    "DataDriven, data engineer, 2025",
+    "https://datadriven.io/companies/uber/interview"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "DE-026",
+   "ref": "dataeng#trending",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "Rank the top ten titles by category and time window. A view counts at 80% watched.",
+   "src": [
+    "DataDriven, data engineer, 2024",
+    "https://datadriven.io/companies/uber/interview"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "DE-027",
+   "ref": "dataeng#spark",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "What is data skew in Spark, and how do partitions affect it?",
+   "src": [
+    "DataDriven, data engineer, 2024",
+    "https://datadriven.io/companies/uber/interview"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "DE-028",
+   "ref": "dataeng#spark",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "Explain a broadcast join, and the difference between narrow and wide transformations.",
+   "src": [
+    "DataDriven, data engineer, 2024",
+    "https://datadriven.io/companies/netflix/interview"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "DE-029",
+   "ref": "dataeng#subs",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "test",
+   "words": "Design a star schema for a subscription business, then query it with window functions.",
+   "src": [
+    "DataDriven, data engineer, 2025",
+    "https://datadriven.io/companies/netflix/interview"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "DE-030",
+   "ref": "dataeng#subs",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "test",
+   "words": "Design a star schema for subscriptions, and write SQL on it.",
+   "src": [
+    "DataDriven, data engineer, 2025",
+    "https://datadriven.io/companies/netflix/interview"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "DE-031",
+   "ref": "dataeng#sqlmodel",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "How would you store the times cars cross a bridge, and find today's fastest one?",
+   "src": [
+    "DataDriven, data engineer, 2025",
+    "https://datadriven.io/companies/netflix/interview"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "DE-032",
+   "ref": "dataeng#bookings",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "Design a data model for booking homes: guests, hosts, listings, prices and reviews.",
+   "src": [
+    "DataDriven, data engineer, 2025",
+    "https://datadriven.io/companies/airbnb/interview"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "DE-033",
+   "ref": "dataeng#scale",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "How would you design the tables, split the data into partitions and scale it?",
+   "src": [
+    "DataDriven, data engineer, 2025",
+    "https://datadriven.io/companies/airbnb/interview"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "DE-034",
+   "ref": "dataeng#thload",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "Take-home: load nested JSON in PySpark, turn it into flat tables and answer questions about them.",
+   "src": [
+    "DataDriven, data engineer, 2024",
+    "https://datadriven.io/companies/databricks/interview"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "DE-035",
+   "ref": "dataeng#cdc",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "Two hotel databases with different schemas change all the time. How do you show one view?",
+   "src": [
+    "DataDriven, data engineer, 2025",
+    "https://datadriven.io/companies/databricks/interview"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "DE-036",
+   "ref": "dataeng#rides",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "Design the schema for a ride sharing app. What changes past 1 TB?",
+   "src": [
+    "aced.io, senior data engineer, 2026",
+    "https://www.aced.io/guides/meta-data-engineer-interview/experiences"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "DE-037",
+   "ref": "dataeng#trending",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "Ride requests arrive as a stream. How many came in during each 15 minutes?",
+   "src": [
+    "aced.io, senior data engineer, 2026",
+    "https://www.aced.io/guides/meta-data-engineer-interview/experiences"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "DE-038",
+   "ref": "dataeng#rides",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "Pick one KPI for this product and improve it. Then design a ride hailing app.",
+   "src": [
+    "aced.io, senior data engineer",
+    "https://www.aced.io/guides/meta-data-engineer-interview/experiences"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DE-039",
+   "ref": "analytics#pr-success",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "How would you measure how much people engage with posts in a feed?",
+   "src": [
+    "aced.io, data engineer",
+    "https://www.aced.io/guides/meta-data-engineer-interview/experiences"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DE-040",
+   "ref": "dataeng#answer",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "How do you take in, process and store data, and with which tools?",
+   "src": [
+    "Employer prep page, data engineer",
+    "https://atoz.amazon/en-us/jobs/hiring-process/interview-prep/university/data"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DE-041",
+   "ref": "design#pipeline",
+   "jobs": [
+    "analytics-eng"
+   ],
+   "kind": "tech",
+   "words": "How would you build an automated ETL pipeline that feeds a warehouse and its daily reports?",
+   "src": [
+    "Employer prep page, BI engineer",
+    "https://atoz.amazon/en-us/jobs/hiring-process/interview-prep/business-intelligence-engineer"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DE-042",
+   "ref": "dataeng#fitness",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "Design the schema for a fitness tracker, and show a trend over time.",
+   "src": [
+    "DataDriven, senior data engineer, 2026",
+    "https://datadriven.io/companies/doordash/interview"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "DE-043",
+   "ref": "dataeng#method",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "The business wants a metric that nobody has defined well. Which tables do you build?",
+   "src": [
+    "DataDriven, senior data engineer, 2025",
+    "https://datadriven.io/companies/doordash/interview"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "DE-044",
+   "ref": "dataeng#platform",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "Design a platform where a config file sets up each new data source.",
+   "src": [
+    "DataDriven, senior data engineer, 2026",
+    "https://datadriven.io/companies/doordash/interview"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "DE-045",
+   "ref": "dataeng#clicks",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "Design the data side of a URL shortener: which clicks do you store, and how?",
+   "src": [
+    "DataDriven, senior data engineer, 2025",
+    "https://datadriven.io/companies/doordash/interview"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "DE-046",
+   "ref": "db#ddl",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "Add a column to a table with a billion rows, and fill it without downtime.",
+   "src": [
+    "DataDriven, data engineer, 2025",
+    "https://datadriven.io/companies/doordash/interview"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "DE-047",
+   "ref": "dataeng#active",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "Design a pipeline for hourly, daily and weekly active users that updates every hour.",
+   "src": [
+    "DataDriven, data engineer, 2025",
+    "https://datadriven.io/companies/stripe/interview"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "DE-048",
+   "ref": "dataeng#spark",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "Which join types does Spark use? GROUP BY or a window function?",
+   "src": [
+    "LeetCode Discuss, data engineer, 2026",
+    "https://leetcode.com/discuss/post/8401103/amazon-data-engineer-interview-experienc-ubdx/"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "DE-049",
+   "ref": "dataeng#starsnow",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "Explain the types of slowly changing dimensions, and star against snowflake schema.",
+   "src": [
+    "LeetCode Discuss, data engineer, 2026",
+    "https://leetcode.com/discuss/post/8401103/amazon-data-engineer-interview-experienc-ubdx/"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "DE-050",
+   "ref": "dataeng#daily",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "How do you make a load safe to rerun, and how does change data capture work?",
+   "src": [
+    "LeetCode Discuss, data engineer, 2026",
+    "https://leetcode.com/discuss/post/8401103/amazon-data-engineer-interview-experienc-ubdx/"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "DE-051",
+   "ref": "se#manager",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "Walk me through a real-time pipeline you built with Kafka and Spark.",
+   "src": [
+    "Glassdoor, data engineer",
+    "https://www.glassdoor.com/Interview/They-asked-me-to-break-down-how-I-built-a-real-time-streaming-pipeline-using-Kafka-and-Spark-Streaming-including-schema-han-QTN_8226809.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DE-052",
+   "ref": "design#retries",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "An outside API that your pipeline needs keeps failing. How do you handle it?",
+   "src": [
+    "Glassdoor, data engineer",
+    "https://www.glassdoor.com/Interview/Capital-One-Data-Engineer-Interview-Questions-EI_IE3736.0,11_KO12,25.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DE-053",
+   "ref": "dataeng#answer",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "Design a pipeline that streams customer transactions from several sources into Snowflake.",
+   "src": [
+    "Glassdoor, data engineer",
+    "https://www.glassdoor.com/Interview/Adecco-Interview-Questions-E1089_P3.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DE-054",
+   "ref": "bi#incremental",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "What problems did you run into with Data Factory, Snowflake and dbt?",
+   "src": [
+    "Glassdoor, data engineer",
+    "https://www.glassdoor.com/Interview/DAS42-Interview-Questions-E2075769.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DE-055",
+   "ref": "dataeng#sfchange",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "In Snowflake SQL, use a stream and a task, and read an older version with Time Travel.",
+   "src": [
+    "Glassdoor, Snowflake developer",
+    "https://www.glassdoor.com/Interview/Accenture-Snowflake-Developer-Interview-Questions-EI_IE4138.0,9_KO10,29.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DE-056",
+   "ref": "bi#incremental",
+   "jobs": [
+    "analytics-eng",
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "What is an incremental model in dbt?",
+   "src": [
+    "Glassdoor, role not shown",
+    "https://www.glassdoor.com/Interview/Paperless-Post-New-York-City-Interview-Questions-EI_IE555019.0,14_IL.15,28_IM615.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DE-057",
+   "ref": "bi#incremental",
+   "jobs": [
+    "analytics-eng",
+    "data-analyst"
+   ],
+   "kind": "tech",
+   "words": "Have you worked with incremental models in dbt? Tell me about one.",
+   "src": [
+    "Glassdoor, analyst",
+    "https://www.glassdoor.com/Interview/Tala-Interview-Questions-E1264165.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DE-058",
+   "ref": "dataeng#starsnow",
+   "jobs": [
+    "analytics-eng"
+   ],
+   "kind": "tech",
+   "words": "Explain star and snowflake schema, and OLTP against OLAP.",
+   "src": [
+    "Glassdoor, BI report developer",
+    "https://www.glassdoor.com/Interview/MATRIX-Resources-Interview-Questions-E260750.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DE-059",
+   "ref": "dataeng#thload",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "Take-home: read CSV files, clean the data and load it into a database.",
+   "src": [
+    "Glassdoor, data engineer",
+    "https://www.glassdoor.com/Interview/Hinge-Health-Data-Engineer-Interview-Questions-EI_IE1857335.0,12_KO13,26.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DE-060",
+   "ref": "dataeng#threview",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "Present the PySpark pipeline you built at home, then change it while we watch.",
+   "src": [
+    "Glassdoor, data engineer",
+    "https://www.glassdoor.com/Interview/Uplight-Interview-Questions-E3028228.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DE-061",
+   "ref": "dataeng#thlayout",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "Take-home: build a pipeline the way you would at work, with tests and documentation.",
+   "src": [
+    "Glassdoor, data engineer",
+    "https://www.glassdoor.com/Interview/Datadog-Data-Engineer-Interview-Questions-EI_IE762009.0,7_KO8,21.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DE-062",
+   "ref": "dataeng#threview",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "Your take-home pipeline works, but would it scale?",
+   "src": [
+    "Glassdoor, data engineer",
+    "https://www.glassdoor.com/Interview/Machina-Labs-Data-Engineer-Interview-Questions-EI_IE5180689.0,12_KO13,26.htm#InterviewReview_95078472"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DE-063",
+   "ref": "dataeng#thlayout",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "Take-home: build a data project from a short requirements document within a week.",
+   "src": [
+    "Glassdoor, data engineer",
+    "https://www.glassdoor.com/Interview/Torqata-Interview-Questions-E6727031.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DE-064",
+   "ref": "dataeng#method",
+   "jobs": [
+    "analytics-eng"
+   ],
+   "kind": "final",
+   "words": "How would you model the data of a delivery marketplace?",
+   "src": [
+    "PracHub, analytics engineer, 2026",
+    "https://prachub.com/interview-experiences/instacart-analytics-engineer-interview-experience-seven-sql-questions-in-an-hour-then-a-three-interview-final-loop"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "DE-065",
+   "ref": "dataeng#clicks",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "How do raw grocery app events become dashboards for analysts and leaders? Design the pipeline.",
+   "src": [
+    "PracHub, data engineer, 2026",
+    "https://prachub.com/companies/meta/positions/data-engineer"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "DE-066",
+   "ref": "dataeng#supply",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "Model grocery purchases and prices, so we can report by store, product and price.",
+   "src": [
+    "PracHub, data engineer, 2026",
+    "https://prachub.com/companies/meta/positions/data-engineer"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "DE-067",
+   "ref": "analytics#pr-success",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "Which metrics show that a feature works, and which tables and charts do you need?",
+   "src": [
+    "PracHub, data engineer, 2026",
+    "https://prachub.com/companies/meta/positions/data-engineer"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "DE-068",
+   "ref": "bi#star",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "Design a star schema that shows transactions almost in real time.",
+   "src": [
+    "PracHub, data engineer, 2025",
+    "https://prachub.com/companies/meta/positions/data-engineer"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "DE-069",
+   "ref": "bi#quality",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "How would you monitor this pipeline, and who gets an alert?",
+   "src": [
+    "Glassdoor, senior data platform engineer",
+    "https://www.glassdoor.com/Interview/How-would-you-take-care-of-monitoring-and-alerting-of-the-pipeline-Asked-about-great-expectations-usage-QTN_8696490.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DE-070",
+   "ref": "dataeng#clicks",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "Design a real-time pipeline for ad clicks. What about late and repeated clicks?",
+   "src": [
+    "Glassdoor, data engineer",
+    "https://www.glassdoor.com/Interview/Google-Data-Engineer-Interview-Questions-EI_IE9079.0,6_KO7,20.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DE-071",
+   "ref": "dataeng#scd2",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "A fact arrives before its dimension row. How do you load it?",
+   "src": [
+    "Glassdoor, data engineer",
+    "https://www.glassdoor.com/Interview/Interview-Questions-1-Data-Modeling-Design-data-model-in-order-to-track-product-from-Vendor-Amazon-warehouse-Custo-QTN_1925705.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DE-072",
+   "ref": "dataeng#snowflake",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "What is clustering in Snowflake, and how does it make a query faster?",
+   "src": [
+    "Glassdoor, data engineer",
+    "https://www.glassdoor.com/Interview/data-engineer-snowflake-interview-questions-SRCH_KO0,23.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DE-073",
+   "ref": "dataeng#sfchange",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "Explain the main Snowflake features: streams, tasks, clones, Time Travel, sharing and Snowpipe.",
+   "src": [
+    "Glassdoor, Snowflake developer",
+    "https://www.glassdoor.com/Interview/united-states-snowflake-consultant-interview-questions-SRCH_IL.0,13_KO14,34.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DE-074",
+   "ref": "dataeng#rides",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "How would you link riders, drivers, vehicles and trips with keys?",
+   "src": [
+    "DataDriven, data engineer, 2025",
+    "https://datadriven.io/companies/uber/interview"
+   ],
+   "year": 2025
+  }
  ],
  "refs": {
-  "coding#nth": {"ask":"Find the third highest salary.","also":["Find the second highest salary.","Show the top five products by sales. How do you treat ties?","Which category sold most in each region?"]},
-  "coding#having": {"ask":"Which departments have more than half of their staff above target, but slower growth than the company?","also":["Which customers used all three payment types?","Which users called at least three different people last week?","Which values does only this user own?"]},
-  "coding#dates": {"ask":"For each day, count the distinct users who were active in the 7 days ending that day.","also":["Count daily, weekly and monthly active users.","Show a three-day moving average of deposits.","From clock-in and clock-out rows, how many hours did each employee work?"]},
-  "coding#speed": {"ask":"This report reads one table three times, for views, carts and buyers. How would you make it faster?","also":["UNION or UNION ALL, and which is faster?","How do you speed up a SQL query?","How do a subquery, a CTE and a correlated subquery differ?"]},
-  "db#joins": {"ask":"Write a query that shows every customer and the number of paid orders, including customers with none.","also":["Which employees have never worked on a Marketing project?","Which neighborhoods have no users?","Find the rows that also exist in another table, without a join."]},
-  "coding#fanout": {"ask":"Table a has keys 1,1,2,NULL and table b has 1,2,2,3,NULL. How many rows does each join return?","also":["Which rows does this query return from these two tables?","Can this WHERE condition move into the ON clause?","Is one key column enough for this join?"]},
-  "coding#islands": {"ask":"Find the users who logged in on at least 3 days in a row.","also":["Group each user's events into sessions.","These time ranges overlap. What is the total time, counted once?","Which customer rented most over full weeks in a row?"]},
-  "coding#latest": {"ask":"Return each customer's most recent loan. Two loans can share an open date.","also":["How many follows are active now, from a log of follows and unfollows?","Find the latest month with bookings and total it by country."]},
-  "coding#debug": {"ask":"This daily active users query returns wrong numbers. What is wrong, and how do you fix it?","also":["This query returns far fewer rows than expected. Find the bug.","This INSERT from a SELECT fails. Why?"]},
-  "coding#selfjoin": {"ask":"From one employees table with id, name and manager id, list every employee with their manager's name.","also":["Show each employee with their manager.","How many people borrowed a book on a day when somebody else returned one?"]},
-  "coding#history": {"ask":"Flag each sale priced below the average of the same product's three previous sales.","also":["Which departments have the most products selling at twice their usual daily revenue?","Find the books returned without being checked out first."]},
-  "coding#strings": {"ask":"A column holds text like plan=pro|seats=3. Split it and total the seats per plan.","also":["Pull the host and the path out of a web address in SQL.","Split a list in one column into rows."]},
-  "coding#state": {"ask":"Orders come in one by one. Fill each one if the stock left covers it. Which are filled?","also":[]},
-  "coding#reconcile": {"ask":"Our payments table and the processor's report both contain duplicate rows. Reconcile them by transaction.","also":["Records in two systems do not match. How do you find out why?","What share of users is in only one of two tables, and in both?","Check a daily table against a running total table."]},
-  "db#grouping": {"ask":"A table has duplicate rows. How do you find them, remove them, and stop them from coming back?","also":["Delete the duplicates, but keep the row with the lowest id.","Show me the duplicate rows in this table."]},
-  "db#window": {"ask":"How would you get the latest order for every customer?","also":["How do you compute a running total?","Show the growth from month to month.","For each loan, what share has been paid off so far, by date?"]},
-  "bi#sql": {"ask":"Join these tables and total them by group. How do you know the numbers are right?","also":["How many orders and how many different customers are in this table?","Which five models are most efficient, when the totals sit in several tables?"]},
-  "dai-sql": {"ask":"In what order does SQL run a query, and how do the join types differ?","also":["What is an anti-join?","UNION or UNION ALL: what is the difference?","How do you get the top rows in each group?"]},
-  "dataeng#sqlmodel": {"ask":"You store the times cars cross a bridge. Write a query for the fastest crossing today.","also":["How long did each user stay on a page, based on their next event?","Why a window function and not a self join?"]},
-  "dataeng#cumulative": {"ask":"Maintain a table of lifetime sales per product that also takes in today's sales.","also":["Add today's data to a cumulative history table. How do you keep it fast?"]},
-  "dataeng#sfchange": {"ask":"Write a Snowflake flow that uses a stream, a task and Time Travel.","also":["Explain Snowflake streams, tasks, clones, Time Travel, data sharing and Snowpipe.","How would you merge live sales with history in Snowflake?"]},
-  "bi#scd": {"ask":"Explain slowly changing dimensions.","also":["How do you keep the history of who managed each store?"]},
-  "bi#live": {"ask":"How do you work through a live SQL question?","also":["Talk me through your query while the rules change."]},
-  "oa#exactsql": {"ask":"Your SQL returns the right numbers in a timed test but scores zero. Why?","also":[]},
-  "gdb-tte": {"ask":"What share of users came back within a year, if some left only a few months ago?","also":["What share of users never booked again after their first cancellation?"]},
-  "bi#case": {"ask":"Charging sessions fell 15% last week. How would you find out why?","also":["A number on our dashboard dropped. How do you find out why?"]},
-  "dataeng#method": {"ask":"Design the data model for a photo sharing app.","also":["Design a data model for a delivery marketplace.","The metric is vague. Which tables do you build?"]},
-  "dataeng#lakehouse": {"ask":"What is a lakehouse, and how does it differ from a warehouse?","also":["Explain the medallion architecture.","What is Delta Lake?","Design bronze, silver and gold layers for retail data."]},
-  "dataeng#snowflake": {"ask":"Queries slowed as a table grew from 10 GB to 2 TB. How do you find out why?","also":["What is clustering in Snowflake?","How would you make a slow Snowflake query faster?"]},
-  "dataeng#spark": {"ask":"Explain narrow and wide transformations, and how you would speed up a slow join.","also":["What is a broadcast join?","What is data skew, and how do you fix it?","When would you still pick Hadoop over Spark?"]},
-  "sup-ch-dw": {"ask":"What is the difference between OLTP and OLAP, or a database and a data warehouse?","also":[]},
-  "dataeng#supply": {"ask":"Model a product's path from the vendor to the warehouse to the customer.","also":["Model grocery purchases and prices for reports by store, product and price."]},
-  "dataeng#scd2": {"ask":"Build a type 2 customer dimension that tracks address and membership. How do you load it daily?","also":["A fact arrives before its dimension row. How do you load it?"]},
-  "dataeng#answer": {"ask":"Design a pipeline on AWS that keeps up as the data volume grows.","also":["How do you design ETL for very large data?","Design a pipeline that streams customer transactions from several sources into Snowflake."]},
-  "dataeng#rides": {"ask":"Design the tables for a ride sharing app: riders, drivers, vehicles, trips and payments.","also":["Design a ride sharing schema. What changes past 1 TB?","Pick one KPI for a ride app. How would you improve it?"]},
-  "dataeng#clicks": {"ask":"Design the pipeline from raw app events to dashboards for analysts and leaders.","also":["Design a real-time ad click pipeline.","Model click events from several devices, with sessions.","Design the data side of a URL shortener."]},
-  "dataeng#daily": {"ask":"How do you make a daily load idempotent, and how would you backfill a month?","also":["Raw files arrive every day. What if one is missing or its columns change?"]},
-  "dataeng#trending": {"ask":"Design a system that ranks the top 10 titles by category for each time window.","also":["Show trending dishes by city in near real time.","Count ride requests in each 15 minute window of a stream."]},
-  "dataeng#scale": {"ask":"Your trips table passed 1 TB. How do you lay it out, and why?","also":["How would you partition the data and scale the system?"]},
-  "dataeng#thload": {"ask":"Show how you would load a CSV file of orders into a database safely.","also":["Read nested JSON with PySpark and flatten it."]},
-  "dataeng#thlayout": {"ask":"Walk me through how you structured your take-home.","also":["Build a small pipeline the way you would at work, with tests and documentation."]},
-  "dataeng#threview": {"ask":"Your solution loads everything into memory. What happens at a hundred times the data?","also":["Present your take-home pipeline, then change it live.","Would your solution scale?"]},
-  "dataeng#cdc": {"ask":"How does change data capture work, and when would you use it instead of a timestamp filter?","also":["Two databases with different schemas change all the time. How do you build one view?"]},
-  "analytics#pr-success": {"ask":"A new feature helps users dispute credit report errors. How would you measure whether it works?","also":["How would you measure how much people engage with posts in a feed?","Which success metrics would you pick for this feature, and which tables do they need?"]},
-  "design#pipeline": {"ask":"Design a pipeline for our daily sales report.","also":["How do you build an automated ETL pipeline that feeds a warehouse?"]},
-  "db#ddl": {"ask":"A migration took 10 milliseconds in staging and froze production for four minutes. Why?","also":["How do you add a column to a table with a billion rows without downtime?"]},
-  "design#ownproject": {"ask":"Tell me about a system you built.","also":["Walk me through a real-time pipeline you built."]},
-  "design#retries": {"ask":"Their API fails now and then. How do you handle it?","also":["An outside API that your pipeline needs keeps failing. What do you do?"]},
-  "dataeng#dbtinc": {"ask":"Tell me about a dbt incremental model you would build for a large events table.","also":["Have you worked with dbt incremental models?","What problems have you hit with Data Factory, Snowflake and dbt?"]},
-  "dai-mod": {"ask":"Walk me through how you design a star schema. How does a snowflake schema differ?","also":["Star schema or snowflake schema: which do you choose, and why?"]},
-  "bi#star": {"ask":"How do you design a data model?","also":["Design a star schema that shows transactions almost in real time."]},
-  "dataeng#monitor": {"ask":"How would you set up monitoring and alerting for this pipeline?","also":["How do you use a tool such as Great Expectations to check data?"]},
-  "dataeng#docs": {"ask":"Design a pipeline that processes documents end to end.","also":[]},
-  "dataeng#fitness": {"ask":"Design the schema for a fitness tracking app, and show a trend over time.","also":[]},
-  "dataeng#airflow": {"ask":"Two nightly jobs depend on each other. How do you manage that in Airflow?","also":["One nightly job must wait for another. How do you set that up?"]},
-  "dataeng#flaky": {"ask":"A nightly task fails in about 10% of runs. What do you do?","also":[]},
-  "dataeng#retention": {"ask":"Design cost-efficient ingestion and querying for 600 million Kafka events a day, kept for two years.","also":[]},
-  "dataeng#subs": {"ask":"Design a star schema for subscriptions, then write a query on it.","also":[]},
-  "dataeng#bookings": {"ask":"Design a data model for property bookings: users, hosts, listings, prices and reviews.","also":[]},
-  "dataeng#platform": {"ask":"Design a platform where each new data source is set up with a YAML config file.","also":[]},
-  "dataeng#active": {"ask":"Design a pipeline for hourly, daily and weekly active users, refreshed every hour.","also":[]},
-  "bi#incremental": {"ask":"What is an incremental model, and when would you use one?","also":["What is an incremental model in dbt?"]}
+  "coding#nth": {
+   "ask": "Find the third highest salary.",
+   "also": [
+    "Find the second highest salary.",
+    "Show the top five products by sales. How do you treat ties?",
+    "Which category sold most in each region?"
+   ]
+  },
+  "coding#having": {
+   "ask": "Which departments have more than half of their staff above target, but slower growth than the company?",
+   "also": [
+    "Which customers used all three payment types?",
+    "Which users called at least three different people last week?",
+    "Which values does only this user own?"
+   ]
+  },
+  "coding#dates": {
+   "ask": "For each day, count the distinct users who were active in the 7 days ending that day.",
+   "also": [
+    "Count daily, weekly and monthly active users.",
+    "Show a three-day moving average of deposits.",
+    "From clock-in and clock-out rows, how many hours did each employee work?"
+   ]
+  },
+  "coding#speed": {
+   "ask": "This report reads one table three times, for views, carts and buyers. How would you make it faster?",
+   "also": [
+    "UNION or UNION ALL, and which is faster?",
+    "How do you speed up a SQL query?",
+    "How do a subquery, a CTE and a correlated subquery differ?"
+   ]
+  },
+  "db#joins": {
+   "ask": "Write a query that shows every customer and the number of paid orders, including customers with none.",
+   "also": [
+    "Which employees have never worked on a Marketing project?",
+    "Which neighborhoods have no users?",
+    "Find the rows that also exist in another table, without a join."
+   ]
+  },
+  "coding#fanout": {
+   "ask": "Table a has keys 1,1,2,NULL and table b has 1,2,2,3,NULL. How many rows does each join return?",
+   "also": [
+    "Which rows does this query return from these two tables?",
+    "Can this WHERE condition move into the ON clause?",
+    "Is one key column enough for this join?"
+   ]
+  },
+  "coding#islands": {
+   "ask": "Find the users who logged in on at least 3 days in a row.",
+   "also": [
+    "Group each user's events into sessions.",
+    "These time ranges overlap. What is the total time, counted once?",
+    "Which customer rented most over full weeks in a row?"
+   ]
+  },
+  "coding#debug": {
+   "ask": "This daily active users query returns wrong numbers. What is wrong, and how do you fix it?",
+   "also": [
+    "This query returns far fewer rows than expected. Find the bug.",
+    "This INSERT from a SELECT fails. Why?"
+   ]
+  },
+  "coding#selfjoin": {
+   "ask": "From one employees table with id, name and manager id, list every employee with their manager's name.",
+   "also": [
+    "Show each employee with their manager.",
+    "How many people borrowed a book on a day when somebody else returned one?"
+   ]
+  },
+  "coding#history": {
+   "ask": "Flag each sale priced below the average of the same product's three previous sales.",
+   "also": [
+    "Which departments have the most products selling at twice their usual daily revenue?",
+    "Find the books returned without being checked out first."
+   ]
+  },
+  "coding#strings": {
+   "ask": "A column holds text like plan=pro|seats=3. Split it and total the seats per plan.",
+   "also": [
+    "Pull the host and the path out of a web address in SQL.",
+    "Split a list in one column into rows."
+   ]
+  },
+  "coding#state": {
+   "ask": "Orders come in one by one. Fill each one if the stock left covers it. Which are filled?",
+   "also": []
+  },
+  "coding#reconcile": {
+   "ask": "Our payments table and the processor's report both contain duplicate rows. Reconcile them by transaction.",
+   "also": [
+    "Records in two systems do not match. How do you find out why?",
+    "What share of users is in only one of two tables, and in both?",
+    "Check a daily table against a running total table."
+   ]
+  },
+  "db#grouping": {
+   "ask": "A table has duplicate rows. How do you find them, remove them, and stop them from coming back?",
+   "also": [
+    "Delete the duplicates, but keep the row with the lowest id.",
+    "Show me the duplicate rows in this table."
+   ]
+  },
+  "db#window": {
+   "ask": "How would you get the latest order for every customer?",
+   "also": [
+    "How do you compute a running total?",
+    "Show the growth from month to month.",
+    "How many follows are active now, from a log of follows and unfollows?",
+    "Return each customer's most recent loan. Two loans can share an open date.",
+    "Find the latest month with bookings and total it by country.",
+    "For each loan, what share has been paid off so far, by date?"
+   ]
+  },
+  "bi#sql": {
+   "ask": "Join these tables and total them by group. How do you know the numbers are right?",
+   "also": [
+    "How many orders and how many different customers are in this table?",
+    "Which five models are most efficient, when the totals sit in several tables?"
+   ]
+  },
+  "dai-sql": {
+   "ask": "In what order does SQL run a query, and how do the join types differ?",
+   "also": [
+    "What is an anti-join?",
+    "UNION or UNION ALL: what is the difference?",
+    "How do you get the top rows in each group?"
+   ]
+  },
+  "dataeng#sqlmodel": {
+   "ask": "You store the times cars cross a bridge. Write a query for the fastest crossing today.",
+   "also": [
+    "How long did each user stay on a page, based on their next event?",
+    "Why a window function and not a self join?"
+   ]
+  },
+  "dataeng#cumulative": {
+   "ask": "Maintain a table of lifetime sales per product that also takes in today's sales.",
+   "also": [
+    "Add today's data to a cumulative history table. How do you keep it fast?"
+   ]
+  },
+  "dataeng#sfchange": {
+   "ask": "Write a Snowflake flow that uses a stream, a task and Time Travel.",
+   "also": [
+    "Explain Snowflake streams, tasks, clones, Time Travel, data sharing and Snowpipe.",
+    "How would you merge live sales with history in Snowflake?"
+   ]
+  },
+  "bi#scd": {
+   "ask": "Explain slowly changing dimensions.",
+   "also": [
+    "How do you keep the history of who managed each store?"
+   ]
+  },
+  "bi#live": {
+   "ask": "How do you work through a live SQL question?",
+   "also": [
+    "Talk me through your query while the rules change."
+   ]
+  },
+  "oa#exactsql": {
+   "ask": "Your SQL returns the right numbers in a timed test but scores zero. Why?",
+   "also": []
+  },
+  "gdb-tte": {
+   "ask": "What share of users came back within a year, if some left only a few months ago?",
+   "also": [
+    "What share of users never booked again after their first cancellation?"
+   ]
+  },
+  "bi#case": {
+   "ask": "Charging sessions fell 15% last week. How would you find out why?",
+   "also": [
+    "A number on our dashboard dropped. How do you find out why?"
+   ]
+  },
+  "dataeng#method": {
+   "ask": "Design the data model for a photo sharing app.",
+   "also": [
+    "Design a data model for a delivery marketplace.",
+    "The metric is vague. Which tables do you build?"
+   ]
+  },
+  "dataeng#lakehouse": {
+   "ask": "What is a lakehouse, and how does it differ from a warehouse?",
+   "also": [
+    "Explain the medallion architecture.",
+    "What is Delta Lake?",
+    "Design bronze, silver and gold layers for retail data."
+   ]
+  },
+  "dataeng#snowflake": {
+   "ask": "Queries slowed as a table grew from 10 GB to 2 TB. How do you find out why?",
+   "also": [
+    "What is clustering in Snowflake?",
+    "How would you make a slow Snowflake query faster?"
+   ]
+  },
+  "dataeng#spark": {
+   "ask": "Explain narrow and wide transformations, and how you would speed up a slow join.",
+   "also": [
+    "What is a broadcast join?",
+    "What is data skew, and how do you fix it?",
+    "When would you still pick Hadoop over Spark?"
+   ]
+  },
+  "sup-ch-dw": {
+   "ask": "What is the difference between OLTP and OLAP, or a database and a data warehouse?",
+   "also": []
+  },
+  "dataeng#supply": {
+   "ask": "Model a product's path from the vendor to the warehouse to the customer.",
+   "also": [
+    "Model grocery purchases and prices for reports by store, product and price."
+   ]
+  },
+  "dataeng#scd2": {
+   "ask": "Build a type 2 customer dimension that tracks address and membership. How do you load it daily?",
+   "also": [
+    "A fact arrives before its dimension row. How do you load it?"
+   ]
+  },
+  "dataeng#answer": {
+   "ask": "Design a pipeline on AWS that keeps up as the data volume grows.",
+   "also": [
+    "How do you design ETL for very large data?",
+    "Design a pipeline that streams customer transactions from several sources into Snowflake."
+   ]
+  },
+  "dataeng#rides": {
+   "ask": "Design the tables for a ride sharing app: riders, drivers, vehicles, trips and payments.",
+   "also": [
+    "Design a ride sharing schema. What changes past 1 TB?",
+    "Pick one KPI for a ride app. How would you improve it?"
+   ]
+  },
+  "dataeng#clicks": {
+   "ask": "Design the pipeline from raw app events to dashboards for analysts and leaders.",
+   "also": [
+    "Design a real-time ad click pipeline.",
+    "Model click events from several devices, with sessions.",
+    "Design the data side of a URL shortener."
+   ]
+  },
+  "dataeng#daily": {
+   "ask": "How do you make a daily load idempotent, and how would you backfill a month?",
+   "also": [
+    "Raw files arrive every day. What if one is missing or its columns change?"
+   ]
+  },
+  "dataeng#trending": {
+   "ask": "Design a system that ranks the top 10 titles by category for each time window.",
+   "also": [
+    "Show trending dishes by city in near real time.",
+    "Count ride requests in each 15 minute window of a stream."
+   ]
+  },
+  "dataeng#scale": {
+   "ask": "Your trips table passed 1 TB. How do you lay it out, and why?",
+   "also": [
+    "How would you partition the data and scale the system?"
+   ]
+  },
+  "dataeng#thload": {
+   "ask": "Show how you would load a CSV file of orders into a database safely.",
+   "also": [
+    "Read nested JSON with PySpark and flatten it."
+   ]
+  },
+  "dataeng#thlayout": {
+   "ask": "Walk me through how you structured your take-home.",
+   "also": [
+    "Build a small pipeline the way you would at work, with tests and documentation."
+   ]
+  },
+  "dataeng#threview": {
+   "ask": "Your solution loads everything into memory. What happens at a hundred times the data?",
+   "also": [
+    "Present your take-home pipeline, then change it live.",
+    "Would your solution scale?"
+   ]
+  },
+  "dataeng#cdc": {
+   "ask": "How does change data capture work, and when would you use it instead of a timestamp filter?",
+   "also": [
+    "Two databases with different schemas change all the time. How do you build one view?"
+   ]
+  },
+  "analytics#pr-success": {
+   "ask": "A new feature helps users dispute credit report errors. How would you measure whether it works?",
+   "also": [
+    "How would you measure how much people engage with posts in a feed?",
+    "Which success metrics would you pick for this feature, and which tables do they need?"
+   ]
+  },
+  "design#pipeline": {
+   "ask": "Design a pipeline for our daily sales report.",
+   "also": [
+    "How do you build an automated ETL pipeline that feeds a warehouse?"
+   ]
+  },
+  "db#ddl": {
+   "ask": "A migration took 10 milliseconds in staging and froze production for four minutes. Why?",
+   "also": [
+    "How do you add a column to a table with a billion rows without downtime?"
+   ]
+  },
+  "se#manager": {
+   "ask": "Tell me about a system you built.",
+   "also": [
+    "Walk me through a real-time pipeline you built."
+   ]
+  },
+  "design#retries": {
+   "ask": "Their API fails now and then. How do you handle it?",
+   "also": [
+    "An outside API that your pipeline needs keeps failing. What do you do?"
+   ]
+  },
+  "bi#star": {
+   "ask": "How do you design a data model?",
+   "also": [
+    "Design a star schema that shows transactions almost in real time.",
+    "Walk me through how you design a star schema. How does a snowflake schema differ?",
+    "Star schema or snowflake schema: which do you choose, and why?"
+   ]
+  },
+  "bi#quality": {
+   "ask": "How would you set up monitoring and alerting for this pipeline?",
+   "also": [
+    "How do you use a tool such as Great Expectations to check data?"
+   ]
+  },
+  "dataeng#docs": {
+   "ask": "Design a pipeline that processes documents end to end.",
+   "also": []
+  },
+  "dataeng#fitness": {
+   "ask": "Design the schema for a fitness tracking app, and show a trend over time.",
+   "also": []
+  },
+  "dataeng#airflow": {
+   "ask": "Two nightly jobs depend on each other. How do you manage that in Airflow?",
+   "also": [
+    "One nightly job must wait for another. How do you set that up?"
+   ]
+  },
+  "dataeng#flaky": {
+   "ask": "A nightly task fails in about 10% of runs. What do you do?",
+   "also": []
+  },
+  "dataeng#retention": {
+   "ask": "Design cost-efficient ingestion and querying for 600 million Kafka events a day, kept for two years.",
+   "also": []
+  },
+  "dataeng#subs": {
+   "ask": "Design a star schema for subscriptions, then write a query on it.",
+   "also": []
+  },
+  "dataeng#bookings": {
+   "ask": "Design a data model for property bookings: users, hosts, listings, prices and reviews.",
+   "also": []
+  },
+  "dataeng#platform": {
+   "ask": "Design a platform where each new data source is set up with a YAML config file.",
+   "also": []
+  },
+  "dataeng#active": {
+   "ask": "Design a pipeline for hourly, daily and weekly active users, refreshed every hour.",
+   "also": []
+  },
+  "bi#incremental": {
+   "ask": "What is an incremental model, and when would you use one?",
+   "also": [
+    "What is an incremental model in dbt?",
+    "Tell me about a dbt incremental model you would build for a large events table.",
+    "Have you worked with dbt incremental models?",
+    "What problems have you hit with Data Factory, Snowflake and dbt?"
+   ]
+  },
+  "bi#comeback": {
+   "ask": "Of the users who signed up each month, what share came back the next month? Write the SQL."
+  },
+  "dataeng#starsnow": {
+   "ask": "Star schema or snowflake schema: which do you choose, and why?"
+  }
  },
- "missing": [
-  {"ask":"Of the users who signed up each month, what share came back the next month? Write the SQL.","rows":["SQL-033","SQL-081"],"jobs":["data-eng","data-analyst"],"why":"No part shows this query. coding#dates counts active users, and gdb-tte explains why everybody needs the full time to come back, but without SQL. Only the task dai-sql-s07 has it. Both rows are matched to those two parts until a part exists."},
-  {"ask":"Star schema or snowflake schema: which do you choose, and why?","rows":["DE-049","DE-058"],"jobs":["data-eng","analytics-eng"],"why":"The answer exists only inside the long part dai-mod, below its first screen. No part has it as its own question with a 30-second answer. DE-049 is matched to bi#scd for the other half of its question, and DE-058 to dai-mod."}
- ],
+ "missing": [],
  "dupes": [
-  {"refs":["bi#dashboard","ae-dash"],"why":"Both answer \"Here is a dashboard, what would you change?\" with the same checks in the same order."},
-  {"refs":["bi#reconcile","ae-rec"],"why":"Both answer \"Your number and finance's number differ\" with the same questions, three lists and an amount for each cause."},
-  {"refs":["bi#looker","ae-look"],"why":"Both explain views, Explores, the primary key and the relationship that protect totals in Looker."},
-  {"refs":["bi#semantic","ae-met"],"why":"Both explain a full metric definition and why a semantic layer keeps it in one place."},
-  {"refs":["bi#saas","ae-saas"],"why":"Both explain monthly recurring revenue and its five changes, and list the same cases to agree on first."},
-  {"refs":["bi#ai","ae-aid"],"why":"Both explain how to check SQL that an AI tool wrote: one row per what, one total, the last day."},
-  {"refs":["db#window","coding#latest"],"why":"Both answer \"the latest row for each customer\" with ROW_NUMBER, newest first, a tie-breaker and an outer filter."},
-  {"refs":["bi#incremental","dataeng#dbtinc"],"why":"Basics and depth of one question, the dbt incremental model: late rows, unique key, full refresh."},
-  {"refs":["bi#star","dai-mod"],"why":"Both teach the four design steps, the grain and the star schema. dai-mod adds star against snowflake and history types."},
-  {"refs":["dai-sql","ana-sql"],"why":"Both are long SQL summaries: order of the clauses, joins and double counting, ranking, latest row, NULL."},
-  {"refs":["dai-dbt","bi#dbt"],"why":"Both answer how to set up a dbt project: staging, intermediate and marts, ref and source, tests."},
-  {"refs":["dai-pipe","dataeng#daily"],"why":"Both answer how to rerun a daily load without duplicates, and how a backfill picks its dates. dai-pipe has more on Airflow."},
-  {"refs":["bi#case","analytics#pr-drop"],"why":"Both answer \"This number fell, how do you find out why?\" pr-drop says itself that it holds the follow-ups."},
-  {"refs":["bi#reconcile","design#reconcile"],"why":"The same method for two askers, finance and a customer: compare by ID, three lists, one cause at a time."}
+  {
+   "refs": [
+    "bi#dashboard",
+    "bi#dashboard"
+   ],
+   "why": "Both answer \"Here is a dashboard, what would you change?\" with the same checks in the same order."
+  },
+  {
+   "refs": [
+    "bi#reconcile",
+    "bi#reconcile"
+   ],
+   "why": "Both answer \"Your number and finance's number differ\" with the same questions, three lists and an amount for each cause."
+  },
+  {
+   "refs": [
+    "bi#looker",
+    "bi#looker"
+   ],
+   "why": "Both explain views, Explores, the primary key and the relationship that protect totals in Looker."
+  },
+  {
+   "refs": [
+    "bi#semantic",
+    "bi#semantic"
+   ],
+   "why": "Both explain a full metric definition and why a semantic layer keeps it in one place."
+  },
+  {
+   "refs": [
+    "bi#saas",
+    "bi#saas"
+   ],
+   "why": "Both explain monthly recurring revenue and its five changes, and list the same cases to agree on first."
+  },
+  {
+   "refs": [
+    "bi#ai",
+    "bi#ai"
+   ],
+   "why": "Both explain how to check SQL that an AI tool wrote: one row per what, one total, the last day."
+  },
+  {
+   "refs": [
+    "db#window",
+    "db#window"
+   ],
+   "why": "Both answer \"the latest row for each customer\" with ROW_NUMBER, newest first, a tie-breaker and an outer filter."
+  },
+  {
+   "refs": [
+    "bi#incremental",
+    "bi#incremental"
+   ],
+   "why": "Basics and depth of one question, the dbt incremental model: late rows, unique key, full refresh."
+  },
+  {
+   "refs": [
+    "bi#star",
+    "bi#star"
+   ],
+   "why": "Both teach the four design steps, the grain and the star schema. dai-mod adds star against snowflake and history types."
+  },
+  {
+   "refs": [
+    "dai-sql",
+    "dai-sql"
+   ],
+   "why": "Both are long SQL summaries: order of the clauses, joins and double counting, ranking, latest row, NULL."
+  },
+  {
+   "refs": [
+    "bi#dbt",
+    "bi#dbt"
+   ],
+   "why": "Both answer how to set up a dbt project: staging, intermediate and marts, ref and source, tests."
+  },
+  {
+   "refs": [
+    "dataeng#daily",
+    "dataeng#daily"
+   ],
+   "why": "Both answer how to rerun a daily load without duplicates, and how a backfill picks its dates. dai-pipe has more on Airflow."
+  },
+  {
+   "refs": [
+    "bi#case",
+    "bi#case"
+   ],
+   "why": "Both answer \"This number fell, how do you find out why?\" pr-drop says itself that it holds the follow-ups."
+  },
+  {
+   "refs": [
+    "bi#reconcile",
+    "design#reconcile"
+   ],
+   "why": "The same method for two askers, finance and a customer: compare by ID, three lists, one cause at a time."
+  }
  ]
 }

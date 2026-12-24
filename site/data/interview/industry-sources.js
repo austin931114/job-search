@@ -26,7 +26,9 @@ window.INTERVIEW = window.INTERVIEW || {};
       footer: "Unofficial study notes. Every company and number in a sample answer that is not cited is made up for practice. Not affiliated with any employer, regulator or site named here."
     },
     sources: {
-      count: { g: COUNT, t: "Research note 41: the employers in each industry, what their postings name, the counts behind the tags, and every source with its date", u: "https://github.com/austin931114/job-search/blob/main/research/41-industry-knowledge-2026-12-23.md" }
+      count: { g: COUNT, t: "Research note 41: the employers in each industry, what their postings name, the counts behind the tags, and every source with its date", u: "https://github.com/austin931114/job-search/blob/main/research/41-industry-knowledge-2026-12-23.md" },
+      "ncua-updates-interest-rate-risk-supervisory-fram": { g: "Industry data and surveys", t: "NCUA: Updates to the interest rate risk supervisory framework", u: "https://ncua.gov/regulation-supervision/letters-credit-unions-other-guidance/updates-interest-rate-risk-supervisory-framework-0" },
+      "ecfr-section-741": { g: "Regulators, laws and standards bodies", t: "eCFR: 12 CFR 741.3", u: "https://www.ecfr.gov/current/title-12/chapter-VII/subchapter-A/part-741/subpart-A/section-741.3" }
     },
     topicGroups: [
       { id: "how", title: "The industry question itself" },
@@ -78,7 +80,7 @@ window.INTERVIEW = window.INTERVIEW || {};
     group: "how",
     imp: "more",
     title: "The industry question: what they listen for",
-    see: "se#t-why support#t-y-product hire#t-manager",
+    see: "hire#t-manager support#t-y-product",
     what: "\"What do you know about our industry?\" tests whether you looked, whether you understand how the employer earns its money, and whether you can tie your work to it. A good answer takes about a minute: the business, one number, one change, one rule, and a question back.",
     why: "Every job family on this site can get this question. In the saved postings, business words such as customers, revenue, risk and outcomes come up far more often than any law or standard. [[count]]",
     table: {

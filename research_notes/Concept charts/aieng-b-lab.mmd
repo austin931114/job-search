@@ -1,0 +1,14 @@
+flowchart TD
+  accTitle: RLHF and DPO: with or without a reward model
+  accDescr: RLHF trains a reward model on people's rankings and then tunes the model with reinforcement learning. DPO skips both and tunes the model directly on pairs of preferred and rejected answers.
+  subgraph s2 [DPO]
+    direction TB
+    p[Preferred and<br/>rejected pairs] --> d[Tune directly<br/>on the pairs]
+    d --> m2[Tuned model]
+  end
+  subgraph s1 [RLHF]
+    direction TB
+    r[People rank<br/>answers] --> w[Train a<br/>reward model]:::key
+    w --> l[Reinforcement<br/>learning]
+    l --> m1[Tuned model]
+  end

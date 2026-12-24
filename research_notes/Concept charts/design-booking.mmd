@@ -1,0 +1,13 @@
+sequenceDiagram
+  accTitle: Two people want the same seat
+  accDescr: Mia and Ben want seat F8 at the same second. One database update holds it for Mia for ten minutes. Ben's changes no row, so he hears that it is gone. Mia's bank sets the money aside, F8 is sold, the money moves last.
+  participant M as Mia
+  participant S as Our server
+  participant B as Ben
+  M->>S: Hold F8
+  B->>S: Hold F8
+  Note over S: One update,<br/>only if free:<br/>one wins
+  S-->>M: Held 10 min
+  S-->>B: F8 is gone
+  M->>S: Pay by card
+  S-->>M: Sold, then<br/>charged

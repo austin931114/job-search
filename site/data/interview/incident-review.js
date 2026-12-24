@@ -6,7 +6,7 @@
       d: "Roll back, switch over or turn off the broken part. The cause can wait an hour, and the customer's users can't. [[coe_why]]" },
     { same: "incident#inc-lead", imp: "more", t: "One person leads.",
       d: "The lead decides, hands out tasks and keeps everyone informed. When the lead starts to debug, nobody is leading." },
-    { same: "incident#inc-sev", imp: "more", t: "Severity is about the business, not about the noise.",
+    { same: "support#u-queue", imp: "more", t: "Severity is about the business, not about the noise.",
       d: "Ask who can't do what, and how many they are. A calm customer who loses payments comes before a loud one with a slow report." },
     { same: "incident#inc-update", imp: "more", t: "Every update has three parts.",
       d: "What we know, what we're doing, and when you'll hear from us again. Send it on time, even when nothing is new." },

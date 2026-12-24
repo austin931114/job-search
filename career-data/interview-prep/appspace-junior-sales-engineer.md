@@ -9,7 +9,7 @@
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
 **Evidence strength:** Weak: the employer publishes its general hiring steps, but no candidate report exists for any sales engineer or pre-sales role at Appspace; about 12 reports for other roles are search summaries, mostly from 2014 to 2023, and the two prep-site guides found are gated and may be machine-written.
 **Process in one line:** employer page: a pre-screen with a Talent Acquisition Specialist, Google Meet interviews with the hiring manager, a team leader, a peer or a stakeholder, for some specialty roles a skills assessment, a mock demo or an in-person lunch, then feedback and the offer; no sales engineer report; one customer success loop took about two weeks (February 2022) [candidate reports only].
-**Study first:** [Discovery: what does the customer need?](../../site/subject.html?id=discovery), [The mock demo](../../site/subject.html?id=demo), [Explain it in plain words](../../site/subject.html?id=explain)
+**Study first:** [Discovery call and mock demo](../../site/subject.html?id=discovery), [Explain it in plain words, and train a customer](../../site/subject.html?id=explain)
 **Biggest risk:** the pay may sit below your $80,000 floor and the loop will probe a pre-sales record you do not have, so ask for the range at the first call and back every customer-facing claim with one concrete client story.
 
 ## The 15-minute version (More important)
@@ -129,29 +129,26 @@ Typical: 4 to 5 steps [inferred from JD and the careers page]. Time: no data for
 Study sheet for the job family: [Solutions engineer](../../site/prepare.html?job=solutions)
 
 In order of importance:
-- More important: [Discovery: what does the customer need?](../../site/subject.html?id=discovery) `discovery`: discovery and technical qualification are the first duties named.
-- More important: [The mock demo](../../site/subject.html?id=demo) `demo`: the most likely special round.
-- More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: the posting asks you to present technical concepts in an accessible way.
+- More important: [Discovery call and mock demo](../../site/subject.html?id=discovery) `discovery`: discovery and technical qualification are the first duties named; the most likely special round.
+- More important: [Explain it in plain words, and train a customer](../../site/subject.html?id=explain) `explain`: the posting asks you to present technical concepts in an accessible way.
 - More important: [When the questions go deeper than you know](../../site/subject.html?id=limit) `limit`: the posting says documentation won't always have the answer, and it values how you learn over what you know.
 - More important: [Proof of concept, business case and questionnaires](../../site/subject.html?id=pilot) `pilot`: proofs of concept and RFP answers are duties.
-- More important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: the posting asks for 1 to 2 years, and the evaluation's first red-flag question is why a junior role after 4+ years of engineering.
+- More important: [Why this job, why them, and why you?](../../site/subject.html?id=why) `why`: the posting asks for 1 to 2 years, and the evaluation's first red-flag question is why a junior role after 4+ years of engineering; moved up 2026-12-23, because Appspace Customer Success Manager loops asked who the clients are (date uncertain; [11]); know the customer facts in the "why us" bullet above.
 - More important: [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay`: pay is not posted, and the posting says a range may be shared early; ask for it first.
 - More important: [Objections, competitors and salespeople](../../site/subject.html?id=objections) `objections`: working with an account executive, including one who over-promises.
-- More important: [Saying no, and feedback to the product team](../../site/subject.html?id=advise) `advise`: a consultative approach and work with Product and Sales are named.
+- More important: [Angry customers, and saying no](../../site/subject.html?id=angry) `angry`: a consultative approach and work with Product and Sales are named.
 - More important: [Connect two systems](../../site/subject.html?id=design-connect) `design-connect`: integrations and solution design are named; keep Appspace and a customer's systems in step.
-- More important: [Why this job, and why them?](../../site/subject.html?id=why) `why`: moved up 2026-12-23, because Appspace Customer Success Manager loops asked who the clients are (date uncertain; [11]); know the customer facts in the "why us" bullet above.
 - More important: [What do you know about our industry?](../../site/subject.html?id=ind-how) `ind-how`: the reported question on who Appspace's clients are ([11]); it builds a one-minute answer: who pays whom, one number with its date, one change from 2025 or 2026, and where your work fits.
 - More important: [B2B SaaS: seats, usage and outcome prices](../../site/subject.html?id=ind-saas) `ind-saas`: a SaaS environment and RFP answers are named ([1]); it names Appspace among the seat-priced employers that the 2026 seat compression touches, and its deal rules cover the SOC 2 report, data processing agreement and security questions a buyer sends before signing.
 - Less important: [How sign-in works: Google login, company login and tokens](../../site/subject.html?id=signin) `signin`: single sign-on is the integration buyers ask about first [inferred from JD]; the posting does not name it.
-- Less important: [Solutions engineer: the rounds](../../site/subject.html?id=rounds-solutions) `rounds-solutions`: how these loops run elsewhere, including junior SE loops, since Appspace has no report.
+- Less important: [Solutions engineer: the rounds, and the technical talk](../../site/subject.html?id=rounds-solutions) `rounds-solutions`: how these loops run elsewhere, including junior SE loops, since Appspace has no report; how content gets from an editor to a screen.
 - Less important: [The interviewer plays the customer](../../site/subject.html?id=roleplay) `roleplay`: a mock discovery call is a role-play.
-- Less important: [The technical talk without code](../../site/subject.html?id=tech-talk) `tech-talk`: how content gets from an editor to a screen.
 - Less important: [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api`: the API side of integrations; the posting does not name APIs.
 - Less important: [Many customers, sign-in and the security review](../../site/subject.html?id=design-access) `design-access`: security questions inside RFPs [inferred from JD].
 - Less important: [Agents that act, and their limits](../../site/subject.html?id=agents) `agents`: Appspace's assistants and agents act within user permissions.
 - Less important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: an AI-forward product; say how you check AI answers.
 - Less important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`: the behavioral questions.
-- Less important: [Keeping a customer: account interviews](../../site/subject.html?id=tam-account) `tam-account`: Appspace customer success loops asked how you plan customer success work ([12]), and its presentation topic includes a mock demo; but account reviews are post-sale work, and this posting is pre-sales.
+- Less important: [Keeping a customer: onboarding, accounts at risk, renewals](../../site/subject.html?id=tam-account) `tam-account`: Appspace customer success loops asked how you plan customer success work ([12]), and its presentation topic includes a mock demo; but account reviews are post-sale work, and this posting is pre-sales.
 - Less important: [SQL](../../site/subject.html?id=sql) `sql`: a prep site's Appspace Customer Success Engineer guide centers on SQL for customer issues ([17], prep-site claim); the posting does not name SQL.
 - Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: the posting names no coding test, and coding questions appear only in Appspace developer reports; no reports either way for this role.
 

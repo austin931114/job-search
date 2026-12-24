@@ -107,11 +107,11 @@ In order of importance:
 - More important: [Pipeline and award numbers at a government contractor](../../site/subject.html?id=growth-ops) `growth-ops`: pipeline reviews, win rate, PWin, gate reviews and color teams.
 - More important: [Pipeline and forecast numbers](../../site/subject.html?id=salesops) `salesops`: pipeline health and forecasts are named.
 - More important: [CRM data: duplicates, clean records and safe bulk changes](../../site/subject.html?id=crm-data) `crm-data`: the WinIT focal point duty.
-- More important: [Data quality](../../site/subject.html?id=quality) `quality`: improving data quality in the CRM is a named duty.
+- More important: [Data quality and event tracking](../../site/subject.html?id=quality) `quality`: improving data quality in the CRM is a named duty.
 - More important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`: every Leidos report describes a behavioral panel.
 - More important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: ChatGPT and Claude are basic qualifications.
 - More important: [Excel](../../site/subject.html?id=excel) `excel`: a basic qualification; one report asked about VLOOKUP.
-- More important: [Improve a dashboard](../../site/subject.html?id=dash) `dash` and [Explain it in plain words](../../site/subject.html?id=explain) `explain`: dashboards and leadership updates are named.
+- More important: [Improve a dashboard](../../site/subject.html?id=dash) `dash` and [Explain it in plain words, and train a customer](../../site/subject.html?id=explain) `explain`: dashboards and leadership updates are named.
 - More important: [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile`: awards reconciliation with Finance.
 - More important: [Walk me through your project](../../site/subject.html?id=project) `project`: resume questions in the panel.
 - More important: [Sales and revenue operations: the rounds](../../site/subject.html?id=rounds-revops) `rounds-revops`.
@@ -120,9 +120,9 @@ In order of importance:
 - More important: [What do you know about our industry?](../../site/subject.html?id=ind-how) `ind-how`: the same 2025 interview question, answered in about a minute.
 - More important: [CRM setup and sales systems from the builder's side](../../site/subject.html?id=crm-admin) `crm-admin`: WinIT and Deltek Vantagepoint, what a capture CRM holds, and a focal point's measures for data quality, adoption, reporting and integration; the posting names them.
 - More important: [Power BI](../../site/subject.html?id=powerbi) `powerbi` and [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api`: Power BI and APIs are preferred in the posting.
-- Less important: [The sales operations case](../../site/subject.html?id=ops-case) `ops-case` and [Business cases: why did this number move?](../../site/subject.html?id=bizcase) `bizcase`: 4 Reston financial analyst reports had a group case; none for this kind of job.
+- Less important: [The sales operations case](../../site/subject.html?id=ops-case) `ops-case` and [Business cases](../../site/subject.html?id=bizcase) `bizcase`: 4 Reston financial analyst reports had a group case; none for this kind of job.
 - Less important: [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics) `metrics` and [SQL](../../site/subject.html?id=sql) `sql`: not named in the posting; no reports either way.
-- Less important: [Why this job, and why them?](../../site/subject.html?id=why) `why` and [Your questions to them](../../site/subject.html?id=questions) `questions`.
+- Less important: [Why this job, why them, and why you?](../../site/subject.html?id=why) `why` and [Your questions at the end, and the follow-up](../../site/subject.html?id=questions) `questions`.
 - Less important: [Work authorization and citizenship](../../site/subject.html?id=hire-auth) `hire-auth`: the application asks export-control questions on birthplace, residence and citizenships, and the first call may ask about work authorization.
 - Can skip: none.
 

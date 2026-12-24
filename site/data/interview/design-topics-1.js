@@ -31,7 +31,12 @@
         ]
       },
       more: [
-        "A rough plan for 45 minutes: ask until minute 8, follow one record until 13, draw until 25, break it until 35, choose until 40, then the first version and their questions. Do not recite the names of the steps in the interview. One sentence on how you go on is enough, then follow them."
+        "A rough plan for 45 minutes: ask until minute 8, follow one record until 13, draw until 25, break it until 35, choose until 40, then the first version and their questions. Do not recite the names of the steps in the interview. One sentence on how you go on is enough, then follow them.",
+        "**Four ways to break it.** The other side is down. The same thing comes twice. Somebody sees what they must not see. Ten times as much comes in one hour. For each one, say what the user sees, where the work waits, and who notices.",
+        "**Three to five boxes are enough.** Name each box after its job, and write on each arrow what moves, and how often. One row fits most integrations: a receiver that checks, saves and answers fast, a queue, a worker that can do the same job twice without harm, and a database. What fails five times goes aside with an alert, and a nightly comparison finds what got lost.",
+        "**How to practice.** For each design, write down three decisions: what you chose, what you turned down, and why. Know one database, one queue and one way to run code very well. Do one design out loud each week, with a friend who changes a requirement in the middle. Practice once with a drawing and once without: in one Amazon report the interviewer wanted no diagram and kept raising the requirements [[a_amazon2]].",
+        "**Broad or deep?** Two people who used to hire at AWS disagree. One wants solid knowledge in every main area for the phone round. The other says that depth in what you have really used beats a wide list. Two sentences on each area and two areas in depth cover both. [[aws_hire26 djinn]]",
+        "**Your last sentences.** Name the first version and the number that should move, what you left out, and the risk that worries you most, with how you would test it."
       ],
       ex: {
         label: "Worked scenario: the first minutes",
@@ -45,10 +50,14 @@
         "**You end with a list.** End with the first version, its price, and the one fact that would change it."
       ],
       checks: [
-        "\"I would use Kafka\" in the first minute, before anyone said how fresh the data must be.",
+        "\"I would use Kafka\" in the first minute, before anyone said how fresh the data must be. Say first what the box has to do. Then name one product you know, and why it fits here.",
         "Twenty questions and no design.",
         "Only the path where everything works.",
-        "\"It depends\", and then nothing."
+        "\"It depends\", and then nothing.",
+        "Silence while you draw.",
+        "No numbers at all: users, records per day, seconds, dollars.",
+        "Defending the first drawing after the facts have changed.",
+        "A list of services without a decision. A former AWS hiring manager turned such answers down even when the list was correct [[djinn]]."
       ],
       next: [
         { q: "Nobody knows the volume. Now what?", a: "I assume a number, say which box depends on it, and move on. We can correct it later." },
@@ -56,7 +65,8 @@
         { q: "The worker fills up first. What do you do?", a: "I add workers, because the queue lets them share the load. Then I check what they call next, since ten times the workers also means ten times the calls to the database and to the partner." },
         { q: "The partner allows only 50 calls a second. Now?", a: "Then more workers do not help. I keep the queue, hold our rate under their limit, and ask whether they take many records in one call. If the busy hour still does not fit, the line gets longer and empties later, and I tell the customer by when." },
         { q: "You have two weeks.", a: "One team, one direction, one type of record. A person handles the rare cases by hand." },
-        { q: "Which part would you build first?", a: "The riskiest one that I can test in a day. Often that is access to the other system." }
+        { q: "Which part would you build first?", a: "The riskiest one that I can test in a day. Often that is access to the other system." },
+        { q: "80,000 records, 100 in each call, 10 calls a second. How long does it take?", a: "800 calls, so 80 seconds. The limit is not the problem. I would spend the time on the rows that get refused." }
       ],
       q: "How do you approach a design question?",
       a: "I start with the customer, not with the boxes. First I ask who uses this, what they do today, and how we will know that it worked. Then I pin down four things: how much data, how fresh it has to be, which system is right when two disagree, and what is sensitive. If nobody knows, I say my assumption out loud. Next I follow one record from start to finish, and only then do I draw the parts: where data comes in, where it waits, what processes it, where it is stored, and who sees it. Then I try to break it. What if the other system is down, sends the same thing twice, or sends it late? I finish with a choice: the simple version I would ship first, what it gives up, and the one fact that would make me change it. Then I check that with the customer, and we agree on a small pilot.",
@@ -73,7 +83,7 @@
       ],
       s: "palantir qualtrics accounts",
       own: "one time you found out what people really needed before you built something.",
-      see: "se#t-design devops#t-design"
+      see: "devops#t-design"
     },
     {
       id: "kinds",
@@ -137,7 +147,7 @@
       ],
       s: "accounts postings note33",
       own: "which of the eight shapes you have already done at work, and one example of it.",
-      see: "se#t-loopfde se#t-loopse se#t-sa se#t-impl se#t-decomp"
+      see: "se#t-loopfde se#t-sa se#t-impl se#t-decomp"
     },
     {
       id: "clarify",
@@ -181,7 +191,9 @@
         { q: "Everything is important. What first?", a: "Then I ask about cost: \"Which of these cost you money last week?\" That usually leaves two." },
         { q: "I can't tell you that.", a: "Fine. I will assume one and mark it. If it turns out different, this box changes and the others stay." },
         { q: "What do you assume, and why that number?", a: "A round number, with what it rests on: \"You have 40 stores, so I assume 2,000 orders a day, and five times the average rate in the busiest hour.\" A number with a reason is easy to correct." },
-        { q: "Your guess was ten times too low. What changes?", a: "I go back to the box that depended on it, as I said at the start. Usually the number of workers and the partner's limit change, and the rest stays. If the database was sized on that number, I say what it costs to grow it." }
+        { q: "Your guess was ten times too low. What changes?", a: "I go back to the box that depended on it, as I said at the start. Usually the number of workers and the partner's limit change, and the rest stays. If the database was sized on that number, I say what it costs to grow it." },
+        { q: "A manager asks for \"a report of late payments\". How do you turn that into requirements?", a: "I ask which decision it supports and who uses it, for example a collections lead who decides each morning whom to call. The story: as a collections lead, I want a daily list of members 30 or more days late, sorted by balance, so that I call the largest risks first. A criterion: given a member is 31 days late, when the list runs at 7 a.m., then the member appears with the balance. I agree with the data owner what counts as late, and I show a quick mock-up before anyone builds it." },
+        { q: "How do you gather the requirements of a whole project, not of one talk?", a: "I read what exists, interview each stakeholder alone, and watch the work, because people forget to mention steps and workarounds. A workshop then agrees the scope and the order. Each requirement goes back to the person who gave it to confirm. \"Jira's levels, and what a BRD holds\" compares the four ways." }
       ],
       q: "You have five minutes with the customer's operations lead. What do you ask?",
       a: "I ask for a real case first: show me the last time this went wrong. Who noticed, what did it cost, and what did they do by hand? A real case gives me names, numbers and steps that a general description hides. Then I ask three short ones. How many of these a day? How soon does someone act on it? And who else touches this data? Now I know the size, the speed and the people. Then I ask what they already tried, because that saves me from proposing it again. My last question is about the end: what would make you call this a success in three months? I want a number, such as fewer calls or a day saved. Then I say it all back in two sentences and ask what I got wrong. They almost always correct something, and that correction is the most useful minute of the talk.",
@@ -193,9 +205,9 @@
         "**Words that hide a trap.** \"Everyone\" hides access rules. \"Real time\" hides a business need. \"All the data\" hides a first load. \"Simple\" hides a system nobody has looked at.",
         "**Regulated data.** Ask which fields, not only \"is it sensitive\". A design without the birth date may avoid a long review.",
         "**The other system is a black box.** Ask for one example record, the name of the person who runs it, and the last time it was down. Three answers tell you more than its brochure.",
-        "**What they grade here.** GitLab lists discovery skills as one of seven criteria for its architect panel [[gitlabpanel]]. In a 2023 survey of 103 pre-sales managers, discovery scored 8.44 of 10 in importance, slightly above solution design with 8.22 [[survey]]."
+        "**Three more that can change the plan.** By when must it run? What may it cost? What must never break?"
       ],
-      s: "accounts postings gitlabpanel",
+      s: "accounts postings",
       own: "one question that changed a project of yours.",
       see: "se#t-discovery se#p-vague"
     },

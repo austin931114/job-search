@@ -79,13 +79,6 @@ window.CARD["exiger-technical-account-manager"] = {
   {
    "tier": "more",
    "ids": [
-    "rounds-similar"
-   ],
-   "why": "names the TAM loop directly."
-  },
-  {
-   "tier": "more",
-   "ids": [
     "api"
    ],
    "why": "REST and webhooks are named."
@@ -199,7 +192,7 @@ window.CARD["exiger-technical-account-manager"] = {
   {
    "tier": "more",
    "ids": [
-    "advise"
+    "angry"
    ],
    "why": "a change order with a client, a written change to the agreed scope priced and approved before the work starts; the posting names change orders."
   },
@@ -207,8 +200,7 @@ window.CARD["exiger-technical-account-manager"] = {
    "tier": "more",
    "ids": [
     "warehouse",
-    "monitoring",
-    "onboarding"
+    "monitoring"
    ],
    "why": "Snowflake, watching machine learning models in the cloud, and quarterly business reviews are all named in the posting; no reports either way."
   },

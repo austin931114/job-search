@@ -1,0 +1,9 @@
+flowchart TD
+  accTitle: How to split documents, and how big
+  accDescr: Cut at headings, clauses or rows if the document has them, and at paragraphs if not. Start near 500 tokens, test two or three sizes on real questions, and keep the one with the best recall at 5.
+  d{{Headings, clauses<br/>or rows?}}
+  d -->|yes| h[Cut there,<br/>keep the title]
+  d -->|no| p[Cut at paragraphs,<br/>then sentences]
+  h & p --> s[About 500 tokens,<br/>small overlap]
+  s -->|on 50 real questions| t[Test two or<br/>three sizes]:::key
+  t -->|recall at 5| k[Keep the best size]:::good

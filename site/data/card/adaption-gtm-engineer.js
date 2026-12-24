@@ -197,16 +197,9 @@ window.CARD["adaption-gtm-engineer"] = {
   {
    "tier": "less",
    "ids": [
-    "hire-fit"
-   ],
-   "why": "why a GTM role after data and AI engineering; give the pull toward GTM, the parts you have built, and a reason to stay."
-  },
-  {
-   "tier": "less",
-   "ids": [
     "why"
    ],
-   "why": "one thing about Adaption you looked up, such as the AutoScientist launch."
+   "why": "why a GTM role after data and AI engineering; give the pull toward GTM, the parts you have built, and a reason to stay; one thing about Adaption you looked up, such as the AutoScientist launch."
   },
   {
    "tier": "less",
@@ -246,7 +239,7 @@ window.CARD["adaption-gtm-engineer"] = {
   {
    "tier": "less",
    "ids": [
-    "demo"
+    "discovery"
    ],
    "why": "no reports either way; the posting names no demo, and the job builds tools for sellers rather than selling."
   },

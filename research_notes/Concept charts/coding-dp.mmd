@@ -1,0 +1,8 @@
+flowchart TD
+  accTitle: Rest or work today? Pays 500, 900, 600
+  accDescr: On day three you can rest and keep yesterday's best, 900, or work and add today's 600 to the best of two days ago, 500. The larger one, 1,100, is the best up to today.
+  a([Pays: 500, 900, 600]) --> t["Best two days ago: 500"]
+  a --> y["Best yesterday: 900"]
+  t -->|"work: add 600"| m[Take the larger]:::key
+  y -->|"rest: still 900"| m
+  m --> r["Best up to today: 1,100"]:::good

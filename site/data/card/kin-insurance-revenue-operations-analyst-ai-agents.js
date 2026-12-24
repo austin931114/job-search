@@ -132,7 +132,7 @@ window.CARD["kin-insurance-revenue-operations-analyst-ai-agents"] = {
   {
    "tier": "more",
    "ids": [
-    "writing"
+    "reply"
    ],
    "why": "structured written summaries are required."
   },
@@ -175,7 +175,7 @@ window.CARD["kin-insurance-revenue-operations-analyst-ai-agents"] = {
     "why",
     "questions"
    ],
-   "why": "."
+   "why": "the posting asks for 0 to 2 years, so expect \"why this level?\""
   },
   {
    "tier": "less",
@@ -183,13 +183,6 @@ window.CARD["kin-insurance-revenue-operations-analyst-ai-agents"] = {
     "ind-fin"
    ],
    "why": "it has a sentence for Kin, the combined ratio and the NAIC bulletin on AI."
-  },
-  {
-   "tier": "less",
-   "ids": [
-    "hire-fit"
-   ],
-   "why": "the posting asks for 0 to 2 years, so expect \"why this level?\""
   },
   {
    "tier": "less",

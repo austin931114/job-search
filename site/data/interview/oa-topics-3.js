@@ -10,7 +10,7 @@
       imp: "more",
       title: "AI rules in 2026: banned unless the round says otherwise",
       terms: ["interview-ai-policy", "proctoring"],
-      see: "se#t-aicoding coding#t-airound",
+      see: "coding#t-airound",
       what: "In 2026 the rule is set per round, not per company. An employer announces one round where AI is allowed and keeps the others AI-free, and a round that nobody described as an AI round is not one. In Karat's survey of 400 engineering leaders, 62% ban AI in interviews. [[karat_trends]]",
       table: {
         head: ["Employer", "Rule in 2026"],
@@ -31,13 +31,20 @@
       more: [
         "**Outside your tracker, the same split.** Meta allows AI in one of its two onsite coding rounds since October 2025, Canva in an AI-assisted coding screen since June 2025, while Goldman Sachs bans any outside source, ChatGPT and Google included, in its HireVue interviews. [[meta_hi canva fortune_gs]]",
         "**In-person rounds are back.** Google, McKinsey and Cisco have added in-person rounds to check remote screens. [[entrepreneur heise]]",
-        "**More in your tracker.** Sardine encouraged AI assistants in a coding interview format that it was trying in 2025 [[sardine_blog]]. Snowflake, Appian and Navy Federal state a rule but no penalty."
+        "**More in your tracker.** Sardine encouraged AI assistants in a coding interview format that it was trying in 2025 [[sardine_blog]]. Snowflake, Appian and Navy Federal state a rule but no penalty.",
+        "**Red Hat and Amazon.** Red Hat forbids AI in business and panel interviews. In technical interviews, some of its teams allow it, if you ask first and say what you use. [[e-rh]] Amazon told CNBC in 2025 that candidates have to confirm they won't use unauthorized tools, and its own page says that you do its assessments alone. [[e-cnbc e-atoz]]",
+        "**More employers that say no.** Anthropic: not in live interviews or take-homes, unless it says otherwise. [[anth_ai]] Google: not in interviews. [[google]] Palantir: the same, says a prep guide. [[ac_pal]] Datadog: not live, unless the interview is announced as AI coding. A take-home must be your own work, and you must be able to explain it. [[datadog]] One report from Microsoft in Taiwan, 2023, says that ChatGPT was not allowed. [[c_mstw2]]",
+        "**It depends on the round.** OpenAI's notes say which rounds allow AI. [[openai]] Stripe allows it in the last coding round, says a prep guide. [[ac_stripe]]",
+        "**Expected, or welcome.** Provectus expects it when you plan a solution for 90 minutes, and judges it. [[provectus]] WorkOS allows it. [[workos]] Algolia does, if you understand every setting [[algolia]], and Clicks Health, if you say how you used it. [[clicks]] GitLab welcomes open use in technical assessments, if you can explain it, but not AI answers read out in a conversation. [[gitlab]] At Sierra, software engineers build for two hours with their own tools, and then explain the result. [[sierra]] PostHog allows it on its trial day, and looks at how well you use it. [[e_ph]]",
+        "**Before the interview,** Elastic says that AI is fine for sorting your thoughts and polishing your resume, but the thinking has to be yours. [[elastic_hire]]",
+        "**Recorded interviews and AI notetakers.** Some employers record the interview themselves. Talkdesk's form asks if you agree, and says that a no will not affect your candidacy. [[talkdesk_job]] Others forbid your own tools: Lumana wants no real-time AI help, transcription or answer prompts, unless it has allowed them first. [[lumana]] So run no notetaker of your own without a yes."
       ],
       breaks: [
         "Assuming that an AI button on the platform means AI is allowed.",
         "Assuming that one round's rule carries over to the next.",
         "Using AI \"just for syntax\" where the test bans it, as CodeSignal's general test does.",
-        "A helper app running in the background."
+        "A helper app running in the background.",
+        "Using a tool where it is not allowed. At Datadog, hidden use can end the application. [[datadog]] Snowflake holds one coding interview in person, also to check that the work is your own. [[snow_ai]]"
       ],
       checks: [
         "Ask in writing before each round, as in the topic \"When the invitation arrives: what to ask\".",
@@ -127,7 +134,8 @@
       },
       why: "GitLab, Twilio, Datadog and Elastic publish that misuse may lead to disqualification, and Amazon's internal guidance, as reported in 2025, says the same. Elastic adds that misuse found after hire can lead to dismissal [[gitlab twilio_ai datadog elastic_ai itpro]]. Disclosing allowed use costs nothing, and hiding it carries the full risk.",
       more: [
-        "**A disclosure also shows judgment.** The AI-allowed rounds that Meta and Canva describe judge how you read, test and fix output, so make the line about how you checked it specific. [[canva meta_hi]]"
+        "**A disclosure also shows judgment.** The AI-allowed rounds that Meta and Canva describe judge how you read, test and fix output, so make the line about how you checked it specific. [[canva meta_hi]]",
+        "**Some published exercises ask for a record.** Matic wants at least one case where you had to correct the tool, and Cassi wants to know what you checked in each fix that it suggested. [[matic cassi]]"
       ],
       breaks: [
         "\"I used AI a bit\", with no detail.",
@@ -177,7 +185,8 @@
       more: [
         "**Count experience their way.** Fairfax counts 2,080 hours as a year, prorates part-time work and ignores hours over 40 a week [[ffx_equiv]], and its tips page calls the dates of each job critical for credit [[ffx_tips]].",
         "**Claim only what the history proves.** Fairfax compares your answers with your application [[ffx_tips]] and can reject false statements [[ffx_ch5]]. When a supplemental question asks for years with a tool, the duties for each job must show it.",
-        "**Virginia state agencies.** Every posting must warn that a simulated exercise may be required, but validated scored tests are not used for most jobs. [[va_210]]"
+        "**Virginia state agencies.** Every posting must warn that a simulated exercise may be required, but validated scored tests are not used for most jobs. [[va_210]]",
+        "**What happens to the form.** Loudoun County treats the resume as supplemental information only, and does not consider incomplete applications. [[loudoun_post]] At Prince William County, HR sends the top-ranked applications to the department, which usually contacts the people it will interview within one to three weeks of the closing date. [[pwc_faq]]"
       ],
       breaks: [
         "\"See resume\" in a duties field. Every open Loudoun posting says such applications are not considered. [[loudoun_board]]",
@@ -225,7 +234,7 @@
       more: [
         "**Ask how it is run.** No county page says whether a skills test is taken at home or on site. Read the invitation, and ask HR whether it is proctored, and whether it is pass or fail or ranked.",
         "**If a vendor runs it.** eSkill, one vendor that sells such tests, recommends Chrome, a wired connection and closing other programs, and reports scores only to the employer. [[eskill]]",
-        "**The panel itself.** The topic \"County IT jobs: the application, the panel and the checks\" covers the panel questions and the checks after it."
+        "**The panel itself.** \"County IT jobs: the panel and the checks\" covers the panel questions and the checks after it."
       ],
       breaks: [
         "Preparing only interview stories when the posting lists tools.",

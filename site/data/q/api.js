@@ -136,7 +136,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "s": "https://curl.se/docs/manpage.html",
     "from": [
-      "solutions-prep:api-04"
+      "solutions-prep:api-04",
+      "support-interview:nd-59"
     ],
     "imp": {
       "support": "more"
@@ -268,7 +269,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       3
     ],
-    "e": "The header lets the server recognise a retry of a request it already received, which makes a non-idempotent `POST` safe to retry. The key must be unique per operation and stay the same across its retries. The draft standard recommends a UUID or a similar random value.",
+    "e": "The header lets the server recognise a retry of a request it already received, which makes a non-idempotent `POST` safe to retry. The key must be unique per operation and stay the same across its retries. The draft standard recommends a UUID or a similar random value. Make the key once, before the retry loop, and save it with the order. Stripe may forget a key after 24 hours, so after that, first look up whether the payment went through.",
     "w": [
       "A new key per attempt makes every retry look like a new payment, which is the bug.",
       "One key for everything makes the server treat different payments as duplicates.",
@@ -277,7 +278,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "s": "https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/",
     "from": [
-      "solutions-prep:api-08"
+      "solutions-prep:api-08",
+      "support-reports:api-19"
     ],
     "imp": {
       "support": "more"
@@ -628,40 +630,6 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://builder.aws.com/content/3EumjoZascWd1oZiEgL8ORlv3qE/timeouts-retries-and-backoff-with-jitter",
     "from": [
       "support-reports:api-18"
-    ]
-  },
-  {
-    "id": "api-19",
-    "t": "api",
-    "topics": [
-      "api"
-    ],
-    "roles": [
-      "support"
-    ],
-    "imp": {
-      "support": "more"
-    },
-    "q": "A payment call times out, and the client sends it again. Some customers are charged twice, although the code sends an idempotency key. What do you look for in the code?",
-    "o": [
-      "Whether a new key is made for each try",
-      "Whether the key is long enough",
-      "Whether the timeout is long enough for slow payments",
-      "Whether the call uses `PUT`"
-    ],
-    "a": [
-      0
-    ],
-    "e": "The key says \"this is the same payment as before\". If the code makes it inside the retry loop, each try looks like a new payment. Make the key once, save it with the order, and use it again for every try. That helps only as long as the provider keeps the key, which can be just 24 hours at Stripe. Later than that, first look up whether the payment went through.",
-    "w": [
-      "",
-      "A short key could clash with another one. It wouldn't let the same payment through twice.",
-      "A longer timeout makes it rarer, but the problem is still there.",
-      "A key exists exactly because the call is a `POST`."
-    ],
-    "s": "https://docs.stripe.com/api/idempotent_requests",
-    "from": [
-      "support-reports:api-19"
     ]
   },
   {

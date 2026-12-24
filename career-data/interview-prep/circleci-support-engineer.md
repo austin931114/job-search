@@ -116,7 +116,7 @@ In order of importance:
 - More important: [Assistants over documents (RAG)](../../site/subject.html?id=rag) `rag`: agents answer from sources and help articles that you keep current, a named duty.
 - More important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: the posting requires hands-on use of AI tools at work, and a 2026 prep site reports a 90-minute round building with AI tools for engineers ([24]).
 - More important: [How to search for a fault, out loud](../../site/subject.html?id=method) `method`: the old reports describe a walkthrough of each troubleshooting step.
-- More important: [Log files and small scripts](../../site/subject.html?id=scripts) `scripts`: reading logs and writing scripts to reproduce problems are required.
+- More important: [Log files, scripts and SRE coding tasks](../../site/subject.html?id=scripts) `scripts`: reading logs and writing scripts to reproduce problems are required.
 - More important: [Inside Linux: signals, open files and tracing](../../site/subject.html?id=linux-inside) `linux-inside`: the posting requires the Linux command line; a build killed by a signal or stuck on open files is read with these tools [inferred from JD].
 - More important: [Kubernetes: a Pod that will not run](../../site/subject.html?id=k8s-bad) `k8s-bad`: kubectl and failing installs are named in the posting.
 - More important: [Kubernetes: how it works](../../site/subject.html?id=k8s) `k8s`: Helm and self-hosted installs are required; Helm is covered here.
@@ -125,7 +125,7 @@ In order of importance:
 - More important: [CI services and build machines: CircleCI, Bamboo, Mac and Windows builds](../../site/subject.html?id=ci) `ci`: CircleCI's own config, orbs, executors, contexts and runners, and an iOS build that fails at signing; iOS code signing is named in the posting.
 - More important: [OpenTelemetry by hand, sampling and tools by name](../../site/subject.html?id=otel) `otel`: experience with tracing and monitoring tools is a plus in the posting.
 - More important: [How sign-in works: Google login, company login and tokens](../../site/subject.html?id=signin) `signin`: SSO and OAuth troubleshooting is named, and it is a gap.
-- More important: [First reply, updates and handover](../../site/subject.html?id=reply) `reply`: incident updates and handoffs across time zones.
+- More important: [Write to a customer: first reply, updates, handover](../../site/subject.html?id=reply) `reply`: incident updates and handoffs across time zones.
 - More important: [Lead an incident](../../site/subject.html?id=incident) `incident`: incident updates and the on-call rotation are named.
 - More important: [Docker](../../site/subject.html?id=docker) `docker`: named in the posting and in the old take-home.
 - More important: [Git](../../site/subject.html?id=git) `git`: Git and code hosting sign-in are required.
@@ -134,8 +134,7 @@ In order of importance:
 - More important: [Security and identity](../../site/subject.html?id=ind-sec) `ind-sec`: the posting names vulnerability (CVE) triage as a nice to have and security basics as required; this topic explains the CVE and KEV lists and which flaws to fix first.
 - More important: [Vulnerability management: EPSS, VEX, scanners and ASPM](../../site/subject.html?id=vuln) `vuln`: CVE triage, a nice to have in the posting: whether a customer's build image is affected by a CVE.
 - More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: the posting names iOS code signing, support bundles and identity providers, which are gaps for you.
-- Less important: [Why this job, and why them?](../../site/subject.html?id=why) `why`: "why support" after engineering work.
-- Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: a gap is that your CV has no support title, and the posted band is below your usual target (report 022).
+- Less important: [Why this job, why them, and why you?](../../site/subject.html?id=why) `why`: "why support" after engineering work; a gap is that your CV has no support title, and the posted band is below your usual target (report 022).
 - Less important: [B2B SaaS: seats, usage and outcome prices](../../site/subject.html?id=ind-saas) `ind-saas`: it uses CircleCI's price in credits a minute as its example of usage pricing; the posting names no pricing, and there are no reports either way.
 - Less important: [AI tools, proctoring and disclosure in tests](../../site/subject.html?id=oa-ai) `oa-ai`: the AI-tools round is reported for engineers only ([24]); no reports either way for support, so ask for each round's AI rule in writing.
 - Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: no support reports either way; the posting names no algorithms; a 2025 Senior Software Engineer screen had an easy one ([18]), and a 2026 prep site says CircleCI asks fewer of them than many companies ([24]).

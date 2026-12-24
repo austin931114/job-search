@@ -23,7 +23,20 @@
           "**Rates.** Add up the top, add up the bottom, then divide. [[kb-additive]] Fees per kWh is 0.4818 that way. Averaging the three city rates gives 0.454, which is wrong for the network (tested).",
           "**Composite keys.** In the fee lines, `session_id` repeats for three sessions. `session_id` together with `fee_type` never repeats (tested). Before you join, say which columns make a row unique. Amazon names composite keys and temp tables as things you may be asked to talk about. [[amazon-bie]]",
           "**CTE or temp table?** A CTE lives for one query. A temp table lasts until your session ends, [[pg-temp]] so use one when several queries need the same heavy step."
-        ]
+        ],
+        { title: "Total the fees first, then join (tested)", code: [
+            "with fees as (",
+            "    select session_id, sum(amount) as fees",
+            "    from session_fees",
+            "    group by session_id",
+            ")",
+            "select s.station_id,",
+            "       sum(s.kwh)               as kwh,",
+            "       sum(coalesce(f.fees, 0)) as fees",
+            "from sessions s",
+            "left join fees f on f.session_id = s.session_id",
+            "group by s.station_id;"
+          ].join("\n"), note: "Joined directly, six sessions became nine rows. Sessions 101, 103 and 105 each have two fee lines, so their 40 kWh were counted twice, and the total went from 110 to 150 kWh. With the fees added up first: S1 60 kWh and $32, S2 35 kWh and $15, S3 15 kWh and $6." }
       ],
       breaks: [
         "**\"Add `DISTINCT`.\"** It covers up the wrong join.",
@@ -56,9 +69,6 @@
       basis: "know",
       s: "kb-grain lk-sym",
       deep: [
-        "**The default window stops early.** In PostgreSQL and most other databases, a window with an `ORDER BY` and no frame runs from the start of the group to the last row that ties with the current one. That is why `last_value` often returns the current row's value there. [[pg-window]] Snowflake is different: its `LAST_VALUE` covers the whole window by default. [[sf-lastvalue]] Write `ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING`, and it is right in both. Amazon Redshift does not accept a running total without a frame. [[rs-sum]]",
-        "**`NOT IN` and nulls.** If the list contains a null and there is no match, `NOT IN` returns null, never true. [[pg-sub]] On the example, `NOT IN` returned 0 rows and `NOT EXISTS` returned the correct 2 (tested).",
-        "**`QUALIFY`** filters on a window function after it has been computed. [[sf-qualify]] DuckDB accepts it too (tested). Amazon Redshift has it as well, and wants a table alias when `QUALIFY` comes right after `FROM`, as in `FROM raw r QUALIFY ...`. [[rs-qualify]] Apache Spark SQL has it from version 4.2.0 (July 2026). [[spark-420]] PostgreSQL and SQLite do not have it. There, put the window function in a CTE and filter outside.",
         "**`LAG`** looks back one row by default and returns null when there is no earlier row. [[pg-window]] It looks back one row, not one month, so a missing month gives a wrong comparison. See the exercise \"Month over month with a missing month\".",
         "**A key may not be enforced.** Amazon Redshift treats primary keys as hints for its planner. If a key is not really unique, even `SELECT DISTINCT` might return repeats. [[rs-keys]] Test keys yourself.",
         "**Distinct counts do not add up over time.** The example has 2 drivers in October and 3 in November, but 3 in total, not 5 (tested)."
@@ -121,7 +131,9 @@
         { q: "Finance says theirs is right.",
           a: "It may be, for their definition. The aim is to explain the gap, not to win." },
         { q: "The meeting is in an hour.",
-          a: "Say which number to use now, what you know, what you do not, and when you will finish." }
+          a: "Say which number to use now, what you know, what you do not, and when you will finish." },
+        { q: "Your total is higher than the source system's. What could cause that, and how do you test it?", a: "Extra rows, or a wider definition. Most often a join repeats rows: count the rows before and after each join, and look for order IDs that appear twice. Next come tax, test accounts or canceled orders that the source leaves out: rebuild the total with its rule. Then dates: if the extra orders are all from the first or last days of the month, it is a cutoff or a time zone. Last comes timing: if the gap shrinks when both run now, one side was loaded later. [[postgresql-queries-table-expressions]]" },
+        { q: "The gap is only 1%. Do you stop there?", a: "Not yet. I check whether it is one small cause, or two big ones that cancel out. Then I compare it with the tolerance that we agreed on. If the causes are small and known, I write them down and stop. A gap that grows each month is a difference in the rules, and it will not stay at 1%." }
       ],
       q: "Your dashboard and finance disagree. What do you do?",
       a: "First I ask questions, because I do not know yet who is right. What does each number include: refunds, tax, discounts? Which date does each one use, and in which time zone? When was each one pulled? Which system have we agreed to trust? Then I fix one period and compare the two at the lowest level both have, usually the order ID. That gives me three lists: rows only in mine, rows only in theirs, and rows in both with different amounts. Each list usually has one cause, so I put a dollar figure on each. I stop when the causes add up to the gap, and I say what is still open. Then I write to both teams: the right figure, why the two differ, and which one to use. If the gap will come back, I add a daily check.",
@@ -130,7 +142,7 @@
       basis: "know",
       s: "k-bi j-onebrief",
       deep: [
-        "**A small gap can hide big ones.** Two causes with opposite signs cancel. Compare by ID or by segment, not only the total. The worked scenario below has a $1 gap made of $6 and $5.",
+        "**A small gap can hide big ones.** Two causes with opposite signs cancel, so compare by ID or by segment, not only the total. Written out as a bridge: the dashboard says $26 for November. Take out a refund that it missed (minus 6): $20. Add an October charge that was paid in November (plus 5): $25, which is Finance's number. The gap of $1 was made of $6 and $5, and next month they may not cancel out.",
         "**Time zones, with numbers.** US Eastern time is 5 hours behind UTC in winter and 4 in summer. In winter, a sale at 7:30 pm on the 31st is stored as 12:30 am on the 1st in UTC. In 2026 the clocks changed on November 1, because daylight saving time ends on the first Sunday of November. [[nist-dst]]",
         "**History that was overwritten.** If a customer's region is overwritten (type 1), last year's report by region changes today. The old report was not wrong. Keep both and label them \"as reported\" and \"as restated\". See **Keeping history when a value changes**.",
         "**Distinct counts do not add up.** Monthly active users across three months is not the sum of the months. Two reports can both be right and still not add.",
@@ -203,7 +215,9 @@
           a: "Each size up doubles the credits per hour, and Snowflake says larger is \"not necessarily faster\" for small, basic queries. [[sf-wh]] It helps when a query spills to disk." },
         { q: "When do you build a summary table?", a: "When many people run the same heavy query between data loads." },
         { q: "How do you know the fix worked?",
-          a: "Same answer, less data read, and less time over several runs, not one." }
+          a: "Same answer, less data read, and less time over several runs, not one." },
+        { q: "Our warehouse bill doubled. What do you check?", a: "Which queries cost the most, and what started recently. Sort last month's queries by cost, and group them by the job or dashboard that ran them. The usual causes: a model that rebuilds in full each hour, a dashboard that refreshes every few minutes, a warehouse that never pauses, or one that was made larger, which doubles the credits for the same hours. Fix the biggest one, and measure again." },
+        { q: "A dashboard query got slow last month. Where do you look first?", a: "At what changed: more data, a new join, a new filter, or more people. Compare a fast run with a slow one: data read, rows after each join, and time waiting in line. If it waits before it starts, the warehouse is busy and the query is fine. The query history and the plan show which." }
       ],
       q: "This query is slow. What do you do?",
       a: "First I ask whether it needs to be fast, and for whom. Then I open the query plan, because it shows which step takes the time. I look for three things. Is it reading too much? If so, I pick only the columns I need and filter on the date column, so the database can skip most of the table. Is a join making extra rows? If the row count jumps after a join, I total one side first. Is the same heavy work running again and again? If a dashboard adds up the same table all day, I build a summary table once each morning. Only then do I think about a bigger machine, because that can hide the problem and costs more per hour. I change one thing at a time, and I check that the answer is still the same.",
@@ -217,7 +231,8 @@
         "**Partition or cluster in BigQuery?** Partitions let you see the cost before you run. Prefer clustering when each partition would be under about 10 GB. [[bq-part]] Clustering helps tables or partitions over 64 MB. [[bq-clust]]",
         "**Check the price first.** BigQuery can estimate the data a query will read (a dry run), and you can set a limit on what it may bill. [[bq-cost]]",
         "**Row databases use indexes.** In PostgreSQL, `WHERE lower(email) = 'x'` can use an index only if the index is on `lower(email)`. [[pg-exprindex]] `EXPLAIN ANALYZE` runs the query and shows real times and row counts. [[pg-explain]]",
-        "**Worked number.** A 2 TiB table has 40 equal columns and 365 equal days. `SELECT *` costs $12.50. Four columns cost $1.25. Four columns for seven days cost about 2 cents (worked out; real columns differ in size)."
+        "**Worked number.** A 2 TiB table has 40 equal columns and 365 equal days. `SELECT *` costs $12.50. Four columns cost $1.25. Four columns for seven days cost about 2 cents (worked out; real columns differ in size).",
+        "**BigQuery:** up to 10,000 partitions for a table, and clustering on up to four columns. To look at a few rows, use the table preview, which is free."
       ] },
     { id: "star", group: "model", imp: "more", title: "Dimensional modeling",
       why: "35 of 46 postings ask for data modeling, and 14 name star schemas, dimensional modeling or Kimball (our count). Nine of the ten published rubrics grade the data model or its grain. Candidates report a star schema round at Amazon [[c-amazon]].",
@@ -278,9 +293,13 @@
           a: "The source ID repeats once you keep history, and two systems can use the same ID for different things. [[kb-surrogate]]" },
         { q: "What if a fact arrives before its dimension row?",
           a: "Add a placeholder row marked unknown, then fill it in later. [[kb-late]]" },
-        { q: "Two dates on one fact?", a: "Use the date dimension twice, once per role. [[kb-role]]" }
+        { q: "Two dates on one fact?", a: "Use the date dimension twice, once per role. [[kb-role]]" },
+        { q: "Star schema or snowflake schema: which do you choose, and why?", a: "A star by default. In a snowflake, a dimension is split into more tables, such as product, subcategory and category. That saves little space, because dimension tables are small next to the facts, and it adds joins, which can make queries slower. I split one only if it is extremely large, if some facts use a key at a higher level, such as sales targets for each subcategory, or if history is kept at that higher level." },
+        { q: "An order has one freight charge and several lines. Where does the freight go?", a: "Not on every line: $15.00 on each of two lines adds up to $30.00. Split it across the lines with a rule that the business agrees on, so one fact table at line level holds everything. Keep the order number on each line, and the order's own keys, such as customer and date." },
+        { q: "Star schema or one big table?", a: "A star when several reports share the same things, such as stations and dates. One wide table when a single report needs speed and simple columns. The wide table repeats the station's details on every session, so when a station is renamed, many rows have to be built again. And it holds only one kind of row, so fee lines and sessions cannot both be in it. Usually I build the star first, and then the wide table from it." },
+        { q: "What is grain, and what goes wrong if you do not state it?", a: "The grain says what one row means, such as one row for each charging session. If nobody states it, people join tables at different levels, and the totals come out wrong without any error. Name the key that proves the grain, and test that it is unique. If the test fails, the grain is not what you said." }
       ],
-      q: "How do you design a data model?",
+      q: "How do you design a data model, such as a star schema?",
       a: "I use Kimball's four steps. First I pick the business process, for example charging sessions. Second I state the grain in one sentence: one row per charging session. I do that before I pick columns, because every column has to fit it. Third I list the dimensions, meaning the who, what, where and when: driver, station and date. Fourth I pick the numbers at that grain, like energy and minutes. Fees have a different grain, because one session can have several fee lines. So they get their own fact table, or I total them to the session first. The result is a star, with the fact table in the middle. I put a unique test on the key to prove the grain, and I try the model on two or three real questions before I build more.",
       short: "I use Kimball's four steps: pick the business process, state the grain in one sentence, list the dimensions, and pick the numbers at that grain. For charging sessions that is one row per session, with driver, station and date as dimensions. Fees can have several lines per session, so they get their own fact table or are totaled first. The result is a star, and a unique test on the key proves the grain.",
       points: ["**Four steps.** Business process, grain, dimensions, then the numbers at that grain.", "**Grain in one sentence.** One row per charging session, stated before picking any column.", "**Different grain, own table.** Fees with several lines per session get their own fact table, or are totaled first.", "**Star shape.** The fact table sits in the middle, with driver, station and date around it.", "**Prove it.** A unique test on the key, and two or three real questions before building more."],
@@ -294,7 +313,13 @@
         "**Junk dimension:** put several small flags into one table instead of having many tiny dimensions. [[ms-dims]]",
         "**Bus matrix:** a grid with business processes as rows and dimensions as columns. It shows which dimensions must be shared. [[kb-bus]]",
         "**Comparing two facts.** Total each one to the same dimensions first, then join the results. Kimball calls this drilling across. [[kb-conformed]]",
-        "**Late dimension changes** in a type 2 dimension mean adding a row and re-pointing the affected facts. [[kb-late]]"
+        "**Late dimension changes** in a type 2 dimension mean adding a row and re-pointing the affected facts. [[kb-late]]",
+        "**Rows for what is missing.** Give each dimension a few fixed rows, such as 0 for missing, -1 for unknown and -2 for does not apply. Then the key in the fact table is never null.",
+        "**Other numbers that do not add up.** Unit prices, temperatures and percentages cannot be summed, and revenue only within one currency. Store `discount_amount`, not only `discount_pct`. Open tickets or an account balance add up across stations but not across days: for a month, take the last day or the average.",
+        "**What did not happen.** A table of what was planned, minus the events, shows it, such as products on promotion that nobody bought.",
+        "**The two snapshot kinds.** A periodic snapshot has a row for every period, also when nothing happened. An accumulating snapshot has one date for each step, and often the number of days between the steps.",
+        "**A surrogate key also replaces a key of several columns,** so every join uses one short number.",
+        "**Two facts next to each other,** such as sessions and support tickets by station. Total each one by station and month, then use a full join, so that a station with tickets and no sessions still shows up. It works only if both use the same station table."
       ] },
     { id: "scd", group: "model", imp: "less", title: "Keeping history when a value changes",
       why: "It is quick to learn, and it proves that you understand history. Only 1 of 46 postings names slowly changing dimensions [[j-coreweave]], and candidates report it at Deliveroo [[c-deliveroo]]. Learn types 1 and 2 well. For type 3, the one-line definition is enough.",
@@ -347,7 +372,10 @@
         "**Too many versions** make the table hard to use. If a value changes often, Microsoft suggests storing it on the fact instead. [[ms-dims]]",
         "**Type 3 is uncommon.** Kimball calls it infrequent. [[kb-type3]] Microsoft says it is hard to use in a semantic model. [[ms-dims]]",
         "**In Power BI,** a refresh overwrites, which gives type 1. Type 2 has to be built upstream. [[pbi-star]]",
-        "**Late changes.** If you learn on November 20 that a change happened on November 5, you add or adjust rows and re-point the facts in between. [[kb-late]]"
+        "**Late changes.** If you learn on November 20 that a change happened on November 5, you add or adjust rows and re-point the facts in between. [[kb-late]]",
+        "**The other types.** Type 0 keeps the first value for good. Type 4 moves values that change often into a small dimension of their own. Type 6 is type 2 plus a column with today's value, overwritten on every version. After a type 1 change, rebuild the summary tables that use the value.",
+        "**When type 3 fits.** One planned change, such as new sales regions, when people want old and new next to each other. A second change loses the first value.",
+        "**Counting people.** Counting the rows of a type 2 table counts versions. Keep the source's own ID, and count that."
       ] },
     { id: "semantic", group: "model", imp: "more", title: "Metric definitions and semantic layers",
       why: "22 of 46 postings ask for semantic models, semantic layers or metric definitions, 14 of them for BI titles (our count). \"Visualization, metrics and reporting\" is a technical area in Amazon's loop [[amazon-bie]]. Learn to define a metric well. Writing the tool's code comes up less, unless the posting names the tool.",
@@ -397,12 +425,15 @@
       next: [
         { q: "Two teams disagree on active users. What do you do?",
           a: "Get both definitions in writing, show the gap on the same data, and let the owner choose. If both are needed, give them different names." },
-        { q: "Who should own a metric?", a: "The team that makes decisions with it. The data team owns the code." }
+        { q: "Who should own a metric?", a: "The team that makes decisions with it. The data team owns the code." },
+        { q: "Where should the logic be: in the dbt model, the semantic layer or the dashboard?", a: "Cleanup that is true for each row, such as \"this session is a test\", goes into the dbt model. Numbers that depend on how people group them, such as revenue per kWh, go into the semantic layer. The dashboard only shows them, because logic inside one dashboard cannot be reused or tested." },
+        { q: "Why can't you average the stations' rates to get the company's rate?", a: "Because stations sell different amounts. Rates of $0.53, $0.43 and $0.40 average $0.45, but $53 of fees on 110 kWh is $0.48. Add up the fees and the energy first, and divide last. That is a weighted average." },
+        { q: "What has to be settled before you write code for a metric?", a: "Which decision it supports, the formula, what counts and what is left out, which date it uses, how it can be split, its known limits, and who owns it. Then I test the definition with its owner on awkward cases: a refund next month, a test account, a visit that runs past midnight, a customer who leaves and comes back. [[handbook-kpis]]" }
       ],
       q: "What is a semantic layer, and why would a company want one?",
       a: "A semantic layer is one place where each business number is defined in code. Without it, finance, product and a dashboard can each write their own version of revenue and end up with three answers. With it, you define revenue once, say what it can be grouped by, and every tool uses that definition. The tool writes the SQL. LookML does this for Looker. Power BI has semantic models, Tableau has Tableau Semantics, and dbt, Snowflake and Databricks each have their own version. It also helps AI tools, because they can use a defined metric instead of guessing at joins. But the tool is the easy part. The hard part is agreeing on the rules: what counts, which date, whether refunds are in, and who owns it. I write that down first, get the owner to agree, and then put it in code.",
-      short: "A semantic layer is one place where each business number is defined in code. Without it, finance, product and a dashboard can each write their own version of revenue and end up with three answers. With it, every tool uses one definition, and AI tools can use it instead of guessing at joins. But the hard part is agreeing on the rules: what counts, which date, and who owns it.",
-      points: ["**One definition.** Each business number is defined once, in code, and every tool uses it.", "**Why it matters.** Without it, finance, product and a dashboard can get three answers for revenue.", "**Helps AI tools.** They use a defined metric instead of guessing at joins.", "**Rules before code.** Agree on what counts, which date and who owns it, then write the code."],
+      short: "I get one owner and one written definition: what counts, which date, and which rows stay out. Then I put it in one place in code, such as a semantic layer, so every dashboard reads the same number. When two teams disagree, I show them both results for one month and the rows that differ, and the owner decides. If both numbers are useful, I give them two different names, so nobody mixes them up.",
+      points: ["One owner, and one written definition.", "What counts, which date, and which rows stay out.", "One place in code, a semantic layer or a shared model.", "Show the rows that differ, not only the totals.", "Two useful numbers get two names."],
       basis: "know",
       s: "lk-what pbi-star dbt-metricflow sf-sem dbx-metric tab-next",
       deep: [
@@ -411,7 +442,8 @@
         "**Older examples look different.** As of December 2026, this layout needs dbt 1.12 or later, where simple metrics replaced measures. [[dbt-semantic]] Check the version when you copy a tutorial.",
         "**Entity types** are primary, foreign, unique and natural. [[dbt-semantic]]",
         "**Distinct counts** cannot be added across groups or months. The layer has to count again from the detail rows. In the example, 2 drivers plus 3 drivers is 3 people (tested).",
-        "**AI use.** Snowflake says its Cortex Agents read the semantic view and write SQL from it. [[sf-sem]] A wrong definition then spreads to every answer."
+        "**AI use.** Snowflake says its Cortex Agents read the semantic view and write SQL from it. [[sf-sem]] A wrong definition then spreads to every answer.",
+        "**Stop it from happening again.** Build the agreed number once, point every dashboard at it, and give the old version an end date."
       ] },
     { id: "saas", group: "model", imp: "less", title: "SaaS and finance metrics",
       why: "Move it to More important if the job sits with finance or revenue teams, or if the company sells subscriptions. 11 of 46 postings name finance teams or financial data, and six name subscription or customer-value metrics (our count). Onebrief wants familiarity with \"ARR, retention, unit economics\" [[j-onebrief]].",
@@ -457,7 +489,9 @@
         { q: "Do late payers count?",
           a: "Agree on it. Stripe counts past-due subscriptions as active, and removes them when they are canceled or marked unpaid. [[stripe-an]]" },
         { q: "Is usage-based billing in MRR?",
-          a: "Stripe leaves metered products out. [[stripe-an]] Other companies estimate it. Say which rule you used." }
+          a: "Stripe leaves metered products out. [[stripe-an]] Other companies estimate it. Say which rule you used." },
+        { q: "What is the difference between bookings, billings and revenue?", a: "Bookings are signed, billings are invoiced, revenue is earned, and cash is what has come in. A one-year contract for $12,000 is signed in March and billed every quarter from April. March: bookings of $12,000 and nothing else. April: billings of $3,000 and revenue of $1,000. The other $2,000 is deferred revenue. All of them can be right in the same month." },
+        { q: "Recurring revenue grew 5% last month. Is the business healthy?", a: "The total cannot tell. Split it into the five movements. $8,000 from new customers can hide that the existing ones shrank: plus 5,000 from upgrades, minus 2,000 from downgrades, minus 6,000 from customers who left. On a start of $100,000, net retention is 97% and gross retention is 92%. So I ask next which kind of customer left, and what the new ones cost to win." }
       ],
       q: "How would you model MRR?",
       a: "I would build one table with a row per customer per month, holding that customer's monthly recurring revenue. A yearly plan is divided by twelve. One-time fees and tax stay out. Then I compare each month with the month before and label the change. If the customer had nothing before, it is new, or returning if they paid us in the past. More than before is expansion, less is contraction, and down to zero is churn. Those five changes must add up to the difference between the two months, so I test that. Before I build it, I settle the hard cases with finance: when a cancellation counts, what to do with late payers, and how discounts work. Then I write the rules down, because most arguments about MRR are really about those cases.",
@@ -471,7 +505,9 @@
         "**Averages mix ages.** New customers often leave faster than old ones. Compare groups by the month they joined (cohorts), not one churn rate for all.",
         "**LTV is a rough estimate.** Stripe's version is average revenue per customer divided by the churn rate. [[stripe-an]] At $500 a month and 10% monthly churn, that is $5,000. At 5% churn it doubles, so a small error in churn moves it a lot (worked out).",
         "**Definitions differ between companies.** An industry group publishes standard ones for ARR, GRR, NRR and CAC. [[saas-board]] Public companies also have US guidance on explaining the metrics they report, in effect since February 25, 2020. [[sec-kpi]]",
-        "**Months close.** After finance closes a month, its numbers should stop changing. If your model recalculates history every night, keep a copy of what was reported."
+        "**Months close.** After finance closes a month, its numbers should stop changing. If your model recalculates history every night, keep a copy of what was reported.",
+        "**Check it against finance.** Take one closed month, and compare by customer, with an amount on every gap. The usual causes are tax, refunds, discounts, exchange rates and entries made by hand.",
+        "**Agree on two rules first.** Does a cancellation count on the day of the notice, or on the last day of service? And do discounts lower the number?"
       ] }
   ]);
 })();

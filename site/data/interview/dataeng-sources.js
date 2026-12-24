@@ -58,16 +58,12 @@ window.INTERVIEW = window.INTERVIEW || {};
       b_gd_appfolio: { g: SUM, t: "Glassdoor: AppFolio, a Kafka and Spark Streaming project walkthrough (search summary only)", u: GD + "They-asked-me-to-break-down-how-I-built-a-real-time-streaming-pipeline-using-Kafka-and-Spark-Streaming-including-schema-han-QTN_8226809.htm" },
       b_gd_c1: { g: SUM, t: "Glassdoor: Capital One data engineer interviews, failures from an external API (search summary only)", u: GD + "Capital-One-Data-Engineer-Interview-Questions-EI_IE3736.0,11_KO12,25.htm" },
       b_gd_adecco: { g: SUM, t: "Glassdoor: Adecco, a streaming design with Snowflake, Airflow and Python (search summary only)", u: GD + "Adecco-Interview-Questions-E1089_P3.htm" },
-      b_gd_das42: { g: SUM, t: "Glassdoor: DAS42, problems with Data Factory, Snowflake and dbt (search summary only)", u: GD + "DAS42-Interview-Questions-E2075769.htm" },
       b_gd_accenture: { g: SUM, t: "Glassdoor: Accenture Snowflake developer, Time Travel, a stream and a task (search summary only)", u: GD + "Accenture-Snowflake-Developer-Interview-Questions-EI_IE4138.0,9_KO10,29.htm" },
-      b_gd_paperless: { g: SUM, t: "Glassdoor: Paperless Post, what a dbt incremental model is (search summary only)", u: GD + "Paperless-Post-New-York-City-Interview-Questions-EI_IE555019.0,14_IL.15,28_IM615.htm" },
-      b_gd_tala: { g: SUM, t: "Glassdoor: Tala, experience with dbt incremental models (search summary only)", u: GD + "Tala-Interview-Questions-E1264165.htm" },
       b_gd_hinge: { g: SUM, t: "Glassdoor: Hinge Health data engineer take-home, CSV files into a database (search summary only)", u: GD + "Hinge-Health-Data-Engineer-Interview-Questions-EI_IE1857335.0,12_KO13,26.htm" },
       b_gd_uplight: { g: SUM, t: "Glassdoor: Uplight, a PySpark take-home and a review call (search summary only)", u: GD + "Uplight-Interview-Questions-E3028228.htm" },
       b_gd_datadog: { g: SUM, t: "Glassdoor: Datadog data engineer take-home, judged like real work (search summary only)", u: GD + "Datadog-Data-Engineer-Interview-Questions-EI_IE762009.0,7_KO8,21.htm" },
       b_gd_machina: { g: SUM, t: "Glassdoor: Machina Labs data engineer take-home, \"would not scale\" (search summary only)", u: GD + "Machina-Labs-Data-Engineer-Interview-Questions-EI_IE5180689.0,12_KO13,26.htm#InterviewReview_95078472" },
       b_gd_torqata: { g: SUM, t: "Glassdoor: Torqata take-home, about a week with a requirements document (search summary only)", u: GD + "Torqata-Interview-Questions-E6727031.htm" },
-      b_gd_ellipsis: { g: SUM, t: "Glassdoor: Ellipsis Health, monitoring and alerting, then Great Expectations (search summary only)", u: GD + "How-would-you-take-care-of-monitoring-and-alerting-of-the-pipeline-Asked-about-great-expectations-usage-QTN_8696490.htm" },
       b_gd_google: { g: SUM, t: "Glassdoor: Google data engineer, a real-time ad click pipeline (search summary only)", u: GD + "Google-Data-Engineer-Interview-Questions-EI_IE9079.0,6_KO7,20.htm" },
       b_gd_amzn_model: { g: SUM, t: "Glassdoor: Amazon, vendor to warehouse to customer model and early arriving facts (search summary only)", u: GD + "Interview-Questions-1-Data-Modeling-Design-data-model-in-order-to-track-product-from-Vendor-Amazon-warehouse-Custo-QTN_1925705.htm" },
       b_gd_snowde: { g: SUM, t: "Glassdoor: data engineer (Snowflake) questions, clustering and query speed (search summary only)", u: GD + "data-engineer-snowflake-interview-questions-SRCH_KO0,23.htm" },
@@ -122,12 +118,9 @@ window.INTERVIEW = window.INTERVIEW || {};
       sf_txn: { g: SF, t: "Snowflake: transactions, including inside stored procedures", u: SFD + "sql-reference/transactions" },
       // dbt documentation
       dbt_inc: { g: DBT, t: "dbt: configure incremental models", u: "https://docs.getdbt.com/docs/build/incremental-models" },
-      dbt_strat: { g: DBT, t: "dbt: about incremental strategy, with incremental_predicates", u: "https://docs.getdbt.com/docs/build/incremental-strategy" },
       dbt_snap: { g: DBT, t: "dbt: add snapshots to your DAG", u: "https://docs.getdbt.com/docs/build/snapshots" },
       dbt_tests: { g: DBT, t: "dbt: add data tests to your DAG", u: "https://docs.getdbt.com/docs/build/data-tests" },
-      dbt_sev: { g: DBT, t: "dbt: severity, error_if and warn_if", u: "https://docs.getdbt.com/reference/resource-configs/severity" },
       dbt_contract: { g: DBT, t: "dbt: model contracts", u: "https://docs.getdbt.com/docs/mesh/govern/model-contracts" },
-      dbt_unit: { g: DBT, t: "dbt: unit tests", u: "https://docs.getdbt.com/docs/build/unit-tests" },
       // Apache Spark documentation and source
       spark_tune: { g: SPK, t: "Spark 4.3.0: performance tuning (broadcast threshold, join hints, adaptive query execution)", u: "https://spark.apache.org/docs/latest/sql-performance-tuning.html" },
       spark_hints: { g: SPK, t: "Spark 4.3.0: hints, the join strategy hints and their priority", u: "https://spark.apache.org/docs/latest/sql-ref-syntax-qry-select-hints.html" },
@@ -203,7 +196,17 @@ window.INTERVIEW = window.INTERVIEW || {};
       kb_periodic: { g: METH, t: "Kimball Group: periodic snapshot fact tables", u: KB + "periodic-snapshot-fact-table/" },
       kb_bridge: { g: METH, t: "Kimball Group: multivalued dimensions and bridge tables", u: KB + "multivalued-dimension-bridge-table/" },
       kb_166: { g: METH, t: "Kimball Group, design tip 166: potential bridge table detours (May 2014)", u: "https://www.kimballgroup.com/2014/05/design-tip-166-potential-bridge-table-detours/" },
-      rdd_paper: { g: METH, t: "Zaharia and others: Resilient Distributed Datasets, NSDI 2012 (narrow and wide dependencies)", u: "https://www.usenix.org/system/files/conference/nsdi12/nsdi12-final138.pdf" }
+      rdd_paper: { g: METH, t: "Zaharia and others: Resilient Distributed Datasets, NSDI 2012 (narrow and wide dependencies)", u: "https://www.usenix.org/system/files/conference/nsdi12/nsdi12-final138.pdf" },
+      "snowflake-ui-snowsight-activity": { g: "Snowflake documentation", t: "Snowflake: query history", u: "https://docs.snowflake.com/en/user-guide/ui-snowsight-activity" },
+      "snowflake-performance-query-warehouse-queue": { g: "Snowflake documentation", t: "Snowflake: less waiting in the queue", u: "https://docs.snowflake.com/en/user-guide/performance-query-warehouse-queue" },
+      "snowflake-performance-query-warehouse-memory": { g: "Snowflake documentation", t: "Snowflake: queries that need more memory", u: "https://docs.snowflake.com/en/user-guide/performance-query-warehouse-memory" },
+      "airflow-dags": { g: "Apache Airflow documentation", t: "DAGs (Airflow)", u: "https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/dags.html" },
+      "airflow-deferring": { g: "Apache Airflow documentation", t: "Deferrable operators and triggers (Airflow)", u: "https://airflow.apache.org/docs/apache-airflow/stable/authoring-and-scheduling/deferring.html" },
+      "kafka-producer-configs": { g: "Apache Kafka and Confluent documentation", t: "Kafka producer configs", u: "https://kafka.apache.org/44/configuration/producer-configs/" },
+      "nightlies-time": { t: "Flink timely stream processing", u: "https://nightlies.apache.org/flink/flink-docs-stable/docs/concepts/time/" },
+      "nightlies-windows": { t: "Flink windows", u: "https://nightlies.apache.org/flink/flink-docs-stable/docs/dev/datastream/operators/windows/" },
+      "databricks-clustering": { g: "Other official documentation", t: "Use liquid clustering for tables", u: "https://docs.databricks.com/aws/en/tables/clustering" },
+      "learn-data-lake-storage-namespace": { g: "Other official documentation", t: "Azure Data Lake Storage hierarchical namespace", u: "https://learn.microsoft.com/en-us/azure/storage/blobs/data-lake-storage-namespace" }
     }
   };
 })();

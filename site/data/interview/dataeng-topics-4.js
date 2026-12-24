@@ -221,7 +221,11 @@
           ["Sliding", "1 hour long, starting every 15 minutes", "Several windows"],
           ["Session", "Until 30 minutes pass with no events", "One session per user"]
         ] },
-        "Spark has all three kinds. [[spark_ss]]"
+        "Spark has all three kinds. [[spark_ss]]",
+        "**Output modes in Spark.** Append writes only final rows, update writes the rows that changed, and complete writes the whole result each time and never drops old state.",
+        "**Joining two streams** keeps all input in memory, unless both sides have a watermark and the join has a limit on time.",
+        "**Exactly once from end to end** needs three things: a source that can be read again, offsets saved in a checkpoint, and a target where writing twice does no harm. If you change the steps that keep state, the job cannot start again from the old checkpoint.",
+        "**In Flink,** windows on processing time are the fastest, but a second run can give another result. Event time gives the same result each time and needs watermarks, and a step with several inputs takes the lowest one. Late events are dropped by default, unless you allow lateness or send them to a side output. Flink takes checkpoints itself for recovery, and you take savepoints for upgrades."
       ],
       breaks: [
         "Counting every play event, so a rewatch or a pause inflates a title.",
@@ -237,9 +241,10 @@
       next: [
         { q: "Trending dishes by city, near real time?", a: "The same shape: orders counted per dish per city per window, ranked within the city. Compare each dish with the same window last week, so dishes that are always popular do not crowd out the ones that are rising." },
         { q: "How do you handle one very popular title?", a: "Its key gets most of the events. Pre-aggregate in the stream before the shuffle, or salt the key, and merge the partial counts." },
-        { q: "Where does the app read the top 10 from?", a: "A small table or key value store, keyed by category and window, refreshed by the job. The app never queries the event data." }
+        { q: "Where does the app read the top 10 from?", a: "A small table or key value store, keyed by category and window, refreshed by the job. The app never queries the event data." },
+        { q: "The state of a streaming job keeps growing. Why?", a: "Spark cannot drop old windows. Either there is no watermark, or it is on another column than the window, or it comes after the aggregation, or the output mode is complete." }
       ],
-      s: "spark_ss b_dd_uber b_aced_meta2",
+      s: "spark_ss b_dd_uber b_aced_meta2 nightlies-time nightlies-windows",
       terms: ["stream-watermark", "sliding-window", "structured-streaming", "spark-salting"] },
 
     { id: "docs", group: "design", imp: "less", title: "Documents end to end: parsing, OCR and reruns",
@@ -415,7 +420,7 @@
       next: [
         { q: "Why didn't you build it to scale from the start?", a: "The brief's data fit in memory, and simple code is easier to review and test. I wrote down where it breaks and the first change, so the choice was on purpose." },
         { q: "Change it live to reject negative amounts.", a: "Add one check to the parse function that returns a reason, add one test with a negative amount, run the tests, then run the pipeline. Talk while you type." },
-        { q: "What would you monitor in production?", a: "Rows in, rows loaded, rows rejected, and run time per step, with an alert when rejects jump or a run is late. The topic Data quality tests and pipeline monitoring has the checks." }
+        { q: "What would you monitor in production?", a: "Rows in, rows loaded, rows rejected, and run time per step, with an alert when rejects jump or a run is late. More checks are in \"Data quality checks\"." }
       ],
       s: "b_gd_uplight b_gd_machina",
       terms: ["pipe-idempotency"],

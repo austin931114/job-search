@@ -5,7 +5,7 @@
 
   // ---------------------------------------------------------------- the 15 ideas
   G.ideas = [
-    { same: "sup-linux", imp: "more", t: "Timed out and refused are two different clues.",
+    { same: "linux#ways", imp: "more", t: "Timed out and refused are two different clues.",
       d: "**Timed out**: no answer came back. Check the address, the security group (the AWS firewall of a server) and the route. **Refused**: you reached the server, but no program listens on that port, or the server's own firewall said no. [[kc-sshconn m-connect]]" },
     { same: "linux#checks", imp: "more", t: "Status checks tell you who must act.",
       d: "System check failed: the AWS host has a problem, so stop and start the instance (your virtual server) to move it. Instance check failed: the problem is inside your server, such as boot, disk, memory or network settings. [[ec2-status]]" },
@@ -21,7 +21,7 @@
       d: "Load average counts tasks that run, wait for a CPU, or are stuck waiting for the disk. Compare it with the number of CPUs (`nproc`). High load with an idle CPU points to the disk. [[m-uptime]]" },
     { same: "linux#memory", imp: "more", t: "Low free memory is normal.",
       d: "Linux fills spare memory with cached files and gives it back when a program needs it. Read the `available` column of `free -h`. [[m-free]]" },
-    { same: "sup-linux", imp: "more", t: "Exit code 137 means killed by signal 9.",
+    { same: "linux#process", imp: "more", t: "Exit code 137 means killed by signal 9.",
       d: "137 is 128 plus 9. A common reason is the OOM killer: when memory runs out, the kernel ends a process. The proof is in the kernel log, not in the app's log. [[m-bash k-oom]]" },
     { same: "linux#systemd", imp: "more", t: "Started and enabled are different.",
       d: "`systemctl start` runs a service now. `systemctl enable` makes it start at boot. `enable --now` does both. [[m-systemctl]]" },
@@ -39,13 +39,13 @@
 
   // ---------------------------------------------------------------- if you see X, check Y first
   G.symptoms = [
-    { same: "sup-linux", imp: "more", see: "SSH: `Connection timed out`", check: "Security group, public IP address and route. Nothing answered.", cmd: "nc -zv HOST 22", s: "kc-sshconn" },
+    { same: "linux#ways", imp: "more", see: "SSH: `Connection timed out`", check: "Security group, public IP address and route. Nothing answered.", cmd: "nc -zv HOST 22", s: "kc-sshconn" },
     { same: "linux#ports", imp: "more", see: "`Connection refused`", check: "Is the program running, and does it listen on that port?", cmd: "sudo ss -tlnp", s: "kc-sshconn m-ss" },
     { same: "linux#pubkey", imp: "more", see: "`Permission denied (publickey)`", check: "The user name first, then the key.", cmd: "ssh -v -i key.pem ec2-user@HOST", s: "ec2-connecting" },
     { same: "linux#perms", imp: "more", see: "`Permission denied` on a file", check: "The owner and rights of the file and of every folder above it.", cmd: "namei -l /path/file", s: "m-namei m-pathres" },
     { same: "linux#full", imp: "more", see: "`No space left on device`", check: "Space first, then inodes.", cmd: "df -h; df -i", s: "m-df" },
     { same: "linux#full", imp: "more", see: "`df` says full, `du` finds much less", check: "Deleted files that a program still has open.", cmd: "sudo lsof +L1", s: "m-lsof m-unlink" },
-    { same: "sup-linux", imp: "more", see: "A service will not start", check: "Its own last log lines.", cmd: "journalctl -u NAME -n 50", s: "m-journalctl" },
+    { same: "linux#systemd", imp: "more", see: "A service will not start", check: "Its own last log lines.", cmd: "journalctl -u NAME -n 50", s: "m-journalctl" },
     { same: "linux#oom", imp: "more", see: "A process vanished, or exit code 137", check: "The OOM killer, in the kernel log. After a reboot, add `-b -1`.", cmd: "sudo journalctl -k | grep -i \"killed process\"", s: "k-oom y-oomkill m-journalctl" },
     { same: "linux#boot", imp: "more", see: "Instance status check failed", check: "The last lines of the boot log. (Old types such as T2: without `--latest`.)", cmd: "aws ec2 get-console-output --instance-id ID --latest --output text", s: "ec2-trouble-inst ec2-consoleout" },
     { same: "linux#checks", imp: "more", see: "System status check failed", check: "The AWS side. Stop and start an EBS-backed instance.", cmd: "aws ec2 describe-instance-status --instance-ids ID", s: "ec2-status t-descstatus" },
@@ -54,7 +54,7 @@
     { same: "linux#dns", imp: "more", see: "`Could not resolve host`", check: "DNS: one name or all names?", cmd: "dig NAME; resolvectl status", s: "u-dig2 m-resolvectl" },
     { same: "network#nc", imp: "more", see: "The app cannot reach the database", check: "The database port, tested from the app server.", cmd: "nc -zv DBHOST 5432", s: "rds-connect u-nc2" },
     { same: "linux#cron", imp: "more", see: "A cron job did not run", check: "Did cron start it? (Ubuntu: `-u cron`)", cmd: "journalctl -u crond --since today", s: "m-cron m-journalctl" },
-    { same: "dev-docker", imp: "more", see: "A container stops or restarts", check: "The exit code, then the last output.", cmd: "docker ps -a; docker logs NAME", s: "d-ps d-logs" },
+    { same: "devops#dexit", imp: "more", see: "A container stops or restarts", check: "The exit code, then the last output.", cmd: "docker ps -a; docker logs NAME", s: "d-ps d-logs" },
     { same: "linux#ebs", imp: "more", see: "Bigger EBS volume, same size in Linux", check: "The partition and the file system did not grow yet.", cmd: "lsblk; df -hT", s: "ebs-extend" },
     { at: "load", imp: "less", see: "Slow at the same time every day (T type instance)", check: "CPU credits are used up. This slows only the standard mode.", cmd: "CloudWatch metric CPUCreditBalance", s: "ec2-burst w-unlim" },
     { same: "linux#limits", imp: "less", see: "`Too many open files`", check: "The real limit of that process.", cmd: "cat /proc/PID/limits", s: "v-proclimits m-open" },
@@ -93,7 +93,7 @@
       ["University theory: scheduling, deadlocks", "4, all for graduates", "Can skip. The study guide has a short part on it: Operating system basics"],
       ["Ports, cron, logs, a service that is down", "2 or 3 each", "The cases under Troubleshooting scenarios"],
       ["Repair tasks on a real server", "2, and 5 of 17 in similar jobs", "All five simulations, with a terminal"],
-      ["A small script that reads a log", "1, for an experienced support engineer", "Topics Find the pattern in a big log, and A small shell script"]
+      ["A small script that reads a log", "1, for an experienced support engineer", "Topic Log files, scripts and SRE coding tasks"]
     ] },
     phrases: [
       "First I want to know what changed and who is affected.",
@@ -114,7 +114,7 @@
       { same: "linux#boot", imp: "more", c: "systemctl --failed", m: "Every service that failed. An empty list is good. [[m-systemctl]]" },
       { at: "process", imp: "more", c: "ps aux", m: "All processes with user, PID (process number), CPU, memory and state. `pgrep -a NAME` finds one by name. [[m-ps x-pgrep]]" },
       { same: "linux#load", imp: "more", c: "top", m: "A live list: load, CPU, memory and the busiest processes. `htop` is easier to read, but Amazon Linux 2023 does not include it by default. [[m-top w-alimage]]" },
-      { same: "sup-linux", imp: "more", c: "journalctl -u NAME -n 50", m: "The last 50 log lines of one service. [[m-journalctl]]" },
+      { same: "linux#systemd", imp: "more", c: "journalctl -u NAME -n 50", m: "The last 50 log lines of one service. [[m-journalctl]]" },
       { same: "devops#dexit", imp: "more", c: "docker ps -a", m: "All containers, also the stopped ones, with their exit codes. [[d-ps]]" },
       { same: "linux#strace", imp: "less", c: "sudo strace -f -p PID", m: "The requests (system calls) that a running process sends to the kernel. If it hangs, the last line shows what it waits for. It slows the process, so use it only for a short time. [[m-strace]]" }
     ] },
@@ -168,10 +168,10 @@
     ] },
     { q: "What is slow? The first minute", rows: [
       { same: "linux#load", imp: "more", c: "uptime", m: "The load. Is it going up or down? [[n-60s m-uptime]]" },
-      { same: "sup-linux", imp: "more", c: "sudo dmesg -T | tail", m: "The last messages of the kernel: OOM killer, disk errors, dropped connections. [[n-60s m-dmesg]]" },
+      { same: "sup-osbasics", imp: "more", c: "sudo dmesg -T | tail", m: "The last messages of the kernel: OOM killer, disk errors, dropped connections. [[n-60s m-dmesg]]" },
       { same: "linux#vmstat", imp: "more", c: "vmstat 1 5", m: "`r`: runs or waits for a CPU. More than the number of CPUs means waiting. `b`: waits for the disk. `si` and `so`: memory is short. [[n-60s m-vmstat]]" },
       { same: "linux#vmstat", imp: "more", c: "iostat -xz 1 3", m: "`r_await` and `w_await`: how long a read and a write take, in milliseconds. `aqu-sz`: how many requests wait. [[n-60s m-iostat]]" },
-      { same: "sup-linux", imp: "more", c: "free -m", m: "The column `available`: is there memory left? [[n-60s m-free]]" },
+      { same: "linux#memory", imp: "more", c: "free -m", m: "The column `available`: is there memory left? [[n-60s m-free]]" },
       { same: "linux#load", imp: "less", c: "mpstat -P ALL 1 3", m: "Every CPU alone. One busy CPU means one busy thread. [[n-60s n-mpstat]]" },
       { at: "load", imp: "less", c: "pidstat 1 3", m: "Which process uses the CPU, second by second. [[n-60s n-pidstat]]" },
       { at: "load", imp: "less", c: "sar -n DEV 1 3", m: "How much each network interface receives and sends. [[n-60s n-sar]]" },
@@ -192,7 +192,7 @@
       { at: "process", imp: "more", q: "What is a system call?", m: "The way in which a program asks the kernel for something, for example to open a file or to send data.", s: "n-syscalls" },
       { at: "process", imp: "more", q: "What is the difference between a zombie and an orphan?", m: "A zombie has ended, and its parent has not read the exit status. An orphan still runs, but its parent has ended, so PID 1 or a subreaper becomes its new parent.", s: "m-wait" },
       { at: "linux-inside", imp: "more", q: "Which signals can't be caught, blocked or ignored?", m: "SIGKILL and SIGSTOP. A blocked signal waits until it is unblocked; an ignored one is thrown away.", s: "m-signal" },
-      { at: "linux-short", imp: "less", q: "Show the last five logins.", c: "last -n 5", m: "Reads the history of logins. On Ubuntu 26.04 it comes from the package wtmpdb.", s: "m-last u-wtmpdb" }
+      { at: "scripts", imp: "less", q: "Show the last five logins.", c: "last -n 5", m: "Reads the history of logins. On Ubuntu 26.04 it comes from the package wtmpdb.", s: "m-last u-wtmpdb" }
     ] },
     { title: "Files, rights and disks", rows: [
       { at: "process", imp: "more", q: "What do the columns of `ls -l` mean?", m: "Type and rights, number of hard links, owner, group, size in bytes, time of the last change, and the name.", s: "f-lsposix" },
@@ -212,7 +212,7 @@
       { at: "load", imp: "less", q: "Can a program use more memory than the server has?", m: "Yes. Every program sees virtual memory. The kernel gives it real memory only when it is used, and it can move parts to swap. If it really uses more than RAM and swap together, the OOM killer comes.", s: "n-mmconcepts n-overcommit" }
     ] },
     { title: "Network, logs and AWS", rows: [
-      { at: "linux-short", imp: "more", q: "What is the difference between refused and timeout?", m: "Refused: the answer is no. Mostly nothing listens on this port. Sometimes a firewall on the server refuses. Timeout: no answer came, often because of a security group, a firewall, a route, or a server that is down.", s: "m-connect kc-sshconn" },
+      { at: "linux-in", imp: "more", q: "What is the difference between refused and timeout?", m: "Refused: the answer is no. Mostly nothing listens on this port. Sometimes a firewall on the server refuses. Timeout: no answer came, often because of a security group, a firewall, a route, or a server that is down.", s: "m-connect kc-sshconn" },
       { at: "aws-core", imp: "more", q: "What does a server need to reach the internet?", m: "An IP address, a default route, and a DNS server for the names. On AWS, in a public subnet: an internet gateway and a public IP address. In a private subnet: a NAT gateway. The security group and the network ACL must allow it, too.", s: "m-iproute m-resolvconf f-igw vpc-nat" },
       { at: "linux-logs", imp: "more", q: "Where do you look for logs?", m: "In the journal with `journalctl`, in the files under `/var/log`, and where the app itself writes.", s: "m-journalctl al-fsvar" },
       { at: "linux-logs", imp: "less", q: "The kernel crashed. Where is the memory dump?", m: "Often in `/var/crash`, but only if kdump was set up before. Since 24.10, the Ubuntu installer turns it on by itself on machines with at least 4 CPU threads and 6 GB of memory. A cloud image is not set up by the installer, so check that the package kdump-tools is there. Without kdump there is no dump. Then the system log of EC2 is the best trace.", s: "f-ubkdump n-ec2diag" },

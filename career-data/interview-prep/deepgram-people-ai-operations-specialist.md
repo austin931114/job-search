@@ -121,11 +121,11 @@ Study sheet for the job family: [AI engineer](../../site/prepare.html?job=ai-eng
 
 In order of importance:
 - More important: [Walk me through your project](../../site/subject.html?id=project) `project`: every posting says to expect a walk-through of a workflow you built ([1] [2]).
-- More important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: the posting's AI-first block asks you to verify and stand behind what an agent produces, and to say where AI stopped and your judgment began ([1]).
+- More important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: the posting's AI-first block asks you to verify and stand behind what an agent produces, and to say where AI stopped and your judgment began ([1]); people analytics that an AI tool reads; not named; no reports either way.
 - More important: [Agents that act, and their limits](../../site/subject.html?id=agents) `agents`: agents that answer, gather, start processes and complete defined actions, with human-in-the-loop controls and escalation paths ([1]).
 - More important: [Building an MCP server](../../site/subject.html?id=mcp-build) `mcp-build`: MCP is named among the AI tooling the posting asks for.
 - More important: [Why did you build it that way?](../../site/subject.html?id=why-that) `why-that`: the walk-through will ask why each choice, what broke and what you would change [inferred from JD].
-- More important: [The mock demo](../../site/subject.html?id=demo) `demo`: the walk-through may be live; Deepgram's one published process ends with a live demo of a past win, and an engineering loop had a 90-minute demo adding features ([2] [13]).
+- More important: [Discovery call and mock demo](../../site/subject.html?id=discovery) `discovery`: the walk-through may be live; Deepgram's one published process ends with a live demo of a past win, and an engineering loop had a 90-minute demo adding features ([2] [13]).
 - More important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`: the four principles are what you are judged on ([1]), and difficult stakeholders is a reported question ([11] [13]).
 - More important: [AI at work: use cases, value and rules](../../site/subject.html?id=ai-biz) `ai-biz`: picking high-impact uses, measuring time saved, and safeguards for sensitive workflows are all named duties ([1]).
 - More important: [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api`: REST APIs, webhooks and JSON are required ([1]).
@@ -140,27 +140,23 @@ In order of importance:
 - More important: [Improve a dashboard](../../site/subject.html?id=dash) `dash`: people analytics and dashboards are named ([1]).
 - More important: [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics) `metrics`: ARR per employee is the posting's example; define it so two people get the same number ([1]).
 - More important: [Break down a vague problem](../../site/subject.html?id=vague) `vague`: the role turns messy People processes into workflows and asks for comfort with ambiguity ([1]).
-- More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: explaining technical trade-offs to non-technical partners is required ([1]).
-- More important: [Written answers and ticket exercises](../../site/subject.html?id=writing) `writing`: documenting what you build so others can maintain it is named; its help-article and runbook parts fit ([1]).
+- More important: [Explain it in plain words, and train a customer](../../site/subject.html?id=explain) `explain`: explaining technical trade-offs to non-technical partners is required ([1]).
+- More important: [Write to a customer: first reply, updates, handover](../../site/subject.html?id=reply) `reply`: documenting what you build so others can maintain it is named; its help-article and runbook parts fit ([1]).
 - More important: [How sign-in works: Google login, company login and tokens](../../site/subject.html?id=signin) `signin`: Okta and Google Workspace are in the stack the posting lists as a plus, and onboarding and access controls are named duties ([1]); its SCIM part covers creating and removing accounts for joiners and leavers. Moved down on 2026-12-23 (review), because the posting lists the identity stack only as a plus.
 - More important: [Access lifecycle: joiners, movers and leavers](../../site/subject.html?id=access-life) `access-life`: onboarding is a named duty ([1]): accounts from the HR record on day one, and the leaver's last day, with the laptop and data handover.
 - More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: Ashby, BambooHR, Lattice, Pave, Carta and the identity stack are named and not in your CV ([22]); its Google Workspace part covers Apps Script, a plus in the posting.
-- More important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: People is a new domain for you, and the role asks 1 to 3 years ([1] [22]).
-- More important: [The recruiter call](../../site/subject.html?id=recruiter) `recruiter`: Deepgram's one published process starts with a recruiter screen on experience, motivation and logistics ([2]), and most reported Deepgram loops start with a recruiter ([13]).
-- More important: [Tell me about yourself](../../site/subject.html?id=hire-intro) `hire-intro`: background and experience were asked in a January 2026 Deepgram screen ([11]).
-- More important: [Why this job, and why them?](../../site/subject.html?id=why) `why`: interest in the role was asked in the same screen ([11]).
-- More important: [The hiring manager screen](../../site/subject.html?id=hire-manager) `hire-manager`: the published process and the sales and customer success loops have a manager talk ([2] [13]); here, probably the Director of People Operations [inferred from JD].
+- More important: [Why this job, why them, and why you?](../../site/subject.html?id=why) `why`: People is a new domain for you, and the role asks 1 to 3 years ([1] [22]); interest in the role was asked in the same screen ([11]); the published process and the sales and customer success loops have a manager talk ([2] [13]); here, probably the Director of People Operations [inferred from JD].
+- More important: [The recruiter call: tell me about yourself](../../site/subject.html?id=recruiter) `recruiter`: Deepgram's one published process starts with a recruiter screen on experience, motivation and logistics ([2]), and most reported Deepgram loops start with a recruiter ([13]); background and experience were asked in a January 2026 Deepgram screen ([11]).
 - Less important: [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome`: engineering loops had take-homes ([13]); no reports either way for this role.
 - Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: not named in the posting; one engineering task had six conflicting test cases ([13]); no reports either way for this role.
 - Less important: [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader`: sales loops met the COO and customer success loops senior leadership ([13]); no reports either way for this role.
 - Less important: [When the questions go deeper than you know](../../site/subject.html?id=limit) `limit`: questions on the People tools will pass what you know; no reports either way.
 - Less important: [AI app design: cost, speed and streaming](../../site/subject.html?id=aicost) `aicost`: not named, but it backs the prompt caching number in your walk-through; no reports either way.
-- Less important: [Data for AI tools, and AI-written SQL](../../site/subject.html?id=aidata) `aidata`: people analytics that an AI tool reads; not named; no reports either way.
 - Less important: [Public sector data: rates, privacy and small counts](../../site/subject.html?id=gov) `gov`: written for public data, but its personal data rules and its hiding of small counts apply to people dashboards, which must protect employee data ([1]); no reports either way.
 - Less important: [B2B SaaS: seats, usage and outcome prices](../../site/subject.html?id=ind-saas) `ind-saas`: Deepgram sells API services and the posting's example metric is ARR per employee ([1]); no reports either way.
 - Less important: [Voice agents and contact centers](../../site/subject.html?id=ind-voice) `ind-voice`: what Deepgram's customers build: turning speech into text, and deciding when a caller has finished; for "why Deepgram".
 - Less important: [Sales and revenue operations: the rounds](../../site/subject.html?id=rounds-revops) `rounds-revops`: written for sales operations; its part on a small live change during a walkthrough fits [inferred]; no reports either way.
-- Less important: [Thank-you notes and follow-up](../../site/subject.html?id=hire-follow) `hire-follow`: five 2026 reports describe slow or no follow-up ([12] [26]).
+- Less important: [Your questions at the end, and the follow-up](../../site/subject.html?id=questions) `questions`: five 2026 reports describe slow or no follow-up ([12] [26]).
 
 Missing from the site:
 - People systems by name, a plus in the posting: Metaview (interview notes, beside the applicant tracking system), OysterHR, SequoiaOne and Ethena.
@@ -174,7 +170,7 @@ Missing from the site:
 - Automation platforms are partial: API integrations yes, but no Zapier, Workato or n8n in your CV ([22]). "I've connected systems in code, not on those platforms. I'd use a platform for a simple flow, and code where I need tests, retries and an approval step."
 - Webhooks are not named in your CV ([22]). Don't claim them; explain what you would check when one arrives (who sent it, whether it came twice, what happens if processing fails), from `api`.
 - The People domain is new ([22]). The posting welcomes early-career engineers and career resetters ([1]). Give your true reason for wanting People work; the build work itself matches the posting closely ([22]).
-- Level: right or slightly below your experience, which is fine ([22]); the posting asks 1 to 3 years ([1]). See `hire-fit`.
+- Level: right or slightly below your experience, which is fine ([22]); the posting asks 1 to 3 years ([1]). See `why`.
 - The posting was about 5 weeks old at the evaluation, so the pipeline may already be strong ([22]). Be ready for a first call at short notice.
 - Pay: the posted tiers are under Company facts. If a recruiter asks for a number, give the one planned in the full application draft (`private/application-drafts/158-deepgram-2026-12-23.md`, not in git) and keep it the same in every round.
 

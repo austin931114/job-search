@@ -123,7 +123,7 @@ window.CARD["ecrs-implementation-database-specialist"] = {
   {
    "tier": "more",
    "ids": [
-    "onboarding"
+    "tam-account"
    ],
    "why": "bringing a new store and its suppliers to go-live."
   },
@@ -186,16 +186,9 @@ window.CARD["ecrs-implementation-database-specialist"] = {
   {
    "tier": "less",
    "ids": [
-    "hire-fit"
-   ],
-   "why": "expect \"why this role\", since the evaluation calls it below your level."
-  },
-  {
-   "tier": "less",
-   "ids": [
     "why"
    ],
-   "why": "why ECRS, for the final."
+   "why": "expect \"why this role\", since the evaluation calls it below your level; why ECRS, for the final."
   },
   {
    "tier": "less",
@@ -242,7 +235,7 @@ window.CARD["ecrs-implementation-database-specialist"] = {
   {
    "tier": "less",
    "ids": [
-    "hire-follow"
+    "questions"
    ],
    "why": "the short recap after each round, with 190 applicants in the first day and 255 by the second."
   }

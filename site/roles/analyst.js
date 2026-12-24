@@ -27,7 +27,7 @@ window.ROLES.push({
       "name": "SQL",
       "tier": "more",
       "minutes": 45,
-      "guide": "ana-sql",
+      "guide": "dai-sql",
       "who": "All roles"
     },
     {
@@ -35,7 +35,7 @@ window.ROLES.push({
       "name": "Statistics and experiments",
       "tier": "more",
       "minutes": 45,
-      "guide": "ana-stats",
+      "interview": "analytics",
       "who": "All roles"
     },
     {
@@ -51,7 +51,7 @@ window.ROLES.push({
       "name": "Power BI and Tableau",
       "tier": "more",
       "minutes": 30,
-      "guide": "ana-bi",
+      "interview": "bi",
       "who": "All roles"
     },
     {
@@ -59,7 +59,7 @@ window.ROLES.push({
       "name": "Business cases",
       "tier": "more",
       "minutes": 40,
-      "guide": "ana-case",
+      "interview": "bi",
       "who": "Capital One, Affirm"
     },
     {
@@ -82,7 +82,7 @@ window.ROLES.push({
       "name": "Sales operations",
       "tier": "less",
       "minutes": 25,
-      "guide": "ana-sales",
+      "interview": "revops",
       "who": "Clipboard, Kin, Leidos"
     },
     {
@@ -90,7 +90,7 @@ window.ROLES.push({
       "name": "Requirements, delivery, and balance sheet risk",
       "tier": "less",
       "minutes": 35,
-      "guide": "ana-ba",
+      "interview": "design",
       "who": "Navy Federal, business analysts"
     },
     {
@@ -106,7 +106,7 @@ window.ROLES.push({
       "name": "Metric definitions and workforce numbers",
       "tier": "less",
       "minutes": 15,
-      "guide": "ae-met",
+      "interview": "bi",
       "who": "Recidiviz, Onebrief, Hilton"
     },
     {
@@ -150,7 +150,7 @@ window.ROLES.push({
         ],
         [
           "Guide",
-          "guide.html#ana-sql"
+          "guide.html#dai-sql"
         ]
       ],
       "topics": [
@@ -177,7 +177,7 @@ window.ROLES.push({
         ],
         [
           "Guide",
-          "guide.html#ana-stats"
+          "interview.html?guide=analytics#t-st-pvalue"
         ]
       ],
       "topics": [
@@ -225,7 +225,7 @@ window.ROLES.push({
         ],
         [
           "Guide",
-          "guide.html#ana-bi"
+          "interview.html?guide=bi#t-powerbi"
         ]
       ],
       "topics": [
@@ -241,7 +241,7 @@ window.ROLES.push({
       "links": [
         [
           "Guide",
-          "guide.html#ana-case"
+          "interview.html?guide=bi#t-case"
         ],
         [
           "Quiz",
@@ -310,7 +310,7 @@ window.ROLES.push({
         ],
         [
           "Guide",
-          "guide.html#ana-sales"
+          "interview.html?guide=revops#t-coverage"
         ],
         [
           "Interview guide",
@@ -343,7 +343,7 @@ window.ROLES.push({
         ],
         [
           "Guide",
-          "guide.html#ana-ba"
+          "interview.html?guide=design#t-clarify"
         ]
       ],
       "topics": [

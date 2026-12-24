@@ -195,7 +195,7 @@ window.CARD["navy-federal-associate-ai-engineer"] = {
   {
    "tier": "more",
    "ids": [
-    "hire-intro"
+    "recruiter"
    ],
    "why": "the guide asks for an elevator pitch about you, your goals and how you will contribute."
   },
@@ -225,7 +225,6 @@ window.CARD["navy-federal-associate-ai-engineer"] = {
   {
    "tier": "less",
    "ids": [
-    "aidata",
     "code-read"
    ],
    "why": "."
@@ -255,14 +254,14 @@ window.CARD["navy-federal-associate-ai-engineer"] = {
   {
    "tier": "less",
    "ids": [
-    "hire-follow"
+    "questions"
    ],
    "why": "the guide asks for a thank-you email to the recruiter the next day."
   },
   {
    "tier": "less",
    "ids": [
-    "hire-fit"
+    "why"
    ],
    "why": "the recruiter may ask why an associate title (report 013)."
   },

@@ -1352,7 +1352,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   ],
   "s": "https://job-boards.greenhouse.io/appian/jobs/8035372",
   "from": [
-   "oa-2026-12-23:oat-27"
+   "oa-2026-12-23:oat-27",
+   "se-fde:sel-04",
+   "bi-ae:ae-rnd-02"
   ]
  },
  {
@@ -1402,7 +1404,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   ],
   "s": "https://www.twilio.com/content/dam/twilio-com/global/en/company/jobs/candidate-assets/candidate-ai-responsible-use-policy.pdf",
   "from": [
-   "oa-2026-12-23:oat-28"
+   "oa-2026-12-23:oat-28",
+   "oa-2026-12-23:oat-41"
   ]
  },
  {
@@ -2004,56 +2007,6 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "s": "https://www.criteriacorp.com/candidates/candidate-faqs",
   "from": [
    "oa-2026-12-23:oat-40"
-  ]
- },
- {
-  "id": "oat-41",
-  "t": "oatests",
-  "topics": [
-   "oatests"
-  ],
-  "roles": [
-   "support",
-   "pm",
-   "analyst",
-   "solutions",
-   "data-ai",
-   "dc-capacity",
-   "dc-tech",
-   "devops",
-   "bi-ae"
-  ],
-  "imp": {
-   "support": "more",
-   "pm": "more",
-   "analyst": "more",
-   "solutions": "more",
-   "data-ai": "more",
-   "dc-capacity": "more",
-   "dc-tech": "more",
-   "devops": "more",
-   "bi-ae": "more"
-  },
-  "q": "As part of a Twilio application, you hand in code, and an AI assistant drafted much of it. What does Twilio's candidate AI policy ask you to do?",
-  "o": [
-   "Add a short note that names the AI tool and the part it drafted",
-   "Send it with no note, since AI use is fine in applications",
-   "Attach the full chat log of every prompt and every reply",
-   "Run it through another AI tool, so it no longer reads as AI-written"
-  ],
-  "a": [
-   0
-  ],
-  "e": "Twilio's policy asks you to disclose AI that \"significantly shaped\" any part of your application, such as code or writing samples, and says a simple note that a section was drafted with help from a named tool is enough. AI is fine for interview practice, grammar and your resume, but not for producing or feeding answers in live interviews, and an assigned assessment should be done on your own.",
-  "w": [
-   "",
-   "Twilio asks you to disclose AI that significantly shaped any part of your application, code included.",
-   "Twilio says a simple note is enough. A full log isn't asked for.",
-   "Hiding AI help is the opposite of disclosing it, and Twilio warns that help it hasn't allowed can lead to disqualification."
-  ],
-  "s": "https://www.twilio.com/content/dam/twilio-com/global/en/company/jobs/candidate-assets/candidate-ai-responsible-use-policy.pdf",
-  "from": [
-   "oa-2026-12-23:oat-41"
   ]
  },
  {

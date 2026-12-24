@@ -96,14 +96,14 @@ window.CARD["backblaze-solutions-engineer"] = {
    "ids": [
     "discovery"
    ],
-   "why": "you join discovery with the AE from the first call, and a 2020 Backblaze post names asking the right questions as the SE manager's top criterion; its page also explains MEDDPICC."
+   "why": "you join discovery with the AE from the first call, and a 2020 Backblaze post names asking the right questions as the SE manager's top criterion; its page also explains MEDDPICC; the posting says the job is not demos and hand-offs and names no demo round, though Glassdoor shows a presentation in about 9% of processes across all roles (unverified); read it if the recruiter adds one."
   },
   {
    "tier": "more",
    "ids": [
-    "hire-manager"
+    "why"
    ],
-   "why": "the posting names a hiring manager conversation, and its topics are a PoC you ran and how you work with AEs."
+   "why": "the posting names a hiring manager conversation, and its topics are a PoC you ran and how you work with AEs; the posting says a sales background is not required, and the report's red-flag questions include why you, when you have not held a Solutions Engineer title; for the recruiter and the hiring manager."
   },
   {
    "tier": "more",
@@ -115,9 +115,9 @@ window.CARD["backblaze-solutions-engineer"] = {
   {
    "tier": "more",
    "ids": [
-    "tech-talk"
+    "rounds-solutions"
    ],
-   "why": "the principal solutions architect will ask how compute, storage and networking fit together."
+   "why": "the principal solutions architect will ask how compute, storage and networking fit together; it names Backblaze's four conversations and the missing demo round."
   },
   {
    "tier": "more",
@@ -164,14 +164,14 @@ window.CARD["backblaze-solutions-engineer"] = {
   {
    "tier": "more",
    "ids": [
-    "onboarding"
+    "tam-account"
    ],
    "why": "the posting names adoption and expansion after the sale."
   },
   {
    "tier": "more",
    "ids": [
-    "advise"
+    "angry"
    ],
    "why": "the posting asks you to carry gaps and requests to Product with evidence."
   },
@@ -218,27 +218,6 @@ window.CARD["backblaze-solutions-engineer"] = {
    "why": "the posting names a recruiter screen as the first of the four conversations."
   },
   {
-   "tier": "more",
-   "ids": [
-    "hire-fit"
-   ],
-   "why": "the posting says a sales background is not required, and the report's red-flag questions include why you, when you have not held a Solutions Engineer title."
-  },
-  {
-   "tier": "more",
-   "ids": [
-    "rounds-solutions"
-   ],
-   "why": "it names Backblaze's four conversations and the missing demo round."
-  },
-  {
-   "tier": "less",
-   "ids": [
-    "why"
-   ],
-   "why": "for the recruiter and the hiring manager."
-  },
-  {
    "tier": "less",
    "ids": [
     "stream"
@@ -258,13 +237,6 @@ window.CARD["backblaze-solutions-engineer"] = {
     "code-read"
    ],
    "why": "the current posting asks for scripting, and a 2020 Backblaze post adds reading code; no reports either way."
-  },
-  {
-   "tier": "less",
-   "ids": [
-    "demo"
-   ],
-   "why": "the posting says the job is not demos and hand-offs and names no demo round, though Glassdoor shows a presentation in about 9% of processes across all roles (unverified); read it if the recruiter adds one."
   },
   {
    "tier": "less",

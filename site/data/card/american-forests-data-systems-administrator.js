@@ -18,7 +18,7 @@ window.CARD["american-forests-data-systems-administrator"] = {
   "model",
   "ind-grants",
   "why",
-  "hire-intro"
+  "recruiter"
  ],
  "short": [
   "The evidence is thin: Glassdoor has 7 interview ratings for American Forests (difficulty average, experience mostly negative), and the reports describe a 30-minute recruiter or HR screen, then about a week later an interview with the hiring manager and another staff member (page updated 2026-01-29) [candidate reports only]. No report covers a data role, and no test or take-home is reported.",
@@ -101,7 +101,7 @@ window.CARD["american-forests-data-systems-administrator"] = {
   {
    "tier": "more",
    "ids": [
-    "hire-intro"
+    "recruiter"
    ],
    "why": "the screens asked about your past experience [candidate reports only]; have a 60-second version for a data systems job."
   },
@@ -290,7 +290,7 @@ window.CARD["american-forests-data-systems-administrator"] = {
   {
    "tier": "less",
    "ids": [
-    "pm-intake"
+    "pm-people"
    ],
    "why": "staff will ask for new fields, views and reports; one front door and a simple score keep that queue fair; no reports either way."
   }

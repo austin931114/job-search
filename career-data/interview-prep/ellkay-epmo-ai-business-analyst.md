@@ -114,12 +114,11 @@ In order of importance:
 - More important: [Does the AI work? Test sets and graders](../../site/subject.html?id=aieval) `aieval` and [An AI feature in production: metrics and monitoring](../../site/subject.html?id=ai-live) `ai-live`: monitoring the accuracy of AI workflows.
 - More important: [Improve a dashboard](../../site/subject.html?id=dash) `dash`: dashboards and scorecards for operational and executive leaders.
 - More important: [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics) `metrics`: baselines and success criteria that two people compute the same way.
-- More important: [Data quality](../../site/subject.html?id=quality) `quality`: data quality standards, validation rules and exception reports.
-- More important: [Stakeholders and status reports](../../site/subject.html?id=pm-people) `pm-people`: executive reporting and stakeholder engagement, both named in the posting.
+- More important: [Data quality and event tracking](../../site/subject.html?id=quality) `quality`: data quality standards, validation rules and exception reports.
+- More important: [Stakeholders, priorities and status reports](../../site/subject.html?id=pm-people) `pm-people`: executive reporting and stakeholder engagement, both named in the posting; automating project intake and keeping a prioritized backlog are named duties: scoring requests, one front door, and saying "not now" with a reason.
 - More important: [Risk, issues and change control](../../site/subject.html?id=pm-risk) `pm-risk`: risk identification is one of the four automation targets.
-- More important: [Prioritization and intake: RICE, one front door and a capacity budget](../../site/subject.html?id=pm-intake) `pm-intake`: automating project intake and keeping a prioritized backlog are named duties: scoring requests, one front door, and saying "not now" with a reason.
 - More important: [Proof of concept, business case and questionnaires](../../site/subject.html?id=pilot) `pilot`: baselines and success criteria, which the posting names, for piloting an AI workflow.
-- More important: [Business cases: why did this number move?](../../site/subject.html?id=bizcase) `bizcase`: analyzing delivery metrics, which the posting names, and explaining a change.
+- More important: [Business cases](../../site/subject.html?id=bizcase) `bizcase`: analyzing delivery metrics, which the posting names, and explaining a change.
 - More important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: prompting and human review are preferred skills.
 - More important: [Break down a vague problem](../../site/subject.html?id=vague) `vague`: strong problem-solving is required; for an open case such as "automate our project intake".
 - More important: [Plan a program from a vague idea](../../site/subject.html?id=program-sense) `program-sense`: the posting prefers leading cross-functional initiatives and translating strategy into measurable goals; this turns a one-line brief into goals, workstreams, phases, metrics and risks. Its hardware part does not apply.
@@ -128,10 +127,10 @@ In order of importance:
 - More important: [Power BI](../../site/subject.html?id=powerbi) `powerbi`: preferred, and not in your CV.
 - More important: [Excel](../../site/subject.html?id=excel) `excel`: a preferred analytics tool.
 - More important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`: the work-situation question reported for a project manager (Sep 2024).
-- More important: [Tell me about yourself](../../site/subject.html?id=hire-intro) `hire-intro`: a 2021 data role's first round covered work history and the job's basics.
+- More important: [The recruiter call: tell me about yourself](../../site/subject.html?id=recruiter) `recruiter`: a 2021 data role's first round covered work history and the job's basics.
 - Less important: [Program manager interviews, employer by employer](../../site/subject.html?id=rounds-pm) `rounds-pm`: how project office interviews run at other employers.
-- Less important: [Why this job, and why them?](../../site/subject.html?id=why) `why`: why a project office role, and why healthcare data.
-- Less important: [Thank-you notes and follow-up](../../site/subject.html?id=hire-follow) `hire-follow`: one candidate said the recruiter stopped replying, and 884 people had applied by 2026-12-23.
+- Less important: [Why this job, why them, and why you?](../../site/subject.html?id=why) `why`: why a project office role, and why healthcare data.
+- Less important: [Your questions at the end, and the follow-up](../../site/subject.html?id=questions) `questions`: one candidate said the recruiter stopped replying, and 884 people had applied by 2026-12-23.
 - Less important: [Moving data off a legacy system](../../site/subject.html?id=legacy-move) `legacy-move`: context for the archive and decommission side of ELLKAY's portfolio: how an old system's data is moved, checked and kept read-only until the system is turned off; no round is known to test it.
 - Less important: [Technical basics for TPM interviews](../../site/subject.html?id=pm-techbasics) `pm-techbasics`: only its data governance part fits: an owner, a catalog entry and checks before a new source goes live, and one line on lineage.
 

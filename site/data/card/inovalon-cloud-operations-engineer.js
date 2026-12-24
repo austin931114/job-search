@@ -154,7 +154,9 @@ window.CARD["inovalon-cloud-operations-engineer"] = {
    "tier": "more",
    "ids": [
     "os",
-    "linux-short"
+    "boot",
+    "process",
+    "disk"
    ],
    "why": "Windows and Linux administration; the first topic leads to the DevOps guide's section on Windows Server and PowerShell."
   },
@@ -189,7 +191,7 @@ window.CARD["inovalon-cloud-operations-engineer"] = {
   {
    "tier": "more",
    "ids": [
-    "hire-manager"
+    "why"
    ],
    "why": "the hiring manager talk, which in one 2024 report became a technical interview."
   },
@@ -236,7 +238,6 @@ window.CARD["inovalon-cloud-operations-engineer"] = {
    "tier": "less",
    "ids": [
     "stories",
-    "why",
     "questions"
    ],
    "why": "."

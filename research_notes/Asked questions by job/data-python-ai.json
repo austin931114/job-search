@@ -1,321 +1,3638 @@
 {
-"bank": "data-python-ai",
-"rows": [
-{"id":"PY-001","ref":"coding#classes","jobs":["swe"],"kind":"tech","words":"Write a small parser for rules such as amount > 100, then support new operators.","src":["PracHub, software engineer, 2026","https://prachub.com/interview-experiences/stripe-software-engineer-interview-experience-rule-parser-bikemap-and-python-debugging"],"year":2026},
-{"id":"PY-002","ref":"coding#apibuild","jobs":["swe"],"kind":"tech","words":"From a file of coordinates, use the documentation of a map API to draw the route.","src":["PracHub, software engineer, 2026","https://prachub.com/interview-experiences/stripe-software-engineer-interview-experience-rule-parser-bikemap-and-python-debugging"],"year":2026},
-{"id":"PY-003","ref":"coding#debugrepo","jobs":["swe"],"kind":"tech","words":"Several tests fail in a Python project you do not know. Find the bugs and fix them.","src":["PracHub, software engineer, 2026","https://prachub.com/interview-experiences/stripe-software-engineer-interview-experience-rule-parser-bikemap-and-python-debugging"],"year":2026},
-{"id":"PY-004","ref":"coding#stages","jobs":["swe"],"kind":"tech","words":"Let's pair: write a store that keeps files in memory.","src":["PracHub, software engineer II, 2026","https://prachub.com/interview-experiences/atlassian-software-engineer-ii-interview-on-api-rate-limiting-tagging-and-sre-17728"],"year":2026},
-{"id":"PY-005","ref":"coding#ratelimit","jobs":["swe"],"kind":"tech","words":"Write a rate limiter for an API from scratch. We look at how clean the code is.","src":["PracHub, software engineer II, 2026","https://prachub.com/interview-experiences/atlassian-software-engineer-ii-interview-on-api-rate-limiting-tagging-and-sre-17728"],"year":2026},
-{"id":"PY-006","ref":"se#algo","jobs":["swe"],"kind":"test","words":"Online test: five technical questions, then one coding problem you have not seen before.","src":["PracHub, software engineer II, 2026","https://prachub.com/interview-experiences/atlassian-software-engineer-ii-interview-on-api-rate-limiting-tagging-and-sre-17728"],"year":2026},
-{"id":"PY-007","ref":"coding#classes","jobs":["swe"],"kind":"tech","words":"Write a small bank: one class for accounts, one for transactions. The requirements will change.","src":["PracHub, software engineer, 2026","https://prachub.com/interview-experiences/pair-programming-on-a-bank-system-after-an-ai-enabled-assessment-36714"],"year":2026},
-{"id":"PY-008","ref":"coding#airound","jobs":["swe"],"kind":"test","words":"Solve a short online coding test in which an AI assistant is allowed.","src":["PracHub, software engineer, 2026","https://prachub.com/interview-experiences/pair-programming-on-a-bank-system-after-an-ai-enabled-assessment-36714"],"year":2026},
-{"id":"PY-009","ref":"coding#debugrepo","jobs":["swe"],"kind":"tech","words":"This booking program has about five hidden bugs. Find and fix as many as you can.","src":["PracHub, software engineer, 2026","https://prachub.com/interview-experiences/bloomberg-software-engineer-interview-experience-first-round-was-ai-assisted-debugging-of-a-booking-system"],"year":2026},
-{"id":"PY-010","ref":"coding#review","jobs":["swe"],"kind":"tech","words":"Review this finished solution for scoring a tennis game, then refactor it.","src":["PracHub, software engineer, 2026","https://prachub.com/interview-experiences/servicenow-software-engineer-tennis-kata-code-review-39351"],"year":2026},
-{"id":"PY-011","ref":"aieng#b-embed","jobs":["ai-eng"],"kind":"tech","words":"Write a nearest neighbor classifier without loops, then as the forward pass of a neural network.","src":["PracHub, applied AI engineer, 2026","https://prachub.com/interview-experiences/openai-applied-ai-engineer-interview-with-nearest-neighbors-and-async-video-generation-11915"],"year":2026},
-{"id":"PY-012","ref":"coding#service","jobs":["ai-eng"],"kind":"final","words":"Build a service that turns text into video in the background.","src":["PracHub, applied AI engineer, 2026","https://prachub.com/interview-experiences/openai-applied-ai-engineer-interview-with-nearest-neighbors-and-async-video-generation-11915"],"year":2026},
-{"id":"PY-013","ref":"coding#debugrepo","jobs":["swe"],"kind":"tech","words":"Merchants can see payments from everybody because a user id is dropped. Find and fix the bug.","src":["PracHub, software engineer, 2026","https://prachub.com/interview-experiences/capital-one-software-engineer-interview-experience-level-4-full-stack-power-day-with-ai-coding"],"year":2026},
-{"id":"PY-014","ref":"coding#apibuild","jobs":["swe"],"kind":"tech","words":"Add refunds to this existing app: talk through the design, then build it with an AI assistant.","src":["PracHub, software engineer, 2026","https://prachub.com/interview-experiences/capital-one-software-engineer-interview-experience-level-4-full-stack-power-day-with-ai-coding"],"year":2026},
-{"id":"PY-015","ref":"coding#classes","jobs":["swe"],"kind":"tech","words":"Tell the type of a card number from its length and first digits. Then the rules change.","src":["PracHub, software engineer, 2026","https://prachub.com/interview-experiences/capital-one-software-engineer-interview-experience-level-4-full-stack-power-day-with-ai-coding"],"year":2026},
-{"id":"PY-016","ref":"oa#codesignal","jobs":["swe"],"kind":"test","words":"Solve one simple algorithm problem in a timed CodeSignal test.","src":["PracHub, software engineer, 2026","https://prachub.com/interview-experiences/coinbase-software-engineer-interview-with-codesignal-and-an-ai-coding-round-30211"],"year":2026},
-{"id":"PY-017","ref":"coding#airound","jobs":["swe"],"kind":"tech","words":"Solve a coding task with an AI assistant. We grade how you prompt and check its work.","src":["PracHub, software engineer, 2026","https://prachub.com/interview-experiences/coinbase-software-engineer-interview-with-codesignal-and-an-ai-coding-round-30211"],"year":2026},
-{"id":"PY-018","ref":"coding#debugrepo","jobs":["swe"],"kind":"tech","words":"The second part of this exercise hides a bug. Trace the code and write your own tests.","src":["PracHub, software engineer, 2026","https://prachub.com/interview-experiences/ai-assisted-engineering-and-a-two-part-technical-exercise-36564"],"year":2026},
-{"id":"PY-019","ref":"coding#airound","jobs":["swe"],"kind":"test","words":"Solve two programming questions with an AI assistant. We grade how you work with it.","src":["PracHub, software engineer, 2026","https://prachub.com/interview-experiences/intuit-software-engineer-interview-with-an-ai-assisted-project-review-and-graph-coding-33602"],"year":2026},
-{"id":"PY-020","ref":"psk-aicode","jobs":["swe"],"kind":"tech","words":"Tell me about something you built with an AI tool. How did you check its work?","src":["PracHub, software engineer, 2026","https://prachub.com/interview-experiences/intuit-software-engineer-interview-with-an-ai-assisted-project-review-and-graph-coding-33602"],"year":2026},
-{"id":"PY-021","ref":"","jobs":["swe"],"kind":"test","words":"Solve a bit manipulation problem in a timed online test.","src":["PracHub, software engineer, 2026","https://prachub.com/interview-experiences/salesforce-software-engineer-interview-experience-hackerrank-an-ai-bug-fixing-assessment-then-dsa-lld-and-hld"],"year":2026},
-{"id":"PY-022","ref":"coding#backtrack","jobs":["swe"],"kind":"test","words":"Solve a backtracking problem on a string in a timed online test.","src":["PracHub, software engineer, 2026","https://prachub.com/interview-experiences/salesforce-software-engineer-interview-experience-hackerrank-an-ai-bug-fixing-assessment-then-dsa-lld-and-hld"],"year":2026},
-{"id":"PY-023","ref":"coding#debugrepo","jobs":["swe"],"kind":"test","words":"With the test platform's AI agent, repair a codebase that fails its tests.","src":["PracHub, software engineer, 2026","https://prachub.com/interview-experiences/salesforce-software-engineer-interview-experience-hackerrank-an-ai-bug-fixing-assessment-then-dsa-lld-and-hld"],"year":2026},
-{"id":"PY-024","ref":"coding#intervals","jobs":["swe"],"kind":"tech","words":"Given a list of meetings that overlap, how many rooms do you need?","src":["PracHub, software engineer, 2026","https://prachub.com/interview-experiences/salesforce-software-engineer-interview-experience-hackerrank-an-ai-bug-fixing-assessment-then-dsa-lld-and-hld"],"year":2026},
-{"id":"PY-025","ref":"","jobs":["swe"],"kind":"tech","words":"Search a matrix for a number. Each row is sorted and starts after the previous row ends.","src":["PracHub, software engineer, 2026","https://prachub.com/interview-experiences/salesforce-software-engineer-interview-experience-hackerrank-an-ai-bug-fixing-assessment-then-dsa-lld-and-hld"],"year":2026},
-{"id":"PY-026","ref":"coding#review","jobs":["swe"],"kind":"tech","words":"Read this codebase and explain how it is organized and how the parts work together.","src":["PracHub, software engineer, 2026","https://prachub.com/interview-experiences/ninety-minute-code-walkthrough-feature-design-and-pr-review-36722"],"year":2026},
-{"id":"PY-027","ref":"coding#backtrack","jobs":["swe"],"kind":"tech","words":"Solve this problem with a recursive function, then answer a follow-up without code.","src":["PracHub, software engineer, 2026","https://prachub.com/interview-experiences/five-software-interviews-including-recursion-and-object-oriented-design-36327"],"year":2026},
-{"id":"PY-028","ref":"coding#apibuild","jobs":["ai-eng"],"kind":"tech","words":"Build a small FastAPI app. The only documentation you have for the database library is old.","src":["PracHub, AI engineer, 2026","https://prachub.com/interview-experiences/klaviyo-ai-engineer-interview-with-fastapi-and-a-stripe-integration-exercise-36336"],"year":2026},
-{"id":"PY-029","ref":"coding#apibuild","jobs":["ai-eng"],"kind":"tech","words":"Add payments to this existing backend from the provider's API docs. Then, how would it scale?","src":["PracHub, AI engineer, 2026","https://prachub.com/interview-experiences/klaviyo-ai-engineer-interview-with-fastapi-and-a-stripe-integration-exercise-36336"],"year":2026},
-{"id":"PY-030","ref":"coding#debugrepo","jobs":["ai-eng"],"kind":"tech","words":"Find the bug in this code and fix it. Then extend the code and test your change.","src":["PracHub, AI engineer, 2026","https://prachub.com/interview-experiences/debugging-extending-and-testing-existing-code-for-an-applied-ai-role-36501"],"year":2026},
-{"id":"PY-031","ref":"","jobs":["ai-eng"],"kind":"test","words":"Clean a messy table with pandas.","src":["aced.io, senior AI engineer, 2026","https://www.aced.io/experiences/handshake-senior-ai-engineer-interview-5759be"],"year":2026},
-{"id":"PY-032","ref":"coding#api","jobs":["ai-eng"],"kind":"test","words":"Call several APIs at the same time with async Python.","src":["aced.io, senior AI engineer, 2026","https://www.aced.io/experiences/handshake-senior-ai-engineer-interview-5759be"],"year":2026},
-{"id":"PY-033","ref":"coding#stages","jobs":["ai-eng"],"kind":"test","words":"Build an in-memory database in stages, where each stage adds a feature.","src":["aced.io, AI engineer, 2026","https://www.aced.io/experiences/ramp-ai-engineer-interview-13abb1"],"year":2026},
-{"id":"PY-034","ref":"coding#reconcile","jobs":["ai-eng"],"kind":"tech","words":"Write code that matches receipts to card transactions, with an AI assistant to help.","src":["aced.io, AI engineer, 2026","https://www.aced.io/experiences/ramp-ai-engineer-interview-13abb1"],"year":2026},
-{"id":"PY-035","ref":"coding#api","jobs":["ai-eng"],"kind":"final","words":"Write a crawler that follows each response to the next URL until the exit, and handles errors.","src":["aced.io, AI engineer, 2026","https://www.aced.io/experiences/ramp-ai-engineer-interview-13abb1"],"year":2026},
-{"id":"PY-036","ref":"coding#debugrepo","jobs":["ai-eng"],"kind":"tech","words":"This class has one bug. Fix it, then add the features that I ask for.","src":["aced.io, AI engineer, 2026","https://www.aced.io/experiences/american-express-ai-engineer-interview-93075a"],"year":2026},
-{"id":"PY-037","ref":"coding#tree","jobs":["ai-eng"],"kind":"tech","words":"In Python, work through a problem on a binary tree.","src":["aced.io, agentic AI developer, 2026","https://www.aced.io/experiences/cisco-ai-engineer-interview-8e3db9"],"year":2026},
-{"id":"PY-038","ref":"coding#hashmap","jobs":["ai-eng"],"kind":"tech","words":"Write a short Python solution for an easy list problem.","src":["aced.io, agentic AI developer, 2026","https://www.aced.io/experiences/cisco-ai-engineer-interview-8e3db9"],"year":2026},
-{"id":"PY-039","ref":"aieng#r-defend","jobs":["ai-eng"],"kind":"tech","words":"Write your own chunking and return the three best documents for each prompt, in order.","src":["aced.io, agentic AI developer, 2026","https://www.aced.io/experiences/cisco-ai-engineer-interview-8e3db9"],"year":2026},
-{"id":"PY-040","ref":"coding#intervals","jobs":["ai-eng"],"kind":"tech","words":"Merge the overlapping intervals in a list.","src":["PracHub, applied AI engineer, 2026","https://prachub.com/interview-experiences/further-ai-staff-applied-ai-engineer-interview-experience-ai-assisted-coding-round-and-a-four-session-onsite"],"year":2026},
-{"id":"PY-041","ref":"coding#service","jobs":["ai-eng"],"kind":"tech","words":"Use AI tools to build two endpoints: one creates a workflow, the other runs it.","src":["PracHub, applied AI engineer, 2026","https://prachub.com/interview-experiences/further-ai-staff-applied-ai-engineer-interview-experience-ai-assisted-coding-round-and-a-four-session-onsite"],"year":2026},
-{"id":"PY-042","ref":"coding#classes","jobs":["swe"],"kind":"test","words":"Write a function that validates input, then add one more rule to it.","src":["PracHub, software engineer, 2026","https://prachub.com/interview-experiences/capital-one-software-engineer-loop-with-a-business-case-and-ai-assisted-coding-39440"],"year":2026},
-{"id":"PY-043","ref":"coding#airound","jobs":["swe"],"kind":"final","words":"With an AI coding agent, repair a bug in this repo and then add a feature.","src":["PracHub, software engineer, 2026","https://prachub.com/interview-experiences/capital-one-software-engineer-loop-with-a-business-case-and-ai-assisted-coding-39440"],"year":2026},
-{"id":"PY-044","ref":"oa#worktask","jobs":["swe"],"kind":"tech","words":"Build a project at home within a week. How did you use AI, and check its output?","src":["PracHub, software engineer, 2026","https://prachub.com/interview-experiences/intuit-software-engineer-build-challenge-with-coding-assistants-allowed-7338"],"year":2026},
-{"id":"PY-045","ref":"coding#hashmap","jobs":["swe"],"kind":"tech","words":"Solve a short array task, then explain deadlocks, stack memory, and a hash map against a sorted map.","src":["PracHub, software engineer, 2026","https://prachub.com/interview-experiences/intuit-software-engineer-build-challenge-with-coding-assistants-allowed-7338"],"year":2026},
-{"id":"PY-046","ref":"coding#classes","jobs":["swe"],"kind":"test","words":"Turn a list of business rules into clean code.","src":["aced.io, software engineer, 2026","https://www.aced.io/experiences/stripe-software-engineer-interview-e2af8a"],"year":2026},
-{"id":"PY-047","ref":"coding#greedy","jobs":["swe"],"kind":"tech","words":"Every account must hold $100 in the end. Which transfers do you make?","src":["aced.io, software engineer, 2026","https://www.aced.io/experiences/stripe-software-engineer-interview-e2af8a"],"year":2026},
-{"id":"PY-048","ref":"coding#hashmap","jobs":["swe"],"kind":"tech","words":"This code is slow. Make it faster with dictionaries and sets.","src":["PracHub, software engineer, 2026","https://prachub.com/interview-experiences/datadog-software-engineer-interview-with-hackerrank-and-streaming-system-design-12077"],"year":2026},
-{"id":"PY-049","ref":"","jobs":["data-eng"],"kind":"tech","words":"Flatten a list of numbers nested to any depth, and keep the order.","src":["PracHub question list, data engineer, 2025","https://prachub.com/coding-questions/solve-python-and-sql-data-tasks"],"year":2025},
-{"id":"PY-050","ref":"web#code-write","jobs":["data-eng"],"kind":"tech","words":"Write a small function in five minutes. Name the edge cases, the cost and the tests.","src":["PracHub question list, data engineer, 2025","https://prachub.com/interview-questions/tackle-python-tasks-under-time-pressure"],"year":2025},
-{"id":"PY-051","ref":"coding#hashmap","jobs":["data-eng"],"kind":"tech","words":"Suggest new accounts to a user: the ones that the people they follow already follow.","src":["PracHub question list, data engineer, 2025","https://prachub.com/coding-questions/recommend-two-hop-follows-in-python"],"year":2025},
-{"id":"PY-052","ref":"coding#heap","jobs":["data-eng"],"kind":"tech","words":"Return the three items with the highest rating in each category.","src":["PracHub question list, data engineer, 2025","https://prachub.com/coding-questions/return-top-3-content-per-category"],"year":2025},
-{"id":"PY-053","ref":"coding#etl","jobs":["data-eng"],"kind":"tech","words":"Flatten a nested JSON column, remove duplicates, and write clean files by date, with unit tests.","src":["PracHub question list, data engineer, 2025","https://prachub.com/coding-questions/write-sql-and-python-for-data-prep"],"year":2025},
-{"id":"PY-054","ref":"coding#etl","jobs":["data-eng"],"kind":"tech","words":"Load a day of chat logs in JSON Lines into a warehouse, with checks and no duplicates.","src":["PracHub question list, data engineer, 2026","https://prachub.com/interview-questions/load-daily-jsonl-llm-chat-logs-into-a-warehouse-schema-validation-dedup-idempotency"],"year":2026},
-{"id":"PY-055","ref":"coding#bigfile","jobs":["data-eng"],"kind":"tech","words":"Clean a million documents in one pass with little memory, then explain your script.","src":["PracHub question list, data engineer, 2026","https://prachub.com/interview-questions/single-pass-python-cleaning-pipeline-for-million-document-web-crawl-parquet-files"],"year":2026},
-{"id":"PY-056","ref":"coding#pandas","jobs":["data-analyst"],"kind":"test","words":"Merge several files with pandas and build a monthly summary table.","src":["PracHub question list, data analyst, 2025","https://prachub.com/coding-questions/merge-csvs-and-build-revenue-pivot-with-pandas"],"year":2025},
-{"id":"PY-057","ref":"coding#pandas","jobs":["data-analyst"],"kind":"test","words":"Compute a rate for each group, in SQL or pandas.","src":["PracHub question list, data analyst, 2026","https://prachub.com/coding-questions/analyze-mission-outcomes-and-allocate-response-units"],"year":2026},
-{"id":"PY-058","ref":"coding#plain","jobs":["data-eng"],"kind":"tech","words":"Sum all scores, and sum the three highest category maximums. Break ties by name.","src":["PracHub question list, data engineer, 2025","https://prachub.com/coding-questions/solve-library-sql-and-python-tasks"],"year":2025},
-{"id":"PY-059","ref":"coding#hashmap","jobs":["data-eng"],"kind":"tech","words":"Check that the checkouts and returns of each book strictly alternate.","src":["PracHub question list, data engineer, 2025","https://prachub.com/coding-questions/solve-library-sql-and-python-tasks"],"year":2025},
-{"id":"PY-060","ref":"coding#classes","jobs":["analytics-eng"],"kind":"tech","words":"A parent class counts items. Write a child class that returns the most frequent ones without max.","src":["PracHub, analytics engineer, 2025","https://prachub.com/interview-experiences/apple-maps-analytics-engineer-interview-experience-two-technical-rounds-rejected-despite-glowing-feedback"],"year":2025},
-{"id":"PY-061","ref":"coding#api","jobs":["analytics-eng","data-analyst"],"kind":"tech","words":"Call an API from Python and load its JSON response.","src":["PracHub, AI analytics lead, 2026","https://prachub.com/interview-experiences/instacart-ai-analytics-lead-ii-interview-experience-an-api-data-ingestion-gap-ended-the-process"],"year":2026},
-{"id":"PY-062","ref":"coding#window","jobs":["analytics-eng"],"kind":"tech","words":"Find the largest sum of k numbers in a row. Some numbers are negative.","src":["PracHub question list, analytics engineer, 2025","https://prachub.com/coding-questions/find-maximum-window-sum"],"year":2025},
-{"id":"PY-063","ref":"coding#pandas","jobs":["data-eng"],"kind":"tech","words":"In pandas or PySpark, which of two job groups has more experience on average?","src":["LeetCode Discuss, data engineer, 2026","https://leetcode.com/discuss/post/8640351/"],"year":2026},
-{"id":"PY-064","ref":"coding#aitasks","jobs":["swe"],"kind":"tech","words":"Move a robot over a grid with obstacles by commands, with AI tools. More robots come later.","src":["Hello Interview guide, software engineer, undated","https://www.hellointerview.com/blog/shopify-ai-enabled-coding"],"year":0},
-{"id":"PY-065","ref":"coding#lru","jobs":["swe"],"kind":"tech","words":"Write your own LRU cache, and make its storage easy to swap.","src":["Hello Interview guide, software engineer, undated","https://www.hellointerview.com/blog/shopify-ai-enabled-coding"],"year":0},
-{"id":"PY-066","ref":"coding#bigfile","jobs":["swe"],"kind":"tech","words":"Write the Unix tail command without reading the whole file.","src":["Hello Interview guide, software engineer, undated","https://www.hellointerview.com/blog/shopify-ai-enabled-coding"],"year":0},
-{"id":"PY-067","ref":"coding#bfs","jobs":["swe"],"kind":"tech","words":"Count the connected components in a graph.","src":["PracHub, software engineer II, 2026","https://prachub.com/interview-experiences/amazon-software-engineer-interview-experience-an-aws-sde-ii-loop-from-graphs-to-gaming-statistics"],"year":2026},
-{"id":"PY-068","ref":"coding#lru","jobs":["swe"],"kind":"tech","words":"Build an LRU cache from a dictionary and a linked list. Then make entries expire.","src":["PracHub, software engineer II, 2026","https://prachub.com/interview-experiences/amazon-software-engineer-interview-experience-an-aws-sde-ii-loop-from-graphs-to-gaming-statistics"],"year":2026},
-{"id":"PY-069","ref":"coding#heap","jobs":["swe"],"kind":"tech","words":"Order tasks so that the same task waits for a cooldown. What is the shortest total time?","src":["PracHub, software engineer II, 2026","https://prachub.com/interview-experiences/amazon-software-engineer-interview-experience-an-aws-sde-ii-loop-from-graphs-to-gaming-statistics"],"year":2026},
-{"id":"PY-070","ref":"coding#greedy","jobs":["swe"],"kind":"tech","words":"Settle the debts in a group with the fewest transfers.","src":["PracHub, software engineer II, 2026","https://prachub.com/interview-experiences/amazon-software-engineer-interview-experience-an-aws-sde-ii-loop-from-graphs-to-gaming-statistics"],"year":2026},
-{"id":"PY-071","ref":"coding#lru","jobs":["swe"],"kind":"tech","words":"Implement an LRU cache.","src":["PracHub, software engineer, 2026","https://prachub.com/interview-experiences/oracle-software-engineer-interview-lru-cache-and-course-ordering-3875f724b7"],"year":2026},
-{"id":"PY-072","ref":"coding#bfs","jobs":["swe"],"kind":"tech","words":"Give an order of courses that respects every prerequisite.","src":["PracHub, software engineer, 2026","https://prachub.com/interview-experiences/oracle-software-engineer-interview-lru-cache-and-course-ordering-3875f724b7"],"year":2026},
-{"id":"PY-073","ref":"coding#twoptr","jobs":["swe"],"kind":"final","words":"Pick two vertical lines that hold the most water between them.","src":["PracHub, software engineer, 2026","https://prachub.com/interview-experiences/oracle-software-engineer-interview-lru-cache-and-course-ordering-3875f724b7"],"year":2026},
-{"id":"PY-074","ref":"coding#debugrepo","jobs":["swe"],"kind":"tech","words":"Find and fix the bugs in a web app that keeps a list of movies to watch.","src":["PracHub question list, software engineer, 2026","https://prachub.com/interview-questions/debug-watch-list-movie-operations"],"year":2026},
-{"id":"PY-075","ref":"coding#bfs","jobs":["swe"],"kind":"tech","words":"Plan delivery routes between hubs that form a ring.","src":["PracHub question list, software engineer, 2026","https://prachub.com/coding-questions/circular-drone-hub-delivery-route"],"year":2026},
-{"id":"PY-076","ref":"coding#aitasks","jobs":["swe"],"kind":"tech","words":"Write a tool that suggests reviewers for a change, based on the files it touches.","src":["PracHub question list, software engineer, 2026","https://prachub.com/coding-questions/assign-reviewers-from-changed-files"],"year":2026},
-{"id":"PY-077","ref":"coding#service","jobs":["swe"],"kind":"tech","words":"Tasks keep coming in. Build a service that gives them to workers.","src":["PracHub question list, software engineer, 2026","https://prachub.com/interview-questions/design-a-streaming-job-scheduler"],"year":2026},
-{"id":"PY-078","ref":"coding#aitasks","jobs":["swe"],"kind":"tech","words":"Tasks depend on each other. Build a manager that always knows which one can run next.","src":["PracHub question list, software engineer, 2026","https://prachub.com/coding-questions/implement-a-dependency-aware-task-scheduler"],"year":2026},
-{"id":"PY-079","ref":"coding#bfs","jobs":["swe"],"kind":"tech","words":"What is the shortest way out of a maze whose doors need keys?","src":["PracHub question list, senior software engineer, 2026","https://prachub.com/coding-questions/solve-maze-and-suffix-problems"],"year":2026},
-{"id":"PY-080","ref":"coding#bfs","jobs":["swe"],"kind":"tech","words":"Find the shortest way through a corridor with locked doors and their keys.","src":["PracHub question list, software engineer, 2026","https://prachub.com/coding-questions/solve-a-key-door-corridor-maze"],"year":2026},
-{"id":"PY-081","ref":"coding#aitasks","jobs":["swe"],"kind":"tech","words":"Build a logger with settings, and then rank a hand of playing cards.","src":["PracHub question list, software engineer, 2026","https://prachub.com/coding-questions/implement-logger-and-card-ranking"],"year":2026},
-{"id":"PY-082","ref":"coding#airound","jobs":["swe"],"kind":"tech","words":"You do not know this repo. Add a feature with an AI tool and defend your changes.","src":["PracHub question list, software engineer, 2026","https://prachub.com/interview-questions/implement-and-defend-an-ai-assisted-repository-change"],"year":2026},
-{"id":"PY-083","ref":"coding#plain","jobs":["swe"],"kind":"test","words":"Judge from data whether a new feature worked. An AI assistant is allowed.","src":["PracHub question list, software engineer, 2026","https://prachub.com/coding-questions/implement-checksums-and-feature-rollout-evaluation"],"year":2026},
-{"id":"PY-084","ref":"coding#aitasks","jobs":["swe"],"kind":"tech","words":"Build a log pipeline with a text index that returns matching lines in order.","src":["PracHub question list, software engineer, 2026","https://prachub.com/coding-questions/implement-a-searchable-logger-pipeline"],"year":2026},
-{"id":"PY-085","ref":"coding#intervals","jobs":["swe"],"kind":"tech","words":"Record when each courier works, and work out the cost of every delivery.","src":["PracHub question list, software engineer, 2026","https://prachub.com/coding-questions/implement-courier-delivery-cost-tracking"],"year":2026},
-{"id":"PY-086","ref":"coding#intervals","jobs":["swe"],"kind":"tech","words":"Write a class that takes courier shifts as they arrive and keeps each balance up to date.","src":["PracHub question list, software engineer, 2026","https://prachub.com/coding-questions/courier-delivery-cost-tracker"],"year":2026},
-{"id":"PY-087","ref":"coding#aitasks","jobs":["swe"],"kind":"tech","words":"Match and merge records of the same person from several sources.","src":["PracHub question list, software engineer, 2026","https://prachub.com/interview-questions/reconcile-records-across-sources"],"year":2026},
-{"id":"PY-088","ref":"coding#aitasks","jobs":["swe"],"kind":"tech","words":"Which of two poker hands is stronger when you cannot see every card?","src":["PracHub question list, software engineer, 2026","https://prachub.com/coding-questions/compare-complete-and-partial-poker-hands"],"year":2026},
-{"id":"PY-089","ref":"coding#classes","jobs":["swe"],"kind":"tech","words":"Write a command-line tool for GPU machines that run at several cloud providers.","src":["PracHub question list, software engineer, 2026","https://prachub.com/interview-questions/build-a-gpu-vm-fleet-cli"],"year":2026},
-{"id":"PY-090","ref":"coding#classes","jobs":["swe"],"kind":"tech","words":"Build a rules engine for expenses that is easy to extend.","src":["PracHub question list, software engineer, 2026","https://prachub.com/coding-questions/build-a-flexible-expense-rules-engine"],"year":2026},
-{"id":"PY-091","ref":"coding#apibuild","jobs":["swe"],"kind":"tech","words":"Use the docs of a test API: open an account, buy credits, read the balance.","src":["PracHub question list, software engineer, 2026","https://prachub.com/interview-questions/implement-a-credit-api-workflow"],"year":2026},
-{"id":"PY-092","ref":"coding#apibuild","jobs":["ai-eng"],"kind":"tech","words":"Add new fields to the endpoints of a small web app, and make the page accept them.","src":["Elicit blog, AI engineer, 2024","https://elicit.com/blog/how-to-hire-ai-engineers"],"year":2024},
-{"id":"PY-093","ref":"aieng#d-live","jobs":["ai-eng"],"kind":"tech","words":"Turn this endpoint into one that streams its answer.","src":["Elicit blog, AI engineer, 2024","https://elicit.com/blog/how-to-hire-ai-engineers"],"year":2024},
-{"id":"PY-094","ref":"aieng#d-live","jobs":["ai-eng"],"kind":"tech","words":"The user closes the tab. How do you cancel the work that still runs?","src":["Elicit blog, AI engineer, 2024","https://elicit.com/blog/how-to-hire-ai-engineers"],"year":2024},
-{"id":"PY-095","ref":"coding#service","jobs":["ai-eng"],"kind":"tech","words":"Which data structure holds the pending, active and finished jobs of one user request?","src":["Elicit blog, AI engineer, 2024","https://elicit.com/blog/how-to-hire-ai-engineers"],"year":2024},
-{"id":"PY-096","ref":"coding#aitasks","jobs":["swe","ai-eng"],"kind":"tech","words":"With AI tools of your choice, write software that decides which plane lands or takes off next.","src":["Canva engineering blog, engineer, 2025","https://canva.dev/blog/engineering/yes-you-can-use-ai-in-our-interviews"],"year":2025},
-{"id":"PY-097","ref":"oa#worktask","jobs":["swe"],"kind":"tech","words":"Do a finance task at home with an AI assistant, and show how you checked its output.","src":["AngelList blog, engineer, 2026","https://blog.angellist.com/the-interview-that-ships-to-production"],"year":2026},
-{"id":"PY-098","ref":"coding#plain","jobs":["analytics-eng"],"kind":"tech","words":"Fill in the blanks in Python code with loops and dictionaries.","src":["Glassdoor, analytics engineer, 2026","https://www.glassdoor.com/Interview/Alma-Interview-Questions-E3378157.htm"],"year":2026},
-{"id":"PY-099","ref":"bi#live","jobs":["analytics-eng"],"kind":"tech","words":"Clean and reshape this data live, in SQL or Python.","src":["Blind, analytics engineer, 2025","https://www.teamblind.com/post/netflix-analytics-engineer-8ph2tron"],"year":2025},
-{"id":"PY-100","ref":"coding#classes","jobs":["analytics-eng"],"kind":"tech","words":"Solve a hard algorithm problem, then design the classes for a small system.","src":["Blind, senior analytics engineer, 2026","https://www.teamblind.com/post/anyone-interviewed-for-senior-analytics-engineer-at-faire-dfonxi6k"],"year":2026},
-{"id":"AI-001","ref":"design#guardrails","jobs":["ai-eng"],"kind":"test","words":"Which controls does an agent need before it may act?","src":["aced.io, senior AI engineer, 2026","https://www.aced.io/experiences/handshake-senior-ai-engineer-interview-5759be"],"year":2026},
-{"id":"AI-002","ref":"design#idempotency","jobs":["ai-eng"],"kind":"test","words":"How do you retry an API call without doing the operation twice?","src":["aced.io, senior AI engineer, 2026","https://www.aced.io/experiences/handshake-senior-ai-engineer-interview-5759be"],"year":2026},
-{"id":"AI-003","ref":"coding#api","jobs":["ai-eng"],"kind":"test","words":"Call several APIs at the same time with async Python.","src":["aced.io, senior AI engineer, 2026","https://www.aced.io/experiences/handshake-senior-ai-engineer-interview-5759be"],"year":2026},
-{"id":"AI-004","ref":"aieng#r-explain","jobs":["ai-eng"],"kind":"tech","words":"Explain RAG from loading the documents to the final answer.","src":["aced.io, senior AI engineer, 2026","https://www.aced.io/experiences/handshake-senior-ai-engineer-interview-5759be"],"year":2026},
-{"id":"AI-005","ref":"design#ownproject","jobs":["ai-eng"],"kind":"tech","words":"Tell me about an AI system you built, from the data to the users.","src":["aced.io, senior AI engineer, 2026","https://www.aced.io/experiences/handshake-senior-ai-engineer-interview-5759be"],"year":2026},
-{"id":"AI-006","ref":"aieng#a-fail","jobs":["ai-eng"],"kind":"tech","words":"Your agent keeps looping. How do you make it stop?","src":["aced.io, senior AI engineer, 2026","https://www.aced.io/experiences/handshake-senior-ai-engineer-interview-5759be"],"year":2026},
-{"id":"AI-007","ref":"aieng#a-secure","jobs":["ai-eng"],"kind":"tech","words":"How do you make sure that an outside model never sees personal data?","src":["aced.io, senior AI engineer, 2026","https://www.aced.io/experiences/handshake-senior-ai-engineer-interview-5759be"],"year":2026},
-{"id":"AI-008","ref":"incident#adv-trade","jobs":["ai-eng"],"kind":"tech","words":"Explain to people without a technical background why you chose a faster or a more accurate model.","src":["aced.io, senior AI engineer, 2026","https://www.aced.io/experiences/handshake-senior-ai-engineer-interview-5759be"],"year":2026},
-{"id":"AI-009","ref":"aieng#a-loop","jobs":["ai-eng"],"kind":"tech","words":"Take-home: a shop needs a support agent. Build a small one and explain which features you chose.","src":["aced.io, agent engineer, 2024","https://www.aced.io/experiences/sierra-ai-machine-learning-engineer-interview-8549fc"],"year":2024},
-{"id":"AI-010","ref":"aieng#d-monitor","jobs":["ai-eng"],"kind":"final","words":"Which metrics and dashboards would you need for your agent in production?","src":["aced.io, agent engineer, 2024","https://www.aced.io/experiences/sierra-ai-machine-learning-engineer-interview-8549fc"],"year":2024},
-{"id":"AI-011","ref":"aieng#d-store","jobs":["ai-eng"],"kind":"tech","words":"Write code that shortens a chatbot's long conversation history.","src":["aced.io, AI engineer, 2026","https://www.aced.io/experiences/sierra-ai-ai-engineer-interview-a7267d"],"year":2026},
-{"id":"AI-012","ref":"aieng#a-loop","jobs":["ai-eng"],"kind":"tech","words":"Take-home: build a chatbot that works as an agent.","src":["aced.io, AI engineer, 2026","https://www.aced.io/experiences/sierra-ai-ai-engineer-interview-a7267d"],"year":2026},
-{"id":"AI-013","ref":"aieng#a-state","jobs":["ai-eng"],"kind":"tech","words":"Design a system that chains LLM tool calls. Where do you store its data?","src":["aced.io, applied AI researcher, 2026","https://www.aced.io/experiences/distyl-ai-engineer-interview-6b5350"],"year":2026},
-{"id":"AI-014","ref":"aieng#e-offline","jobs":["ai-eng"],"kind":"tech","words":"How would you evaluate your AI system when it fails?","src":["aced.io, applied AI researcher, 2026","https://www.aced.io/experiences/distyl-ai-engineer-interview-6b5350"],"year":2026},
-{"id":"AI-015","ref":"","jobs":["ai-eng"],"kind":"tech","words":"This speech-to-text program waits for the whole recording. Make it work while people are still talking.","src":["PracHub, senior AI engineer, 2026","https://prachub.com/interview-experiences/distyl-seniorplus-ai-engineer-interview-experience-a-whisper-streaming-take-home-then-system-design-and-a-deploy-deep-dive"],"year":2026},
-{"id":"AI-016","ref":"aieng#d-stream","jobs":["ai-eng"],"kind":"tech","words":"Design a chatbot that shows its answer word by word and changes models at the rate limit.","src":["PracHub, senior AI engineer, 2026","https://prachub.com/interview-experiences/distyl-seniorplus-ai-engineer-interview-experience-a-whisper-streaming-take-home-then-system-design-and-a-deploy-deep-dive"],"year":2026},
-{"id":"AI-017","ref":"design#productize","jobs":["ai-eng"],"kind":"tech","words":"How do you roll out your product? What do customers share, and what is custom?","src":["PracHub, senior AI engineer, 2026","https://prachub.com/interview-experiences/distyl-seniorplus-ai-engineer-interview-experience-a-whisper-streaming-take-home-then-system-design-and-a-deploy-deep-dive"],"year":2026},
-{"id":"AI-018","ref":"aieng#r-defend","jobs":["ai-eng"],"kind":"tech","words":"Write your own chunking and return the three best documents for each prompt, in order.","src":["aced.io, agentic AI developer, 2026","https://www.aced.io/experiences/cisco-ai-engineer-interview-8e3db9"],"year":2026},
-{"id":"AI-019","ref":"aieng#r-design","jobs":["ai-eng"],"kind":"final","words":"Design a system that finds the right documents and answers a user's question with an LLM.","src":["aced.io, agentic AI developer, 2026","https://www.aced.io/experiences/cisco-ai-engineer-interview-8e3db9"],"year":2026},
-{"id":"AI-020","ref":"aieng#r-explain","jobs":["ai-eng"],"kind":"final","words":"How does a RAG system store and find documents: inverted index or vector store?","src":["aced.io, agentic AI developer, 2026","https://www.aced.io/experiences/cisco-ai-engineer-interview-8e3db9"],"year":2026},
-{"id":"AI-021","ref":"aieng#a-define","jobs":["ai-eng"],"kind":"final","words":"What does \"agentic\" mean, and which framework did you use for your agents?","src":["aced.io, agentic AI developer, 2026","https://www.aced.io/experiences/cisco-ai-engineer-interview-8e3db9"],"year":2026},
-{"id":"AI-022","ref":"aieng#a-design","jobs":["ai-eng"],"kind":"tech","words":"Talk through the design of a system of agents.","src":["aced.io, AI engineer, 2026","https://www.aced.io/experiences/american-express-ai-engineer-interview-93075a"],"year":2026},
-{"id":"AI-023","ref":"aieng#r-explain","jobs":["ai-eng"],"kind":"recruiter","words":"What is retrieval-augmented generation?","src":["aced.io, AI engineer, 2026","https://www.aced.io/experiences/databricks-ai-engineer-interview-974d8c"],"year":2026},
-{"id":"AI-024","ref":"aieng#b-transformer","jobs":["ai-eng"],"kind":"tech","words":"What is a transformer, and what does \"neural network\" mean?","src":["aced.io, AI engineer, 2026","https://www.aced.io/experiences/databricks-ai-engineer-interview-974d8c"],"year":2026},
-{"id":"AI-025","ref":"aieng#b-embed","jobs":["ai-eng"],"kind":"final","words":"Use embeddings to match receipts with card transactions.","src":["aced.io, AI engineer, 2026","https://www.aced.io/experiences/ramp-ai-engineer-interview-13abb1"],"year":2026},
-{"id":"AI-026","ref":"coding#reconcile","jobs":["ai-eng"],"kind":"tech","words":"Write code that matches receipts to card transactions, with an AI assistant to help.","src":["aced.io, AI engineer, 2026","https://www.aced.io/experiences/ramp-ai-engineer-interview-13abb1"],"year":2026},
-{"id":"AI-027","ref":"se#takehome","jobs":["ai-eng"],"kind":"tech","words":"Analyze a marketing data set at home, build a small prototype, and present your advice.","src":["aced.io, AI engineer, 2026","https://www.aced.io/experiences/profound-ai-engineer-interview-0efeef"],"year":2026},
-{"id":"AI-028","ref":"aieng#a-fail","jobs":["ai-eng"],"kind":"tech","words":"Several agents run with nobody checking them. Where can it go wrong, and how do you debug it?","src":["PracHub, AI engineer, 2026","https://prachub.com/interview-experiences/charles-schwab-ai-engineer-interview-with-an-onsite-multi-agent-debugging-question-30186"],"year":2026},
-{"id":"AI-029","ref":"aieng#e-offline","jobs":["ai-eng"],"kind":"final","words":"Which language models do you trust, and how do you evaluate one?","src":["PracHub, AI engineer, 2026","https://prachub.com/interview-experiences/morgan-stanley-ai-engineer-interview-with-three-rounds-on-the-firmwide-ai-team-13847"],"year":2026},
-{"id":"AI-030","ref":"aieng#r-defend","jobs":["ai-eng"],"kind":"tech","words":"How would you implement RAG? Walk me through it in detail.","src":["PracHub, AI engineer, 2026","https://prachub.com/interview-experiences/morgan-stanley-ai-engineer-interview-with-three-rounds-on-the-firmwide-ai-team-13847"],"year":2026},
-{"id":"AI-031","ref":"aieng#a-define","jobs":["ai-eng"],"kind":"tech","words":"Explain the main ideas behind AI agents.","src":["PracHub, AI engineer, 2026","https://prachub.com/interview-experiences/morgan-stanley-ai-engineer-interview-with-three-rounds-on-the-firmwide-ai-team-13847"],"year":2026},
-{"id":"AI-032","ref":"aieng#d-recsys","jobs":["ai-eng"],"kind":"tech","words":"Design a recommendation system that uses AI and can scale.","src":["PracHub, AI engineer, 2026","https://prachub.com/interview-experiences/ai-recommendation-design-rag-and-transformer-questions-36740"],"year":2026},
-{"id":"AI-033","ref":"aieng#a-frame","jobs":["ai-eng"],"kind":"tech","words":"What is the difference between LlamaIndex and LangGraph?","src":["PracHub, AI engineer, 2026","https://prachub.com/interview-experiences/ai-recommendation-design-rag-and-transformer-questions-36740"],"year":2026},
-{"id":"AI-034","ref":"aieng#a-frame","jobs":["ai-eng"],"kind":"tech","words":"How does MCP compare with ordinary tool calls?","src":["PracHub, AI engineer, 2026","https://prachub.com/interview-experiences/ai-recommendation-design-rag-and-transformer-questions-36740"],"year":2026},
-{"id":"AI-035","ref":"aieng#b-transformer","jobs":["ai-eng"],"kind":"tech","words":"Take me deep into your project: the transformer behind it, and how you fine-tuned it.","src":["PracHub, AI engineer, 2026","https://prachub.com/interview-experiences/ai-recommendation-design-rag-and-transformer-questions-36740"],"year":2026},
-{"id":"AI-036","ref":"aieng#a-design","jobs":["ai-eng"],"kind":"tech","words":"Design an agent system that files and processes insurance claims.","src":["PracHub, AI engineer, 2026","https://prachub.com/interview-experiences/chubb-ai-engineer-interview-with-an-agentic-insurance-case-and-seniority-feedback-32986"],"year":2026},
-{"id":"AI-037","ref":"aieng#e-halluc","jobs":["ai-eng"],"kind":"tech","words":"How would you check whether an answer from an LLM is correct?","src":["PracHub, AI engineer, 2026","https://prachub.com/interview-experiences/humana-ai-engineer-interview-with-a-question-about-verifying-llm-output-30358"],"year":2026},
-{"id":"AI-038","ref":"aieng#a-design","jobs":["ai-eng"],"kind":"tech","words":"Design an AI agent from end to end.","src":["PracHub, AI engineer, 2026","https://prachub.com/interview-experiences/microsoft-ai-engineer-interview-with-agent-and-evaluation-architecture-and-project-reviews-33617"],"year":2026},
-{"id":"AI-039","ref":"aieng#e-offline","jobs":["ai-eng"],"kind":"tech","words":"Design a pipeline that evaluates an AI system.","src":["PracHub, AI engineer, 2026","https://prachub.com/interview-experiences/microsoft-ai-engineer-interview-with-agent-and-evaluation-architecture-and-project-reviews-33617"],"year":2026},
-{"id":"AI-040","ref":"aieng#a-frame","jobs":["ai-eng"],"kind":"tech","words":"What is the Model Context Protocol, and what is it for?","src":["PracHub, AI engineer, 2026","https://prachub.com/interview-experiences/microsoft-ai-engineer-interview-with-agent-and-evaluation-architecture-and-project-reviews-33617"],"year":2026},
-{"id":"AI-041","ref":"aieng#b-lab","jobs":["ai-eng"],"kind":"tech","words":"Explain RLHF and the methods related to it.","src":["PracHub, AI engineer, 2026","https://prachub.com/interview-experiences/microsoft-ai-engineer-interview-with-agent-and-evaluation-architecture-and-project-reviews-33617"],"year":2026},
-{"id":"AI-042","ref":"analytics#ab-design","jobs":["ai-eng"],"kind":"tech","words":"How would you run an A/B test?","src":["PracHub, AI engineer, 2026","https://prachub.com/interview-experiences/microsoft-ai-engineer-interview-with-agent-and-evaluation-architecture-and-project-reviews-33617"],"year":2026},
-{"id":"AI-043","ref":"se#manager","jobs":["ai-eng"],"kind":"tech","words":"Walk me through your past projects. What went wrong, and what would you change now?","src":["PracHub, AI engineer, 2026","https://prachub.com/interview-experiences/microsoft-ai-engineer-interview-with-agent-and-evaluation-architecture-and-project-reviews-33617"],"year":2026},
-{"id":"AI-044","ref":"aieng#a-design","jobs":["ai-eng"],"kind":"tech","words":"Discuss the design of an LLM system that uses agents.","src":["PracHub, AI engineer, 2026","https://prachub.com/interview-experiences/datadog-ai-engineer-interview-with-live-coding-and-backend-and-llm-design-5062"],"year":2026},
-{"id":"AI-045","ref":"aieng#ps-metrics","jobs":["ai-eng"],"kind":"recruiter","words":"What is your vision for AI?","src":["PracHub, AI engineer, 2026","https://prachub.com/interview-experiences/autodesk-ai-engineer-interview-with-a-text-to-sql-design-discussion-30152"],"year":2026},
-{"id":"AI-046","ref":"aieng#b-transformer","jobs":["ai-eng"],"kind":"tech","words":"Show me the math of a transformer.","src":["PracHub, AI engineer, 2026","https://prachub.com/interview-experiences/autodesk-ai-engineer-interview-with-a-text-to-sql-design-discussion-30152"],"year":2026},
-{"id":"AI-047","ref":"aieng#ps-nollm","jobs":["ai-eng"],"kind":"tech","words":"Your text-to-SQL project used an LLM. Why were simple rules not enough?","src":["PracHub, AI engineer, 2026","https://prachub.com/interview-experiences/autodesk-ai-engineer-interview-with-a-text-to-sql-design-discussion-30152"],"year":2026},
-{"id":"AI-048","ref":"aieng#a-loop","jobs":["ai-eng"],"kind":"tech","words":"Users ask for an appointment in their own words. Build the chat app, then demo it.","src":["PracHub, AI engineer, 2026","https://prachub.com/interview-experiences/hippocratic-ai-ai-engineer-interview-early-screens-and-a-full-day-onsite-4001"],"year":2026},
-{"id":"AI-049","ref":"aieng#a-design","jobs":["ai-eng"],"kind":"tech","words":"How would you build an agent that helps a hospital?","src":["PracHub, AI engineer, 2026","https://prachub.com/interview-experiences/hippocratic-ai-ai-engineer-interview-early-screens-and-a-full-day-onsite-4001"],"year":2026},
-{"id":"AI-050","ref":"aieng#ps-prompt","jobs":["ai-eng"],"kind":"test","words":"Write a prompt for a given task in an online test.","src":["PracHub, AI engineer, 2026","https://prachub.com/interview-experiences/servicenow-ai-engineer-interview-hackerrank-coding-sql-and-prompt-writing-3943"],"year":2026},
-{"id":"AI-051","ref":"aieng#b-lab","jobs":["ai-eng"],"kind":"tech","words":"Explain how LoRA works, starting from a weight matrix.","src":["PracHub, AI engineer, 2026","https://prachub.com/interview-experiences/capital-one-ai-engineer-interview-with-lora-quantization-and-inference-11918"],"year":2026},
-{"id":"AI-052","ref":"aieng#b-lab","jobs":["ai-eng"],"kind":"tech","words":"Why does quantization make a model cheaper to run?","src":["PracHub, AI engineer, 2026","https://prachub.com/interview-experiences/capital-one-ai-engineer-interview-with-lora-quantization-and-inference-11918"],"year":2026},
-{"id":"AI-053","ref":"aieng#b-kv","jobs":["ai-eng"],"kind":"tech","words":"What is speculative decoding, and how else do you speed up a model's output?","src":["PracHub, AI engineer, 2026","https://prachub.com/interview-experiences/capital-one-ai-engineer-interview-with-lora-quantization-and-inference-11918"],"year":2026},
-{"id":"AI-054","ref":"aieng#b-transformer","jobs":["ai-eng"],"kind":"tech","words":"Explain attention, with the math.","src":["PracHub, AI engineer, 2026","https://prachub.com/interview-experiences/capital-one-ai-engineer-interview-with-lora-quantization-and-inference-11918"],"year":2026},
-{"id":"AI-055","ref":"aieng#e-offline","jobs":["ai-eng"],"kind":"tech","words":"Which benchmarks for language models do you know and use?","src":["PracHub, AI engineer, 2026","https://prachub.com/interview-experiences/amazon-ai-engineer-interview-with-five-virtual-rounds-14200"],"year":2026},
-{"id":"AI-056","ref":"aieng#b-lab","jobs":["ai-eng"],"kind":"tech","words":"What are rotary position embeddings, and how is a large language model built?","src":["PracHub, AI engineer, 2026","https://prachub.com/interview-experiences/amazon-ai-engineer-interview-with-five-virtual-rounds-14200"],"year":2026},
-{"id":"AI-057","ref":"aieng#b-lab","jobs":["ai-eng"],"kind":"tech","words":"What is GRPO?","src":["PracHub, AI engineer, 2026","https://prachub.com/interview-experiences/amazon-ai-engineer-interview-with-five-virtual-rounds-14200"],"year":2026},
-{"id":"AI-058","ref":"aieng#b-embed","jobs":["ai-eng"],"kind":"tech","words":"Write a nearest neighbor classifier without loops, then as the forward pass of a neural network.","src":["PracHub, applied AI engineer, 2026","https://prachub.com/interview-experiences/openai-applied-ai-engineer-interview-with-nearest-neighbors-and-async-video-generation-11915"],"year":2026},
-{"id":"AI-059","ref":"aieng#d-stream","jobs":["ai-eng"],"kind":"tech","words":"Design an AI feature that streams answers to very many users.","src":["PracHub, applied AI engineer, 2026","https://prachub.com/interview-experiences/openai-applied-ai-engineer-interview-with-nearest-neighbors-and-async-video-generation-11915"],"year":2026},
-{"id":"AI-060","ref":"coding#service","jobs":["ai-eng"],"kind":"final","words":"Build a service that turns text into video in the background.","src":["PracHub, applied AI engineer, 2026","https://prachub.com/interview-experiences/openai-applied-ai-engineer-interview-with-nearest-neighbors-and-async-video-generation-11915"],"year":2026},
-{"id":"AI-061","ref":"aieng#r-explain","jobs":["ai-eng"],"kind":"tech","words":"Explain RAG in detail, and how you used it in your projects.","src":["PracHub, AI engineer, 2026","https://prachub.com/interview-experiences/tredence-ai-engineer-interview-with-rag-and-a-live-prompting-exercise-29915"],"year":2026},
-{"id":"AI-062","ref":"aieng#ps-prompt","jobs":["ai-eng"],"kind":"tech","words":"Here is a complex task. Write the full prompt for it now, while I watch.","src":["PracHub, AI engineer, 2026","https://prachub.com/interview-experiences/tredence-ai-engineer-interview-with-rag-and-a-live-prompting-exercise-29915"],"year":2026},
-{"id":"AI-063","ref":"aieng#r-defend","jobs":["ai-eng"],"kind":"tech","words":"Your resume names a RAG pipeline. How did you design it?","src":["PracHub, AI engineer, 2026","https://prachub.com/interview-experiences/infosys-ai-engineer-interview-on-a-past-rag-project-8084"],"year":2026},
-{"id":"AI-064","ref":"aieng#b-transformer","jobs":["ai-eng"],"kind":"tech","words":"Write self-attention in code from scratch.","src":["PracHub, AI engineer, 2026","https://prachub.com/interview-experiences/infosys-ai-engineer-interview-on-a-past-rag-project-8084"],"year":2026},
-{"id":"AI-065","ref":"aieng#d-cost","jobs":["ai-eng"],"kind":"tech","words":"How do you keep answers fast and the safety checks working when many people use it?","src":["PracHub, AI engineer, 2026","https://prachub.com/interview-experiences/infosys-ai-engineer-interview-on-a-past-rag-project-8084"],"year":2026},
-{"id":"AI-066","ref":"aieng#a-frame","jobs":["ai-eng"],"kind":"tech","words":"Why did you choose LangGraph over a simple chain or ReAct?","src":["PracHub, AI engineer, 2026","https://prachub.com/interview-experiences/infosys-ai-engineer-interview-with-an-agentic-logistics-project-and-hybrid-retrieval-39145"],"year":2026},
-{"id":"AI-067","ref":"aieng#r-defend","jobs":["ai-eng"],"kind":"tech","words":"Why hybrid search, and what failed when you used vectors only?","src":["PracHub, AI engineer, 2026","https://prachub.com/interview-experiences/infosys-ai-engineer-interview-with-an-agentic-logistics-project-and-hybrid-retrieval-39145"],"year":2026},
-{"id":"AI-068","ref":"aieng#r-defend","jobs":["ai-eng"],"kind":"tech","words":"How do you know that retrieval is good, and what does recall at k mean?","src":["PracHub, AI engineer, 2026","https://prachub.com/interview-experiences/infosys-ai-engineer-interview-with-an-agentic-logistics-project-and-hybrid-retrieval-39145"],"year":2026},
-{"id":"AI-069","ref":"aieng#r-fresh","jobs":["ai-eng"],"kind":"tech","words":"What if the model's prediction and the documents you found contradict each other?","src":["PracHub, AI engineer, 2026","https://prachub.com/interview-experiences/infosys-ai-engineer-interview-with-an-agentic-logistics-project-and-hybrid-retrieval-39145"],"year":2026},
-{"id":"AI-070","ref":"aieng#r-fresh","jobs":["ai-eng"],"kind":"tech","words":"How do you handle made-up answers and documents that are out of date?","src":["PracHub, AI engineer, 2026","https://prachub.com/interview-experiences/infosys-ai-engineer-interview-with-an-agentic-logistics-project-and-hybrid-retrieval-39145"],"year":2026},
-{"id":"AI-071","ref":"aieng#a-fail","jobs":["ai-eng"],"kind":"tech","words":"A tool call fails or never returns. What does your agent do?","src":["PracHub, AI engineer, 2026","https://prachub.com/interview-experiences/infosys-ai-engineer-interview-with-an-agentic-logistics-project-and-hybrid-retrieval-39145"],"year":2026},
-{"id":"AI-072","ref":"aieng#r-defend","jobs":["ai-eng"],"kind":"tech","words":"Why does chunking matter in RAG, and why use a vector database?","src":["Glassdoor, ML engineer, 2025","https://static.glassdoor.es/Interview/ml-engineer-interview-questions-SRCH_KO0,11_IP113.htm"],"year":2025},
-{"id":"AI-073","ref":"aieng#b-sampling","jobs":["ai-eng"],"kind":"tech","words":"How does temperature change the output of an LLM?","src":["Glassdoor, generative AI engineer, 2025","https://www.glassdoor.co.in/Interview/Tridiagonal-Solutions-Interview-E918354-RVW99910375.htm"],"year":2025},
-{"id":"AI-075","ref":"aieng#b-transformer","jobs":["ai-eng"],"kind":"tech","words":"What makes a transformer different from an RNN or an LSTM?","src":["Glassdoor, ML engineer, 2024","https://static.glassdoor.de/Interview/ml-engineer-interview-questions-SRCH_KO0,11_IP215.htm"],"year":2024},
-{"id":"AI-077","ref":"aieng#r-design","jobs":["ai-eng"],"kind":"tech","words":"Design a simple RAG system, then scale it.","src":["LeetCode Discuss, senior AI engineer, 2026","https://leetcode.com/discuss/post/7704844/senior-ai-engineer-teradata-by-anonymous-a79y/"],"year":2026},
-{"id":"AI-078","ref":"aieng#r-design","jobs":["ai-eng"],"kind":"tech","words":"Design a RAG system and explain the LLM ideas behind it.","src":["Glassdoor, AI engineer, 2026","https://www.glassdoor.co.uk/Interview/Teradata-Interview-E14638-RVW104152294.htm"],"year":2026},
-{"id":"AI-079","ref":"aieng#r-design","jobs":["ai-eng"],"kind":"tech","words":"How would you design and deploy an AI system with RAG?","src":["LeetCode Discuss, cloud AI engineer, 2026","https://leetcode.com/discuss/post/8559932/teradata-cloud-ai-engineer-interview-exp-ic79/"],"year":2026},
-{"id":"AI-080","ref":"aieng#d-monitor","jobs":["ai-eng"],"kind":"tech","words":"How do you evaluate and observe RAG and agents once they run in production?","src":["LeetCode Discuss, senior AI engineer, 2026","https://leetcode.com/discuss/post/7876633/epam-systems-senior-ai-engineer-intervie-4l0h/"],"year":2026},
-{"id":"AI-082","ref":"aieng#r-design","jobs":["data-sci","ai-eng"],"kind":"tech","words":"Design a question-answering system over internal company documents, and say how you would evaluate it.","src":["PracHub question list, data scientist, 2026","https://prachub.com/interview-questions/design-and-evaluate-a-rag-system"],"year":2026},
-{"id":"AI-083","ref":"aieng#e-halluc","jobs":["swe"],"kind":"recruiter","words":"How would you reduce hallucinations in a system built on an LLM?","src":["PracHub question list, software engineer, 2025","https://prachub.com/interview-questions/how-would-you-prevent-hallucinations-in-an-llm-based-system"],"year":2025},
-{"id":"AI-084","ref":"aieng#r-design","jobs":["swe"],"kind":"tech","words":"Design a system that finds documents and lets an LLM answer from them.","src":["PracHub question list, software engineer, 2026","https://prachub.com/interview-questions/design-a-rag-question-answering-system"],"year":2026},
-{"id":"AI-085","ref":"aieng#b-transformer","jobs":["swe"],"kind":"tech","words":"Implement your own attention mechanism and work out its cost.","src":["PracHub question list, software engineer, 2025","https://prachub.com/topic/machine-learning-interview/llm?page=2"],"year":2025},
-{"id":"AI-086","ref":"aieng#b-transformer","jobs":["ai-eng"],"kind":"tech","words":"Write self-attention in code, say what it costs, and name cheaper variants.","src":["PracHub question list, machine learning engineer, 2026","https://prachub.com/topic/machine-learning-interview/llm?page=2"],"year":2026},
-{"id":"AI-087","ref":"aieng#b-sampling","jobs":["swe"],"kind":"tech","words":"Write decoding with greedy search and with beam search.","src":["PracHub question list, software engineer, 2025","https://prachub.com/topic/machine-learning-interview/llm?page=2"],"year":2025},
-{"id":"AI-088","ref":"aieng#b-kv","jobs":["ai-eng"],"kind":"tech","words":"Fix four bugs in a small transformer, then add a KV cache.","src":["PracHub question list, machine learning engineer, 2026","https://prachub.com/topic/machine-learning-interview/llm?page=2"],"year":2026},
-{"id":"AI-089","ref":"","jobs":["ai-eng"],"kind":"tech","words":"Design a system that groups live requests into batches for one GPU while users wait.","src":["aced.io guide, AI engineer, 2026","https://www.aced.io/blog/ai-engineer-interview-questions"],"year":2026},
-{"id":"AI-090","ref":"","jobs":["ai-eng"],"kind":"tech","words":"Design an API that samples from a language model in efficient batches.","src":["aced.io guide, AI engineer, 2026","https://www.aced.io/blog/ai-engineer-interview-questions"],"year":2026},
-{"id":"AI-091","ref":"aieng#a-design","jobs":["ai-eng"],"kind":"tech","words":"Design a claims agent that searches documents and keeps the token cost low.","src":["aced.io guide, AI engineer, 2026","https://www.aced.io/blog/ai-engineer-interview-questions"],"year":2026},
-{"id":"AI-092","ref":"aieng#r-explain","jobs":["swe","ai-eng"],"kind":"tech","words":"Explain how RAG works.","src":["aced.io guide, software engineer, 2026","https://www.aced.io/blog/ai-engineer-interview-questions"],"year":2026},
-{"id":"AI-093","ref":"aieng#r-debug","jobs":["ai-eng"],"kind":"tech","words":"A model sounds sure but is wrong, and mistakes are dangerous. Find the cause and fix it.","src":["aced.io guide, ML engineer, 2026","https://www.aced.io/blog/ai-engineer-interview-questions"],"year":2026},
-{"id":"AI-094","ref":"aieng#b-choose","jobs":["ai-eng"],"kind":"tech","words":"Write a strategy for a company that sells fine-tuning of its models.","src":["aced.io guide, AI engineer, 2026","https://www.aced.io/blog/ai-engineer-interview-questions"],"year":2026},
-{"id":"AI-095","ref":"aieng#a-secure","jobs":["ai-eng"],"kind":"tech","words":"How do you make generative AI safe in a product for consumers?","src":["aced.io guide, AI engineer, 2026","https://www.aced.io/blog/ai-engineer-interview-questions"],"year":2026},
-{"id":"AI-096","ref":"aieng#d-stream","jobs":["ai-eng"],"kind":"tech","words":"Design a playground where people try prompts on different models.","src":["aced.io guide, AI engineer, 2026","https://www.aced.io/blog/ai-engineer-interview-questions"],"year":2026},
-{"id":"AI-097","ref":"dataeng#docs","jobs":["ai-eng"],"kind":"tech","words":"Design a pipeline that loads and indexes many kinds of documents for an LLM.","src":["aced.io guide, AI engineer, 2026","https://www.aced.io/blog/ai-engineer-interview-questions"],"year":2026},
-{"id":"AI-098","ref":"design#agents","jobs":["ai-eng"],"kind":"tech","words":"Design an agent that handles customer support for a streaming service.","src":["aced.io guide, AI engineer, 2026","https://www.aced.io/blog/ai-engineer-interview-questions"],"year":2026},
-{"id":"AI-099","ref":"design#agents","jobs":["ai-eng"],"kind":"tech","words":"Design an AI system that works inside another company's data and workflows.","src":["aced.io guide, AI engineer, 2026","https://www.aced.io/blog/ai-engineer-interview-questions"],"year":2026},
-{"id":"AI-100","ref":"design#ownproject","jobs":["ai-eng"],"kind":"tech","words":"Describe an agent system that you built from end to end.","src":["aced.io guide, AI engineer, 2026","https://www.aced.io/blog/ai-engineer-interview-questions"],"year":2026},
-{"id":"AI-101","ref":"aieng#d-docs","jobs":["ai-eng"],"kind":"tech","words":"Users of an AI chat app send large files and images. Design the upload.","src":["aced.io guide, AI engineer, 2026","https://www.aced.io/blog/ai-engineer-interview-questions"],"year":2026},
-{"id":"AI-102","ref":"coding#api","jobs":["ai-eng"],"kind":"tech","words":"Fix this Python code and add async retries with backoff and timeouts.","src":["aced.io guide, AI engineer, 2026","https://www.aced.io/blog/ai-engineer-interview-questions"],"year":2026},
-{"id":"AI-103","ref":"aieng#ps-metrics","jobs":["ai-eng"],"kind":"tech","words":"How do you decide whether an AI feature is a success?","src":["aced.io guide, AI engineer, 2026","https://www.aced.io/blog/ai-engineer-interview-questions"],"year":2026},
-{"id":"AI-104","ref":"aieng#ps-metrics","jobs":["ai-eng"],"kind":"tech","words":"Which generative AI skills will matter most in the next year?","src":["aced.io guide, AI engineer, 2026","https://www.aced.io/blog/ai-engineer-interview-questions"],"year":2026},
-{"id":"AI-105","ref":"aieng#b-choose","jobs":["pm","ai-eng"],"kind":"tech","words":"When would you use RAG, fine-tuning or only a prompt?","src":["aced.io guide, AI product manager, 2026","https://www.aced.io/blog/ai-product-manager-interview-questions"],"year":2026},
-{"id":"AI-106","ref":"aieng#b-choose","jobs":["pm","ai-eng"],"kind":"tech","words":"What is your honest opinion: RAG or fine-tuning?","src":["aced.io guide, AI product manager, 2026","https://www.aced.io/blog/ai-product-manager-interview-questions"],"year":2026},
-{"id":"AI-107","ref":"aieng#r-debug","jobs":["pm","ai-eng"],"kind":"tech","words":"Users say our assistant sounds sure but is wrong. What do you do?","src":["aced.io guide, AI product manager, 2026","https://www.aced.io/blog/ai-product-manager-interview-questions"],"year":2026},
-{"id":"AI-108","ref":"aieng#b-sampling","jobs":["pm","ai-eng"],"kind":"tech","words":"The answers of the model are dull. How do you make it more creative?","src":["aced.io guide, AI product manager, 2026","https://www.aced.io/blog/ai-product-manager-interview-questions"],"year":2026},
-{"id":"AI-109","ref":"aieng#b-choose","jobs":["pm","ai-eng"],"kind":"tech","words":"How did you prove that a model was good, and would you fine-tune or add synthetic data?","src":["aced.io guide, AI product manager, 2026","https://www.aced.io/blog/ai-product-manager-interview-questions"],"year":2026},
-{"id":"AI-110","ref":"aieng#ps-metrics","jobs":["pm","ai-eng"],"kind":"tech","words":"How do you show that an LLM project is worth its cost and the model is good?","src":["aced.io guide, AI product manager, 2026","https://www.aced.io/blog/ai-product-manager-interview-questions"],"year":2026},
-{"id":"AI-111","ref":"aieng#ps-govern","jobs":["pm","ai-eng"],"kind":"tech","words":"How would you design an AI tool that screens resumes?","src":["aced.io guide, AI product manager, 2026","https://www.aced.io/blog/ai-product-manager-interview-questions"],"year":2026},
-{"id":"AI-112","ref":"aieng#ps-metrics","jobs":["pm","ai-eng"],"kind":"tech","words":"Our AI tutor often gets called useless. What would you do?","src":["aced.io guide, AI product manager, 2026","https://www.aced.io/blog/ai-product-manager-interview-questions"],"year":2026},
-{"id":"AI-113","ref":"aieng#ps-govern","jobs":["pm","ai-eng"],"kind":"tech","words":"How do you balance speed and safety, and when would you delay a launch?","src":["aced.io guide, AI product manager, 2026","https://www.aced.io/blog/ai-product-manager-interview-questions"],"year":2026},
-{"id":"AI-114","ref":"aieng#d-live","jobs":["ai-eng"],"kind":"tech","words":"Turn this endpoint into one that streams its answer.","src":["Elicit blog, AI engineer, 2024","https://elicit.com/blog/how-to-hire-ai-engineers"],"year":2024},
-{"id":"AI-115","ref":"coding#api","jobs":["ai-eng"],"kind":"tech","words":"Write code that sends many LLM API calls in batches.","src":["PromptLayer blog, AI engineer, 2025","https://blog.promptlayer.com/the-agentic-system-design-interview-how-to-evaluate-ai-engineers/"],"year":2025},
-{"id":"AI-116","ref":"aieng#a-loop","jobs":["ai-eng"],"kind":"tech","words":"Take-home: build an agent with several steps, and show how you evaluate it.","src":["PromptLayer blog, AI engineer, 2025","https://blog.promptlayer.com/the-agentic-system-design-interview-how-to-evaluate-ai-engineers/"],"year":2025},
-{"id":"AI-117","ref":"aieng#a-design","jobs":["ai-eng"],"kind":"tech","words":"Draw an agent: its steps, a prompt for each one, and what happens on errors.","src":["PromptLayer blog, AI engineer, 2025","https://blog.promptlayer.com/the-agentic-system-design-interview-how-to-evaluate-ai-engineers/"],"year":2025},
-{"id":"AI-118","ref":"coding#airound","jobs":["swe","ai-eng"],"kind":"tech","words":"Solve an open problem with AI tools, and find the mistakes in the code they write.","src":["Canva engineering blog, engineer, 2025","https://canva.dev/blog/engineering/yes-you-can-use-ai-in-our-interviews"],"year":2025},
-{"id":"AI-119","ref":"oa#worktask","jobs":["swe"],"kind":"tech","words":"Do a finance task at home with an AI assistant, and show how you checked its output.","src":["AngelList blog, engineer, 2026","https://blog.angellist.com/the-interview-that-ships-to-production"],"year":2026}
-],
-"refs": {
-"coding#classes": {"ask":"Design a small bank: create accounts, deposit, transfer, and later report the top spenders.","also":["Write a small bank with two classes. The requirements will change as you go.","Build a rules engine for expenses that is easy to extend.","Write a child class that reports the most frequent items."]},
-"coding#apibuild": {"ask":"Add a refund endpoint to an existing app. How do you keep it safe?","also":["Add payments to this backend from the provider's docs.","Read the docs of an API you have not seen, then call it.","Add new fields to this API and make the page accept them."]},
-"coding#debugrepo": {"ask":"You get a small repo with five tests, and four fail. How do you work?","also":["This program has several hidden bugs. Find and fix as many as you can.","Fix the bug, then add a feature and a test for it.","Customers can see each other's data. Find the bug."]},
-"coding#stages": {"ask":"Build an in-memory key-value store in levels. Each level adds a requirement.","also":["Write a store that keeps files in memory while we pair on it."]},
-"coding#ratelimit": {"ask":"Write a rate limiter that allows each user at most 2 requests in any 10 seconds.","also":["Write a rate limiter for an API from scratch."]},
-"se#algo": {"ask":"You get a problem that you have never seen. Talk me through your first minutes.","also":[]},
-"oa#codesignal": {"ask":"Your CodeSignal test has four tasks and time is running out. What do you do?","also":[]},
-"coding#airound": {"ask":"Fix a bug and add a feature in an unfamiliar repo, with an AI assistant allowed.","also":["Solve this task with an AI assistant. We grade how you prompt and check.","Add a feature with an AI tool, then defend each change.","Find the mistakes in code that an AI tool wrote."]},
-"coding#review": {"ask":"A teammate asks you to review a function. What do you check first, and how do you say it?","also":["Here is a 40-line function a teammate wrote. Review it.","Review this solution, then refactor it.","Read this codebase and explain how its parts work together."]},
-"aieng#b-embed": {"ask":"What is an embedding, and how would you use embeddings to match receipts to card transactions?","also":["Write a nearest neighbor search with matrix operations."]},
-"coding#service": {"ask":"Build a small service that takes a slow job, returns an id, and reports its status.","also":["Build a service that turns text into video in the background.","Build two endpoints: one creates a workflow, the other runs it.","Tasks keep coming in. Build a service that gives them to workers."]},
-"psk-aicode": {"ask":"How do you use AI coding tools in your work?","also":["Tell me about something you built with an AI tool. How did you check its work?"]},
-"coding#backtrack": {"ask":"Return every way to split a string into pieces that are all palindromes.","also":["Solve this problem with a recursive function."]},
-"coding#intervals": {"ask":"Given meetings as start and end times, how many rooms do you need?","also":["Merge the overlapping intervals in a list.","Record when each courier works, and work out the cost of a delivery."]},
-"coding#api": {"ask":"Fetch every page from an API, and make your code survive rate limits and timeouts.","also":["Write a crawler that follows each response to the next URL and handles errors.","Fix this code and add retries with backoff and timeouts.","Call an API from Python and load its JSON."]},
-"coding#reconcile": {"ask":"Our payments table and the processor's report both contain duplicate rows. Reconcile them by transaction.","also":["Write code that matches receipts to card transactions."]},
-"coding#tree": {"ask":"Return the maximum depth of a binary tree.","also":["Solve a problem on a binary tree in Python."]},
-"coding#hashmap": {"ask":"Find the two numbers in a list that add up to a target.","also":["This code is slow. Make it faster with dictionaries and sets.","Check that the checkouts and returns of each book alternate.","Suggest accounts that the people a user follows already follow."]},
-"aieng#r-defend": {"ask":"Walk me through the RAG pipeline you would build, and defend each choice.","also":["Why hybrid search, and what failed with vectors only?","Why does chunking matter, and why use a vector database?","Write your own chunking, and return the three best documents for each prompt."]},
-"oa#worktask": {"ask":"The take-home allows AI tools. Write the README section on how you used them.","also":["Build a project at home within a week. How did you check the AI's output?"]},
-"coding#greedy": {"ask":"Friends paid for each other on a trip. Produce a list of transfers that settles everyone.","also":["Settle the debts in a group with the fewest transfers.","Every account must hold $100 in the end. Which transfers do you make?"]},
-"web#code-write": {"ask":"Write a function that counts the status codes in a log file, and talk while you write.","also":["Write a small function in five minutes. Name the edge cases, the cost and the tests."]},
-"coding#heap": {"ask":"Items have a category and a rating. Return the top 2 ids in each category.","also":["Order tasks so that the same task waits for a cooldown."]},
-"coding#etl": {"ask":"Load one day of JSON Lines events: flatten them, remove duplicates, and make a rerun safe.","also":["Flatten a nested JSON column and write clean files by date, with unit tests.","Load a day of chat logs into a warehouse, with checks and no duplicates."]},
-"coding#bigfile": {"ask":"Total the amount per user in a 50 GB CSV with only 8 GB of memory.","also":["Write the Unix tail command without reading the whole file.","Clean a million documents in one pass with little memory."]},
-"coding#pandas": {"ask":"Get revenue by segment and month in pandas. How do you know the join is right?","also":["In pandas or PySpark, which of two job groups has more experience on average?"]},
-"coding#plain": {"ask":"From a list of orders, return the two products with the most units, without pandas.","also":["Fill in the blanks in Python code with loops and dictionaries.","Sum the three highest category maximums, and break ties by name."]},
-"coding#window": {"ask":"Return the largest sum of any k numbers in a row. The numbers can be negative.","also":["Find the largest sum of k numbers in a row."]},
-"coding#aitasks": {"ask":"Build a task manager where tasks depend on each other, with AI tools allowed.","also":["Move a robot over a grid with obstacles. More robots come later.","Match and merge records of the same person from several sources.","Build a log search that returns matching lines in order."]},
-"coding#lru": {"ask":"Implement an LRU cache with get and put in O(1) time.","also":["Build an LRU cache, then make its entries expire.","Build an LRU cache whose storage is easy to swap."]},
-"coding#bfs": {"ask":"Find the fewest steps through a grid with walls, from the start to the goal.","also":["What is the shortest way out of a maze whose doors need keys?","Count the connected components in a graph.","Give an order of courses that respects every prerequisite."]},
-"coding#twoptr": {"ask":"Pick two vertical lines that hold the most water between them.","also":[]},
-"aieng#d-live": {"ask":"Make this endpoint stream, and stop the work when the user closes the tab.","also":["Turn this endpoint into one that streams its answer.","How do you cancel work that still runs after the user left?"]},
-"bi#live": {"ask":"How do you work through a live SQL question?","also":["Clean and reshape this data live, in SQL or Python."]},
-"design#guardrails": {"ask":"How do you make sure that the AI does nothing stupid?","also":[]},
-"design#idempotency": {"ask":"What does it mean that an operation is safe to repeat, and why does it matter?","also":[]},
-"aieng#r-explain": {"ask":"Explain RAG to me as if I were a new engineer on the team.","also":["What is retrieval-augmented generation?","Explain RAG from loading the documents to the final answer.","How does a RAG system store and find documents?"]},
-"design#ownproject": {"ask":"Tell me about a system you built.","also":["Tell me about an AI system you built, from the data to the users.","Describe an agent system that you built from end to end."]},
-"aieng#a-fail": {"ask":"How do you stop an agent from looping forever, and what happens when a tool call times out?","also":["Your agent keeps looping. How do you make it stop?","How do you debug several agents that nobody checks?"]},
-"aieng#a-secure": {"ask":"How do you keep personal data away from an outside model, and stop prompt injection?","also":["How do you make generative AI safe in a consumer product?"]},
-"incident#adv-trade": {"ask":"Tell me about a technical decision where you gave something up. How did you explain it?","also":["Explain to people without a technical background why you chose a faster or a more accurate model."]},
-"aieng#a-loop": {"ask":"Build a small support agent without a framework. Walk me through your tool loop.","also":["Build an agent with several steps, and show how you evaluate it.","Build a chat app that books an appointment from a normal sentence."]},
-"aieng#d-monitor": {"ask":"Your support agent has launched. What would you put on its dashboard?","also":["How do you evaluate and observe agents once they run in production?","Which metrics and dashboards does your agent need?"]},
-"aieng#d-store": {"ask":"Write a function that keeps a chatbot's history under a token budget.","also":["Write code that shortens a chatbot's long conversation history."]},
-"aieng#a-state": {"ask":"Your agent runs for many steps. Where do you keep its memory and state?","also":["Design a system that chains LLM tool calls. Where do you store its data?"]},
-"aieng#e-offline": {"ask":"How would you know whether your AI assistant actually works?","also":["Design a pipeline that evaluates an AI system.","Which language models do you trust, and how do you evaluate one?","Which benchmarks have you used?"]},
-"aieng#d-stream": {"ask":"Design a chatbot that streams its answers and switches models at the token rate limit.","also":["Design an AI feature that streams answers to very many users.","Design a playground where people try prompts on different models."]},
-"design#productize": {"ask":"How would this work for the next ten customers?","also":["How do you roll out your product? What do customers share, and what is custom?"]},
-"aieng#r-design": {"ask":"Design a question-answering assistant over a company's internal documents. Start simple, then scale it.","also":["Design a RAG system and explain the ideas behind it.","Design a system that finds documents and lets an LLM answer from them.","How would you design and deploy an AI system with RAG?"]},
-"aieng#a-define": {"ask":"What does \"agentic\" mean, and when would you not build an agent?","also":["Explain the main ideas behind AI agents."]},
-"aieng#a-design": {"ask":"Design an agent that helps process insurance claims.","also":["Design an AI agent from end to end.","Draw an agent: its steps, a prompt for each one, and what happens on errors.","How would you build an agent that helps a hospital?"]},
-"aieng#b-transformer": {"ask":"What is a transformer, and why did it replace RNNs and LSTMs?","also":["Explain attention, with the math.","Write self-attention in code from scratch, and give its cost.","What makes a transformer different from an RNN or an LSTM?"]},
-"se#takehome": {"ask":"Present your take-home in three minutes.","also":["Analyze a data set at home, build a small prototype, and present your advice."]},
-"aieng#d-recsys": {"ask":"Design a scalable recommendation system that uses AI, for an online store with 5 million products.","also":["Design a recommendation system that uses AI and can scale."]},
-"aieng#a-frame": {"ask":"Why LangGraph instead of a plain loop, and where does MCP fit?","also":["What is the difference between LlamaIndex and LangGraph?","What is the Model Context Protocol, and what is it for?","How does MCP compare with ordinary tool calls?"]},
-"aieng#e-halluc": {"ask":"Why do LLMs hallucinate, and what would you do to reduce it in a product?","also":["How would you check whether an answer from an LLM is correct?","How would you reduce hallucinations in an LLM system?"]},
-"aieng#b-lab": {"ask":"Have you heard of GRPO, or DPO? How do they relate to RLHF?","also":["Explain how LoRA works, starting from a weight matrix.","Why does quantization make a model cheaper to run?","What are rotary position embeddings?"]},
-"analytics#ab-design": {"ask":"Walk me through how you would design an A/B test for a progress bar in our onboarding flow.","also":["How would you run an A/B test?"]},
-"se#manager": {"ask":"Walk me through a project that you led.","also":["Walk me through your past projects.","Why did you choose that approach, and what would you change now?","What went wrong in that project?"]},
-"aieng#ps-metrics": {"ask":"Users call your AI feature useless. How do you find out why and fix it?","also":["How do you decide whether an AI feature is a success?","How do you show that an LLM project is worth its cost?","What is your vision for AI?"]},
-"aieng#ps-nollm": {"ask":"Your text-to-SQL feature uses an LLM. Couldn't simple if-else rules have mapped the requests to an API call?","also":["Why were simple rules not enough for your text-to-SQL project?"]},
-"aieng#ps-prompt": {"ask":"Write a prompt, live, for a model that sorts customer emails. Talk me through it.","also":["Write the full prompt for a complex task, while I watch."]},
-"aieng#b-kv": {"ask":"What is a KV cache, and why does it make generation faster?","also":["What is speculative decoding?","Fix the bugs in a small transformer, then add a KV cache."]},
-"aieng#d-cost": {"ask":"How do you make an assistant faster and cheaper without losing the safety checks?","also":["How do you keep answers fast when many people use it?"]},
-"aieng#r-fresh": {"ask":"Your assistant answered from an old policy that was replaced. What do you change?","also":["What if a model's prediction and the documents contradict each other?","How do you handle made-up answers and documents that are out of date?"]},
-"aieng#b-sampling": {"ask":"How does temperature affect a model's output, and how would you set it?","also":["The answers of the model are dull. How do you make it more creative?","Write decoding with greedy search and with beam search."]},
-"aieng#r-debug": {"ask":"Users say the assistant gives confident but wrong answers. How do you find the cause?","also":["Our assistant sounds sure but is wrong. How do you fix it?"]},
-"aieng#b-choose": {"ask":"When would you use RAG, fine-tuning or just prompting?","also":["What is your honest opinion: RAG or fine-tuning?","Would you fine-tune, or use synthetic data?","Write a strategy for a company that sells fine-tuning."]},
-"dataeng#docs": {"ask":"Design a pipeline that processes documents end to end.","also":["Design a pipeline that loads and indexes many kinds of documents for an LLM."]},
-"design#agents": {"ask":"Design an AI agent that handles requests from our customers.","also":["Design an agent that handles customer support for a streaming service.","Design an AI system that works inside another company's data and workflows."]},
-"aieng#d-docs": {"ask":"Design the upload path for an AI chat app where users attach 200-page PDFs and images.","also":["Users of an AI chat app send large files and images. Design the upload."]},
-"aieng#ps-govern": {"ask":"An executive wants to launch an AI resume screener next week. How do you handle the risk?","also":["How do you balance speed and safety, and when would you delay a launch?","Design an AI tool that screens resumes."]}
-},
-"missing": [
-{"ask":"Solve a problem with bit operations, such as shifts and XOR.","rows":["PY-021"],"jobs":["swe"],"why":"No part teaches bit operations: shift, AND, OR, XOR, and when each one helps. Only the coding drills p11, p12 and p48 use them."},
-{"ask":"Search a sorted matrix or a sorted list for a number. How does binary search work?","rows":["PY-025"],"jobs":["swe"],"why":"No part writes a binary search. se#algo and devops#sre-patterns name it in one table row. Show the two borders, the off-by-one mistakes, and a matrix read as one long list. The drill coding#p49 has the code."},
-{"ask":"Clean a messy table with pandas: types, dates, text and missing values.","rows":["PY-031"],"jobs":["ai-eng"],"why":"coding#pandas is about joins and group totals. No part trims text, turns text into numbers and dates, handles missing values and duplicates, or reports what changed. Only quiz questions and tasks practice it."},
-{"ask":"Flatten a list that is nested to any depth, and keep the order.","rows":["PY-049"],"jobs":["data-eng"],"why":"coding#etl flattens dictionaries only, and coding#backtrack only says to use your own stack. No part shows the recursive way, the stack that keeps the order, and very deep input. The drill coding#p34 has the code."},
-{"ask":"Change a speech-to-text program so that it handles audio as it arrives.","rows":["AI-015"],"jobs":["ai-eng"],"why":"gi-vo-loop explains a voice agent on the phone. No part explains audio in chunks, partial and final text, a buffer for each speaker, and what makes it slow. The AI drill p48 has the ideas, without code."},
-{"ask":"Design a system that groups live requests into batches for one GPU while users wait.","rows":["AI-089","AI-090"],"jobs":["ai-eng"],"why":"aieng#d-cost has two sentences on this. No part shows the queue, the limit on size and on waiting time, how each caller gets its own result, and an API for batched sampling."}
-],
-"dupes": [
-{"refs":["aieng#r-design","design#rag"],"why":"Both design an assistant that answers questions from a company's documents: load, index, search with permissions, answer with sources, test."},
-{"refs":["design#rag","se#design"],"why":"The design round in se#design uses the same case: an assistant over internal documents."},
-{"refs":["aieng#a-design","design#agents"],"why":"Both design one agent with a few tools, limits in code, saved state and a person who approves. Only the example differs: claims or deliveries."},
-{"refs":["aieng#e-offline","design#aieval"],"why":"Both answer \"how do you know that the AI works\" with 20 to 60 real cases, clear pass rules, code checks first, and a rerun after every change."},
-{"refs":["design#aieval","se#evals"],"why":"Both build a small set of real cases with the customer, agree on the bar, and rerun it after every change."},
-{"refs":["se#evals","sol-evals"],"why":"Both show a customer that an AI assistant works, with 20 to 50 real cases and a few clear numbers."},
-{"refs":["aieng#d-cost","design#modelcost"],"why":"Both make an AI feature cheaper and faster: caching, a smaller model for easy cases, batches, and a test set after each step."},
-{"refs":["aieng#a-frame","psk-frameworks"],"why":"Both answer when to use LangGraph, LangChain or LlamaIndex, and when a plain loop is enough."},
-{"refs":["psk-aicode","se#aicoding"],"why":"Both answer \"how do you work with AI tools when you code, and how do you check the result\"."},
-{"refs":["ai-rnd","psk-aicode"],"why":"The main question of ai-rnd is the same: how you use AI tools when you code, and how you check what they write."},
-{"refs":["design#ownproject","se#manager"],"why":"Both tell one own project: the need, one choice, what broke, one number, and what you would change."},
-{"refs":["bi#walkthrough","se#manager"],"why":"Both answer \"walk me through a project\" with a problem, a decision, a result and a lesson."},
-{"refs":["bi#takehome","se#takehome"],"why":"Both present a take-home: the question, the number, the main choice, what is missing."},
-{"refs":["analytics#rd-takehome","bi#takehome"],"why":"Both walk through a take-home analysis: the answer first, the checks, the rows that were removed, the limits."},
-{"refs":["devops#coding","se#algo"],"why":"Both answer how you start on a coding task that you have never seen."},
-{"refs":["oa#disclose","oa#worktask"],"why":"Both explain how to say which parts of a take-home an AI tool wrote, and how you checked them."}
-]
+ "bank": "data-python-ai",
+ "rows": [
+  {
+   "id": "PY-001",
+   "ref": "coding#classes",
+   "jobs": [
+    "swe"
+   ],
+   "kind": "tech",
+   "words": "Write a small parser for rules such as amount > 100, then support new operators.",
+   "src": [
+    "PracHub, software engineer, 2026",
+    "https://prachub.com/interview-experiences/stripe-software-engineer-interview-experience-rule-parser-bikemap-and-python-debugging"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "PY-002",
+   "ref": "coding#apibuild",
+   "jobs": [
+    "swe"
+   ],
+   "kind": "tech",
+   "words": "From a file of coordinates, use the documentation of a map API to draw the route.",
+   "src": [
+    "PracHub, software engineer, 2026",
+    "https://prachub.com/interview-experiences/stripe-software-engineer-interview-experience-rule-parser-bikemap-and-python-debugging"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "PY-003",
+   "ref": "coding#debugrepo",
+   "jobs": [
+    "swe"
+   ],
+   "kind": "tech",
+   "words": "Several tests fail in a Python project you do not know. Find the bugs and fix them.",
+   "src": [
+    "PracHub, software engineer, 2026",
+    "https://prachub.com/interview-experiences/stripe-software-engineer-interview-experience-rule-parser-bikemap-and-python-debugging"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "PY-004",
+   "ref": "coding#stages",
+   "jobs": [
+    "swe"
+   ],
+   "kind": "tech",
+   "words": "Let's pair: write a store that keeps files in memory.",
+   "src": [
+    "PracHub, software engineer II, 2026",
+    "https://prachub.com/interview-experiences/atlassian-software-engineer-ii-interview-on-api-rate-limiting-tagging-and-sre-17728"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "PY-005",
+   "ref": "coding#ratelimit",
+   "jobs": [
+    "swe"
+   ],
+   "kind": "tech",
+   "words": "Write a rate limiter for an API from scratch. We look at how clean the code is.",
+   "src": [
+    "PracHub, software engineer II, 2026",
+    "https://prachub.com/interview-experiences/atlassian-software-engineer-ii-interview-on-api-rate-limiting-tagging-and-sre-17728"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "PY-006",
+   "ref": "coding#cue",
+   "jobs": [
+    "swe"
+   ],
+   "kind": "test",
+   "words": "Online test: five technical questions, then one coding problem you have not seen before.",
+   "src": [
+    "PracHub, software engineer II, 2026",
+    "https://prachub.com/interview-experiences/atlassian-software-engineer-ii-interview-on-api-rate-limiting-tagging-and-sre-17728"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "PY-007",
+   "ref": "coding#classes",
+   "jobs": [
+    "swe"
+   ],
+   "kind": "tech",
+   "words": "Write a small bank: one class for accounts, one for transactions. The requirements will change.",
+   "src": [
+    "PracHub, software engineer, 2026",
+    "https://prachub.com/interview-experiences/pair-programming-on-a-bank-system-after-an-ai-enabled-assessment-36714"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "PY-008",
+   "ref": "coding#airound",
+   "jobs": [
+    "swe"
+   ],
+   "kind": "test",
+   "words": "Solve a short online coding test in which an AI assistant is allowed.",
+   "src": [
+    "PracHub, software engineer, 2026",
+    "https://prachub.com/interview-experiences/pair-programming-on-a-bank-system-after-an-ai-enabled-assessment-36714"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "PY-009",
+   "ref": "coding#debugrepo",
+   "jobs": [
+    "swe"
+   ],
+   "kind": "tech",
+   "words": "This booking program has about five hidden bugs. Find and fix as many as you can.",
+   "src": [
+    "PracHub, software engineer, 2026",
+    "https://prachub.com/interview-experiences/bloomberg-software-engineer-interview-experience-first-round-was-ai-assisted-debugging-of-a-booking-system"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "PY-010",
+   "ref": "coding#review",
+   "jobs": [
+    "swe"
+   ],
+   "kind": "tech",
+   "words": "Review this finished solution for scoring a tennis game, then refactor it.",
+   "src": [
+    "PracHub, software engineer, 2026",
+    "https://prachub.com/interview-experiences/servicenow-software-engineer-tennis-kata-code-review-39351"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "PY-011",
+   "ref": "aieng#b-embed",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "Write a nearest neighbor classifier without loops, then as the forward pass of a neural network.",
+   "src": [
+    "PracHub, applied AI engineer, 2026",
+    "https://prachub.com/interview-experiences/openai-applied-ai-engineer-interview-with-nearest-neighbors-and-async-video-generation-11915"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "PY-012",
+   "ref": "coding#service",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "final",
+   "words": "Build a service that turns text into video in the background.",
+   "src": [
+    "PracHub, applied AI engineer, 2026",
+    "https://prachub.com/interview-experiences/openai-applied-ai-engineer-interview-with-nearest-neighbors-and-async-video-generation-11915"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "PY-013",
+   "ref": "coding#debugrepo",
+   "jobs": [
+    "swe"
+   ],
+   "kind": "tech",
+   "words": "Merchants can see payments from everybody because a user id is dropped. Find and fix the bug.",
+   "src": [
+    "PracHub, software engineer, 2026",
+    "https://prachub.com/interview-experiences/capital-one-software-engineer-interview-experience-level-4-full-stack-power-day-with-ai-coding"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "PY-014",
+   "ref": "coding#apibuild",
+   "jobs": [
+    "swe"
+   ],
+   "kind": "tech",
+   "words": "Add refunds to this existing app: talk through the design, then build it with an AI assistant.",
+   "src": [
+    "PracHub, software engineer, 2026",
+    "https://prachub.com/interview-experiences/capital-one-software-engineer-interview-experience-level-4-full-stack-power-day-with-ai-coding"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "PY-015",
+   "ref": "coding#classes",
+   "jobs": [
+    "swe"
+   ],
+   "kind": "tech",
+   "words": "Tell the type of a card number from its length and first digits. Then the rules change.",
+   "src": [
+    "PracHub, software engineer, 2026",
+    "https://prachub.com/interview-experiences/capital-one-software-engineer-interview-experience-level-4-full-stack-power-day-with-ai-coding"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "PY-016",
+   "ref": "oa#codesignal",
+   "jobs": [
+    "swe"
+   ],
+   "kind": "test",
+   "words": "Solve one simple algorithm problem in a timed CodeSignal test.",
+   "src": [
+    "PracHub, software engineer, 2026",
+    "https://prachub.com/interview-experiences/coinbase-software-engineer-interview-with-codesignal-and-an-ai-coding-round-30211"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "PY-017",
+   "ref": "coding#airound",
+   "jobs": [
+    "swe"
+   ],
+   "kind": "tech",
+   "words": "Solve a coding task with an AI assistant. We grade how you prompt and check its work.",
+   "src": [
+    "PracHub, software engineer, 2026",
+    "https://prachub.com/interview-experiences/coinbase-software-engineer-interview-with-codesignal-and-an-ai-coding-round-30211"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "PY-018",
+   "ref": "coding#debugrepo",
+   "jobs": [
+    "swe"
+   ],
+   "kind": "tech",
+   "words": "The second part of this exercise hides a bug. Trace the code and write your own tests.",
+   "src": [
+    "PracHub, software engineer, 2026",
+    "https://prachub.com/interview-experiences/ai-assisted-engineering-and-a-two-part-technical-exercise-36564"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "PY-019",
+   "ref": "coding#airound",
+   "jobs": [
+    "swe"
+   ],
+   "kind": "test",
+   "words": "Solve two programming questions with an AI assistant. We grade how you work with it.",
+   "src": [
+    "PracHub, software engineer, 2026",
+    "https://prachub.com/interview-experiences/intuit-software-engineer-interview-with-an-ai-assisted-project-review-and-graph-coding-33602"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "PY-020",
+   "ref": "psk-aicode",
+   "jobs": [
+    "swe"
+   ],
+   "kind": "tech",
+   "words": "Tell me about something you built with an AI tool. How did you check its work?",
+   "src": [
+    "PracHub, software engineer, 2026",
+    "https://prachub.com/interview-experiences/intuit-software-engineer-interview-with-an-ai-assisted-project-review-and-graph-coding-33602"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "PY-021",
+   "ref": "coding#bits",
+   "jobs": [
+    "swe"
+   ],
+   "kind": "test",
+   "words": "Solve a bit manipulation problem in a timed online test.",
+   "src": [
+    "PracHub, software engineer, 2026",
+    "https://prachub.com/interview-experiences/salesforce-software-engineer-interview-experience-hackerrank-an-ai-bug-fixing-assessment-then-dsa-lld-and-hld"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "PY-022",
+   "ref": "coding#backtrack",
+   "jobs": [
+    "swe"
+   ],
+   "kind": "test",
+   "words": "Solve a backtracking problem on a string in a timed online test.",
+   "src": [
+    "PracHub, software engineer, 2026",
+    "https://prachub.com/interview-experiences/salesforce-software-engineer-interview-experience-hackerrank-an-ai-bug-fixing-assessment-then-dsa-lld-and-hld"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "PY-023",
+   "ref": "coding#debugrepo",
+   "jobs": [
+    "swe"
+   ],
+   "kind": "test",
+   "words": "With the test platform's AI agent, repair a codebase that fails its tests.",
+   "src": [
+    "PracHub, software engineer, 2026",
+    "https://prachub.com/interview-experiences/salesforce-software-engineer-interview-experience-hackerrank-an-ai-bug-fixing-assessment-then-dsa-lld-and-hld"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "PY-024",
+   "ref": "coding#intervals",
+   "jobs": [
+    "swe"
+   ],
+   "kind": "tech",
+   "words": "Given a list of meetings that overlap, how many rooms do you need?",
+   "src": [
+    "PracHub, software engineer, 2026",
+    "https://prachub.com/interview-experiences/salesforce-software-engineer-interview-experience-hackerrank-an-ai-bug-fixing-assessment-then-dsa-lld-and-hld"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "PY-025",
+   "ref": "coding#matrix",
+   "jobs": [
+    "swe"
+   ],
+   "kind": "tech",
+   "words": "Search a matrix for a number. Each row is sorted and starts after the previous row ends.",
+   "src": [
+    "PracHub, software engineer, 2026",
+    "https://prachub.com/interview-experiences/salesforce-software-engineer-interview-experience-hackerrank-an-ai-bug-fixing-assessment-then-dsa-lld-and-hld"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "PY-026",
+   "ref": "coding#review",
+   "jobs": [
+    "swe"
+   ],
+   "kind": "tech",
+   "words": "Read this codebase and explain how it is organized and how the parts work together.",
+   "src": [
+    "PracHub, software engineer, 2026",
+    "https://prachub.com/interview-experiences/ninety-minute-code-walkthrough-feature-design-and-pr-review-36722"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "PY-027",
+   "ref": "coding#backtrack",
+   "jobs": [
+    "swe"
+   ],
+   "kind": "tech",
+   "words": "Solve this problem with a recursive function, then answer a follow-up without code.",
+   "src": [
+    "PracHub, software engineer, 2026",
+    "https://prachub.com/interview-experiences/five-software-interviews-including-recursion-and-object-oriented-design-36327"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "PY-028",
+   "ref": "coding#apibuild",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "Build a small FastAPI app. The only documentation you have for the database library is old.",
+   "src": [
+    "PracHub, AI engineer, 2026",
+    "https://prachub.com/interview-experiences/klaviyo-ai-engineer-interview-with-fastapi-and-a-stripe-integration-exercise-36336"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "PY-029",
+   "ref": "coding#apibuild",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "Add payments to this existing backend from the provider's API docs. Then, how would it scale?",
+   "src": [
+    "PracHub, AI engineer, 2026",
+    "https://prachub.com/interview-experiences/klaviyo-ai-engineer-interview-with-fastapi-and-a-stripe-integration-exercise-36336"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "PY-030",
+   "ref": "coding#debugrepo",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "Find the bug in this code and fix it. Then extend the code and test your change.",
+   "src": [
+    "PracHub, AI engineer, 2026",
+    "https://prachub.com/interview-experiences/debugging-extending-and-testing-existing-code-for-an-applied-ai-role-36501"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "PY-031",
+   "ref": "bi#messy",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "test",
+   "words": "Clean a messy table with pandas.",
+   "src": [
+    "aced.io, senior AI engineer, 2026",
+    "https://www.aced.io/experiences/handshake-senior-ai-engineer-interview-5759be"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "PY-032",
+   "ref": "coding#api",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "test",
+   "words": "Call several APIs at the same time with async Python.",
+   "src": [
+    "aced.io, senior AI engineer, 2026",
+    "https://www.aced.io/experiences/handshake-senior-ai-engineer-interview-5759be"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "PY-033",
+   "ref": "coding#stages",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "test",
+   "words": "Build an in-memory database in stages, where each stage adds a feature.",
+   "src": [
+    "aced.io, AI engineer, 2026",
+    "https://www.aced.io/experiences/ramp-ai-engineer-interview-13abb1"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "PY-034",
+   "ref": "coding#reconcile",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "Write code that matches receipts to card transactions, with an AI assistant to help.",
+   "src": [
+    "aced.io, AI engineer, 2026",
+    "https://www.aced.io/experiences/ramp-ai-engineer-interview-13abb1"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "PY-035",
+   "ref": "coding#api",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "final",
+   "words": "Write a crawler that follows each response to the next URL until the exit, and handles errors.",
+   "src": [
+    "aced.io, AI engineer, 2026",
+    "https://www.aced.io/experiences/ramp-ai-engineer-interview-13abb1"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "PY-036",
+   "ref": "coding#debugrepo",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "This class has one bug. Fix it, then add the features that I ask for.",
+   "src": [
+    "aced.io, AI engineer, 2026",
+    "https://www.aced.io/experiences/american-express-ai-engineer-interview-93075a"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "PY-037",
+   "ref": "coding#tree",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "In Python, work through a problem on a binary tree.",
+   "src": [
+    "aced.io, agentic AI developer, 2026",
+    "https://www.aced.io/experiences/cisco-ai-engineer-interview-8e3db9"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "PY-038",
+   "ref": "coding#hashmap",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "Write a short Python solution for an easy list problem.",
+   "src": [
+    "aced.io, agentic AI developer, 2026",
+    "https://www.aced.io/experiences/cisco-ai-engineer-interview-8e3db9"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "PY-039",
+   "ref": "aieng#r-defend",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "Write your own chunking and return the three best documents for each prompt, in order.",
+   "src": [
+    "aced.io, agentic AI developer, 2026",
+    "https://www.aced.io/experiences/cisco-ai-engineer-interview-8e3db9"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "PY-040",
+   "ref": "coding#intervals",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "Merge the overlapping intervals in a list.",
+   "src": [
+    "PracHub, applied AI engineer, 2026",
+    "https://prachub.com/interview-experiences/further-ai-staff-applied-ai-engineer-interview-experience-ai-assisted-coding-round-and-a-four-session-onsite"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "PY-041",
+   "ref": "coding#service",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "Use AI tools to build two endpoints: one creates a workflow, the other runs it.",
+   "src": [
+    "PracHub, applied AI engineer, 2026",
+    "https://prachub.com/interview-experiences/further-ai-staff-applied-ai-engineer-interview-experience-ai-assisted-coding-round-and-a-four-session-onsite"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "PY-042",
+   "ref": "coding#classes",
+   "jobs": [
+    "swe"
+   ],
+   "kind": "test",
+   "words": "Write a function that validates input, then add one more rule to it.",
+   "src": [
+    "PracHub, software engineer, 2026",
+    "https://prachub.com/interview-experiences/capital-one-software-engineer-loop-with-a-business-case-and-ai-assisted-coding-39440"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "PY-043",
+   "ref": "coding#airound",
+   "jobs": [
+    "swe"
+   ],
+   "kind": "final",
+   "words": "With an AI coding agent, repair a bug in this repo and then add a feature.",
+   "src": [
+    "PracHub, software engineer, 2026",
+    "https://prachub.com/interview-experiences/capital-one-software-engineer-loop-with-a-business-case-and-ai-assisted-coding-39440"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "PY-044",
+   "ref": "oa#worktask",
+   "jobs": [
+    "swe"
+   ],
+   "kind": "tech",
+   "words": "Build a project at home within a week. How did you use AI, and check its output?",
+   "src": [
+    "PracHub, software engineer, 2026",
+    "https://prachub.com/interview-experiences/intuit-software-engineer-build-challenge-with-coding-assistants-allowed-7338"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "PY-045",
+   "ref": "coding#hashmap",
+   "jobs": [
+    "swe"
+   ],
+   "kind": "tech",
+   "words": "Solve a short array task, then explain deadlocks, stack memory, and a hash map against a sorted map.",
+   "src": [
+    "PracHub, software engineer, 2026",
+    "https://prachub.com/interview-experiences/intuit-software-engineer-build-challenge-with-coding-assistants-allowed-7338"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "PY-046",
+   "ref": "coding#classes",
+   "jobs": [
+    "swe"
+   ],
+   "kind": "test",
+   "words": "Turn a list of business rules into clean code.",
+   "src": [
+    "aced.io, software engineer, 2026",
+    "https://www.aced.io/experiences/stripe-software-engineer-interview-e2af8a"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "PY-047",
+   "ref": "coding#greedy",
+   "jobs": [
+    "swe"
+   ],
+   "kind": "tech",
+   "words": "Every account must hold $100 in the end. Which transfers do you make?",
+   "src": [
+    "aced.io, software engineer, 2026",
+    "https://www.aced.io/experiences/stripe-software-engineer-interview-e2af8a"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "PY-048",
+   "ref": "coding#hashmap",
+   "jobs": [
+    "swe"
+   ],
+   "kind": "tech",
+   "words": "This code is slow. Make it faster with dictionaries and sets.",
+   "src": [
+    "PracHub, software engineer, 2026",
+    "https://prachub.com/interview-experiences/datadog-software-engineer-interview-with-hackerrank-and-streaming-system-design-12077"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "PY-049",
+   "ref": "coding#gen",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "Flatten a list of numbers nested to any depth, and keep the order.",
+   "src": [
+    "PracHub question list, data engineer, 2025",
+    "https://prachub.com/coding-questions/solve-python-and-sql-data-tasks"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "PY-050",
+   "ref": "coding#warmups",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "Write a small function in five minutes. Name the edge cases, the cost and the tests.",
+   "src": [
+    "PracHub question list, data engineer, 2025",
+    "https://prachub.com/interview-questions/tackle-python-tasks-under-time-pressure"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "PY-051",
+   "ref": "coding#hashmap",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "Suggest new accounts to a user: the ones that the people they follow already follow.",
+   "src": [
+    "PracHub question list, data engineer, 2025",
+    "https://prachub.com/coding-questions/recommend-two-hop-follows-in-python"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "PY-052",
+   "ref": "coding#heap",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "Return the three items with the highest rating in each category.",
+   "src": [
+    "PracHub question list, data engineer, 2025",
+    "https://prachub.com/coding-questions/return-top-3-content-per-category"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "PY-053",
+   "ref": "coding#etl",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "Flatten a nested JSON column, remove duplicates, and write clean files by date, with unit tests.",
+   "src": [
+    "PracHub question list, data engineer, 2025",
+    "https://prachub.com/coding-questions/write-sql-and-python-for-data-prep"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "PY-054",
+   "ref": "coding#etl",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "Load a day of chat logs in JSON Lines into a warehouse, with checks and no duplicates.",
+   "src": [
+    "PracHub question list, data engineer, 2026",
+    "https://prachub.com/interview-questions/load-daily-jsonl-llm-chat-logs-into-a-warehouse-schema-validation-dedup-idempotency"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "PY-055",
+   "ref": "coding#bigfile",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "Clean a million documents in one pass with little memory, then explain your script.",
+   "src": [
+    "PracHub question list, data engineer, 2026",
+    "https://prachub.com/interview-questions/single-pass-python-cleaning-pipeline-for-million-document-web-crawl-parquet-files"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "PY-056",
+   "ref": "coding#pandas",
+   "jobs": [
+    "data-analyst"
+   ],
+   "kind": "test",
+   "words": "Merge several files with pandas and build a monthly summary table.",
+   "src": [
+    "PracHub question list, data analyst, 2025",
+    "https://prachub.com/coding-questions/merge-csvs-and-build-revenue-pivot-with-pandas"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "PY-057",
+   "ref": "coding#pandas",
+   "jobs": [
+    "data-analyst"
+   ],
+   "kind": "test",
+   "words": "Compute a rate for each group, in SQL or pandas.",
+   "src": [
+    "PracHub question list, data analyst, 2026",
+    "https://prachub.com/coding-questions/analyze-mission-outcomes-and-allocate-response-units"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "PY-058",
+   "ref": "coding#plain",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "Sum all scores, and sum the three highest category maximums. Break ties by name.",
+   "src": [
+    "PracHub question list, data engineer, 2025",
+    "https://prachub.com/coding-questions/solve-library-sql-and-python-tasks"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "PY-059",
+   "ref": "coding#hashmap",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "Check that the checkouts and returns of each book strictly alternate.",
+   "src": [
+    "PracHub question list, data engineer, 2025",
+    "https://prachub.com/coding-questions/solve-library-sql-and-python-tasks"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "PY-060",
+   "ref": "coding#classes",
+   "jobs": [
+    "analytics-eng"
+   ],
+   "kind": "tech",
+   "words": "A parent class counts items. Write a child class that returns the most frequent ones without max.",
+   "src": [
+    "PracHub, analytics engineer, 2025",
+    "https://prachub.com/interview-experiences/apple-maps-analytics-engineer-interview-experience-two-technical-rounds-rejected-despite-glowing-feedback"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "PY-061",
+   "ref": "coding#api",
+   "jobs": [
+    "analytics-eng",
+    "data-analyst"
+   ],
+   "kind": "tech",
+   "words": "Call an API from Python and load its JSON response.",
+   "src": [
+    "PracHub, AI analytics lead, 2026",
+    "https://prachub.com/interview-experiences/instacart-ai-analytics-lead-ii-interview-experience-an-api-data-ingestion-gap-ended-the-process"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "PY-062",
+   "ref": "coding#window",
+   "jobs": [
+    "analytics-eng"
+   ],
+   "kind": "tech",
+   "words": "Find the largest sum of k numbers in a row. Some numbers are negative.",
+   "src": [
+    "PracHub question list, analytics engineer, 2025",
+    "https://prachub.com/coding-questions/find-maximum-window-sum"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "PY-063",
+   "ref": "coding#pandas",
+   "jobs": [
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "In pandas or PySpark, which of two job groups has more experience on average?",
+   "src": [
+    "LeetCode Discuss, data engineer, 2026",
+    "https://leetcode.com/discuss/post/8640351/"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "PY-064",
+   "ref": "coding#aitasks",
+   "jobs": [
+    "swe"
+   ],
+   "kind": "tech",
+   "words": "Move a robot over a grid with obstacles by commands, with AI tools. More robots come later.",
+   "src": [
+    "Hello Interview guide, software engineer, undated",
+    "https://www.hellointerview.com/blog/shopify-ai-enabled-coding"
+   ],
+   "year": 0
+  },
+  {
+   "id": "PY-065",
+   "ref": "coding#lru",
+   "jobs": [
+    "swe"
+   ],
+   "kind": "tech",
+   "words": "Write your own LRU cache, and make its storage easy to swap.",
+   "src": [
+    "Hello Interview guide, software engineer, undated",
+    "https://www.hellointerview.com/blog/shopify-ai-enabled-coding"
+   ],
+   "year": 0
+  },
+  {
+   "id": "PY-066",
+   "ref": "coding#bigfile",
+   "jobs": [
+    "swe"
+   ],
+   "kind": "tech",
+   "words": "Write the Unix tail command without reading the whole file.",
+   "src": [
+    "Hello Interview guide, software engineer, undated",
+    "https://www.hellointerview.com/blog/shopify-ai-enabled-coding"
+   ],
+   "year": 0
+  },
+  {
+   "id": "PY-067",
+   "ref": "coding#bfs",
+   "jobs": [
+    "swe"
+   ],
+   "kind": "tech",
+   "words": "Count the connected components in a graph.",
+   "src": [
+    "PracHub, software engineer II, 2026",
+    "https://prachub.com/interview-experiences/amazon-software-engineer-interview-experience-an-aws-sde-ii-loop-from-graphs-to-gaming-statistics"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "PY-068",
+   "ref": "coding#lru",
+   "jobs": [
+    "swe"
+   ],
+   "kind": "tech",
+   "words": "Build an LRU cache from a dictionary and a linked list. Then make entries expire.",
+   "src": [
+    "PracHub, software engineer II, 2026",
+    "https://prachub.com/interview-experiences/amazon-software-engineer-interview-experience-an-aws-sde-ii-loop-from-graphs-to-gaming-statistics"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "PY-069",
+   "ref": "coding#heap",
+   "jobs": [
+    "swe"
+   ],
+   "kind": "tech",
+   "words": "Order tasks so that the same task waits for a cooldown. What is the shortest total time?",
+   "src": [
+    "PracHub, software engineer II, 2026",
+    "https://prachub.com/interview-experiences/amazon-software-engineer-interview-experience-an-aws-sde-ii-loop-from-graphs-to-gaming-statistics"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "PY-070",
+   "ref": "coding#greedy",
+   "jobs": [
+    "swe"
+   ],
+   "kind": "tech",
+   "words": "Settle the debts in a group with the fewest transfers.",
+   "src": [
+    "PracHub, software engineer II, 2026",
+    "https://prachub.com/interview-experiences/amazon-software-engineer-interview-experience-an-aws-sde-ii-loop-from-graphs-to-gaming-statistics"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "PY-071",
+   "ref": "coding#lru",
+   "jobs": [
+    "swe"
+   ],
+   "kind": "tech",
+   "words": "Implement an LRU cache.",
+   "src": [
+    "PracHub, software engineer, 2026",
+    "https://prachub.com/interview-experiences/oracle-software-engineer-interview-lru-cache-and-course-ordering-3875f724b7"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "PY-072",
+   "ref": "coding#bfs",
+   "jobs": [
+    "swe"
+   ],
+   "kind": "tech",
+   "words": "Give an order of courses that respects every prerequisite.",
+   "src": [
+    "PracHub, software engineer, 2026",
+    "https://prachub.com/interview-experiences/oracle-software-engineer-interview-lru-cache-and-course-ordering-3875f724b7"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "PY-073",
+   "ref": "coding#twoptr",
+   "jobs": [
+    "swe"
+   ],
+   "kind": "final",
+   "words": "Pick two vertical lines that hold the most water between them.",
+   "src": [
+    "PracHub, software engineer, 2026",
+    "https://prachub.com/interview-experiences/oracle-software-engineer-interview-lru-cache-and-course-ordering-3875f724b7"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "PY-074",
+   "ref": "coding#debugrepo",
+   "jobs": [
+    "swe"
+   ],
+   "kind": "tech",
+   "words": "Find and fix the bugs in a web app that keeps a list of movies to watch.",
+   "src": [
+    "PracHub question list, software engineer, 2026",
+    "https://prachub.com/interview-questions/debug-watch-list-movie-operations"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "PY-075",
+   "ref": "coding#bfs",
+   "jobs": [
+    "swe"
+   ],
+   "kind": "tech",
+   "words": "Plan delivery routes between hubs that form a ring.",
+   "src": [
+    "PracHub question list, software engineer, 2026",
+    "https://prachub.com/coding-questions/circular-drone-hub-delivery-route"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "PY-076",
+   "ref": "coding#aitasks",
+   "jobs": [
+    "swe"
+   ],
+   "kind": "tech",
+   "words": "Write a tool that suggests reviewers for a change, based on the files it touches.",
+   "src": [
+    "PracHub question list, software engineer, 2026",
+    "https://prachub.com/coding-questions/assign-reviewers-from-changed-files"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "PY-077",
+   "ref": "coding#service",
+   "jobs": [
+    "swe"
+   ],
+   "kind": "tech",
+   "words": "Tasks keep coming in. Build a service that gives them to workers.",
+   "src": [
+    "PracHub question list, software engineer, 2026",
+    "https://prachub.com/interview-questions/design-a-streaming-job-scheduler"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "PY-078",
+   "ref": "coding#aitasks",
+   "jobs": [
+    "swe"
+   ],
+   "kind": "tech",
+   "words": "Tasks depend on each other. Build a manager that always knows which one can run next.",
+   "src": [
+    "PracHub question list, software engineer, 2026",
+    "https://prachub.com/coding-questions/implement-a-dependency-aware-task-scheduler"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "PY-079",
+   "ref": "coding#bfs",
+   "jobs": [
+    "swe"
+   ],
+   "kind": "tech",
+   "words": "What is the shortest way out of a maze whose doors need keys?",
+   "src": [
+    "PracHub question list, senior software engineer, 2026",
+    "https://prachub.com/coding-questions/solve-maze-and-suffix-problems"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "PY-080",
+   "ref": "coding#bfs",
+   "jobs": [
+    "swe"
+   ],
+   "kind": "tech",
+   "words": "Find the shortest way through a corridor with locked doors and their keys.",
+   "src": [
+    "PracHub question list, software engineer, 2026",
+    "https://prachub.com/coding-questions/solve-a-key-door-corridor-maze"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "PY-081",
+   "ref": "coding#aitasks",
+   "jobs": [
+    "swe"
+   ],
+   "kind": "tech",
+   "words": "Build a logger with settings, and then rank a hand of playing cards.",
+   "src": [
+    "PracHub question list, software engineer, 2026",
+    "https://prachub.com/coding-questions/implement-logger-and-card-ranking"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "PY-082",
+   "ref": "coding#airound",
+   "jobs": [
+    "swe"
+   ],
+   "kind": "tech",
+   "words": "You do not know this repo. Add a feature with an AI tool and defend your changes.",
+   "src": [
+    "PracHub question list, software engineer, 2026",
+    "https://prachub.com/interview-questions/implement-and-defend-an-ai-assisted-repository-change"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "PY-083",
+   "ref": "coding#plain",
+   "jobs": [
+    "swe"
+   ],
+   "kind": "test",
+   "words": "Judge from data whether a new feature worked. An AI assistant is allowed.",
+   "src": [
+    "PracHub question list, software engineer, 2026",
+    "https://prachub.com/coding-questions/implement-checksums-and-feature-rollout-evaluation"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "PY-084",
+   "ref": "coding#aitasks",
+   "jobs": [
+    "swe"
+   ],
+   "kind": "tech",
+   "words": "Build a log pipeline with a text index that returns matching lines in order.",
+   "src": [
+    "PracHub question list, software engineer, 2026",
+    "https://prachub.com/coding-questions/implement-a-searchable-logger-pipeline"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "PY-085",
+   "ref": "coding#intervals",
+   "jobs": [
+    "swe"
+   ],
+   "kind": "tech",
+   "words": "Record when each courier works, and work out the cost of every delivery.",
+   "src": [
+    "PracHub question list, software engineer, 2026",
+    "https://prachub.com/coding-questions/implement-courier-delivery-cost-tracking"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "PY-086",
+   "ref": "coding#intervals",
+   "jobs": [
+    "swe"
+   ],
+   "kind": "tech",
+   "words": "Write a class that takes courier shifts as they arrive and keeps each balance up to date.",
+   "src": [
+    "PracHub question list, software engineer, 2026",
+    "https://prachub.com/coding-questions/courier-delivery-cost-tracker"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "PY-087",
+   "ref": "coding#aitasks",
+   "jobs": [
+    "swe"
+   ],
+   "kind": "tech",
+   "words": "Match and merge records of the same person from several sources.",
+   "src": [
+    "PracHub question list, software engineer, 2026",
+    "https://prachub.com/interview-questions/reconcile-records-across-sources"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "PY-088",
+   "ref": "coding#aitasks",
+   "jobs": [
+    "swe"
+   ],
+   "kind": "tech",
+   "words": "Which of two poker hands is stronger when you cannot see every card?",
+   "src": [
+    "PracHub question list, software engineer, 2026",
+    "https://prachub.com/coding-questions/compare-complete-and-partial-poker-hands"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "PY-089",
+   "ref": "coding#classes",
+   "jobs": [
+    "swe"
+   ],
+   "kind": "tech",
+   "words": "Write a command-line tool for GPU machines that run at several cloud providers.",
+   "src": [
+    "PracHub question list, software engineer, 2026",
+    "https://prachub.com/interview-questions/build-a-gpu-vm-fleet-cli"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "PY-090",
+   "ref": "coding#classes",
+   "jobs": [
+    "swe"
+   ],
+   "kind": "tech",
+   "words": "Build a rules engine for expenses that is easy to extend.",
+   "src": [
+    "PracHub question list, software engineer, 2026",
+    "https://prachub.com/coding-questions/build-a-flexible-expense-rules-engine"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "PY-091",
+   "ref": "coding#apibuild",
+   "jobs": [
+    "swe"
+   ],
+   "kind": "tech",
+   "words": "Use the docs of a test API: open an account, buy credits, read the balance.",
+   "src": [
+    "PracHub question list, software engineer, 2026",
+    "https://prachub.com/interview-questions/implement-a-credit-api-workflow"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "PY-092",
+   "ref": "coding#apibuild",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "Add new fields to the endpoints of a small web app, and make the page accept them.",
+   "src": [
+    "Elicit blog, AI engineer, 2024",
+    "https://elicit.com/blog/how-to-hire-ai-engineers"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "PY-093",
+   "ref": "coding#service",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "Turn this endpoint into one that streams its answer.",
+   "src": [
+    "Elicit blog, AI engineer, 2024",
+    "https://elicit.com/blog/how-to-hire-ai-engineers"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "PY-094",
+   "ref": "coding#service",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "The user closes the tab. How do you cancel the work that still runs?",
+   "src": [
+    "Elicit blog, AI engineer, 2024",
+    "https://elicit.com/blog/how-to-hire-ai-engineers"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "PY-095",
+   "ref": "coding#service",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "Which data structure holds the pending, active and finished jobs of one user request?",
+   "src": [
+    "Elicit blog, AI engineer, 2024",
+    "https://elicit.com/blog/how-to-hire-ai-engineers"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "PY-096",
+   "ref": "coding#aitasks",
+   "jobs": [
+    "swe",
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "With AI tools of your choice, write software that decides which plane lands or takes off next.",
+   "src": [
+    "Canva engineering blog, engineer, 2025",
+    "https://canva.dev/blog/engineering/yes-you-can-use-ai-in-our-interviews"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "PY-097",
+   "ref": "oa#worktask",
+   "jobs": [
+    "swe"
+   ],
+   "kind": "tech",
+   "words": "Do a finance task at home with an AI assistant, and show how you checked its output.",
+   "src": [
+    "AngelList blog, engineer, 2026",
+    "https://blog.angellist.com/the-interview-that-ships-to-production"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "PY-098",
+   "ref": "coding#plain",
+   "jobs": [
+    "analytics-eng"
+   ],
+   "kind": "tech",
+   "words": "Fill in the blanks in Python code with loops and dictionaries.",
+   "src": [
+    "Glassdoor, analytics engineer, 2026",
+    "https://www.glassdoor.com/Interview/Alma-Interview-Questions-E3378157.htm"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "PY-099",
+   "ref": "bi#live",
+   "jobs": [
+    "analytics-eng"
+   ],
+   "kind": "tech",
+   "words": "Clean and reshape this data live, in SQL or Python.",
+   "src": [
+    "Blind, analytics engineer, 2025",
+    "https://www.teamblind.com/post/netflix-analytics-engineer-8ph2tron"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "PY-100",
+   "ref": "coding#classes",
+   "jobs": [
+    "analytics-eng"
+   ],
+   "kind": "tech",
+   "words": "Solve a hard algorithm problem, then design the classes for a small system.",
+   "src": [
+    "Blind, senior analytics engineer, 2026",
+    "https://www.teamblind.com/post/anyone-interviewed-for-senior-analytics-engineer-at-faire-dfonxi6k"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "AI-001",
+   "ref": "design#guardrails",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "test",
+   "words": "Which controls does an agent need before it may act?",
+   "src": [
+    "aced.io, senior AI engineer, 2026",
+    "https://www.aced.io/experiences/handshake-senior-ai-engineer-interview-5759be"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "AI-002",
+   "ref": "design#idempotency",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "test",
+   "words": "How do you retry an API call without doing the operation twice?",
+   "src": [
+    "aced.io, senior AI engineer, 2026",
+    "https://www.aced.io/experiences/handshake-senior-ai-engineer-interview-5759be"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "AI-003",
+   "ref": "coding#api",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "test",
+   "words": "Call several APIs at the same time with async Python.",
+   "src": [
+    "aced.io, senior AI engineer, 2026",
+    "https://www.aced.io/experiences/handshake-senior-ai-engineer-interview-5759be"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "AI-004",
+   "ref": "aieng#r-explain",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "Explain RAG from loading the documents to the final answer.",
+   "src": [
+    "aced.io, senior AI engineer, 2026",
+    "https://www.aced.io/experiences/handshake-senior-ai-engineer-interview-5759be"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "AI-005",
+   "ref": "se#manager",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "Tell me about an AI system you built, from the data to the users.",
+   "src": [
+    "aced.io, senior AI engineer, 2026",
+    "https://www.aced.io/experiences/handshake-senior-ai-engineer-interview-5759be"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "AI-006",
+   "ref": "aieng#a-fail",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "Your agent keeps looping. How do you make it stop?",
+   "src": [
+    "aced.io, senior AI engineer, 2026",
+    "https://www.aced.io/experiences/handshake-senior-ai-engineer-interview-5759be"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "AI-007",
+   "ref": "aieng#a-secure",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "How do you make sure that an outside model never sees personal data?",
+   "src": [
+    "aced.io, senior AI engineer, 2026",
+    "https://www.aced.io/experiences/handshake-senior-ai-engineer-interview-5759be"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "AI-008",
+   "ref": "incident#adv-trade",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "Explain to people without a technical background why you chose a faster or a more accurate model.",
+   "src": [
+    "aced.io, senior AI engineer, 2026",
+    "https://www.aced.io/experiences/handshake-senior-ai-engineer-interview-5759be"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "AI-009",
+   "ref": "aieng#a-loop",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "Take-home: a shop needs a support agent. Build a small one and explain which features you chose.",
+   "src": [
+    "aced.io, agent engineer, 2024",
+    "https://www.aced.io/experiences/sierra-ai-machine-learning-engineer-interview-8549fc"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "AI-010",
+   "ref": "aieng#d-monitor",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "final",
+   "words": "Which metrics and dashboards would you need for your agent in production?",
+   "src": [
+    "aced.io, agent engineer, 2024",
+    "https://www.aced.io/experiences/sierra-ai-machine-learning-engineer-interview-8549fc"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "AI-011",
+   "ref": "aieng#d-store",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "Write code that shortens a chatbot's long conversation history.",
+   "src": [
+    "aced.io, AI engineer, 2026",
+    "https://www.aced.io/experiences/sierra-ai-ai-engineer-interview-a7267d"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "AI-012",
+   "ref": "aieng#a-loop",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "Take-home: build a chatbot that works as an agent.",
+   "src": [
+    "aced.io, AI engineer, 2026",
+    "https://www.aced.io/experiences/sierra-ai-ai-engineer-interview-a7267d"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "AI-013",
+   "ref": "aieng#a-state",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "Design a system that chains LLM tool calls. Where do you store its data?",
+   "src": [
+    "aced.io, applied AI researcher, 2026",
+    "https://www.aced.io/experiences/distyl-ai-engineer-interview-6b5350"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "AI-014",
+   "ref": "design#aieval",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "How would you evaluate your AI system when it fails?",
+   "src": [
+    "aced.io, applied AI researcher, 2026",
+    "https://www.aced.io/experiences/distyl-ai-engineer-interview-6b5350"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "AI-015",
+   "ref": "design#livetext",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "This speech-to-text program waits for the whole recording. Make it work while people are still talking.",
+   "src": [
+    "PracHub, senior AI engineer, 2026",
+    "https://prachub.com/interview-experiences/distyl-seniorplus-ai-engineer-interview-experience-a-whisper-streaming-take-home-then-system-design-and-a-deploy-deep-dive"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "AI-016",
+   "ref": "aieng#d-stream",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "Design a chatbot that shows its answer word by word and changes models at the rate limit.",
+   "src": [
+    "PracHub, senior AI engineer, 2026",
+    "https://prachub.com/interview-experiences/distyl-seniorplus-ai-engineer-interview-experience-a-whisper-streaming-take-home-then-system-design-and-a-deploy-deep-dive"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "AI-017",
+   "ref": "design#productize",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "How do you roll out your product? What do customers share, and what is custom?",
+   "src": [
+    "PracHub, senior AI engineer, 2026",
+    "https://prachub.com/interview-experiences/distyl-seniorplus-ai-engineer-interview-experience-a-whisper-streaming-take-home-then-system-design-and-a-deploy-deep-dive"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "AI-018",
+   "ref": "aieng#r-defend",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "Write your own chunking and return the three best documents for each prompt, in order.",
+   "src": [
+    "aced.io, agentic AI developer, 2026",
+    "https://www.aced.io/experiences/cisco-ai-engineer-interview-8e3db9"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "AI-019",
+   "ref": "design#rag",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "final",
+   "words": "Design a system that finds the right documents and answers a user's question with an LLM.",
+   "src": [
+    "aced.io, agentic AI developer, 2026",
+    "https://www.aced.io/experiences/cisco-ai-engineer-interview-8e3db9"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "AI-020",
+   "ref": "aieng#r-explain",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "final",
+   "words": "How does a RAG system store and find documents: inverted index or vector store?",
+   "src": [
+    "aced.io, agentic AI developer, 2026",
+    "https://www.aced.io/experiences/cisco-ai-engineer-interview-8e3db9"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "AI-021",
+   "ref": "aieng#a-define",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "final",
+   "words": "What does \"agentic\" mean, and which framework did you use for your agents?",
+   "src": [
+    "aced.io, agentic AI developer, 2026",
+    "https://www.aced.io/experiences/cisco-ai-engineer-interview-8e3db9"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "AI-022",
+   "ref": "aieng#a-design",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "Talk through the design of a system of agents.",
+   "src": [
+    "aced.io, AI engineer, 2026",
+    "https://www.aced.io/experiences/american-express-ai-engineer-interview-93075a"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "AI-023",
+   "ref": "aieng#r-explain",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "recruiter",
+   "words": "What is retrieval-augmented generation?",
+   "src": [
+    "aced.io, AI engineer, 2026",
+    "https://www.aced.io/experiences/databricks-ai-engineer-interview-974d8c"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "AI-024",
+   "ref": "aieng#b-transformer",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "What is a transformer, and what does \"neural network\" mean?",
+   "src": [
+    "aced.io, AI engineer, 2026",
+    "https://www.aced.io/experiences/databricks-ai-engineer-interview-974d8c"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "AI-025",
+   "ref": "aieng#b-embed",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "final",
+   "words": "Use embeddings to match receipts with card transactions.",
+   "src": [
+    "aced.io, AI engineer, 2026",
+    "https://www.aced.io/experiences/ramp-ai-engineer-interview-13abb1"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "AI-026",
+   "ref": "coding#reconcile",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "Write code that matches receipts to card transactions, with an AI assistant to help.",
+   "src": [
+    "aced.io, AI engineer, 2026",
+    "https://www.aced.io/experiences/ramp-ai-engineer-interview-13abb1"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "AI-027",
+   "ref": "se#takehome",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "Analyze a marketing data set at home, build a small prototype, and present your advice.",
+   "src": [
+    "aced.io, AI engineer, 2026",
+    "https://www.aced.io/experiences/profound-ai-engineer-interview-0efeef"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "AI-028",
+   "ref": "aieng#a-fail",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "Several agents run with nobody checking them. Where can it go wrong, and how do you debug it?",
+   "src": [
+    "PracHub, AI engineer, 2026",
+    "https://prachub.com/interview-experiences/charles-schwab-ai-engineer-interview-with-an-onsite-multi-agent-debugging-question-30186"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "AI-029",
+   "ref": "aieng#d-model",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "final",
+   "words": "Which language models do you trust, and how do you evaluate one?",
+   "src": [
+    "PracHub, AI engineer, 2026",
+    "https://prachub.com/interview-experiences/morgan-stanley-ai-engineer-interview-with-three-rounds-on-the-firmwide-ai-team-13847"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "AI-030",
+   "ref": "aieng#r-defend",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "How would you implement RAG? Walk me through it in detail.",
+   "src": [
+    "PracHub, AI engineer, 2026",
+    "https://prachub.com/interview-experiences/morgan-stanley-ai-engineer-interview-with-three-rounds-on-the-firmwide-ai-team-13847"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "AI-031",
+   "ref": "aieng#a-define",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "Explain the main ideas behind AI agents.",
+   "src": [
+    "PracHub, AI engineer, 2026",
+    "https://prachub.com/interview-experiences/morgan-stanley-ai-engineer-interview-with-three-rounds-on-the-firmwide-ai-team-13847"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "AI-032",
+   "ref": "aieng#d-recsys",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "Design a recommendation system that uses AI and can scale.",
+   "src": [
+    "PracHub, AI engineer, 2026",
+    "https://prachub.com/interview-experiences/ai-recommendation-design-rag-and-transformer-questions-36740"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "AI-033",
+   "ref": "aieng#a-frame",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "What is the difference between LlamaIndex and LangGraph?",
+   "src": [
+    "PracHub, AI engineer, 2026",
+    "https://prachub.com/interview-experiences/ai-recommendation-design-rag-and-transformer-questions-36740"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "AI-034",
+   "ref": "aieng#a-mcp",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "How does MCP compare with ordinary tool calls?",
+   "src": [
+    "PracHub, AI engineer, 2026",
+    "https://prachub.com/interview-experiences/ai-recommendation-design-rag-and-transformer-questions-36740"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "AI-035",
+   "ref": "aieng#b-transformer",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "Take me deep into your project: the transformer behind it, and how you fine-tuned it.",
+   "src": [
+    "PracHub, AI engineer, 2026",
+    "https://prachub.com/interview-experiences/ai-recommendation-design-rag-and-transformer-questions-36740"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "AI-036",
+   "ref": "aieng#a-design",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "Design an agent system that files and processes insurance claims.",
+   "src": [
+    "PracHub, AI engineer, 2026",
+    "https://prachub.com/interview-experiences/chubb-ai-engineer-interview-with-an-agentic-insurance-case-and-seniority-feedback-32986"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "AI-037",
+   "ref": "aieng#e-halluc",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "How would you check whether an answer from an LLM is correct?",
+   "src": [
+    "PracHub, AI engineer, 2026",
+    "https://prachub.com/interview-experiences/humana-ai-engineer-interview-with-a-question-about-verifying-llm-output-30358"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "AI-038",
+   "ref": "aieng#a-design",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "Design an AI agent from end to end.",
+   "src": [
+    "PracHub, AI engineer, 2026",
+    "https://prachub.com/interview-experiences/microsoft-ai-engineer-interview-with-agent-and-evaluation-architecture-and-project-reviews-33617"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "AI-039",
+   "ref": "design#aieval",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "Design a pipeline that evaluates an AI system.",
+   "src": [
+    "PracHub, AI engineer, 2026",
+    "https://prachub.com/interview-experiences/microsoft-ai-engineer-interview-with-agent-and-evaluation-architecture-and-project-reviews-33617"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "AI-040",
+   "ref": "aieng#a-mcp",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "What is the Model Context Protocol, and what is it for?",
+   "src": [
+    "PracHub, AI engineer, 2026",
+    "https://prachub.com/interview-experiences/microsoft-ai-engineer-interview-with-agent-and-evaluation-architecture-and-project-reviews-33617"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "AI-041",
+   "ref": "aieng#b-lab",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "Explain RLHF and the methods related to it.",
+   "src": [
+    "PracHub, AI engineer, 2026",
+    "https://prachub.com/interview-experiences/microsoft-ai-engineer-interview-with-agent-and-evaluation-architecture-and-project-reviews-33617"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "AI-042",
+   "ref": "analytics#ab-design",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "How would you run an A/B test?",
+   "src": [
+    "PracHub, AI engineer, 2026",
+    "https://prachub.com/interview-experiences/microsoft-ai-engineer-interview-with-agent-and-evaluation-architecture-and-project-reviews-33617"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "AI-043",
+   "ref": "se#manager",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "Walk me through your past projects. What went wrong, and what would you change now?",
+   "src": [
+    "PracHub, AI engineer, 2026",
+    "https://prachub.com/interview-experiences/microsoft-ai-engineer-interview-with-agent-and-evaluation-architecture-and-project-reviews-33617"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "AI-044",
+   "ref": "aieng#a-design",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "Discuss the design of an LLM system that uses agents.",
+   "src": [
+    "PracHub, AI engineer, 2026",
+    "https://prachub.com/interview-experiences/datadog-ai-engineer-interview-with-live-coding-and-backend-and-llm-design-5062"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "AI-045",
+   "ref": "aieng#ps-metrics",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "recruiter",
+   "words": "What is your vision for AI?",
+   "src": [
+    "PracHub, AI engineer, 2026",
+    "https://prachub.com/interview-experiences/autodesk-ai-engineer-interview-with-a-text-to-sql-design-discussion-30152"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "AI-046",
+   "ref": "aieng#b-transformer",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "Show me the math of a transformer.",
+   "src": [
+    "PracHub, AI engineer, 2026",
+    "https://prachub.com/interview-experiences/autodesk-ai-engineer-interview-with-a-text-to-sql-design-discussion-30152"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "AI-047",
+   "ref": "aieng#ps-nollm",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "Your text-to-SQL project used an LLM. Why were simple rules not enough?",
+   "src": [
+    "PracHub, AI engineer, 2026",
+    "https://prachub.com/interview-experiences/autodesk-ai-engineer-interview-with-a-text-to-sql-design-discussion-30152"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "AI-048",
+   "ref": "aieng#a-loop",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "Users ask for an appointment in their own words. Build the chat app, then demo it.",
+   "src": [
+    "PracHub, AI engineer, 2026",
+    "https://prachub.com/interview-experiences/hippocratic-ai-ai-engineer-interview-early-screens-and-a-full-day-onsite-4001"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "AI-049",
+   "ref": "aieng#a-design",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "How would you build an agent that helps a hospital?",
+   "src": [
+    "PracHub, AI engineer, 2026",
+    "https://prachub.com/interview-experiences/hippocratic-ai-ai-engineer-interview-early-screens-and-a-full-day-onsite-4001"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "AI-050",
+   "ref": "aieng#ps-prompt",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "test",
+   "words": "Write a prompt for a given task in an online test.",
+   "src": [
+    "PracHub, AI engineer, 2026",
+    "https://prachub.com/interview-experiences/servicenow-ai-engineer-interview-hackerrank-coding-sql-and-prompt-writing-3943"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "AI-051",
+   "ref": "aieng#b-lab",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "Explain how LoRA works, starting from a weight matrix.",
+   "src": [
+    "PracHub, AI engineer, 2026",
+    "https://prachub.com/interview-experiences/capital-one-ai-engineer-interview-with-lora-quantization-and-inference-11918"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "AI-052",
+   "ref": "aieng#b-lab",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "Why does quantization make a model cheaper to run?",
+   "src": [
+    "PracHub, AI engineer, 2026",
+    "https://prachub.com/interview-experiences/capital-one-ai-engineer-interview-with-lora-quantization-and-inference-11918"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "AI-053",
+   "ref": "aieng#b-kv",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "What is speculative decoding, and how else do you speed up a model's output?",
+   "src": [
+    "PracHub, AI engineer, 2026",
+    "https://prachub.com/interview-experiences/capital-one-ai-engineer-interview-with-lora-quantization-and-inference-11918"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "AI-054",
+   "ref": "aieng#b-transformer",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "Explain attention, with the math.",
+   "src": [
+    "PracHub, AI engineer, 2026",
+    "https://prachub.com/interview-experiences/capital-one-ai-engineer-interview-with-lora-quantization-and-inference-11918"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "AI-055",
+   "ref": "design#aieval",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "Which benchmarks for language models do you know and use?",
+   "src": [
+    "PracHub, AI engineer, 2026",
+    "https://prachub.com/interview-experiences/amazon-ai-engineer-interview-with-five-virtual-rounds-14200"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "AI-056",
+   "ref": "aieng#b-lab",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "What are rotary position embeddings, and how is a large language model built?",
+   "src": [
+    "PracHub, AI engineer, 2026",
+    "https://prachub.com/interview-experiences/amazon-ai-engineer-interview-with-five-virtual-rounds-14200"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "AI-057",
+   "ref": "aieng#b-lab",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "What is GRPO?",
+   "src": [
+    "PracHub, AI engineer, 2026",
+    "https://prachub.com/interview-experiences/amazon-ai-engineer-interview-with-five-virtual-rounds-14200"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "AI-058",
+   "ref": "aieng#b-embed",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "Write a nearest neighbor classifier without loops, then as the forward pass of a neural network.",
+   "src": [
+    "PracHub, applied AI engineer, 2026",
+    "https://prachub.com/interview-experiences/openai-applied-ai-engineer-interview-with-nearest-neighbors-and-async-video-generation-11915"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "AI-059",
+   "ref": "aieng#d-stream",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "Design an AI feature that streams answers to very many users.",
+   "src": [
+    "PracHub, applied AI engineer, 2026",
+    "https://prachub.com/interview-experiences/openai-applied-ai-engineer-interview-with-nearest-neighbors-and-async-video-generation-11915"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "AI-060",
+   "ref": "coding#service",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "final",
+   "words": "Build a service that turns text into video in the background.",
+   "src": [
+    "PracHub, applied AI engineer, 2026",
+    "https://prachub.com/interview-experiences/openai-applied-ai-engineer-interview-with-nearest-neighbors-and-async-video-generation-11915"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "AI-061",
+   "ref": "aieng#r-explain",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "Explain RAG in detail, and how you used it in your projects.",
+   "src": [
+    "PracHub, AI engineer, 2026",
+    "https://prachub.com/interview-experiences/tredence-ai-engineer-interview-with-rag-and-a-live-prompting-exercise-29915"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "AI-062",
+   "ref": "aieng#ps-prompt",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "Here is a complex task. Write the full prompt for it now, while I watch.",
+   "src": [
+    "PracHub, AI engineer, 2026",
+    "https://prachub.com/interview-experiences/tredence-ai-engineer-interview-with-rag-and-a-live-prompting-exercise-29915"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "AI-063",
+   "ref": "aieng#r-defend",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "Your resume names a RAG pipeline. How did you design it?",
+   "src": [
+    "PracHub, AI engineer, 2026",
+    "https://prachub.com/interview-experiences/infosys-ai-engineer-interview-on-a-past-rag-project-8084"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "AI-064",
+   "ref": "aieng#b-transformer",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "Write self-attention in code from scratch.",
+   "src": [
+    "PracHub, AI engineer, 2026",
+    "https://prachub.com/interview-experiences/infosys-ai-engineer-interview-on-a-past-rag-project-8084"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "AI-065",
+   "ref": "aieng#d-cost",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "How do you keep answers fast and the safety checks working when many people use it?",
+   "src": [
+    "PracHub, AI engineer, 2026",
+    "https://prachub.com/interview-experiences/infosys-ai-engineer-interview-on-a-past-rag-project-8084"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "AI-066",
+   "ref": "aieng#a-frame",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "Why did you choose LangGraph over a simple chain or ReAct?",
+   "src": [
+    "PracHub, AI engineer, 2026",
+    "https://prachub.com/interview-experiences/infosys-ai-engineer-interview-with-an-agentic-logistics-project-and-hybrid-retrieval-39145"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "AI-067",
+   "ref": "aieng#r-defend",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "Why hybrid search, and what failed when you used vectors only?",
+   "src": [
+    "PracHub, AI engineer, 2026",
+    "https://prachub.com/interview-experiences/infosys-ai-engineer-interview-with-an-agentic-logistics-project-and-hybrid-retrieval-39145"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "AI-068",
+   "ref": "aieng#r-defend",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "How do you know that retrieval is good, and what does recall at k mean?",
+   "src": [
+    "PracHub, AI engineer, 2026",
+    "https://prachub.com/interview-experiences/infosys-ai-engineer-interview-with-an-agentic-logistics-project-and-hybrid-retrieval-39145"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "AI-069",
+   "ref": "aieng#r-fresh",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "What if the model's prediction and the documents you found contradict each other?",
+   "src": [
+    "PracHub, AI engineer, 2026",
+    "https://prachub.com/interview-experiences/infosys-ai-engineer-interview-with-an-agentic-logistics-project-and-hybrid-retrieval-39145"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "AI-070",
+   "ref": "aieng#r-fresh",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "How do you handle made-up answers and documents that are out of date?",
+   "src": [
+    "PracHub, AI engineer, 2026",
+    "https://prachub.com/interview-experiences/infosys-ai-engineer-interview-with-an-agentic-logistics-project-and-hybrid-retrieval-39145"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "AI-071",
+   "ref": "aieng#a-fail",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "A tool call fails or never returns. What does your agent do?",
+   "src": [
+    "PracHub, AI engineer, 2026",
+    "https://prachub.com/interview-experiences/infosys-ai-engineer-interview-with-an-agentic-logistics-project-and-hybrid-retrieval-39145"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "AI-072",
+   "ref": "aieng#r-defend",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "Why does chunking matter in RAG, and why use a vector database?",
+   "src": [
+    "Glassdoor, ML engineer, 2025",
+    "https://static.glassdoor.es/Interview/ml-engineer-interview-questions-SRCH_KO0,11_IP113.htm"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "AI-073",
+   "ref": "aieng#b-sampling",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "How does temperature change the output of an LLM?",
+   "src": [
+    "Glassdoor, generative AI engineer, 2025",
+    "https://www.glassdoor.co.in/Interview/Tridiagonal-Solutions-Interview-E918354-RVW99910375.htm"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "AI-075",
+   "ref": "aieng#b-transformer",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "What makes a transformer different from an RNN or an LSTM?",
+   "src": [
+    "Glassdoor, ML engineer, 2024",
+    "https://static.glassdoor.de/Interview/ml-engineer-interview-questions-SRCH_KO0,11_IP215.htm"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "AI-077",
+   "ref": "design#rag",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "Design a simple RAG system, then scale it.",
+   "src": [
+    "LeetCode Discuss, senior AI engineer, 2026",
+    "https://leetcode.com/discuss/post/7704844/senior-ai-engineer-teradata-by-anonymous-a79y/"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "AI-078",
+   "ref": "design#rag",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "Design a RAG system and explain the LLM ideas behind it.",
+   "src": [
+    "Glassdoor, AI engineer, 2026",
+    "https://www.glassdoor.co.uk/Interview/Teradata-Interview-E14638-RVW104152294.htm"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "AI-079",
+   "ref": "design#rag",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "How would you design and deploy an AI system with RAG?",
+   "src": [
+    "LeetCode Discuss, cloud AI engineer, 2026",
+    "https://leetcode.com/discuss/post/8559932/teradata-cloud-ai-engineer-interview-exp-ic79/"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "AI-080",
+   "ref": "aieng#d-monitor",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "How do you evaluate and observe RAG and agents once they run in production?",
+   "src": [
+    "LeetCode Discuss, senior AI engineer, 2026",
+    "https://leetcode.com/discuss/post/7876633/epam-systems-senior-ai-engineer-intervie-4l0h/"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "AI-082",
+   "ref": "design#rag",
+   "jobs": [
+    "data-sci",
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "Design a question-answering system over internal company documents, and say how you would evaluate it.",
+   "src": [
+    "PracHub question list, data scientist, 2026",
+    "https://prachub.com/interview-questions/design-and-evaluate-a-rag-system"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "AI-083",
+   "ref": "aieng#e-halluc",
+   "jobs": [
+    "swe"
+   ],
+   "kind": "recruiter",
+   "words": "How would you reduce hallucinations in a system built on an LLM?",
+   "src": [
+    "PracHub question list, software engineer, 2025",
+    "https://prachub.com/interview-questions/how-would-you-prevent-hallucinations-in-an-llm-based-system"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "AI-084",
+   "ref": "design#rag",
+   "jobs": [
+    "swe"
+   ],
+   "kind": "tech",
+   "words": "Design a system that finds documents and lets an LLM answer from them.",
+   "src": [
+    "PracHub question list, software engineer, 2026",
+    "https://prachub.com/interview-questions/design-a-rag-question-answering-system"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "AI-085",
+   "ref": "aieng#b-transformer",
+   "jobs": [
+    "swe"
+   ],
+   "kind": "tech",
+   "words": "Implement your own attention mechanism and work out its cost.",
+   "src": [
+    "PracHub question list, software engineer, 2025",
+    "https://prachub.com/topic/machine-learning-interview/llm?page=2"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "AI-086",
+   "ref": "aieng#b-transformer",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "Write self-attention in code, say what it costs, and name cheaper variants.",
+   "src": [
+    "PracHub question list, machine learning engineer, 2026",
+    "https://prachub.com/topic/machine-learning-interview/llm?page=2"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "AI-087",
+   "ref": "aieng#b-sampling",
+   "jobs": [
+    "swe"
+   ],
+   "kind": "tech",
+   "words": "Write decoding with greedy search and with beam search.",
+   "src": [
+    "PracHub question list, software engineer, 2025",
+    "https://prachub.com/topic/machine-learning-interview/llm?page=2"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "AI-088",
+   "ref": "aieng#b-kv",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "Fix four bugs in a small transformer, then add a KV cache.",
+   "src": [
+    "PracHub question list, machine learning engineer, 2026",
+    "https://prachub.com/topic/machine-learning-interview/llm?page=2"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "AI-089",
+   "ref": "aieng#d-gpu",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "Design a system that groups live requests into batches for one GPU while users wait.",
+   "src": [
+    "aced.io guide, AI engineer, 2026",
+    "https://www.aced.io/blog/ai-engineer-interview-questions"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "AI-090",
+   "ref": "aieng#d-gpu",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "Design an API that samples from a language model in efficient batches.",
+   "src": [
+    "aced.io guide, AI engineer, 2026",
+    "https://www.aced.io/blog/ai-engineer-interview-questions"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "AI-091",
+   "ref": "aieng#a-design",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "Design a claims agent that searches documents and keeps the token cost low.",
+   "src": [
+    "aced.io guide, AI engineer, 2026",
+    "https://www.aced.io/blog/ai-engineer-interview-questions"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "AI-092",
+   "ref": "aieng#r-explain",
+   "jobs": [
+    "swe",
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "Explain how RAG works.",
+   "src": [
+    "aced.io guide, software engineer, 2026",
+    "https://www.aced.io/blog/ai-engineer-interview-questions"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "AI-093",
+   "ref": "aieng#r-debug",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "A model sounds sure but is wrong, and mistakes are dangerous. Find the cause and fix it.",
+   "src": [
+    "aced.io guide, ML engineer, 2026",
+    "https://www.aced.io/blog/ai-engineer-interview-questions"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "AI-094",
+   "ref": "aieng#b-choose",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "Write a strategy for a company that sells fine-tuning of its models.",
+   "src": [
+    "aced.io guide, AI engineer, 2026",
+    "https://www.aced.io/blog/ai-engineer-interview-questions"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "AI-095",
+   "ref": "aieng#a-secure",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "How do you make generative AI safe in a product for consumers?",
+   "src": [
+    "aced.io guide, AI engineer, 2026",
+    "https://www.aced.io/blog/ai-engineer-interview-questions"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "AI-096",
+   "ref": "aieng#d-stream",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "Design a playground where people try prompts on different models.",
+   "src": [
+    "aced.io guide, AI engineer, 2026",
+    "https://www.aced.io/blog/ai-engineer-interview-questions"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "AI-097",
+   "ref": "dataeng#docs",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "Design a pipeline that loads and indexes many kinds of documents for an LLM.",
+   "src": [
+    "aced.io guide, AI engineer, 2026",
+    "https://www.aced.io/blog/ai-engineer-interview-questions"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "AI-098",
+   "ref": "aieng#a-design",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "Design an agent that handles customer support for a streaming service.",
+   "src": [
+    "aced.io guide, AI engineer, 2026",
+    "https://www.aced.io/blog/ai-engineer-interview-questions"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "AI-099",
+   "ref": "aieng#a-design",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "Design an AI system that works inside another company's data and workflows.",
+   "src": [
+    "aced.io guide, AI engineer, 2026",
+    "https://www.aced.io/blog/ai-engineer-interview-questions"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "AI-100",
+   "ref": "se#manager",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "Describe an agent system that you built from end to end.",
+   "src": [
+    "aced.io guide, AI engineer, 2026",
+    "https://www.aced.io/blog/ai-engineer-interview-questions"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "AI-101",
+   "ref": "aieng#d-docs",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "Users of an AI chat app send large files and images. Design the upload.",
+   "src": [
+    "aced.io guide, AI engineer, 2026",
+    "https://www.aced.io/blog/ai-engineer-interview-questions"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "AI-102",
+   "ref": "coding#api",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "Fix this Python code and add async retries with backoff and timeouts.",
+   "src": [
+    "aced.io guide, AI engineer, 2026",
+    "https://www.aced.io/blog/ai-engineer-interview-questions"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "AI-103",
+   "ref": "aieng#ps-metrics",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "How do you decide whether an AI feature is a success?",
+   "src": [
+    "aced.io guide, AI engineer, 2026",
+    "https://www.aced.io/blog/ai-engineer-interview-questions"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "AI-104",
+   "ref": "aieng#ps-metrics",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "Which generative AI skills will matter most in the next year?",
+   "src": [
+    "aced.io guide, AI engineer, 2026",
+    "https://www.aced.io/blog/ai-engineer-interview-questions"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "AI-105",
+   "ref": "aieng#b-choose",
+   "jobs": [
+    "pm",
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "When would you use RAG, fine-tuning or only a prompt?",
+   "src": [
+    "aced.io guide, AI product manager, 2026",
+    "https://www.aced.io/blog/ai-product-manager-interview-questions"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "AI-106",
+   "ref": "aieng#b-choose",
+   "jobs": [
+    "pm",
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "What is your honest opinion: RAG or fine-tuning?",
+   "src": [
+    "aced.io guide, AI product manager, 2026",
+    "https://www.aced.io/blog/ai-product-manager-interview-questions"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "AI-107",
+   "ref": "aieng#r-debug",
+   "jobs": [
+    "pm",
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "Users say our assistant sounds sure but is wrong. What do you do?",
+   "src": [
+    "aced.io guide, AI product manager, 2026",
+    "https://www.aced.io/blog/ai-product-manager-interview-questions"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "AI-108",
+   "ref": "aieng#b-sampling",
+   "jobs": [
+    "pm",
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "The answers of the model are dull. How do you make it more creative?",
+   "src": [
+    "aced.io guide, AI product manager, 2026",
+    "https://www.aced.io/blog/ai-product-manager-interview-questions"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "AI-109",
+   "ref": "aieng#b-choose",
+   "jobs": [
+    "pm",
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "How did you prove that a model was good, and would you fine-tune or add synthetic data?",
+   "src": [
+    "aced.io guide, AI product manager, 2026",
+    "https://www.aced.io/blog/ai-product-manager-interview-questions"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "AI-110",
+   "ref": "aieng#ps-metrics",
+   "jobs": [
+    "pm",
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "How do you show that an LLM project is worth its cost and the model is good?",
+   "src": [
+    "aced.io guide, AI product manager, 2026",
+    "https://www.aced.io/blog/ai-product-manager-interview-questions"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "AI-111",
+   "ref": "aieng#ps-govern",
+   "jobs": [
+    "pm",
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "How would you design an AI tool that screens resumes?",
+   "src": [
+    "aced.io guide, AI product manager, 2026",
+    "https://www.aced.io/blog/ai-product-manager-interview-questions"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "AI-112",
+   "ref": "aieng#ps-metrics",
+   "jobs": [
+    "pm",
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "Our AI tutor often gets called useless. What would you do?",
+   "src": [
+    "aced.io guide, AI product manager, 2026",
+    "https://www.aced.io/blog/ai-product-manager-interview-questions"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "AI-113",
+   "ref": "aieng#ps-govern",
+   "jobs": [
+    "pm",
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "How do you balance speed and safety, and when would you delay a launch?",
+   "src": [
+    "aced.io guide, AI product manager, 2026",
+    "https://www.aced.io/blog/ai-product-manager-interview-questions"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "AI-114",
+   "ref": "coding#service",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "Turn this endpoint into one that streams its answer.",
+   "src": [
+    "Elicit blog, AI engineer, 2024",
+    "https://elicit.com/blog/how-to-hire-ai-engineers"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "AI-115",
+   "ref": "coding#api",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "Write code that sends many LLM API calls in batches.",
+   "src": [
+    "PromptLayer blog, AI engineer, 2025",
+    "https://blog.promptlayer.com/the-agentic-system-design-interview-how-to-evaluate-ai-engineers/"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "AI-116",
+   "ref": "aieng#a-loop",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "Take-home: build an agent with several steps, and show how you evaluate it.",
+   "src": [
+    "PromptLayer blog, AI engineer, 2025",
+    "https://blog.promptlayer.com/the-agentic-system-design-interview-how-to-evaluate-ai-engineers/"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "AI-117",
+   "ref": "aieng#a-design",
+   "jobs": [
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "Draw an agent: its steps, a prompt for each one, and what happens on errors.",
+   "src": [
+    "PromptLayer blog, AI engineer, 2025",
+    "https://blog.promptlayer.com/the-agentic-system-design-interview-how-to-evaluate-ai-engineers/"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "AI-118",
+   "ref": "coding#airound",
+   "jobs": [
+    "swe",
+    "ai-eng"
+   ],
+   "kind": "tech",
+   "words": "Solve an open problem with AI tools, and find the mistakes in the code they write.",
+   "src": [
+    "Canva engineering blog, engineer, 2025",
+    "https://canva.dev/blog/engineering/yes-you-can-use-ai-in-our-interviews"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "AI-119",
+   "ref": "oa#worktask",
+   "jobs": [
+    "swe"
+   ],
+   "kind": "tech",
+   "words": "Do a finance task at home with an AI assistant, and show how you checked its output.",
+   "src": [
+    "AngelList blog, engineer, 2026",
+    "https://blog.angellist.com/the-interview-that-ships-to-production"
+   ],
+   "year": 2026
+  }
+ ],
+ "refs": {
+  "coding#classes": {
+   "ask": "Design a small bank: create accounts, deposit, transfer, and later report the top spenders.",
+   "also": [
+    "Write a small bank with two classes. The requirements will change as you go.",
+    "Build a rules engine for expenses that is easy to extend.",
+    "Write a child class that reports the most frequent items."
+   ]
+  },
+  "coding#apibuild": {
+   "ask": "Add a refund endpoint to an existing app. How do you keep it safe?",
+   "also": [
+    "Add payments to this backend from the provider's docs.",
+    "Read the docs of an API you have not seen, then call it.",
+    "Add new fields to this API and make the page accept them."
+   ]
+  },
+  "coding#debugrepo": {
+   "ask": "You get a small repo with five tests, and four fail. How do you work?",
+   "also": [
+    "This program has several hidden bugs. Find and fix as many as you can.",
+    "Fix the bug, then add a feature and a test for it.",
+    "Customers can see each other's data. Find the bug."
+   ]
+  },
+  "coding#stages": {
+   "ask": "Build an in-memory key-value store in levels. Each level adds a requirement.",
+   "also": [
+    "Write a store that keeps files in memory while we pair on it."
+   ]
+  },
+  "coding#ratelimit": {
+   "ask": "Write a rate limiter that allows each user at most 2 requests in any 10 seconds.",
+   "also": [
+    "Write a rate limiter for an API from scratch."
+   ]
+  },
+  "coding#cue": {
+   "ask": "You get a problem that you have never seen. Talk me through your first minutes.",
+   "also": []
+  },
+  "oa#codesignal": {
+   "ask": "Your CodeSignal test has four tasks and time is running out. What do you do?",
+   "also": []
+  },
+  "coding#airound": {
+   "ask": "Fix a bug and add a feature in an unfamiliar repo, with an AI assistant allowed.",
+   "also": [
+    "Solve this task with an AI assistant. We grade how you prompt and check.",
+    "Add a feature with an AI tool, then defend each change.",
+    "Find the mistakes in code that an AI tool wrote."
+   ]
+  },
+  "coding#review": {
+   "ask": "A teammate asks you to review a function. What do you check first, and how do you say it?",
+   "also": [
+    "Here is a 40-line function a teammate wrote. Review it.",
+    "Review this solution, then refactor it.",
+    "Read this codebase and explain how its parts work together."
+   ]
+  },
+  "aieng#b-embed": {
+   "ask": "What is an embedding, and how would you use embeddings to match receipts to card transactions?",
+   "also": [
+    "Write a nearest neighbor search with matrix operations."
+   ]
+  },
+  "coding#service": {
+   "ask": "Build a small service that takes a slow job, returns an id, and reports its status.",
+   "also": [
+    "Build a service that turns text into video in the background.",
+    "Build two endpoints: one creates a workflow, the other runs it.",
+    "Tasks keep coming in. Build a service that gives them to workers.",
+    "Make this endpoint stream, and stop the work when the user closes the tab.",
+    "Turn this endpoint into one that streams its answer.",
+    "How do you cancel work that still runs after the user left?"
+   ]
+  },
+  "psk-aicode": {
+   "ask": "How do you use AI coding tools in your work?",
+   "also": [
+    "Tell me about something you built with an AI tool. How did you check its work?"
+   ]
+  },
+  "coding#backtrack": {
+   "ask": "Return every way to split a string into pieces that are all palindromes.",
+   "also": [
+    "Solve this problem with a recursive function."
+   ]
+  },
+  "coding#intervals": {
+   "ask": "Given meetings as start and end times, how many rooms do you need?",
+   "also": [
+    "Merge the overlapping intervals in a list.",
+    "Record when each courier works, and work out the cost of a delivery."
+   ]
+  },
+  "coding#api": {
+   "ask": "Fetch every page from an API, and make your code survive rate limits and timeouts.",
+   "also": [
+    "Write a crawler that follows each response to the next URL and handles errors.",
+    "Fix this code and add retries with backoff and timeouts.",
+    "Call an API from Python and load its JSON."
+   ]
+  },
+  "coding#reconcile": {
+   "ask": "Our payments table and the processor's report both contain duplicate rows. Reconcile them by transaction.",
+   "also": [
+    "Write code that matches receipts to card transactions."
+   ]
+  },
+  "coding#tree": {
+   "ask": "Return the maximum depth of a binary tree.",
+   "also": [
+    "Solve a problem on a binary tree in Python."
+   ]
+  },
+  "coding#hashmap": {
+   "ask": "Find the two numbers in a list that add up to a target.",
+   "also": [
+    "This code is slow. Make it faster with dictionaries and sets.",
+    "Check that the checkouts and returns of each book alternate.",
+    "Suggest accounts that the people a user follows already follow."
+   ]
+  },
+  "aieng#r-defend": {
+   "ask": "Walk me through the RAG pipeline you would build, and defend each choice.",
+   "also": [
+    "Why hybrid search, and what failed with vectors only?",
+    "Why does chunking matter, and why use a vector database?",
+    "Write your own chunking, and return the three best documents for each prompt."
+   ]
+  },
+  "oa#worktask": {
+   "ask": "You get a take-home with 48 hours. How do you plan it?",
+   "also": [
+    "The take-home allows AI tools. Write the README section on how you used them.",
+    "Build a project at home within a week. How did you check the AI's output?"
+   ]
+  },
+  "coding#greedy": {
+   "ask": "Friends paid for each other on a trip. Produce a list of transfers that settles everyone.",
+   "also": [
+    "Settle the debts in a group with the fewest transfers.",
+    "Every account must hold $100 in the end. Which transfers do you make?"
+   ]
+  },
+  "coding#heap": {
+   "ask": "Items have a category and a rating. Return the top 2 ids in each category.",
+   "also": [
+    "Order tasks so that the same task waits for a cooldown."
+   ]
+  },
+  "coding#etl": {
+   "ask": "Load one day of JSON Lines events: flatten them, remove duplicates, and make a rerun safe.",
+   "also": [
+    "Flatten a nested JSON column and write clean files by date, with unit tests.",
+    "Load a day of chat logs into a warehouse, with checks and no duplicates."
+   ]
+  },
+  "coding#bigfile": {
+   "ask": "Total the amount per user in a 50 GB CSV with only 8 GB of memory.",
+   "also": [
+    "Write the Unix tail command without reading the whole file.",
+    "Clean a million documents in one pass with little memory."
+   ]
+  },
+  "coding#pandas": {
+   "ask": "Get revenue by segment and month in pandas. How do you know the join is right?",
+   "also": [
+    "In pandas or PySpark, which of two job groups has more experience on average?"
+   ]
+  },
+  "coding#plain": {
+   "ask": "From a list of orders, return the two products with the most units, without pandas.",
+   "also": [
+    "Fill in the blanks in Python code with loops and dictionaries.",
+    "Sum the three highest category maximums, and break ties by name."
+   ]
+  },
+  "coding#window": {
+   "ask": "Return the largest sum of any k numbers in a row. The numbers can be negative.",
+   "also": [
+    "Find the largest sum of k numbers in a row."
+   ]
+  },
+  "coding#aitasks": {
+   "ask": "Build a task manager where tasks depend on each other, with AI tools allowed.",
+   "also": [
+    "Move a robot over a grid with obstacles. More robots come later.",
+    "Match and merge records of the same person from several sources.",
+    "Build a log search that returns matching lines in order."
+   ]
+  },
+  "coding#lru": {
+   "ask": "Implement an LRU cache with get and put in O(1) time.",
+   "also": [
+    "Build an LRU cache, then make its entries expire.",
+    "Build an LRU cache whose storage is easy to swap."
+   ]
+  },
+  "coding#bfs": {
+   "ask": "Find the fewest steps through a grid with walls, from the start to the goal.",
+   "also": [
+    "What is the shortest way out of a maze whose doors need keys?",
+    "Count the connected components in a graph.",
+    "Give an order of courses that respects every prerequisite."
+   ]
+  },
+  "coding#twoptr": {
+   "ask": "Pick two vertical lines that hold the most water between them.",
+   "also": []
+  },
+  "bi#live": {
+   "ask": "How do you work through a live SQL question?",
+   "also": [
+    "Clean and reshape this data live, in SQL or Python."
+   ]
+  },
+  "design#guardrails": {
+   "ask": "How do you make sure that the AI does nothing stupid?",
+   "also": []
+  },
+  "design#idempotency": {
+   "ask": "What does it mean that an operation is safe to repeat, and why does it matter?",
+   "also": []
+  },
+  "aieng#r-explain": {
+   "ask": "Explain RAG to me as if I were a new engineer on the team.",
+   "also": [
+    "What is retrieval-augmented generation?",
+    "Explain RAG from loading the documents to the final answer.",
+    "How does a RAG system store and find documents?"
+   ]
+  },
+  "aieng#a-fail": {
+   "ask": "How do you stop an agent from looping forever, and what happens when a tool call times out?",
+   "also": [
+    "Your agent keeps looping. How do you make it stop?",
+    "How do you debug several agents that nobody checks?"
+   ]
+  },
+  "aieng#a-secure": {
+   "ask": "How do you keep personal data away from an outside model, and stop prompt injection?",
+   "also": [
+    "How do you make generative AI safe in a consumer product?"
+   ]
+  },
+  "incident#adv-trade": {
+   "ask": "Tell me about a technical decision where you gave something up. How did you explain it?",
+   "also": [
+    "Explain to people without a technical background why you chose a faster or a more accurate model."
+   ]
+  },
+  "aieng#a-loop": {
+   "ask": "Build a small support agent without a framework. Walk me through your tool loop.",
+   "also": [
+    "Build an agent with several steps, and show how you evaluate it.",
+    "Build a chat app that books an appointment from a normal sentence."
+   ]
+  },
+  "aieng#d-monitor": {
+   "ask": "Your support agent has launched. What would you put on its dashboard?",
+   "also": [
+    "How do you evaluate and observe agents once they run in production?",
+    "Which metrics and dashboards does your agent need?"
+   ]
+  },
+  "aieng#d-store": {
+   "ask": "Write a function that keeps a chatbot's history under a token budget.",
+   "also": [
+    "Write code that shortens a chatbot's long conversation history."
+   ]
+  },
+  "aieng#a-state": {
+   "ask": "Your agent runs for many steps. Where do you keep its memory and state?",
+   "also": [
+    "Design a system that chains LLM tool calls. Where do you store its data?"
+   ]
+  },
+  "design#aieval": {
+   "ask": "How would you know whether your AI assistant actually works?",
+   "also": [
+    "Design a pipeline that evaluates an AI system.",
+    "Which language models do you trust, and how do you evaluate one?",
+    "Which benchmarks have you used?"
+   ]
+  },
+  "aieng#d-stream": {
+   "ask": "Design a chatbot that streams its answers and switches models at the token rate limit.",
+   "also": [
+    "Design an AI feature that streams answers to very many users.",
+    "Design a playground where people try prompts on different models."
+   ]
+  },
+  "design#productize": {
+   "ask": "How would this work for the next ten customers?",
+   "also": [
+    "How do you roll out your product? What do customers share, and what is custom?"
+   ]
+  },
+  "design#rag": {
+   "ask": "Design a question-answering assistant over a company's internal documents. Start simple, then scale it.",
+   "also": [
+    "Design a RAG system and explain the ideas behind it.",
+    "Design a system that finds documents and lets an LLM answer from them.",
+    "How would you design and deploy an AI system with RAG?"
+   ]
+  },
+  "aieng#a-define": {
+   "ask": "What does \"agentic\" mean, and when would you not build an agent?",
+   "also": [
+    "Explain the main ideas behind AI agents."
+   ]
+  },
+  "aieng#a-design": {
+   "ask": "Design an agent that helps process insurance claims.",
+   "also": [
+    "Design an AI agent from end to end.",
+    "Draw an agent: its steps, a prompt for each one, and what happens on errors.",
+    "How would you build an agent that helps a hospital?",
+    "Design an AI agent that handles requests from our customers.",
+    "Design an agent that handles customer support for a streaming service.",
+    "Design an AI system that works inside another company's data and workflows."
+   ]
+  },
+  "aieng#b-transformer": {
+   "ask": "What is a transformer, and why did it replace RNNs and LSTMs?",
+   "also": [
+    "Explain attention, with the math.",
+    "Write self-attention in code from scratch, and give its cost.",
+    "What makes a transformer different from an RNN or an LSTM?"
+   ]
+  },
+  "se#takehome": {
+   "ask": "Present your take-home in three minutes.",
+   "also": [
+    "Analyze a data set at home, build a small prototype, and present your advice."
+   ]
+  },
+  "aieng#d-recsys": {
+   "ask": "Design a scalable recommendation system that uses AI, for an online store with 5 million products.",
+   "also": [
+    "Design a recommendation system that uses AI and can scale."
+   ]
+  },
+  "aieng#a-frame": {
+   "ask": "Why LangGraph instead of a plain loop, and where does MCP fit?",
+   "also": [
+    "What is the difference between LlamaIndex and LangGraph?",
+    "What is the Model Context Protocol, and what is it for?",
+    "How does MCP compare with ordinary tool calls?"
+   ]
+  },
+  "aieng#e-halluc": {
+   "ask": "Why do LLMs hallucinate, and what would you do to reduce it in a product?",
+   "also": [
+    "How would you check whether an answer from an LLM is correct?",
+    "How would you reduce hallucinations in an LLM system?"
+   ]
+  },
+  "aieng#b-lab": {
+   "ask": "Have you heard of GRPO, or DPO? How do they relate to RLHF?",
+   "also": [
+    "Explain how LoRA works, starting from a weight matrix.",
+    "Why does quantization make a model cheaper to run?",
+    "What are rotary position embeddings?"
+   ]
+  },
+  "analytics#ab-design": {
+   "ask": "Walk me through how you would design an A/B test for a progress bar in our onboarding flow.",
+   "also": [
+    "How would you run an A/B test?"
+   ]
+  },
+  "se#manager": {
+   "ask": "Walk me through a project that you led.",
+   "also": [
+    "Walk me through your past projects.",
+    "Why did you choose that approach, and what would you change now?",
+    "What went wrong in that project?",
+    "Tell me about a system you built.",
+    "Tell me about an AI system you built, from the data to the users.",
+    "Describe an agent system that you built from end to end."
+   ]
+  },
+  "aieng#ps-metrics": {
+   "ask": "Users call your AI feature useless. How do you find out why and fix it?",
+   "also": [
+    "How do you decide whether an AI feature is a success?",
+    "How do you show that an LLM project is worth its cost?",
+    "What is your vision for AI?"
+   ]
+  },
+  "aieng#ps-nollm": {
+   "ask": "Your text-to-SQL feature uses an LLM. Couldn't simple if-else rules have mapped the requests to an API call?",
+   "also": [
+    "Why were simple rules not enough for your text-to-SQL project?"
+   ]
+  },
+  "aieng#ps-prompt": {
+   "ask": "Write a prompt, live, for a model that sorts customer emails. Talk me through it.",
+   "also": [
+    "Write the full prompt for a complex task, while I watch."
+   ]
+  },
+  "aieng#b-kv": {
+   "ask": "What is a KV cache, and why does it make generation faster?",
+   "also": [
+    "What is speculative decoding?",
+    "Fix the bugs in a small transformer, then add a KV cache."
+   ]
+  },
+  "aieng#d-cost": {
+   "ask": "How do you make an assistant faster and cheaper without losing the safety checks?",
+   "also": [
+    "How do you keep answers fast when many people use it?"
+   ]
+  },
+  "aieng#r-fresh": {
+   "ask": "Your assistant answered from an old policy that was replaced. What do you change?",
+   "also": [
+    "What if a model's prediction and the documents contradict each other?",
+    "How do you handle made-up answers and documents that are out of date?"
+   ]
+  },
+  "aieng#b-sampling": {
+   "ask": "How does temperature affect a model's output, and how would you set it?",
+   "also": [
+    "The answers of the model are dull. How do you make it more creative?",
+    "Write decoding with greedy search and with beam search."
+   ]
+  },
+  "aieng#r-debug": {
+   "ask": "Users say the assistant gives confident but wrong answers. How do you find the cause?",
+   "also": [
+    "Our assistant sounds sure but is wrong. How do you fix it?"
+   ]
+  },
+  "aieng#b-choose": {
+   "ask": "When would you use RAG, fine-tuning or just prompting?",
+   "also": [
+    "What is your honest opinion: RAG or fine-tuning?",
+    "Would you fine-tune, or use synthetic data?",
+    "Write a strategy for a company that sells fine-tuning."
+   ]
+  },
+  "dataeng#docs": {
+   "ask": "Design a pipeline that processes documents end to end.",
+   "also": [
+    "Design a pipeline that loads and indexes many kinds of documents for an LLM."
+   ]
+  },
+  "aieng#d-docs": {
+   "ask": "Design the upload path for an AI chat app where users attach 200-page PDFs and images.",
+   "also": [
+    "Users of an AI chat app send large files and images. Design the upload."
+   ]
+  },
+  "aieng#ps-govern": {
+   "ask": "An executive wants to launch an AI resume screener next week. How do you handle the risk?",
+   "also": [
+    "How do you balance speed and safety, and when would you delay a launch?",
+    "Design an AI tool that screens resumes."
+   ]
+  },
+  "bi#messy": {
+   "ask": "You get a messy data file. How do you clean it, step by step?",
+   "also": [
+    "Clean a messy table with pandas: types, dates, text and missing values."
+   ]
+  },
+  "design#livetext": {
+   "ask": "Change a speech-to-text program so that it works while people talk.",
+   "also": [
+    "Turn a batch transcription into a live one.",
+    "How do you handle several speakers at once?"
+   ]
+  }
+ },
+ "missing": [],
+ "dupes": [
+  {
+   "refs": [
+    "design#rag",
+    "design#rag"
+   ],
+   "why": "Both design an assistant that answers questions from a company's documents: load, index, search with permissions, answer with sources, test."
+  },
+  {
+   "refs": [
+    "design#rag",
+    "design#rag"
+   ],
+   "why": "The design round in se#design uses the same case: an assistant over internal documents."
+  },
+  {
+   "refs": [
+    "aieng#a-design",
+    "aieng#a-design"
+   ],
+   "why": "Both design one agent with a few tools, limits in code, saved state and a person who approves. Only the example differs: claims or deliveries."
+  },
+  {
+   "refs": [
+    "design#aieval",
+    "design#aieval"
+   ],
+   "why": "Both answer \"how do you know that the AI works\" with 20 to 60 real cases, clear pass rules, code checks first, and a rerun after every change."
+  },
+  {
+   "refs": [
+    "design#aieval",
+    "design#aieval"
+   ],
+   "why": "Both build a small set of real cases with the customer, agree on the bar, and rerun it after every change."
+  },
+  {
+   "refs": [
+    "design#aieval",
+    "design#aieval"
+   ],
+   "why": "Both show a customer that an AI assistant works, with 20 to 50 real cases and a few clear numbers."
+  },
+  {
+   "refs": [
+    "aieng#d-cost",
+    "aieng#d-cost"
+   ],
+   "why": "Both make an AI feature cheaper and faster: caching, a smaller model for easy cases, batches, and a test set after each step."
+  },
+  {
+   "refs": [
+    "aieng#a-frame",
+    "aieng#a-frame"
+   ],
+   "why": "Both answer when to use LangGraph, LangChain or LlamaIndex, and when a plain loop is enough."
+  },
+  {
+   "refs": [
+    "psk-aicode",
+    "coding#airound"
+   ],
+   "why": "Both answer \"how do you work with AI tools when you code, and how do you check the result\"."
+  },
+  {
+   "refs": [
+    "ai-rnd",
+    "psk-aicode"
+   ],
+   "why": "The main question of ai-rnd is the same: how you use AI tools when you code, and how you check what they write."
+  },
+  {
+   "refs": [
+    "se#manager",
+    "se#manager"
+   ],
+   "why": "Both tell one own project: the need, one choice, what broke, one number, and what you would change."
+  },
+  {
+   "refs": [
+    "se#manager",
+    "se#manager"
+   ],
+   "why": "Both answer \"walk me through a project\" with a problem, a decision, a result and a lesson."
+  },
+  {
+   "refs": [
+    "bi#takehome",
+    "se#takehome"
+   ],
+   "why": "Both present a take-home: the question, the number, the main choice, what is missing."
+  },
+  {
+   "refs": [
+    "bi#takehome",
+    "bi#takehome"
+   ],
+   "why": "Both walk through a take-home analysis: the answer first, the checks, the rows that were removed, the limits."
+  },
+  {
+   "refs": [
+    "coding#cue",
+    "coding#cue"
+   ],
+   "why": "Both answer how you start on a coding task that you have never seen."
+  },
+  {
+   "refs": [
+    "oa#disclose",
+    "oa#worktask"
+   ],
+   "why": "Both explain how to say which parts of a take-home an AI tool wrote, and how you checked them."
+  }
+ ]
 }

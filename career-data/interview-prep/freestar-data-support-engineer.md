@@ -9,7 +9,7 @@
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech
 **Evidence strength:** Weak: Freestar publishes no interview steps; 4 Glassdoor reports read as search summaries, none for a data role; the posting is very specific about the skills, and the technical points come from Prebid, Google and Airflow documentation. Mandarin sources searched 2026-12-23, none found.
 **Process in one line:** HR screen, written assignment and final interview, 3 steps over about 4 weeks [candidate reports only, one marketing report, March 2025]; for this job also the Culture Index Survey the form asks about, and most likely a SQL or technical round [inferred from JD].
-**Study first:** [When two numbers disagree](../../site/subject.html?id=reconcile), [SQL](../../site/subject.html?id=sql), [Warehouses: speed and cost](../../site/subject.html?id=warehouse)
+**Study first:** [When two numbers disagree](../../site/subject.html?id=reconcile), [SQL](../../site/subject.html?id=sql), [Warehouses and Snowflake: speed, cost and sharing](../../site/subject.html?id=warehouse)
 **Biggest risk:** Airflow, finance reconciliation and ad tech are new on paper (report 045), and no source says how SQL is tested, so prepare for a live SQL exercise.
 
 ## The 15-minute version (More important)
@@ -104,20 +104,19 @@ Study sheet for the job family: [Support engineer at a software company](../../s
 In order of importance:
 - More important: [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile`: the heart of the job.
 - More important: [SQL](../../site/subject.html?id=sql) `sql` and [SQL follow-ups: broken queries, speed and self joins](../../site/subject.html?id=sql-more) `sql-more`: window functions, deduplication, join grain and fan-out.
-- More important: [Warehouses: speed and cost](../../site/subject.html?id=warehouse) `warehouse`: BigQuery partitions and bytes scanned.
+- More important: [Warehouses and Snowflake: speed, cost and sharing](../../site/subject.html?id=warehouse) `warehouse`: BigQuery partitions and bytes scanned.
 - More important: [Data pipelines: load, schedule, repair](../../site/subject.html?id=pipes) `pipes`: Airflow runs, late rows and backfills.
-- More important: [Data quality](../../site/subject.html?id=quality) `quality`: validating data before stakeholders find problems.
+- More important: [Data quality and event tracking](../../site/subject.html?id=quality) `quality`: validating data before stakeholders find problems.
 - More important: [How to search for a fault, out loud](../../site/subject.html?id=method) `method`: root cause investigation.
 - More important: [Read and repair code you did not write](../../site/subject.html?id=code-read) `code-read` and [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`: reading DAG code and Python scripts.
-- More important: [Written answers and ticket exercises](../../site/subject.html?id=writing) `writing` and [Explain it in plain words](../../site/subject.html?id=explain) `explain`: root cause write-ups for non-technical readers.
+- More important: [Write to a customer: first reply, updates, handover](../../site/subject.html?id=reply) `reply` and [Explain it in plain words, and train a customer](../../site/subject.html?id=explain) `explain`: root cause write-ups for non-technical readers.
 - More important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: Claude Code with checked output is required.
-- More important: [Data modeling](../../site/subject.html?id=model) `model`, [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api` and [Tableau and Looker](../../site/subject.html?id=looker) `looker`: data modeling, third-party API pulls and a BI tool are named.
-- More important: [Ad tech: the auction, the impression and two counts that disagree](../../site/subject.html?id=adtech) `adtech`: the posting names ad tech, and every ticket is about ad revenue.
+- More important: [Data modeling](../../site/subject.html?id=model) `model`, [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api` and [Tableau, Looker and other BI tools](../../site/subject.html?id=looker) `looker`: data modeling, third-party API pulls and a BI tool are named.
+- More important: [Ad tech: the auction, the fees and the 2026 rules](../../site/subject.html?id=ind-ad) `ind-ad`: the posting names ad tech, and every ticket is about ad revenue; for "why Freestar": who keeps how much of an ad dollar, the Google case and the Stagwell deal.
 - More important: [Employer market: Freestar](../../site/subject.html?id=market-freestar) `market-freestar`: how the revenue share and the month-end money flow work, from partner estimates to the publisher payout; month-end reconciliation is a named duty.
 - More important: [Google Cloud for an AWS person](../../site/subject.html?id=gcp) `gcp`: BigQuery and Dataflow are named.
 - More important: [dbt](../../site/subject.html?id=dbt) `dbt`: dbt-style data modeling is named as a nice-to-have.
-- Less important: [Support interviews, round by round](../../site/subject.html?id=rounds-support) `rounds-support`, [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`, [Why this job, and why them?](../../site/subject.html?id=why) `why`, [Your questions to them](../../site/subject.html?id=questions) `questions`; no reports either way.
-- Less important: [Ad tech: fees, privacy signals and the Google case](../../site/subject.html?id=ind-ad) `ind-ad`: for "why Freestar": who keeps how much of an ad dollar, the Google case and the Stagwell deal.
+- Less important: [Support interviews, round by round](../../site/subject.html?id=rounds-support) `rounds-support`, [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`, [Why this job, why them, and why you?](../../site/subject.html?id=why) `why` and [Your questions at the end, and the follow-up](../../site/subject.html?id=questions) `questions`; no reports either way.
 - Less important: [Work style surveys, simulations and games](../../site/subject.html?id=oa-self) `oa-self`: the Culture Index Survey that the application asked about.
 - Less important: [Technical basics for TPM interviews](../../site/subject.html?id=pm-techbasics) `pm-techbasics`: only its data governance part fits: an owner, a catalog entry and checks before a new source goes live, and one line on lineage.
 - Can skip: none. No source shows a round that leaves a topic out.

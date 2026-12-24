@@ -226,7 +226,7 @@ window.CARD["loudoun-county-data-analyst"] = {
   {
    "tier": "less",
    "ids": [
-    "writing"
+    "reply"
    ],
    "why": "for a possible writing sample."
   },

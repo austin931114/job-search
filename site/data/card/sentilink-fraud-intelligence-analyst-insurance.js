@@ -125,8 +125,7 @@ window.CARD["sentilink-fraud-intelligence-analyst-insurance"] = {
   {
    "tier": "more",
    "ids": [
-    "bizcase",
-    "case-worth"
+    "bizcase"
    ],
    "why": "size a pattern and the loss it avoids."
   },
@@ -154,8 +153,7 @@ window.CARD["sentilink-fraud-intelligence-analyst-insurance"] = {
   {
    "tier": "more",
    "ids": [
-    "why",
-    "hire-fit"
+    "why"
    ],
    "why": "why fraud, and why an early-career role."
   },
@@ -185,8 +183,8 @@ window.CARD["sentilink-fraud-intelligence-analyst-insurance"] = {
    "ids": [
     "stats-basics",
     "quality",
-    "advise",
-    "writing",
+    "angry",
+    "reply",
     "ai-tools",
     "rounds-analyst",
     "hire-pay"

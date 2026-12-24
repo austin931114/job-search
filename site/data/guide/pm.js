@@ -710,430 +710,8 @@ window.GUIDE = (window.GUIDE || []).concat([
     ]
   },
   {
-    "id": "pm-datacenter",
-    "title": "Data center and colocation basics",
-    "roles": [
-      "pm"
-    ],
-    "topics": [
-      "datacenter",
-      "power",
-      "cooling",
-      "capacity"
-    ],
-    "order": 3,
-    "from": "pm-prep/data/guide-*.js#datacenter",
-    "sub": "The power chain, redundancy, Tiers, efficiency, cooling, colocation terms and the capacity math interviews ask for. More important for data center TPM and infrastructure program jobs; skim it for other program jobs.",
-    "summary": [
-      "Power flows from the utility through switchgear and transformers to the UPS, PDUs and dual-corded servers on A and B paths, with generators behind a transfer switch.",
-      "N+1 survives one unit out; 2N survives a whole set out. Tier III is concurrently maintainable, Tier IV is fault tolerant, and the site gets its lowest subsystem rating.",
-      "PUE = total facility energy / IT energy. Use energy (kWh), trend one site, and read it next to total energy.",
-      "Usable capacity is the most restrictive of space, power and cooling. Whatever is left over in the others is stranded."
-    ],
-    "blocks": [
-      {
-        "h": "Short answer",
-        "ask": "What do N+1 and 2N mean, and why do they matter to a program manager?",
-        "p": "N is the capacity the load needs, N+1 adds one spare unit, and 2N builds two complete sets. If the load needs 4 UPS modules, the units that bridge a power cut, N+1 is 5 and 2N is 8. N+1 survives one module out, and 2N survives a whole set out. For a program manager this sets how much equipment to buy, install and commission, and how much capacity is usable.",
-        "tier": "more",
-        "part": "short"
-      },
-      {
-        "h": "Key points",
-        "ul": [
-          "N+1 survives one unit out for failure or maintenance, but not two at once.",
-          "2N puts two complete sets on separate A and B paths, and a dual-corded server plugs into both.",
-          "On a 2N design, only half of the installed UPS capacity can carry IT load.",
-          "Tier III means any component can be taken out for planned work without affecting IT, and Tier IV means a single failure does not affect IT.",
-          "Usable capacity is the most restrictive of space, power and cooling, and what is left over in the others is stranded."
-        ],
-        "tier": "more",
-        "part": "points"
-      },
-      {
-        "h": "Follow-up questions",
-        "ul": [
-          "**What are the parts of the electrical chain, in order?** Utility, switchgear, transformer, automatic transfer switch with the generator on its other input, UPS, floor PDUs (power distribution units), rack PDUs A and B, then dual-corded servers.",
-          "**What happens when the utility fails?** The UPS carries the critical load for the seconds the generators need to start. Then the automatic transfer switch moves the load to the generator.",
-          "**You have 100 rack positions, 600 kW of power and 500 kW of cooling, at 8 kW per cabinet. How many cabinets fit?** 62. Space allows 100, power allows 75, and cooling allows 62.5, so I round down. Cooling is the limit, and 38 positions and 104 kW of power are stranded.",
-          "**The requirements change during the build. What do you do?** I log a change request and check the effect on design, ordered equipment, schedule and cost, starting with long-lead gear. Nothing changes in the field until the owner decides.",
-          "**Can PUE get worse when total energy falls?** Yes. PUE is total facility energy divided by IT energy. Lowering the IT load can raise it, because the fixed overhead stays the same."
-        ],
-        "tier": "more",
-        "part": "followups"
-      },
-      {
-        "h": "Trap",
-        "trap": "\"Tier III means 99.982% uptime.\" Uptime Institute removed expected downtime per Tier in 2009. Tier III means concurrently maintainable: planned work does not affect IT.",
-        "tier": "more",
-        "part": "trap"
-      },
-      {
-        "h": "Trap",
-        "trap": "\"Tier III survives any failure.\" That is Tier IV. In Tier III an unplanned failure may still affect IT.",
-        "tier": "more",
-        "part": "trap"
-      },
-      {
-        "h": "Trap",
-        "trap": "\"We are Tier 3.5.\" Uptime Institute does not recognize fractional or incremental Tiers and calls them misleading.",
-        "tier": "more",
-        "part": "trap"
-      },
-      {
-        "part": "deep",
-        "h": "The power chain",
-        "flow": [
-          "Utility service",
-          "Switchgear",
-          "Transformer",
-          "Automatic transfer switch (generator on the other input)",
-          "UPS",
-          "Floor PDU",
-          "Rack PDU A and rack PDU B",
-          "Dual-corded server"
-        ],
-        "cap": "A typical path. Large sites duplicate the chain from the UPS onward (or further up) as an A path and a B path.",
-        "tier": "more"
-      },
-      {
-        "part": "deep",
-        "p": "The utility usually delivers medium voltage, around 12 kV or more, which switchgear and transformers step down toward the low voltage, around 120 to 240 V, used at each device. Uptime Institute treats on-site generators as the primary power source and the utility as an economic alternative: utility outages are an expected condition, so generators must start automatically and take the load. The automatic transfer switch moves the load from utility to generator and back. The usual open-transition switch never connects both at once; a closed-transition switch overlaps them for less than 100 milliseconds when both are live, as on the return to utility. The UPS bridges the seconds in between and conditions power for critical load; loads not on UPS must restart on their own. PDUs distribute UPS power to many circuits, and rack PDUs are the power strips inside each cabinet. A dual-corded server plugs one power supply into the A rack PDU and one into the B rack PDU, so it keeps running when either path is down."
-      },
-      {
-        "part": "deep",
-        "h": "Units that trip people up",
-        "table": {
-          "head": [
-            "Pair",
-            "Meaning",
-            "Quick rule"
-          ],
-          "rows": [
-            [
-              "kW versus kVA",
-              "kW is real power that does work; kVA is apparent power the equipment must carry. Power factor = kW / kVA",
-              "kW = kVA x power factor. A 100 kVA UPS at 0.8 power factor carries 80 kW"
-            ],
-            [
-              "kW versus kWh",
-              "kW is power at one moment; kWh is energy over time",
-              "kWh = kW x hours. 6 kW for 30 days = 4,320 kWh"
-            ],
-            [
-              "kW per rack",
-              "Power density of a cabinet",
-              "Uptime's 2026 survey: the average of each site's most common rack density passed 11 kW for the first time (9 kW in 2025), pulled up by a few new sites whose typical rack is above 30 kW; without them it was 7.8 kW. 4 to 5 kW is still the most common band"
-            ]
-          ]
-        },
-        "tier": "less"
-      },
-      {
-        "part": "deep",
-        "h": "Redundancy: what each level survives",
-        "table": {
-          "head": [
-            "Level",
-            "Example if full load needs 4 UPS modules",
-            "Survives",
-            "Does not survive"
-          ],
-          "rows": [
-            [
-              "N",
-              "4 modules",
-              "Nothing: any failure or maintenance cuts capacity",
-              "One module out"
-            ],
-            [
-              "N+1",
-              "5 modules",
-              "One module out, for failure or maintenance",
-              "Two modules out at once, such as maintenance plus a failure"
-            ],
-            [
-              "2N",
-              "8 modules in two sets of 4",
-              "A whole set out for maintenance or failure",
-              "Losses on both sets that leave neither able to carry the load"
-            ],
-            [
-              "2(N+1)",
-              "10 modules in two sets of 5. Some also call this 2N+1, but for others, such as CoreSite, 2N+1 is 2N plus one spare, 9 modules",
-              "A whole set out, with N+1 still on the other side",
-              "A whole set out plus two failures in the other set"
-            ]
-          ]
-        },
-        "tier": "more"
-      },
-      {
-        "part": "deep",
-        "h": "Follow-up chain: the electrical chain",
-        "tier": "more",
-        "ol": [
-          "**They ask:** Briefly walk me through the electrical chain. **You say:** The utility at medium voltage, switchgear, transformers down to low voltage, an automatic transfer switch with the generator on its other input, the UPS, floor PDUs, rack PDUs A and B, and dual-corded servers. Large sites duplicate the chain as an A path and a B path.",
-          "**Then:** What happens when the utility fails? **You say:** The UPS carries the critical load for the seconds the generators need to start. The automatic transfer switch moves the load to the generator, and back to the utility when it returns. Loads not on the UPS must restart on their own.",
-          "**Then:** What do N+1 and 2N buy you? **You say:** N+1 survives one unit out, for failure or maintenance; 2N survives a whole set out. If the load needs 4 UPS modules, N+1 is 5 modules and 2N is 8, in two sets of 4.",
-          "**Then:** The requirements change during the build. What do you do? **You say:** I log it as a change request and check what it does to the design, the equipment already on order, the schedule and the cost, starting with the long-lead gear. Nothing changes in the field until the owner decides."
-        ]
-      },
-      {
-        "part": "deep",
-        "h": "Uptime Institute Tiers",
-        "table": {
-          "head": [
-            "Tier",
-            "Capacity components",
-            "Distribution paths (power backbone)",
-            "Concurrently maintainable",
-            "Fault tolerant"
-          ],
-          "rows": [
-            [
-              "I Basic",
-              "N",
-              "1",
-              "No",
-              "No"
-            ],
-            [
-              "II Redundant components",
-              "N+1",
-              "1",
-              "No",
-              "No"
-            ],
-            [
-              "III Concurrently maintainable",
-              "N+1",
-              "1 active and 1 alternate",
-              "Yes",
-              "No"
-            ],
-            [
-              "IV Fault tolerant",
-              "N after any failure",
-              "2 simultaneously active",
-              "Yes",
-              "Yes"
-            ]
-          ]
-        },
-        "tier": "less"
-      },
-      {
-        "part": "deep",
-        "p": "Concurrently maintainable means every component and path element can be removed for planned work without affecting IT; an unplanned failure may still do so. Fault tolerant means a single failure of any system, component or path element does not affect IT, which also requires compartmentalization and continuous cooling. Every Tier requires 12 hours of on-site fuel for the generators. The site rating is the lowest of its subsystem ratings: a Tier IV UPS with a Tier II chilled water plant yields a Tier II site. TIA-942 is a separate standard with its own four levels, Rated-1 to Rated-4; a TIA rating is not an Uptime Tier."
-      },
-      {
-        "part": "deep",
-        "trap": "Three Tier myths. \"Tier III means 99.982% uptime\": Uptime Institute removed expected downtime per Tier in 2009. \"We are Tier 3.5\" or \"Tier III+\": fractional and incremental Tiers are not recognized and are called misleading. \"Tier III survives any failure\": that is Tier IV."
-      },
-      {
-        "part": "deep",
-        "h": "PUE, worked example",
-        "code": "PUE  = total facility energy / IT equipment energy\nDCiE = IT equipment energy / total facility energy = 1 / PUE\n\nAnnual total facility energy   8,760 MWh\nAnnual IT energy (PDU outputs) 6,000 MWh\nPUE  = 8,760 / 6,000 = 1.46\nDCiE = 6,000 / 8,760 = 68.5%\nOverhead = 8,760 - 6,000 = 2,760 MWh (cooling, losses, lighting)",
-        "tier": "less"
-      },
-      {
-        "part": "deep",
-        "p": "The Green Grid says PUE is best used for trends in one facility and for measuring the effect of design and operating changes there. Ideal is 1.0. Measure energy over a period, ideally a year, rather than a one-time power reading. Lowering IT load, for example through virtualization, can raise PUE because fixed overhead stays the same, even though total energy falls. PUE says nothing about how productive the IT is. Uptime Institute's 2026 survey put the industry average at 1.52 (1.54 in 2025), nearly flat for seven years; new builds often reach 1.3 or better where fresh air or evaporative cooling suits the climate."
-      },
-      {
-        "part": "deep",
-        "h": "Temperature and airflow",
-        "p": "ASHRAE TC 9.9 recommends a server inlet temperature range of 18 to 27 C for classes A1 to A4, and facilities should be designed and operated to that recommended range. Allowable ranges are wider, for example 15 to 32 C for Class A1; they show where equipment is tested to function, not a design target. In a hot aisle and cold aisle layout, rack fronts draw cool air from a cold aisle and exhaust into a hot aisle. Vacant rack slots are blocked off on the intake side and cable openings sealed so hot air cannot recirculate to the intakes. Containment with curtains, doors or roofs keeps the two airstreams apart, which allows warmer return air, slower fans and more economizer hours.",
-        "tier": "less"
-      },
-      {
-        "part": "deep",
-        "h": "Colocation terms",
-        "table": {
-          "head": [
-            "Term",
-            "Meaning"
-          ],
-          "rows": [
-            [
-              "Cabinet",
-              "One lockable rack, usually sold with a power commitment"
-            ],
-            [
-              "Cage",
-              "A dedicated enclosed area, typically with mesh walls, holding several cabinets"
-            ],
-            [
-              "Suite",
-              "A private room, usually larger than a cage; providers use the word differently"
-            ],
-            [
-              "Cross connect",
-              "Dedicated physical cabling between two parties in the data center"
-            ],
-            [
-              "A-side and Z-side",
-              "The two ends of a cross connect, each with a demarcation point used for testing"
-            ],
-            [
-              "Meet-me room",
-              "The room where carriers and tenants interconnect"
-            ],
-            [
-              "Letter of authorization (LOA)",
-              "Permission from the far-end party to land a cross connect on its panel; required for extended cross connects to a third-party building"
-            ],
-            [
-              "Remote hands",
-              "On-site technician services, such as racking or reseating a cable, ordered from the provider"
-            ]
-          ]
-        },
-        "tier": "less"
-      },
-      {
-        "part": "deep",
-        "h": "Capacity math",
-        "code": "Cabinet level (42U, 1U = 1.75 in, 8 kW budget)\n  Reserved for network: 3U\n  Space:  (42 - 3) / 2U per server = 19.5 -> 19 servers\n  Power:  8 kW / 0.65 kW per server = 12.3 -> 12 servers\n  Fit = min(19, 12) = 12 servers (power-limited)\n\nSuite level (8 kW per cabinet)\n  Space:   100 positions\n  Power:   600 kW / 8 = 75 cabinets\n  Cooling: 500 kW / 8 = 62.5 -> 62 cabinets\n  Usable = min(100, 75, 62) = 62 cabinets (cooling-limited)\n  Stranded: 38 positions and 600 - 62 x 8 = 104 kW of power",
-        "tier": "more"
-      },
-      {
-        "part": "deep",
-        "tip": "Always round down when fitting equipment into a budget, state which resource binds, and name what is stranded. Interviewers listen for the binding constraint, not just the number."
-      },
-      {
-        "part": "deep",
-        "h": "Say it in 60 seconds",
-        "tier": "more",
-        "tip": "**What do N+1 and 2N mean, and why do they matter to a program manager?** N is the capacity the load needs, for example 4 UPS modules. N+1 adds one spare, 5 modules, so the hall survives one module out for failure or maintenance, but not two at once. 2N builds two complete sets, 8 modules on separate A and B paths, so a whole set can be out while the other carries the load, and dual-corded servers plug into both paths. Uptime Institute's Tiers rate the whole site by its weakest subsystem: Tier III is concurrently maintainable, and Tier IV is fault tolerant. For a program manager this sets the scope: more equipment to buy, install and commission, and planned maintenance that can happen without risk. It also sets usable capacity, because on a 2N design only half of the installed UPS capacity can carry IT load."
-      },
-      {
-        "part": "deep",
-        "h": "Key terms",
-        "tier": "more",
-        "ul": [
-          "**UPS** (uninterruptible power supply): bridges the seconds until the generators take the load, and conditions power.",
-          "**ATS** (automatic transfer switch): moves the load between utility and generator.",
-          "**PDU** (power distribution unit): spreads UPS power to many circuits; rack PDUs are the power strips in a cabinet.",
-          "**N, N+1, 2N**: the capacity the load needs; that plus one spare; two complete sets on A and B paths.",
-          "**Concurrently maintainable (Tier III)**: any component can be taken out for planned work without affecting IT.",
-          "**Fault tolerant (Tier IV)**: a single failure of any system, component or path does not affect IT.",
-          "**PUE**: total facility energy divided by IT energy, measured over a period.",
-          "**Stranded capacity**: space, power or cooling left over that cannot be used because another resource ran out first."
-        ]
-      }
-    ],
-    "check": [
-      {
-        "q": "A hall needs 4 UPS modules and has 5. One is in maintenance and another fails. What happens?",
-        "a": "Only 3 remain, below N = 4, so the load is at risk. N+1 survives one unit out, not two."
-      },
-      {
-        "q": "A site has a Tier IV electrical system and a Tier II cooling plant. What is its Tier?",
-        "a": "Tier II. The site rating is the lowest subsystem rating, and there are no fractional Tiers."
-      },
-      {
-        "q": "Total facility energy is 1,500 MWh and IT energy is 1,000 MWh. What are PUE and DCiE?",
-        "a": "PUE = 1,500 / 1,000 = 1.5. DCiE = 1,000 / 1,500 = 66.7%."
-      }
-    ],
-    "sources": [
-      {
-        "title": "Uptime Institute, Tier Standard: Topology",
-        "url": "https://uptimeinstitute.com/uptime_assets/d60e4b92ffa912e586a68d76617c4f12c3700681477064382a03207927a1ee96-00001A.pdf",
-        "why": "Tier requirements, lowest subsystem rule, no fractional Tiers, generators and fuel"
-      },
-      {
-        "title": "Uptime Institute Journal, Explaining the Tier classification system",
-        "url": "https://journal.uptimeinstitute.com/explaining-uptime-institutes-tier-classification-system/",
-        "why": "No availability percentages since 2009; Tiers do not prescribe technology"
-      },
-      {
-        "title": "The Green Grid WP49, PUE: a comprehensive examination of the metric",
-        "url": "https://datacenters.lbl.gov/sites/default/files/WP49-PUE%20A%20Comprehensive%20Examination%20of%20the%20Metric_v6.pdf",
-        "why": "PUE and DCiE, energy versus power, trending, virtualization effect"
-      },
-      {
-        "title": "ASHRAE TC 9.9 thermal guidelines reference card",
-        "url": "https://www.ashrae.org/file%20library/technical%20resources/bookstore/supplemental%20files/therm-gdlns-5th-r-e-refcard.pdf",
-        "why": "Recommended and allowable inlet temperature ranges"
-      },
-      {
-        "title": "US DOE, Best practices guide for energy-efficient data center design",
-        "url": "https://www.energy.gov/sites/default/files/2024-07/best-practice-guide-data-center-design.pdf",
-        "why": "Power distribution path, UPS, PDUs, hot and cold aisles"
-      },
-      {
-        "title": "US DOE, Reducing power factor cost",
-        "url": "https://www.energy.gov/sites/prod/files/2014/04/f15/mc60405.pdf",
-        "why": "Power factor as real power over apparent power"
-      },
-      {
-        "title": "CoreSite, Data center redundancy: N+1 vs 2N+1",
-        "url": "https://www.coresite.com/blog/data-center-redundancy-n-1-vs-2n-1",
-        "why": "N, N+1 and 2N with unit counts, and 2N+1 as 2N plus one extra component"
-      },
-      {
-        "title": "Fuji Electric, What are N+1, 2N, and 2(N+1) redundancy?",
-        "url": "https://americas.fujielectric.com/what-are-n1-2n-and-2n1-redundancy/",
-        "why": "2(N+1) as two independent systems, each with N+1 units"
-      },
-      {
-        "title": "Generac, How does an automatic transfer switch work",
-        "url": "https://support.generac.com/s/article/How-Does-an-Automatic-Transfer-Switch-Work",
-        "why": "What a transfer switch does in an outage"
-      },
-      {
-        "title": "Equinix, Cross connect documentation",
-        "url": "https://docs.equinix.com/cross-connect/",
-        "why": "Cross connects, A-side and Z-side, LOA for extended cross connects"
-      },
-      {
-        "title": "CoreSite, Cage colocation",
-        "url": "https://coresite.com/colocation/cage-colocation",
-        "why": "Cage, suite and remote hands"
-      },
-      {
-        "title": "TechTarget, What is a U (rack unit)",
-        "url": "https://www.techtarget.com/news/U-measurement/861935/",
-        "why": "1U = 1.75 inches and 42U racks"
-      },
-      {
-        "title": "Uptime Institute, Global Data Center Survey 2026",
-        "url": "https://intelligence.uptimeinstitute.com/resource/uptime-institute-global-data-center-survey-2026",
-        "why": "Survey figures for kW per rack and PUE"
-      },
-      {
-        "title": "Data Center Knowledge, A forgotten data center cost: lost capacity",
-        "url": "https://www.datacenterknowledge.com/business/a-forgotten-data-center-cost-lost-capacity",
-        "why": "Capacity as a combination of space, power and cooling, and how it fragments"
-      },
-      {
-        "title": "Schneider Electric WP75, UPS system design configurations",
-        "url": "https://www.se.com/us/en/download/document/SPD_SADE-5TPL8X_EN/",
-        "why": "2N+1 drawn as 2(N+1)"
-      },
-      {
-        "title": "Schneider Electric (ASCO): open and closed transition transfer switches",
-        "url": "https://se.com/us/en/faqs/FAQ000219583",
-        "why": "Closed-transition switches overlap the two sources briefly"
-      },
-      {
-        "title": "NIH technical bulletin: closed transition automatic transfer switch (2016)",
-        "url": "https://orf.od.nih.gov/TechnicalResources/Documents/Technical%20Bulletins/16TB/Closed%20Transition%20Automatic%20Transfer%20Switch%20-%20September%202016%20Technical%20Bulletin_508.pdf",
-        "why": "The overlap is under 100 milliseconds, when both sources are live"
-      },
-      {
-        "title": "TIA: TIA-942 data center standard",
-        "url": "https://tiaonline.org/products/tia-942/",
-        "why": "Rated-1 to Rated-4, a different system from Uptime Tiers"
-      }
-    ]
-  },
-  {
     "id": "pm-fab",
-    "title": "Semiconductor fab basics for program managers",
+    "title": "Semiconductor fab basics",
     "roles": [
       "pm"
     ],
@@ -1856,7 +1434,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     ],
     "order": 6,
     "from": "pm-prep/data/guide-*.js#cost",
-    "sub": "Earned value math, forecasts at completion, reserves and KPI design. The utilization and supply planning math at the end can be skipped for program jobs.",
+    "sub": "Earned value math, forecasts at completion, reserves and KPI design. The utilization and ramp math at the end can be skipped for program jobs.",
     "summary": [
       "Earned value compares three numbers: PV (budget for work scheduled), EV (budget for work done) and AC (cost of work done).",
       "SV = EV - PV and CV = EV - AC, and negative is unfavorable. SPI = EV / PV and CPI = EV / AC are the same comparisons as ratios.",
@@ -2181,13 +1759,9 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "part": "deep",
-        "h": "Supply planning math",
-        "code": "Reorder point (ROP) = expected lead-time demand + safety stock\nSafety stock        = z x std dev of lead-time demand\n\nDemand 40 units/day, lead time 10 days (fixed)\nStd dev of lead-time demand = 30 units, 95% cycle service (z = 1.65)\n\nExpected lead-time demand = 40 x 10   = 400 units\nSafety stock              = 1.65 x 30 = 49.5, round up to 50\nROP                       = 400 + 50  = 450 units\n\nRamp check: 1,200 servers must be installed by week 12.\nInstalls can run in weeks 5 to 12 = 8 weeks.\nRequired rate = 1,200 / 8 = 150 servers per week.\nWith a 4-week supplier lead time, the order for week 12\ninstalls must be placed by week 8.",
+        "h": "Ramp check",
+        "code": "\n\nRamp check: 1,200 servers must be installed by week 12.\nInstalls can run in weeks 5 to 12 = 8 weeks.\nRequired rate = 1,200 / 8 = 150 servers per week.\nWith a 4-week supplier lead time, the order for week 12\ninstalls must be placed by week 8.",
         "tier": "skip"
-      },
-      {
-        "part": "deep",
-        "tip": "Safety stock covers variable lead times as well as variable demand. A longer but reliable lead time can need less safety stock than a shorter, erratic one."
       }
     ],
     "check": [
@@ -2904,10 +2478,8 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tier": "more",
         "ul": [
           "**Start from the goal and the dates that cannot move.** Work on the critical path, or work that unblocks other teams, comes first. Work with float can wait.",
-          "**Weigh impact, urgency and effort.** Ask what each item is worth and what one more week of waiting costs in money, risk or customers. This is called the cost of delay. Do first the items whose delay costs most for the effort they take.",
-          "**A new request against repeat bugs**: put numbers on both, such as the hours and tickets the bugs cost each week and the value of the new request. Fixing the cause of a repeat bug often pays back fast, so propose a share of capacity for fixes and let the owner of the priorities decide.",
-          "**Make the ranking visible** and let the person who owns the priorities decide: the Product Owner in Scrum, the sponsor in a project. MoSCoW, which sorts scope into must, should, could and won't have, is one way to agree it with stakeholders.",
-          "**When two leaders both say first**, do not pick for them. Show the trade-off and take it to the leader they share."
+          "Cost of delay, who decides, and what to do when two leaders both want to be first are in \"Pushing back: urgent requests, conflicting dashboards, and Excel habits\". RICE and MoSCoW are in \"Prioritization and intake: RICE scoring and one front door for a shared team\".",
+          "**A new request against repeat bugs**: put numbers on both, such as the hours and tickets the bugs cost each week and the value of the new request. Fixing the cause of a repeat bug often pays back fast, so propose a share of capacity for fixes and let the owner of the priorities decide."
         ]
       },
       {
@@ -3167,39 +2739,6 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "part": "deep",
-        "h": "Scrum events",
-        "tier": "less",
-        "table": {
-          "head": [
-            "Event",
-            "Purpose"
-          ],
-          "rows": [
-            [
-              "Sprint",
-              "Container for all other events; produces a usable Increment"
-            ],
-            [
-              "Sprint Planning",
-              "Sets the Sprint Goal, selects items, plans the work"
-            ],
-            [
-              "Daily Scrum",
-              "Developers inspect progress toward the Sprint Goal and adapt the plan"
-            ],
-            [
-              "Sprint Review",
-              "Team and stakeholders inspect the Increment and decide next steps"
-            ],
-            [
-              "Sprint Retrospective",
-              "Team inspects how it worked and plans improvements"
-            ]
-          ]
-        }
-      },
-      {
-        "part": "deep",
         "h": "Scrum timeboxes",
         "tier": "skip",
         "table": {
@@ -3210,7 +2749,7 @@ window.GUIDE = (window.GUIDE || []).concat([
           "rows": [
             [
               "Sprint",
-              "One month or less, fixed length"
+              "One month or less, fixed length. It is the container for all other events and produces a usable Increment."
             ],
             [
               "Sprint Planning",
@@ -5013,7 +4552,8 @@ window.GUIDE = (window.GUIDE || []).concat([
           "**How do you keep fifty projects set up the same way?** Every job starts from a project template, and access comes only from role templates. When the standard changes, I change the template and the projects it feeds.",
           "**How does an RFI connect to cost in Procore?** An RFI is a formal written question about the drawings, specifications or site. A change event can be created from it, which links the question to its cost.",
           "**What do you set up for RFIs on a new project?** The RFI manager, the assignees and the distribution list. The ball in court field then shows who must act next.",
-          "**How does Procore link to accounting?** Many companies connect it to their accounting system, so commitments, invoices and job costs flow between them. I ask who owns the mapping of cost codes."
+          "**How does Procore link to accounting?** Many companies connect it to their accounting system, so commitments, invoices and job costs flow between them. I ask who owns the mapping of cost codes.",
+          "**How do you give someone in Procore just the access they need, without making them an admin?** I use the permissions template for their role, then add a granular permission for the one action they need, such as uploading files. A project manager who may see the budget but not change it gets Read Only on the Budget tool."
         ],
         "tier": "more",
         "part": "followups"
@@ -5027,6 +4567,12 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Trap",
         "trap": "Treating every access right as a template level. A few tools use role-based privileges set on the user's directory record, for example an accounting approver for the link to accounting.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "h": "Trap",
+        "trap": "\"They need to upload files, so make them Admin.\" Admin gives far more than that. A granular permission can allow uploading files alone.",
         "tier": "more",
         "part": "trap"
       },
@@ -5129,6 +4675,18 @@ window.GUIDE = (window.GUIDE || []).concat([
           "**Ball in court**: the person who must act next on an item such as an RFI.",
           "**Procore Admin certification**: Procore's self-paced course in three parts, each with a final exam."
         ]
+      },
+      {
+        "h": "Permissions in 2026",
+        "p": "More tools got granular permissions, such as Tasks in January 2026, and Company and Project Documents on December 15, 2026. A redesigned Permissions page has been an open beta since October 13, 2026. An admin opts in through Procore Explore, so a company that has not opted in still has the older page.",
+        "tier": "more",
+        "part": "deep"
+      },
+      {
+        "h": "Datagrid",
+        "p": "In January 2026 Procore bought Datagrid, an AI company. Its product connects data from other systems, such as an ERP or cloud storage, and works through tasks with several steps, such as reviewing a submittal or drafting an RFI.",
+        "tier": "more",
+        "part": "deep"
       }
     ],
     "check": [
@@ -5200,6 +4758,22 @@ window.GUIDE = (window.GUIDE || []).concat([
         "title": "Procore: Create coordination issues from Clash Manager",
         "url": "https://support.procore.com/products/online/user-guide/project-level/create_coordination_issues",
         "why": "Coordination issues created from Navisworks clashes, with type, assignee, due date, location and trade"
+      },
+      {
+        "title": "Procore: redesigned permissions",
+        "url": "https://www.procore.com/whats-new/permissions-a-redesigned-permissions-experience"
+      },
+      {
+        "title": "Procore: granular permissions for Tasks",
+        "url": "https://www.procore.com/whats-new/introducing-granular-permissions-for-tasks"
+      },
+      {
+        "title": "Procore: granular permissions for Documents",
+        "url": "https://www.procore.com/whats-new/control-documents-access-with-granular-permissions"
+      },
+      {
+        "title": "Procore acquires Datagrid",
+        "url": "https://www.procore.com/press/procore-acquires-datagrid"
       }
     ]
   },
@@ -5249,7 +4823,8 @@ window.GUIDE = (window.GUIDE || []).concat([
           "**Who decides that the integrated test can start?** One named person, on criteria written beforehand: Level 4 tests passed or open items accepted, no top-priority issues, an approved procedure, and equipment and people booked.",
           "**Why does a late Level 4 test matter so much?** Level 4 tests each system on its own. The integrated test needs everything before it finished, so a late Level 4 test moves Level 5.",
           "**Why build the cooling plant early?** Its own tests need permanent power, and the halls need cooling before load banks, a kind of test equipment, heat them.",
-          "**How do you connect a new phase to live halls?** Shut down one path under a written procedure while the other carries the load. Keep the window short and agree it with the customer."
+          "**How do you connect a new phase to live halls?** Shut down one path under a written procedure while the other carries the load. Keep the window short and agree it with the customer.",
+          "**The requirements change during the build. What do you do?** I log a change request and check the effect on the design, the ordered equipment, the schedule and the cost, starting with long-lead gear. Nothing changes in the field until the owner decides."
         ],
         "tier": "more",
         "part": "followups"
@@ -5278,7 +4853,7 @@ window.GUIDE = (window.GUIDE || []).concat([
           "Test each system on its own (Level 4), then the whole site together (Level 5)",
           "Turn over tested space to the owner or the customer"
         ],
-        "cap": "Power usually drives the main path. Lead times change with the market, so ask the supplier and quote them with a date. The parts of the power chain are in Data center and colocation basics."
+        "cap": "Power usually drives the main path. Lead times change with the market, so ask the supplier and quote them with a date. The parts of the power chain are in Power chain and redundancy."
       },
       {
         "part": "deep",
@@ -5401,7 +4976,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "part": "deep",
         "h": "Power and cooling: the order of work for a reliability target",
         "tier": "less",
-        "p": "The redundancy target, such as N+1 or 2N, decides what must be built and tested before load arrives; the levels are in Redundancy: what each level survives, in Data center and colocation basics. Plan the order so each path can be energized and tested on its own and then together."
+        "p": "The redundancy target, such as N+1 or 2N, decides what must be built and tested before load arrives; the levels are in Power chain and redundancy. Plan the order so each path can be energized and tested on its own and then together."
       },
       {
         "part": "deep",

@@ -20,7 +20,7 @@
       imp: "more",
       title: "The rounds, in order",
       terms: ["take-home", "work-sample", "live-change"],
-      see: "se#t-recruiter bi#t-takehome",
+      see: "hire#t-intro bi#t-takehome",
       what: "Sales operations and revenue operations (RevOps) interviews are built around a **case**: data about a sales team, a question, and then a talk where you defend your answer. A timed test is rare. Growth operations at a government contractor looks different: panels that ask about your past work.",
       table: {
         head: ["Round", "How often", "What it decides"],
@@ -117,7 +117,7 @@
       imp: "more",
       title: "The walkthrough and the live change",
       terms: ["live-change", "golden-case", "trade-off"],
-      see: "design#t-defense bi#t-walkthrough",
+      see: "design#t-defense se#t-manager",
       what: "After the take-home comes a call where you show the work and defend it. At Clipboard it is 30 minutes: demo what you built, explain your decisions, and make a small **live change** to your system. [[clip_job]] Prepare the change as carefully as the demo.",
       table: {
         head: ["Part of the call", "About", "What to show"],
@@ -178,7 +178,7 @@
       why: "Clipboard prints it as a step of its own, and the posting asks for someone \"comfortable being the last line of defense before changes affect production systems and large datasets\". [[clip_job]] Kin's values include acting like an owner. [[kin_job]] A manager round is named in 3 of 21 descriptions, which probably under-counts it, because the reports focus on the case. [[count]]",
       more: [
         "**Clipboard's posting also asks for** evidence of building, strong attention to detail, and an \"AI-native\" way of working where you know where AI can fail and how to check it. [[clip_job]] Prepare one story for each.",
-        "**Use the stories you already have.** The site's behavioral prompts and the guide topic Behavioral questions explain the form. Here, add one number to each story: rows fixed, hours saved, or errors caught."
+        "**Use the stories you already have.** The site's behavioral prompts and \"How to tell a work story: a difficult situation, or bad news\" explain the form. Here, add one number to each story: rows fixed, hours saved, or errors caught."
       ],
       breaks: [
         "Stories where \"we\" did everything and your own part is unclear.",
@@ -210,7 +210,7 @@
       imp: "more",
       title: "AI at work: specs, agents and checking the output",
       terms: ["ai-agent", "eval-set", "golden-case", "ab-test"],
-      see: "support#t-y-ai se#t-evals",
+      see: "support#t-y-ai design#t-aieval",
       what: "These jobs ask you to work with AI tools and to check what they produce. Clipboard wants you to write specs and prompts, supervise AI agents, and check their output before it touches production data. [[clip_job]] Kin wants QA of AI agents and A/B tests of models, prompts or workflows. [[kin_job]] Leidos lists ChatGPT and Claude among the required skills. [[leidos_job]]",
       table: {
         head: ["Step", "What you do", "What it catches"],

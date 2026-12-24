@@ -53,16 +53,13 @@ Evidence is the card's own rating of how much it rests on: 13 Medium, 2 Medium t
 ## For every recruiter screen (More important)
 
 These topics apply to every card, so most cards don't repeat them:
-- [Tell me about yourself](../../site/subject.html?id=hire-intro) `hire-intro`
+- [The recruiter call: tell me about yourself](../../site/subject.html?id=recruiter) `recruiter`
 - [Why you left, and what you have done since](../../site/subject.html?id=hire-leaving) `hire-leaving`
 - [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay`
 - [Work authorization and citizenship](../../site/subject.html?id=hire-auth) `hire-auth`
-- [The recruiter call](../../site/subject.html?id=recruiter) `recruiter`
-- [Why this job, and why them?](../../site/subject.html?id=why) `why`
+- [Why this job, why them, and why you?](../../site/subject.html?id=why) `why`
 - [What do you know about our industry?](../../site/subject.html?id=ind-how) `ind-how`, with the industry topic that each card names (`ind-fin`, `ind-saas`, `ind-health` and the others)
-- [Your questions to them](../../site/subject.html?id=questions) `questions`
-- [Thank-you notes and follow-up](../../site/subject.html?id=hire-follow) `hire-follow`
-- Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`, for a job outside data and AI engineering. Several cards link it.
+- [Your questions at the end, and the follow-up](../../site/subject.html?id=questions) `questions`
 
 ## How sure these cards are (More important)
 

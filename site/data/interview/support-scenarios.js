@@ -45,7 +45,9 @@
           code: "enabled\ndisabled",
           tells: "The web server would come back, the app wouldn't. `systemctl enable shop` repairs that. And the exports will fill the disk again, so somebody has to clean them up." }
       ],
-      fix: "say the four faults in one breath: no DNS record, a typo that stopped the web server, a full disk that stopped the app, and an app that wouldn't start after a reboot. Then say what prevents each one: test the settings before a restart, get an alert at 80% of the disk, clean up old exports.",
+      cause: "Four faults at once: no DNS record, a typo that stopped the web server, a full disk that stopped the app, and an app that doesn't start after a reboot.",
+      proof: "`dig` said `NXDOMAIN`, nginx named the line without its `;`, the log of the app said `No space left on device`, and `systemctl is-enabled` said `disabled`.",
+      fix: "Add the record, correct the line, make room on the disk, and switch the app on with `systemctl enable shop`. Say the four faults in one breath: no DNS record, a typo that stopped the web server, a full disk that stopped the app, and an app that wouldn't start after a reboot. Then say what prevents each one: test the settings before a restart, get an alert at 80% of the disk, clean up old exports.",
       tell: "Your shop is back. A few visitors may still get the old error for a while, because their network remembers it. Three things kept the shop down: its name had no DNS record, the web server had a typo in its settings, and a disk was full of old export files. I moved five of those files to another disk and deleted nothing. How long do you need to keep them? Then I'll set up a clean-up, so the disk doesn't fill up again.",
       s: "i_hn i_sre" },
 
@@ -68,6 +70,8 @@
         { do: "Say what would prove it, and ask who changed that file.",
           tells: "\"If I correct the spelling and restart the app, new logins should work, and the errors should stop.\" (\"A colleague edited it yesterday at five.\") That fits: the app only reads its settings when it restarts, so nothing happened until 04:00." }
       ],
+      cause: "One letter is missing in the settings: `sesion_store`. So the app used a store with no room, and no login could be saved.",
+      proof: "This error is in the log only once, at 04:00:02, right after the nightly restart. All other errors came after it.",
       fix: "once the customer agrees, correct line 14, restart the app and log in once. Then count the errors since the restart. To keep it from coming back, test a restart right after each change of the settings, while the person who made it is still there.",
       tell: "Logins work again. One word in yesterday's change of the settings was misspelled: `sesion_store` instead of `session_store`. The app only reads its settings when it restarts, and that was at 04:00 in the night. People who tried since then only have to log in once more. One thing is still open: 132 digest emails were skipped since 04:00. Should we send them again?",
       s: "c_beops c_amz" },
@@ -89,6 +93,8 @@
           code: ";; no servers could be reached",
           tells: "No. (\"Oh. The network team switched off an old machine this morning.\") Every lookup waits for a server that's gone, and then the second one answers at once." }
       ],
+      cause: "The first name server in the list was switched off this morning, so every lookup waits 5 seconds.",
+      proof: "`curl` shows 5.1 seconds for the name alone, and `dig` to the first server gets no answer.",
       fix: "put a name server that works first in the list, time the same call again, and show both numbers. Then find out what writes that file. Often it's a program (on Ubuntu the list comes from netplan), and then your change disappears. [[d_netplan]] Other machines probably have the old address too.",
       tell: "Your app is fine. Each time it calls another service, it first asks a name server that was switched off this morning, waits five seconds, and then asks the next one. We've put a working one first, and the same call now takes 0.1 seconds. Which other servers use the old address? They'll have the same delay.",
       s: "c_gtse i_sre" },
@@ -116,6 +122,8 @@
         { do: "Ask again what changed at two.",
           tells: "(\"The network team cleaned up old firewall rules. But that has nothing to do with our app.\") Don't argue. Show them the line from `ss` and the two tests." }
       ],
+      cause: "The page asks another service for the tax rates, and since two o'clock a firewall drops that call.",
+      proof: "`ss -tnp` shows `SYN-SENT` to 203.0.113.80, and `curl` to that address times out. From the server next to it, it works.",
       fix: "get the rule back, and load the page again. Then say what's still wrong: the app sets no limit of its own, so each call hangs until Linux gives up after about two minutes. [[d_mantcp]] And it tells nobody. Ask for two small changes, a limit of three seconds for that call, and one line in a log when it's reached.",
       tell: "Your invoices work again. That page asks another service for the tax rates, and since two o'clock the firewall has blocked that call. The rule that allowed it was removed in a clean-up, and the network team has put it back. The app was waiting the whole time and couldn't tell anybody. Could your developers add a limit of three seconds to that call, and one line in a log? Then the log names the service that doesn't answer." },
 
@@ -150,6 +158,8 @@
         { do: "Same key, other result. Compare the two settings files.", tells: "The old servers have a line `site: us5.datadoghq.com`. The new one doesn't." },
         { do: "Why does that matter?", tells: "Datadog's sites are independent of each other and share no data. [[d_dd_site]] A key from one means nothing to another." }
       ],
+      cause: "The new server sends its data to the wrong Datadog site, and there its key means nothing.",
+      proof: "The settings of the old servers have the line `site: us5.datadoghq.com`, and the new server has no such line.",
       fix: "add the `site` line and restart the Agent. Datadog's own checklist asks both: is the site right, and did you restart after the change? [[d_dd_agent]]",
       tell: "Your key is fine, and so is the install. Datadog runs several separate sites, and yours is US5. The new server didn't have that setting. Please add the line `site: us5.datadoghq.com` to `/etc/datadog-agent/datadog.yaml` and restart the Agent. I'd add it to your setup script too." },
 
@@ -162,6 +172,8 @@
         { do: "Look at the IP access list.", tells: "Atlas accepts connections only from the addresses on it. [[d_mdb_conn]] The laptop's is there. The app's isn't." },
         { do: "Why did it work yesterday?", tells: "An entry can be temporary. The project's activity feed shows one that ran out at 07:12. [[d_mdb_ip]]" }
       ],
+      cause: "The address of the app isn't on the access list of Atlas any more. It was a temporary entry, and it ran out.",
+      proof: "From the app's server the port times out, and the activity feed shows an entry that ran out at 07:12.",
       fix: "add the app's address again, without an end date and with a comment that says what it is. Don't allow every address \"just to test\". It works, and nobody ever takes it out.",
       tell: "Your database is up. Atlas only accepts connections from addresses on a list, and your app's address dropped off it at 07:12 today, because it was added as a temporary entry last week. Please add it again under Network Access, this time without an end date." },
 
@@ -174,6 +186,8 @@
         { do: "Ask for the firewall's log.", tells: "Hundreds of dropped connections since 23:40, all from Cloudflare's addresses. If the firewall refused them openly, visitors would see error 521. [[d_cf_521]]" },
         { do: "What changed at that time?", tells: "At 23:30 they installed a tool that blocks any address with too many requests. Behind Cloudflare, thousands of visitors arrive from a few addresses." }
       ],
+      cause: "The new tool on the server shuts out Cloudflare's addresses, because all visitors arrive through a few of them.",
+      proof: "The log of the firewall shows hundreds of dropped connections since 23:40, all from Cloudflare's addresses.",
       fix: "allow Cloudflare's published addresses in the firewall. That's one of the usual causes on its own page about this error. [[d_cf_522]] Cloudflare also sends each visitor's own address along in a header, so a good tool can count real visitors. [[d_cf_ip]] Don't mix 522 up with 524: there the connection worked, and the answer took too long. [[d_cf_524]]",
       tell: "You're right that your server is up. It answers you, but since 23:40 it hasn't answered us. The tool that you installed last night blocks addresses with many requests, and all your visitors reach the server through a few of ours. Please allow the ranges on this page. After that, let's see if your tool can read the visitor's own address. We send it along in a header." },
 
@@ -186,6 +200,8 @@
         { do: "Why do the browsers accept it?", tells: "Browsers usually keep intermediate certificates that they've seen on other sites, so they often don't notice. [[d_ngx_ssl]] A script on a fresh machine has nothing to fall back on." },
         { do: "What changed?", tells: "The certificate was renewed on Monday, and only the first of the two files was copied to the server." }
       ],
+      cause: "The server only sends its own certificate, and not the intermediate one.",
+      proof: "`openssl s_client` shows one certificate where there should be two.",
       fix: "put the server's certificate and the intermediate into one file, in this order, and reload the web server. [[d_ngx_ssl]] Then run the same command again. Never tell the partner to switch the check off with `-k`.",
       tell: "The browsers hide this one. Your server sends its own certificate, but not the second one that proves who signed it. Browsers often have that one already, and your partner's script doesn't. Please add the second file as described below and reload the web server. Your partner doesn't have to change anything." },
 
@@ -199,6 +215,8 @@
         { do: "Compare two values.", tells: "The audience says which app a login is meant for. Okta sends `https://expense.example.com`. The app's settings page expects `https://eu.expense.example.com`." },
         { do: "Why since Monday?", tells: "The app's vendor moved them to its servers in Europe on Sunday." }
       ],
+      cause: "The app moved to a new address on Sunday, and Okta still sends logins for the old one.",
+      proof: "Okta sends the audience `https://expense.example.com`, and the app expects `https://eu.expense.example.com`.",
       fix: "change two fields in Okta, the audience and the single sign-on address. [[d_ok_ref]] In some apps from Okta's own catalog, such fields are fixed. Then it takes a custom SAML app. [[d_ok_oin]] Try it with one person, then tell everyone. And please, no more password resets: with this kind of sign-in, the app never sees a password.",
       tell: "Your people's passwords are fine. On Sunday the expense app moved to new servers, and its address changed. Okta still sends logins to the old name. Two fields need the new one, and the values are below. Try it with one person first, and I'll stay on the line." },
 
@@ -211,6 +229,8 @@
         { do: "What does their code do with it?", tells: "It signs in once, when it starts, and never again. The answer also has a refresh token, and the code ignores it." },
         { do: "Is there a second problem hiding here?", tells: "When a call fails with 401, the code drops the record and goes on. So every hour a few orders were lost. Ask them to look for the gaps." }
       ],
+      cause: "The access token is good for one hour, and their code never asks for a new one.",
+      proof: "The answer to the sign-in says `expires_in: 3600`, and a restart helps for exactly one hour.",
       fix: "get a new access token a few minutes before the old one ends, with the refresh token if there is one. [[d_oauth]] If a 401 comes anyway, renew once and try again once. A loop that tries forever is a new problem.",
       tell: "Your key and our API are fine, but one step is missing in your integration, and it may have cost you orders. The token that you get at sign-in is good for one hour, and your code never asks for a new one. Here's an example that renews it after 55 minutes. One more thing to check: orders that failed in those minutes weren't sent again. I can give you the list of refused calls, so you can find them." },
 
@@ -222,6 +242,8 @@
         { do: "What does that rule out?", tells: "The network let it in, and Azure knows who it is. So leave the firewall alone." },
         { do: "What does the role really allow?", tells: "Contributor manages the storage account. To write the data in it, the job needs Storage Blob Data Contributor. [[d_az_403]]" }
       ],
+      cause: "Contributor may manage the storage account, but it may not read or write the data in it.",
+      proof: "The error code is `AuthorizationPermissionMismatch`, so the network and the sign-in are fine.",
       fix: "give the job that role on the one container that it needs. It can take up to 10 minutes to work. [[d_az_rbac]] Don't make it Owner of everything. And ask if it still needs Contributor. That role can read the account's keys, and the keys open all the data. [[d_az_keys]]",
       tell: "The name is confusing. \"Contributor\" lets your job manage the storage account. With its own sign-in, it still can't read or write the files in it. For that it needs \"Storage Blob Data Contributor\". I'd give it on the `exports` container only. Please wait 10 minutes before you try again. One more thing: Contributor on the whole subscription is a lot for one job. If nothing else needs it, please take it away." },
 
@@ -235,6 +257,8 @@
         { do: "Does that role contain the missing permission?", tells: "Yes. Always check it. With BigQuery Data Viewer alone, somebody may read the tables but can't run a query. That takes a second role, BigQuery Job User. [[d_g_bq]]" },
         { do: "How long does that take?", tells: "A direct change usually takes 2 minutes, sometimes 7 or more. A change of a group usually takes several minutes, and it can take hours. [[d_g_iam]]" }
       ],
+      cause: "Nothing is broken: a change to a group needs some minutes, and sometimes hours, until it counts everywhere.",
+      proof: "The project, the account and the role of the group are right, and the person was only added to the group an hour ago.",
       fix: "if they can wait, wait. If not, give the role to the person directly and write down when to remove it. Don't add one role after another until something works.",
       tell: "You did it right: the group has the role that they need. The change is still on its way. A change to a group usually takes a few minutes, and sometimes hours. If your analyst needs it now, this command gives them the role directly. Please remove it tomorrow, so that the group stays the only place where you manage access." },
 
@@ -248,6 +272,8 @@
         { do: "Rule out the other suspect.", tells: "`bytes_spilled_to_local_storage` and `bytes_spilled_to_remote_storage` are both 0, so it isn't short of memory. [[d_sf_spill]]" },
         { do: "What changed?", tells: "A data load on the same warehouse was moved from 6:00 to 8:55 last week." }
       ],
+      cause: "A data load now starts at 8:55 on the same warehouse, so the dashboards wait in a queue.",
+      proof: "At 9:00 the query waited for 112 seconds and worked for 6.",
       fix: "give the load its own warehouse. That's one of Snowflake's suggestions for a queue. [[d_sf_queue]] A larger one is mainly the answer to spilling. For many queries at once, Snowflake says to use more warehouses, not a bigger one. [[d_sf_wh]]",
       tell: "Your query is as fast at 9:00 as at 15:00. In the morning it waits about 110 seconds for a free place first. A data load now starts at 8:55 on the same warehouse. It used to run at 6:00. If it gets its own warehouse, the wait should go away. Could we test that tomorrow morning?" },
 
@@ -260,6 +286,8 @@
         { do: "What's in that one task?", tells: "One customer ID has 60% of all rows. A large customer joined on Monday. So something did change: the data." },
         { do: "Test the idea about memory.", tells: "The docs suggest to run it with twice the memory per core. [[d_dbx_mem]] It passes, slowly." }
       ],
+      cause: "One large customer has 60% of all rows, and Spark puts them all in one task.",
+      proof: "199 tasks end after about 40 seconds, and one runs for 25 minutes and dies.",
       fix: "tonight, use the machine type with twice the memory per core. More machines of the same type wouldn't help. [[d_dbx_mem]] This week, deal with the skew: find out why Spark didn't split it by itself, or process that customer separately.",
       tell: "The job will run tonight on a machine type with twice the memory per core. I've tested it, and it finished at 03:50. The reason it broke: since Monday, one customer makes up 60% of your rows, and Spark puts them all in one task. The extra memory is a bandage. I'd like to show you how to split that customer's data, so you don't pay for it every night." },
 
@@ -272,6 +300,8 @@
         { do: "Choose the index.", tells: "The query wants one status, sorts by date, and filters a range of totals. MongoDB's guideline for the order is equality, then sort, then range. [[d_mdb_esr]]" },
         { do: "Prove it on a copy.", tells: "Now it says `IXSCAN`: 60 index keys and 20 documents, for 20 results. The closer these numbers are to each other, the better the index fits. [[d_mdb_exp]]" }
       ],
+      cause: "No index fits this search, so the database reads all 4 million orders every time.",
+      proof: "`explain` says `COLLSCAN`: it read 4,000,000 documents to return 20.",
       fix: "create the index in a quiet hour and watch it. Not one index for each field: every index makes writes slower.",
       tell: "The database reads all 4 million orders every time, to find 20. With the right index it reads fewer than a hundred entries. On a copy of your data, the search went from nine seconds to 15 milliseconds. I'd create it this evening, because building it adds some load. You probably don't need the bigger server for this." },
 
@@ -284,6 +314,8 @@
         { do: "How long does one batch take?", tells: "Up to 500 messages by default. [[d_cc_cons]] Each one calls a web service that used to take 0.1 seconds and now takes 0.7. That makes 350 seconds, and the limit is 300." },
         { do: "Put it together.", tells: "The consumer is thrown out before it saves its progress. The next one gets the same messages and is too slow as well." }
       ],
+      cause: "One batch now takes 350 seconds, and after 300 Kafka gives up on the consumer.",
+      proof: "500 messages at 0.7 seconds each make 350 seconds. The web service behind them used to need only 0.1.",
       fix: "make the batches smaller, for example `max.poll.records` = 100. Then one takes 70 seconds, and the circle stops. It doesn't make the work faster, so the slow service needs a fix too. Until then, more consumers make it worse, because each one that joins starts another rebalance. Afterwards they help, up to one for each partition. [[d_cc_cli]]",
       tell: "The consumers aren't broken. Each batch now takes about 350 seconds, and Kafka gives up on a consumer after 300. So the same work starts again and again. Please set `max.poll.records` to 100. The delay may stay until the address service is fast again. Who runs that service, and how many partitions does the topic have?" },
 
@@ -298,6 +330,8 @@
         { do: "What does their script do with the header?", tells: "Nothing. It reads the first page and stops." },
         { do: "Follow the pages to the end yourself.", tells: "16 pages, 1,600 rows. Nothing is missing." }
       ],
+      cause: "The API gives at most 100 rows on a page, and the script reads only the first page.",
+      proof: "The answer has a `link` header with `rel=\"next\"`, and 16 pages give all 1,600 rows.",
       fix: "follow the `next` address until there isn't one. Don't calculate the pages yourself. And compare the count at the end with the number on the screen, so that a gap shows up the first time.",
       tell: "All 1,600 rows are there. Our API hands them out in pages of 100 at most, and your script reads the first page. Each answer tells you where the next page is, in a header called `link`. Here's a short example that follows it to the end. I agree that we could make this clearer when someone asks for 2,000, and I've passed that on." },
 
@@ -310,6 +344,8 @@
         { do: "Ask the DNS yourself.", cmd: "dig +short TXT example.com", tells: "No SPF record any more. On Friday it was there." },
         { do: "What happened between Friday and Monday?", tells: "They moved their website to a new provider, and the domain moved with it. The web records were copied. The two mail records weren't." }
       ],
+      cause: "When the domain moved to a new provider, its two mail records, SPF and DKIM, weren't copied.",
+      proof: "The header of an email in spam says that both are missing, and `dig +short TXT` finds no SPF record.",
       fix: "add both records at the new provider, and send a test email to yourself. Copy the SPF record as it was, because it names all the services that send email for them, and not only you. [[d_gmail]] Google asks every sender for SPF or DKIM, and large senders for both and for DMARC. [[d_gmail]] Then ask what else got lost in the move.",
       tell: "The invoices do go out, and the receivers don't trust them. When your domain moved to the new provider, two records that say \"this product may write in our name\" weren't copied. The one for DKIM comes from us, and it's below. Please copy the other one, SPF, from your old provider exactly as it was, because it also names your other senders. After you've added both, tell me, and we'll send a test together. It may take a few hours until every provider sees the change." },
 
@@ -321,6 +357,8 @@
         { do: "What does Snowflake remember?", tells: "For 64 days it keeps a record of the files it has loaded, so that it doesn't load them twice. [[d_sf_cons]] These files are older than that." },
         { do: "What does it do when it can't know?", tells: "By default it skips such files. [[d_sf_copy]] This load is a `COPY` command. A Snowpipe would have another cause: after a pause of more than 14 days it counts as stale, and that's how long a file can stay in its queue. [[d_sf_pipe]]" }
       ],
+      cause: "The files are older than 64 days. Snowflake can't know any more if it has loaded them, so it skips them.",
+      proof: "The files are there, and one of them loads into an empty test table without a problem.",
       fix: "check that the table has no September rows. Then run the load once with `LOAD_UNCERTAIN_FILES = TRUE`, and only for the September files (`PATTERN`). [[d_sf_copy]] Without the pattern, Snowflake also loads the older files again, because it has forgotten those too. [[d_sf_cons]] The same goes for `FORCE = TRUE`: it loads everything again.",
       tell: "Nothing's wrong with your files. Snowflake remembers for 64 days which files it has loaded. Yours are older, so it can't be sure, and it skips them so that nothing is loaded twice. You told me that the table has no September rows yet, so it's safe to run it once with the option below, for the September files only. Please take the option out again afterwards." },
 
@@ -333,6 +371,8 @@
         { do: "Check the disks. Why tonight?", tells: "One node is at 96%. Somebody turned on debug logging yesterday, and it writes ten times as many lines." },
         { do: "Make room.", tells: "The customer agrees to delete whole indices that are older than 60 days. Deleting single documents is blocked right now. [[d_es_block]] The block goes away by itself once the disk is below the high mark, 90% by default. [[d_es_wat]]" }
       ],
+      cause: "A disk is over 95% full, so Elasticsearch made the indices on that node read-only.",
+      proof: "The error names the `flood-stage watermark`, and one node is at 96%, because debug logging has been on since yesterday.",
       fix: "delete old indices after a yes from the customer, turn off debug logging, and set an alert at 80%. Don't lift the block by hand without making room. It's back in minutes.",
       tell: "You're receiving logs again since 09:20. A disk filled up in the night, and Elasticsearch stopped writing to protect your data. It filled up because debug logging was switched on yesterday. Please check one thing on your side: did your log shipper keep the lines from 02:00 to 09:20? If it did, they'll come in over the next hour." },
 
@@ -344,6 +384,8 @@
         { do: "Compare the tags.", tells: "The job wants `docker` and `prod`. The runner only has `docker`. It must have every tag on the job. [[d_gl_yaml]]" },
         { do: "Check one more thing.", tells: "A protected runner only takes jobs from protected branches or protected Git tags. [[d_gl_run]] A Git tag marks a commit, and has nothing to do with the runner's tags. This runner isn't protected, so that isn't it." }
       ],
+      cause: "The deploy job wants a runner with the tags `docker` and `prod`, and no runner has both.",
+      proof: "The other jobs run, and the only runner has just the tag `docker`.",
       fix: "ask what `prod` was meant to do before you change anything. A separate machine for deploys needs its own runner with both tags. If nobody needs that, take the tag out of the job.",
       tell: "There's no outage. Your deploy job asks for a runner with two tags, and yours has only one of them, so it waits for a runner that doesn't exist. What did you want `prod` to do? If deploys should run on their own machine, I'll send you the steps for a second runner. If not, delete that tag from the job, and it'll start." },
 
@@ -356,6 +398,8 @@
         { do: "Why a third?", tells: "They send from three numbers in turn, and they bought the third one last week." },
         { do: "What about the rest?", tells: "Two have 21610: the person answered STOP. [[d_tw_610]] Don't text them again unless they answer START." }
       ],
+      cause: "The new sending number isn't registered for a campaign, so US texts from it are blocked.",
+      proof: "Nearly all failed messages have the code 30034, and they come from the number that was bought last week.",
       fix: "take the new number out of the rotation now. Add it to the Messaging Service of their approved campaign, and put it back when it's registered. [[d_tw_34]] Don't send everything again: two people said STOP.",
       tell: "You send from three numbers, and the one ending in 0142 is new. US carriers want each number to be registered for a campaign, and this one isn't yet, so all of its texts are blocked. Please take it out of your sender list for now, and everything goes through the other two. To use it again, add it to the Messaging Service of your approved campaign. I can't promise how long that takes." },
 
@@ -369,6 +413,8 @@
         { do: "How does Cloudflare talk to that server?", tells: "The mode is Flexible, so it always uses plain HTTP, even when the visitor uses HTTPS. [[d_cf_loop]]" },
         { do: "Put it together.", tells: "The visitor asks with HTTPS. Cloudflare asks the server with HTTP. The server says \"use HTTPS\". The visitor already does. And again." }
       ],
+      cause: "Cloudflare talks to the server over plain HTTP, and the server sends every HTTP request to HTTPS.",
+      proof: "`curl -sIL` shows the same `301` to the same address again and again, and the encryption mode is Flexible.",
       fix: "make sure that the server has a valid certificate, then switch to Full (strict). Don't take the redirect out of the server. The loop would stop, and orders would travel unencrypted between Cloudflare and the shop.",
       tell: "Your caches are fine. The two sides disagree: your server insists on HTTPS, and Cloudflare is set to talk to it over HTTP. So your server answers every visit with \"use HTTPS\", although the visitor already does. Your server has a valid certificate, so please change the mode to \"Full (strict)\"." },
 
@@ -381,6 +427,8 @@
         { do: "Isn't there a protection against this?", tells: "Yes, an **idempotency key**. Send the same key again, and Stripe gives back the first result instead of charging again. [[d_st_idem]] If the first try is still running, it answers 409: wait, then send the same key again. [[d_st_err]]" },
         { do: "Did they use one?", tells: "They did, but their code makes a new key for each try. So each try looked like a new order." }
       ],
+      cause: "The shop stopped waiting after 30 seconds and tried again with a new key, so the second try counted as a new payment.",
+      proof: "The log shows two requests from the shop, 31 seconds apart, each with its own idempotency key.",
       fix: "refund one charge first, and not the one that the order points to. Then make the key once per order, save it with the order, and use it for every retry. Search for other orders with two charges within a minute.",
       tell: "Your customer was charged twice, at 14:02:10 and 14:02:41. Please check which payment ID your order holds, and refund the other one here today. It's probably the first one, because your shop never got the answer to it. Here's how it happened: our first answer took 34 seconds, which is slow, and I'm looking into that. Your code stopped waiting at 30 and tried again with a new key, so it counted as a new payment. If the key stays the same for one order, that can't happen." },
 
@@ -393,6 +441,8 @@
         { do: "Compare two numbers.", tells: "The `Content-Length` header says 1,204 bytes. What their code checks has 886." },
         { do: "Where did 318 bytes go?", tells: "The new framework reads the JSON and writes it again before their code sees it, without the spaces and line breaks. The same meaning, but other bytes. It must be exactly what Stripe sent. [[d_st_sig]]" }
       ],
+      cause: "The new framework changes the body before the check, and the signature only fits the exact bytes that Stripe sent.",
+      proof: "`Content-Length` says 1,204 bytes, and the code checks 886.",
       fix: "use the raw body on this one route: check first, parse after. Don't switch the check off \"for now\". Then anyone who knows the address can send a fake payment. Events that failed aren't lost: in live mode, Stripe tries again for up to three days. [[d_st_web]]",
       tell: "You were right about the secret. The body is what changed: Stripe signed 1,204 bytes, and your code checks 886. Your new framework reads the JSON first and leaves out the spaces. Please use the raw body on this route. Here's the page with an example. And you haven't lost any events, because Stripe sends them again for up to three days." },
 
@@ -405,6 +455,8 @@
         { do: "How is the limit checked?", tells: "Over 1 or 10 seconds, not over the whole minute. [[d_az_aoai]] 600 a minute means 10 in any one second. They send 48." },
         { do: "What makes it worse?", tells: "Their code tries again at once, and failed calls count too. [[d_az_aoai]]" }
       ],
+      cause: "All calls go out in the first 5 seconds of the minute, and the service checks the limit every second or every 10.",
+      proof: "They send 48 calls a second. A quota of 600 a minute allows 10.",
       fix: "send the calls through a queue, 8 a second. On a 429, wait as long as the header says, plus a small random time. A dashboard shows an average, and an average hides bursts.",
       tell: "More quota would only hide this. Over the minute you use 40%, but all 240 calls go out in the first 5 seconds, and the service checks every second or every 10. Your quota allows about 10 calls a second, and you're sending 48. If you send 8 a second, they all fit into 30 seconds and stay below the limit." },
 
@@ -416,6 +468,8 @@
         { do: "Read the load balancer's reason.", tells: "The log has a field `statusDetails`. It says `backend_connection_closed_before_data_sent_to_client`. [[d_g_lb]] The other side closed the connection." },
         { do: "Compare two timers.", tells: "The load balancer keeps unused connections open for 600 seconds. [[d_g_lb]] Their web server closes them after 65. Now and then, a request goes out in the very moment of the closing." }
       ],
+      cause: "The web server closes unused connections after 65 seconds, and the load balancer uses them for up to 600.",
+      proof: "The log of the load balancer says `backend_connection_closed_before_data_sent_to_client`, and the web server never got the request.",
       fix: "set the server's timeout above 600. Google recommends 620 seconds. [[d_g_lb]] Don't hide it with retries: an order that's sent twice may be made twice.",
       tell: "Your app isn't failing. Those requests never reach it. The load balancer keeps connections open for 600 seconds, and your web server closes them after 65. Once in a while both happen at the same moment, and that request is lost. Please set the server's timeout to 620 seconds. At 1 in 200, a few good minutes don't prove much, so let's look at the next 600 normal requests in the log. A quick test with many requests won't show it, because then no connection is ever unused." },
 
@@ -428,6 +482,8 @@
         { do: "Why does that send emails twice?", tells: "Each run makes its list at the start: everyone who hasn't got a reminder yet. The second run makes its list before the first one has finished sending." },
         { do: "Why do the bad nights take longer?", tells: "They're the nights before the end of the month, with more customers on the list. So it'll get worse as they grow." }
       ],
+      cause: "On busy nights the job takes 70 minutes, and the next one starts after 60, so two runs work on the same list.",
+      proof: "On good nights the job takes about 40 minutes and on bad ones 70, and it starts every hour.",
       fix: "set `concurrencyPolicy: Forbid`, so that a run is skipped while the last one is still busy. That isn't enough on its own: Kubernetes says that now and then two jobs may be created for one time, so the job itself must survive it. [[d_cron]] Note each email before you send it, with a rule that allows it only once.",
       tell: "On busy nights the reminder job takes 70 minutes, and a new one starts every 60. So for ten minutes two of them work on the same list. As a first step, please set the job so that a second run can't start while one is busy. Then I'd like to show your developer a small change, so that a customer can't get the same reminder twice, whatever happens." },
 
@@ -440,6 +496,8 @@
         { do: "Check how each side cuts the day.", tells: "The dashboard cuts at midnight UTC. Their system cuts at midnight in New York. Orders from Tuesday evening count as Wednesday on one side only. PostgreSQL, for example, stores a time that has a zone in UTC. The time zone of the session decides how it's shown, and where a day is cut. [[d_pgdt d_pgtr]]" },
         { do: "And the last 6 orders?", tells: "They come from the two ends of the month. Only the dashboard counts the evening before the 1st: 70 orders. Only their system counts the last evening: 76. That's the 6. A small rest that you can't explain makes people doubt the whole answer." }
       ],
+      cause: "The two systems cut the day at different hours: one at midnight UTC, the other at midnight in New York.",
+      proof: "Over the month the numbers are nearly the same, and hour by hour one curve is five hours behind the other.",
       fix: "agree on one time zone for reports, set the dashboard to it, and check two days together. Write the time zone next to the number, on both sides.",
       tell: "Both numbers are right, but they count different hours. Our dashboard's Tuesday starts and ends at midnight UTC, and yours at midnight in New York, five hours later. Over the month we're only 6 orders apart, and I can show you where they come from. You can set the dashboard to your time zone here. Shall we check last Tuesday together after that?" }
   ];

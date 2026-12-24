@@ -41,42 +41,42 @@ window.ROLES.push({
       "name": "Data modeling",
       "tier": "more",
       "minutes": 30,
-      "guide": "dai-mod"
+      "interview": "bi"
     },
     {
       "id": "pipelines",
       "name": "Pipelines and data quality",
       "tier": "more",
       "minutes": 30,
-      "guide": "dai-pipe"
+      "interview": "dataeng"
     },
     {
       "id": "reconcile",
       "name": "When two numbers disagree",
       "tier": "more",
       "minutes": 30,
-      "guide": "ae-rec"
+      "interview": "bi"
     },
     {
       "id": "dbt",
       "name": "dbt",
       "tier": "less",
       "minutes": 30,
-      "guide": "dai-dbt"
+      "interview": "bi"
     },
     {
       "id": "streaming",
       "name": "Batch and streaming",
       "tier": "less",
       "minutes": 35,
-      "guide": "dai-strm"
+      "interview": "design"
     },
     {
       "id": "cloud",
       "name": "Cloud data platforms",
       "tier": "less",
       "minutes": 30,
-      "guide": "dai-cloud"
+      "interview": "dataeng"
     },
     {
       "id": "llm",
@@ -217,7 +217,7 @@ window.ROLES.push({
         ],
         [
           "Guide",
-          "guide.html#dai-mod"
+          "interview.html?guide=bi#t-star"
         ]
       ],
       "topics": [
@@ -241,7 +241,7 @@ window.ROLES.push({
         ],
         [
           "Guide",
-          "guide.html#dai-pipe"
+          "interview.html?guide=dataeng#t-daily"
         ]
       ],
       "topics": [
@@ -313,7 +313,7 @@ window.ROLES.push({
         ],
         [
           "Guide",
-          "guide.html#dai-dbt"
+          "interview.html?guide=bi#t-dbt"
         ]
       ],
       "topics": [
@@ -337,7 +337,7 @@ window.ROLES.push({
         ],
         [
           "Guide",
-          "guide.html#dai-strm"
+          "interview.html?guide=design#t-batch"
         ]
       ],
       "topics": [
@@ -385,7 +385,7 @@ window.ROLES.push({
         ],
         [
           "Guide",
-          "guide.html#dai-cloud"
+          "interview.html?guide=dataeng#t-snowflake"
         ]
       ],
       "topics": [

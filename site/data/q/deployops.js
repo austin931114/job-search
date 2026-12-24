@@ -484,10 +484,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "deployops"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "q": "A customer sees 502 errors. HTTPCode_ELB_502_Count has no data points, but HTTPCode_Target_5XX_Count rises at the same time. Where did the 502s come from?",
     "o": [
@@ -499,7 +501,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "The HTTPCode_ELB metrics count only errors that the load balancer made. Errors the targets return count as HTTPCode_Target_5XX_Count. So the app, or something behind it, sent these 502s.",
+    "e": "The HTTPCode_ELB metrics count only errors that the load balancer made. Errors the targets return count as HTTPCode_Target_5XX_Count. So the app, or something behind it, sent these 502s. The load balancer counts only the 502, 503 and 504 that it makes itself in HTTPCode_ELB_5XX_Count.",
     "w": [
       "",
       "A failed connection to a target is a load balancer 502, and it would show in HTTPCode_ELB_502_Count.",
@@ -508,7 +510,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "s": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-cloudwatch-metrics.html",
     "from": [
-      "support-deploy:dops-15"
+      "support-deploy:dops-15",
+      "aws-support-prep:net-34"
     ]
   },
   {

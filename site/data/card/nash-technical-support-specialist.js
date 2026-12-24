@@ -125,8 +125,7 @@ window.CARD["nash-technical-support-specialist"] = {
   {
    "tier": "more",
    "ids": [
-    "reply",
-    "writing"
+    "reply"
    ],
    "why": "calm writing and clean escalations."
   },
@@ -180,7 +179,7 @@ window.CARD["nash-technical-support-specialist"] = {
     "why",
     "questions"
    ],
-   "why": "."
+   "why": "no job titled technical support; say why support, and why now."
   },
   {
    "tier": "less",
@@ -188,13 +187,6 @@ window.CARD["nash-technical-support-specialist"] = {
     "ind-saas"
    ],
    "why": "Nash is in its row for sales, commerce and workplace software, as delivery logistics (the vertical software row until the 2026-12-23 review); for \"why Nash\"."
-  },
-  {
-   "tier": "less",
-   "ids": [
-    "hire-fit"
-   ],
-   "why": "no job titled technical support; say why support, and why now."
   }
  ],
  "missing": []

@@ -9,7 +9,7 @@
 **Audiences covered:** recruiter-screen, hiring-manager, panel-mixed
 **Evidence strength:** Medium: Microsoft publishes its hiring steps, values and AI rule; 6 Glassdoor reports (read as search summaries) cover supply chain and sourcing roles, 2 of them from 2026, none for Site Procurement Manager; the only Mandarin Microsoft posts found are for PM roles from 2019 to 2021 and are not used.
 **Process in one line:** an application review, sometimes a brief screening call, then 2 to 4 structured conversations of up to an hour each with the hiring manager, teammates and partners, by phone, Teams or in person (Microsoft's own steps); about 6 weeks in one 2026 senior supply chain report (candidate reports only; none for this title).
-**Study first:** [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories), [Vendors, contracts and buying](../../site/subject.html?id=vendors), [Negotiating with suppliers](../../site/subject.html?id=negotiate)
+**Study first:** [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories), [Vendors and buying: sourcing, bids, contracts and negotiation](../../site/subject.html?id=vendors)
 **Biggest risk:** no procurement, contract or construction work to point to, in structured conversations that ask for real examples from past work.
 
 ## The 15-minute version (More important)
@@ -95,22 +95,20 @@ Study sheet for the job family: [Procurement and buying](../../site/prepare.html
 
 In order of importance:
 - More important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`: every reported supply chain loop is mostly behavioral.
-- More important: [Vendors, contracts and buying](../../site/subject.html?id=vendors) `vendors`: RFI and RFP, supplier evaluation and scorecards are named.
-- More important: [Lead times, stock and freight](../../site/subject.html?id=dc-supply) `dc-supply`: ensuring continuity of supply is a named duty; freight terms may come up.
-- More important: [Negotiating with suppliers](../../site/subject.html?id=negotiate) `negotiate`: pricing and negotiation strategy is named.
+- More important: [Vendors and buying: sourcing, bids, contracts and negotiation](../../site/subject.html?id=vendors) `vendors`: RFI and RFP, supplier evaluation and scorecards are named; pricing and negotiation strategy is named; the role buys for construction projects.
+- More important: [Lead times, stock, MRP and shortages](../../site/subject.html?id=dc-supply) `dc-supply`: ensuring continuity of supply is a named duty; freight terms may come up.
 - More important: [Change orders and cost reports](../../site/subject.html?id=changes) `changes`: routing change orders and watching their impact is named.
-- More important: [Construction bids and subcontracts](../../site/subject.html?id=bids) `bids`: the role buys for construction projects.
 - More important: [Data center construction and commissioning](../../site/subject.html?id=dc-build) `dc-build`: what drives the build schedule and late equipment.
 - More important: [Risk, issues and change control](../../site/subject.html?id=pm-risk) `pm-risk`: identifying risks to contract execution and escalating them is named.
-- More important: [Delays and recovery schedules](../../site/subject.html?id=delay) `delay`: communicating delays and running contingency measures is named.
+- More important: [Scope, schedule, critical path and delays](../../site/subject.html?id=plan) `plan`: communicating delays and running contingency measures is named.
 - More important: [Supply chain cases out loud](../../site/subject.html?id=sc-case) `sc-case`: a Microsoft sourcing panel asked "how would you handle this" scenarios; work the switchgear case in its order.
 - More important: [From the offer to your first day](../../site/subject.html?id=hire-checks) `hire-checks`: the posting requires the Microsoft Cloud Background Check on hire and every two years after, a gate before day one.
-- More important: [Stakeholders and status reports](../../site/subject.html?id=pm-people) `pm-people`: working with senior stakeholders is a named duty; how to tell them about a delay.
+- More important: [Stakeholders, priorities and status reports](../../site/subject.html?id=pm-people) `pm-people`: working with senior stakeholders is a named duty; how to tell them about a delay.
 - Less important: [Excel](../../site/subject.html?id=excel) `excel`: bid comparisons and scorecards are often built in Excel; not named in the posting.
-- Less important: [Capex, opex and budget tracking](../../site/subject.html?id=capex) `capex` and [MRP, shortages and expediting](../../site/subject.html?id=mrp) `mrp`: budget and material planning context.
+- Less important: [Budget, earned value and cost forecasts](../../site/subject.html?id=pm-budget) `pm-budget`: budget and material planning context.
 - Less important: [The owner's side of capital projects](../../site/subject.html?id=pm-capital) `pm-capital`: Microsoft is the owner on these builds; who signs what, and the long-lead electrical gear.
 - Less important: [Cloud, data centers and chips](../../site/subject.html?id=ind-dc) `ind-dc`: Microsoft is in its table, with about $170 billion of capital spending in 2026; for "why Microsoft".
-- Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: why you are moving into procurement, a likely screening topic.
+- Less important: [Why this job, why them, and why you?](../../site/subject.html?id=why) `why`: why you are moving into procurement, a likely screening topic.
 - Less important: [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay`: the posting gives two levels with wide ranges, so ask which level before you talk numbers.
 - Can skip: none. No source shows a round that leaves one of these out.
 

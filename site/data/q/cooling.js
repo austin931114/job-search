@@ -40,40 +40,6 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ]
   },
   {
-    "id": "cl-02",
-    "t": "cooling",
-    "topics": [
-      "cooling"
-    ],
-    "roles": [
-      "dc-capacity"
-    ],
-    "imp": {
-      "dc-capacity": "skip"
-    },
-    "q": "An operator wants to run a hall at 30 °C inlet because the A2 class allows up to 35 °C. What does ASHRAE say the allowable range means?",
-    "o": [
-      "It is the range the facility should be designed to",
-      "It is the range the equipment is tested to function in. It is a statement of functionality, not of reliability",
-      "It is a legal limit set by code",
-      "It is the range in which the equipment warranty is guaranteed for life"
-    ],
-    "a": [
-      1
-    ],
-    "e": "ASHRAE separates the two envelopes. The recommended range is the design and operating target. The allowable range is where manufacturers test that equipment still works; running there for long periods can cost reliability, fan power, and noise. Short excursions are what it is for.",
-    "w": [
-      "That is the recommended range, 18 to 27 °C.",
-      "",
-      "The guidelines are an industry reference, not a building code.",
-      "Warranty terms come from each manufacturer. ASHRAE describes functionality, not warranties."
-    ],
-    "s": "https://www.ashrae.org/file%20library/technical%20resources/bookstore/supplemental%20files/therm-gdlns-5th-r-e-refcard.pdf",
-    "from": [
-      "datacenter-ops-prep:cl-02"
-    ]
-  },
-  {
     "id": "cl-03",
     "t": "cooling",
     "topics": [
@@ -352,7 +318,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "cooling"
     ],
     "roles": [
-      "dc-capacity"
+      "dc-capacity",
+      "pm",
+      "dc-tech"
     ],
     "imp": {
       "dc-capacity": "less"
@@ -367,7 +335,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       1
     ],
-    "e": "The DOE guide says a hot aisle and cold aisle layout is meant to prevent the hot rack exhaust from mixing with the cool supply air, and that sealing or containing the aisles improves on it. Mixing wastes cooling capacity: the units have spare capacity but the air does not reach the right place. Fix the airflow before buying more cooling.",
+    "e": "The DOE guide says a hot aisle and cold aisle layout is meant to prevent the hot rack exhaust from mixing with the cool supply air, and that sealing or containing the aisles improves on it. Mixing wastes cooling capacity: the units have spare capacity but the air does not reach the right place. Fix the airflow before buying more cooling. Empty rack slots and open cable holes let hot air flow back to the server inlets, so the top servers run hottest. Put in blanking panels and seal the holes.",
     "w": [
       "More units do not stop the mixing, and the existing ones are not full.",
       "",
@@ -376,7 +344,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "s": "https://www.energy.gov/sites/default/files/2024-07/best-practice-guide-data-center-design.pdf",
     "from": [
-      "datacenter-ops-prep:cl-12"
+      "datacenter-ops-prep:cl-12",
+      "pm-prep:dc-12",
+      "technician-prep:rk-05"
     ]
   },
   {

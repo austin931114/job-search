@@ -1,296 +1,5 @@
 // Videos and reading for study guide sections, keyed by guide section id. Video qs lists the quiz questions each video explains.
 window.MEDIA = {
-  "sup-net": {
-    "videos": [
-      {
-        "id": "AlkDbnbv7dk",
-        "title": "What happens when you type a URL into your browser?",
-        "channel": "ByteByteGo",
-        "seconds": 320,
-        "published": "2022-06-14",
-        "why": "The whole request in five minutes: the parts of a URL, the DNS lookup and its caches, the connection, the HTTP request and response, and rendering."
-      },
-      {
-        "id": "xf01fJQsagQ",
-        "title": "DNS 101 Miniseries #3 - How DNS actually works ... walking the tree",
-        "channel": "LearnCantrill",
-        "seconds": 526,
-        "published": "2022-10-05",
-        "qs": [
-          "net-01"
-        ],
-        "why": "Follows one query from the root servers to the TLD servers, then to the domain's name servers and the authoritative zone."
-      },
-      {
-        "id": "JFch3ctY6nE",
-        "title": "TCP - 12 simple ideas to explain the Transmission Control Protocol",
-        "channel": "Practical Networking",
-        "seconds": 2645,
-        "published": "2023-02-06",
-        "start": 1490,
-        "qs": [
-          "net-05",
-          "net-07"
-        ],
-        "why": "Starts at the handshake: SYN, SYN-ACK, and ACK with sequence numbers, then how FIN closes a connection and RST ends one at once."
-      },
-      {
-        "id": "j9QmMEWmcfo",
-        "title": "SSL, TLS, HTTPS Explained",
-        "channel": "ByteByteGo",
-        "seconds": 354,
-        "published": "2022-12-08",
-        "qs": [
-          "net-19",
-          "net-31",
-          "net-32"
-        ],
-        "why": "The TLS hello exchange, the server certificate, and the key exchange that sets up the session key."
-      },
-      {
-        "id": "qmpUfWN7hh4",
-        "title": "HTTP Status Codes Explained In 5 Minutes",
-        "channel": "ByteByteGo",
-        "seconds": 306,
-        "published": "2023-10-12",
-        "qs": [
-          "net-13",
-          "net-33",
-          "net-34"
-        ],
-        "why": "The five classes of status codes and the common codes in each, so you can tell a client error from a server error at a glance."
-      },
-      {
-        "id": "BWZ-MHIhqjM",
-        "title": "What is Subnetting? - Subnetting Mastery - Part 1 of 7",
-        "channel": "Practical Networking",
-        "seconds": 517,
-        "published": "2018-05-22",
-        "qs": [
-          "net-36"
-        ],
-        "why": "CIDR notation and subnet masks, and how to find a block's size, network address, broadcast address, and usable hosts."
-      },
-      {
-        "id": "0y6FtKsg6J4",
-        "title": "What is OSI Model | Real World Examples",
-        "channel": "ByteByteGo",
-        "seconds": 285,
-        "published": "2022-12-23",
-        "qs": [
-          "net-38"
-        ],
-        "why": "The seven layers, following real data as each layer adds its header on the way out and removes it on the way in."
-      },
-      {
-        "id": "_6aL4m8aDjc",
-        "title": "How to Use the dig Command in Linux | DNS Lookup Tutorial",
-        "channel": "Learn Linux TV",
-        "seconds": 856,
-        "published": "2024-12-27",
-        "qs": [
-          "net-27"
-        ],
-        "why": "Hands-on dig: A, MX, TXT, and NS records, asking one name server, +short, and reading the TTL in an answer."
-      },
-      {
-        "id": "b1K0CNYxtC0",
-        "title": "How do I fix Connection refused or Connection timed out errors when connecting to an EC2 instance?",
-        "channel": "Amazon Web Services",
-        "seconds": 533,
-        "published": "2023-07-07",
-        "qs": [
-          "net-08"
-        ],
-        "why": "From the AWS Knowledge Center: check the status checks and network settings, then fix the instance with EC2 Serial Console, Session Manager, or the AWSSupport-TroubleshootSSH runbook."
-      }
-    ],
-    "docs": [
-      {
-        "url": "https://aws.amazon.com/blogs/mobile/what-happens-when-you-type-a-url-into-your-browser/",
-        "title": "What happens when you type a URL into your browser?",
-        "site": "AWS blog",
-        "why": "The same interview question in writing: DNS lookup, the TCP connection, TLS, the HTTP request, and the response."
-      },
-      {
-        "url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/welcome-dns-service.html",
-        "title": "How internet traffic is routed to your website or web application",
-        "why": "One lookup step by step: resolver, root server, .com TLD server, Route 53 name servers, and caching for the TTL."
-      },
-      {
-        "url": "https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/three-way-handshake-via-tcpip",
-        "title": "The three-way handshake via TCP/IP",
-        "site": "Microsoft Learn",
-        "why": "A real SYN, SYN-ACK, ACK capture frame by frame, with what each TCP flag means."
-      },
-      {
-        "url": "https://www.cloudflare.com/learning/ssl/what-happens-in-a-tls-handshake/",
-        "title": "What happens in a TLS handshake?",
-        "site": "Cloudflare Learning Center",
-        "why": "The handshake steps in plain language, what TLS 1.3 changes, and how the client checks the certificate."
-      },
-      {
-        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status",
-        "title": "HTTP response status codes",
-        "why": "Every standard status code by class, with a short description of each."
-      },
-      {
-        "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-troubleshooting.html",
-        "title": "Troubleshoot your Application Load Balancers",
-        "why": "Likely causes of each load balancer error, such as 502, 503, and 504. This is how status codes appear in support cases."
-      },
-      {
-        "url": "https://docs.aws.amazon.com/vpc/latest/userguide/subnet-sizing.html",
-        "title": "Subnet CIDR blocks",
-        "why": "Subnet sizes from /28 to /16, and the five addresses AWS reserves in every subnet."
-      },
-      {
-        "url": "https://everything.curl.dev/usingcurl/verbose/",
-        "title": "curl: verbose output",
-        "site": "everything curl (curl project)",
-        "why": "How to read curl -v: the connection and TLS lines, then every request and response header."
-      }
-    ]
-  },
-  "sup-linux": {
-    "videos": [
-      {
-        "id": "XpFsMB6FoOs",
-        "title": "How Does Linux Boot Process Work?",
-        "channel": "ByteByteGo",
-        "seconds": 284,
-        "published": "2023-12-12",
-        "qs": [
-          "lin-01"
-        ],
-        "why": "The boot chain in five minutes: BIOS or UEFI, GRUB, the kernel, and systemd bringing the system up."
-      },
-      {
-        "id": "4bJmzHh4pg0",
-        "title": "How to Interpret Load Average in Linux (Linux Crash Course Series)",
-        "channel": "Learn Linux TV",
-        "seconds": 922,
-        "published": "2022-08-16",
-        "qs": [
-          "lin-02"
-        ],
-        "why": "What the three load average numbers mean and how to judge them against the number of CPUs."
-      },
-      {
-        "id": "ZjqF6aJBAKc",
-        "title": "How to find and free up Linux disk space | RHEL Field Guide",
-        "channel": "Red Hat",
-        "seconds": 409,
-        "published": "2026-04-22",
-        "qs": [
-          "lin-04"
-        ],
-        "why": "Works a \"No space left on device\" error: df to confirm, du and sort to find what grew, find for large files."
-      },
-      {
-        "id": "6KjMlm8hhFA",
-        "title": "Linux inodes Explained",
-        "channel": "tutoriaLinux",
-        "seconds": 533,
-        "published": "2020-12-01",
-        "qs": [
-          "lin-03"
-        ],
-        "why": "What an inode is and what it holds. Pair it with df -i from the reading list: a disk can run out of inodes before it runs out of space."
-      },
-      {
-        "id": "LNnGV8pmROk",
-        "title": "How to use Linux log files for troubleshooting errors | RHEL Field Guide",
-        "channel": "Red Hat",
-        "seconds": 450,
-        "published": "2026-07-07",
-        "qs": [
-          "lin-11"
-        ],
-        "why": "Debugs a web service that will not start, using systemctl and journalctl, then the classic log files."
-      },
-      {
-        "id": "cBeHlHlIf5c",
-        "title": "Linux file permissions and chmod explained | RHEL Field Guide",
-        "channel": "Red Hat",
-        "seconds": 755,
-        "published": "2026-06-23",
-        "qs": [
-          "lin-25"
-        ],
-        "why": "Reads ls -l output, explains owner, group, and other, and the octal numbers behind chmod."
-      },
-      {
-        "id": "R38SqEtYM9Y",
-        "title": "How do I fix \"Permission denied (publickey)\" or \"Authentication failed, permission denied\" errors?",
-        "channel": "Amazon Web Services",
-        "seconds": 411,
-        "published": "2024-06-12",
-        "qs": [
-          "lin-07"
-        ],
-        "why": "From the AWS Knowledge Center: how to fix the SSH key error on an EC2 instance. The matching article is in the reading list below."
-      }
-    ],
-    "docs": [
-      {
-        "url": "https://man7.org/linux/man-pages/man7/bootup.7.html",
-        "title": "bootup(7): the systemd boot process",
-        "why": "Firmware, boot loader, kernel and initrd, then systemd working through its targets."
-      },
-      {
-        "url": "https://repost.aws/knowledge-center/ec2-linux-kernel-panic-unable-mount",
-        "title": "Troubleshoot kernel panic errors in EC2 instances",
-        "site": "AWS re:Post Knowledge Center",
-        "why": "How AWS Support recovers an instance that cannot boot: attach the root volume to a rescue instance and repair it."
-      },
-      {
-        "url": "https://netflixtechblog.com/linux-performance-analysis-in-60-000-milliseconds-accc10403c55",
-        "title": "Linux performance analysis in 60,000 milliseconds",
-        "site": "Netflix TechBlog",
-        "why": "The first ten commands to run on a slow server, and what to look for in each output."
-      },
-      {
-        "url": "https://www.brendangregg.com/blog/2017-08-08/linux-load-averages.html",
-        "title": "Linux load averages: solving the mystery",
-        "site": "Brendan Gregg",
-        "why": "Why Linux load counts tasks waiting on disk too, so a high load does not always mean busy CPUs."
-      },
-      {
-        "url": "https://man7.org/linux/man-pages/man1/df.1.html",
-        "title": "df(1)",
-        "why": "The two flags you need: -h for space and -i for inodes."
-      },
-      {
-        "url": "https://docs.aws.amazon.com/ebs/latest/userguide/recognize-expanded-volume-linux.html",
-        "title": "Extend the file system after resizing an EBS volume",
-        "why": "The EC2 fix for a full disk: growpart, then resize2fs or xfs_growfs."
-      },
-      {
-        "url": "https://man7.org/linux/man-pages/man1/journalctl.1.html",
-        "title": "journalctl(1)",
-        "why": "The flags for a failed service: -u for one unit, -b for this boot, -p for priority, -f to follow."
-      },
-      {
-        "url": "https://www.redhat.com/en/blog/introduction-chmod",
-        "title": "Linux permissions: an introduction to chmod",
-        "site": "Red Hat blog",
-        "why": "Read, write, and execute on files and directories, and the arithmetic behind 644 and 755."
-      },
-      {
-        "url": "https://repost.aws/knowledge-center/ec2-linux-resolve-ssh-connection-errors",
-        "title": "Fix \"Connection refused\" or \"Connection timed out\" errors",
-        "site": "AWS re:Post Knowledge Center",
-        "why": "For a timeout, check the security group, network ACL, and route table. For a refusal, check that sshd runs and listens on port 22."
-      },
-      {
-        "url": "https://repost.aws/knowledge-center/ec2-linux-fix-permission-denied-errors",
-        "title": "Troubleshoot permission errors when I access an EC2 instance",
-        "site": "AWS re:Post Knowledge Center",
-        "why": "The wrong user name, a missing key in authorized_keys, and permissions on .ssh, with the chmod 700 and 600 fix."
-      }
-    ]
-  },
   "sup-core": {
     "videos": [
       {
@@ -435,150 +144,6 @@ window.MEDIA = {
         "url": "https://docs.aws.amazon.com/sdkref/latest/guide/feature-retry-behavior.html",
         "title": "Retry behavior in the AWS SDKs",
         "why": "Standard and adaptive retry modes, maximum attempts, and backoff with jitter."
-      }
-    ]
-  },
-  "sup-db": {
-    "videos": [
-      {
-        "id": "mPVb-ljT-vA",
-        "title": "Recent enhancements in Amazon RDS Multi-AZ with two readable standbys - AWS Database in 15",
-        "channel": "AWS Developers",
-        "seconds": 1026,
-        "published": "2023-04-27",
-        "qs": [
-          "db-01"
-        ],
-        "why": "A Multi-AZ instance with one standby that only takes over on failure, against a Multi-AZ cluster with two readable standbys. Pair it with the read replica page for read scaling."
-      },
-      {
-        "id": "0IeLKyBl3CM",
-        "title": "AWS re:Invent 2020: Amazon Aurora storage demystified",
-        "channel": "AWS Events",
-        "seconds": 1457,
-        "published": "2021-02-05",
-        "qs": [
-          "db-26"
-        ],
-        "why": "The Aurora storage team explains the volume behind \"6 copies across 3 Availability Zones\": how writes flow, scaling, and durability (from about 19:05)."
-      },
-      {
-        "id": "0qyuSZm4i3E",
-        "title": "Why do I get the \"Too many connections\" error when connecting to my Amazon Aurora MySQL instance?",
-        "channel": "Amazon Web Services",
-        "seconds": 264,
-        "published": "2025-07-29",
-        "qs": [
-          "db-04",
-          "db-34"
-        ],
-        "why": "From the AWS Knowledge Center: count open connections, stop idle ones, then raise max_connections or scale. For pooling, see RDS Proxy below."
-      },
-      {
-        "id": "oNXy2GZ-phQ",
-        "title": "Amazon CloudWatch Database Insights",
-        "channel": "Amazon Web Services",
-        "seconds": 580,
-        "published": "2025-03-04",
-        "qs": [
-          "db-24"
-        ],
-        "why": "A tour of Database Insights, which replaced the Performance Insights dashboard (the Performance Insights API still works): database load, the top SQL, and operating system processes."
-      },
-      {
-        "id": "_r_SyJaJLFo",
-        "title": "How do I troubleshoot a slow-running query and improve my query performance in Amazon RDS for MySQL?",
-        "channel": "Amazon Web Services",
-        "seconds": 293,
-        "published": "2025-02-20",
-        "qs": [
-          "db-20"
-        ],
-        "why": "Metrics, the slow query log, the process list, and EXPLAIN to check index use. It shows the Performance Insights dashboard, which Database Insights has since replaced. The Performance Insights API still works."
-      },
-      {
-        "id": "OhKVFQBYnYY",
-        "title": "Understanding and Avoiding DynamoDB Throttling - Amazon DynamoDB Nuggets",
-        "channel": "Amazon Web Services",
-        "seconds": 314,
-        "published": "2023-07-12",
-        "qs": [
-          "db-14"
-        ],
-        "why": "Table-level throttling (not enough capacity) against partition-level throttling (a hot key), and how to tell them apart."
-      },
-      {
-        "id": "BkEu7zBWge8",
-        "title": "DynamoDB Indexes: Making the right choice between GSI and LSI - Amazon DynamoDB Nuggets",
-        "channel": "Amazon Web Services",
-        "seconds": 362,
-        "published": "2023-04-14",
-        "qs": [
-          "db-28"
-        ],
-        "why": "How to choose between a GSI and an LSI, and the one reason to pick an LSI: strongly consistent reads."
-      },
-      {
-        "id": "vqgSdD5vkS0",
-        "title": "How do I migrate to an Amazon RDS or Aurora MySQL DB instance using AWS DMS?",
-        "channel": "Amazon Web Services",
-        "seconds": 308,
-        "published": "2021-12-20",
-        "qs": [
-          "db-31"
-        ],
-        "why": "A DMS migration end to end: replication instance, endpoints, the task and its migration type (2:43), and monitoring."
-      }
-    ],
-    "docs": [
-      {
-        "url": "https://aws.amazon.com/rds/features/read-replicas/",
-        "title": "Amazon RDS read replicas",
-        "site": "AWS",
-        "why": "A comparison table of Multi-AZ, Multi-Region, and read replicas: synchronous against asynchronous, availability against read scaling."
-      },
-      {
-        "url": "https://aws.amazon.com/rds/aurora/faqs/",
-        "title": "Amazon Aurora FAQs",
-        "site": "AWS",
-        "why": "The exact numbers: six copies across three Availability Zones. Aurora keeps writing after losing two copies and keeps reading after losing three."
-      },
-      {
-        "url": "https://repost.aws/knowledge-center/rds-cannot-connect",
-        "title": "Troubleshoot Amazon RDS connection issues",
-        "site": "AWS re:Post Knowledge Center",
-        "why": "Security groups, public access, route tables, network ACLs, and DNS or endpoint problems."
-      },
-      {
-        "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.html",
-        "title": "Amazon RDS Proxy",
-        "why": "Pools and reuses connections, queues extra ones during a surge, and keeps application connections open through a failover."
-      },
-      {
-        "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PerfInsights.html",
-        "title": "Monitoring DB load with CloudWatch Database Insights",
-        "why": "Database load filtered by waits, SQL statements, hosts, or users. It replaced the Performance Insights dashboard. The Performance Insights API still works."
-      },
-      {
-        "url": "https://repost.aws/knowledge-center/rds-mysql-slow-query",
-        "title": "Troubleshoot slow queries in RDS for MySQL",
-        "site": "AWS re:Post Knowledge Center",
-        "why": "The article behind the slow query video, with EXPLAIN and EXPLAIN ANALYZE."
-      },
-      {
-        "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-partition-key-design.html",
-        "title": "Designing partition keys in DynamoDB",
-        "why": "Per-partition limits of 3,000 read units and 1,000 write units per second, and write sharding for hot keys."
-      },
-      {
-        "url": "https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Introduction.Components.html",
-        "title": "Components of AWS DMS",
-        "why": "Replication instances, endpoints, and tasks, and the three migration types: full load, full load plus CDC, and CDC only."
-      },
-      {
-        "url": "https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Task.CDC.html",
-        "title": "Ongoing replication with AWS DMS",
-        "why": "How DMS reads changes from the source transaction log, and how to start from a chosen point."
       }
     ]
   },
@@ -768,7 +333,8 @@ window.MEDIA = {
         "url": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/handling-errors.html#handling-errors-red-cluster-status",
         "title": "Troubleshooting Amazon OpenSearch Service",
         "why": "The official steps for red and yellow cluster status, and related failures such as JVM memory errors."
-      }
+      },
+      { title: "Kinesis Data Streams terminology and concepts", url: "https://docs.aws.amazon.com/streams/latest/dev/key-concepts.html", why: "Shards, partition keys, sequence numbers, and capacity modes." }
     ]
   },
   "sup-ml": {
@@ -951,7 +517,7 @@ window.MEDIA = {
         "seconds": 243,
         "published": "2026-06-22",
         "qs": [
-          "bd-04",
+          "spk-17",
           "bd-19"
         ],
         "why": "From the AWS Knowledge Center. The fixes are the same as for \"Container killed by YARN for exceeding memory limits\": more memory, more partitions, fewer cores per executor."
@@ -991,50 +557,6 @@ window.MEDIA = {
       }
     ]
   },
-  "ana-sql": {
-    "docs": [
-      {
-        "title": "Aggregate functions (WHERE and HAVING)",
-        "url": "https://www.postgresql.org/docs/current/tutorial-agg.html"
-      },
-      {
-        "title": "Joins between tables",
-        "url": "https://www.postgresql.org/docs/current/tutorial-join.html"
-      },
-      {
-        "title": "Window functions tutorial",
-        "url": "https://www.postgresql.org/docs/current/tutorial-window.html"
-      },
-      {
-        "title": "Window function list (ROW_NUMBER, RANK, LAG)",
-        "url": "https://www.postgresql.org/docs/current/functions-window.html"
-      },
-      {
-        "title": "Subquery expressions (NOT IN and NULL)",
-        "url": "https://www.postgresql.org/docs/current/functions-subquery.html"
-      }
-    ]
-  },
-  "ana-stats": {
-    "docs": [
-      {
-        "title": "NIST: critical values and p-values",
-        "url": "https://www.itl.nist.gov/div898/handbook/prc/section1/prc131.htm"
-      },
-      {
-        "title": "NIST: confidence limits for the mean",
-        "url": "https://www.itl.nist.gov/div898/handbook/eda/section3/eda352.htm"
-      },
-      {
-        "title": "NIST: scatter plots and cause",
-        "url": "https://www.itl.nist.gov/div898/handbook/eda/section3/scatterp.htm"
-      },
-      {
-        "title": "OpenIntro Statistics, a free textbook",
-        "url": "https://www.openintro.org/book/os/"
-      }
-    ]
-  },
   "ana-excel": {
     "docs": [
       {
@@ -1048,42 +570,6 @@ window.MEDIA = {
       {
         "title": "Show different calculations in PivotTable value fields",
         "url": "https://support.microsoft.com/en-us/excel/show-different-calculations-in-pivottable-value-fields"
-      }
-    ]
-  },
-  "ana-bi": {
-    "docs": [
-      {
-        "title": "Star schema and Power BI",
-        "url": "https://learn.microsoft.com/en-us/power-bi/guidance/star-schema"
-      },
-      {
-        "title": "Measures in Power BI Desktop",
-        "url": "https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-measures"
-      },
-      {
-        "title": "CALCULATE function",
-        "url": "https://learn.microsoft.com/en-us/dax/calculate-function-dax"
-      },
-      {
-        "title": "Tableau level of detail expressions",
-        "url": "https://help.tableau.com/current/pro/desktop/en-us/calculations_calculatedfields_lod_overview.htm"
-      },
-      {
-        "title": "Tableau order of operations",
-        "url": "https://help.tableau.com/current/pro/desktop/en-us/order_of_operations.htm"
-      }
-    ]
-  },
-  "ana-case": {
-    "docs": [
-      {
-        "title": "Capital One: 4 tips to ace your case interview",
-        "url": "https://www.capitalonecareers.com/4-tips-to-ace-your-capital-one-case-interview-101-students"
-      },
-      {
-        "title": "Capital One: cracking the business analyst interview",
-        "url": "https://www.capitalonecareers.com/en/cracking-the-business-analyst-interview-students-101-cdev"
       }
     ]
   },
@@ -1120,50 +606,6 @@ window.MEDIA = {
       {
         "title": "FHFA 2027 conforming loan limit",
         "url": "https://www.fhfa.gov/news/news-release/fhfa-announces-conforming-loan-limit-for-2027"
-      }
-    ]
-  },
-  "ana-sales": {
-    "docs": [
-      {
-        "title": "Trailhead: configure sales forecasting",
-        "url": "https://trailhead.salesforce.com/content/learn/modules/sales-forecasting/configure-sales-forecasting-in-salesforce"
-      },
-      {
-        "title": "Salesforce: stage to forecast category mapping",
-        "url": "https://help.salesforce.com/s/articleView?id=sales.faq_forecasts_category_mapping.htm&type=5"
-      },
-      {
-        "title": "Salesforce: report formats",
-        "url": "https://help.salesforce.com/s/articleView?id=analytics.reports_changing_format.htm&type=5"
-      },
-      {
-        "title": "HubSpot for Startups: what is pipeline coverage",
-        "url": "https://www.hubspot.com/startups/resources/know-your-numbers/what-is-pipeline-coverage"
-      },
-      {
-        "title": "Cisco fiscal 2022 fourth quarter results (ARR and RPO)",
-        "url": "https://investor.cisco.com/news/news-details/2022/CISCO-REPORTS-FOURTH-QUARTER-AND-FISCAL-YEAR-2022-EARNINGS/default.aspx"
-      },
-      {
-        "title": "a16z: 16 startup metrics (bookings, revenue, ARR)",
-        "url": "https://a16z.com/16-startup-metrics/"
-      }
-    ]
-  },
-  "ana-ba": {
-    "docs": [
-      {
-        "title": "The Scrum Guide",
-        "url": "https://scrumguides.org/scrum-guide.html"
-      },
-      {
-        "title": "Manifesto for Agile Software Development",
-        "url": "https://agilemanifesto.org/"
-      },
-      {
-        "title": "NCUA: interest rate risk supervisory framework",
-        "url": "https://ncua.gov/regulation-supervision/letters-credit-unions-other-guidance/updates-interest-rate-risk-supervisory-framework-0"
       }
     ]
   },
@@ -1204,23 +646,10 @@ window.MEDIA = {
       {
         "title": "OPM: structured interviews",
         "url": "https://www.opm.gov/policy-data-oversight/assessment-and-selection/structured-interviews/"
-      }
-    ]
-  },
-  "ana-behav": {
-    "docs": [
-      {
-        "title": "Freddie Mac: values and competencies",
-        "url": "https://careers.freddiemac.com/us/en/values-and-competencies"
       },
-      {
-        "title": "Freddie Mac: competency-based interviewing",
-        "url": "https://careers.freddiemac.com/us/en/blogarticle/ask-the-talent-team-what-is-competency-based-interviewing"
-      },
-      {
-        "title": "Capital One: how we work",
-        "url": "https://www.capitalonecareers.com/how-we-work"
-      }
+      { title: "Freddie Mac: values and competencies", url: "https://careers.freddiemac.com/us/en/values-and-competencies" },
+      { title: "Freddie Mac: competency-based interviewing", url: "https://careers.freddiemac.com/us/en/blogarticle/ask-the-talent-team-what-is-competency-based-interviewing" },
+      { title: "Capital One: how we work", url: "https://www.capitalonecareers.com/how-we-work" }
     ]
   },
   "dai-sql": {
@@ -1269,7 +698,8 @@ window.MEDIA = {
         "title": "Window Functions in SQLite",
         "url": "https://www.sqlite.org/windowfunctions.html",
         "why": "SQLite window syntax, frame types, built-in window functions and FILTER."
-      }
+      },
+      { title: "Joins between tables", url: "https://www.postgresql.org/docs/current/tutorial-join.html" }
     ]
   },
   "dai-py": {
@@ -1313,241 +743,6 @@ window.MEDIA = {
         "title": "How to parametrize fixtures and test functions",
         "url": "https://docs.pytest.org/en/stable/how-to/parametrize.html",
         "why": "Running one test over many inputs, including stacked decorators."
-      }
-    ]
-  },
-  "dai-mod": {
-    "docs": [
-      {
-        "title": "Four-step dimensional design process",
-        "url": "https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/four-4-step-design-process",
-        "why": "The order of design decisions from business process to facts."
-      },
-      {
-        "title": "Grain",
-        "url": "https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/grain/",
-        "why": "Why the grain is declared first and why grains are never mixed."
-      },
-      {
-        "title": "Type 2: add new row",
-        "url": "https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/type-2",
-        "why": "How type 2 versions use new surrogate keys and administrative columns."
-      },
-      {
-        "title": "Multivalued dimensions and bridge tables",
-        "url": "https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/multivalued-dimension-bridge-table",
-        "why": "Bridge tables for many-to-many and point-in-time constraints."
-      },
-      {
-        "title": "Modeling fact tables in Warehouse",
-        "url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/dimensional-modeling-fact-tables",
-        "why": "Fact table types and additive, semi-additive, and non-additive measures."
-      },
-      {
-        "title": "Modeling dimension tables in Warehouse",
-        "url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/dimensional-modeling-dimension-tables",
-        "why": "Surrogate keys, denormalization, hierarchies, SCD types, and special dimensions."
-      },
-      {
-        "title": "Understand star schema and the importance for Power BI",
-        "url": "https://learn.microsoft.com/en-us/power-bi/guidance/star-schema",
-        "why": "Star schema concepts applied to Power BI semantic models."
-      },
-      {
-        "title": "dbt snapshots",
-        "url": "https://docs.getdbt.com/docs/build/snapshots",
-        "why": "dbt snapshot configuration, strategies, meta columns, and hard deletes."
-      }
-    ]
-  },
-  "dai-pipe": {
-    "docs": [
-      {
-        "title": "Best practices (Airflow)",
-        "url": "https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html",
-        "why": "Idempotent tasks, avoiding now() in tasks, top-level code, and testing DAGs"
-      },
-      {
-        "title": "Timetables (Airflow)",
-        "url": "https://airflow.apache.org/docs/apache-airflow/stable/authoring-and-scheduling/timetable.html",
-        "why": "CronTriggerTimetable versus CronDataIntervalTimetable and catchup behavior in Airflow 3"
-      },
-      {
-        "title": "Upgrading to Airflow 3",
-        "url": "https://airflow.apache.org/docs/apache-airflow/stable/installation/upgrading_to_airflow3.html",
-        "why": "Changed defaults, removed SLAs, and the dataset to asset rename"
-      },
-      {
-        "title": "DAGs (Airflow)",
-        "url": "https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/dags.html",
-        "why": "Trigger rules, branching, and depends_on_past"
-      },
-      {
-        "title": "Deferrable operators and triggers (Airflow)",
-        "url": "https://airflow.apache.org/docs/apache-airflow/stable/authoring-and-scheduling/deferring.html",
-        "why": "How deferral frees worker slots through the triggerer"
-      },
-      {
-        "title": "Incremental models (dbt)",
-        "url": "https://docs.getdbt.com/docs/build/incremental-models",
-        "why": "is_incremental, unique_key, full refresh, and on_schema_change"
-      },
-      {
-        "title": "Data tests (dbt)",
-        "url": "https://docs.getdbt.com/docs/build/data-tests",
-        "why": "Generic and singular data tests and how they pass or fail"
-      },
-      {
-        "title": "Manage data quality with pipeline expectations (Databricks)",
-        "url": "https://docs.databricks.com/aws/en/ldp/expectations",
-        "why": "Warn, drop, and fail actions for Lakeflow pipeline expectations"
-      },
-      {
-        "title": "Constraints (Delta Lake)",
-        "url": "https://docs.delta.io/delta-constraints/",
-        "why": "NOT NULL and CHECK constraints on Delta tables"
-      }
-    ]
-  },
-  "dai-dbt": {
-    "docs": [
-      {
-        "title": "Configure incremental materializations",
-        "url": "https://docs.getdbt.com/docs/build/incremental-models",
-        "why": "is_incremental, this, unique_key, full refresh, and on_schema_change."
-      },
-      {
-        "title": "About incremental strategy",
-        "url": "https://docs.getdbt.com/docs/build/incremental-strategy",
-        "why": "The five built-in strategies and how each applies new rows."
-      },
-      {
-        "title": "Incremental microbatch",
-        "url": "https://docs.getdbt.com/docs/build/incremental-microbatch",
-        "why": "Time-batched incremental builds with event_time, batch_size, begin, and lookback."
-      },
-      {
-        "title": "Materializations",
-        "url": "https://docs.getdbt.com/docs/build/materializations",
-        "why": "View, table, incremental, ephemeral, and materialized view with pros and cons."
-      },
-      {
-        "title": "Add data tests to your DAG",
-        "url": "https://docs.getdbt.com/docs/build/data-tests",
-        "why": "Generic and singular data tests and storing failures."
-      },
-      {
-        "title": "Unit tests",
-        "url": "https://docs.getdbt.com/docs/build/unit-tests",
-        "why": "Testing model logic on static inputs with given and expect."
-      },
-      {
-        "title": "Add snapshots to your DAG",
-        "url": "https://docs.getdbt.com/docs/build/snapshots",
-        "why": "Snapshot strategies, meta columns, and hard_deletes."
-      },
-      {
-        "title": "Defer",
-        "url": "https://docs.getdbt.com/reference/node-selection/defer",
-        "why": "How deferral resolves ref against a state manifest for Slim CI."
-      },
-      {
-        "title": "How we structure our dbt projects",
-        "url": "https://docs.getdbt.com/best-practices/how-we-structure/1-guide-overview",
-        "why": "Staging, intermediate, and marts layers."
-      }
-    ]
-  },
-  "dai-strm": {
-    "docs": [
-      {
-        "title": "Spark SQL performance tuning",
-        "url": "https://spark.apache.org/docs/latest/sql-performance-tuning.html",
-        "why": "Shuffle partitions, broadcast joins, join hints, and adaptive query execution with skew handling."
-      },
-      {
-        "title": "Spark RDD programming guide",
-        "url": "https://spark.apache.org/docs/latest/rdd-programming-guide.html",
-        "why": "Lazy transformations, actions, shuffle operations, repartition and coalesce, and persistence."
-      },
-      {
-        "title": "Tuning Spark",
-        "url": "https://spark.apache.org/docs/latest/tuning.html",
-        "why": "Memory management, parallelism, and the fix for out-of-memory reduce tasks."
-      },
-      {
-        "title": "Structured Streaming APIs on DataFrames and Datasets",
-        "url": "https://spark.apache.org/docs/latest/streaming/apis-on-dataframes-and-datasets.html",
-        "why": "Watermarks, stream-stream joins, triggers, output modes, and checkpoint recovery."
-      },
-      {
-        "title": "Kafka design",
-        "url": "https://kafka.apache.org/44/design/design/",
-        "why": "Consumer groups, delivery semantics, replication, and log compaction."
-      },
-      {
-        "title": "Kafka producer configs",
-        "url": "https://kafka.apache.org/44/configuration/producer-configs/",
-        "why": "Defaults for acks, enable.idempotence, partitioner, and transactional.id."
-      },
-      {
-        "title": "Flink timely stream processing",
-        "url": "https://nightlies.apache.org/flink/flink-docs-stable/docs/concepts/time/",
-        "why": "Event time, processing time, watermarks, and lateness."
-      },
-      {
-        "title": "Flink windows",
-        "url": "https://nightlies.apache.org/flink/flink-docs-stable/docs/dev/datastream/operators/windows/",
-        "why": "Tumbling, sliding, and session windows, allowed lateness, and late-data side outputs."
-      },
-      {
-        "title": "Kinesis Data Streams terminology and concepts",
-        "url": "https://docs.aws.amazon.com/streams/latest/dev/key-concepts.html",
-        "why": "Shards, partition keys, sequence numbers, and capacity modes."
-      }
-    ]
-  },
-  "dai-cloud": {
-    "docs": [
-      {
-        "title": "Overview of warehouses",
-        "url": "https://docs.snowflake.com/en/user-guide/warehouses-overview",
-        "why": "Warehouse sizes, credit doubling, per-second billing, and multi-cluster against resize."
-      },
-      {
-        "title": "Understanding and using Time Travel",
-        "url": "https://docs.snowflake.com/en/user-guide/data-time-travel",
-        "why": "Retention by edition, UNDROP, cloning past states, and Fail-safe."
-      },
-      {
-        "title": "Clustering keys and clustered tables",
-        "url": "https://docs.snowflake.com/en/user-guide/tables-clustering-keys",
-        "why": "When a clustering key pays off and how to choose its columns."
-      },
-      {
-        "title": "Work with Delta Lake table history",
-        "url": "https://docs.databricks.com/aws/en/tables/history",
-        "why": "Time travel syntax, retention settings, RESTORE, and the effect of VACUUM."
-      },
-      {
-        "title": "Use liquid clustering for tables",
-        "url": "https://docs.databricks.com/aws/en/tables/clustering",
-        "why": "Why liquid clustering replaces partitioning and ZORDER for new tables."
-      },
-      {
-        "title": "Optimize Athena data",
-        "url": "https://docs.aws.amazon.com/athena/latest/ug/performance-tuning-data-optimization-techniques.html",
-        "why": "Partition keys, small files, columnar formats, and compression in Athena."
-      },
-      {
-        "title": "Estimate and control costs",
-        "url": "https://docs.cloud.google.com/bigquery/docs/best-practices-costs",
-        "why": "BigQuery on-demand billing, LIMIT behavior, preview, dry run, and maximum bytes billed."
-      },
-      {
-        "title": "Azure Data Lake Storage hierarchical namespace",
-        "url": "https://learn.microsoft.com/en-us/azure/storage/blobs/data-lake-storage-namespace",
-        "why": "Atomic directory operations and the one-way switch from a flat namespace."
       }
     ]
   },
@@ -1867,5 +1062,121 @@ window.MEDIA = {
         "why": "The seven values of the Aligned DNA."
       }
     ]
-  }
+  },
+  "network#open": { videos: [
+      { id: "AlkDbnbv7dk", title: "What happens when you type a URL into your browser?", channel: "ByteByteGo", seconds: 320, published: "2022-06-14", why: "The whole request in five minutes: the parts of a URL, the DNS lookup and its caches, the connection, the HTTP request and response, and rendering." }
+    ] },
+  "network#dns": { videos: [
+      { id: "xf01fJQsagQ", title: "DNS 101 Miniseries #3 - How DNS actually works ... walking the tree", channel: "LearnCantrill", seconds: 526, published: "2022-10-05", qs: [
+          "net-01"
+        ], why: "Follows one query from the root servers to the TLD servers, then to the domain's name servers and the authoritative zone." }
+    ] },
+  "network#handshake": { videos: [
+      { id: "JFch3ctY6nE", title: "TCP - 12 simple ideas to explain the Transmission Control Protocol", channel: "Practical Networking", seconds: 2645, published: "2023-02-06", start: 1490, qs: [
+          "net-05",
+          "net-07"
+        ], why: "Starts at the handshake: SYN, SYN-ACK, and ACK with sequence numbers, then how FIN closes a connection and RST ends one at once." },
+      { id: "b1K0CNYxtC0", title: "How do I fix Connection refused or Connection timed out errors when connecting to an EC2 instance?", channel: "Amazon Web Services", seconds: 533, published: "2023-07-07", qs: [
+          "net-08"
+        ], why: "From the AWS Knowledge Center: check the status checks and network settings, then fix the instance with EC2 Serial Console, Session Manager, or the AWSSupport-TroubleshootSSH runbook." }
+    ] },
+  "network#tls": { videos: [
+      { id: "j9QmMEWmcfo", title: "SSL, TLS, HTTPS Explained", channel: "ByteByteGo", seconds: 354, published: "2022-12-08", qs: [
+          "net-19",
+          "net-31",
+          "net-32"
+        ], why: "The TLS hello exchange, the server certificate, and the key exchange that sets up the session key." }
+    ] },
+  "network#http": { videos: [
+      { id: "qmpUfWN7hh4", title: "HTTP Status Codes Explained In 5 Minutes", channel: "ByteByteGo", seconds: 306, published: "2023-10-12", qs: [
+          "net-13",
+          "net-33",
+          "dops-15"
+        ], why: "The five classes of status codes and the common codes in each, so you can tell a client error from a server error at a glance." }
+    ] },
+  "network#cidr": { videos: [
+      { id: "BWZ-MHIhqjM", title: "What is Subnetting? - Subnetting Mastery - Part 1 of 7", channel: "Practical Networking", seconds: 517, published: "2018-05-22", qs: [
+          "net-36"
+        ], why: "CIDR notation and subnet masks, and how to find a block's size, network address, broadcast address, and usable hosts." }
+    ] },
+  "network#layers": { videos: [
+      { id: "0y6FtKsg6J4", title: "What is OSI Model | Real World Examples", channel: "ByteByteGo", seconds: 285, published: "2022-12-23", qs: [
+          "net-38"
+        ], why: "The seven layers, following real data as each layer adds its header on the way out and removes it on the way in." }
+    ] },
+  "network#dig": { videos: [
+      { id: "_6aL4m8aDjc", title: "How to Use the dig Command in Linux | DNS Lookup Tutorial", channel: "Learn Linux TV", seconds: 856, published: "2024-12-27", qs: [
+          "net-27"
+        ], why: "Hands-on dig: A, MX, TXT, and NS records, asking one name server, +short, and reading the TTL in an answer." }
+    ] },
+  "linux#boot": { videos: [
+      { id: "XpFsMB6FoOs", title: "How Does Linux Boot Process Work?", channel: "ByteByteGo", seconds: 284, published: "2023-12-12", qs: [
+          "lin-01"
+        ], why: "The boot chain in five minutes: BIOS or UEFI, GRUB, the kernel, and systemd bringing the system up." }
+    ] },
+  "linux#load": { videos: [
+      { id: "4bJmzHh4pg0", title: "How to Interpret Load Average in Linux (Linux Crash Course Series)", channel: "Learn Linux TV", seconds: 922, published: "2022-08-16", qs: [
+          "lin-02"
+        ], why: "What the three load average numbers mean and how to judge them against the number of CPUs." }
+    ] },
+  "linux#full": { videos: [
+      { id: "ZjqF6aJBAKc", title: "How to find and free up Linux disk space | RHEL Field Guide", channel: "Red Hat", seconds: 409, published: "2026-04-22", qs: [
+          "lin-04"
+        ], why: "Works a \"No space left on device\" error: df to confirm, du and sort to find what grew, find for large files." },
+      { id: "6KjMlm8hhFA", title: "Linux inodes Explained", channel: "tutoriaLinux", seconds: 533, published: "2020-12-01", qs: [
+          "lin-03"
+        ], why: "What an inode is and what it holds. Pair it with df -i from the reading list: a disk can run out of inodes before it runs out of space." }
+    ] },
+  "linux#logs": { videos: [
+      { id: "LNnGV8pmROk", title: "How to use Linux log files for troubleshooting errors | RHEL Field Guide", channel: "Red Hat", seconds: 450, published: "2026-07-07", qs: [
+          "lin-11"
+        ], why: "Debugs a web service that will not start, using systemctl and journalctl, then the classic log files." }
+    ] },
+  "linux#perms": { videos: [
+      { id: "cBeHlHlIf5c", title: "Linux file permissions and chmod explained | RHEL Field Guide", channel: "Red Hat", seconds: 755, published: "2026-06-23", qs: [
+          "lin-25"
+        ], why: "Reads ls -l output, explains owner, group, and other, and the octal numbers behind chmod." }
+    ] },
+  "linux#pubkey": { videos: [
+      { id: "R38SqEtYM9Y", title: "How do I fix \"Permission denied (publickey)\" or \"Authentication failed, permission denied\" errors?", channel: "Amazon Web Services", seconds: 411, published: "2024-06-12", qs: [
+          "lin-07"
+        ], why: "From the AWS Knowledge Center: how to fix the SSH key error on an EC2 instance. The matching article is in the reading list below." }
+    ] },
+  "db#failover": { videos: [
+      { id: "mPVb-ljT-vA", title: "Recent enhancements in Amazon RDS Multi-AZ with two readable standbys - AWS Database in 15", channel: "AWS Developers", seconds: 1026, published: "2023-04-27", qs: [
+          "db-01"
+        ], why: "A Multi-AZ instance with one standby that only takes over on failure, against a Multi-AZ cluster with two readable standbys. Pair it with the read replica page for read scaling." },
+      { id: "0IeLKyBl3CM", title: "AWS re:Invent 2020: Amazon Aurora storage demystified", channel: "AWS Events", seconds: 1457, published: "2021-02-05", qs: [
+          "db-26"
+        ], why: "The Aurora storage team explains the volume behind \"6 copies across 3 Availability Zones\": how writes flow, scaling, and durability (from about 19:05)." }
+    ] },
+  "db#pool": { videos: [
+      { id: "0qyuSZm4i3E", title: "Why do I get the \"Too many connections\" error when connecting to my Amazon Aurora MySQL instance?", channel: "Amazon Web Services", seconds: 264, published: "2025-07-29", qs: [
+          "db-04",
+          "db-34"
+        ], why: "From the AWS Knowledge Center: count open connections, stop idle ones, then raise max_connections or scale. For pooling, see RDS Proxy below." }
+    ] },
+  "db#slowcase": { videos: [
+      { id: "oNXy2GZ-phQ", title: "Amazon CloudWatch Database Insights", channel: "Amazon Web Services", seconds: 580, published: "2025-03-04", qs: [
+          "db-24"
+        ], why: "A tour of Database Insights, which replaced the Performance Insights dashboard (the Performance Insights API still works): database load, the top SQL, and operating system processes." },
+      { id: "_r_SyJaJLFo", title: "How do I troubleshoot a slow-running query and improve my query performance in Amazon RDS for MySQL?", channel: "Amazon Web Services", seconds: 293, published: "2025-02-20", qs: [
+          "db-20"
+        ], why: "Metrics, the slow query log, the process list, and EXPLAIN to check index use. It shows the Performance Insights dashboard, which Database Insights has since replaced. The Performance Insights API still works." }
+    ] },
+  "web#ddb-throttle": { videos: [
+      { id: "OhKVFQBYnYY", title: "Understanding and Avoiding DynamoDB Throttling - Amazon DynamoDB Nuggets", channel: "Amazon Web Services", seconds: 314, published: "2023-07-12", qs: [
+          "db-14"
+        ], why: "Table-level throttling (not enough capacity) against partition-level throttling (a hot key), and how to tell them apart." }
+    ] },
+  "web#ddb-keys": { videos: [
+      { id: "BkEu7zBWge8", title: "DynamoDB Indexes: Making the right choice between GSI and LSI - Amazon DynamoDB Nuggets", channel: "Amazon Web Services", seconds: 362, published: "2023-04-14", qs: [
+          "db-28"
+        ], why: "How to choose between a GSI and an LSI, and the one reason to pick an LSI: strongly consistent reads." }
+    ] },
+  "db#migrate": { videos: [
+      { id: "vqgSdD5vkS0", title: "How do I migrate to an Amazon RDS or Aurora MySQL DB instance using AWS DMS?", channel: "Amazon Web Services", seconds: 308, published: "2021-12-20", qs: [
+          "db-31"
+        ], why: "A DMS migration end to end: replication instance, endpoints, the task and its migration type (2:43), and monitoring." }
+    ] }
 };

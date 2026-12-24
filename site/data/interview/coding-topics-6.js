@@ -103,13 +103,23 @@
         ],
         [
           "**Are puzzles still asked?** Yes, but less than before at some employers. One count of 2026 questions has classic puzzles at 45% of the coding questions at big tech firms and at 21% at 38 AI companies [[p-landthelab]]. Another counted 3,432 reported questions at 25 big firms: 1,481 were coding puzzles, 355 were classes to design and 219 were SQL [[p-trueinterview]]. Both count what candidates wrote down, not how often companies ask."
-        ]
+        ],
+        "**A practical script starts the same way:** a few lines of input and the answer that you expect. Then the odd cases: an empty file, a broken line, a wrong argument, two entries at the same second. Then the size: read line by line.",
+        "**What is graded.** One interviewer wrote in 2025 what counts: how you split the problem, how clean the code is, how you take a new task, whether you explain your thinking, and whether you stay calm. The advice to other interviewers is to change to another task after 15 to 20 minutes without progress, because a good second one can still show that somebody is strong. So a bad first task is not the end. [[e-many-grade]]",
+        "**What else you may get in DevOps and support rounds:** count or compare something in a log or a CSV file, a small version of a Linux tool (write your own `tail -n` and `uniq -c`), a small file to write or to review, an API to read page by page, a broken program to repair. Our count of 57 coding tasks from these interviews has 29 puzzles and 28 scripts. The follow-ups ask about files, memory and many machines, so a simple answer that you can extend beats a clever one. Ask the recruiter which kind it will be. At the start, ask which language you may use, whether you may look things up, and whether tests will run your code.",
+        "**Do they all ask for code?** No. One person had six months of interviews without any coding [[e-hn-none]]. Another one, after about 32 companies in 2025, says that they want puzzles of medium difficulty, and not only scripts [[e-many2]]. A writer who collects such reports calls log scripts, small tools and API calls a must for every DevOps job, and hard puzzles something for the largest companies [[e-many-levels]].",
+        "**In Python:** `set()` or a dictionary for what you have seen, `Counter(rows)` to count, a `defaultdict(list)` for groups, `sorted(rows)` and a look at the last one for meetings, `while too_long: left += 1` for a window, `bisect` to halve, a `deque` and a `seen` set for steps, `append()` and `pop()` for a stack, `heapq` for a heap. Sorting 100,000 rows takes about 1.7 million steps, so sorting first is almost always fine.",
+        "**How hard they were for forward deployed and AI engineers.** Palantir: a hard grid problem in 30 minutes, medium to hard ones in another loop, and an online test of three problems where hidden tests decided [[c_palinf qb2_pal_grid qb2_pal_grid2 qb2_pal_mh qb2_pal_hr]]. Scale AI: one hard problem online [[c_scale]]. Databricks: two hard ones [[fastprep]]. Medium ones at Decagon, Cresta, Google and in a phone screen of AWS Professional Services, and an easy one at OpenAI [[qb2_decagon c_cresta fdeprep qb2_pro_blind c_openai]]. Tennr (implementation), TikTok (solutions) and ElevenLabs (online test) have them, too [[qb2_tennr qb2_tiktok qb2_eleven]]. GrowthBook promises none [[growthbook]].",
+        "**Palantir's advice:** just try something, a slow idea is a start. Look past the story: a new problem is rarely unique, and you have often solved it before in other words. Know what your code costs in memory, too, and what a faster version would change in real life. [[pal_solve pal_eff]]",
+        "**How to practice.** Two problems for each row of the table, and each one again a few days later from an empty page: about 25 problems, not 300. Give each one 25 minutes. After ten minutes without an idea, open the hint. Then write down which words in the task should have told you the approach. Practice without an editor that completes your code, as Amazon's interview page advises [[amz_topics]]. For a timed test, do two medium ones back to back."
       ],
       breaks: [
         "**Coding after ten seconds.** You solve the wrong task, and nobody can help you. Say the task back first.",
         "**Naming the hardest tool.** You say \"dynamic programming\" because it sounds right. Say first which work repeats; the name comes last.",
         "**Making it fast before it works.** A slow answer that runs is worth more than half of a fast one. HubSpot tells candidates to get it working first and perfect later [[e-hubspot]].",
-        "**Going silent when you are stuck.** Say where you are stuck. A suggestion from the interviewer is generally meant as a hint [[e-hubspot]]."
+        "**Going silent when you are stuck.** Say where you are stuck. A suggestion from the interviewer is generally meant as a hint [[e-hubspot]].",
+        "**You skip the cost.** Interviewers want time and memory, even when they move on. One Meta intern had to ask for a moment to give it. [[r-meta-int]]",
+        "**Learning solutions by heart.** One changed word in the task, and they do not fit any more."
       ],
       checks: [
         "**Brute force:** try every possibility. The slow way that surely works.",
@@ -125,7 +135,10 @@
         { q: "How do you know that your fast version is right?",
           a: "I compare it with the slow one on many small random inputs and print the first input where they differ. Small lists with only a few different values are best, because they hit repeats, empty lists and zeros quickly. Without a computer I trace one normal and one odd example by hand." },
         { q: "How do you judge whether it is fast enough?",
-          a: "For plain Python I reckon with about ten million simple steps in a second. In a test, adding up ten million numbers in a loop took 0.65 seconds. Every pair of 5,000 items is about 12 million pairs, so that is close to the limit. Every pair of 100,000 items is 5 billion, so I need one pass or a sort." }
+          a: "For plain Python I reckon with about ten million simple steps in a second. In a test, adding up ten million numbers in a loop took 0.65 seconds. Every pair of 5,000 items is about 12 million pairs, so that is close to the limit. Every pair of 100,000 items is 5 billion, so I need one pass or a sort." },
+        { q: "What if you have forgotten the name of a function?", a: "I say so, and I ask whether I may look it up. If not, I write a plain word in its place and say what it does. The plan counts more than the name." },
+        { q: "What does your solution cost?", a: "I say it in plain words: \"I look at every line once, so twice the lines take twice the time. In memory I keep only one number for each address.\" If I sort first, that is usually the slowest part: n log n." },
+        { q: "This one is hard, and the timer says 70 minutes. How do you use them?", a: "Five minutes on small examples. Then the slow version that passes them, and I keep those tests. Then I name the family: a shortest path where steps cost different amounts, dynamic programming over a grid or a text, or a heap over intervals. When hidden tests decide, a slow answer that passes some of them beats a fast one that does not run. [[c_scale qb2_pal_hr]]" }
       ],
       q: "How do you start on a coding problem that you have never seen?",
       a: "I don't start with code. First I say the task back in my own words with a tiny example. I ask how big the input gets, whether it is sorted, and what should come out when it is empty. Then I name the slow way that surely works, for example comparing every pair, and what it costs. That is my fallback, and it shows me which work is repeated. The repeated work points to the approach. If I look for the same thing again and again, I keep it in a dictionary. For the longest stretch with a limit I use a window. For nested or matching things I use a stack. If the input is sorted, I halve it. If it is a tree, a grid or steps from one thing to another, I walk it level by level. Then I write it in small steps, trace my example by hand, and try the odd cases: empty, one item, repeats. At the end I give the cost in time and memory, and I say what I would test next.",
@@ -202,7 +215,8 @@
             "            flip(chars, start, i - 1)",
             "            start = i + 1"
           ].join("\n"),
-          note: "Turn the whole line around, then each word back. It needs a list of letters, because a Python string can't be changed after it is made [[py-faq]]." }
+          note: "Turn the whole line around, then each word back. It needs a list of letters, because a Python string can't be changed after it is made [[py-faq]]." },
+        "**Support interviews have easy ones, too.** Google (technical solutions roles) and Redis (technical support) asked for a palindrome check, a product of numbers, and how the time grows. Short tasks, mostly easy, also came up for Amazon's cloud support associates in India (2021 and 2022) and for an Amazon support engineer (2020). [[tipszon-how-to-prepare-for-amazon-cloud-support geeksforgeeks-amazon-interview-experience-for-aw geeksforgeeks-amazon-interview-experience-for-su]]"
       ],
       breaks: [
         "**Using what they forbade.** `[::-1]` and `reversed` are built-ins too. Say in one sentence that you would use them at work, then write the loop.",

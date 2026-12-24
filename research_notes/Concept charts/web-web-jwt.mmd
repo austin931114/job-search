@@ -1,0 +1,13 @@
+sequenceDiagram
+  accTitle: The access token expires: what should happen
+  accDescr: The API answers 401 because the access token has expired. The app sends its refresh token to the sign-in service, gets a new access token and tries again. If that refresh call is missing, it is a bug in the app.
+  participant A as App
+  participant P as API
+  participant S as Sign-in service
+  A->>P: Call with access token
+  P-->>A: 401, exp is in the past
+  Note over A,S: No refresh call at all? App bug
+  A->>S: Refresh token
+  S-->>A: New access token
+  A->>P: Same call, new token
+  P-->>A: 200

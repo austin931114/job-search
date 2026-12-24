@@ -1,0 +1,10 @@
+flowchart TD
+  accTitle: The parts of a graph: node, edge, saved state
+  accDescr: The search node adds a note to the shared state, which is saved after each step. An edge then decides: with two notes the write node runs, otherwise it searches again. A run can continue from the saved state.
+  q([Question]) --> s[Node: search]
+  s -->|adds a note| c[(State, saved<br/>after each step)]:::key
+  c --> e{{Edge: two notes?}}
+  e -->|"no, again"| s
+  e -->|yes| w[Node: write]
+  w --> a[Answer]:::good
+  c -.->|crash or approval| r[Continue<br/>from here]

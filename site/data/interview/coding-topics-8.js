@@ -459,7 +459,8 @@
             "for _ in workers: jobs.put(None)                 # one stop sign for each worker",
             "for w in workers: w.join()"
           ].join("\n"),
-          note: "All 1,000 results came back. `Queue` does the locking itself, and with `maxsize` a fast producer has to wait [[py-queue]]. Since Python 3.13, `jobs.shutdown()` can replace the stop signs [[py-queue]]." }
+          note: "All 1,000 results came back. `Queue` does the locking itself, and with `maxsize` a fast producer has to wait [[py-queue]]. Since Python 3.13, `jobs.shutdown()` can replace the stop signs [[py-queue]]." },
+        "**Ready-made pools.** `ThreadPoolExecutor` for work that waits, `ProcessPoolExecutor` for work that computes. What goes to another process must be picklable: Python turns it into bytes and back. Since Python 3.14 the build without the GIL is officially supported, and a single thread is about 5 to 10% slower in it. [[py-freethread python-3-14]]"
       ],
       breaks: [
         "**Threads for heavy computing.** In the normal build they take turns, so nothing gets faster [[py-threading]]. Use processes, or a library that computes outside Python, such as NumPy.",
@@ -481,7 +482,8 @@
         { q: "What does await do?",
           a: "It pauses this function until the answer is there and lets other tasks run meanwhile. Five calls of 0.1 seconds took 0.5 one after the other and 0.1 with `gather` (tested). If I only call an async function, nothing happens yet; I must await it or start it as a task [[py-asyncio-task]]." },
         { q: "How many threads can a program have?",
-          a: "There's no fixed number. Each one needs memory for its stack, and the operating system sets a limit. For waiting, a pool of some tens is a good start, and I also look at the other side: with 20 database connections, 200 threads only wait for each other. For computing, about one process for each core. Then I measure." }
+          a: "There's no fixed number. Each one needs memory for its stack, and the operating system sets a limit. For waiting, a pool of some tens is a good start, and I also look at the other side: with 20 database connections, 200 threads only wait for each other. For computing, about one process for each core. Then I measure." },
+        { q: "Is `x += 1` safe when two threads run it?", a: "No. Python reads the value, adds one and writes it back, and the other thread can run in between, so an update gets lost. Take a lock around the line. [[python-library]]" }
       ],
       q: "What is the difference between a process, a thread and a coroutine, and when do you use which?",
       a: "A process is a program with its own memory. Threads live inside a process and share its memory. That makes it easy to share data, and just as easy to break it. A coroutine is a function that can pause. Many of them run in one thread, and they switch only where the code says await. Which one I take depends on what the program waits for. If it waits for a network or a disk, threads or asyncio help: twenty waits of a tenth of a second took two seconds one after the other and a tenth of a second together. If it computes in plain Python, threads don't help, because of the global interpreter lock: only one thread runs Python code at a time. So I take several processes. In a test, four heavy sums took three seconds with and without threads, and about one second with four processes. As soon as threads share data, I need a lock around the steps that belong together, for example check and take. And if I need two locks, everybody takes them in the same order, or they can wait for each other forever.",

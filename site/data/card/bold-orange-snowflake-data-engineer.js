@@ -16,7 +16,6 @@ window.CARD["bold-orange-snowflake-data-engineer"] = {
  "risk": "the required 1+ year of hands-on Snowflake and the required dbt experience are missing from cv.md, and any suspected AI help in an interview ends the candidacy, so learn Snowflake and dbt basics well enough to explain them aloud with no notes, and say plainly what you have not used in a job.",
  "first": [
   "warehouse",
-  "snowflake-more",
   "dbt",
   "sql"
  ],
@@ -79,14 +78,7 @@ window.CARD["bold-orange-snowflake-data-engineer"] = {
    "ids": [
     "warehouse"
    ],
-   "why": "its topics cover Snowpipe, streams and tasks, dynamic tables and Snowflake access roles, and its study guide section names Bold Orange."
-  },
-  {
-   "tier": "more",
-   "ids": [
-    "snowflake-more"
-   ],
-   "why": "the posting's GenAI duties name Cortex Search, Cortex AI functions, retrieval quality checks and Streamlit in Snowflake apps; it covers a Cortex Search service and how to test its retrieval, AI functions called from SQL, and who can see what in a Streamlit app."
+   "why": "its topics cover Snowpipe, streams and tasks, dynamic tables and Snowflake access roles, and its study guide section names Bold Orange; the posting's GenAI duties name Cortex Search, Cortex AI functions, retrieval quality checks and Streamlit in Snowflake apps; it covers a Cortex Search service and how to test its retrieval, AI functions called from SQL, and who can see what in a Streamlit app."
   },
   {
    "tier": "more",
@@ -183,16 +175,9 @@ window.CARD["bold-orange-snowflake-data-engineer"] = {
   {
    "tier": "more",
    "ids": [
-    "demo"
-   ],
-   "why": "presentations and demos to clients are a named duty."
-  },
-  {
-   "tier": "more",
-   "ids": [
     "discovery"
    ],
-   "why": "the posting asks you to turn client requirements into designs and support pre-sales POCs."
+   "why": "presentations and demos to clients are a named duty; the posting asks you to turn client requirements into designs and support pre-sales POCs."
   },
   {
    "tier": "more",
@@ -204,7 +189,7 @@ window.CARD["bold-orange-snowflake-data-engineer"] = {
   {
    "tier": "more",
    "ids": [
-    "advise"
+    "angry"
    ],
    "why": "consulting, agency or project-based delivery is required, with estimates and recommendations to clients."
   },
@@ -253,7 +238,7 @@ window.CARD["bold-orange-snowflake-data-engineer"] = {
   {
    "tier": "less",
    "ids": [
-    "bi-other"
+    "looker"
    ],
    "why": "Sigma and ThoughtSpot are two of the example tools in the posting; any one BI tool is enough."
   }

@@ -1,0 +1,9 @@
+flowchart TD
+  accTitle: How a HashMap finds a key
+  accDescr: hashCode picks the bucket. Then equals looks for the key among the keys in that bucket. With no key left, the key is not found. Equal objects must have equal hashes, or the map looks in the wrong bucket.
+  a([Look up a key]) --> h[hashCode picks<br/>the bucket]:::key
+  h --> k{{A key left there?}}
+  k -->|no| n[Not found]:::bad
+  k -->|yes| e{{equals: the same?}}
+  e -->|no, next key| k
+  e -->|yes| v[Key found]:::good

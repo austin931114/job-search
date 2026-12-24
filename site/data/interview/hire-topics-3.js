@@ -11,8 +11,7 @@
       imp: "more",
       title: "\"What are you expecting?\"",
       why: "Almost every recruiter screen asks it, often in the first ten minutes. A number far above the budget can end the process: in Resume Genius's 2026 poll, 82% of hiring managers had stopped replying to a candidate whose pay expectations were above it. [[rgtrends]]",
-      terms: ["pay-transparency"],
-      see: "se#t-pay",
+      terms: ["pay-transparency", "on-target-earnings", "sales-quota"],
       what: "The recruiter is asking what pay you want. Indeed's 2026 guide gives the usual advice: research the market first, ask for the employer's range, and if you must give a number, give a narrow range with your target near its lower end. [[indeed_salary]] In Virginia, the range printed in the posting now gives you the anchor. [[va_payrange]]",
       table: {
         head: ["Situation", "What to say"],
@@ -30,22 +29,30 @@
         "**You can decline, but most people answer when asked.** In a 2020 pilot survey of US workers, 25% said they would volunteer their past pay even if not asked, 58% would give it only if asked, and 17% would never give it. The authors warn that staying silent can be read as hiding a low number, so if you decline, offer your target range instead. [[agan]] In Virginia the question itself is barred: \"Virginia's pay rules: posted ranges and no salary history\" has the law.",
         "**Pin down the level.** A wide range covers several levels, so ask which level the role is and where people at that level usually start. \"Market pay for your job families\" shows how wide the ranges run.",
         "**County jobs start low in the range.** At Fairfax County, new hires normally start at the minimum. Somebody well above the required and preferred qualifications, or in a job that is hard to fill, can be offered up to the midpoint. More than that needs extra approvals. [[fairfax_faq]]",
-        "**Contract roles are priced by the hour.** \"The hourly rate, and turning it into a salary\" shows how to compare a rate with a salary."
+        "**Contract roles are priced by the hour.** \"The hourly rate, and turning it into a salary\" shows how to compare a rate with a salary.",
+        "**Base plus variable pay.** Many solutions engineer jobs pay a base and a variable part. Together they are called on-target earnings (OTE), and you get the full amount only if the target is met. The usual splits are 70/30, 75/25 and 80/20. [[psc_pay]] Fivetran prints 80/20. [[fivetran]] So ask: \"What range have you set, and how is it split between base and variable?\" Forward deployed jobs are often paid like engineering jobs, with a base and company stock.",
+        "**With a variable part, ask four things.** The split, what the variable part is tied to, how many people reached the target last year, and what happens in the first months. Ask also if the target is your own or shared by the team. [[kore1]] If most people reached it, the total is real. If only a few did, count only the base. If they need a number first, name a base range, not a total.",
+        "**Numbers for sales and solutions engineers in the US.** The official count for May 2025: half earn more than $124,900. [[kore1]] A pay site in June 2026: half earn more than $145,000 base, and $203,000 if the target is met. About 60% meet it. [[quota]] Backblaze printed $99,000 to $108,000 base, plus variable pay and stock. [[backblaze]] A senior forward deployed job at Cresta printed $185,000 to $235,000 base. [[cresta_job]]"
       ],
       breaks: [
         "A number with no research behind it.",
         "Your old salary, offered without being asked.",
         "\"Whatever is fair\", which leaves the anchor to them.",
-        "A range whose bottom you would not accept."
+        "A range whose bottom you would not accept.",
+        "\"I'm flexible on pay\" with no range, and then a no weeks later because the numbers were far apart.",
+        "Comparing one job's base with another job's total.",
+        "Naming a number before you know how much of the pay is variable."
       ],
       checks: [
         "Before every screen, write down the posted range and the number you will say.",
         "Look up the market band for the job family.",
-        "Decide your lowest acceptable base before the call."
+        "Decide your lowest acceptable base before the call.",
+        "Write down your lowest base, and keep it apart from the total."
       ],
       next: [
         { q: "\"That's above our range.\"", a: "\"Thanks for telling me. What is the range? If the base is fixed, I'd like to understand the bonus and the rest of the package before we rule it out.\"" },
-        { q: "\"Can you give me a single number?\"", a: "One number from inside the range, near the middle or the upper part, with a reason: the level, or a skill the posting names." }
+        { q: "\"Can you give me a single number?\"", a: "One number from inside the range, near the middle or the upper part, with a reason: the level, or a skill the posting names." },
+        { q: "\"Would you take less for a great team?\"", a: "\"The range we talked about works for me. Let's first see if it's the right job for both of us.\"" }
       ],
       q: "\"Before we go further, what are your salary expectations?\"",
       a: "Thanks for asking early, it saves us both time. I saw the posted range of [the posted range], and from what I know about the role so far, I'd expect to land in the [middle or upper part] of it, given my experience with [the skill the posting names first]. Could you tell me how the level is set for this role, and where people at that level usually start? Base pay matters most to me, but I'm also interested in the bonus, the 401(k) match and the benefits, so I'm open to talking about the full package once we both know the fit is right. Is that range still current for this opening?",

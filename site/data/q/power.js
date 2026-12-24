@@ -279,40 +279,6 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ]
   },
   {
-    "id": "pw-10",
-    "t": "power",
-    "topics": [
-      "power"
-    ],
-    "roles": [
-      "dc-capacity"
-    ],
-    "imp": {
-      "dc-capacity": "more"
-    },
-    "q": "What does a UPS do when utility power fails?",
-    "o": [
-      "It starts the generator and then shuts off",
-      "It carries the load from its batteries until the generator is up and the transfer switch moves the load to it",
-      "It carries the load for the whole outage, however long",
-      "It reduces the load by turning off half of the servers"
-    ],
-    "a": [
-      1
-    ],
-    "e": "A generator needs seconds to start and come up to speed. The UPS fills that gap from batteries (or a flywheel), so the IT load sees no interruption. The transfer switch then moves the building to the generator. Battery runtime is usually sized in minutes, not hours.",
-    "w": [
-      "The generator controls start the generator. The UPS keeps carrying the load; shutting it off would drop the IT load.",
-      "",
-      "Batteries are sized for minutes. Hours of runtime come from the generator and its fuel.",
-      "A UPS conditions and bridges power. It does not decide which servers to turn off."
-    ],
-    "s": "https://download.se.com/files?p_Doc_Ref=SPD_DBOY-78KRZE_EN&p_File_Name=DBOY-78KRZE_R2_EN.pdf",
-    "from": [
-      "datacenter-ops-prep:pw-10"
-    ]
-  },
-  {
     "id": "pw-11",
     "t": "power",
     "topics": [
@@ -440,7 +406,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "In a double-conversion UPS the inverter is always on, so when the input fails the batteries or flywheel feed it with no transfer. The generators take several seconds to start and stabilize before the ATS moves the load to them.",
+    "e": "In a double-conversion UPS the inverter is always on, so when the input fails the batteries or flywheel feed it with no transfer. The generators take several seconds to start and stabilize before the ATS moves the load to them. Batteries usually last minutes, not hours. A longer outage depends on the generator and its fuel.",
     "w": [
       "",
       "Generators need time to start and reach a stable speed; the UPS covers that gap.",
@@ -449,7 +415,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "s": "https://download.se.com/doc/SPD_SADE-5TNM3Y_EN/WP1_V10_EN.pdf",
     "from": [
-      "supply-gaps-2026-12-23:pw-14"
+      "supply-gaps-2026-12-23:pw-14",
+      "datacenter-ops-prep:pw-10"
     ]
   },
   {

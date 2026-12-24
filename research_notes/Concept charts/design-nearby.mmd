@@ -1,0 +1,12 @@
+flowchart TD
+  accTitle: Find the closest free courier
+  accDescr: Search the pharmacy's square, then ring after ring until nobody outside can be closer. Get travel times for the 20 closest. One update offers the job, with one open job per courier. After 20 seconds the next one gets it.
+  a([New job]) --> s[Search own square]
+  s --> q{{Somebody outside<br/>could be closer?}}
+  q -->|yes| r[Search next ring]
+  r --> q
+  q -->|no| t[20 closest: real<br/>travel times]
+  t --> o[Offer to fastest:<br/>one update]:::key
+  o --> y{{Yes in<br/>20 seconds?}}
+  y -->|"no, next one"| o
+  y -->|yes| ok[Job given]:::good

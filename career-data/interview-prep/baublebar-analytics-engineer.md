@@ -114,15 +114,15 @@ In order of importance:
 - More important: [Data modeling](../../site/subject.html?id=model) `model`: staging to reporting layers; its topics include a retail sales star and a daily inventory snapshot.
 - More important: [Retail item data, EDI and sell-through](../../site/subject.html?id=ind-retail) `ind-retail`: the posting lists NetSuite, Shopify and Klaviyo data as helpful: what one row means in each, sell-through, and joining them without double counting.
 - More important: [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile`: discrepancies between reports and source systems.
-- More important: [Data quality](../../site/subject.html?id=quality) `quality`: tests and documentation are a listed duty.
+- More important: [Data quality and event tracking](../../site/subject.html?id=quality) `quality`: tests and documentation are a listed duty.
 - More important: [Data pipelines: load, schedule, repair](../../site/subject.html?id=pipes) `pipes`: the posting names failed transformations and scheduled jobs.
 - More important: [Integration platforms: iPaaS, managed ELT and system flows](../../site/subject.html?id=ipaas) `ipaas`: Fivetran is in the stack; it covers managed ELT into Snowflake: connectors, initial and incremental syncs, sync frequency, schema changes, deleted rows and a full reload.
 - More important: [Read and repair code you did not write](../../site/subject.html?id=code-read) `code-read`: the posting asks you to refactor existing SQL and models and troubleshoot failed transformations.
 - More important: [Git](../../site/subject.html?id=git) `git`: practical Git is a required qualification, and branches, pull requests and reviews are a listed duty.
 - More important: [dbt](../../site/subject.html?id=dbt) `dbt`: in the stack and the team's standards, and not in cv.md.
-- More important: [Warehouses: speed and cost](../../site/subject.html?id=warehouse) `warehouse`: Snowflake is the warehouse in the stack.
+- More important: [Warehouses and Snowflake: speed, cost and sharing](../../site/subject.html?id=warehouse) `warehouse`: Snowflake is the warehouse in the stack.
 - More important: [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics) `metrics`: the posting asks for consistent definitions of key business metrics across seven teams.
-- More important: [Data for AI tools, and AI-written SQL](../../site/subject.html?id=aidata) `aidata`: the posting asks for metadata and semantic context for Snowflake Cortex AI.
+- More important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: the posting asks for metadata and semantic context for Snowflake Cortex AI.
 - More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: dbt, Snowflake, Fivetran and Power BI are not in cv.md, and the posting says the exact stack is not required.
 - More important: [Power BI](../../site/subject.html?id=powerbi) `powerbi`: Power BI is the BI tool in the stack.
 - More important: [Analytics and BI interviews, round by round](../../site/subject.html?id=rounds-data) `rounds-data`: what these rounds usually ask, since BaubleBar prints no steps.
@@ -130,12 +130,11 @@ In order of importance:
 - More important: [Payment networks](../../site/subject.html?id=payments) `payments`: read its deeper part, Ecommerce basics (an order from cart to refund, conversion rate, average order value); the posting lists e-commerce data and Shopify as helpful.
 - More important: [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api`: APIs are on the posting's helpful list.
 - More important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`: Python and semi-structured data are on the posting's helpful list.
-- Less important: [The hiring manager screen](../../site/subject.html?id=hire-manager) `hire-manager`: the role works closely with analytics leadership, so a hiring manager round is likely; walk through one modeling project in depth (no reports either way; added 2026-12-23, review).
-- Less important: [Business cases: why did this number move?](../../site/subject.html?id=bizcase) `bizcase`: for business partners who ask why a number changed.
+- Less important: [Why this job, why them, and why you?](../../site/subject.html?id=why) `why`: the role works closely with analytics leadership, so a hiring manager round is likely; walk through one modeling project in depth (no reports either way; added 2026-12-23, review); the report reads the seat as a little junior for you; have a true reason this seat fits.
+- Less important: [Business cases](../../site/subject.html?id=bizcase) `bizcase`: for business partners who ask why a number changed.
 - Less important: [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome`: only if the recruiter names a take-home.
 - Less important: [Before any online test: the rules, the setup and the pace](../../site/subject.html?id=oa-start) `oa-start`: if the recruiter names a timed SQL test, ask which one it is, how long, and whether AI help is allowed (no reports either way; added 2026-12-23, review).
-- Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: the report reads the seat as a little junior for you; have a true reason this seat fits.
-- Less important: [Other BI tools: Domo, Hex, Sigma and ThoughtSpot](../../site/subject.html?id=bi-other) `bi-other`: Sigma is one of the example tools in the posting; Power BI is the one in the stack.
+- Less important: [Tableau, Looker and other BI tools](../../site/subject.html?id=looker) `looker`: Sigma is one of the example tools in the posting; Power BI is the one in the stack.
 
 Missing from the site: none.
 

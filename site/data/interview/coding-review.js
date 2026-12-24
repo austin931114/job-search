@@ -14,7 +14,7 @@
       d: "`COUNT(*) = 3` also passes a customer who paid once by card and twice by gift card (tested). \"Only this user and nobody else\" is `COUNT(DISTINCT owner) = 1 AND MIN(owner) = 7`, or `NOT EXISTS`. [[p-meta-owned]]" },
     { same: "coding#nth", imp: "more", t: "Nth highest: DENSE_RANK, then MAX, so too few rows give NULL.",
       d: "`ROW_NUMBER` breaks ties wrongly and `RANK` leaves gaps, so rank 3 may not exist. Aggregates other than count return null on no rows. [[pg-agg]] Without windows: `LIMIT 1 OFFSET N-1` on distinct values, or a correlated count." },
-    { same: "coding#latest", imp: "more", t: "Latest row per key: ROW_NUMBER with a tie-breaker. Dedup a batch before MERGE.",
+    { same: "db#window", imp: "more", t: "Latest row per key: ROW_NUMBER with a tie-breaker. Dedup a batch before MERGE.",
       d: "Order by the date, then by an id, so the answer is the same every run. A MERGE whose source has two rows for a key already in the target fails in PostgreSQL [[pg-merge]] and, by default, in Snowflake [[sf-merge]]; a new key is inserted twice. DuckDB 2.0.1 kept one of the two rows with no error (tested)." },
     { same: "coding#dates", imp: "more", t: "In PostgreSQL, a window function cannot count distinct users.",
       d: "PostgreSQL and SQLite both reject `COUNT(DISTINCT ...) OVER` (tested), and so do SQL Server and MySQL. [[sqlite-window]] [[ms-over]] For a rolling 7-day count of users, join each day of a date spine to the 7 days ending on it and group. A join and a `GROUP BY` work in any engine, and days with no events still get a row." },

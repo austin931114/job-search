@@ -368,10 +368,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "aitools"
   ],
   "roles": [
-   "data-ai"
+   "data-ai",
+   "solutions"
   ],
   "imp": {
-   "data-ai": "more"
+   "data-ai": "more",
+   "solutions": "more"
   },
   "q": "Three tasks: (1) turn one support email into a summary of two lines; (2) every night, read new invoices, pull out five fields, check them against the order and book them; (3) find out why one customer's data sync fails, when nobody knows the steps in advance. What fits each task?",
   "o": [
@@ -392,7 +394,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   ],
   "s": "https://www.anthropic.com/research/building-effective-agents",
   "from": [
-   "ai-eng-2026-12-23:ait-12"
+   "ai-eng-2026-12-23:ait-12",
+   "solutions-design:q29"
   ]
  },
  {

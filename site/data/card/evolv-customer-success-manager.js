@@ -15,7 +15,7 @@ window.CARD["evolv-customer-success-manager"] = {
  "line": "not known for this title; the posting confirms a recruiter screen that covers the pay range for your location, and the one report (Senior Account Executive) had recruiter contact, then 3 interviews, with an offer about 1 week after the first interview [candidate reports only, April 2023].",
  "risk": "no account portfolio, CRM or renewal history in your record, in a job that also needs 25 to 30 percent travel with some nights, weekends and holidays, which the recruiter will check first.",
  "first": [
-  "onboarding",
+  "tam-account",
   "metrics",
   "dash"
  ],
@@ -80,9 +80,9 @@ window.CARD["evolv-customer-success-manager"] = {
   {
    "tier": "more",
    "ids": [
-    "onboarding"
+    "tam-account"
    ],
-   "why": "the core of the job, and where the site covers QBRs and health scores."
+   "why": "the core of the job, and where the site covers QBRs and health scores; QBRs, at-risk accounts and renewals are named duties; it has a mock business review."
   },
   {
    "tier": "more",
@@ -103,7 +103,7 @@ window.CARD["evolv-customer-success-manager"] = {
    "ids": [
     "explain"
    ],
-   "why": "alerts and settings explained to security staff and venue leaders."
+   "why": "alerts and settings explained to security staff and venue leaders; the job runs onsite and virtual training and certifications for frontline staff who change often."
   },
   {
    "tier": "more",
@@ -136,23 +136,9 @@ window.CARD["evolv-customer-success-manager"] = {
   {
    "tier": "more",
    "ids": [
-    "tam-account"
-   ],
-   "why": "QBRs, at-risk accounts and renewals are named duties; it has a mock business review."
-  },
-  {
-   "tier": "more",
-   "ids": [
     "hire-pay"
    ],
    "why": "the posting says the recruiter shares the pay range for your location."
-  },
-  {
-   "tier": "more",
-   "ids": [
-    "training"
-   ],
-   "why": "the job runs onsite and virtual training and certifications for frontline staff who change often."
   },
   {
    "tier": "less",
@@ -164,23 +150,9 @@ window.CARD["evolv-customer-success-manager"] = {
   {
    "tier": "less",
    "ids": [
-    "rounds-similar"
-   ],
-   "why": "how these loops usually run; no reports either way for Evolv."
-  },
-  {
-   "tier": "less",
-   "ids": [
     "recruiter",
     "why",
     "questions"
-   ],
-   "why": "."
-  },
-  {
-   "tier": "less",
-   "ids": [
-    "hire-fit"
    ],
    "why": "\"Why customer success now?\" is a likely question."
   },

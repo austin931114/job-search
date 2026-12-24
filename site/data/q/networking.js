@@ -650,42 +650,6 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ]
   },
   {
-    "id": "net-34",
-    "t": "networking",
-    "topics": [
-      "networking"
-    ],
-    "roles": [
-      "support",
-      "devops"
-    ],
-    "imp": {
-      "devops": "more",
-      "support": "more"
-    },
-    "q": "Users get HTTP 500 errors from a site behind an Application Load Balancer. In CloudWatch, `HTTPCode_Target_5XX_Count` rises with the errors, while `HTTPCode_ELB_5XX_Count` stays at zero. Where should you look first?",
-    "o": [
-      "At the application on the targets: it returned the 500",
-      "At the load balancer: it could not reach a healthy target",
-      "At the client: a 500 means the request was malformed",
-      "At the security groups: they keep the load balancer from the targets"
-    ],
-    "a": [
-      0
-    ],
-    "e": "An Application Load Balancer counts the 5xx codes it creates itself, such as 502, 503 and 504, in `HTTPCode_ELB_5XX_Count`, and the 5xx codes its targets return in `HTTPCode_Target_5XX_Count`. Only the target count rises here, so the application produced the 500 errors: read its logs for the failing requests.",
-    "w": [
-      "",
-      "Errors the load balancer creates itself, such as 503 when it has no target to send to, are counted in `HTTPCode_ELB_5XX_Count`, which stays at zero.",
-      "A malformed request gets a 4xx code such as 400; a 5xx code reports a failure on the server side.",
-      "If traffic were blocked, targets could not answer, and the load balancer would return its own 504, counted in `HTTPCode_ELB_5XX_Count`."
-    ],
-    "s": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-cloudwatch-metrics.html",
-    "from": [
-      "aws-support-prep:net-34"
-    ]
-  },
-  {
     "id": "net-16",
     "t": "networking",
     "topics": [
@@ -897,7 +861,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "s": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html",
     "from": [
-      "aws-support-prep:net-38"
+      "aws-support-prep:net-38",
+      "support-reports:nd-76"
     ]
   },
   {

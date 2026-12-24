@@ -9,7 +9,7 @@
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
 **Evidence strength:** Weak: NiCE publishes no hiring steps; the 12 reports (read as search summaries) are for other NiCE and Cognigy roles, none for this title; no Mandarin post was found.
 **Process in one line:** no published steps; NiCE and Cognigy reports for other roles show 3 to 4 steps: a recruiter screen, a call of about 30 minutes with a manager or VP, sometimes a test or a take-home task, then a panel (candidate reports only; time to offer not reported for this title).
-**Study first:** [Agents that act, and their limits](../../site/subject.html?id=agents), [Voice agents and contact centers](../../site/subject.html?id=ind-voice), [Does the AI work? Test sets and graders](../../site/subject.html?id=aieval), [Discovery: what does the customer need?](../../site/subject.html?id=discovery)
+**Study first:** [Agents that act, and their limits](../../site/subject.html?id=agents), [Voice agents and contact centers](../../site/subject.html?id=ind-voice), [Does the AI work? Test sets and graders](../../site/subject.html?id=aieval), [Discovery call and mock demo](../../site/subject.html?id=discovery)
 **Biggest risk:** no contact center (CCaaS, ACD or IVR) work and no conversation designer title, for a posting that asks for 3+ years of conversational or UX design.
 
 ## The 15-minute version (More important)
@@ -98,14 +98,13 @@ In order of importance:
 - More important: [Agents that act, and their limits](../../site/subject.html?id=agents) `agents`: the job is to design, build, test and refine AI agents.
 - More important: [Voice agents and contact centers](../../site/subject.html?id=ind-voice) `ind-voice`: the core of the posting is designing conversations: dialog flows, user intents, journeys and personas. It names no voice or chat channel; this topic teaches that design for both, and the contact center terms the posting prefers (CCaaS, ACD, IVR).
 - More important: [Does the AI work? Test sets and graders](../../site/subject.html?id=aieval) `aieval`: testing and refining agents is named.
-- More important: [Discovery: what does the customer need?](../../site/subject.html?id=discovery) `discovery`: design workshops and turning business goals into solutions are named.
-- More important: [The mock demo](../../site/subject.html?id=demo) `demo`: a design exercise or presentation is likely.
+- More important: [Discovery call and mock demo](../../site/subject.html?id=discovery) `discovery`: design workshops and turning business goals into solutions are named; a design exercise or presentation is likely.
 - More important: [Assistants over documents (RAG)](../../site/subject.html?id=rag) `rag`: Cognigy agents answer from knowledge stores.
-- More important: [Onboarding and customer success](../../site/subject.html?id=onboarding) `onboarding`: customer and partner onboarding is named.
-- More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: you consult for customers and partners who are not engineers.
+- More important: [Keeping a customer: onboarding, accounts at risk, renewals](../../site/subject.html?id=tam-account) `tam-account`: customer and partner onboarding is named.
+- More important: [Explain it in plain words, and train a customer](../../site/subject.html?id=explain) `explain`: you consult for customers and partners who are not engineers.
 - More important: [Walk me through your project](../../site/subject.html?id=project) `project`: one agent told end to end.
 - More important: [B2B SaaS: seats, usage and outcome prices](../../site/subject.html?id=ind-saas) `ind-saas`: a reported NiCE leader call asked why NiCE and your view of AI's future; NICE is in its customer experience row.
-- Less important: [Written answers and ticket exercises](../../site/subject.html?id=writing) `writing`: dialog scripts and prompts are written work.
+- Less important: [Write to a customer: first reply, updates, handover](../../site/subject.html?id=reply) `reply`: dialog scripts and prompts are written work.
 - Less important: [The interviewer plays the customer](../../site/subject.html?id=roleplay) `roleplay`: a workshop run with the panel as the customer.
 - Less important: [Proof of concept, business case and questionnaires](../../site/subject.html?id=pilot) `pilot`: delivery projects often start small.
 - Less important: [Machine learning basics: trees, metrics and an ML system](../../site/subject.html?id=ml-basics) `ml-basics`: precision and recall help when you tune intents.
@@ -113,7 +112,7 @@ In order of importance:
 - Less important: [AI at work: use cases, value and rules](../../site/subject.html?id=ai-biz) `ai-biz`: when an LLM is the wrong tool, for the "when would you use an LLM instead" follow-up, and how to rank a customer's use cases.
 - Less important: [Speed reasoning tests: CCAT, Wonderlic, PI and SHL](../../site/subject.html?id=oa-speed) `oa-speed`: older NiCE engineering reports had an aptitude or numeracy test.
 - Less important: [AI and software engineer interviews, and the rules on AI tools](../../site/subject.html?id=rounds-ai) `rounds-ai`: its row for this job says no process is printed, and no NiCE rule on AI tools was found, so ask the recruiter.
-- Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: no conversation designer title (report 065).
+- Less important: [Why this job, why them, and why you?](../../site/subject.html?id=why) `why`: no conversation designer title (report 065).
 - Can skip: none. No source shows a round that leaves one of these out.
 
 Missing from the site:

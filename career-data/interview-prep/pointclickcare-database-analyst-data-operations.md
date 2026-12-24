@@ -9,7 +9,7 @@
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
 **Evidence strength:** Weak: the Database Analyst reports are from 2016 to 2017 or undated, the 4 reports from 2025 or 2026 are for other roles, and PointClickCare prints no process for this job.
 **Process in one line:** not published; Database Analyst reports describe an HR phone screen, a SQL test and a hiring manager round on past work, and recent reports for other roles describe 3 to 4 rounds ending with a director or manager talk; Glassdoor estimates about 20 days on average [candidate reports only].
-**Study first:** [SQL](../../site/subject.html?id=sql), [Data fixes and database releases: SQL Server, Liquibase, Power BI](../../site/subject.html?id=db-release), [Locks and transactions](../../site/subject.html?id=db-locks), [Data quality](../../site/subject.html?id=quality)
+**Study first:** [SQL](../../site/subject.html?id=sql), [Database changes: fixes, table changes, releases, upgrades and moves](../../site/subject.html?id=db-change), [Locks and transactions](../../site/subject.html?id=db-locks), [Data quality and event tracking](../../site/subject.html?id=quality)
 **Biggest risk:** two required screening questions ask your years writing SQL in Microsoft SQL Server (less than 3, or 3+) and whether you have changed live production data with SQL scripts; your CV names SQL Server at one employer, and the core of the job (transaction-safe production data fixes) is not described in your CV, so a SQL test will decide it (as of 2026-12-23; [1] [2] [20]).
 
 ## The 15-minute version (More important)
@@ -117,24 +117,23 @@ Study sheet for the job family: [Data analyst](../../site/prepare.html?job=data-
 
 - More important: [SQL](../../site/subject.html?id=sql) `sql` and [SQL follow-ups: broken queries, speed and self joins](../../site/subject.html?id=sql-more) `sql-more`: hand-written SQL from a schema, with joins, functions and keys.
 - More important: [Locks and transactions](../../site/subject.html?id=db-locks) `db-locks`: transactions, rollback and blocking during big changes; the database guide covers SQL Server isolation levels.
-- More important: [Data fixes and database releases: SQL Server, Liquibase, Power BI](../../site/subject.html?id=db-release) `db-release`: SQL Server fix scripts that roll back on error, keep backup and audit rows, and run in batches.
-- More important: [Moves, upgrades and table changes](../../site/subject.html?id=db-change) `db-change`: large changes and batches.
-- More important: [Data quality](../../site/subject.html?id=quality) `quality` and [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile`: validating before and after.
+- More important: [Database changes: fixes, table changes, releases, upgrades and moves](../../site/subject.html?id=db-change) `db-change`: SQL Server fix scripts that roll back on error, keep backup and audit rows, and run in batches, and large changes.
+- More important: [Data quality and event tracking](../../site/subject.html?id=quality) `quality` and [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile`: validating before and after.
 - More important: [Data pipelines: load, schedule, repair](../../site/subject.html?id=pipes) `pipes`: imports for implementations, half-finished loads, reruns that are safe to repeat.
 - More important: [Data modeling](../../site/subject.html?id=model) `model`: tracing screens to tables in a large schema.
-- More important: [Read and repair code you did not write](../../site/subject.html?id=code-read) `code-read` and [Data for AI tools, and AI-written SQL](../../site/subject.html?id=aidata) `aidata`: scripts from teammates, Git or AI tools.
-- More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`, [Saying no, and feedback to the product team](../../site/subject.html?id=advise) `advise` and [First reply, updates and handover](../../site/subject.html?id=reply) `reply`: the consultant role, notes, due dates and updates.
+- More important: [Read and repair code you did not write](../../site/subject.html?id=code-read) `code-read` and [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: scripts from teammates, Git or AI tools.
+- More important: [Explain it in plain words, and train a customer](../../site/subject.html?id=explain) `explain`, [Angry customers, and saying no](../../site/subject.html?id=angry) `angry` and [Write to a customer: first reply, updates, handover](../../site/subject.html?id=reply) `reply`: the consultant role, notes, due dates and updates.
 - More important: [Healthcare data and privacy rules](../../site/subject.html?id=health) `health`: patient data in tickets and logs.
 - More important: [Healthcare: who pays whom, health data and the 2027 deadlines](../../site/subject.html?id=ind-health) `ind-health`: the EHR, clinical and billing data rules behind what the posting prefers; skilled nursing is in Health plans, networks and the numbers behind them.
 - More important: [Health plans, networks and the numbers behind them](../../site/subject.html?id=hc-plans) `hc-plans`: skilled nursing and senior living data, which the posting prefers: residents, census, MDS 3.0 and PDPM.
 - More important: [Online tests](../../site/subject.html?id=tests) `tests`: a SQL test is in every database report found.
 - More important: [Lead an incident](../../site/subject.html?id=incident) `incident`: taking part in the shared on-call rotation is a named duty.
-- More important: [Git](../../site/subject.html?id=git) `git` and [Log files and small scripts](../../site/subject.html?id=scripts) `scripts`: Git, and scripting in Bash or PowerShell, are preferred in the posting.
+- More important: [Git](../../site/subject.html?id=git) `git` and [Log files, scripts and SRE coding tasks](../../site/subject.html?id=scripts) `scripts`: Git, and scripting in Bash or PowerShell, are preferred in the posting.
 - Less important: [Before any online test: the rules, the setup and the pace](../../site/subject.html?id=oa-start) `oa-start` and [CodeSignal and HackerRank](../../site/subject.html?id=oa-code) `oa-code`: in case the SQL test arrives as a timed online test; no reports either way on its platform.
 - Less important: [After the incident](../../site/subject.html?id=postmortem) `postmortem`: the review after a bad on-call night; not named in the posting.
 - Less important: [Slow queries, plans and indexes](../../site/subject.html?id=db-slow) `db-slow` and [The server under the database](../../site/subject.html?id=db-server) `db-server`: a slow fix script, and the server under it.
-- Less important: [Onboarding and customer success](../../site/subject.html?id=onboarding) `onboarding`: imports for new customers.
-- Less important: [Analytics and BI interviews, round by round](../../site/subject.html?id=rounds-data) `rounds-data`, [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories` and [Why this job, and why them?](../../site/subject.html?id=why) `why`.
+- Less important: [Keeping a customer: onboarding, accounts at risk, renewals](../../site/subject.html?id=tam-account) `tam-account`: imports for new customers.
+- Less important: [Analytics and BI interviews, round by round](../../site/subject.html?id=rounds-data) `rounds-data`, [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories` and [Why this job, why them, and why you?](../../site/subject.html?id=why) `why`.
 - Less important: [Power BI](../../site/subject.html?id=powerbi) `powerbi`: only its paragraph on older Microsoft tools, which says what SSIS and SSRS are; old tests named them.
 - Can skip: none (no reports either way).
 

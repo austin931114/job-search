@@ -177,9 +177,9 @@ window.CARD["evio-associate-ai-software-engineer"] = {
    "tier": "more",
    "ids": [
     "project",
-    "hire-manager"
+    "why"
    ],
-   "why": "the posting asks you to explain technical choices."
+   "why": "the posting asks you to explain technical choices; an early-career title."
   },
   {
    "tier": "more",
@@ -214,13 +214,6 @@ window.CARD["evio-associate-ai-software-engineer"] = {
   {
    "tier": "less",
    "ids": [
-    "hire-fit"
-   ],
-   "why": "an early-career title."
-  },
-  {
-   "tier": "less",
-   "ids": [
     "rounds-ai"
    ],
    "why": "how such loops run elsewhere; no Evio reports either way."
@@ -239,7 +232,6 @@ window.CARD["evio-associate-ai-software-engineer"] = {
    "tier": "less",
    "ids": [
     "stories",
-    "why",
     "questions"
    ],
    "why": "."
@@ -254,7 +246,7 @@ window.CARD["evio-associate-ai-software-engineer"] = {
   {
    "tier": "less",
    "ids": [
-    "hire-intro"
+    "recruiter"
    ],
    "why": "the one-minute pitch for the recruiter call."
   }

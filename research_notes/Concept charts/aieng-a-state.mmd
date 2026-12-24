@@ -1,0 +1,9 @@
+flowchart TD
+  accTitle: What an agent keeps, and where
+  accDescr: After every step the run's state is saved, so any worker can resume after a crash or an approval. Lasting facts about the user go to a separate store for later runs, and an audit log gets one row that is never edited.
+  a([Agent step done]) -->|user facts| u[(Store<br/>by user)]
+  a -->|after each step| r[(Run state)]:::key
+  a -->|one row| l[(Audit log)]
+  u --> n[Later runs<br/>use them]
+  r --> w[Any worker<br/>can resume]:::good
+  l --> e[Never<br/>edited]

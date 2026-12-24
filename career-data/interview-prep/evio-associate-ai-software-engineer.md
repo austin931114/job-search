@@ -120,17 +120,16 @@ In order of importance:
 - More important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools` and [Read and repair code you did not write](../../site/subject.html?id=code-read) `code-read`: Codex output checked before review.
 - More important: [CloudWatch, X-Ray and CloudTrail](../../site/subject.html?id=watch) `watch`: logs and monitoring to find failures.
 - More important: [Terraform](../../site/subject.html?id=terraform) `terraform`, [Pipelines: build, test, release](../../site/subject.html?id=pipeline) `pipeline` and [Git](../../site/subject.html?id=git) `git`: GitHub, automated checks and reviewed Terraform.
-- More important: [Walk me through your project](../../site/subject.html?id=project) `project` and [The hiring manager screen](../../site/subject.html?id=hire-manager) `hire-manager`: the posting asks you to explain technical choices.
+- More important: [Walk me through your project](../../site/subject.html?id=project) `project` and [Why this job, why them, and why you?](../../site/subject.html?id=why) `why`: the posting asks you to explain technical choices; an early-career title.
 - More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: API Gateway and Redshift.
-- More important: [Warehouses: speed and cost](../../site/subject.html?id=warehouse) `warehouse` and [Hosting a web app on AWS](../../site/subject.html?id=hosting) `hosting`: Redshift and S3 are named; the work is read-only queries and files, so the basics are enough.
+- More important: [Warehouses and Snowflake: speed, cost and sharing](../../site/subject.html?id=warehouse) `warehouse` and [Hosting a web app on AWS](../../site/subject.html?id=hosting) `hosting`: Redshift and S3 are named; the work is read-only queries and files, so the basics are enough.
 - More important: [Languages in the posting that you do not use yet](../../site/subject.html?id=langs) `langs` and [Frontend basics: a streamed AI answer, Angular, React and Node.js](../../site/subject.html?id=frontend) `frontend`: TypeScript and React are named as a plus: read the JavaScript and TypeScript part of the first topic and the React part of the second.
 - More important: [AI at work: use cases, value and rules](../../site/subject.html?id=ai-biz) `ai-biz`: following Evio's AI governance rules is a named duty: who may use what data in AI tools.
-- Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: an early-career title.
 - Less important: [AI and software engineer interviews, and the rules on AI tools](../../site/subject.html?id=rounds-ai) `rounds-ai`: how such loops run elsewhere; no Evio reports either way.
 - Less important: [Online tests](../../site/subject.html?id=tests) `tests`, [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`, [Assistants over documents (RAG)](../../site/subject.html?id=rag) `rag`, [Agents that act, and their limits](../../site/subject.html?id=agents) `agents`: not named in the posting; no reports either way.
-- Less important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`, [Why this job, and why them?](../../site/subject.html?id=why) `why`, [Your questions to them](../../site/subject.html?id=questions) `questions`.
+- Less important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories` and [Your questions at the end, and the follow-up](../../site/subject.html?id=questions) `questions`.
 - Less important: [Healthcare: who pays whom, health data and the 2027 deadlines](../../site/subject.html?id=ind-health) `ind-health`: for "why Evio": health plans and who pays whom; Evio is owned by six Blue Cross plans.
-- Less important: [Tell me about yourself](../../site/subject.html?id=hire-intro) `hire-intro`: the one-minute pitch for the recruiter call.
+- Less important: [The recruiter call: tell me about yourself](../../site/subject.html?id=recruiter) `recruiter`: the one-minute pitch for the recruiter call.
 - Can skip: none. No source shows a round that leaves a topic out.
 
 Missing from the site:

@@ -15,7 +15,7 @@ window.CARD["sereact-customer-success-manager-north-america"] = {
  "line": "likely a 30 to 40 minute cultural fit call, a short take-home with a deadline, a 45 minute technical fit interview, then an on-site visit to work on a real problem and meet a founder; about 4 steps over 5 to 8 weeks (Glassdoor average 39 days).",
  "risk": "the job asks for a proven record of growing enterprise accounts through renewals and expansion, which your CV does not show; and the travel share is not stated, while Sereact's Europe-based customer jobs state about 50% and its North America sales jobs say only that travel is as needed or occasional.",
  "first": [
-  "onboarding",
+  "tam-account",
   "bizcase",
   "ie"
  ],
@@ -79,9 +79,9 @@ window.CARD["sereact-customer-success-manager-north-america"] = {
   {
    "tier": "more",
    "ids": [
-    "onboarding"
+    "tam-account"
    ],
-   "why": "handover, go-live, ramp-up, health scores, NRR and renewals."
+   "why": "handover, go-live, ramp-up, health scores, NRR and renewals; a mock business review, and an account that may not renew."
   },
   {
    "tier": "more",
@@ -96,13 +96,6 @@ window.CARD["sereact-customer-success-manager-north-america"] = {
     "ie"
    ],
    "why": "station throughput and bottlenecks; your IEOR degree is your best \"why me\"."
-  },
-  {
-   "tier": "more",
-   "ids": [
-    "tam-account"
-   ],
-   "why": "a mock business review, and an account that may not renew."
   },
   {
    "tier": "more",
@@ -130,7 +123,7 @@ window.CARD["sereact-customer-success-manager-north-america"] = {
    "ids": [
     "explain"
    ],
-   "why": "a missed pick explained to an operator."
+   "why": "a missed pick explained to an operator; the posting asks you to drive adoption: training shift leads to train each crew, and frontline staff who never asked for the tool."
   },
   {
    "tier": "more",
@@ -143,7 +136,7 @@ window.CARD["sereact-customer-success-manager-north-america"] = {
   {
    "tier": "more",
    "ids": [
-    "hire-fit"
+    "why"
    ],
    "why": "an engineer moving into a commercial seat."
   },
@@ -158,7 +151,6 @@ window.CARD["sereact-customer-success-manager-north-america"] = {
    "tier": "more",
    "ids": [
     "recruiter",
-    "why",
     "stories",
     "questions"
    ],
@@ -174,13 +166,6 @@ window.CARD["sereact-customer-success-manager-north-america"] = {
   {
    "tier": "more",
    "ids": [
-    "training"
-   ],
-   "why": "the posting asks you to drive adoption: training shift leads to train each crew, and frontline staff who never asked for the tool."
-  },
-  {
-   "tier": "more",
-   "ids": [
     "worktools",
     "crm-data"
    ],
@@ -191,10 +176,9 @@ window.CARD["sereact-customer-success-manager-north-america"] = {
    "ids": [
     "ml",
     "method",
-    "roleplay",
-    "hire-follow"
+    "roleplay"
    ],
-   "why": "(silences are reported)."
+   "why": "(no reports either way) (silences are reported)."
   },
   {
    "tier": "less",

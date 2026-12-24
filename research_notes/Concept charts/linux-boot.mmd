@@ -1,0 +1,10 @@
+flowchart TD
+  accTitle: Linux boot, and what you see when it stops
+  accDescr: Firmware starts GRUB, GRUB loads the kernel and initramfs, the kernel starts systemd, and systemd starts the services. A stop shows as grub rescue, a kernel panic or emergency mode.
+  f[Firmware] --> g[GRUB]
+  g --> k[Kernel, initramfs<br/>finds root disk]:::key
+  g -->|stops| e1[grub rescue]:::bad
+  k -->|stops| e2[Kernel panic]:::bad
+  k --> s[systemd,<br/>process 1]
+  s --> v[Services, login]:::good
+  s -->|"bad fstab"| e3[Emergency mode]:::bad

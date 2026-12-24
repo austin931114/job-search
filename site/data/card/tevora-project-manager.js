@@ -125,15 +125,14 @@ window.CARD["tevora-project-manager"] = {
    "tier": "more",
    "ids": [
     "hire-pay",
-    "hire-fit"
+    "why"
    ],
-   "why": "(a Level 1 PM job after technical lead work)."
+   "why": "(a Level 1 PM job after technical lead work); why consulting, why Tevora"
   },
   {
    "tier": "more",
    "ids": [
     "stories",
-    "why",
     "recruiter",
     "questions"
    ],
@@ -163,7 +162,7 @@ window.CARD["tevora-project-manager"] = {
   {
    "tier": "less",
    "ids": [
-    "writing",
+    "reply",
     "hire-checks",
     "hire-auth",
     "vendors",
@@ -173,11 +172,9 @@ window.CARD["tevora-project-manager"] = {
     "websec",
     "tls",
     "firewalls",
-    "design-access",
-    "hire-follow",
-    "offer"
+    "design-access"
    ],
-   "why": "."
+   "why": "(its SOC 2 term card)."
   }
  ],
  "missing": [

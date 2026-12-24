@@ -108,40 +108,6 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ]
   },
   {
-    "id": "sel-04",
-    "t": "seloop",
-    "topics": [
-      "seloop"
-    ],
-    "roles": [
-      "solutions"
-    ],
-    "imp": {
-      "solutions": "more"
-    },
-    "q": "Tomorrow you have a live interview. The invitation says nothing about AI tools. At another company last week, an assistant was welcome. What do you do?",
-    "o": [
-      "Use it. It was fine last week, and most companies work with AI by now",
-      "Use it quietly, and mention it only if they ask you about it",
-      "Use it only for the hard parts, and do the easy parts yourself",
-      "Ask the recruiter today. If no answer comes, work without it"
-    ],
-    "a": [
-      3
-    ],
-    "e": "The rules differ from company to company, and from round to round. Anthropic asks people not to use AI in live interviews unless it tells them otherwise. Datadog allows none in live interviews, except in the coding interviews that it announces as AI ones. One question the day before costs nothing.",
-    "w": [
-      "Another company's rule says nothing about this one.",
-      "If it was not allowed, this can end the process. It is also a poor start for a job that is built on trust.",
-      "Half of a broken rule is still a broken rule.",
-      ""
-    ],
-    "s": "https://www.anthropic.com/candidate-ai-guidance",
-    "from": [
-      "se-fde:sel-04"
-    ]
-  },
-  {
     "id": "sel-05",
     "t": "seloop",
     "topics": [

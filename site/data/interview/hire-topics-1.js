@@ -15,63 +15,6 @@
   G.topics = (G.topics || []).concat([
     // ------------------------------------------------------------ the first calls
     {
-      id: "screen",
-      group: "calls",
-      imp: "more",
-      title: "The recruiter screen: what it checks, and what ends it",
-      why: "It is a real filter, not a formality: in Ashby's data from 54 million applications, only about 35% of candidates pass it. [[ashby]] A no on a must-have ends the process.",
-      terms: ["recruiter-screen", "knockout-question"],
-      see: "se#t-recruiter",
-      what: "The recruiter screen is a first call, often with someone who is not an engineer. Career guides put it at 15 to 30 minutes, and some employers book 45. It checks the hard limits (pay, place, work authorization, start date) and whether you can explain your work clearly.",
-      table: {
-        head: ["They check", "What makes it a no", "Give them"],
-        rows: [
-          ["Your background", "Vague or generic descriptions of past work: a red flag for 42% of hiring managers in one vendor's poll [[rg2026]]", "60 to 90 seconds, with one result and its number"],
-          ["Why you are looking", "Speaking badly of a past employer: a top mistake for 32% in a 2024 LinkedIn survey reported by CNBC [[li_mistakes]]", "One sentence about what you want next"],
-          ["Why this company", "No research: a top mistake for 21% in the same survey [[li_mistakes]]", "One thing about the product and one about the team"],
-          ["Pay", "A number far outside their range", "The posted range, or a range where both ends are fine for you"],
-          ["Place, onsite days, work authorization", "A no on a must-have", "A clear yes or no"],
-          ["Short jobs and gaps", "Job hopping: a red flag for 65%. A long or unexplained gap: 43% [[rg2026]]", "One calm sentence for each"]
-        ]
-      },
-      more: [
-        "**The numbers.** With a referral, 52% of candidates move on from the recruiter screen. Both shares come from Ashby's hiring software, so from one vendor's customers. [[ashby]] Employers' own pages list the same short core: your resume, why this role, pay, place and the next steps. [[c1 amz booz shrm_screen]]",
-        "**A gap needs a sentence, not a defense.** In a 2026 online poll of 1,500 US hiring managers by Resume Genius, a career-tools company, 63% said a gap raises questions but deserves an explanation, and only 12% called it a big negative. [[rg2026]]",
-        "**Attitude weighs more than you think.** In the same poll, 75% said strong qualifications paired with a poor attitude make them less likely to hire, and 79% said enthusiasm makes them more likely to. [[rg2026]]",
-        "**Camera on, ID near, your own words.** Employers now check that the person is real. Booz Allen may take a screenshot in a video interview to confirm who you are. [[booz]] And 49% of hiring managers in the same poll called heavily AI-written application materials a red flag. [[rg2026]]",
-        "**Knockouts go beyond work authorization.** Forms and first calls also ask yes or no questions about the minimum years of experience, a required certificate or license, a shift, the location or onsite days, and sometimes a clearance. Career blogs name these as the usual knockouts; no data shows how many people each one removes. Answer each one truthfully: a stretched yes comes out at the reference or background check.",
-        "**A test can come before or after this call.** Capital One says an automated assessment of skills such as communication and problem solving may come before its recruiter call, and that some roles add an hour-long virtual test after it. [[c1]] \"Online tests and screens\" covers those tests."
-      ],
-      breaks: [
-        "A five-minute life story in answer to \"Tell me about yourself\".",
-        "\"I'm flexible on pay\" with no range, and then a no weeks later because the numbers were far apart.",
-        "Not knowing what the company sells.",
-        "A yes to onsite days or a start date that you can't keep.",
-        "No questions at the end: a top mistake for 25% of hiring managers in the same LinkedIn survey. [[li_mistakes]]"
-      ],
-      checks: [
-        "Read the posting twice. Write down the pay range, the place, the onsite days and the must-haves.",
-        "Have your 60-second introduction ready, and one calm sentence for each change of job.",
-        "Write down the pay range you will say, before the call.",
-        "Prepare three questions: the rounds, the timeline, and what the manager cares about most.",
-        "Sit in a quiet room with the camera on and your ID near, in case they verify it."
-      ],
-      next: [
-        { q: "\"Are you interviewing anywhere else?\"", a: "\"Yes, I'm in a few processes.\" Give a deadline only if a real one exists. You don't have to name the companies." },
-        { q: "\"When could you start?\"", a: "The true date. If you can start at once, say so plainly: for many teams that is a plus." },
-        { q: "\"Why should we move you forward?\"", a: "Two must-haves from the posting, and one piece of proof for each, in a sentence each." },
-        { q: "\"Are you open to relocating?\" or \"Can you be in the Reston office three days a week?\"", a: "Answer the exact arrangement with a clear yes or no, then any condition: \"Yes, three days a week in Reston works for me.\" Or: \"I'm looking for roles I can do from [where you live], so relocating isn't an option right now. Is there flexibility on the location?\" A vague maybe reads as a no, and a yes you can't keep ends the job later." },
-        { q: "\"You've had three jobs in four years. Why so many moves?\"", a: "One calm, true line for each move, then point to staying. For example: \"The first was a contract that ended on schedule, the second ended in a layoff, and I left the third for a role with more scope. Now I want a team where I can stay and grow, which is why this role appeals to me.\" Job hopping was the top red flag (65%) in one vendor's 2026 poll of hiring managers. [[rg2026]]" }
-      ],
-      q: "The recruiter says: \"Walk me through your background, and tell me why you're looking.\"",
-      a: "Sure. I'm a [title] with [number] years of experience in [the two skills the posting names first]. Most recently I [your most recent work, in plain words], and the result I'm proudest of is [the result, with its number]. Before that, at [earlier employer], I [one earlier piece of work that supports this job]. As for why I'm looking: I want to do more [the kind of work this job is], and this role caught my eye because [one line from the posting that matches what you did]. I also looked at [one thing about the company: a product, a customer story, a recent change], and [why it matters to you]. In short, I'm looking for a team where I can [what you would do there] from the first month. Is there a part of my background you'd like me to go deeper on?",
-      short: "I'm a [title] with [number] years in [the two skills the posting names first]. Most recently I [your most recent work], and the result I'm proudest of is [the result, with its number]. I'm looking because I want to do more [this kind of work], and [one thing about the company, such as a product] drew me here. Is there a part of my background you'd like me to go deeper on?",
-      points: ["**Title and years.** Open with your title, years of experience and the two skills the posting names first.", "**One result.** Your most recent work, and the result you're proudest of with its number.", "**Why you're looking.** What you want to do more of, tied to one line from the posting.", "**Their company.** One thing you looked at: a product, a customer story or a recent change.", "**Hand it back.** Stop under 90 seconds and offer to go deeper on any part."],
-      basis: "frame",
-      own: "Keep it under 90 seconds. Your own versions, one for each job family, are kept outside this public site.",
-      s: "ashby rg2026 c1"
-    },
-    {
       id: "aiscreen",
       group: "calls",
       imp: "more",
@@ -91,7 +34,8 @@
       more: [
         "**Where the facts come from.** The table is from Amazon Connect Talent, a product that AWS sells to employers, and not a statement about how Amazon itself hires. [[connect_scoring]] HireVue says that its customers approve the questions and the rubric, that candidates can ask for a path without AI, and that people make the decision. [[hirevue]]",
         "**The rules depend on the place.** New York City requires a bias audit and notice 10 business days before such a tool is used. [[nyc144]] California's rules on automated decision systems apply since October 1, 2025. [[ca_ads]] Colorado's rewritten law starts on January 1, 2027 and its rules on January 14, but the Attorney General's office says it will not enforce the law for the first three months. The lawsuit against the older version, which the Justice Department had joined, has been dropped. [[co_sb189 co_ai co_ag doj_co]] Virginia has no law on AI in hiring as of December 2026. The governor proposed AI bills on December 10, 2026, for the 2027 session. [[va_ai]] Federal anti-discrimination law still applies everywhere, and no federal AI hiring law has passed. But the EEOC took down its AI guidance in 2025 and says it will not bring disparate impact cases, and a December 2025 executive order told the Justice Department to challenge state AI laws. [[eeoc_nep eo14365]]",
-        "**Not everyone likes them.** In Greenhouse's 2026 candidate survey, 38% of US candidates had left a process because it included an AI interview, and 70% of those assessed by AI said it was not clearly disclosed beforehand. [[gh_candai hrdive_aiquit]] Leaving is your right, but it ends that application."
+        "**Not everyone likes them.** In Greenhouse's 2026 candidate survey, 38% of US candidates had left a process because it included an AI interview, and 70% of those assessed by AI said it was not clearly disclosed beforehand. [[gh_candai hrdive_aiquit]] Leaving is your right, but it ends that application.",
+        "In the same survey, of 2,950 job seekers in 5 countries, 63% of the US job seekers had faced an AI interview. [[gh_candai]]"
       ],
       breaks: [
         "Hypothetical answers (\"I would...\"), which the documented scorer does not count. [[connect_scoring]]",
@@ -122,8 +66,8 @@
       group: "calls",
       imp: "more",
       title: "Tell me about yourself: 60 seconds, one version for each job family",
+      terms: ["recruiter-screen", "knockout-question"],
       why: "Nearly every first call starts here, and it steers what comes next, because the manager will dig into what you name.",
-      see: "se#t-recruiter",
       what: "\"Tell me about yourself\" asks for a short introduction, not your whole resume. Career guides suggest about 30 to 90 seconds, told in three parts: what you do now, what you did before, and why this job. [[penn]] No study measures the best length, and the often-quoted \"93% of hiring managers ask it\" traces back to a statistics blog that names no source.",
       table: {
         head: ["Job family", "Lead with", "End with why this job"],
@@ -140,22 +84,52 @@
       more: [
         "**Three parts, in this order.** Now: your most recent role and one result with its number. Before: one or two earlier jobs that explain your strengths for this one. Next: why this role, tied to one line of the posting. Then stop, and let them pick what to ask. [[penn]]",
         "**Keep three lengths.** About 30 seconds for an AI interview or a timed video, 60 to 90 seconds for a recruiter, and about 2 minutes when a manager says \"take your time\". These lengths are common advice, not research. Past two minutes, says a guide on Penn's career site, an answer starts to feel long. [[penn]]",
-        "**One version for each job family, not for each job.** The facts stay the same. Only the first example and the last sentence change. Put the project you most want to talk about in the first part, because the manager will dig into what you name."
+        "**One version for each job family, not for each job.** The facts stay the same. Only the first example and the last sentence change. Put the project you most want to talk about in the first part, because the manager will dig into what you name.",
+        "**They take notes.** The recruiter is often not an engineer. They write down what you did, why this company, pay, place, travel and dates, and the hiring manager reads these notes. So say it in plain words that are easy to note. A recruiter call is in 56 of the 76 reports on solutions and forward deployed jobs that we collected. GitLab and Databricks print 30 minutes for it. [[tally gl_loop dbx_pdf]]",
+        "**For a job with customers, add three things.** The part of your work with users that you liked best. Your gap, and what you have started doing about it. And one thing that you noticed when you tried their product this week.",
+        "**It is a real filter.** In Ashby's data from 54 million applications, only about 35% of candidates pass the recruiter screen. With a referral it is 52%. Both numbers come from one vendor's customers. [[ashby]] The call takes 15 to 30 minutes, and some employers book 45. Their own pages name the same core: your resume, why this role, pay, place and the next steps. [[c1 amz booz shrm_screen]] It checks hard limits: pay, place, onsite days, work authorization and start date. A no on a must-have ends the process, so give a clear yes or no.",
+        "**What managers call a red flag.** In a 2026 poll of 1,500 hiring managers: job hopping (65%), application materials that look heavily AI-written (49%), a long or unexplained gap (43%) and vague descriptions of past work (42%). In the same poll, 75% said that a poor attitude makes them less likely to hire a well qualified person, and 79% that enthusiasm makes them more likely to. [[rg2026]] In a 2024 LinkedIn survey, 32% named speaking badly of a past employer as a top mistake. [[li_mistakes]]",
+        "**Yes or no questions, also called knockout questions.** Forms and first calls also ask about minimum years, a certificate or license, a shift, the location and sometimes a clearance. Answer each one truthfully. A stretched yes comes out at the reference or background check.",
+        "**A test can come before or after this call.** Capital One says that an automated assessment of skills, such as communication and problem solving, may come before its recruiter call, and that some roles add an hour-long virtual test after it. [[c1]]",
+        "**Hand it back.** If you have said why you are looking, end with a question: \"Is there a part of my background you'd like me to go deeper on?\"",
+        "**For an analyst job,** name your main tools in one sentence too, such as SQL, Excel and Power BI or Tableau."
       ],
       breaks: [
         "Reciting the resume from the first job on.",
         "Talking past two minutes. [[penn]]",
         "Starting with personal history that has nothing to do with the job.",
-        "A different number for the same result in two calls."
+        "A different number for the same result in two calls.",
+        "The answer is too technical to write down. A Cresta recruiter wants detail that a person outside engineering can note, such as which systems you connected and what came out of it. [[cresta]] Leave out every tool name that the listener would have to look up.",
+        "You make something up about the company. One person had no real answer to \"What do you know about Databricks?\" The no came minutes after the call, but the report does not say why. [[fastprep]]",
+        "You recite a prepared speech. PostHog's recruiter says that the people who do well listen to the question, and then change what they planned to say. They can also name a past choice that was wrong, and why. [[posthog_csm]]",
+        "You act as if the call did not count: a change of time at the last minute, or no laptop. [[cresta]]",
+        "In any round: you open the code of your present employer to show it. In a job with customers' data, this is serious. [[cresta]]",
+        "A yes to onsite days or a start date that you can't keep."
       ],
       checks: [
         "Write one version for each job family you apply to, with facts from your resume only.",
         "Say it out loud with a timer. About 150 words is one minute.",
-        "Record it once and listen: did the first 15 seconds say what you do?"
+        "Record it once and listen: did the first 15 seconds say what you do?",
+        "Say your introduction to somebody who does not work with software, and then ask them what you do. In Sauna's first call, forward deployed engineers explain something technical as if the listener were not technical. [[sauna]]",
+        "Use the product for 30 minutes, or read one customer story. Note one thing that you liked and one question.",
+        "Read the posting twice. Write down the pay range, the place, the onsite days and the must-haves.",
+        "Write one calm sentence for each change of job.",
+        "Sit in a quiet room with the camera on and your ID near. Booz Allen may take a screenshot in a video interview to confirm who you are. [[booz]]"
       ],
       next: [
         { q: "\"Tell me more about that project.\"", a: "That is the goal: you chose the project they ask about. Have the 3 to 5 minute version ready." },
-        { q: "\"So why are you looking right now?\"", a: "One sentence about what you want next. The topic \"Why did you leave, and what have you done since?\" has the longer answer." }
+        { q: "\"So why are you looking right now?\"", a: "One sentence about what you want next. The topic \"Why did you leave, and what have you done since?\" has the longer answer." },
+        { q: "\"How much of your work was with customers?\"", a: "Give an honest share. Count users inside your own company, and say so. A Stripe candidate was asked for this share on the first call. [[c_stripe]]" },
+        { q: "\"Do you still code?\"", a: "Give an honest share, and the last thing that you built, with its date. If it was a while ago, say what you build in your own time, and how you keep up, such as reading the release notes of the tools you use every week. OpenAI's screens asked this. [[qb1_oai1 qb1_oai2]]" },
+        { q: "\"What have you built or learned lately that nobody asked you to?\"", a: "One thing, why you did it, what it taught you, and how it ties to this job. A small project that runs says more than a list of courses. A prep guide for Google's forward deployed jobs lists this question. [[qb1_ac_goog]]" },
+        { q: "\"Most of our customers are banks. Have you worked with any?\"", a: "Say your closest experience honestly, such as finance users inside your company, or data with strict rules. Then name two things about how banks buy: long security reviews before they buy software, and risk and compliance teams who must approve new uses of data or AI. End with what you would learn first. A Snowflake sales engineer was asked about financial services clients. [[qb1_snow_fs]]" },
+        { q: "\"Why should a bank trust you with this?\"", a: "Do not argue. Say what carries over, such as careful work with sensitive data, and how you would close the gap in the first month: their main rules, three customer stories, and time with a colleague who has sold to banks." },
+        { q: "\"Walk me through the big choices in your career so far.\"", a: "Two or three choices, each with its reason and what it taught you. End with the choice in front of you now: this job. A Palantir screen asked for the main decisions that brought the person to where they are. [[qb1_pal_path]]" },
+        { q: "\"Are you interviewing anywhere else?\"", a: "\"Yes, I'm in a few processes.\" Give a deadline only if a real one exists. You don't have to name the companies." },
+        { q: "\"When could you start?\"", a: "The true date. If you can start at once, say so plainly: for many teams that is a plus." },
+        { q: "\"Why should we move you forward?\"", a: "Two must-haves from the posting, and one piece of proof for each, in a sentence each." },
+        { q: "\"Are you open to relocating?\" or \"Can you be in the Reston office three days a week?\"", a: "Answer the exact arrangement with a clear yes or no, then any condition: \"Yes, three days a week in Reston works for me.\" Or: \"I'm looking for roles I can do from [where you live], so relocating isn't an option right now. Is there flexibility on the location?\" A vague maybe reads as a no." },
+        { q: "\"You've had three jobs in four years. Why so many moves?\"", a: "One calm, true line for each move, then point to staying. \"The first was a contract that ended on schedule, the second ended in a layoff, and I left the third for a role with more scope. Now I want a team where I can stay and grow, which is why this role appeals to me.\"" }
       ],
       q: "Tell me about yourself.",
       a: "I'm a [your title] with [number] years of experience, and the part of the work I like most is [the part that this job is made of]. Most recently I was [role] at [employer], where I [the most relevant thing you did]. The result I'm proudest of is [result with its number]. Before that, at [earlier employer], I [one earlier piece of work], which is where I learned [the skill this job needs]. I also have [a degree or a skill that sets you apart, such as a second language]. What I'm looking for now is a role where [what this job is, in your words]. Your posting says the team needs someone who can [the first must-have in the posting], and that is close to what I did at [employer]. That's why this role caught my eye.",
@@ -169,7 +143,7 @@
       id: "manager",
       group: "calls",
       imp: "more",
-      title: "The hiring manager screen",
+      title: "Why this company, and why this team",
       why: "It is in almost every process, and by recruiters' accounts the manager's view often carries the most weight. The recruiter checks hard limits such as pay and place; the manager checks whether you can do this team's work, and whether you want to.",
       see: "se#t-manager support#t-y-resume",
       what: "In the hiring manager screen, expect a walkthrough of one project, why this team, and how you work. Capital One calls it a 30-minute pre-screen about the role and your background, to judge fit. [[c1]]",
@@ -188,23 +162,42 @@
         "**Tell your best story again.** Don't assume that what you told the recruiter reached the manager.",
         "**Interviewers judge on their own.** In Ashby's data, 38% of pairs of scorecards for the same candidate differ by one point or more, on a scale of 1 to 4. [[ashby]]",
         "**Details only you would know.** In Greenhouse's 2025 survey, 74% of US hiring managers were more concerned about fake credentials, deepfakes or misrepresented experience than a year before. [[gh_2025]] The small details of your own project are the best proof that it is yours.",
-        "**How you work.** Managers also ask how you set priorities, handle an unclear task, work with customers and other teams, disagree and then commit, and learn a new tool fast. Have one real example for each, and for support or cloud roles one problem you solved step by step. The topic \"Stories: mistakes, conflict, bad news\" helps you build them."
+        "**How you work.** Managers also ask how you set priorities, handle an unclear task, work with customers and other teams, disagree and then commit, and learn a new tool fast. Have one real example for each, and for support or cloud roles one problem you solved step by step. The topic \"Stories: mistakes, conflict, bad news\" helps you build them.",
+        "**Three questions, three answers.** Why this kind of job, why this company, and why now. Give each one its own answer, in under 45 seconds. For why now, say what you have done and what comes next, not what was wrong with the last job. In our question bank for solutions jobs this is the largest group: 32 of 417 rows from 2024 to 2026. 12 more ask what the employer sells or does. [[qb1_tally]] In 6 of 76 reports it was pressed hard. [[tally]]",
+        "**What single employers asked.** Palantir: why Palantir, what you believe in, whether you are comfortable with all of its work, and why you want to work for the government. [[c_palds c_palwhy qb1_pal_why qb1_pal_all qb1_pal_gov c_palinf]] OpenAI: how the company started and what sets it apart. [[qb1_oai1 qb1_oai2]] One Anthropic HR screen was mostly about AI safety and ethics, and the writer, who got the offer, advises reading the CEO's essays. [[qb1_anth]]",
+        "**A product map, with Databricks as the example (December 2026).** Data sits in open table formats, Delta Lake and Apache Iceberg, so other tools can read the same files. Unity Catalog decides who may see what, and records where data came from. Then come a SQL warehouse, Lakeflow for loading data and running pipelines, Agent Bricks for AI agents, Lakebase, a managed Postgres database for apps, and Genie, which answers business questions in plain words. [[qb1_dbx_plat]] Its guide says that the hiring manager may ask what you know of its products. [[dbx_pdf]] Write five such lines for each employer, from its own pages."
       ],
       breaks: [
         "A project story that says \"we\" all the way through, so the manager can't find your part.",
         "Appearing unprepared for basic questions: a top mistake for 38% of hiring managers in a 2024 LinkedIn survey reported by CNBC. [[li_mistakes]]",
         "Appearing uninterested: 51% in the same survey, the third most named mistake. [[li_mistakes]]",
-        "Talking only about the company, and not about this team's work."
+        "Talking only about the company, and not about this team's work.",
+        "Praise that fits any company. If a competitor's name fits just as well, start again."
       ],
       checks: [
         "Pick one project for this job family. Practice it in 3 to 5 minutes: the problem, your part, two decisions, the result, and what you would change.",
         "Read the first three duties in the posting, and prepare one example for each.",
-        "Prepare two questions only the manager can answer: what success looks like in 90 days, and the hardest problem now."
+        "Prepare two questions only the manager can answer: what success looks like in 90 days, and the hardest problem now.",
+        "To learn a product fast, read the getting started guide, the price page, one customer story and the last two release notes. Then say in three sentences what it sells, to whom, and how it differs.",
+        "Read two postings from the same team, and mark the words that come up in both.",
+        "Read the pages on the mission and on the customers, including customers that people argue about, and one critic. Then write down where you stand, in two sentences.",
+        "For a public company, read the risk factors in the last annual report and a summary of the last earnings call. Note two challenges, and what you would do about one of them in this job. [[qb1_sfops]]"
       ],
       next: [
         { q: "\"What was the hardest part?\"", a: "One real difficulty, what you tried first, and what worked in the end." },
         { q: "\"What would you do differently?\"", a: "One honest change, and the reason for it." },
-        { q: "\"Why did you leave your last job?\"", a: "See the topic \"Why did you leave, and what have you done since?\"" }
+        { q: "\"Why did you leave your last job?\"", a: "See the topic \"Why did you leave, and what have you done since?\"" },
+        { q: "\"Tell me what you know about us.\"", a: "In under a minute: what they sell and to whom, one customer story with its result, and one thing that you tried yourself." },
+        { q: "\"How did we start, and what makes us different?\"", a: "Two sentences of the founding story, from their own About page or the founder's posts. Then one difference that you can explain and check, such as how they price or how they deploy. \"Better technology\" is not one." },
+        { q: "\"Why us, and not one of the others?\"", a: "Three reasons. The product: \"I tried it, and [one concrete thing that you liked or that surprised you].\" How they work: \"I read [a page, a post or a talk], and you [one specific thing, such as letting support engineers fix small bugs].\" Their customers: \"They are [who], and I know their problems, because [your link to them].\" You can add: \"You aren't the only company I'm talking to. But for most of the others I couldn't say these three sentences.\" End with one open question that you can't answer from outside." },
+        { q: "\"What do you care about, and why does it lead here and not to a normal software company?\"", a: "Name one belief that already changed a choice at work, such as \"software only counts when people use it\". Tie it to one line on their own mission page. Then give the example in two sentences." },
+        { q: "\"Some of our customers are ones that people argue about. Would you work on their accounts?\"", a: "Read their own statement and one critic before the call. Say where you stand and why, in two sentences, and never give a yes that you do not mean. If one kind of work is a no for you, say so now, not after the offer." },
+        { q: "\"What do you think about AI safety?\"", a: "Name one risk that you take seriously in a product like theirs, such as a confident wrong answer. Say what you once did about it, such as a test set or a launch that you held back. Then connect it to what the employer itself has published on safety." },
+        { q: "\"What will be hardest for us over the next five years?\"", a: "Name two challenges from their annual report or from their competitors, and say what you would do about one of them in this job. For a private company, use its blog, its rivals' pages and its customers' complaints. A Salesforce operations candidate was asked this. [[qb1_sfops]]" },
+        { q: "\"What are you looking for in your next role?\"", a: "Three must-haves, each with a reason, such as a share of time with customers, code that runs in production, and a field that you care about. Then one thing that you can live without, and how this job matches. Databricks, Sierra and Palantir asked this in a first call. [[qb1_dbx_next qb1_sierra qb1_pal_next]]" },
+        { q: "\"Why that?\", two or three times in a row", a: "Each answer goes one level down, to a real event: the project where you learned it. If the third answer is \"I don't know\", the must-have was not really yours. Practice with a friend who asks why three times." },
+        { q: "\"Which part of presales matters most?\"", a: "Pick one and defend it. Trust is a good pick: in a survey published in 2023, presales managers rated building trust 9.4 out of 10, above every task they rated, such as discovery at 8.4. [[survey qb1_mongo]] Then say how you earn it: honest limits, and doing what you promised by the date." },
+        { q: "\"This team works for government agencies. Why would you want that?\"", a: "One real reason, such as work at public scale or rules that make it matter, and any work that you did with public bodies. Read the posting for clearance lines before the call." }
       ],
       q: "\"Why do you want to work on this team?\"",
       a: "Three reasons. First, the work itself: your posting says the team [the first duty in the posting], and that is close to what I did at [employer], where I [what you did, with a number]. I'd like to do more of that, and do it for [this team's users or customers]. Second, what I learned about the team: in [the recruiter call, a talk, a blog post or the product], I saw that you [one concrete thing], and [why that appeals to you]. Third, what I'd bring that you may not have yet: [one skill or experience, such as a language, a degree or a kind of system]. What I'd still need to learn is [an honest gap], and I'd start on that by [a plan]. Can I ask what the team's biggest problem is right now? That would tell me where I could help first.",
@@ -222,7 +215,6 @@
       imp: "more",
       title: "Questions to ask in each round",
       why: "Every round ends with \"What questions do you have?\", and having none was a top mistake for 25% of hiring managers in a 2024 LinkedIn survey. [[li_mistakes]] It is easy to prepare, and a good question shows you are already thinking about the work.",
-      see: "se#t-ask support#t-g-ask",
       what: "The right questions depend on the round, so ask each person what only they can answer. Read up on the company first: not doing so was a top mistake for 21% of hiring managers in a 2024 LinkedIn survey. [[li_mistakes]]",
       table: {
         head: ["Round", "Ask", "Why"],
@@ -236,21 +228,36 @@
       },
       more: [
         "**What employers say.** Amazon points candidates to the recruiter for pay and next steps, and to current employees for questions about culture and work-life balance. [[amz]] Booz Allen asks candidates to treat the interview as a two-way conversation. [[booz]]",
-        "**The best question comes from the talk itself.** Write down one thing the interviewer said, and ask about it at the end."
+        "**The best question comes from the talk itself.** Write down one thing the interviewer said, and ask about it at the end.",
+        "Ask the recruiter also what the hiring manager cares about most. Then you can prepare it.",
+        "**For a support team.** \"When the same bug brings in the tenth ticket, what happens?\" The answer shows how support gets heard by the people who build the product. \"How do you measure good work: closed tickets, or whether the customer had to write again?\" \"What do new people find hardest in the first two months, and who do they ask?\" \"May support look into a customer's system, or do you work with what they send?\" \"Where are the people now who did this job two years ago?\" And to an engineer: \"What was the last case you enjoyed, and why?\"",
+        "**A safe last question.** \"Is there a part of my answers that you'd like to hear more about?\" Amazon's prep page for student jobs says that it can't give feedback on how the interview went. [[a_nofb]] Two people who were hired for AWS support asked for feedback anyway, in 2017 and 2019, and one heard later that it had counted in their favor. [[c_jp17 c_csa19]]",
+        "**It is still part of the interview.** A Cresta recruiter sees it come up in the feedback again and again when someone asked nothing. [[cresta]] Notes are taken on this part too. In a 2024 report on a call with a senior manager at Apple, the team's challenges were one of the topics. [[r_qsre]]",
+        "**For a solutions team, know a good answer from a warning.** How many account executives does each solutions engineer support? About four or fewer is good, and Sourcegraph had three. [[psc_metric sourcegraph_nums]] Who looks after the demo system? A named person is good, \"everybody has their own\" is a warning. How many pilots did you run last quarter, and how many became customers? They should know both numbers. [[kore1]]",
+        "**For a forward deployed team.** Who owns the code when a project ends? A named team is good. \"You, for every customer, for ever\" is a warning.",
+        "**Ask about something that went wrong.** \"Tell me about the last deal or project that went badly\", or about the last pilot that did not become a customer. A real one, with what changed after it, is a good sign. \"We can't think of one\" is a warning.",
+        "**To a future colleague:** \"What did you spend yesterday on?\" That gives a better picture of the job than any posting."
       ],
       breaks: [
         "\"No, I think you covered everything.\"",
         "Asking what the company does, or anything its website answers.",
         "Pay and time off in the manager round, instead of with the recruiter.",
-        "The same question to every interviewer."
+        "The same question to every interviewer.",
+        "Asking the final panel what the job is. In 2023, a solutions architect candidate at VMware heard this as one of two reasons for the no. [[hn_vmware]] Someone who passed at AWS warns against it too. [[c_tamloop]] Ask the recruiter and the manager, early."
       ],
       checks: [
         "Write two questions for each kind of person before the call.",
-        "End every round with: \"What are the next steps, and when should I expect to hear?\" Write down the date."
+        "End every round with: \"What are the next steps, and when should I expect to hear?\" Write down the date.",
+        "Write down the answers right after the call. You need them for the next round, and for your decision."
       ],
       next: [
         { q: "Only one minute is left.", a: "\"What would the person in this job need to do in the first 90 days for you to call it a good hire?\"" },
-        { q: "They answered everything during the talk.", a: "Ask about something they said: \"You mentioned the migration. What would my part in it be?\"" }
+        { q: "They answered everything during the talk.", a: "Ask about something they said: \"You mentioned the migration. What would my part in it be?\"" },
+        { q: "\"Why do you ask how we measure good work?\"", a: "\"Because it changes how people behave.\" Some teams count closed tickets, others look at whether the customer had to write again." },
+        { q: "\"Do you have questions about the hours or the pay?\"", a: "Ask about the hours here: \"Who's on call, how often, and what happens the day after a bad night?\" Keep pay and time off for the recruiter." },
+        { q: "\"Good question. What made you ask it?\"", a: "Give the reason in one line, tied to the job: \"In my last team, the demo system broke before big calls, so I'd like to know who looks after it here.\" It shows that the question comes from experience, not from a list." },
+        { q: "\"Honestly, the last pilot failed because we promised too much.\"", a: "Thank them, and go one level deeper: \"What would you do differently now, and would that be part of this job?\" Then say in one sentence how you would help, without promising to fix it alone." },
+        { q: "\"Is there anything that would stop you from taking this job?\"", a: "Be honest and short. Name one open point, such as travel or which team you would join, and ask the question that would settle it. A vague no now can surprise both sides at the offer." }
       ],
       q: "The hiring manager asks: \"What questions do you have for me?\"",
       a: "Thank you, I have three. First, you mentioned that the team is moving its reports to a new warehouse this spring. What would my part in that be in the first few months? Second, think of the person who did best in this role. What did they do in their first 90 days that made you sure it was a good hire? And third, what is the hardest problem on the team right now, the one you'd most like the new person to help with? I ask that one because it tells me where I'd start. If we have time, I'd also like to know how you give feedback, and how often. Then, before we finish, can you tell me the next steps and when I should expect to hear? I'll make a note of it.",

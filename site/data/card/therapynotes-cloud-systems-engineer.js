@@ -153,7 +153,7 @@ window.CARD["therapynotes-cloud-systems-engineer"] = {
   {
    "tier": "more",
    "ids": [
-    "linux-short",
+    "boot",
     "process",
     "disk",
     "linux-logs",
@@ -224,7 +224,6 @@ window.CARD["therapynotes-cloud-systems-engineer"] = {
     "design-infra",
     "design-cloud",
     "load",
-    "boot",
     "release",
     "docker"
    ],

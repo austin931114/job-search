@@ -103,7 +103,8 @@
         { q: "Which AWS service do you find the most interesting, and what would you use it for?",
           a: "\"[Service], because it takes away [a job that nobody likes]. I'd use it for [one real case that you know]. What I'd check first is [a limit or the price], because that's where I expect the surprise.\"" },
         { q: "You haven't used the service that this team supports. Why should we take you?",
-          a: "\"That's right, I haven't run it for real users. What I bring is the way I look for a fault: read the error, find the layer, change one thing. I did that with [service], and I learned it in [time]. For yours, I've already tried [the exercise], and I got stuck at [one thing].\"" }
+          a: "\"That's right, I haven't run it for real users. What I bring is the way I look for a fault: read the error, find the layer, change one thing. I did that with [service], and I learned it in [time]. For yours, I've already tried [the exercise], and I got stuck at [one thing].\"" },
+        { q: "We run on another cloud. Does your experience help us?", a: "Name the matching service, such as Google Cloud Storage for Amazon S3, and say plainly what you have not used yet." }
       ] }
   ]);
 })();

@@ -1,0 +1,8 @@
+flowchart TD
+  accTitle: Which JavaScript code runs next
+  accDescr: Plain code runs to its end first. Then all waiting microtasks run, such as promise callbacks and code after an await. Only then one task runs, such as a timer or a click, and the microtasks are checked again.
+  a([Plain code, to its end]) --> q{{Microtask<br/>waiting?}}:::key
+  q -->|yes| m[Run it: promise,<br/>after await]
+  m --> q
+  q -->|no| t[Run one task:<br/>timer, click]
+  t --> q

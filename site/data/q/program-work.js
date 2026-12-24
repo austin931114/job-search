@@ -183,7 +183,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "No, because the decision is final once the sponsor has said go on Sunday"
     ],
     "a": [0],
-    "e": "Once people enter real orders, going back means losing them or typing them in again: that is the point of no return. AWS's cutover guide draws the same line: before new data, a rollback can be simple; after it, data may have to be moved back. Name that point in the plan, and decide before it.",
+    "e": "Once people enter real orders, going back means losing them or typing them in again: that is the point of no return. AWS's cutover guide draws the same line: before new data, a rollback can be simple; after it, data may have to be moved back. Name that point in the plan, and decide before it. Only a sync back to the old system moves that point, and it has to be built before the switch.",
     "w": [
       "",
       "The rehearsal had no new orders in it, so it does not show what happens to them.",
@@ -191,7 +191,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Before real work starts, going back is still possible; that is what the rollback plan is for."
     ],
     "s": "https://docs.aws.amazon.com/prescriptive-guidance/latest/best-practices-migration-cutover/cutover-stage.html",
-    "from": ["quiz-2026-12-24:prog-08"]
+    "from": ["quiz-2026-12-24:prog-08", "solutions-design:q38"]
   },
   {
     "id": "prog-09",
@@ -629,8 +629,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "id": "prog-27",
     "t": "hiring",
     "topics": ["hiring"],
-    "roles": ["pm"],
-    "imp": { "pm": "more" },
+    "roles": ["pm", "support"],
+    "imp": { "pm": "more", "support": "more" },
     "q": "An interviewer asks: \"Imagine that your main supplier closes in the middle of the project. What would you do?\" It has never happened to you. What is the best way to answer?",
     "o": [
       "Say honestly that it has not happened to you, and offer a story about another risk",
@@ -647,7 +647,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       ""
     ],
     "s": "https://rework.withgoogle.com/intl/en/guides/a-guide-to-structured-interviewing-for-better-hiring-practices",
-    "from": ["quiz-2026-12-24:prog-27"]
+    "from": ["quiz-2026-12-24:prog-27", "sup-bank-2026-12-23:sp-23"]
   },
   {
     "id": "prog-28",

@@ -1,0 +1,10 @@
+flowchart TD
+  accTitle: Split the monolith into services?
+  accDescr: Stay with one application for a new product, a small team, or when there is no real reason to split. With blocked teams or one part under heavy load, and automatic deploys and monitoring in place, take that part out.
+  a{{New product or<br/>small team?}}
+  a -->|yes| m[One application,<br/>clean modules]:::key
+  a -->|no| b{{Teams blocked,<br/>or heavy part?}}
+  b -->|no| m
+  b -->|yes| c{{Automatic deploys,<br/>monitoring?}}
+  c -->|no| m
+  c -->|yes| s[Take that<br/>part out]:::good

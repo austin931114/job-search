@@ -350,7 +350,7 @@ window.ROLES.push({
       "tier": "less",
       "minutes": 35,
       "why": "More important for data center TPM and infrastructure jobs: Google's Reston TPM postings ask for \"rack, space, power and cooling\". Other program jobs rarely ask; the 2 candidate reports seen are both from data center TPM interviews.",
-      "guide": "pm-datacenter",
+      "guide": "dcc-power",
       "guides": [
         "pm-dcbuild"
       ]
@@ -573,7 +573,7 @@ window.ROLES.push({
         ],
         [
           "Quiz",
-          "quiz.html?subjects=p6,changes,delay,capex,procore,dc-build&count=12&start=1"
+          "quiz.html?subjects=p6,changes,plan,pm-budget,procore,dc-build&count=12&start=1"
         ],
         [
           "Study sheet",
@@ -598,7 +598,7 @@ window.ROLES.push({
         ],
         [
           "Guide",
-          "guide.html#pm-datacenter"
+          "guide.html#dcc-power"
         ]
       ],
       "topics": [

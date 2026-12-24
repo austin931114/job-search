@@ -163,7 +163,7 @@ window.CARD["keeper-security-technical-implementation-specialist"] = {
   {
    "tier": "more",
    "ids": [
-    "onboarding"
+    "tam-account"
    ],
    "why": "from contract to daily use, and the handoff."
   },
@@ -237,7 +237,7 @@ window.CARD["keeper-security-technical-implementation-specialist"] = {
   {
    "tier": "more",
    "ids": [
-    "writing"
+    "reply"
    ],
    "why": "writing runbooks and handoff notes is a named duty."
   },

@@ -1,0 +1,12 @@
+flowchart TD
+  accTitle: A cheaper, faster request that keeps its checks
+  accDescr: Work that can wait goes to the batch API at half price. For the rest, a small model checks the input while retrieval runs. If the check passes, the prompt starts with its cached fixed part, and easy requests go to a smaller model.
+  a{{Can it wait?}}
+  a -->|yes| b[Batch API,<br/>half price]
+  a -->|no| c[Input check,<br/>small model]:::key
+  a -->|"no, same time"| r[Retrieval]
+  c -->|passes| p[Prompt, cached<br/>part first]
+  r --> p
+  p --> e{{Easy request?}}
+  e -->|yes| s[Smaller model]
+  e -->|no| m[Main model]

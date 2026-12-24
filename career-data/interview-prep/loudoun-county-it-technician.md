@@ -9,7 +9,7 @@
 **Audiences covered:** HR qualifications screen, hiring-manager (phone screen for some jobs), panel-mixed (PRCS staff, HR and stakeholders)
 **Evidence strength:** Weak: the county publishes its hiring steps, but no candidate report covers an IT job at Loudoun; the questions here are inferred from the posting and from two Prince William County IT reviews.
 **Process in one line:** the posting was listed as Continuous but closed at 8:20 AM Eastern on 2026-12-21; by the county's guide, HR screens within about 3 days of a close and puts everyone who meets the minimum on the eligible list, the PRCS hiring manager may take up to two weeks after the close to pick whom to interview, some jobs add a phone screen, then one or more panels with PRCS staff, HR and stakeholders, then fingerprint, criminal, credit and DMV checks, 3 references and a formal offer (no candidate report covers an IT job at Loudoun).
-**Study first:** [County IT interviews: the application, the panel and the checks](../../site/subject.html?id=rounds-it), [Windows accounts, PCs and the IT service desk](../../site/subject.html?id=it-desk), [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories)
+**Study first:** [County and state jobs: the application, the tests and the panel](../../site/subject.html?id=oa-gov), [Windows accounts, PCs and the IT service desk](../../site/subject.html?id=it-desk), [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories)
 **Biggest risk:** the posting closed five days after it opened, so the shortlist comes from applications already in, and a panel will probe the gaps report 052 lists: internal IT support years, RecTrac and ServiceNow.
 
 ## The 15-minute version (More important)
@@ -110,22 +110,19 @@ How long the eligible list lasts is not stated on the pages read (as of 2026-12-
 Study sheet for the job family: [IT technician or IT analyst, as at a county](../../site/prepare.html?job=it-gov)
 
 In order of importance:
-- More important: [County IT interviews: the application, the panel and the checks](../../site/subject.html?id=rounds-it) `rounds-it`: how a county runs this exact process.
+- More important: [County and state jobs: the application, the tests and the panel](../../site/subject.html?id=oa-gov) `oa-gov`: how a county runs this exact process; the panel may add an exercise; its row for Loudoun's IT Technician II class gives a likely one.
 - More important: [Windows accounts, PCs and the IT service desk](../../site/subject.html?id=it-desk) `it-desk`: lockouts, PCs that will not start, which ticket first.
 - More important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`: the panel's behavioral questions.
 - More important: [The interviewer plays the customer](../../site/subject.html?id=roleplay) `roleplay`: troubleshooting a user's problem out loud.
 - More important: [Operating system basics](../../site/subject.html?id=os) `os`: laptops, desktops, tablets and phones.
 - More important: [Angry customers, and saying no](../../site/subject.html?id=angry) `angry`: "customer service skills" in the posting.
-- More important: [First reply, updates and handover](../../site/subject.html?id=reply) `reply`: reporting the status of service requests.
-- More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: staff training on department apps.
-- More important: [Written answers and ticket exercises](../../site/subject.html?id=writing) `writing`: tip sheets and FAQs are a duty.
-- More important: [Why this job, and why them?](../../site/subject.html?id=why) `why`: a data background will raise this question.
+- More important: [Write to a customer: first reply, updates, handover](../../site/subject.html?id=reply) `reply`: reporting the status of service requests; tip sheets and FAQs are a duty.
+- More important: [Explain it in plain words, and train a customer](../../site/subject.html?id=explain) `explain`: staff training on department apps.
+- More important: [Why this job, why them, and why you?](../../site/subject.html?id=why) `why`: a data background will raise this question; a data background in an hourly technician job can bring "why this job" and "overqualified".
 - More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: RecTrac is a named duty and ServiceNow is preferred; SharePoint, also preferred, is in its SharePoint and Power Platform part.
-- Less important: [Networking in short](../../site/subject.html?id=net-short) `net-short`, [Layers, IP addresses and subnet math](../../site/subject.html?id=ip) `ip` and [DNS](../../site/subject.html?id=dns) `dns`: for a device that cannot reach the network; not named in the posting.
+- Less important: [What happens when you open a website](../../site/subject.html?id=open) `open`, [TCP, UDP and ports](../../site/subject.html?id=tcp) `tcp`, [Layers, IP addresses and subnet math](../../site/subject.html?id=ip) `ip` and [DNS](../../site/subject.html?id=dns) `dns`: for a device that cannot reach the network; not named in the posting.
 - Less important: [County application analyst jobs](../../site/subject.html?id=it-analyst) `it-analyst`: closer to RecTrac administration than this role.
-- Less important: [Online tests](../../site/subject.html?id=tests) `tests` and [Your questions to them](../../site/subject.html?id=questions) `questions`.
-- Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: a data background in an hourly technician job can bring "why this job" and "overqualified".
-- Less important: [County and state applications and tests](../../site/subject.html?id=oa-gov) `oa-gov`: the panel may add an exercise; its row for Loudoun's IT Technician II class gives a likely one.
+- Less important: [Online tests](../../site/subject.html?id=tests) `tests` and [Your questions at the end, and the follow-up](../../site/subject.html?id=questions) `questions`.
 - Less important: [Public sector: budgets, contracts and deadlines](../../site/subject.html?id=ind-gov) `ind-gov`: where county money comes from, for "why the county".
 - Can skip: none.
 

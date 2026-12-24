@@ -1,0 +1,10 @@
+flowchart TD
+  accTitle: Parking lot: enter and leave
+  accDescr: Under one lock, enter looks for the smallest free spot that fits and takes it. It returns nothing if the lot is full, otherwise a ticket. Leave puts the spot back, and a function that was passed in gives the price.
+  a([enter: plate, kind]) --> l[One lock:<br/>look and take]:::key
+  l --> q{{Free spot<br/>that fits?}}
+  q -->|no| n[Return nothing]:::bad
+  q -->|yes| t[Take smallest,<br/>give ticket]
+  t --> o([leave: plate])
+  o --> b[Spot is free again]
+  b --> p[Price function,<br/>passed in]:::good

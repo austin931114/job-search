@@ -16,7 +16,6 @@ window.CARD["testlio-data-quality-analyst-measurement-operations"] = {
  "risk": "this is an hourly contractor seat in a candidate pool, not a salaried job: weekly pay through PayPal or Payoneer, your own taxes, no benefits, your own MacBook and test device, through 2027-12-31, with pay not posted, so it may not meet your $80,000 salaried floor at all (as of 2026-12-23).",
  "first": [
   "proxy-debug",
-  "events",
   "quality",
   "browser"
  ],
@@ -91,7 +90,7 @@ window.CARD["testlio-data-quality-analyst-measurement-operations"] = {
     "quality",
     "reconcile"
    ],
-   "why": "gaps, duplicates and undercounts."
+   "why": "gaps, duplicates and undercounts; tracking specs and proving each event fires as specified, the core duty."
   },
   {
    "tier": "more",
@@ -126,14 +125,14 @@ window.CARD["testlio-data-quality-analyst-measurement-operations"] = {
   {
    "tier": "more",
    "ids": [
-    "adtech"
+    "ind-ad"
    ],
-   "why": "media measurement and counts that disagree."
+   "why": "media measurement and counts that disagree; CTV ad prices, unmeasured CTV spend and video viewability, for \"What do you know about our industry?\" at a media client (added to the site 2026-12-23)."
   },
   {
    "tier": "more",
    "ids": [
-    "writing",
+    "reply",
     "method"
    ],
    "why": "reproducible bug reports, and the root cause, not the symptom."
@@ -168,13 +167,6 @@ window.CARD["testlio-data-quality-analyst-measurement-operations"] = {
     "proxy-debug"
    ],
    "why": "Charles Proxy setup on iPhone and Android, which the posting requires."
-  },
-  {
-   "tier": "more",
-   "ids": [
-    "events"
-   ],
-   "why": "tracking specs and proving each event fires as specified, the core duty."
   },
   {
    "tier": "more",
@@ -229,13 +221,6 @@ window.CARD["testlio-data-quality-analyst-measurement-operations"] = {
     "why"
    ],
    "why": "."
-  },
-  {
-   "tier": "less",
-   "ids": [
-    "ind-ad"
-   ],
-   "why": "CTV ad prices, unmeasured CTV spend and video viewability, for \"What do you know about our industry?\" at a media client (added to the site 2026-12-23)."
   }
  ],
  "missing": [

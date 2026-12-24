@@ -16,7 +16,7 @@ window.CARD["ping-identity-customer-success-manager"] = {
  "risk": "the posting requires 4 years of customer success (you have client-facing years but no CSM title) and SFDC, Gainsight or an equivalent CRM (none on your CV), and 2 of 4 CSM reports had a reasoning test.",
  "first": [
   "signin",
-  "onboarding",
+  "tam-account",
   "incident"
  ],
  "short": [
@@ -94,16 +94,9 @@ window.CARD["ping-identity-customer-success-manager"] = {
   {
    "tier": "more",
    "ids": [
-    "onboarding"
-   ],
-   "why": "success plans, health scores, EBRs, churn. The site's CSM card calls the job advisory (\"guides and enables but does not change the customer's systems\"); Ping wants a hands-on technical resource who leads incident communication, so prepare that version. Its renewal line (supporting a renewals manager) does match Ping."
-  },
-  {
-   "tier": "more",
-   "ids": [
     "tam-account"
    ],
-   "why": "a week across many accounts, a renewal at risk, a mock business review."
+   "why": "success plans, health scores, EBRs, churn. The site's CSM card calls the job advisory (\"guides and enables but does not change the customer's systems\"); Ping wants a hands-on technical resource who leads incident communication, so prepare that version. Its renewal line (supporting a renewals manager) does match Ping; a week across many accounts, a renewal at risk, a mock business review."
   },
   {
    "tier": "more",
@@ -147,7 +140,7 @@ window.CARD["ping-identity-customer-success-manager"] = {
    "tier": "more",
    "ids": [
     "hire-pay",
-    "hire-fit"
+    "why"
    ],
    "why": "(a first CSM title, from consulting and solution engineering)."
   },
@@ -169,7 +162,6 @@ window.CARD["ping-identity-customer-success-manager"] = {
    "tier": "more",
    "ids": [
     "questions",
-    "why",
     "hire-leaving"
    ],
    "why": "most reported."
@@ -186,7 +178,7 @@ window.CARD["ping-identity-customer-success-manager"] = {
    "ids": [
     "roleplay",
     "angry",
-    "demo",
+    "discovery",
     "stories",
     "hire-offer"
    ],

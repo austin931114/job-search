@@ -80,7 +80,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "part": "deep",
         "h": "Good to know",
         "ul": [
-          "Since September 2026, SnapStart (new copies start from a saved snapshot, so cold starts are shorter) works for container images too; \"Lambda and API Gateway deployments\" lists its runtimes.",
+          "Since September 2026, SnapStart (new copies start from a saved snapshot, so cold starts are shorter) works for container images too; \"How Lambda runs your code\" lists its runtimes.",
           "Unchanged (as of December 2026): the default of 1,000 concurrent executions per Region, explained in \"Lambda concurrency, and why calls get throttled\"."
         ],
         "tier": "less"
@@ -251,7 +251,9 @@ window.GUIDE = (window.GUIDE || []).concat([
           "**What are the multipart upload limits?** Each part is 5 MiB to 5 GiB, and an upload can have up to 10,000 parts.",
           "**What does 503 Slow Down mean?** S3 is still scaling for that prefix. It can happen for a while after a sudden jump in requests on a prefix that was quiet before.",
           "**Which Node.js lines are supported?** 22, 24 and 26, as of December 2026. Support for 22 ends first, on April 30, 2027.",
-          "**Can a new customer use S3 Select?** No. S3 Select and S3 Glacier Select closed to new customers in 2024."
+          "**Can a new customer use S3 Select?** No. S3 Select and S3 Glacier Select closed to new customers in 2024.",
+          "**A batch job writes thousands of files per second to one S3 bucket, and some requests fail with 503 Slow Down. What do you tell the customer?** S3 limits the rate for each prefix, the first part of the file's key. It raises the limit when the traffic grows, but step by step, and it can answer 503 in the meantime. My advice has three parts. Try again with growing waits, which the AWS SDKs do by themselves, unless somebody switched it off. Spread the keys over more prefixes, for example with a short hash near the start. And let the job start slowly instead of at full speed.",
+          "**The keys already start with the date, such as logs/2026/12/23/. Is that enough?** No. All writes of today still go to one prefix, so the hot spot moves each day and never splits. Put a value with many choices early in the key, such as a hash of the file name. Ten prefixes that share the load evenly take about ten times the rate."
         ],
         "tier": "more",
         "part": "followups"
@@ -293,6 +295,12 @@ window.GUIDE = (window.GUIDE || []).concat([
           "From Node.js 27 there is one new release line a year, and every line becomes LTS (long-term support)."
         ],
         "tier": "less"
+      },
+      {
+        "h": "More to know",
+        "p": "Count the `SlowDown` errors by prefix and minute in the S3 server access logs. The CloudWatch request metric `5xxErrors` shows them for the whole bucket.",
+        "tier": "more",
+        "part": "deep"
       }
     ],
     "check": [
@@ -319,7 +327,15 @@ window.GUIDE = (window.GUIDE || []).concat([
       { "title": "S3 Object Lambda availability change", "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/amazons3-ol-change.html", "why": "Who keeps Object Lambda, and the designs AWS suggests instead." },
       { "title": "AWS What's New: Amplify for web apps", "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/reintroducing-aws-amplify-for-web-apps/", "why": "The new Amplify, November 30, 2026." },
       { "title": "Node.js release schedule", "url": "https://raw.githubusercontent.com/nodejs/Release/main/README.md", "why": "End dates of Node.js 20, 22, 24 and 26." },
-      { "title": "Node.js: evolving the release schedule", "url": "https://nodejs.org/en/blog/announcements/evolving-the-nodejs-release-schedule", "why": "One release line a year from Node.js 27." }
+      { "title": "Node.js: evolving the release schedule", "url": "https://nodejs.org/en/blog/announcements/evolving-the-nodejs-release-schedule", "why": "One release line a year from Node.js 27." },
+      {
+        "title": "S3 server access log format",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/LogFormat.html"
+      },
+      {
+        "title": "S3 CloudWatch metrics",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/metrics-dimensions.html"
+      }
     ]
   },
   {
@@ -808,100 +824,6 @@ window.GUIDE = (window.GUIDE || []).concat([
     ]
   },
   {
-    "id": "chg-vpc",
-    "title": "What changed in 2025 and 2026: VPC",
-    "roles": ["support", "devops"],
-    "topics": ["netdeep"],
-    "order": 90,
-    "from": "research/40-recent-changes-2025-2026-2026-12-23.md",
-    "sub": "A regional NAT gateway, a rule limit per security group, and a public IPv4 charge that did not change.",
-    "when": "About 3 minutes",
-    "summary": [
-      "A regional NAT gateway needs no public subnet (November 2025).",
-      "Each public IPv4 address still costs $0.005 per hour."
-    ],
-    "blocks": [
-      {
-        "h": "Short answer",
-        "ask": "What is a regional NAT gateway, and how is it different from the older kind?",
-        "p": "A regional NAT gateway is one gateway that covers all zones and needs no public subnet. The older kind lives in one zone, in a public subnet, so a team usually needs one for each zone. The regional one arrived in November 2025. It is still billed by the hour for each zone it runs in, and it can't do private NAT.",
-        "tier": "more",
-        "part": "short"
-      },
-      {
-        "h": "Key points",
-        "ul": [
-          "A regional NAT gateway covers all zones with one gateway.",
-          "It needs no public subnet.",
-          "It is billed by the hour for each zone it runs in.",
-          "The older kind lives in one zone, in a public subnet.",
-          "Each public IPv4 address still costs $0.005 per hour, in use or idle."
-        ],
-        "tier": "more",
-        "part": "points"
-      },
-      {
-        "h": "Follow-up questions",
-        "ul": [
-          "**How many security groups can one network interface have?** 5 by default. That default did not change.",
-          "**How many rules can a security group have?** 60 by default. Since December 2026, a group can set its own limit with MaxRules.",
-          "**What limits MaxRules?** A quota of rules per network interface. It is 300 by default and can go up to 1,000, as of December 2026."
-        ],
-        "tier": "more",
-        "part": "followups"
-      },
-      {
-        "h": "Trap",
-        "trap": "\"One regional gateway means one hourly charge.\" It is billed by the hour for each zone it runs in, so one gateway in three zones has three hourly charges.",
-        "tier": "more",
-        "part": "trap"
-      },
-      {
-        "h": "Trap",
-        "trap": "\"An idle public IPv4 address is free.\" Each address costs $0.005 per hour, in use or idle. That is a common surprise on a bill.",
-        "tier": "more",
-        "part": "trap"
-      },
-      {
-        "part": "deep",
-        "h": "Most likely to come up",
-        "ul": [
-          "The regional NAT gateway (November 2025), one gateway for all zones with no public subnet, is explained in \"NAT gateway\".",
-          "Each public IPv4 address still costs $0.005 per hour, in use or idle (as of December 2026). It is a common surprise on a bill, so count the addresses an account holds."
-        ],
-        "tier": "more"
-      },
-      {
-        "part": "deep",
-        "h": "Good to know",
-        "ul": [
-          "Since December 2026 a security group can set its own rule limit (MaxRules), checked against a quota of rules per network interface (300 by default, up to 1,000, as of December 2026). Without it, the defaults of 60 rules per group and 5 groups per interface still apply."
-        ],
-        "tier": "less"
-      }
-    ],
-    "check": [
-      {
-        "q": "Why would a team pick a regional NAT gateway?",
-        "a": "It needs no public subnet and covers all zones with one gateway, so there is one ID to route to and no gateway per zone to forget. The older kind lives in one zone, in a public subnet. The regional one is billed by the hour for each zone it runs in, and it can't do private NAT. When work starts in a new zone, it can take up to 60 minutes to expand there, and until then that traffic crosses zones."
-      },
-      {
-        "q": "A customer sees a public IPv4 charge they didn't expect. What do you do?",
-        "a": "Count the public IPv4 addresses the account holds, including idle ones. Each one costs $0.005 per hour, as of December 2026."
-      },
-      {
-        "q": "A customer needs private NAT. Can they use a regional NAT gateway?",
-        "a": "No. A regional NAT gateway can't do private NAT."
-      }
-    ],
-    "sources": [
-      { "title": "Amazon VPC document history", "url": "https://docs.aws.amazon.com/vpc/latest/userguide/WhatsNew.html", "why": "Regional NAT gateways, November 2025." },
-      { "title": "Amazon VPC quotas", "url": "https://docs.aws.amazon.com/vpc/latest/userguide/amazon-vpc-limits.html", "why": "MaxRules and the security group defaults." },
-      { "title": "Amazon VPC pricing", "url": "https://aws.amazon.com/vpc/pricing/", "why": "The public IPv4 charge, and regional NAT billed per zone." },
-      { "title": "Regional NAT gateways", "url": "https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateways-regional.html", "why": "No public subnet, up to 60 minutes to expand, and no private NAT." }
-    ]
-  },
-  {
     "id": "chg-tls",
     "title": "What changed in 2025 and 2026: TLS and certificates",
     "roles": ["support", "devops"],
@@ -962,7 +884,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "part": "deep",
         "h": "Most likely to come up",
         "ul": [
-          "The shrinking lifetimes (200 days from March 2026, 100 from 2027, 47 from 2029) are explained in \"On the way: certificates, DNS, CDNs, proxies and load balancers\"; since February 2026, ACM public certificates last 198 days (as of December 2026), and ACM starts renewing them 45 days before expiry.",
+          "The shrinking lifetimes (200 days from March 2026, 100 from 2027, 47 from 2029) are explained in \"TLS and certificates\"; since February 2026, ACM public certificates last 198 days (as of December 2026), and ACM starts renewing them 45 days before expiry.",
           "Let's Encrypt turned off OCSP in 2025, so revocation goes through CRLs (lists of revoked certificates), and it stopped expiry emails on June 4, 2025. Watching expiry is now the owner's job: automatic renewal, plus an alarm such as ACM's DaysToExpiry metric.",
           "Post-quantum key exchange (X25519MLKEM768) protected nearly 73% of human HTTPS connections to Cloudflare by December 2026. Why some old servers then fail, so that only the newest clients can't connect, is explained in \"TLS and certificates\"."
         ],
@@ -979,7 +901,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "ul": [
           "Public certificates are becoming server-only: Let's Encrypt dropped client authentication from its default certificates in February 2026 and from all of them in July 2026, and Chrome's root program allows only server-only certificates issued from March 15, 2027. Mutual TLS, where the client also shows a certificate, then needs a private CA.",
           "ACM has had ACME endpoints since June 2026, so standard ACME clients can get certificates from it; the ACME client, not ACM, renews those. AWS plans to stop issuing email-validated ACM certificates on March 31, 2027 and to stop renewing them on September 30, 2027, so move them to DNS validation.",
-          "Let's Encrypt's default certificates last 90 days (as of December 2026). It plans 64 days from February 10, 2027 and 45 days from February 16, 2028. A renewal timer fixed at 60 days is too slow for a 45-day certificate, and it leaves only 4 days on a 64-day one. \"On the way: certificates, DNS, CDNs, proxies and load balancers\" has the details.",
+          "Let's Encrypt's default certificates last 90 days (as of December 2026). It plans 64 days from February 10, 2027 and 45 days from February 16, 2028. A renewal timer fixed at 60 days is too slow for a 45-day certificate, and it leaves only 4 days on a 64-day one. \"TLS and certificates\" has the details.",
           "Since January 2026, Let's Encrypt offers 6-day certificates, also for IP addresses.",
           "Since November 21, 2025, Application and Network Load Balancers offer post-quantum key exchange in the security policies with PQ in their name, on TLS 1.3 only. As of December 2026, a new HTTPS listener made in the console gets ELBSecurityPolicy-TLS13-1-2-Res-PQ-2025-09 (TLS 1.2 and 1.3), but one made with the CLI, CloudFormation or the CDK without a policy gets ELBSecurityPolicy-2016-08, which still allows TLS 1.0 and 1.1 and has no TLS 1.3."
         ],
@@ -1012,318 +934,6 @@ window.GUIDE = (window.GUIDE || []).concat([
       { "title": "Chrome Root Program policy", "url": "https://googlechrome.github.io/chromerootprogram/crp/policy", "why": "Server-only certificates from March 15, 2027." },
       { "title": "Application Load Balancer: security policies", "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/describe-ssl-policies.html", "why": "PQ policies, and the default policy in the console and in the CLI, CloudFormation and the CDK." },
       { "title": "AWS What's New: load balancers support post-quantum key exchange", "url": "https://aws.amazon.com/about-aws/whats-new/2025/11/network-load-balancers-post-quantum-key-exchange-tls", "why": "The launch on November 21, 2025." }
-    ]
-  },
-  {
-    "id": "chg-browser",
-    "title": "What changed in 2025 and 2026: cookies in the browser",
-    "roles": ["support"],
-    "topics": ["webbase"],
-    "order": 90,
-    "from": "research/40-recent-changes-2025-2026-2026-12-23.md",
-    "sub": "Chrome kept third-party cookies, Safari allows partitioned ones again, and Chrome now asks before it opens an HTTP page.",
-    "when": "About 3 minutes",
-    "summary": [
-      "Chrome keeps third-party cookies; in October 2025 Google decided to retire most Privacy Sandbox APIs, and Chrome has since removed them.",
-      "Safari still blocks third-party cookies, but since Safari 26.2 it accepts partitioned ones.",
-      "Since Chrome 154 (September 2026), Chrome asks the user before it opens a page over plain HTTP."
-    ],
-    "blocks": [
-      {
-        "h": "Short answer",
-        "ask": "Did Chrome remove third-party cookies, and how is Safari different?",
-        "p": "No, Chrome still allows third-party cookies, the cookies of another site embedded in a page. Safari still blocks them, but since Safari 26.2 it accepts partitioned cookies, which are kept separately for each site that embeds the content. So the classic support case is still a cookie that works in Chrome and fails in Safari. In Safari, any other cross-site cookie still needs the Storage Access API.",
-        "tier": "more",
-        "part": "short"
-      },
-      {
-        "h": "Key points",
-        "ul": [
-          "Chrome keeps third-party cookies, because Google dropped the plan to remove them.",
-          "Safari still blocks third-party cookies, but since version 26.2 (December 2025) it accepts cookies marked `Partitioned`.",
-          "In Safari, any other cross-site cookie still needs the Storage Access API.",
-          "Since Chrome 154 (September 2026), Chrome asks the user before it opens a page over plain HTTP when it can't reach the site over HTTPS.",
-          "A site that only speaks HTTP, such as an S3 website endpoint, needs CloudFront or Amplify Hosting with a certificate in front."
-        ],
-        "tier": "more",
-        "part": "points"
-      },
-      {
-        "h": "Follow-up questions",
-        "ul": [
-          "**What happened to the Privacy Sandbox?** In October 2025 Google decided to retire most of its APIs, the tools meant to replace third-party cookies. Chrome has since removed them.",
-          "**Does the new HTTP warning appear in local development?** No. `localhost` and local IP addresses are exempt.",
-          "**Is the new cookie standard final?** Not quite. The rewrite, rfc6265bis, is approved and waits at the RFC Editor (as of December 2026)."
-        ],
-        "tier": "more",
-        "part": "followups"
-      },
-      {
-        "h": "Trap",
-        "trap": "\"Chrome is about to remove third-party cookies.\" Google dropped that plan, so the classic case is still a cookie that works in Chrome and fails in Safari.",
-        "tier": "more",
-        "part": "trap"
-      },
-      {
-        "h": "Trap",
-        "trap": "\"Safari 26.2 accepts cross-site cookies again.\" It accepts only partitioned ones. Every other cross-site cookie still needs the Storage Access API.",
-        "tier": "more",
-        "part": "trap"
-      },
-      {
-        "part": "deep",
-        "h": "Most likely to come up",
-        "ul": [
-          "Where Chrome and Safari stand on third-party cookies (as of December 2026) is explained in \"Cookies and sessions\". On October 17, 2025, Google also decided to retire most Privacy Sandbox APIs, the tools meant to replace those cookies, and Chrome has since removed them. CHIPS (partitioned cookies), FedCM (signing in with another site through the browser) and Private State Tokens stay.",
-          "Safari 26.2 (December 2025) accepts Partitioned cookies again, as \"The browser: headers, cookies, caching and CORS\" explains; other cross-site cookies still need the Storage Access API.",
-          "Since Chrome 154 (September 22, 2026), Chrome asks the user before it opens a page over plain HTTP when it can't reach the site over HTTPS, and an HTTP step in a redirect chain counts too. `localhost` and local IP addresses are exempt. So a site that only speaks HTTP, such as an S3 website endpoint, now shows a warning first: serve it through CloudFront or Amplify Hosting with a certificate."
-        ],
-        "tier": "more"
-      },
-      {
-        "part": "deep",
-        "h": "Older material still says",
-        "trap": "Chrome is about to remove third-party cookies. Google dropped that plan, so the classic case is still a cookie that works in Chrome and fails in Safari."
-      },
-      {
-        "part": "deep",
-        "h": "Good to know",
-        "ul": [
-          "The rewrite of the cookie standard (rfc6265bis) is approved and waits at the RFC Editor (as of December 2026)."
-        ],
-        "tier": "less"
-      }
-    ],
-    "check": [
-      {
-        "q": "An embedded chat widget keeps users signed in on Chrome but not on Safari. Why, and what helps?",
-        "a": "Safari blocks third-party cookies and Chrome still allows them. Since Safari 26.2 a cookie marked Partitioned works inside each site that embeds the widget, so the widget can keep a session per site. For one session across sites it needs the Storage Access API."
-      },
-      {
-        "q": "Since an autumn 2026 Chrome update, users see a warning before a customer's site opens, though the site still works after a click. What changed, and what is the fix?",
-        "a": "Chrome 154 asks before it opens a page over plain HTTP. The site, or one step of a redirect on the way to it, answers only over HTTP, for example an S3 website endpoint. Serve every step over HTTPS, for example with CloudFront and an ACM certificate in front of the bucket."
-      },
-      {
-        "q": "Which three tools from the Privacy Sandbox work stay?",
-        "a": "CHIPS, which is partitioned cookies; FedCM, which is signing in with another site through the browser; and Private State Tokens."
-      }
-    ],
-    "sources": [
-      { "title": "Privacy Sandbox: next steps (April 2025)", "url": "https://privacysandbox.google.com/blog/privacy-sandbox-next-steps", "why": "Chrome keeps its current third-party cookie choice, with no new prompt." },
-      { "title": "Privacy Sandbox: update on plans", "url": "https://privacysandbox.google.com/blog/update-on-plans-for-privacy-sandbox-technologies", "why": "Retired APIs and what stays, October 2025; the banner says Chrome has removed them." },
-      { "title": "WebKit: Safari 26.2 features", "url": "https://webkit.org/blog/17640/webkit-features-for-safari-26-2/", "why": "Partitioned cookies in Safari again." },
-      { "title": "IETF: rfc6265bis", "url": "https://datatracker.ietf.org/doc/draft-ietf-httpbis-rfc6265bis/", "why": "The status of the new cookie standard." },
-      { "title": "Chrome 154 release notes", "url": "https://developer.chrome.com/release-notes/154", "why": "Stable on September 22, 2026, with Ask before HTTP on by default." },
-      { "title": "Chromium: adapting your site to Ask-before-HTTP", "url": "https://chromium.googlesource.com/chromium/src/+show/main/docs/security/ask-before-http/ask-before-http-adoption-guide.md", "why": "When the warning shows, redirect steps, and the local addresses that are exempt." },
-      { "title": "Amazon S3: website endpoints", "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/WebsiteEndpoints.html", "why": "S3 website endpoints don't support HTTPS; use CloudFront or Amplify Hosting." }
-    ]
-  },
-  {
-    "id": "chg-signin",
-    "title": "What changed in 2025 and 2026: OAuth rules and passkeys",
-    "roles": ["support", "solutions"],
-    "topics": ["web"],
-    "order": 90,
-    "from": "research/40-recent-changes-2025-2026-2026-12-23.md",
-    "sub": "The OAuth rules to cite now, where OAuth 2.1 stands, and why passkeys come up more often.",
-    "when": "About 3 minutes",
-    "summary": [
-      "Cite RFC 9700 (January 2025) as today's OAuth best practice: don't use the implicit grant, never use the password grant, and use PKCE in every public client.",
-      "OAuth 2.1 is still an IETF draft (as of December 2026), so say \"OAuth 2.0 with the RFC 9700 rules\".",
-      "Passkeys are now common at large consumer services, so a sign-in case can involve one."
-    ],
-    "blocks": [
-      {
-        "h": "Short answer",
-        "ask": "What is today's best practice for OAuth?",
-        "p": "I follow RFC 9700, the OAuth 2.0 Security Best Current Practice from January 2025. It says don't use the implicit grant, never use the password grant, and use PKCE in every public client. So I use the authorization code flow with PKCE, which ties the login code to the app that asked for it. OAuth 2.1 gathers the same rules into one document, but it is still a draft as of December 2026.",
-        "tier": "more",
-        "part": "short"
-      },
-      {
-        "h": "Key points",
-        "ul": [
-          "RFC 9700 from January 2025 is the document to cite for OAuth best practice.",
-          "Don't use the implicit grant, and never use the password grant.",
-          "Use the authorization code flow with PKCE, a check that ties the login code to the app that asked for it.",
-          "OAuth 2.1 is still an IETF draft (as of December 2026), so I say \"OAuth 2.0 with the RFC 9700 rules\".",
-          "Passkeys are now common at large consumer services, so a sign-in case can involve one."
-        ],
-        "tier": "more",
-        "part": "points"
-      },
-      {
-        "h": "Follow-up questions",
-        "ul": [
-          "**What do you ask first when a passkey sign-in fails?** Which device or password manager holds the passkey.",
-          "**Does a passkey move to the user's new phone?** A synced passkey does, because it follows the user's account. A device-bound passkey does not.",
-          "**How common are passkeys?** The FIDO Alliance estimated 7 billion in use in October 2026. At 15 large consumer services, more than a third of successful sign-ins use one."
-        ],
-        "tier": "more",
-        "part": "followups"
-      },
-      {
-        "h": "Trap",
-        "trap": "Using the implicit grant for a browser app, or the password grant for an app's own login page, as older guides teach. Both are out: use the authorization code flow with PKCE.",
-        "tier": "more",
-        "part": "trap"
-      },
-      {
-        "h": "Trap",
-        "trap": "\"OAuth 2.1 is the current standard.\" It is still a draft (as of December 2026). Cite OAuth 2.0 with the RFC 9700 rules.",
-        "tier": "more",
-        "part": "trap"
-      },
-      {
-        "part": "deep",
-        "h": "Most likely to come up",
-        "ul": [
-          "RFC 9700 (January 2025), the OAuth 2.0 Security Best Current Practice, is explained with its spoken answer in \"OAuth 2.0 and OpenID Connect\", under \"What is today's best practice for OAuth?\".",
-          "A passkey is a key pair made for one site: the site keeps only the public key, and the private key stays on the device or in the user's password manager. It works only on the domain it was made for, so a fake site can't phish it. In a support case, ask which device or password manager holds it: a synced passkey follows the user's account to a new phone, a device-bound one does not."
-        ],
-        "tier": "more"
-      },
-      {
-        "part": "deep",
-        "h": "Older material still says",
-        "trap": "Older guides teach the implicit grant for browser apps and the password grant for an app's own login page. Both are out: use the authorization code flow with PKCE."
-      },
-      {
-        "part": "deep",
-        "h": "Good to know",
-        "ul": [
-          "OAuth 2.1 gathers the RFC 9700 rules into one document, but it is still a draft: draft 18 is dated December 11, 2026 (as of December 2026).",
-          "The FIDO Alliance estimated 7 billion passkeys in use in October 2026. Its Passkey Index of 15 large consumer services says more than a third of successful sign-ins there use one (as of October 2026)."
-        ],
-        "tier": "less"
-      }
-    ],
-    "check": [
-      {
-        "q": "Which document do you cite for OAuth best practice, and what are its three main rules?",
-        "a": "RFC 9700 from January 2025: don't use the implicit grant, never use the password grant, and use PKCE in every public client. OAuth 2.1 puts the same rules in one place, but it is still a draft."
-      },
-      {
-        "q": "Why is a passkey hard to phish?",
-        "a": "It is tied to the domain it was made for, and the private key never leaves the device or the password manager. A fake site on another domain gets nothing that it can use."
-      },
-      {
-        "q": "What does a website store when a user creates a passkey?",
-        "a": "Only the public key. The private key stays on the user's device or in the password manager."
-      }
-    ],
-    "sources": [
-      { "title": "IETF: RFC 9700, Best Current Practice for OAuth 2.0 Security", "url": "https://datatracker.ietf.org/doc/rfc9700/", "why": "Published January 2025: the grant rules and PKCE." },
-      { "title": "IETF: The OAuth 2.1 Authorization Framework (draft)", "url": "https://datatracker.ietf.org/doc/draft-ietf-oauth-v2-1/", "why": "Still a draft; draft 18 of December 11, 2026." },
-      { "title": "FIDO Alliance: passkeys", "url": "https://fidoalliance.org/passkeys/", "why": "What a passkey is, synced and device-bound passkeys." },
-      { "title": "FIDO Alliance: 7 billion passkeys and counting", "url": "https://fidoalliance.org/7-billion-passkeys-and-counting-the-next-chapter-of-passwordless-authentication/", "why": "The October 2026 estimate and the Passkey Index." }
-    ]
-  },
-  {
-    "id": "chg-linux-short",
-    "title": "What changed in 2025 and 2026: Linux distributions and systemd",
-    "roles": ["support", "devops"],
-    "topics": ["linux"],
-    "order": 90,
-    "from": "research/40-recent-changes-2025-2026-2026-12-23.md",
-    "sub": "Amazon Linux 2 ended, Ubuntu 26.04 changed many defaults, and systemd dropped old parts.",
-    "when": "About 3 minutes",
-    "summary": [
-      "Amazon Linux 2 support ended on June 30, 2026; Amazon Linux 2023 is supported until June 2029.",
-      "Ubuntu 26.04 LTS (April 2026) changed sudo, the core commands, time sync and the journal default.",
-      "Ask for `cat /etc/os-release` before you quote a default."
-    ],
-    "blocks": [
-      {
-        "h": "Short answer",
-        "ask": "What has changed recently in the Linux distributions that customers run?",
-        "p": "Amazon Linux 2 support ended on June 30, 2026, so it no longer gets standard security updates. Amazon Linux 2023 is supported until June 2029. Ubuntu 26.04 LTS also changed many defaults, such as sudo, the core commands, time sync and the journal. Because defaults now differ by version, I ask for `cat /etc/os-release` before I quote one.",
-        "tier": "more",
-        "part": "short"
-      },
-      {
-        "h": "Key points",
-        "ul": [
-          "Amazon Linux 2 support ended on June 30, 2026, so it no longer gets standard security updates.",
-          "Amazon Linux 2023 is supported until June 2029.",
-          "Ubuntu 26.04 LTS (April 2026) brought sudo-rs, core commands written in Rust (except `cp`, `mv` and `rm`), and chrony for time sync on new installs.",
-          "systemd 259 keeps the journal, the system log, on disk by default, but Amazon Linux 2023 has systemd 252 and follows the older rule.",
-          "I ask for `cat /etc/os-release` before I quote a default."
-        ],
-        "tier": "more",
-        "part": "points"
-      },
-      {
-        "h": "Follow-up questions",
-        "ul": [
-          "**An old service starts from `/etc/init.d`. What happens on newer systems?** It needs a systemd unit file. systemd 260 removed SysV init scripts, and Ubuntu 26.04 is the last Ubuntu that runs them.",
-          "**Can a customer move to Amazon Linux 2027?** Only as a preview, which started in September 2026 with SELinux enforcing. The supported version is Amazon Linux 2023, until June 2029.",
-          "**What changed in OpenSSH 10?** It dropped DSA keys and moved to a post-quantum key exchange (April 2025).",
-          "**Which systemd version removed cgroup v1?** systemd 258, in September 2025. cgroup v1 is the old way Linux limits a group of processes."
-        ],
-        "tier": "more",
-        "part": "followups"
-      },
-      {
-        "h": "Trap",
-        "trap": "\"Amazon Linux 2 is the current Amazon Linux.\" It has been out of support since June 30, 2026.",
-        "tier": "more",
-        "part": "trap"
-      },
-      {
-        "h": "Trap",
-        "trap": "Quoting one journal default for every server. systemd 259 keeps the journal on disk by default, but Amazon Linux 2023 has systemd 252, where the older rule still applies.",
-        "tier": "more",
-        "part": "trap"
-      },
-      {
-        "part": "deep",
-        "h": "Most likely to come up",
-        "ul": [
-          "Amazon Linux 2 support ended on June 30, 2026, so it no longer gets standard security updates, and Amazon Linux 2023 is supported until June 2029. Amazon Linux 2027 has been a preview since September 2026, with SELinux enforcing, as \"SELinux and AppArmor (basics)\" explains.",
-          "Ubuntu 26.04 LTS (April 2026) brought sudo-rs, Rust coreutils (with `cp`, `mv` and `rm` still from GNU), chrony with NTS on new installs, Dracut and APT 3 without apt-key; \"Amazon Linux or Ubuntu: what matters\" compares the two.",
-          "systemd 259 (December 2025) keeps the journal on disk by default; Amazon Linux 2023 has systemd 252, so the older rule in \"Logs: journalctl, /var/log and app logs\" still applies there."
-        ],
-        "tier": "more"
-      },
-      {
-        "part": "deep",
-        "h": "Older material still says",
-        "trap": "Amazon Linux 2 is the current Amazon Linux. It has been out of support since June 30, 2026."
-      },
-      {
-        "part": "deep",
-        "h": "Good to know",
-        "ul": [
-          "systemd 258 (September 2025) removed cgroup v1, and systemd 260 (March 2026) removed SysV init scripts; Ubuntu 26.04 is the last Ubuntu that runs them. An old service that starts from `/etc/init.d` needs a unit file on newer systems.",
-          "Debian 13 (August 2025) keeps /tmp in RAM (a tmpfs), as Ubuntu 26.04 does, so files there are gone after a reboot. On new installs Debian also deletes files in /tmp 10 days after their last use and files in /var/tmp after 30 days.",
-          "OpenSSH 10 (April 2025) dropped DSA keys and moved to a post-quantum key exchange; what that breaks, and the fix, are in the Linux topic \"Permission denied (publickey)\" and a lost key."
-        ],
-        "tier": "less"
-      }
-    ],
-    "check": [
-      {
-        "q": "A customer says their logs vanish after every reboot. What do you ask first?",
-        "a": "Which distribution and version, with `cat /etc/os-release`. On systemd 259 and later, as on Ubuntu 26.04, the journal stays on disk by default. On Amazon Linux 2023 (systemd 252) it stays only if `/var/log/journal` exists."
-      },
-      {
-        "q": "On a Debian 13 server, files in `/tmp` are gone after a reboot. Why?",
-        "a": "Debian 13 keeps `/tmp` in RAM (a tmpfs), as Ubuntu 26.04 does. A reboot clears it."
-      },
-      {
-        "q": "An old setup guide for Ubuntu uses `apt-key`, and the command fails on 26.04. Why?",
-        "a": "Ubuntu 26.04 has APT 3, which comes without `apt-key`."
-      }
-    ],
-    "sources": [
-      { "title": "Amazon Linux 2 FAQs", "url": "https://aws.amazon.com/amazon-linux-2/faqs/", "why": "The end of support on June 30, 2026." },
-      { "title": "AWS What's New: Amazon Linux 2027 preview", "url": "https://aws.amazon.com/about-aws/whats-new/2026/09/announcing-amazon-linux-2027/", "why": "The preview and its SELinux default." },
-      { "title": "Ubuntu 26.04 LTS release notes for LTS users", "url": "https://documentation.ubuntu.com/release-notes/26.04/summary-for-lts-users/", "why": "The changed defaults." },
-      { "title": "systemd 259 release", "url": "https://github.com/systemd/systemd/releases/tag/v259", "why": "The journal on disk by default." },
-      { "title": "systemd NEWS", "url": "https://raw.githubusercontent.com/systemd/systemd/main/NEWS", "why": "cgroup v1 and SysV script removals." },
-      { "title": "Debian 13 release notes: issues", "url": "https://www.debian.org/releases/trixie/release-notes/issues.en.html", "why": "/tmp in RAM and the cleanup of old files." },
-      { "title": "OpenSSH release notes", "url": "https://www.openssh.org/releasenotes.html", "why": "10.0 (April 9, 2025): post-quantum default, DSA removed; 10.1 (October 6, 2025): the warning." }
     ]
   },
   {
@@ -1938,107 +1548,6 @@ window.GUIDE = (window.GUIDE || []).concat([
     ]
   },
   {
-    "id": "chg-reply",
-    "title": "What changed in 2025 and 2026: AWS Support plans and cases",
-    "roles": ["support"],
-    "topics": ["support"],
-    "order": 90,
-    "from": "research/40-recent-changes-2025-2026-2026-12-23.md",
-    "sub": "New plan names and targets, an AI assistant at the start of a case, and a fast path on Unified Operations.",
-    "when": "About 3 minutes",
-    "summary": [
-      "Since December 2025 the paid plans are Business Support+, Enterprise Support and Unified Operations.",
-      "The response clock starts when the case is submitted, even if the customer talks to the AI assistant first.",
-      "A Business-critical system down case gets a first answer in under 30, under 15 or 5 minutes, by plan."
-    ],
-    "blocks": [
-      {
-        "h": "Short answer",
-        "ask": "How fast does AWS Support answer a case, and what does that depend on?",
-        "p": "It depends on the severity and, for the most serious cases, on the support plan. On every paid plan, General guidance gets a first answer within 24 hours and Production system down within 1 hour. Business-critical system down gets under 30 minutes on Business Support+, under 15 on Enterprise Support and 5 on Unified Operations. These are targets for the first answer, not for the fix.",
-        "tier": "more",
-        "part": "short"
-      },
-      {
-        "h": "Key points",
-        "ul": [
-          "Since December 2, 2025 the paid plans are Business Support+, Enterprise Support and Unified Operations.",
-          "On every paid plan the first-response targets are 24 hours for General guidance, 12 for System impaired, 4 for Production system impaired and 1 for Production system down.",
-          "For Business-critical system down, the target is under 30 minutes, under 15 minutes or 5 minutes, by plan.",
-          "The targets are for the first answer, not for the fix.",
-          "The response clock starts when the case is submitted."
-        ],
-        "tier": "more",
-        "part": "points"
-      },
-      {
-        "h": "Follow-up questions",
-        "ul": [
-          "**What happens to a customer on Developer Support?** The plan's end date is January 1, 2027, except in AWS GovCloud (US). An account that hasn't opted in to Business Support+ by then drops to Basic Support.",
-          "**How does a Unified Operations customer get the 5-minute response?** With a technical case: service Incident Detection and Response, category Active Incident, severity Business-critical system down.",
-          "**What happens to Enterprise On-Ramp accounts?** AWS upgrades them to Enterprise Support, at renewal or in batches, by the plan's end date, January 1, 2027.",
-          "**What was the critical target before December 2025?** 1 hour on Business Support and 30 minutes on Enterprise On-Ramp."
-        ],
-        "tier": "more",
-        "part": "followups"
-      },
-      {
-        "h": "Trap",
-        "trap": "\"Under 30 minutes means the problem is fixed in 30 minutes.\" The target covers only the first answer, not the fix.",
-        "tier": "more",
-        "part": "trap"
-      },
-      {
-        "h": "Trap",
-        "trap": "Naming Developer Support and Business Support as plans to buy. They have taken no new customers since December 2, 2025. The lowest paid plan is now Business Support+.",
-        "tier": "more",
-        "part": "trap"
-      },
-      {
-        "part": "deep",
-        "h": "Most likely to come up",
-        "ul": [
-          "Since December 2, 2025 the paid plans are Business Support+, Enterprise Support and Unified Operations. Developer Support and Business Support took no new customers after that day. January 1, 2027 is the end date of both, and of Enterprise On-Ramp, except in AWS GovCloud (US). AWS told Developer and Business Support customers to opt in to Business Support+ before that date, and a Developer Support account that didn't choose drops to Basic Support; Enterprise On-Ramp accounts were due to move to Enterprise Support during 2026 (as of December 2026). \"Support practice and incident handling\" has the whole picture.",
-          "First-response targets on every paid plan: General guidance 24 hours, System impaired 12 hours, Production system impaired 4 hours, Production system down 1 hour. Business-critical system down gets under 30 minutes on Business Support+, under 15 on Enterprise Support and 5 on Unified Operations; before December 2025 it was 1 hour on Business Support and 30 minutes on Enterprise On-Ramp (as of December 2026). They are targets for the first answer, not for the fix; \"How bad is it? Set the severity\" explains how to choose one.",
-          "Only Enterprise Support and Unified Operations customers can change a case's severity after opening it. On Basic and Business Support+ the case keeps the severity it was opened with, so the customer tells the support agent when things change (as of December 2026).",
-          "On Business Support+ a case starts with an AI assistant, which the customer can skip to open a case directly. The response clock starts when the case is submitted, not at the AI chat (as of December 2026).",
-          "On Unified Operations, the 5-minute response comes from a technical case with the service Incident Detection and Response, the category Active Incident and the severity Business-critical system down (as of December 2026)."
-        ],
-        "tier": "more"
-      },
-      {
-        "part": "deep",
-        "h": "Good to know",
-        "ul": [
-          "Support plans include monthly AWS Ops Agent credits worth 30% (Business Support+), 75% (Enterprise Support) or 100% (Unified Operations) of the support charge (as of December 2026).",
-          "Each plan costs a share of the monthly AWS bill, with a minimum of $29 a month per account on Business Support+, $5,000 a month on Enterprise Support (down from $15,000) and $50,000 a month on Unified Operations (as of December 2026)."
-        ],
-        "tier": "less"
-      }
-    ],
-    "check": [
-      {
-        "q": "A Business Support+ customer says the AI chat used up ten minutes of their response time. Is that right?",
-        "a": "No. The target counts from when the case is submitted, not from the AI chat, and they can skip the assistant and open a case directly. I'd say so, then make sure the case has the right severity."
-      },
-      {
-        "q": "A Business Support+ customer opened a case as System impaired. Now their production system is down. Can they raise the severity?",
-        "a": "Not by themselves: on Business Support+ a case keeps the severity it was opened with. They tell the support agent in the case that production is now down. On Enterprise Support or Unified Operations they could change it themselves, and the case is routed again by the new severity."
-      },
-      {
-        "q": "What is the lowest monthly price of each paid AWS Support plan?",
-        "a": "$29 per account on Business Support+, $5,000 on Enterprise Support and $50,000 on Unified Operations (as of December 2026)."
-      }
-    ],
-    "sources": [
-      { "title": "AWS Support FAQs", "url": "https://aws.amazon.com/premiumsupport/faqs/", "why": "The AI assistant, the clock, the Unified Operations path, the old critical targets and the opt-in rule." },
-      { "title": "AWS Support: case management", "url": "https://docs.aws.amazon.com/awssupport/latest/user/case-management.html", "why": "Severities, first-response targets, and who can change a severity." },
-      { "title": "AWS Support plans", "url": "https://aws.amazon.com/premiumsupport/plans/", "why": "Plans and Ops Agent credits." },
-      { "title": "AWS Support pricing", "url": "https://aws.amazon.com/premiumsupport/pricing/", "why": "The price of each plan." },
-      { "title": "AWS Support: end of support for older plans", "url": "https://docs.aws.amazon.com/awssupport/latest/user/support-plans-eos.html", "why": "The plans with an end date of January 1, 2027." }
-    ]
-  },
-  {
     "id": "chg-aws-core",
     "title": "What changed in 2025 and 2026: Free Tier, service lifecycles and certifications",
     "roles": ["support"],
@@ -2405,7 +1914,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "ul": [
           "Airflow 2 reached end of life on April 22, 2026, so answer in Airflow 3 terms: assets, `schedule=`, the logical date and backfills run by the scheduler.",
           "Airflow 3 (April 2025) changed two defaults that change answers. Catchup is off, so a new DAG gets only its latest run unless you set `catchup=True` or run a backfill. A bare cron string now means `CronTriggerTimetable`, whose data interval starts and ends at the trigger time, so a query that filters on the interval can return no rows.",
-          "Airflow 3 removed SubDAGs (use TaskGroups), `schedule_interval`, `execution_date` and the other old date keys, and SLAs, and task code can no longer query the metadata database directly. \"Pipelines, orchestration, and data quality\" has a table of the changed defaults."
+          "Airflow 3 removed SubDAGs (use TaskGroups), `schedule_interval`, `execution_date` and the other old date keys, and SLAs, and task code can no longer query the metadata database directly."
         ],
         "tier": "more"
       },
@@ -2417,6 +1926,12 @@ window.GUIDE = (window.GUIDE || []).concat([
           "Airflow 3.2 (April 2026) added asset partitions, and 3.4 (November 2026) needs Python 3.11 or later."
         ],
         "tier": "less"
+      },
+      {
+        "h": "More to know",
+        "p": "The settings behind the two defaults are `catchup_by_default` and `create_cron_data_intervals`, and both are now False. With the older `CronDataIntervalTimetable`, a run starts when its interval is over: the run for January 1 starts just after midnight on January 2.",
+        "tier": "more",
+        "part": "deep"
       }
     ],
     "check": [
@@ -2593,7 +2108,8 @@ window.GUIDE = (window.GUIDE || []).concat([
         "ul": [
           "**Is dbt Core v1 dead?** No. Version 1.12 has active support until July 15, 2027. dbt Labs says 1.13 will be the last minor release with meaningful new features.",
           "**What is dbt OSS?** The build of dbt v2 that is made only of Apache 2.0 code.",
-          "**What happened to dbt Labs, the company?** It merged with Fivetran. They completed the merger on June 1, 2026."
+          "**What happened to dbt Labs, the company?** It merged with Fivetran. They completed the merger on June 1, 2026.",
+          "**What is new in the engine of dbt v2?** It is written in Rust, and v1 in Python. It checks the SQL before it runs it (static analysis), and it is stricter about mistakes in the project files."
         ],
         "tier": "more",
         "part": "followups"
@@ -2614,7 +2130,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "part": "deep",
         "h": "Most likely to come up",
         "ul": [
-          "dbt v2.0 (September 14, 2026) is the former Fusion engine, now just called dbt; its build made only of Apache 2.0 code is called dbt OSS. `pip install dbt` installs v2, but `pip install dbt-core` still installs v1 (1.12.8 as of December 2026, because dbt-core 2.0 is only a release candidate on PyPI). In an interview, say which one you used; \"dbt and analytics engineering\" has more.",
+          "dbt v2.0 (September 14, 2026) is the former Fusion engine, now just called dbt; its build made only of Apache 2.0 code is called dbt OSS. `pip install dbt` installs v2, but `pip install dbt-core` still installs v1 (1.12.8 as of December 2026, because dbt-core 2.0 is only a release candidate on PyPI). In an interview, say which one you used.",
           "The Python line, dbt Core v1, is still supported: 1.12 has active support until July 15, 2027, and dbt Labs says 1.13 will be its last minor release with meaningful new features (as of December 2026)."
         ],
         "tier": "more"
@@ -2649,7 +2165,11 @@ window.GUIDE = (window.GUIDE || []).concat([
       { "title": "dbt on PyPI", "url": "https://pypi.org/project/dbt/#history", "why": "What `pip install dbt` installs." },
       { "title": "dbt versions", "url": "https://docs.getdbt.com/docs/dbt-versions#latest-releases", "why": "1.12 has active support until July 15, 2027." },
       { "title": "Fivetran and dbt Labs complete merger", "url": "https://www.fivetran.com/press/fivetran-dbt-labs-complete-merger-to-create-the-data-infrastructure-for-trusted-ai-agents", "why": "June 1, 2026." },
-      { "title": "Fivetran acquires Tobiko Data", "url": "https://www.fivetran.com/press/fivetran-acquires-tobiko-data-to-power-the-next-generation-of-advanced-ai-ready-data-transformation", "why": "SQLMesh and SQLGlot, September 2025." }
+      { "title": "Fivetran acquires Tobiko Data", "url": "https://www.fivetran.com/press/fivetran-acquires-tobiko-data-to-power-the-next-generation-of-advanced-ai-ready-data-transformation", "why": "SQLMesh and SQLGlot, September 2025." },
+      {
+        "title": "dbt: versions",
+        "url": "https://docs.getdbt.com/docs/dbt-versions"
+      }
     ]
   },
   {
@@ -3319,7 +2839,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "part": "deep",
         "h": "Most likely to come up",
         "ul": [
-          "MCP (Model Context Protocol, the standard way for an AI app to call tools and read data) is at version 2026-07-28 (as of December 2026). That version is stateless, with no `initialize` handshake and no sessions, and it deprecates roots, sampling and logging, which can be removed from July 28, 2027. Both changes are explained in \"Frameworks: LangGraph, a plain loop, or ReAct, and what MCP is for\".",
+          "MCP (Model Context Protocol, the standard way for an AI app to call tools and read data) is at version 2026-07-28 (as of December 2026). That version is stateless, with no `initialize` handshake and no sessions, and it deprecates roots, sampling and logging, which can be removed from July 28, 2027. MCP now gives at least 12 months' notice before it removes a feature.",
           "OpenAI shut down the Assistants API on August 26, 2026 and Agent Builder on November 30, 2026; new agent code on OpenAI uses the Responses API with Conversations, or the Agents SDK in place of Agent Builder."
         ],
         "tier": "more"
@@ -3523,7 +3043,7 @@ window.GUIDE = (window.GUIDE || []).concat([
           "Anthropic's current models, from the most capable to the cheapest, are Fable 5.2, Opus 5.6, Sonnet 5.6 and Haiku 5.5 (as of December 2026). Input runs from $8 down to $0.10 per million tokens, so sending simple work to a small model saves far more than any change to the prompt; test the small model on your own cases first.",
           "OpenAI's older models are being shut down: o1, o3-mini, o4-mini and GPT-4 on October 23, 2026, o3 and the first GPT-5 on December 11, 2026, and GPT-4o and GPT-4.1 are scheduled for January 14, 2027 (as of December 2026). Names and prices change every few months, so in an interview name the trade-off (a bigger model costs more per token and answers more slowly) and say you would check the provider's current page and rerun your test set before you switch.",
           "Prompt caching changed (as of December 2026): Claude's automatic caching (February 2026) needs only one top-level `cache_control` field; OpenAI's GPT-5.6 and later keep the cache 30 minutes, or 12 hours on the Responses API, and now charge 1.25 or 2.5 times input to write it; Gemini 4 caches by itself, with reads at 5 percent of input, and Google's pricing page says writes will cost 1.25 times input from January 12, 2027.",
-          "Batches are still about half price at all three providers, OpenAI's Batch API and Google's Batch API included, and \"Which model, how fast, how much\" shows when a batch fits; a Claude batch holds up to 100,000 requests or 256 MB, and an OpenAI batch up to 50,000 requests or 200 MB (as of December 2026)."
+          "Batches are still about half price at all three providers, OpenAI's Batch API and Google's Batch API included, and \"Cost and latency\" shows when a batch fits; a Claude batch holds up to 100,000 requests or 256 MB, and an OpenAI batch up to 50,000 requests or 200 MB (as of December 2026)."
         ],
         "tier": "more"
       },
@@ -3625,7 +3145,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "ul": [
           "Amazon Q Developer's IDE plugins and paid subscriptions end on April 30, 2027, and new sign-ups stopped on May 15, 2026. Amazon Q in the AWS console, the docs and chat apps stays.",
           "The Amazon Q Developer CLI was rebranded as Kiro CLI (command `kiro-cli`; `q` still works), and Kiro is AWS's coding agent, with an IDE and a CLI (as of December 2026).",
-          "AWS Ops Agent, called DevOps Agent until December 2, 2026, is described in \"AI in daily support work\"."
+          "AWS Ops Agent, called DevOps Agent until December 2, 2026, is described in \"AI in your daily work\"."
         ],
         "tier": "more"
       },
@@ -3757,209 +3277,6 @@ window.GUIDE = (window.GUIDE || []).concat([
       { "title": "What is Amazon Bedrock AgentCore", "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html", "why": "Its parts, which work alone or together." },
       { "title": "Amazon Bedrock AgentCore release notes", "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/release-notes.html", "why": "Generally available in October 2025." },
       { "title": "OpenAI API changelog", "url": "https://developers.openai.com/api/docs/changelog", "why": "The end of self-serve fine-tuning." }
-    ]
-  },
-  {
-    "id": "chg-crm-data",
-    "title": "What changed in 2025 and 2026: Salesforce and HubSpot",
-    "roles": ["analyst", "solutions"],
-    "topics": ["salesops"],
-    "order": 90,
-    "from": "research/40-recent-changes-2025-2026-2026-12-23.md",
-    "sub": "Salesforce sells agents, new editions bundle them, and connected apps need an admin's install.",
-    "when": "About 3 minutes",
-    "summary": [
-      "Agentforce 360 (October 2025) is Salesforce's agent product, and Data Cloud is now Data 360.",
-      "Since September 2025 users can't use a connected app that the org has not installed.",
-      "Since December 31, 2025, Salesforce no longer supports Workflow Rules and Process Builder, so new automation is built in Flow.",
-      "Since June 2025, HubSpot Credits pay for usage-based AI."
-    ],
-    "blocks": [
-      {
-        "h": "Short answer",
-        "ask": "How would you automate something in Salesforce today?",
-        "p": "I'd build it in Flow, Salesforce's low-code automation tool. For a busy object with complex logic I'd use Apex, Salesforce's own programming language. I would not start a new Workflow Rule or Process Builder process, because Salesforce stopped supporting both on December 31, 2025. Old ones that are active keep running, but I'd plan to convert them with the Migrate to Flow tool.",
-        "tier": "more",
-        "part": "short"
-      },
-      {
-        "h": "Key points",
-        "ul": [
-          "New automation in Salesforce is built in Flow.",
-          "Apex, Salesforce's own programming language, fits a busy object with complex logic.",
-          "Salesforce stopped supporting Workflow Rules and Process Builder on December 31, 2025.",
-          "Active old rules keep running, but Salesforce no longer fixes their bugs.",
-          "The Migrate to Flow tool converts old rules into flows."
-        ],
-        "tier": "more",
-        "part": "points"
-      },
-      {
-        "h": "Follow-up questions",
-        "ul": [
-          "**Do old workflow rules stop working?** No. Active rules and processes keep running, but Salesforce no longer fixes their bugs or helps with them in a support case.",
-          "**What is Agentforce 360?** Salesforce's agent product, from October 2025. It added a builder where you describe the agent you want.",
-          "**Why does duplicate data matter more now?** AI agents read the records. Clean, de-duplicated records matter more once an agent does that.",
-          "**How are Salesforce agents priced?** Per conversation at $2, per action with Flex Credits at about $0.10 per standard action, or per user, as of December 2026."
-        ],
-        "tier": "more",
-        "part": "followups"
-      },
-      {
-        "h": "Trap",
-        "trap": "\"I'd use a workflow rule or Process Builder.\" Salesforce stopped supporting both on December 31, 2025. Say Flow, or Apex for a busy object with complex logic.",
-        "tier": "more",
-        "part": "trap"
-      },
-      {
-        "h": "Trap",
-        "trap": "\"The integration works for me, so the connected app is fine.\" Users who had already authorized the app keep it. New users can be blocked until an admin installs it.",
-        "tier": "more",
-        "part": "trap"
-      },
-      {
-        "part": "deep",
-        "h": "Most likely to come up",
-        "ul": [
-          "Agentforce 360 (October 2025) added a builder where you describe the agent you want, and its data layer is Data 360, called Data Cloud until October 14, 2025. Clean, de-duplicated records matter more once an agent reads them.",
-          "Since early September 2025, users can't use a connected app that the org has not installed. Users who had already authorized the app keep it, unless it uses the OAuth device flow, and so do users with the Approve Uninstalled Connected Apps or Use Any API Client permission. An integration that stops working for new users may need an admin to install the app and set who may use it.",
-          "Salesforce stopped supporting Workflow Rules and Process Builder, its two older automation tools, on December 31, 2025. Rules and processes that are already active keep running, but Salesforce no longer fixes their bugs or helps with them in a support case. New automation is built in Flow, the low-code automation tool, and the Migrate to Flow tool converts old rules. So when an interviewer asks how you would automate something in Salesforce, answer with a flow, or with Apex, Salesforce's own programming language, for a busy object with complex logic; \"Salesforce platform basics for consultants and forward deployed engineers\" explains that choice."
-        ],
-        "tier": "more"
-      },
-      {
-        "part": "deep",
-        "h": "Good to know",
-        "ul": [
-          "Agents are paid per conversation ($2), per action with Flex Credits ($500 for 100,000 credits, about $0.10 per standard action) or per user, and since September 3, 2026 the Core, Advanced and Max editions ($195, $395 and $550 per user per month) bundle Agentforce, Slack and Flex Credits (as of December 2026).",
-          "HubSpot Credits (June 2025) pay for usage-based AI such as Customer Agent and Data Agent, and unused included credits expire each month; Operations Hub is now Data Hub (September 2025).",
-          "Salesforce completed its purchase of Informatica, for data integration and data quality, in November 2025."
-        ],
-        "tier": "less"
-      }
-    ],
-    "check": [
-      {
-        "q": "A sales tool's sign-in to Salesforce stopped working for new users in September 2025. What changed?",
-        "a": "Users can't use a connected app that the org has not installed, unless they had already authorized it or hold a permission such as Approve Uninstalled Connected Apps. An admin installs the app and sets who may use it."
-      },
-      {
-        "q": "How would you create a follow-up task for the account owner when a deal closes in Salesforce?",
-        "a": "With a record-triggered flow, which runs after the deal is saved as Closed Won and creates the task. Not with a workflow rule or a Process Builder process: Salesforce stopped supporting both on December 31, 2025. Old ones still run, but nobody fixes them, so plan to move them with the Migrate to Flow tool."
-      },
-      {
-        "q": "What is Data 360?",
-        "a": "The data layer of Agentforce 360. It was called Data Cloud until October 14, 2025."
-      }
-    ],
-    "sources": [
-      { "title": "Salesforce: Agentforce 360", "url": "https://www.salesforce.com/news/press-releases/2025/10/13/agentic-enterprise-announcement/", "why": "Agentforce 360 and Data 360." },
-      { "title": "Salesforce: Data 360", "url": "https://www.salesforce.com/data/", "why": "Data 360, formerly Data Cloud." },
-      { "title": "Salesforce Help: Salesforce Forecasting", "url": "https://help.salesforce.com/s/articleView?id=sales.forecasts3_intro.htm&type=5", "why": "Its note dates the Data 360 rename to October 14, 2025." },
-      { "title": "Agentforce pricing", "url": "https://www.salesforce.com/agentforce/pricing/", "why": "Per conversation, Flex Credits and per user." },
-      { "title": "Salesforce: new editions for 2026", "url": "https://www.salesforce.com/news/stories/salesforce-simplifies-editions-2026/", "why": "Core, Advanced and Max." },
-      { "title": "Salesforce Admins: connected app usage restrictions", "url": "https://admin.salesforce.com/blog/2025/get-ready-for-changes-to-connected-app-usage-restrictions", "why": "The change from September 2025." },
-      { "title": "Salesforce Help: Workflow Rules and Process Builder end of support", "url": "https://help.salesforce.com/s/articleView?id=001096524&type=1", "why": "Support ended December 31, 2025; active rules keep running; Flow Builder and the Migrate to Flow tool." },
-      { "title": "HubSpot Credits and billing", "url": "https://knowledge.hubspot.com/account-management/understand-hubspot-credits-and-billing", "why": "How credits work, and that unused credits expire each month." },
-      { "title": "HubSpot: credits for Breeze Customer Agent", "url": "https://ir.hubspot.com/news-releases/news-release-details/hubspot-credits", "why": "Credits for Customer Agent from June 2, 2025." },
-      { "title": "HubSpot Fall 2025 Spotlight", "url": "https://www.hubspot.com/company-news/fall-2025-spotlight", "why": "Data Hub." },
-      { "title": "Salesforce completes acquisition of Informatica", "url": "https://www.salesforce.com/news/press-releases/2025/11/18/salesforce-completes-acquisition-of-informatica/", "why": "Completed on November 18, 2025." }
-    ]
-  },
-  {
-    "id": "chg-procore",
-    "title": "What changed in 2025 and 2026: Procore",
-    "roles": ["pm"],
-    "topics": ["cost"],
-    "order": 90,
-    "from": "research/40-recent-changes-2025-2026-2026-12-23.md",
-    "sub": "More tools have granular permissions, a redesigned permissions page is in beta, and Procore's AI has a name.",
-    "when": "About 3 minutes",
-    "summary": [
-      "More tools got granular permissions in 2026, and a redesigned Permissions page has been an opt-in beta since October 13, 2026.",
-      "Procore sells its AI as Procore AI, in Digital Coworker packages since July 2026; the older Agent Builder takes no new activations."
-    ],
-    "blocks": [
-      {
-        "h": "Short answer",
-        "ask": "How do you give someone in Procore just the access they need, without making them an admin?",
-        "p": "I'd use a permissions template for their role, then add a granular permission for the one action they need. A granular permission allows a single action, such as uploading files, without giving Admin. More tools got them in 2026, including Tasks in January and Company and Project Documents on December 15. There is also a redesigned Permissions page, but it is a beta that admins opt in to.",
-        "tier": "more",
-        "part": "short"
-      },
-      {
-        "h": "Key points",
-        "ul": [
-          "A granular permission allows one action, such as uploading files, without giving Admin.",
-          "More tools got granular permissions in 2026, such as Tasks and Company and Project Documents.",
-          "The redesigned Permissions page has been an open beta since October 13, 2026.",
-          "A company that has not opted in still uses the older Permissions page."
-        ],
-        "tier": "more",
-        "part": "points"
-      },
-      {
-        "h": "Follow-up questions",
-        "ul": [
-          "**When did Documents get granular permissions?** On December 15, 2026, for both Company Documents and Project Documents.",
-          "**How does a company get the redesigned Permissions page?** An admin opts in through Procore Explore. It has been an open beta since October 13, 2026.",
-          "**What does Procore call its AI?** Procore AI. It has been sold in Digital Coworker packages since July 2026."
-        ],
-        "tier": "more",
-        "part": "followups"
-      },
-      {
-        "h": "Trap",
-        "trap": "\"They need to upload files, so make them Admin.\" Admin gives far more than that. A granular permission can allow uploading files alone.",
-        "tier": "more",
-        "part": "trap"
-      },
-      {
-        "h": "Trap",
-        "trap": "Describing the redesigned Permissions page as what every company uses. It is an opt-in beta, so a company that has not opted in still has the older page.",
-        "tier": "more",
-        "part": "trap"
-      },
-      {
-        "part": "deep",
-        "h": "Most likely to come up",
-        "ul": [
-          "More tools got granular permissions in 2026, such as Tasks in January and Company and Project Documents on December 15, so an admin can allow one action, such as uploading files, without giving Admin. Templates and levels work as \"Procore administration\" describes.",
-          "A redesigned Permissions page, for permission templates and granular permissions, has been an open beta since October 13, 2026: admins opt in through Procore Explore, so a company that has not opted in still uses the older page (as of December 2026)."
-        ],
-        "tier": "more"
-      },
-      {
-        "part": "deep",
-        "h": "Good to know",
-        "ul": [
-          "Procore's AI tools and the January 2025 change to deleted RFIs are in \"Procore administration\".",
-          "Procore bought Datagrid in January 2026."
-        ],
-        "tier": "less"
-      }
-    ],
-    "check": [
-      {
-        "q": "A project manager should see the budget but not change it. How do you set that up in Procore?",
-        "a": "Give them Read Only on the Budget tool in their permissions template, and add a granular permission only for an action they really need. You set it in the Permissions tool, on the redesigned page if the company opted in to its beta."
-      },
-      {
-        "q": "A client asks you to turn on Procore's Agent Builder. What do you say?",
-        "a": "The older Agent Builder takes no new activations. Procore now sells its AI as Procore AI, in Digital Coworker packages."
-      },
-      {
-        "q": "Which company did Procore buy in January 2026?",
-        "a": "Datagrid."
-      }
-    ],
-    "sources": [
-      { "title": "Procore: new AI innovations", "url": "https://www.procore.com/press/procore-advances-the-future-of-construction-with-new-ai-innovations", "why": "Helix, Assist and Agent Builder." },
-      { "title": "Procore: redesigned permissions", "url": "https://www.procore.com/whats-new/permissions-a-redesigned-permissions-experience", "why": "The new Permissions page, an opt-in open beta from October 13, 2026." },
-      { "title": "Procore: granular permissions for Tasks", "url": "https://www.procore.com/whats-new/introducing-granular-permissions-for-tasks", "why": "January 1, 2026." },
-      { "title": "Procore: granular permissions for Documents", "url": "https://www.procore.com/whats-new/control-documents-access-with-granular-permissions", "why": "December 15, 2026." },
-      { "title": "Procore: RFI user guide", "url": "https://support.procore.com/products/online/user-guide/project-level/rfi", "why": "Deleting an Open RFI." },
-      { "title": "Procore acquires Datagrid", "url": "https://www.procore.com/press/procore-acquires-datagrid", "why": "January 2026." }
     ]
   },
   {

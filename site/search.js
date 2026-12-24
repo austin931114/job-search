@@ -244,7 +244,7 @@
         var name = norm(x);
         // The same words next to each other, or a name with few other words, fit better.
         if (raw.length > 1 && (name.indexOf(phrase) >= 0 || name.indexOf(turned) >= 0)) f += name.indexOf(phrase) === 0 || name.indexOf(turned) === 0 ? 0.5 : 0.4;
-        else if (raw.length > 1 && x.also && x.kind === 'questions' && x.also.some(function (a) { return (' ' + words(a).join(' ') + ' ').indexOf(phrase) >= 0; })) f += 0.3;
+        else if (raw.length > 1 && x.also && x.kind === 'questions' && x.also.some(function (a) { var t = ' ' + words(a).join(' ') + ' '; return t.indexOf(phrase) >= 0 || t.indexOf(turned) >= 0; })) f += 0.3;
         f += 0.3 * S.own[d] / S.total * raw.length / Math.max(raw.length, split(name).length);
       }
       if (cover > 0.99) is = Math.max(is, exact(x, raw));

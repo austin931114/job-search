@@ -509,30 +509,6 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "from": ["exam-course-2026-12-23:xai-21"]
   },
   {
-    "id": "xai-22",
-    "t": "design",
-    "topics": ["design", "llm"],
-    "roles": ["data-ai", "solutions"],
-    "imp": { "data-ai": "more", "solutions": "less" },
-    "q": "An agent calls the same search again and again, and the bill grows. Which protection do you build in first?",
-    "o": [
-      "A larger context window, so that the agent sees all its steps",
-      "A second agent that watches the first one and steps in",
-      "A limit on steps and cost in the code, with a clean stop",
-      "A sentence in the prompt that forbids the agent to repeat itself"
-    ],
-    "a": [2],
-    "e": "A limit in code holds every time. At the limit, save what is done, and hand it to a person. Then read the trace: often a tool gives the same unclear answer each time, and that is what to repair.",
-    "w": [
-      "The loop would only go on for longer and cost more.",
-      "It costs more and can go wrong in the same way.",
-      "",
-      "It helps sometimes, but nothing makes the model follow it."
-    ],
-    "s": "https://openai.github.io/openai-agents-python/running_agents/",
-    "from": ["exam-course-2026-12-23:xai-22"]
-  },
-  {
     "id": "xai-23",
     "t": "evals",
     "topics": ["evals"],

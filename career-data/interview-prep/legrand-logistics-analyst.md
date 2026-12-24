@@ -9,7 +9,7 @@
 **Audiences covered:** recruiter-screen, hiring-manager, panel-mixed
 **Evidence strength:** Weak: Legrand publishes its general steps (an HR interview, then a manager interview); no report exists for a logistics analyst; 10 Glassdoor reports for other Legrand jobs (3 from 2025 or 2026), read only as search summaries; one Mandarin search found no post.
 **Process in one line:** application, then an HR interview (personality, motivation, values) and a manager interview meant to confirm technical skills, per Legrand's own page; reports for other Legrand jobs add a panel, a case or practical exercise presented on site, or an Excel test (Brazil): 2 to 4 interviews, 2 weeks in three reports and 30 days to 4 months in others [candidate reports only, 2017 to 2026 and undated; no report for this title]; the posting has no end date.
-**Study first:** [Freight cost analysis](../../site/subject.html?id=freight), [Excel](../../site/subject.html?id=excel), [Shipment data: TMS records, tracking and returns](../../site/subject.html?id=ship-data)
+**Study first:** [Freight, shipment records and deliveries](../../site/subject.html?id=ship-data), [Excel](../../site/subject.html?id=excel)
 **Biggest risk:** the manager interview is meant to confirm technical skills, and you have no transportation job (report 012), so freight vocabulary and a freight savings or variance analysis must be ready before that call.
 
 ## The 15-minute version (More important)
@@ -106,28 +106,22 @@ Typical: 2 to 4 interviews after the application (an HR interview, a hiring mana
 Study sheet for the job family: [Logistics and supply planning](../../site/prepare.html?job=logistics)
 
 In order of importance:
-- More important: [Freight cost analysis](../../site/subject.html?id=freight) `freight`: the core of the job; the site's guide was built from this posting.
-- More important: [Shipment data: TMS records, tracking and returns](../../site/subject.html?id=ship-data) `ship-data`: the posting names TMS, ERP, and freight audit and payment data: how one shipment's records join from tender to payment, how audit exceptions are worked, and the accrual.
+- More important: [Freight, shipment records and deliveries](../../site/subject.html?id=ship-data) `ship-data`: the core of the job; the site's guide was built from this posting; the posting names TMS, ERP, and freight audit and payment data: how one shipment's records join from tender to payment, how audit exceptions are worked, and the accrual; a rolling forecast and what each miss teaches, told for data center deliveries.
 - More important: [Excel](../../site/subject.html?id=excel) `excel`: advanced Excel is the only skill the posting marks as required.
-- More important: [Business cases: why did this number move?](../../site/subject.html?id=bizcase) `bizcase`: variance analysis is required in the posting: why freight cost moved.
-- More important: [Lead times, stock and freight](../../site/subject.html?id=dc-supply) `dc-supply`: LTL, freight class, accessorials, Incoterms and FOB.
+- More important: [Business cases](../../site/subject.html?id=bizcase) `bizcase`: variance analysis is required in the posting: why freight cost moved.
+- More important: [Lead times, stock, MRP and shortages](../../site/subject.html?id=dc-supply) `dc-supply`: LTL, freight class, accessorials, Incoterms and FOB; expedites and shortages from the plant side.
 - More important: [Demand forecasting and S&OP](../../site/subject.html?id=demand) `demand`: forecasting is required in the posting: a monthly forecast, and how to score it.
 - More important: [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile`: invoices against shipments, and savings validation.
-- More important: [Capex, opex and budget tracking](../../site/subject.html?id=capex) `capex`: budget variance and accruals, named in the posting.
-- More important: [Vendors, contracts and buying](../../site/subject.html?id=vendors) `vendors`: RFQs, RFPs and supplier scorecards for carriers.
-- More important: [Construction bids and subcontracts](../../site/subject.html?id=bids) `bids`: bid analysis for carriers is a named duty; this topic levels construction bids, the same idea.
+- More important: [Budget, earned value and cost forecasts](../../site/subject.html?id=pm-budget) `pm-budget`: budget variance and accruals, named in the posting.
+- More important: [Vendors and buying: sourcing, bids, contracts and negotiation](../../site/subject.html?id=vendors) `vendors`: RFQs, RFPs and supplier scorecards for carriers; bid analysis for carriers is a named duty; this topic levels construction bids, the same idea; carrier negotiations are named; no reports either way.
 - More important: [Improve a dashboard](../../site/subject.html?id=dash) `dash`: the KPI scorecards in the posting.
-- More important: [Negotiating with suppliers](../../site/subject.html?id=negotiate) `negotiate`: carrier negotiations are named; no reports either way.
 - More important: [SQL](../../site/subject.html?id=sql) `sql`: preferred; no reports either way.
 - More important: [Power BI](../../site/subject.html?id=powerbi) `powerbi`: preferred; no reports either way.
 - More important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`: concrete examples, which Legrand asks for.
 - More important: [Supply chain cases out loud](../../site/subject.html?id=sc-case) `sc-case`: a case prepared and presented on site appears in 2 of 10 reports.
-- More important: [The hiring manager screen](../../site/subject.html?id=hire-manager) `hire-manager`: Legrand's own second step is a manager interview meant to confirm technical skills ([2]).
-- Less important: [Delivery and capacity forecasts](../../site/subject.html?id=dc-forecast) `dc-forecast`: a rolling forecast and what each miss teaches, told for data center deliveries.
-- Less important: [MRP, shortages and expediting](../../site/subject.html?id=mrp) `mrp`: expedites and shortages from the plant side.
+- More important: [Why this job, why them, and why you?](../../site/subject.html?id=why) `why`: Legrand's own second step is a manager interview meant to confirm technical skills ([2]); no transportation job yet.
 - Less important: [Data center interviews](../../site/subject.html?id=rounds-dc) `rounds-dc`: the site's table includes Legrand.
 - Less important: [Cloud, data centers and chips](../../site/subject.html?id=ind-dc) `ind-dc`: for "why Legrand": it has a sentence on Legrand's data center sales.
-- Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: no transportation job yet.
 - Can skip: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: where Legrand reports describe a technical step, it is data analysis and spreadsheet questions (supply chain intern, 2025), an Excel test with VLOOKUP and dynamic charts (Brazil, 2019) or a case prepared and presented on the day, not an algorithm puzzle ([5] [7]); Legrand's own steps are an HR interview and a manager interview on technical skills and background ([2]); and the posting requires advanced Excel and prefers SQL or Access, with no programming language ([1]).
 
 Missing from the site: none.

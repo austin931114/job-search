@@ -1,0 +1,9 @@
+flowchart TD
+  accTitle: Turn a linked list around
+  accDescr: While a node is left, save its next node first, point it back to the part that is already turned, and move on to the saved node. When no node is left, the last node you touched is the new head.
+  a([Start at the head]) --> q{{A node left?}}
+  q -->|yes| s[Save the next node]:::key
+  s --> t[Point this node back]
+  t --> m[Move to the saved one]
+  m --> q
+  q -->|no| r[Last node: new head]:::good

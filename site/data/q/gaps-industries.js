@@ -616,7 +616,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       2
     ],
-    "e": "A multiple-award IDIQ is a license to compete for orders. The award brings only the minimum order; revenue comes from task orders, each tracked as its own opportunity with the vehicle recorded on it.",
+    "e": "A multiple-award IDIQ (indefinite-delivery, indefinite-quantity contract) is a license to compete for orders. The award brings only the minimum order; revenue comes from task orders, each tracked as its own opportunity with the vehicle recorded on it.",
     "w": [
       "The ceiling is a shared limit, not money for one holder.",
       "Orders go to whoever wins each one, not in equal shares.",
@@ -625,7 +625,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "s": "https://www.mda.mil/business/shield-idiq.html",
     "from": [
-      "gaps-industries-2026-12-23:gi-fed-01"
+      "gaps-industries-2026-12-23:gi-fed-01",
+      "revops-2026-12-23:so-39"
     ]
   },
   {
@@ -738,81 +739,6 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://jobs.ashbyhq.com/onebrief/250263de-521e-440a-bc42-7722f75dd75f",
     "from": [
       "gaps-industries-2026-12-23:gi-fed-04"
-    ]
-  },
-  {
-    "id": "gi-fed-05",
-    "t": "public-sector",
-    "topics": [
-      "public-sector",
-      "industry"
-    ],
-    "roles": [
-      "analyst",
-      "bi-ae"
-    ],
-    "imp": {
-      "analyst": "more",
-      "bi-ae": "more"
-    },
-    "q": "How should the June 2026 ARR report treat order 2?",
-    "x": "Order 1: 2025-06-01 to 2026-05-31. Order 2, same customer and product: 2026-06-10 to 2027-06-09. Rule: a new order that starts within 30 days of the old end date is a renewal.",
-    "o": [
-      "As churn of order 1 and new ARR from order 2",
-      "As churn only, because there was a gap",
-      "As a renewal, with no churn",
-      "As an expansion, because the dates moved"
-    ],
-    "a": [
-      2
-    ],
-    "e": "The gap is 9 days, inside the 30-day grace period, so order 2 renews order 1. Any change in amount would be expansion or contraction, not churn plus new ARR.",
-    "w": [
-      "The rule makes a 9-day gap a renewal, so there is no churn and no new customer.",
-      "The gap is inside the grace period, so the customer did not leave.",
-      "",
-      "Expansion means more value or seats; moving dates is neither."
-    ],
-    "s": "https://jobs.ashbyhq.com/onebrief/250263de-521e-440a-bc42-7722f75dd75f",
-    "from": [
-      "gaps-industries-2026-12-23:gi-fed-05"
-    ]
-  },
-  {
-    "id": "gi-fed-06",
-    "t": "public-sector",
-    "topics": [
-      "public-sector",
-      "industry"
-    ],
-    "roles": [
-      "analyst",
-      "bi-ae"
-    ],
-    "imp": {
-      "analyst": "more",
-      "bi-ae": "more"
-    },
-    "q": "An order runs from 2026-10-01 to 2027-09-30 with one option year to 2028-09-30, not yet exercised. Where does the option year go?",
-    "o": [
-      "A pipeline or backlog view, with its date, until exercised",
-      "ARR now, because the potential end date is already in the award",
-      "ARR now, because agencies usually exercise their options",
-      "Nowhere, until the option year has ended"
-    ],
-    "a": [
-      0
-    ],
-    "e": "An option is the government's choice. ARR counts the obligated base period; the option sits in a pipeline or backlog view with its date and a probability, until a signed change exercises it.",
-    "w": [
-      "",
-      "A potential end date shows what could be bought, not what is bought.",
-      "Usually is not a contract; the government may decline the option.",
-      "Ignoring it hides a real renewal decision from the team."
-    ],
-    "s": "https://www.usaspending.gov/?glossary=potential-award-amount",
-    "from": [
-      "gaps-industries-2026-12-23:gi-fed-06"
     ]
   },
   {

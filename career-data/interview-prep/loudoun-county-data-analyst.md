@@ -101,21 +101,21 @@ Study sheet for the job family: [Data analyst](../../site/prepare.html?job=data-
 
 In order of importance:
 - More important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`: county panels are behavioral.
-- More important: [A/B tests: design, pitfalls and the readout](../../site/subject.html?id=stats) `stats` and [Statistics questions: p-values, spread and regression](../../site/subject.html?id=stats-basics) `stats-basics`: the posting asks for statistics and outcome evaluation.
+- More important: [A/B tests: design, pitfalls and the readout](../../site/subject.html?id=stats) `stats` and [Statistics questions: p-values, spread, regression and time to event](../../site/subject.html?id=stats-basics) `stats-basics`: the posting asks for statistics and outcome evaluation.
 - More important: [Grants and program evaluation: reports, allocations and outcomes](../../site/subject.html?id=ind-grants) `ind-grants`: program evaluation, outcomes development and quality improvement are named duties: logic models, process or outcome measures, and PDSA cycles.
 - More important: [Power BI](../../site/subject.html?id=powerbi) `powerbi`: named twice in the posting.
 - More important: [SQL](../../site/subject.html?id=sql) `sql`: named in the posting and the supplemental questions.
-- More important: [Data quality](../../site/subject.html?id=quality) `quality`: cleaning and transforming data is named.
+- More important: [Data quality and event tracking](../../site/subject.html?id=quality) `quality`: cleaning and transforming data is named.
 - More important: [Public sector data: rates, privacy and small counts](../../site/subject.html?id=gov) `gov`: privacy rules and denominators for client data.
 - More important: [Improve a dashboard](../../site/subject.html?id=dash) `dash`: reports and dashboards are a main duty.
-- More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: present findings to staff and stakeholders.
+- More important: [Explain it in plain words, and train a customer](../../site/subject.html?id=explain) `explain`: present findings to staff and stakeholders.
 - More important: [Excel](../../site/subject.html?id=excel) `excel`: named in the posting.
-- More important: [County and state applications and tests](../../site/subject.html?id=oa-gov) `oa-gov`: the county panel and its possible exercise; its table gives a likely one for a Loudoun data analyst.
+- More important: [County and state jobs: the application, the tests and the panel](../../site/subject.html?id=oa-gov) `oa-gov`: the county panel and its possible exercise; its table gives a likely one for a Loudoun data analyst.
 - More important: [Healthcare data and privacy rules](../../site/subject.html?id=health) `health`: the posting names familiarity with health records and with federal and state rules.
 - Less important: [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile`: recurring reports that must match.
 - Less important: [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics) `metrics`: how to define a measure clearly.
-- Less important: [Written answers and ticket exercises](../../site/subject.html?id=writing) `writing`: for a possible writing sample.
-- Less important: [Why this job, and why them?](../../site/subject.html?id=why) `why` and [Your questions to them](../../site/subject.html?id=questions) `questions`.
+- Less important: [Write to a customer: first reply, updates, handover](../../site/subject.html?id=reply) `reply`: for a possible writing sample.
+- Less important: [Why this job, why them, and why you?](../../site/subject.html?id=why) `why` and [Your questions at the end, and the follow-up](../../site/subject.html?id=questions) `questions`.
 - Less important: [Public sector: budgets, contracts and deadlines](../../site/subject.html?id=ind-gov) `ind-gov`: where county money comes from, the July fiscal year, and outcome measures.
 - Less important: [County human services: casework, records and sign-off](../../site/subject.html?id=ind-human) `ind-human`: background on the department behind the job: how the county delivers behavioral health services and what its community services board does.
 - Less important: [From the offer to your first day](../../site/subject.html?id=hire-checks) `hire-checks`: fingerprinting, credit, NCIC and DMV checks and three references come before the formal offer.

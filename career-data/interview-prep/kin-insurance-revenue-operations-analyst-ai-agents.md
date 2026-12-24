@@ -107,15 +107,14 @@ In order of importance:
 - More important: [A/B tests: design, pitfalls and the readout](../../site/subject.html?id=stats) `stats`: A/B tests with clean test and control.
 - More important: [SQL](../../site/subject.html?id=sql) `sql`: basic SQL is on Kin's list of what you'll bring; joins and aggregation are a bonus.
 - More important: [Improve a dashboard](../../site/subject.html?id=dash) `dash` and [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics) `metrics`: agent health dashboards and the numbers in them.
-- More important: [Business cases: why did this number move?](../../site/subject.html?id=bizcase) `bizcase`: drivers of operational metrics.
-- More important: [Written answers and ticket exercises](../../site/subject.html?id=writing) `writing`: structured written summaries are required.
-- More important: [Tableau and Looker](../../site/subject.html?id=looker) `looker` and [CRM data: duplicates, clean records and safe bulk changes](../../site/subject.html?id=crm-data) `crm-data`: Looker and the CRM are named.
+- More important: [Business cases](../../site/subject.html?id=bizcase) `bizcase`: drivers of operational metrics.
+- More important: [Write to a customer: first reply, updates, handover](../../site/subject.html?id=reply) `reply`: structured written summaries are required.
+- More important: [Tableau, Looker and other BI tools](../../site/subject.html?id=looker) `looker` and [CRM data: duplicates, clean records and safe bulk changes](../../site/subject.html?id=crm-data) `crm-data`: Looker and the CRM are named.
 - More important: [Sales and revenue operations: the rounds](../../site/subject.html?id=rounds-revops) `rounds-revops`: how these loops run elsewhere.
 - More important: [Before any online test: the rules, the setup and the pace](../../site/subject.html?id=oa-start) `oa-start`: the posting promises a skills assessment; ask which kind.
 - Less important: [Pipeline and forecast numbers](../../site/subject.html?id=salesops) `salesops`, [The sales operations case](../../site/subject.html?id=ops-case) `ops-case`, [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`, [AI app design: cost, speed and streaming](../../site/subject.html?id=aicost) `aicost`; no reports either way.
-- Less important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`, [Why this job, and why them?](../../site/subject.html?id=why) `why`, [Your questions to them](../../site/subject.html?id=questions) `questions`.
+- Less important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`, [Why this job, why them, and why you?](../../site/subject.html?id=why) `why` and [Your questions at the end, and the follow-up](../../site/subject.html?id=questions) `questions`: the posting asks for 0 to 2 years, so expect "why this level?"
 - Less important: [Fintech: payments, lending, identity and insurance](../../site/subject.html?id=ind-fin) `ind-fin`: it has a sentence for Kin, the combined ratio and the NAIC bulletin on AI.
-- Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: the posting asks for 0 to 2 years, so expect "why this level?"
 - Less important: [AI at work: use cases, value and rules](../../site/subject.html?id=ai-biz) `ai-biz`: measuring an AI rollout, for the agent health numbers.
 - Less important: [Employer market: Kin Insurance](../../site/subject.html?id=market-kin) `market-kin`: the quote, bind, renewal and cross-sell funnel that the sales and cross-sell agents work in, with Kin's figures.
 - Can skip: none. No source shows a round that leaves a topic out.

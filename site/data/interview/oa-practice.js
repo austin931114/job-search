@@ -91,7 +91,7 @@
       a: "At exactly the level that your work history proves: as a user, with the tasks you did and the dates. At Alexandria the supplemental answers decide first eligibility, and a thin or inflated answer can make you ineligible." },
     { same: "oa#personality", level: "hard", imp: "less", q: "On a personality questionnaire, your answers to items like \"I like to plan ahead\" range from strongly agree to disagree. Why is that a problem?",
       a: "Answers that don't hang together look like faking and make your profile less reliable. Answer similar items the same way, from how you really work." },
-    { same: "oa#oneway", level: "hard", imp: "less", q: "A Willo interview lets you practice before recording. Why use it?",
+    { same: "oa#hirevue", level: "hard", imp: "less", q: "A Willo interview lets you practice before recording. Why use it?",
       a: "It tests the camera, light and sound, and lets you rehearse from an outline. Willo flags answers that sound scripted, though it says it can miss cases, so practice speaking from notes, not reading them." }
   ];
 })();

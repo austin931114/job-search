@@ -160,7 +160,7 @@ window.CARD["shift5-revenue-operations-specialist"] = {
     "explain",
     "takehome"
    ],
-   "why": "influence, presenting to leaders, and the take-home or case reported for other roles."
+   "why": "influence, presenting to leaders, and the take-home or case reported for other roles; sales training and battle cards, part of the sales enablement the posting asks for."
   },
   {
    "tier": "more",
@@ -168,13 +168,6 @@ window.CARD["shift5-revenue-operations-specialist"] = {
     "crm-admin"
    ],
    "why": "the Monday.com to Salesforce move, and an org with a contract vehicle object, permission sets and TechnoMile's WinIt."
-  },
-  {
-   "tier": "more",
-   "ids": [
-    "training"
-   ],
-   "why": "sales training and battle cards, part of the sales enablement the posting asks for."
   },
   {
    "tier": "more",
@@ -212,8 +205,7 @@ window.CARD["shift5-revenue-operations-specialist"] = {
   {
    "tier": "less",
    "ids": [
-    "leader",
-    "hire-fit"
+    "leader"
    ],
    "why": "CEO finals are reported; this is a new kind of job for you."
   },

@@ -1,0 +1,9 @@
+flowchart TD
+  accTitle: One transfer: everything changes, or nothing
+  accDescr: One transaction does all of it. A key seen before gives back the first result. Otherwise it takes the money only if enough is there, adds it to the other account and writes both entries. If not enough is there, no money moves.
+  a([Transfer with a key]) --> b[One transaction:<br/>all or nothing]:::key
+  b --> k{{Key seen before?}}
+  k -->|yes| f[Give back<br/>first result]
+  k -->|no| m{{Enough there?}}
+  m -->|yes| ok[Both balances,<br/>both entries]:::good
+  m -->|no| x[Refused: no<br/>money moves]:::bad

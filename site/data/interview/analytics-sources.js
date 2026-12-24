@@ -128,14 +128,22 @@ window.INTERVIEW = window.INTERVIEW || {};
       "pc-da": { g: BANK, t: "PracHub: data analyst analytics and experimentation questions (candidate reports)", u: "https://prachub.com/positions/data-analyst/categories/analytics-and-experimentation" },
       "aced-google": { g: BANK, t: "Aced: a Google data analyst interview (candidate report)", u: "https://www.aced.io/experiences/google-data-analyst-interview-559812" },
       "aced-hd": { g: BANK, t: "Aced: a Home Depot data analyst interview (candidate report)", u: "https://www.aced.io/experiences/home-depot-data-analyst-interview-ef653f" },
-      "aced-prosper": { g: BANK, t: "Aced: a Prosper data analyst interview (candidate report)", u: "https://www.aced.io/experiences/prosper-data-analyst-interview-40279d" },
       "gd-census": { g: BANK, t: "Glassdoor: a US Census Bureau mathematical statistician interview (candidate report)", u: "https://www.glassdoor.co.uk/Interview/US-Census-Bureau-Interview-E33473-RVW88159206.htm" },
       "gd-fairfax": { g: BANK, t: "Glassdoor: Fairfax County interviews (candidate reports)", u: "https://www.glassdoor.ca/Interview/Fairfax-County-Virginia-Interview-Questions-E253855.htm" },
       "meet-ba": { g: BANK, t: "MeetAssist: business analyst interview questions (prep vendor, says reported in interviews)", u: "https://meetassist.io/interview-questions/business-analyst" },
       "gd-navy": { g: BANK, t: "Glassdoor: a Navy Federal Credit Union interview (candidate report)", u: "https://www.glassdoor.ca/Interview/Navy-Federal-Credit-Union-Interview-E7281-RVW91337743.htm" },
       "meet-pbi": { g: BANK, t: "MeetAssist: Power BI interview questions (prep vendor, says reported in interviews)", u: "https://meetassist.io/interview-questions/power-bi" },
       "meet-da": { g: BANK, t: "MeetAssist: data analyst interview questions (prep vendor, says reported in interviews)", u: "https://meetassist.io/interview-questions/data-analyst" },
-      "meet-agile": { g: BANK, t: "MeetAssist: agile and Scrum interview questions (prep vendor)", u: "https://meetassist.io/interview-questions/agile-scrum" }
+      "meet-agile": { g: BANK, t: "MeetAssist: agile and Scrum interview questions (prep vendor)", u: "https://meetassist.io/interview-questions/agile-scrum" },
+      "itl-prc16": { g: "Statistics courses and handbooks", t: "NIST, outliers: What are outliers in the data?", u: "https://www.itl.nist.gov/div898/handbook/prc/section1/prc16.htm" },
+      "itl-pmd141": { g: "Statistics courses and handbooks", t: "NIST, regression: Linear least squares regression", u: "https://www.itl.nist.gov/div898/handbook/pmd/section1/pmd141.htm" },
+      "ai-2009controlledexperimentsonthewebsurvey": { t: "Kohavi and coauthors", u: "https://ai.stanford.edu/~ronnyk/2009controlledExperimentsOnTheWebSurvey.pdf" },
+      "offerzen-14133944-interview-guide-for-business-a": { t: "OfferZen: Interviewing business analysts", u: "https://docs.offerzen.com/en/articles/14133944-interview-guide-for-business-analysts" },
+      "itl-prc131": { g: "Statistics courses and handbooks", t: "NIST: critical values and p-values", u: "https://www.itl.nist.gov/div898/handbook/prc/section1/prc131.htm" },
+      "itl-eda352": { g: "Statistics courses and handbooks", t: "NIST: confidence limits for the mean", u: "https://www.itl.nist.gov/div898/handbook/eda/section3/eda352.htm" },
+      "itl-scatterp": { g: "Statistics courses and handbooks", t: "NIST: scatter plots and cause", u: "https://www.itl.nist.gov/div898/handbook/eda/section3/scatterp.htm" },
+      "openintro-os": { t: "OpenIntro Statistics, a free textbook", u: "https://www.openintro.org/book/os/" },
+      "agilemanifesto-agilemanifesto": { t: "Manifesto for Agile Software Development", u: "https://agilemanifesto.org/" }
     }
   };
 })();

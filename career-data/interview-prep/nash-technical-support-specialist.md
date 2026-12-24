@@ -106,16 +106,15 @@ In order of importance:
 - More important: [How to search for a fault, out loud](../../site/subject.html?id=method) `method` and [Three shapes of a fault: halfway, sometimes, only here](../../site/subject.html?id=patterns) `patterns`: the detective work the posting asks for.
 - More important: [Lead an incident](../../site/subject.html?id=incident) `incident`: P1 coordination is a named duty.
 - More important: [Connect two systems](../../site/subject.html?id=design-connect) `design-connect` and [After the incident](../../site/subject.html?id=postmortem) `postmortem`: integration issues are the daily work, and post-mortem experience is a nice-to-have.
-- More important: [First reply, updates and handover](../../site/subject.html?id=reply) `reply` and [Written answers and ticket exercises](../../site/subject.html?id=writing) `writing`: calm writing and clean escalations.
+- More important: [Write to a customer: first reply, updates, handover](../../site/subject.html?id=reply) `reply`: calm writing and clean escalations.
 - More important: [Monitoring, targets and alerts](../../site/subject.html?id=monitoring) `monitoring`: Datadog dashboards and alerts are named.
 - More important: [OpenTelemetry by hand, sampling and tools by name](../../site/subject.html?id=otel) `otel`: Datadog dashboards and log search, which the posting names.
 - More important: [The interviewer plays the customer](../../site/subject.html?id=roleplay) `roleplay`: frustrated customers are named.
 - More important: [Support interviews, round by round](../../site/subject.html?id=rounds-support) `rounds-support`: how support loops usually run.
 - More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: Datadog is named, and Datadog and ticketing tools are not in your record; it covers how to answer, and Zendesk-style ticketing tools.
-- Less important: [How sign-in works: Google login, company login and tokens](../../site/subject.html?id=signin) `signin` and [Log files and small scripts](../../site/subject.html?id=scripts) `scripts`: not named in the posting; no reports either way.
-- Less important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`, [Why this job, and why them?](../../site/subject.html?id=why) `why`, [Your questions to them](../../site/subject.html?id=questions) `questions`.
+- Less important: [How sign-in works: Google login, company login and tokens](../../site/subject.html?id=signin) `signin` and [Log files, scripts and SRE coding tasks](../../site/subject.html?id=scripts) `scripts`: not named in the posting; no reports either way.
+- Less important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`, [Why this job, why them, and why you?](../../site/subject.html?id=why) `why` and [Your questions at the end, and the follow-up](../../site/subject.html?id=questions) `questions`: no job titled technical support; say why support, and why now.
 - Less important: [B2B SaaS: seats, usage and outcome prices](../../site/subject.html?id=ind-saas) `ind-saas`: Nash is in its row for sales, commerce and workplace software, as delivery logistics (the vertical software row until the 2026-12-23 review); for "why Nash".
-- Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: no job titled technical support; say why support, and why now.
 - Can skip: none. No source shows a round that leaves a topic out.
 
 Missing from the site: none.

@@ -9,7 +9,7 @@
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
 **Evidence strength:** Weak: NICE publishes no hiring steps; 10 Glassdoor reports for NICE presales, sales engineer, solution architect and older engineering roles (read as search summaries, only 2 dated 2025 or 2026) and one Indeed summary; none for this exact title; no Mandarin post found.
 **Process in one line:** no published steps; NICE presales and sales engineer reports describe 3 to 5 interviews: a recruiter screen, a hiring manager call, peer and technical calls, then a demo or presentation of 30 to 60 minutes; about two weeks for NICE Actimize on Indeed (candidate reports only; none for this title).
-**Study first:** [The mock demo](../../site/subject.html?id=demo), [Recordkeeping rules for messages at financial firms](../../site/subject.html?id=fin-records), [Discovery: what does the customer need?](../../site/subject.html?id=discovery)
+**Study first:** [Discovery call and mock demo](../../site/subject.html?id=discovery), [Recordkeeping rules for messages at financial firms](../../site/subject.html?id=fin-records)
 **Biggest risk:** the posting asks for 5+ years of presales, deal wins and DCGA knowledge that you do not have, and the Actimize unit this job sits in is up for sale.
 
 ## The 15-minute version (More important)
@@ -117,27 +117,25 @@ Typical: 3 to 5 interviews, ending with a demo or presentation (2024 to 2025 whe
 Study sheet for the job family: [Solutions engineer](../../site/prepare.html?job=solutions)
 
 In order of importance:
-- More important: [The mock demo](../../site/subject.html?id=demo) `demo`: the demo or presentation is the most reported round.
-- More important: [Discovery: what does the customer need?](../../site/subject.html?id=discovery) `discovery`: the posting leads with discovery and requirements.
+- More important: [Discovery call and mock demo](../../site/subject.html?id=discovery) `discovery`: the demo or presentation is the most reported round; the posting leads with discovery and requirements.
 - More important: [Recordkeeping rules for messages at financial firms](../../site/subject.html?id=fin-records) `fin-records`: capture, archiving, retention, supervision, eDiscovery and legal holds, SEC and FINRA rules, CFTC rules and off-channel messages, all named in the posting ([1]).
 - More important: [Voice agents and contact centers](../../site/subject.html?id=ind-voice) `ind-voice`: how calls are captured: SIPREC, session border controllers, trader turrets and Teams compliance recording.
 - More important: [Proof of concept, business case and questionnaires](../../site/subject.html?id=pilot) `pilot`: POC success criteria and sign-off, RFI and RFP answers.
-- More important: [Solutions engineer: the rounds](../../site/subject.html?id=rounds-solutions) `rounds-solutions`: how these loops run elsewhere.
+- More important: [Solutions engineer: the rounds, and the technical talk](../../site/subject.html?id=rounds-solutions) `rounds-solutions`: how these loops run elsewhere.
 - More important: [Objections, competitors and salespeople](../../site/subject.html?id=objections) `objections`: team selling with account executives; rivals in the Gartner report.
 - More important: [Many customers, sign-in and the security review](../../site/subject.html?id=design-access) `design-access`: security talks with IT and architecture.
 - More important: [A web app that stays up](../../site/subject.html?id=design-cloud) `design-cloud`: cloud, hybrid and on-premises deployment and sizing.
 - More important: [Connect two systems](../../site/subject.html?id=design-connect) `design-connect`: integration discussions are a named duty: links to enterprise archives and surveillance platforms.
-- More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain` and [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader`: from C-level to front-line staff.
-- More important: [Why this job, and why them?](../../site/subject.html?id=why) `why` and [Walk me through your project](../../site/subject.html?id=project) `project`.
+- More important: [Explain it in plain words, and train a customer](../../site/subject.html?id=explain) `explain` and [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader`: from C-level to front-line staff.
+- More important: [Why this job, why them, and why you?](../../site/subject.html?id=why) `why` and [Walk me through your project](../../site/subject.html?id=project) `project`.
 - More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools` and [When the questions go deeper than you know](../../site/subject.html?id=limit) `limit`: NTR-X, Teams recording and the rules are new to you.
 - More important: [B2B SaaS: seats, usage and outcome prices](../../site/subject.html?id=ind-saas) `ind-saas`: a reported NICE call asked why NICE and your view of the future of AI; NICE is in its customer experience row, and it covers what a buyer asks before signing.
-- More important: [Written answers and ticket exercises](../../site/subject.html?id=writing) `writing` and [Vendors, contracts and buying](../../site/subject.html?id=vendors) `vendors`: answering RFIs and RFPs is a named skill; the second topic shows them from the buyer's side.
+- More important: [Write to a customer: first reply, updates, handover](../../site/subject.html?id=reply) `reply` and [Vendors and buying: sourcing, bids, contracts and negotiation](../../site/subject.html?id=vendors) `vendors`: answering RFIs and RFPs is a named skill; the second topic shows them from the buyer's side.
 - More important: [Azure operations](../../site/subject.html?id=azure) `azure` and [AWS core services](../../site/subject.html?id=aws-core) `aws-core`: knowledge of AWS or Azure is a plus in the posting.
 - Less important: [The interviewer plays the customer](../../site/subject.html?id=roleplay) `roleplay`: a demo panel may play the buyer.
 - Less important: [Zones, Regions and disaster recovery](../../site/subject.html?id=survive) `survive`: a recorder must not lose calls.
-- Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`, [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`, [Your questions to them](../../site/subject.html?id=questions) `questions`.
+- Less important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories` and [Your questions at the end, and the follow-up](../../site/subject.html?id=questions) `questions`: a 2025 Actimize loop ended with no reply after its fifth interview; follow up politely if a step goes quiet.
 - Less important: [Speed reasoning tests: CCAT, Wonderlic, PI and SHL](../../site/subject.html?id=oa-speed) `oa-speed`: older NICE engineering reports had aptitude or numeracy tests; none reported for presales.
-- Less important: [Thank-you notes and follow-up](../../site/subject.html?id=hire-follow) `hire-follow`: a 2025 Actimize loop ended with no reply after its fifth interview; follow up politely if a step goes quiet.
 - Can skip: none. No source shows a round that leaves one of these out.
 
 Missing from the site:

@@ -22,7 +22,7 @@
       q: "Here is an error from a customer's log. Talk me through how you read it.",
       a: "I read a trace in three steps. First, the error itself. In Python that's the last line. It gives the type, such as TypeError, and a short reason. Second, I look for the last line that belongs to our own code, because that's usually where a bad value was passed on. Third, I ask where that value came from. In this example, a price was multiplied by a count, and both were text. So the line is right, and the data is wrong. I wouldn't fix that line. I'd find the door where text came in. The lasting fix is a strict type check at that door, so that a wrong value is refused when it arrives, not when it's used. For a customer, I'd send the line, the value and the request ID, because those three let their developer find it in minutes.",
       basis: "know",
-      short: "I read a trace in three steps. First the error itself: in Python, the last line gives the type and a short reason. Second, the last line in our own code, because that's usually where a bad value was passed on. Third, where it came from. Here, a price and a count arrived as text, so the line is right and the data is wrong. I'd send the line, the value and the request ID.",
+      short: "I read a stack trace in three steps. First the error itself: in Python, the type and the reason are on the last line. Then I find the last line in the customer's own code, because the library is rarely the cause. Then I ask where the bad value came from. Say a price can't be multiplied: the line is fine, but the price arrived as text. I'd send them the line and the value.",
       points: [
         "Reads the error type and reason first.",
         "Knows Python puts the error last, and JavaScript first.",
@@ -37,80 +37,6 @@
           a: "One request passes through many services. The same ID in every log lets you follow it. Without one, you match by time and hope." },
         { q: "What should never be in a log?",
           a: "Passwords, tokens, card numbers and personal data. Logs are read by many people and kept for a long time." }
-      ] },
-    { id: "code-logs", group: "code", imp: "more", title: "Search a log from the command line",
-      terms: ["grep", "awk", "sort-uniq", "logs-insights", "http-status-code", "utc"],
-      what: "A log is a text file with one event per line, so a few small commands can find the pattern in a million lines. First you filter the lines, then you cut out one field, then you count. [[man_grep man_awk]] In order: the last 20 lines with a 502, a count of every status code, the paths that fail most, and each crash with the lines around it.",
-      why: "Support work means reading large logs under time pressure. One report from an AWS Support Engineer I candidate mentions log files and shell scripts later in the process, though its details are unsure.",
-      ex: { label: "An access log line, and the four searches you need most",
-        code: "203.0.113.9 - - [22/Dec/2026:10:15:32 +0000] \"POST /orders HTTP/1.1\" 502 157 0.041\n\nawk '$9 == 502' access.log | tail -20\nawk '{print $9}' access.log | sort | uniq -c | sort -rn\nawk '$9 == 502 {print $7}' access.log | sort | uniq -c | sort -rn | head\ngrep -B2 -A30 'Traceback' app.log | less" },
-      breaks: [
-        "**You search for \"error\" and get thousands of lines.** Count by type first, then open the biggest group.",
-        "**The time zones differ.** The customer says 10:15, and the log is in UTC.",
-        "**The log was rotated.** Yesterday's lines are in `access.log.1`, or in a `.gz` file that `zgrep` can read.",
-        "**The lines are JSON.** Use `jq`, not `awk`: `jq -r 'select(.status==502) | .path' app.log`"
-      ],
-      checks: [
-        "In CloudWatch, Logs Insights does the same job: `filter status = 502 | stats count(*) as errors by path | sort errors desc`. [[o_insights cw_insights]]",
-        "Compare with a good hour. Is 502 new, or were there always ten a day?"
-      ],
-      q: "You get an access log with a million lines. The customer says \"it's failing\". What do you do first?",
-      a: "I don't read it. I count it. First, how many lines have each status code? That one command tells me if we have ten errors or a hundred thousand, and which kind. Then I take the biggest group of errors and count by path. Is it one page or all of them? Then by minute. Did it start at one moment, or has it always been there? It's the same idea as in SQL, which is a big part of my work: filter, group, count, sort. On the command line, that's grep, awk, sort and uniq. In CloudWatch it's a query with filter and stats. Only then do I read single lines, and I pick two: one that fails and one that works, close together in time. I'd also ask the customer for one exact failed call with its time and time zone. One exact time is worth more than a long description.",
-      basis: "know",
-      short: "I don't read it, I count it. First, how many lines have each status code. That tells me ten errors or a hundred thousand, and which kind. Then I count the biggest error group by path, then by minute, to see whether it started at one moment. On the command line that's grep, awk, sort and uniq. In CloudWatch it's Logs Insights. Only then do I read two lines, one failing and one working.",
-      points: [
-        "Counts before reading any single line.",
-        "Groups by status code, then by path, then by minute.",
-        "Uses grep, awk, sort and uniq, or Logs Insights.",
-        "Compares one failing line with one working line.",
-        "Asks for one exact failed call with its time zone."
-      ],
-      next: [
-        { q: "What does `sort | uniq -c | sort -rn` do?", a: "It puts equal lines together, counts them, and shows the biggest count first." },
-        { q: "How do you match two or more spellings?",
-          a: "With a pattern, called a regular expression. `grep -Ei 'time(d)? ?out' app.log` finds timeout, time out and timed out. [[man_grep]]" },
-        { q: "How would you find errors that happen every hour?",
-          a: "Cut the time down to the minute and count: `grep ERROR app.log | cut -c1-16 | uniq -c`. A spike at the same minute of every hour points to a scheduled job." }
-      ] },
-    { id: "code-git", group: "code", imp: "more", title: "Undo a change in Git without hurting anyone",
-      terms: ["git-revert", "git-reset", "rollback", "git-reflog"],
-      what: "Git keeps the history of your code as a chain of saved versions, called commits. To undo a commit that others already have, add a new commit that reverses it, and don't erase the old one. [[git_revert git_undo]]",
-      why: "A report from the same support area names Git in the phone interview. In cases, a bad release needs a safe undo that doesn't break other people's copies.",
-      table: { head: ["Your situation", "Command", "What it does"],
-        rows: [
-          ["The bad change is already shared", "`git revert COMMIT`", "Adds a new commit that reverses it. History stays [[git_revert]]"],
-          ["An edit you haven't added yet with `git add`", "`git restore FILE`", "Puts the saved version back. Your edit is gone [[git_restore]]"],
-          ["A local commit nobody has seen", "`git reset --soft HEAD~1`", "Removes the commit, keeps your files [[git_reset]]"],
-          ["You lost a commit", "`git reflog`", "Lists where your branch was, so you can go back [[git_reflog]]"],
-          ["You don't know which commit broke it", "`git bisect`", "Halves the list until one commit is left [[git_bisect]]"]
-        ] },
-      breaks: [
-        "`git reset --hard` also throws away work you haven't committed. [[git_reset]]",
-        "Rewriting commits that others already use, by rebase or by a forced push, breaks their copies. [[git_rebase]]",
-        "You reverted the code, but the database change is still there. Code and data need separate undo steps."
-      ],
-      checks: [
-        "`git log --oneline -10` and `git show COMMIT`: what changed, and when?",
-        "`git diff GOOD BAD -- path/` shows only the difference between the working release and the broken one.",
-        "Is the reverted code really live? Compare the commit on the server with the one you expect."
-      ],
-      q: "A bad commit went to the main branch an hour ago. Three people have pulled it. How do you undo it?",
-      a: "Three people already have it, so I wouldn't erase it. I'd use git revert. That makes a new commit that does the opposite of the bad one. Everybody pulls it like any other change, and the history shows what happened and why. If users are hurt right now, I wouldn't even wait for that. I'd redeploy the last good release first, and clean up the code after. One thing I'd always check is whether the change also touched data. Then rolling back the code is only the first step, because the old code would meet the same bad record. If nobody knew which commit was bad, I'd use git bisect. It checks the middle of the list, then the middle of the bad half, so 1,000 commits take about ten tests.",
-      basis: "know",
-      short: "Three people already have it, so I wouldn't erase it. I'd use git revert, which adds a new commit that does the opposite. Everyone pulls it like any other change, and the history shows what happened. If users are hurt right now, I'd redeploy the last good release first. I'd also check whether the change touched data, because rolling back the code doesn't undo a change to the data.",
-      points: [
-        "Uses `git revert` for a commit others already have.",
-        "Avoids reset and a forced push on shared history.",
-        "Redeploys the last good release first if users are hurt.",
-        "Checks whether data changed too.",
-        "Mentions `git bisect` when the bad commit is unknown."
-      ],
-      next: [
-        { q: "What's the difference between revert and reset?",
-          a: "Revert adds a commit. Reset moves your branch back, as if the commit never happened. Use revert for shared work and reset for your own." },
-        { q: "Merge or rebase?",
-          a: "A merge joins two lines and keeps both. A rebase rewrites your commits on top of the other line. Don't rebase commits that other people already use. [[git_rebase]]" },
-        { q: "Someone committed a password. Is a revert enough?", a: "No. It's still in the history. Change the password first, and then clean up." }
       ] },
     { id: "code-python", group: "code", imp: "more", title: "Python basics that come up",
       terms: ["memory-leak", "connection-leak", "file-descriptor", "oomkilled", "execution-environment"],
@@ -127,6 +53,18 @@
           ],
           ["What does `with open(...)` do?", "It closes the file, even if an error happens [[py_err]]"]
         ] },
+      more: [
+        { title: "Find the lines that hold the memory", code: [
+            "import tracemalloc",
+            "",
+            "tracemalloc.start()",
+            "before = tracemalloc.take_snapshot()",
+            "# run the suspect code, or wait for traffic",
+            "after = tracemalloc.take_snapshot()",
+            "for line in after.compare_to(before, \"lineno\")[:10]:",
+            "    print(line)"
+          ].join("\n"), note: "`tracemalloc` takes two pictures of the memory. Compare them, and print the ten lines of code that grew most." }
+      ],
       breaks: [
         "**A memory leak.** Memory grows until the process is killed. Common causes are a global list or cache that only grows, and connections that are never closed.",
         "**A blocked server.** In FastAPI, a slow, ordinary call inside an `async def` endpoint stops every other request. In a plain `def` endpoint, it runs in a side thread. [[fastapi_async]]",
@@ -154,6 +92,10 @@
         { q: "`==` or `is`?", a: "`==` compares values. `is` asks if it's the very same object." },
         { q: "How do you make a slow job faster?",
           a: "Find out if it waits or computes. If it waits, do many at once with threads or async. If it computes, use more processes, or a better method." }
+      ],
+      deep: [
+        "**When can a leak happen?** Python frees an object when nothing refers to it any more. So a leak means that something still holds it: a global list, a cache without a limit, a list as a default value. Objects that point to each other are freed later, by the cyclic garbage collector. [[python-gc]]",
+        "**`else` after a loop** runs only when the loop ended without `break`, for example when no try worked."
       ] },
     { id: "code-js", group: "code", imp: "less", title: "JavaScript basics: one thread, promises and fetch",
       what: "A web page runs its JavaScript on one main thread, so one slow task freezes clicks and scrolling. Work that waits, such as a network call, happens outside it, and your code continues when the answer is ready. [[mdn_exec mdn_thread]]",
@@ -190,49 +132,6 @@
           a: "Start all three and wait for them together with `Promise.all`. If one fails, the whole group counts as failed. [[mdn_prom]]" },
         { q: "Same code in Node.js on the server. What changes?",
           a: "One slow calculation now blocks every user, not just one page. Move it to a worker or to another service." }
-      ] },
-    { id: "code-sql", group: "code", imp: "more", title: "SQL or NoSQL, and what a transaction is",
-      terms: ["relational-database", "nosql", "dynamodb", "transaction", "acid", "db-index"],
-      what: "A SQL database, such as Postgres, keeps data in tables with fixed columns and can join them in any way you ask. A NoSQL database, such as DynamoDB, gives up most of that freedom so that it can stay fast at any size. [[cmp_sqlnosql ddb_nosql]] **A transaction** is a group of changes that all happen, or none of them does. The four promises are called ACID: all or nothing (atomic), rules are kept (consistent), others don't see half of it (isolated), and saved means saved (durable). [[pg_acid cmp_acid]]",
-      why: "Customers ask which database to choose. Many database cases trace back to that choice: a DynamoDB table designed like a SQL one, or two changes that weren't in one transaction.",
-      table: { head: ["Ask the customer", "Points to SQL", "Points to NoSQL"],
-        rows: [
-          ["Do you know your questions in advance?", "No, reports change every week", "Yes, always by customer ID [[ddb_nosql]]"],
-          ["Do several records have to change together?", "Yes, money moves", "Rarely"],
-          ["What is the size and traffic?", "Fits on one strong server", "Grows without a clear end [[cmp_sqlnosql]]"],
-          ["Do the records look alike?", "Yes", "Each one is different"]
-        ] },
-      breaks: [
-        "A DynamoDB table was designed like a SQL one. Now each page needs a scan of the whole table. [[ddb_nosql]]",
-        "A user saves a change and doesn't see it. The read came from a copy that is a moment behind. [[d_read]]",
-        "Money left one account and never reached the other. The two changes weren't in one transaction. [[pg_acid]]",
-        "Two people edit the same record, and the second save wipes out the first."
-      ],
-      checks: [
-        "Ask for the three most common questions the app asks. Do they match the keys and indexes?",
-        "Postgres: `EXPLAIN ANALYZE` shows if a query reads the whole table. It really runs the query, so take care with a write. [[pg_index]]",
-        "For a lost change, compare the times of the two writes."
-      ],
-      q: "A customer asks whether to use Postgres or DynamoDB for a new mobile app. How do you help them decide?",
-      a: "I'd ask what the app will ask the database. If they can list the questions, like \"show this user's last 20 orders\", and the traffic may grow a lot, DynamoDB fits. If they don't know the questions yet, or they need reports, joins and changes that belong together, I'd start with Postgres. I'd also ask who will run it. A small team that already knows SQL moves faster with SQL. With DynamoDB you design for your questions first. If the questions change later, you may have to add an index or rebuild the table. So I'd have the customer write down their top five questions before they choose.",
-      basis: "know",
-      short: "I'd ask what the app will ask the database. If they can list the questions, like \"this user's last 20 orders\", and traffic may grow a lot, DynamoDB fits. If they don't know the questions yet, or need reports, joins and changes that belong together, I'd start with Postgres. I'd also ask who will run it. And I'd ask for their top five questions first.",
-      points: [
-        "Starts from the questions the app will ask.",
-        "Known questions and large growth point to DynamoDB.",
-        "Unknown questions, reports and joins point to Postgres.",
-        "Considers what the team already knows.",
-        "Explains a transaction as all of the changes or none."
-      ],
-      next: [
-        { q: "What does \"eventually consistent\" mean for a user?",
-          a: "For a moment, a read can show the old value. For a like counter that's fine. For a bank balance it isn't. In DynamoDB you can ask for a strong read on a table, and it costs more. [[d_read]]" },
-        { q: "What is an index, in one sentence?",
-          a: "A sorted side list that lets the database jump to the right rows and not read them all. Each write then has to update it too." },
-        { q: "How do you stop two people from overwriting each other?",
-          a: "Give each record a version number. Save only if the version is still the one you read. If not, load it again." },
-        { q: "Can NoSQL do transactions?",
-          a: "DynamoDB can, for a limited group of items. If you need them for almost every action, SQL is the simpler choice." }
       ] },
     { id: "code-cs", group: "code", imp: "less", title: "Computer science in five minutes",
       what: "The ideas behind data structures, algorithms and operating systems, and how they show up in a slow or broken app. A full coding round is rare in reports from support candidates.",
@@ -278,40 +177,6 @@
           a: "Inheritance: a subclass takes over the behavior of its parent class and can add to it or change it. In Oracle's Java tutorial, MountainBike and RoadBike are subclasses of Bicycle. Each one overrides printDescription(): it calls the parent's version with super.printDescription(), then prints its own line. Polymorphism: a variable declared as Bicycle can hold a MountainBike, and then the MountainBike version runs. The Java virtual machine picks the method by the object that the variable refers to, not by the variable's type. The tutorial calls this virtual method invocation. [[java_poly]]" },
         { q: "Overloading or overriding?",
           a: "Overriding: a subclass has an instance method with the same signature as one it inherits, meaning the same name and the same number and types of parameters, and the same return type or a subtype of it. For objects of the subclass, its version runs. Put @Override on it: if no superclass has that method, the compiler reports an error, which catches a typo in the name. Overloading: methods with the same name and different parameter lists, which Java tells apart by their signatures. A subclass can overload a method it inherits, and the new method neither overrides nor hides the old one. A static method with the same signature as a static method of the parent hides it instead, so which one runs depends on whether you call it from the parent class or from the subclass. [[java_override java_methods]]" }
-      ] },
-    { id: "code-write", group: "code", imp: "less", title: "Write a small function out loud",
-      what: "Amazon's interview page for software developers tells you to practice code outside an IDE, the editor that checks and completes your code, because interviewers look at how you use what you know. [[amz_topics]] These five are small jobs from support work, so learn the shape and not every line.",
-      why: "Support work needs small scripts that count, compare and retry. In an interview you explain them while you write.",
-      ex: { label: "Five small functions in Python",
-        code: "# 1. Count the status codes in a log\ncounts = {}\nfor line in open(\"access.log\"):\n    parts = line.split()\n    if len(parts) > 2:              # skip broken lines\n        counts[parts[2]] = counts.get(parts[2], 0) + 1\n\n# 2. Try a call again, but only when that can help\ndef call_with_retry(call, tries=4):\n    for attempt in range(tries):\n        try:\n            return call()\n        except HttpError as err:\n            last = attempt == tries - 1\n            if last or err.status not in (429, 500, 502, 503, 504):\n                raise\n            time.sleep(random.uniform(0, 2 ** attempt))\n\n# 3. Which orders came twice?\nseen, twice = set(), set()\nfor order in orders:\n    if order[\"id\"] in seen:\n        twice.add(order[\"id\"])\n    seen.add(order[\"id\"])\n\n# 4. Which orders never reached the second system?\narrived = {row[\"id\"] for row in target}\nmissing = [r[\"id\"] for r in source if r[\"id\"] not in arrived]\n\n# 5. Read every page of a list, not only the first\nrows, token = [], None\nwhile True:\n    page = get_page(token)\n    rows += page[\"items\"]\n    token = page.get(\"next\")\n    if not token:\n        break" },
-      breaks: [
-        "**You start to type at once.** Say the task back first, and ask for one example of the input.",
-        "**You forget the odd cases.** An empty file, a broken line, a missing field.",
-        "**You put a loop inside a loop.** With 100 rows it's fine. With 100,000 it takes forever. A set or a dictionary finds a row at once. [[py_design]]",
-        "**You retry everything.** Most 400s fail the same way again. One exception: DynamoDB reports throttling as a 400. And a payment may be charged twice if it isn't safe to repeat. [[d_err]]"
-      ],
-      checks: [
-        "Walk through the code with three lines of input, and say each value out loud.",
-        "Then try an empty input.",
-        "Say the cost in one sentence: \"It reads the file once, so twice the file takes twice the time.\""
-      ],
-      q: "Write a function that counts the status codes in a log file, and talk while you write.",
-      a: "Let me say it back. I get a log file with one request per line, and you want to know how often each status code appears. Is the status always the third word? Good. My plan is one pass over the file, with a dictionary that maps each status to its count. I go line by line, so a huge file doesn't fill the memory. I split each line. If a line has fewer than three parts, it's broken, so I skip it. I'd also count the skipped lines, so that nobody trusts a wrong total. Then I add one for that status. Let me test it with three lines: 200, 502, 200. I get two for 200 and one for 502. An empty file gives an empty result, and that's right. It reads the file once, so twice the file takes twice the time. For a quick look, I wouldn't write Python at all, because `awk` and `sort` do this in one line. If they add a condition, I'd say what changes and touch only that part. It shows that I understand my own code.",
-      basis: "know",
-      short: "Let me say it back: one request per line, and you want how often each status code appears. Is the status always the third word? Then one pass over the file, with a dictionary from status to count. Going line by line, a huge file doesn't fill the memory. I skip broken lines and count them. A test with 200, 502, 200 gives two and one. Twice the file takes twice the time.",
-      points: [
-        "Repeats the task and asks about the input format.",
-        "Plans one pass with a dictionary of counts.",
-        "Handles broken lines and an empty file.",
-        "Tests out loud with a few sample lines.",
-        "States the cost: twice the file, twice the time."
-      ],
-      next: [
-        { q: "What if the file has 100 GB?",
-          a: "The code still works, because it keeps only the counts in memory. To go faster, split the file, count the parts at the same time and add the results." },
-        { q: "How do you test it?", a: "A normal line, a broken line and an empty file. Then compare the total with `wc -l`." },
-        { q: "You don't remember the exact command. What do you do?",
-          a: "Say what the step should do, write a plain word in its place, and go on. A clear plan with a gap is better than silence." }
       ] },
     { id: "sfn", group: "flow", imp: "less", title: "Step Functions: one process, many steps",
       what: "Step Functions runs a process as a list of steps, called a state machine, and remembers where each run is. It handles the waiting, the retries and the errors between the steps, so your functions don't have to. [[sfn_what sfn_err]] The limits in the table and below are as of December 2026. Sources for the table: [[sfn_types sfn_limits sfn_redrive]]",

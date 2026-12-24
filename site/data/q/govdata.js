@@ -3,40 +3,6 @@
 // w (why each option is wrong, empty for right ones), s (source), from (old track:id of every source question).
 window.QUESTIONS = (window.QUESTIONS || []).concat([
   {
-    "id": "gv-01",
-    "t": "govdata",
-    "topics": [
-      "govdata"
-    ],
-    "roles": [
-      "analyst"
-    ],
-    "q": "How does Fairfax County decide who gets an interview for a posted job?",
-    "o": [
-      "The first 15 applicants are interviewed",
-      "Every qualified applicant is interviewed",
-      "A computer scores resumes and invites the top 3",
-      "Applications are screened against the minimum and then preferred qualifications, and about 10 to 15 of the closest matches go on a Referred List"
-    ],
-    "a": [
-      3
-    ],
-    "e": "The county screens the application against the mandatory minimum qualifications, then the preferred ones. The top 10 to 15 go on the Referred List, and at least half plus one of them are interviewed, usually by a panel of three or more people.",
-    "w": [
-      "Order of arrival does not matter. The closest match to the qualifications does.",
-      "Qualified applicants may still not be referred.",
-      "The county says human reviewers assess the application, and it evaluates the application, not a resume.",
-      ""
-    ],
-    "s": "https://www.fairfaxcounty.gov/hr/hiring-process-overview",
-    "from": [
-      "analyst-prep:gv-01"
-    ],
-    "imp": {
-      "analyst": "more"
-    }
-  },
-  {
     "id": "gv-02",
     "t": "govdata",
     "topics": [

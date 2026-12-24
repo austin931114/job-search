@@ -9,7 +9,7 @@
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
 **Evidence strength:** Weak: Navy Federal publishes its hiring steps and an interview guide, but no report covers a platform, DevOps or SRE interview there; the round content comes from the posting and from 5 general technical reports read as search summaries.
 **Process in one line:** Navy Federal's own steps: apply (a test only if a link came after you applied), a recruiter screen, interviews with the hiring manager and team (several rounds possible; the stage takes about 2 to 3 weeks), then a verbal offer, a letter and a background check. 2025 reports for other Vienna technical jobs describe a recruiter call, sometimes a video call with one team member, then a panel of three or four mixing technical and behavioral questions, up to about 3 months in all (candidate reports only; none for a platform job). The posting has closed; your application is in.
-**Study first:** [Kubernetes: a Pod that will not run](../../site/subject.html?id=k8s-bad), [Kubernetes: how it works](../../site/subject.html?id=k8s), [Azure operations](../../site/subject.html?id=azure)
+**Study first:** [Kubernetes: a Pod that will not run](../../site/subject.html?id=k8s-bad), [Azure operations](../../site/subject.html?id=azure)
 **Biggest risk:** the core duty is running and repairing AKS clusters, and report 040 finds cluster administration depth and scale numbers the weakest part of the match, so the question whether your past clusters were AKS, and how big they were, needs a true and exact answer.
 
 ## The 15-minute version (More important)
@@ -116,11 +116,11 @@ In order of importance:
 - More important: [How to search for a fault, out loud](../../site/subject.html?id=method) `method`: the way to answer every troubleshooting question.
 - More important: [Load balancers, health checks, 502, 503 and 504](../../site/subject.html?id=lb) `lb` and [DNS](../../site/subject.html?id=dns) `dns`: ingress, load balancing and DNS are named.
 - More important: [Networking on a Linux server](../../site/subject.html?id=linux-net) `linux-net`: node and pod networking.
-- More important: [Docker](../../site/subject.html?id=docker) `docker`, [Pipelines: build, test, release](../../site/subject.html?id=pipeline) `pipeline` and [Release strategies and rollback](../../site/subject.html?id=release) `release`: containers, CI/CD and safe upgrades are named.
+- More important: [Docker](../../site/subject.html?id=docker) `docker`, [Pipelines: build, test, release](../../site/subject.html?id=pipeline) `pipeline` and [Releases: strategy, failure and rollback](../../site/subject.html?id=release) `release`: containers, CI/CD and safe upgrades are named.
 - More important: [Permissions: IAM, credentials and secrets](../../site/subject.html?id=iam) `iam`: RBAC and identity are named.
-- More important: [Log files and small scripts](../../site/subject.html?id=scripts) `scripts`: scripting is named.
+- More important: [Log files, scripts and SRE coding tasks](../../site/subject.html?id=scripts) `scripts`: scripting is named.
 - More important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories` and [DevOps and platform interviews, round by round](../../site/subject.html?id=rounds-devops) `rounds-devops`.
-- More important: [Tell me about yourself](../../site/subject.html?id=hire-intro) `hire-intro`: the guide asks for an elevator pitch about you, your goals and how you will contribute.
+- More important: [The recruiter call: tell me about yourself](../../site/subject.html?id=recruiter) `recruiter`: the guide asks for an elevator pitch about you, your goals and how you will contribute.
 - More important: [What do you know about our industry?](../../site/subject.html?id=ind-how) `ind-how`: the guide's top tip is to know what sets Navy Federal apart from other financial firms.
 - Less important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: Navy Federal asks you to avoid AI tools in interviews.
 - Less important: [Git](../../site/subject.html?id=git) `git`: GitOps is named; know branches and pull requests.
@@ -130,7 +130,7 @@ In order of importance:
 - Less important: [Fintech: payments, lending, identity and insurance](../../site/subject.html?id=ind-fin) `ind-fin`: how a member-owned credit union earns money, with a sentence for Navy Federal; the facts for "why us" and for "What do you know about our industry?"
 - Less important: [Before any online test: the rules, the setup and the pace](../../site/subject.html?id=oa-start) `oa-start`: only if a test link came after you applied; the FAQ says it must be done before the application counts.
 - Less important: [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay`: the posting gives the range; give the same number as on the form.
-- Less important: [Thank-you notes and follow-up](../../site/subject.html?id=hire-follow) `hire-follow`: the guide asks for a thank-you email to the recruiter the next day.
+- Less important: [Your questions at the end, and the follow-up](../../site/subject.html?id=questions) `questions`: the guide asks for a thank-you email to the recruiter the next day.
 - Less important: [From the offer to your first day](../../site/subject.html?id=hire-checks) `hire-checks`: the start waits on a check of employment, education, criminal and credit history.
 - Can skip: none.
 

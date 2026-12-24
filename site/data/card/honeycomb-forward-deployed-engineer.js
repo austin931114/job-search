@@ -153,7 +153,7 @@ window.CARD["honeycomb-forward-deployed-engineer"] = {
    "tier": "more",
    "ids": [
     "explain",
-    "writing"
+    "reply"
    ],
    "why": "working sessions and training for customer teams, and clear documentation and handovers, are named in the posting."
   },
@@ -167,7 +167,7 @@ window.CARD["honeycomb-forward-deployed-engineer"] = {
   {
    "tier": "less",
    "ids": [
-    "hire-manager"
+    "why"
    ],
    "why": "one report has talks with managers before the exercise."
   },

@@ -187,7 +187,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "s": "https://www.atlassian.com/work-management/project-management/raci-chart",
     "from": [
-      "pm-prep:stake-06"
+      "pm-prep:stake-06",
+      "pm-prep:plan-12"
     ]
   },
   {
