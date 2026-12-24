@@ -265,6 +265,8 @@ const plain = (h) => letters(String(h).replace(/<[^>]+>/g, ' ')).replace(/\s+/g,
     A.state = (ref) => (t.core.indexOf(ref) >= 0 && t.core.indexOf(ref) < 3 ? 'again' : 'got');
     const missed = parse(L.last(last, null, m));
     A.state = state;
+    // One main button on both, and no address twice.
+    [end, missed].forEach((x) => { const l = x.querySelectorAll('.nextup a, .rest .line').map((e) => e.getAttribute('href')); if (primary(x).length !== 1 || uniq(l).length !== l.length) bad.last.push(id + ' ' + primary(x).join(', ') + ' ' + l.join(' ')); });
     if (controls(end).length > 10 || controls(missed).length > 10 || missed.querySelectorAll('[data-back]').length !== Math.min(n, 3)) bad.few.push(id + ' ' + controls(end).length + ' and ' + controls(missed).length);
     // How to answer: a link on both screens, and a screen of its own, the same for all topics of an area.
     const h = A.how(id), links = [one, end].map((x) => x.querySelectorAll('[data-go="how"]').length);
@@ -325,15 +327,15 @@ const four = topics.filter((id) => A.topic(id).core.length === 5 && A.topic(id).
   t.rate('got');
   while (!t.has('.last')) t.rate('got');
   same('that second try is saved as practice', t.log.filter((x) => x.indexOf(key(0)) === 0), [key(0) + ' missed', key(0) + ' got repeat']);
-  same('the last screen says how it went', [t.at('h1'), t.at('.last h2.not'), t.box.querySelectorAll('[data-back]').length, t.at('.last .rows2 .ok'), t.segs], ['4 of 5: Got it', 'Not yet on the first try', 1, 'Got it on the second try', 'again on on on on']);
-  same('and leads to a mock interview on this topic', [t.at('.nextup h2'), primary(t.box), /^mock\.html\?topic=/.test(t.box.querySelector('.nextup a').getAttribute('href'))], ['Mock interview on this topic', ['Start'], true]);
+  same('the last screen says what is done, and how it went', [t.at('h1'), t.at('.last .lead'), t.at('.last h2.not'), t.box.querySelectorAll('[data-back]').length, t.at('.last .rows2 .ok'), t.segs], ['5 questions done', F.name + ': 4 Got it, 1 Not yet.', 'Not yet on the first try', 1, 'Got it on the second try', 'again on on on on']);
+  same('and leads to a mock interview on this topic', [t.at('.nextup h2'), primary(t.box), /^mock\.html\?topic=/.test(t.box.querySelector('.nextup a').getAttribute('href'))], ['Mock interview on this topic', ['Start the mock interview'], true]);
   t.click('[data-part="refs"] a');
   same('an extra question is a run of its own', [t.q, t.at('.where')], [F.extra[0], 'More questions: 1 of ' + F.extra.length]);
   t.go(-1);
   t.click('[data-back]').rate('got');
   same('Again leads back to the last screen', [t.has('.last'), t.log.slice(-1)], [true, [key(0) + ' got repeat']]);
   t.click('[data-back]').wait(2 * 3600000).rate('got');
-  same('after more than an hour it counts', [t.log.slice(-1), t.at('h1')], [[key(0) + ' got'], '5 of 5: Got it']);
+  same('after more than an hour it counts', [t.log.slice(-1), t.at('.last .lead')], [[key(0) + ' got'], F.name + ': 5 Got it.']);
   t.click('.stepline .back');
   check('the way back is a link to the topics', /^topics\.html\?role=support#/.test(t.box.querySelector('.stepline .back').getAttribute('href')), t.box.querySelector('.stepline .back').getAttribute('href'));
 }
@@ -378,10 +380,26 @@ const four = topics.filter((id) => A.topic(id).core.length === 5 && A.topic(id).
   check('and says that it is the whole set, and what comes then', t.at('.all').indexOf('These ' + n + ' questions are the whole set.') === 0 && /mock interview/.test(t.at('.all')), t.at('.all'));
   t.click('.btn.primary');
   s.refs.forEach(() => t.rate('got'));
-  same('at its end the mock interview with the same questions is next', [t.at('h1'), t.at('.nextup h2'), t.box.querySelector('.nextup a').getAttribute('href')], [n + ' of ' + n + ': Got it', 'Mock interview: these ' + n + ' questions, mixed', 'mock.html?set=1&' + plan + '&role=support']);
+  const card = (x) => [x.at('.nextup h2'), x.at('.nextup h2 + p') || text(x.box.querySelector('.nextup').kids[2]), primary(x.box), x.box.querySelector('.nextup a').getAttribute('href')];
+  same('at its end the mock interview with the same questions is next', [t.at('h1'), t.at('.last .lead')].concat(card(t)), ['You learned set 1', s.title + ': ' + n + ' Got it.', 'Mock interview', 'The same ' + n + ' questions, out loud, about ' + n + ' minutes', ['Start the mock interview'], 'mock.html?set=1&' + plan + '&role=support']);
+  // One next step for a set that is learned: on its first screen, on its last one, and on the plan page (what: 'mock').
+  const again = () => goto('learn.html?set=1&' + plan + '&role=support', t.local);
+  same('its first screen has the same next step now, and a way to learn it again', [card(again()), again().at('.howto'), again().w.Ask.plan({ job: 'aws-support', kind: 'tech', time: '1d' }).next], [card(t), 'Learn the ' + n + ' questions again', { set: 1, what: 'mock' }]);
   check('the set is ticked as learned', t.w.Ask.plan({ job: 'aws-support', kind: 'tech', time: '1d' }).sets[0].learned);
   t.w.Ask.mark({ job: 'aws-support', kind: 'tech', time: '1d' }, 1, 'mocked'); t.load();
-  same('after the mock interview the next set is next', [t.at('.nextup h2'), t.box.querySelector('.nextup a').getAttribute('href')], ['Set 2: ' + P.sets[1].title, 'learn.html?set=2&' + plan + '&role=support']);
+  same('after the mock interview the next set is next', [t.at('h1'), (/\d+ of \d+ sets done\.$/.exec(t.at('.last .lead')) || [''])[0]].concat(card(t)), ['Set 1 is done', '1 of ' + P.enough + ' sets done.', 'Set 2: ' + P.sets[1].title, P.sets[1].refs.length + ' questions, about ' + W.Prep.mins(P.sets[1].minutes), ['Learn the ' + P.sets[1].refs.length + ' questions'], 'learn.html?set=2&' + plan + '&role=support']);
+  // Older questions of the plan that were rated Not yet come into the mock interview too: the number is that of practice.js.
+  const late = goto('learn.html?set=2&' + plan + '&role=support').click('.btn.primary');
+  late.rate('again'); late.rate('again').wait(3 * 86400000);
+  const two = goto('learn.html?set=1&' + plan + '&role=support', late.local); two.late = late.late; two.click('.btn.primary');
+  s.refs.forEach(() => two.rate('got'));
+  two.w.run('practice.js');
+  const o1 = { job: 'aws-support', kind: 'tech', time: '1d' }, picked = Object.keys(two.w).map((k) => two.w[k]).filter((x) => x && typeof x.pick === 'function' && typeof x.offers === 'function')[0].pick({ set: 1 }, o1);
+  same('the last screen says how many older questions the mock interview has', [picked.older, two.at('.nextup').indexOf('The same ' + n + ' questions and 2 older ones, out loud, about ' + (n + 2) + ' minutes') > 0], [2, true]);
+  // Some are answered, one of them by its address: the others are next.
+  const some = goto('learn.html?set=1&' + plan + '&q=' + encodeURIComponent(s.refs[n - 2]) + '&role=support'); some.rate('got'); some.rate('got');
+  same('with open questions the last screen says how many are done, and the others are next', [some.at('h1')].concat(card(some).slice(0, 3)), ['2 of ' + n + ' questions done', 'The other ' + (n - 2) + ' questions', 'About ' + 2 * (n - 2) + ' minutes', ['Go on with question 1']]);
+  same('and the button leads there', some.click('.nextup a').q, s.refs[0]);
   const test = goto('learn.html?set=1&job=' + W.StudyMap.jobs()[0].id + '&kind=test&time=1d&role=support');
   check('a set for an online test ends with a quick quiz', /Then comes a quick quiz\./.test(test.at('.all')), test.at('h1') + ' ' + test.at('.all'));
   // A written test: nobody is asked to say something. last: the plan opened last, as plan.html saves it.
@@ -391,7 +409,9 @@ const four = topics.filter((id) => A.topic(id).core.length === 5 && A.topic(id).
   const alone = goto('learn.html?topic=' + four + '&role=support', pick('data-analyst', 'test')).click('.btn.primary');
   same('so does a topic, when the plan opened last is for an online test', alone.at('.hint'), 'Think of your answer first.');
   for (let i = 0; i < 9 && !alone.has('.last'); i++) alone.rate('got');
-  same('and after it comes a quick quiz, not a mock interview', [alone.at('.nextup h2'), said(alone.at('.nextup'))], ['Quick quiz on this topic', false]);
+  same('and after it comes a quick quiz, not a mock interview, and only once', [alone.at('.nextup h2'), said(alone.at('.nextup')), alone.box.querySelectorAll('a').filter((e) => /^quiz\.html/.test(e.getAttribute('href'))).length], ['Quick quiz on this topic', false, 1]);
+  const quizzed = goto('learn.html?set=1&job=data-analyst&kind=test&time=1d&role=analyst'); quizzed.click('.btn.primary'); for (let i = 0; i < 9 && !quizzed.has('.last'); i++) quizzed.rate('got');
+  same('after a set for an online test comes the quick quiz of the plan page', [quizzed.at('.nextup h2'), primary(quizzed.box), /^quiz\.html\?subjects=[\w,-]+&count=10&start=1&set=1&job=data-analyst&kind=test&time=1d/.test(card(quizzed)[3])], ['Quick quiz', ['Start the quick quiz'], true]);
   // How often a question is asked, for some plans: the list of the set, the question in it, the list of its topic, and the question there.
   const labels = [], differ = [];
   [['data-analyst', 'test'], ['data-analyst', 'tech'], ['aws-support', 'tech'], ['data-ai', 'final']].filter((x) => W.StudyMap.job(x[0])).forEach(([job, kind]) => {
@@ -411,8 +431,8 @@ const four = topics.filter((id) => A.topic(id).core.length === 5 && A.topic(id).
   same('a question that has moved to another set opens there', goto('learn.html?set=1&' + plan + '&q=' + encodeURIComponent(P.sets[1].refs[0]) + '&role=support').q, P.sets[1].refs[0]);
   // After the last set of the round itself the plan is next, not a set with questions of other rounds.
   const plans = t.w.Ask.plan, end = (more) => { t.w.Ask.plan = (o) => Object.assign(plans(o), more); const x = parse(t.w.LearnPage.last(t.w.LearnPage.run(t.w.LearnPage.read('?set=1&end=1&' + plan)), null, null)); t.w.Ask.plan = plans; return [text(x.querySelector('.nextup h2')), primary(x), x.querySelector('.nextup a').getAttribute('href')]; };
-  same('after the last set of a round the plan is next', end({ roundDone: true }), ['Every set of this round is done', ['Back to my plan'], 'plan.html?' + plan + '&role=support']);
-  same('and after the last set of all', end({ next: null })[0], 'Every set is done');
+  same('after the last set of a round the plan is next', end({ roundDone: true }), [P.doneName, ['Back to my plan'], 'plan.html?' + plan + '&role=support']);
+  same('and after the last set of all', end({ next: null })[0], P.doneName);
   // Every set of some other plans.
   const bad = [];
   W.StudyMap.jobs().slice(0, 40).forEach((j) => ['recruiter', 'test', 'tech', 'final'].forEach((kind) => {

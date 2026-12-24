@@ -234,7 +234,13 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
       (last && !better[ref] ? '<span class="m act">Again</span>' : '') + '</a></li>';
   }
   function rows(list) { return '<ol class="rows2 long">' + list.join('') + '</ol>'; }
-  function next(head, line, href, word) { return '<section class="nextup"><p class="eyebrow">Next</p><h2>' + head + '</h2><p>' + line + '</p>' + link(href, word || 'Start', 'btn primary big') + '</section>'; }
+  // The one next step. at: the question of this run that it leads to.
+  function next(head, line, href, word, at) { return '<section class="nextup"><p class="eyebrow">Next</p><h2>' + head + '</h2><p>' + line + '</p><a class="btn primary big" href="' + esc(href) + '"' + (at === undefined ? '' : ' data-go="' + at + '"') + '>' + word + '</a></section>'; }
+  // How these questions went: "4 Got it, 1 Not yet". For one question: "Got it".
+  function score(refs) {
+    function part(s, word) { var n = refs.filter(function (ref) { return A.state(ref) === s; }).length; return n ? (refs.length > 1 ? n + '&nbsp;' : '') + word : ''; }
+    return [part('got', 'Got&nbsp;it'), part('again', 'Not&nbsp;yet')].filter(Boolean).join(', ');
+  }
   function about(name) { return /^[^\s:]+$/.test(name) ? 'about ' + esc(name) : 'about this topic'; }
   // The first question that is not answered yet, else the first one rated Not yet, else -1.
   function open(r) {
@@ -250,7 +256,10 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
   // ------------------------------------------------------------ the first screen
   function first(r) {
     var n = r.refs.length, i = Math.max(open(r), 0), better = second(r.refs), way = howLink(r, 'quiet');
-    var all = r.kind === 'set' ? (n === 1 ? 'This question is the whole set.' : 'These ' + n + ' questions are the whole set.') + (r.plan.test ? ' Then comes a quick quiz.' : n === 1 ? ' Then it comes in a mock interview.' : ' Then the same ' + n + ' come in a mock interview.')
+    // A set that is learned has the same next step here, on the plan page and on its last screen.
+    if (r.kind === 'set' && setNow(r).learned && r.refs.every(function (ref) { return A.state(ref) !== 'new'; })) return topline(r) + '<h1 tabindex="-1">' + esc(r.name) + '</h1><p class="lead">' + (A.setDone(r.o, r.set.num) ? 'This set is done: ' : 'You learned it: ') + score(r.refs) + '.</p>' +
+      afterSet(r) + '<p class="howto"><a class="quiet" href="' + esc(to(r, 0)) + '" data-go="0">' + (n === 1 ? 'Learn the question again' : 'Learn the ' + n + ' questions again') + '</a></p>' + rows(r.refs.map(function (ref, j) { return row(r, ref, j, better); }));
+    var all = r.kind === 'set' ? (n === 1 ? 'This question is the whole set.' : 'These ' + n + ' questions are the whole set.') + (r.plan.test ? ' Then comes a quick quiz.' : (n === 1 ? ' Then it comes in a mock interview' : ' Then the same ' + n + ' come in a mock interview') + ', about ' + plural(n, 'minute') + '.')
       : n === 1 ? 'This is the question that interviews ask ' + about(r.name) + '.' : 'These ' + n + ' questions are what interviews ask ' + about(r.name) + '.';
     return topline(r) + '<h1 tabindex="-1">' + esc(r.name) + '</h1>' + (r.gone ? '<p>The question of this link is not here any more.</p>' : '') +
       '<p class="lead">' + plural(n, 'question') + ', about ' + plural(n * (r.depth === 'deep' ? 5 : 2), 'minute') + '</p><p class="all">' + all + '</p>' +
@@ -504,31 +513,34 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
   }
 
   // ------------------------------------------------------------ the last screen
-  // What comes after a set: its mock interview (for the online test round a quick quiz), then the next set. After the last set of the
-  // round itself it is the plan: the sets that follow hold questions of other rounds (later). practice.js says the same.
+  // The set as it is now: learned and done change while the page is open.
+  function setNow(r) { var p = A.plan(r.o); return (p && p.sets[r.set.num - 1]) || r.set; }
+  // What comes after a set, in the words of the plan page: its mock interview (for the online test round a quick quiz), then the next
+  // set. When the sets that are enough are done, it is the plan: it has the full mock interview, and the extra sets.
   function afterSet(r) {
-    var p = A.plan(r.o) || r.plan, n = r.refs.length, s = p.next && p.sets[p.next.set - 1], ids = uniq(r.refs.map(A.topicOf));
-    if (!A.setDone(r.o, r.set.num)) {
-      if (p.test) return next('Quick quiz on ' + (ids.length === 1 ? 'this topic' : 'these ' + ids.length + ' topics'), plural(n, 'question'), P.href('quiz.html', 'subjects=' + ids.join(',') + '&count=' + n + '&start=1&set=' + r.set.num + SP.ctx(r.o), r.o.role));
-      return next('Mock interview: ' + (n === 1 ? 'this question' : 'these ' + n + ' questions, mixed'), 'Out loud, about ' + plural(n, 'minute'), A.href.mock({ set: r.set.num, plan: r.o }));
-    }
-    if (!s) return next('Every set is done', plural(p.count, 'question') + ' in your plan', A.href.plan(r.o), 'Back to my plan');
-    if (p.roundDone) return next('Every set of this round is done', 'Your plan has ' + (p.test ? 'a quick quiz on all of it' : 'a full mock interview') + ' now, and more questions for this job.', A.href.plan(r.o), 'Back to my plan');
-    if (p.next.what === 'mock') return next('Mock interview: set ' + s.num, esc(s.title), A.href.mock({ set: s.num, plan: r.o }));
-    return next('Set ' + s.num + ': ' + esc(s.title), plural(s.refs.length, 'question') + ', about ' + P.mins(s.minutes), A.href.learn({ set: s.num, plan: r.o }));
+    var p = A.plan(r.o) || r.plan, own = !A.setDone(r.o, r.set.num), s = own ? r.set : p.next && p.sets[p.next.set - 1], name, n, old, all = {};
+    if (!own && (!s || p.roundDone)) return next(p.doneName, 'Now ' + (p.test ? 'one quick quiz on all of it' : 'a full mock interview') + '.', A.href.plan(r.o), 'Back to my plan');
+    n = s.refs.length; name = own ? '' : 'Set ' + s.num + ': ' + esc(s.title);
+    if (p.test) return next(name || 'Quick quiz', (own ? 'On the topics of this set' : 'A quick quiz on its topics') + ', 10 questions', P.href('quiz.html', 'subjects=' + uniq(s.refs.map(A.topicOf)).join(',') + '&count=10&start=1&set=' + s.num + SP.ctx(r.o), r.o.role), 'Start the quick quiz');
+    if (!own && p.next.what === 'learn') return next(name, plural(n, 'question') + ', about ' + P.mins(s.minutes), A.href.learn({ set: s.num, plan: r.o }), 'Learn the ' + plural(n, 'question'));
+    // The mock interview adds up to 3 older questions of the plan that are rated Not yet (practice.js, pick).
+    A.list(r.o).forEach(function (x) { all[x.ref] = true; });
+    old = Math.min(3, A.due(Date.now()).filter(function (ref) { return all[ref] && s.refs.indexOf(ref) < 0; }).length);
+    return next(name || 'Mock interview', (own ? 'The same ' + (n > 1 ? n + ' questions' : 'question') : 'Mock interview, ' + plural(n, 'question')) + (old ? ' and ' + (old === 1 ? 'one older one' : old + ' older ones') : '') + ', out loud, about ' + plural(n + old, 'minute'), A.href.mock({ set: s.num, plan: r.o }), 'Start the mock interview');
   }
-  // last(r, o, m): o is the plan opened last, for the way on after a topic. m: Ask.more(id), or null while its files are loading.
+  // After a topic comes a quick quiz when a mock interview has too few questions, or when the plan is for a written test.
+  function quizNext(r) { return !!r.topic && !!r.topic.quiz && (written(r) || r.refs.length + r.topic.extra.length < 3); }
+  // last(r, o, m): what is done, then the one next step. o is the plan opened last, for the way on after a topic. m: Ask.more(id), or
+  // null while its files are loading.
   function last(r, o, m) {
-    var states = r.refs.map(function (ref) { return A.state(ref); }), better = second(r.refs), n = r.refs.length, got = states.filter(function (s) { return s === 'got'; }).length, left = states.indexOf('new'), h, on;
-    h = topline(r) + '<div class="last"><h1 tabindex="-1">' + (states.every(function (s) { return s === 'new'; }) ? esc(r.name) : n === 1 ? (got ? 'Got it' : 'Not yet') : got + ' of ' + n + ': Got it') + '</h1>';
-    if (left >= 0) {
-      h += '<p class="lead">' + (got || states.indexOf('again') >= 0 ? esc(r.name) + ': ' + plural(states.filter(function (s) { return s === 'new'; }).length, 'question') + ' without an answer yet' : plural(n, 'question') + ', about ' + plural(n * (r.depth === 'deep' ? 5 : 2), 'minute')) + '</p>' +
-        '<p><a class="btn primary big" href="' + esc(to(r, left)) + '" data-go="' + left + '">' + (left ? 'Go on with question ' + (left + 1) : 'Start') + '</a></p>';
-    } else {
-      // A mock interview needs more than one or two questions, and a written test has none.
-      h += '<p class="lead">' + esc(r.name) + '</p>' + (r.kind === 'set' ? afterSet(r) : (written(r) || n + r.topic.extra.length < 3) && r.topic.quiz ? next('Quick quiz on this topic', plural(Math.min(r.topic.quiz, 10), 'question'), M.quizHref([r.topic.id], Math.min(r.topic.quiz, 10)))
-        : next('Mock interview on this topic', 'Out loud, about ' + plural(Math.min(n, 10), 'minute'), A.href.mock({ topic: r.topic.id })));
-    }
+    var states = r.refs.map(function (ref) { return A.state(ref); }), better = second(r.refs), n = r.refs.length, left = states.indexOf('new'), more = states.filter(function (s) { return s === 'new'; }).length, set = r.kind === 'set', done = set && A.setDone(r.o, r.set.num), each = r.depth === 'deep' ? 5 : 2, p = done && A.plan(r.o), h, on, k;
+    h = topline(r) + '<div class="last"><h1 tabindex="-1">' + (more === n ? esc(r.name) : more ? (n - more) + ' of ' + n + ' questions done' : done ? 'Set ' + r.set.num + ' is done' : set ? 'You learned set ' + r.set.num : plural(n, 'question') + ' done') + '</h1>' +
+      '<p class="lead">' + (more === n ? plural(n, 'question') + ', about ' + plural(n * each, 'minute') : esc(set && !more ? r.set.title : r.name) + (/:/.test(r.name) && (!set || more) || /[.?!]$/.test(r.name) ? '. ' : ': ') + score(r.refs) + '.' + (p && p.enough > 1 && r.set.num <= p.enough ? ' ' + p.sets.filter(function (s) { return s.done && !s.later; }).length + ' of ' + p.enough + ' sets done.' : '')) + '</p>';
+    if (more === n) h += '<p><a class="btn primary big" href="' + esc(to(r, 0)) + '" data-go="0">Start</a></p>';
+    else if (more) h += next(more === 1 ? 'The last question' : 'The other ' + more + ' questions', 'About ' + plural(more * each, 'minute'), to(r, left), 'Go on with question ' + (left + 1), left);
+    else if (set) h += afterSet(r);
+    else if (quizNext(r)) { k = Math.min(r.topic.quiz, 10); h += next('Quick quiz on this topic', plural(k, 'question'), M.quizHref([r.topic.id], k), 'Start the quick quiz'); }
+    else { k = Math.min(5, n + r.topic.extra.length); h += next('Mock interview on this topic', plural(k, 'question') + ', out loud, about ' + plural(k, 'minute'), A.href.mock({ topic: r.topic.id }), 'Start the mock interview'); }
     if (states.indexOf('again') >= 0) h += '<h2 class="not">Not yet' + (Object.keys(better).some(function (ref) { return better[ref]; }) ? ' on the first try' : '') + '</h2>' + rows(r.refs.map(function (ref, i) { return states[i] === 'again' ? row(r, ref, i, better, true) : ''; }));
     if (r.kind === 'set') { n = A.cases ? A.cases({ set: r.set.num, plan: r.o }).length : 0; return h + (n ? '<div class="rest">' + link(A.href['case']({ set: r.set.num, plan: r.o }), 'Tasks on these topics <span>' + n + '</span>', 'line') + '</div>' : '') + '</div>'; }
     on = o && nextTopic(o, r.topic.id);
@@ -543,7 +555,7 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
   // The closed parts of the last screen of a topic, in a fixed order, each only when it has something. The screen has at most 10
   // links and buttons: when questions rated Not yet take the room, the parts wait together in one.
   function rest(r, o, m) {
-    var t = r.topic, extra = { kind: 'topic', topic: t, refs: t.extra, extra: true, by: r.by }, better = second(t.extra), quiz = Math.min(t.quiz, 10), tasks = t.cases || [], h = [];
+    var t = r.topic, extra = { kind: 'topic', topic: t, refs: t.extra, extra: true, by: r.by }, better = second(t.extra), quiz = quizNext(r) && r.refs.every(function (ref) { return A.state(ref) !== 'new'; }) ? 0 : Math.min(t.quiz, 10), tasks = t.cases || [], h = [];
     var room = 8 - r.refs.filter(function (ref) { return A.state(ref) === 'again'; }).length - (o && nextTopic(o, t.id) ? 1 : 0) - (quiz ? 1 : 0);
     function def(l, f) { return '<dl>' + l.map(function (x, i) { return '<div data-i="' + i + '">' + f(x) + '</div>'; }).join('') + '</dl>'; }
     function closed(l, f) { return '<div class="asks">' + l.map(function (x, i) { return '<details data-i="' + i + '"><summary><span>' + x.q + '</span></summary><div class="a">' + f(x) + '</div></details>'; }).join('') + '</div>'; }
