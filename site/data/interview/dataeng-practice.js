@@ -90,7 +90,7 @@
     { same: "dataeng#cdc", level: "hard", imp: "more", q: "A batch of change events deletes id 2 and then creates it again. What should the target hold, and how do you get there?",
       a: "The new id 2. Keep only the latest event per key by log position, delete keys whose latest event is a delete, and upsert the rest. In our test, id 2 ended as b2 with 22 (tested)." },
     { same: "dataeng#snowflake", level: "hard", imp: "more", q: "A Snowflake query went from seconds to minutes as the table grew 200 times. Walk through the query profile.",
-      a: "Partitions scanned against total shows pruning. Bytes spilled shows memory. A join with far more rows out than in shows an exploding join. Fix pruning with a clustering key, spilling with a larger warehouse or smaller work, and the join with the right keys. [[sf_profile]]" },
+      a: "Partitions scanned against total shows pruning. Bytes spilled shows memory. A join with far more rows out than in shows an exploding join. Fix pruning with a clustering key, spilling with a larger warehouse or smaller work, and the join with the right keys. [[sf_profile sf_ckey]]" },
     { same: "dataeng#sfchange", level: "hard", imp: "less", q: "A task's MERGE reads a Snowflake stream, but the next run sees the same rows again. Why?",
       a: "The offset moves only when a DML statement that reads the stream commits. If the MERGE failed and rolled back, or the rows were only read with SELECT, the offset did not move. [[sf_streams]]" },
     { same: "dataeng#spark", level: "hard", imp: "more", q: "One Spark task runs for an hour while 199 finish in a minute. Give three fixes, in order.",

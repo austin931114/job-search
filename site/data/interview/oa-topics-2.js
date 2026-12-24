@@ -149,7 +149,7 @@
       imp: "less",
       title: "SHL Verify: adaptive reasoning tests",
       terms: ["adaptive-test"],
-      what: "SHL's Verify tests are adaptive: the next item depends on your last answer. The Interactive versions use hands-on item types, give partial credit and can be proctored remotely [[shl_vin_cat]]. They give more time per item than the CCAT, 67 to 108 seconds.",
+      what: "SHL's Verify tests are adaptive: the next item depends on your last answer [[shl_vin]]. The Interactive versions use hands-on item types, give partial credit and can be proctored remotely [[shl_vin_cat]]. They give more time per item than the CCAT, 67 to 108 seconds.",
       table: {
         head: ["Test", "Items", "Time", "Per item"],
         rows: [
@@ -422,7 +422,7 @@
         "Aim for about 90 seconds to 2 minutes when 3 are allowed.",
         "Use the STAR order, with a number in the result. HireVue's training questions were built on it. [[liff]]",
         "Name the competency and the posting's must-haves in plain words, each backed by a specific example. HireVue says its model reads meaning, which makes keyword stuffing harder to game. [[hv_explain]]",
-        "Use the practice question, and take at least a minute to outline each answer. UnitedHealth Group says its practice question can be repeated and isn't sent to recruiters. [[uhg_video]]",
+        "Use the practice question, and outline each answer in the preparation time you get. UnitedHealth Group says its practice question can be repeated and isn't sent to recruiters. [[uhg_video]]",
         "Get clean audio first: a headset or an external microphone, in a quiet room.",
         "Keep your photo ID at hand and your VPN off. [[hv_fraud]]"
       ],

@@ -473,7 +473,7 @@ Who enforces what (More important). HHS OCR, the Office for Civil Rights, enforc
 | PointClickCare | PointClickCare serves more than 30,000 provider organizations ([PointClickCare](https://pointclickcare.com/about/)), and Medicare pays skilled nursing stays from MDS assessment data through PDPM ([CMS](https://www.cms.gov/medicare/payment/prospective-payment-systems/skilled-nursing-facility-snf/patient-driven-model)), so data imports must be exact. |
 | Solera Health | Solera's programs are paid when members reach engagement and clinical milestones ([Solera Health](https://www.soleranetwork.com/employers)), so each client's report must tie enrollment to those milestones. |
 | Maven Clinic | Maven serves more than 2,300 employers ([Maven Clinic](https://www.mavenclinic.com/)), so client success means showing each one its members' use and results, at scale. |
-| Quest Analytics | Quest works with 90% of health plans and more than 30 state regulators ([Quest Analytics](https://questanalytics.com/about-us/)), so its measures must match rules such as Medicare Advantage's time and distance standards ([42 CFR 422.116](https://www.ecfr.gov/current/title-42/section-422.116)). |
+| Quest Analytics | Quest works with 90% of health plans, and with more than 30 state regulatory departments and independent review organizations ([Quest Analytics](https://questanalytics.com/why-quest/)), so its measures must match rules such as Medicare Advantage's time and distance standards ([42 CFR 422.116](https://www.ecfr.gov/current/title-42/section-422.116)). |
 
 ### Five healthcare terms to define without notes
 

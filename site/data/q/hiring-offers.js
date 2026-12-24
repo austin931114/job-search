@@ -255,11 +255,11 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "The third, because it may lead to discrimination."
     ],
     "a": [3],
-    "e": "The department says that employers may generally ask the first two. It advises them not to ask for citizenship or immigration status, except in the rare case that a law, regulation, executive order or government contract limits the job (fact sheet, April 2024). Documents come later, with Form I-9, after you accept an offer.",
+    "e": "The department says that employers may generally ask the first two. It advises them not to ask for citizenship or immigration status, except in the rare case that a law, regulation, executive order or government contract limits the job (fact sheet, April 2024). Documents come later, with Form I-9, after you accept an offer (USCIS, Handbook for Employers M-274, section 3.0).",
     "w": [
       "The first two are fine, and almost every application asks them.",
       "Employers may ask about sponsorship, and the question doesn't ask which status you have.",
-      "Some questions are barred before an offer, such as those about a disability.",
+      "Some questions are barred before an offer, such as those about a disability (EEOC, the federal agency on job discrimination).",
       ""
     ],
     "s": "https://www.justice.gov/crt/media/961626/dl",
