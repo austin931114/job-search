@@ -14,9 +14,10 @@ const some = (list) => list.length + ': ' + list.slice(0, 8).join(', ');
 
 // ---------------------------------------------------------------- the stand-in for a browser
 // page(search, box): the global object of a page. box: the saved progress of the browser. A script that the page adds to its
-// head is run from the site folder, and its name is kept in w.ran.
-function page(search, box) {
-  box = box || {};
+// head is run from the site folder, and its name is kept in w.ran. made: the text of files that are not there, or null for one that is
+// missing.
+function page(search, box, made) {
+  box = box || {}; made = made || {};
   const node = () => ({ style: {}, dataset: {}, children: [], setAttribute() {}, addEventListener() {}, appendChild() {}, insertBefore() {}, removeChild() {} });
   const head = node(), w = {
     console, URLSearchParams, setTimeout, clearTimeout, ran: [], navigator: {}, history: { replaceState() {} }, addEventListener() {},
@@ -26,17 +27,19 @@ function page(search, box) {
   };
   w.window = w;
   vm.createContext(w);
-  w.run = (f) => vm.runInContext(fs.readFileSync(path.join(SITE, f), 'utf8'), w, { filename: f });
-  head.appendChild = (s) => { if (!s || !s.src) return; w.ran.push(s.src); w.run(s.src); if (s.onload) s.onload(); };
+  w.run = (f) => vm.runInContext(made[f] || fs.readFileSync(path.join(SITE, f), 'utf8'), w, { filename: f });
+  const there = (f) => (f in made ? made[f] !== null : fs.existsSync(path.join(SITE, f)));
+  head.appendChild = (s) => { if (!s || !s.src) return; if (!there(s.src)) { if (s.onerror) s.onerror(); return; } w.ran.push(s.src); w.run(s.src); if (s.onload) s.onload(); };
   return w;
 }
 const HEAD = ['data/files.js', 'common.js', 'map.js', 'plan.js', 'learn/review.js', 'ask.js'].concat(fs.existsSync(path.join(SITE, 'old-links.js')) ? ['old-links.js'] : []);
 // A page as the reader opens it: the scripts of its head, and what Ask.ready loads.
-function open(search, box) { const w = page(search, box); HEAD.forEach(w.run); let on = false; w.Ask.ready(() => { on = true; }); w.on = on; return w; }
+function open(search, box, made) { const w = page(search, box, made); HEAD.forEach(w.run); let on = false; w.Ask.ready(() => { on = true; }); w.on = on; return w; }
 // A page with all data.
 function full(search, box) {
   const w = page(search, box);
   HEAD.forEach(w.run); Object.keys(w.DATA_FILES).forEach((k) => w.DATA_FILES[k].forEach(w.run));
+  if (fs.existsSync(path.join(SITE, 'data/charts/index.js'))) { w.run('data/charts/index.js'); new Set(Object.values(w.CHART_FILES)).forEach(w.run); }
   w.GLOSSARY_ALL = w.GLOSSARY; ['sections.js', 'interview.js'].forEach(w.run);
   return w;
 }
@@ -265,7 +268,7 @@ const refs = [...new Set(named.map(A.moved))], jobs = W.StudyMap.jobs().map((j) 
 
 // ---------------------------------------------------------------- loading
 {
-  const bad = [], known = new Set(['sections.js', 'interview.js'].concat(...Object.keys(W.DATA_FILES).map((k) => W.DATA_FILES[k])));
+  const bad = [], known = new Set(['sections.js', 'interview.js'].concat(...Object.keys(W.DATA_FILES).map((k) => W.DATA_FILES[k]), Object.values(W.CHART_FILES || {})));
   topics.forEach((id) => { const t = A.topic(id); A.files(t.core.concat(t.extra, t.cases)).forEach((f) => { if (!known.has(f) || !fs.existsSync(path.join(SITE, f))) bad.push(id + ' ' + f); }); });
   check('Ask.load asks only for files that exist', !bad.length, some(bad));
   const w = open(''), before = w.ran.length, wrong = [], order = topics.filter((id, i) => i % 5 === 0).reverse();
@@ -295,6 +298,30 @@ const refs = [...new Set(named.map(A.moved))], jobs = W.StudyMap.jobs().map((j) 
   const c = A.topic('dns').cases[0];
   check('and tasks', q(A.href.case({ id: c })).get('id') === c && q(A.href.case({ set: 2, plan: o })).get('kind') === 'tech' && q(A.href.case({ kind: 'fault', n: 5 })).get('n') === '5');
   check('an address of the new pages stays as it is', A.old('learn.html?topic=dns') === 'learn.html?topic=dns' && A.old('https://example.com/a') === 'https://example.com/a');
+}
+
+// ---------------------------------------------------------------- charts, with made-up ones
+{
+  const svg = '<svg id="c1" role="graphics-document document" viewBox="0 0 10 10"><text>A</text></svg>', INDEX = 'data/charts/index.js', FILE = 'data/charts/made.js';
+  const made = { [INDEX]: 'window.CHART_FILES = { "network#dns": "' + FILE + '", "network#an-old-one": "' + FILE + '" };', [FILE]: 'window.CHARTS = ' + JSON.stringify({ 'network#dns': { title: 'Names & addresses', alt: 'A name becomes an "address"', svg }, 'network#an-old-one': { title: 'Old', alt: '', svg } }) + ';' };
+  const w = open('', {}, made), a = w.Ask, note = () => w.ran.filter((f) => /charts/.test(f)).join();
+  check('a page loads the index of the charts, and no chart', w.on && note() === INDEX && a.q('network#dns', null).chart === '', note());
+  a.load(['network#ip'], () => {});
+  check('Ask.load leaves out the charts of other questions', note() === INDEX, note());
+  let shown = ''; a.load(['network#dns', 'network#ip'], () => { shown = a.q('network#dns', null).chart; });
+  check('and loads the file of a question that has one', note() === INDEX + ',' + FILE, note());
+  check('the chart is a figure with its title and its words', shown === '<figure class="chart"><figcaption>Names &amp; addresses</figcaption><svg role="img" aria-label="A name becomes an &quot;address&quot;" id="c1" viewBox="0 0 10 10"><text>A</text></svg></figure>' && !broken(shown), shown);
+  check('a question without a chart has none, and the answer stays as it was', a.q('network#ip', null).chart === '' && a.q('network#dns', null).deep === A.q('network#dns', null).deep);
+  w.MOVED = { parts: Object.assign({}, (w.MOVED || {}).parts, { 'network#was-dns': 'network#dns', 'network#an-old-one': 'network#ip' }), topics: (w.MOVED || {}).topics || {} };
+  check('a merged question leads to the chart of the one that is left', a.q('network#was-dns', null).chart === shown && a.q('network#ip', null).chart === '<figure class="chart"><figcaption>Old</figcaption>' + svg + '</figure>', a.q('network#ip', null).chart);
+  const none = open('', {}, { [INDEX]: null });
+  check('without the index a page works as before', none.on && !none.CHART_FILES && none.Ask.q('network#dns', null).chart === '');
+  // The real charts, when they are there.
+  if (fs.existsSync(path.join(SITE, INDEX))) {
+    const bad = [], C = W.CHART_FILES || {};
+    Object.keys(C).forEach((k) => { if (!A.topicOf(k) || A.case(k)) bad.push(k + ' is no question'); else if (!fs.existsSync(path.join(SITE, C[k]))) bad.push(C[k] + ' is missing'); else { const h = A.q(k, null).chart; if (!/^<figure class="chart"><figcaption>[^<]+<\/figcaption><svg\b[\s\S]*<\/svg><\/figure>$/.test(h) || broken(h)) bad.push(k); } });
+    check('every chart belongs to a question, and is whole', Object.keys(C).length > 0 && !bad.length, some(bad));
+  }
 }
 
 // ---------------------------------------------------------------- names from an address that nobody knows

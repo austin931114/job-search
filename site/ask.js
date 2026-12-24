@@ -7,11 +7,12 @@
 // A ref names one question, as in read and deeper of data/subjects.js: "network#dns", "network#p-partial" or "dai-sql".
 // A task (a fault to find, a talk with a customer) has a ref too, as in cases of data/subjects.js: "network#nsc-17".
 // data/moved.js, when it is there, says where a merged question or topic went (window.MOVED). Every function follows it.
+// data/charts/, when it is there, has charts for questions: index.js names the file of each one (window.CHART_FILES).
 //
 // In a page, after common.js, map.js, plan.js and learn/review.js:
 //   Ask.ready(function (R) { Ask.load(refs, function () { box.innerHTML = Ask.q(refs[0]).short; Ask.fix(box); }); });
-// title, ask, also, topicName, freqText and trapName are plain text: escape them. short, points, trap, next, deep, media and
-// sources are HTML.
+// title, ask, also, topicName, freqText and trapName are plain text: escape them. short, points, trap, next, chart, deep, media
+// and sources are HTML.
 (function () {
   'use strict';
   function P() { return window.Prep; }
@@ -92,13 +93,13 @@
 
   // ------------------------------------------------------------ loading
   // The files that these questions need: those of their topics (data/picks.js), in the order of data/files.js, then the terms,
-  // the diagrams and the videos, and the scripts that draw the answers.
+  // the diagrams and the videos, the charts of these questions, and the scripts that draw the answers.
   function files(refs) {
-    var F = window.DATA_FILES || {}, at = {}, n = 0, want = {};
-    Object.keys(F).forEach(function (k) { F[k].forEach(function (f) { at[f] = n++; }); });
+    var F = window.DATA_FILES || {}, nr = {}, n = 0, want = {};
+    Object.keys(F).forEach(function (k) { F[k].forEach(function (f) { nr[f] = n++; }); });
     uniq([].concat(refs || []).map(topicOf)).filter(Boolean).forEach(function (id) { split(M().picks(id).files).forEach(function (f) { want['data/' + f + '.js'] = true; }); });
-    var texts = Object.keys(want).sort(function (a, b) { return at[a] - at[b]; });
-    return texts.concat(P().kinds(['terms', 'diagrams', 'media']), window.Sections ? [] : ['sections.js'], window.InterviewGuide ? [] : ['interview.js']);
+    var texts = Object.keys(want).sort(function (a, b) { return nr[a] - nr[b]; });
+    return texts.concat(P().kinds(['terms', 'diagrams', 'media']), uniq([].concat(refs || []).map(function (r) { return at(window.CHART_FILES, chartKey(r)); }).filter(Boolean)), window.Sections ? [] : ['sections.js'], window.InterviewGuide ? [] : ['interview.js']);
   }
   // load(refs, cb), for questions and tasks: one load at a time, so that no file runs twice. fetchFiles skips the files that
   // are there already.
@@ -111,12 +112,24 @@
     busy = true;
     P().fetchFiles(x[0], function () { window.GLOSSARY_ALL = window.GLOSSARY || []; busy = false; if (x[1]) x[1](); if (!busy) nextLoad(); });
   }
+  // Runs a file that may be missing. Without it the page goes on, and shows no note as fetchFiles does.
+  function maybe(f, cb) {
+    var s = document.createElement('script'), now = true, over = false;
+    s.src = f;
+    s.onload = s.onerror = function () { over = true; if (!now) cb(); };
+    try { document.head.appendChild(s); } catch (e) { over = true; }
+    now = false;
+    if (over) cb();
+  }
   // ready(fn, opts): Prep.ready with what every page of the engine needs: the map, the plan, asked.js, the employer card of the
-  // plan in the address, and the answer log of all devices. It starts the clock of that plan. opts: need, more and gloss as in
-  // Prep.ready.
+  // plan in the address, the index of the charts, and the answer log of all devices. It starts the clock of that plan. opts: need,
+  // more and gloss as in Prep.ready.
   function ready(fn, opts) {
+    var left = 2, all;
+    function go(R) { all = R || all; if (!--left) fn(all); }
     opts = opts || {};
-    P().ready(function (R) { P().answers(function (log) { var o = SP().here(); if (o) SP().startClock(o); useLog(log); fn(R); }); }, {
+    maybe('data/charts/index.js', function () { go(); });
+    P().ready(function (R) { P().answers(function (log) { var o = SP().here(); if (o) SP().startClock(o); useLog(log); go(R); }); }, {
       need: uniq(['map', 'plan'].concat(opts.need || [])), gloss: opts.gloss,
       more: function (R) { return uniq(['data/asked.js'].concat(SP().cardFiles(SP().here()), opts.more ? opts.more(R) || [] : [])); }
     });
@@ -263,6 +276,21 @@
     o.next = o.next.map(function (x) { return { q: x.q, a: links(clean(x.a)) }; });
     return o;
   }
+  // The key of a question's chart. A chart that was made for a merged question belongs to the one that is left, unless that one has its own.
+  var KEYS = { f: null, m: null, of: null };
+  function chartKey(ref) {
+    var F = window.CHART_FILES, mv = window.MOVED;
+    if (KEYS.f !== F || KEYS.m !== mv || !KEYS.of) { KEYS = { f: F, m: mv, of: table() }; Object.keys(F || {}).forEach(function (k) { var to = moved(k); if (to === k || !KEYS.of[to]) KEYS.of[to] = k; }); }
+    return KEYS.of[moved(ref)] || '';
+  }
+  // The chart as HTML, or ''. alt becomes the name of the drawing for a screen reader, when the drawing has none.
+  function chartOf(ref) {
+    var c = at(window.CHARTS, chartKey(ref));
+    if (!c || !c.svg) return '';
+    return '<figure class="chart">' + (c.title ? '<figcaption>' + P().esc(c.title) + '</figcaption>' : '') + c.svg.replace(/<svg\b([^>]*)>/, function (all, a) {
+      return !c.alt || /\saria-label(ledby)?=/.test(a) ? all : '<svg role="img" aria-label="' + P().esc(c.alt) + '"' + a.replace(/\s(role|aria-roledescription)=("[^"]*"|'[^']*')/g, '') + '>';
+    }) + '</figure>';
+  }
   // q(ref, o): one question. o: the plan to count in ({ job, card or mix, kind }); without it, the plan in the address, or all
   // reports. The answer (short to sources) is drawn when it is first read, so a list of questions costs nothing. loaded says
   // whether its files are there.
@@ -277,6 +305,7 @@
     get('freqText', function () { return FREQ[out.freq]; });
     get('loaded', function () { return !!part(ref); });
     get('ask', function () { return a.ask || ownAsk(ref) || out.title; });
+    get('chart', function () { return chartOf(ref); });
     Object.keys(EMPTY).forEach(function (k) { get(k, function () { x = x || draw(ref); return (x && x[k]) || EMPTY[k]; }); });
     return out;
   }

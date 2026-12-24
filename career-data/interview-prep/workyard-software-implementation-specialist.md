@@ -18,7 +18,7 @@
 - The job in one line: you onboard new customers, and you are the main contact for every question that the automated support tools could not answer. You also keep the help content good, pass faults on to engineering, and bring feedback to the product team ([1]).
 - What you would set up: crews, jobs, cost codes (labels for the kind of work an hour belongs to), geofences (a virtual border around a job site) and pay rules, then the connection to payroll and accounting ([6] [7]).
 - What they may ask for first: numbers. The posting's first requirement is 5+ years of implementation for a SaaS product ([1]), so expect to be asked how many customers at once, how many weeks to go-live, and what "live" meant [inferred].
-- The exercise to practice: sort one week of hours into regular, overtime and double time by hand, then explain to a payroll admin why two systems show different pay. The practice part of this card has a worked week.
+- The exercise to practice: sort one week of hours into regular, overtime and double time by hand, then explain to a payroll admin why two systems show different pay. In California, a 13-hour day is 8 regular hours, 4 hours at one and a half times the pay and 1 hour at double ([16]).
 - Words to know: cost code, pay code (the label payroll uses for a kind of pay), geofence, prevailing wage (the minimum the government sets for each kind of work on public jobs), certified payroll (the signed weekly report that proves it was paid).
 - Pay and place: $70,000 to $80,000 base plus benefits and equity, fully remote in the US, on Central time business hours (as of 2026-12-23; [1]).
 
@@ -165,7 +165,7 @@ Study sheet for the job family: [Implementation, technical account and customer 
 - Can skip: none. No source shows a round that leaves any of these out.
 
 Missing from the site:
-- Payroll for field crews: overtime by the day and by the week, double time, meal breaks, pay codes, prevailing wage and certified payroll, and hours sent to QuickBooks or ADP. The site has one paragraph on prevailing wages; this card adds one worked week.
+- Payroll for field crews: overtime by the day and by the week, double time, meal breaks, pay codes, prevailing wage and certified payroll, and hours sent to QuickBooks or ADP. The site has one paragraph on prevailing wages; the full card works through one week of pay rules.
 - Location on a phone: geofences, the permissions an app needs, gaps in the track, and battery use. The site's subject on mobile apps covers networks, versions, links and push messages.
 
 ## Gaps and how to answer them (Less important)

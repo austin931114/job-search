@@ -27,6 +27,7 @@ window.CARDS = [
   {"id":"chainguard-technical-support-engineer","employer":"Chainguard","title":"Technical Support Engineer, AMER - East","job":"support","tracker":36,"score":"3.9","status":"Applied"},
   {"id":"chooch-forward-deployed-engineer","employer":"Chooch","title":"Forward Deployed Engineer - Inventory Control Tower","job":"fde","tracker":146,"score":"3.5","status":"Applied"},
   {"id":"circleci-support-engineer","employer":"CircleCI","title":"Support Engineer","job":"support","tracker":22,"score":"4.2","status":"Applied"},
+  {"id":"clipboard-sales-operations-analyst","employer":"Clipboard","title":"Sales Operations Analyst","job":"bizops","tracker":58,"score":"4.0","status":"Assessment"},
   {"id":"coinbase-custody-product-operations-specialist","employer":"Coinbase","title":"Specialist, Custody Product Operations","job":"pm","tracker":138,"score":"3.4","status":"Applied"},
   {"id":"coinbase-data-analytics-engineer","employer":"Coinbase","title":"Data Analytics Engineer","job":"analytics-eng","tracker":51,"score":"4.0","status":"Applied"},
   {"id":"comcast-freewheel-data-engineer-2","employer":"Comcast (FreeWheel)","title":"Data Engineer 2, Reston, VA","job":"data-eng","tracker":5,"score":"4.0","status":"Applied"},
@@ -122,6 +123,7 @@ window.CARDS = [
   {"id":"vultr-forward-deployed-engineer","employer":"Vultr","title":"Forward Deployed Engineer","job":"support","tracker":100,"score":"3.5","status":"Applied"},
   {"id":"vultr-technical-program-manager-dc-architecture","employer":"Vultr","title":"Technical Program Manager, Data Center Architecture","job":"pm","tracker":26,"score":"3.5","status":"Applied"},
   {"id":"woolpert-business-intelligence-developer","employer":"Woolpert","title":"Business Intelligence Developer","job":"analytics-eng","tracker":66,"score":"3.6","status":"Applied"},
+  {"id":"workyard-software-implementation-specialist","employer":"Workyard","title":"Software Implementation Specialist (United States)","job":"implementation","tracker":207,"score":"3.0","status":"Applied"},
   {"id":"yipitdata-solutions-engineering-analyst","employer":"YipitData","title":"Solutions Engineering Analyst","job":"solutions","tracker":60,"score":"4.4","status":"Applied"},
   {"id":"yugabyte-technical-support-engineer","employer":"Yugabyte","title":"Technical Support Engineer","job":"support","tracker":7,"score":"4.3","status":"Applied"},
   {"id":"zero-networks-customer-success-engineer","employer":"Zero Networks","title":"Customer Success Engineer","job":"support","tracker":198,"score":"3.6","status":"Applied"}
