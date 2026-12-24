@@ -177,6 +177,14 @@ window.CARD["rainfocus-client-care-analyst"] = {
    "why": "the likely \"Salesforce or Marketo sync stopped creating leads\" question; how Marketo and Eloqua sync with Salesforce and why a sync stops silently."
   },
   {
+   "tier": "more",
+   "ids": [
+    "worktools",
+    "crm-data"
+   ],
+   "why": "CRM software such as Salesforce is named in the posting."
+  },
+  {
    "tier": "less",
    "ids": [
     "http",
@@ -184,8 +192,6 @@ window.CARD["rainfocus-client-care-analyst"] = {
     "signin",
     "explain",
     "ai-tools",
-    "worktools",
-    "crm-data",
     "hire-intro",
     "hire-leaving"
    ],
@@ -199,19 +205,24 @@ window.CARD["rainfocus-client-care-analyst"] = {
    "why": "it does not name RainFocus, but it explains how SaaS vendors charge and keep customers (seats, usage, net revenue retention) and why a questioned AI outcome becomes a billing ticket (added to the site 2026-12-23)."
   },
   {
+   "tier": "less",
+   "ids": [
+    "ind-voice"
+   ],
+   "why": "only its numbers: average handle time, one of the measures in the posting, and first contact resolution."
+  },
+  {
    "tier": "skip",
    "ids": [
-    "code-puzzle",
-    "patterns",
-    "browser"
+    "code-puzzle"
    ],
-   "why": ") stays More important."
+   "why": ". Evidence: no Client Success department report (Solutions Consultant 2024 and 2026, Project Manager 2024 and 2025, Implementation Analyst 2019) describes a coding test; where they describe a skills test, it was a work product or an assignment presented to a director; the coding tasks reported at RainFocus are for developer roles: a UI Developer built a responsive layout from a Figma file (as of 2026-09-06), and search summaries mention others [candidate reports only]. Practical troubleshooting stays More important."
   }
  ],
  "missing": [
-  "Event technology: how meetings, the mobile app and hybrid streaming work; Employer market: RainFocus only names them.",
-  "Running a 24/7 support desk: a severity matrix, SLA clocks, Salesforce Service Cloud cases, knowledge-centered service, average handle time, shift handover. `reply` and `incident` cover replies and severity, and `writing` covers knowledge-centered service; no subject covers Service Cloud or handle time.",
-  "Marketing automation and CRM integrations: how event registrations reach Salesforce campaigns and the marketing tools. The Marketo and Eloqua syncs with Salesforce are in Integration platforms: iPaaS, managed ELT and system flows."
+  "Event technology: how meetings, the mobile app and hybrid streaming work.",
+  "Running a 24/7 support desk: Salesforce Service Cloud cases, and when an SLA clock starts, pauses and stops. The site covers replies, handover, severity, SLA targets, handle time and knowledge-centered service.",
+  "Marketing automation and CRM integrations: how event registrations reach Salesforce campaigns. The site covers the Marketo and Eloqua syncs with Salesforce."
  ],
  "market": "market-rainfocus"
 };

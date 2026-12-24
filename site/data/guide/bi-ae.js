@@ -439,7 +439,7 @@ window.GUIDE = (window.GUIDE || []).concat([
               "Got the job (a consulting assignment)"
             ],
             [
-              "Data engineer, 2023",
+              "Data engineer, 2023 (a personal blog, not linked because its address names a private person)",
               "Passed take-homes but froze in live rounds. Practiced explaining out loud, and writing answers from scratch",
               "Not stated"
             ]
@@ -506,11 +506,6 @@ window.GUIDE = (window.GUIDE || []).concat([
         "url": "https://read.futureproofds.com/p/how-ai-is-changing-data-science-interviews",
         "title": "How AI is changing data science interviews",
         "why": "One person's blog"
-      },
-      {
-        "url": "https://ameena5432.substack.com/p/what-the-current-job-market-taught",
-        "title": "What the current job market taught me",
-        "why": "One person's blog, 2023"
       },
       {
         "url": "https://atoz.amazon/en-us/jobs/hiring-process/interview-prep/business-intelligence-engineer",

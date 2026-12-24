@@ -17,7 +17,8 @@ window.CARD["machinify-migration-discovery-analyst"] = {
  "first": [
   "recruiter",
   "discovery",
-  "writing"
+  "writing",
+  "legacy-move"
  ],
  "short": [
   "First, settle the location in the recruiter call (see above). Everything else depends on it.",
@@ -265,6 +266,6 @@ window.CARD["machinify-migration-discovery-analyst"] = {
   }
  ],
  "missing": [
-  "Letters and the mail room: print and mail readiness, and how to check letters for accuracy after go-live. Moving data off a legacy system lists letters and templates in the migration inventory but does not teach these checks."
+  "Letters and the mail room: print and mail readiness, and how to check letters for accuracy after go-live. The site lists letters and templates in the migration inventory, without these checks."
  ]
 };

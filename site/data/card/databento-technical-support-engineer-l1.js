@@ -17,14 +17,14 @@ window.CARD["databento-technical-support-engineer-l1"] = {
  "first": [
   "method",
   "api-fault",
-  "api"
+  "ind-market"
  ],
  "short": [
   "The best source is Databento's own applicant FAQ (first published 2023-10-01, last changed 2026-06-05): a human reads every application; 3 to 4 rounds of 30 to 60 minutes on Zoom or Google Meet, including a behavioral interview of about an hour; take-homes dropped for most roles; 2 references, usually former managers; about 3 to 4 weeks in all. Still ask whether this role follows it (question 5). The evidence on content is thin: 0 candidate reports from 2025 or 2026 and 0 for any support role. How sure: Medium to high on the number and length of rounds, Low on what each round asks.",
   "Corrected on 2026-12-23 (review): the card treated the FAQ as a 2023 source. Its page data gives a last change on 2026-06-05, and its text says take-homes were dropped \"in the era of AI\", so it describes the current process.",
   "What Databento says it weighs : quality of work over titles, hands-on practice over theory, staying in jobs, attention to detail (errors in public work are costly, and resume consistency can matter), and concise, honest remote communication, judged apart from English fluency. Keep every answer short, exact and consistent with your resume dates.",
   "The case to practice [inferred from JD]: a customer's API problem, troubleshot out loud: an API key rejected, a symbol that returns no data, a request over a size or rate limit, an unexpected record or schema, a bill higher than expected. Then write the escalation (what you saw, the steps to reproduce, the logs) and a two-line fix to the docs.",
-  "Learn market data basics and Databento's schemas (MBO, MBP-1, MBP-10, TBBO, BBO, OHLCV, trades), symbology and the DBN format before the first call; the docs FAQ lists what customers ask. The site now covers the market basics, the schemas and symbology in Employer market: Databento; the DBN format is still missing (see Missing from the site).",
+  "Learn market data basics and Databento's schemas (MBO, MBP-1, MBP-10, TBBO, BBO, OHLCV, trades), symbology and the DBN format before the first call; the docs FAQ lists what customers ask. The site covers the schemas, timestamps, prices and symbology in Order books and market data, and the company in Employer market: Databento; the DBN format is still missing (see Missing from the site).",
   "Biggest gap: no Databento API or trading experience, which the posting strongly prefers. Honest answer: \"I haven't used Databento's API or worked in trading. I built an AI agent on real-time crypto market data APIs, with an MCP server and RAG, so live feeds and rate limits are familiar.\" Then say what you learned from the docs.",
   "Why us: a $100 million Series C at a $1.1 billion valuation (2026-11-12) with just under 40 employees; revenue more than doubled since the Series B; enterprise contracts with five of the six largest frontier AI labs. L1 is the first point of contact for all of those customers."
  ],
@@ -104,6 +104,13 @@ window.CARD["databento-technical-support-engineer-l1"] = {
     "api"
    ],
    "why": "API usage is the first named issue, and the docs cover rate and size limits."
+  },
+  {
+   "tier": "more",
+   "ids": [
+    "ind-market"
+   ],
+   "why": "the product's own questions: which schema to use, live against historical access, timestamps and prices, and why a symbol returns nothing."
   },
   {
    "tier": "more",
@@ -292,7 +299,7 @@ window.CARD["databento-technical-support-engineer-l1"] = {
    "ids": [
     "ind-how"
    ],
-   "why": "the posting prefers familiarity with trading and market data; no industry subject covers market data, but Employer market: Databento does, so use its one-minute shape with those facts and the ones under Company facts; no reports either way."
+   "why": "the posting prefers familiarity with trading and market data; use its one-minute shape with the facts from Employer market: Databento, Order books and market data, and Company facts; no reports either way."
   },
   {
    "tier": "less",
@@ -366,10 +373,10 @@ window.CARD["databento-technical-support-engineer-l1"] = {
   }
  ],
  "missing": [
-  "Reading binary data: Databento's DBN format, hex dumps with xxd, and byte order. No match for xxd, endian or hex dump.",
-  "gdb, perf and eBPF, named in the tools list: `linux-inside` covers strace and /proc; eBPF appears only in one line of a what-changed note, and gdb and perf commands appear nowhere.",
-  "Developer community and DevRel work: answering in Slack and Reddit communities, and writing tutorials and blog posts for developers. No match for DevRel, developer advocate or Discord; `writing` covers help articles, runbooks and READMEs.",
-  "Sentry and Loki, named as a plus: `monitoring` covers Prometheus and Grafana; Sentry has no match, and Loki appears only in a what-changed note about Promtail."
+  "Reading binary data: Databento's DBN format, hex dumps with xxd, and byte order.",
+  "gdb, perf and eBPF, named in the tools list. The site covers strace and /proc.",
+  "Developer community and DevRel work: answering in Slack and Reddit communities, and writing tutorials and blog posts for developers. The site covers help articles, runbooks and READMEs.",
+  "Sentry, and searching logs in Loki, named as a plus. The site teaches Prometheus and Grafana, names Sentry once, and says only how logs reach Loki."
  ],
  "market": "market-databento"
 };

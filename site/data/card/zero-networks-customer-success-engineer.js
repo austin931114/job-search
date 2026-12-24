@@ -204,9 +204,9 @@ window.CARD["zero-networks-customer-success-engineer"] = {
   }
  ],
  "missing": [
-  "Microsegmentation and zero trust: east-west traffic, lateral movement, allow lists, and SSH and PsExec among the admin protocols. `windows` covers learning then enforcement and the Windows admin protocols (RDP, SMB, WinRM, WMI, RPC).",
+  "Microsegmentation and zero trust: east-west traffic, lateral movement, allow lists, and SSH and PsExec among the admin protocols. The site covers learning then enforcement, and the Windows admin protocols (RDP, SMB, WinRM, WMI, RPC).",
   "Active Directory for segmentation: the traffic to and from domain controllers that segmentation rules must allow.",
-  "PowerShell for admins: modules.",
-  "OT segmentation, and customer success for a security rollout: milestones, break-glass plans, change windows, progress reports. Change windows are now in `it-desk` (\"Tickets, priorities and changes\"), but for IT desk changes, not a rollout."
+  "PowerShell modules for admins.",
+  "OT segmentation, and customer success for a security rollout: milestones, break-glass plans, change windows and progress reports. The site covers change windows only for an IT desk."
  ]
 };

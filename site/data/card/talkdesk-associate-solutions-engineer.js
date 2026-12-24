@@ -17,7 +17,7 @@ window.CARD["talkdesk-associate-solutions-engineer"] = {
  "first": [
   "demo",
   "discovery",
-  "rounds-solutions"
+  "ind-voice"
  ],
  "short": [
   "What decides it: the Challenge/Panel. 2026 reports say candidates set up a Talkdesk instance and present it against a made-up client's pain points to a panel, sometimes followed by a sales director; another report describes a 90-minute case with a full presentation plus a custom demo (as of 2025 to 2026) [candidate reports only].",
@@ -108,6 +108,13 @@ window.CARD["talkdesk-associate-solutions-engineer"] = {
   {
    "tier": "more",
    "ids": [
+    "ind-voice"
+   ],
+   "why": "the words every demo uses (IVR, routing, handle time, first contact resolution), Talkdesk's products in a few lines, and how its main competitors describe themselves."
+  },
+  {
+   "tier": "more",
+   "ids": [
     "rounds-solutions"
    ],
    "why": "the loop, including its junior SE part."
@@ -165,17 +172,23 @@ window.CARD["talkdesk-associate-solutions-engineer"] = {
    "why": "only OTE is posted, not the base."
   },
   {
+   "tier": "more",
+   "ids": [
+    "crm-data",
+    "design-connect",
+    "writing"
+   ],
+   "why": "CRM systems, integrations, and follow-up and technical documents are named in the posting."
+  },
+  {
    "tier": "less",
    "ids": [
     "aieval",
     "rag",
-    "crm-data",
-    "design-connect",
     "api",
-    "pilot",
-    "writing"
+    "pilot"
    ],
-   "why": "."
+   "why": "; no reports either way."
   },
   {
    "tier": "less",
@@ -211,9 +224,7 @@ window.CARD["talkdesk-associate-solutions-engineer"] = {
   }
  ],
  "missing": [
-  "Contact center basics: phone menus (IVR), queues and routing, workforce engagement, quality management, average handle time and first contact resolution. Every demo uses these words. Only CSAT is defined (`onboarding`, `roleplay`).",
-  "Talkdesk's product map: CXA, Autopilot, Copilot, Agent Builder, Automation Flows, Navigator, Voyager, Data Cloud, AI Gateway and Insights.",
-  "How Genesys, NICE, Five9 and Amazon Connect compete: the posting names them and the panel raises competitors.",
-  "OTE for an associate SE: the site defines OTE and the usual base and variable splits, but not how an associate's variable pay and team quota are set. Where the site differs: the site's \"Challenge/Panel\" practice item knows only the name; 2025 and 2026 reports say it is a demo on a Talkdesk instance for a made-up client."
+  "Talkdesk's Agent Builder and AI Gateway in depth. The site covers the rest of the product map in a few lines, and how the main competitors describe themselves.",
+  "Pay for an associate solutions engineer: how the variable part and the team quota are set. The site defines OTE and the usual splits."
  ]
 };

@@ -16,8 +16,9 @@ window.CARD["confiant-support-engineer"] = {
  "risk": "ad operations or ad tech experience is required and missing from your CV: learn how a header-bidding auction and a forced redirect work, practice one HAR walkthrough in Chrome DevTools, and say plainly that ad tech is new to you.",
  "first": [
   "adtech",
-  "ind-ad",
-  "browser"
+  "browser",
+  "proxy-debug",
+  "ind-ad"
  ],
  "short": [
   "The evidence is thin. Confiant publishes no interview process and no list of values. The only three reports are Glassdoor snippets for engineering roles, all negative in tone, none for support, and none of the three got an offer. A second search in English and Mandarin found nothing more. Every step and question below is [inferred from JD].",
@@ -113,6 +114,13 @@ window.CARD["confiant-support-engineer"] = {
     "proxy-debug"
    ],
    "why": "reading ad tags and iframes in DevTools, and in-app SDK ad debugging with Charles, a nice to have in the posting."
+  },
+  {
+   "tier": "more",
+   "ids": [
+    "ind-ctv"
+   ],
+   "why": "the posting asks for VAST and video ad debugging: read a VAST response, its wrappers and its events in order."
   },
   {
    "tier": "more",
@@ -242,9 +250,9 @@ window.CARD["confiant-support-engineer"] = {
   }
  ],
  "missing": [
-  "Malvertising and ad security, narrowed on 2026-12-23: `ind-ad` now gives Confiant's malvertising rate for 2025, the sessions that forced redirects hijacked that year, and one practice answer on handling a forced redirect. Still missing: how forced redirects, scareware, scam and prohibited creatives and cloaking work, and reproducing a report across device, browser, location and network: no subject teaches it; no match for cloaking or scareware (`websec` covers attacks on web apps).",
-  "Tracing a redirect chain through ad tags and creative JavaScript to the creative, narrowed on 2026-12-23: Proxy and SDK debugging on web and mobile (`proxy-debug`) now covers iframes and their frame context in DevTools, reading an ad tag in Elements, DOM change breakpoints and the Network Initiator column, and `ind-ad`'s practice answer names the step, but no subject shows how to follow the chain from the ad markup to the creative.",
-  "Creative review as trust and safety work: blocking rules, false-positive and false-negative disputes with platforms, consistent decisions: no match (`ml` covers precision and recall only as model metrics).",
-  "Buy-side transparency: buyers.json and the DemandChain object that Confiant asks DSPs to adopt: no match for either (`adtech` covers sellers.json only)."
+  "Malvertising and ad security: how forced redirects, scareware, scam and prohibited creatives and cloaking work, and how to reproduce a report across device, browser, location and network.",
+  "Following a redirect chain from the ad markup through creative JavaScript to the creative itself. The site covers the tools for it (iframes, ad tags, DOM breakpoints, the Initiator column), but works no chain to its end.",
+  "Creative review as trust and safety work: blocking rules, disputes with platforms over false positives and false negatives, and consistent decisions.",
+  "Buy-side transparency: buyers.json and the DemandChain object, which Confiant asks DSPs to adopt."
  ]
 };

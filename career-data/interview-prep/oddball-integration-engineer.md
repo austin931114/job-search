@@ -5,7 +5,7 @@
 **Report:** [130](../reports/130-oddball-2026-12-22.md)
 **Tracker:** #130, score 3.7/5, status Applied (as of 2026-12-23)
 **Researched:** 2026-12-23
-**Sources:** 4 Glassdoor reviews (other Oddball roles, read as search summaries: the 2 counted before, now dated where the summaries allow, plus 2 found on 2026-12-23; some may overlap), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts (2 searches on 2026-12-23, none found), 0 other candidate reports, 9 employer pages, 5 news and other (4 candidate reports in all, 1 of them from 2025 or 2026; none for this title)
+**Sources:** 4 Glassdoor reviews (other Oddball roles, read as search summaries: the 2 counted before, now dated where the summaries allow, plus 2 found on 2026-12-23; some may overlap), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts (2 searches on 2026-12-23, none found), 0 other candidate reports, 9 employer pages, 3 news and other (4 candidate reports in all, 1 of them from 2025 or 2026; none for this title)
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech
 **Evidence strength:** Weak: Oddball says its loop has four steps but does not name them; no candidate has reported this title; federal contract records show what the team builds. Glassdoor summaries for other roles now give dated steps (2022, 2023 and 2025-06). Mandarin sources searched 2026-12-23, none found.
 **Process in one line:** four interview steps that Oddball does not name, "measured in weeks, not months", with about 21 days to fill a seat on average (employer); for other Oddball roles, an HR screen, a technical or pair programming round with engineers, and a manager or VP round, over 2 weeks to 2 months [candidate reports only, other roles, 2022 to 2025-06].
@@ -13,15 +13,13 @@
 **Biggest risk:** health care claims data, Java and COBOL are pluses in the posting that your record does not show (report 130), and no candidate has reported an interview for this title.
 
 **The contract behind this job (More important):**
-- Every one of Oddball's 21 open postings carries the same line: "certain roles may also require U.S. citizenship" and the ability to obtain a federal background investigation or a clearance (as of 2026-12-23; [1] [2]).
-- The work is most likely on CMS's Common Working File (CWF), the Medicare Part A and B claims check system: Oddball holds the CWF task orders, and a COBOL and CWF business rules expert role is open on the same team. The posting names no contract, and three other postings for this team speak of working with "the prime", meaning the prime contractor, as a separate party, so this work may sit under another firm's prime contract (as of 2026-12-23; [1] [2] [7] [8]). The federal award record lists no staff rules (as of 2026-11-25; [8]).
-- CMS policy requires background checks for all individuals that system owners identify as having access to CMS information systems, contractors included, at a level set by each position's sensitivity (policy last reviewed 2026-07-02; [9]). By federal rule, positions designated moderate or high risk are public trust positions (as of 2026-12-23; [10]).
-- The HHS personnel security handbook that CMS cites could not be read (as of 2026-12-23; [9]).
-- Ask at the first call which contract this role is on, and what checks come after an offer.
+- The posting says that "certain roles may also require U.S. citizenship" and the ability to obtain a federal background investigation or a clearance. It does not say which roles (as of 2026-12-23; [1]).
+- The work is most likely on CMS's Common Working File (CWF), the Medicare Part A and B claims check system: Oddball holds the CWF task orders, and a COBOL and CWF business rules expert role is open on the same team. The posting names no contract, and three other postings for this team speak of working with "the prime", meaning the prime contractor, as a separate party, so this work may sit under another firm's prime contract (as of 2026-12-23; [1] [2] [7] [8]).
+- Ask at the first call which contract this role is on.
 
 ## The 15-minute version (More important)
 
-- Ask the recruiter which contract this role is on, and what checks come after an offer (see the block above).
+- Ask the recruiter which contract this role is on (see the block above).
 - The work: build REST APIs and data integrations that map and load CMS data files, write tested code, build pipelines on AWS, and troubleshoot data and interoperability issues during testing, to help replace legacy Medicare claims processing (as of 2026-12-23; [1]).
 - Expect four steps within a few weeks (as of 2026-12-23; [3]). Other Oddball roles reported hands-on questions and fault cases (an AWS server, an app in Docker) and, for a software engineer, a skills test (dates not shown; [5]) [candidate reports only, 2 of 4]. Dated reports for other roles: a DevOps loop went from an HR screen to a Zoom interview with developers to the direct manager, over about 2 months, and a 2023 loop had a phone technical screen, pair programming and a final talk with a VP (as of 2023 to 2025-06; [16]) [candidate reports only, 2 of 4].
 - Practice: a small Python job that reads a claims-like file, checks and maps each field, loads it, and reports rejected rows with reasons; then expose the result through a small REST API with tests [inferred from JD].
@@ -45,7 +43,7 @@ Typical: four interview steps, "measured in weeks, not months" (as of 2026-12-23
 ## What each round tests, and how to prepare (More important)
 
 ### Recruiter screen (More important)
-- Not reported for this title. Likely: work authorization; the checks after an offer; remote Agile work; AI tools in your work (as of 2026-12-23; [1]) [inferred from JD].
+- Not reported for this title. Likely: work authorization; remote Agile work; AI tools in your work (as of 2026-12-23; [1]) [inferred from JD].
 - Follow-up depth: not reported.
 - Pay: the form did not ask (report 130). If the recruiter asks, use the standing answer in `private/career-profile/profile-private.md` (the salary script; not in git). The posted range is $100,000 to $130,000 (as of 2026-12-23; [1]).
 
@@ -88,7 +86,7 @@ Typical: four interview steps, "measured in weeks, not months" (as of 2026-12-23
 
 ## Five questions to ask (More important)
 
-1. What checks come after an offer, and how long do they take before the first day? [posting line [1]; CMS policy [9]]
+1. What are the four interview steps, and who runs each one? [Oddball gives the number of steps but not their names [3]]
 2. Which contract is this role on: Oddball's CWF task order, which runs to March 2027 with options to June 2027, or work for the prime contractor that other postings for this team mention? How is the work split, and what comes after March 2027? [award record [8]; other postings [2]]
 3. Which CMS data files will I map first, and in what formats? [posting: data mapping and ingestion of CMS data files [1]]
 4. How do you prove that a new integration gives the same results as the legacy claims checks? [posting: troubleshooting during testing [1]]
@@ -123,8 +121,7 @@ In order of importance:
 - Less important: [From the offer to your first day](../../site/subject.html?id=hire-checks) `hire-checks` and [Work authorization and citizenship](../../site/subject.html?id=hire-auth) `hire-auth`: the background check and Form I-9 after an offer, and the authorization questions every form asks.
 - Can skip: none. No source shows a round that leaves a listed topic out.
 
-Missing from the site:
-- The background check process for federal contractor staff.
+Missing from the site: none.
 
 ## Gaps and how to answer them (Less important)
 
@@ -142,8 +139,9 @@ Missing from the site:
 6. Oddball blog, how its sprints changed with AI agents, https://oddball.io/how-our-sprints-actually-changed-it-wasnt-the-speed/, 2026-06, read 2026-12-23. employer page
 7. USAspending, award 75FCMC22F0006, "Common Working File System Development and Maintenance", https://www.usaspending.gov/award/CONT_AWD_75FCMC22F0006_7530_GS35F666GA_4732, read through the USAspending API 2026-12-23. other (federal record)
 8. USAspending, award 75FCMC27F0005, Common Working File, https://www.usaspending.gov/award/CONT_AWD_75FCMC27F0005_7530_GS35F666GA_4732, signed 2026-11-25, read through the USAspending API 2026-12-23. other (federal record)
-9. CMS, "CMS Information Systems Security and Privacy Policy (IS2P2)", https://security.cms.gov/policy-guidance/cms-information-systems-security-and-privacy-policy-is2p2, last reviewed 2026-07-02, read 2026-12-23. other (federal policy)
-10. Cornell Law School LII, 5 CFR 731.106, designation of public trust positions, https://www.law.cornell.edu/cfr/text/5/731.106, read 2026-12-23. other (federal rule)
+
+Numbers 9 and 10 are not used.
+
 11. Oddball, Falfurrias strategic growth partnership, https://oddball.io/falfurrias-strategic-growth-partnership/, 2025-01-08, read 2026-12-23. employer page
 12. Oddball, Oddball and Wilcore awarded $15M VA.gov chatbot support task on SPRUCE, https://oddball.io/oddball-and-wilcore-awarded-15m-va-gov-chatbot-support-task-on-spruce-idiq/, 2025-04-16, read 2026-12-23. employer page
 13. Oddball, recognized as a Top Workplace for Engineers in 2025, https://oddball.io/oddball-recognized-as-top-workplace-for-engineers-in-2025/, 2025-04-16, read 2026-12-23. employer page

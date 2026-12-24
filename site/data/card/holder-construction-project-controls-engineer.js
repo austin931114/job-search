@@ -83,7 +83,7 @@ window.CARD["holder-construction-project-controls-engineer"] = {
    "ids": [
     "changes"
    ],
-   "why": "the first duty; also covers pay applications, schedule of values and retainage."
+   "why": "the first duty; it covers pay applications, the schedule of values and retainage, how Holder's SCOs and PCCOs map to Procore, and billing for MEP equipment before it is installed (the MEP manifest)."
   },
   {
    "tier": "more",
@@ -219,7 +219,5 @@ window.CARD["holder-construction-project-controls-engineer"] = {
    "why": "the one project controls report describes its technical questions, finding discrepancies in cash flow projections and reasoning to a solution (2024), the other reports describe fit and experience questions, and the posting asks only for \"computer skills\"; none of this is an algorithm puzzle."
   }
  ],
- "missing": [
-  "Holder's change document names SCO and PCCO and how they map to Procore, named in the sister posting (Change orders and cost reports has the Procore change event and the change order request, but not these two names); MEP manifest billing (what the manifest lists, how billing is checked), named in this posting. Now on the site: a worked cash flow discrepancy exercise, the one reported technical question, in Cost forecasting, billing and month-end (the worked example \"one late delivery\")."
- ]
+ "missing": []
 };

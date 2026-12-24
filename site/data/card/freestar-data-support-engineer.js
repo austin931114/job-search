@@ -87,7 +87,8 @@ window.CARD["freestar-data-support-engineer"] = {
   {
    "tier": "more",
    "ids": [
-    "sql"
+    "sql",
+    "sql-more"
    ],
    "why": "window functions, deduplication, join grain and fan-out."
   },
@@ -161,16 +162,23 @@ window.CARD["freestar-data-support-engineer"] = {
   {
    "tier": "more",
    "ids": [
+    "market-freestar"
+   ],
+   "why": "how the revenue share and the month-end money flow work, from partner estimates to the publisher payout; month-end reconciliation is a named duty."
+  },
+  {
+   "tier": "more",
+   "ids": [
     "gcp"
    ],
    "why": "BigQuery and Dataflow are named."
   },
   {
-   "tier": "less",
+   "tier": "more",
    "ids": [
     "dbt"
    ],
-   "why": "named only as nice to have."
+   "why": "dbt-style data modeling is named as a nice-to-have."
   },
   {
    "tier": "less",
@@ -195,19 +203,10 @@ window.CARD["freestar-data-support-engineer"] = {
     "oa-self"
    ],
    "why": "the Culture Index Survey that the application asked about."
-  },
-  {
-   "tier": "less",
-   "ids": [
-    "market-freestar"
-   ],
-   "why": "how the revenue share and the month-end money flow work, from partner estimates to the publisher payout; the posting names month-end reconciliation."
   }
  ],
  "missing": [
-  "Now on the site: the ad revenue chain (header bidding, Prebid, Google Ad Manager and AdX, SSPs and DSPs, key-values and line items) in Ad tech: the auction, the impression and two counts that disagree and Ad tech: fees, privacy signals and the Google case.",
-  "A worked month-end reconciliation with partners, step by step from each partner's estimate to its final invoice and the publisher payout (`reconcile` teaches the method on other data).",
-  "Now on the site: Google Dataflow in Google Cloud for an AWS person."
+  "A worked month-end reconciliation with partners, step by step from each partner's estimate to its final invoice and the publisher payout. The site teaches the method on other data."
  ],
  "market": "market-freestar"
 };

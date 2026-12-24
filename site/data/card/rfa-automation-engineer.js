@@ -17,6 +17,7 @@ window.CARD["rfa-automation-engineer"] = {
  "first": [
   "agents",
   "scripts",
+  "patch",
   "it-desk"
  ],
  "short": [
@@ -85,6 +86,13 @@ window.CARD["rfa-automation-engineer"] = {
     "agents"
    ],
    "why": "AI ticket triage with a person in the loop."
+  },
+  {
+   "tier": "more",
+   "ids": [
+    "mcp-build"
+   ],
+   "why": "the posting names the Model Context Protocol among the AI skills it wants."
   },
   {
    "tier": "more",
@@ -166,6 +174,13 @@ window.CARD["rfa-automation-engineer"] = {
   {
    "tier": "more",
    "ids": [
+    "vuln"
+   ],
+   "why": "reviewing known vulnerabilities and automating the fixes is a named duty: which findings to fix first, and why two scanners disagree."
+  },
+  {
+   "tier": "more",
+   "ids": [
     "windows"
    ],
    "why": "PowerShell is required; remoting, error handling, scripts that are safe to run twice, and logging."
@@ -185,23 +200,29 @@ window.CARD["rfa-automation-engineer"] = {
    "why": "how an MSP for investment firms earns its fee, Regulation S-P, the rivals, and RMM, PSA and IT Glue in plain words."
   },
   {
-   "tier": "less",
+   "tier": "more",
    "ids": [
     "incident",
     "monitoring",
-    "signin",
-    "websec",
-    "aieval",
-    "code-read",
     "git",
     "pipeline",
-    "design-access",
-    "os",
+    "code-read",
     "net-short",
     "dns",
     "linux-short",
     "sql",
-    "excel",
+    "excel"
+   ],
+   "why": "incident response playbooks, RMM monitors, version control and CI/CD for scripts, review of AI-written code, networking and DNS, Linux servers, and data analysis in Excel or SQL are all named in the posting."
+  },
+  {
+   "tier": "less",
+   "ids": [
+    "signin",
+    "websec",
+    "aieval",
+    "design-access",
+    "os",
     "discovery",
     "hire-fit",
     "hire-pay",
@@ -211,8 +232,8 @@ window.CARD["rfa-automation-engineer"] = {
   }
  ],
  "missing": [
-  "MSP basics: how to run many client tenants in practice; Employer market: RFA only defines a tenant.",
-  "Intune scripts and app deployment; the site covers Intune enrollment, compliance policies and Remote Help only.",
+  "How an MSP runs many client tenants in practice. The site only defines a tenant.",
+  "Intune scripts and app deployment. The site covers enrollment, compliance policies and Remote Help.",
   "SOAR playbook design: Microsoft Sentinel playbooks, Tines and Cortex XSOAR; enrich, triage, contain, open a ticket."
  ],
  "market": "market-rfa"

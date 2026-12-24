@@ -84,7 +84,8 @@ window.CARD["amazon-web-services-associate-delivery-consultant-ai-ml"] = {
   {
    "tier": "more",
    "ids": [
-    "stories"
+    "stories",
+    "lp"
    ],
    "why": "one true story per principle, with your own part and a number; every interview scores them."
   },
@@ -140,14 +141,16 @@ window.CARD["amazon-web-services-associate-delivery-consultant-ai-ml"] = {
   {
    "tier": "more",
    "ids": [
-    "lambda"
+    "lambda",
+    "lambda-ship"
    ],
    "why": "named in the posting."
   },
   {
    "tier": "more",
    "ids": [
-    "ml"
+    "ml",
+    "ml-basics"
    ],
    "why": "the AI/ML title and the posting's ML pipelines."
   },
@@ -245,7 +248,8 @@ window.CARD["amazon-web-services-associate-delivery-consultant-ai-ml"] = {
   {
    "tier": "more",
    "ids": [
-    "stream"
+    "stream",
+    "hadoop"
    ],
    "why": "Hadoop is named in the posting, not in your CV; your Spark work is close."
   },
@@ -307,6 +311,6 @@ window.CARD["amazon-web-services-associate-delivery-consultant-ai-ml"] = {
   }
  ],
  "missing": [
-  "AWS Transform, the ProServe Delivery Agent and AI-DLC, which no site text names; learn what each is in one sentence."
+  "AWS Transform, the ProServe Delivery Agent and AI-DLC, which no site text names. Learn what each is in one sentence."
  ]
 };

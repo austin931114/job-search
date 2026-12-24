@@ -179,10 +179,16 @@ window.CARD["sereact-customer-success-manager-north-america"] = {
    "why": "the posting asks you to drive adoption: training shift leads to train each crew, and frontline staff who never asked for the tool."
   },
   {
-   "tier": "less",
+   "tier": "more",
    "ids": [
     "worktools",
-    "crm-data",
+    "crm-data"
+   ],
+   "why": "experience with a CRM is named in the posting."
+  },
+  {
+   "tier": "less",
+   "ids": [
     "ml",
     "method",
     "roleplay",
@@ -206,7 +212,7 @@ window.CARD["sereact-customer-success-manager-north-america"] = {
   }
  ],
  "missing": [
-  "Change management on a warehouse floor: the safety part. Training shift leads and operators is in the subject \"Customer training: run a session, build a program, prove adoption\" (`training`)."
+  "The safety part of change management on a warehouse floor. The site covers training shift leads and operators."
  ],
  "market": "market-sereact"
 };

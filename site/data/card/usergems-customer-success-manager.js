@@ -16,8 +16,9 @@ window.CARD["usergems-customer-success-manager"] = {
  "risk": "a commercial CSM job (renewals, finding upsell and a net retention target from day 60, while an expansion account manager closes the upsells) that requires customer success years and Salesforce, which you do not have.",
  "first": [
   "tam-account",
-  "metrics",
-  "gtm-build"
+  "renewals",
+  "attribution",
+  "metrics"
  ],
  "short": [
   "What decides it: commercial ownership. This CSM owns adoption, retention and renewals for mid-market and enterprise customers, finds upsell and whitespace, and carries a net retention target from day 60 (as of 2026-12-22). An expansion account manager owns the expansion pipeline and closes the upsells (as of 2026-12-23). Talk about renewals as yours and upsell as something you find and hand over.",
@@ -169,6 +170,14 @@ window.CARD["usergems-customer-success-manager"] = {
   {
    "tier": "more",
    "ids": [
+    "crm-data",
+    "pilot"
+   ],
+   "why": "a year of work with Salesforce, and talks about ROI and business value with decision makers, are named in the posting."
+  },
+  {
+   "tier": "more",
+   "ids": [
     "crm-admin"
    ],
    "why": "its renewal opportunities part covers the Salesforce views a CSM works from; Salesforce is required."
@@ -178,9 +187,7 @@ window.CARD["usergems-customer-success-manager"] = {
    "ids": [
     "demo",
     "discovery",
-    "pilot",
     "leader",
-    "crm-data",
     "bizcase",
     "dash",
     "ai-tools",

@@ -190,6 +190,6 @@ window.CARD["ovhcloud-product-enablement-engineer"] = {
   }
  ],
  "missing": [
-  "OVHcloud's own products (bare metal, hosted private cloud on VMware, public cloud). Now on the site, in part: how to answer \"how would you know that the training worked?\" and how to write quiz questions for salespeople, in the topic \"Product enablement engineer\" of Architect, partner, account manager, implementation, integration, delivery and enablement interviews."
+  "OVHcloud's own products: bare metal, hosted private cloud on VMware, and public cloud."
  ]
 };

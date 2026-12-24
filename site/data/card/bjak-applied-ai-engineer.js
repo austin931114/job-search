@@ -81,9 +81,10 @@ window.CARD["bjak-applied-ai-engineer"] = {
   {
    "tier": "more",
    "ids": [
-    "ml"
+    "ml",
+    "ml-basics"
    ],
-   "why": "ML questions came up in three AI test reports and PyTorch in two, one dated November 2025 [candidate reports only]. Its longer text \"PyTorch basics for an LLM application engineer\" covers tensors, the training loop, eval mode and no_grad (site text added 2026-12-23)."
+   "why": "ML questions came up in three AI test reports and PyTorch in two, one dated November 2025 [candidate reports only]. The longer text of the first subject, \"PyTorch basics for an LLM application engineer\", covers tensors, the training loop, eval mode and no_grad (site text added 2026-12-23)."
   },
   {
    "tier": "more",
@@ -109,7 +110,8 @@ window.CARD["bjak-applied-ai-engineer"] = {
   {
    "tier": "more",
    "ids": [
-    "code-data"
+    "code-data",
+    "code-build"
    ],
    "why": "the posting asks for strong practical coding in Python, and the first step may be a practical task."
   },

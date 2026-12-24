@@ -15,6 +15,7 @@ window.CARD["sentilink-fraud-intelligence-analyst-insurance"] = {
  "line": "no published steps; the one FIT report (June 2026) describes long behavioral rounds and a take-home that took the candidate 3 days, about 5 steps in all; other loops ended with founders, such as the CEO and CTO in a May 2026 engineering loop; SentiLink loops average 27 days.",
  "risk": "fraud, identity and insurance are all new to you, in a job judged on fraud calls, and the take-home's content, time limit and AI rule are unknown.",
  "first": [
+  "id-fraud",
   "credit",
   "sql",
   "takehome"
@@ -94,14 +95,23 @@ window.CARD["sentilink-fraud-intelligence-analyst-insurance"] = {
   {
    "tier": "more",
    "ids": [
-    "sql"
+    "sql",
+    "sql-more"
    ],
    "why": "strongly preferred in the posting; live coding in a Model Risk Analyst loop."
   },
   {
    "tier": "more",
    "ids": [
-    "takehome"
+    "code-data"
+   ],
+   "why": "SQL or Python experience is strongly preferred in the posting."
+  },
+  {
+   "tier": "more",
+   "ids": [
+    "takehome",
+    "takehome-data"
    ],
    "why": "it took one FIT candidate 3 days."
   },
@@ -115,14 +125,15 @@ window.CARD["sentilink-fraud-intelligence-analyst-insurance"] = {
   {
    "tier": "more",
    "ids": [
-    "bizcase"
+    "bizcase",
+    "case-worth"
    ],
    "why": "size a pattern and the loss it avoids."
   },
   {
    "tier": "more",
    "ids": [
-    "ml"
+    "ml-basics"
    ],
    "why": "reading a model result is the reported chain."
   },
@@ -172,8 +183,7 @@ window.CARD["sentilink-fraud-intelligence-analyst-insurance"] = {
   {
    "tier": "less",
    "ids": [
-    "code-data",
-    "stats",
+    "stats-basics",
     "quality",
     "advise",
     "writing",

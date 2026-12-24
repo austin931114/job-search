@@ -138,6 +138,13 @@ window.CARD["therapynotes-cloud-systems-engineer"] = {
   {
    "tier": "more",
    "ids": [
+    "otel"
+   ],
+   "why": "Datadog is the monitoring tool the posting names: traces, sampling and Datadog queries by name."
+  },
+  {
+   "tier": "more",
+   "ids": [
     "method",
     "patterns"
    ],
@@ -153,6 +160,13 @@ window.CARD["therapynotes-cloud-systems-engineer"] = {
     "os"
    ],
    "why": "RHEL and Windows Server."
+  },
+  {
+   "tier": "more",
+   "ids": [
+    "windows"
+   ],
+   "why": "Windows Server and PowerShell are in the posting's stack: safe scripts, running them on many servers, and service accounts."
   },
   {
    "tier": "more",
@@ -188,6 +202,13 @@ window.CARD["therapynotes-cloud-systems-engineer"] = {
     "patch"
    ],
    "why": "patching Windows Server and RHEL without an outage, which the posting names."
+  },
+  {
+   "tier": "more",
+   "ids": [
+    "vuln"
+   ],
+   "why": "vulnerability remediation is named in the posting: which findings to fix first, with KEV, EPSS and CVSS."
   },
   {
    "tier": "more",
@@ -228,14 +249,13 @@ window.CARD["therapynotes-cloud-systems-engineer"] = {
     "code-puzzle",
     "langs"
    ],
-   "why": "the developer test had two coding problems; see the C# note below."
+   "why": "the developer test had two coding problems. If the recruiter says the cloud test includes C#, review C# basics first."
   }
  ],
  "missing": [
   "Packer, for building machine images.",
   "Spacelift, and OpenTofu as a daily tool.",
-  "Azure networking specifics: Virtual WAN, Azure Firewall, hub-and-spoke, private DNS zones.",
-  "Azure backup and restore testing for VMs and files (the site's restore-test text covers databases, and the record a restore test leaves for an auditor).",
-  "C# on the site: the topic \"C#, Ruby and the rest\" in `langs` is Less important, and More important when the posting or the employer's own test names C# or.NET; since the 2026-12-23 review it cites the TherapyNotes developer test. (It was Can skip when this card was written.) If the recruiter says the cloud test includes C#, review C# basics, which your CV lists."
+  "Azure networking specifics: Virtual WAN, Azure Firewall, hub-and-spoke and private DNS zones.",
+  "Restore tests for Azure VMs and files. The site's restore-test text covers databases, and the record a restore test leaves for an auditor."
  ]
 };

@@ -17,7 +17,7 @@ window.CARD["circleci-support-engineer"] = {
  "first": [
   "agents",
   "aieval",
-  "rag"
+  "ci"
  ],
  "short": [
   "The evidence is thin. No 2025 or 2026 report exists for any support role, in English or Mandarin. The newest support report is a 2023 Glassdoor snippet with one question; the rest date from about 2019 to 2021 (marked [2021 source] below). CircleCI's only published guide is for engineers, updated 2023 (marked [2023 source]). Read every step below as a best guess.",
@@ -172,6 +172,13 @@ window.CARD["circleci-support-engineer"] = {
     "ci"
    ],
    "why": "CircleCI's own config, orbs, executors, contexts and runners, and an iOS build that fails at signing; iOS code signing is named in the posting."
+  },
+  {
+   "tier": "more",
+   "ids": [
+    "otel"
+   ],
+   "why": "experience with tracing and monitoring tools is a plus in the posting."
   },
   {
    "tier": "more",

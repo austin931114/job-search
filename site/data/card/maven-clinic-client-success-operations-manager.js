@@ -108,6 +108,13 @@ window.CARD["maven-clinic-client-success-operations-manager"] = {
   {
    "tier": "more",
    "ids": [
+    "looker"
+   ],
+   "why": "experience with Looker is named in the posting."
+  },
+  {
+   "tier": "more",
+   "ids": [
     "reconcile",
     "quality"
    ],
@@ -127,6 +134,13 @@ window.CARD["maven-clinic-client-success-operations-manager"] = {
     "writing"
    ],
    "why": "employer communications and webinars."
+  },
+  {
+   "tier": "more",
+   "ids": [
+    "training"
+   ],
+   "why": "monthly webinars and the video library are named duties: planning a remote session, short videos, and proof that people used it."
   },
   {
    "tier": "more",
@@ -173,6 +187,13 @@ window.CARD["maven-clinic-client-success-operations-manager"] = {
    "why": "whitespace across a book of employer clients, a qualified lead for Sales, and buyers in HR, Benefits and Finance; the posting names whitespace and a revenue target."
   },
   {
+   "tier": "more",
+   "ids": [
+    "pm-people"
+   ],
+   "why": "working with several client stakeholders (HR, Benefits, Finance) is named."
+  },
+  {
    "tier": "less",
    "ids": [
     "takehome"
@@ -182,10 +203,9 @@ window.CARD["maven-clinic-client-success-operations-manager"] = {
   {
    "tier": "less",
    "ids": [
-    "excel",
-    "looker"
+    "excel"
    ],
-   "why": "Looker is a helpful skill in the posting."
+   "why": "Google Workspace is named, spreadsheets are not."
   },
   {
    "tier": "less",
@@ -198,7 +218,6 @@ window.CARD["maven-clinic-client-success-operations-manager"] = {
   {
    "tier": "less",
    "ids": [
-    "pm-people",
     "ai-tools",
     "project",
     "questions"

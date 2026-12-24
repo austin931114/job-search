@@ -178,6 +178,13 @@ window.CARD["exiger-technical-account-manager"] = {
   {
    "tier": "more",
    "ids": [
+    "trade-risk"
+   ],
+   "why": "what Exiger's clients screen for: suppliers below the first tier, the forced labor import rules, and how a sanctions match is worked."
+  },
+  {
+   "tier": "more",
+   "ids": [
     "hire-pay"
    ],
    "why": "the phone screen asks for salary expectations."
@@ -197,13 +204,13 @@ window.CARD["exiger-technical-account-manager"] = {
    "why": "a change order with a client, a written change to the agreed scope priced and approved before the work starts; the posting names change orders."
   },
   {
-   "tier": "less",
+   "tier": "more",
    "ids": [
     "warehouse",
     "monitoring",
     "onboarding"
    ],
-   "why": "(QBRs); no reports either way."
+   "why": "Snowflake, watching machine learning models in the cloud, and quarterly business reviews are all named in the posting; no reports either way."
   },
   {
    "tier": "less",
@@ -223,7 +230,6 @@ window.CARD["exiger-technical-account-manager"] = {
   }
  ],
  "missing": [
-  "Suppliers below the first tier and forced labor screening. Clients' data and questions use these words. Now on the site: third-party risk basics and software supply chain lists (SBOM) in Security and identity.",
-  "Credential rotations as a client process."
+  "Credential rotations as a client process: the notice, the days when the old and the new one both work, and the check before the old one is turned off. The site covers rotating a secret on AWS."
  ]
 };

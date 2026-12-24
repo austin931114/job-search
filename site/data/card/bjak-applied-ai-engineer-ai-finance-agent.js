@@ -81,9 +81,10 @@ window.CARD["bjak-applied-ai-engineer-ai-finance-agent"] = {
   {
    "tier": "more",
    "ids": [
-    "ml"
+    "ml",
+    "ml-basics"
    ],
-   "why": "ML questions came up in three AI test reports and PyTorch in two, one dated November 2025 [candidate reports only]. Its longer text \"PyTorch basics for an LLM application engineer\" covers tensors, the training loop, eval mode and no_grad (site text added 2026-12-23)."
+   "why": "ML questions came up in three AI test reports and PyTorch in two, one dated November 2025 [candidate reports only]. The longer text of the first subject, \"PyTorch basics for an LLM application engineer\", covers tensors, the training loop, eval mode and no_grad (site text added 2026-12-23)."
   },
   {
    "tier": "more",
@@ -116,7 +117,8 @@ window.CARD["bjak-applied-ai-engineer-ai-finance-agent"] = {
   {
    "tier": "more",
    "ids": [
-    "code-data"
+    "code-data",
+    "code-build"
    ],
    "why": "the posting asks for Python and backend work, and comfort with messy real-world data."
   },
@@ -137,7 +139,8 @@ window.CARD["bjak-applied-ai-engineer-ai-finance-agent"] = {
   {
    "tier": "more",
    "ids": [
-    "aieval"
+    "aieval",
+    "ai-live"
    ],
    "why": "evaluation and monitoring are named, and they are your main gap."
   },
@@ -276,6 +279,6 @@ window.CARD["bjak-applied-ai-engineer-ai-finance-agent"] = {
   }
  ],
  "missing": [
-  "Insurance renewals and premiums an agent touches (how a renewal works, what moves a premium, and what an agent may tell a customer about either): the posting names renewals; `agents` (its topic \"Design an agent for a claims, support or finance task\") covers a claims agent with policy checks and a person approving every payment, and `ind-fin` covers how an insurer earns and the US rules on insurers' AI, but no subject covers how a policy renewal works or what moves one customer's premium. (Narrowed on 2026-12-23, twice.)"
+  "How an insurance policy renews, what moves one customer's premium, and what an agent may tell a customer about either. The posting names renewals. The site covers a claims agent with policy checks, and how an insurer earns."
  ]
 };

@@ -145,7 +145,7 @@ window.CARD["hilton-associate-global-capital-projects"] = {
    "ids": [
     "pm-capital"
    ],
-   "why": "closeout is named in the posting; who signs what, and work in an occupied building."
+   "why": "closeout, occupancy analysis and move readiness are named in the posting; who signs what, desk ratios, and work in an occupied building."
   },
   {
    "tier": "more",
@@ -232,7 +232,5 @@ window.CARD["hilton-associate-global-capital-projects"] = {
    "why": "no reports either way: no report describes a technical round for this team or any Hilton real estate job, and the posting asks for no coding, so a puzzle is unlikely but not ruled out."
   }
  ],
- "missing": [
-  "office occupancy and utilization analysis (seats, peak and average use, desk ratios), a named duty; move management (move readiness, handoff to Workplace Services), named in the posting; how corporate real estate, workplace services and capital projects teams split the work. Now on the site: closeout and the punch list in The owner's side of capital projects."
- ]
+ "missing": []
 };

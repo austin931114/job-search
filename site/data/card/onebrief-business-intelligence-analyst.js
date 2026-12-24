@@ -81,7 +81,8 @@ window.CARD["onebrief-business-intelligence-analyst"] = {
   {
    "tier": "more",
    "ids": [
-    "sql"
+    "sql",
+    "sql-more"
    ],
    "why": "window functions, CTEs and other people's queries are required."
   },
@@ -95,10 +96,28 @@ window.CARD["onebrief-business-intelligence-analyst"] = {
   {
    "tier": "more",
    "ids": [
+    "ind-fedbuy"
+   ],
+   "why": "ARR is the required gap, and Onebrief is paid through government orders: option periods, obligated against potential value, and why two ARR reports disagree."
+  },
+  {
+   "tier": "more",
+   "ids": [
     "quality",
     "reconcile"
    ],
    "why": "bad data caught early; usage tied to finance reports."
+  },
+  {
+   "tier": "more",
+   "ids": [
+    "dash",
+    "warehouse",
+    "looker",
+    "explain",
+    "writing"
+   ],
+   "why": "dashboards, a cloud database, a BI tool, plain explanations and documentation are all named."
   },
   {
    "tier": "more",
@@ -163,16 +182,11 @@ window.CARD["onebrief-business-intelligence-analyst"] = {
   {
    "tier": "less",
    "ids": [
-    "dash",
-    "looker",
     "powerbi",
     "dbt",
-    "warehouse",
     "db-slow",
     "bizcase",
     "growth-ops",
-    "explain",
-    "writing",
     "takehome",
     "code-puzzle",
     "questions"

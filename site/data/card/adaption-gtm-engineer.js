@@ -266,6 +266,6 @@ window.CARD["adaption-gtm-engineer"] = {
   }
  ],
  "missing": [
-  "A Claude Code skill that gives sellers account research: Building an MCP server now shows how to build the server, and the main text of ai-tools, AI coding agents at work, covers how Claude Code works, how to check its code and the risks of outside MCP servers, but nothing shows how to write a skill; the site has no match for Claude Code skills."
+  "A Claude Code skill that gives sellers account research. The site shows how to build an MCP server and how coding agents work, but not how to write a skill."
  ]
 };

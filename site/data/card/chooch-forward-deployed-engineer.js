@@ -135,6 +135,13 @@ window.CARD["chooch-forward-deployed-engineer"] = {
   {
    "tier": "more",
    "ids": [
+    "frontend"
+   ],
+   "why": "strong React and TypeScript are required, and features go from the API to the React screen."
+  },
+  {
+   "tier": "more",
+   "ids": [
     "worktools"
    ],
    "why": "how to answer about Django and Celery, which you have not used; Django is a must-have."
@@ -281,7 +288,7 @@ window.CARD["chooch-forward-deployed-engineer"] = {
   }
  ],
  "missing": [
-  "Hospital supply chain basics: PAR and min/max levels, the ERP and MMIS as the system of record, and how a replenishment order flows. The customer round will use these; `dc-supply` covers reorder points and freight, `demand` covers forecasts by item and location for replenishment, and `health` covers patient data rules, but none covers hospital supply rooms.",
-  "Computer vision in production: camera feeds, images taken on a schedule, model confidence, and why a camera count can disagree with a manual or ERP count. The product runs on this; no subject covers it."
+  "Hospital supply chain basics: PAR and min/max levels, the ERP and MMIS as the system of record, and how a replenishment order flows. The customer round will use these. The site covers reorder points, forecasts for replenishment and patient data rules, but no hospital supply room.",
+  "Computer vision in production: camera feeds, images taken on a schedule, model confidence, and why a camera count can disagree with a manual or ERP count. The product runs on this."
  ]
 };

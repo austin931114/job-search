@@ -16,8 +16,8 @@ window.CARD["coinbase-custody-product-operations-specialist"] = {
  "risk": "The posting requires working knowledge of institutional custody, which your background lacks, and the work trial will show it; study the Vault and Prime Custody facts on this card and draft one launch readiness plan and one delisting plan before the recruiter call.",
  "first": [
   "takehome",
-  "pm-risk",
-  "plan"
+  "ind-crypto",
+  "pm-risk"
  ],
  "short": [
   "The evidence is thin on content. Coinbase's published steps apply to this role, but no report exists for Custody Product Operations, in English or Mandarin (1point3acres has no operations post among 99 recent Coinbase entries). The nearest are Glassdoor snippets for operations, analyst and strategy roles (three from 2025, one undated), read as search summaries, and two 2021 Blind threads, read in full [candidate reports only]. What each round asks below is [inferred from JD].",
@@ -94,6 +94,13 @@ window.CARD["coinbase-custody-product-operations-specialist"] = {
     "takehome"
    ],
    "why": "the work trial most likely decides this loop [inferred from JD], and reports describe a take-home case, a case with about two hours of set work time, and a data set to turn into recommendations."
+  },
+  {
+   "tier": "more",
+   "ids": [
+    "ind-crypto"
+   ],
+   "why": "the core of the job: who holds the keys, how a withdrawal is approved, Prime Vault against Prime Custody, and how a migration or a delisting is run."
   },
   {
    "tier": "more",
@@ -278,9 +285,5 @@ window.CARD["coinbase-custody-product-operations-specialist"] = {
    "why": "for the same reason. CodeSignal is the coding test the guide names, and only for Product, Engineering and Design roles; this job is in Finance and Accounting. Added on 2026-12-23 (review)."
   }
  ],
- "missing": [
-  "Institutional crypto custody basics, narrowed on 2026-12-23: `ind-fin` now explains how stablecoins and staking earn money (with one line on Coinbase's custody), `ind-sec` explains what a SOC 2 audit proves, and SOX controls, SOC reports and audit data (`audit-controls`) explains what a SOC 1 Type II report on a custodian's controls means. Still missing: qualified custodian, hot and cold wallets, multi-party approval (quorum), and how staking works: `audit-controls` uses \"qualified custodian\" only as a label, there is no match for cold wallet, and \"quorum\" appears only for Kafka.",
-  "Coinbase Prime's products: Vault versus Prime Custody, sweeps before trading, omnibus versus segregated wallets: no match in this sense (\"omnibus\" appears only in GitLab docs links and in texts on the EU's Digital Omnibus, \"sweep\" only in unrelated texts).",
-  "Asset lifecycle operations: token migrations, disablements and delistings with cut-off times and client notices: no match for token migration, and `audit-controls` mentions delistings only to say that each changed procedure keeps its evidence (`pm-risk` covers change control in general)."
- ]
+ "missing": []
 };

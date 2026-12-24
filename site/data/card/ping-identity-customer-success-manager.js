@@ -116,6 +116,15 @@ window.CARD["ping-identity-customer-success-manager"] = {
   {
    "tier": "more",
    "ids": [
+    "metrics",
+    "bizcase",
+    "crm-data"
+   ],
+   "why": "renewals and at-risk accounts, trends in support cases and surveys, and Salesforce or Gainsight are all named in the posting."
+  },
+  {
+   "tier": "more",
+   "ids": [
     "tests"
    ],
    "why": "a reasoning test in 2 of 4 CSM reports."
@@ -175,9 +184,6 @@ window.CARD["ping-identity-customer-success-manager"] = {
   {
    "tier": "less",
    "ids": [
-    "metrics",
-    "bizcase",
-    "crm-data",
     "roleplay",
     "angry",
     "demo",

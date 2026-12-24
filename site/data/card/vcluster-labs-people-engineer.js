@@ -95,6 +95,14 @@ window.CARD["vcluster-labs-people-engineer"] = {
   {
    "tier": "more",
    "ids": [
+    "code-data",
+    "ai-tools"
+   ],
+   "why": "production-quality Python, and building with AI by hand, are named in the posting."
+  },
+  {
+   "tier": "more",
+   "ids": [
     "takehome"
    ],
    "why": "The Challenge; its work task topic lists vCluster's Challenge."
@@ -136,7 +144,7 @@ window.CARD["vcluster-labs-people-engineer"] = {
    "ids": [
     "dash",
     "metrics",
-    "stats"
+    "stats-basics"
    ],
    "why": "weekly dashboards, and a useful forecast versus a misleading one."
   },
@@ -198,20 +206,24 @@ window.CARD["vcluster-labs-people-engineer"] = {
    "why": "the MCP connections to Ashby, Rippling, Carta and Notion that the posting names."
   },
   {
-   "tier": "less",
+   "tier": "more",
    "ids": [
-    "design-blocks",
-    "signin",
-    "langs",
-    "discovery"
+    "design-blocks"
    ],
-   "why": "named in the posting; no reports either way."
+   "why": "webhooks are named in the posting; a webhook that fires twice must not do its work twice. No reports either way."
   },
   {
    "tier": "less",
    "ids": [
-    "ai-tools",
-    "code-data",
+    "signin",
+    "langs",
+    "discovery"
+   ],
+   "why": "no reports either way."
+  },
+  {
+   "tier": "less",
+   "ids": [
     "why",
     "questions",
     "hire-leaving"

@@ -242,10 +242,9 @@ window.CARD["navy-federal-platform-engineer"] = {
   {
    "tier": "less",
    "ids": [
-    "ind-fin",
-    "ind-how"
+    "ind-fin"
    ],
-   "why": "."
+   "why": "how a member-owned credit union earns money, with a sentence for Navy Federal; the facts for \"why us\" and for \"What do you know about our industry?\""
   },
   {
    "tier": "less",
@@ -277,6 +276,6 @@ window.CARD["navy-federal-platform-engineer"] = {
   }
  ],
  "missing": [
-  "the steps of an AKS node image upgrade and node surge settings, because the posting names upgrades, patching and node pools. Now on the site: Azure Pipelines (stages, jobs, agents, service connections), Bicep (no state file, what-if), AKS system and user node pools, AKS version support and its automatic upgrades from June 1, 2027, Azure Monitor with Log Analytics and managed Prometheus and Grafana, and the end of Ingress NGINX patches on AKS, in the topic \"Azure for a DevOps or platform job: AKS, Pipelines and Bicep\" in Azure operations; drains, version skew and PodDisruptionBudgets in the topic \"Drains, upgrades and disruption budgets\" in Kubernetes: how it works."
+  "The steps of an AKS node image upgrade and node surge settings, because the posting names upgrades, patching and node pools."
  ]
 };

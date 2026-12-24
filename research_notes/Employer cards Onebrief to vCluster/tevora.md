@@ -2,7 +2,7 @@
 
 Researched 2026-12-23. Inputs read: `career-data/reports/095-tevora-2026-12-22.md`, `career-data/jds/095-2026-12-22_tevora_project-manager.md`. Posting: https://jobs.lever.co/tevora/da5652da-afe8-4e3e-8a96-690a31dfe134 (Project Manager, Level 1; Project Management Office in the Operations department; hybrid, Irvine, CA or Fairfax, VA; $72,384 to $85,000). Status in the report: Applied 2026-12-22, location Fairfax. The study site (`site/data/`) says nothing about Tevora (grep found no file).
 
-Note on method: Glassdoor list pages block automated fetches, so single reviews were read one by one in a browser without signing in. All 21 Tevora Lever postings were read through Lever's public postings API. The shared web search budget ran out partway through, so 1point3acres (the owner's new Mandarin source rule), Reddit and Blind were not searched, and the federal rule text on CMMC assessor staff could not be read (the eCFR site refused automated access).
+Note on method: Glassdoor list pages block automated fetches, so single reviews were read one by one in a browser without signing in. All 21 Tevora Lever postings were read through Lever's public postings API. The shared web search budget ran out partway through, so 1point3acres (the owner's new Mandarin source rule), Reddit and Blind were not searched.
 
 ## 1. Interview steps in order, number of rounds, time to offer
 
@@ -111,14 +111,14 @@ Tevora is a cybersecurity and compliance consultancy founded in 2003 and based i
 ## 6. Five questions to ask
 
 ### Takeaway
-Ask about engagement load, PMO tools, the CMMC pause, the hybrid schedule, and any screening rules for federal work.
+Ask about engagement load, PMO tools, the CMMC pause, the hybrid schedule, and how the work splits between readiness and assessments.
 
 ### Cited Findings
 - 1. "How many engagements does a Level 1 PM run at once, and in which practices?" Basis: "Oversee and manage multiple projects simultaneously" (as of 2026-12-22; [posting](https://jobs.lever.co/tevora/da5652da-afe8-4e3e-8a96-690a31dfe134)).
 - 2. "Which tools does the PMO use: MS Project, Salesforce, Atlas?" Basis: MS Project in the JD, Salesforce in the Project Coordinator posting, Atlas in 2026 news ([Lever postings API](https://api.lever.co/v0/postings/tevora?mode=json); [Tevora news](https://www.tevora.com/news-events/)).
 - 3. "With CMMC Phase II paused in July, how is the federal practice planning its C3PAO work for 2027?" Basis: [DoD CIO, About CMMC](https://dodcio.defense.gov/CMMC/About/); [C3PAO release](https://www.tevora.com/news-events/tevora-authorized-to-conduct-official-cmmc-audits-for-defense-contractors-with-c3pao-status/).
 - 4. "What does hybrid mean for the Fairfax team: how many days a week in the office?" Basis: hybrid listed with "Work From Home Remote Flexibility" (posting).
-- 5. "Would this role take part in CMMC Level 2 assessments, or only in the readiness work before them?" (wording set in review on 2026-12-23). Basis: the C3PAO status.
+- 5. "Would this role take part in CMMC Level 2 assessments, or only in the readiness work before them?" Basis: the C3PAO release.
 
 ### Inferences
 - None.
@@ -169,11 +169,10 @@ The open questions are the hybrid office schedule, the pay, and the missing coor
 - 3 to 5 years as a project coordinator preferred; MS Project and CAPM not in the CV (as of 2026-12-22; evaluation report)
 
 ### Inferences
-- CMMC assessment work carries federal personnel rules for some C3PAO staff; whether those reach a PM could not be checked.
 - A credit check is likely for PMO staff, judging by the coordinator posting.
 
 ### Gaps
-- The CMMC program rule (32 CFR Part 170) text on C3PAO personnel requirements could not be read; the eCFR site redirected automated access to a block page. (Later read on Cornell's copy: see `tevora-followup.md`, section 4.)
+- None.
 
 ## 9. Coverage
 
@@ -183,7 +182,7 @@ Nine Tevora interview reports were read, but only one is from 2025 or 2026, and 
 ### Cited Findings
 - Candidate reports counted: Glassdoor interview reports 9 (Project Manager 2020; Project Coordinator 2021; Account Manager 2023; Consultant Development Program 2019 interview, 2023 interview, 2024 three times, 2026). From 2025 or 2026: 1 (the November 2026 consultant program report). Glassdoor employee reviews (not interviews): 3 (2021, 2026, 2026). Glassdoor summary pages read: 1 (PM). Blind 0, Reddit 0, Indeed 0, LeetCode Discuss 0. 1point3acres 0: not searched, because the shared web search budget ran out before the owner's Mandarin-source rule arrived; rerun with "Tevora 面经" and "Tevora 面试" if the budget allows. Employer's own interview prep pages: none found.
 - Employer pages used: home, about, careers and news pages; the C3PAO and Fairfax releases; 21 Lever postings. Government: DoD CIO About CMMC page.
-- Where intel is sparse: PM rounds since 2020; whether PMs get a written exercise; PM screening rules for federal work.
+- Where intel is sparse: PM rounds since 2020; whether PMs get a written exercise.
 - Disagreement with the study site: none, because the site says nothing about Tevora, and its project subjects match the JD.
 - Missing site topics: security compliance frameworks for PMs (PCI DSS, SOC 2, ISO 27001, HITRUST, FedRAMP, CMMC and C3PAO, the 2026 pause); the consulting engagement cycle and utilization; MS Project basics; CAPM basics.
 
@@ -191,4 +190,4 @@ Nine Tevora interview reports were read, but only one is from 2025 or 2026, and 
 - The card should say plainly that the PM process is inferred from 2020 to 2021 PM and coordinator reports and 2023 to 2026 consultant program reports.
 
 ### Gaps
-- Rerun searches for 2025 to 2026 Tevora PM reports and the CMMC personnel rule when the budget allows.
+- Rerun searches for 2025 to 2026 Tevora PM reports when the budget allows.

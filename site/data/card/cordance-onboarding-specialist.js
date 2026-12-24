@@ -257,10 +257,9 @@ window.CARD["cordance-onboarding-specialist"] = {
   {
    "tier": "less",
    "ids": [
-    "tam-account",
-    "pm-implement"
+    "tam-account"
    ],
-   "why": ", and the rest is about renewals, which the posting does not name; no reports either way."
+   "why": "its mock onboarding presentation overlaps the implementation subject above, and the rest is about renewals, which the posting does not name; no reports either way."
   },
   {
    "tier": "less",
@@ -327,6 +326,6 @@ window.CARD["cordance-onboarding-specialist"] = {
   }
  ],
  "missing": [
-  "Epicor Prophet 21, TrulinX and Acumatica, the three ERPs Aldrich integrates with, narrowed on 2026-12-23: Integration platforms: iPaaS, managed ELT and system flows (`ipaas`) now names them and says what the web store syncs with them (prices, stock, ship-tos, orders and payments), but no subject shows any of them on its own screens."
+  "Epicor Prophet 21, TrulinX and Acumatica, the three ERPs Aldrich integrates with, on their own screens. The site says what the web store syncs with them (prices, stock, ship-tos, orders and payments)."
  ]
 };

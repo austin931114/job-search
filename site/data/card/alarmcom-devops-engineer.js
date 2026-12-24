@@ -142,9 +142,17 @@ window.CARD["alarmcom-devops-engineer"] = {
   {
    "tier": "more",
    "ids": [
-    "scripts"
+    "scripts",
+    "code-sre"
    ],
    "why": "Bash or PowerShell scripting, and the likely test."
+  },
+  {
+   "tier": "more",
+   "ids": [
+    "windows"
+   ],
+   "why": "PowerShell scripting and Windows Server are named: a script that is safe to run twice, running it on many servers, and service accounts."
   },
   {
    "tier": "more",
@@ -254,10 +262,9 @@ window.CARD["alarmcom-devops-engineer"] = {
   {
    "tier": "less",
    "ids": [
-    "git",
-    "pipeline"
+    "git"
    ],
-   "why": "."
+   "why": "GitOps starts with Git; the GitOps topics themselves are in \"Pipelines: build, test, release\"."
   },
   {
    "tier": "less",
@@ -269,10 +276,9 @@ window.CARD["alarmcom-devops-engineer"] = {
   {
    "tier": "less",
    "ids": [
-    "linux-inside",
-    "linux-short"
+    "linux-inside"
    ],
-   "why": "covers first; no Alarm.com report goes down to signals, file descriptors or strace; no reports either way."
+   "why": "the posting asks for Linux administration and troubleshooting, which \"Linux quick review\" covers first; no Alarm.com report goes down to signals, file descriptors or strace; no reports either way."
   },
   {
    "tier": "less",
@@ -304,6 +310,6 @@ window.CARD["alarmcom-devops-engineer"] = {
   }
  ],
  "missing": [
-  "Test design for a connected device: how you would test a smart door lock or a video doorbell (normal use, battery and network loss, a firmware update, security), asked in Alarm.com quality engineer loops [candidate reports only]; the Tooling Team works with Quality Engineering. `pipeline` covers the test stages of a pipeline, and no page covers test design for a product."
+  "Test design for a connected device: how you would test a smart door lock or a video doorbell (normal use, battery and network loss, a firmware update, security), asked in Alarm.com quality engineer loops [candidate reports only]. The Tooling Team works with Quality Engineering, and the site covers only the test stages of a pipeline."
  ]
 };

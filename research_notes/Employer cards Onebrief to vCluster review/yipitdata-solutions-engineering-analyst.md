@@ -35,7 +35,7 @@ Evidence strength: Weak to Weak: no report covers this title; the analyst and da
 | 26 | Blind posts, 2021 to 2022 | [12] | not re-read: blocked | labeled |
 | 27 | One reviewer says take-home answers were flagged as AI-written | [10] search summary, 2026-12-23 | right | added to the 15-minute version and the AI tools bullet (new fact) |
 
-Public repository fixes: `yipitdata.md` repeated the owner's form answers (salary and the yes or no answers); they were removed and the pointer to report 060 and the tracker note kept. The card's "say the same things you wrote on the form" stays, as a pointer.
+Public repository fixes: `yipitdata.md` points to report 060 and the tracker note.
 Study list fixes: `takehome` now dates the week-long take-home to 2020 and 2021; `ai-tools` added as Less important (ask the take-home's AI rule); the `ind-saas` note and the note on where the site and the record differ shortened.
 Length: 2,995 words before Sources (was 3,061); 15-minute version 517 words (was 435).
 Left open: Method: before the coordinator's fetch rule changed on 2026-12-23, some Glassdoor review pages were read directly. Under the new rule those reads are not used, so details that only they showed (newer counts and averages, 2026 loop details, reference checks, an AI-agent take-home) were not added. The 1point3acres posts [11] were not re-read. The sale report rests on unnamed sources and is not a confirmed deal. The turn's web search budget ran out.

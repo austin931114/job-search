@@ -97,7 +97,8 @@ window.CARD["woolpert-business-intelligence-developer"] = {
   {
    "tier": "more",
    "ids": [
-    "sql"
+    "sql",
+    "sql-more"
    ],
    "why": "queries and stored procedures."
   },
@@ -157,17 +158,23 @@ window.CARD["woolpert-business-intelligence-developer"] = {
    "why": "how a design and mapping firm wins and bills work, staff utilization and the net multiplier, and the mapping words (lidar, map layers, coordinate systems, Esri)."
   },
   {
-   "tier": "less",
+   "tier": "more",
    "ids": [
     "db-slow",
-    "pipeline",
-    "git",
-    "metrics",
-    "looker",
     "excel",
     "azure",
+    "pipeline",
+    "git",
     "explain",
-    "writing",
+    "writing"
+   ],
+   "why": "fast queries, Excel, Azure Data Factory, CI/CD and version control, work with business stakeholders, and documentation are all named in the posting."
+  },
+  {
+   "tier": "less",
+   "ids": [
+    "metrics",
+    "looker",
     "takehome",
     "tests",
     "hire-checks",

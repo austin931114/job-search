@@ -86,7 +86,8 @@ window.CARD["armorcode-forward-deployed-engineer"] = {
   {
    "tier": "more",
    "ids": [
-    "code-data"
+    "code-data",
+    "code-build"
    ],
    "why": "the likely build exercise on scanner findings."
   },
@@ -205,7 +206,8 @@ window.CARD["armorcode-forward-deployed-engineer"] = {
   {
    "tier": "more",
    "ids": [
-    "ai-tools"
+    "ai-tools",
+    "code-ai"
    ],
    "why": "the posting expects AI coding tools, with every line reviewed."
   },
@@ -233,10 +235,9 @@ window.CARD["armorcode-forward-deployed-engineer"] = {
   {
    "tier": "more",
    "ids": [
-    "ind-saas",
-    "ind-sec"
+    "ind-saas"
    ],
-   "why": "."
+   "why": "net revenue retention is named; it adds gross margin and why prices moved from seats to usage and outcomes in 2026. ArmorCode's own line is in \"Security and identity\"."
   },
   {
    "tier": "more",
@@ -276,10 +277,9 @@ window.CARD["armorcode-forward-deployed-engineer"] = {
   {
    "tier": "less",
    "ids": [
-    "code-puzzle",
-    "code-data"
+    "code-puzzle"
    ],
-   "why": "."
+   "why": "data structures and algorithms in the engineering coding test; the FDE build is closer to \"Practical code on messy data\"."
   },
   {
    "tier": "less",
@@ -298,7 +298,7 @@ window.CARD["armorcode-forward-deployed-engineer"] = {
   {
    "tier": "less",
    "ids": [
-    "design-defend"
+    "design-ask"
    ],
    "why": "an engineering loop asked why microservices matter; it has the question on one application against microservices."
   },

@@ -100,6 +100,13 @@ window.CARD["micron-ai-product-engineer"] = {
   {
    "tier": "more",
    "ids": [
+    "api"
+   ],
+   "why": "connecting LLMs through APIs and tool calling is a named duty, and API design is a named skill; this subject is more about using APIs."
+  },
+  {
+   "tier": "more",
+   "ids": [
     "aieval"
    ],
    "why": "the posting asks you to test and validate agents."
@@ -110,6 +117,13 @@ window.CARD["micron-ai-product-engineer"] = {
     "discovery"
    ],
    "why": "user research, personas and requirements are named."
+  },
+  {
+   "tier": "more",
+   "ids": [
+    "metrics"
+   ],
+   "why": "adoption and measurable outcomes are part of the named duty."
   },
   {
    "tier": "more",
@@ -161,33 +175,19 @@ window.CARD["micron-ai-product-engineer"] = {
    "why": "what DRAM, NAND and HBM are and how they differ, who makes them and why prices swing; the posting asks for semiconductor industry experience."
   },
   {
-   "tier": "less",
+   "tier": "more",
    "ids": [
     "aidata"
    ],
-   "why": "Snowflake and Cortex are preferred, not required."
+   "why": "Snowflake Cortex is preferred in the posting."
   },
   {
-   "tier": "less",
-   "ids": [
-    "metrics"
-   ],
-   "why": "for adoption and outcome measures."
-  },
-  {
-   "tier": "less",
+   "tier": "more",
    "ids": [
     "pipes",
     "quality"
    ],
-   "why": "you partner with data engineering on both."
-  },
-  {
-   "tier": "less",
-   "ids": [
-    "api"
-   ],
-   "why": "API design is named; this subject is more about using APIs."
+   "why": "working with data engineering on pipelines and data quality is a named duty."
   },
   {
    "tier": "less",

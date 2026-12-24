@@ -32,9 +32,9 @@ Evidence strength: Medium to Medium: about 12 Glassdoor reports in search summar
 | 23 | Critical Facility Engineer process took 1 day, year not visible | [10] | not re-read: blocked | kept |
 | 24 | Atlanta, role not named, three interviews | [9] | not re-read: blocked | kept |
 | 25 | Most roles: 3 to 4 conversations | [9] [10] | not re-read: blocked | kept |
-| 26 | One note line with private details | vantage-data-centers.md | wrong for a public repo | now a posting fact only |
+| 26 | One note line on the posting | vantage-data-centers.md | wording | now a posting fact |
 
-Public repository fixes: one line in `vantage-data-centers.md` reworded as a posting fact. The card had none.
+Public repository fixes: none needed in the card.
 Study list fixes: none; links and order checked.
 Length: 2885 words before Sources (was 2875); 15-minute version 430 words (was 422).
 Left open: whether the job can sit at Ashburn (VA11) and the Virginia range; the case study's content.

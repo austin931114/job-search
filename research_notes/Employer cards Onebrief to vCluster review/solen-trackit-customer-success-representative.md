@@ -31,7 +31,7 @@ Evidence strength: Weak to Weak: Solen's own six published steps remain the only
 | 22 | Capterra: about 11 product reviews, 4.5 of 5 | [11] answered 403; first-round search summary | not re-read: blocked | none |
 | 23 | Solen's job board lists 26 open roles | [5], read 2026-12-23 | right | none |
 
-Public repository fixes: removed the owner's own answers on the Breezy form from `solen-trackit.md`; the line now says only that the form had optional salary and phone fields.
+Public repository fixes: `solen-trackit.md` says only that the Breezy form had optional salary and phone fields.
 Study list fixes: added [Work style surveys, simulations and games](../../site/subject.html?id=oa-self) `oa-self` as Less important for the possible personality assessment ("no reports either way for this job").
 Length: 2,981 words before Sources (was 2,875); 15-minute version 538 words in 8 bullets (was 476).
 Left open: (1) The coordinator's fetch rule of 2026-12-23 stops all tool reads of Glassdoor; this review's earlier tool read of the Solen page no longer counts, so its dates, counts and the Account Executive report are labeled not re-read: blocked. (2) Glassdoor's ratings disagree: two search summaries say 50% positive and difficulty 2.5 of 5, while the earlier tool read showed "Mostly negative" and Easy; neither is in the card. (3) Pay is unknown; ask at the first call. (4) How often "occasionally" means is not stated; ask. (5) For the owner: tracker row 134 repeats the report's unsourced "(may be under $80K)".

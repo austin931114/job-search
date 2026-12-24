@@ -111,7 +111,15 @@ window.CARD["sovos-ai-growth-engineer"] = {
   {
    "tier": "more",
    "ids": [
+    "ind-tax"
+   ],
+   "why": "what Sovos sells: nexus, VAT and e-invoices. The posting names UBL, CII and Factur-X files, and an agent that finds where an invoice stopped."
+  },
+  {
+   "tier": "more",
+   "ids": [
     "aieval",
+    "ai-live",
     "ai-biz"
    ],
    "why": "evaluation and guardrails, measured rollouts and the reviews a risky use needs; its \"Governance and data risk: who may use what, and what must be reviewed\" maps data classes to approved tools and gives each launch named owners."
@@ -127,9 +135,10 @@ window.CARD["sovos-ai-growth-engineer"] = {
    "tier": "more",
    "ids": [
     "api",
-    "code-data"
+    "code-data",
+    "code-build"
    ],
-   "why": "REST, webhooks, files and error handling; code that reads logs and payload files; its small bank class is the OOP refresher."
+   "why": "REST, webhooks, files and error handling; code that reads logs and payload files; the small bank class in the third subject is the OOP refresher."
   },
   {
    "tier": "more",
@@ -155,6 +164,32 @@ window.CARD["sovos-ai-growth-engineer"] = {
    "why": "a named duty: internal agents and MCP servers on top of Sovos APIs."
   },
   {
+   "tier": "more",
+   "ids": [
+    "design-live",
+    "discovery",
+    "metrics"
+   ],
+   "why": "turning pilots into reliable products, gathering needs from internal teams, and measuring adoption and time saved are named duties."
+  },
+  {
+   "tier": "more",
+   "ids": [
+    "iam",
+    "design-access"
+   ],
+   "why": "least-privilege access is one of the rules the posting names for each tool."
+  },
+  {
+   "tier": "more",
+   "ids": [
+    "gcp",
+    "k8s",
+    "pipeline"
+   ],
+   "why": "Google Cloud, Kubernetes and GitHub Actions are nice-to-haves in the posting; no reports either way."
+  },
+  {
    "tier": "less",
    "ids": [
     "code-puzzle"
@@ -164,23 +199,9 @@ window.CARD["sovos-ai-growth-engineer"] = {
   {
    "tier": "less",
    "ids": [
-    "design-live",
-    "discovery",
-    "metrics",
     "pilot"
    ],
-   "why": "pilots to products, needs from internal teams, adoption numbers, security questionnaires."
-  },
-  {
-   "tier": "less",
-   "ids": [
-    "design-access",
-    "iam",
-    "gcp",
-    "k8s",
-    "pipeline"
-   ],
-   "why": "least privilege, and the nice-to-have GCP, Kubernetes and GitHub Actions; no reports either way."
+   "why": "its part on security questionnaires; no reports either way."
   },
   {
    "tier": "less",
@@ -192,8 +213,5 @@ window.CARD["sovos-ai-growth-engineer"] = {
    "why": "."
   }
  ],
- "missing": [
-  "E-invoicing and tax compliance basics: UBL, CII, Factur-X and Peppol, clearance and e-reporting, France 2026 and ViDA dates. The site has no text on e-invoicing. This research did not verify definitions of the formats, so read the official pages before the live rounds.",
-  "Site disagreement that changes what you study: the AI rounds guide's \"Probably an aptitude test, not code\" guess for Sovos is likely right for step 1, but older loops had a coding test, so keep `code-puzzle` on the list."
- ]
+ "missing": []
 };

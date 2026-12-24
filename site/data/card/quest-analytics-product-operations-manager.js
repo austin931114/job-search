@@ -16,8 +16,8 @@ window.CARD["quest-analytics-product-operations-manager"] = {
  "risk": "the application form says this remote role \"requires in-person attendance in Overland Park, KS for interviews, orientation, and quarterly meetings\", so it is not fully remote; ask on the first call which steps are in person, who pays for travel, and how long the quarterly visits are (as of 2026-12-23).",
  "first": [
   "rounds-pm",
+  "pm-intake",
   "plan",
-  "pilot",
   "health"
  ],
  "short": [
@@ -134,9 +134,9 @@ window.CARD["quest-analytics-product-operations-manager"] = {
    "tier": "more",
    "ids": [
     "pilot",
-    "bizcase"
+    "case-worth"
    ],
-   "why": "has the topic \"A required return, payback and NPV\"."
+   "why": "business cases are required; the second subject has the topic \"A required return, payback and NPV\"."
   },
   {
    "tier": "more",
@@ -220,13 +220,15 @@ window.CARD["quest-analytics-product-operations-manager"] = {
    "tier": "less",
    "ids": [
     "excel",
-    "stats",
+    "stats-basics",
     "hire-fit"
    ],
    "why": "case numbers and the career move."
   }
  ],
  "missing": [
-  "product operations as a job (running the systems and processes that support product managers); the PDLC stages (`pm-agile` has only the \"Milestone gate\" term); portfolio reviews, quarterly planning and OKRs (site search, 2026-12-23)."
+  "Product operations as a job: running the systems and processes that support product managers.",
+  "The PDLC stages. The site has only the \"Milestone gate\" term.",
+  "Portfolio reviews, a quarterly planning cycle, and OKRs."
  ]
 };

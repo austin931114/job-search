@@ -16,6 +16,7 @@ window.CARD["honeycomb-forward-deployed-engineer"] = {
  "risk": "observability depth (tracing, SLOs and sampling) is the core of the posting and only partly in your background, and you have not carried a formal on-call rotation (report 009).",
  "first": [
   "monitoring",
+  "otel",
   "incident",
   "agents"
  ],
@@ -149,18 +150,19 @@ window.CARD["honeycomb-forward-deployed-engineer"] = {
    "why": "hands-on spans and semantic conventions, Refinery and dynamic sampling, and Honeycomb's boards, triggers and SLOs; the posting names all of it."
   },
   {
+   "tier": "more",
+   "ids": [
+    "explain",
+    "writing"
+   ],
+   "why": "working sessions and training for customer teams, and clear documentation and handovers, are named in the posting."
+  },
+  {
    "tier": "less",
    "ids": [
     "project"
    ],
    "why": "the hiring manager talk."
-  },
-  {
-   "tier": "less",
-   "ids": [
-    "explain"
-   ],
-   "why": "working sessions with customer managers."
   },
   {
    "tier": "less",

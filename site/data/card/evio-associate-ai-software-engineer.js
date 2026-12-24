@@ -108,6 +108,7 @@ window.CARD["evio-associate-ai-software-engineer"] = {
    "tier": "more",
    "ids": [
     "lambda",
+    "lambda-ship",
     "apigw"
    ],
    "why": "the serverless stack the posting names."
@@ -188,19 +189,27 @@ window.CARD["evio-associate-ai-software-engineer"] = {
    "why": "API Gateway and Redshift."
   },
   {
-   "tier": "less",
+   "tier": "more",
    "ids": [
     "warehouse",
     "hosting"
    ],
-   "why": "Redshift and S3 are named, but the work is read-only queries and files."
+   "why": "Redshift and S3 are named; the work is read-only queries and files, so the basics are enough."
   },
   {
-   "tier": "less",
+   "tier": "more",
    "ids": [
-    "langs"
+    "langs",
+    "frontend"
    ],
-   "why": "TypeScript is a plus, not required."
+   "why": "TypeScript and React are named as a plus: read the JavaScript and TypeScript part of the first subject and the React part of the second."
+  },
+  {
+   "tier": "more",
+   "ids": [
+    "ai-biz"
+   ],
+   "why": "following Evio's AI governance rules is a named duty: who may use what data in AI tools."
   },
   {
    "tier": "less",
@@ -245,19 +254,12 @@ window.CARD["evio-associate-ai-software-engineer"] = {
   {
    "tier": "less",
    "ids": [
-    "ai-biz"
-   ],
-   "why": "who may use what data in AI tools, for the approved data fields."
-  },
-  {
-   "tier": "less",
-   "ids": [
     "hire-intro"
    ],
    "why": "the one-minute pitch for the recruiter call."
   }
  ],
  "missing": [
-  "Test design for an API: integration tests for missing data, error responses and allowed and denied access, and how to fake a database in a test. Narrowed on 2026-12-23: Online tests (`tests`) now has a part on tests and edge cases as the follow-up (name the cases first, write one parametrized pytest test, pass fakes for the clock), Build a small program in stages (`code-build`) tests a provider and a model call through fakes, and pytest basics appear inside the AI engineer guide, but no subject covers tests for an API or a fake database."
+  "Test design for an API: integration tests for missing data, error responses and allowed and denied access, and how to fake a database in a test. The site covers naming the cases first, a parametrized pytest test, and fakes for a provider or a model call."
  ]
 };

@@ -275,7 +275,7 @@ window.CARD["backblaze-solutions-engineer"] = {
   }
  ],
  "missing": [
-  "Object storage in AI training and inference pipelines (how training data moves from object storage to the GPU servers, and where model artifacts live): the posting asks where a storage layer sits; GPU clusters: health, fabrics and sharing now covers checkpoints and the read and write speeds a GPU cluster's storage needs, but no subject covers where object storage sits in the pipeline, the site mentions model artifacts only in passing, and `ind-dc` covers who pays whom among clouds and neoclouds, not the pipeline.",
-  "A fair storage throughput test (object sizes, parallel requests, part size, time to first byte against total time, cost per TB): PoCs and benchmarks are the core duty, and no subject covers a storage benchmark."
+  "Object storage in AI training and inference pipelines: how training data moves from object storage to the GPU servers, and where model artifacts live. The posting asks where a storage layer sits. The site covers checkpoints and the read and write speeds that a GPU cluster needs from its storage.",
+  "A fair storage throughput test: object sizes, parallel requests, part size, time to first byte against total time, and cost per TB. PoCs and benchmarks are the core duty."
  ]
 };

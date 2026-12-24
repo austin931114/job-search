@@ -268,6 +268,13 @@ window.CARD["appfire-customer-success-manager"] = {
    "why": "Appfire lists a background check before the offer."
   },
   {
+   "tier": "more",
+   "ids": [
+    "bi-other"
+   ],
+   "why": "Sigma is the analytics tool the posting names for watching account health; the subject gives it a few lines."
+  },
+  {
    "tier": "less",
    "ids": [
     "bizcase"
@@ -304,9 +311,9 @@ window.CARD["appfire-customer-success-manager"] = {
   }
  ],
  "missing": [
-  "Forecasting renewals each week: calling each renewal likely, at risk or lost. `renewals` teaches plans worked back from the renewal date and a retention forecast, and `salesops` covers forecast categories for new deals.",
-  "Customer success through channel and solution partners: partner-led accounts, who owns the customer, and how renewal work is split with a partner. The Appfire market primer explains what solution partners do, not how a CSM shares an account with one.",
-  "Appfire's flagship apps (JXL, Comala Document Management, 7Pace Time Tracker, Jira Misc Workflow Extensions, BigPicture): no subject, and the research notes do not describe them, so read their product pages before the craft step."
+  "Forecasting renewals each week: calling each renewal likely, at risk or lost. The site teaches plans worked back from the renewal date, a retention forecast, and forecast categories for new deals.",
+  "Customer success through channel and solution partners: partner-led accounts, who owns the customer, and how renewal work is split with a partner. The site explains what solution partners do, not how a CSM shares an account with one.",
+  "Appfire's flagship apps (JXL, Comala Document Management, 7Pace Time Tracker, Jira Misc Workflow Extensions, BigPicture): read their product pages before the craft step."
  ],
  "market": "market-appfire"
 };

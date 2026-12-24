@@ -1,11 +1,11 @@
 # Tevora, Project Manager: follow-up research (round 2, 2026-12-23)
 
-Read this next to `tevora.md`. Web searches used: 2 on Tevora interviews, the shared Blind and LeetCode searches, and 4 on the CMMC rule. Glassdoor facts come from search-result summaries (pages blocked). Reddit and Indeed were blocked to every tool. The eCFR site blocks automated reading, so the rule text was read on Cornell's Legal Information Institute (LII) copy. The Defense Department's CMMC FAQ PDFs returned HTTP 403.
+Read this next to `tevora.md`. Web searches used: 2 on Tevora interviews, and the shared Blind and LeetCode searches. Glassdoor facts come from search-result summaries (pages blocked). Reddit and Indeed were blocked to every tool.
 
 ## 1. What was searched, and what each source gave
 
 ### Takeaway
-Still no Project Manager report from 2025 or 2026. The new sources add two older Glassdoor accounts for other Tevora jobs. The CMMC rule text is now read: it requires a Tier 3 background investigation, or a Defense Department equivalent, for C3PAO staff who take part in Level 2 certification assessments.
+Still no Project Manager report from 2025 or 2026. The new sources add two older Glassdoor accounts for other Tevora jobs.
 
 ### Cited Findings
 - 1point3acres and other Mandarin sources: searched ("Tevora 面经 面试"). None found; two 1point3acres results were forum navigation pages unrelated to Tevora, and the rest were English Glassdoor reviews (search summary, 2026-12-23).
@@ -13,13 +13,12 @@ Still no Project Manager report from 2025 or 2026. The new sources add two older
 - LeetCode Discuss: searched (shared query). None found.
 - Glassdoor: searched for Project Manager, Project Coordinator and Program Manager interviews from 2025 and 2026. No report dated 2025 or 2026 for those titles; older details for other jobs (sections 2 and 3) (search summary, 2026-12-23).
 - Reddit: not searched (blocked). Indeed: not searched (blocked).
-- CMMC rule and guidance read: [32 CFR 170.9 on LII](https://www.law.cornell.edu/cfr/text/32/170.9), [32 CFR 170.4 on LII](https://www.law.cornell.edu/cfr/text/32/170.4), the [CAICO FAQ for CCPs and CCAs](https://cyberab.org/portals/0/Documents/FAQforcurrentCCPCCA9252024.pdf) (September 25, 2024), and [ClearedJobs.Net](https://blog.clearedjobs.net/cmmc-level-2-staffing/) (July 2026). Not readable: the Defense Department's CMMC FAQ ([v5](https://dowcio.war.gov/Portals/0/Documents/CMMC/CMMC-FAQsv5.pdf) and [Revision 2.3, July 2026](https://dowcio.war.gov/Portals/0/Documents/CMMC/FAQsv6.pdf); HTTP 403 to the fetch tool, and the v6 PDF's text could not be read in the browser).
 
 ### Inferences
 - None.
 
 ### Gaps
-- The Defense Department FAQ answers (section 4) stay unread.
+- None.
 
 ## 2. New candidate reports counted, by site and year
 
@@ -58,29 +57,17 @@ One new behavioral question: a mistake you made and what you learned. A written 
 ## 4. Open items from the first round
 
 ### Takeaway
-Project Manager reports from 2025 or 2026: none found. The CMMC rule (32 CFR 170.9) requires a Tier 3 background investigation for all C3PAO company personnel "participating in the Level 2 certification assessment process", naming the assessment team and the quality assurance person. The rule does not say whether a project manager who is not an assessor counts as participating.
-
-### Cited Findings
-- 170.9(b)(3): C3PAOs shall "Require all C3PAO company personnel participating in the Level 2 certification assessment process to complete a Tier 3 background investigation resulting in a determination of national security eligibility. This includes the CMMC Assessment Team and the quality assurance individual. This Tier 3 background investigation will not result in a security clearance and is not being executed for the purpose of government employment." It is started on the SF 86 form, and the positions are "non-critical sensitive" with a "Moderate Risk" designation (read 2026-12-23; [32 CFR 170.9](https://www.law.cornell.edu/cfr/text/32/170.9); the page shows no amendment date).
-- The quality assurance person must be a CMMC Certified Assessor (b)(13) (same source).
-- 170.4 defines the Assessment Team for Level 2 as the CMMC Certified Assessors and CMMC Certified Professionals taking part; "participating" is not defined (read 2026-12-23; [32 CFR 170.4](https://www.law.cornell.edu/cfr/text/32/170.4)).
-- CAICO, the body that certifies CMMC professionals: CCPs and CCAs must "Hold an active Tier 3 favorable determination". The Defense Department is to give the CAICO a list of "equivalent" background checks that meet the requirement, and the CAICO will share the list once it has it. A Tier 3 cannot be expedited, though a current clearance "may expedite" processing (as of 2024-09-25; [CAICO FAQ](https://cyberab.org/portals/0/Documents/FAQforcurrentCCPCCA9252024.pdf)). Older source; no later list of equivalents was found (searched 2026-12-23).
-- A staffing blog applies the Tier 3 rule to CCAs and CCPs and says nothing about project managers (as of 2026-10-26; [ClearedJobs.Net](https://blog.clearedjobs.net/cmmc-level-2-staffing/)).
-
-### Inferences
-- Coordinating a Level 2 assessment (scheduling fieldwork, sending evidence requests, handling the client) could be read as "participating" or not. "This includes" names the team and quality assurance as examples, not as a closed list. Only Tevora can say how it reads it.
+Project Manager reports from 2025 or 2026: none found.
 
 ### Gaps
-- The Defense Department FAQ answers; its list of Tier 3 equivalents; how Tevora applies the rule to PMO staff.
+- No Project Manager report from 2025 or 2026.
 
 ## 5. What changes in the first-round notes
 
 ### Takeaway
-Replace "the rule text could not be read" with section 4, sharpen the recruiter question, and add the mistake question.
+Add the mistake question to the card.
 
 ### Cited Findings
-- Rule facts: section 4.
-- Question 5, new wording (set in review on 2026-12-23): "Would this role take part in CMMC Level 2 assessments, or only in the readiness work before them?" Basis: [32 CFR 170.9](https://www.law.cornell.edu/cfr/text/32/170.9).
 - New question for the card: a mistake you made and what you learned [candidate reports only] (section 3).
 - Built In lists an earlier posting of the same Project Manager (Level 1) job, hybrid in Irvine or Fairfax, at $69K to $80K; Built In says it was removed on 2025-12-01. Keep the card's pay from the current posting, $72,384 to $85,000 (review, read 2026-12-23; [Built In](https://builtin.com/job/project-manager/7262813)).
 - Coverage line for the card: 1point3acres 0 (searched), Blind 0 interview posts (searched), LeetCode 0 (searched), Glassdoor about 2 new (none for a PM, none from 2025 or 2026), Reddit and Indeed not searched (blocked).

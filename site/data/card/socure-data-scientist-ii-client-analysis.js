@@ -17,7 +17,8 @@ window.CARD["socure-data-scientist-ii-client-analysis"] = {
  "first": [
   "sql",
   "code-puzzle",
-  "ml"
+  "ml-basics",
+  "fraud-score"
  ],
  "short": [
   "Evidence is medium for Socure data scientist loops and none for Client Analysis. The pattern: recruiter call, a live SQL and Python screen, hiring manager, take-home, a panel where you present it, then a VP; about 4 to 6 rounds over 2 to 5 weeks; several candidates were ghosted (as of 2026-12-23) [candidate reports only].",
@@ -87,7 +88,8 @@ window.CARD["socure-data-scientist-ii-client-analysis"] = {
   {
    "tier": "more",
    "ids": [
-    "sql"
+    "sql",
+    "sql-more"
    ],
    "why": "window-function questions in two 2024 screens."
   },
@@ -115,16 +117,9 @@ window.CARD["socure-data-scientist-ii-client-analysis"] = {
   {
    "tier": "more",
    "ids": [
-    "ml"
-   ],
-   "why": "AUC and regression questions; precision, recall and splits."
-  },
-  {
-   "tier": "more",
-   "ids": [
     "ml-basics"
    ],
-   "why": "reading SHAP output, which the posting names, to explain one applicant's score."
+   "why": "AUC and regression questions, precision, recall and splits, and reading SHAP output, which the posting names, to explain one applicant's score."
   },
   {
    "tier": "more",
@@ -136,7 +131,7 @@ window.CARD["socure-data-scientist-ii-client-analysis"] = {
   {
    "tier": "more",
    "ids": [
-    "stats"
+    "stats-basics"
    ],
    "why": "p-value questions."
   },
@@ -144,6 +139,7 @@ window.CARD["socure-data-scientist-ii-client-analysis"] = {
    "tier": "more",
    "ids": [
     "takehome",
+    "takehome-data",
     "explain"
    ],
    "why": "the take-home and panel; \"explain AUC to a non-technical person\" was asked."
@@ -170,16 +166,28 @@ window.CARD["socure-data-scientist-ii-client-analysis"] = {
    "why": "score band tables, KS and Gini, and retro study design, the client work behind the posting's backtesting."
   },
   {
+   "tier": "more",
+   "ids": [
+    "warehouse",
+    "pipes",
+    "dash",
+    "agents"
+   ],
+   "why": "Snowflake and Redshift, Airflow and SFTP files, dashboards, and LLM and agent workflows are all named in the posting."
+  },
+  {
+   "tier": "more",
+   "ids": [
+    "looker"
+   ],
+   "why": "Tableau and Looker are named for visualization."
+  },
+  {
    "tier": "less",
    "ids": [
     "pilot",
     "bizcase",
-    "looker",
-    "dash",
-    "warehouse",
-    "pipes",
     "quality",
-    "agents",
     "ai-tools",
     "roleplay",
     "leader",
@@ -198,6 +206,6 @@ window.CARD["socure-data-scientist-ii-client-analysis"] = {
   }
  ],
  "missing": [
-  "Graph analytics, named in the posting. \"Identity fraud and verification checks\" (`id-fraud`) covers only link analysis: grouping applications that share a phone, email, address, device or SSN."
+  "Graph analytics, named in the posting. The site covers only link analysis: grouping applications that share a phone, email, address, device or SSN."
  ]
 };

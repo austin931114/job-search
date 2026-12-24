@@ -6662,7 +6662,7 @@ window.GUIDE = (window.GUIDE || []).concat([
    {
     "part": "who",
     "h": "Who asks this",
-    "p": "More important for Tevora, Project Manager (#95): the card's 15-minute version, biggest risk and questions to ask all turn on CMMC Level 2 and the C3PAO staff rule, and the card says to raise it at the recruiter screen. Less important for Exiger, Technical Account Manager (#80): Exiger serves 80+ government and defense organizations, but the posting is commercial and no round is known to test CMMC.",
+    "p": "More important for Tevora, Project Manager (#95): Tevora became a C3PAO in September 2026, and two of the card's questions to ask are about its CMMC work. Less important for Exiger, Technical Account Manager (#80): Exiger serves 80+ government and defense organizations, but the posting is commercial and no round is known to test CMMC.",
     "tier": "more"
    },
    {
@@ -6671,7 +6671,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "ul": [
      "**What is the Cyber AB?** The CMMC Accreditation Body: it authorizes and accredits C3PAOs and lists them in the CMMC Marketplace.",
      "**Who checks the quality of a C3PAO assessment?** A CCA at the C3PAO who is not on that assessment team.",
-     "**What does the Tier 3 investigation involve?** It starts with the SF 86 form and ends in a national security eligibility determination, not a clearance; anyone ineligible for it needs a DoD-decided equivalent, for CMMC only.",
+     "**What does the Tier 3 investigation involve?** It starts with the SF 86 form and ends in a national security eligibility determination, not a clearance.",
      "**What does a CCA need?** CCP status, at least 3 years in cybersecurity and 1 in assessment or audit, and an intermediate DoD 8140.03 qualification; Lead CCAs need more years and an advanced level.",
      "**What happens to existing contracts after the pause?** Contracting officers remove the suspended CMMC requirements before the next option period or at the next scheduled administrative change (Class Deviation 2026-O0025, Revision 3)."
     ],
@@ -6736,11 +6736,6 @@ window.GUIDE = (window.GUIDE || []).concat([
     "part": "deep",
     "h": "Deep dive: why the job needs it",
     "p": "Tevora became a C3PAO in September 2026, so its PM may schedule Level 2 readiness work and certification assessments, staff them under the rules, and replan around the pause (Tevora card).",
-    "tier": "less"
-   },
-   {
-    "part": "deep",
-    "p": "The card leaves one point open: the rule names the assessment team and the quality reviewer as people who need the Tier 3 investigation, but it does not mention project managers, so ask whether a PM's role needs it.",
     "tier": "less"
    },
    {

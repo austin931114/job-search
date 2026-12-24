@@ -86,7 +86,8 @@ window.CARD["carrot-bi-analytics-engineer"] = {
   {
    "tier": "more",
    "ids": [
-    "sql"
+    "sql",
+    "sql-more"
    ],
    "why": "joins, CTEs and window functions, the first must-have."
   },
@@ -114,7 +115,7 @@ window.CARD["carrot-bi-analytics-engineer"] = {
   {
    "tier": "more",
    "ids": [
-    "stats"
+    "stats-basics"
    ],
    "why": "the basic statistics must-have."
   },
@@ -271,9 +272,16 @@ window.CARD["carrot-bi-analytics-engineer"] = {
     "gov"
    ],
    "why": "its small cell terms fit reports that employers see."
+  },
+  {
+   "tier": "less",
+   "ids": [
+    "bi-other"
+   ],
+   "why": "Domo is one of the four example tools in the posting; the others have their own subjects."
   }
  ],
  "missing": [
-  "Eligibility periods in benefits data: each member's coverage dates under each employer, which per-member metrics are counted from. Carrot sells to employers and health plans. Narrowed on 2026-12-23: HR and benefits data: recruiting funnels, headcount plans and enrollment (`hr-data`) now covers eligibility files and enrollment and engagement rates for one employer, and Health plans, networks and the numbers behind them (`hc-plans`) covers one report per employer built from aggregate counts, with small groups hidden; `health` covers claims, claims that arrive late and de-identification, and `ind-health` covers member months and PMPM with a worked example."
+  "Eligibility periods in benefits data: each member's coverage dates under each employer, which per-member metrics are counted from. Carrot sells to employers and health plans. The site covers eligibility files, enrollment rates and member months, but not coverage that starts and stops."
  ]
 };

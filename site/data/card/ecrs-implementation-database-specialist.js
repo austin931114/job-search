@@ -17,7 +17,7 @@ window.CARD["ecrs-implementation-database-specialist"] = {
  "first": [
   "excel",
   "quality",
-  "crm-data"
+  "ind-retail"
  ],
  "short": [
   "The evidence is thin. No report exists for this role. The ECRS reports found are search summaries for other jobs: a Customer Care Representative (review dated 2025-05-30) and a Deployment Coordinator review from 2015 that describes a January 2011 interview. Changed on 2026-12-23: the card counted a third, separate 2011 report, but a second search tied the 2011 interview to the 2015 review, and only two review addresses were found, so there are 2 or 3 reports; Glassdoor cannot be read directly, so this stays unresolved ( [candidate reports only]). They describe a slow, personal process of about 4 to 6 weeks: HR, a department director or manager, and in 2025 a final interview with the CEO ( [candidate reports only]).",
@@ -78,7 +78,7 @@ window.CARD["ecrs-implementation-database-specialist"] = {
   ]
  },
  "ask": [
-  "For a new CATAPULT store, how much of the item file comes from the old point-of-sale system through POS Data Bridge, and how much from supplier files or the UPD?",
+  "For a new CATAPULT store, where does the item file come from: an export from the old point-of-sale system, supplier files or the UPD? And how much history does POS Data Bridge bring into Cognition?",
   "What share of suppliers now connect through Gateway EDI or EDI Fast Track, and how do you handle suppliers who still send spreadsheets?",
   "Which API does this role use for data set management: the Passport API, or the integration guidance published in March 2026?",
   "Which database does CATAPULT run on, and does this role write SQL or work only in Excel and import tools?",
@@ -98,6 +98,13 @@ window.CARD["ecrs-implementation-database-specialist"] = {
     "quality"
    ],
    "why": "evaluating supplier data, and checking that an import is complete and its totals right."
+  },
+  {
+   "tier": "more",
+   "ids": [
+    "ind-retail"
+   ],
+   "why": "the data this job loads: barcodes, store and supplier item codes, packs, prices and price batches, and supplier EDI."
   },
   {
    "tier": "more",
@@ -240,8 +247,5 @@ window.CARD["ecrs-implementation-database-specialist"] = {
    "why": "the short recap after each round, with 190 applicants in the first day and 255 by the second."
   }
  ],
- "missing": [
-  "Retail point-of-sale item and price data: UPC and PLU codes, SKU and vendor item codes, case pack and unit of measure, and price batches. The only UPC on the site is a fiber connector, and PLU and case pack appear nowhere. Checked on 2026-12-23: none of the new industry subjects covers retail; `ind-saas` names ECRS in one line only.",
-  "Supplier EDI for item data: how suppliers send item, cost and price updates to a retailer by EDI instead of spreadsheets, as with ECRS's Gateway EDI and EDI Fast Track. The site mentions EDI only in passing: in the text behind Connect two systems (file links to old systems), in Freight cost analysis (`freight`: carrier status messages, EDI 214), in Lead times, stock and freight (`dc-supply`: a warehouse provider's EDI links), and as healthcare X12 files (claims and coverage checks) in Healthcare: who pays whom, health data and the 2027 deadlines (`ind-health`); nothing covers retail supplier item EDI. Corrected on 2026-12-23 (review): the freight and stock mentions were missing from this list."
- ]
+ "missing": []
 };

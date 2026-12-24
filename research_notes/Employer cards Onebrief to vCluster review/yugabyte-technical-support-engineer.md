@@ -32,7 +32,7 @@ Evidence strength: Weak to Weak: one Yugabyte support report (2021) and two peer
 | 23 | LeetCode SDE 2 post "about 2024" | [24] LeetCode, read earlier through its data interface | partly wrong | 2024-05-31, marked not re-read |
 | 24 | Source addresses: [26]'s all-roles page returns 404; [25]'s .co.uk page shows no interviews | Glassdoor addresses | wrong | [26] keeps the SDET page only; [25] points to the .com page |
 
-Public repository fixes: private details removed from `yugabyte.md`. The card had none.
+Public repository fixes: none needed in the card.
 Study list fixes: `hire-pay` moved to More important; `hire-intro`, `hire-fit` and `hire-auth` added as Less important; `oa-code` added next to `code-puzzle`; `ind-saas` and `db-products` notes trimmed.
 Length: 2975 words before Sources (was 2754); 15-minute version 424 words (was 398).
 Left open: whether the US seat joins the on-call rotation; whether the Spanish line matters; the base and variable split. No search summary could be checked for the not re-read items, because the shared search budget ran out on 2026-12-23.

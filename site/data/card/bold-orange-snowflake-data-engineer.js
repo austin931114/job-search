@@ -16,6 +16,7 @@ window.CARD["bold-orange-snowflake-data-engineer"] = {
  "risk": "the required 1+ year of hands-on Snowflake and the required dbt experience are missing from cv.md, and any suspected AI help in an interview ends the candidacy, so learn Snowflake and dbt basics well enough to explain them aloud with no notes, and say plainly what you have not used in a job.",
  "first": [
   "warehouse",
+  "snowflake-more",
   "dbt",
   "sql"
  ],
@@ -97,7 +98,8 @@ window.CARD["bold-orange-snowflake-data-engineer"] = {
   {
    "tier": "more",
    "ids": [
-    "sql"
+    "sql",
+    "sql-more"
    ],
    "why": "write, debug and optimize complex queries."
   },
@@ -247,12 +249,19 @@ window.CARD["bold-orange-snowflake-data-engineer"] = {
     "git"
    ],
    "why": "the posting names code review and CI/CD, but not Git itself."
+  },
+  {
+   "tier": "less",
+   "ids": [
+    "bi-other"
+   ],
+   "why": "Sigma and ThoughtSpot are two of the example tools in the posting; any one BI tool is enough."
   }
  ],
  "missing": [
-  "Reading a secret from code in a Streamlit in Snowflake app: the posting asks you to build and deploy these apps; Snowflake beyond SQL: Cortex, Streamlit and data shares now covers what an app is, whose rights it runs with, its two runtimes and a minimal app that reads a table, and says a secret is attached to the app with an external access integration, but not the code that reads it.",
-  "Identity resolution and Customer 360 for marketing data (one profile per person from email, device and loyalty IDs across Salesforce, Adobe, HubSpot and Braze, kept current for campaigns): the practice sells both; `crm-data` covers duplicates inside one CRM, `design-connect` (its topic \"Prove that two systems agree: matching and reconciliation\") covers matching records across systems, and Integration platforms: iPaaS, managed ELT and system flows now builds one golden record per customer from several systems with match rules and source ranking, but no subject covers a marketing Customer 360 profile that ties device and loyalty IDs to one person and stays current for campaigns. (Narrowed on 2026-12-23.)",
-  "Data Vault basics (hubs, links, satellites, and when to use them instead of Kimball): the posting asks for Kimball or Data Vault, and the site covers only Kimball.",
-  "SnowPro Core exam scope (the topic areas, how the exam is taken, and a study plan): it is required within 90 days of hire, and no subject mentions it."
+  "Reading a secret from code in a Streamlit in Snowflake app. The posting asks you to build and deploy these apps; the site covers the app, its rights and runtimes, and how a secret is attached to it.",
+  "A marketing Customer 360 profile: one profile per person from email, device and loyalty IDs, kept current for campaigns. The practice sells this. The site covers duplicates in one CRM and one golden record per customer across systems.",
+  "Data Vault basics (hubs, links, satellites, and when to use them instead of Kimball). The posting asks for Kimball or Data Vault, and the site covers only Kimball.",
+  "SnowPro Core exam scope: the topic areas, how the exam is taken, and a study plan. It is required within 90 days of hire."
  ]
 };

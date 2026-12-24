@@ -13,11 +13,12 @@ window.CARD["spreedly-support-engineer"] = {
  "status": "Applied",
  "job": "support",
  "line": "introductory call, a work sample, an hour with a manager and an engineer, a culture-fit talk or a block of back-to-back interviews, a final hour with a director, then reference and background checks; 2 to 3 weeks in 2023 and 2025 reports [candidate reports only].",
- "risk": "payments and SDK depth: the posting strongly prefers payments experience and wants the Checkout SDK expert, and the site has only a little payments operations material (in `ind-fin`, the `payments` quiz, and the Spreedly card form and gateway transcript parts of \"Proxy and SDK debugging on web and mobile\").",
+ "risk": "payments and SDK depth: the posting strongly prefers payments experience and wants the Checkout SDK expert, and the site has only a little on running payments day to day (in `ind-fin`, `payments`, and the Spreedly card form and gateway transcript parts of `proxy-debug`).",
  "first": [
   "api",
   "api-fault",
-  "browser"
+  "payments",
+  "proxy-debug"
  ],
  "short": [
   "What decides this job [inferred from JD]: owning complex investigations for top-tier merchants by reading source code, logs, and API and SDK behavior, reproducing the issue in a test environment before escalating, and writing an escalation engineering can act on; about 60% of the time goes to complex tickets (as of 2026-12-23).",
@@ -133,6 +134,13 @@ window.CARD["spreedly-support-engineer"] = {
   {
    "tier": "more",
    "ids": [
+    "postmortem"
+   ],
+   "why": "leading retrospectives is a named duty."
+  },
+  {
+   "tier": "more",
+   "ids": [
     "takehome"
    ],
    "why": "Spreedly's older careers text and 2024 and 2025 reports include a work sample."
@@ -154,16 +162,25 @@ window.CARD["spreedly-support-engineer"] = {
   {
    "tier": "more",
    "ids": [
+    "payments"
+   ],
+   "why": "payments experience is strongly preferred: authorization, capture, void, refund and expiry."
+  },
+  {
+   "tier": "more",
+   "ids": [
     "proxy-debug"
    ],
    "why": "the Checkout SDK and iFrame in the browser, seeing what a phone app sends, and reading a gateway transcript to tell a decline from a setup error."
   },
   {
-   "tier": "less",
+   "tier": "more",
    "ids": [
-    "payments"
+    "langs",
+    "mobile",
+    "ai-tools"
    ],
-   "why": "authorization, capture, void, refund and expiry."
+   "why": "Ruby on Rails, the Android and iOS SDKs, and AI in support are nice-to-haves in the posting."
   },
   {
    "tier": "less",
@@ -176,7 +193,6 @@ window.CARD["spreedly-support-engineer"] = {
    "tier": "less",
    "ids": [
     "patterns",
-    "postmortem",
     "monitoring"
    ],
    "why": "(Datadog)."
@@ -184,15 +200,12 @@ window.CARD["spreedly-support-engineer"] = {
   {
    "tier": "less",
    "ids": [
-    "langs",
-    "mobile",
     "websec",
     "tls",
     "signin",
-    "ai-tools",
     "scripts"
    ],
-   "why": "."
+   "why": "not named in the posting; no reports either way."
   },
   {
    "tier": "less",
@@ -231,12 +244,12 @@ window.CARD["spreedly-support-engineer"] = {
   }
  ],
  "missing": [
-  "Orchestration and routing: `ind-fin` says only that an orchestrator routes each payment to the best gateway; how routing rules and a retry on a second gateway work is missing.",
-  "The vault: the `payments` quiz compares network tokens with vault tokens and says tokens shrink PCI scope, and \"Security frameworks: PCI DSS, HITRUST, CMMC and FedRAMP\" (`sec-frameworks`) adds that the vault itself stays in scope; how the vault keeps the card and passes it to a gateway is missing.",
-  "3DS2: `ind-fin` defines 3-D Secure only as the card's bank checking the online buyer; the frictionless and challenge flows and strong customer authentication are missing.",
-  "Declines and error mapping: `ind-fin` covers a falling approval rate and soft and hard declines, and \"Proxy and SDK debugging on web and mobile\" (`proxy-debug`) tells a decline from a setup error or a timeout in a gateway transcript and shows Spreedly's normalized failure reasons. Missing: blocked payments need a response of their own, and decline codes and API errors are separate lists (as of 2026-12-23).",
-  "Account updater, which refreshes stored cards when a bank reissues them; the `payments` quiz has network tokens only.",
-  "Payment SDK debugging inside the mobile Checkout SDKs (iOS, Android, React Native). \"Proxy and SDK debugging on web and mobile\" (`proxy-debug`) covers the browser side, what a phone app sends, and reading a gateway transcript.",
-  "Ruby on Rails and Sidekiq stack traces, and Sentry errors (Datadog is on the site)."
+  "Orchestration and routing: how routing rules work, and a retry on a second gateway. The site says only that an orchestrator routes each payment to the best gateway.",
+  "The vault: how it keeps the card and passes it to a gateway. The site compares network tokens with vault tokens and says the vault stays in PCI scope.",
+  "3DS2: the frictionless and challenge flows, and strong customer authentication. The site defines 3-D Secure in one line.",
+  "Declines and error mapping: blocked payments need a response of their own, and decline codes and API errors are separate lists (as of 2026-12-23). The site covers soft and hard declines, and how to tell a decline from a setup error.",
+  "Account updater, which refreshes stored cards when a bank reissues them.",
+  "Payment SDK debugging inside the mobile Checkout SDKs (iOS, Android, React Native). The site covers the browser side, what a phone app sends, and a gateway transcript.",
+  "Ruby on Rails and Sidekiq stack traces, and Sentry errors."
  ]
 };

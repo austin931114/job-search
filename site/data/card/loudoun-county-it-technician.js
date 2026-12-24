@@ -243,6 +243,8 @@ window.CARD["loudoun-county-it-technician"] = {
   }
  ],
  "missing": [
-  "point-of-sale device setup and faults (card readers, cash drawers, barcode readers, receipt printers) beyond one short paragraph in Windows accounts, PCs and the IT service desk and one practice question; RecTrac accounts and modules, because the posting names RecTrac (the site only says how to answer if you have not used it); ServiceNow basics, which appear only in passing."
+  "Point-of-sale device setup and faults: card readers, cash drawers, barcode readers and receipt printers. The site has one short paragraph and one practice question.",
+  "RecTrac accounts and modules, because the posting names RecTrac. The site only says how to answer if you have not used it.",
+  "ServiceNow basics, which the site names only in passing."
  ]
 };

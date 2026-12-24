@@ -16,7 +16,7 @@ window.CARD["capital-one-associate-data-scientist-us-card"] = {
  "risk": "the 90-minute CodeSignal notebook comes first, hidden tests score it, and 2026 candidates found the time tight, so drill timed pandas tasks now and ask the recruiter which test applies.",
  "first": [
   "code-data",
-  "stats",
+  "stats-basics",
   "bizcase"
  ],
  "short": [
@@ -100,14 +100,16 @@ window.CARD["capital-one-associate-data-scientist-us-card"] = {
   {
    "tier": "more",
    "ids": [
-    "stats"
+    "stats",
+    "stats-basics"
    ],
    "why": "the statistics role play: a regression table, its p-value and R-squared read aloud, an A/B test, and multicollinearity."
   },
   {
    "tier": "more",
    "ids": [
-    "bizcase"
+    "bizcase",
+    "case-worth"
    ],
    "why": "every 2025 and 2026 report that describes its case has arithmetic; its deeper guide has mental math practice."
   },
@@ -121,7 +123,8 @@ window.CARD["capital-one-associate-data-scientist-us-card"] = {
   {
    "tier": "more",
    "ids": [
-    "sql"
+    "sql",
+    "sql-more"
    ],
    "why": "live SQL with window functions and joins in a March 2026 round, and SQL items in the 2026 question bank."
   },
@@ -163,7 +166,8 @@ window.CARD["capital-one-associate-data-scientist-us-card"] = {
   {
    "tier": "more",
    "ids": [
-    "takehome"
+    "takehome",
+    "takehome-data"
    ],
    "why": "the Data Science Challenge, which Capital One still puts before Power Day, though none of the 2026 data science reports read in full had one."
   },

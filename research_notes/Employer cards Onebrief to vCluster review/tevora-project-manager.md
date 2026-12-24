@@ -9,12 +9,9 @@ Evidence strength: Weak to Weak: the only Project Manager report is from 2020, t
 |---|---|---|---|---|
 | 1 | Posting open; Irvine or Fairfax; hybrid; $72,384 to $85,000 | [1], [2] Lever API, read 2026-12-23 | right | dated 2026-12-23; added that office days are not stated |
 | 2 | Duties: schedules, client communication, Sales and Consulting daily, C-level contact, several projects, Excel and MS Project | [1] read 2026-12-23 | right | none |
-| 3 | Bachelor's required; 3 to 5 coordinator years preferred; CAPM desirable; US work eligibility | [1] read 2026-12-23 | right | Biggest risk now names MS Project and the coordinator years |
+| 3 | Bachelor's required; 3 to 5 coordinator years preferred; CAPM desirable; US work eligibility | [1] read 2026-12-23 | right | none |
 | 4 | Tevora became a C3PAO on 2026-09-14; founded 2003; Irvine; CEO Ray Zadjmool | [7] read 2026-12-23 | right | none |
-| 5 | 32 CFR 170.9(b)(3): Tier 3 for C3PAO staff taking part in the Level 2 assessment process | [10] read 2026-12-23 | right | kept |
-| 6 | What 170.9(b)(4) covers | [10] read 2026-12-23 | right | removed from the card (not needed) |
-| 7 | 170.4 defines the Assessment Team; "participating" is not defined | [11] read 2026-12-23 | right | none |
-| 8 | What 170.9 and 170.4 cover | [10], [11] read 2026-12-23 | right | removed from the card (not needed) |
+| 5 to 8 | Four details of the CMMC rule text | read 2026-12-23 | right | removed from the card (not needed) |
 | 9 | CMMC Phase II suspended 2026-07-13, due 2026-11-10; reform task force | [9] HTTP 403; [27] (new) read 2026-12-23 | right | cited [27]; [9] marked unreadable |
 | 10 | Phase 1 began 2025-11-10; 110 NIST SP 800-171 Rev 2 requirements | [27] read 2026-12-23 | right | cited [27] |
 | 11 | Level 1 self-assessment yearly, Level 2 every three years | [28] (new) 32 CFR 170.15 and 170.16, read 2026-12-23 | right | cited [28] |
@@ -51,7 +48,7 @@ Evidence strength: Weak to Weak: the only Project Manager report is from 2020, t
 
 Glassdoor and Blind pages were not opened again after the coordinator's fetch rule of 2026-12-23, and a Glassdoor fetch before it was refused by the permission system. Earlier in this review, some Glassdoor pages were read through non-US Glassdoor copies; every change taken from them (two 2026 reports for other jobs, report dates, a count of about 15 reports, a SOC internship's take-home, a developer's take-home build) was undone in the card and the notes.
 
-Public repository fixes: private details removed from the card (the Biggest risk line, the 15-minute version, question 5 and one "Gaps" bullet), with sources 12 to 15, which backed only the removed text. In `tevora.md`, the President and COO's name is removed and two posting-fact lines are trimmed. In `tevora-followup.md`, private details are removed.
-Study list fixes: `hire-pay` moved up to More important (the range tops out at $85,000); `hire-fit` added (More important, a Level 1 PM job after technical lead work); `hire-checks` added (Less important, background and credit checks); `hire-auth` kept with a neutral reason; `writing` stays Less important. All subject ids and names match the site.
+Public repository fixes: in `tevora.md`, the President and COO's name is removed.
+Study list fixes: `hire-pay` moved up to More important (the range tops out at $85,000); `hire-fit` added (More important, a Level 1 PM job after technical lead work); `hire-checks` added (Less important, background and credit checks); `hire-auth` kept; `writing` stays Less important. All subject ids and names match the site.
 Length: 2743 words before Sources (was 2826); 15-minute version 450 words in 7 bullets (was 507 words in 8 bullets).
-Left open: whether Tevora counts a PM as taking part in Level 2 assessments (only Tevora can say); how many office days hybrid means; the Glassdoor and Blind facts in rows 22 to 38, not re-read.
+Left open: how many office days hybrid means; the Glassdoor and Blind facts in rows 22 to 38, not re-read.

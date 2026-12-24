@@ -97,14 +97,16 @@ window.CARD["coinbase-data-analytics-engineer"] = {
   {
    "tier": "more",
    "ids": [
-    "sql"
+    "sql",
+    "sql-more"
    ],
    "why": "4 SQL questions in the reported screen, plus a SQL final round."
   },
   {
    "tier": "more",
    "ids": [
-    "model"
+    "model",
+    "model-worked"
    ],
    "why": "star schemas are named; a modeling round is reported."
   },
@@ -188,7 +190,8 @@ window.CARD["coinbase-data-analytics-engineer"] = {
   {
    "tier": "more",
    "ids": [
-    "ai-tools"
+    "ai-tools",
+    "code-ai"
    ],
    "why": "responsible generative AI with human oversight is required; the AI questions and the AI-assisted round."
   },
@@ -219,6 +222,13 @@ window.CARD["coinbase-data-analytics-engineer"] = {
     "ind-fin"
    ],
    "why": "the content for that answer. It explains how Coinbase earns money from trading, USDC and staking, sums up the GENIUS Act's stablecoin rules, and has a practice answer on how much crypto this job needs; it does not explain how crypto itself works."
+  },
+  {
+   "tier": "more",
+   "ids": [
+    "ind-crypto"
+   ],
+   "why": "for the recruiter's question about crypto : what a wallet holds, how a transfer becomes final, and how staking works."
   },
   {
    "tier": "more",
@@ -319,7 +329,5 @@ window.CARD["coinbase-data-analytics-engineer"] = {
    "why": "read only its order book part, for the recruiter's crypto question: what an order book is and how an exchange's matching engine pairs buy and sell orders, written for stock and futures exchanges; no round is known to test it."
   }
  ],
- "missing": [
-  "Crypto basics for the recruiter's crypto question, narrowed on 2026-12-23: `ind-fin` now explains how Coinbase earns money from trading, USDC and staking, the GENIUS Act, and how much crypto this job needs, and Employer market: Databento (`market-databento`) explains the order book and how an exchange's matching engine pairs buy and sell orders, for stock and futures exchanges. Still missing: what a wallet and an onchain transfer are, and how staking works: no subject explains them (`payments` covers card networks only)."
- ]
+ "missing": []
 };

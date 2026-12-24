@@ -261,7 +261,7 @@ Tools, counted in all 35 postings (the six groups and "other infra"). A tool tha
 | GitHub Actions | 2 | 110 180 | GitHub Actions: how a workflow works |
 | Ansible | 2, and 039 requires it | 039 091 | Ansible: setting up servers |
 | Datadog | 2 | 085 091 | Datadog: the Agent, its keys and checks, and a broken integration |
-| PowerShell | 5, one line in each, mostly as one of several languages | 075 091 110 198 204 | Windows Server and PowerShell, for a Linux person: still Less important |
+| PowerShell | 5, mostly as one of several languages | 075 091 110 198 204 | Windows Server and PowerShell, for a Linux person: still Less important |
 | Splunk, Redis, MongoDB, DynamoDB | 0 | none | Less important. DynamoDB is different for AWS support jobs, where 56 of 78 postings name it (note 22) |
 
 ### Inferences

@@ -152,7 +152,8 @@ window.CARD["twilio-software-engineer-l2"] = {
   {
    "tier": "more",
    "ids": [
-    "aieval"
+    "aieval",
+    "ai-live"
    ],
    "why": "offline and online evals and LLM-as-judge in the posting."
   },
@@ -175,18 +176,40 @@ window.CARD["twilio-software-engineer-l2"] = {
    "why": "it uses Twilio's per-message price as its usage pricing example and explains net revenue retention, close to Twilio's dollar-based net expansion."
   },
   {
-   "tier": "less",
+   "tier": "more",
+   "ids": [
+    "ml-basics",
+    "docker",
+    "k8s",
+    "pipeline",
+    "design-access",
+    "dynamo",
+    "monitoring",
+    "aicost",
+    "stream"
+   ],
+   "why": "all named in the posting (Docker and Kubernetes, GitOps and CI/CD, storage for many tenants, DynamoDB, monitoring, inference cost, Spark or Kafka); no reports either way."
+  },
+  {
+   "tier": "more",
    "ids": [
     "gpu"
    ],
    "why": "serving self-hosted LLMs with TGI or vLLM, named in the posting; no reports either way."
   },
   {
-   "tier": "less",
+   "tier": "more",
    "ids": [
     "warehouse"
    ],
    "why": "Parquet files and Iceberg or Delta tables with versions, for the versioned datasets the posting names; no reports either way."
+  },
+  {
+   "tier": "less",
+   "ids": [
+    "iam"
+   ],
+   "why": "secure access to training data on AWS, which the posting asks for without naming IAM; no reports either way."
   },
   {
    "tier": "less",
@@ -197,11 +220,18 @@ window.CARD["twilio-software-engineer-l2"] = {
     "hire-pay"
    ],
    "why": "."
+  },
+  {
+   "tier": "less",
+   "ids": [
+    "ind-voice"
+   ],
+   "why": "what Twilio's customers build: phone agents, signed caller ID and business texts; for \"why Twilio\"."
   }
  ],
  "missing": [
-  "A timed build of a small HTTP service with update, delete and an aggregate query (latest, minimum, maximum), or a chat server. `code-build` has the staged store and a FastAPI create and read.",
-  "ML platform basics named in the posting: experiment tracking. The site has only a model registry row and a short MLflow note.",
+  "A timed build of a small HTTP service with update, delete and an aggregate query (latest, minimum, maximum), or a chat server. The site has a program built in stages and a FastAPI create and read.",
+  "Experiment tracking, named in the posting. The site has only a model registry row and a short MLflow note.",
   "Multi-tenant storage for training and eval data on AWS (S3 prefixes, IAM, KMS, audit)."
  ]
 };

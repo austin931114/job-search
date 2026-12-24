@@ -20,7 +20,7 @@ window.CARD["oddball-integration-engineer"] = {
   "code-data"
  ],
  "short": [
-  "Ask the recruiter which contract this role is on, and what checks come after an offer (see the block above).",
+  "Ask the recruiter which contract this role is on (see the block above).",
   "The work: build REST APIs and data integrations that map and load CMS data files, write tested code, build pipelines on AWS, and troubleshoot data and interoperability issues during testing, to help replace legacy Medicare claims processing (as of 2026-12-23).",
   "Expect four steps within a few weeks (as of 2026-12-23). Other Oddball roles reported hands-on questions and fault cases (an AWS server, an app in Docker) and, for a software engineer, a skills test (dates not shown) [candidate reports only, 2 of 4]. Dated reports for other roles: a DevOps loop went from an HR screen to a Zoom interview with developers to the direct manager, over about 2 months, and a 2023 loop had a phone technical screen, pair programming and a final talk with a VP (as of 2023 to 2025-06) [candidate reports only, 2 of 4].",
   "Practice: a small Python job that reads a claims-like file, checks and maps each field, loads it, and reports rejected rows with reasons; then expose the result through a small REST API with tests [inferred from JD].",
@@ -82,7 +82,7 @@ window.CARD["oddball-integration-engineer"] = {
   "notes": []
  },
  "ask": [
-  "What checks come after an offer, and how long do they take before the first day?",
+  "What are the four interview steps, and who runs each one?",
   "Which contract is this role on: Oddball's CWF task order, which runs to March 2027 with options to June 2027, or work for the prime contractor that other postings for this team mention? How is the work split, and what comes after March 2027?",
   "Which CMS data files will I map first, and in what formats?",
   "How do you prove that a new integration gives the same results as the legacy claims checks?",
@@ -170,6 +170,13 @@ window.CARD["oddball-integration-engineer"] = {
   {
    "tier": "more",
    "ids": [
+    "ind-health"
+   ],
+   "why": "knowing healthcare or claims data is a plus in the posting: how a claim moves from provider to payer, what one claim line holds, and common denial reasons; the claims checks this team rebuilds are explained in Medicare claims, drug claims and payment checks."
+  },
+  {
+   "tier": "more",
+   "ids": [
     "hc-payment"
    ],
    "why": "the work is most likely on the CWF; how Part A and B claims flow and what the CWF checks before payment."
@@ -182,12 +189,18 @@ window.CARD["oddball-integration-engineer"] = {
    "why": "COBOL or mainframe work is a plus in the posting; reading copybook files and proving the new flow lost nothing."
   },
   {
-   "tier": "less",
+   "tier": "more",
    "ids": [
-    "git",
     "code-read"
    ],
-   "why": "code reviews."
+   "why": "taking part in code reviews is a named duty."
+  },
+  {
+   "tier": "less",
+   "ids": [
+    "git"
+   ],
+   "why": "the posting names code reviews, not Git itself."
   },
   {
    "tier": "less",
@@ -220,13 +233,6 @@ window.CARD["oddball-integration-engineer"] = {
   {
    "tier": "less",
    "ids": [
-    "ind-health"
-   ],
-   "why": "how a claim moves from provider to payer, what one claim line holds, and common denial reasons; the claims checks this team rebuilds are explained in Medicare claims, drug claims and payment checks."
-  },
-  {
-   "tier": "less",
-   "ids": [
     "oa-start"
    ],
    "why": "one Oddball software engineer report mentions a skills test, platform not known; ask which test it is."
@@ -240,7 +246,5 @@ window.CARD["oddball-integration-engineer"] = {
    "why": "the background check and Form I-9 after an offer, and the authorization questions every form asks."
   }
  ],
- "missing": [
-  "the background check process for federal contractor staff. Now on the site: health care data standards such as HL7 and FHIR, with the 837 and 835 claim files, in Healthcare data and privacy rules."
- ]
+ "missing": []
 };

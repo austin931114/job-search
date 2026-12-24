@@ -107,6 +107,13 @@ window.CARD["keeper-security-technical-implementation-specialist"] = {
   {
    "tier": "more",
    "ids": [
+    "access-life"
+   ],
+   "why": "provisioning is a named duty: how a hire, a job change and a departure reach every app."
+  },
+  {
+   "tier": "more",
+   "ids": [
     "oa-self"
    ],
    "why": "the personality list of adjectives reported in 2025."
@@ -138,6 +145,13 @@ window.CARD["keeper-security-technical-implementation-specialist"] = {
     "os"
    ],
    "why": "Windows and PowerShell for a Linux person; macOS differences."
+  },
+  {
+   "tier": "more",
+   "ids": [
+    "windows"
+   ],
+   "why": "PowerShell and Windows troubleshooting are named in the posting, and Active Directory is a required concept."
   },
   {
    "tier": "more",
@@ -212,20 +226,28 @@ window.CARD["keeper-security-technical-implementation-specialist"] = {
    "why": "the job runs the rollout through training and a clean handoff."
   },
   {
-   "tier": "less",
+   "tier": "more",
    "ids": [
     "pm-people",
     "pm-risk",
     "plan"
    ],
-   "why": "milestones, owners, risks and decisions; no reports either way."
+   "why": "tracking milestones, owners, risks and decisions across several projects is a named duty; no reports either way."
   },
   {
-   "tier": "less",
+   "tier": "more",
    "ids": [
     "writing"
    ],
-   "why": "runbooks and handoff notes."
+   "why": "writing runbooks and handoff notes is a named duty."
+  },
+  {
+   "tier": "more",
+   "ids": [
+    "k8s",
+    "terraform"
+   ],
+   "why": "experience with Kubernetes or Terraform is preferred in the posting."
   },
   {
    "tier": "less",
@@ -239,11 +261,9 @@ window.CARD["keeper-security-technical-implementation-specialist"] = {
    "tier": "less",
    "ids": [
     "net-tools",
-    "tls",
-    "k8s",
-    "terraform"
+    "tls"
    ],
-   "why": "(preferred)."
+   "why": "for a connection or a certificate that fails; not named in the posting."
   },
   {
    "tier": "less",
@@ -278,8 +298,8 @@ window.CARD["keeper-security-technical-implementation-specialist"] = {
   }
  ],
  "missing": [
-  "Password managers and privileged access management: zero-knowledge encryption, vaults and shared folders, just-in-time access and session recording. No subject covers them (the site uses \"privileged access\" only as an audit term, and \"password manager\" only in a note on passkeys). Now on the site: scheduled secret rotation and why it can break apps, for AWS Secrets Manager, in Permissions: IAM, credentials and secrets.",
-  "Directory sync: how a sync tool reads organizational units and groups. Now on the site: LDAP binds and searches, a term in Sign-in: OAuth, OpenID Connect, SAML and tokens.",
-  "Rolling out an endpoint app at scale: browser extensions and desktop apps by Group Policy or device management. Now on the site: going live in small steps, a pilot team first and then everyone, with a number to watch and a way back, in From a demo to real use, and what Group Policy is, in Operating system basics. Still missing: pushing an extension or a desktop app to every PC."
+  "Password managers and privileged access management: zero-knowledge encryption, vaults and shared folders, just-in-time access and session recording.",
+  "Directory sync: how a sync tool reads organizational units and groups.",
+  "Rolling out an endpoint app at scale: pushing a browser extension or a desktop app to every PC by Group Policy or device management."
  ]
 };

@@ -133,7 +133,8 @@ window.CARD["ellkay-epmo-ai-business-analyst"] = {
   {
    "tier": "more",
    "ids": [
-    "aieval"
+    "aieval",
+    "ai-live"
    ],
    "why": "monitoring the accuracy of AI workflows."
   },
@@ -171,6 +172,13 @@ window.CARD["ellkay-epmo-ai-business-analyst"] = {
     "pm-risk"
    ],
    "why": "risk identification is one of the four automation targets."
+  },
+  {
+   "tier": "more",
+   "ids": [
+    "pm-intake"
+   ],
+   "why": "automating project intake and keeping a prioritized backlog are named duties: scoring requests, one front door, and saying \"not now\" with a reason."
   },
   {
    "tier": "more",
@@ -279,6 +287,6 @@ window.CARD["ellkay-epmo-ai-business-analyst"] = {
   }
  ],
  "missing": [
-  "Legacy archiving, as context for ELLKAY's project portfolio: what an archive and decommission project for an old clinical system involves (the LKOasis side of the business). Narrowed on 2026-12-23: Moving data off a legacy system (`legacy-move`) now covers the migration side (the inventory, the field map, patient matching, reconciliation, and keeping the old system read-only until it is turned off), but not an archive that keeps old records viewable after the system is gone; `ind-health` explains TEFCA and QHINs and names CommonWell, and Healthcare data and privacy rules covers HIPAA, PHI, HL7 and FHIR."
+  "Legacy archiving, as context for ELLKAY's project portfolio (the LKOasis side of the business): an archive that keeps old records viewable after a clinical system is turned off. The site covers the migration side."
  ]
 };

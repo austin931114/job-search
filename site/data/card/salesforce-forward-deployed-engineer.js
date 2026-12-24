@@ -126,9 +126,17 @@ window.CARD["salesforce-forward-deployed-engineer"] = {
    "ids": [
     "oa-code",
     "tests",
-    "code-puzzle"
+    "code-puzzle",
+    "code-ai"
    ],
    "why": "the HackerRank step; confirm the test with the recruiter first."
+  },
+  {
+   "tier": "more",
+   "ids": [
+    "ai-tools"
+   ],
+   "why": "daily work with AI coding tools such as Cursor and Claude is named in the posting."
   },
   {
    "tier": "more",
@@ -144,6 +152,18 @@ window.CARD["salesforce-forward-deployed-engineer"] = {
     "design-connect"
    ],
    "why": "integration code and Salesforce API limits."
+  },
+  {
+   "tier": "more",
+   "ids": [
+    "pipes",
+    "warehouse",
+    "api",
+    "model",
+    "dash",
+    "worktools"
+   ],
+   "why": "data pipelines on Data 360, Snowflake and Databricks, API design, data models, and KPI reports for customers are named in the posting; the last subject shows how to answer for a tool you have not used."
   },
   {
    "tier": "more",
@@ -181,17 +201,6 @@ window.CARD["salesforce-forward-deployed-engineer"] = {
   {
    "tier": "less",
    "ids": [
-    "pipes",
-    "warehouse",
-    "api",
-    "worktools",
-    "ai-tools"
-   ],
-   "why": "."
-  },
-  {
-   "tier": "less",
-   "ids": [
     "why",
     "recruiter",
     "questions",
@@ -209,7 +218,8 @@ window.CARD["salesforce-forward-deployed-engineer"] = {
   }
  ],
  "missing": [
-  "Agentforce in depth (the reasoning engine, Agent Script, testing, Observability) and Data 360 with zero-copy access to Snowflake and Databricks: the site's Salesforce topic gives Agentforce one row.",
-  "Agentic Work Units, one paragraph. Where the site differs: `rounds-fde` cites one report for Salesforce's timed test (the roadmap and four FDE reports now back it) and leaves out the on-site rule."
+  "Agentforce in depth: the reasoning engine, Agent Script, testing and Observability. The site's Salesforce topic gives Agentforce one row.",
+  "Data 360 with zero-copy access to Snowflake and Databricks.",
+  "Agentic Work Units, one paragraph."
  ]
 };

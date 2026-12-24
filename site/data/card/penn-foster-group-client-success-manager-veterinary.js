@@ -16,8 +16,8 @@ window.CARD["penn-foster-group-client-success-manager-veterinary"] = {
  "risk": "pay is not posted, so the $80,000 floor cannot be checked until the recruiter screen, and the job is scored on renewals, net revenue retention and forecasts, which your CV does not show.",
  "first": [
   "tam-account",
-  "onboarding",
-  "hire-pay"
+  "renewals",
+  "onboarding"
  ],
  "short": [
   "What decides it: being the business owner of a book of strategic veterinary accounts: account plans and joint success plans, regular business reviews, health and adoption tracking, early risk plans, renewal planning \"to protect recurring bookings\", expansion with Sales, and clean CRM records and forecasts (as of 2026-11-12).",

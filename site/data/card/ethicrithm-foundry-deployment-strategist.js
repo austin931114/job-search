@@ -147,11 +147,11 @@ window.CARD["ethicrithm-foundry-deployment-strategist"] = {
    "why": "the posting names AI solutions, adoption and measuring the value delivered."
   },
   {
-   "tier": "less",
+   "tier": "more",
    "ids": [
     "model"
    ],
-   "why": "the posting prefers modeling experience; no reports either way."
+   "why": "deep experience with data, modeling included, is named in the posting; no reports either way."
   },
   {
    "tier": "less",
@@ -197,6 +197,6 @@ window.CARD["ethicrithm-foundry-deployment-strategist"] = {
   }
  ],
  "missing": [
-  "Palantir Foundry and AIP basics (how data, logic and apps fit together in Foundry). The site names them only in passing, in Forward deployed interviews, round by round; its other \"Foundry\" pages are about Microsoft Foundry, a different product. Now on the site: the learning round (learn an unfamiliar query language during the interview) in Explain it in plain words, with the exercise \"A query language you have never seen\"."
+  "Palantir Foundry and AIP basics: how data, logic and apps fit together in Foundry. The site names them only in passing; its other \"Foundry\" pages are about Microsoft Foundry, a different product."
  ]
 };

@@ -16,8 +16,8 @@ window.CARD["pointclickcare-database-analyst-data-operations"] = {
  "risk": "two required screening questions ask your years writing SQL in Microsoft SQL Server (less than 3, or 3+) and whether you have changed live production data with SQL scripts; your CV names SQL Server at one employer, and the core of the job (transaction-safe production data fixes) is not described in your CV, so a SQL test will decide it (as of 2026-12-23).",
  "first": [
   "sql",
+  "db-release",
   "db-locks",
-  "db-change",
   "quality"
  ],
  "short": [
@@ -82,7 +82,8 @@ window.CARD["pointclickcare-database-analyst-data-operations"] = {
   {
    "tier": "more",
    "ids": [
-    "sql"
+    "sql",
+    "sql-more"
    ],
    "why": "hand-written SQL from a schema, with joins, functions and keys."
   },
@@ -175,6 +176,21 @@ window.CARD["pointclickcare-database-analyst-data-operations"] = {
    "why": "a SQL test is in every database report found."
   },
   {
+   "tier": "more",
+   "ids": [
+    "incident"
+   ],
+   "why": "taking part in the shared on-call rotation is a named duty."
+  },
+  {
+   "tier": "more",
+   "ids": [
+    "git",
+    "scripts"
+   ],
+   "why": "Git, and scripting in Bash or PowerShell, are preferred in the posting."
+  },
+  {
    "tier": "less",
    "ids": [
     "oa-start",
@@ -185,10 +201,9 @@ window.CARD["pointclickcare-database-analyst-data-operations"] = {
   {
    "tier": "less",
    "ids": [
-    "incident",
     "postmortem"
    ],
-   "why": "the shared on-call rotation."
+   "why": "the review after a bad on-call night; not named in the posting."
   },
   {
    "tier": "less",
@@ -197,14 +212,6 @@ window.CARD["pointclickcare-database-analyst-data-operations"] = {
     "db-server"
    ],
    "why": "a slow fix script, and the server under it."
-  },
-  {
-   "tier": "less",
-   "ids": [
-    "git",
-    "scripts"
-   ],
-   "why": "Git, Bash or PowerShell are preferred."
   },
   {
    "tier": "less",

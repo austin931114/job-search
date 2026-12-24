@@ -95,6 +95,13 @@ window.CARD["singlestore-support-engineer"] = {
   {
    "tier": "more",
    "ids": [
+    "sql"
+   ],
+   "why": "SQL query optimization is required in the posting."
+  },
+  {
+   "tier": "more",
+   "ids": [
     "method",
     "code-read"
    ],
@@ -109,6 +116,15 @@ window.CARD["singlestore-support-engineer"] = {
     "net-tools"
    ],
    "why": "memory, large logs, disk I/O and throughput (iperf3), all hands-on."
+  },
+  {
+   "tier": "more",
+   "ids": [
+    "k8s",
+    "k8s-bad",
+    "process"
+   ],
+   "why": "a solid Kubernetes and system administration skill set is required."
   },
   {
    "tier": "more",
@@ -156,9 +172,19 @@ window.CARD["singlestore-support-engineer"] = {
    "why": "aggregators, leaves, shard keys and skew, rowstore against columnstore, and reading EXPLAIN and PROFILE for rows moving between leaves."
   },
   {
+   "tier": "more",
+   "ids": [
+    "reply",
+    "incident",
+    "explain",
+    "aws-core",
+    "survive"
+   ],
+   "why": "email and live support, critical outages, plain explanations for many kinds of users, AWS or Google Cloud, and removing single points of failure are all named in the posting."
+  },
+  {
    "tier": "less",
    "ids": [
-    "sql",
     "db-copies",
     "db-change",
     "db-products",
@@ -166,14 +192,6 @@ window.CARD["singlestore-support-engineer"] = {
     "db-connect"
    ],
    "why": "."
-  },
-  {
-   "tier": "less",
-   "ids": [
-    "k8s",
-    "k8s-bad"
-   ],
-   "why": "the posting's solid Kubernetes ask."
   },
   {
    "tier": "less",
@@ -186,7 +204,6 @@ window.CARD["singlestore-support-engineer"] = {
    "tier": "less",
    "ids": [
     "stream",
-    "process",
     "linux-net",
     "linux-inside"
    ],
@@ -195,12 +212,7 @@ window.CARD["singlestore-support-engineer"] = {
   {
    "tier": "less",
    "ids": [
-    "incident",
-    "reply",
     "angry",
-    "explain",
-    "aws-core",
-    "survive",
     "design-cloud",
     "design-blocks",
     "recruiter",
@@ -222,8 +234,8 @@ window.CARD["singlestore-support-engineer"] = {
   }
  ],
  "missing": [
-  "Database memory and allocators: memory limits, and a leaf out of memory. \"Distributed SQL: shards, Raft and clocks\" (`distsql`) says only that rowstore tables live in memory and that version 10 adds MV_MEMORY_USAGE, a view of the largest memory users.",
-  "Native ingest pipelines: CREATE PIPELINE from Kafka or S3, then START PIPELINE; a stalled pipeline.",
-  "A database on Kubernetes through an operator: its volumes and upgrades. \"Running Kubernetes yourself: RKE2, controllers and support bundles\" (`k8s-self`) explains custom resources and the controller behind an operator, but not a database run by one."
+  "Database memory and allocators: memory limits, and a leaf that runs out of memory. The site says only that rowstore tables live in memory, and names version 10's view of the largest memory users.",
+  "Native ingest pipelines: CREATE PIPELINE from Kafka or S3, then START PIPELINE, and a pipeline that stalls.",
+  "A database run on Kubernetes by an operator: its volumes and upgrades. The site explains custom resources and the controller behind an operator."
  ]
 };

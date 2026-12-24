@@ -82,7 +82,8 @@ window.CARD["rvo-health-data-analyst"] = {
   {
    "tier": "more",
    "ids": [
-    "sql"
+    "sql",
+    "sql-more"
    ],
    "why": "2+ years of advanced SQL is the first requirement; cohorts, windows and ratios."
   },
@@ -162,16 +163,22 @@ window.CARD["rvo-health-data-analyst"] = {
    "why": "what consumer health privacy laws require of marketing data from health sites and apps."
   },
   {
-   "tier": "less",
+   "tier": "more",
    "ids": [
     "looker",
     "warehouse",
+    "code-data",
+    "aidata",
+    "ai-tools"
+   ],
+   "why": "LookML and Tableau, BigQuery or Snowflake, Python or R, and AI assistants whose work you check are all named in the posting."
+  },
+  {
+   "tier": "less",
+   "ids": [
     "dash",
     "quality",
     "reconcile",
-    "code-data",
-    "aidata",
-    "ai-tools",
     "explain",
     "vague",
     "takehome",
@@ -191,7 +198,7 @@ window.CARD["rvo-health-data-analyst"] = {
   }
  ],
  "missing": [
-  "Health content and marketing analytics (search traffic, and conversion from an article to a coupon): the core of RVO's brands. Nearest on the site: conversion rate in the study guide section \"Ecommerce basics: the order, the funnel and the numbers\", and the steps from a drug search to a fill in the section \"Drug discount cards: the money flow and per-fill metrics\".",
-  "Decision engines (rules or models that pick an offer, and how to prove they work): a named duty."
+  "Health content and marketing analytics, the core of RVO's brands: search traffic, and conversion from an article to a coupon. The site covers the steps from a drug search to a fill.",
+  "Decision engines, a named duty: rules or models that pick an offer, and how to prove they work."
  ]
 };

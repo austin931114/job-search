@@ -32,7 +32,7 @@ Evidence strength: Weak to Weak: three short Glassdoor reports that do not name 
 | 23 | $333 million at $3.5 billion; $329 million credit | [8] [9] | not re-read: blocked (HTTP 403) | already labelled |
 | 24 | Note: the owner's pay answer on the form | vultr-fde.md | wrong for a public repo | now "check the tracker note" |
 
-Public repository fixes: the owner's form pay answer removed from `vultr-fde.md`. The card had none.
+Public repository fixes: one pay line in `vultr-fde.md`.
 Study list fixes: `hire-pay` named by its title in the 15-minute version; an `oa-start` line added earlier was removed again, because its only evidence came from the withdrawn scripted read.
 Length: 3000 words before Sources (was 3247); 15-minute version 537 words (was 522).
 Left open: which shift this opening is; whether the four interviews belong to the January 2026 or the October 2025 report; tracker row 100 still shows $160,000.

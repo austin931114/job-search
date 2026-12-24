@@ -18,7 +18,6 @@ window.SITES = {
   "futureproductanalyst.substack.com": "Blog",
   "whatstheimpact.com": "Blog (sells a course)",
   "read.futureproofds.com": "Blog",
-  "ameena5432.substack.com": "Blog",
   "www.nei.nih.gov": "US National Eye Institute",
   "www.saasmetricsboard.com": "SaaS Metrics Standards Board",
   "www.w3.org": "W3C",

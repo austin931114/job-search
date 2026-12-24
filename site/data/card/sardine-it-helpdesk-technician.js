@@ -170,8 +170,8 @@ window.CARD["sardine-it-helpdesk-technician"] = {
   }
  ],
  "missing": [
-  "Mac fleet work in Jamf beyond updates: enrollment, smart groups, configuration profiles, Self Service and FileVault keys. `patch` covers enforced updates and the bootstrap token.",
-  "Okta for a help desk: Okta Verify, FastPass, YubiKeys, factor resets, Temporary Access Codes and group rules. `access-life` covers what Okta does when an account is deactivated, suspended or deleted.",
-  "Mac network tools (Wireless Diagnostics, `networkQuality`, `scutil --dns`); `net-tools` covers curl, dig and traceroute."
+  "Mac fleet work in Jamf beyond updates: enrollment, smart groups, configuration profiles, Self Service and FileVault keys. The site covers enforced updates and the bootstrap token.",
+  "Okta for a help desk: Okta Verify, FastPass, YubiKeys, factor resets, Temporary Access Codes and group rules. The site covers what Okta does when an account is deactivated, suspended or deleted.",
+  "Mac network tools (Wireless Diagnostics, networkQuality, scutil --dns). The site covers curl, dig and traceroute."
  ]
 };

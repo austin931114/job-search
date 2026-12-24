@@ -23,7 +23,7 @@ window.CARD["elevenlabs-forward-deployed-engineer"] = {
   "The loop: recruiter, a 60-minute CodeSignal test, live Python in a shared Google Doc, a customer case drawn on Excalidraw, then the CTO or a founder (as of 2026-11). The order rests on one guide and one detailed report. One prep site names CoderPad or Codility for the test instead, and says partial scores have not been enough to pass (as of 2026-06) [candidate reports only, unnamed quotes], so ask the recruiter which platform it is.",
   "What decides it: the live coding and the case. Practice one Python task where a tree of objects passes a setting down and changes arrive over time, and one 45-minute customer case that starts with questions, not a design (as of 2025) [candidate reports only, 1 of 1 detailed].",
   "Biggest gap: no voice or audio work in the CV (report 079). Honest answer: say so, then show the closest work (the multi-agent support chatbot at Volvo Cars, the tool-calling agent at Proptimal) and what carries over: tools, guardrails, evaluation [inferred from JD].",
-  "Location risk: in the one detailed report, a verbal yes fell through because the team wanted the person in San Francisco; the writer was based in the UK, and the company also cited immigration risk (as of 2025) [candidate reports only]. The posting is remote US with a preference for New York or San Francisco (as of 2026-12-23). Ask early.",
+  "Location risk: in the one detailed report, a verbal yes fell through because the team wanted the person in San Francisco; the writer was based in the UK (as of 2025) [candidate reports only]. The posting is remote US with a preference for New York or San Francisco (as of 2026-12-23). Ask early.",
   "Why ElevenLabs: enterprise is 55% of revenue and its agents handle more than 15 million conversations a week, so forward deployed work is where the company grows (as of 2026-09)."
  ],
  "steps": {
@@ -92,7 +92,8 @@ window.CARD["elevenlabs-forward-deployed-engineer"] = {
   {
    "tier": "more",
    "ids": [
-    "code-data"
+    "code-data",
+    "code-build"
    ],
    "why": "the live round is a Python task with rules that interact."
   },
@@ -137,6 +138,13 @@ window.CARD["elevenlabs-forward-deployed-engineer"] = {
     "agents"
    ],
    "why": "ElevenAgents is the product you would deploy."
+  },
+  {
+   "tier": "more",
+   "ids": [
+    "ind-voice"
+   ],
+   "why": "the product you would deploy: how a voice agent answers in about a second, takes turns, handles interruptions and hands over to a person."
   },
   {
    "tier": "more",
@@ -210,7 +218,5 @@ window.CARD["elevenlabs-forward-deployed-engineer"] = {
    "why": "for \"why ElevenLabs\": priced in credits per character of speech, and the EU AI Act rule for AI voice agents."
   }
  ],
- "missing": [
-  "voice agents (speech to text, text to speech, turn-taking, interruptions and the time budget of a spoken reply), which is the core of ElevenAgents; no subject covers voice, and the nearest item is one Less important practice question on streaming speech to text [inferred from JD]."
- ]
+ "missing": []
 };

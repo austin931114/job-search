@@ -164,15 +164,22 @@ window.CARD["verisign-site-reliability-engineer-ai-platform"] = {
    "why": "certificate rotation, etcd snapshots and upgrades on clusters you run yourself."
   },
   {
-   "tier": "less",
+   "tier": "more",
    "ids": [
     "net-short",
+    "docker",
+    "scripts"
+   ],
+   "why": "a basic understanding of networking, containers, and scripting in Python or Bash are named in the posting."
+  },
+  {
+   "tier": "less",
+   "ids": [
     "tcp",
     "tls",
     "lb",
     "firewalls",
     "net-tools",
-    "docker",
     "release",
     "design-infra",
     "iam",
@@ -188,7 +195,6 @@ window.CARD["verisign-site-reliability-engineer-ai-platform"] = {
     "hw-diag",
     "pm-risk",
     "explain",
-    "scripts",
     "ai-tools",
     "ready",
     "why-that",
@@ -210,14 +216,15 @@ window.CARD["verisign-site-reliability-engineer-ai-platform"] = {
   {
    "tier": "less",
    "ids": [
-    "code-puzzle"
+    "code-puzzle",
+    "code-sre"
    ],
    "why": "no reports either way for SRE; one light session."
   }
  ],
  "missing": [
-  "Serving LLMs on your own hardware: model storage shared by many teams. The closest site text is the case \"The model server never finishes starting\" in `k8s-bad` (a model file loaded over the network).",
-  "Bare-metal Kubernetes upkeep: admission policies such as Kyverno.",
-  "Registry versus registrar: the site covers registrars only as where name servers are set, and `ind-sec` the registry's fee for each name."
+  "Model storage shared by many teams when you serve LLMs on your own hardware. The closest site text is the case \"The model server never finishes starting\".",
+  "Admission policies such as Kyverno for bare-metal Kubernetes.",
+  "Registry against registrar. The site covers registrars only as where name servers are set, and the registry's fee for each name."
  ]
 };

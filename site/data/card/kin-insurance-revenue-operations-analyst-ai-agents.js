@@ -17,6 +17,7 @@ window.CARD["kin-insurance-revenue-operations-analyst-ai-agents"] = {
  "first": [
   "aieval",
   "agents",
+  "ind-voice",
   "stats"
  ],
  "short": [
@@ -80,7 +81,8 @@ window.CARD["kin-insurance-revenue-operations-analyst-ai-agents"] = {
   {
    "tier": "more",
    "ids": [
-    "aieval"
+    "aieval",
+    "ai-live"
    ],
    "why": "agent QA is the first duty."
   },
@@ -90,6 +92,13 @@ window.CARD["kin-insurance-revenue-operations-analyst-ai-agents"] = {
     "agents"
    ],
    "why": "building and deploying agents."
+  },
+  {
+   "tier": "more",
+   "ids": [
+    "ind-voice"
+   ],
+   "why": "QA of AI phone agents at scale: a scoring rubric, which calls to listen to, and what to check when transfers drop."
   },
   {
    "tier": "more",
@@ -197,8 +206,6 @@ window.CARD["kin-insurance-revenue-operations-analyst-ai-agents"] = {
    "why": "the quote, bind, renewal and cross-sell funnel that the sales and cross-sell agents work in, with Kin's figures."
   }
  ],
- "missing": [
-  "QA of voice AI agents in a contact center: call scoring, transfer and handle-time metrics, listening to recordings at scale. No subject covers voice agents or contact-center numbers."
- ],
+ "missing": [],
  "market": "market-kin"
 };

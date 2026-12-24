@@ -16,6 +16,7 @@ window.CARD["american-forests-data-systems-administrator"] = {
  "risk": "Airtable, the main tool, is not on your CV and 263 people had applied by 2026-12-23, so do a short Airtable tutorial now and bring a sketch of a base for agreements and tree allocations to the first call.",
  "first": [
   "model",
+  "ind-grants",
   "why",
   "hire-intro"
  ],
@@ -82,6 +83,13 @@ window.CARD["american-forests-data-systems-administrator"] = {
     "model"
    ],
    "why": "what one row means, and a bridge table for allocations across agreements and projects."
+  },
+  {
+   "tier": "more",
+   "ids": [
+    "ind-grants"
+   ],
+   "why": "the core of the job: one tracker for agreements, deliverables and tree allocations that counts nothing twice and stays in step with Unanet and Raiser's Edge."
   },
   {
    "tier": "more",
@@ -254,6 +262,13 @@ window.CARD["american-forests-data-systems-administrator"] = {
   {
    "tier": "more",
    "ids": [
+    "access-life"
+   ],
+   "why": "managing user access and permissions is a named duty: what happens at a hire, a job change and a departure, and the record an auditor checks."
+  },
+  {
+   "tier": "more",
+   "ids": [
     "code-data"
    ],
    "why": "Python for data transformation is a nice-to-have in the posting."
@@ -271,11 +286,18 @@ window.CARD["american-forests-data-systems-administrator"] = {
     "code-puzzle"
    ],
    "why": "no reports either way; no test or coding round is reported, and the posting names none."
+  },
+  {
+   "tier": "less",
+   "ids": [
+    "pm-intake"
+   ],
+   "why": "staff will ask for new fields, views and reports; one front door and a simple score keep that queue fair; no reports either way."
   }
  ],
  "missing": [
-  "Airtable permissions: who may create, edit, comment on or only read a base: Work tracking tools by name: Jira, Asana, Airtable, Smartsheet, MS Project now covers base design with linked records, lookups and rollups, views, automations, interfaces and synced tables, but shows access only as interface pages built for each audience, not Airtable's permission levels.",
-  "Nonprofit systems of record: Raiser's Edge for fundraising and Unanet for finance, and the keys that tie them to program data: ind-gov explains how nonprofits mix agency contracts, grants and donations, and fundraising appears only in a business case about a fundraising letter, but nothing covers a fundraising or nonprofit finance system; no match for Raiser's Edge or Unanet.",
-  "Answering a values question on diversity, equity and inclusion, such as the reported \"what does DEI mean to you\": stories links practice prompts that include a group overlooked in an analysis, but nothing covers how to answer a DEI question; the site has no match for DEI or DEIA."
+  "Airtable permissions: who may create, edit, comment on or only read a base. The site covers base design, automations, interfaces and synced tables.",
+  "Raiser's Edge and Unanet on their own screens: how to export records or read them by API. The site covers what each system holds, the IDs that tie it to a grant tracker, and a scheduled check of the differences.",
+  "Answering a values question on diversity, equity and inclusion, which a candidate reported."
  ]
 };

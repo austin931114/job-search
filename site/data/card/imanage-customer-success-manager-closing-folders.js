@@ -15,9 +15,9 @@ window.CARD["imanage-customer-success-manager-closing-folders"] = {
  "line": "likely a recruiter or HR screen, the hiring manager, one or two team interviews, sometimes a department head; about 3 to 5 short video rounds over 3 to 5 weeks (company average 24 days).",
  "risk": "the job needs Pacific hours and you work on Eastern time, so the screen may end early unless you offer a fixed window of Pacific hours.",
  "first": [
+  "training",
   "onboarding",
-  "demo",
-  "stories"
+  "demo"
  ],
  "short": [
   "\"West Coast\" means hours, not a location. The job is remote in the United States; the posting wants someone in Pacific time or able to cover some Pacific hours, with location flexible; pay is $90,000 to $125,000; and it asks for travel to company events, offices and customers 4 to 5 times a year (as of 2026-12-23). Offer a fixed window, for example 11:00 to 19:30 Eastern (8:00 to 16:30 Pacific) on set days.",

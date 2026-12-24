@@ -86,7 +86,8 @@ window.CARD["comcast-freewheel-data-engineer-2"] = {
   {
    "tier": "more",
    "ids": [
-    "sql"
+    "sql",
+    "sql-more"
    ],
    "why": "SQL is in every reported round and in the test."
   },
@@ -271,10 +272,17 @@ window.CARD["comcast-freewheel-data-engineer-2"] = {
     "objstore"
    ],
    "why": "minIO, the on-premises object store in the posting's second duty list, and pointing S3 tools at it. Low priority."
+  },
+  {
+   "tier": "less",
+   "ids": [
+    "ind-ctv"
+   ],
+   "why": "what TV ads look like in the data: quartile events, ad pods and server-side insertion, behind the ad events this team processes."
   }
  ],
  "missing": [
-  "Reading a Spark job in Scala, the language of the team's log application: no match for Scala beyond a few lines on Datasets (`langs` covers Java, JavaScript and Go, not Scala). Low priority, since the posting accepts Python.",
-  "Teradata, the on-premises warehouse in the posting's second duty list: no match as a tool (Teradata appears only as an employer in the AI engineer guide and in the note on this posting in Object storage outside AWS: B2, R2 and MinIO (`objstore`), which now covers minIO; an earlier check counted a data center page, but that match was inside the word \"Dominion\"). `worktools` gives the general way to talk about an unused tool. Low priority."
+  "Reading a Spark job in Scala, the language of the team's log application. Low priority, since the posting accepts Python.",
+  "Teradata, the on-premises warehouse in the posting's second duty list. Low priority."
  ]
 };

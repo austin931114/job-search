@@ -17,6 +17,7 @@ window.CARD["recidiviz-impact-analytics-data-analyst"] = {
  "first": [
   "sql",
   "code-data",
+  "time-to-event",
   "stats"
  ],
  "short": [
@@ -81,7 +82,8 @@ window.CARD["recidiviz-impact-analytics-data-analyst"] = {
   {
    "tier": "more",
    "ids": [
-    "sql"
+    "sql",
+    "sql-more"
    ],
    "why": "live coding, stated on the form; joins, windows and date logic on people and events."
   },
@@ -95,7 +97,8 @@ window.CARD["recidiviz-impact-analytics-data-analyst"] = {
   {
    "tier": "more",
    "ids": [
-    "stats"
+    "stats",
+    "stats-basics"
    ],
    "why": "experimental rollouts, difference in differences and parallel trends."
   },
@@ -145,6 +148,16 @@ window.CARD["recidiviz-impact-analytics-data-analyst"] = {
   {
    "tier": "more",
    "ids": [
+    "model",
+    "looker",
+    "warehouse",
+    "gcp"
+   ],
+   "why": "all named in the posting."
+  },
+  {
+   "tier": "more",
+   "ids": [
     "explain"
    ],
    "why": "funders and government staff."
@@ -164,23 +177,26 @@ window.CARD["recidiviz-impact-analytics-data-analyst"] = {
    "tier": "less",
    "ids": [
     "takehome",
-    "looker",
-    "warehouse",
-    "gcp",
     "reconcile",
     "dash",
-    "model",
     "limit",
     "questions",
     "offer"
    ],
    "why": "(fixed pay)."
+  },
+  {
+   "tier": "less",
+   "ids": [
+    "code-puzzle"
+   ],
+   "why": "unlikely, but not ruled out. The form names SQL and pandas, and the careers page rules out trick questions; no source rules out a small Python function."
   }
  ],
  "missing": [
-  "Causal inference for staggered rollouts: event-study regressions and synthetic control. Difference in differences and parallel trends are already on the Statistics page, and comparing groups by time since their own launch is in Time to event: return within a window, and cohorts still in progress.",
+  "Causal inference for staggered rollouts: event-study regressions and synthetic control. The site covers difference in differences, parallel trends, and comparing groups by time since their own launch.",
   "Counterfactual impact estimates with ranges (people home sooner, life years, costs avoided).",
-  "Bias in risk tools (checking a score for unequal error rates across groups)."
+  "Bias in risk tools: checking a score for unequal error rates across groups."
  ],
  "market": "market-recidiviz"
 };

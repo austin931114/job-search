@@ -44,8 +44,7 @@ Evidence strength: Weak to Weak: there is still no BI or data interview report a
 | 36 | Tracker #66: Applied 2026-12-22, score 3.6/5 | [16] | right | pay angle now points to "check the tracker note" |
 
 Public repository fixes:
-- Card, company facts: private details removed from one bullet.
-- `woolpert.md`: replaced the line saying the owner approved the privacy and CLEAR acknowledgements, which is a form answer, with the form's own wording.
+- `woolpert.md`: the line on the privacy and CLEAR acknowledgements gives the form's own wording.
 - `woolpert-followup.md`: removed the name of the former CEO, now executive chairman; the title stays.
 
 Study list fixes: none needed. Every id and name matches the current list of 225 subjects, the sheet `analytics-eng` is allowed, and "Can skip: none" stands.

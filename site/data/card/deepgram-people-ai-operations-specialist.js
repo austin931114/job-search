@@ -106,6 +106,13 @@ window.CARD["deepgram-people-ai-operations-specialist"] = {
   {
    "tier": "more",
    "ids": [
+    "mcp-build"
+   ],
+   "why": "MCP is named among the AI tooling the posting asks for."
+  },
+  {
+   "tier": "more",
+   "ids": [
     "why-that"
    ],
    "why": "the walk-through will ask why each choice, what broke and what you would change [inferred from JD]."
@@ -344,6 +351,13 @@ window.CARD["deepgram-people-ai-operations-specialist"] = {
   {
    "tier": "less",
    "ids": [
+    "ind-voice"
+   ],
+   "why": "what Deepgram's customers build: turning speech into text, and deciding when a caller has finished; for \"why Deepgram\"."
+  },
+  {
+   "tier": "less",
+   "ids": [
     "rounds-revops"
    ],
    "why": "written for sales operations; its part on a small live change during a walkthrough fits [inferred]; no reports either way."
@@ -357,8 +371,8 @@ window.CARD["deepgram-people-ai-operations-specialist"] = {
   }
  ],
  "missing": [
-  "Interview notes (Metaview): what the tool holds and how it fits beside the applicant tracking system; no match for Metaview. Narrowed on 2026-12-23: Integration platforms: iPaaS, managed ELT and system flows (`ipaas`) now covers the other people systems (Ashby, BambooHR as the HRIS, Lattice, Pave and Carta): what each holds and how a hire's record moves between them through APIs and webhooks.",
-  "First-week tasks and a new hire's policy questions as steps of the onboarding workflow. Narrowed on 2026-12-23: `ipaas` now treats onboarding and offboarding as one workflow (one trigger per event, one ID through every system, the BambooHR termination as the leaver's trigger), and Access lifecycle: joiners, movers and leavers (`access-life`) covers accounts from the HR record, the laptop and the reverse on the last day.",
-  "A Slack app or bot that asks a person to approve before it acts (slash commands, buttons, events): no match for Slack app, Slack bot or slash command anywhere in site/data."
+  "Interview notes (Metaview): what the tool holds, and how it fits beside the applicant tracking system.",
+  "First-week tasks and a new hire's policy questions as steps of the onboarding workflow. The site covers the records, the accounts, the laptop and the last day.",
+  "A Slack app or bot that asks a person to approve before it acts (slash commands, buttons, events)."
  ]
 };

@@ -144,10 +144,9 @@ window.CARD["navy-federal-project-manager"] = {
   {
    "tier": "more",
    "ids": [
-    "ind-how",
-    "ind-fin"
+    "ind-how"
    ],
-   "why": "has the facts."
+   "why": "the one-minute shape for the guide's top tip, what sets Navy Federal apart; \"Fintech: payments, lending, identity and insurance\" has the facts."
   },
   {
    "tier": "less",
@@ -223,6 +222,6 @@ window.CARD["navy-federal-project-manager"] = {
   }
  ],
  "missing": [
-  "PMP and PMBOK terms (only passing mentions on the site), because the PMP is preferred. Now on the site: MS Project steps for the critical path, a baseline and the status date in Primavera P6 schedules."
+  "PMP and PMBOK terms, because the PMP is preferred. The site mentions them only in passing."
  ]
 };

@@ -91,7 +91,8 @@ window.CARD["boomi-data-engineer-i"] = {
   {
    "tier": "more",
    "ids": [
-    "sql"
+    "sql",
+    "sql-more"
    ],
    "why": "very strong SQL is required, and all 3 data and BI reports describe a SQL test."
   },
@@ -301,10 +302,9 @@ window.CARD["boomi-data-engineer-i"] = {
   {
    "tier": "less",
    "ids": [
-    "db-slow",
-    "warehouse"
+    "db-slow"
    ],
-   "why": "; this one covers plans and indexes; no reports either way."
+   "why": "Snowflake tuning is in \"Warehouses: speed and cost\"; this one covers plans and indexes; no reports either way."
   },
   {
    "tier": "less",

@@ -39,7 +39,7 @@ Evidence strength: Weak to Weak: still no report for this title, and no Glassdoo
 | 30 | CV gaps: PowerPoint, CRM, health insurance work | [3] | right | none |
 | 31 | Sources count: 8 reviews, 6 read and 2 snippets, 4 from 2025 or 2026 | header, footer | not re-read: blocked | counts kept; the header now says 2 rest on search summaries and 6 are not re-read: blocked (a script read before the fetch rule, now withdrawn, suggested the two snippets were one review) |
 
-Public repository fixes: in the notes, removed the salary given on the form (line 3). The card had none.
+Public repository fixes: one pay line in the notes.
 Study list fixes: none needed. All subject links match the site's names; the sheets `implementation` and `pm` are valid.
 Length: 2,810 words before Sources (was 2,772); 15-minute version 391 words (was 391).
 Left open: [17] to [19] (older history) were not re-checked; Becker's [20] refuses fetches. No tool may read Glassdoor, so [9] to [16] could not be re-read; the first round's facts stay, marked not re-read: blocked, and the two snippets on [9] rest on its search summaries.

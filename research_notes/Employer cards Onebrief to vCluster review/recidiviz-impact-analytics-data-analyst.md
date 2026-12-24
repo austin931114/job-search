@@ -41,7 +41,7 @@ Evidence strength: Medium to Medium: Recidiviz's own stages and the form's live 
 
 Public repository fixes:
 - `recidiviz.md`: the background check line is now a question for the recruiter.
-- Card: no status text, form answers or staff names below the CEO found.
+- Card: no staff names below the CEO found.
 
 Study list fixes: none needed. Every id and name matches the current list of 225 subjects, the sheet `data-analyst` is allowed, and "Can skip: none" stands.
 

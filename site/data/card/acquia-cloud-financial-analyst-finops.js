@@ -15,9 +15,9 @@ window.CARD["acquia-cloud-financial-analyst-finops"] = {
  "line": "Acquia's page: apply, recruiter conversations, a hiring manager meeting, role and culture meetings (for this job most likely a case study or a presentation, inferred), a final check-in with leadership, then the offer; a CLEAR ID identity check may come at a stage Acquia picks; time to offer not published, about 1 to 4 weeks in other roles' reports [candidate reports only].",
  "risk": "the hiring manager, the Senior Director of FP&A, is likely to probe GAAP accruals and finance work you have not done, so before the first call learn the month-end accrual cycle for a usage bill and practice explaining, on one page, why a cloud bill moved.",
  "first": [
+  "cloud-cost",
   "bizcase",
-  "capex",
-  "pm-forecast"
+  "capex"
  ],
  "short": [
   "Acquia publishes its steps: recruiter conversations, a hiring manager meeting, role and culture meetings (a coding assessment, case studies or presentations, depending on the role), a final check-in with leadership, then the offer (undated page read 2026-12-23). For a finance role, expect the role step to be a case study or a presentation [inferred from source 17]. No candidate report covers a finance role; the nearest, a customer success loop in September 2025 (HR, the hiring manager, then a VP), was behavioral and scenario based [candidate reports only].",
@@ -295,8 +295,8 @@ window.CARD["acquia-cloud-financial-analyst-finops"] = {
   }
  ],
  "missing": [
-  "Gross margin by customer and by subscription: Cloud cost: allocation, commitments and egress now works out the cloud cost to serve per customer in one example, as a share of the plan's price, and ind-saas and bizcase explain and work out a gross margin, but nothing computes gross margin by customer or by subscription.",
-  "Month-end accruals for GCP and Snowflake usage, and GAAP itself: Cloud cost: allocation, commitments and egress now works the accrual and true-up for an AWS bill from its daily cost data, but no subject says where the same data comes from for GCP or Snowflake, and the site never explains GAAP.",
-  "A 3-year cloud cost plan: Cloud cost: allocation, commitments and egress now builds a driver-based forecast for the next year from unit cost, growth and the roadmap, but nothing builds a plan for several years."
+  "Gross margin by customer and by subscription. The site works out the cloud cost to serve each customer, and a gross margin for a whole company, but not the two together.",
+  "Month-end accruals for GCP and Snowflake usage, and GAAP itself. The site works an accrual and its true-up for an AWS bill only.",
+  "A 3-year cloud cost plan. The site builds a forecast for the next year from unit cost, growth and the roadmap."
  ]
 };

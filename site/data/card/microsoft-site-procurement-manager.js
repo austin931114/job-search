@@ -94,6 +94,13 @@ window.CARD["microsoft-site-procurement-manager"] = {
   {
    "tier": "more",
    "ids": [
+    "dc-supply"
+   ],
+   "why": "ensuring continuity of supply is a named duty; freight terms may come up."
+  },
+  {
+   "tier": "more",
+   "ids": [
     "negotiate"
    ],
    "why": "pricing and negotiation strategy is named."
@@ -148,11 +155,11 @@ window.CARD["microsoft-site-procurement-manager"] = {
    "why": "the posting requires the Microsoft Cloud Background Check on hire and every two years after, a gate before day one."
   },
   {
-   "tier": "less",
+   "tier": "more",
    "ids": [
-    "dc-supply"
+    "pm-people"
    ],
-   "why": "continuity of supply; freight terms may come up."
+   "why": "working with senior stakeholders is a named duty; how to tell them about a delay."
   },
   {
    "tier": "less",
@@ -160,13 +167,6 @@ window.CARD["microsoft-site-procurement-manager"] = {
     "excel"
    ],
    "why": "bid comparisons and scorecards are often built in Excel; not named in the posting."
-  },
-  {
-   "tier": "less",
-   "ids": [
-    "pm-people"
-   ],
-   "why": "telling stakeholders about delays."
   },
   {
    "tier": "less",
@@ -205,8 +205,5 @@ window.CARD["microsoft-site-procurement-manager"] = {
    "why": "the posting gives two levels with wide ranges, so ask which level before you talk numbers."
   }
  ],
- "missing": [
-  "none found now.",
-  "Now on the site: owner-furnished against contractor-furnished equipment (OFCI and CFCI: who buys what, why the owner buys long-lead gear, and how a buyer tracks the confirmed ship date) in Vendors, contracts and buying."
- ]
+ "missing": []
 };

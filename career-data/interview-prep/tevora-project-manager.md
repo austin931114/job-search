@@ -5,7 +5,7 @@
 **Report:** [095](../reports/095-tevora-2026-12-22.md)
 **Tracker:** #95, score 3.5/5, status Applied (as of 2026-12-23); applied 2026-12-22 ([26])
 **Researched:** 2026-12-23
-**Sources:** about 11 Glassdoor reviews (9 read one by one, about 2 from search summaries), 0 Blind posts (searched: 1 company review, no interview posts; [23]), 0 Reddit threads (not searched: blocked), 0 LeetCode Discuss posts (searched), 0 1point3acres or other Mandarin posts (searched "Tevora 面经 面试"), 0 other candidate reports, 9 employer pages, 5 news and other (about 11 candidate reports in all, 1 of them from 2025 or 2026; the only Project Manager report is from 2020); plus 3 employee reviews, a Blind company page and 2 repository files. Indeed was not searched (blocked).
+**Sources:** about 11 Glassdoor reviews (9 read one by one, about 2 from search summaries), 0 Blind posts (searched: 1 company review, no interview posts; [23]), 0 Reddit threads (not searched: blocked), 0 LeetCode Discuss posts (searched), 0 1point3acres or other Mandarin posts (searched "Tevora 面经 面试"), 0 other candidate reports, 9 employer pages, 3 news and other (about 11 candidate reports in all, 1 of them from 2025 or 2026; the only Project Manager report is from 2020); plus 3 employee reviews, a Blind company page and 2 repository files. Indeed was not searched (blocked).
 **Audiences covered:** recruiter-screen, hiring-manager, panel-mixed
 **Evidence strength:** Weak: the only Project Manager report is from 2020, and the one report from 2025 or 2026 is for the entry consultant program.
 **Process in one line:** recruiter screen, possibly a written exercise, the hiring manager or team managers, then a director or team round, then a likely background check; about 3 to 4 rounds over 3 to 4 weeks.
@@ -19,7 +19,6 @@
 - The one exercise: a weekly status for five engagements, one line each (phase, next date, risk, decision needed), then a one-page plan for one assessment: kickoff, evidence requests, fieldwork, draft report, final report, remediation follow-up [inferred from JD]. Writing prompts and take-homes are common in Tevora's consultant loops (as of 2026-12-08; [20], [21]) [candidate reports only].
 - Questions on record: why management consulting (PM, 2020), your leadership style (2021), the values you want and why Tevora (2023, 2024), a mistake you learned from. Consultant interviewers pushed on HTTPS and firewalls, so explain security terms plainly and never bluff (as of 2024-06-23; [16], [17], [19], [20], [21]) [candidate reports only].
 - Biggest gap: no Project Coordinator title, no MS Project and no CAPM (as of 2026-12-22; [25]). Answer: "As technical lead and product owner at Proptimal I ran a 4-engineer team: specs, assignments, reviews and dates, across client work. I have not used MS Project at work, so I learned its tasks, dependencies and baselines." Say the last part only once it is true.
-- The CMMC point, kept narrow: Tevora became a CMMC third-party assessment organization (C3PAO) on 2026-09-14 ([7]). The CMMC rule, 32 CFR 170.9(b)(3), requires a Tier 3 background investigation for C3PAO staff who take part in the Level 2 certification assessment process, and does not say whether a PM who is not an assessor takes part (as of 2026-12-23; [10], [11]). The posting asks for US work eligibility (as of 2026-12-23; [1], [2]).
 - Why us and pay: in 2026 Tevora added C3PAO status, Atlas (an AI client platform) and Atlas Unified Compliance, which reuses one set of evidence across PCI DSS, ISO 27001, ISO 42001, HITRUST, NIST 800-171, SOC 1 and SOC 2 (as of 2026-12-23; [6], [29]); your CrowdStrike threat data work is the link. Pay is $72,384 to $85,000, hybrid in Fairfax; the posting does not say how many office days (as of 2026-12-23; [1], [2]).
 
 ## Interview steps, in order (More important)
@@ -39,7 +38,7 @@ Typical: 3 to 4 rounds over 3 to 4 weeks; Glassdoor averages 28 days for the PM 
 ### Recruiter screen (More important)
 - Reported (1 report, PM, 2020): why do you want to work for a management consulting firm; follow-ups: not reported (as of 2020-10-20; [16]) [candidate reports only]. Older source, the only PM report.
 - Reported (consultant program, 2023 and 2024; round not stated): why Tevora; what values you want at work; follow-ups: not reported (as of 2024-06-23; [19], [20]) [candidate reports only]. Another screen (role and year not shown) drew on the job description and the resume ([21]).
-- Your angle: why security consulting now, the Fairfax days you can do, and a pay number inside the posted range (as of 2026-12-22; [1]; `hire-pay`). Ask the CMMC question here, before the panel.
+- Your angle: why security consulting now, the Fairfax days you can do, and a pay number inside the posted range (as of 2026-12-22; [1]; `hire-pay`).
 
 ### Written exercise, if given (Less important)
 - Reported (consultant program 2019 to 2026, and an analyst loop): a writing prompt or take-home; content not reported (as of 2026-12-08; [16], [20], [21]) [candidate reports only]. For a PM: no reports either way.
@@ -75,7 +74,7 @@ Typical: 3 to 4 rounds over 3 to 4 weeks; Glassdoor averages 28 days for the PM 
 2. "Which tools does the PMO use: MS Project, Salesforce, Atlas?" ([1], [2], [6])
 3. "With CMMC Phase II paused in July, how is the federal practice planning its C3PAO work for 2027?" ([7], [27])
 4. "What does hybrid mean for the Fairfax team: how many days a week in the office?" ([1])
-5. "Would this role take part in CMMC Level 2 assessments, or only in the readiness work before them?" ([7], [10])
+5. "Would this role take part in CMMC Level 2 assessments, or only in the readiness work before them?" ([7])
 
 ## Site topics to study for this job (More important)
 
@@ -90,7 +89,7 @@ Study sheet for the job family: [Program or project manager](../../site/prepare.
 - More important: [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay` (the range tops out at $85,000) and [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit` (a Level 1 PM job after technical lead work).
 - More important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`, [Why this job, and why them?](../../site/subject.html?id=why) `why` (why consulting, why Tevora), [The recruiter call](../../site/subject.html?id=recruiter) `recruiter`, [Your questions to them](../../site/subject.html?id=questions) `questions`.
 - More important: [Security and identity](../../site/subject.html?id=ind-sec) `ind-sec`: Tevora's line for "What do you know about our industry?", and SOC 2 Type II, ISO 27001, FedRAMP and CMMC with its 2026 pause, each in plain words (added to the site 2026-12-23).
-- More important: [Security frameworks: PCI DSS, HITRUST, CMMC and FedRAMP](../../site/subject.html?id=sec-frameworks) `sec-frameworks`: PCI DSS, HITRUST, the CMMC levels and C3PAO staff rules, and each assessment's steps, which Tevora sells.
+- More important: [Security frameworks: PCI DSS, HITRUST, CMMC and FedRAMP](../../site/subject.html?id=sec-frameworks) `sec-frameworks`: PCI DSS, HITRUST, the CMMC levels, and each assessment's steps, which Tevora sells.
 - More important: [Work tracking tools by name: Jira, Asana, Airtable, Smartsheet, MS Project](../../site/subject.html?id=pm-tools) `pm-tools`: entering tasks and links in MS Project, which the posting requires.
 - Less important: [Written answers and ticket exercises](../../site/subject.html?id=writing) `writing` (a written step is common at Tevora), [From the offer to your first day](../../site/subject.html?id=hire-checks) `hire-checks` (background and credit checks are likely), [Work authorization and citizenship](../../site/subject.html?id=hire-auth) `hire-auth` (the posting asks for US work eligibility), [Vendors, contracts and buying](../../site/subject.html?id=vendors) `vendors`, [Budget and earned value](../../site/subject.html?id=pm-budget) `pm-budget`, [Talk to leaders about risk and cost](../../site/subject.html?id=risk) `risk`, [Program manager interviews, employer by employer](../../site/subject.html?id=rounds-pm) `rounds-pm`, [Attacks, encryption and hashing](../../site/subject.html?id=websec) `websec`, [TLS and certificates](../../site/subject.html?id=tls) `tls` and [Security groups, network ACLs and flow logs](../../site/subject.html?id=firewalls) `firewalls` (HTTPS and firewalls came up in consultant loops), [Many customers, sign-in and the security review](../../site/subject.html?id=design-access) `design-access` (its SOC 2 term card), [Thank-you notes and follow-up](../../site/subject.html?id=hire-follow) `hire-follow`, [Pay, references and the offer](../../site/subject.html?id=offer) `offer`.
 - Can skip: none. No source shows a round that leaves a topic out. The rest of Primavera P6, Procore, capital projects and coding subjects are left off because the posting does not ask for them (no reports either way).
@@ -117,10 +116,8 @@ Missing from the site:
 7. Tevora, C3PAO release, https://www.tevora.com/news-events/tevora-authorized-to-conduct-official-cmmc-audits-for-defense-contractors-with-c3pao-status/, 2026-09-14. employer page
 8. Tevora, Fairfax office release, https://www.tevora.com/news-events/tevora-announces-new-office-in-fairfaxvirgina/, 2025-06-03 or 2026-06-02. employer page
 9. Defense Department CIO, About CMMC, https://dodcio.defense.gov/CMMC/About/, accessed 2026-12-23 (HTTP 403 in review on 2026-12-23; its facts were checked in [27] and [28]). other
-10. 32 CFR 170.9, Cornell Legal Information Institute, https://www.law.cornell.edu/cfr/text/32/170.9, read 2026-12-23. other
-11. 32 CFR 170.4, Cornell Legal Information Institute, https://www.law.cornell.edu/cfr/text/32/170.4, read 2026-12-23. other
 
-Sources 12 to 15 were removed in review on 2026-12-23, together with the text they supported.
+Numbers 10 to 15 are not used.
 
 16. Glassdoor, Tevora Project Manager interviews (the 2020 PM report, a 2019 consultant program report, summary of 2), https://www.glassdoor.com/Interview/Tevora-Project-Manager-Interview-Questions-EI_IE966150.0,6_KO7,22.htm, accessed 2026-12-23. candidate reports
 17. Glassdoor, review RVW40307565 (Project Coordinator), https://www.glassdoor.com/Interview/Tevora-Interview-E966150-RVW40307565.htm, 2021-01-08 (older; same PMO). candidate report

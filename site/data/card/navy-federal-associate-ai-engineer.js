@@ -136,6 +136,13 @@ window.CARD["navy-federal-associate-ai-engineer"] = {
   {
    "tier": "more",
    "ids": [
+    "django"
+   ],
+   "why": "Django or Flask is named in the posting."
+  },
+  {
+   "tier": "more",
+   "ids": [
     "design-how"
    ],
    "why": "for \"how would you build\" questions."
@@ -153,6 +160,16 @@ window.CARD["navy-federal-associate-ai-engineer"] = {
     "pipeline"
    ],
    "why": "CI/CD is named."
+  },
+  {
+   "tier": "more",
+   "ids": [
+    "ai-live",
+    "pipes",
+    "azure",
+    "explain"
+   ],
+   "why": "monitoring AI solutions, data pipelines, Azure AI Foundry, and presenting to business and technical people are named in the posting."
   },
   {
    "tier": "more",
@@ -185,10 +202,9 @@ window.CARD["navy-federal-associate-ai-engineer"] = {
   {
    "tier": "more",
    "ids": [
-    "ind-how",
-    "ind-fin"
+    "ind-how"
    ],
-   "why": "the facts."
+   "why": "the guide's top tip is to know what sets Navy Federal apart from other financial firms; this gives the one-minute shape, and \"Fintech: payments, lending, identity and insurance\" the facts."
   },
   {
    "tier": "less",
@@ -202,7 +218,7 @@ window.CARD["navy-federal-associate-ai-engineer"] = {
   {
    "tier": "less",
    "ids": [
-    "ml"
+    "ml-basics"
    ],
    "why": "one 2025 data scientist report asked about classic models."
   },
@@ -210,8 +226,7 @@ window.CARD["navy-federal-associate-ai-engineer"] = {
    "tier": "less",
    "ids": [
     "aidata",
-    "code-read",
-    "azure"
+    "code-read"
    ],
    "why": "."
   },
@@ -260,6 +275,6 @@ window.CARD["navy-federal-associate-ai-engineer"] = {
   }
  ],
  "missing": [
-  "graph databases, because the posting names vector and graph databases. Now on the site: what React is (components, props and state) in Languages in the posting that you do not use yet; how a regulated lender reviews AI for fairness and model risk, in Fintech: payments, lending, identity and insurance (SR 26-2 and decline reasons for credit models) and AI at work: use cases, value and rules (fairness tests and the four-fifths rule). Site wording to fix: the AI engineer sheet says Navy Federal \"bans\" AI in live rounds; its own page asks candidates to \"avoid\" AI tools or outside help (as of 2026-12-23)."
+  "Graph databases, because the posting names vector and graph databases."
  ]
 };

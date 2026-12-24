@@ -242,6 +242,13 @@ window.CARD["beam-customer-success-manager"] = {
   {
    "tier": "more",
    "ids": [
+    "ind-human"
+   ],
+   "why": "the customers themselves: what a caseworker must record and by when, who approves a new tool, and why adoption is the real risk."
+  },
+  {
+   "tier": "more",
+   "ids": [
     "gov"
    ],
    "why": "the posting calls US public sector or human services experience a big plus; this covers the rules on personal data."
@@ -259,9 +266,14 @@ window.CARD["beam-customer-success-manager"] = {
     "oa-ai"
    ],
    "why": "the take-home's AI rule is not published; ask for it in writing before you start (added 2026-12-23, review)."
+  },
+  {
+   "tier": "less",
+   "ids": [
+    "ind-grants"
+   ],
+   "why": "only its evaluation part: a baseline, a measure chosen up front and small tests, for the evidence the posting wants ahead of renewals."
   }
  ],
- "missing": [
-  "How US county human services work day to day (child protective and adult services, what caseworkers record in case notes, and who in a county signs off on a new tool): the posting calls US public sector or human services experience a big plus; `ind-gov` now covers county money, budget years, contracts and grants, and AI drafting case notes with a person approving, and `gov` covers data privacy, but no subject covers the services themselves. (Narrowed on 2026-12-23.)"
- ]
+ "missing": []
 };

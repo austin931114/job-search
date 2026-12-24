@@ -16,6 +16,7 @@ window.CARD["dune-solutions-engineer"] = {
  "risk": "no report exists for a Dune go-to-market role, and onchain data, a must-have in the posting, is the gap in your CV, so a hands-on DuneSQL or datashare exercise could expose it unless you practice from Dune's docs first.",
  "first": [
   "sql",
+  "ind-crypto",
   "warehouse",
   "api"
  ],
@@ -95,9 +96,17 @@ window.CARD["dune-solutions-engineer"] = {
   {
    "tier": "more",
    "ids": [
-    "sql"
+    "sql",
+    "sql-more"
    ],
    "why": "joins, groupings and window functions you can trust; DuneSQL is Trino SQL."
+  },
+  {
+   "tier": "more",
+   "ids": [
+    "ind-crypto"
+   ],
+   "why": "working knowledge of blockchain data is a must-have: transactions, event logs and token transfers as table rows, and a DuneSQL query that stays fast."
   },
   {
    "tier": "more",
@@ -268,8 +277,5 @@ window.CARD["dune-solutions-engineer"] = {
    "why": "no reports either way for this role; the posting names SQL, Python and APIs, and the two Dune reports with steps, both apparently for engineers, describe pair programming, system design and technical rounds."
   }
  ],
- "missing": [
-  "Onchain data basics: how a blockchain transaction, its event logs and traces, token transfers, DEX trades and stablecoin transfers appear as table rows. Narrowed on 2026-12-23: `ind-fin` has a one-line entry for Dune (onchain data from 130-plus chains as SQL tables, sold by subscription, API, datashares and feeds) and a payment stablecoin term, but nothing shows what onchain records look like as rows, and Ethereum is not mentioned.",
-  "DuneSQL as a dialect: Trino SQL with addresses and hashes as varbinary, UINT256 and INT256 types, and block_time or block_date filters on curated tables such as dex.trades. Trino appears on the site only as an engine name in two term entries, and varbinary nowhere."
- ]
+ "missing": []
 };

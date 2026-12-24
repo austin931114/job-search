@@ -94,7 +94,8 @@ window.CARD["lumen-software-engineer-ii-ai-native"] = {
   {
    "tier": "more",
    "ids": [
-    "ai-tools"
+    "ai-tools",
+    "code-ai"
    ],
    "why": "the posting names Copilot, Claude Code and Cursor; know how you check their output."
   },
@@ -163,6 +164,14 @@ window.CARD["lumen-software-engineer-ii-ai-native"] = {
    "why": "a small page in front of an AI prototype that calls your backend; the posting names frontend work, and a likely task is a small prototype."
   },
   {
+   "tier": "more",
+   "ids": [
+    "aws-core",
+    "azure"
+   ],
+   "why": "the posting prefers familiarity with a cloud platform such as Azure, AWS or Google Cloud; one is enough."
+  },
+  {
    "tier": "less",
    "ids": [
     "rounds-ai"
@@ -196,14 +205,6 @@ window.CARD["lumen-software-engineer-ii-ai-native"] = {
     "design-how"
    ],
    "why": "for \"how would you build it\" questions."
-  },
-  {
-   "tier": "less",
-   "ids": [
-    "aws-core",
-    "azure"
-   ],
-   "why": "a cloud platform is preferred, not required."
   },
   {
    "tier": "less",

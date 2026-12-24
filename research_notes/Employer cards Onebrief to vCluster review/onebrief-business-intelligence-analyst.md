@@ -41,9 +41,8 @@ Evidence strength: Weak to Weak: there is still no report for a BI, data or busi
 | 33 | Tracker #78: Applied 2026-12-22, score 3.7/5 | [18], was [22] | right | renumbered |
 
 Public repository fixes:
-- Card: private details removed from the 15-minute version, the recruiter angle and the gaps.
-- Card: removed sources 18 to 21 (eCFR and BIS pages cited only by the removed text). The tracker row moved from [22] to [18], and the header's "news and other" count went from 12 to 8.
-- `onebrief.md`: removed the line that listed the form answers on file; removed the name of the CTO, who is below the CEO; made the "answer honestly" line, the export-rule line and two lines on what the candidate can hold neutral.
+- Card: 4 sources that nothing cited any more were removed. The tracker row moved from [22] to [18], and the header's "news and other" count went from 12 to 8.
+- `onebrief.md`: removed the name of the CTO, who is below the CEO.
 
 Study list fixes: none needed. Every id and name matches the current list of 225 subjects, the sheet `analytics-eng` is allowed, `hire-auth` was already More important, and "Can skip: none" stands.
 

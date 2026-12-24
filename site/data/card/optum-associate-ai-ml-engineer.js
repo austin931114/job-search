@@ -113,7 +113,8 @@ window.CARD["optum-associate-ai-ml-engineer"] = {
   {
    "tier": "more",
    "ids": [
-    "ml"
+    "ml",
+    "ml-basics"
    ],
    "why": "probability, bias and variance, LoRA and QLoRA reported."
   },
@@ -121,6 +122,7 @@ window.CARD["optum-associate-ai-ml-engineer"] = {
    "tier": "more",
    "ids": [
     "code-data",
+    "code-build",
     "code-puzzle"
    ],
    "why": "Python and pandas coding, the clean-then-serve task, and easy array and stack problems under time."
@@ -151,10 +153,19 @@ window.CARD["optum-associate-ai-ml-engineer"] = {
    "tier": "more",
    "ids": [
     "sql",
+    "sql-more",
     "health",
     "stories"
    ],
    "why": "SQL coding reported; PHI rules at a health company; six values and preset video questions."
+  },
+  {
+   "tier": "more",
+   "ids": [
+    "api",
+    "pipeline"
+   ],
+   "why": "REST APIs and CI/CD are named in the posting, and both were steps of the December 2025 data engineering loop."
   },
   {
    "tier": "more",
@@ -164,14 +175,20 @@ window.CARD["optum-associate-ai-ml-engineer"] = {
    "why": "it names Optum throughout: claims and the medical loss ratio, the January 2027 FHIR API deadline, the rule that a licensed clinician makes the medical call when AI assists a coverage decision, and a ready Optum sentence for \"why us\"."
   },
   {
+   "tier": "more",
+   "ids": [
+    "azure",
+    "stream"
+   ],
+   "why": "Azure and Kafka are named in the posting; no reports either way."
+  },
+  {
    "tier": "less",
    "ids": [
-    "api",
     "docker",
-    "pipeline",
     "k8s"
    ],
-   "why": "the steps of the December 2025 data engineering loop."
+   "why": "also steps of that December 2025 loop; the posting does not name them."
   },
   {
    "tier": "less",
@@ -190,11 +207,9 @@ window.CARD["optum-associate-ai-ml-engineer"] = {
     "design-how",
     "aieval",
     "design-access",
-    "aicost",
-    "azure",
-    "stream"
+    "aicost"
    ],
-   "why": "named in the posting; no reports either way."
+   "why": "building secure, monitored AI apps is the job, but the posting names none of these by name; no reports either way."
   },
   {
    "tier": "less",
@@ -205,6 +220,6 @@ window.CARD["optum-associate-ai-ml-engineer"] = {
   }
  ],
  "missing": [
-  "Spring Boot basics (dependency injection, REST controllers, exception handlers) and Java streams: a 2025 Optum loop asked each, then asked for code; `langs` covers Java's core ideas but not Spring."
+  "Spring Boot basics (dependency injection, REST controllers, exception handlers) and Java streams. A 2025 Optum loop asked about each, then asked for code. The site covers Java's core ideas but not Spring."
  ]
 };

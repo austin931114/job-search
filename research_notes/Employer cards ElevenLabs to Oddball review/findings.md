@@ -24,9 +24,7 @@ Every change was a small edit in place, and the sync hook committed them.
   - A script check passed on all 42 cards: Study first is the card's first three More important subjects, with the names exactly as in `site/data/subjects.js`.
 - Public repository rules:
   - Staff names below the CEO and founders were removed from 20 cards and from the research notes behind them.
-  - The owner's form answers were removed from 3 cards (Evio Software Engineer, Ethicrithm and Lattice) and from the g5 note.
-  - A line that implied where the owner lives was removed from the Inovalon card.
-  - Private details were removed from the Oddball and Exiger cards and from the g1 note.
+  - Form questions are listed without answers.
   - No recruiter names, emails or take-home solutions were found.
   - A final sweep found only CEOs and founders by name, and no em or en dashes in any card, note or the index.
 
@@ -35,12 +33,12 @@ Every change was a small edit in place, and the sync hook committed them.
 | Card | # | Reviewer | Facts checked | Wrong | Fixed | Not fixed, and why | Evidence strength | Main corrections |
 |---|---|---|---|---|---|---|---|---|
 | elevenlabs-forward-deployed-engineer.md | 79 | A | 42 | 8 | 8 | none | Medium | The online test's pass rule was reversed: a prep site says partial scores have not been enough. Reports differ on the platform (CodeSignal, or CoderPad or Codility). The Kotoba purchase closed on 2026-12-17. The limit of 2 applications in 90 days now cites ElevenLabs's application page. |
-| ethicrithm-foundry-deployment-strategist.md | 98 | A | 32 | 5 | 5 | none | Weak | A form answer was stated; it is now a pointer to the tracker note. Prepfully's topics were misquoted. The aggregator pay could not be tied to this job, so pay is unknown. Added the posting's travel condition (no visas or other documents that take processing time). |
+| ethicrithm-foundry-deployment-strategist.md | 98 | A | 32 | 5 | 5 | none | Weak | Prepfully's topics were misquoted. The aggregator pay could not be tied to this job, so pay is unknown. Added the posting's travel condition (no visas or other documents that take processing time). |
 | everhealth-data-engineer.md | 106 | B | 19 | 2 | 2 | none | Weak | The CTO's name removed. The sponsor stockholders are Providence and Silver Lake funds, not Providence alone. Posted pay added. |
 | evio-associate-ai-software-engineer.md | 49 | B | 23 | 4 | 4 | none | Weak | The one Glassdoor report belonged to another company named EVIO, so the card now has 0 candidate reports. The scam notice names Teams, SMS, WhatsApp and Telegram. Aetion, not Evio Compass, runs the evidence studies. |
-| evio-software-engineer-aws-python.md | 186 | B | 23 | 4 | 4 | none | Weak | The owner's form answer was stated in three places; it is now "answer as you did on the form". Aetion wording fixed. The CMS source was read directly. |
+| evio-software-engineer-aws-python.md | 186 | B | 23 | 4 | 4 | none | Weak | Aetion wording fixed. The CMS source was read directly. |
 | evolv-customer-success-manager.md | 137 | C | 40 | 7 | 7 | 2024 history items stay search summaries | Weak | Posted range and location rule added. The CRO's and CFO's names removed. The DOJ letter and the FTC court entry are now cited to the Q2 10-Q and the court order. The derivative suit's final approval added. |
-| exiger-technical-account-manager.md | 80 | C | 32 | 3 | 3 | Two acquisition dates stay search summaries | Weak | "Owned by" its investors is "backed by" them. The Gaps line made neutral. |
+| exiger-technical-account-manager.md | 80 | C | 32 | 3 | 3 | Two acquisition dates stay search summaries | Weak | "Owned by" its investors is "backed by" them. |
 | fairfax-county-statistical-and-data-specialist-ii.md | 20 | F | 40 | 11 | 11 | none | Medium | The Referred List does not guarantee an interview (at least half plus one are interviewed). The 6 to 8 weeks has no stated start. "Manage with Data" is a value, not the data priority. SQL moved to More important. A placeholder source address fixed. |
 | fieldguide-implementation-analyst.md | 37 | C | 30 | 5 | 5 | The posting is gone, so only its status changed | Weak | Posting gone (HTTP 404), with its terms from when it was listed. Help page claims softened to what the pages say. The pay line pointed to a form question that did not exist. |
 | freestar-data-support-engineer.md | 45 | C | 33 | 5 | 5 | Partner payout reconciliation is still missing from the site | Weak | The posting says "Advanced SQL, ideally in BigQuery". The values page does exist. The earn-out wording and the 10-Q filing date added. The coordinator confirmed the 10-Q figures and fixed the date in the index table (2026-10-23, not 2026-10-26). |
@@ -52,7 +50,7 @@ Every change was a small edit in place, and the sync hook committed them.
 | inovalon-cloud-operations-engineer.md | 75 | B | 20 | 6 | 6 | none | Weak | A line implied where the owner lives; it now says that report 075 checks the distance. Board count 55. A layoff search was run. S3 storage classes are on the site. |
 | keeper-security-technical-implementation-specialist.md | 162 | H | 64 | 8 | 8 | none | Weak | KeeperPAM grew "10x year-over-year", not "since launch". The test report's date is uncertain (Glassdoor's role page says March 2025). Sales leaders' names removed from a source. The pilot rollout text is in `design-live`, not `pm-implement`. |
 | kin-insurance-revenue-operations-analyst-ai-agents.md | 70 | C | 40 | 4 | 4 | Three sources not reread | Weak | The Chief Product Officer's name removed. The Regal case study does not say "stress-tested". The onsite report is a 2019 marketing report. The coordinator confirmed the closing date (2027-01-11) and the pay. |
-| lattice-gtm-engineer-temporary.md | 178 | H | 44 | 11 | 11 | none | Weak | Three executives' names removed (body and two sources). A line that tied a form answer to a named story removed. AI notetakers "may be used". Pay and remote US added. |
+| lattice-gtm-engineer-temporary.md | 178 | H | 44 | 11 | 11 | none | Weak | Three executives' names removed (body and two sources). AI notetakers "may be used". Pay and remote US added. |
 | launchmetrics-customer-success-manager.md | 187 | H | 52 | 2 | 2 | none | Weak | The careers page does describe the leadership interview. The London opening takes only applicants based in the UK. |
 | legrand-logistics-analyst.md | 12 | G | 50 | 11 | 11 | none | Weak | 2025 sales rose 9.6% as reported; the 13% leaves out exchange-rate effects. Data center growth of nearly 40% is organic. Dates added to 6 candidate claims. |
 | leidos-growth-operations-analyst.md | 53 | F | 40 | 14 | 13 | The Virginia Beach panel date: the summaries disagree (2024 or 2025), so it is marked unclear | Weak | The page now shows "Location: Reston, VA"; the remote header came from a page rule that was removed. One block moved below Biggest risk. The sector head's name removed. The joint venture and TSA contract facts corrected. 11 candidate reports, not 8. |
@@ -74,7 +72,7 @@ Every change was a small edit in place, and the sync hook committed them.
 | nebius-logistics-planning-specialist.md | 97 | G | 66 | 6 | 6 | none | Weak | Location counts made exact: 9 of the 30 jobs located "United States", this one included, have neither a remote office nor a site, and no posting names a Virginia place. The deep dive covers impact, not trade-offs. `oa-ai` and `hire-pay` added. |
 | nice-ai-interactions-engineer-cx.md | 65 | D | 35 | 6 | 6 | none | Weak | The Cognigy claim is now cited to the call transcript. The definition of one value fixed. Glassdoor time to hire corrected. |
 | nice-product-solution-consultant.md | 184 | D | 33 | 2 | 2 | Indeed's "about two weeks" kept, because no source contradicts it | Weak | "No sale announced by 2026-12-23" added to the Actimize lines. Glassdoor gives 12 days, not 20. |
-| oddball-integration-engineer.md | 130 | A | 46 | 7 | 7 | none | Weak | Private details removed (card and g1). Three postings for the same CMS team name a separate prime contractor, so the card now asks which contract this role is on. The pay line pointed to a form answer that does not exist. |
+| oddball-integration-engineer.md | 130 | A | 46 | 7 | 7 | none | Weak | Three postings for the same CMS team name a separate prime contractor, so the card now asks which contract this role is on. The pay line pointed to a form answer that does not exist. |
 | ovhcloud-product-enablement-engineer.md | 28 | A | 36 | 4 | 4 | none | Weak | The US general manager's name removed. The Indeed Canada count is 10 to 14 in different summaries. The 4-week reply comes from the group's FAQ. |
 | **Total** | | | **1,614** | **276** | **275** | **1** | 0 Strong, 11 Medium, 31 Weak | |
 
@@ -221,7 +219,6 @@ In case-sensitive order, Elastic (#10) and Eaton (#25) sort after ELLKAY and bef
 - Pages that refused or failed:
   - GovConWire (403), VEDP (403), Data Center Map (429), Indeed Canada (403), Remote Rocketship (bot check) and TechPrep and Taro (rate limits);
   - the Palantir Learn FAQ (403), Hilton's 2019 CEO page (404) and the Loudoun Camp Guide (404);
-  - the HHS personnel security handbook that CMS cites;
   - the Nasdaq copy of Legrand's 2025 results (the AMF copy was read instead).
 - Which firm holds the prime contract for Oddball's CMS claims team.
 - Whether any application received a test link. Only your email or the candidate portals show that.

@@ -96,6 +96,20 @@ window.CARD["telnyx-forward-deployed-engineer-gtm-revops"] = {
   {
    "tier": "more",
    "ids": [
+    "ind-voice"
+   ],
+   "why": "the posting's agents run on Telnyx's own voice and messaging APIs: the speech loop, SIP trunks, signed caller ID and the rules for business texts."
+  },
+  {
+   "tier": "more",
+   "ids": [
+    "mcp-build"
+   ],
+   "why": "MCP servers are named among the posting's nice-to-haves."
+  },
+  {
+   "tier": "more",
+   "ids": [
     "api",
     "design-blocks"
    ],
@@ -111,7 +125,8 @@ window.CARD["telnyx-forward-deployed-engineer-gtm-revops"] = {
   {
    "tier": "more",
    "ids": [
-    "aieval"
+    "aieval",
+    "ai-live"
    ],
    "why": "evaluation, A/B tests and model comparisons."
   },
@@ -134,30 +149,50 @@ window.CARD["telnyx-forward-deployed-engineer-gtm-revops"] = {
   {
    "tier": "more",
    "ids": [
+    "sql"
+   ],
+   "why": "\"strong SQL\" is required."
+  },
+  {
+   "tier": "more",
+   "ids": [
+    "crm-data",
+    "routing"
+   ],
+   "why": "connecting the CRM and routing meetings are named duties."
+  },
+  {
+   "tier": "more",
+   "ids": [
     "hire-pay"
    ],
    "why": "pay is not posted, so ask for the band before you name a number."
   },
   {
-   "tier": "less",
+   "tier": "more",
    "ids": [
-    "crm-data",
-    "routing",
-    "sql"
+    "docker",
+    "k8s",
+    "pipeline",
+    "monitoring",
+    "incident"
    ],
-   "why": "the agents write to Salesforce and route meetings, and \"strong SQL\" is required."
+   "why": "you deploy and watch your own services with Docker, Kubernetes and CI/CD, and investigate your own incidents."
+  },
+  {
+   "tier": "more",
+   "ids": [
+    "stats",
+    "worktools"
+   ],
+   "why": "running A/B tests is a named duty, and Salesforce, HubSpot, Apollo and Lusha are named tools."
   },
   {
    "tier": "less",
    "ids": [
-    "monitoring",
-    "docker",
-    "k8s",
-    "pipeline",
-    "incident",
     "postmortem"
    ],
-   "why": "you run your own services."
+   "why": "the review after an incident; not named in the posting."
   },
   {
    "tier": "less",
@@ -171,11 +206,9 @@ window.CARD["telnyx-forward-deployed-engineer-gtm-revops"] = {
   {
    "tier": "less",
    "ids": [
-    "salesops",
-    "stats",
-    "worktools"
+    "salesops"
    ],
-   "why": "pipeline words, A/B tests, and the CRM tools you have not used."
+   "why": "the words of a sales pipeline."
   },
   {
    "tier": "less",
@@ -209,8 +242,5 @@ window.CARD["telnyx-forward-deployed-engineer-gtm-revops"] = {
    "why": "usage pricing (Twilio's price per text) and the EU AI Act duty to tell callers they are talking to an AI."
   }
  ],
- "missing": [
-  "Telecom basics: SIP (the protocol that sets up internet phone calls), numbers, 10DLC (the US registration for business texts) and caller ID attestation; a bonus point, and SIP questions came up in support interviews, including May 2026; the site has only the case \"A third of the texts never arrive (Twilio)\" (`mobile`).",
-  "Voice AI basics: the speech-to-text, model and text-to-speech loop, its latency, turn-taking and warm transfer to a person; the site has one streaming speech-to-text question in the Applied AI engineering guide."
- ]
+ "missing": []
 };

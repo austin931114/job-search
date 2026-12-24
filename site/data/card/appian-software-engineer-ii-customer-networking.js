@@ -262,10 +262,9 @@ window.CARD["appian-software-engineer-ii-customer-networking"] = {
   {
    "tier": "less",
    "ids": [
-    "linux-inside",
-    "linux-net"
+    "linux-inside"
    ],
-   "why": "covers its network side; strace and /proc help when you see only one end of a problem [inferred]; no reports either way."
+   "why": "the posting asks only working knowledge of Linux, and \"Networking on a Linux server\" covers its network side; strace and /proc help when you see only one end of a problem [inferred]; no reports either way."
   },
   {
    "tier": "less",
@@ -304,7 +303,7 @@ window.CARD["appian-software-engineer-ii-customer-networking"] = {
   }
  ],
  "missing": [
-  "Running IPsec yourself on Linux with Libreswan or strongSwan, BGP daemons such as FRR or Bird, and policy-based versus route-based tunnels. Appian Cloud runs LibreSwan, and static VPN uses policy-based tunnels; the `hybrid` topics on IKE and BGP describe AWS Site-to-Site VPN only.",
-  "Using Linux network namespaces, policy routing (ip rule with several route tables), NAT rules in iptables or nftables, and VRFs to keep customers with overlapping addresses apart. `linux-net` covers listening ports and firewall rules. Narrowed on 2026-12-23 (review): the site explains a network namespace only for containers, in a glossary term and in a support question on Docker's bridge and host network modes; no page covers ip rule, SNAT, DNAT or masquerade rules, or VRFs."
+  "Running IPsec yourself on Linux with Libreswan or strongSwan, BGP daemons such as FRR or Bird, and policy-based against route-based tunnels. Appian Cloud runs LibreSwan, and static VPN uses policy-based tunnels. The site covers IKE and BGP only for AWS Site-to-Site VPN.",
+  "Keeping customers with overlapping addresses apart on Linux: network namespaces, policy routing (ip rule with several route tables), NAT rules in iptables or nftables, and VRFs. The site explains a network namespace only for containers."
  ]
 };

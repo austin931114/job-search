@@ -88,6 +88,13 @@ window.CARD["openx-support-engineer-ii"] = {
   {
    "tier": "more",
    "ids": [
+    "ind-ctv"
+   ],
+   "why": "the posting names VAST and CTV integrations: the response and its events, ad pods, server-side insertion, and testing on TV devices."
+  },
+  {
+   "tier": "more",
+   "ids": [
     "reconcile",
     "sql"
    ],
@@ -101,6 +108,13 @@ window.CARD["openx-support-engineer-ii"] = {
     "api-fault"
    ],
    "why": "reproducing issues, response codes, timeouts."
+  },
+  {
+   "tier": "more",
+   "ids": [
+    "code-read"
+   ],
+   "why": "reading and changing scripts on your own is a required skill."
   },
   {
    "tier": "more",
@@ -141,31 +155,42 @@ window.CARD["openx-support-engineer-ii"] = {
    "why": "the guide's OpenX line, the 2026 Google remedies, the CEO change and OpenX's lawsuit (stay neutral), plus fee, ad quality and CTV numbers, for \"What do you know about our industry?\" (added to the site 2026-12-23)."
   },
   {
-   "tier": "less",
-   "ids": [
-    "code-read",
-    "langs"
-   ],
-   "why": "(JavaScript's event loop and promises)."
-  },
-  {
-   "tier": "less",
+   "tier": "more",
    "ids": [
     "scripts",
-    "linux-short",
-    "warehouse",
     "ai-tools",
+    "dash",
+    "warehouse",
     "worktools"
    ],
-   "why": "(Salesforce, Jira, Charles)."
+   "why": "scripts for reporting needs, AI tools that speed up troubleshooting, dashboards that save time, BigQuery, and Salesforce, Jira and Charles are all named in the posting."
+  },
+  {
+   "tier": "more",
+   "ids": [
+    "net-short"
+   ],
+   "why": "basic TCP/IP is named in the posting, and networking came up in 11 of 15 support accounts elsewhere."
   },
   {
    "tier": "less",
    "ids": [
-    "net-short",
+    "langs"
+   ],
+   "why": "its JavaScript part (the event loop and promises); the posting asks for one language, and Python counts."
+  },
+  {
+   "tier": "less",
+   "ids": [
+    "linux-short"
+   ],
+   "why": "shell scripting is named, Linux itself is not."
+  },
+  {
+   "tier": "less",
+   "ids": [
     "incident",
     "angry",
-    "dash",
     "recruiter",
     "why",
     "stories",
@@ -184,10 +209,8 @@ window.CARD["openx-support-engineer-ii"] = {
   }
  ],
  "missing": [
-  "Why a deal does not deliver: `adtech` names `pmp.deals` and floors only. A deal has an ID, a floor in CPM and a list of allowed buyer seats; `bcat` and `badv` block categories and advertiser domains (as of 2026-12-23).",
-  "Ad quality and invalid traffic controls: required. The `ind-ad` guide now defines viewability and the quality share (\"How adtech makes money: fees, quality and CTV\"), names TAG's fraud certification (\"Adtech rules: consent, state privacy laws and audits\") and has a practice question on an ad that sends phones to a fake virus warning; how an exchange filters invalid traffic and screens creatives is still missing.",
-  "Video and CTV: VAST is the XML that tells a video player which ad to play; VAST 4 added a file for server-side ad insertion, and SIMID replaces the deprecated VPAID (as of 2026-12-17); OpenRTB 2.6 added ad pods. \"How adtech makes money: fees, quality and CTV\" now gives CTV prices and the share of CTV spend that could not be measured, not these formats.",
-  "ads.txt, app-ads.txt and `schain` in depth: who may sell a publisher's inventory, and every seller on the path (as of 2026-09-14).",
-  "Looker Studio (two lines) and GCP Logs Explorer (named once, in the `ind-ad` guide)."
+  "Why a deal does not deliver. A deal has an ID, a floor in CPM and a list of allowed buyer seats; bcat and badv block categories and advertiser domains (as of 2026-12-23). The site names only a deal's place in the bid request and floors.",
+  "Ad quality and invalid traffic controls, which the posting requires : how an exchange filters invalid traffic and screens creatives.",
+  "Looker Studio (two lines on the site) and GCP Logs Explorer (named once)."
  ]
 };

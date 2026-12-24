@@ -16,8 +16,8 @@ window.CARD["hilton-analyst-workforce-insights-analytics"] = {
  "risk": "if a one-way video link comes first, several reports give only about 3 days to finish it, so a missed or unpracticed recording would end the application before any live round [candidate reports only, mostly 2016 to 2023].",
  "first": [
   "excel",
-  "oa-video",
-  "metrics"
+  "hr-data",
+  "oa-video"
  ],
  "short": [
   "What decides it: whether you can turn data from several HR systems into a correct, explained recurring report. The core duties are recurring workforce and recruiting reports, dashboards, data audits and automation (as of 2026-12-23).",
@@ -206,7 +206,7 @@ window.CARD["hilton-analyst-workforce-insights-analytics"] = {
   {
    "tier": "less",
    "ids": [
-    "stats"
+    "stats-basics"
    ],
    "why": "trends and simple forecasts."
   },
@@ -254,6 +254,6 @@ window.CARD["hilton-analyst-workforce-insights-analytics"] = {
   }
  ],
  "missing": [
-  "a workforce forecasting method (how to project headcount ahead, not only compare it with the plan), named in the posting."
+  "A workforce forecasting method, named in the posting: how to project headcount ahead, not only compare it with the plan."
  ]
 };

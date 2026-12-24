@@ -24,7 +24,7 @@ Evidence strength: Weak to Weak: Sovos prints its four steps, names Criteria in 
 | 15 | Older engineering loops had "2 logic tests and 1 coding test"; a January 2025 senior developer solved a problem on the spot | [10] [9] Glassdoor | not re-read: blocked | none |
 | 16 | Blue dot bought 2026-09-15, Flowie 2026-10-01; Chief AI and Chief Data Officers appointed 2026-11-11; France production scale release 2026-09-23 | [4] [5] [6] Sovos releases, read 2026-12-23 | right | none |
 
-Public repository fixes: the card's pay line alluded to the salary band chosen on the form; it now says "check the tracker note". `sovos.md` named five executives below the CEO, with URLs that carried their names; the names were replaced by titles and the URLs by a description and the press release list.
+Public repository fixes: the card's pay line says "check the tracker note". `sovos.md` named five executives below the CEO, with URLs that carried their names; the names were replaced by titles and the URLs by a description and the press release list.
 Study list fixes: none.
 Length: 2956 words before Sources (was 2807); 15-minute version 507 words (was 415), now with an owner flags bullet.
 Left open: an Account Director report dated 2026-12-11 (a recruiter first, long "psychometric tests" that needed a webcam and a phone set up, which would suggest proctoring) and a Business Development Representative report from August 2026 were seen before the coordinator's fetch rule; no search summary supports them, so the card leaves them out and `sovos-followup.md` lists them as not re-read: blocked. No source names the exact Criteria test.

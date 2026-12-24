@@ -141,9 +141,10 @@ window.CARD["dataiku-sales-engineer-east"] = {
   {
    "tier": "more",
    "ids": [
+    "ml-basics",
     "ml"
    ],
-   "why": "the classic ML lifecycle; its longer texts are the site's Dataiku platform section (Flow, recipes, LLM Mesh, deployment, and a table of feature engineering steps) and PyTorch basics."
+   "why": "."
   },
   {
    "tier": "more",
@@ -273,7 +274,7 @@ window.CARD["dataiku-sales-engineer-east"] = {
   }
  ],
  "missing": [
-  "TensorFlow and Hugging Face by name: what each is for, in a sentence or two. LangChain, LangGraph and LlamaIndex are now in the longer text of Agents that act, and their limits, and PyTorch in Machine learning basics, but that PyTorch section says TensorFlow was not researched, and Hugging Face appears only in passing (as a model provider in the LLM Mesh term and in cited docs).",
-  "AI use cases for Life Sciences and Manufacturing (for example equipment and quality data in a plant, or lab data), to pick a demo story for those two verticals. Credit and fraud risk and `ind-fin` give Financial Services material, and AI at work: use cases, value and rules gives the general method for ranking use cases, but nothing gives examples for the other two verticals. Checked on 2026-12-23: none of the new industry subjects covers them; Healthcare: who pays whom, health data and the 2027 deadlines (`ind-health`) is about payers, providers and health data, not drug makers or research labs. Removed on 2026-12-23 (review): feature engineering is no longer missing. The site's Dataiku platform section, one of the longer texts of Machine learning basics, has a table of the feature steps: scaling, categories, many categories, missing values, dates and times, and leakage."
+  "TensorFlow and Hugging Face by name: what each is for, in a sentence or two. The site covers PyTorch, LangChain, LangGraph and LlamaIndex.",
+  "AI use cases for Life Sciences and Manufacturing, such as equipment and quality data in a plant or lab data, to pick a demo story for those two verticals."
  ]
 };

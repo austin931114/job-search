@@ -196,17 +196,23 @@ window.CARD["vultr-forward-deployed-engineer"] = {
    "why": "(title only; its software loops do not fit)."
   },
   {
+   "tier": "less",
+   "ids": [
+    "ship-data"
+   ],
+   "why": "only its RMA part: what happens after you open an RMA, which the posting names."
+  },
+  {
    "tier": "skip",
    "ids": [
-    "code-puzzle",
-    "scripts"
+    "code-puzzle"
    ],
-   "why": "."
+   "why": ". Evidence: the January 2026 Vultr report says the technical part had no puzzles [candidate reports only], and the posting asks for Python or Bash scripting, not algorithms. The report does not name its role, so keep \"Log files and small scripts\"."
   }
  ],
  "missing": [
-  "AMD GPU servers: rocm-smi, ROCm next to CUDA, and Instinct nodes. `gpu` teaches the NVIDIA side only.",
-  "A link flap on a GPU fabric: how to find the bad cable, port or driver. `gpu` explains the fabrics, not this search.",
-  "Bare metal provisioning: network boot (PXE), and setting up a node through its BMC (IPMI, Redfish). The glossary defines BMC and Redfish; no subject walks through it. Where the site and the record differ: the site's forward deployed guide is built on software FDE loops with coding and vague-problem cases, which do not fit this job. For XID and ECC errors, use the site's `gpu` subject, not the one-line definitions in the repo's industry note."
+  "AMD GPU servers: rocm-smi, ROCm next to CUDA, and Instinct nodes. The site teaches the NVIDIA side only.",
+  "A link flap on a GPU fabric: how to find the bad cable, port or driver. The site explains the fabrics, not this search.",
+  "Bare metal provisioning: network boot (PXE), and setting up a node through its BMC (IPMI, Redfish). The site defines BMC and Redfish in two terms."
  ]
 };

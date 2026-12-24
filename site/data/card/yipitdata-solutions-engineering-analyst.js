@@ -110,7 +110,8 @@ window.CARD["yipitdata-solutions-engineering-analyst"] = {
   {
    "tier": "more",
    "ids": [
-    "takehome"
+    "takehome",
+    "takehome-data"
    ],
    "why": "the take-home (a week long in 2020 and 2021 stand-in loops)."
   },
@@ -118,7 +119,7 @@ window.CARD["yipitdata-solutions-engineering-analyst"] = {
    "tier": "more",
    "ids": [
     "bizcase",
-    "stats"
+    "stats-basics"
    ],
    "why": "the review's trends and forecast; sampling, bias and error ranges behind a panel estimate."
   },
@@ -162,10 +163,16 @@ window.CARD["yipitdata-solutions-engineering-analyst"] = {
    "why": "card and receipt panels, coverage, scaling, backtests, retail calendars and MNPI, the job's whole domain."
   },
   {
+   "tier": "more",
+   "ids": [
+    "onboarding"
+   ],
+   "why": "guiding the onboarding journey and early customer success is a named duty."
+  },
+  {
    "tier": "less",
    "ids": [
     "metrics",
-    "onboarding",
     "pilot",
     "code-data",
     "ai-tools",
@@ -189,8 +196,6 @@ window.CARD["yipitdata-solutions-engineering-analyst"] = {
    "why": "(no reports either way on a demo)."
   }
  ],
- "missing": [
-  "none. Where the record differs: report 060 says email receipts; YipitData's own pages say consumer receipts."
- ],
+ "missing": [],
  "market": "market-yipitdata"
 };

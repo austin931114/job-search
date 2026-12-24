@@ -114,13 +114,13 @@ Shift5 is a Rosslyn, Virginia company of about 100 people that captures and anal
 ### Gaps
 - No public revenue figures. Who the role reports to is not stated.
 
-## 6. What other Shift5 jobs ask
+## 6. What the form asks
 
 ### Takeaway
-This posting's form asks about work authorization and sponsorship. Several other Shift5 jobs ask for clearances.
+The form asks about work authorization and sponsorship.
 
 ### Cited Findings
-- Other Shift5 postings on the same board ask for clearance eligibility with TS/SCI preferred (Senior Reverse Engineer), a Secret clearance or the ability to obtain one (Senior Technical Project Manager), an active Secret (Solutions Engineer) and an active clearance (Systems Engineer) (as of 2026-12-23; [Greenhouse API with content](https://boards-api.greenhouse.io/v1/boards/shift5/jobs?content=true)).
+- See the [evaluation report](../../career-data/reports/175-shift5-2026-12-23.md).
 
 ### Inferences
 - None.

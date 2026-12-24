@@ -16,8 +16,8 @@ window.CARD["vultr-technical-program-manager-dc-architecture"] = {
  "risk": "the posting's first ideal-candidate line asks for a background in data center architecture and program management, and you have no data center design work; the role sits beside the Director, Data Center Architecture, who will test whether you understand the designs well enough to schedule them.",
  "first": [
   "rounds-pm",
-  "plan",
-  "pm-people"
+  "pm-intake",
+  "dc-data"
  ],
  "short": [
   "What the job is: run the architecture team's operation. You take design requirements in from customer contracts and other sources and turn them into a clear, ranked design queue, help the Director assign a pooled team of architects, keep one accurate view of every active build, and report status to Data Center Construction, Infrastructure & Operations, Procurement, the TPMs and leaders (as of 2026-12-23).",
@@ -220,6 +220,6 @@ window.CARD["vultr-technical-program-manager-dc-architecture"] = {
   }
  ],
  "missing": [
-  "Hardware BOMs for a GPU cluster build: which parts have the longest lead times; `gpu` says to get dated quotes from suppliers. Where the site and the record differ: none found. The site names Vultr in `ind-dc`, which agrees with this card on 33 locations; the tracker and report 026 agree with the live posting on pay."
+  "Parts lists (BOMs) for a GPU cluster build, and which parts have the longest lead times. The site says only to get dated quotes from suppliers."
  ]
 };

@@ -187,10 +187,16 @@ window.CARD["navy-federal-technology-product-analyst"] = {
   {
    "tier": "more",
    "ids": [
-    "ind-how",
-    "ind-fin"
+    "ind-how"
    ],
-   "why": "has the facts."
+   "why": "the one-minute shape for the guide's top tip, what sets Navy Federal apart; \"Fintech: payments, lending, identity and insurance\" has the facts."
+  },
+  {
+   "tier": "more",
+   "ids": [
+    "azure"
+   ],
+   "why": "experience with Microsoft Azure or Databricks is preferred."
   },
   {
    "tier": "less",
@@ -212,13 +218,6 @@ window.CARD["navy-federal-technology-product-analyst"] = {
     "ai-tools"
    ],
    "why": "Navy Federal asks you to avoid AI tools in interviews."
-  },
-  {
-   "tier": "less",
-   "ids": [
-    "azure"
-   ],
-   "why": "Azure is preferred, not required."
   },
   {
    "tier": "less",
@@ -281,6 +280,7 @@ window.CARD["navy-federal-technology-product-analyst"] = {
   }
  ],
  "missing": [
-  "data governance practice and tools: catalogs such as Collibra and Alation, Ataccama quality rules, and how lineage is captured in practice (none of the three tools is mentioned); Erwin and Hackolade modeling tools (no mention). Now on the site: SAFe (the Agile Release Train and PI Planning), which similar Navy Federal postings asked for, in Agile, Scrum and requirements; data stewards, golden records, master data and lineage in Technical basics for TPM interviews; OpenLineage in the deeper reading of Data pipelines: load, schedule, repair; Unity Catalog in the deeper reading of Warehouses: speed and cost."
+  "Data governance practice and tools named in the posting: catalogs such as Collibra and Alation, Ataccama quality rules, and how lineage is captured in practice.",
+  "Erwin and Hackolade, the modeling tools named in the posting."
  ]
 };

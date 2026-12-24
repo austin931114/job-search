@@ -93,6 +93,7 @@ window.CARD["everhealth-data-engineer"] = {
    "tier": "more",
    "ids": [
     "sql",
+    "sql-more",
     "db-slow"
    ],
    "why": "strong SQL and tuning on large datasets are required."
@@ -138,6 +139,7 @@ window.CARD["everhealth-data-engineer"] = {
    "tier": "more",
    "ids": [
     "takehome",
+    "takehome-data",
     "code-data"
    ],
    "why": "take-homes and live coding are reported for DrChrono engineers."
@@ -152,6 +154,13 @@ window.CARD["everhealth-data-engineer"] = {
   {
    "tier": "more",
    "ids": [
+    "hc-exchange"
+   ],
+   "why": "HL7 and claims are named in the posting: what a C-CDA document holds, why an exchange of records fails, and why a claim is rejected before the payer sees it."
+  },
+  {
+   "tier": "more",
+   "ids": [
     "warehouse"
    ],
    "why": "a warehouse is required, and this subject's terms include Glue crawlers and the Data Catalog."
@@ -162,6 +171,13 @@ window.CARD["everhealth-data-engineer"] = {
     "api"
    ],
    "why": "REST, GraphQL, webhooks and MCP servers."
+  },
+  {
+   "tier": "more",
+   "ids": [
+    "mcp-build"
+   ],
+   "why": "the posting names MCP servers as one way to expose processed data."
   },
   {
    "tier": "more",
@@ -181,6 +197,13 @@ window.CARD["everhealth-data-engineer"] = {
   {
    "tier": "more",
    "ids": [
+    "frontend"
+   ],
+   "why": "small internal screens in React are a named duty."
+  },
+  {
+   "tier": "more",
+   "ids": [
     "ind-health"
    ],
    "why": "claims and revenue cycle data are named; it has a sentence for EverHealth and explains C-CDA."
@@ -193,21 +216,27 @@ window.CARD["everhealth-data-engineer"] = {
    "why": "one DrChrono process started with the hiring manager."
   },
   {
-   "tier": "less",
+   "tier": "more",
    "ids": [
     "monitoring",
     "pipeline",
     "docker"
    ],
-   "why": "alerting is named; CI/CD and containers are nice to have."
+   "why": "monitoring and alerting are a duty; CI/CD and containers are named as experience."
   },
   {
-   "tier": "less",
+   "tier": "more",
    "ids": [
-    "dbt",
+    "dbt"
+   ],
+   "why": "dbt or a similar framework is named in the posting."
+  },
+  {
+   "tier": "more",
+   "ids": [
     "stream"
    ],
-   "why": "preferred, not required."
+   "why": "streaming or real-time frameworks (Kafka, Kinesis, Spark Streaming) are named in the posting."
   },
   {
    "tier": "less",

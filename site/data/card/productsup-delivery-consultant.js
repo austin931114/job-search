@@ -15,9 +15,9 @@ window.CARD["productsup-delivery-consultant"] = {
  "line": "a 30-minute talent acquisition screen with behavioral questions (the pay range is shared there), then a Professional Services hiring manager, likely a practical data task, then team or cross-functional conversations; about 3 to 4 rounds over 2 to 8 weeks.",
  "risk": "XSLT, the job's core tool, is not on your CV (the posting accepts the aptitude to pick it up quickly), and pay for this entry-level (IC1) job is not posted until the first interview.",
  "first": [
+  "ind-commerce",
   "code-data",
-  "quality",
-  "writing"
+  "quality"
  ],
  "short": [
   "What decides it: careful, hands-on data transformation. The IC1 Delivery Consultant handles managed-service and channel tickets, builds mappings and XSLT transformations, sets up and maintains channels, keeps internal tools and documentation current, and escalates anything outside the defined scope at once; CSMs own the accounts and revenue (as of 2026-12-22).",
@@ -90,6 +90,13 @@ window.CARD["productsup-delivery-consultant"] = {
   {
    "tier": "more",
    "ids": [
+    "ind-commerce"
+   ],
+   "why": "the daily work: mapping a client's data to a channel's feed rules, and why items are rejected; also marketplace listings, and AI shopping in plain words."
+  },
+  {
+   "tier": "more",
+   "ids": [
     "api"
    ],
    "why": "APIs and feeds are named in the posting."
@@ -148,6 +155,13 @@ window.CARD["productsup-delivery-consultant"] = {
    "why": "ERP and PIM are named as a strong plus; what each holds, and how a web store syncs with an ERP."
   },
   {
+   "tier": "more",
+   "ids": [
+    "ind-retail"
+   ],
+   "why": "its EDI part: the messages that stores and suppliers exchange; the posting counts EDI exposure as a plus."
+  },
+  {
    "tier": "less",
    "ids": [
     "rounds-similar"
@@ -176,9 +190,6 @@ window.CARD["productsup-delivery-consultant"] = {
   }
  ],
  "missing": [
-  "XSLT and XPath basics: templates, match and select, value-of, for-each, choose, variables. The posting's core task.",
-  "Product feed specifications: Google Merchant Center's required attributes and common rejection reasons, and marketplace listings (Walmart, Amazon, TikTok Shop). The `ind-ad` guide's Productsup sentence names only two reasons: a price that does not match the landing page and an invalid GTIN.",
-  "EDI in plain words, beyond the carrier messages in Freight cost analysis: named as a strong plus.",
-  "Agentic commerce and AI channels in plain words: Productsup's 2026 direction."
+  "XSLT and XPath basics: templates, match and select, value-of, for-each, choose, variables. The posting's core task."
  ]
 };

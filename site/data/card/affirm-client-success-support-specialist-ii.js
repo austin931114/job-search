@@ -241,7 +241,7 @@ window.CARD["affirm-client-success-support-specialist-ii"] = {
   }
  ],
  "missing": [
-  "A merchant business review for a pay-over-time lender, with Affirm's share of the merchant's sales: tam-account teaches how to build and present a business review, payments (its deeper reading, Ecommerce basics) covers checkout conversion and average order value, and bizcase covers approval rates, but nothing applies them to a lender's merchant or measures a provider's share of sales.",
-  "Merchant categories for paying over time, for the reported question on which market vertical Affirm fits best: ind-how gives a frame for questions about an employer's market, products explains Affirm's checkout and money flow, and ind-fin how a pay-over-time lender earns, but nothing compares merchant categories; the site has no match for a merchant vertical."
+  "A merchant business review for a pay-over-time lender, with Affirm's share of the merchant's sales. The site teaches the business review, checkout conversion and approval rates separately.",
+  "Merchant categories for paying over time, for the reported question on which market vertical Affirm fits best. The site gives only a general way to answer questions about an employer's market."
  ]
 };

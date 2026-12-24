@@ -16,6 +16,7 @@ window.CARD["nice-ai-interactions-engineer-cx"] = {
  "risk": "no contact center (CCaaS, ACD or IVR) work and no conversation designer title, for a posting that asks for 3+ years of conversational or UX design.",
  "first": [
   "agents",
+  "ind-voice",
   "aieval",
   "discovery"
  ],
@@ -83,6 +84,13 @@ window.CARD["nice-ai-interactions-engineer-cx"] = {
     "agents"
    ],
    "why": "the job is to design, build, test and refine AI agents."
+  },
+  {
+   "tier": "more",
+   "ids": [
+    "ind-voice"
+   ],
+   "why": "the core of the posting: designing voice and chat conversations (intents, slots, confirmations, handover), and the contact center terms it prefers (CCaaS, ACD, IVR)."
   },
   {
    "tier": "more",
@@ -164,7 +172,7 @@ window.CARD["nice-ai-interactions-engineer-cx"] = {
   {
    "tier": "less",
    "ids": [
-    "ml"
+    "ml-basics"
    ],
    "why": "precision and recall help when you tune intents."
   },
@@ -206,8 +214,6 @@ window.CARD["nice-ai-interactions-engineer-cx"] = {
   }
  ],
  "missing": [
-  "Conversation design for voice and chat (intents, slots, reprompts, confirmations, personas, handover to a person): the core of the posting; no subject covers it.",
-  "Contact center basics (CCaaS, ACD, IVR, routing, containment): preferred in the posting; no subject explains them (keyword check, 2026-12-23: contact center software appears only as one customer experience row in B2B SaaS: seats, usage and outcome prices).",
-  "Cognigy and CXone basics: the platform this team builds on."
+  "Building in Cognigy and CXone: flows, intents, knowledge stores and voice settings on their own screens. The site describes both products in a few lines."
  ]
 };

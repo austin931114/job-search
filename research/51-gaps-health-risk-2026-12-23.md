@@ -88,7 +88,7 @@ Totals: 28 sections, 82 questions
 | pm | tech | `hc-plans` | More important for Quest Analytics: its assessment or case round may ask what you know about network adequacy and provider directory data. |
 | pm | skills | `audit-controls` | More important for Alarm.com: its panel or final round may ask how change control works in a company audited for SOX and SOC 2. |
 | pm | tech | `audit-controls` | For Coinbase custody operations: what a SOC 1 Type II report on a custodian covers, and what it leaves out. |
-| pm | recruiter | `sec-frameworks` | More important for Tevora: raise CMMC Level 2 and the rules for C3PAO staff at the recruiter screen, and know PCI DSS and SOC 2 for the hiring manager. |
+| pm | recruiter | `sec-frameworks` | More important for Tevora: know what CMMC Level 2 covers, and know PCI DSS and SOC 2 for the hiring manager. |
 | data-analyst | test | `hc-plans` | More important for PointClickCare: its SQL test is written from database diagrams, so know what a resident, a stay, a census day and an MDS assessment are. |
 | data-analyst | case | `hc-plans` | More important for RVO Health (Optum Perks): its rounds may ask how a discount card earns per fill and why savings per user moved. |
 | data-analyst | case | `id-fraud` | More important for SentiLink and Affirm: their hiring managers may ask how to tell a synthetic identity from a thin credit file, and first-party fraud from credit loss. |
@@ -110,7 +110,7 @@ Only open applications count for the tags; the two closed postings are marked. "
 | | Claims rejected before the payer sees them | "Claims a clearinghouse rejects before the payer sees them" | |
 | | ePrescribing, EPCS and lab order interfaces | | Yes (left to another session) |
 | Oddball, Integration Engineer (#130) | Medicare claims data and the CWF | "Medicare Part A and B claims and the CWF checks" | |
-| | COBOL and mainframe files; federal background investigation levels | | Not in this list |
+| | COBOL and mainframe files | | Not in this list |
 | Machinify, Migration Discovery Analyst (#128) | Payment integrity: DRG and APC audits, coordination of benefits, subrogation, the EOB | "Payment integrity: DRG and APC audits, COB, subrogation and the EOB" | |
 | Evio, Associate AI Software Engineer (#49) | Pharmacy drug data: NDC and HCPCS codes, medical against pharmacy benefit, rebates, prices with effective dates | "Drug codes and pharmacy claims: NDC, HCPCS and reversals" and "What a pharmacy benefit manager (PBM) does" | |
 | Evio, Software Engineer, AWS and Python (#186) | Claims data in depth: NDC codes, paid against reversed claims, adjudication, PBMs and rebates | The same two sections | |
@@ -151,7 +151,6 @@ Only open applications count for the tags; the two closed postings are marked. "
 ## What was left out, and why
 
 - **Not in this session's list**: ePrescribing, EPCS and lab order interfaces (Canvas Medical), eligibility files and enrollment (Carrot, Maven Clinic), supply rooms and PAR levels (Chooch), archiving an old clinical system (ELLKAY), COBOL and mainframe files (Oddball), SIPREC and voice capture (NICE), institutional crypto custody (Coinbase), suppliers below the first tier (Exiger), SHAP and graph analytics (Socure), onboarding and offboarding runbooks (Sardine, Deepgram) and health content analytics (RVO Health). Each belongs to another group of the indexes.
-- **Federal background investigations** (Oddball's card): not in this list. The CMMC section explains the Tier 3 investigation that the CMMC rule asks of assessor staff, as a fact about the rule.
 - **Legal detail past what a round can ask**: the sections give the rules a team works to, as of December 2026, and say "general information, not legal advice" where a law decides the answer. They do not go into penalties case by case or into state laws beyond the examples that change a design (Washington, Nevada, California, Colorado, Illinois, New York City).
 - **Facts that changed in 2025 or 2026** are stated "as of December 2026": the HIPAA Privacy Rule final rule of November 19, 2026, HTI-5 (in effect from December 28, 2026), the NCPDP F6 dates, the FDA's new NDC format (effective March 7, 2033), the CY 2027 outpatient conversion factor, the 2026 and 2027 HSA limits, the EU-US Data Privacy Framework appeal (C-703/25 P, pending), the EU AI Act's moved dates (Regulation (EU) 2026/1744), Colorado SB 26-189, CMMC phase 2 and the class deviation of 2026, FedRAMP 20x and the move from impact levels to classes, the 90-day directory check for Medicare Advantage from plan year 2028, the SEC's 2026 off-channel proposal and safe harbor, and OCC Bulletin 2026-13 on model risk.
 

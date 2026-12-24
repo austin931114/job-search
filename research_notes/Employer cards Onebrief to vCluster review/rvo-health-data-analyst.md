@@ -41,8 +41,7 @@ Evidence strength: Weak to Weak: a search summary confirms the April 2026 analys
 | 33 | Tracker #50: Applied 2026-12-18, score 3.5/5 | [20] | right | none |
 
 Public repository fixes:
-- `rvo-health.md`: private details removed.
-- Card: no status text, form answers or staff names below the CEO found.
+- Card: no staff names below the CEO found.
 
 Study list fixes: none needed. Every id and name matches the current list of 225 subjects, the sheet `data-analyst` is allowed, and "Can skip: none" stands.
 

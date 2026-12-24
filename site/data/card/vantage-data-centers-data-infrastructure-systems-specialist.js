@@ -75,7 +75,8 @@ window.CARD["vantage-data-centers-data-infrastructure-systems-specialist"] = {
   {
    "tier": "more",
    "ids": [
-    "sql"
+    "sql",
+    "sql-more"
    ],
    "why": "interval data, totals and gaps."
   },
@@ -165,6 +166,20 @@ window.CARD["vantage-data-centers-data-infrastructure-systems-specialist"] = {
    "why": "."
   },
   {
+   "tier": "more",
+   "ids": [
+    "code-data",
+    "monitoring",
+    "pipeline",
+    "git",
+    "azure",
+    "incident",
+    "postmortem",
+    "writing"
+   ],
+   "why": "Python, watching the data pipelines, CI/CD and GitHub, Azure Data Lake, critical incidents and their root causes, and CoreDB documentation are all named in the posting."
+  },
+  {
    "tier": "less",
    "ids": [
     "dc-capacity",
@@ -174,17 +189,9 @@ window.CARD["vantage-data-centers-data-infrastructure-systems-specialist"] = {
     "db-server",
     "db-locks",
     "db-connect",
-    "pipeline",
-    "git",
-    "azure",
     "model",
     "linux-logs",
-    "monitoring",
-    "incident",
-    "postmortem",
-    "code-data",
     "explain",
-    "writing",
     "limit",
     "questions",
     "hire-pay"
@@ -193,6 +200,6 @@ window.CARD["vantage-data-centers-data-infrastructure-systems-specialist"] = {
   }
  ],
  "missing": [
-  "The colocation provider's side of billing: the monthly cycle, the customer's statement, and mock bills when a new customer is commissioned. The site teaches how meter readings become a bill and the mock bill check before release (`dc-data`), flat-rate against metered pricing (Capacity planning), and what Dominion bills a large site (\"The rules: Virginia power and land first, standards second\")."
+  "The colocation provider's side of billing: the monthly cycle, the customer's statement, and mock bills when a new customer is commissioned. The site teaches how meter readings become a bill, the mock bill check before release, flat-rate against metered pricing, and what Dominion bills a large site."
  ]
 };

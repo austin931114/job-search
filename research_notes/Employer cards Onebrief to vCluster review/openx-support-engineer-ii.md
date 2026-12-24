@@ -23,7 +23,7 @@ Evidence strength: Weak to Weak: no recent OpenX support, solutions or account r
 | 14 | A 2025 Pasadena candidate was offered only European-hours interview slots | [22] page read earlier | not re-read | added, labeled, with "ask for a US-hours slot" |
 | 15 | "No report exists for any OpenX support, solutions or account role" | Glassdoor | partly wrong | a page read earlier showed 2015 reports for an ad quality analyst and a sales engineer (not re-read); reworded to "no recent report" |
 
-Public repository fixes: in `openx.md`, removed the base figure the application gave (four places) and the content of the ad tech answer, pointing to the application draft instead; replaced the chief legal officer's name (five places, one in a direct quote) with the title. The card had none.
+Public repository fixes: in `openx.md`, the pay and ad tech lines point to the application draft; replaced the chief legal officer's name (five places, one in a direct quote) with the title. The card had none.
 Study list fixes: added `hire-fit` as More important (engineering titles for a seat that asks for 3 to 5 years of support work).
 Length: 2971 words before Sources (was 2825); 15-minute version 344 words (was 309).
 Left open: the hours and any on-call duty; how the recruiter will count the years. No search summary could be checked for the not re-read items, because the shared search budget ran out on 2026-12-23.

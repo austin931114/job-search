@@ -21,7 +21,7 @@ window.CARD["shift5-revenue-operations-specialist"] = {
   "looker"
  ],
  "short": [
-  "The form asks about work authorization and sponsorship, and other Shift5 jobs ask for Secret or Top Secret clearances (as of 2026-12-23).",
+  "The form asks about work authorization and sponsorship (as of 2026-12-23). The job is still on Shift5's board (as of 2026-12-23).",
   "What decides it: whether they believe you can build the revenue engine. The posting asks for \"the architect of our Salesforce CRM\" (customer relationship management system), Tableau revenue reporting, 100% data integrity, and sales enablement (playbooks, internal service-level agreements, training) for a government contracting business that runs its CRM in Monday.com today (as of 2026-12-23).",
   "How Shift5 tests: no process is published, and no report covers sales or revenue operations. Search summaries of reports for other roles describe a recruiter screen, the hiring manager, a technical assessment or take-home, team interviews, and a final with a senior engineering leader or, once, the CEO, over about 2 weeks to 2 months; fit, seniority and why you want to work at a defense contractor weigh heavily, and engineers got a coding test first (as of 2026-12-23) [candidate reports only]. The closest loop, a Data Analyst (2025-02-18), presented a case on provided materials to the team [candidate reports only; not re-read].",
   "The one exercise to practice: the Monday.com to Salesforce plan plus the first Tableau pipeline dashboard, in 10 minutes. The plan: what you audit (objects, fields, owners, the reports people rely on), how you map fields and keep history, the cutover and the training. The dashboard: stage definitions, a weighted and a category forecast, aging deals, and how federal deals differ (long cycles, contract vehicles, task orders) [inferred from JD].",
@@ -97,6 +97,13 @@ window.CARD["shift5-revenue-operations-specialist"] = {
   {
    "tier": "more",
    "ids": [
+    "ind-fedbuy"
+   ],
+   "why": "the posting asks for federal sales knowledge: contract vehicles, the September rush, how orders and options become ARR and renewals, and what TechnoMile and Usul are."
+  },
+  {
+   "tier": "more",
+   "ids": [
     "ind-gov"
    ],
    "why": "the federal fiscal year, continuing resolutions, backlog and book-to-bill."
@@ -114,6 +121,15 @@ window.CARD["shift5-revenue-operations-specialist"] = {
     "looker"
    ],
    "why": "Tableau dashboards and data models are required. The site's topic \"What to keep short, and what you can leave out\" tags Tableau and Salesforce limits Less important, but this posting names both."
+  },
+  {
+   "tier": "more",
+   "ids": [
+    "dash",
+    "quality",
+    "model"
+   ],
+   "why": "dashboards, data integrity and data models in Tableau are all named."
   },
   {
    "tier": "more",
@@ -161,23 +177,20 @@ window.CARD["shift5-revenue-operations-specialist"] = {
    "why": "sales training and battle cards, part of the sales enablement the posting asks for."
   },
   {
-   "tier": "less",
-   "ids": [
-    "dash",
-    "metrics",
-    "reconcile",
-    "quality",
-    "model"
-   ],
-   "why": "100% data integrity and revenue numbers."
-  },
-  {
-   "tier": "less",
+   "tier": "more",
    "ids": [
     "routing",
     "design-connect"
    ],
-   "why": "handoff SLAs and the GTM stack integration."
+   "why": "SLAs for the handoff from marketing to sales, and joining the sales and marketing tools, are named duties."
+  },
+  {
+   "tier": "less",
+   "ids": [
+    "metrics",
+    "reconcile"
+   ],
+   "why": "the numbers behind the revenue reports; no reports either way."
   },
   {
    "tier": "less",
@@ -213,9 +226,9 @@ window.CARD["shift5-revenue-operations-specialist"] = {
   }
  ],
  "missing": [
-  "Sales enablement: playbooks, and internal SLAs such as the marketing-to-sales handoff.",
-  "The Salesforce Administrator certification.",
-  "Federal sales tools Usul and Belisar, and federal year-end buying.",
+  "Sales enablement: playbooks, and internal SLAs such as the handoff from marketing to sales.",
+  "The Salesforce Administrator certification: its topics and how the exam is taken.",
+  "Belisar, a federal sales tool named in the posting. The site covers Usul, TechnoMile, GovWin and the September buying rush.",
   "Operational technology basics: what a vehicle data bus such as MIL-STD-1553 or CAN is, and why passive capture matters."
  ]
 };

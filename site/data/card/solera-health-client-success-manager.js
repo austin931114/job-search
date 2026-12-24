@@ -105,6 +105,15 @@ window.CARD["solera-health-client-success-manager"] = {
   {
    "tier": "more",
    "ids": [
+    "pm-risk",
+    "crm-data",
+    "worktools"
+   ],
+   "why": "reporting risks during an implementation, keeping the CRM up to date, and PowerPoint are all named in the posting."
+  },
+  {
+   "tier": "more",
+   "ids": [
     "excel"
    ],
    "why": "a named requirement."
@@ -172,13 +181,10 @@ window.CARD["solera-health-client-success-manager"] = {
   {
    "tier": "less",
    "ids": [
-    "pm-risk",
-    "crm-data",
     "metrics",
     "writing",
     "explain",
     "discovery",
-    "worktools",
     "hire-intro",
     "hire-leaving"
    ],
@@ -208,7 +214,7 @@ window.CARD["solera-health-client-success-manager"] = {
   }
  ],
  "missing": [
-  "Digital health programs themselves: the CDC Diabetes Prevention Program, musculoskeletal, behavioral health and weight programs, and the outcomes each one tracks. How such a program is bought and paid for, up to pay-for-performance, is in \"Self-funded employer plans: stop-loss, ERISA and member data\" (`hc-plans`); a site search finds no \"point solution\" (2026-12-23).",
-  "A client PowerPoint deck (status or business review). Technical account manager rounds: accounts, reviews and presentations `tam-account` covers what a business review deck holds and how to present it; a site search finds no \"PowerPoint\", so the tool itself is missing (2026-12-23)."
+  "Digital health programs themselves: the CDC Diabetes Prevention Program, musculoskeletal, behavioral health and weight programs, and the outcomes each one tracks. The site covers how such a program is bought and paid for.",
+  "Building a client PowerPoint deck for a status or business review. The site covers what the deck holds and how to present it."
  ]
 };

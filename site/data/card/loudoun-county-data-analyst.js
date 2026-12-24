@@ -134,9 +134,17 @@ window.CARD["loudoun-county-data-analyst"] = {
   {
    "tier": "more",
    "ids": [
-    "stats"
+    "stats",
+    "stats-basics"
    ],
    "why": "the posting asks for statistics and outcome evaluation."
+  },
+  {
+   "tier": "more",
+   "ids": [
+    "ind-grants"
+   ],
+   "why": "program evaluation, outcomes development and quality improvement are named duties: logic models, process or outcome measures, and PDSA cycles."
   },
   {
    "tier": "more",
@@ -240,6 +248,13 @@ window.CARD["loudoun-county-data-analyst"] = {
   {
    "tier": "less",
    "ids": [
+    "ind-human"
+   ],
+   "why": "background on the department behind the job: how the county delivers behavioral health services and what its community services board does."
+  },
+  {
+   "tier": "less",
+   "ids": [
     "hire-checks"
    ],
    "why": "fingerprinting, credit, NCIC and DMV checks and three references come before the formal offer."
@@ -252,7 +267,5 @@ window.CARD["loudoun-county-data-analyst"] = {
    "why": "its health record parts: what an export from an electronic health record holds, duplicate patients and placeholder values, told for a migration."
   }
  ],
- "missing": [
-  "program evaluation methods (logic models, plan-do-study-act cycles), because the job does program evaluation and quality improvement. Now on the site: outcome measures in Public sector: budgets, contracts and deadlines; the updated federal Part 2 rule for substance use records, in one row of Healthcare: who pays whom, health data and the 2027 deadlines; Loudoun-specific hiring material (the application screen and a likely exercise for this job) in County and state applications and tests."
- ]
+ "missing": []
 };

@@ -87,9 +87,17 @@ window.CARD["evio-software-engineer-aws-python"] = {
   {
    "tier": "more",
    "ids": [
-    "sql"
+    "sql",
+    "sql-more"
    ],
    "why": "advanced SQL with window functions, and totals you can check."
+  },
+  {
+   "tier": "more",
+   "ids": [
+    "code-data"
+   ],
+   "why": "Python is the main language of the posting, so a live task on messy data is possible; no reports either way."
   },
   {
    "tier": "more",
@@ -109,7 +117,8 @@ window.CARD["evio-software-engineer-aws-python"] = {
    "tier": "more",
    "ids": [
     "messages",
-    "lambda"
+    "lambda",
+    "lambda-ship"
    ],
    "why": "Step Functions and serverless functions."
   },
@@ -139,7 +148,8 @@ window.CARD["evio-software-engineer-aws-python"] = {
    "tier": "more",
    "ids": [
     "design-how",
-    "design-defend"
+    "design-defend",
+    "design-ask"
    ],
    "why": "an AWS data design round is likely [inferred from JD]."
   },
@@ -182,7 +192,7 @@ window.CARD["evio-software-engineer-aws-python"] = {
    "why": "claims data is required: NDC codes, paid against reversed pharmacy claims, real-time adjudication, PBMs and rebates."
   },
   {
-   "tier": "less",
+   "tier": "more",
    "ids": [
     "db-slow",
     "design-blocks"
@@ -190,7 +200,7 @@ window.CARD["evio-software-engineer-aws-python"] = {
    "why": "tuning, caching and batching are named."
   },
   {
-   "tier": "less",
+   "tier": "more",
    "ids": [
     "watch",
     "apigw"
@@ -200,7 +210,6 @@ window.CARD["evio-software-engineer-aws-python"] = {
   {
    "tier": "less",
    "ids": [
-    "code-data",
     "code-puzzle",
     "tests"
    ],
@@ -231,7 +240,7 @@ window.CARD["evio-software-engineer-aws-python"] = {
   }
  ],
  "missing": [
-  "Views and triggers in practice: the database review defines them in one line each; there is no exercise. Now on the site: a worked stored procedure, with when to use one, in Technical basics for TPM interviews.",
-  "MWAA: Airflow is covered, the AWS-managed version is not (minor)."
+  "Views and triggers in practice. The database review defines them in one line each, with no exercise.",
+  "MWAA, the AWS-managed version of Airflow (minor). The site covers Airflow itself."
  ]
 };

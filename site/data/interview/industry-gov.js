@@ -163,7 +163,7 @@
           items: [
             "**Read the clearance and citizenship lines first.** A job that needs a clearance is open only to people who can get one, so those lines settle fit before any industry answer does.",
             "**Leidos:** \"Clearance: None\". **Onebrief:** not required, eligibility preferred. If asked, answer plainly and briefly, then ask about the work, for example: \"[One sentence: whether you hold a clearance, could get one, or cannot.] Will this role need one later on?\" [[gov_leidos_job gov_onebrief_job]]",
-            "**Oddball:** \"certain roles may\" need citizenship and a federal background investigation; ask whether its CMS contract does. [[gov_oddball_job]]",
+            "**Oddball:** \"certain roles may\" need citizenship and a federal background investigation. [[gov_oddball_job]]",
             "**Recidiviz:** no visa sponsorship. **Ethicrithm:** Canada travel \"without the need for Visas\"; check the entry rules for Canada that apply to you, which these notes did not check. [[gov_rcdz_job gov_ethic_job]]",
             "The counties' background checks are in the subject \"County IT interviews: the application, the panel and the checks\"."
           ]
@@ -176,7 +176,7 @@
       ],
       checks: [
         "Open one of the team's public dashboards and check alt text, contrast, keyboard use and the tables.",
-        "At a contractor, ask early whether the contract needs US citizenship."
+        "At a contractor, ask early which contract the role is on and how long it runs."
       ],
       next: [
         { q: "\"What would you do with a public records request for raw case data?\"", a: "Note the 5-working-day clock, ask the records officer what may be withheld, and send the rest. [[gov_foia]]" },

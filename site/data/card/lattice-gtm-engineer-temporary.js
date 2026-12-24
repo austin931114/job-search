@@ -132,6 +132,14 @@ window.CARD["lattice-gtm-engineer-temporary"] = {
   {
    "tier": "more",
    "ids": [
+    "design-connect",
+    "messages"
+   ],
+   "why": "integrations and workflow orchestration tools are named among the things you would build."
+  },
+  {
+   "tier": "more",
+   "ids": [
     "dash",
     "bizcase",
     "reconcile",
@@ -177,6 +185,20 @@ window.CARD["lattice-gtm-engineer-temporary"] = {
    "why": "Salesforce objects, reports, Flow and APIs, Gong call data, and automating the forecast call and the executive business review; hands-on Salesforce is required."
   },
   {
+   "tier": "more",
+   "ids": [
+    "routing"
+   ],
+   "why": "territory and rep performance insights are named."
+  },
+  {
+   "tier": "more",
+   "ids": [
+    "looker"
+   ],
+   "why": "the first two of the example BI tools in the posting."
+  },
+  {
    "tier": "less",
    "ids": [
     "gtm-build"
@@ -186,25 +208,21 @@ window.CARD["lattice-gtm-engineer-temporary"] = {
   {
    "tier": "less",
    "ids": [
-    "ops-case",
-    "routing"
+    "ops-case"
    ],
-   "why": "territory and rep performance insights are named."
+   "why": "the common case in this job family; the posting names none."
   },
   {
    "tier": "less",
    "ids": [
     "rag",
-    "aicost",
-    "design-connect",
-    "messages"
+    "aicost"
    ],
-   "why": "(orchestration)."
+   "why": "not named in the posting; no reports either way."
   },
   {
    "tier": "less",
    "ids": [
-    "looker",
     "stories",
     "why",
     "questions"
@@ -224,6 +242,13 @@ window.CARD["lattice-gtm-engineer-temporary"] = {
     "hire-fit"
    ],
    "why": "your years are in AI and data engineering, not revenue operations."
+  },
+  {
+   "tier": "less",
+   "ids": [
+    "bi-other"
+   ],
+   "why": "Hex and Sigma are two of the four example tools in the posting; Looker and Tableau come first."
   }
  ],
  "missing": [

@@ -100,6 +100,20 @@ window.CARD["nebius-logistics-planning-specialist"] = {
   {
    "tier": "more",
    "ids": [
+    "ship-data"
+   ],
+   "why": "the posting names a TMS, Project44, slot booking and pre-arrival information: where tracking data comes from, how far to trust an ETA, and how an RMA return works."
+  },
+  {
+   "tier": "more",
+   "ids": [
+    "trade-risk"
+   ],
+   "why": "when a GPU server shipment needs an export license, and what the importer must declare; customs and trade compliance are a bonus in the posting."
+  },
+  {
+   "tier": "more",
+   "ids": [
     "excel"
    ],
    "why": "advanced Excel is required."
@@ -219,10 +233,9 @@ window.CARD["nebius-logistics-planning-specialist"] = {
   {
    "tier": "less",
    "ids": [
-    "ai-tools",
-    "oa-ai"
+    "ai-tools"
    ],
-   "why": "."
+   "why": "how you use AI at work and check its answers, if asked; the interview rule itself is in \"AI tools, proctoring and disclosure in tests\"."
   },
   {
    "tier": "less",
@@ -246,7 +259,5 @@ window.CARD["nebius-logistics-planning-specialist"] = {
    "why": "logistics planning is new to you, and the pay is hourly."
   }
  ],
- "missing": [
-  "Project44 shipment tracking and its ETA updates, named in the posting; export controls and licensing for GPU shipments, named in the logistics project manager posting (this posting's bonus list names customs and trade compliance; the site covers export rules only for ITAR in buyer postings); the logistics side of the RMA flow (returns of failed hardware), a demand source in the posting; slot booking and security pre-arrival information at sites. Now on the site: what a 3PL is and what to check before renewing one, and how a TMS records the carrier's status updates (the EDI 214 message), in Freight cost analysis; dock to stock time, defined and used as a first-month measure, in Supply chain cases out loud."
- ]
+ "missing": []
 };

@@ -266,7 +266,7 @@ window.CARD["appspace-junior-sales-engineer"] = {
   }
  ],
  "missing": [
-  "Workplace experience software: intranet and employee communications, desk and room booking, and visitor management, and how they connect to Microsoft 365 (Teams, Outlook room calendars). `ind-saas` covers only the business side (seat pricing, with Appspace among the seat-priced employers); no page mentions intranets, desk booking, visitor management or room calendars, and SharePoint appears only in a Power Platform topic, AI design exercises and IT postings, never as an intranet. Narrowed on 2026-12-23 (review): signing in with Microsoft Entra ID over SAML or OpenID Connect is covered by Sign-in: OAuth, OpenID Connect, SAML and tokens, so it is no longer listed here.",
-  "Digital signage: screen players and kiosks, enrolling a device, scheduling content, and checking that a screen is online. Signage is one of the four products and the posting names devices; the site mentions signage only in two project schedule examples."
+  "Workplace experience software: intranet and employee communications, desk and room booking, and visitor management, and how they connect to Microsoft 365 (Teams, Outlook room calendars). The site covers only the seat pricing of such products.",
+  "Digital signage: screen players and kiosks, enrolling a device, scheduling content, and checking that a screen is online. Signage is one of the four products, and the posting names devices."
  ]
 };

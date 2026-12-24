@@ -17,7 +17,7 @@ window.CARD["nash-technical-support-specialist"] = {
  "first": [
   "api",
   "api-fault",
-  "http"
+  "last-mile"
  ],
  "short": [
   "No one has reported a Nash support interview (the one report found is a backend engineer's, late 2025), so every round below is prepared from the posting and Nash's own documentation [inferred from JD]. Ask the recruiter which rounds come and whether there is a ticket or troubleshooting exercise.",
@@ -95,6 +95,13 @@ window.CARD["nash-technical-support-specialist"] = {
   {
    "tier": "more",
    "ids": [
+    "last-mile"
+   ],
+   "why": "the product's own steps: quotes, dispatch, courier events, webhooks and proof of delivery, and which step a ticket belongs to."
+  },
+  {
+   "tier": "more",
+   "ids": [
     "method",
     "patterns"
    ],
@@ -106,6 +113,14 @@ window.CARD["nash-technical-support-specialist"] = {
     "incident"
    ],
    "why": "P1 coordination is a named duty."
+  },
+  {
+   "tier": "more",
+   "ids": [
+    "design-connect",
+    "postmortem"
+   ],
+   "why": "integration issues are the daily work, and post-mortem experience is a nice-to-have."
   },
   {
    "tier": "more",
@@ -153,12 +168,10 @@ window.CARD["nash-technical-support-specialist"] = {
   {
    "tier": "less",
    "ids": [
-    "postmortem",
-    "design-connect",
     "signin",
     "scripts"
    ],
-   "why": "; no reports either way."
+   "why": "not named in the posting; no reports either way."
   },
   {
    "tier": "less",
@@ -184,7 +197,5 @@ window.CARD["nash-technical-support-specialist"] = {
    "why": "no job titled technical support; say why support, and why now."
   }
  ],
- "missing": [
-  "Last-mile delivery basics: quotes from many providers, dispatch and autodispatch, courier status events, proof of delivery. The site's logistics material is about data center supply."
- ]
+ "missing": []
 };

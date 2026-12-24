@@ -93,7 +93,8 @@ window.CARD["affirm-analyst-risk-analytics"] = {
   {
    "tier": "more",
    "ids": [
-    "sql"
+    "sql",
+    "sql-more"
    ],
    "why": "live SQL is the most reported item: about LeetCode medium with the hiring manager (2024), a SQL-only onsite round (2023), SQL phone screens with CTEs and window functions (2025), whiteboard SQL and an online test of mostly SQL [candidate reports only]; it includes a signup funnel query and approval rate by channel and month."
   },
@@ -121,14 +122,16 @@ window.CARD["affirm-analyst-risk-analytics"] = {
   {
    "tier": "more",
    "ids": [
-    "bizcase"
+    "bizcase",
+    "case-worth"
    ],
-   "why": "the reported metric cases, a small case with the hiring manager (2024), and a probability question that came down to an expected value (2024), which its expected value case covers [candidate reports only]; plus a loan application funnel and a drop in approvals to break down by step and segment."
+   "why": "the reported metric cases, a small case with the hiring manager (2024), and a probability question that came down to an expected value (2024), which the second subject covers [candidate reports only]; plus a loan application funnel and a drop in approvals to break down by step and segment."
   },
   {
    "tier": "more",
    "ids": [
-    "takehome"
+    "takehome",
+    "takehome-data"
    ],
    "why": "take-homes of 24 to 48 hours are reported, and they are presented [candidate reports only]."
   },
@@ -138,6 +141,13 @@ window.CARD["affirm-analyst-risk-analytics"] = {
     "credit"
    ],
    "why": "covers this posting's tiered fraud cutoffs and what a cutoff trades away."
+  },
+  {
+   "tier": "more",
+   "ids": [
+    "fraud-score"
+   ],
+   "why": "tiered cutoffs for fraud models are a named duty: a score band table, and precision at each cutoff."
   },
   {
    "tier": "more",
@@ -170,7 +180,7 @@ window.CARD["affirm-analyst-risk-analytics"] = {
   {
    "tier": "more",
    "ids": [
-    "ml"
+    "ml-basics"
    ],
    "why": "precision and recall for fraud model cutoffs, and what to monitor while fraud labels are still arriving."
   },

@@ -25,7 +25,6 @@ window.CARD["tevora-project-manager"] = {
   "The one exercise: a weekly status for five engagements, one line each (phase, next date, risk, decision needed), then a one-page plan for one assessment: kickoff, evidence requests, fieldwork, draft report, final report, remediation follow-up [inferred from JD]. Writing prompts and take-homes are common in Tevora's consultant loops (as of 2026-12-08) [candidate reports only].",
   "Questions on record: why management consulting (PM, 2020), your leadership style (2021), the values you want and why Tevora (2023, 2024), a mistake you learned from. Consultant interviewers pushed on HTTPS and firewalls, so explain security terms plainly and never bluff (as of 2024-06-23) [candidate reports only].",
   "Biggest gap: no Project Coordinator title, no MS Project and no CAPM (as of 2026-12-22). Answer: \"As technical lead and product owner at Proptimal I ran a 4-engineer team: specs, assignments, reviews and dates, across client work. I have not used MS Project at work, so I learned its tasks, dependencies and baselines.\" Say the last part only once it is true.",
-  "The CMMC point, kept narrow: Tevora became a CMMC third-party assessment organization (C3PAO) on 2026-09-14. The CMMC rule, 32 CFR 170.9(b)(3), requires a Tier 3 background investigation for C3PAO staff who take part in the Level 2 certification assessment process, and does not say whether a PM who is not an assessor takes part (as of 2026-12-23). The posting asks for US work eligibility (as of 2026-12-23).",
   "Why us and pay: in 2026 Tevora added C3PAO status, Atlas (an AI client platform) and Atlas Unified Compliance, which reuses one set of evidence across PCI DSS, ISO 27001, ISO 42001, HITRUST, NIST 800-171, SOC 1 and SOC 2 (as of 2026-12-23); your CrowdStrike threat data work is the link. Pay is $72,384 to $85,000, hybrid in Fairfax; the posting does not say how many office days (as of 2026-12-23)."
  ],
  "steps": {
@@ -152,7 +151,7 @@ window.CARD["tevora-project-manager"] = {
    "ids": [
     "sec-frameworks"
    ],
-   "why": "PCI DSS, HITRUST, the CMMC levels and C3PAO staff rules, and each assessment's steps, which Tevora sells."
+   "why": "PCI DSS, HITRUST, the CMMC levels, and each assessment's steps, which Tevora sells."
   },
   {
    "tier": "more",
@@ -182,7 +181,7 @@ window.CARD["tevora-project-manager"] = {
   }
  ],
  "missing": [
-  "Consulting engagement basics: running the kickoff meeting, and utilization and billable hours.",
+  "Consulting engagement basics: running the kickoff meeting, utilization and billable hours.",
   "CAPM basics: a desirable certificate."
  ]
 };

@@ -30,7 +30,7 @@ Evidence strength: Weak to Weak: the Database Analyst reports are old and seen o
 | 21 | A sixth round (2024); a 2025 co-op loop of about 3 weeks | [17] | not re-read: blocked | none |
 | 22 | No new CEO and no 2026 acquisition | search summary, 2026-12-23 | right | none |
 
-Public repository fixes: `pointclickcare.md` line 23 called the screening item "the 3+ years SQL Server answer", which implies the owner's form answer; it now says "the SQL Server years question". The note's closing line now states both questions literally, and "answer it the same way in interviews as on the form" stays as a pointer. No staff names below the founders, and no form answers.
+Public repository fixes: `pointclickcare.md` names the SQL Server years question, and its closing line states both questions literally. No staff names below the founders, and no form answers.
 Study list fixes: the `ind-health` note and the SSIS and SSRS line shortened; "Can skip: none (no reports either way)". The `oa-start` and `oa-code` lines are unchanged: no report names the SQL test's platform.
 Length: 2,980 words before Sources (was 3,012); 15-minute version 451 words (was 443).
 Left open: Method: before the coordinator's fetch rule changed on 2026-12-23, some Glassdoor review pages were read directly. Under the new rule those reads are not used, so the Glassdoor interview claims (rows 16 to 21) stay as written and are marked not re-read. Employee review pages were blocked. The tracker note for row #157 also says the question "asks 3+ years"; the owner may want it worded literally, since this review may not edit `career-data/data/`.

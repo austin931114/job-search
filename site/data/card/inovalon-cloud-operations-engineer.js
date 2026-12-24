@@ -146,10 +146,17 @@ window.CARD["inovalon-cloud-operations-engineer"] = {
   {
    "tier": "more",
    "ids": [
+    "windows"
+   ],
+   "why": "PowerShell scripting and Windows administration are named: safe scripts, running them on many servers, and service accounts."
+  },
+  {
+   "tier": "more",
+   "ids": [
     "os",
     "linux-short"
    ],
-   "why": "leads to the DevOps guide's section on Windows Server and PowerShell."
+   "why": "Windows and Linux administration; the first subject leads to the DevOps guide's section on Windows Server and PowerShell."
   },
   {
    "tier": "more",
@@ -257,6 +264,6 @@ window.CARD["inovalon-cloud-operations-engineer"] = {
   }
  ],
  "missing": [
-  "AWS rightsizing in practice: finding oversized instances and resizing them (the site names it only as removing waste). The posting names cost efficiency. Now on the site: S3 storage classes, their minimum storage times and Intelligent-Tiering, in AWS core services."
+  "AWS rightsizing in practice: finding oversized instances and resizing them. The posting names cost efficiency."
  ]
 };

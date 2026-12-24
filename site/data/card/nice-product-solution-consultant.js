@@ -108,6 +108,13 @@ window.CARD["nice-product-solution-consultant"] = {
   {
    "tier": "more",
    "ids": [
+    "ind-voice"
+   ],
+   "why": "how calls are captured: SIPREC, session border controllers, trader turrets and Teams compliance recording."
+  },
+  {
+   "tier": "more",
+   "ids": [
     "pilot"
    ],
    "why": "POC success criteria and sign-off, RFI and RFP answers."
@@ -143,6 +150,13 @@ window.CARD["nice-product-solution-consultant"] = {
   {
    "tier": "more",
    "ids": [
+    "design-connect"
+   ],
+   "why": "integration discussions are a named duty: links to enterprise archives and surveillance platforms."
+  },
+  {
+   "tier": "more",
+   "ids": [
     "explain",
     "leader"
    ],
@@ -172,18 +186,27 @@ window.CARD["nice-product-solution-consultant"] = {
    "why": "a reported NICE call asked why NICE and your view of the future of AI; NICE is in its customer experience row, and it covers what a buyer asks before signing."
   },
   {
+   "tier": "more",
+   "ids": [
+    "writing",
+    "vendors"
+   ],
+   "why": "answering RFIs and RFPs is a named skill; the second subject shows them from the buyer's side."
+  },
+  {
+   "tier": "more",
+   "ids": [
+    "azure",
+    "aws-core"
+   ],
+   "why": "knowledge of AWS or Azure is a plus in the posting."
+  },
+  {
    "tier": "less",
    "ids": [
     "roleplay"
    ],
    "why": "a demo panel may play the buyer."
-  },
-  {
-   "tier": "less",
-   "ids": [
-    "design-connect"
-   ],
-   "why": "links to enterprise archives and surveillance platforms."
   },
   {
    "tier": "less",
@@ -195,27 +218,11 @@ window.CARD["nice-product-solution-consultant"] = {
   {
    "tier": "less",
    "ids": [
-    "writing",
-    "vendors"
-   ],
-   "why": "RFP answers, seen from the buyer's side."
-  },
-  {
-   "tier": "less",
-   "ids": [
     "hire-fit",
     "stories",
     "questions"
    ],
    "why": "."
-  },
-  {
-   "tier": "less",
-   "ids": [
-    "azure",
-    "aws-core"
-   ],
-   "why": "cloud knowledge is a plus in the posting."
   },
   {
    "tier": "less",
@@ -233,7 +240,6 @@ window.CARD["nice-product-solution-consultant"] = {
   }
  ],
  "missing": [
-  "Communications surveillance: alerts on risky words or behavior in captured messages and calls, and how a reviewer closes them. `fin-records` covers supervisor reviews, not surveillance.",
-  "Voice and Teams capture: SIPREC, session border controllers and Teams compliance recording. `fin-records` lists phones, turrets and Teams as channels to capture, not how they are recorded."
+  "Communications surveillance: alerts on risky words or behavior in captured messages and calls, and how a reviewer closes them. The site covers supervisor reviews and how calls and Teams meetings are recorded."
  ]
 };

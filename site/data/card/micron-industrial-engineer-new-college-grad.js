@@ -121,7 +121,7 @@ window.CARD["micron-industrial-engineer-new-college-grad"] = {
   {
    "tier": "more",
    "ids": [
-    "stats"
+    "stats-basics"
    ],
    "why": "statistics is named for capacity planning."
   },
@@ -162,18 +162,18 @@ window.CARD["micron-industrial-engineer-new-college-grad"] = {
    "why": "DRAM versus NAND, what HBM is, and where Micron and its fabs stand, for questions about the products the fab makes."
   },
   {
+   "tier": "more",
+   "ids": [
+    "agents"
+   ],
+   "why": "a good understanding of agentic AI, or the will to learn it, is named in the posting."
+  },
+  {
    "tier": "less",
    "ids": [
     "excel"
    ],
    "why": "common in IE work; not named in the posting."
-  },
-  {
-   "tier": "less",
-   "ids": [
-    "agents"
-   ],
-   "why": "agentic AI is a preferred skill."
   },
   {
    "tier": "less",
@@ -200,8 +200,7 @@ window.CARD["micron-industrial-engineer-new-college-grad"] = {
   }
  ],
  "missing": [
-  "Discrete-event simulation of a tool group: the posting names simulation; `ie` covers tool counts, critical ratio and control charts, and says to test a dispatching change in a simulation, but does not teach building one.",
-  "Now on the site: queue-time limits and how a fab manages them, a More important part of Industrial engineering: bottlenecks, dispatching, lean and SPC."
+  "Discrete-event simulation of a tool group, because the posting names simulation. The site covers tool counts, critical ratio and control charts, but not building a simulation."
  ],
  "market": "market-micron"
 };

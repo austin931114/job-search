@@ -17,7 +17,7 @@ window.CARD["legrand-logistics-analyst"] = {
  "first": [
   "freight",
   "excel",
-  "dc-supply"
+  "ship-data"
  ],
  "short": [
   "What decides it: the manager interview on freight and numbers. Legrand's own steps are an HR interview on personality, motivation and values, then a manager interview on technical skills and background (as of 2026-12-23). The job is freight spend, carrier performance, lane and mode studies, budget, accruals and variance, and carrier bids (as of 2026-12-23).",
@@ -93,6 +93,13 @@ window.CARD["legrand-logistics-analyst"] = {
   {
    "tier": "more",
    "ids": [
+    "ship-data"
+   ],
+   "why": "the posting names TMS, ERP, and freight audit and payment data: how one shipment's records join from tender to payment, how audit exceptions are worked, and the accrual."
+  },
+  {
+   "tier": "more",
+   "ids": [
     "excel"
    ],
    "why": "advanced Excel is the only skill the posting marks as required."
@@ -100,9 +107,23 @@ window.CARD["legrand-logistics-analyst"] = {
   {
    "tier": "more",
    "ids": [
+    "bizcase"
+   ],
+   "why": "variance analysis is required in the posting: why freight cost moved."
+  },
+  {
+   "tier": "more",
+   "ids": [
     "dc-supply"
    ],
    "why": "LTL, freight class, accessorials, Incoterms and FOB."
+  },
+  {
+   "tier": "more",
+   "ids": [
+    "demand"
+   ],
+   "why": "forecasting is required in the posting: a monthly forecast, and how to score it."
   },
   {
    "tier": "more",
@@ -124,6 +145,13 @@ window.CARD["legrand-logistics-analyst"] = {
     "vendors"
    ],
    "why": "RFQs, RFPs and supplier scorecards for carriers."
+  },
+  {
+   "tier": "more",
+   "ids": [
+    "bids"
+   ],
+   "why": "bid analysis for carriers is a named duty; this subject levels construction bids, the same idea."
   },
   {
    "tier": "more",
@@ -177,23 +205,9 @@ window.CARD["legrand-logistics-analyst"] = {
   {
    "tier": "less",
    "ids": [
-    "bizcase"
-   ],
-   "why": "why freight cost moved."
-  },
-  {
-   "tier": "less",
-   "ids": [
-    "bids"
-   ],
-   "why": "leveling bids before comparing, the same idea as carrier bid analysis."
-  },
-  {
-   "tier": "less",
-   "ids": [
     "dc-forecast"
    ],
-   "why": "monthly forecasting and checking a forecast."
+   "why": "a rolling forecast and what each miss teaches, told for data center deliveries."
   },
   {
    "tier": "less",
@@ -215,13 +229,6 @@ window.CARD["legrand-logistics-analyst"] = {
     "ind-dc"
    ],
    "why": "for \"why Legrand\": it has a sentence on Legrand's data center sales."
-  },
-  {
-   "tier": "less",
-   "ids": [
-    "demand"
-   ],
-   "why": "monthly forecasting, and how to score a forecast."
   },
   {
    "tier": "less",

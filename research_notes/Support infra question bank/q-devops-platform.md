@@ -349,7 +349,7 @@ Dates are the post or review date as shown; "read" means read in full (WebFetch 
 - E3. Veeam careers, "Platform Engineer Interview Guide". No date shown (copyright 2026). Read. https://careers.veeam.com/Platform-Engineer-Interview-Guide
 
 ### Candidate reports and other sources
-- S1. dev.to, "I recently attended a DevOps interview, here are the questions they asked me", 2025-08-09. Read. https://dev.to/iragani_vamsisai_5a349cc/i-recently-attended-a-devops-interview-here-are-the-questions-they-asked-me-3k25
+- S1. dev.to, a candidate's post with the questions from a DevOps interview, 2025-08. Read. No link: the address names a private person.
 - S2. OpsVerse on Hashnode, "My DevOps Interview Experience and Questions (2025)". Title says 2025; the hashnode.com mirror is dated 2025-12-21. Read. https://opsverse.hashnode.dev/my-devops-interview-experience-and-questions-2025 (mirror: https://hashnode.com/posts/my-devops-interview-experience-and-questions-2025/6948070e00ff10d1577a43fb.md)
 - S3. Medium, "IBM DevOps Engineer Interview Experience", 2025-10-20. Read (browser). https://medium.com/@sre-devops-interview/ibm-devops-engineer-interview-experience-a31e4a04cb23
 - S4. Medium, "PwC DevOps Interview Experience + Questions Asked", posted 2026-01-23, interview 2025-06. Read (browser). https://medium.com/@sre-devops-interview/pwc-devops-interview-experience-questions-asked-badeea8eeda8

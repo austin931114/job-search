@@ -15,15 +15,16 @@ window.CARD["shopify-partner-solutions-architect"] = {
  "line": "an online assessment (a cognitive and personality test in 2025 and 2026 reports), a Life Story conversation about your career, a craft assessment, then craft interviews that may include project deep dives, a design critique, a SQL dataset exercise or solving a problem with an interviewer; the order varies; about 4 to 6 steps over 2 weeks to a few months.",
  "risk": "the job onboards cross-border commerce and tax partners, and you have no ecommerce, Shopify or cross-border tax work; the form's required question already asked about it, and one Solutions Engineer candidate was turned down for \"lack of ecommerce experience\".",
  "first": [
+  "ind-commerce",
+  "ind-tax",
   "rounds-similar",
-  "project",
-  "design-connect"
+  "project"
  ],
  "short": [
   "Who the job serves: not agencies; it onboards high-value cross-border commerce partners (Merchant of Record and duties or landed-cost providers) and tax partners (calculation, filing and remittance, compliance and fiscalization). You advise them during their build rather than build it, and keep them on a set timeline to adoption and activation (as of 2026-12-23).",
   "What decides it: no report covers this title; the labeled stand-in is Shopify's Solutions Engineer loop (2022 to 2024): recruiter, Life Story, hiring manager, then a case or a demo for a mock business, with questions on how you handle platform limitations [candidate reports only]. Expect your form answer on \"the most complex Cross Border or Tax project you've supported\" to come back (as of 2026-12-17).",
   "The online assessment: 2025 and 2026 reports describe a cognitive test, often with a personality test, sometimes before any human conversation; one report names the vendor Criteria Corp [candidate reports only]. Practice one timed cognitive test (short verbal, number and logic items) before it arrives.",
-  "The one exercise to practice: a one-page walk-through of an international order with a Merchant of Record (the company that sells to the shopper and owns the tax duty): duty-inclusive prices, checkout, an edited or refunded order, and who remits the tax. Shopify's Fall '26 Edition added duty-inclusive prices in Managed Markets and has Shopify Tax calculate, collect and remit US sales tax for new merchants (as of 2026-10-28).",
+  "The one exercise to practice: a one-page walk-through of an international order with a Merchant of Record (the company that sells to the shopper and owns the tax duty): duty-inclusive prices, checkout, an edited or refunded order, and who remits the tax. Shopify's Fall '26 Edition added duty-inclusive prices in Managed Markets, and says Shopify calculates, collects and remits US sales tax for businesses new to the platform (as of 2026-10-28). Its help page is narrower: early access, only for certain stores that opened after 2026-10-27, and only for online orders that go through the Shop marketplace, not point of sale or B2B orders (read 2026-12-23).",
   "Biggest gap and the answer: no cross-border or tax project. Say so, give the closest real integration work, such as guiding outside contributors on the Aden/Hive open-source project ([Community]), then show what you have learned about the domain since applying [inferred from JD].",
   "Best \"why us\" fact: Q3 2026 revenue rose 32% to $3,742 million (as of 2026-11-03), and the CEO's memo in Shopify's candidate guide says \"Reflexive AI usage is now a baseline expectation at Shopify.\" (read 2026-12-23). Bring one concrete AI-at-work example.",
   "The NDA: a required checkbox on the application form accepts Shopify's Candidates Non-Disclosure Agreement, so it applies from the application on (as of 2026-12-23). It covers what Shopify shares during hiring (products, plans, unreleased software) and \"the existence of on-going discussions between us\"; notes are allowed only as needed for the application; Ontario law governs, and it warns against trading Shopify shares on non-public information (read 2026-12-23). Keep interview content, and how far these talks get, out of this public repository.",
@@ -86,7 +87,7 @@ window.CARD["shopify-partner-solutions-architect"] = {
  "ask": [
   "\"Which partners would I own first: Merchant of Record providers, duties and landed-cost providers, or tax calculation and filing providers? How many are in a dedicated portfolio?\"",
   "\"What does the established timeline to adoption and activation look like, and what number tells you a partner launch went well?\"",
-  "\"Now that Managed Markets shows duty-inclusive prices and Shopify Tax remits US sales tax for new merchants, where do third-party cross-border and tax partners add the most?\"",
+  "\"Now that Managed Markets shows duty-inclusive prices, and Shopify has begun to remit US sales tax itself for some new stores, where do third-party cross-border and tax partners add the most?\"",
   "\"How did the January 2026 changes in Partnerships reshape this team's scope?\"",
   "\"What Mastery level is this seat, and what does the craft assessment look like for a partner architect?\""
  ],
@@ -97,6 +98,28 @@ window.CARD["shopify-partner-solutions-architect"] = {
     "rounds-similar"
    ],
    "why": "the site's partner architect text, including Shopify's printed steps."
+  },
+  {
+   "tier": "more",
+   "ids": [
+    "ind-commerce"
+   ],
+   "why": "the platform the partners build on: the Admin API, apps, checkout, Functions, webhooks and Markets; also how partners earn and how AI assistants buy."
+  },
+  {
+   "tier": "more",
+   "ids": [
+    "ind-tax"
+   ],
+   "why": "the core of the posting: merchants of record, duties and landed cost, nexus and VAT, for an order from the Buy button to the tax being paid."
+  },
+  {
+   "tier": "more",
+   "ids": [
+    "payments",
+    "freight"
+   ],
+   "why": "shipping, logistics, payments and duties are named in the posting; the second subject has HS codes, Incoterms and landed cost."
   },
   {
    "tier": "more",
@@ -112,6 +135,15 @@ window.CARD["shopify-partner-solutions-architect"] = {
     "api"
    ],
    "why": "partner integrations on Shopify's APIs; the site's webhook text uses Shopify's own retry rules."
+  },
+  {
+   "tier": "more",
+   "ids": [
+    "onboarding",
+    "plan",
+    "pm-people"
+   ],
+   "why": "leading a partner's onboarding on an agreed timeline, and strong stakeholder management, are named."
   },
   {
    "tier": "more",
@@ -132,7 +164,8 @@ window.CARD["shopify-partner-solutions-architect"] = {
   {
    "tier": "more",
    "ids": [
-    "design-defend"
+    "design-defend",
+    "design-ask"
    ],
    "why": "the design critique."
   },
@@ -163,19 +196,15 @@ window.CARD["shopify-partner-solutions-architect"] = {
   {
    "tier": "less",
    "ids": [
-    "pm-people",
-    "plan",
     "tam-account",
-    "onboarding",
     "advise"
    ],
-   "why": "a partner timeline and its status."
+   "why": "the partner after launch, and a partner's need brought to the product team; no reports either way."
   },
   {
    "tier": "less",
    "ids": [
     "explain",
-    "payments",
     "agents",
     "signin",
     "design-access",
@@ -189,7 +218,6 @@ window.CARD["shopify-partner-solutions-architect"] = {
   {
    "tier": "less",
    "ids": [
-    "freight",
     "recruiter",
     "questions",
     "offer"
@@ -198,10 +226,6 @@ window.CARD["shopify-partner-solutions-architect"] = {
   }
  ],
  "missing": [
-  "Ecommerce and Shopify platform basics: the Admin GraphQL API, apps and app extensions, checkout extensibility, Shopify Functions, webhooks and Markets.",
-  "Cross-border commerce, the core of the job: Merchant of Record, DDP versus DDU, Managed Markets with Global-e.",
-  "Sales tax and VAT basics: nexus (when a seller must collect a state's tax), calculation, filing and remittance, fiscalization.",
-  "Agentic commerce: the Universal Commerce Protocol, the Catalog API, Checkout MCP and Agentic Storefronts.",
-  "The Shopify partner program: how partners are paid and listed. Where the site and the record differ: the site's AI-rounds table says Shopify's coding rounds allow your own editor and AI tools; that rests on secondary sources about engineering roles. Report 024 credits BetaKit with The Logic's 53 cuts."
+  "How partners and apps get listed on Shopify: the app review and the partner directory. The site covers how partners are paid."
  ]
 };

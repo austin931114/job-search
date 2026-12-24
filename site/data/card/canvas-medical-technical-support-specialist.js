@@ -216,10 +216,9 @@ window.CARD["canvas-medical-technical-support-specialist"] = {
   {
    "tier": "less",
    "ids": [
-    "incident",
-    "reply"
+    "incident"
    ],
-   "why": "covers. Added on 2026-12-23 (review)."
+   "why": "setting how bad a problem is, as Canvas's help center does on its Patient Safety Scale; no reports either way, and the posting names triage by urgency and impact, which \"First reply, updates and handover\" covers. Added on 2026-12-23 (review)."
   },
   {
    "tier": "less",
@@ -244,7 +243,7 @@ window.CARD["canvas-medical-technical-support-specialist"] = {
   }
  ],
  "missing": [
-  "ePrescribing, including EPCS, and lab order interfaces: where an order or a prescription can stop between the EMR and the outside system; named in the posting's how-to and onboarding work. `health` mentions lab results only as an HL7 v2 event, and `ind-health` names LOINC codes for lab tests and dates the DEA's telemedicine rule for controlled drugs, but no subject covers how an e-prescription or a lab order travels.",
-  "Sentry issues and Elastic ES|QL log queries: named in the posting. `worktools` covers how to answer about a tool you have not used, and `scripts` and the other log subjects use shell, journald and CloudWatch, but no subject explains these two tools."
+  "ePrescribing, including EPCS, and lab order interfaces: where an order or a prescription can stop between the EMR and the outside system. Named in the posting. The site mentions lab results only as a message type and in code lists.",
+  "Sentry issues and Elastic ES|QL log queries, named in the posting. The site reads logs with the shell, journald and CloudWatch."
  ]
 };

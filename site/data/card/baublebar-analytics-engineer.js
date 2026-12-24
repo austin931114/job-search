@@ -81,7 +81,8 @@ window.CARD["baublebar-analytics-engineer"] = {
   {
    "tier": "more",
    "ids": [
-    "sql"
+    "sql",
+    "sql-more"
    ],
    "why": "the posting's most important skill, with grain and duplication named."
   },
@@ -91,6 +92,13 @@ window.CARD["baublebar-analytics-engineer"] = {
     "model"
    ],
    "why": "staging to reporting layers; its topics include a retail sales star and a daily inventory snapshot."
+  },
+  {
+   "tier": "more",
+   "ids": [
+    "ind-retail"
+   ],
+   "why": "the posting lists NetSuite, Shopify and Klaviyo data as helpful: what one row means in each, sell-through, and joining them without double counting."
   },
   {
    "tier": "more",
@@ -245,9 +253,14 @@ window.CARD["baublebar-analytics-engineer"] = {
     "hire-fit"
    ],
    "why": "the report reads the seat as a little junior for you; have a true reason this seat fits."
+  },
+  {
+   "tier": "less",
+   "ids": [
+    "bi-other"
+   ],
+   "why": "Sigma is one of the example tools in the posting; Power BI is the one in the stack."
   }
  ],
- "missing": [
-  "Retail and wholesale business data (what sell-through reports from retail partners, NetSuite records and Klaviyo events contain, and how they join to Shopify orders): the posting lists retail, wholesale and inventory data and these platforms as helpful. `model`, `payments` and `design-connect` cover a retail sales star, the online order flow and file feeds, `products` covers NetSuite only as the ledger a spend tool syncs to, and `worktools` covers only how to answer about a platform you have not used."
- ]
+ "missing": []
 };

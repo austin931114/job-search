@@ -100,6 +100,13 @@ window.CARD["leidos-growth-operations-analyst"] = {
   {
    "tier": "more",
    "ids": [
+    "quality"
+   ],
+   "why": "improving data quality in the CRM is a named duty."
+  },
+  {
+   "tier": "more",
+   "ids": [
     "stories"
    ],
    "why": "every Leidos report describes a behavioral panel."
@@ -176,6 +183,14 @@ window.CARD["leidos-growth-operations-analyst"] = {
    "why": "WinIT and Deltek Vantagepoint, what a capture CRM holds, and a focal point's measures for data quality, adoption, reporting and integration; the posting names them."
   },
   {
+   "tier": "more",
+   "ids": [
+    "powerbi",
+    "api"
+   ],
+   "why": "Power BI and APIs are preferred in the posting."
+  },
+  {
    "tier": "less",
    "ids": [
     "ops-case",
@@ -186,19 +201,10 @@ window.CARD["leidos-growth-operations-analyst"] = {
   {
    "tier": "less",
    "ids": [
-    "powerbi",
-    "api"
-   ],
-   "why": "preferred, not required."
-  },
-  {
-   "tier": "less",
-   "ids": [
     "metrics",
-    "quality",
     "sql"
    ],
-   "why": "."
+   "why": "not named in the posting; no reports either way."
   },
   {
    "tier": "less",

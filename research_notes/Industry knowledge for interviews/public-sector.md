@@ -46,7 +46,7 @@ Across all 170 saved postings: FedRAMP appears in 1, CMMC and NIST 800-171 in 1,
 | Loudoun, Data Analyst (Mental Health, Substance Abuse and Developmental Services) | Fingerprints, credit, NCIC, driving record, TB test; Virginia or regional driver's license |
 | Loudoun, IT Technician (Parks, Recreation and Community Services) | Fingerprints, criminal, credit, driving record |
 | Recidiviz, Impact Analytics Data Analyst | No visa sponsorship; hires remotely in the US |
-| Oddball, Integration Engineer (CMS team) | Must be authorized to work; "certain roles may" need US citizenship and a federal background investigation or clearance; ask early what the CMS contract asks for |
+| Oddball, Integration Engineer (CMS team) | Must be authorized to work; "certain roles may" need US citizenship and a federal background investigation or clearance |
 | Onebrief, BI Analyst | Clearance not required; eligibility preferred; the form asks about an active clearance |
 | Leidos, Growth Operations Analyst | "Clearance: None" |
 | Ethicrithm, Foundry Deployment Strategist | About 5% travel in Canada and the US "without the need for Visas" or documents that take processing time |

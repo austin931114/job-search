@@ -15,9 +15,9 @@ window.CARD["alarmcom-program-manager-corporate-it"] = {
  "line": "no program or project role report; the nearest Product Manager loops [candidate reports only]: a phone screen, a call with the hiring manager, a call with a team member, then an onsite of 5 back-to-back interviews in Tysons (2025), or a recruiter call and two interviews with product leaders in about 4 weeks (2023); no test reported.",
  "risk": "no program manager title, certificate, or Jira and Confluence in the CV, judged in a loop that may end with five interviews in a row; bring four delivery stories with numbers and a one-page plan for tracking several Corporate IT projects, and claim no tool you have not used.",
  "first": [
-  "pm-people",
+  "pm-tools",
   "pm-risk",
-  "risk"
+  "pm-people"
  ],
  "short": [
   "The evidence is thin. After two searches, nobody has reported an interview for this job or for any program, project or IT role at Alarm.com, though it has posted several such roles (as of 2026-12-23). The nearest family, Product Manager in Tysons, had a recruiter call and then two interviews with product leaders, about 4 weeks in all (2023 report), and in the newest report, a phone screen, a call with the hiring manager, a call with a team member, then an onsite of 5 interviews back to back (Product Manager II, 2025-07-15) [candidate reports only, 2]. Reports for other roles add a phone screen question on how you use AI and a final behavioral round with directors [candidate reports only]. The rest of the round content is inferred from the posting. Corrected on 2026-12-23 (review): the card said the 2025 report showed no steps; a review search showed the four steps above.",
@@ -234,10 +234,9 @@ window.CARD["alarmcom-program-manager-corporate-it"] = {
   {
    "tier": "less",
    "ids": [
-    "pm-techbasics",
-    "azure"
+    "pm-techbasics"
    ],
-   "why": "covers Azure itself; the circuit, master data and stored procedure parts are for other teams; no reports either way."
+   "why": "only its IaaS, PaaS and SaaS part fits the posting's cloud item, and \"Azure operations\" covers Azure itself; the circuit, master data and stored procedure parts are for other teams; no reports either way."
   },
   {
    "tier": "less",
@@ -270,15 +269,22 @@ window.CARD["alarmcom-program-manager-corporate-it"] = {
   {
    "tier": "less",
    "ids": [
+    "ind-voice"
+   ],
+   "why": "only its numbers: first contact resolution and handle time, standard measures for a service desk; the posting asks for KPIs but names none."
+  },
+  {
+   "tier": "less",
+   "ids": [
     "p6"
    ],
    "why": "a construction scheduling tool that the posting does not name (it names Jira and Confluence); no reports either way."
   }
  ],
  "missing": [
-  "OKRs (objectives and key results): writing them and tying a team's work to them. Required by the posting; `program-sense` turns a brief into goals and metrics, but no page on the site mentions OKRs.",
-  "UiPath RPA itself: what a software robot can automate, where bots break, and how to pick a first process. Named in the posting; `ai-biz` ranks AI use cases by value and risk, and `worktools` gives the way to answer about a tool you have not used, but no page mentions RPA.",
-  "A business impact analysis for an infrastructure change: who depends on the system, the cost of an hour down, the outage window, RTO and RPO. `survive` explains RTO and RPO for AWS, and `pm-implement` covers go or no-go criteria, a rehearsed cutover and a tested rollback, but no page walks through a BIA.",
-  "Corporate IT KPIs: service desk SLA attainment, first contact resolution, ticket backlog age, and SaaS license use as a cost measure. `metrics` teaches metric definitions with sales and SaaS revenue examples, `ind-saas` explains seat pricing and seat cuts at renewal from the vendor's side, and license use appears only as a customer health signal in the customer success pages."
+  "OKRs (objectives and key results): writing them and tying a team's work to them. Required by the posting.",
+  "UiPath RPA: what a software robot can automate, where bots break, and how to pick a first process. Named in the posting.",
+  "A business impact analysis for an infrastructure change: who depends on the system, the cost of an hour down, the outage window, and recovery targets. The site explains RTO and RPO, and a rehearsed cutover with a rollback.",
+  "Corporate IT KPIs: service desk SLA attainment, ticket backlog age, and SaaS license use as a cost measure. The site covers first contact resolution and handle time for contact centers."
  ]
 };

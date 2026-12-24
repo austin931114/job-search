@@ -15,9 +15,9 @@ window.CARD["torc-robotics-application-integration-engineer-1"] = {
  "line": "Torc's 2019 page (an older source) lists a recruiter phone screen, a technical stage that depends on the role, then on-site or Zoom interviews with team leads; a 2025 IT Specialist report (not re-read: blocked) had a recruiter video call, a one-hour hiring manager talk and two one-hour IT team interviews; about 3 to 4 rounds over 2 to 5 weeks [candidate reports only]; expect nothing before January (the application records say Torc is closed December 24 to January 3).",
  "risk": "HR, finance, CRM and identity system integrations and Ansible are core duties not on your CV, and a coding assessment of unknown format is possible.",
  "first": [
+  "access-life",
   "design-connect",
-  "api",
-  "signin"
+  "api"
  ],
  "short": [
   "The closest report, for an IT Specialist, could not be re-read (blocked): a recruiter video call, a one-hour talk with the hiring manager, then two back-to-back one-hour interviews with IT team members, mostly situational and behavioral, over 4 weeks (as of 2025-03-28) [candidate reports only]. Expect nothing before early January: the application records say Torc is closed December 24 to January 3; the posting names only holiday closures (as of 2026-12-22).",
@@ -154,14 +154,20 @@ window.CARD["torc-robotics-application-integration-engineer-1"] = {
    "why": "joiner, mover and leaver flows from Workday into identity, a likely exercise."
   },
   {
+   "tier": "more",
+   "ids": [
+    "it-desk",
+    "incident"
+   ],
+   "why": "weekly change board meetings, and answering tickets, alerts and incidents, are named duties."
+  },
+  {
    "tier": "less",
    "ids": [
     "pipeline",
-    "it-desk",
     "it-analyst",
     "iam",
     "websec",
-    "incident",
     "patterns",
     "method",
     "reconcile",
@@ -193,7 +199,7 @@ window.CARD["torc-robotics-application-integration-engineer-1"] = {
  ],
  "missing": [
   "HR to finance flows: how a hire, a job change or a departure reaches the finance systems.",
-  "GitHub organization administration: branch protection, rulesets, required reviews and audit logs."
+  "GitHub organization administration: rulesets, required reviews and audit logs. The site covers protected branches and code owners for GitLab."
  ],
  "market": "market-torc"
 };

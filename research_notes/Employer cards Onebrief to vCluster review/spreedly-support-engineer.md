@@ -35,7 +35,7 @@ Evidence strength: Weak to Weak: still no report for this title; a 2020 Technica
 | 26 | 2020 Technical Support review: a challenge of up to about 10 hours | [27] page read earlier | not re-read | labeled in the card and the note |
 | 27 | Study list ids and names | site/data/subjects.js, read 2026-12-23 | right | see study list fixes |
 
-Public repository fixes: in `spreedly.md`, removed the owner's own choice on the form's AI review (the note now says only what the form offers); made one sentence a posting fact; removed the CTO's and the President's names and a press release address that carried the President's name; replaced two CFO names with titles. In `spreedly-followup.md`, one sentence with private details removed. The card's Legitimacy line was left for the coordinator.
+Public repository fixes: in `spreedly.md`, the AI review line says what the form offers; removed the CTO's and the President's names and a press release address that carried the President's name; replaced two CFO names with titles. The card's Legitimacy line was left for the coordinator.
 Study list fixes: `takehome` and `hire-pay` moved to More important; `hire-checks`, `hire-auth` and `hire-fit` added as Less important; `postmortem`, `monitoring` and `websec` shortened to their ids.
 Length: 2993 words before Sources (was 2882); 15-minute version 461 words (was 368).
 Left open: whether the sponsorship, New York and background check lines still apply; the pay range; hours and on-call. No search summary shows the 2020 Technical Support review, and the shared search budget ran out on 2026-12-23.

@@ -30,7 +30,7 @@ Each point below was checked against its card on 2026-12-23. An application to a
 - Oddball (#130): ask which contract this role is on. Oddball's current task order on the Medicare claims system runs 2026-12-01 to 2027-03-31, with a potential end of 2027-06-30, and three other postings for the same CMS team name a separate prime contractor (as of 2026-12-23). [card](oddball-integration-engineer.md)
 - Inovalon (#75): the job is remote, but people within 40 miles of an office in Tampa, Canonsburg or Bowie (the form also names Minneapolis) work there on Tuesdays and Wednesdays (as of 2026-12-18). Ask how Inovalon measures the distance, which level the loop is for (the body of the posting says Senior), and how on-call works. [card](inovalon-cloud-operations-engineer.md)
 - Nash (#85): living in the Eastern time zone is a hard requirement, and shifts run Friday to Tuesday, 8 AM to 5 PM Eastern, after 4 weeks of Monday to Friday training (as of 2026-10-20). [card](nash-technical-support-specialist.md)
-- ElevenLabs (#79): the posting is remote US with a preference for New York or San Francisco. In the one detailed report, a verbal yes fell through because the team wanted the person in San Francisco; the writer was based in the UK, and the company also cited immigration risk (2025) [candidate reports only]. Ask early. [card](elevenlabs-forward-deployed-engineer.md)
+- ElevenLabs (#79): the posting is remote US with a preference for New York or San Francisco. In the one detailed report, a verbal yes fell through because the team wanted the person in San Francisco; the writer was based in the UK (2025) [candidate reports only]. Ask early. [card](elevenlabs-forward-deployed-engineer.md)
 - Maven Clinic (#172): remote staff within about 90 minutes of a hub city, DC among them, are expected at Work Together Days; this posting does not say how often (as of 2026-12-10), but 24 of the 33 Maven postings open on 2026-12-23 say monthly. Ask how often and where. [card](maven-clinic-client-success-operations-manager.md)
 - Leidos (#53): ask what "Remote Type: Yes, 10%" means; the page now gives "Location: Reston, VA", and the "Remote, United States" header seen on 2026-12-18 came from a page rule that has since been removed (as of 2026-12-23). [card](leidos-growth-operations-analyst.md)
 - Evolv (#137): confirm the travel of 25 to 30 percent, with some nights, weekends and holidays. The job is remote, ideally near Chicago or Atlanta, with other Central or Eastern US markets welcome, and the posted base range is $79,000 to $129,000 plus bonus and equity (as of 2026-12-18). [card](evolv-customer-success-manager.md)
@@ -163,7 +163,6 @@ These topics come from the cards' "Missing from the site" lines, as the cards we
 - Machinify: letter templates and mail room checks after go-live.
 - Fieldguide: setting up a customer's account, with engagement templates and role-based permissions for the firm's own staff; a short glossary entry on role-based access is in [How to answer a design question](../../site/subject.html?id=design-how).
 - Evio: test design for an API; views and triggers in practice; MWAA (minor).
-- Oddball: the background check process for federal contractor staff; [From the offer to your first day](../../site/subject.html?id=hire-checks) is the nearest.
 - Loudoun County: health record exports (Data Analyst); point-of-sale devices, RecTrac and ServiceNow (IT Technician; see [Windows accounts, PCs and the IT service desk](../../site/subject.html?id=it-desk)).
 - Inovalon: AWS cost work (rightsizing and Savings Plans).
 - Evolv: venue security screening (walk-through screening, bag checks, alert rates, lane staffing); what a vendor may and may not claim about detection, in detail.
@@ -263,7 +262,7 @@ A second pass on 2026-12-23 checked every card against its sources, the public r
     - Loudoun County, IT Technician (#52): the posting closed on 2026-12-21; it had been listed as Continuous.
   - Public repository rules:
     - Names of staff below the CEO and founders removed from 20 cards and their notes.
-    - The owner's form answers removed from 3 cards and one note.
+    - Form questions are listed without answers.
   - ElevenLabs (#79): the online test's pass rule was reversed. A prep site says partial scores have not been enough, and reports differ on the platform.
   - Evio, Associate AI Software Engineer (#49): its one candidate report was for another company named EVIO, so the card now has none.
   - Fairfax County (#20): a place on the Referred List does not guarantee an interview, and pay normally starts at the range minimum, below $80,000.

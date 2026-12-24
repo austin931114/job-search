@@ -15,9 +15,9 @@ window.CARD["fieldguide-implementation-analyst"] = {
  "line": "not known for this title; for this job expect a first screen, a hiring manager or team interview on the Director of Implementation's team, and perhaps a SQL or Excel test, about 3 rounds [inferred from JD and other employers]; engineering reports add a coding round and once a CTO call [candidate reports only, 2024 to 2026], and one engineer's process took about 1 week.",
  "risk": "the posting came down by 2026-12-23 (HTTP 404), so the role may be closed, and if it is open, no implementation title and no financial audit work are the gaps the form already asked about.",
  "first": [
+  "audit-controls",
   "onboarding",
-  "quality",
-  "reconcile"
+  "quality"
  ],
  "short": [
   "If Fieldguide calls, first confirm the opening is still active. Related open roles on 2026-12-23: Implementation Consultant, Audit, which asks for 3+ years leading financial statement audits including SOX testing, and Product Support Representative, posted 2026-12-22 (as of 2026-12-23).",
@@ -121,6 +121,13 @@ window.CARD["fieldguide-implementation-analyst"] = {
   {
    "tier": "more",
    "ids": [
+    "agents"
+   ],
+   "why": "building and using AI coding agents for configuration tasks is a named duty."
+  },
+  {
+   "tier": "more",
+   "ids": [
     "design-access"
    ],
    "why": "the roles and access parts, since roles and permissions are named."
@@ -166,10 +173,9 @@ window.CARD["fieldguide-implementation-analyst"] = {
    "ids": [
     "tests",
     "crm-data",
-    "agents",
     "leader"
    ],
-   "why": "; no reports either way."
+   "why": "not named in the posting; no reports either way."
   },
   {
    "tier": "less",
@@ -196,6 +202,6 @@ window.CARD["fieldguide-implementation-analyst"] = {
   }
  ],
  "missing": [
-  "Setting up a customer's account in a SaaS product: engagement templates and role-based permissions for a firm's own staff (`design-access` covers keeping customers apart, not this). Now on the site: a short glossary entry on role-based access (rights belong to a role, taken from the customer's sign-in groups) in How to answer a design question; engagement templates are still missing."
+  "Setting up a customer's account in a SaaS product: engagement templates, and role-based permissions for a firm's own staff."
  ]
 };

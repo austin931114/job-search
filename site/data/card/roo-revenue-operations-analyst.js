@@ -148,7 +148,8 @@ window.CARD["roo-revenue-operations-analyst"] = {
    "tier": "more",
    "ids": [
     "dash",
-    "bizcase"
+    "bizcase",
+    "case-worth"
    ],
    "why": "the weekly scorecard, and what fixing each stalled step is worth."
   },
@@ -239,7 +240,7 @@ window.CARD["roo-revenue-operations-analyst"] = {
   }
  ],
  "missing": [
-  "Veterinary industry: supply and demand of technicians city by city; Employer market: Roo gives national numbers only."
+  "Supply and demand of veterinary technicians, city by city. The site gives national numbers only."
  ],
  "market": "market-roo"
 };

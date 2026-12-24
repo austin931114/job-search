@@ -127,7 +127,7 @@ I collected 116 accounts by people who interviewed for support and database jobs
 - **Infosys, technology support, 2024:** a 30-minute interview that opened with databases: keys, removing rows, and care with changes in production ([Report: Infosys, 2024](https://www.geeksforgeeks.org/interview-experiences/infosys-interview-experience-for-technology-support-specialist/)).
 - **Rappit.io, production support, 2024:** a no, with the reason that SQL and Java were weak ([Report: Rappit.io, 2024](https://www.geeksforgeeks.org/interview-experiences/rappit-io-formerly-known-as-vanenburg-interview-experience-production-support-engineer-full-time/)).
 - **Amazon, application engineer, 2020:** counting and grouping in SQL, and how to make a table quicker to search ([Report: Amazon, 2020](https://www.geeksforgeeks.org/interview-experiences/amazon-interview-experience-application-engineer-2/)).
-- **Employer not named, Bangalore, 2017:** the candidate told how an installer used 90% of the CPU ([Report: Bangalore, 2017](http://udayarumilli.com/sql-dba-interview-experience-with-a-top-mnc-in-bangalore/)).
+- **Employer not named, India, 2017:** the candidate told how an installer used 90% of the CPU (a personal blog).
 
 I saw these only as search summaries, so treat them as examples:
 
@@ -143,7 +143,7 @@ I saw these only as search summaries, so treat them as examples:
 - **They build the next question from your answer.** Candidates at Google and NetApp describe it: each answer leads to a deeper question, until you run out ([Report: Google, 2021](https://www.teamblind.com/post/cloud-tse-troubleshooting-questions-vjvmnqsj), [Report: NetApp, 2020](https://www.geeksforgeeks.org/interview-experiences/netapp-interview-experience/)). So name only tools you can explain, and say where your knowledge ends.
 - **Asking what changed.** In a role-play at Nutanix, the interviewer played the customer, and questions about what had happened before led to the cause ([Report: Nutanix, 2024](https://www.geeksforgeeks.org/interview-experiences/nutanix-interview-experience-systems-reliability-engineer-2025/)).
 - **How you think, more than the right guess.** PropelAuth doesn't expect the exact cause in its 45-minute role-play. It wants your questions to lead the customer there ([Interviewer: PropelAuth, 2024](https://www.propelauth.com/post/interview-dungeon-master)). A database lead who used a spoken outage for junior jobs watched "persistence, curiosity and demeanor under pressure far more than whether they guess what the problem actually is" ([Interviewer: Botros, 2018](https://blog.dbsmasher.com/2018/06/09/hiring.html)).
-- **What you do when an idea is wrong.** In one Microsoft interview, the interviewer ruled out each cause and asked what else it could be, several times in a row ([Report: Microsoft, 2015](http://udayarumilli.com/an-interview-experience-with-microsoft/)). Go outward one layer at a time: the query, locks, connections, the server, the network, the last change.
+- **What you do when an idea is wrong.** In one Microsoft interview, the interviewer ruled out each cause and asked what else it could be, several times in a row (a candidate's report on a personal blog, 2015). Go outward one layer at a time: the query, locks, connections, the server, the network, the last change.
 - **Speed, and a clear reply.** One support manager judged the broken-server test on "speed, completeness, and fluency", and read the ticket-style reply as well ([Interviewer: Magnusson, 2023](https://buttondown.com/supportnotes/archive/hiring-support-engineers-the-interview-process)).
 - **Looking things up.** A Percona interviewer says that more than half of the people they interviewed didn't even think of searching for an answer during an outage ([Interviewer: Percona, 2021](https://www.percona.com/blog/the-most-important-skills-for-an-sre-dbre-or-dba/)). Say it out loud: "I'd search for this exact error text."
 - **Plain explanations with pros and cons.** The same page quotes a manager who asks about complicated things and listens for an answer that a layperson can follow ([Interviewer: Percona, 2021](https://www.percona.com/blog/the-most-important-skills-for-an-sre-dbre-or-dba/)).
@@ -2384,8 +2384,8 @@ Cluster tools are a special case. Only Percona names them: Galera, ProxySQL and 
 - [Report: AWS Japan, 2026](https://note.com/loyal_auk7647/n/n56b8f0a6f56d)
 - [Report: first DBA job, 2020](https://www.red-gate.com/simple-talk/career/so-you-want-to-be-a-dba/)
 - [Report: Postgres Professional, 2025](https://habr.com/en/companies/postgrespro/articles/969498/)
-- [Report: Microsoft, 2015](http://udayarumilli.com/an-interview-experience-with-microsoft/)
-- [Report: Bangalore, 2017](http://udayarumilli.com/sql-dba-interview-experience-with-a-top-mnc-in-bangalore/)
+- Report: Microsoft, 2015, a personal blog (no link: the address names a private person)
+- Report: employer not named, India, 2017, the same personal blog (no link: the address names a private person)
 - [Report: AWS, 2019](https://www.geeksforgeeks.org/interview-experiences/amazon-interview-experience-march-2019-off-campus-cloud-associate-1/)
 - [Report: AWS test, 2019](https://www.geeksforgeeks.org/interview-experiences/how-to-prepare-for-amazon-aws-cloud-support-associate-on-campus-test/)
 - [Report: AWS, 2023](https://www.geeksforgeeks.org/interview-experiences/aws-interview-experience-for-cloud-support-associate-on-campus/)

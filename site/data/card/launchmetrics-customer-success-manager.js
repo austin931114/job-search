@@ -195,6 +195,13 @@ window.CARD["launchmetrics-customer-success-manager"] = {
    "why": "Gainsight is named in the posting and new to you."
   },
   {
+   "tier": "more",
+   "ids": [
+    "pm-implement"
+   ],
+   "why": "implementations are named, done with the pre-sales team."
+  },
+  {
    "tier": "less",
    "ids": [
     "angry"
@@ -230,13 +237,6 @@ window.CARD["launchmetrics-customer-success-manager"] = {
     "ind-saas"
    ],
    "why": "net revenue retention and renewals, for how a CSM is measured."
-  },
-  {
-   "tier": "less",
-   "ids": [
-    "pm-implement"
-   ],
-   "why": "implementations are named, done with the pre-sales team."
   }
  ],
  "missing": [],

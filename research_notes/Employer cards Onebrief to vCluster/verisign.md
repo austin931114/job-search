@@ -251,7 +251,6 @@ The applicant privacy notice mentions references, criminal record, credit and ot
 - On-call is likely at some point for a platform that engineers depend on, even if the posting is silent.
 
 ### Gaps
-- The rest of the 10-K (about 120,000 characters) was not read for personnel security wording.
 - Office days for this specific team, on-call terms, and whether a coding round applies to SRE candidates are unknown; ask the recruiter.
 
 ## 9. Reported questions and follow-up depth

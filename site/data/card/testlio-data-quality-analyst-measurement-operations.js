@@ -15,10 +15,10 @@ window.CARD["testlio-data-quality-analyst-measurement-operations"] = {
  "line": "printed in the posting: application, recruiter interview, hiring manager interview, stakeholder interview, reference checks, then offer and background check, which \"typically takes 3-4 weeks\"; no test is listed for this role, though two 2025 reports for other Testlio roles had online tests before the interviews.",
  "risk": "this is an hourly contractor seat in a candidate pool, not a salaried job: weekly pay through PayPal or Payoneer, your own taxes, no benefits, your own MacBook and test device, through 2027-12-31, with pay not posted, so it may not meet your $80,000 salaried floor at all (as of 2026-12-23).",
  "first": [
+  "proxy-debug",
+  "events",
   "quality",
-  "browser",
-  "http",
-  "tls"
+  "browser"
  ],
  "short": [
   "Read the terms first. The form and posting describe an hourly contractor seat: paid weekly in USD through PayPal or Payoneer; contractors pay their own taxes and get no benefits; you supply your own 2023 or newer MacBook plus a test device such as a Chromecast, iPhone or Android phone; the contract runs through 2027-12-31 with a possible extension; and \"This is a future opportunity: we're building a pool of candidates for upcoming openings\" (as of 2026-12-23). Pay is not posted, and the form asks an hourly rate.",
@@ -177,6 +177,13 @@ window.CARD["testlio-data-quality-analyst-measurement-operations"] = {
    "why": "tracking specs and proving each event fires as specified, the core duty."
   },
   {
+   "tier": "more",
+   "ids": [
+    "ind-ctv"
+   ],
+   "why": "connected TV is named in the posting: getting a test build onto Roku, Fire TV, Apple TV and Chromecast, and checking the ad calls in order."
+  },
+  {
    "tier": "less",
    "ids": [
     "sql",
@@ -196,7 +203,7 @@ window.CARD["testlio-data-quality-analyst-measurement-operations"] = {
    "ids": [
     "dash",
     "metrics",
-    "stats"
+    "stats-basics"
    ],
    "why": "what a dashboard drop means."
   },
@@ -232,9 +239,8 @@ window.CARD["testlio-data-quality-analyst-measurement-operations"] = {
   }
  ],
  "missing": [
-  "Video event order: the full expected sequence of a video session's events; `events` checks only that a start comes before its complete.",
-  "Connected TV testing: Roku, Apple TV, Chromecast and Fire TV, and how to proxy them. \"Connected TV\" appears in ad tech text (`adtech`, `ind-ad`) and in passing in `events`, not in anything on testing.",
+  "The full order of events in a video session around the ads: session start, content start, progress, pause, buffering and complete. The site covers the order of ad events, and checks only that a start comes before its complete.",
   "Media analytics platforms: Adobe's media analytics and Nielsen. An outside reference: Adobe's \"Test 1: standard playback\" validation page.",
-  "Contractor pay through payment platforms such as PayPal and Payoneer: `hire-agency` covers W2, 1099 and self-employment tax, but not payment platforms."
+  "Contractor pay through payment platforms such as PayPal and Payoneer. The site covers W2, 1099 and self-employment tax."
  ]
 };

@@ -31,10 +31,10 @@ Evidence strength: Weak to Weak: the one report with DNS follow-up depth is not 
 | 22 | Glassdoor totals (93 reports, 20-day average) | scripted read only | not re-read: blocked | withdrawn from card and notes |
 | 23 | 2025 SRE loops elsewhere favor pull request reviews | [28] | right | none |
 | 24 | Taro 2015 Codility report counted once | [26] | right | kept as 1 other candidate report |
-| 25 | Note: private details | verisign.md | wrong for a public repo | removed |
+| 25 | Note: one line that was not needed | verisign.md | not needed | removed |
 | 26 | Note: staff names below the CEO | verisign.md | wrong for a public repo | titles only |
 
-Public repository fixes: in `verisign.md`, private details removed; the CFO, controller and board director names replaced by titles. The card had none.
+Public repository fixes: in `verisign.md`, the CFO, controller and board director names replaced by titles.
 Study list fixes: [Terraform](../../site/subject.html?id=terraform) `terraform` added to Study first, because the site's Ansible topic lives there. A planned "Missing from the site: pull request review" line was dropped: `site/data/scen/code.js` already has a pull request review scenario.
 Length: 2948 words before Sources (was 2812); 15-minute version 428 words (was 422).
 Left open: whether the two 2026 Glassdoor items exist (no search summary found them, and the shared search budget ran out); the 2025 intern's Java question; whether the Taro page copies a Glassdoor report.

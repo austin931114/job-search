@@ -82,7 +82,7 @@ Evidence: Type: 2 independent first-hand reports, one candidate each. NWCD went 
 
 Votes: not voted; I checked both reports in the copies saved during this run
 
-Sources: <https://www.nowcoder.com/discuss/645352730214572032>, <https://jayeshc1990.wordpress.com/2020/05/12/openstack-and-linux-interview-questions-in-redhat/>, <https://techyield.blogspot.com/2019/06/amazon-cloud-support-associate.html>
+Sources: <https://www.nowcoder.com/discuss/645352730214572032>, a candidate's personal blog about Red Hat, 2020 (no link: the address names a private person), <https://techyield.blogspot.com/2019/06/amazon-cloud-support-associate.html>
 
 ## 9. (high confidence)
 
@@ -172,7 +172,7 @@ Evidence: Crash, 1 of 8: log of the previous boot, console output, and /var/cras
 
 Votes: my ranking, not voted
 
-Sources: <https://guide.1111.com.tw/article/job-hunting/interview_Job_327>, <https://jayeshc1990.wordpress.com/2020/05/12/openstack-and-linux-interview-questions-in-redhat/>, <https://docs.aws.amazon.com/ebs/latest/userguide/raid-config.html>, <https://github.com/awslabs/aws-ec2rescue-linux/tree/develop/mod.d>, <https://www.teamblind.com/post/amazon-system-vs-software-development-engineer-interview-process-pvzsxvwb>
+Sources: <https://guide.1111.com.tw/article/job-hunting/interview_Job_327>, a candidate's personal blog about Red Hat, 2020 (no link: the address names a private person), <https://docs.aws.amazon.com/ebs/latest/userguide/raid-config.html>, <https://github.com/awslabs/aws-ec2rescue-linux/tree/develop/mod.d>, <https://www.teamblind.com/post/amazon-system-vs-software-development-engineer-interview-process-pvzsxvwb>
 
 ## 18. (medium confidence)
 

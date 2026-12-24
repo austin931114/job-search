@@ -326,7 +326,6 @@ window.CARD["cordance-customer-support-specialist"] = {
   }
  ],
  "missing": [
-  "Epicor Prophet 21, TrulinX and Acumatica, the ERPs behind the tickets, narrowed on 2026-12-23: Integration platforms: iPaaS, managed ELT and system flows (`ipaas`) now names them and says what the web store syncs with them (prices, stock, ship-tos, orders and payments), but no subject shows any of them on its own screens.",
-  "Not missing: Kayako has no match, but `worktools` covers Zendesk and Freshdesk, which work the same way."
+  "Epicor Prophet 21, TrulinX and Acumatica, the ERPs behind the tickets, on their own screens. The site says what the web store syncs with them (prices, stock, ship-tos, orders and payments)."
  ]
 };

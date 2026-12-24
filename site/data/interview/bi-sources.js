@@ -55,6 +55,7 @@ window.INTERVIEW = window.INTERVIEW || {};
       capitalone: { g: EMP, t: "Capital One: What to expect during your Capital One interview (student page)", u: "https://www.capitalonecareers.com/what-to-expect-during-your-capital-one-interview-students-101" },
       "hilton-tips": { g: EMP, t: "Hilton: 10 interview tips from Hilton's recruiters", u: "https://jobs.hilton.com/10-interview-tips-from-hilton-recruitment" },
       "elastic-hire": { g: EMP, t: "Elastic: How we hire, with interview stages", u: "https://www.elastic.co/careers/how-we-hire" },
+      "meta-prep": { g: EMP, t: "Meta: Preparing for your software engineering interview at Meta (updated Oct 6, 2022)", u: "https://www.metacareers.com/blog/preparing-for-your-software-engineering-interview-at-meta/" },
       "c1-ba": { g: EMP, t: "Capital One, case advice: Cracking the business analyst interview (student page)", u: "https://www.capitalonecareers.com/cracking-the-business-analyst-interview-students-101-cdev" },
       "ai-gitlab": { g: EMP, t: "GitLab: Using AI in the interview process", u: "https://about.gitlab.com/jobs/ai-interview-process/" },
       "ai-datadog": { g: EMP, t: "Datadog: Interviewing at Datadog: AI guidelines (Updated May 13, 2026)", u: "https://careers.datadoghq.com/candidate-experience/interviewing-at-datadog-ai-guidelines/" },
@@ -154,7 +155,6 @@ window.INTERVIEW = window.INTERVIEW || {};
       "k-da": { g: BLOG, t: "KORE1 on data analysts: Data analyst interview questions 2026: hiring manager guide (Aug 4, 2026)", u: "https://www.kore1.com/data-analyst-interview-questions-2026/" },
       "b-gdo-sql": { g: BLOG, t: "Get The Data Offer: What interviewers are actually looking for in a SQL screener (Mar 16, 2026)", u: "https://getthedataoffer.substack.com/p/what-interviewers-are-actually-looking" },
       "b-fpds": { g: BLOG, t: "Future Proof Data Science: How AI is changing data science interviews (Nov 19, 2026)", u: "https://read.futureproofds.com/p/how-ai-is-changing-data-science-interviews" },
-      "b-ameena": { g: BLOG, t: "a data engineer: What the current job market taught me (2025)", u: "https://ameena5432.substack.com/p/what-the-current-job-market-taught" },
       "b-aecom": { g: BLOG, t: "analyticsengineering.com: Analytics engineering interview kit", u: "https://www.analyticsengineering.com/guides/analytics-engineering-interview-kit" },
       "b-exponent": { g: BLOG, t: "Aced (formerly Exponent): Data analyst case study interview (2026 guide) (Oct 1, 2026)", u: "https://www.aced.io/blog/data-analyst-case-study-interview" },
       // Official documentation

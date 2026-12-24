@@ -237,8 +237,7 @@ window.CARD["meridianlink-implementation-analyst"] = {
   }
  ],
  "missing": [
-  "Now on the site: adverse action rules for lenders (Regulation B notices and reasons, and FCRA) in Fintech: payments, lending, identity and insurance.",
-  "Billable professional services: utilization targets and tracking time on client projects. Now on the site: revenue and margin on a services project, including hours that cannot be billed, in Budget and earned value."
+  "Billable professional services: utilization targets and tracking time on client projects."
  ],
  "market": "market-meridianlink"
 };
