@@ -142,6 +142,8 @@
     var a = parse(href), out = { href: href, page: '', old: false, topic: '', q: '', task: '', lost: [] }, q, h, p, t, spot;
     if (!a) return out;
     out.page = a.page; q = a.q; h = a.hash;
+    // Without the list of topics nobody can say where a text is. The address stays, and its page, which has the list, finds it.
+    if (!window.SUBJECTS && /^(subject|guide|interview)\.html$/.test(a.page)) return out;
     spot = !h || !!(SPOTS[a.page] && SPOTS[a.page].test(h));
     function lost(what) { out.lost.push(what); }
     function done(page, pairs, hash) { out.page = page; out.old = true; out.href = write(a.at, page, pairs.concat([['role', q.role]]), hash); return out; }
@@ -168,7 +170,8 @@
     }
     if (a.page === 'interview.html') {
       if (q.guide && !own(index().guides, q.guide)) lost('guide=' + q.guide);
-      p = spot ? null : place(q.guide + '#' + h) || inGuide(q.guide, h);
+      // Without a guide in its address, the page showed the first one of the role.
+      p = spot ? null : (q.guide ? [q.guide] : Object.keys(index().guides)).reduce(function (x, g) { return x || place(g + '#' + h) || inGuide(g, h); }, null);
       if (!spot && !p) lost('#' + h);
       if (p && p.stories || h === 'principles') return done('behavioral.html', [['employer', 'amazon']]);
       return p && p.topic ? open(p) : done('topics.html', [], groupOf(q.guide));
@@ -187,6 +190,8 @@
       if (!spot) lost('#' + h);
       return done(start(), []);
     }
+    // The name of the start page before it became index.html.
+    if (a.page === 'home.html' && start() !== a.page) return done(start(), a.keys.filter(function (k) { return k !== 'role'; }).map(function (k) { return [k, q[k]]; }));
     // The pages that stay: a topic that was merged gets its new id.
     t = q.subjects ? 'subjects' : /^(learn|mock|case)\.html$/.test(a.page) && q.topic ? 'topic' : '';
     if (t) {
@@ -199,22 +204,26 @@
 
   // ------------------------------------------------------------ in a page
   // A rewritten link takes the reader's role: a topic is the same for every role, and another role in its address would change
-  // what the quiz shows from then on. A link to a page that stays keeps the role that it names. The lists of words and tasks
-  // show one role, and are empty for a role without such items, so a link from a text asks for all roles (the reader's come first).
+  // what the quiz shows from then on. A link that is part of a plan, or to a page that stays, keeps the role that it names.
+  // The lists of words and tasks show one role, and are empty for a role without such items, so a link from a text asks for
+  // all roles (the reader's come first).
   function fixed(h, role) {
-    var r = read(h), a = r.page && role ? parse(r.href) : null, mine = a && (r.old || !own(a.q, 'role')), pairs;
-    if (!mine) return r.href;
+    var r = read(h), a = r.page && role ? parse(r.href) : null, pairs;
+    if (!a || (own(a.q, 'role') && (!r.old || a.q.job || a.q.card || a.q.mix))) return r.href;
     pairs = a.keys.filter(function (k) { return k !== 'role'; }).map(function (k) { return [k, a.q[k]]; });
     if (/^(terms|scenarios)\.html$/.test(a.page) && (a.q.topic || a.q.types) && !a.q.scope && role !== 'all') pairs.push(['scope', 'all']);
     return write(a.at, a.page, pairs.concat([['role', role]]), a.hash);
   }
-  function fix(root) {
-    var role = window.Prep && window.Prep.role;
-    Array.prototype.forEach.call((root || document).querySelectorAll('a[href]'), function (el) {
-      var h = el.getAttribute('href'), n = fixed(h, role);
-      if (n !== h) el.setAttribute('href', n);
-    });
+  function mend(el) {
+    var h = el.getAttribute('href'), n = fixed(h, window.Prep && window.Prep.role);
+    if (n !== h) el.setAttribute('href', n);
   }
+  function fix(root) { Array.prototype.forEach.call((root || document).querySelectorAll('a[href]'), mend); }
+  // A link that a page draws later, such as "Read again" in the quiz, is corrected when it is tapped.
+  if (typeof document !== 'undefined' && document.addEventListener) document.addEventListener('click', function (e) {
+    var el = e.target && e.target.closest && e.target.closest('a[href]');
+    if (el) mend(el);
+  }, true);
 
   window.OldLinks = { to: to, fix: fix, fixed: fixed, read: read, place: place, parse: parse };
 })();

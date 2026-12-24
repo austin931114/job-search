@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Questions</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="ui.css">
+<link rel="icon" href="data:,">
+<style>
+/* This page only: the topics of the plan and the groups stand in two columns on an iPad. */
+#find .site-search { margin: 0.75rem 0 1.5rem; }
+#all h2 { margin: 0 0 0.6rem; font-size: 1.15rem; }
+#all h2 small { display: block; margin-top: 0.1rem; font-size: 0.9rem; font-weight: 400; color: var(--muted); }
+#all .rows2 { margin: 0; }
+#all .rows2 li { max-width: none; margin: 0; }
+#all .rows2 li > a { min-height: 56px; }
+#all .rows2 .tick { border-color: var(--good); background: var(--good); }
+.quiet { display: inline-flex; align-items: center; min-height: 44px; margin: 0.25rem 0 0.5rem; padding: 0; border: 0; background: none; color: var(--accent); font: inherit; cursor: pointer; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; align-items: start; margin-bottom: 0.5rem; }
+.groups { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
+.groups details { margin: 0; }
+.groups details + details { border-top: 1px solid var(--hair); }
+.groups summary { display: flex; align-items: center; gap: 0.75rem; min-height: 56px; margin: 0; padding: 0.5rem 1.1rem; text-indent: 0; font-weight: 600; line-height: 1.3; list-style: none; cursor: pointer; }
+.groups summary::-webkit-details-marker { display: none; }
+.groups summary::before { content: ""; flex: none; width: 0.5em; height: 0.5em; margin: 0; border: 0; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(-45deg); }
+.groups details[open] > summary::before { transform: rotate(45deg); }
+.groups summary span { margin-left: auto; color: var(--muted); font-weight: 400; font-size: 0.88rem; white-space: nowrap; }
+.groups .rows2 { border-top: 1px solid var(--hair); border-radius: 0; box-shadow: none; }
+.groups .rows2 li > a { padding-left: 2.35rem; }
+.groups .rows2 b { font-weight: 400; }
+@media (hover: hover) { .groups summary:hover { background: var(--hover); } }
+@media (max-width: 47.99rem) {
+  .two { grid-template-columns: 1fr; }
+  .two > * + .rows2, .two > * + .groups { border-top: 1px solid var(--hair); }
+  .two > :first-child:not(:last-child) { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+  .two > * + * { border-top-left-radius: 0; border-top-right-radius: 0; }
+}
+</style>
+</head>
+<body>
+<main id="main" class="one">
+<h1>Questions</h1>
+<div id="find"></div>
+<div id="all"><p class="muted">Loading.</p></div>
+</main>
+<script src="data/files.js"></script>
+<script src="common.js"></script>
+<script src="map.js"></script>
+<script src="plan.js"></script>
+<script src="learn/review.js"></script>
+<script src="ask.js"></script>
+<script src="search.js"></script>
+<script>
+(function () {
+  'use strict';
+  var P = window.Prep, SP = window.StudyPlan, A = window.Ask, esc = P.esc, FEW = 8;
+  var find = document.getElementById('find'), all = document.getElementById('all'), last = null, open = decodeURIComponent(location.hash.slice(1));
+
+  function many(n) { return n.toLocaleString('en-US') + (n === 1 ? ' question' : ' questions'); }
+  function half(l) { return Math.ceil(l.length / 2); }
+  // One topic: its name, how many questions, and "2 of 4" or a tick for the ones that you know.
+  function row(id, short) {
+    var t = A.topic(id), n = t.core.length, got = t.core.filter(function (r) { return A.state(r) === 'got'; }).length;
+    return '<li><a href="' + esc(A.href.learn({ topic: id })) + '"><span class="t"><b>' + esc(short ? t.name.replace(/^Employer market: /, '') : t.name) + '</b><small>' + many(n) + '</small></span>' +
+      (got && got === n ? '<span class="tick" role="img" aria-label="You know all of them"></span>' : got ? '<span class="m">' + got + ' of ' + n + '</span>' : '') + '</a></li>';
+  }
+  function columns(ids, make, cls, tag) {
+    var n = half(ids);
+    return '<div class="two">' + [ids.slice(0, n), ids.slice(n)].filter(function (l) { return l.length; }).map(function (l) { return '<' + tag + ' class="' + cls + '">' + l.map(make).join('') + '</' + tag + '>'; }).join('') + '</div>';
+  }
+  // The topics of the plan opened last, the most asked first.
+  function mine(full) {
+    var ids = [], h;
+    if (!last) return '<a class="quiet" href="' + P.START + '">Choose your interview</a>';
+    A.list(last).forEach(function (x) { var id = A.topicOf(x.ref); if (!x.later && ids.indexOf(id) < 0) ids.push(id); });
+    if (!ids.length) return '';
+    h = '<h2>For my plan<small>' + esc(SP.name(last).replace(/, [^,]*$/, '')) + '</small></h2>' + columns(full ? ids : ids.slice(0, FEW), function (id) { return row(id); }, 'rows2', 'ul');
+    return h + (full || ids.length <= FEW ? '' : '<button type="button" class="quiet" id="more">Show all ' + ids.length + ' topics</button>');
+  }
+  function group(g) {
+    var n = 0;
+    g.list.forEach(function (s) { n += A.topic(s.id).core.length; });
+    return '<details id="' + esc(g.id) + '"' + (g.id === open ? ' open' : '') + '><summary>' + esc(g.name) + '<span>' + many(n) + '</span></summary><ul class="rows2">' + g.list.map(function (s) { return row(s.id, true); }).join('') + '</ul></details>';
+  }
+  function draw() {
+    all.innerHTML = '<div id="mine">' + mine(false) + '</div><h2>All topics</h2>' + columns(window.SUBJECTS, group, 'groups', 'div') + '<a class="quiet" href="' + esc(P.href('terms.html', 'scope=all')) + '">All words</a>';
+    P.roleLinks(all);
+  }
+  all.addEventListener('click', function (e) {
+    if (e.target.id !== 'more') return;
+    var at = all.querySelectorAll('#mine li').length, box = document.getElementById('mine');
+    box.innerHTML = mine(true);
+    P.roleLinks(box);
+    box.querySelectorAll('a')[Math.min(at, box.querySelectorAll('a').length - 1)].focus({ preventScroll: true });
+  });
+  // The open group stays open when you come back to this page.
+  all.addEventListener('toggle', function (e) { if (e.target.id && !P.params.get('q')) history.replaceState(null, '', location.pathname + location.search + (e.target.open ? '#' + e.target.id : '')); }, true);
+
+  P.nav('topics.html');
+  // The results take the place of the topics. The search stands in the address, so that it is still there when you come back.
+  window.SiteSearch.mount(find, { inline: true, value: P.params.get('q') || '', full: P.params.get('kind') || '', shown: function (text, found, full) {
+    all.hidden = text.length > 1;
+    if (found || !text) history.replaceState(null, '', P.href('topics.html', found ? 'q=' + encodeURIComponent(text) + (full ? '&kind=' + full : '') : ''));
+  } });
+  // The field in the top bar does the same, so it shows only when the large one is out of view.
+  var bar = document.querySelector('header.top .site-search');
+  if (window.IntersectionObserver) new IntersectionObserver(function (l) { bar.style.visibility = l[l.length - 1].isIntersecting ? 'hidden' : ''; }).observe(find);
+
+  A.ready(function () {
+    last = SP.last();
+    draw();
+    var g = open && document.getElementById(open);
+    if (g && !P.params.get('q')) g.scrollIntoView({ block: 'nearest' });
+  }, { more: function () { return SP.cardFiles(SP.last()); } });
+})();
+</script>
+</body>
+</html>

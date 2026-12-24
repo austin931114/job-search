@@ -5,10 +5,12 @@
 //     kinds       the groups to search, such as ['topics'] or ['jobs']: questions, topics, jobs, words, tasks. Without it, all.
 //     pick(r)     gets the choice, and nothing opens. r: { kind, id, title, line, href }, and by kind: ref and topic (questions),
 //                 topic (topics), card or job (jobs), word (words), task (tasks)
-//     inline      the results push the page down instead of covering it. shown(text, found) is called after each change.
+//     inline      the results push the page down instead of covering it
+//     full        the group that is shown in full, not only its first 6 results
+//     shown       shown(text, found, full) is called after each change of the text
 //     placeholder, label, value
 //     Returns { input, set(text), clear(), focus() }.
-//   SiteSearch.find(text, { kinds, max })  the results without a page: { text, groups: [{ kind, name, total, list }], near: [topics] }
+//   SiteSearch.find(text, { kinds, max, full })  the results without a page: { text, groups: [{ kind, name, total, list }], near: [topics] }
 //   SiteSearch.load(cb)  loads the index, then cb(true), or cb(false) when it did not load
 (function () {
   'use strict';
@@ -190,7 +192,7 @@
       var first = l[0], keep = l.filter(function (r) { return r.cover > first.cover - 0.15 && r.f > first.f * 0.3; });
       // The best group first. An employer or a job by its name, then questions that hold the words themselves.
       var is = first.x.is === phrase, q = k[0] === 'questions', rank = is && !q && k[0] !== 'words' ? 4 : q && first.f > 0.75 ? 3 : is ? 2.5 : Math.min(first.f, 1.4) * (q ? 1.5 : 1.3);
-      out.groups.push({ kind: k[0], name: k[1], one: k[2], many: k[3], total: keep.length, order: order, rank: rank, list: keep.slice(0, max).map(function (r) { return result(r.x); }) });
+      out.groups.push({ kind: k[0], name: k[1], one: k[2], many: k[3], total: keep.length, order: order, rank: rank, list: keep.slice(0, o.full === k[0] ? 200 : max).map(function (r) { return result(r.x); }) });
     });
     // A group that fits much worse than the best one says nothing.
     var most = Math.max.apply(null, out.groups.map(function (g) { return g.rank; }));
@@ -317,23 +319,23 @@
     function draw() {
       var text = input.value.trim();
       clearTimeout(timer);
-      if (text.length < 2) { out.innerHTML = ''; list = []; found = null; show(false); if (o.shown) o.shown(text, null); return; }
+      if (text.length < 2) { out.innerHTML = ''; list = []; found = null; o.full = ''; show(false); if (o.shown) o.shown(text, null, ''); return; }
       if (!window.SEARCH) {
         out.innerHTML = '<p class="ss-note" role="status">Loading.</p>'; show(true);
         load(function (ok) { if (ok) draw(); else out.innerHTML = '<p class="ss-note" role="status">The search did not load. Check the connection, then type again.</p>'; });
         return;
       }
       var h = '';
-      found = find(text, { kinds: o.kinds, max: o.max });
+      found = find(text, { kinds: o.kinds, max: o.max, full: o.full });
       list = []; at = -1; input.removeAttribute('aria-activedescendant');
       found.groups.forEach(function (g) {
         h += '<div class="ss-g" role="group" aria-label="' + g.name + '"><p class="ss-h">' + g.name + '</p>' + g.list.map(function (r) { list.push(r); return row(r, list.length - 1); }).join('') +
-          (g.total > g.list.length && !o.pick ? '<a class="ss-r ss-all" role="option" aria-selected="false" href="' + esc(all(text, g.kind)) + '">Show all ' + g.total + ' ' + g.many + '</a>' : '') + '</div>';
+          (g.total > g.list.length && !o.pick ? '<a class="ss-r ss-all" role="option" aria-selected="false" data-full="' + g.kind + '" href="' + esc(all(text, g.kind)) + '">Show all ' + g.total + ' ' + g.many + '</a>' : '') + '</div>';
       });
       if (!found.groups.length) h = '<p class="ss-note" role="status">Nothing found for "' + esc(text) + '".' + (found.near.length ? ' The nearest topics:' : '') + '</p>' + found.near.map(function (r) { list.push(r); return row(r, list.length - 1); }).join('');
       out.innerHTML = h; out.scrollTop = 0;
       show(true);
-      if (o.shown) o.shown(text, found);
+      if (o.shown) o.shown(text, found, o.full);
     }
     function all(text, kind) { return P().href('topics.html', 'q=' + encodeURIComponent(text) + (kind === 'questions' ? '' : '&kind=' + kind)); }
     function options() { return Array.prototype.slice.call(out.querySelectorAll('.ss-r')); }
@@ -363,7 +365,8 @@
     }
     out.addEventListener('mousedown', function (e) { if (!o.inline) e.preventDefault(); }); // the field keeps the focus
     out.addEventListener('click', function (e) {
-      var a = e.target.closest('.ss-r'), r = a && list[a.getAttribute('data-i')];
+      var a = e.target.closest('.ss-r'), r = a && list[a.getAttribute('data-i')], full = a && a.getAttribute('data-full');
+      if (full && o.inline && !e.metaKey && !e.ctrlKey) { e.preventDefault(); o.full = full; draw(); return; }
       if (!r || e.metaKey || e.ctrlKey || e.shiftKey) return;
       if (o.pick) { e.preventDefault(); input.value = ''; draw(); o.pick(r); return; }
       if (r.kind === 'words' || r.kind === 'jobs') { e.preventDefault(); unfold(a, r); }

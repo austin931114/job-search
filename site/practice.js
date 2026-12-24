@@ -91,11 +91,14 @@
   }
 
   // ------------------------------------------------------------ feedback in a few words
-  function bare(html) { return String(html || '').replace(/<sup\b[\s\S]*?<\/sup>/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').replace(/ ([.,;:?!])/g, '$1').trim(); }
-  // A key point (HTML) as a reminder: its bold start, else its first sentence, at most 14 words. The result is safe HTML.
+  function bare(html) { return String(html || '').replace(/<sup\b[\s\S]*?<\/sup>/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').replace(/ ([.,;:?!])(?=\s|$)/g, '$1').trim(); }
+  // A key point (HTML) as a reminder of at most 14 words: its bold name ("The number:"), else its first sentence, cut at a comma.
+  // The result is safe HTML.
   function brief(html) {
-    var b = /^\s*<(b|strong)>([\s\S]*?)<\/\1>/.exec(html || ''), t = bare(b ? b[2] : html).split(/[.;:?!](?=\s|$)/)[0].replace(/[\s,.:;]+$/, ''), w = t.split(' ');
-    return w.length > 14 ? w.slice(0, 12).join(' ').replace(/[,;:]$/, '') + ' ...' : t;
+    var b = /^\s*<(b|strong)>([\s\S]*?)<\/\1>\s*([.:;]?)/.exec(html || ''), t = bare(b && (b[3] || /[.:;]\s*$/.test(b[2])) ? b[2] : html).split(/[.;:?!]["']?(?=\s|$)/)[0].replace(/[\s,.:;]+$/, ''), w = t.split(' '), i;
+    if (w.length <= 14) return t;
+    for (i = 13; i > 2; i--) if (/,$/.test(w[i])) return w.slice(0, i + 1).join(' ').replace(/,$/, '');
+    return w.slice(0, 12).join(' ') + ' ...';
   }
   // The first sentence of an explanation (text with the marks of Prep.fmt), at most about 30 words.
   function sentence(text) {
@@ -106,14 +109,13 @@
     ['`', '**'].forEach(function (k) { if ((s.split(k).length - 1) % 2) s += k; });
     return s + ' ...';
   }
-  // The points that were left out most often, of answers given before (lists of Learn.said) and now: [{ ref, i, n }].
-  function leftOut(refs, now) {
-    var by = window.Learn.said(P.load().log || [], P.load().said), n = {}, out = [];
-    function add(ref, x) { if (x && x.pts && x.of) for (var i = 0; i < x.of; i++) if (x.pts.indexOf(i) < 0) n[ref + ' ' + i] = (n[ref + ' ' + i] || 0) + 1; }
-    refs.forEach(function (r) { (by[A().keyOf(r)] || []).forEach(function (x) { add(r, x); }); });
-    (now || []).forEach(function (x) { add(x.ref, x); });
-    Object.keys(n).forEach(function (k) { if (n[k] > 1) out.push({ ref: k.split(' ')[0], i: Number(k.split(' ')[1]), n: n[k] }); });
-    return out.sort(function (a, b) { return b.n - a.n; });
+  // How often each point of a question was left out, in all its answers so far: { the place of the point: times }.
+  function leftOut(ref) {
+    var n = {};
+    (window.Learn.said(P.load().log || [], P.load().said)[A().keyOf(ref)] || []).forEach(function (x) {
+      for (var i = 0; x.pts && i < (x.of || 0); i++) if (x.pts.indexOf(i) < 0) n[i] = (n[i] || 0) + 1;
+    });
+    return n;
   }
 
   // ------------------------------------------------------------ my results
@@ -122,7 +124,7 @@
     P.update(function (s) { (s.quizHistory = s.quizHistory || []).push({ when: P.today(), mode: x.mode, right: x.right, total: x.total, topics: x.topics, role: P.role }); });
   }
   var MONTHS = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
-  function day(when) { var d = String(when || '').split('-'); return when === P.today() ? 'Today' : d.length === 3 ? MONTHS[Number(d[1]) - 1] + ' ' + Number(d[2]) : String(when || ''); }
+  function day(when) { var t = String(when || '').slice(0, 10), d = t.split('-'); return t === P.today().slice(0, 10) ? 'Today' : d.length === 3 ? MONTHS[Number(d[1]) - 1] + ' ' + Number(d[2]) : t; }
   function sessionName(x) { return x.mode === 'mock' ? 'Mock interview' : x.mode === 'tasks' ? 'Tasks' : 'Quick quiz'; }
   function sessionTopics(x) {
     var names = x.topics ? x.topics.map(function (id) { return (M.subject(id) || {}).name; }) : Object.keys(x.byTopic || {}).map(function (t) { return P.topicInfo(t).name; });
@@ -194,7 +196,7 @@
     'input.find{display:block;width:100%;min-height:48px;margin:0;padding:.6rem 1rem;font:inherit;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:var(--radius-sm)}' +
     'input.find:focus{outline:2px solid var(--accent);outline-offset:1px}' +
     '.pick.hits{margin:.6rem 0 1.1rem}.pick.hits:empty,.none:empty{display:none}' +
-    '.pick button:disabled{opacity:.5}' +
+    '.pick button:disabled{opacity:.5}details.fold>summary{padding-left:0;text-indent:0}' +
     '.rows2 li>button{display:flex;align-items:center;gap:.9rem;width:100%;min-height:60px;margin:0;padding:.65rem 1.1rem;border:0;border-radius:0;box-shadow:none;background:none;color:var(--text);font:inherit;text-align:left;cursor:pointer}' +
     '.rows2 li>button:hover{background:var(--hover)}' +
     '.results{list-style:none;margin:0;padding:0}.results li{display:flex;align-items:center;gap:1rem;max-width:none;margin:0;padding:.55rem 0}.results li+li{border-top:1px solid var(--hair)}' +
