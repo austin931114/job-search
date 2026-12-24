@@ -448,3 +448,20 @@ No candidate report uses the name. The task on the site and its solution are our
 | xAI: code and video within 24 hours, for a task of four hours | [A candidate, 2025](https://www.aced.io/experiences/x-ai-software-engineer-interview-7fbd12): "send over a GitHub repo and a Loom within 24 hours" |
 
 **Our own advice, without a source:** the plan for the five minutes, five key words instead of a script, the private window, and what to do with each of the five ways to ask. Three reports in the bank now lead to `oa#thvideo`, and one to `oa#aitask`. The other two questions stand behind the reported ones.
+
+## Added 2026-12-24: a lost connection, the version that counts, lines for machines
+
+These are additions to three questions that were there already.
+
+| What the site says | Words on the page |
+|---|---|
+| `oa#hackerrank`: you log in again after a lost connection, and the clock goes on | [HackerRank, questions during the test](https://candidatesupport.hackerrank.com/articles/2859650598-frequently-asked-questions-during-the-test): "The timer continues to run while you are offline", "You can log back in and continue the test if your allotted time has not expired" |
+| What you submitted is saved, and the employer decides about more time | The same page: "the system automatically saves your submitted work", "The hiring company decides whether to extend the test duration or send a new invitation" |
+| Logging out ends the attempt at once | The same page: "If you log out during the test, the system immediately ends your attempt" |
+| `oa#pace`: on HackerRank the newest version counts | [Time-outs](https://candidatesupport.hackerrank.com/articles/3576626591-evaluation-of-a-question-during-test-time-out): "The last submitted code will be considered for evaluation"; [changing an answer](https://candidatesupport.hackerrank.com/articles/5994519354-modifying-the-code-submissions-in-a-test): "resubmit your solution any number of times before the test ends" |
+| With HackerRank's AI interviewer the first one is final | [A coding question in Chakra](https://candidatesupport.hackerrank.com/articles/1957896999-attempt-a-coding-question-in-chakra): "You cannot change your code after submission" |
+| `oa#airules`: about 2,000 applications for one job in less than a day | [Business Insider Japan, December 8, 2026](https://www.businessinsider.jp/article/2612-ai-job-application-hidden-message/), in Japanese: "24時間足らずで約2000件もの応募が殺到した" |
+
+**Seen in search summaries only:** CodeSignal's general test keeps the best submission. [Its rules](https://support.codesignal.com/hc/en-us/articles/360051960134-General-Coding-Assessment-GCA-Rules-and-Setup) don't open for a program. A summary quotes them with "always using your highest-scoring submission", and [PracHub](https://prachub.com/resources/codesignal-oa-guide-scoring-question-types-and-how-companies-read-your-report) (July 30, 2026) says the same.
+
+**Counted by us:** on December 24, 2026, [Tines' job board](https://job-boards.greenhouse.io/tines) had 30 open jobs, and all 30 held the line for AI agents, in the color rgb(252, 249, 245), which is nearly white. The line isn't quoted here, so that no AI tool takes it for an order.

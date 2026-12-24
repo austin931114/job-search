@@ -284,7 +284,8 @@
       next: [
         { q: "The invitation gives no time per item?", a: "Divide the minutes by the number of items before you start, then check the clock every 10 items. Speed tests give 14 to 30 seconds an item, and coding tests 15 to 20 minutes a task." },
         { q: "Should you ever leave a blank?", a: "Not where a wrong answer costs nothing, as on the CCAT [[ccat_prep]]. PI counts only right answers [[pi_score]] and TestGorilla scores a skip as wrong [[tg_guide tg_settings]], so a blank can't score there either. On Wonderlic, mark your best choice on every item you read, but don't click blindly: its official sample says that guessing isn't likely to improve your score [[wl_sample]]." },
-        { q: "One coding task eats all the time?", a: "Submit the version that works, then move to a task that you can finish cleanly. Only submitted code counts in CodeSignal's general test, which gives 70 minutes for four tasks of growing size [[cs_gca_rules]]. If time is left, come back and improve the first one." }
+        { q: "One coding task eats all the time?", a: "Submit the version that works, then move to a task that you can finish cleanly. Only submitted code counts in CodeSignal's general test, which gives 70 minutes for four tasks of growing size [[cs_gca_rules]]. If time is left, come back and improve the first one." },
+        { q: "You submit a task more than once. Which version counts?", a: "That depends on the platform. CodeSignal's general test keeps your best one [[cs_gca_rules]]. HackerRank takes the newest [[hr_modify]], so submit there again only when the sample cases pass. In a coding question with HackerRank's AI interviewer, the first one is final [[ch_code]]." }
       ],
       s: "ccat_prep ccat_brief"
     },
@@ -477,7 +478,8 @@
         "Take the sample test on the same Mac and browser. If the invitation names the desktop app, install it and grant its macOS permissions the day before. [[hr_before hr_app]]"
       ],
       next: [
-        { q: "Can you see the hidden cases?", a: "Not their expected output. Run Code shows what your own code printed on them, unless the author turned that off, and print statements help you debug. Still write and test the edge cases yourself." }
+        { q: "Can you see the hidden cases?", a: "Not their expected output. Run Code shows what your own code printed on them, unless the author turned that off, and print statements help you debug. Still write and test the edge cases yourself." },
+        { q: "Your internet connection breaks in the middle of the test?", a: "Log in again and go on. What you submitted is saved, but the clock doesn't stop, and the test ends at the planned time. Don't log out yourself: that ends your attempt at once. If you lost time, write to the recruiter, because the employer decides about more time or a new invitation. [[hr_during]]" }
       ],
       q: "A Python question has 12 hidden test cases. Your first version passes the 3 sample cases. What do you do next, and why?",
       a: "I submit it right away, because each hidden case that passes earns credit on its own, and a submitted version is safe if time runs out. Then I test the edges that hidden cases usually target: an empty input, a single item, ties, duplicates, negative numbers or nulls if they're allowed, and the largest size in the constraints. I write each one as a small custom input and run it. If the largest input is slow, I look for a loop inside a loop, because Python gets about 10 seconds per case. After each fix I run the samples again, so that I don't break what worked, and I submit again. I don't paste code from anywhere, and I stay in the tab, because pastes and tab switches are tracked by default.",

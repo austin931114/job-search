@@ -19,6 +19,7 @@ function check(name, ok, detail) {
 const SEARCHES = [
   ['applied before', 'hire#again'], ['team matching', 'hire#decide'], ['contingent on award', 'hire#award'], ['pay zone', 'hire#payzone'], ['veteran status', 'hire#illegal'],
   ['skillsurvey', 'hire#checks'], ['situational judgment', 'oa#sjt'], ['ai literacy', 'oa#aiskills'], ['chakra', 'oa#aitask'], ['loom video', 'oa#thvideo'],
+  ['disconnected during the test', 'oa#station'], ['which submission counts', 'oa#pace'], ['hidden text', 'oa#airules'], ['project presentation', 'se#present'], ['data center tour', 'dct-hire'],
   ['onsite interview', 'hire#inperson'], ['what to wear', 'hire#inperson'], ['id check', 'hire#idcheck'], ['session log', 'coding#aisession'],
   ['dns', 'dns'], ['what happens when you type a url', 'open'], ['kuberntes', 'k8s'], ['slow query', 'db-slow'], ['angry customer', 'angry'],
   ['tell me about yourself', 'recruiter'], ['stakeholder', 'pm-people'], ['window functions', 'db#window dai-sql'], ['why do you want to work here', 'why'],

@@ -2,7 +2,7 @@
 
 This report covers the areas talk, hire and screens, the interview rounds of all 22 jobs, and the 125 employer cards. Part 1 lists what is wrong. Part 2 lists what is missing. The texts were read at commit `1059107c`, and the line numbers were checked again at `3e676efe`. Paths start at `site/data/` unless they name another folder.
 
-**Status, December 24, 2026:** the 33 errors of Part 1 are corrected (commit `6c58e64a`), and all 13 topics of Part 2 are on the site. The line "Done" at each gap says where. Still open: the five small additions near the end. "Now", "On the site now" and "missing" show the state from before.
+**Status, December 24, 2026:** the 33 errors of Part 1 are corrected (commit `6c58e64a`), and all 13 topics and the five small additions of Part 2 are on the site. "Done" at each gap says where. "Now", "On the site now" and "missing" show the state from before.
 
 ## Result
 
@@ -374,11 +374,23 @@ How I looked: the plans of all 22 jobs were read against interview reports and p
 
 ### Small additions, one or two sentences each
 
-- **`oa#hackerrank`:** logging out ends the attempt at once. After a lost connection you can come back, but [the clock goes on](https://candidatesupport.hackerrank.com/articles/2859650598-frequently-asked-questions-during-the-test).
-- **`oa#pace`:** which version counts. HackerRank takes the latest submission, and Chakra the first. CodeSignal takes the best one, as the site says (not confirmed today).
-- **`oa#airules`:** some postings hide a line for machines. Tines does so in white letters ([Business Insider Japan](https://www.businessinsider.jp/article/2612-ai-job-application-hidden-message/), 2026-12-08). Read the posting yourself before you paste it into an AI tool.
-- **Job `ie`:** engineers at chip makers report a talk of 15 to 25 minutes about their own work. Link `se#present` in the plan. Candidate reports only, seen as search summaries, none from 2026.
-- **`dct-hire`:** one report (January 2026, seen as a search summary) tells of 1.5 hours at the data center, with a short tour. Ask which ID you need at the gate and what to wear.
+- **`oa#hackerrank`:** logging out ends the attempt at once. After a lost connection you can come back, but [the clock goes on](https://candidatesupport.hackerrank.com/articles/2859650598-frequently-asked-questions-during-the-test). **Done,** under "They ask next".
+- **`oa#pace`:** which version counts. HackerRank takes the latest submission, and Chakra the first. CodeSignal takes the best one, as the site says (seen in search summaries only). **Done,** under "They ask next".
+- **`oa#airules`:** some postings hide a line for machines. Tines does so in white letters ([Business Insider Japan](https://www.businessinsider.jp/article/2612-ai-job-application-hidden-message/), 2026-12-08). Read the posting yourself before you paste it into an AI tool. **Done,** at the end of "More detail".
+- **Job `ie`:** engineers at chip makers report a talk of 15 to 25 minutes about their own work. Link `se#present` in the plan. Candidate reports only, seen as search summaries. **Done:** the plan has the round "A talk about your own work". **Corrected:** a second search found talks from 15 minutes to an hour, and reports from 2026.
+- **`dct-hire`:** one report (January 2026, seen as a search summary) tells of 1.5 hours at the data center, with a short tour. Ask which ID you need at the gate and what to wear. **Done:** a row for DataBank, and the follow-up "What if the interview is at the data center itself?"
+
+The evidence for the first three is in `39-online-assessments-and-screening-tests-2026-12-23.md`. For the last two, read on December 24, 2026 (Glassdoor only as search summaries):
+
+| What the site says | Evidence |
+|---|---|
+| Micron: industrial engineers name a presentation too | [Glassdoor](https://www.glassdoor.com/Interview/Micron-Technology-Industrial-Engineer-Interview-Questions-EI_IE1648.0,17_KO18,37.htm), 13 interviews: 15.38% of the steps |
+| Most reports are from process engineers | Lam Research: 25 minutes; [30 minutes, then 15 to 20 of questions](https://www.glassdoor.com/Interview/Lam-Research-Process-Engineer-Interview-Questions-EI_IE1582.0,12_KO13,29.htm) in each of two panels; 30 minutes about a PhD; one hour with the questions. Micron: 15 minutes, asked for a day ahead; [45 minutes](https://www.glassdoor.com/Interview/Micron-Technology-Process-Development-Engineer-Interview-Questions-EI_IE1648.0,17_KO18,46.htm), older; one hour. IBM: 50 minutes. [Intel](https://www.glassdoor.com/Interview/Intel-Corporation-Process-Engineer-Portland-Interview-Questions-EI_IE1519.0,17_KO18,34_IL.35,43_IM700.htm): 14% of the steps in 468 interviews |
+| Other engineers report it too | [Lam Research, a software engineer, July 2026](https://prachub.com/interview-experiences/lam-research-software-engineer-interview-code-analysis-project-presentation-and-a-director-round-341af46ffb) (read): "included a presentation about my projects" |
+| So ask if there is one | [Intel, an industrial engineer in Phoenix, September 2025](https://www.glassdoor.com/Interview/Intel-Corporation-Industrial-Engineer-Interview-Questions-EI_IE1519.0,17_KO18,37.htm): no presentation |
+| DataBank: 1.5 hours with the site manager and a lead technician, the resume, technical questions, a short tour | [Glassdoor](https://www.glassdoor.com/Interview/DataBank-Holdings-Interview-Questions-E863987.htm): Eagan, Minnesota, January 2026, with an offer. Of the 2026 reports that we found, only this one describes a tour |
+| Equinix: a photo ID, and permission for photos | [Data center tours](https://docs.equinix.com/visiting-an-ibx/ecp-data-center-tours) (read): "All attendees must show a government-issued photo ID to enter an IBX", "If you plan to take photos or videos during the tour, you must request permission first" |
+| C Spire: no shorts, no open sandals | [Rules for visitors, October 2025 (PDF)](https://www.cspire.com/content/dam/final/documents/terms-and-conditions/CSB_DataCenterRulesandRegulationsDocumentation_202510.pdf) (read): "shorts and open-toe sandals are not allowed" |
 
 ### Skip
 

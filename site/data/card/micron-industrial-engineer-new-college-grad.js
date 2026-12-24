@@ -39,7 +39,7 @@ window.CARD["micron-industrial-engineer-new-college-grad"] = {
    ],
    [
     "Technical panel or director round",
-    "Panel of team members, or a director",
+    "Panel of team members, or a director. Some reviews name a presentation, so ask if you need slides",
     "IE engineers, a director",
     "Technical depth, fit with the pace of a fab"
    ],

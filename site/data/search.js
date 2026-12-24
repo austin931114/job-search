@@ -185,6 +185,11 @@ situational judgment, situational judgement, situational judgment test, sjt, mos
 ai literacy, ai literacy test, ai skills test	oa#aiskills oa-self
 chakra, ai coding interview, ai interviewer task	oa#aitask oa#aiint oa-video oa-code
 loom, loom video, demo video, video walkthrough, record a video	oa#thvideo takehome
+lost connection during the test, connection lost during the test, wifi drops during the test, disconnected during the test	oa#station oa#hackerrank
+which submission counts, best submission, last submission, resubmit, submit twice	oa#pace oa#codesignal oa#hackerrank
+hidden text, hidden message, white text, message for ai agents	oa#airules oa-ai
+project presentation, technical presentation, present your work, present your own work, slides about your work	se#present project
+data center tour, tour of the data center, data center visit, visit the data center	dct-hire rounds-dc
 in person interview, interview in person, onsite interview, on site interview, office interview, whiteboard interview, what to wear, dress code, what to bring, travel expenses	hire#inperson interview-day
 id check, photo id, show my id, show your id, identity check, identity verification, camera on, blurred background, wave your hand	hire#idcheck interview-day
 ai session, session log, ai transcript, prompt log, show your setup, ai fluency	coding#aisession code-ai
@@ -4168,7 +4173,7 @@ brand i-d=eOW*6
 brandwatch o8
 brazil m[
 breach nEc*
-break G*'&/2#R#.-]"-)+A!2)c/4*]c:4X!&DE!%+*8"V(!"##(7<"&]D/7c2I"
+break G*'&/2#P"#.-]"-)+A!2)c/4*]c:4X!&DE!%+*8"V(!"##(7<"&]D/7c2I"
 breakdown lsW
 breaker cpfDbf-%c,%(
 breath dFhw
@@ -4561,7 +4566,7 @@ confus eTfh
 congestion e'
 connect TIcW2CRON#Lc-c*+c!c4c<c50Q('-@c<!:3"
 connectedcallback mf
-connection ^1^R8!!2+#(#!,)##%"2(-5#"&&OR>6"5;#<+!""."&cs@8)cE/*%#",dU(
+connection ^1^#O8!!2+#(#!,)##%"2(-5#"&&OR>6"5;#<+!""."&cs@8)cE/*%#",dU(
 connectivity lBe%
 connector i_3eod)
 consensus nn
@@ -4644,7 +4649,7 @@ costly i>c/
 costpoint ml
 couldnt &2Sh#dj
 council nD:P(
-count "B)'!'4,!'*!!61%."#!DU/S*!.&!40A"!9.#0X.#,(!!!!!"""!"!"&,*;!'!.*"%!"9!%!!#!""(!'"-47!#'+%"1%#%.!#*(#>!&&7'""")'&!'1.**.)!!##!!!""'"##"!-!)!!!!!"*'3!%"!#!"#'%%!!%!*#&
+count "B)'!'4,!'*!!6+'%."#!DU/S*!.&!40A"!9.#0X.#,(!!!!!"""!"!"&,*;!'!.*"%!"9!%!!#!""(!'"-47!#'+%"1%#%.!#*(#>!&&7'""")'&!'1.**.)!!##!!!""'"##"!-!)!!!!!"*'3!%"!#!"#'%%!!%!*#&
 counter f.?dddaX7;3!"cu
 counterpoint o#
 countif iz!
@@ -5978,7 +5983,7 @@ interlock mI
 intermediat edewE
 internal dZMcu2aEf@c<cX!"
 international o*
-internet cXP!c*#!N%!",-LcZgIcO
+internet cX6;!c*#!N%!",-LcZgIcO
 interpolat m<
 interrupt dQcn!
 interruption f7jj
@@ -6457,7 +6462,7 @@ microsoft UWe-cUdW/^d!Dd"!96
 microtask fM
 microvm g-
 mid Rc+g0d[c+dQFc(
-middl 6>0c>C%/9'c"cR"c5c;>&'@5cD2T]VZ
+middl 6>0c,3C%/9'c"cR"c5c;>&'@5cD2T]VZ
 midnight fRd=&Qda
 midpoint n}
 mig mD
@@ -6745,7 +6750,7 @@ omb m2
 omnibus nn"
 on24 o1
 onboard lCc*c3
-once 8#;&7@#0*##!3".!@)')5Hd"#%#*,'*+(*,"(!))"#%1"2!'(",6##!&%"!4%3%*"-&%%(-*%#9-"'&+!&#!4"!8.!+&&#4/0!*#%"&;N6>3#
+once 8#;&7@#0("##!3".!@)')5Hd"#%#*,'*+(*,"(!))"#%1"2!'(",6##!&%"!4%3%*"-&%%(-*%#9-"'&+!&#!4"!8.!+&&#4/0!*#%"&;N6>3#
 one #cGM"c<8"c8c%M3*"E1KYS&/1?&,-(#'A>)[%(!!!)Y%<<7"c!
 onelak ip
 ongo nB
@@ -8101,7 +8106,7 @@ subcontractor l{-!!a
 subdag iT
 subject l]
 submission cX8lE
-submit cm"!'kNc0:
+submit ck""!'kNc0:
 subnet dZ5J&"!!#'#9?cA5/D""#4R
 subprocessor nT
 subquery hI""'
@@ -8635,7 +8640,7 @@ verdict jb#
 verifi f|f'ekO
 verificat n}*
 verify cOWcwd,gs+c5c-
-version c91G#*6('2!%#!'"P#=%V<?!#"%S&)'*!"&("(&!&!#";1#,#'/!.)%"#!(-2?74!"&"!!)+")()*%*#%6+&!1(%'&%!!"""&cMM(++E#,
+version c91A'#*6('2!%#!'"P#=%V<?!#"%S&)'*!"&("(&!&!#";1#,#'/!.)%"#!(-2?74!"&"!!)+")()*%*#%6+&!1(%'&%!!"""&cMM(++E#,
 versus c8hXgM4
 vet lkc;c>D(
 vex fp

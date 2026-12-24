@@ -38,7 +38,7 @@ window.PICKS = {
   "hire-offer": {"q":"hro-15 hro-16 hro-17 hro-18 hro-19","ex":"","term":"sign-on-clawback vesting-cliff strike-price","files":"interview/hire-sources interview/hire-topics-1 interview/hire-topics-2"},
   "hire-checks": {"q":"hro-21 hro-22 hro-23 hro-24 hro-25 hro-26 hro-27 hro-31 hro-34 hro-35","ex":"","term":"form-i-9 e-verify contingent-offer exploding-offer adverse-action","files":"interview/hire-sources interview/hire-topics-1 interview/hire-topics-2 interview/hire-topics-8"},
   "hire-mandarin": {"q":"","ex":"","term":"","files":"interview/hire-sources interview/hire-topics-1 interview/hire-topics-3"},
-  "oa-start": {"q":"oat-30 oat-36 oat-42","ex":"","term":"online-assessment retake-cooldown accommodation-request second-camera","files":"interview/oa-sources interview/oa-topics-1"},
+  "oa-start": {"q":"oat-30 oat-36 oat-42","ex":"","term":"online-assessment retake-cooldown accommodation-request second-camera","files":"interview/oa-sources interview/oa-topics-1 interview/oa-topics-4"},
   "oa-code": {"q":"oat-11 oat-12 oat-13 oat-14 oat-15 oat-16 oat-17 oat-43","ex":"","term":"suspicion-score hidden-test-case partial-credit","files":"interview/oa-sources interview/oa-topics-1 interview/oa-topics-4"},
   "oa-code-other": {"q":"oat-18 oat-19 oat-20","ex":"","term":"","files":"interview/oa-sources interview/oa-topics-1"},
   "oa-speed": {"q":"oat-01 oat-02 oat-03 oat-04 oat-05 oat-06 oat-07 oat-08 oat-09 oat-10 oat-39 oat-40","ex":"","term":"percentile-score norm-group adaptive-test cognitive-aptitude-test","files":"interview/oa-sources interview/oa-topics-1 interview/oa-topics-2"},

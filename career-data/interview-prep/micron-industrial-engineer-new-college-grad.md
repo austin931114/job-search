@@ -29,7 +29,7 @@ Typical: an online assessment, then 2 interviews (managers, then a director, in 
 | 1 | Recruiter screen | Phone or video; length not reported | Recruiter | Eligibility, on-site work, shifts and on-call | [2] employer page; [18] [21] candidate reports |
 | 2 | Online assessment | Online. Platform not confirmed: HackerRank for 60 to 90 minutes per a prep site; SHL per a test-prep vendor | None | Reasoning plus IE problems (one report); engineering basics (a process engineer) | [15] [20] candidate reports; [11] [12] third-party |
 | 3 | Manager round | 30 minutes or more; video or in person | Hiring manager or managers | Introduction, projects, lean, analytical skill | [14] [15] [17] candidate reports |
-| 4 | Technical panel or director round | Panel of team members, or a director | IE engineers, a director | Technical depth, fit with the pace of a fab | [15] [17] [19] candidate reports |
+| 4 | Technical panel or director round | Panel of team members, or a director. Some reviews name a presentation, so ask if you need slides | IE engineers, a director | Technical depth, fit with the pace of a fab | [15] [17] [19] candidate reports |
 | 5 | Take-home | Not reported | | | none |
 
 ## What each round tests, and how to prepare (More important)
@@ -57,6 +57,7 @@ Typical: an online assessment, then 2 interviews (managers, then a director, in 
 
 ### Technical panel or director round (More important)
 - Reported: what lean manufacturing is and how it differs from the theory of constraints (manufacturing engineer; as of 2025; [16]) [candidate reports only, 1 of 14]. At other fabs: draw how cycle time grows with WIP, and SPC alarms, yield drops and defect excursions (dates not shown; [22]) [candidate reports only, 2 of 14, other fabs].
+- A presentation is 15% of the steps that 13 interviews for industrial engineers at Micron name (as of 2026-12-24; [15]) [candidate reports only]. No report says what it was about. Ask the recruiter if you need slides, and practice a talk about your own work with [Presenting your own work](../../site/learn.html?topic=project&q=se%23present).
 - A Manassas engineer was asked about working shifts and the pace of a cleanroom (date not shown; [18]); a 2016 Manassas loop for an Operations Improvement Engineer ran four phone rounds, then a lead engineer, a panel of five senior managers and the manager ([19]) [candidate reports only, 2 of 14; the 2016 report may be dated].
 - Likely questions [inferred from JD]:
   - A step needs a set output, and each tool has a set uptime and rate: how many tools does it need?
@@ -146,7 +147,7 @@ Missing from the site:
 12. JobTestPrep, "Micron Technology preparation", https://www.jobtestprep.co.uk/micron-technology-inc-preparation, date not shown, read 2026-12-23. news and other (test-prep vendor)
 13. The Register, Micron ends the Crucial consumer business, https://www.theregister.com/2025/12/03/micron_cuts_crucial/, 2025-12-03, read 2026-12-23 as a search summary. news
 14. Glassdoor, Micron interview, Industrial Engineer, https://www.glassdoor.ca/Interview/Micron-Technology-Interview-E1648-RVW98613660.htm, 2025, read 2026-12-23 as a search summary. candidate report
-15. Glassdoor, "Micron Technology Industrial Engineer interview questions" (three reports: test then manager and director rounds; a Boise test; a 2015 HR screen), https://static.glassdoor.sg/Interview/Micron-Technology-Industrial-Engineer-Interview-Questions-EI_IE1648.0,17_KO18,37.htm, dates not shown except 2015, read 2026-12-23 as search summaries. candidate report
+15. Glassdoor, "Micron Technology Industrial Engineer interview questions" (three reports: test then manager and director rounds; a Boise test; a 2015 HR screen), https://static.glassdoor.sg/Interview/Micron-Technology-Industrial-Engineer-Interview-Questions-EI_IE1648.0,17_KO18,37.htm, dates not shown except 2015, read 2026-12-23 as search summaries, and its figures for the steps of 13 interviews on 2026-12-24. candidate report
 16. Glassdoor, Micron manufacturing engineer interview (lean and theory of constraints), page not identified (found through a Glassdoor search), 2025, read 2026-12-23 as a search summary. candidate report
 17. Glassdoor, Micron interview, Planning Engineer, Manassas, https://www.glassdoor.co.uk/Interview/Micron-Technology-Interview-E1648-RVW96775514.htm, 2025-04-18, read 2026-12-23 as a search summary. candidate report
 18. Glassdoor, Micron interview, Engineer, Manassas (offer accepted), https://www.glassdoor.co.uk/Interview/Micron-Technology-Interview-E1648-RVW95416693.htm, date not shown, read 2026-12-23 as a search summary. candidate report

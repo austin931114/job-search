@@ -786,19 +786,22 @@ window.PATHS = {
       also: ['Industrial Engineer', 'Manufacturing Engineer', 'Continuous Improvement Engineer'],
       about: 'You find what limits a production line, such as a busy tool or a long queue, and change the line so that more good parts come out.',
       near: 'logistics procure dc-capacity pm bizops', work: 'the process problems',
-      sure: 'From one fab scheduling posting at Micron and a few candidate reports, most of them at chip makers: capacity planning and bottlenecks in 2 reports, lean and process improvement in 3, SPC in 1, and an online assessment at Micron in 2 (all weak). Micron\'s page for students and new graduates names behavioral questions and, depending on the role, technical assessments. (Supply family check, 2026-12-23)',
+      sure: 'From one fab scheduling posting at Micron and a few candidate reports, most of them at chip makers: capacity planning and bottlenecks in 2 reports, lean and process improvement in 3, SPC in 1, and an online assessment at Micron in 2 (all weak). Micron\'s page for students and new graduates names behavioral questions and, depending on the role, technical assessments. (Supply family check, 2026-12-23) A talk about your own work: a presentation is 15% of the steps that 13 interviews for industrial engineers at Micron name, and 14% at Intel in 468 for process engineers. An industrial engineer at Intel (Phoenix, September 2025) names none. (Glassdoor, seen as search summaries. Research note 67)',
       rounds: [
         { id: 'recruiter', kind: 'recruiter', more: ['recruiter', 'why', 'rounds-dc'] },
         { id: 'test', name: 'Online assessment', short: 'Online test',
           what: 'Two candidate reports at Micron name an online assessment: for an industrial engineer, on analytical skills, lean principles and process improvement; for other engineers, on core engineering fundamentals. Ask the recruiter what it covers.',
           more: ['tests', 'ie'], less: ['excel', 'sql'] },
         { id: 'tech', name: 'Technical interviews', short: 'Technical',
-          what: 'Expect how you would find a bottleneck, plan capacity, check your data and improve a process, often as what-would-you-do questions. A fab scheduling posting names throughput, cycle time, equipment utilization, dispatching and queue time, and asks for SQL.',
+          what: 'Expect how you would find a bottleneck, plan capacity, check your data and improve a process, often as what-would-you-do questions. A fab scheduling posting names throughput, cycle time, utilization, dispatching, queue time and SQL. Chip makers may want slides on your own work.',
           more: [
             ['ie', 'In "Semiconductor fab basics", read these parts first: Tool qualification and single-path operations, Cycle time and x-factor, Effect of a second qualified tool, and Equipment states (SEMI E10). The posting names cycle time, equipment utilization and dispatching.'],
             'sql'
           ], less: ['excel', ['pm-budget', 'Only its part on utilization and waiting.'], ['sc-case', 'If the panel gives a warehouse or capacity case.']],
           skip: ['dc-power'] },
+        { id: 'project', name: 'A talk about your own work', short: 'Own work', time: '15 minutes to an hour, with questions after it',
+          what: 'Some chip makers ask engineers for slides about their own work. Most reports are from process engineers, but industrial and manufacturing engineers at Micron name one too. Ask if there is one, how long it is, and who listens. Study the topic "Walk me through your project".',
+          more: ['project'] },
         { id: 'manager', kind: 'manager', less: [['ind-dc', 'For a chip maker: memory demand and prices in 2026.']] },
         { id: 'final', kind: 'final' }
       ] },

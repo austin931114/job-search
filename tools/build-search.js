@@ -179,6 +179,11 @@ situational judgment, situational judgement, situational judgment test, sjt, mos
 ai literacy, ai literacy test, ai skills test = oa#aiskills oa-self
 chakra, ai coding interview, ai interviewer task = oa#aitask oa#aiint oa-video oa-code
 loom, loom video, demo video, video walkthrough, record a video = oa#thvideo takehome
+lost connection during the test, connection lost during the test, wifi drops during the test, disconnected during the test = oa#station oa#hackerrank
+which submission counts, best submission, last submission, resubmit, submit twice = oa#pace oa#codesignal oa#hackerrank
+hidden text, hidden message, white text, message for ai agents = oa#airules oa-ai
+project presentation, technical presentation, present your work, present your own work, slides about your work = se#present project
+data center tour, tour of the data center, data center visit, visit the data center = dct-hire rounds-dc
 in person interview, interview in person, onsite interview, on site interview, office interview, whiteboard interview, what to wear, dress code, what to bring, travel expenses = hire#inperson interview-day
 id check, photo id, show my id, show your id, identity check, identity verification, camera on, blurred background, wave your hand = hire#idcheck interview-day
 ai session, session log, ai transcript, prompt log, show your setup, ai fluency = coding#aisession code-ai

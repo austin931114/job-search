@@ -56,7 +56,7 @@ window.PLANS = {
     'pm': { recruiter: 'recruiter', test: '', tech: 'skills tech write', final: 'final skills tech write' },
     'procure': { recruiter: 'recruiter', test: 'test', tech: 'tech', final: 'final tech' },
     'logistics': { recruiter: 'recruiter', test: 'test', tech: 'tech', final: 'final tech' },
-    'ie': { recruiter: 'recruiter', test: 'test', tech: 'tech', final: 'final manager tech' },
+    'ie': { recruiter: 'recruiter', test: 'test', tech: 'tech', final: 'final project manager tech' },
     'dc-capacity': { recruiter: 'recruiter', test: '', tech: 'tech case', final: 'final tech case' },
     'calls': { recruiter: 'recruiter agency after', test: '', tech: 'manager', final: 'manager offer checks after', left: 'mandarin' }
   },
