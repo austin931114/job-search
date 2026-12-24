@@ -1,0 +1,392 @@
+# Main checks: new and changed texts, facts that change, charts, quiz and tasks (2026-12-24)
+
+369 facts: 351 right, 10 partly right, 3 wrong, 1 out of date, 4 not confirmed. The errors are explained in `research/63-check-support-cloud.md`. The texts were read at commit `1059107c`, and what was added later that day at `f31af2b5`.
+
+Each line: item, fact, verdict, source, note.
+
+## Networking (90)
+
+- network#natgw breaks[5] | NAT gateway does not pass on fragments (any protocol) | partly right | https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-comparison.html | UDP fragments are forwarded; only TCP and ICMP fragments are dropped
+- network#natgw breaks[5] | ping -s 10000 fails behind a NAT gateway | right | https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-troubleshooting.html
+- network#nsc-40 | aws directconnect list-virtual-interface-routes exists | right | https://docs.aws.amazon.com/cli/latest/reference/directconnect/
+- network#sgnacl deep[0] | a security group can have MaxRules | right | https://docs.aws.amazon.com/vpc/latest/userguide/security-group-rules.html
+- network#sgnacl deep[0] | 300 rules for each network interface by default, up to 1,000 | right | https://docs.aws.amazon.com/vpc/latest/userguide/amazon-vpc-limits.html
+- network#sgnacl deep[0] | 60 rules for each security group by default | right | https://docs.aws.amazon.com/vpc/latest/userguide/security-group-rules.html
+- web#news next[3], xnet-08 | Route 53 has private endpoint health checks that run from a source in the VPC | right | https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/health-checks-types.html
+- network#numbers deep[0] | Cloudflare waits 125 seconds, then 524 | right | https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-524/
+- network#numbers deep[0] | Cloudflare takes uploads up to 100 MB on Free and Pro | right | https://developers.cloudflare.com/workers/platform/limits/
+- network#numbers deep[0] | nginx proxy_read_timeout 60 s between two reads | right | https://nginx.org/en/docs/http/ngx_http_proxy_module.html
+- network#numbers deep[0] | nginx client_max_body_size 1m by default | right | https://nginx.org/en/docs/http/ngx_http_core_module.html
+- network#numbers rows[0] | Nitro v6 instances forget an idle connection after 350 s by default | right | https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-connection-tracking.html
+- network#numbers rows[0] | NLB idle timeout 350 s by default | right | https://docs.aws.amazon.com/elasticloadbalancing/latest/network/network-load-balancers.html
+- network#elb | NLB TCP idle timeout can be 60 to 6,000 s | right | https://docs.aws.amazon.com/elasticloadbalancing/latest/network/network-load-balancers.html
+- network#natgw next[4] | regional NAT gateway needs no public subnet, has its own route table with a route to the internet gateway | right | https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateways-regional.html
+- network#natgw next[4] | regional NAT gateway cannot do private NAT; up to 60 minutes to expand to a new zone | right | https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateways-regional.html
+- network#mtu deep[0] | Site-to-Site VPN has no path MTU discovery | right | https://docs.aws.amazon.com/vpn/latest/s2svpn/vpn-limits.html
+- network#mtu deep[1] | VPN MTU 1446 and MSS 1406 at best, down to 1406 and 1366 | right | https://docs.aws.amazon.com/vpn/latest/s2svpn/cgw-best-practice.html
+- network#mtu deep[2] | AWS recommends fragmenting before encryption and clearing DF on the office device | right | https://docs.aws.amazon.com/vpn/latest/s2svpn/cgw-best-practice.html
+- network#mtu more[0] | 9001 in a VPC, 8500 over transit gateway or inter-Region peering, 1500 through an internet gateway | right | https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/network_mtu.html
+- network#numbers rows[8] | 1,024 packets a second to the VPC resolver for each interface | right | https://docs.aws.amazon.com/vpc/latest/userguide/AmazonDNS-concepts.html
+- network#5xx deep[4] | ALB 502 when response headers are over 32 KB | right | https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-troubleshooting.html
+- network#5xx deep[4] | ALB 502 when a Lambda target's reply is over 1 MB | right | https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-troubleshooting.html
+- network#5xx deep[5] | 460: the client closed the connection before the idle timeout | right | https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-troubleshooting.html
+- network#5xx breaks[1] | 503: no registered targets, or all unused | right | https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-troubleshooting.html
+- network#5xx breaks[2] | 504 when no connection within 10 s or no answer within the idle timeout | right | https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-troubleshooting.html
+- network#5xx next[4] | deregistration delay is 300 s by default | right | https://docs.aws.amazon.com/elasticloadbalancing/latest/application/edit-target-group-attributes.html
+- network#5xx checks[1] | ALB access logs are off by default and can go to S3 or CloudWatch Logs | right | https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-access-logs.html
+- network#res next[3] | resolver endpoint: as few as 1,500 queries a second for each IP address with connection tracking | right | https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/DNSLimitations.html
+- network#ra next[4] | Network Access Analyzer returns a representative set of findings | right | https://docs.aws.amazon.com/vpc/latest/network-access-analyzer/how-network-access-analyzer-works.html
+- network#ra | Reachability Analyzer sends no packets and works on IPv4 | right | https://docs.aws.amazon.com/vpc/latest/reachability/how-reachability-analyzer-works.html
+- chg-tls | ACM public certificates are valid for 198 days | right | https://docs.aws.amazon.com/acm/latest/userguide/acm-certificate-characteristics.html
+- chg-tls | ACM starts to renew 45 days before the end | right | https://docs.aws.amazon.com/acm/latest/userguide/troubleshooting-renewal.html
+- network#gwe next[3] | the root user can read, replace and delete a locking bucket policy | right | https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketPolicy.html
+- network#tcprate breaks[3] | one flow gets up to 5 Gbps outside a cluster placement group, more with ENA Express | right | https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-network-bandwidth.html
+- network#dns next[3] | more than 2,000 root server sites | right | https://root-servers.org/ | 2,060 on 2026-12-24
+- network#dns deep[0] | KSK-2024 has key tag 38696 and signs since October 11, 2026 | right | https://www.iana.org/dnssec/files | also seen live with dig +dnssec DNSKEY .
+- network#ttl deep[5] | Route 53 default SOA: a missing name is kept up to 900 s | right | https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/SOA-NSrecords.html
+- network#ttl next[3] | negative answer kept for the smaller of the SOA TTL and its minimum field | right | https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/SOA-NSrecords.html
+- network#5xx deep[5] | ALB idle timeout 1 to 4,000 s, 60 by default | right | https://docs.aws.amazon.com/elasticloadbalancing/latest/application/edit-load-balancer-attributes.html
+- term health-check | a new target needs one passed health check | right | https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-health-checks.html
+- network#5xx breaks[1] | an ALB sends to all targets when all are unhealthy (fails open) | right | https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-health-checks.html
+- xnet-09 | 25 and 6.25 percent without cross-zone; off by default on an NLB | right | https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html
+- xnet-05 | an ALB does not check the certificate of its targets | right | https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-target-groups.html
+- network#natgw next[4] | regional NAT gateway is billed by the hour for each zone | right | https://aws.amazon.com/vpc/pricing/
+- network#tcprate breaks[1] | CUBIC keeps 0.7 of the window after a loss | right | https://www.rfc-editor.org/rfc/rfc9438.txt
+- network#ospf more[1] | OSPF is IP protocol 89 | right | https://www.rfc-editor.org/rfc/rfc2328.txt
+- network#http deep[3] | Cloudflare keeps a 404 for 3 minutes by default | right | https://developers.cloudflare.com/cache/how-to/configure-cache-status-code/
+- network#proxy deep[5] | Cloudflare does not cache HTML and JSON by default | right | https://developers.cloudflare.com/cache/concepts/default-cache-behavior/
+- network#openssl checks[4] | LibreSSL on a Mac has no -verify_hostname, OpenSSL has it | right | run on this Mac (LibreSSL 3.3.6) and in Ubuntu 26.04 (OpenSSL 3.5.5)
+- term sni | LibreSSL on a Mac has no -noservername | right | run on this Mac
+- network#sgnacl deep[0] | MaxRules exists since December 18, 2026 | right | https://docs.aws.amazon.com/vpc/latest/userguide/WhatsNew.html | the announcement is dated December 21
+- network#natgw next[4] | regional NAT gateway since November 2025 | right | https://docs.aws.amazon.com/vpc/latest/userguide/WhatsNew.html
+- network#ttl next[3] | 2,400 seconds are 40 minutes | right | arithmetic
+- term elastic-ip | 0.005 dollars an hour is about 3.65 a month | right | arithmetic
+- network#tcprate breaks[0] | 1 MB window at 100 ms is about 10 MB a second | right | arithmetic
+- web#news rows[17] | transit gateway 1:1 NAT for networks with the same range, October 2026 | right | https://aws.amazon.com/about-aws/whats-new/2026/10/aws-transit-gateway-cloud-wan-1-1-nat/
+- web#news rows[19] | Direct Connect: 100 routes by default, up to 1,000 | right | https://docs.aws.amazon.com/directconnect/latest/UserGuide/limits.html | the month was not checked
+- web#news rows[20] | Client VPN can be linked to a transit gateway | right | https://docs.aws.amazon.com/vpn/latest/clientvpn-admin/what-is.html | the month was not checked
+- network#dns deep[0] | old root key KSK-2017: revoked January 11, 2027, removed March 22, 2027 | right | https://www.iana.org/dnssec/files
+- health-check | health check defaults 30 seconds, 5 seconds, 5 good, 2 bad | right | https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-health-checks.html
+- network#route next[3] | the local route wins over a learned route that is more specific | right | https://docs.aws.amazon.com/vpn/latest/s2svpn/vpn-route-priority.html
+- network#route deep[6] | a route for a whole subnet range can go to a gateway or network interface; the local target can be replaced | right | https://docs.aws.amazon.com/vpc/latest/userguide/subnet-route-tables.html
+- network#nsc-7 proof | flow logs give BPA as reject-reason | right | https://docs.aws.amazon.com/vpc/latest/userguide/flow-log-records.html
+- network#natgw deep[6], elastic-ip | each public IPv4 address costs 0.005 dollars per hour, in use or idle | right | https://aws.amazon.com/vpc/pricing/
+- elastic-ip more | 5 Elastic IP addresses per Region by default | right | https://docs.aws.amazon.com/vpc/latest/userguide/amazon-vpc-limits.html
+- network#sgnacl deep[0] | 20 rules in each direction, 40 at most | right | https://docs.aws.amazon.com/vpc/latest/userguide/amazon-vpc-limits.html
+- network#sgnacl deep[0] | up to 16 security groups per interface | right | https://docs.aws.amazon.com/vpc/latest/userguide/amazon-vpc-limits.html
+- network#ra next[4] | Network Access Analyzer looks only at IPv4 | right | https://docs.aws.amazon.com/vpc/latest/network-access-analyzer/how-network-access-analyzer-works.html
+- network#proxy deep[4] | Cloudflare 520, 523 and 526 | right | https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/
+- chg-tls blocks[5].ul[0] | certificates 200 days from March 2026, 100 from 2027, 47 from 2029 | right | https://cabforum.org/2025/04/11/ballot-sc081v3-introduce-schedule-of-reducing-validity-and-data-reuse-periods/
+- network#tls deep[0] | curl ends with 60 for a certificate it cannot trust | right | https://curl.se/docs/manpage.html
+- network#close deep[0] | TIME-WAIT 60 seconds on Linux, 4 minutes in the standard | right | https://datatracker.ietf.org/doc/html/rfc9293 | two times the segment lifetime of 2 minutes; Linux sets 60 seconds in the kernel
+- network#ospf more[1] | hello and dead times of 10 and 40 seconds, must be the same | right | https://docs.frrouting.org/en/latest/ospfd.html
+- network#ospf more[2] | FRR: 100 Mbit/s is the reference for the cost | right | https://docs.frrouting.org/en/latest/ospfd.html
+- ginf-proxy-s1 | Spreedly legacy iFrame deprecated on October 31, 2026, end of life December 31, 2028 | right | https://developer.spreedly.com/docs/iframe-payment-form
+- chg-tls blocks[2].ul[1]; web#news next[1]; network#nsc-15 steps[4] | ACM stops issuing email-validated certificates on March 31, 2027 and renewing them on September 30, 2027 | right | https://aws.amazon.com/blogs/security/aws-certificate-manager-will-discontinue-email-validation-to-prove-domain-validation-for-certificates/
+- network#sgnacl deep[0] | limits of security group rules | right | https://aws.amazon.com/about-aws/whats-new/2026/12/custom-rule-limits/ | since December 21, 2026 the limit can also be set for a single security group
+- network#iperf next[1].a | ENA Express gives 25 Gbps only in the same zone | wrong | https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ena-express.html | same Region, also between zones; not in a few Regions
+- network#nsc-49 proof | keep-alive limits: 75 seconds for nginx, 350 for a NAT gateway | right | https://nginx.org/en/docs/http/ngx_http_core_module.html | and nat-gateway-troubleshooting.html
+- support#s-keepalive cause | Google's load balancer keeps unused connections to the servers for 600 seconds | right | https://docs.cloud.google.com/load-balancing/docs/https/troubleshooting-ext-https-lbs
+- xnet-01 e | TCP uses the smaller of the receiver's window and the congestion window | right | https://www.rfc-editor.org/rfc/rfc5681.txt
+- network#records next[3] | resolvers may keep the name servers of a domain for up to 2 days | right | dig NS example.com @a.gtld-servers.net: 172800 seconds | run on 2026-12-24
+- network#nsc-21 tell | a TTL of 60 seconds for a failover record | right | https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/best-practices-dns.html | recommended range 60 to 172,800 seconds
+- xnet-07 e | geolocation routing needs a default record for places that Route 53 can't tell | right | https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-geo.html
+- network#eip deep[6] | each public IPv4 address costs 0.005 dollars per hour, in use or idle | right | https://aws.amazon.com/vpc/pricing/
+- network#nsc-33 cause | a NAT gateway drops a connection after 350 quiet seconds | right | https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-troubleshooting.html
+- network#ife breaks[4] | enableDnsHostnames is off by default in a VPC that you create, and private DNS needs it | right | https://docs.aws.amazon.com/vpc/latest/userguide/AmazonDNS-concepts.html
+- network#tgw checks[2], next[4] | search-transit-gateway-routes has the filters route-search.exact-match and state=blackhole | right | https://docs.aws.amazon.com/cli/latest/reference/ec2/search-transit-gateway-routes.html
+- network#nsc-44 proof | Client VPN sends all traffic through the tunnel unless split tunnel is on | right | https://docs.aws.amazon.com/vpn/latest/clientvpn-admin/split-tunnel-vpn.html
+
+## Linux (59)
+
+- linux#distros next[3] | systemd 260 (March 2026) removed System V service scripts | right | https://raw.githubusercontent.com/systemd/systemd/main/NEWS
+- linux#distros next[3] | Ubuntu 26.04 is the last release that runs them | right | https://documentation.ubuntu.com/release-notes/26.04/changes-since-previous-interim/
+- linux#distros deep[1] | systemd 258 (September 2025) removed cgroup v1 | right | https://raw.githubusercontent.com/systemd/systemd/main/NEWS
+- linux#distros deep[2] | Debian 13 keeps /tmp in memory and cleans /tmp after 10 and /var/tmp after 30 days on new installs | right | https://www.debian.org/releases/trixie/release-notes/issues.en.html
+- linux#distros deep[3] | Ubuntu 26.04 has APT 3 without apt-key | right | run in Ubuntu 26.04.1 (apt 3.2.1)
+- linux#distros deep[0] | Amazon Linux 2023 has systemd 252 | right | run in Amazon Linux 2023.12
+- linux#distros deep[0] | Amazon Linux 2023 is supported until June 2029 | right | https://docs.aws.amazon.com/linux/al2023/release-notes/support-information.html
+- linux#sc-dnf | AL2023 is locked to one repository version; check-release-update and upgrade --releasever move it | right | https://docs.aws.amazon.com/linux/al2023/ug/deterministic-upgrades.html
+- linux#reboots, linux#sc-restarted steps[2] | last -x shows reboots on every Linux | partly right | https://www.debian.org/releases/trixie/release-notes/issues.en.html | Debian 13 and Ubuntu 26.04 come without last; journalctl --list-boots works on all
+- linux#reboots next[0] | Windows events 1074, 41, 6008 and 1001 | right | https://learn.microsoft.com/en-us/troubleshoot/windows-server/performance/troubleshoot-unexpected-reboots-system-event-logs
+- linux#reboots next[1] | AWS schedules reboots and retirements and tells you by email | right | https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/monitoring-instances-status-check_sched.html
+- devops#iis rows[1] | queue limit 1,000, then 503 | right | https://learn.microsoft.com/en-us/iis/configuration/system.applicationhost/applicationpools/add/
+- devops#iis more[1] | five crashes in five minutes stop the pool | right | https://learn.microsoft.com/en-us/iis/configuration/system.applicationhost/applicationpools/add/failure
+- devops#iis more[3] | ASP.NET Core runs in the worker process by default since 3.0 | right | https://learn.microsoft.com/en-us/aspnet/core/host-and-deploy/iis/in-process-hosting
+- devops#iis more[0] | the pool identity is IIS AppPool\name | right | https://learn.microsoft.com/en-us/iis/manage/configuring-security/application-pool-identities
+- linux#cachefiles rows | Chrome cache folders on Linux, Mac and Windows | right | https://chromium.googlesource.com/chromium/src/+/HEAD/docs/user_data_dir.md
+- linux#ways | EC2 Instance Connect key works for 60 seconds | right | https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/connect-linux-inst-eic.html
+- linux#ways | serial console: off for the account by default, Linux user with a password | right | https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configure-access-to-serial-console.html
+- sup-ch-ec2 | simplified automatic recovery is on by default; memory and uptime are lost | right | https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-recover.html
+- linux#sc-ssm | log text "unable to acquire credentials" and "send request failed" | right | https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager-troubleshooting.html
+- sup-dep-ssm blocks[2] | agents before 3.3.40.0 also need ec2messages | right | https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager-troubleshooting.html
+- linux#distros deep[2] | Ubuntu 26.04 keeps /tmp in memory by default | right | https://documentation.ubuntu.com/release-notes/26.04/summary-for-lts-users/ | tmp.mount is enabled in the package, seen in 26.04.1
+- xlin-05 | usermod -G without -a replaces the other groups | right | run in Ubuntu 26.04
+- linux#paging cmds[1] | ps -o pid,min_flt,maj_flt,cmd works | right | run in Ubuntu 26.04
+- linux#env breaks[2] | sudo starts with a cleaned environment | right | run in Ubuntu 26.04
+- xlin-07 | 2>&1 before > leaves the errors at the old place | right | run in Ubuntu 26.04
+- xlin-03 | a hard link still opens the data after rm, a symbolic link does not | right | run in Ubuntu 26.04
+- xlin-04 | setgid on a folder hands its group to new files | right | run in Ubuntu 26.04
+- xlin-08 | your own shell opens the file for >> | right | run in Ubuntu 26.04
+- scr-30 | flock -n gives up at once with exit code 1 | right | run in Ubuntu 26.04
+- sup-ch-ec2 blocks[2].ul[3] | CloudTrail keeps 90 days of management events | right | https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events.html
+- lin-61 | the system waits 5 seconds for a DNS server by default | right | https://man7.org/linux/man-pages/man5/resolv.conf.5.html
+- linux#env next[1] | values from EnvironmentFile= win over Environment= | right | https://man7.org/linux/man-pages/man5/systemd.exec.5.html
+- linux#reboots breaks[0] | kernel.panic: reboot some seconds after a panic | right | https://docs.kernel.org/admin-guide/sysctl/kernel.html
+- linux#reboots breaks[1] | the OOM killer stops one process; only vm.panic_on_oom turns it into a panic | right | https://docs.kernel.org/admin-guide/sysctl/vm.html | both settings are 0 in Amazon Linux 2023 and Ubuntu 26.04
+- sup-ch-ec2 blocks[2].ul[1] | console output is buffered; --latest works on Nitro instances | right | https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/troubleshoot-unreachable-instance.html
+- linux#distros deep[2] | Debian 13 keeps /tmp in memory and cleans /tmp after 10 and /var/tmp after 30 days | right | https://www.debian.org/releases/trixie/release-notes/issues.en.html
+- linux#distros next[3] | systemd 260 removed SysV scripts, Ubuntu 26.04 is the last release with them | right | https://documentation.ubuntu.com/release-notes/26.04/summary-for-lts-users/
+- devops#iis table.rows[1] | IIS request queue: 1,000 by default | right | https://learn.microsoft.com/en-us/iis/configuration/system.applicationhost/applicationpools/add/
+- devops#iis more[1] | five crashes in five minutes stop the pool, then 503 | right | https://learn.microsoft.com/en-us/iis/configuration/system.applicationhost/applicationpools/add/failure
+- devops#iis more[3] | ASP.NET Core runs inside the IIS worker by default since 3.0 | right | https://learn.microsoft.com/en-us/aspnet/core/host-and-deploy/iis/in-process-hosting
+- devops#iis next[0] | a worker process ends after a time without requests | right | https://learn.microsoft.com/en-us/iis/configuration/system.applicationhost/applicationpools/add/processmodel
+- linux#cachefiles table | Chrome cache folders on Linux, macOS and Windows | right | https://chromium.googlesource.com/chromium/src/+/main/docs/user_data_dir.md
+- sup-ch-ec2 html (text after commit 1059107c) | AWSSupport-TroubleshootRDP: an instance without Systems Manager needs Action=FixAll and AllowOffline=true; the runbook stops it and makes an image first | right | https://docs.aws.amazon.com/systems-manager-automation-runbooks/latest/userguide/automation-awssupport-troubleshootrdp.html
+- linux#kernel deep[1] | the system call number goes in eax on x86-64 | partly right | https://man7.org/linux/man-pages/man2/syscall.2.html | the man page names rax; eax is its lower half
+- linux#pubkey breaks[4], ssh more | OpenSSH 10.0 uses a post-quantum key exchange by default | partly right | https://www.openssh.com/pq.html | reported by A, confirmed: default since 9.0
+- linux#sim-502 steps[9], linux#sc-service fix | after the start limit the service needs reset-failed first | wrong | https://man7.org/linux/man-pages/man5/systemd.unit.5.html | reported by A, confirmed in systemd.unit.xml: may be started by hand after the interval
+- gp3 ex | after a change from gp2 to gp3 a 2 TiB volume starts at 3,000 IOPS, the customer must provision 6,144 | not confirmed | https://docs.aws.amazon.com/ebs/latest/userguide/ebs-modify-volume.html | AWS pages disagree: the EBS guide (ebs-modify-volume.html) says that AWS keeps the gp2 performance or gives the gp3 baseline, whichever is higher; the API reference (API_ModifyVolume.html) and the CLI page say that the default is 3,000 when the type changes
+- linux#selinux breaks[2], linux#distros breaks[3] | Amazon Linux 2027 is a public preview since September 3, 2026, SELinux enforcing | right | https://aws.amazon.com/about-aws/whats-new/2026/09/announcing-amazon-linux-2027/ | the announcement is dated Sep 3, 2026
+- ginf-patch blocks[18] | macOS 27 removed the old MDM update commands | right | https://support.apple.com/en-us/148830 | not looked up by A
+- chg-it-desk | Microsoft 365 with Teams since July 1, 2026: E3 $39, E5 $60, Business Standard $14 | right | https://www.microsoft.com/en-us/licensing/news/2026-m365-packaging-pricing-updates
+- linux#load next[3].a | nice -n 19 lets other work get the CPU first | partly right | https://man7.org/linux/man-pages/man7/sched.7.html | only inside one session or service; between two services nice may change nothing, CPUWeight= decides; quiz os-18 and the word Process scheduler say it
+- ginf-patch blocks[18] | macOS 27 no longer accepts the old MDM software update commands | right | https://support.apple.com/en-us/148830 | read again: Legacy software update management no longer functions in all 27.0 operating systems
+- sup-ch-ec2 html (new 2026-12-24) | AWSSupport-TroubleshootRDP only reads and reports by default | right | https://docs.aws.amazon.com/systems-manager-automation-runbooks/latest/userguide/automation-awssupport-troubleshootrdp.html
+- sup-ch-ec2 html (new 2026-12-24) | on an instance without Systems Manager it needs FixAll and AllowOffline=true, stops the instance and makes an image first | right | https://docs.aws.amazon.com/systems-manager-automation-runbooks/latest/userguide/automation-awssupport-troubleshootrdp.html
+- sup-ch-ec2 html (new 2026-12-24) | FixAll restores the RDP defaults and turns off Windows Firewall | right | https://docs.aws.amazon.com/systems-manager-automation-runbooks/latest/userguide/automation-awssupport-troubleshootrdp.html
+- sup-ch-ec2 html | AWS recommends turning off Windows Firewall and using security group rules | right | https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/troubleshoot-connect-windows-instance.html
+- linux#sc-netslow cause, linux#sim-dns, support#s-live-slow | a dead first DNS server costs 5 seconds for each lookup | right | https://man7.org/linux/man-pages/man5/resolv.conf.5.html
+- xaws-21 e | S3 Files mounts a bucket like a file system | right | https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files.html
+
+## Web and APIs (77)
+
+- web#web-cookies next[5] | Safari 26.2 accepts Partitioned cookies | right | https://webkit.org/blog/17640/webkit-features-for-safari-26-2/
+- web#web-cookies deep[9] | CHIPS, FedCM and Private State Tokens stay, the other APIs go | right | https://privacysandbox.google.com/blog/update-on-plans-for-privacy-sandbox-technologies
+- web#web-cookies deep[9] | rfc6265bis is approved but not published | right | https://datatracker.ietf.org/doc/draft-ietf-httpbis-rfc6265bis/ | state: RFC Ed Queue
+- web#web-cookies next[4] | nginx answers 400 when one header is over 8 KB | right | https://nginx.org/en/docs/http/ngx_http_core_module.html
+- web#web-cookies next[4] | ALB: 16 KB for each line, 64 KB in total | right | https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-limits.html
+- web#web-cors more[1] | preflight kept 5 seconds, up to 2 hours in Chromium and 24 hours in Firefox | right | https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Access-Control-Max-Age
+- web#web-cors more[2] | seven headers that a page may read | right | https://developer.mozilla.org/en-US/docs/Glossary/CORS-safelisted_response_header
+- ginf-frontend blocks[1].ul[2] | 5 MiB each for local and session storage | right | https://developer.mozilla.org/en-US/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria
+- web#lam-conc more[0], web#apigw-throttle next[2] | throttled function: a REST API answers 500 | right | https://docs.aws.amazon.com/lambda/latest/dg/services-apigateway-errors.html
+- web#lam-conc more[0], web#apigw-throttle next[2] | throttled function: an HTTP API answers 503 | not confirmed | no official page found | no AWS page found that says it; an earlier check of this repo found only a public test
+- coding#jsloop more[0] | the sample prints A, D, F, C, E, B | right | run in Node 22
+- coding#jsloop more[1] | a 10 ms timer waits for a 500 ms loop | right | run in Node 22
+- coding#jsloop checks[3] | nextTick before promises in CommonJS, after them in an ES module | right | run in Node 22
+- coding#jsloop more[2].rows[2] | worker pool of four, a fifth job waits | right | run in Node 22
+- web#apigw-timeout deep[5] | REST API time limit from 50 ms to 29 s; edge-optimized cannot get more | right | https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-execution-service-limits-table.html
+- web#apigw-throttle what | 10,000 calls per second and a burst of 5,000 in most Regions | right | https://docs.aws.amazon.com/apigateway/latest/developerguide/limits.html
+- web#apigw-throttle deep[5] | the customer cannot change the burst | right | https://docs.aws.amazon.com/apigateway/latest/developerguide/limits.html
+- web#api-codes more[0] | names of the gateway responses for 401, 403, 429, 500 and 504 | right | https://docs.aws.amazon.com/apigateway/latest/developerguide/supported-gateway-response-types.html
+- web#api-files breaks[3] | API Gateway takes up to 10 MB | right | https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-execution-service-limits-table.html
+- web#api-files next[0] | API Gateway looks only at the first type of the Accept header | right | https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-payload-encodings-workflow.html
+- web#web-styles breaks[2] | WebSocket API: 10 minutes idle, 2 hours at most | right | https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-execution-service-websocket-limits-table.html
+- web#web-oauth more[2] | a code lives at most 10 minutes and works once | right | https://datatracker.ietf.org/doc/html/rfc6749
+- web#web-oauth more[2] | PKCE text of 43 to 128 characters, SHA-256 | right | https://datatracker.ietf.org/doc/html/rfc7636
+- web#web-oauth next[7] | device flow asks every 5 seconds by default | right | https://datatracker.ietf.org/doc/html/rfc8628
+- web#web-oauth breaks[5] | invalid_token with 401, insufficient_scope with 403 | right | https://datatracker.ietf.org/doc/html/rfc6750
+- web#web-jwt more[0] | Okta changes signing keys four times a year | right | https://developer.okta.com/docs/concepts/key-rotation/ | can change without notice, says Okta
+- web#sso more[2] | Entra ID signing certificate lasts three years | right | https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/tutorial-manage-certificates-for-federated-single-sign-on
+- web#sso more[2] | GitHub recommends a SAML session of at least 4 hours | right | https://docs.github.com/en/enterprise-cloud@latest/admin/managing-iam/iam-configuration-reference/saml-configuration-reference
+- ginf-access blocks[20].ul[0] | Entra ID sends Replace and the text False unless aadOptscim062020 is set | right | https://learn.microsoft.com/en-us/entra/identity/app-provisioning/application-provisioning-config-problem-scim-compatibility
+- ginf-access blocks[20].ul[0] | Entra ID tries once a day in quarantine and stops after more than four weeks | right | https://learn.microsoft.com/en-us/entra/identity/app-provisioning/application-provisioning-quarantine-status
+- ginf-access blocks[20].ul[1] | SCIM pages start at 1 | right | https://datatracker.ietf.org/doc/html/rfc7644
+- ginf-access blocks[20].ul[1] | Okta expects 409 for a user that exists | right | https://developer.okta.com/docs/api/openapi/okta-scim/guides/scim-20/
+- web#cog-tokens deep[5] | refresh token from 60 minutes to 10 years | right | https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-using-the-refresh-token.html
+- web#web-attacks more[4] | OWASP 2025: broken access control is number one | right | https://owasp.org/Top10/2025/
+- web#web-attacks more[6] | the Shield response team needs Business or Enterprise Support | right | https://docs.aws.amazon.com/waf/latest/developerguide/ddos-srt-support.html | the page still uses the old plan name
+- web#web-cache deep | CloudFront keeps an object 24 hours by default | right | https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Expiration.html
+- web#web-oauth more[1] | 7 billion passkeys, 15 services, more than a third of the sign-ins | right | https://fidoalliance.org/7-billion-passkeys-and-counting-the-next-chapter-of-passwordless-authentication/
+- web#web-servers | nginx: 404 for a missing file, 403 for a folder without index and for closed files, 413, 502 when the app is down | right | run in Ubuntu 26.04 with nginx 1.28
+- web#s3-web next[2] | Chrome 154 (September 22, 2026) asks before it opens a page over plain HTTP | right | https://developer.chrome.com/release-notes/154
+- web#web-oauth more[3] | Google: refresh token of an app in Testing ends after 7 days, 100 refresh tokens for each account and client | right | https://developers.google.com/identity/protocols/oauth2
+- web#sso more[2] | Entra ID emails 60, 30 and 7 days before the certificate ends | right | https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/tutorial-manage-certificates-for-federated-single-sign-on
+- web#sso more[2] | GitHub recommends a SAML session of at least 4 hours | right | https://docs.github.com/en/enterprise-cloud@latest/admin/managing-iam/iam-configuration-reference/saml-configuration-reference
+- ginf-access blocks[20] | Okta never sends DELETE for a user, sends active false, and sends nothing for a suspended user | right | https://developer.okta.com/docs/api/openapi/okta-scim/guides/scim-20/
+- ginf-access blocks[20] | Okta expects 409 for a user that exists already | right | https://developer.okta.com/docs/api/openapi/okta-scim/guides/scim-20/
+- sup-api html | GitHub: 60 requests an hour without a login, 5,000 with one | right | https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api
+- sup-api html | GitHub webhooks: answer within 10 seconds, no automatic retry | right | https://docs.github.com/en/webhooks/using-webhooks/handling-failed-webhook-deliveries
+- api-sol-04 | GitHub keeps the previous API version for at least 24 months | right | https://docs.github.com/en/rest/about-the-rest-api/api-versions
+- sup-api GitLab signing | GitLab signs webhooks with HMAC-SHA256 in webhook-signature since 19.0 | right | https://docs.gitlab.com/user/project/integrations/webhooks/
+- coding#semhtml breaks[1] | pages with ARIA had 41% more errors | right | https://webaim.org/projects/million/ | 2026 report: 59.1 against 42 errors on average, which is 41 percent more
+- coding#react more[2] | React Compiler 1.0 in October 2025 | right | https://react.dev/blog/2025/10/07/react-compiler-1
+- coding#react more[0] | React 19.3 is the current version | right | https://react.dev/versions
+- web#sso more[2] | GitHub: a session of 5 minutes or less can loop | right | https://docs.github.com/en/enterprise-cloud@latest/admin/managing-iam/using-saml-for-enterprise-iam/troubleshooting-saml-authentication
+- web#web-devtools more[1] | Okta 2023: files of 134 customers, sessions of 5 taken over | right | https://sec.okta.com/articles/2023/11/unauthorized-access-oktas-support-case-management-system-root-cause/
+- sup-api / api quiz | Twilio 30034: number without A2P 10DLC registration | right | https://www.twilio.com/docs/api/errors/30034
+- sol-m04 | Outreach reads new CRM records every 10 minutes by default | right | https://support.outreach.io/support/solutions/articles/159000426014
+- sup-r06 | deactivate first, then end sessions; a short delay only under narrow conditions | right | https://repost.aws/articles/ARTdf-AQfbTy--wzQmf2JOOg/managing-exposed-aws-access-keys-part-3-recovery-responding-to-an-exposed-aws-access-key
+- api-08 e | Stripe may remove a key after 24 hours | right | https://docs.stripe.com/api/idempotent_requests
+- web#web-attacks more[6] | help from the Shield Response Team needs the Business or the Enterprise Support plan | right | https://docs.aws.amazon.com/waf/latest/developerguide/ddos-srt-support.html
+- web#web-attacks next[3] | a WAF rate rule looks back 5 minutes by default, 1 minute at the shortest | right | https://docs.aws.amazon.com/waf/latest/developerguide/waf-rule-statement-type-rate-based-high-level-settings.html
+- web#web-attacks breaks[2] | AWS attaches a quarantine policy to a leaked key and asks not to remove it | right | https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AWSCompromisedKeyQuarantineV3.html
+- web#waf breaks[0], web#s-waf steps[1], network#nsc-48 steps[0] | the common rule set blocks bodies over 8 KB | right | https://docs.aws.amazon.com/waf/latest/developerguide/aws-managed-rule-groups-baseline.html
+- ginf-access blocks[15].ul[1], ginf-access-01 e | Okta's suspend stops active sessions and keeps the assignments | right | https://help.okta.com/en-us/content/topics/users-groups-profiles/usgp-deactivate-user-account.htm
+- proxy-integration more | anything but statusCode plus string body gives 502 | partly right | https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-develop-integrations-lambda.html | reported by A, confirmed: REST API only
+- web#web-authz table | 401: missing or invalid sign-in data; 403: understood and refused | right | https://www.rfc-editor.org/rfc/rfc9110.txt | new question, added on 2026-12-24 after my snapshot
+- web#web-authz next[1] | a 404 may take the place of a 403 to hide that the record exists | right | https://www.rfc-editor.org/rfc/rfc9110.txt | section 15.5.4
+- web#web-authz breaks[1] | a missing check of the single record shows somebody else's data | right | https://cheatsheetseries.owasp.org/cheatsheets/Insecure_Direct_Object_Reference_Prevention_Cheat_Sheet.html
+- web#web-jwt next[0] | ending a token early needs a list of blocked token ids (jti) on the server | right | https://cheatsheetseries.owasp.org/cheatsheets/JSON_Web_Token_Cheat_Sheet.html | changed on 2026-12-24
+- web#web-jwt next | scripts can read localStorage and sessionStorage, a cookie with HttpOnly they can't | right | https://cheatsheetseries.owasp.org/cheatsheets/HTML5_Security_Cheat_Sheet.html | changed on 2026-12-24
+- web#web-jwt next | refresh token rotation: an old one that comes back makes the server cancel the active one too | right | https://www.rfc-editor.org/rfc/rfc9700.txt | changed on 2026-12-24
+- platform-branch test, web#eb next, cicd-12 explanation | a cloned Beanstalk environment helps to move to another platform branch | wrong | https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/using-features.managing.clone.html | a clone can only get another version of the same branch; AWS: new environment on the new branch, deploy, test, swap the CNAMEs
+- web#devicefarm next | Device Farm can be connected to a VPC | partly right | https://docs.aws.amazon.com/devicefarm/latest/developerguide/vpc-eni.html | only with private or virtual devices
+- support#s-quota cause | Azure OpenAI checks a limit per minute over a short period, 1 or 10 seconds | right | https://learn.microsoft.com/en-us/azure/ai-foundry/openai/how-to/quota
+- web#api-slow checks[3] | Lambda log lines have the fields @requestId, @billedDuration and @type | right | https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CWL_AnalyzeLogData-discoverable-fields.html
+- web#apigw-cors next[1] | add the CORS headers to the gateway responses DEFAULT 4XX and 5XX | right | https://repost.aws/knowledge-center/api-gateway-cors-errors
+- web#s-ws cause | a WebSocket connection ends after 10 quiet minutes or after 2 hours | right | https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-execution-service-websocket-limits-table.html
+- web#s-codes cause | Cognito's own mail sender has a daily limit | right | https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-email.html
+- chg-hosting blocks[2] | S3 raises the rate for each prefix step by step and can answer 503 meanwhile | right | https://docs.aws.amazon.com/AmazonS3/latest/userguide/optimizing-performance.html | now 11,000 reads per second and prefix, up from 5,500 since November 20, 2026
+
+## AWS (94)
+
+- xaws-17 | EC2 has no memory metric without the agent, also with detailed monitoring | right | https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/manage-detailed-monitoring.html | since November 2026 it can add a 10-second CPU metric and GPU metrics
+- xaws-20 | replication covers new objects only; Batch Replication copies older ones | right | https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-batch-replication-batch.html
+- web#aws-storage rows[1] | EFS is not supported on Windows instances | right | https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html
+- web#aws-storage rows[2] | one S3 object can be up to 50 TB | right | https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingObjects.html
+- web#aws-storage rows[3] | instance store is empty after a stop, a hibernation or a termination | right | https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-store-lifetime.html
+- web#compute breaks[2] | App Runner takes no new customers; AWS points to ECS Express Mode | right | https://docs.aws.amazon.com/apprunner/latest/dg/apprunner-availability-change.html
+- web#compute, web#lam-sometimes more[0] | Lambda on demand runs up to 30 minutes | right | https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html
+- web#compute next[2] | request larger than 6 MB does not fit Lambda | right | https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html
+- web#lam-sometimes more[1] | setup has its own limit of 10 seconds, then runs again in the first call | right | https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtime-environment.html
+- web#lam-sometimes more[3] | each function adds at most 1,000 copies every 10 seconds | right | https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html
+- web#lam-how deep[5] | SnapStart for Java 11, Python 3.12, .NET 8 and later, not with provisioned concurrency | right | https://docs.aws.amazon.com/lambda/latest/dg/snapstart.html
+- web#lam-conc more[0] | async events are tried again for up to 6 hours after a throttle | right | https://docs.aws.amazon.com/lambda/latest/dg/invocation-async-error-handling.html
+- web#lam-sometimes more[10] | visibility timeout at least 6 times the function timeout | right | https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-configure.html
+- web#lam-sometimes more[3] | throttles are not counted in Errors or Invocations | right | https://docs.aws.amazon.com/lambda/latest/dg/monitoring-metrics-types.html
+- web#lam-async checks[2] | AsyncEventsReceived, AsyncEventAge and AsyncEventsDropped | right | https://docs.aws.amazon.com/lambda/latest/dg/monitoring-metrics-types.html
+- xaws-04 | /tmp has 512 MB by default, up to 10,240 MB | right | https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html
+- web#ddb-throttle deep[8] | on-demand takes double the previous peak; can throttle if it grows past double within 30 minutes | right | https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/on-demand-capacity-mode.html
+- web#ddb-throttle next[3] | transactions: up to 100 actions and 4 MB | right | https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/transaction-apis.html
+- web#ddb-throttle next[4] | ClientRequestToken counts for 10 minutes | right | https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/transaction-apis.html
+- web#ddb-throttle deep[7] | names of the four throttling reasons | right | https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/throttling-diagnosing-workflow.html
+- web#ddb-throttle deep[6] | sizes round up to 4 KB for reads and 1 KB for writes | right | https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/read-write-operations.html
+- web#iam-role next[1] | role chaining: at most one hour | right | https://docs.aws.amazon.com/STS/latest/APIReference/API_AssumeRole.html
+- sup-dep-ssm blocks[2].ul[3] | Run Command: error threshold 0 and concurrency 50 by default | right | https://docs.aws.amazon.com/systems-manager/latest/userguide/send-commands-multiple.html
+- sup-dep-ssm blocks[1].ul[1] | Default Host Management Configuration needs IMDSv2 and SSM Agent 3.2.582.0 or later | right | https://docs.aws.amazon.com/systems-manager/latest/userguide/fleet-manager-default-host-management-configuration.html
+- sup-dep-asg blocks[2].ul[1] | instance refresh keeps 90 percent healthy by default | right | https://docs.aws.amazon.com/autoscaling/ec2/userguide/understand-instance-refresh-default-values.html
+- sup-dep-asg blocks[2].ul[1] | auto rollback is off by default | right | https://docs.aws.amazon.com/autoscaling/ec2/userguide/understand-instance-refresh-default-values.html
+- sup-dep-asg blocks[2].ul[2] | rollback needs a desired configuration, a numbered template version and no Parameter Store AMI | right | https://docs.aws.amazon.com/autoscaling/ec2/userguide/instance-refresh-rollback.html
+- sup-dep-asg blocks[6].ul[0] | an instance refresh that makes no progress fails after about an hour | right | https://docs.aws.amazon.com/autoscaling/ec2/userguide/instance-refresh-overview.html
+- sup-chd-auto blocks[2].ul[1] | AWS Config remediation stops after five attempts by default | right | https://docs.aws.amazon.com/config/latest/APIReference/API_RemediationConfiguration.html
+- web#eb deep[4] | Amazon Linux 2 branches retired on August 6, 2026 | right | https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/platforms-schedule.html
+- web#eb deep[4] | Windows Server 2016 with IIS 10 retired on October 8, 2026 | right | https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/platforms-schedule.html
+- web#eb deep[4] | PHP 8.2, .NET 9 and .NET 8 on March 31, 2027; Ruby 3.3 and Node.js 22 on July 31, 2027 | right | https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/platforms-schedule.html
+- web#eb next[4] | 90 days of grace for customers with active environments | right | https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/platforms-support-policy.html
+- web#eb deep[5] | all at once is the default policy, rolling for scalable environments from the EB CLI | right | https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/using-features.rolling-version-deploy.html
+- web#eb deep[5] | 12 checks in a row within 2 minutes | right | https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/health-enhanced.html
+- web#eb deep[9] | Beanstalk Cluster runs containers on Amazon EKS | right | https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/GettingStarted.html
+- web#compute next[1] | eb ssh opens port 22 to all addresses for that time if there is no rule | right | https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/eb3-ssh.html
+- web#aws-storage next[1] | multi-AZ EBS volumes keep a copy in a second zone for a failover | right | https://docs.aws.amazon.com/ebs/latest/userguide/ebs-multi-az-volumes.html
+- web#aws-storage next[3] | S3 Files shows a bucket as a shared file system | right | https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files.html
+- web#lam-async | two more tries, after one minute and two minutes | right | https://docs.aws.amazon.com/lambda/latest/dg/invocation-async-error-handling.html
+- web#news rows[1] | Lambda Web Functions since October 2026 | right | https://aws.amazon.com/about-aws/whats-new/2026/10/aws-lambda-web-functions/
+- web#news rows[2] | JWT authorizer for REST APIs since November 2026 | right | https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-api-gateway-rest-jwt-authorizers/
+- web#news rows[3] | SQS 1 MiB; SNS 1 MiB after raising MaximumMessageSize, only SQS, Lambda, Firehose | right | https://docs.aws.amazon.com/sns/latest/dg/large-message-payloads.html
+- web#news rows[4] | S3 names the policy for an explicit deny, but not for a bucket policy | right | https://docs.aws.amazon.com/AmazonS3/latest/userguide/troubleshoot-403-errors.html | the month was not checked
+- web#news rows[7] | CloudFront Functions can call another service since November 2026 | right | https://aws.amazon.com/about-aws/whats-new/2026/11/cloudfront-functions-network-calls/
+- web#news rows[9] | Cognito can import password hashes | right | https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-using-import-tool.html | the month was not checked
+- web#news rows[10] | setup time of a cold start is billed since August 2025 | right | https://aws.amazon.com/blogs/compute/aws-lambda-standardizes-billing-for-init-phase/
+- web#news rows[11] | ALB logs can go to CloudWatch Logs | right | https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-access-logs.html | the month was not checked
+- web#news rows[12] | ALB can rewrite path and host name | right | https://docs.aws.amazon.com/elasticloadbalancing/latest/application/rule-transforms.html | the month was not checked
+- web#news rows[13] | RDS: choose the key while you restore or create a replica, December 2026 | right | https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-rds-simplifies-encryption-changes-cross-account-snapshot-restores/
+- web#news rows[16] | advanced hosted zone can ask public DNS next, November 2026 | right | https://aws.amazon.com/about-aws/whats-new/2026/11/route-53-public-dns-fallback/
+- web#news next[0] | new Amplify on November 30, 2026; old apps go on | right | https://aws.amazon.com/about-aws/whats-new/2026/11/reintroducing-aws-amplify-for-web-apps/
+- web#news rows[6] | execution logs of a REST API are cut at 1 KB, up to 1 MB with log delivery | right | https://docs.aws.amazon.com/apigateway/latest/developerguide/rest-api-execution-logging.html
+- web#news rows[8] | Cognito user pool copy in a second Region, paid add-on, June 2026 | right | https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-multi-region.html
+- web#news rows[9] | password hash import, July 2026 | right | https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-document-history.html
+- web#lam-sometimes more[6] | a crash resets the copy but does not clear /tmp | right | https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtime-environment.html
+- web#lam-sometimes more[10] | the oldest-message metric leaves out messages received three or more times | right | https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-available-cloudwatch-metrics.html
+- web#lam-sometimes more[10] | maxReceiveCount of 5 or more | right | https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-configure.html
+- sup-dep-lambda blocks[2].ul[3] | SAM canary: AutoPublishAlias, Canary10Percent5Minutes, hooks, not on the first deployment | right | https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/automating-updates-to-serverless-apps.html
+- sup-ch-lambda blocks[2].ul[1] | only an S3 destination stores the records, SQS and SNS get a note | right | https://docs.aws.amazon.com/lambda/latest/dg/kinesis-on-failure-destination.html
+- sup-ch-lambda blocks[2].ul[0] | batchItemFailures names the first failed record; ignored without ReportBatchItemFailures | right | https://docs.aws.amazon.com/lambda/latest/dg/services-kinesis-batchfailurereporting.html
+- xaws-06 | AWSLambdaBasicExecutionRole has the three log rights | right | https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AWSLambdaBasicExecutionRole.html
+- web#lam-vpc next[3] | AWSLambdaVPCAccessExecutionRole has the network interface rights | right | https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AWSLambdaVPCAccessExecutionRole.html
+- xaws-12 | delayed messages are counted in ApproximateNumberOfMessagesDelayed | right | https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-available-cloudwatch-metrics.html
+- xaws-19 | Glacier Instant Retrieval: read about once a quarter, within milliseconds | right | https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html
+- web#s3-types what | S3 has four bucket types: general purpose, directory, table, vector | right | https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html
+- web#ddb-throttle next[2] | optimistic locking does not protect across the Regions of a global table | partly right | https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/global-tables-mrsc.html | true for the default mode (eventual consistency); with multi-Region strong consistency, conditional writes check the latest version of the item
+- ginf-objstore, minio | MinIO community repository archived on April 25, 2026, source only | right | https://github.com/minio/minio
+- ginf-objstore-s1 | Backblaze B2 rejects x-amz-tagging on Put Object and Copy Object | right | https://www.backblaze.com/docs/cloud-storage-s3-compatible-api
+- sup-ch-lambda blocks[2].ul[4] | maximum concurrency of an SQS event source: 2 to 1,000 | right | https://docs.aws.amazon.com/lambda/latest/api/API_ScalingConfig.html
+- web#ddb-keys deep[5], breaks[4] | DynamoDB item 400 KB, Query and Scan 1 MB for each call | right | https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Constraints.html
+- web#iam-role next[1] | AssumeRole: 1 hour by default, role chaining at most 1 hour | right | https://docs.aws.amazon.com/STS/latest/APIReference/API_AssumeRole.html
+- linux#launch breaks[0..2] | InsufficientInstanceCapacity, vCPU quota, pending to terminated with StateReason | right | https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/troubleshooting-launch.html
+- linux#launch what | the console gives a default for everything except the key pair | right | https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-launch-instance-wizard.html
+- chg-watch | DevOps Guru ends on September 29, 2027 | right | https://docs.aws.amazon.com/general/latest/gr/sunset_services.html | this is the page that the site names; the service's own page says September 30, 2027, so two AWS pages differ by one day
+- linux#launch next[1].a | AWS raises the vCPU quota by itself as the use grows | right | https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-on-demand-instances.html
+- web#ddb-keys next[2].a | with a local secondary index, items that share one partition key value are limited to 10 GB; strongly consistent reads are possible | right | https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/LSI.html
+- web#trail next | for data events and older events set up a trail or an event data store | out of date | https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake-service-availability-change.html | reported by B, confirmed: CloudTrail Lake takes no new customers since May 31, 2026
+- sup-core blocks[1].ul[2] | SCPs, RCPs, permissions boundaries and session policies only limit, they never allow | right | https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html | "an SCP never grants permissions"
+- sup-core blocks[6].ul[0] | RCPs limit who can use the resources in the organization's accounts | right | https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_rcps.html
+- sup-core key terms | a permissions boundary is the most that the user's or role's own policies can allow | right | https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html
+- sup-core blocks[6].ul[2] | the key policy decides who may use a KMS key, directly or by enabling IAM policies; a grant can allow it too | right | https://docs.aws.amazon.com/kms/latest/developerguide/key-policies.html
+- sup-core html | role session one hour by default, maximum setting 1 to 12 hours, role chaining at most one hour | right | https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_manage-assume.html
+- sup-core html | five kinds of status checks, attached EBS check, opt-in application checks, performance checks | right | https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/monitoring-system-instance-status-check.html
+- sup-core html | minimum storage time 30, 90 and 180 days, minimum 128 KB for the IA classes | right | https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html
+- sup-core html | an EBS volume lives in one zone unless it was created as a Multi-AZ volume (gp3 or io2) | right | https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html
+- sup-chd-auto html | a CloudWatch alarm can open an incident | partly right | https://docs.aws.amazon.com/incident-manager/latest/userguide/incident-manager-availability-change.html | Incident Manager takes no new customers since November 7, 2025
+- sup-an blocks (new 2026-12-24) | DS_BCAST_INNER and DS_DIST_BOTH mean that rows move because the join is not on the distribution keys | right | https://docs.aws.amazon.com/redshift/latest/dg/c_data_redistribution.html
+- sup-an blocks (new 2026-12-24) | Kinesis keeps records 24 hours by default; a shard takes 1 MB or 1,000 records per second | right | https://docs.aws.amazon.com/streams/latest/dev/service-sizes-and-limits.html
+- sup-dw blocks (new 2026-12-24) | Redshift does not enforce primary, unique and foreign keys, only NOT NULL, and the planner uses the keys as hints | right | https://docs.aws.amazon.com/redshift/latest/dg/t_Defining_constraints.html
+- chg-lambda blocks[7] | SnapStart works with container images since September 2026 | right | https://docs.aws.amazon.com/lambda/latest/dg/lambda-releases.html | September 2, 2026
+- xaws-09 e | a scan reads the same capacity with or without a filter | right | https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Scan.html
+- aws-sts test (new word) | aws sts get-caller-identity needs no permission | right | https://docs.aws.amazon.com/STS/latest/APIReference/API_GetCallerIdentity.html
+- sup-an blocks (new 2026-12-24) | consumers read the shards of a Kinesis stream, each at its own pace | right | https://docs.aws.amazon.com/streams/latest/dev/introduction.html | since November 2026 a queue consumer can also get the records one by one, without order
+
+## Troubleshooting and incidents (12)
+
+- support#r-method next[5] | 20 clean tries at 10 percent happen 12 percent of the time; 29 and 299 tries for 95 percent | right | arithmetic, run
+- incident#res-dr deep[4] | backup and restore can lose as little as about 5 minutes with continuous backups | right | https://docs.aws.amazon.com/aws-backup/latest/devguide/point-in-time-recovery.html | RDS: up to the most recent 5 minutes; Aurora typically less than 5
+- support#r-method next[5] | 20 clean tries at 10 percent failure happen 12 percent of the time; 29 and 299 tries for 95 percent | right | calculated | 0.9^20 = 0.122; ln 0.05 / ln 0.9 = 28.4; ln 0.05 / ln 0.99 = 298.1
+- dops-15 e | HTTPCode_ELB_5XX_Count counts only the 502, 503 and 504 of the load balancer | partly right | https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-cloudwatch-metrics.html | it counts every 5XX that the load balancer makes, also 500, 501, 505, 507, 561 and 562
+- sup-dep-patterns blocks (text after commit 1059107c) | CloudFormation rolls a failed update back by default, and it can keep what worked | right | https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stack-failure-options.html
+- sup-dep-patterns blocks[1].ul[2] (text after commit 1059107c) | ECS goes back by itself only with the circuit breaker and rollback turned on | right | https://docs.aws.amazon.com/AmazonECS/latest/developerguide/deployment-circuit-breaker.html
+- sup-dep-patterns blocks (new 2026-12-24) | CodeDeploy rolls back by itself only if that was configured, as a new deployment of the last good revision | right | https://docs.aws.amazon.com/codedeploy/latest/userguide/deployments-rollback-and-redeploy.html
+- sup-dep-patterns blocks (new 2026-12-24) | the ECS circuit breaker has rollback as an option | right | https://docs.aws.amazon.com/AmazonECS/latest/developerguide/deployment-circuit-breaker.html
+- sup-dep-patterns blocks (new 2026-12-24) | an instance refresh rolls back by itself only with auto rollback | right | https://docs.aws.amazon.com/autoscaling/ec2/userguide/instance-refresh-rollback.html
+- sup-dep-patterns blocks (new 2026-12-24) | Kubernetes only reports a stalled rollout, kubectl rollout undo goes back | right | https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+- sup-dep-patterns blocks (new 2026-12-24) | CloudFormation rolls a failed stack back to the last known stable state by default | right | https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stack-failure-options.html
+- sup-dep-patterns blocks (new 2026-12-24) | in MySQL each schema statement commits by itself | right | https://mariadb.com/docs/server/reference/sql-statements/transactions/sql-statements-that-cause-an-implicit-commit | MySQL's own page answers 403, MariaDB documents the same rule
+
+## Customers (37)
+
+- sup-sup blocks[2].ul[0] | first answers 24, 12, 4 and 1 hour; under 30, under 15 and 5 minutes | right | https://docs.aws.amazon.com/awssupport/latest/user/case-management.html
+- sup-sup blocks[2].ul[1] | only Enterprise and Unified Operations customers can change the severity | right | https://docs.aws.amazon.com/awssupport/latest/user/case-management.html
+- sup-sup blocks[2].ul[3] | the clock starts when the case is submitted; the AI assistant can be skipped | right | https://aws.amazon.com/premiumsupport/faqs/
+- sup-sup blocks[2].ul[5] | Developer, Business and Enterprise On-Ramp end on January 1, 2027, not in GovCloud | right | https://docs.aws.amazon.com/awssupport/latest/user/support-plans-eos.html
+- sup-sup blocks[2].ul[5] | customers must opt in; Developer Support otherwise drops to Basic | right | https://aws.amazon.com/premiumsupport/faqs/
+- sup-sup blocks[6].p | Unified Operations costs at least 50,000 dollars a month | right | https://aws.amazon.com/premiumsupport/pricing/
+- sup-sup html | Business Support+ from 29 dollars, Enterprise from 5,000 dollars | right | https://aws.amazon.com/premiumsupport/pricing/
+- sup-sup blocks[7].p | before: 1 hour on Business Support, 30 minutes on Enterprise On-Ramp | right | https://aws.amazon.com/premiumsupport/faqs/
+- sup-sup blocks[8].p | Ops Agent credits 30, 75 and 100 percent | right | https://aws.amazon.com/premiumsupport/plans/
+- support#u-lost rows[0] | RDS automated backups can be kept at the delete | right | https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithAutomatedBackups.Retaining.html
+- support#u-lost rows[1] | DynamoDB keeps a system backup for 35 days if PITR was on | right | https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/PointInTimeRecovery_Howitworks.html
+- support#u-lost rows[3] | Recycle Bin covers EBS volumes and snapshots with a rule | right | https://docs.aws.amazon.com/ebs/latest/userguide/recycle-bin.html
+- support#u-lost next[2] | AWS Backup can repeat a restore test by itself | right | https://docs.aws.amazon.com/aws-backup/latest/devguide/restore-testing.html
+- sup-sup blocks[2].ul[4] | how to ask for the 5-minute answer: service Incident Detection and Response, category Active Incident | not confirmed | https://aws.amazon.com/premiumsupport/faqs/ | the FAQ says the same as the site, but the user guide page uo-gs-incident-response.html now says: choose the affected AWS service and the category that fits best
+- se#discovery next[6] | MEDDIC started at PTC in 1996; the eight letters of MEDDPICC | right | https://meddicc.com/meddpicc-sales-methodology-and-process
+- support#u-queue what | PostHog: first reply in 8 hours for Enterprise, 72 for the smallest paid plan | right | https://posthog.com/handbook/support/customer-support
+- sol-cs html | GitLab health score weights: product 50, risk 25, outcomes 10, voice of the customer 5, engagement 10 percent | right | https://handbook.gitlab.com/handbook/customer-experience/customer-health-scoring/
+- sol-cs html | GitLab onboarding goals: engage 14 days, first value 30 days (10 percent of licenses), onboard 45 days, kickoff within 14 days | right | https://handbook.gitlab.com/handbook/customer-experience/csm/onboarding/
+- se#pilot deep[2], time-box | GitLab: one to three measurable goals in 30 days, weekly check | right | https://handbook.gitlab.com/handbook/solutions-architects/playbooks/pov/
+- support#r-tickets table.rows[0], psk-docs html | GitLab take-home: 6 calendar days, graded in 1 to 3 days | right | https://handbook.gitlab.com/handbook/hiring/interviewing/customer-support-interviewing/
+- sup-sup html | first-response targets: 24, 12, 4, 1 hours, then 30, 15 or 5 minutes by plan | right | https://docs.aws.amazon.com/awssupport/latest/user/case-management.html
+- business-support-plus short | Business Support+ from 29 dollars a month for each account | right | https://aws.amazon.com/premiumsupport/pricing/
+- pa-05 | Outreach does not retry a webhook after 500 or 429; 4 attempts after network failures, one second apart | right | https://developers.outreach.io/api/webhooks
+- gdb-training-04 | Teams live events retired on June 30, 2026 | right | https://learn.microsoft.com/en-us/microsoftteams/teams-live-events/what-are-teams-live-events
+- demo-12 | GitLab Field Security: 10 business days for questionnaires | right | https://handbook.gitlab.com/handbook/security/security-assurance/field-security/customer-security-assessment-process/
+- support#u-call deep[3] | Okta support access: read-only admin for 24 hours | right | https://help.okta.com/en-us/content/topics/settings/settings-support-access.htm
+- support#u-call deep[3] | Databricks support access: up to 48 hours, logins and actions in the audit log | right | https://docs.databricks.com/aws/en/admin/workspace/workspace-access
+- tool-16 | Zendesk automations run once an hour, triggers act on create or update | right | https://support.zendesk.com/hc/en-us/articles/4408832701850
+- se#discovery more[6] | GitLab names five discovery mistakes, among them no preparation, happy ears, not the biggest problem | right | https://handbook.gitlab.com/handbook/sales/playbook/discovery/
+- psk-docs html | KCS is now called Knowledge-Centered Success | right | https://library.serviceinnovation.org/KCS
+- sup-w03 model | on a Multi-AZ instance, a reboot with failover makes the outage shorter | not confirmed | https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_RebootInstance.html | AWS names two uses: to simulate a failure, or to go back to the first Availability Zone; an outage happens both ways, and it says to stop transactions first
+- sup-m01 options | severity definitions: general guidance, system impaired, production system impaired, business-critical system down | right | https://docs.aws.amazon.com/awssupport/latest/user/case-management.html
+- sup-m09 options | AWS makes every reasonable effort to respond to the initial request within the time; only the top level differs between the paid plans | right | https://docs.aws.amazon.com/awssupport/latest/user/case-management.html
+- case-severity test | Enterprise Support and Unified Operations may change the severity later, Basic and Business Support+ may not | right | https://docs.aws.amazon.com/awssupport/latest/user/case-management.html
+- first-response-target test | low 24 hours, normal 12, high 4, urgent 1; critical 30, 15 and 5 minutes | right | https://docs.aws.amazon.com/awssupport/latest/user/case-management.html
+- sup-w05 scenario | ACM does not renew a certificate that has expired | right | https://docs.aws.amazon.com/acm/latest/userguide/managed-renewal.html | "NOT ELIGIBLE if already expired"
+- sup-w02 model | Athena charges for the data that a query reads; partitions and columnar files lower it | right | https://aws.amazon.com/athena/pricing/
