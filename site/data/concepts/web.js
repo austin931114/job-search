@@ -343,6 +343,19 @@ window.CONCEPTS.add('web', {
     SSO: ['single sign-on', 'design#signin.what:2']
   },
   drop: 'devtools.test:1-2 aspm.more:1 cspm.more:1',
+  heads: {
+    'What makes a zoneless Angular view update?': 'Updates of a zoneless Angular view',
+    '`ng serve` on port 4200 gets CORS errors from the API on port 3000. Fix?': 'CORS errors under `ng serve`',
+    'Does TypeScript check the JSON your API returns?': 'TypeScript and the JSON of an API',
+    'A customer says that the webhooks stopped. What do you check first?': 'Webhooks that stopped',
+    'A call returns 504 only for large reports. What does that tell you?': '504 only for large reports',
+    'Why use a webhook, when the page already has event handlers?': 'A webhook, and not only event handlers in the page',
+    'The refund event arrived before the payment event. Now what?': 'Events that arrive in the wrong order',
+    'No cursor?': 'Paging without a cursor',
+    'ID token or access token?': 'ID token and access token',
+    "Which questions do you ask the customer's identity team before the setup?": "To settle with the customer's identity team",
+    'Bucket type or storage class?': 'Bucket type and storage class'
+  },
   rows: {
     facts: {
       codes: [

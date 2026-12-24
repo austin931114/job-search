@@ -124,6 +124,7 @@ window.CONCEPTS.add('trouble', {
     'tr-nines': { name: 'Availability in numbers', what: 'incident#res-nines.what:1', how: 'incident#res-nines.what:2', ex: 'incident#res-nines.points:1', vs: 's3-durability.vs:1-2', not: 'durability', texts: 'incident#res-nines', also: 'sli slo service-level-agreement' }
   },
   titles: {
+    'web#no-tool': 'Another way in when a tool is missing',
     'network#p-partial': 'A change that is half done',
     'network#p-sometimes': 'A fault that happens only sometimes',
     'network#p-here': 'Works in one place, fails in another',
@@ -138,7 +139,17 @@ window.CONCEPTS.add('trouble', {
     SLO: ['service level objective', 'slo.vs:1'],
     CDN: ['content delivery network', 'cloudfront.short:1']
   },
-  drop: 'workaround.test:1 workaround.test:2 triage.test:1 five-whys.ex:4 five-whys.ex:6 five-whys.ex:8 five-whys.ex:10 risk-register.ex:3 on-call.test:1 risk-register.test:1 risk-acceptance.test:1 trade-off.test:1 support#r-method.checks:1 support#r-method.what:1-3 network#review.what:1-2 incident#adv-trade.points:1-5 support#r-method.checks:2 support#r-method.breaks:4-5 support#r-method.deep:1-3 web#no-tool.checks:1-2 web#no-tool.breaks:1 incident#inc-lead.deep:4',
+  drop: 'workaround.test:1 workaround.test:2 triage.test:1 five-whys.ex:4 five-whys.ex:6 five-whys.ex:8 five-whys.ex:10 risk-register.ex:3 on-call.test:1 risk-register.test:1 risk-acceptance.test:1 trade-off.test:1 support#r-method.checks:1 support#r-method.what:1-3 network#review.what:1-2 incident#adv-trade.points:1-5 support#r-method.checks:2 support#r-method.breaks:4-5 support#r-method.deep:1-3 web#no-tool.checks:1-2 web#no-tool.breaks:1 incident#inc-lead.deep:4 support#r-method.checks:3 support#r-method.checks:4 support#r-method.breaks:1 incident#adv-trade.breaks:1',
+  heads: {
+    'Who is hurt now?': 'The users who are hurt now',
+    'Who can get in?': 'Access',
+    'What happens when a part fails?': 'A part that fails',
+    'How do we undo it?': 'The way back',
+    'When did you last practice it, and how long did it take?': 'The last practice, and how long it took',
+    'Is it AWS, or is it the change?': 'A fault at AWS, or the change',
+    'Roll back or roll forward?': 'Rolling back and rolling forward',
+    'Zone or Region?': 'Zone and Region'
+  },
   rows: {
     facts: {
       numbers: [

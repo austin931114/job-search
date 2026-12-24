@@ -157,6 +157,16 @@ function problems(W, area, draft) {
   // The whole drawing of a text is read here, paragraph by paragraph and cell by cell, so this also finds a place that the engine does not look at.
   say('a text gives advice for an interview (leave the sentence out with drop)', drawn.filter(([r, x]) => x && !refOwn(r)).flatMap(([r, x]) => x.html.split(/<\/(?:p|li|td|th|h\d|dt|dd|pre|span|summary|figcaption)>/).map(plain).filter((h) => C.advises(r, h)).slice(0, 2).map((h) => r + ': ' + h.trim().slice(0, 150))));
 
+  // The texts were written for the question pages: with talks ("They ask: ... You say: ..."), likely questions, key points in the words of the
+  // person who answers, and paragraphs that start with a question. On this page nothing asks the reader.
+  const lines60 = (x) => x.html.replace(/<pre\b[\s\S]*?<\/pre>/g, '\n').split(/<\/(?:p|li|td|th|h\d|dt|dd|summary|figcaption)>|\n/).map((h) => plain(h).trim()).filter(Boolean), other = drawn.filter(([r, x]) => x && !refOwn(r));
+  say('a text of Full has a talk with an interviewer, or a likely question', other.flatMap(([r, x]) => lines60(x).filter((h) => /\b(they ask|you say)\b[^.?!]{0,30}:|^then( \([^)]*\))?:|^(likely question|follow-up (chain|\d))/i.test(h)).slice(0, 2).map((h) => r + ': ' + h.slice(0, 90))));
+  say('a key point of a section speaks as "I"', other.filter(([r]) => !r.includes('#')).flatMap(([r]) => (C.rest(r, {}).points || []).filter((h) => C.spoken(h)).map((h) => r + ': ' + h.slice(0, 90))));
+  // A question in bold at the start of a paragraph, as the page draws it. In a list of questions for a customer or for a log, each line is one: that stays.
+  const leads = (h) => (h.match(/<(li|p)\b[^>]*>(?:(?!<\/?(?:li|p)\b)[\s\S])*<\/\1>/g) || []).map((y) => /^<[^>]*>\s*(?:<(b|strong)>([\s\S]*?\?["”]?)<\/\1>|(&quot;(?:(?!&quot;)[\s\S])*\?&quot;)(?=\s*[A-Z]))\s*(?=\S)(?!<\/)/.exec(y)).filter(Boolean).map((m) => plain(m[2] || m[3]).trim());
+  say('a paragraph of a text in Full starts with a question (give it a plain name in heads)', other.flatMap(([r, x]) => leads(x.html).map((q) => r + ': ' + q)));
+  say('a name in heads is a question, or too long', Object.keys(D.heads).filter((q) => D.heads[q] !== '-' && (/\?/.test(D.heads[q]) || count(D.heads[q]) > 12 || /^((what|how|when|which|where|who|why) )?(is|are|do|does|did|can|could|will|would|should)\b|^(tell|describe|walk)\b/i.test(D.heads[q]))).map((q) => q + ': ' + D.heads[q]));
+
   // tables
   say('a line of a table names a concept that is in no topic', C.lines().filter((x) => !known.has(x.id)).map((x) => x.table + ' ' + x.id));
   say('a line of a table has no source, or the wrong version', rows.filter((x) => !x.source.length || x.source.some((p) => !C.read(p).length) || !['15', '60', 'full'].includes(x.from)).map((x) => x.id + ': ' + x.source.join(' ')));
@@ -220,8 +230,8 @@ module.exports = { partsOf, twice, page, problems, show, strange, pointer, split
 if (require.main === module) {
   const args = process.argv.slice(2), i = args.indexOf('--file'), file = i < 0 ? '' : path.resolve(args.splice(i, 2)[1]), s = args.indexOf('--show'), only = s < 0 ? [] : args.splice(s).slice(1), area = args[0];
   if (!area) { console.log('Name an area, such as linux. The lines at the top of this file show how.'); process.exit(1); }
-  // Only this area and Networking, so that a half-finished file of another area is no problem.
-  const of = (f) => path.basename(f, '.js').replace(/-\d+$/, ''), W = page('read.html', {}, null, (l) => l.filter((f) => !/\/concepts\//.test(f) || (of(f) === area && !file) || (of(f) === 'net' && area !== 'net')).concat(file ? [file] : []));
+  // A draft takes the place of the area's own files. The others are loaded too, because the areas name concepts of each other.
+  const of = (f) => path.basename(f, '.js').replace(/-\d+$/, ''), W = page('read.html', {}, null, (l) => l.filter((f) => !file || !/\/concepts\//.test(f) || of(f) !== area).concat(file ? [file] : []));
   const r = problems(W, area, file), two = twice(W.DATA_FILES.concepts.filter((f) => /\/concepts\//.test(f) && !(file && of(f) === area)).concat(file ? [file] : []));
   if (two.length) r.bad.push(['two files say something about the same thing (leave it out of yours: a topic can name a concept of another area without a card)', two]);
   if (s >= 0) console.log(show(W, area, only) + '\n');

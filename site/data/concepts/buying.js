@@ -153,8 +153,8 @@ window.CONCEPTS.add('buying', {
     'country-of-origin': { what: 'short:1', how: 'short:2', ex: '1', vs: '1', not: 'the country of export' },
     'landed-cost': { how: 'gi-tx-vat.deep:1/5', ex: '-', vs: '1', not: 'the price' }
   },
-  drop: 'dcc-case.points:2 dcc-case.trap:3',
-  titles: { 'analytics#arima': 'ARIMA and random forest' },
+  drop: 'dcc-case.points:2 dcc-case.trap:3 dcc-freight.html:90 dcc-case.html:13 dcc-case.html:57',
+  titles: { 'dcc-case': 'Supply chain cases: a method and three examples', 'analytics#arima': 'ARIMA and random forest' },
   forms: {
     AP: ['accounts payable', 'freight-accrual.vs:1'],
     BOL: ['bill of lading', 'bill-of-lading.short:1'],

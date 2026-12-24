@@ -1083,8 +1083,8 @@ window.GUIDE = (window.GUIDE || []).concat([
       "h": "Key points",
       "ul": [
         "I say my true level first, such as whether I train models or mostly run and evaluate them.",
-        "Autograd, PyTorch's gradient engine, records the operations and computes the gradients when I call `backward()`.",
-        "The optimizer updates the weights from the gradients when I call `step()`.",
+        "Autograd, PyTorch's gradient engine, records the operations and computes the gradients when you call `backward()`.",
+        "The optimizer updates the weights from the gradients when you call `step()`.",
         "Validation runs in eval mode and without gradient tracking.",
         "The usual bugs are forgetting `zero_grad()`, forgetting eval mode, and having the model and data on different devices."
       ],

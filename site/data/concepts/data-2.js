@@ -183,7 +183,7 @@ window.CONCEPTS.add('data', {
     // excel
     'absolute-reference': { how: 'test:1', ex: '1', vs: '1', not: 'a mixed reference', also: 'mixed-reference' },
     xlookup: { also: 'index-match', how: 'ana-excel.next:4/2', ex: '-', vs: '1', not: 'SUMIFS', texts: 'ana-excel chg-excel' },
-    sumifs: { how: '1', ex: 'oa#excel.points:1/2', vs: '1', not: 'a PivotTable', texts: 'dcc-analysis oa#excel' },
+    sumifs: { how: '1', ex: 'oa#excel.points:1/2', vs: '1', not: 'a PivotTable', texts: 'dcc-analysis' },
     pivot: { how: 'bi#pivot.points:2', ex: '1', vs: '1', not: 'a chart', texts: 'bi#pivot' },
     'excel-table': { how: 'test:1', ex: '1', vs: '1', not: 'a plain range' },
     'numbers-stored-as-text': { how: 'bi#pivot.points:4', ex: '1', vs: '1', not: 'a number format' },
@@ -231,10 +231,21 @@ window.CONCEPTS.add('data', {
     'dx-income-statement': { name: 'Income statement', what: 'analytics#c-income.what:1', how: 'analytics#c-income.more:2/4', ex: 'analytics#c-income.more:2/2-3', vs: '-', texts: 'analytics#c-income' },
     'dx-cannibalization': { name: 'Profit with cannibalization', what: 'analytics#c-cannibal.what:1', how: 'analytics#c-cannibal.breaks:1/2', ex: 'analytics#c-cannibal.points:2/2', vs: '-', texts: 'analytics#c-cannibal' }
   },
-  titles: { 'bi#case': 'Business cases: a number that moved' },
+  titles: { 'revops#sheettest': 'Spreadsheet functions for quick cleanups', 'analytics#favproduct': 'A product on one page: users, goal, KPIs and one improvement', 'analytics#ab-defend': 'The test behind the numbers: which one fits', 'bi#case': 'Business cases: a number that moved' },
   short: 'rds',
   forms: { RLS: ['row-level security', 'bi#service.points:4'], CPU: ['processor', 'cpu.short:1'], LOD: ['level of detail', 'lod.short:1'] },
-  drop: 'tableau-extract.more:1-2 analytics#pr-notest.next:4 revops#sheettest.checks:1-4',
+  skip: 'oa#excel',
+  drop: 'tableau-extract.more:1-2 analytics#pr-notest.next:4 revops#sheettest.checks:1-4 analytics#pr-case.more:1 analytics#pr-case.more:2 bi#case.more:1 bi#case.more:2 bi#case.more:8 bi#case.deep:4 bi#case.deep:5 revops#sheettest.what revops#sheettest.table revops#sheettest.more:1 revops#sheettest.more:2 revops#sheettest.breaks:2 analytics#favproduct.what analytics#favproduct.more:4 analytics#favproduct.breaks:1',
+  heads: {
+    'GROUP BY or a window?': 'GROUP BY and a window',
+    'How many tasks when Spark reads files?': 'The number of tasks when Spark reads files',
+    'Partition or cluster in BigQuery?': 'Partitions and clusters in BigQuery',
+    'Parquet or Avro?': 'Parquet and Avro',
+    'Few places to choose from?': 'Few places to choose from',
+    'Population or sample?': 'Population and sample',
+    'Is the drop real?': 'Checking that the drop is real',
+    'Are we judging the feature, this screen or the whole app?': 'The feature, the screen or the whole app'
+  },
   rows: {
     facts: {
       formulas: [

@@ -118,8 +118,8 @@ window.CONCEPTS.add('design', {
     'ds-load': { name: 'Back-of-the-envelope numbers', what: 'design#numbers.what:1', how: 'design#numbers.deep:1/2', ex: 'design#numbers.deep:1/4', vs: '-', texts: 'design#numbers' },
     'peak-load': { how: 'design#numbers.breaks:1/2-3', ex: '1', vs: '-' },
     'first-version': { name: 'First version (MVP)', how: '1-2', ex: '1', vs: '1-2', not: 'a mock-up' },
-    'ds-shapes': { name: 'Kinds of design problems', what: 'design#kinds.points:1', how: 'design#kinds.points:2-3', ex: '-', vs: '-', texts: 'design#kinds', also: 'decomposition' },
-    'ds-judged': { name: 'Signs of a good design', what: 'design#graded.short:1', how: 'design#graded.short:4', ex: '-', vs: '-', texts: 'design#graded' },
+    'ds-shapes': { name: 'Kinds of design problems', what: 'design#kinds.points:1', how: 'design#kinds.points:2-3', ex: '-', vs: '-', also: 'decomposition' },
+    'ds-judged': { name: 'Signs of a good design', what: 'design#graded.short:1', how: 'design#graded.short:4', ex: '-', vs: '-' },
 
     // defend
     'ds-why': { name: 'Defending a choice', what: 'design#p-why.frame:2-3', how: 'design#p-why.frame:1 design#p-why.frame:4', ex: 'design#pushback.points:2-4', vs: '-', texts: 'design#pushback design#p-why' },
@@ -127,7 +127,7 @@ window.CONCEPTS.add('design', {
     'ds-breaks': { name: 'Behavior when a part fails', what: 'design#structure.points:4', how: 'design#p-breaks.frame:1-4', ex: 'design#ratelimits.breaks:2', vs: '-', texts: 'design#p-breaks' },
     'graceful-degradation': { how: 'coding#micro.points:5', ex: 'design#cache.points:4', vs: '-' },
     'ds-verify': { name: 'Four checks that a build works', what: 'design#verify.what:2', how: 'design#verify.what:3 design#verify.points:2', ex: 'design#verify.points:1 design#verify.points:4', vs: '-', texts: 'design#verify', also: 'happy-path' },
-    'ds-present': { name: 'Presenting a design', what: 'design#defense.what:2', how: 'design#defense.breaks:3', ex: 'design#defense.breaks:1', vs: '-', texts: 'design#defense' },
+    'ds-present': { name: 'Presenting a design', what: 'design#defense.what:2', how: 'design#defense.breaks:3', ex: 'design#defense.breaks:1', vs: '-' },
 
     // connect
     'ds-receiver': { name: 'Webhook receiver', what: 'design#webhooks.points:1', how: 'design#webhooks.points:2-3', ex: 'design#webhooks.breaks:1/1-3', vs: '-', texts: 'design#webhooks', also: 'webhook-signature claim-check' },
@@ -225,13 +225,43 @@ window.CONCEPTS.add('design', {
     'ds-kv': { name: 'Key-value store on several servers', what: 'devops#sre-kv.points:3', how: 'devops#sre-kv.deep:1/2-4', ex: 'devops#sre-kv.breaks:3/2', vs: '-', texts: 'devops#sre-kv' }
   },
   titles: {
+    'design#nearby': 'The closest courier, and each job to one person',
+    'design#pushback': 'Reasons for a choice, and what would change it',
+    'design#clarify': 'Questions that change the design',
+    'design#structure': 'The order of a design: ask, trace, draw, break, choose',
+    'design#basics': 'Basics: databases, storage, networks, servers',
     'design#production': 'From a demo to real use',
     'design#p-change': 'When a requirement changes',
     'design#p-why': 'Why one option and not the other',
     'design#p-breaks': 'When a part breaks'
   },
   short: 'nat http erp uuid rest-api https vpc rds ecs dms scd-type-1 tls alb ip-address',
-  drop: 'system-comparison.test:1 queue-backlog.test:1-3 role-based-access.test:1 tenant.test:1 message-queue.test:1 nalsd.more:1',
+  skip: 'design#kinds design#graded design#defense',
+  drop: 'system-comparison.test:1 queue-backlog.test:1-3 role-based-access.test:1 tenant.test:1 message-queue.test:1 nalsd.more:1 design#structure.breaks design#structure.more:1 design#structure.more:4 design#structure.more:6 design#structure.deep:1 design#structure.deep:2 design#structure.deep:3 design#structure.deep:4 design#structure.deep:5 design#clarify.breaks:2 design#clarify.breaks:3 design#pushback.what design#pushback.table design#pushback.breaks design#pushback.deep design#production.more:1 design#production.deep:3 design#production.ex design#basics.what design#basics.more design#basics.breaks design#basics.ex',
+  heads: {
+    'Ask first': 'To settle first',
+    'They say': 'Example',
+    'So you build': 'Result',
+    'My choice': 'Choice',
+    'Say why': 'Reason',
+    'Step they add': 'New step',
+    'Broad or deep?': '-',
+    '403 or 404?': '403 and 404',
+    'How do you test an automation before you hand it over?': 'Testing an automation before the handover',
+    'A run failed last night. How do you find out why?': 'A run that failed last night',
+    'If you add a Zapier error handler, do retries still happen?': 'A Zapier error handler and retries',
+    'Does an n8n error workflow run when you test the workflow by hand?': 'An n8n error workflow and a test by hand',
+    'The flow has grown too complex. How do you move it to code safely?': 'From a complex flow to code',
+    'What is your view on AI in automation?': 'AI in an automation',
+    'Is n8n free?': 'The license of n8n',
+    'Someone built a key flow in their own account and is leaving. What do you do?': 'A key flow in the account of somebody who leaves',
+    'New first?': 'Newest first',
+    'Twice or not at all?': 'Twice, or not at all',
+    'Whose clock ends the hold?': 'The clock that ends the hold',
+    'Target or contract?': 'Target and contract',
+    'How many people in a pilot?': 'The size of a pilot',
+    'Why await `drain()` after each `write()`?': '`drain()` after each `write()`'
+  },
   rows: {
     facts: {
       formulas: [

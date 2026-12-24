@@ -320,7 +320,26 @@ window.CONCEPTS.add('ship', {
     QA: ['quality assurance', 'fraud-label.ex:1'],
     ELB: ['Elastic Load Balancing', 'load-balancer.more:1']
   },
-  drop: 'circleci-orb.ex:1 crossplane-composition.vs:2 eviction.more:1-2 k8s-service.more:1 k8s-rbac.more:1-2 image-layer.ex:1 build-cache.more:1-2 build-cache.ex:1 node-drain.ex:1 init-container.ex:1 span.more:2 context-propagation.more:1 apm-agent.more:1 bamboo-plan.ex:1 reconcile-loop.test:1 custom-resource-definition.test:1 rke2.test:1 rancher.test:1 crossplane.test:1 composite-resource-definition.test:1 crossplane-composition.test:1 support-bundle.test:1 span.test:1 context-propagation.test:1 semantic-conventions.test:1 sample-rate.test:1 dynamic-sampling.test:1 refinery.test:1 bubbleup.test:1 dql.test:1 k8s-operator.test:1 otel-collector.test:1 opentelemetry.test:1 apm-agent.test:1 datadog-agent.test:1 universal-forwarder.test:1 trade-off.test:1 rolling-deployment.test:1 trace.test:1 circleci-executor.test:1-2 resource-class.test:1-2 circleci-context.test:1-2 circleci-orb.test:1-2 self-hosted-runner.test:1-2 provisioning-profile.test:1-3 bamboo-plan.test:1-2 bamboo-deployment-project.test:1-2',
+  drop: 'circleci-orb.ex:1 crossplane-composition.vs:2 eviction.more:1-2 k8s-service.more:1 k8s-rbac.more:1-2 image-layer.ex:1 build-cache.more:1-2 build-cache.ex:1 node-drain.ex:1 init-container.ex:1 span.more:2 context-propagation.more:1 apm-agent.more:1 bamboo-plan.ex:1 reconcile-loop.test:1 custom-resource-definition.test:1 rke2.test:1 rancher.test:1 crossplane.test:1 composite-resource-definition.test:1 crossplane-composition.test:1 support-bundle.test:1 span.test:1 context-propagation.test:1 semantic-conventions.test:1 sample-rate.test:1 dynamic-sampling.test:1 refinery.test:1 bubbleup.test:1 dql.test:1 k8s-operator.test:1 otel-collector.test:1 opentelemetry.test:1 apm-agent.test:1 datadog-agent.test:1 universal-forwarder.test:1 trade-off.test:1 rolling-deployment.test:1 trace.test:1 circleci-executor.test:1-2 resource-class.test:1-2 circleci-context.test:1-2 circleci-orb.test:1-2 self-hosted-runner.test:1-2 provisioning-profile.test:1-3 bamboo-plan.test:1-2 bamboo-deployment-project.test:1-2 sol-devsecops.html:73',
+  heads: {
+    'The load balancer cannot reach the task. What do you compare?': 'A load balancer that cannot reach the task',
+    'Which namespaces are there?': 'The namespaces',
+    'How do you see if you are in a container, in a virtual machine or on real hardware?': 'Container, virtual machine or real hardware',
+    'How do you look inside?': 'Looking inside',
+    'Is Ingress NGINX still running?': 'Finding Ingress NGINX',
+    'They fixed the instance profile, and nothing changed. Why?': 'A fixed instance profile changes nothing',
+    'Why both steps?': 'The reason for both steps',
+    '`terraform init` fails because the backend block uses a variable. Why?': 'A variable in the backend block',
+    "Why not read another team's values with `terraform_remote_state`?": "Another team's values with `terraform_remote_state`",
+    'After the switch to S3 locking they get `AccessDenied` on a `.tflock` object. Why?': '`AccessDenied` on a `.tflock` object',
+    'In a group of 4 instances only one failed. Why did the whole resource fail?': 'One failed instance of four fails the whole resource',
+    'Why not set the timeout to 12 hours, to be safe?': 'A timeout of 12 hours',
+    'How do you keep a failed rollback from happening again?': 'Preventing another failed rollback',
+    'The create failed, and now the rollback hangs too. Why?': 'A rollback that hangs after a failed create',
+    'Why did an update delete the old thing behind a custom resource?': 'An update that deletes the old thing behind a custom resource',
+    'The parent only says that a nested stack failed. Where is the real error?': 'The real error of a nested stack',
+    'A nested stack stays in `UPDATE_COMPLETE_CLEANUP_IN_PROGRESS` for hours. Why?': '`UPDATE_COMPLETE_CLEANUP_IN_PROGRESS` for hours'
+  },
   rows: {
     facts: {
       codes: [

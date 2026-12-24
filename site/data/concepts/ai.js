@@ -206,10 +206,21 @@ window.CONCEPTS.add('ai', {
     'am-govern': { name: 'AI governance', what: 'aieng#ps-govern.what:1', how: 'aieng#ps-govern.what:2', ex: '-', vs: '-', texts: 'aieng#ps-govern', also: 'model-risk' },
     'am-highrisk': { name: 'Fairness test', what: 'aieng#ps-govern.points:2/2', how: 'aieng#ps-govern.more:2/3 +aieng#ps-govern.more:2/4-5', ex: 'aieng#ps-govern.more:3/1-2', vs: '-' }
   },
-  titles: { 'aieng#r-debug': 'Finding the failed half of a wrong answer' },
+  titles: { 'ginf-mcp': 'Building an MCP server, step by step', 'aieng#r-defend': 'Reasons and numbers for RAG choices', 'aieng#r-explain': 'RAG on one screen', 'design#aieval': 'Proof that the AI works: test sets and graders', 'aieng#r-debug': 'Finding the failed half of a wrong answer' },
   short: 'oec',
   forms: { EEOC: ['Equal Employment Opportunity Commission', 'gdb-hrdata.table:9'], SSE: ['server-sent events', 'aieng#d-chat.more:1'], PR: ['precision-recall', 'pr-auc.short:1'], ML: ['machine learning', 'aieng#ps-nollm.more:2'] },
-  drop: 'model-routing.test:1-2 step-limit.test:1 eval-set.vs:1 rubric.vs:1 aieng#a-context.more:3/2 design#guardrails.more:1',
+  drop: 'model-routing.test:1-2 step-limit.test:1 eval-set.vs:1 rubric.vs:1 aieng#a-context.more:3/2 design#guardrails.more:1 aieng#r-explain.checks aieng#r-code.checks aieng#r-code.breaks:1 aieng#a-kinds.checks:1 aieng#a-kinds.checks:2 aieng#a-kinds.checks:3 aieng#a-graph.checks:1 aieng#a-graph.checks:2 aieng#a-mcp.checks:1 aieng#d-chat.checks:1 aieng#d-chat.checks:3 aieng#b-enc.checks:1 aieng#b-kv.checks:2 aieng#b-nn.checks:1 aieng#b-nn.checks:2 aieng#b-nn.checks:3 aieng#b-scratch.checks:1 aieng#b-pca.checks:1 aieng#b-pca.checks:2 aieng#b-fit.checks:1 aieng#b-fit.checks:2 aieng#b-measure.checks:2 aieng#b-measure.checks:3 aieng#b-lab.breaks:2 aieng#b-transformer.breaks:1',
+  heads: {
+    'How you would defend it (made-up numbers)': 'Reason (made-up numbers)',
+    'Is RAG dead, now that models read a million tokens?': 'RAG and models that read a million tokens',
+    'How many good cases are enough?': 'How many good cases are enough',
+    'How sure can you be?': 'How sure you can be',
+    'Why call zero_grad?': 'The reason for zero_grad',
+    'How do you train only a new head on a pretrained model?': 'Training only a new head on a pretrained model',
+    'Your model runs out of GPU memory. What do you do?': 'Out of GPU memory',
+    'When is inference_mode the wrong choice?': 'When inference_mode is the wrong choice',
+    'Do you need eval() if your model has no dropout or BatchNorm?': 'eval() without dropout or BatchNorm'
+  },
   rows: {
     facts: {
       formulas: [

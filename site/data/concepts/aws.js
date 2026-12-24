@@ -269,7 +269,7 @@ window.CONCEPTS.add('aws', {
     minio: { name: 'MinIO, an S3-compatible store', what: 'ginf-objstore.points:5/3', how: '1-2', ex: '1', vs: '1', not: 'the Ceph Object Gateway' },
     'erasure-coding': { how: '1-2', ex: '1', vs: '1', not: 'RAID' }
   },
-  titles: {},
+  titles: { 'web#trail': 'Recent changes: CloudTrail, AWS Health and quotas' },
   short: 'rcu ttl ssh ip-address tcp http https nfs nat kms rdp dns tls raid aws-sdk rest-api dms kpi sse-kms lsi',
   forms: {
     AZ: ['Availability Zone', 'availability-zone.short:1'],
@@ -299,6 +299,24 @@ window.CONCEPTS.add('aws', {
     'azure-resource-manager.test:1 azure-rbac.test:1 azure-policy.test:1 managed-identity.test:1 network-security-group.test:1 azure-private-endpoint.test:1 azure-activity-log.test:1 azure-key-vault.test:1 ' +
     's3-compatible.test:1 s3-endpoint-url.test:1 sigv4-signing.test:1 s3-addressing-style.test:1 s3-default-checksums.test:1 egress-fee.test:1 minio.test:1 erasure-coding.test:1 ' +
     'redis-sentinel.test:1 opentelemetry.test:1 entra-service-principal.test:1 dai-availability-zone.test:1 log-analytics-workspace.test:1 azure-budget.test:1 arm-what-if.test:1',
+  heads: {
+    'Who may use a KMS key?': 'Who may use a KMS key',
+    'The instance refresh has made no progress for an hour. What do you check?': 'An instance refresh without progress',
+    'Is every AWS service matched one to one?': "Google Cloud's match for an AWS service",
+    'What happened to Cloud Functions?': 'The new name of Cloud Functions',
+    'When would you pick Cloud Run over GKE?': 'Cloud Run and GKE',
+    'How would you learn it fast?': '-',
+    'How is a Google Cloud role different from an AWS IAM role?': 'Roles on Google Cloud and on AWS',
+    'Why not just give everyone a basic role?': 'Basic roles',
+    'Can you take away a permission that a role grants?': 'Taking away a permission that a role grants',
+    'A pipeline outside Google Cloud needs access. Do you give it a key?': 'A pipeline outside Google Cloud',
+    'Someone was given access and still gets a 403. Where do you start?': 'Access was given, and still a 403',
+    'How do you connect a data center to Google Cloud?': 'A data center connected to Google Cloud',
+    'Can you switch a network from auto mode to custom mode?': 'From auto mode to custom mode',
+    "Two VMs in the same network can't talk. Where do you look first?": "Two VMs in one network that can't talk",
+    'Where do files land before you load them?': 'Where files land before they are loaded',
+    'How do you keep BigQuery costs down?': 'Lower BigQuery costs'
+  },
   rows: {
     facts: {
       limits: [

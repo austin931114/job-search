@@ -51,10 +51,10 @@ window.GUIDE = (window.GUIDE || []).concat([
       "h": "Key points",
       "ul": [
         "A 429 means the client passed a rate limit, which is a cap on requests in a time window.",
-        "I read `Retry-After` first and wait that long.",
-        "Without the header, I wait about half a second, then one, two and four, up to a cap, with jitter so that many clients don't retry at the same moment.",
-        "I limit the number of tries, and I never retry a 400 or a 401 unchanged.",
-        "I send an idempotency key, a unique value that lets the server spot a repeat and return the first result."
+        "Read `Retry-After` first and wait that long.",
+        "Without the header, wait about half a second, then one, two and four, up to a cap, with jitter so that many clients don't retry at the same moment.",
+        "Limit the number of tries, and never retry a 400 or a 401 unchanged.",
+        "Send an idempotency key, a unique value that lets the server spot a repeat and return the first result."
       ],
       "tier": "more",
       "part": "points"
@@ -339,10 +339,10 @@ window.GUIDE = (window.GUIDE || []).concat([
       "h": "Key points",
       "ul": [
         "I ask what is slow, since when, and for whom before I look at any number.",
-        "I check the same four things in the same order every time: CPU, memory, disk and network.",
-        "For each one I check utilization (how busy it is), saturation (work that waits for it) and errors.",
-        "I name the number that shows it, such as `available` in `free -h` for memory or `r` in `vmstat 1` for work that waits for a CPU.",
-        "If nothing is full, I find out what the slow process waits for, and `strace -f -p PID` shows the call it's stuck in."
+        "Check the same four things in the same order every time: CPU, memory, disk and network.",
+        "For each one, check utilization (how busy it is), saturation (work that waits for it) and errors.",
+        "Name the number that shows it, such as `available` in `free -h` for memory or `r` in `vmstat 1` for work that waits for a CPU.",
+        "If nothing is full, find out what the slow process waits for: `strace -f -p PID` shows the call it's stuck in."
       ],
       "tier": "more",
       "part": "points"

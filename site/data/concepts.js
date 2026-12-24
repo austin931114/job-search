@@ -1,5 +1,5 @@
 // The cheat sheet (read.html): which concepts belong to which topic, and which checked sentences each of them shows. Chosen by hand.
-// Each area has a file of its own in data/concepts/, which calls add(area, { topics, lines, cards, titles, short, forms, drop, rows }). This file explains the
+// Each area has a file of its own in data/concepts/, which calls add(area, { topics, lines, cards, titles, heads, short, forms, drop, rows }). This file explains the
 // fields and says which areas a round is about.
 // These files hold choices. A fact is corrected where it stands (data/t/, data/interview/), and the sheet shows the new text. There are two
 // exceptions, which are written here: the short lines of the 15 min version (lines), and the short cells of the tables (rows). site/concepts.js puts the pieces
@@ -24,6 +24,8 @@
 //           also                smaller words that Full adds at the end
 // capital Words of data/t/ that start with a small letter there and are no command: on the sheet, where they are names in a list, with a capital one.
 // titles  Other headings for texts whose title is a question or something that a customer says.
+// heads   Plain names for paragraphs of the texts that start with a question: { 'Why two kinds of keys?': 'Two kinds of keys' }. The question pages show
+//         the question, and the sheet the name. "-" leaves the paragraph out, because it is advice for an interview.
 // short   Words whose short form the sentences of the area use and none of its concepts explains. The first time one stands on a sheet,
 //         its long form follows in brackets: "an EC2 (Amazon Elastic Compute Cloud) instance".
 // forms   Long forms that no word of data/t/ has, each with the place where it stands: { LVM: ['logical volume manager', 'linux#lvm.what:1'] }.
@@ -54,7 +56,7 @@ window.CONCEPTS = {
     'prior-authorization risk-adjustment saas-gross-margin usage-pricing outcome-pricing seat-compression data-processing-agreement fiscal-year ' +
     'continuing-resolution outcome-measure book-to-bill remediation-sla third-party-risk ssp dsp header-bidding ad-fill-rate reporting-discrepancy ' +
     'guaranteed-maximum-price design-build look-ahead-schedule recovery-schedule critical-chain iframe goroutine',
-  topics: {}, lines: {}, cards: {}, titles: {}, short: {}, drop: '', skip: '', rows: { facts: {}, commands: [], pairs: [] },
+  topics: {}, lines: {}, cards: {}, titles: {}, heads: {}, short: {}, drop: '', skip: '', rows: { facts: {}, commands: [], pairs: [] },
   forms: {
     all: {
       // on the site
@@ -117,7 +119,7 @@ window.CONCEPTS = {
   add: function (area, x) {
     var all = this, k;
     function into(to, from) { for (k in from) to[k] = from[k]; }
-    into(all.topics, x.topics); into(all.lines, x.lines); into(all.cards, x.cards); into(all.titles, x.titles);
+    into(all.topics, x.topics); into(all.lines, x.lines); into(all.cards, x.cards); into(all.titles, x.titles); into(all.heads, x.heads);
     all.short[area] = (all.short[area] || '') + ' ' + (x.short || '');
     into(all.forms[area] = all.forms[area] || {}, x.forms);
     all.drop += ' ' + (x.drop || '');

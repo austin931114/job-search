@@ -84,6 +84,8 @@
     G = (window.INTERVIEW || {})[id.slice(0, i)] || {};
     return (x.indexOf('p-') === 0 ? (G.patterns || []).filter(function (p) { return 'p-' + p.id === x; }) : (G.topics || []).filter(function (t) { return t.id === x; }))[0] || null;
   }
+  // The paragraphs, list items and rows of a table of an older section, whose longer text is HTML. A pointer names them by their number: "sup-scripts.html:3".
+  var PARA = /<(li|p|tr)\b[^>]*>(?:(?!<\/?(?:li|p|tr)\b)[\s\S])*<\/\1>/g;
   // read(p): the pieces that a pointer names, as [{ from, text }], or for a row of a table { from, cells }.
   //   id.field        all of a field: the sentences of a text, or the items of a list
   //   id.field:2-3    the sentences 2 and 3, or the items 2 and 3 of a list or a table
@@ -94,6 +96,7 @@
   function read(p) {
     var m = /^([^\s.]+)\.(\w+)(?::(\d+)(?:-(\d+))?(?:\/(\d+)(?:-(\d+))?)?)?$/.exec(p), x = m && source(m[1]), f = x && x[m[2]], out = [], list, a, b;
     if (f && f.note && !f.rows) f = f.note;
+    if (f && m[2] === 'html') f = (f.match(PARA) || []).map(function (y) { return plain(y).replace(/\s+/g, ' ').trim(); });
     if (!f) return out;
     function cut(l, a, b) { return a ? l.slice(a - 1, b || a) : l; }
     list = f.rows || (Array.isArray(f) ? f : null);
@@ -168,7 +171,7 @@
   var ADVICE = new RegExp(['\\binterview', 'out loud', '\\b(say|think|answer|practice)\\b.{0,12} aloud\\b', '\\b(a|an|the) exam\\b', 'test questions (use|ask)', 'worth saying', 'in a live task', '\\byour answer\\b',
     '\\b(you|I) (will|may|might) (hardly )?be asked', '\\b(if|when|before|unless|as soon as) they ask\\b', '\\bthey (often )?ask( (how|why|whether|what|who|which|you|about|next|for this)\\b|:? ?["\u201c]|[:.]?$)',
     '(^|[^a-z] ?)say it (in (60 seconds|one line|one sentence|words)|openly|plainly in|like this|as you go|with its cost|back)', '\\ba good answer (names|starts|holds|takes|gives)', 'heart of a good answer', '["\u201d] is a good answer',
-    '\\bcandidates?\\b', '\\bhiring manager', '\\brecruiter\\b', '\\bpostings?\\b', '\\bthe card (expects|says|names|lists)\\b', '\\bapplied (by )?20\\d\\d', '^\\s*evidence:'].join('|'), 'i');
+    '\\bcandidates?\\b', '\\bhiring manager', '\\brecruiter\\b', '\\bpostings?\\b', '\\bthe card (expects|says|names|lists)\\b', '\\bapplied (by )?20\\d\\d', '^\\s*evidence:', '\\blists? this (question|as a)\\b', '\\bthis was asked\\b', '\\bsay honestly\\b'].join('|'), 'i');
   // These say something else: a candidate key, and a posting that only names the source of a fact.
   var FINE = /\b(release )?candidate (keys?|pairs?|models?|lists?)\b|\brelease candidate\b|\bper (its|the) posting\b|\([^()]*\bposting\b[^()]*\)|\bposting (a|penalty)\b|\bby posting\b|\bor a job posting\b|\bposting (the )?goods\b|\bgoods issue posting\b|\bSAP posting\b/gi;
   // talks(t): true for a topic that is about the interview itself.
@@ -604,10 +607,34 @@
   var NAMES = { more: 'How it works', breaks: 'What goes wrong', deep: 'More detail' }, PREPARE = /prepare|before the interview|answers to avoid/i;
   // The heading of a column that holds what to answer, or of a first column with questions. An example can be a talk between two people (TALK).
   var SAYS = /^(what )?(to |you )?(ask or )?say( this| in an answer| it like this| these .*)?$|your answer|^(what )?they (often )?ask$|that follows$|^the follow-up$/i, TALK = /\b(YOU|THEY) (ASK|SAY)\b|^PROMPT\b/m;
+  // The texts were written for the question pages, where the reader answers. Here nothing asks: a talk with an interviewer ("They ask: ... You say:
+  // ...") stays out, a likely question with its answer, and in a section each key point in the words of the person who answers (spoken).
+  var ASKED = /^(follow-up chain|likely question)/i, ANSWERED = /\byou say\b[^.?!:]{0,30}:/i;
+  // spoken(text): true when somebody speaks there as "I" or "we". What stands in quotes or in `code` is not meant, and no numeral, as in "Type I".
+  function spoken(text) {
+    return /(^|[^\w'\u2019])(I|I['\u2019](d|ll|m|ve)|[Mm]y|[Mm]yself|[Ww]e|[Oo]ur)(?![\w'\u2019\/])/.test(plain(text).replace(/`[^`]*`|["\u201c][^"\u201d]*["\u201d]|'[^']*'(?!\w)|\b(tier|type|phase|part|class|level|title|stage|division|category|annex) I\b/gi, ' '));
+  }
+  // lead(x): { name, rest } of a paragraph that starts with a question in bold or in quotes, and has a plain name in data/concepts.js (heads).
+  // rest: what follows the question. "No." and "Yes." answer it, so they go with it.
+  var LEAD = /^\s*(?:\*\*([^*]*\?["\u201d]?)\*\*|<(b|strong)>([\s\S]*?\?["\u201d]?)<\/\2>|(["\u201c][^"\u201d]*\?["\u201d]))\s*/;
+  function lead(x) {
+    var m = LEAD.exec(x), name = m && at(D().heads, plain(m[1] || m[3] || m[4]).replace(/^["\u201c]|["\u201d]$/g, '').trim());
+    return name ? { name: name, rest: x.slice(m[0].length).replace(/^(no|yes|often yes|often not|hardly|not yet)[.,:]\s+(?!and\b|but\b)(\S)/i, function (all, a, b) { return b.toUpperCase(); }) } : null;
+  }
+  // The sentences of a piece of HTML. A tag that is open at the end of a sentence takes the next one along.
+  function pieces(html) {
+    var out = [], open = '';
+    html.replace(/([.!?]["\u201d)]*)\s+(?=(?:<[a-z][^>]*>)*["\u201c(]*[A-Z0-9])/g, '$1\n').split('\n').forEach(function (x) {
+      open += (open ? ' ' : '') + x;
+      if ((open.match(/<[a-z]/g) || []).length === (open.match(/<\//g) || []).length) { out.push(open); open = ''; }
+    });
+    return open ? out.concat(open) : out;
+  }
+  function plain(h) { return String(h || '').replace(/<code>([\s\S]*?)<\/code>/g, '`$1`').replace(/<[^>]+>/g, ' ').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&'); }
   // rest(ref, shown): a text or a section without the sentences that stand on the page already (shown: { pointer: true }) and without those that
   // never show here (drop, and advice for an interview). A list, a table or an example that has nothing left goes too.
   function rest(ref, shown) {
-    var t = source(ref), G = (window.INTERVIEW || {})[ref.slice(0, ref.indexOf('#'))] || {}, gone = {}, out = {}, head = '', k;
+    var t = source(ref), G = (window.INTERVIEW || {})[ref.slice(0, ref.indexOf('#'))] || {}, gone = {}, out = {}, head = '', chain = false, k;
     if (!t) return null;
     Object.keys(shown || {}).concat(split(D().drop)).forEach(function (p) {
       var m = /^(.*):(\d+)\/(\d+)(?:-(\d+))?$/.exec(p), i;
@@ -615,9 +642,22 @@
       if (!m) { gone[p] = true; read(p).forEach(function (x) { gone[x.from] = true; }); }
       else for (i = Number(m[3]); i <= Number(m[4] || m[3]); i++) gone[m[1] + ':' + m[2] + '/' + i] = true;
     });
-    function says(x) { return !advises(ref, x); }
+    function says(x) { return !advises(ref, x) && (free(ref) || !ASKED.test(x)); }
+    // A question and its spoken answer go together.
+    function talk(x) { return !free(ref) && ANSWERED.test(plain(x)); }
     // A text without its sentences of advice. Without its first sentence, the others say nothing, so advice there takes all of it along.
-    function calm(x) { var l = sentences(x); return !l.length || l.every(says) ? x : says(l[0]) ? l.filter(says).join(' ') : ''; }
+    function calm(x) {
+      var q = !free(ref) && lead(x), l = q ? sentences(q.rest) : sentences(x);
+      if (talk(x)) return '';
+      if (q) return named(q, l, '**');
+      return !l.length || l.every(says) ? x : says(l[0]) ? l.filter(says).join(' ') : '';
+    }
+    // A paragraph with its plain name in place of the question, and l, the sentences behind it. The name says what they are about, so also
+    // without its first sentence the rest is worth reading.
+    function named(q, l, mark) {
+      var ok = l.filter(function (x) { return says(plain(x)); }), rest = ok.length === l.length ? q.rest : ok.join(' ');
+      return q.name === '-' || !rest ? '' : mark + q.name + '.' + mark.replace('<', '</') + ' ' + rest;
+    }
     // One sentence of an item goes only when it never shows, or when the whole item stands on the page: half an item reads badly.
     function item(f, y, i) {
       var id = ref + '.' + f + ':' + (i + 1), l, never;
@@ -628,13 +668,15 @@
       if (l.every(function (x) { return own(gone, x.at); })) return null;
       return calm(never.length ? l.filter(function (x) { return !has(never, x); }).map(function (x) { return x.text; }).join(' ') : y);
     }
+    // A heading of a column that speaks to a candidate ("My choice") has its plain name in heads too.
+    function column(h) { return !free(ref) && own(D().heads, h) ? D().heads[h] : says(h) ? h : ''; }
     // from: the number of the first row, for a table that pointers name.
     function table(x, from) {
       var rows = x.rows.filter(function (r, i) { return !from || !own(gone, ref + '.table:' + (from + i)); }), heads = x.head || [], keep = heads.map(function (h) { return free(ref) || !SAYS.test(h); });
       function cut(l) { return l.filter(function (c, i) { return keep[i] !== false; }); }
       if (keep[0] === false) return null;
       rows = rows.filter(function (r) { return says(r[0]); }).map(function (r) { return cut(r).map(calm); }).filter(function (r) { return r.slice(1).some(Boolean); });
-      return rows.length ? { head: cut(heads).map(function (h) { return says(h) ? h : ''; }), rows: rows } : null;
+      return rows.length ? { head: cut(heads).map(column), rows: rows } : null;
     }
     // A list, a table or an example inside a text. A heading that is about the interview goes, and what stands under it stays.
     function block(y) {
@@ -651,6 +693,7 @@
     function items(f, l, from) { return l.map(function (y, i) { return item(f, y, from - 1 + i); }).filter(Boolean); }
     for (k in t) if (own(t, k)) out[k] = t[k];
     ['points', 'trap', 'deep', 'breaks', 'checks', 'more', 'frame'].forEach(function (f) { if (Array.isArray(t[f])) out[f] = items(f, t[f], 1); });
+    if (t.parts && !free(ref)) out.points = out.points.filter(function (x) { return !spoken(x); });
     if (!t.parts) {
       out.what = sentences(t.what).filter(function (x, i) { return !own(gone, ref + '.what:' + (i + 1)) && says(x); }).join(' ');
       if (t.table) out.table = table(t.table, 1);
@@ -669,6 +712,9 @@
     out.parts = [];
     t.parts.forEach(function (p) {
       var q = {}, k;
+      // What stands under a follow-up chain goes with it, up to the next heading.
+      if (p.h) chain = !free(ref) && ASKED.test(p.h);
+      if (chain) return;
       for (k in p) if (own(p, k)) q[k] = p[k];
       if (p.p) q.p = item('deep', p.p, p.at - 1);
       ['ul', 'ol'].forEach(function (k) { if (p[k]) q[k] = items('deep', p[k], p.at); });
@@ -679,9 +725,18 @@
       out.parts.push(q);
     });
     // An older section has its longer text as HTML: a box, a heading, the smallest list item or paragraph, or a line of a table with advice goes.
-    function tagged(re, x) { return x.replace(re, function (y, z) { return says(y.replace(/<[^>]+>/g, ' ')) ? y : ''; }); }
-    out.html = tagged(/<(h[34])\b[^>]*>(?:(?!<\/\1>)[\s\S])*<\/\1>/g, t.html.replace(/<div class="callout[^"]*">\s*<span class="label">([^<]*)<\/span>(?:(?!<div\b)[\s\S])*?<\/div>/g, function (x, label) { return says(label) ? x : ''; }));
-    out.html = tagged(/<(tr)\b[^>]*>(?:(?!<\/tr>)[\s\S])*<\/tr>/g, tagged(/<(li|p)\b[^>]*>(?:(?!<\/?(?:li|p)\b)[\s\S])*<\/\1>/g, out.html)).replace(/<table\b[^>]*>(?:(?!<td\b|<\/table>)[\s\S])*<\/table>/g, '');
+    function tagged(re, x) {
+      return x.replace(re, function (y) {
+        var z = y.replace(/<[^>]+>/g, ' ').trim(), m = /^(<[^>]+>)([\s\S]*)(<\/\w+>)$/.exec(y), q = !free(ref) && lead(m[2]);
+        if (q && !talk(z)) { z = named(q, pieces(q.rest), '<b>'); return z && m[1] + z + m[3]; }
+        return says(z) && !talk(z) ? y : '';
+      });
+    }
+    k = 0;
+    out.html = t.html.replace(PARA, function (y) { return own(gone, ref + '.html:' + (++k)) ? '' : y; });
+    if (t.trap.length) out.html = out.html.replace(/<div class="callout[^"]*">\s*<span class="label">Common trap<\/span>(?:(?!<div\b)[\s\S])*?<\/div>/g, '');
+    out.html = tagged(/<(h[34])\b[^>]*>(?:(?!<\/\1>)[\s\S])*<\/\1>/g, out.html.replace(/<div class="callout[^"]*">\s*<span class="label">([^<]*)<\/span>(?:(?!<div\b)[\s\S])*?<\/div>/g, function (x, label) { return says(label) ? x : ''; }));
+    out.html = tagged(/<(tr)\b[^>]*>(?:(?!<\/tr>)[\s\S])*<\/tr>/g, tagged(/<(li|p)\b[^>]*>(?:(?!<\/?(?:li|p)\b)[\s\S])*<\/\1>/g, out.html)).replace(/(<th\b[^>]*>)([^<]*)(?=<\/th>)/g, function (x, open, h) { return open + column(h); }).replace(/<table\b[^>]*>(?:(?!<td\b|<\/table>)[\s\S])*<\/table>/g, '');
     return out;
   }
   function title(ref) { var t = source(ref); return at(D().titles, ref) || (t && t.title) || ((ref.indexOf('#') < 0 && A().q(ref, null)) || {}).title || ''; }
@@ -689,5 +744,5 @@
   // there(p): true when a pointer names something that can be left out: a sentence, a row, or a whole list, table or example (se#rfp.ex).
   function there(p) { var m = /^([^\s.]+)\.(\w+)(?::(\d+))?$/.exec(p), x = m && source(m[1]), f = x && x[m[2]]; return !!(read(p).length || (f && (!m[3] || f[m[3] - 1]))); }
 
-  window.Concepts = { advises: advises, talks: talks, there: there, KINDS: KINDS, kindOf: kindOf, partsFor: partsFor, view: view, pick: pick, lines: lines, cells: cells, choices: choices, needs: needs, count: count, rest: rest, title: title, sheet: sheet, PARTS: PARTS, VERSIONS: VERSIONS, shows: shows, read: read, sentences: sentences, word: word, card: card, speller: speller, areaOf: areaOf };
+  window.Concepts = { advises: advises, spoken: spoken, talks: talks, there: there, KINDS: KINDS, kindOf: kindOf, partsFor: partsFor, view: view, pick: pick, lines: lines, cells: cells, choices: choices, needs: needs, count: count, rest: rest, title: title, sheet: sheet, PARTS: PARTS, VERSIONS: VERSIONS, shows: shows, read: read, sentences: sentences, word: word, card: card, speller: speller, areaOf: areaOf };
 })();

@@ -295,6 +295,10 @@ window.CONCEPTS.add('net', {
   drop: 'network#open.what:2 network#dns.deep:1/1 osi-model.vs:1 osi-model.test:1 dhcp.test:1 port.test:1 private-ip-range.test:1 gateway-load-balancer.test:1-2 ' +
     'public-subnet.test:1 resolver-endpoint.test:1 udp.test:2-3 tcp.more:1 ttl.vs:1 dns-record.vs:2 tls.vs:1 tls.test:3 mtu.test:2 http.more:3 http2.vs:1 http-503.more:2 ' +
     'http-504.ex:2 cloudfront.vs:1-2 privatelink.more:2 iperf3.ex:1-2 global-accelerator.more:1 network#r53pol.what:1',
+  heads: {
+    'Why two kinds of keys?': 'Two kinds of keys',
+    'Static or dynamic?': 'Static and dynamic routes'
+  },
   rows: {
     facts: {
       ports: [

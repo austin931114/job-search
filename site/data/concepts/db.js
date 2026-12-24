@@ -237,7 +237,7 @@ window.CONCEPTS.add('db', {
   },
   short: 'rds multi-az dns',
   forms: { WAL: ['write-ahead log', 'transaction-log.short:1'], LTS: ['long-term support', 'chg-db-change.points:2'], RAM: ['random-access memory', 'dram.short:1'], AOF: ['append only file', 'redis-aof.full'] },
-  drop: 'coding#fanout.more:3 bi#sql.more:1 read-replica.vs:1 having.test:1 window-function.test:1 union-all.test:1 acid.test:1-2 transaction.test:1 isolation-level.test:1 cap-theorem.test:1 normalization.test:1-2 redis-rdb.test:1 redis-aof.test:1 redis-sentinel.test:1 redis-hash-slot.test:1 mongodb-replica-set.test:1 yb-tablet.test:1 raft-consensus.test:1 singlestore-aggregator.test:1 db#slowcase.what:1-2 db#iostat.what:1-2 db#iostat.checks:2 db#acid.points:5 db#cap.points:4 db#names.points:3-4 db#names.checks:1-2 db#names.breaks:1-2 db#parts.checks:1-2 db#parts.breaks:1 db#backup.next:2',
+  drop: 'coding#fanout.more:3 bi#sql.more:1 read-replica.vs:1 having.test:1 window-function.test:1 union-all.test:1 acid.test:1-2 transaction.test:1 isolation-level.test:1 cap-theorem.test:1 normalization.test:1-2 redis-rdb.test:1 redis-aof.test:1 redis-sentinel.test:1 redis-hash-slot.test:1 mongodb-replica-set.test:1 yb-tablet.test:1 raft-consensus.test:1 singlestore-aggregator.test:1 db#slowcase.what:1-2 db#iostat.what:1-2 db#iostat.checks:2 db#acid.points:5 db#cap.points:4 db#names.points:3-4 db#names.checks:1-2 db#names.breaks:1-2 db#parts.checks:1-2 db#parts.breaks:1 db#backup.next:2 db#acid.breaks:1',
   rows: {
     facts: {
       defaults: [

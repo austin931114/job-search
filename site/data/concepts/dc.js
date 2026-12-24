@@ -236,6 +236,12 @@ window.CONCEPTS.add('dc', {
     ASHRAE: ['American Society of Heating, Refrigerating and Air-Conditioning Engineers', 'https://www.law.cornell.edu/cfr/text/10/433.3']
   },
   drop: 'pm-dcbuild.deep:44',
+  heads: {
+    'What should be settled before handover?': 'To settle before handover',
+    'How many racks does a given IT load need?': 'Racks for a given IT load',
+    'Is PUE IT energy divided by total energy?': 'PUE as IT energy divided by total energy',
+    'How is a DCIM different from a CMMS?': 'DCIM and CMMS'
+  },
   rows: {
     facts: {
       levels: [

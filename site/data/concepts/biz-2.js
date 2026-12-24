@@ -252,7 +252,32 @@ window.CONCEPTS.add('biz', {
     RCW: ['Revised Code of Washington', 'https://app.leg.wa.gov/rcw/'],
     NCPDP: ['National Council for Prescription Drug Programs', 'https://www.ncpdp.org/']
   },
-  drop: 'cftc-rule-1-35.test:1 ediscovery.test:1 legal-hold.test:1-2 worm-storage.test:1-2 finra-rule-3110.test:1 off-channel-communications.test:1 sec-rule-17a-4.test:1-2 pbc-list.test:1 trial-balance.test:1-2 complementary-user-entity-controls.test:1 soc-1-report.test:1-2 hcpcs.test:1-2 ndc.test:1 formulary.test:1 coordination-of-benefits.test:1 ms-drg.test:1 eob.test:1 material-weakness.test:1 ana-gov.trap:3 hipaa.test:1 cpt-code.test:1-2 hl7-v2.test:1 fhir.test:1 ehr.test:1 phi.test:1 business-associate-agreement.test:1 medical-loss-ratio.test:2 separation-of-duties.test:1 soc-2-report.test:1 fedramp.more:5-6 fedramp.ex:1-2 fedramp.test:1 gdb-hrdata.deep:16-17 gdb-hrdata-benefits.deep:12/3 hitrust-csf.test:1 time-to-fill.test:1 time-to-hire.test:1',
+  drop: 'cftc-rule-1-35.test:1 ediscovery.test:1 legal-hold.test:1-2 worm-storage.test:1-2 finra-rule-3110.test:1 off-channel-communications.test:1 sec-rule-17a-4.test:1-2 pbc-list.test:1 trial-balance.test:1-2 complementary-user-entity-controls.test:1 soc-1-report.test:1-2 hcpcs.test:1-2 ndc.test:1 formulary.test:1 coordination-of-benefits.test:1 ms-drg.test:1 eob.test:1 material-weakness.test:1 ana-gov.trap:3 hipaa.test:1 cpt-code.test:1-2 hl7-v2.test:1 fhir.test:1 ehr.test:1 phi.test:1 business-associate-agreement.test:1 medical-loss-ratio.test:2 separation-of-duties.test:1 soc-2-report.test:1 fedramp.more:5-6 fedramp.ex:1-2 fedramp.test:1 gdb-hrdata.deep:16-17 gdb-hrdata-benefits.deep:12/3 hitrust-csf.test:1 time-to-fill.test:1 time-to-hire.test:1 ghr-fedramp.deep:14',
+  heads: {
+    'Is a software company covered by HIPAA?': 'A software company under HIPAA',
+    "Is a sick note in the hospital's own HR files PHI?": "A sick note in the hospital's own HR files",
+    'Can we send PHI to an outside tool, such as an LLM API?': 'PHI sent to an outside tool, such as an LLM API',
+    'If PHI leaks, how fast must people be told?': 'The deadline after a leak of PHI',
+    'What does HIPAA ask of a system design?': 'What HIPAA asks of a system design',
+    'What is the minimum necessary standard, and how does it change how you query data?': 'The minimum necessary standard',
+    "A clinic asks for a patient's records for treatment. Does minimum necessary apply?": 'Records for treatment',
+    'You find patient names in application logs. What do you keep?': 'Patient names in application logs',
+    'A partner emails asking for a patient list for a study. What do you do?': 'A patient list for a study',
+    'Who decides whether it was a breach?': 'Who decides whether it was a breach',
+    'A developer gets a 401 or a 422 from our FHIR API. How do you help?': 'A 401 or a 422 from a FHIR API',
+    'How do you find out what a FHIR server supports?': 'What a FHIR server supports',
+    'Which EHRs have you used?': '-',
+    'Why do the last two months of claims look low?': 'Claims of the last two months look low',
+    'Which HL7 versions do you know?': 'HL7 versions',
+    'Can we keep a hash of the medical record number as the link?': 'A hash of the medical record number',
+    'Can we keep 5-digit ZIP codes?': '5-digit ZIP codes',
+    'We removed all 18 identifiers, but a colleague says one rare diagnosis would point to one patient. Are we done?': 'A rare diagnosis after the 18 identifiers are gone',
+    'When is expert determination worth it?': 'When expert determination is worth it',
+    'Is our company a controller or a processor?': 'Controller or processor',
+    'Is pseudonymised data anonymous?': 'Pseudonymised data',
+    'Can a health app process health data under GDPR?': 'A health app under GDPR',
+    'How do you keep PII out of support tools and logs?': 'PII in support tools and logs'
+  },
   rows: {
     facts: {
       codes: [

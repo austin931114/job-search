@@ -255,7 +255,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "ul": [
           "The API server is the front door for kubectl, the nodes and the controllers.",
           "etcd stores the state of the cluster. The scheduler picks a node for each Pod.",
-          "The controller manager compares what I asked for with what runs, and repairs it.",
+          "The controller manager compares what was asked for with what runs, and repairs it.",
           "On each node: the kubelet starts the Pods, and kube-proxy routes Service traffic.",
           "On EKS, AWS runs the control plane, and with Fargate or Auto Mode the nodes too."
         ],

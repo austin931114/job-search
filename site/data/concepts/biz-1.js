@@ -258,7 +258,7 @@ window.CONCEPTS.add('biz', {
     'outcome-seasoning': { what: 'short:1', name: 'Seasoning of outcomes', how: 'short:2', ex: '1', vs: '1', not: 'a vintage' },
     'reject-inference': { how: 'ghr-retro-study.deep:3/2', ex: '1', vs: '1', not: 'reporting declines apart' }
   },
-  titles: { 'revops#capacity': 'Quota and capacity planning', 'analytics#debitcredit': 'How debit and credit cards earn money' },
+  titles: { 'revops#gtmloop': 'What a GTM engineer builds', 'revops#capacity': 'Quota and capacity planning', 'analytics#debitcredit': 'How debit and credit cards earn money' },
   short: 'dns cname ip-address mape roc-auc pd-lgd-ead ofac-sdn-list ideal-customer-profile',
   forms: {
     SDR: ['sales development rep', 'gdb-attrib.deep:26'], CLTV: ['combined loan-to-value', 'ana-credit.next:3'],
@@ -269,7 +269,18 @@ window.CONCEPTS.add('biz', {
     ASU: ['Accounting Standards Update', 'https://www.federalreserve.gov/supervisionreg/topics/faq-new-accounting-standards-on-financial-instruments-credit-losses.htm'],
     VAMP: ['Visa Acquirer Monitoring Program', 'https://corporate.visa.com/content/dam/VCOM/corporate/visa-perspectives/security-and-trust/documents/visa-acquirer-monitoring-program-fact-sheet-2025.pdf']
   },
-  drop: 'sales-pipeline.more:2 sales-pipeline.test:1 sales-quota.test:1 salesforce-flow.test:1 winit.test:1 model-risk.test:1-3 ana-rpo.ex:1 reg-ii.ex:2-4 ana-pay.trap:2 score-cutoff.vs:1-2 first-party-fraud.test:1 third-party-fraud.test:1 document-verification.test:1 step-up-verification.test:1 sanctions-screening.test:1 fraud-label.test:1 device-intelligence.test:1 first-payment-default.test:1 reject-inference.test:1-2 construction-backlog.test:1 record-type.test:1 score-band-table.test:1 retro-study.test:1 reg-ii.test:1 winit.ex:1 fraud-label.ex:1',
+  drop: 'sales-pipeline.more:2 sales-pipeline.test:1 sales-quota.test:1 salesforce-flow.test:1 winit.test:1 model-risk.test:1-3 ana-rpo.ex:1 reg-ii.ex:2-4 ana-pay.trap:2 score-cutoff.vs:1-2 first-party-fraud.test:1 third-party-fraud.test:1 document-verification.test:1 step-up-verification.test:1 sanctions-screening.test:1 fraud-label.test:1 device-intelligence.test:1 first-payment-default.test:1 reject-inference.test:1-2 construction-backlog.test:1 record-type.test:1 score-band-table.test:1 retro-study.test:1 reg-ii.test:1 winit.ex:1 fraud-label.ex:1 revops#sqlops.more:3 revops#gtmloop.table revops#gtmloop.what:3 revops#gtmloop.more:2 revops#gtmloop.more:3 revops#gtmloop.more:4 revops#gtmloop.more:5 revops#gtmloop.more:6 revops#gtmloop.breaks:3 revops#gtmloop.what:2',
+  heads: {
+    'Why would a merchant capture at fulfillment instead of at checkout?': 'Capture at fulfillment',
+    'What can go wrong at fulfillment?': 'Faults at fulfillment',
+    'How would you move a merchant onto Shopify from another platform?': 'Moving a merchant to Shopify',
+    "A merchant asks for something the platform can't do. How do you handle it?": "Something the platform can't do",
+    'Is a 70 percent abandonment rate bad?': 'An abandonment rate of 70 percent',
+    'Why do shoppers leave at checkout?': 'Why shoppers leave at checkout',
+    "Shopify's conversion rate changed in late September 2026 with no change in orders. Why?": "Shopify's new count of sessions",
+    'Can a free shipping threshold hurt?': 'A free shipping threshold that hurts',
+    'Is GMV the same as revenue?': 'GMV and revenue'
+  },
   rows: {
     facts: {
       formulas: [
