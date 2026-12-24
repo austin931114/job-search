@@ -168,7 +168,7 @@ const topics = flat(W.SUBJECTS.map((g) => g.list.map((s) => s.id))).filter((id) 
 A.load(refs);
 const plain = (h) => letters(String(h).replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
 {
-  const bad = { draw: [], alone: [], few: [], one: [], lead: [], kind: [], points: [], tail: [], links: [], words: [], gap: [], lost: [], cut: [], deep: [], twice: [], tags: [] };
+  const bad = { draw: [], alone: [], few: [], one: [], lead: [], kind: [], points: [], tail: [], links: [], words: [], gap: [], lost: [], cut: [], deep: [], twice: [], code: [], tags: [] };
   const titles = new Set(topics.map((id) => A.topic(id).name).concat(refs.map((ref) => A.q(ref).title)));
   refs.forEach((ref) => {
     const q = A.q(ref), d = L.deepParts(q), heads = d.parts.map((p) => plain(p.name)), alone = {}, fill = {}, size = (h) => plain(h).replace(/\s/g, '').length, whole = d.parts.reduce((n, p) => n + size(p.html) + size(p.name), 0);
@@ -218,6 +218,7 @@ const plain = (h) => letters(String(h).replace(/<[^>]+>/g, ' ')).replace(/\s+/g,
     const missing = said.filter((h) => !/Answer out loud first, then open|^<p\b[^>]*>\s*<b>[^<]*<\/b>\s*<\/p>$/.test(h) && !twice(h)).map((h) => h.replace(/ Tags weigh how many [^.]*\./, '').replace(/>(<b>)?Evidence:/, '>').replace(/\s*\(less important\)/g, '')).map((h) => plain(h).replace(/\W+/g, ' ').toLowerCase().trim().split(' ').slice(-8).join(' ')).filter((s) => s.split(' ').length > 5 && there.indexOf(s) < 0);
     // Each question once, with its answer: those they may ask next, those to check yourself, and the parts.
     const asked = [].concat(d.next.map((y) => y.q), flat(d.parts.map((p) => [p.name].concat(p.name === 'Check yourself' ? parse(p.html).querySelectorAll('summary').map(text) : [])))).map((x) => plain(x).toLowerCase()).filter((x) => /\?/.test(x)), again2 = asked.filter((x, i) => asked.indexOf(x) !== i);
+    d.parts.forEach((p) => [p.name].concat((p.html.match(/<(summary|h[2-5])\b[^>]*>[\s\S]*?<\/\1>/g) || []).map(plain)).forEach((h) => { if (/\([^()]*\b(tested|not run|run in|results from)\b[^()]*\)$|^the code, tested$/i.test(h.trim())) bad.code.push(ref + ': ' + h); }));
     const same2 = d.parts.filter((p) => plain(p.html).indexOf(plain(q.short)) === 0 || (p.html.match(/<div class="callout[^"]*">\s*<span class="label">Say it in[\s\S]*?<\/b>/g) || []).some((b) => plain(b).replace(/^Say it in[^A-Z"]*/, '') === q.ask));
     if (again2.length || same2.length) bad.twice.push(ref + ': ' + (again2[0] || same2[0].name + ' has the question and its answer again'));
     const tag = /\((more|less) important\)|(<p\b[^>]*>|<summary>)\s*(<b>)?(Matters (more|less|most)\.|Evidence:|Why this is here:|Level \d+: )|<span class="label">(In one minute|(Common )?Trap)<|Tags weigh|has three levels|Everything on this topic:/.exec(d.parts.map((p) => p.name + p.html).join('<hr>'));
@@ -240,6 +241,10 @@ const plain = (h) => letters(String(h).replace(/<[^>]+>/g, ' ')).replace(/\s+/g,
   none('nothing of a deep text gets lost', bad.lost);
   none('but no question stands there twice, and no text begins with the answer above it', bad.twice);
   none('and none has a tag, a level or a box name of the old pages', bad.tags);
+  const code = 'class Bike(Courier):   # a kind of courier\n    def minutes(self):\n\n        return 3\nseat          id, status', drawn = L.hang(code);
+  same('a line of code that is too long goes on under its beginning, or under its second column', [parse(drawn).querySelectorAll('span').map((e) => e.textContent.trim() ? e.textContent : '').join('\n'), (drawn.match(/--n:\d+ch/g) || []).join(' ')], [code, '--n:2ch --n:6ch --n:2ch --n:10ch --n:14ch']);
+  same('the note on how code was checked stands under the heading', [L.noted('The ring (tested with python3 -I)'), L.noted('The code, tested'), L.noted('What the size (n) means')], [{ name: 'The ring', html: '<p class="small muted ran">Tested with Python 3.</p>' }, { name: 'The code', html: '' }, { name: 'What the size (n) means', html: '' }]);
+  none('no heading over code promises that it was tested: a small line under it says how it was checked', bad.code);
   none('a deep dive opens only about 60 lines of it', bad.deep);
 }
 
@@ -369,6 +374,8 @@ const four = topics.filter((id) => A.topic(id).core.length === 5 && A.topic(id).
   same('the deep dive is for one question: the next one opens as a quick review', [one.at('[data-depth][aria-pressed="true"]'), one.key('ArrowRight').at('[data-depth][aria-pressed="true"]')], ['Deep dive', 'Quick review']);
   const deepPlan = Object.assign({}, t.local, { 'prepSite.v1': JSON.stringify(Object.assign(JSON.parse(t.local['prepSite.v1']), { studyMode: 'deep' })) });
   same('the choice on My plan counts for every question, and an address can ask for another mode', [goto('learn.html?topic=dns&role=support', deepPlan).key('ArrowRight').key('ArrowRight').at('[data-depth][aria-pressed="true"]'), goto('learn.html?topic=dns&depth=quick&role=support', deepPlan).key('ArrowRight').at('[data-depth][aria-pressed="true"]')], ['Deep dive', 'Quick review']);
+  const code = goto('learn.html?q=' + encodeURIComponent('coding#spring') + '&role=support').click('[data-depth="deep"]').click('[data-act]').box.querySelector('.deep pre');
+  same('code is drawn line by line, and no word in it gets an explanation', [code && code.getAttribute('data-nogloss'), code && code.querySelectorAll('.ln').length > 5], ['', true]);
   const d = t.box.querySelector('details[data-fill]');
   same('a closed part is drawn when it opens', [d.querySelector('.in').kids.length, (d.open = true, d.querySelector('.in').kids.length > 0)], [0, true]);
 }

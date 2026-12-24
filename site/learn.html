@@ -15,7 +15,10 @@ header.top { position: sticky; }
 #learn .all { margin: 0 0 1.25rem; }
 #learn > .btn.big { margin-bottom: 1.5rem; }
 #learn > .howto { margin: -1rem 0 0.75rem; }
-.stepline .back { min-width: 0; max-width: 62%; }
+/* The way back takes the room that "Question 3 of 16" leaves, so both stay in one line. */
+#learn > .stepline { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+.stepline .segs { grid-column: 1 / -1; }
+.stepline .back { justify-self: start; min-width: 0; max-width: 100%; }
 .stepline .back::before { flex: none; }
 .stepline .back span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
@@ -41,6 +44,9 @@ header.top { position: sticky; }
 .answer .callout > .label { font-size: 0.94rem; font-weight: 600; letter-spacing: 0; text-transform: none; }
 .answer li, .answer p { max-width: none; }
 .answer pre, .answer .tw { overflow-x: auto; }
+/* A line of code that is too long for the screen goes on under its own beginning (LearnPage.hang). */
+.answer pre .ln { display: block; padding-left: var(--n); text-indent: calc(-1 * var(--n)); overflow-wrap: anywhere; }
+.answer .ran { margin: 0 0 0.35rem; }
 .answer.text code { white-space: normal; overflow-wrap: anywhere; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .answer.text td code, .answer.text pre code { white-space: pre-wrap; }
 .answer details:not(.fold) > summary { min-height: 44px; }
@@ -295,7 +301,14 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
   function bare(html) { return String(html || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(); }
   function plainWords(html) { return bare(html).toLowerCase().replace(/&#?\w+;/g, ' ').replace(/[^a-z0-9]+/g, ' ').trim(); }
   // Without the tags and the levels of the old pages, and with a new name for each link that has the name of an old page.
+  // A heading can say how its code was checked: "The ring (tested in Python 3.14)". This goes into a small line under it: { name, html }.
+  var NOTE = /\s*\(([^()]*\b(?:tested|not run|not compiled|run in|checked|results from|made up)\b[^()]*)\)\s*$/i;
+  function noted(name) {
+    var m = NOTE.exec(name), t = m && m[1].replace(/\s+-I\b/, '').replace(/\bpython3\b/g, 'Python 3');
+    return { name: (m ? name.slice(0, m.index) : name).replace(/^the code, tested$/i, 'The code'), html: m ? '<p class="small muted ran">' + t.charAt(0).toUpperCase() + t.slice(1) + '.</p>' : '' };
+  }
   function calm(html) {
+    html = html.replace(/(<(summary|h[3-5])\b[^>]*>)([\s\S]*?)(<\/\2>)/g, function (all, open, tag, t, close) { var x = noted(t); return open + x.name + close + x.html; });
     return named(html.replace(/\s*\((?:more|less) important\)/gi, '').replace(/(<span class="label">)(?:Common )?trap(?=<)/gi, '$1Common mistake').replace(/(<summary\b[^>]*>\s*)Level \d+: (\w)/g, function (all, open, c) { return open + c.toUpperCase(); }));
   }
   // The small lines that say why a text is here: they stand under "Who asks this", with the name of their part.
@@ -376,33 +389,13 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
       var more = beyond(html, q.short);
       return more !== null ? { name: 'The rest of the answer', html: more } : m && plainWords(m[1]) === own ? { name: 'The full answer', html: html } : null;
     }
-    var next = q.next.map(function (x) { return { q: x.q, a: named(x.a) }; }), own = plainWords(q.ask);
-    // A question to check yourself. When it is there already, its first answer gets only what this one adds.
-    function ask(d) {
-      var m = /<summary\b[^>]*>([\s\S]*?)<\/summary>([\s\S]*)<\/details>/.exec(d.html), t = plainWords(m[1]), said = t === own ? { a: [q.short].concat(q.points).join(' ') } : next.concat(check).filter(function (x) { return plainWords(x.q) === t; })[0];
-      var more = said && nodes(m[2]).filter(function (n) { return !repeats(n.html, [said.a], 0.8); }).map(function (n) { return n.html; }).join('');
-      if (!said || (t === own && more)) check.push({ q: m[1], a: calm(m[2]) }); else if (more) said.a += calm(more);
-    }
-    function part(name) { if (cur.html.trim()) out.push(cur); cur = { name: name, html: '' }; }
-    // A summary of the text: without the lines that the key points say already. One or two that are left become key points. More
-    // of them wait in a closed part, because nobody needs two lists of key points.
-    function summary(n) {
-      var above = [q.short].concat(q.points), l = (n.html.match(/<(li|p)\b[^>]*>[\s\S]*?<\/\1>/g) || []), left = l.filter(function (x) { return !repeats(x, above, 0.8); }).map(function (x) { return inside(x).trim(); });
-      if (left.length < 3 && left.length < l.length) points = points.concat(left);
-      else brief += '<ul>' + left.map(function (x) { return '<li>' + calm(x) + '</li>'; }).join('') + '</ul>';
-    }
-    // The spoken answer inside the older texts, of which the page shows the beginning: only what comes after it is left.
-    function goesOn(n) {
-      var list = nodes(inside(n.html).replace(/<p\b[^>]*>\s*<b>[\s\S]*?<\/b>\s*/, '<p>').replace('<p></p>', '')).filter(function (x) { return x.tag === 'p'; }), x = list[0] && tight(inside(list[0].html)), quoted = x && x.charAt(0) === '"' && x.split('"').length === 3 && list.length === 1;
-      return x ? beyond(quoted ? '<p>' + x.replace(/^"|"$/g, '') + '</p>' : list.map(function (y) { return y.html; }).join(''), q.short) : null;
-    }
     var list = nodes(q.deep.replace(/\s*<sup class="cite">[\s\S]*?<\/sup>/g, '').replace(/\s*<span class="tier[^>]*>[^<]*<\/span>/g, '')), i = list.length;
     // The last small lines say who asks this, and why.
     while (i && list[i - 1].tag === 'p' && has(list[i - 1], 'small') && has(list[i - 1], 'muted')) i--;
     list.slice(i).forEach(function (n) { who += why('', n.html); });
     (function go(l) {
       l.forEach(function (n) {
-        if (/^h[2-4]$/.test(n.tag)) { var t = bare(n.html).replace(/^(Deep dive|Level \d+): /, ''); part(t.charAt(0).toUpperCase() + t.slice(1)); }
+        if (/^h[2-4]$/.test(n.tag)) { var t = bare(n.html).replace(/^(Deep dive|Level \d+): /, ''); t = noted(t.charAt(0).toUpperCase() + t.slice(1)); part(t.name); cur.html = t.html; }
         else if (has(n, 'recall')) nodes(inside(n.html)).filter(function (d) { return d.tag === 'details'; }).forEach(ask);
         else if (has(n, 'card')) { part(''); go(nodes(inside(n.html))); part(''); }
         else if (has(n, 'row') && /class="btn/.test(n.html)) { stories = stories || /href="behavioral\.html/.test(n.html); }
@@ -458,6 +451,11 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
       rest.push(p);
     });
     return { open: open, rest: rest };
+  }
+
+  // The lines of a piece of code. A line that goes on starts again under its second column, or 2 letters further in than it began.
+  function hang(code) {
+    return code.replace(/\n$/, '').split('\n').map(function (l) { var m = /^( *\S+(?: \S+)* {2,})\S/.exec(l), n = m && m[1].length <= 16 ? m[1].length : /^ */.exec(l)[0].length + 2; return '<span class="ln" style="--n:' + n + 'ch">' + (esc(l) || ' ') + '</span>'; }).join('');
   }
 
   // ------------------------------------------------------------ one question
@@ -620,7 +618,7 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
       link(set ? P.href(P.START) : P.href('topics.html'), set ? 'My plan' : 'All topics', set ? 'btn primary big' : 'quiet');
   }
 
-  window.LearnPage = { read: read, run: run, written: written, to: to, open: open, order: order, came: came, after: after, soon: soon, second: second, KIND: KIND, first: first, how: how, question: question, answer: answer, last: last, rest: rest, sayTitle: sayTitle, item: item, best: best, lost: lost, nodes: nodes, deepParts: deepParts, layout: layout, lines: lines, nextTopic: nextTopic };
+  window.LearnPage = { read: read, run: run, written: written, to: to, open: open, order: order, came: came, after: after, soon: soon, second: second, KIND: KIND, first: first, how: how, question: question, answer: answer, last: last, rest: rest, sayTitle: sayTitle, item: item, best: best, lost: lost, nodes: nodes, deepParts: deepParts, layout: layout, lines: lines, hang: hang, noted: noted, nextTopic: nextTopic };
 })();
 </script>
 <script>
@@ -802,6 +800,8 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
   function dress(root) {
     A.fix(root); P.mount(root);
     each(root.querySelectorAll('table'), function (t) { if (t.closest('.tw')) return; var w = document.createElement('div'); w.className = 'tw'; t.parentNode.insertBefore(w, t); w.appendChild(t); });
+    // In code no word gets an explanation: "return orders" is no return order there.
+    each(root.querySelectorAll('pre'), function (e) { e.setAttribute('data-nogloss', ''); e = e.querySelector('code') || e; if (!e.querySelector('*')) e.innerHTML = L.hang(e.textContent); });
     each(root.querySelectorAll('.tw, pre'), function (e) { if (e.scrollWidth > e.clientWidth + 2) e.tabIndex = 0; });
     each(root.querySelectorAll('.chart svg'), function (s) {
       var t = s.querySelector('desc') || s.parentNode.querySelector('figcaption'), alt = s.getAttribute('data-alt') || s.getAttribute('aria-label') || (t ? t.textContent.trim() : '');
