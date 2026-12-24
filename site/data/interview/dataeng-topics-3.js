@@ -50,7 +50,7 @@
       terms: ["snowflake-micro-partition", "snowflake-clustering-key", "snowflake-virtual-warehouse", "snowflake-multi-cluster-warehouse"],
       see: "bi#t-speed" },
 
-    { id: "sfchange", group: "tools", imp: "more", title: "Snowflake streams, tasks, Snowpipe, Time Travel, clones and sharing",
+    { id: "sfchange", group: "tools", imp: "more", title: "Snowflake features: streams, tasks, Time Travel and sharing",
       why: "One Snowflake developer had to write a query with Time Travel, a stream and a task [[b_gd_accenture]]. A basics round covered the same parts plus cloning, data sharing, COPY and Snowpipe [[b_gd_snowcons]]. An Amazon online test asked to take rights away from roles [[b_ph_amzn_sql]].",
       what: "Snowpipe loads files as they land. A stream shows what changed in a table since it was last consumed. A task runs SQL on a schedule, or when a stream has data. Time Travel reads old versions, a clone copies a table without copying its storage, and a share gives another account read access with nothing copied.",
       q: "Write a Snowflake flow that uses a stream, a task and Time Travel.",
@@ -99,7 +99,7 @@
         { q: "What happens if nobody reads a stream for weeks?", a: "It goes stale once its offset is older than the table's retention period. Snowflake extends retention for an unread stream, up to 14 days by default; after that the stream must be recreated and the gap reloaded. [[sf_streams]]" },
         { q: "How does Snowpipe avoid loading a file twice?", a: "It keeps load metadata on each file's path and name for 14 days and skips files it has loaded. A file staged again after that can load twice, so the target still needs a dedupe key. [[sf_pipe]]" },
         { q: "Who pays for a share?", a: "The provider pays for storage, and for any reader accounts it creates. The consumer pays only for the compute it uses to query. [[sf_share]]" },
-        { q: "Merge live point of sale sales with history?", a: "Stream the sales in with Snowpipe Streaming or the Kafka connector, keep history in a clustered table, and merge with a stream and a task, or define a dynamic table over both with a target lag. [[sf_dt]] The topic Type 2 loads, late changes and early facts shows the order of loads that keeps a star schema fresh within minutes." }
+        { q: "Merge live point of sale sales with history?", a: "Stream the sales in with Snowpipe Streaming or the Kafka connector, keep history in a clustered table, and merge with a stream and a task, or define a dynamic table over both with a target lag. [[sf_dt]] The topic **Keep the history of a changing row: the daily type 2 load** shows the order of loads that keeps a star schema fresh within minutes." }
       ],
       s: "sf_streams sf_tasks sf_atbefore sf_tt sf_pipe sf_clone sf_clonestore sf_share sf_autofill sf_autofillcost sf_dt sf_spstream sf_kafka4 sf_kafka sf_revoke sf_showgrants sf_acl sf_secroles sf_grantpriv sf_grantown b_gd_accenture b_gd_snowcons b_dd_snow b_ph_amzn_sql",
       terms: ["snowflake-stream", "snowflake-task", "snowflake-time-travel", "snowpipe", "snowflake-zero-copy-clone", "snowflake-dynamic-table", "snowflake-load-metadata", "snowflake-access-control", "snowflake-future-grant"] },

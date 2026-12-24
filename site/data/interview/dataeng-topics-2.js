@@ -45,7 +45,7 @@
       terms: ["pipe-idempotency", "airflow-data-interval", "airflow-backfill", "late-arriving-fact"],
       see: "design#t-idempotency design#t-pipeline" },
 
-    { id: "cdc", group: "pipes", imp: "more", title: "Incremental loads and change data capture",
+    { id: "cdc", group: "pipes", imp: "more", title: "Load only what changed: timestamps and change data capture",
       why: "A 2026 Amazon ETL round asked how change data capture works, right after idempotency [[b_lc_amzn]]. Databricks asked how to sync two hotel databases that always change into one view [[b_dd_dbx]].",
       what: "An incremental load takes only the rows that changed since the last run. A high watermark (the latest change time already loaded) is simple but misses deletes. Log-based change data capture reads the database's own change log, so it sees every insert, update and delete, in order.",
       q: "How does change data capture work, and when would you use it instead of a timestamp filter?",
@@ -61,7 +61,7 @@
           ["Load on the source", "A query on every run", "Reads the log"],
           ["Needs", "An updated_at that every write sets", "Log access and a connector such as Debezium"]
         ] },
-        "Debezium lists the gains of log-based capture: all changes including deletes, low delay, no change to the data model, and the old state of each row. It can also take a first snapshot of the table. [[deb]] Inside Snowflake, a stream does the same job for a table; the topic Snowflake streams, tasks, Snowpipe, Time Travel, clones and sharing covers it."
+        "Debezium lists the gains of log-based capture: all changes including deletes, low delay, no change to the data model, and the old state of each row. It can also take a first snapshot of the table. [[deb]] Inside Snowflake, a stream does the same job for a table; the topic **Snowflake features: streams, tasks, Time Travel and sharing** covers it."
       ],
       breaks: [
         "A watermark on a column that some writes do not update.",

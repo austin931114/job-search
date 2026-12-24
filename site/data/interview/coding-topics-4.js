@@ -4,7 +4,7 @@
 (function () {
   var G = window.INTERVIEW.coding;
   G.topics = (G.topics || []).concat([
-    { id: "classes", group: "practical", imp: "more", title: "A class design task: a small bank, with rules kept as data",
+    { id: "classes", group: "practical", imp: "more", title: "Design a small bank in code, with rules kept as data",
       why: "In 15 of 100 reported Python questions: a simple bank (Shopify) [[c-shopify-bank]], an in-memory file store (Atlassian) [[c-atlassian]], fix a class and then extend it (American Express) [[c-amex]], and rules that keep growing (Stripe, Rippling). [[c-stripe-swe p-rippling-rules]] At Capital One, the rules for card numbers changed in the middle. [[c-capone-swe]]",
       what: "List the operations and what each returns first. Keep one store per noun, check every input before changing anything, and say how a failure is reported. Keep business rules in data, so a new rule is a new row and not new code.",
       more: [

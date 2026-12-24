@@ -387,7 +387,7 @@
           "**Two retries at the same moment.** A dict in one process does not protect two servers. Insert the key into a table with a unique key before doing anything: SQLite refused a second insert of the same key (tested), so only one request goes on to refund.",
           "**FastAPI with an ORM, at the level these rounds ask (tested with FastAPI 0.168.4 and SQLModel 0.0.51: a create returned the new id, and an unknown id gave a 404).** An ORM (object-relational mapper) maps classes to tables and objects to rows. FastAPI's tutorial uses SQLModel, built on SQLAlchemy and pydantic: a table model is a class with `table=True`; a dependency that `yield`s a `Session` gives each request its own; a create handler calls `session.add`, `session.commit` and `session.refresh`; and a read calls `session.get` and raises `HTTPException(status_code=404)` when nothing is found. [[fa-sql]]",
           "**Docs that do not match the library.** Check what is installed first: `importlib.metadata.version('pydantic')` returned '2.14.4' here (tested). [[py-importlib]] Then read the docs for that version, and try one small call in the interpreter before building on it.",
-          "**Providers behind one interface.** Write the interface first (create, list, delete), one class per provider, and a fake provider for the tests, as in A class design task: a small bank, with rules kept as data."
+          "**Providers behind one interface.** Write the interface first (create, list, delete), one class per provider, and a fake provider for the tests, as in **Design a small bank in code, with rules kept as data**."
         ]
       ],
       breaks: [

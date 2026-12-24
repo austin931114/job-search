@@ -2,7 +2,7 @@
 (function () {
   var G = window.INTERVIEW.bi;
   G.patterns = [
-    { id: "numbers", name: "Queries and numbers that must be right",
+    { id: "numbers", name: "Queries and numbers: four checks that they are right",
       ask: "A query, two totals or a slow job. They want to hear how you know that the number is right.",
       frame: [
         "**What is one row?** Say it for each table before you join.",
@@ -102,7 +102,7 @@
           ],
           why: "Two of 46 postings mention this kind of cost (our count). No report names the question." }
       ] },
-    { id: "build", name: "dbt, pipelines and Python",
+    { id: "build", name: "dbt, pipelines and Python: four checks for any change",
       ask: "How you build a change, test it, and run it twice without harm.",
       frame: [
         "**Say where the logic belongs:** which layer, which file, which step.",
@@ -229,7 +229,7 @@
           ],
           why: "A scheduling tool in 9 of 21 analytics engineer postings (our count); Airflow's own guide warns about it. [[af-best]]" }
       ] },
-    { id: "models", name: "Models, metrics and money",
+    { id: "models", name: "Data models and metrics: five questions to ask first",
       ask: "Design a table or define a number that other people will rely on.",
       frame: [
         "**Which process is this,** and who is asking?",
@@ -333,7 +333,7 @@
           ],
           why: "For jobs that work with finance. CoreWeave's posting; [[j-coreweave]] Woolpert's posting; [[j-woolpert]] Onebrief's posting. [[j-onebrief]]" }
       ] },
-    { id: "tools", name: "Power BI, Tableau, Looker and dashboards",
+    { id: "tools", name: "Power BI, Tableau and Looker: checks for a wrong number",
       ask: "What a measure shows, why a report is wrong or slow, and how to make a page useful.",
       frame: [
         "**Say which filters are active** when the number is worked out.",
@@ -450,7 +450,7 @@
           ],
           why: "For BI titles. Amazon's prep video tells BI engineer candidates to prepare this; [[amazon-bie-video]] Monzo's first interview is about your own projects. [[monzo]]" }
       ] },
-    { id: "people", name: "Cases, statistics, AI, take-homes and people",
+    { id: "people", name: "Cases, statistics and take-homes: the same four moves",
       ask: "A number moved, a test ended, or a person wants something by Friday.",
       frame: [
         "**Ask what they will do with the answer.**",

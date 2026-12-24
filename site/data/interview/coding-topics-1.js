@@ -136,7 +136,7 @@
         "**NULL-safe equality.** `a.k IS NOT DISTINCT FROM b.k` treats two NULLs as equal, and the inner join on the example then has 5 rows in PostgreSQL, SQLite and DuckDB (tested). SQLite also accepts the short form `a.k IS b.k`. Use it only when NULL really means the same thing on both sides.",
         "**A semi-join cannot fan out.** `WHERE EXISTS (SELECT 1 FROM b WHERE b.k = a.k)` returns each row of a once however many matches it has. [[pg-sub]]"
       ] },
-    { id: "dates", group: "sql", imp: "more", title: "Rolling distinct users, working days and clock-in pairs",
+    { id: "dates", group: "sql", imp: "more", title: "Dates in SQL: active users, working days and clock-in pairs",
       why: "Dates and rolling windows are in 15 of 87 reported SQL questions: hours worked from clock-in and clock-out rows (Amazon) [[c-amzn-bie-a]], sales on the first and last working day of a month (Meta) [[p-prepfully-meta]], a 3-day rolling average (Stripe) [[p-iq-stripe]], and daily, weekly and monthly active users. [[p-prachub-de2]]",
       what: "Date questions are joins and windows on a calendar. For a rolling count of distinct users, join each day to the 7 days that end on it and group; in PostgreSQL and SQLite a window function cannot count distinct values.",
       more: [

@@ -655,20 +655,20 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "topics": ["cs"],
     "roles": ["solutions", "support"],
     "imp": { "solutions": "more", "support": "less" },
-    "q": "From Monday on, a customer wants an AI assistant to answer its shoppers, with nobody checking. You expect wrong answers about returns. What do you suggest?",
+    "q": "The interviewer says: \"Tell me about a customer who wanted something that you thought was a bad idea.\" Which ending of your story is strongest?",
     "o": [
-      "Start on Monday for all topics, and correct the assistant as soon as a shopper complains",
-      "Wait with the launch until the assistant makes no mistakes at all in your own tests",
-      "Start on Monday, but a person approves each answer until its topic has passed a test",
-      "Promise 95 percent right answers, and put a note about possible errors on the page"
+      "\"They did it anyway, and after three weeks it failed, exactly as I had told them it would.\"",
+      "\"I said no, and I stayed firm for two weeks. In the end, they agreed that I was right.\"",
+      "\"We tried it on 50 of their cases. They saw where it failed, and chose a smaller start.\"",
+      "\"It was their decision. I built it as they wanted, and I put my doubts into an email.\""
     ],
     "a": [2],
-    "e": "The date and the goal stay, and the way there is safer. A topic runs alone once a test with real questions shows that it works. One interview course puts it like this: walk them through the trade-off, and agree on a plan in phases.",
+    "e": "The customer saw the problem in their own cases, kept their goal, and made the choice. A story in which you win the argument says little about how you work with customers. One interview course suggests this instead: walk them through the trade-off, and agree on a plan in phases.",
     "w": [
-      "Shoppers would find the mistakes for you, and the customer would pay for them.",
-      "A model without any mistakes won't come, so this is a no that looks like a plan.",
+      "It shows that you were right, and also that it didn't help the customer.",
+      "You won the argument, and nobody hears what the customer needed or got.",
       "",
-      "There is no test behind that number, and a note doesn't help a shopper with a wrong answer."
+      "The email protects you, but the customer still walks into the problem."
     ],
     "s": "https://www.aced.io/courses/forward-deployed-engineering/fde-behavioral/answering-customer-interaction-questions",
     "from": ["quiz-2026-12-24:talk-28"]
