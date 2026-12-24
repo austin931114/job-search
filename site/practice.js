@@ -57,7 +57,7 @@
   // ------------------------------------------------------------ a set of a plan
   // A plan says which questions come next and what is done. A set is practiced on practice.html like everything else:
   // practice.html?set=3&<plan> shows its choices, and &go=1 starts it at once, or goes on where it was left. The plan mixes the ways
-  // by itself (s.parts, from balance in ask.js), until the reader chooses others. The set is done when all its parts are done (flowCard).
+  // by itself (s.parts, from mixer in ask.js), until the reader chooses others. The set is done when all its parts are done (flowCard).
   function setHref(o, num, go) { return P.href('practice.html', 'set=' + num + (go ? '&go=1' : '') + SP.ctx(o), roleOf(o)); }
   function setWays(s) { return s.parts.map(function (x) { return x.how; }); }
   function partOf(s, how) { return s.parts.filter(function (x) { return x.how === how; })[0] || null; }

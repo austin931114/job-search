@@ -111,12 +111,12 @@ check('a plan page is drawn fast', slow < 400, slow + ' ms');
 const tech = job('aws-support', 'tech', '1d'), call = job('aws-support', 'recruiter', '1d'), test = job('aws-support', 'test', '1d'), hour = cardPlan(W.CARDS[0].id, 'tech', '1h');
 let p = plan(tech), h = X.top(p, NOW);
 check('the title is the job and the round', plain(h).indexOf('Cloud support engineer: technical round') === 0, plain(h));
-check('the line says how many questions, sets and hours, that these are enough, and that the rest is extra', plain(h).includes('60 questions in 12 sets, the most asked first. About 5 h. That\'s enough. The other 12 sets are extra.') && p.sets.length === 24, plain(h));
+check('the line says how many questions, sets and hours, that these are enough, and that the rest is extra', plain(h).includes('25 questions in 5 sets, the most asked first. About 3 h. That\'s enough. The other 4 sets are extra.') && p.sets.length === 9, plain(h));
 {
   const l = X.list(p), two = plan(job('aws-support', 'tech', '2d')), one = plan(job('aws-support', 'tech', '1h'));
-  check('the extra sets come after a tap on "Show all", with their number and hours', / Show all 24 sets, also the extra ones Not in this plan \d+ questions$/.test(plain(visible(l))) && plain(visible(X.list(p, { all: true }))).includes('Extra: 12 sets, 5 h') && !visible(l).includes('id="set-13"') && l.includes('id="set-24"'), plain(visible(l)));
-  check('2 days: the line has the hours for both, and the extra ones have theirs', /in 22 sets, the most asked first\. About 9 h 10 min\. That's enough\. The other 22 sets are extra\./.test(plain(X.top(two, NOW))) && /Extra: 22 sets, 9 h 10 min /.test(plain(X.list(two))), plain(X.top(two, NOW)));
-  check('1 hour: nothing is extra', !/enough|extra/i.test(plain(X.top(one, NOW)) + plain(X.list(one))), plain(X.top(one, NOW)));
+  check('the extra sets come after a tap on "Show all", with their number and hours', / Show all 9 sets, also the extra ones Not in this plan \d+ questions$/.test(plain(visible(l))) && /Extra: 4 sets, 2 h( \d+ min)? /.test(plain(visible(X.list(p, { all: true })))) && !visible(l).includes('id="set-6"') && l.includes('id="set-9"'), plain(visible(l)) + ' ' + plain(visible(X.list(p, { all: true }))));
+  check('2 days: the line has the hours for both, and the extra ones have theirs', /in 8 sets, the most asked first\. About 5 h\. That's enough\. The other 6 sets are extra\./.test(plain(X.top(two, NOW))) && /Extra: 6 sets, 3 h( \d+ min)? /.test(plain(X.list(two))), plain(X.top(two, NOW)) + ' ' + plain(X.list(two)).slice(-160));
+  check('1 hour: one set, and one more for a reader who knows it', plain(X.top(one, NOW)).includes('5 questions in 1 set. About 30 min. That\'s enough. One more set is extra.'), plain(X.top(one, NOW)));
 }
 {
   // The reader chooses how many questions the plan and a set have.
@@ -132,23 +132,23 @@ check('the line says how many questions, sets and hours, that these are enough, 
   S('set', 0, true); check('and of 5 again', same2(all(plan(tech)), first));
 }
 // One number for the time of a set, on every page that shows it. learn.html and practice.js take it from the same place (s.minutes, s.left).
-check('a set has one time on the plan page and on the start page, and no other number stands next to it', plain(X.next(p)).includes('5 questions, about 30 min. Read the answers, then a mock interview, a quick quiz and a task.') && plain(H.next(p, 0)).includes('5 questions, about 30 min. Read the answers, then a mock interview, a quick quiz and a task.') && p.sets[0].minutes === 30 && p.sets[0].left === 30 && !/\b(?!30 )\d+ min/.test(plain(X.inside(p, p.sets[0]) + X.list(p).replace(/<summary>[\s\S]*?<\/summary>/g, ''))), plain(X.next(p)));
+check('a set has one time on the plan page and on the start page, and no other number stands next to it', plain(X.next(p)).includes('5 questions, about 30 min. Read the answers, then a mock interview.') && plain(H.next(p, 0)).includes('5 questions, about 30 min. Read the answers, then a mock interview.') && W.Prep.mins(p.sets[0].minutes) === '30 min' && p.sets[0].left === p.sets[0].minutes && !/\b(?!30 )\d+ min/.test(plain(X.inside(p, p.sets[0]) + visible(X.list(p)))), plain(X.next(p)));
 check('an employer card names the employer and the job title', plain(X.top(plan(hour), NOW)).indexOf(W.CARDS[0].employer + ': technical round ' + W.CARDS[0].title + '.') === 0, plain(X.top(plan(hour), NOW)));
 check('without a time, the page offers to set one', /No interview time yet\. Set it/.test(plain(h)));
-check('first comes "learn"', p.next.what === 'learn' && /^practice\.html\?set=1&go=1&job=aws-support&kind=tech&time=1d/.test(hrefs(X.next(p))[0]) && /Read the answers, then a mock interview, a quick quiz and a task\./.test(X.next(p)) && /This plan has 60 questions to read, 60 to say out loud, 60 quiz questions and 6 tasks\./.test(plain(X.body(p, NOW))) && /^practice\.html\?set=1&job/.test(hrefs(X.next(p))[1]), X.next(p));
+check('first comes "learn"', p.next.what === 'learn' && /^practice\.html\?set=1&go=1&job=aws-support&kind=tech&time=1d/.test(hrefs(X.next(p))[0]) && /Read the answers, then a mock interview\./.test(X.next(p)) && /This plan has 25 questions to read, 25 to say out loud, 10 quiz questions and 2 tasks\./.test(plain(X.body(p, NOW))) && /^practice\.html\?set=1&job/.test(hrefs(X.next(p))[1]), X.next(p));
 check('"Practice this set" starts it at once', /^practice\.html\?set=2&go=1&/.test(hrefs(X.foot(p, p.sets[1])).filter((x) => /^practice/.test(x)).join()), hrefs(X.inside(p, p.sets[1])).join(' '));
 A.mark(tech, 1, 'learned'); p = plan(tech);
 check('then the mock interview of the same set', /^practice\.html\?set=1&go=1&job=aws-support&kind=tech&time=1d/.test(hrefs(X.next(p))[0]) && /You learned it\. Now a mock interview/.test(X.next(p)), hrefs(X.next(p))[0]);
-check('a learned set says so in the list, and has 20 minutes left on both pages', /^1 Set 1: [^:]* Learned 2 Set 2:/.test(plain(X.list(p))) && p.sets[0].left === 20 && /and a task, about 20 min\./.test(plain(X.next(p))) && /and a task, about 20 min\./.test(plain(H.next(p, 0))), plain(X.list(p)).slice(0, 200));
+check('a learned set says so in the list, and has 10 minutes left on both pages', /^1 Set 1: [^:]* Learned 2 Set 2:/.test(plain(X.list(p))) && p.sets[0].left === 10 && /Now a mock interview, about 10 min\./.test(plain(X.next(p))) && /Now a mock interview, about 10 min\./.test(plain(H.next(p, 0))), plain(X.list(p)).slice(0, 200) + ' ' + p.sets[0].left);
 A.mark(tech, 1, 'mocked'); p = plan(tech);
-check('then the next set', p.next.set === 2 && /^practice\.html\?set=2&go=1&/.test(hrefs(X.next(p))[0]) && /1 of 12 sets done\. About 4 h 30 min left\./.test(plain(X.top(p, NOW))), plain(X.top(p, NOW)));
+check('then the next set', p.next.set === 2 && /^practice\.html\?set=2&go=1&/.test(hrefs(X.next(p))[0]) && /1 of 5 sets done\. About 2 h 35 min left\./.test(plain(X.top(p, NOW))), plain(X.top(p, NOW)));
 {
   // A set that was gone through, with answers rated Not yet, says so. The green tick comes when they are all Got it.
   const r = p.sets[0].refs, line = () => part(X.list(plan(tech)), /(<li id="set-1"[\s\S]*?<\/a>)/), seg = () => part(X.top(plan(tech), NOW), /class="segs"[^>]*>(<i[^>]*>)/);
   r.forEach((x) => A.rate(x, 'got')); check('a set with all answers Got it has the green tick', /class="done"/.test(line()) && !/Not yet/.test(line()) && /class="on"/.test(seg()), line());
   r.slice(0, 2).forEach((x) => A.rate(x, 'again'));
   check('a done set with 2 answers rated Not yet says so, and has no green tick', /class="again"/.test(line()) && /, done, *2 Not yet/.test(plain(line())) && /class="again"/.test(seg()), line());
-  check('it still counts as done', /1 of 12 sets done/.test(plain(X.top(plan(tech), NOW))) && plan(tech).next.set === 2);
+  check('it still counts as done', /1 of 5 sets done/.test(plain(X.top(plan(tech), NOW))) && plan(tech).next.set === 2);
   const later = Date.now() + 11 * 60000, link = part(X.next(plan(tech), later), /(<a class="quiet" href="[^"]*">Repeat 2 questions<\/a>)/);
   check('10 minutes later the plan offers to repeat them, with the same link as the start page', /^<a class="quiet" href="mock\.html\?again=1/.test(link) && H.next(plan(tech), 2).includes(link) && !/Repeat/.test(X.next(plan(tech), Date.now())), plain(X.next(plan(tech), later)));
   r.forEach((x) => A.rate(x, 'got'));
@@ -160,7 +160,7 @@ check('then the next set', p.next.set === 2 && /^practice\.html\?set=2&go=1&/.te
   check('a tap on the time left starts a new clock', /data-clock="1d"/.test(X.change(plan(o), NOW)) && /data-clock="4h"/.test(X.change(plan(o), NOW)));
 }
 A.mark(test, 1, 'learned'); p = plan(test);
-check('an online test has a quick quiz', /^practice\.html\?set=1&go=1&job=aws-support&kind=test/.test(hrefs(X.next(p))[0]) && /Now a quick quiz and a task/.test(plain(X.next(p))) && !/[Mm]ock interview/.test(X.next(p) + X.inside(p, p.sets[0])), hrefs(X.next(p))[0]);
+check('an online test has a quick quiz', /^practice\.html\?set=1&go=1&job=aws-support&kind=test/.test(hrefs(X.next(p))[0]) && /Now a quick quiz, about 15 min/.test(plain(X.next(p))) && !/[Mm]ock interview/.test(X.next(p) + X.inside(p, p.sets[0])), hrefs(X.next(p))[0]);
 
 // ---------------------------------------------------------------- a round with fewer questions than the time allows
 p = plan(call);
@@ -178,7 +178,7 @@ check('once such a set is begun, it is the next step', p.next.set === y.more[0].
 check('and the extra sets are shown then, without the ones that are done', /^Extra: \d+ sets?, [^S]*Set /.test(plain(visible(X.list(p)))), plain(visible(X.list(p))).slice(0, 120));
 p = plan(hour); p.sets.forEach((s) => A.mark(hour, s.num, 'mocked')); p = plan(hour);
 p.sets[0].refs.slice(0, 2).forEach((r) => A.rate(r, 'again')); h = X.next(plan(hour));
-check('when every set is done: a full mock interview, and the questions rated Not yet', /Your 3 sets are done/.test(h) && /2 questions rated Not yet/.test(h) && hrefs(h).some((x) => /mock\.html\?refs=[^&]+,[^&]+&/.test(x)), plain(h));
+check('when every set is done: a full mock interview, and the questions rated Not yet', /Your set is done/.test(h) && /2 questions rated Not yet/.test(h) && hrefs(h).some((x) => /mock\.html\?refs=[^&]+,[^&]+&/.test(x)), plain(h));
 check('the start page then leads to the plan', /^plan\.html\?/.test(H.step(plan(hour))));
 check('the last morning repeats the questions rated Not yet', /2 questions/.test(X.morning(plan(hour))) && /Right before the interview/.test(X.morning(plan(hour))), plain(X.morning(plan(hour))));
 
@@ -314,7 +314,7 @@ check('a second interview is a job, not a plan of your own', H.offers('also').ev
   const N = page(P.START, {}), HN = N.HomePage, got = {};
   check('"No job yet" keeps the choice of the round', HN.hasRound('new:') && HN.hasRound('job:swe') && !HN.hasRound('mix:x') && !/ hidden/.test(part(HN.picker({ job: 'new:', kind: 'tech', time: '1d' }), /(<div id="round"[^>]*>)/)));
   KINDS.forEach((k) => { const x = HN.planOf({ job: 'new:', kind: k, time: '1d' }), q = N.Ask.plan(x); got[k] = { q, x, title: plain(N.PlanPage.top(q, NOW)) }; });
-  check('it makes a plan with the name of the round', got.tech.title.indexOf('Technical round 60 questions in 12 sets') === 0 && KINDS.every((k) => got[k].q.kind === k && got[k].q.test === (k === 'test') && got[k].q.sets.length > 5), got.tech.title);
+  check('it makes a plan with the name of the round', /^Technical round \d+ questions in [45] sets/.test(got.tech.title) && KINDS.every((k) => got[k].q.kind === k && got[k].q.test === (k === 'test') && got[k].q.sets.length > 4), got.tech.title);
   check('each round has its own questions, and all of them are reported for it', new Set(KINDS.map((k) => got[k].q.sets[0].refs.join())).size === 4 && KINDS.every((k) => N.Ask.list(got[k].x).every((r) => r.n > 0 && Object.keys(N.ASKED.jobs).some((f) => ((N.ASKED.jobs[f] || {})[k] || []).some((y) => y[1] && N.Ask.moved(y[0]) === r.ref)))));
   check('its first set has 3 topics or more, and the start page goes on with it', KINDS.every((k) => new Set(got[k].q.sets[0].refs.map(N.Ask.topicOf)).size >= 3) && (N.StudyPlan.remember(got.final.x), HN.lastPlan().kind === 'final') && /^practice\.html\?set=1&go=1&mix=/.test(HN.step(N.Ask.plan(HN.lastPlan()))), HN.step(N.Ask.plan(HN.lastPlan())));
 }

@@ -292,14 +292,17 @@ const buttons = (h) => (h.match(/<button[^>]*>[^<]*/g) || []).map((x) => ({ name
   X.tap(p, 'spec', 'ship'); X.tap(p, 'tools', 'azure'); X.tap(p, 'tools', 'python');
   same('three taps choose a specialty and two tools', buttons(X.focus(p)).filter((x) => x.on).map((x) => x.name), ['Shipping', 'Python', 'Azure']);
   check('its heading says what is chosen', /<h2>Focus \(optional\) <span>Shipping, Python, and Azure<\/span>/.test(X.focus(p)), X.focus(p).slice(0, 160));
-  const line = plain(X.result(p));
-  check('one line says what this does to the plan', /^Adds [^.]+\. More on [^.]*Docker[^.]*\. Moves [^.]*Lambda[^.]* to extra\.$/.test(line) && !/undefined|\b(docker|dns)\b/.test(line), line);
+  // With two days it adds topics. The plan with all questions has them anyway, so there it moves others to the extra sets.
+  const says = (time) => plain(X.result(Object.assign({}, p, { time }))), two = says('2d'), every = says('all');
+  check('one line says what this does to the plan', /^Adds [^.]+\. More on [^.]*Docker[^.]*\.$/.test(two) && /^More on [^.]*Docker[^.]*\. Moves [^.]*Lambda[^.]* to extra\.$/.test(every) && !/undefined|\b(docker|dns)\b/.test(two + every), two + ' ' + every);
   // Each name in the line, against the sets of the two plans.
-  const inPlan = (c) => { const q = H.Ask.plan({ choices: Object.assign({ job, kind: 'tech' }, c), time: '1d' }), n = {}; q.sets.slice(0, q.enough).forEach((s) => s.refs.forEach((r) => { const t = H.Ask.shortName(H.Ask.topicOf(r)); n[t] = (n[t] || 0) + 1; })); return n; };
-  const n0 = inPlan({}), n1 = inPlan({ spec: ['ship'], tools: ['azure', 'python'] }), named = (re) => ((re.exec(line) || [])[1] || '').split(/, and |, | and /).filter((x) => x && !/^\d+ more$/.test(x));
-  const adds = named(/Adds (.*?)\./), more = named(/More on (.*?)\./), moves = named(/Moves (.*?) to extra/);
-  check('and every name in it is true', adds.length && more.length && moves.length && adds.every((t) => !n0[t] && n1[t]) && more.every((t) => n0[t] && n1[t] > n0[t]) && moves.every((t) => n0[t] && !n1[t]), JSON.stringify([adds, more, moves].map((l) => l.map((t) => t + ' ' + (n0[t] || 0) + '>' + (n1[t] || 0)))));
-  same('each choice is named in turn, its most important topic first', more.slice(0, 3), ['Docker', 'Azure', 'build pipelines']);
+  const inPlan = (c, time) => { const q = H.Ask.plan({ choices: Object.assign({ job, kind: 'tech' }, c), time }), n = {}; q.sets.slice(0, q.enough).forEach((s) => s.refs.forEach((r) => { const t = H.Ask.shortName(H.Ask.topicOf(r)); n[t] = (n[t] || 0) + 1; })); return n; };
+  const named = (line, re) => ((re.exec(line) || [])[1] || '').split(/, and |, | and /).filter((x) => x && !/^\d+ more$/.test(x));
+  [['2d', two], ['all', every]].forEach(([time, line]) => {
+    const n0 = inPlan({}, time), n1 = inPlan({ spec: ['ship'], tools: ['azure', 'python'] }, time), adds = named(line, /Adds (.*?)\./), more = named(line, /More on (.*?)\./), moves = named(line, /Moves (.*?) to extra/);
+    check('and every name in it is true (' + time + ')', more.length && adds.length + moves.length && adds.every((t) => !n0[t] && n1[t]) && more.every((t) => n0[t] && n1[t] > n0[t]) && moves.every((t) => n0[t] && !n1[t]), JSON.stringify([adds, more, moves].map((l) => l.map((t) => t + ' ' + (n0[t] || 0) + '>' + (n1[t] || 0)))));
+  });
+  same('each choice is named in turn, its most important topic first', named(every, /More on (.*?)\./), ['Docker', 'Azure', 'Python']);
   const o = X.planOf(p), m = H.StudyPlan.mixOf(o.mix);
   same('the plan has these choices, and a name by itself', [o, m.spec, m.tools, m.job, m.kind], [{ mix: 'Cloud support, Shipping, Python, Azure', time: '1d', role: 'support' }, ['ship'], ['azure', 'python'], job, 'tech']);
   same('the same choices again open the same plan', [X.planOf(p).mix, Object.keys(H.StudyPlan.mixes()).length], [o.mix, 1]);
@@ -355,9 +358,9 @@ const buttons = (h) => (h.match(/<button[^>]*>[^<]*/g) || []).map((x) => ({ name
 // The text of an employer card loads after the tap. Until then the page can't know what the plan gets, so it says nothing instead of
 // something wrong: here, that a topic moves to extra which the card names.
 {
-  const id = 'alarmcom-devops-engineer', before = page({}), after = page({}, [id]), pick = (w) => { w.draws('index.html'); const p = w.HomePage.empty({ job: 'card:' + id }); w.HomePage.tap(p, 'spec', 'platform'); return p; }, p0 = pick(before), p1 = pick(after);
+  const id = 'alarmcom-devops-engineer', before = page({}), after = page({}, [id]), pick = (w) => { w.draws('index.html'); const p = Object.assign(w.HomePage.empty({ job: 'card:' + id }), { time: 'all' }); w.HomePage.tap(p, 'spec', 'platform'); return p; }, p0 = pick(before), p1 = pick(after);
   same('without the text of the card there is no line, and the page knows which file it needs', [before.HomePage.result(p0), before.HomePage.files(p0)], ['', ['data/card/' + id + '.js']]);
-  const line = after.HomePage.result(p1), extra = after.Ask.topics({ choices: { card: id, kind: 'tech', spec: ['platform'] }, time: '1d' }).filter((t) => t.level === 'extra').map((t) => after.Ask.shortName(t.id));
+  const line = after.HomePage.result(p1), extra = after.Ask.topics({ choices: { card: id, kind: 'tech', spec: ['platform'] }, time: 'all' }).filter((t) => t.level === 'extra').map((t) => after.Ask.shortName(t.id));
   check('with it, the line names only topics that are really extra', /Moves .* to extra/.test(line) && /Moves (.*) to extra/.exec(line)[1].replace(/<[^>]+>/g, '').split(/, and |, | and /).every((x) => extra.includes(x)), line + ' | ' + extra.join());
   same('a job without a card needs no file', before.HomePage.files(before.HomePage.empty({ job: 'job:devops' })), []);
 }
@@ -404,7 +407,7 @@ const buttons = (h) => (h.match(/<button[^>]*>[^<]*/g) || []).map((x) => ({ name
   check('one control with three choices, and Normal is on', (row(l0, 'dns').match(/data-level/g) || []).length === 3 && on('dns') === 'normal' && />More<.*>Normal<.*>Off</.test(row(l0, 'dns')), row(l0, 'dns'));
   check('it says why the topic is there, and what it gives', /^From the job\. \d+ questions?, the first in set \d+\.$/.test(plain(/<small>(.*?)<\/small>/.exec(row(l0, 'dns'))[1])), plain(row(l0, 'dns')));
   const first = AX.plan(std), effect = (p) => p.enough + ' sets, ' + p.sets.slice(0, p.enough).reduce((n, s) => n + s.refs.length, 0) + ' questions';
-  check('the bar shows the sets and the time', plain(X.dock(e)).indexOf(effect(first)) === 0 && /about 5 h/.test(X.dock(e)) && /<a class="btn primary[^>]*>Done</.test(X.dock(e)) && /data-undo[^>]* disabled/.test(X.dock(e)), plain(X.dock(e)));
+  check('the bar shows the sets and the time', plain(X.dock(e)).indexOf(effect(first)) === 0 && /about 3 h/.test(X.dock(e)) && /<a class="btn primary[^>]*>Done</.test(X.dock(e)) && /data-undo[^>]* disabled/.test(X.dock(e)), plain(X.dock(e)));
   check('one main button, and nothing is saved by looking', (h.match(/class="btn primary/g) || []).length === 1 && !Object.keys(SX.mixes()).length);
 
   // A tap on the choice that is on already changes nothing, so it makes no plan of your own.

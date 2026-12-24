@@ -149,7 +149,11 @@ function compute(data) {
   list.forEach((s) => split(s.deeper).forEach((r) => put(find(W, r), s.id)));
   // Told better in another guide: no subject page shows it, so it opens in its own guide.
   Object.keys(W.INTERVIEW).forEach((g) => { const G = W.INTERVIEW[g]; (G.topics || []).forEach((t) => put(find(W, g + '#' + t.id), '')); (G.patterns || []).forEach((p) => put(find(W, g + '#p-' + p.id), '')); (G.scenarios || []).forEach((c) => put(findCase(W, g + '#' + c.id), '')); });
-  return { picks: out, places };
+  // Which exercises are for which roles: a page shows only those of the reader's role, so a plan counts no others.
+  const roles = {};
+  W.SCEN.forEach((x) => { const k = (x.roles || []).slice().sort().join(' '); (roles[k] = roles[k] || []).push(x.id); });
+  Object.keys(roles).forEach((k) => { roles[k] = roles[k].join(' '); });
+  return { picks: out, places, roles };
 }
 
 function draw(res) {
@@ -157,7 +161,8 @@ function draw(res) {
   return '// Written by tools/subject-picks.js. Do not edit by hand: change data/subjects.js, then run node tools/subject-picks.js.\n' +
     '// PICKS, for each subject: the ids of its questions (q), exercises (ex) and terms (term), and the data files that hold its texts.\n' +
     '// PLACES, for each topic, pattern, case and section: its title, the subject that shows it (empty: only its own guide), and its tag.\n' +
-    'window.PICKS = {\n' + lines(res.picks) + '\n};\nwindow.PLACES = {\n' + lines(res.places) + '\n};\n';
+    '// EX_ROLES, for each group of roles: the ids of the exercises that are for them.\n' +
+    'window.PICKS = {\n' + lines(res.picks) + '\n};\nwindow.PLACES = {\n' + lines(res.places) + '\n};\nwindow.EX_ROLES = {\n' + lines(res.roles) + '\n};\n';
 }
 
 module.exports = { load, compute, draw, find, findCase, cited, split, OUT };

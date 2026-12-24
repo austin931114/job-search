@@ -332,7 +332,7 @@ const four = topics.filter((id) => A.topic(id).core.length === 5 && A.topic(id).
 {
   const t = goto('learn.html?topic=' + four + '&role=support'), key = (i) => A.keyOf(F.core[i]);
   same('the page starts on the first screen, with the menu on Questions', [t.at('h1'), t.menu, t.has('.dock')], [F.name, 'learn.html', false]);
-  check('it says how many questions there are, and how long they take', /^5 questions, about 10 minutes$/.test(t.at('.lead')), t.at('.lead'));
+  check('it says how many questions there are, and how long they take', /^5 questions, about 20 min$/.test(t.at('.lead')), t.at('.lead'));
   t.click('.btn.primary');
   same('Start opens the first question, alone', [t.q, t.at('.where'), t.segs, t.has('.answer'), t.box.querySelectorAll('.dock button').map(text), t.at('.hint')], [F.core[0], 'Question 1 of 5', 'now - - - -', false, ['Show the answer'], 'Say your answer out loud first.']);
   check('the focus is on the question', El.active.tag === 'h1', El.active.tag);
@@ -425,7 +425,7 @@ const four = topics.filter((id) => A.topic(id).core.length === 5 && A.topic(id).
   t.click('.btn.primary');
   s.refs.forEach(() => t.rate('got'));
   const card = (x) => [x.at('.nextup h2'), x.at('.nextup h2 + p') || text(x.box.querySelector('.nextup').kids[2]), primary(x.box), x.box.querySelector('.nextup a').getAttribute('href')];
-  same('at its end the mock interview with the same questions is next', [t.at('h1'), t.at('.last .lead')].concat(card(t)), ['You learned set 1', s.title + '. Got it: ' + n + ' of ' + n + '.', 'Mock interview', 'The same ' + n + ' questions, out loud, about ' + n + ' minutes', ['Start the mock interview'], 'mock.html?set=1&' + plan + '&role=support']);
+  same('at its end the mock interview with the same questions is next', [t.at('h1'), t.at('.last .lead')].concat(card(t)), ['You learned set 1', s.title + '. Got it: ' + n + ' of ' + n + '.', 'Mock interview', 'The same ' + n + ' questions, out loud, about 10 min', ['Start the mock interview'], 'mock.html?set=1&' + plan + '&role=support']);
   // One next step for a set that is learned: on its first screen, on its last one, and on the plan page (what: 'mock').
   const again = () => goto('learn.html?set=1&' + plan + '&role=support', t.local);
   same('its first screen has the same next step now, and a way to learn it again', [card(again()), again().at('.howto'), again().w.Ask.plan({ job: 'aws-support', kind: 'tech', time: '1d' }).next], [card(t), 'Learn the ' + n + ' questions again', { set: 1, what: 'mock' }]);
@@ -439,10 +439,10 @@ const four = topics.filter((id) => A.topic(id).core.length === 5 && A.topic(id).
   s.refs.forEach(() => two.rate('got'));
   two.w.run('practice.js');
   const o1 = { job: 'aws-support', kind: 'tech', time: '1d' }, picked = Object.keys(two.w).map((k) => two.w[k]).filter((x) => x && typeof x.pick === 'function' && typeof x.offers === 'function')[0].pick({ set: 1 }, o1);
-  same('the last screen says how many older questions the mock interview has', [picked.older, two.at('.nextup').indexOf('The same ' + n + ' questions and 2 older ones, out loud, about ' + (n + 2) + ' minutes') > 0], [2, true]);
+  same('the last screen says how many older questions the mock interview has', [picked.older, two.at('.nextup').indexOf('The same ' + n + ' questions and 2 older ones, out loud, about 15 min') > 0], [2, true]);
   // Some are answered, one of them by its address: the others are next.
   const some = goto('learn.html?set=1&' + plan + '&q=' + encodeURIComponent(s.refs[n - 2]) + '&role=support'); some.rate('got'); some.rate('got');
-  same('with open questions the last screen says how many are done, and the others are next', [some.at('h1')].concat(card(some).slice(0, 3)), ['2 of ' + n + ' questions done', 'The other ' + (n - 2) + ' questions', 'About ' + 2 * (n - 2) + ' minutes', ['Continue with question 1']]);
+  same('with open questions the last screen says how many are done, and the others are next', [some.at('h1')].concat(card(some).slice(0, 3)), ['2 of ' + n + ' questions done', 'The other ' + (n - 2) + ' questions', 'About 10 min', ['Continue with question 1']]);
   same('and the button leads there', some.click('.nextup a').q, s.refs[0]);
   const test = goto('learn.html?set=1&job=' + W.StudyMap.jobs()[0].id + '&kind=test&time=1d&role=support');
   check('a set for an online test ends with a quick quiz', /Then comes a quick quiz\./.test(test.at('.all')), test.at('h1') + ' ' + test.at('.all'));

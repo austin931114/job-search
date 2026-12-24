@@ -11,6 +11,12 @@
   function subject(id) { return index()[id] || null; }
   function groupOf(id) { index(); return GROUP[id] || null; }
   function picks(id) { return (window.PICKS || {})[id] || { q: '', ex: '', term: '', files: '' }; }
+  // The tasks of a subject that are for this role. The pages with tasks show no others (Prep.forRole).
+  var ROLES = null;
+  function tasksFor(id, role) {
+    if (!ROLES) { ROLES = {}; Object.keys(window.EX_ROLES || {}).forEach(function (r) { split(window.EX_ROLES[r]).forEach(function (x) { ROLES[x] = split(r); }); }); }
+    return split(picks(id).ex).filter(function (x) { return role === 'all' || (ROLES[x] || []).indexOf(role) >= 0; });
+  }
 
   // ------------------------------------------------------------ jobs and study sheets
   function jobs() { return (window.PATHS || {}).jobs || []; }
@@ -137,7 +143,7 @@
   function plural(n, one, many) { return n + ' ' + (n === 1 ? one : many || one + 's'); }
 
   window.StudyMap = {
-    split: split, subject: subject, groupOf: groupOf, picks: picks, jobs: jobs, job: job, sheet: sheet, quizIds: quizIds,
+    split: split, subject: subject, groupOf: groupOf, picks: picks, tasksFor: tasksFor, jobs: jobs, job: job, sheet: sheet, quizIds: quizIds,
     quizHref: quizHref, exHref: exHref, stems: stems, fit: fit, bestOf: bestOf, teacherOf: teacherOf, readHref: readHref,
     findSubjects: findSubjects, plural: plural
   };

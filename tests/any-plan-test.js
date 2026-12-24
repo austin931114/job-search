@@ -11,14 +11,14 @@ const make = (choices, time) => A.plan({ choices, time: time || '1d' }), enough 
 // ---------------------------------------------------------------- the line that says what a choice does
 // It says "stays the same" only when that is so, for each specialty and each tool of every job.
 {
-  const F = W.Focus, bad = [], said = {}, line = (job, what, id) => F.line(SP.choices({ job, kind: 'tech', [what]: [id] }), '1d');
+  const F = W.Focus, bad = [], said = {}, line = (job, what, id, time) => F.line(SP.choices({ job, kind: 'tech', [what]: [id] }), time || '1d');
   W.PATHS.jobs.map((j) => j.id).forEach((job) => [['spec', W.FOCUS.specialties], ['tools', W.FOCUS.tools]].forEach(([what, list]) => list.filter((x) => job in x.jobs).forEach((x) => {
     const l = said[job + ' ' + x.id] = line(job, what, x.id), same = enough(make({ job, kind: 'tech', [what]: [x.id] })).join(' ') === enough(make({ job, kind: 'tech' })).join(' ');
     if (/stays the same/.test(l) !== same) bad.push(job + ' ' + x.id + ': ' + l);
   })));
   check('the line says that nothing changes only when nothing does (' + Object.keys(said).length + ' choices)', !bad.length && Object.keys(said).length > 400, bad.length + ' ' + bad.slice(0, 5).join(' | '));
-  same('a topic that only comes earlier is named', [said['bizops excel'], said['ie sql']], ['Puts Excel earlier.', 'Puts SQL earlier.']);
-  same('and a choice with single questions has its own name', said['gtm clay'], 'Puts Clay earlier.');
+  same('a topic that only comes earlier is named', [line('bizops', 'tools', 'excel', 'all'), line('ie', 'tools', 'sql', 'all')], ['Puts Excel earlier.', 'Puts SQL earlier.']);
+  same('and a choice with single questions has its own name', [said['gtm clay'], line('gtm', 'tools', 'clay', 'all')], ['Adds 1 question on Clay.', 'Puts Clay earlier.']);
   same('when only other questions move, it says that too', said['controls p6'], 'The same questions, in a slightly different order.');
 }
 

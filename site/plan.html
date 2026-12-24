@@ -380,7 +380,7 @@ main.one > .segs { margin: 0 0 1.1rem; }
       item('am:brief', 'Read one page with the likely questions and a checklist', A.href.brief(p.o), 'Last 10 minutes') + '</ul>');
   }
 
-  // What the sets that are enough are made of, all together: the mix that Ask.plan balanced, or the reader's own.
+  // What the sets that are enough are made of, all together: the mix of Ask.plan, or the reader's own.
   function mixed(p) {
     var sum = { read: 0, mock: 0, quiz: 0, tasks: 0 }, l;
     own(p).sets.forEach(function (s) { s.parts.forEach(function (x) { sum[x.how] += x.n; }); });

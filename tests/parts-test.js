@@ -14,12 +14,12 @@ const place = (p, id) => enough(p).findIndex((r) => A.topicOf(r) === id), count 
 {
   const job = { job: 'support', kind: 'tech' }, bare = make(job), names = (post) => Object.assign({ post }, job);
   same('a plan keeps the topics of a posting', [SP.choices(names(['dbt', 'sql'])).post, SP.choices({}).post], [['dbt', 'sql'], []]);
-  // dbt: no report on this round names it. linux-net: some do, and it comes late. terraform: one does, and it comes too late for a day.
+  // dbt: no report on this round names it. db-slow: some do, and it comes late. terraform: one does, and it comes too late for a day.
   check('a topic of the posting that no report on the round names gets two questions', count(bare, 'dbt') === 0 && count(make(names(['dbt'])), 'dbt') === 2, count(bare, 'dbt') + ' ' + count(make(names(['dbt'])), 'dbt'));
   check('so does one that few reports name', count(bare, 'terraform') < 2 && count(make(names(['terraform'])), 'terraform') === 2, count(bare, 'terraform') + ' ' + count(make(names(['terraform'])), 'terraform'));
   check('also in a plan of one hour', count(make(names(['dbt']), '1h'), 'dbt') > 0);
-  check('one that reports name comes earlier', place(bare, 'linux-net') > 0 && place(make(names(['linux-net'])), 'linux-net') < place(bare, 'linux-net'), place(bare, 'linux-net') + ' ' + place(make(names(['linux-net'])), 'linux-net'));
-  const rest = (p) => enough(p).filter((r) => !['dbt', 'linux-net'].includes(A.topicOf(r))).slice(0, 20), order = rest(bare).filter((r) => enough(make(names(['dbt', 'linux-net']))).includes(r));
+  check('one that reports name comes earlier', place(bare, 'db-slow') > 0 && place(make(names(['db-slow'])), 'db-slow') < place(bare, 'db-slow'), place(bare, 'db-slow') + ' ' + place(make(names(['db-slow'])), 'db-slow'));
+  const rest = (p) => enough(p).filter((r) => !['dbt', 'linux-net'].includes(A.topicOf(r))).slice(0, 20), order = rest(bare).filter((r) => enough(make(names(['dbt', 'linux-net']), '2d')).includes(r));
   check('and the other questions stay', order.length >= 18, order.length);
   same('a recruiter call does not ask about it', enough(make({ job: 'support', kind: 'recruiter', post: ['dbt'] })), enough(make({ job: 'support', kind: 'recruiter' })));
   // Azure is extra when only AWS is chosen, but not when the posting names it. What the owner says comes last.
@@ -28,7 +28,7 @@ const place = (p, id) => enough(p).findIndex((r) => A.topicOf(r) === id), count 
   same('without the posting, the plan is as if it had never been there', sets(make(Object.assign({}, names(['dbt', 'azure']), { post: [] }))), sets(bare));
   const no = make({ post: ['dbt', 'sql'] }), round = make({ kind: 'tech', post: ['dbt'] });
   check('it makes a plan alone, without a job', no.sets.length > 0 && no.sets.every((s) => s.refs.every((r) => ['dbt', 'sql'].includes(A.topicOf(r)))), sets(no).join(' | '));
-  check('and for a round without a job', count(round, 'dbt') === 2 && enough(round).length > 20);
+  check('and for a round without a job', count(round, 'dbt') === 2 && enough(round).length >= 20, count(round, 'dbt') + ' of ' + enough(round).length);
   const row = A.topics({ choices: SP.choices(names(['dbt', 'linux-net'])), time: '1d' }), why = (id) => row.filter((t) => t.id === id)[0].why;
   same('the list of topics says that they come from the posting', [why('dbt'), why('linux-net'), why('sql').what], [{ what: 'card', name: '' }, { what: 'card', name: '' }, 'job']);
   // The cheat sheet asks with only the job and the round, or with an employer card.
@@ -51,7 +51,7 @@ const place = (p, id) => enough(p).findIndex((r) => A.topicOf(r) === id), count 
   const TEXT = 'Senior Support Engineer\nYou help customers at the harbor with their cargo. You know cranes and sails.\nExperience with pipelines, tables, and Anchorsoft.\nzebrafish\nGreat benefits, such as a rope.';
   const buttons = (h) => [...h.matchAll(/<button[^>]*data-focus="(\w+)"[^>]*data-id="([^"]*)"[^>]*aria-pressed="(\w+)"[^>]*>(.*?)<\/button>/g)].map((m) => ({ what: m[1], id: m[2], on: m[3] === 'true', words: (/<small>(.*?)<\/small>/.exec(m[4]) || [])[1] || '' }));
   const pressed = (h) => buttons(h).filter((b) => b.on).map((b) => b.what + ' ' + b.id + ': ' + b.words);
-  const { box, H, X } = start(), p = Object.assign(X.first(), { job: '' });
+  const { box, H, X } = start(), p = Object.assign(X.first(), { job: '', time: '2d' });
   check('the place of the search for the job offers "Paste the job posting"', /<button[^>]*data-paste[^>]*>Paste the job posting<\/button>/.test(X.job(p)) && !/<textarea/.test(X.job(p)));
   check('but not for a second interview', !/data-paste/.test(X.job(p, 'also')));
   p.paste = true;
@@ -260,7 +260,7 @@ const place = (p, id) => enough(p).findIndex((r) => A.topicOf(r) === id), count 
   same('it is a button after the built-in specialties, for every job', [names({ job: 'support' }), names({ job: 'gtm' })], [['ship', 'web', id], [id]]);
   check('a job that has nothing but an own one has the way to all tools too', /data-focus="more"/.test(F.rows(S.choices({ job: 'gtm' }))) && (F.rows(S.choices({ job: 'support' })).match(/data-focus="more"/g) || []).length < 2);
   same('a plan with it has its name', F.name(S.choices(use())), 'Software support, Shipping with Azure');
-  check('the line says what it does', /^Adds .*Excel.* Leaves out SQL\./.test(F.line(S.choices(use()), '1d')), F.line(S.choices(use()), '1d'));
+  check('the line says what it does', /^Adds .*Excel.* Leaves out SQL\./.test(F.line(S.choices(use()), '2d')), F.line(S.choices(use()), '2d'));
   check('and no line says that it has few reports', F.few(S.choices(use())).length === 0);
 
   // Changing it changes every plan that has it. The built-in ones never change.
@@ -320,7 +320,7 @@ const place = (p, id) => enough(p).findIndex((r) => A.topicOf(r) === id), count 
 // ---------------------------------------------------------------- one topic in "Edit topics"
 {
   const box = {}, E = page(box); E.draws('edit.html');
-  const X = E.EditPage, AX = E.Ask, SX = E.StudyPlan, e = X.start({ job: 'support', kind: 'tech', time: '1d', role: 'support' }), g = E.StudyMap.groupOf('http').id, html = () => X.areas(e).find((a) => a.id === g).html();
+  const X = E.EditPage, AX = E.Ask, SX = E.StudyPlan, e = X.start({ job: 'support', kind: 'tech', time: 'all', role: 'support' }), g = E.StudyMap.groupOf('http').id, html = () => X.areas(e).find((a) => a.id === g).html();
   const plain = (h) => h.replace(/<\/(p|h\d|b|small|button|li|span)>/g, ' ').replace(/<[^>]+>/g, '').replace(/&#39;|&quot;/g, "'").replace(/\s+/g, ' ').trim(), saved = () => { const m = e.o.mix ? SX.mixOf(e.o.mix) : null; return m && Object.fromEntries(['add', 'more', 'norm', 'drop', 'pin', 'move'].filter((f) => m[f].length).map((f) => [f, m[f]])); };
   const core = AX.topic('http').core, all = core.concat(AX.topic('http').extra), q = AX.nameIn(core[1]), row = (name) => { const h = html(), i = h.indexOf('<li data-q="' + name + '"'); return i < 0 ? '' : h.slice(i, h.indexOf('</li>', i)); }, on = (id) => (new RegExp('data-set="' + id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '" data-level="(\\w+)" aria-pressed="true"').exec(html()) || [])[1] || '';
   check('the name of a topic is a button that opens it', /<button type="button" class="t" data-topic="http">/.test(html()) && !/data-q=/.test(html()));

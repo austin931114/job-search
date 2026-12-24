@@ -182,8 +182,10 @@
     var d = new Date();
     return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
   }
+  // Minutes in words. All of them are estimates, so more than 10 come in steps of 5.
   function mins(m) {
     if (typeof m !== 'number') return String(m || '');
+    m = m > 10 ? Math.round(m / 5) * 5 : Math.round(m);
     if (m < 60) return m + ' min';
     var h = Math.floor(m / 60), r = m % 60;
     return h + ' h' + (r ? ' ' + r + ' min' : '');

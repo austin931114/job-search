@@ -1,6 +1,7 @@
 // Written by tools/subject-picks.js. Do not edit by hand: change data/subjects.js, then run node tools/subject-picks.js.
 // PICKS, for each subject: the ids of its questions (q), exercises (ex) and terms (term), and the data files that hold its texts.
 // PLACES, for each topic, pattern, case and section: its title, the subject that shows it (empty: only its own guide), and its tag.
+// EX_ROLES, for each group of roles: the ids of the exercises that are for them.
 window.PICKS = {
   "recruiter": {"q":"hrc-01 hrc-02 hrc-03 hrc-04 hrc-22 hrc-23 hrc-24 hrc-25 hrc-26","ex":"","term":"","files":"interview/hire-sources interview/hire-topics-1"},
   "why": {"q":"so-50 sp-03 hrc-15 hrc-16 hrc-17 hrc-18 hrc-19 hrc-20 hrc-21","ex":"","term":"","files":"interview/support-sources interview/support-topics-2 interview/support-patterns interview/hire-sources interview/hire-topics-1 interview/hire-topics-2 interview/hire-topics-5 interview/hire-topics-6"},
@@ -1829,4 +1830,38 @@ window.PLACES = {
   "db#p-sometimes": ["It works sometimes","","more"],
   "db#p-here": ["Works here, fails there","","more"],
   "design#p-vague": ["A vague customer problem","","more"]
+};
+window.EX_ROLES = {
+  "dc-capacity": "dcc-c01 dcc-c02 dcc-c03 dcc-c04 dcc-c05 dcc-c06 dcc-c07 dcc-c08 dcc-c09 dcc-c10 dcc-c11 dcc-j01 dcc-j02 dcc-j03 dcc-m01 dcc-m02 dcc-m03 dcc-m04 dcc-m05 dcc-m06 dcc-r01 dcc-r02 dcc-w01 dcc-w02 dcc-w03",
+  "analyst": "ana-k01 ana-k02 ana-c01 ana-c02 ana-c03 ana-c04 ana-j03 ana-m01 ana-m03 ana-m04 ana-m05 ana-m06 ana-m07 ana-m08 ana-r02 ana-q03 ana-q05 ana-q06 ana-w01 gdb-attrib-x1 gdb-hrdata-x1 gdb-tte-x1 gdb-tte-x2 gdb-trees-x1",
+  "pm": "pm-c01 pm-j01 pm-j02 pm-j03 pm-j04 pm-j05 pm-j06 pm-j07 pm-j08 pm-m01 pm-m02 pm-m03 pm-m04 pm-m05 pm-m06 pm-r01 pm-r02 pm-r03 pm-w01 pm-w02 pm-w03 pm-w04 gdb-worktools-x1",
+  "data-ai": "dai-dbg-s01 dai-dbg-s03 dai-dbg-s04 dai-dbg-s06 dai-des-s03 dai-rk-s02 dai-code-s07",
+  "bi-ae data-ai": "dai-dbg-s02 dai-des-s01 dai-des-s02 dai-rk-s01 dai-sql-s01 dai-sql-s02 dai-sql-s03 dai-sql-s05 dai-sql-s06 ae-sql-s02 ae-des-02 ae-des-03 pd-01 pd-02 pd-03 pd-04 pd-05 pd-06 pd-07 pd-08 pd-09 pd-10 pd-11 pd-12 pd-13",
+  "data-ai solutions": "dai-dbg-s05 dai-des-s05 dai-code-s01 dai-code-s02 dai-code-s03 dai-code-s04 dai-code-s05 dai-code-s06 gdb-legacy-x1 ginf-frontend-s1 ginf-django-s2 ginf-objstore-s2",
+  "bi-ae data-ai solutions": "dai-des-s04",
+  "devops support": "sup-d01 sup-d02 sup-r02 sup-r03 sup-r04 sup-r05 sup-r06 sup-r07 sup-s01 sup-s02 sup-s03 sup-s04 sup-s05 sup-s06 sup-s07 sup-s08 sup-s09 dev-rank-01 dev-rank-02 dev-j-01 dev-j-02 ginf-ci-s1 ginf-ci-s2 ginf-access-s1 ginf-k8s-self-s1 ginf-vuln-s1",
+  "support": "sup-j01 sup-j02 sup-j03 sup-j04 sup-j05 sup-j06 sup-j07 sup-j08 sup-j09 sup-j10 sup-j11 sup-j12 sup-j13 sup-j14 sup-j15 sup-j16 sup-j17 sup-j18 sup-j19 sup-j20 sup-j21 sup-db-j1 sup-db-j2 sup-m01 sup-m02 sup-m03 sup-m04 sup-m05 sup-m09 sup-m07 sup-m08 sup-m10 sup-m11 sup-m12 sup-m13 sup-m14 sup-m15 sup-m16 sup-m17 sup-m18 sup-m19 sup-m20 sup-db-m1 sup-db-m2 sup-r01 sup-db-r1 sup-db-r2 sup-db-r3 sup-db-s1 sup-db-s2 sup-db-s3 sup-w01 sup-w02 sup-w03 sup-w04 sup-w05 sup-w06 sup-w07 sup-w08 sup-db-w1 sup-db-w2 sup-db-w3",
+  "analyst bi-ae": "ana-j01 ana-j02 ana-m02 ana-r01 ana-q04 ana-w02 gdb-events-x1",
+  "solutions": "sol-j01 sol-j02 sol-j03 sol-j04 sol-j05 sol-j06 sol-j07 sol-j08 sol-j09 sol-j10 sol-m01 sol-m02 sol-m03 sol-m04 sol-m05 sol-m06 sol-m07 sol-r01 sol-r02 sol-r03 sol-r04 sol-w01 sol-w02 sol-w03 sol-w04 sef-d01 sef-d02 sef-d03 sef-d04 sef-d05 sef-d06 sef-b01 sef-b02 sef-b04 sef-r01 sef-r02 sef-w01 sef-w02 sef-j01 sef-j02 sef-j03 sef-m01 sef-j04 sef-r03 sef-s12 sef-s13 sef-s14 sef-s15 sef-s16 sef-s17 sef-s18 sef-s19 sef-s20 sef-b05 sef-b06 sef-l01 sef-d07 sef-d08 sef-d09 sef-d10 sef-d11 sef-d12 sef-d13 sef-d14 sef-s21 sef-s22 sef-s23 sef-l02 sol-des-01 sol-des-02 sol-des-03 sol-des-04 sol-des-05 sol-des-06 sol-dbg-01 sol-dbg-02 sol-dbg-03 sol-dbg-04 gdb-renewals-x1 gdb-renewals-x2 gdb-legacy-x2 gdb-snowflake-x1 gdb-signals-x1 ginf-otel-s2",
+  "dc-tech": "dct-j01 dct-j02 dct-j03 dct-j04 dct-j05 dct-m01 dct-m02 dct-m03 dct-m04 dct-m05 dct-m06 dct-r01 dct-r02 dct-r03 dct-r04 dct-w01 dct-w02",
+  "devops solutions support": "sup-s10 sup-s11 sup-s12 sup-s13 sup-s14 sup-s15 sup-s16 ginf-access-s2 ginf-windows-s2",
+  "analyst bi-ae support": "ana-q01 ana-q02",
+  "bi-ae data-ai support": "dai-sql-s04",
+  "analyst bi-ae data-ai": "dai-sql-s07 ae-sql-s01 ae-sql-s03 ae-sql-s04 ae-sql-s05 ae-sql-s06 pd-14 pd-15 pd-16",
+  "bi-ae solutions": "sef-b03 sef-m02",
+  "devops solutions": "sef-s01 sef-s02 sef-s03 sef-s04 sef-s05 sef-s06 sef-s07 sef-s08 sef-s09 sef-s10 sef-s11",
+  "devops": "dev-dbg-01 dev-dbg-02 dev-dbg-03 dev-dbg-04 dev-dbg-05 dev-dbg-06 dev-des-01 dev-des-02 dev-des-03 dev-des-04",
+  "bi-ae": "ae-q01 ae-q02 ae-q03 ae-dbg-01 ae-dbg-02 ae-dbg-03 ae-dbg-04 ae-cal-01 ae-cal-02 ae-cal-03 ae-cal-04 ae-c01 ae-c02 ae-s01 ae-des-01 ae-des-04 ae-des-05 ae-des-06 ae-des-07 ae-m01 ae-m02 ae-m03 ae-m04 ae-j01 ae-j02 ae-j03 ae-rk-01 ae-rk-02 ae-w01 ae-w02",
+  "data-ai solutions support": "gdb-ipaas-x1 ginf-django-s1 ginf-objstore-s1",
+  "analyst pm": "gdb-intake-x1 gdb-intake-x2",
+  "analyst solutions": "gdb-crm-x1 gdb-crm-x2",
+  "solutions support": "gdb-training-x1 ginf-proxy-s1",
+  "analyst data-ai": "ginf-dbrelease-s1 ginf-dbrelease-s2",
+  "data-ai devops solutions": "ginf-otel-s1 ginf-windows-s1",
+  "dc-tech solutions support": "ginf-gpu-s1",
+  "analyst data-ai solutions": "ginf-mcp-s1 ginf-mcp-s2",
+  "analyst support": "ginf-proxy-s2",
+  "data-ai support": "ginf-patch-s1 ginf-distsql-s1 ginf-distsql-s2",
+  "analyst devops": "ginf-cloudcost-s1 ginf-cloudcost-s2",
+  "data-ai dc-capacity": "ginf-dcdata-s1 ginf-dcdata-s2"
 };

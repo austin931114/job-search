@@ -5,6 +5,15 @@
 // kinds   the four rounds a plan can be for. Each job family maps them to its own rounds in rounds below.
 // times   the time left. all (no limit) has every topic, a day of study at a time.
 // set     day: the most minutes of study in one day.
+// day     what the minutes of work before an interview are for, by round and time left. research/73-plan-review-study-method.md gives
+//         the reasons (sections 1.6 and 4). No study measured such a split: it is a judgement, give or take 10%.
+//           work      all of it, without breaks: blocks of 45 minutes, six of them in a day, an evening and a morning
+//           stories   your own answers out loud: "Tell me about yourself", one project, and the stories of My stories
+//           employer  the employer, and why this job. For an online test: the invitation and its rules
+//           ask       the questions to ask them
+//           check     the short cheat sheet, and a check of what stayed
+//           again     for each question of a set, its repeats later on
+//         The sets of questions get the rest. ask.js puts as many into the plan as fit.
 // rounds  for each job family, the rounds of data/paths.js that each kind covers, the most weighted first. An empty test
 //         means the family has no online test: the plan then uses the general online test subjects (anyTest). left names
 //         the rounds that no plan covers on purpose, such as the Mandarin check, which only some employers hold.
@@ -26,7 +35,13 @@ window.PLANS = {
     { id: '2d', name: '2 days', days: 2 },
     { id: 'all', name: 'No limit', days: 0, all: true }
   ],
-  set: { day: 360 },
+  set: { day: 250 },
+  day: {
+    recruiter: { '1h': { work: 50, stories: 4, employer: 5, ask: 3, check: 0, again: 0.5 }, '4h': { work: 180, stories: 20, employer: 25, ask: 10, check: 5, again: 1.5 }, '1d': { work: 230, stories: 35, employer: 30, ask: 15, check: 10, again: 2.5 }, '2d': { work: 260, stories: 65, employer: 30, ask: 15, check: 10, again: 2.5 } },
+    test: { '1h': { work: 50, stories: 0, employer: 8, ask: 0, check: 5, again: 0.5 }, '4h': { work: 180, stories: 0, employer: 10, ask: 0, check: 15, again: 1.5 }, '1d': { work: 345, stories: 0, employer: 15, ask: 0, check: 30, again: 2.5 }, '2d': { work: 590, stories: 0, employer: 15, ask: 0, check: 55, again: 3.5 } },
+    tech: { '1h': { work: 50, stories: 13, employer: 3, ask: 2, check: 5, again: 0.5 }, '4h': { work: 180, stories: 28, employer: 8, ask: 5, check: 15, again: 1.5 }, '1d': { work: 345, stories: 60, employer: 15, ask: 12, check: 30, again: 2.5 }, '2d': { work: 590, stories: 80, employer: 22, ask: 12, check: 55, again: 3.5 } },
+    final: { '1h': { work: 50, stories: 5, employer: 4, ask: 4, check: 0, again: 0.5 }, '4h': { work: 180, stories: 25, employer: 13, ask: 12, check: 13, again: 1.5 }, '1d': { work: 345, stories: 45, employer: 30, ask: 25, check: 30, again: 2.5 }, '2d': { work: 590, stories: 75, employer: 40, ask: 30, check: 55, again: 3.5 } }
+  },
   // Subjects of these groups (data/subjects.js) that a card names but no round of its family has, by kind.
   groupKinds: { talk: 'recruiter final', hire: 'recruiter final', market: 'recruiter final', screens: 'test' },
   otherKinds: 'tech final',
