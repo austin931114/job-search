@@ -19,13 +19,15 @@
 //
 // The repository is public, and so is every card, but the site must not show some things even so: recruiter names,
 // staff below the founders, the owner's form answers. The cards' own rules keep these out. This script also prints
-// every line that names citizenship, clearance, visas or sponsorship, so that a person can check it.
+// every line that has a word from this computer's own list, if it has one, so that a person can read it.
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const ROOT = path.join(__dirname, '..');
 const CARDS = path.join(ROOT, 'career-data', 'interview-prep');
 const OUT = path.join(ROOT, 'site', 'data', 'cards.js');
-const WATCH = /citizen|clearance|green card|\bvisa\b|sponsor|immigra|work authori/i;
+const WATCH = (() => {
+  try { return new RegExp(JSON.parse(fs.readFileSync(path.join(ROOT, 'private', 'career-profile', 'posting-filter.json'), 'utf8')).card_words || '(?!)', 'i'); } catch (e) { return /(?!)/; }
+})();
 
 // ------------------------------------------------------------ text
 // Links keep their text. Citation numbers go: "(as of 2026-11; [3] [4])" becomes "(as of 2026-11)".
@@ -173,5 +175,5 @@ if (require.main === module) {
   const watch = [];
   cards.forEach((c) => [c.line, c.risk].concat(c.short, c.steps.notes, c.ask, c.steps.rows.map((r) => r.join(' | '))).forEach((x) => { if (WATCH.test(x)) watch.push(c.id + ': ' + x.slice(0, 160)); }));
   console.log(cards.length + ' cards (' + changed + ' files written or removed): ' + cards.filter((c) => !c.job).length + ' without a job family, ' + cards.filter((c) => !c.short.length).length + ' without a 15-minute version, ' + cards.filter((c) => !c.steps.rows.length).length + ' without interview steps.');
-  if (watch.length) { console.log('\nLines that name citizenship, clearance, visas or sponsorship. Check that none is about the owner:'); watch.forEach((w) => console.log('  ' + w)); }
+  if (watch.length) { console.log('\nLines with a word from the local list. Read each one:'); watch.forEach((w) => console.log('  ' + w)); }
 }

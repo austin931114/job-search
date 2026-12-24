@@ -55,11 +55,11 @@ if (di >= 0) {
 }
 
 const cfg = loadYaml(readFileSync(PORTALS, 'utf8')) ?? {};
-// Title words kept out of git; tools/jazzhr-sitemap.mjs explains the file.
-const PRIVATE_FILTER = join(ROOT, 'private', 'career-profile', 'posting-filter.json');
-const privateTitles = existsSync(PRIVATE_FILTER) ? JSON.parse(readFileSync(PRIVATE_FILTER, 'utf8')).titles ?? [] : [];
+// More title words from this computer's local steps, if it has any (tools/jazzhr-sitemap.mjs says what they are).
+const LOCAL_STEPS = join(ROOT, 'private', 'career-profile', 'local-steps.mjs');
+const localTitles = existsSync(LOCAL_STEPS) ? (await import(pathToFileURL(LOCAL_STEPS).href)).titles ?? [] : [];
 // With no positive list, career-ops' title filter only applies the negative keywords.
-const notRejected = buildTitleFilter({ negative: [...(cfg.title_filter?.negative ?? []), ...privateTitles] });
+const notRejected = buildTitleFilter({ negative: [...(cfg.title_filter?.negative ?? []), ...localTitles] });
 const locationOk = buildLocationFilter(cfg.location_filter);
 // The local places are the allow-list entries that are not country-wide or generic.
 const GENERIC = new Set(['united states', 'usa', 'remote', 'north america', 'americas']);

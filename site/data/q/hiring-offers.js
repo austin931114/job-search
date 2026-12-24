@@ -282,7 +282,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "e": "\"US person\" is wider than \"citizen\": it also covers nationals, green card holders, refugees and people granted asylum. The Justice Department says that the export rules contain no hiring requirements, so they don't justify \"citizens only\" (fact sheet, March 2024). A security clearance is another matter: it does require citizenship, with rare exceptions.",
     "w": [
       "",
-      "The rules cover a wider group than citizens, and the Justice Department warns employers against this reading.",
+      "The rules let a wider group than citizens see the data, and the Justice Department warns employers against this reading.",
       "Export control and clearances are two different things, and a job can need one without the other.",
       "The employer may need the government's approval first for somebody who is not a US person."
     ],
@@ -657,10 +657,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "imp": { "support": "more", "devops": "more", "pm": "more", "analyst": "more", "solutions": "more", "data-ai": "more", "dc-capacity": "more", "dc-tech": "more", "bi-ae": "more" },
     "q": "Your interview ended on Thursday at 11 a.m. When should your thank-you email go out, and why?",
     "o": [
-      "The same afternoon, because most scores are in within a day.",
+      "The same afternoon, because most interviewers score you within a day.",
       "On Friday evening, when people have more time to read their email.",
       "On Monday morning, so that they think of you in the new week.",
-      "Five minutes later, with a text that you wrote before the interview."
+      "Five minutes later, with a text that you wrote before the interview began."
     ],
     "a": [0],
     "e": "In data from Ashby, a hiring software company, about two in three interview scorecards are in within 24 hours, so a later note can't shape most of them. Write 3 to 5 sentences, and name one point from the talk. A note rarely decides, but it can tip a close call.",

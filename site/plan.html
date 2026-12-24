@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>My plan</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="ui.css">
+<link rel="icon" href="data:,">
+<style>
+/* This page only: a set that opens in place, and the closed parts at the end. */
+.quiet { display: inline-flex; align-items: center; min-height: 44px; }
+main.one > .lead { margin: 0; }
+.when { margin: 0 0 0.5rem; color: var(--muted); }
+.when .quiet { margin-left: 0.35rem; }
+main.one > .segs { margin: 0 0 1.1rem; }
+.nextup .go { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.5rem; }
+.day { margin: 1.5rem 0 0.6rem; font-size: 1.1rem; }
+.sets li { max-width: none; margin: 0; }
+.sets details { margin: 0; }
+.sets summary { display: flex; align-items: center; gap: 0.9rem; min-height: 60px; margin: 0; padding: 0.65rem 1.1rem; text-indent: 0; font-weight: 400; }
+.sets summary::before { display: none; }
+.sets .t small { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.sets details[open] .t small { display: none; }
+.sets .m { text-align: right; line-height: 1.35; }
+.sets .m small { display: block; color: var(--good); font-weight: 600; }
+.sets .in { padding: 0 1.1rem 0.8rem calc(2rem + 24px); }
+.qs { list-style: none; margin: 0; padding: 0; }
+.qs li { max-width: none; margin: 0; border-top: 1px solid var(--hair); }
+.qs a { display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; min-height: 46px; padding: 0.45rem 0; line-height: 1.35; text-decoration: none; }
+.qs i { flex: none; font-style: normal; font-size: 0.82rem; font-weight: 600; color: var(--warn); }
+.qs i.got { color: var(--good); }
+.steps { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.8rem; padding-top: 0.8rem; border-top: 1px solid var(--hair); }
+.steps .btn { min-height: 46px; }
+.steps .btn small { margin-left: 0.4rem; color: var(--muted); }
+.steps .linkish { margin-left: auto; }
+details.fold { margin: 0; }
+details.fold > summary { margin: 0; padding: 0; text-indent: 0; }
+.ends { margin-top: 1.5rem; border-bottom: 1px solid var(--hair); }
+.fold h3 { margin: 0 0 0.4rem; font-size: 1rem; }
+.lab { display: block; margin: 0 0 0.45rem; font-weight: 600; }
+.line { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin: 0 0 1.1rem; }
+.line input, .field { min-height: 46px; padding: 0.4rem 0.8rem; font: inherit; font-size: 1rem; color: var(--text); background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-sm); }
+.line input[type="text"] { flex: 1 1 14rem; min-width: 0; }
+.line .btn { min-height: 46px; }
+.field { width: 100%; }
+.pick .x { margin-left: 0.25rem; color: var(--muted); font-weight: 400; }
+.found { list-style: none; margin: 0.5rem 0 1rem; padding: 0; }
+.found li { max-width: none; margin: 0.3rem 0; }
+.found button { display: block; width: 100%; min-height: 46px; text-align: left; }
+.found small { display: block; color: var(--muted); font-weight: 400; }
+.about { list-style: none; margin: 0 0 0.9rem; padding: 0; }
+.about li { margin: 0 0 0.7rem; line-height: 1.45; }
+.about b { display: block; }
+.about span { display: block; color: var(--muted); }
+.morning { list-style: none; margin: 0; padding: 0; }
+.morning li { display: flex; align-items: center; gap: 0.7rem; min-height: 48px; margin: 0; max-width: none; }
+.morning li + li { border-top: 1px solid var(--hair); }
+.morning label { display: flex; align-items: center; gap: 0.7rem; min-height: 48px; line-height: 1.35; cursor: pointer; }
+.morning input { width: 1.35rem; height: 1.35rem; margin: 0; flex: none; accent-color: var(--accent); }
+.morning a { flex: none; margin-left: auto; display: inline-flex; align-items: center; min-height: 44px; }
+@media (hover: hover) { .sets summary:hover { background: var(--hover); } .qs a:hover { text-decoration: underline; } }
+@media (max-width: 40rem) {
+  .sets summary { gap: 0.7rem; padding: 0.6rem 0.9rem; }
+  .sets .in { padding: 0 0.9rem 0.8rem; }
+  .nextup .btn.big { width: 100%; justify-content: center; }
+}
+</style>
+</head>
+<body>
+<main id="main" class="one"><p class="muted">Loading.</p></main>
+<script src="data/files.js"></script>
+<script src="common.js"></script>
+<script src="map.js"></script>
+<script src="plan.js"></script>
+<script src="learn/review.js"></script>
+<script src="ask.js"></script>
+<script>
+// The plan for one interview: its questions in sets of 5, the most asked first (Ask.plan in ask.js), with the next step on top.
+//   plan.html?card=<id> or job=<family>, with kind= and time=, or mix=<name> with time=. An address without a plan opens the
+//   last one. &add=card:<id>:<kind> or job:<id>:<kind> (from home.html?also=1) adds a second interview to the plan.
+// A plan with topics added or dropped, or with a second interview, is a mix (plan.js). The first such change makes it.
+// PlanPage draws the parts: functions from data to HTML, which tests/plan-page-test.js runs without a browser.
+(function () {
+  'use strict';
+  var P = window.Prep, M = window.StudyMap, SP = window.StudyPlan, A = window.Ask, esc = P.esc, plural = M.plural;
+  // A day of up to ALL sets shows them all. A longer one shows AHEAD sets from the next one on, and closes the rest.
+  var ALL = 8, AHEAD = 5, DAYS = 3, LEFT = 15, MORE = 30;
+
+  function uniq(a) { return a.filter(function (x, i) { return a.indexOf(x) === i; }); }
+  function flat(a) { return [].concat.apply([], a); }
+  function minutes(sets) { return sets.reduce(function (a, s) { return a + s.minutes; }, 0); }
+  function refsOf(p) { return flat(p.sets.map(function (s) { return s.refs; })); }
+  function data(name, value) { return ' data-' + name + '="' + esc(value) + '"'; }
+  function fold(id, name, note, body, open) {
+    return '<details class="fold"' + (id ? ' id="' + id + '"' : '') + (open ? ' open' : '') + '><summary>' + esc(name) + (note ? ' <span>' + esc(note) + '</span>' : '') + '</summary>' + body + '</details>';
+  }
+  function mixOf(p) { return p.o.mix ? SP.mixOf(p.o.mix) : null; }
+  // The interviews of a plan, each with its employer card and the card's text, when it has one. at: its place in mix.also.
+  function interviews(p) {
+    var m = mixOf(p), x = m || p.o, c = x.card ? SP.card(x.card) : null, J = M.job(c ? c.job : x.job), K = SP.kind(x.kind);
+    return (J && K ? [{ card: c, text: c ? SP.cardText(c.id) : null, job: J, kind: K, at: -1 }] : []).concat(m ? SP.alsoOf(m) : []);
+  }
+  function nameOf(x) { return (x.card ? x.card.employer : x.job.name) + ': ' + x.kind.name.toLowerCase(); }
+
+  // ------------------------------------------------------------ the addresses of the steps
+  function learnHref(p, s, ref) { return A.href.learn({ set: s.num, plan: p.o, q: ref }); }
+  // The second step: a mock interview, or for an online test a quick quiz on the topics of the set.
+  function sayHref(p, s) { return p.test ? quizHref(p, s.refs, s.refs.length, s.num) : A.href.mock({ set: s.num, plan: p.o }); }
+  function quizHref(p, refs, n, num) { return P.href('quiz.html', 'subjects=' + uniq(refs.map(A.topicOf)).join(',') + '&count=' + n + '&start=1' + (num ? '&set=' + num : '') + SP.ctx(p.o), p.o.role); }
+  // A mock interview on some questions of the plan. The address keeps the plan, for the way back.
+  function mockHref(p, refs) { return A.href.mock({ refs: refs, n: refs.length > 5 ? 10 : 5, plan: p.o }) + SP.ctx(p.o); }
+  // n questions from all parts of the plan: every k-th one, from a random start.
+  function across(p, n) {
+    var all = refsOf(p), k = Math.max(1, all.length / n), at = Math.random() * k, out = [];
+    for (; at < all.length && out.length < n; at += k) out.push(all[Math.floor(at)]);
+    return out;
+  }
+  function notYet(p) { return refsOf(p).filter(function (r) { return A.state(r) === 'again'; }); }
+
+  // ------------------------------------------------------------ the top: what, how much, when
+  // exact: the owner typed the time. Else it is the time left, counted from the day the plan was made.
+  function whenText(t, exact, now) {
+    var d = new Date(t), h = (t - now) / 3600000, days = Math.round((new Date(t).setHours(0, 0, 0, 0) - new Date(now).setHours(0, 0, 0, 0)) / 86400000);
+    if (!exact) return 'in about ' + (h < 0.9 ? Math.max(5, Math.round(h * 12) * 5) + ' minutes' : h < 36 ? plural(Math.round(h), 'hour') : plural(Math.round(h / 24), 'day'));
+    return (days === 0 ? 'today' : days === 1 ? 'tomorrow' : d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })) + ', ' + d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+  }
+  function top(p, now) {
+    var xs = interviews(p), x = xs[0], m = mixOf(p), left = p.sets.filter(function (s) { return !s.done; }), sets = plural(p.sets.length, 'set');
+    var where = xs.length > 1 ? 'in these rounds' : x ? 'in this round' : 'on these topics', n = plural(p.count, 'question');
+    var line = !p.sets.length ? '' : p.setsDone ? p.setsDone + ' of ' + sets + ' done.' + (left.length ? ' About ' + P.mins(minutes(left)) + ' left.' : '')
+      : (p.left.length ? 'The ' + n + ' asked most ' + where + ', in ' : 'All ' + n + ' asked ' + where + ', the most asked first, in ') + sets + '. About ' + P.mins(p.minutes) + '.';
+    var who = xs.length > 1 ? xs.map(nameOf).join(', ') + '. ' : x && x.card ? x.card.title + '. ' : '';
+    return '<h1>' + esc(m ? m.name : nameOf(x)) + '</h1><p class="lead">' + esc(who + line) + '</p>' +
+      '<p class="when">' + (p.at ? 'Interview: ' + esc(whenText(p.at, (SP.clockOf(p.o, now) || {}).set, now)) + '.' : 'No interview time yet.') + ' <a class="quiet" href="#at"' + data('open', 'at') + '>' + (p.at ? 'Change' : 'Set it') + '</a></p>' +
+      (p.setsDone && p.sets.length <= 24 ? '<div class="segs" aria-hidden="true">' + p.sets.map(function (s) { return '<i' + (s.done ? ' class="on"' : p.next && s.num === p.next.set ? ' class="now"' : '') + '></i>'; }).join('') + '</div>' : '');
+  }
+
+  // ------------------------------------------------------------ the card "Next", with the one big button of the page
+  function card(head, line, href, text, more, attr) {
+    return '<section class="nextup"><p class="eyebrow">Next</p><h2>' + esc(head) + '</h2><p>' + esc(line) + '</p><div class="go"><a class="btn primary big" href="' + esc(href) + '"' + (attr || '') + '>' + esc(text) + '</a>' + (more || '') + '</div></section>';
+  }
+  function next(p) {
+    var s = p.next && p.sets[p.next.set - 1], again, ten;
+    if (!p.sets.length) return card('Add a topic or an interview', 'Then your questions show up here.', '#topics', 'Add a topic', '<a class="quiet" href="' + esc(alsoHref(p)) + '">Add an interview</a>', data('open', 'topicFind'));
+    if (!s) {
+      again = notYet(p); ten = across(p, 10);
+      again = again.length ? '<a class="quiet" href="' + esc(mockHref(p, again.slice(0, 10))) + '">' + plural(again.length, 'question') + ' rated Not yet</a>' : '';
+      return p.test ? card('Every set is done', 'Now one quick quiz on the whole plan: 20 questions.', quizHref(p, refsOf(p), 20), 'Start the quick quiz', again)
+        : card('Every set is done', 'Now a full mock interview: ' + plural(ten.length, 'question') + ' from the whole plan, out loud.', mockHref(p, ten), 'Start the mock interview', again);
+    }
+    var name = 'Set ' + s.num + ': ' + s.title, n = plural(s.refs.length, 'question');
+    if (p.next.what === 'learn') return card(name, n + ', about ' + P.mins(s.minutes), learnHref(p, s), 'Learn the ' + n);
+    return p.test ? card(name, 'You learned it. Now a quick quiz on its topics, about ' + P.mins(s.refs.length) + '.', sayHref(p, s), 'Start the quick quiz')
+      : card(name, 'You learned it. Now answer the same questions out loud, about ' + P.mins(s.refs.length) + '.', sayHref(p, s), 'Start the mock interview');
+  }
+
+  // ------------------------------------------------------------ the sets
+  function question(p, ref, href) {
+    var st = A.state(ref);
+    return '<li><a href="' + esc(href) + '"><span>' + esc(A.q(ref, p.o).ask) + '</span>' + (st === 'got' ? '<i class="got">Got it</i>' : st === 'again' ? '<i>Not yet</i>' : '') + '</a></li>';
+  }
+  // Tasks of the kind "Find the cause" on the topics of a set: an extra, not a step.
+  function tasks(p, s) {
+    var n = !A.href['case'] || p.kind !== 'tech' ? 0 : uniq(s.refs.map(A.topicOf)).reduce(function (a, id) { return a + ((A.topic(id) || {}).cases || []).length; }, 0);
+    return n ? '<a class="quiet" href="' + esc(A.href['case']({ set: s.num, plan: p.o })) + '">Find the cause: ' + plural(Math.min(3, n), 'task') + '</a>' : '';
+  }
+  // The inside of an open set: its questions and its two steps.
+  function inside(p, s) {
+    var say = s.refs.length;
+    return '<ul class="qs">' + s.refs.map(function (r) { return question(p, r, learnHref(p, s, r)); }).join('') + '</ul><div class="steps">' +
+      '<a class="btn" href="' + esc(learnHref(p, s)) + '">' + (s.learned ? 'Learn again' : 'Learn') + '<small>' + P.mins(s.minutes - say) + '</small></a>' +
+      '<a class="btn" href="' + esc(sayHref(p, s)) + '">' + (p.test ? 'Quick quiz' : 'Mock interview') + '<small>' + P.mins(say) + '</small></a>' + tasks(p, s) +
+      '<button type="button" class="linkish"' + data('mark', s.num) + data('on', s.done ? '' : '1') + '>' + (s.done ? 'Not done yet' : 'Mark as done') + '</button></div>';
+  }
+  function row(p, s, open) {
+    var most = s.refs.map(function (r, i) { var q = A.q(r, p.o); return { t: q.title, n: q.n, i: i }; }).sort(function (a, b) { return b.n - a.n || a.i - b.i; });
+    return '<li id="set-' + s.num + '" class="' + (s.done ? 'done' : p.next && p.next.set === s.num ? 'now' : '') + '"><details name="set"' + data('set', s.num) + (open ? ' open' : '') + '><summary><span class="tick"></span>' +
+      '<span class="t"><b>Set ' + s.num + ': ' + esc(s.title) + '</b><small>' + esc(uniq(most.map(function (x) { return x.t; })).slice(0, 3).join('; ')) + '</small></span>' +
+      '<span class="m">' + P.mins(s.minutes) + (s.done ? '<span class="sr-only">, done</span>' : s.learned ? '<small>Learned</small>' : '') + '</span></summary><div class="in">' + (open ? inside(p, s) : '') + '</div></details></li>';
+  }
+  function rows(p, sets, open) { return sets.length ? '<ol class="rows2 sets">' + sets.map(function (s) { return row(p, s, s.num === open); }).join('') + '</ol>' : ''; }
+  // The sets by day of study (set.day in data/plans.js).
+  function days(p) {
+    var most = window.PLANS.set.day, out = [], m = 0;
+    p.sets.forEach(function (s) { if (!out.length || m + s.minutes > most) { out.push([]); m = 0; } m += s.minutes; out[out.length - 1].push(s); });
+    return out;
+  }
+  // open: the number of the set that is open, else the next one.
+  function list(p, open) {
+    var ds = days(p), now = p.next ? p.next.set : 0, show = open || now, at = 0;
+    function has(sets, num) { return sets.some(function (s) { return s.num === num; }); }
+    function closed(id, name, sets, note) { return sets.length ? fold(id, name, note, rows(p, sets, show), has(sets, show)) : ''; }
+    function day(d) {
+      if (d.length <= ALL) return rows(p, d, show);
+      var i = !now || now > d[d.length - 1].num ? d.length : Math.max(0, now - d[0].num), from = i < 3 ? 0 : i, to = d.length - i - AHEAD < 3 ? d.length : i + AHEAD;
+      return closed('done', plural(from, 'set') + ' done', d.slice(0, from), '') + rows(p, d.slice(from, to), show) + closed('later', plural(d.length - to, 'more set'), d.slice(to), P.mins(minutes(d.slice(to))));
+    }
+    function dayFold(d) {
+      var i = ds.indexOf(d), n = d.filter(function (s) { return s.done; }).length;
+      return fold('day-' + (i + 1), 'Day ' + (i + 1), n === d.length ? 'done' : (n ? n + ' of ' : '') + plural(d.length, 'set') + (n ? ' done' : ', ' + P.mins(minutes(d))), rows(p, d, show), has(d, show));
+    }
+    if (ds.length < 2) return day(ds[0] || []);
+    ds.forEach(function (d, i) { if (has(d, now)) at = i; });
+    var before = ds.slice(0, at), after = ds.slice(at + 1), far = after.slice(DAYS);
+    return (before.length > 2 ? fold('before', 'Day 1 to ' + before.length, 'done', before.map(dayFold).join('')) : before.map(dayFold).join('')) + '<h2 class="day">Day ' + (at + 1) + '</h2>' + day(ds[at]) +
+      after.slice(0, DAYS).map(dayFold).join('') + (far.length ? fold('far', plural(far.length, 'more day'), '', far.map(dayFold).join('')) : '');
+  }
+
+  // ------------------------------------------------------------ change this plan
+  function alsoHref(p) { return P.href(P.START, 'also=1' + SP.ctx(p.o), p.o.role); }
+  function choice(name, id, list, cur, attr) {
+    return '<span class="lab" id="l-' + id + '">' + name + '</span><div class="pick" role="group" aria-labelledby="l-' + id + '">' + list.map(function (x) { return '<button type="button"' + attr(x) + ' aria-pressed="' + (x.id === cur) + '">' + esc(x.name) + '</button>'; }).join('') + '</div>';
+  }
+  function change(p, now) {
+    var o = p.o, m = mixOf(p), xs = interviews(p), also = xs.filter(function (x) { return x.at >= 0; }), exact = (SP.clockOf(o, now) || {}).set;
+    function other(k) { return function (x) { var y = { mix: o.mix, card: o.card, job: o.job, kind: o.kind, time: o.time, role: o.role }; y[k] = x.id; return data('go', A.href.plan(y)); }; }
+    return fold('change', 'Change this plan', '',
+      (m ? '' : choice('The round', 'kind', window.PLANS.kinds, o.kind, other('kind'))) + choice('Time left', 'time', window.PLANS.times, o.time, other('time')) +
+      '<label class="lab" for="at">Exact time of the interview</label><div class="line"><input type="datetime-local" id="at" value="' + (exact ? new Date(p.at - new Date(p.at).getTimezoneOffset() * 60000).toISOString().slice(0, 16) : '') + '"><button type="button" class="btn" data-at-save>Save</button>' + (exact ? '<button type="button" class="linkish" data-at-clear>Remove</button>' : '') + '</div>' +
+      choice('How deep', 'depth', [{ id: 'quick', name: 'Quick review' }, { id: 'deep', name: 'Deep dive' }], p.depth, function (x) { return data('depth', x.id); }) +
+      topics(p) +
+      fold('second', xs.length ? 'A second interview' : 'Add an interview', also.length ? plural(also.length, 'interview') + ' added' : '', (also.length ? '<div class="pick">' + also.map(function (x) { return chip('drop-also', x.at, nameOf(x), '×', 'Drop'); }).join('') + '</div>' : '') +
+        '<p>' + (xs.length ? 'One plan for both. The questions take turns.' : 'Its questions join your plan.') + '</p><p><a class="btn" href="' + esc(alsoHref(p)) + '">Pick the interview</a></p>') +
+      (m ? fold('name', 'Name of this plan', '', '<div class="line"><input type="text" id="planName" aria-label="Name of this plan" maxlength="60" value="' + esc(m.name) + '"><button type="button" class="btn" data-rename>Save</button><button type="button" class="linkish" data-delete>Delete this plan</button></div>') : ''));
+  }
+  // The topics: add one by name or a whole group, drop one, put one back.
+  function inPlan(p) { return uniq(refsOf(p).map(A.topicOf)); }
+  function chip(attr, value, name, sign, say) { return '<button type="button"' + data(attr, value) + ' aria-label="' + esc(say + ': ' + name) + '">' + esc(name) + ' <span class="x" aria-hidden="true">' + sign + '</span></button>'; }
+  function topics(p) {
+    var m = mixOf(p), have = inPlan(p), gone = ((m && m.drop) || []).filter(function (id) { return M.subject(id); });
+    function chips(ids, attr, sign, say) { return '<div class="pick">' + ids.map(function (id) { return chip(attr, id, M.subject(id).name, sign, say); }).join('') + '</div>'; }
+    return fold('topics', 'Add or drop topics', have.length ? plural(have.length, 'topic') : '', '<label class="lab" for="topicFind">Add a topic</label><input type="search" class="field" id="topicFind" placeholder="A topic, such as DNS" autocomplete="off" autocapitalize="off" spellcheck="false"><ul class="found" id="topicFound" aria-live="polite"></ul>' +
+      fold('groups', 'Add a whole group', '', '<div class="pick">' + window.SUBJECTS.map(function (g) { var n = g.list.filter(function (x) { return have.indexOf(x.id) < 0; }).length; return n ? chip('add-group', g.id, g.name, '+' + n, 'Add ' + plural(n, 'topic')) : ''; }).join('') + '</div>') +
+      (have.length ? fold('drops', 'Drop a topic', '', chips(have, 'drop', '×', 'Drop')) : '') + (gone.length ? fold('gone', 'Put back a topic', plural(gone.length, 'topic') + ' dropped', chips(gone, 'add', '+', 'Put back')) : ''));
+  }
+  // The topics that match what is typed.
+  function found(p, text) {
+    var t = text.trim(), have = inPlan(p);
+    if (t.length < 2) return '';
+    return M.findSubjects(t).slice(0, 8).map(function (x) {
+      var on = have.indexOf(x.s.id) >= 0;
+      return '<li><button type="button"' + (on ? ' disabled' : data('add', x.s.id)) + '>' + esc(x.s.name) + '<small>' + esc(on ? 'In your plan' : x.at ? 'Has: ' + x.at : x.s.can) + '</small></button></li>';
+    }).join('') || '<li class="muted">No topic has this name. Try a shorter word.</li>';
+  }
+
+  // ------------------------------------------------------------ what did not fit
+  function left(p, n) {
+    var l = p.left.slice(0, n || LEFT), more = p.left.length - l.length;
+    return !p.left.length ? '' : fold('left', 'Not in this plan', plural(p.left.length, 'question'), '<p class="muted">With more time left, these come next.</p><ul class="qs">' + l.map(function (r) { return question(p, r, A.href.learn({ q: r })); }).join('') + '</ul>' +
+      (more ? '<p><button type="button" class="btn"' + data('more', l.length + MORE) + '>Show ' + Math.min(MORE, more) + ' more</button></p>' : ''));
+  }
+
+  // ------------------------------------------------------------ about this round
+  // The texts of a card also hold notes for its writer: how sure, as of when, which report. They are left out. What is only
+  // likely says so.
+  function tidy(s) {
+    return String(s || '').replace(/\*\*|`/g, '').replace(/\s*\[[^\]]*inferred[^\]]*\]/gi, ' (likely)').replace(/\s*\[[^\]]*\]/g, '')
+      .replace(/\s*\((?=[^)]*(?:as of|reports? \d|not shown|search summar|\bsource|corrected on|added 20|read 20))[^()]*\)/gi, '')
+      .replace(/\b(an )?exercise(s?)\b/g, function (all, an, s2) { return (an ? 'a ' : '') + 'task' + s2; }).replace(/\bExercise(s?)\b/g, 'Task$1').replace(/\bscenario(s?)\b/g, 'situation$1').replace(/\bScenario(s?)\b/g, 'Situation$1')
+      .replace(/\s*[\u2013\u2014]\s*/g, ', ').replace(/\s+([.,;:])/g, '$1').replace(/;;/g, ';').replace(/\s+/g, ' ').trim();
+  }
+  // The first whole sentences, up to max characters. One long sentence ends at a comma.
+  function clip(s, max) {
+    if (s.length <= max) return s;
+    var cut = s.slice(0, max), at = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('? '), cut.lastIndexOf('; '));
+    if (at < max * 0.4) at = Math.max(cut.lastIndexOf(', '), at);
+    if (at < max * 0.4) at = cut.lastIndexOf(' ');
+    if (cut.charAt(at) === '?') at++;
+    cut = cut.slice(0, at);
+    if (cut.lastIndexOf('(') > cut.lastIndexOf(')')) cut = cut.slice(0, cut.lastIndexOf('('));
+    cut = cut.replace(/[\s,;:.]+$/, '');
+    return cut + (/\?$/.test(cut) ? '' : '.');
+  }
+  function known(s) { return s && !/^(not (stated|reported|published|given|applicable|known|a test)|none|nobody|no one|unknown|n\/a)\b/i.test(s); }
+  // Facts of a card, by the words they start with. Sentences about the reader or about the card itself are left out.
+  var FACT = { decides: /^what (really )?decides\b[^:.]*[:.]\s*/i, practice: /^(the one (thing|task|case)|the case to practice|practice( this)?\b)[^:.]*[:.]\s*/i, why: /^(for )?(best )?["“]?why (us|them)["”]?( fact)?[^:.]*:\s*/i };
+  var ABOUT_YOU = /\byour [A-Z]|\byour ([\w-]+ )?(work|projects?|experience|record|resume|background|titles?|stor(y|ies)|agents?|pipelines?|degree|years|role)\b|\byou (have|had|built|did|ran|led|wrote|worked|made|shipped|were|lack|verified|already)\b|\bthe [A-Z]\w+ (agent|extraction|fix|app|project)\b|\bcv\b|\bresume\b|private\/|\breport \d|\bgaps?\b|\bhonest|screen-out|\bI\b|\bmy\b|corrected on|\bthis line\b|evidence/i;
+  var ABOUT_YOU_CASED = /\byour [A-Z]|\bthe [A-Z]\w+ (agent|extraction|fix|app|project)\b/;
+  function fact(text, what, max) {
+    var s = ((text && text.short) || []).map(tidy).filter(function (x) { return FACT[what].test(x); })[0];
+    if (!s) return '';
+    var parts = s.replace(FACT[what], '').match(/.+?[.!?]["”)]*(?=\s+["“A-Z(]|$)|.+$/g) || [], out = [];
+    parts.some(function (x) { x = x.trim(); if (aboutYou(x) || (what === 'why' && /\byou/i.test(x))) return true; out.push(x); return false; });
+    s = clip(out.join(' '), max);
+    return s ? s.charAt(0).toUpperCase() + s.slice(1) : '';
+  }
+  function aboutYou(s) { return ABOUT_YOU_CASED.test(s) || new RegExp(ABOUT_YOU.source.replace('\\byour [A-Z]|', '').replace(/\|\\bthe \[A-Z\][^|]*\|/, '|'), 'i').test(s); }
+  window.PlanPage = {};
+})();
+</script>
+</body>
+</html>
