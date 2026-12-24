@@ -1,5 +1,5 @@
-// Questions for data center operations and critical facilities jobs: UPS, generator, chilled water plant and fire systems.
-// Written 2026-12-24 from the checked points G2, G3, G4 and G6 of research/66-check-datacenter-supply.md; the research note
+// Questions for data center operations and critical facilities jobs: UPS, generator, chilled water plant, fire systems, breakers and alarms.
+// Written 2026-12-24 from the checked points G2 to G7 of research/66-check-datacenter-supply.md; the research note
 // research/74-data-center-operations-plan.md says what was added, and which reports name each question. The refrigeration cycle, the
 // heat exchangers, the cooling designs and Bernoulli stood in dcc-cooling before (data/guide/dc-capacity.js).
 // Every section is data blocks, named by each block's part: short, points, followups, trap, then deep.
@@ -371,6 +371,181 @@ window.GUIDE = (window.GUIDE || []).concat([
             ["Pre-action, single interlock", "A detector lets water into the pipe. Heat opens a head", "A broken head alone brings no water"],
             ["Pre-action, double interlock", "A detector and an open head are both needed before water enters", "The best protection against water by mistake"],
             ["Clean agent gas", "Detectors on two circuits agree, an alarm sounds, and then gas floods the room", "Nothing to clean up. The tanks have to be filled again afterwards"]
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "dco-breaker",
+    "title": "Circuit breakers: settings, types and what to do after a trip",
+    "roles": ["dc-tech", "dc-capacity"],
+    "topics": ["power", "datacenter"],
+    "imp": { "dc-tech": "more", "dc-capacity": "less" },
+    "order": 84,
+    "from": "research/66-check-datacenter-supply.md#G7",
+    "sub": "Long time, short time, instantaneous and ground fault, why the main breaker waits, and when a tripped breaker may go back on.",
+    "when": "About 10 minutes",
+    "check": [
+      { "q": "The cable to a panel, called a feeder, carries a little more current than its breaker is set for. After some minutes the breaker opens. Which setting was it?", "a": "Long time (L). It is for an overload, and it waits longer when the current is only a little too high." },
+      { "q": "Why does the main breaker wait a moment on a short circuit?", "a": "So that the breaker closest to the fault can open first. Then the rest of the building keeps its power." },
+      { "q": "A breaker tripped. When may it go back on?", "a": "When the circuit and its equipment are known to be safe. After a short circuit, a ground fault or an unknown cause, a qualified person tests them first." }
+    ],
+    "sources": [
+      { "title": "Schneider Electric: MicroLogic trip unit functions, MasterPact catalog (2020)", "url": "https://www.productinfo.schneider-electric.com/0613ct0001mp/0613ct0001-masterpact-nt-and-nw-catalog/English/0613CT0001%20MasterPact%20NT-NW%20Universal%20Power%20Circuit%20Breaker%20Catalog%20%28boolkmap%29_0000457284.xml/$/MicroLogicTripUnitFunctions-F30411F1", "why": "What long time, short time, instantaneous and ground fault do." },
+      { "title": "Schneider Electric: Overview of MicroLogic trip systems, the same catalog", "url": "https://www.productinfo.schneider-electric.com/0613ct0001mp/0613ct0001-masterpact-nt-and-nw-catalog/English/0613CT0001%20MasterPact%20NT-NW%20Universal%20Power%20Circuit%20Breaker%20Catalog%20%28boolkmap%29_0000457284.xml/$/OverviewOfMicrologicTripSystems-F302C81E", "why": "The name LSIG, and why an engineer chooses the settings." },
+      { "title": "David Roybal, IEEE (2001): Molded-case, insulated-case and power circuit breakers", "url": "https://ewh.ieee.org/r6/san_francisco/ias/archive/pdf/archived_presentations/Standards_and_Ratings_for_MCCBs__ICCBs__and_PCBs.pdf", "why": "The three types, and why two breakers in a row can open together." },
+      { "title": "Consulting-Specifying Engineer: Not your father's switchgear (2001)", "url": "https://www.csemag.com/not-your-fathers-switchgear/", "why": "Breakers at medium voltage have no trip unit of their own." },
+      { "title": "29 CFR 1910.334, use of electric equipment", "url": "https://www.ecfr.gov/current/title-29/section-1910.334", "why": "No switching on again before the circuit is known to be safe." },
+      { "title": "Energy Department: Handbook 1011, volume 4 (1992)", "url": "https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1011-92_VOL4.pdf", "why": "How a breaker opens, and how a tripped handle is reset." },
+      { "title": "Vertiv: Why test? Low voltage circuit breaker testing (2017)", "url": "https://www.vertiv.com/globalassets/shared/why-test-low-voltage-circuit-breaker-testing.pdf", "why": "Why switching by hand proves little, and the two tests." },
+      { "title": "IAEI Magazine: Arc energy reduction (2014)", "url": "https://iaeimagazine.org/2014/novemberdecember-2014/arc-energy-reduction/", "why": "What the maintenance switch does, and what it does not do." },
+      { "title": "EC&M: Ground fault protection of equipment", "url": "https://www.ecmweb.com/national-electrical-code/qa/article/20901209/code-qa-ground-fault-protection-of-equipment", "why": "It is there for the equipment, not for people." }
+    ],
+    "blocks": [
+      {
+        "part": "short", "h": "Short answer", "tier": "more",
+        "ask": "What do the settings of a circuit breaker mean, such as long time and instantaneous?",
+        "p": "Each setting of a large breaker says at which current it opens, which cuts the power, and how long it waits. Long time is for an overload: the higher the current, the sooner it opens. Short time is for a short circuit: it waits a moment, so that a breaker closer to the fault can open first. Instantaneous is for a very large fault, and it opens at once. Ground fault is for current that flows to ground. An engineer chooses the settings in a coordination study, so that a fault in one rack does not open the main breaker. I never change a setting on my own."
+      },
+      {
+        "part": "points", "h": "Key points", "tier": "more",
+        "ul": [
+          "Large breakers have up to four settings, called LSIG: long time, short time, instantaneous and ground fault. Each has a pickup, the current at which it reacts. All but instantaneous also have a delay.",
+          "Long time is for an overload. Its delay gets shorter as the current grows, so a small, short peak does not open the breaker.",
+          "Short time and instantaneous are for short circuits. The short delay leaves a breaker closer to the fault the time to open first.",
+          "With good coordination, only the breaker closest to the fault opens, and everything else keeps its power.",
+          "After a trip, the cause comes first. Nobody switches the breaker on again before the circuit and its equipment are known to be safe."
+        ]
+      },
+      {
+        "part": "followups", "h": "Follow-up questions", "tier": "more",
+        "ul": [
+          "**Why should the main breaker not open first?** Then the whole board would lose power, and not only the branch with the fault. So the main breaker waits a moment, and the one next to the fault opens. With a very large fault both can still open, because many breakers always open at once above a fixed current.",
+          "**A breaker tripped. What do you do?** I read which one it is and, if its trip unit shows it, what opened it. I check what lost power, and tell my lead. After an overload, some load has to move away. After a short circuit, a ground fault or an unknown cause, a qualified person tests the circuit, its equipment and the breaker. Only then does the person who is allowed to do it switch it on again, by the procedure. A tripped handle often stands in the middle, and has to go to OFF first.",
+          "**Which types of circuit breaker are there?** In the United States there are three at low voltage. A molded-case breaker sits in panels and switchboards. An insulated-case breaker is a larger relative of it. A power circuit breaker sits in switchgear: it usually slides out for service, and it can work without the instantaneous setting, so it coordinates best. At medium voltage, most breakers in the United States open their contacts in a vacuum, and a separate relay tells them when.",
+          "**How do you know that a breaker will open when it has to?** Only from a test. Switching it by hand does not show it. The best test sends a large current through the whole breaker, called primary injection. A simpler one, secondary injection, tests only the electronics of the trip unit. Trained people do this while the breaker is out of service and without voltage.",
+          "**What does the maintenance switch on a breaker do?** It makes the breaker open faster while somebody works close to it, so that an arc flash would have less energy. After the work, the worker sets it back to normal. It does not make live work safe: the permit and the protective clothing still count.",
+          "**Does the ground-fault setting protect people?** No, it is there for the equipment. People are protected by a GFCI, a ground-fault circuit interrupter, which opens at a much smaller current."
+        ]
+      },
+      {
+        "part": "trap", "h": "Trap", "tier": "more",
+        "trap": "**Raising a setting, because the breaker keeps opening.** The setting protects the cables and the equipment behind the breaker. If it is higher, they can overheat, and a breaker further up may open first. Look for the cause. Only an engineer changes a setting."
+      },
+      {
+        "part": "trap", "h": "Trap", "tier": "more",
+        "trap": "**Switching it on again to see if it holds.** If the fault is still there, the full current flows again, with you in front of it. The safety rules of the United States forbid it: first it has to be clear that the circuit and its equipment are safe."
+      },
+      {
+        "part": "deep", "h": "The four settings of a large breaker", "tier": "more",
+        "table": {
+          "head": ["Setting", "What it is for", "When it opens", "Example"],
+          "rows": [
+            ["L, long time", "Overload: more current than the breaker should carry all the time", "After a delay that gets shorter as the current grows", "Too many racks on one panel"],
+            ["S, short time", "Short circuit", "After a short delay, which is set", "A fault in a panel further down, whose own breaker should open first"],
+            ["I, instantaneous", "Very large short circuit", "At once, with no delay", "A short circuit right behind the breaker"],
+            ["G, ground fault", "Current that flows to ground", "After a delay, which is set", "A damaged cable touches a metal frame"]
+          ]
+        }
+      },
+      {
+        "part": "deep", "h": "The types of breakers", "tier": "more",
+        "table": {
+          "head": ["Type", "Where it is", "Good to know"],
+          "rows": [
+            ["Small molded-case breaker", "In a panel, one for each circuit", "Without the four settings: heat opens it on an overload, and a magnet on a short circuit"],
+            ["Larger molded-case breaker", "In panels and switchboards", "Always has an instantaneous trip. A plug-in one comes out only while the panel is off"],
+            ["Insulated-case breaker", "In switchboards, for large currents", "A kind of molded-case breaker, often with strong springs that open and close it"],
+            ["Power circuit breaker, low voltage", "In switchgear", "Can work without an instantaneous trip. Usually slides out, so that it can be serviced while the rest stays on"],
+            ["Medium-voltage breaker, often vacuum", "In the switchgear where the power of the utility comes in", "Has no trip unit of its own: a separate relay tells it to open"]
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "dco-alarm",
+    "title": "Alarms: what to do first, many at once, and when to call",
+    "roles": ["dc-tech", "dc-capacity"],
+    "topics": ["datacenter", "power"],
+    "imp": { "dc-tech": "more", "dc-capacity": "less" },
+    "order": 85,
+    "from": "research/66-check-datacenter-supply.md#G5",
+    "sub": "What acknowledging an alarm means, which of many alarms to look at first, and what comes before the root cause.",
+    "when": "About 10 minutes",
+    "check": [
+      { "q": "You acknowledge an alarm. What has changed?", "a": "The others know that somebody has it. The fault is still there until the value is back to normal." },
+      { "q": "Ten alarms come within a second. Which one do you look at to find the cause?", "a": "The first one in time, if the clocks of the systems agree. One failure can raise all the others." },
+      { "q": "In which order do you protect things?", "a": "People, then the critical load, then the equipment. The search for the root cause comes after that." }
+    ],
+    "sources": [
+      { "title": "HSE, the British safety regulator: Better alarm handling (2000)", "url": "https://www.hse.gov.uk/pubns/chis6.pdf", "why": "Priorities, nuisance alarms, and the refinery with 275 alarms in 11 minutes." },
+      { "title": "HSE: Alarm management", "url": "https://www.hse.gov.uk/humanfactors/topics/alarm-management.htm", "why": "Every alarm needs a defined response, and enough time for it." },
+      { "title": "Inductive Automation: Ignition documentation, alarming", "url": "https://www.docs.inductiveautomation.com/docs/8.1/platform/alarming", "why": "Active, cleared, acknowledged and shelved, in a widely used monitoring system." },
+      { "title": "National Institutes of Health: Alarm management (2022)", "url": "https://orf.od.nih.gov/TechnicalResources/Documents/Technical%20Bulletins/22TB/Alarm%20Management%20%20May%202022%20Technical%20Bulletin_508%20.pdf", "why": "Too many alarms at once, nuisance alarms, delays and deadbands." },
+      { "title": "CyrusOne: Critical Environments Operator II (posting, December 2026)", "url": "https://cyrusone.wd1.myworkdayjobs.com/CyrusOneCareerPortal/job/Sterling-VA/Critical-Environments-Operator-II_R0008501", "why": "The order: the critical load, then the equipment, then the root cause." },
+      { "title": "Amazon on Coursera: Data Center Engineering Operations Technician, module 12", "url": "https://www.coursera.org/learn/aws-data-center-engineering-operations-technician", "why": "States, priorities, escalation, and many alarms from one event." },
+      { "title": "iRecruit: Guide to EPMS alarms and power quality", "url": "https://www.irecruit.co/insights/epms-alarms-power-quality-monitoring-critical-facilities-engineer", "why": "Why all clocks have to agree when you look for what failed first." },
+      { "title": "Classet: Data center technician interview questions, for employers", "url": "https://www.classet.ai/blog/data-center-technician-interview-questions", "why": "The question about an alarm that you have not seen before." }
+    ],
+    "blocks": [
+      {
+        "part": "short", "h": "Short answer", "tier": "more",
+        "ask": "An alarm comes in. What do you do?",
+        "p": "I read it first: which equipment, how serious, and since when. I acknowledge it, which tells the others that I have it. That fixes nothing yet. Then I make sure that nobody is in danger, and that the servers, the critical load, have power and cooling. If many alarms came at once, I look for the first one, because one failure can raise many. I check the equipment, if it is safe, and follow the written procedure. I call the next person early. At the end I write down the times and what I did, so that the next shift knows it."
+      },
+      {
+        "part": "points", "h": "Key points", "tier": "more",
+        "ul": [
+          "Read before acting: which equipment, which priority, since when, and what else changed at the same moment.",
+          "Acknowledged means that somebody has it. The alarm clears when the value is back to normal, on some equipment only after a reset by hand.",
+          "One failure can raise many alarms. The first one in time usually points to the cause, if the clocks of the systems agree.",
+          "The usual order: people, the critical load, the equipment. The search for the root cause comes after that.",
+          "Every alarm needs a written response. One without it, or one that comes again and again, gets reported."
+        ]
+      },
+      {
+        "part": "followups", "h": "Follow-up questions", "tier": "more",
+        "ul": [
+          "**An alarm comes that you have never seen. What do you do in the first five minutes?** I look in the monitoring system, the BMS or the EPMS, for what changed, and for the written response to this alarm. If it is safe, I go to the equipment and read its own panel. Then I decide: fix it by the procedure, or call. I tell my lead within these five minutes, not after them.",
+          "**The utility fails, and 40 alarms come in within a minute. Where do you start?** With two questions: is anybody in danger, and do the servers still have power and cooling? So I check that the UPS carries the load and that the generators run. Then I sort the list by time. If the clocks agree, the first alarm is usually closest to the cause, and most of the others are its results. What does not fit, such as a generator that did not start, is the next problem.",
+          "**The same alarm comes ten times a night, and nothing is wrong. What do you do?** I still look each time, because one day it can be real. I write down times and values, and report it as a nuisance alarm. The person responsible for the settings can have the sensor repaired, or add a short delay or a deadband: then the value has to go back a bit further before the alarm clears. I don't switch it off myself.",
+          "**When do you call somebody?** At once when people are in danger, or when the servers run on batteries or on bypass, because then nothing else stands behind them. Within five minutes when I don't understand an alarm. Otherwise as the site's escalation list says. I say what I see, since when, what is affected, what I did, and what I need.",
+          "**What is the difference between an acknowledged and a cleared alarm?** Acknowledged means that a person has taken it. Cleared means that the value is back to normal. An alarm can be acknowledged and still active. It can also clear by itself before anybody looked, and then I still find out why it came. Some equipment keeps an alarm until somebody resets it by hand.",
+          "**What do you tell the next shift?** Which alarms are still active, which came and went, what I did, and what to watch. Also which alarms are shelved, meaning hidden for a set time, for example during maintenance, and until when."
+        ]
+      },
+      {
+        "part": "trap", "h": "Trap", "tier": "more",
+        "trap": "**Acknowledging everything to stop the noise.** The list then looks as if somebody works on all of it, and the one alarm that matters gets lost. Before an explosion at a refinery in Wales in 1994, two operators got 275 alarms in the last 11 minutes."
+      },
+      {
+        "part": "trap", "h": "Trap", "tier": "more",
+        "trap": "**Trying alone for too long.** The batteries of a UPS last minutes, and a hall without cooling gets hot fast. Call early. While help is on the way, go on with the procedure, as far as it is safe."
+      },
+      {
+        "part": "deep", "h": "One power failure, five messages (the times are made up)", "tier": "more",
+        "table": {
+          "head": ["Time", "Message", "What it tells you"],
+          "rows": [
+            ["02:14:05.1", "Utility feed A: no voltage", "The first one, so most likely the cause"],
+            ["02:14:05.2", "UPS A: on battery", "A result. The servers have power, but only for minutes"],
+            ["02:14:05.9", "Chiller 2: stopped", "A result. This chiller makes no cold water until it runs again"],
+            ["02:14:16.0", "Generator A: running", "Good news, not an alarm. Now the transfer switch should move the load to it"],
+            ["02:16:00.0", "UPS A: still on battery", "This does not fit, so it is a second problem. Call now. Then read the transfer switch and the input of the UPS. Move nothing by hand"]
+          ]
+        }
+      },
+      {
+        "part": "deep", "h": "What the state of an alarm means", "tier": "more",
+        "table": {
+          "head": ["State", "What it means", "What you do"],
+          "rows": [
+            ["Active, not acknowledged", "It is new, and nobody has taken it yet", "Read it, and take it"],
+            ["Active, acknowledged", "Somebody works on it, and the fault is still there", "Keep watching it, and hand it over by name"],
+            ["Cleared, not acknowledged", "It came and went before anybody looked", "Find out why, and then acknowledge it"],
+            ["Shelved", "It is hidden for a set time, for example during maintenance", "Know what is hidden, and until when"]
           ]
         }
       }

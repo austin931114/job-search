@@ -34,7 +34,7 @@ The number behind a specialty says how many of the reports on that job name it.
 | Software support | 109 | APIs and integrations 0, Containers and pipelines 0, Networking 0, Databases 1, Security 0, AI apps and agents 1 |  |
 | DevOps and SRE | 167 | DevOps 47, Cloud operations 55, Site reliability 27, Platform 11 | Databases 0, Security 0 |
 | Data center technician | 39 | Servers 24, Power and cooling 3 |  |
-| Data center operations | 32 | Electrical 17, Mechanical and cooling 17, Controls 0 |  |
+| Data center operations | 32 | Electrical 19, Mechanical and cooling 17, Controls 0 |  |
 | Solutions | 80 | Solutions architect 33, Sales engineer 13 | APIs and integrations 0, Containers and pipelines 0, Security 0, AI apps and agents 1, Data platforms 1, Public sector 0, Voice agents 0 |
 | Forward deployed | 153 | Software engineering 122, Deployment strategist 5, AI enablement 1 | APIs and integrations 0, Containers and pipelines 1, AI apps and agents 24, Data platforms 0, Voice agents 0 |
 | Implementation and customer success | 134 | Implementation 56, Technical account manager 22, Customer success 6, Cloud consulting 4, Implementation analyst 5 | APIs and integrations 14, Healthcare 0 |

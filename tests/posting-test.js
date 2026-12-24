@@ -8,11 +8,12 @@
 'use strict';
 const fs = require('fs'), path = require('path');
 const { SITE, page, tally } = require('./lib/page.js'), { check, same, end } = tally();
-const W = page(), read = W.Posting.read;
+const W = page(), read = W.Posting.read, TITLES = require('./lib/titles.js');
 
 // ---------------------------------------------------------------- the job
 const jobOf = (text) => read(text).job;
 same('the title of a posting gives the job', jobOf('Northwind\nData Engineer\nReston, VA\nAbout the job\nYou build tables that others can trust.'), 'job:data-eng');
+same('the titles that employers use give the right job', Object.keys(TITLES).flatMap((job) => TITLES[job].filter((t) => jobOf('Northwind\n' + t + '\nReston, VA') !== 'job:' + job)), []);
 same('what follows a comma or a dash in the title is only the team', ['Data Engineer, Security Analytics', 'Technical Program Manager, Cloud Infrastructure', 'Data Scientist - Analytics', 'Senior Software Engineer (Data Platform)'].map(jobOf), ['job:data-eng', 'job:pm', 'job:data-sci', 'job:swe']);
 same('a title that has its job only after the comma still counts', jobOf('Member of Technical Staff, Data Engineer'), 'job:data-eng');
 same('a title that is one of the names of a job is that job, whatever its level', ['Technical Support Engineer I', 'Senior Technical Support Engineer', 'Technical Support Engineer II, Nights', 'Sr. Solutions Architect'].map(jobOf), ['job:support', 'job:support', 'job:support', 'job:solutions']);

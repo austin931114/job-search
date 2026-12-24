@@ -1377,7 +1377,7 @@
   },
   {
    "id": "DC-099",
-   "ref": "",
+   "ref": "dco-breaker",
    "jobs": [
     "dc-ops"
    ],
@@ -1685,7 +1685,7 @@
   },
   {
    "id": "DC-121",
-   "ref": "",
+   "ref": "dco-breaker",
    "jobs": [
     "dc-ops"
    ],
@@ -1780,20 +1780,15 @@
    "also": [
     "What do you know about fire suppression in a data center?"
    ]
+  },
+  "dco-breaker": {
+   "ask": "What do the settings of a circuit breaker mean, such as long time and instantaneous?",
+   "also": [
+    "Which types of circuit breaker are there, and how do you set them?"
+   ]
   }
  },
  "missing": [
-  {
-   "ask": "What are the settings of a circuit breaker (long time, short time, instantaneous, ground fault)?",
-   "rows": [
-    "DC-099",
-    "DC-121"
-   ],
-   "jobs": [
-    "dc-ops"
-   ],
-   "why": "No part explains the four settings of a trip unit. Two reports, both at Amazon. The checked answer is ready as point G7 in research/66-check-datacenter-supply.md."
-  },
   {
    "ask": "What is the difference between delta and wye?",
    "rows": [

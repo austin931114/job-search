@@ -371,6 +371,7 @@ window.CONCEPTS.add('web', {
         ['15', 'http-401', 'HTTP 401', 'Unauthorized: the request lacks valid credentials, such as a missing or expired token', 'http-401.short:1'],
         ['15', 'http-403', 'HTTP 403', 'Forbidden: the server understood the request but refuses to carry it out', 'http-403.short:1'],
         ['15', 'wb-rate-limit', 'HTTP 429', 'Too Many Requests: the client sent more requests in a period than the server accepts', 'http-429.short:1'],
+        ['60', 'csrf', '403 "invalid CSRF token"', 'After a long pause, the form is old: reload the page', 'csrf.test:1-2'],
         ['15', 'wb-apigw-timeout', '504 from a REST API', 'web#apigw-timeout.what:2'],
         ['60', 'proxy-integration', '502 from API Gateway', 'On a REST API, `body` is an object and not a string', 'web#apigw-integrations.breaks:1'],
         ['full', 'wb-gateway-codes', 'HTTP 413', 'Too large', 'web#s3-upload.points:4/1 http-429.short:1']

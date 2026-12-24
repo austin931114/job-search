@@ -559,5 +559,77 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "from": [
       "pm-rounds-2026-12-23:dc-18"
     ]
+  },
+  {
+    "id": "dc-19",
+    "t": "datacenter",
+    "topics": [
+      "datacenter"
+    ],
+    "roles": [
+      "dc-tech",
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-tech": "more",
+      "dc-capacity": "less"
+    },
+    "q": "You acknowledge an alarm in the monitoring system. What does that do?",
+    "o": [
+      "It tells the others that you have it",
+      "It clears the alarm",
+      "It resets the equipment",
+      "It hides the alarm for a set time"
+    ],
+    "a": [
+      0
+    ],
+    "e": "The fault is still there. The alarm clears when the value is back to normal, on some equipment only after a reset by hand.",
+    "w": [
+      "",
+      "An alarm clears when the value is back to normal, not because somebody has taken it.",
+      "It changes nothing at the equipment.",
+      "That is called shelving. It is for planned work, such as maintenance."
+    ],
+    "s": "https://www.docs.inductiveautomation.com/docs/8.1/platform/alarming",
+    "from": [
+      "dc-ops-2026-12-24:dc-19"
+    ]
+  },
+  {
+    "id": "dc-20",
+    "t": "datacenter",
+    "topics": [
+      "datacenter"
+    ],
+    "roles": [
+      "dc-tech",
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-tech": "more",
+      "dc-capacity": "less"
+    },
+    "q": "Forty alarms come in within a minute. Nobody is in danger, and the servers have power. How do you find the cause?",
+    "o": [
+      "Sort them by time, and start with the first one",
+      "Start with the newest one",
+      "Acknowledge them all, and see which come back",
+      "Start with the system that you know best"
+    ],
+    "a": [
+      0
+    ],
+    "e": "One failure can raise many alarms. If the clocks of the systems agree, the first one in time is usually closest to the cause, and most of the others are its results.",
+    "w": [
+      "",
+      "The newest one is more likely a result than the cause.",
+      "Then the list looks as if somebody works on all of it, and a second failure gets lost.",
+      "What you know best does not have to be what failed."
+    ],
+    "s": "https://www.irecruit.co/insights/epms-alarms-power-quality-monitoring-critical-facilities-engineer",
+    "from": [
+      "dc-ops-2026-12-24:dc-20"
+    ]
   }
 ]);

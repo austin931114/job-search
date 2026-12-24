@@ -59,7 +59,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
   "vs": "A retry tries again. A circuit breaker stops trying.",
   "topics": [
    "support",
-   "design"
+   "design",
+   "livecoding"
   ],
   "roles": [
    "support",

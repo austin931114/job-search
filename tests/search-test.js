@@ -5,7 +5,7 @@
 // It touches no file, starts no server and sends nothing.
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm');
-const SITE = path.join(__dirname, '..', 'site'), { open, build } = require('../tools/build-search.js');
+const SITE = path.join(__dirname, '..', 'site'), { open, build } = require('../tools/build-search.js'), TITLES = require('./lib/titles.js');
 let pass = 0, fail = 0;
 function check(name, ok, detail) {
   if (ok) pass++; else fail++;
@@ -20,6 +20,7 @@ const SEARCHES = [
   ['applied before', 'hire#again'], ['team matching', 'hire#decide'], ['contingent on award', 'hire#award'], ['pay zone', 'hire#payzone'], ['veteran status', 'hire#illegal'],
   ['skillsurvey', 'hire#checks'], ['situational judgment', 'oa#sjt'], ['ai literacy', 'oa#aiskills'], ['chakra', 'oa#aitask'], ['loom video', 'oa#thvideo'],
   ['disconnected during the test', 'oa#station'], ['which submission counts', 'oa#pace'], ['hidden text', 'oa#airules'], ['project presentation', 'se#present'], ['data center tour', 'dct-hire'],
+  ['breaker settings', 'dco-breaker'], ['gfci', 'dco-breaker'], ['selective coordination', 'dco-breaker'], ['alarm flood', 'dco-alarm'], ['an alarm comes in', 'dco-alarm'],
   ['onsite interview', 'hire#inperson'], ['what to wear', 'hire#inperson'], ['id check', 'hire#idcheck'], ['session log', 'coding#aisession'],
   ['dns', 'dns'], ['what happens when you type a url', 'open'], ['kuberntes', 'k8s'], ['slow query', 'db-slow'], ['angry customer', 'angry'],
   ['tell me about yourself', 'recruiter'], ['stakeholder', 'pm-people'], ['window functions', 'db#window dai-sql'], ['why do you want to work here', 'why'],
@@ -94,6 +95,8 @@ check('the index has at most 700 KB', Buffer.byteLength(disk) <= 700000, Math.ro
   times.sort((x, y) => x - y);
   check(SEARCHES.length - missed.length + ' of ' + SEARCHES.length + ' searches have the best answer among the first 3 rows (at least 95 percent)', missed.length <= SEARCHES.length * 0.05, missed.join(', '));
   if (missed.length) console.log('      not among the first 3: ' + missed.join(', '));
+  const wrong = Object.keys(TITLES).flatMap((job) => TITLES[job].filter((t) => { const g = S.find(t, { kinds: ['jobs'] }).groups[0]; return !g || keys(g.list[0])[0] !== 'job:' + job; }));
+  check('the job field has the right job first for the titles that employers use', !wrong.length, wrong.join(', '));
   check('a search takes less than 50 ms', times[Math.floor(times.length * 0.9)] < 50, times[Math.floor(times.length * 0.9)].toFixed(1) + ' ms');
   const typed = [];
   SEARCHES.slice(0, 20).forEach(([text]) => { for (let i = 2; i <= text.length; i++) { const r = S.find(text.slice(0, i), {}); if (!r.groups.length && !r.near.length) typed.push(text.slice(0, i)); } });

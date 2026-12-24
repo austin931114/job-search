@@ -258,8 +258,8 @@ window.PATHS = {
       ] },
 
     { id: 'dc-tech', name: 'Data center technician', short: 'Data center technician', role: 'dc-tech',
-      match: 'data ?cent(er|re) (technician|operations tech)|break.?fix|hardware technician|server technician|field (service )?technician',
-      also: ['Server Break-Fix Technician', 'Data Center Operations Technician'],
+      match: 'data ?cent(er|re) ((customer )?operations |infrastructure )?tech(nician)?s?\\b|\\bdco tech|^(?!.*\\b(hvac|controls?|es|facilities)\\b).*\\binstall(ation|er)? tech|infra ?delivery tech|service delivery tech|break.?fix|hardware technician|server technician|field (service )?technician',
+      also: ['Server Break-Fix Technician', 'Data Center Operations Technician', 'Installation Technician', 'Service Delivery Technician'],
       about: 'You replace server parts, find hardware faults, and lay cables, safely and by the procedure.',
       near: 'dc-ops support', work: 'the hardware and network faults',
       sure: 'Counted in 39 candidate reports, nearly all read only as search summaries (Amazon, Microsoft, Google, Digital Realty, Equinix and others), and in 22 postings of 8 employers. No employer publishes its questions. (Research notes 15, 35, 66 and 74)',
@@ -276,7 +276,7 @@ window.PATHS = {
       ] },
 
     { id: 'dc-ops', name: 'Data center operations (power and cooling)', short: 'Data center operations', role: 'dc-tech',
-      match: 'critical (facilit|environment|operations|systems? (technician|engineer|operator))|(facilit(y|ies)|engineering (and |& )?operations) (technician|engineer|manager|supervisor|operator|specialist|lead)|data ?cent(er|re) operations (engineer|manager|supervisor|lead)|(manager|supervisor),? (of )?(engineering operations|facilities)|chief engineer|\\bsite engineer|^(senior |sr\\.? )?lead engineer$|operating engineer|^(?!.*project controls).*controls (technician|engineer)|(generator|chiller|hvac|\\bups) (service )?(technician|engineer|mechanic)|data ?cent(er|re) operator',
+      match: 'critical (facilit|environment|operations|systems? (technician|engineer|operator))|(facilit(y|ies)( operations)?|engineering (and |& )?operations) (technician|engineer|manager|supervisor|operator|specialist|lead)|data ?cent(er|re) operations (engineer|manager|supervisor|lead)|(manager|supervisor),? (of )?(engineering operations|facilities)|chief engineer|\\bsite engineer|^(senior |sr\\.? )?lead engineer$|(operating|building|stationary) engineer|data ?cent(er|re) planning|^(?!.*project controls).*controls (technician|engineer)|(generator|chiller|hvac|\\bups) (service )?(technician|engineer|mechanic)|data ?cent(er|re) operator',
       also: ['Critical Facilities Technician', 'Engineering Operations Technician', 'Critical Environment Technician', 'Data Center Chief Engineer'],
       about: 'You run the power, the cooling and the fire systems of a data center, by written procedures and often in shifts.',
       near: 'dc-tech dc-capacity support', work: 'the alarms and the maintenance work',
@@ -285,7 +285,7 @@ window.PATHS = {
         { id: 'recruiter', kind: 'recruiter', more: ['recruiter', 'why', 'rounds-dc'], ask: ['Which systems does the team maintain itself, and what do contractors do?', 'Which shifts does the team work, and how often at night or on weekends?', 'Which rounds come next, and who is in them?'] },
         { id: 'tech', name: 'Interview: power, cooling and safety', short: 'Technical', time: 'about an hour each', what: 'Reports ask most often about cooling: the refrigeration cycle and the chilled water plant (16 of 30). Then come the UPS, the way of the power to the rack, the generator, and safety. They also give cases: an outage, a hot spot, a transfer switch that does not switch. One report from Meta names four rounds of an hour, one of them on mechanical and one on electrical systems. One from Microsoft names three.',
           more: [
-            ['dc-plant', '16 of 30 reports ask about cooling, 9 about the UPS and 6 about the generator. 41 of 59 postings name preventive maintenance.'],
+            ['dc-plant', '16 of 30 reports ask about cooling, 9 about the UPS, 6 about the generator and 2 about breakers. 41 of 59 postings name preventive maintenance, and 26 name alarms.'],
             ['dc-power', '8 of 30 reports ask for the way of the power, from the utility to the rack.'],
             ['hw-safety', 'Reports ask about lockout/tagout, live work and a contractor without protection. 35 of 59 postings name fire systems.'],
             ['stories', 'Have one about an outage or a fault that you found, and one about work that you stopped because it was not safe.']
@@ -385,7 +385,7 @@ window.PATHS = {
       ] },
 
     { id: 'implementation', name: 'Implementation, technical account and customer success', short: 'Implementation and customer success', role: 'solutions',
-      match: 'implementation|onboarding|integrations? (engineer|specialist|analyst)|technical account manager|\\btam\\b|customer success|client success|delivery consultant|professional services|account manager|application engineer|migration|\\bconsult(ant|ing)',
+      match: '^(?!.*\\bplanner\\b).*implementation|onboarding|integrations? (engineer|specialist|analyst)|technical account manager|\\btam\\b|customer success|client success|delivery consultant|professional services|account manager|application engineer|migration|\\bconsult(ant|ing)',
       also: ['Implementation Engineer', 'Technical Account Manager', 'Customer Success Engineer', 'Integration Engineer', 'Delivery Consultant'],
       about: 'You bring a customer from the contract to daily use, and keep it working.',
       work: 'the customer accounts',
@@ -682,7 +682,7 @@ window.PATHS = {
       ] },
 
     { id: 'controls', name: 'Project controls and scheduling', short: 'Project controls', role: 'pm',
-      match: 'project controls|scheduler|planning engineer|cost engineer|estimator|procore|primavera|\\bp6\\b',
+      match: 'project controls|^(?!.*\\b(production|master)\\b).*scheduler|\\b(integrated|construction|project)\\b.*scheduler|planning engineer|cost engineer|estimator|procore|primavera|\\bp6\\b',
       also: ['Project Controls Engineer', 'Project Scheduler', 'Scheduler', 'Procore Administrator'],
       about: 'You keep the schedule, the costs and the records of a construction or engineering job up to date, and show early where they are heading.',
       near: 'pm dc-capacity implementation', work: 'the schedule and cost problems',
@@ -707,7 +707,7 @@ window.PATHS = {
       ] },
 
     { id: 'pm', name: 'Program or project manager', short: 'Program manager', role: 'pm',
-      match: 'program (manager|coordinator|associate|support|and operations|analyst)|project (manager|engineer|lead|coordinator|operation|planner)|\\btpm\\b|\\bpmo\\b|epmo|scrum|delivery manager|operations? lead|product (analyst|manager|owner)|capital projects|construction (manager|project|program|coordinator)',
+      match: 'program (manager|coordinator|associate|support|and operations|analyst)|project (manager|engineer|lead|coordinator|operation|planner)|\\btpm\\b|\\bpmo\\b|epmo|scrum|delivery manager|operations? lead|product (analyst|manager|owner)|capital projects|construction (manager|project|program|coordinator)|(deployment|implementation) planner',
       also: ['Technical Program Manager', 'Project Manager', 'Program Manager', 'IT Project Manager'],
       about: 'You bring work of many people to an end date, and say early when it will not hold.',
       near: 'controls implementation', work: 'the projects',
@@ -736,8 +736,8 @@ window.PATHS = {
 
     // ------------------------------------------------------------ buying, logistics, industrial engineering, capacity (role dc-capacity)
     { id: 'procure', name: 'Procurement and buying', short: 'Procurement', role: 'dc-capacity',
-      match: 'procure|buyer|purchas|sourcing|contracts? administrat|subcontract|supply chain (specialist|analyst|coordinator|manager|associate)|category manager',
-      also: ['Procurement Buyer', 'Procurement Agent', 'Site Procurement Manager', 'Supply Chain Specialist'],
+      match: 'procure|buyer|purchas|sourcing|contracts? administrat|subcontract|supply chain (risk )?(specialist|analyst|coordinator|manager|associate)|(category|commodity) manage(r|ment)',
+      also: ['Procurement Buyer', 'Procurement Agent', 'Site Procurement Manager', 'Supply Chain Specialist', 'Commodity Manager'],
       about: 'You find suppliers, compare their bids, agree the terms, and see that each order arrives as agreed.',
       near: 'logistics ie dc-capacity pm bizops', work: 'the purchases and suppliers',
       sure: 'From five buying postings, and from about 60 candidate reports and report summaries across this family, most for similar titles at other employers: an Excel test or hands-on Excel task in about 11 reports (medium); a negotiation in 1 report and in one report site\'s list of common buyer questions (medium); MRP and the shortage report in 4 reports for buyers at manufacturers (weak); the bid cycle in three postings for construction buying, with few reports (weak). Microsoft and Agilent publish their stages. (Research note 14; supply family check, 2026-12-23)',
@@ -757,8 +757,8 @@ window.PATHS = {
       ] },
 
     { id: 'logistics', name: 'Logistics and supply planning', short: 'Logistics', role: 'dc-capacity',
-      match: 'logistic|warehous|inventory|freight|transportation|supply (chain )?(planner|planning)|demand planner|materials? (planner|coordinator)',
-      also: ['Logistics Analyst', 'Logistics Planning Specialist', 'Supply Planner', 'Inventory Analyst'],
+      match: 'logistic|warehous|inventory|freight|transportation|supply (chain )?(planner|planning)|supply management analyst|^(?!.*portfolio).*demand plann|materials? (planner|planning|coordinator|manager|specialist)|production (planner|planning|control|scheduler)|\\bspares\\b|\\bin-?stock\\b|commodity specialist|^(?!.*\\b(integrated|construction|project)\\b).*master scheduler',
+      also: ['Logistics Analyst', 'Logistics Planning Specialist', 'Supply Planner', 'Inventory Analyst', 'Material Planner', 'Instock Manager'],
       about: 'You plan and track how goods move and where stock sits, and find out what it costs.',
       near: 'procure ie dc-capacity pm bizops', work: 'the supply and shipping problems',
       sure: 'From the logistics postings of Legrand and Nebius and from candidate reports for similar titles at other employers: an Excel test or a data set to analyze in several reports (medium); freight cost and carrier topics in one posting with few reports (weak); the rolling delivery forecast in one posting with no reports (weak). Nebius publishes interview steps for its engineers only. (Research note 14; supply family check, 2026-12-23)',
@@ -782,7 +782,7 @@ window.PATHS = {
       ] },
 
     { id: 'ie', name: 'Industrial engineering', short: 'Industrial engineer', role: 'dc-capacity',
-      match: 'industrial engineer|manufacturing engineer|continuous improvement|\\blean\\b',
+      match: 'industrial engineer|manufacturing engineer|supplier quality|continuous improvement|\\blean\\b',
       also: ['Industrial Engineer', 'Manufacturing Engineer', 'Continuous Improvement Engineer'],
       about: 'You find what limits a production line, such as a busy tool or a long queue, and change the line so that more good parts come out.',
       near: 'logistics procure dc-capacity pm bizops', work: 'the process problems',
@@ -807,7 +807,7 @@ window.PATHS = {
       ] },
 
     { id: 'dc-capacity', name: 'Data center capacity', short: 'DC capacity', role: 'dc-capacity',
-      match: 'capacity|\\bofci\\b|colocation',
+      match: 'capacity|\\bofci\\b|colocation|portfolio demand planning',
       also: ['Data Center Capacity Analyst', 'Capacity Planner', 'Colocation Capacity Manager'],
       about: 'You make sure that space, power and cooling are there before somebody needs them.',
       near: 'pm procure ie bizops', work: 'the capacity questions',

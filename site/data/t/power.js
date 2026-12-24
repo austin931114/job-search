@@ -1011,5 +1011,132 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "from": [
       "dc-ops-2026-12-24:load-bank"
     ]
+  },
+  {
+    "id": "breaker",
+    "term": "Breaker",
+    "full": "Circuit breaker",
+    "topic": "power",
+    "local": true,
+    "match": [
+      "circuit breaker",
+      "circuit breakers",
+      "breaker",
+      "breakers"
+    ],
+    "short": "A switch that opens by itself, and so cuts the power, when too much current flows. It can be switched on again.",
+    "more": "The settings of a large breaker say at which current it opens and how long it waits: long time, short time, instantaneous and ground fault. After a trip, the cause comes first, and switching it on again comes last.",
+    "ex": "A rack circuit feeds too many servers. Its breaker opens, and the servers with one cord are down.",
+    "vs": "A fuse melts, and has to be replaced.",
+    "test": "The breaker closest to the fault should open first, not the main breaker.",
+    "see": [
+      "trip-unit",
+      "selective-coordination",
+      "ground-fault"
+    ],
+    "topics": [
+      "power",
+      "datacenter",
+      "rack"
+    ],
+    "roles": [
+      "dc-tech",
+      "dc-capacity"
+    ],
+    "from": [
+      "dc-ops-2026-12-24:breaker"
+    ]
+  },
+  {
+    "id": "trip-unit",
+    "term": "Trip unit",
+    "full": "",
+    "topic": "power",
+    "match": [
+      "trip unit",
+      "trip units"
+    ],
+    "short": "The part of a breaker that measures the current and decides when the breaker opens.",
+    "more": "In a large breaker it holds up to four settings, called LSIG: long time, short time, instantaneous and ground fault. Breakers at medium voltage have none, so a separate relay tells them to open.",
+    "ex": "Its long time setting is 1,600 A. At 2,000 A the breaker opens after a while, and at a short circuit much sooner.",
+    "vs": "A protective relay does the same work, but it is a separate device.",
+    "test": "An engineer chooses the settings. Nobody raises one because the breaker keeps opening.",
+    "see": [
+      "breaker",
+      "selective-coordination"
+    ],
+    "topics": [
+      "power",
+      "datacenter"
+    ],
+    "roles": [
+      "dc-tech",
+      "dc-capacity"
+    ],
+    "from": [
+      "dc-ops-2026-12-24:trip-unit"
+    ]
+  },
+  {
+    "id": "selective-coordination",
+    "term": "Selective coordination",
+    "full": "",
+    "topic": "power",
+    "match": [
+      "selective coordination",
+      "coordination study",
+      "coordination studies"
+    ],
+    "short": "Breakers and settings chosen so that only the breaker closest to a fault opens, and everything else keeps its power.",
+    "more": "An engineer compares how fast each breaker opens at each current. This is the coordination study. The main breaker gets a short delay, so that a smaller one can open first.",
+    "ex": "A short circuit in one panel opens the breaker of that panel. The rest of the hall keeps running.",
+    "vs": "Without it, the main breaker may open first, and the whole board loses its power.",
+    "test": "Say why the main breaker waits a moment.",
+    "see": [
+      "breaker",
+      "trip-unit"
+    ],
+    "topics": [
+      "power",
+      "datacenter"
+    ],
+    "roles": [
+      "dc-tech",
+      "dc-capacity"
+    ],
+    "from": [
+      "dc-ops-2026-12-24:selective-coordination"
+    ]
+  },
+  {
+    "id": "ground-fault",
+    "term": "Ground fault",
+    "full": "",
+    "topic": "power",
+    "match": [
+      "ground fault",
+      "ground faults",
+      "ground-fault"
+    ],
+    "short": "Current that flows to ground, because a live part touches metal or earth where it should not.",
+    "more": "The ground-fault setting of a breaker is there for the equipment. People are protected by a GFCI, a ground-fault circuit interrupter, which opens at a much smaller current.",
+    "ex": "A cable with damaged insulation touches the metal frame of a cabinet.",
+    "vs": "In an overload, too much current flows, but on its normal path.",
+    "test": "Say which of the two protects people: the GFCI.",
+    "see": [
+      "breaker",
+      "arc-flash"
+    ],
+    "topics": [
+      "power",
+      "datacenter"
+    ],
+    "roles": [
+      "dc-tech",
+      "dc-capacity"
+    ],
+    "from": [
+      "dc-ops-2026-12-24:ground-fault"
+    ]
   }
 ]);

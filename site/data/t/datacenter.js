@@ -286,5 +286,69 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "from": [
       "pm-prep:remote-hands"
     ]
+  },
+  {
+    "id": "alarm-ack",
+    "term": "Acknowledge an alarm",
+    "full": "",
+    "topic": "datacenter",
+    "local": true,
+    "match": [
+      "acknowledge",
+      "acknowledged",
+      "acknowledges",
+      "acknowledging"
+    ],
+    "short": "To mark an alarm as taken, so that the others know that somebody works on it.",
+    "more": "It repairs nothing. The alarm clears when the value is back to normal, on some equipment only after a reset by hand. When nobody acknowledges an alarm, many systems send it again, or to the next person.",
+    "ex": "You acknowledge \"UPS A: on battery\" at 02:14, and then you go and look.",
+    "vs": "Shelving hides an alarm for a set time, for example during maintenance.",
+    "test": "An alarm can be acknowledged and still active.",
+    "see": [
+      "nuisance-alarm",
+      "bms",
+      "epms"
+    ],
+    "topics": [
+      "datacenter",
+      "power"
+    ],
+    "roles": [
+      "dc-tech",
+      "dc-capacity"
+    ],
+    "from": [
+      "dc-ops-2026-12-24:alarm-ack"
+    ]
+  },
+  {
+    "id": "nuisance-alarm",
+    "term": "Nuisance alarm",
+    "full": "",
+    "topic": "datacenter",
+    "match": [
+      "nuisance alarm",
+      "nuisance alarms"
+    ],
+    "short": "An alarm that comes again and again, although nobody has to do anything.",
+    "more": "People get used to it, and then they miss a real one. What helps is a repaired sensor, a short delay, or a deadband: the value has to go back a bit further before the alarm clears.",
+    "ex": "A temperature moves around its limit, and the alarm comes ten times a night.",
+    "vs": "Switching the alarm off would also hide a real one.",
+    "test": "Report it to the person who is responsible for the settings.",
+    "see": [
+      "alarm-ack",
+      "bms"
+    ],
+    "topics": [
+      "datacenter",
+      "power"
+    ],
+    "roles": [
+      "dc-tech",
+      "dc-capacity"
+    ],
+    "from": [
+      "dc-ops-2026-12-24:nuisance-alarm"
+    ]
   }
 ]);

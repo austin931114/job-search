@@ -1,14 +1,15 @@
 # Data center operations: a new plan, and a new order for the technician plan (2026-12-24)
 
-`research/66-check-datacenter-supply.md` found two big gaps. Data center operations (power, cooling and fire systems) had no plan. And the technician plan started with the wrong questions. This note says what was done about points R1, G1, G2, G3, G4 and G6 of that report, what candidates report, and what is still open.
+`research/66-check-datacenter-supply.md` found two big gaps. Data center operations (power, cooling and fire systems) had no plan. And the technician plan started with the wrong questions. This note says what was done about points R1, R2 and G1 to G7 of that report, what candidates report, and what is still open. Breakers (G7), alarms (G5) and the job titles (R2) came later the same day.
 
 ## What is new on the site
 
 - **A new job, "Data center operations (power and cooling)"** (`dc-ops` in `site/data/paths.js`). It opens for titles such as Critical Facilities Technician, Engineering Operations Technician, Critical Environment Technician, Facility Manager and Chief Engineer. "Data Center Technician" still opens the technician plan first. The new job comes second there, because some employers use that title for power and cooling.
 - **Four new questions** in `site/data/guide/dc-ops.js`: the refrigeration cycle and the chilled water plant (`dco-chill`), the UPS and bypass (`dco-ups`), the generator (`dco-gen`), and fire systems (`dco-fire`). What `dcc-cooling` said about the refrigeration cycle moved there.
+- **Two more questions** in the same file: what the settings of a circuit breaker mean, which types there are and what to do after a trip (`dco-breaker`), and what to do when an alarm comes in (`dco-alarm`). Both are in the topic `dc-plant`. The breaker question has two reports and stands at place 21 of the technical round. No report names an alarm, so that question stands at place 36, although 64 of 77 postings in Virginia name alarms. The order comes only from reports.
 - **One new question for technicians** in `dc-tech.js`: a fiber link that is down (`dct-fiber`). The other answers there have more about hardware, RAID and the Linux commands that show a fault.
 - **A new topic, "UPS, generators, chilled water and maintenance"** (`dc-plant`). In the older topic Power and cooling, the new questions moved up in the plans of jobs that are hardly ever asked about them, such as project controls.
-- **12 words, 12 quiz questions** (`pw-17` to `pw-22`, `cl-16` to `cl-18`, `sf-15` to `sf-17`) and the lines of the cheat sheet.
+- **18 words, 17 quiz questions** (`pw-17` to `pw-25`, `cl-16` to `cl-18`, `sf-15` to `sf-17`, `dc-19`, `dc-20`) and the lines of the cheat sheet.
 - **The technician plan has a new order.** The interview reports were entered in `research_notes/Asked questions by job/data-center.json`, and the plan follows them:
 
 | Question | Place before, of 220 | Place now |
@@ -22,6 +23,8 @@
 | DNS (`network#dns`) | 196 | 13 |
 | DHCP (`network#dhcp`) | 39 | 16 |
 | RAID and drives (`dct-stor`) | 33 | 17 |
+
+These places are from the first version. Later the same day 33 more reports on technicians came in (`dc-buying-program.json`), and the order moved again.
 
 The plans of the other jobs are the same as before, at least for the first 28 questions of 220. One plan is different: the technical round of the data center capacity analyst has the refrigeration cycle at place 9, because one report belongs to both jobs.
 
@@ -74,7 +77,26 @@ A report is one page and one year. A page that collects several reviews counts o
 
 - **With little time the new order is clearly better.** After 60 questions the two are about the same.
 - **One side effect:** the site calls a plan enough sooner when 50 reports or more stand behind it (`PROOF` in `site/ask.js`; about 20 general reports on questions about you count for every job). The technician now has 59. So with one day left, 8 sets are "enough" and not 12. The other sets are still there as extra ones. In the operations plan 5 sets are enough, and the maintenance system and the building systems come after them, although most postings name them. Change 5 of report 72 is about this rule.
-- **The 33 reports of report 72 are not in our data yet.** Six of them stand on pages that `data-center.json` already has (DT04, DT05, DT06, DT10, DT23, DT32), so give those their year, and leave out DT23, which is the same report.
+- **The 33 reports of report 72 are in our data since then,** in `dc-buying-program.json`. So they can't test the plan a second time. The numbers in this section are from before.
+
+## Which job a title opens
+
+Employers use many titles for the same work. Before, 7 of 22 technician titles and most titles for planning opened no plan or the wrong one. Now each title below opens the job beside it, in the job field and with "Paste the job posting". `tests/lib/titles.js` has the list that both tests use.
+
+| Title in the posting | Opens | Why |
+|---|---|---|
+| Installation Technician, InfraDelivery Technician, DCO Tech (Amazon); Service Delivery Technician (CyrusOne); Data Center Infrastructure Technician (NTT); Data Center Customer Operations Technician (Equinix) | Data center technician | Racks, cables, servers and work for customers |
+| Manager, Data Center Planning (CyrusOne); Site Engineer; Facilities Operations Technician; Building Engineer; Stationary Engineer | Data center operations | Power, cooling and their maintenance. "Site Reliability Engineer" still opens DevOps |
+| Material Planning Manager, Materials Manager, Spares Planner, Instock Manager, Commodity Specialist, Supply Management Analyst, Production Planner, Production Scheduler, Master Scheduler | Logistics and supply planning | They plan parts and stock. "Integrated Master Scheduler" and "Project Scheduler" still open project controls |
+| Senior Manager, Portfolio Demand Planning (QTS) | Data center capacity | It plans the demand for space and power |
+| Supply Chain Risk Manager (Amazon), Commodity Manager | Supply chain and procurement | Suppliers and buying |
+| Supplier Quality Engineer (Amazon) | Industrial engineering | Audits, causes of faults, and FMEA |
+| NW Deployment Planner, Network Implementation (Amazon) | Project management | It plans projects. The word "Implementation" sent it to software implementation |
+
+- **How it was tested:** the postings behind the titles with an employer were read. In the scan history of the job search, no title lost its plan. 56 titles that opened nothing now open supply planning, 53 data center operations, 34 industrial engineering, 18 buying and 5 the technician plan. 12 titles for production planning moved there from project controls.
+- **Not in point R2, but the same mistake:** Building Engineer, Stationary Engineer, Facilities Operations Technician, Production Scheduler and Commodity Manager.
+- **One limit:** a title in the plural, such as "Data Center Critical Operations Technicians", is not read as a title in a posting. The job field knows it.
+- **Supplier quality has a thin plan.** Candidates report the 8D method ([MiTAC](https://www.glassdoor.ca/Interview/MiTAC-Interview-E7234-RVW94902643.htm)) and PPAP, APQP and SPC (Lear). Both were read only as summaries of a web search. The site explains FMEA and control charts (SPC), but not 8D, PPAP or APQP.
 
 ## How the interviews run
 
@@ -97,6 +119,8 @@ Each page was opened, unless the line says otherwise.
 - **UPS:** [Vertiv, Liebert NXL manual](https://www.vertiv.com/48ee15/globalassets/products/critical-power/uninterruptible-power-supplies-ups/liebert-nxl-operation-and-maintenance-manual_00.pdf); [Schneider Electric, White Paper 1](https://download.se.com/doc/SPD_SADE-5TNM3Y_EN/WP1_V10_EN.pdf); [FM, UPS battery safety](https://www.fm.com/-/media/project/publicwebsites/fm/files/resources/research-technical-reports/ups-battery-safety_fire-and-explosion-hazard-assessment-and-mitigation.pdf); UL on [what thermal runaway is](https://ul.org/research-updates/what-is-thermal-runaway/) and [what starts it](https://ul.org/research-updates/what-causes-thermal-runaway/); [Battcon 2010, lead-acid batteries in thermal runaway](https://www.vertiv.com/48dfba/globalassets/documents/battcon-static-assets/2010/when-thermal-runaway-strikes-what-should-you-do.pdf); 29 CFR [1910.151](https://www.ecfr.gov/current/title-29/section-1910.151), [1910.305](https://www.ecfr.gov/current/title-29/section-1910.305) and [1910.333](https://www.ecfr.gov/current/title-29/section-1910.333).
 - **Generator:** [Energy Department handbook 1011, volume 3](https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1011-92_VOL3.pdf); [NFPA 110, committee text](https://docinfofiles.nfpa.org/files/AboutTheCodes/110/110_A2021_EPS_AAA_FD_FRStatements.pdf); [EC&M, why generators do not start](https://www.ecmweb.com/maintenance-repair-operations/article/20888304/top-nine-reasons-generators-fail-to-start); [Cummins, load sharing](https://weh.maritime.edu/EN-3111/references/Cummins_load_sharing-0056549.pdf); [Schneider Electric, what must match](https://download.schneider-electric.com/doc/ASC-WEBINAR-9-2-2021/ASC-WEBINAR-9-2-2021.pdf); [29 CFR 1910.147](https://www.ecfr.gov/current/title-29/section-1910.147); [40 CFR 60.4211](https://www.ecfr.gov/current/title-40/section-60.4211); [Virginia's rules on tests](https://sfac.virginia.gov/pdf/Tax%20Policy/2026/08192026_No4_DEQ_Data%20Center%20Presentation.pdf).
 - **Fire systems:** [Viking, pre-action manual](https://www.vikinggroupinc.com/sites/default/files/documents/Preaction%20System%20Manual.pdf); [Consulting-Specifying Engineer](https://www.csemag.com/data-center-fire-suppression/); [NFPA, fire alarm basics](https://www.villageofpennyan.gov/uploads/1/2/3/8/123892065/nfpa-fire-alarm-basics-fact-sheet.pdf); [Florida's mechanical code on detectors in air ducts](https://floridabuilding.org/fbc/commission/fbc_0815/Fire_TAC/FMC_SECTION_606.htm); [29 CFR 1910.160](https://www.ecfr.gov/current/title-29/section-1910.160) and [1910.162](https://www.ecfr.gov/current/title-29/section-1910.162).
+- **Breakers:** [Schneider Electric, what the four settings do](https://www.productinfo.schneider-electric.com/0613ct0001mp/0613ct0001-masterpact-nt-and-nw-catalog/English/0613CT0001%20MasterPact%20NT-NW%20Universal%20Power%20Circuit%20Breaker%20Catalog%20%28boolkmap%29_0000457284.xml/$/MicroLogicTripUnitFunctions-F30411F1) and [the name LSIG, and who chooses them](https://www.productinfo.schneider-electric.com/0613ct0001mp/0613ct0001-masterpact-nt-and-nw-catalog/English/0613CT0001%20MasterPact%20NT-NW%20Universal%20Power%20Circuit%20Breaker%20Catalog%20%28boolkmap%29_0000457284.xml/$/OverviewOfMicrologicTripSystems-F302C81E); [Roybal, IEEE 2001, three types of breakers and why two in a row can open together](https://ewh.ieee.org/r6/san_francisco/ias/archive/pdf/archived_presentations/Standards_and_Ratings_for_MCCBs__ICCBs__and_PCBs.pdf); [Consulting-Specifying Engineer, breakers at medium voltage](https://www.csemag.com/not-your-fathers-switchgear/); [Energy Department handbook 1011, volume 4](https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1011-92_VOL4.pdf); [Vertiv, testing a breaker](https://www.vertiv.com/globalassets/shared/why-test-low-voltage-circuit-breaker-testing.pdf); [IAEI, the maintenance switch](https://iaeimagazine.org/2014/novemberdecember-2014/arc-energy-reduction/); [EC&M, ground-fault protection of equipment](https://www.ecmweb.com/national-electrical-code/qa/article/20901209/code-qa-ground-fault-protection-of-equipment); 29 CFR [1910.334](https://www.ecfr.gov/current/title-29/section-1910.334) and [1910.399](https://www.ecfr.gov/current/title-29/section-1910.399).
+- **Alarms:** HSE, the British safety regulator, on [better alarm handling](https://www.hse.gov.uk/pubns/chis6.pdf) and [alarm management](https://www.hse.gov.uk/humanfactors/topics/alarm-management.htm); [Ignition, the states of an alarm](https://www.docs.inductiveautomation.com/docs/8.1/platform/alarming); [National Institutes of Health, alarm management](https://orf.od.nih.gov/TechnicalResources/Documents/Technical%20Bulletins/22TB/Alarm%20Management%20%20May%202022%20Technical%20Bulletin_508%20.pdf); [Amazon's course on Coursera, module 12](https://www.coursera.org/learn/aws-data-center-engineering-operations-technician); [CyrusOne, a posting with the order: critical load, equipment, root cause](https://cyrusone.wd1.myworkdayjobs.com/CyrusOneCareerPortal/job/Sterling-VA/Critical-Environments-Operator-II_R0008501); [Classet, questions for employers](https://www.classet.ai/blog/data-center-technician-interview-questions); [iRecruit, why the clocks have to agree](https://www.irecruit.co/insights/epms-alarms-power-quality-monitoring-critical-facilities-engineer). That some equipment keeps an alarm until a reset by hand is in the Vertiv manual named under UPS.
 - **Technicians, new or corrected:** FOA on [scopes and eye safety](https://www.thefoa.org/tech/ref/testing/test/scope.html); [HPE, connectors for 400G](https://networkingdocs.hpe.com/documentation/us/en/hardware/400g-optics-cables-guide/optics/topics/concept/400g-connector-types.html); [Lenovo, power supply lights](https://pubs.lenovo.com/sr650-v3/power_supply_leds); [Synaccess, load on two feeds](https://synaccess.com/resources/power-distribution-guide-for-power-redundant-servers).
 - **Not opened, because they cost money:** the current editions of NFPA 13, 72 and 110. The committee text and secondary sources above were used instead.
 
@@ -112,9 +136,16 @@ A second reader compared the new answers with their sources on December 24, 2026
 - **Power supply lights:** a dark output light is normal while the server is off.
 - **Generators:** they share the load in percent of their rating, so a larger one carries more. The national limit for tests is 100 hours a year.
 
+**For breakers and alarms**, a second reader compared 209 statements with their sources the same day. The five quiz keys were right. 26 statements were wrong, unclear or not complete, and all are corrected. These matter most:
+
+- **A trip without a known cause:** a qualified person tests the circuit, its equipment and the breaker, as after a short circuit.
+- **The transfer switch:** call, then read it. Nobody moves it by hand.
+- **The four settings:** only large breakers have them. A small one opens by heat and by a magnet.
+- **The first alarm in time:** it points to the cause only when the clocks of all systems agree.
+- **An alarm that stays:** some equipment keeps it until somebody resets it by hand.
+
 ## Still open
 
-- **Two questions that candidates report have no answer on the site:** the settings of a breaker (two reports, both at Amazon; the checked answer is point G7 in `research/66`), and delta and wye (one list without a date; it stands there under "Useful").
-- **An alarm comes in: what do you do?** (G5). 64 of 77 postings, but no report.
-- **Job titles that open nothing** (R2). For technicians: Installation Technician, InfraDelivery Technician, DCO Tech, Service Delivery Technician, Data Center Infrastructure Technician and Data Center Customer Operations Technician. The titles for planning and supply chain are open too.
+- **One question that candidates report has no answer on the site:** delta and wye (one list without a date; it stands in `research/66` under "Useful").
+- **Supplier quality:** the 8D method, PPAP and APQP, as said above.
 - **Cross-connects, remote hands and returns in the technician plan** (R3), **savings and category strategy** (G8, G9), and the list "Useful".

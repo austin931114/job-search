@@ -231,10 +231,10 @@
     if (known) out.seen = {};
     I.docs.forEach(function (x, d) {
       if (o.kinds && o.kinds.indexOf(x.kind) < 0) return;
-      var cover = S.cover[d] / S.total, f = S.sum[d] / S.total / OWN, is = meant[d] ? meant[d].is : 0;
+      var cover = S.cover[d] / S.total, f = S.sum[d] / S.total / OWN, is = meant[d] ? meant[d].is : 0, rule = !!x.rx && x.rx.test(text);
       // Nothing but small words, such as "why do you": the ones that start with them, then the ones that hold them.
       if (!slots.length) { var at = norm(x).indexOf(phrase.slice(0, -1)); cover = at < 0 ? 0 : 1; f = at ? 0.8 : 1; }
-      if (x.rx && x.rx.test(text)) { f = Math.max(f, 1); cover = 1; }
+      if (rule) { f = Math.max(f, 1); cover = 1; }
       // The questions of a topic that the search means.
       if (x.ref && meant[x.t.at]) { f = Math.max(f, 0.9) + 0.4; cover = 1; }
       if (known && !is && !(x.ref && meant[x.t.at]) && norm(x).indexOf(phrase) < 0) return;
@@ -250,13 +250,15 @@
       if (cover > 0.99) is = Math.max(is, exact(x, raw));
       if (is) f = Math.max(f, 1) + 0.25 * is - (meant[d] ? 0.1 * meant[d].turn : 0);
       f *= cover * cover;
-      (by[x.kind] = by[x.kind] || []).push({ x: x, f: f, cover: cover, is: is, own: S.own[d] / S.total > 0.99, named: is || S.own[d] / S.total > 0.99 });
+      (by[x.kind] = by[x.kind] || []).push({ x: x, f: f, cover: cover, is: is, rule: rule, own: S.own[d] / S.total > 0.99, named: is || S.own[d] / S.total > 0.99 });
     });
     KINDS.forEach(function (k, order) {
       var l = by[k[0]];
       if (!l) return;
       // Equal fits, to the nearest tenth, go by how often the question is asked.
-      l.forEach(function (r) { r.level = Math.round(r.f * 10); });
+      // The rule of a job for titles (match in data/paths.js) counts more than words that only look alike: "Site Engineer" is not
+      // "Site Reliability Engineer".
+      l.forEach(function (r) { r.level = Math.round((r.f + (r.rule ? 0.4 : 0)) * 10); });
       l.sort(function (a, b) { return b.level - a.level || (b.x.freq || 0) - (a.x.freq || 0) || b.x.n - a.x.n || b.f - a.f; });
       // Rows that look the same stand only once. For a question its words are enough, whatever the topic.
       var first = l[0], same = {}, keep = l.filter(function (r) {

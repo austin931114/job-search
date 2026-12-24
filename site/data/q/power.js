@@ -703,5 +703,113 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "from": [
       "dc-ops-2026-12-24:pw-22"
     ]
+  },
+  {
+    "id": "pw-23",
+    "t": "power",
+    "topics": [
+      "power"
+    ],
+    "roles": [
+      "dc-tech",
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-tech": "more",
+      "dc-capacity": "less"
+    },
+    "q": "The cable to a panel, called a feeder, carries a little more current than its breaker is set for. After some minutes the breaker opens. Which setting opened it?",
+    "o": [
+      "Long time (L)",
+      "Short time (S)",
+      "Instantaneous (I)",
+      "Ground fault (G)"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Long time is for an overload. The closer the current is to the setting, the longer the breaker waits, so it opens after minutes and not at once.",
+    "w": [
+      "",
+      "It is for a short circuit, and it waits only a moment.",
+      "It opens at once, and only at a very large current.",
+      "It reacts to current that flows to ground, not to a load that is too large."
+    ],
+    "s": "https://www.productinfo.schneider-electric.com/0613ct0001mp/0613ct0001-masterpact-nt-and-nw-catalog/English/0613CT0001%20MasterPact%20NT-NW%20Universal%20Power%20Circuit%20Breaker%20Catalog%20%28boolkmap%29_0000457284.xml/$/MicroLogicTripUnitFunctions-F30411F1",
+    "from": [
+      "dc-ops-2026-12-24:pw-23"
+    ]
+  },
+  {
+    "id": "pw-24",
+    "t": "power",
+    "topics": [
+      "power"
+    ],
+    "roles": [
+      "dc-tech",
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-tech": "more",
+      "dc-capacity": "less"
+    },
+    "q": "There is a short circuit in a small panel. Why does the main breaker not open at once?",
+    "o": [
+      "So that the breaker closest to the fault can open first",
+      "So that the generator has enough time to start and take over",
+      "So that the UPS can charge its batteries",
+      "So that somebody can acknowledge the alarm"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Then only the small panel loses its power, and the rest of the building keeps running. This is called selective coordination.",
+    "w": [
+      "",
+      "A generator starts when the utility fails. A fault in one panel does not start it.",
+      "The delay is a part of a second, far too short to charge anything.",
+      "The delay is a part of a second. Nobody could react in that time."
+    ],
+    "s": "https://ewh.ieee.org/r6/san_francisco/ias/archive/pdf/archived_presentations/Standards_and_Ratings_for_MCCBs__ICCBs__and_PCBs.pdf",
+    "from": [
+      "dc-ops-2026-12-24:pw-24"
+    ]
+  },
+  {
+    "id": "pw-25",
+    "t": "power",
+    "topics": [
+      "power"
+    ],
+    "roles": [
+      "dc-tech",
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-tech": "more",
+      "dc-capacity": "less"
+    },
+    "q": "A breaker opened because of a short circuit. What has to happen before anybody switches it on again?",
+    "o": [
+      "The circuit and its equipment are found to be safe",
+      "The breaker has to cool down for ten minutes",
+      "The setting has to go up a little",
+      "Somebody has to acknowledge the alarm"
+    ],
+    "a": [
+      0
+    ],
+    "e": "The safety rules of the United States forbid switching it on before that. After a short circuit, a qualified person tests both first.",
+    "w": [
+      "",
+      "Time alone repairs nothing. The fault is still there.",
+      "A higher setting takes protection away. Only an engineer changes it.",
+      "That only tells the others that somebody has the alarm. It changes nothing in the circuit."
+    ],
+    "s": "https://www.ecfr.gov/current/title-29/section-1910.334",
+    "from": [
+      "dc-ops-2026-12-24:pw-25"
+    ]
   }
 ]);

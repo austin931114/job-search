@@ -158,7 +158,7 @@ It goes under `specialties`. A tool looks the same and goes under `tools`. Its n
 
 A job has an entry in three files:
 
-1. `site/data/paths.js`: the job, with the titles that belong to it (`match`), the topics of each round, and the jobs next to it (`near`), whose questions fill a long plan. Its id also goes into one of the `groups`.
+1. `site/data/paths.js`: the job, with the titles that belong to it (`match`), the topics of each round, and the jobs next to it (`near`), whose questions fill a long plan. Its id also goes into one of the `groups`. A few titles from real postings go into `tests/lib/titles.js`, so that the tests check that they open this job.
 2. `site/data/plans.js`: one line under `rounds`, which says what each of its rounds is: a recruiter call, an online test, a technical round or a final loop. When its interviews test some kinds of tasks more than others, a line under `tasks` says how often each comes. Without it, all kinds take turns.
 3. `site/data/focus.js`: the topics that every version of the job needs (`basics`), and its id under `jobs` of the specialties and tools that fit it.
 
