@@ -1,0 +1,180 @@
+// Reads one job posting as data: title, place, full text, pay and posting date.
+// tools/prescreen.mjs and tools/greenhouse-sweep.mjs use it. It writes nothing except a
+// 12-hour copy of each posting in the system's temporary folder.
+//
+// Greenhouse, Ashby and Lever keep the pay in a field of its own, which the text often
+// leaves out. Reading that field is what tells a $160,000 job from one without pay. Every
+// other site goes through career-ops' own readers (fetchJdText in jd-years.mjs).
+//
+// It keeps a pause between requests, and after 2 refusals (HTTP 403 or 429) it leaves that
+// site alone for the rest of the run. Never work around a refusal.
+
+import { createHash } from 'node:crypto';
+import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const CACHE_DIR = join(tmpdir(), 'job-search-postings');
+const CACHE_MS = 12 * 60 * 60 * 1000;
+const HEADERS = { 'user-agent': 'job-search-reader (personal use)', accept: 'application/json' };
+const MAX_REFUSALS = 2;
+
+// ── Links ───────────────────────────────────────────────────────────
+
+const PATTERNS = [
+  ['gh', /greenhouse\.io\/(?:embed\/job_app\?for=)?([^/?&#]+)\/jobs\/(\d+)/i],
+  ['as', /ashbyhq\.com\/([^/?#]+)\/([0-9a-f]{8}-[0-9a-f-]{27})/i],
+  ['lv', /lever\.co\/([^/?#]+)\/([0-9a-f]{8}-[0-9a-f-]{27})/i],
+];
+// { system, board, id } for the three systems read here, else null.
+export function parseLink(url) {
+  for (const [system, re] of PATTERNS) {
+    const m = re.exec(String(url ?? ''));
+    if (m) return { system, board: decodeURIComponent(m[1]), id: system === 'gh' ? m[2] : m[2].toLowerCase() };
+  }
+  return null;
+}
+// One name for one posting, however its link is written.
+export function postingKey(url) {
+  const u = String(url ?? '').trim();
+  const link = parseLink(u);
+  if (link) return `${link.system}:${link.id}`;
+  let m;
+  if ((m = /[?&]gh_jid=(\d+)/.exec(u))) return `gh:${m[1]}`;
+  if ((m = /myworkdayjobs\.com\/.*_([A-Z0-9-]+?)(?:-\d)?(?:\/apply.*)?(?:\?.*)?$/i.exec(u))) return `wd:${m[1].toUpperCase()}`;
+  if ((m = /workable\.com\/(?:[^/]+\/)?j\/([A-Z0-9]+)/i.exec(u))) return `wk:${m[1].toUpperCase()}`;
+  if ((m = /applytojob\.com\/apply\/([a-z0-9]+)/i.exec(u))) return `jz:${m[1].toLowerCase()}`;
+  return u.replace(/^https?:\/\/(?:www\.)?/i, '').replace(/[?#].*$/, '').replace(/\/$/, '').toLowerCase();
+}
+
+// ── Text ────────────────────────────────────────────────────────────
+
+const NAMED = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', rsquo: "'", lsquo: "'", rdquo: '"', ldquo: '"', ndash: '-', mdash: '-', bull: '•', middot: '·', hellip: '...', reg: '', trade: '', copy: '' };
+const decode = (s) => s.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (all, code) => {
+  if (code[0] !== '#') return NAMED[code.toLowerCase()] ?? all;
+  const n = /^#x/i.test(code) ? parseInt(code.slice(2), 16) : Number(code.slice(1));
+  return n > 0 && n < 0x110000 ? String.fromCodePoint(n) : '';
+});
+// Plain text with one line for each paragraph and list item.
+export function textOf(html) {
+  let s = String(html ?? '');
+  if (/&lt;\s*\/?[a-z]/i.test(s)) s = decode(s); // Greenhouse sends its markup escaped
+  s = s.replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, ' ')
+    .replace(/<li\b[^>]*>/gi, '\n- ')
+    .replace(/<\/?(?:p|div|ul|ol|h[1-6]|br|tr|table|section)\b[^>]*>/gi, '\n')
+    .replace(/<[^>]+>/g, ' ');
+  return decode(s).replace(/[ \t\u00a0]+/g, ' ').replace(/ ?\n[\n ]*/g, '\n').trim();
+}
+
+// ── The three systems ───────────────────────────────────────────────
+
+const usd = (n) => `$${Math.round(n).toLocaleString('en-US')}`;
+const list = (parts) => [...new Set(parts.filter(Boolean))].join(' · ');
+const day = (value) => { const d = new Date(value ?? NaN); return Number.isNaN(d.getTime()) ? '' : d.toISOString().slice(0, 10); };
+
+export function fromGreenhouse(j) {
+  return {
+    title: j.title,
+    company: j.company_name ?? '',
+    location: j.location?.name ?? '',
+    text: textOf(j.content),
+    pay: (j.pay_input_ranges ?? []).map((p) => `${usd(p.min_cents / 100)} - ${usd(p.max_cents / 100)} ${p.title ?? ''}`.trim()).join('\n'),
+    posted: day(j.first_published ?? j.updated_at),
+    questions: (j.questions ?? []).map((q) => q.label).filter(Boolean),
+  };
+}
+export function fromAshby(board, id) {
+  const p = (board.jobs ?? []).find((x) => String(x.id).toLowerCase() === id);
+  if (!p) return { closed: true };
+  const c = p.compensation ?? {};
+  return {
+    title: p.title,
+    location: list([p.location, ...(p.secondaryLocations ?? []).map((s) => s.location), p.isRemote ? 'Remote' : '']),
+    text: p.descriptionPlain || textOf(p.descriptionHtml),
+    pay: c.scrapeableCompensationSalarySummary || c.compensationTierSummary || '',
+    posted: day(p.publishedAt),
+  };
+}
+export function fromLever(j) {
+  const s = j.salaryRange;
+  return {
+    title: j.text,
+    location: list([...(j.categories?.allLocations ?? [j.categories?.location]), j.workplaceType === 'remote' ? 'Remote' : '']),
+    text: [j.descriptionPlain, ...(j.lists ?? []).map((l) => `${l.text}\n${textOf(l.content)}`), j.additionalPlain, j.salaryDescriptionPlain].filter(Boolean).join('\n'),
+    pay: s?.min && s?.max ? `${usd(s.min)} - ${usd(s.max)}${/hour/i.test(s.interval ?? '') ? ' an hour' : ''}` : '',
+    posted: day(j.createdAt),
+  };
+}
+
+// ── The reader ──────────────────────────────────────────────────────
+
+// open({ delayMs }) returns { read(url), refused }. read() gives { title, company, location,
+// text, pay, posted, questions } with '' for what the site does not say, { closed: true } for
+// a posting that is gone, or { error } when it could not be read.
+export function openReader({ delayMs = 200, cacheMs = CACHE_MS, get = getJson, fallback = careerOpsText } = {}) {
+  const boards = new Map(); // one request for a whole Ashby board
+  const refused = new Map();
+  let next = 0;
+  const turn = async () => {
+    const wait = Math.max(0, next - Date.now());
+    next = Math.max(next, Date.now()) + delayMs;
+    if (wait) await new Promise((r) => setTimeout(r, wait));
+  };
+  const ask = async (url) => { await turn(); return get(url); };
+
+  async function fresh(url) {
+    const link = parseLink(url);
+    if (link?.system === 'gh') return fromGreenhouse(await ask(`https://boards-api.greenhouse.io/v1/boards/${encodeURIComponent(link.board)}/jobs/${link.id}?pay_transparency=true&questions=true`));
+    if (link?.system === 'as') {
+      if (!boards.has(link.board)) boards.set(link.board, ask(`https://api.ashbyhq.com/posting-api/job-board/${encodeURIComponent(link.board)}?includeCompensation=true`));
+      return fromAshby(await boards.get(link.board), link.id);
+    }
+    if (link?.system === 'lv') return fromLever(await ask(`https://api.lever.co/v0/postings/${encodeURIComponent(link.board)}/${link.id}`));
+    await turn();
+    const text = await fallback(url, boards);
+    if (!text) return { error: 'no text' };
+    return { title: '', location: '', text: textOf(text), pay: '', posted: '' };
+  }
+
+  async function read(url) {
+    let host = '';
+    try { host = new URL(url).host; } catch { return { error: 'not a link' }; }
+    if ((refused.get(host) ?? 0) >= MAX_REFUSALS) return { error: `${host} refused earlier requests, left alone` };
+    const file = join(CACHE_DIR, `${createHash('md5').update(postingKey(url)).digest('hex')}.json`);
+    if (cacheMs > 0 && existsSync(file) && Date.now() - statSync(file).mtimeMs < cacheMs) return JSON.parse(readFileSync(file, 'utf8'));
+    try {
+      const posting = await fresh(url);
+      if (cacheMs > 0 && !posting.error) {
+        mkdirSync(CACHE_DIR, { recursive: true });
+        writeFileSync(file, JSON.stringify(posting));
+      }
+      return posting;
+    } catch (err) {
+      const status = err?.status ?? Number((/\b(4\d\d|5\d\d)\b/.exec(String(err?.message)) ?? [])[1]);
+      if (status === 404 || status === 410) return { closed: true };
+      if (status === 403 || status === 429) refused.set(host, (refused.get(host) ?? 0) + 1);
+      return { error: String(err?.message ?? err).split('\n')[0].slice(0, 90) };
+    }
+  }
+  return { read, refused };
+}
+
+export async function getJson(url) {
+  const res = await fetch(url, { headers: HEADERS, signal: AbortSignal.timeout(30_000) });
+  if (!res.ok) throw Object.assign(new Error(`HTTP ${res.status}`), { status: res.status });
+  return res.json();
+}
+async function careerOpsText(url, boardCache) {
+  const { fetchJdText } = await import(pathToFileURL(join(ROOT, 'career-ops', 'jd-years.mjs')).href);
+  return fetchJdText(url, { boardCache });
+}
+
+// Runs `work` on every item, `n` at a time.
+export async function each(items, n, work) {
+  let i = 0;
+  await Promise.all(Array.from({ length: Math.min(n, items.length) }, async () => {
+    while (i < items.length) { const k = i++; await work(items[k], k); }
+  }));
+}

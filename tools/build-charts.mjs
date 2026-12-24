@@ -71,8 +71,6 @@ async function draw({ src, wrap, rank, font }) {
     flowchart: { htmlLabels: false, useMaxWidth: false, nodeSpacing: 14, rankSpacing: rank, padding: 6, wrappingWidth: wrap, diagramPadding: 4, subGraphTitleMargin: { top: 2, bottom: 6 } },
     state: { useMaxWidth: false, nodeSpacing: 18, rankSpacing: rank + 2, padding: 6 }, er: { useMaxWidth: false, diagramPadding: 8, nodeSpacing: 22, rankSpacing: 44, entityPadding: 8, minEntityWidth: 70, minEntityHeight: 34 },
     sequence: { useMaxWidth: false, wrap: true, mirrorActors: false, diagramMarginX: 2, diagramMarginY: 2, width, height: 34, actorMargin: gap, wrapPadding: 2, boxMargin: rank > 25 ? 11 : 6, boxTextMargin: 4, noteMargin: 8, messageMargin: 26, messageFontSize: 14, noteFontSize: 14, noteFontWeight: 650, actorFontSize: 14, actorFontWeight: 650 } });
-  // A store ([(text)]) gets a little room beside its text: spaces that Mermaid measures and that are not printed.
-  src = src.replace(/\[\(("?)(.+?)\1\)\]/g, (all, q, t) => '[(' + q + '\u00a0\u00a0' + t + '\u00a0\u00a0' + q + ')]');
   if (/^\s*erDiagram/m.test(src)) src = src.replace(/^(\s+)\w+ (\w+)(?: (PK|FK|UK))?\s*$/gm, (all, a, name, key) => a + (key ? key + '_ ' : 'o ') + name);
   // A state gets its class only when the class has a style.
   ['key', 'good', 'bad', 'dim'].forEach((c) => { if (/^\s*(stateDiagram|flowchart|erDiagram)/m.test(src) && !new RegExp('classDef ' + c + '\\b').test(src)) src += '\n  classDef ' + c + ' stroke-width:2px'; });
@@ -152,7 +150,7 @@ async function draw({ src, wrap, rank, font }) {
       const b = R(el.querySelector('.label-container') || el), t = [...el.querySelectorAll('.label text')].flatMap(rows), ask = n.shape === 'hexagon' || n.shape === 'diamond' || n.shape === 'question', p = (l) => l.map((q, i) => [i ? 'L' : 'M', ...q]);
       if (n.shape === 'hexagon') { const k = 9; shape(p([[b.x + k, b.y], [b.x + b.w - k, b.y], [b.x + b.w, b.y + b.h / 2], [b.x + b.w - k, b.y + b.h], [b.x + k, b.y + b.h], [b.x, b.y + b.h / 2]]).concat([['Z']]), cls === 'b' ? 'q' : cls, b); }
       else if (ask) shape(p([[b.x + b.w / 2, b.y], [b.x + b.w, b.y + b.h / 2], [b.x + b.w / 2, b.y + b.h], [b.x, b.y + b.h / 2]]).concat([['Z']]), cls === 'b' ? 'q' : cls, b);
-      else if (n.shape === 'cylinder') { const k = 5; shape([['M', b.x, b.y + k], ['A', b.w / 2, k, b.x + b.w, b.y + k], ['L', b.x + b.w, b.y + b.h - k], ['A', b.w / 2, k, b.x, b.y + b.h - k], ['Z'], ['M', b.x, b.y + k], ['a', b.w / 2, k, b.x + b.w, b.y + k]], cls, b); }
+      else if (n.shape === 'cylinder') { const k = 5; b.x -= 5; b.w += 10; shape([['M', b.x, b.y + k], ['A', b.w / 2, k, b.x + b.w, b.y + k], ['L', b.x + b.w, b.y + b.h - k], ['A', b.w / 2, k, b.x, b.y + b.h - k], ['Z'], ['M', b.x, b.y + k], ['a', b.w / 2, k, b.x + b.w, b.y + k]], cls, b); }
       else box(b, cls, n.shape === 'stadium' ? b.h / 2 : kind === 'stateDiagram' ? 10 : 6);
       text(t, cls === 'k' ? 'kt' : ''); boxes.push({ ...b, id: n.id, s: t.map((x) => x.s).join(' '), n: words(t), cls: c });
     });
@@ -174,6 +172,15 @@ async function draw({ src, wrap, rank, font }) {
     [...S.querySelectorAll('.edgeLabels .edgeLabel')].forEach(label);
     // A line may cross only its own two boxes, and a label no box.
     routes.forEach((r) => { for (let i = 0; i <= 40; i++) { const p = r.el.getPointAtLength(r.n * i / 40), x = p.x + r.dx, y = p.y + r.dy, hit = boxes.find((b) => b.id !== r.from && b.id !== r.to && x > b.x + 1 && x < b.x + b.w - 1 && y > b.y + 1 && y < b.y + b.h - 1); if (hit && r.from) { problems.push('a line crosses the box "' + hit.s + '"'); break; } } });
+    // Two lines should not cross, except where they meet at a box.
+    const dots = routes.map((r) => Array.from({ length: 61 }, (_, i) => { const p = r.el.getPointAtLength(r.n * i / 60); return [p.x + r.dx, p.y + r.dy]; })), nameOf = (id) => (boxes.find((b) => b.id === id) || { s: id }).s;
+    const side = (a, b, c) => Math.sign((b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])), near = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]) < 16;
+    routes.forEach((r, i) => routes.slice(i + 1).forEach((q, k) => {
+      const A = dots[i], B = dots[i + 1 + k], ends = [A[0], A[60]].filter((p) => near(p, B[0]) || near(p, B[60]) || r.from === q.from || r.from === q.to || r.to === q.from || r.to === q.to);
+      for (let m = 0; m < 60; m++) for (let n = 0; n < 60; n++) {
+        if (side(A[m], A[m + 1], B[n]) * side(A[m], A[m + 1], B[n + 1]) < 0 && side(B[n], B[n + 1], A[m]) * side(B[n], B[n + 1], A[m + 1]) < 0 && !ends.some((p) => near(p, A[m]))) return problems.push('two lines cross: "' + nameOf(r.from) + ' to ' + nameOf(r.to) + '" and "' + nameOf(q.from) + ' to ' + nameOf(q.to) + '"');
+      }
+    }));
     labels.forEach((l) => boxes.concat(labels).forEach((b) => { if (b !== l && l.x + 3 < b.x + b.w && b.x + 3 < l.x + l.w && l.y + 3 < b.y + b.h && b.y + 3 < l.y + l.h) problems.push('the label "' + l.s + '" lies on "' + b.s + '"'); }));
   }
 
