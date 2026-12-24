@@ -19,6 +19,10 @@
 .who { margin: 0.75rem 0 0; }
 .q h1 { margin: 0.1rem 0 0; }
 .q h1.long { font-size: clamp(1.15rem, 1.05rem + 0.5vw, 1.32rem); line-height: 1.38; font-weight: 600; letter-spacing: -0.01em; text-wrap: wrap; }
+/* With the answer open, the problem is small: the answer is what counts now. */
+.q.open .who { display: none; }
+.q.open h1 { margin-top: 0.3rem; font-size: 1.12rem; line-height: 1.4; font-weight: 600; letter-spacing: 0; text-wrap: wrap; }
+.q.open .answer { margin-top: 1rem; padding-top: 1rem; }
 .rule { margin: 0.9rem 0 0; }
 .prompt { margin: 1.1rem 0 0; font-size: 1.06rem; line-height: 1.45; }
 .tools { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.5rem; }
@@ -27,7 +31,7 @@
 /* Output and code keep their lines and scroll in their own box. A long command wraps between its words. */
 .ex { margin: 1.1rem 0 0; }
 .ex h3 { margin: 0 0 0.4rem; font-size: 0.92rem; font-weight: 600; letter-spacing: 0; color: var(--muted); }
-.answer .ex { margin: 0 0 1.25rem; }
+.answer .ex { margin: 0 0 1.1rem; }
 .q pre { margin: 0; padding: 0.75rem 0.9rem; border-radius: var(--radius-sm); white-space: pre; overflow-x: auto; font-size: 0.8125rem; line-height: 1.5; }
 .q pre code { padding: 0; background: none; font-size: 1em; overflow-wrap: normal; }
 .brief { margin: 0.9rem 0 0; }
@@ -42,7 +46,7 @@ code.long span { white-space: nowrap; }
 .answer .old { color: var(--muted); font-size: 0.94rem; }
 .steps { margin: 0 0 1.1rem; padding-left: 1.5rem; }
 .steps li { max-width: none; margin: 0 0 0.7rem; line-height: 1.45; }
-.steps li p { margin: 0.1rem 0 0; line-height: 1.45; }
+.steps li p { margin: 0.1rem 0 0; font-size: 0.96rem; line-height: 1.45; }
 .steps li .cmd, .steps li pre { margin: 0.3rem 0; }
 .words { margin: 0 0 1.25rem; padding: 0.85rem 1rem 0.95rem; border-radius: var(--radius-sm); background: var(--accent-soft); line-height: 1.55; }
 .words b { display: block; margin-bottom: 0.15rem; color: var(--accent); }
@@ -61,6 +65,7 @@ details.fold > summary { margin: 0; padding: 0; text-indent: 0; }
 .topics .find { width: 100%; min-height: 48px; margin: 0 0 0.9rem; padding: 0.4rem 0.9rem; font: inherit; font-size: 1rem; color: var(--text); background: var(--card); border: 1px solid var(--line); border-radius: 12px; -webkit-appearance: none; appearance: none; }
 .topics .fold:last-child { border-bottom: 1px solid var(--hair); }
 .topics .rows2 li > a { min-height: 52px; }
+@media (min-width: 48rem) { .two { display: grid; grid-template-columns: 5fr 7fr; gap: 0 1.5rem; } .steps li .two > p { margin: 0; } }
 @media (max-width: 40rem) { .q pre { padding: 0.65rem 0.75rem; font-size: 0.75rem; } .brief pre { font-size: 1rem; } }
 </style>
 </head>
@@ -112,15 +117,21 @@ details.fold > summary { margin: 0; padding: 0; text-indent: 0; }
 
   // ------------------------------------------------------------ one task as HTML. y: { ref, open, from, r, secs, run, took, draft }
   // open: how many steps are shown. from: the first one of the last tap.
-  function example(t) { return '<div class="ex' + (brief(t) ? ' brief' : '') + '">' + t.example + '</div>'; }
+  function example(t) { return t.example ? '<div class="ex' + (brief(t) ? ' brief' : '') + '">' + t.example + '</div>' : ''; }
   function problem(t, y) {
     var title = t.title.replace(/^(Live round|Simulation) \d+: /, ''), ex = early(t) ? example(t) : '';
     return '<p class="name">' + title.charAt(0).toUpperCase() + title.slice(1) + '</p>' + (brief(t) ? ex : '') + (rule(t) ? '<p class="rule">' + t.first + '</p>' : '') +
       '<p class="who">' + (/^[^.!?]*\?$/.test(plain(t.says)) ? 'They ask:' : 'They say:') + '</p><h1 tabindex="-1"' + (plain(t.says).length > 110 ? ' class="long"' : '') + '>' + t.says + '</h1>' + (brief(t) ? '' : ex) +
       (t.kind === 'write' && (!y.open || y.draft) ? '<textarea class="code" id="draft" aria-label="Your answer" spellcheck="false" autocomplete="off" autocapitalize="off">' + esc(y.draft || '') + '</textarea>' : '');
   }
-  function step(s) {
-    return s.tells || s.cmd || s.code ? '<b>' + s['do'] + '</b>' + (s.cmd ? '<p class="cmd">' + s.cmd + '</p>' : '') + s.code + (s.tells ? '<p>' + s.tells + '</p>' : '') : s['do'];
+  // Short names of steps stand in front of their text. Commands and longer names get their own column on a wide screen.
+  function flat(t) { return t.steps.every(function (s) { return !s.cmd && (!s.tells || plain(s['do']).length <= 60); }); }
+  function step(s, run) {
+    var name = s['do'], own;
+    if (!s.tells && !s.cmd && !s.code) return name;
+    if (run && !s.code) return '<b>' + name + (/[.,:;?!"')]$/.test(plain(name)) ? '' : '.') + '</b> ' + s.tells;
+    own = '<b>' + name + '</b>' + (s.cmd ? '<p class="cmd">' + s.cmd + '</p>' : '') + s.code;
+    return s.tells ? '<div' + (s.code ? '' : ' class="two"') + '><div>' + own + '</div><p>' + s.tells + '</p></div>' : own;
   }
   function mark(name, html, cls) { return html ? '<p' + (cls ? ' class="' + cls + '"' : '') + '><b>' + name + ':</b> ' + html + '</p>' : ''; }
   function time(s) { return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
@@ -135,11 +146,11 @@ details.fold > summary { margin: 0; padding: 0; text-indent: 0; }
     if (done && y.took) h += '<p class="old">You took ' + time(y.took) + '.</p>';
     if (!rule(t)) h += mark(/\?/.test(t.first) ? 'Ask first' : 'First', t.first, y.from ? 'old' : '');
     if (said) h += tell;
-    if (t.example && !early(t)) h += example(t);
-    h += '<h2>' + esc(w.head) + '</h2><ol class="steps">' + t.steps.slice(0, y.open).map(function (s, i) { return '<li' + (i < y.from ? ' class="old"' : i === y.from ? ' id="new" tabindex="-1"' : '') + '>' + step(s) + '</li>'; }).join('') + '</ol>';
+    if (t.kind === 'design') h += example(t);
+    h += '<h2>' + esc(w.head) + '</h2><ol class="steps">' + t.steps.slice(0, y.open).map(function (s, i) { return '<li' + (i < y.from ? ' class="old"' : i === y.from ? ' id="new" tabindex="-1"' : '') + '>' + step(s, flat(t)) + '</li>'; }).join('') + '</ol>';
     if (!done) return '<div class="answer" tabindex="-1">' + h + '</div>' + prompt(ASKS[plain(t.steps[y.open]['do'])] || THEN) + tools;
     return '<div class="answer" tabindex="-1">' + h + mark(esc(t.fixName), t.fix) + (said ? '' : tell) + '<details class="fold"><summary>More detail</summary>' +
-      link(A.href.learn({ topic: t.topic }), 'Questions on this topic: ' + esc(t.topicName), 'to') + (t.sources ? '<h3>Sources</h3>' + t.sources : '') + '</details></div>';
+      link(A.href.learn({ topic: t.topic }), 'Questions on this topic: ' + esc(t.topicName), 'to') + (t.kind !== 'design' && !early(t) ? example(t) : '') + (t.sources ? '<h3>Sources</h3>' + t.sources : '') + '</details></div>';
   }
   function dock(t, y) {
     if (y.open < t.steps.length) return '<button class="btn primary" type="button" data-do="open">' + (y.open ? words(t).more : words(t).show) + '</button>';
@@ -221,7 +232,7 @@ details.fold > summary { margin: 0; padding: 0; text-indent: 0; }
       if (!T.loaded) { T = null; lost(); return; }
       document.title = T.kindName;
       main.innerHTML = top(n > 1 ? 'Task ' + (i + 1) + ' of ' + n : esc(T.kindName), n > 1 ? '<span class="segs" aria-hidden="true">' + S.list.map(function (z, k) { return '<i class="' + (k === i ? 'now' : z.r === 'got' ? 'on' : z.r ? 'again' : '') + '"></i>'; }).join('') + '</span>' : '') +
-        '<article class="q">' + problem(T, Y) + '<div id="answer">' + answer(T, Y) + '</div></article><div class="dock" id="dock">' + dock(T, Y) + '</div>';
+        '<article class="q' + (Y.open ? ' open' : '') + '">' + problem(T, Y) + '<div id="answer">' + answer(T, Y) + '</div></article><div class="dock" id="dock">' + dock(T, Y) + '</div>';
       since = Date.now();
       if (Y.run) run();
       begin(i > 0 || Y.open > 0);
@@ -237,11 +248,12 @@ details.fold > summary { margin: 0; padding: 0; text-indent: 0; }
     if (h) h.focus({ preventScroll: true });
   }
   function open(all) {
-    var n = T.steps.length, box = document.getElementById('answer'), field = document.getElementById('draft');
+    var n = T.steps.length, box = document.getElementById('answer'), field = document.getElementById('draft'), card = main.querySelector('.q');
     if (Y.secs == null) Y.secs = Math.round((Date.now() - since) / 1000);
     Y.from = Y.open; Y.open = all || !T.sim ? n : Y.open + 1;
     if (Y.open === n && Y.run) stop();
     if (field && !Y.draft) field.parentNode.removeChild(field);
+    if (card) card.className = 'q open';
     save();
     box.innerHTML = answer(T, Y);
     document.getElementById('dock').innerHTML = dock(T, Y);

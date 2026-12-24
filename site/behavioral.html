@@ -217,11 +217,14 @@ h1 + .field { margin: 1rem 0 1.5rem; }
     proudest: ['A group of 14 clinics booked visits in 3 old systems, and 1 visit in 10 was booked twice.', 'I led the move to one system: 6 people, 5 months.', 'I listed every way a visit could be booked, and moved the 2 smallest clinics first. A supplier was 3 weeks late, so I changed the order and moved the clinics that did not need that part. I left the old reports out, and told the managers why.', 'All 14 clinics moved in 5 months. Double bookings fell from 10% to under 1%. Next time I would train the front desk a week earlier.'],
     conflict: ['Another team wanted to release on Friday. I wanted to wait until Monday, because one test still failed.', 'I had to agree on a date with their lead that same day.', 'I asked for 15 minutes alone with them. I asked what Friday meant for them: a customer demo. I showed the failing test, and what it would do to that demo. Then I offered to release only the part for the demo on Friday.', 'We released that part on Friday and the rest on Tuesday, with no errors. Since then our teams share one list of release rules.'],
     hard: ['Every morning at 9 our booking page was slow for about 20 minutes.', 'I had to find the cause. Two people had already restarted the server.', 'My first idea was too many users, but at 10 there were just as many. I compared a slow minute with a fast one, and saw a report that started at 9. I ran it by hand on a test copy, and the page got slow. I moved the report to 5 in the morning and made its query faster.', 'The slow time went from 20 minutes to zero. I added an alarm for slow queries, and it found a second one a month later.'],
+    mistake: ['I sent 40 customers a price list with last year\'s prices.', 'I had to correct it before anyone ordered.', 'I told my manager in the first ten minutes. I wrote to all 40 customers the same morning, said plainly what was wrong, and attached the right list. Then I made a rule: a second person opens the file before it goes out.', 'Nobody ordered at a wrong price. In the 9 months since then, that check has caught 2 more errors.'],
+    simplify: ['Every Monday, 3 people spent half a day copying numbers from 5 files into one report.', 'Nobody had asked me to change it, but I was one of the 3.', 'I wrote down each step, and saw that 4 of the 5 files had the same columns. I made one template that reads them, and ran it next to the old way for two weeks. I showed the others that the numbers were the same, and asked what they would miss.', 'The report now takes 20 minutes. All 3 of us use it, and there has been no copying error in the 6 months since then.'],
+    urgent: ['One morning a customer\'s export failed, my manager needed numbers for a meeting at noon, and a new colleague was waiting for me.', 'All three needed me, and I could not do all of it by noon.', 'I asked one question for each: what happens if this is two hours late? The export kept 30 people from working, so I took it first. I sent my manager last week\'s numbers at once, and said that the new ones come at two. I asked a teammate to start with the new colleague.', 'The export ran again at 10:40. The meeting was fine with the old numbers. I now ask that question first, every time.'],
     'lead-team': ['I led the technical work of 4 people for 3 months. One of them was late with 3 tasks in a row.', 'I was not their manager. I had to get the work back on time without hurting the team.', 'I asked them alone what was in the way. The tasks were too big and not clear. We cut them into parts of 1 or 2 days, and for two weeks I looked at each part with them in the morning.', 'They finished the next 6 parts on time, and later explained that system to a new colleague. Next time I would ask after the first late task.'],
     team: ['I write the plan down early, so nobody has to guess. On one project that one page replaced a weekly meeting.', 'I ask the other team first what they need from me. Once that was only a date, not a report.', 'I keep one list that everyone can see, and I update it every Friday.', 'I do my best work in a small team that says early when something is late.'],
     'difficult-customer': ['A customer was angry: their report had failed for the third time, and their own boss was waiting for it.', 'I had to get them the report that day, and win back their trust.', 'I let them finish, and said back what it had cost them. I told them what I knew, and when I would write again. I made the report by hand first. Then I looked for the cause: a file name that changed every month.', 'They had the report in 2 hours. It has not failed in the 6 months since then.']
   };
-  var EX_PICK = { 'not-my-job': 'dcc-k01', 'bad-news': 'dcc-k02', 'real-need': 'dcc-k03', influence: 'dcc-k04', 'learn-fast': 'dcc-k05', 'raise-bar': 'dcc-k06', decision: 'dcc-k07', persuade: 'dcc-k08', urgent: 'dcc-k09', cost: 'dcc-k10', safety: 'dcc-k11', simplify: 'dcc-k12', mistake: 'dcc-k13', vendor: 'dcc-k14' };
+  var EX_PICK = { 'not-my-job': 'dcc-k01', 'bad-news': 'dcc-k02', 'real-need': 'dcc-k03', influence: 'dcc-k04', 'learn-fast': 'dcc-k05', 'raise-bar': 'dcc-k06', decision: 'dcc-k07', persuade: 'dcc-k08', cost: 'dcc-k10', safety: 'dcc-k11', vendor: 'dcc-k14' };
   // Amazon also asks "what would you do" (from the Linux and network pages of this site, before 2026-12-23).
   var WOULD = {
     amazon: [
@@ -326,8 +329,8 @@ h1 + .field { margin: 1rem 0 1.5rem; }
         fields: talk ? LABELS[k.id].map(function (l) { return [l, '']; }) : STAR,
         look: (LOOK[k.id] || (look.length ? look : LOOK_ANY)).map(clean).map(stop), trap: stop(TRAP[k.id] || clean(field(pid, 'avoid')[0])),
         next: (NEXTS[k.id] || (follow.length ? follow : NEXT)).map(function (f) { return { q: clean(f.q), a: clean(f.a) }; }),
-        frames: (FRAMES[k.id] || model).map(clean), example: example(k),
-        also: others.map(function (x) { return wording(x, role); }).filter(function (q, i, l) { return q !== ask && l.indexOf(q) === i; })
+        frames: (FRAMES[k.id] || model).map(clean).map(function (t) { return t.replace(/^'(.*)'$/, '$1'); }), example: example(k),
+        also: others.map(function (x) { return wording(x, role); }).filter(function (q, i, l) { return q !== ask && l.indexOf(q) === i; }).slice(0, 6)
       };
     }
 
@@ -714,7 +717,7 @@ h1 + .field { margin: 1rem 0 1.5rem; }
   // One thing to do next, and how long the story takes to tell.
   function tip() {
     var v = values(), secs = S.secs(v), c = S.coach(v, form.q.talk);
-    $('tip').innerHTML = !secs ? 'It saves by itself, only in this browser.' : (c ? '<b>' + esc(c) + '</b> ' : '') + 'Takes about ' + P.fmtDur(Math.max(10, Math.round(secs / 10) * 10)) + ' to tell.';
+    $('tip').innerHTML = !secs ? 'It saves by itself, only in this browser.' : (c ? '<b>' + esc(c) + '</b> ' : '') + (secs < 25 ? '' : 'Takes about ' + P.fmtDur(Math.round(secs / 10) * 10) + ' to tell.');
     var t = $('tell'); if (t) t.classList.toggle('primary', secs > 0);
   }
   function keep() {
@@ -758,13 +761,13 @@ h1 + .field { margin: 1rem 0 1.5rem; }
     if (q.frames.length) more += '<h2>Sentences to start with</h2>' + ul(q.frames);
     if (q.also.length) more += '<h2>Other ways they ask it</h2>' + ul(q.also);
     if (old.notes) more += '<label class="field"><b>My notes</b><textarea data-f="notes" rows="2">' + esc(old.notes) + '</textarea></label>';
-    more += '<p class="tools" id="tools"' + (x ? '' : ' hidden') + '><button type="button" class="btn" id="copy">Copy for feedback</button>' + (q.talk ? '' : '<a class="btn" id="open" ' + to('story=' + encodeURIComponent(x ? x.id : 's:' + pid)) + '>Its name and other questions</a>') + '<button type="button" class="btn" id="drop">Delete</button></p>';
+    more += '<p class="tools" id="tools"' + (x ? '' : ' hidden') + '><button type="button" class="btn" id="copy">Copy for feedback</button>' + (q.talk ? '' : '<a class="btn" id="open" ' + to('story=' + encodeURIComponent(x ? x.id : 's:' + pid)) + '>Use it for more questions</a>') + '<button type="button" class="btn" id="drop">Delete</button></p>';
     put(top(at.back, at.name, at.where) + '<article class="q"><p class="freq f' + q.freq + '">' + freq(q.freq) + '</p><h1>' + esc(q.ask) + '</h1>' +
       (o.value ? '<p class="hint"><b>' + esc(o.value.name) + '.</b> ' + fmt(o.value.text || o.value.quote || '') + '</p>' : '') +
       '<p class="hint"><b>They want to hear:</b> ' + esc(q.want) + '</p>' +
       (used.length ? '<p class="shared">This story also answers: ' + esc(used.map(S.name).join(', ')) + '.</p>' : '') +
       formHtml(x, q) + (q.trap ? '<p class="trap"><b>Common mistake</b> ' + fmt(q.trap) + '</p>' : '') +
-      (other.length ? fold(x ? 'Use another story' : 'Use a story I have', String(other.length), '<ul class="have">' + other.map(function (y) { return '<li><button type="button" class="btn" data-use="' + esc(y.id) + '">' + esc(y.name) + '</button></li>'; }).join('') + (x ? '<li><button type="button" class="btn" data-use="">Write a new one for this question</button></li>' : '') + '</ul>') : '') +
+      (other.length || (x && !q.talk && (!x.pid || S.kindOf(x.pid).id !== q.kind)) ? fold(x ? 'Use another story' : 'Use a story I have', other.length || '', '<ul class="have">' + other.map(function (y) { return '<li><button type="button" class="btn" data-use="' + esc(y.id) + '">' + esc(y.name) + '</button></li>'; }).join('') + (x ? '<li><button type="button" class="btn" data-use="">Write a new one for this question</button></li>' : '') + '</ul>') : '') +
       fold('They may ask next', String(q.next.length), '<dl class="ex">' + q.next.map(function (n) { return '<dt>' + fmt(n.q) + '</dt><dd>' + fmt(n.a) + '</dd>'; }).join('') + '</dl>') +
       fold('More detail', ex ? 'with an example' : '', more) + '</article>' +
       '<div class="dock"><a class="btn" ' + to(at.next || '') + '>' + (at.next ? 'Next question' : 'My stories') + '</a><a class="btn" id="tell" ' + to('q=' + pid + '&tell=1' + came(o)) + '>Tell it out loud</a></div>', true);

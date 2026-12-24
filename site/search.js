@@ -26,7 +26,7 @@
   // Words that say nothing about the topic. They count only when a search has no other word, and in whole phrases.
   var STOP = {}, BASE = Object.create(null);
   split('a an the and or but if then than that this these those there here is are was were be been being am to of in on at by for from with without into onto as it its their his her your you they them we our us not no nor so such can cant could should would may might must will wont shall cannot do dont does doesnt did didnt done has have had which who whom whose what when where why how i im me my he she one just very also about up out off some any all each more most other only own same too yes get got between').forEach(function (w) { STOP[w] = true; });
-  // Words of any interview question. They count, but much less than the others.
+  // Words of any interview question. They bring nothing by themselves, only a better place among equal results.
   var SOFT = {};
   split('interview question answer explain describe difference example handle multiple several many different big biggest good best new way thing tell give use using make need want know time work working job team company approach').forEach(function (w) { SOFT[w] = SOFT[stem(w)] = true; });
   function words(text) {
@@ -122,7 +122,7 @@
     function hit(x, q) { if (!(out[x] >= q)) out[x] = q; any = true; }
     if (I.post[s]) hit(s, 1);
     var exact = any;
-    if (last || !exact) I.list.forEach(function (x) { if (x !== s && x.length > w.length - 1 && (x.indexOf(w) === 0 || x.indexOf(s) === 0 && s.length > 4)) hit(x, 0.55 + 0.35 * s.length / x.length); });
+    if (last || !exact) I.list.forEach(function (x) { if (x !== s && x.length > w.length - 1 && (x.indexOf(w) === 0 || x.indexOf(s) === 0 && s.length > 4)) hit(x, (0.55 + 0.35 * s.length / x.length) * (exact ? 0.6 : 1)); });
     // Not in any text: one typing mistake, or a longer form of a word that is there.
     if (!exact && w.length > 4) I.list.forEach(function (x) { if (x.length > 3 && (near(s, x, false) || near(w, x, false))) hit(x, 0.75); else if (x.length > 3 && s.indexOf(x) === 0 && s.length - x.length < 4) hit(x, 0.5); });
     if (!any && w.length > 4 && last) I.list.forEach(function (x) { if (x.length > 4 && near(s, x, true)) hit(x, 0.6); });
@@ -156,7 +156,7 @@
   // For each document: how well it fits. All words in its own name or question give about 1, a match in the key points 0.3.
   // cover: the part of the search that it holds anywhere, and own: in its own name or question.
   function scores(slots) {
-    var I = index(), n = I.n, sum = new Float32Array(n), cover = new Float32Array(n), own = new Float32Array(n), mark = new Uint8Array(n), total = 0, seen = {};
+    var I = index(), n = I.n, sum = new Float32Array(n), cover = new Float32Array(n), own = new Float32Array(n), mark = new Uint8Array(n), total = 0, seen = {}, all = slots.every(function (s) { return s.soft; });
     slots.forEach(function (s, at) {
       var best = new Float32Array(n), df = 0, d;
       s.ways.forEach(function (way, typed) {
@@ -175,28 +175,32 @@
       });
       for (d = 0; d < n; d++) if (best[d]) df++;
       if (!df) return; // a word that stands nowhere says nothing
-      s.weight = (0.4 + 0.6 * Math.log((n + 1) / (df + 1)) / Math.log(n + 1)) * (s.soft ? 0.25 : 1);
-      total += s.weight;
-      for (d = 0; d < n; d++) if (best[d]) { sum[d] += best[d] * s.weight; cover[d] += s.weight; if (mark[d] === at + 1) own[d] += s.weight; }
+      s.weight = 0.4 + 0.6 * Math.log((n + 1) / (df + 1)) / Math.log(n + 1);
+      var soft = s.soft && !all;
+      if (!soft) total += s.weight;
+      for (d = 0; d < n; d++) if (best[d]) { sum[d] += best[d] * s.weight * (soft ? 0.15 : 1); if (!soft) { cover[d] += s.weight; if (mark[d] === at + 1) own[d] += s.weight; } }
     });
     return { sum: sum, cover: cover, own: own, total: total || 1, seen: seen };
   }
+  function norm(x) { return x.norm || (x.norm = ' ' + words(x.own).join(' ') + ' '); }
   function find(text, o) {
     o = o || {};
     var I = index(), out = { text: text, groups: [], near: [], seen: {} }, raw = words(text), max = o.max || 6;
     if (raw.join('').length < 2) return out;
-    var S = scores(parse(text)), phrase = ' ' + raw.join(' ') + ' ', by = {};
+    var S = scores(parse(text)), phrase = ' ' + raw.join(' ') + ' ', by = {}, hard = raw.filter(function (w) { return !STOP[w] && !SOFT[w]; }).length, empty = raw.every(function (w) { return STOP[w]; });
     out.seen = S.seen;
     I.docs.forEach(function (x, d) {
       if (o.kinds && o.kinds.indexOf(x.kind) < 0) return;
       var cover = S.cover[d] / S.total, f = S.sum[d] / S.total / OWN;
+      // Nothing but small words, such as "why do you": the ones that start with them, then the ones that hold them.
+      if (empty) { var at = norm(x).indexOf(phrase.slice(0, -1)); cover = at < 0 ? 0 : 1; f = at ? 0.8 : 1; }
       if (x.rx && x.rx.test(text)) { f = Math.max(f, 1); cover = 1; }
       if (!f || cover < 0.55) return;
       if (cover > 0.99) {
-        var norm = x.norm || (x.norm = ' ' + words(x.own).join(' ') + ' ');
+        var name = norm(x);
         // The same words in the same order, or a name with few other words, fit better.
-        if (raw.length > 1 && norm.indexOf(phrase) >= 0) f += norm.indexOf(phrase) === 0 ? 0.5 : 0.4;
-        f += 0.3 * S.own[d] / S.total * raw.length / Math.max(raw.length, split(norm).length);
+        if (raw.length > 1 && name.indexOf(phrase) >= 0) f += name.indexOf(phrase) === 0 ? 0.5 : 0.4;
+        f += 0.3 * S.own[d] / S.total * raw.length / Math.max(raw.length, split(name).length);
       }
       var is = cover > 0.99 && exact(x, phrase, raw);
       if (is) { f = Math.max(f, 1) + 0.5; cover = 1; }
@@ -210,11 +214,11 @@
       l.forEach(function (r) { r.level = Math.round(r.f * 10); });
       l.sort(function (a, b) { return b.level - a.level || b.x.n - a.x.n || b.f - a.f; });
       var first = l[0], keep = l.filter(function (r) { return r.cover > first.cover - 0.15 && r.f > first.f * 0.3; });
-      // The best group first: a topic, an employer or a task by its name, then up to 3 topics that hold all the words in their
-      // names, then questions that hold the words themselves.
-      var q = k[0] === 'questions', few = k[0] === 'topics' && first.cover > 0.99 && first.f > 0.8 && l.filter(function (r) { return r.cover > 0.99 && r.f > 0.8; }).length < 4;
+      // The best group first: a topic, an employer or a task by its name, then the topics that hold all the words in their names
+      // (for a search of more than one word only when they are few), then questions that hold the words themselves.
+      var q = k[0] === 'questions', few = k[0] === 'topics' && first.cover > 0.99 && first.f > 0.8 && (hard < 2 || l.filter(function (r) { return r.cover > 0.99 && r.f > 0.8; }).length < 4);
       var rank = first.is && !q && k[0] !== 'words' ? 4 : few ? 3.5 : q && first.f > 0.75 ? 3 : first.is ? 2.5 : Math.min(first.f, 1.4) * (q ? 1.5 : 1.3);
-      out.groups.push({ kind: k[0], name: k[1], one: k[2], many: k[3], total: keep.length, order: order, rank: rank, cover: first.cover, list: keep.slice(0, o.full === k[0] ? 200 : max).map(function (r) { return result(r.x); }) });
+      out.groups.push({ kind: k[0], name: k[1], one: k[2], many: k[3], total: keep.length, order: order, rank: rank, cover: first.cover, list: keep.slice(0, o.full === k[0] ? 200 : few && !o.kinds ? Math.min(max, 4) : max).map(function (r) { return result(r.x); }) });
     });
     // A group that fits much worse than the best one, and does not hold all the words, says nothing.
     var most = Math.max.apply(null, out.groups.map(function (g) { return g.rank; }));
@@ -231,7 +235,7 @@
       x.typed = x.kind === 'topics' && x.t.also ? x.t.also.split(', ').map(sorted) : [];
       if (x.employer) x.first = ' ' + words(x.employer).join(' ') + ' ';
     }
-    return x.names.indexOf(phrase) >= 0 || (!!x.first && x.first.indexOf(phrase) === 0) || raw.join('-') === x.id || (!!x.typed.length && x.typed.indexOf(sorted(phrase)) >= 0);
+    return x.names.indexOf(phrase) >= 0 || (x.kind === 'jobs' && raw.length > 1 && x.names.some(function (n) { return n.indexOf(phrase.slice(0, -1)) === 0; })) || (!!x.first && x.first.indexOf(phrase) === 0) || raw.join('-') === x.id || (!!x.typed.length && x.typed.indexOf(sorted(phrase)) >= 0);
   }
   function sorted(text) { var l = stems(text); return (l.length ? l : words(text)).sort().join(' '); }
   // Nothing fits: the 3 topics whose names share the most letter triples with the text.

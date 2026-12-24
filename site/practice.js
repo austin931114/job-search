@@ -77,7 +77,7 @@
     if (x.topics) return { refs: best(SP.turns(x.topics.map(A().topic).filter(Boolean).map(function (t) { return t.core.concat(t.extra); })), n, now) };
     p = o && A().plan(o);
     if (!p) return null;
-    if (x.set) s = A().plan(copy(o, { time: 'all' })).sets[x.set - 1];
+    if (x.set) s = setOf(o, x.set);
     else if (n === 5 && p.next && p.next.what === 'mock') s = p.sets[p.next.set - 1];
     if (s) {
       all = {}; A().list(o).forEach(function (y) { all[y.ref] = true; });
@@ -89,6 +89,8 @@
     known = flat(p.sets.filter(function (y) { return y.learned; }).map(function (y) { return y.refs; })).concat(all.filter(function (r) { return A().state(r) !== 'new'; }));
     return { refs: best(known, n, now).concat(all.filter(function (r) { return known.indexOf(r) < 0; })).slice(0, n) };
   }
+  // One set of a plan by its number, also when the time left is too short for it.
+  function setOf(o, num) { return ((A().plan(copy(o, { time: 'all' })) || {}).sets || [])[num - 1] || null; }
   function copy(o, more) { var x = {}, k; for (k in o) x[k] = o[k]; for (k in more) x[k] = more[k]; return x; }
   // How many questions the same choice still has that were not in this session.
   function rest(x, o, used) {
@@ -144,7 +146,8 @@
     var all = Object.keys(x.byTopic || {}).map(function (t) { return P.topicInfo(t).name; });
     return all.slice(0, 3).join(', ') + (all.length > 3 ? ' and ' + (all.length - 3) + ' more' : '');
   }
-  function sessions() { return (P.load().quizHistory || []).filter(function (x) { return x && x.total; }).slice().reverse(); }
+  // Asking the missed ones again right away is not a result of its own.
+  function sessions() { return (P.load().quizHistory || []).filter(function (x) { return x && x.total && x.mode !== 'retry'; }).reverse(); }
   function results(max) {
     var all = sessions();
     if (!all.length) return '<p class="muted">No results yet.</p>';
@@ -211,7 +214,7 @@
   if (!document.getElementById('practiceCss')) { var st = document.createElement('style'); st.id = 'practiceCss'; st.textContent = CSS; document.head.appendChild(st); }
 
   window.Practice = {
-    plan: plan, next: next, card: card, nextCard: nextCard, quizHref: quizHref, mockHref: mockHref, pick: pick, best: best, rest: rest, notYet: notYet,
+    plan: plan, setOf: setOf, next: next, card: card, nextCard: nextCard, quizHref: quizHref, mockHref: mockHref, pick: pick, best: best, rest: rest, notYet: notYet,
     brief: brief, sentence: sentence, leftOut: leftOut, keep: keep, sessions: sessions, results: results, many: many, uniq: uniq, short: short, names: names,
     TYPES: TYPES, typeName: typeName, typeHref: typeHref, kinds: kinds, offers: offers, topicField: topicField
   };

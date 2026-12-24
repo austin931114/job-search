@@ -3,65 +3,78 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Quiz</title>
+<title>Quick quiz</title>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="ui.css">
 <link rel="icon" href="data:,">
 <style>
-  .topic-group > h3 { margin: 0.9rem 0 0.1rem; font-size: 0.875rem; font-weight: 500; color: var(--muted); }
-  .topic-group:first-child > h3 { margin-top: 0; }
-  #presets button { margin: 0 0.3rem 0.3rem 0; }
-  #qHead .from-role, #qHead .tier { margin-left: 0.35rem; }
+  /* The start screen: one card, three rows, and the options closed under them */
+  .msg { margin: 0 0 1rem; color: var(--warn); font-weight: 600; }
+  .msg:empty { display: none; }
+  #topicBox { padding: 0.4rem 1.1rem 1.1rem; }
+  .opts h3 { margin: 1.1rem 0 0.3rem; font-size: 1rem; }
+  .opts label.check { min-height: 2.75rem; align-items: center; }
+  .opts label.check input { margin-top: 0; width: 1.35rem; height: 1.35rem; }
+  .opts select { min-height: 2.75rem; font-size: 1rem; }
+  .opts .scope button { min-height: 2.75rem; }
+  .topic-group > h4 { margin: 0.9rem 0 0.1rem; font-size: 0.875rem; font-weight: 500; color: var(--muted); }
+  /* The last screen */
+  .score { margin: 0.5rem 0 1.25rem; }
+  .score h1 { margin: 0 0 0.3rem; }
+  .score h1:focus { outline: none; }
+  .score p { margin: 0; color: var(--muted); font-size: 1.05rem; }
+  #rCheck { margin: 0 0 1.25rem; }
+  .also { margin: -0.5rem 0 1.25rem; }
+  .also button { min-height: 2.75rem; }
+  /* The session */
+  #qHead .from-role { margin-left: 0.35rem; }
   .again { margin: 0 0 0.4rem; font-weight: 600; color: var(--warn); }
   /* One row of actions that stays at the bottom of the screen, where a thumb reaches it: show the options, then how sure
      you are (which checks the answer), then the next question. */
   .q-bar { position: sticky; bottom: 0; z-index: 4; display: flex; align-items: center; gap: 0.6rem; margin: 1rem -1.5rem -1.35rem; padding: 0.7rem 1.5rem calc(0.7rem + env(safe-area-inset-bottom, 0px)); background: var(--card); border-top: 1px solid var(--line); border-radius: 0 0 var(--radius) var(--radius); }
   @media (max-width: 40rem) { .q-bar { margin: 1rem -1.05rem -1.1rem; padding-left: 1.05rem; padding-right: 1.05rem; } }
-  .q-bar button { min-height: 2.75rem; justify-content: center; }
+  .q-bar button, #quit { min-height: 2.75rem; justify-content: center; }
   .q-bar .act { flex: 1; display: flex; gap: 0.5rem; justify-content: flex-end; }
   .q-bar .act button { flex: 1; max-width: 12rem; }
   .conf button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
   .conf-hint { margin: 0.9rem 0 0; }
   .conf-hint.flash { color: var(--accent); font-weight: 600; }
   .q-hint { margin: 0.5rem 0 0; color: var(--muted); }
-  #history td .from-role { margin-top: 0.2rem; }
 </style>
 </head>
 <body>
-<main>
-  <div id="setup">
-    <h1 id="title">Quiz</h1>
-    <p class="lead" id="lead"></p>
-    <div id="scopeBox"></div>
+<main class="one">
+  <p class="muted" id="wait">Loading.</p>
 
-    <div class="card">
-      <h3>1. Choose topics</h3>
-      <div id="topics"></div>
-      <div class="row small" id="presets" style="margin-top:8px"></div>
-    </div>
-
-    <div class="card">
-      <h3>2. Choose a mode</h3>
-      <label class="check"><input type="radio" name="mode" value="practice" checked> <span><b>Practice.</b> After each question you see the answer, the reason, why each other option is wrong, a diagram when one fits, and links to the study guide and the source.</span></label>
-      <label class="check"><input type="radio" name="mode" value="test"> <span><b>Test.</b> No feedback until the end. You can go back and change answers. Use this to practice without help. For a timed screen, allow about 1 minute per question.</span></label>
-      <label class="check"><input type="radio" name="mode" value="missed"> <span><b>Missed questions.</b> Questions whose last answer was wrong, or right but a guess (<span id="missedCount">0</span> in the selected topics). The ones you were sure of come first.</span></label>
-      <label class="check"><input type="radio" name="mode" value="due"> <span><b>Second pass.</b> Questions you got right that are due again (<span id="dueCount">0</span> in the selected topics): 1, 3 and 7 days after a right answer. With <span class="tw-word">a test</span> tomorrow, open a short plan instead: it brings back what you miss within the day.</span></label>
-      <div class="row" style="margin-top:10px">
-        <label>Questions: <select id="count">
-          <option>10</option><option selected>24</option><option>40</option><option value="all">All in topics</option>
-        </select></label>
-        <label class="check" style="padding:0"><input type="checkbox" id="unseenFirst" checked> <span>Unseen questions first</span></label>
+  <div id="setup" class="hidden">
+    <div class="stepline"><a class="back" id="toPractice">Practice</a></div>
+    <h1>Quick quiz</h1>
+    <p class="lead">Multiple choice. 10 questions take about 5 minutes.</p>
+    <p class="msg" id="msg" role="status"></p>
+    <div id="first"></div>
+    <ol class="rows2" id="choices"></ol>
+    <details class="fold" id="options">
+      <summary>More options</summary>
+      <div class="opts">
+        <div id="scopeBox"></div>
+        <h3>Topics</h3>
+        <div class="pick" id="presets"></div>
+        <div id="topics"></div>
+        <h3>Which questions</h3>
+        <label class="check"><input type="radio" name="mode" value="practice" checked> <span><b>With answers.</b> You see the answer and the reason after each question.</span></label>
+        <label class="check"><input type="radio" name="mode" value="test"> <span><b>Like a real test.</b> You see the answers at the end, and you can go back and change one. Allow about 1 minute for each question.</span></label>
+        <label class="check"><input type="radio" name="mode" value="missed"> <span><b>The ones I missed or guessed</b> (<span id="missedCount">0</span> in these topics).</span></label>
+        <label class="check"><input type="radio" name="mode" value="due"> <span><b>The ones I had right</b> 1, 3 or 7 days ago (<span id="dueCount">0</span> in these topics).</span></label>
+        <h3><label for="count">How many</label></h3>
+        <select id="count"><option selected>10</option><option>24</option><option>40</option><option value="all">All</option></select>
+        <h3>How</h3>
+        <label class="check"><input type="checkbox" id="unseenFirst" checked> <span>New questions first</span></label>
+        <label class="check hidden" id="moreWrap"><input type="checkbox" id="moreOnly"> <span>Without the questions that matter less for this job</span></label>
+        <label class="check"><input type="checkbox" id="recallFirst" checked> <span>Hide the options until I have tried to answer from memory (not in a test)</span></label>
+        <p class="row"><button id="start" class="btn">Start with these options</button> <span class="muted small" id="poolInfo"></span></p>
       </div>
-      <label class="check hidden" id="moreWrap" style="margin-top:8px"><input type="checkbox" id="moreOnly"> <span><b>More important only.</b> Leave out questions tagged Less important or Can skip. Without this, unseen questions still start with the More important ones when you take all of them.</span></label>
-      <label class="check" style="margin-top:8px"><input type="checkbox" id="recallFirst" checked> <span><b>Recall first.</b> Hide the options until you have tried to answer from memory. An interviewer gives you no options, and studies disagree on whether recall or multiple-choice practice helps more, so this format gets the benefit of both. It does not apply in test mode.</span></label>
-    </div>
-
-    <div class="row">
-      <button class="primary" id="start">Start</button>
-      <span class="muted small" id="poolInfo"></span>
-    </div>
-
-    <h2>Your history</h2>
-    <div id="history" class="card"></div>
+    </details>
+    <details class="fold" id="mine"><summary>My results</summary><div id="history"></div></details>
   </div>
 
   <div id="quiz" class="hidden">
@@ -95,28 +108,20 @@
   </div>
 
   <div id="results" class="hidden">
-    <h1>Results</h1>
-    <div class="card">
-      <div class="score-big" id="rScore"></div>
-      <p class="hidden" id="rCheck"></p>
-      <ul class="hidden" id="rFacts"></ul>
-      <div class="muted" id="rLine"></div>
+    <div class="stepline"><a class="back" id="rBack"></a><span class="where">Quick quiz</span></div>
+    <div class="score"><h1 id="rScore" tabindex="-1"></h1><p id="rLine"></p></div>
+    <p class="hidden" id="rCheck"></p>
+    <ol class="rows2" id="rMissed"></ol>
+    <div id="rNext"></div>
+    <p class="row also"><button type="button" class="btn" id="retryMissed"></button><button type="button" class="btn" id="again"></button></p>
+    <details class="fold" id="rAll"><summary>All answers <span id="rCount"></span></summary><div id="rReview"></div></details>
+    <details class="fold" id="rBy"><summary>By topic</summary><div>
       <div id="rTopics"></div>
-      <div class="row" style="margin-top:14px">
-        <a class="btn primary hidden" id="backTo"></a>
-        <a class="btn hidden" id="goOn"></a>
-        <button class="primary" id="again">New quiz</button>
-        <button id="retryMissed">Retry the ones I missed or guessed</button>
-        <button id="copyRes">Copy results for Claude</button>
-      </div>
-      <p class="small muted">"Copy results for Claude" puts your score and missed questions on the clipboard. Paste it into a Claude session to get a study plan for your weak topics. This is for practice only: take every real assessment and interview yourself.</p>
-    </div>
-    <h2>Review</h2>
-    <div class="row small"><label class="check" style="padding:0"><input type="checkbox" id="onlyWrong" checked> <span>Show only wrong answers and guesses</span></label></div>
-    <div id="rReview"></div>
+      <p class="small muted" id="rFacts"></p>
+      <p class="row"><button type="button" class="btn" id="copyRes">Copy results for Claude</button></p>
+      <p class="small muted">Paste them into a Claude session to have your weak topics explained. For practice only: take every real test and interview yourself.</p>
+    </div></details>
   </div>
-
-  <footer class="note">Unofficial practice. Not affiliated with any employer named here. Progress is kept in this browser. Opened through <code>node serve.js</code>, answers also go to the answer log on that computer, and nowhere else.</footer>
 </main>
 
 <script src="data/files.js"></script>
@@ -124,16 +129,19 @@
 <script src="map.js"></script>
 <script src="plan.js"></script>
 <script src="learn/review.js"></script>
+<script src="ask.js"></script>
+<script src="old-links.js"></script>
+<script src="search.js"></script>
+<script src="practice.js"></script>
 <script>
-// The quiz. Ported from aws-support-prep/technical.html (the fullest of the 7 quiz pages): four modes, recall first, a
-// reason for every wrong answer, term cards that hold back the term a question asks about, diagrams and videos in the
-// feedback, and exhibits from the analyst, data-ai and pm quizzes.
+// The quick quiz: a start screen with one tap for each choice, the session, and a last screen that says what to read and what
+// comes next. In the session: recall first, a reason for every wrong answer, term cards that hold back the term a question asks
+// about, and diagrams and videos in the feedback.
 // The answer is checked by a tap on how sure you are: Sure, Not sure or Guess (conf in the answer log). A guess, or a look
 // at a term that gives the answer away, counts as missed even when it is right. A missed question comes back after 3 to 5
-// others. Missed, due and unseen come from the answer log by the rules in learn/review.js, so every device agrees.
+// others. Missed, due and new come from the answer log by the rules in learn/review.js, so every device agrees.
 Prep.ready(function (R) {
-  var P = window.Prep;
-  document.title = R ? (R.quizName || R.quizTitle || 'Quiz') : 'Quiz';
+  var P = window.Prep, A = window.Ask, X = window.Practice, M = window.StudyMap, SP = window.StudyPlan;
   P.nav('quiz.html');
 
   // Without gloss.js the quiz still runs, only without term cards.
@@ -147,48 +155,18 @@ Prep.ready(function (R) {
   var ALL = window.QUESTIONS || [];
   var byId = {};
   ALL.forEach(function (q) { byId[q.id] = q; });
-  var session = null, plan = null; // plan: the block of a short plan this quiz belongs to, { o, plan, b, redo }
+  // plan: the block of an old plan address (b=) that this quiz belongs to, { o, plan, b, redo }. choice: what this session is
+  // about, see run(). here: the plan in the address. mine: that one, else the plan opened last.
+  var session = null, plan = null, choice = null, here = SP.here(), mine = here || X.plan(), TEN = 10;
   var LOG = [], ST = {};
   // The state of every question from the answer log, with the interview time of the plan the quiz belongs to.
-  function refresh() { ST = window.Learn.states(LOG, { ids: byId, qstats: P.load().qstats, interviewAt: plan ? window.StudyPlan.interviewAt(plan.o) : 0 }); }
+  function refresh() { ST = window.Learn.states(LOG, { ids: byId, qstats: P.load().qstats, interviewAt: here ? SP.interviewAt(here) : 0 }); }
   function answers(id) { var x = ST[id]; return x ? Math.max(1, x.n) : 0; } // 1 for a question known only from the older counts
-
-  // ---------- page text for the role ----------
-  $('title').textContent = R ? R.quizTitle || 'Quiz' : 'Quiz';
-  $('lead').textContent = R ? R.quizLead || '' : 'Multiple-choice practice from the question bank of every role. Every question is original and written from the source linked beside its answer. None is an employer\'s question.';
-  Array.prototype.forEach.call(document.querySelectorAll('.tw-word'), function (n) { n.textContent = P.testWord() === 'test' ? 'a test' : 'an interview'; });
-  // What the old quiz of each role said under the score.
-  var PASS = {
-    support: 'Amazon publishes no pass mark. 80% or more in each topic is a practice target, not a known cut-off.',
-    devops: 'No employer for this role publishes a pass mark. A topic under 80% is a topic to read in the study guide and try again.',
-    pm: 'There is no pass mark for an interview. A topic under 80% is a topic to read in the study guide and retry.',
-    analyst: 'No employer for this role publishes a pass mark. The 80% line in each topic is a practice target, not a known cut-off.',
-    solutions: 'No employer for this role publishes a written test or a pass mark. Use the score to find weak topics, then redo what you missed.',
-    'data-ai': 'No employer for this role publishes a pass mark. 80% per topic is a study target, not a known cut-off.',
-    'dc-capacity': 'No employer in this family publishes a knowledge test or a pass mark. 80% or more in each topic you will be asked about is a working target, not a sourced one.',
-    'dc-tech': 'No employer publishes a pass mark for a technician interview. Aim for 80% or more in each topic. The target is a judgment, not a sourced figure.'
-  };
+  function screen(id) { ['wait', 'setup', 'quiz', 'results'].forEach(function (x) { $(x).classList.toggle('hidden', x !== id); }); }
+  function say(text) { $('msg').textContent = text; }
 
   // ---------- topics ----------
   function topicName(t) { return P.topicInfo(t).name; }
-  // The study guide section for a topic: the role's own, else one the shared guide or another role's profile names.
-  function guideId(t) {
-    var id = P.topicInfo(t).guide || P.guideFor(t);
-    if (id) return id;
-    for (var i = 0; i < P.ROLES.length; i++) {
-      var x = (P.ROLES[i].topics || []).filter(function (o) { return o.id === t && o.guide; })[0];
-      if (x) return x.guide;
-    }
-    return '';
-  }
-  // A topic without a section of its own can have an interview guide instead.
-  function guideHref(t) {
-    var id = guideId(t), page = 'guide.html' + (id ? '#' + id : ''), iv = P.topicInfo(t).interview;
-    if (!id && iv) return P.href('interview.html', 'guide=' + iv);
-    if (P.role === 'all') return P.href(page);
-    var mine = P.topicInfo(t).tier !== 'skip';
-    return P.href(page, mine ? (P.scope() !== 'role' ? 'scope=' + P.scope() : '') : 'scope=' + (P.scope() === 'all' ? 'all' : 'related'));
-  }
   // Questions in the current scope, the topics on offer, and the ones selected.
   var POOL = [], MINE = [], OTHER = [];
   function hasTopic(q, t) { return (q.topics || [q.t]).indexOf(t) >= 0; }
@@ -206,9 +184,9 @@ Prep.ready(function (R) {
     }
   }
   function offered() { return MINE.concat(OTHER); }
-  function tierList(tiers) { return MINE.filter(function (t) { return tiers.indexOf(P.topicInfo(t).tier) >= 0; }); }
+  function tierList(tier) { return MINE.filter(function (t) { return P.topicInfo(t).tier === tier; }); }
   function defaultTopics() {
-    var more = R ? tierList(['more']) : [];
+    var more = R ? tierList('more') : [];
     return more.length ? more : MINE.slice();
   }
   // The topic a question counts under: its primary topic when selected, else its highest-priority selected topic.
@@ -219,8 +197,70 @@ Prep.ready(function (R) {
     return hit[0] || q.t;
   }
 
-  // ---------- setup ----------
-  var first = true;
+  // ---------- the start screen ----------
+  // The first card is what the address names, else the plan, else the job. The other choices are rows that start at once.
+  function flat(a) { return [].concat.apply([], a); }
+  function many(n) { return n === 1 ? '1 question' : n.toLocaleString('en-US') + ' questions'; }
+  function missedAll() { return window.Learn.lists(ST).missed.filter(function (id) { return byId[id]; }); } // of every role, the ones marked sure first
+  function quizTopics(refs) { return X.uniq(refs.map(A.topicOf)).filter(function (id) { return id && A.topic(id).quiz; }); }
+  // The topics of a plan so far: those of its learned sets and of the next one. num: only those of that set.
+  function planTopics(o, num) {
+    var p = o && A.plan(o), at = p && (p.next ? p.next.set : 0), sets = !p ? [] : num ? [X.setOf(o, num)].filter(Boolean) : p.sets.filter(function (s) { return s.learned || s.num === at; });
+    return quizTopics(flat(sets.map(function (s) { return s.refs; })));
+  }
+  function cardOf(c) {
+    return '<section class="nextup"><p class="eyebrow">' + P.esc(c.eyebrow) + '</p><h2>' + P.esc(c.title) + '</h2><button type="button" class="btn primary big" data-go="' + c.what + '">Start ' + P.esc(c.n || '10 questions') + '</button></section>';
+  }
+  function row(c) {
+    return '<li><button type="button" data-go="' + c.what + '"' + (c.off ? ' disabled' : '') + (c.what === 'topic' ? ' aria-expanded="false" aria-controls="topicBox"' : '') + '><span class="t"><b>' + P.esc(c.title) + '</b></span><span class="m">' + P.esc(c.side || '') + '</span></button>' +
+      (c.what === 'topic' ? '<div id="topicBox" class="hidden"></div>' : '') + '</li>';
+  }
+  function drawStart(named) {
+    var ts = planTopics(mine), n = missedAll().length;
+    var list = [
+      named && { what: 'named', eyebrow: 'Your choice', title: named.title, n: named.label },
+      ts.length && { what: 'plan', eyebrow: 'My plan', title: X.names(ts, 3), side: X.names(ts, 1) },
+      { what: 'job', eyebrow: R ? R.title || 'My job' : 'Every job', title: R ? 'Everything for my job' : 'Everything', side: many(POOL.length), off: !POOL.length }
+    ].filter(Boolean), head = list.shift();
+    $('first').innerHTML = cardOf(head);
+    list = list.map(function (c) { return c.what === 'plan' ? { what: 'plan', title: 'My plan', side: c.side } : c; });
+    list.splice(list.length && list[0].what === 'plan' ? 1 : 0, 0, { what: 'topic', title: 'One topic', side: 'Search' }, { what: 'missed', title: 'The ones I missed', side: n ? many(n) : 'None', off: !n });
+    $('choices').innerHTML = list.map(row).join('');
+    $('history').innerHTML = X.results(10) + (X.sessions().length ? '<p><button type="button" class="btn" id="clearHist">Clear this list</button></p>' : '');
+  }
+  $('setup').addEventListener('click', function (e) {
+    var b = e.target.closest('button'), what = b && b.getAttribute('data-go'), box = $('topicBox');
+    if (b && b.id === 'clearHist' && confirm('Delete the list of past results in this browser? Your answers stay, so the ones you missed still come back.')) {
+      P.update(function (s) { delete s.quizHistory; });
+      $('history').innerHTML = X.results(10);
+    }
+    if (!what) return;
+    say('');
+    if (what !== 'topic') { run(what === 'named' ? NAMED : { what: what }); return; }
+    var open = box.classList.toggle('hidden') === false, field;
+    b.setAttribute('aria-expanded', String(open));
+    if (open && !box.firstChild) field = X.topicField(box, { offer: X.offers(mine, 4), only: function (id) { return A.topic(id).quiz > 0; }, on: function (id) { run({ what: 'topics', topics: [id] }); } });
+    if (field) field.focus();
+  });
+  // Starts a session. what: 'plan', 'topics' (with topics, and set for a set of a plan), 'missed', 'job', 'ids' (these questions,
+  // in this order) or 'options' (what is chosen under More options). n: how many, or 'all'.
+  function run(c) {
+    var n = c.n || TEN, ts = c.what === 'plan' ? planTopics(mine) : c.topics, ids;
+    choice = { what: c.what, topics: ts || [], set: c.set || 0, n: n };
+    if (c.what === 'options') { start(); return; }
+    if (c.what === 'missed') { ids = missedAll(); start(n === 'all' ? ids : ids.slice(0, n), 'missed'); return; }
+    if (c.what === 'job') { start(spread(POOL.filter(function (q) { return inSelected(q, offered()); }), offered(), n, true).map(function (q) { return q.id; }), 'practice'); return; }
+    if (c.what === 'ids') { choice.topics = X.uniq(flat(c.ids.map(function (id) { return subjectsOf(id).slice(0, 1); }))); start(c.ids, 'list'); return; }
+    start(c.ids || back(c).concat(M.quizIds(ts, n, ST)).slice(0, n === 'all' ? undefined : n), 'list');
+  }
+  // The quiz of a set starts with up to 3 questions that were missed in the sets before it.
+  function back(c) {
+    var p = c.set > 1 && here && A.plan(here), old = p ? quizTopics(flat(p.sets.slice(0, c.set - 1).map(function (s) { return s.refs; }))) : [];
+    return old.length ? missedAll().filter(function (id) { return subjectsOf(id).some(function (t) { return old.indexOf(t) >= 0; }); }).slice(0, 3) : [];
+  }
+
+  // ---------- more options ----------
+  var first = true, NAMED = null; // NAMED: the choice of the address
   function topicRow(t, stats, checked) {
     var qs = POOL.filter(function (q) { return hasTopic(q, t); });
     var seen = 0, right = 0, tries = 0;
@@ -230,54 +270,39 @@ Prep.ready(function (R) {
       seen++;
       if (x.n) { right += x.right; tries += x.n; } else if (o) { right += o.r; tries += o.n; }
     });
-    var pct = tries ? Math.round(100 * right / tries) : null;
-    var info = P.topicInfo(t), tag = '';
-    if (R && info.tier !== 'skip') {
-      tag = R.id === 'analyst' && info.tier !== 'more' && info.who ? '<span class="tier tier-less">' + P.esc(info.who) + '</span>' : P.tierTag(info.tier);
-    }
     var lab = P.el('label', { 'class': 'check' });
-    lab.innerHTML = '<input type="checkbox" value="' + P.esc(t) + '"' + (checked ? ' checked' : '') + '> <span><b>' + P.esc(info.name) + '</b> ' + tag +
-      ' <span class="muted small">' + qs.length + ' question' + (qs.length === 1 ? '' : 's') + ', ' + seen + ' seen' + (pct === null ? '' : ', ' + pct + '% right so far') + '</span>' +
-      ' <a class="small" href="' + P.esc(guideHref(t)) + '">' + (!guideId(t) && info.interview ? 'Interview guide' : 'Study guide' + (info.n ? ' ' + info.n : '')) + '</a></span>';
+    lab.innerHTML = '<input type="checkbox" value="' + P.esc(t) + '"' + (checked ? ' checked' : '') + '> <span><b>' + P.esc(topicName(t)) + '</b> <span class="muted small">' + many(qs.length) +
+      (seen ? ', ' + seen + ' seen' : '') + (tries ? ', ' + Math.round(100 * right / tries) + '% right' : '') + '</span></span>';
     return lab;
   }
-  function renderSetup() {
+  function drawOptions() {
     var keep = first ? null : selectedTopics();
     computePool();
     var stats = P.load().qstats || {};
     var want = keep || defaultTopics();
     var box = $('topics'); box.innerHTML = '';
-    [[MINE, R ? 'Topics of this role' : 'All topics'], [OTHER, 'Topics of other roles']].forEach(function (g) {
+    [[MINE, R ? 'Of this job' : 'All topics'], [OTHER, 'Of other jobs']].forEach(function (g) {
       if (!g[0].length) return;
       var div = P.el('div', { 'class': 'topic-group' });
-      if (OTHER.length) div.appendChild(P.el('h3', null, g[1]));
+      if (OTHER.length) div.appendChild(P.el('h4', null, g[1]));
       g[0].forEach(function (t) { div.appendChild(topicRow(t, stats, want.indexOf(t) >= 0)); });
       box.appendChild(div);
     });
     box.onchange = poolInfo;
-    renderPresets();
+    drawPresets();
     poolInfo();
-    renderHistory();
     first = false;
   }
-  function renderPresets() {
-    var box = $('presets'); box.innerHTML = '';
+  function drawPresets() {
+    var box = $('presets'), main = R ? tierList('more') : []; box.innerHTML = '';
     function add(label, list) {
       var b = P.el('button', { type: 'button' }, P.esc(label));
       b.onclick = function () { setTopics(list); };
       box.appendChild(b);
     }
-    if (R) {
-      var T = P.tiers(), more = tierList(['more']), less = tierList(['less']);
-      var who = [];
-      if (R.id === 'analyst') MINE.forEach(function (t) { var w = P.topicInfo(t).who; if (w && P.topicInfo(t).tier !== 'more' && who.indexOf(w) < 0) who.push(w); });
-      if (more.length) add(who.length ? T.more + ' only' : T.more, more);
-      if (who.length) {
-        who.forEach(function (w) { add(T.more + ' + ' + w, MINE.filter(function (t) { var i = P.topicInfo(t); return i.tier === 'more' || i.who === w; })); });
-      } else if (more.length && less.length) add(T.more + ' and ' + T.less.toLowerCase(), more.concat(less));
-      (R.quizPresets || []).forEach(function (p) { add(p[0], p[1]); });
-    }
-    add(OTHER.length ? 'All, every group' : 'All', offered());
+    if (main.length) add('Main topics', main);
+    if (R) (R.quizPresets || []).forEach(function (p) { add(p[0], p[1]); });
+    add('All', offered());
     add('None', []);
   }
   function selectedTopics() {
@@ -294,80 +319,55 @@ Prep.ready(function (R) {
   }
   function poolInfo() {
     var ts = selectedTopics();
-    $('poolInfo').textContent = topicPool().length + ' questions in the selected topics';
+    $('poolInfo').textContent = many(topicPool().length) + ' in these topics';
     $('missedCount').textContent = missedIds().filter(function (id) { return inSelected(byId[id], ts); }).length;
     $('dueCount').textContent = dueIds().filter(function (id) { return inSelected(byId[id], ts); }).length;
   }
   function inScope() { var o = {}; POOL.forEach(function (q) { o[q.id] = true; }); return o; }
   function missedIds() { return window.Learn.lists(ST, Object.keys(inScope())).missed; } // the ones marked sure first
   function dueIds() { return window.Learn.lists(ST, Object.keys(inScope())).due; }
-  function renderHistory() {
-    var h = (P.load().quizHistory || []).slice().reverse();
-    if (!h.length) { $('history').innerHTML = '<span class="muted">No quizzes yet.</span>'; return; }
-    var html = '<div class="tw"><table><tr><th>When</th><th>Role</th><th>Mode</th><th>Score</th><th>By topic</th></tr>';
-    h.slice(0, 12).forEach(function (r) {
-      var parts = Object.keys(r.byTopic || {}).map(function (t) { return P.esc(topicName(t)) + ' ' + r.byTopic[t][0] + '/' + r.byTopic[t][1]; });
-      var rr = r.role ? P.roleById(r.role) : null;
-      html += '<tr><td>' + P.esc(r.when) + '</td><td class="small">' + P.esc(rr ? rr.short || rr.name : (r.role === 'all' ? 'All roles' : r.role || '')) + '</td><td>' + P.esc(r.mode) + '</td><td>' + r.right + '/' + r.total +
-        (r.total ? ' (' + Math.round(100 * r.right / r.total) + '%)' : '') + (r.lucky ? '<br><span class="muted">' + r.lucky + ' guessed</span>' : '') + '</td><td class="small">' + parts.join('<br>') + '</td></tr>';
-    });
-    html += '</table></div><button id="clearHist" class="small">Clear this list</button>';
-    $('history').innerHTML = html;
-    $('clearHist').onclick = function () {
-      if (confirm('Delete the list of past quizzes in this browser? Your answers stay in the answer log, so Study next and the redo lists do not change.')) {
-        P.update(function (s) { delete s.quizHistory; });
-        renderSetup();
-      }
-    };
-  }
 
   // ---------- quiz ----------
-  // start() runs the setup's choice. start(ids, 'retry') reruns missed questions; start(ids, 'list') runs the
-  // questions of an ids= link in the given order, in practice mode unless the link asks for test.
+  // n questions of a pool, the same share for each topic of ts. fresh: new ones first, and of these the ones that matter most.
+  function spread(pool, ts, n, fresh) {
+    pool = P.shuffle(pool);
+    if (fresh) pool.sort(function (a, b) { return answers(a.id) - answers(b.id) || P.impRank(a) - P.impRank(b); });
+    if (n === 'all') return pool;
+    var want = parseInt(n, 10), picked = [], buckets = {};
+    pool.forEach(function (q) { var k = homeTopic(q, ts); (buckets[k] = buckets[k] || []).push(q); });
+    var keys = Object.keys(buckets), i = 0;
+    while (picked.length < want && keys.some(function (k) { return buckets[k].length; })) {
+      var k = keys[i % keys.length]; i++;
+      if (buckets[k].length) picked.push(buckets[k].shift());
+    }
+    return P.shuffle(picked);
+  }
+  // start() runs what is chosen under More options. start(ids, how) runs these questions, in this order. how: 'list' (a test when
+  // the link asks for one), 'missed', 'practice', or 'retry' for the ones just missed. False: there is nothing to ask.
   function start(forceIds, how) {
     var mode = document.querySelector('input[name="mode"]:checked').value;
-    var ts = selectedTopics(), pool;
+    var ts = selectedTopics(), c = $('count').value, pool, none = '';
     if (forceIds) {
       pool = forceIds.map(function (id) { return byId[id]; }).filter(Boolean);
-      mode = how === 'list' && mode === 'test' ? 'test' : 'practice';
-      if (!pool.length) { alert('None of the questions in the link exist.'); return; }
-    }
-    else if (!ts.length) { alert('Choose at least one topic.'); return; }
-    else if (mode === 'missed') {
-      pool = missedIds().map(function (id) { return byId[id]; }).filter(function (q) { return inSelected(q, ts); });
-      if (!pool.length) { alert('No missed questions are stored for the selected topics.'); return; }
-    } else if (mode === 'due') {
-      pool = dueIds().map(function (id) { return byId[id]; }).filter(function (q) { return inSelected(q, ts); });
-      if (!pool.length) { alert('No questions in the selected topics are due yet. A question you got right comes back 1, 3 and 7 days later. Missed ones are under Missed questions.'); return; }
+      if (how === 'retry') pool = P.shuffle(pool);
+      mode = how === 'list' && mode === 'test' ? 'test' : how;
+      none = how === 'missed' ? 'You have no missed questions.' : 'There are no quiz questions for this.';
+    } else if (mode === 'missed' || mode === 'due') {
+      pool = (mode === 'missed' ? missedIds() : dueIds()).map(function (id) { return byId[id]; }).filter(function (q) { return inSelected(q, ts); });
+      if (c !== 'all') pool = pool.slice(0, parseInt(c, 10));
+      none = mode === 'missed' ? 'You have no missed questions in these topics.' : 'Nothing to repeat in these topics today. A question that you had right comes back after 1, 3 and 7 days.';
     } else {
-      pool = topicPool();
-      if (!pool.length) { alert('The selected topics have no questions in this scope.'); return; }
+      pool = spread(topicPool(), ts, c, $('unseenFirst').checked);
+      none = ts.length ? 'These topics have no questions for this job.' : 'Choose at least one topic.';
     }
-    if (how !== 'list') pool = P.shuffle(pool);
-    function sureWrong(q) { return ST[q.id] && ST[q.id].sureWrong ? 1 : 0; }
-    if (mode === 'missed' && !forceIds) pool.sort(function (a, b) { return sureWrong(b) - sureWrong(a); });
-    if (!forceIds && mode !== 'missed' && mode !== 'due' && $('unseenFirst').checked) {
-      pool.sort(function (a, b) { return answers(a.id) - answers(b.id) || P.impRank(a) - P.impRank(b); });
-    }
-    var c = $('count').value;
-    if (c !== 'all' && !forceIds && mode !== 'missed' && mode !== 'due') {
-      // Keep a balanced spread across the selected topics.
-      var want = parseInt(c, 10), picked = [], buckets = {};
-      pool.forEach(function (q) { var k = homeTopic(q, ts); (buckets[k] = buckets[k] || []).push(q); });
-      var keys = Object.keys(buckets), i = 0;
-      while (picked.length < want && keys.some(function (k) { return buckets[k].length; })) {
-        var k = keys[i % keys.length]; i++;
-        if (buckets[k].length) picked.push(buckets[k].shift());
-      }
-      pool = P.shuffle(picked);
-    }
+    if (!pool.length) { say(none); return false; }
     session = {
-      mode: (mode === 'missed' || mode === 'due') ? 'practice' : mode,
-      label: forceIds ? (how === 'list' ? (mode === 'test' ? 'test' : 'list') : 'retry') : mode,
-      // A retry of the misses you just saw: its answers go to the log as repeats, so the misses stay on the redo list.
+      mode: mode === 'test' ? 'test' : 'practice',
+      label: mode,
+      // A retry of the misses you just saw: its answers go to the log as repeats, so the misses stay on the list.
       retry: how === 'retry',
       recall: mode !== 'test' && $('recallFirst').checked,
-      topics: how === 'list' ? null : forceIds && session ? session.topics : ts,
+      topics: how === 'retry' && session ? session.topics : forceIds ? null : ts,
       cur: -1, since: 0,
       items: pool.map(function (q) {
         var order = P.shuffle(q.o.map(function (_, idx) { return idx; }));
@@ -375,11 +375,14 @@ Prep.ready(function (R) {
       }),
       i: 0
     };
-    $('setup').classList.add('hidden'); $('results').classList.add('hidden'); $('quiz').classList.remove('hidden');
+    screen('quiz');
     renderQ();
     window.scrollTo(0, 0);
+    return true;
   }
   function home(item) { return homeTopic(item.q, session.topics); }
+  // The topic of a question by its name on the rest of the site. Without one, the topic of the quiz.
+  function shownTopic(item) { var r = readAgain(item.q); return r ? X.short(r.id) : topicName(home(item)); }
   // Time on the question shown now is added to its item when you check it or move away.
   function tick() {
     var s = session, now = Date.now();
@@ -440,14 +443,14 @@ Prep.ready(function (R) {
     var t = home(item);
     if (s.cur !== s.i) { s.cur = s.i; s.since = Date.now(); }
     $('qAgain').textContent = item.repeat ? (item.repeat === 'guess' ? 'Again: you guessed this one earlier.' : 'Again: you missed this one earlier.') :
-      session.retry ? 'A retry: it stays on your redo list until you get it right another time.' : '';
+      session.retry ? 'Once more. It counts as missed until you get it right another day.' : '';
     $('qAgain').classList.toggle('hidden', !item.repeat && !session.retry);
-    $('qTopic').textContent = topicName(t);
+    $('qTopic').textContent = shownTopic(item);
     $('qTopic').setAttribute('data-topic', t);
     // A question that comes back does not raise the count: it says how many are left instead.
     var newOnes = s.items.filter(function (it) { return !it.repeat; }), left = s.items.length - s.i - 1;
     $('qProgress').textContent = item.repeat ? 'Once more, ' + (left ? 'then ' + left + ' left' : 'the last one') : 'Question ' + (newOnes.indexOf(item) + 1) + ' of ' + newOnes.length;
-    $('qFrom').innerHTML = P.tierTag(P.impOf(q)) + ' ' + fromRole(q);
+    $('qFrom').innerHTML = s.topics ? fromRole(q) : '';
     $('qBar').style.width = Math.round(100 * s.i / s.items.length) + '%';
     Gloss.close();
     $('qText').innerHTML = P.fmt(q.q);
@@ -521,11 +524,17 @@ Prep.ready(function (R) {
   }
   function lookedUp(item) { if (item.checked || item.looked) return; item.looked = true; paintConf(item); }
 
-  // The subjects whose quiz has a question (data/picks.js q), for the link to read it again.
+  // The topics whose quiz has a question (data/picks.js q).
   var QSUB = null;
   function subjectsOf(qid) {
     if (!QSUB) { QSUB = {}; var K = window.PICKS || {}; Object.keys(K).forEach(function (sid) { window.StudyMap.split(K[sid].q).forEach(function (x) { (QSUB[x] = QSUB[x] || []).push(sid); }); }); }
     return QSUB[qid] || [];
+  }
+  // Read it again: the topic that teaches this question, and the address that opens it at the part that fits best (readHref in
+  // map.js, changed to the question page by old-links.js). null: no topic has it.
+  function readAgain(q) {
+    var ss = subjectsOf(q.id), near = ss.filter(function (x) { return choice && choice.topics.indexOf(x) >= 0; }), id = M.teacherOf(q, near.length ? near : ss);
+    return id ? { id: id, href: A.old(M.readHref(q, [id])) } : null;
   }
   // Feedback: the verdict, the right answer, why, the diagram that explains it, and where to read or watch more.
   // After a miss it also says why your choice is wrong and gives a one-line refresher of the terms behind the
@@ -535,8 +544,8 @@ Prep.ready(function (R) {
     var d = P.el('div', { 'class': 'feedback ' + (ok ? 'good' : 'bad'), role: 'status' });
     var sure = item.conf === 'sure' && !item.looked;
     var html = '<p class="verdict-line">' + (ok ? (item.looked ? 'Correct, but you looked up a word' : item.guess ? 'Correct, but you were guessing' : item.conf === 'unsure' ? 'Correct, though you were not sure' : 'Correct') : sure ? 'Wrong, and you were sure' : 'Not quite') + '</p>';
-    if (ok && item.guess) html += '<p class="small">It stays on your list of questions to redo.</p>';
-    if (!ok && sure) html += '<p>You were sure, so this one matters most: it comes back first in your redo.</p>';
+    if (ok && item.guess) html += '<p class="small">It counts as missed, so it comes back.</p>';
+    if (!ok && sure) html += '<p>You were sure, so this one matters most. It comes back first.</p>';
     if (!ok) {
       html += q.a.length > 1
         ? '<div class="answer-line"><b>Answers:</b><ul>' + q.a.map(function (i) { return '<li>' + P.fmt(q.o[i]) + '</li>'; }).join('') + '</ul></div>'
@@ -576,12 +585,9 @@ Prep.ready(function (R) {
         d.appendChild(det);
       } else d.appendChild(fig);
     }
-    var t = session ? home(item) : q.t, info = P.topicInfo(t), links = [];
-    // Read it again: the subject that teaches this question (map.js readHref), opened at the part that fits it best. In a new
-    // tab, because the quiz or its results would be lost in this one.
-    var ss = subjectsOf(q.id), near = ss.filter(function (x) { return subj.indexOf(x) >= 0; }), rs = window.StudyMap.teacherOf(q, near.length ? near : ss);
-    if (rs) links.push('<a href="' + P.esc(window.StudyMap.readHref(q, [rs])) + '" target="_blank" rel="noopener">Read again: ' + P.esc(window.StudyMap.subject(rs).name) + '</a>');
-    links.push('<a href="' + P.esc(guideHref(t)) + '" target="_blank" rel="noopener">' + (!guideId(t) && info.interview ? 'Interview guide: ' : 'Study guide: ' + (info.n ? info.n + ' ' : '')) + P.esc(info.name) + '</a>');
+    // In a new tab, because the quiz or its results would be lost in this one.
+    var links = [], r = readAgain(q);
+    if (r) links.push('<a href="' + P.esc(r.href) + '" target="_blank" rel="noopener">Read again: ' + P.esc(X.short(r.id)) + '</a>');
     var vf = P.videoFor(q.id), vid = vf && vf.v;
     if (vid) links.push('<a href="https://www.youtube.com/watch?v=' + encodeURIComponent(vid.id) + (vid.start ? '&amp;t=' + vid.start + 's' : '') + '" target="_blank" rel="noopener">Watch: ' + P.esc(vid.title) + (vid.seconds ? ' (' + P.fmtDur(vid.seconds) + ')' : '') + ' ↗</a>');
     if (q.s) links.push('<a href="' + P.esc(q.s) + '" target="_blank" rel="noopener">Source: ' + P.esc(P.sourceLabel(q.s)) + ' ↗</a>');
@@ -619,11 +625,11 @@ Prep.ready(function (R) {
   }
   $('next').onclick = next;
   $('prev').onclick = function () { if (session.i > 0) { tick(); session.i--; renderQ(); } };
-  $('quit').onclick = function () { if (confirm('End the quiz now and see results for the questions you answered?')) finish(); };
+  $('quit').onclick = function () { if (confirm('End the quiz now and see results for the questions you answered?')) finish(true); };
 
   // Scores one answer: the per-question stats, and the answer log when common.js keeps one. A repeat within the
-  // session goes to the answer log marked repeat, and nowhere else, so a question you just saw the answer to stays
-  // on the redo list; the study page skips repeats too.
+  // session goes to the answer log marked repeat, and nowhere else, so a question you just saw the answer to still
+  // counts as missed.
   function record(item) {
     var ok = isRight(item) ? 1 : 0;
     if (P.record) LOG.push(P.record({ kind: 'quiz', id: item.q.id, topic: item.q.t, chosen: item.picked.slice(), ok: !!ok, guess: !!item.guess, conf: item.conf,
@@ -632,77 +638,121 @@ Prep.ready(function (R) {
     P.update(function (s) {
       s.qstats = s.qstats || {};
       var r = s.qstats[item.q.id] || { n: 0, r: 0, last: 0 };
-      // A lucky guess counts as right in the score but stays on the redo list, like a miss.
+      // A lucky guess counts as right in the score but comes back, like a miss.
       r.n++; r.r += ok; r.last = ok && !item.guess ? 1 : 0; r.t = Date.now();
       s.qstats[item.q.id] = r;
     });
   }
 
-  // ---------- results ----------
-  function finish() {
+  // ---------- the last screen ----------
+  // early: ended with "End now".
+  function finish(early) {
     var s = session;
     tick(); s.cur = -1;
     var firsts = s.items.filter(function (it) { return !it.repeat; });
     var answered = firsts.filter(function (it) { return s.mode === 'practice' ? it.checked : it.picked.length; });
     if (s.mode === 'test') answered.forEach(record);
-    if (!answered.length) { backToSetup(); return; }
-    // The score, with lucky guesses apart: a guess counts as missed on Study next and in a plan, so the topics count what
-    // you knew (right without guessing).
-    var byTopic = {}, tl = window.Learn.tally(answered.map(function (it) { return { ok: isRight(it), guess: it.guess, conf: it.conf }; }));
+    if (!answered.length) { toStart(); return; }
+    // The score, with lucky guesses apart: a guess counts as missed, so the topics count what you knew (right without guessing).
+    var byTopic = {}, names = {}, tl = window.Learn.tally(answered.map(function (it) { return { ok: isRight(it), guess: it.guess, conf: it.conf }; }));
     answered.forEach(function (it) {
       var t = home(it), b = byTopic[t] = byTopic[t] || [0, 0];
       b[1]++; if (isRight(it) && !it.guess) b[0]++;
+      b = names[shownTopic(it)] = names[shownTopic(it)] || [0, 0];
+      b[1]++; if (isRight(it) && !it.guess) b[0]++;
     });
-    var right = tl.right, total = answered.length, pct = Math.round(100 * right / total);
+    var topics = X.uniq(answered.map(function (it) { return (readAgain(it.q) || {}).id; }).filter(Boolean));
+    var right = tl.right, total = answered.length, skipped = firsts.length - total;
     P.update(function (st) {
       st.quizHistory = st.quizHistory || [];
-      st.quizHistory.push({ when: P.today(), mode: s.label, right: right, lucky: tl.lucky || undefined, total: total, byTopic: byTopic, role: P.role });
+      st.quizHistory.push({ when: P.today(), mode: s.label, right: right, lucky: tl.lucky || undefined, total: total, byTopic: byTopic, topics: topics.length ? topics : undefined, role: P.role });
     });
     refresh();
-    // The block's quiz, or its redo, but not a retry of what it missed or a new quiz started from this page.
-    if (plan && s.label === 'list') window.StudyPlan.saveScore(plan.o, plan.b, { right: right, lucky: tl.lucky, total: total, redo: plan.redo });
-    $('rScore').textContent = right + ' / ' + total + '  (' + pct + '%)';
-    var facts = [], c = tl.by, marked = c.sure.n + c.unsure.n + c.guess.n;
-    function part(k, label) { return c[k].n ? label + ' ' + c[k].right + ' of ' + c[k].n + ' right' : ''; }
-    if (tl.lucky) facts.push('<b>' + P.esc(tl.lucky + (tl.lucky === 1 ? ' right answer was a guess' : ' right answers were guesses')) + '</b>, so ' + tl.known + ' of ' + total + ' count as known. Study next counts it the same way.');
-    if (tl.sureWrong) facts.push('<b>' + tl.sureWrong + ' wrong although you were sure.</b> Read ' + (tl.sureWrong === 1 ? 'it' : 'them') + ' first: you would have said ' + (tl.sureWrong === 1 ? 'it' : 'them') + ' in the interview.');
-    if (marked && (right < total || c.unsure.n || c.guess.n)) facts.push(P.esc([part('sure', 'Sure:'), part('unsure', 'Not sure:'), part('guess', 'Guess:')].filter(Boolean).join('. ')) + '.');
-    $('rFacts').innerHTML = facts.map(function (x) { return '<li>' + x + '</li>'; }).join('');
-    $('rFacts').classList.toggle('hidden', !facts.length);
-    // A quiz that came from "Check me" on a subject page ticks "I can do this" when every answer was right without a guess.
+    // The quiz of a block in an old plan address, or its redo, but not a retry of what it missed or a new quiz from this page.
+    if (plan && s.label === 'list') SP.saveScore(plan.o, plan.b, { right: right, lucky: tl.lucky, total: total, redo: plan.redo });
+    // In a plan for an online test the quick quiz is the second step of a set.
+    if (here && choice.set && !early && !s.retry && (A.plan(here) || {}).test) A.mark(here, choice.set, 'mocked');
+
+    $('rScore').textContent = right + ' of ' + total + ' right';
+    $('rLine').textContent = [
+      skipped && skipped + ' not answered.',
+      tl.lucky && (tl.lucky === 1 ? 'One of them was a guess, so it comes back.' : tl.lucky + ' of them were guesses, so they come back.'),
+      tl.sureWrong && (tl.sureWrong === 1 ? 'One was wrong although you were sure. Read it first.' : tl.sureWrong + ' were wrong although you were sure. Read them first.'),
+      right === total && !tl.lucky && 'All of them. Well done.'
+    ].filter(Boolean).join(' ') || (total - right === 1 ? 'Read this one again.' : 'Read these ' + (total - right) + ' again.');
+    // A quiz that checks one topic (check=1) ticks it when every answer was right without a guess.
     $('rCheck').className = 'hidden';
     if (checkId && s.label === 'list') {
-      var allKnown = tl.known === total && total >= Math.min(3, window.StudyMap.split(window.StudyMap.picks(checkId).q).length);
-      if (allKnown) window.StudyMap.tick(checkId, true);
+      var allKnown = tl.known === total && total >= Math.min(3, M.split(M.picks(checkId).q).length);
+      if (allKnown) M.tick(checkId, true);
       $('rCheck').className = 'feedback ' + (allKnown ? 'good' : 'bad');
-      $('rCheck').innerHTML = allKnown ? '<b>You can do this.</b> ' + P.esc(window.StudyMap.subject(checkId).name) + ' is ticked.' : '<b>Not yet.</b> ' + tl.known + ' of ' + total + ' without a guess. Read again what you missed, then check yourself once more.';
+      $('rCheck').innerHTML = allKnown ? '<b>You know ' + P.esc(X.short(checkId)) + '.</b>' : '<b>Not yet.</b> ' + tl.known + ' of ' + total + ' without a guess. Read these again, then try once more.';
     }
-    var skipped = firsts.length - total;
-    $('rLine').textContent = (skipped ? skipped + ' not answered. ' : '') + (PASS[P.role] || 'No employer publishes a pass mark for these questions. 80% or more in each topic is a practice target, not a known cut-off.');
-    var th = '<div class="tw"><table><tr><th>Topic</th><th>' + (tl.lucky ? 'Known' : 'Score') + '</th><th style="width:40%"></th></tr>';
-    Object.keys(byTopic).forEach(function (t) {
-      var b = byTopic[t], p = Math.round(100 * b[0] / b[1]);
-      th += '<tr><td>' + P.esc(topicName(t)) + '</td><td>' + b[0] + '/' + b[1] + ' (' + p + '%)</td><td><div class="bar ' + (p >= 80 ? 'good' : p < 60 ? 'bad' : '') + '"><span style="width:' + p + '%"></span></div></td></tr>';
+
+    session.answered = answered;
+    var not = byNeed(answered.filter(missed)), shown = not.length > 12 ? 10 : not.length;
+    $('rMissed').innerHTML = not.slice(0, shown).map(missedRow).join('') + (not.length > shown ? '<li><div class="muted">' + (not.length - shown) + ' more are under All answers.</div></li>' : '');
+    $('rMissed').classList.toggle('hidden', !not.length);
+    drawNext(not.length);
+    $('rCount').textContent = many(total);
+    $('rAll').open = false; $('rReview').innerHTML = '';
+    var th = '<div class="tw"><table><tr><th>Topic</th><th>' + (tl.lucky ? 'Known' : 'Right') + '</th><th style="width:40%"></th></tr>', c = tl.by;
+    Object.keys(names).forEach(function (t) {
+      var b = names[t], p = Math.round(100 * b[0] / b[1]);
+      th += '<tr><td>' + P.esc(t) + '</td><td>' + b[0] + ' of ' + b[1] + '</td><td><div class="bar ' + (p >= 80 ? 'good' : p < 60 ? 'bad' : '') + '"><span style="width:' + p + '%"></span></div></td></tr>';
     });
     $('rTopics').innerHTML = th + '</table></div>';
-    session.answered = answered;
+    function part(k, label) { return c[k].n ? label + ': ' + c[k].right + ' of ' + c[k].n + ' right.' : ''; }
+    $('rFacts').textContent = [part('sure', 'Sure'), part('unsure', 'Not sure'), part('guess', 'Guess'), '80% or more in a topic is a good target. No employer publishes a pass mark.'].filter(Boolean).join(' ');
     Gloss.brief(false);
     Gloss.hold([]);
-    renderReview();
-    $('quiz').classList.add('hidden'); $('results').classList.remove('hidden');
+    screen('results');
     window.scrollTo(0, 0);
+    $('rScore').focus({ preventScroll: true });
   }
+  function missed(it) { return !isRight(it) || it.guess; }
+  // Wrong although you were sure, then wrong, then guessed.
+  function byNeed(list) {
+    function need(it) { return !isRight(it) && it.conf === 'sure' && !it.looked ? 0 : !isRight(it) ? 1 : it.guess ? 2 : it.conf === 'unsure' ? 3 : 4; }
+    return list.map(function (it, i) { return { it: it, i: i }; }).sort(function (a, b) { return need(a.it) - need(b.it) || a.i - b.i; }).map(function (x) { return x.it; });
+  }
+  // A missed question, why, and the link that opens the question it belongs to. In a new tab: this screen would be lost.
+  function missedRow(it) {
+    var q = it.q, r = readAgain(q), inner = '<span class="t"><b>' + P.fmt(X.sentence(q.q)) + '</b><small>' + (isRight(it) ? 'You guessed this one. ' : '') + P.fmt(X.sentence(q.e)) + '</small></span>';
+    return '<li>' + (r ? '<a href="' + P.esc(r.href) + '" target="_blank" rel="noopener">' + inner + '<span class="m">Read it</span></a>' : '<div>' + inner + '</div>') + '</li>';
+  }
+  // The one thing to do next: the next step of the plan. Without a plan, the same choice again with other questions.
+  function drawNext(n) {
+    var next = mine ? X.nextCard(mine) : '', topics = choice.topics, more = moreLabel(), again = $('again'), title = topics.length ? X.names(topics, 2) : choice.what === 'missed' ? 'The ones I missed' : R ? R.title || 'My job' : 'Every job';
+    $('rNext').innerHTML = next || '<section class="nextup"><p class="eyebrow">Next</p><h2>' + P.esc(title) + '</h2><button type="button" class="btn primary big" data-again>Again with ' + more + '</button></section>';
+    again.classList.toggle('hidden', !next || /^these/.test(more)); again.textContent = more.charAt(0).toUpperCase() + more.slice(1);
+    $('retryMissed').classList.toggle('hidden', !n); $('retryMissed').textContent = n === 1 ? 'Ask me this one again' : 'Ask me these ' + n + ' again';
+    var one = topics.length === 1 && !here, b = $('rBack');
+    b.href = here ? A.href.plan(here) : one ? A.href.topic(topics[0]) : P.href('practice.html');
+    b.textContent = here ? 'My plan' : one ? X.short(topics[0]) : 'Practice';
+  }
+  // The same choice again. After a list of questions: others of the same topics.
+  function same() {
+    if (choice.what === 'missed') return missedAll().length ? { what: 'missed' } : { what: 'job' };
+    if (choice.what === 'options' || choice.what === 'job' || !choice.topics.length) return { what: choice.what === 'options' ? 'options' : 'job' };
+    return { what: 'topics', topics: choice.topics };
+  }
+  function moreLabel() {
+    var c = same(), all = c.what === 'missed' ? missedAll() : c.what === 'topics' ? X.uniq(flat(c.topics.map(function (t) { return M.split(M.picks(t).q); }))).filter(function (id) { return byId[id]; }) : c.what === 'job' ? POOL.map(function (q) { return q.id; }) : [], n = all.length;
+    if (c.what === 'missed') return n === 1 ? 'the last one' : 'the next ' + Math.min(n, TEN);
+    if (n && n < TEN) return 'these ' + n + ' questions';
+    return all.filter(function (id) { return !answers(id); }).length >= TEN ? '10 new questions' : '10 more questions';
+  }
+  $('again').onclick = function () { run(same()); };
+  $('rNext').onclick = function (e) { if (e.target.closest('[data-again]')) run(same()); };
 
-  function renderReview() {
-    var only = $('onlyWrong').checked, box = $('rReview'); box.innerHTML = '';
-    function first(it) { return !isRight(it) && it.conf === 'sure' && !it.looked ? 0 : !isRight(it) ? 1 : it.guess ? 2 : it.conf === 'unsure' ? 3 : 4; }
-    var list = session.answered.filter(function (it) { return !only || !isRight(it) || it.guess; });
-    list = list.map(function (it, i) { return { it: it, i: i }; }).sort(function (a, b) { return first(a.it) - first(b.it) || a.i - b.i; }).map(function (x) { return x.it; });
-    if (!list.length) { box.innerHTML = '<div class="card muted">Nothing to show. All answers were right, with no guesses.</div>'; return; }
-    list.forEach(function (it) {
+  // All answers with their feedback, drawn when they are opened. The missed ones come first.
+  $('rAll').addEventListener('toggle', function () {
+    var box = $('rReview');
+    if (!$('rAll').open || box.firstChild) return;
+    byNeed(session.answered).forEach(function (it) {
       var q = it.q, c = P.el('div', { 'class': 'card' });
-      var h = '<span class="tag" data-topic="' + P.esc(home(it)) + '">' + P.esc(topicName(home(it))) + '</span> ' + P.tierTag(P.impOf(q)) + fromRole(q) +
-        '<div class="q-text">' + P.fmt(q.q) + '</div>' + (q.x ? P.exhibit(q.x) : '');
+      var h = '<span class="tag" data-topic="' + P.esc(home(it)) + '">' + P.esc(shownTopic(it)) + '</span><div class="q-text">' + P.fmt(q.q) + '</div>' + (q.x ? P.exhibit(q.x) : '');
       q.o.forEach(function (o, idx) {
         var cls = q.a.indexOf(idx) >= 0 ? 'right' : (it.picked.indexOf(idx) >= 0 ? 'wrong' : '');
         var you = it.picked.indexOf(idx) >= 0 ? ' <span class="muted small">(your answer)</span>' : '';
@@ -713,54 +763,29 @@ Prep.ready(function (R) {
       c.appendChild(feedbackNode(it));
       box.appendChild(c);
     });
-  }
-  $('onlyWrong').onchange = renderReview;
+  });
 
-  function backToSetup() {
-    $('quiz').classList.add('hidden'); $('results').classList.add('hidden'); $('setup').classList.remove('hidden');
+  function toStart() {
     Gloss.hold([]); Gloss.brief(false);
-    renderSetup(); window.scrollTo(0, 0);
+    drawOptions(); drawStart(NAMED);
+    screen('setup'); window.scrollTo(0, 0);
   }
-  $('again').onclick = backToSetup;
-  $('retryMissed').onclick = function () {
-    var ids = session.answered.filter(function (it) { return !isRight(it) || it.guess; }).map(function (it) { return it.q.id; });
-    if (!ids.length) { alert('You missed none and guessed none.'); return; }
-    start(ids, 'retry');
-  };
+  $('retryMissed').onclick = function () { start(session.answered.filter(missed).map(function (it) { return it.q.id; }), 'retry'); };
   $('copyRes').onclick = function () {
     var a = session.answered, right = a.filter(isRight).length;
-    var head = (R ? R.title + ': ' + (R.quizTitle || 'Quiz').toLowerCase() : 'Interview practice, all roles: quiz') + ' results (' + P.today() + ')';
-    var lines = [head, 'Score: ' + right + '/' + a.length, '', 'Questions I missed:'];
+    var lines = [(R ? R.title : 'Interview practice') + ': quick quiz results (' + P.today() + ')', 'Score: ' + right + '/' + a.length, '', 'Questions I missed:'];
     a.filter(function (it) { return !isRight(it); }).forEach(function (it, n) {
-      lines.push((n + 1) + '. [' + topicName(home(it)) + '] ' + it.q.q + (it.q.x ? '\n' + it.q.x : ''));
+      lines.push((n + 1) + '. [' + shownTopic(it) + '] ' + it.q.q + (it.q.x ? '\n' + it.q.x : ''));
       lines.push('   My answer: ' + (it.picked.map(function (i) { return it.q.o[i]; }).join(' | ') || '(none)'));
       lines.push('   Correct: ' + it.q.a.map(function (i) { return it.q.o[i]; }).join(' | '));
       if (it.conf === 'sure') lines.push('   I was sure of my answer.');
     });
     var luck = a.filter(function (it) { return isRight(it) && it.guess; });
-    if (luck.length) { lines.push('', 'Right, but I guessed:'); luck.forEach(function (it) { lines.push('- [' + topicName(home(it)) + '] ' + it.q.q); }); }
+    if (luck.length) { lines.push('', 'Right, but I guessed:'); luck.forEach(function (it) { lines.push('- [' + shownTopic(it) + '] ' + it.q.q); }); }
     lines.push('', 'Please explain the concepts behind my misses and give me a short study plan for the weak topics.');
     P.copyText(lines.join('\n'), $('copyRes'));
   };
-  $('start').onclick = function () { start(); };
-  // A quiz on one subject leads back to it, and to the next subject of the study sheet. A mixed quiz leads back to the sheet.
-  function from(subj, at) {
-    var sh = at && M.sheet(at.job, at.round), one = subj.length === 1, b = $('backTo'), g = $('goOn'), i = sh && one ? sh.items.map(function (x) { return x.id; }).indexOf(subj[0]) : -1, next = i >= 0 && sh.items[i + 1];
-    if (one) { b.href = M.subjectHref(subj[0], at); b.textContent = 'Back to: ' + M.subject(subj[0]).name; }
-    else if (sh) { b.href = M.sheetHref(at.job, at.round); b.textContent = 'Back to the study sheet'; }
-    if (b.href) { b.classList.remove('hidden'); $('again').classList.remove('primary'); }
-    if (next) { g.href = M.subjectHref(next.id, at); g.textContent = 'Next: ' + M.subject(next.id).name; g.classList.remove('hidden'); }
-  }
-  // A quiz that is a step of a short plan (plan.js) leads back to the plan, and on to the block's last step: saying it out loud.
-  function fromPlan(pl, blk) {
-    var b = $('backTo'), g = $('goOn');
-    if (!blk) return;
-    b.href = SP.href(pl, '#b-' + pl.b); b.textContent = 'Back to my plan'; b.classList.remove('hidden'); $('again').classList.remove('primary');
-    var say = (blk.pieces || []).filter(function (p) { return p.say; })[0];
-    if (say) { g.href = SP.stepHref(pl, blk, say, say.follow || say.story ? '#say' : '#drill'); g.textContent = 'Next: say it out loud'; g.classList.remove('hidden'); }
-  }
-  $('moreOnly').onchange = poolInfo;
-  $('moreWrap').classList.toggle('hidden', !ALL.some(function (q) { return P.impOf(q); }));
+  $('start').onclick = function () { say(''); run({ what: 'options' }); if ($('setup').classList.contains('hidden')) return; window.scrollTo(0, 0); };
 
   // Keyboard: letters or numbers choose, S, N and G say how sure you are and check the answer, Enter shows the options and
   // goes on. The hint about the keys shows after the first key press.
@@ -793,25 +818,23 @@ Prep.ready(function (R) {
     if (opts[pos]) { opts[pos].click(); e.preventDefault(); }
   });
 
-  if (!ALL.length) $('setup').insertAdjacentHTML('afterbegin', '<div class="feedback bad">No questions loaded. Keep the whole <code>site</code> folder together.</div>');
-
-  // Links from the study guide and the start page set up the quiz, for example
-  // quiz.html?role=analyst&topics=sql&start=1 (10-question practice) or quiz.html?role=pm&mode=due.
-  // topics=all picks every topic on offer. A topic outside this role widens the scope so it can be shown.
-  // ids=a,b,c with start=1 runs exactly those questions, of any role, in that order (topics and count are ignored).
-  // subjects=dns,tcp with start=1 runs questions of these subjects (data/picks.js) in turns: new ones first, then the missed
-  // ones. count says how many. job and round name the study sheet that the link came from, so the result page can lead back.
-  // With a plan (kind, or mix, and b for the block), subjects= runs that block's quiz, which starts with the questions that
-  // come back from the blocks before it (plan.js quizIds), and ids= its redo of missed questions. check=1: a check of one
-  // subject; every answer right without a guess ticks "I can do this".
+  // The address. Without start=1 it shows the start screen, with what it names on the first card. With start=1 the quiz starts:
+  //   ids=a,b,c           exactly these questions, in this order
+  //   subjects=dns,tcp    these topics in turns: new questions first, then the missed ones. check=1: a check of one topic
+  //   topics=sql          a quiz topic (data/topics.js) of the role, topics=all: every one. A topic of another role widens the scope
+  //   mode=               practice, test, missed or due. Missed and due without a topic mean every topic
+  //   count=              how many, or all (10 without it). imp=more leaves out the questions that matter less for the job
+  //   a plan (job or card with kind, or mix) with set=3: the quick quiz of that set, which counts as its second step. Without
+  //   subjects= it takes the topics of the set, and without a set those of the plan so far. b= is a block of an old plan address.
   var params = P.params;
-  var want = params.get('topics'), m = params.get('mode'), c = params.get('count'), go = params.get('start');
+  var want = params.get('topics'), m = params.get('mode'), c = params.get('count'), go = params.get('start'), set = Number(params.get('set')) || 0;
   var ids = (params.get('ids') || '').split(',').filter(function (id) { return byId[id]; });
-  var M = window.StudyMap, subj = (params.get('subjects') || '').split(',').filter(function (id) { return M.subject(id); }), at = M.here();
-  var SP = window.StudyPlan, pl = window.PLANS && SP ? SP.here() : null;
-  // A quiz of a mix: a question counts as More important when any role of the mix tags it so.
-  if (pl && pl.mix) P.setAlsoRoles(SP.mixRoles(pl.mix));
-  var checkId = params.get('check') === '1' && subj.length === 1 ? subj[0] : '';
+  var subj = X.uniq((params.get('subjects') || '').split(',').map(function (id) { return (A.topic(id) || {}).id; }).filter(Boolean));
+  var checkId = params.get('check') === '1' && subj.length === 1 ? subj[0] : '', blk = params.get('b');
+  c = /^(all|\d+)$/.test(c || '') && c !== '0' ? c : '';
+  m = /^(practice|test|missed|due)$/.test(m || '') ? m : '';
+  // A quiz of a mix: a question matters more when it does for any role of the mix.
+  if (here && here.mix) P.setAlsoRoles(SP.mixRoles(here.mix));
   var list = want && want !== 'all' ? want.split(',').filter(Boolean) : null;
   if (list && R && P.scope() !== 'all') {
     // Is a requested topic missing from the topics this scope offers?
@@ -823,56 +846,59 @@ Prep.ready(function (R) {
     };
     if (missing(P.scope())) params.set('scope', missing('related') ? 'all' : 'related');
   }
-  var sc = P.scope(), qs = P.forRole(ALL, 'role').length;
-  P.scopeBar($('scopeBox'), function () { renderSetup(); }, R ? {
-    role: qs, related: P.forRole(ALL, 'related').length, all: ALL.length
-  } : null);
-  $('moreOnly').checked = params.get('imp') === 'more'; // imp=more leaves out questions tagged less or skip
-  // This browser's own answers first; the ones of every device follow (P.answers below).
-  LOG = P.load().log || []; refresh();
-  renderSetup();
-  if (want || m || c || go) {
-    if (want) setTopics(want === 'all' ? offered() : list);
-    var radio = m && document.querySelector('input[name="mode"][value="' + m.replace(/[^a-z]/g, '') + '"]');
-    if (radio) radio.checked = true;
-    if (c && /^(all|\d+)$/.test(c)) {
-      if (!Array.prototype.some.call($('count').options, function (o) { return o.value === c; })) $('count').appendChild(P.el('option', { value: c }, c));
-      $('count').value = c;
-    } else if (go) $('count').value = '10';
-    poolInfo();
-  }
-  // Clean the address but keep the role and the scope, so a reload shows the same setup.
-  ['topics', 'mode', 'count', 'start', 'ids', 'imp', 'subjects', 'job', 'round', 'card', 'kind', 'mix', 'time', 'b', 'check'].forEach(function (k) { params.delete(k); });
+  var sc = P.scope();
+  $('toPractice').href = P.href('practice.html');
+  if (R) P.scopeBar($('scopeBox'), function () { drawOptions(); drawStart(NAMED); }, { role: P.forRole(ALL, 'role').length, related: P.forRole(ALL, 'related').length, all: ALL.length });
+  $('moreWrap').classList.toggle('hidden', !ALL.some(function (q) { return P.impOf(q); }));
+  $('moreOnly').checked = params.get('imp') === 'more';
+  $('moreOnly').onchange = poolInfo;
+  drawOptions();
+  if (want) setTopics(want === 'all' ? offered() : list);
+  if (m) document.querySelector('input[name="mode"][value="' + m + '"]').checked = true;
+  if (c && !Array.prototype.some.call($('count').options, function (o) { return o.value === c; })) $('count').appendChild(P.el('option', { value: c }, c));
+  if (c) $('count').value = c;
+  // Clean the address but keep the role and the scope, so a reload shows the start screen.
+  ['topics', 'mode', 'count', 'start', 'ids', 'imp', 'subjects', 'job', 'round', 'card', 'kind', 'mix', 'time', 'b', 'set', 'check'].forEach(function (k) { params.delete(k); });
   if (sc === 'role') params.delete('scope');
   params.set('role', P.role);
   history.replaceState(null, '', location.pathname + '?' + params.toString().replace(/%2C/g, ',') + location.hash);
-  // The answer log first: the missed, due and new questions come from it. Then the plan's block, if the quiz has one.
+
+  // The answer log first: the missed, due and new questions come from it. Then the texts of the plan's card.
   P.answers(function (log) {
-    LOG = log;
-    if (!pl) {
+    LOG = log; A.useLog(log);
+    if (here) SP.startClock(here);
+    P.fetchFiles(mine ? SP.cardFiles(mine) : [], function () {
       refresh();
-      if (subj.length) ids = M.quizIds(subj, c || 10, ST);
-      if (subj.length || at) from(subj, at);
-      launch();
-      return;
-    }
-    P.fetchFiles(SP.cardFiles(pl), function () {
-      SP.prepare(pl, function () {
-        var built = SP.build(pl), b = built && SP.block(built, pl.b);
-        if (b) plan = { o: pl, plan: built, b: b, redo: !subj.length };
+      if (!here || !blk) { launch(); return; }
+      SP.prepare(here, function () {
+        var built = SP.build(here), b = built && SP.block(built, blk);
+        if (b) plan = { o: here, plan: built, b: b, redo: !subj.length };
         refresh();
-        if (subj.length) ids = b ? SP.quizIds(pl, built, b, ST, Number(c) || 10) : M.quizIds(subj, c || 10, ST);
-        fromPlan(pl, b);
+        if (b && subj.length) ids = SP.quizIds(here, built, b, ST, Number(c) || TEN);
         launch();
       }, LOG);
     });
   });
-  function launch() {
-    if (go && ids.length) start(ids, 'list');
-    else if (go) start();
-    else if (!session) renderSetup();
+  // What the address names, as a choice for run(), with a title for the first card. null: it names nothing.
+  function named() {
+    var n = c === 'all' ? 'all' : Number(c) || TEN, ts = subj.length ? subj : here && !ids.length ? planTopics(here, set) : [];
+    if (ts.length) return { what: 'topics', topics: ts, set: set, n: n, ids: plan && ids.length ? ids : null, title: X.names(ts, 3) };
+    if (ids.length) return { what: 'ids', ids: ids, title: ids.length === 1 ? 'This question' : 'These questions', many: ids.length };
+    if (m === 'missed' && !want) return { what: 'missed', n: n, title: 'The ones I missed' };
+    if (m === 'due' && !want) setTopics(offered());
+    if (want || m || go || c || $('moreOnly').checked) return { what: 'options', n: n, title: want === 'all' || !want ? (R ? R.title || 'My job' : 'Every job') : list.slice(0, 3).map(topicName).join(', ') };
+    return null;
   }
-}, { need: ['map', 'questions', 'diagrams', 'media'].concat(window.StudyPlan.inAddress() ? ['plan'] : []), gloss: true });
+  function launch() {
+    var x = NAMED = named();
+    if (x) x.label = x.many ? many(x.many) : x.n === 'all' ? 'all questions' : many(x.n);
+    drawOptions();
+    if (go && x) { run(x); if (session) return; NAMED = null; }
+    drawStart(NAMED);
+    screen('setup');
+    if (!ALL.length) say('No questions are loaded. Keep the whole site folder together.');
+  }
+}, { need: ['map', 'questions', 'diagrams', 'media', 'plan', 'asked'], gloss: true });
 </script>
 </body>
 </html>

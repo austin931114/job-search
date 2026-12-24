@@ -148,7 +148,7 @@ details.fold > .fold { margin-bottom: 0; }
     var line = !p.sets.length ? '' : done === y.sets.length ? 'Done: all the sets for ' + where + '.' + (extra ? ' And ' + extra + ' of ' + y.more.length + ' more.' : '')
       : done ? done + ' of ' + sets + ' done. About ' + P.mins(minutes(y.sets.filter(function (s) { return !s.done; }))) + ' left.'
       : (y.left.length ? 'The ' + n + ' asked most ' + (x ? 'in ' : 'on ') + where + ', in ' + sets + '. About ' : n + ' for ' + where + ', the most asked first, in ' + sets + '. About ') + P.mins(minutes(y.sets)) + '.';
-    var who = xs.length > 1 ? xs.map(nameOf).join(', ') + '. ' : x && x.card ? x.card.title + '. ' : '';
+    var who = xs.length > 1 ? xs.map(nameOf).join('. ') + '. ' : x && x.card ? x.card.title + '. ' : '';
     return '<h1>' + esc(m ? m.name : nameOf(x)) + '</h1><p class="lead">' + esc(who + line) + '</p>' +
       '<p class="when">' + (p.at ? 'Interview: ' + esc(whenText(p.at, (SP.clockOf(p.o, now) || {}).set, now)) + '.' : 'No interview time yet.') + ' <a class="quiet" href="#at"' + data('open', 'at') + '>' + (p.at ? 'Change' : 'Set it') + '</a></p>' +
       (p.setsDone && on.length <= 24 ? '<div class="segs" aria-hidden="true">' + on.map(function (s) { return '<i' + (s.done ? ' class="on"' : p.next && s.num === p.next.set ? ' class="now"' : '') + '></i>'; }).join('') + '</div>' : '');
@@ -472,6 +472,7 @@ Ask.ready(function () {
 
   if (!o) {
     var last = SP.last(), c = last && last.card && SP.card(last.card), job = last && StudyMap.job(c ? c.job : last.job);
+    if (last && last.mix && !SP.mixOf(last.mix)) last = null;
     if (P.params.get('mix')) say('This plan is not on this device', 'A plan with your own topics stays in the browser that made it.', P.START, 'Make a plan');
     else location.replace(last && !P.params.get('kind') ? P.href('plan.html', SP.ctx(last).slice(1), job ? job.role : P.role) : P.START);
     return;
