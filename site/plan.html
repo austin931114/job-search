@@ -101,15 +101,13 @@ details.fold > .fold { margin-bottom: 0; }
   function refsOf(p) { return flat(p.sets.map(function (s) { return s.refs; })); }
   function isDone(s) { return s.done; }
   // A round with few questions does not fill a long plan. Ask.plan goes on with other questions for the same job then (later in
-  // Ask.list). The sets of the round are the plan, and the others are more to do: own(p).sets and own(p).more. n: its questions.
-  // Two interviews take turns, so their plan has no such end.
+  // Ask.list, and on the sets that hold nothing else). The sets of the round are the plan, and the others are more to do:
+  // own(p).sets and own(p).more. n: its questions.
   function own(p) {
     if (p.own) return p.own;
-    var later = {}, k = 0;
+    var later = {}, k = p.sets.filter(function (s) { return !s.later; }).length;
     A.list(p.o).forEach(function (x) { if (x.later) later[x.ref] = true; });
     function mine(r) { return !later[r]; }
-    if (interviews(p).length < 2) p.sets.forEach(function (s) { if (s.refs.some(mine)) k = s.num; });
-    k = k || p.sets.length;
     return (p.own = { sets: p.sets.slice(0, k), more: p.sets.slice(k), n: k < p.sets.length ? refsOf(p).filter(mine).length : p.count, left: p.left.filter(mine) });
   }
   function data(name, value) { return ' data-' + name + '="' + esc(value) + '"'; }
@@ -131,7 +129,7 @@ details.fold > .fold { margin-bottom: 0; }
   function quizHref(p, refs, n, num) { return P.href('quiz.html', 'subjects=' + uniq(refs.map(A.topicOf)).join(',') + '&count=' + n + '&start=1' + (num ? '&set=' + num : '') + SP.ctx(p.o), p.o.role); }
   // A mock interview on some questions of the plan, or without refs on 10 of all those learned so far (pick in practice.js). The
   // address keeps the plan, for the way back.
-  function mockHref(p, refs) { return refs ? A.href.mock({ refs: refs, plan: p.o }) + SP.ctx(p.o) : P.href('mock.html', SP.ctx(p.o).slice(1) + '&n=10', p.o.role); }
+  function mockHref(p, refs) { return A.href.mock(refs ? { refs: refs, plan: p.o } : { plan: p.o, n: 10 }); }
   function notYet(p) { return refsOf(p).filter(function (r) { return A.state(r) === 'again'; }); }
 
   // ------------------------------------------------------------ the top: what, how much, when
@@ -406,16 +404,8 @@ details.fold > .fold { margin-bottom: 0; }
     SP.saveMix(m);
     return x;
   }
-  // Marks a set as done by hand, or takes its ticks away (Ask.mark in ask.js sets the same ones), also the ones that a question
-  // of the set got under the name it had before a merge.
-  function mark(p, num, on) {
-    if (on) { A.mark(p.o, num, 'mocked'); return; }
-    var refs = p.sets[num - 1].refs;
-    P.update(function (s) {
-      var m = (s.planDone || {})[SP.key(p.o)] || {};
-      Object.keys(m).forEach(function (k) { if (/^[lm]:/.test(k) && refs.indexOf(A.moved(k.slice(2))) >= 0) delete m[k]; });
-    });
-  }
+  // Marks a set as done by hand, or takes its ticks away.
+  function mark(p, num, on) { if (on) A.mark(p.o, num, 'mocked'); else A.unmark(p.o, num); }
   // The old plan had blocks of topics (b:dns+tls.2). The questions of a block that was ticked there count as learned. Once per plan.
   function carry(o) {
     var k = SP.key(o), was = (P.load().planDone || {})[k] || {}, old = Object.keys(was).filter(function (x) { return x.indexOf('b:') === 0; });

@@ -68,7 +68,7 @@
   A.ready(function () {
     P.nav('mock.html');
     if (x.topics) x.topics = x.topics.filter(function (id) { return A.topic(id); });
-    plan = x.topics || x.refs || x.again ? null : x.set ? SP.here() : X.plan();
+    plan = x.topics || x.again ? null : x.set || x.refs ? SP.here() : X.plan();
     // The second step of a set for an online test is a quick quiz.
     if (x.set && plan && A.plan(plan).test) { location.replace(X.quizHref({ set: x.set, plan: plan })); return; }
     if (!plan && !x.set && !x.topics && !x.refs && !x.again && !X.pick(x, null)) { location.replace(P.href('practice.html')); return; }

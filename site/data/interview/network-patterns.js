@@ -139,9 +139,9 @@
       ask: "It works most of the time and fails now and then. What differs between the good and the bad cases?",
       frame: [
         "**Get numbers.** How often, since when, and for whom?",
-        "**Split the failures.** By target, by zone, by client, by size, by time of day, by age of the connection.",
+        "**Compare good and bad cases.** By target, zone, client, size, time of day, and age of the connection.",
         "**Read the split.** One in four points to one of four targets. Only at busy times points to a limit. Only after a pause points to a timeout. Only big transfers point to packet size.",
-        "**Help first, then dig.** Take the bad part out of use. Keep it for the investigation."
+        "**Help first, then dig.** Take the bad part out of use, but keep it to investigate."
       ],
       qs: [
         {

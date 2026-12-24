@@ -81,7 +81,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "h": "Good to know",
         "ul": [
           "Since September 2026, SnapStart (new copies start from a saved snapshot, so cold starts are shorter) works for container images too; \"Lambda and API Gateway deployments\" lists its runtimes.",
-          "Unchanged (as of December 2026): the default of 1,000 concurrent executions per Region, explained in \"Concurrency\"."
+          "Unchanged (as of December 2026): the default of 1,000 concurrent executions per Region, explained in \"Lambda concurrency, and why calls get throttled\"."
         ],
         "tier": "less"
       }

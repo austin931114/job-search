@@ -27,7 +27,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Short answer",
         "ask": "How do you approach a system design question as a TPM?",
-        "p": "I start with who uses it, how many, and what must never go wrong, and I put rough numbers on the load. I draw the main path: client, API, a queue or database, and the store that answers reads. Then I say where it fails and what the user sees. I name my trade-off, and I finish with the launch: a small share first, one number to watch, a way back, and owners.",
+        "p": "I start with who uses it, how many, and what must never go wrong, and I put rough numbers on the load. I draw the main path: client, API, a queue or database, and the store that answers reads. Then I say where it fails and what the user sees. I name my trade-off, and I finish with the launch: a small share first, a few numbers to watch, a way back, and owners.",
         "tier": "more",
         "part": "short"
       },
@@ -707,7 +707,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "part": "deep",
         "h": "Say it in 60 seconds",
         "tier": "more",
-        "tip": "**How do you approach a system design question as a TPM?** I start by asking who uses it, how many, and what must never go wrong, then I put rough numbers on the load. I draw the main path: client, API, a queue or database, and the store that answers reads. Then I break it on purpose: where does it fail, and what does the user see? I name the trade-off I chose, for example a few seconds of stale search in exchange for speed, while bookings always go to the main database. Last, I treat it as a program: ship it behind a flag to a small share first, watch one number, keep a way back, and say who owns each part."
+        "tip": "**How do you approach a system design question as a TPM?** I start by asking who uses it, how many, and what must never go wrong, then I put rough numbers on the load. I draw the main path: client, API, a queue or database, and the store that answers reads. Then I break it on purpose: where does it fail, and what does the user see? I name the trade-off I chose, for example a few seconds of stale search in exchange for speed, while bookings always go to the main database. Last, I treat it as a program: ship it behind a flag to a small share first, watch a few numbers, keep a way back, and say who owns each part."
       },
       {
         "part": "deep",

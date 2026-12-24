@@ -235,8 +235,8 @@
           a: "DynamoDB can, for a limited group of items. If you need them for almost every action, SQL is the simpler choice." }
       ] },
     { id: "code-cs", group: "code", imp: "less", title: "Computer science in five minutes",
-      what: "Amazon's posting for the sister job asks for \"knowledge of data structures, algorithms, and operating systems\". A full coding round is rare in reports from support candidates, so know the ideas and how they show up in a slow or broken app. [[z_dms]]",
-      why: "The posting for the sister Developer and Mobile Services job asks for data structures, algorithms and operating systems. [[z_dms]] Support interviews rarely have a full coding round, so the ideas matter as they show up in slow or broken apps.",
+      what: "The ideas behind data structures, algorithms and operating systems, and how they show up in a slow or broken app. A full coding round is rare in reports from support candidates.",
+      why: "The posting for the sister Developer and Mobile Services job asks for data structures, algorithms and operating systems, so they may come up there. [[z_dms]]",
       table: { head: ["Idea", "In plain words", "Where it bites"],
         rows: [
           ["List", "Items in a row. To find one, you may look at all of them", "A page that gets slower as data grows"],
@@ -281,7 +281,7 @@
       ] },
     { id: "code-write", group: "code", imp: "less", title: "Write a small function out loud",
       what: "Amazon's interview page for software developers tells you to practice code outside an IDE, the editor that checks and completes your code, because interviewers look at how you use what you know. [[amz_topics]] These five are small jobs from support work, so learn the shape and not every line.",
-      why: "Amazon's interview page for software developers says to practice code outside an IDE. [[amz_topics]] Support work also needs small scripts that count, compare and retry, explained while you write them.",
+      why: "Support work needs small scripts that count, compare and retry. In an interview you explain them while you write.",
       ex: { label: "Five small functions in Python",
         code: "# 1. Count the status codes in a log\ncounts = {}\nfor line in open(\"access.log\"):\n    parts = line.split()\n    if len(parts) > 2:              # skip broken lines\n        counts[parts[2]] = counts.get(parts[2], 0) + 1\n\n# 2. Try a call again, but only when that can help\ndef call_with_retry(call, tries=4):\n    for attempt in range(tries):\n        try:\n            return call()\n        except HttpError as err:\n            last = attempt == tries - 1\n            if last or err.status not in (429, 500, 502, 503, 504):\n                raise\n            time.sleep(random.uniform(0, 2 ** attempt))\n\n# 3. Which orders came twice?\nseen, twice = set(), set()\nfor order in orders:\n    if order[\"id\"] in seen:\n        twice.add(order[\"id\"])\n    seen.add(order[\"id\"])\n\n# 4. Which orders never reached the second system?\narrived = {row[\"id\"] for row in target}\nmissing = [r[\"id\"] for r in source if r[\"id\"] not in arrived]\n\n# 5. Read every page of a list, not only the first\nrows, token = [], None\nwhile True:\n    page = get_page(token)\n    rows += page[\"items\"]\n    token = page.get(\"next\")\n    if not token:\n        break" },
       breaks: [

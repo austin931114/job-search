@@ -527,11 +527,11 @@
         "**Each item has a primary key:** a partition key alone, or a partition key and a sort key together. [[d_key]]",
         "**The partition key picks the partition,** a slice of the table with its own limits of 3,000 read units and 1,000 write units a second. [[d_key]]",
         "**A sort key keeps related items together** in order, so one Query can read a range, such as one customer's orders by date. [[ddb_nosql]]",
-        "**A Scan reads every item** and filters afterwards, so it gets slower and costs more as the table grows.",
+        "**A Scan reads every item** and filters afterwards, so it gets slower and costs more as the table grows. [[d_scan]]",
         "**An index is a second copy** sorted by another key. A global one is updated in the background, so it can be a moment behind the table. [[d_read]]"
       ],
       next: [
-        { q: "Query or Scan?", a: "Query reads one partition key, so it's fast. Scan reads the whole table and gets slower as it grows. [[ddb_nosql]]" },
+        { q: "Query or Scan?", a: "Query reads one partition key, so it's fast. Scan reads the whole table and gets slower as it grows. [[ddb_nosql d_scan]]" },
         { q: "You need to search by email, but the key is the user ID. What do you do?",
           a: "Add a global secondary index with the email as its key. It's a copy that is a moment behind. [[d_read]]" }
       ] },

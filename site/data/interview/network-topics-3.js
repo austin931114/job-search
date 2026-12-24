@@ -379,7 +379,7 @@
       imp: "less",
       title: "The network monitors in CloudWatch",
       what: "CloudWatch has several monitors that measure loss and delay for you, all the time. They answer the question that customers ask most: \"Is it our app, or is it the AWS network?\"",
-      why: "\"Was it our app or the AWS network?\" is the question these monitors answer. Together with the AWS Health Dashboard, they are where the facts for that answer come from.",
+      why: "A customer who blames the network wants facts. These monitors and the AWS Health Dashboard are where they come from.",
       table: {
         head: ["Monitor", "It watches"],
         rows: [
@@ -622,8 +622,8 @@
       next: [
         { q: "The app is not installed yet. How do you test that the path to its port is open?", a: "Start a stand-in. On the server, `nc -l 8080` waits for a connection on that port. From the client, `nc -vz server 8080`. If it connects, the routes and firewalls are fine, and any later problem is in the real app. Stop the stand-in when you are done. [[man-nc]]" },
         { q: "How do you test a UDP port, for example DNS?", a: "nc with `-u` sends a packet, but UDP has no handshake, so \"succeeded\" proves almost nothing. Test with the real protocol instead: for DNS, `dig NAME @SERVER`. An answer proves that the port and the service work. [[man-nc rfc-768 man-dig]]" },
-        { q: "A firewall that another team runs seems to block the app. How do you show it?", a: "Test from both sides. Run nc from the client to the port, and a short `tcpdump` on that port on the server: if the SYN never arrives, something in between drops it. Then give the firewall team what they need to find it in their log: source address, destination address and port, protocol, and the exact time. Firewalls such as iptables read their rules from the top, and the first matching rule that decides, such as ACCEPT or DROP, settles it, so ask which rule matched. [[man-nc man-tcpdump man-iptables]]" },
-        { q: "Two machines in the same cloud network cannot talk. What do you check, in any cloud?", a: "The cloud's own firewall rules on both machines, inbound on the target and outbound on the source; AWS calls them security groups, and other clouds use other names for the same idea. Then a firewall inside each operating system, such as iptables. If they sit in different subnets, then the routes and the subnets' own rules too, which AWS calls network ACLs. Test with nc from one to the other while tcpdump watches on the target. [[vpc-security-group-rules vpc-vpc-network-acls man-iptables man-nc man-tcpdump]]" }
+        { q: "A firewall that another team runs seems to block the app. How do you show it?", a: "Test from both sides. Run nc from the client to the port, and a short `tcpdump` on that port on the server: if the SYN never arrives, something in between drops it. Then give the firewall team what they need to find it in their log: source address, destination address and port, protocol, and the exact time. Ask which rule matched: in iptables, the first rule that accepts or drops a packet settles it. [[man-nc man-tcpdump man-iptables]]" },
+        { q: "Two machines in the same cloud network cannot talk. What do you check, in any cloud?", a: "The cloud's own firewall rules on both machines: inbound on the target and outbound on the source. AWS calls them security groups, and other clouds have other names. Then a firewall inside each operating system, such as iptables. In different subnets, also the routes and the subnets' own rules, which AWS calls network ACLs. Test with nc from one to the other while tcpdump watches on the target. [[vpc-security-group-rules vpc-vpc-network-acls man-iptables man-nc man-tcpdump]]" }
       ],
       q: "An app says \"cannot connect to the database\". How does nc help you?",
       a: "I run nc from the same place where the app runs, to the database's name and port. The place matters. A test from my laptop proves nothing about the app. If it connects, the network is fine. Then I look at the user name, the password, the encryption setting and the database's own limits. If it times out, I check the route and the security group of the database. It must allow the port from the app's security group. If it is refused, the database is not running, or it listens on another port. If the name does not resolve, it is DNS. So one command splits the problem into four different cases, and each has another next step. I would do this for my container service on EC2 as well. I would run the test inside the container, not only on the machine around it.",
@@ -908,7 +908,7 @@
       title: "\"My website is down\"",
       terms: ["curl", "name-resolution-error", "connection-timed-out", "connection-refused", "http-502", "http-504"],
       what: "This is the classic first question in support. It shows if you work in a fixed order and talk to the customer while you do it.",
-      why: "It is the classic first question in support, and it shows whether you work in a fixed order and keep the customer informed while you do.",
+      why: "The customer's words tell you almost nothing, so the questions you ask first show how you think.",
       deep: [
         "Ask three questions: is it down for everyone or for some users, what exactly do they see, and what changed today?",
         "Test the name: does it resolve to the right address? If not, the problem is DNS.",
@@ -988,7 +988,7 @@
       title: "\"It always fails after the same time\"",
       terms: ["alb-idle-timeout", "http-504", "api-gateway", "nat-gateway", "tcp-keepalive", "resolv-conf"],
       what: "Many failures come after the same number of seconds, again and again. That number is a limit that somebody has set, and a few of these numbers name the cause.",
-      why: "Many failures come after the same number of seconds, and that number names the first suspect, such as a load balancer's time limit or API Gateway's 29 seconds.",
+      why: "The number of seconds names the first suspect, such as a load balancer's time limit or API Gateway's 29 seconds. So you know where to look before you test anything.",
       table: {
         head: ["Number", "What it points to"],
         rows: [
@@ -1011,7 +1011,7 @@
       next: [
         { q: "The customer does not know the number. How do you get it?", a: "Measure it. Run the failing call with curl's timing output a few times and write down the total. Or read the times in the logs: when the request came in and when the error went out. Two numbers that are always the same distance apart point to a limit. [[man-curl]]" },
         { q: "A quiet connection always breaks after 350 seconds. How do you fix it?", a: "Something in the middle forgets a connection that is silent that long. A NAT gateway does: it warns neither side, and when the machine behind it sends on that connection again, it answers with a reset (RST). Either send traffic over the connection now and then, or turn on TCP keepalive with a time below 350 seconds. Linux sends the first keepalive only after 2 hours by default, so that default is too long here. [[vpc-nat-gateway-troubleshooting man-ipsysctl]]" },
-        { q: "Some calls take exactly 5 seconds longer at the start. What do you look at?", a: "The DNS settings. A Linux machine waits 5 seconds for an answer from one name server before it asks the next one in `/etc/resolv.conf`. So the first server in the list is probably down or blocked. Test it with `dig name @first-server`, and fix or remove it. If every server answers, look at a second cause: Linux asks for the IPv4 and the IPv6 address at the same time, and when a firewall or NAT device loses one of the two answers, the machine waits the same 5 seconds. The option `single-request-reopen` in `/etc/resolv.conf` works around that. [[man-resolvconf man-dig]]" }
+        { q: "Some calls take exactly 5 seconds longer at the start. What do you look at?", a: "The DNS settings. Linux waits 5 seconds for one name server before it asks the next in `/etc/resolv.conf`, so the first server on the list is probably down or blocked. Test it with `dig name @first-server`, then fix or remove it. If every server answers, there's a second cause: Linux asks for the IPv4 and the IPv6 address at once, and a firewall or NAT device loses one answer. The option `single-request-reopen` works around it. [[man-resolvconf man-dig]]" }
       ],
       q: "A customer says: \"The request always fails after the same time.\" Why does the exact number of seconds help you?",
       a: "Because a failure at the same second again and again is almost never a coincidence. It is a time limit that somebody has set. So I ask for the exact number, and I measure it myself with curl. Then I compare. About 60 seconds and a 504: the Application Load Balancer waited for the app. About 10 seconds and a 504: it could not even connect to the app. 29 seconds: that is API Gateway. 350 quiet seconds: a NAT gateway or a Network Load Balancer dropped a connection without traffic. 5 extra seconds at the start of a call: the first DNS server does not answer, and the machine asks the next one. The number only gives me the first suspect. I still prove it. I look for the same time in the log of that service. Then I decide which side is wrong. Often the limit is fine, and the app is too slow. To raise the limit would only hide the problem. I learned these numbers from the documentation. The habit behind them works everywhere: ask for the exact time before you guess.",
@@ -1033,7 +1033,7 @@
       title: "The interviewer plays the customer",
       terms: ["support-case", "connection-timed-out", "http-status-code", "root-cause", "mitigation"],
       what: "In some interviews you do not answer a question, you work a case: the interviewer plays a customer and gives you a fact only when you ask for it. It shows how you ask, how you sort the facts, and how you talk to a person who has a problem.",
-      why: "Two candidates report this format from similar jobs outside AWS: at Nutanix the interviewer posed as a client, and at Microsoft there was a practice call with a user. It tests how you ask, how you sort facts and how you talk to a person with a problem.",
+      why: "Two candidates report this format from similar jobs outside AWS: at Nutanix the interviewer posed as a client, and at Microsoft there was a practice call with a user.",
       deep: [
         "Turn the complaint into one thing that you can test: what exactly fails, since when, and for whom.",
         "Ask one question at a time, and ask for the fact that the interviewer holds back, such as the exact error.",
@@ -1115,7 +1115,7 @@
       title: "\"Tell me everything you know about load balancers\"",
       terms: ["load-balancer", "alb-listener", "target-group", "health-check", "alb", "network-load-balancer"],
       what: "Some interviewers ask a very wide question and listen to where you go. A fixed order keeps your answer short and complete: what it is, how it works, how it breaks, how you check it.",
-      why: "Amazon's own tips say that you may ask for more information when a question does not give you enough. [[man-loop]] A fixed order keeps the answer short and complete.",
+      why: "Amazon's own tips say that you may ask for more information when a question does not give you enough, so ask which part they want. [[man-loop]]",
       deep: [
         "Ask one question first: a short overview, or one part in depth?",
         "What it is: one sentence, such as \"a load balancer spreads requests over several servers\".",
@@ -1152,7 +1152,7 @@
       title: "They test your own examples",
       terms: ["security-group", "network-acl", "cidr", "port", "firewall"],
       what: "Follow-up questions often go into your own stories. A candidate who was hired in 2025 was asked for the exact command and for the name of a setting from their own example. [[man-cse2025]]",
-      why: "Follow-up questions often go into your own examples: a candidate who was hired in 2025 was asked for the exact command and the name of a setting from their own story. [[man-cse2025]]",
+      why: "If you can't name the command or the setting you used, the work may not sound like yours.",
       table: {
         head: ["Write down for each story", "Why"],
         rows: [

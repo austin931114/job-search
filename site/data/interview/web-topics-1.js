@@ -305,7 +305,7 @@
         { q: "What's the difference between the ID token and the access token?",
           a: "The ID token tells the app who signed in. The access token is for the API, and says what's allowed. [[j_oidc]]" },
         { q: "What is today's best practice for OAuth?",
-          a: "RFC 9700, from January 2025. Don't use the implicit grant, the old flow that put the token in the address bar. Never use the password grant, where the app asks for the user's password itself. Use PKCE in every public client, meaning an app that can't keep a secret, such as a phone or browser app, and it's recommended for server apps too. OAuth 2.1, which gathers these rules, is still an IETF draft (draft 18, December 11, 2026). [[rfc9700 oauth21]]" }
+          a: "RFC 9700, from January 2025. Don't use the implicit grant, the old flow that put the token in the address bar. Never use the password grant, where the app asks for the user's password itself. Use PKCE in every public client, an app that can't keep a secret, such as a phone or browser app. It's recommended for server apps too. OAuth 2.1, which gathers these rules, is still an IETF draft (December 2026). [[rfc9700 oauth21]]" }
       ] },
     { id: "web-cors", group: "web", imp: "more", title: "CORS, and why it fails",
       terms: ["origin-web", "cors", "preflight", "curl", "http-401"],
@@ -429,7 +429,7 @@
         { q: "You must change a field that old app versions still read. How?",
           a: "Add the new field and keep the old one. Watch how many calls still use it, and remove it when that number is zero. Or offer a second version, such as `/v2`." },
         { q: "What is the difference between an SDK and an API?",
-          a: "The API is the set of requests that a service accepts. An SDK is a library in your own language that builds those requests for you. On AWS it also signs each request, finds the credentials through a fixed chain of places, and retries some errors with growing waits. So when a call works in the SDK and fails with curl, the signature or the credentials are the first suspects. To see the raw request behind a failing command, run the AWS CLI again with `--debug`. [[sigv4 k_creds k_retry k_cli]]" }
+          a: "The API is the set of requests that a service accepts. An SDK is a library in your language that builds those requests. On AWS it also signs each one, finds the credentials, and retries some errors with growing waits. So when a call works in the SDK and fails with curl, suspect the signature or the credentials first. To see the raw request behind a failing command, run the AWS CLI again with `--debug`. [[sigv4 k_creds k_retry k_cli]]" }
       ] },
     { id: "web-styles", group: "web", imp: "less", title: "GraphQL and WebSocket next to REST",
       what: "REST gives each thing its own address and uses HTTP methods on it. GraphQL has one address where the app asks for exactly the fields it needs, and WebSocket keeps one connection open so both sides can send at any time. [[w_rest y_what w_ws]]",

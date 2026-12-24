@@ -123,7 +123,7 @@
         "**Execution log:** the step-by-step story of one call: sign-in, mapping, what was sent, what came back. REST and WebSocket APIs have it. HTTP APIs don't. [[a_logs a_wslogs a_types]]",
         "**The backend's log:** API Gateway and Lambda give the same call two different IDs. Search the function's log for the one that API Gateway records as `$context.integration.requestId`. Without it, match by the minute and the path. [[a_logvars]]",
         "**The two latency metrics:** Latency is the whole call. IntegrationLatency is the backend's part. If they're close, the backend is what's slow. [[a_metrics]]",
-        "**HTTP APIs tell you less.** On an HTTP API, a crash, a badly shaped reply and a missing permission can all show the same text, \"Internal Server Error\". So open the function's log for a 500 too. Log `$context.integrationErrorMessage` and read the reason there. HTTP APIs also stop waiting at 30 seconds, and that can't be raised. The docs don't clearly say which code the caller sees then. [[a_httplambda a_logvars a_httpq]] A 503 \"Service Unavailable\" from an HTTP API can mean that Lambda throttled the function. That comes from a public test in October 2026, not from AWS's guide. [[fl_http]]"
+        "**HTTP APIs tell you less.** On an HTTP API, a crash, a badly shaped reply and a missing permission can all show the same text, \"Internal Server Error\". So open the function's log for a 500 too. Log `$context.integrationErrorMessage` and read the reason there. HTTP APIs also stop waiting at 30 seconds, and that can't be raised. The docs don't clearly say which code the caller sees then. [[a_httplambda a_logvars a_httpq]] A 503 \"Service Unavailable\" from an HTTP API can mean that Lambda throttled the function. An AWS re:Post article says so, and a public test in October 2026 got the same answer. [[a_rpthrottle fl_http]]"
       ],
       next: [
         { q: "How do you tell whether API Gateway or the function chose the status code?",
@@ -134,7 +134,7 @@
           a: "Which limit was hit. Limits apply to the whole account in a Region, to a stage or a method, and on REST APIs to an API key through its usage plan, which can also set a quota, a total number of calls for a period. API Gateway checks a rate and a burst, so a burst of calls in one second can hit a limit while the average looks small. [[a_throttle a_plans]]" }
       ],
       q: "An API returns 500, and the function behind it has no log line. What does that tell you?",
-      a: "It tells me that the function probably never ran, so I'd stop reading its code. API Gateway answers 500 when Lambda refuses the call. I'd check two things. First, permission. The function's own policy has to allow this API and this route, and a policy that names only the GET route leaves POST without it. The get-policy command shows it. Second, throttles. If the function is at its concurrency limit, the call is refused before it starts, and the Throttles metric goes up. Then I'd check that I'm looking in the right place: the right Region, the right function, and a role that may write logs. Without that permission a function can run and leave nothing. Once I know which one it is, I'd fix it, repeat the same call, and look for the new log line.",
+      a: "It tells me that the function probably never ran, so I'd stop reading its code. On a REST API, API Gateway answers 500 when Lambda refuses the call. An HTTP API answers 503 when the function is throttled. I'd check two things. First, permission. The function's own policy has to allow this API and this route, and a policy that names only the GET route leaves POST without it. The get-policy command shows it. Second, throttles. If the function is at its concurrency limit, the call is refused before it starts, and the Throttles metric goes up. Then I'd check that I'm looking in the right place: the right Region, the right function, and a role that may write logs. Without that permission a function can run and leave nothing. Once I know which one it is, I'd fix it, repeat the same call, and look for the new log line.",
       basis: "know",
       short: "It tells me the function probably never ran, so I'd stop reading its code. On a REST API, API Gateway answers 500 when Lambda refuses the call. I'd check permission first: the function's policy must allow this API and this route. Then throttles: at the concurrency limit, the call is refused before it starts. I'd also check the Region, the function name and whether the role may write logs. Then I'd repeat the call.",
       points: [
@@ -231,7 +231,7 @@
       breaks: [
         "On a REST API, `body` is an object and not a string. API Gateway returns 502. [[l_apigw]]",
         "The code crashes or times out. Also a 502, with the message \"Internal server error\". [[l_apigw]]",
-        "API Gateway isn't allowed to call the function, or Lambda throttled it. That's a 500, and the function has no log line. [[l_apigw]]",
+        "API Gateway isn't allowed to call the function, or Lambda throttled it. On a REST API that's a 500, and the function has no log line. An HTTP API answers 503 when the function is throttled. [[l_apigw a_rpthrottle]]",
         "Without proxy integration, a function error comes back as 200 unless you map it. [[a_proxyerr]]",
         "**HTTP APIs hide the reason.** They accept plain JSON as a reply, and show many failures as \"Internal Server Error\". The access log has the reason in `$context.integrationErrorMessage`. [[a_payload a_httplambda]]"
       ],
@@ -247,7 +247,7 @@
         "An integration links a route to its backend",
         "A REST proxy reply needs statusCode and a string body",
         "Bad shape, crash or timeout gives 502",
-        "Missing permission or throttling gives 500 with no log",
+        "On a REST API, a missing permission or throttling gives 500 with no log",
         "HTTP APIs show the reason only in the access log"
       ],
       next: [
@@ -739,7 +739,7 @@
         "**The timeout covers the whole call.** It limits the Invoke phase, including any extensions. Since November 2026 it can be up to 30 minutes for a function that runs on demand. [[l_env l_30]]",
         "**At the limit, the call ends.** The log says `Task timed out`, or the REPORT line says `Status: timeout`, and Lambda resets that copy. [[l_env]]"
       ] },
-    { id: "lam-conc", group: "lambda", imp: "more", title: "Concurrency",
+    { id: "lam-conc", group: "lambda", imp: "more", title: "Lambda concurrency, and why calls get throttled",
       terms: ["lambda-concurrency", "throttling", "service-quota", "region"],
       what: "Concurrency is how many calls are running at the same moment. It equals calls per second times seconds per call, and by default an account gets 1,000 per Region, though a new one may start lower. [[l_conc l_limits]] Sources: [[l_reserved l_prov]]",
       why: "Throttling with unchanged traffic confuses customers, and the cause is often a slow downstream service. The formula lets you prove that with two graphs.",
@@ -775,7 +775,7 @@
         { q: "How fast can one function grow?", a: "By 1,000 more environments every 10 seconds, up to the account's limit. [[l_scale]]" },
         { q: "Why might you lower the limit on purpose?", a: "To protect a database behind it. A queue in front keeps the rest until it's their turn." }
       ] },
-    { id: "lam-perm", group: "lambda", imp: "more", title: "Two sides of permission",
+    { id: "lam-perm", group: "lambda", imp: "more", title: "Who may call a Lambda function, and what it may do",
       terms: ["lambda-execution-role", "resource-policy", "iam-role", "iam-policy", "api-gateway"],
       what: "The execution role says what your function may do, such as read a table. The resource-based policy says who may call your function, such as API Gateway or S3. [[l_role l_policy]]",
       why: "Many \"works in test, fails for real\" cases are permissions. Splitting them into these two sides tells you which policy to read first.",

@@ -110,7 +110,7 @@
         "Then the route tables on both sides, the security groups and the network ACLs."
       ],
       next: [
-        { q: "Two instances sit in two VPCs. Why peering or a transit gateway, and not an internet gateway or a NAT gateway?", a: "Because peering carries the traffic between their private IP addresses, as if the two VPCs were one network. Through an internet gateway, both instances would need public addresses, and the traffic would leave the VPCs. With peering, each side adds a route to the other VPC's range through the peering connection, and the security groups must allow the traffic. In the same Region, a rule can name the other VPC's security group. A peering connection doesn't share gateways either: an instance in VPC B can't use VPC A's internet gateway or NAT device. [[peer-what-is-vpc-peering peer-vpc-peering-basics]]" }
+        { q: "Two instances sit in two VPCs. Why peering or a transit gateway, and not an internet gateway or a NAT gateway?", a: "Peering carries the traffic between their private IP addresses, as if the two VPCs were one network. Through an internet gateway, both instances would need public addresses, and the traffic would leave the VPCs. Each side adds a route to the other VPC's range through the peering connection, and the security groups must allow the traffic. Peering doesn't share gateways either: an instance in VPC B can't use VPC A's internet gateway or NAT device. [[peer-what-is-vpc-peering peer-vpc-peering-basics]]" }
       ],
       deep: [
         "**1. Request and accept.** One VPC owner sends a request, and the other accepts it. A request nobody accepts ends after 7 days. The address ranges must not overlap. [[peer-vpc-peering-basics]]",

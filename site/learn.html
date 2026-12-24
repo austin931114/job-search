@@ -433,8 +433,8 @@ header.top { position: sticky; }
     var many = h.length > room, html = h.map(function (x) { return fold(x[1], x[2], x[3], x[0]); }).join('');
     return (many ? fold('More on this topic', '', html, 'all') : html) + (quiz ? link(M.quizHref([t.id], quiz), 'Quick quiz on this topic <span>' + plural(quiz, 'question') + '</span>', 'line') : '');
   }
-  // The item of a closed part that starts with these words, or else the one that has the most of them, when it has more than half.
-  // -1 for none: an item that repeats a question is not on the page.
+  // The item of a closed part that starts with these words, or else the one that has nearly all of them, and every number. -1 for
+  // none: an item that repeats a question is not on the page.
   function item(m, more, find) {
     var l = (m && m[more]) || [], f = plainWords(find), ws = uniq(M.stems(find)), at = -1, has;
     if (!f || !l.length) return -1;
@@ -442,7 +442,9 @@ header.top { position: sticky; }
     if (at >= 0) return at;
     has = l.map(function (x) { return M.stems(x.text); });
     at = M.bestOf(M.fit(ws, has));
-    return at >= 0 && ws.filter(function (w) { return has[at].indexOf(w) >= 0; }).length * 2 > ws.length ? at : -1;
+    has = has[at] || [];
+    has = ws.filter(function (w) { return has.indexOf(w) < 0; });
+    return has.length * 4 <= ws.length && !has.some(function (w) { return /\d/.test(w); }) ? at : -1;
   }
 
   // ------------------------------------------------------------ Read again, and a wrong address
