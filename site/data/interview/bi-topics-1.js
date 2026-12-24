@@ -131,7 +131,7 @@
       deep: [
         "**A small gap can hide big ones.** Two causes with opposite signs cancel. Compare by ID or by segment, not only the total. The worked scenario below has a $1 gap made of $6 and $5.",
         "**Time zones, with numbers.** US Eastern time is 5 hours behind UTC in winter and 4 in summer. In winter, a sale at 7:30 pm on the 31st is stored as 12:30 am on the 1st in UTC. In 2026 the clocks changed on November 1, because daylight saving time ends on the first Sunday of November. [[nist-dst]]",
-        "**History that was overwritten.** If a customer's region is overwritten (type 1), last year's report by region changes today. The old report was not wrong. Keep both and label them \"as reported\" and \"as restated\". See **Slowly changing dimensions, types 1, 2 and 3**.",
+        "**History that was overwritten.** If a customer's region is overwritten (type 1), last year's report by region changes today. The old report was not wrong. Keep both and label them \"as reported\" and \"as restated\". See **Keeping history when a value changes**.",
         "**Distinct counts do not add up.** Monthly active users across three months is not the sum of the months. Two reports can both be right and still not add.",
         "**Cash and earned revenue differ on purpose.** Under the accrual method, income counts when it is earned, whenever the cash arrives. [[irs-538]] See **SaaS and finance metrics**.",
         "**Set the tolerance first.** For example: \"stop when less than 0.1% is unexplained, and no single row over $500 is open\" (our advice). Agree on it before you know the answer."
@@ -295,7 +295,7 @@
         "**Comparing two facts.** Total each one to the same dimensions first, then join the results. Kimball calls this drilling across. [[kb-conformed]]",
         "**Late dimension changes** in a type 2 dimension mean adding a row and re-pointing the affected facts. [[kb-late]]"
       ] },
-    { id: "scd", group: "model", imp: "less", title: "Slowly changing dimensions, types 1, 2 and 3",
+    { id: "scd", group: "model", imp: "less", title: "Keeping history when a value changes",
       why: "The tag is for types 1 and 2. For type 3, the one-line definition is enough. Only 1 of 46 postings names slowly changing dimensions, [[j-coreweave]] and one more outside our count does. [[j-iem]] One published rubric grades point-in-time history. Candidates report it at Deliveroo [[c-deliveroo]] (candidate report only). It is quick to learn and it proves you understand history, so learn types 1 and 2 well (our advice).",
       what: "When a detail changes, decide whether the past should change too.",
       more: [
@@ -334,6 +334,8 @@
       ],
       q: "Explain slowly changing dimensions.",
       a: "A slowly changing dimension is a table of things, like drivers, whose details change now and then. The question is what to do with the old value. Type 1 overwrites it. That is simple, and right for fixing a typo, but it rewrites the past: last year's revenue moves to the new value. Type 2 keeps the old row, closes it with an end date, and adds a new row with a new key. Facts keep pointing at the version that was true at the time. Type 3 adds a column for the previous value, so you can compare old and new, usually only one step back. I choose per column. Corrections and contact details are usually type 1. Things people group history by, like plan or region, are usually type 2. Type 3 is rare.",
+      short: "A slowly changing dimension is a table of things, like drivers, whose details change now and then. Type 1 overwrites the old value: right for a typo, but it rewrites the past. Type 2 closes the old row with an end date and adds a new row with a new key, so facts keep the version that was true. Type 3, which is rare, keeps the previous value in an extra column.",
+      points: ["**What it is.** A table of things, like drivers, whose details change now and then.", "**Type 1.** Overwrite the old value: right for corrections, but last year's revenue moves to the new value.", "**Type 2.** Close the old row and add one with a new key, so facts keep the version that was true.", "**Type 3.** Keep the previous value in an extra column. It is rare.", "**Choose per column.** Corrections are usually type 1; things people group history by, like plan or region, are usually type 2."],
       basis: "know",
       s: "kb-type1 kb-type2 kb-type3 ms-dims",
       deep: [

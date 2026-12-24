@@ -7,7 +7,8 @@
 //   patterns    with no frame, or a frame over 75 words
 //   questions   quiz questions whose right answer is over 40 words or whose explanation is over 75 words
 //   subjects    that a plan has to split (more than set.learnMost minutes), that have no quiz, that hide More important parts
-//               under "More, if there is time" (a plan never shows those), or that have nothing for a plan to teach
+//               under "More, if there is time" (a plan never shows those; repeats folded on purpose are in REPEATS below), or
+//               that have nothing for a plan to teach
 // Each line says how early the part comes: "1h" when some 1-hour plan teaches it, else the number of 2-day plans that do.
 // Run from the repository root: node tools/plan-gaps.js            prints the counts
 //                               node tools/plan-gaps.js --md FILE  also writes the whole list as Markdown
@@ -27,6 +28,11 @@ function load() {
   return W;
 }
 const LONG = 75, LONG_OPTION = 40;
+// More important topics and patterns folded on purpose: each repeats what the subject already shows in its read list, from
+// another guide. Everything else that is More important belongs in read, or in a subject of its own.
+const REPEATS = ('bi#code web#code-python network#stories support#y-stories devops#ai se#unfamiliar bi#p-numbers design#agents design#guardrails bi#quality ' +
+  'bi#case aieng#r-explain devops#ticket linux#textlogs support#u-angry bi#p-models web#api-codes design#llmwork se#loopse se#ask network#req ' +
+  'support#r-role network#deeper network#review web#web-cache').split(' ');
 function words(s) {
   return String(s || '').replace(/<[^>]+>/g, ' ').replace(/\[\[[^\]]*\]\]/g, ' ').replace(/&[a-z]+;/g, ' ').split(/\s+/).filter((w) => /[A-Za-z0-9]/.test(w)).length;
 }
@@ -82,7 +88,7 @@ function gaps(W) {
     const ps = SP.parts(id);
     if (ps.length > 1) out.split.push({ subject: id, parts: ps.length, minutes: SP.pieces(id, 'all').reduce((a, p) => a + p.learn, 0) });
     if (!M.split(k.q).length) out.noquiz.push({ subject: id });
-    const hid = M.split(s.deeper).map((r) => find(W, r)).filter((f) => f && (f.kind === 'pattern' || f.imp === 'more'));
+    const hid = M.split(s.deeper).filter((r) => REPEATS.indexOf(r) < 0).map((r) => find(W, r)).filter((f) => f && (f.kind === 'pattern' || f.imp === 'more'));
     if (hid.length) out.hidden.push({ subject: id, refs: hid.map((f) => f.at) });
   });
   left.forEach((id) => { if (!taught.has(id)) out.never.push({ subject: id }); });

@@ -172,8 +172,10 @@ function compute(data) {
     out[s.id] = { more: Math.ceil(more / WORDS_A_MINUTE), less: Math.ceil(less / WORDS_A_MINUTE), cases: split(s.cases).length, q: o.q.join(' '), ex: o.ex.join(' '), term: o.term.join(' '), files: Array.from(need).filter(Boolean).sort((a, b) => place[a] - place[b]).map(short).join(' ') };
     // What a short plan (plan.js) teaches of the subject: its More important read items in order, as t (a topic) with the number
     // of its follow-up questions, p (a question pattern) with the number of its More important questions, or s (a section).
-    const plan = split(s.read).map((r) => find(W, r)).filter((f) => f && (f.kind !== 'topic' || f.imp === 'more')).map((f) =>
-      f.kind === 'section' ? 's' : f.kind === 'pattern' ? 'p' + f.x.qs.filter((q) => q.imp === 'more').length : 't' + (f.x.next || []).length);
+    // A subject with only Less important topics gets into a plan when an employer's card names it. The page then shows them all, so
+    // each counts as a topic, without follow-ups (t0).
+    const items = split(s.read).map((r) => find(W, r)).filter(Boolean), most = items.filter((f) => f.kind !== 'topic' || f.imp === 'more');
+    const plan = most.length ? most.map((f) => f.kind === 'section' ? 's' : f.kind === 'pattern' ? 'p' + f.x.qs.filter((q) => q.imp === 'more').length : 't' + (f.x.next || []).length) : items.map(() => 't0');
     if (plan.length) out[s.id].plan = plan.join(' ');
     Object.keys(drill).forEach((role) => { (out[s.id].drill = out[s.id].drill || {})[role] = drill[role].map((w) => Math.ceil(w / WORDS_A_MINUTE)); });
   });
