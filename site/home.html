@@ -162,6 +162,8 @@ details.fold > summary { margin: 0; padding: 0; text-indent: 0; }
 })();
 </script>
 <script>
+// The way back from a question can show this page as it was left. Then its ticks are old, so it loads again.
+window.addEventListener('pageshow', function (e) { if (e.persisted) location.reload(); });
 // The page itself: drawing it, and what a tap does.
 Ask.ready(function () {
   'use strict';

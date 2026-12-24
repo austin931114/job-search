@@ -428,6 +428,8 @@ details.fold > .fold { margin-bottom: 0; }
 })();
 </script>
 <script>
+// The way back from a question can show this page as it was left. Then its ticks are old, so it loads again.
+window.addEventListener('pageshow', function (e) { if (e.persisted) location.reload(); });
 // The page: which plan it shows, and what a tap does.
 Ask.ready(function () {
   'use strict';

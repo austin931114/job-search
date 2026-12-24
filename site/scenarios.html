@@ -22,7 +22,9 @@
   #pos .from-role { margin-left: 0.4rem; }
   #exhibit:empty { display: none; }
   #run button { min-height: 2.75rem; }
+  #run summary { padding-top: 0.7rem; padding-bottom: 0.7rem; }
   #run .jopt .pick { margin: 0.6rem 0 0; }
+  #run .pick button { padding: 0.4rem 0.8rem; font-size: 0.92rem; }
   #run .pick button.on-most { background: var(--good-soft); border-color: var(--good); color: var(--good); }
   #run .pick button.on-least { background: var(--bad-soft); border-color: var(--bad); color: var(--bad); }
   /* The last screen */
@@ -212,9 +214,8 @@ Prep.ready(function (R) {
   // What the address names, as a choice for run(). null: it names nothing.
   function named() {
     if (ids.length) return { what: 'ids', ids: ids, title: ids.length === 1 ? byId[ids[0]].title : 'These tasks' };
-    if (params.get('ids')) return { gone: true };
     if (subj.length) return { what: 'topics', topics: subj, title: X.names(subj, 3) };
-    if (params.get('subjects')) return { gone: true };
+    if (params.get('ids') || params.get('subjects')) return { gone: true };
     if (topic && !byKind(types, topic).length && A.topic(topic)) return { what: 'topics', topics: [A.topic(topic).id], title: X.short(A.topic(topic).id) };
     if (types.length || topic) return { what: 'kind', types: types, topic: topic, title: [topic && P.topicInfo(topic).name, X.uniq(types.map(label)).join(', ')].filter(Boolean).join(': ') };
     return here ? { what: 'plan' } : null;
@@ -348,6 +349,7 @@ Prep.ready(function (R) {
     $('submit').classList.add('hidden'); $('next').classList.remove('hidden');
     $('next').textContent = idx + 1 < queue.length ? 'Next' : 'See results';
   }
+  function whyOf(o) { return String(o.why || '').replace(/^(best|correct|right|yes)[.,:!]\s+/i, ''); }
   function missing(list) { return list.length ? 'Missing: ' + list.slice(0, 2).map(function (x) { return String(x).replace(/[.:]\s*$/, ''); }).join('; ') + '.' : ''; }
   function srcLink() {
     return cur.src ? '<p class="small">Source: <a href="' + P.esc(cur.src) + '" target="_blank" rel="noopener">' + P.esc(P.sourceLabel(cur.src)) + ' ↗</a></p>' : '';
@@ -401,7 +403,7 @@ Prep.ready(function (R) {
   }
   function submitJudge() {
     var got = (view.most === cur.best ? 1 : 0) + (view.least === cur.worst ? 1 : 0);
-    finish(got, 2, cur.options[cur.best].why); drawJudge();
+    finish(got, 2, whyOf(cur.options[cur.best])); drawJudge();
     $('fb').innerHTML = '<div class="feedback ' + (got === 2 ? 'good' : got === 1 ? 'note' : 'bad') + '"><b>' + got + ' of 2 points.</b> Read the reason under each answer.</div>' + srcLink();
   }
 
@@ -431,7 +433,7 @@ Prep.ready(function (R) {
   }
   function submitMc() {
     var ok = view.sel === cur.a;
-    finish(ok ? 1 : 0, 1, cur.e || cur.options[cur.a].why); drawMc();
+    finish(ok ? 1 : 0, 1, cur.e || whyOf(cur.options[cur.a])); drawMc();
     $('fb').innerHTML = '<div class="feedback ' + (ok ? 'good' : 'bad') + '"><b>' + (ok ? 'Correct.' : 'Not the best answer.') + '</b> ' +
       (cur.e ? P.fmt(cur.e) : 'The reasons are under each option.') + '</div>' + workBox(cur.workLabel || 'Worked answer') + srcLink();
   }
@@ -706,7 +708,7 @@ Prep.ready(function (R) {
   function submitCase() {
     if (view.vals.every(function (v) { return String(v).trim() === ''; })) { alert('Enter at least one answer first.'); return; }
     var got = cur.steps.filter(function (st, i) { return stepOk(st, view.vals[i]); }).length;
-    finish(got, cur.steps.length, (cur.steps.filter(function (st, i) { return !stepOk(st, view.vals[i]); })[0] || {}).how); drawCase();
+    finish(got, cur.steps.length, cur.steps.map(function (st, i) { return stepOk(st, view.vals[i]) ? '' : 'Step ' + (i + 1) + ': ' + st.how; }).filter(Boolean)[0]); drawCase();
     var h = '<div class="feedback ' + band(got, cur.steps.length, 1) + '"><b>' + got + ' of ' + cur.steps.length + ' steps right.</b> The working is under each step.</div>';
     h += '<h3>Model answer, as you would say it</h3><pre class="work">' + P.esc(cur.model) + '</pre>';
     h += rubricHtml();
@@ -769,6 +771,7 @@ Prep.ready(function (R) {
   }
   // The same choice again. After a list of tasks: others of the same topics.
   function same(topics) {
+    if (choice.what === 'plan') return { what: 'plan', title: 'My plan' };
     if (choice.what === 'topics') return { what: 'topics', topics: choice.topics, title: X.names(choice.topics, 2) };
     if (choice.what === 'kind') return { what: 'kind', types: choice.types, topic: choice.topic, title: choice.title };
     if (choice.what === 'options') return { what: 'options', types: choice.types, title: 'The same kinds' };
@@ -789,7 +792,7 @@ Prep.ready(function (R) {
   P.answers(function (log) {
     var items = saved().items;
     Object.keys(items).forEach(function (id) { DONE[id] = items[id]; });
-    (log || []).forEach(function (e) { if (e && e.kind === 'scen' && byId[e.id] && e.max) DONE[e.id] = { got: e.got, max: e.max, at: String(e.at || '').slice(0, 10) }; });
+    (log || []).forEach(function (e) { if (e && e.kind === 'scen' && byId[e.id] && e.max) DONE[e.id] = { got: e.got, max: e.max, at: e.at }; });
     A.useLog(log);
     if (here) SP.startClock(here);
     P.fetchFiles(mine ? SP.cardFiles(mine) : [], function () {

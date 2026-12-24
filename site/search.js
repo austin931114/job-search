@@ -141,8 +141,11 @@
     while (i < raw.length) {
       var best = null;
       (I.same[st[i]] || []).forEach(function (g) { if (g.way.length <= raw.length - i && (!best || g.way.length > best.way.length) && g.way.every(function (w, j) { return w === st[i + j]; })) best = g; });
-      if (!best && (STOP[raw[i]] || raw[i].length < 2)) { i++; continue; }
-      var len = best ? best.way.length : 1, ways = [[]];
+      // Two words that the texts write as one, such as "front end", and one that they write as two, such as "datacenter".
+      var one = !best && i + 1 < raw.length && raw[i] + raw[i + 1], two = best || one ? null : parts(raw[i]);
+      if (one && (one.length < 5 || STOP[one] || !I.post[stem(one)])) one = '';
+      if (!best && !one && (STOP[raw[i]] || raw[i].length < 2)) { i++; continue; }
+      var len = best ? best.way.length : one ? 2 : 1, ways = [[]];
       for (var j = 0; j < len; j++) if (!STOP[raw[i + j]]) ways[0].push(match(raw[i + j], open && i + j === raw.length - 1));
       if (!ways[0].length) ways = [];
       if (best) (I.same[st[i]] || []).concat(best).forEach(function (g) {
@@ -152,10 +155,21 @@
           if (w !== g.way && l.length) ways.push(l.map(function (x) { var o = {}; o[x] = 0.85; return o; }));
         });
       });
+      if (one || two) ways.push((two || [stem(one)]).map(function (x) { var o = {}; o[x] = 0.95; return o; }));
       slots.push({ ways: ways, soft: len === 1 && !!SOFT[raw[i]] });
       i += len;
     }
     return slots;
+  }
+  // The two words of one that hardly any text holds as it is.
+  function parts(w) {
+    var I = index(), had = I.post[stem(w)], best = null, few = 0;
+    if (w.length < 7 || (had && had.d.length > 4)) return null;
+    for (var i = 3; i < w.length - 2; i++) {
+      var a = w.slice(0, i), b = w.slice(i), p = I.post[stem(a)], q = I.post[stem(b)], n = p && q && !STOP[a] && !STOP[b] ? Math.min(p.d.length, q.d.length) : 0;
+      if (n > few) { few = n; best = [stem(a), stem(b)]; }
+    }
+    return few > 4 ? best : null;
   }
 
   // ------------------------------------------------------------ the search
@@ -234,7 +248,7 @@
       // most 4 of them, so that the questions stay in sight), then questions that hold the words themselves.
       var q = k[0] === 'questions', topic = k[0] === 'topics' && first.named;
       var rank = first.is > 1 && k[0] !== 'words' ? 4 : topic ? 3.5 : first.is && k[0] === 'jobs' ? 3.2 : q && first.f > 0.75 ? 3 : first.is ? 2.5 : Math.min(first.f, 1.4) * (q ? 1.5 : 1.3);
-      out.groups.push({ kind: k[0], name: k[1], one: k[2], many: k[3], total: keep.length, order: order, rank: rank, cover: first.cover, list: keep.slice(0, o.full === k[0] ? 200 : topic && !o.kinds ? Math.min(max, 4) : max).map(function (r) { return result(r.x, S.seen); }) });
+      out.groups.push({ kind: k[0], name: k[1], one: k[2], many: k[3], total: keep.length, order: order, rank: rank, cover: first.cover, list: keep.slice(0, o.full === k[0] ? 200 : topic && !o.kinds ? Math.min(max, 4) : max).map(function (r) { return result(r.x, meant[r.x.at] ? told(r.x) : S.seen); }) });
     });
     // A group that fits much worse than the best one, and does not hold all the words, says nothing.
     var top = Math.max.apply(null, out.groups.map(function (g) { return g.rank; }));
@@ -270,16 +284,18 @@
   }
   // Nothing fits: the 3 topics whose names share the most letter triples with the text.
   function nearest(raw) {
-    function parts(s) { var o = {}; s = ' ' + s + ' '; for (var i = 0; i < s.length - 2; i++) o[s.substr(i, 3)] = true; return o; }
-    var a = parts(raw.join(' ')), n = Object.keys(a).length;
+    function triples(s) { var o = {}; s = ' ' + s + ' '; for (var i = 0; i < s.length - 2; i++) o[s.substr(i, 3)] = true; return o; }
+    var a = triples(raw.join(' ')), n = Object.keys(a).length;
     return index().docs.filter(function (x) { return x.kind === 'topics'; }).map(function (x, i) {
-      var b = parts(words(x.t.name + ' ' + x.t.typed.join(' ')).join(' ')), m = 0, k;
+      var b = triples(words(x.t.name + ' ' + x.t.typed.join(' ')).join(' ')), m = 0, k;
       for (k in a) if (b[k]) m++;
       return { x: x, i: i, f: m / Math.sqrt(n * (Object.keys(b).length + 20)) };
     }).sort(function (p, q) { return q.f - p.f || p.i - q.i; }).slice(0, 3).map(function (r) { return result(r.x); });
   }
 
   // ------------------------------------------------------------ one result
+  // The words of all that people type for a question.
+  function told(x) { var o = {}; stems(x.typed.join(' ')).forEach(function (w) { o[w] = true; }); return o; }
   // The other wording that holds more of the found words than the question itself, or ''.
   function wording(x, seen) {
     function holds(text) { var had = {}; return stems(text).filter(function (w) { return seen[w] && !SOFT[w] && !had[w] && (had[w] = true); }).length; }

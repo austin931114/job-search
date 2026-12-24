@@ -141,7 +141,13 @@
     P.update(function (s) { (s.quizHistory = s.quizHistory || []).push({ when: P.today(), mode: x.mode, right: x.right, total: x.total, topics: x.topics, role: P.role }); });
   }
   var MONTHS = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
-  function day(when) { var t = String(when || '').slice(0, 10), d = t.split('-'); return t === P.today().slice(0, 10) ? 'Today' : d.length === 3 ? MONTHS[Number(d[1]) - 1] + ' ' + Number(d[2]) : t; }
+  // when: "2026-12-23 22:29" of this browser, or a time of the answer log, which is in UTC.
+  function day(when) {
+    var t = String(when || ''), x = /T/.test(t) ? new Date(t) : null, d;
+    t = x && !isNaN(x) ? [x.getFullYear(), ('0' + (x.getMonth() + 1)).slice(-2), ('0' + x.getDate()).slice(-2)].join('-') : t.slice(0, 10);
+    d = t.split('-');
+    return t === P.today().slice(0, 10) ? 'Today' : d.length === 3 ? MONTHS[Number(d[1]) - 1] + ' ' + Number(d[2]) : t;
+  }
   function sessionName(x) { return x.mode === 'mock' ? 'Mock interview' : x.mode === 'tasks' ? 'Tasks' : 'Quick quiz'; }
   function sessionTopics(x) {
     if (x.topics) return names(x.topics, 3);
@@ -223,7 +229,7 @@
   var CSS = '.lab{display:block;margin:0 0 .45rem;font-weight:600}' +
     '.pick.hits{margin:.6rem 0 0}.pick.hits:empty,.pick.hits[hidden],.none:empty{display:none}' +
     '.pick button:disabled{opacity:.5}details.fold>summary{padding-left:0;text-indent:0}.nextup h2+.btn{margin-top:.6rem}' +
-    '.two{display:grid;grid-template-columns:1fr 1fr;margin-bottom:0}.two li+li{border-top:0}.two li:nth-child(n+3){border-top:1px solid var(--hair)}.two li:nth-child(odd){border-right:1px solid var(--hair)}.rows2.two li>a{min-height:54px}.two+details.fold{border-top:0}' +
+    '.two{display:grid;grid-template-columns:1fr 1fr;margin-bottom:0}.two li{margin:0;max-width:none}.two li+li{border-top:0}.two li:nth-child(n+3){border-top:1px solid var(--hair)}.two li:nth-child(odd){border-right:1px solid var(--hair)}.rows2.two li>a{min-height:54px}.two+details.fold{border-top:0}' +
     '@media(max-width:40rem){.two{grid-template-columns:1fr}.two li+li{border-top:1px solid var(--hair)}.two li:nth-child(odd){border-right:0}}' +
     '.rows2 li>button{display:flex;align-items:center;gap:.9rem;width:100%;min-height:60px;margin:0;padding:.65rem 1.1rem;border:0;border-radius:0;box-shadow:none;background:none;color:var(--text);font:inherit;text-align:left;cursor:pointer}' +
     '.rows2 li>button:hover{background:var(--hover)}.rows2 li>button:active{transform:none}.rows2 li>div{padding:.65rem 1.1rem}' +
