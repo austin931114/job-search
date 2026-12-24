@@ -80,7 +80,7 @@
         rows: [
           ["Real estate tax share", "Real estate tax / General Fund revenue", "Fairfax: 64.6%, FY2027 [[gov_ffx]]"],
           ["Data center tax share", "Data center taxes / General Fund revenue. Name the base", "Loudoun, FY2027 adopted: $879.1 million of $3.22 billion (27.3%) from computer equipment tax alone; about $1.3 billion (40%) with data centers' real property tax [[gov_ldn27]]"],
-          ["Backlog and funded backlog", "Signed work not yet delivered. Funded: the customer has committed money to it", "Leidos: $49.6 billion, $11.1 billion funded, November 3, 2026 [[gov_leidos]]"],
+          ["Backlog and funded backlog", "Work won but not yet done, with options and some expected orders. Funded: the customer has committed money to it", "Leidos: $49.6 billion, $11.1 billion funded, November 3, 2026 [[gov_leidos]]"],
           ["Book-to-bill", "Net bookings / revenue in the same period. Above 1.0, backlog grows", "Leidos, Q3 2026: $5.5 billion / $4.63 billion = 1.2 [[gov_leidos]]"],
           ["Revenue by contract type", "Revenue from one contract type / all revenue. Under fixed price the contractor carries any overrun", "Leidos, nine months to October 2, 2026: 45% cost-reimbursement or incentive fee, 40% firm fixed price, 14% time and materials [[gov_leidos10q]]"]
         ]

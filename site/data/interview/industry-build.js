@@ -222,7 +222,7 @@
           ["2026-02-20", "The Supreme Court held that IEEPA, the International Emergency Economic Powers Act, does not let the President impose tariffs [[build_scotus]]", "The metal tariffs rest on Section 232, a different law."],
           ["2026-09-03", "AGC, the Associated General Contractors of America: 81% of firms with electrician openings struggle to fill them, the most of any craft [[build_agc_work]]", "Crews, not only equipment, can set the critical path."],
           ["2026-11-17", "Deloitte, citing Reuters: some critical equipment takes about 150 weeks to procure, and owners buy transformers and other longest-lead items directly [[build_deloitte]]", "Owner-furnished gear needs its own activities and need dates."],
-          ["2026-12-01", "Census Bureau: data center construction at a $105.186 billion annual rate in October, up 93.9% in a year; all US construction down 1.1% [[build_census build_census_all]]", "Say \"data centers\", not \"construction\"."],
+          ["2026-12-01", "Census Bureau: data center construction at a $105.186 billion annual rate in October, up 93.9% in a year; all US construction about flat (1.1% lower, within the margin of error) [[build_census build_census_all]]", "Say \"data centers\", not \"construction\"."],
           ["2026-12-15", "AGC reports inputs to new nonresidential construction up 11.5% in a year [[build_agc_prices]]; steel mill products 38.9% and copper and brass 18.7%, as BLS data also show [[build_bls_ppi build_bls_ppi_cu]]; ABC, Associated Builders and Contractors, reports 9.4% [[build_abc_prices]]", "The two groups' overall measures differ, so quote a named material and say whose number it is."],
           ["2026-12-15", "ABC: backlog of 8.6 months in November; 11.2 at firms with data center work, 8.1 at the rest [[build_abc_backlog build_bdc]]", "Data center builders are booked further ahead."]
         ]
@@ -232,7 +232,7 @@
         "**Lead times, reported by CRE Finance Council and not checked, since it names no source:** transformers 70 to 100 weeks, switchgear 52 to 70, generators 40 to 52 [[build_crefc]]. Wood Mackenzie put power transformers at about 120 weeks on average in 2024, against about 50 in 2021 [[build_woodmac]], and at 128 weeks in the second quarter of 2025, with generator step-up transformers, which connect power plants to the grid, at 143 [[build_woodmac25]]. How to plan around them is in the subject \"Data center construction and commissioning\"."
       ],
       breaks: [
-        "Saying \"construction is booming\". All US construction was down 1.1% in a year; the growth is in data centers [[build_census_all]].",
+        "Saying \"construction is booming\". All US construction was about flat in a year; the growth is in data centers [[build_census_all]].",
         "Saying the Supreme Court ended the metal tariffs. Its ruling was about IEEPA, and Section 232 is a different law [[build_scotus]].",
         "Quoting a lead time from 2024, or a tariff rate from memory, as today's. Say the date and the source of each number."
       ],
