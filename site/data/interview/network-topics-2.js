@@ -184,7 +184,7 @@
       title: "Site-to-Site VPN",
       terms: ["ipsec-vpn", "virtual-private-gateway", "customer-gateway", "transit-gateway", "bgp"],
       what: "AWS Site-to-Site VPN connects an office or a data center to AWS through two encrypted tunnels over the internet. On the AWS side it ends at a **virtual private gateway** (for one VPC) or at a transit gateway (for many).",
-      why: "Connections between an office and AWS are a large share of network cases, and they start with the same questions: which device, which tunnel is up, and which side has the fault. VPN and IPsec came up in 3 of the 20 interview reports collected for this guide.",
+      why: "Cases about the connection between an office and AWS start with the same questions: which device, which tunnel is up, and which side has the fault. VPN and IPsec came up in 3 of the 20 interview reports collected for this guide.",
       breaks: [
         "The tunnel is down: wrong key, different settings, a closed firewall or no traffic for a while.",
         "The tunnel is up, but a route is missing on one side.",
@@ -303,7 +303,7 @@
       imp: "less",
       title: "How a VPN tunnel comes up (IKE and IPsec)",
       what: "IPsec is the standard that encrypts packets between two networks, and IKE is the talk before it, in which both devices agree on keys and settings. It has two phases: phase 1 builds a safe channel between the devices, and phase 2 agrees on what to encrypt and how.",
-      why: "\"The tunnel won't come up\" is one of the most common VPN cases, and the tunnel log names the phase that failed. Knowing the phases turns a vague complaint into a short list of settings to compare.",
+      why: "\"The tunnel won't come up\" is a typical VPN case, and the tunnel log shows the state of each phase. Knowing the phases turns a vague complaint into a short list of settings to compare.",
       table: {
         head: ["Step", "What happens"],
         rows: [
@@ -350,7 +350,7 @@
       imp: "less",
       title: "BGP",
       what: "BGP (Border Gateway Protocol) is how routers tell each other which address ranges they can reach. With a VPN or Direct Connect, it keeps the routes on both sides up to date without manual work.",
-      why: "Every Direct Connect line and most production VPNs run BGP, so its state comes up in many cases between offices and AWS. BGP is named in 2 of the 24 AWS support postings counted for this guide.",
+      why: "Direct Connect always uses BGP, and a VPN can use it too, so its state matters in cases between offices and AWS. BGP is named in 2 of the 24 AWS support postings counted for this guide.",
       more: [
         "**Static or dynamic?** A static route is written by hand and stays until somebody changes it. A dynamic route is learned from another router. Between networks, BGP does this. Inside one company, many routers use a protocol called OSPF."
       ],
@@ -365,8 +365,8 @@
         "`aws ec2 describe-vpn-connections --query \"VpnConnections[].VgwTelemetry[].[OutsideIpAddress,Status,AcceptedRouteCount]\"`"
       ],
       next: [
-        { q: "Both tunnels announce the same range. Which one does AWS use?", a: "AWS picks one tunnel as its main way out. With BGP, the shorter AS path wins (the list of networks a route passed through), then the lower MED (a number that ranks entry points). AWS recommends a device that accepts replies on either tunnel instead of forcing one. [[vpn-vpn-route-priority]]" },
-        { q: "Can a more specific route take traffic away from a BGP route?", a: "Yes, routers use the most specific matching route, called longest prefix match, so a /24 beats a /16 for its addresses. One exception: in a VPC, the local route always wins, even over a more specific propagated route. [[vpn-vpn-route-priority]]" },
+        { q: "Both tunnels announce the same range. Which one does AWS use?", a: "On a virtual private gateway, AWS picks one tunnel as its main way out; a transit gateway can use several with ECMP (equal cost multipath). With BGP, the shorter AS path wins (the list of networks a route passed through), then the lower MED (a number that ranks entry points). AWS recommends a device that accepts replies on either tunnel instead of forcing one. [[vpn-vpn-route-priority]]" },
+        { q: "Can a more specific route take traffic away from a BGP route?", a: "Yes, routers use the most specific matching route, called longest prefix match, so a /24 beats a /16 for its addresses. One exception: in a VPC, the local route wins over a route propagated from the VPN, even a more specific one. [[vpn-vpn-route-priority]]" },
         { q: "The session drops right after the office adds networks. Why?", a: "The office probably announces more than 100 ranges to the virtual private gateway, and the session drops above that. The fix is to announce fewer, bigger ranges. [[vpn-vpn-limits]]" }
       ],
       q: "What does BGP do for a VPN, and when would you use fixed routes instead?",
@@ -389,7 +389,7 @@
       title: "The tunnel is up, but no traffic flows",
       terms: ["ipsec-vpn", "route-table", "bgp", "vpn-traffic-selector", "asymmetric-routing", "vpc-flow-logs"],
       what: "With fixed routes, \"up\" only means that the two devices agreed on keys, and with BGP it also means that BGP works. Traffic still needs a route on each side, open firewalls and matching address ranges.",
-      why: "This is the most common VPN complaint after a tunnel that won't come up. Splitting the problem by direction with two metrics shows the customer, in minutes, which side has the fault.",
+      why: "After a tunnel that won't come up, this is the other typical VPN complaint. Splitting the problem by direction with two metrics shows the customer, in minutes, which side has the fault.",
       table: {
         head: ["Step", "What happens"],
         rows: [
@@ -463,7 +463,7 @@
       ],
       next: [
         { q: "Why does PrivateLink work when the ranges overlap?", a: "Because the consumer only talks to an address in its own range, the endpoint's network interface. The two VPCs are never routed to each other. [[wp-building-scalable-secure-multi-vpc-network-infrastructure-aws-privatelink]]" },
-        { q: "The office range overlaps the VPC range. What happens to traffic for those addresses?", a: "It stays in the VPC: the VPC's local route always wins, even over a more specific route propagated from the VPN. So office machines in that range can't be reached. [[vpn-vpn-route-priority]]" },
+        { q: "The office range overlaps the VPC range. What happens to traffic for those addresses?", a: "It stays in the VPC: the VPC's local route wins over a route propagated from the VPN, even a more specific one. So office machines in that range can't be reached. [[vpn-vpn-route-priority]]" },
         { q: "Can a transit gateway route between two VPCs with the same range?", a: "Not on its own: the routes of a newly attached VPC that overlaps aren't propagated. Its 1:1 NAT gives each network a second range so they can talk. [[tgw-tgw-vpc-attachments tgw-tgw-nat]]" }
       ],
       q: "Two companies merge. Both VPCs use 10.0.0.0/16. One app must call one service on the other side. What do you suggest?",
@@ -485,7 +485,7 @@
       imp: "less",
       title: "Route 53 routing policies",
       what: "Route 53 is the DNS service of AWS. A routing policy decides which answer it gives when one name has several records.",
-      why: "Customers use DNS policies for rollouts, failover and apps in several Regions, and many \"DNS is wrong\" cases are really caching or a missing default record. Knowing what each policy decides by explains why two users got different answers.",
+      why: "Customers use DNS policies for rollouts, failover and apps in several Regions, and some \"DNS is wrong\" cases are really caching or a missing default record. Knowing what each policy decides by explains why two users got different answers.",
       table: {
         head: ["Policy", "It decides by", "Good for"],
         rows: [
@@ -566,7 +566,7 @@
       imp: "less",
       title: "Private hosted zones",
       what: "A private hosted zone holds DNS records that only the VPCs you link to it can see. It lets you use names such as db.internal.example.com for private addresses.",
-      why: "The same name inside and outside is a common setup, and it causes the confusing case where a name works on laptops but not on servers. A zone that isn't linked to the VPC, or a VPC with its DNS settings off, causes most of the rest.",
+      why: "The same name inside and outside is a common setup, and it causes the confusing case where a name works on laptops but not on servers. A zone that isn't linked to the VPC, or a VPC with its DNS settings off, is another common cause.",
       breaks: [
         "The zone is not linked to this VPC.",
         "DNS support or DNS hostnames is off in the VPC.",
@@ -642,7 +642,7 @@
       title: "ALB, NLB and GWLB",
       terms: ["load-balancer", "alb", "network-load-balancer", "gateway-load-balancer", "cross-zone", "privatelink"],
       what: "Elastic Load Balancing has three main types. The Application Load Balancer (ALB) reads web requests at layer 7, the Network Load Balancer (NLB) forwards connections at layer 4, and the Gateway Load Balancer (GWLB) sends traffic through firewall machines at layer 3.",
-      why: "Almost every web app case passes through a load balancer, so the first question is which type it is. The type decides which errors, logs and settings matter.",
+      why: "Many web apps on AWS sit behind a load balancer, so the first question in a case is which type it is. The type decides which errors, logs and settings matter.",
       table: {
         head: ["", "ALB", "NLB", "GWLB"],
         rows: [
@@ -683,7 +683,7 @@
       title: "Target groups and health checks",
       terms: ["target-group", "health-check", "health-check-reason-code", "loopback-address", "security-group", "published-port"],
       what: "A target group is the list of servers, containers or functions that a load balancer sends requests to. The load balancer tests each one with a **health check**, and it sends traffic only to the healthy ones.",
-      why: "\"Targets are unhealthy\" is one of the most frequent load balancer cases, often right after a deployment. The reason code splits it into a network problem or an app problem in one step.",
+      why: "\"Targets are unhealthy\" is a typical load balancer case, often right after a deployment. The reason code splits it into a network problem or an app problem in one step.",
       breaks: [
         "`Target.Timeout`: no answer in time. Security group, port or a slow app.",
         "`Target.ResponseCodeMismatch`: an answer with another code than expected. Wrong path, a login page or an error.",
@@ -698,10 +698,10 @@
       next: [
         { q: "What happens to requests when you remove a target?", a: "The target goes to draining: the load balancer sends it no new requests and waits for the open ones, 300 seconds by default. If the app quits before they finish, those clients get 5xx errors. [[alb-edit-target-group-attributes alb-target-group-register-targets]]" },
         { q: "The health check passes, but users still get errors. How?", a: "The check tests one path only, `/` by default, so it can pass while other pages fail. A health page that tests what the app really needs catches more. [[alb-target-group-health-checks]]" },
-        { q: "The port is open, but the app fails the health check. What could it be?", a: "The health check sends the target's private IP address as the Host header. An app that answers only for its domain name returns an error, so it needs a default site that answers any name. [[alb-load-balancer-troubleshooting]]" }
+        { q: "The port is open, but the app fails the health check. What could it be?", a: "The health check sends the target's private IP address as the Host header, plus the port if it isn't the default one. An app that answers only for its domain name returns an error, so it needs a default site that answers any name. [[alb-load-balancer-troubleshooting]]" }
       ],
       deep: [
-        "**1. Register.** Targets join by instance ID, IP address or Lambda function. A new target stays `initial` until it passes its first health check. [[alb-target-group-register-targets alb-target-group-health-checks]]",
+        "**1. Register.** Targets join by instance ID, IP address or Lambda function. A new target is `initial` during its first health checks, and it must pass one before it gets traffic. [[alb-target-group-register-targets alb-target-group-health-checks]]",
         "**2. Check.** For instances and IP targets, every 30 seconds by default, each load balancer node sends a GET to the health path on the traffic port. No answer within 5 seconds counts as a failure. [[alb-target-group-health-checks]]",
         "**3. Decide.** By default, 2 failures in a row make a target unhealthy, and 5 successes in a row make it healthy again. Only codes on the success list count, 200 by default. [[alb-target-group-health-checks]]",
         "**4. Route.** Each node sends requests only to healthy targets in the enabled zones. If every target is unhealthy, it fails open and uses all of them. [[alb-target-group-health-checks]]"
@@ -726,7 +726,7 @@
       title: "502, 503 and 504 from an ALB",
       terms: ["http-502", "http-503", "http-504", "alb-idle-timeout", "target-group", "upstream"],
       what: "These three codes usually mean that the load balancer itself wrote the error page, because something behind it went wrong. The app can send them too, so first check who wrote it, and then read the number.",
-      why: "5xx errors from a load balancer are among the most common web cases, and customers often blame the load balancer. The two metrics, one for the ALB's errors and one for the app's, settle that at once.",
+      why: "5xx errors are typical web cases, and the load balancer is easy to blame because it delivers the error. The two metrics, one for the ALB's errors and one for the app's, settle that at once.",
       breaks: [
         "**502**: the target refused the connection, closed it too early, sent a broken answer, or the TLS handshake failed.",
         "**503**: the target group has no registered targets, or none in use. Targets that are registered but all unhealthy do not give a 503: the ALB fails open and sends requests to all of them anyway. [[alb-target-group-health-checks]]",
@@ -781,7 +781,7 @@
         "`openssl s_client -connect origin.example.com:443 -servername www.example.com`"
       ],
       next: [
-        { q: "What decides whether two requests share one saved copy?", a: "The cache key: by default, the distribution's domain name and the URL path. You can add query strings, headers or cookies, but each value you add means more copies and fewer cache hits. [[cf-understanding-the-cache-key]]" },
+        { q: "What decides whether two requests share one saved copy?", a: "The cache key: by default, the distribution's domain name and the URL path. You can add query strings, headers or cookies, but each value you add can mean more copies and fewer cache hits. [[cf-understanding-the-cache-key]]" },
         { q: "Why prefer versioned file names over invalidations?", a: "An invalidation can't reach copies in the user's browser or an office proxy, but a new file name can. Versioning is also cheaper, and rolling back is simple. [[cf-invalidation]]" },
         { q: "Users get a 502 from CloudFront. Where do you look first?", a: "At the connection from CloudFront to the origin, often TLS: an expired certificate, or one for another name. Test with `openssl s_client` against the origin, with the right server name." }
       ],
@@ -811,7 +811,7 @@
       imp: "skip",
       title: "Global Accelerator",
       what: "AWS Global Accelerator gives you two fixed IP addresses that work worldwide, and it takes users into the AWS network at the nearest point. From there the traffic runs to your load balancer or instance over the AWS network instead of the public internet.",
-      why: "Customers with users around the world ask which edge service fits, and the wrong choice shows up as old content or slow failover. It is rarely the center of a case, which is why it's tagged Can skip.",
+      why: "Customers with users around the world ask which edge service fits, so know what each one does. It is rarely the center of a case, which is why it's tagged Can skip.",
       breaks: ["The endpoint behind it is unhealthy.", "Somebody expects saved copies. It does not cache anything, because it is not a CDN."],
       checks: ["`aws globalaccelerator describe-endpoint-group --endpoint-group-arn <arn> --region us-west-2`. This service always needs that Region."],
       next: [
@@ -844,7 +844,7 @@
       title: "API Gateway and its network",
       terms: ["api-gateway", "vpc-endpoint", "endpoint-private-dns", "alias-record", "cname", "hosted-zone"],
       what: "API Gateway is the front door for APIs in AWS: it takes the HTTP request, checks it, and passes it on to Lambda or to another server. An API can be public, or it can be **private**, and then only a VPC with an interface endpoint can reach it.",
-      why: "API calls that fail from inside a VPC are a common web and mobile case, and the cause is often a network change, not the API. The answer codes in the table point to the layer quickly.",
+      why: "API calls that fail from inside a VPC are a typical web and mobile case, and the cause can be a network change, not the API. The answer codes in the table point to the layer quickly.",
       table: {
         head: ["Answer", "What it often means"],
         rows: [

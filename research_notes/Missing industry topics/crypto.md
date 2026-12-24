@@ -24,7 +24,8 @@ Tags follow the owner's rule as corrected on 2026-12-23: where the evidence on r
 
 - Sections: `gi-cr-basics`, `gi-cr-onchain`, `gi-cr-custody`, `gi-cr-assets`, `gi-cr-staking` (subject `ind-crypto`); `gi-mk-book`, `gi-mk-data`, `gi-mk-symbols` (subject `ind-market`).
 - Questions: `gi-cr-01` to `gi-cr-06`, `gi-mk-01` to `gi-mk-06`.
-- Terms: 30 for crypto (custody, staking, onchain data) and 15 for market data. No new card repeats a site card; `see` links to `order-book`, `market-by-order`, `symbology`, `soc-2-report` and `ip-allowlist`.
+- Terms: 29 for crypto (custody, staking, onchain data) and 15 for market data. No new card repeats a site card; `see` links to `order-book`, `market-by-order`, `symbology`, `soc-2-report` and `ip-allowlist`. The draft's own `soc-1-report` card was dropped on 2026-12-23, because the site gained a card with that id the same day (gaps-health-risk); the subject `ind-crypto` now points to that card.
+- Study modes format (2026-12-23): every section has `ask` (the interview question its short answer answers), a short answer of at most 75 words, 3 to 5 key points of one sentence each, at most 5 follow-ups (the rest in "Deep dive: more follow-up questions"), traps of at most 40 words, and 3 self-test questions in `check`; `when` is gone. Details cut from the short parts moved into the deep dive: the address format, Keccak-256 and a DEX definition (basics and onchain), the custody rule's citation, the 2025 staff conditions and the NYDFS omnibus rule (custody), "sends and receives" as Coinbase's words (asset changes), the 5 GB line, charges on a dropped stream, negative spread prices and millisecond venue clocks (market data), CME month codes and continuous ranks (symbols).
 
 ## Facts and sources
 
@@ -46,7 +47,7 @@ Tags follow the owner's rule as corrected on 2026-12-23: where the evidence on r
 - Commission interpretation of 2026-03-17 with the CFTC (press release 2026-30). https://www.sec.gov/newsroom/press-releases/2026-30-sec-clarifies-application-federal-securities-laws-crypto-assets
 - Crypto@SEC list of actions, updated 2026-12-18 (liquid staking statement 2025-08-05; custody proposal 2026-10-01). https://www.sec.gov/featured-topics/crypto-task-force/cryptosec
 - Coinbase 10-K for 2025: customers keep ownership; staked assets cannot be sold or moved while staked; slashing losses Coinbase may bear. https://www.sec.gov/Archives/edgar/data/1679788/000167978826000015/coin-20251231.htm
-- Prime unbonding periods (ATOM and TIA 21 days, KSM 7, ETH about 9 to 10 days for a full unstake): Coinbase Help Center, read only as search summaries. https://help.coinbase.com/en/prime/staking/unbonding
+- Prime unbonding: staked assets earn no rewards while bonding or unbonding, and the periods vary by asset and are set by each protocol (https://help.coinbase.com/en/prime/staking/unbonding); ATOM's unbonding period is 21 days (https://help.coinbase.com/en/prime/staking/atom). Both read in a browser on 2026-12-23. The TIA, KSM and ETH figures that earlier search summaries gave were never confirmed and are left out.
 
 ### Custody
 
@@ -57,7 +58,12 @@ Tags follow the owner's rule as corrected on 2026-12-23: where the evidence on r
 - NYDFS custody guidance of 2025-09-30: segregation, omnibus wallets with only customer assets, no use for the custodian's own purposes. https://www.dfs.ny.gov/industry-guidance/industry-letters/il20250930-updated-guidance-custodial-structures
 - Coinbase 10-K for 2025: hot and cold wallets; generally no more than 2% of custody assets in hot wallets; several human approvers to decrypt a key; a distributed release team for cold wallets; New York limited purpose trust company.
 - Prime withdrawals: consensus approval by default; address book entries need consensus. https://docs.cdp.coinbase.com/prime/concepts/transactions/withdrawals
-- Vault against Prime Custody, sweeps, omnibus wallet without staking, SOC 1 and SOC 2 Type II, up to 24 hours for Vault withdrawals, queued withdrawals in order, the onchain wallet's split key: Coinbase Help Center, read only as search summaries (pages under https://help.coinbase.com/en/prime/).
+- Coinbase Help Center pages, each read in a browser on 2026-12-23 (this session's own reads were refused with HTTP 403):
+  - Prime Custody introduction: Coinbase Custody Trust Company is a New York-chartered trust company regulated by NYDFS; Vault needs a sweep before trading, while Prime Custody trades directly; the omnibus wallet (legally segregated, operationally commingled) does not stake, so clients stake through a segregated Vault wallet in the same portfolio; withdrawal speeds comparable to Prime Trading. It names no SOC report. https://help.coinbase.com/en/prime/prime-custody/introduction
+  - Cold storage transaction FAQs: withdrawals are processed in batches; processing usually takes two to three hours from the batch start, and delays can happen; contact the account representative if it runs past four hours; the client's team must reach consensus first, and a pre-withdrawal video call may be required and reviewed; a request that misses a batch's cut-off goes into the next batch. https://help.coinbase.com/en/prime/trading-and-funding/cold-storage-transaction-faqs
+  - Queued Vault withdrawals: first in, first out for each Vault wallet; an initiated transaction at the front that is neither approved nor canceled blocks the later ones; one security video call can cover every queued transaction. https://help.coinbase.com/en/prime/trading-and-funding/queueing-multiple-prime-vault-withdrawals
+  - Onchain Wallet security: keys are born split 2 of 2 between Coinbase and mobile devices that end users control, and are never exposed or assembled during generation or signing. https://help.coinbase.com/en/prime/onchain-wallet/how-to-secure-your-onchain-wallet
+- Corrected on 2026-12-23: the earlier "Vault withdrawals may take up to 24 hours" is on none of these pages, so every text now gives the batch timing instead (custody, asset changes, staking, question `gi-cr-01`, the terms `cold-storage` and `unbonding-period`). The earlier "the Help Center lists SOC 1 Type II and SOC 2 Type II" is dropped too: the 10-K excerpts read for this draft did not cover SOC reports, and the site's own card `soc-1-report` (gaps-health-risk) already cites Coinbase's Prime custody page (https://www.coinbase.com/prime/custody) for those audits, so the texts keep only the general SOC 1 against SOC 2 teaching.
 - AICPA on SOC 1: https://www.aicpa-cima.com/topic/audit-assurance/audit-and-assurance-greater-than-soc-1
 - Threshold signing: NIST project page, updated 2026-12-22. https://csrc.nist.gov/projects/threshold-cryptography
 - Cold, standby and hot tiers: BitGo developer docs (undated). https://developers.bitgo.com/docs/custody-starter-architecture-overview
@@ -83,21 +89,22 @@ Tags follow the owner's rule as corrected on 2026-12-23: where the evidence on r
 - Order types: SEC investor bulletin "Trading Basics" (Pub. No. 141), https://www.sec.gov/files/investor/alerts/trading101basics.pdf ; FINRA, https://www.finra.org/investors/investing/investment-products/stocks/order-types
 - Matching: Coinbase Exchange matching engine (price-time priority, trades at the resting price), https://docs.cdp.coinbase.com/exchange/concepts/matching-engine ; CME client wiki on FIFO and pro rata (updated 2025-02-11), https://cmegroupclientsite.atlassian.net/wiki/spaces/EPICSANDBOX/pages/457218479/Supported+Matching+Algorithms
 - Databento docs: schemas, https://databento.com/docs/schemas-and-data-formats ; MBO, https://databento.com/docs/schemas-and-data-formats/mbo ; common fields (timestamps, prices, flags, trade and fill records do not change the book), https://databento.com/docs/standards-and-conventions/common-fields-enums-types ; timestamping guide, https://databento.com/docs/architecture/timestamping-guide ; live API, https://databento.com/docs/api-reference-live ; errors and rate limits, https://databento.com/docs/api-historical/basics/errors ; dataset condition, https://databento.com/docs/api-reference-historical/metadata/metadata-get-dataset-condition ; symbology, https://databento.com/docs/standards-and-conventions/symbology ; FAQs on MBP-1 against TBBO and BBO, streaming against batch, pricing, and instruments and products, https://databento.com/docs/faqs ; GLBX.MDP3, https://databento.com/docs/datasets/glbx-mdp3 ; futures introduction, https://databento.com/docs/examples/futures/futures-introduction
-- ESZ6 expired 2026-12-18 and ESH7 is next: Databento's ES catalog page, read only as a search summary (https://databento.com/catalog/cme/GLBX.MDP3/futures/ES). 2026-12-18 is the third Friday of December 2026, which fits.
+- Post only: the order rests on the book and is charged maker fees if filled; if any part would execute at once, the whole order is rejected. Coinbase Help Center, read in a browser on 2026-12-23. https://help.coinbase.com/en/coinbase/trading-and-funding/advanced-trade/order-types
+- ESZ6 stopped trading on 2026-12-18: CME's E-mini S&P 500 contract specs say trading terminates at 9:30 a.m. ET on the third Friday of the contract month, and 2026-12-18 is the third Friday of December 2026. The page timed out for this session on 2026-12-23; the rule was checked in a browser the same day. https://www.cmegroup.com/markets/equities/sp/e-mini-sandp500.contractSpecs.html. Databento's ES catalog page, seen only as a search summary, is no longer cited.
 - CFTC glossary (futures, front month, open interest, options): https://www.cftc.gov/LearnAndProtect/AdvisoriesAndArticles/CFTCGlossary/index.htm
 
 ## What could not be confirmed, and doubts
 
-- help.coinbase.com and coinbase.com refused direct reads (HTTP 403), and the Wayback Machine could not be used, so every Prime Help Center fact is from search summaries, dated as of 2026-12-23. The 10-K, the developer docs and the status page were read in full.
+- help.coinbase.com and coinbase.com refused direct reads (HTTP 403), and the Wayback Machine could not be used, so the Prime Help Center facts first came from search summaries. The cited pages were then read in a browser on 2026-12-23: that removed the 24 hours and the SOC claim and confirmed the rest. The developer docs and the status page were read directly; the 10-K was read in three excerpts, for the topics cited.
 - The pattern of MBO records after a fill differs by venue: Databento's docs say fills come with cancels, its order tracking example shows modifies after fills, and one user report says one venue sends a modify to size 0. The texts say "cancel or modify" and tell the reader to check the dataset's notes.
 - dex.trades: only the columns its overview page shows are named (blockchain, project, block_month, block_time, token symbols, amount_usd).
 - The SEC custody proposal's text was not read; the texts say only that it is still a proposal (Crypto@SEC, 2026-12-18).
-- CME's own education pages timed out twice and were not retried.
+- CME's own pages timed out: the education pages twice, and the contract specs page once more on 2026-12-23.
 
 ## Left out, and why
 
 - Data delivery by warehouse share, DBN, hex dumps, gdb, perf, eBPF and community work: other writers' topics, per the prompt.
-- Control audits in general: another writer's topic. The term card `soc-1-report` may overlap with that writer's cards.
+- Control audits in general: another writer's topic. SOC 1 gets one follow-up and one trap here; the term card is the site's own `soc-1-report`.
 - Databento's business, prices, rivals and US equities market structure: in the primer "Employer market: Databento".
 - Travel Rule, OFAC screening, Form 1099-DA, liquid staking, restaking, MEV, bridges, layer 2 chains and DeFi lending: no open posting names them.
 - Databento client library code: not checked this session, so the examples use request fields and tables.
