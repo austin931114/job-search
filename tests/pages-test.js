@@ -118,6 +118,21 @@ function visible(html) {
     check('the same for the sections of the study guide', secs.length > 100 && !shown.length, shown.length + ' of ' + secs.length + ': ' + shown.slice(0, 5).map((s) => s.id).join(' '));
   }
 
+  // ---------------------------------------------------------------- an older section in html that also has parts for its quick review
+  {
+    const old = { id: 'old', title: 'Old', topics: ['none'], html: '<div class="card"><h3>Whole text <span class="tier tier-more">More</span></h3><p>The long text</p></div>', check: [{ q: 'Check question?', a: 'Check answer' }],
+      blocks: [{ part: 'short', ask: 'What is it?', p: 'The short answer', tier: 'more' }, { part: 'points', ul: ['Point'] }, { part: 'followups', ul: ['**Then what?** The follow-up answer'] }, { part: 'trap', trap: 'The trap' }] };
+    const body = (mode, plan) => W.Sections.body(old, 'none', false, mode, plan), seen = visible(body('quick', false)), order = (html, list) => list.map((x) => html.indexOf(x)).every((n, i, a) => n >= 0 && (!i || n > a[i - 1]));
+    check('its quick review asks first and shows the trap, but no answer and not the long text', /What is it\?/.test(seen) && /The trap/.test(seen) && !/The short answer|The follow-up answer|The long text/.test(seen), seen.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').slice(0, 200));
+    check('the long text is there, closed under Deep dive', order(body('quick', false), ['What is it?', 'Then what?', 'The trap', '<details class="model more"><summary>Deep dive', 'The long text', 'Check question?']));
+    check('in a plan the follow-ups stay closed too', !/Then what\?/.test(visible(body('quick', true))));
+    check('its deep dive teaches first, then tests', order(body('deep', false), ['The long text', 'The trap', 'Now test yourself', 'What is it?', 'Then what?', 'Check question?']) && !/The short answer/.test(visible(body('deep', false))));
+    const own = Object.assign({}, old, { html: old.html + '<div class="card recall"><h3>Its own questions</h3></div>' });
+    check('a text that ends with its own questions gets no second set in a deep dive', !/Check question/.test(W.Sections.body(own, 'none', false, 'deep', false)) && /Check question/.test(W.Sections.body(own, 'none', false, 'quick', false)));
+    check('the study guide page shows it whole, without the quick review', body(null, false) === old.html);
+    check('its tag comes from the headings of its text', W.Sections.impOf(old) === '' && W.Sections.impOf(Object.assign({}, old, { html: old.html.replace('tier-more', 'tier-less') })) === 'less');
+  }
+
   // ---------------------------------------------------------------- "Only More important"
   {
     const h = (tiers) => ({ blocks: tiers.map((t) => ({ h: 'Part', tier: t || undefined, p: 'Text' })) });
@@ -209,6 +224,10 @@ function visible(html) {
     let ids = null;
     try { ids = vm.runInContext('Gloss.found("A queue holds messages.", "")', g, { timeout: 2000 }); } catch (e) { /* an endless loop ends here */ }
     check('a term with an empty spelling does not freeze the page', !!ids && ids.join() === 'queue', ids && ids.join());
+    const { marks } = require('../site/gloss.js'), card = (term, match, more) => Object.assign({ term, match }, more);
+    check('a card marks its own name when only capitals, a hyphen or a plural s differ', marks(card('OpenTelemetry', ['opentelemetry', 'otel']), 'We use OpenTelemetry.') && marks(card('On call', ['on-call']), 'I was on call.') && marks(card('Published port', ['published ports']), 'a published port'));
+    check('an ordinary word that the card left out stays plain', !marks(card('Process', ['hung process']), 'The process is slow.') && marks(card('Process', ['hung process']), 'A hung process.'));
+    check('a cased card keeps its capital letter', marks(card('Glue', ['Glue'], { cased: true }), 'AWS Glue') && !marks(card('Glue', ['Glue'], { cased: true }), 'some glue code'));
   }
 
   console.log('\n' + pass + ' passed, ' + fail + ' failed');
