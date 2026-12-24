@@ -902,7 +902,11 @@ h1 + .field { margin: 1rem 0 1.5rem; }
         fold('More detail', '', details(e, l, sure));
     }
     put(h);
-    $('emp').onchange = function () { go(this.value ? 'employer=' + this.value : 'view=employer', true); if (!this.value) P.update(function (s) { var y = s.beh = s.beh || {}; (y.emp = y.emp || {})[ROLE] = ''; }); };
+    $('emp').onchange = function () {
+      var id = this.value;
+      if (!id) P.update(function (s) { var y = s.beh = s.beh || {}; (y.emp = y.emp || {})[ROLE] = ''; });
+      go(id ? 'employer=' + id : 'view=employer', true);
+    };
   }
   function links(l, name) { return [].concat(l || []).filter(Boolean).map(function (u, i) { return '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc((!i && name) || P.sourceLabel(u)) + '</a>'; }).join(', '); }
   function details(e, l, sure) {
