@@ -220,7 +220,6 @@ window.INTERVIEW = window.INTERVIEW || {};
       c_oaids: { g: CAND, t: "OpenAI deployment lead, Singapore, no offer (June 2026)", u: "https://www.aced.io/experiences/openai-deployment-strategist-interview-2fbc82" },
       fastprep: { g: CAND, t: "FastPrep: collected reports on Databricks FDE interviews (2026)", u: "https://www.fastprep.io/experience/databricks-forward-deployed-engineer-interviews-7-experiences-2iy56qg6in" },
       amir: { g: CAND, t: "An AWS technical account manager on a loop that they passed (February 2025)", u:"https://newsletter.bigtechcareers.com/p/the-aws-loop-interview-experience" },
-      oscar: { g: CAND, t: "From software engineer to Datadog sales engineer (2022)", u: "https://oscarg.ws/posts/transitioning-from-software-to-sales-engineering.md" },
       hn_se: { g: CAND, t: "A working sales engineer on the job and its interviews (Hacker News, February 2026)", u: "https://news.ycombinator.com/item?id=46922007" },
       hn_move: { g: CAND, t: "From engineering manager to solutions engineer (Hacker News, April 2023)", u: "https://news.ycombinator.com/item?id=35589405" },
       hn_vmware: { g: CAND, t: "VMware solutions architect, no offer (Hacker News, June 2023)", u: "https://news.ycombinator.com/item?id=36164477" },

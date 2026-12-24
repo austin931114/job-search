@@ -1,5 +1,5 @@
 // Applied AI engineer interview guide, part 3c: LLM system design, and the LLM basics asked in screens.
-// Row ids such as AI-016 are the rows of research_notes/Data AI interview question bank/ai-llm.md.
+// The evidence behind each "why" is by row in research_notes/Data AI interview question bank/ (ai-llm.md, and coverage-ai-llm.md for which topic answers which row).
 // Model names, prices and API rules were read on the providers' pages on 2026-12-23. The code examples were
 // run the same day with python3 -I, on the made-up data shown.
 (function () {
@@ -9,7 +9,7 @@
     {
       id: "d-stream", group: "design", imp: "more",
       title: "A streaming chatbot that switches models at a rate limit",
-      why: "Asked as a 45-minute design round at Distyl (stream the answers, and switch to another model when the token rate limit is hit), and as a large-scale streaming feature at OpenAI (AI-016, AI-059) [[distyl_sr]] [[openai_app]]. BJAK's finance agent posting asks for fallback flows [[depth]]. Only 2 rows in our count, but it tests rate limits, retries and streaming in one question, and our coverage check found no design for it on this site [[cov]]. Designing a model playground, credited to OpenAI in a prep guide (AI-096), reuses the same streaming path [[aced_ai]].",
+      why: "It tests rate limits, retries and streaming in one question. Distyl gave it as a 45-minute design round [[distyl_sr]], and OpenAI asked for a large streaming feature [[openai_app]].",
       what: "Streaming sends the answer to the user piece by piece as the model writes it. A fallback switches to a second model when the first one is rate limited or overloaded. The hard part is when to switch: before the first token it is easy, in the middle it is not.",
       terms: ["tpm-quota", "token-bucket", "retry-after", "exponential-backoff", "model-routing"],
       see: "design#t-ratelimits design#t-retries",
@@ -54,7 +54,7 @@
     {
       id: "d-lb", group: "design", imp: "less",
       title: "Streamed answers behind a proxy and a load balancer",
-      why: "A follow-up inside the two streaming design rows, Distyl's chatbot and OpenAI's streaming feature (AI-016, AI-059) [[distyl_sr]] [[openai_app]]. Tagged Less important for that reason, but the failure is common in practice: the stream works on a laptop and breaks behind the company's proxy.",
+      why: "A follow-up inside the two streaming designs, at Distyl and OpenAI [[distyl_sr openai_app]]. The failure is common in practice: the stream works on a laptop and breaks behind the company's proxy.",
       what: "A streamed answer is one long HTTP response that sends small pieces for many seconds. Proxies and load balancers built for short responses can hold the pieces back, or close a connection that looks idle.",
       terms: ["alb-idle-timeout", "latency-and-throughput"],
       table: { head: ["Layer", "What breaks", "Fix"], rows: [
@@ -92,7 +92,7 @@
     {
       id: "d-store", group: "design", imp: "more",
       title: "Saving chat messages, and compacting a long context",
-      why: "Asked as live coding at Sierra (write compaction logic for a chatbot's history) and inside the Distyl streaming design (when to save the messages) (AI-011, AI-016) [[sierra_ai]] [[distyl_sr]]. Only 2 rows in our count, but tagged More important because the compaction task is a coding round you can practice.",
+      why: "Sierra asked for it as live coding: shorten a chatbot's history [[sierra_ai]]. Distyl asked when to save the messages [[distyl_sr]]. Only 2 questions in our count, but you can practice this coding round.",
       what: "Save each message when it happens, not at the end of the chat. Compaction replaces the older turns with a short summary when the history gets long, and keeps the latest turns word for word.",
       terms: ["context-window", "llm-token"],
       table: { head: ["When", "Save what", "Why"], rows: [
@@ -137,7 +137,7 @@
     {
       id: "d-live", group: "design", imp: "more",
       title: "Make a streaming endpoint, cancel on disconnect, and track job states",
-      why: "Elicit's own hiring post describes a 60-minute coding round in which the interviewer plays product manager and the candidate changes a small web app. Its example topics: add metadata to an endpoint, turn a synchronous REST endpoint into a streaming one, cancel async work when the user closes the tab, and choose a data structure for pending, active and completed work (AI-114) [[elicit]]. Only 1 row in our count, but tagged More important: the employer published it, the same post says its technical rounds check async programming and defensive coding most, and the same parts sit under every streaming chat feature.",
+      why: "Elicit's hiring post describes a 60-minute round where you change a small web app: make an endpoint stream, cancel work when the user closes the tab, and pick a structure for pending, active and done work [[elicit]]. The same parts sit under every streaming chat feature.",
       what: "Four small changes, each testing one skill: an API change that keeps old clients working, a streamed response, stopping work that nobody waits for any more, and a job record with explicit states and allowed moves.",
       terms: ["long-running-operation", "latency-and-throughput"],
       see: "design#t-apidesign",
@@ -183,7 +183,7 @@
     {
       id: "d-docs", group: "design", imp: "less",
       title: "Document Q and A at scale, with large uploads",
-      why: "Asked as a file uploader for large multimodal uploads (credited to xAI), a pipeline for mixed document types (credited to Databricks), an asynchronous generation service at OpenAI, and the RAG design tagged Harvey (AI-101, AI-097, AI-060, AI-084) [[aced_ai]] [[openai_app]] [[ph_harvey]]. Tagged Less important: 4 rows, each with a different twist.",
+      why: "4 questions in our count, each with a different twist: large uploads, mixed document types, an asynchronous service at OpenAI, and a RAG design [[aced_ai openai_app ph_harvey]].",
       what: "Large uploads go straight to object storage, are processed in the background as a job, and report their progress. Questions can start on the parts already processed.",
       terms: ["long-running-operation", "message-batches"],
       see: "design#t-batch",
@@ -223,7 +223,7 @@
     {
       id: "d-cost", group: "design", imp: "more",
       title: "Cost and latency: time to first token, caching, batching, a smaller model, and checks under load",
-      why: "Asked at Infosys (cut token latency and keep hallucination checks working under high concurrency) and Handshake (explain a latency against accuracy model choice), in a claims agent at a token budget credited to Scale AI, and in batching tasks in PromptLayer's guide for interviewers and credited to Anthropic (AI-065, AI-008, AI-091, AI-115, AI-089, AI-090) [[infosys_rag]] [[handshake]] [[aced_ai]] [[promptlayer]]. 14 rows in our count, and Lendistry's posting names model-tier routing, caching and token budgeting [[bank]] [[depth]].",
+      why: "In 14 questions of our count [[bank]]. Infosys asked how to cut token latency under high load [[infosys_rag]], and Handshake how you trade latency against accuracy when you pick a model [[handshake]]. Lendistry's posting names model routing, caching and token budgets [[depth]].",
       what: "Cost is tokens times price. Latency is mostly the time to the first token plus the time to write the rest. Measure both for every request, at p50 and p95, then pull the levers that help most.",
       terms: ["prompt-caching", "model-routing", "message-batches", "latency-and-throughput", "tpm-quota"],
       see: "design#t-modelcost design#t-cache",
@@ -265,7 +265,7 @@
     {
       id: "d-monitor", group: "design", imp: "more",
       title: "Monitoring an AI feature in production",
-      why: "Asked at Sierra (which production metrics and dashboards for the agent you built) and EPAM (evaluation and observability in production AI systems) (AI-010, AI-080) [[sierra_ml]] [[epam]]. Lendistry's posting names cost and latency monitoring, and Kin's names agent health dashboards [[depth]]. Only 2 rows in our count, but tagged More important because it is the usual last question of a design round.",
+      why: "It is the usual last question of a design round. Sierra asked which metrics and dashboards you had for your agent [[sierra_ml]], and EPAM about evaluation and observability in production [[epam]]. Two postings ask for monitoring or health dashboards [[depth]].",
       what: "Watch four kinds of numbers: health (errors, latency, rate limits), quality (task success, hand-offs, a judge's score on samples), cost (tokens and cost per task) and safety. Keep a trace of every request, so a bad answer can be replayed.",
       terms: ["agent-tracing", "trace", "continuous-evaluation", "guardrail-metric", "structured-log"],
       see: "design#t-production",
@@ -303,7 +303,7 @@
     {
       id: "d-recsys", group: "design", imp: "less",
       title: "A recommendation system that uses AI: candidates, ranking, and how to test it",
-      why: "Asked once, at Point72, as an AI system design round: design a scalable recommendation system that uses AI. The candidate wrote afterwards that they should have covered how to evaluate it and the scaling trade-offs (AI-032) [[point72]]. Tagged Less important: 1 row in our count. If it comes up, those two parts are the ones to cover.",
+      why: "One question in our count, a design round at Point72. The candidate wrote afterwards that they should have covered how to evaluate it and the trade-offs at scale [[point72]]. So cover those two parts.",
       what: "Large recommenders work in stages. Candidate generation cuts a huge catalog to a few hundred items, a scoring model ranks those, and re-ranking applies rules such as variety and freshness [[g_recs]]. AI comes in through embeddings of users and items, the ranking model, and sometimes an LLM that cleans up item text or explains a pick.",
       terms: ["embedding", "hnsw", "recall-at-k", "ab-test", "data-leakage"],
       see: "design#t-mlsystem",
@@ -351,7 +351,7 @@
     {
       id: "b-tokens", group: "basics", imp: "more",
       title: "Tokens and context windows",
-      why: "Tokens come up in cost and latency questions (Infosys, and a claims agent at a token budget) and in the Sierra compaction task (AI-065, AI-091, AI-011) [[infosys_rag]] [[aced_ai]] [[sierra_ai]], and in the LLM fundamentals part of our bank [[bank]]. A screen question to answer in two sentences.",
+      why: "A screen question to answer in two sentences. Tokens also come up in questions on cost and latency, and in Sierra's task on shortening a history [[infosys_rag aced_ai sierra_ai]].",
       what: "A token is a piece of text that the model reads and writes, often part of a word. The context window is the most tokens one request can hold: the instructions, the messages, any documents and tool results, and the answer.",
       terms: ["llm-token", "context-window"],
       table: { head: ["Fact", "On 2026-12-23"], rows: [
@@ -388,7 +388,7 @@
     {
       id: "b-sampling", group: "basics", imp: "more",
       title: "Temperature, top-p, top-k, greedy and beam search",
-      why: "Asked at Tridiagonal (how temperature changes the output), as greedy and beam decoding in a question tagged Cresta, and as making output more creative, credited to Google and Apple (AI-073, AI-087, AI-108). A Turing report on top-k and top-p is undated and left out of our count (AI-074) [[tridiagonal]] [[ph_llm]] [[aced_pm]]. Tagged More important as a common screen question, with a twist: current Claude models no longer let you change these settings [[c_sampling]].",
+      why: "A common screen question. Tridiagonal asked how temperature changes the output [[tridiagonal]], and others ask about greedy and beam search [[ph_llm]]. There is a twist: current Claude models no longer let you change these settings [[c_sampling]].",
       what: "At each step the model gives a probability to every possible next token. Greedy decoding takes the most likely one. Sampling picks at random by those probabilities. Temperature sharpens or flattens them, and top-p or top-k cut off the unlikely tail first.",
       terms: ["temperature", "top-p"],
       table: { head: ["Setting", "What it does", "Use it for"], rows: [
@@ -431,7 +431,7 @@
     {
       id: "b-embed", group: "basics", imp: "more",
       title: "Embeddings and vector search",
-      why: "Asked as a Ramp notebook task (embed receipts and transactions and match them), at Cisco (an inverted index against a vector store), at Fidelity (chunking), and in an OpenAI nearest-neighbor coding task (AI-025, AI-020, AI-072, AI-058) [[ramp]] [[cisco]] [[fidelity]] [[openai_app]]. 3 of the 7 AI engineer postings name vector databases or embeddings [[depth]].",
+      why: "Ramp gave a notebook task: match receipts to transactions with embeddings [[ramp]]. Cisco asked for an inverted index against a vector store [[cisco]], and OpenAI for a nearest-neighbor coding task [[openai_app]]. 3 of the 7 AI engineer postings name embeddings or vector databases [[depth]].",
       what: "An embedding is a list of numbers that a model computes for a text or an image, placed so that similar meanings sit close together. Vector search finds the stored embeddings closest to the query's, usually by cosine similarity.",
       terms: ["embedding", "vector-database", "semantic-search", "hnsw", "exhaustive-knn"],
       see: "design#t-rag",
@@ -470,7 +470,7 @@
     {
       id: "b-transformer", group: "basics", imp: "more",
       title: "Transformers and self-attention, and how they differ from RNNs and LSTMs",
-      why: "Asked as \"what is a transformer?\" at Databricks, as transformer math at Autodesk, as transformers against LSTMs and RNNs at Techolution, and inside a Point72 project deep dive (AI-024, AI-046, AI-075, AI-035). Coding self-attention came up at Infosys and in questions tagged Anthropic and Meta (AI-064, AI-085, AI-086) [[databricks]] [[autodesk]] [[techolution]] [[point72]] [[infosys_rag]] [[ph_llm]]. 10 rows in our count.",
+      why: "10 questions in our count. Databricks asked \"what is a transformer?\" [[databricks]], Techolution how it differs from LSTMs and RNNs [[techolution]], and Infosys to code self-attention [[infosys_rag]].",
       what: "A transformer reads all the tokens of its input at once. In each layer, self-attention lets every token look at the other tokens and mix in what is relevant to it. An RNN or an LSTM reads one token at a time and carries a running memory, which is slow to train and fades over long distances.",
       terms: ["foundation-model", "llm-token"],
       table: { head: ["", "RNN and LSTM", "Transformer"], rows: [
@@ -514,7 +514,7 @@
     {
       id: "b-kv", group: "basics", imp: "less",
       title: "The KV cache, and why generation is slow",
-      why: "Asked as debugging a small transformer and then adding a KV cache (tagged OpenAI), with speculative decoding and inference questions at an LLM core team (Capital One), and as batching questions credited to Anthropic (AI-088, AI-053, AI-089, AI-090) [[ph_llm]] [[capone]] [[aced_ai]]. Tagged Less important: these come from model teams and inference roles, not from the product AI engineer reports.",
+      why: "It comes from model teams and inference roles, not from product AI engineer reports: debug a small transformer and add a KV cache [[ph_llm]], or inference questions at Capital One's LLM core team [[capone]].",
       what: "A model writes one token at a time, and each new token needs attention over all earlier tokens. The KV cache keeps the keys and values of the earlier tokens, so each step computes them only for the new token instead of for the whole sequence again.",
       terms: ["latency-and-throughput", "prompt-caching"],
       table: { head: ["Idea", "What it does"], rows: [
@@ -550,7 +550,7 @@
     {
       id: "b-choose", group: "basics", imp: "more",
       title: "Fine-tuning, RAG or prompting: which one, and when",
-      why: "Asked as RAG against fine-tuning against prompting (credited to Perplexity and Google DeepMind, for product managers), fine-tuning against synthetic data (Apple), a strategy for a fine-tuning product (OpenAI), and fine-tuning inside a Point72 deep dive (AI-105, AI-106, AI-109, AI-094, AI-035) [[aced_pm]] [[aced_ai]] [[point72]]. 6 rows in our count, and only 1 of the 7 AI engineer postings asks for fine-tuning [[bank]] [[depth]].",
+      why: "6 questions in our count, such as RAG against fine-tuning against prompting, or fine-tuning inside a project deep dive at Point72 [[bank aced_pm point72]]. Only 1 of the 7 AI engineer postings asks for fine-tuning [[depth]].",
       what: "Prompting changes the instructions. RAG gives the model facts at question time. Fine-tuning changes the model's weights with examples. Start with prompting, add RAG for facts that change or must be cited, and fine-tune only for a behavior that prompts cannot get, with a test set to prove it.",
       terms: ["fine-tuning", "rag", "foundation-model"],
       see: "design#t-rag",
@@ -590,7 +590,7 @@
     {
       id: "b-lab", group: "basics", imp: "less",
       title: "Model-lab topics: RLHF, DPO, GRPO, LoRA math, RoPE, quantization and speculative decoding",
-      why: "Asked at an LLM core team (Capital One: LoRA from first principles, quantization, speculative decoding, attention math) and in ML breadth rounds at Amazon (RoPE, GRPO) and Microsoft (RLHF methods) (AI-051, AI-052, AI-053, AI-054, AI-056, AI-057, AI-041) [[capone]] [[amazon]] [[msft]]. That is 3 of the 26 reports in our bank, all at model teams or ML breadth rounds. Tagged Less important and not Can skip, because a chosen ML profile can go deep: know one plain sentence each, and the math only for a model team.",
+      why: "3 of the 26 reports in our count, all for model teams or broad ML rounds, at Capital One, Amazon and Microsoft [[capone amazon msft]]. A chosen ML profile can go deep: know one plain sentence for each, and the math only for a model team.",
       what: "These are ways models are trained, adapted and served. Product AI engineer interviews rarely ask the math, but one sentence on each shows that you know where it fits.",
       terms: ["fine-tuning"],
       table: { head: ["Term", "One sentence", "Where it fits"], rows: [

@@ -23,7 +23,7 @@ The second pass on the light system design round. It adds real interview reports
 | Interviewers, recruiters and hiring managers | 8 | Three of them sell a course, a program or an interview pack. |
 | Job postings | 269, from 86 employers | The same postings as in guide 20: not senior, remote in the US or in Virginia and DC, after the same filter. Now counted for 48 topics. |
 
-Each report, exercise and interviewer has one row in [accounts.csv](../research_notes/light-system-design-2026-12-22/accounts.csv), with a link, except for the six exercises just named. The posting counts, with the search words, are in [posting-topic-counts.csv](../research_notes/light-system-design-2026-12-22/posting-topic-counts.csv). The number 56 below means the 40 reports and the 16 exercises.
+Each report, exercise and interviewer has one row in [accounts.csv](../research_notes/light-system-design-2026-12-22/accounts.csv), with a link, except for the six exercises just named and one candidate's newsletter, whose address names a private person. The posting counts, with the search words, are in [posting-topic-counts.csv](../research_notes/light-system-design-2026-12-22/posting-topic-counts.csv). The number 56 below means the 40 reports and the 16 exercises.
 
 **How it was checked.** A separate research run tried 25 sources, two of which refused, and gave each of the 25 most important claims to three AI reviewers, who tried to disprove it. 22 held and 3 fell. All three came from one Databricks guide from April 2025, so that guide counts only as background now. Ten AI readers checked it in two rounds. The first seven found more than 250 points and 15 gaps, the last three sent 112 more, and nearly all were worked in. The two that mattered most: my own labels for the reports and some word counts in the postings had been too generous, so both were counted again.
 
@@ -128,7 +128,7 @@ The reasons are the candidates' own words, shortened. 49 of the 99 were turned d
 - **Databricks:** the broad problem decided it, and they settled the person, the scope and the number before any architecture ([report][a23]).
 - **Palantir, strategist:** they want an unclear problem turned into smaller steps with data. Expecting a consulting case was "exactly the wrong mindset" ([report][a50]).
 - **Cognition:** the hard part was not the coding. It was the "why" questions about a real project, asked by people at different levels ([report][a15]).
-- **AWS, architect:** about 20 written stories from daily work, and one area known in depth ([newsletter][n02]).
+- **AWS, architect:** about 20 written stories from daily work, and one area known in depth (the candidate's own newsletter, not linked).
 - **Anduril:** notes, questions, and a lot of practice, with mock interviews ([report][a09]).
 - **OpenAI, deployment:** ask, then check what you heard. The case is a live talk ([forum][b04]).
 
@@ -138,9 +138,9 @@ The reasons are the candidates' own words, shortened. 49 of the 99 were turned d
 |---|---|---|
 | The employer's own preparation guide, and the recruiter's tips | Databricks and Amazon candidates ([1][a24], [2][a26], [3][a02]) | **More important.** Ask for the guide by name. |
 | Practice out loud, on camera, with someone | [Google architect with an offer][a31], [Anduril][a09] | **More important.** One candidate says that the drawing went less smoothly because they were not used to doing it on camera. |
-| Your own stories in writing | [AWS architect with an offer][n02] | **More important.** The guide `?guide=se` has the method. |
-| [system-design-primer][primer] and [awesome-system-design-resources][awesome] | [AWS architect with an offer][n02] | **Less important.** Read about load balancers, caches, queues and databases. Skip consensus. Splitting one database over many servers is only for architects at the large cloud companies. |
-| Alex Xu's two books, ByteByteGo | The [same person][n02]. [Qualtrics][qualtrics] recommends the books and the primer to software engineers. | **Less important.** Good for the cloud app shape. Much of it is about huge scale. |
+| Your own stories in writing | AWS architect with an offer (newsletter, not linked) | **More important.** The guide `?guide=se` has the method. |
+| [system-design-primer][primer] and [awesome-system-design-resources][awesome] | The same AWS architect | **Less important.** Read about load balancers, caches, queues and databases. Skip consensus. Splitting one database over many servers is only for architects at the large cloud companies. |
+| Alex Xu's two books, ByteByteGo | The same AWS architect. [Qualtrics][qualtrics] recommends the books and the primer to software engineers. | **Less important.** Good for the cloud app shape. Much of it is about huge scale. |
 | Topics of Google's Professional Cloud Architect exam | [Google architect with an offer][a34] | **Less important.** Only for cloud vendors. |
 | A public dataset, and something interesting done with it | [Palantir][palopen] | **Less important.** Good for a strategist job. |
 | Lists on GitHub: [forward deployed roadmap][roadmap], [broad-problem guide][decompgh], [AI engineer handbook][bicced] | Nobody in our reports | **Less important.** Collections by individuals. Use them for more prompts. |
@@ -228,7 +228,6 @@ Rate limits, caches, batch or streaming, sign-in, recovery, moving off an old sy
 [b11]: https://www.teamblind.com/post/lessons-learned-from-a-failed-anthropic-interview-and-what-role-ai-played-in-prep-nzwtuar1
 [p03]: https://prachub.com/interview-experiences/datadog-solutions-engineer-interview-with-a-presentation-format-and-time-limit-mismatch-38596
 [n01]: https://newsletter.bigtechcareers.com/p/the-aws-loop-interview-experience
-[n02]: https://qriositybykeerthi.substack.com/p/how-i-cracked-my-solutions-architect
 [djinn]: https://dev.to/djinn/i-hired-aws-sas-for-5-years-now-that-ive-left-i-can-tell-you-the-truth-138o
 [gitlab]: https://gitlab-com.gitlab.io/customer-success/solutions-architecture/sa-candidate-experience/panel_instructions/
 [algolia]: https://github.com/algolia/solutions-hiring-assignment/blob/master/interview-next-steps.md

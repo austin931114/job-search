@@ -5,7 +5,7 @@
   var G = window.INTERVIEW.coding;
   G.topics = (G.topics || []).concat([
     { id: "hashmap", group: "patterns", imp: "more", title: "Pattern: a hash map to count, look up and remember",
-      why: "Hash map tasks are 8 of 100 Python questions, and dict and string tasks 12, with one question in both (our count). Reported: live problems on speeding up code with dicts and sets (PY-048, Datadog) [[c-datadog]], account recommendations from who follows whom (PY-051, Meta, prep site) [[p-meta-follow]] and a simple array problem (PY-038, Cisco). [[c-cisco]] The solutions guide has a short table of eight patterns; this guide gives each one a template and a worked problem. The computer science questions that followed a short array task at Intuit, deadlock, process scheduling, stack and heap memory, and a hash map against a sorted map (PY-045) [[c-intuit]], are in the last two blocks of this topic.",
+      why: "In 8 of 100 reported Python questions: make code faster with dicts and sets (Datadog) [[c-datadog]], recommend accounts from who follows whom (Meta) [[p-meta-follow]], and a simple array problem (Cisco). [[c-cisco]] After a short task, Intuit asked computer science questions, which the last two blocks cover. [[c-intuit]]",
       what: "Cue words: count, how often, duplicate, seen before, two numbers that add up to, group by, anagram, first repeat. Replace a loop inside a loop with one pass that keeps what you have seen in a dict or a set.",
       more: [
         { title: "Templates (tested in Python 3.14)",
@@ -108,7 +108,7 @@
         { q: "Count subarrays that sum to k, with negative numbers.",
           a: "A running sum and a dict of how often each running sum has appeared, starting with 0 seen once; at each step add the count for total minus k. 3 on the example, the same as checking every subarray (tested)." },
         { q: "Each book's events must alternate checkout and return, starting with a checkout. Find the events that break it, in O(n).",
-          a: "Keep a dict from each book to its last event. Expect a return after a checkout, otherwise a checkout (a book's first event too); anything else breaks the rule. One pass, one entry per book. On b1 checkout, b2 return, b1 return, b1 return, b2 checkout, b2 return, the 2nd and 4th events broke it (tested). Reported for a Meta data engineer screen (PY-059). [[p-meta-library]] SQL uses `LAG`: see Compare each row with its own past." }
+          a: "Keep a dict from each book to its last event. Expect a return after a checkout, otherwise a checkout (a book's first event too); anything else breaks the rule. One pass, one entry per book. On b1 checkout, b2 return, b1 return, b1 return, b2 checkout, b2 return, the 2nd and 4th events broke it (tested). Reported for a Meta data engineer screen. [[p-meta-library]] SQL uses `LAG`: see Compare each row with its own past." }
       ],
       q: "Given a list of numbers and a target, return the positions of two numbers that add up to the target.",
       a: "The slow way checks every pair, which is O(n squared). Instead I walk the list once and keep a dict from each number I have seen to its position. For each number x, I ask whether target minus x is already in the dict. If it is, I return that position and the current one. If not, I store x. Checking before storing matters: with a target of 6 and a single 3, I must not pair the 3 with itself, and with two 3s the second finds the first. That is O(n) time and O(n) memory, trading memory for speed. On 4, 9, 1 and 7 with a target of 8 it returns positions 2 and 3, and it returns None when no pair exists. The same idea, a dict of what I have seen, answers the first repeat, grouping anagrams by their sorted letters, and counting subarrays that sum to k, using running sums.",
@@ -119,7 +119,7 @@
       terms: ["py-hash-lookup", "set-lookup", "big-o"],
       see: "se#t-algo web#t-code-cs" },
     { id: "twoptr", group: "patterns", imp: "less", title: "Pattern: two pointers from both ends",
-      why: "Two pointers and sliding windows together are 2 of 100 Python questions (our count): container with most water (PY-073, Oracle) [[c-oracle]] and the largest sum of k numbers in a row (PY-062, DoorDash). Two pointers were missing from the site before this guide. Less important.",
+      why: "Two pointers and sliding windows together are in 2 of 100 reported Python questions: container with most water (Oracle) [[c-oracle]], and the largest sum of k numbers in a row (DoorDash).",
       what: "Cue words: sorted list, pair, palindrome, reverse, the widest or biggest area, closest to a target, remove duplicates in place. Start one pointer at each end, and move the one that cannot lead to a better answer.",
       more: [
         { title: "Templates (tested in Python 3.14)",
@@ -186,7 +186,7 @@
       terms: ["two-pointers", "big-o"],
       see: "se#t-algo" },
     { id: "window", group: "patterns", imp: "less", title: "Pattern: the sliding window",
-      why: "Two pointers and sliding windows together are 2 of 100 Python questions (our count): the largest sum of k numbers in a row, with negatives allowed (PY-062, DoorDash analytics engineer, prep site) [[p-doordash-window]], and container with most water (PY-073). A rate limiter (PY-005, Atlassian) [[c-atlassian]] is a window on time. Less important.",
+      why: "Sliding windows and two pointers together are in 2 of 100 reported Python questions. One is the largest sum of k numbers in a row, with negatives allowed (DoorDash). [[p-doordash-window]] A rate limiter is a window over time. [[c-atlassian]]",
       what: "Cue words: contiguous, subarray, substring, k in a row, longest, shortest, at most k different, in the last N seconds. Grow the window on the right; shrink it from the left only while a rule is broken.",
       more: [
         { title: "Templates (tested in Python 3.14)",
@@ -252,7 +252,7 @@
       terms: ["sliding-window", "py-deque"],
       see: "se#t-algo" },
     { id: "intervals", group: "patterns", imp: "less", title: "Pattern: intervals: sort by start, then merge or count",
-      why: "Interval tasks are 4 of 100 Python questions (our count): merge overlapping intervals (PY-040, Further AI) [[c-further]], the fewest meeting rooms (PY-024, Salesforce) [[c-salesforce]], and courier time tracking that bills each delivery (PY-085, PY-086, Rippling, prep site). [[p-rippling-courier]] Merging driving intervals also comes up in SQL (SQL-057).",
+      why: "In 4 of 100 reported Python questions: merge overlapping intervals (Further AI) [[c-further]], the fewest meeting rooms (Salesforce) [[c-salesforce]], and couriers' time billed for each delivery (Rippling). [[p-rippling-courier]] SQL rounds ask for merged intervals, too.",
       what: "Cue words: meetings, bookings, shifts, overlapping, free time, rooms, busy time. Sort by start. To merge, compare each start with the last merged end. To count overlaps at one moment, keep a min-heap of end times.",
       more: [
         { title: "Templates (tested in Python 3.14)",
@@ -318,7 +318,7 @@
       s: "c-further c-salesforce p-rippling-courier py-heapq",
       terms: ["heap"] },
     { id: "heap", group: "patterns", imp: "more", title: "Pattern: heaps for top k, top k per group and scheduling",
-      why: "Heap tasks are 7 of 100 Python questions (our count): the top 3 items in each category (PY-052, Meta, prep site) [[p-meta-top3]], a task scheduler with cooldowns (PY-069, Amazon AWS SDE II) [[c-amzn-sde2]], meeting rooms (PY-024, Salesforce) [[c-salesforce]] and the top 3 documents for each prompt (PY-039, Cisco). [[c-cisco]]",
+      why: "In 7 of 100 reported Python questions: the top 3 items in each category (Meta) [[p-meta-top3]], a task scheduler with cooldowns (Amazon) [[c-amzn-sde2]], meeting rooms (Salesforce) [[c-salesforce]], and the top 3 documents for each prompt (Cisco). [[c-cisco]]",
       what: "Cue words: top k, k largest, k closest, most frequent, next to run, earliest, cooldown, merge sorted lists, running median. Python's heapq keeps the smallest item at index 0. For the top k, keep a heap of k items and push out the smallest.",
       more: [
         { title: "Templates (tested in Python 3.14)",
@@ -416,7 +416,7 @@
       terms: ["heap", "recall-at-k"],
       see: "se#t-algo aieng#t-r-defend" },
     { id: "bfs", group: "patterns", imp: "more", title: "Pattern: BFS over a grid, a graph or states",
-      why: "Graph and BFS tasks are 8 of 100 Python questions (our count): count connected components (PY-067, Amazon AWS SDE II) [[c-amzn-sde2]], a course order from prerequisites (PY-072, Oracle) [[c-oracle]], two-hop follow recommendations (PY-051) [[p-meta-follow]], a robot on a grid with obstacles (PY-064, Shopify) [[p-shopify-hello]] and a maze or a corridor with keys and doors (PY-079, PY-080, Meta, prep site). [[p-meta-keys]]",
+      why: "In 8 of 100 reported Python questions: count connected components (Amazon) [[c-amzn-sde2]], a course order from prerequisites (Oracle) [[c-oracle]], two-hop follow recommendations [[p-meta-follow]], a robot on a grid (Shopify) [[p-shopify-hello]], and a maze with keys and doors (Meta). [[p-meta-keys]]",
       what: "Cue words: shortest path, fewest steps or moves, grid, maze, neighbors, levels, connected, islands, can you reach, order with prerequisites. Use a queue and a seen set, and mark a node seen when you add it, not when you take it out.",
       more: [
         { title: "Templates (tested in Python 3.14)",
@@ -508,7 +508,7 @@
       terms: ["breadth-first-search", "stack-and-queue"],
       see: "se#t-algo" },
     { id: "backtrack", group: "patterns", imp: "less", title: "Pattern: backtracking: choose, explore, undo",
-      why: "One Python question, missing from the site before this guide: palindrome partitioning in an online test (PY-022, Salesforce). [[c-salesforce]] A recursion problem on HackerRank (PY-027, Workday) [[c-workday]] is close. Less important.",
+      why: "One reported question: split a word into palindromes, in an online test (Salesforce). [[c-salesforce]] A recursion problem at Workday is close. [[c-workday]]",
       what: "Cue words: all combinations, all subsets, all orders, every way to split, generate every, place. Build an answer step by step; at each step try each choice, go deeper, then undo the choice.",
       more: [
         { title: "Templates (tested in Python 3.14)",
@@ -571,7 +571,7 @@
       s: "c-salesforce c-workday py-sys py-functools",
       terms: ["big-o"] },
     { id: "tree", group: "patterns", imp: "less", title: "Pattern: binary trees: depth, levels and order",
-      why: "One Python question names a binary tree problem (PY-037, Cisco agentic AI developer) [[c-cisco]], and one more is about recursion (PY-027, Workday). [[c-workday]] Less important.",
+      why: "One reported question names a binary tree, for an AI developer at Cisco [[c-cisco]], and one more is about recursion (Workday). [[c-workday]]",
       what: "Cue words: tree, root, children, depth, height, level by level, ancestor, in sorted order, binary search tree. A recursive function returns one fact about each subtree; a queue gives the levels.",
       more: [
         { title: "Templates (tested in Python 3.14)",
@@ -635,7 +635,7 @@
       s: "c-cisco c-workday",
       terms: ["stack-and-queue", "big-o"] },
     { id: "greedy", group: "patterns", imp: "less", title: "Pattern: greedy, and the money settlement problem",
-      why: "Greedy tasks are 2 of 100 Python questions, missing from the site before this guide (our count): move money between bank accounts so that every account ends with $100 (PY-047, Stripe) [[c-stripe-l4]] and settling debts like Optimal Account Balancing (PY-070, Amazon AWS SDE II). [[c-amzn-sde2]] Less important.",
+      why: "In 2 of 100 reported Python questions: move money between bank accounts so that each ends with $100 (Stripe) [[c-stripe-l4]], and settle the debts in a group (Amazon). [[c-amzn-sde2]]",
       what: "Cue words: fewest, minimum number of, settle, balance, the most you can schedule, assign, as early as possible. Take the best-looking choice at each step, then say why it is safe, or show a case where it fails.",
       more: [
         { title: "Settle debts with two heaps (tested in Python 3.14)",
@@ -686,7 +686,7 @@
             "",
             "# fewest_transfers([4, 3, -3, -2, -2]) -> 3     greedy made 4"
           ].join("\n"),
-          note: "Each step settles person i fully by moving their whole balance to one person of the other sign, then goes on, then undoes the move: backtracking. It agreed with a count by subsets (people minus the most groups that sum to zero) on 300 random cases (tested). The time grows like a factorial, so it suits the 10 or so people these questions use. Reported in an Amazon software engineer II loop (PY-070). [[c-amzn-sde2]]" },
+          note: "Each step settles person i fully by moving their whole balance to one person of the other sign, then goes on, then undoes the move: backtracking. It agreed with a count by subsets (people minus the most groups that sum to zero) on 300 random cases (tested). The time grows like a factorial, so it suits the 10 or so people these questions use. Reported in an Amazon software engineer II loop. [[c-amzn-sde2]]" },
         { title: "Greedy works for some coins, not for others (tested)",
           head: ["Coins", "Amount", "Greedy coins", "Fewest coins"],
           rows: [["1, 5, 10, 25", "63", "6", "6"], ["1, 3, 4", "6", "3 (4 + 1 + 1)", "2 (3 + 3)"]] }
@@ -716,7 +716,7 @@
       s: "c-stripe-l4 c-amzn-sde2",
       terms: ["heap"] },
     { id: "lru", group: "patterns", imp: "more", title: "Pattern: an LRU cache, two ways, and a time to live",
-      why: "LRU caches are 3 of 100 Python questions (our count): at Shopify with AI tools allowed (PY-065) [[p-shopify-hello]], at Amazon AWS as a hash map and a doubly linked list with a dry run (PY-068) [[c-amzn-sde2]], and at Oracle (PY-071). [[c-oracle]] It was missing from the site before this guide. Tagged More important because it is asked by name and has one right structure.",
+      why: "In 3 of 100 reported Python questions: at Shopify with AI tools allowed [[p-shopify-hello]], at Amazon with a hash map and a doubly linked list [[c-amzn-sde2]], and at Oracle. [[c-oracle]] It is asked by name and has one right structure, so it is More important.",
       what: "Cue words: cache, capacity, least recently used, evict, get and put in O(1). Python's OrderedDict does it in a few lines; the from-scratch version is a dict whose values are nodes in a doubly linked list.",
       more: [
         { title: "With OrderedDict (tested in Python 3.14)",
@@ -830,7 +830,7 @@
       terms: ["lru-cache"],
       see: "design#t-cache" },
     { id: "ratelimit", group: "patterns", imp: "less", title: "Pattern: a rate limiter",
-      why: "One Python question: write an API rate limiter from scratch, judged on code structure and quality (PY-005, Atlassian software engineer II). [[c-atlassian]] Rate limits come up in design rounds too. Less important here.",
+      why: "One reported question: write an API rate limiter from scratch, judged on structure and quality (Atlassian). [[c-atlassian]] Rate limits come up in design rounds, too.",
       what: "Cue words: at most N requests per window, throttle, burst, per user, quota. Know three designs: a counter per fixed window, a sliding log of request times, and a token bucket. Pass the clock in.",
       more: [
         { title: "Three limiters (tested in Python 3.14)",

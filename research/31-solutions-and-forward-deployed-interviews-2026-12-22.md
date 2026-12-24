@@ -178,7 +178,7 @@ People who got the offer, or passed the loop:
 - **Anduril, forward deployed.** Notes, mock interviews, and practice again and again.
 - **AWS, technical account manager, a loop they passed.** The post does not say if an offer followed. They wrote 22 stories, [used 13 of them, and recorded more than 75 practice runs][amir].
 - **IBM, an internship in customer success.** They came with specific stories, so the answers stayed concrete.
-- **Datadog, sales engineer.** A [software engineer][oscar] sent the panel an agenda with a made-up company, and gave each of the five people a role with its own worries.
+- **Datadog, sales engineer.** A software engineer (a personal blog, 2022; no link, because its address names a private person) sent the panel an agenda with a made-up company, and gave each of the five people a role with its own worries.
 - **Databricks, forward deployed.** The [vague problem was the round that mattered most][c_dbx]: the people, the scope and the number to move, before any architecture.
 - **Google, solutions architect.** They would practice the whiteboard on camera, because that part wasn't smooth. Another person found the topics of the Professional Cloud Architect exam useful.
 - **Amazon, solutions architect.** They would ask to split the final interviews into two parts, instead of four to five hours in a row.
@@ -284,7 +284,6 @@ The Bureau of Labor Statistics counts all sales engineers in the United States. 
 [pragmatic]: https://newsletter.pragmaticengineer.com/p/the-pulse-forward-deployed-engineering-887
 [hn_vmware]: https://news.ycombinator.com/item?id=36164477
 [amir]: https://newsletter.bigtechcareers.com/p/the-aws-loop-interview-experience
-[oscar]: https://oscarg.ws/posts/transitioning-from-software-to-sales-engineering.md
 [c_dbx]: https://www.aced.io/experiences/databricks-forward-deployed-engineer-interview-51f23a
 [google]: https://www.google.com/about/careers/applications/how-we-hire/
 [anth_ai]: https://www.anthropic.com/candidate-ai-guidance

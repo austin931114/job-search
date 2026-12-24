@@ -8,7 +8,7 @@
   var G = window.INTERVIEW.coding;
   G.topics = (G.topics || []).concat([
     { id: "history", group: "sql", imp: "more", title: "Compare each row with its own past: the rows before, the earlier average, the event before",
-      why: "Comparing a row with earlier or later rows of the same key is 8 of 87 SQL questions (our count). Clock-in pairs and a 3-day rolling average (SQL-002, SQL-061) are in Rolling distinct users, working days and clock-in pairs, a year-over-year one (SQL-006) in Ratios and comparisons in HAVING, in one pass, and month-over-month growth and the time to the next event (SQL-011, SQL-047) are plain `LAG` and `LEAD`; this topic has the other three. Flag each sale below the average of that product's previous three sales, then show it on a dashboard (SQL-013, Amazon BIE onsite, a personal blog, not linked); the top 5 departments by the number of products whose revenue today is at least twice their own average on earlier days (SQL-040, Meta senior data engineer screen, December 2026) [[c-meta-grocery]]; and a library rule that a book can be returned only while it is checked out (SQL-045, Meta data engineer screen, a search extract).",
+      why: "In 8 of 87 reported SQL questions. This topic teaches three: sales below the average of that product's previous three (Amazon, a personal blog, not linked), products whose revenue today is at least twice their earlier average (Meta) [[c-meta-grocery]], and a book returned only while it is checked out (Meta).",
       what: "Say the frame in words first: the three sales before this one, every earlier day, the event just before. Then write it: `ROWS BETWEEN 3 PRECEDING AND 1 PRECEDING`, a `GROUP BY` over the earlier days, or `LAG`. Then decide what an empty past means, and say it.",
       more: [
         { title: "The three sales before this one, PostgreSQL 16 and SQLite 3.54 (tested)",
@@ -98,7 +98,7 @@
       terms: ["sql-window-frame", "sql-rows-frame", "sql-range-frame", "sql-lag-lead", "dbt-data-test"],
       see: "bi#t-dashboard dataeng#t-monitor" },
     { id: "reconcile", group: "sql", imp: "less", title: "Reconcile two money tables when both hold copies",
-      why: "Reconciling two sources is 3 of 87 SQL questions (our count): duplicated, dirty data in which deduplicating early mattered more than the full outer join, then the edge cases of financial data (SQL-062, Coinbase senior data engineer, prep site) [[p-iq-coinbase]]; a reconciliation round about records that do not match (SQL-060, Stripe, prep site) [[p-iq-stripe]]; and a daily table against a cumulative one (SQL-037, Meta, prep site). [[p-prachub-de2]] Matching receipts to card charges with no shared id, in Python with AI help (PY-034, Ramp AI engineer) [[c-ramp-ai]], is the last block of this topic; person records with no shared id (PY-087) are in The tasks inside AI-allowed rounds.",
+      why: "In 3 of 87 reported SQL questions: two sources with duplicates and dirty data (Coinbase) [[p-iq-coinbase]], records that do not match (Stripe) [[p-iq-stripe]], and a daily table against a cumulative one (Meta). [[p-prachub-de2]] Ramp asked to match receipts to card charges in Python, which is the last block here. [[c-ramp-ai]]",
       what: "Bring each side to one row per id first, keeping one copy with `ROW_NUMBER` rather than summing the copies. Then `FULL OUTER JOIN` on the id and give every row a status: match, only ours, only theirs, currency differs, amount differs.",
       more: [
         { title: "Dedupe both sides, then join, PostgreSQL 16 (tested)",
@@ -191,7 +191,7 @@
       terms: ["reconciliation", "reconcile-tolerance", "full-outer-join", "row-number"],
       see: "bi#t-reconcile dataeng#t-cumulative design#t-reconcile" },
     { id: "service", group: "practical", imp: "more", title: "Build a small job service",
-      why: "Building a small service is 7 of 100 Python questions (our count), mostly for AI engineers: an asynchronous text-to-video generation service (PY-012, OpenAI applied AI engineer) [[c-openai]]; a service with two APIs, create a workflow and run it (PY-041, Further AI) [[c-further]]; a service that keeps taking in tasks and hands them to workers (PY-077, Scale AI, prep site) [[p-scale-stream]]; and a control system for takeoffs and landings, built with your own AI tools (PY-096, Canva). [[canva]] Elicit's hiring post names three asks of one exercise: turn a synchronous endpoint into a streaming one, cancel the work when the user closes the tab, and choose the structures for the pending, active and done jobs behind one request (PY-093 to PY-095). [[elicit]]",
+      why: "In 7 of 100 reported Python questions, mostly for AI engineers: a text-to-video service (OpenAI) [[c-openai]], a service that creates and runs workflows (Further AI) [[c-further]], and one that hands tasks to workers (Scale AI). [[p-scale-stream]] Elicit asks you to make an endpoint stream, and to cancel the work when the user leaves. [[elicit]]",
       what: "Return a job id at once and do the slow work in the background. Keep one record per job with its status, a queue of pending ids and a few workers. Stream results as they come, and when the client leaves, stop the work, the upstream call included.",
       more: [
         { title: "A job service with the standard library (tested in Python 3.14)",
@@ -294,7 +294,7 @@
             "    return StreamingResponse(gen(), media_type='text/event-stream')"
           ].join("\n"),
           note: "`StreamingResponse` takes an async generator, and FastAPI's docs warn that a generator can only be cancelled where it reaches an `await`. [[fa-custom]] Starlette, the toolkit FastAPI is built on, gives `await request.is_disconnected()` to check whether the client has dropped the connection. [[st-requests]] With a stand-in job service, the endpoints returned the id, the status and a 404; a client that read 3 chunks and closed the connection left the log as model call closed, client left: cancelled, cleaned up (tested). FastAPI 0.135.0 and later also has `EventSourceResponse` in `fastapi.sse`: yield items from the endpoint with `response_class=EventSourceResponse`, and FastAPI sends each as JSON, adds a keep-alive ping every 15 seconds and sets `Cache-Control: no-cache` (tested). [[fa-sse]]" },
-        { title: "Which structure for which jobs (PY-095)",
+        { title: "Which structure for which jobs",
           head: ["Jobs", "Structure", "Why"],
           rows: [
             ["Pending", "A queue: `asyncio.Queue`, or `collections.deque` without asyncio", "First in, first out"],
@@ -338,7 +338,7 @@
       terms: ["event-loop", "message-queue", "idempotent"],
       see: "design#t-queue design#t-retries" },
     { id: "apibuild", group: "practical", imp: "more", title: "Change a small app safely: new fields, idempotent payments, docs you have not seen",
-      why: "Changing or extending a small app is 6 of 100 Python questions (our count): add metadata fields with suitable types to API endpoints while the interviewer plays product manager (PY-092, Elicit) [[elicit]]; design and build a refund feature in an existing repo with the AI assistant (PY-014, Capital One) [[c-capone-swe]]; add payment logic to an existing backend from the payment provider's docs, then talk about scaling (PY-029, Klaviyo AI engineer) [[c-klaviyo]]; build a small FastAPI app from older docs of a Python ORM (PY-028, the same report); read a file of coordinates and call a map API from its docs (PY-002, Stripe) [[c-stripe-swe]]; and a command-line tool with several cloud providers behind one interface (PY-089, HeyGen, prep site). [[p-heygen]]",
+      why: "In 6 of 100 reported Python questions: new fields on API endpoints (Elicit) [[elicit]], a refund feature in an existing repo (Capital One) [[c-capone-swe]], payment logic from the provider's docs (Klaviyo) [[c-klaviyo]], and a map API from its docs (Stripe). [[c-stripe-swe]]",
       what: "Read the code path end to end before typing. Change the API so old clients keep working: a new response field is extra, a new request field is optional with the old behavior as its default, and nothing is renamed. Any call that moves money carries an idempotency key, so a retry cannot pay twice.",
       more: [
         { title: "Add fields without breaking clients (tested with pydantic 2.14.4 on Python 3.14)",
@@ -387,7 +387,7 @@
           "**Two retries at the same moment.** A dict in one process does not protect two servers. Insert the key into a table with a unique key before doing anything: SQLite refused a second insert of the same key (tested), so only one request goes on to refund.",
           "**FastAPI with an ORM, at the level these rounds ask (tested with FastAPI 0.168.4 and SQLModel 0.0.51: a create returned the new id, and an unknown id gave a 404).** An ORM (object-relational mapper) maps classes to tables and objects to rows. FastAPI's tutorial uses SQLModel, built on SQLAlchemy and pydantic: a table model is a class with `table=True`; a dependency that `yield`s a `Session` gives each request its own; a create handler calls `session.add`, `session.commit` and `session.refresh`; and a read calls `session.get` and raises `HTTPException(status_code=404)` when nothing is found. [[fa-sql]]",
           "**Docs that do not match the library.** Check what is installed first: `importlib.metadata.version('pydantic')` returned '2.14.4' here (tested). [[py-importlib]] Then read the docs for that version, and try one small call in the interpreter before building on it.",
-          "**Providers behind one interface (PY-089).** Write the interface first (create, list, delete), one class per provider, and a fake provider for the tests, as in A class design task: a small bank, with rules kept as data."
+          "**Providers behind one interface.** Write the interface first (create, list, delete), one class per provider, and a fake provider for the tests, as in A class design task: a small bank, with rules kept as data."
         ]
       ],
       breaks: [
@@ -424,7 +424,7 @@
       terms: ["idempotency-key", "idempotent"],
       see: "design#t-idempotency design#t-apidesign se#t-unfamiliar" },
     { id: "aitasks", group: "practical", imp: "more", title: "The tasks inside AI-allowed rounds: simulations, schedulers, indexes, matching and ranking",
-      why: "AI-allowed coding rounds are 36 of 100 Python questions (our count), and 34 of them name the task. A timed round with an AI assistant allowed covers how to work with the tool; the tasks under it repeat a few shapes. Robots on a grid driven by commands (PY-064, Shopify, prep site) [[p-shopify-hello]]; a task manager with dependencies that returns the next task that can run (PY-078, Scale AI) [[p-scale-sched]]; a log pipeline with indexed, ordered text search (PY-084, Rippling) [[p-rippling-logger]]; person records matched across sources (PY-087, Ramp) [[p-ramp-records]]; a configurable logger and a card ranking, then poker hands with unknown cards (PY-081, PY-088, Rippling) [[p-rippling-cards]] [[p-rippling-poker]]; delivery costs over time intervals (PY-085, PY-086, Rippling) [[p-rippling-courier]] [[p-rippling-courier2]]; routes around a ring of hubs (PY-075, Amazon) [[p-amzn-drone]]; reviewers picked from the changed files (PY-076, Stripe) [[p-stripe-reviewers]]; and checksums in an online test (PY-083, Google, topic only, with no link). Each link is a prep-site listing that says the task was asked.",
+      why: "36 of 100 reported Python questions come from rounds that allow AI, and their tasks repeat a few shapes: robots on a grid (Shopify) [[p-shopify-hello]], a task manager with dependencies (Scale AI) [[p-scale-sched]], a log with text search (Rippling) [[p-rippling-logger]], and person records matched across sources (Ramp). [[p-ramp-records]]",
       what: "Name the shape from the cue words, then the core structure: a state and a step for a simulation, counts of unmet dependencies and a heap for a scheduler, a dict from word to line numbers for search, union-find for matching, a sortable key for ranking. Write the interface and the tests before the tool writes any code.",
       more: [
         { title: "Cue words, shape and core structure",

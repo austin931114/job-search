@@ -235,12 +235,12 @@
           ["New territory dashboard for sales", "$10,000", "5", "2,000"]
         ] },
         "Cost of delay divided by how long the work takes is sometimes called CD3, and it is how Weighted Shortest Job First (WSJF) orders work. [[wiki-cod]] Here it puts the small alert first. Adding up each request's cost of delay until it is done, this order costs $102,000; doing them biggest first costs $124,000 (tested in python3). The estimates are rough, so use them to start the conversation, not to end it.",
-        { title: "Two stakeholders want conflicting things from one dashboard (BI-144)", head: ["Level", "They ask", "A short answer"], rows: [
+        { title: "Two stakeholders want conflicting things from one dashboard", head: ["Level", "They ask", "A short answer"], rows: [
           ["Opening", "Sales wants bookings as the headline, finance wants recognized revenue. Same page. What do you do?", "Ask what decision each makes with it. Both numbers are valid, so give each its own clear name and definition, and never show two numbers under one name."],
           ["Then", "Both want theirs as the headline.", "The dashboard has one main audience, and its owner picks the headline. The other team gets its own page or a saved view, with the same definitions."],
           ["Then", "Your manager says just pick one and ship.", "Pick, write the choice and the reason into the definition, and tell both teams before release, so nobody finds out from the page."]
         ] },
-        { title: "Moving a report from Excel to Power BI (BI-091)", head: ["Level", "They ask", "A short answer"], rows: [
+        { title: "Moving a report from Excel to Power BI", head: ["Level", "They ask", "A short answer"], rows: [
           ["Opening", "Finance rebuilds a weekly report in Excel by hand. How do you persuade them to move it?", "Start from their cost: the hours each week and the last time a number was wrong. Rebuild that one report, match it to their Excel to the cent, and let it refresh from the source on a schedule, up to 8 times a day on a Pro license. [[ms-refresh]]"],
           ["Then", "They say Excel works fine.", "Agree that it works. Offer to run both side by side for a month, and let the numbers and the saved hours make the case."],
           ["Then", "What do they lose?", "Changing a cell by hand, some quick one-off analysis, and money for licenses and training. Keep an export to Excel, and name one owner for the new report."]
@@ -276,12 +276,12 @@
       why: "Three reported questions, all from one prep vendor: the data can't support the KPI that was asked for, the client's sign-off is late, and a time when knowing the business caught an error that the rules missed. [[meet-ba meet-da]]",
       what: "When the data cannot give the number someone asked for, or the client has not approved the plan, say so early, with evidence and dated options, and let the person who owns the decision choose. A KPI (key performance indicator) is one of the few numbers chosen to steer decisions.",
       more: [
-        { title: "Late sign-off, and the date has not moved (BI-122)", head: ["Level", "They ask", "A short answer"], rows: [
+        { title: "Late sign-off, and the date has not moved", head: ["Level", "They ask", "A short answer"], rows: [
           ["Opening", "The client has not signed off the requirements, and go-live has not moved. How do you proceed?", "Lay out dated options: start at risk on the parts least likely to change, with the assumptions in writing; cut scope; or move the date. Ask the sponsor to choose by a set day, and log it as a risk."],
           ["Then", "The sponsor will not choose.", "Write that without a decision by that day, the date slips by the days lost, and send it to the sponsor and your manager."],
           ["Then", "You started at risk, and now the client changes a requirement.", "Treat it as a change request: size it, show what it costs in days, and let the sponsor decide. The written assumptions show what was agreed."]
         ] },
-        { title: "A story where business knowledge caught what the checks missed (BI-137)", items: [
+        { title: "A story where business knowledge caught what the checks missed", items: [
           "Use your own true story. The order: the rule you knew from the business, the number that passed every automated check but broke that rule, how you showed it to the owner, and the check you added so it cannot happen again.",
           "**An example of the kind of rule:** billing starts on the service date, not the signing date. A row with a service date before the signing date passes the not-null and unique tests, but it is wrong.",
           "**If they ask why the rules missed it:** automated tests check shape (empty, duplicate, wrong type). Business rules check meaning, and someone has to know the rule first.",
@@ -324,12 +324,12 @@
           ["The cost and the ask", "$1.2M over two years; a yes today keeps the June start"]
         ] },
         "Everything else, the method, the other options and the data, goes in an appendix. Give one main risk, because a list of ten tells the board nothing about which one matters.",
-        { title: "The CEO decides, not the CIO (BI-125)", head: ["Level", "They ask", "A short answer"], rows: [
+        { title: "The CEO decides, not the CIO", head: ["Level", "They ask", "A short answer"], rows: [
           ["Opening", "The CIO likes your analysis, but the CEO makes the call. What changes?", "Drop the system detail. Speak in revenue, cost, risk and time, give two or three options with your recommendation, and say what you need from them."],
           ["Then", "The CEO asks: so what?", "Tie the finding to a goal they already track, such as cost per claim or customers lost, with the size of the change."],
           ["Then", "You get two minutes.", "The recommendation, one reason, the main risk and the ask. Offer the detail if they want it."]
         ] },
-        { title: "Present a dashboard to senior leaders (BI-090)", head: ["Level", "They ask", "A short answer"], rows: [
+        { title: "Present a dashboard to senior leaders", head: ["Level", "They ask", "A short answer"], rows: [
           ["Opening", "Present this dashboard to the leadership team.", "Start with the one message it shows this month, then how to read the main number: its definition and when it was updated. Then what changed and why, and the decision or the ask. Do not tour every chart."],
           ["Then", "A leader asks for a number that is not on it.", "Say whether it exists and when you can send it, and note it as a request. Do not build it live in the meeting."],
           ["Then", "Nobody opens the dashboard after the meeting.", "Ask what decision they make and when, and fit the page to that. A short weekly note with the one message and a link often works better than the page alone."]

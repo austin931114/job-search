@@ -609,7 +609,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "voice",
       "industry"
     ],
-    "local": false,
+    "local": true,
     "roles": [
       "solutions",
       "analyst",
@@ -783,7 +783,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "compliance recording",
       "policy-based recording"
     ],
-    "short": "Microsoft Teams recording that an admin turns on by policy for chosen users, done by a certified third-party recorder, for calls, meetings and call queues.",
+    "short": "Microsoft Teams recording done by a certified third-party recorder. An admin turns it on by policy for chosen users' calls and meetings, or separately for a call queue.",
     "ex": "A bank assigns the policy to every trader, and a certified recorder such as NICE's joins each of their calls.",
     "vs": "Convenience recording is started by a user in the meeting; compliance recording is forced by policy and captured by the third-party system.",
     "test": "Q: By default, what happens if the recorder cannot join a call? A: The call is cancelled; if the recorder drops during a call, the call ends.",
@@ -1149,7 +1149,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "2 CFR part 200"
     ],
     "short": "The federal rule for grants and cooperative agreements: allowable costs, reports, records, audits and closeout. The 2024 revision applies; a May 2026 proposal to make it a binding regulation is not final.",
-    "ex": "Under the Uniform Guidance, final reports are due within 120 days after the period of performance ends.",
+    "ex": "Under the Uniform Guidance, a recipient's final reports are due within 120 days after the period of performance ends (90 for a subrecipient).",
     "vs": "The FAR governs federal contracts, which buy goods and services; the Uniform Guidance governs grants, which support a public purpose.",
     "test": "When does a nonprofit need a single audit? When it spends $1,000,000 or more of federal awards in a year.",
     "see": [
@@ -1192,7 +1192,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "from": [
       "gaps-industries-2026-12-23:cost-sharing"
-    ]
+    ],
+    "local": true
   },
   {
     "id": "logic-model",
@@ -1258,7 +1259,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "from": [
       "gaps-industries-2026-12-23:process-evaluation"
-    ]
+    ],
+    "local": true
   },
   {
     "id": "pdsa-cycle",
@@ -1419,7 +1421,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "government-wide acquisition contract"
     ],
     "short": "A pre-competed, multiple-award IDIQ for IT that any federal agency can order from. Since Executive Order 14240 (2025), GSA is the executive agent; GSA's include Alliant 3, Polaris, 8(a) STARS III and VETS 2.",
-    "ex": "NIH's CIO-SP3 GWACs sunset on 2026-10-29, and HHS orders under them end by 2028-12-31.",
+    "ex": "NIH's CIO-SP3 GWACs sunset on 2026-10-29, and orders awarded since 2026-06-08 may not run past 2028-12-31.",
     "vs": "An agency IDIQ serves one agency's needs; a GWAC serves every agency, for IT only.",
     "test": "A capture plan for 2027 names CIO-SP3 as the vehicle. Problem? Yes: it sunset on 2026-10-29, so pick a live vehicle.",
     "see": [
@@ -2184,7 +2186,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "short": "A CBP order to hold imports of goods it has reason to believe were made with forced labor by a named producer or in a named place, under the Tariff Act's ban on forced labor goods (19 U.S.C. 1307).",
     "ex": "Goods held under a WRO can be exported, or released if the importer proves within 3 months that no forced labor was used.",
     "vs": "A finding is stronger: CBP can seize the goods. The UFLPA presumption needs no order for each producer.",
-    "test": "What can an importer do with goods held under a WRO? Export them, or submit proof of admissibility within 3 months of import.",
+    "test": "What can an importer do with goods held under a WRO? Export or destroy them, or submit proof of admissibility, within 3 months of import.",
     "see": [
       "uflpa",
       "cbp-detention"
@@ -2217,7 +2219,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "short": "CBP's notice that it is holding an import while it decides whether the goods may enter. It gives the reason and what information would help, such as UFLPA tracing documents.",
     "ex": "With a UFLPA hold, CBP sends an attachment to the notice of detention that lists what the importer can submit.",
     "vs": "Truck or container detention is a fee for waiting time; a CBP detention is a customs hold on the goods.",
-    "test": "Goods are held under UFLPA. What are the importer's choices? Export them, or ask for an exception with evidence that traces every input.",
+    "test": "Goods are held under UFLPA. What are the importer's choices? Export or destroy them, trace every input to show UFLPA does not apply (an applicability review), or ask for an exception with clear and convincing evidence of no forced labor.",
     "see": [
       "uflpa",
       "withhold-release-order",
@@ -2427,7 +2429,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "short": "The five-character code of an item on the Commerce Control List. With the destination, the end user and the end use, it decides whether an export license is needed.",
     "ex": "Advanced GPUs are 3A090; servers and boards that contain them are 4A090.",
-    "vs": "The HTS code is for customs duty; the ECCN is for export licensing. An item has both.",
+    "vs": "The HTS code is for customs duty; the ECCN is for export licensing. One item can have both.",
     "test": "An item subject to the EAR fits no ECCN. What is it? EAR99: usually exportable without a license, except to embargoed places, listed parties or prohibited end uses.",
     "see": [
       "ear",
@@ -2523,7 +2525,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "short": "Extra US import duties that USTR (the US Trade Representative) sets after investigating another economy's practices; since July 24, 2026 they cover most goods from 60 economies that lack an enforced ban on imports made with forced labor.",
     "ex": "Since July 24, 2026 goods from Taiwan pay their normal duty plus a Section 301 duty that brings the total to 10 percent, unless an annex of the July 28, 2026 notice exempts them.",
-    "vs": "A Section 232 duty is set by product for national security, such as the 25 percent on certain advanced chips since January 15, 2026; a Section 301 duty answers another economy's practices and is set by country.",
+    "vs": "A Section 232 duty is set by product for national security, such as the 25 percent on certain advanced chips since January 15, 2026 (chips for US data centers are exempt); a Section 301 duty answers another economy's practices and is set by country.",
     "test": "Does a Section 301 duty depend on the HTS code or on the country of origin? Both: the country decides whether it applies and at what rate, and the HTS code decides whether an annex exempts the product.",
     "see": [
       "country-of-origin",
@@ -2757,7 +2759,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "check digit",
       "check digits"
     ],
-    "short": "The last digit of a GTIN, computed from the others, so most typing and reading errors are caught when the code is checked.",
+    "short": "The last digit of a code such as a GTIN or an NPI, computed from the others, so most typing and reading errors are caught when the code is checked.",
     "ex": "For 0 1 2 3 4 5 6 7 8 9 0, weights 3 and 1 from the right give 85; 90 minus 85 makes the check digit 5.",
     "vs": "A check digit catches typing errors; it does not prove that the number was licensed from GS1.",
     "test": "Do leading zeros change a GTIN's check digit? No: the weights start at the right, and zeros add nothing.",
@@ -3407,7 +3409,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "short": "An open-source checkout standard from OpenAI and Stripe, launched with ChatGPT's Instant Checkout on 2025-09-29, with Stripe's Shared Payment Token as the first payment method.",
     "ex": "A business publishes ACP checkout endpoints so a compatible agent can start a checkout and pass a payment token.",
-    "vs": "ACP covers checkout and payment credentials; UCP also covers catalog, carts, identity and orders.",
+    "vs": "ACP began with checkout and added carts, feeds, orders and sign-in on 2026-04-17, so it now overlaps with UCP, which Google launched.",
     "test": "Does implementing ACP list your products in ChatGPT? No: each AI platform runs its own process for which businesses take part.",
     "see": [
       "ucp",
@@ -3928,7 +3930,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "landed cost"
     ],
     "short": "The full cost of getting goods to the buyer: the price plus shipping, insurance, duties, taxes and fees.",
-    "ex": "Before shipping, the shopper's landed cost for the €100 jacket is €123.60: the price, the €3 duty and €20.60 of VAT on both, all paid at checkout under DDP.",
+    "ex": "Before shipping, the shopper's landed cost for the €100 jacket is €126: the price, the €3 duty, the €2 EU handling fee and €21 of VAT on all three, all paid at checkout under DDP.",
     "vs": "The price is what the seller asks; the landed cost is what the buyer ends up paying. Buyers use the same idea to compare suppliers, as the subject 'Freight cost analysis' shows.",
     "test": "Why show duties at checkout? So the shopper pays the full landed cost up front and gets no bill at the door.",
     "see": [
@@ -4218,7 +4220,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "short": "A model in which invoice or transaction data goes to the tax office as invoices are issued, without the tax office approving each one first.",
     "ex": "In France, sales to consumers and to foreign buyers, and some payment data, are e-reported through the company's PA.",
     "vs": "Clearance waits for the tax system's check; e-reporting just sends the data.",
-    "test": "Does Belgium require e-reporting as of December 2026? No: it is planned for 2028 and not yet in Belgian law.",
+    "test": "Does Belgium require e-reporting as of December 2026? Not yet: a law published on 2026-12-21 requires it from 2028-01-01.",
     "see": [
       "invoice-clearance",
       "plateforme-agreee"
@@ -4568,9 +4570,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "slashing",
       "slashed"
     ],
-    "short": "A penalty that destroys part of a validator's stake for provable cheating, such as proposing two blocks for one slot.",
+    "short": "A penalty that destroys part of a validator's stake, mainly for provable cheating, such as proposing two blocks for one slot.",
     "ex": "On Ethereum the first penalty is 1/4096 of the validator's balance, and more if many validators are slashed in the same period.",
-    "vs": "Being offline is not slashing: it costs only about the rewards the validator would have earned.",
+    "vs": "On Ethereum, being offline is not slashing: it costs about the missed rewards. Cosmos does slash for long downtime, by 0.01 percent.",
     "test": "Who may bear a slashing loss for Coinbase's customers? Coinbase's annual report says Coinbase may be responsible.",
     "see": [
       "crypto-staking"
@@ -5041,7 +5043,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "short": "The first topic of an Ethereum log: the Keccak hash of the event's signature, which names the type of event.",
     "ex": "ERC-20 Transfer logs have topic0 0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef.",
     "vs": "topic1 to topic3 hold the indexed fields, such as padded addresses, and data holds the rest.",
-    "test": "How do you find all ERC-20 transfers in raw logs? Filter topic0 on the Transfer signature hash.",
+    "test": "How do you find all ERC-20 transfers in raw logs? Filter topic0 on the Transfer hash and keep rows with no topic3, because NFT (ERC-721) transfers share the hash.",
     "see": [
       "varbinary"
     ],
@@ -5192,7 +5194,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "short": "An exchange run by smart contracts, where users usually swap tokens against a pool of tokens (an automated market maker) instead of an order book.",
     "ex": "dex.trades has one row per decoded swap event from protocols such as Uniswap and Curve.",
     "vs": "A centralized exchange matches orders in an order book on its own servers; a pool prices each swap from its token balances on the chain.",
-    "test": "Is a DEX swap one Transfer log? No: at least two, one for each token, plus the pool's Swap event.",
+    "test": "Is a DEX swap one Transfer log? Usually no: one for each ERC-20 token, plus the pool's Swap event. Native ETH, which Uniswap v4 pools accept, makes no Transfer log.",
     "see": [
       "order-book",
       "curated-table"
@@ -5754,8 +5756,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "pm": "less"
     },
     "match": [
-      "event log",
-      "logs"
+      "event log"
     ],
     "short": "An entry that a smart contract writes when something happens, such as a token transfer. It is stored with the transaction, and tools find it by contract address and by its topics.",
     "ex": "A USDC transfer writes a Transfer event: the sender and the receiver are topics, and the raw amount is the data.",
@@ -6207,7 +6208,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "prime contract change orders",
       "PCCO"
     ],
-    "short": "The approved change to the owner's contract with the general contractor. It raises or lowers the contract sum, and only then can the change be billed to the owner.",
+    "short": "The approved change to the owner's contract with the general contractor. It raises or lowers the contract sum, and the change can then be billed to the owner.",
     "ex": "The owner signed PCCO 12 for $40,000, and it went on the next owner pay application.",
     "vs": "A change order request (COR) asks for approval; the PCCO is the approved change.",
     "test": "In Procore's 2-tier setting, what goes into a PCCO? One or more potential change orders (PCOs).",

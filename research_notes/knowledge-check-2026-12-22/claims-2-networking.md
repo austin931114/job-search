@@ -453,7 +453,7 @@ The five texts that need a change are in findings_2.jsonl.
 ## What could not be checked, and why
 
 - interview.tw: its robots.txt does not allow this kind of reader. So these claims in network#t-stories are open: hired in 2025, asked for the exact command and the name of a setting, and 12 to 16 different stories.
-- linkedin.com (article about 250 interviews, named in network#t-limit, network#t-openq and network#t-stories): the site forbids automatic access.
+- linkedin.com (an AWS interviewer's public advice, 2020, named in network#t-limit, network#t-openq and network#t-stories): the site forbids automatic access.
 - teamblind.com (named in network#t-stories): its robots.txt does not allow this kind of reader. One file was loaded in the same step as the robots.txt. It was deleted unread.
 - Code blocks and sample outputs that the extract leaves out: the curl command in network#t-open, the list after "Check in this order:" in network#t-up, the query for CloudWatch Logs Insights in network#t-flow, the samples for dig, ss and traceroute, and the picture after "Ways out, from small to big:" in network#t-overlap.
 - The AWS commands and the commands that exist only on Linux were compared with their manuals, but not run. There is no account, and this machine is a Mac. Every option, filter name and field name of the AWS commands was looked up in the reference by a script. Run here: curl, nc, openssl, dig and nslookup (against a small DNS server on this machine), and Python for the address math.

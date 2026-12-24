@@ -742,7 +742,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "e": "Tries multiply: 3 x 3 x 3 = 27. This is how a small problem becomes a flood. Try again in one place only, wait longer each time, and stop.",
     "w": [
       "That is four layers of tries. There are three.",
-      "That is two layers.",
+      "That is 3 x 3, for two layers, or 3 + 3 + 3. Tries multiply, and there are three layers.",
       "",
       "That adds 3 and 3, for two layers. Tries multiply, and there are three layers."
     ],
@@ -1877,7 +1877,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "o": [
       "Nothing changes, because only the output tokens take time",
       "The time to the first token, because the model reads the prompt first",
-      "The output cost, because the model first writes out the long prompt again",
+      "The output cost, because the tokens of the long prompt count as output too",
       "Only the accuracy, because a long prompt confuses the model"
     ],
     "a": [
@@ -1887,7 +1887,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "w": [
       "Reading the prompt takes time too. The first token waits for it.",
       "",
-      "The model does not write the prompt out again, and the answers are as short as before. Only the input costs more.",
+      "The prompt counts as input. The answers are as short as before, so the output costs the same, and only the input costs more.",
       "A long prompt can hurt quality, but the change you can count on here is the wait for the first word."
     ],
     "s": "https://docs.nvidia.com/nim/benchmarking/llm/latest/metrics.html",

@@ -503,14 +503,14 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "\"Both jobs write code for customers, so I want the one with more customer contact. That is what I liked most in my last job.\"",
       "\"A product engineer builds one product for many users. Here I'd solve one customer's problem in their systems, in short cycles, and be judged by whether they use it. That is what I liked most in my last job.\"",
       "\"A forward deployed engineer is a solutions engineer who also codes. Here I'd bring my demos and my deals, show customers what the product can do, and write less code than before. That is what I liked most in my last job.\"",
-      "\"A forward deployed engineer builds the core features of the product, faster than the product team can. That is what I liked most in my last job.\""
+      "\"A forward deployed engineer builds the core features of the product for all its customers, faster than the product team can. That is what I liked most in my last job.\""
     ],
     "a": [
       1
     ],
     "e": "The best answer contrasts the two jobs: what is built, for whom, how fast, and how success is judged. Then it ties the choice to proof from your own work. In our question bank of 2026-12-23, this is the forward deployed question that comes back most, in 8 Palantir reports from October 2024 to March 2026. The contrast is our frame, not an employer's.",
     "w": [
-      "It does not say how the two jobs differ, which is what the question checks.",
+      "It names only one difference, more customer contact. It leaves out what you build, for whom, and how success is judged.",
       "",
       "It mixes up two jobs. A forward deployed engineer writes far more code than a solutions engineer, and has fewer demos.",
       "The product team builds the core product. A forward deployed engineer builds for one customer, and passes what many customers need back to the product team."

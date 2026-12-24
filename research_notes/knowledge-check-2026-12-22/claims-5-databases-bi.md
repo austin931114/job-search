@@ -377,7 +377,7 @@ Date of the check: 2026-12-22. 389 claims checked on a page. F numbers point to 
 | bi#t-walkthrough | five questions in every data analyst interview; a walkthrough takes 10 to 15 minutes | holds | https://www.kore1.com/data-analyst-interview-questions-2026/ https://www.analyticsengineering.com/guides/analytics-engineering-interview-kit |
 | bi#t-live | 30 to 60 minutes of live SQL | holds | https://getthedataoffer.substack.com/p/what-interviewers-are-actually-looking |
 | bi#t-live | a former Meta manager gives a coding task without AI | holds | https://getthedataoffer.substack.com/p/inside-the-data-interview-slawomir |
-| bi#t-live | explaining out loud under time pressure helped one engineer | holds | https://ameena5432.substack.com/p/what-the-current-job-market-taught |
+| bi#t-live | explaining out loud under time pressure helped one engineer | holds | a data engineer's personal blog (no link: the address names a private person) |
 | bi#t-takehome | Carrot: a 60-minute performance task; incident.io: a write-up with numbers | holds | https://job-boards.greenhouse.io/carrotfertility/jobs/6144245004 https://incident.io/blog/our-data-interview-process |
 | bi#t-speed | BigQuery advises against reading and writing the same data again and again | holds | https://cloud.google.com/bigquery/docs/best-practices-performance-compute |
 | bi#t-saas | ARR is usually MRR x 12; the parts of MRR; deferred revenue | holds | https://stripe.com/resources/more/what-is-arr-and-how-do-you-calculate-it https://stripe.com/resources/more/what-is-monthly-recurring-revenue https://stripe.com/resources/more/bookings-vs-arr-explained-what-each-is-and-how-businesses-should-use-both |

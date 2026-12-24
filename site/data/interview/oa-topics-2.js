@@ -63,7 +63,7 @@
         rows: [
           ["Items and time", "50 in 12 minutes. With extra time as an accommodation, the employer can give time and a half or double time, 18 or 24 minutes [[pi_cog pi_score pi_send]]"],
           ["Scoring", "Only right answers count, on a scale of 100 to 450 [[pi_score]]. Since May 2026 employers can show your fit to the job as a number out of 10 and filter by a minimum [[pi_may26]]"],
-          ["Attempts", "One by default. The employer can send it again, up to 2 more times. An invitation left unstarted until it expires, or started and not finished, uses an attempt [[pi_attempts]]"],
+          ["Attempts", "One by default. The employer can send it again, up to 2 more times. An invitation left unstarted until it expires, or started and not finished, uses an attempt [[pi_attempts pi_cog]]"],
           ["Moving around", "The official sample and PI's 2019 guide for employers show five items a page with Previous and Next buttons, so you can go back. PI's current pages don't say [[pi_sample pi_admin2019]]"],
           ["Official practice", "A 20-item sample in 4 minutes 48 seconds, the real pace, in one sitting and with no score to compare [[pi_sample]]"]
         ]
@@ -92,7 +92,7 @@
       points: ["**Do the math.** Three minutes for 20 items is 9 seconds each, so you won't solve them all.", "**Quick ones first.** Word meanings, simple number patterns and short sums.", "**Cap the rest.** Anything over about 15 seconds gets your best guess, not a blank.", "**Last 30 seconds.** Put an answer on every item, including the two you skipped.", "**No retake.** PI gives one attempt unless the employer sends another."],
       basis: "know",
       next: [
-        { q: "You only want a look at the test first?", a: "Take PI's official 20-item sample instead, because opening the real link and closing it uses your attempt [[pi_sample pi_attempts]]. An invitation that expires unstarted uses one too, so start it when you have 15 quiet minutes." },
+        { q: "You only want a look at the test first?", a: "Take PI's official 20-item sample instead, because opening the real link and closing it uses your attempt [[pi_sample pi_cog]]. An invitation that expires unstarted uses one too [[pi_cog]], so start it when you have 15 quiet minutes." },
         { q: "Can you go back to a skipped item?", a: "Probably: the official sample and PI's 2019 guide for employers show Previous and Next buttons, with five items a page [[pi_sample pi_admin2019]]. PI's current pages don't say, so leave a guess on any item you pass." },
         { q: "You need extra time?", a: "Ask for it as an accommodation: the employer can give time and a half or double time, 18 or 24 minutes [[pi_cog pi_score pi_send]]." }
       ],
@@ -116,7 +116,7 @@
       },
       why: "No employer in your tracker names Wonderlic. The habits are the ones in the topics \"Criteria CCAT and its shorter forms\" and \"PI Cognitive Assessment: 50 items in 12 minutes\", so practice there covers most of this.",
       more: [
-        "**Guess, don't skip.** Wonderlic advises a best guess and moving on, and advises against skipping an item to come back to it [[wl_cog wl_faq]]. It publishes no rule on random guessing, so avoiding blind clicks at the end is this guide's inference from its scoring, which weighs the effect of guessing [[wl_cog]].",
+        "**Guess, don't skip.** Wonderlic advises a best guess and moving on, and advises against skipping an item to come back to it [[wl_takers wl_faq]]. Its official sample says that guessing isn't likely to improve your score, but that you should mark your best choice when you think you know the answer [[wl_sample]]. So don't click blindly at the end.",
         "**Bank the early items.** The first items are the easiest, so answer them fast. The classic Wonderlic average is about 20 right [[wl_takers]]."
       ],
       breaks: [
@@ -137,7 +137,7 @@
       points: ["**10 minutes.** 45 is 2.5 times 18, and 2.5 times 4 is 10.", "**The fast method.** Compare the sizes instead of finding the rate.", "**The other way.** 18 divided by 4 is 4.5 gigabytes a minute, and 45 divided by 4.5 is 10.", "**10 to 12 seconds.** Do it in your head, because these tests allow no calculator.", "**Check the size.** Between twice and three times 18 means between 8 and 12 minutes."],
       basis: "know",
       next: [
-        { q: "An item takes more than 20 seconds?", a: "Give your best guess and move on, and don't plan to come back: that's Wonderlic's own advice [[wl_cog wl_faq]]. Its scoring weighs the effect of guessing [[wl_cog]], so avoid blind clicks at the end." },
+        { q: "An item takes more than 20 seconds?", a: "Give your best guess and move on, and don't plan to come back: that's Wonderlic's own advice [[wl_takers wl_faq]]. Don't click blindly at the end, though, because its official sample says that guessing isn't likely to improve your score [[wl_sample]]." },
         { q: "You'd like to put it off?", a: "Not for long: the link stays active for up to 14 days, and the employer can turn it off sooner [[wl_faq]]. First take the official practice, 5 questions in 72 seconds, on the same computer [[wl_takers]]." },
         { q: "The timed part ends, but more questions come?", a: "Those are the motivation and personality parts, 58 and 150 items, and they are untimed. Don't race through them: the whole test takes about 35 minutes [[wl_faq]]." }
       ],
@@ -246,13 +246,13 @@
       imp: "more",
       title: "Amazon's work style survey and work simulation",
       terms: ["work-style-assessment", "work-sample-simulation"],
-      what: "AWS says its online assessments can include a Work Style Assessment of 10 to 20 minutes and a work sample simulation of 20 to 60 minutes, which may include decisions based on its 16 Leadership Principles. How many you get depends on the role [[aws_hire amazon_lp]]. The Support Engineer II test added a multiple-choice technical test on profiles that you choose [[aws_test]].",
+      what: "AWS says its online assessments can include a Work Style Assessment of 10 to 20 minutes and a work sample simulation of 20 to 60 minutes, which may include decisions based on its 16 Leadership Principles. How many you get depends on the role [[aws_hire amazon_lp]]. For a support job in Taipei, a March 2025 candidate also describes multiple-choice theory questions on the areas they chose [[aws_test]].",
       table: {
         head: ["Part", "What it is", "How to handle it"],
         rows: [
           ["Work Style Assessment", "10 to 20 minutes of statements about how you work [[aws_hire]]", "Answer from real behavior, and the same way each time a theme comes back"],
           ["Work sample simulation", "20 to 60 minutes of messages, data and choices in a made-up workday [[aws_hire]]", "Read every message and attachment before acting. Choose what helps the customer and keeps the right people informed"],
-          ["Technical profiles, in some roles", "Multiple choice on the areas you pick", "Pick only areas you can go deep in. The Support Engineer II test went deep in each chosen profile [[aws_test]]"]
+          ["Technical profiles, in some roles", "Multiple choice on the areas you pick, in a candidate report [[aws_test]]", "Pick only areas you can go deep in, and set the depth from AWS's own lists [[aws_skills dea_guide]]"]
         ]
       },
       why: "Your Associate Delivery Consultant, AI/ML application at AWS is live, and AWS's general description lists both parts, though the number depends on the role, and only 2 of 9 ProServe candidate reports in an earlier note mentioned an online test. [[aws_hire coverage_fde]]",
@@ -398,7 +398,7 @@
           ["Retakes", "The employer's decision: retakes are a setting that it turns on or off [[hv_explain]]"]
         ]
       },
-      why: "Hilton puts HireVue first in about 6 candidate reports [[hilton_gd]]. UnitedHealth Group's own pages describe recorded answers of up to 3 minutes, which in most cases you can re-record up to 3 times, reviewed by a person [[uhg_hire uhg_video]]. Sovos lists a video step [[sovos_job]], and an April 2026 applicant describes a self-paced recorded video after its aptitude test (a candidate report) [[sovos_gd]].",
+      why: "A recorded video comes first in 4 of 9 Hilton analyst reports, 3 of them naming HireVue [[hilton_gd hilton_gd2]]. UnitedHealth Group's own pages describe recorded answers of up to 3 minutes, which in most cases you can re-record up to 3 times, reviewed by a person [[uhg_hire uhg_video]]. Sovos lists a video step [[sovos_job]], and an April 2026 applicant describes a self-paced recorded video after its aptitude test (a candidate report) [[sovos_gd]].",
       more: [
         { title: "The shape of a 90-second answer", items: [
           "Situation, about 15 seconds: where, when, and what was at stake.",
@@ -473,7 +473,7 @@
       basis: "frame",
       next: [
         { q: "How many notes can you keep in view?", a: "Three or four words on a sticky note, not a script. Willo flags answers that sound scripted or AI-written, though it says it can miss cases [[willo_faq]]." },
-        { q: "You slip while recording?", a: "Finish the answer, because the employer decides whether you get a retake at all. In Spark Hire, clarity and job words count for more than small grammar slips, by a search summary of its help center [[sparkhire_eng]]." },
+        { q: "You slip while recording?", a: "Finish the answer, because the employer decides whether you get a retake at all. In Spark Hire's AI review, clarity and job words have counted for more than small grammar slips since March 2026 [[sparkhire_eng]]." },
         { q: "They want a video that you record yourself?", a: "Treat it like an interview, not a casual message: check the light, the sound and the framing, and keep to the time. Nash's customer success posting, for one, asks for a Loom video of 2 to 3 minutes [[nash_job]]." }
       ],
       s: "sparkhire_ow willo_int"

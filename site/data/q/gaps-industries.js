@@ -175,7 +175,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "o": [
       "Calls go on unrecorded; add an alert for recording gaps",
       "Teams keeps the audio and uploads it when the recorder returns",
-      "New calls fail and live calls end; invite two recorders in parallel",
+      "New calls fail and live calls end; invite two recorders at once",
       "Only meetings stop; one-to-one calls are recorded by Teams itself"
     ],
     "a": [
@@ -209,7 +209,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "A broker must record calls from 2,000 desk phones that reach the carrier through one pair of session border controllers. Where should the recording copy come from?",
     "o": [
       "A recording app installed on each of the desk phones",
-      "The SBCs, which send each call to the recorder by SIPREC",
+      "The SBCs, which send a copy of each call by SIPREC",
       "A SIP proxy that forwards the signaling between phones",
       "The carrier, which sends recording files every night"
     ],
@@ -279,7 +279,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "A department director loved the pilot and wants all 120 workers on the tool next month. What should the customer success manager put in the plan first?",
     "o": [
       "Train all 120 workers in one week to start fast",
-      "Reviews with IT security, the county attorney and procurement",
+      "IT security, county attorney and procurement reviews",
       "A direct link from the tool into the state case system",
       "A discount large enough for the director to approve alone"
     ],
@@ -348,7 +348,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "A supervisor sends back an AI-drafted investigation narrative. Which gap matters most?",
     "o": [
-      "It leaves out evidence behind the disposition",
+      "It omits evidence behind the disposition",
       "It uses short paragraphs, not one long one",
       "It was drafted on a phone after the visit",
       "It does not name the tool that drafted it"
@@ -610,7 +610,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "o": [
       "A closed-won deal worth the full ceiling",
       "A closed-won deal worth the ceiling over the holders",
-      "A vehicle won; forecast the task orders pursued under it",
+      "A vehicle won; forecast the task orders under it",
       "Nothing, because $500 is too small to track"
     ],
     "a": [
@@ -645,7 +645,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "In FY2025, about 19 percent of federal contract dollars were obligated in September and 37 percent from July to September. What should a federal forecast do with this?",
     "o": [
-      "Weight awards toward July to September, and plan for slips",
+      "Weight awards toward July to September; plan for slips",
       "Spread expected awards evenly across the twelve months",
       "Ignore it, because each agency keeps its own fiscal year",
       "Move expected awards to October, when new money arrives"
@@ -1526,7 +1526,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "It works on any plan, because Functions run inside Shopify checkout",
       "Functions need Plus in every case, so upgrade or use Shopify Scripts",
       "It works if the Function is written in JavaScript instead of Rust",
-      "Custom apps with Functions need Plus; a public app with Functions works"
+      "Custom apps with Functions need Plus; public apps with them do not"
     ],
     "a": [
       3
@@ -1558,7 +1558,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "Overnight, 3,000 of a client's 40,000 products were disapproved in Merchant Center for a mismatched price. What do you check first?",
     "o": [
-      "Whether a recent rule or source change made feed prices differ from the landing pages",
+      "Whether a rule or source change made feed prices differ from the landing pages",
       "Whether the client's account is suspended, so you can appeal the suspension at once",
       "Whether the products have valid GTINs, since GTIN errors cause price disapprovals",
       "Whether the images are below 500 by 500 pixels, since that rule is enforced now"
@@ -1732,7 +1732,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "imp": {
       "solutions": "more"
     },
-    "q": "Why does Shopify let only DDP-capable carriers buy labels for these orders?",
+    "q": "Why does Shopify let the merchant buy only DDP labels for these orders?",
     "x": "A merchant on Shopify collects duties and import taxes at checkout for its UK shoppers.",
     "o": [
       "A DAP delivery bills the shopper at the door, so duty is paid twice.",
@@ -1776,7 +1776,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Charge Irish VAT; the buyer claims it back from Ireland.",
       "Charge German VAT and declare it through the One Stop Shop.",
       "Charge nothing, since software sold to businesses is exempt.",
-      "Charge nothing; write reverse charge and the buyer declares it."
+      "Charge none; write reverse charge so the buyer declares it."
     ],
     "a": [
       3
@@ -1856,10 +1856,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "w": [
       "Germany checks invoices later, in audits; there is no clearance step.",
       "",
-      "Belgium's 2026 mandate runs from seller to buyer over Peppol; e-reporting is only planned, for 2028.",
+      "Belgium's 2026 mandate runs from seller to buyer over Peppol; e-reporting starts only in 2028.",
       "Reporting cross-border sales to tax offices under ViDA starts only on 2030-07-01."
     ],
-    "s": "https://www.agenziaentrate.gov.it/portale/schede/comunicazioni/fatture-e-corrispettivi/faq-fe/risposte-alle-domande-piu-frequenti-categoria/modalita-di-trasmissione-delle-fatture-elettroniche-imprese",
+    "s": "https://www.agenziaentrate.gov.it/portale/documents/d/guest/appendix-a-technical-specifications-vers-1-9",
     "from": [
       "gaps-industries-2026-12-23:gi-tx-05"
     ]
@@ -1916,7 +1916,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "A fund holds ETH in Prime Vault and must sell part of it by 4:00 PM tomorrow. What should the plan do first?",
     "o": [
       "Place the sell order now, since Vault assets trade where they sit",
-      "Start a sweep to the trading balance today, and line up the approvers",
+      "Start a sweep to the trading balance today; line up the approvers",
       "Move the ETH to the Prime Custody omnibus wallet to keep it staked",
       "Ask Coinbase to skip the approvals, because the deadline is close"
     ],
@@ -1988,7 +1988,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "A Vault client holds 10,000 VELO and wants the new AERO. What must the notice tell them, and what will they get?",
     "x": "Prime notice of 2026-10-28: legacy AERO converts 1 for 1 and VELO at about 0.044 new AERO each, from November 2 to 6. Prime Trading converts automatically. Prime Vault balances do not convert.",
     "o": [
-      "Move the VELO to Prime Trading before November 2; they get about 440 AERO",
+      "Move VELO to Prime Trading before November 2; they get about 440 AERO",
       "Nothing to do; they get 10,000 AERO in the Vault on November 6",
       "Stake the VELO in the Vault before November 2; they get about 4,400 AERO",
       "Withdraw after November 6 to any wallet; they get about 440 VELO back"
@@ -1996,7 +1996,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "Vault balances did not convert, so a Vault client had to move the VELO to Prime Trading before the November 2 cut-off, or withdraw it to a wallet that supports the new token. At about 0.044 AERO per VELO, 10,000 VELO becomes about 440 AERO.",
+    "e": "Vault balances did not convert, so a Vault client had to move the VELO to Prime Trading before the November 2 cut-off. At about 0.044 AERO per VELO, 10,000 VELO becomes about 440 AERO.",
     "w": [
       "",
       "Vault balances did not convert automatically, and VELO does not convert 1 for 1.",
@@ -2168,7 +2168,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "They kept prices as integers instead of converting them to floats",
       "They requested the MBO data one symbol at a time",
       "They sorted the records by ts_recv instead of by ts_event",
-      "They took size out on trade and fill records as well as on cancels"
+      "They took size out on trades and fills as well as on cancels"
     ],
     "a": [
       3
@@ -2235,7 +2235,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "A customer merges records from two Databento datasets, sorts them by ts_event, and finds records out of order for one symbol. What do you tell them?",
     "o": [
-      "Sort by ts_recv, the capture time, which always increases for a symbol",
+      "Sort by ts_recv, the capture time, which never goes backwards per symbol",
       "Sort by ts_event again, but in UTC, because each venue records its local time",
       "Add ts_in_delta to ts_event, which gives the true time of each event",
       "Sort by the sequence field alone, which is the same across datasets"
@@ -2243,7 +2243,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "ts_event is the venue's clock: it is not adjusted, can repeat or go backwards, and some venues give only milliseconds. ts_recv is Databento's hardware capture time, guaranteed to increase for each symbol, and the docs sort by it.",
+    "e": "ts_event is the venue's clock: it is not adjusted, can repeat or go backwards, and some venues give only milliseconds. ts_recv is Databento's hardware capture time, guaranteed never to go backwards for a symbol, and the docs sort by it. Records can share a ts_recv, so use a stable sort.",
     "w": [
       "",
       "All the timestamps are already nanoseconds since 1970 in UTC, so the time zone is not the problem.",
@@ -2278,7 +2278,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       1
     ],
-    "e": "ES is a product, not a CME raw symbol. ES.FUT with stype_in parent returns every ES future; ESH7 as a raw symbol, or ES.c.0 as a continuous symbol, would also work.",
+    "e": "ES is a product, not a CME raw symbol. ES.FUT with stype_in parent returns all ES futures and futures spreads; ESH7 as a raw symbol, or ES.c.0 as a continuous symbol, would also work.",
     "w": [
       "ESZ6 expired on 2026-12-18, so it has no trades on 2026-12-21.",
       "",
@@ -2419,7 +2419,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "o": [
       "It can win, because 10.00 is far above the 0.40 floor",
       "It must be cut to 15 seconds before it can qualify",
-      "It is below the 12.00 floor for 30 seconds, so it cannot win",
+      "It misses the 12.00 floor for 30 seconds and cannot win",
       "It can win only if it asks for the first slot in the pod"
     ],
     "a": [
@@ -2457,7 +2457,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "On an SSAI stream, a verification vendor counts 30 percent fewer impressions than the stitcher, and says most calls came from a few data center addresses. What is the likeliest cause?",
     "o": [
       "The pod held more ads than the request's maxseq allowed",
-      "The mezzanine file was missing, so error 407 fired on many of the ads",
+      "The mezzanine file was still downloading, so error 407 fired on many ads",
       "The app's app-ads.txt file lists the wrong seller",
       "The stitcher's calls lack X-Device-IP and X-Device-User-Agent"
     ],
@@ -2633,7 +2633,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "Last month a subcontractor billed $500,000 of chillers as stored materials in column F of the G703. This month they are installed and nothing new arrived. How should this month's line read?",
     "o": [
       "F keeps $500,000, because the owner already paid for it",
-      "The $500,000 leaves F and is entered in E; G is unchanged",
+      "The $500,000 moves from F to E, and G stays the same",
       "E gets $500,000 and F keeps it, so G rises by $500,000",
       "D rises by $500,000, and E and F are both zero"
     ],

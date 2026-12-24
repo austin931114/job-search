@@ -135,7 +135,7 @@ The only consequence Amazon itself is reported to state is possible disqualifica
   - Some employees debated the ban internally. One reportedly called AI use possibly "dishonest or unprofessional", while another view called it "raising the bar".
 
   Source: [ITPro (UK)](https://www.itpro.com/uk/business/careers-and-training/amazon-bans-ai-tools-during-job-interviews)
-- [Press, Snippet] **A dissenting former employee.** Nick Dimitrov, described as a former Amazon Bar Raiser and speaking only for himself, told GeekWire (2025): "In technical/coding tests, candidates would be foolish not to use AI help". GeekWire added that some Amazon teams "increasingly devise their Online Assessment questions knowing that people use AI". [GeekWire](https://www.geekwire.com/2025/is-it-cheating-ai-use-during-job-interviews-sparks-debate-over-whether-to-restrict-emerging-tools/)
+- [Press, Snippet] **A dissenting former employee.** A former Amazon Bar Raiser, speaking only for themself, told GeekWire (2025): "In technical/coding tests, candidates would be foolish not to use AI help". GeekWire added that some Amazon teams "increasingly devise their Online Assessment questions knowing that people use AI". [GeekWire](https://www.geekwire.com/2025/is-it-cheating-ai-use-during-job-interviews-sparks-debate-over-whether-to-restrict-emerging-tools/)
 
 **Consequences in practice: press and candidate reports**
 - [Press] **The Interview Coder case** (coding internship, 2025). NBC reports that Columbia student Roy Lee recorded himself using his AI tool in an Amazon internship interview. Lee says he received an offer and "rejected it himself". [NBC News](https://www.nbcnews.com/tech/tech-news/columbia-university-student-trolls-big-tech-ai-tool-job-applications-rcna198454)

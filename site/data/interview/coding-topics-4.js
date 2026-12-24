@@ -5,7 +5,7 @@
   var G = window.INTERVIEW.coding;
   G.topics = (G.topics || []).concat([
     { id: "classes", group: "practical", imp: "more", title: "A class design task: a small bank, with rules kept as data",
-      why: "Object-oriented tasks are 15 of 100 Python questions (our count): a simple bank with classes for accounts and transactions (PY-007, Shopify) [[c-shopify-bank]], an in-memory file store (PY-004, Atlassian software engineer II) [[c-atlassian]], fixing one bug in a class and then extending it (PY-036, American Express) [[c-amex]], a parser that evaluates rules with operators (PY-001, Stripe) [[c-stripe-swe]] and an extensible expense rules engine (PY-090, Rippling, prep site). [[p-rippling-rules]] Inheritance and interfaces come up too: a child class that reuses its parent's counts (PY-060, Apple Maps analytics engineer) [[c-apple-maps]], an LRU cache whose storage can be swapped (PY-065, Shopify, prep site) [[p-shopify-hello]] and a command-line tool with cloud providers behind one interface (PY-089, HeyGen, prep site). [[p-heygen]] Card numbers sorted into types by length and prefix rules that changed mid-interview (PY-015, Capital One) [[c-capone-swe]] are rules as data again.",
+      why: "In 15 of 100 reported Python questions: a simple bank (Shopify) [[c-shopify-bank]], an in-memory file store (Atlassian) [[c-atlassian]], fix a class and then extend it (American Express) [[c-amex]], and rules that keep growing (Stripe, Rippling). [[c-stripe-swe p-rippling-rules]] At Capital One, the rules for card numbers changed in the middle. [[c-capone-swe]]",
       what: "List the operations and what each returns first. Keep one store per noun, check every input before changing anything, and say how a failure is reported. Keep business rules in data, so a new rule is a new row and not new code.",
       more: [
         { title: "A small bank, built so later stages fit (tested in Python 3.14)",
@@ -248,7 +248,7 @@
       s: "c-shopify-bank c-atlassian c-amex c-stripe-swe p-rippling-rules c-apple-maps p-shopify-hello p-heygen c-capone-swe py-functions py-operator py-bisect py-abc",
       terms: ["edge-case", "happy-path"] },
     { id: "stages", group: "practical", imp: "more", title: "A build whose requirements grow in stages",
-      why: "Practical builds are 15 of 100 Python questions (our count). An in-memory database built up in stages is a reported online test (PY-033, Ramp AI engineer) [[c-ramp-ai]]. Elicit's own hiring post describes a 60-minute exercise in which \"we play product manager\" and ask for a series of changes to a small web app. [[elicit]] A Capital One candidate designed and built a refund feature in an existing repo (PY-014). [[c-capone-swe]]",
+      why: "Practical builds are in 15 of 100 reported Python questions. One online test at Ramp builds an in-memory database in stages. [[c-ramp-ai]] Elicit describes a 60-minute exercise in which \"we play product manager\" and ask for changes to a small web app. [[elicit]] A Capital One candidate built a refund feature in an existing repo. [[c-capone-swe]]",
       what: "The task arrives in levels: a basic store, then a query, then time, then history or undo. Read every level you can see first. Finish and test each level before the next, and build level 1 so that level 3 does not need a rewrite.",
       more: [
         { title: "Levels 1 to 3 of a key-value store (tested in Python 3.14)",
@@ -317,7 +317,7 @@
       terms: ["clarifying-question", "happy-path"],
       see: "se#t-takehome se#t-assessment" },
     { id: "debugrepo", group: "practical", imp: "more", title: "Debugging a small repo with several bugs and failing tests",
-      why: "Repo debugging is 10 of 100 Python questions (our count): find the faulty code in a project with failing tests (PY-003, Stripe) [[c-stripe-swe]], about five planted bugs in a booking simulation with AI allowed (PY-009, Bloomberg) [[c-bloomberg]], a merchant who saw every payer's payments because a user id was not checked (PY-013, Capital One) [[c-capone-swe]], fixing bugs with the platform's AI agent until all tests pass (PY-023, Salesforce) [[c-salesforce]], and one bug plus one feature with Claude (PY-043, Capital One). [[c-capone-swe2]] A full-stack version adds a page and an API: find and fix the bugs in a movie watch list app, AI allowed (PY-074, Amazon, prep site). [[p-amzn-watch]]",
+      why: "In 10 of 100 reported Python questions: a project with failing tests (Stripe) [[c-stripe-swe]], about five planted bugs in a booking simulation (Bloomberg) [[c-bloomberg]], a user id that nobody checked (Capital One) [[c-capone-swe]], and bugs to fix with an AI agent until all tests pass (Salesforce). [[c-salesforce]]",
       what: "Run all the tests first and read every failure. Group the failures by cause and fix the shared cause first, one change at a time, rerunning everything after each. Watch for a test that passes for the wrong reason.",
       more: [
         { title: "A practice repo with three bugs (tested in Python 3.14)",
@@ -407,7 +407,7 @@
       terms: ["trace-by-hand", "unit-test"],
       see: "se#t-unfamiliar" },
     { id: "review", group: "practical", imp: "less", title: "Code review and refactoring someone else's code",
-      why: "Code review is 4 of 100 Python questions (our count): review and refactor a prewritten Tennis Kata solution (PY-010, ServiceNow) [[c-servicenow]], explain an existing codebase for 90 minutes (PY-026, Datadog) [[c-datadog-walk]], and add a feature to an unfamiliar repo with AI help and explain every change (PY-082, Ramp, prep site). [[p-ramp-defend]] All 6 software engineer postings in our count name tests, version control and code review. Less important as a round of its own.",
+      why: "In 4 of 100 reported Python questions: review and refactor a prewritten solution (ServiceNow) [[c-servicenow]], explain a codebase for 90 minutes (Datadog) [[c-datadog-walk]], and explain every change of a feature built with AI help (Ramp). [[p-ramp-defend]] All 6 software engineer postings in our count name code review.",
       what: "Read for correctness first, then for risk, then for clarity. Say what you would change and why, the biggest problem first. Before you refactor, pin today's behavior with tests.",
       more: [
         { title: "A short function to review (tested in Python 3.14)",
@@ -458,7 +458,7 @@
       terms: ["edge-case", "unit-test"],
       see: "se#t-unfamiliar" },
     { id: "airound", group: "practical", imp: "more", title: "A timed round with an AI assistant allowed",
-      why: "AI-assisted coding is the largest Python tag, 36 of 100 questions (our count). Canva replaced its computer science fundamentals screen with AI-assisted coding for backend and frontend roles, allows tools such as Copilot, Cursor or Claude, and looks for clarifying questions and for finding and fixing problems in AI code. [[canva]] Reports include an agentic round with Claude where the candidate ran short of time (PY-043, Capital One) [[c-capone-swe2]], a Shopify round in your own editor with AI tools (PY-064 to PY-066) [[p-shopify-hello]] and a Ramp task to defend an AI-assisted change (PY-082). [[p-ramp-defend]] AngelList describes a take-home with a Claude assistant provided, followed by a pull request that ships to production (May 2026). [[angellist]] Elicit's post on its 60-minute exercise does not mention AI tools [[elicit]], but an earlier Elicit post (January 2024) encourages candidates to use their usual coding assistant in moderation, judged by one question: does the candidate understand the code? [[elicit-ai]]",
+      why: "The largest group of Python questions in our count: 36 of 100. Canva replaced its computer science screen with it, and looks for clarifying questions and for finding and fixing problems in AI code. [[canva]] Elicit judges by one question: does the candidate understand the code? [[elicit-ai]] One Capital One candidate ran short of time. [[c-capone-swe2]]",
       what: "Plan before you prompt. Ask the tool for small pieces, read and run everything it writes, and let the tests be the judge. Be ready to explain every line you kept and why you threw the rest away.",
       more: [
         { title: "A 60-minute plan (our advice)",
@@ -516,7 +516,7 @@
       terms: ["agentic-loop", "live-coding"],
       see: "se#t-aicoding devops#t-ai bi#t-live" },
     { id: "tests", group: "practical", imp: "more", title: "Tests and edge cases as the follow-up",
-      why: "Python testing is 5 of 100 questions (our count): write a unit test for the feature you added (PY-030, Apple) [[c-apple-ai]], a two-part exercise whose second part hid a bug (PY-018, Coinbase) [[c-coinbase]], and tests in a nested JSON task (PY-053). [[p-meta-json]] All 6 software engineer postings in our count name tests. It is the follow-up to almost every other topic here.",
+      why: "In 5 of 100 reported Python questions: a unit test for the feature you added (Apple) [[c-apple-ai]], an exercise whose second part hid a bug (Coinbase) [[c-coinbase]], and tests in a nested JSON task. [[p-meta-json]] All 6 software engineer postings in our count name tests.",
       what: "When they ask how you would test it, name the cases before the code: normal, empty, one item, ties, boundaries, bad input and very large input. Write the fixed cases as one parametrized test, and compare with a slow version on random input.",
       more: [
         { title: "Tests for the sliding window sum (tested)",

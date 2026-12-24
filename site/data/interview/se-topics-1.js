@@ -513,7 +513,7 @@
         "If the brief says very little, ask. It may be short on purpose. The author of a survey published in 2023 tells companies to do this, and to offer a call, to see who asks questions. [[survey]]",
         "Write down the one sentence that they should repeat to a colleague afterwards.",
         "Have a backup: screenshots in the right order, a second account, one recorded minute.",
-        "Send an agenda first. One Datadog candidate invented a company and gave each of the five people in the panel a role, duties and worries. Later they heard that this had set them apart. [[oscar]]"
+        "Send an agenda first. One Datadog candidate invented a company and gave each of the five people in the panel a role, duties and worries. Later they heard that this had set them apart (a personal blog, 2022, not linked because its address names a private person). GitLab's panel brief has the same parts: a scenario company, the title of each person who attends, and an agenda that you set in the first minutes. [[gl_panel]]"
       ],
       next: [
         { q: "\"Can it do this?\" (It cannot.)", a: "\"Not today. What would you use it for?\" Then show the closest thing, or write it down for after." },

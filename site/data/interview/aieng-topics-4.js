@@ -1,5 +1,5 @@
 // Applied AI engineer interview guide, part 3d: AI product sense, and the AI business analyst and enablement topics.
-// Row ids such as AI-047 are the rows of research_notes/Data AI interview question bank/ai-llm.md. Our bank has almost
+// The evidence behind each "why" is by row in research_notes/Data AI interview question bank/ (ai-llm.md, and coverage-ai-llm.md for which topic answers which row). Our bank has almost
 // no question-level reports for AI business analyst and enablement titles, so those tags rest on the postings counted in
 // job-postings-depth.md. Every company and number in an example is made up and was checked by hand.
 (function () {
@@ -8,7 +8,7 @@
     {
       id: "ps-nollm", group: "product", imp: "more",
       title: "When not to use an LLM, and how to prove it",
-      why: "An Autodesk principal engineer asked a candidate to justify an LLM where if-else rules could map requests to an API call (AI-047) [[autodesk]]. BJAK's finance agent posting asks for judgment on AI against rules or human review, and 3 of the 7 AI engineer postings ask for it [[depth]]. Only 1 row in our count, but tagged More important because every other design answer depends on this judgment.",
+      why: "Every other design answer depends on this judgment. An Autodesk engineer asked a candidate to justify an LLM where if-else rules could do the job [[autodesk]]. 3 of the 7 AI engineer postings ask for this judgment [[depth]].",
       what: "Use plain code when the answer is already known or the rule is simple. Use an LLM when the input is messy language that rules cannot cover. Prove the choice by running both on the same test set and comparing accuracy, cost and speed.",
       terms: ["workflow-or-agent", "text-to-sql"],
       see: "design#t-agents",
@@ -47,7 +47,7 @@
     {
       id: "ps-metrics", group: "product", imp: "more",
       title: "Success metrics for an AI feature, and fixing one that users call useless",
-      why: "Asked as how to define success metrics for an AI feature (credited to Perplexity), how to fix a tutor feature that users call useless and how to fix confident wrong answers (credited to Google DeepMind and Google), and how to measure an LLM project's efficiency and quality (NVIDIA) (AI-103, AI-112, AI-107, AI-110) [[aced_ai]] [[aced_pm]]. 9 rows in our count are product sense, most of them for product manager titles [[bank]], and 3 of the 5 AI business postings ask for measuring value [[depth]]. Opinion questions come up in the same rounds: Autodesk asked for a candidate's overall vision for AI (AI-045) [[autodesk]], and a prep guide credits Anthropic with asking which generative AI skills will matter next year (AI-104) [[aced_ai]].",
+      why: "9 questions in our count are about product sense, most for product managers [[bank]]: define success for an AI feature, or fix one that users call useless [[aced_ai aced_pm]]. 3 of the 5 AI business postings ask for measuring value [[depth]].",
       what: "Pick one success metric that shows the user's job got done, a few guardrail metrics that must not get worse, and the quality and cost numbers under them. When users call a feature useless, find out who and why before you change the model.",
       terms: ["guardrail-metric", "ab-test", "error-analysis"],
       see: "se#t-value",
@@ -86,7 +86,7 @@
     {
       id: "ps-prompt", group: "product", imp: "more",
       title: "Writing a prompt as a skill: structure, examples, output format and testing",
-      why: "A prompt-writing task was part of ServiceNow's campus online test, Tredence asked for a detailed prompt for a complex case written live (AI-050, AI-062), and making output more creative is credited to Google and Apple (AI-108) [[servicenow]] [[tredence]] [[aced_pm]]. 4 of the 5 AI business postings ask for prompting, and NICE asks for writing and improving prompts that shape agent behavior [[depth]].",
+      why: "ServiceNow put a prompt-writing task in an online test [[servicenow]], and Tredence asked for a detailed prompt written live [[tredence]]. 4 of the 5 AI business postings ask for prompting [[depth]].",
       what: "A good prompt gives the role, the task, the context it needs, the rules, the output format and a few examples, in a clear order. It is written for a test set, not for one example, and it is changed only when the test set shows the change helps.",
       terms: ["system-prompt", "structured-outputs", "genai-prompt"],
       table: { head: ["Part", "What to write"], rows: [
@@ -160,7 +160,7 @@
     {
       id: "ps-intake", group: "product", imp: "more",
       title: "Use case intake and prioritization (AI business analyst and enablement)",
-      why: "Our bank has almost no question-level reports for AI business analyst and enablement titles, so this tag rests on the postings: 3 of 5 ask for discovery, requirements and workshops (QTS, ELLKAY, NICE), and all 5 ask for building, configuring or testing agents [[depth]]. Tagged More important because discovery is the core skill those postings name, but it is not checked against interview reports.",
+      why: "3 of the 5 AI business postings ask for discovery, requirements and workshops, and all 5 for building, configuring or testing agents [[depth]]. We found almost no interview reports for these titles, so the tag rests on the postings.",
       what: "Intake is how ideas for AI use cases come in and get sorted. You ask every idea the same questions, score value against effort and risk, and pick a few to pilot, each with a baseline and a success measure.",
       table: { head: ["Question for each idea", "Why it matters"], rows: [
         ["What task, who does it, how often, and how long it takes now", "It is the baseline for value, such as hours saved a week"],
@@ -196,7 +196,7 @@
     {
       id: "ps-rollout", group: "product", imp: "more",
       title: "Rolling out an enterprise assistant: adoption, training and return on investment",
-      why: "From the postings, not from interview reports: QTS asks for scaling Microsoft 365 Copilot, prompt coaching and adoption measures, Leidos for responsible AI adoption, and ELLKAY for time saved, throughput and cost avoided [[depth]]. Our bank has no question-level report for these titles. That is a limit of the search, not proof that interviews skip it, so the postings set the tag: More important for AI business and enablement interviews.",
+      why: "AI business postings ask for it: QTS for scaling Microsoft 365 Copilot and measuring adoption, Leidos for responsible adoption, and ELLKAY for time saved and cost avoided [[depth]]. We found no interview report for these titles, so the tag rests on the postings.",
       what: "A rollout moves from a pilot group to everyone in waves, with training, a champion in each team, and numbers for adoption and value. Licenses that nobody uses are the most common waste.",
       terms: ["use-case-adoption"],
       table: { head: ["Stage", "What you measure"], rows: [
@@ -232,7 +232,7 @@
     {
       id: "ps-govern", group: "product", imp: "more",
       title: "Governance and data risk: who may use what, and what must be reviewed",
-      why: "Asked as how to balance speed against safety and when to delay a launch (credited to OpenAI, for a product manager), as designing an AI system that screens resumes (credited to Microsoft), and in Handshake's question on keeping personal data from an outside provider (AI-113, AI-111, AI-007) [[aced_pm]] [[handshake]]. An Altimetrik question on governance in the product lifecycle is undated and left out of our count (AI-081) [[bank]]. 4 of the 7 AI engineer postings and 3 of the 5 AI business postings ask for governance, privacy or human oversight [[depth]].",
+      why: "4 of the 7 AI engineer postings and 3 of the 5 AI business postings ask for governance, privacy or human oversight [[depth]]. Handshake asked how to keep personal data from an outside provider [[handshake]], and a prep guide has when to delay a launch [[aced_pm]].",
       what: "AI governance is the set of rules for which AI tools and data may be used, which uses need a review, who is accountable, and how the results are checked over time. It works best as a few clear gates in the normal product process, not as a separate committee for everything.",
       terms: ["model-risk", "human-approval", "audit-log"],
       table: { head: ["Gate", "Question", "Example of a control"], rows: [

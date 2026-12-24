@@ -55,7 +55,7 @@ window.GUIDE = (window.GUIDE || []).concat([
           "**Cascade or speech-to-speech model?** A cascade when control matters: a chosen voice, an audit transcript, text checked before speech, the customer's own model. Speech-to-speech when natural timing matters more than control and easy testing.",
           "**Where does the time go in one reply?** The silence wait that ends the turn, the final transcript, the model's first token, the first audio, and the network both ways. The turn wait and model usually cost most.",
           "**How do you make it faster?** Stream every stage, place the parts near each other and the phone network, use a fast model for the first sentence, and start a draft on an early end-of-turn guess.",
-          "**What does the caller hear while a tool runs?** Silence, unless you plan for it: say what is happening ('Let me pull up that order') or set a filler, which ElevenLabs can speak after 0.5 to 8 seconds.",
+          "**What does the caller hear while a tool runs?** Silence, unless you plan for it: have the agent say what it is doing ('Let me pull up that order'), or play a sound. ElevenLabs offers both for tools.",
           "**Why does speech to text miss names and numbers?** Phone audio is narrowband (often 8 kHz), noisy and full of rare words. Add custom vocabulary, read key values back, and offer the keypad for long numbers."
         ]
       },
@@ -95,7 +95,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tier": "less",
         "ul": [
           "**ElevenLabs, Forward Deployed Engineer:** the customer case round is solved with its own voice and chat agents (ElevenAgents), so turn-taking, latency and transfers shape any design you draw.",
-          "**NICE, AI Interactions Engineer CX:** the job designs, builds and tests AI agent conversations for voice and chat, with personas, prompts and handover, and the technical panel goes into conversation design.",
+          "**NICE, AI Interactions Engineer CX:** the job designs, builds and tests AI agents, with dialog flows, intents, personas and prompts, and leads conversational design workshops. Expect voice and handover questions too (inferred, not in the posting).",
           "**Telnyx, Forward Deployed Engineer (GTM):** the posting says its agents run on Telnyx's own voice, messaging and AI APIs, so you build on the speech loop and the phone numbers yourself.",
           "**Kin Insurance, Revenue Operations Analyst (AI agents):** the job runs QA across AI phone agents that qualify callers and transfer them, and listens to call recordings; latency, interruptions and transfers are what you score.",
           "**Talkdesk, Associate Solutions Engineer:** candidates were asked about its Customer Experience Automation (CXA) AI agents in 2025 and in 2026, and the panel demo runs on a Talkdesk instance."
@@ -113,7 +113,7 @@ window.GUIDE = (window.GUIDE || []).concat([
           "**Fill the wait.** If a tool is slow, the agent says a short line or a filler instead of leaving silence.",
           "**Speak.** Text to speech starts on the first sentence, so the caller hears audio before the whole reply exists.",
           "**Keep listening.** If the caller speaks over the agent with more than 'okay' or 'mm-hm', the agent stops the audio, keeps in the history only what was actually spoken, and goes back to listening.",
-          "**Hand over or end.** If the task needs a person, a transfer tool moves the call. ElevenLabs offers a conference transfer by default, SIP REFER when the SIP trunk allows it, and a warm transfer in which the person hears the agent's summary first."
+          "**Hand over or end.** If the task needs a person, a transfer tool moves the call. On a SIP trunk, ElevenLabs offers a conference (the default) or SIP REFER (if the trunk allows it), both cold. Its warm transfer, where the person hears a summary first, needs a Twilio or Exotel number."
         ]
       },
       {
@@ -187,7 +187,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "part": "deep",
         "h": "Deep dive: a second example, the slow tool",
         "tier": "less",
-        "p": "A made-up case. 1,000 test calls show a median mouth-to-ear gap of 1,050 ms, which meets Twilio's target, but a p95 of 2,300 ms. Split by stage, most slow replies include a calendar lookup of about 1.2 seconds. The fix: say 'Let me check the calendar' at once, run the lookup in parallel, cache the day's open times, and set a filler for the rare lookup that is still slow (ElevenLabs can speak one after 0.5 to 8 seconds of waiting, 3 seconds suggested, once per turn). ElevenLabs, for example, says its fastest voices have a median model latency of about 100 ms, not counting network and app time, so changing the voice would not have helped."
+        "p": "A made-up case. 1,000 test calls show a median mouth-to-ear gap of 1,050 ms, which meets Twilio's target, but a p95 of 2,300 ms. Split by stage, most slow replies include a calendar lookup of about 1.2 seconds. The fix: say 'Let me check the calendar' at once, run the lookup in parallel, cache the day's open times, and play a sound while a rare slow lookup runs. (ElevenLabs' soft timeout is for a slow model: one filler per turn after 0.5 to 8 seconds, 3 suggested.) ElevenLabs, for example, says its fastest voice models have a median latency of about 100 ms, not counting network and app time, so changing the voice would not have helped."
       },
       {
         "part": "deep",
@@ -310,14 +310,14 @@ window.GUIDE = (window.GUIDE || []).concat([
         "why": "Turn timeout of 1 to 30 seconds, interruptions and when to turn them off, up to 300 ignore terms, soft timeout fillers of 0.5 to 8 seconds once per turn, turn eagerness (undated; read 2026-12-23)."
       },
       {
-        "title": "ElevenLabs docs: Transfer to human",
-        "url": "https://elevenlabs.io/docs/agents-platform/customization/tools/system-tools/transfer-to-human",
+        "title": "ElevenLabs docs: Transfer to number",
+        "url": "https://elevenlabs.io/docs/eleven-agents/customization/tools/system-tools/transfer-to-number",
         "why": "Conference, SIP REFER, cold and warm transfers, for phone calls only (undated; read 2026-12-23)."
       },
       {
         "title": "ElevenLabs docs: Latency optimization",
         "url": "https://elevenlabs.io/docs/developers/best-practices/latency-optimization",
-        "why": "Median model latency of about 100 ms for its fastest voices, not counting network and app time, and streaming advice (undated; read 2026-12-23)."
+        "why": "Median model latency of about 100 ms for its fastest voice models, not counting network and app time, and streaming advice (undated; read 2026-12-23)."
       },
       {
         "title": "Deepgram docs: Flux quickstart",
@@ -443,10 +443,10 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tier": "less",
         "ul": [
           "**Talkdesk, Associate Solutions Engineer:** the main test is a panel demo built on a Talkdesk instance for a made-up client, so IVR flows, queues, routing, WEM, average handle time and first contact resolution are the words of every demo. The posting names Amazon Connect, Genesys, NICE and Five9, and the panel has raised competitors.",
-          "**NICE, AI Interactions Engineer CX:** the posting lists CCaaS, ACD and IVR integrations as an advantage, and every AI agent the job builds hands over to a contact center, CXone or a rival's.",
+          "**NICE, AI Interactions Engineer CX:** the posting lists CCaaS, ACD and IVR integrations as an advantage, and NICE's Cognigy AI agents run in CXone or with a rival's contact center.",
           "**Kin Insurance, Revenue Operations Analyst (AI agents):** QA across AI phone agents, dashboards and A/B tests, built on contact center numbers such as transfers and handle time; the posting also names contact center systems among its bonus skills.",
           "**ElevenLabs and Telnyx, Forward Deployed Engineers:** their customers run contact centers, so a design has to fit the customer's queues, transfers and reports.",
-          "**Also:** RainFocus (Client Care Analyst) measures its desk on handle times, and the Alarm.com Program Manager role sets service desk measures, where first contact resolution is a standard one."
+          "**Also:** RainFocus (Client Care Analyst) measures its desk on handle times, and the Alarm.com Program Manager role advises on department KPIs; for its IT service desk, first contact resolution is a common one."
         ]
       },
       {
@@ -457,7 +457,7 @@ window.GUIDE = (window.GUIDE || []).concat([
           "**A customer calls** a number the platform owns, or one carried over from the old provider (ported in).",
           "**The IVR or AI agent answers:** it greets, checks identity, asks the reason, and solves what it can, such as an order status or a payment date.",
           "**If a person is needed, the ACD queues the contact** with what was learned: the reason, the skill needed, the language and any priority.",
-          "**Routing picks the agent:** the longest idle agent with the skill, the best skill match, a preferred agent, or an AI-assisted match. NICE lists these methods, and Genesys widens the pool ring by ring with bullseye routing when nobody in the first ring is free. Genesys Cloud's Best Available Skills, for example, takes the 100 agents who have been idle longest and picks the one with the highest average rating in the needed skills.",
+          "**Routing picks the agent:** the longest idle agent with the skill, the best skill match, a preferred agent, or an AI-assisted match. Genesys lists all four methods, and it widens the pool ring by ring with bullseye routing when nobody in the first ring is free. Genesys Cloud's Best Available Skills, for example, takes the 100 agents who have been idle longest and picks the one with the highest average rating in the needed skills.",
           "**The agent handles it** with the customer's history on screen (a screen pop from the CRM), may put the caller on hold, and then does after-contact work: notes and a disposition code, the reason and outcome of the contact.",
           "**The platform keeps the recording and the transcript.** Quality management scores a sample, or every contact with AI, and supervisors coach from the results.",
           "**Analytics count the numbers per interval,** and workforce management compares real volume with the forecast and changes the schedule."
@@ -538,7 +538,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "h": "Deep dive: more follow-up questions",
         "tier": "less",
         "ul": [
-          "**What is workforce management?** Forecasting contacts per interval, working out how many agents are needed, building schedules, and checking during the day that agents follow them (adherence). Occupancy, time on contacts over time on contacts plus idle time in Amazon Connect's formula, shows whether the plan overloads people."
+          "**What is workforce management?** Forecasting contacts per interval, staffing and scheduling to match, and checking that agents follow the schedule (adherence). Occupancy, the share of time spent on contacts, shows whether people are overloaded."
         ]
       },
       {
@@ -575,7 +575,7 @@ window.GUIDE = (window.GUIDE || []).concat([
             [
               "Amazon Connect Customer",
               "The new name of Amazon Connect since 2026-04-28; billed per use, with AI self-service included",
-              "Voice $0.038 a minute, no seat fee; 23 million+ interactions a day on average in the first half of 2026"
+              "Voice $0.038 a minute, no seat fee; 23 million+ customer interactions a day"
             ]
           ]
         }
@@ -654,7 +654,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "title": "Amazon Connect Customer product page",
         "url": "https://aws.amazon.com/connect/",
-        "why": "Prices per channel with AI included and no seat fee, and 23 million+ interactions a day in the first half of 2026 (read 2026-12-23)."
+        "why": "Prices per channel with AI included and no seat fee, and 23 million+ customer interactions a day (read 2026-12-23)."
       },
       {
         "title": "About Amazon: news on the Amazon Connect family of AI solutions",
@@ -825,12 +825,12 @@ window.GUIDE = (window.GUIDE || []).concat([
             [
               "Teams calls and meetings",
               "A compliance recording policy on each trader's account invites a certified recorder bot (through the Graph API)",
-              "With the defaults, new calls are cancelled and live calls end; invite two recorders in parallel (ConcurrentInvitationCount 2), or pair one"
+              "With the defaults, new calls are cancelled and live calls end; in a meeting, only the recorded trader is kept out or removed. Invite two recorders (ConcurrentInvitationCount 2), or pair one"
             ],
             [
               "Teams call queues",
               "Compliance Recording for Call Queues records the calls agents answer",
-              "The same policy settings as other Teams calls"
+              "The queue's own recording template decides: with RequiredBeforeCall and RequiredDuringCall turned on (both are optional), the call ends"
             ],
             [
               "Desk phones and SIP trunks",
@@ -880,7 +880,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "ul": [
           "**The levels, in the FCC's words:** A, full: the provider put the call onto an IP network, has a direct, authenticated relationship with the customer, and verified the customer's right to the number. B, partial: the first two, not the third. C, gateway: no relationship with the caller, such as an international gateway.",
           "**Own certificate:** under FCC rules effective 2025-09-18, a provider that uses a third party to sign its calls must still sign with its own certificate.",
-          "**Robocall Mitigation Database:** providers may accept calls only from providers listed in it. A rule effective 2026-02-05 set a $10,000 base fine for false information and $1,000 for not updating within 10 business days. It also set a $100 filing fee and a yearly recertification by March 1, but the recertification could start only after the White House budget office (OMB) approved the new paperwork, so check the FCC notice for its start date.",
+          "**Robocall Mitigation Database:** providers may accept calls only from providers listed in it. A rule effective 2026-02-05 set a $10,000 base fine for false information and $1,000 for not updating within 10 business days. Providers must also recertify by March 1 each year, and the first deadline was March 1, 2026. A $100 filing fee was adopted, but the FCC fee schedule did not list it on 2026-12-18.",
           "**Proposed in 2026, adoption not confirmed:** in May 2026 (FCC 26-32) the FCC proposed stricter attestation rules, a ban on accepting unsigned SIP calls and checks on upstream providers; in July 2026 (FCC 26-49) it proposed stricter database filings and ways to keep bad actors out.",
           "**What A-level does not prove:** the FCC found that Lingo Telecom put A-level attestation on 3,978 spoofed robocalls carrying a deepfake AI voice, and its May 2026 notice (FCC 26-32) cites data that 48% of illegal calls are A-attested."
         ]
@@ -893,7 +893,7 @@ window.GUIDE = (window.GUIDE || []).concat([
           "**Who must register:** anyone sending app-to-person texts from 10DLC numbers to US phones (Twilio, page updated 2026-10-30). A brand cannot register directly with The Campaign Registry; it goes through a provider.",
           "**The order:** brand (the business and its tax ID), campaign (the use case, sample messages, opt-in and opt-out wording), the carriers' review, then linking each sending number to the campaign. Every new campaign has had a manual review since 2023-01-26 (Telnyx's guide).",
           "**If you skip it:** Twilio has blocked unregistered US 10DLC traffic since 2023-09-01, and Telnyx dates full blocking across carriers to 2025-02-03. Either way, an unregistered number cannot send business texts in December 2026.",
-          "**Volume:** limits follow the brand type and its vetting score. At Twilio, a sole proprietor brand gets 1,000 texts a day to T-Mobile (about 3,000 across carriers), a low-volume standard brand up to 2,000 a day to T-Mobile (about 6,000), and a standard brand more, by its Trust Score.",
+          "**Volume:** limits follow the brand type and its vetting score. At Twilio, a sole proprietor brand gets 1,000 message segments a day to T-Mobile (about 3,000 across carriers), a low-volume standard brand up to 2,000 a day to T-Mobile (about 6,000), and a standard brand more, by its Trust Score.",
           "**Other senders:** toll-free numbers and short codes are not 10DLC; they are separate sender types with their own approval rules."
         ]
       }
@@ -1009,8 +1009,8 @@ window.GUIDE = (window.GUIDE || []).concat([
         "why": "Brands register through a provider, not directly (read 2026-12-23)."
       },
       {
-        "title": "ElevenLabs docs: Transfer to human",
-        "url": "https://elevenlabs.io/docs/agents-platform/customization/tools/system-tools/transfer-to-human",
+        "title": "ElevenLabs docs: Transfer to number",
+        "url": "https://elevenlabs.io/docs/eleven-agents/customization/tools/system-tools/transfer-to-number",
         "why": "Conference transfer by default, and SIP REFER only on trunks that allow REFER (read 2026-12-23)."
       }
     ]
@@ -1039,7 +1039,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "h": "Short answer",
         "ask": "What do you know about how a county human services team works day to day?",
         "tier": "more",
-        "p": "In Virginia, the state sets rules and runs the case systems, while 120 local departments of social services investigate abuse and neglect, run foster care and decide benefits such as SNAP (food aid). Caseworkers work to legal clocks: a finding within 45 days, and each entry in the state system within five business days. A note tool wins by giving time back, but the director, IT security, the county attorney and procurement must agree."
+        "p": "In Virginia, the state sets rules and runs the case systems, while 120 local departments of social services investigate abuse and neglect, run foster care and decide benefits such as SNAP (food aid). Caseworkers work to set clocks: a finding within 45 days, and each entry in the state system within five business days. A note tool wins by giving time back, but the director, IT security, the county attorney and procurement must agree."
       },
       {
         "part": "points",
@@ -1093,7 +1093,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "part": "deep",
         "h": "Deep dive: why the job needs it",
         "tier": "less",
-        "p": "Beam sells AI note writing to these teams. Its Fairfax County pilot covered 38 practitioners in child protective services and foster care, and its posting calls US public sector or human services experience a big plus. A likely exercise, based on the posting, is a county team that rarely logs in after launch, or a steering call with an operational leader. A plan for either needs a caseworker's week, the records rules and the people who sign off. For Loudoun County's data analyst job this is background: the job sits in the quality assurance team of the department that runs the CSB, and the posting asks for knowledge of federal and state laws and regulations."
+        "p": "Beam sells AI note writing to these teams. Its Fairfax County pilot covered 38 practitioners in child protective services and foster care, and its posting calls US public sector or human services experience a big plus. A likely exercise, based on the posting, is a county team that rarely logs in after launch, or a steering call with an operational leader. A plan for either needs a caseworker's week, the records rules and the people who sign off. For Loudoun County's data analyst job this is background: the job sits in the quality assurance team of the county's mental health, substance abuse and developmental services department, and the posting asks for knowledge of federal and state laws and regulations."
       },
       {
         "part": "deep",
@@ -1332,7 +1332,7 @@ window.GUIDE = (window.GUIDE || []).concat([
           "**What happens at the end of a grant?** Closeout: all final reports are due within 120 days after the period of performance ends, and records are kept for 3 years from the final financial report.",
           "**Can one cost go on two grants?** Only split by a documented share of the benefit. No cost moves between awards to cover a shortfall, and a grantee's required match counts toward only one federal award.",
           "**Which ID ties the systems together?** One agreement ID used in the tracker, in finance and in fundraising. Funder names drift; IDs do not.",
-          "**What changed in 2026?** On 2026-05-29 the budget office proposed turning the Uniform Guidance into one binding regulation, with a right to end awards for convenience; as of 2026-12-23 it is not final."
+          "**What changed in 2026?** On 2026-05-29 the budget office proposed turning the Uniform Guidance into one binding regulation, letting agencies end awards at their discretion; as of 2026-12-23 it is not final."
         ]
       },
       {
@@ -1682,7 +1682,7 @@ window.GUIDE = (window.GUIDE || []).concat([
               "PDSA 2: all shifts, 4 weeks",
               "The same, plus a text reminder",
               "80% reached",
-              "82% (66 of 80): adopt"
+              "82.5% (66 of 80): adopt"
             ],
             [
               "After 3 months",
@@ -1723,7 +1723,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "check": [
       {
         "q": "Which kind of evaluation can show that a program caused a change, and what does it need?",
-        "a": "An impact evaluation. It compares results with a similar group that did not get the program, so other causes, such as the season, can be ruled out."
+        "a": "An impact evaluation. It compares results with a similar group that did not get the program, which helps rule out other causes, such as the season."
       },
       {
         "q": "What are the four steps of a PDSA cycle, and what is written before the test?",
@@ -1832,7 +1832,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "ul": [
           "**What is the difference between a GWAC and the Schedule?** Both are pre-competed. A GWAC is an IDIQ for IT with its own pools of holders; the Schedule covers commercial products and services in 12 categories.",
           "**Why are NIH's IT contracts ending?** Executive Order 14240 (2025-03-20) had the budget office name GSA the executive agent for governmentwide IT contracts. NIH's CIO-SP3 family sunset on 2026-10-29; HHS orders under it end by 2028-12-31.",
-          "**Do defense buyers always use a vehicle?** No. For commercial software they often use a Commercial Solutions Opening or an Other Transaction, the default since a March 2025 memo; \"Employer market: Onebrief\" shows one path.",
+          "**Do defense buyers always use a vehicle?** No. For software they often use a Commercial Solutions Opening or an Other Transaction, the default for software pathway programs since March 2025; \"Employer market: Onebrief\" shows one path.",
           "**Does a $151 billion ceiling mean big revenue?** No. USAspending shows Shift5 and Onebrief each with a $500 first order on SHIELD; the rest depends on winning orders.",
           "**What does the prime or subcontract role change?** A prime holds the contract and the customer; a subcontractor's revenue depends on the prime's order and terms, so record both the end agency and the prime."
         ]
@@ -1883,7 +1883,7 @@ window.GUIDE = (window.GUIDE || []).concat([
           "**Compete the order.** The contracting officer asks the vehicle's holders for quotes or proposals, a shorter step than a full competition.",
           "**Award and obligate.** The agency signs the task order and obligates money (commits it legally). Only now is there contract revenue to plan.",
           "**Fund the next period.** Options, new orders and renewals need money from the next appropriation, which is why the buyer's fiscal year and any continuing resolution shape the pipeline.",
-          "**Watch the public record.** The award appears in FPDS and USAspending, where competitors and analysts can see it."
+          "**Watch the public record.** The award appears in SAM.gov (which replaced FPDS.gov) and USAspending, where competitors and analysts can see it."
         ]
       },
       {
@@ -2108,7 +2108,7 @@ window.GUIDE = (window.GUIDE || []).concat([
           "**When does an exercised option enter ARR?** When the government signs the change that exercises it and obligates the money, from the date the option period starts.",
           "**How do you annualize a 5-month order of $400,000?** From 2026-01-01 to 2026-05-31 is 151 days: $400,000 divided by 151, times 365, is about $967,000. Flag it as a possible bridge between longer orders.",
           "**Why do bookings and ARR differ?** Bookings count the order value when signed, such as a two-year order of $2.4 million; ARR counts the yearly rate of what is active, $1.2 million for that order.",
-          "**Which ARR report does Finance sign?** Ask. Finance recognizes revenue month by month over the period of performance; ARR is a management number, so its definition and its owner belong in the metrics catalog."
+          "**Which ARR report does Finance sign?** Ask. Finance recognizes revenue under accounting rules, often month by month; ARR is a management number, so its definition and its owner belong in the metrics catalog."
         ]
       },
       {
@@ -2151,7 +2151,7 @@ window.GUIDE = (window.GUIDE || []).concat([
           "**Annualize each active line.** Obligated amount divided by the days in its period (counting the first and last day), times 365. A one-year order of $1.2 million is $1.2 million of ARR; a two-year order of $2.4 million is also $1.2 million a year.",
           "**Add options only when exercised.** An unexercised option stays in a pipeline or backlog view, with its date and the chance it is exercised.",
           "**Match renewals.** Link each new order to the one it replaces (same customer and product). If it starts within the grace period, it is a renewal, with expansion or contraction for any difference.",
-          "**Reconcile with Finance.** Recognized revenue for a month should equal each active line's daily rate times its days, plus one-time items; explain any difference line by line."
+          "**Reconcile with Finance.** For hosted subscriptions, a month's recognized revenue should equal each active line's daily rate times its days, plus one-time items. Licenses the customer runs itself may be recognized up front, so explain each difference."
         ]
       },
       {
@@ -2328,7 +2328,7 @@ window.GUIDE = (window.GUIDE || []).concat([
           "The records join on four IDs: your shipment or load ID, the carrier's PRO number, the bill of lading number and the carrier's invoice number.",
           "Rating prices a shipment from the contract in force on the ship date (the lane rate, that week's fuel surcharge and the agreed accessorials) and stores the result as the expected cost before the carrier bills.",
           "A tender has its own life: offered (EDI 204), accepted or declined (EDI 990), or expired with no answer, and then offered to the next carrier in the routing guide or sent to the spot market.",
-          "Audit compares each line of the carrier's invoice (EDI 210) with the expected cost of the same charge type, within a tolerance in percent and in dollars, and then the total.",
+          "Audit compares each line of the carrier's invoice (EDI 210) with the expected cost of the same charge type, within a tolerance in percent and in dollars, and checks the total too.",
           "Exceptions are worked by type (no matching shipment, rate variance, an unapproved accessorial, a duplicate, a balance due bill), and each ends in approval, a short pay with a dispute, or a rejection."
         ]
       },
@@ -2348,7 +2348,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "part": "trap",
         "h": "Trap",
         "tier": "more",
-        "trap": "Saying the audit checks the invoice total. A total can match while one line is too high and another too low. Audit compares each charge line with the expected cost of the same type, then the total."
+        "trap": "Saying the audit checks the invoice total. A total can match while one line is too high and another too low. Audit compares each charge line with the expected cost of the same type, and the total too."
       },
       {
         "part": "trap",
@@ -2517,7 +2517,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tier": "more",
         "ul": [
           "Project44 reports events per stop, such as `ARRIVAL_AT_STOP`, `DEPARTURE_FROM_STOP` and `DELIVERY`, and derives a state from them: scheduled, in transit, at stop, completed.",
-          "Tracking can fail before the truck moves: with no carrier, no equipment identifier (a trailer or plate number) or no pickup appointment window, Project44 raises an exception and tracking cannot start.",
+          "Tracking can fail before the truck moves: with no carrier, no equipment identifier (a driver's phone, vehicle ID, plate or device ID) or no pickup appointment window, Project44 marks the shipment as needing action and tracking cannot start.",
           "Ask two things about any ETA: whether it is the carrier's plan or a prediction, and when it was last calculated.",
           "Data centers expect announced freight: Equinix, for example, wants an inbound shipment order at least 24 hours ahead and can reject large unannounced loads.",
           "An RMA (return merchandise authorization) with advance replacement means two shipments: the replacement goes out first, and the failed part must go back within the vendor's window, for example 10 days from receipt of the replacement under Dell's warranty."
@@ -2569,7 +2569,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "part": "deep",
         "h": "Deep dive: why the job needs it",
         "tier": "less",
-        "p": "Nebius's Logistics Planning Specialist posting requires working knowledge of a TMS and Project44. It asks for shipment tracking on lanes such as Taiwan to Europe and Taiwan to the US and for handing confirmed deliveries to Transport Coordination for slot booking and security pre-arrival information, and it counts RMA (failed hardware sent back) as a source of demand. Its card's likely questions (inferred from the posting) include an ETA that slips two weeks past the date a site needs the hardware. The subject \"Delivery and capacity forecasts\" covers the rolling forecast and the kinds of gaps; this section covers the data behind each shipment."
+        "p": "Nebius's Logistics Planning Specialist posting asks for working knowledge of a TMS, Project44, Jira or similar tools. It asks for shipment tracking on lanes such as Taiwan to Europe and Taiwan to the US and for handing confirmed deliveries to Transport Coordination for slot booking and security pre-arrival information, and it counts RMA (failed hardware sent back) as a source of demand. Its card's likely questions (inferred from the posting) include an ETA that slips two weeks past the date a site needs the hardware. The subject \"Delivery and capacity forecasts\" covers the rolling forecast and the kinds of gaps; this section covers the data behind each shipment."
       },
       {
         "part": "deep",
@@ -2685,7 +2685,7 @@ window.GUIDE = (window.GUIDE || []).concat([
             [
               "`MISSING_EQUIPMENT_IDENTIFIER`",
               "Exception",
-              "No trailer, plate or device ID was given"
+              "No phone, vehicle, plate or device ID was given"
             ],
             [
               "`MISSING_APPOINTMENT_WINDOWS`",
@@ -2710,7 +2710,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "check": [
       {
         "q": "Which setup gaps stop Project44 from starting to track a truckload?",
-        "a": "A missing equipment identifier (trailer, plate or device ID), no pickup appointment window, or no carrier; each shows as an exception until fixed."
+        "a": "A missing equipment identifier (driver phone, vehicle ID, plate or device ID), no pickup appointment window, or no carrier; each puts the shipment in an action required state."
       },
       {
         "q": "Under advance replacement, which part ships first, and what must the customer do then?",
@@ -2799,7 +2799,7 @@ window.GUIDE = (window.GUIDE || []).concat([
           "**Nash shows the webhook as delivered, but the merchant's order did not update. What do you check?** The endpoint's attempts and response codes, whether the merchant answered 2xx before saving, its signature check, and whether it drops repeated or out-of-order events.",
           "**Why did the merchant get the same status twice?** Retries can resend an event, and a reassigned delivery's new task sends assigned, en route and arrived again, so track events per task and skip repeats.",
           "**A customer says the order never came. What settles it?** The job's proof of delivery: the photo, signature, PIN entry or barcode scan, with its time, and the courier's location.",
-          "**A provider cancels after arriving at the store. What happens?** With reassign on failure set, Nash gets fresh quotes from the remaining providers and dispatches the next best as a new task; without it, the provider's cancellation ends the job."
+          "**A provider cancels after arriving at the store. What happens?** With reassign on failure set, Nash gets fresh quotes from the remaining providers and dispatches the next best as a new task; without it, someone reassigns the job by hand."
         ]
       },
       {
@@ -2818,7 +2818,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "part": "trap",
         "h": "Trap",
         "tier": "more",
-        "trap": "Answering \"no courier\" with \"the provider is down\". Most no-courier cases are rules: a requirement nobody meets, a fee cap under every quote, or an address outside the zones. Read the failed quotes first."
+        "trap": "Answering \"no courier\" with \"the provider is down\". A rule can cause it: a requirement nobody meets, a fee cap under every quote, or an address outside the zones. Read the failed quotes first."
       },
       {
         "part": "trap",
@@ -3048,7 +3048,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "part": "deep",
         "h": "Deep dive: why the job needs it",
         "tier": "less",
-        "p": "Exiger sells an AI platform for supply chain, procurement, trade compliance and third-party risk, and its technical account management role works with clients whose data and questions use these words: sub-tier suppliers, forced labor screening, UFLPA. Candidate reports for other Exiger roles describe a phone screen that asks about industry knowledge, and its posting calls Exiger a two-time Leader in Gartner's Magic Quadrant for Supplier Risk Management. TTM Technologies' Procurement Buyer posting (approved, not yet submitted) requires compliance with ITAR, EAR and OFAC, and Nebius's planning posting lists freight, customs and trade compliance as a bonus. The subject \"Security and identity\" explains third-party risk in general."
+        "p": "Exiger sells an AI platform for supply chain, procurement, trade compliance and third-party risk, and its technical account management role works with clients whose data and questions use these words: sub-tier suppliers, forced labor screening, UFLPA. Candidate reports for other Exiger roles describe a phone screen that asks about industry knowledge, and its posting calls Exiger a two-time Leader in Gartner's Magic Quadrant for Supplier Risk Management. TTM Technologies' Procurement Buyer posting requires compliance with ITAR, EAR and OFAC, and Nebius's planning posting lists freight, customs and trade compliance as a bonus. The subject \"Security and identity\" explains third-party risk in general."
       },
       {
         "part": "deep",
@@ -3118,7 +3118,7 @@ window.GUIDE = (window.GUIDE || []).concat([
           "Screening the supplier's name only. Screen its owners, plants and addresses too.",
           "Taking a supplier's signed statement as UFLPA proof. CBP asks for documents that trace the goods back to raw materials, not a statement.",
           "Clearing a hit without writing down why. An auditor or a regulator will ask.",
-          "Thinking forced labor bans are only American. USTR's July 28, 2026 notice found that Canada, Ecuador, the European Union, Indonesia, Mexico and Pakistan have such import bans but do not enforce them well, and since July 24, 2026 the US has charged Section 301 tariffs on most goods from all 60 economies it investigated, none of which both has and enforces such a ban."
+          "Thinking forced labor bans are only American. USTR's July 28, 2026 notice found that Canada, Ecuador, the European Union, Indonesia, Mexico and Pakistan have such import bans but do not enforce them well (the EU's applies only from December 14, 2027), and since July 24, 2026 the US has charged Section 301 tariffs on most goods from all 60 economies it investigated, none of which both has and enforces such a ban."
         ]
       },
       {
@@ -3265,7 +3265,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "h": "Short answer",
         "tier": "more",
         "ask": "Which rules apply when you ship GPU servers to a data center outside the US?",
-        "p": "GPU servers stay under the US Export Administration Regulations (EAR) even when built abroad (chips are ECCN 3A090, servers 4A090). As of December 2026 a license is needed for China, Macau and other countries of concern, for five more countries such as Malaysia unless the end user is headquartered in the US, and for companies headquartered in China or Macau anywhere. Customs is separate: the HTS code, value and country of origin set the duty."
+        "p": "GPU servers stay under the US Export Administration Regulations (EAR) even when built abroad (chips are ECCN 3A090, servers 4A090). As of December 2026 a license is needed for China, Macau and other countries of concern, for five more like Malaysia unless the end user is headquartered in the US, and for companies based in China, Macau or other arms-embargoed countries. Customs is separate: the HTS code, value and country of origin set the duty."
       },
       {
         "part": "points",
@@ -3273,8 +3273,8 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tier": "more",
         "ul": [
           "An ECCN (Export Control Classification Number) is an item's code on the Commerce Control List: 3A090 covers advanced chips by total processing performance (TPP), and 4A090 the computers and boards that contain them.",
-          "As of December 2026 these items need a license to China, Macau and other countries of concern in Country Groups D:1, D:4 and D:5, to Indonesia, Malaysia, Singapore, Brazil and Thailand unless the consignee or end user is headquartered in the US, and to the UAE unless the consignee and every end user are approved UAE entities.",
-          "Headquarters count too: since November 19, 2026 a license is also needed when you know the items will go into a data center anywhere that gives companies headquartered in China or Macau access to more than 12,000,000 aggregate TPP.",
+          "As of December 2026 these items need a license to China, Macau and other countries of concern in Country Groups D:1, D:4 and D:5, to Indonesia, Malaysia, Singapore, Brazil and Thailand unless the consignee or end user is headquartered in the US (with monthly reports to BIS), and to the UAE unless the consignee and every end user are approved UAE entities.",
+          "Headquarters count too: since November 19, 2026 a license is also needed when you know the items will go into a data center anywhere that gives companies headquartered in China, Macau or another arms-embargoed country (Country Group D:5) access to more than 12,000,000 aggregate TPP.",
           "BIS's Know Your Customer guidance: look for red flags, ask about them, do not cut off the flow of information (self-blinding), and if a red flag stays unexplained, drop the deal or give BIS the facts and wait.",
           "On the import side, the importer of record files the entry with reasonable care, and the country of origin is where the goods last went through a substantial transformation."
         ]
@@ -3287,7 +3287,7 @@ window.GUIDE = (window.GUIDE || []).concat([
           "**Who decides the ECCN?** The exporter is responsible; the manufacturer usually publishes one and the company checks it, and for a server you ask for the whole system's ECCN, not only the chip's.",
           "**A GPU shipment is held. What do you ask first?** First who holds it: customs (import papers, duty, origin) or export compliance (a license); then which document they need, and a new date for the project managers.",
           "**What changed for the UAE in 2026?** Since July 10, 2026 the UAE is in Country Group A:5, and approved UAE entities listed by BIS need no license for these items; others still need one.",
-          "**Can a license exception cover data center GPUs?** No: as of December 2026, License Exceptions NAC and ACA exclude items designed or marketed for data centers that meet 3A090.a, so plan for a license where one is needed.",
+          "**Can a license exception cover data center GPUs?** Not for new servers in practice: NAC and ACA exclude data center GPUs that meet 3A090.a. Narrow ones remain, such as RPL for one-for-one replacement of a failed part.",
           "**Who works out the import duty on a GPU server?** The importer of record is responsible, usually through a customs broker, from the HTS code, country of origin and value; US duties changed several times in 2026."
         ]
       },
@@ -3301,7 +3301,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "part": "trap",
         "h": "Trap",
         "tier": "more",
-        "trap": "Checking only where the truck goes. A shipment to a country that needs no license can still need one if the buyer, the end users or the users of the computing power are headquartered in China or Macau."
+        "trap": "Checking only where the truck goes. A shipment to a country that needs no license can still need one if the buyer, the end users or the users of the computing power are headquartered in China, Macau or arms-embargoed countries."
       },
       {
         "part": "trap",
@@ -3334,7 +3334,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "ol": [
           "Before the shipment, get the ECCN of each line from the vendor (3A090 chips, 4A090 servers, other codes for network parts) and the HTS code for customs.",
           "Name every party: the buyer, the consignee, the end users, the forwarder and, for a data center, whose workloads will run there. Note each one's headquarters and ultimate parent.",
-          "Screen every party on the Consolidated Screening List, and check owners for the 50 percent rules.",
+          "Screen every party on the Consolidated Screening List, and check owners for OFAC's 50 percent rule (BIS's own is suspended until January 10, 2027).",
           "Check the destination and the headquarters against 742.6(a)(6)(iii) (its Country Group D:1, D:4 and D:5 part leaves out countries also in A:5 or A:6), 744.23 and 744.24. If a license is needed, the shipment waits for it; record the license number and its conditions on the shipment.",
           "Look for red flags in the order: an unusual route, a freight forwarder as the final destination, vague delivery dates, a buyer that will not say how the items will be used.",
           "Prepare the documents: the commercial invoice and packing list with the ECCN, the license or the reason no license is needed, and the export filing in the country of export.",
@@ -3388,8 +3388,8 @@ window.GUIDE = (window.GUIDE || []).concat([
         "h": "Deep dive: more follow-up questions",
         "tier": "less",
         "ul": [
-          "**What happened to the AI Diffusion rule?** It was published January 15, 2025; BIS said in May 2025 that it would rescind it, and the rule of November 19, 2026 removed its country tiers and its data center validated end user program.",
-          "**Which duties apply to a server made in Taiwan and imported in December 2026?** It depends on the HTS code. The 25 percent Section 232 chip duty does not apply to chips for US data centers. The Section 301 forced labor tariff brings the normal duty plus the Section 301 duty on a Taiwan product to 10 percent where the normal duty is lower, unless an annex exempts it, and the further Section 301 duties proposed for Taiwan on December 3, 2026 are not in force. Confirm with the customs broker."
+          "**What happened to the AI Diffusion rule?** It came out January 15, 2025 and was never enforced. The November 19, 2026 rule removed its country tiers and the October 2024 validated end user program for data centers.",
+          "**Which duties apply to a server made in Taiwan and imported in December 2026?** Servers under HTS 8471.50 escape the Section 301 forced labor tariff. The 25 percent Section 232 duty covers few chips, such as H200, and spares large US AI data centers."
         ]
       },
       {
@@ -3426,7 +3426,7 @@ window.GUIDE = (window.GUIDE || []).concat([
             [
               "November 19, 2026",
               "Data center rule 744.24 (remote access); old tiers removed; shipments already under way had until December 21, 2026",
-              "In force; data centers already serving such companies had 90 days to apply"
+              "In force; data centers already serving such companies must get a license within 90 days, by February 17, 2027"
             ]
           ]
         }
@@ -3455,12 +3455,12 @@ window.GUIDE = (window.GUIDE || []).concat([
             [
               "Section 232 duty of 25% on certain advanced chips",
               "Since January 15, 2026",
-              "In force; not for chips used in US data centers and other listed uses"
+              "In force; only for chips in narrow performance ranges (such as H200), and not for US data centers with over 100 MW of new AI load or other listed uses"
             ],
             [
-              "Section 301 forced labor tariffs: 10% or 12.5%, Taiwan and the EU capped at 10% with the normal duty",
+              "Section 301 forced labor tariffs: 10% or 12.5%, with Taiwan and the EU topped up to 10% including the normal duty",
               "Since July 24, 2026",
-              "In force, with product exemptions in the annexes"
+              "In force; servers (HTS 8471.50) and their parts (8473.30) are on the exempt list"
             ],
             [
               "Section 301 actions on \"structural excess capacity\" in manufacturing: additional duties on all products, with exceptions, of Bangladesh, Cambodia, China, the European Union, India, Indonesia, Japan, Malaysia, Singapore, South Korea, Switzerland, Taiwan, Thailand and Vietnam",
@@ -3872,7 +3872,7 @@ window.GUIDE = (window.GUIDE || []).concat([
           "**Why is Klaviyo revenue higher than Shopify net sales?** `Placed Order` includes shipping, tax and tips, Klaviyo keeps cancelled and refunded orders, and partial refunds never fire `Refunded Order`; line up definitions first.",
           "**How would you model sell-through next to Shopify orders?** Keep separate facts at their own grain (direct order lines, retailer weekly sales) with shared product and date dimensions, and combine them only in a product, week and channel summary.",
           "**The retailer reports UPCs and Shopify has SKUs. How do you join?** Build a product map from Shopify variants (SKU and barcodes) to UPCs, test that each UPC maps to exactly one SKU, and list unmapped codes instead of dropping them.",
-          "**When does a wholesale sale count as revenue in NetSuite?** When it is invoiced: Sales (Invoiced) counts posting lines on income accounts, while Sales (Ordered) counts sales orders and return authorizations, which measure demand."
+          "**When does a wholesale sale count as revenue in NetSuite?** When the invoice posts to an income account. Sales (Invoiced) also counts deferred revenue lines, so check the account type; Sales (Ordered) counts sales orders and return authorizations."
         ]
       },
       {
@@ -3985,7 +3985,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "part": "deep",
         "h": "Deep dive: the summary in SQL",
         "tier": "less",
-        "code": "-- One row per product, week and channel. Each input is already at that grain.\n-- Sell-in stays out: it is a shipment to a retailer, not a sale to a shopper.\nselect product_id, week_end, 'direct' as channel, sum(units) as units_sold\nfrom fct_direct_order_lines\ngroup by product_id, week_end\nunion all\nselect product_id, week_end, 'store_' || retailer_id as channel, sum(units_sold) as units_sold\nfrom fct_retailer_sales_weekly\ngroup by product_id, week_end, retailer_id"
+        "code": "-- One row per product, week and channel. Each input is summed up from its own finer grain.\n-- Sell-in stays out: it is a shipment to a retailer, not a sale to a shopper.\nselect product_id, week_end, 'direct' as channel, sum(units) as units_sold\nfrom fct_direct_order_lines\ngroup by product_id, week_end\nunion all\nselect product_id, week_end, 'store_' || retailer_id as channel, sum(units_sold) as units_sold\nfrom fct_retailer_sales_weekly\ngroup by product_id, week_end, retailer_id"
       },
       {
         "part": "deep",
@@ -4054,7 +4054,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "title": "NetSuite Help: Sales (Invoiced) analytics",
         "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_160613422965.html",
-        "why": "Counts posting lines on income accounts (read 2026-12-23)."
+        "why": "Counts posting lines on income, deferred revenue and unbilled receivable accounts (read 2026-12-23)."
       },
       {
         "title": "NetSuite Help: Item Fulfillment",
@@ -4110,7 +4110,7 @@ window.GUIDE = (window.GUIDE || []).concat([
           "**Versions:** a new version named by year and month comes each quarter with at least 12 months of support, and calls to an unsupported version fall forward to the oldest supported one.",
           "**Limits:** GraphQL calls spend points from a leaky bucket sized by API and plan, paging stops at 25,000 objects, and big exports use a bulk operation that writes a JSONL file.",
           "**Checkout extensibility:** apps change checkout through checkout UI extensions, Functions, web pixels and payments extensions, and only Plus stores can add apps to the Information, Shipping and Payment steps.",
-          "**Functions:** written in Rust or JavaScript and compiled to WebAssembly (a compact, sandboxed code format), they run within tight limits (11 million instructions for carts up to 200 lines), and custom apps that use them need Plus.",
+          "**Functions:** written in Rust (Shopify's preference), JavaScript or another language and compiled to WebAssembly (a compact, sandboxed code format), they run within tight limits (11 million instructions for carts up to 200 lines), and custom apps that use them need Plus.",
           "**Webhooks:** verify the `X-Shopify-Hmac-Sha256` signature, skip repeats by `X-Shopify-Webhook-Id`, order events by `X-Shopify-Triggered-At` or `updated_at`, and reconcile on a schedule."
         ]
       },
@@ -4122,7 +4122,7 @@ window.GUIDE = (window.GUIDE || []).concat([
           "**A partner's order sync misses orders. Where do you look?** Failed or slow webhook responses, repeats filtered too eagerly, the API version, and the reconciliation job: query orders by `updated_at` since the last good run and compare.",
           "**What is the difference between an app extension and a Function?** An extension adds interface or tracking, such as a checkout block or a pixel; a Function is logic Shopify calls during checkout, such as a discount or a delivery rule.",
           "**What does Markets decide, and how?** A market groups buyers by conditions such as country, and sets currency, price lists, languages, domains and product exclusions; nested markets inherit, and the most specific one applies.",
-          "**What can a merchant without Plus change in checkout?** Apps on the Thank you and Order status pages. Apps on the Information, Shipping and Payment steps, and the Checkout Branding API, need Plus.",
+          "**What can a merchant without Plus change in checkout?** Logo, colors, public apps with Functions, and apps on the Thank you and Order status pages. Apps on Information, Shipping and Payment, and the Checkout Branding API, need Plus.",
           "**How do you pull a catalog of 2 million variants?** With a bulk operation (`bulkOperationRunQuery`) that writes a JSONL file and a webhook that says when it is done, instead of paging, which stops at 25,000 objects."
         ]
       },
@@ -4222,7 +4222,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "part": "deep",
         "h": "Deep dive: a worked example",
         "tier": "less",
-        "code": "# Reconciliation: orders changed since the last good sync (times are UTC)\nquery OrdersSince($cursor: String) {\n  orders(first: 100, after: $cursor, query: \"updated_at:>2026-12-22\") {\n    nodes { id name updatedAt displayFinancialStatus }\n    pageInfo { hasNextPage endCursor }\n  }\n}\n# Repeat with endCursor until hasNextPage is false.\n# Compare each id and updatedAt with the app's copy, and refetch what differs.\n# A webhook missed while the endpoint was down shows up here."
+        "code": "# Reconciliation: orders changed since the last good sync (times are UTC)\nquery OrdersSince($cursor: String) {\n  orders(first: 100, after: $cursor, query: \"updated_at:>'2026-12-22T00:00:00Z'\") {\n    nodes { id name updatedAt displayFinancialStatus }\n    pageInfo { hasNextPage endCursor }\n  }\n}\n# Repeat with endCursor until hasNextPage is false.\n# Compare each id and updatedAt with the app's copy, and refetch what differs.\n# A webhook missed while the endpoint was down shows up here."
       },
       {
         "part": "deep",
@@ -4243,7 +4243,7 @@ window.GUIDE = (window.GUIDE || []).concat([
           "Doing slow work before answering a webhook, so Shopify times out and retries, or skipping the HMAC check.",
           "Paging through a whole catalog instead of using a bulk operation, and hitting the 25,000 object stop.",
           "Building checkout features that need Plus for merchants who are not on Plus.",
-          "Targeting a market by its ID or handle in code: Shopify says they are not stable for targeting, so use the buyer's conditions (country, a store location or a B2B company location).",
+          "Targeting a market by its ID or handle in code: Shopify says they are not stable for targeting, so use market metafields instead.",
           "Leaving an app on a version that is about to lose support, so calls fall forward and behavior changes without an error.",
           "Writing a Function that outgrows its limits: 11 million instructions for carts up to 200 lines, a 256 KiB program and a 128 kB input."
         ]
@@ -4265,7 +4265,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "q": "What are Shopify Functions, and what are they written in?",
-        "a": "Small programs Shopify runs during checkout for discounts, delivery and payment rules and cart checks, written in Rust or JavaScript and compiled to WebAssembly."
+        "a": "Small programs Shopify runs during checkout for discounts, delivery and payment rules and cart checks, written in Rust, JavaScript or another language that compiles to WebAssembly."
       },
       {
         "q": "Since when must new public Shopify apps use GraphQL only, and what is the status of REST?",
@@ -4305,12 +4305,12 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "title": "Shopify Help Center: Checkout upgrade",
-        "url": "https://help.shopify.com/en/manual/checkout-settings/checkout-extensibility/checkout-upgrade",
+        "url": "https://help.shopify.com/en/manual/checkout-settings/customize-checkout-configurations",
         "why": "Which checkout pages and the branding API need Plus (read 2026-12-23)."
       },
       {
         "title": "Shopify Help Center: Script Editor",
-        "url": "https://help.shopify.com/en/manual/checkout-settings/script-editor",
+        "url": "https://help.shopify.com/en/manual/apps/extensions-and-functions",
         "why": "Scripts retired on 2026-06-30 (read 2026-12-23)."
       },
       {
@@ -4366,7 +4366,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "ul": [
           "**Required attributes:** every product needs `id`, `title`, `description`, `link`, `image_link`, `availability` and `price`, and US and Canada prices exclude tax.",
           "**GTIN rules:** send only real GTINs that pass GS1's rules and avoid the restricted ranges 02, 04 and 2, and set `identifier_exists` to `no` only for products that truly have none.",
-          "**Price and stock must match the site:** Google compares the feed with the landing page and its structured data, disapproves mismatches and can suspend the account after repeated ones.",
+          "**Price and stock must match the site:** Google compares the feed with the landing page and its structured data, may disapprove mismatches and can suspend the account after repeated ones.",
           "**Marketplaces:** Amazon accepts only `JSON_LISTINGS_FEED` for listings, Walmart allows no incorrect or missing product IDs, and TikTok Shop wants a GS1-registered identifier on each variation for most categories.",
           "**Where the data comes from:** the PIM holds product content, the ERP holds orders, stock and costs, EDI carries documents between companies, and the feed platform maps it all to each channel's spec."
         ]
@@ -4551,7 +4551,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "q": "What does Google do when the price in the feed differs from the landing page?",
-        "a": "It disapproves the item; repeated mismatches can lead to an account suspension, and automatic item updates, on by default, can correct price and availability from the page's markup."
+        "a": "It may disapprove the item; repeated mismatches can lead to an account suspension, and automatic item updates, on by default, can correct price and availability from the page's markup."
       },
       {
         "q": "Which listings feed type does Amazon's Selling Partner API still support?",
@@ -4643,7 +4643,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "h": "Short answer",
         "tier": "less",
         "ask": "What is agentic commerce, and what does a merchant need to sell through AI assistants?",
-        "p": "Agentic commerce means an AI assistant finds, buys and pays for products for a shopper. The Universal Commerce Protocol (UCP), launched by Google in 2026, covers catalog, cart, checkout and orders; OpenAI and Stripe's Agentic Commerce Protocol (ACP) covers checkout; the Agent Payments Protocol (AP2) records what the shopper approved. The merchant stays the merchant of record (the seller), so it needs accurate product data, an agent-ready checkout, payment token support and order updates."
+        "p": "Agentic commerce means an AI assistant finds, buys and pays for products for a shopper. The Universal Commerce Protocol (UCP), launched by Google in 2026, and OpenAI and Stripe's Agentic Commerce Protocol (ACP) both cover catalogs, carts, checkout and orders; the Agent Payments Protocol (AP2) records what the shopper approved. The merchant stays the merchant of record (the seller), so it needs accurate product data, an agent-ready checkout, payment token support and order updates."
       },
       {
         "part": "points",
@@ -4708,13 +4708,13 @@ window.GUIDE = (window.GUIDE || []).concat([
               "UCP",
               "Google, 2026-01-11, with Shopify, Etsy, Wayfair, Target and Walmart",
               "Catalog, cart, identity linking (OAuth 2.0), checkout and orders, over REST or JSON-RPC",
-              "Open standard; checkout in Google AI Mode and Gemini; Shopify builds on it"
+              "Open standard; checkout in Google AI Mode, Gemini and, in the US, YouTube Ads; Shopify builds on it"
             ],
             [
               "ACP",
               "OpenAI and Stripe, 2025-09-29",
-              "Checkout and passing payment credentials, first with Stripe's Shared Payment Token",
-              "Open source; OpenAI's current commerce docs do not mention it"
+              "Checkout and payment credentials; since version 2026-04-17 also cart, product feed, orders, authentication and MCP",
+              "Open source, in beta, maintained by OpenAI and Stripe; OpenAI's current commerce docs do not mention it"
             ],
             [
               "AP2",
@@ -4729,7 +4729,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "part": "deep",
         "h": "Deep dive: why the job needs it",
         "tier": "less",
-        "p": "Neither posting names agentic commerce, so it is tagged Less important: it is background for the hiring manager and for questions about where each company is going. Shopify cut jobs in its partnerships division in January 2026 to focus more on agentic commerce, and its Fall '26 Edition pays partners on sales they drive through the Catalog API. Productsup's 2026 launches (AI channels, AI Enrich, AI Visibility, Productsup Kai and Productsup MCP) all aim at AI shopping; its AI channels publish catalogs to AI platforms in API, JSON or XML formats. A delivery consultant may be asked what an AI channel needs from a client's feed; a partner architect may be asked how a partner's product shows up when an agent buys."
+        "p": "Neither posting names agentic commerce, so it is tagged Less important: it is background for the hiring manager and for questions about where each company is going. Shopify cut jobs in its partnerships division in January 2026 to focus more on agentic commerce, and its Fall '26 Edition offers, in early access, commission on sales that developers drive through the Catalog API. Productsup's 2026 launches (AI channels, AI Enrich, AI Visibility, Productsup Kai and Productsup MCP) all aim at AI shopping; its AI channels publish catalogs to AI platforms in API, JSON or XML formats. A delivery consultant may be asked what an AI channel needs from a client's feed; a partner architect may be asked how a partner's product shows up when an agent buys."
       },
       {
         "part": "deep",
@@ -4793,7 +4793,7 @@ window.GUIDE = (window.GUIDE || []).concat([
           "Letting the feed's price or stock drift from checkout, so the agent quotes one price and checkout charges another.",
           "Treating the payment token like a card on file and charging it again.",
           "Assuming one protocol has won: as of December 2026 Shopify supports UCP and ChatGPT, Google uses UCP, and OpenAI's own docs center on feeds, browser checkout and plugins.",
-          "Quoting rollout dates as fact: on 2026-05-20 Google announced a Universal Cart that works across retailers, and said UCP checkout, so far for eligible US retailers, comes to Canada and Australia in the coming months and the UK later, so check the current state first."
+          "Quoting rollout dates as fact: in May 2026 Google promised UCP checkout in Canada and Australia in the coming months. On 2026-12-10 it said Shopify is expanding it to all eligible merchants there and in the US. Check the current state first."
         ]
       },
       {
@@ -4801,7 +4801,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "h": "Deep dive: more follow-up questions",
         "tier": "less",
         "ul": [
-          "**What does a merchant need for an AI channel?** Product data with stable ids, prices and stock that match checkout, a checkout agents can use (protocol, plugin or browser page), payment token acceptance, and order updates back to the channel.",
+          "**What does a merchant need for an AI channel?** Product data with stable ids, prices and stock that match checkout, a checkout agents can use (protocol, plugin or browser page), payment token acceptance, and order updates.",
           "**What is WebMCP?** Shopify's Fall '26 Edition describes it as structured tools that online stores register for agents to use."
         ]
       }
@@ -4809,7 +4809,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "check": [
       {
         "q": "What does each of UCP, ACP and AP2 cover?",
-        "a": "UCP covers catalog, cart, identity linking, checkout and orders; ACP covers checkout and passing payment credentials; AP2 records the shopper's approval as signed mandates."
+        "a": "UCP covers catalog, cart, identity linking, checkout and orders; ACP covers checkout, payment credentials and, since April 2026, cart, feed and orders; AP2 records approval as signed mandates."
       },
       {
         "q": "What is the difference between an open and a closed AP2 mandate?",
@@ -4829,7 +4829,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "title": "Google: Shopping updates at Google Marketing Live (2026-05-20)",
         "url": "https://blog.google/products-and-platforms/products/shopping/shopping-updates-google-marketing-live",
-        "why": "Universal Cart, merchant of record, Canada and Australia rollout, conversational attributes (read 2026-12-23)."
+        "why": "Universal Cart, merchant of record, Canada and Australia rollout, conversational attributes; the update of 2026-12-10 is the post \"UCP checkout expands across Google and more platforms\" (read 2026-12-23)."
       },
       {
         "title": "Universal Commerce Protocol",
@@ -4864,7 +4864,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "title": "Agentic Commerce Protocol",
         "url": "https://www.agenticcommerce.dev/",
-        "why": "Open source, merchant of record, Shared Payment Token, each platform runs its own participation (read 2026-12-23)."
+        "why": "Open source, merchant of record, Shared Payment Token, each platform runs its own participation; the parts added in version 2026-04-17 are in its GitHub changelog (read 2026-12-23)."
       },
       {
         "title": "OpenAI: Buy it in ChatGPT (2025-09-29)",
@@ -5082,7 +5082,7 @@ window.GUIDE = (window.GUIDE || []).concat([
             [
               "Automated filing",
               "Filed US returns for Shopify Tax users",
-              "Closed to new users; the last returns cover sales through 2026-12-31"
+              "Closed to new users; the last returns cover sales through 2026-12-31 (in New York, the quarter to February 2027)"
             ],
             [
               "Shop channel",
@@ -5164,9 +5164,9 @@ window.GUIDE = (window.GUIDE || []).concat([
         "why": "Early access for some stores opened after 2026-10-27, its limits and the $100,000 free tier (read 2026-12-23)."
       },
       {
-        "title": "Automated filing timeline, Shopify Help Center",
-        "url": "https://help.shopify.com/en/manual/taxes/shopify-tax/automated-filing/timeline",
-        "why": "Closed to new enrollment; returns filed for sales through 2026-12-31 (read 2026-12-23)."
+        "title": "Filing sales tax returns after Shopify Tax automated filing ends, Shopify Help Center",
+        "url": "https://help.shopify.com/en/manual/taxes/shopify-tax/automated-filing/filing-partners",
+        "why": "Returns filed for sales through 2026-12-31, New York to February 2027; the timeline page says it is closed to new enrollment (read 2026-12-23)."
       }
     ]
   },
@@ -5203,7 +5203,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "ul": [
           "To a business in another EU country, the seller usually charges no VAT: it checks the buyer's VAT number in VIES (the EU's online checker), writes 'reverse charge' on the invoice, and the buyer declares the VAT itself.",
           "To consumers in other EU countries, once such sales pass €10,000 a year in total, the seller charges each buyer's national VAT and can declare it all in one return through the **OSS** (One Stop Shop).",
-          "Imported parcels of €150 or less can have their VAT charged at checkout through the **IOSS** (Import One Stop Shop); since 2026-07-01 the EU also charges a flat €3 customs duty per item category in such parcels, until 2028-07-01.",
+          "Imported parcels of €150 or less can have their VAT charged at checkout through the **IOSS** (Import One Stop Shop); since 2026-07-01 the EU also charges a flat €3 customs duty per item category in such parcels, until 2028-07-01, and since 2026-11-01 a €2 handling fee per item on all distance sales.",
           "**DDP** (delivered duty paid) means the seller's side pays the duty and import tax before delivery, while **DAP** (delivered at place, which replaced DDU in 2010) leaves them to the buyer at the door.",
           "Low-value relief is ending: the US has suspended its $800 de minimis exemption for all countries since 2025-08-29, and the UK will charge duty on goods of £135 or less from October 2028."
         ]
@@ -5215,7 +5215,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "ul": [
           "**Who is the importer of record in Managed Markets?** Global-e's terms make Global-e the legal seller, merchant of record and exporter of record, and the shopper the importer of record, the party that answers to customs.",
           "**What does the merchant still own with a merchant of record?** Correct HS codes and countries of origin, EU returns, chargeback costs, and B2B orders, where Managed Markets does not apply and the merchant is its own merchant of record.",
-          "**Why are duties at checkout only estimates?** Customs fixes the final amount at entry; Shopify calls the checkout charges estimates, and DDP label costs are adjusted afterwards by a bill or a credit.",
+          "**Why are duties at checkout only estimates?** Customs fixes the final amount at entry; Shopify calls them estimates, and adjusts DDP label costs afterwards. In Managed Markets, Global-e guarantees the amount.",
           "**What changed for parcels into the US in 2026?** The $800 exemption stayed suspended after the Supreme Court's 2026-02-20 tariff ruling; a customs (CBP) rule made it indefinite from 2026-06-24, and a 2025 law ends the exemption on 2027-07-01.",
           "**What is fiscalization?** Registering each sale, often each shop receipt, with the tax office as it happens; in Croatia the office returns a code (the JIR) printed on the receipt."
         ]
@@ -5262,7 +5262,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tier": "less",
         "ol": [
           "A shopper in France sees a price in euros. The merchant chose whether duties and taxes are built into the price or shown as a line at checkout.",
-          "At checkout Global-e is the seller: it charges the shopper the price, French VAT (20%) and the duty estimate. The merchant must use Shopify Payments.",
+          "At checkout Global-e is the seller: it charges the shopper the price, French VAT (20%) and the duty, an amount Global-e guarantees. The merchant must use Shopify Payments.",
           "The merchant ships with a DDP label from a DDP-capable carrier, with each item's HS code and country of origin.",
           "At the border the carrier or its broker clears the parcel and pays the duty and import VAT from what was collected, so nothing is due at the door.",
           "Global-e pays the tax to the tax office or the broker; its terms promise this when the tax was paid at checkout or included in the price.",
@@ -5273,7 +5273,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "part": "deep",
         "h": "Deep dive: a worked example, one parcel to France",
         "tier": "less",
-        "p": "A US store sells one jacket for €100 before tax to a shopper in France, shipped as one parcel worth less than €150 (leave shipping aside to keep the numbers simple). Since 2026-07-01 the EU charges a flat €3 duty per item category in such a parcel, so €3 for the jacket; a jacket and a watch would pay €6 (two categories), five T-shirts €3 (one category). French VAT is 20%, charged at checkout through the IOSS. Under DDP the seller also bills the duty, and VAT is due on it, because the taxable amount includes duties (VAT Directive Article 78): 20% of €103 = €20.60. Under DAP the seller bills only the €100, so the VAT is €20, and the shopper pays the €3 duty at the door."
+        "p": "A US store sells one jacket for €100 before tax to a shopper in France, shipped as one parcel worth less than €150 (leave shipping aside to keep the numbers simple). Since 2026-07-01 the EU charges a flat €3 duty per item category in such a parcel, so €3 for the jacket; a jacket and a watch would pay €6 (two categories), five T-shirts €3 (one category). French VAT is 20%, charged at checkout through the IOSS. Since 2026-11-01 a €2 EU handling fee per item comes on top. Under DDP the seller also bills the duty and the fee, and VAT is due on both, because the shopper pays them at checkout: 20% of €105 = €21. Under DAP the seller bills only the €100, so the VAT is €20, and the shopper pays the €3 duty and the €2 fee at the door."
       },
       {
         "part": "deep",
@@ -5288,13 +5288,13 @@ window.GUIDE = (window.GUIDE || []).concat([
           "rows": [
             [
               "Shopper pays at checkout",
-              "€123.60: price €100, duty €3, VAT €20.60",
+              "€126: price €100, duty €3, EU handling fee €2, VAT €21",
               "€120: price €100, VAT €20"
             ],
             [
               "Shopper pays at the door",
               "Nothing",
-              "€3 duty, plus any carrier fee"
+              "€3 duty and €2 EU handling fee, plus any carrier fee"
             ],
             [
               "Who settles with customs",
@@ -5352,7 +5352,7 @@ window.GUIDE = (window.GUIDE || []).concat([
             [
               "EU",
               "€22 VAT relief; €150 duty relief",
-              "VAT on every import since 2021-07-01; flat €3 duty per item category since 2026-07-01",
+              "VAT on every import since 2021-07-01; flat €3 duty per item category since 2026-07-01; €2 handling fee per item since 2026-11-01",
               "Normal duties from 2028-07-01; IOSS limit to go (agreed, not adopted)"
             ],
             [
@@ -5404,12 +5404,12 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "title": "VAT One Stop Shop portal, European Commission",
         "url": "https://vat-one-stop-shop.ec.europa.eu/index_en",
-        "why": "The 2021-07-01 changes: €22 exemption removed, IOSS for parcels up to €150, OSS (read 2026-12-23 as a search summary)."
+        "why": "The 2021-07-01 changes: €22 exemption removed, IOSS for parcels up to €150, OSS; its guides page holds the 2026-10-06 addendum on VAT for the €3 duty and the €2 fee (read 2026-12-23 as a search summary)."
       },
       {
         "title": "Guidance and legal text on the temporary flat duty for low-value imports, European Commission (2026-06-08, updated 2026-07-20)",
         "url": "https://taxation-customs.ec.europa.eu/news/guidance-and-legal-text-temporary-flat-fee-low-value-imports-which-will-apply-until-1-july-2028-2026-06-08_en",
-        "why": "€3 per item category from 2026-07-01 to 2028-07-01, with examples (read 2026-12-23)."
+        "why": "€3 per item category from 2026-07-01 to 2028-07-01, with examples; the €2 handling fee from 2026-11-01 is in Delegated Regulation (EU) 2026/2152 (read 2026-12-23)."
       },
       {
         "title": "Commission welcomes Council agreement removing the €150 IOSS threshold, European Commission (2026-11-09)",
@@ -5497,7 +5497,7 @@ window.GUIDE = (window.GUIDE || []).concat([
           "UBL and CII carry the same EN 16931 business terms (seller, buyer, VAT numbers, lines, totals) in different XML; Peppol's invoice format, Peppol BIS Billing 3.0, uses UBL.",
           "Peppol has four corners (seller, seller's access point, buyer's access point, buyer), and the sending access point validates the invoice and finds where to deliver it through Peppol's directory services, the SML and the buyer's SMP.",
           "Three tax models: post-audit (invoices go from seller to buyer and are checked later: Germany, Belgium), clearance (the tax system checks each invoice first: Italy's SdI, Poland's KSeF, Mexico's CFDI) and e-reporting (the data goes to the tax office as invoices are issued: France).",
-          "As of December 2026: Belgium requires B2B e-invoices over Peppol since 2026-01-01, Poland uses KSeF since 2026-02-01 with penalties from 2027-01-01, every French company must receive since 2026-09-01, and Germany requires larger firms to issue from 2027-01-01.",
+          "As of December 2026: Belgium requires B2B e-invoices over Peppol since 2026-01-01, Poland has phased in KSeF since 2026-02-01, with penalties only from 2028-01-01, every French company must receive since 2026-09-01, and Germany requires larger firms to issue from 2027-01-01.",
           "The EU's ViDA package (VAT in the Digital Age) makes e-invoices and near real-time reporting the rule for sales between EU countries from 2030-07-01."
         ]
       },
@@ -5510,7 +5510,7 @@ window.GUIDE = (window.GUIDE || []).concat([
           "**What is a Peppol access point?** A provider certified to send and receive Peppol documents for its clients; Sovos is one and also runs an SMP, which tells senders what a receiver accepts and where.",
           "**Can a large French company still email a PDF invoice to a French business?** No: since 2026-09-01 it must issue through a PA (plateforme agréée, a platform registered by the tax administration). Small firms must issue that way from 2027-09-01.",
           "**Are there penalties in France yet?** None for 2026 failures, even if found later, says the December 2026 guide; from 2027-01-01 the tax office will separate firms that acted from firms that did nothing.",
-          "**What does a clearance rejection look like?** Italy's SdI sends a rejection notice (notifica di scarto) with a code, such as EN00 for a nonconforming format, and the invoice never reaches the buyer."
+          "**What does a clearance rejection look like?** Italy's SdI sends a rejection notice (notifica di scarto) with a code, such as 00200 for a nonconforming format, and the invoice never reaches the buyer."
         ]
       },
       {
@@ -5631,7 +5631,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "h": "Deep dive: more follow-up questions",
         "tier": "less",
         "ul": [
-          "**What is the fifth corner?** The tax office, when it receives the invoice data from the providers in a four-corner network; Belgium plans this for 2028, not yet in its law.",
+          "**What is the fifth corner?** The tax office, when it receives the invoice data from the providers in a four-corner network; Belgium requires it from 2028, under a law published on 2026-12-21.",
           "**What are the French fines based on?** Each invoice not issued electronically (tax code article 1737) and each missing data transmission (article 1788 D); for receiving, a formal notice comes first."
         ]
       },
@@ -5651,13 +5651,13 @@ window.GUIDE = (window.GUIDE || []).concat([
               "Germany",
               "Post-audit",
               "All must receive since 2025-01-01",
-              "Issue from 2027-01-01 (turnover above €800,000); all from 2028-01-01"
+              "Issue for sales from 2027-01-01 (turnover above €800,000); all from 2028-01-01"
             ],
             [
               "Belgium",
               "Post-audit, over Peppol",
               "B2B since 2026-01-01",
-              "E-reporting planned for 2028, not yet law"
+              "E-reporting from 2028-01-01 (law published 2026-12-21)"
             ],
             [
               "Croatia",
@@ -5669,7 +5669,7 @@ window.GUIDE = (window.GUIDE || []).concat([
               "Poland",
               "Clearance (KSeF)",
               "Receive since 2026-02-01; issue since 2026-02-01 (largest) or 2026-04-01",
-              "Penalties and the smallest sellers from 2027-01-01"
+              "Smallest sellers from 2027-01-01; penalties from 2028-01-01"
             ],
             [
               "France",
@@ -5758,12 +5758,12 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "title": "E-invoicing in Belgium, FPS Finance (einvoice.belgium.be)",
         "url": "https://einvoice.belgium.be/en/FAQ/general-questions-about-e-reporting",
-        "why": "B2B e-invoicing over Peppol since 2026-01-01; e-reporting planned for 2028 and not yet in law (read 2026-12-23)."
+        "why": "B2B e-invoicing over Peppol since 2026-01-01; e-reporting from 2028-01-01 is in a law published on 2026-12-21 (Belgian Chamber, file 56K1846) (read 2026-12-23)."
       },
       {
         "title": "Zakres obowiązkowego KSeF, Ministry of Finance (Poland)",
         "url": "https://ksef.podatki.gov.pl/informacje-ogolne-ksef-20/zakres-obowiazkowego-ksef/",
-        "why": "KSeF dates: receive and largest issuers from 2026-02-01, others from 2026-04-01, smallest from 2027-01-01 (read 2026-12-23)."
+        "why": "KSeF dates: receive and largest issuers from 2026-02-01, others from 2026-04-01, smallest from 2027-01-01; penalties from 2028-01-01 are in the act Dz.U. 2026 item 1745 (read 2026-12-23)."
       },
       {
         "title": "FAQ E-Rechnung, Bundesministerium der Finanzen (Germany)",
@@ -5786,14 +5786,14 @@ window.GUIDE = (window.GUIDE || []).concat([
         "why": "Invoices for intra-EU supplies within 10 days, in the European standard, without recipient acceptance, from 2030-07-01 (read 2026-12-23)."
       },
       {
-        "title": "Fatture elettroniche, FAQ on transmission, Agenzia delle Entrate (Italy)",
-        "url": "https://www.agenziaentrate.gov.it/portale/schede/comunicazioni/fatture-e-corrispettivi/faq-fe/risposte-alle-domande-piu-frequenti-categoria/modalita-di-trasmissione-delle-fatture-elettroniche-imprese",
-        "why": "E-invoices through the SdI since 2019-01-01 and its rejection notice with codes (read 2026-12-23)."
+        "title": "Technical specifications version 1.9 (English), Agenzia delle Entrate (Italy)",
+        "url": "https://www.agenziaentrate.gov.it/portale/documents/d/guest/appendix-a-technical-specifications-vers-1-9",
+        "why": "Checks by the SdI, the rejection receipt and its codes, such as 00200 (read 2026-12-23)."
       },
       {
         "title": "CFDI version 4.0, SAT (Mexico)",
         "url": "https://www.gob.mx/sat/prensa/el-sat-informa-sobre-el-avance-de-la-emision-de-cfdi-en-la-version-4-0-0012-2023?idiom=es",
-        "why": "CFDI 4.0 the only valid version since 2023-04-01; stamping by a PAC (read 2026-12-23)."
+        "why": "CFDI 4.0 the only valid version since 2023-04-01; stamping by a PAC is in articles 29 and 29 Bis of the federal tax code (Código Fiscal de la Federación) (read 2026-12-23)."
       },
       {
         "title": "eRačun issuers and receivers, Croatian Tax Administration",
@@ -5900,7 +5900,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "part": "deep",
         "h": "Deep dive: why the job needs it",
         "tier": "less",
-        "p": "Coinbase's custody posting requires working knowledge of institutional digital assets, and Dune's Solutions Engineer posting makes working knowledge of blockchain data a must-have: transactions, logs, tokens, DEXs and stablecoins (as of December 2026). At Coinbase you explain to clients why a transfer is pending or final. At Dune every table starts from these transactions. Both interviewers will notice at once if you say that a wallet holds coins."
+        "p": "Coinbase's custody posting asks for working knowledge of institutional digital assets, custody, or asset lifecycle operations, and Dune's Solutions Engineer posting makes working knowledge of blockchain data a must-have: transactions, logs, tokens, DEXs and stablecoins, or clear evidence that you learn it fast (as of December 2026). At Coinbase you explain to clients why a transfer is pending or final. At Dune every table starts from these transactions. Both interviewers will notice at once if you say that a wallet holds coins."
       },
       {
         "part": "deep",
@@ -6062,7 +6062,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tier": "less",
         "ul": [
           "An Ethereum validator needs at least 32 ETH, and since the Pectra upgrade of May 2025 one validator can hold up to 2,048 ETH.",
-          "Unbonding periods vary by asset and are set by each protocol, such as 21 days for ATOM in Coinbase's Prime guide, and staked assets earn no rewards while bonding or unbonding.",
+          "Unbonding periods vary by asset and are set by each protocol, such as 21 days for ATOM in Coinbase's Prime guide, and many staked assets, ATOM included, earn nothing while unbonding, though ETH keeps earning in the exit queue.",
           "Ethereum slashes provable cheating, such as proposing two blocks for one slot, with a first penalty of 1/4096 of the balance and removal from the validator set, while being offline costs only about the rewards missed.",
           "SEC staff said on 2025-05-29 that protocol staking, custodial staking included, is not an offer of securities, and on 2026-03-17 the Commission, with the CFTC, said the same of protocol staking as it described it.",
           "Prime Vault can stake without the assets leaving the Vault, but Prime Custody's omnibus wallet cannot stake (as of 2026-12-23)."
@@ -6075,20 +6075,20 @@ window.GUIDE = (window.GUIDE || []).concat([
         "ul": [
           "**Who owns staked assets at Coinbase?** The client. Coinbase's annual report says customers keep full ownership, but staked assets cannot be sold or transferred while they remain staked.",
           "**What should a client do before a delisting of a staked asset?** Start unstaking early. On a chain with 21 days of unbonding, a 30-day notice leaves little time for approvals and the withdrawal.",
-          "**What is liquid staking?** A protocol gives a tradable receipt token for staked coins. SEC staff covered it separately on 2025-08-05; the May 2025 statement left it out.",
+          "**What is liquid staking?** A protocol gives a tradable receipt token for staked coins. SEC staff covered it on 2025-08-05, and the Commission's 2026-03-17 interpretation covers it too. Restaking is still left out.",
           "**Why do rewards vary?** They depend on how much is staked across the network, whether the validator is online, and, on Ethereum, the tips in the blocks it proposes.",
           "**How does Coinbase earn from staking?** It counts in subscriptions and services, now about half of Coinbase's net revenue. The subject \"Fintech: payments, lending, identity and insurance\" has the numbers."
         ]
       },
       {
         "h": "Trap",
-        "trap": "Wrong: \"Staked ETH can be withdrawn any time.\" Right: it must first leave the validator set, and the wait depends on the exit queue. Plan the unstake before any deadline.",
+        "trap": "Wrong: \"Staked ETH can be withdrawn any time.\" Right: a full exit waits in the exit queue, and so does a partial withdrawal, which keeps at least 32 ETH staked. Plan the unstake before any deadline.",
         "tier": "less",
         "part": "trap"
       },
       {
         "h": "Trap",
-        "trap": "Wrong: \"Slashing means losing everything.\" Right: Ethereum's first penalty is 1/4096 of the balance, growing only when many validators are slashed together. Being offline is not slashing; it costs about what the validator would have earned.",
+        "trap": "Wrong: \"Slashing means losing everything.\" Right: Ethereum's first penalty is 1/4096 of the balance. The stake shrinks a little more over about 36 days, and a lot only if many validators are slashed together. Being offline is not slashing; it costs about what the validator would have earned.",
         "tier": "less",
         "part": "trap"
       },
@@ -6112,7 +6112,7 @@ window.GUIDE = (window.GUIDE || []).concat([
           "The client chooses an asset and an amount in the Vault and approves the staking request.",
           "The custodian stakes the coins with a validator it runs or has chosen; the coins never leave custody.",
           "Rewards build up while the validator works, and are credited to the client.",
-          "To unstake, the client asks for it. The validator exits or the delegation ends, and the chain's unbonding period runs, with no rewards meanwhile.",
+          "To unstake, the client asks for it. The validator exits or the delegation ends, and the chain's unbonding period runs. ATOM earns nothing meanwhile, but ETH keeps earning in the exit queue.",
           "When the period ends, the coins are free in the Vault and can be withdrawn or swept, through the usual approvals."
         ]
       },
@@ -6129,7 +6129,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "ul": [
           "Promising a date for staked assets without the unbonding period.",
           "Assuming Ethereum's exit time is fixed: it depends on the exit queue.",
-          "Mixing protocol staking with liquid staking or restaking, which the May 2025 staff statement leaves out.",
+          "Treating restaking like protocol staking: the SEC's March 2026 interpretation covers liquid staking but leaves restaking out.",
           "Calling slashing harmless, or certain and total: it is rare, usually small at first, and Coinbase's annual report says Coinbase may be responsible for such losses."
         ]
       }
@@ -6137,7 +6137,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "check": [
       {
         "q": "Can a staked asset be sold or moved while it is staked?",
-        "a": "No. It must be unstaked first, and it earns no rewards during the unbonding period."
+        "a": "No. It must be unstaked first, which can take days or weeks. Many assets earn nothing meanwhile, but ETH keeps earning in the exit queue."
       },
       {
         "q": "Which Coinbase Prime product can stake, Prime Vault or Prime Custody?",
@@ -6228,7 +6228,7 @@ window.GUIDE = (window.GUIDE || []).concat([
           "A token swap is one row in ethereum.transactions, several rows in ethereum.logs (each token Transfer, then the pool's Swap event) and more rows in ethereum.traces.",
           "In a log row, topic0 is the hash of the event's signature, topic1 to topic3 hold the indexed fields, and data holds the rest.",
           "Raw token amounts are whole numbers, so divide by 10 to the power of the token's decimals (6 for USDC) unless the table, such as tokens.transfers, already did.",
-          "dex.trades turns each decentralized exchange's decoded swap events into rows with the tokens bought and sold and amount_usd.",
+          "dex.trades turns decoded swap events of decentralized exchanges on Ethereum-style (EVM) chains into rows with both tokens and amount_usd; Solana trades sit in dex_solana.trades.",
           "A fast query filters on block_date or block_time first, adds a blockchain filter on cross-chain tables, selects only the needed columns, and prefers curated tables to raw logs."
         ]
       },
@@ -6258,7 +6258,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "h": "Trap",
-        "trap": "Wrong: adding up swaps' Transfer logs to get DEX volume. Right: each swap has at least two transfers, one per side, so the dollar sum counts every trade twice or more. Use dex.trades instead.",
+        "trap": "Wrong: adding up swaps' Transfer logs to get DEX volume. Right: a token-for-token swap has at least two transfers, one per side, so the dollar sum counts it twice or more. Use dex.trades instead.",
         "tier": "more",
         "part": "trap"
       },
@@ -6278,7 +6278,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "part": "deep",
         "h": "Deep dive: why the job needs it",
         "tier": "less",
-        "p": "Dune's Solutions Engineer posting makes working knowledge of blockchain data a must-have: transactions, logs, tokens, DEXs and stablecoins, with SQL, Python and APIs (as of 2026-12-21). The card's likely practical exercise is a DuneSQL query or dashboard, for example on stablecoin volume or DEX trades, or a missing-data complaint to debug. Each one needs you to know which table a fact lives in and how DuneSQL types it."
+        "p": "Dune's Solutions Engineer posting makes working knowledge of blockchain data a must-have: transactions, logs, tokens, DEXs and stablecoins, or clear evidence that you learn it fast, plus SQL, Python and APIs (as of 2026-12-21). The card's likely practical exercise is a DuneSQL query or dashboard, for example on stablecoin volume or DEX trades, or a missing-data complaint to debug. Each one needs you to know which table a fact lives in and how DuneSQL types it."
       },
       {
         "part": "deep",
@@ -6295,7 +6295,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "part": "deep",
         "h": "Deep dive: a worked example",
         "tier": "less",
-        "code": "-- USDC moved on Ethereum each day, last 30 days (curated table)\nSELECT\n  block_date,\n  COUNT(*)    AS transfers,\n  SUM(amount) AS usdc_moved\nFROM tokens.transfers\nWHERE blockchain = 'ethereum'\n  AND block_date >= CURRENT_DATE - INTERVAL '30' DAY\n  AND contract_address = 0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48\nGROUP BY block_date\nORDER BY block_date"
+        "code": "-- USDC moved on Ethereum each day, last 30 full days and today (curated table)\nSELECT\n  block_date,\n  COUNT(*)    AS transfers,\n  SUM(amount) AS usdc_moved\nFROM tokens.transfers\nWHERE blockchain = 'ethereum'\n  AND block_date >= CURRENT_DATE - INTERVAL '30' DAY\n  AND contract_address = 0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48\nGROUP BY block_date\nORDER BY block_date"
       },
       {
         "part": "deep",
@@ -6481,7 +6481,7 @@ window.GUIDE = (window.GUIDE || []).concat([
           "**What does a SOC 1 Type II report tell a client?** An outside auditor tested, over months, the custodian's controls that feed the client's financial statements, such as how balances are recorded. The subject \"Security and identity\" covers SOC 2.",
           "**How can an omnibus wallet count as segregated?** It holds only client assets, with each client's share in the books at all times, as NYDFS's 2025 guidance requires; Coinbase calls it legally segregated, operationally commingled.",
           "**How long does a withdrawal from cold storage take?** Plan in hours. After approvals and any video call, Coinbase processes it in a batch, usually two to three hours from the batch start.",
-          "**Did the rules change in 2026?** On 2026-10-01 the SEC proposed new custody rules that would cover how advisers hold crypto. As of 2026-12-23 they are still a proposal; comments closed on 2026-12-07."
+          "**Did the rules change in 2026?** On 2026-10-01 the SEC proposed new custody rules that would cover how advisers hold crypto, and on 2026-12-08 rules for broker-dealers. As of 2026-12-23 both are still proposals."
         ]
       },
       {
@@ -6518,7 +6518,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "part": "deep",
         "h": "Deep dive: why the job needs it",
         "tier": "less",
-        "p": "The Custody Product Operations team at Coinbase keeps Prime Custody and Vault running and owns readiness for Vault launches (posting, as of 2026-12-22). The posting requires working knowledge of institutional digital assets and custody. Coinbase's own guide makes the work trial the final part of most panels, and plausible scenarios are a Vault launch plan or an asset change. Neither plan works unless you know where the keys sit, who approves a move, and how long a move out of cold storage takes."
+        "p": "The Custody Product Operations team at Coinbase keeps Prime Custody and Vault running and owns readiness for Vault launches (posting, as of 2026-12-22). The posting asks for working knowledge of institutional digital assets, custody, or asset lifecycle operations. Coinbase's own guide makes the work trial the final part of most panels, and plausible scenarios are a Vault launch plan or an asset change. Neither plan works unless you know where the keys sit, who approves a move, and how long a move out of cold storage takes."
       },
       {
         "h": "Deep dive: how it works, step by step",
@@ -6555,7 +6555,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "h": "Deep dive: more follow-up questions",
         "ul": [
           "**Why not keep one key per client on a server?** One key on a networked machine is one theft away from a total loss. Offline keys and several approvers remove that single point of failure.",
-          "**Who supervises Coinbase Custody Trust Company?** The New York State Department of Financial Services (NYDFS), which chartered it. The subject \"Fintech: payments, lending, identity and insurance\" covers Coinbase's federal trust company, a separate one."
+          "**Who supervises Coinbase Custody Trust Company?** The New York State Department of Financial Services (NYDFS). Coinbase's federal trust company got final conditional OCC approval in November 2026, and custody should move there over three years."
         ],
         "tier": "less",
         "part": "deep"
@@ -6749,9 +6749,9 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tier": "more",
         "ul": [
           "A migration swaps the asset for a new one, a disablement pauses sends and receives, and a delisting ends support after a notice period.",
-          "In the Aerodrome migration of November 2026, Prime Trading converted balances by itself, but Vault clients had to move their tokens to Prime Trading or withdraw them before November 2.",
-          "Every cut-off needs its exact time and time zone, such as the time on 2026-12-07 after which ZetaChain deposits had to stop.",
-          "NYDFS guidance of 2023-11-15 asks every New York virtual currency company, limited purpose trust companies included, for a delisting policy approved by its board, generally at least 30 calendar days' written notice to customers, and notice to NYDFS at least 10 business days before customers hear.",
+          "In the Aerodrome migration of November 2026, Prime Trading converted balances by itself, but Vault clients had to move their tokens to Prime Trading before November 2 to be converted, or withdraw AERO.",
+          "Every cut-off needs its exact time and time zone; the text of Prime's ZetaChain notice gave only a date, 2026-12-07, for the end of deposits.",
+          "NYDFS guidance of 2023-11-15 asks every New York virtual currency company, limited purpose trust companies included, for a delisting policy approved by its board and by NYDFS, generally at least 30 calendar days' written notice to customers, and notice to NYDFS at least 10 business days before customers hear.",
           "The Coinbase posting asks for named owners, decision records, required Legal and Compliance reviews and documented client communications for every change."
         ]
       },
@@ -6761,10 +6761,10 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tier": "more",
         "ul": [
           "**What goes in a client notice?** What changes and why, each date, time and zone, what to do in each product, what happens if they do nothing, any ratio or fee, and a contact.",
-          "**Why did Prime Vault not convert automatically?** The notice gave no reason, so do not guess. Say what clients had to do: move the tokens to Prime Trading before the cut-off, or withdraw them.",
+          "**Why did Prime Vault not convert automatically?** The notice gave no reason, so do not guess. Say what clients had to do: move the tokens to Prime Trading before the cut-off to be converted, or withdraw AERO.",
           "**Is a trading suspension a delisting?** No. A suspension stops trading but can leave custody and withdrawals open, as with STG and PYR on Prime on 2026-11-20. A delisting ends support altogether, after notice.",
-          "**What if the network itself shuts down?** Then the deadline is hard. When the Blast network wound down, Prime said that assets not moved off before 2026-10-26 would not be accessible.",
-          "**Who signs off?** The posting requires Legal and Compliance reviews. NYDFS asks that the governing body approve the delisting policy, and that each decision and its client messages are documented."
+          "**What if the network itself shuts down?** Then the deadline is hard. When the Blast network wound down, Prime said that BLAST not moved off Coinbase before 2026-10-26 would not be accessible.",
+          "**Who signs off?** The posting requires Legal and Compliance reviews. NYDFS wants the board, or its delegated committee, to approve the policy and give final approval of each delisting."
         ]
       },
       {
@@ -6818,7 +6818,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "h": "Deep dive: a worked example",
-        "p": "On 2026-10-28 Coinbase Prime announced the Aerodrome (AERO) and Velodrome (VELO) migration for November 2 to 6, 2026. In Prime Trading the conversion was automatic: legacy AERO one for one, and about 0.044 new AERO per VELO, so 10,000 VELO became about 440 AERO, with sends and receives off during the conversion. Prime Vault did not convert: a Vault client had to move AERO or VELO to Prime Trading before November 2, or withdraw it to a self-custody wallet that supports the new token. A good plan therefore lists every Vault client holding either token, sends a notice with the November 2 cut-off, and checks approvers early, because each move out of the Vault needs consensus approval and a processing batch, and a request that misses a batch's cut-off waits for the next one. It also repeats the tax caution that the notice carried.",
+        "p": "On 2026-10-28 Coinbase Prime announced the Aerodrome (AERO) and Velodrome (VELO) migration for November 2 to 6, 2026. In Prime Trading the conversion was automatic: legacy AERO one for one, and about 0.044 new AERO per VELO, so 10,000 VELO became about 440 AERO, with sends and receives off during the conversion. Prime Vault did not convert: before November 2 a Vault client had to move AERO or VELO to Prime Trading to be converted, or withdraw AERO to a compatible self-custody wallet. Legacy AERO was delisted from the Vault that day, while VELO sends and receives stayed supported. A good plan therefore lists every Vault client holding either token, sends a notice with the November 2 cut-off, and checks approvers early, because each move out of the Vault needs consensus approval and a processing batch, and a request that misses a batch's cut-off waits for the next one. It also repeats the tax caution that the notice carried.",
         "tier": "less",
         "part": "deep"
       },
@@ -6855,17 +6855,17 @@ window.GUIDE = (window.GUIDE || []).concat([
           ],
           "rows": [
             [
-              "Blast network, Oct 20",
+              "Blast network, Oct 6",
               "The network shuts down",
-              "Move assets off before Oct 26, or lose access"
+              "Move BLAST off before Oct 26, or lose access"
             ],
             [
               "AERO and VELO, Oct 28",
               "Migration",
-              "Vault: move or withdraw before Nov 2"
+              "Vault: move to Trading before Nov 2, or withdraw AERO"
             ],
             [
-              "STG and PYR, Nov 20",
+              "STG and PYR, Nov 22",
               "Trading suspended",
               "Nothing urgent: funds stay reachable"
             ],
@@ -6890,7 +6890,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "q": "Under NYDFS's 2023 guidance, who must approve a company's delisting policy?",
-        "a": "Its board or other governing body, and each delisting decision and its client messages should be documented."
+        "a": "Its board, or a committee the board delegates to, and then NYDFS itself. Each delisting decision and its client messages must also be documented."
       },
       {
         "q": "Why should every cut-off in a client notice carry a time zone?",
@@ -6968,7 +6968,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "ul": [
           "**Why did a market order fill worse than the price on screen?** The best offer had less size than the order, so the rest filled at the next levels, or the price moved before the order arrived.",
           "**What does post only mean?** A limit order that must rest: if any part would fill at once, the whole order is rejected, and if it fills later it pays the maker fee.",
-          "**Why is the book crossed, with the best bid above the best offer?** Before an open, orders can sit without matching, and Databento's CME notes say books can be locked or crossed then. In continuous trading, look for a data gap.",
+          "**Why is the book crossed, with the best bid above the best offer?** Before an open, orders can sit without matching, and Databento's CME notes say books can be locked or crossed then. Otherwise, read at F_LAST, then check for halts or gaps.",
           "**How do I rebuild the book from MBO?** From a snapshot, apply adds, modifies and cancels by order ID, skip trades and fills, and read the book at F_LAST, the flag on an event's last record.",
           "**What is an aggressor?** The incoming order that crossed the spread and caused the trade. In Databento's records its side is the trade's side."
         ]
@@ -7149,7 +7149,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "q": "Under CME's FIFO matching, what makes a resting order lose its place in line?",
-        "a": "Raising its size or changing its price sends it to the back of the line at its price."
+        "a": "Raising its size, or changing its price or account number, sends it to the back of the line."
       }
     ],
     "sources": [
@@ -7227,7 +7227,7 @@ window.GUIDE = (window.GUIDE || []).concat([
           "MBP-1 keeps every change at the top of the book, which for thousands of option contracts is enormous, so most of Databento's options users take BBO each second or minute.",
           "TBBO gives each trade with the quote just before it and BBO one quote per second or minute, and neither can be built from the other.",
           "A streamed request is charged on every pull, while a batch job is charged once and its files can be downloaded again free for 30 days.",
-          "Sort by ts_recv, Databento's hardware capture time, accurate to under a microsecond and always increasing for a symbol, because the venue's ts_event can repeat or go backwards.",
+          "Sort by ts_recv, Databento's hardware capture time, accurate to under a microsecond: it never goes backwards for a symbol, while the venue's ts_event can. Keep the original order of records that share a ts_recv.",
           "Prices are 64-bit integers in units of 1e-9, so 5,000.25 is stored as 5000250000000, and the largest 64-bit value means no price."
         ]
       },
@@ -7236,9 +7236,9 @@ window.GUIDE = (window.GUIDE || []).concat([
         "h": "Follow-up questions",
         "tier": "more",
         "ul": [
-          "**A customer wants daily closes for 10 years. Which schema?** OHLCV daily bars (ohlcv-1d): open, high, low, close and volume for each day. MBO for the same span would be far larger and costlier.",
+          "**A customer wants daily closes for 10 years. Which schema?** OHLCV daily bars (ohlcv-1d): one small bar a day. Each bar covers a UTC day, not the exchange session; official settlement prices are in the statistics schema.",
           "**Can a live client catch up after a disconnect?** Within limits: intraday replay starts from any time in the last 24 hours, and an MBO session can start with a book snapshot. Older gaps come from history.",
-          "**What is a slow reader?** A client that reads the live stream slower than it arrives. Databento warns it and, by default, skips records to catch up, then says so.",
+          "**What is a slow reader?** A client that reads slower than data arrives. By default, MBP and BBO subscriptions skip records and send an error; MBO and trades only get a warning and lag.",
           "**How do I know a day's data is complete?** Check the dataset's condition for that date: available, degraded (it may have gaps or errors), pending (not ready yet) or missing.",
           "**Why do ts_event and ts_recv differ?** ts_event is the matching engine's time, by the venue's clock; ts_recv is Databento's capture time. The gap is network, venue processing and any venue clock error."
         ]
@@ -7247,7 +7247,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "part": "trap",
         "h": "Trap",
         "tier": "more",
-        "trap": "Wrong: sorting a merged file by ts_event. Right: sort by ts_recv, Databento's index time, which always increases for each symbol; ts_event can repeat or go backwards. Databento's docs sort by ts_recv when the record has it, and by ts_event otherwise."
+        "trap": "Wrong: sorting a merged file by ts_event. Right: sort by ts_recv, Databento's index time, which never goes backwards for a symbol; ts_event can. Use a stable sort, because records can share a ts_recv."
       },
       {
         "part": "trap",
@@ -7271,7 +7271,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "part": "deep",
         "h": "Deep dive: what it is",
         "tier": "less",
-        "p": "A schema is the shape of the records you ask for. Databento builds all of them from the same feeds, at different levels of detail: L3, every order (MBO); L2, the top 10 price levels (MBP-10); L1, the top of the book and the trades (MBP-1, TBBO, BBO and trades); and L0, summaries such as OHLCV bars. Reference schemas add instrument definitions (symbol, expiration, tick size, strike), statistics (such as open interest and official settlement prices) and status messages (such as halts and auctions). Every record starts with the same header: rtype (the kind of record), publisher, instrument ID and ts_event. The subject \"Employer market: Databento\" defines the order book and the main schemas; the work here is choosing and reading them."
+        "p": "A schema is the shape of the records you ask for. Databento builds all of them from the same feeds, at different levels of detail: L3, every order (MBO); L2, the top 10 price levels (MBP-10); L1, the top of the book and the trades (MBP-1, TBBO, BBO and trades); and L0, summaries such as OHLCV bars. Other L0 schemas add instrument definitions (symbol, expiration, tick size, strike), statistics (such as open interest and official settlement prices) and status messages (such as halts and auctions). Every record starts with the same header: rtype (the kind of record), publisher, instrument ID and ts_event. The subject \"Employer market: Databento\" defines the order book and the main schemas; the work here is choosing and reading them."
       },
       {
         "part": "deep",
@@ -7306,7 +7306,7 @@ window.GUIDE = (window.GUIDE || []).concat([
             [
               "Daily closes for 10 years",
               "ohlcv-1d",
-              "One bar a day, the smallest"
+              "One bar per UTC day, the smallest; official settlements are in statistics"
             ],
             [
               "Every trade, to measure volume",
@@ -7346,7 +7346,7 @@ window.GUIDE = (window.GUIDE || []).concat([
           "Comparing ts_event across venues as if their clocks agreed: some venues give only milliseconds.",
           "Debugging the customer's code before checking whether the date is degraded or pending.",
           "Testing flags for equality instead of with a bit mask.",
-          "Leaving a slow live client unwarned: it loses records once it falls behind."
+          "Ignoring a slow live client: MBP and BBO subscriptions skip records, while MBO and trades fall further behind."
         ]
       },
       {
@@ -7505,7 +7505,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tier": "more",
         "ul": [
           "A CME future's raw symbol is product, month code and year, so ESH7 is the E-mini S&P 500 (ES) for March 2027, and some newer listings use two-digit years such as NGN25.",
-          "ES.FUT asks for every ES future, while ES.c.0, ES.n.0 and ES.v.0 pick one contract a day by nearest expiry, most open interest or most volume, with prices not adjusted at rolls.",
+          "ES.FUT asks for every ES future and futures spread, while ES.c.0, ES.n.0 and ES.v.0 pick one contract a day by nearest expiry, or by the previous day's open interest or volume, with prices not adjusted at rolls.",
           "An instrument ID is unique only within a day and some publishers remap IDs daily, so map IDs to symbols per date.",
           "A product is the parent, an instrument is one tradable contract or share, and a listing is an instrument on one venue, so AAPL on Nasdaq and on NYSE Arca are two listings.",
           "A dataset ID names the venue and feed, such as GLBX.MDP3 for CME Globex, so ask for each instrument in the dataset that carries it."
@@ -7518,7 +7518,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "ul": [
           "**A customer asks for ES and gets nothing. Why?** ES is not a raw symbol on CME. Ask for ES.FUT with stype_in parent, a contract such as ESH7 with raw_symbol, or ES.c.0 with stype_in continuous.",
           "**Why did ESZ6 stop returning data?** Its trading ended on 2026-12-18, the third Friday of December, by CME's rule. Later dates need the next contract, ESH7, or a continuous symbol.",
-          "**How do I see what a symbol mapped to?** Call symbology.resolve with the symbols, stype_in, stype_out and dates; it is free. Status 0 means all resolved, 1 some, 2 none.",
+          "**How do I see what a symbol mapped to?** Call symbology.resolve with the symbols, stype_in, stype_out and dates; it is free. Status 0 is OK, 1 is partly resolved, 2 is not found.",
           "**How do I get every contract's expiry?** Request the definition schema for the parent, such as ES.FUT. Each record gives the expiration, the tick size and, for options, the strike.",
           "**Why does a continuous series jump at a roll?** ES.c.0 switches from one contract to the next, and the old prices are not adjusted, so the price gap between the two contracts shows as a jump."
         ]
@@ -7623,7 +7623,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "h": "Deep dive: more follow-up questions",
         "ul": [
           "**What is open interest?** The number of contracts still open, not yet closed out or delivered. ES.n.0 picks the contract with the most of it.",
-          "**Which ES contract trades the most?** Pull ohlcv-1d for ES.FUT and sort by volume, or let ES.v.0 pick it."
+          "**Which ES contract trades the most?** Pull ohlcv-1d for ES.FUT and sort by volume, or let ES.v.0 pick it from the previous day's volume."
         ],
         "tier": "less",
         "part": "deep"
@@ -7652,12 +7652,12 @@ window.GUIDE = (window.GUIDE || []).concat([
             [
               "parent",
               "ES.FUT, ES.OPT",
-              "Every future, or every option, of a product"
+              "Every future, or every option, of a product, spreads included"
             ],
             [
               "continuous",
               "ES.c.0, ES.n.0, ES.v.0",
-              "The contract a rule picks each day: by expiry, open interest or volume; rank 1, 2 and up are the next ones"
+              "The contract a rule picks each day: by expiry, or by the previous day's open interest or volume; rank 1, 2 and up are the next ones"
             ]
           ]
         }
@@ -7674,7 +7674,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "q": "A symbology.resolve call returns status 1. What does that mean, and what do you tell the customer?",
-        "a": "Only some symbols resolved. Say which ones failed and why, such as dates before a contract was listed or after it stopped trading."
+        "a": "Some symbols, or some dates, did not resolve. Read the partial and not_found lists, then give the reason, such as dates before a contract was listed."
       }
     ],
     "sources": [
@@ -7820,7 +7820,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "part": "deep",
         "h": "Deep dive: a worked example",
         "tier": "less",
-        "code": "<VAST version=\"4.2\">\n  <Ad id=\"20001\">\n    <InLine>\n      <AdSystem>ExampleAdServer</AdSystem>\n      <AdTitle>Spring sale 30s</AdTitle>\n      <AdServingId>a8f3c2</AdServingId>\n      <Impression><![CDATA[https://ads.example.com/imp?cb=[CACHEBUSTING]]]></Impression>\n      <Error><![CDATA[https://ads.example.com/err?code=[ERRORCODE]]]></Error>\n      <Creatives>\n        <Creative id=\"5480\">\n          <UniversalAdId idRegistry=\"ad-id.org\">EXMP1234000H</UniversalAdId>\n          <Linear>\n            <Duration>00:00:30</Duration>\n            <TrackingEvents>\n              <Tracking event=\"start\"><![CDATA[https://ads.example.com/t?e=start]]></Tracking>\n              <Tracking event=\"firstQuartile\"><![CDATA[https://ads.example.com/t?e=q1]]></Tracking>\n              <Tracking event=\"midpoint\"><![CDATA[https://ads.example.com/t?e=mid]]></Tracking>\n              <Tracking event=\"thirdQuartile\"><![CDATA[https://ads.example.com/t?e=q3]]></Tracking>\n              <Tracking event=\"complete\"><![CDATA[https://ads.example.com/t?e=done]]></Tracking>\n            </TrackingEvents>\n            <MediaFiles>\n              <MediaFile delivery=\"progressive\" type=\"video/mp4\" width=\"1920\" height=\"1080\"><![CDATA[https://cdn.example.com/spring_1080.mp4]]></MediaFile>\n              <MediaFile delivery=\"progressive\" type=\"video/mp4\" width=\"1280\" height=\"720\"><![CDATA[https://cdn.example.com/spring_720.mp4]]></MediaFile>\n            </MediaFiles>\n          </Linear>\n        </Creative>\n      </Creatives>\n    </InLine>\n  </Ad>\n</VAST>"
+        "code": "<VAST version=\"4.2\" xmlns=\"http://www.iab.com/VAST\">\n  <Ad id=\"20001\">\n    <InLine>\n      <AdSystem>ExampleAdServer</AdSystem>\n      <Error><![CDATA[https://ads.example.com/err?code=[ERRORCODE]]]></Error>\n      <Impression><![CDATA[https://ads.example.com/imp?cb=[CACHEBUSTING]]]></Impression>\n      <AdServingId>a8f3c2</AdServingId>\n      <AdTitle>Spring sale 30s</AdTitle>\n      <Creatives>\n        <Creative id=\"5480\">\n          <Linear>\n            <TrackingEvents>\n              <Tracking event=\"start\"><![CDATA[https://ads.example.com/t?e=start]]></Tracking>\n              <Tracking event=\"firstQuartile\"><![CDATA[https://ads.example.com/t?e=q1]]></Tracking>\n              <Tracking event=\"midpoint\"><![CDATA[https://ads.example.com/t?e=mid]]></Tracking>\n              <Tracking event=\"thirdQuartile\"><![CDATA[https://ads.example.com/t?e=q3]]></Tracking>\n              <Tracking event=\"complete\"><![CDATA[https://ads.example.com/t?e=done]]></Tracking>\n            </TrackingEvents>\n            <Duration>00:00:30</Duration>\n            <MediaFiles>\n              <MediaFile delivery=\"progressive\" type=\"video/mp4\" width=\"1920\" height=\"1080\"><![CDATA[https://cdn.example.com/spring_1080.mp4]]></MediaFile>\n              <MediaFile delivery=\"progressive\" type=\"video/mp4\" width=\"1280\" height=\"720\"><![CDATA[https://cdn.example.com/spring_720.mp4]]></MediaFile>\n              <MediaFile delivery=\"progressive\" type=\"video/mp4\" width=\"640\" height=\"360\"><![CDATA[https://cdn.example.com/spring_360.mp4]]></MediaFile>\n            </MediaFiles>\n          </Linear>\n          <UniversalAdId idRegistry=\"ad-id.org\">EXMP1234000H</UniversalAdId>\n        </Creative>\n      </Creatives>\n    </InLine>\n  </Ad>\n</VAST>"
       },
       {
         "part": "deep",
@@ -8062,7 +8062,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "h": "Key points",
         "tier": "more",
         "ul": [
-          "Pods share one `podid`: a structured pod sends each slot as its own impression with a position (`slotinpod`), and a dynamic pod sends a total time (`poddur`), a most-ads count (`maxseq`) and a floor per second (`mincpmpersec`).",
+          "Slots of one pod share a `podid`: a structured pod sends each slot as its own impression with a position (`slotinpod`), and a dynamic pod sends a total time (`poddur`), a most-ads count (`maxseq`) and a floor per second (`mincpmpersec`).",
           "Live TV breaks need exact lengths, so a request can list the allowed durations in `rqddurs`, such as 15 and 30 seconds, instead of a minimum and a maximum.",
           "`imp.ssai` tells buyers who stitches and who tracks: 0 unknown, 1 all on the device, 2 stitched on the server but tracked by the device, 3 all on the server.",
           "A stitching server must forward the viewer's address and device in the X-Device-IP and X-Device-User-Agent headers; without them every call comes from a few server addresses and looks like invalid traffic.",
@@ -8285,7 +8285,7 @@ window.GUIDE = (window.GUIDE || []).concat([
           "Fire TV with Fire OS: turn on ADB Debugging and Apps from Unknown Sources under Developer Options, then run `adb connect` with the TV's address and port 5555.",
           "Apple TV: pair it with Xcode's Device Hub on a Mac; Charles's guide adds a proxy through a configuration profile (supervised devices only) and a trusted root certificate.",
           "Chromecast: register the device's serial number and the receiver app in the Cast Developer Console under one account, cast to it, then open chrome://inspect, or the device's IP on port 9222, to get Chrome's developer tools on the receiver.",
-          "Android apps, Fire OS included, trust a user-added certificate only if the app's network security config allows it, which usually only debug builds do; an app with certificate pinning refuses any proxy."
+          "Android apps, Fire OS included, trust a user-added certificate only if the app's network security config allows it, which usually only debug builds do; an app with certificate pinning normally refuses a proxy."
         ]
       },
       {
@@ -8304,7 +8304,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "part": "trap",
         "h": "Trap",
         "tier": "more",
-        "trap": "Wrong: \"Put the Charles certificate on the TV and you see everything.\" Android apps trust it only if they opt in, usually debug builds; pinned apps refuse any proxy; Roku's guide needs a certificate built into the app."
+        "trap": "Wrong: \"Put the Charles certificate on the TV and you see everything.\" Android apps trust it only if they opt in, usually debug builds; pinned apps normally refuse a proxy; Roku's guide needs your own certificate on the player and the server's key."
       },
       {
         "part": "trap",
@@ -8563,7 +8563,7 @@ window.GUIDE = (window.GUIDE || []).concat([
           "The subcontract side mirrors it: 1 tier, the default for commitments, is the commitment change order alone; 2 and 3 tiers add commitment potential change orders (CPCOs) and CORs before it.",
           "The tier setting is chosen before the first change order and cannot be changed later, except that commitments may go from 2 to 3 tiers; going down means deleting every change order.",
           "Holder's cost manager posting sets a rhythm: verify subcontractor change item logs and ticket work weekly, roll them into SCOs monthly, submit CORs in sequence, and issue SCOs and PCCOs on time for billing.",
-          "Holder keeps its own app, HELIX, in sync with Procore and its cost dashboards; it is not Procore Helix, the name of Procore's AI features."
+          "Holder keeps its own app, HELIX, in sync with Procore and its cost dashboards; it is not Procore Helix, an earlier name for Procore's AI, now called Procore AI."
         ]
       },
       {
@@ -8594,7 +8594,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "part": "trap",
         "h": "Trap",
         "tier": "more",
-        "trap": "Wrong: \"HELIX is Procore's AI.\" Holder's HELIX is Holder's own project app; Procore Helix, Procore's AI, is a different product. Ask which one a question means."
+        "trap": "Wrong: \"HELIX is Procore's AI.\" Holder's HELIX is Holder's own project app; Procore Helix, an earlier name for Procore's AI, is a different product. Ask which one a question means."
       },
       {
         "part": "deep",
@@ -8961,8 +8961,8 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "title": "AIA Contract Documents: G702 1992 form preview",
-        "url": "https://assets.aiacontracts.com/ctrzdweb02/zdpdfs/preview_g702-1992.pdf",
-        "why": "Line 5 split into completed work and stored material (seen through a search summary 2026-12-23)."
+        "url": "https://aiacontracts.com/samples/aia-g702-1992-pay-application-sample.pdf",
+        "why": "Line 5 split into completed work and stored material (partial sample, read 2026-12-23)."
       },
       {
         "title": "FAR 52.232-5, Payments under fixed-price construction contracts",
@@ -9055,7 +9055,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "part": "deep",
         "h": "Deep dive: what it is",
         "tier": "less",
-        "p": "Occupancy is how full or empty a space is with people, measured once it is built and furnished; the General Services Administration (GSA) uses the word that way. Utilization compares occupancy with capacity, which can be counted in seats or, in federal rules, in square feet per person. The site's general term \"utilization\" (the share of capacity in use, as in a queue) still applies; this text is about offices. A desk sharing ratio is people assigned per desk. Move management is the planning and running of a move into a new or renovated space, and move readiness is the check that the space is legally and practically ready for it. GSA plans federal offices with a mobility factor: at 2 telework days a week it plans 108 usable square feet per person instead of 180, and says badge or card swipe data can refine the factor."
+        "p": "Occupancy is how full or empty a space is with people, measured once it is built and furnished; the General Services Administration (GSA) uses the word that way. Utilization compares occupancy with capacity, which can be counted in seats or, in federal rules, in square feet per person. The site's general term \"utilization\" (the share of capacity in use, as in a queue) still applies; this text is about offices. A desk sharing ratio is people assigned per desk. Move management is the planning and running of a move into a new or renovated space, and move readiness is the check that the space is legally and practically ready for it. Since April 2025, the budget office (OMB) caps newly acquired federal office space at 150 usable square feet per person, with exceptions. GSA gives its own offices of more than 50 assigned people one desk for every 1.2 of them."
       },
       {
         "part": "deep",
@@ -9169,7 +9169,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "part": "deep",
-        "h": "Deep dive: GSA's planning factor for telework",
+        "h": "Deep dive: GSA's proposed telework factor (2024), before the 150 square feet cap",
         "tier": "less",
         "table": {
           "head": [
@@ -9240,12 +9240,17 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "title": "GSA: our approach to occupancy",
         "url": "https://www.gsa.gov/system/files/our-approach-to-occupancy.pdf",
-        "why": "Utilization rate as planned square feet per person, occupancy as how full a built space is, the mobility factor table, card swipe data (slides, undated; read 2026-12-23)."
+        "why": "Utilization rate as planned square feet per person, occupancy as how full a built space is, the mobility factor table, card swipe data (slides proposing the factor, file dated 2024-11-14; read 2026-12-23)."
       },
       {
         "title": "Fairfax County: occupying commercial space",
         "url": "https://www.fairfaxcounty.gov/topics/commercial-business-locations-occupying-commercial-space",
         "why": "Each commercial tenant needs a Non-Residential Use Permit before occupying space; it is not transferable (read 2026-12-23; undated)."
+      },
+      {
+        "title": "GSA order OAS 7005.1B: internal space allocation",
+        "url": "https://www.gsa.gov/directives/files?file=2026-06%2FOAS+7005.1B%2C+Internal+Space+Allocation%2C+Design%2C+and+Management+Policy.pdf",
+        "why": "One desk per 1.2 assigned employees in GSA's own offices of more than 50 people; the 150 square feet cap and its exceptions under OMB memo M-25-25 (read 2026-12-23)."
       }
     ]
   }

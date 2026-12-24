@@ -46,7 +46,6 @@ window.INTERVIEW = window.INTERVIEW || {};
     sources: {
       // ---------------------------------------------------------------- our counts
       bank: { g: OURS, t: "Our question bank: 119 LLM, RAG, agent and eval questions reported by candidates and employers, 2024 to 2026 (read 2026-12-23)", u: REPO + "ai-llm.md" },
-      cov: { g: OURS, t: "Our coverage check: which of the 119 questions the site already answered (51 covered, 37 shallow, 26 missing)", u: REPO + "coverage-ai-llm.md" },
       depth: { g: OURS, t: "Our reading of the postings: 7 AI engineer and 5 AI business analyst and enablement postings, skill by skill (December 2026)", u: REPO + "job-postings-depth.md" },
       // ---------------------------------------------------------------- what was asked
       handshake: { g: CAND, t: "Handshake senior AI engineer interview, one candidate (about August 2026)", u: ACED + "handshake-senior-ai-engineer-interview-5759be" },

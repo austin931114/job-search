@@ -1,5 +1,5 @@
 // Applied AI engineer interview guide, part 3a: the topic groups, and the agent topics (the group our bank asks most).
-// Row ids such as AI-021 are the rows of research_notes/Data AI interview question bank/ai-llm.md.
+// The evidence behind each "why" is by row in research_notes/Data AI interview question bank/ (ai-llm.md, and coverage-ai-llm.md for which topic answers which row).
 // The code examples were run on 2026-12-23: the Python with python3 -I, the SQL in sqlite3, on the made-up data shown.
 (function () {
   var G = window.INTERVIEW.aieng;
@@ -15,7 +15,7 @@
     {
       id: "a-define", group: "agents", imp: "more",
       title: "What an agent is, and when fixed steps are better",
-      why: "Asked as \"define agentic\" or \"agentic AI concepts\" at Cisco, Morgan Stanley and Autodesk (AI-021, AI-031, AI-046) [[cisco]] [[morgan]] [[autodesk]], and it opens most of the 27 agent questions in our count [[bank]]. All 7 AI engineer postings we read ask for agents [[depth]].",
+      why: "It opens most of the 27 agent questions in our count [[bank]]. Cisco, Morgan Stanley and Autodesk asked for a definition [[cisco morgan autodesk]], and all 7 AI engineer postings we read ask for agents [[depth]].",
       what: "An agent is a model that decides its own next step: it calls a tool, reads the result, and repeats until the task is done or a limit stops it. A workflow runs fixed steps that your code decides, and the model does one part of each step.",
       terms: ["agent", "agentic-loop", "workflow-or-agent", "tool-use", "step-limit"],
       see: "design#t-agents",
@@ -57,7 +57,7 @@
     {
       id: "a-design", group: "agents", imp: "more",
       title: "Design an agent for a claims, support or finance task",
-      why: "The most common agent question in our count: a design round or a case sent ahead at Chubb (insurance claims), Microsoft, Datadog, American Express and Hippocratic AI, and agent designs for support and for claims at a token budget credited to Sierra and Scale AI (AI-036, AI-038, AI-044, AI-022, AI-049, AI-098, AI-091, AI-013) [[chubb]] [[msft]] [[datadog]] [[amex]] [[hippo]] [[aced_ai]] [[bank]]. PromptLayer's guide for interviewers says to watch, in an agent design round, how you break down the problem, the flow between steps, and error handling [[promptlayer]].",
+      why: "The most common agent question in our count [[bank]]: a design round or a case at Chubb (insurance claims), Microsoft, Datadog, American Express and Hippocratic AI [[chubb msft datadog amex hippo]]. One guide for interviewers watches how you break down the problem, the flow between steps, and error handling [[promptlayer]].",
       what: "A design answer names the tools, the state the agent keeps, the routing between steps, and the prompt and output format for each step. It also says which steps a person checks, and how you would test it.",
       terms: ["tool-allowlist", "human-approval", "structured-outputs", "model-routing", "audit-log"],
       see: "design#t-agents design#t-guardrails",
@@ -100,7 +100,7 @@
     {
       id: "a-frame", group: "agents", imp: "more",
       title: "Frameworks: LangGraph, a plain loop, or ReAct, and what MCP is for",
-      why: "Asked at Point72 (LlamaIndex against LangGraph, and MCP against plain tool calls), Infosys (why LangGraph and not a plain chain or a ReAct loop) and Microsoft (MCP) (AI-033, AI-034, AI-066, AI-040) [[point72]] [[infosys_agent]] [[msft]]. Only 2 of the 7 AI engineer postings name a framework, and 1 names MCP as a plus [[depth]]. Tagged More important because it is the usual follow-up when you describe your own project.",
+      why: "It is the usual follow-up when you describe your own project. Point72, Infosys and Microsoft asked it [[point72 infosys_agent msft]]. Only 2 of the 7 AI engineer postings name a framework, and 1 names MCP as a plus [[depth]].",
       what: "A framework gives you ready parts for the tool loop: state, retries, streaming, saved progress and pauses for a person. MCP (Model Context Protocol) is a standard way for an AI app to connect to tools and data that other servers offer.",
       terms: ["mcp", "agentic-loop", "tool-use"],
       see: "design#t-agents",
@@ -141,7 +141,7 @@
     {
       id: "a-state", group: "agents", imp: "more",
       title: "Memory and state: what the agent keeps, and where",
-      why: "Asked inside design rounds at Distyl and Cisco, and as a live coding task on compaction at Sierra (AI-013, AI-019, AI-011). An Infosys interviewer asked why LangGraph, whose main gain is saved state (AI-066) [[distyl]] [[cisco]] [[sierra_ai]] [[infosys_agent]]. Lendistry's agentic engineer posting asks for audit trails and a person in the loop [[depth]]. Only 4 rows in our count, but it comes up in most agent design answers.",
+      why: "It comes up in most agent design answers: inside design rounds at Distyl and Cisco [[distyl cisco]], and as live coding at Sierra [[sierra_ai]]. Infosys asked why LangGraph, whose main gain is saved state [[infosys_agent]]. One posting asks for audit trails and a person in the loop [[depth]].",
       what: "Short-term memory is what the current run needs: the messages, the facts found and the step count. Long-term memory is what should outlive the run, such as a user's preferences. The audit log is a separate record of every step that nobody edits.",
       terms: ["audit-log", "context-window", "agent-tracing"],
       see: "design#t-agents",
@@ -214,7 +214,7 @@
     {
       id: "a-fail", group: "agents", imp: "more",
       title: "When agents fail: loops, timeouts, wrong tools, and nobody checking",
-      why: "Asked at Handshake (stop an agent from looping, retry safely), Infosys (a tool call fails or times out), Charles Schwab (debug a multi-agent system with no person in the loop) and in a Sierra coding task on retries with backoff and timeouts (AI-006, AI-002, AI-071, AI-028, AI-102, AI-001) [[handshake]] [[infosys_agent]] [[schwab]] [[aced_ai]]. PromptLayer's guide for interviewers lists error handling and edge cases among what to watch in an agent design round [[promptlayer]]. BJAK's finance agent posting asks for monitoring and fallback flows [[depth]].",
+      why: "Handshake asked how to stop a loop and retry safely [[handshake]], Infosys what happens when a tool call fails or times out [[infosys_agent]], and Charles Schwab how to debug agents with no person in the loop [[schwab]]. One guide tells interviewers to watch for error handling [[promptlayer]].",
       what: "Agents fail in a few repeatable ways: they loop, a tool times out or errors, they pick the wrong tool or the wrong input, or several agents pass errors to each other with no check between them. Each one needs a limit or a check in code.",
       terms: ["step-limit", "exponential-backoff", "idempotency-key", "human-approval", "agent-tracing"],
       see: "design#t-retries design#t-idempotency",
@@ -257,7 +257,7 @@
     {
       id: "a-secure", group: "agents", imp: "more",
       title: "Agent security: prompt injection, personal data, and least privilege",
-      why: "Asked at Handshake (keep personal data from reaching an outside model provider, and the controls before an agent acts) and in safety questions credited to OpenAI, Anthropic and Google (AI-007, AI-001, AI-095) [[handshake]] [[aced_ai]]. No US candidate report in our bank names prompt injection, but Lendistry's posting names prompt injection, data exfiltration and PII handling, and Sovos names data classification and least privilege [[depth]]. Tagged More important because a design answer without it sounds unsafe.",
+      why: "A design answer without it sounds unsafe. Handshake asked how to keep personal data from an outside model provider, and which controls come before an agent acts [[handshake]]. No US report in our count names prompt injection, but two postings ask for this kind of security [[depth]].",
       what: "Three risks: text the agent reads can carry instructions (prompt injection), personal or secret data can leak to the model provider or to the wrong user, and an agent with broad tools can do damage when it is tricked. The defenses are mostly in code and permissions, not in the prompt.",
       terms: ["indirect-prompt-injection", "least-privilege-agent", "tool-allowlist", "prompt-shields", "human-approval"],
       see: "design#t-guardrails",
@@ -300,7 +300,7 @@
     {
       id: "a-loop", group: "agents", imp: "more",
       title: "Writing the tool loop yourself",
-      why: "Take-homes and onsite builds at Sierra and Hippocratic AI ask you to build a working agent, and PromptLayer's guide for interviewers grades such a take-home on whether it works and whether its eval metrics mean something (AI-009, AI-012, AI-048, AI-049, AI-116) [[sierra_ml]] [[sierra_ai]] [[hippo]] [[promptlayer]]. 8 rows in our count are take-homes or builds [[bank]], and our coverage check found that no exercise on this site built the tool loop itself [[cov]]. A loop you wrote yourself also shows that you know what a framework hides.",
+      why: "Sierra and Hippocratic AI ask you to build a working agent, at home or onsite [[sierra_ml sierra_ai hippo]]. 8 questions in our count are take-homes or builds [[bank]]. A loop you wrote yourself shows that you know what a framework hides.",
       what: "The loop sends the messages and the tool definitions to the model, runs any tool the model asks for, sends back one result per call, and repeats until the model answers in text or a limit stops it.",
       terms: ["agentic-loop", "tool-use", "step-limit", "parallel-tool-calls"],
       see: "se#t-takehome",

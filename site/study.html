@@ -93,7 +93,7 @@ Prep.ready(function (R) {
       if (t.missed.length || t.due.length) {
         var set = t.missed.concat(t.due.filter(function (st) { return t.missed.indexOf(st) < 0; })).slice(0, SETTINGS.setSize);
         next = { title: P.topicInfo(t.id).name + ': ' + [t.due.length ? t.due.length + ' due' : '', t.missed.length ? t.missed.length + ' missed' : ''].filter(Boolean).join(' + '),
-          why: 'Missed questions come first, then questions whose wait has passed. The set holds ' + set.length + ' questions.', href: quizLink(set), label: 'Start these ' + set.length };
+          why: 'Missed questions come first, then questions whose wait has passed. The set holds ' + set.length + (set.length === 1 ? ' question.' : ' questions.'), href: quizLink(set), label: set.length === 1 ? 'Start it' : 'Start these ' + set.length };
       }
     }
     // 2. Questions not answered yet, in the role's topic order.
@@ -164,7 +164,7 @@ Prep.ready(function (R) {
     var oldOnly = states.filter(function (st) { return st.old; }).length;
     h += '<p class="small muted">Using ' + roleLog.length + ' recorded answers for this role, ' +
       (source === 'server' ? 'from every device that sent answers to this computer\'s answer log, plus this browser.' : 'from this browser only. Open the pages through <code>node serve.js</code> to combine devices.') +
-      (oldOnly ? ' ' + oldOnly + ' questions have progress from before the log, with no dates: a missed one counts as missed, the others as learning.' : '') + '</p>';
+      (oldOnly ? ' ' + oldOnly + (oldOnly === 1 ? ' question has' : ' questions have') + ' progress from before the log, with no dates: a missed one counts as missed, the others as learning.' : '') + '</p>';
 
     // ---------------------------------------------------------- topics
     var totals = { missed: 0, due: 0, mastered: 0, unseen: 0, all: 0 };

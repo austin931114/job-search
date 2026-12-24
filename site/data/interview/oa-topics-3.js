@@ -46,14 +46,14 @@
         "Keep a copy of every answer about the rules."
       ],
       q: "The invitation to a live coding round says nothing about AI. Last week's take-home from the same employer allowed it. What do you do?",
-      a: "I treat the live round as AI-free until someone tells me otherwise, because in 2026 the rules are set round by round, and a round that nobody called an AI round isn't one. Then I ask the recruiter in writing, a day or two before: for the live round on this date, may I use AI tools, and if so only the platform's assistant or my own, and are documentation and web search allowed? If the answer is no, I close every AI app before the call, so nothing pops up on a shared screen. If it's yes, I use only what they named, and I say out loud what I ask it and why I accept or reject its answer. Either way I keep their reply, so that if a flag comes up later I can show that I followed the rule I was given. The penalty employers publish for misuse is disqualification, and Elastic adds dismissal if it comes to light after hire.",
+      a: "I treat the live round as AI-free until someone tells me otherwise, because in 2026 the rules are set round by round, and a round that nobody called an AI round isn't one. Then I ask the recruiter in writing, a day or two before: for the live round on this date, may I use AI tools, and if so only the platform's assistant or my own, and are documentation and web search allowed? If the answer is no, I close every AI app before the call, so nothing pops up on a shared screen. If it's yes, I use only what they named, and I say out loud what I ask it and why I accept or reject its answer. Either way I keep their reply, so that if a flag comes up later I can show that I followed the rule I was given. The penalty employers publish for misuse is disqualification, and Elastic adds possible dismissal if it comes to light after hire.",
       short: "I treat the live round as AI-free until someone tells me otherwise, because in 2026 the rules are set round by round. I ask the recruiter in writing, a day or two before, whether AI tools, documentation and web search are allowed. If the answer is no, I close every AI app before the call; if it's yes, I use only what they named. Either way I keep their reply.",
       points: ["**Assume none.** A round that nobody called an AI round isn't one.", "**Ask in writing.** A day or two before: AI tools, documentation and web search.", "**If no.** Close every AI app before the call, so nothing pops up on a shared screen.", "**If yes.** Use only what they named, and say out loud what you ask it and why.", "**Keep the reply.** It shows that you followed the rule you were given."],
       basis: "know",
       next: [
         { q: "The platform shows an AI button?", a: "That isn't permission: read the rules screen, and ask the recruiter in writing. When nobody said yes, use no AI." },
-        { q: "You only need it for syntax?", a: "Still no, unless the round allows it: CodeSignal's general test, for one, bans AI even for syntax. Ask whether documentation and web search are allowed, and use those instead." },
-        { q: "What does a mistake cost?", a: "Where employers print a penalty it's disqualification, as at Twilio, Bold Orange and Micron [[twilio_ai boldorange micron_job]]. Elastic adds dismissal if misuse comes to light after hire [[elastic_ai]], while Snowflake, Appian and Navy Federal state no penalty [[snow_ai appian_job navy_int]]." }
+        { q: "You only need it for syntax?", a: "Still no, unless the round allows it: CodeSignal's general test, for one, bans AI even for syntax. Ask whether documentation and web search are allowed, and if they are, use those instead." },
+        { q: "What does a mistake cost?", a: "Where employers print a penalty it's disqualification, as at Twilio, Bold Orange and Micron [[twilio_ai boldorange micron_job]]. Elastic adds possible dismissal if misuse comes to light after hire [[elastic_ai]], while Snowflake, Appian and Navy Federal state no penalty [[snow_ai appian_job navy_int]]." }
       ],
       s: "karat_trends twilio_ai"
     },
@@ -102,7 +102,7 @@
       basis: "know",
       next: [
         { q: "Who sees a flag?", a: "Only the employer that ran the test, and vendors say a person reviews it. So a flag isn't a verdict: offer a live walkthrough of your code." },
-        { q: "You wrote a helper in your own editor first?", a: "Type it in again, because pastes are tracked, by default on HackerRank since October 2025 [[hr_oct25]]. Pasting your own code from a file is an innocent habit that can look like outside help." },
+        { q: "You wrote a helper in your own editor first?", a: "Don't paste it: write it fresh in the test's editor, and run it as you go. Pastes are tracked, by default on HackerRank since October 2025 [[hr_oct25]], and CodeSignal tracks retyping too [[cs_suspicion]], so next time work in the test's editor from the start." },
         { q: "You're simply a fast coder?", a: "Work in the open: type, run, fix and run again. An unsigned HackerRank marketing article warns that its detector may flag a legitimate fast coder [[hr_detect]], so avoid long typing bursts after a silent pause." }
       ],
       s: "cod_integrity hr_detect"
@@ -148,7 +148,7 @@
       basis: "frame",
       next: [
         { q: "You only polished the wording with AI?", a: "Say it in one line, where the form allows polishing: I wrote this answer myself and used an AI assistant to tighten the wording; every example is my own." },
-        { q: "There's a part you can't explain?", a: "Learn it or replace it before the walkthrough, because you must be ready to explain any line. Claiming parts that you can't explain is one of the ways to lose points." },
+        { q: "There's a part you can't explain?", a: "Learn it or replace it before you hand it in, because you must be ready to explain any line. Claiming parts that you can't explain is one of the ways to lose points." },
         { q: "You forgot to mention AI when you handed it in?", a: "Tell them now, before they ask: the tool, what it did, and how you checked it. Disclosing allowed use costs nothing, and hiding it carries the full risk." }
       ],
       s: "twilio_ai gitlab"
@@ -192,7 +192,7 @@
         "Give dates and hours a week for each job.",
         "Treat a state application as final. Virginia allows changes only by withdrawing and resubmitting while the job is open. [[va_jobs]]"
       ],
-      q: "A supplemental question asks how many years you have written SQL queries against relational databases, with bands of none, under 1, 1 to 3, 3 to 5, and 5 or more. You have about 4 years. What do you pick, and what must the application show?",
+      q: "A supplemental question asks how many years you have written SQL queries against relational databases, with bands of none, under 1, 1 to 3, 3 to 5, and 5 or more. Suppose the work history shows about 4 years. What do you pick, and what must the application show?",
       a: "I pick 3 to 5 years, because that's what my work history can prove, and a county checks the answer against the application. Picking 5 or more would look better for a moment, but Fairfax can reject false statements, and Prince William credits only answers that the work sections verify. So the duties for each job must name SQL in plain words, for example: wrote SQL queries in PostgreSQL to build daily reports and check pipeline data, about 20 hours a week. Each job also needs its start and end dates and its hours a week, because Fairfax counts 2,080 hours as one year and ignores hours over 40 a week. If a job was part-time, I list its real hours, so the total still adds up. And I never write \"see resume\", which Loudoun says it won't consider.",
       short: "With about 4 years, the answer is 3 to 5, because a county checks it against the work history, and Fairfax can reject false statements. The duties for each job must name SQL in plain words: what I wrote, and what it was for. Each job also needs its dates and hours a week, because Fairfax counts 2,080 hours as one year. And I never write \"see resume\", which Loudoun won't consider.",
       points: ["**Pick 3 to 5.** It's the band that the work history can prove.", "**Don't inflate.** Fairfax can reject false statements, and Prince William credits only answers that the work sections verify.", "**Name SQL.** In each job's duties, say in plain words what you wrote and what it was for.", "**Dates and hours.** Give both for each job, because Fairfax counts 2,080 hours as one year.", "**No \"see resume\".** Loudoun says it won't consider it."],
@@ -289,11 +289,11 @@
         "Recheck this list when a vendor or a law changes."
       ],
       q: "A friend says you can skip HireVue practice because Amazon doesn't use HireVue. Is that right for you?",
-      a: "Only partly. Amazon's own assessment FAQ limits HireVue to some roles in Europe, the Middle East and Africa, so for my Amazon applications in the US I can skip HireVue practice. But that's evidence about Amazon, not about HireVue in general. Hilton puts HireVue first in about six candidate reports, and UnitedHealth Group describes recorded video questions on its own hiring pages, so for those applications a recorded interview is among the likeliest screens. What I can skip everywhere is trying to impress HireVue's AI with my face, tone or background, because HireVue says its AI scores the transcript only. So I keep practicing short spoken STAR answers with clean audio, and I skip the tricks.",
+      a: "Only partly. Amazon's own assessment FAQ limits HireVue to some roles in Europe, the Middle East and Africa, so for my Amazon applications in the US I can skip HireVue practice. But that's evidence about Amazon, not about HireVue in general. A recorded video comes first in 4 of 9 Hilton analyst reports, 3 of them naming HireVue, and UnitedHealth Group describes recorded video questions on its own hiring pages, so for those applications a recorded interview is among the likeliest screens. What I can skip everywhere is trying to impress HireVue's AI with my face, tone or background, because HireVue says its AI scores the transcript only. So I keep practicing short spoken STAR answers with clean audio, and I skip the tricks.",
       short: "Only partly. Amazon limits HireVue to some roles in Europe, the Middle East and Africa, so for my US applications there I can skip it. But Hilton candidates report HireVue, and UnitedHealth Group describes recorded video questions on its own pages, so I keep practicing short spoken answers. What I can skip everywhere is trying to impress HireVue's AI with my face or tone, because it scores only the transcript.",
       points: ["**Only partly.** That's evidence about Amazon, not about HireVue in general.", "**Amazon's limit.** HireVue only for some roles in Europe, the Middle East and Africa.", "**Others use it.** Hilton candidates report it, and UnitedHealth Group describes recorded video on its own pages.", "**Keep practicing.** Short spoken STAR answers, with clean audio.", "**Skip the tricks.** HireVue says its AI scores the transcript, not your face, tone or background."],
       basis: "know",
-      s: "amazon_faq hilton_gd uhg_video hv_explain"
+      s: "amazon_faq hilton_gd hilton_gd2 uhg_video hv_explain"
     }
   ]);
 })();

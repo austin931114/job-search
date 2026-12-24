@@ -1,5 +1,5 @@
 // Applied AI engineer interview guide, part 3b: RAG and evals.
-// Row ids such as AI-063 are the rows of research_notes/Data AI interview question bank/ai-llm.md.
+// The evidence behind each "why" is by row in research_notes/Data AI interview question bank/ (ai-llm.md, and coverage-ai-llm.md for which topic answers which row).
 // The code examples were run on 2026-12-23 with python3 -I, on the made-up data shown.
 (function () {
   var G = window.INTERVIEW.aieng;
@@ -8,7 +8,7 @@
     {
       id: "r-explain", group: "rag", imp: "more",
       title: "RAG explained in a screen",
-      why: "Asked as \"explain RAG\" or \"describe RAG\" in screens and first rounds at Handshake, Databricks, Tredence and Morgan Stanley, and credited to Sierra (AI-004, AI-023, AI-061, AI-030, AI-092), and as a storage-layer question at Cisco (AI-020) [[handshake]] [[databricks]] [[tredence]] [[morgan]] [[aced_ai]] [[cisco]]. 21 rows in our count are about RAG, and 6 of the 7 AI engineer postings ask for it [[bank]] [[depth]].",
+      why: "It is a first-round question: Handshake, Databricks, Tredence and Morgan Stanley asked for it [[handshake databricks tredence morgan]]. 21 questions in our count are about RAG [[bank]], and 6 of the 7 AI engineer postings ask for it [[depth]].",
       what: "RAG (retrieval-augmented generation) answers from your documents instead of from the model's memory. Ahead of time you split the documents into chunks and index them. At question time you find the best chunks and give them to the model with the question.",
       terms: ["rag", "rag-chunking", "embedding", "vector-database", "grounding"],
       see: "design#t-rag",
@@ -47,7 +47,7 @@
     {
       id: "r-defend", group: "rag", imp: "more",
       title: "Defend your RAG choices with numbers",
-      why: "Asked as a project deep dive at Infosys (how did you design it, why hybrid, what failed with vector-only search, what is recall at k), as live coding at Cisco (return the 3 best documents with your own chunking), and at Fidelity (why chunking matters) (AI-063, AI-067, AI-068, AI-018, AI-072) [[infosys_rag]] [[infosys_agent]] [[cisco]] [[fidelity]]. Bechtel's posting names faithfulness, answer relevance and Ragas [[depth]].",
+      why: "Infosys went deep on a project: why hybrid, what failed with vector-only search, what recall at k is [[infosys_rag infosys_agent]]. Cisco asked for your own chunking in live coding [[cisco]], and Fidelity why chunking matters [[fidelity]].",
       what: "Every choice in the pipeline needs a reason and a number: the chunk size and overlap, keyword plus vector search, a reranker, and recall at k measured on real questions.",
       terms: ["rag-chunking", "hybrid-search", "bm25", "rrf", "semantic-ranker", "recall-at-k", "mean-reciprocal-rank"],
       see: "design#t-rag",
@@ -96,7 +96,7 @@
     {
       id: "r-fresh", group: "rag", imp: "less",
       title: "Stale, duplicate and conflicting documents, and citations",
-      why: "Asked at Infosys (handle stale documents, and the model's output contradicting the documents) and inside the RAG design question tagged Amazon (AI-070, AI-069, AI-082) [[infosys_agent]] [[ph_rag]]. OWASP lists conflicting knowledge from several sources as a RAG risk [[owasp08]]. Tagged Less important: 3 rows in our count, asked as follow-ups more than as opening questions.",
+      why: "Asked as a follow-up more than as an opening question: 3 times in our count, twice at Infosys, about stale documents and answers that contradict them [[infosys_agent]]. OWASP lists conflicting sources as a RAG risk [[owasp08]].",
       what: "A RAG system is only as current as its index. Old versions, copies and documents that disagree lead to answers that sound sure and are wrong. Citations let the user, and your own checks, see which passage each claim came from.",
       terms: ["grounding", "groundedness-evaluator"],
       see: "design#t-rag",
@@ -135,7 +135,7 @@
     {
       id: "r-access", group: "rag", imp: "more",
       title: "Who may see what: access control per user",
-      why: "Named inside two design questions, the enterprise RAG design tagged Amazon and Cisco's document assistant (AI-082, AI-019) [[ph_rag]] [[cisco]], not asked as a question of its own in our count. OWASP lists leaks between users who share a vector store as a top risk [[owasp08]]. Tagged More important because the postings name it: 4 of the 7 AI engineer postings ask for governance, privacy or personal data handling, and 3 of the 5 AI business postings for governance, human oversight or access control [[depth]]. Leaving it out of an enterprise design is a red flag.",
+      why: "Leaving it out of an enterprise design is a red flag. It sits inside two design questions in our count [[ph_rag cisco]], and OWASP lists leaks between users of one vector store as a top risk [[owasp08]]. 4 of the 7 AI engineer postings ask for governance, privacy or personal data handling [[depth]].",
       what: "Each chunk carries the permissions of the document it came from, and the search filters by the asking user's permissions before anything reaches the model.",
       terms: ["permission-filter", "security-trimming", "tenant-isolation"],
       see: "design#t-rag",
@@ -168,7 +168,7 @@
     {
       id: "r-debug", group: "rag", imp: "more",
       title: "A wrong answer: did retrieval or generation fail?",
-      why: "Asked as how to evaluate retrieval and answer quality (Infosys), how to check that an LLM's information is correct (Humana), and how to fix confident wrong answers, credited to Anthropic and, for a product manager, to Google (AI-068, AI-037, AI-093, AI-107, AI-070) [[infosys_agent]] [[humana]] [[aced_ai]] [[aced_pm]]. 6 rows in our count are about hallucination and 21 about RAG [[bank]].",
+      why: "Infosys asked how to judge retrieval and the answer [[infosys_agent]], and Humana how to check that a model's information is correct [[humana]]. In our count, 6 questions are about hallucination and 21 about RAG [[bank]].",
       what: "For a wrong answer, first check whether the right passage was among the chunks the model got. If not, retrieval failed. If it was, generation failed: the model ignored the passage, misread it, or went beyond it.",
       terms: ["recall-at-k", "groundedness-evaluator", "retrieval-evaluator", "error-analysis"],
       see: "design#t-aieval",
@@ -208,7 +208,7 @@
     {
       id: "r-design", group: "rag", imp: "more",
       title: "An enterprise RAG design round",
-      why: "The RAG design round came up at Teradata (start basic, then scale) and EPAM, in the design questions tagged Harvey and Amazon, and as a pipeline for mixed document types credited to Databricks (AI-077, AI-078, AI-079, AI-080, AI-084, AI-082, AI-097) [[teradata]] [[epam]] [[ph_harvey]] [[ph_rag]] [[aced_ai]]. 17 rows in our count are LLM system design, many of them RAG [[bank]].",
+      why: "Teradata asked for a basic version first and then scale [[teradata]], and EPAM for a RAG design, too [[epam]]. 17 questions in our count are LLM system design, many of them RAG [[bank]].",
       what: "A design round wants the whole system: ingestion of many file types, the index, retrieval with permissions, the answer with citations, the test set, and how it scales and is watched. Start with a small version, then grow it.",
       terms: ["rag", "hybrid-search", "permission-filter", "eval-set", "prompt-caching"],
       see: "design#t-rag design#t-aieval",
@@ -251,7 +251,7 @@
     {
       id: "e-offline", group: "evals", imp: "more",
       title: "An offline test set from real cases, and a golden set",
-      why: "Asked as \"design an evaluation pipeline\" (Microsoft), how to evaluate the system when it fails (Distyl), how to evaluate retrieval and answers (Infosys), which models you have seen work and how you evaluated them (Morgan Stanley), which benchmarks you used (Amazon), and inside a take-home graded on meaningful eval metrics (PromptLayer's guide for interviewers) (AI-039, AI-014, AI-068, AI-029, AI-055, AI-116) [[msft]] [[distyl]] [[infosys_agent]] [[morgan]] [[amazon]] [[promptlayer]]. 14 rows in our count, and 6 of the 7 AI engineer postings ask for evaluating AI output. Lendistry names golden sets [[bank]] [[depth]].",
+      why: "In 14 questions of our count [[bank]]. Microsoft asked for an evaluation pipeline [[msft]], Distyl how to evaluate the system when it fails [[distyl]], and Amazon which benchmarks you used [[amazon]]. 6 of the 7 AI engineer postings ask for evaluating AI output [[depth]].",
       what: "An offline test set is a fixed list of real inputs, each with what a good output must contain or do. You run it on every change and compare the scores. A golden set is its small, carefully checked core that must always pass.",
       terms: ["eval-set", "eval-harness", "grader", "outcome-check", "pass-at-k", "error-analysis"],
       see: "design#t-aieval se#t-evals",
@@ -294,7 +294,7 @@
     {
       id: "e-judge", group: "evals", imp: "more",
       title: "Graders and LLM as judge: biases, and checking the judge against people",
-      why: "No US candidate report in our bank names LLM as judge (one report from Berlin asked to build one, AI-076, and is left out of our count). But Lendistry's posting names LLM-as-judge and golden sets, and Twilio's names offline and online evals with LLM-as-judge [[bank]] [[depth]]. Finding no report is a limit of the search, not proof that interviews skip it, so the postings set the tag: More important. It usually comes as a follow-up to \"how do you evaluate\".",
+      why: "It usually follows \"how do you evaluate?\" No US report in our count names it, but postings do: Lendistry's asks for LLM as judge and golden sets, and Twilio's for evals before and after launch with a judge [[bank depth]].",
       what: "An LLM judge is a model call that grades another model's output against a rubric. It is cheap and fast, but it has biases, so you measure how often it agrees with people before you trust it.",
       terms: ["llm-as-judge", "judge-bias", "rubric", "grader"],
       see: "se#t-evals",
@@ -339,7 +339,7 @@
     {
       id: "e-regress", group: "evals", imp: "more",
       title: "Regression tests for prompt and model changes",
-      why: "Asked inside evaluation questions rather than on its own (AI-039, AI-116) [[msft]] [[promptlayer]]. Lendistry's posting names golden sets [[depth]], and Anthropic notes that once evals exist you get baselines and regression tests for free [[a_evals]]. Tagged More important because a posting names it, and because it is the second half of every test set answer.",
+      why: "It is the second half of every answer about a test set. Interviews ask it inside evaluation questions, not alone [[msft promptlayer]], and one posting names golden sets [[depth]]. Anthropic notes that evals, once they exist, give you regression tests for free [[a_evals]].",
       what: "A regression test runs the test set on every prompt, model or retrieval change, and blocks the change if cases that passed before now fail. It is the AI version of a test suite in CI.",
       terms: ["regression-set", "eval-harness", "continuous-evaluation"],
       see: "se#t-evals",
@@ -377,7 +377,7 @@
     {
       id: "e-online", group: "evals", imp: "more",
       title: "Online metrics and A/B testing an AI feature",
-      why: "A/B testing came up in a Microsoft AI engineer round, and measuring an LLM project's efficiency and quality is credited to NVIDIA (AI-042, AI-110) [[msft]] [[aced_pm]]. Kin's AI agents analyst posting asks for A/B tests of models, prompts or workflows with clean test and control groups, and Twilio's names offline and online evals [[depth]]. Tagged More important: only 2 rows in our count, but the postings name it.",
+      why: "Only 2 questions in our count, but postings name it: Kin's asks for A/B tests of models, prompts or workflows with clean test and control groups, and Twilio's for online evals [[depth]]. A Microsoft AI engineer round asked about A/B tests [[msft]].",
       what: "Online evaluation measures the live system with real users: task success, hand-offs to people, complaints, cost and speed. An A/B test sends a random share of users to the new version and compares the two groups.",
       terms: ["ab-test", "sample-ratio-mismatch", "guardrail-metric", "continuous-evaluation"],
       see: "design#t-aieval",
@@ -420,7 +420,7 @@
     {
       id: "e-halluc", group: "evals", imp: "more",
       title: "Hallucination: why models make things up, and how to reduce it",
-      why: "Asked at Humana (check whether an LLM's information is correct), Infosys (hallucination and stale documents, and output that contradicts the documents), in the hallucination question tagged xAI, and as confident wrong answers credited to Anthropic and Google (AI-037, AI-070, AI-069, AI-083, AI-093, AI-107) [[humana]] [[infosys_agent]] [[ph_halluc]] [[aced_ai]] [[aced_pm]]. 6 rows in our count, and BJAK's postings name hallucination risk [[depth]].",
+      why: "6 questions in our count, one of them tagged xAI [[ph_halluc]]. Humana asked how to check whether a model's information is correct [[humana]], and Infosys about output that contradicts the documents [[infosys_agent]]. BJAK's postings name the risk, too [[depth]].",
       what: "A hallucination is a fluent answer that is false or not supported by the sources. Models make them partly because training and scoring reward a confident guess over \"I don't know\". Faithfulness is the share of an answer's claims that the given sources support.",
       terms: ["hallucination", "grounding", "groundedness-evaluator"],
       see: "design#t-guardrails",

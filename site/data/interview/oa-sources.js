@@ -242,6 +242,7 @@ window.INTERVIEW = window.INTERVIEW || {};
       wl_cog: { g: VEND, t: "Wonderlic Select: cognitive ability", u: "https://wonderlic.com/select-hiring-assessment/cognitive/" },
       wl_faq: { g: VEND, t: "Wonderlic: candidate FAQ (October 2025)", u: "https://wonderlic.com/?p=37164" },
       wl_takers: { g: VEND, t: "Wonderlic: Test Taker Hub", u: "https://wonderlic.com/test-takers/" },
+      wl_sample: { g: VEND, t: "Wonderlic: official sample of Wonderlic Select, with the instructions for each part (July 2024, PDF)", u: "https://wonderlic.com/wp-content/uploads/2024/07/07.11.24-Select-Sample-Assessment-Downloadable.pdf" },
       pi_cog: { g: VEND, t: "Predictive Index: what the PI Cognitive Assessment is", u: "https://docs.predictiveindex.com/en/articles/10579885-what-is-the-pi-cognitive-assessment" },
       pi_score: { g: VEND, t: "Predictive Index: introduction to the PI Cognitive Assessment, with scoring and attempts", u: "https://predictiveindex.com/learn/support/introduction-to-the-pi-cognitive-assessment" },
       pi_sample: { g: VEND, t: "Predictive Index: cognitive sample test", u: "https://cogsample.predictiveindex.com/" },
@@ -332,7 +333,7 @@ window.INTERVIEW = window.INTERVIEW || {};
       keeper_gd: { g: CAND, t: "Glassdoor: Keeper Security interview reports", u: "https://www.glassdoor.co.nz/Interview/Keeper-Security-Senior-Software-Engineer-Interview-Questions-EI_IE748901.0,15_KO16,40.htm" },
       leidos_us: { g: CAND, t: "Glassdoor: a Leidos interview report in the US", u: "https://www.glassdoor.sg/Interview/Leidos-Interview-E730545-RVW95108249.htm" },
       leidos_au: { g: CAND, t: "Glassdoor: Leidos graduate interview reports in Australia", u: "https://www.glassdoor.sg/Interview/Leidos-Graduate-Systems-Engineer-Interview-Questions-EI_IE730545.0,6_KO7,32.htm" },
-      aws_test: { g: CAND, t: "Our note: what the AWS Support Engineer II test asked (corrected 2026-12-17)", u: REPO + "reports/AWS%20support%20test%20focus%20and%20relearning.md" },
+      aws_test: { g: CAND, t: "interview.tw: an AWS Cloud Support Engineer candidate on the assessment and the interviews, Taipei (March 2025, in Chinese)", u: "https://interview.tw/c/QOLX" },
       coverage_fde: { g: CAND, t: "Our note: the count of ProServe and solutions candidate reports (2026-12-23)", u: REPO + "research_notes/Solutions%20and%20GTM%20prep%20verification/coverage_fde_implementation.md" },
 
       // Prep sites and the press

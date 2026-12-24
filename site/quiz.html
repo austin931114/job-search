@@ -444,7 +444,9 @@ Prep.ready(function (R) {
     $('qAgain').classList.toggle('hidden', !item.repeat && !session.retry);
     $('qTopic').textContent = topicName(t);
     $('qTopic').setAttribute('data-topic', t);
-    $('qProgress').textContent = 'Question ' + (s.i + 1) + ' of ' + s.items.length;
+    // A question that comes back does not raise the count: it says how many are left instead.
+    var newOnes = s.items.filter(function (it) { return !it.repeat; }), left = s.items.length - s.i - 1;
+    $('qProgress').textContent = item.repeat ? 'Once more, ' + (left ? 'then ' + left + ' left' : 'the last one') : 'Question ' + (newOnes.indexOf(item) + 1) + ' of ' + newOnes.length;
     $('qFrom').innerHTML = P.tierTag(P.impOf(q)) + ' ' + fromRole(q);
     $('qBar').style.width = Math.round(100 * s.i / s.items.length) + '%';
     Gloss.close();

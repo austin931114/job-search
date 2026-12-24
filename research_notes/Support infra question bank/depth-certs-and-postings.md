@@ -260,6 +260,7 @@ Tools, counted in all 35 postings (the six groups and "other infra"). A tool tha
 | GitOps, Argo CD or Flux | 2 | 040 110 | Push or pull: who deploys to the cluster |
 | GitHub Actions | 2 | 110 180 | GitHub Actions: how a workflow works |
 | Ansible | 2, and 039 requires it | 039 091 | Ansible: setting up servers |
+| tcpdump, Wireshark or packet captures | 3, and 180 requires reading a capture | 014 161 180 | tcpdump: see the packets (Linux guide) |
 | Datadog | 2 | 085 091 | Datadog: the Agent, its keys and checks, and a broken integration |
 | PowerShell | 5, mostly as one of several languages | 075 091 110 198 204 | Windows Server and PowerShell, for a Linux person: still Less important |
 | Splunk, Redis, MongoDB, DynamoDB | 0 | none | Less important. DynamoDB is different for AWS support jobs, where 56 of 78 postings name it (note 22) |
@@ -366,7 +367,7 @@ The bar for "Covered at the depth asked" is: the concepts and the troubleshootin
 | linux-perms | 0 | rwx and octal modes; chown, chmod, umask; sudo; setuid; groups; SELinux denials when modes look right. | Linux+ (file permissions; SELinux and permission fixes) |
 | linux-ssh | 0 | Key authentication; authorized_keys and its file modes; known_hosts warnings; reading ssh -v; bastion or jump hosts; port forwarding. | ACE (SSH keys, OS Login), AZ-104 (Bastion), Linux+ (Security 18%) |
 | linux-internals | 1 | What a system call is; file descriptors and their limits; /proc; strace and lsof to see what a process is doing. Not kernel programming. | Linux+ (kernel and modules); P161 (strace, gdb, lsof, eBPF) |
-| linux-logs | 0 by name (20 postings name logs in general) | journalctl filters (unit, time, priority); /var/log and syslog; dmesg; log rotation; then the application's own logs. | Linux+ (services, logs and timers) |
+| linux-logs | 0 by name (12 of 32 postings name logs in general; corrected 2026-12-23, the 20 written here before is the count for observability) | journalctl filters (unit, time, priority); /var/log and syslog; dmesg; log rotation; then the application's own logs. | Linux+ (services, logs and timers) |
 | win-ad | 1 | Users, groups, OUs; domain join; Group Policy order and gpresult; lockouts and password resets; AD's dependence on DNS; on-premises AD vs Entra ID and hybrid join. | [MD-102](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/md-102) (Entra join vs registration, ADMX, Group Policy analytics), AZ-104 (Entra users and groups, SSPR); P198 |
 | win-os | 8 | IT: Task Manager, Event Viewer, services, Disk Management, safe mode, updates, profile and driver problems, first steps on a blue screen, PowerShell basics. DevOps: install, configure and automate Windows Server. | [A+ Core 2](https://www.comptia.org/en-us/certifications/a/core-2-v15/) (Operating systems 28%, Software troubleshooting 23%); P183, P204, P075, P091, P110 |
 | m365 | 2 | Licenses and what they unlock; Exchange mailboxes and groups; SharePoint and OneDrive permissions and oversharing; Teams; Entra sign-in troubleshooting (MFA, Conditional Access, risky sign-ins); Intune enrollment and compliance. | [AB-900](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ab-900), MD-102, MS-900 outline (retired); P052 (SharePoint, Teams), P199 |

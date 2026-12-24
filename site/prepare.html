@@ -82,7 +82,7 @@ Prep.ready(function (R) {
   var before = r.review.map(function (g) { return '<a class="btn" href="' + esc(P.href('interview.html#quick', 'guide=' + g)) + '">' + esc(window.GUIDE_NAMES[g]) + ': one-page review</a>'; })
     .concat(r.links.map(function (l) { return '<a class="btn" href="' + esc(l[1]) + '">' + esc(l[0]) + '</a>'; }), ['<a class="btn" href="' + esc(P.href('behavioral.html')) + '">Your stories</a>', '<a class="btn" href="' + esc(M.subjectHref('questions', at)) + '">Your questions to them</a>']);
   main.innerHTML = '<p class="crumb"><a href="' + esc(M.sheetHref(j.id)) + '">' + esc(j.name) + ': all rounds</a></p><h1>' + esc(r.name) + '</h1>' +
-    (r.time ? '<p class="muted when">' + esc(r.time.charAt(0).toUpperCase() + r.time.slice(1)) + '</p>' : '') + '<p class="what">' + esc(r.what) + '</p>' +
+    (r.time ? '<p class="muted when">The round: ' + esc(r.time) + '</p>' : '') + '<p class="what">' + esc(r.what) + '</p>' +
     (r.also.length ? '<p class="small">The same interview may include: ' + r.also.map(function (id) { var a = M.sheet(j.id, id); return '<a href="' + esc(M.sheetHref(j.id, id)) + '">' + esc(a.name) + '</a>'; }).join('; ') + '.</p>' : '') +
     '<section class="card prio" id="sheet"><div class="spread"><h2>Study sheet</h2><span class="small muted" id="count"></span></div>' +
     '<div class="bar" id="bar" role="progressbar" aria-label="Important subjects done" aria-valuemin="0" aria-valuemax="' + more.length + '"><span style="width:0"></span></div>' +

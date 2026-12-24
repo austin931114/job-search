@@ -3,7 +3,7 @@
   var G = window.INTERVIEW.coding;
   G.topics = (G.topics || []).concat([
     { id: "islands", group: "sql", imp: "less", title: "Runs of days: gaps and islands when days repeat",
-      why: "Gaps and islands are 5 of 87 SQL questions, all from data engineer loops (our count): consecutive logins (SQL-015, Amazon) [[c-amzn-de]], impressions on 7 days in a row (SQL-048, Airbnb) [[c-airbnb]], the most rentals over a run of full weeks (SQL-036) and merging overlapping driving times (SQL-057), both from a prep site. [[p-prachub-de2]] For a data engineer loop, treat it as More important.",
+      why: "In 5 of 87 reported SQL questions, all for data engineers: logins on consecutive days (Amazon) [[c-amzn-de]], impressions on 7 days in a row (Airbnb) [[c-airbnb]], and driving times that overlap. [[p-prachub-de2]] For a data engineer loop, treat it as More important.",
       what: "Reduce to one row per user and day. Subtract each row's ROW_NUMBER from its date: the days of one unbroken run all give the same result. Group by it and keep the groups with N days or more.",
       more: [
         { title: "Users with 3 or more days in a row, PostgreSQL (tested)",
@@ -76,7 +76,7 @@
         "**With `LAG` instead.** Flag a row when the day before it is not yesterday, then take a running `SUM` of the flags as the run number. Same result, two steps. Know one way well and mention the other."
       ] },
     { id: "selfjoin", group: "sql", imp: "more", title: "Employee and manager: the self join that keeps the top boss",
-      why: "Self joins are 4 of 87 SQL questions (our count): each employee with their manager's name (SQL-012, Amazon BIE, a personal blog, not linked), employees and their managers (SQL-067, Visa) [[c-visa]], and people who checked out a book on a day someone else returned one (SQL-023, Meta, prep site). [[p-aced-meta]] It takes minutes to learn, and Amazon asks it, so it is tagged More important.",
+      why: "In 4 of 87 reported SQL questions: each employee with their manager (Visa, and Amazon in a personal blog) [[c-visa]], and people who checked out a book on a day when someone else returned one (Meta). [[p-aced-meta]] It takes minutes to learn, so it is More important.",
       what: "Join the table to itself with two names: e for the employee and m for the manager. Make it a LEFT JOIN, so the person with no manager stays.",
       more: [
         { title: "Manager names, a comparison and the chain to the top, SQLite (tested)",
@@ -127,7 +127,7 @@
       terms: ["sql-recursive-cte", "left-join", "sql-exists"],
       see: "db#t-joins" },
     { id: "debug", group: "sql", imp: "more", title: "Find and fix a broken query, and a failing INSERT ... SELECT",
-      why: "Debugging is 3 of 87 SQL questions, and explaining the order a query runs in 3 more (our count): fix a Hive daily active users query over a partitioned events table and explain why a Hive `INSERT` from a `SELECT` fails (SQL-051, SQL-053, TikTok, prep site) [[p-prachub-de2]], and explain why a multi-table query returned far fewer rows than expected (SQL-080, Home Depot). [[c-homedepot]] The 6 come from analyst, BI engineer and data engineer rounds (SQL-004, SQL-052, SQL-079 are the other three), and BI and data engineer postings ask for debugging SQL that others wrote, so it is tagged More important.",
+      why: "Fixing a query is in 3 of 87 reported SQL questions, and the order a query runs in is in 3 more. Examples: a daily active users query in Hive (TikTok) [[p-prachub-de2]], and a query that returned too few rows (Home Depot). [[c-homedepot]] Postings for BI and data engineers also ask you to debug SQL that others wrote.",
       what: "Read the query in the order the database runs it: FROM and joins, WHERE, GROUP BY and HAVING, SELECT, ORDER BY. Check the rows at each step. In INSERT ... SELECT, columns match by position, not by name.",
       more: [
         { title: "A broken daily active users query, and the fix, SQLite (tested)",
@@ -213,7 +213,7 @@
       terms: ["sql-logical-order", "sql-null"],
       see: "bi#t-reconcile" },
     { id: "strings", group: "sql", imp: "less", title: "Strings in SQL: split, regex and split to rows",
-      why: "String parsing is 2 of 87 SQL questions, both missing from the site before this guide: parse full URLs in a clickstream column (SQL-054) and parse pipe-separated key=value strings, then aggregate (SQL-055), both Bloomberg data engineer items on a prep site. [[p-prachub-de3]] Rare, so Less important, but a data engineer round may have one.",
+      why: "In 2 of 87 reported SQL questions, both for data engineers at Bloomberg: take full URLs apart, and split text with key=value pairs, then aggregate. [[p-prachub-de3]] Rare, so Less important.",
       what: "Know three moves: take the nth piece of a string, pull a pattern out with a regular expression, and turn a list inside a string into rows. Then aggregate as usual. Function names differ by database, so say which one you are using.",
       more: [
         { title: "Key=value pairs to rows and back, PostgreSQL 16 (tested)",
@@ -288,7 +288,7 @@
         "**Newer regex functions.** PostgreSQL 15 added `regexp_substr` and friends; `substring(s from pattern)` and `regexp_match` work in older versions too. [[pg-match]]"
       ] },
     { id: "state", group: "sql", imp: "less", title: "Carrying state from row to row",
-      why: "One SQL question, missing from the site before this guide: process seat reservation requests one by one, in order (SQL-073, Capital One data analyst, prep site). [[p-iq-c1-da]] Rare, so Less important. It is also the honest answer to \"can SQL even do this?\"",
+      why: "One reported question: process seat requests one by one, in order (Capital One data analyst). [[p-iq-c1-da]] It is rare, but it is also the honest answer to \"can SQL even do this?\"",
       what: "When each row's result depends on what happened to the rows before it, such as stock left after the orders that were filled, a running total is not enough. Walk the rows in order with a recursive CTE, carrying the state in a column.",
       more: [
         { title: "Fill each order if the stock left covers it, SQLite and PostgreSQL 16 (tested)",
@@ -349,7 +349,7 @@
       s: "p-iq-c1-da pg-with",
       terms: ["sql-recursive-cte", "sql-window-frame"] },
     { id: "plain", group: "pydata", imp: "more", title: "Plain Python on lists and dicts: count, group and top N",
-      why: "Dict and string tasks are 12 of 100 Python questions and hash map tasks 8, with one question in both (our count). Reported: a parent class that counts and a child class that returns the most frequent items without `max` (PY-060, Apple Maps analytics engineer) [[c-apple-maps]], the top 3 items per category (PY-052, Meta data engineer, prep site) [[p-meta-top3]], and practical live coding in Python or SQL rather than puzzles (PY-099, Netflix analytics engineer). [[c-netflix]] Judging a feature rollout from the rows was one of two tasks in a Google online test with an AI assistant allowed (PY-083, topic only).",
+      why: "In 12 of 100 reported Python questions: a class that counts, and a child class that returns the most frequent items without `max` (Apple) [[c-apple-maps]], and the top 3 items in each category (Meta). [[p-meta-top3]] A Netflix candidate had practical live coding, not puzzles. [[c-netflix]]",
       what: "Most data Python rounds are a loop over records and a dict. Count with dict.get or Counter, group with defaultdict(list), sort with a key that also breaks ties, and handle the empty input.",
       more: [
         { title: "Count, top N with a tie rule, ties without max, and top N per group (tested)",
@@ -452,7 +452,7 @@
       terms: ["py-counter", "py-defaultdict", "py-hash-lookup", "p-value"],
       see: "se#t-coding bi#t-code analytics#t-ab-readout analytics#t-ab-pitfalls" },
     { id: "etl", group: "pydata", imp: "more", title: "A small ETL function: JSON Lines in, clean rows out, safe to rerun",
-      why: "ETL functions are 4 of 100 Python questions, all for data roles (our count): flatten a nested JSON properties column and write partitioned output, with tests (PY-053, Meta, prep site) [[p-meta-json]], design a daily load of JSON Lines chat logs with schema checks, dedup and idempotency (PY-054, Cohere, prep site) [[p-cohere-jsonl]], and call an API and handle its JSON (PY-061, Instacart). [[c-instacart]] All 8 data engineer postings in our count name Python.",
+      why: "In 4 of 100 reported Python questions, all for data roles: flatten nested JSON, with tests (Meta) [[p-meta-json]], a daily load of chat logs with checks and dedup (Cohere) [[p-cohere-jsonl]], and an API's JSON (Instacart). [[c-instacart]] All 8 data engineer postings in our count name Python.",
       what: "Read line by line, parse each line inside a try, flatten nested fields, check the required keys, drop duplicates by a key with a stated rule, and write the day by replacing it whole, so a rerun gives the same result.",
       more: [
         { title: "Load one day, and write it so a rerun is safe (tested)",
@@ -531,7 +531,7 @@
       terms: ["json-lines", "idempotent", "py-json-load"],
       see: "bi#t-incremental design#t-idempotency" },
     { id: "bigfile", group: "pydata", imp: "less", title: "Files bigger than memory: generators, chunks and tail",
-      why: "Big files are 3 of 100 Python questions (our count): one script that cleans about a million documents in a single pass (PY-055, a data engineer take-home on a prep site), a daily JSON Lines load (PY-054) [[p-cohere-jsonl]], and writing the Unix tail command with AI allowed (PY-066, Shopify). [[p-shopify-hello]] Less important as a question of its own, but every data engineer round assumes you will not load everything into memory.",
+      why: "In 3 of 100 reported Python questions: clean about a million documents in one pass, load JSON Lines every day [[p-cohere-jsonl]], and write the Unix tail command (Shopify). [[p-shopify-hello]] Every data engineer round assumes that you won't load everything into memory.",
       what: "Stream the file: a generator yields one record at a time, and you keep only small running totals. Read in batches when a library wants chunks. To read the end of a file, seek from the end in binary mode.",
       more: [
         { title: "A generator, a running total and tail (tested)",
@@ -602,7 +602,7 @@
       s: "p-cohere-jsonl p-shopify-hello py-glossary py-itertools py-io pd-readcsv pa-parquet",
       terms: ["py-generator"] },
     { id: "api", group: "pydata", imp: "more", title: "Calling an API: pages, retries and backoff",
-      why: "API calls are 6 of 100 Python questions (our count). One Instacart candidate says a gap in calling an API and handling its JSON ended the process (PY-061). [[c-instacart]] Others: a crawler that follows HTTP responses with solid error handling (PY-035, Ramp AI engineer) [[c-ramp-ai]], following sandbox API docs (PY-091) and calling several APIs at once (PY-032).",
+      why: "In 6 of 100 reported Python questions. One Instacart candidate says that a gap in calling an API and handling its JSON ended the process. [[c-instacart]] Ramp asked for a crawler with solid error handling. [[c-ramp-ai]]",
       what: "Loop until there is no next page. Retry only errors that can pass (429, 500, 502, 503, 504 and timeouts), wait longer each time with random jitter, honor Retry-After, and stop after a few tries. Never retry a 400 or a 404.",
       more: [
         { title: "Retries with backoff, and every page (tested)",
@@ -689,7 +689,7 @@
       terms: ["pagination", "exponential-backoff", "retry-after", "idempotency-key"],
       see: "design#t-retries design#t-ratelimits" },
     { id: "pandas", group: "pydata", imp: "more", title: "pandas for analyst tests: merge, groupby and the fan-out check",
-      why: "pandas questions are few but sit in analyst online tests (our count: 3 cleaning, 3 groupby, 1 merge): merge several CSV files, treat missing values as zero and roll up by month (PY-056, Capital One data analyst, prep site) [[p-c1-pandas]], success rates by group and the most common value with ties (PY-057) [[p-c1-groups]], and an unexpected pandas question in an Amazon data engineer screen (PY-063, a search extract). The site's pandas exercises cover the basics; this topic is the checks.",
+      why: "Few questions, but they sit in online tests for analysts: merge several CSV files, treat missing values as zero and sum by month (Capital One) [[p-c1-pandas]], and success rates by group. [[p-c1-groups]] The site's pandas exercises cover the basics, and this topic the checks.",
       what: "Before a merge, check that the key is unique on the side that should be unique, and pass validate so pandas raises if it is not. Add indicator to see what did not match. Then group with named aggregations, and fill missing months with reindex.",
       more: [
         { title: "Merge with checks, then roll up (tested with pandas 3.1.2 and 2.2.2)",

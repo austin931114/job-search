@@ -11,7 +11,7 @@
   ];
   G.topics = (G.topics || []).concat([
     { id: "having", group: "sql", imp: "more", title: "Ratios and comparisons in HAVING, in one pass",
-      why: "Aggregation at the right grain, often with a HAVING or a rate, is the most common SQL tag: 24 of 87 questions (our count). An Amazon BIE candidate got the department question below (SQL-006). [[c-amzn-bie-c]] Meta data engineer prep pages list customers who used all three payment types (SQL-042) [[p-iq-meta-42]] and values owned by one user and nobody else (SQL-039). [[p-meta-owned]] The database guide already covers `WHERE` against `HAVING`; this topic is the follow-ups.",
+      why: "The most common SQL skill in our count: 24 of 87 reported questions group at the right grain, often with `HAVING` or a rate. Amazon asked a BI candidate the department question below [[c-amzn-bie-c]], and Meta asks for customers who used all three payment types. [[p-iq-meta-42 p-meta-owned]] The database guide covers `WHERE` against `HAVING`.",
       what: "Most SQL questions end in a filter on groups. Fix the grain, get every number per group in one pass with CASE inside the aggregate, then compare in HAVING.",
       more: [
         { title: "The opening question, answered (tested)",
@@ -77,7 +77,7 @@
         "**`FILTER` is shorter.** `COUNT(*) FILTER (WHERE kind = 'buy')` is a conditional count in one clause, and it ran in PostgreSQL, SQLite and DuckDB (tested). [[pg-expr]] Say you know it, then write `CASE` if the dialect is unknown."
       ] },
     { id: "fanout", group: "sql", imp: "more", title: "How many rows will this join return?",
-      why: "Joins are the second most common SQL tag, 17 of 87 questions, and NULL handling is tagged on 9 (our count). An Amazon BIE candidate was asked to predict the counts of all four joins on small tables with repeated keys and NULLs (SQL-007, a personal blog, not linked because its address names a private person). Another needed a second key column, and was then asked whether a `WHERE` condition could move into `ON` (SQL-003, SQL-004). [[c-amzn-bie-b]] A Home Depot analyst round asked why a multi-table query lost rows (SQL-080). [[c-homedepot]]",
+      why: "Joins are in 17 of 87 reported SQL questions, and NULLs in 9. An Amazon BI candidate had to predict the row counts of all four joins (a personal blog, not linked). Another was asked whether a `WHERE` condition could move into `ON` [[c-amzn-bie-b]], and Home Depot asked why a query lost rows. [[c-homedepot]]",
       what: "Before you run a join, predict its row count. For each key value it gives left rows times right rows. NULL keys never match. Outer joins add back the rows that found no match.",
       more: [
         { title: "The four counts (tested)",
@@ -137,7 +137,7 @@
         "**A semi-join cannot fan out.** `WHERE EXISTS (SELECT 1 FROM b WHERE b.k = a.k)` returns each row of a once however many matches it has. [[pg-sub]]"
       ] },
     { id: "dates", group: "sql", imp: "more", title: "Rolling distinct users, working days and clock-in pairs",
-      why: "Dates and rolling windows are the third most common SQL tag, 15 of 87 questions (our count). Reported: hours worked from clock-in and clock-out rows (SQL-002, Amazon BIE) [[c-amzn-bie-a]], each day's share of sales on the first and last working day of the month (SQL-028, Meta, prep site) [[p-prepfully-meta]], a 3-day rolling average of deposits (SQL-061, Stripe, prep site) [[p-iq-stripe]], and daily, weekly and monthly active users (SQL-033). [[p-prachub-de2]]",
+      why: "Dates and rolling windows are in 15 of 87 reported SQL questions: hours worked from clock-in and clock-out rows (Amazon) [[c-amzn-bie-a]], sales on the first and last working day of a month (Meta) [[p-prepfully-meta]], a 3-day rolling average (Stripe) [[p-iq-stripe]], and daily, weekly and monthly active users. [[p-prachub-de2]]",
       what: "Date questions are joins and windows on a calendar. For a rolling count of distinct users, join each day to the 7 days that end on it and group; in PostgreSQL and SQLite a window function cannot count distinct values.",
       more: [
         { title: "Rolling 7-day distinct users, PostgreSQL (tested)",
@@ -207,7 +207,7 @@
         "**The default frame.** With `ORDER BY` and no frame, a window runs from the start to the current row's last peer, so tied days are included together. [[pg-expr]]"
       ] },
     { id: "nth", group: "sql", imp: "more", title: "Nth highest: ties, too few rows and no window function",
-      why: "Ranking and top N questions are 14 of 87 (our count). Reported: the third highest salary (SQL-010, Amazon BIE, a personal blog, not linked), the second highest (SQL-066, Visa) [[c-visa]], all projects tied for the most employees (SQL-058) [[p-prachub-de2]], and an Airbnb top N where the candidate had to ask how ties count (SQL-046). [[c-airbnb]] The database guide shows `DENSE_RANK` for the second highest; this topic is the twists.",
+      why: "Ranking and top N are in 14 of 87 reported SQL questions: the second highest salary (Visa) [[c-visa]], all projects tied for the most employees [[p-prachub-de2]], and a top N where the candidate had to ask how ties count (Airbnb). [[c-airbnb]] The database guide has the first answer, and this topic the twists.",
       what: "Rank the distinct values with DENSE_RANK, keep rank N, and wrap the result in MAX, so the answer is NULL when there are fewer than N values.",
       more: [
         { title: "Salaries 100, 90, 90, 80 and 70 (tested)",
@@ -267,7 +267,7 @@
         "**Top N per group with ties.** `DENSE_RANK() <= 3` can return more than 3 rows per group. `ROW_NUMBER() <= 3` returns at most 3, and when a tie crosses the cut, which tied row stays is not fixed unless you add a tie-breaker. Say which one you chose and why."
       ] },
     { id: "latest", group: "sql", imp: "more", title: "The latest row per key, and a cheap upsert",
-      why: "Deduplication and the latest row are 7 of 87 SQL questions (our count): each customer's most recent loan (SQL-084, Remitly, prep site) [[p-remitly]], current follows from a log of follow and unfollow events (SQL-038, Meta, prep site) [[p-prachub-de3]], returning duplicate rows (SQL-063) and deduplicating early with `ROW_NUMBER` (SQL-062, Coinbase, prep site). [[p-iq-coinbase]] Updating a cumulative history table cheaply (SQL-065, Snowflake) is the one upsert question, from a search extract only.",
+      why: "In 7 of 87 reported SQL questions: each customer's most recent loan (Remitly) [[p-remitly]], who follows whom now, from a log of follow and unfollow events (Meta) [[p-prachub-de3]], and duplicate rows (Coinbase). [[p-iq-coinbase]] Only one asks about a cheap upsert.",
       what: "Number each key's rows with ROW_NUMBER, newest first, with a tie-breaker, and keep row 1. Do the same to a new batch before a MERGE: a key that appears twice makes the MERGE fail, load the key twice or keep the wrong row, depending on the engine.",
       more: [
         { title: "Latest loan per customer (tested)",
@@ -341,7 +341,7 @@
         "**Insert and delete in one statement.** A MERGE can also delete with `WHEN MATCHED AND ... THEN DELETE`, which is how a cumulative table can drop closed accounts in the same pass. [[pg-merge]]"
       ] },
     { id: "speed", group: "sql", imp: "more", title: "Speed follow-ups: one pass, CTEs and correlated subqueries",
-      why: "Optimization is 7 of 87 SQL questions, and CTE or subquery questions 6 (our count). A Meta data engineer prep page lists rewriting a large query to scan its tables fewer times (SQL-035) [[p-prachub-de2]]; Visa's big data round asked about subqueries, CTEs and correlated subqueries (SQL-071) [[c-visa]]; Amazon's data engineer elimination round asked how you optimize a query (SQL-016). [[c-amzn-de]] Reading plans and indexes is in the database guide, and warehouse cost in the BI guide.",
+      why: "Making a query faster is in 7 of 87 reported SQL questions, and CTEs or subqueries in 6, among them at Meta [[p-prachub-de2]], Visa [[c-visa]] and Amazon. [[c-amzn-de]] The database guide teaches plans and indexes, and the BI guide warehouse cost.",
       what: "When they ask whether it can be faster, look for the same table read several times, a subquery that runs once per row, and work the database cannot skip. Rewrite it to one pass, show the plan, and prove the result did not change.",
       more: [
         { title: "Three scans become one (tested)",
