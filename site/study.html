@@ -137,18 +137,20 @@ Prep.ready(function (R) {
         (back.length ? '<a class="btn" href="' + esc(quizLink(back, SP.ctx(po))) + '">Redo ' + back.length + '</a>' : '') +
         '<a class="btn" href="' + esc(SP.href(po)) + '">The plan</a></div></section>';
     }
+    // One next step: the first card (the plan, else the study sheet, else the role) has the blue button, the others do not.
     if (sheet) {
+      var main1 = h ? '' : ' primary';
       var at = { job: home.job, round: home.round }, ids = {}, imp = sheet.items.filter(function (x) { return x.tier === 'more'; }), open = sheet.items.filter(function (x) { return !M.done(x.id); })[0];
       sheet.items.forEach(function (x) { if (x.tier !== 'skip') M.split(M.picks(x.id).q).forEach(function (q) { if (byId[q]) ids[q] = true; }); });
       var redo = Learn.redo(ST, Object.keys(ids));
-      h += '<section class="card next"><p class="small muted">The interview you prepare for</p><h2>' + esc(sheet.job.name) + ': ' + esc(sheet.name) + '</h2><p>' + imp.filter(function (x) { return M.done(x.id); }).length + ' of ' + imp.length + ' important subjects done.' +
+      h += '<section class="card' + (h ? '' : ' next') + '"><p class="small muted">The interview you prepare for</p><h2>' + esc(sheet.job.name) + ': ' + esc(sheet.name) + '</h2><p>' + imp.filter(function (x) { return M.done(x.id); }).length + ' of ' + imp.length + ' important subjects done.' +
         (redo.length ? ' ' + M.plural(redo.length, 'question') + ' of this sheet ' + (redo.length === 1 ? 'is' : 'are') + ' missed or due again.' : '') + '</p><div class="row">' +
-        (redo.length ? '<a class="btn primary" href="' + esc(quizLink(redo.slice(0, SETTINGS.setSize), '&job=' + at.job + '&round=' + at.round)) + '">Redo ' + Math.min(redo.length, SETTINGS.setSize) + '</a>' : '') +
-        (open ? '<a class="btn' + (redo.length ? '' : ' primary') + '" href="' + esc(M.subjectHref(open.id, at)) + '">Next subject: ' + esc(M.subject(open.id).name) + '</a>' : '') +
+        (redo.length ? '<a class="btn' + main1 + '" href="' + esc(quizLink(redo.slice(0, SETTINGS.setSize), '&job=' + at.job + '&round=' + at.round)) + '">Redo ' + Math.min(redo.length, SETTINGS.setSize) + '</a>' : '') +
+        (open ? '<a class="btn' + (redo.length ? '' : main1) + '" href="' + esc(M.subjectHref(open.id, at)) + '">Next subject: ' + esc(M.subject(open.id).name) + '</a>' : '') +
         '<a class="btn" href="' + esc(M.sheetHref(at.job, at.round)) + '">Study sheet</a></div></section>';
     }
-    h += '<section class="card' + (sheet ? '' : ' next') + '"><p class="small muted">Next step' + (role === 'all' ? ', all roles' : ', ' + esc(P.roleName(role))) + '</p>' +
-      '<h2>' + esc(next.title) + '</h2><p>' + esc(next.why) + '</p><a class="btn' + (sheet ? '' : ' primary') + '" href="' + esc(next.href) + '">' + esc(next.label) + '</a></section>';
+    h += '<section class="card' + (h ? '' : ' next') + '"><p class="small muted">' + (h ? 'More to do' : 'Next step') + (role === 'all' ? ', all roles' : ', ' + esc(P.roleName(role))) + '</p>' +
+      '<h2>' + esc(next.title) + '</h2><p>' + esc(next.why) + '</p><a class="btn' + (h ? '' : ' primary') + '" href="' + esc(next.href) + '">' + esc(next.label) + '</a></section>';
 
     // ---------------------------------------------------------- said out loud, and the terms: what to go over again
     var again = SP.saidMissed(Object.keys(window.PICKS || {}).filter(function (id) { return M.subject(id); }), SP.saidIn(log)), unsure = Object.keys(Learn.termsAgain(log));

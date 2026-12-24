@@ -84,14 +84,14 @@ These were moved to Processed in `pipeline.md`:
 | # | Company | Reason |
 |---|---|---|
 | 129 | Agilent | Remote location reads as California only |
-| 131 | Xentity | A hard limit |
+| 131 | Xentity | Not a match |
 | 132 | Bechtel | Closed |
-| 142 | SOSi | A hard limit |
+| 142 | SOSi | Not a match |
 | 143 | Mews | Closed |
 | 144 | Mercury | Closed |
 | 145 | GE HealthCare | UK only |
 | 150 | PostHog | Pay formula puts Virginia base mostly above $150K |
-| 152 | Northramp | A hard limit |
+| 152 | Northramp | Not a match |
 
 ## 2. Housekeeping
 
@@ -200,7 +200,7 @@ The routine ran in the afternoon: scanner, title review, JazzHR reader, the wide
 ### 4.4 Near misses and notable fails
 
 - Below the pay floor: Core Managed ($46,000-$52,000), Fieldguide (up to $75,000), Pushpay (up to $78,489).
-- A hard limit: QTS Enterprise IT Support Engineer, Thomson Reuters Special Services Analyst (McLean), Unisys Incident Response Support Team, Exostar Junior Software Engineer - AI, Cardinal Technology, CyrusOne data center planning manager.
+- Not a match: QTS Enterprise IT Support Engineer, Thomson Reuters Special Services Analyst (McLean), Unisys Incident Response Support Team, Exostar Junior Software Engineer - AI, Cardinal Technology, CyrusOne data center planning manager.
 - Too many years asked: QTS Customer Success Manager (9+), Thomson Reuters Business & Data Analyst (5-8+), Qualio (5+).
 - Red Hat Site Reliability Engineer: $115,770-$185,070, a midpoint just over the $150,000 ceiling, and the wording reads like a labor-certification ad.
 - PBS Technical Administration I, Software: $80,000-$85,000 desktop administration, past its stated close date (about 2.9).

@@ -5,7 +5,10 @@
     // ------------------------------------------------------------ moves, upgrades and changes
     { id: "migrate", group: "change", imp: "more", title: "Moving a database",
       terms: ["dms", "pipe-cdc", "replication", "cutover", "data-migration-validation"],
+      why: "More important: above all for AWS support jobs, because AWS's posting for a database support engineer names migrations, [[aws_job]] and two of the three candidate reports that name them are from AWS (2022 and 2025). [[r22]] For support jobs elsewhere, treat it as Less important.",
       what: "Copy everything once, keep the copy up to date while the old one still runs, then switch the app over. AWS's posting for a database support engineer names migrations, and two AWS candidates report questions about them. [[aws_job r22]] AWS's tool for it is DMS, the Database Migration Service. AWS Support also has an area with the same first letters: Developer and Mobile Services. [[aws_dms]]",
+      short: "I'd ask for the engine, the size, the changes per second, and how much downtime is allowed. If a few hours are fine, a dump and restore is simple and safe. If not, I copy everything once, then keep it up to date from the change log, with DMS or the engine's replication. For the switch, I stop writes, let it catch up, compare the numbers and move the app, with an agreed way back.",
+      points: ["Ask for the engine and version, the size, the changes per second, and how much downtime is really allowed.", "If a few hours are fine, a dump and restore is simple and safe.", "Otherwise copy everything once and keep it up to date from the change log, with DMS or the engine's own replication.", "Rehearse with a copy, to find the surprises, such as missing indexes, ID counters, permissions and texts that get cut.", "For the switch, stop writes, let the copy catch up, compare the numbers and move the app, with a way back agreed first."],
       table: { head: ["What people check", "What they forget", "What happens then"],
         rows: [
           ["Row counts", "The ID counters (sequences)", "The first insert fails: `duplicate key value` [[pg_lrlim]]"],
@@ -20,12 +23,20 @@
         "Before the switch: turn on DMS data validation, or compare counts and sums yourself. [[dms_valid]]",
         "The switch: stop writes, wait until nothing is left to copy, set the counters, turn on triggers and backups, move the app, and keep the old one for a while. [[pg_lrlim dms_best]]"
       ],
+      breaks: [
+        "Checking only the row counts. The ID counters may not have moved, and then the first insert fails with `duplicate key value`. [[pg_lrlim]]",
+        "Trusting DMS to bring everything. It creates tables and primary keys and little else, and it cuts very long texts at 32 KB by default. [[dms_tr dms_best]]",
+        "Switching without a way back. Agree first until when you can return, and what happens to new data."
+      ],
       q: "A customer wants to move a large database to AWS with very little downtime. How would you plan it?",
       a: "I'd start with questions: which engine and version, how big, how many changes per second, and how much downtime is really allowed. If a few hours are fine, a dump and restore is simple and safe. If not, I copy everything once and keep the new one up to date by following the change log. On AWS that's the job of DMS, or of the engine's own replication when both sides are the same engine. Then I test before the real date: a full rehearsal with a copy, to see how long it takes and what breaks. The usual surprises are missing indexes, ID counters that start again at one, users and permissions, and very long texts that get cut. For the switch, I stop writes, wait until the copy is up to date, compare the numbers, and point the app at the new address. And I agree on a way back first: until when can we return, and what happens to new data?",
       basis: "know", s: "dms_best dms_lat dms_valid pg_lrlim" },
 
     { id: "upgrade", group: "change", imp: "less", title: "Upgrading the database",
+      why: "Less important: one AWS database support candidate (2019) names upgrades among the topics of a written test. It's also part of a database support engineer's daily work. [[r22]]",
       what: "A minor version fixes bugs and is usually a short restart. A major version can change behavior, so it needs a test. [[pg_upg rds_major]]",
+      short: "I'd do it twice: first on a copy from a snapshot, where I measure the time, run the app's tests and compare the plans of its most important queries, then for real. Just before the real one, I take a snapshot, tell people the time window, and write down when we'd go back. Afterwards I run `ANALYZE`, because old statistics may be gone, and I watch the slowest queries for a day.",
+      points: ["Do it twice: first on a copy from a snapshot, then for real.", "On the copy, measure the time, run the app's tests, and compare the plans of its most important queries.", "Read the release notes, and check the drivers and the extensions.", "Take a snapshot just before, tell people the time window, and write down when you'd go back.", "Run `ANALYZE` afterwards, and watch the slowest queries for a day."],
       breaks: [
         "Queries are slow afterwards. The planner has no statistics yet, or it now picks other plans. On RDS for PostgreSQL, run `ANALYZE` after a major upgrade. [[rds_major]]",
         "The upgrade is refused: an old replication slot, an unfinished prepared transaction, or an extension that isn't supported. [[rds_major]]",
@@ -42,7 +53,10 @@
       basis: "know", s: "rds_major rds_bg pg_pgupg" },
 
     { id: "ddl", group: "change", imp: "less", title: "Changing a table that is in use",
+      why: "Less important: GitLab's database engineers review such changes for other teams. [[gl_dbre]] A prep vendor's question list for data engineers at DoorDash (2025) has one on adding and filling a column in a very large table without downtime.",
       what: "The change itself is often instant. Getting the lock for it is the risk. GitLab's database engineers review such changes for other teams. [[pg_alter gl_dbre]]",
+      short: "The change was fast, but it had to wait for its lock: in production, a long query or an open transaction was using the table, and every new query on it waited behind the change. Staging had no such query. I'd cancel the migration first, because it can run again, then find the session it waited for. To prevent it, every migration gets a `lock_timeout` of two seconds, so it fails instead of blocking everyone.",
+      points: ["The change was fast, but it had to wait for its lock, because a long query or an open transaction was using the table.", "Every new query on that table then waited behind the `ALTER TABLE`.", "Cancel the migration first, because it can be run again, then look for the session it was waiting for.", "Give every migration a short lock timeout, so it fails and tries again instead of blocking everyone.", "Split big changes: add the column, fill it in small batches, and remove the old column in a later release."],
       table: { head: ["Step", "Why"],
         rows: [
           ["`set lock_timeout = '2s';`", "It gives up instead of making everyone wait behind it. [[pg_client]]"],
@@ -56,13 +70,21 @@
         "Look for long transactions first. One old report is enough to hold up the change.",
         "PostgreSQL can undo a schema change inside a transaction. MySQL can't: `ALTER TABLE` commits everything before it. [[my_implicit]]"
       ],
+      breaks: [
+        "Trusting the test in staging. No long query held the table there, so look for long transactions in production before you start.",
+        "Waiting for the migration to finish. Every new query on the table waits behind it, so cancel it first; it can be run again.",
+        "Removing the old column in the same release. The old code still reads it until every server has the new version."
+      ],
       q: "A migration took 10 milliseconds in staging and froze production for four minutes. Why?",
       a: "The change was fast, but it had to wait for its lock. In production some long query or an open transaction was using the table. The ALTER TABLE waited for it, and every new query on that table waited behind the ALTER. Staging had no such query, so nobody saw it. To get the site back, I cancel the migration first, because it can be run again. Then I look for the session it was waiting for. To prevent it, I give every migration a short lock timeout, like two seconds, so it fails instead of blocking everyone, and then tries again. I check for long transactions before I start. And I split big changes: add the column, fill it in small batches, build the index without blocking writes, and remove the old column in a later release. That way the old and the new version of the app both work at every step.",
       basis: "know", s: "pg_alter pg_client pg_create" },
 
     // ------------------------------------------------------------ the server underneath
     { id: "disk", group: "server", imp: "less", title: "The disk is full",
+      why: "Less important: an AWS support candidate (2022) reports a full `tempdb` in SQL Server, and Supabase's posting for database support names growth of the change log. [[r22]] Learn it anyway, because the outage is total and the wrong move is permanent.",
       what: "First make it write again safely. Then find what grew, or it fills up again. [[rds_trouble]]",
+      short: "First I get it writing again by adding storage. Then I look for the other 800 GB, and my first guess is the change log: PostgreSQL keeps it for every replication slot, so a slot left behind by a tool that was switched off makes it grow forever. I'd list the slots, ask if anything still needs the inactive one, and then drop it. I never delete log files by hand.",
+      points: ["Get it writing again first by adding storage, and on RDS choose the size carefully, because making it smaller later means a new copy.", "Suspect the change log first, because PostgreSQL keeps it for every replication slot, even one whose tool was switched off.", "List the slots, and ask the team before you drop the inactive one.", "Never delete log files by hand, because the database may need them to start.", "If it isn't the log, check temporary files, server logs and other databases on the same machine."],
       table: { head: ["What grew", "Why", "Safe fix"],
         rows: [
           ["Change log", "A replication slot that nobody reads, or archiving that fails [[pg_slots pg_pitr]]", "Drop the unused slot, or repair the archiving"],
@@ -76,12 +98,20 @@
         "On RDS, storage can grow in place but not shrink. For that you need a new copy, for example a blue/green deployment. [[rds_store rds_bgnew]]",
         "RDS autoscaling has a maximum, and it waits between two increases. One big load can outrun it. [[rds_auto]]"
       ],
+      breaks: [
+        "Deleting log files by hand to make room. The database may need them to start, so find out what keeps them instead.",
+        "Deleting old rows first. A delete writes even more log, and the space usually doesn't go back to the disk. [[pg_vac]]",
+        "Adding far too much storage on RDS to be safe. It can grow in place but not shrink, so a smaller disk later means moving to a new copy. [[rds_store rds_bgnew]]"
+      ],
       q: "The disk is full, the database is down, and the tables are only 200 GB of 1 TB. Where do you look?",
       a: "First I get it writing again, so I add storage. On RDS I choose the size carefully, because making it smaller later means moving to a new copy. Then I look for the other 800 gigabytes. My first guess is the change log. PostgreSQL keeps it for every registered reader, and if a tool was switched off but its replication slot stayed, the log grows forever. I list the slots and look for one that's inactive and holds a lot. Before I drop it, I ask the team if anything still needs it. I never delete log files by hand, because the database may need them to start. If it isn't the log, I check temporary files, server logs and other databases on the same machine. Last, I add alerts at several levels, and one for inactive slots, so next time we hear about it days earlier.",
       basis: "know", s: "pg_slots rds_store rds_trouble" },
 
     { id: "iostat", group: "server", imp: "less", title: "Reading iostat and vmstat",
+      why: "Less important: in 2 of the 116 candidate reports behind this guide, the interviewer handed over raw output to read, and at Elastic in 2025 it was `iostat` from two machines. [[r22]]",
       what: "\"Here is the output. What do you see?\" An Elastic candidate reports that they had to compare iostat from two machines. [[m_iostat m_vmstat r22]]",
+      short: "Server B. Both finish about the same number of reads and writes per second, but A answers each in about a millisecond, while B needs around forty and has more than a hundred requests in line. B's total is a round three thousand per second, which looks like a limit of the disk, not broken hardware. Next I'd compare the disk type and its limits, then look for a query that suddenly reads far more.",
+      points: ["Compare line by line: both finish about the same number of reads and writes per second.", "Server B has the problem, because each request takes around forty milliseconds, with more than a hundred in line.", "B's total is a round three thousand per second, which looks like a limit of the disk, not broken hardware.", "Next, compare the disk type and its limits, and on AWS look at the queue depth and the IOPS metrics.", "Then look for a query that suddenly reads far more than before, and only then talk about a faster disk."],
       ex: { label: "Two servers, same workload (example numbers)",
         code: "iostat -xy 1 1          r/s   w/s  r_await  w_await  aqu-sz  %util\nserver A   nvme1n1     2750   150      0.9      1.2     2.7     62\nserver B   nvme1n1     2860   140     38.0     41.0   114.4    100",
         note: "Both finish about 3,000 reads and writes per second. A answers in 1 ms. On B, every request takes about 40 ms, and 114 of them stand in line. B's reads and writes add up to exactly 3,000 per second, a typical limit of a cloud disk. Check its type and settings." },
@@ -97,12 +127,20 @@
         "The first report shows the average since boot. Skip it, or use `-y`. [[m_iostat]]",
         "Say what is normal first, then what isn't. Then give the next check."
       ],
+      breaks: [
+        "Taking the first report as the current state. It shows the average since boot, so skip it or use `-y`. [[m_iostat]]",
+        "Judging by `%util` alone. On SSDs, 100% doesn't mean that the disk can't do more, so look at the time per request. [[m_iostat]]",
+        "Asking for a faster disk first. `iostat` doesn't say why there are so many requests, so look for a query that suddenly reads far more than before."
+      ],
       q: "Here is iostat from two database servers. Which one has a problem, and what would you check next?",
       a: "I compare them line by line. Both finish about the same number of reads and writes per second. Server A answers each one in about a millisecond. Server B needs around forty, and more than a hundred requests are waiting in line. So B's disk gets more requests than it can answer. I also see that B's reads and writes add up to a round number, three thousand per second. That looks like a limit of the disk, not like broken hardware. So next I'd compare the disk type and its limits on both servers. On AWS I'd look at the queue depth and the IOPS metrics, and check if a burst credit has run out. I wouldn't trust the percent busy column alone, because modern disks do many things at once. What iostat doesn't tell me is why there are so many requests. So I'd look for a query that suddenly reads far more than before, and only then talk about a faster disk.",
       basis: "know", s: "m_iostat kc_iops rds_storage" },
 
     { id: "memory", group: "server", imp: "less", title: "Memory and swap",
+      why: "Less important: 3 of the 116 candidate reports behind this guide name memory, among them database support at Oracle (2024) and support at Elastic (2026). [[r22]] A MongoDB support candidate (2023) also reports a round on how the operating system manages memory.",
       what: "A database uses memory on purpose, to keep pages close. High use is normal. Swapping, and a killed process, are not.",
+      short: "Signal 9 means that something killed it from outside; it didn't crash by itself. On Linux, the most common reason is that memory ran out and the kernel picked the biggest process, so I look for \"killed process\" in the kernel's log at that time. Then I ask what used the memory: too many connections, one huge sort, or another program. The data is fine, because the database recovers from its log.",
+      points: ["Signal 9 means that something killed it from outside; it didn't crash by itself.", "On Linux, the usual reason is that memory ran out and the kernel picked the biggest process.", "Look for \"killed process\" in the kernel's log at that time.", "Ask what used the memory: too many connections, one report with a huge sort, or another program.", "The data is fine, because the database recovers from its log; to prevent the next one, lower the sort setting or the number of connections."],
       breaks: [
         "Too many connections, or many big sorts at the same time. In PostgreSQL, `work_mem` counts for each sort, not for each query. [[pg_mem]]",
         "Linux kills the database when memory runs out. The kernel log shows `Out of memory: Killed process`. PostgreSQL then closes all connections and usually recovers by itself. The apps must connect again. [[pg_kernel]]",

@@ -138,7 +138,7 @@ Load balancers and CloudFront
 - ALB 502, 503 (no registered targets or all unused), 504 causes; HTTPCode_ELB_5XX_Count against HTTPCode_Target_5XX_Count: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-troubleshooting.html
 - Fail open when all targets are unhealthy; unused reasons (Target.NotRegistered, NotInUse, InvalidState): https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-health-checks.html
 - CloudFront 502 and 504 causes: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/http-502-bad-gateway.html and https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/http-504-gateway-timeout.html
-- "Ping to test port 80" as the wrong move, in an AWS Cloud Support Engineer's public tips: https://easoncao.com/aws-cloud-support-engineer-interview-tips-and-required-skills/
+- "Ping to test port 80" as the wrong move, in an AWS Cloud Support Engineer's public tips, 2023 (no link: the address names a private person)
 
 EC2 recovery
 - Order of checks for a timeout; rescue with a temporary instance, mount -o nouuid, same device name: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/TroubleshootingInstancesConnecting.html

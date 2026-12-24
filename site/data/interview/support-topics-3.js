@@ -467,7 +467,10 @@
       basis: "know" },
 
     { id: "a-role", group: "account", imp: "more", title: "What a technical account manager does, and how the loops differ", terms: ["tam", "csm", "health-score", "churn"],
+      why: "More important: for account jobs. The question bank has 48 questions from 2024 to 2026 for technical account and customer success jobs, and a Microsoft candidate was asked why Microsoft and why the customer success account manager role. The rounds differ by employer, so find yours in the table first. [[r_qtam]]",
       what: "A technical account manager (TAM) or customer success manager (CSM) owns a small set of customers for months or years. Support fixes one case. The TAM watches all of them, plans with the customer, and is measured on whether the customer stays and grows. At GitLab, CSMs are measured on net ARR, which means keeping and growing the yearly revenue of their accounts, and they write success plans and run executive business reviews. [[e_glcsm]] In the reports collected for this site, 48 TAM and customer success questions from 2024 to 2026 fall into four kinds: technical and product knowledge (18 of the 48), the account (adoption, risk, priorities), a presentation or role play, and the same stories as support. [[r_qtam]]",
+      short: "Support fixes the problem in front of you, and the case ends. A technical account manager keeps the same customers for a long time, and makes sure that they use the product well, problems are caught early, and the next renewal is easy. I want that longer view, because what I've liked most in my work was [a real example of users I kept talking to]. What I'd need to learn is the commercial side.",
+      points: ["Support fixes one case, and then the case ends.", "A technical account manager keeps the same customers for a long time: they use the product well, problems are caught early, the renewal is easy.", "I give one real example of users I kept talking to after a project shipped.", "I say what I'd need to learn: how renewals and expansion work, and how to work with the account executive.", "I'd measure myself as the team is measured: how much customers use, how many cases they open, and whether they renew."],
       table: { head: ["Employer", "What the loop adds", "Source"], rows: [
         ["Microsoft (Customer Success Account Manager, CSAM)", "Candidates report a service review role play with the panel as the customer, and a demo of a delivery review. STAR(R) answers.", "Candidate reports [[r_qtam e_mstips]]"],
         ["Google (TAM)", "A prep vendor reports a case study or presentation for some roles, with the prompt sent ahead, such as cutting cloud cost or a data migration.", "Prep vendor [[v_pfgtam]]"],
@@ -481,6 +484,11 @@
         "For your target employer, find the row above and practice that exact round: a presentation, a role play, or a written exercise.",
         "Learn four words and what they mean: adoption (how much of what they bought the customer really uses), health score, churn (a customer who leaves) and renewal (the customer signs again when the contract ends). The key terms of this topic explain health score and churn.",
         "Prepare one support story and one account story. Many TAM loops ask both."
+      ],
+      breaks: [
+        "You describe the job as support with fewer customers. The difference is the time span and what you're measured on: whether the customer stays and grows.",
+        "You say that you'd own the deal. The account executive owns the deal and the contract. You own how the product gets used after it, and the case for the renewal.",
+        "You prepare one kind of round for every company. One asks for a service review role play, another starts with a written questionnaire, another wants a panel presentation."
       ],
       q: "Why technical account management, and how is it different from support?",
       a: "Support fixes the problem in front of you, and the case ends. A technical account manager keeps the same customers for a long time, and the work is to make sure that they get what they paid for: that they use the product well, that problems are caught early, and that the next renewal is easy. I want that longer view. In my data work, the part I liked most was [real example: the users I kept talking to after a project shipped, and the changes we made because of what they told me]. I'm also used to explaining technical choices to people who decide on budgets. What I'd need to learn is the commercial side: how renewals and expansion work here, and how you work with the account executive. I'd measure myself on the same things the team is measured on: how much of what they bought customers actually use, how many cases they open, and whether they renew.",
@@ -496,7 +504,10 @@
       basis: "frame", see: "se#t-tam" },
 
     { id: "a-churn", group: "account", imp: "more", title: "An account at risk: low adoption, a quiet customer, a lost champion", terms: ["churn", "health-score", "champion", "use-case-adoption"],
+      why: "More important: for account jobs, a customer who might leave is the most common account question. In the question bank it comes from Microsoft, MongoDB, Elastic and New Relic, as a customer who goes quiet, may leave, resists change or is annoyed. 6 of 32 saved postings name account work, 5 of them for account and customer success jobs. [[r_qtam r_depth]]",
       what: "The most common account question is a customer who might leave: usage is low, nobody answers, the person who bought it left, or they're unhappy after an outage. In the bank, this kind came from Microsoft, MongoDB, Elastic and New Relic in 2024 to 2026. [[r_qtam]] A good answer starts with evidence, not a call to sell: what changed, since when, and who's still there.",
+      short: "First I'd find out why, before I talk about the renewal: usage by team and feature, open cases, and the notes from the last meetings. Then I'd ask the customer for 30 minutes on what they hoped for and what's in the way, and agree on one or two goals with a number and a date. I'd send a short note on progress every two weeks, and meet the sponsor and one more team lead.",
+      points: ["I find out why first: usage by team and feature, open cases, the notes from the last meetings.", "I ask the customer for a short talk: what they hoped for, and what's in the way.", "We agree on one or two goals with a number and a date before the renewal.", "I bring in what it takes, such as a workshop or a support engineer, and send a note on progress every two weeks.", "I meet the sponsor and one more team lead, so the account doesn't rest on one person."],
       breaks: [
         "You start with a discount, or with a call that pushes the renewal.",
         "You plan without looking at the data: usage by team, open cases, the last meetings.",
@@ -524,7 +535,10 @@
       basis: "frame", see: "se#t-tam" },
 
     { id: "a-book", group: "account", imp: "more", title: "Many accounts at once: where your week goes", terms: ["health-score", "nrr", "churn"],
+      why: "More important: for account jobs. A MongoDB candidate was asked how to prioritize a set of customers, MongoDB's specialist loop gave candidates mock accounts with mock data (2021), and ServiceNow asked about two critical incident calls at the same time (2025). [[r_qtam e_mdbcs]]",
       what: "Account roles ask how you'd split your time across 20 or 50 customers, and what you do when two of them need you at once. MongoDB's specialist loop gave candidates mock accounts with mock data to prioritize and explain. [[e_mdbcs]] A ServiceNow report asked what you'd do with two critical incident bridges at the same time. [[r_qtam]]",
+      short: "I'd sort them by two things: how much is at risk, and how much could grow. The few at risk or near renewal get real time every week, the middle group gets a review every month or quarter, and the healthy, small accounts get shared help, such as office hours, a newsletter and training. Every Monday I'd look again, and I'd tell my manager what I won't do this week.",
+      points: ["I sort by two things: how much is at risk, and how much could grow.", "I see risk in falling use, open severe cases, a sponsor who stopped coming, and a close renewal.", "The few at risk or near renewal get real time every week.", "The middle group gets regular reviews, and the rest shared help, so nobody is ignored.", "I look again every Monday, and tell my manager what I won't do this week."],
       breaks: [
         "You give every account the same time, so the one at risk gets no more than the one that's fine.",
         "You go by who shouts loudest, not by damage and renewal dates.",
@@ -536,6 +550,13 @@
         "Say what each group gets: the top few weekly time, the middle monthly reviews, the rest a shared program such as webinars and newsletters.",
         "For two emergencies at once, say who covers the second one, and how both customers hear from you on time.",
         "Practice a mock-accounts exercise: five made-up accounts with usage, cases and renewal dates. Rank them out loud and say why."
+      ],
+      deep: [
+        "Make one line per account: how its use is changing, open severe cases, whether the sponsor still comes, the renewal date, and what could grow.",
+        "Rank the lines: the account with damage now, then the one near renewal with falling use, then the one with a growth opening, then the healthy ones.",
+        "Make three groups. At risk or near renewal: a call and a plan every week, with someone from engineering if needed. The middle: a review every month or quarter, and a look at the numbers every week. The rest: office hours, a newsletter and training.",
+        "Look again every Monday, because one bad outage can move an account to the top. Write down what you won't do this week.",
+        "When two customers have an emergency at once, support or engineering runs each fix. You join the one with more damage, a colleague or your manager stays on the other, and both customers get updates at named times."
       ],
       q: "You own 30 accounts. How do you decide where your time goes each week?",
       a: "I'd sort them by two things: how much is at risk, and how much could grow. For risk I'd look at the health signs: falling use, open severe cases, a sponsor who stopped coming, and how close the renewal is. For growth I'd look at teams that aren't on the product yet, and new projects the customer has told us about. That gives me three groups. The few accounts at risk or near renewal get real time every week: a call, a plan, someone from engineering if needed. The middle group gets a review every month or quarter, and a check on their numbers every week. The rest, the healthy and small accounts, get shared help, such as office hours, a newsletter and training, so they're not ignored. Each Monday I'd look again, because one bad outage can move an account to the top. And I'd write down what I won't do this week, and tell my manager, so nobody is surprised.",
@@ -573,7 +594,10 @@
       basis: "frame", see: "se#t-objections" },
 
     { id: "a-review", group: "account", imp: "more", title: "The service or business review role play", terms: ["ebr", "executive-sponsor", "health-score"],
+      why: "More important: for account jobs. Microsoft customer success account manager candidates report a service review role play and a demo of a delivery review. A guide for customer success candidates calls the mock business review the most common presentation format. [[r_qtam b_csinsider]]",
       what: "A business review is a regular meeting, often every quarter, where the TAM shows the customer's leaders what they got, what went wrong, and what comes next. People call it a QBR (quarterly business review) or an EBR (executive business review). In interviews it turns into a role play: you present a made-up review and the panel plays the customer. Candidates report this at Microsoft as a service review role play. [[r_qtam]] A guide written for customer success candidates says that the mock QBR is the most common presentation format, and that a review recaps the goals, the key numbers and what they mean, the problems and openings, and the next steps. [[b_csinsider]]",
+      short: "You had two goals this year: resolve incidents faster, and move the second business unit onto the platform. Time to resolve is down from about four hours to about two and a half, and the second unit is half done. One thing went wrong, the outage in March: here's what caused it and what we changed. For next quarter I suggest finishing that move by June, and for that I need a sponsor from you.",
+      points: ["I start with their goals for the year, not with my numbers.", "I show a few numbers, and say what each one means for them.", "I bring the bad news early: what went wrong, what caused it and what we changed.", "I say what's next, with dates.", "I end with one decision I need from them, such as a sponsor, and not with \"Any questions?\""],
       breaks: [
         "You show every number you have, and the leaders can't tell which one matters.",
         "You hide the bad month. They know about it already, and now they don't trust the rest.",
@@ -600,7 +624,10 @@
       basis: "frame" },
 
     { id: "a-present", group: "account", imp: "more", title: "The presentation round: a mock review, onboarding or demo", terms: ["ebr", "role-play", "success-plan"],
+      why: "More important: for account jobs. Elastic lists a panel presentation, MongoDB describes a mock onboarding meeting, and GitLab's panel includes a live demonstration. Candidates also report a pitch to a panel that plays the client at New Relic (2024) and a mock presentation at Cloudflare (2025). [[e_elhire e_mdbcs22 e_glcsm r_qtam]]",
       what: "Many account loops end with a presentation. Elastic's hiring page lists a panel presentation of 45 to 90 minutes with role-playing scenarios and product demos. [[e_elhire]] MongoDB has asked for a mock onboarding meeting for a new Atlas customer, with slides, a basic script and demo instructions supplied, and a prep call for feedback. [[e_mdbcs22]] GitLab's panel includes a live demonstration. [[e_glcsm]] A guide for customer success candidates lists the formats: a mock business review, a strategy presentation, \"teach me something\", and a product demo. For a 30-minute mock review, it advises about 20 minutes of talk and 10 for questions. [[b_csinsider]]",
+      short: "First I'd ask who plays the customer, how long I have, and whether there's a prep call, because its feedback shows what they score. I'd build it like a real first meeting: why they bought it, what success looks like at 30, 60 and 90 days, who does what, a short demo, the risks, and the next steps with dates. I'd say my assumptions out loud, and keep a third of the time for questions.",
+      points: ["I ask who plays the customer, how long it runs, and whether there's a prep call, and I use its feedback.", "I start with why they bought it, and what success looks like at 30, 60 and 90 days.", "I show who does what, on their side and ours.", "I give a short demo of the first thing their team will do.", "I end with the risks and the next steps with dates, and leave time for questions."],
       breaks: [
         "You run over time, and lose the questions, which are often what's scored.",
         "You present to the panel as interviewers, not as the customer they say they are.",

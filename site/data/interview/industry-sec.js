@@ -201,7 +201,7 @@
       table: {
         head: ["Date", "What happened", "Who it touches"],
         rows: [
-          ["April 15, 2025", "After a funding scare, CISA uses an option in its CVE contract so that the service does not lapse [[sec_cvestmt]]", "Chainguard and ArmorCode"],
+          ["April 15, 2025", "After a funding scare, CISA uses an option in its CVE contract so that the service does not lapse [[sec_cvestmt sec_cso]]", "Chainguard and ArmorCode"],
           ["August 8 to 18, 2025", "Attackers use stolen OAuth tokens from the Salesloft Drift chat app to pull Salesforce data, then search it for AWS keys and passwords [[sec_drift]]", "Ping, Exiger and every CSM who approves integrations (More important)"],
           ["February 11, 2026", "Palo Alto Networks completes its CyberArk purchase, valued at about $25 billion when announced in July 2025 [[sec_panw sec_panw_deal]]", "Ping's market"],
           ["March 9, 2026", "CSO Online reports that the CVE contract was renegotiated, and that its funding appears to have moved to a protected budget line [[sec_cso]]", "Chainguard and ArmorCode (More important)"],

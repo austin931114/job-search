@@ -47,13 +47,13 @@ On the Capital One "Senior" titles: each asks for only 2 years of experience or 
 | Digital Realty | Implementation Manager | 9216 | Ashburn, VA, on-site | 3-5 years plus construction and mechanical/electrical drawing knowledge | https://hdep.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2003/job/9216 |
 | QTS | Customer Success Manager - Hyperscale | R2026-2580-1 | Ashburn, VA | 9 years required | https://qtsdatacenters.wd5.myworkdayjobs.com/QTS/job/US-VA-Ashburn-1-DC1/Customer-Success-Manager---Hyperscale_R2026-2580-1 |
 | QTS | Analyst, Insurance & Risk | R2026-2254-1 | Ashburn, VA | 3+ years of insurance and bonding experience | https://qtsdatacenters.wd5.myworkdayjobs.com/QTS/job/Ashburn-VA/Analyst--Insurance---Risk_R2026-2254-1 |
-| QTS | Enterprise IT Support Engineer; Project Manager II DCIM | R2026-2668; R2026-2474-1 | Ashburn area | a hard limit | QTS board |
+| QTS | Enterprise IT Support Engineer; Project Manager II DCIM | R2026-2668; R2026-2474-1 | Ashburn area | not a match | QTS board |
 | NTT Global Data Centers | Client Success Manager | JR102504-1 | Remote US | 5 years, including 2 in colocation | https://nttglobaldatacenters.wd501.myworkdayjobs.com/External/job/Remote-USA/Client-Success-Manager_JR102504-1 |
 | NTT Global Data Centers | Continuous Service Improvement / Operational Excellence Analyst | JR102455 | Remote US | Travel "25% to 50% possible"; the body describes a different role | https://nttglobaldatacenters.wd501.myworkdayjobs.com/External/job/Remote-USA/Continuous-Service-Improvement-Operational-Excellence-Analyst_JR102455 |
 | CyrusOne | Manager, Data Center Planning | R0008520 | Sterling, VA | People manager, 20-30% travel | https://cyrusone.wd1.myworkdayjobs.com/CyrusOneCareerPortal/job/Sterling-VA/Manager--Data-Center-Planning_R0008520 |
 | Aligned Data Centers | Associate, Customer Technical Program Manager | JR101230-1 | Phoenix (no Virginia site) | Location | https://aligneddc.wd12.myworkdayjobs.com/aligneddc/job/PHX-04/Associate--Customer-Technical-Program-Manager_JR101230-1 |
 | Switch | Revenue Operations Analyst | 4455232009 | Las Vegas, NV, on-site | Location; four or more years | https://www.switch.com/careers/current-openings/?reqid=4455232009&gh_jid=4455232009 |
-| Microsoft | Business Program Manager | 200070604 | Reston, VA | a hard limit; 3+ years; in office 1 day a week | Microsoft careers, job 200070604 |
+| Microsoft | Business Program Manager | 200070604 | Reston, VA | 3+ years; in office 1 day a week | Microsoft careers, job 200070604 |
 | Google | Program Manager III, Spares Management, Data Center Equipment | not shown | Leesburg, VA and others | 5 years of program management | Google careers |
 | Oracle | Project Coordinator | 353930 | Remote US | "Must be able to travel up to 50%" | https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_45001/job/353930 |
 | Eaton | Program Management Analyst | 78580 | Remote US | 5+ years of project management with engineering or manufacturing teams | https://eaton.eightfold.ai/careers/job/687240505096 |

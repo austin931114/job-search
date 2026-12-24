@@ -167,7 +167,10 @@
       basis: "know" },
 
     { id: "r-role", group: "rounds", imp: "more", title: "The customer role play", terms: ["role-play", "triage", "workaround", "known-issue"],
+      why: "More important: in 4 of the 15 support interview accounts counted for this guide, the interviewer played the customer. A Datadog report from 2026 describes a live role play, and GitLab puts a customer scenario inside its technical interview. In 11 of 17 saved support engineer postings, customer calls or written updates are a core duty. [[r_qtsed r_qtsea r_depth]]",
       what: "The interviewer becomes the customer. Sometimes you get the story before the call. Sometimes they just start. 4 of the 15 accounts had one. [[c_ms2 c_sfj c_git c_nx25]] In a fifth, the task was to explain something to a client. [[c_nx24]] A Microsoft candidate in Taiwan got the situation in advance and played it in English. [[c_mstw]] Elastic says that its panel may include one. [[e_elhire]]",
+      short: "Thanks for calling: nobody in your office can open the dashboard, and your boss needs it at ten, is that right? What do you see when you try, does it work for anyone outside the office, and did anything change there since yesterday? If a colleague at home can open it, could they send the numbers before ten? I'll call you at a quarter to ten with what I know, even if I'm not finished.",
+      points: ["I say it back first: nobody in the office can open it, and the boss needs it at ten.", "I ask what they see, and whether it works for anyone outside the office.", "I ask what changed since yesterday, such as a new internet line.", "I help with the ten o'clock meeting first: someone who can open it sends the numbers.", "I name the time when I'll call, even if I'm not finished."],
       breaks: [
         "You solve it in your head and forget the person.",
         "You describe what you'd say. Say it.",

@@ -15,7 +15,7 @@ Oracle URL pattern is the standard Oracle Recruiting Cloud job page; I confirmed
 
 | Employer | Title | ID | Location | Limit broken |
 |---|---|---|---|---|
-| Microsoft | Business Program Manager | 200070604 | Reston + 3 more, 1 day/week in office | a hard limit; also 3+ yrs required, DC-metro residency required. Pay USD $97,600 - $188,400 (IC4). Posted Dec 10, 2026 |
+| Microsoft | Business Program Manager | 200070604 | Reston + 3 more, 1 day/week in office | 3+ yrs required, DC-metro residency required. Pay USD $97,600 - $188,400 (IC4). Posted Dec 10, 2026 |
 | Microsoft | Senior Data Center Technician | 200071200 | Richmond | Hands-on technician, location. $34.13 - $56.54/hr |
 | Microsoft | Power Platform Technology Consultant | 200070594 | Springfield, VA | on-site, outside the commute area |
 | Microsoft | Other Reston roles (TPM, Security, SRE, Data Scientist, Cloud Network Engineer) | various | Reston | mostly Senior+ |

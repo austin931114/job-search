@@ -23,14 +23,7 @@ const MIN = 60e3, H = 60 * MIN, D = 24 * H, now = new Date('2026-12-23T15:00:00'
 let n = 0;
 const e = (id, at, right, extra) => Object.assign({ kind: 'quiz', id, at: new Date(at).toISOString(), ok: right, uid: 'u' + n++ }, extra || {});
 
-ok('the days schedule has the numbers of study.html', () => {
-  const page = fs.readFileSync(path.join(ROOT, 'site', 'study.html'), 'utf8');
-  const mastery = Number((page.match(/masteryDays:\s*(\d+)/) || [])[1]);
-  const schedule = JSON.parse((page.match(/schedule:\s*(\[[^\]]*\])/) || [])[1] || 'null');
-  assert.strictEqual(Learn.SETTINGS.days.masteryDays, mastery);
-  assert.deepStrictEqual(Learn.SETTINGS.days.schedule, schedule);
-});
-ok('status and due follow the rules of study.html', () => {
+ok('status and due follow the rules of Study next', () => {
   const st = (es, t) => Learn.state(es, { now: t || now });
   assert.strictEqual(st([e('a', now - H, false)]).status, 'missed');
   assert.strictEqual(st([e('a', now - H, true, { guess: true })]).status, 'missed', 'a guessed right answer is missed');
@@ -40,7 +33,7 @@ ok('status and due follow the rules of study.html', () => {
   assert.strictEqual(st([e('a', now - 3 * D, true), e('a', now - D, true)]).status, 'mastered');
   assert.strictEqual(st([e('a', now - H, false), e('a', now - H + MIN, true, { repeat: true })]).status, 'missed', 'a repeat in the same session does not count');
 });
-ok('the older counts of the quiz page fill in only where the log has no answer, as on study.html', () => {
+ok('the older counts of the quiz page fill in only where the log has no answer', () => {
   const log = [e('a', '2026-12-22T10:00', true), e('c', '2026-12-22T10:00', true, { repeat: true })];
   const st = Learn.states(log, { ids: ['a', 'b', 'c', 'd'], now, qstats: { a: { last: 0 }, b: { last: 0, t: 1 }, c: { last: 1 }, e: { last: 0 } } });
   assert.strictEqual(st.a.status, 'learning'); assert.ok(!st.a.old, 'the log wins over the counts');

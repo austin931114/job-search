@@ -61,7 +61,7 @@ You asked for another search. Pay rule used: $80,000 floor for jobs with good lo
 - **Blocked boards, checked in the built-in browser:**
   - Equinix (Ashburn and "analyst" searches): Data Center Customer Operations III JR-165095 ($69,000-$103,000) is hands-on rack, stack and cabling work, which your limits exclude. Data Center Logistics III JR-165263 pays $41,000-$61,400. Everything else is Senior, Staff, Director, sales or outside Virginia.
   - CyrusOne (Virginia): only technician and operator roles, plus a Senior Facility Manager and a Manager of Data Center Planning.
-  - QTS (Virginia): CRM Solution Architect R2026-2514 needs 8+ years and pays $149,000-$228,000. Enterprise IT Support Engineer R2026-2668 breaks a hard limit.
+  - QTS (Virginia): CRM Solution Architect R2026-2514 needs 8+ years and pays $149,000-$228,000. Enterprise IT Support Engineer R2026-2668 is desktop support.
   - Vantage (Ashburn): nothing new besides the role you already applied to.
   - Freddie Mac ("data"): Software Engineering Professional JR17779, McLean, $109,000-$163,000, 2-4 years, but strong Java and Spring Boot are required and your CV has neither. Added to the pipeline as MARGINAL.
   - Cisco (Herndon): Solutions Engineer, Splunk - Remote 2033412 needs 6+ years with a Master's. The federal roles are senior or leader titles.

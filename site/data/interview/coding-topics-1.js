@@ -303,7 +303,7 @@
           note: "The batch had two rows for id 1. Run on the raw batch, PostgreSQL 16 stopped with \"MERGE command cannot affect row a second time\" (tested). Its manual says the join must give at most one source row for each target row. [[pg-merge]] Snowflake returns an error in the same case by default, and suggests grouping the source. [[sf-merge]] DuckDB 2.0.1 raised no error and kept the older of the two rows (tested), although its manual says this MERGE should fail. [[duck-merge]] SQLite has no MERGE; `INSERT ... ON CONFLICT (id) DO UPDATE ... WHERE excluded.updated_at > dim.updated_at` gave the same 3 rows (tested)." },
         [
           "**Why it is cheap.** It touches only the keys in the batch. Dedup the batch, match on the key, and update only when the incoming row is newer.",
-          "**History instead of overwrite.** For a type 2 slowly changing dimension, close the current row and insert a new one; see Slowly changing dimensions, types 1, 2 and 3, in the BI guide."
+          "**History instead of overwrite.** For a type 2 slowly changing dimension, close the current row and insert a new one; see Keeping history when a value changes, in the BI guide."
         ]
       ],
       breaks: [
