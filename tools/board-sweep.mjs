@@ -23,7 +23,8 @@
 // file (a new computer) the first runs read every board once, --minutes at a time.
 //
 // It stops asking a system that refuses 3 requests (HTTP 403 or 429). Run it again the next day,
-// and never work around a refusal.
+// and never work around a refusal. When Workable refuses its feed, it says until when. No run asks
+// again before that, not even a trial.
 //
 // Usage, from the repository root:
 //   node tools/board-sweep.mjs                    read the due boards for at most 10 minutes
@@ -44,6 +45,7 @@ import { PAUSE, bambooPlace, fromAshby, fromLever, getJson, getPage, openReader,
 import { ROOT, addToPipeline, bestFirst, isoDay, load, openRecords, reason, report, screen } from './prescreen.mjs';
 
 const INDEX = join(ROOT, 'career-data', 'data', 'cache', 'job-boards.json');
+const WAITS = join(dirname(INDEX), 'job-boards-wait.json'); // { workable: the time until which it refuses }
 const GAP_MS = 200; // between two requests to one system
 const IN_FLIGHT = 8;
 const MAX_REFUSALS = 3;
@@ -161,6 +163,9 @@ function parseArgs(argv) {
   }
   return opts.minutes > 0 && opts.add >= 0 && opts.ats.every((a) => SYSTEMS[a]) ? opts : null;
 }
+// "... refused this request (HTTP 429); try again after 2026-12-25T04:49:19.036Z"
+export const waitUntil = (message) => /try again after (\d{4}-\d\d-\d\dT[\d:.]+Z)/.exec(message)?.[1] ?? null;
+export const mayAsk = (waits, ats, now = Date.now()) => !(Date.parse(waits[ats]) > now);
 const readIndex = (file) => { try { return JSON.parse(readFileSync(file, 'utf8')); } catch { return {}; } };
 
 async function main() {
@@ -196,11 +201,17 @@ async function main() {
   await Promise.all(opts.ats.map(async (ats) => {
     const source = directory.SOURCES[ats];
     if (SYSTEMS[ats].feed) {
+      const waits = readIndex(WAITS);
+      if (!mayAsk(waits, ats)) return log(`${ats}: not asked, because it refused and said to wait until ${waits[ats]}`);
       try {
         const jobs = await SYSTEMS[ats].feed(source.loadDataset, { today });
         found.push(...jobs.filter(looksRight));
         log(`${ats}: the feed has ${jobs.length.toLocaleString('en-US')} jobs of the last ${BUSY_DAYS} days with a fitting title`);
-      } catch (err) { log(`${ats}: the feed was not read (${err.message})`); }
+      } catch (err) {
+        log(`${ats}: the feed was not read (${err.message})`);
+        const again = waitUntil(err.message);
+        if (again) { mkdirSync(dirname(WAITS), { recursive: true }); writeFileSync(WAITS, JSON.stringify({ ...waits, [ats]: again })); }
+      }
       return;
     }
     const { list, status } = await directory.loadCompanyList(ats, source.dataset, source.parseDataset);

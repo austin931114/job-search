@@ -5,7 +5,7 @@
 import { LIMITS, checkJob, checkPlace, payHere, specialField, toolsIn, travelPercent, yearsNeeded } from '../tools/job-rules.mjs';
 import { fromAshby, fromBamboo, fromGreenhouse, fromLever, fromPage, fromPaylocity, fromWorkable, openReader, paylocityJobs, postingKey, textOf } from '../tools/read-posting.mjs';
 import { bestFirst, foldRepeats, markPipeline, openRecords, readPipeline, readTracker, reason, readLine } from '../tools/prescreen.mjs';
-import { dueBoards, looksRight, sweep, SYSTEMS } from '../tools/board-sweep.mjs';
+import { dueBoards, looksRight, mayAsk, sweep, SYSTEMS, waitUntil } from '../tools/board-sweep.mjs';
 
 let pass = 0, fail = 0;
 function check(name, ok, detail) {
@@ -61,6 +61,9 @@ same('the years of the employer do not count', required([15, 'We have over 15 ye
 same('one amount instead of a range', [pay('The wage for this position is $25.00 per hour.'), pay('Salary: $95,000'), pay('Your pay includes a bonus of $30,000'.padEnd(300, '.'))], [[52000, 52000], [95000, 95000], null]);
 check('"Remote Support Engineer" in Austin is not a remote job', checkPlace({ title: 'Remote Support Engineer', location: 'Austin, TX' }).ok === false);
 same('pay by the month', pay('Monthly rate: $1,600 - $2,000 (can be higher)'), [19200, 24000]);
+same('a refusal with a time is kept, and one without a time is not', [waitUntil('refused this request (HTTP 429); try again after 2026-12-25T04:49:19.036Z'), waitUntil('HTTP 429; try again later')], ['2026-12-25T04:49:19.036Z', null]);
+const waits = { workable: '2026-12-25T04:49:19.036Z' };
+same('a site that said when is not asked before that', [mayAsk(waits, 'workable', Date.parse('2026-12-24T12:00:00Z')), mayAsk(waits, 'workable', Date.parse('2026-12-25T05:00:00Z')), mayAsk({}, 'workable', 0)], [false, true, true]);
 const stepsFor = (text) => verdict('Data Analyst', { text }).steps;
 for (const [text, name, want] of [
   ['We are looking for a Senior Data Analyst to join us.', 'seniorText', true], ['We are seeking an Analyst or Senior Analyst.', 'seniorText', true],
