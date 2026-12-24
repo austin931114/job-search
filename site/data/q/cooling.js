@@ -148,7 +148,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "cooling"
     ],
     "roles": [
-      "dc-capacity"
+      "dc-capacity",
+      "dc-tech"
     ],
     "imp": {
       "dc-capacity": "less"
@@ -284,7 +285,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "cooling"
     ],
     "roles": [
-      "dc-capacity"
+      "dc-capacity",
+      "dc-tech"
     ],
     "imp": {
       "dc-capacity": "less"
@@ -356,7 +358,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "cooling"
     ],
     "roles": [
-      "dc-capacity"
+      "dc-capacity",
+      "dc-tech"
     ],
     "imp": {
       "dc-capacity": "less"
@@ -449,6 +452,114 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://www.energy.gov/sites/default/files/2024-07/best-practice-guide-data-center-design.pdf",
     "from": [
       "supply-gaps-2026-12-23:cl-15"
+    ]
+  },
+  {
+    "id": "cl-16",
+    "t": "cooling",
+    "topics": [
+      "cooling"
+    ],
+    "roles": [
+      "dc-tech",
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-tech": "less",
+      "dc-capacity": "less"
+    },
+    "q": "Outside it is 95 °F, with a wet bulb of 78 °F. How cold can a cooling tower make its water at best?",
+    "o": [
+      "A few degrees warmer than 78 °F",
+      "A few degrees colder than 78 °F",
+      "55 °F, when all fans run at full speed",
+      "95 °F, the temperature of the air"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Wet bulb is the lowest temperature that evaporation alone can reach. A real tower stays some degrees above it. That distance is called the approach.",
+    "w": [
+      "",
+      "The wet bulb is the limit of evaporation. No tower gets below it.",
+      "More air brings the water closer to the wet bulb, but not below it.",
+      "Evaporation cools the water below the temperature of the air."
+    ],
+    "s": "https://betterbuildingssolutioncenter.energy.gov/sites/default/files/resources_BP/Tipsheet%201%20-%20Replace%20Once%20Through%20Cooling.pdf",
+    "from": [
+      "dc-ops-2026-12-24:cl-16"
+    ]
+  },
+  {
+    "id": "cl-17",
+    "t": "cooling",
+    "topics": [
+      "cooling"
+    ],
+    "roles": [
+      "dc-tech",
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-tech": "more",
+      "dc-capacity": "less"
+    },
+    "q": "A water-cooled chiller stops on high pressure. What do you check first?",
+    "o": [
+      "The flow and the temperature of the condenser water",
+      "Whether refrigerant has leaked out",
+      "The flow of the chilled water",
+      "The set point in the data hall"
+    ],
+    "a": [
+      0
+    ],
+    "e": "High pressure means that the condenser can't give off its heat. So look at its water first: the pump, the valves and the cooling tower. Then at dirty tubes. Too much refrigerant, or air in the circuit, is rarer and mostly comes after service.",
+    "w": [
+      "",
+      "That is rarer. Too much refrigerant raises this pressure, and so does air in the circuit, which a leak lets in when the chiller runs in a vacuum.",
+      "Chilled water is on the cold side, at the evaporator. High pressure is on the hot side, at the condenser.",
+      "It changes how much the chiller has to cool. It is not the reason why the condenser can't give off its heat."
+    ],
+    "s": "https://www.achrnews.com/articles/142802-determining-the-cause-of-higher-than-normal-discharge-pressure",
+    "from": [
+      "dc-ops-2026-12-24:cl-17"
+    ]
+  },
+  {
+    "id": "cl-18",
+    "t": "cooling",
+    "topics": [
+      "cooling"
+    ],
+    "roles": [
+      "dc-tech",
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-tech": "less",
+      "dc-capacity": "less"
+    },
+    "q": "Why is some water drained from a cooling tower on purpose?",
+    "o": [
+      "To take out the minerals that evaporation leaves behind",
+      "To make the rest of the water colder",
+      "To lower the pressure in the chiller",
+      "To get rid of the heat from the data hall"
+    ],
+    "a": [
+      0
+    ],
+    "e": "When water evaporates, its minerals stay behind and get stronger. Too strong, they form scale and cause corrosion. So a part is drained, called blowdown, and fresh water comes in, called make-up.",
+    "w": [
+      "",
+      "Evaporation cools the water. Draining does not.",
+      "The pressure in the chiller is that of the refrigerant, which never mixes with this water.",
+      "Almost all of the heat leaves with the water that evaporates."
+    ],
+    "s": "https://www.energy.gov/cmei/femp/best-management-practice-10-cooling-tower-management",
+    "from": [
+      "dc-ops-2026-12-24:cl-18"
     ]
   }
 ]);

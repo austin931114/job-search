@@ -35,7 +35,7 @@ const KINDS = ['recruiter', 'test', 'tech', 'final'];
 const CARDS = ['chainguard-technical-support-engineer', 'kin-insurance-revenue-operations-analyst-ai-agents'];
 const box = {}, W = page('brief.html', box, CARDS), B = W.BriefPage, SP = W.StudyPlan, A = W.Ask, M = W.StudyMap;
 const families = [].concat(...W.PATHS.groups.map((g) => g.jobs));
-check('23 job families', families.length === 23, families.length);
+check('24 job families', families.length === 24, families.length);
 
 const plans = [];
 families.forEach((job) => KINDS.forEach((kind) => plans.push({ job, kind, time: '1d', role: M.job(job).role })));

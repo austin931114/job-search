@@ -858,5 +858,158 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
         "test": "Correct the myths: Tier III is not fault tolerant, Tier 3.5 does not exist, and Tiers carry no uptime percentage."
       }
     ]
+  },
+  {
+    "id": "rectifier",
+    "term": "Rectifier",
+    "full": "",
+    "topic": "power",
+    "match": [
+      "rectifier",
+      "rectifiers"
+    ],
+    "short": "The part of a UPS that turns AC from the utility into DC.",
+    "more": "The DC feeds the inverter and charges the batteries. When the utility fails, the batteries take over its job.",
+    "ex": "In a double-conversion UPS the power always goes through the rectifier first, and then through the inverter.",
+    "vs": "An inverter does the opposite: it makes AC from DC.",
+    "test": "AC is alternating current, as from the utility. DC is direct current, as from a battery.",
+    "see": [
+      "ups",
+      "inverter",
+      "static-bypass"
+    ],
+    "topics": [
+      "power",
+      "datacenter"
+    ],
+    "roles": [
+      "dc-tech",
+      "dc-capacity"
+    ],
+    "from": [
+      "dc-ops-2026-12-24:rectifier"
+    ]
+  },
+  {
+    "id": "inverter",
+    "term": "Inverter",
+    "full": "",
+    "topic": "power",
+    "match": [
+      "inverter",
+      "inverters"
+    ],
+    "short": "The part of a UPS that makes clean AC for the servers from DC.",
+    "more": "In a double-conversion UPS it runs all the time, so the servers see no break when the utility fails. When it fails or is overloaded, the static switch moves the load to bypass.",
+    "ex": "The panel of the UPS says \"load on inverter\": this is the normal state.",
+    "vs": "A rectifier turns AC into DC.",
+    "test": "Its DC comes from the rectifier, or from the batteries when the utility is gone.",
+    "see": [
+      "ups",
+      "rectifier",
+      "static-bypass"
+    ],
+    "topics": [
+      "power",
+      "datacenter"
+    ],
+    "roles": [
+      "dc-tech",
+      "dc-capacity"
+    ],
+    "from": [
+      "dc-ops-2026-12-24:inverter"
+    ]
+  },
+  {
+    "id": "static-bypass",
+    "term": "Static bypass",
+    "full": "",
+    "topic": "power",
+    "match": [
+      "static bypass",
+      "on bypass"
+    ],
+    "short": "A path through a UPS that feeds the load straight from the utility when the inverter can't.",
+    "more": "An electronic switch moves the load there when the inverter fails or is overloaded. Then no battery stands behind the load.",
+    "ex": "After an overload the panel says \"load on bypass\". The next utility failure would take this side down.",
+    "vs": "A maintenance bypass goes around the whole UPS. People switch to it by a written procedure, so that the UPS can be serviced.",
+    "test": "In eco mode a UPS runs on bypass on purpose, to save energy, and the inverter stays ready to take over.",
+    "see": [
+      "ups",
+      "inverter",
+      "sts"
+    ],
+    "topics": [
+      "power",
+      "datacenter"
+    ],
+    "roles": [
+      "dc-tech",
+      "dc-capacity"
+    ],
+    "from": [
+      "dc-ops-2026-12-24:static-bypass"
+    ]
+  },
+  {
+    "id": "wet-stacking",
+    "term": "Wet stacking",
+    "full": "",
+    "topic": "power",
+    "match": [
+      "wet stacking",
+      "wet-stacking"
+    ],
+    "short": "Unburned fuel and carbon in the exhaust of a diesel generator that runs with too little load.",
+    "more": "The engine stays too cool to burn all of its fuel. Enough load during the monthly test prevents it, and some hours of load clean the exhaust.",
+    "ex": "A generator is tested every month without load. After a year it blows black smoke.",
+    "vs": "It is not a lack of fuel: the fuel is there, but it does not burn.",
+    "test": "A start without load shows only that the engine turns, not that it can carry the site.",
+    "see": [
+      "generator",
+      "load-bank"
+    ],
+    "topics": [
+      "power",
+      "datacenter"
+    ],
+    "roles": [
+      "dc-tech",
+      "dc-capacity"
+    ],
+    "from": [
+      "dc-ops-2026-12-24:wet-stacking"
+    ]
+  },
+  {
+    "id": "load-bank",
+    "term": "Load bank",
+    "full": "",
+    "topic": "power",
+    "match": [
+      "load bank",
+      "load banks"
+    ],
+    "short": "A machine that draws power on purpose, to test a generator or a UPS under load.",
+    "more": "It turns the power into heat. With it, a generator reaches the load of its test also when the site uses little power.",
+    "ex": "A test needs 30% of 2,000 kW, which is 600 kW. The hall uses 200 kW, so the load bank adds 400 kW.",
+    "vs": "It is no server load: nothing useful runs on it.",
+    "test": "It gives off a lot of heat, so it stands outside or where the cooling can carry that heat away.",
+    "see": [
+      "generator",
+      "wet-stacking"
+    ],
+    "topics": [
+      "power",
+      "datacenter"
+    ],
+    "roles": [
+      "dc-tech",
+      "dc-capacity"
+    ],
+    "from": [
+      "dc-ops-2026-12-24:load-bank"
+    ]
   }
 ]);

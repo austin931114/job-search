@@ -2,6 +2,8 @@
 
 Reviewed: commit `32adeb03` (2026-12-24, 16:36). Nothing on the site was changed. Reviewed is the plan as My plan shows it with the standard settings. Numbers in this report were counted by a script or seen in a browser. The scores follow from them by rules that I chose (part 5). Parts 2 and 3 are my opinion, built on these numbers. The reader I had in mind comes from another field and has little time.
 
+**Since then (2026-12-24):** the technician plan has a new order, from 39 interview reports, and data center operations has a plan of its own. [Note 74](74-data-center-operations-plan.md) says how, and tests the new order with the reports of Appendix A. All numbers for the technician below are from before that. The 33 reports of Appendix A are not in the question bank yet, so change 1 is still open for them.
+
 ## 1. Verdict
 
 | Plan | Coverage | Order | Time | Practice | Combination | Clarity | Average | Verdict |

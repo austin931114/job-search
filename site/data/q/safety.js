@@ -477,5 +477,113 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "from": [
       "dc-it-2026-12-23:sf-14"
     ]
+  },
+  {
+    "id": "sf-15",
+    "t": "safety",
+    "topics": [
+      "safety"
+    ],
+    "roles": [
+      "dc-tech",
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-tech": "more",
+      "dc-capacity": "less"
+    },
+    "q": "The fire panel shows a supervisory signal. What does it mean?",
+    "o": [
+      "Something needs a check, most often a fire system that is not ready, such as a closed sprinkler valve",
+      "There is a fire, and everybody has to leave at once",
+      "A part of the alarm system has a fault, such as a broken wire",
+      "The panel tests itself, so nobody has to do anything"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Something that the panel watches is not as it should be. Most often a fire system is not ready, so it may not work in a fire. Read which device it is, tell your lead, and have the place checked.",
+    "w": [
+      "",
+      "That is what an alarm says. But have the place checked: a smoke detector in an air duct often gives a supervisory signal too.",
+      "That is a trouble signal.",
+      "A supervisory signal always has a cause, and somebody has to find it."
+    ],
+    "s": "https://www.villageofpennyan.gov/uploads/1/2/3/8/123892065/nfpa-fire-alarm-basics-fact-sheet.pdf",
+    "from": [
+      "dc-ops-2026-12-24:sf-15"
+    ]
+  },
+  {
+    "id": "sf-16",
+    "t": "safety",
+    "topics": [
+      "safety"
+    ],
+    "roles": [
+      "dc-tech",
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-tech": "less",
+      "dc-capacity": "less"
+    },
+    "q": "A data hall has pre-action sprinklers with a double interlock. A ladder breaks a sprinkler head, and no detector has tripped. What happens?",
+    "o": [
+      "No water enters the pipe, and the panel shows a signal",
+      "Water comes out of the broken head at once",
+      "Water comes out of all heads in the hall",
+      "Gas floods the room instead"
+    ],
+    "a": [
+      0
+    ],
+    "e": "With a double interlock, water enters the pipe only when a detector has tripped and a head has opened. Here the pipe only loses its air, and the panel reports that.",
+    "w": [
+      "",
+      "That happens in a wet pipe system, where the pipes are always full.",
+      "Each head opens alone, by heat. Only an open head lets water out.",
+      "A gas system has its own detectors. A broken sprinkler head does not start it."
+    ],
+    "s": "https://www.vikinggroupinc.com/sites/default/files/documents/Preaction%20System%20Manual.pdf",
+    "from": [
+      "dc-ops-2026-12-24:sf-16"
+    ]
+  },
+  {
+    "id": "sf-17",
+    "t": "safety",
+    "topics": [
+      "safety"
+    ],
+    "roles": [
+      "dc-tech",
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-tech": "more",
+      "dc-capacity": "less"
+    },
+    "q": "You replace a drive, and the alarm for a gas release sounds in the hall. What do you do?",
+    "o": [
+      "Leave at once, and take the others with you",
+      "Finish the drive first, because the gas does not harm equipment",
+      "Look for the fire first, and leave when you see flames",
+      "Wait at your rack until somebody gives an order"
+    ],
+    "a": [
+      0
+    ],
+    "e": "The alarm sounds before the gas comes, so that people can get out. Go back in only when the person in charge says that it is safe.",
+    "w": [
+      "",
+      "The alarm is for people. It gives them time to get out before the gas comes.",
+      "You don't know how much time is left before the release. Leave first.",
+      "The alarm is the order to leave."
+    ],
+    "s": "https://www.ecfr.gov/current/title-29/section-1910.160",
+    "from": [
+      "dc-ops-2026-12-24:sf-17"
+    ]
   }
 ]);

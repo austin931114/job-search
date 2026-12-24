@@ -275,5 +275,124 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
         "test": "Nebius names RMA in its logistics posting."
       }
     ]
+  },
+  {
+    "id": "thermal-runaway",
+    "term": "Thermal runaway",
+    "full": "",
+    "topic": "safety",
+    "match": [
+      "thermal runaway"
+    ],
+    "short": "A battery cell that heats itself up faster than it can give off the heat.",
+    "more": "A lithium-ion cell then gives off gas and smoke, can catch fire, and can set off the next cell. Sealed lead-acid batteries can heat themselves up this way too.",
+    "ex": "A battery cabinet of a UPS smells strange and smokes. You leave, warn others and start the emergency procedure.",
+    "vs": "In a warm battery the heat still leaves the cell. In thermal runaway the cell makes heat faster than it can lose it.",
+    "test": "In a lithium-ion cell, a fault inside, a short circuit, overcharging or heat from outside can start it.",
+    "see": [
+      "ups",
+      "clean-agent"
+    ],
+    "topics": [
+      "safety",
+      "datacenter"
+    ],
+    "roles": [
+      "dc-tech",
+      "dc-capacity"
+    ],
+    "from": [
+      "dc-ops-2026-12-24:thermal-runaway"
+    ]
+  },
+  {
+    "id": "pre-action",
+    "term": "Pre-action sprinkler",
+    "full": "",
+    "topic": "safety",
+    "match": [
+      "pre-action",
+      "preaction"
+    ],
+    "short": "A sprinkler system whose pipes stay dry until a detector senses a fire.",
+    "more": "With a single interlock, the detector alone lets water into the pipe. With a double interlock, a sprinkler head has to open too.",
+    "ex": "Somebody breaks a head during work in a data hall. No water comes, and the panel shows a supervisory signal.",
+    "vs": "In a wet pipe system the water stands in the pipes all the time.",
+    "test": "It protects servers from water by mistake, and still puts water on a real fire.",
+    "see": [
+      "supervisory-signal",
+      "clean-agent"
+    ],
+    "topics": [
+      "safety",
+      "datacenter"
+    ],
+    "roles": [
+      "dc-tech",
+      "dc-capacity"
+    ],
+    "from": [
+      "dc-ops-2026-12-24:pre-action"
+    ]
+  },
+  {
+    "id": "clean-agent",
+    "term": "Clean agent",
+    "full": "",
+    "topic": "safety",
+    "match": [
+      "clean agent",
+      "clean agents"
+    ],
+    "short": "A gas that puts out a fire without water and leaves nothing on the equipment.",
+    "more": "The room has to be tight, so that the gas stays in. An alarm sounds before the release, so that people can leave.",
+    "ex": "Two detectors on separate circuits agree, the alarm sounds, and then the gas floods the room.",
+    "vs": "A pre-action sprinkler works with water, and the room does not have to be tight.",
+    "test": "When the release alarm sounds, everybody leaves.",
+    "see": [
+      "pre-action",
+      "supervisory-signal"
+    ],
+    "topics": [
+      "safety",
+      "datacenter"
+    ],
+    "roles": [
+      "dc-tech",
+      "dc-capacity"
+    ],
+    "from": [
+      "dc-ops-2026-12-24:clean-agent"
+    ]
+  },
+  {
+    "id": "supervisory-signal",
+    "term": "Supervisory signal",
+    "full": "",
+    "topic": "safety",
+    "match": [
+      "supervisory signal",
+      "supervisory alarm"
+    ],
+    "short": "A signal of the fire panel that something needs a check, mostly a fire system that is not ready, such as a closed sprinkler valve.",
+    "more": "It is one of three signals. Alarm means danger now, and trouble means a fault in the alarm system itself.",
+    "ex": "Somebody closes a valve for work. The panel shows supervisory until it is open again.",
+    "vs": "It is not a false alarm: with the valve closed, no water would come in a fire.",
+    "test": "A smoke detector in an air duct often gives this signal too. So read which device it is, tell the lead, and have the place checked.",
+    "see": [
+      "pre-action",
+      "clean-agent"
+    ],
+    "topics": [
+      "safety",
+      "datacenter"
+    ],
+    "roles": [
+      "dc-tech",
+      "dc-capacity"
+    ],
+    "from": [
+      "dc-ops-2026-12-24:supervisory-signal"
+    ]
   }
 ]);

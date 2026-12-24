@@ -109,7 +109,7 @@ const SKILLS = [
   ['ServiceNow', /ServiceNow/i, 'it-desk'],
   ['IT hardware and end-user support', /desktops?|laptops?|printers?|end[- ]user|hardware (support|troubleshooting)|imaging|peripherals/i, 'it-desk hw'],
   ['Server hardware and data center operations', /data cent(er|re)|\bservers?\b|\bracks?\b|cabling|\bRAID\b|IPMI|\bBMC\b|bare[- ]metal/i, 'dc-power hw'],
-  ['Power and cooling (electrical, mechanical)', /\bUPS systems?|backup generators?|switchgear|cooling|\bHVAC\b|electrical (systems|infrastructure|engineering|equipment)|mechanical (systems|engineering|equipment)|chillers?|\bMEP\b|power (distribution|systems|infrastructure)/i, 'dc-power'],
+  ['Power and cooling (electrical, mechanical)', /\bUPS systems?|backup generators?|switchgear|cooling|\bHVAC\b|electrical (systems|infrastructure|engineering|equipment)|mechanical (systems|engineering|equipment)|chillers?|\bMEP\b|power (distribution|systems|infrastructure)/i, 'dc-power dc-plant'],
   // ------------------------------------------------ web and integration
   ['REST APIs', /\bREST(ful)?\b|\bAPIs?\b/, 'api'],
   ['Webhooks', /webhooks?/i, 'api'],

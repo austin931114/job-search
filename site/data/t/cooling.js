@@ -129,7 +129,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "more": "Typical supply is somewhere from 7 °C to 18 °C depending on the design; warmer water allows more economizer hours.",
     "ex": "Water leaves the plant at 15 °C and returns at 25 °C.",
     "vs": "Facility water for liquid cooling is often much warmer, as in ASHRAE classes W32 and W40.",
-    "test": "Explain the loop: CRAH coil, pumps, chiller, cooling tower.",
+    "test": "The loop goes from the coil of the air handler through the pumps to the chiller, and back. The heat leaves over the condenser, often through a cooling tower.",
     "see": [
       "chiller",
       "crah",
@@ -157,7 +157,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "more": "It uses water, which is why water usage effectiveness (WUE) matters at sites with towers.",
     "ex": "Condenser water at 30 °C is cooled to 24 °C in the tower and goes back to the chiller.",
     "vs": "A dry cooler rejects heat without evaporation and uses little water.",
-    "test": "Link it to water use when sustainability comes up.",
+    "test": "The wet bulb of the outside air is the limit: the tower can't make its water colder than that.",
     "see": [
       "chiller",
       "wue"
@@ -548,6 +548,97 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     },
     "from": [
       "datacenter-ops-prep:cue"
+    ]
+  },
+  {
+    "id": "refrigeration-cycle",
+    "term": "Refrigeration cycle",
+    "full": "",
+    "topic": "cooling",
+    "match": [
+      "refrigeration cycle"
+    ],
+    "short": "Four steps that carry heat from a cold place to a warm one: compressor, condenser, expansion valve, evaporator.",
+    "more": "The refrigerant takes up heat when it boils in the evaporator, and gives it off when it turns into a liquid in the condenser. The energy goes in at the compressor.",
+    "ex": "A chiller runs this cycle to make cold water, and a CRAC runs it inside its own box.",
+    "vs": "Evaporative cooling needs no refrigerant and no compressor: water evaporates and takes the heat with it.",
+    "test": "Heat goes in at the evaporator and out at the condenser.",
+    "see": [
+      "chiller",
+      "crac",
+      "wet-bulb"
+    ],
+    "topics": [
+      "cooling",
+      "datacenter"
+    ],
+    "roles": [
+      "dc-tech",
+      "dc-capacity"
+    ],
+    "from": [
+      "dc-ops-2026-12-24:refrigeration-cycle"
+    ]
+  },
+  {
+    "id": "wet-bulb",
+    "term": "Wet bulb temperature",
+    "full": "",
+    "topic": "cooling",
+    "match": [
+      "wet bulb",
+      "wet-bulb",
+      "wet bulb temperature"
+    ],
+    "short": "The lowest temperature that evaporation alone can reach in the air of that moment.",
+    "more": "A thermometer with a wet cloth around it shows it. The drier the air, the further it is below the dry bulb.",
+    "ex": "At 90 °F and 50% humidity the wet bulb is about 75 °F, so a cooling tower can't make its water colder than that.",
+    "vs": "Dry bulb is what a normal thermometer shows.",
+    "test": "At 100% humidity the two are the same, and evaporation cools nothing.",
+    "see": [
+      "cooling-tower",
+      "economizer",
+      "refrigeration-cycle"
+    ],
+    "topics": [
+      "cooling",
+      "datacenter"
+    ],
+    "roles": [
+      "dc-tech",
+      "dc-capacity"
+    ],
+    "from": [
+      "dc-ops-2026-12-24:wet-bulb"
+    ]
+  },
+  {
+    "id": "blowdown",
+    "term": "Blowdown",
+    "full": "",
+    "topic": "cooling",
+    "match": [
+      "blowdown"
+    ],
+    "short": "Water that a cooling tower drains on purpose, because its minerals have become too strong.",
+    "more": "When water evaporates, the minerals stay behind. Too strong, they form scale on the tubes and cause corrosion. Fresh water, called make-up, takes the place of what is drained.",
+    "ex": "A controller measures the conductivity of the water, and opens the drain when it is above the set point.",
+    "vs": "Evaporation takes the heat away. Blowdown only keeps the water clean.",
+    "test": "Fewer blowdowns save water, but only as far as the water treatment allows.",
+    "see": [
+      "cooling-tower",
+      "wue"
+    ],
+    "topics": [
+      "cooling",
+      "datacenter"
+    ],
+    "roles": [
+      "dc-tech",
+      "dc-capacity"
+    ],
+    "from": [
+      "dc-ops-2026-12-24:blowdown"
     ]
   }
 ]);

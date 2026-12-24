@@ -260,6 +260,7 @@ const refs = [...new Set(named.map(A.moved))], jobs = W.StudyMap.jobs().map((j) 
     const by = W.ASKED.by, first = (t) => (A.employer(t)[0] || {}).job, wrong = Object.keys(by).filter((n) => !/[A-Za-z]/.test(n) || !A.employer(n).some((x) => x.name === n) || Object.keys(by[n]).some((j) => !W.PATHS.jobs.some((y) => y.id === j) || !(by[n][j] > 0)));
     same('Amazon, by its first letters, by its name and by more than that: the job with most reports first', [first('ama'), first('amazon'), first('Amazon Web Services'), A.employer('amazon').length], ['aws-support', 'aws-support', 'aws-support', 4]);
     same('the name of an employer with a job title finds this job', [first('amazon data engineer'), first('capital one analyst'), first('google product')], ['data-eng', 'data-analyst', 'support']);
+    same('... with its words next to each other, before a title that only has them somewhere', [first('amazon chief engineer'), first('amazon data center technician'), first('amazon critical facilities')], ['dc-ops', 'dc-tech', 'dc-ops']);
     same('two letters only as a whole name, a word of a job title never as the start of a name, and nothing for other words', [A.employer('am'), first('ey'), A.employer('support'), A.employer('data'), A.employer('qwxzy'), A.employer('')], [[], 'ai-eng', [], [], [], []]);
     check('every employer has a name, and jobs that exist', Object.keys(by).length > 200 && !wrong.length, some(wrong));
   }

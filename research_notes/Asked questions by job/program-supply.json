@@ -3513,10 +3513,10 @@
    "kind": "tech",
    "words": "Why do data centers need redundancy?",
    "src": [
-    "Glassdoor, data center role",
+    "Glassdoor, data center role, 2024",
     "https://www.glassdoor.co.uk/Interview/Microsoft-Interview-E1651-RVW94173123.htm"
    ],
-   "year": 0
+   "year": 2024
   },
   {
    "id": "CTL-C80",
@@ -3634,7 +3634,7 @@
    "id": "CTL-C88",
    "ref": "dcc-power",
    "jobs": [
-    "dc-tech"
+    "dc-ops"
    ],
    "kind": "tech",
    "words": "Answer three interviewers on cooling and electrical systems.",
@@ -3676,7 +3676,6 @@
    "id": "CTL-C91",
    "ref": "pm-dcbuild",
    "jobs": [
-    "dc-tech",
     "pm"
    ],
    "kind": "tech",
@@ -3689,9 +3688,9 @@
   },
   {
    "id": "CTL-C92",
-   "ref": "dcc-cooling",
+   "ref": "dco-chill",
    "jobs": [
-    "dc-tech"
+    "dc-ops"
    ],
    "kind": "tech",
    "words": "How does the refrigeration cycle work, and how do you stay safe around electricity?",
@@ -3759,9 +3758,9 @@
   },
   {
    "id": "CTL-C97",
-   "ref": "dcc-cooling",
+   "ref": "dco-chill",
    "jobs": [
-    "dc-tech",
+    "dc-ops",
     "dc-capacity"
    ],
    "kind": "tech",
@@ -9174,9 +9173,7 @@
   "dcc-cooling": {
    "ask": "What is PUE, and what is a good number?",
    "also": [
-    "Which numbers show energy efficiency in a data center?",
-    "Explain the refrigeration cycle.",
-    "What are the benefits of different cooling designs?"
+    "Which numbers show energy efficiency in a data center?"
    ]
   },
   "gdb-legacy": {

@@ -50,7 +50,7 @@ window.PATHS = {
   },
 
   groups: [
-    { name: 'Support and operations', jobs: ['aws-support', 'it-gov', 'support', 'devops', 'dc-tech'] },
+    { name: 'Support and operations', jobs: ['aws-support', 'it-gov', 'support', 'devops', 'dc-tech', 'dc-ops'] },
     { name: 'Customers and solutions', jobs: ['solutions', 'fde', 'implementation', 'gtm'] },
     { name: 'Data, AI and software', jobs: ['analytics-eng', 'data-analyst', 'data-eng', 'data-sci', 'ai-eng', 'swe'] },
     { name: 'Business and projects', jobs: ['bizops', 'controls', 'pm', 'procure', 'logistics', 'ie', 'dc-capacity'] },
@@ -253,17 +253,33 @@ window.PATHS = {
       match: 'data ?cent(er|re) (technician|operations tech)|break.?fix|hardware technician|server technician|field (service )?technician',
       also: ['Server Break-Fix Technician', 'Data Center Operations Technician'],
       about: 'You replace server parts, find hardware faults, and lay cables, safely and by the procedure.',
-      sure: 'Counted in candidate reports read as search summaries (Amazon, Microsoft, Google, Equinix) and in Amazon postings in Virginia. No employer publishes its questions. (Research notes 15 and 35)',
+      sure: 'Counted in 39 candidate reports, nearly all read only as search summaries (Amazon, Microsoft, Google, Digital Realty, Equinix and others), and in 22 postings of 8 employers. No employer publishes its questions. (Research notes 15, 35, 66 and 74)',
       rounds: [
-        { id: 'recruiter', kind: 'recruiter', more: ['recruiter', 'why', 'rounds-dc'], ask: ['Is there a practical test with real hardware?', 'Which shifts does the team work, and how often at night or on weekends?', 'Which rounds come next, and how long is each one?'] },
-        { id: 'tech', name: 'Interview: hardware and how you work', short: 'Technical', time: '45 to 60 minutes', what: 'Candidate reports describe a troubleshooting scenario most often (8 to 10 of them), then behavioral questions, Linux and server parts. Amazon runs a first round of about an hour and then 3 or 4 interviews of 45 to 60 minutes, each on one area.',
+        { id: 'recruiter', kind: 'recruiter', more: ['recruiter', 'why', 'rounds-dc'], ask: ['Is this job about the servers, or about power and cooling? Some employers use the title for both.', 'Is there a practical test with real hardware?', 'Which shifts does the team work, and how often at night or on weekends?', 'Which rounds come next, and how long is each one?'] },
+        { id: 'tech', name: 'Interview: hardware and how you work', short: 'Technical', time: '45 to 60 minutes', what: 'Reports ask most often how you find the fault in a server that is down (13 of 37). Then come a fiber link that is down, server parts, Linux commands, RAID, and how you work with others. Amazon runs a first round of about an hour and then 3 or 4 interviews of 45 to 60 minutes, each on one area.',
           more: [
             'hw',
-            ['boot', 'Linux came up in 5 to 8 reports.'],
-            'hw-safety',
+            ['hw-safety', '11 of 37 reports ask about fiber: a link that is down, the types, and cleaning.'],
             ['stories', 'Have one about safety, and one about following a procedure.'],
             'people-lead'
-          ], less: ['dc-power', 'os', 'net-tools', 'ip', 'reply', 'ind-dc', ['gpu', 'Vultr FDE\'s card sends its prep to this sheet, and its posting names GPU faults: Xids, ECC errors and link flaps.']] },
+          ], less: ['dc-power', 'ip', 'tcp', 'dns', 'disk', 'dc-plant', ['boot', 'Reports ask more about the Linux commands that show a fault. They are under Server hardware.'], 'os', 'net-tools', 'reply', 'ind-dc', ['gpu', 'Vultr FDE\'s card sends its prep to this sheet, and its posting names GPU faults: Xids, ECC errors and link flaps.']] },
+        { id: 'final', kind: 'final', less: ['hw-safety'] }
+      ] },
+
+    { id: 'dc-ops', name: 'Data center operations (power and cooling)', short: 'Data center operations', role: 'dc-tech',
+      match: 'critical (facilit|environment|operations|systems? (technician|engineer|operator))|(facilit(y|ies)|engineering (and |& )?operations) (technician|engineer|manager|supervisor|operator|specialist|lead)|data ?cent(er|re) operations (engineer|manager|supervisor|lead)|(manager|supervisor),? (of )?(engineering operations|facilities)|chief engineer|\\bsite engineer|^(senior |sr\\.? )?lead engineer$|operating engineer|^(?!.*project controls).*controls (technician|engineer)|(generator|chiller|hvac|\\bups) (service )?(technician|engineer|mechanic)|data ?cent(er|re) operator',
+      also: ['Critical Facilities Technician', 'Engineering Operations Technician', 'Critical Environment Technician', 'Data Center Chief Engineer'],
+      about: 'You run the power, the cooling and the fire systems of a data center, by written procedures and often in shifts.',
+      sure: 'Counted in 32 candidate reports, read only as search summaries (Amazon, Microsoft, Meta, QTS, T5, Keppel and others), and in 59 postings, most of them in Virginia. No employer publishes its questions. (Research notes 66 and 74)',
+      rounds: [
+        { id: 'recruiter', kind: 'recruiter', more: ['recruiter', 'why', 'rounds-dc'], ask: ['Which systems does the team maintain itself, and what do contractors do?', 'Which shifts does the team work, and how often at night or on weekends?', 'Which rounds come next, and who is in them?'] },
+        { id: 'tech', name: 'Interview: power, cooling and safety', short: 'Technical', time: 'about an hour each', what: 'Reports ask most often about cooling: the refrigeration cycle and the chilled water plant (16 of 30). Then come the UPS, the way of the power to the rack, the generator, and safety. They also give cases: an outage, a hot spot, a transfer switch that does not switch. One report from Meta names four rounds of an hour, one of them on mechanical and one on electrical systems. One from Microsoft names three.',
+          more: [
+            ['dc-plant', '16 of 30 reports ask about cooling, 9 about the UPS and 6 about the generator. 41 of 59 postings name preventive maintenance.'],
+            ['dc-power', '8 of 30 reports ask for the way of the power, from the utility to the rack.'],
+            ['hw-safety', 'Reports ask about lockout/tagout, live work and a contractor without protection. 35 of 59 postings name fire systems.'],
+            ['stories', 'Have one about an outage or a fault that you found, and one about work that you stopped because it was not safe.']
+          ], less: ['people-lead', ['dc-data', '45 of 59 postings name a system that watches the building: BMS, EPMS, SCADA or DCIM.'], ['reply', 'For the handover at the end of a shift.'], 'vendors', ['dc-build', 'If the job takes over a new hall: the five levels of commissioning.'], 'ind-dc'] },
         { id: 'final', kind: 'final', less: ['hw-safety'] }
       ] },
 

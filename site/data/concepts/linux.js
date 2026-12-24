@@ -246,7 +246,7 @@ window.CONCEPTS.add('linux', {
     kernel: { what: '1', how: 'short:2 more:2-3', ex: '1', vs: '-' },
     thread: { how: '1 +2', ex: '1', vs: '1', not: 'a process' },
     'user-mode': { how: '1 +2', ex: '1', vs: '1-2', not: 'being root', also: 'kernel-thread' },
-    'ln-four-resources': { name: 'First look at CPU, memory and disk', what: 'sup-osbasics.next:6/1', how: 'sup-osbasics.next:6/2-3', ex: 'sup-osbasics.next:6/5', vs: '-', texts: 'sup-osbasics dct-cli' },
+    'ln-four-resources': { name: 'First look at CPU, memory and disk', what: 'sup-osbasics.next:6/1', how: 'sup-osbasics.next:6/2-3', ex: 'sup-osbasics.next:6/5', vs: '-', texts: 'sup-osbasics' },
     'process-scheduler': { how: '1 +more:3', ex: '1', vs: '1-2', not: 'the Kubernetes scheduler' },
     'ln-virtual-machine': { name: 'Virtual machines and hypervisors', what: 'psk-virt.points:1', how: 'psk-virt.short:1', ex: 'psk-virt.points:4', vs: 'psk-virt.points:3', not: 'a container', texts: 'psk-virt', also: 'hypervisor' },
     'ln-cache-folders': { name: 'Cached files', what: 'linux#cachefiles.what:1-2', how: 'linux#cachefiles.what:3', ex: 'linux#cachefiles.points:2', vs: 'linux#cachefiles.breaks:1/2-3', not: 'cookies', texts: 'linux#cachefiles' },

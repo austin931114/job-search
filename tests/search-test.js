@@ -48,7 +48,7 @@ const FIRST = [
   ['dns', 'dns'], ['s3', 'web#aws-storage'], ['502', 'network#5xx lb network#http'], ['slow website', 'web#web-perf'], ['kubernetes', 'k8s'], ['pod crash', 'devops#crash'], ['sql join', 'db#joins dai-sql'], ['window function', 'db#window'], ['deadlock', 'db#deadlock coding#deadlock'],
   ['rag', 'rag'], ['embedding', 'aieng#b-embed'], ['hallucination', 'aieng#e-halluc'], ['prompt injection', 'aieng#a-secure'], ['agent', 'agents'], ['fine tuning', 'aieng#b-choose aieng#b-tune'], ['lru cache', 'coding#lru'], ['rate limiter', 'design#ratelimits'],
   ['big o', 'web#code-cs'], ['python gil', 'coding#threads'], ['tell me about yourself', 'hire#intro'], ['weakness', 'support#g-fail'], ['conflict', 'hire#conflict'], ['angry customer', 'angry support#u-angry'], ['amazon', 'lp'], ['cisco', 'open'],
-  ['ssl', 'tls'], ['linux', 'boot'], ['vector database', 'aieng#r-index'], ['ups', 'dc-power'], ['pagination', 'coding#api api'], ['two sum', 'coding#hashmap'], ['gantt chart', 'plan'], ['claude', 'ai-tools']
+  ['ssl', 'tls'], ['linux', 'boot'], ['vector database', 'aieng#r-index'], ['ups', 'dc-plant'], ['pagination', 'coding#api api'], ['two sum', 'coding#hashmap'], ['gantt chart', 'plan'], ['claude', 'ai-tools']
 ];
 // Two ways to say the same thing find the same thing first.
 const SAME = [['k8s', 'kubernetes'], ['lb', 'load balancer'], ['tf', 'terraform'], ['pg', 'postgres'], ['502', 'bad gateway'], ['sql join', 'sql joins'], ['data center', 'data centers'], ['cicd', 'ci/cd'], ['Terraform', 'teraform'], ['dns record', 'record dns'], ['datacenter', 'data center'], ['front end', 'frontend'], ['dynamo db', 'dynamodb']];

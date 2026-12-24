@@ -453,6 +453,7 @@ window.DATA_FILES = {
     "data/guide/data-ai.js",
     "data/guide/dc-capacity.js",
     "data/guide/dc-tech.js",
+    "data/guide/dc-ops.js",
     "data/guide/support-deploy.js",
     "data/guide/support-interviews.js",
     "data/guide/solutions-rounds.js",

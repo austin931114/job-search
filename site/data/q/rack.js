@@ -466,7 +466,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "MPO connectors hold 12 or 24 fibers in one connector. Parallel optics for 40G and 100G send and receive on several fibers at once, and trunk cables between patch panels use MPO too. Polarity matters: each transmit fiber has to reach a receive fiber at the other end. Inspect and clean MPO end faces like any other fiber.",
+    "e": "MPO connectors hold 12, 16 or 24 fibers. Parallel optics from 40G to 400G send and receive on several fibers at once, and trunk cables between patch panels use MPO too. Polarity matters: each transmit fiber has to reach a receive fiber at the other end. Inspect and clean MPO end faces like any other fiber.",
     "w": [
       "",
       "SC is a single-fiber push-pull connector, larger than LC.",

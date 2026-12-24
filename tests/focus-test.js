@@ -62,7 +62,7 @@ const checking = new Promise((done) => {
     n++;
     if (JSON.stringify(sets(A.plan({ choices: { job, kind }, time }))) !== JSON.stringify(sets(A.plan({ job, kind, time })))) bad.push([job, kind, time].join(' '));
   })));
-  check('without a focus, each of the ' + n + ' plans is the standard plan of its job, round and time', n === 460 && !bad.length, some(bad));
+  check('without a focus, each of the ' + n + ' plans is the standard plan of its job, round and time', n === 480 && !bad.length, some(bad));
 }
 // The same against the engine as it was before plans had parts: the scripts of the commit BEFORE, with the data of today. When the order
 // or the time of the standard plans is changed on purpose, set BEFORE to the commit of that change. Without git or the commit this says so.

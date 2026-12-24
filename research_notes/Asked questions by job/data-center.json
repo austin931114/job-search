@@ -1,0 +1,1809 @@
+{
+ "bank": "data-center",
+ "note": "Reports by candidates for data center jobs, entered on 2026-12-24: technicians on the server side (dc-tech) and operations, power, cooling and fire systems (dc-ops). Glassdoor and Taro refuse scripts, so all of them were read only as summaries of a web search, and the words are ours. Year 0: the page shows no date that belongs to the question. A page that collects several reviews counts once for each year. Left out: reports that name no job title, and guides that give no report.",
+ "rows": [
+  {
+   "id": "DC-001",
+   "ref": "dct-diag",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "tech",
+   "words": "The lights of the server are on, but there is no picture and no BIOS screen. What do you do?",
+   "src": [
+    "Glassdoor, data center technician at Amazon, 2024",
+    "https://www.glassdoor.co.in/Interview/Amazon-Interview-E6036-RVW84869379.htm"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "DC-002",
+   "ref": "hire#aiscreen",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "tech",
+   "words": "Tell me about a time you troubleshot a hardware problem.",
+   "src": [
+    "Glassdoor, data center technician at Amazon, 2026",
+    "https://www.glassdoor.co.in/Interview/Amazon-Interview-E6036-RVW84869379.htm"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "DC-003",
+   "ref": "dct-diag",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "tech",
+   "words": "A server does not finish POST. What do you do?",
+   "src": [
+    "Glassdoor, data center technician at Amazon, 2017",
+    "https://www.glassdoor.ca/Interview/Amazon-Interview-E6036-RVW15306628.htm"
+   ],
+   "year": 2017
+  },
+  {
+   "id": "DC-004",
+   "ref": "dct-cli",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "tech",
+   "words": "What is the spanning tree protocol, and what is TTL?",
+   "src": [
+    "Glassdoor, data center technician at Amazon, no date",
+    "https://www.glassdoor.com/Interview/Amazon-Interview-E6036-RVW9004495.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DC-005",
+   "ref": "linux#layout",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "tech",
+   "words": "What do you know about the Linux file system?",
+   "src": [
+    "Glassdoor, data center technician at Amazon, no date",
+    "https://www.glassdoor.com/Interview/Amazon-Interview-E6036-RVW9004495.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DC-006",
+   "ref": "dct-stor",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "tech",
+   "words": "Explain RAID.",
+   "src": [
+    "Glassdoor, data center technician at Amazon, 2020",
+    "https://www.glassdoor.com/Interview/Amazon-Interview-E6036-RVW31823318.htm"
+   ],
+   "year": 2020
+  },
+  {
+   "id": "DC-007",
+   "ref": "dct-cli",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "tech",
+   "words": "Which Linux commands do you know?",
+   "src": [
+    "Glassdoor, data center technician at Amazon, 2020",
+    "https://www.glassdoor.com/Interview/Amazon-Interview-E6036-RVW31823318.htm"
+   ],
+   "year": 2020
+  },
+  {
+   "id": "DC-008",
+   "ref": "network#tcpudp",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "tech",
+   "words": "What is the difference between TCP and UDP?",
+   "src": [
+    "Glassdoor, data center technician at Amazon, 2020",
+    "https://www.glassdoor.com/Interview/Amazon-Interview-E6036-RVW31823318.htm"
+   ],
+   "year": 2020
+  },
+  {
+   "id": "DC-009",
+   "ref": "network#tcpudp",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "tech",
+   "words": "What is the difference between TCP and UDP?",
+   "src": [
+    "Glassdoor, data center technician at Amazon, 2020",
+    "https://www.glassdoor.com/Interview/Amazon-Interview-E6036-RVW33238959.htm"
+   ],
+   "year": 2020
+  },
+  {
+   "id": "DC-010",
+   "ref": "dct-hw",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "tech",
+   "words": "How do you change a CPU?",
+   "src": [
+    "Glassdoor, data center technician at Amazon, 2020",
+    "https://www.glassdoor.com/Interview/Amazon-Interview-E6036-RVW33238959.htm"
+   ],
+   "year": 2020
+  },
+  {
+   "id": "DC-011",
+   "ref": "dct-diag",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "tech",
+   "words": "How do you troubleshoot server hardware?",
+   "src": [
+    "Glassdoor, data center technician at Amazon, 2026",
+    "https://www.glassdoor.ca/Interview/Amazon-Interview-E6036-RVW102922630.htm"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "DC-012",
+   "ref": "dct-hw",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "tech",
+   "words": "What are the parts of a server, and which can you swap while it runs?",
+   "src": [
+    "Glassdoor, data center technician at Amazon, 2026",
+    "https://www.glassdoor.ca/Interview/Amazon-Interview-E6036-RVW102922630.htm"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "DC-013",
+   "ref": "dct-cli",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "tech",
+   "words": "Which basic Linux commands do you use?",
+   "src": [
+    "Glassdoor, data center technician at Amazon, 2026",
+    "https://www.glassdoor.ca/Interview/Amazon-Interview-E6036-RVW102922630.htm"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "DC-014",
+   "ref": "hire#conflict",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "final",
+   "words": "Tell me about a conflict with a colleague.",
+   "src": [
+    "Glassdoor, data center technician at Amazon, 2026",
+    "https://www.glassdoor.ca/Interview/Amazon-Interview-E6036-RVW102922630.htm"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "DC-015",
+   "ref": "dct-diag",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "tech",
+   "words": "A server is offline. Is it the hardware, the network or the power? And what if a hundred servers are offline?",
+   "src": [
+    "Glassdoor, data center technician at Amazon, no date",
+    "https://www.glassdoor.co.uk/Interview/Amazon-Data-Center-Technician-Interview-Questions-EI_IE6036.0,6_KO7,29.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DC-016",
+   "ref": "dct-cli",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "tech",
+   "words": "Name ten Linux commands that help you find a fault.",
+   "src": [
+    "Glassdoor, data center technician at Amazon, no date",
+    "https://www.glassdoor.co.uk/Interview/Amazon-Data-Center-Technician-Interview-Questions-EI_IE6036.0,6_KO7,29.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DC-017",
+   "ref": "network#nat",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "tech",
+   "words": "What is NAT, and what is PAT?",
+   "src": [
+    "Glassdoor, data center technician at Google, no date",
+    "https://www.glassdoor.com/Interview/Google-Interview-E9079-RVW76714650.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DC-018",
+   "ref": "hire#aiscreen",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "tech",
+   "words": "Tell me about a time you found out why a server failed.",
+   "src": [
+    "Glassdoor, data center technician at Google, 2024",
+    "https://www.glassdoor.co.in/Interview/Google-Interview-E9079-RVW92526522.htm"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "DC-019",
+   "ref": "dct-cli",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "tech",
+   "words": "Which Linux commands do you use?",
+   "src": [
+    "Glassdoor, data center technician at Google, 2025",
+    "https://www.glassdoor.com/Interview/Google-Interview-E9079-RVW92443112.htm"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "DC-020",
+   "ref": "dct-diag",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "tech",
+   "words": "How do you troubleshoot a computer that has a fault?",
+   "src": [
+    "Glassdoor, data center technician at Google, 2025",
+    "https://www.glassdoor.com/Interview/Google-Interview-E9079-RVW92443112.htm"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "DC-021",
+   "ref": "dct-hw",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "tech",
+   "words": "What are the parts of a computer, and what does each one do?",
+   "src": [
+    "Glassdoor, data center technician at Google, 2025",
+    "https://www.glassdoor.com/Interview/Google-Interview-E9079-RVW92443112.htm"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "DC-022",
+   "ref": "dct-fiber",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "tech",
+   "words": "What do you know about fiber cables?",
+   "src": [
+    "Glassdoor, data center technician at Google, 2025",
+    "https://www.glassdoor.com/Interview/Google-Interview-E9079-RVW92443112.htm"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "DC-023",
+   "ref": "dct-hw",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "tech",
+   "words": "What does the CPU do, and which kinds of disk and memory do you know?",
+   "src": [
+    "Glassdoor, data center technician at Google, no date",
+    "https://www.glassdoor.co.uk/Interview/Google-Interview-E9079-RVW47192815.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DC-024",
+   "ref": "hire#teammate",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "final",
+   "words": "How do you deal with a coworker who does not do their part?",
+   "src": [
+    "Glassdoor, data center technician at Google, no date",
+    "https://www.glassdoor.com.au/Interview/Google-Interview-E9079-RVW95206837.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DC-025",
+   "ref": "dct-stor",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "tech",
+   "words": "Which RAID level would you use for two drives, and which for six?",
+   "src": [
+    "Glassdoor, data center technician at Google, no date",
+    "https://www.glassdoor.com/Interview/Google-Data-Center-Technician-Interview-Questions-EI_IE9079.0,6_KO7,29.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DC-026",
+   "ref": "dct-cli",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "tech",
+   "words": "Which command shows the health of a drive, and which one lists the hardware?",
+   "src": [
+    "Glassdoor, data center technician at Google, no date",
+    "https://www.glassdoor.com/Interview/Google-Data-Center-Technician-Interview-Questions-EI_IE9079.0,6_KO7,29.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DC-027",
+   "ref": "sup-osbasics",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "tech",
+   "words": "A Linux server is slow. How do you begin?",
+   "src": [
+    "Glassdoor, data center technician at Google, no date",
+    "https://www.glassdoor.com/Interview/Google-Data-Center-Technician-Interview-Questions-EI_IE9079.0,6_KO7,29.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DC-028",
+   "ref": "dct-diag",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "tech",
+   "words": "The log names an error on one memory module. What do you do?",
+   "src": [
+    "Glassdoor, data center technician at Google, no date",
+    "https://www.glassdoor.com/Interview/Google-Data-Center-Technician-Interview-Questions-EI_IE9079.0,6_KO7,29.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DC-029",
+   "ref": "network#tcpudp",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "tech",
+   "words": "What is the difference between TCP and UDP?",
+   "src": [
+    "Glassdoor, data center technician at Google, no date",
+    "https://www.glassdoor.com/Interview/Google-Data-Center-Technician-Interview-Questions-EI_IE9079.0,6_KO7,29.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DC-030",
+   "ref": "network#dhcp",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "tech",
+   "words": "How does DHCP work?",
+   "src": [
+    "Glassdoor, data center technician at Google, no date",
+    "https://www.glassdoor.com/Interview/Google-Data-Center-Technician-Interview-Questions-EI_IE9079.0,6_KO7,29.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DC-031",
+   "ref": "network#dns",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "tech",
+   "words": "How does DNS work?",
+   "src": [
+    "Glassdoor, data center technician at Google, no date",
+    "https://www.glassdoor.com/Interview/Google-Data-Center-Technician-Interview-Questions-EI_IE9079.0,6_KO7,29.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DC-032",
+   "ref": "network#trace",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "tech",
+   "words": "What does traceroute do?",
+   "src": [
+    "Glassdoor, data center technician at Google, no date",
+    "https://www.glassdoor.com/Interview/Google-Data-Center-Technician-Interview-Questions-EI_IE9079.0,6_KO7,29.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DC-033",
+   "ref": "dct-fiber",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "tech",
+   "words": "A fiber link does not come up. What do you check?",
+   "src": [
+    "Glassdoor, data center technician at Google, no date",
+    "https://www.glassdoor.com/Interview/Google-Data-Center-Technician-Interview-Questions-EI_IE9079.0,6_KO7,29.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DC-034",
+   "ref": "linux#layout",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "tech",
+   "words": "Name the folders at the root of a Linux system, and what is in them.",
+   "src": [
+    "Glassdoor, data center technician at Google, no date",
+    "https://www.glassdoor.com/Interview/Google-Data-Center-Technician-Interview-Questions-EI_IE9079.0,6_KO7,29.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DC-035",
+   "ref": "it-tickets",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "tech",
+   "words": "You have many jobs and little time. How do you decide what comes first?",
+   "src": [
+    "Glassdoor, data center technician at Google, no date",
+    "https://www.glassdoor.com/Interview/Google-Data-Center-Technician-Interview-Questions-EI_IE9079.0,6_KO7,29.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DC-036",
+   "ref": "dct-hw",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "tech",
+   "words": "What are the main parts of a server?",
+   "src": [
+    "Glassdoor, data center technician, several employers, no date",
+    "https://www.glassdoor.com/Interview/data-center-technician-iii-interview-questions-SRCH_KO0,26.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DC-037",
+   "ref": "network#layers",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "tech",
+   "words": "Name the layers of the OSI model.",
+   "src": [
+    "Glassdoor, data center technician, several employers, no date",
+    "https://www.glassdoor.com/Interview/data-center-technician-iii-interview-questions-SRCH_KO0,26.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DC-038",
+   "ref": "dct-stor",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "tech",
+   "words": "Which RAID levels do you know?",
+   "src": [
+    "Glassdoor, data center technician, several employers, no date",
+    "https://www.glassdoor.com/Interview/data-center-technician-iii-interview-questions-SRCH_KO0,26.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DC-039",
+   "ref": "linux#layout",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "tech",
+   "words": "Where does Linux keep its log files?",
+   "src": [
+    "Glassdoor, data center technician, several employers, no date",
+    "https://www.glassdoor.com/Interview/data-center-technician-iii-interview-questions-SRCH_KO0,26.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DC-040",
+   "ref": "dct-diag",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "tech",
+   "words": "A server does not start. How do you find out why?",
+   "src": [
+    "Glassdoor, data center technician, several employers, no date",
+    "https://www.glassdoor.com/Interview/data-center-technician-iii-interview-questions-SRCH_KO0,26.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DC-041",
+   "ref": "dct-fiber",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "tech",
+   "words": "Which kinds of cable do you know, and when do you use fiber and when copper?",
+   "src": [
+    "Glassdoor, data center technician at Microsoft, 2026",
+    "https://www.glassdoor.co.uk/Interview/Microsoft-Interview-E1651-RVW103151617.htm"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "DC-042",
+   "ref": "dct-hw",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "tech",
+   "words": "Which basic parts does a server need to work?",
+   "src": [
+    "Glassdoor, data center technician at Microsoft, no date",
+    "https://www.glassdoor.co.uk/Interview/Microsoft-Interview-E1651-RVW95485714.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DC-043",
+   "ref": "dct-hw",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "tech",
+   "words": "What are your steps when you service a server?",
+   "src": [
+    "Glassdoor, data center technician at Microsoft, 2024",
+    "https://www.glassdoor.co.uk/Interview/Microsoft-Interview-E1651-RVW94173123.htm"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "DC-044",
+   "ref": "dct-fiber",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "tech",
+   "words": "What is your experience with fiber cables?",
+   "src": [
+    "Glassdoor, data center technician at Microsoft, 2024",
+    "https://www.glassdoor.co.uk/Interview/Microsoft-Interview-E1651-RVW94173123.htm"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "DC-045",
+   "ref": "dct-hw",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "tech",
+   "words": "What do you know about hardware components?",
+   "src": [
+    "Glassdoor, data center technician at Microsoft, no date",
+    "https://www.glassdoor.ca/Interview/Microsoft-Interview-E1651-RVW94978813.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DC-046",
+   "ref": "dct-fiber",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "tech",
+   "words": "How do you troubleshoot a network or fiber problem?",
+   "src": [
+    "Glassdoor, data center technician at Microsoft, no date",
+    "https://www.glassdoor.com.au/Interview/Microsoft-Interview-E1651-RVW99706360.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DC-047",
+   "ref": "hire#aiscreen",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "tech",
+   "words": "Tell us about hardware that you troubleshot, at work or at home, and how you solved it.",
+   "src": [
+    "Glassdoor, data center technician at Equinix, 2023",
+    "https://www.glassdoor.co.nz/Interview/Equinix-Interview-E11296-RVW60412113.htm"
+   ],
+   "year": 2023
+  },
+  {
+   "id": "DC-048",
+   "ref": "dct-fiber",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "tech",
+   "words": "Here is a fiber cable. Clean it.",
+   "src": [
+    "Glassdoor, data center technician at Equinix, no date",
+    "https://www.glassdoor.com/Interview/Equinix-Data-Center-Technician-Interview-Questions-EI_IE11296.0,7_KO8,30.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DC-049",
+   "ref": "dct-fiber",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "tech",
+   "words": "Which types of fiber are there?",
+   "src": [
+    "Glassdoor, operator at Equinix, no date",
+    "https://www.glassdoor.com/Interview/Equinix-LOCC-Operator-Interview-Questions-EI_IE11296.0,7_KO8,21.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DC-050",
+   "ref": "network#layers",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "tech",
+   "words": "Describe the layers of the OSI model.",
+   "src": [
+    "Glassdoor, operator at Equinix, no date",
+    "https://www.glassdoor.com/Interview/Equinix-LOCC-Operator-Interview-Questions-EI_IE11296.0,7_KO8,21.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DC-051",
+   "ref": "dcc-power",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "tech",
+   "words": "What do you know about power in a data center, and what do the Tiers mean?",
+   "src": [
+    "Glassdoor, data center technician at Oracle, 2021",
+    "https://www.glassdoor.ca/Interview/Oracle-Data-Center-Engineer-Interview-Questions-EI_IE1737.0,6_KO7,27.htm"
+   ],
+   "year": 2021
+  },
+  {
+   "id": "DC-052",
+   "ref": "dco-chill",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "tech",
+   "words": "What do you know about cooling in a data center?",
+   "src": [
+    "Glassdoor, data center technician at Oracle, 2021",
+    "https://www.glassdoor.ca/Interview/Oracle-Data-Center-Engineer-Interview-Questions-EI_IE1737.0,6_KO7,27.htm"
+   ],
+   "year": 2021
+  },
+  {
+   "id": "DC-053",
+   "ref": "dct-fiber",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "tech",
+   "words": "A link goes up and down. What do you do, and how do you clean fiber?",
+   "src": [
+    "Glassdoor, data center technician at Oracle, 2021",
+    "https://www.glassdoor.ca/Interview/Oracle-Data-Center-Engineer-Interview-Questions-EI_IE1737.0,6_KO7,27.htm"
+   ],
+   "year": 2021
+  },
+  {
+   "id": "DC-054",
+   "ref": "dct-rack",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "tech",
+   "words": "How do you rack and stack servers?",
+   "src": [
+    "Glassdoor, data center technician at Oracle, 2021",
+    "https://www.glassdoor.ca/Interview/Oracle-Data-Center-Engineer-Interview-Questions-EI_IE1737.0,6_KO7,27.htm"
+   ],
+   "year": 2021
+  },
+  {
+   "id": "DC-055",
+   "ref": "dct-diag",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "tech",
+   "words": "You cannot reach a server. How do you troubleshoot it?",
+   "src": [
+    "Glassdoor, data center technician at Oracle, 2021",
+    "https://www.glassdoor.ca/Interview/Oracle-Data-Center-Engineer-Interview-Questions-EI_IE1737.0,6_KO7,27.htm"
+   ],
+   "year": 2021
+  },
+  {
+   "id": "DC-056",
+   "ref": "dct-hw",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "tech",
+   "words": "How do you replace a motherboard?",
+   "src": [
+    "Glassdoor, data center technician at Oracle, 2021",
+    "https://www.glassdoor.ca/Interview/Oracle-Data-Center-Engineer-Interview-Questions-EI_IE1737.0,6_KO7,27.htm"
+   ],
+   "year": 2021
+  },
+  {
+   "id": "DC-057",
+   "ref": "dco-fire",
+   "jobs": [
+    "dc-tech",
+    "dc-ops"
+   ],
+   "kind": "tech",
+   "words": "What do you know about fire suppression in a data center?",
+   "src": [
+    "Glassdoor, data center technician at Oracle, 2021",
+    "https://www.glassdoor.ca/Interview/Oracle-Data-Center-Engineer-Interview-Questions-EI_IE1737.0,6_KO7,27.htm"
+   ],
+   "year": 2021
+  },
+  {
+   "id": "DC-058",
+   "ref": "dct-fiber",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "tech",
+   "words": "How do you troubleshoot fiber?",
+   "src": [
+    "Glassdoor, data center technician at Oracle, 2023",
+    "https://www.glassdoor.co.uk/Interview/Oracle-Interview-E1737-RVW80925340.htm"
+   ],
+   "year": 2023
+  },
+  {
+   "id": "DC-059",
+   "ref": "dct-diag",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "tech",
+   "words": "How do you troubleshoot a server?",
+   "src": [
+    "Glassdoor, data center technician at Oracle, 2023",
+    "https://www.glassdoor.co.uk/Interview/Oracle-Interview-E1737-RVW80925340.htm"
+   ],
+   "year": 2023
+  },
+  {
+   "id": "DC-060",
+   "ref": "dct-cli",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "tech",
+   "words": "How do you check that a server is connected, by the cable and in the system?",
+   "src": [
+    "Glassdoor, data center technician at Digital Realty, 2021",
+    "https://www.glassdoor.sg/Interview/Digital-Realty-Interview-E36929-RVW54282955.htm"
+   ],
+   "year": 2021
+  },
+  {
+   "id": "DC-061",
+   "ref": "dct-fiber",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "tech",
+   "words": "How much have you worked with fiber?",
+   "src": [
+    "Glassdoor, data center technician at Digital Realty, 2021",
+    "https://www.glassdoor.sg/Interview/Digital-Realty-Interview-E36929-RVW54282955.htm"
+   ],
+   "year": 2021
+  },
+  {
+   "id": "DC-062",
+   "ref": "dct-fiber",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "tech",
+   "words": "What do you know about copper and fiber cables?",
+   "src": [
+    "Glassdoor, data center technician at Digital Realty, no date",
+    "https://www.glassdoor.com.hk/Interview/Digital-Realty-Interview-E36929-RVW23850013.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DC-063",
+   "ref": "dct-diag",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "tech",
+   "words": "A server is completely dead, with no lights. What do you do?",
+   "src": [
+    "Glassdoor, data center technician at Digital Realty, no date",
+    "https://www.glassdoor.ca/Interview/Digital-Realty-Interview-E36929-RVW104408928.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DC-064",
+   "ref": "network#cable",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "tech",
+   "words": "Make a Cat 6 cable to the 568B standard, here in the interview.",
+   "src": [
+    "Glassdoor, data center technician at CyrusOne, 2013",
+    "https://www.glassdoor.co.in/Interview/CyrusOne-Interview-E29258-RVW104354089.htm"
+   ],
+   "year": 2013
+  },
+  {
+   "id": "DC-065",
+   "ref": "dct-stor",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "tech",
+   "words": "What is RAID, and which levels do you know?",
+   "src": [
+    "Glassdoor, data center production operations engineer at Meta, no date",
+    "https://www.glassdoor.sg/Interview/Meta-Data-Center-Production-Operations-Engineer-Interview-Questions-EI_IE40772.0,4_KO5,47.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DC-066",
+   "ref": "linux#memory",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "tech",
+   "words": "Which commands show the memory of a Linux server?",
+   "src": [
+    "Glassdoor, data center production operations engineer at Meta, no date",
+    "https://www.glassdoor.sg/Interview/Meta-Data-Center-Production-Operations-Engineer-Interview-Questions-EI_IE40772.0,4_KO5,47.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DC-067",
+   "ref": "dct-cli",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "tech",
+   "words": "How do you find out which card is in which PCI slot?",
+   "src": [
+    "Glassdoor, data center production operations engineer at Meta, no date",
+    "https://www.glassdoor.sg/Interview/Meta-Data-Center-Production-Operations-Engineer-Interview-Questions-EI_IE40772.0,4_KO5,47.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DC-068",
+   "ref": "dct-diag",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "tech",
+   "words": "How do you find a hardware failure in a server?",
+   "src": [
+    "Glassdoor, data center production operations engineer at Meta, 2026",
+    "https://www.glassdoor.co.uk/Interview/Meta-Interview-E40772-RVW103130827.htm"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "DC-069",
+   "ref": "network#dhcp",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "tech",
+   "words": "What is DHCP?",
+   "src": [
+    "Glassdoor, data center technician, several employers, no date",
+    "https://static.glassdoor.at/Interview/data-center-technician-interview-questions-SRCH_KO0,22_IP28.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DC-070",
+   "ref": "network#dns",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "tech",
+   "words": "What is DNS?",
+   "src": [
+    "Glassdoor, data center technician, several employers, no date",
+    "https://static.glassdoor.at/Interview/data-center-technician-interview-questions-SRCH_KO0,22_IP28.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DC-071",
+   "ref": "dct-stor",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "tech",
+   "words": "What is RAID?",
+   "src": [
+    "Glassdoor, data center technician, several employers, no date",
+    "https://static.glassdoor.at/Interview/data-center-technician-interview-questions-SRCH_KO0,22_IP28.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DC-072",
+   "ref": "linux#boot",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "tech",
+   "words": "What happens when a Linux server boots?",
+   "src": [
+    "Glassdoor, data center technician, several employers, no date",
+    "https://static.glassdoor.at/Interview/data-center-technician-interview-questions-SRCH_KO0,22_IP28.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DC-073",
+   "ref": "dct-safe",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "tech",
+   "words": "What do you do when you see something dangerous, and which protective equipment do you wear?",
+   "src": [
+    "Glassdoor, data center technician, several employers, no date",
+    "https://static.glassdoor.ch/Interview/data-center-technician-interview-questions-SRCH_KO0,22_IP58.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DC-074",
+   "ref": "dct-diag",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "tech",
+   "words": "A server has gone down. What do you do?",
+   "src": [
+    "Glassdoor, data center technician, several employers, no date",
+    "https://static.glassdoor.de/Interview/data-center-technician-interview-questions-SRCH_KO0,22_IP49.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DC-075",
+   "ref": "dco-chill",
+   "jobs": [
+    "dc-ops"
+   ],
+   "kind": "tech",
+   "words": "The building management system shows a hot spot in a server room. What do you do?",
+   "src": [
+    "Glassdoor, data center technician, several employers, no date",
+    "https://static.glassdoor.de/Interview/data-center-technician-interview-questions-SRCH_KO0,22_IP49.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DC-076",
+   "ref": "dco-chill",
+   "jobs": [
+    "dc-ops"
+   ],
+   "kind": "tech",
+   "words": "Explain the refrigeration cycle.",
+   "src": [
+    "Glassdoor, critical environment technician at Microsoft, 2025",
+    "https://www.glassdoor.com.au/Interview/Microsoft-Interview-E1651-RVW103295862.htm"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "DC-077",
+   "ref": "dco-ups",
+   "jobs": [
+    "dc-ops"
+   ],
+   "kind": "tech",
+   "words": "How does a UPS work?",
+   "src": [
+    "Glassdoor, critical environment technician at Microsoft, 2025",
+    "https://www.glassdoor.com.au/Interview/Microsoft-Interview-E1651-RVW103295862.htm"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "DC-078",
+   "ref": "dco-gen",
+   "jobs": [
+    "dc-ops"
+   ],
+   "kind": "tech",
+   "words": "How do the transfer switch and the generator work?",
+   "src": [
+    "Glassdoor, critical environment technician at Microsoft, 2025",
+    "https://www.glassdoor.com.au/Interview/Microsoft-Interview-E1651-RVW103295862.htm"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "DC-079",
+   "ref": "dco-chill",
+   "jobs": [
+    "dc-ops"
+   ],
+   "kind": "tech",
+   "words": "Draw the refrigeration cycle and explain it.",
+   "src": [
+    "Glassdoor, critical facilities technician at T5, 2022",
+    "https://www.glassdoor.com.au/Interview/T5-Data-Centers-Interview-E802938-RVW95898923.htm"
+   ],
+   "year": 2022
+  },
+  {
+   "id": "DC-080",
+   "ref": "dco-ups",
+   "jobs": [
+    "dc-ops"
+   ],
+   "kind": "tech",
+   "words": "What do you know about how a UPS works?",
+   "src": [
+    "Glassdoor, critical facilities technician at T5, 2022",
+    "https://www.glassdoor.com.au/Interview/T5-Data-Centers-Interview-E802938-RVW95898923.htm"
+   ],
+   "year": 2022
+  },
+  {
+   "id": "DC-081",
+   "ref": "hire#intro",
+   "jobs": [
+    "dc-ops"
+   ],
+   "kind": "final",
+   "words": "Tell us about your work in data centers. How do you run your shift?",
+   "src": [
+    "Glassdoor, critical facilities technician at T5, 2026",
+    "https://www.glassdoor.co.uk/Interview/T5-Data-Centers-Interview-E802938-RVW104263202.htm"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "DC-082",
+   "ref": "dco-chill",
+   "jobs": [
+    "dc-ops"
+   ],
+   "kind": "tech",
+   "words": "Explain the refrigeration cycle, and what you use a psychrometric chart for.",
+   "src": [
+    "Glassdoor, critical facility engineer at Meta, 2023",
+    "https://www.glassdoor.co.in/Interview/Meta-Interview-E40772-RVW5411218.htm"
+   ],
+   "year": 2023
+  },
+  {
+   "id": "DC-083",
+   "ref": "dco-gen",
+   "jobs": [
+    "dc-ops"
+   ],
+   "kind": "tech",
+   "words": "The utility fails, and the automatic transfer switch does not switch. What do you do, and how did you come to that answer?",
+   "src": [
+    "Glassdoor, critical facility engineer at Meta, no date",
+    "https://www.glassdoor.co.in/Interview/Meta-Interview-E40772-RVW5411218.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DC-084",
+   "ref": "dco-chill",
+   "jobs": [
+    "dc-ops"
+   ],
+   "kind": "tech",
+   "words": "Explain the refrigeration cycle.",
+   "src": [
+    "Glassdoor, critical facility engineer at Meta, 2021",
+    "https://www.glassdoor.co.nz/Interview/Meta-Interview-E40772-RVW46475107.htm"
+   ],
+   "year": 2021
+  },
+  {
+   "id": "DC-085",
+   "ref": "dcc-power",
+   "jobs": [
+    "dc-ops"
+   ],
+   "kind": "tech",
+   "words": "What do you know about the electrical and mechanical systems of a data center?",
+   "src": [
+    "Glassdoor, critical facility engineer at Meta, 2021",
+    "https://static.glassdoor.nl/Interview/Meta-Interview-E40772-RVW45891484.htm"
+   ],
+   "year": 2021
+  },
+  {
+   "id": "DC-086",
+   "ref": "dcc-cooling",
+   "jobs": [
+    "dc-ops"
+   ],
+   "kind": "tech",
+   "words": "What is PUE?",
+   "src": [
+    "Glassdoor, critical facility engineer at Meta, no date",
+    "https://static.glassdoor.es/Interview/Meta-Critical-Facility-Engineer-Interview-Questions-EI_IE40772.0,4_KO5,31_IP2.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DC-087",
+   "ref": "dco-gen",
+   "jobs": [
+    "dc-ops"
+   ],
+   "kind": "tech",
+   "words": "How does a diesel generator make electricity?",
+   "src": [
+    "Glassdoor, engineering operations technician at Amazon, 2020",
+    "https://www.glassdoor.co.in/Interview/Amazon-Interview-E6036-RVW31540014.htm"
+   ],
+   "year": 2020
+  },
+  {
+   "id": "DC-088",
+   "ref": "dco-ups",
+   "jobs": [
+    "dc-ops"
+   ],
+   "kind": "tech",
+   "words": "How does a UPS work?",
+   "src": [
+    "Glassdoor, engineering operations technician at Amazon, 2020",
+    "https://www.glassdoor.co.in/Interview/Amazon-Interview-E6036-RVW31540014.htm"
+   ],
+   "year": 2020
+  },
+  {
+   "id": "DC-089",
+   "ref": "dcc-power",
+   "jobs": [
+    "dc-ops"
+   ],
+   "kind": "tech",
+   "words": "Walk me through the power from the utility down to a rack.",
+   "src": [
+    "Glassdoor, engineering operations technician at Amazon, 2020",
+    "https://www.glassdoor.co.in/Interview/Amazon-Interview-E6036-RVW31540014.htm"
+   ],
+   "year": 2020
+  },
+  {
+   "id": "DC-090",
+   "ref": "dco-chill",
+   "jobs": [
+    "dc-ops"
+   ],
+   "kind": "tech",
+   "words": "How does evaporative cooling work, and why do we use it?",
+   "src": [
+    "Glassdoor, engineering operations technician at Amazon, 2020",
+    "https://www.glassdoor.co.in/Interview/Amazon-Interview-E6036-RVW31540014.htm"
+   ],
+   "year": 2020
+  },
+  {
+   "id": "DC-091",
+   "ref": "dco-ups",
+   "jobs": [
+    "dc-ops"
+   ],
+   "kind": "tech",
+   "words": "Which part of a double-conversion UPS turns AC into DC?",
+   "src": [
+    "Glassdoor, engineering operations technician at Amazon, 2024",
+    "https://www.glassdoor.co.in/Interview/Amazon-Interview-E6036-RVW31540014.htm"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "DC-092",
+   "ref": "dco-ups",
+   "jobs": [
+    "dc-ops"
+   ],
+   "kind": "tech",
+   "words": "What do you know about UPS systems?",
+   "src": [
+    "Glassdoor, engineering operations technician at Amazon, 2025",
+    "https://www.glassdoor.co.in/Interview/Amazon-Interview-E6036-RVW31540014.htm"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "DC-093",
+   "ref": "dco-gen",
+   "jobs": [
+    "dc-ops"
+   ],
+   "kind": "tech",
+   "words": "How does a generator make power?",
+   "src": [
+    "Glassdoor, engineering operations technician at Amazon, 2025",
+    "https://www.glassdoor.co.in/Interview/Amazon-Interview-E6036-RVW31540014.htm"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "DC-094",
+   "ref": "dco-chill",
+   "jobs": [
+    "dc-ops"
+   ],
+   "kind": "tech",
+   "words": "What do you know about air conditioning and evaporative cooling?",
+   "src": [
+    "Glassdoor, engineering operations technician at Amazon, 2025",
+    "https://www.glassdoor.co.in/Interview/Amazon-Interview-E6036-RVW31540014.htm"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "DC-095",
+   "ref": "dco-ups",
+   "jobs": [
+    "dc-ops"
+   ],
+   "kind": "tech",
+   "words": "Explain a UPS.",
+   "src": [
+    "Glassdoor, engineering operations technician at Amazon, 2021",
+    "https://www.glassdoor.sg/Interview/Amazon-Interview-E6036-RVW50905542.htm"
+   ],
+   "year": 2021
+  },
+  {
+   "id": "DC-096",
+   "ref": "dco-chill",
+   "jobs": [
+    "dc-ops"
+   ],
+   "kind": "tech",
+   "words": "Explain the refrigeration cycle.",
+   "src": [
+    "Glassdoor, engineering operations technician at Amazon, 2021",
+    "https://www.glassdoor.sg/Interview/Amazon-Interview-E6036-RVW50905542.htm"
+   ],
+   "year": 2021
+  },
+  {
+   "id": "DC-097",
+   "ref": "dco-ups",
+   "jobs": [
+    "dc-ops"
+   ],
+   "kind": "tech",
+   "words": "There is a power outage in the data center. Troubleshoot it, starting at the UPS.",
+   "src": [
+    "Glassdoor, engineering operations technician at Amazon, 2025",
+    "https://www.glassdoor.co.uk/Interview/Amazon-Web-Services-Interview-E7470741-RVW97545722.htm"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "DC-098",
+   "ref": "",
+   "jobs": [
+    "dc-ops"
+   ],
+   "kind": "tech",
+   "words": "What is the difference between delta and wye?",
+   "src": [
+    "Glassdoor, engineering operations technician at Amazon, no date",
+    "https://www.glassdoor.co.uk/Interview/Amazon-Engineering-Operations-Technician-Interview-Questions-EI_IE6036.0,6_KO7,40.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DC-099",
+   "ref": "",
+   "jobs": [
+    "dc-ops"
+   ],
+   "kind": "tech",
+   "words": "What are the settings of a circuit breaker, such as long time and instantaneous?",
+   "src": [
+    "Glassdoor, engineering operations technician at Amazon, no date",
+    "https://www.glassdoor.co.uk/Interview/Amazon-Engineering-Operations-Technician-Interview-Questions-EI_IE6036.0,6_KO7,40.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DC-100",
+   "ref": "dco-gen",
+   "jobs": [
+    "dc-ops"
+   ],
+   "kind": "tech",
+   "words": "Two generators run in parallel, and one carries more load than the other. What do you check first?",
+   "src": [
+    "Glassdoor, critical environment engineer at QTS, 2026",
+    "https://www.glassdoor.co.uk/Interview/QTS-Interview-E293688-RVW103121063.htm"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "DC-101",
+   "ref": "dct-safe",
+   "jobs": [
+    "dc-ops"
+   ],
+   "kind": "tech",
+   "words": "A contractor does not follow the safety rules and wears no protective equipment. What do you do?",
+   "src": [
+    "Glassdoor, critical environment technician at QTS, 2022",
+    "https://static.glassdoor.be/Interview/QTS-Interview-E293688-RVW66883803.htm"
+   ],
+   "year": 2022
+  },
+  {
+   "id": "DC-102",
+   "ref": "hire#manager",
+   "jobs": [
+    "dc-ops"
+   ],
+   "kind": "recruiter",
+   "words": "What can you tell me about QTS?",
+   "src": [
+    "Glassdoor, critical operations technician at QTS, 2026",
+    "https://www.glassdoor.co.in/Interview/QTS-Interview-E293688-RVW86947834.htm"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "DC-103",
+   "ref": "dco-ups",
+   "jobs": [
+    "dc-ops"
+   ],
+   "kind": "tech",
+   "words": "How does a UPS work?",
+   "src": [
+    "Glassdoor, facilities technician at Google, no date",
+    "https://www.glassdoor.com.au/Interview/Google-Interview-E9079-RVW97193899.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DC-104",
+   "ref": "dco-chill",
+   "jobs": [
+    "dc-ops"
+   ],
+   "kind": "tech",
+   "words": "How does a chiller work?",
+   "src": [
+    "Glassdoor, data center engineer at Keppel, 2020",
+    "https://www.glassdoor.ie/Interview/Keppel-Data-Centres-Interview-E1341582-RVW93983354.htm"
+   ],
+   "year": 2020
+  },
+  {
+   "id": "DC-105",
+   "ref": "dcc-power",
+   "jobs": [
+    "dc-ops"
+   ],
+   "kind": "tech",
+   "words": "Read this single-line diagram, and tell us how the power flows.",
+   "src": [
+    "Glassdoor, data center engineer at Keppel, 2022",
+    "https://www.glassdoor.com.au/Interview/Keppel-Data-Centres-Interview-E1341582-RVW69359451.htm"
+   ],
+   "year": 2022
+  },
+  {
+   "id": "DC-106",
+   "ref": "dco-chill",
+   "jobs": [
+    "dc-ops"
+   ],
+   "kind": "tech",
+   "words": "How do you troubleshoot a cooling problem?",
+   "src": [
+    "Glassdoor, facilities engineer, 2023",
+    "https://www.glassdoor.sg/Interview/How-do-you-troubleshoot-a-specific-cooling-issue-QTN_6526541.htm"
+   ],
+   "year": 2023
+  },
+  {
+   "id": "DC-107",
+   "ref": "dcc-power",
+   "jobs": [
+    "dc-ops"
+   ],
+   "kind": "tech",
+   "words": "What do you know about cooling and redundant power?",
+   "src": [
+    "Glassdoor, data center engineer at Digital Realty, no date",
+    "https://static.glassdoor.sg/Interview/Digital-Realty-Data-Center-Engineer-Interview-Questions-EI_IE36929.0,14_KO15,35.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DC-108",
+   "ref": "dct-safe",
+   "jobs": [
+    "dc-ops"
+   ],
+   "kind": "tech",
+   "words": "How do you stay safe around electricity, and would you work on live parts in an emergency?",
+   "src": [
+    "Glassdoor, facilities manager at CoreSite, no date",
+    "https://www.glassdoor.co.in/Interview/CoreSite-Interview-E354579-RVW103364957.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DC-109",
+   "ref": "dct-safe",
+   "jobs": [
+    "dc-ops"
+   ],
+   "kind": "tech",
+   "words": "What is lockout/tagout?",
+   "src": [
+    "Glassdoor, engineering technician, several employers, no date",
+    "https://static.glassdoor.fr/Interview/engineering-technician-interview-questions-SRCH_KO0,22_IP7.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DC-110",
+   "ref": "dcc-power",
+   "jobs": [
+    "dc-ops"
+   ],
+   "kind": "tech",
+   "words": "What is the difference between an ATS and an STS, and between N+1 and 2N?",
+   "src": [
+    "Glassdoor, data center engineering operations, several employers, no date",
+    "https://www.glassdoor.com/Interview/data-center-engineering-operations-interview-questions-SRCH_KO0,34.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DC-111",
+   "ref": "dco-chill",
+   "jobs": [
+    "dc-ops"
+   ],
+   "kind": "tech",
+   "words": "What is the difference between a CRAH and a CRAC?",
+   "src": [
+    "Glassdoor, data center engineering operations, several employers, no date",
+    "https://www.glassdoor.com/Interview/data-center-engineering-operations-interview-questions-SRCH_KO0,34.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DC-112",
+   "ref": "dct-safe",
+   "jobs": [
+    "dc-ops"
+   ],
+   "kind": "tech",
+   "words": "How do you isolate equipment before you work on it?",
+   "src": [
+    "Glassdoor, data center engineering operations, several employers, no date",
+    "https://www.glassdoor.com/Interview/data-center-engineering-operations-interview-questions-SRCH_KO0,34.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DC-113",
+   "ref": "dcc-power",
+   "jobs": [
+    "dc-ops"
+   ],
+   "kind": "tech",
+   "words": "Draw the single-line diagram of a data center.",
+   "src": [
+    "Glassdoor, data center engineer, several employers, no date",
+    "https://static.glassdoor.com.br/Interview/data-center-engineer-operations-interview-questions-SRCH_KO0,31_IP17.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DC-114",
+   "ref": "dco-chill",
+   "jobs": [
+    "dc-ops"
+   ],
+   "kind": "tech",
+   "words": "How is the chilled water distributed?",
+   "src": [
+    "Glassdoor, data center engineer, several employers, no date",
+    "https://static.glassdoor.com.br/Interview/data-center-engineer-operations-interview-questions-SRCH_KO0,31_IP17.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DC-115",
+   "ref": "dct-cli",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "tech",
+   "words": "What do you do at a Linux terminal to find a fault?",
+   "src": [
+    "Taro, data center production operations engineer at Meta, 2024",
+    "https://www.jointaro.com/interviews/companies/meta/experiences/data-center-production-operations-engineer-gallatin-tn-january-1-2024-no-offer-negative-a79fdc4b/"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "DC-116",
+   "ref": "dco-chill",
+   "jobs": [
+    "dc-ops"
+   ],
+   "kind": "tech",
+   "words": "Explain the refrigeration cycle, chillers, and dry bulb against wet bulb.",
+   "src": [
+    "Taro, critical environment engineer at Microsoft, 2024",
+    "https://www.jointaro.com/interviews/companies/microsoft/experiences/cet-engineer-ashburn-va-june-1-2024-declined-offer-positive-4d32c68b/"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "DC-117",
+   "ref": "dco-ups",
+   "jobs": [
+    "dc-ops"
+   ],
+   "kind": "tech",
+   "words": "How does a UPS work?",
+   "src": [
+    "Taro, critical environment engineer at Microsoft, 2024",
+    "https://www.jointaro.com/interviews/companies/microsoft/experiences/cet-engineer-ashburn-va-june-1-2024-declined-offer-positive-4d32c68b/"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "DC-118",
+   "ref": "dco-gen",
+   "jobs": [
+    "dc-ops"
+   ],
+   "kind": "tech",
+   "words": "How does the alternator of a generator work?",
+   "src": [
+    "Taro, critical environment engineer at Microsoft, 2024",
+    "https://www.jointaro.com/interviews/companies/microsoft/experiences/cet-engineer-ashburn-va-june-1-2024-declined-offer-positive-4d32c68b/"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "DC-119",
+   "ref": "dcc-power",
+   "jobs": [
+    "dc-ops"
+   ],
+   "kind": "tech",
+   "words": "Walk me through the single-line diagram of a data center.",
+   "src": [
+    "Taro, critical environment engineer at Microsoft, 2024",
+    "https://www.jointaro.com/interviews/companies/microsoft/experiences/cet-engineer-ashburn-va-june-1-2024-declined-offer-positive-4d32c68b/"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "DC-120",
+   "ref": "dco-chill",
+   "jobs": [
+    "dc-ops"
+   ],
+   "kind": "tech",
+   "words": "How does a chiller work, what does high pressure mean, and how does a CRAC differ from a CRAH?",
+   "src": [
+    "Taro, engineering operations technician at Amazon, 2024",
+    "https://www.jointaro.com/interviews/companies/amazon/experiences/engineering-and-operations-technician-eot-frankfurt-am-main-june-1-2024-no-offer-neutral-9fbdf7eb"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "DC-121",
+   "ref": "",
+   "jobs": [
+    "dc-ops"
+   ],
+   "kind": "tech",
+   "words": "Which types of circuit breaker are there, and how do you set them?",
+   "src": [
+    "Taro, engineering operations technician at Amazon, 2024",
+    "https://www.jointaro.com/interviews/companies/amazon/experiences/engineering-and-operations-technician-eot-frankfurt-am-main-june-1-2024-no-offer-neutral-9fbdf7eb"
+   ],
+   "year": 2024
+  }
+ ],
+ "refs": {
+  "dct-diag": {
+   "ask": "A server is down or will not start. How do you troubleshoot it?",
+   "also": [
+    "The lights are on, but there is no picture and no BIOS screen. What do you do?",
+    "A server is offline. Is it the hardware, the network or the power?",
+    "A server is completely dead, with no lights. What do you do?"
+   ]
+  },
+  "dct-hw": {
+   "ask": "What are the main parts of a server, and which ones can you replace while it runs?",
+   "also": [
+    "Which parts does a server need to work?",
+    "How do you replace a motherboard or a CPU?",
+    "Which kinds of disk and memory do you know?"
+   ]
+  },
+  "dct-fiber": {
+   "ask": "A fiber link is down. What do you check?",
+   "also": [
+    "Which types of fiber are there?",
+    "When do you use fiber, and when copper?",
+    "How do you clean a fiber cable?"
+   ]
+  },
+  "dct-cli": {
+   "ask": "Which Linux commands do you use to find a fault on a server?",
+   "also": [
+    "A server has no network. Which commands do you run?",
+    "Which command shows the health of a drive, and which one lists the hardware?",
+    "How do you find out which card is in which PCI slot?"
+   ]
+  },
+  "dct-stor": {
+   "ask": "Explain RAID, and how you replace a failed drive safely.",
+   "also": [
+    "What is the difference between RAID 0, 1, 5 and 10?",
+    "Which RAID level would you use for two drives, and which for six?"
+   ]
+  },
+  "dct-rack": {
+   "ask": "Why does a server have two power supplies, and how do you cable them?",
+   "also": [
+    "How do you rack a new server?"
+   ]
+  },
+  "dct-safe": {
+   "ask": "Something at the rack is not safe or does not match the ticket. What do you do?",
+   "also": [
+    "The serial number in the bay does not match the ticket. What do you do?",
+    "What is lockout/tagout?",
+    "A contractor wears no protective equipment. What do you do?",
+    "Would you work on live parts in an emergency?"
+   ]
+  },
+  "dco-ups": {
+   "ask": "How does a UPS work, and what does it mean when it is on bypass?",
+   "also": [
+    "Which part of a UPS turns AC into DC?",
+    "There is a power outage. Troubleshoot it, starting at the UPS."
+   ]
+  },
+  "dco-gen": {
+   "ask": "How does a diesel generator make electricity, and how do you know that it will start?",
+   "also": [
+    "The utility fails, and the transfer switch does not switch. What do you do?",
+    "Two generators run in parallel, and one carries more load. What do you check?"
+   ]
+  },
+  "dco-chill": {
+   "ask": "Explain the refrigeration cycle, and how it cools a data center.",
+   "also": [
+    "How does a chiller work?",
+    "What is the difference between dry bulb and wet bulb?",
+    "The building management system shows a hot spot. What do you do?"
+   ]
+  },
+  "dco-fire": {
+   "ask": "Which fire systems does a data hall have, and what do their alarms mean?",
+   "also": [
+    "What do you know about fire suppression in a data center?"
+   ]
+  }
+ },
+ "missing": [
+  {
+   "ask": "What are the settings of a circuit breaker (long time, short time, instantaneous, ground fault)?",
+   "rows": [
+    "DC-099",
+    "DC-121"
+   ],
+   "jobs": [
+    "dc-ops"
+   ],
+   "why": "No part explains the four settings of a trip unit. Two reports, both at Amazon. The checked answer is ready as point G7 in research/66-check-datacenter-supply.md."
+  },
+  {
+   "ask": "What is the difference between delta and wye?",
+   "rows": [
+    "DC-098"
+   ],
+   "jobs": [
+    "dc-ops"
+   ],
+   "why": "No part explains the two ways to connect three phases. One list without a date. A source is named in research/66-check-datacenter-supply.md, under Useful."
+  }
+ ],
+ "dupes": []
+}

@@ -137,7 +137,7 @@
 
   // ------------------------------------------------------------ questions to ask them
   var WORKS = {
-    'aws-support': 'the support cases', 'it-gov': 'the tickets', support: 'the customer problems', devops: 'the incidents and pipeline problems', 'dc-tech': 'the hardware and network faults', solutions: 'the customer problems',
+    'aws-support': 'the support cases', 'it-gov': 'the tickets', support: 'the customer problems', devops: 'the incidents and pipeline problems', 'dc-tech': 'the hardware and network faults', 'dc-ops': 'the alarms and the maintenance work', solutions: 'the customer problems',
     fde: 'the customer deployments', implementation: 'the customer accounts', gtm: 'the workflows to build', 'analytics-eng': 'the data models and reports', 'data-analyst': 'the questions you get from the business', 'data-eng': 'the data pipelines',
     'data-sci': 'the problems to model', 'ai-eng': 'the AI features in progress', swe: 'the projects in progress', bizops: 'the reports and process problems', controls: 'the schedule and cost problems', pm: 'the projects',
     procure: 'the purchases and suppliers', logistics: 'the supply and shipping problems', ie: 'the process problems', 'dc-capacity': 'the capacity questions', calls: 'the tasks'

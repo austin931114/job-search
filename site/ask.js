@@ -378,18 +378,23 @@
   // ------------------------------------------------------------ employers
   // employer(text): the jobs whose interviews at an employer are reported, as [{ name, job, n }], at most 4, most reports first. text: the
   // first letters of its name (3 or more, and no word of a job title, such as data), the whole name, or its name and more, such as
-  // "amazon data engineer". Then the jobs that the other words fit come alone. [] when no report names such an employer.
+  // "amazon data engineer". Then the jobs that the other words fit come alone: first a job with these words next to each other in one of its
+  // titles, because a chief engineer of a data center is no data engineer. [] when no report names such an employer.
   function employer(text) {
     function low(s) { return String(s || '').toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, ' ').trim(); }
     function glued(s) { return s.replace(/ /g, ''); }
     function title(j) { return low([j.name].concat(j.also || []).join(' ')); }
+    function fits(j, words) {
+      var near = ' ' + words.join(' ');
+      return [j.name].concat(j.also || []).some(function (s) { return (' ' + low(s)).indexOf(near) >= 0; }) ? 2 : words.every(function (w) { return (' ' + title(j)).indexOf(' ' + w) >= 0; }) ? 1 : 0;
+    }
     var t = low(text), by = (window.ASKED || {}).by || {}, out = [], start = glued(t).length > 2 && !M().jobs().some(function (j) { return split(title(j)).indexOf(t) >= 0; });
     Object.keys(by).forEach(function (name) {
-      var n = low(name), more = t.indexOf(n + ' ') === 0 ? split(t.slice(n.length)) : [], l, fit;
+      var n = low(name), more = t.indexOf(n + ' ') === 0 ? split(t.slice(n.length)) : [], l, best;
       if (!t || !(glued(n) === glued(t) || (start && glued(n).indexOf(glued(t)) === 0) || more.length)) return;
       l = Object.keys(by[name]).filter(function (j) { return M().job(j); }).map(function (j) { return { name: name, job: j, n: by[name][j] }; });
-      fit = l.filter(function (x) { var says = ' ' + title(M().job(x.job)); return more.every(function (w) { return says.indexOf(' ' + w) >= 0; }); });
-      out = out.concat(fit.length ? fit : l);
+      best = Math.max.apply(null, l.map(function (x) { return fits(M().job(x.job), more); }));
+      out = out.concat(l.filter(function (x) { return fits(M().job(x.job), more) === best; }));
     });
     return sorted(out, function (a, b) { return b.n - a.n; }).slice(0, 4);
   }
@@ -536,7 +541,7 @@
   function key(o) { return SP().key(o); }
   // A list needs 220 questions for a full plan of 2 days. When the round has fewer, the questions of the family's other rounds
   // follow, then the rest of its topics, then the questions of the job families next to it. They have later: true.
-  var NEAR = { 'it-gov': 'support aws-support', 'dc-tech': 'dc-capacity support', gtm: 'bizops fde', controls: 'pm dc-capacity implementation', pm: 'controls implementation', procure: 'logistics ie dc-capacity pm bizops', logistics: 'procure ie dc-capacity pm bizops', ie: 'logistics procure dc-capacity pm bizops', 'dc-capacity': 'pm procure ie bizops', calls: 'support implementation' };
+  var NEAR = { 'it-gov': 'support aws-support', 'dc-tech': 'dc-ops support', 'dc-ops': 'dc-tech dc-capacity support', gtm: 'bizops fde', controls: 'pm dc-capacity implementation', pm: 'controls implementation', procure: 'logistics ie dc-capacity pm bizops', logistics: 'procure ie dc-capacity pm bizops', ie: 'logistics procure dc-capacity pm bizops', 'dc-capacity': 'pm procure ie bizops', calls: 'support implementation' };
   var FULL = 220, LATER = { recruiter: ['final', 'tech', 'test'], test: ['tech', 'final', 'recruiter'], tech: ['final', 'test', 'recruiter'], final: ['tech', 'recruiter', 'test'] };
   // The order. A question is worth its reports for the round. 50 reports on the job's other rounds count as one (OTHER).
   // The most reported questions alone are a bad start, because five of them can be puzzles. So:
@@ -786,7 +791,7 @@
     'code-data': 'messy data', 'code-build': 'small programs', 'code-puzzle': 'code puzzles', 'python-deep': 'Python', 'code-read': 'reading code', langs: 'programming languages', scripts: 'scripts',
     'design-how': 'design questions', 'design-defend': 'design changes', 'design-connect': 'connecting systems', ipaas: 'integration platforms', 'design-blocks': 'rate limits', 'design-backend': 'backend design', 'design-access': 'customer access', 'design-cloud': 'app uptime', 'design-live': 'going live', 'design-infra': 'infrastructure design',
     plan: 'project schedules', 'pm-risk': 'project risk', 'pm-people': 'stakeholders', 'pm-budget': 'project budgets', 'pm-agile': 'Agile', vendors: 'vendors', p6: 'Primavera P6', 'pm-tools': 'tracking tools', changes: 'change orders', procore: 'Procore', 'pm-sysdesign': 'system design', 'pm-techbasics': 'technical basics', 'program-sense': 'program plans', 'pm-implement': 'go-live', 'pm-capital': 'capital projects',
-    'dc-build': 'data center construction', 'dc-power': 'power and cooling', 'dc-capacity': 'capacity planning', 'dc-data': 'facility data', 'dc-supply': 'lead times', hw: 'server hardware', gpu: 'GPU clusters', 'hw-safety': 'rack safety',
+    'dc-build': 'data center construction', 'dc-power': 'power and cooling', 'dc-plant': 'generators and chillers', 'dc-capacity': 'capacity planning', 'dc-data': 'facility data', 'dc-supply': 'lead times', hw: 'server hardware', gpu: 'GPU clusters', 'hw-safety': 'safety and cables',
     ie: 'industrial engineering', 'sc-case': 'supply chain cases', demand: 'demand forecasts', 'ship-data': 'shipment data', 'last-mile': 'last-mile delivery', 'trade-risk': 'supplier risk',
     salesops: 'sales forecasts', 'crm-data': 'CRM data', 'crm-admin': 'CRM setup', routing: 'lead routing', 'ops-case': 'sales operations', 'gtm-build': 'lead tools', attribution: 'attribution', 'growth-ops': 'contract awards', payments: 'payment networks', credit: 'credit risk', 'id-fraud': 'identity fraud', 'fraud-score': 'fraud scores', health: 'healthcare data', 'hc-exchange': 'health records', 'hc-payment': 'Medicare claims', 'hc-plans': 'health plans', 'hr-data': 'HR data', gov: 'public sector data', 'audit-controls': 'audits', 'fin-records': 'message records', 'sec-frameworks': 'security frameworks', 'privacy-laws': 'privacy laws',
     'ind-how': 'the industry', 'ind-fin': 'fintech', 'ind-dc': 'cloud and chips', 'ind-health': 'healthcare', 'ind-saas': 'B2B SaaS', 'ind-gov': 'public sector', 'ind-sec': 'security', 'ind-ad': 'ad fees', 'ind-build': 'construction', 'ind-voice': 'voice agents', 'ind-human': 'human services', 'ind-grants': 'grants', 'ind-fedbuy': 'federal buying', 'ind-crypto': 'crypto', 'ind-market': 'order books', 'ind-tax': 'sales tax', 'ind-retail': 'retail data', 'ind-commerce': 'ecommerce', 'ind-xslt': 'XSLT', 'ind-ctv': 'connected TV'

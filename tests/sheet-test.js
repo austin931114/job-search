@@ -17,7 +17,7 @@ const V = (id) => C.VERSIONS.find((v) => v.id === id), ctx = (o, v, mine) => R.c
 
 // ---------------------------------------------------------------- the plan makes the sheet
 const topicsOf = (s, id) => (area(s, id) ? area(s, id).topics.map((t) => t.id) : []);
-// The sheet of every plan: 23 jobs with 4 rounds each.
+// The sheet of every plan: 24 jobs with 4 rounds each.
 const KINDS = ['recruiter', 'test', 'tech', 'final'], JOBS = Object.keys(W.ASKED.jobs), PLANS = JOBS.flatMap((j) => KINDS.map((k) => ({ name: j + ' ' + k, kind: k, o: plan(j, k), s: C.sheet(plan(j, k)) })));
 let odd, sheet = C.sheet(AWS), net = area(sheet, 'net');
 check('AWS support, technical round: the sheet has Networking', !!net && net.name === 'Networking', sheet.areas.map((a) => a.id));
@@ -30,7 +30,7 @@ const homeOf = (id) => area(sheet, 'net').topics.find((t) => t.concepts.some((c)
 check('a concept of two topics stands in the one that names it earlier', homeOf('security-group') === 'firewalls' && homeOf('subnet') === 'ip', homeOf('security-group') + ' ' + homeOf('subnet'));
 const other = C.sheet(plan('devops'));
 check('another job gives another sheet: DevOps has other topics first', topicsOf(other, 'net')[0] !== topicsOf(sheet, 'net')[0] && shown(area(other, 'net'), '15').join() !== shown(net, '15').join(), topicsOf(other, 'net').join(' '));
-check('a job without a topic does not get it: a data center technician has IP addresses and commands only', topicsOf(C.sheet(plan('dc-tech')), 'net').join(' ') === 'ip net-tools', topicsOf(C.sheet(plan('dc-tech')), 'net').join(' '));
+check('a job without a topic does not get it: a data center technician has five of the topics on networks', topicsOf(C.sheet(plan('dc-tech')), 'net').join(' ') === 'ip tcp dns vpc net-tools', topicsOf(C.sheet(plan('dc-tech')), 'net').join(' '));
 check('business operations has no Networking', !area(C.sheet(plan('bizops')), 'net'));
 odd = PLANS.flatMap((p) => p.s.areas.flatMap((a) => ['15', '60'].filter((v) => !shown(a, v).length).map((v) => p.name + ' ' + a.id + ' ' + v)));
 check('every version has every area of its plan, so the reader always knows where they are', !odd.length, odd);
@@ -139,7 +139,7 @@ PLANS.forEach((p) => C.VERSIONS.forEach((v) => {
 }));
 check('all three versions of every plan can be drawn', !broken.length, broken);
 check('the row on the start page and in My plan names the lengths that there are', C.VERSIONS.every((v) => W.Ask.sheetRow(AWS).includes(v.name)), W.Ask.sheetRow(AWS));
-check('in every plan of ' + JOBS.length + ' jobs, 15 min has 1,500 words at most and 60 min 10,000', JOBS.length === 23 && V('15').words === 1500 && V('60').words === 10000 && !long.length, long);
+check('in every plan of ' + JOBS.length + ' jobs, 15 min has 1,500 words at most and 60 min 10,000', JOBS.length === 24 && V('15').words === 1500 && V('60').words === 10000 && !long.length, long);
 console.log('      AWS support, technical round: ' + ['15', '60'].map((v) => v + ' min ' + nw(bareText(R.list(ctx(AWS, v)))) + ' of ' + V(v).words + ' words').join(', '));
 check('15 min for AWS support tells TCP from UDP', R.list(ctx(AWS, '15')).includes('TCP and UDP'));
 check('... and 60 min a refused connection from a timeout, the gateway errors from each other, and 401 from 403', ['Refused and timeout', '502', '503', '504', '401 and 403'].every((x) => R.list(ctx(AWS, '60')).includes('<th scope="row">' + x + '</th>')));

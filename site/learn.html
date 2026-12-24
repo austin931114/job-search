@@ -74,7 +74,7 @@ header.top { position: sticky; }
 .qa { padding: 0.8rem 0; }
 .qa:first-child { padding-top: 0; }
 .qa + .qa { border-top: 1px solid var(--hair); }
-.qa .a > :last-child { margin-bottom: 0; }
+.qa .a > :last-child:not(.term) { margin-bottom: 0; }
 @media (max-width: 40rem) {
   .jumps { flex-wrap: nowrap; margin: 0 -1.15rem 1rem; padding: 0 1.15rem; overflow-x: auto; scrollbar-width: none; }
   .jumps::-webkit-scrollbar { display: none; }

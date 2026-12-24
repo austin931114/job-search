@@ -3,12 +3,13 @@ window.CONCEPTS.add('dc', {
   topics: {
     'dc-build': 'dh-commissioning dh-levels long-lead dh-energization dh-loadbank dh-ist dh-script dh-gonogo dh-issues dh-turnover ofci',
     'dc-power': 'dh-chain ups generator ats pdu n-plus-1 two-n tier pue hot-aisle crac liquid-cooling',
-    'dc-capacity': 'dh-limits rack-unit power-density usable-capacity contracted-capacity stranded-capacity dh-sellable capacity-forecast cage cross-connect dcim dh-cmms',
+    'dc-plant': 'refrigeration-cycle ups static-bypass generator dh-genfreq chilled-water cooling-tower wet-bulb wet-stacking dh-cmms blowdown',
+    'dc-capacity': 'dh-limits rack-unit power-density usable-capacity contracted-capacity stranded-capacity dh-sellable capacity-forecast cage cross-connect dcim',
     'dc-data': 'bms epms scada bms-point historian interval-data billing-demand design-phases',
     'dc-supply': 'supply-lead-time back-schedule safety-stock mrp dh-bom net-requirement purchase-order shortage-report expediting incoterms fob',
     hw: 'server hot-swap psu dimm ecc drive raid smart nic bmc post dh-diag',
     gpu: 'dh-gpu dh-links infiniband roce xid-error dh-xidsteps dcgm row-remapping gpu-device-plugin mig gpu-time-slicing dh-cluster',
-    'hw-safety': 'dh-stop esd loto mop sanitize ab-feed iec-c13-c19 dh-wiring cat6a fiber optic patch-cord'
+    'hw-safety': 'dh-stop loto esd fiber optic mop dh-fire ab-feed iec-c13-c19 sanitize dh-wiring cat6a'
   },
   lines: {
     'dh-commissioning': 'Tests what was built against the owner\'s requirements',
@@ -34,6 +35,14 @@ window.CONCEPTS.add('dc', {
     'hot-aisle': 'Racks face front to front (cold), back to back (hot)',
     crac: 'Cools room air with its own compressor and refrigerant circuit',
     'liquid-cooling': 'Carries heat away in liquid at the rack or chip',
+    'refrigeration-cycle': 'Compressor, condenser, expansion valve, evaporator: carries heat from cold to warm',
+    'static-bypass': 'Load runs straight from the utility; no battery stands behind it',
+    'dh-genfreq': 'Frequency = turns per minute × poles ÷ 120',
+    'chilled-water': 'Cold water from a chiller, carrying heat out of the data hall',
+    'cooling-tower': 'Rejects heat by evaporating a small part of the water',
+    'wet-bulb': 'Lowest temperature that evaporation alone can reach in the air',
+    'wet-stacking': 'Unburned fuel in the exhaust of a diesel with too little load',
+    blowdown: 'Water drained from a cooling tower because its minerals are too strong',
     'dh-limits': 'Space, power or cooling can run short and strand the rest',
     'rack-unit': 'Height unit for rack equipment: 1U = 1.75 inches',
     'power-density': 'Power per rack; Uptime Institute\'s 2026 survey: high density from 30 kW',
@@ -98,7 +107,7 @@ window.CONCEPTS.add('dc', {
     cat6a: '10GBASE-T: Cat6A up to 100 m, Cat6 only about 55 m',
     fiber: 'Single-mode for long reach, multimode for short reach',
     optic: 'Plug-in module that turns electrical signals into light for fiber',
-    'patch-cord': 'Short cable between a device port and a patch panel'
+    'dh-fire': 'Smoke detectors, pre-action sprinklers, gas in some rooms; signals: alarm, supervisory, trouble'
   },
   cards: {
     'dh-commissioning': { name: 'Commissioning', what: 'design-phases.vs:1', how: 'pm-commissioning.points:3', ex: 'pm-commissioning.deep:58', vs: '-', texts: 'pm-dcbuild' },
@@ -126,6 +135,16 @@ window.CONCEPTS.add('dc', {
     crac: { how: '2', ex: '1', vs: '1', not: 'a CRAH', also: 'crah chiller chilled-water cooling-tower economizer' },
     'liquid-cooling': { how: '1-2', ex: '1', vs: '1', not: 'a rear-door heat exchanger', also: 'rdhx w-class' },
 
+    'refrigeration-cycle': { how: '1-2', ex: '1', vs: '1', not: 'evaporative cooling', texts: 'dco-chill', also: 'chiller' },
+    'static-bypass': { how: 'dco-ups.points:1 1-2', ex: '1-2', vs: '1-2', not: 'a maintenance bypass', texts: 'dco-ups', also: 'rectifier inverter' },
+    'dh-genfreq': { name: 'Generator speed and frequency', what: 'dco-gen.points:2/1', how: 'dco-gen.points:1', ex: 'dco-gen.points:2/2', vs: '-', texts: 'dco-gen' },
+    'chilled-water': { how: '1', ex: '1', vs: '1', not: 'the facility water of liquid cooling' },
+    'cooling-tower': { how: '1 test:1', ex: '1', vs: '1', not: 'a dry cooler' },
+    'wet-bulb': { how: '1-2', ex: '1', vs: '1', not: 'dry bulb' },
+    'wet-stacking': { how: '1-2 dco-gen.points:4', ex: '1-2', vs: '1', not: 'a lack of fuel', also: 'load-bank' },
+    'dh-cmms': { name: 'Maintenance and the CMMS', what: 'psk-cmms.short:1', how: 'psk-cmms.short:2-3', ex: 'psk-cmms.points:2', vs: 'psk-cmms.next:1/1', not: 'a DCIM tool', texts: 'psk-cmms' },
+    blowdown: { how: '1-3', ex: '1', vs: '1-2', not: 'evaporation' },
+
     'dh-limits': { name: 'Capacity limits', what: 'stranded-capacity.more:1', how: 'psk-cmms.trap:2/3', ex: 'dcc-capacity.deep:1/2-4', vs: '-', texts: 'dcc-capacity' },
     'rack-unit': { how: '1', ex: '1', vs: '-' },
     'power-density': { how: '1-2', ex: '1', vs: '-' },
@@ -137,7 +156,6 @@ window.CONCEPTS.add('dc', {
     cage: { how: '1', ex: '1', vs: '-', also: 'remote-hands flat-rate-power metered-power wholesale-retail powered-shell' },
     'cross-connect': { how: '1', ex: '1', vs: '1', not: 'cabling inside one rack' },
     dcim: { how: '1', ex: '1', vs: '1', not: 'a BMS' },
-    'dh-cmms': { name: 'Maintenance and the CMMS', what: 'psk-cmms.short:1', how: 'psk-cmms.short:2-3', ex: 'psk-cmms.points:2', vs: 'psk-cmms.next:1/1', not: 'a DCIM tool', texts: 'psk-cmms' },
 
     bms: { how: '1', ex: '1', vs: '1', not: 'an EPMS', texts: 'ginf-dcdata' },
     epms: { how: '1', ex: '1', vs: '1', not: 'a BMS' },
@@ -169,7 +187,7 @@ window.CONCEPTS.add('dc', {
     nic: { how: 'test:1-2', ex: '1', vs: '1', not: 'the BMC port' },
     bmc: { how: '2', ex: '1', vs: '1', not: 'the BIOS', also: 'ipmi redfish sel uid' },
     post: { how: '1', ex: '-', vs: '1', not: 'an OS crash', also: 'beep-code firmware' },
-    'dh-diag': { name: 'Fault diagnosis', what: 'troubleshoot.short:1', how: 'troubleshoot.test:1 dct-diag.points:2', ex: 'minimum-config.ex:1-2', vs: '-', texts: 'dct-diag linux#hot', also: 'minimum-config alarm' },
+    'dh-diag': { name: 'Fault diagnosis', what: 'troubleshoot.short:1', how: 'troubleshoot.test:1 dct-diag.points:2', ex: 'minimum-config.ex:1-2', vs: '-', texts: 'dct-diag dct-cli linux#hot', also: 'minimum-config alarm' },
 
     'dh-gpu': { name: 'Healthy GPU node', what: 'ginf-gpu.short:1', how: 'ginf-gpu.points:1/2-4', ex: 'ginf-gpu.deep:2/2', vs: '-', texts: 'ginf-gpu' },
     'dh-links': { name: 'Links between GPUs', what: 'ginf-gpu.points:3/2', how: 'ginf-gpu.deep:17/1-2', ex: '-', vs: '-' },
@@ -193,9 +211,9 @@ window.CONCEPTS.add('dc', {
     'iec-c13-c19': { how: '1', ex: '1', vs: '1', not: 'C19 and C20' },
     'dh-wiring': { name: 'T568A and T568B wiring', what: 'network#cable.what:1-2', how: 'network#cable.what:3-4', ex: 'network#cable.points:1', vs: '-', texts: 'network#cable' },
     cat6a: { how: '1-2', ex: '1', vs: '1', not: 'fiber' },
-    fiber: { how: 'dct-rack.trap:3/2-3', ex: 'fiber.more:1-2', vs: '1', not: 'copper cable', also: 'mpo' },
-    optic: { how: 'dct-rack.trap:2/2-3', ex: '1', vs: '1', not: 'a DAC cable' },
-    'patch-cord': { how: '1', ex: '-', vs: '1', not: 'a permanent link', also: 'bend-radius' }
+    fiber: { how: 'dct-fiber.trap:2/2-3', ex: 'fiber.more:1-2', vs: '1', not: 'copper cable', texts: 'dct-fiber', also: 'patch-cord mpo bend-radius' },
+    optic: { how: 'dct-fiber.trap:1/2-3', ex: '1', vs: '1', not: 'a DAC cable' },
+    'dh-fire': { name: 'Fire systems in a data hall', what: 'dco-fire.short:1-3', how: 'dco-fire.short:4-7', ex: 'supervisory-signal.ex:1-2', vs: 'pre-action.vs:1', not: 'a wet pipe sprinkler', texts: 'dco-fire', also: 'pre-action clean-agent supervisory-signal thermal-runaway' }
   },
   titles: {},
   short: 'rpp dx sas-sata bios-uefi udp rest-api erp reorder-point purchase-order service-level-agreement',
@@ -208,6 +226,7 @@ window.CONCEPTS.add('dc', {
     GSA: ['General Services Administration', 'gi-cap-workplace.deep:1'],
     UCC: ['Uniform Commercial Code', 'dcc-supply.trap:3'],
     ESDA: ['ESD Association', 'https://www.esda.org/'],
+    NFPA: ['National Fire Protection Association', 'https://www.nfpa.org/'],
     SATA: ['Serial ATA', 'sas-sata.short:1'],
     SAS: ['Serial Attached SCSI', 'sas-sata.short:1'],
     AC: ['alternating current', 'https://www.energy.gov/articles/war-currents-ac-vs-dc-power'],
@@ -237,6 +256,7 @@ window.CONCEPTS.add('dc', {
         ['15', 'pue', 'PUE', 'Total facility energy divided by IT energy', 'dcc-cooling.points:1'],
         ['60', 'mrp', 'Net requirement', 'net-requirement.short'],
         ['60', 'ups', 'kW', 'kVA × power factor', 'kw.more:1'],
+        ['60', 'dh-genfreq', 'Frequency of a generator', 'Turns per minute × poles ÷ 120', 'dco-gen.points:2/1'],
         ['full', 'ab-feed', 'Three-phase kVA', 'three-phase.more:1']
       ],
       numbers: [
@@ -288,6 +308,7 @@ window.CONCEPTS.add('dc', {
       ['15', 'crac', 'CRAC and CRAH', 'crah.vs:1 crac.vs:1'],
       ['60', 'ats', 'ATS and STS', 'ats.short:1 ats.vs:1'],
       ['60', 'ups', 'UPS and generator', 'ups.vs:1'],
+      ['60', 'dh-fire', 'Single and double interlock', 'dco-fire.next:2/1-2'],
       ['60', 'tier', 'Tier III and Tier IV', 'fault-tolerant.vs:1 concurrently-maintainable.vs:1'],
       ['15', 'bms', 'BMS and EPMS', 'ginf-dcdata.short:1'],
       ['60', 'usable-capacity', 'Installed and usable capacity', 'installed-capacity.more:2'],

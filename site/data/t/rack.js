@@ -257,8 +257,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "MPO",
       "MTP"
     ],
-    "short": "A fiber connector that holds 12 or 24 fibers in one connector, used for parallel optics and trunk cables.",
-    "more": "Parallel optics for 40G and 100G send and receive on several fibers at once through one MPO. Trunk cables between patch panels use it too. Polarity must line up each transmit fiber with a receive fiber at the far end. Inspect and clean the end face like any other fiber.",
+    "short": "A fiber connector that holds 12, 16 or 24 fibers, used for parallel optics and trunk cables.",
+    "more": "Parallel optics from 40G to 400G send and receive on several fibers at once through one MPO. Trunk cables between patch panels use it too. Polarity must line up each transmit fiber with a receive fiber at the far end. Inspect and clean the end face like any other fiber.",
     "ex": "A 100G short-reach optic that uses parallel fibers takes one 12-fiber MPO instead of an LC pair.",
     "vs": "An LC duplex connector carries two fibers, one for each direction.",
     "test": "An MPO link that stays down after cleaning may have the wrong polarity, not a bad optic.",

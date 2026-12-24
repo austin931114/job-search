@@ -51,7 +51,7 @@ Open `site/index.html` in a browser (or `index.html` at the top, which opens it)
 
 Behind it is one shared knowledge base: a question, term, scenario or guide section is stored once and tagged with every role it serves. The search at the top of every page finds a question, a topic, an employer or a word.
 
-**The order comes from real interviews.** `research_notes/Asked questions by job/` holds the questions of 2,512 reports by candidates, each with its source. `tools/build-asked.mjs` counts them per job and round, and a question says how often it was asked.
+**The order comes from real interviews.** `research_notes/Asked questions by job/` holds the questions of 2,580 reports by candidates, each with its source. `tools/build-asked.mjs` counts them per job and round, and a question says how often it was asked.
 
 **The plan fits the time you have,** from 1 hour to 2 days, or no limit. It ends with the questions that did not fit. A job you applied to brings its own employer card. A second interview, or topics that you add, can join the same plan.
 
@@ -106,8 +106,8 @@ The pages are plain HTML, CSS and JavaScript and need no server and no build ste
 | Path | Content |
 |---|---|
 | `site/data/files.js` | The data files of each kind, in load order. A new data file must be listed here |
-| `site/data/subjects.js` | The subject map: 276 subjects in 21 groups. For each one, what to be able to do, what to read (the best place first), what stays closed until there is time, the same subject in other guides, and which cases, questions, exercises and terms belong to it. The comment at the top explains the fields |
-| `site/data/paths.js` | The study sheets: 23 job families with the titles that belong to them, their rounds, and the subjects of each round in order of importance |
+| `site/data/subjects.js` | The subject map: 277 subjects in 21 groups. For each one, what to be able to do, what to read (the best place first), what stays closed until there is time, the same subject in other guides, and which cases, questions, exercises and terms belong to it. The comment at the top explains the fields |
+| `site/data/paths.js` | The study sheets: 24 job families with the titles that belong to them, their rounds, and the subjects of each round in order of importance |
 | `site/data/picks.js` | Written by `tools/subject-picks.js` from the map and the data: which items each subject shows and which files its page has to load. Don't edit it by hand |
 | `site/ask.js`, `site/data/asked.js`, `site/data/asked-src.js` | The question engine: every text of the guides as one interview question, how often candidates report it, and the plan made from them. `asked.js` is written by `tools/build-asked.mjs`. Don't edit it by hand |
 | `site/concepts.js`, `site/data/concepts.js`, `site/data/concepts/` | The cheat sheet. The files in `data/concepts/`, one for each area, say which concepts a topic has, their short lines, and which checked sentences of the words and texts each one shows. `concepts.js` makes the sheet of a plan from them. `node tests/concepts-test.js --show tcp` prints an entry with the place of every sentence |
@@ -279,6 +279,7 @@ Working notes, raw tables and long reports that nothing used any more were delet
 | `research/65-study-site-organization-2026-12-24.md` | How the study site is organized, held against studies on learning and measured: when a question comes back, how people rate themselves, speed, and what is open |
 | `research/63-check-…`, `64-check-…`, `66-check-…`, `67-check-…` | Fact checks of the site from 2026-12-24, one per area: what is wrong or out of date, with sources, and which topics are missing |
 | `research/68-aws-support-role-and-similar-jobs-2026-12-16.md` | The job at AWS that the interviews are for (10624392) and similar jobs elsewhere: what the team does, what 53 people who say they worked in AWS support report, pay, and what separates those who do well |
+| `research/74-data-center-operations-plan.md` | The plan for data center operations and the new order of the technician plan: what 69 interview reports ask, where the new answers come from, and what is open |
 
 ## How reliable the content is
 

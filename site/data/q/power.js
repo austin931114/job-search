@@ -391,7 +391,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "power"
     ],
     "roles": [
-      "dc-capacity"
+      "dc-capacity",
+      "dc-tech"
     ],
     "imp": {
       "dc-capacity": "more"
@@ -485,6 +486,222 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://download.se.com/files?p_Doc_Ref=SPD_SADE-5TPL8X_EN",
     "from": [
       "supply-gaps-2026-12-23:pw-16"
+    ]
+  },
+  {
+    "id": "pw-17",
+    "t": "power",
+    "topics": [
+      "power"
+    ],
+    "roles": [
+      "dc-tech",
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-tech": "more",
+      "dc-capacity": "less"
+    },
+    "q": "A UPS moved its load to bypass because of an overload. What stands behind these servers now?",
+    "o": [
+      "Nothing in this UPS. They run on plain utility power",
+      "The batteries, for some minutes",
+      "The generator, which is running already",
+      "The inverter, at half of its capacity"
+    ],
+    "a": [
+      0
+    ],
+    "e": "On static bypass an electronic switch feeds the load straight from the utility. The servers still run, but the next power failure takes this side down. So report it at once, and find the alarm that caused it. Eco mode is another case: there the UPS is on bypass on purpose, and the inverter stays ready to take over.",
+    "w": [
+      "",
+      "The batteries feed the inverter, and on bypass the inverter is out of the path.",
+      "The generator starts when the utility fails. A UPS on bypass does not start it.",
+      "The load left the inverter: it failed or is overloaded."
+    ],
+    "s": "https://www.vertiv.com/48ee15/globalassets/products/critical-power/uninterruptible-power-supplies-ups/liebert-nxl-operation-and-maintenance-manual_00.pdf",
+    "from": [
+      "dc-ops-2026-12-24:pw-17"
+    ]
+  },
+  {
+    "id": "pw-18",
+    "t": "power",
+    "topics": [
+      "power"
+    ],
+    "roles": [
+      "dc-tech",
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-tech": "more",
+      "dc-capacity": "less"
+    },
+    "q": "Which part of a UPS turns the AC of the utility into DC?",
+    "o": [
+      "The rectifier",
+      "The inverter",
+      "The static switch",
+      "The battery"
+    ],
+    "a": [
+      0
+    ],
+    "e": "The rectifier makes DC. The DC charges the batteries and feeds the inverter, which makes clean AC for the servers.",
+    "w": [
+      "",
+      "The inverter does the opposite: it makes AC from DC.",
+      "It moves the load between the inverter and bypass. It converts nothing.",
+      "A battery stores DC. It converts nothing."
+    ],
+    "s": "https://www.vertiv.com/48ee15/globalassets/products/critical-power/uninterruptible-power-supplies-ups/liebert-nxl-operation-and-maintenance-manual_00.pdf",
+    "from": [
+      "dc-ops-2026-12-24:pw-18"
+    ]
+  },
+  {
+    "id": "pw-19",
+    "t": "power",
+    "topics": [
+      "power"
+    ],
+    "roles": [
+      "dc-tech",
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-tech": "less",
+      "dc-capacity": "less"
+    },
+    "q": "A standby generator has 4 poles. How fast must it turn to make 60 hertz?",
+    "o": [
+      "1,800 turns a minute",
+      "3,600 turns a minute",
+      "1,500 turns a minute",
+      "900 turns a minute"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Frequency = turns per minute × poles ÷ 120. So the speed is 60 × 120 ÷ 4 = 1,800 turns a minute.",
+    "w": [
+      "",
+      "That fits a generator with 2 poles.",
+      "With 4 poles this makes 50 hertz.",
+      "That fits a generator with 8 poles."
+    ],
+    "s": "https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1011-92_VOL3.pdf",
+    "from": [
+      "dc-ops-2026-12-24:pw-19"
+    ]
+  },
+  {
+    "id": "pw-20",
+    "t": "power",
+    "topics": [
+      "power"
+    ],
+    "roles": [
+      "dc-tech",
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-tech": "more",
+      "dc-capacity": "less"
+    },
+    "q": "A standby generator does not start in its monthly test. What is the most frequent cause?",
+    "o": [
+      "The starting battery",
+      "An empty fuel tank",
+      "Too little coolant",
+      "A fault in the voltage regulator"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Most often it is the starting battery: old plates, loose or dirty connections, or a charger that stayed off after service. That is why the charger is read on every round.",
+    "w": [
+      "",
+      "It happens, also because gauges can stick, but the battery is the most frequent cause.",
+      "Low coolant can stop a start, but the battery is the most frequent cause.",
+      "The regulator holds the voltage once the generator turns. It does not start the engine."
+    ],
+    "s": "https://www.ecmweb.com/maintenance-repair-operations/article/20888304/top-nine-reasons-generators-fail-to-start",
+    "from": [
+      "dc-ops-2026-12-24:pw-20"
+    ]
+  },
+  {
+    "id": "pw-21",
+    "t": "power",
+    "topics": [
+      "power"
+    ],
+    "roles": [
+      "dc-tech",
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-tech": "more",
+      "dc-capacity": "less"
+    },
+    "q": "A diesel generator is started every month, but always without load. Later it blows black smoke. What is the reason?",
+    "o": [
+      "Unburned fuel and carbon have collected in the exhaust",
+      "The fuel tank is almost empty",
+      "The voltage regulator is set too high",
+      "The starting battery is overcharged"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Without load, the engine stays too cool to burn all of its fuel. This is called wet stacking. A few hours with enough load clean the exhaust, often with a load bank.",
+    "w": [
+      "",
+      "An empty tank stops the engine. It does not make the smoke black.",
+      "The regulator holds the voltage. It has nothing to do with the smoke.",
+      "The battery only turns the engine at the start."
+    ],
+    "s": "https://www.ecmweb.com/maintenance-repair-operations/article/20888304/top-nine-reasons-generators-fail-to-start",
+    "from": [
+      "dc-ops-2026-12-24:pw-21"
+    ]
+  },
+  {
+    "id": "pw-22",
+    "t": "power",
+    "topics": [
+      "power"
+    ],
+    "roles": [
+      "dc-tech",
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-tech": "less",
+      "dc-capacity": "less"
+    },
+    "q": "Two generators of the same size feed the same bus. One of them carries more kW than the other. Which controls do you compare first?",
+    "o": [
+      "The governors, which set the fuel",
+      "The voltage regulators",
+      "The transfer switches",
+      "The battery chargers"
+    ],
+    "a": [
+      0
+    ],
+    "e": "More kW means that the engine gets more fuel, and the governor sets the fuel. Uneven kVAR comes from the voltage regulators, which set the current in the field of the rotor.",
+    "w": [
+      "",
+      "They decide how the kVAR is shared, not the kW.",
+      "They choose between utility and generator. They do not share the load.",
+      "They keep the starting batteries full. They have no part in the load."
+    ],
+    "s": "https://weh.maritime.edu/EN-3111/references/Cummins_load_sharing-0056549.pdf",
+    "from": [
+      "dc-ops-2026-12-24:pw-22"
     ]
   }
 ]);
