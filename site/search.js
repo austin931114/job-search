@@ -377,6 +377,20 @@
     'header.top .site-search.full .ss-out{position:static;flex:1 1 auto;width:auto;min-height:0;max-height:none;margin:.5rem -.75rem 0;padding:.25rem .5rem 45vh;border:0;border-radius:0;box-shadow:none;background:none}';
   function style() { if (document.getElementById('ssCss')) return; var s = document.createElement('style'); s.id = 'ssCss'; s.textContent = CSS; document.head.appendChild(s); }
 
+  // Back from a result: the same words, the same results and the same place. What the search shows when its page is left is kept in
+  // this tab, for the address of the page, and drawn again when Back or Forward opens the page.
+  var KEPT = 'prep-search', before = came() ? kept() : {};
+  function came() { var n = window.performance && performance.getEntriesByType && performance.getEntriesByType('navigation')[0]; return !!n && n.type === 'back_forward'; }
+  function kept() { try { return JSON.parse(sessionStorage.getItem(KEPT)) || {}; } catch (e) { return {}; } }
+  function keep(at, x) {
+    var l = kept(), keys;
+    delete l[at];
+    if (x) l[at] = x;
+    keys = Object.keys(l);
+    keys.slice(0, Math.max(0, keys.length - 20)).forEach(function (k) { delete l[k]; });
+    try { sessionStorage.setItem(KEPT, JSON.stringify(l)); } catch (e) {}
+  }
+
   var count = 0, main = null;
   // The words that were found, in color, in a text of a result.
   function marked(text, seen) {
@@ -401,7 +415,8 @@
       out.style.maxHeight = Math.max(180, Math.min(680, h - out.getBoundingClientRect().top - 12)) + 'px';
     }
     function full() { return root.classList.contains('full'); }
-    function open() { root.classList.add('full'); root.parentNode.classList.add('searching'); document.documentElement.classList.add('ss-lock'); input.focus(); if (input.value) draw(); }
+    function cover() { root.classList.add('full'); root.parentNode.classList.add('searching'); document.documentElement.classList.add('ss-lock'); }
+    function open() { cover(); input.focus(); if (input.value) draw(); }
     function shut(back) {
       if (full()) { root.classList.remove('full'); root.parentNode.classList.remove('searching'); document.documentElement.classList.remove('ss-lock'); input.value = ''; out.innerHTML = ''; if (back) opener.focus(); }
       show(false); choose(-1);
@@ -483,6 +498,18 @@
     if (window.visualViewport) window.visualViewport.addEventListener('resize', function () { if (!out.hidden) fit(); });
     if (o.value) input.value = o.value;
     if (input.value || document.activeElement === input) { load(function () {}); draw(); }
+    var name = o.inline ? 'page ' : 'bar ', was = !o.pick && before[name + location.href];
+    delete before[name + location.href];
+    if (was) {
+      input.value = was.text; o.full = was.kind;
+      // A phone: the search covers the page again, and the next Back closes it.
+      if (was.full && opener && opener.offsetParent) { cover(); P().layer(full, function () { shut(true); }); }
+      load(function () { draw(); if (o.inline) window.scrollTo(0, was.top); else out.scrollTop = was.top; });
+    }
+    if (!o.pick) window.addEventListener('pagehide', function () {
+      if (!document.body.contains(root)) return;
+      keep(name + location.href, input.value.trim().length > 1 && !out.hidden ? { text: input.value, kind: o.full || '', full: full(), top: Math.round(o.inline ? window.scrollY : out.scrollTop) } : null);
+    });
     return { root: root, input: input, set: function (text) { input.value = text; draw(); }, clear: function () { input.value = ''; draw(); }, focus: function () { if (opener && opener.offsetParent) open(); else input.focus(); } };
   }
   // The field in the top bar (common.js nav()).

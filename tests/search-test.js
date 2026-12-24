@@ -122,6 +122,47 @@ SAME.forEach(([x, y]) => {
   check('no em dash, no old word on the results', !Object.values(S.KINDS).some((k) => /subject|guide|exercise|scenario|section/i.test(k.join(' '))));
 }
 
+// ---------------------------------------------------------------- Back from a result
+{
+  // A page with the search in its top bar, or with a large field. kind: how the page was opened. store: what the tab keeps.
+  const el = (o) => {
+    const on = {}, cls = new Set(), at = {};
+    return Object.assign({ style: {}, value: '', hidden: false, innerHTML: '', scrollTop: 0, classList: { add: (c) => cls.add(c), remove: (c) => cls.delete(c), contains: (c) => cls.has(c), toggle() {} }, getAttribute: (k) => at[k] || null, setAttribute(k, v) { at[k] = v; }, removeAttribute(k) { delete at[k]; },
+      addEventListener(k, f) { (on[k] = on[k] || []).push(f); }, fire(k, e) { (on[k] || []).forEach((f) => f(e || {})); }, appendChild() {}, contains: () => true, focus() {}, blur() {}, getBoundingClientRect: () => ({ top: 60 }), querySelectorAll: () => [], querySelector: () => null }, o);
+  };
+  const keep = {};
+  ['addEventListener', 'scrollTo', 'scrollY', 'innerHeight', 'performance', 'sessionStorage'].forEach((k) => { keep[k] = W[k]; });
+  const make = W.document.createElement, body = W.document.body.contains, html = W.document.documentElement.classList, href = W.location.href, layer = P.layer;
+  const page = (address, kind, store, phone) => {
+    const hide = [], out = el(), input = el(), opener = el({ offsetParent: phone ? {} : null }), closer = el(), layers = [], root = el({ parentNode: el(), querySelector: (s) => ({ '.ss-in': input, '.ss-open': opener, '.ss-close': closer })[s] }), field = {};
+    Object.assign(W, { addEventListener: (k, f) => { if (k === 'pagehide') hide.push(f); }, scrollY: 0, innerHeight: 800, scrollTo: (x, y) => { W.scrollY = y; }, performance: { getEntriesByType: () => [{ type: kind }] }, sessionStorage: { getItem: (k) => store[k] || null, setItem: (k, v) => { store[k] = v; } } });
+    W.location.href = address; W.document.createElement = () => out; W.document.body.contains = () => true; W.document.documentElement.classList = root.parentNode.classList;
+    P.layer = (on, off) => layers.push({ on, off });
+    W.run('search.js');
+    return { input, out, layers, bar() { W.SiteSearch.bar({ querySelector: () => root }); return this; }, open: () => opener.fire('click'), close: () => closer.fire('click'), type(t) { input.value = t; input.fire('input'); }, leave: () => hide.forEach((f) => f()), full: () => root.classList.contains('full') };
+  };
+  const store = {}, A1 = 'http://x/practice.html', A2 = 'http://x/learn.html?q=1';
+  let a = page(A1, 'navigate', store, true).bar();
+  a.open(); a.type('dns'); a.out.scrollTop = 180; const shown = a.out.innerHTML; a.leave();
+  let b = page(A2, 'navigate', store, true).bar();
+  check('a page that a result opens has an empty search', !b.full() && !b.input.value && !b.out.innerHTML);
+  b.open(); b.type('sql join'); b.leave();
+  a = page(A2, 'back_forward', store, true).bar(); const second = a.input.value; a.leave();
+  a = page(A1, 'back_forward', store, true).bar();
+  check('Back on a phone: the search is open again, with the words, the results and the place', a.full() && a.input.value === 'dns' && a.out.innerHTML === shown && shown.length > 500 && !a.out.hidden && a.out.scrollTop === 180, [a.full(), a.input.value, a.out.scrollTop]);
+  check('and each page has its own words', second === 'sql join', second);
+  check('and the next Back closes it', a.layers.length === 1 && a.layers[0].on() && (a.layers[0].off(), !a.full() && !a.input.value && !a.layers[0].on()));
+  a.leave(); a = page(A1, 'back_forward', store, true).bar();
+  check('a search that was closed stays closed', !a.full() && !a.input.value);
+  a = page(A1, 'navigate', store, false).bar(); a.type('dns'); a.leave(); a = page(A1, 'back_forward', store, false).bar();
+  check('Back on an iPad: the words and the results are there, and nothing covers the page', !a.full() && a.input.value === 'dns' && a.out.innerHTML === shown && !a.out.hidden && !a.layers.length);
+  a.leave(); a = page(A1, 'navigate', store, false).bar();
+  check('a new visit starts with an empty search', !a.input.value && !a.out.innerHTML);
+  for (let i = 0; i < 30; i++) { b = page(A1 + '?n=' + i, 'navigate', store, false).bar(); b.type('dns'); b.leave(); }
+  check('a tab keeps the words of 20 pages at most', Object.keys(JSON.parse(store['prep-search'])).length === 20);
+  Object.assign(W, keep); W.document.createElement = make; W.document.body.contains = body; W.document.documentElement.classList = html; W.location.href = href; P.layer = layer; W.SiteSearch = S;
+}
+
 // ---------------------------------------------------------------- the menu
 {
   let html = '';
