@@ -35,7 +35,7 @@
 
 **Work authorization (what the posting and form say):** The posting has no sponsorship sentence.
 
-**Gates passed (rules of 2026-12-18):** Hard Limit 1, Leesburg is in Northern Virginia. The limits in the private profile: checked. The posting requires "fingerprinting, criminal, credit, and DMV background checks". Hard Limit 3, not senior; top $101,011.68. Hard Limit 4, not Amazon. Hard Limit 5, office desktop support, not remote-hands, cabling-only, field service or electrical trade work. Pay floor: the range reaches $80,000, so it passes the 2026-12-18 rule; the likely start is scored in Block D.
+**Gates passed (rules of 2026-12-18):** Hard Limit 1, Leesburg is in Northern Virginia. The limits in the private profile: checked. Hard Limit 3, not senior; top $101,011.68. Hard Limit 4, not Amazon. Hard Limit 5, office desktop support, not remote-hands, cabling-only, field service or electrical trade work. Pay floor: the range reaches $80,000, so it passes the 2026-12-18 rule; the likely start is scored in Block D. The posting requires "fingerprinting, criminal, credit, and DMV background checks".
 
 ## B) CV Match
 

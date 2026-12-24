@@ -318,6 +318,11 @@
         { q: "How is Redis Cluster different from a ring?", a: "It uses a fixed set of 16,384 hash slots instead. Each primary owns some slots, and growing the cluster means moving whole slots, not rehashing keys. The effect is the same: only the keys in the moved slots travel. [[rd_clus]]" }
       ] },
     names: {
+      next: [
+        { q: "A SQL Server customer says everything is slow. Where do you look first?", a: "At the running requests in `sys.dm_exec_requests` and their wait types. If one is blocked, follow the blocking session to the first one. [[ms_exec ms_block]]" },
+        { q: "In Oracle, what is the difference between a switchover and a failover?", a: "A switchover is planned and loses nothing, and a failover is for a dead primary. Data Guard, Oracle's standby, can do both. [[ora_dg]]" },
+        { q: "Where do the old versions of a changed row go?", a: "PostgreSQL keeps them in the table until vacuum cleans up, and MySQL and Oracle keep them in undo. SQL Server uses a version store in `tempdb`, but only for features that need row versions, such as snapshot isolation. [[pg_vac my_purge ms_tempdb]]" }
+      ],
       deep: [
         "In SQL Server, each database has data files and a log file. tempdb is a system database that everyone shares, and it's created again at every start. [[ms_tempdb]]",
         "Oracle: a switchover is planned and loses nothing. A failover is for a dead primary. [[ora_dg]]"

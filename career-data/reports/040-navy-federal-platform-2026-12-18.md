@@ -37,11 +37,13 @@
 
 **Dealbreaker gate:** no hit.
 1. Location: hybrid in Vienna, VA, a borderline city that the owner's rules include with a flag. (Pensacola, FL is an alternative location, not a requirement.)
-2. The limits in the private profile: checked. The requisition has a Bank Secrecy Act compliance clause.
+2. The limits in the private profile: checked.
 3. Not senior; range $79,200 to $124,500, wholly below $150,000.
 4. Not Amazon or AWS (AWS appears only as one of three acceptable clouds).
 5. Not remote-hands, cabling, field service or trade work.
 6. Travel not stated.
+
+**Also in the posting:** a Bank Secrecy Act compliance clause.
 
 ## B) CV Match
 

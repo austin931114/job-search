@@ -231,7 +231,10 @@
 
     // ------------------------------------------------------------ other engines
     { id: "names", group: "engines", imp: "less", title: "The same thing in four relational databases",
+      why: "Less important: 6 of the 116 candidate reports behind this guide are from Microsoft and 6 from Oracle, and two AWS candidates name SQL Server's `tempdb`. [[r22]] If the posting names an engine, treat that engine's part as More important.",
       what: "The questions stay the same, and only the names change. If the posting names an engine, treat its column as More important.",
+      short: "The questions stay the same in every relational database: is it working or waiting, which statement, and what changed? What changes is where I look. In SQL Server, I'd start with the running requests and their wait types, and follow the blocking session to the first one. Where I still have to learn, I say so, check the documentation before I change anything, and ask a colleague to review my first cases.",
+      points: ["The questions stay the same: is it working or waiting, which statement, and what changed?", "In SQL Server, start with the running requests and their wait types, and follow the blocking session to the first one.", "Name the parts you know in the other engine, such as Oracle's redo log, undo, Data Guard and the AWR report.", "Say openly what you'd still have to learn, and don't pretend to know more.", "Check the documentation before you change anything, and ask a colleague to review your first cases."],
       table: { head: ["Question", "PostgreSQL", "MySQL", "SQL Server, Oracle"],
         rows: [
           ["Who is doing what?", "`pg_stat_activity` [[pg_act]]", "`SHOW FULL PROCESSLIST`", "`sys.dm_exec_requests` [[ms_exec]]. Oracle: `V$SESSION`"],
@@ -245,13 +248,21 @@
         "Learn one engine well, and only the first commands of a second one.",
         "Say it openly: \"I know PostgreSQL best. In SQL Server I'd look for the same thing in the requests view.\""
       ],
+      breaks: [
+        "Pretending to know all four engines. Say which one you know best, and where you'd look for the same thing in the other.",
+        "Answering only \"I'd have to learn that\". Start with what stays the same: the questions, the method, and answers that customers understand.",
+        "Assuming that the defaults are the same. MySQL's default isolation level is Repeatable Read, while the other three use Read Committed. [[my_iso pg_iso ms_iso ora_iso]]"
+      ],
       q: "You know PostgreSQL. Our customers use SQL Server and Oracle. How would you handle that?",
       a: "The questions stay the same in every relational database: is it working or waiting, which statement, what changed? What changes is where I look. In SQL Server, I'd start with the running requests and their wait types, and follow the blocking session to the first one. I've built ETL pipelines on SQL Server, and I've made a data warehouse 20% faster, so this work isn't new to me. Oracle I'd have to learn. I know the names of the parts: the redo log, undo, Data Guard for the standby, and the AWR report, which shows what the database did in one period, such as the bad hour. I wouldn't pretend to know more than that. For the first weeks I'd check the documentation before I change anything, and I'd ask a colleague to review my first cases. What I bring on day one is the method, and answers that customers understand.",
       basis: "work", s: "ms_exec ms_block ora_awr ora_dg",
       own: "Say which database the warehouse ran on, and what you changed to make it 20% faster. They will ask." },
 
     { id: "nosql", group: "engines", imp: "less", title: "MongoDB, DynamoDB, Redis and Snowflake in one page",
+      why: "Less important: go deep only on the engine that the posting names. For AWS support jobs that is DynamoDB, which 56 of 78 postings name, so treat its part as More important there. Of 25 support roles at database and data companies, 7 name MongoDB and 4 name Snowflake. [[r22]]",
       what: "Learn one typical failure for each. That's usually enough, unless the job is at that company.",
+      short: "The limit isn't only for the table: each partition has its own, about a thousand small writes per second. The partition key decides where an item goes, so with today's date as the key, every write lands in one partition while the rest is idle. I'd ask for the key and the exact reason in the error, then spread the writes, for example with a number from zero to nine in the key.",
+      points: ["Each partition has its own limit, about a thousand small writes per second.", "The partition key decides where an item goes, so with today's date as the key, every write lands in one place.", "Ask for the exact reason in the error: the table, an index or a key range.", "Spread the writes, for example with a number from zero to nine in the key, or with a key that already varies.", "Agree on the price with the customer first, because reading a full day then takes ten queries."],
       table: { head: ["Engine", "Where to look first", "The typical failure"],
         rows: [
           ["MongoDB", "`db.currentOp()`, `.explain(\"executionStats\")` [[mg_op mg_plan]]", "`COLLSCAN`: four million documents read to return fifty. Index order: equality, sort, range [[mg_esr]]"],
@@ -264,12 +275,19 @@
         "MongoDB: a member that was away longer than the change log (oplog) reaches back needs a full new copy. [[mg_resync]]",
         "DynamoDB: one Query or Scan call returns at most 1 MB. If rows are missing, the code probably reads only the first page. [[dd_page]]"
       ],
+      breaks: [
+        "Raising the table's capacity. If one key takes most of the writes, more capacity hardly helps, because the limit is in one partition. [[dd_throttle]]",
+        "Adding a number to the key without telling the customer. Reading a full day then takes ten queries, so agree on it first.",
+        "Thinking that rows are missing when a Query returns too few. One call returns at most 1 MB, so the code probably reads only the first page. [[dd_page]]"
+      ],
       q: "DynamoDB refuses some writes, but the table is far below its capacity. How can that be?",
       a: "The limit isn't only for the table. Each partition has its own, about a thousand small writes per second. The partition key decides where an item goes. If the key is today's date, every write of the day lands in the same place, and that one partition is full while the rest of the table is idle. So I'd ask for the key and for the exact reason in the error, because DynamoDB says whether the table, an index or a key range is over the limit. If it's a key range and one key takes most of the writes, more capacity hardly helps. The writes have to be spread out. A quick way is to add a number from zero to nine to the key, so there are ten places. The price is that reading a full day now takes ten queries, so I'd agree on that with the customer first. In the long run, a key that already varies, like the device or the customer, is better.",
       basis: "know", s: "dd_throttle dd_hot" },
 
     { id: "redis", group: "engines", imp: "less", title: "Redis: persistence, copies and Cluster",
       what: "Redis keeps all data in memory. Two optional files bring it back after a restart: RDB snapshots and the AOF log of writes. Replicas keep copies, Sentinel promotes a replica when the primary dies, and Redis Cluster splits the keys over several primaries. [[rd_pers rd_sent rd_clus]]",
+      short: "Redis holds everything in memory, so it needs a file to come back from. RDB is a snapshot, and whatever changed since the last one is lost in a crash; AOF is a log of every write and by default loses about one second. If the whole machine is gone, you need a replica, with Sentinel or Redis Cluster to promote it. So I first ask how many seconds of writes they can afford to lose.",
+      points: ["Everything is in memory, so Redis needs a file to come back from.", "RDB is a snapshot of one moment, and whatever changed since is lost in a crash.", "AOF is a log of every write, and with the default setting a crash loses about one second.", "If the whole machine is gone, its files don't help, so you need replicas, with Sentinel or Redis Cluster to promote one.", "Ask the customer first how many seconds of writes they can afford to lose."],
       why: "Less important for most support jobs: the reported questions on persistence, high availability, clustering and data types all came from one interview at Redis itself. More important if the employer makes Redis or runs it as a service.",
       table: { head: ["Part", "What it does", "What goes wrong"],
         rows: [
@@ -285,12 +303,19 @@
         "`redis-cli -c` follows the cluster's redirects to the node that holds the key. [[rd_clus]]"
       ],
       terms: ["redis-rdb", "redis-aof", "redis-sentinel", "redis-hash-slot", "asynchronous-replication"],
+      breaks: [
+        "Promising that a confirmed write is safe after a failover. Copies are made asynchronously, so writes the old primary had confirmed can be lost. [[rd_sent]]",
+        "Relying on the files alone. They don't help if the whole machine is gone, so you also need replicas.",
+        "Running `redis-check-aof` with `--fix` straight away on a damaged log. Keep a copy of the file first, and run it without `--fix` before you change anything. [[rd_pers]]"
+      ],
       q: "How does Redis keep data safe if the server restarts or dies?",
       a: "Redis holds everything in memory, so it needs a file to come back from. There are two kinds, and you can use both. RDB is a snapshot of all the data at one moment. It's compact and quick to load, but whatever changed since the last snapshot is lost in a crash. AOF is a log of every write, which Redis replays at start. How much you can lose depends on how often it flushes the log to disk: always is the safest and slowest, every second is the default and loses about one second, and no leaves it to the operating system. The log keeps growing, so Redis rewrites it in the background into a shorter list of commands that builds the same data. When both are on, Redis loads the AOF at restart, because it's the more complete one. Files don't help if the whole machine is gone. For that there are replicas, and Sentinel or Redis Cluster to promote one. So my first question to the customer is how many seconds of writes they can afford to lose.",
       basis: "know", s: "rd_pers rd_sent rd_clus" },
 
     { id: "mongo", group: "engines", imp: "less", title: "MongoDB: replica sets, indexes and Atlas",
       what: "MongoDB stores documents. A replica set is one primary and its copies, which elect a new primary if it fails. Indexes and `explain` work much as in a relational database. Sharding splits a collection over several replica sets by a shard key. Atlas is MongoDB's cloud service, which runs all of this for you. [[mg_elec mg_plan mg_shard]]",
+      short: "First the facts: which query, since when, and what changed, such as a deploy, more data or a dropped index. In Atlas I'd open the Query Profiler or the Performance Advisor, then run `explain` on the slowest query and compare documents examined with documents returned. Millions examined to return fifty means a collection scan or a poor index. If the plans look fine, I check the cluster: CPU, memory, disk, and whether an election happened.",
+      points: ["Get the facts: which query, since when, and what changed.", "Open the Query Profiler or the Performance Advisor in Atlas to find the slow operations.", "Run `explain` with execution stats, and compare documents examined with documents returned.", "In a compound index, put the fields tested for equality first, then the sort field, then the range.", "If the plans look fine, check CPU, memory, disk, and whether an election happened."],
       why: "Less important unless the employer makes MongoDB: the reported questions on Atlas and on indexes came from interviews at MongoDB itself.",
       table: { head: ["Problem", "Where to look", "What it usually is"],
         rows: [
@@ -305,12 +330,19 @@
         "Drivers can notice a lost primary and retry certain writes once, so many apps see a pause during an election, not an error. [[mg_elec]]"
       ],
       terms: ["mongodb-replica-set", "mongodb-shard-key"],
+      breaks: [
+        "Adding an index for every slow query. Every index slows writes down a little and needs memory, so first look for an existing one that only needs another field.",
+        "Putting the range field before the sort field out of habit. MongoDB's guideline for most queries is equality first, then sort, then range, which avoids a sort in memory. [[mg_esr]]",
+        "Choosing a shard key that only grows, like a time. Every insert then goes to the same shard. [[mg_skey]]"
+      ],
       q: "A customer on MongoDB Atlas says their queries got slow. Where do you start?",
       a: "First the facts: which query, since when, and did anything change, such as a deploy, much more data, or a dropped index. In Atlas I'd open the Query Profiler or the Performance Advisor, which show the slow operations and suggest indexes. Then I take the slowest query and run explain with execution stats. The two numbers I compare are documents examined and documents returned. If it reads four million documents to return fifty, it's a collection scan or a poor index. For a compound index the order of fields matters: fields tested for equality first, then the sort field, then the range. Before I suggest a new index, I remember that every index slows writes down a little and needs memory, so I look for an existing one that only needs another field. If the plans look fine, I check the cluster itself: CPU, memory, disk, and whether an election happened, because nothing is written until there is a new primary. I'd send the customer the query, the plan and the change I propose, with the reason.",
       basis: "know", s: "mg_pa mg_plan mg_esr mg_elec" },
 
     { id: "cap", group: "copies", imp: "less", title: "Data on many machines: CAP, quorums and consistent hashing",
       what: "When data lives on several machines, two questions come up. Where does each key live? Consistent hashing answers that. And what happens when the machines can't reach each other? The CAP theorem says that during such a split, called a partition, a system has to choose between answering every request (availability) and giving every reader the latest data (consistency). [[cap_brewer cas_dyn]]",
+      short: "Hash modulo the number of servers is simple, but one new server then moves nearly every key. So I'd use consistent hashing: servers and keys sit on one ring, and a new server takes over only the keys next to it. When the machines lose contact, a system can't both answer every request and give every reader the latest write. A bank balance should refuse, while a shopping cart can accept and merge later.",
+      points: ["With hash modulo the number of servers, one new server moves nearly every key.", "With consistent hashing, servers and keys sit on one ring, so a new server moves only the keys next to it.", "When the network splits, a system can't both answer every request and give every reader the latest write.", "Give an example of each choice: a bank balance refuses, and a shopping cart accepts and merges later.", "Quorums are the middle way: with three copies, write to two and read from two."],
       why: "Less important: two reported questions, both from SRE interviews. Know the idea and one example of each.",
       table: { head: ["Idea", "What it means", "Example"],
         rows: [
@@ -325,6 +357,11 @@
         "In Cassandra the consistency level is chosen for each request: `ONE` is fastest, `QUORUM` and `ALL` wait for more copies. [[cas_dyn]]"
       ],
       terms: ["cap-theorem", "consistent-hashing", "read-write-quorum", "replication"],
+      breaks: [
+        "Saying \"pick two of three\" as if it always applied. Splits are rare, and the choice between consistency and availability only matters while one lasts. [[cap_brewer]]",
+        "Placing keys by hash modulo the number of servers. One new server then moves nearly every key. [[cas_dyn]]",
+        "Reading and writing with `ONE` and expecting the newest value. With three copies, write to two and read from two, so every read reaches a copy that has it. [[cas_dyn]]"
+      ],
       q: "How do you decide which machine holds a key, and what happens when the machines lose contact?",
       a: "The simple way to place a key is its hash modulo the number of servers. The problem is that adding one server changes the answer for nearly every key, so nearly all the data moves. Consistent hashing puts servers and keys on one ring of hash values, and a key belongs to the next server on the ring. Add a server and only the keys between it and its neighbor move. Real systems give each server many points on the ring, called virtual nodes, so the load stays even. For lost contact there's the CAP theorem. When the network splits, a system can't both answer every request and give every reader the latest write, so it has to choose. A bank balance should refuse rather than be wrong. A shopping cart can accept and merge later. Brewer, who stated it, later pointed out that splits are rare, so the choice only applies while one lasts. Quorums are the usual middle way: with three copies, write to two and read from two, and every read sees the newest write.",
       basis: "know", s: "cas_dyn cap_brewer" }
