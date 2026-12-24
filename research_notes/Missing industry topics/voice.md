@@ -104,6 +104,13 @@ The STIR/SHAKEN and 10DLC blocks and terms stay Less: no posting names them, and
 - Talkdesk Agent Builder: on the card's list, not on the Talkdesk pages read.
 - Five9 and Level AI: the home page says Level AI is part of Five9, with no date.
 
+## Study modes pass (2026-12-23, evening)
+
+- Each section now has `ask` (the interview question), a short answer of at most 75 words, one-sentence key points, at most 5 follow-ups with answers of at most 30 words, traps of at most 40 words, and three self-test questions in `check`. `when` is gone.
+- Moved to "Deep dive: more follow-up questions" (Less): what happens when the caller goes quiet, what workforce management is, and why a new local number cannot text.
+- Caller ID and 10DLC left the phone section's short answer and key points, because they are tagged Less; they stay in the deep dive and in the two Less traps. The key points now end with Teams compliance recording instead.
+- Detail cut from the quick review moved into the deep dive: Deepgram's 260 ms end of turn, ElevenLabs' filler timing, Genesys' Best Available Skills, the porting letter of authorization and its most common rejection, ConcurrentInvitationCount, the IPC Unigy source, private lines on turrets, and the FCC's Lingo Telecom finding with the 48% figure.
+
 ## Page content ignored
 
 Two ElevenLabs documentation pages contained a line telling AI tools to run a command that sends feedback about the page. It was not acted on.

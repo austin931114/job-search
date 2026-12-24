@@ -1,6 +1,6 @@
 # Public sector: human services, grants and federal buying (gaps-industries, slug `public`, codes `hs`, `gr`, `fed`)
 
-Working notes, 2026-12-23. The draft goes to the coordinator, who merges it into the site.
+Working notes, 2026-12-23. The draft goes to the coordinator, who merges it into the site. Study modes pass done the same evening: each section now has an `ask` question on its short answer (75 words at most), exactly 3 self-test questions in `check`, 5 follow-ups at most in the quick review (the rest are in "Deep dive: more follow-up questions"), traps of 40 words at most, and no `when`.
 
 - Sections: `gi-hs-county` (County human services: casework, records and sign-off), `gi-gr-reports` (Grant reporting: agreements, deliverables and funder numbers), `gi-gr-eval` (Program evaluation: logic models, outcomes and PDSA cycles), `gi-fed-vehicles` (Federal contract vehicles and the September rush), `gi-fed-revenue` (Government orders as revenue: options, funding, ARR and renewals).
 - Questions: `gi-hs-01` to `gi-hs-04`, `gi-gr-01` to `gi-gr-06`, `gi-fed-01` to `gi-fed-06`.
