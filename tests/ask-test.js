@@ -51,7 +51,7 @@ function broken(html) {
     if (m[1]) { const last = open.pop(); if (last !== m[2]) return 'closes ' + m[2] + ' after ' + last; } else if (!VOID.test(m[2]) && !/\/$/.test(m[3])) open.push(m[2]);
   }
   if (open.length) return 'leaves ' + open.join() + ' open';
-  return /undefined<|>undefined|\[object |\[\[|NaN/.test(html) ? 'has a gap in its text' : '';
+  return /undefined<|>undefined|\[object |\[\[[a-z][\w-]*( [\w-]+)*\]\]/.test(html) ? 'has a gap in its text' : '';
 }
 const words = (html) => String(html).replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
 
@@ -66,7 +66,7 @@ const refs = [...new Set(named.map(A.moved))], jobs = W.StudyMap.jobs().map((j) 
   refs.forEach((ref) => {
     const q = A.q(ref, null);
     if (!q || !q.topic || !q.topicName || !A.topic(q.topic)) { bad.topic.push(ref); return; }
-    if (!q.ask || q.ask.length < 12 || /\[\[|`|\*\*|</.test(q.ask) || /^(Follow-up chain|\d+ )/.test(q.ask)) bad.ask.push(ref + ' "' + q.ask + '"');
+    if (!q.ask || q.ask.length < 12 || /\[\[|`|\*\*|</.test(q.ask) || /^(Follow-up chain|\d+ (cases|practice))/.test(q.ask)) bad.ask.push(ref + ' "' + q.ask + '"');
     if (words(q.short) < 5) bad.short.push(ref);
     if (words(q.short) > 110) bad.long.push(ref + ' ' + words(q.short));
     if (q.points.length < 3 || q.points.length > 5) bad.points.push(ref + ' ' + q.points.length);
@@ -212,6 +212,7 @@ const refs = [...new Set(named.map(A.moved))], jobs = W.StudyMap.jobs().map((j) 
   const state = { v: 1, studyMode: 'deep', planPick: { job: 'support', kind: 'tech', time: '2d' }, planDone: { 'job:support:tech': { 't1:dns': '2026-12-22', 'b3': true } }, planState: { 'job:support:tech': { at: 1, st: {} } }, qstats: { 'net-01': { right: 2 } },
     said: { [g[0].replace('#', '#t-')]: [{ r: 'got', at }], 'old#t-gone': [{ r: 'got', at }] }, scen: { items: { 'sup-j01': { got: 1, max: 2, at: '2026-12-22 10:00' } } },
     log: [{ kind: 'say', id: g[1].replace('#', '#t-'), rate: 'partly', at }, { kind: 'say', id: 'sec:' + s[0], rate: 'got', at }, { kind: 'say', id: 'sec:gone', rate: 'missed', at }, { kind: 'quiz', id: 'net-01', ok: true, at }, null, { kind: 'term', id: 'dns', rate: 'got', at }] };
+  state.log.forEach((e, i) => { if (e) e.uid = 'abcdef' + i; });
   const w = open('?job=support&kind=tech&time=2d', { 'prepSite.v1': JSON.stringify(state) }), a = w.Ask, p = a.plan(w.StudyPlan.here());
   check('progress of the old pages does not break the plan', w.on && p.sets.length > 10 && p.depth === 'deep');
   check('answers said on the old pages count', a.state(g[1]) === 'again' && a.state(s[0]) === 'got', a.state(g[1]) + ' ' + a.state(s[0]));

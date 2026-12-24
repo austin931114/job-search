@@ -39,11 +39,14 @@
     if (IX && IX.s === window.SUBJECTS && IX.m === window.MOVED && IX.a === window.ASKED) return IX;
     IX = { s: window.SUBJECTS, m: window.MOVED, a: window.ASKED, topicOf: {}, read: {}, deeper: {}, cases: {}, caseOf: {}, asked: {}, lists: {} };
     var all = flat((window.SUBJECTS || []).map(function (g) { return g.list; }));
-    ['read', 'deeper', 'cases'].forEach(function (f) {
-      var of = f === 'cases' ? IX.caseOf : IX.topicOf;
-      all.forEach(function (s) {
-        var id = movedTopic(s.id), l = IX[f][id] = IX[f][id] || [];
-        split(s[f]).map(moved).forEach(function (r) { if (!own(of, r)) { of[r] = id; l.push(r); } });
+    // First the refs that are still in use, then the merged ones, so that a question stays in its own topic.
+    [false, true].forEach(function (merged) {
+      ['read', 'deeper', 'cases'].forEach(function (f) {
+        var of = f === 'cases' ? IX.caseOf : IX.topicOf;
+        all.forEach(function (s) {
+          var id = movedTopic(s.id), l = IX[f][id] = IX[f][id] || [];
+          split(s[f]).forEach(function (x) { var r = moved(x); if ((r !== x) === merged && !own(of, r)) { of[r] = id; l.push(r); } });
+        });
       });
     });
     var q = (window.ASKED || {}).q || {};

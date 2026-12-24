@@ -175,6 +175,7 @@ window.CARD["yugabyte-technical-support-engineer"] = {
    "tier": "less",
    "ids": [
     "k8s-bad",
+    "k8s-self",
     "survive",
     "net-short",
     "tcp",
@@ -218,6 +219,6 @@ window.CARD["yugabyte-technical-support-engineer"] = {
  ],
  "missing": [
   "YugabyteDB by name: leaderless and under-replicated tablets, its three isolation levels, and change data capture. The site covers distributed SQL in general.",
-  "Support bundles and severity levels at a database vendor. The site covers severity and log reading in general."
+  "Support bundles and severity levels at a database vendor. The site shows how to read a bundle from a Kubernetes install, and covers severity and log reading in general."
  ]
 };

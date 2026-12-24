@@ -97,21 +97,24 @@
   // The open group stays open when you come back to this page.
   all.addEventListener('toggle', function (e) { if (e.target.id && !P.params.get('q')) history.replaceState(null, '', location.pathname + location.search + (e.target.open ? '#' + e.target.id : '')); }, true);
 
-  P.nav('topics.html');
   // The results take the place of the topics. The search stands in the address, so that it is still there when you come back.
-  window.SiteSearch.mount(find, { inline: true, value: P.params.get('q') || '', full: P.params.get('kind') || '', shown: function (text, found, full) {
-    all.hidden = text.length > 1;
-    if (found || !text) history.replaceState(null, '', P.href('topics.html', found ? 'q=' + encodeURIComponent(text) + (full ? '&kind=' + full : '') : ''));
-  } });
-  // The field in the top bar does the same, so it shows only when the large one is out of view.
-  var bar = document.querySelector('header.top .site-search');
-  if (window.IntersectionObserver) new IntersectionObserver(function (l) { bar.style.visibility = l[l.length - 1].isIntersecting ? 'hidden' : ''; }).observe(find);
-
+  function search() {
+    window.SiteSearch.mount(find, { inline: true, value: P.params.get('q') || '', full: P.params.get('kind') || '', shown: function (text, found, full) {
+      all.hidden = text.length > 1;
+      if (found || !text) history.replaceState(null, '', P.href('topics.html', found ? 'q=' + encodeURIComponent(text) + (full ? '&kind=' + full : '') : ''));
+    } });
+    // The field in the top bar does the same, so it shows only when the large one is out of view.
+    var bar = document.querySelector('header.top .site-search');
+    if (window.IntersectionObserver) new IntersectionObserver(function (l) { bar.style.visibility = l[l.length - 1].isIntersecting ? 'hidden' : ''; }).observe(find);
+  }
   A.ready(function () {
+    var g;
+    P.nav('topics.html');
     last = SP.last();
     draw();
-    var g = open && document.getElementById(open);
-    if (g && !P.params.get('q')) g.scrollIntoView({ block: 'nearest' });
+    search();
+    g = open && !P.params.get('q') && document.getElementById(open);
+    if (g) g.scrollIntoView({ block: 'nearest' });
   }, { more: function () { return SP.cardFiles(SP.last()); } });
 })();
 </script>
