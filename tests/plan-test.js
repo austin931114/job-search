@@ -1,6 +1,6 @@
-// Tests site/plan.js beyond what check-data.js checks: the two study modes in a plan (quick review and deep dive), the state
-// of a subject from the answer log, mixes (a plan whose subjects the owner chose), two interviews in one plan, and the time
-// choice "No limit".
+// Tests site/plan.js: the order of the topics of a plan, with and without an employer card, saved plans (mixes) with a second interview,
+// ticks, and the address and the key of a plan. The questions that ask.js makes of it are tested in ask-test.js, focus-test.js and
+// plan-page-test.js, the interview time in pages-test.js.
 // Run from the repository root: node tests/plan-test.js
 // It loads the site's data the way a page does, with a stand-in for the browser's saved progress, so it touches no file and
 // starts no server.
@@ -14,173 +14,94 @@ function check(name, ok, detail) {
 }
 
 // ---------------------------------------------------------------- the site, with saved progress kept in memory
-let state = {};
+let state = {}, address = '';
 const ctx = vm.createContext({ window: {}, console }), W = ctx.window;
 const run = (f) => vm.runInContext(fs.readFileSync(path.join(SITE, f), 'utf8'), ctx, { filename: f });
 run('data/files.js');
 ['map', 'plan'].forEach((k) => W.DATA_FILES[k].forEach(run));
-run('map.js'); run('plan.js'); run('learn/review.js');
+run('map.js'); run('plan.js');
 W.Prep = {
   load: () => state,
   update: (fn) => { fn(state); },
   today: () => '2026-12-23',
-  answers: (cb) => cb(state.log || []),
-  href: (page, extra) => page + '?' + extra,
-  params: new URLSearchParams('')
+  role: 'support',
+  get params() { return new URLSearchParams(address); }
 };
-const SP = W.StudyPlan, M = W.StudyMap;
-const learnOf = (p, id) => p.blocks.filter((b) => b.type === 'learn').reduce((a, b) => a + b.pieces.filter((x) => x.id === id).reduce((c, x) => c + x.learn, 0), 0);
+const SP = W.StudyPlan, M = W.StudyMap, KINDS = W.PLANS.kinds.map((k) => k.id), JOBS = W.PATHS.jobs.map((j) => j.id), once = (l) => new Set(l).size === l.length;
 
-// ---------------------------------------------------------------- the two modes
-const job = { job: 'aws-support', kind: 'tech' }, full = (p) => p.used.length - p.part.length, deepIn = (p) => p.used.filter((id) => p.modes[id] === 'deep');
-const d2 = SP.build(Object.assign({ time: '2d' }, job)), q2 = SP.build(Object.assign({ time: '2d', modes: 'quick' }, job)), dd = SP.build(Object.assign({ time: '2d', modes: 'deep' }, job));
-const id0 = d2.used[0];
-check('a deep dive takes at least as long as a quick review', learnOf(dd, id0) >= learnOf(q2, id0), learnOf(dd, id0) + ' vs ' + learnOf(q2, id0));
-check('quick reviews fit more subjects into 2 days than deep dives', q2.used.length > dd.used.length, q2.used.length + ' vs ' + dd.used.length);
-// Coverage first: with no answers, a plan holds as many subjects as quick reviews do, and gives the time left to deep dives.
-let same = 0, all = 0, withDeep = 0;
-W.PATHS.jobs.forEach((j) => ['tech', 'final'].forEach((k) => ['1h', '4h', '1d', '2d'].forEach((t) => {
-  const p = SP.build({ job: j.id, kind: k, time: t }), q = SP.build({ job: j.id, kind: k, time: t, modes: 'quick' });
-  all++; if (full(p) >= full(q)) same++; if (deepIn(p).length) withDeep++;
-})));
-check('with no answers, every plan teaches as many subjects in full as quick reviews do', same === all, same + ' of ' + all);
-check('the time left goes to deep dives', withDeep > 0, withDeep + ' of ' + all + ' plans have some');
-let flip = 0;
-W.PATHS.jobs.forEach((j) => ['tech', 'final'].forEach((k) => {
-  const p = SP.build({ job: j.id, kind: k, time: '2d' }), q = SP.build({ job: j.id, kind: k, time: '2d', modes: 'quick' });
-  if (deepIn(p).length && full(q) < q.more.length) flip++;
-}));
-check('deep dives come only when every important subject fits as a quick review', flip === 0, flip + ' plans');
-const pm = SP.build({ job: 'pm', kind: 'tech', time: '2d' });
-check('a plan with time to spare gives new subjects deep dives', deepIn(pm).length > 0 && full(pm) === pm.more.length, deepIn(pm).length + ' of ' + pm.more.length);
-check('a plan with no time to spare reviews quickly (Amazon, 2 days)', !deepIn(d2).length && full(d2) === full(q2), deepIn(d2).join(' '));
-check('a deep dive of a subject takes its full reading time', SP.pieces('release', 'support', 'deep').reduce((a, x) => a + x.learn, 0) >= M.picks('release').more - 1);
-// One tap changes the mode of one subject in this plan only.
-SP.setMode(Object.assign({ time: '2d' }, job), id0, 'deep');
-let again = SP.build(Object.assign({ time: '2d' }, job));
-check('a tap sets one subject to a deep dive, and only that one is fixed', again.modes[id0] === 'deep' && Object.keys(state.planMode[SP.key(Object.assign({ time: '2d' }, job))]).join() === id0, deepIn(again).join(' '));
-check('the mode is kept per job and round', SP.build({ job: 'aws-support', kind: 'final', time: '2d' }).modes[id0] !== 'deep');
-SP.setModes(Object.assign({ time: '2d' }, job), '', []);
-check('"By my answers" clears the taps', SP.build(Object.assign({ time: '2d' }, job)).modes[id0] === 'quick');
-
-// ---------------------------------------------------------------- the state of a subject, and the plan's first look at the answers
-const qs = M.split(M.picks(id0).q), at = (h) => new Date(Date.UTC(2026, 11, 20, h)).toISOString();
-const st = (log) => SP.stateOf(id0, W.Learn.states(log, {}), state.said);
-check('a subject with no answers is new', st([]) === 'new');
-check('a missed question makes it missed', st([{ kind: 'quiz', id: qs[0], ok: false, at: at(1) }]) === 'missed');
-check('a right answer marked "I\'m guessing" counts as a miss', st([{ kind: 'quiz', id: qs[0], ok: true, guess: true, at: at(1) }]) === 'missed');
-const right = qs.slice(0, 3).map((q, i) => ({ kind: 'quiz', id: q, ok: true, at: at(i + 1) }));
-check('right on 3 of its questions is got', st(right) === (qs.length >= 3 ? 'got' : st(right)));
-check('right on 1 of them is learning', qs.length < 3 || st(right.slice(0, 1)) === 'learning');
-state.said = {}; SP.saidKeys(id0).slice(0, 1).forEach((k) => { state.said[k] = [{ r: 'partly', at: at(5) }]; });
-check('an answer said out loud and rated Partly makes it missed', !SP.saidKeys(id0).length || st(right) === 'missed');
-check('and it comes back in the review', !SP.saidKeys(id0).length || SP.saidMissed([id0]).indexOf(id0) === 0);
-state.said = {};
-// With no limit, a new or missed subject gets a deep dive and one you got right a quick review.
-state.log = right;
-const o2 = Object.assign({ time: 'all' }, job);
-SP.prepare(o2, () => {});
-check('the plan reads the answers once', ((state.planState || {})[SP.key(o2)] || {}).st[id0] === 'got' || qs.length < 3);
-check('a subject you got right gets a quick review', qs.length < 3 || SP.build(o2).modes[id0] === 'quick');
-check('a new subject gets a deep dive when there is no limit', SP.build(o2).modes[d2.used[1]] === 'deep');
-state.log = [];
-check('the plan keeps what it read until you ask again', qs.length < 3 || SP.build(o2).modes[id0] === 'quick');
-SP.refresh(o2, () => {});
-check('"Read them again" reads the answers again', SP.build(o2).modes[id0] === 'deep');
-
-// ---------------------------------------------------------------- mixes
-const other = 'excel', from = d2.used[1];
-SP.saveMix({ name: 'Test mix', job: 'aws-support', kind: 'tech', add: [other], drop: [from] });
-const mx = SP.build({ mix: 'Test mix', time: 'all' });
-check('a mix starts from its job and round', mx && mx.more.indexOf(id0) >= 0);
-check('a mix leaves out what was taken out', mx.more.indexOf(from) < 0);
-check('a mix has what was added from another job', mx.more.indexOf(other) >= 0 && mx.from[other] === 'mix');
-check('with no limit the plan has every subject', !mx.left.length && !mx.part.length && mx.used.length === mx.more.length);
-check('with no limit there is no morning of the interview', !mx.days.some((d) => d.morning));
-check('no day of a plan with no limit has more than a day of study', mx.days.every((d) => d.blocks.filter((b) => b.type !== 'break').reduce((a, b) => a + b.minutes, 0) <= W.PLANS.set.day));
-check('a mix has its own key, so its ticks and modes are its own', SP.key({ mix: 'Test mix' }) === 'mix:Test mix');
-check('a key gives its plan back', [{ mix: 'A: b, c', time: '1d' }, { job: 'support', kind: 'tech', time: '2d' }, { card: W.CARDS[0].id, kind: 'final', time: 'all' }].every((o) => { const x = SP.ofKey(SP.key(o), o.time); return SP.key(x) === SP.key(o) && x.time === o.time; }));
-SP.tick({ mix: 'Test mix' }, 'card', true);
-SP.saveMix(Object.assign(SP.mixOf('Test mix'), { name: 'Renamed mix' }), 'Test mix');
-check('renaming a mix keeps its ticks', SP.done({ mix: 'Renamed mix' }, 'card') && !SP.mixOf('Test mix'));
-check('a free name does not overwrite a mix', SP.freeName('Renamed mix') === 'Renamed mix 2');
-SP.saveMix({ name: 'Empty', add: [], drop: [] });
-const em = SP.build({ mix: 'Empty', time: '1d' });
-check('an empty mix builds, with nothing to learn yet', em && !em.more.length && !em.blocks.some((b) => b.type === 'learn'));
-SP.saveMix({ name: 'Own', add: ['dns', 'excel', 'stories'], drop: [] });
-const own = SP.build({ mix: 'Own', time: '4h' });
-check('a mix from nothing has its added subjects, most asked first', own && own.more.length === 3 && own.more[0] !== undefined);
-check('a mix from nothing fits its time', own.study + own.breaks <= 240, own.study + own.breaks);
-check('a plan of a mix links to its own page', SP.href({ mix: 'Own', time: '4h' }).indexOf('mix=Own') >= 0 && SP.href({ mix: 'Own', time: '4h' }).indexOf('kind=') < 0);
-SP.dropMix('Own');
-check('deleting a mix removes it', !SP.mixOf('Own'));
-check('a mix that is not saved makes no plan', SP.build({ mix: 'Nothing here', time: '1h' }) === null);
-
-// ---------------------------------------------------------------- any family of a mix can make a subject More important
+// ---------------------------------------------------------------- the order of the topics
 {
-  const base = { name: 'Two families', job: 'aws-support', kind: 'tech', add: [], drop: [] };
-  SP.saveMix(base);
-  const less = SP.build({ mix: 'Two families', time: '2d' }).less;
-  // Find a subject x from another family f, and a subject y that aws-support tags Less here but f tags More.
-  let pair = null;
-  W.PATHS.jobs.filter((j) => j.id !== 'aws-support').some((j) => {
-    const sheetIds = [].concat(...(W.PLANS.rounds[j.id] || {}).tech ? SP.split(W.PLANS.rounds[j.id].tech).map((r) => (M.sheet(j.id, r) || { items: [] }).items) : []);
-    const y = less.find((id) => sheetIds.some((x) => x.id === id && x.tier === 'more'));
-    const x = Object.keys(W.PICKS || {}).find((id) => (SP.homeJob(id) || {}).id === j.id && less.indexOf(id) < 0);
-    if (y && x) { pair = { f: j.id, x, y }; return true; }
-    return false;
-  });
-  check('found a subject that another family tags More important', !!pair, JSON.stringify(pair));
-  if (pair) {
-    SP.saveMix(Object.assign({}, base, { add: [pair.x] }), 'Two families');
-    const p = SP.build({ mix: 'Two families', time: 'all' });
-    check('adding that family\'s subject makes it More important in the mix', p.more.indexOf(pair.y) >= 0 && p.from[pair.y] === 'mix' && p.less.indexOf(pair.y) < 0, pair.y);
-    SP.saveMix({ name: 'Raised', job: 'aws-support', kind: 'tech', more: ['excel'] });
-    check('a topic that is raised counts for the quizzes like an added one', SP.mixRoles('Raised').length === 2, SP.mixRoles('Raised').join());
-    SP.dropMix('Raised');
-    const roles = SP.mixRoles('Two families');
-    check('the mix has the roles of both families, for its quizzes', roles.indexOf('support') >= 0 && roles.indexOf(M.job(pair.f).role) >= 0, pair.f + ': ' + roles.join(' '));
-  }
-  SP.saveMix(base, 'Two families');
-  const copy = SP.build({ mix: 'Two families', time: '2d' }), plan = SP.build({ job: 'aws-support', kind: 'tech', time: '2d' });
-  check('a mix that only copies a plan keeps its subjects', copy.more.join() === plan.more.join() && copy.less.join() === plan.less.join());
-  SP.dropMix('Two families');
-}
-
-// ---------------------------------------------------------------- two interviews close together, and subjects added by hand
-{
-  const one = { name: 'Two', job: 'aws-support', kind: 'tech', also: [{ job: 'analytics-eng', kind: 'tech' }], add: [], drop: [] }, o = { mix: 'Two', time: '1d' };
+  const bad = { none: [], twice: [], both: [], gone: [], rank: [] };
+  JOBS.forEach((j) => KINDS.forEach((k) => {
+    const p = SP.ranked(j, k), at = j + ' ' + k, rank = SP.split((W.PLANS.rank[j] || W.PLANS.rank._any || {})[k]);
+    if (!p.more.length) bad.none.push(at);
+    if (!once(p.more) || !once(p.less)) bad.twice.push(at);
+    if (p.less.some((id) => p.more.indexOf(id) >= 0)) bad.both.push(at);
+    if (p.more.concat(p.less).some((id) => !M.subject(id))) bad.gone.push(at);
+    if (p.more.slice(0, rank.length).join() !== rank.join()) bad.rank.push(at);
+  }));
+  check('every round of every job has topics', !bad.none.length, bad.none.join(', '));
+  check('no topic comes twice, and none is important and less important at once', !bad.twice.length && !bad.both.length, bad.twice.concat(bad.both).join(', '));
+  check('each of them is on the site', !bad.gone.length, bad.gone.join(', '));
+  check('without an employer card, the topics that interviews ask most come first', !bad.rank.length, bad.rank.slice(0, 5).join(', '));
+  const noTest = JOBS.filter((j) => !SP.split(W.PLANS.rounds[j].test).length);
+  check('a job without an online test gets the general test topics', noTest.length > 3 && noTest.every((j) => SP.split(W.PLANS.anyTest).every((id) => SP.ranked(j, 'test').more.indexOf(id) >= 0)), noTest.join(' '));
   check('one from each list in turn, and a name in two lists once', SP.turns([['a', 'b', 'c'], ['b', 'x'], ['y']]).join('') === 'abycx', SP.turns([['a', 'b', 'c'], ['b', 'x'], ['y']]).join(''));
-  SP.saveMix(one);
-  const p = SP.build(o), A = SP.build({ job: 'aws-support', kind: 'tech', time: '1d' }), B = SP.build({ job: 'analytics-eng', kind: 'tech', time: '1d' });
-  const nA = p.used.filter((id) => A.more.indexOf(id) >= 0).length, nB = p.used.filter((id) => B.more.indexOf(id) >= 0).length;
-  check('a plan for two interviews gives each a fair share of one day', Math.min(nA, nB) >= p.used.length / 3, nA + ' and ' + nB + ' of ' + p.used.length);
-  check('it starts with what each asks most', p.used.slice(0, 4).indexOf(A.used[0]) >= 0 && p.used.slice(0, 4).indexOf(B.used[0]) >= 0, p.used.slice(0, 4).join(' '));
-  const heads = p.blocks.filter((b) => b.type === 'intro' || b.type === 'card');
-  check('it says how each of the two rounds goes, each with its own tick', heads.length === 2 && heads[0].key !== heads[1].key && heads[1].also.job.id === 'analytics-eng', heads.map((b) => b.key).join(' '));
-  check('a day stays a day', p.days[0].blocks.filter((b) => b.type !== 'break').reduce((a, b) => a + b.minutes, 0) <= W.PLANS.set.day);
-  ['1h', '4h'].forEach((t) => { const x = SP.build({ mix: 'Two', time: t }); check('it fits ' + t + ', with subjects of both', x.study + x.breaks <= x.time.study && x.used.some((id) => A.more.indexOf(id) >= 0) && x.used.some((id) => B.more.indexOf(id) >= 0), (x.study + x.breaks) + ' min: ' + x.used.join(' ')); });
-  check('its quizzes count what either role tags More important', SP.mixRoles('Two').indexOf('support') >= 0 && SP.mixRoles('Two').indexOf(M.job('analytics-eng').role) >= 0);
-  // With an employer card: its text is loaded with that of the plan's own card.
-  SP.saveMix(Object.assign({}, one, { card: 'yipitdata-solutions-engineering-analyst', job: '', also: [{ card: 'baublebar-analytics-engineer', kind: 'final' }] }), 'Two');
-  check('the pages load the card of each interview', SP.cardFiles({ mix: 'Two' }).join() === 'data/card/yipitdata-solutions-engineering-analyst.js,data/card/baublebar-analytics-engineer.js' && SP.cardFiles({ card: 'baublebar-analytics-engineer' }).length === 1 && !SP.cardFiles({ job: 'devops' }).length && !SP.cardFiles(null).length, SP.cardFiles({ mix: 'Two' }).join());
-  // What the owner adds by hand to a full plan is in it, and not at the end of the list, where a short plan never gets.
-  const far = A.left[A.left.length - 1] && B.more.filter((id) => A.more.indexOf(id) < 0 && SP.pieces(id, 'support').length)[0];
-  SP.saveMix({ name: 'Two', job: 'aws-support', kind: 'tech', add: [far], drop: [] });
-  check('a subject added by hand gets into a plan of one day that was full', A.left.length > 0 && SP.build(o).used.indexOf(far) >= 0, far);
-  check('and into one hour', SP.build({ mix: 'Two', time: '1h' }).used.indexOf(far) >= 0, SP.build({ mix: 'Two', time: '1h' }).used.join(' '));
-  SP.dropMix('Two');
+  check('a round opens the kind of plan that covers it', JOBS.every((j) => KINDS.every((k) => SP.split(W.PLANS.rounds[j][k]).every((r) => SP.sheets(j, SP.kindOf(j, r)).some((s) => s.id === r || s.round === r || s.name === M.sheet(j, r).name)))));
 }
 
-// ---------------------------------------------------------------- the employer's market, through the card
-const cardId = 'yipitdata-solutions-engineering-analyst';
-run('data/card/' + cardId + '.js');
-const mk = (W.CARD[cardId] || {}).market;
-check('the card digest gives the card its market subject', mk === 'market-yipitdata', mk);
-const firstIds = (k) => { const p = SP.build({ card: cardId, kind: k, time: '1h' }); return p ? p.used : []; };
-check('the recruiter call plan teaches the market in its first hour', firstIds('recruiter').indexOf(mk) >= 0, firstIds('recruiter').join(' '));
-check('so does the final loop', SP.build({ card: cardId, kind: 'final', time: '2d' }).used.indexOf(mk) >= 0);
-check('the online test leaves it out', SP.build({ card: cardId, kind: 'test', time: '2d' }).more.indexOf(mk) < 0);
+// ---------------------------------------------------------------- with the card of an employer
+{
+  const id = 'yipitdata-solutions-engineering-analyst', c = SP.card(id);
+  run('data/card/' + id + '.js');
+  const text = SP.cardText(id), order = (k) => SP.ranked(c.job, k, text), tech = order('tech'), first = text.first.filter((x) => tech.from[x] === 'card');
+  check('the topics of "Study first" come first, in the order of the card', first.length > 0 && tech.more.slice(0, first.length).join() === first.join(), tech.more.slice(0, 6).join(' '));
+  check('the plan knows which topics the card names', tech.more.some((x) => tech.from[x] === 'rank' || tech.from[x] === 'sheet') && Object.keys(SP.named(SP.choices({ card: id, kind: 'tech' }))).every((x) => tech.from[x] === 'card'));
+  check('the card digest gives the card its market topic', text.market === 'market-yipitdata', text.market);
+  check('a recruiter call and a final loop ask about the market', ['recruiter', 'final'].every((k) => order(k).more.indexOf(text.market) >= 0 && order(k).more.indexOf(text.market) <= text.first.length));
+  check('an online test does not', order('test').more.concat(order('test').less).indexOf(text.market) < 0);
+}
+
+// ---------------------------------------------------------------- saved plans
+{
+  SP.saveMix({ name: 'Test mix', job: 'aws-support', kind: 'tech', add: ['excel'], drop: ['dns'] });
+  const m = SP.mixOf('Test mix'), o = { mix: 'Test mix', time: '1d' };
+  check('a saved plan keeps its choices, and only these', m.job === 'aws-support' && m.add.join() === 'excel' && m.drop.join() === 'dns' && m.at === '2026-12-23' && !m.also.length, JSON.stringify(m));
+  check('a key gives its plan back', [{ mix: 'A: b, c', time: '1d' }, { job: 'support', kind: 'tech', time: '2d' }, { card: W.CARDS[0].id, kind: 'final', time: 'all' }].every((x) => { const y = SP.ofKey(SP.key(x), x.time); return SP.key(y) === SP.key(x) && y.time === x.time; }));
+  SP.tick(o, 'set-1', true); SP.remember(o); state.planMany = { 'mix:Test mix': 20 };
+  check('a tick belongs to its own plan', SP.done(o, 'set-1') && !SP.done({ job: 'aws-support', kind: 'tech' }, 'set-1'));
+  SP.saveMix(Object.assign(SP.mixOf('Test mix'), { name: 'Renamed mix' }), 'Test mix');
+  check('a new name keeps the ticks, the number of questions and the place on the start page', SP.done({ mix: 'Renamed mix' }, 'set-1') && state.planMany['mix:Renamed mix'] === 20 && SP.recent().mix === 'Renamed mix' && !SP.mixOf('Test mix'));
+  SP.tick({ mix: 'Renamed mix' }, 'set-1', false);
+  check('a tick can be taken away', !SP.done({ mix: 'Renamed mix' }, 'set-1'));
+  check('a free name does not overwrite a plan', SP.freeName('Renamed mix') === 'Renamed mix 2' && SP.freeName('New') === 'New');
+  SP.dropMix('Renamed mix');
+  check('a deleted plan leaves nothing behind', !SP.mixOf('Renamed mix') && !SP.last() && !state.planMany['mix:Renamed mix'] && !state.planDone['mix:Renamed mix'], JSON.stringify(state));
+}
+
+// ---------------------------------------------------------------- the roles of a plan, for its quizzes, and its cards
+{
+  const role = (j) => M.job(j).role, far = 'excel', home = SP.homeJob(far);
+  SP.saveMix({ name: 'Two', job: 'aws-support', kind: 'tech', also: [{ job: 'analytics-eng', kind: 'tech' }] });
+  check('a plan for two interviews has the roles of both', SP.mixRoles('Two').join() === [role('aws-support'), role('analytics-eng')].join(), SP.mixRoles('Two').join());
+  SP.saveMix({ name: 'Two', job: 'aws-support', kind: 'tech', add: [far] });
+  check('an added topic brings the role of its job', home && SP.mixRoles('Two').indexOf(home.role) >= 0, SP.mixRoles('Two').join());
+  SP.saveMix({ name: 'Two', job: 'aws-support', kind: 'tech', more: [far] });
+  check('and so does one that is raised', SP.mixRoles('Two').indexOf(home.role) >= 0, SP.mixRoles('Two').join());
+  SP.saveMix({ name: 'Two', card: 'yipitdata-solutions-engineering-analyst', kind: 'tech', also: [{ card: 'baublebar-analytics-engineer', kind: 'final' }] });
+  check('the pages load the card of each interview', SP.cardFiles({ mix: 'Two' }).join() === 'data/card/yipitdata-solutions-engineering-analyst.js,data/card/baublebar-analytics-engineer.js' && SP.cardFiles({ card: 'baublebar-analytics-engineer' }).length === 1 && !SP.cardFiles({ job: 'devops' }).length && !SP.cardFiles(null).length, SP.cardFiles({ mix: 'Two' }).join());
+  check('the second interview has its employer, its job and its round', SP.alsoOf(SP.mixOf('Two')).map((a) => [a.card.id, a.job.id, a.kind.id, a.key].join()).join() === 'baublebar-analytics-engineer,' + SP.card('baublebar-analytics-engineer').job + ',final,card:baublebar-analytics-engineer:final');
+}
+
+// ---------------------------------------------------------------- the address of a plan
+{
+  const at = (o) => { address = '?x=1' + SP.ctx(o); return SP.here(); };
+  check('an address opens the plan that it names', [{ job: 'devops', kind: 'test', time: '4h' }, { card: 'baublebar-analytics-engineer', kind: 'final', time: 'all' }, { mix: 'Two', time: '2d' }].every((o) => { const h = at(o); return SP.key(h) === SP.key(o) && h.time === o.time && h.role; }));
+  check('a plan of a card or of a mix has the job of its card', at({ mix: 'Two', time: '1h' }).job === SP.card('yipitdata-solutions-engineering-analyst').job);
+  check('an address with a job, a card, a round or a mix that does not exist opens none', ['job=none&kind=tech', 'card=none&kind=tech', 'job=devops&kind=none', 'mix=None', ''].every((a) => { address = '?' + a; return SP.here() === null; }));
+  address = '?job=devops&kind=tech&time=soon';
+  check('without a time left it takes one day', SP.here().time === '1d');
+}
 
 console.log('\n' + pass + ' passed, ' + fail + ' failed');
 process.exit(fail ? 1 : 0);

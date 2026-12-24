@@ -1,24 +1,17 @@
-// The short plans: one plan to follow in order for one interview that is 1 hour to 2 days away. The start page asks for the
-// job (a job you applied to, from data/cards.js, or a job family from data/paths.js), the round and the time left, and
-// prepare.html?job=..&kind=..&time=.. (or ?card=..) shows the plan. plan.js builds it from what is here; no text of the
-// subjects is copied here, only their ids.
+// The rules of the plans: one plan to follow in order for one interview. The start page asks for the job (one you applied to, from
+// data/cards.js, or a job family from data/paths.js), the round and the time left. plan.js puts the topics in order, and ask.js
+// turns them into questions.
 //
 // kinds   the four rounds a plan can be for. Each job family maps them to its own rounds in rounds below.
-// times   the time left. Each longer plan starts with the blocks of the shorter one, so the first hour is the same in all four.
-//         all (no limit) has every More important subject, then the Less important ones, a day of study at a time, and no
-//         morning of the interview. A plan covers first: every subject starts as a quick review. Only if every important
-//         subject fits does the time that is left go to deep dives for the subjects that are new or missed, most asked first,
-//         each only if every subject still fits (plan.js build). With no limit, every new or missed subject gets one. A deep
-//         dive takes the subject's full reading time (picks.js more).
-// set     the time model, in minutes. A plan assumes that you say each answer out loud first and open the details only
-//         when you missed. A block is a few subjects: learn them, take a quiz on them, then say the follow-ups out loud.
+// times   the time left. all (no limit) has every topic, a day of study at a time.
+// set     day: the most minutes of study in one day.
 // rounds  for each job family, the rounds of data/paths.js that each kind covers, the most weighted first. An empty test
 //         means the family has no online test: the plan then uses the general online test subjects (anyTest). left names
 //         the rounds that no plan covers on purpose, such as the Mandarin check, which only some employers hold.
 // rank    the subjects that interviews ask most, most asked first, for each job family and kind, from research notes 42 to 48
 //         (research/49-short-plans-2026-12-23.md gives the evidence for each). _any is for a family without its own list.
 // The order of a plan: the card's "Study first" subjects and its More important list (in the card's order), then rank, then
-// the other More important subjects of the rounds. Only what fits the time goes in; the rest is listed as left out.
+// the other More important subjects of the rounds.
 window.PLANS = {
   kinds: [
     { id: 'recruiter', name: 'Recruiter call', short: 'Recruiter call' },
@@ -33,29 +26,7 @@ window.PLANS = {
     { id: '2d', name: '2 days', days: 2 },
     { id: 'all', name: 'No limit', days: 0, all: true }
   ],
-  set: {
-    block: 40,          // the most a block takes: learn, quiz and say together
-    learnMost: 20,      // a subject with more to learn than this is split into parts, each in its own block
-    topic: 2,           // one topic: read the question, say your answer, check the short answer
-    pattern: 1,         // one question pattern: read its frame (plus 1 for each of its More important questions)
-    section: 3,         // one study guide section: read its one-minute version, skim the rest
-    quiz: 1,            // one quiz question
-    quizMost: 10,       // the most quiz questions in one block
-    followUp: 0.5,      // one follow-up question said out loud
-    sayMost: 10,        // the most minutes of saying out loud in one block
-    story: 5,           // telling one story or answer about yourself out loud
-    card: 15,           // the employer card: the 15-minute version, the steps and the questions to ask
-    intro: 5,           // a job family without a card: how the round goes and what to ask
-    before: 5,          // right before the call: your opening, your questions, your answer to the biggest risk
-    breakShort: 10,     // after each block, except in a 1-hour plan
-    fill: 10,           // in a 1-hour or 4-hour plan, time left that is at least this gets the first subjects of the next block
-    breakLong: 30,      // after every third block in a day plan
-    day: 360,           // study minutes in one day, breaks not counted
-    review: 30,         // the end of a day: redo what you missed
-    reviewShort: 15,    // the same at the end of a 4-hour plan
-    second: 30,         // the start of the second day: test yourself again on the first day
-    morning: 15         // the morning of the interview: the missed pile and the card, nothing new
-  },
+  set: { day: 360 },
   // Subjects of these groups (data/subjects.js) that a card names but no round of its family has, by kind.
   groupKinds: { talk: 'recruiter final', hire: 'recruiter final', market: 'recruiter final', screens: 'test' },
   otherKinds: 'tech final',

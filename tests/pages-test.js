@@ -1,5 +1,5 @@
 // Tests what the pages do, as far as that works without a browser: the scripts they share (common.js, map.js, plan.js,
-// sections.js, interview.js, gloss.js and learn/) run here with the site's own data and a stand-in for the browser.
+// gloss.js and learn/) run here with the site's own data and a stand-in for the browser.
 // Run from the repository root: node tests/pages-test.js
 // It touches no file, starts no server and sends nothing: a request ends in a list that the test reads.
 'use strict';
@@ -45,24 +45,10 @@ const W = page('http://localhost:8080/site/index.html?role=support');
 W.run('data/files.js');
 W.run('common.js');
 Object.keys(W.DATA_FILES).forEach((k) => W.DATA_FILES[k].filter((f) => !/^data\/charts\//.test(f) || fs.existsSync(path.join(SITE, f))).forEach(W.run));
-W.GLOSSARY_ALL = W.GLOSSARY;
-['map.js', 'plan.js', 'learn/review.js', 'sections.js', 'interview.js'].forEach(W.run);
-const P = W.Prep, M = W.StudyMap, SP = W.StudyPlan, Learn = W.Learn, IV = W.INTERVIEW;
+['map.js', 'plan.js', 'learn/review.js'].forEach(W.run);
+const M = W.StudyMap, SP = W.StudyPlan, Learn = W.Learn;
 const MIN = 60000, HOUR = 60 * MIN, DAY = 24 * HOUR, NOW = Date.parse('2026-12-23T15:00:00Z');
 const at = (t) => new Date(t).toISOString();
-// The visible part of a piece of HTML: without what a closed <details> holds (its summary stays).
-function visible(html) {
-  let out = '', depth = 0, hidden = 0;
-  const open = [];
-  html.split(/(<details[^>]*>|<\/details>|<summary[^>]*>|<\/summary>)/).forEach((x) => {
-    if (/^<details/.test(x)) { open.push(/ open/.test(x)); if (!/ open/.test(x)) hidden++; depth++; return; }
-    if (/^<\/details/.test(x)) { if (!open.pop()) hidden--; depth--; return; }
-    if (/^<summary/.test(x)) { if (!open[open.length - 1]) hidden--; return; }
-    if (/^<\/summary/.test(x)) { if (!open[open.length - 1]) hidden++; return; }
-    if (!hidden) out += x;
-  });
-  return out;
-}
 
 (async function () {
   // ---------------------------------------------------------------- sending the answers (common.js)
@@ -137,44 +123,11 @@ function visible(html) {
   const load = spawnSync(process.execPath, ['-e', "process.stdout.write(typeof require('./serve.js').clean)"], { cwd: path.join(__dirname, '..'), timeout: 5000, encoding: 'utf8' });
   check('serve.js can be loaded for its rules without starting a server', load.status === 0 && load.stdout === 'function', load.signal || load.stderr || load.stdout);
 
-  // ---------------------------------------------------------------- say it first: a quick review shows no answer before a tap
-  {
-    let topics = 0, early = [], late = [];
-    Object.keys(IV).forEach((g) => {
-      const pen = W.InterviewGuide.pen(IV[g], { mode: 'quick', plan: true, mixed: true, order: [], number: {} });
-      (IV[g].topics || []).forEach((t) => {
-        topics++;
-        const seen = visible(pen.topic(t));
-        if (/In 30 seconds|class="model" open/.test(seen)) early.push(g + '#' + t.id);
-        if (seen.indexOf(P.fmt(t.q)) < 0) late.push(g + '#' + t.id);
-      });
-    });
-    check('in a plan, every topic shows its question', !late.length, late.slice(0, 5).join(' '));
-    check('and its answers only after a tap', topics > 700 && !early.length, early.length + ' of ' + topics + ': ' + early.slice(0, 5).join(' '));
-    const secs = W.GUIDE.filter((s) => s.blocks), shown = secs.filter((s) => /In 30 seconds/.test(visible(W.Sections.body(s, s.topics[0], false, 'quick', true))));
-    check('the same for the sections of the study guide', secs.length > 100 && !shown.length, shown.length + ' of ' + secs.length + ': ' + shown.slice(0, 5).map((s) => s.id).join(' '));
-  }
-
-  // ---------------------------------------------------------------- an older section in html that also has parts for its quick review
-  {
-    const old = { id: 'old', title: 'Old', topics: ['none'], html: '<div class="card"><h3>Whole text <span class="tier tier-more">More</span></h3><p>The long text</p></div>', check: [{ q: 'Check question?', a: 'Check answer' }],
-      blocks: [{ part: 'short', ask: 'What is it?', p: 'The short answer', tier: 'more' }, { part: 'points', ul: ['Point'] }, { part: 'followups', ul: ['**Then what?** The follow-up answer'] }, { part: 'trap', trap: 'The trap' }] };
-    const body = (mode, plan) => W.Sections.body(old, 'none', false, mode, plan), seen = visible(body('quick', false)), order = (html, list) => list.map((x) => html.indexOf(x)).every((n, i, a) => n >= 0 && (!i || n > a[i - 1]));
-    check('its quick review asks first and shows the trap, but no answer and not the long text', /What is it\?/.test(seen) && /The trap/.test(seen) && !/The short answer|The follow-up answer|The long text/.test(seen), seen.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').slice(0, 200));
-    check('the long text is there, closed under Deep dive', order(body('quick', false), ['What is it?', 'Then what?', 'The trap', '<details class="model more"><summary>Deep dive', 'The long text', 'Check question?']));
-    check('in a plan the follow-ups stay closed too', !/Then what\?/.test(visible(body('quick', true))));
-    check('its deep dive teaches first, then tests', order(body('deep', false), ['The long text', 'The trap', 'Now test yourself', 'What is it?', 'Then what?', 'Check question?']) && !/The short answer/.test(visible(body('deep', false))));
-    const own = Object.assign({}, old, { html: old.html + '<div class="card recall"><h3>Its own questions</h3></div>' });
-    check('a text that ends with its own questions gets no second set in a deep dive', !/Check question/.test(W.Sections.body(own, 'none', false, 'deep', false)) && /Check question/.test(W.Sections.body(own, 'none', false, 'quick', false)));
-    check('the study guide page shows it whole, without the quick review', body(null, false) === old.html);
-    check('its tag comes from the headings of its text', W.Sections.impOf(old) === '' && W.Sections.impOf(Object.assign({}, old, { html: old.html.replace('tier-more', 'tier-less') })) === 'less');
-  }
-
-  // ---------------------------------------------------------------- "Only More important"
+  // ---------------------------------------------------------------- the tag of a whole section (tools/subject-picks.js)
   {
     const h = (tiers) => ({ blocks: tiers.map((t) => ({ h: 'Part', tier: t || undefined, p: 'Text' })) });
-    const imp = W.Sections.impOf;
-    check('a section with only Less important parts is hidden whole', imp(h(['less', 'less'])) === 'less' && imp(h(['less', 'skip'])) === 'less');
+    const { find } = require('../tools/subject-picks.js'), imp = (s) => find({ GUIDE: [Object.assign({ id: 'x' }, s)] }, 'x').imp;
+    check('a section with only Less important parts is Less important', imp(h(['less', 'less'])) === 'less' && imp(h(['less', 'skip'])) === 'less');
     check('one with only Can skip parts is a Can skip section', imp(h(['skip', 'skip'])) === 'skip');
     check('one More important part keeps it, and so does a part without a tag', imp(h(['less', 'more'])) === '' && imp(h(['less', ''])) === '');
     check('who asks for it is a remark and does not count', imp({ blocks: [{ part: 'who', p: 'Asked by' }, { h: 'Part', tier: 'less', p: 'Text' }] }) === 'less');
@@ -244,37 +197,6 @@ function visible(html) {
       check('and so does the same time left, when the reader picks it again', SP.interviewAt(x, NOW + 9 * HOUR) === NOW + 13 * HOUR);
       check('no limit is never over', SP.over({ job: 'fde', kind: 'tech', time: 'all' }, NOW + 99 * HOUR) === 0);
     }
-    SP.setInterview(o, NOW + 30 * HOUR);
-
-    // Block by block: the first learn block's questions are answered, 7 wrong, one right by a guess, the others right.
-    const plan = SP.build(o), learn = plan.blocks.filter((b) => b.type === 'learn'), b1 = learn[0], b2 = learn[1], review = plan.blocks.filter((b) => b.type === 'review')[0], morning = plan.blocks.filter((b) => b.type === 'morning')[0];
-    const q1 = [...new Set(b1.subjects.flatMap((id) => M.split(M.picks(id).q)))], log = q1.slice(0, 12).map((id, i) => ({ kind: 'quiz', id, ok: i >= 7, conf: i === 7 ? 'guess' : 'sure', at: at(NOW - 3 * HOUR + i * MIN) }));
-    const st = M.useLog(log, SP.interviewAt(o, NOW)), wrong = q1.slice(0, 8);
-    check('the first block brings nothing back', !SP.backIds(o, plan, b1, st, NOW).length);
-    const back2 = SP.backIds(o, plan, b2, st, NOW);
-    check('the next block brings back at most 5, and at most half of its quiz', back2.length === Math.min(5, Math.floor(b2.quizN / 2)) && back2.every((q) => wrong.indexOf(q) >= 0), back2.length + ' of a quiz of ' + b2.quizN);
-    const quiz = SP.quizIds(o, plan, b2, st, b2.quizN, NOW), own2 = b2.subjects.flatMap((id) => M.split(M.picks(id).q));
-    check('its quiz keeps its length, with its own questions for the rest', quiz.length === b2.quizN && new Set(quiz).size === quiz.length && quiz.every((q) => back2.indexOf(q) >= 0 || own2.indexOf(q) >= 0));
-    const r = SP.back(o, plan, review, st, NOW);
-    check('the review counts what was missed today, a guess too', r.today === 8 && r.older === 0 && r.answered === 12, JSON.stringify(Object.assign({}, r, { ids: r.ids.length })));
-    const m = SP.back(o, plan, morning, M.useLog(log, NOW + 30 * HOUR), NOW + 18 * HOUR);
-    check('on the morning the same ones count as missed before today, at most 10', m.older === 8 && m.today === 0 && m.ids.length <= 10, JSON.stringify(Object.assign({}, m, { ids: m.ids.length })));
-    check('with nothing answered, nothing comes back', SP.back(o, plan, review, {}, NOW).ids.length === 0 && SP.back(o, plan, review, {}, NOW).answered === 0);
-
-    SP.saveScore(o, b1, { right: 8, lucky: 1, total: 10 });
-    SP.saveScore(o, b1, { right: 3, lucky: 0, total: 4, redo: true });
-    check('a block keeps the score of its quiz, and that of its redo apart', SP.score(o, b1).right === 8 && SP.score(o, b1).lucky === 1 && SP.score(o, b1, true).total === 4 && !SP.score(o, b2));
-  }
-
-  // ---------------------------------------------------------------- answers said out loud, and terms
-  {
-    const id = 'dns', keys = SP.saidKeys(id), main = keys.filter((k) => k.indexOf('#t-') > 0 && !/:next$/.test(k))[0];
-    check('a subject knows the keys of its spoken answers: the question, what they ask next, the story', !!main && keys.indexOf(main + ':next') >= 0 && keys.indexOf('story:' + id) >= 0, keys.slice(0, 4).join(' '));
-    const say = (rate, t, more) => Object.assign({ kind: 'say', id: main, rate, at: at(t) }, more);
-    check('an answer rated Partly comes back', SP.saidMissed([id, 'tcp'], SP.saidIn([say('got', NOW), say('partly', NOW + MIN)])).join() === id);
-    check('until it is rated Got it', !SP.saidMissed([id], SP.saidIn([say('partly', NOW), say('got', NOW + MIN)])).length);
-    check('one said again right after the model answer does not clear it', SP.saidMissed([id], SP.saidIn([say('missed', NOW), say('got', NOW + MIN, { repeat: true })])).join() === id);
-    check('it makes the subject one to learn', SP.stateOf(id, {}, SP.saidIn([say('missed', NOW)])) === 'missed' && SP.stateOf(id, {}, {}) === 'new');
   }
 
   // ---------------------------------------------------------------- the words that open a term (gloss.js)

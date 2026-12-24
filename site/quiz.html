@@ -23,7 +23,6 @@
   .score h1 { margin: 0 0 0.3rem; }
   .score h1:focus { outline: none; }
   .score p { margin: 0; color: var(--muted); font-size: 1.05rem; }
-  #rCheck { margin: 0 0 1.25rem; }
   .also { margin: -0.5rem 0 1.25rem; }
   .also button { min-height: 2.75rem; }
   /* The session */
@@ -118,7 +117,6 @@
   <div id="results" class="hidden">
     <div class="stepline"><a class="back" id="rBack"></a><span class="where">Quick quiz</span></div>
     <div class="score"><h1 id="rScore" tabindex="-1"></h1><p id="rLine"></p></div>
-    <p class="hidden" id="rCheck"></p>
     <ol class="rows2" id="rMissed"></ol>
     <details class="fold hidden" id="rOthers"><summary id="rOthersN"></summary><ol class="rows2" id="rOthersL"></ol></details>
     <div id="rNext"></div>
@@ -166,9 +164,8 @@ Prep.ready(function (R) {
   var ALL = window.QUESTIONS || [];
   var byId = {};
   ALL.forEach(function (q) { byId[q.id] = q; });
-  // plan: the block of an old plan address (b=) that this quiz belongs to, { o, plan, b, redo }. choice: what this session is
-  // about, see run(). here: the plan in the address. mine: that one, else the plan opened last.
-  var session = null, plan = null, choice = null, here = SP.here(), mine = here || X.plan(), HOW = 0, EVERY = P.params.get('of') === 'all';
+  // choice: what this session is about, see run(). here: the plan in the address. mine: that one, else the plan opened last.
+  var session = null, choice = null, here = SP.here(), mine = here || X.plan(), HOW = 0, EVERY = P.params.get('of') === 'all';
   // How many questions: the number in the address, until the reader chooses one. 'all' for all.
   function ten() { var n = HOW || P.many('quiz', 10); return n >= P.ALL ? 'all' : n; }
   P.onMany(function (k) { if (k === 'quiz') { HOW = 0; if ($('again').textContent) labels(); } });
@@ -719,8 +716,6 @@ Prep.ready(function (R) {
       st.quizHistory.push({ id: P.run, when: P.today(), mode: s.label, right: right, lucky: tl.lucky || undefined, total: total, byTopic: byTopic, topics: topics.length ? topics : undefined, role: P.role });
     });
     refresh();
-    // The quiz of a block in an old plan address, or its redo, but not a retry of what it missed or a new quiz from this page.
-    if (plan && s.label === 'list') SP.saveScore(plan.o, plan.b, { right: right, lucky: tl.lucky, total: total, redo: plan.redo });
     // In a plan for an online test the quick quiz is the second step of a set.
     if (here && choice.set && !X.inSet() && !early && !s.retry && (A.plan(here) || {}).test) A.mark(here, choice.set, 'mocked');
 
@@ -731,14 +726,6 @@ Prep.ready(function (R) {
       tl.sureWrong && (tl.sureWrong === 1 ? 'One was wrong although you were sure. Read it first.' : tl.sureWrong + ' were wrong although you were sure. Read them first.'),
       right === total && !tl.lucky && 'All of them. Well done.'
     ].filter(Boolean).join(' ') || (total - right === 1 ? 'Read this one again.' : 'Read these ' + (total - right) + ' again.');
-    // A quiz that checks one topic (check=1) ticks it when every answer was right without a guess.
-    $('rCheck').className = 'hidden';
-    if (checkId && s.label === 'list') {
-      var allKnown = tl.known === total && total >= Math.min(3, M.split(M.picks(checkId).q).length);
-      if (allKnown) M.tick(checkId, true);
-      $('rCheck').className = 'feedback ' + (allKnown ? 'good' : 'bad');
-      $('rCheck').innerHTML = allKnown ? '<b>You know ' + P.esc(X.short(checkId)) + '.</b>' : '<b>Not yet.</b> ' + tl.known + ' of ' + total + ' without a guess. Read these again, then try once more.';
-    }
 
     session.answered = answered;
     // The 5 that need it most, and the others closed.
@@ -882,19 +869,18 @@ Prep.ready(function (R) {
 
   // The address. Without start=1 it shows the start screen, with what it names on the first card. With start=1 the quiz starts:
   //   ids=a,b,c           exactly these questions, in this order
-  //   subjects=dns,tcp    these topics in turns: new questions first, then the missed ones. check=1: a check of one topic
+  //   subjects=dns,tcp    these topics in turns: new questions first, then the missed ones.
   //   topics=sql          a quiz topic (data/topics.js) of the role, topics=all: every one. A topic of another role widens the scope
   //   mode=               practice, test, missed or due. Missed and due without a topic mean every topic
   //   count=              how many, or all (without it what the reader chose last, 10 at first). imp=more leaves out the questions that matter less for the job
   //   a plan (job or card with kind, or mix) with set=3: the quick quiz of that set, which counts as its second step. Without
-  //   subjects= it takes the topics of the set, and without a set those of the plan so far. b= is a block of an old plan address.
+  //   subjects= it takes the topics of the set, and without a set those of the plan so far.
   var params = P.params;
   var want = params.get('topics'), m = params.get('mode'), c = params.get('count'), go = params.get('start'), set = Number(params.get('set')) || 0;
   var ids = (P.getList(params.get('list')) || (params.get('ids') || '').split(',')).filter(function (id) { return byId[id]; });
   var subj = X.uniq((params.get('subjects') || '').split(',').map(function (id) { return (A.topic(id) || {}).id; }).filter(Boolean));
   // The address names topics or questions, and none of them is here.
   var gone = (params.get('subjects') || params.get('ids') || params.get('list')) && !subj.length && !ids.length;
-  var checkId = params.get('check') === '1' && subj.length === 1 ? subj[0] : '', blk = params.get('b');
   c = /^(all|\d+)$/.test(c || '') && c !== '0' ? c : '';
   m = /^(practice|test|missed|due)$/.test(m || '') ? m : '';
   // A quiz of a mix: a question matters more when it does for any role of the mix.
@@ -921,7 +907,7 @@ Prep.ready(function (R) {
   if (m) document.querySelector('input[name="mode"][value="' + m + '"]').checked = true;
   HOW = P.manyRead(c);
   // Clean the address but keep the role and the scope, so a reload shows the start screen.
-  ['topics', 'list', 'mode', 'count', 'start', 'ids', 'imp', 'subjects', 'job', 'round', 'card', 'kind', 'mix', 'time', 'b', 'set', 'check'].forEach(function (k) { params.delete(k); });
+  ['topics', 'list', 'mode', 'count', 'start', 'ids', 'imp', 'subjects', 'job', 'round', 'card', 'kind', 'mix', 'time', 'set'].forEach(function (k) { params.delete(k); });
   if (sc === 'role') params.delete('scope');
   params.set('role', P.role);
   // A part of a practice keeps its address: a reload goes on where it was.
@@ -933,21 +919,14 @@ Prep.ready(function (R) {
     if (here) SP.startClock(here);
     P.fetchFiles(mine ? SP.cardFiles(mine) : [], function () {
       refresh();
-      if (!here || !blk) { launch(); return; }
-      SP.prepare(here, function () {
-        var built = SP.build(here), b = built && SP.block(built, blk);
-        if (b) plan = { o: here, plan: built, b: b, redo: !subj.length };
-        refresh();
-        if (b && subj.length) ids = SP.quizIds(here, built, b, ST, HOW || P.many('quiz', 10));
-        launch();
-      }, LOG);
+      launch();
     });
   });
   // What the address names, as a choice for run(), with a title for the first card. null: it names nothing.
   function named() {
     if (gone) return null;
     var ts = subj.length ? subj : here && !ids.length && m !== 'missed' ? planTopics(here, set) : [];
-    if (ts.length) return { what: 'topics', topics: ts, set: set, ids: plan && ids.length ? ids : null, title: X.names(ts, 3) };
+    if (ts.length) return { what: 'topics', topics: ts, set: set, title: X.names(ts, 3) };
     if (ids.length) return { what: 'ids', ids: ids, title: ids.length === 1 ? 'This question' : 'These questions' };
     if (m === 'missed' && !want) return { what: 'missed', title: 'The ones I missed' };
     if (m === 'due' && !want) setTopics(offered());

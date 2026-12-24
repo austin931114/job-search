@@ -13,7 +13,6 @@
   function A() { return window.Ask; }
   function each(l, fn) { Array.prototype.forEach.call(l, fn); }
   function own(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
-  function squeeze(s) { return String(s || '').replace(/\s+/g, ' ').trim(); }
 
   // ------------------------------------------------------------ the store
   function put(e) {

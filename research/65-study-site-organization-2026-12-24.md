@@ -44,11 +44,11 @@ The studies used typed, short answers of students. None of them tested spoken an
 - A set with "Not yet" answers got a green tick.
 - Quick quizzes ask the questions written for the plan's job first. Their share rose from 59% to 79%.
 - The two rules above.
+- The texts, the plan code, the styles and the redirect folders of the pages before 2026-12-23 were deleted. Nothing showed them any more.
 
 ## Open
 
 - No test runs before a push. `tools/git-sync.mjs` looks for secrets only, and a session that was opened in the parent folder doesn't run it.
-- About 180 KB of texts from the site before 2026-12-23, and the code for its old plan, are still there and shown nowhere.
 - A quick quiz is chosen by topic, not by the questions of the set.
 - The site does not work without a connection to its server.
 

@@ -62,17 +62,17 @@ Behind it is one shared knowledge base: a question, term, scenario or guide sect
 
 The 9 roles:
 
-| Role id | Role | Was the folder |
-|---|---|---|
-| `support` | Cloud support engineer (Amazon Support Engineer II: technical interviews and online assessment) | `aws-support-prep/` |
-| `devops` | DevOps, platform and SRE engineer (containers, pipelines, Terraform, monitoring, live rounds) | new on 2026-12-22 |
-| `pm` | Program and project manager | `pm-prep/` |
-| `analyst` | Data and business analyst | `analyst-prep/` |
-| `bi-ae` | BI and analytics engineer (SQL, data models, dbt, Power BI, Tableau, Looker, take-homes) | new on 2026-12-22 |
-| `solutions` | Solutions, customer success and forward deployed engineer | `solutions-prep/` |
-| `data-ai` | Data and AI engineer | `data-ai-prep/` |
-| `dc-capacity` | Data center capacity, procurement and supply chain | `datacenter-ops-prep/` |
-| `dc-tech` | Data center technician | `technician-prep/` |
+| Role id | Role |
+|---|---|
+| `support` | Cloud support engineer (Amazon Support Engineer II: technical interviews and online assessment) |
+| `devops` | DevOps, platform and SRE engineer (containers, pipelines, Terraform, monitoring, live rounds) |
+| `pm` | Program and project manager |
+| `analyst` | Data and business analyst |
+| `bi-ae` | BI and analytics engineer (SQL, data models, dbt, Power BI, Tableau, Looker, take-homes) |
+| `solutions` | Solutions, customer success and forward deployed engineer |
+| `data-ai` | Data and AI engineer |
+| `dc-capacity` | Data center capacity, procurement and supply chain |
+| `dc-tech` | Data center technician |
 
 The role travels in the address: `site/quiz.html?role=analyst&topics=sql&start=1`. The quick quiz and the tasks have a switch: this role only (default), plus related items from other roles, or all roles (`&scope=related`, `&scope=all`). `?role=all` shows everything.
 
@@ -98,9 +98,7 @@ The role travels in the address: `site/quiz.html?role=analyst&topics=sql&start=1
 | `site/behavioral.html` | My stories: the questions about you that candidates report most, your own stories in STAR form, which story fits which question, and a timer to tell them. `?employer=amazon` for one employer |
 | `site/workstyles.html` | The Amazon work styles drill with a consistency report (support role) |
 
-The pages are plain HTML, CSS and JavaScript and need no server and no build step. Progress is saved in this browser (localStorage key `prepSite.v1`), with a log of every answer. Opened through `serve.js`, the pages also send each answer to that computer's answer log (see below). The first time a page opens, progress saved by the old one-role pages (keys such as `awsSupportPrep.v1`) is copied in and the old keys are left as they were. The only other network requests are video thumbnails from YouTube's image server, when a video card scrolls into view.
-
-The old folders now hold only small pages with the old file names, which open the same page of the site with the role set, so old bookmarks keep working.
+The pages are plain HTML, CSS and JavaScript and need no server and no build step. Progress is saved in this browser (localStorage key `prepSite.v1`), with a log of every answer. Opened through `serve.js`, the pages also send each answer to that computer's answer log (see below). The only other network requests are video thumbnails from YouTube's image server, when a video card scrolls into view.
 
 **All questions and scenarios are original practice written from public sources. None are an employer's interview or assessment questions, and this project is not affiliated with any employer named.** Take every real assessment and interview yourself.
 
@@ -114,15 +112,15 @@ The old folders now hold only small pages with the old file names, which open th
 | `site/data/picks.js` | Written by `tools/subject-picks.js` from the map and the data: which items each subject shows and which files its page has to load. Don't edit it by hand |
 | `site/ask.js`, `site/data/asked.js`, `site/data/asked-src.js` | The question engine: every text of the guides as one interview question, how often candidates report it, and the plan made from them. `asked.js` is written by `tools/build-asked.mjs`. Don't edit it by hand |
 | `site/search.js`, `site/data/search.js` | The menu search and its index, written by `tools/build-search.js` |
-| `site/map.js` | Reads the map and the job families for all pages: links, ticks and times |
+| `site/map.js` | Reads the map and the job families for all pages: which quiz questions a topic has, the links to a quiz, and where to read about a question |
 | `site/old-links.js`, `site/data/moved.js` | Where each old address leads now, and which question took the place of a repeated one. `tests/links-test.js` checks every link inside the site |
 | `site/sync.js` | The same plan, stories, drafts and settings on every device, through `serve.js` |
 | `site/marks.js` | Highlights and Important marks. They are entries of the answer log, so they go to every device that uses `serve.js` |
-| `site/data/plans.js`, `site/plan.js` | The rounds and the times to choose from, the topics that each round covers, the time of the interview, and the plans you made yourself. The sets of a plan are made in `site/ask.js`. `build` in `plan.js` is the older plan of timed blocks: only `check-data.js`, `tools/plan-gaps.js`, `tools/study-modes.js`, some tests and old links to a quiz still use it |
+| `site/data/plans.js`, `site/plan.js` | The rounds and the times to choose from, the topics that each round covers and their order, the time of the interview, and the plans you made yourself. The sets of a plan are made in `site/ask.js` |
 | `site/data/focus.js`, `site/focus.js` | The specialties and tools of a plan's focus, one entry each: the jobs it fits, the topics it brings forward, the topics that go to extra without it, the words that find it in a posting, and its source. `focus.js` draws the buttons and says what they do. How the parts of a plan count, and in which order, is in one place: `levels` in `site/plan.js` |
 | `site/data/cards.js` | The employer cards, written by `tools/card-digest.js` from `career-data/interview-prep/`. Don't edit it by hand |
 | `site/data/topics.js` | Every topic id with its name |
-| `site/roles/<role>.js` | One profile per role: topics in study order with tier, minutes and the guide sections each one places (`guide`, then the `guides` list) or the interview guide it links to (`interview`), the study plan, page text, scenario types and rules, checklist and background. The pages now read only the topics, the related roles, the short names of the tiers and the advice for each kind of task (`scenarioHow`). The other texts are from before the rebuild of 2026-12-23, and no page shows them |
+| `site/roles/<role>.js` | One profile per role: its name, its topics in study order with their tier, the related topics of other roles, and the advice for its kinds of task (`scenarioHow`) |
 | `site/data/q/<topic>.js` | Quiz questions, by primary topic |
 | `site/data/scen/<type>.js` | Scenario items, by type |
 | `site/data/t/<topic>.js` | Term cards, by primary topic |
@@ -130,12 +128,11 @@ The old folders now hold only small pages with the old file names, which open th
 | `site/data/interview/` | Interview guides, one object per guide (`window.INTERVIEW.<id>`), split over several files. `<id>-sources.js` holds the title and the list of sources and is loaded first; `[[key]]` in a text points to a source in that list. A guide may leave out symptoms, commands, patterns, scenarios and leadership. It may use its own headings (`labels`), and a topic may add what its tag rests on (`why`), its key terms (`terms`, ids of term cards), a second level with lists, tables and code (`more`), what they ask next (`next`), a deeper level (`deep`) and matching topics in other guides (`see`) |
 | `site/data/diagrams.js`, `media.js` | Diagrams (SVG) and videos and reading per guide section |
 | `site/data/behavioral.js`, `workstyles.js` | Employers, values, prompts and drills; the work styles items |
-| `site/data/migrate.js` | How the old ids map to the shared ids, for progress and old links |
 | `site/data/sites.js` | Labels for source links, such as "AWS documentation" for `docs.aws.amazon.com` |
 | `site/chart.js` | The small bar and line charts in the data interpretation scenarios |
 | `labs/support/` | Practice files for the support role: `make_log.py` writes log files with faults to find, and `web_lab.py` is a small web server that misbehaves on purpose. The tasks and answers are in `site/learn.html?q=sup-labs`. They need only Python, and they aren't served to other devices |
-| `site/interview.js`, `interview.css` | Draws the topics, patterns and cases of the interview guides, from which `site/ask.js` makes the questions. `check-data.js` draws whole guides with it, to check their links |
-| `site/sections.js` | Draws one section of `site/data/guide/`. `site/ask.js` takes the parts of an answer from it |
+| `site/interview.js`, `interview.css` | Draws the texts of the interview guides: sources, tables, spoken answers and the long part of a topic. `site/ask.js` makes the questions from them |
+| `site/sections.js` | The same for the sections of `site/data/guide/` |
 
 Every item has `roles` (role ids), `topics` (topic ids, first one primary) and `from` (the old `track:id` of every source item; items added on 2026-12-21, the web and mobile term cards and the networking items added on 2026-12-22 use `support-interview:id`, the general sales operations items added on 2026-12-22 use `sales-ops-takehome:id`, the support role's Deployment items added on 2026-12-22 use `support-deploy:id`, its database items added on 2026-12-22 use `support-db:id`, and its web, API, log, operating system, customer, AI and security items added on 2026-12-22 use `support-reports:id`, the term cards about support teams and interview rounds added on 2026-12-22 use `support-rounds:id`, the solutions role's interview items added on 2026-12-22 use `se-fde:id`, the DevOps role's items added on 2026-12-22 use `devops:id`, the BI and analytics engineer role's items added on 2026-12-22 use `bi-ae:id`, and the solutions role's design items added on 2026-12-22 use `solutions-design:id`). A question, term or scenario can also have `imp`, how important it is for a role, such as `{ "support": "more" }` (`more`, `less` or `skip`). The pages show it as a tag, the quiz puts unseen More important questions first, and `quiz.html?topics=spark&imp=more&count=all&start=1` leaves out the rest. To add a role: add `site/roles/<id>.js`, list it in `site/data/files.js`, and tag new or existing items with the id. `research/16-one-site-design.md` explains the design and lists every merge.
 
@@ -152,15 +149,13 @@ Other checks and lists:
 |---|---|
 | Each file in `tests/`, such as `node tests/links-test.js` | Test the server, the question engine, the search, the pages, the plans, the learning rules, and every link inside the site |
 | `node tools/card-digest.js` | Copies the employer cards into the site. Run it after a change in `career-data/interview-prep/` |
-| `node tools/study-modes.js` | Counts the items that are ready for a quick review and for a deep dive, and lists what the others lack |
-| `node tools/plan-gaps.js` | Lists the slow spots in the short plans |
 | `node tools/jd-skill-coverage.mjs` | Counts the skills in the saved job postings and how well the site covers each one |
 
 To be quizzed out loud, ask Claude Code in this folder, for example "quiz me on DNS". The skill in `.claude/skills/voice-quiz/` asks the site's own questions and records the answers in the same log. For a whole mock interview, say for example "interview me for the AWS job, technical round, 20 minutes". The skill in `.claude/skills/mock-interview/` asks follow-up questions like an interviewer, and gives feedback after each answer.
 
 The first command updates `site/data/picks.js` and is needed after any change to questions, exercises, terms, guides or the subject map. The second one checks everything.
 
-It loads the data the way a page does and checks duplicate ids, missing fields, answer keys, a reason for every wrong option, a source on every item (scenarios written without one carry `basis: 'original'`), links between items, role, topic and importance tags, unlisted data files, that every item of the 7 old tracks is in the shared base, the interview guides (importance tags, https sources, the spoken length of the model answers, tables of at most 4 columns, and that every link in the finished page has a target), that every topic, case, section, question, exercise and term belongs to a subject and no text is shown by two, that every study sheet leads somewhere, and the writing rules (no em dash, en dash or emoji). It exits with an error on any problem.
+It loads the data the way a page does and checks duplicate ids, missing fields, answer keys, a reason for every wrong option, a source on every item (scenarios written without one carry `basis: 'original'`), links between items, role, topic and importance tags, unlisted data files, the interview guides (importance tags, https sources, the spoken length of the model answers, and tables of at most 4 columns), that every topic, case, section, question, exercise and term belongs to a subject and no text is shown by two, that every study sheet leads somewhere, and the writing rules (no em dash, en dash or emoji). It exits with an error on any problem.
 
 ### Study on an iPad or phone
 
@@ -172,7 +167,7 @@ node serve.js
 
 It prints an address such as `http://192.168.68.52:8080`. Open it on the other device. Press Ctrl+C to stop. `node serve.js 8081` uses another port.
 
-While it runs, anyone on the same network can open the pages, so use it on a network you trust. It serves only the top-level `index.html`, the `site` folder and the redirect pages of the old folders, read-only. Everything else, including `.git`, `serve.js`, `README.md`, `research/`, `tests/` and `private/`, returns 404.
+While it runs, anyone on the same network can open the pages, so use it on a network you trust. It serves only the top-level `index.html` and the `site` folder, read-only. Everything else, including `.git`, `serve.js`, `README.md`, `research/`, `tests/` and `private/`, returns 404.
 
 **The same on every device.** Opened through `serve.js`, the pages keep one state for all devices: ratings, missed questions, highlights and Important marks in `private/answers.jsonl`, and plans, stories, drafts and settings in `private/state.json` (`site/sync.js`, `POST /api/state`). A page takes over what other devices changed when it opens. When two devices changed the same text, the later one counts, and the other one is kept in `private/state-history.jsonl`. A device without a connection keeps its changes and sends them later. Devices of the same Tailscale network can use it from anywhere.
 
@@ -293,6 +288,6 @@ Every number is a labelled setting in `site/learn/review.js`. They are design ch
 - **Added and checked on 2026-12-22:** the solutions role's guide on the light system design round (`?guide=design`): 41 topics at 3 levels with their key terms, 34 follow-up questions, 23 design prompts and 53 practice questions, with 53 quiz questions, 45 term cards, 9 timed scenarios and one study guide section. All prompts, customers and numbers are original. Ten AI readers checked it in two rounds. The first seven found more than 250 points and 15 gaps, the last three sent 112 more, and nearly all were worked in. The two that mattered most: my own labels for the reports and some word counts in the postings had been too generous, so both were counted again. What people report about the interviews is labelled as reported. Details: `research/33-design-rounds-second-pass-2026-12-22.md`.
 - **Verified:** the facts in `research/03-assessment-fact-bank.md` and `research/04-preparation-method.md`. Three independent checks read the live page or paper for each claim.
 - **Reported:** interview stages, interview questions, and pay figures from candidate reports. Each is labelled where it appears.
-- **Not checked against sources:** diagram and media content, role page text in `site/roles/` (except where it repeats a corrected fact), and the support start page's module lengths, for which no public page was found.
+- **Not checked against sources:** the diagrams, the videos and reading lists, and the advice in `site/roles/`.
 - **Unknown:** no employer here publishes question content, a scoring method or a pass mark for its assessments.
 

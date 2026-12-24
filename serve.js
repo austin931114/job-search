@@ -5,8 +5,7 @@
 //
 // It prints the address to open on the other device. Press Ctrl+C to stop it.
 // While it runs, anyone on the same network can open the pages, so use it on a network you trust.
-// It only reads the top-level index.html, the site folder, and the redirect pages left in the old
-// track folders listed in OLD. Everything else (.git, serve.js, README.md, research, private) is 404.
+// It only reads the top-level index.html and the site folder. Everything else (.git, serve.js, README.md, research, private) is 404.
 // The pages also send each answer to /api/answers, which appends it to private/answers.jsonl on this computer
 // (git-ignored), so the laptop and an iPad share one record. GET /api/answers returns that log.
 // GET /site/files?f=data/a.js,data/b.js gives many files of the site in one zipped answer, so that a page asks once and not 200 times.
@@ -23,9 +22,7 @@ const zlib = require('zlib');
 const crypto = require('crypto');
 
 const root = __dirname;
-// The site, and the old one-role track folders, which now hold only pages that redirect into the site.
 const SITE = 'site';
-const OLD = ['aws-support-prep', 'pm-prep', 'analyst-prep', 'solutions-prep', 'data-ai-prep', 'datacenter-ops-prep', 'technician-prep'];
 const port = Number(process.argv[2]) || Number(process.env.PORT) || 8080; // Windows reserves some ports, such as 8000 on this computer
 const TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -263,16 +260,15 @@ const server = http.createServer((req, res) => {
   if (req.method !== 'GET' && req.method !== 'HEAD') return send(res, 405, 'Method not allowed');
   if (rel === '/' + SITE + '/files') return files(req, res, new URLSearchParams(query).get('f') || '').catch(() => send(res, 500, 'Cannot read the files'));
   // An address without its last slash, such as /site, goes to the folder's page.
-  if (rel === '/' + SITE || OLD.indexOf(rel.slice(1)) >= 0) { res.writeHead(302, { Location: rel + '/' + query, 'Cache-Control': 'no-cache' }); return res.end(); }
+  if (rel === '/' + SITE) { res.writeHead(302, { Location: rel + '/' + query, 'Cache-Control': 'no-cache' }); return res.end(); }
   if (rel.endsWith('/')) rel += 'index.html';
   const parts = rel.split(/[\\/]/).filter(Boolean);
   // No hidden files, no "..", no colons (Windows data streams), no device names, only the file types the pages use.
   if (rel.includes('\0') || parts.some((p) => p.startsWith('.') || p.includes(':') || DEVICE.test(p))) return send(res, 404, 'Not found');
   const file = path.join(root, ...parts);
   const type = TYPES[path.extname(file).toLowerCase()];
-  // Only the landing page at the top, files inside the site folder, and the redirect pages of the old folders.
-  const allowed = (parts.length === 1 && parts[0] === 'index.html') || (parts.length > 1 && parts[0] === SITE) ||
-    (parts.length === 2 && OLD.indexOf(parts[0]) >= 0 && path.extname(parts[1]) === '.html');
+  // Only the landing page at the top and files inside the site folder.
+  const allowed = (parts.length === 1 && parts[0] === 'index.html') || (parts.length > 1 && parts[0] === SITE);
   if (!type || !allowed || !file.startsWith(root + path.sep)) return send(res, 404, 'Not found');
   fs.stat(file, (err, st) => {
     if (err || !st.isFile()) return send(res, 404, 'Not found');

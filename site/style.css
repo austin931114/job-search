@@ -365,7 +365,6 @@ details.term-help .term-chips { margin-top: 0.5rem; }
 .bar > span { display: block; height: 100%; background: var(--accent); border-radius: 999px; transition: width 300ms var(--ease-out); }
 .bar.good > span { background: var(--good); }
 .bar.bad > span { background: var(--bad); }
-.score-big { font-size: clamp(2.4rem, 2rem + 2vw, 3.25rem); line-height: 1.05; font-weight: 700; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
 
 /* ---------- tables ---------- */
 .tw { overflow-x: auto; margin: 0.75rem 0; }
@@ -476,27 +475,10 @@ figure.diagram figcaption b { color: var(--text); }
 
 /* ---------- study guide ---------- */
 .guide { display: block; }
-.toc-side { display: none; }
-.toc-top { display: grid; gap: 0.55rem; margin: 0.75rem 0 0; }
-.toc-top a { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.35rem 0.75rem 0.35rem 0.4rem; border-radius: 999px; background: var(--card); border: 1px solid var(--hair); color: var(--text); text-decoration: none; font-size: 0.875rem; font-weight: 500; }
-@media (hover: hover) { .toc-top a:hover { border-color: var(--hair-strong); background: var(--raised); } }
-.num-dot { flex: none; display: inline-grid; place-items: center; width: 1.45rem; height: 1.45rem; border-radius: 50%; font-size: 0.72rem; font-weight: 700; color: #fff; background: var(--topic, var(--accent)); font-variant-numeric: tabular-nums; }
-@media (prefers-color-scheme: dark) { .num-dot, .topic-head .num { color: #0b0b0c; } }
 @media (min-width: 72rem) {
   .guide { display: grid; grid-template-columns: 13.5rem minmax(0, 1fr); gap: 2.75rem; }
-  .toc-side { display: block; position: sticky; top: 4.25rem; align-self: start; max-height: calc(100vh - 5.5rem); overflow-y: auto; padding: 0.25rem 0 1rem; }
-  .toc-side .eyebrow { padding-left: 0.6rem; }
-  .toc-side a { display: flex; gap: 0.6rem; align-items: center; padding: 0.42rem 0.6rem; border-radius: 9px; color: var(--muted); text-decoration: none; font-size: 0.9rem; line-height: 1.3; transition: background-color 150ms ease, color 150ms ease; }
-  @media (hover: hover) { .toc-side a:hover { color: var(--text); background: var(--hover); } }
-  .toc-side a.here { color: var(--text); background: var(--card); box-shadow: var(--shadow); font-weight: 600; }
-  .toc-top { display: none; }
 }
 .topic { scroll-margin-top: 4.25rem; }
-.topic-head { display: flex; gap: 0.9rem; align-items: center; margin: 3.25rem 0 0.9rem; }
-.topic-head .num { flex: none; display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 11px; font-weight: 700; font-size: 1.05rem; color: #fff; background: var(--topic, var(--accent)); font-variant-numeric: tabular-nums; }
-.topic-head h2 { margin: 0; }
-.topic-head .sub { margin: 0.15rem 0 0; color: var(--muted); font-size: 0.975rem; line-height: 1.4; }
-.topic-head .tag { margin-left: auto; }
 /* Topic colors: common.js gives each topic one of these 9 slots as --topic. */
 :root { --tc1: var(--t-net); --tc2: var(--t-linux); --tc3: var(--t-core); --tc4: var(--t-db); --tc5: var(--t-an); --tc6: var(--t-ml); --tc7: var(--t-bd); --tc8: var(--t-sup); --tc9: var(--t-lp); }
 .topic .card + .card { margin-top: 1rem; }
@@ -577,40 +559,9 @@ details.model > :last-child { margin-bottom: 0; }
 .prio .bar { height: 6px; margin: 0.95rem 0 0; }
 .tier-group { margin-top: 1.4rem; }
 .tier-group > h3 { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; margin: 0 0 0.2rem; font-size: 0.875rem; font-weight: 500; letter-spacing: 0; color: var(--muted); }
-.prio-steps { list-style: none; padding: 0; margin: 0; counter-reset: step var(--from, 0); }
-.prio-steps li { counter-increment: step; max-width: none; margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 0.75rem; row-gap: 0.5rem; align-items: start; padding: 0.8rem 0; border-top: 1px solid var(--hair); }
-.prio-steps li:first-child { border-top: 0; }
-.prio-steps input { grid-column: 1; grid-row: 1 / 3; margin: 0.2rem 0 0; accent-color: var(--accent); width: 1.15rem; height: 1.15rem; cursor: pointer; }
-.prio-steps .st { grid-column: 2; grid-row: 1; cursor: pointer; }
-.prio-steps .st > span { font-weight: 600; }
-.prio-steps .st > span::before { content: counter(step) ". "; color: var(--muted); font-variant-numeric: tabular-nums; }
-.prio-steps .st small { display: block; color: var(--muted); font-size: 0.8125rem; line-height: 1.45; margin-top: 0.15rem; max-width: 40rem; }
-.prio-steps .st small.stat { color: var(--accent); font-weight: 500; }
-.prio-steps .st small:empty { display: none; }
-.prio-steps .time { grid-column: 3; grid-row: 1; font-size: 0.8125rem; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; padding-top: 0.15rem; }
-.prio-steps .links { grid-column: 2 / 4; grid-row: 2; display: flex; flex-wrap: wrap; gap: 0.4rem; }
-.prio-steps .links a { display: inline-flex; align-items: center; min-height: 2rem; font-size: 0.8125rem; font-weight: 600; padding: 0 0.8rem; border-radius: 999px; background: var(--accent-soft); color: var(--accent); text-decoration: none; transition: transform 100ms ease-out; }
-.prio-steps .links a:active { transform: scale(0.97); }
-@media (hover: hover) { .prio-steps .links a:hover { background: var(--hover); } }
-.prio-steps li.done .st > span { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--hair-strong); }
-.skip-list { margin: 0.4rem 0 0; padding-left: 1.15rem; font-size: 0.9375rem; }
-.skip-list li { margin: 0.4rem 0; color: var(--muted); max-width: none; }
-.skip-list b { color: var(--text); font-weight: 600; }
 
 /* The same tags in the study guide. */
-.topic-head .tier-line { display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 0.4rem; font-size: 0.8125rem; color: var(--muted); }
-.toc-side .toc-group { display: block; padding: 0.85rem 0.6rem 0.3rem; }
-.toc-side .eyebrow + .toc-group { padding-top: 0.35rem; }
-.toc-row { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
-.toc-row > .tier { margin-right: 0.15rem; }
 .learn-note { display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 0.25rem; font-size: 0.875rem; color: var(--muted); }
-.tool-card { display: flex; flex-direction: column; gap: 0.35rem; }
-.tool-card .icon { width: 2.4rem; height: 2.4rem; border-radius: 11px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); margin-bottom: 0.25rem; }
-.tool-card .icon svg { width: 1.3rem; height: 1.3rem; }
-.tool-card h3 { margin: 0.1rem 0 0; }
-.tool-card p { margin: 0.2rem 0; }
-.tool-card .btn { margin-top: auto; align-self: flex-start; }
-.tool-card .spacer { flex: 1; }
 
 /* ---------- term refreshers (gloss.js) ---------- */
 /* A term reads as text with a dotted underline. It is a real button, so touch, mouse, keyboard and screen readers all work. */
@@ -665,33 +616,9 @@ button.gp-reveal { margin-top: 0.6rem; font-size: 0.875rem; }
 details.term-help .note { margin: 0.45rem 0 0; font-size: 0.8125rem; color: var(--muted); }
 /* The terms page (glossary.html). */
 .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-.gl-tools { display: grid; gap: 0.35rem; }
-.gl-search input {
-  width: 100%; font: inherit; font-size: 1.0625rem; /* 17px: iPad Safari zooms into inputs under 16px */
-  padding: 0.65rem 0.9rem; border: 1px solid var(--line); border-radius: 12px; background: var(--raised); color: var(--text);
-  -webkit-appearance: none; appearance: none;
-}
-.gl-search input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
-.gl-tools p { margin: 0; }
-.gl-jump { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 0.5rem; }
-.gl-jump a { padding-left: 0.75rem; }
-.gl-group > .gl-head { margin: 2.25rem 0 0.75rem; }
-.gl-group h2 { margin: 0; }
-.gl-head .tier-line { display: flex; align-items: center; flex-wrap: wrap; gap: 0.45rem; margin: 0 0 0.35rem; font-size: 0.8125rem; color: var(--muted); }
-.gl-card { padding-top: 0.35rem; padding-bottom: 0.35rem; }
-.gl { padding: 1.05rem 0; border-top: 1px solid var(--hair); scroll-margin-top: 4.5rem; }
-.gl:first-child { border-top: 0; }
-.gl h3 { margin: 0; font-size: 1.125rem; }
-.gl-full { display: block; margin-top: 0.1rem; font-size: 0.875rem; font-weight: 500; color: var(--muted); letter-spacing: 0; }
-.gl p { margin: 0.5rem 0 0; max-width: 44rem; }
-.gl .gp-test { padding: 0.55rem 0.75rem; border-radius: 10px; background: var(--accent-soft); }
-.gl-rel { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; }
-.gl-rel .gp-k { width: 100%; margin: 0; }
 a.term-chip { display: inline-flex; align-items: center; min-height: 2rem; padding: 0.2rem 0.75rem; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 0.8125rem; font-weight: 600; text-decoration: none; }
 @media (hover: hover) { a.term-chip:hover { background: var(--hover); } }
-.gl:target { animation: gl-flash 1.6s ease-out 1; }
 @keyframes gl-flash { from { background: var(--accent-soft); } to { background: transparent; } }
-.gl-brief-on .gl-detail { display: none; }
 
 /* Phones: a sheet along the bottom of the screen, wide enough to read and in reach of a thumb. */
 .gloss-pop.sheet {
@@ -717,7 +644,7 @@ a.term-chip { display: inline-flex; align-items: center; min-height: 2rem; paddi
   button.term { text-decoration-style: solid; }
 }
 @media print {
-  header.top, .toc-side, .toc-top, .media-grid, .no-print, .gloss-pop, .term-chips { display: none !important; }
+  header.top, .media-grid, .gloss-pop, .term-chips { display: none !important; }
   button.term { text-decoration: none; }
   body { background: #fff; color: #000; font-size: 11pt; }
   main, main.wide { max-width: none; padding: 0; }
@@ -795,50 +722,18 @@ ul.checks li { padding: 3px 0; max-width: none; }
 .level { font-size: 0.75rem; font-weight: 600; color: var(--muted); border: 1px solid var(--hair-strong); border-radius: 999px; padding: 0.05rem 0.55rem; margin-left: 0.4rem; }
 
 /* ---------- behavioral drill ---------- */
-.emp-pick { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.6rem 0; }
-.emp-pick button.sel { background: var(--accent-soft); border-color: var(--accent); font-weight: 600; }
-.value-list { list-style: none; padding: 0; margin: 0.5rem 0; }
-.value-list li { padding: 0.45rem 0; border-top: 1px solid var(--hair); max-width: none; }
-.value-list li:first-child { border-top: 0; }
-.value-list .vn { font-weight: 600; }
-.value-list .vq { color: var(--muted); font-size: 0.9rem; display: block; }
-.star-grid { display: grid; grid-template-columns: 1fr; gap: 0.6rem; }
-.star-grid label { font-weight: 600; font-size: 0.875rem; display: block; }
-.star-grid label span { font-weight: 400; color: var(--muted); }
-.star-grid textarea { min-height: 4.2rem; margin-top: 0.25rem; }
 .timer { font-variant-numeric: tabular-nums; font-weight: 700; font-size: 1.25rem; }
-.story-map td.has { background: var(--good-soft); text-align: center; font-weight: 700; color: var(--good); }
-.story-map td.none { text-align: center; color: var(--muted); }
-.who-tag { font-size: 0.75rem; font-weight: 600; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 0.1rem 0.6rem; }
 .stage-table td:first-child { font-weight: 600; white-space: nowrap; }
 .src-emp { background: var(--good-soft); color: var(--good); }
-.src-rep { background: var(--warn-soft); color: var(--warn); }
 
 /* ---------- Technician additions: Mandarin terms, log exhibits, behavioral drill ---------- */
 
 /* ---------- Technician track additions: Mandarin terms on the term cards ---------- */
-.gl-zh { margin: 0.15rem 0 0.35rem; font-size: 0.9375rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.6rem; }
-.zh-term { font: inherit; font-size: 1.125rem; font-weight: 600; color: var(--text); background: none; border: 0; padding: 0 0.15rem; margin: 0; border-radius: 6px; cursor: default; min-height: 0; }
-.zh-py { color: var(--muted); font-size: 0.875rem; }
-.zh-tw { color: var(--muted); font-size: 0.8125rem; }
-.zh-src { color: var(--muted); font-size: 0.75rem; }
-a.zh-src { text-decoration: underline; text-decoration-style: dotted; }
-.zh-hide-on .zh-term:not(.shown) { color: transparent; background: var(--accent-soft); cursor: pointer; min-width: 4rem; text-align: left; }
-.zh-hide-on .zh-term:not(.shown) + .zh-py { visibility: hidden; }
-.zh-hide-on .gl-zh:has(.zh-term:not(.shown)) .zh-tw { visibility: hidden; }
-.gl-brief-on .gl-zh .zh-src { display: none; }
 .gp-title .gp-zh { font-size: 0.9375rem; font-weight: 600; color: inherit; }
 .gp-title .gp-zh i { font-style: normal; font-weight: 500; color: var(--muted); font-size: 0.8125rem; }
 /* Scenario exhibits: log excerpts scroll sideways on a phone instead of wrapping. */
 pre#exhibit, #exhibit pre { white-space: pre; overflow-x: auto; font-size: 0.8125rem; }
 /* Behavioral drill */
-.bh-listen { margin: 0.4rem 0; padding-left: 1.2rem; }
-.bh-listen li { margin: 0.15rem 0; }
-.bh-draft { width: 100%; min-height: 9rem; }
-.bh-star { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem; margin: 0.6rem 0; }
-@media (max-width: 40rem) { .bh-star { grid-template-columns: 1fr 1fr; } }
-.bh-star div { border: 1px solid var(--line); border-radius: 10px; padding: 0.5rem 0.65rem; font-size: 0.8125rem; background: var(--card); }
-.bh-star b { display: block; font-size: 0.9375rem; }
 
 /* ---------- Program manager additions: fixed-width exhibits, flow chains, hiring stages, story list ---------- */
 /* ---------- program manager additions ---------- */
@@ -851,27 +746,12 @@ pre.exhibit { margin: 0.2rem 0 1rem; padding: 0.8rem 1rem; border-radius: 12px; 
 .flow li + li::before { content: ""; flex: none; width: 1.1rem; height: 2px; margin: 0 0.3rem; background: var(--hair-strong); }
 .flow-cap { margin: 0.2rem 0 0.9rem; font-size: 0.8125rem; color: var(--muted); }
 /* Track cards on the landing page. */
-.track-card { display: flex; flex-direction: column; gap: 0.3rem; }
-.track-card h3 { margin: 0.1rem 0 0; }
-.track-card p { margin: 0.15rem 0; }
-.track-card .btn { margin-top: auto; align-self: flex-start; }
-.track-card .roles { font-size: 0.8125rem; color: var(--muted); }
-header.top .track-name { font-size: 0.8125rem; color: var(--muted); white-space: nowrap; margin-right: 0.4rem; }
 /* Hiring stages on the start page. */
-.stage-list { margin: 0.3rem 0 0; padding-left: 1.2rem; }
-.stage-list li { margin: 0.35rem 0; max-width: none; }
 .basis { display: inline-flex; font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; padding: 0.2rem 0.5rem; border-radius: 999px; vertical-align: middle; }
-.basis-official { background: var(--good-soft); color: var(--good); }
-.basis-reported { background: var(--warn-soft); color: var(--warn); }
-.basis-unknown { color: var(--muted); box-shadow: inset 0 0 0 1px var(--hair-strong); }
 /* Story builder on the behavioral page. */
 .star label { display: block; margin: 0.7rem 0 0.25rem; font-weight: 600; font-size: 0.9375rem; }
 .star label small { font-weight: 400; color: var(--muted); }
 .star textarea { min-height: 4.5rem; }
-.story-list { list-style: none; padding: 0; margin: 0; }
-.story-list li { display: flex; gap: 0.75rem; align-items: baseline; justify-content: space-between; padding: 0.65rem 0; border-top: 1px solid var(--hair); max-width: none; margin: 0; }
-.story-list li:first-child { border-top: 0; }
-.story-list .who { font-size: 0.8125rem; color: var(--muted); }
 
 /* ---------- Capacity calculations (from the data center capacity scenarios) ---------- */
 .calc-row { display: grid; grid-template-columns: minmax(0, 1fr) 9rem auto; gap: 0.6rem; align-items: center; margin: 0.6rem 0; }
@@ -882,27 +762,12 @@ header.top .track-name { font-size: 0.8125rem; color: var(--muted); white-space:
 pre.work { white-space: pre-wrap; }
 
 /* ---------- One site: role chip, role picker, scope switch, related items ---------- */
-header.top .role-chip { flex: none; max-width: 15rem; overflow: hidden; text-overflow: ellipsis; font-size: 0.8125rem; font-weight: 600; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 0.2rem 0.65rem; text-decoration: none; white-space: nowrap; margin-right: 0.3rem; }
-@media (hover: hover) { header.top .role-chip:hover { background: var(--hover); } }
 .scope { display: inline-flex; flex-wrap: wrap; gap: 0.3rem; margin: 0.2rem 0 0.8rem; }
 .scope button { font-size: 0.8125rem; padding: 0.25rem 0.7rem; border-radius: 999px; }
 .scope button.on { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }
-.role-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 0.8rem; margin: 1rem 0; }
-.role-card { display: flex; flex-direction: column; gap: 0.35rem; text-decoration: none; color: var(--text); }
-.role-card h3 { margin: 0; }
-.role-card p { margin: 0; font-size: 0.9rem; color: var(--muted); }
-.role-card .counts { font-size: 0.8125rem; color: var(--muted); margin-top: auto; }
-.role-card.current { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
 .from-role { display: inline-flex; font-size: 0.6875rem; font-weight: 600; padding: 0.1rem 0.45rem; border-radius: 999px; color: var(--muted); box-shadow: inset 0 0 0 1px var(--hair-strong); vertical-align: middle; white-space: nowrap; }
-.also-in { margin: 1rem 0 0; padding: 0.7rem 0.9rem; border-radius: 12px; background: var(--raised); border: 1px solid var(--line); font-size: 0.9rem; }
-.also-in ul { margin: 0.3rem 0 0; padding-left: 1.2rem; }
-.also-wording { margin: 0.4rem 0 0; font-size: 0.9rem; }
-.also-wording summary { cursor: pointer; color: var(--muted); }
 
 /* ---------- Study sheets, subjects and the start page ---------- */
-.crumb { margin: 0 0 0.2rem; font-size: 0.9375rem; }
-.crumb a { text-decoration: none; font-weight: 500; }
-.crumb a::before { content: ""; display: inline-block; width: 0.5rem; height: 0.5rem; margin-right: 0.45rem; border-left: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); }
 .when { margin: -0.1rem 0 0.6rem; }
 .what { font-size: 1.0625rem; }
 .card > h2 { margin-top: 0; font-size: 1.25rem; }
@@ -921,44 +786,26 @@ header.top .role-chip { flex: none; max-width: 15rem; overflow: hidden; text-ove
 .rounds .time { color: var(--muted); font-size: 0.875rem; margin-top: 0.1rem; }
 a.over { text-decoration: none; }
 a.over::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
-@media (hover: hover) { li.card:has(> a.over):hover, .job-card:has(a.over):hover { border-color: var(--accent); } }
+@media (hover: hover) { li.card:has(> a.over):hover{ border-color: var(--accent); } }
 /* A study sheet uses the list of the study plan. The name opens the subject, and the box ticks it. */
 .prio .go { margin: 1.1rem 0 0.9rem; }
-.prio-steps a.st { color: inherit; text-decoration: none; }
-.prio-steps a.st > span { color: var(--accent); }
-.prio-steps .st small.note { color: var(--text); }
-.prio-steps .time { text-align: right; }
-.prio-steps .time small { display: block; font-size: 0.75rem; }
-.prio-steps input[data-done] { width: 1.35rem; height: 1.35rem; margin-top: 0.1rem; }
 /* The box of a subject in a list: the label around it is as big as a finger (map.js tickbox()), and the text stays where it is. */
-.prio-steps label.tickbox, .subjects label.tickbox { display: flex; justify-content: center; align-items: flex-start; width: 2.75rem; min-height: 2.75rem; margin: -0.55rem -0.7rem 0; padding-top: 0.55rem; cursor: pointer; }
-.prio-steps label.tickbox { grid-column: 1; grid-row: 1 / 3; }
 /* The menu fits in one row on an iPad: without the site's name, and closer together. On a phone the pages scroll sideways. */
 @media (max-width: 60rem) {
   header.top { flex-wrap: nowrap; gap: 0.4rem; padding-left: max(0.75rem, env(safe-area-inset-left)); padding-right: 0; }
   header.top .brand { display: none; }
-  header.top .role-chip { max-width: 9.5rem; padding: 0.3rem 0.7rem; }
   header.top nav { flex: 1 1 auto; gap: 0; }
   header.top nav a { padding: 0.45rem 0.62rem; }
 }
-@media (max-width: 40rem) { header.top .role-chip { max-width: 7.5rem; } }
 /* One subject: the goal with its tick, the way through a study sheet, and the longer texts. */
 .path { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.9rem; font-size: 0.9375rem; }
-.path .crumb { margin: 0; }
 .goal .what { margin: 0.1rem 0 0.4rem; font-size: 1.125rem; line-height: 1.45; }
 label.check.tick { align-items: center; font-size: 1rem; }
 label.check.tick input { width: 1.35rem; height: 1.35rem; margin: 0; }
 .goal.end { margin-top: 3rem; }
-h2.sec-title { margin: 2.4rem 0 0.2rem; font-size: 1.35rem; }
 details.longer { border-top: 1px solid var(--hair-strong); margin: 0; padding: 0.9rem 0; }
 details.longer > summary { font-size: 1.0625rem; }
-details.longer h2.sec-title { display: none; }
 /* The start page and the list of subjects. */
-.job-card { position: relative; margin: 0; display: flex; flex-direction: column; gap: 0.35rem; }
-.job-card h3, .job-card p { margin: 0; }
-.job-card p { font-size: 0.9375rem; }
-.job-card p.small { font-size: 0.8125rem; margin-top: auto; }
-.gl-search { margin: 0 0 1rem; }
 .subjects { list-style: none; margin: 0; padding-top: 0.4rem; padding-bottom: 0.4rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr)); gap: 0 1.75rem; }
 .subjects li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 0 0.75rem; align-items: start; max-width: none; margin: 0; padding: 0.7rem 0; border-top: 1px solid var(--hair); }
 .subjects input { width: 1.35rem; height: 1.35rem; margin: 0.1rem 0 0; accent-color: var(--accent); }
@@ -976,56 +823,20 @@ details.longer h2.sec-title { display: none; }
 .hits mark { background: var(--warn-soft); color: inherit; border-radius: 3px; padding: 0 0.1em; }
 
 /* Short plans (plan.js): the picker on the start page, and the timed blocks on prepare.html. Tap targets are at least 44 px. */
-.plan-pick .eyebrow { margin: 0.9rem 0 0.4rem; }
-.plan-pick h2 + .eyebrow, .plan-pick p + .eyebrow { margin-top: 0.4rem; }
-.plan-pick .chips a, .plan-pick .chips button { min-height: 2.75rem; padding: 0.3rem 1.1rem; }
 .chips button { display: inline-flex; align-items: center; border-radius: 999px; border: 1px solid var(--hair-strong); background: var(--card); color: var(--text); font-size: 0.9375rem; font-weight: 500; line-height: 1.25; box-shadow: none; }
 .chips button[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }
-.plan-pick select, .mix-edit select { display: block; width: 100%; max-width: 36rem; min-height: 2.75rem; font-size: 1rem; }
 /* The main buttons of a plan, a study sheet and a subject page: big enough for a finger. */
 .goal .btn, .prio .go .btn { min-height: 2.75rem; }
-.plan-pick .go { margin-top: 1.1rem; }
-.plan-pick .go .btn { min-height: 3rem; padding: 0 1.4rem; font-size: 1.0625rem; }
-.prio-steps.plan label.tickbox { grid-column: 1; grid-row: 1 / 3; display: flex; align-items: flex-start; justify-content: center; min-width: 2.75rem; min-height: 2.75rem; margin: -0.55rem 0 0 -0.55rem; padding-top: 0.55rem; cursor: pointer; }
-.prio-steps.plan label.tickbox input { width: 1.45rem; height: 1.45rem; margin: 0; }
-.prio-steps.plan .st { cursor: default; }
-.prio-steps.plan .links a { min-height: 2.75rem; font-size: 0.9375rem; padding: 0 1rem; }
-.prio-steps.plan .links a.primary { background: var(--accent); color: var(--on-accent); }
 /* Lists inside a block (the card) are plain lists: not counted as blocks, not drawn as rows. */
-.prio-steps.plan .body li { display: list-item; counter-increment: none; padding: 0; border-top: 0; margin: 0.35rem 0; max-width: 44rem; }
-.prio-steps.plan .body ul { padding-left: 1.25rem; margin: 0.4rem 0 0.8rem; }
-.prio-steps.plan .body { grid-column: 2 / 4; grid-row: 3; max-width: 46rem; }
-.prio-steps.plan .body summary { padding-top: 0.7rem; padding-bottom: 0.7rem; }
-.prio-steps.plan .body h4 { margin: 0.9rem 0 0.3rem; }
-.prio-steps.plan li.pause { counter-increment: none; display: block; padding: 0.55rem 0 0.55rem 3rem; color: var(--muted); font-size: 0.875rem; }
-.prio-steps.plan li.done .links, .prio-steps.plan li.done .body { opacity: 0.55; }
-.prio-steps .st small.score { margin-top: 0.25rem; color: var(--text); }
-.prio-steps .st small.score b { color: var(--good); }
-.plan-day { margin: 1.6rem 0 0.2rem; }
 /* The time of the interview, under the time left. */
-.plan-pick #when { margin: 0.7rem 0 0; }
-.when-edit { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.8rem; }
-.when-edit input { font: inherit; font-size: 1rem; min-height: 2.75rem; margin-left: 0.4rem; padding: 0.3rem 0.6rem; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--card); color: var(--text); }
-.when-edit .btn { min-height: 2.75rem; }
 
 /* The two study modes (subject.html, interview.js recall(), sections.js): quick review and deep dive. Tap targets are at least 44 px. */
-.mode-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.7rem; margin: 0.8rem 0 0.5rem; }
 .state { display: inline-flex; align-items: center; min-height: 1.6rem; padding: 0.1rem 0.6rem; border-radius: 999px; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.02em; background: var(--hover); color: var(--muted); white-space: nowrap; }
 .state:empty { display: none; }
-.state-new { background: var(--accent-soft); color: var(--accent); }
-.state-learning { background: var(--warn-soft); color: var(--warn); }
-.state-got { background: var(--good-soft); color: var(--good); }
-.mode-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; max-width: 30rem; margin: 0.4rem 0 0.3rem; }
-.mode-switch button { min-height: 3.25rem; flex-direction: column; align-items: flex-start; justify-content: center; gap: 0.1rem; padding: 0.45rem 0.9rem; text-align: left; }
-.mode-switch button small { font-size: 0.78rem; color: var(--muted); font-weight: 400; }
-.mode-switch button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
-.mode-switch button[aria-pressed="true"] small { color: var(--on-accent); opacity: 0.85; }
 button.linkish { border: 0; background: none; padding: 0.5rem 0; min-height: 2.75rem; color: var(--accent); text-decoration: underline; text-underline-offset: 0.18em; font-size: inherit; }
 .recall { margin: 0.8rem 0 1rem; padding: 0.9rem 1rem; border-radius: 12px; border: 1px solid var(--line); background: var(--raised); }
 .recall > .ask { margin: 0 0 0.6rem; font-weight: 600; }
-.recall > .ask .lbl { display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.2rem; }
-.say-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.8rem; margin-bottom: 0.5rem; }
-.say-row .btn, .rate .btn { min-height: 2.75rem; padding: 0 1rem; font-size: 0.9375rem; }
+.recall > .ask .lbl { display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.2rem; } .rate .btn { min-height: 2.75rem; padding: 0 1rem; font-size: 0.9375rem; }
 /* A block, as every summary (the arrow hangs in the indent); the padding makes the tap target 44 px high. */
 .recall > details.model.reveal > summary { min-height: 2.75rem; box-sizing: border-box; padding-top: 0.65rem; padding-bottom: 0.65rem; font-weight: 600; color: var(--accent); }
 .rate { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 0.8rem; }
@@ -1036,15 +847,9 @@ ul.points { list-style: none; padding-left: 0; margin: 0.3rem 0 0.4rem; }
 ul.points label.check { min-height: 2.75rem; align-items: center; }
 ul.points label.check input { margin-top: 0; width: 1.35rem; height: 1.35rem; }
 ul.points li.missed-last label.check span::after { content: " (missed last time)"; color: var(--warn); font-size: 0.8125rem; font-weight: 600; }
-.test-after { margin-top: 1.2rem; padding-top: 0.9rem; border-top: 1px dashed var(--line); }
-.whyjob { margin: 0.5rem 0 0.8rem; }
 ol.rows.follow details.model > summary { min-height: 2.75rem; }
 /* The tick with its check, the lines that "Read again" opened, and a part that the filter emptied. */
-.tick-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.2rem 1.1rem; }
-.tick-row .btn.small { min-height: 2.75rem; padding: 0 1rem; font-size: 0.9375rem; }
 .fits { background: var(--accent-soft); outline: 0.4rem solid var(--accent-soft); }
-.only-note { display: none; margin: 0.6rem 0; }
-.only-more .only-note { display: block; }
 /* Terms to test yourself on (learn/terms.js). */
 .terms td { vertical-align: middle; }
 .terms td:nth-child(1) { width: 26%; }
@@ -1056,39 +861,21 @@ ol.rows.follow details.model > summary { min-height: 2.75rem; }
 [data-unsure][aria-pressed="true"] { background: var(--warn-soft); border-color: var(--warn); color: var(--warn); font-weight: 600; }
 [data-hide-defs][aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 /* Plan page: the mode of each subject, one tap to change. */
-.prio-steps.plan ul.mode-list { list-style: none; padding: 0; margin: 0.6rem 0 0; grid-column: 2 / 4; }
-.prio-steps.plan .mode-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.6rem; margin: 0; padding: 0.2rem 0; border-top: 0; counter-increment: none; }
-.mode-list li .nm { font-weight: 600; }
-.mode-list li button { min-height: 2.75rem; padding: 0 0.9rem; font-size: 0.875rem; }
-.mode-all { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.6rem 0 0.2rem; }
-.mode-all button { min-height: 2.75rem; }
-.mode-all button[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }
 /* The mix editor on the plan page. */
-.mix-edit button { min-height: 2.75rem; }
-.mix-edit .chips button .x { font-weight: 700; color: var(--bad); margin-left: 0.2rem; }
-.mix-edit .found { list-style: none; padding: 0; margin: 0.5rem 0 0; max-height: 22rem; overflow: auto; }
-.mix-edit .found li button { width: 100%; min-height: 2.75rem; justify-content: space-between; text-align: left; margin: 0.2rem 0; }
-.mix-edit .found li button small { color: var(--muted); font-weight: 400; }
-.mix-edit input[type="search"], .mix-edit input[type="text"] { font: inherit; font-size: 1rem; width: 100%; max-width: 36rem; min-height: 2.75rem; padding: 0.4rem 0.8rem; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--card); color: var(--text); }
-.mix-edit .row { margin-top: 0.6rem; }
-.mix-edit #alsoJob { flex: 1 1 18rem; max-width: 26rem; }
-.mix-edit #alsoKind { width: auto; }
 
 /* ---------- Fingers (an iPad, a phone): what can be tapped is at least 44 px high (2.75rem) ----------
    Words underlined inside a sentence and source numbers stay in their line. A tag, a menu item or a crumb keeps its look:
    only the space around it that answers a tap grows. interview.css has the rest for the guides. */
 @media (pointer: coarse) {
-  button:not(.term), .btn, select, .chips a, .toc-top a, .toc-side a, .prio-steps .links a, a.term-chip { min-height: 2.75rem; }
+  button:not(.term), .btn, select, .chips a, a.term-chip { min-height: 2.75rem; }
   select, textarea, input[type="text"], input[type="search"], input[type="date"] { font-size: 1rem; } /* below 16 px, Safari zooms in on the field */
   header.top { padding-top: 0.15rem; padding-bottom: 0.15rem; }
   header.top .brand { line-height: 2.75rem; }
-  header.top nav a, .crumb a, .tier-line a, .gp-all, label.check a.small { display: inline-flex; align-items: center; min-height: 2.75rem; }
+  header.top nav a, .tier-line a, .gp-all, label.check a.small { display: inline-flex; align-items: center; min-height: 2.75rem; }
   /* The pill keeps its height: the rest of the target is a border you do not see. */
   header.top nav { gap: 0; }
   header.top nav a { border: 0.3rem solid transparent; padding: 0 0.55rem; }
   header.top nav a, header.top nav a.here { background-clip: padding-box; }
-  header.top .role-chip { border: 0.45rem solid transparent; background-clip: padding-box; margin: 0 -0.15rem 0 -0.45rem; padding: 0 0.65rem; line-height: 1.85rem; }
-  .crumb a { margin: -0.55rem 0; }
   p > button.linkish { margin: -0.7rem 0; }
   .tier-line a { margin: -0.7rem 0; }
   label.check a.small { margin: -0.75rem 0; padding-right: 0.6rem; }

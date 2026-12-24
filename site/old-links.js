@@ -83,7 +83,7 @@
   // first one under it. {}: the text exists, but no topic has it yet.
   function inGuide(guide, h) {
     var G = (window.INTERVIEW || {})[guide], m = /^([a-z])-(.+?)(-cases)?$/.exec(h), n = m && Number(m[2]), x;
-    if (/^(principles$|n?lp-)/.test(h) || (G && G.leadership && first(G.leadership.items, function (p) { return first(p.qs, function (q) { return q.id === h; }); }))) return { stories: true };
+    if (/^(principles$|n?lp-)/.test(h)) return { stories: true };
     if (!G) return null;
     if (m && n && /^[qac]$/.test(m[1])) {
       var cmd = m[1] === 'c', list = cmd ? G.commands : G.practice;

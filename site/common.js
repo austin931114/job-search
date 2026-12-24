@@ -4,7 +4,6 @@
 // role=all shows every role's items. Each page asks ready() for the kinds of data it needs; data/files.js
 // lists the files of each kind. Progress is saved in this browser (localStorage, key prepSite.v1), and through
 // node serve.js on every device (sync.js).
-// The first time a page runs, progress saved by the old one-role pages is copied in (see migrate()).
 // Opened through node serve.js, the pages send each answer to that server's /api/answers (see record()); nothing goes
 // anywhere else. Video thumbnails load from YouTube's image server when shown.
 (function () {
@@ -246,12 +245,7 @@
     r = r === undefined ? R : r;
     var base = TOPICS[id] || { id: id, name: id, color: 1 };
     var t = r && (r.topics || []).filter(function (x) { return x.id === id; })[0];
-    return {
-      id: id, name: (t && t.name) || base.name, color: base.color,
-      tier: t ? (t.tier || 'less') : 'skip', n: t ? r.topics.indexOf(t) + 1 : 0,
-      minutes: t ? t.minutes : 0, why: t ? t.why : '', guide: t ? t.guide : '', who: t ? t.who : '',
-      interview: t ? t.interview || '' : ''
-    };
+    return { id: id, name: (t && t.name) || base.name, tier: t ? (t.tier || 'less') : 'skip' };
   }
   // Priority of a topic for the current role: its place in the profile, or after all of them.
   function topicRank(id) {
@@ -291,9 +285,8 @@
     }).map(function (p) { return p[0]; });
   }
   function roleName(id) { return id === 'all' ? 'All roles' : (ROLE_BY[id] ? ROLE_BY[id].name : id); }
-  // Labels of the tiers for the current role.
-  function tiers() { return (R && R.tiers) || { more: 'More important', less: 'Less important', skip: 'Can skip' }; }
-  function tierTag(t) { var T = tiers(); return T[t] ? '<span class="tier tier-' + t + '">' + T[t] + '</span>' : ''; }
+  var TIERS = { more: 'More important', less: 'Less important', skip: 'Can skip' };
+  function tierTag(t) { var T = TIERS; return T[t] ? '<span class="tier tier-' + t + '">' + T[t] + '</span>' : ''; }
   // How important one item is for the current role (its imp field): 'more', 'less', 'skip', or '' when untagged. A mix of
   // subjects from several job families (plan.js mixRoles) adds their roles with setAlsoRoles: then the highest tag of any of
   // them counts, so an item is More important when any role of the mix tags it so.
@@ -306,7 +299,6 @@
   }
   function impRank(it) { return ['more', '', 'less', 'skip'].indexOf(impOf(it)); }
   // "test" for an online assessment, "interview" otherwise.
-  function testWord() { return (R && R.testWord) || 'interview'; }
 
   // ------------------------------------------------------------ links
   // The start page. When it takes the name index.html, change this one word.
@@ -522,67 +514,6 @@
       n.appendChild(media(n.getAttribute('data-media')));
     });
   }
-  // The study guide section for a topic and the current role: the role's own section first.
-  function guideFor(topic) {
-    var t = topicInfo(topic);
-    if (t.guide) return t.guide;
-    var G = window.GUIDE || [];
-    var mine = G.filter(function (g) { return (g.topics || []).indexOf(topic) >= 0 && inRole(g); })[0];
-    var any = G.filter(function (g) { return (g.topics || []).indexOf(topic) >= 0; })[0];
-    return (mine || any || {}).id || '';
-  }
-
-  // ------------------------------------------------------------ progress carried over from the old pages
-  // window.MIGRATE (data/migrate.js) holds, for each old track, its storage key, its role, and how its
-  // question, scenario and term ids map to the shared ids. Old keys are read, never changed or deleted.
-  function migrate() {
-    var M = window.MIGRATE;
-    if (!M || !M.tracks) return;
-    var s = load(), changed = false;
-    s.migrated = s.migrated || {};
-    M.tracks.forEach(function (t) {
-      if (s.migrated[t.key]) return;
-      var o = read(t.key);
-      if (!o) return;
-      changed = true;
-      s.migrated[t.key] = today();
-      var qm = t.q || {}, sm = t.s || {};
-      // Quiz answers: add the counts; the latest answer decides "last".
-      Object.keys(o.qstats || {}).forEach(function (old) {
-        var id = qm[old] || old;
-        var a = o.qstats[old], b = (s.qstats = s.qstats || {})[id];
-        if (!b) { s.qstats[id] = { n: a.n || 0, r: a.r || 0, last: a.last || 0, t: a.t || 0 }; return; }
-        b.n += a.n || 0; b.r += a.r || 0;
-        if ((a.t || 0) > (b.t || 0)) { b.last = a.last || 0; b.t = a.t; }
-      });
-      (o.techHistory || o.quizHistory || []).forEach(function (h) {
-        var byTopic = {};
-        Object.keys(h.byTopic || {}).forEach(function (k) { byTopic[(t.topics || {})[k] || k] = h.byTopic[k]; });
-        (s.quizHistory = s.quizHistory || []).push({ when: h.when, mode: h.mode, right: h.right, total: h.total, byTopic: byTopic, role: t.role });
-      });
-      var sim = o.sim || o.scen;
-      if (sim) {
-        s.scen = s.scen || { items: {}, drafts: {} };
-        Object.keys(sim.items || {}).forEach(function (k) { if (sm[k]) s.scen.items[sm[k]] = sim.items[k]; });
-        Object.keys(sim.drafts || {}).forEach(function (k) { if (sm[k] && !s.scen.drafts[sm[k]]) s.scen.drafts[sm[k]] = sim.drafts[k]; });
-      }
-      // Study plan ticks keep their step keys, under the role.
-      var done = (o.prio && o.prio.done) || o.plan || {};
-      s.plan = s.plan || {}; s.plan[t.role] = s.plan[t.role] || {};
-      Object.keys(done).forEach(function (k) { if (done[k]) s.plan[t.role][(t.steps || {})[k] || k] = true; });
-      if (o.glBrief) s.glBrief = true;
-      if (o.zhHide) s.zhHide = true;
-      if (o.ws) s.ws = o.ws;
-      // Behavioral drafts are kept as they were saved; behavioral.html reads them into the shared format.
-      var beh = {};
-      ['beh', 'bh', 'stories', 'pairs'].forEach(function (k) { if (o[k] != null) beh[k] = o[k]; });
-      if (Object.keys(beh).length) { s.behOld = s.behOld || {}; s.behOld[t.role] = beh; }
-    });
-    if (changed) {
-      (s.quizHistory || []).sort(function (a, b) { return String(a.when).localeCompare(String(b.when)); });
-      save(s);
-    }
-  }
 
   // ------------------------------------------------------------ answer log
   // Each answer is kept in this browser (state.log, at most LOG_MAX entries) and, when the page is opened through
@@ -724,7 +655,7 @@
       var need = opts.need || [];
       fetchFiles(kinds(['base'].concat(need, opts.gloss && !opts.more && need.indexOf('terms') < 0 ? ['terms'] : [])), function () {
         if (indexed) { more(); return; }
-        indexed = true; migrate();
+        indexed = true;
         function on() { indexRoles(); flush(); more(); }
         // What other devices changed is here before the page draws.
         if (served()) fetchFiles(['sync.js'], function () { if (window.Sync) window.Sync.start(on); else on(); }); else on();
@@ -751,13 +682,13 @@
   window.Prep = {
     putList: putList, getList: getList, startRun: startRun, wrote: wrote, get run() { return run; }, get broken() { return broken; },
     ALL: ALL, many: many, setMany: setMany, onMany: onMany, manyRead: manyRead, manyField: manyField, manyWords: manyWords, manyMark: manyMark, manyLink: manyLink,
-    KEY: KEY, load: load, save: save, update: update, esc: esc, fmt: fmt, shuffle: shuffle, el: el, copyText: copyText,
+    load: load, save: save, update: update, esc: esc, fmt: fmt, shuffle: shuffle, el: el, copyText: copyText,
     today: today, mins: mins, fmtDur: fmtDur, table: table, exhibit: exhibit, params: params,
-    get role() { return role; }, get R() { return R; }, get ROLES() { return ROLES; }, roleById: function (id) { return ROLE_BY[id] || null; },
-    get TOPICS() { return TOPICS; }, roleTopics: roleTopics, topicInfo: topicInfo, topicRank: topicRank, itemRank: itemRank,
-    inRole: inRole, mine: mine, isRelated: isRelated, scope: scope, forRole: forRole, roleName: roleName, tiers: tiers, tierTag: tierTag, impOf: impOf, impRank: impRank, setAlsoRoles: setAlsoRoles, testWord: testWord,
+    get role() { return role; }, roleById: function (id) { return ROLE_BY[id] || null; },
+    roleTopics: roleTopics, topicInfo: topicInfo, topicRank: topicRank,
+    inRole: inRole, mine: mine, isRelated: isRelated, scope: scope, forRole: forRole, roleName: roleName, impOf: impOf, impRank: impRank, setAlsoRoles: setAlsoRoles,
     href: href, roleLinks: roleLinks, nav: nav, layer: layer, START: START, setHome: setHome, scopeBar: scopeBar,
-    sourceLabel: sourceLabel, videoCard: videoCard, docItem: docItem, media: media, videoFor: videoFor, mount: mount, guideFor: guideFor,
-    ready: ready, fetchFiles: fetchFiles, kinds: kinds, migrate: migrate, record: record, flush: flush, answers: answers
+    sourceLabel: sourceLabel, media: media, videoFor: videoFor, mount: mount,
+    ready: ready, fetchFiles: fetchFiles, kinds: kinds, record: record, answers: answers
   };
 })();

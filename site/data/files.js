@@ -3,7 +3,6 @@ window.DATA_FILES = {
   "base": [
     "data/topics.js",
     "data/sites.js",
-    "data/migrate.js",
     "roles/support.js",
     "roles/devops.js",
     "roles/pm.js",

@@ -2,13 +2,12 @@
 // It loads every file listed in site/data/files.js the way a page does, then checks:
 // duplicate ids, missing fields, answer keys, a reason for every wrong option, a source on every item
 // (or basis 'original' on a scenario written without one), links between items (term see lists, guide links,
-// diagrams, media, role plan links), role tags that point to no profile, importance tags (imp), topics that do not exist, the
+// diagrams, media), role tags that point to no profile, importance tags (imp), topics that do not exist, the
 // interview guides (tags, sources, answer length, table width, how many items), the subject map and the study sheets
-// (every item has a subject, picks.js is up to date, a subject page gets every file it needs), the short plans and the employer
-// cards behind them (every plan fits its time), data files
-// on disk that no list names, that every item of the 7 old tracks is in the shared base (from fields), and the
-// writing rules (no em dash, no en dash, no emoji) in every site file. Exits 1 on any problem. Notes at the end name what is
-// worth a look but breaks nothing, such as questions whose right option stands out by its length.
+// (every item has a subject, picks.js is up to date, a subject page gets every file it needs), the plan rules and the employer
+// cards behind them, data files on disk that no list names, and the writing rules (no em dash, no en dash, no emoji) in every
+// site file. Exits 1 on any problem. Notes at the end name what is worth a look but breaks nothing, such as questions whose right
+// option stands out by its length. The tests in tests/ check what the pages make of the data.
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const ROOT = __dirname, SITE = path.join(ROOT, 'site');
@@ -32,7 +31,7 @@ const listed = new Set(['data/files.js']);
 Object.keys(F).forEach((k) => (F[k] || []).forEach((f) => { listed.add(f); run(f); }));
 function walk(dir) { return fs.readdirSync(dir, { withFileTypes: true }).flatMap((d) => (d.isDirectory() ? walk(path.join(dir, d.name)) : [path.join(dir, d.name)])); }
 // The text of each employer card (data/card/<id>.js) is not listed: a plan page loads the one it needs, by the card's id in
-// data/cards.js. The short plans part below checks those files.
+// data/cards.js. The part on plans below checks those files.
 ['data', 'roles'].forEach((d) => walk(path.join(SITE, d)).filter((f) => f.endsWith('.js')).forEach((f) => {
   const rel = path.relative(SITE, f).split(path.sep).join('/');
   if (!listed.has(rel) && !/^data\/(card|charts)\/[^/]+\.js$/.test(rel)) bad(rel, 'not listed in data/files.js, so no page loads it');
@@ -65,21 +64,13 @@ function tags(x, where) {
 uniqueIds(TOPICS, 'topic'); uniqueIds(ROLES, 'role');
 ROLES.forEach((r) => {
   const w = 'role ' + r.id;
-  ['name', 'short', 'title', 'lead'].forEach((k) => { if (!isStr(r[k])) bad(w, 'no ' + k); });
+  ['name', 'short', 'title'].forEach((k) => { if (!isStr(r[k])) bad(w, 'no ' + k); });
   (r.topics || []).forEach((t) => {
     if (!topicIds.has(t.id)) bad(w, 'topic ' + t.id + ' is not in data/topics.js');
     if (['more', 'less', 'skip'].indexOf(t.tier) < 0) bad(w, 'topic ' + t.id + ' has no tier');
-    if (t.guide && !gdIds.has(t.guide)) bad(w, 'topic ' + t.id + ' points to missing guide section ' + t.guide);
-    if (t.interview && !(W.INTERVIEW || {})[t.interview]) bad(w, 'topic ' + t.id + ' points to missing interview guide ' + t.interview);
-    // guides: more sections the topic places after its main one, in order.
-    if (t.guides != null && !Array.isArray(t.guides)) bad(w, 'topic ' + t.id + ' guides must be a list');
-    (t.guides || []).forEach((id) => { if (!gdIds.has(id)) bad(w, 'topic ' + t.id + ' points to missing guide section ' + id); });
     if (!Q.some((q) => q.roles.indexOf(r.id) >= 0 && q.topics.indexOf(t.id) >= 0)) bad(w, 'topic ' + t.id + ' has no question for this role');
   });
   (r.related || []).forEach((t) => { if (!topicIds.has(t)) bad(w, 'related topic ' + t + ' is not in data/topics.js'); });
-  if (!Array.isArray(r.plan) || !r.plan.length) bad(w, 'no study plan');
-  (r.plan || []).forEach((st) => (st.links || []).forEach((l) => checkLink(l[1], w + ' plan step ' + st.key)));
-  if (!r.scenarioTypes || !Object.keys(r.scenarioTypes).length) bad(w, 'no scenario types');
 });
 
 // A link between the site's own pages: the page must exist and its anchor or filter must point to something. tests/links-test.js
@@ -218,21 +209,13 @@ GD.forEach((s) => {
   if (!isStr(s.title)) bad(w, 'no title');
   if (!isStr(s.html) && !Array.isArray(s.blocks)) bad(w, 'no html and no blocks');
   const body = (s.html || '') + JSON.stringify(s.blocks || []);
-  // A section in html may have parts too, for its quick review; its html is then the deep dive (sections.js modeBody).
+  // A section in html may have parts too, for its short answer; its html is then the rest of the answer.
   if (s.html && s.blocks) {
-    if (!s.blocks.some((b) => b.part === 'short')) bad(w, 'has html and blocks, but no block with part short, so no page shows the blocks');
-    if (s.blocks.some((b) => b.part === 'deep')) bad(w, 'has html, which is its deep dive, so no page shows its blocks with part deep');
+    if (!s.blocks.some((b) => b.part === 'short')) bad(w, 'has html and blocks, but no block with part short');
+    if (s.blocks.some((b) => b.part === 'deep')) bad(w, 'has html, which is the long part of its answer, and a block with part deep as well');
   }
   (s.blocks || []).forEach((b, i) => { if (b.tier != null && ['more', 'less', 'skip'].indexOf(b.tier) < 0) bad(w, 'block ' + i + ' tier must be more, less or skip'); });
-  // "Only More important" hides the text under a heading by the tag of the heading (sections.js finish), so a block without a
-  // heading needs the tag of the heading above it. A tip and a trap have a box of their own.
-  const above = {};
-  (s.blocks || []).forEach((b, i) => {
-    const k = b.part || '';
-    if (b.h) above[k] = b;
-    else if (b.tier != null && !b.trap && !b.tip && above[k] && (above[k].tier || '') !== b.tier) bad(w, 'block ' + i + ' has the tag ' + b.tier + ', but its heading "' + above[k].h + '" has ' + (above[k].tier || 'none') + ', so the filter cannot follow it');
-  });
-  // The parts of the two study modes (sections.js; the study modes format note): which part of a quick review or deep dive a block is.
+  // part: which part of the answer a block is (byPart in sections.js).
   (s.blocks || []).forEach((b, i) => { if (b.part != null && ['short', 'points', 'who', 'followups', 'trap', 'deep'].indexOf(b.part) < 0) bad(w, 'block ' + i + ' part must be short, points, who, followups, trap or deep'); });
   const parted = (s.blocks || []).filter((b) => b.part);
   if (parted.length) {
@@ -257,7 +240,8 @@ Object.keys(MEDIA).forEach((k) => {
 });
 Object.keys(DIAG).forEach((k) => (DIAG[k].qs || []).forEach((id) => { if (!qIds.has(id)) bad('diagram ' + k, 'lists missing question ' + id); }));
 
-// ---------------------------------------------------------------- interview guides (site/interview.html)
+// ---------------------------------------------------------------- interview guides (data/interview/)
+// tests/ask-test.js draws every question and task of the guides, and checks that nothing is missing in them.
 // Every item has a tag, every source is an https page that the guide uses, every [[key]] names a source, a spoken
 // answer takes 30 to 90 seconds (75 to 225 words; an answer marked points may be shorter), and no table has more than 4 columns.
 // LEAST is the least number of items in each part. A guide may leave out the parts in OPTIONAL. A guide whose cases are
@@ -283,11 +267,11 @@ Object.keys(IV).forEach((k) => {
       Object.keys(x).forEach((f) => { if (f !== 'sources') look(x[f], here, f); });
     }
   })(g, w, '');
-  const asked = (g.topics || []).concat((g.patterns || []).flatMap((p) => p.qs), ((g.leadership || {}).items || []).flatMap((p) => p.qs));
+  const asked = (g.topics || []).concat((g.patterns || []).flatMap((p) => p.qs));
   const drill = (g.drill || []).flatMap((c) => c.rows);
   drill.forEach((x) => { if (!isStr(x.q) || !(x.c || isStr(x.m)) || ![].concat(x.c || []).every(isStr)) bad(w + ' drill ' + x.q, 'needs q (the task), and c (a command, or a list of them) or m (the answer in words)'); });
   if (drill.length && !(g.commands || []).length) bad(w, 'a drill is drawn in the commands part, which this guide leaves out');
-  const tagged = asked.concat(g.ideas || [], g.symptoms || [], (g.method || {}).steps || [], (g.commands || []).flatMap((c) => c.rows), drill, (g.leadership || {}).items || [], g.scenarios || [], g.practice || []);
+  const tagged = asked.concat(g.ideas || [], g.symptoms || [], (g.method || {}).steps || [], (g.commands || []).flatMap((c) => c.rows), drill, g.scenarios || [], g.practice || []);
   tagged.forEach((x, i) => { if (['more', 'less', 'skip'].indexOf(x.imp) < 0) bad(w + ' ' + (x.id || x.t || x.see || x.c || x.q || i), 'imp must be more, less or skip'); });
   asked.forEach((x) => {
     const len = String(x.a || '').split(/\s+/).filter(Boolean).length;
@@ -297,22 +281,6 @@ Object.keys(IV).forEach((k) => {
   });
   (g.symptoms || []).forEach((x) => { if (!isStr(x.see) || !isStr(x.check) || !(isStr(x.cmd) || isStr(x.do))) bad(w + ' ' + x.see, 'needs see, check, and cmd (a command) or do (plain words)'); });
   Object.keys(src).forEach((s) => { if (src[s].g && (g.sourceGroups || []).indexOf(src[s].g) < 0) bad(w, 'source ' + s + ' is in group ' + src[s].g + ', which is not in sourceGroups'); });
-  // The page as interview.js draws it: every id once, and every link inside the page has its target.
-  try {
-    const html = require(path.join(SITE, 'interview.js')).layout(g), at = (html.match(/ id="[^"]*"/g) || []).map((m) => m.slice(5, -1)), ids = new Set(at);
-    at.forEach((id, i) => { if (!id || /undefined/.test(id) || at.indexOf(id) !== i) bad(w, 'missing or repeated id on the page: ' + id); });
-    (html.match(/href="#[^"]*"/g) || []).forEach((m) => { if (!ids.has(m.slice(7, -1))) bad(w, 'link without a target on the page: ' + m); });
-    if (/undefined|\[\[|\]\]|NaN/.test(html.replace(/<code>[^<]*<\/code>/g, ''))) bad(w, 'the page shows undefined, NaN or a raw [[source]]');
-    // "Only More important" hides an element by its data-imp, so every tagged item needs one on the page.
-    const el = {}; (html.match(/<[a-z0-9]+ [^>]*\bid="[^"]*"[^>]*>/g) || []).forEach((m) => { el[/\bid="([^"]*)"/.exec(m)[1]] = m; });
-    (g.topics || []).map((t) => ['t-' + t.id, t.imp]).concat((g.scenarios || []).map((t) => [t.id, t.imp])).forEach(([id, imp]) => {
-      if ((el[id] || '').indexOf('data-imp="' + imp + '"') < 0) bad(w + ' ' + id, 'its element has no data-imp="' + imp + '", so "Only More important" cannot hide it');
-    });
-    ['more', 'less', 'skip'].forEach((imp) => {
-      const want = tagged.filter((x) => x.imp === imp).length, have = html.split('data-imp="' + imp + '"').length - 1;
-      if (have < want) bad(w, want + ' items have the tag ' + imp + ', but only ' + have + ' elements of the page do');
-    });
-  } catch (e) { bad(w, 'interview.js can not draw it: ' + e.message); }
   (g.topics || []).forEach((t) => {
     if (!isStr(t.what) || !((t.breaks || []).length || (t.checks && t.table)) || !(t.cmds || t.checks || []).length) bad(w + ' ' + t.id, 'needs what, breaks (or a table, with checks), and cmds or checks');
     if (!(g.topicGroups || []).some((x) => x.id === t.group)) bad(w + ' ' + t.id, 'unknown group ' + t.group);
@@ -323,7 +291,7 @@ Object.keys(IV).forEach((k) => {
       if (!(o.topics || []).some((y) => 't-' + y.id === at) && !(o.patterns || []).some((y) => 'p-' + y.id === at)) bad(w + ' ' + t.id, 'see points to a missing topic: ' + x);
     });
     if (!(t.next || []).every((x) => isStr(x.q) && isStr(x.a)) || !(t.deep || []).every(isStr)) bad(w + ' ' + t.id, 'next needs q and a in every row, and deep needs text');
-    // The quick review's own fields: a short answer to say in 30 seconds, and key points to tick after saying it.
+    // A short answer to say in 30 seconds, and its key points.
     if (t.short != null && !isStr(t.short)) bad(w + ' ' + t.id, 'short must be text');
     if (t.points != null && (!Array.isArray(t.points) || t.points.length < 2 || t.points.length > 6 || !t.points.every(isStr))) bad(w + ' ' + t.id, 'points must be a list of 2 to 6 texts');
   });
@@ -407,8 +375,6 @@ PT.jobs.forEach((j) => {
   if (PT.groups.filter((g) => g.jobs.indexOf(j.id) >= 0).length !== 1) bad(w, 'must be in exactly one group');
   uniqueIds(j.rounds, w + ' round');
   try { new RegExp(j.match, 'i'); } catch (e) { return bad(w, 'match is a bad pattern: ' + e.message); }
-  // The titles shown on the start page have to find this job when somebody types them.
-  (j.also || []).concat(j.name).forEach((t) => { if (!SM.findJobs(t).some((x) => x.id === j.id)) bad(w, 'typing "' + t + '" does not find it'); });
   j.rounds.forEach((r) => {
     const at = w + ' round ' + r.id;
     if (r.kind && !PT.kinds[r.kind]) return bad(at, 'no kind ' + r.kind);
@@ -424,16 +390,15 @@ PT.jobs.forEach((j) => {
 PT.groups.forEach((g) => g.jobs.forEach((id) => { if (!PT.jobs.some((j) => j.id === id)) bad('job group ' + g.name, 'missing job ' + id); }));
 notes.push('study map: ' + SUBJECTS.length + ' subjects, ' + PT.jobs.length + ' job families, ' + PT.jobs.reduce((a, j) => a + j.rounds.length, 0) + ' study sheets. On no sheet (an employer market subject, reached through its card, is left out): ' + (SUBJECTS.filter((s) => !onSheet.has(s.id) && !/^market-/.test(s.id)).map((s) => s.id).join(', ') || 'none'));
 
-// ---------------------------------------------------------------- short plans (data/plans.js, data/cards.js, data/card/, plan.js)
-// The kinds of round name rounds the family has, the rankings name subjects, every employer card has its file and a job family,
-// and every plan (each job family and card, each kind of round, each time left) fits its time: an hour or 4 hours in all, breaks
-// included, and a day at most set.day minutes of study.
+// ---------------------------------------------------------------- plans (data/plans.js, data/cards.js, data/card/, plan.js)
+// The kinds of round name rounds the family has, the rankings name subjects, and every employer card has its file and a job family.
+// tests/ask-test.js and tests/plan-page-test.js make every plan.
 const PL = W.PLANS || {}, CARDS = W.CARDS || [];
 run('plan.js');
 const SP = W.StudyPlan, kindIds = (PL.kinds || []).map((k) => k.id), groupIds = new Set((W.SUBJECTS || []).map((g) => g.id));
 if (kindIds.join(' ') !== 'recruiter test tech final') bad('data/plans.js', 'kinds must be recruiter, test, tech and final, in that order');
 if ((PL.times || []).map((t) => t.id).join(' ') !== '1h 4h 1d 2d all') bad('data/plans.js', 'times must be 1h, 4h, 1d, 2d and all, in that order');
-Object.keys(PL.set || {}).forEach((k) => { if (!(PL.set[k] > 0)) bad('data/plans.js', 'set.' + k + ' must be a number above 0'); });
+if (!((PL.set || {}).day > 0)) bad('data/plans.js', 'set.day must be a number above 0');
 const subj = (ids, where) => SP.split(ids).forEach((id) => { if (!subjectIds.has(id)) bad(where, 'no subject ' + id); });
 PT.jobs.forEach((j) => {
   const r = (PL.rounds || {})[j.id], w = 'data/plans.js rounds ' + j.id;
@@ -443,7 +408,7 @@ PT.jobs.forEach((j) => {
     SP.split(r[k]).forEach((id) => { if (!j.rounds.some((x) => x.id === id)) bad(w + ' ' + k, 'no round ' + id); });
   });
   const named = new Set([].concat(...Object.keys(r).map((k) => SP.split(r[k]))));
-  j.rounds.forEach((x) => { if (!named.has(x.id)) notes.push('short plans: round ' + j.id + ' ' + x.id + ' is in no kind of plan'); });
+  j.rounds.forEach((x) => { if (!named.has(x.id)) notes.push('plans: round ' + j.id + ' ' + x.id + ' is in no kind of plan'); });
 });
 Object.keys(PL.rounds || {}).forEach((f) => { if (!PT.jobs.some((j) => j.id === f)) bad('data/plans.js rounds', 'no job family ' + f); });
 Object.keys(PL.rank || {}).forEach((f) => {
@@ -514,34 +479,11 @@ GD.filter((sec) => sec.cards).forEach((sec) => {
 // While the cards are still being reviewed this is a note. The site keeps working with older card files.
 try {
   const digest = require(path.join(ROOT, 'tools', 'card-digest.js')), old = digest.outOfDate(digest.files(digest.all()));
-  if (old.length) notes.push('short plans: ' + old.length + ' card files are older than their cards (such as ' + old[0] + '): run node tools/card-digest.js');
-} catch (e) { notes.push('short plans: the cards in career-data/interview-prep could not be read (' + e.message + ')'); }
-// Each plan is built as a new owner gets it (no answers yet: quick reviews, and deep dives with the time left when every
-// important subject fits), and the
-// plans of a day or more also with every subject in a quick review, as for an owner who got everything right.
-let nPlans = 0;
-PT.jobs.map((j) => ({ job: j.id, name: j.id })).concat(CARDS.map((c) => ({ card: c.id, name: 'card ' + c.id }))).forEach((o) => kindIds.forEach((k) => (PL.times || []).forEach((t) => {
-  [undefined].concat(t.days ? ['quick'] : []).forEach((modes) => {
-    const w = 'plan ' + o.name + ' ' + k + ' ' + t.id + (modes ? ' (all quick review)' : ''), p = SP.build({ card: o.card, job: o.job, kind: k, time: t.id, modes: modes });
-    nPlans++;
-    if (!p) return bad(w, 'cannot be made');
-    if (!p.blocks.some((b) => b.type === 'learn')) bad(w, 'has nothing to learn');
-    if (t.study && p.study + p.breaks > t.study) bad(w, 'takes ' + (p.study + p.breaks) + ' minutes, more than ' + t.study);
-    if (t.days || t.all) p.days.forEach((d) => { const m = d.blocks.filter((b) => b.type !== 'break').reduce((a, b) => a + b.minutes, 0); if (m > PL.set.day) bad(w, 'day ' + (d.n || 'morning') + ' has ' + m + ' minutes of study, more than ' + PL.set.day); });
-    if (t.all && (p.left.length || p.part.length)) bad(w, 'leaves out ' + (p.left[0] || p.part[0]) + ', but a plan with no limit has every subject');
-    if (p.blocks[0].type !== (o.card ? 'card' : 'intro')) bad(w, 'does not start with the ' + (o.card ? 'card' : 'round'));
-  });
-})));
-notes.push('short plans: built ' + nPlans + ' plans for ' + PT.jobs.length + ' job families and ' + CARDS.length + ' employer cards');
+  if (old.length) notes.push('plans: ' + old.length + ' card files are older than their cards (such as ' + old[0] + '): run node tools/card-digest.js');
+} catch (e) { notes.push('plans: the cards in career-data/interview-prep could not be read (' + e.message + ')'); }
 // A page loads the files of a guide in any order. A file that sets the list of answers anew would drop those of the files before it.
 fs.readdirSync(path.join(SITE, 'data', 'interview')).filter((f) => /^\s*G\.topics = \[/m.test(fs.readFileSync(path.join(SITE, 'data', 'interview', f), 'utf8')))
   .forEach((f) => bad('data/interview/' + f, '"G.topics = [" would drop the answers that another file has added. Write G.topics = (G.topics || []).concat([ ... ]).'));
-
-// The two study modes: how many items have every part of each. The rest is the work list: node tools/study-modes.js --md FILE.
-try {
-  const sm = require(path.join(ROOT, 'tools', 'study-modes.js')), c = sm.counts(sm.lacks(W));
-  notes.push('study modes: ' + c.items + ' items that subjects read; every part of a quick review: ' + c.quickReady + ', of a deep dive: ' + c.deepReady + '. The list: node tools/study-modes.js --md FILE');
-} catch (e) { notes.push('study modes: could not be counted (' + e.message + ')'); }
 
 // serve.js keeps an answer log for each role, so it has to know them all.
 const served = (/const ROLES = \[([^\]]*)\]/.exec(fs.readFileSync(path.join(ROOT, 'serve.js'), 'utf8')) || ['', ''])[1];
@@ -560,22 +502,6 @@ prompts.forEach((p) => {
 (B.employers || []).forEach((e, i) => { if (e.roles) tags({ roles: e.roles }, 'employer ' + (e.id || i)); });
 (B.choices || []).forEach((c, i) => { if (c.roles) tags({ roles: c.roles }, 'behavioral choice ' + (c.id || i)); });
 if (!prompts.length) bad('data/behavioral.js', 'no prompts');
-
-// ---------------------------------------------------------------- every item of the 7 old tracks is here
-// Counts of the old track data at the merge (2026-12-16). Each old item is named in the from list of one shared item.
-const OLD = {
-  'aws-support-prep': { q: 166, s: 29, g: 523 }, 'pm-prep': { q: 84, s: 21, g: 114 }, 'analyst-prep': { q: 89, s: 23, g: 65 },
-  'solutions-prep': { q: 134, s: 25, g: 244 }, 'data-ai-prep': { q: 139, s: 20, g: 241 }, 'datacenter-ops-prep': { q: 74, s: 21, g: 105 },
-  'technician-prep': { q: 75, s: 17, g: 51 }
-};
-[['q', Q, 'questions'], ['s', S, 'scenarios'], ['g', G, 'terms']].forEach(([k, list, name]) => {
-  const per = {}, seen = new Set();
-  list.forEach((x) => (x.from || []).forEach((f) => {
-    if (seen.has(f)) bad(name, f + ' is named by two shared items'); seen.add(f);
-    const t = f.split(':')[0]; per[t] = (per[t] || 0) + 1;
-  }));
-  Object.keys(OLD).forEach((t) => { if ((per[t] || 0) !== OLD[t][k]) bad(name, t + ' had ' + OLD[t][k] + ', the shared base names ' + (per[t] || 0)); });
-});
 
 // ---------------------------------------------------------------- writing rules in every site file
 walk(SITE).concat([path.join(ROOT, 'index.html'), path.join(ROOT, 'README.md')]).filter((f) => /\.(js|html|css|md)$/.test(f)).forEach((f) => {

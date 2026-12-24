@@ -2,7 +2,7 @@
 // Run from the repository root:
 //   node tests/links-test.js          prints each broken link with its file and line, and exits 1 when there is one
 //   node tests/links-test.js --list   also prints every link to an old page with its new address
-// It reads the texts in site/data and site/roles, the scripts and pages of site/, the small pages in the 7 old folders, and the
+// It reads the texts in site/data and site/roles, the scripts and pages of site/, the page at the top of the repository, and the
 // notes that point into site/ (research/, career-data/interview-prep/, README.md, AGENTS.md and the skills). A link to an old
 // page goes through site/old-links.js first, as it does on the pages. Then it checks every address that the old pages had, for
 // the owner's bookmarks. Links to other sites are not checked here.
@@ -86,11 +86,10 @@ const CALL = /href\('([a-z]+\.html)', '([\w=&,-]+)'\)/g;
 const walk = (dir, test) => !fs.existsSync(dir) ? [] : fs.readdirSync(dir, { withFileTypes: true }).flatMap((d) => (d.isDirectory() ? walk(path.join(dir, d.name), test) : test.test(d.name) ? [path.join(dir, d.name)] : []));
 const under = (rel, test) => walk(path.join(ROOT, rel), test);
 const top = (rel, test) => fs.readdirSync(path.join(ROOT, rel)).filter((f) => test.test(f)).map((f) => path.join(ROOT, rel, f));
-const OLD_FOLDERS = ['aws-support-prep', 'pm-prep', 'analyst-prep', 'solutions-prep', 'data-ai-prep', 'datacenter-ops-prep', 'technician-prep'];
 const SETS = {
   'texts of the site': under('site/data', /\.js$/).concat(under('site/roles', /\.js$/)),
   'scripts and pages of the site': top('site', /\.(js|html)$/).concat(under('site/learn', /\.js$/)),
-  'small pages in the old folders': OLD_FOLDERS.flatMap((d) => (fs.existsSync(path.join(ROOT, d)) ? under(d, /\.html$/) : [])).concat(top('', /^index\.html$/)),
+  'page at the top': top('', /^index\.html$/),
   'notes and skills': under('research', /\.md$/).concat(under('career-data/interview-prep', /\.md$/), top('', /^(README|AGENTS)\.md$/), under('.claude/skills', /\.(md|m?js)$/))
 };
 function collect() {
@@ -108,7 +107,7 @@ function collect() {
     };
     let m; LINK.lastIndex = 0;
     while ((m = LINK.exec(text))) add(m[0], m.index);
-    if (set !== 'small pages in the old folders') for (UNKNOWN.lastIndex = 0; (m = UNKNOWN.exec(text));) if (PAGES.indexOf(m[1].slice(0, -5)) < 0) links.push({ href: m[1], file: rel, line: text.slice(0, m.index).split('\n').length, set });
+    if (set !== 'page at the top') for (UNKNOWN.lastIndex = 0; (m = UNKNOWN.exec(text));) if (PAGES.indexOf(m[1].slice(0, -5)) < 0) links.push({ href: m[1], file: rel, line: text.slice(0, m.index).split('\n').length, set });
     if (code) for (at = 0, line = 1, CALL.lastIndex = 0; (m = CALL.exec(text));) links.push({ href: m[1] + '?' + m[2], file: rel, line: text.slice(0, m.index).split('\n').length, set });
   }));
   return links;
@@ -132,7 +131,6 @@ function bookmarks() {
     g.topics.forEach((t) => at('t-' + t.id)); (g.patterns || []).forEach((p) => { at('p-' + p.id); (p.qs || []).forEach((x) => { if (x.id) at(x.id); }); });
     (g.scenarios || []).forEach((s) => at(s.id)); num(g.practice, 'q'); num(g.practice, 'a'); num(g.commands, 'c');
     (g.groups || []).forEach((x) => { if (g.topics.some((t) => t.group === x.id)) at('g-' + x.id); if ((g.scenarios || []).some((s) => s.group === x.id)) at('g-' + x.id + '-cases'); });
-    if (g.leadership) { at('principles'); g.leadership.items.forEach((p) => { at('lp-' + p.id); (p.qs || []).forEach((x) => { if (x.id) at(x.id); }); }); }
   });
   JOBS.forEach((j) => { add('prepare.html?job=' + j.id); j.rounds.forEach((r) => add('prepare.html?job=' + j.id + '&round=' + r.id)); W.PLANS.kinds.forEach((k) => add('prepare.html?job=' + j.id + '&kind=' + k.id + '&time=1d#b-2')); });
   W.CARDS.forEach((c) => add('prepare.html?card=' + c.id + '&kind=tech&time=2d'));

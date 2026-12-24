@@ -191,22 +191,19 @@
     var ref = refOf(key), id = topicOf(ref), p = place(ref);
     return p && id ? { title: p[0], guide: M().subject(id).name, href: href.learn({ topic: id, q: ref }) } : null;
   }
-  // What a pen draws for one question of a guide, without its frame: the text between the summary and the end of its answer.
-  function answerOf(pen, x) {
-    var h = pen.question({ id: 'x', imp: 'more', q: '', a: x.a || '', basis: x.basis || 'know', c: x.c, own: x.own, detail: x.detail }, 0);
-    return h.slice(h.indexOf('</summary>') + 10, h.lastIndexOf('</details>'));
-  }
+  // The text of a topic without its question and its spoken answer. other: fields to change first. The sources of the spoken answer come first in
+  // the list of sources.
   function deepOf(pen, t, other) {
-    var rest = {}, k, h; for (k in t) if (own(t, k)) rest[k] = t[k];
-    rest.why = ''; rest.next = []; rest.points = []; rest.short = ''; for (k in other) if (own(other, k)) rest[k] = other[k];
-    h = pen.topic(rest);
-    return h.slice(h.indexOf('<p class="what">'), h.indexOf('<div class="test-after">'));
+    var rest = {}, k; for (k in t) if (own(t, k)) rest[k] = t[k];
+    for (k in other) if (own(other, k)) rest[k] = other[k];
+    pen.answer(t); if (t.s) pen.cite(t.s);
+    return pen.deep(rest);
   }
   // read(ref, t): a checked text to read, for the cheat sheet (read.js): { title, html, sources }. Its question, its spoken answers, its
   // key points for an answer, its follow-up questions and its key terms stay out. t: the text itself, when a part of it stands elsewhere on the page
   // already. A text that is no topic of a guide, such as a "what changed", gives its key points. sources: a list of { u, t }.
   function read(ref, t) {
-    var x, page = { mixed: true, order: [], number: {}, place: spot, mode: 'deep' }, pen, h;
+    var x, page = { order: [], number: {}, place: spot }, pen, h;
     ref = moved(ref); x = t || part(ref);
     if (!x) return null;
     if (ref.indexOf('#') < 0 || ref.indexOf('#p-') > 0) return { title: q(ref).title, html: '<ul>' + q(ref).points.map(function (y) { return '<li>' + noCites(y) + '</li>'; }).join('') + '</ul>', sources: (Array.isArray(x.sources) ? x.sources : []).map(function (s) { return { u: s.url, t: s.title }; }) };
@@ -216,25 +213,25 @@
     return { title: P().fmt(x.title), html: figures(links(clean(noCites(h)))), sources: page.order };
   }
   function drawTopic(ref, t) {
-    var G = window.INTERVIEW[ref.slice(0, ref.indexOf('#'))], page = { mixed: true, order: [], number: {}, place: spot, mode: 'deep' }, pen = window.InterviewGuide.pen(G, page);
+    var G = window.INTERVIEW[ref.slice(0, ref.indexOf('#'))], page = { order: [], number: {}, place: spot }, pen = window.InterviewGuide.pen(G, page);
     function txt(s) { return noCites(pen.txt(s)); }
     var o = { basis: t.basis, short: txt(t.short || first(t.a || t.what, 75)), points: (t.points || []).map(txt), trap: (t.breaks || []).slice(0, 2).map(txt), trapName: /wrong|mistake|trap/i.test((G.labels || {}).breaks || '') ? MISTAKE : 'What goes wrong', next: (t.next || []).map(function (x) { return { q: P().fmt(x.q), a: txt(x.a) }; }) };
     // The pen's deep dive, from the first line to its test, with the mistakes that are not shown above.
     var h = deepOf(pen, t, { breaks: (t.breaks || []).slice(2) });
     if (o.points.length < 3) o.points = o.points.concat((t.breaks || []).concat(t.checks || [], t.deep || []).map(txt)).slice(0, 5);
-    o.deep = (t.short ? '<h3>The full answer</h3>' + answerOf(pen, t) : '') + h + (t.why ? '<p class="small muted">' + pen.txt(t.why) + '</p>' : '');
+    o.deep = (t.short ? '<h3>The full answer</h3>' + pen.answer(t) : '') + h + (t.why ? '<p class="small muted">' + pen.txt(t.why) + '</p>' : '');
     if (t.s) pen.cite(t.s);
     o.sources = sourceList(page.order);
     return o;
   }
   function drawPattern(ref, p) {
-    var G = window.INTERVIEW[ref.slice(0, ref.indexOf('#'))], page = { mixed: true, order: [], number: {}, place: spot }, pen = window.InterviewGuide.pen(G, page);
+    var G = window.INTERVIEW[ref.slice(0, ref.indexOf('#'))], page = { order: [], number: {}, place: spot }, pen = window.InterviewGuide.pen(G, page);
     function txt(s) { return noCites(pen.txt(s)); }
     var qs = p.qs || [], lead = qs.filter(function (q) { return q.imp === 'more'; })[0] || qs[0] || {}, others = qs.filter(function (q) { return q !== lead; });
     // short: a 30-second answer of its own. Without one, the first sentences of its first question.
     return { basis: lead.basis, short: txt(p.short || first(lead.a, 75)), points: (p.frame || []).slice(0, 5).map(txt), trap: [], next: others.map(function (q) { return { q: P().fmt(q.q), a: txt(first(q.a, 60)) }; }),
       deep: '<p class="what">' + pen.txt(p.ask) + '</p>' + ((p.frame || []).length > 5 ? pen.list(p.frame.slice(5)) : '') + (p.word ? '<p>' + pen.txt(p.word) + '</p>' : '') + (p.table ? pen.table(p.table.head, p.table.rows.map(function (r) { return r.map(pen.txt); })) : '') +
-        [lead].concat(others).filter(function (q) { return q.a; }).map(function (q) { return '<h3>' + P().fmt(q.q) + '</h3>' + answerOf(pen, q); }).join(''), sources: sourceList(page.order) };
+        [lead].concat(others).filter(function (q) { return q.a; }).map(function (q) { return '<h3>' + P().fmt(q.q) + '</h3>' + pen.answer(q); }).join(''), sources: sourceList(page.order) };
   }
   // The older sections have no short answer. They hold questions with a spoken answer ("Say it in 60 seconds") and with
   // follow-ups. The first of them is the question of the section: { box, ask, a, next: [{ box, q, a }] }.
@@ -275,7 +272,7 @@
     var traps = b.trap.filter(function (x) { return x.trap; });
     o.trap = traps.slice(0, 2).map(function (x) { return F(x.trap); });
     var rest = { id: g.id, title: g.title, summary: sh || pts.length ? g.summary : null, blocks: b.deep.concat(b.other, b.short.slice(1), traps.slice(2), b.trap.filter(function (x) { return !x.trap; })).map(untagged), check: g.check };
-    o.deep = mediaOf(html, out) + window.Sections.body(rest, '', true).replace(/<div class="card"><\/div>/, '') + b.who.map(function (x) { return '<p class="small muted">' + F(x.p || '') + '</p>'; }).join('');
+    o.deep = mediaOf(html, out) + window.Sections.body(rest).replace(/<div class="card"><\/div>/, '') + b.who.map(function (x) { return '<p class="small muted">' + F(x.p || '') + '</p>'; }).join('');
     o.media = out.join('');
     o.sources = sourceList((Array.isArray(g.sources) ? g.sources : []).map(function (s) { return { u: s.url, t: s.title }; }));
     return o;
@@ -391,7 +388,7 @@
     var x = window.InterviewGuide && G && (G.scenarios || []).filter(function (s) { return s.id === g[1]; })[0];
     var o = { ref: ref, topic: id, topicName: M().subject(id).name, kind: k, kindName: KINDS[k], title: P().fmt(x ? x.title : p ? p[0] : ref), loaded: !!x, sim: !!(x && x.sim), says: '', first: '', example: '', steps: [], fix: '', tell: '', sources: '' };
     if (!x) return o;
-    var page = { mixed: true, order: [], number: {}, place: spot }, pen = window.InterviewGuide.pen(G, page), L = G.labels || {};
+    var page = { order: [], number: {}, place: spot }, pen = window.InterviewGuide.pen(G, page), L = G.labels || {};
     function txt(s) { return s ? links(noCites(pen.txt(s))) : ''; }
     function pre(s) { return s ? '<pre><code>' + P().esc(s) + '</code></pre>' : ''; }
     o.says = P().fmt(x.says); o.first = txt(x.first); o.fix = txt(x.fix); o.tell = txt(x.tell);
@@ -421,7 +418,7 @@
   // important ones first. text is the plain text of an item's first field. sayName is the title for say. how: see how() below.
   function more(id) {
     id = movedTopic(id);
-    var out = { short: [], see: [], cmds: [], say: [], ideas: [], sayName: 'Say the command', how: how(id), sources: '' }, page = { mixed: true, order: [], number: {}, place: spot }, all = window.INTERVIEW || {}, sql = 0, bare = 0;
+    var out = { short: [], see: [], cmds: [], say: [], ideas: [], sayName: 'Say the command', how: how(id), sources: '' }, page = { order: [], number: {}, place: spot }, all = window.INTERVIEW || {}, sql = 0, bare = 0;
     if (!window.InterviewGuide) return out;
     Object.keys(all).forEach(function (g) {
       var G = all[g], pen = window.InterviewGuide.pen(G, page);
@@ -487,7 +484,7 @@
     var g = areaOf(x), G = at(window.INTERVIEW, g), m = G && G.method, o = { title: 'How to answer', about: (G && G.name) || '', loaded: !!(m && window.InterviewGuide), html: '', intro: '', steps: [], phrases: [], tip: '', table: null, sources: '' };
     if (!howFiles(g).length) return null;
     if (!o.loaded) return o;
-    var page = { mixed: true, order: [], number: {}, place: spot }, pen = window.InterviewGuide.pen(G, page), T = m.table, tip = m.tip || '', note = (T && T.note) || '', i = tip.indexOf('The counts above come'), cols;
+    var page = { order: [], number: {}, place: spot }, pen = window.InterviewGuide.pen(G, page), T = m.table, tip = m.tip || '', note = (T && T.note) || '', i = tip.indexOf('The counts above come'), cols;
     function txt(s) { s = today(s); return s ? links(noCites(pen.txt(s))) : ''; }
     function li(s) { return '<li>' + s + '</li>'; }
     // One tip explains the numbers of the table: this part goes to the table.

@@ -12,7 +12,6 @@
   (PAGE.GLOSSARY_ALL || LIST).forEach(function (g) { if (!ALL[g.id]) ALL[g.id] = g; });
   function get(id) { return BY[id] || ALL[id]; }
   function inRole(g) { return !P || P.inRole(g); }
-  function word() { return P && P.testWord ? P.testWord() : 'test'; }
   // PATS are the spellings found in prose. CODE_PATS are the terms marked code: true, such as the commands `top`
   // and `free`, which are only terms inside code; in prose they are ordinary words. rxFor() builds the patterns.
   // CASED holds the spellings of terms marked cased: true, which match only with the capital letter as written: "Glue" the
@@ -188,13 +187,6 @@
     return seen;
   }
 
-  // Mark a section of the study guide: each term at its first use in the section, as plain-language
-  // guidance advises, so the underlines stay few enough to read past. Video and reading cards are left plain.
-  function markSection(section) {
-    var seen = {};
-    Array.prototype.forEach.call(section.querySelectorAll('.card:not(.learn)'), function (c) { mark(c, { seen: seen }); });
-  }
-
   // The terms used in a piece of text, in order, each once. Text between backticks counts as code.
   function found(text, topic) {
     var ids = [], r = rxFor(topic);
@@ -295,11 +287,11 @@
       (hold ? '<p class="gp-later">The question asks about this term, so its definition would give the answer away. Try the question first.</p>' +
         '<button type="button" class="gp-reveal">Show it anyway (counts as a guess)</button>' :
       '<p class="gp-short">' + fmt(g.short) + '</p>' +
-      (brief ? '<p class="gp-later">The example and the ' + word() + ' tip show after you answer.</p>' :
+      (brief ? '<p class="gp-later">The example and the interview tip show after you answer.</p>' :
         (g.more ? '<p>' + fmt(g.more) + '</p>' : '') +
         line('Example', g.ex) +
         line('Not the same as', g.vs) +
-        line('For the ' + word(), g.test, 'gp-test') +
+        line('For the interview', g.test, 'gp-test') +
         (rel.length ? '<p class="gp-see"><span class="gp-k">Related</span> ' + rel.map(function (r) {
           return '<button type="button" class="term-chip" data-g="' + esc(r) + '">' + esc(get(r).term) + '</button>';
         }).join('') + '</p>' : ''))) +
@@ -412,5 +404,5 @@
     onReveal = fn || null;
     if (cur) show(cur.id);
   }
-  window.Gloss = { mark: mark, markSection: markSection, found: found, chips: chips, open: open, close: close, brief: setBrief, newTab: setNewTab, hold: setHold, terms: BY, list: LIST };
+  window.Gloss = { mark: mark, found: found, chips: chips, open: open, close: close, brief: setBrief, newTab: setNewTab, hold: setHold, terms: BY, list: LIST };
 })();

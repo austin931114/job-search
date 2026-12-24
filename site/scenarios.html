@@ -812,7 +812,7 @@ Prep.ready(function (R) {
   if (R) P.scopeBar($('scopeBox'), drawOptions, { role: P.forRole(ALL, 'role').length, related: P.forRole(ALL, 'related').length, all: ALL.length });
   // The rules that the reasons of this role follow.
   if (R && R.scenarioHow) {
-    $('how').innerHTML = (/<ol>[\s\S]*?<\/ol>/.exec(R.scenarioHow) || [''])[0];
+    $('how').innerHTML = R.scenarioHow;
     P.roleLinks($('how')); A.fix($('how'));
   }
   // The results of every device, then the texts of the plan's card: the next step of the plan needs both.
