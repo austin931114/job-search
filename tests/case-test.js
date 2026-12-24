@@ -188,9 +188,9 @@ check('and the page knows no other ones', all.length === stated.length && new Se
       if (open && e.querySelectorAll('h2').some((h) => !text(h))) bad.heads.push(ref);
       if (open === n && parts.some((x) => !inside.includes(x))) bad.whole.push(ref);
       if (e.querySelectorAll('pre').some((p) => p.querySelectorAll('.ln').length !== (t.kind === 'design' ? 0 : p.textContent.split('\n').length))) bad.cut.push(ref);
-      // The long texts of a design are closed. Its questions, its drawing, the names of its parts and the last words are in sight.
-      const rows = e.querySelectorAll('.parts').reduce((l, x) => l.concat(x.querySelectorAll('details')), []);
-      if (open === n && t.kind === 'design' && (rows.length !== n || rows.some((d, i) => 'open' in d.attrs || text(d.querySelector('summary')) !== words(t.steps[i]['do']) || !bare(d).includes(bare(t.steps[i].tells))))) bad.parts.push(ref);
+      // Nothing in an answer is closed (owner, 2026-12-24). The parts of a design have their name over their text.
+      const rows = e.querySelectorAll('.steps li');
+      if (open === n && t.kind === 'design' && (rows.length !== n || rows.some((d, i) => text(d.querySelector('b')) !== words(t.steps[i]['do']) || !bare(d).includes(bare(t.steps[i].tells))))) bad.parts.push(ref);
     });
   });
   none('each one has a problem', bad.problem);
@@ -386,16 +386,17 @@ KINDS.forEach((k) => {
   const m = home.main, lines = m.querySelectorAll('.rows2')[0].querySelectorAll('a'), num = (e) => Number((/(\d+) tasks?$/.exec(text(e)) || [])[1]), list = () => home.main.querySelector('#topics');
   same('the four kinds, with their numbers', lines.map((a) => [text(a.querySelector('b')), num(a)]), KINDS.map((k) => [A.KINDS[k], A.cases({ kind: k }).length]));
   same('which add up to all tasks', lines.reduce((n, a) => n + num(a), 0), all.length);
-  check('the groups of topics are closed', list().querySelectorAll('details').length > 5 && !list().querySelectorAll('details').some((d) => 'open' in d.attrs));
-  const ids = list().querySelectorAll('a').map((a) => new URL(a.getAttribute('href'), 'http://x/').searchParams.get('topic'));
+  const areas = () => list().querySelectorAll('[data-area]');
+  check('the areas are one list with nothing that opens inside it, and one of them is chosen', areas().length > 5 && !list().querySelector('details') && areas().filter((b) => b.getAttribute('aria-pressed') === 'true').length === 1);
+  const first = controls(m).length, ids = [].concat(...areas().map((b) => b.getAttribute('data-area')).map((id) => { home.event('click', areas().find((b) => b.getAttribute('data-area') === id)); return list().querySelector('.pane').querySelectorAll('a'); })).map((a) => new URL(a.getAttribute('href'), 'http://x/').searchParams.get('topic'));
   same('each topic with tasks is there once', ids.slice().sort(), [...new Set(all.map(A.topicOf))].sort());
-  check('at most 25 links and buttons before a group opens', controls(m).length <= 25, controls(m).length);
+  check('at most 35 links and buttons on the first screen', first <= 35, first);
   home.type('#find', 'dns');
-  check('the field finds a topic', !list().querySelector('details') && /^DNS/.test(text(list())), text(list()).slice(0, 80));
+  check('the field finds a topic', !areas().length && /^DNS/.test(text(list())), text(list()).slice(0, 80));
   home.type('#find', 'zzqq');
   same('or says that nothing fits', text(list()), 'No topic with tasks fits. Try a shorter word.');
   home.type('#find', '');
-  check('empty again, it shows the groups', list().querySelectorAll('details').length > 5);
+  check('empty again, it shows the areas', areas().length > 5);
 }
 
 // ---------------------------------------------------------------- the tasks with choices, numbers and writing: scenarios.html
@@ -403,11 +404,13 @@ KINDS.forEach((k) => {
   const start = goto('scenarios.html?role=all'), SCEN = start.w.SCEN, X = start.w.Practice, TEXT = /^(write|sql|script|design)$/;
   const shows = (t) => ['wait', 'start', 'run', 'done'].filter((id) => !t.main.querySelector('#' + id).classList.contains('hidden')).join();
   const onScreen = (t) => t.main.querySelector('#run'), buttons = (t) => controls(onScreen(t)).filter((b) => { for (let x = b; x; x = x.parentNode) if (x.classList.contains('hidden')) return false; return true; }), main = (t) => buttons(t).filter((b) => b.is('.primary')).map(text);
-  // Every kind of the list on the first screen, those of its closed part too.
   const links = start.main.querySelector('#kinds').querySelectorAll('a').map((a) => a.getAttribute('href')), kinds = links.filter((h) => /^scenarios\.html/.test(h));
   same('the first screen has every kind of task', kinds.map((h) => new URL(h, 'http://x/').searchParams.get('types')), X.TYPES.map((k) => k.id));
   none('and each of them opens', kinds.filter((h) => { const t = goto(h), of = new URL(h, 'http://x/').searchParams.get('types').split(','), title = t.at('#title'); return shows(t) !== 'run' || !of.includes((SCEN.find((x) => x.title.replace(/\s+/g, ' ').trim() === title) || {}).type); }));
-  check('at most 15 links and buttons on it', controls(start.main.querySelector('#start')).length <= 15, controls(start.main.querySelector('#start')).length);
+  const now = controls(start.main.querySelector('#start')).filter((b) => { for (let x = b; x; x = x.parentNode) if (x.classList.contains('hidden')) return false; return true; }).length;
+  check('at most 22 links and buttons on it', now <= 22, now);
+  start.event('click', start.main.querySelector('[data-view=options]'));
+  same('its options are a tab, not a part that opens', [start.main.querySelector('#choose').classList.contains('hidden'), start.main.querySelector('#options').classList.contains('hidden'), start.main.querySelectorAll('details').length], [true, false, 0]);
 
   // All tasks in one go, twice: with an answer that is wrong or half right, and with nothing written.
   const bad = { main: [], button: [], many: [], unit: [], after: [], order: [], copy: [], none: [], why: [], cut: [], table: [] }, last = {};

@@ -280,6 +280,44 @@
     d.showModal();
     return d;
   }
+  // panel(tabs, label): what stands beside or under an answer, as tabs [key, name, html, number]. One tab alone is a heading with
+  // its text. Nothing in it opens further. learn.html fills its panel itself, when a tab is chosen.
+  function panel(tabs, label) {
+    tabs = tabs.filter(function (t) { return t && t[2]; });
+    return !tabs.length ? '' : '<aside class="extra" aria-label="' + P.esc(label) + '">' + (tabs.length === 1 ? '<h2>' + P.esc(tabs[0][1]) + '</h2><div>' + tabs[0][2] + '</div>'
+      : '<div class="pick four" role="group" aria-label="What to show">' + tabs.map(function (t, i) { return '<button type="button" data-pane="' + t[0] + '" aria-pressed="' + !i + '">' + P.esc(t[1]) + (t[3] ? ' <small>(' + t[3] + ')</small>' : '') + '</button>'; }).join('') + '</div>' +
+        tabs.map(function (t, i) { return '<div data-of="' + t[0] + '"' + (i ? ' hidden' : '') + '>' + t[2] + '</div>'; }).join('')) + '</aside>';
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-pane]'), box = b && b.closest('.extra');
+    if (!box) return;
+    [].forEach.call(box.querySelectorAll('[data-pane]'), function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+    [].forEach.call(box.querySelectorAll('[data-of]'), function (x) { x.hidden = x.getAttribute('data-of') !== b.getAttribute('data-pane'); });
+  });
+  // areas(box, { list: [{ id, name, side, html: function () }], at: id, first: id, on: function (id), ready: function (el) }): all areas as one
+  // list. The topics of the chosen one stand beside it, or come in a sheet where there is no room (a phone).
+  // at: chosen in the address. first: shown at the start, when the address has none.
+  function areas(box, c) {
+    box.innerHTML = '<div class="areas2"><ul class="rows2">' + c.list.map(function (g) { return '<li><button type="button" data-area="' + P.esc(g.id) + '" aria-pressed="false"><span class="t"><b>' + P.esc(g.name) + '</b></span><span class="m">' + P.esc(g.side) + '</span></button></li>'; }).join('') + '</ul><section class="pane" aria-live="polite"></section></div>';
+    var pane = box.querySelector('.pane');
+    function show(id, over) {
+      var g = c.list.filter(function (x) { return x.id === id; })[0], html, d;
+      if (!g) return;
+      html = g.html();
+      pane.innerHTML = '<h2>' + P.esc(g.name) + '</h2>' + html;
+      [].forEach.call(box.querySelectorAll('[data-area]'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-area') === id)); });
+      if (c.ready) c.ready(pane);
+      if (!over || !window.getComputedStyle || window.getComputedStyle(pane).display !== 'none') return;
+      d = sheet({ title: g.name, sub: g.side, html: html });
+      if (c.ready) c.ready(d);
+      d.addEventListener('close', function () { if (c.on) c.on(''); });
+    }
+    // The same box can be filled again: it listens once, and shows what it has now.
+    if (!box.showArea) box.addEventListener('click', function (e) { var b = e.target.closest('[data-area]'); if (b) box.showArea(b.getAttribute('data-area')); });
+    box.showArea = function (id) { if (c.on) c.on(id); show(id, true); };
+    var known = c.list.some(function (g) { return g.id === c.at; });
+    show(known ? c.at : c.list.some(function (g) { return g.id === c.first; }) ? c.first : (c.list[0] || {}).id, known);
+  }
   // The details of a card.
   function details(what, id, d) {
     var f, o, face = document.querySelector('.going [data-id="' + id + '"]'), go = face && face.parentNode.querySelector('a.on');
@@ -537,7 +575,7 @@
   }
   // The tasks of online tests, the most common ones first.
   var TEST = ['sql', 'calc', 'script', 'judge', 'mc,debug', 'write'];
-  // The list of the kinds, for practice.html and scenarios.html: the first 6, and the others closed. done: what taskResults gives.
+  // The list of the kinds, for scenarios.html. done: what taskResults gives.
   // ask.js knows it for the kinds of case.html. test: for an online test, whose tasks come first and the talks of a live round last.
   function kindList(items, done, test) {
     var all = kinds(items);
@@ -548,7 +586,7 @@
       return n ? n + ' of ' + k.n + ' done' : many(k.n, 'task');
     }
     function rows(l) { return '<ol class="rows2 two">' + l.map(function (k) { return '<li><a href="' + P.esc(k.href) + '"' + P.manyLink('task') + '><span class="t"><b>' + P.esc(k.name) + '</b></span><span class="m">' + side(k) + '</span></a></li>'; }).join('') + '</ol>'; }
-    return rows(all.slice(0, 6)) + (all.length > 6 ? '<details class="fold"><summary>Other kinds of tasks <span>' + (all.length - 6) + '</span></summary>' + rows(all.slice(6)) + '</details>' : '');
+    return rows(all);
   }
 
   // ------------------------------------------------------------ the search for a topic
@@ -625,7 +663,7 @@
 
   function inParts() { var x = flowNow(); return !!x && (x.f.steps.length > 1 || !!x.f.set); }
   window.Practice = {
-    plan: plan, setOf: setOf, next: next, startFlow: startFlow, flowCard: flowCard, inSet: inSet, inParts: inParts, plans: plans, flowNow: flowNow, partDone: partDone, setHref: setHref, hold: hold, held: held, going: going, sheet: sheet, closeSheet: closeSheet, progress: progress, fresh: fresh, swap: swap, goingOnNow: goingOnNow, planName: planName, setWays: setWays, waysLeft: waysLeft, waysText: waysText, partOf: partOf, goingOn: goingOn, card: card, nextCard: nextCard, quizHref: quizHref, mockHref: mockHref, pick: pick, best: best, rest: rest, notYet: notYet,
+    plan: plan, setOf: setOf, next: next, startFlow: startFlow, flowCard: flowCard, inSet: inSet, inParts: inParts, plans: plans, flowNow: flowNow, partDone: partDone, setHref: setHref, hold: hold, held: held, going: going, sheet: sheet, closeSheet: closeSheet, panel: panel, areas: areas, progress: progress, fresh: fresh, swap: swap, goingOnNow: goingOnNow, planName: planName, setWays: setWays, waysLeft: waysLeft, waysText: waysText, partOf: partOf, goingOn: goingOn, card: card, nextCard: nextCard, quizHref: quizHref, mockHref: mockHref, pick: pick, best: best, rest: rest, notYet: notYet,
     brief: brief, sentence: sentence, leftOut: leftOut, keep: keep, day: day, sessions: sessions, results: results, many: many, uniq: uniq, short: short, names: names,
     TYPES: TYPES, typeName: typeName, typeHref: typeHref, kinds: kinds, taskResults: taskResults, kindList: kindList, offers: offers, topicPicker: topicPicker, lastTopics: lastTopics, asked: asked
   };

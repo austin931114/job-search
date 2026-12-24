@@ -24,7 +24,9 @@
 .answer .trap b ~ b { margin: 0; color: inherit; }
 .then .eyebrow { margin: 0; font-size: 0.82rem; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--accent); }
 .then .asks { margin: 0.15rem 0 0.6rem; font-size: 1.12rem; font-weight: 600; line-height: 1.35; }
-.then details.fold > :last-child { margin-bottom: 0; }
+.then { margin-top: 1.5rem; }
+.then .btn { min-height: 44px; }
+.then > p:last-child { margin-bottom: 0; }
 .score { margin: 0.5rem 0 1.25rem; }
 .score h1 { margin: 0 0 0.3rem; }
 .score p { margin: 0; color: var(--muted); font-size: 1.05rem; }
@@ -132,18 +134,22 @@
     // One of the questions that they ask next, another one each time.
     var next = a.next.filter(function (z) { return z.a; }), then = next.length ? next[log.length % next.length] : a.next[0], box = document.createElement('div');
     box.className = 'answer';
-    box.innerHTML = '<h2 tabindex="-1">What a good answer has</h2>' + (n ? '<p class="hint">Tick what you said.</p><ul class="points">' + a.points.map(function (h, i) {
+    var short = (KIND[a.shortKind] ? '<p class="kind">' + KIND[a.shortKind] + '</p>' : '') + '<p class="lead">' + a.short + '</p>';
+    // The points to tick, and beside them (on a phone: under them) the answer in full and the question that comes next.
+    box.innerHTML = '<div><h2 tabindex="-1">What a good answer has</h2>' + (n ? '<p class="hint">Tick what you said.</p><ul class="points">' + a.points.map(function (h, i) {
       return '<li' + (last && last.pts && i < (last.of || 0) && last.pts.indexOf(i) < 0 ? ' class="missed-last"' : '') + '><label class="check"><input type="checkbox" data-i="' + i + '"><span>' + h + '</span></label></li>';
-    }).join('') + '</ul>' : '') +
-      '<details class="fold"' + (n ? '' : ' open') + '><summary>The 30-second answer</summary>' + (KIND[a.shortKind] ? '<p class="kind">' + KIND[a.shortKind] + '</p>' : '') + '<p class="lead">' + a.short + '</p></details>' +
-      (a.trap.length ? '<div class="trap"><b>' + esc(a.trapName || 'Common mistake') + '</b> ' + a.trap[0] + '</div>' : '') +
-      (then ? '<section class="then"><p class="eyebrow">Then they ask</p><p class="asks">' + then.q + '</p>' + (then.a ? '<details class="fold"><summary>Show the answer</summary><p>' + then.a + '</p></details>' : '') + '</section>' : '');
+    }).join('') + '</ul>' : short) +
+      (a.trap.length ? '<div class="trap"><b>' + esc(a.trapName || 'Common mistake') + '</b> ' + a.trap[0] + '</div>' : '') + '</div>' +
+      (n || then ? '<aside class="extra" aria-label="More about this question">' + (n ? '<h2>The 30-second answer</h2>' + short : '') + (then ? '<section class="then"><p class="eyebrow">Then they ask</p><p class="asks">' + then.q + '</p>' + (then.a ? '<button type="button" class="btn" data-show>Show the answer</button><p tabindex="-1" hidden>' + then.a + '</p>' : '') + '</section>' : '') + '</aside>' : '');
     document.querySelector('#q .hint').remove();
     document.getElementById('q').insertAdjacentHTML('beforeend', K.tools(a.ref));
     document.getElementById('q').appendChild(box);
     open = a.ref;
     A.fix(box); K.paint(box, a.ref);
     box.querySelector('h2').focus({ preventScroll: true });
+    // Say the answer to the next question first: it comes with a tap, in the place of the button.
+    var tell = box.querySelector('[data-show]');
+    if (tell) tell.onclick = function () { var p = tell.nextElementSibling; p.hidden = false; tell.remove(); p.focus({ preventScroll: true }); };
     var ul = box.querySelector('ul.points'), dock = document.getElementById('dock'), pts = [];
     if (ul) ul.addEventListener('change', function () {
       ul.classList.toggle('some', !!ul.querySelector('input:checked'));
@@ -208,10 +214,10 @@
       '<div class="score"><h1 tabindex="-1">You had ' + (had.length + thin.length) + ' of ' + all.length + '</h1><p>' +
       (!not.length ? (thin.length ? 'All of them, but some answers were short.' : 'All of them. Well done.') : again(refsOf(not))) +
       (slow > AMBER ? ' You took ' + clock(slow) + ' for an answer. Aim for less than 2 minutes.' : '') + '</p></div>' +
-      (not.length ? '<section class="over"><ol class="rows2">' + not.map(row).join('') + '</ol></section>' : '') +
+      (not.length ? '<section class="over again"><ol class="rows2">' + not.map(row).join('') + '</ol></section>' : '') +
       (thin.length ? '<section class="over"><h2>Got it, but more than half was left out</h2><p class="hint">' + again(refsOf(thin)) + '</p><ol class="rows2">' + thin.map(row).join('') + '</ol></section>' : '') + go(refs, topics) +
       (task ? '<p class="more"><a href="' + esc(A.href['case'](t)) + '">One more: ' + esc(task.kindName.charAt(0).toLowerCase() + task.kindName.slice(1)) + '</a></p>' : '') +
-      (had.length ? '<section class="over"><details class="fold"><summary>The ones you had <span>' + X.many(had.length, 'question') + '</span></summary><ol class="rows2">' + had.map(row).join('') + '</ol></details></section>' : '');
+      (had.length ? '<section class="over"><h2>The ones you had</h2><ol class="rows2">' + had.map(row).join('') + '</ol></section>' : '');
     window.scrollTo(0, 0);
     if (!back1) main.querySelector('h1').focus({ preventScroll: true });
   }

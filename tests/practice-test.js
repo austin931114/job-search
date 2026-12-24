@@ -366,7 +366,7 @@ function mock(t, how, ticks) {
   check('no part of the answer before the tap', !t.body.querySelector('.answer') && !t.body.querySelector('[data-i]'));
   t.click('#done');
   look(t, 'mock, the answer', 24);
-  check('then the points to tick, the short answer closed, and two buttons', t.all('[data-i]').length > 1 && t.at('.answer h2') === 'What a good answer has' && !t.one('.answer details').open && t.all('#dock button').map(text).join() === 'Not yet,Got it');
+  check('then the points to tick, the short answer, the next question without its answer, and two buttons', t.all('[data-i]').length > 1 && t.at('.answer h2') === 'What a good answer has' && !t.all('.answer details').length && /30-second/.test(t.at('.extra h2')) && t.all('[data-show]').length <= 1 && t.all('.then p').every((p) => /asks|eyebrow/.test(p.className)) && t.all('#dock button').map(text).join() === 'Not yet,Got it');
   t.click(t.all('[data-i]')[0]); t.click('[data-r="again"]');
   same('the next question', t.at('.where'), 'Question 2 of ' + n);
   const re = open(address, box, 'reload');
@@ -394,7 +394,7 @@ function mock(t, how, ticks) {
 }
 {
   const t = open('mock.html?topic=dns&n=5&role=support'), asked = mock(t, 'g', 0);
-  check('a topic, all known', asked.length > 0 && t.at('.score h1') === 'You had ' + asked.length + ' of ' + asked.length && !t.all('.over li').length, t.at('.score h1'));
+  check('a topic, all known', asked.length > 0 && t.at('.score h1') === 'You had ' + asked.length + ' of ' + asked.length && !t.all('.again li').length && t.all('.over li').length === asked.length, t.at('.score h1'));
   look(t, 'mock of a topic, the last screen');
   same('without a tick no point is called missing', t.state.log.filter((e) => e.pts).length, 0);
   const no = look(open('mock.html?again=1&role=support'), 'mock, nothing to repeat');
@@ -497,10 +497,10 @@ function work(t, how) {
   return ids;
 }
 {
-  const t = look(open('scenarios.html?role=support'), 'the start of the tasks', 16);
+  const t = look(open('scenarios.html?role=support'), 'the start of the tasks', 20);
   same('without start=1 the start screen shows', [taskAt(t), t.at('h1')], ['start', 'Tasks']);
   same('one tap starts 5 tasks', t.all('.primary').map(text), ['Start 5 tasks']);
-  check('the kinds of tasks are a list', t.all('#kinds li a').length === 6 && t.all('#kinds li a').every((a) => /\d+ tasks?$/.test(text(a))), t.at('#kinds'));
+  check('the kinds of tasks are a list', t.all('#kinds li a').length > 6 && !t.all('main details').length && t.all('#kinds li a').every((a) => /\d+ tasks?$/.test(text(a))), t.at('#kinds'));
   t.click('.primary');
   check('and does', taskAt(t) === 'run' && /^Task 1 of 5/.test(t.at('#pos')), t.at('#pos'));
 }
@@ -527,8 +527,9 @@ function work(t, how) {
   const again = open('scenarios.html?role=support', box), missed = () => text(again.one('[data-go="missed"]'));
   const kind = (x) => x.w.Practice.kindList(x.w.SCEN, x.w.Practice.taskResults()), done = (h, name) => new RegExp('<b>' + name + '</b></span><span class="m">1 of').test(h);
   check('a missed task and a task of case.html count for their own kinds', /1 task$/.test(missed()) && done(kind(again), 'Pick the best answer') && done(kind(again), A.KINDS.design) && !done(kind(again), 'Write a design'), missed());
-  again.body.querySelector('#mine').open = true;
+  again.click('[data-view="mine"]');
   again.click('#reset');
+  again.click('[data-view="choose"]');
   const after = open('scenarios.html?role=support', box);
   check('cleared results stay away after a reload', /None$/.test(missed()) && /None$/.test(text(after.one('[data-go="missed"]'))) && /No results yet/.test(after.body.querySelector('#history').textContent) && !done(kind(after), 'Pick the best answer'));
   check('and the results of case.html stay', done(kind(after), A.KINDS.design));

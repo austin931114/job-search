@@ -62,11 +62,6 @@ header.top { position: sticky; }
 .answer.text td code, .answer.text pre code { white-space: pre-wrap; }
 .answer.text code.nowrap { white-space: nowrap; }
 /* What is not the answer itself: one panel with tabs. Nothing in it opens inside something else. */
-.extra { margin-top: 1.5rem; }
-.extra > .pick.four { display: flex; margin: 0 0 1rem; }
-.extra > .pick.four button { flex: 1 1 auto; min-height: 44px; padding: 0.3rem 0.5rem; }
-.extra h2 { margin: 1.5rem 0 0.4rem; font-size: 1.12rem; }
-.extra [data-fill] > h2:first-child, .extra .pick + h2 { margin-top: 0; }
 .extra h2:focus { outline: none; }
 .extra .deep { scroll-margin-top: 5rem; }
 .extra .on { margin: 1.25rem 0 0; }
@@ -81,19 +76,12 @@ header.top { position: sticky; }
 .qa + .qa { border-top: 1px solid var(--hair); }
 .qa .a > :last-child { margin-bottom: 0; }
 @media (max-width: 40rem) {
-  .extra > .pick.four { flex-wrap: nowrap; }
-  .extra > .pick.four button { padding: 0.3rem 0.2rem; font-size: 0.84rem; white-space: nowrap; }
-  .extra > .pick.four small { display: none; }
   .jumps { flex-wrap: nowrap; margin: 0 -1.15rem 1rem; padding: 0 1.15rem; overflow-x: auto; scrollbar-width: none; }
   .jumps::-webkit-scrollbar { display: none; }
   .jumps button { flex: none; }
 }
 /* On a computer the panel stands beside the answer and scrolls by itself. The question keeps its place when the answer opens. */
 @media (min-width: 66rem) {
-  #learn:has(> .q) { max-width: 84rem; padding-left: 2rem; padding-right: 2rem; }
-  #learn .answer:has(> .extra) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 2.5rem; align-items: start; }
-  #learn .extra { position: sticky; top: 5rem; box-sizing: border-box; max-height: calc(100dvh - 11.5rem); margin: 0; padding-left: 2.5rem; border-left: 1px solid var(--hair); overflow: auto; overscroll-behavior: contain; }
-  #learn .extra > .pick.four { position: sticky; top: 0; z-index: 1; background: linear-gradient(var(--hover), var(--hover)), var(--card); }
   #learn .extra .deep { scroll-margin-top: 4rem; }
 }
 .fits > .from, .fits > :first-child > .from { display: block; margin: 0 0 0.25rem; font: 600 0.82rem/1.4 system-ui, -apple-system, sans-serif; color: var(--accent); }

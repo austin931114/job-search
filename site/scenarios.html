@@ -13,6 +13,12 @@
   .msg:empty { display: none; }
   main.one h2.kinds { margin: 0 0 0.6rem; font-size: 1.05rem; }
   #topicBox { padding: 0.4rem 1.1rem 1.1rem; }
+  main.one #views { grid-template-columns: repeat(3, 1fr); margin: 0 0 1rem; }
+  #views button { min-height: 44px; }
+  main.one #run #title { margin-top: 0.2rem; }
+  .beside > .ask { max-height: calc(100dvh - 6rem); }
+  .help { margin-top: 0.75rem; }
+  #allDone { margin-top: 1.25rem; }
   .opts h3 { margin: 1.1rem 0 0.3rem; font-size: 1rem; }
   .opts label.check { min-height: 2.75rem; align-items: center; }
   .opts label.check input { margin-top: 0; width: 1.35rem; height: 1.35rem; }
@@ -70,14 +76,15 @@
     <div class="stepline"><a class="back" id="toPractice">Practice</a></div>
     <h1>Tasks</h1>
     <p class="lead">Do it as in a live round or a take-home. Then see what a good answer has.</p>
+    <div class="pick four" id="views" role="group" aria-label="What to show"><button type="button" data-view="choose" aria-pressed="true">Choose</button><button type="button" data-view="options" aria-pressed="false">More options</button><button type="button" data-view="mine" aria-pressed="false">My results</button></div>
     <p class="msg" id="msg" role="status"></p>
-    <div id="first"></div>
-    <ol class="rows2" id="choices"></ol>
-    <h2 class="kinds">By kind</h2>
-    <div id="kinds"></div>
-    <details class="fold" id="options">
-      <summary>More options</summary>
-      <div class="opts">
+    <div id="choose">
+      <div id="first"></div>
+      <ol class="rows2" id="choices"></ol>
+      <h2 class="kinds">By kind</h2>
+      <div id="kinds"></div>
+    </div>
+    <div class="opts hidden" id="options">
         <div id="scopeBox"></div>
         <h3>Which kinds</h3>
         <div id="types"></div>
@@ -92,19 +99,19 @@
           <li>With nothing written you see the answer, and the task comes again later.</li>
         </ul>
         <div id="how"></div>
-      </div>
-    </details>
-    <details class="fold" id="mine"><summary>My results</summary><div id="history"></div></details>
+    </div>
+    <div class="hidden" id="mine"><div id="history"></div></div>
   </div>
 
   <div id="run" class="hidden">
     <div class="stepline"><button type="button" class="stop" id="quit">End</button><button type="button" class="jump" data-step="menu" aria-haspopup="dialog"><span class="where" id="pos"></span></button><div id="prog"></div></div>
-    <div class="card">
+    <div class="card"><div class="beside"><div class="ask">
       <p id="typeTag"></p>
       <h2 id="title"></h2>
       <div class="q-text" id="scenario"></div>
       <div id="exhibit" data-nogloss></div>
       <p class="muted small" id="srcTop"></p>
+      </div><div class="do">
       <div id="verdict"></div>
       <div id="body"></div>
       <div id="fb"></div>
@@ -114,19 +121,20 @@
         <button type="button" class="hidden" id="redo">Change my answer</button>
       </div>
       <div id="more"></div>
+      </div></div>
     </div>
   </div>
 
   <div id="done" class="hidden">
     <div class="stepline"><a class="back" id="backTo"></a><span class="where">Tasks</span></div>
     <div class="score"><h1 id="score" tabindex="-1"></h1><p id="scoreLine"></p></div>
-    <ol class="rows2" id="missed"></ol>
+    <ol class="rows2 again" id="missed"></ol>
     <div id="nextStep"></div>
     <div id="manyAgain"></div>
     <p class="row also"><button type="button" class="btn" id="retry"></button><button type="button" class="btn" id="again"></button></p>
-    <details class="fold"><summary>All of these tasks <span id="doneCount"></span></summary><div>
+    <section id="allDone"><h2 class="kinds">All of these tasks</h2>
       <ul class="results" id="byTask"></ul>
-    </div></details>
+    </section>
   </div>
 </main>
 
@@ -316,6 +324,11 @@ Prep.ready(function (R) {
     if (open && !box.firstChild) field = X.topicPicker(box, { chosen: X.lastTopics(), offer: X.offers(mine, 12).filter(function (t) { return tasksOf([t]).length; }).slice(0, 4), only: function (id) { return tasksOf([id]).length; }, none: 'This topic has no such tasks yet. Choose another one.', go: 'Start', start: function (ids) { run({ what: 'topics', topics: ids }); } });
     if (field) field.focus();
   });
+  function view1(id) {
+    ['choose', 'options', 'mine'].forEach(function (x) { hide(x, x !== id); });
+    [].forEach.call($('views').querySelectorAll('[data-view]'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-view') === id)); });
+  }
+  $('views').addEventListener('click', function (e) { var b = e.target.closest('[data-view]'); if (b) { say(''); view1(b.getAttribute('data-view')); } });
   $('go').onclick = function () {
     var kinds = [].filter.call(document.querySelectorAll('#types input'), function (c) { return c.checked; }).map(function (c) { return c.value; });
     run({ what: 'options', types: kinds.join(',').split(','), fresh: $('onlyNew').checked });
@@ -432,7 +445,10 @@ Prep.ready(function (R) {
   function result(kind, lead, text) { return '<div class="feedback ' + kind + '"><b>' + lead + '</b>' + (text ? ' ' + text : '') + '</div>'; }
   // The result of a task with choices or numbers stands over them, and comes into view.
   function verdict(kind, lead, text) { $('verdict').innerHTML = result(kind, lead, text); $('verdict').scrollIntoView({ block: 'nearest' }); }
-  function fold(name, html, n, open) { return '<details class="fold"' + (open ? ' open' : '') + '><summary>' + P.esc(name) + (n ? ' <span>' + n + '</span>' : '') + '</summary><div>' + html + '</div></details>'; }
+  // Help before the answer: a button, and the text in its place.
+  function help(name, html) { return '<div class="help"><button type="button" class="btn" data-help>' + P.esc(name) + '</button><div hidden>' + html + '</div></div>'; }
+  // After the answer: a good answer, the result and what else there is, as tabs. A tab: [key, name, html, number].
+  function more(tabs) { $('more').innerHTML = X.panel(tabs, 'More about this task') + srcLink(); }
   function points(list) { return '<ul class="has">' + list.map(function (x) { return '<li>' + P.fmt(x) + '</li>'; }).join('') + '</ul>'; }
   // A text in 3 or more aligned columns, after at most one line that says what it is, as lines with bars. Another text gives ''.
   function columns(text) {
@@ -529,7 +545,7 @@ Prep.ready(function (R) {
     var ok = view.sel === cur.a;
     finish(ok ? 1 : 0, 1, cur.e || whyOf(cur.options[cur.a])); drawMc();
     verdict(ok ? 'good' : 'bad', ok ? 'Right.' : 'Not the best answer.', cur.e ? P.fmt(cur.e) : 'The reason is under each answer.');
-    $('more').innerHTML = (cur.work ? fold('How to say it', prose(cur.work)) : '') + srcLink();
+    more([cur.work && ['say', 'How to say it', prose(cur.work)]]);
   }
 
   /* rank: one point for each step that stands in its place. After the check there is one list: the right order. */
@@ -585,13 +601,13 @@ Prep.ready(function (R) {
     });
   }
   function terminal() {
-    return cur.type === 'script' && cur.setup ? fold('Try it in a real terminal', '<p class="small">Paste this into a terminal on a Mac or on Linux. It makes the folder <code>practice</code> in your home folder, with the files shown above, and goes into it.</p>' + code(cur.setup) + '<p><button type="button" class="btn" id="copyS">Copy</button></p>') : '';
+    return cur.type === 'script' && cur.setup ? ['terminal', 'Try it', '<p class="small">Paste this into a terminal on a Mac or on Linux. It makes the folder <code>practice</code> in your home folder, with the files shown above, and goes into it.</p>' + code(cur.setup) + '<p><button type="button" class="btn" id="copyS">Copy</button></p>'] : null;
   }
   function showWrite() {
     var id = cur.id, isCode = /^(sql|script)$/.test(cur.type), len = (cur.checks || []).some(function (c) { return c.len; });
     $('body').innerHTML = '<textarea id="reply"' + (isCode ? ' class="code" autocapitalize="off" autocomplete="off" spellcheck="false"' : ' spellcheck="true"') + ' placeholder="' +
       (cur.type === 'design' ? 'Write your answer here, or say it out loud.' : 'Write your ' + noun(cur) + ' here.') + ' It\'s saved as you type."></textarea>' + (len ? '<p class="muted small" id="wc"></p>' : '') +
-      (cur.hint ? fold('Hint', '<p>' + P.fmt(cur.hint) + '</p>') : '') + terminal();
+      (cur.hint ? help('Show a hint', '<p>' + P.fmt(cur.hint) + '</p>') : '') + (terminal() ? help('Try it in a real terminal', terminal()[2]) : '');
     var ta = $('reply');
     function count() { if (len) $('wc').textContent = X.many(words(ta.value), 'word'); }
     ta.value = saved().drafts[id] || ''; count();
@@ -602,7 +618,7 @@ Prep.ready(function (R) {
   function locked(own) {
     var ta = $('reply');
     ta.readOnly = true;
-    [].forEach.call($('body').querySelectorAll('details, #wc'), function (x) { x.remove(); });
+    [].forEach.call($('body').querySelectorAll('.help, #wc'), function (x) { x.remove(); });
     if (ta.scrollHeight) { ta.style.minHeight = '0'; ta.style.height = 'auto'; ta.style.height = Math.min(ta.scrollHeight + 4, 320) + 'px'; }
     ta.classList.toggle('hidden', !own);
     $('redo').textContent = own ? 'Change my ' + noun(cur) : 'Write it myself';
@@ -611,11 +627,11 @@ Prep.ready(function (R) {
   // For a chat with Claude: the task, your answer, and what a good one has.
   function feedback(ask, has) {
     var text = $('reply').value, w = noun(cur);
-    if (!text.trim()) return '';
+    if (!text.trim()) return null;
     view.copy = ask.replace('%', roleOf(cur)) + '\n\nTASK\n' + taskText() + '\n\nMY ' + w.toUpperCase() + '\n' + text + '\n\nWHAT A GOOD ONE HAS\n' + has;
-    return fold('Get feedback', '<p>Copy my ' + w + ', and paste it into a chat with Claude. The copy has the task too.</p><p><button type="button" class="btn" id="copyW">Copy my ' + w + '</button></p>');
+    return ['feedback', 'Get feedback', '<p>Copy my ' + w + ', and paste it into a chat with Claude. The copy has the task too.</p><p><button type="button" class="btn" id="copyW">Copy my ' + w + '</button></p>'];
   }
-  function ownChecks() { return cur.rubric && cur.rubric.length ? fold('Check these yourself', points(cur.rubric), cur.rubric.length) : ''; }
+  function ownChecks() { return cur.rubric && cur.rubric.length ? ['check', 'Check yourself', '<p>Compare your answer with these points.</p>' + points(cur.rubric), cur.rubric.length] : null; }
   // write, sql and script: what the page finds in the answer, then the model answer. Without an answer only what a good one has.
   function submitWrite() {
     var text = $('reply').value, own = !!text.trim(), w = noun(cur), n = cur.checks.length, names = cur.checks.map(function (c) { return c.label; }), sql = cur.type === 'sql', reads = text, model, shut, c;
@@ -623,16 +639,16 @@ Prep.ready(function (R) {
     if (sql) reads = text.replace(/--[^\n]*/g, ' ').replace(/\/\*[\s\S]*?\*\//g, ' ');
     if (cur.type === 'script') reads = text.replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"').replace(/[\u2013\u2014]/g, '--').replace(/^[ \t]*#[^\n]*/gm, ' ');
     c = runChecks(reads, words(text));
-    // The good answer stands under the points. A text and a long script are closed, because you want to go on from there.
+    // The good answer stands under the points. A text and a long script are the first tab under them.
     shut = cur.type === 'write' || cur.model.length > 700;
     model = (shut ? '' : '<h3>A good ' + w + '</h3>' + code(cur.model)) + (cur.e ? '<p>' + P.fmt(cur.e) + '</p>' : '');
     $('fb').innerHTML = (own ? result(band(c.got, n, cur.type === 'write' ? 2 : 1), c.got + ' of ' + n + ' points found.', cur.type === 'write' ? 'The page looks for words, so it can miss a point that you made in other words.' : 'The page doesn\'t run your ' + w + ', so compare it with the good one.') + c.html
       : '<h3>What a good ' + w + ' has</h3>' + points(names)) + model;
-    $('more').innerHTML = (shut ? fold('A good ' + w, cur.type === 'write' ? prose(cur.model) + '<p class="muted small">' + P.esc(MODEL_HINT[home(cur)] || 'Compare the structure with yours.') + '</p>' : code(cur.model), '', !own) : '') +
-      (cur.result ? fold(sql ? 'The result' : 'What it prints', sql ? '<div data-nogloss>' + P.table(cur.result) + '</div>' : code(cur.result)) : '') + terminal() + ownChecks() + feedback(sql ? 'Please review my SQL for a practice task for this role: %. Say whether it returns the expected result on the sample rows, name any bug, and show the smallest fix.'
+    more([shut && ['good', 'A good ' + w, cur.type === 'write' ? prose(cur.model) + '<p class="muted small">' + P.esc(MODEL_HINT[home(cur)] || 'Compare the structure with yours.') + '</p>' : code(cur.model)],
+      cur.result && ['result', sql ? 'The result' : 'What it prints', sql ? '<div data-nogloss>' + P.table(cur.result) + '</div>' : code(cur.result)], terminal(), ownChecks(), feedback(sql ? 'Please review my SQL for a practice task for this role: %. Say whether it returns the expected result on the sample rows, name any bug, and show the smallest fix.'
       : cur.type === 'script' ? 'Please review my answer to a practice task (' + (cur.area || 'command line') + ') for this role: %. Say whether it solves the task, name any bug or missing input, and show the smallest fix.'
       : 'Please review my practice ' + w + ' for this role: %. Be direct. Score each point from 1 to 5, quote the sentences that are weak, and rewrite the weakest two sentences.',
-    names.concat(cur.rubric || []).map(function (x) { return '- ' + x; }).join('\n') + (cur.type === 'write' ? '' : '\n\nA GOOD ' + w.toUpperCase() + '\n' + cur.model) + (cur.result ? '\n\n' + (sql ? 'EXPECTED RESULT' : 'WHAT IT PRINTS') + '\n' + cur.result : '')) + srcLink();
+    names.concat(cur.rubric || []).map(function (x) { return '- ' + x; }).join('\n') + (cur.type === 'write' ? '' : '\n\nA GOOD ' + w.toUpperCase() + '\n' + cur.model) + (cur.result ? '\n\n' + (sql ? 'EXPECTED RESULT' : 'WHAT IT PRINTS') + '\n' + cur.result : ''))]);
     finish(own ? c.got : 0, n, own ? missing(c.miss) : LOOKED);
     locked(own);
   }
@@ -641,10 +657,10 @@ Prep.ready(function (R) {
     var own = !!$('reply').value.trim(), sql = cur.type === 'sql', w = noun(cur), n = cur.checks.length;
     $('fb').innerHTML = '<h3>' + (own ? 'Which of these does your ' + w + ' have?' : 'Which of these did you have?') + '</h3><div id="rub">' +
       cur.checks.map(function (c, i) { return '<label class="check"><input type="checkbox" data-r="' + i + '"> <span>' + P.fmt(c) + '</span></label>'; }).join('') + '</div>';
-    $('more').innerHTML = fold('A good ' + w, (sql ? code(cur.model) : prose(cur.model)) + (cur.notes ? '<p>' + P.fmt(cur.notes) + '</p>' : ''), '', !own) +
-      (cur.expect ? fold('The result', code(cur.expect)) : '') +
-      (sql && cur.setup ? fold('Run it yourself', '<p class="small">Paste this into <code>sqlite3</code> or a PostgreSQL database, then your query.</p>' + code(cur.setup)) : '') +
-      feedback('Please review my answer to a practice ' + (sql ? 'SQL' : 'design') + ' question for this role: %. Be direct. Say what an interviewer would mark down, what is missing, and rewrite the weakest part.', cur.checks.map(function (c) { return '- ' + c; }).join('\n') + '\n\nA GOOD ' + w.toUpperCase() + '\n' + cur.model) + srcLink();
+    more([['good', 'A good ' + w, (sql ? code(cur.model) : prose(cur.model)) + (cur.notes ? '<p>' + P.fmt(cur.notes) + '</p>' : '')],
+      cur.expect && ['result', 'The result', code(cur.expect)],
+      sql && cur.setup && ['terminal', 'Run it yourself', '<p class="small">Paste this into <code>sqlite3</code> or a PostgreSQL database, then your query.</p>' + code(cur.setup)],
+      feedback('Please review my answer to a practice ' + (sql ? 'SQL' : 'design') + ' question for this role: %. Be direct. Say what an interviewer would mark down, what is missing, and rewrite the weakest part.', cur.checks.map(function (c) { return '- ' + c; }).join('\n') + '\n\nA GOOD ' + w.toUpperCase() + '\n' + cur.model)]);
     hide('submit'); hide('redo', false); locked(own);
     $('acts').insertAdjacentHTML('afterbegin', '<button type="button" id="saveR" class="primary">Save my score</button>');
     $('saveR').addEventListener('click', function () {
@@ -677,7 +693,7 @@ Prep.ready(function (R) {
     res.forEach(function (r, i) { $('cr' + i).innerHTML = r; });
     $('cpHint').remove();
     if (none) $('body').scrollIntoView({ block: 'nearest' }); else verdict(got === n ? 'good' : got ? 'note' : 'bad', got + ' of ' + n + ' right.', why ? 'You see how to get there under each number.' : '');
-    $('more').innerHTML = (cur.work ? fold('All steps' + (/\bsay\b/i.test(cur.work) ? ', and how to say it' : ''), prose(cur.work), '', !why) : '') + srcLink();
+    more([cur.work && ['steps', 'All steps' + (/\bsay\b/i.test(cur.work) ? ', and how to say it' : ''), prose(cur.work)]]);
   }
 
   /* case: steps worked to a number (or a choice), then a model answer as you would say it */
@@ -731,7 +747,7 @@ Prep.ready(function (R) {
     var none = empty(), n = cur.steps.length, got = cur.steps.filter(function (st, i) { return stepOk(st, view.vals[i]); }).length;
     finish(got, n, none ? LOOKED : cur.steps.map(function (st, i) { return stepOk(st, view.vals[i]) ? '' : 'Step ' + (i + 1) + ': ' + st.how; }).filter(Boolean)[0]); drawCase();
     if (none) $('body').scrollIntoView({ block: 'nearest' }); else verdict(band(got, n, 1), got + ' of ' + n + ' right.', 'You see how to get there under each step.');
-    $('more').innerHTML = fold('How to say it', prose(cur.model)) + ownChecks() + srcLink();
+    more([['say', 'How to say it', prose(cur.model)], ownChecks()]);
   }
 
   // ---------------------------------------------------------------- buttons
@@ -743,6 +759,7 @@ Prep.ready(function (R) {
   $('redo').addEventListener('click', redo);
   $('run').addEventListener('click', function (e) {
     if (e.target.id === 'copyW') P.copyText(view.copy, e.target);
+    if (e.target.closest('[data-help]')) { e.target.nextElementSibling.hidden = false; e.target.remove(); }
     if (e.target.id === 'copyS') P.copyText(cur.setup + '\n', e.target);
   });
   $('quit').addEventListener('click', function () { if (!done().length || confirm('Stop here, and see your results?')) end(); });
@@ -790,7 +807,7 @@ Prep.ready(function (R) {
     $('retry').onclick = function () { begin(not.map(function (r) { return r.item; })); };
     $('backTo').href = here ? A.href.plan(here) : one ? A.href.topic(choice.topics[0]) : P.href('practice.html');
     $('backTo').textContent = here ? 'My plan' : one ? X.short(choice.topics[0]) : 'Practice';
-    $('doneCount').textContent = many(total);
+    hide('allDone', total === 1);
     $('byTask').innerHTML = session.map(function (r) { return '<li><span class="t"><b>' + P.esc(r.title) + '</b><small>' + P.esc(label(r.type)) + '</small></span><span class="m">' + r.got + ' of ' + r.max + '</span></li>'; }).join('');
     screen('done');
     window.scrollTo(0, 0);
