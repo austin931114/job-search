@@ -344,14 +344,16 @@ const four = topics.filter((id) => A.topic(id).core.length === 5 && A.topic(id).
   t.key('2').key('Enter').key('1');
   same('2 is Got it, Enter opens the answer, 1 is Not yet', [t.q, t.log], [F.core[2], [A.keyOf(F.core[0]) + ' got', A.keyOf(F.core[1]) + ' missed']]);
   t.click('[data-depth="deep"]');
-  same('the deep dive also starts with the question alone', [t.has('.answer'), t.at('[data-depth][aria-pressed="true"]'), JSON.parse(t.local['prepSite.v1']).studyMode], [false, 'Deep dive', 'deep']);
+  same('the deep dive also starts with the question alone, and changes no setting', [t.has('.answer'), t.at('[data-depth][aria-pressed="true"]'), JSON.parse(t.local['prepSite.v1']).studyMode || ''], [false, 'Deep dive', '']);
   t.click('[data-act]');
   same('then it teaches, and asks to say the answer', [t.has('.answer .deep'), t.at('.again-say h2'), t.box.querySelectorAll('.dock button').length], [true, 'Now say it', 2]);
   t.click('[data-depth="quick"]');
   same('back in the quick review the answer stays open', [t.has('.answer .lead'), t.has('.answer .deep')], [true, false]);
   t.click('[data-depth="deep"]');
-  same('the mode is kept for the next visit', goto('learn.html?topic=dns&role=support', t.local).key('ArrowRight').at('[data-depth][aria-pressed="true"]'), 'Deep dive');
-  same('an address can ask for a mode without changing it', [goto('learn.html?topic=dns&depth=quick&role=support', t.local).key('ArrowRight').at('[data-depth][aria-pressed="true"]'), JSON.parse(t.local['prepSite.v1']).studyMode], ['Quick review', 'deep']);
+  const one = goto('learn.html?topic=dns&role=support', t.local).key('ArrowRight').click('[data-depth="deep"]');
+  same('the deep dive is for one question: the next one opens as a quick review', [one.at('[data-depth][aria-pressed="true"]'), one.key('ArrowRight').at('[data-depth][aria-pressed="true"]')], ['Deep dive', 'Quick review']);
+  const deepPlan = Object.assign({}, t.local, { 'prepSite.v1': JSON.stringify(Object.assign(JSON.parse(t.local['prepSite.v1']), { studyMode: 'deep' })) });
+  same('the choice on My plan counts for every question, and an address can ask for another mode', [goto('learn.html?topic=dns&role=support', deepPlan).key('ArrowRight').key('ArrowRight').at('[data-depth][aria-pressed="true"]'), goto('learn.html?topic=dns&depth=quick&role=support', deepPlan).key('ArrowRight').at('[data-depth][aria-pressed="true"]')], ['Deep dive', 'Quick review']);
   const d = t.box.querySelector('details[data-fill]');
   same('a closed part is drawn when it opens', [d.querySelector('.in').kids.length, (d.open = true, d.querySelector('.in').kids.length > 0)], [0, true]);
 }

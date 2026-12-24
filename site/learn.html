@@ -528,7 +528,8 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
 
   function state() { return history.state || {}; }
   function each(list, fn) { Array.prototype.forEach.call(list, fn); }
-  function go(at, st) { history.pushState(st || {}, '', L.to(R, at)); show(); }
+  // one: the switch to a deep dive was for the question on the screen, so the next one opens as the plan says.
+  function go(at, st) { if (state().one) R.visit = ''; history.pushState(st || {}, '', L.to(R, at)); show(); }
   function paint(html, title) {
     box.innerHTML = html;
     document.title = title;
@@ -594,11 +595,14 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
     A.rate(Q.ref, r, returned() && L.soon(Q.ref) ? { repeat: true } : null);
     if (back || o.pos >= o.seq.length) go(R.refs.length); else go(o.seq[o.pos], o);
   }
+  // The switch between a quick review and a deep dive is for this question only. The plan's own choice is "How deep" on My plan.
   // keys: the switch was used with the keyboard, so it keeps the focus. After a tap the space bar opens the answer.
   function depth(d, keys) {
-    P.update(function (s) { s.studyMode = d; });
-    R.visit = '';
-    history.replaceState(state(), '', L.to(R, R.at));
+    var st = {}, k;
+    for (k in state()) st[k] = state()[k];
+    st.one = true;
+    R.visit = d === (P.load().studyMode === 'deep' ? 'deep' : 'quick') ? '' : d;
+    history.replaceState(st, '', L.to(R, R.at));
     show();
     var b = box.querySelector('[data-depth="' + d + '"]');
     if (b && keys) b.focus({ preventScroll: true });

@@ -3,11 +3,14 @@
 // 12-hour copy of each posting in the system's temporary folder.
 //
 // Greenhouse, Ashby and Lever keep the pay in a field of its own, which the text often
-// leaves out. Reading that field is what tells a $160,000 job from one without pay. Every
-// other site goes through career-ops' own readers (fetchJdText in jd-years.mjs).
+// leaves out. Reading that field is what tells a $160,000 job from one without pay. Other
+// sites go through career-ops' own readers (fetchJdText in jd-years.mjs). A site they do not
+// know is opened as a page, where most employers put the posting for Google in a block of
+// data (JobPosting). That happens only where the site's robots.txt allows the page.
 //
 // It keeps a pause between requests, and after 2 refusals (HTTP 403 or 429) it leaves that
-// site alone for the rest of the run. Never work around a refusal.
+// site alone for the rest of the run. Never work around a refusal. The sites in BY_HAND do
+// not allow programs, so their postings are for the owner to open.
 
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
@@ -20,6 +23,7 @@ const CACHE_DIR = join(tmpdir(), 'job-search-postings');
 const CACHE_MS = 12 * 60 * 60 * 1000;
 const HEADERS = { 'user-agent': 'job-search-reader (personal use)', accept: 'application/json' };
 const MAX_REFUSALS = 2;
+const BY_HAND = /(?:^|\.)(?:linkedin|indeed|glassdoor|ziprecruiter|dice|monster|simplyhired|careerbuilder|wellfound|joinhandshake|governmentjobs|idealist|workatastartup|welcometothejungle|simplify|levels|higheredjobs|google)\.(?:com|org|fyi|jobs)$/i;
 
 // ── Links ───────────────────────────────────────────────────────────
 
@@ -108,12 +112,38 @@ export function fromLever(j) {
   };
 }
 
+// ── Any other page ──────────────────────────────────────────────────
+
+const flat = (x) => (Array.isArray(x) ? x.flatMap(flat) : x && typeof x === 'object' && x['@graph'] ? flat(x['@graph']) : x ? [x] : []);
+const isPosting = (x) => [x['@type']].flat().includes('JobPosting');
+// The JobPosting block of a page, or null.
+export function fromPage(html) {
+  for (const m of String(html ?? '').matchAll(/<script\b[^>]*application\/ld\+json[^>]*>([\s\S]*?)<\/script>/gi)) {
+    let j;
+    try { j = flat(JSON.parse(m[1].replace(/[\u0000-\u001f]+/g, ' '))).find(isPosting); } catch { continue; }
+    if (!j?.description) continue;
+    const places = flat(j.jobLocation).map((l) => { const a = l.address ?? {}; return typeof a === 'string' ? a : [a.addressLocality, a.addressRegion, a.addressCountry?.name ?? a.addressCountry].filter((x) => typeof x === 'string' && x).join(', '); });
+    const wide = /telecommute/i.test(String(j.jobLocationType ?? '')) ? ['Remote', ...flat(j.applicantLocationRequirements).map((l) => l.name)] : [];
+    const v = j.baseSalary?.value ?? {};
+    const [lo, hi] = [Number(v.minValue ?? v.value), Number(v.maxValue ?? v.value)];
+    const hourly = /hour/i.test(v.unitText ?? j.baseSalary?.unitText ?? '');
+    return {
+      title: decode(String(j.title ?? '')),
+      company: j.hiringOrganization?.name ?? '',
+      location: list([...places, ...wide]),
+      text: textOf(j.description),
+      pay: lo > 0 && hi > 0 && /^(?:USD)?$/.test(j.baseSalary?.currency ?? '') ? `${usd(lo)} - ${usd(hi)}${hourly && hi < 1000 ? ' an hour' : ''}` : '',
+      posted: day(j.datePosted),
+    };
+  }
+  return null;
+}
 // ── The reader ──────────────────────────────────────────────────────
 
 // open({ delayMs }) returns { read(url), refused }. read() gives { title, company, location,
 // text, pay, posted, questions } with '' for what the site does not say, { closed: true } for
 // a posting that is gone, or { error } when it could not be read.
-export function openReader({ delayMs = 200, cacheMs = CACHE_MS, get = getJson, fallback = careerOpsText } = {}) {
+export function openReader({ delayMs = 200, cacheMs = CACHE_MS, get = getJson, fallback = careerOpsText, page = getPage, allowed = robotsAllow } = {}) {
   const boards = new Map(); // one request for a whole Ashby board
   const refused = new Map();
   let next = 0;
@@ -134,13 +164,15 @@ export function openReader({ delayMs = 200, cacheMs = CACHE_MS, get = getJson, f
     if (link?.system === 'lv') return fromLever(await ask(`https://api.lever.co/v0/postings/${encodeURIComponent(link.board)}/${link.id}`));
     await turn();
     const text = await fallback(url, boards);
-    if (!text) return { error: 'no text' };
-    return { title: '', location: '', text: textOf(text), pay: '', posted: '' };
+    if (text) return { title: '', location: '', text: textOf(text), pay: '', posted: '' };
+    if (!await allowed(url)) return { error: "the site's robots.txt does not allow this page" };
+    return fromPage(await page(url)) ?? { error: 'no posting data on the page' };
   }
 
   async function read(url) {
     let host = '';
     try { host = new URL(url).host; } catch { return { error: 'not a link' }; }
+    if (BY_HAND.test(host)) return { error: `${host} does not allow programs, open it by hand` };
     if ((refused.get(host) ?? 0) >= MAX_REFUSALS) return { error: `${host} refused earlier requests, left alone` };
     const file = join(CACHE_DIR, `${createHash('md5').update(postingKey(url)).digest('hex')}.json`);
     if (cacheMs > 0 && existsSync(file) && Date.now() - statSync(file).mtimeMs < cacheMs) return JSON.parse(readFileSync(file, 'utf8'));
@@ -166,8 +198,18 @@ export async function getJson(url) {
   if (!res.ok) throw Object.assign(new Error(`HTTP ${res.status}`), { status: res.status });
   return res.json();
 }
+export async function getPage(url) {
+  const res = await fetch(url, { headers: { ...HEADERS, accept: 'text/html,text/plain' }, signal: AbortSignal.timeout(30_000) });
+  if (!res.ok) throw Object.assign(new Error(`HTTP ${res.status}`), { status: res.status });
+  return (await res.text()).slice(0, 5_000_000);
+}
+const careerOps = (file) => import(pathToFileURL(join(ROOT, 'career-ops', file)).href);
+async function robotsAllow(url) {
+  const { robotsAllows } = await careerOps('robots-check.mjs');
+  return (await robotsAllows(url)).allowed;
+}
 async function careerOpsText(url, boardCache) {
-  const { fetchJdText } = await import(pathToFileURL(join(ROOT, 'career-ops', 'jd-years.mjs')).href);
+  const { fetchJdText } = await careerOps('jd-years.mjs');
   return fetchJdText(url, { boardCache });
 }
 

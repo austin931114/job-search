@@ -150,7 +150,7 @@ details.fold > summary { margin: 0; padding: 0; text-indent: 0; }
     return '<section class="nextup"><p class="eyebrow">Next: ' + esc(title(p)) + '</p><h2>' + esc(head) + '</h2><p>' + esc(line) + '</p><div class="go"><a class="btn primary big" href="' + esc(step(p)) + '">Go on</a><a class="quiet" href="' + esc(A.href.plan(p.o)) + '">Whole plan</a></div>' +
       (due ? '<p class="again">' + repeat(due) + '</p>' : '') + '</section>';
   }
-  function repeat(due) { return '<a class="quiet" href="' + esc(A.href.mock({ again: true })) + '">' + M.plural(due, 'question') + ' to repeat</a>'; }
+  function repeat(due) { return '<a class="quiet" href="' + esc(A.href.mock({ again: true })) + '">' + (due > 5 ? 'Repeat 5 of your ' + due + ' open questions' : 'Repeat ' + M.plural(due, 'question')) + '</a>'; }
   // The whole page. plan: Ask.plan() of the plan opened last, or null. p: the choices. also: the plan that gets a second interview.
   function body(plan, due, p, also) {
     if (also) return '<p class="stepline"><a class="back" href="' + esc(A.href.plan(also)) + '">My plan</a></p><h1>Add a second interview</h1>' + picker(p, true);

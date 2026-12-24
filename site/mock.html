@@ -75,7 +75,9 @@
     if (resume()) { A.load(refsOf(S.list), function () { if (S.done) end(true); else show(); }); return; }
     var c = X.pick(x, plan);
     if (!c || !c.refs.length) { nothing(); return; }
-    S = { at: Date.now(), set: c.set || 0, i: 0, done: false, list: P.shuffle(c.refs).map(function (r) { return { ref: r }; }) };
+    // The questions of the set first, then the earlier ones that are due again.
+    var own = c.refs.length - (c.older || 0);
+    S = { at: Date.now(), set: c.set || 0, i: 0, done: false, list: P.shuffle(c.refs.slice(0, own)).map(function (r) { return { ref: r }; }).concat(P.shuffle(c.refs.slice(own)).map(function (r) { return { ref: r, old: true }; })) };
     A.load(c.refs, show);
   }, { more: function () { return SP.cardFiles(X.plan()); } });
 
@@ -97,7 +99,7 @@
   function back() { return plan ? '<a class="back" href="' + esc(A.href.plan(plan)) + '">My plan</a>' : '<a class="back" href="' + esc(P.href('practice.html')) + '">Practice</a>'; }
   function top(y) {
     var first = firsts(), again = S.list.filter(function (z) { return z.again; });
-    return '<div class="stepline">' + back() + '<span class="where">' + (y.again ? 'Once more: ' + (again.indexOf(y) + 1) + ' of ' + again.length : 'Question ' + (first.indexOf(y) + 1) + ' of ' + first.length) + '</span>' +
+    return '<div class="stepline">' + back() + '<span class="where">' + (y.again ? 'Once more: ' + (again.indexOf(y) + 1) + ' of ' + again.length : (y.old ? 'To repeat: question ' : 'Question ') + (first.indexOf(y) + 1) + ' of ' + first.length) + '</span>' +
       '<span class="clock" id="clock" role="timer" aria-label="Time for this answer">0:00</span><span class="segs" aria-hidden="true">' +
       S.list.map(function (z, i) { return '<i class="' + (i === S.i ? 'now' : z.r === 'got' ? 'on' : z.r ? 'again' : '') + '"></i>'; }).join('') + '</span></div>';
   }
