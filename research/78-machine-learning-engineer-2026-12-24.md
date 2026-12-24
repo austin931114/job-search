@@ -19,7 +19,7 @@
 | `aieng#c-model` | A first model from a raw table | 13, under "Useful" | 7 |
 
 - **Three new topics** hold them, together with questions that were there before: "Train a neural network: loss, optimizer, GPUs and bugs" (`ml-train`), "Recommendations and ranking" (`ml-rank`), and "A model in production: the whole system, speed and live tests" (`ml-live`). The topic `ml-basics` is now called "Machine learning basics: trees, overfitting and metrics".
-- **6 tasks** (`site/data/scen/ml-eng.js`), 4 with code and 2 designs, **16 quiz questions** (`site/data/q/ml-eng.js`), **17 words** (`site/data/t/ml-eng.js`), and 21 concepts for the cheat sheet.
+- **6 tasks** (`site/data/scen/ml-eng.js`), 4 with code and 2 designs, **16 quiz questions** (`site/data/q/ml-eng.js`), **17 words** (`site/data/t/ml-eng.js`), and 20 concepts for the cheat sheet.
 - **Follow-ups in older answers:** distillation in `aieng#b-lab` (gap 12), FlashAttention in `aieng#b-kv` (gap 15), and harmful posts in `design#mlsystem` (gap 11, in short).
 
 ## What the plan starts with
@@ -75,6 +75,8 @@ Until now, reports by machine learning engineers counted for the AI engineer. 40
 | Shortest way in a grid (`coding#bfs`) | 42 | 16 |
 | Two numbers with a given sum (`coding#hashmap`) | 16 | 28 |
 | KV cache (`aieng#b-kv`) | 22 | 67 |
+
+The KV cache falls that far because 4 of its 15 reports belong to machine learning engineers. So two other questions of the same topic now stand before it: examples in the prompt (`aieng#b-shots`, 15 reports) and methods such as DPO (`aieng#b-lab`, 14).
 
 In the technical round, the data scientist keeps the first 8 questions, solutions and data analyst the first 28, and every other job at least the first 39. The online test and the first call change earlier for the AI engineer (after question 2 and 13).
 
