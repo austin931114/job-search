@@ -148,7 +148,7 @@ window.GUIDE = (window.GUIDE || []).concat([
   },
   {
     "id": "dai-ops",
-    "title": "Azure cloud operations",
+    "title": "Azure problems: access, network, monitoring and cost",
     "roles": [
       "data-ai"
     ],

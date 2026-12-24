@@ -1910,7 +1910,7 @@ window.GUIDE = (window.GUIDE || []).concat([
    {
     "title": "CMS: Coordination of benefits and recovery overview (2026-08-12 (page modified))",
     "url": "https://www.cms.gov/medicare/coordination-benefits-recovery/overview",
-    "why": "the MSP program keeps Medicare from paying first where another payer should"
+    "why": "the Medicare Secondary Payer program keeps Medicare from paying first where another payer should"
    },
    {
     "title": "US Airways, Inc. v. McCutchen (Cornell LII) (2013-04-16)",
@@ -2087,7 +2087,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "Step 2: Read the money terms in the contract: a PEPM fee, a fee per enrolled member, or milestones, and how each milestone is proved (claims, device readings or lab results).",
      "Step 3: Find out who will read the report: the plan's benefits staff behind the firewall, the broker, or HR. That sets how much detail is allowed.",
      "Step 4: Build the report from aggregate counts: eligible, enrolled, engaged, milestones reached and dollars billed.",
-     "Step 5: Hide or combine small groups, including any group that a total would give away; Public sector data explains small cell and complementary suppression.",
+     "Step 5: Hide or combine small groups, including any group that a total would give away; \"Public sector data: rates, privacy and small counts\" explains small cell and complementary suppression.",
      "Step 6: Send any request for names or results to the plan's privacy contact, not to HR, and write down what you sent."
     ],
     "tier": "less"
@@ -2780,7 +2780,7 @@ window.GUIDE = (window.GUIDE || []).concat([
    "health-claims"
   ],
   "imp": {
-   "data-ai": "less"
+   "data-ai": "skip"
   },
   "order": 80.1,
   "from": "research/51-gaps-health-risk-2026-12-23.md#ghr-hsa",
@@ -2791,7 +2791,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "h": "Short answer",
     "ask": "What is a health savings account, who can contribute, and how do HSA companies make money?",
     "p": "An HSA is a savings account I own for medical costs, and I can put money in only while I have a high deductible health plan (HDHP) and no disqualifying coverage. For 2026 the limit is $4,400 self-only or $8,750 family, and money goes in, grows and comes out for medical costs tax free. HSA companies such as HealthEquity earn fees, card interchange and, most of all, earnings on members' cash.",
-    "tier": "less"
+    "tier": "skip"
    },
    {
     "part": "points",
@@ -2803,13 +2803,13 @@ window.GUIDE = (window.GUIDE || []).concat([
      "An **FSA** is the employer's plan and mostly use-it-or-lose-it ($3,400 for 2026, up to $680 carried over); an **HRA** is funded only by the employer; a general-purpose one of either blocks HSA contributions.",
      "As of December 2026, the July 4, 2025 tax law lets bronze and catastrophic marketplace plans count as HDHPs from 2026, allows direct primary care fees up to $150 a month, and made pre-deductible telehealth permanent."
     ],
-    "tier": "less"
+    "tier": "skip"
    },
    {
     "part": "who",
     "h": "Who asks this",
-    "p": "Less important for Optum, Associate AI/ML Engineer (#47): the card lists health savings accounts and Optum Financial's payment products as missing, but the posting had closed by 2026-12-23, so no open round tests it. No other open application names HSAs as part of the work; other postings list them only among employee benefits.",
-    "tier": "less"
+    "p": "Can skip for Optum, Associate AI/ML Engineer (#47): the card lists health savings accounts and Optum Financial's payment products as missing, but the posting had closed by 2026-12-23, so no open round tests it. No other open application names HSAs as part of the work; other postings list them only among employee benefits.",
+    "tier": "skip"
    },
    {
     "part": "followups",
@@ -2821,67 +2821,67 @@ window.GUIDE = (window.GUIDE || []).concat([
      "**How does an HSA company earn most of its money?** Earnings on members' cash: HealthEquity's custodial revenue was $636.8 million of $1,313.4 million in its year to January 31, 2026.",
      "**Where does Optum Financial sit?** In UnitedHealth's Optum: nearly 26 million accounts and over $27 billion under management at the end of 2025; it moved into Optum Insight on January 1, 2026."
     ],
-    "tier": "less"
+    "tier": "skip"
    },
    {
     "part": "trap",
     "h": "Trap",
     "trap": "Saying HSA money is lost at the end of the year. That is an FSA; an HSA balance rolls over and stays with you.",
-    "tier": "less"
+    "tier": "skip"
    },
    {
     "part": "trap",
     "h": "Trap",
     "trap": "Saying any high deductible makes you eligible. The plan must meet the IRS limits, and Medicare or a general-purpose FSA blocks contributions.",
-    "tier": "less"
+    "tier": "skip"
    },
    {
     "part": "trap",
     "h": "Trap",
     "trap": "Saying HSA companies live on monthly account fees. At HealthEquity, earnings on members' cash were the largest piece, about 48% of revenue.",
-    "tier": "less"
+    "tier": "skip"
    },
    {
     "part": "deep",
     "h": "Deep dive: what it is",
     "p": "A **health savings account (HSA)** is a savings account in your name for medical costs. You may contribute only for months when, on the first day of the month, you are covered by a **high deductible health plan (HDHP)**, have no other health coverage the rules forbid, are not enrolled in Medicare, and cannot be claimed as someone else's dependent (IRS Publication 969). For 2026, an HDHP has a deductible of at least $1,700 self-only or $3,400 family, and out-of-pocket costs of no more than $8,500 or $17,000. For 2027 those figures are $1,750, $3,500, $8,700 and $17,400.",
-    "tier": "less"
+    "tier": "skip"
    },
    {
     "part": "deep",
     "p": "Limits: $4,400 self-only and $8,750 family for 2026 (Rev. Proc. 2025-19); $4,500 and $9,000 for 2027 (Rev. Proc. 2026-24). People 55 or older may add $1,000. Employer and employee deposits share one limit. Under the last-month rule, a person eligible on December 1 may contribute the full year's amount, but must stay eligible through December 31 of the next year, or the extra is taxed as income plus a 10% additional tax.",
-    "tier": "less"
+    "tier": "skip"
    },
    {
     "part": "deep",
     "p": "Tax: contributions are deductible even if you do not itemize, or left out of taxable pay when made through payroll, and payroll deposits are generally free of Social Security and Medicare tax as well. Earnings grow tax free. Withdrawals for qualified medical costs are tax free. Other withdrawals are taxed as income plus a 20% additional tax, unless made after age 65, disability or death. That is the **triple tax** advantage, and the account goes with you when you change jobs.",
-    "tier": "less"
+    "tier": "skip"
    },
    {
     "part": "deep",
     "p": "Two cousins: a health **FSA** (flexible spending arrangement) is an employer plan funded mostly from salary, limited to $3,400 for 2026 and $3,500 for 2027, and mostly use-it-or-lose-it; the plan may allow a grace period of up to two and a half months, or a carryover of up to $680 ($700 for 2027). An **HRA** (health reimbursement arrangement) is funded only by the employer, with no federal limit on a standard HRA. Both stay with the employer. A general-purpose FSA or HRA blocks HSA contributions; a limited-purpose one, such as dental and vision only, does not.",
-    "tier": "less"
+    "tier": "skip"
    },
    {
     "part": "deep",
     "p": "Changes from the 2025 federal tax law (Public Law 119-21, signed July 4, 2025), as IRS Notice 2026-5 explains them, as of December 2026: bronze and catastrophic plans available as individual coverage through a marketplace count as HDHPs for months from January 2026, so more people with marketplace plans may open an HSA; a direct primary care arrangement, a fixed monthly fee for primary care only, no longer blocks contributions if the fee is at most $150 a month for one person or $300 for more (the amounts for both 2026 and 2027), and the HSA may pay that fee; and the rule that lets an HDHP cover telehealth before the deductible is now permanent, for plan years beginning after December 31, 2024. This is general information, not legal or tax advice.",
-    "tier": "less"
+    "tier": "skip"
    },
    {
     "part": "deep",
     "p": "How an HSA company earns: the member owns the money, but a custodian must hold it. HealthEquity says it is the largest HSA provider by number of accounts; on January 31, 2026 it had 10.6 million HSAs holding $36.5 billion. In its year to that date it earned $485.0 million of service revenue (fees from employers, partners and members for running the accounts, plus revenue on invested balances), $636.8 million of custodial revenue (earnings on members' HSA cash held by partner insurers, banks and credit unions) and $191.6 million of interchange (fees merchants pay when members use the HSA card). Optum Financial, with Optum Bank, had nearly 26 million consumer accounts and more than $27 billion under management at the end of 2025; UnitedHealth says it charges fees and earns investment and interest income, and Optum Bank held $13.9 billion of HSA deposits.",
-    "tier": "less"
+    "tier": "skip"
    },
    {
     "part": "deep",
     "h": "Deep dive: why the job needs it",
-    "p": "The Optum posting (#47) named Optum Financial's payment products, but it has closed, so this is Less important. It still helps in any healthcare interview, and with your own job offers: an employer HSA deposit is part of pay, as Negotiating and comparing offers explains in its topic Comparing offers on one page.",
-    "tier": "less"
+    "p": "The Optum posting (#47) named Optum Financial's payment products, but it has closed, so you can skip this. It still helps in any healthcare interview, and with your own job offers: an employer HSA deposit is part of pay, as Negotiating and comparing offers explains in its topic Comparing offers on one page.",
+    "tier": "skip"
    },
    {
     "part": "deep",
     "p": "For data or AI work at an HSA company, the data is accounts, contributions against limits, card swipes, reimbursement claims, and cash against invested balances. Someone who knows the limit rules can spot an over-contribution, and someone who knows the revenue mix knows why interest rates move the business.",
-    "tier": "less"
+    "tier": "skip"
    },
    {
     "part": "deep",
@@ -2892,13 +2892,13 @@ window.GUIDE = (window.GUIDE || []).concat([
      "Step 3: Subtract employer deposits, and add $1,000 if you are 55 or older by the end of the year.",
      "Step 4: Keep receipts: a tax-free withdrawal needs a qualified medical cost incurred after the HSA was opened."
     ],
-    "tier": "less"
+    "tier": "skip"
    },
    {
     "part": "deep",
     "h": "Deep dive: a worked example, one year of HSA deposits",
     "p": "In 2026 an employee, age 40, has self-only HDHP coverage all year. The employer deposits $1,000. The employee is in the 22% federal income tax bracket and puts in the rest of the limit through payroll.",
-    "tier": "less"
+    "tier": "skip"
    },
    {
     "part": "deep",
@@ -2936,7 +2936,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       ]
      ]
     },
-    "tier": "less"
+    "tier": "skip"
    },
    {
     "part": "deep",
@@ -2946,12 +2946,12 @@ window.GUIDE = (window.GUIDE || []).concat([
      "Payroll tax saved: 0.0765 × $3,400 = $260.10 (6.2% Social Security plus 1.45% Medicare).",
      "Total federal tax saved this year: $748.00 + $260.10 = $1,008.10."
     ],
-    "tier": "less"
+    "tier": "skip"
    },
    {
     "part": "deep",
     "p": "**Result:** The employee can add $3,400 and saves about $1,008 in federal taxes this year, before any state tax and before tax-free growth. At 55 or older, they could add $1,000 more.",
-    "tier": "less"
+    "tier": "skip"
    },
    {
     "part": "deep",
@@ -2962,7 +2962,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "Treating an FSA balance as if it moves with you.",
      "Reading an HSA company's revenue as mostly fees: the largest part is earnings on cash, which move with interest rates."
     ],
-    "tier": "less"
+    "tier": "skip"
    }
   ],
   "check": [
@@ -5521,8 +5521,8 @@ window.GUIDE = (window.GUIDE || []).concat([
    "audits"
   ],
   "imp": {
-   "solutions": "less",
-   "pm": "less"
+   "solutions": "skip",
+   "pm": "skip"
   },
   "order": 80.2,
   "from": "research/51-gaps-health-risk-2026-12-23.md#ghr-audit-data",
@@ -5533,7 +5533,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "h": "Short answer",
     "ask": "What is a trial balance, and what do you load and check when you set up an audit?",
     "p": "A trial balance lists every general ledger account with its balance on one date, and total debits equal total credits. Setting up an audit, I map each client account to the firm's standard group, check that the signed values sum to 0, and load the risk and control matrix: each risk, its control, owner, frequency and test. Then the engagement runs: scope, walk-throughs, testing over the period, and the report.",
-    "tier": "less"
+    "tier": "skip"
    },
    {
     "part": "points",
@@ -5545,13 +5545,13 @@ window.GUIDE = (window.GUIDE || []).concat([
      "**PBC list** (prepared by client): the auditor's request list of documents and system exports, each with an owner and a due date.",
      "**Engagements**: a SOC 2 runs scope, an optional readiness check, the observation period, requests, testing and the report, while a SOX audit runs planning and risk assessment, walk-throughs, interim testing, year-end testing and the report on deficiencies."
     ],
-    "tier": "less"
+    "tier": "skip"
    },
    {
     "part": "who",
     "h": "Who asks this",
-    "p": "Less important for Fieldguide, Implementation Analyst (#37): the posting named importing trial balances and control matrices, mapping fields and validating configurations, but it closed (HTTP 404 on 2026-12-23), so it cannot be More important. Less important for Alarm.com, Program Manager, Corporate IT (#69): the auditors' control matrix and request list decide which tickets, user lists and logs its projects must produce; no round is known to test them.",
-    "tier": "less"
+    "p": "Can skip for Fieldguide, Implementation Analyst (#37): the posting named importing trial balances and control matrices, mapping fields and validating configurations, but it closed (HTTP 404 on 2026-12-23), so it cannot be More important. Less important for Alarm.com, Program Manager, Corporate IT (#69): the auditors' control matrix and request list decide which tickets, user lists and logs its projects must produce; no round is known to test them.",
+    "tier": "skip"
    },
    {
     "part": "followups",
@@ -5563,58 +5563,58 @@ window.GUIDE = (window.GUIDE || []).concat([
      "**How do a SOC 2 Type II period and a SOX year differ?** A SOC 2 Type II covers a period the company and auditor choose, often 12 months; a SOX audit concludes on ICFR at fiscal year end, rolling interim tests forward.",
      "**Where do the auditor's populations come from?** From systems of record, such as the HR system for leavers and the deploy tool for changes, with a note on how each was pulled, because auditors check completeness."
     ],
-    "tier": "less"
+    "tier": "skip"
    },
    {
     "part": "trap",
     "h": "Trap",
     "trap": "Entering credits as positive numbers. The file then sums to twice the credits instead of 0.",
-    "tier": "less"
+    "tier": "skip"
    },
    {
     "part": "trap",
     "h": "Trap",
     "trap": "Mapping by account name alone. Deferred revenue is a liability, not revenue; use the account type, and ask when unsure.",
-    "tier": "less"
+    "tier": "skip"
    },
    {
     "part": "trap",
     "h": "Trap",
     "trap": "Treating the control matrix as a list of policies. Each row must name a control that someone or something performs, with evidence the auditor can test.",
-    "tier": "less"
+    "tier": "skip"
    },
    {
     "part": "trap",
     "h": "Trap",
     "trap": "Fixing the client's numbers yourself. Ask for a corrected export, so every number still traces back to the client's system.",
-    "tier": "less"
+    "tier": "skip"
    },
    {
     "part": "deep",
     "h": "Deep dive: what it is",
     "p": "A **general ledger** is the accounting system's full record of entries. A **trial balance** is a list taken from it on one date: every account with its number, name, type and balance. In double-entry bookkeeping each entry has equal debits and credits, so total debits equal total credits. Software that stores one signed value per account (debits positive, credits negative) checks this by adding all the values: the sum must be 0. Fieldguide's import, for example, needs Account Number, Account Name, Account Value and Account Type (Asset, Liability, Equity, Income or Expense), requires each account number to be unique, and shows Unbalanced when the values do not add up to 0, though it still lets you import.",
-    "tier": "less"
+    "tier": "skip"
    },
    {
     "part": "deep",
     "p": "**Chart of accounts mapping** links the client's accounts to the audit firm's own chart of accounts: standard groups such as Cash, Accounts receivable or Revenue that roll up into financial statement lines. In Fieldguide, its AI suggests a group from the firm's chart of accounts for each account; a person reviews the Mapped Group column, and Finalize Import stays disabled until every account has a group and that person clicks \"Yes, I've reviewed\".",
-    "tier": "less"
+    "tier": "skip"
    },
    {
     "part": "deep",
     "p": "A **risk and control matrix** (Fieldguide calls it a risk control matrix) is the table the audit runs on: what could go wrong, which control prevents or detects it, and how the auditor will test it. In Fieldguide each sheet has its own CSV import template; Section is required (as is Control Activity if the sheet has it), a blank Control Key gets a unique key assigned, and data imports only into a sheet with no existing rows.",
-    "tier": "less"
+    "tier": "skip"
    },
    {
     "part": "deep",
     "p": "A **PBC list** (prepared by client) is the request list: each item the auditor needs, such as a user listing, a change log or a bank statement, with an owner and a due date. Fieldguide can file client uploads in a dedicated Prepared by Client folder.",
-    "tier": "less"
+    "tier": "skip"
    },
    {
     "part": "deep",
     "h": "Deep dive: why the job needs it",
     "p": "Fieldguide sells an AI platform to audit and advisory firms for cybersecurity, privacy and financial audits. Its Implementation Analyst posting put data migration at the center: importing trial balances and control matrices, mapping fields and validating configurations. That posting closed by 2026-12-23, but its card names a related open role, Implementation Consultant, Audit, and the same data comes up in any audit software implementation. For Alarm.com's Corporate IT, the outside auditor's control matrix and request list decide which tickets, user lists and logs a project must be able to produce.",
-    "tier": "less"
+    "tier": "skip"
    },
    {
     "part": "deep",
@@ -5629,13 +5629,13 @@ window.GUIDE = (window.GUIDE || []).concat([
      "**SOX, interim testing**: test controls partway through the year, then gather evidence for the remaining months (the roll-forward).",
      "**SOX, year-end testing and reporting**: test the year-end close and the roll-forward, then rate the deficiencies and report them: material weaknesses to management and the audit committee, significant deficiencies to the audit committee, all deficiencies to management."
     ],
-    "tier": "less"
+    "tier": "skip"
    },
    {
     "part": "deep",
     "h": "Deep dive: a worked example, a five-account trial balance, mapped and checked",
     "p": "A client exports its trial balance as of December 31, 2026, with debits positive and credits negative. It has one account of each type.",
-    "tier": "less"
+    "tier": "skip"
    },
    {
     "part": "deep",
@@ -5685,7 +5685,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       ]
      ]
     },
-    "tier": "less"
+    "tier": "skip"
    },
    {
     "part": "deep",
@@ -5695,12 +5695,12 @@ window.GUIDE = (window.GUIDE || []).concat([
      "With revenue at -200,000 the sum is 0: debits of 120,000 + 145,000 = 265,000 equal credits of 15,000 + 50,000 + 200,000 = 265,000.",
      "Map each account to its line, then check the statements: net income is 200,000 - 145,000 = 55,000, and assets of 120,000 equal liabilities of 15,000 plus equity of 50,000 plus the year's income of 55,000."
     ],
-    "tier": "less"
+    "tier": "skip"
    },
    {
     "part": "deep",
     "p": "**Result:** The corrected file sums to 0, and the mapped balance sheet balances at 120,000. A sum of exactly twice one balance points to a flipped sign; ask the client for a corrected export rather than editing it yourself.",
-    "tier": "less"
+    "tier": "skip"
    },
    {
     "part": "deep",
@@ -5712,7 +5712,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "Starting Type II testing on months that left no evidence. The period can only start once the controls run and are recorded.",
      "Importing a control matrix into a sheet that already has rows. Fieldguide imports only into an empty sheet."
     ],
-    "tier": "less"
+    "tier": "skip"
    }
   ],
   "check": [

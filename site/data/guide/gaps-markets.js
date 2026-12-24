@@ -764,7 +764,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "h": "Deep dive: where this job sits",
-        "p": "The posting puts this seat in Revenue Operations, keeping the AI agents behind sales and cross-sell healthy: QA, agent health dashboards, and A/B tests of models, prompts or workflows with clean test and control environments. The agents work at quote and bind, where Growth Revenue (fees on first-term premium) starts, and at cross-sell to existing customers. For the methods, see \"Agents that act, and their limits\", \"Does the AI work? Test sets and graders\" and \"Statistics and experiments\".",
+        "p": "The posting puts this seat in Revenue Operations, keeping the AI agents behind sales and cross-sell healthy: QA, agent health dashboards, and A/B tests of models, prompts or workflows with clean test and control environments. The agents work at quote and bind, where Growth Revenue (fees on first-term premium) starts, and at cross-sell to existing customers. For the methods, see \"Agents that act, and their limits\", \"Does the AI work? Test sets and graders\" and \"A/B tests: design, pitfalls and the readout\".",
         "tier": "less",
         "part": "deep"
       }
@@ -1633,7 +1633,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "h": "Trap",
-        "trap": "Counting a ceiling or an option year as revenue. Only funded orders for active terms count; the subject \"Growth operations at a government contractor\" explains ceilings and orders.",
+        "trap": "Counting a ceiling or an option year as revenue. Only funded orders for active terms count; the subject \"Pipeline and award numbers at a government contractor\" explains ceilings and orders.",
         "tier": "more",
         "part": "trap"
       },
@@ -1951,7 +1951,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "h": "Deep dive: where this job sits",
-        "p": "The analyst works with the research and impact tracking leads and the growth and fundraising team, and defines usage and impact measures in Recidiviz's aggregated metrics framework and Looker (posting, 2026-10-26). Each measure rests on how a state records admissions, releases and discharges. Impact methods are in the subject \"Statistics and experiments\"; probation, parole and First Step Act credits are in the topic \"Public sector rules: checks, records, access and security\".",
+        "p": "The analyst works with the research and impact tracking leads and the growth and fundraising team, and defines usage and impact measures in Recidiviz's aggregated metrics framework and Looker (posting, 2026-10-26). Each measure rests on how a state records admissions, releases and discharges. Impact methods are in the subject \"A/B tests: design, pitfalls and the readout\"; probation, parole and First Step Act credits are in the topic \"Public sector rules: checks, records, access and security\".",
         "tier": "less",
         "part": "deep"
       }
@@ -4156,7 +4156,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "h": "Deep dive: where this job sits",
-        "p": "The Client Success Manager owns a book of strategic veterinary accounts with the Director of Strategic Accounts, measured on net revenue retention and renewals, churn risk, client outcomes and adoption, account plans, and forecast and CRM accuracy. A degree takes years, so business reviews must show progress in between: enrollments, active learners, externships done, completions and VTNE results. The review skills are in Technical account manager rounds: accounts, reviews and presentations.",
+        "p": "The Client Success Manager owns a book of strategic veterinary accounts with the Director of Strategic Accounts, measured on net revenue retention and renewals, churn risk, client outcomes and adoption, account plans, and forecast and CRM accuracy. A degree takes years, so business reviews must show progress in between: enrollments, active learners, externships done, completions and VTNE results. The review skills are in \"Keeping a customer: account interviews\".",
         "tier": "less",
         "part": "deep"
       }
@@ -4365,7 +4365,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "h": "Deep dive: where this job sits",
-        "p": "The CSM sits in Post-Sales and looks after the Metrics products for a set of brands: account reviews of adoption and value, training, early risks, product feedback, and upsell to Insights & Advisory services, all logged in Gainsight. The hiring steps include a skills assessment; an account review built from MIV data is a likely exercise. Onboarding and customer success and Technical account manager rounds: accounts, reviews and presentations cover the general method.",
+        "p": "The CSM sits in Post-Sales and looks after the Metrics products for a set of brands: account reviews of adoption and value, training, early risks, product feedback, and upsell to Insights & Advisory services, all logged in Gainsight. The hiring steps include a skills assessment; an account review built from MIV data is a likely exercise. Onboarding and customer success and \"Keeping a customer: account interviews\" cover the general method.",
         "tier": "less",
         "part": "deep"
       }

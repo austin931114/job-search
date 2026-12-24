@@ -2767,7 +2767,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep",
      "h": "Serving models on GPUs: TGI and vLLM",
      "tier": "more",
-     "p": "Hugging Face's text-generation-inference (TGI) docs say it is now in maintenance mode, taking only minor fixes, and point to engines such as vLLM, SGLang, llama.cpp and MLX; the notice has no date (read 2026-12-23). vLLM serves models with PagedAttention and continuous batching, which Machine learning basics explains. If a posting names TGI, as Twilio's does, know what it is, and design new services around a maintained engine."
+     "p": "Hugging Face's text-generation-inference (TGI) docs say it is now in maintenance mode, taking only minor fixes, and point to engines such as vLLM, SGLang, llama.cpp and MLX; the notice has no date (read 2026-12-23). vLLM serves models with PagedAttention and continuous batching, which \"How language models work\" explains. If a posting names TGI, as Twilio's does, know what it is, and design new services around a maintained engine."
     },
     {
      "part": "deep",
@@ -4973,7 +4973,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     },
     {
      "part": "who",
-     "p": "Who needs this. Solutions engineer: More important, Backblaze Solutions Engineer: the posting sells B2 as S3-compatible object storage and asks for experience with object storage or the S3 API. Data and AI: More important, FreeWheel Data Engineer 2: the posting lists choosing storage on premises (minIO) or in the cloud (AWS S3) by data sensitivity and access needs. Cloud support: Less important, Fits cloud support, but no open support posting names S3-compatible storage; Amazon S3 itself is in S3, Amplify and email from an app."
+     "p": "Who needs this. Solutions engineer: More important, Backblaze Solutions Engineer: the posting sells B2 as S3-compatible object storage and asks for experience with object storage or the S3 API. Data and AI: More important, FreeWheel Data Engineer 2: the posting lists choosing storage on premises (minIO) or in the cloud (AWS S3) by data sensitivity and access needs. Cloud support: Less important, Fits cloud support, but no open support posting names S3-compatible storage; Amazon S3 itself is in \"Hosting a web app on AWS\"."
     },
     {
      "part": "followups",
@@ -5021,7 +5021,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep",
      "h": "Deep dive: why the job needs it",
      "tier": "more",
-     "p": "The Backblaze Solutions Engineer posting sells B2 as S3-compatible object storage with predictable pricing, free egress and no lock-in, and asks for experience with object storage or the S3 API. Its card expects the principal solutions architect round to ask, by inference from the posting, what multipart uploads, presigned URLs, lifecycle rules and egress mean for a customer moving off AWS S3. The FreeWheel Data Engineer 2 posting lists choosing storage on premises (minIO, Teradata) or in the cloud (AWS S3, Redshift) by data sensitivity and access needs. Support roles meet Amazon S3 itself in S3, Amplify and email from an app; this section is the part outside AWS."
+     "p": "The Backblaze Solutions Engineer posting sells B2 as S3-compatible object storage with predictable pricing, free egress and no lock-in, and asks for experience with object storage or the S3 API. Its card expects the principal solutions architect round to ask, by inference from the posting, what multipart uploads, presigned URLs, lifecycle rules and egress mean for a customer moving off AWS S3. The FreeWheel Data Engineer 2 posting lists choosing storage on premises (minIO, Teradata) or in the cloud (AWS S3, Redshift) by data sensitivity and access needs. Support roles meet Amazon S3 itself in \"Hosting a web app on AWS\"; this section is the part outside AWS."
     },
     {
      "part": "deep",

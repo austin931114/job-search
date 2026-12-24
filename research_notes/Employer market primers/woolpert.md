@@ -55,7 +55,7 @@ Pages that failed: https://woolpert.com/?p=27443 (404), a guessed USGS GPSC page
 
 ## Could not confirm
 
-- UMC Architects (2026-04-21, on the card from a PR Newswire search summary): it is not on Woolpert's news pages 1 and 2 as read, and I could not search. The primer says "at least three acquisitions since May 2025" and names only the three I confirmed.
+- UMC Architects (2026-04-21): confirmed by Woolpert's own release, read on 2026-12-23: https://woolpert.com/news/woolpert-expands-u-k-architecture-capabilities-with-acquisition-of-umc-architects/. The first check missed it because pages 1 and 2 of the news list don't show it.
 - When Acuren's purchase of NV5 closed, and when TiC Solutions took that name. The TiC Solutions page calls itself the parent of Acuren and NV5; no dates.
 - That Quantum Spatial became NV5 Geospatial (in the brief): no page I could open says so. Left out.
 - Which firms hold the current USGS GPSC contracts, and whether Woolpert is one: not found. Left out.
@@ -75,5 +75,5 @@ Pages that failed: https://woolpert.com/?p=27443 (404), a guessed USGS GPSC page
 ## Differences from the card
 
 - The card's facts I checked match Woolpert's pages: 3,500+ staff, 75+ locations, ENR No. 36, the Bluesky, Dawood and B-Global Tech dates.
-- The card lists UMC Architects (2026-04-21); I could not confirm it on Woolpert's own news list (see above). This is not proof it is wrong.
+- The card lists UMC Architects (2026-04-21), and Woolpert's own release confirms it (see above).
 - The card does not mention the two federal contracts the primer uses (NOAA shoreline, 2025-06-19; USACE I-ATLAS, 2026-03-26), or that USGS reported a national lidar baseline as of 2026-09-30.

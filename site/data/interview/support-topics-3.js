@@ -402,7 +402,10 @@
       basis: "frame" },
 
     { id: "g-fail", group: "ready", imp: "more", title: "Why people weren't hired", terms: ["bar-raiser", "work-sample", "star-method"],
+      why: "More important: when candidates and interviewers explain a no, two reasons come back: a gap in the basics, and a weak round about the person. The question itself is a form of the weakness question, which candidates reported from Microsoft (2024) and NASA (2025). [[c_nx21 c_l4 c_csa21 r_qtsec r_qdev]]",
       what: "Companies rarely say why. These are the reasons that candidates and interviewers give themselves. Two things come back: a gap in the basics, and a weak round about the person.",
+      short: "Probably [one true gap], so let me say it before you have to: I've [what I've done with it], but I haven't [what's missing]. Since I applied, I've [one concrete thing], and in the first month I'd [one concrete thing]. I've closed a gap like this before: in [role] I started without [another skill], and after [time] I [what I could do]. Please weigh it against [my strongest point], because that takes longer to learn.",
+      points: ["I name one true gap myself, and what I've done with it so far.", "I say when it would show in this job.", "I say what I've done about it since I applied, and what I'd do in the first month.", "I give proof that I close gaps: a skill I started without before, and how long it took.", "I ask them to weigh it against my strongest point for this job."],
       table: { head: ["What happened", "What to take from it"],
         rows: [
           ["Last round, not hired: a few Linux commands and one protocol were missing, and the director pointed at the developer profile. [[c_nx21]]", "Simple questions can come late. Have your answer to \"why support?\" ready."],
@@ -441,6 +444,8 @@
     { id: "g-day", group: "ready", imp: "more", title: "What the day looks like",
       why: "More important since 2026-12-23. The typical day, shifts, onsite work and how you'd help the team are asked in 2024 to 2026 candidate reports and prep vendor guides for Atlassian, Zendesk, Bloomberg and an IT employer, and 12 of 32 saved postings name shifts, weekends, on-call or handoffs across time zones. [[r_qtsea r_qsre r_qit r_depth]]",
       what: "Knowing the job helps with \"why support?\" and with your own decision. At MongoDB, an engineer starts the day with two queues, their own and the support queue, and works on the cases by urgency and severity. [[j_mdbts]] Another post on MongoDB's blog puts most of the skill in reproducing the customer's problem. Redgate counted about 25 calls and 100 emails a month for each person, in 2017. [[j_redgate]] A former web developer at GitLab picked one part of the product to become the expert for. [[j_gldev]]",
+      short: "I'd expect most of it to be writing and testing, not talking. In the morning I'd take over what came in overnight and answer the people who are waiting, then try to rebuild one hard case on a test system, because I can't explain what I can't repeat. There'd be a call with a customer who's stuck, and in the afternoon I'd write up what I found and hand over what's still open.",
+      points: ["I expect most of it to be writing and testing, not talking.", "In the morning: what came in overnight, and the people who are waiting for an answer.", "One hard case: rebuild the problem on a test system, because I can't explain what I can't repeat.", "In between, a call with a customer who's stuck, and a question to an engineer.", "In the afternoon: write up what I found, and hand over what's still open."],
       breaks: [
         "You picture a help desk with a script to read from.",
         "You picture a developer job with a few tickets.",
@@ -467,7 +472,10 @@
       basis: "know" },
 
     { id: "g-ask", group: "ready", imp: "less", title: "Questions to ask them",
+      why: "Less important: our judgment, not a count. You pick three questions once and can reuse them. Don't skip them: someone in the room takes notes on this part too, and a 2024 report on a senior manager call at Apple names the team's challenges as a topic next to your motivations. [[r_qsre]]",
       what: "Someone in the room takes notes on this part as well. Good questions show that you've thought about the work. They also tell you whether you want it.",
+      short: "Yes, three: when the same bug brings in the tenth ticket, what happens? What do new people here find hardest in the first two months, and who do they ask? And for you personally, what was the last case you enjoyed, and why? Before we finish, is there a part of my answers that you'd like to hear more about?",
+      points: ["The work: what happens when the same bug brings in the tenth ticket?", "Learning: what do new people find hardest in the first two months, and who do they ask?", "The person: what was the last case you enjoyed, and why?", "Good work: do they count closed tickets, or whether the customer had to write again?", "The end: is there a part of my answers you'd like to hear more about?"],
       breaks: [
         "\"No, I think you've answered everything.\"",
         "A question that the job posting answers.",
@@ -483,6 +491,11 @@
       ],
       q: "Do you have any questions for us?",
       a: "Yes, three. The first is about the work: when the same bug brings in the tenth ticket, what happens? I'd like to know how support gets heard by the people who build the product. The second is about learning: what do new people here find hardest in the first two months, and who do they ask? And the third is for you personally: what was the last case you enjoyed, and why? If there's time for one more, I'd like to know how you measure good work. Some teams count closed tickets, others look at whether the customer had to write again, and I think that changes how people behave. And before we finish: is there a part of my answers that you'd like to hear more about?",
+      next: [
+        { q: "We only have time for one. Which one?", a: "\"When the same bug brings in the tenth ticket, what happens?\" The answer shows how support gets heard by the people who build the product." },
+        { q: "Why do you ask how we measure good work?", a: "\"Because it changes how people behave.\" Some teams count closed tickets, others look at whether the customer had to write again." },
+        { q: "Do you have questions about the hours or the pay?", a: "Ask about the hours here: \"Who's on call, how often, and what happens the day after a bad night?\" Keep pay and time off for the recruiter." }
+      ],
       deep: [
         "Should you ask how you did? Amazon's prep page for student jobs says that it can't give feedback on how the interview went. [[a_nofb]] Two people who were hired for AWS support asked for feedback anyway, in 2017 and 2019. The one in Japan heard later that it had counted in their favor. [[c_jp17 c_csa19]] The last question in the answer above is a safe way to do it.",
         "Write down the answers right after the call. You'll need them for the next round, and for your decision.",
