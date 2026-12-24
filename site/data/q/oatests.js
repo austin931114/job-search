@@ -89,7 +89,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "a": [
    0
   ],
-  "e": "Candid means open and honest, as in \"a candid answer\", so frank is the match. Fast method: put the word in a phrase you have heard, then swap each option in. A word you know should take about 5 seconds. If you don't know it, guess within about 15 seconds and move on: the CCAT takes no points for a wrong answer. For an engineer, vocabulary is a likelier limit than math, so drill verbal items first.",
+  "e": "Candid means open and honest, as in \"a candid answer\", so frank is the match. Fast method: put the word in a phrase you have heard, then swap each option in. A word you know should take about 5 seconds. If you don't know it, guess within about 15 seconds and move on: the CCAT takes no points for a wrong answer.",
   "w": [
    "",
    "Sweet comes from the sound of \"candy\". It is a sound-alike trap.",
@@ -389,7 +389,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "a": [
    0
   ],
-  "e": "Chain the two statements: every analyst is inside the SQL group, and the SQL group shares nobody with the old tool's users, so no analyst uses the old tool. Fast method: an \"all\" followed by a \"no\" gives a \"no\" for the first group. About 15 seconds, close to the 14 seconds an item that Wonderlic's 50 items in 12 minutes allow. Watch for options that only turn a statement around: \"all analysts know SQL\" does not mean that everyone who knows SQL is an analyst.",
+  "e": "Chain the two statements: every analyst is inside the SQL group, and the SQL group shares nobody with the old tool's users, so no analyst uses the old tool. Fast method: an \"all\" followed by a \"no\" gives a \"no\" for the first group. Watch for options that only turn a statement around: \"all analysts know SQL\" does not mean that everyone who knows SQL is an analyst.",
   "w": [
    "",
    "That breaks the second statement, since those analysts know SQL.",
@@ -439,7 +439,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "a": [
    1
   ],
-  "e": "The CCAT counts right answers and takes nothing for wrong ones, so a blank always loses to a guess. It is also built so that almost nobody finishes: fewer than 1% answer all 50, and the median is 24 right, so half of test takers get fewer. So keep moving at about 9 seconds an item here, take the ones you can see quickly, and leave no blank when time runs out. PI's cognitive test also counts only correct answers.",
+  "e": "The CCAT counts right answers and takes nothing for wrong ones, so a blank always loses to a guess. It is also built so that almost nobody finishes: fewer than 1% answer all 50, and the median is 24 right. So keep moving at about 9 seconds an item here, take the ones you can see quickly, and leave no blank when time runs out. PI's cognitive test also counts only correct answers.",
   "w": [
    "Blanks score nothing, and a wrong answer costs nothing. Guess on the other 11.",
    "",
@@ -489,7 +489,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "a": [
    3
   ],
-  "e": "Wonderlic advises a best guess and moving on, and advises against skipping an item to come back to it. Its scoring weighs each item's difficulty and the effect of guessing. It publishes no rule on random guessing, so steering clear of blind clicks at the end is this guide's inference, not a Wonderlic rule. Difficulty rises as the test goes on, so bank the early items fast: at about 14 seconds an item, rule out what you can, pick the likeliest answer, and go.",
+  "e": "Wonderlic advises a best guess and moving on, not skipping an item to come back to it. Its scoring weighs each item's difficulty and the effect of guessing, but it publishes no rule on random guessing. Difficulty rises as the test goes on, so bank the early items fast: at about 14 seconds an item, rule out what you can, pick the likeliest answer, and go.",
   "w": [
    "Wonderlic advises against skipping an item to come back to it.",
    "Two minutes is a sixth of the test. Early items are the easiest, so bank them fast.",
@@ -639,7 +639,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "a": [
    0
   ],
-  "e": "CodeSignal's Assessment Hub can share your best verified score with a new employer, so ask whether this test can take yours before you spend an attempt. Prep sites say that since July 2026 a score can be shared only into a test with the same AI setting, but CodeSignal's own page on it could not be read, so ask rather than assume. Attempts are scarce: 1, 2 or 3 per 180 days depending on the test, never more than 2 in 30 days. You can't undo Decline yourself, though the employer can reactivate a declined invitation.",
+  "e": "CodeSignal's Assessment Hub can share your best verified score with a new employer, so ask whether this test can take yours before you spend an attempt. Prep sites say that since July 2026 a score can be shared only into a test with the same AI setting, but we could not confirm it with CodeSignal, so ask. Attempts are scarce: 1, 2 or 3 per 180 days, depending on the test.",
   "w": [
    "",
    "You can't undo Decline in the Assessment Hub. Only the employer can reactivate a declined invitation.",
@@ -690,7 +690,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "a": [
    1
   ],
-  "e": "HackerRank scores SQL as full marks or zero by default, though an employer can award partial credit by hand. The output must match exactly: the same values, printed the same way, in the same columns in the same order, so 9 does not match 9.00. Row order counts when the task asks for one, as this one does, so West before East fails. Write the columns in the asked order, use ROUND or CAST so numbers print the expected way, and add ORDER BY whenever the task names an order. Before you submit, compare your first rows with the expected output one character at a time.",
+  "e": "HackerRank scores SQL as full marks or zero by default. The output must match exactly: the same values, printed the same way, in the same column order, so 9 does not match 9.00. Row order counts when the task asks for one, so West before East fails. Write the columns in the asked order, use ROUND or CAST, add ORDER BY, and compare your first rows with the expected output before you submit.",
   "w": [
    "SQL is full marks or zero by default. Close is not enough.",
    "",
@@ -741,7 +741,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "a": [
    3
   ],
-  "e": "HackerRank gives credit for each hidden test case passed, and its hidden cases target boundary values and error handling: empty input, ties, duplicates, nulls and inputs big enough to hit Python's 10-second limit. This code fails two of those. With no orders, `max` on an empty dictionary raises an error, and on a tie `max` keeps the first name it saw, not the first from A to Z. Submit the working version first so its passed cases count, then add `if not totals: return \"\"` and pick with `min(totals, key=lambda n: (-totals[n], n))`.",
+  "e": "HackerRank gives credit for each hidden test case passed, and hidden cases target empty input, ties, duplicates, nulls and very large inputs. This code fails two of those: `max` on an empty dictionary raises an error, and on a tie `max` keeps the first name it saw, not the first from A to Z. Submit the working version first, then add `if not totals: return \"\"` and pick with `min(totals, key=lambda n: (-totals[n], n))`.",
   "w": [
    "Speed is not what fails here: the code breaks on no orders and on ties. Each passed case counts on its own, so submit the working version first.",
    "The score comes from the hidden cases, which test empty input and ties. This code fails both.",
@@ -791,7 +791,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "a": [
    0
   ],
-  "e": "HackerRank scores code that was never run or submitted at time-out as nothing, while code you ran but did not submit is graded on its last run. Run or submit as soon as you have a plain version that works, then improve it, since each passed hidden case counts on its own. CoderPad works the other way: there, a timed-out question is submitted automatically and keeps its points. Learn the rule of the platform in front of you.",
+  "e": "HackerRank scores code that was never run or submitted at time-out as nothing, while code you ran but did not submit is graded on its last run. Run or submit as soon as you have a plain version that works, then improve it, since each passed hidden case counts on its own. CoderPad works the other way: a timed-out question is submitted automatically. Learn the rule of the platform in front of you.",
   "w": [
    "",
    "That is CoderPad's rule. On HackerRank, code never run or submitted scores nothing.",
@@ -1042,7 +1042,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "a": [
    2
   ],
-  "e": "Rank by impact and urgency, not by arrival time: every user of this customer's checkout is failing right now. Tell the customer you are on it and when they will hear from you next, and bring in the people who can fix it. The summary is due at 17:00 and the disk is at 70%, so both can wait. AWS says its work sample simulation runs 20 to 60 minutes and may include decisions based on its Leadership Principles, so read every message before you act.",
+  "e": "Rank by impact and urgency, not by arrival time: every user of this customer's checkout is failing right now. Tell the customer you are on it and when they will hear from you next, and bring in the people who can fix it. The other three can wait. Read every message before you act: AWS says its work sample simulation may include decisions based on its Leadership Principles.",
   "w": [
    "Arrival order is not priority. The summary is due at 17:00, and a customer is down now.",
    "At 70% the disk is worth watching, not urgent. The customer's outage is happening now.",
@@ -1093,7 +1093,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "a": [
    1
   ],
-  "e": "Three reports of the same error from one region in 15 minutes point to one shared cause, not three separate problems. Keep the customers informed with what you know and when they will hear next, and raise it to the team that can fix it, so nobody works it three times alone. Amazon's Leadership Principles, which its simulation may draw on, start with Customer Obsession, and the pattern only shows if you read every message before you act.",
+  "e": "Three reports of the same error from one region in 15 minutes point to one shared cause. Keep the customers informed with what you know and when they will hear next, and raise it to the team that can fix it, so nobody works it three times alone. Amazon's Leadership Principles, which its simulation may draw on, start with Customer Obsession. The pattern only shows if you read every message before you act.",
   "w": [
    "Working them one by one hides the pattern and delays the fix for all three.",
    "",
@@ -1193,7 +1193,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "a": [
    2
   ],
-  "e": "HireVue's 2025 statement says Rev.ai turns your speech into text, and a model scores that transcript on 5-level rating scales. Face, body, background and tone are left out, short or unclear answers go to a person, and you can opt out of AI scoring and be rated by people on the same scales. So tricks aimed at the AI's view of your face or voice are not worth your time, but ordinary presence still counts wherever a person watches.",
+  "e": "HireVue's 2025 statement says Rev.ai turns your speech into text, and a model scores that transcript on 5-level rating scales. Face, body, background and tone are left out, short or unclear answers go to a person, and you can ask to be rated by people instead. So tricks aimed at the AI's view of your face or voice are not worth your time, but ordinary presence still counts wherever a person watches.",
   "w": [
    "HireVue leaves face, body, background and tone out of the score.",
    "HireVue says its model reads the meaning of your answer, which makes keyword stuffing harder to game.",
@@ -1243,7 +1243,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "a": [
    1
   ],
-  "e": "HireVue's 2025 statement says answers without enough content are not AI scored at all; short or unclear ones go to a person instead. In a study by HireVue researchers, candidates used about 1 minute 45 seconds of a 3-minute limit, so aim for 90 seconds to 2 minutes: the situation, your task, what you did, and the result with a number. Use the preparation time, at least a minute if you can, to outline the answer, not to write a script.",
+  "e": "HireVue's 2025 statement says answers without enough content are not AI scored at all; short or unclear ones go to a person instead. In a study by HireVue researchers, candidates used about 1 minute 45 seconds of a 3-minute limit, so aim for 90 seconds to 2 minutes: the situation, your task, what you did, and the result with a number. Use the preparation time to outline the answer, not to write a script.",
   "w": [
    "Answers without enough content are not AI scored at all.",
    "",
@@ -1343,7 +1343,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "a": [
    1
   ],
-  "e": "In 2026 the AI rule is set per round, not per company: employers announce the rounds where AI is allowed, and a round nobody described as an AI round is not one. Appian, for one, says in a posting for 2027 graduates that it restricts AI in live interviews and assessments unless it says otherwise, and that it announces ahead the assessments that include AI by design. If you are unsure, ask the recruiter in writing before the round.",
+  "e": "In 2026 the AI rule is set per round, not per company: a round nobody described as an AI round is not one. Appian, for one, says in a posting for 2027 graduates that it restricts AI in live interviews and assessments unless it says otherwise, and that it announces ahead the assessments that include AI by design. If you are unsure, ask the recruiter in writing before the round.",
   "w": [
    "Rules change round by round inside one employer. Allowed in the take-home does not mean allowed live.",
    "",
@@ -1393,7 +1393,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "a": [
    3
   ],
-  "e": "Employers that allow AI ask for the same three things: name the tool, say what it did, and be ready to explain the result. Twilio says a short note that a section was drafted with an AI's help is enough, GitLab asks you to cite AI used in take-home research, and Datadog may disqualify for not disclosing. Five short parts cover it: the tools you used, what the AI did, what you did, how you checked it, and what you did not use AI for.",
+  "e": "Employers that allow AI ask for the same three things: name the tool, say what it did, and be ready to explain the result. Twilio says a short note is enough, GitLab asks you to cite AI used in take-home research, and Datadog may disqualify for not disclosing. Five short parts cover it: the tools, what the AI did, what you did, how you checked it, and what you did not use AI for.",
   "w": [
    "Allowed use still gets disclosed: Datadog may disqualify for not disclosing, and Twilio asks for a short note.",
    "Twilio says a short note is enough. What matters is what the AI did and how you checked it.",
@@ -1443,7 +1443,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "a": [
    1
   ],
-  "e": "HackerRank turns on paste and tab tracking and a code similarity check by default. Employers can also switch on, test by test, an AI plagiarism model for coding questions, which needs your consent; HackerRank claims 85% precision, meaning about 85 of every 100 answers it flags really were copied. Webcam images and screenshots come with Proctor Mode, which the employer adds. A HackerRank marketing article grants that its detector may flag a legitimate fast coder, so work in a way that looks normal: type your code in the editor, and stay in the test tab.",
+  "e": "HackerRank turns on paste and tab tracking and a code similarity check by default. Employers can also switch on, test by test, an AI plagiarism model for coding questions, which needs your consent. Webcam images and screenshots come with Proctor Mode, which the employer adds. A HackerRank article grants that its detector may flag a legitimate fast coder, so type your code in the editor, and stay in the test tab.",
   "w": [
    "Paste and tab tracking and the similarity check are on by default.",
    "",
@@ -1493,7 +1493,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "a": [
    3
   ],
-  "e": "Rules differ round by round, and employers split: Karat's survey of 400 engineering leaders found 62% of organizations prohibit AI in technical interviews, while in the US 38% allow it in live ones. One written question settles it and leaves a record: may I use AI tools, and if so only the platform's assistant or my own; are web search and documentation allowed; will the platform use a webcam, screen recording or a locked browser; and would you like a note on any AI use in the take-home?",
+  "e": "Rules differ round by round, and employers split: in Karat's survey of 400 engineering leaders, 62% of organizations prohibit AI in technical interviews, while in the US 38% allow it in live ones. One written question settles it and leaves a record: may I use AI tools, the platform's only or my own; are web search and documentation allowed; and will there be a webcam, screen recording or a locked browser?",
   "w": [
    "Asking is normal when rules differ by round, and it removes the risk.",
    "A call leaves no record you can point to if the rules are questioned later.",
@@ -1794,7 +1794,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "a": [
    3
   ],
-  "e": "First try to get back into the same test. CodeSignal says to refresh the page (once you leave it, the link can show an \"Assessment not Found\" error), HireVue resumes from the same link, and Criteria continues when you open ondemandassessment.com and enter your Event ID. Don't start a fresh attempt where attempts are limited: PI gives one by default, and a test started and not finished uses it, while CodeSignal allows only 1 to 3 per 180 days. Then write to the employer with screenshots, and for CodeSignal also to support@codesignal.com, since an attempt it rules a technical issue doesn't count against your limit. Next time, use wired Ethernet or strong Wi-Fi.",
+  "e": "First try to get back into the same test: on CodeSignal refresh the page, HireVue resumes from the same link, and Criteria continues at ondemandassessment.com with your Event ID. Don't start a fresh attempt where attempts are limited: PI gives one by default, and a test started and not finished uses it. Then write to the employer with screenshots, and for CodeSignal also to its support: an attempt it rules a technical issue doesn't count.",
   "w": [
    "Where attempts are limited, a new attempt can use one up. PI counts a test started and not finished as a used attempt.",
    "Several platforms, HackerRank and Codility among them, rule out phones. Get back into the test on the same computer.",
@@ -1844,7 +1844,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "a": [
    1
   ],
-  "e": "Vervoe says its AI grades only the content of an answer: for video and audio it reads the transcript, not your face, tone or accent. The employer sets the criteria, recruiters can override the AI's grade, and the employer makes the decision. Lumen, which uses Vervoe for some roles, says it scores against answers its own leaders and experts define, never on looks, accent or time used. So put your effort into clear, complete content: say the steps, the reasons and the result out loud.",
+  "e": "Vervoe says its AI grades only the content of an answer: for video and audio it reads the transcript, not your face, tone or accent. The employer sets the criteria and makes the decision, and recruiters can override the AI's grade. Lumen, which uses Vervoe for some roles, says it never scores on looks, accent or time used. So put your effort into clear, complete content: the steps, the reasons and the result.",
   "w": [
    "Vervoe's AI reads the transcript of a video answer, not your face, tone or accent.",
    "",
@@ -2044,7 +2044,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "a": [
    0
   ],
-  "e": "Twilio's policy asks you to disclose AI that \"significantly shaped\" any part of your application, such as code or writing samples, and says a simple note that a section was drafted with help from a named tool is enough. AI is fine for interview practice, grammar and your resume, but not for producing or feeding answers in live interviews, and an assigned assessment should be done on your own. Twilio bans AI avatars, deepfakes, outside agents and any masking of your identity, and warns that help it hasn't allowed can lead to disqualification.",
+  "e": "Twilio's policy asks you to disclose AI that \"significantly shaped\" any part of your application, such as code or writing samples, and says a simple note that a section was drafted with help from a named tool is enough. AI is fine for interview practice, grammar and your resume, but not for producing or feeding answers in live interviews, and an assigned assessment should be done on your own.",
   "w": [
    "",
    "Twilio asks you to disclose AI that significantly shaped any part of your application, code included.",

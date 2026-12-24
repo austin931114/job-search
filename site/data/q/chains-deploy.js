@@ -254,7 +254,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "A CodeDeploy in-place deployment fails in the Install event: \"The deployment failed because a specified file already exists at this location: /var/www/html/index.html\". Someone put that file there by hand. What is a correct fix?",
     "o": [
-      "Deploy again with overwrite on, or delete the file in a BeforeInstall script.",
+      "Deploy again with the overwrite option, or delete the file in a BeforeInstall script.",
       "Restart the CodeDeploy agent on the instance, and deploy the same revision again.",
       "Give the instance profile s3:PutObject.",
       "Move the delete step to an ApplicationStop script in the new revision, then redeploy."
@@ -356,7 +356,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "An EKS cluster's authentication mode is API. An admin added a new team role to the aws-auth ConfigMap, but the team's kubectl calls get Unauthorized. What fixes it?",
     "o": [
-      "Create an access entry for the role, with an access policy or groups.",
+      "Give the role an access entry, with an access policy or Kubernetes groups.",
       "Restart the API server so that it reads the new aws-auth entry.",
       "Map the role to system:masters in aws-auth instead of to a custom group.",
       "Switch the authentication mode back to CONFIG_MAP so that aws-auth counts."
@@ -492,7 +492,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "Inside a container, ps shows the app as process 1. On the host, ps shows the same app as process 48211. Which kernel feature explains this?",
     "o": [
-      "The PID namespace gives the container its own process numbers.",
+      "PID namespaces, which give each container its own process numbers.",
       "Cgroups, which give each container its own process table.",
       "The image's layered file system.",
       "A separate kernel inside the container, with its own process list."

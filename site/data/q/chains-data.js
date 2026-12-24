@@ -112,10 +112,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       'The Glue crawler has not run on returns yet, so Athena can\'t read the table'
     ],
     a: [0],
-    e: 'Lake Formation starts with a Super grant to IAMAllowedPrincipals on existing tables, which keeps the old IAM-only behavior. Once an admin revokes it, the table needs Lake Formation grants: SELECT to read and DESCRIBE to see it. Check the data permissions on both tables in the Lake Formation console, and the user\'s lakeformation:GetDataAccess permission.',
+    e: 'Lake Formation starts with a Super grant to IAMAllowedPrincipals on existing tables, which keeps the old IAM-only behavior. The table sales still has that grant. Once an admin revokes it, as on returns, the table needs Lake Formation grants: SELECT to read and DESCRIBE to see it. Check the data permissions on both tables in the Lake Formation console, and the user\'s lakeformation:GetDataAccess permission.',
     w: [
       '',
-      'Both tables are in the same bucket, and for a registered location Lake Formation hands out the S3 access itself. Check the Lake Formation grants first.',
+      'The change we know of is Lake Formation, not the bucket policy. For a registered location Lake Formation also hands out the S3 access itself, so check its grants first.',
       'Workgroups set query limits and result locations. They do not grant access table by table.',
       'A table without a crawl would be missing or have no partitions. It would not fail with an access error.'
     ],

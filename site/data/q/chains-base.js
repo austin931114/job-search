@@ -300,7 +300,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "imp": {"support": "more"},
     "q": "Office DNS servers forward internal.example.com to an inbound Route 53 Resolver endpoint. Most lookups work, but names with large answers fail, and the office log shows the retry over TCP timing out. The endpoint's security group allows UDP 53 from the office. What is the fix?",
     "o": [
-      "Also allow TCP port 53 from the office in its security group",
+      "Also allow TCP port 53 from the office in the security group",
       "Raise the endpoint's limit on queries per second from the office",
       "Add an outbound Resolver endpoint",
       "Lower the TTL of the records"

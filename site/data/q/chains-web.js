@@ -269,7 +269,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "imp": {"support": "more"},
     "q": "An EC2 instance has a role that allows s3:PutObject. The Python app on it gets AccessDenied, and the error names arn:aws:iam::111122223333:user/old-deploy as the caller. What is the likely cause?",
     "o": [
-      "Old keys in environment variables, which boto3 finds before the role",
+      "boto3 finds old keys in environment variables before the instance role",
       "The instance role takes up to a day to start working",
       "The instance role's trust policy must name s3.amazonaws.com as the service",
       "The bucket is in another Region than the instance"
@@ -317,7 +317,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "imp": {"support": "more"},
     "q": "A Lambda function in us-west-2 reads the DynamoDB table Orders. The developer sees the table in the console in us-east-1. The call fails with ResourceNotFoundException. What is the most likely cause?",
     "o": [
-      "The client calls the function's Region, which has no Orders table",
+      "The SDK calls the function's own Region, which has no Orders table",
       "The function's role lacks dynamodb:GetItem on the table",
       "The table uses on-demand capacity",
       "The request uses a partition key value that no item in the table has"

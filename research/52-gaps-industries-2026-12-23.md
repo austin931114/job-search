@@ -234,7 +234,7 @@ These files belong to other sessions, so nothing in them was changed.
 
 The page tests ran in a headless Chromium browser with a scratch answer log.
 
-- `node check-data.js`: no problems. `node tests/serve-test.js`: 58 passed. `node tests/plan-test.js`: 46 passed. `node tests/learn-test.js`: 7 passed.
+- `node check-data.js`: no problems. `node tests/serve-test.js`: 58 passed. `node tests/plan-test.js`: 46 passed. `node tests/learn-test.js`: 14 passed.
 - The 13 new subject pages and the 2 changed ones, on the real site: no console errors, and all 186 links on them open. "Only More important" hides the rest on every page.
 - The same 15 pages at both iPad sizes, in Quick review and in Deep dive (60 views): no errors, no sideways scrolling, and every section follows the chosen mode. This ran on a copy with the same content.
 - The 33 changed study sheets, on the real site: no console errors, and all 91 links that name a new subject open. On the copy, all 1,646 links of those sheets were opened. Two timed out while the computer was busy, and both opened at once on the real site.

@@ -10,7 +10,10 @@
   ];
   G.topics = [
     { id: "inc-lead", group: "lead", imp: "more", title: "Lead an incident: the first 15 minutes", terms: ["incident-lead", "mitigation", "blast-radius", "health-dashboard"],
+      why: "More important: a Bloomberg reliability interview in 2025 went from a site that's down after a deploy to whom you tell and whom you bring in. [[r_qsre]] An undated question list for AWS cloud support asks how you respond when production is down, and the Support Engineer II posting has the engineer lead critical incidents.",
       what: "In an incident, the first job is to stop the harm, and finding the cause comes second. One person leads: they decide, hand out tasks and keep everyone informed.",
+      short: "I'd say who I am and that I lead the technical part, and ask for one person who speaks for the business. Then three questions: what can't customers do, since when, and what changed just before? If something changed, I'd ask for a rollback now, while we keep looking. I'd give each check to one person with a time to report back, and update the customer at a fixed time, even without news.",
+      points: ["Take the lead out loud, and ask one person to speak for the business.", "Ask three things: what can't customers do, since when, and what changed.", "If something changed, ask for a rollback now, while you keep looking.", "Give each person one thing to check and a time to report back.", "Update the customer at a fixed time, even without news."],
       table: { head: ["Step", "What happens"],
         rows: [
           ["1", "**Size it.** Who can't do what, since when, and how many?"],
@@ -53,7 +56,10 @@
           a: "Each one gets its own lead. Hand one over out loud, so that nobody wonders who's in charge. Google's SRE book gives the example of saying that the other person is now the incident commander, and waiting for them to agree. [[sre_mi]] Then keep both customers on the same update times. A ServiceNow account role asked this in 2025. [[r_qtam]]" }
       ] },
     { id: "inc-sev", group: "lead", imp: "more", title: "How bad is it? Set the severity", terms: ["case-severity", "sev-business-critical-down", "sev-production-down", "first-response-target"],
+      why: "More important: prep vendors list such questions for Microsoft support (which of several problems first) and IT support (a locked-out clinician against possible data loss, in 5 of one vendor's 134 interviews). Undated ServiceNow reports describe priority 1 and 2 cases. [[r_qtsea]] Of 32 saved support and infrastructure postings, 14 ask you to set priorities or decide what to escalate.",
       what: "Severity says how much the customer's business is hurt, not how hard the problem is. It decides how fast people respond, so get it right in the first minutes. The table shows AWS's times for a first answer as of December 2026, not times for a fix. [[sup_case]]",
+      short: "The payments come first, because I go by the damage and not by the volume. A failed payment costs money right now and may get worse, while people can still work with a slow report. I'd ask the payments customer since when and how many fail, and write to the angry one right away with a time that I keep. If I can't do both well, I'd ask a colleague to take one.",
+      points: ["Payments first: go by the damage, not by the volume.", "Say why: a failed payment costs money now, and it may get worse.", "Ask two quick questions: since when, and how many fail?", "Give the angry customer a time right away, and keep it.", "If you can't do both well, ask a colleague to take one."],
       table: { head: ["Severity", "What it means", "First answer within"],
         rows: [
           [
@@ -82,7 +88,10 @@
           a: "The one with more harm now, which is usually the priority 1: people can't work, or money is lost. The priority 2 still gets a short reply with a time for the next update, and a workaround if you have one. Check the levels again if the facts change. Undated ServiceNow support reports describe questions built on priority 1 and priority 2 cases. [[r_qtsea]]" }
       ] },
     { id: "inc-update", group: "lead", imp: "more", title: "Updates that keep people calm", terms: ["incident-lead", "mitigation", "workaround"],
+      why: "More important: a prep list for Google technical account managers (2026) asks how you keep communication smooth between engineers and the client during a failure. A Bloomberg reliability interview in 2025 asked how you inform stakeholders. [[r_qtam r_qsre]] Of 13 detailed US postings for AWS support engineers, 10 ask for writing, updates for customers included.",
       what: "A good update says what we know, what we're doing and when you'll hear from us again. During an incident, a short update on time is worth more than a perfect one that's late. In a big incident this is somebody's whole job. In Unified Operations, an Incident Management Engineer handles the messages to everyone involved. [[uo_team]]",
+      short: "I'd say I don't know yet and won't guess. Then I'd give what I do know, for example that a third of checkouts have failed since 10:05 and the team has just rolled back the last release. I'd promise the time of my next update, not of the fix. Directors have to decide things, so I'd add what they can do now, such as a note on the website or a phone line for orders.",
+      points: ["Say plainly that you don't know yet, and that you won't guess.", "Give the facts: how many customers, since when, and what was just done.", "Promise the time of the next update, not the fix.", "Say what they can do now, such as a note on the website or a phone line.", "A friendly guess costs trust: if it's wrong, they won't believe your next update."],
       ex: { label: "An update you can copy",
         code: "10:40  Checkout fails for about 3 in 10 customers since 10:05.\n       Your team rolled back the 10:00 release, and errors are going down.\n       We don't know the cause yet.\n       Next update at 11:00, or sooner if something changes." },
       breaks: [
@@ -106,7 +115,10 @@
           a: "Correct it at once, in plain words: \"At 10:40 I said the database was the cause. That was wrong. It's the network.\" People forgive a correction. They don't forgive finding out by themselves." }
       ] },
     { id: "inc-escalate", group: "lead", imp: "more", title: "Escalate early, and hand over well", terms: ["swarming", "follow-the-sun", "on-call", "repro-steps"],
+      why: "More important: three questions in this site's question bank are about bringing in other teams. Zendesk (2025) asked how you get it fixed while you keep internal teams and the customer informed, a prep guide for Cloudflare support (2026) asks when to escalate a very technical case, and Microsoft asked about solving a critical issue with other teams. [[r_qtsea r_qtam]]",
       what: "To escalate means to bring in someone with more knowledge or more authority, before you've been stuck for long. A good handover lets the next person start at once, without asking the customer the same questions again. [[wa_escal]]",
+      short: "An hour is already long if customers are hurt, so I'd bring in the person who knows that service best. First I'd write six short lines: the effect, what changed, what I tried, what I ruled out, the evidence and what I need. I'd stay on the case, own the customer until someone clearly takes over, and tell them a specialist joined. If nobody is hurt, I'd set a fixed time, and then ask.",
+      points: ["If customers are hurt, get help now, because an hour is already long.", "Write six short lines: effect, what changed, tried, ruled out, evidence, what you need.", "Call the person who knows that service best, and stay on the case.", "Own the customer until someone clearly takes over, and say that a specialist joined.", "If nobody is hurt, set a fixed time, such as 30 minutes, and then ask."],
       ex: { label: "A handover in six lines",
         code: "Effect:     uploads fail for all users in Europe, since 09:12 UTC\nChanged:    new storage policy at 09:05\nTried:      rolled back the app (no change), tested from another Region (works)\nRuled out:  DNS, certificate, app code\nEvidence:   3 request IDs, screenshot of the error graph\nNeed:       someone who can read the storage policy, now" },
       breaks: [
