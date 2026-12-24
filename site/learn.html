@@ -102,10 +102,12 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
 /* How to answer: the steps, sentences to say, a tip */
 .method > h2 { font-size: 1rem; margin: 1.25rem 0 0.35rem; }
 .method > ol, .method > ul { margin: 0; padding-left: 1.4rem; }
-.method > ol > li, .method > ul > li { max-width: none; margin: 0.55rem 0; line-height: 1.5; }
+.method > ol > li, .method > ul > li { max-width: none; margin: 0.4rem 0; font-size: 0.97rem; line-height: 1.45; }
+.method > ol > li:first-child { margin-top: 0; }
 .method > ol > li::marker { font-weight: 600; color: var(--accent); }
 .method > ol b { display: block; }
-.method .callout { margin: 1.25rem 0; }
+.method .callout { margin: 1rem 0; }
+#learn > .intro { font-size: 1.02rem; line-height: 1.5; margin-top: 0.35rem; }
 
 /* A new question comes in with a short fade. */
 @media (prefers-reduced-motion: no-preference) { #learn.in > * { animation: come 0.14s ease-out; } @keyframes come { from { opacity: 0; } } }
@@ -265,7 +267,7 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
   function how(r, h) {
     var i = Math.max(open(r), 0), t = h.table;
     function li(l) { return l.map(function (x) { return '<li>' + (x.t ? '<b>' + x.t + '</b>' + x.d : x) + '</li>'; }).join(''); }
-    return topline(r) + '<h1 tabindex="-1">How to answer</h1>' + (h.intro ? '<p class="lead">' + h.intro + '</p>' : '') +
+    return topline(r) + '<h1 tabindex="-1">How to answer</h1>' + (h.intro ? '<p class="lead intro">' + h.intro + '</p>' : '') +
       '<article class="q method"><ol>' + li(h.steps) + '</ol>' + (h.phrases.length ? '<h2>Say it like this</h2><ul>' + li(h.phrases) + '</ul>' : '') + (h.tip ? '<div class="callout tip"><span class="label">Tip</span><p>' + h.tip + '</p></div>' : '') +
       // On a phone each row stands under its column's name (stack, in style.css).
       (t ? fold(t.title, '', '<div class="tw"><table class="stack"><thead><tr>' + t.head.map(function (x) { return '<th>' + x + '</th>'; }).join('') + '</tr></thead><tbody>' + t.rows.map(function (y) { return '<tr>' + y.map(function (x, j) { return '<td data-l="' + esc(bare(t.head[j])) + '">' + x + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>' + (t.note ? '<p class="muted small">' + t.note + '</p>' : '')) : '') + (h.sources ? fold('Sources', '', h.sources) : '') +
