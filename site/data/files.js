@@ -488,7 +488,32 @@ window.DATA_FILES = {
     "data/search.js"
   ],
   "concepts": [
-    "data/concepts.js"
+    "data/concepts.js",
+    "data/concepts/net.js",
+    "data/concepts/linux.js",
+    "data/concepts/web.js",
+    "data/concepts/aws.js",
+    "data/concepts/ship.js",
+    "data/concepts/db.js",
+    "data/concepts/data-1.js",
+    "data/concepts/data-2.js",
+    "data/concepts/ai.js",
+    "data/concepts/code.js",
+    "data/concepts/design.js",
+    "data/concepts/trouble.js",
+    "data/concepts/pm.js",
+    "data/concepts/customer.js",
+    "data/concepts/dc.js",
+    "data/concepts/buying.js",
+    "data/concepts/biz-1.js",
+    "data/concepts/biz-2.js",
+    "data/concepts/industry-1.js",
+    "data/concepts/industry-2.js",
+    "data/concepts/talk-1.js",
+    "data/concepts/talk-2.js",
+    "data/concepts/hire.js",
+    "data/concepts/screens.js",
+    "data/concepts/market.js"
   ],
   "charts": [
     "data/charts/index.js",

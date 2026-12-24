@@ -30,5 +30,5 @@
       (g.blocks || []).map(block).join('') + '</div>' + (g.check && g.check.length ? '<div class="card recall"><h3>Check yourself</h3><p class="muted small">Answer out loud first, then open the answer.</p>' +
         g.check.map(function (c) { return '<details><summary>' + P.fmt(c.q) + '</summary><p class="ans">' + P.fmt(c.a) + '</p></details>'; }).join('') + '</div>' : '');
   }
-  window.Sections = { byPart: byPart, body: body };
+  window.Sections = { block: block, byPart: byPart, body: body };
 })();

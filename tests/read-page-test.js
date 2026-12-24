@@ -1,5 +1,6 @@
-// Tests what a finger does on the cheat sheet (site/read.html) in Safari's engine, at the size of a phone and of an iPad: open and close,
-// the three lengths, a concept in full and Back, the tab Customize, what the page remembers, and print. Run from the repository root:
+// Tests what a finger does on the cheat sheet (site/read.html) in Safari's engine, at the size of a phone, an iPad and a computer: open and
+// close, the three lengths, the filters, a concept and a topic in full and Back, the tab Customize, what the page remembers, and print. Run
+// from the repository root:
 //   node tests/read-page-test.js            add a folder to save pictures there: node tests/read-page-test.js /some/folder
 // It needs Playwright with WebKit, which career-ops brings along. Without them it says so and passes. Each device gets its own server on a
 // free port, with an answer log in a new temporary folder, because a server hands what one device saved to every other one.
@@ -10,9 +11,9 @@ let playwright = null;
 [path.join(ROOT, 'career-ops', 'node_modules', 'playwright'), 'playwright', process.env.PLAYWRIGHT || ''].some((p) => { try { playwright = p && require(p); } catch (e) { playwright = null; } return playwright; });
 if (!playwright || !fs.existsSync(playwright.webkit.executablePath())) { console.log('skipped: Playwright with WebKit is not on this computer\n\n0 passed, 0 failed'); process.exit(0); }
 let pass = 0, fail = 0;
-// The phone and the iPad run side by side. Their lines are printed one device after the other.
+// The devices run side by side. Their lines are printed one device after the other.
 function checker(out) { return (name, ok, detail) => { if (ok) pass++; else fail++; out.push((ok ? 'ok    ' : 'FAIL  ') + name + (ok || detail == null ? '' : ' (' + detail + ')')); }; }
-const PLAN = 'job=aws-support&kind=tech&time=1d', OTHER = 'job=devops&kind=tech&time=1d', DEVICES = { phone: { width: 390, height: 844 }, ipad: { width: 820, height: 1180 } };
+const PLAN = 'job=aws-support&kind=tech&time=1d', OTHER = 'job=devops&kind=tech&time=1d', DEVICES = { phone: { width: 390, height: 844 }, ipad: { width: 820, height: 1180 }, computer: { width: 1440, height: 900 } };
 const freePort = () => new Promise((ok) => { const s = net.createServer().listen(0, () => { const p = s.address().port; s.close(() => ok(p)); }); });
 async function serve() {
   const port = await freePort(), dir = fs.mkdtempSync(path.join(os.tmpdir(), 'read-page-test-')), base = 'http://localhost:' + port;
@@ -24,29 +25,50 @@ async function serve() {
 async function run(browser, base, name, size, check) {
   const c = await browser.newContext({ viewport: size, deviceScaleFactor: 2, hasTouch: true, isMobile: name === 'phone' }), p = await c.newPage(), errors = [];
   p.setDefaultTimeout(Number(process.env.WAIT) || 10000);
-  p.on('pageerror', (e) => errors.push(e.message)); p.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+  // WebKit reports the texts that were still on their way when the test left a page. That is no fault of the page.
+  const wrong = (s) => { if (!/\/site\/files\?.*due to access control checks/s.test(s)) errors.push(s); };
+  p.on('pageerror', (e) => wrong(e.message)); p.on('console', (m) => { if (m.type() === 'error') wrong(m.text()); });
   const say = (s) => name + ': ' + s, shot = async (x, o) => { if (SHOTS) await p.screenshot(Object.assign({ path: path.join(SHOTS, name + '-' + x + '.png') }, o)); };
   const open = async (q, wait) => { await p.goto(base + '/site/read.html' + (q ? '?' + q : '')); await p.waitForSelector(wait || '.area'); await p.waitForTimeout(80); };
-  const ids = () => p.$$eval('[data-list] .c', (l) => l.map((x) => x.id)), y = () => p.evaluate(() => Math.round(window.pageYOffset));
-  const visible = (s) => p.$eval(s, (e) => !!(e.offsetWidth || e.offsetHeight)), wide = () => p.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  const ids = () => p.$$eval('[data-list] .c', (l) => l.map((x) => x.id.slice(2))), y = () => p.evaluate(() => Math.round(window.pageYOffset)), sum = () => p.textContent('[data-sum]');
+  const visible = (s) => p.$$eval(s, (l) => l.some((e) => !!(e.offsetWidth || e.offsetHeight))), wide = () => p.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  const near = async (before) => Math.abs(await y() - before) <= 2, pick = async (sel, v) => { await p.selectOption(sel, v); await p.waitForTimeout(150); };
+  // What the page draws after a change of the filters: wait until no area says "Loading".
+  const settled = () => p.waitForFunction(() => { const s = document.querySelector('[data-sum]'); return s && s.textContent && !/Loading/.test(document.querySelector('[data-list]').textContent); });
+  const filter = async (k, v) => { if (!(await visible('[data-f="' + k + '"]'))) await p.tap('[data-filters]'); await p.selectOption('[data-f="' + k + '"]', v); await p.waitForTimeout(50); await settled(); };
+  const type = async (s) => { await p.fill('[data-q]', s); await p.waitForTimeout(260); await settled(); };
+  // The choices that are too long for their list, also those that are not chosen now.
+  const cut = () => p.$$eval('select', (l) => { const c = document.createElement('canvas').getContext('2d'); return [...new Set(l.filter((s) => s.offsetWidth).flatMap((s) => { const f = getComputedStyle(s); c.font = f.fontWeight + ' ' + f.fontSize + ' ' + f.fontFamily; return Array.from(s.options).map((o) => o.text).filter((x) => c.measureText(x).width > s.clientWidth - parseFloat(f.paddingLeft) - parseFloat(f.paddingRight) + 1); }))]; });
+  const low = () => p.$$eval('main button, main select, main input:not([type="checkbox"]), main .pq, main [data-t]', (l) => l.filter((b) => b.offsetHeight && b.offsetHeight < 44).map((b) => (b.textContent || b.type).slice(0, 30) + ' ' + b.offsetHeight));
 
   await open('', '.nextup');
   check(say('without a plan, the page asks for one'), /Choose an interview/.test(await p.textContent('main')));
+
+  // 15 min: one line for each concept.
   await open(PLAN);
   check(say('the 15 min version comes first'), await p.getAttribute('[data-v="15"]', 'aria-pressed') === 'true');
-  const short = await ids(), print = () => p.$$eval('[data-print]', (l) => l.some((e) => e.offsetHeight > 0));
-  check(say('an area is closed at first, with its count'), !(await visible('#in-net')) && await p.textContent('[data-area="net"] span') === short.length + ' concepts', await p.textContent('[data-area="net"]'));
-  await p.tap('[data-area="net"]');
-  check(say('... and a tap opens it'), await visible('#in-net') && await p.getAttribute('[data-area="net"]', 'aria-expanded') === 'true');
+  const print = () => visible('[data-print]');
+  check(say('an area is closed at first, with its count'), !(await visible('#in-net')) && /^\d+ concepts$/.test(await p.textContent('[data-area="net"] span')), await p.textContent('[data-area="net"]'));
+  await p.tap('[data-area="net"]'); await p.waitForSelector('#in-net .c');
+  check(say('... and a tap opens it'), await visible('#in-net') && await p.getAttribute('[data-area="net"]', 'aria-expanded') === 'true' && await p.$$eval('#in-net .c', (l) => l.length) === parseInt(await p.textContent('[data-area="net"] span'), 10));
+  check(say('... each concept is a name and one short line, without a tag and without a link to questions'), await p.$$eval('#in-net .c', (l) => l.every((e) => e.querySelectorAll('.pt').length === 1 && !e.querySelector('.lv, .k'))) && !(await visible('.pq')) && !(await visible('.topic')));
+  if (name !== 'phone') check(say('... in columns, because there is room'), await p.$$eval('#in-net .c', (l) => new Set(l.map((e) => Math.round(e.getBoundingClientRect().left))).size) >= 2);
   await shot('15');
   check(say('15 min can be printed'), await print());
   await p.tap('[data-area="net"]');
   check(say('a second tap closes the area'), !(await visible('#in-net')));
-  await p.tap('[data-area="net"]');
-  await p.tap('[data-v="60"]'); await p.waitForSelector('.k');
-  check(say('60 min can be printed'), await print());
+  await p.tap('[data-all]'); await p.waitForFunction(() => Array.from(document.querySelectorAll('.area .in')).every((e) => e.querySelector('.c, tr')));
+  check(say('"Open all" opens every area'), await p.$$eval('.area', (l) => l.length > 5 && l.every((e) => e.classList.contains('open'))));
+  check(say('... and nothing is wider than the screen'), await wide() <= 0, await wide());
+  const short = await ids();
+
+  // 60 min: topics with their concepts, in four parts.
+  await p.tap('[data-v="60"]'); await p.waitForSelector('#in-net .k'); await settled();
   const long = await ids();
-  check(say('60 min has every concept of 15 min, and more'), short.length > 10 && short.every((x) => long.includes(x)) && long.length > short.length, short.length + ' ' + long.length);
+  check(say('60 min has every concept of 15 min, and more'), short.length > 50 && short.every((x) => long.includes(x)) && long.length > short.length, short.length + ' ' + long.length + ' ' + short.filter((x) => !long.includes(x)).join(' '));
+  check(say('... under its topics, each with one link to its questions'), await p.$$eval('#in-net .topic', (l) => l.length > 5 && l.every((e) => e.querySelectorAll('.pq').length === 1)));
+  check(say('... with tags and tables, and it can be printed'), await visible('#in-net .lv') && await visible('#in-net .facts') && await visible('#in-net .pairs') && await print());
+  check(say('... and nothing is wider than the screen'), await wide() <= 0, await wide());
   await shot('60');
 
   // A concept in full, and Back.
@@ -54,16 +76,15 @@ async function run(browser, base, name, size, check) {
   const before = await y();
   await p.tap('#c-tcp .cn'); await p.waitForSelector('[data-one] .txt');
   check(say('a tap on a concept shows it in full'), await p.textContent('[data-one] h1') === 'TCP Transmission Control Protocol' && !(await visible('[data-list]')) && await y() === 0 && /c=tcp/.test(p.url()));
-  check(say('... with its chart, its faults and its commands'), await p.$eval('[data-one]', (e) => !!e.querySelector('.chart svg') && /How it breaks/.test(e.textContent) && /How to check it/.test(e.textContent)));
+  check(say('... with its chart, its faults, its commands and its sources, and nothing to open'), await p.$eval('[data-one]', (e) => !!e.querySelector('.chart svg') && /How it breaks/.test(e.textContent) && /How to check it/.test(e.textContent) && !!e.querySelector('.srclist') && !e.querySelector('details, [aria-expanded]')));
   check(say('... and nothing wider than the screen'), await wide() <= 0, await wide());
   check(say('... and no title that ends twice, as in "fail?."'), !/[?!]\.(\s|$)/.test(await p.textContent('[data-one]')), (/.{30}[?!]\.(\s|$)/.exec(await p.textContent('[data-one]')) || [''])[0]);
   await shot('tcp');
   await p.goBack(); await p.waitForTimeout(150);
-  check(say('Back returns to the same place in the list'), await visible('#c-tcp') && Math.abs(await y() - before) <= 2, before + ' ' + await y());
+  check(say('Back returns to the same place in the list'), await visible('#c-tcp') && await near(before), before + ' ' + await y());
   await p.goForward(); await p.waitForSelector('[data-one] .txt');
   await p.tap('[data-back]'); await p.waitForTimeout(150);
-  check(say('... and so does the link at the top'), await visible('#c-tcp') && Math.abs(await y() - before) <= 2 && !/c=tcp/.test(p.url()), before + ' ' + await y());
-
+  check(say('... and so does the link at the top'), await visible('#c-tcp') && await near(before) && !/c=tcp/.test(p.url()), before + ' ' + await y());
   check(say('... and the name of the concept has the focus again'), await p.evaluate(() => document.activeElement.getAttribute('data-c')) === 'tcp');
   await p.tap('#c-udp .cn'); await p.waitForSelector('[data-one] .txt');
   check(say('the page is called like the concept'), /^UDP/.test(await p.title()));
@@ -73,68 +94,124 @@ async function run(browser, base, name, size, check) {
 
   // What the page remembers.
   await p.waitForTimeout(350); await p.goto(base + '/site/plan.html?' + PLAN); await p.waitForTimeout(300);
-  await open('', '.k'); await p.waitForTimeout(200);
-  check(say('the page comes back with the same plan, length and place'), await p.getAttribute('[data-v="60"]', 'aria-pressed') === 'true' && Math.abs(await y() - before) <= 2, before + ' ' + await y());
-  await open(OTHER + '&v=60', '.k'); await p.waitForTimeout(100);
+  await open('', '#in-net .k'); await settled(); await p.waitForTimeout(200);
+  check(say('the page comes back with the same plan, length and place'), await p.getAttribute('[data-v="60"]', 'aria-pressed') === 'true' && await near(before), before + ' ' + await y());
+  await open(OTHER + '&v=60', '.k'); await settled(); await p.waitForTimeout(100);
   check(say('... another plan starts at its top'), await y() === 0, await y());
-  await p.evaluate(() => window.scrollTo(0, 200)); await p.waitForTimeout(350); await open(PLAN + '&v=60', '.k'); await p.waitForTimeout(100);
-  check(say('... and does not move the place in this one'), Math.abs(await y() - before) <= 2, before + ' ' + await y());
+  await p.evaluate(() => window.scrollTo(0, 200)); await p.waitForTimeout(350); await open(PLAN + '&v=60', '#in-net .k'); await settled(); await p.waitForTimeout(150);
+  check(say('... and does not move the place in this one'), await near(before), before + ' ' + await y());
   await open(PLAN + '&v=60&c=dns', '[data-one] .txt');
   check(say('a concept has its own address'), /^DNS/.test(await p.textContent('[data-one] h1')));
   check(say('... and the title has the focus, for a screen reader, without a ring around it'), await p.evaluate(() => document.activeElement.tagName === 'H1' && getComputedStyle(document.activeElement).outlineStyle === 'none'));
   await p.tap('[data-back]'); await p.waitForTimeout(150);
   check(say('... with a way to the list'), await visible('#c-dns'));
 
-  // Full: one area, and its topics as closed parts.
-  await p.tap('[data-v="full"]'); await p.waitForSelector('[data-topic="tcp"]');
-  check(say('in Full the topics are closed parts'), await p.$$eval('[data-topic]', (l) => l.length > 10 && l.every((b) => b.getAttribute('aria-expanded') === 'false')));
-  check(say('... and there is no button to print, because a closed topic has no text yet'), !(await print()));
-  await p.tap('[data-topic="tcp"]'); await p.waitForSelector('#tin-tcp .txt');
-  check(say('... and one opens with its concepts, charts and commands'), await p.$$eval('#tin-tcp article', (l) => l.length > 8) && await p.$$eval('#tin-tcp .chart svg', (l) => l.length > 1));
-  check(say('... and fits the screen'), await wide() <= 0, await wide());
-  await p.evaluate(() => document.getElementById('t-tcp').scrollIntoView()); await p.waitForTimeout(100); await shot('full');
-  await open(PLAN + '&v=full', '#tin-tcp .txt');
-  check(say('... and is still open after a reload'), await visible('#tin-tcp'));
+  // Full: a list of topics. Each one is a page of its own.
+  await p.tap('[data-v="full"]'); await p.waitForSelector('#in-net [data-t="dns"]'); await settled();
+  check(say('Full is a list of topics with the names of their concepts'), await p.$$eval('#in-net [data-t]', (l) => l.length > 10 && l.every((e) => e.querySelector('small').textContent.split(', ').length >= 3)) && !(await ids()).length);
+  check(say('... and there is no button to print: that would be a book'), !(await print()));
+  await p.evaluate(() => document.querySelector('[data-t="dns"]').scrollIntoView()); await p.waitForTimeout(350); await shot('full');
+  const list = await y();
+  await p.tap('[data-t="dns"]'); await p.waitForSelector('[data-one] article .txt');
+  check(say('a topic opens as a page, with its concepts, charts and commands'), await p.textContent('[data-one] h1') === 'DNS' && await p.$$eval('[data-one] article', (l) => l.length > 5) && !!(await p.$('[data-one] .chart svg')) && /How to check it/.test(await p.textContent('[data-one]')) && /t=dns/.test(p.url()) && /^DNS, /.test(await p.title()));
+  check(say('... with one link to its questions and one list of sources, and nothing to open'), await p.$$eval('[data-one] .pq', (l) => l.length) === 1 && await p.$$eval('[data-one] .srclist', (l) => l.length) === 1 && !(await p.$('[data-one] details, [data-one] [aria-expanded]')));
+  check(say('... and nothing wider than the screen'), await wide() <= 0, await wide());
+  await shot('topic');
+  const next = await p.textContent('.after a'); await p.evaluate(() => document.querySelector('.after a').scrollIntoView()); await p.waitForTimeout(50); const end = await y();
+  await p.tap('.after a'); await p.waitForFunction(() => document.querySelector('[data-one] h1') && document.querySelector('[data-one] h1').textContent !== 'DNS' && document.querySelector('[data-one] article .txt'));
+  check(say('"Next" at the end leads to the next topic'), next.replace(/ \(.*/, '') === 'Next: ' + await p.textContent('[data-one] h1') && await y() === 0, next + ', ' + await p.textContent('[data-one] h1'));
+  await p.goBack(); await p.waitForFunction(() => document.querySelector('[data-one] h1') && document.querySelector('[data-one] h1').textContent === 'DNS'); await p.waitForTimeout(100);
+  check(say('... Back leads to the end of the one before'), await near(end), end + ' ' + await y());
+  await p.goForward(); await p.waitForFunction(() => document.querySelector('[data-one] h1') && document.querySelector('[data-one] h1').textContent !== 'DNS'); await p.tap('[data-back]'); await p.waitForTimeout(200);
+  check(say('... and the link at the top to the list, at the same place'), await visible('[data-list]') && await near(list) && !/[?&]t=/.test(p.url()), list + ' ' + await y() + ' ' + p.url());
+
+  // The filters.
+  await p.tap('[data-v="60"]'); await settled(); await p.evaluate(() => window.scrollTo(0, 0));
+  check(say(name === 'phone' ? 'the filters wait behind a button' : 'the filters are in view'), await visible('[data-f="kind"]') === (name !== 'phone') && await visible('[data-filters]') === (name === 'phone'));
+  await filter('kind', 'commands');
+  check(say('only the commands: the tables of commands and nothing else, with a count'), !(await ids()).length && await visible('.commands') && !(await visible('.facts')) && !(await visible('.pairs')) && /^\d+ commands in \d+ areas\./.test(await sum()), await sum());
+  if (name === 'phone') check(say('... and the button says how many filters are on'), await p.textContent('[data-filters]') === 'Filters (1)', await p.textContent('[data-filters]'));
+  await shot('commands');
+  await filter('kind', 'charts'); await p.waitForSelector('.fig svg');
+  check(say('only the charts'), !(await ids()).length && !(await visible('.tb')) && /^\d+ charts? in/.test(await sum()), await sum());
+  await filter('kind', ''); await filter('area', 'net');
+  check(say('only one area, and it is open'), await p.$$eval('.area', (l) => l.length) === 1 && await visible('#in-net .c'));
+  await filter('sort', 'az');
+  const names = await p.$$eval('#in-net .cn', (l) => l.map((e) => e.textContent.toLowerCase()));
+  check(say('A to Z'), names.length > 10 && names.join() === names.slice().sort((a, b) => a.localeCompare(b)).join(), names.slice(0, 8).join(', '));
+  check(say('every choice can be read as a whole'), !(await cut()).length, (await cut()).join(', '));
+  await open(PLAN + '&v=60', '#in-net .c'); await settled();
+  check(say('the filters are still there after a reload'), await p.$$eval('.area', (l) => l.length) === 1 && await p.inputValue('[data-f="sort"]') === 'az' && await p.inputValue('[data-f="area"]') === 'net');
+  await p.tap('[data-clear]'); await settled();
+  check(say('one tap clears them'), await p.$$eval('.area', (l) => l.length) > 5 && await p.inputValue('[data-f="sort"]') === '' && !(await visible('[data-clear]')));
+  await type('certificate');
+  const found = await p.$$eval('[data-list] .c, [data-list] tr', (l) => l.map((e) => e.textContent));
+  check(say('typed words leave only what has them, open and with a count'), found.length > 3 && found.every((s) => /certificate/i.test(s)) && (await sum()).startsWith(found.length + ' matches in '), await sum() + ' ' + found.length + ' ' + (found.find((s) => !/certificate/i.test(s)) || '').slice(0, 60));
+  check(say('... and the cursor stays in the box'), await p.evaluate(() => document.activeElement.hasAttribute('data-q')));
+  await shot('words');
+  await p.tap('[data-v="full"]'); await settled(); await p.waitForSelector('.c');
+  check(say('... also in Full, where each match is one line'), await p.$$eval('.c', (l) => l.length > 3 && l.every((e) => e.querySelectorAll('.pt').length === 1)) && /^\d+ matches in/.test(await sum()), await sum());
+  await p.tap('[data-v="60"]'); await settled(); await type('order book');
+  check(say('words that this plan does not have: the page says so and offers all areas'), /Nothing found/.test(await sum()) && await visible('[data-wide]'), await sum());
+  await p.tap('[data-wide]'); await settled(); await p.waitForSelector('.c, tr');
+  check(say('... which have them'), /^\d+ match(es)? in/.test(await sum()) && await p.inputValue('[data-f="all"]') === '1', await sum());
+  await type(''); const all = await p.$$eval('.area', (l) => l.length);
+  check(say('"All areas" shows all 21 areas'), all === 21, all);
+  await p.tap('[data-clear]'); await settled();
+  check(say('... and "Clear filters" leads back to the plan'), await p.$$eval('.area', (l) => l.length) < 21 && await p.inputValue('[data-f="all"]') === '');
 
   // Customize.
   await p.tap('[data-tab="custom"]'); await p.waitForSelector('.set');
-  check(say('Customize starts with the automatic sheet'), !(await visible('.reset')) && /follows your plan by itself/.test(await p.textContent('.note')));
-  check(say('... with its areas closed, also when they are open on the sheet'), !(await visible('[data-on="dns"]')) && !(await print()));
-  await p.tap('[data-area]'); await shot('customize');
+  check(say('Customize starts with the automatic sheet'), !(await visible('.reset')) && /follows your plan by itself/.test(await p.textContent('.note')) && !(await print()));
+  await pick('[data-my]', 'net'); await shot('customize');
   await p.tap('[data-on="dns"]'); await p.waitForTimeout(150);
   check(say('a topic can be turned off'), /^1 change/.test(await p.textContent('.reset')) && !(await p.isChecked('[data-on="dns"]')));
-  await p.tap('.tp:has([data-on="hybrid"]) summary'); await p.selectOption('[data-pin="bgp"]', '15'); await p.waitForTimeout(150);
-  const cut = await p.$$eval('select', (l) => { const c = document.createElement('canvas').getContext('2d'); return l.filter((s) => s.offsetWidth).filter((s) => { const f = getComputedStyle(s); c.font = f.fontWeight + ' ' + f.fontSize + ' ' + f.fontFamily; return c.measureText(s.selectedOptions[0].text).width > s.clientWidth - parseFloat(f.paddingLeft) - parseFloat(f.paddingRight); }).map((s) => s.selectedOptions[0].text); });
-  check(say('... and every choice can be read as a whole'), !cut.length, [...new Set(cut)].join(', '));
-  // The security group belongs to two topics, so it stands here twice.
-  await p.tap('.tp:has([data-on="firewalls"]) summary'); await p.focus('.tp:has([data-on="firewalls"]) [data-pin="security-group"]');
-  await p.selectOption('.tp:has([data-on="firewalls"]) [data-pin="security-group"]', '15'); await p.waitForTimeout(150);
-  check(say('after a change the focus is where it was, also for a concept of two topics'), await p.$$eval('[data-pin="security-group"]', (l) => l.length) === 2 && await p.evaluate(() => { const e = document.activeElement, t = e.closest('.tp'); return e.getAttribute('data-pin') === 'security-group' && !!t && !!t.querySelector('[data-on="firewalls"]'); }));
-  await p.selectOption('[data-part="ex"]', '15'); await p.waitForTimeout(150);
-  await p.tap('[data-tab="read"]'); await p.waitForSelector('[data-v]'); await p.tap('[data-v="15"]'); await p.waitForSelector('.k');
+  check(say('... and its box has the focus after that'), await p.evaluate(() => document.activeElement.getAttribute('data-on')) === 'dns');
+  check(say('nothing opens and closes in the list'), !(await p.$('[data-body] details, [data-body] [aria-expanded]')));
+  await p.tap('[data-mine="hybrid"]'); await p.waitForSelector('dialog[open] [data-pin="bgp"]');
+  check(say('the concepts of a topic open in one sheet over the page'), await p.$$eval('dialog[open]', (l) => l.length) === 1 && await p.textContent('dialog h2') === 'VPNs and peering' && await p.$$eval('dialog [data-pin]', (l) => l.length > 5));
+  if (SHOTS) await p.waitForTimeout(300);
+  await shot('concepts'); await p.focus('dialog [data-pin="bgp"]'); await pick('dialog [data-pin="bgp"]', '15');
+  check(say('... where every choice can be read as a whole'), !(await cut()).length, (await cut()).join(', '));
+  check(say('... and which stays open after a change, with the focus where it was'), await visible('dialog[open]') && await p.evaluate(() => document.activeElement.getAttribute('data-pin')) === 'bgp' && /^2 changes/.test(await p.textContent('.reset')));
+  await p.tap('dialog [data-close]'); await p.waitForTimeout(100);
+  check(say('... and closes back to its topic'), !(await p.$('dialog')) && await p.evaluate(() => document.activeElement.getAttribute('data-mine')) === 'hybrid');
+  check(say('... and nothing is wider than the screen'), await wide() <= 0, await wide());
+  await pick('[data-part="ex"]', '15');
+  await p.tap('[data-tab="read"]'); await p.waitForSelector('[data-v]'); await p.tap('[data-v="15"]'); await p.waitForSelector('.k'); await settled();
   let now = await ids();
   const labels = () => p.$$eval('[data-list] .k', (l) => [...new Set(l.map((e) => e.textContent))].join(' '));
-  check(say('... and leaves the sheet, and a concept can be made Must know'), !now.includes('c-dns') && now.includes('c-bgp'), now.join(' '));
+  check(say('... and leaves the sheet, and a concept can be made Must know'), !now.includes('dns') && now.includes('bgp'), now.join(' '));
   check(say('... and 15 min can have the examples too'), await labels() === 'What it is: Example:', await labels());
-  await open(PLAN); now = await ids();
-  check(say('... also after a reload'), !now.includes('c-dns') && now.includes('c-bgp') && await labels() === 'What it is: Example:');
-  await open(OTHER); now = await ids();
-  check(say('... but only for this plan'), !now.includes('c-bgp') && now.length > 0 && await labels() === '', now.join(' ') + ' ' + await labels());
-  await open(PLAN + '&tab=custom', '.set'); await p.tap('[data-reset]'); await p.waitForTimeout(150); await p.tap('[data-tab="read"]'); await p.waitForSelector('.c');
+  await open(PLAN, '.k'); await settled(); now = await ids();
+  check(say('... also after a reload'), !now.includes('dns') && now.includes('bgp') && await labels() === 'What it is: Example:');
+  await open(OTHER, '.c'); await settled(); now = await ids();
+  check(say('... but only for this plan'), !now.includes('bgp') && now.length > 0 && await labels() === '', now.join(' ') + ' ' + await labels());
+  await open(PLAN + '&tab=custom', '.set');
+  check(say('the tab shows the same area again'), await p.inputValue('[data-my]') === 'net');
+  await p.tap('[data-reset]'); await p.waitForTimeout(150); await p.tap('[data-tab="read"]'); await p.waitForSelector('.c'); await settled();
   check(say('one button brings the automatic sheet back'), (await ids()).join() === short.join());
 
   // Print.
   await p.tap('[data-area="net"]'); const closed = !(await visible('#in-net')); await p.emulateMedia({ media: 'print' });
-  check(say('print shows every area open, without buttons and links to questions'), closed && await visible('#in-net') && !(await visible('.pick')) && !(await visible('.pq')) && !(await print()));
-  await p.emulateMedia({ media: 'screen' }); await p.tap('[data-area="net"]');
-  const small = await p.$$eval('[data-list] button, [data-list] .pq', (l) => l.filter((b) => b.offsetHeight && b.offsetHeight < 44).map((b) => b.textContent + ' ' + b.offsetHeight));
-  check(say('every button and every link to questions is at least 44 px high'), await visible('.pq') && !small.length, small.join(', '));
+  check(say('print shows every area open, without buttons, filters and tabs'), closed && await p.$$eval('.area .in', (l) => l.every((e) => e.offsetHeight > 0 && e.querySelector('.c, tr'))) && !(await visible('.pick')) && !(await visible('.switch')) && !(await visible('.filters')) && !(await visible('[data-all]')) && !(await print()));
+  await p.emulateMedia({ media: 'screen' }); await p.tap('[data-area="net"]'); await p.tap('[data-v="60"]'); await p.waitForSelector('#in-net .k'); await settled();
+  await p.emulateMedia({ media: 'print' });
+  check(say('... also 60 min, without the links to questions'), await visible('#in-net .c') && !(await visible('.pq')));
+  await p.emulateMedia({ media: 'screen' });
+  if (name === 'phone') await p.tap('[data-filters]');
+  const small = await low();
+  check(say('every button, field and link to questions is at least 44 px high'), await visible('.pq') && await visible('[data-f="sort"]') && !small.length, small.slice(0, 6).join(', '));
   const topic = await p.$eval('.topic', (e) => e.id.slice(2)); await p.tap('#t-' + topic + ' .pq'); await p.waitForSelector('#learn h1');
   check(say('the small link of a topic leads to its questions'), new RegExp('/learn\\.html\\?.*topic=' + topic + '(&|$)').test(p.url()), p.url());
   for (const [title, from] of [['My plan', 'plan.html?' + PLAN], ['the start page', 'index.html']]) {
-    await p.goto(base + '/site/' + from); await p.waitForSelector('.nextup'); await p.tap('.nextup + .rows2 a'); await p.waitForSelector('.area');
+    await p.goto(base + '/site/' + from); await p.waitForSelector('a[href*="read.html"]'); await p.tap('a[href*="read.html"]'); await p.waitForSelector('.area');
     check(say('the row "Cheat sheet" on ' + title + ' opens the sheet of the plan'), /\/read\.html\?job=aws-support&kind=tech/.test(p.url()) && /Cloud support engineer: technical round/.test(await p.textContent('[data-head]')), p.url());
   }
+  // A recruiter call: about the interview, pay and the market, not about commands.
+  await open('job=support&kind=recruiter&time=1d&v=15', '.area'); await p.tap('[data-all]'); await settled();
+  check(say('the sheet for a recruiter call has no technical area'), await p.$$eval('[data-area]', (l) => l.map((b) => b.getAttribute('data-area'))).then((l) => l.includes('talk') && l.includes('hire') && !l.some((a) => /^(net|linux|web|aws|db|code)$/.test(a))));
+  await shot('recruiter');
   check(say('no script errors'), !errors.length, errors.slice(0, 3).join(' | '));
   await c.close();
 }

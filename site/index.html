@@ -41,7 +41,6 @@ main.one > h1 { margin-bottom: 1.1rem; font-size: clamp(1.6rem, 1.3rem + 1.4vw, 
 <script src="ask.js"></script>
 <script src="focus.js"></script>
 <script src="practice.js"></script>
-<script src="concepts.js"></script>
 <script src="search.js"></script>
 <script>
 // The start page: the next step of the plan opened last, three choices that make a plan (the job, the round, the time left), the
@@ -262,7 +261,7 @@ Ask.ready(function () {
     }
   });
   main.addEventListener('input', function (e) { if (e.target.id === 'focusFind') document.getElementById('focusFound').innerHTML = X.found(p, e.target.value); });
-}, { need: ['concepts'], more: function () { return StudyPlan.cardFiles(StudyPlan.last()); } });
+}, { more: function () { return StudyPlan.cardFiles(StudyPlan.last()); } });
 </script>
 </body>
 </html>

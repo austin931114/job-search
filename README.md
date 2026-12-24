@@ -87,7 +87,7 @@ The role travels in the address: `site/quiz.html?role=analyst&topics=sql&start=1
 | `site/review.html` | Review: the questions rated Not yet, the questions and topics marked Important, and the highlights, in one place. One button asks them all, the missed ones first |
 | `site/mock.html` | A mock interview: 5 or 10 questions in mixed order, answered out loud, then rated |
 | `site/listen.html` | Listen and answer: it reads a question aloud, waits 10, 20 or 40 seconds, and then reads the short answer. The same addresses as `mock.html` |
-| `site/read.html` | Cheat sheet: what a plan needs to know, as concepts to read, in 15 min, 60 min or Full. The plan picks the topics, and a tab customizes them. So far: Networking. `?job=aws-support&kind=tech` |
+| `site/read.html` | Cheat sheet: what a plan needs to know, as concepts to read, not as questions. 15 min has one line for each concept, 60 min adds how it works, an example and what it is not, and Full has a page for each topic with charts, commands and faults. The plan picks the topics, a tab customizes them, and filters show one area, one kind, typed words or all areas. `?job=aws-support&kind=tech` |
 | `site/brief.html` | Last 10 minutes: the likely questions with a few words each, your stories, questions to ask, and a checklist on one page that prints. `?job=fde&kind=tech` |
 | `site/case.html` | Tasks to say out loud: find the cause of a fault, answer a customer, design a solution, or write something. `?topic=dns` or `?kind=fault` |
 | `site/subject.html`, `subjects.html`, `guide.html`, `interview.html`, `prepare.html`, `study.html` | The pages before the rebuild of 2026-12-23. Each one opens the new address of what it showed (`site/old-links.js`), so old bookmarks and the links in the notes keep working |
@@ -110,6 +110,7 @@ The pages are plain HTML, CSS and JavaScript and need no server and no build ste
 | `site/data/paths.js` | The study sheets: 23 job families with the titles that belong to them, their rounds, and the subjects of each round in order of importance |
 | `site/data/picks.js` | Written by `tools/subject-picks.js` from the map and the data: which items each subject shows and which files its page has to load. Don't edit it by hand |
 | `site/ask.js`, `site/data/asked.js`, `site/data/asked-src.js` | The question engine: every text of the guides as one interview question, how often candidates report it, and the plan made from them. `asked.js` is written by `tools/build-asked.mjs`. Don't edit it by hand |
+| `site/concepts.js`, `site/data/concepts.js`, `site/data/concepts/` | The cheat sheet. The files in `data/concepts/`, one for each area, say which concepts a topic has, their short lines, and which checked sentences of the words and texts each one shows. `concepts.js` makes the sheet of a plan from them. `node tests/concepts-test.js --show tcp` prints an entry with the place of every sentence |
 | `site/search.js`, `site/data/search.js` | The menu search and its index, written by `tools/build-search.js` |
 | `site/map.js` | Reads the map and the job families for all pages: which quiz questions a topic has, the links to a quiz, and where to read about a question |
 | `site/old-links.js`, `site/data/moved.js` | Where each old address leads now, and which question took the place of a repeated one. `tests/links-test.js` checks every link inside the site |

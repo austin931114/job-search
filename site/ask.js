@@ -201,16 +201,45 @@
   }
   // read(ref, t): a checked text to read, for the cheat sheet (read.js): { title, html, sources }. Its question, its spoken answers, its
   // key points for an answer, its follow-up questions and its key terms stay out. t: the text itself, when a part of it stands elsewhere on the page
-  // already. A text that is no topic of a guide, such as a "what changed", gives its key points. sources: a list of { u, t }.
+  // already (Concepts.rest). A section of the study guide has key points, a longer text and mistakes, and a pattern has steps. sources: a list
+  // of { u, t }.
   function read(ref, t) {
-    var x, page = { order: [], number: {}, place: spot }, pen, h;
-    ref = moved(ref); x = t || part(ref);
+    var x, G, page = { order: [], number: {}, place: spot }, pen, h;
+    ref = moved(ref); x = t || window.Concepts.rest(ref, {});
     if (!x) return null;
-    if (ref.indexOf('#') < 0 || ref.indexOf('#p-') > 0) return { title: q(ref).title, html: '<ul>' + q(ref).points.map(function (y) { return '<li>' + noCites(y) + '</li>'; }).join('') + '</ul>', sources: (Array.isArray(x.sources) ? x.sources : []).map(function (s) { return { u: s.url, t: s.title }; }) };
-    pen = window.InterviewGuide.pen(window.INTERVIEW[ref.slice(0, ref.indexOf('#'))], page);
+    if (ref.indexOf('#') < 0) return readSection(q(ref).title, x);
+    if (ref.indexOf('#p-') > 0) return { title: q(ref).title, html: '<ul>' + x.frame.map(function (y) { return '<li>' + noCites(P().fmt(y)) + '</li>'; }).join('') + '</ul>', sources: (Array.isArray(x.sources) ? x.sources : []).map(function (s) { return { u: s.url, t: s.title }; }) };
+    G = Object.create(window.INTERVIEW[ref.slice(0, ref.indexOf('#'))]); G.labels = x.labels;
+    pen = window.InterviewGuide.pen(G, page);
     h = deepOf(pen, x, { terms: null }).replace(/<p class="what">\s*<\/p>/, '');
     if (x.s) pen.cite(x.s);
     return { title: P().fmt(x.title), html: figures(links(clean(noCites(h)))), sources: page.order };
+  }
+  function readSection(title, t) {
+    var F = P().fmt, sources = (Array.isArray(t.sources) ? t.sources : []).map(function (s) { return { u: s.url, t: s.title }; });
+    function list(l) { return l.length ? '<ul>' + l.map(function (x) { return '<li>' + F(x) + '</li>'; }).join('') + '</ul>' : ''; }
+    return { title: title, html: figures(links(clean(noCites(list(t.points) + t.parts.map(window.Sections.block).join('') + (t.trap.length ? '<h3>Wrong and right</h3>' + list(t.trap) : '') + reading(t.html, sources))))), sources: sources };
+  }
+  // Takes out each div that starts with this tag, with everything in it.
+  function withoutDivs(html, tag) {
+    var m, n, x, re = /<(\/?)div\b[^>]*>/g;
+    while ((m = tag.exec(html))) {
+      re.lastIndex = m.index; n = 0;
+      do { x = re.exec(html); n += x ? (x[1] ? -1 : 1) : 0; } while (x && n);
+      html = html.slice(0, m.index) + (x ? html.slice(re.lastIndex) : '');
+    }
+    return html;
+  }
+  // The longer text of an older section, to read: without the parts to say out loud, the follow-up questions, the test at the end, the terms, the
+  // videos and the buttons. Its lines of sources go to the list. A heading with nothing under it goes too.
+  function reading(html, sources) {
+    [/<div class="card recall"/, /<div class="card learn"/, /<div class="row"/, /<div class="callout">\s*<span class="label">Say it in/].forEach(function (tag) { html = withoutDivs(html, tag); });
+    html = html.replace(/<details\b[\s\S]*?<\/details>/g, '').replace(/<p class="small"><b>Key terms:<\/b>[\s\S]*?<\/p>/g, '').replace(/<a class="btn[\s\S]*?<\/a>/g, '').replace(/<p class="[^"]*muted[^"]*">\s*(?:<b>)?Sources?:[\s\S]*?<\/p>/g, function (x) {
+      (x.match(/<a [^>]*href="[^"]+"[^>]*>[\s\S]*?<\/a>/g) || []).forEach(function (a) { var u = /href="([^"]+)"/.exec(a)[1].replace(/&amp;/g, '&'); if (!sources.some(function (s) { return s.u === u; })) sources.push({ u: u, t: plain(a) }); });
+      return '';
+    }).replace(/class="card"/g, '').replace(/<(ul|ol)\b[^>]*>\s*<\/\1>/g, '');
+    for (var was = ''; was !== html;) { was = html; html = html.replace(/<h([34])\b[^>]*>(?:(?!<\/h\1>)[\s\S])*<\/h\1>\s*(?=<h3|<\/div>|$)/g, ''); }
+    return html;
   }
   function drawTopic(ref, t) {
     var G = window.INTERVIEW[ref.slice(0, ref.indexOf('#'))], page = { order: [], number: {}, place: spot }, pen = window.InterviewGuide.pen(G, page);
@@ -1016,12 +1045,10 @@
     var most = P().many('mock', 5), last = n && due(0, o).last * 2 > n;
     return !n ? '' : '<a class="quiet" href="' + P().esc(window.Ask.href.mock({ again: true, plan: o })) + '">' + (last ? 'Once more before the interview: ' + (n > most ? most + ' of ' : '') + M().plural(n, 'question') : n > most ? 'Repeat ' + most + ' of your ' + n + ' open questions' : 'Repeat ' + M().plural(n, 'question')) + '</a>';
   }
-  // The row that opens the cheat sheet of a plan, for the start page and My plan. '' while no topic of the plan has concepts to read.
+  // The row that opens the cheat sheet of a plan, for the start page and My plan. The lengths are those of VERSIONS in concepts.js, which these
+  // pages don't load.
   function sheetRow(o) {
-    var C = window.Concepts, has = C && C.covers(o), names;
-    if (!has || !has.areas.length) return '';
-    names = C.VERSIONS.map(function (v) { return v.name; });
-    return '<ul class="rows2"><li><a href="' + P().esc(href.sheet(o)) + '"><span class="t"><b>Cheat sheet</b><small>What you need to know: ' + names.slice(0, -1).join(', ') + ' or ' + names[names.length - 1] + '.' + (has.all ? '' : ' So far: ' + P().esc(has.areas.join(', ')) + '.') + '</small></span><span class="m act">Read</span></a></li></ul>';
+    return '<ul class="rows2"><li><a href="' + P().esc(href.sheet(o)) + '"><span class="t"><b>Cheat sheet</b><small>What you need to know: 15 min, 60 min or Full.</small></span><span class="m act">Read</span></a></li></ul>';
   }
   // The questions whose last rating was Not yet, the latest first.
   // What belongs to a plan: the topics that its sets ask about. The same question can belong to two plans.
@@ -1085,6 +1112,6 @@
   window.Ask = {
     q: q, load: load, files: files, ready: ready, topic: topic, topicOf: topicOf, list: list, plan: plan, topics: topics, change: change, often: often, names: names, nameIn: nameIn, state: state, rate: rate, due: due, thin: thin, missed: missed, within: within, comes: comes, last: last, useLog: useLog,
     mark: mark, unmark: unmark, reset: reset, started: started, counted: counted, saidNow: saidNow, statsNow: statsNow, itemsNow: itemsNow, setDone: setDone, href: href, fix: fix, old: old, moved: moved, shortName: shortName, areaName: areaName, capital: capital, employer: employer, keyOf: keyOf, refOf: refOf, FREQ: FREQ, repeat: repeat,
-    'case': task, cases: tasks, KINDS: KINDS, more: more, loadMore: loadMore, how: how, read: read, sourceList: sourceList, sheetRow: sheetRow
+    hasChart: function (ref) { return !!chartKey(ref); }, 'case': task, cases: tasks, KINDS: KINDS, more: more, loadMore: loadMore, how: how, read: read, sourceList: sourceList, sheetRow: sheetRow
   };
 })();

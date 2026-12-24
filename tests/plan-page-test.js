@@ -32,7 +32,7 @@ function page(address, box, cards) {
   ['data/files.js', 'common.js'].forEach(w.run);
   ['base', 'map', 'plan'].forEach((k) => w.DATA_FILES[k].forEach(w.run));
   (cards === 'all' ? w.CARDS.map((c) => c.id) : cards || []).forEach((id) => w.run('data/card/' + id + '.js'));
-  ['data/asked.js', 'old-links.js', 'map.js', 'plan.js', 'learn/review.js', 'ask.js', 'focus.js', 'practice.js', 'data/concepts.js', 'concepts.js'].forEach(w.run);
+  ['data/asked.js', 'old-links.js', 'map.js', 'plan.js', 'learn/review.js', 'ask.js', 'focus.js', 'practice.js'].forEach(w.run);
   [w.Prep.START, 'plan.html'].forEach((f) => inline(f).runInContext(w));
   return w;
 }
@@ -265,11 +265,11 @@ check('with a plan: the next step, and the choices are closed', /Next: Cloud sup
 // The cheat sheet of the plan is one tap away, on both pages in the same place: below the card with the main button.
 {
   const row = (x) => part(visible(x), /<section class="nextup">[\s\S]*?<\/section>(<ul class="rows2">[\s\S]*?<\/ul>)/), sheets = (x) => hrefs(x).filter((y) => /^read\.html/.test(y));
-  const both = (o) => [H.body(plan(o), 0, H.first(), null), X.body(plan(o), NOW)], none = (o) => both(o).every((x) => !sheets(x).length), aws = both(H.lastPlan());
+  const both = (o) => [H.body(plan(o), 0, H.first(), null), X.body(plan(o), NOW)], aws = both(H.lastPlan());
   check('the start page and My plan have a row for the cheat sheet, right below the card', aws.every((x) => sheets(x).length === 1 && sheets(row(x)).length === 1), aws.map((x) => sheets(x).join() + ' / ' + row(x).slice(0, 80)).join(' | '));
   check('... it opens the sheet of this plan', aws.every((x) => /^read\.html\?job=aws-support&kind=tech&time=1d/.test(sheets(x)[0])), aws.map((x) => sheets(x)[0]).join(' '));
-  check('... and says what is on it, as long as some topics have no concepts', aws.every((x) => plain(row(x)) === 'Cheat sheet What you need to know: 15 min, 60 min or Full. So far: Networking. Read'), plain(row(aws[0])));
-  check('a plan whose topics have no concepts has no such row', none(job('aws-support', 'recruiter', '1d')) && none(job('procure', 'tech', '1d')));
+  check('... and says what is on it', aws.every((x) => plain(row(x)) === 'Cheat sheet What you need to know: 15 min, 60 min or Full. Read'), plain(row(aws[0])));
+  check('every plan has it', [job('aws-support', 'recruiter', '1d'), job('procure', 'tech', '1d'), test].every((o) => both(o).every((x) => sheets(x).length === 1)));
 }
 check('it offers the questions to repeat', /Repeat 4 questions/.test(h) && hrefs(h).some((x) => /mock\.html\?again=1/.test(x)));
 check('"Continue" is the next step of the plan', H.step(p) === hrefs(X.next(p))[0].replace(/&amp;/g, '&'), H.step(p));
