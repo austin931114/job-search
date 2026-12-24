@@ -130,7 +130,7 @@ None of this has had a test scan, because career-ops is not installed on this co
 ## 6. Poor value, skip
 
 - **HiringCafe:** blocks every automated read (Cloudflare 403), and has no public API. Check by hand only if you like its search.
-- **a16z portfolio board (runs on Consider):** 18,049 jobs, but in Northern Virginia nearly all are at Shield AI, Anduril and Saronic. Only Tanium fits, and its own board is better.
+- **a16z portfolio board (runs on Consider):** 18,049 jobs, but in Northern Virginia nearly all are at three employers. Tanium fits, and its own board is better.
 - **Insight Global:** its old job pages are gone and the new site is a JavaScript app.
 - **Dominion Energy:** its Northern Virginia jobs are mostly technician and field work; the analyst jobs are in Richmond. (Unverified)
 - **WMATA:** readable, but nearly all openings are operations and trades. (Unverified)
@@ -165,24 +165,17 @@ Unverified leads: the links in sections 1, 3, 4.2 and 4.3 marked Unverified, plu
 
 **How it was done.** Same method as part 1: 5 angles, 21 sources, 93 claims, 25 cross-checked by three checkers each (21 held, 4 refuted). On top of that, I screened every Northern Virginia Leidos posting myself and re-read several leads directly. Those are marked **checked directly**.
 
-## 8. Leidos: the two jobs already found are the only fits
+## 8. Leidos: the two jobs already found
 
-Leidos's own site (careers.leidos.com) lists 2,258 jobs in its sitemap; its robots.txt blocks only `/search-jobs/`. 417 are filed under a Northern Virginia city, and I read those whose title is near your targets and not senior. The four I read most closely: **Buyer** (R-00198648, in `pipeline.md`), **Growth Operations Analyst** (R-00199234, applied today, tracker row 53), Compensation Program Manager (R-00192328, 8 to 12 years) and Communications Manager, Finance (R-00197198, not a target role).
+Leidos's own site (careers.leidos.com) has a sitemap; its robots.txt blocks only `/search-jobs/`. I read the Northern Virginia jobs whose title is near your targets and not senior. The four I read most closely: **Buyer** (R-00198648, in `pipeline.md`), **Growth Operations Analyst** (R-00199234, applied today, tracker row 53), Compensation Program Manager (R-00192328, 8 to 12 years) and Communications Manager, Finance (R-00197198, not a target role).
 
-So Leidos holds about 2 fits among some 400 local jobs, and you already have both. Not screened: Leidos remote-US jobs filed under cities outside Northern Virginia.
+So you already have both fits. Not screened: Leidos remote-US jobs filed under cities outside Northern Virginia.
 
 ## 9. Other contractors
 
-| Contractor | What the sample showed | Checked |
-|---|---|---|
-| GDIT (Workday `gdit.wd5`, site `External_Career_Site`) | 46 postings sampled | Verified |
-| CACI (Workday `caci.wd1`, site `External`) | 2 postings in Northern Virginia sampled | Unverified |
-| Booz Allen (Workday `bah.wd1`, site `BAH_Jobs`) | Dice showed Data Analyst R0253762 (McLean, $62,000 to $141,000) | Unverified |
-| Peraton (iCIMS), SAIC (jobs.saic.com) | Peraton's site was down; SAIC blocks scripts | Not checked |
+Only sampled, so this says nothing about how many of their jobs fit: GDIT (Workday `gdit.wd5`, site `External_Career_Site`), CACI (Workday `caci.wd1`, site `External`) and Booz Allen (Workday `bah.wd1`, site `BAH_Jobs`; Dice showed Data Analyst R0253762 in McLean, $62,000 to $141,000). Peraton's site (iCIMS) was down, and SAIC's (jobs.saic.com) blocks scripts.
 
-Not reached: ManTech, Parsons, Northrop Grumman, RTX, Boeing, BAE, L3Harris, Lockheed Martin, KBR, ICF, Guidehouse, Maximus, Accenture Federal, Deloitte, CGI, DXC, Unisys, Iron Bow, Carahsoft.
-
-**Takeaway.** The employers in section 10 gave more fits for the effort.
+Not reached: ManTech, Parsons, Northrop Grumman, RTX, Boeing, BAE, L3Harris, Lockheed Martin, KBR, ICF, Guidehouse, Maximus, Accenture Federal, Deloitte, CGI, DXC, Unisys, Iron Bow, Carahsoft. The time went to the employers in section 10.
 
 ## 10. New openings that fit
 
@@ -226,7 +219,7 @@ Notes:
 | Built In (national) | `builtin` | robots.txt allows paging through category lists but blocks keyword search, the mid-level filter and city pages | Verified (2 to 1) |
 | Jobright | None | Public pages carry seniority, years and requirements as data. | Unverified |
 
-**Low value, skip:** Leidos as a scanned board (section 8); Virginia Tech (no Northern Virginia job that fits); Mars (only 1 McLean job, corporate hiring is in Chicago); Navient (0 jobs); Gartner (Arlington jobs are senior); Iron Mountain Data Centers (its planning job does not fit); CoreWeave (no Northern Virginia jobs); ZipRecruiter, Glassdoor, The Muse and Welcome to the Jungle (they block scripts; email alerts only); Getro boards (API needs the board owner's key; public boards email up to 10 new jobs a day).
+**Low value, skip:** Leidos as a scanned board (its Workday site refuses scripts); Virginia Tech (no Northern Virginia job that fits); Mars (only 1 McLean job, corporate hiring is in Chicago); Navient (0 jobs); Gartner (Arlington jobs are senior); Iron Mountain Data Centers (its planning job does not fit); CoreWeave (no Northern Virginia jobs); ZipRecruiter, Glassdoor, The Muse and Welcome to the Jungle (they block scripts; email alerts only); Getro boards (API needs the board owner's key; public boards email up to 10 new jobs a day).
 
 **Hand checks only:** CBRE Data Center Solutions (Project Coordinator, Data Center, Ashburn, 273782, possibly stale; its site blocks scripts), Schneider Electric (Project Engineer I in Ashburn, building automation for data centers; its site blocks scripts), Cvent (site timed out), Fairfax County Public Schools (BrassRing), Loudoun County Public Schools (SchoolSpring), Prince William County Public Schools, Fairfax Water and Loudoun Water.
 

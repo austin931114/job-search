@@ -12,9 +12,9 @@ The question was whether the job search misses any legitimate job sources. Two t
 - `tools/jazzhr-sitemap.mjs` reads the JazzHR sitemap after each daily scan (section 3), and the Hacker News reader is on in `career-data/portals.yml` (section 4).
 - VHC Health, NRECA, PBS and EMCOR are on the hand-check list in `career-data/modes/_custom.md` (section 5).
 
-Writing the reader found an error in this note, corrected below: 22 of the 125 postings read pass, not 14 (section 3).
+Writing the reader found an error in the first count, corrected below (section 3).
 
-The reader's first full run, the same day, read 1,338 employer boards and checked close to 4,000 new jobs. It added 15 to `pipeline.md` and dropped the rest, nearly all of them on place. It could not read 26 pages, which use a second page layout. The reader now reads that layout too, and a second run dropped all 26 on place. The next run checks only new links.
+The reader's first full run, the same day, read the new jobs of 1,338 employer boards and added 15 to `pipeline.md`. Most of the others are in another place. Some pages use a second layout, which the reader now reads too. The next run checks only new links.
 
 ## 1. Short answer
 
@@ -29,7 +29,7 @@ The reader's first full run, the same day, read 1,338 employer boards and checke
 
 | Source | May a script read it? | Test on 2026-12-23 | Jobs that may fit | Advice |
 |---|---|---|---|---|
-| JazzHR job sitemap (`app.jazz.co/feeds/google/xml/0` to `/4`) | Yes. Its robots.txt lists the sitemaps and blocks only paths starting with `/cb`. JazzHR's terms have no clause on scraping (verified) | 104,841 job links on 7,268 boards. 21,585 links have the long id that sampled pages showed as closed (HTTP 410). About 4,000 titles on 1,340 boards pass the title filter. Those 1,340 boards list 37,150 jobs, and 144 are new and pass title and location. 125 of them could be read, and 22 looked like a possible fit (corrected from 14; see the update above) | About 5 (section 3) | Worth a small reader |
+| JazzHR job sitemap (`app.jazz.co/feeds/google/xml/0` to `/4`) | Yes. Its robots.txt lists the sitemaps and blocks only paths starting with `/cb`. JazzHR's terms have no clause on scraping (verified) | 104,841 job links on 7,268 boards. 21,585 links have the long id that sampled pages showed as closed (HTTP 410). About 4,000 titles on 1,340 boards pass the title filter. Those 1,340 boards list 37,150 jobs, and 144 are new and pass title and location. Section 3 has the ones that may fit | About 5 (section 3) | Worth a small reader |
 | Hacker News "Who is hiring", December thread | Yes. Algolia's HN Search API needs no key and allows 10,000 requests an hour (verified) | 227 posts; 10 pass title and location | 1 or 2 | Optional; cheap to switch on |
 | Remote OK feed (`remoteok.com/api`) | Yes, on conditions: link back to each job and name Remote OK (verified) | Newest 100 jobs; 1 passes | 0 or 1 | Skip (section 4) |
 | NRECA (`nreca.wd1.myworkdayjobs.com/External`) and PBS (`vhr-pbs.wd5.myworkdayjobs.com/PBSCareers`) | No. Both answered the first request with Cloudflare's bot check | Nothing read | Not known | Check by hand |
@@ -64,7 +64,7 @@ Passed when counted again (see the update at the top). The reader added BTI's an
 - Estes Aerospace, Flight Controls Engineer, Vienna, VA ([posting](https://estesaerospace.applytojob.com/apply/EBGP0qnXQO/Flight-Controls-Engineer)).
 - SST Direct, Project Manager I and II, listed in Gainesville, FL: another state.
 
-Ruled out:
+Examples of jobs that were ruled out:
 - Hive Group, Program / Project Analyst II: $70,000 and 5 years.
 - Infinitive, Technical Project Manager: 7 years.
 - Infinitive, New Logo Account Executive: a sales job asking 6 years.

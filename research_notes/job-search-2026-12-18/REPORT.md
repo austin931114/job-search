@@ -143,6 +143,6 @@ Submitted (2):
 - 052 Loudoun County IT Technician (3.1, the owner sent the link)
 - 053 Leidos Growth Operations Analyst, Reston, VA (3.8, R-00199234, $89,700 to $162,150)
 
-Leidos was searched for the first time today. The site listed about 2,265 jobs; 510 were checked by title and 30 were read. Two were kept: Growth Operations Analyst (submitted) and Buyer (R-00198648, a weak match, still in the pipeline). Leidos is not in the scanner: its Workday site refused scripted requests (HTTP 429).
+Leidos was searched for the first time today. Two jobs were kept: Growth Operations Analyst (submitted) and Buyer (R-00198648, a weak match, still in the pipeline). Leidos is not in the scanner: its Workday site refused scripted requests (HTTP 429).
 
 Total submitted on 2026-12-18: 20.
