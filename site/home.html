@@ -170,6 +170,7 @@ Ask.ready(function () {
   P.nav(P.START);
   main.innerHTML = X.body(plan, Ask.due().length, p, also);
   jobs();
+  if (location.hash === '#other' && plan) document.getElementById('other').open = true;
   var find = document.getElementById('find');
   if (find) { if (S) S.mount(find, { inline: true }); else find.hidden = true; }
 

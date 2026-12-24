@@ -14,7 +14,6 @@ main.one > h1 { font-size: clamp(1.6rem, 1.3rem + 1.4vw, 2.1rem); line-height: 1
 .quiet { display: inline-flex; align-items: center; min-height: 44px; }
 main.one > .lead { margin: 0; }
 .when { margin: 0 0 0.5rem; color: var(--muted); }
-.when .quiet { margin-left: 0.35rem; }
 main.one > .segs { margin: 0 0 1.1rem; }
 .nextup .go { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.5rem; }
 .day { margin: 1.5rem 0 0.6rem; font-size: 1.1rem; }
@@ -247,7 +246,8 @@ details.fold > .fold { margin-bottom: 0; }
       topics(p) +
       fold('second', xs.length ? 'A second interview' : 'Add an interview', also.length ? plural(also.length, 'interview') + ' added' : '', (also.length ? '<div class="pick">' + also.map(function (x) { return chip('drop-also', x.at, nameOf(x), '×', 'Drop'); }).join('') + '</div>' : '') +
         '<p>' + (xs.length ? 'One plan for both. The questions take turns.' : 'Its questions join your plan.') + '</p><p><a class="btn" href="' + esc(alsoHref(p)) + '">Pick the interview</a></p>') +
-      (m ? fold('name', 'Name of this plan', '', '<div class="line"><input type="text" id="planName" aria-label="Name of this plan" maxlength="60" value="' + esc(m.name) + '"><button type="button" class="btn" data-rename>Save</button><button type="button" class="linkish" data-delete>Delete this plan</button></div>') : ''));
+      (m ? fold('name', 'Name of this plan', '', '<div class="line"><input type="text" id="planName" aria-label="Name of this plan" maxlength="60" value="' + esc(m.name) + '"><button type="button" class="btn" data-rename>Save</button><button type="button" class="linkish" data-delete>Delete this plan</button></div>') : '') +
+      '<p><a class="quiet" href="' + esc(P.href(P.START, '', o.role)) + '#other">Prepare for another interview</a></p>');
   }
   // The topics: add one by name or a whole group, drop one, put one back.
   function inPlan(p) { return uniq(refsOf(p).map(A.topicOf)); }
