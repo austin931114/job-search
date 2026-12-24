@@ -305,7 +305,10 @@
           a: "In the AWS Well-Architected Tool. It has the questions, saves the answers and lists the risks. [[wat_wafr]]" }
       ] },
     { id: "adv-trade", group: "design", imp: "more", title: "Trade-offs: what you gain, and what you pay", terms: ["single-point-of-failure", "graceful-degradation", "multi-az", "rto"],
+      why: "More important: the AWS Support Engineer II posting requires experience in discussing incidents, trade-offs and risk with senior technical and business people. A forward deployed candidate at Palantir reported in 2026 being asked why they chose their approach, and how they'd explain the trade-off to someone who isn't technical.",
       what: "A trade-off means that one good thing gets better while another gets worse. No system is the fastest, the safest and the cheapest at once, so first find out which one this business needs most. [[wa_perft wa_trade]]",
+      short: "In [role], we had to choose: [A, such as reading each price from the database] or [B, such as caching it for a minute]. B gave us [the gain] and cost us [what we gave up]. I told the business in plain words what each one costs, and asked what it could accept: [what was fine, and what wasn't]. So we took [the choice], measured [a number] before and after, and wrote down the reason.",
+      points: ["Name one real decision, and the two choices you had.", "Say what you gained and what you gave up: a fast page, for example, against a price that can be a minute old.", "Say that the business, not the developers, judged what was acceptable.", "Say how you explained it: in the business's own words, such as money.", "Say what you measured before and after, and that the decision is written down with its reason."],
       table: { head: ["Choice", "You gain", "You pay"],
         rows: [
           ["A second zone", "You survive the loss of a whole zone", "More machines, and some of them sit idle [[wa_trade]]"],
