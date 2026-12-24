@@ -421,7 +421,10 @@
       basis: "work", s: "ec2-userdata s-cloudinit kc-userdata" },
 
     { id: "imds", group: "ec2", imp: "less", title: "Instance metadata (IMDSv2)",
+      why: "Less important: a junior DevOps interview (2025) asked what an IAM role is and how you use one, and this service is how a server gets the role's keys. The hop limit is one level deeper, so learn the role first.",
       what: "Every instance can ask a small local web address, `169.254.169.254`, for facts about itself and for the temporary keys of its IAM role. Version 2 (IMDSv2) wants a token first. [[ec2-imds y-iamroles]]",
+      short: "Both ask the instance metadata service for the temporary keys of the IAM role, and with version 2 they need a token first. The answer to that token request may cross only a limited number of network hops, and a container on a Docker network adds one. So with a limit of 1, the request just times out. I'd set the hop limit to 2, or give the container its own role.",
+      points: ["Both ask the instance metadata service for the temporary keys of the IAM role.", "Version 2 wants a token first, and the answer may cross only a limited number of network hops.", "A container on a Docker network adds one hop, so with a limit of 1 the request times out.", "Set the hop limit to 2, or give the container its own role.", "Run the same token request on the host and in the container to compare."],
       ex: { label: "First the token, then the question", code: "TOKEN=$(curl -s -X PUT http://169.254.169.254/latest/api/token \\\n  -H \"X-aws-ec2-metadata-token-ttl-seconds: 300\")\ncurl -s -H \"X-aws-ec2-metadata-token: $TOKEN\" \\\n  http://169.254.169.254/latest/meta-data/instance-id",
         note: "The token is valid for 300 seconds here. [[ec2-imds]]" },
       breaks: [
@@ -511,7 +514,10 @@
       basis: "work", s: "m-namespaces m-cgroups d-container d-storage" },
 
     { id: "image", group: "box", imp: "less", title: "Image or container",
+      why: "Less important: it's one definition, and \"What a container really is\" comes first. A Chainguard support interview (2024), read only as search text, had this question. DevOps interviews at IBM (2025) and Siemens (2026) went deeper: see \"Images, layers and the build cache\" and \"A container that stops: read the exit code\" in the DevOps guide.",
       what: "An image is the template: the program and everything it needs, in layers that do not change. A container is a running copy of an image, with a thin layer on top where it can write. [[d-image d-overview d-storagedrv]]",
+      short: "An image is the template: the program, its libraries and its files, in layers that don't change. A container is a running copy of it, with a thin layer on top where it can write. One image can start many containers, and removing a container deletes its own layer but not the image. So I never fix only the running container, and data that must survive goes to a volume or a database.",
+      points: ["An image is the template: the program, its libraries and its files, in layers that don't change.", "A container is a running copy of an image, with a thin layer on top where it can write.", "One image can start many containers.", "Don't repair only the running container: change the Dockerfile, build a new image and start a new container.", "Data that must survive goes to a volume or a database, because the container's own layer is gone when it is removed."],
       breaks: [
         "You fix something inside a running container. After the next deployment the fix is gone, because the new container starts from the image. [[d-storage]]",
         "You change the Dockerfile but do not build a new image, or you do not replace the old container. The old version keeps running. [[d-image]]",
@@ -524,6 +530,11 @@
       ],
       q: "What is the difference between an image and a container?",
       a: "An image is the template. It holds the program, its libraries and its files, in layers that do not change. A container is a running copy of that image, with a thin layer on top where it can write. From one image I can start many containers. When I remove a container, its own layer is gone, but the image stays. This has two results for daily work. First, I never repair only the running container. I change the Dockerfile, build a new image and start a new container. Second, data that must survive goes to a volume or a database, not into the container. I worked with this at Proptimal, where the front end and the back end were Docker containers on Render, with Postgres as the database.",
+      next: [
+        { q: "You fixed a file inside a running container, and after the next deployment the fix is gone. Why?", a: "The new container starts from the image, and the fix was only in the old container. Change the Dockerfile and build a new image instead. [[d-storage d-image]]" },
+        { q: "You changed the Dockerfile, but the old version still runs. What did you forget?", a: "To build a new image, or to replace the old container. `docker ps` shows the image that each running container uses. [[d-image d-ps]]" },
+        { q: "How do you see how much disk space Docker uses?", a: "`docker system df` shows the space of images, containers and volumes. [[d-df]]" }
+      ],
       basis: "work", s: "d-image d-overview d-storage" },
 
     { id: "exits", group: "box", imp: "more", title: "Why a container exits: ps, logs, exec",

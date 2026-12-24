@@ -102,7 +102,7 @@ In order of importance:
 - More important: [Why this job, and why them?](../../site/subject.html?id=why) `why`: no project manager title means "why this job" will come.
 - More important: [Fintech: payments, lending, identity and insurance](../../site/subject.html?id=ind-fin) `ind-fin`: the guide asks you to know what sets Navy Federal apart from other financial firms; it explains credit unions, with a sentence for Navy Federal.
 - More important: [Tell me about yourself](../../site/subject.html?id=hire-intro) `hire-intro`: the guide asks for an elevator pitch about you, your goals and how you will contribute.
-- More important: [What do you know about our industry?](../../site/subject.html?id=ind-how) `ind-how`: the one-minute shape for the guide's top tip, what sets Navy Federal apart; `ind-fin` has the facts.
+- More important: [What do you know about our industry?](../../site/subject.html?id=ind-how) `ind-how`: the one-minute shape for the guide's top tip, what sets Navy Federal apart; "Fintech: payments, lending, identity and insurance" has the facts.
 - Less important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: Navy Federal asks you to avoid AI tools in interviews.
 - Less important: [Delays and recovery schedules](../../site/subject.html?id=delay) `delay`: for the late-project question.
 - Less important: [Agile basics and writing a user story](../../site/subject.html?id=pm-agile) `pm-agile`: not named in the summary of the posting; no reports either way.

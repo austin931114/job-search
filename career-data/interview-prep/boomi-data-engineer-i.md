@@ -149,7 +149,7 @@ In order of importance:
 - More important: [When the questions go deeper than you know](../../site/subject.html?id=limit) `limit`: the 2023 candidate struggled when the questions went past their ETL experience ([9]).
 - Less important: [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome`: Boomi says you may be asked to prepare a presentation on an assignment ([21]) [2023 source]; no data-role report has one, and the posting names none, so it stays Less important.
 - Less important: [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile`: a common data engineer task; not named; no reports either way.
-- Less important: [Slow queries, plans and indexes](../../site/subject.html?id=db-slow) `db-slow`: Snowflake tuning is in `warehouse`; this one covers plans and indexes; no reports either way.
+- Less important: [Slow queries, plans and indexes](../../site/subject.html?id=db-slow) `db-slow`: Snowflake tuning is in "Warehouses: speed and cost"; this one covers plans and indexes; no reports either way.
 - Less important: [Spark and Kafka](../../site/subject.html?id=stream) `stream`: Spark is in your CV, not in the posting; no reports either way.
 - Less important: [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics) `metrics`: analytics for all departments needs shared definitions; not named; no reports either way.
 - Less important: [Analytics and BI interviews, round by round](../../site/subject.html?id=rounds-data) `rounds-data`: timed tests and AI rules in data loops; the one BI report fits ([9]); no reports either way for this title.

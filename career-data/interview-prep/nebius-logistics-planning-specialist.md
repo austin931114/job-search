@@ -126,7 +126,7 @@ In order of importance:
 - Less important: [Data center construction and commissioning](../../site/subject.html?id=dc-build) `dc-build`: why a late site moves hardware plans.
 - Less important: [Capacity planning](../../site/subject.html?id=dc-capacity) `dc-capacity`: site readiness and power.
 - Less important: [Data center interviews](../../site/subject.html?id=rounds-dc) `rounds-dc`: the site's table has Nebius's published steps.
-- Less important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: how you use AI at work and check its answers, if asked; the interview rule itself is under `oa-ai`.
+- Less important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: how you use AI at work and check its answers, if asked; the interview rule itself is in "AI tools, proctoring and disclosure in tests".
 - Less important: [Supply chain cases out loud](../../site/subject.html?id=sc-case) `sc-case`: the likely questions (a slipped ETA, an unconfirmed ship date) are short cases; work them in its order.
 - Less important: [Cloud, data centers and chips](../../site/subject.html?id=ind-dc) `ind-dc`: Nebius is in its table; the 2026 chip and metal tariffs touch customs, a bonus skill in the posting.
 - Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: logistics planning is new to you, and the pay is hourly.

@@ -122,7 +122,7 @@ In order of importance:
 - More important: [Zones, Regions and disaster recovery](../../site/subject.html?id=survive) `survive`: backup, DR and business continuity.
 - More important: [Log files and small scripts](../../site/subject.html?id=scripts) `scripts`: Python, PowerShell or shell scripting.
 - More important: [Windows administration: PowerShell scripts, Active Directory and Windows Server](../../site/subject.html?id=windows) `windows`: PowerShell scripting and Windows administration are named: safe scripts, running them on many servers, and service accounts.
-- More important: [Operating system basics](../../site/subject.html?id=os) `os` and [Linux quick review](../../site/subject.html?id=linux-short) `linux-short`: Windows and Linux administration; `os` leads to the DevOps guide's section on Windows Server and PowerShell.
+- More important: [Operating system basics](../../site/subject.html?id=os) `os` and [Linux quick review](../../site/subject.html?id=linux-short) `linux-short`: Windows and Linux administration; the first subject leads to the DevOps guide's section on Windows Server and PowerShell.
 - More important: [AWS core services](../../site/subject.html?id=aws-core) `aws-core`: hands-on AWS is required.
 - More important: [Talk to leaders about risk and cost](../../site/subject.html?id=risk) `risk`: cost efficiency and governance.
 - More important: [The recruiter call](../../site/subject.html?id=recruiter) `recruiter`: the level and office questions come first.

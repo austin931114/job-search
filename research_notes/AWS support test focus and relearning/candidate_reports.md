@@ -20,12 +20,12 @@ Candidates describe a multiple-choice technical section on networking and OS or 
 - **O1.** Blind, 2021-08-27, CSE (the poster wrote for a friend), read. [Blind](https://www.teamblind.com/post/Amazon-cloud-support-engineer-b1PuxLjW)
 - **O2.** Blind, 2022-03-24, CSE (the poster accepted a remote US offer), read. [Blind](https://www.teamblind.com/post/Amazon-Cloud-Support-Engineer-rkJKnVDL)
 - **O3.** Blind, 2023-02-27, CSA or CSE internship thread. An Amazon-tagged commenter recalls an OA taken long ago. Read. [Blind](https://www.teamblind.com/post/cloud-support-associateengineer-aws-recruiter-interview-eucgsmyo)
-- **O4.** Medium, 2024-03-05, CSA (India), summary only (direct fetch: HTTP 403). [Medium](https://vanshikagoel01.medium.com/amazon-csa-cloud-support-associate-2024-interview-experience-2e7f0b8cf004)
+- **O4.** A candidate's personal blog, 2024, CSA (India), summary only (direct fetch: HTTP 403). O4 and O9 have no link, because the address names a private person.
 - **O5.** GeeksforGeeks, 2019, CSA, Bangalore campus drive, read. [GfG](https://www.geeksforgeeks.org/aws-cloud-support-associate-interview-experience/)
 - **O6.** GeeksforGeeks, October 2020, CSA, Hyderabad campus drive held online, read. [GfG](https://www.geeksforgeeks.org/interview-experiences/amazon-aws-interview-experience-for-cloud-support-associate-2020/)
 - **O7.** tipszon.com, first-person, CSA campus drive in April 2021, posted 2022-03-07, India, read. [Tipszon](https://www.tipszon.com/2022/03/how-to-prepare-for-amazon-cloud-support-associate-interview.html)
 - **O8.** GeeksforGeeks, CSA on-campus, drive date not given (page updated 2023-11-07), read. Its interview lists are nearly identical to O6's, so O6 and O8 may be the same candidate. [GfG](https://www.geeksforgeeks.org/interview-experiences/aws-interview-experience-for-cloud-support-associate-on-campus/)
-- **O9.** Medium, CSA campus drive, date not visible, summary only. [Medium](https://ashishnagpal2498.medium.com/amazon-cloud-support-associate-interview-experience-selection-process-ad922fea1c64)
+- **O9.** A candidate's personal blog, CSA campus drive, date not visible, summary only (no link, see O4).
 - **O10.** Glassdoor, March 2020, CSA, summary only. [Glassdoor HK, CSA](https://www.glassdoor.com.hk/Interview/Amazon-Cloud-Support-Associate-Interview-Questions-EI_IE6036.0,6_KO7,30.htm)
 - **O11.** techyield.blogspot.com, 2019-06-30, CSA, read. An unattributed entry in a compiled list of candidate reports, not the blogger's own. It may be copied from Glassdoor. [Techyield](https://techyield.blogspot.com/2019/06/amazon-cloud-support-associate.html)
 - **O12.** Glassdoor, CSA, date not visible, summary only, exact page not confirmed. [Glassdoor CSA search page](https://www.glassdoor.com/Interview/amazon-cloud-support-associate-interview-questions-SRCH_KO0,30.htm); [Glassdoor CSA p.2](https://www.glassdoor.com/Interview/Amazon-Cloud-Support-Associate-Interview-Questions-EI_IE6036.0,6_KO7,30_IP2.htm)
@@ -52,7 +52,7 @@ Candidates describe a multiple-choice technical section on networking and OS or 
 
   ([O6](https://www.geeksforgeeks.org/interview-experiences/amazon-aws-interview-experience-for-cloud-support-associate-2020/))
 - **O7 (2021, CSA campus):** 2 parts. The first was a work simulation: an inbox of many emails, each with multiple-choice questions, and the author's advice was to think as the client would. The second was a computer networks multiple-choice test, which anyone who had covered the standard syllabus could mostly answer. ([O7](https://www.tipszon.com/2022/03/how-to-prepare-for-amazon-cloud-support-associate-interview.html))
-- **O4 (2024, CSA):** 3 sections, no time limit, not proctored. Roughly 50 to 75 questions tested technical knowledge, and a closing behavioral section tested culture fit. ([O4](https://vanshikagoel01.medium.com/amazon-csa-cloud-support-associate-2024-interview-experience-2e7f0b8cf004))
+- **O4 (2024, CSA):** 3 sections, no time limit, not proctored. Roughly 50 to 75 questions tested technical knowledge, and a closing behavioral section tested culture fit. (O4)
 - **CSE reports, dates not visible:** O14 reported 60 questions in domain areas, after a recruiter call. O15 reported a 2.5-hour assessment. O16's reviews described 2 parts, technical (systems and networking) and behavioral. One O16 reviewer gave about 80 minutes, another described general Linux and networking basics, and one said their OA was about culture and values. ([O14](https://www.glassdoor.co.uk/Interview/Amazon-Cloud-Support-Engineer-Interview-Questions-EI_IE6036.0,6_KO7,29.htm); [O15](https://www.glassdoor.ie/Interview/Amazon-Web-Services-Cloud-Support-Engineer-Interview-Questions-EI_IE7470741.0,19_KO20,42.htm); [O16](https://www.glassdoor.com/Interview/Amazon-AWS-Cloud-Support-Engineer-Interview-Questions-EI_IE6036.0,6_KO7,33.htm))
 - **O17 (April 2022, CSA):** about 4 sections in 120 minutes. ([O17](https://www.naukri.com/code360/interview-experiences/amazon/amazon-interview-experience-cloud-support-associate-apr-2022-exp-0-2-years))
 - **O18 (2020 or 2021, CSA):** an 80-minute job simulation. ([O18](https://www.naukri.com/code360/interview-experiences/amazon/amazon-interview-experience-off-campus-jan-2021-2))
@@ -63,7 +63,7 @@ Candidates describe a multiple-choice technical section on networking and OS or 
 - **Older Indian campus formats:**
   - O5 (2019): 20 aptitude multiple-choice questions, a moderate-to-hard section on OS, DBMS, networks and troubleshooting, and 2 coding problems in 30 minutes. There was no negative marking. About 600 students sat it and 54 reached interviews. ([O5](https://www.geeksforgeeks.org/aws-cloud-support-associate-interview-experience/))
   - O8: a multiple-choice test on networking, OS and databases, plus behavioral items based on the Leadership Principles. ([O8](https://www.geeksforgeeks.org/interview-experiences/aws-interview-experience-for-cloud-support-associate-on-campus/))
-  - O9: aptitude, then OS and networking with heavy weight on the OSI layers, then a cloud and database section. ([O9](https://ashishnagpal2498.medium.com/amazon-cloud-support-associate-interview-experience-selection-process-ad922fea1c64))
+  - O9: aptitude, then OS and networking with heavy weight on the OSI layers, then a cloud and database section. (O9)
 - **Vendor:** JobTestPrep says the AWS OA takes 75 to 90 minutes. It sells a 24-question Cloud Support Engineer technical test on IP addressing and routing, DNS resolution, firewalls and network security, and HTTP response codes, including a stateful-firewall item. This was seen as a summary only. It is a seller's claim, not evidence of Amazon's content. ([JobTestPrep](https://www.jobtestprep.com/aws-assessment-test))
 - **Amazon (as recorded in 02):** the Work Simulation asks you to answer a customer question, choose how to resolve an issue, read a chart, and find information in several sources. Amazon publishes nothing about the Technical Competency Test. ([Amazon assessments page](https://atoz.amazon/en-us/jobs/hiring-process/assessments), via 02)
 
@@ -78,7 +78,7 @@ Candidates describe a multiple-choice technical section on networking and OS or 
 | [O17](https://www.naukri.com/code360/interview-experiences/amazon/amazon-interview-experience-cloud-support-associate-apr-2022-exp-0-2-years) | 2022 | CSA | about 4 sections | 120 min |
 | [O15](https://www.glassdoor.ie/Interview/Amazon-Web-Services-Cloud-Support-Engineer-Interview-Questions-EI_IE7470741.0,19_KO20,42.htm) | not visible | CSE | not given | 2.5 h |
 | [O14](https://www.glassdoor.co.uk/Interview/Amazon-Cloud-Support-Engineer-Interview-Questions-EI_IE6036.0,6_KO7,29.htm) | not visible | CSE | 60 | not given |
-| [O4](https://vanshikagoel01.medium.com/amazon-csa-cloud-support-associate-2024-interview-experience-2e7f0b8cf004) | 2024 | CSA | about 50 to 75 | no limit |
+| O4 | 2024 | CSA | about 50 to 75 | no limit |
 | [O19](https://www.naukri.com/code360/interview-experiences/amazon-web-services-pvt-ltd/interview-experience-mar-2023-exp-0-2-years-2-8906) | 2023 | AWS India | 10 | not given |
 | [O5](https://www.geeksforgeeks.org/aws-cloud-support-associate-interview-experience/) | 2019 | CSA campus | 20 aptitude, an OS/DBMS/networks section, 2 coding | 30 min for coding |
 | [JobTestPrep](https://www.jobtestprep.com/aws-assessment-test) (vendor) | 2026 page | CSE | 24 technical | 75 to 90 min for the whole OA |
@@ -89,7 +89,7 @@ Candidates describe a multiple-choice technical section on networking and OS or 
 - **Glassdoor CSA page:** it shows an average difficulty of about 3.2 out of 5. That rates the whole hiring process, not the OA (summary only). ([Glassdoor CSA](https://www.glassdoor.com/Interview/Amazon-Cloud-Support-Associate-Interview-Questions-EI_IE6036.0,6_KO7,30.htm))
 
 #### Navigation, adaptivity, proctoring
-- **Proctoring:** [O6](https://www.geeksforgeeks.org/interview-experiences/amazon-aws-interview-experience-for-cloud-support-associate-2020/) (2020) had no web proctoring, and [O4](https://vanshikagoel01.medium.com/amazon-csa-cloud-support-associate-2024-interview-experience-2e7f0b8cf004) (2024) was not proctored.
+- **Proctoring:** [O6](https://www.geeksforgeeks.org/interview-experiences/amazon-aws-interview-experience-for-cloud-support-associate-2020/) (2020) had no web proctoring, and O4 (2024) was not proctored.
 - **Negative marking:** none in [O5](https://www.geeksforgeeks.org/aws-cloud-support-associate-interview-experience/) or [O6](https://www.geeksforgeeks.org/interview-experiences/amazon-aws-interview-experience-for-cloud-support-associate-2020/).
 - **Adaptivity and going back:** no report covers either (see Gaps).
 
@@ -177,7 +177,7 @@ The specific facts appear in interview reports. Ports appear in 8 sources, the T
 The commands named in I6 are: `ls -la`, kill, ps, traceroute, netstat, route, free, vmstat, iostat, crontab, uptime, nslookup, grep, fstab, ping, telnet, tcpdump, strace and mdadm.
 
 #### Topic-level OA counts (no specific facts named)
-- **Networking in general:** 13 of 21 OA reports, from 2019 to 2024: O1, O2, O5, O6, O7, O8, O9, O11, O12, O16, O19, O20, O21. ([O1](https://www.teamblind.com/post/Amazon-cloud-support-engineer-b1PuxLjW); [O2](https://www.teamblind.com/post/Amazon-Cloud-Support-Engineer-rkJKnVDL); [O12](https://www.glassdoor.com/Interview/amazon-cloud-support-associate-interview-questions-SRCH_KO0,30.htm); others linked in the source key)
+- **Networking in general:** 13 of 21 OA reports, from 2019 to 2024: O1, O2, O5, O6, O7, O8, O9, O11, O12, O16, O19, O20, O21. ([O1](https://www.teamblind.com/post/Amazon-cloud-support-engineer-b1PuxLjW); [O2](https://www.teamblind.com/post/Amazon-Cloud-Support-Engineer-rkJKnVDL); [O12](https://www.glassdoor.com/Interview/amazon-cloud-support-associate-interview-questions-SRCH_KO0,30.htm); the others are in the source key)
 - **OS or Linux:** 8 reports: O1 (bash), O5, O6, O8, O9, O11, O16, O19.
 - **Troubleshooting, named as a topic:** 4 reports: O5, O11, O12, O19.
 - **Database questions:** 3 reports, all campus drives: O5, O8, O9. O6 had a database self-rating only.
@@ -257,7 +257,7 @@ I found no candidate report of profile-specific technical questions in the OA, f
 - **O3 (Blind, 2023):** an Amazon-tagged commenter recalled, from long ago, that the assessment depends on the candidate's domain. ([O3](https://www.teamblind.com/post/cloud-support-associateengineer-aws-recruiter-interview-eucgsmyo))
 - **O14 (Glassdoor UK, CSE, undated):** 60 questions in domain areas. ([O14](https://www.glassdoor.co.uk/Interview/Amazon-Cloud-Support-Engineer-Interview-Questions-EI_IE6036.0,6_KO7,29.htm))
 - **02 notes:** a March 2026 Glassdoor reviewer said questions depend on the domain of the role. This comes from your notes and was not found again in this run. (Source: `02-amazon-support-engineer-ii.md`)
-- **Campus OAs** gave everyone database questions: O5 (DBMS), O8 (databases), O9 (a cloud and database section). ([O5](https://www.geeksforgeeks.org/aws-cloud-support-associate-interview-experience/); [O8](https://www.geeksforgeeks.org/interview-experiences/aws-interview-experience-for-cloud-support-associate-on-campus/); [O9](https://ashishnagpal2498.medium.com/amazon-cloud-support-associate-interview-experience-selection-process-ad922fea1c64))
+- **Campus OAs** gave everyone database questions: O5 (DBMS), O8 (databases), O9 (a cloud and database section). ([O5](https://www.geeksforgeeks.org/aws-cloud-support-associate-interview-experience/); [O8](https://www.geeksforgeeks.org/interview-experiences/aws-interview-experience-for-cloud-support-associate-on-campus/); O9)
 - **Blind, 2024-09-24, "AWS Cloud Support Eng. Specialty":** a candidate holding a CSE II offer ran a poll with 4 options: Big Data, Analytics, Windows, Database. An Amazon-tagged CSE replied:
   - the options are the domains or profiles AWS uses to classify its services;
   - Big Data includes Analytics; Database is a decent choice; Windows is a dead end;

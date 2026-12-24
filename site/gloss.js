@@ -5,10 +5,11 @@
 // window.GLOSSARY to the role's terms then related terms (these are underlined), and window.GLOSSARY_ALL to
 // every term (a "Related" link may open any of them). A merged card shows its main wording only.
 (function () {
-  var P = window.Prep || null;
-  var LIST = window.GLOSSARY || [];
+  // In Node (check-data.js) there is no page: then this file only gives marks(), below.
+  var PAGE = typeof window === 'object' ? window : {}, P = PAGE.Prep || null;
+  var LIST = PAGE.GLOSSARY || [];
   var ALL = {};
-  (window.GLOSSARY_ALL || LIST).forEach(function (g) { if (!ALL[g.id]) ALL[g.id] = g; });
+  (PAGE.GLOSSARY_ALL || LIST).forEach(function (g) { if (!ALL[g.id]) ALL[g.id] = g; });
   function get(id) { return BY[id] || ALL[id]; }
   function inRole(g) { return !P || P.inRole(g); }
   function word() { return P && P.testWord ? P.testWord() : 'test'; }
@@ -32,14 +33,22 @@
     var l = LOOK[k] || (LOOK[k] = []);
     if (l.indexOf(id) < 0) l.push(id);
   }
+  // The ways a card's term is written. An empty spelling would match everywhere, without end, and freeze the page, so it is
+  // left out. (check-data.js reports it.) The card's own name counts too when it differs from a spelling only in capital
+  // letters, a hyphen or a plural s: a card with "opentelemetry" also marks "OpenTelemetry". Any other name stays out, because
+  // the author left it out on purpose: "Process" is an ordinary word, so that card marks only "hung process" and the like.
+  function same(m) { return norm(String(m).replace(/-/g, ' ')).replace(/s$/, ''); }
+  function spellings(g) {
+    var out = (g.match && g.match.length ? g.match : [g.term]).filter(function (m) { return /\S/.test(m || ''); }), known = out.map(same);
+    [g.term, g.full].forEach(function (n) { if (n && known.indexOf(same(n)) >= 0 && out.indexOf(n) < 0) out.push(n); });
+    return out;
+  }
   function build() {
     var have = {};
     LIST.forEach(function (g) {
       if (BY[g.id]) return;
       BY[g.id] = g;
-      (g.match && g.match.length ? g.match : [g.term]).forEach(function (m) {
-        // An empty spelling would match everywhere, without end, and freeze the page. (check-data.js reports it too.)
-        if (!/\S/.test(m || '')) return;
+      spellings(g).forEach(function (m) {
         var k = norm(m);
         add(k, g.id); add(k + 's', g.id); add(k + 'es', g.id);
         if (!have[k]) { have[k] = true; (g.code ? CODE_PATS : PATS).push(m); }
@@ -98,6 +107,14 @@
     }
     while ((m = find())) { at = m.index + (m[0].length || 1); fn(m); }
   }
+  // marks(g, text): is a spelling of this card in the text? check-data.js asks it whether a card marks its own name.
+  function marks(g, text) {
+    var hit = false;
+    if (g.cased) spellings(g).forEach(function (m) { CASED[m] = true; });
+    each(pattern(spellings(g)), text, function () { hit = true; });
+    return hit;
+  }
+  if (typeof window !== 'object') { module.exports = { marks: marks }; return; }
 
   function termButton(id, text) {
     var b = document.createElement('button');
