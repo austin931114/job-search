@@ -62,7 +62,7 @@ const INVITE = /^(please )?take (this|a|an)\b.*\b(test|assessment)\b/i;
 const LOGIN = /(^|\.)(glassdoor|linkedin|teamblind|1point3acres)\./;
 
 // ---------------------------------------------------------------- the site's data and its engine, without a browser
-const w = { console, URLSearchParams, location: { search: '', protocol: 'file:', hash: '' }, localStorage: { getItem: () => null, setItem() {} }, document: {}, addEventListener() {} };
+const w = { console, URLSearchParams, location: { search: '', protocol: 'file:', hash: '' }, localStorage: { getItem: () => null, setItem() {} }, history: { state: null, replaceState() {}, pushState() {} }, document: {}, addEventListener() {} };
 w.window = w; vm.createContext(w);
 const run = (f) => vm.runInContext(fs.readFileSync(path.join(SITE, f), 'utf8'), w, { filename: f });
 run('data/files.js'); run('common.js');
