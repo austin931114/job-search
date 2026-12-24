@@ -663,7 +663,7 @@ Prep.ready(function (R) {
     function part(k, label) { return c[k].n ? label + ' ' + c[k].right + ' of ' + c[k].n + ' right' : ''; }
     if (tl.lucky) facts.push('<b>' + P.esc(tl.lucky + (tl.lucky === 1 ? ' right answer was a guess' : ' right answers were guesses')) + '</b>, so ' + tl.known + ' of ' + total + ' count as known. Study next counts it the same way.');
     if (tl.sureWrong) facts.push('<b>' + tl.sureWrong + ' wrong although you were sure.</b> Read ' + (tl.sureWrong === 1 ? 'it' : 'them') + ' first: you would have said ' + (tl.sureWrong === 1 ? 'it' : 'them') + ' in the interview.');
-    if (marked) facts.push(P.esc([part('sure', 'Sure:'), part('unsure', 'Not sure:'), part('guess', 'Guess:')].filter(Boolean).join('. ')) + '.');
+    if (marked && (right < total || c.unsure.n || c.guess.n)) facts.push(P.esc([part('sure', 'Sure:'), part('unsure', 'Not sure:'), part('guess', 'Guess:')].filter(Boolean).join('. ')) + '.');
     $('rFacts').innerHTML = facts.map(function (x) { return '<li>' + x + '</li>'; }).join('');
     $('rFacts').classList.toggle('hidden', !facts.length);
     // A quiz that came from "Check me" on a subject page ticks "I can do this" when every answer was right without a guess.

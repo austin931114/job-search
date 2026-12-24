@@ -124,6 +124,8 @@
       ],
       q: "Your dashboard and finance disagree. What do you do?",
       a: "First I ask questions, because I do not know yet who is right. What does each number include: refunds, tax, discounts? Which date does each one use, and in which time zone? When was each one pulled? Which system have we agreed to trust? Then I fix one period and compare the two at the lowest level both have, usually the order ID. That gives me three lists: rows only in mine, rows only in theirs, and rows in both with different amounts. Each list usually has one cause, so I put a dollar figure on each. I stop when the causes add up to the gap, and I say what is still open. Then I write to both teams: the right figure, why the two differ, and which one to use. If the gap will come back, I add a daily check.",
+      short: "I do not guess who is right. I first ask what each number includes, which date and time zone it uses, and when it was pulled. Then I compare one period at the order ID: rows only in mine, rows only in theirs, and rows with different amounts. I put a dollar figure on each cause until they add up to the gap, and tell both teams which number to use.",
+      points: ["**Questions first.** Ask what each number includes, which date and time zone it uses, and when it was pulled.", "**Three lists.** Fix one period and compare at the order ID: only in mine, only in theirs, different amounts.", "**A dollar per cause.** Put an amount on each cause, and stop when they add up to the gap.", "**Tell both teams.** Give the right figure, why the two differ, and which one to use."],
       basis: "know",
       s: "k-bi j-onebrief",
       deep: [
@@ -204,6 +206,8 @@
       ],
       q: "This query is slow. What do you do?",
       a: "First I ask whether it needs to be fast, and for whom. Then I open the query plan, because it shows which step takes the time. I look for three things. Is it reading too much? If so, I pick only the columns I need and filter on the date column, so the database can skip most of the table. Is a join making extra rows? If the row count jumps after a join, I total one side first. Is the same heavy work running again and again? If a dashboard adds up the same table all day, I build a summary table once each morning. Only then do I think about a bigger machine, because that can hide the problem and costs more per hour. I change one thing at a time, and I check that the answer is still the same.",
+      short: "First I ask whether it needs to be fast, and for whom. Then the query plan shows me the slow step: reading too much, a join that adds rows, or the same heavy work running all day. The fixes are fewer columns and a date filter, totaling one side first, or a summary table. A bigger machine comes last, and I check that the answer stays the same.",
+      points: ["**Ask who needs it.** Check whether it must be fast, and for whom, before tuning.", "**Read the plan.** The query plan shows which step takes the time.", "**Three causes.** Too much data read, a join that adds rows, or heavy work repeated all day.", "**Matching fixes.** Fewer columns and a date filter, total one side first, or a summary table.", "**Bigger machine last.** Change one thing at a time and check the answer stays the same."],
       basis: "know",
       s: "sf-profile bq-compute",
       deep: [
@@ -277,6 +281,8 @@
       ],
       q: "How do you design a data model?",
       a: "I use Kimball's four steps. First I pick the business process, for example charging sessions. Second I state the grain in one sentence: one row per charging session. I do that before I pick columns, because every column has to fit it. Third I list the dimensions, meaning the who, what, where and when: driver, station and date. Fourth I pick the numbers at that grain, like energy and minutes. Fees have a different grain, because one session can have several fee lines. So they get their own fact table, or I total them to the session first. The result is a star, with the fact table in the middle. I put a unique test on the key to prove the grain, and I try the model on two or three real questions before I build more.",
+      short: "I use Kimball's four steps: pick the business process, state the grain in one sentence, list the dimensions, and pick the numbers at that grain. For charging sessions that is one row per session, with driver, station and date as dimensions. Fees have several lines per session, so they get their own fact table. The result is a star, and a unique test on the key proves the grain.",
+      points: ["**Four steps.** Business process, grain, dimensions, then the numbers at that grain.", "**Grain in one sentence.** One row per charging session, stated before picking any column.", "**Different grain, own table.** Fees with several lines per session get their own fact table, or are totaled first.", "**Star shape.** The fact table sits in the middle, with driver, station and date around it.", "**Prove it.** A unique test on the key, and two or three real questions before building more."],
       basis: "know",
       s: "kb-4step kb-grain",
       deep: [

@@ -103,15 +103,16 @@ Study sheet for the job family: [Implementation, technical account and customer 
 - More important: [SQL](../../site/subject.html?id=sql) `sql`: database best practices are required ([1]).
 - More important: [Git](../../site/subject.html?id=git) `git` and [Terraform](../../site/subject.html?id=terraform) `terraform`: GitHub administration, and Terraform's page has the site's Ansible section ([27]).
 - More important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories` and [Walk me through your project](../../site/subject.html?id=project) `project`: the disagreement question and the project presentation ([10]).
+- More important: [Integration platforms: iPaaS, managed ELT and system flows](../../site/subject.html?id=ipaas) `ipaas`: Workato, MuleSoft and Boomi, point to point against a hub, batch against events, and retries.
+- More important: [Access lifecycle: joiners, movers and leavers](../../site/subject.html?id=access-life) `access-life`: joiner, mover and leaver flows from Workday into identity, a likely exercise.
 - Less important: [Pipelines: build, test, release](../../site/subject.html?id=pipeline) `pipeline`; [Windows accounts, PCs and the IT service desk](../../site/subject.html?id=it-desk) `it-desk` (its tickets section covers change approvals and the change advisory board, [27]); [Application analyst work: reports, audits, testing and records requests](../../site/subject.html?id=it-analyst) `it-analyst`; [Permissions: IAM, credentials and secrets](../../site/subject.html?id=iam) `iam`; [Attacks, encryption and hashing](../../site/subject.html?id=websec) `websec`; [Lead an incident](../../site/subject.html?id=incident) `incident`, [It stops halfway, fails sometimes, or works only here](../../site/subject.html?id=patterns) `patterns` and [How to search for a fault, out loud](../../site/subject.html?id=method) `method`; [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile`; [Why this job, and why them?](../../site/subject.html?id=why) `why`; [Work authorization and citizenship](../../site/subject.html?id=hire-auth) `hire-auth`; [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay`.
 - Less important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`, [Online tests](../../site/subject.html?id=tests) `tests`, [Before any online test: the rules, the setup and the pace](../../site/subject.html?id=oa-start) `oa-start`, [CodeSignal and HackerRank](../../site/subject.html?id=oa-code) `oa-code` and [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: Torc gives engineering roles coding assessments and named HackerRank CodePair in 2019 ([4]); no reports either way for this role, so treat them as a risk check. Add [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools` for the AI question.
+- Less important: [Employer market: Torc Robotics](../../site/subject.html?id=market-torc) `market-torc`: Level 4 trucks, hub-to-hub lanes, driver-out and the safety case, for "why Torc".
 - Can skip: none. No source shows a round that leaves a topic out.
 
 Missing from the site (as of 2026-12-23; [27]):
-- Integration platforms (Workato, MuleSoft, Boomi) and patterns: point to point against a hub, batch against events.
-- HR to identity to finance flows: joiner, mover and leaver, and Workday feeding an identity platform through SCIM.
+- HR to finance flows: how a hire, a job change or a departure reaches the finance systems.
 - GitHub organization administration: branch protection, rulesets, required reviews and audit logs.
-- Self-driving truck basics for "why Torc": Level 4, hub-to-hub lanes, driver-out, the safety case.
 
 ## Gaps and how to answer them (Less important)
 
