@@ -229,9 +229,20 @@
         "A MySQL source needs `binlog_format` set to `ROW`. On RDS, it also needs automatic backups, and the log must be kept long enough. [[dms_my]]"
       ] },
     upgrade: {
+      next: [
+        { q: "An hour of downtime is too much. What do you do?", a: "On RDS, I'd use a blue/green deployment: the new version runs next to the old one and stays in sync. The switch usually takes less than a minute. [[rds_bg]]" },
+        { q: "Everything is slow after the upgrade. What do you check first?", a: "The statistics, because the planner may not have any yet, so I run `ANALYZE`. Then I compare the plans, because the new version may pick other ones. [[rds_major]]" },
+        { q: "The upgrade is refused. Why?", a: "An old replication slot, an unfinished prepared transaction, or an extension that isn't supported. On your own server, `pg_upgrade --check` looks for problems and changes nothing. [[rds_major pg_pgupg]]" }
+      ],
       deep: [
         "When you upgrade to PostgreSQL 18 or later, `pg_upgrade` carries most statistics over. RDS still advises running `ANALYZE`. [[pg_pgupg rds_major]]",
         "Extensions aren't upgraded for you on RDS. Run `ALTER EXTENSION ... UPDATE` afterwards. [[rds_major]]"
+      ] },
+    ddl: {
+      next: [
+        { q: "Which new column rewrites the whole table?", a: "In PostgreSQL, one whose value is different for each row. A constant default is fine. [[pg_alter]]" },
+        { q: "How do you fill the new column for the old rows?", a: "In small batches, because one huge update holds its locks to the end and makes the replicas fall behind." },
+        { q: "The migration failed halfway. Can you undo it?", a: "In PostgreSQL yes, if it ran inside a transaction. In MySQL no, because `ALTER TABLE` commits everything before it. [[my_implicit]]" }
       ] },
     disk: {
       next: [
@@ -239,10 +250,21 @@
         { q: "Our tempdb is full. What do you do?", a: "Find the session that uses it, and what it runs. A restart empties tempdb, but it also stops everyone, and the same query will fill it again. [[ms_tempdb]]" }
       ] },
     iostat: {
+      next: [
+        { q: "`%util` shows 100%. Is the disk the problem?", a: "Not by itself, because on SSDs 100% doesn't mean that the disk can't do more. Look at the time per request, and compare it with a good server. [[m_iostat]]" },
+        { q: "What do you look at in `vmstat`?", a: "The column `r`, and the swap columns `si` and `so`. More in `r` than the number of cores means a line for the CPU, and steady numbers in `si` and `so` mean too little memory. [[m_vmstat]]" },
+        { q: "What do `wa` and `st` mean in `vmstat`?", a: "`wa` is time in which the CPU had nothing to do but wait for the disk. `st` is time that the host took away from your virtual machine. [[m_vmstat]]" }
+      ],
       deep: [
         "On RDS, look at `DiskQueueDepth`, `ReadLatency`, `WriteLatency` and the IOPS metrics. For smaller gp2 volumes, `BurstBalance` shows if the credit ran out. [[kc_iops]]",
         "On RDS for PostgreSQL and MySQL, a gp3 volume under 400 GiB has 3,000 IOPS, and you can't buy more. From 400 GiB on, it starts at 12,000, and you can. [[rds_storage]]",
         "In `vmstat`, `wa` is time in which the CPU had nothing to do but wait for the disk. `st` is time that the host took away from your virtual machine. [[m_vmstat]]"
+      ] },
+    memory: {
+      next: [
+        { q: "How can the sort setting use up the whole server's memory?", a: "`work_mem` counts for each sort, not for each query, so a generous value and a hundred users can be too much. Give only the one big report a higher value. [[pg_mem]]" },
+        { q: "`free -h` shows almost nothing free. Is that a problem?", a: "Not by itself, because a database uses memory on purpose, to keep pages close. Look at `available`, which is what programs can still get. [[m_free]]" },
+        { q: "Is swap always bad?", a: "No, on RDS some swap is normal while enough memory stays free. On your own server you want zeros in `si` and `so`, because when it swaps, everything gets slow at once. [[kc_swap m_vmstat]]" }
       ] },
     joins: {
       next: [

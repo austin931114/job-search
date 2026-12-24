@@ -649,6 +649,8 @@
       ],
       q: "\"What does OTE mean, and why does sales operations care?\"",
       a: "OTE means on-target earnings: what a seller earns in a year at exactly 100% of quota, base pay plus variable pay. How much of it is variable differs by role and company, so ask. Sales operations cares because the plan has to fit the quota. If quotas are set too high, few people reach them, and good sellers leave. If they're too low, the company pays a lot for sales it would have made anyway. Operations often runs the numbers behind that: how many people reach quota, how much the plan costs at different outcomes, and whether accelerators above quota and clawbacks for early cancellations work as intended. For an analyst interview, I'd know these words and the logic, and leave the detailed commission math to the job itself.",
+      short: "OTE is on-target earnings: what a seller earns in a year at exactly 100% of quota, base pay plus variable pay. Sales operations cares because the pay plan has to fit the quota. Too high, and few people reach it and good sellers leave; too low, and the company pays a lot for sales it would have made anyway. So we check how many reach quota and what the plan costs.",
+      points: ["**The meaning.** What a seller earns in a year at 100% of quota: base plus variable pay.", "**Quota too high.** Few people reach it, and good sellers leave.", "**Quota too low.** The company pays a lot for sales it would have made anyway.", "**What operations checks.** How many reach quota, and what the plan costs at different outcomes.", "**Two more words.** An accelerator pays more above quota; a clawback takes back commission already paid."],
       basis: "know",
       s: "varicent count"
     }

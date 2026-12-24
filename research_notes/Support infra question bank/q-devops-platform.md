@@ -390,4 +390,4 @@ Dates are the post or review date as shown; "read" means read in full (WebFetch 
 - S39. Glassdoor, Anaplan Platform Engineer, London, 2025-12 (snippet): https://www.glassdoor.com/Interview/Anaplan-Interview-E695685-RVW102983969.htm ; Nioya Tech DevOps Engineer, Virginia, 2025-03 (snippet): https://www.glassdoor.co.in/Interview/Nioya-Tech-Devops-Engineer-Interview-Questions-EI_IE5871808.0,10_KO11,26.htm
 
 ### Related notes in this repository
-- `research/30-devops-interview-experiences-2026-12-22.md` already covers SRE-heavy sources (Reliability Whisperer, Bala Krishnan, GitLab AI interview rules, Datadog). Those were not repeated here.
+- `research/30-devops-interview-experiences-2026-12-22.md` already covers SRE-heavy sources (Reliability Whisperer, one candidate's personal blog, GitLab AI interview rules, Datadog). Those were not repeated here.
