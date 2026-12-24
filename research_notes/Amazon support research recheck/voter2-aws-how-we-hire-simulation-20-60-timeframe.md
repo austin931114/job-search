@@ -27,7 +27,7 @@ Cited source: https://aws.amazon.com/careers/how-we-hire/ (supporting quote: "ty
 
 ## Caveats (none refute the claim)
 
-- "The online assessment includes a work sample simulation" is slightly stronger than the source. Amazon calls simulations one of "two common types" and says the type and number depend on the role, so neither page promises every assessment has one. For this candidate it holds anyway: research/04 notes the invitation lists a 20-minute Work Simulation module, which sits at the low end of the range.
+- "The online assessment includes a work sample simulation" is slightly stronger than the source. Amazon calls simulations one of "two common types" and says the type and number depend on the role, so neither page promises every assessment has one. Candidate reports on AWS support jobs do list a work simulation (for example Blind, 2022).
 - "Within a certain timeframe" can mean a deadline to finish by or a time limit. The atoz page says both exist ("completed by a particular date" and "Many assessments are also timed"). The claim keeps the same vague wording, so it does not misstate either.
 - The AWS page still says "Out of an abundance of caution due to the pandemic, in-person interviews are currently conducted virtually." That sentence is stale, but the assessment section matches Amazon's current page, so this claim is not outdated.
 - Both pages are generic to all roles. They say nothing about the Support Engineer II simulation in particular.

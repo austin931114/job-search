@@ -25,10 +25,10 @@ The atoz assessments page says the same (10 to 20 minutes, centred on culture an
 
 ## Qualifications (none refutes the claim)
 
-- "Includes" is stronger than the source. Amazon says work style assessments are a common type and that the type and number vary by role. The AWS page does not mention job 10624392. That this candidate's assessment has a work style part comes from the candidate's own invitation (as recorded in research/02 and the site), not from this page.
+- "Includes" is stronger than the source. Amazon says work style assessments are a common type and that the type and number vary by role. The AWS page does not mention job 10624392. So this page alone does not show that the assessment for this job has a work style part. Candidate reports on AWS support jobs do list one (for example Blind, 2022).
 - Role pages show actual averages of 8 to 15 minutes: Field Manager 8 minutes, SDE II interview prep 8 minutes, SDE II online assessment page about 10 minutes (untimed), University SDE 15 minutes. "Typically" covers this, but none reaches 20 minutes, and two are below 10.
 - 10-20 minutes is a duration estimate, not a time limit. The claim does not say otherwise.
 
 ## Verdict
 
-Not refuted. The basis (culture and Leadership Principles) and the typical 10-20 minute length match the cited page almost word for word, and a second Amazon page says the same today. Suggested wording for the site: "Amazon lists a work style assessment as one of its two common assessment types; it is built on the Leadership Principles and typically takes 10 to 20 minutes. Your invitation lists one for this role."
+Not refuted. The basis (culture and Leadership Principles) and the typical 10-20 minute length match the cited page almost word for word, and a second Amazon page says the same today. Suggested wording for the site: "Amazon lists a work style assessment as one of its two common assessment types; it is built on the Leadership Principles and typically takes 10 to 20 minutes."

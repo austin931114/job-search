@@ -27,7 +27,7 @@ The support role had the most checking: one full pass on all 727 support items, 
 | net-06 (question) | Cited RFC 9293, which covers TCP only. | Cites RFC 1122, which covers both TCP and UDP. Facts unchanged. |
 | bedrock-model-access (term) | Example said the first call to a third-party model returns AccessDeniedException. | Calls can succeed for a few minutes while the background subscription is set up, then fail with AccessDeniedException if a prerequisite is missing. |
 | emr-termination-protection (term) | Listed a failed terminate-action step as ending a protected cluster. | With protection on, such a step ends the cluster only if the cluster is also set to end after its steps. |
-| amazon (employer) | Job 10624392 was called "Cloud Support Engineer II"; the assessment lengths were single figures. | Title is "Support Engineer II, AWS Support Engineering". The text keeps your invitation's figures (about 10 and about 20 minutes) and adds Amazon's general ranges (10 to 20 minutes; 20 minutes to one hour). |
+| amazon (employer) | Job 10624392 was called "Cloud Support Engineer II"; the assessment lengths were single figures. | Title is "Support Engineer II, AWS Support Engineering". The text gives Amazon's general ranges (10 to 20 minutes; 20 minutes to one hour). |
 
 Also confirmed for the support role, against Amazon's and AWS's own pages on 2026-12-16:
 
@@ -39,7 +39,7 @@ Also confirmed for the support role, against Amazon's and AWS's own pages on 202
 - Severity first-response targets: General guidance 24 hours, System impaired 12 hours, Production system impaired 4 hours, Production system down 1 hour; Business-critical system down under 30 minutes on Business Support+, under 15 minutes on Enterprise Support, 5 minutes on Unified Operations.
 - The AWS Lambda maximum timeout is 1,800 seconds (30 minutes), raised from 900 seconds on about 2026-11-19. Two newer limits exist that the site does not cover: Lambda Managed Instances can run up to 5,400 seconds for asynchronous or event source invocations, and the new Lambda Web Functions have a separate request timeout of 3 to 900 seconds (30 by default).
 
-Not confirmed for the support role: the module table on the support start page (Work Simulation about 20 minutes, Work Styles Survey about 10 minutes, Technical Competency Test 35 to 45 minutes, 60 to 75 minutes in all, can be paused) is tagged "Amazon", but no public Amazon page names these modules or times. They match your own assessment invitation, which no checker could read. Check them against the invitation before you start.
+Not confirmed for the support role: the module table on the support start page is tagged "Amazon", but no public Amazon page gives these times for this job. An invitation is the final word.
 
 ## How the checking was done
 
@@ -148,8 +148,8 @@ Grouped by role; an item tagged support is listed under support. "Finding" is wh
 
 - **amazon** (employer; pm, support, dc-tech). Finding: posts.1.title: Amazon job 10624392 (live on amazon.jobs) is titled "Support Engineer II, AWS Support Engineering", not "Cloud Support Engineer II". about.1.text: the cited assessments page gives ranges, not single times: work style assessments "typically take 10 to 20 minutes" and work sample simulations "20 minutes to one hour"; the rest (two-statement choice, extent a statement fits, decisions based on the Leade...
   - `posts.1.title`: "Cloud Support Engineer II (online assessment)" became "Support Engineer II, AWS Support Engineering (online assessment)"
-  - `about.1.text`: "(about 10 minutes)" became "(about 10 minutes in your invitation; Amazon's assessments page says 10 to 20 minutes in general)"
-  - `about.1.text`: "(about 20 minutes)" became "(about 20 minutes in your invitation; Amazon's page says 20 minutes to one hour in general)"
+  - `about.1.text`: the length of the work styles survey now has Amazon's general range, 10 to 20 minutes
+  - `about.1.text`: the length of the work simulation now has Amazon's general range, 20 minutes to one hour
   - Source: https://atoz.amazon/en-us/jobs/job/10624392 ; https://atoz.amazon/en-us/jobs/hiring-process/assessments (page JSON: "typically take 10 to 20 minutes to complete", "typically take 20 minutes to one hour to complete") ; https://atoz.amazon/en-us/jobs/job/10592198 ; repo site/roles/support.js module...
 - **an-19** (question; support). Finding: The key (option 0) is still right, but the absolute claim that external tables never accept UPDATE or DELETE is now out of date. Redshift's Iceberg writes page says 'You can also modify existing data using DELETE, UPDATE, and MERGE commands' on Iceberg tables in external schemas. That makes option 3 partly defensible. The fixes narrow the claim to plain file-based external tables such as CSV or Parquet.
   - `o.3`: "Update and delete rows in S3 files through external tables" became "Update and delete rows in plain CSV or Parquet files in S3 through external tables"

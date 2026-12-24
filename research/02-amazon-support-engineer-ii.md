@@ -12,7 +12,7 @@ Each claim below is labelled by source: Amazon, candidate report, vendor, or adv
 
 - The question content for each profile, the question count, the scoring, and the pass mark.
 - Whether the test is proctored or browser-locked. Amazon's assessments page says nothing about either.
-- Whether choosing fewer than 3 profiles helps or hurts.
+- Whether choosing fewer profiles helps or hurts.
 - The reapply wait after a fail. Candidates on Blind report 6 months (2019 and 2024). Amazon publishes no rule.
 - The US shift pattern for this job, and which Unified Operations team role it maps to.
 

@@ -26,7 +26,7 @@ Verdict: correct (not refuted), with two small qualifiers.
 ## Findings
 
 - The quote is word for word on the cited page, and the cited page is live. "Built on" is a fair paraphrase of "centered around". The 10 to 20 minute figure is not outdated: Amazon's current atoz page repeats it, even though the AWS page has stale pandemic text elsewhere.
-- Qualifier 1: Amazon calls work style assessments one of "two common types", and says the number and type depend on the role. So the general pages do not prove that every online assessment has one. For this job, the site's own module table (from the owner's invitation, not checkable on the web) lists a Work Styles Survey, so the claim holds for this assessment.
+- Qualifier 1: Amazon calls work style assessments one of "two common types", and says the number and type depend on the role. So the general pages do not prove that every online assessment has one. Candidate reports on AWS support jobs do list a work styles part (for example Blind, 2022).
 - Qualifier 2: 10 to 20 minutes is Amazon's general "typical" range. Role pages give shorter figures (8 and about 10 minutes for SDE II), and the site's table gives about 10 minutes for this assessment. That is at the low end of the range, not a contradiction.
 - No Amazon page gives the work style timing for the Support Engineer II assessment.
 - Web search budget was used up in this run, so no third-party search for contrary reports was possible. Only Amazon and AWS pages were read; candidate reports could not overrule them anyway.

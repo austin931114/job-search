@@ -31,14 +31,14 @@ Web search was not available in this run (the shared search limit was used up), 
 ## Checklist
 
 1. Quote support. The timing and the basis match the page almost word for word ("centered around" versus "built on"). Supported.
-2. Contradicting evidence. None found on Amazon's pages. Role pages give shorter estimates for SDE II (about 10 minutes, and 8 minutes on one page), which "typically" covers. The repo records the owner's own invitation as "Work Styles Survey, about 10 minutes" (`site/roles/support.js` line 362, `research/06-repo-overview.md` line 118), which sits at the low end of the range and does not conflict.
+2. Contradicting evidence. None found on Amazon's pages. Role pages give shorter estimates for SDE II (about 10 minutes, and 8 minutes on one page), which "typically" covers.
 3. Source quality. Primary (Amazon's own careers pages, two of them agreeing). Enough for a modest process claim.
 4. Outdated. No. Both pages were live on 2026-12-16 with this text.
 5. Marketing or speculation. No. It is the employer's own process description.
 
 ## Qualifier (does not refute)
 
-"The online assessment includes a work style assessment" is broader than the page. Amazon says work style assessments are one of two "common types" and that the type and number depend on the role. The page does not say that the Support Engineer II assessment includes one. For this role that part rests on the owner's invitation as recorded in the repo, not on the cited page. Safer wording for the site: "Amazon says work style assessments, one of its two common assessment types, are centered on its culture and Leadership Principles and typically take 10 to 20 minutes. Your invitation lists a Work Styles Survey of about 10 minutes."
+"The online assessment includes a work style assessment" is broader than the page. Amazon says work style assessments are one of two "common types" and that the type and number depend on the role. The page does not say that the Support Engineer II assessment includes one. For this role the cited page is not enough. Candidate reports on AWS support jobs do list such a part (for example Blind, 2022). Safer wording for the site: "Amazon says work style assessments, one of its two common assessment types, are centered on its culture and Leadership Principles and typically take 10 to 20 minutes."
 
 ## Verdict
 

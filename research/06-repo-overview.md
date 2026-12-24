@@ -110,16 +110,9 @@ The only outside request the pages make is for video thumbnails from `i.ytimg.co
 
 ## Assessment preparation
 
-### What the real assessment contains, as the repo records it
+### What the repo says about the assessment
 
-| Module | Length | Source in the repo |
-|---|---|---|
-| Work Simulation | About 20 minutes | `aws-support-prep/index.html:179` |
-| Work Styles Survey | About 10 minutes | `aws-support-prep/index.html:180` |
-| Technical Competency Test, up to 3 role profiles | 35 to 45 minutes | `aws-support-prep/index.html:181` |
-| Feedback survey, optional, not scored | Not given | `aws-support-prep/index.html:182` |
-
-The start page says the assessment is untimed, takes 60 to 75 minutes, and can be paused and resumed (`aws-support-prep/index.html:185`). Amazon publishes no question content, question count, scoring method, or pass mark (`README.md:53`).
+The start page has a table of the parts with their lengths (`aws-support-prep/index.html:179-185`). Public sources give this much: Amazon's assessments page puts a work simulation at 20 minutes to an hour and a work style survey at 10 to 20 minutes, and candidates report a technical part with a choice of profiles. Amazon publishes no question content, question count, scoring method, or pass mark (`README.md:53`).
 
 ### Topics and profiles covered
 
@@ -214,7 +207,7 @@ The repo holds three plans. The first is the current one.
 
 Both tiers together are 5 hours 5 minutes (my sum). "Can skip": the videos and reading, the official AWS practice sets, the quiz's Second pass and Test modes, and the background section (`aws-support-prep/index.html:106-113`).
 
-**Test-day checklist**, 8 items (`aws-support-prep/index.html:160-170`): reply to the recruiter's 6 questions first; a laptop, a stable connection, and a quiet 90 minutes; close chat tools and AI tools because the work must be yours alone; choose the three profiles decided in advance; remove clearly wrong options and move on; in the simulation prefer the response that owns the problem, asks for the missing fact, and gives a next step and a time; answer the work styles survey as you really work; pause only between modules.
+**Test-day checklist**, 8 items (`aws-support-prep/index.html:160-170`): reply to the recruiter first; a laptop, a stable connection, and a quiet 90 minutes; close chat tools and AI tools because the work must be yours alone; choose the profiles decided in advance; remove clearly wrong options and move on; in the simulation prefer the response that owns the problem, asks for the missing fact, and gives a next step and a time; answer the work styles survey as you really work; pause only between modules.
 
 **2. One-day session schedule in research note 05** (`research/05-test-focus-and-relearning.md:88-96`): a 60-minute cold pretest, 90 minutes of targeted relearning, a break of at least 2 to 3 hours, 60 minutes of mixed recall in the afternoon, 45 to 60 minutes in the evening on missed items, a full night of sleep, and 15 minutes on the test morning. The note says this is a synthesis that no study tested (`:86`).
 
@@ -294,7 +287,7 @@ Every file the README names exists. Counted and equal to the README: 166 questio
 8. **Written reply length.** Each written task states one word range and the automatic check accepts a wider one: 90 to 180 against 70 to 200, 80 to 160 against 60 to 180, 70 to 150 against 50 to 170, and 50 to 120 against 40 to 140 (`aws-support-prep/data/sim.js:246`, `:254`, `:260`, `:267`, `:273`, `:280`, `:286`, `:293`).
 9. **Second pass label.** The label says "1 or more days ago" (`aws-support-prep/technical.html:30`). The code uses 20 hours, and its comment says this is deliberate (`aws-support-prep/technical.html:171`).
 10. **Keyboard hint.** The page says A to D or 1 to 4 (`aws-support-prep/technical.html:60`). The code accepts A to H and 1 to 8 (`:544-545`). No question has more than 4 options, so this has no effect.
-11. **Total time.** The start page says the assessment takes 60 to 75 minutes (`aws-support-prep/index.html:185`). Its own module lengths add up to 65 to 75 minutes (`:179-181`). The checklist asks for a quiet 90 minutes (`:163`).
+11. **Total time.** The start page's total (`aws-support-prep/index.html:185`) and the sum of its module lengths (`:179-181`) differ a little. The checklist asks for a quiet 90 minutes (`:163`).
 12. **README source list.** `README.md:51` lists the kinds of source the questions link to. One question links to `www.kernel.org`, which the list does not name (counted). This changes nothing in use.
 
 ### Gaps
@@ -304,7 +297,7 @@ Every file the README names exists. Counted and equal to the README: 166 questio
 15. **Databases is no longer a planned profile.** The repo still has 26 database questions and 89 terms, kept as Less important background (`aws-support-prep/index.html:81`). If Databases is still under consideration, the material is there, but the plan no longer gives it priority.
 16. **The real questions are unknown.** Amazon publishes no question content, count, scoring, or pass mark (`README.md:53`). No candidate report describes profile-specific questions (`research/05-test-focus-and-relearning.md:70`). The 80% target in the quiz results has no source (`aws-support-prep/technical.html:468`).
 17. **Technical facts are checked to a lower standard than sections 3 and 4.** The fact bank has no verified technical facts (`research/03-assessment-fact-bank.md:159`), and the guide says its technical facts were not verified one by one (`aws-support-prep/cheatsheet.html:43`). The quiz questions had a separate review against their sources (`README.md:51`).
-18. **Module lengths have no cited source.** The start page gives 20, 10, and 35 to 45 minutes and tags them "Amazon" (`aws-support-prep/index.html:179-181`). No research note cites a page for these figures, and note 04 says the candidate's login-only status page was not read (`research/04-preparation-method.md:205`).
+18. **Module lengths have no cited source.** The start page gives a length for each module and tags it "Amazon" (`aws-support-prep/index.html:179-181`). No research note cites a page for these figures, and note 04 says the candidate's login-only status page was not read (`research/04-preparation-method.md:205`).
 19. **Work styles coverage.** No item covers principle 15 or 16. Think Big and Frugality appear once each, in one pair (`aws-support-prep/workstyles.html:98`). Part 2 covers 12 of the 16 principles (`:105-128`).
 20. **Features that research note 05 describes and the pages do not have.** A port card deck (`research/05-test-focus-and-relearning.md:72`, `:93-94`) and a "sure / unsure" tap that opens the term card automatically after a wrong or unsure answer (`:82`, `:104`). The pages have an "I'm guessing" box and a "Terms behind this question" list instead (`aws-support-prep/technical.html:64`, `:385-392`).
 21. **Things the pages refer to that are not in the repo.** "The recruiter's 6 questions" (`aws-support-prep/index.html:162`), the resume (`aws-support-prep/index.html:188`), and the per-topic source files the glossary was generated from (`aws-support-prep/data/glossary.js:3`). `.gitignore:2` excludes `private/`, and this copy has no such folder.
