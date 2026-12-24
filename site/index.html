@@ -117,6 +117,16 @@ details.fold > summary { margin: 0; padding: 0; text-indent: 0; }
     return x ? '<div class="chosen"><span><b>' + esc(x.name) + '</b>' + (x.sub ? '<small>' + esc(x.sub) + '</small>' : '') + '</span><button type="button" class="linkish" data-job="" aria-label="Change the job">Change</button></div>'
       : '<div id="jobFind"></div>' + (l.length ? '<div class="pick">' + l.map(function (y) { return '<button type="button" data-job="' + esc(y) + '">' + esc(nameOf(y).name) + '</button>'; }).join('') + '</div>' : '');
   }
+  // The jobs whose interviews at the employer in this text are reported, as results of the job field (search.js). p: the choices so far.
+  // had: the jobs that the search found by their title.
+  function reported(text, p, had) {
+    return A.employer(text).filter(function (x) { return (had || []).indexOf(x.job) < 0; }).map(function (x) {
+      var j = M.job(x.job);
+      return '<a class="ss-r" role="option" aria-selected="false" data-job="job:' + esc(j.id) + '" href="' + esc(A.href.plan({ job: j.id, kind: p.kind, time: p.time, role: j.role })) + '"><b>' + esc(j.name) + '</b><small>' + esc(x.name + ', ' + M.plural(x.n, 'report')) + '</small></a>';
+    }).join('');
+  }
+  // What the job field shows when the search found no job: those of the employer, or a hint. The topics that the search offers are no jobs.
+  function instead(text, rows) { return rows ? '<div class="ss-g" role="group" aria-label="Employers and jobs"><p class="ss-h">Employers and jobs</p>' + rows + '</div>' : '<p class="ss-note" role="status">Nothing found for "' + esc(text) + '". Try a job title, such as data analyst.</p>'; }
   // also: a second interview for a plan, so the time left is known. quiet: "Go on" is the main button of the page.
   function picker(p, also, quiet) {
     return '<span class="lab">The job</span><div id="job">' + job(p.job, also) + '</div>' +
@@ -154,7 +164,7 @@ details.fold > summary { margin: 0; padding: 0; text-indent: 0; }
       : '<h1>Which interview is coming up?</h1>' + picker(p) + (due ? '<p>' + repeat(due) + '</p>' : '')) + '<section id="find"><h2>Or look up one question</h2></section>';
   }
 
-  window.HomePage = { lastPlan: lastPlan, nameOf: nameOf, offers: offers, hasRound: hasRound, first: first, planOf: planOf, job: job, picker: picker, title: title, step: step, next: next, body: body };
+  window.HomePage = { lastPlan: lastPlan, nameOf: nameOf, offers: offers, hasRound: hasRound, first: first, planOf: planOf, job: job, reported: reported, instead: instead, picker: picker, title: title, step: step, next: next, body: body };
 })();
 </script>
 <script>
@@ -176,8 +186,16 @@ Ask.ready(function () {
   function jobs() {
     var box = document.getElementById('jobFind'), name = 'An employer or a job title';
     if (!box) return;
-    if (S) field = S.mount(box, { kinds: ['jobs'], max: 6, placeholder: name, label: 'The job: ' + name, pick: function (r) { pick(r.card ? 'card:' + r.card : 'job:' + r.job); } });
+    if (S) field = S.mount(box, { kinds: ['jobs'], max: 6, placeholder: name, label: 'The job: ' + name, inline: true, shown: shown, pick: function (r) { pick(r.card ? 'card:' + r.card : 'job:' + r.job); } });
     else { box.innerHTML = '<select aria-label="The job"><option value="">' + name + '</option>' + SP.jobOptions() + '</select>'; field = box.firstChild; field.onchange = function () { if (field.value) pick(field.value); }; }
+  }
+  // The jobs of an employer come after the job titles that fit, and before the single openings.
+  function shown(text, found) {
+    if (!found) return;
+    var out = field.root.querySelector('.ss-out'), l = found.groups.length ? found.groups[0].list : [], rows = out.querySelectorAll('.ss-r'), i = 0;
+    var h = X.reported(text, p, l.filter(function (r) { return !r.card; }).map(function (r) { return r.job; }));
+    while (i < l.length && !l[i].card) i++;
+    if (!l.length) out.innerHTML = X.instead(text, h); else if (h) (rows[i] || rows[i - 1]).insertAdjacentHTML(rows[i] ? 'beforebegin' : 'afterend', h);
   }
   function pick(v) {
     p.job = v;
@@ -193,8 +211,9 @@ Ask.ready(function () {
     location.href = Ask.href.plan(X.planOf(p));
   }
   main.addEventListener('click', function (e) {
-    var b = e.target.closest('button'), g = b && b.closest('[data-field]');
-    if (!b) return;
+    var a = e.target.closest('a[data-job]'), b = a || e.target.closest('button'), g = b && b.closest('[data-field]');
+    if (!b || (a && (e.metaKey || e.ctrlKey))) return;
+    if (a) e.preventDefault();
     if (b.id === 'make') make();
     else if (b.hasAttribute('data-job')) pick(b.getAttribute('data-job'));
     else if (g) {

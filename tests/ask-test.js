@@ -244,6 +244,15 @@ const refs = [...new Set(named.map(A.moved))], jobs = W.StudyMap.jobs().map((j) 
     });
   }));
   check('the most reported questions come first: in a topic, and between topics', !order.length, some(order));
+  {
+    // The jobs of an employer, for the job field of the start page.
+    const same = (name, got, want) => check(name, JSON.stringify(got) === JSON.stringify(want), JSON.stringify(got));
+    const by = W.ASKED.by, first = (t) => (A.employer(t)[0] || {}).job, wrong = Object.keys(by).filter((n) => !/[A-Za-z]/.test(n) || !A.employer(n).some((x) => x.name === n) || Object.keys(by[n]).some((j) => !W.PATHS.jobs.some((y) => y.id === j) || !(by[n][j] > 0)));
+    same('Amazon, by its first letters, by its name and by more than that: the job with most reports first', [first('ama'), first('amazon'), first('Amazon Web Services'), A.employer('amazon').length], ['aws-support', 'aws-support', 'aws-support', 4]);
+    same('the name of an employer with a job title finds this job', [first('amazon data engineer'), first('capital one analyst'), first('google product')], ['data-eng', 'data-analyst', 'support']);
+    same('two letters only as a whole name, a word of a job title never as the start of a name, and nothing for other words', [A.employer('am'), first('ey'), A.employer('support'), A.employer('data'), A.employer('qwxzy'), A.employer('')], [[], 'ai-eng', [], [], [], []]);
+    check('every employer has a name, and jobs that exist', Object.keys(by).length > 200 && !wrong.length, some(wrong));
+  }
   check('one topic does not fill a set: at most 2 of its questions, or 3 stories', !five.length, some(five));
   check('no question moves more than 3 sets from its place in the list', !far.length, some(far));
   check('a title has 2 to 6 words, and names what most questions of its set are about', !title.length, some(title));

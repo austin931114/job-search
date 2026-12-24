@@ -331,6 +331,25 @@
     return { id: id, name: s.name, can: s.can || '', group: (g && g.name) || '', core: byN(most), extra: byN(all.filter(function (r) { return most.indexOf(r) < 0; })), cases: index().cases[id] || [], tasks: split(k.ex).length, quiz: split(k.q).length, words: split(k.term).length };
   }
 
+  // ------------------------------------------------------------ employers
+  // employer(text): the jobs whose interviews at an employer are reported, as [{ name, job, n }], at most 4, most reports first. text: the
+  // first letters of its name (3 or more, and no word of a job title, such as data), the whole name, or its name and more, such as
+  // "amazon data engineer". Then the jobs that the other words fit come alone. [] when no report names such an employer.
+  function employer(text) {
+    function low(s) { return String(s || '').toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, ' ').trim(); }
+    function glued(s) { return s.replace(/ /g, ''); }
+    function title(j) { return low([j.name].concat(j.also || []).join(' ')); }
+    var t = low(text), by = (window.ASKED || {}).by || {}, out = [], start = glued(t).length > 2 && !M().jobs().some(function (j) { return split(title(j)).indexOf(t) >= 0; });
+    Object.keys(by).forEach(function (name) {
+      var n = low(name), more = t.indexOf(n + ' ') === 0 ? split(t.slice(n.length)) : [], l, fit;
+      if (!t || !(glued(n) === glued(t) || (start && glued(n).indexOf(glued(t)) === 0) || more.length)) return;
+      l = Object.keys(by[name]).filter(function (j) { return M().job(j); }).map(function (j) { return { name: name, job: j, n: by[name][j] }; });
+      fit = l.filter(function (x) { var says = ' ' + title(M().job(x.job)); return more.every(function (w) { return says.indexOf(' ' + w) >= 0; }); });
+      out = out.concat(fit.length ? fit : l);
+    });
+    return sorted(out, function (a, b) { return b.n - a.n; }).slice(0, 4);
+  }
+
   // ------------------------------------------------------------ tasks: the cases of the guides, by their ref ("network#nsc-17")
   var KINDS = { fault: 'Find the cause', role: 'Answer the customer', design: 'Design a solution', write: 'Write it yourself' };
   function kindOf(ref) { var g = ref.split('#'); return g[0] === 'incident' || g[0] === 'se' || g[1] === 's-live-role' ? 'role' : g[0] === 'design' ? 'design' : g[0] === 'devops' && /^(wr|sc)-/.test(g[1]) ? 'write' : 'fault'; }
@@ -785,7 +804,7 @@
 
   window.Ask = {
     q: q, load: load, files: files, ready: ready, topic: topic, topicOf: topicOf, list: list, plan: plan, state: state, rate: rate, due: due, last: last, useLog: useLog,
-    mark: mark, unmark: unmark, setDone: setDone, href: href, fix: fix, old: old, moved: moved, shortName: shortName, areaName: areaName, capital: capital, keyOf: keyOf, refOf: refOf, FREQ: FREQ,
+    mark: mark, unmark: unmark, setDone: setDone, href: href, fix: fix, old: old, moved: moved, shortName: shortName, areaName: areaName, capital: capital, employer: employer, keyOf: keyOf, refOf: refOf, FREQ: FREQ,
     'case': task, cases: tasks, KINDS: KINDS, more: more, loadMore: loadMore, how: how
   };
 })();

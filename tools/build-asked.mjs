@@ -14,6 +14,8 @@
 //          other families. ask.js puts what no report names behind them
 //   of     by family and round, the number of interviews reported, so that ask.js can say how often a question comes
 //   more   by topic, the files of data/interview/ with its short items (Ask.loadMore)
+//   by     by employer, the job families whose interviews there are reported, with their number of reports (Ask.employer). Only the
+//          reports whose address names the employer, and each one for one family, so the numbers are "at least"
 // And to asked-src.js:
 //   src    the pages that questions were reported on: [label, url]
 //   q      by question, at most 3 of these pages, by their place in the list src
@@ -165,6 +167,55 @@ Object.keys(more).forEach((id) => {
   more[id] = w.DATA_FILES.interview.filter((f) => more[id].has(f) || guides.some((g) => f === 'data/interview/' + g + '-sources.js')).map((f) => f.slice('data/interview/'.length, -3)).join(' ');
 });
 
+// ---------------------------------------------------------------- the employers
+const slug = (s) => String(s || '').toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+// What stands behind the name of an employer in an address, but is not part of it: the level, the role, the kind of company.
+const BEHIND = /-(inc|llc|ltd|corp|corporation|com|software|technical|senior|seniorplus|sr|staff|lead|principal|junior|jr|new-grad|new|graduate|entry-level|mid-level|mid|founding|associate|generative|gen|applied|intern|internship|remote|final|java|(ai|aws)-and|in-[a-z]+|(aws|sde|sre)\b.*|(technical-program|product)-manager|((software|support|production|site-reliability|data|cloud|frontend|backend|full-stack)-)*(engineer|developer|scientist|analyst)|[el]?\d+)$/;
+// The first words of an address that names no employer.
+const NOBODY = /^(my|an?|the|interview|software|data|ai|ml|sde|sre|backend|frontend|full|python|java|nodejs|devops|senior|junior|machine|big|how|top|product|technical|system|recent|experience|coding|general|virtual|on|off|campus|startup|company|geeksforgeeks)(-|$)|^[\d-]+$/;
+// Other ways to write a name in an address.
+const SAME = { 'jp-morgan-chase': 'jpmorganchase', 'jpmorgan-chase': 'jpmorganchase', 'jpmorgan-chase-and-co': 'jpmorganchase', 'j-p-morgan': 'jpmorganchase', 'tata-consultancy-services': 'tcs' };
+// The employer that the address of a report names, as { key, name, sure }. sure: the address has a place for it. Else it is read from
+// the words before the role, and counts when two reports have it.
+function employer(r) {
+  let u, m, e = ''; try { u = new URL(r.url); } catch (x) { return null; }
+  const h = u.hostname.replace(/^www\./, ''), p = decodeURIComponent(u.pathname), last = p.split('/').filter(Boolean).pop() || '';
+  if (/glassdoor\./.test(h)) {
+    if ((m = /\/Interview\/(.+?)-(?:Interview-Questions-)?EI_IE\d+\.(\d+),(\d+)/.exec(p))) e = m[1].slice(+m[2], +m[3]);
+    else if ((m = /\/(?:Interview|Overview|Reviews)\/(?:Working-at-)?(.+?)-(?:Interview-Questions|Interview|Reviews|EI)-E(?:I_IE)?\d+/.exec(p))) e = m[1];
+  } else if ((m = /ambitionbox\.com$/.test(h) && /\/interviews\/([a-z0-9-]+?)-interview/.exec(p)) || (m = /^\/(?:interviews\/)?companies\/([a-z0-9-]+)/.exec(p)) || (m = /prepfully\.com$/.test(h) && /\/interview-(?:questions|guides)\/((?!r\/)[a-z0-9-]+)/.exec(p))) e = m[1];
+  const sure = !!e;
+  if (!e && /^(prachub\.com|aced\.io)$/.test(h)) {
+    const role = slug(r.label.split(',')[1]).split('-');
+    for (let i = 0; i < role.length - 1 && !e; i++) { const at = last.indexOf('-' + role.slice(i).join('-') + '-'); if (at > 0) e = last.slice(0, at); }
+  } else if (!e && /geeksforgeeks\.org$/.test(h) && (m = /^([a-z0-9-]+?)-(?:off-campus-|on-campus-)?interview-experience/.exec(last))) e = m[1];
+  let key = slug(e), n = key;
+  while ((n = key.replace(BEHIND, '')) !== key) key = n;
+  key = SAME[key] || key;
+  return key && !NOBODY.test(key) ? { key, name: /[A-Z]/.test(e) ? e.split('-').slice(0, key.split('-').length).join(' ') : '', sure } : null;
+}
+// How a name is written: as on a card, or as here, or as on Glassdoor. Else each word gets a capital letter.
+const SPELLED = { abb: 'ABB', alarm: 'Alarm.com', impact: 'Impact.com', 's-and-p-global': 'S&P Global', adci: 'ADCI', ai: 'AI', and: 'and', bcg: 'BCG', cbre: 'CBRE', cgi: 'CGI', cvs: 'CVS', deepl: 'DeepL', devrev: 'DevRev', dhl: 'DHL', doordash: 'DoorDash', epam: 'EPAM', exl: 'EXL', ey: 'EY', 'gun-io': 'Gun.io', gitlab: 'GitLab', hackerrank: 'HackerRank', hcl: 'HCL', hcltech: 'HCLTech', ibm: 'IBM', jll: 'JLL', jpmorganchase: 'JPMorgan Chase', kpmg: 'KPMG', langchain: 'LangChain', linkedin: 'LinkedIn', ltimindtree: 'LTIMindtree', mongodb: 'MongoDB', nasa: 'NASA', ncino: 'nCino', nvidia: 'NVIDIA', of: 'of', openai: 'OpenAI', pagerduty: 'PagerDuty', paypal: 'PayPal', phonepe: 'PhonePe', pwc: 'PwC', saic: 'SAIC', sap: 'SAP', servicenow: 'ServiceNow', tcs: 'TCS', the: 'the', ust: 'UST', 'x-ai': 'xAI' };
+(w.CARDS || []).forEach((c) => { const n = c.employer.replace(/ \(.*/, ''); SPELLED[slug(n)] = SPELLED[slug(n)] || n; });
+const firms = {}, pages = {};
+every.forEach((r) => {
+  const e = r.fams.length < families.length && employer(r);
+  if (!e) return;
+  const x = pages[r.page] = pages[r.page] || { e, n: {} };
+  r.fams.forEach((f, i) => { x.n[f] = (x.n[f] || 0) + 1 - i / 100; });
+});
+Object.values(pages).forEach(({ e, n }) => {
+  const x = firms[e.key] = firms[e.key] || { sure: false, all: 0, names: {}, jobs: {} }, f = Object.keys(n).sort((a, b) => n[b] - n[a] || (a < b ? -1 : 1))[0];
+  x.all++; x.sure = x.sure || e.sure; x.jobs[f] = (x.jobs[f] || 0) + 1; if (e.name) x.names[e.name] = (x.names[e.name] || 0) + 1;
+});
+// "Google Cloud" and "Intel Corporation" belong to Google and Intel.
+const by = {}, keys = Object.keys(firms).filter((k) => firms[k].sure || firms[k].all > 1).sort();
+keys.forEach((k) => {
+  const main = keys.filter((y) => k === y || k.indexOf(y + '-') === 0)[0], x = firms[main], named = Object.keys(x.names).sort((a, b) => x.names[b] - x.names[a] || (a < b ? -1 : 1))[0];
+  const name = SPELLED[main] || named || main.split('-').map((y) => SPELLED[y] || y.charAt(0).toUpperCase() + y.slice(1)).join(' '), to = by[name] = by[name] || {};
+  Object.keys(firms[k].jobs).sort().forEach((f) => { to[f] = (to[f] || 0) + firms[k].jobs[f]; });
+});
+
 // ---------------------------------------------------------------- the files
 // Many questions name the same page: each page is written once.
 const src = [], placed = {};
@@ -176,7 +227,7 @@ const top = '// Written by tools/build-asked.mjs from ' + distinct(every) + ' re
 const write = (f, text) => { fs.writeFileSync(f + '.new', text); fs.renameSync(f + '.new', f); };
 write(OUT2, top + 'window.ASKED_SRC = { src: [\n' + src.map((x) => JSON.stringify(x)).join(',\n') + '\n], q: {\n' + lines(q2) + '\n} };\n');
 write(OUT, top +
-  'window.ASKED = { made: ' + JSON.stringify(made) + ', q: {\n' + lines(q) + '\n}, jobs: {\n' + lines(jobs) + '\n}, of: {\n' + lines(of) + '\n}' + (Object.keys(more).length ? ', more: {\n' + lines(more) + '\n}' : '') + ' };\n');
+  'window.ASKED = { made: ' + JSON.stringify(made) + ', q: {\n' + lines(q) + '\n}, jobs: {\n' + lines(jobs) + '\n}, of: {\n' + lines(of) + '\n}' + (Object.keys(more).length ? ', more: {\n' + lines(more) + '\n}' : '') + ', by: {\n' + lines(by) + '\n} };\n');
 console.log(refs.length + ' questions, ' + Object.keys(byRef).length + ' of them reported, ' + distinct(every) + ' reports with ' + every.length + ' rows in ' + banks.length + ' banks, ' + size(OUT) + ' and ' + size(OUT2) + ' for the sources');
 if (!process.argv[3]) {
   const F = path.join(SITE, 'data', 'files.js'), old = fs.readFileSync(F, 'utf8'), now = old.replace(/"asked": \[[^\]]*\]/, '"asked": [\n    "data/asked.js",\n    "data/asked-src.js"\n  ]');

@@ -45,7 +45,7 @@ class El {
   set textContent(v) { this.kids = v === '' ? [] : [String(v)]; }
   get innerHTML() { return this.html || ''; }
   set innerHTML(h) { this.html = h; this.kids = []; parse(h).kids.forEach((k) => this.appendChild(k)); if (this.tag === 'select') this.value = pickOf(this); }
-  insertAdjacentHTML(at, h) { parse(h).kids.forEach((k) => (at === 'afterbegin' ? this.insertBefore(k, this.kids[0]) : this.appendChild(k))); }
+  insertAdjacentHTML(at, h) { const up = this.parentNode, next = up && up.kids[up.kids.indexOf(this) + 1]; parse(h).kids.forEach((k) => (at === 'afterbegin' ? this.insertBefore(k, this.kids[0]) : at === 'beforebegin' ? up.insertBefore(k, this) : at === 'afterend' ? up.insertBefore(k, next) : this.appendChild(k))); }
   appendChild(k) { return this.insertBefore(k, null); }
   insertBefore(k, b) {
     if (k.tag === '#all') { k.kids.slice().forEach((x) => this.insertBefore(x, b)); return k; }
@@ -82,7 +82,7 @@ class El {
   addEventListener(type, fn) { (this.on[type] = this.on[type] || []).push(fn); }
   dispatchEvent(e) { fire(e.type, this, e); }
   getBoundingClientRect() { return { top: 0, bottom: 0, left: 0, right: 0, width: 0, height: 0 }; }
-  focus() { El.active = this; } select() {} scrollIntoView() {}
+  focus() { El.active = this; } blur() {} select() {} scrollIntoView() {}
 }
 const pickOf = (s) => { const all = s.querySelectorAll('option'), o = all.find((x) => 'selected' in x.attrs) || all[0]; return o ? o.attrs.value || o.textContent : ''; };
 function parse(html) {
@@ -115,11 +115,11 @@ const visible = (e) => { for (let x = e, from = null; x; from = x, x = x.parentN
 
 // ---------------------------------------------------------------- a page in a tab
 const CODE = {}, script = (f) => (CODE[f] = CODE[f] || new vm.Script(read(f), { filename: f }));
-const PAGES = ['practice.html', 'mock.html', 'quiz.html', 'scenarios.html'], HTML = {}, TAGS = {}, OWN = {};
+const PAGES = ['practice.html', 'mock.html', 'quiz.html', 'scenarios.html', 'index.html'], HTML = {}, TAGS = {}, OWN = {};
 PAGES.forEach((f) => {
   HTML[f] = read(f);
   TAGS[f] = (HTML[f].match(/<script src="[^"]+"/g) || []).map((x) => x.slice(13, -1));
-  OWN[f] = new vm.Script(/<script>([\s\S]*?)<\/script>/.exec(HTML[f])[1], { filename: f });
+  OWN[f] = new vm.Script(HTML[f].match(/<script>[\s\S]*?<\/script>/g).map((x) => x.slice(8, -9)).join('\n'), { filename: f });
 });
 // open(address, box, how): a page. box: the saved progress of the browser ({ local, session }), which outlives the page. how: the
 // type of the visit ('navigate', 'reload' or 'back_forward').
@@ -139,8 +139,8 @@ function open(address, box, how) {
   w.window = w;
   vm.createContext(w);
   w.run = (f) => script(f).runInContext(w);
-  // The search and the word marks draw into the page from outside: their own tests look at them.
-  TAGS[page].filter((f) => f !== 'search.js').forEach(w.run);
+  // The search and the word marks draw into the page from outside: their own tests look at them. Only the start page needs the search.
+  TAGS[page].filter((f) => f !== 'search.js' || page === 'index.html').forEach(w.run);
   w.Prep.nav = (x) => { t.menu = x; };
   OWN[page].runInContext(w);
   t.body = body; t.main = body.querySelector('main');
@@ -286,6 +286,22 @@ same('a day', [X.day(P.today()), X.day('2026-03-04 10:00')], ['Today', 'Mar 4'])
   same('in another plan the tasks keep their order', p.all('#kinds b').map(text)[0], A.KINDS.fault);
   check('its buttons keep the plan too', start(e).length === 2 && start(e).every((h) => /[?&]job=data-analyst&kind=test&/.test(h)), start(e).join());
   same('and have one line for each session, without the retries, the newest first', t.all('.results li').map(text), ['Mock interview Mar 5: DNS 4 of 6', 'Quick quiz Mar 4: DNS 7 of 10']);
+}
+
+// ---------------------------------------------------------------- the job field of the start page (index.html, with the results of search.js)
+{
+  const t = open('index.html?role=all'), rows = () => t.all('#jobFind .ss-r').map(text), type = (x) => { const f = t.one('#jobFind input'); f.value = x; fire('input', f); return rows(); };
+  const a = type('amazon'), at = t.w.CARDS.filter((c) => /^Amazon/.test(c.employer)).length;
+  check('an employer finds the jobs that are reported there, most reports first, and its openings after them', /^Cloud support engineer Amazon, \d+ reports$/.test(a[0]) && a.slice(0, 4).every((x) => /Amazon, \d+ reports?$/.test(x)) && a.length === 4 + at && a.slice(4).every((x) => /^Amazon Web Services: /.test(x)), a.join(' | '));
+  check('an employer without an opening finds its jobs too', /^Software engineer Stripe, \d+ reports$/.test(type('stripe')[0]), rows().join(' | '));
+  check('a job title stays the first result', /^Data analyst /.test(type('data analyst')[0]) && /^Support engineer /.test(type('support')[0]) && !rows().some((x) => /reports?$/.test(x)), rows().join(' | '));
+  same('without a result there is a hint, and nothing to tap that is no job', [type('qwxzy'), t.at('#jobFind .ss-note')], [[], 'Nothing found for "qwxzy". Try a job title, such as data analyst.']);
+  fire('keydown', t.one('#jobFind input'), { key: 'Enter' });
+  same('and Return stays on the page', t.went, null);
+  type('amazon'); t.click(t.all('#jobFind .ss-r')[0]);
+  same('a tap picks the job', t.at('.chosen b'), 'Cloud support engineer');
+  t.click('#make');
+  check('and its plan opens', /^plan\.html\?job=aws-support&kind=tech&time=1d/.test(t.went), t.went);
 }
 
 // ---------------------------------------------------------------- mock.html
@@ -486,7 +502,7 @@ none('every link opens a page of the new site', faults.links);
 none('no broken text', faults.broken);
 PAGES.forEach((f) => {
   const at = (x) => TAGS[f].indexOf(x);
-  none(f + ' loads scripts that exist, in the right order', TAGS[f].filter((x) => !fs.existsSync(path.join(SITE, x))).concat(at('ask.js') > at('plan.js') && at('practice.js') > at('ask.js') ? [] : ['order: ' + TAGS[f].join()]));
+  none(f + ' loads scripts that exist, in the right order', TAGS[f].filter((x) => !fs.existsSync(path.join(SITE, x))).concat(at('ask.js') > at('plan.js') && (f === 'index.html' || at('practice.js') > at('ask.js')) ? [] : ['order: ' + TAGS[f].join()]));
   check(f + ' names no old page', !/href="(guide|interview|study|paths)\.html|'(guide|interview|study|paths)\.html/.test(HTML[f]));
 });
 
