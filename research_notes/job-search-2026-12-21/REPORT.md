@@ -36,7 +36,7 @@ All scores use the quick triage in `career-data/modes/_brief.md`, from reading e
 
 | Source | What was read | Result |
 |---|---|---|
-| Scanner, `node scan.mjs` (231 companies and 5 job boards in `portals.yml`) | 49,007 jobs; 137 new after the title, location and date filters | 38 dropped on the title alone (37 wrong level, place or field, 1 duplicate). 99 read in full: 22 Apply, 15 Consider, 53 Skip, 9 not found at the employer |
+| Scanner, `node scan.mjs` (231 companies and 5 job boards in `portals.yml`) | 49,007 jobs; 137 new after the title, location and date filters | 38 dropped on the title alone (37 wrong level, place or field, 1 duplicate). 99 read in full: 21 Apply, 15 Consider, 54 Skip, 9 not found at the employer |
 | Of those, the 5 job boards added on 2026-12-21 | Jobicy 69 new, Built In 26, Himalayas 2, We Work Remotely 0, Remotive 0 | Jobicy gave 10 Apply and 8 Consider. Built In gave 5 Apply and 6 Consider. Himalayas gave 1 Apply |
 | Of those, the companies added on 2026-12-21 | Hilton 4,283 jobs, Nestle 1,995, Appian 160, Southland 140, George Mason 125, Alarm.com 95, Tanium 71, Microsoft 67, TEKsystems 56, City of Alexandria 52, PenFed 47, Verisign 19 | Apply: PenFed FDE (4.8), Alarm.com PM Corporate IT (4.1), Appian SWE II (3.5), TEKsystems Planner (3.5). Most of the rest were dropped by the title filter (section 5) |
 | Retry of the blocked boards, one at a time | 21 boards | Southland read (0 new). QTS read in part (3 new, all outside Virginia). The rest still blocked (section 6) |
@@ -52,14 +52,13 @@ All scores use the quick triage in `career-data/modes/_brief.md`, from reading e
 
 Sorted by score. "Found by" says where it came from: Scanner (`node scan.mjs`), Built In (search, then confirmed on the employer's page), M.C. Dean site, Hand check (NOVA and NOVEC), Title review (jobs the scanner's title filter had dropped; see section 5), Sweep (career-ops' directory of public job boards).
 
-### Apply (3.5 and up): 77
+### Apply (3.5 and up): 76
 
 | Score | Company | Role | Where | Pay posted | Note | Found by |
 |---|---|---|---|---|---|---|
 | 4.8 | PenFed Credit Union | [Forward Deployed Engineer, AI & Agentforce](https://careers.penfed.org/jobs/forward-deployed-engineer-ai-agentforce-mc-lean---virginia---2026-11698-jobs) | Tysons/McLean hybrid | $69,000-$146,491 + bonus | FDE direct hit: LLM agents, data pipelines; applicant system says it is down, retry | Scanner |
 | 4.6 | Carrot | [Business Intelligence Analytics Engineer](https://job-boards.greenhouse.io/carrotfertility/jobs/6144245004) | Remote US | $98,000-$125,000 + equity | BI direct hit; take-home task | Scanner |
 | 4.6 | Spreedly | [Support Engineer](https://ats.rippling.com/spreedly/jobs/8c5c8e73-8b1e-4777-ac0a-087540911861) | Remote US | not posted | Direct-hit support engineer; SDK and Ruby gaps | Scanner |
-| 4.5 | Bechtel | [AI Engineer](https://jobs.bechtel.com/us/en/job/302421/AI-Engineer) | Reston hybrid, 3 days in office | $84,600-$122,400 | Applied AI direct hit: Azure, Databricks, agents, human-in-the-loop | Scanner |
 | 4.5 | Clipboard | [Sales Operations Analyst](https://jobs.ashbyhq.com/clipboard/5981222f-7c67-410f-a898-f9eb525c2cc3) | Remote (North America) | $75K-$110K | Automation/SQL/AI-agent ops analyst; take-home test | Scanner |
 | 4.5 | Dune | [Solutions Engineer](https://jobs.ashbyhq.com/dune/bdbaa819-db6e-46d7-9aab-cb2c824dacb5) | Remote, US East Coast or Europe | not posted | Data-heavy solutions engineer: SQL, Python, APIs, Snowflake/BigQuery; blockchain data is the gap | Sweep |
 | 4.5 | YipitData | [Solutions Engineering Analyst](https://job-boards.greenhouse.io/yipitdata/jobs/8164264) | Remote US | $125K base | Junior sales engineer doing data validation for clients; direct hit | Scanner |
@@ -273,7 +272,7 @@ Each keyword adds only a few jobs a day, so the extra triage is small. The same 
 
 Submitted in Chrome after the owner approved each batch of new answers in chat. Each one is recorded in the tracker, its draft's first line and its report's Status line.
 
-| # | Company | Role | Score | Submitted | New form questions (answers kept private) |
+| # | Company | Role | Score | Submitted | New form questions |
 |---|---|---|---|---|---|
 | 054 | Navy Federal Credit Union | Project Manager (job 35513, Vienna hybrid) | 4.1 | 2026-12-21, about 9 PM ET (closed that night) | E-signature with the no-AI-in-interviews clause |
 | 058 | Clipboard | Sales Operations Analyst | 4.0 | 2026-12-21 | none |
@@ -286,7 +285,7 @@ Submitted in Chrome after the owner approved each batch of new answers in chat. 
 | 062 | BJAK | Applied AI Engineer | 3.8 | 2026-12-22 | Nationality; marketing consent; Node.js and AI evaluation experience |
 | 063 | ELLKAY | ePMO - AI Business Analyst | 3.7 | 2026-12-22 | Salary; e-signature attestation (verification incl. credit and criminal record) |
 
-Left out: 057 Bechtel AI Engineer, recorded as SKIP, and Bechtel's Forward Deployed Engineer (302411), which asks for 5 to 8 years.
+Left out: Bechtel's Forward Deployed Engineer (302411), which asks for 5 to 8 years.
 
 Notes:
 - Rippling (Spreedly) failed with "Unable to apply" until the location was picked from the suggestion list.

@@ -268,7 +268,7 @@ const TOP = Number(opt('top', 100)), MIN = Number(opt('min', 1)), FAMILY = opt('
 const ctx = vm.createContext({ window: {}, console });
 const load = (rel) => vm.runInContext(fs.readFileSync(path.join(SITE, rel), 'utf8'), ctx, { filename: rel });
 load('data/files.js');
-Object.values(ctx.window.DATA_FILES).flat().forEach(load);
+Object.values(ctx.window.DATA_FILES).flat().filter((f) => !/^data\/charts\//.test(f) || fs.existsSync(path.join(SITE, f))).forEach(load);
 const W = ctx.window;
 const subjects = new Map([].concat(...W.SUBJECTS.map((g) => g.list)).map((s) => [s.id, s]));
 const families = W.PATHS.jobs.map((j) => ({ id: j.id, re: new RegExp(j.match, 'i') }));

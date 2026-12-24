@@ -175,9 +175,9 @@ So Leidos holds about 2 fits among some 400 local jobs, and you already have bot
 
 | Contractor | What the sample showed | Checked |
 |---|---|---|
-| GDIT (Workday `gdit.wd5`, site `External_Career_Site`) | 46 postings sampled, none added | Verified |
-| CACI (Workday `caci.wd1`, site `External`) | 2 postings in Northern Virginia sampled, none added | Unverified |
-| Booz Allen (Workday `bah.wd1`, site `BAH_Jobs`) | Dice showed Data Analyst R0253762 (McLean, $62,000 to $141,000); the posting was not read | Unverified |
+| GDIT (Workday `gdit.wd5`, site `External_Career_Site`) | 46 postings sampled | Verified |
+| CACI (Workday `caci.wd1`, site `External`) | 2 postings in Northern Virginia sampled | Unverified |
+| Booz Allen (Workday `bah.wd1`, site `BAH_Jobs`) | Dice showed Data Analyst R0253762 (McLean, $62,000 to $141,000) | Unverified |
 | Peraton (iCIMS), SAIC (jobs.saic.com) | Peraton's site was down; SAIC blocks scripts | Not checked |
 
 Not reached: ManTech, Parsons, Northrop Grumman, RTX, Boeing, BAE, L3Harris, Lockheed Martin, KBR, ICF, Guidehouse, Maximus, Accenture Federal, Deloitte, CGI, DXC, Unisys, Iron Bow, Carahsoft.

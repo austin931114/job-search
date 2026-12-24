@@ -308,7 +308,6 @@ Paste job URLs below as `- [ ] {url}` then run `/career-ops pipeline`.
 - [x] #065 | https://job-boards.eu.greenhouse.io/nice/jobs/5082190101 | NICE | AI Interactions Engineer, CX | 4.1/5 | PDF ✅
 - [x] #066 | https://job-boards.greenhouse.io/woolpert/jobs/4541376009 | Woolpert | Business Intelligence Developer | 3.6/5 | PDF ✅
 - [x] #069 | https://job-boards.greenhouse.io/alarmcom/jobs/8967031002 | Alarm.com | Program Manager, Corporate IT | 3.9/5 | PDF ✅
-- [x] #057 | https://jobs.bechtel.com/us/en/job/302421/AI-Engineer | Bechtel | AI Engineer | n/a | SKIP (left out of the 2026-12-21 batch)
 - [x] #063 | https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=5154a6eb-14d1-4663-b31c-c91a4fc4a51a&ccId=19000101_000001&lang=en_US&jobId=9201884565329_123 | ELLKAY | ePMO - AI Business Analyst | 3.7/5 | PDF ✅
 - [x] #062 | https://jobs.ashbyhq.com/bjakcareer/a88550fb-d5ce-4ecf-ba8a-9583629a02d7 | BJAK | Applied AI Engineer | 3.8/5 | PDF ✅
 - [x] #056 | https://ats.rippling.com/spreedly/jobs/8c5c8e73-8b1e-4777-ac0a-087540911861 | Spreedly | Support Engineer | 4.0/5 | PDF ✅

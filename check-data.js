@@ -22,7 +22,8 @@ const ctx = { window: {}, console: console };
 vm.createContext(ctx);
 function run(rel) {
   const p = path.join(SITE, rel);
-  if (!fs.existsSync(p)) return bad(rel, 'listed in data/files.js but missing');
+  // A page works without the charts, and data/charts/index.js names the other files of that folder.
+  if (!fs.existsSync(p)) return /^data\/charts\//.test(rel) ? undefined : bad(rel, 'listed in data/files.js but missing');
   try { vm.runInContext(fs.readFileSync(p, 'utf8'), ctx, { filename: p }); } catch (e) { bad(rel, 'does not run: ' + e.message); }
 }
 run('data/files.js');
@@ -34,7 +35,7 @@ function walk(dir) { return fs.readdirSync(dir, { withFileTypes: true }).flatMap
 // data/cards.js. The short plans part below checks those files.
 ['data', 'roles'].forEach((d) => walk(path.join(SITE, d)).filter((f) => f.endsWith('.js')).forEach((f) => {
   const rel = path.relative(SITE, f).split(path.sep).join('/');
-  if (!listed.has(rel) && !/^data\/card\/[^/]+\.js$/.test(rel)) bad(rel, 'not listed in data/files.js, so no page loads it');
+  if (!listed.has(rel) && !/^data\/(card|charts)\/[^/]+\.js$/.test(rel)) bad(rel, 'not listed in data/files.js, so no page loads it');
 }));
 const W = ctx.window;
 const Q = W.QUESTIONS || [], S = W.SCEN || [], G = W.GLOSSARY || [], GD = W.GUIDE || [], ROLES = W.ROLES || [];

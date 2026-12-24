@@ -1,6 +1,6 @@
 # Saved data, analytics and AI job postings: what they require, and how deep interview prep should go
 
-Scope: the 44 postings named in the brief, each read in full on 2026-12-23 from `career-data/jds/`, plus 21 more data, analytics, AI and software postings found in the same folder. The 21 extra postings are listed in their own table and kept out of the main counts. Counts come from reading each file; a keyword pass was used only as a cross-check. In the tables, "Required" means the posting lists it as required, minimum or "what you bring"; "Preferred" means preferred, nice to have, bonus or a plus; P after a posting number means preferred only; D means it appears only in the duties. Anything marked "judgment" is this researcher's reading, not a posting's words. Two saved files are not full copies: 057 (Bechtel) is a summary written when the posting was saved, and 034 (QTS) has shortened responsibilities. Pay and location are left out on purpose.
+Scope: the 44 postings named in the brief, each read in full on 2026-12-23 from `career-data/jds/`, plus 21 more data, analytics, AI and software postings found in the same folder. The 21 extra postings are listed in their own table and kept out of the main counts. Counts come from reading each file; a keyword pass was used only as a cross-check. In the tables, "Required" means the posting lists it as required, minimum or "what you bring"; "Preferred" means preferred, nice to have, bonus or a plus; P after a posting number means preferred only; D means it appears only in the duties. Anything marked "judgment" is this researcher's reading, not a posting's words. Two saved files are not full copies: Bechtel's is a summary written when the posting was read, and 034 (QTS) has shortened responsibilities. Pay and location are left out on purpose.
 
 Depth scale used in sections 2 and 5 (judgment): awareness means you can define it and say when it is used; working means you can do it unaided in a timed exercise; deep means you can explain internals and trade-offs, debug it and design with it.
 
@@ -58,7 +58,7 @@ SQL is the one skill almost every data posting asks for, usually with depth word
 |---|---|---|---|---|---|---|---|---|---|
 | [002][j002] | Micron | AI Product Engineer | AI product engineer (builder and product owner) | Product, analysis, data science, software or data engineering background; "Hands-on experience building and deploying LLM/GenAI applications, with strong Python, SQL, and data manipulation skills"; testing, version control, API design; backlog and systems thinking | Product owner, data scientist or data engineer background; MLOps or LLMOps and production AI; Snowflake/Cortex and vector databases; multi-agent systems | LLM APIs, Snowflake Cortex, vector databases | 3+ (Master's or equivalent) | Prompt and context engineering "and evaluation"; function/tool calling and structured outputs; testing agents; adoption and change management | None |
 | [047][j047] | Optum | Associate AI/ML Engineer | Applied AI engineer, full stack | Java, Spring Boot, REST, Kafka; Python with PyTorch or TensorFlow; React, Angular, TypeScript or Node; GenAI, LLM and RAG (academic projects count); a cloud, preferably Azure; Snowflake, SQL or big data | Healthcare or regulated industry; chatbots, recommendation systems, automation | Python, Java, Spring Boot, Kafka, PyTorch, TensorFlow, React, PostgreSQL, MongoDB, Oracle, Snowflake, Azure | 2+ overall, 1+ for several items | "production-grade GenAI, Agentic AI, LLM, and RAG-based solutions"; AI governance standards; CI/CD | None |
-| [057][j057] | Bechtel | AI Engineer | Applied AI engineer | Python and ML libraries; LangChain, LangGraph or Microsoft Agent Framework; transformers, embeddings, RAG, agent orchestration; statistics and model evaluation (precision, recall, ROC-AUC, faithfulness, answer relevance); data structures and algorithms; SQL or NoSQL; Databricks (Delta, Spark, MLflow); Azure and Microsoft Foundry; Git, tests, APIs (from the saved summary) | Prototype to production; MLOps CI/CD; MLflow or Ragas evaluation; Databricks Jobs or Unity Catalog; knowledge graphs | LangChain, LangGraph, Microsoft Agent Framework, Databricks, MLflow, Ragas, Azure, Microsoft Foundry | 1 to 2 | Named evaluation metrics for both classic ML and RAG | Screening questions only |
+| n/a | Bechtel | AI Engineer | Applied AI engineer | Python and ML libraries; LangChain, LangGraph or Microsoft Agent Framework; transformers, embeddings, RAG, agent orchestration; statistics and model evaluation (precision, recall, ROC-AUC, faithfulness, answer relevance); data structures and algorithms; SQL or NoSQL; Databricks (Delta, Spark, MLflow); Azure and Microsoft Foundry; Git, tests, APIs (from the saved summary) | Prototype to production; MLOps CI/CD; MLflow or Ragas evaluation; Databricks Jobs or Unity Catalog; knowledge graphs | LangChain, LangGraph, Microsoft Agent Framework, Databricks, MLflow, Ragas, Azure, Microsoft Foundry | 1 to 2 | Named evaluation metrics for both classic ML and RAG | Screening questions only |
 | [062][j062] | BJAK | Applied AI Engineer | Agentic AI engineer | Building AI agents, LLM apps, RAG systems, automation, copilots; Python, TypeScript or JavaScript; judgment on what to automate; ship, test quality, improve reliability | Fintech, KYC, fraud, CRM or operations automation | LLMs, retrieval, tool calling | Not stated | "evaluations, guardrails"; design around "accuracy, hallucination risk, latency, cost, security, compliance and user trust" | 1. Online assessment or practical task; 2. Technical interview; 3. CEO or final round; offer aimed within 1 week |
 | [076][j076] | BJAK | Applied AI Engineer, AI Finance Agent | Agentic AI engineer | Python and backend systems; LLM APIs, agents, RAG, workflow automation; connecting AI to product, data and operations; judgment on AI versus rules or human review; "Understands evaluation, accuracy, latency, cost, privacy and failure modes" | Fintech, insurance, support or CRM automation | LLM APIs, documents, knowledge bases | Not stated | "evaluation, monitoring and fallback flows"; guardrails | Same three steps as 062 |
 | [082][j082] | Sovos | AI Growth Engineer | Agentic AI engineer, internal tools | TypeScript/Node or Python; SQL; "built and shipped LLM-based applications or agents used by real users, with experience in tool use, retrieval, evaluation and guardrails"; an AI coding agent daily, backed by tests and human review; REST, webhooks and files with auth and error handling | French; e-invoicing formats; MCP servers; GCP, Kubernetes, GitHub Actions; AI governance, model risk, data privacy | Claude Code, MCP, REST, webhooks, GCP, Kubernetes, GitHub Actions | Not stated | Diagnostic agents over logs and invoice payloads; "agents and MCP servers on top of Sovos APIs"; adoption and time saved per tool; approved models, data classification, least privilege, human review | 1. Pre-employment assessment (the file notes Criteria Corp); 2. Video interview; 3. Recruiter; 4. Live interviews |
@@ -120,7 +120,7 @@ Forward deployed engineer postings at ElevenLabs (079), Vultr (100), ArmorCode (
 - Judgment: using AI tools, with a check on their output, is now a stated requirement across families (for example 078, 082, 136, 157, 159, 102, 106), so an interviewer may ask how you verify AI-written SQL or code.
 
 ### Gaps
-- 057 (Bechtel) is a saved summary, so its exact wording is unknown; 034 (QTS) responsibilities were shortened when saved.
+- Bechtel's row comes from a summary, so its exact wording is unknown; 034 (QTS) responsibilities were shortened when saved.
 - 062, 076 and 082 give no years; 055, 157 and 196 give none either.
 - 021, 166 and 196 do not mention SQL at all; whether their interviews test it is unknown.
 
@@ -227,7 +227,7 @@ Counts are postings that name the skill anywhere (required, preferred or duties)
 | Certification asked | 3 | 8 | 084 (within 90 days), 102P, 160P | |
 | Client-facing consulting | 3 | 8 | 084, 102, 160 | |
 
-#### Applied and agentic AI engineers (7 postings: 002, 047, 057, 062, 076, 082, 136)
+#### Applied and agentic AI engineers (7 postings: 002, 047, Bechtel, 062, 076, 082, 136)
 
 | Skill | Postings | Out of | Which | Implied depth (judgment) |
 |---|---|---|---|---|
@@ -236,27 +236,27 @@ Counts are postings that name the skill anywhere (required, preferred or duties)
 | Production wording (deploy, production-grade, productionize) | 7 | 7 | all | Deep |
 | Agents | 7 | 7 | all (002 adds multi-agent as preferred) | Deep |
 | Software basics (tests, version control, APIs, CI/CD) | 7 | 7 | all | Working to deep |
-| RAG or retrieval | 6 | 7 | 047, 057, 062, 076, 082, 136 | Working to deep |
-| Evaluating AI output | 6 | 7 | 002, 057, 062, 076, 082, 136 | Deep |
-| Named eval methods (precision, recall, ROC-AUC, faithfulness, Ragas, golden sets, LLM-as-judge) | 2 | 7 | 057, 136 | Deep for those two |
-| API and system integration | 6 | 7 | 002, 047, 057, 076, 082, 136 | Working |
+| RAG or retrieval | 6 | 7 | 047, Bechtel, 062, 076, 082, 136 | Working to deep |
+| Evaluating AI output | 6 | 7 | 002, Bechtel, 062, 076, 082, 136 | Deep |
+| Named eval methods (precision, recall, ROC-AUC, faithfulness, Ragas, golden sets, LLM-as-judge) | 2 | 7 | Bechtel, 136 | Deep for those two |
+| API and system integration | 6 | 7 | 002, 047, Bechtel, 076, 082, 136 | Working |
 | Guardrails, hallucination risk, LLM security | 4 | 7 | 062, 076, 082, 136 | Working to deep |
 | Tool calling and structured outputs | 4 | 7 | 002, 062, 082, 136 | Deep |
-| SQL | 4 | 7 | 002, 047, 057, 082 | Working |
+| SQL | 4 | 7 | 002, 047, Bechtel, 082 | Working |
 | AI governance, privacy, PII | 4 | 7 | 047, 076, 082, 136 | Working |
-| Cloud (Azure 2, AWS 1, GCP 1) | 4 | 7 | 047, 057, 136, 082P | Awareness to working |
+| Cloud (Azure 2, AWS 1, GCP 1) | 4 | 7 | 047, Bechtel, 136, 082P | Awareness to working |
 | Human review, or rules versus AI judgment | 3 | 7 | 076, 082, 136 | Working |
 | Cost and latency as design limits | 3 | 7 | 062, 076, 136 | Working to deep |
-| Vector databases or embeddings | 3 | 7 | 002P, 057, 136 | Working |
-| Classic ML or deep learning frameworks | 3 | 7 | 047, 057, 136P | Awareness to working |
-| Snowflake, Cortex or Databricks | 3 | 7 | 002P, 047, 057 | Awareness |
+| Vector databases or embeddings | 3 | 7 | 002P, Bechtel, 136 | Working |
+| Classic ML or deep learning frameworks | 3 | 7 | 047, Bechtel, 136P | Awareness to working |
+| Snowflake, Cortex or Databricks | 3 | 7 | 002P, 047, Bechtel | Awareness |
 | Framing the business problem | 3 | 7 | 002, 062, 136 | Working |
-| Agent frameworks (LangChain, LangGraph, LlamaIndex, Microsoft Agent Framework) | 2 | 7 | 057, 136 | Working |
+| Agent frameworks (LangChain, LangGraph, LlamaIndex, Microsoft Agent Framework) | 2 | 7 | Bechtel, 136 | Working |
 | AI coding assistant used daily | 2 | 7 | 082, 136 | Working |
 | Docker or Kubernetes | 2 | 7 | 082P, 136 | Awareness |
 | Fine-tuning | 1 | 7 | 136 | Working for 136 |
 | MCP | 1 | 7 | 082P | Awareness |
-| Data structures and algorithms named | 1 | 7 | 057 | Awareness to working |
+| Data structures and algorithms named | 1 | 7 | Bechtel | Awareness to working |
 
 #### AI business analysts and enablement (5 postings: 034, 053, 063, 065, 070)
 
@@ -333,7 +333,7 @@ Each item: what the postings say, then how many files under [site/data][site] co
 - Semantic layers and metric definitions: [050][j050] (dbt and semantic layers), [061][j061] (semantic context for Snowflake Cortex AI), [066][j066] ("Owns the semantic layer"), [078][j078] (metrics catalog and lineage). Site: "semantic layer" 16 files.
 - SaaS and unit economics: [050][j050] (LTV, retention, churn), [078][j078] (ARR, retention, unit economics, cohort profitability, pricing and packaging), [201][j201] (extra; immature cohorts), [021][j021] (usage-based contracts with commits and overages). Site: LTV 11 files, churn 21, cohort 9, "unit economics" 2.
 - Experiment hygiene: [070][j070] (A/B tests of models, prompts or workflows "with clean test and control environments"), [201][j201] (extra; "holdout defined before launch"), [035][j035] (quasi-experimental rollout analysis), [196][j196] (pre- and post-implementation analysis), [087][j087] (online experiments on conversion), [055][j055] (experiment design, hypothesis testing, significance). Site: "A/B" 19 files, "p-value" 10, "statistical significance" 3, "power analysis" 1, "holdout" 0, "quasi-experiment" 0, "difference-in-differences" 0.
-- Evaluating risk models: [077][j077] (backtesting, train/holdout/OOT analysis, threshold tuning), [087][j087] (tiered cutoffs for fraud models), [057][j057] (precision, recall, ROC-AUC). Site: "backtest" 0 files, "out-of-time" 0, "cutoff" 12.
+- Evaluating risk models: [077][j077] (backtesting, train/holdout/OOT analysis, threshold tuning), [087][j087] (tiered cutoffs for fraud models), Bechtel (precision, recall, ROC-AUC). Site: "backtest" 0 files, "out-of-time" 0, "cutoff" 12.
 - Power BI depth: [066][j066] (DAX time intelligence, RLS, M code, deployment pipelines, refresh schedules). Site: DAX 18 files, row-level security 7, Power Query 9, "time intelligence" 1, "deployment pipeline" 4.
 - Snowflake specifics: [084][j084] (Snowpipe, Streams and Tasks, RBAC, cost tuning, Cortex Search, Cortex AI functions, SnowPro Core within 90 days), [159][j159] (performance and cost tuning), [002][j002] (Snowflake Cortex), [061][j061] (Cortex AI). Site: Snowpipe 8 files, "Streams and Tasks" 2, Cortex 4, SnowPro 0.
 - Databricks specifics: [160][j160] (medallion layers, Delta MERGE and time travel, Lakeflow Declarative Pipelines, Unity Catalog, Spark tuning by partitioning and file sizing). Site: medallion 5 files, Lakeflow 6, Unity Catalog 6, "time travel" 4.
@@ -343,7 +343,7 @@ Each item: what the postings say, then how many files under [site/data][site] co
 - Microsoft and other low-code AI tools: [034][j034] (Copilot Studio, Power Platform ALM, DLP policies, managed environments), [053][j053] (Power Automate), [149][j149] (extra; Power Automate, Copilot Studio), [063][j063] (Asana AI Studio). Site: Power Automate 0 files, Copilot Studio 1, DLP 0, Asana 0.
 - MCP servers: [082][j082] ("internal agents and MCP servers on top of Sovos APIs"), [106][j106] (MCP servers exposing data to AI agents), and extras 158, 064, 149, 093, 156. Site: MCP 10 files.
 - Guardrails and LLM security: [136][j136] (prompt injection, data exfiltration, output filtering, PII redaction), [062][j062] (hallucination risk), [076][j076] (fallback flows, human review), [082][j082] (approved models, data classification, least privilege, human review), [034][j034] (human oversight), [049][j049] (responses limited to approved data fields). Site: guardrail 28 files, prompt injection 13, hallucination 16, "human-in-the-loop" 2, "human review" 1, "responsible AI" 1.
-- Named eval methods: [136][j136] (golden sets, LLM-as-judge, cost and latency monitoring), [044][j044] (offline and online evals with LLM-as-judge), [057][j057] (faithfulness, answer relevance, Ragas), [084][j084] (chunking strategy and retrieval quality evaluation), [156][j156] (extra; "testing and evaluating non-deterministic AI systems"). Site: LLM-as-judge 5 files, "golden set" 1, faithfulness 0, Ragas 0, chunking 10.
+- Named eval methods: [136][j136] (golden sets, LLM-as-judge, cost and latency monitoring), [044][j044] (offline and online evals with LLM-as-judge), Bechtel (faithfulness, answer relevance, Ragas), [084][j084] (chunking strategy and retrieval quality evaluation), [156][j156] (extra; "testing and evaluating non-deterministic AI systems"). Site: LLM-as-judge 5 files, "golden set" 1, faithfulness 0, Ragas 0, chunking 10.
 - LLM production engineering: [136][j136] (model-tier routing, caching, token budgeting), [002][j002] and [136][j136] (structured outputs and function calling), [044][j044] and [136][j136] (serving with vLLM or TGI). Site: "structured output" 4 files, "function calling" 1, "tool calling" 2, "tool use" 11, "token budget" 3.
 - Conversational design: [065][j065] (intents, journeys, personas, NLU and NLP, multimodal design). Site: "conversational design" 0 files, NLU 1.
 - API and event QA: [166][j166] (Charles Proxy, Postman, payload checks). Site: Postman 3 files.
@@ -372,7 +372,7 @@ Each item: what the postings say, then how many files under [site/data][site] co
 - [070][j070] Kin Insurance: interviews with recruiters, hiring managers and team members; "Skills assessment relevant to the position, if applicable"; AI tools help screen, but people decide.
 - [166][j166] Testlio: application, recruiter interview, hiring manager interview, stakeholder interview, reference checks, offer and background check; "typically takes 3-4 weeks".
 - Rules about AI in hiring: [084][j084] "AI is not invited to Bold Orange interviews", and suspected AI use during an interview excludes the candidate; [044][j044] Twilio uses AI to make hiring efficient; [165][j165] (extra) Equinix uses AI in its hiring process.
-- Other application rules: [051][j051] and [043][j043] Coinbase allow at most 3 applications in 6 months; [021][j021] asks applicants to include examples of processes improved or reporting built; [102][j102] prefers "A GitHub repository, portfolio, or project you can walk us through"; [057][j057] uses screening questions.
+- Other application rules: [051][j051] and [043][j043] Coinbase allow at most 3 applications in 6 months; [021][j021] asks applicants to include examples of processes improved or reporting built; [102][j102] prefers "A GitHub repository, portfolio, or project you can walk us through"; Bechtel uses screening questions.
 - Extras: [058][j058] Clipboard prints application review, an about 2-hour take-home "using a fictional company, mock website, and CRM" with 48 hours and AI tools encouraged, a 30-minute technical walk-through where you "make a small live change to your system", a 30-minute manager interview, then a possible executive talk and references. [158][j158] Deepgram: "In interviews, expect to walk us through a workflow you built and where you drew the line between AI and your own judgment."
 - Second-hand, from the owner's evaluation reports (not printed in the postings): [r005][r005] cites Glassdoor reports of HackerRank coding challenges for FreeWheel data engineers in 2017 and 2018 and a 2026 report of "normal LeetCode medium-level questions" for a FreeWheel software engineer; [r035][r035] says Recidiviz's careers page describes an intro call, a technical interview or take-home with follow-up, then 3 to 4 video interviews, and one Glassdoor candidate reported live SQL and Python interviews; [r042][r042] cites reports that the Capital One data science Power Day has an ML business case, a statistics role play, a hiring manager round and a technical code round; [r043][r043] says Coinbase interviews usually start with a CodeSignal coding test; [r044][r044] says Twilio candidates report HackerRank online assessments and LeetCode easy to medium rounds; [r051][r051] expects an online assessment plus SQL and Python screens for Coinbase data roles.
 
@@ -406,7 +406,7 @@ Facts behind each recommendation, taken from section 2 (counts are postings nami
 - LLM basics: AI 7, BA 5, SE 3, DE 1, AN 1. RAG: AI 6, DE 1, SE 3. Agents: AI 7, BA 5, SE 3. Evals: AI 6, SE 2, DE 1, BA 1.
 - LLM system design: platform design named in [136][j136] (prompt registry, eval harness, inference routing), [044][j044] (LLM gateways, system design) and [062][j062] (design around accuracy, latency, cost and security).
 - AI governance and rollout: BA 3, AI 4, plus [049][j049].
-- Coding algorithms: data structures and algorithms named only in [096][j096] and [057][j057]; no posting prints a coding test.
+- Coding algorithms: data structures and algorithms named only in [096][j096] and at Bechtel; no posting prints a coding test.
 
 ### Inferences
 All of this table is judgment. Tags follow the owner's study tags (More important, Less important, Can skip).
@@ -452,7 +452,6 @@ All of this table is judgment. Tags follow the owner's study tags (More importan
 [j051]: ../../career-data/jds/051-2026-12-18_coinbase_data-analytics-engineer.md
 [j053]: ../../career-data/jds/053-2026-12-18_leidos_growth-operations-analyst.md
 [j055]: ../../career-data/jds/055-2026-12-21_carrot_business-intelligence-analytics-engineer.md
-[j057]: ../../career-data/jds/057-2026-12-21_bechtel_ai-engineer.md
 [j061]: ../../career-data/jds/061-2026-12-21_baublebar_analytics-engineer.md
 [j062]: ../../career-data/jds/062-2026-12-21_bjak_applied-ai-engineer.md
 [j063]: ../../career-data/jds/063-2026-12-21_ellkay_epmo-ai-business-analyst.md

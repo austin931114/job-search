@@ -4,7 +4,7 @@ On 2026-12-22 the owner asked: "do another job search for today". This note cove
 
 All scores use the quick triage in `career-data/modes/_brief.md`, from reading each posting, not a full evaluation. 3.5 and up is Apply; 3.0 to 3.4 is Consider. Every job below is also a Pending line in `career-data/data/pipeline.md` with the same note.
 
-Yesterday's list (77 Apply, 57 Consider) is in `research_notes/job-search-2026-12-21/REPORT.md`. Another session has been working through it today. By about 3 PM on 2026-12-22 the tracker (`applications.md`) showed 15 of those jobs applied to (rows 054 to 073), one skipped, and more evaluations in progress (reports 068 to 079). The rest are still Pending. Section 7, written by that session, covers its later batch from yesterday's list.
+Yesterday's list (76 Apply, 57 Consider) is in `research_notes/job-search-2026-12-21/REPORT.md`. Another session has been working through it today. By about 3 PM on 2026-12-22 the tracker (`applications.md`) showed 15 of those jobs applied to (rows 054 to 073), and more evaluations in progress (reports 068 to 079). The rest are still Pending. Section 7, written by that session, covers its later batch from yesterday's list.
 
 That session then worked through today's list too. At about 4:30 PM the tracker showed 16 of the morning's 22 Apply jobs applied to (rows 080 to 100, "2026-12-22 no-cap batch 2"). Four more had a report but had not been sent: American Forests, Fieldwire, Lumen and Microsoft (reports 088, 094, 096 and 099). GuideWell and the M.C. Dean job had no report yet, and neither did the two Apply jobs the sweep added in the afternoon (Canvas Medical and Beam).
 
@@ -271,7 +271,7 @@ Running total: 42 before this batch + 19 = 61 applications.
 
 ## 9. Batch 3 (another session, evening)
 
-The owner asked whether anything else should be applied to and chose "only 3.8 and up" from the triage scores. That gave 16 jobs from the 2026-12-21 and 2026-12-22 lists (101 to 116). Helpers read each posting in full and built a report, a tailored CV and a form draft. After the full read, several scored lower; the owner chose to keep all of those except Wildix.
+The owner asked whether anything else should be applied to and chose "only 3.8 and up" from the triage scores. That gave 15 jobs from the 2026-12-21 and 2026-12-22 lists. Helpers read each posting in full and built a report, a tailored CV and a form draft. After the full read, several scored lower; the owner chose to keep all of those except Wildix.
 
 ### 9.1 Submitted (3)
 
@@ -304,7 +304,7 @@ Later on 2026-12-22 the owner approved all 5 held M.C. Dean jobs, which goes ove
 
 The owner said "i can also apply to other amazon job now". The rule against Amazon and AWS postings is removed from `_profile.md`, `profile.yml`, `blacklist.md` and `AGENTS.md`. The cap of 2 applications per employer in 30 days still applies to Amazon. The AWS Support Engineer II application (row 117) already counts toward it.
 
-A pull of amazon.jobs found 2,410 Virginia postings, 2,212 of them with a Northern Virginia location. After removing Senior, Lead and Principal titles, more than 5 required years, pay mostly above $150,000 and other hard limits, 156 were left in the owner's target families. Ten are added to `pipeline.md` as a shortlist:
+A pull of amazon.jobs found 2,410 Virginia postings, 2,212 of them with a Northern Virginia location. After the usual limits (such as Senior, Lead and Principal titles, more than 5 required years, and pay mostly above $150,000), 156 were left in the owner's target families. Ten are added to `pipeline.md` as a shortlist:
 
 Ranked by recommendation (owner asked for that order). The scores are quick fit estimates from each posting against `cv.md`, not full evaluations.
 
@@ -325,7 +325,7 @@ Not shortlisted: Support Engineer II and III (the same pipeline as the applicati
 
 ### 10.1 Amazon batch result
 
-Before applying, the owner's A to Z dashboard was checked. It showed 9 active applications (all from 2026-12-14), 2 drafts and 62 archived. Four shortlisted jobs were already applied to: Forward Deployed Engineer 10603466, Delivery Consultant AI/ML 10434525 and Data Engineer 10610625 (archived, no longer under consideration), and Systems Automation Engineer 10610540 (active). Their full postings put three more over the pay rule in Virginia: Delivery Consultant Data 10579918 ($131,300-$177,600), Data Scientist II 10631566 and 10610055 ($136,000-$184,000). The Associate Delivery Consultant in Herndon the owner asked about (10599437) was ruled out.
+Before applying, the owner's A to Z dashboard was checked. It showed 9 active applications (all from 2026-12-14), 2 drafts and 62 archived. Four shortlisted jobs were already applied to: Forward Deployed Engineer 10603466, Delivery Consultant AI/ML 10434525 and Data Engineer 10610625 (archived, no longer under consideration), and Systems Automation Engineer 10610540 (active). Their full postings put three more over the pay rule in Virginia: Delivery Consultant Data 10579918 ($131,300-$177,600), Data Scientist II 10631566 and 10610055 ($136,000-$184,000).
 
 - 118 Associate Delivery Consultant, AI/ML (10495910), Arlington, $98,200-$160,000, score 4.2: **submitted**. The owner answered new questions on data warehousing, AWS implementation work and government employment. The saved Amazon profile answers (relocation, demographics, acknowledgement) were kept.
 - 122 System Development Engineer I, CIAT (10634707), Herndon, $99,100-$160,000, score 3.9, and 126 Technical Program Manager, Availability Product (10630493), Herndon, $95,300-$160,000, travel up to 25%, score 3.6: ready but **blocked**. Amazon allows at most 10 active applications, and the owner now has 10. Applying needs the owner to withdraw some.

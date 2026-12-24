@@ -530,7 +530,8 @@
         var s = document.createElement('script');
         s.src = f; s.async = false;
         s.onload = function () { got[f] = true; if (--left === 0) batch(i + 6); };
-        s.onerror = function () { failed.push(f); if (--left === 0) batch(i + 6); };
+        // A page works without a chart (data/charts/).
+        s.onerror = function () { if (f.indexOf('data/charts/')) failed.push(f); if (--left === 0) batch(i + 6); };
         document.head.appendChild(s);
       });
     })(0);

@@ -44,7 +44,7 @@ function open(page, query, box) {
   w.load = () => JSON.parse(box['prepSite.v1'] || '{}');
   // The scripts of the page in their order. The files that common.js loads run after them, one by one, as in a browser.
   const calls = [];
-  w.document.head.appendChild = (n) => { if (n.src) calls.push(() => { w.run(n.src); n.onload(); }); };
+  w.document.head.appendChild = (n) => { if (n.src) calls.push(() => { if (!fs.existsSync(path.join(SITE, n.src))) { n.onerror(); return; } w.run(n.src); n.onload(); }); };
   [...text.matchAll(/<script(?: id="[^"]*")?(?: src="([^"]*)")?>([\s\S]*?)<\/script>/g)].forEach((s) => {
     if (s[1]) w.run(s[1]); else vm.runInContext(s[2], w, { filename: page });
     if (s[1] === 'common.js') { w.Prep.answers = (fn) => fn(w.Prep.load().log || []); w.Prep.nav = () => {}; }

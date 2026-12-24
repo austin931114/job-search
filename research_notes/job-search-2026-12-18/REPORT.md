@@ -98,15 +98,15 @@ Batch 2 (owner signs in or does a CAPTCHA): 040 Navy Federal (closes 2026-12-22)
 | 045 Freestar | "Have you completed the Culture Index Survey?" (required) | Your files do not say |
 | 051, 043 Coinbase | Use both of Coinbase's 3-per-6-months slots? Privacy notice and US arbitration agreement ("Confirmed" only). AI-tools acknowledgment ("Yes" only). Government official, relative of an official, conflict of interest and senior-leader referral questions | Both slots; consents need your yes; the four questions are blank |
 | 036 Chainguard | On-call after hours and weekends is part of the job | Apply |
-| 037 Fieldguide | "Do you have financial audit experience?" | Kept private |
-| 038 Appspace | Desired salary (no range posted). Non-compete question. Street address. "At least 1 year in technical support, customer success or pre-sales?" | Kept private |
+| 037 Fieldguide | "Do you have financial audit experience?" | Drafted |
+| 038 Appspace | Desired salary (no range posted). Non-compete question. Street address. "At least 1 year in technical support, customer success or pre-sales?" | Drafted |
 | 039 Verisign | Former U.S. government employee? Tie to a non-U.S. government official? Worked at or relative at Verisign? "All information is accurate" attestation. 4 required demographic questions. Street address | All need you |
-| 049 Evio | Skill boxes for TypeScript and identity and access. Add a real SQL join example? | Kept private |
+| 049 Evio | Skill boxes for TypeScript and identity and access. Add a real SQL join example? | Drafted |
 | 035 Recidiviz | Accept the fixed $97,000? "2+ years full-time with complex datasets?" Comfortable with live SQL and Pandas coding? | All need you |
 | 044 Twilio | Sanctions-country question. Privacy box and the AI Responsible Use Policy box (says your materials reflect your own work; these were drafted with AI help) | Both boxes need your yes |
-| 048 OpenX | Salary box (posted $89,000 to $105,000). An ad tech experience question. You do the hCaptcha | Kept private |
+| 048 OpenX | Salary box (posted $89,000 to $105,000). An ad tech experience question. You do the hCaptcha | Drafted |
 | 026 Vultr | "Are you currently employed?" (freelance since August 2023) | Needs you |
-| 050 RVO Health | Salary box (posted $70,000 to $95,000). Willing to interview on-site in Charlotte, NC? Worked at Red Ventures, UnitedHealth or Optum? Non-compete question | Kept private |
+| 050 RVO Health | Salary box (posted $70,000 to $95,000). Willing to interview on-site in Charlotte, NC? Worked at Red Ventures, UnitedHealth or Optum? Non-compete question | Drafted |
 
 ## 5. Still open
 

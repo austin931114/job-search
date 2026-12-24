@@ -112,26 +112,14 @@
     busy = true;
     P().fetchFiles(x[0], function () { window.GLOSSARY_ALL = window.GLOSSARY || []; busy = false; if (x[1]) x[1](); if (!busy) nextLoad(); });
   }
-  // Runs a file that may be missing. Without it the page goes on, and shows no note as fetchFiles does.
-  function maybe(f, cb) {
-    var s = document.createElement('script'), now = true, over = false;
-    s.src = f;
-    s.onload = s.onerror = function () { over = true; if (!now) cb(); };
-    try { document.head.appendChild(s); } catch (e) { over = true; }
-    now = false;
-    if (over) cb();
-  }
   // ready(fn, opts): Prep.ready with what every page of the engine needs: the map, the plan, asked.js, the employer card of the
-  // plan in the address, the index of the charts, and the answer log of all devices. It starts the clock of that plan. opts: need,
-  // more and gloss as in Prep.ready.
+  // plan in the address, the index of the charts (it may be missing), and the answer log of all devices. It starts the clock of that
+  // plan. opts: need, more and gloss as in Prep.ready.
   function ready(fn, opts) {
-    var left = 2, all;
-    function go(R) { all = R || all; if (!--left) fn(all); }
     opts = opts || {};
-    maybe('data/charts/index.js', function () { go(); });
-    P().ready(function (R) { P().answers(function (log) { var o = SP().here(); if (o) SP().startClock(o); useLog(log); go(R); }); }, {
+    P().ready(function (R) { P().answers(function (log) { var o = SP().here(); if (o) SP().startClock(o); useLog(log); fn(R); }); }, {
       need: uniq(['map', 'plan'].concat(opts.need || [])), gloss: opts.gloss,
-      more: function (R) { return uniq(['data/asked.js'].concat(SP().cardFiles(SP().here()), opts.more ? opts.more(R) || [] : [])); }
+      more: function (R) { return uniq(['data/asked.js', 'data/charts/index.js'].concat(SP().cardFiles(SP().here()), opts.more ? opts.more(R) || [] : [])); }
     });
   }
 
@@ -382,10 +370,10 @@
   // They stand in the lists practice, symptoms, commands, drill and ideas of the guides. Each has at: the id of its topic, or
   // same: the ref of a question that says the same already. Items without at, or with same, are left out.
   // more(id): short [{ q, a }], see [{ see, check, do }], cmds [{ c, m, q }], say [{ q, c, m }] and ideas [{ t, d }], all HTML, the
-  // important ones first. text is the plain text of an item's first field. sayName is the title for say.
+  // important ones first. text is the plain text of an item's first field. sayName is the title for say. how: see how() below.
   function more(id) {
     id = movedTopic(id);
-    var out = { short: [], see: [], cmds: [], say: [], ideas: [], sayName: 'Say the command', sources: '' }, page = { mixed: true, order: [], number: {}, place: spot }, all = window.INTERVIEW || {}, sql = 0, bare = 0;
+    var out = { short: [], see: [], cmds: [], say: [], ideas: [], sayName: 'Say the command', how: how(id), sources: '' }, page = { mixed: true, order: [], number: {}, place: spot }, all = window.INTERVIEW || {}, sql = 0, bare = 0;
     if (!window.InterviewGuide) return out;
     Object.keys(all).forEach(function (g) {
       var G = all[g], pen = window.InterviewGuide.pen(G, page);
@@ -417,7 +405,58 @@
     if (t) t.core.concat(t.extra, t.cases).forEach(function (r) { if (r.indexOf('#') > 0) guides[r.split('#')[0]] = true; });
     return P().kinds(['interview']).filter(function (f) { var m = /interview\/([a-z]+)-(\w+)/.exec(f); return guides[m[1]] && (m[1] === 'industry' || /sources|review|practice|cases/.test(m[2])); });
   }
-  function loadMore(id, cb) { queue(files([]).concat(moreFiles(id)), cb); }
+  // Loads what more(id) and how(id) show.
+  function loadMore(id, cb) {
+    var want = moreFiles(id).concat(howFiles(areaOf(id)));
+    queue(files([]).concat(P().kinds(['interview']).filter(function (f) { return want.indexOf(f) >= 0; })), cb);
+  }
+
+  // ------------------------------------------------------------ how to answer the questions of an area
+  // Each area (a guide of data/interview/) has a method: the steps of a good answer, sentences to use, a tip, and mostly a table. A topic
+  // has the area of most of its questions. HOW: the topics that the method of another area fits better.
+  var HOW = { why: 'hire', limit: 'se', 'ai-tools': 'se', os: 'linux', 'ml-basics': 'aieng' };
+  function areaOf(x) {
+    var t = topic(x) || topic(topicOf(x)), n = table(), most = '';
+    if (!t) return '';
+    if (own(HOW, t.id)) return HOW[t.id];
+    t.core.concat(t.extra).forEach(function (r) { var g = r.indexOf('#') > 0 && r.split('#')[0]; if (!g) return; n[g] = (n[g] || 0) + 1; if (!most || n[g] > n[most]) most = g; });
+    return most;
+  }
+  function howFiles(g) { return P().kinds(['interview']).filter(function (f) { return g && (f === 'data/interview/' + g + '-sources.js' || f === 'data/interview/' + g + '-review.js'); }); }
+  // The methods were written for the old pages. today(s) puts them in the words of this site, and leaves out a sentence that points to
+  // a part of an old page.
+  var GONE = /\b(guides?|sections?|scenarios?|this site|the drill|fast round|Behavioral page)\b/i;
+  function today(s) {
+    s = String(s || '').replace(/\s*\[\^\w+\]/g, '').replace(/\bevery (prompt|scenario) in this guide\b/, 'every question of this kind').replace(/\b(every test|everything else) here\b/, '$1')
+      .replace('reading of the bank', 'reading of the reports').replace('Use the Linux guide on this site', 'Learn the Linux questions too').replace('Do the scenarios below', 'Do the tasks')
+      .replace('Take the quiz on this site with the clock running, More important first', 'Take the quick quiz with the clock running');
+    return GONE.test(s) ? s.match(/[\s\S]+?(?:[.!?]["”)]*(?:\s*\[\[[^\]]*\]\])*(?=\s|$)|$)/g).filter(function (x) { return !GONE.test(x); }).join('').trim() : s;
+  }
+  // how(x), for a topic or a question: { title, about, html, loaded }, or null when the topic belongs to no area. The parts of html are there
+  // too: intro, steps [{ t, d }], phrases, tip, table { title, head, rows, note } and sources, all HTML. Before loadMore(topic) has
+  // loaded the text, loaded is false and html is ''.
+  function how(x) {
+    var g = areaOf(x), G = at(window.INTERVIEW, g), m = G && G.method, o = { title: 'How to answer', about: (G && G.name) || '', loaded: !!(m && window.InterviewGuide), html: '', intro: '', steps: [], phrases: [], tip: '', table: null, sources: '' };
+    if (!howFiles(g).length) return null;
+    if (!o.loaded) return o;
+    var page = { mixed: true, order: [], number: {}, place: spot }, pen = window.InterviewGuide.pen(G, page), T = m.table, tip = m.tip || '', note = (T && T.note) || '', i = tip.indexOf('The counts above come'), cols;
+    function txt(s) { s = today(s); return s ? links(noCites(pen.txt(s))) : ''; }
+    function li(s) { return '<li>' + s + '</li>'; }
+    // One tip explains the numbers of the table: this part goes to the table.
+    if (T && i >= 0) { note += tip.slice(i).replace(' above', ''); tip = tip.slice(0, i).trim(); }
+    o.intro = txt(m.intro); o.tip = txt(tip);
+    o.steps = m.steps.map(function (s) { return { t: txt(s.t).replace(/\.$/, ''), d: txt(s.d) }; });
+    o.phrases = m.phrases.map(function (s) { return txt(/^["“]/.test(s) ? s : '"' + s + '"'); });
+    if (T) {
+      // Without the column that names parts of the old page ("Practice it here").
+      cols = T.head.map(function (h, j) { return j; }).filter(function (j) { return !/\bhere$/.test(T.head[j]); });
+      o.table = { title: P().fmt(T.title), head: cols.map(function (j) { return P().fmt(T.head[j]); }), rows: T.rows.map(function (r) { return cols.map(function (j) { return txt(r[j]); }); }), note: txt(note) };
+    }
+    o.html = '<p>' + o.intro + '</p><ol>' + o.steps.map(function (s) { return li('<b>' + s.t + (/[.!?:]["”)]*$/.test(s.t) ? '' : '.') + '</b> ' + s.d); }).join('') + '</ol><h3>Say it like this</h3><ul>' + o.phrases.map(li).join('') + '</ul>' + (o.tip ? '<p><b>Tip:</b> ' + o.tip + '</p>' : '') +
+      (T ? '<details class="fold"><summary>' + o.table.title + '</summary>' + pen.table(cols.map(function (j) { return T.head[j]; }), o.table.rows) + (o.table.note ? '<p class="small muted">' + o.table.note + '</p>' : '') + '</details>' : '');
+    o.sources = sourceList(page.order);
+    return o;
+  }
 
   // ------------------------------------------------------------ the questions of one interview
   function key(o) { return SP().key(o); }
@@ -643,7 +682,8 @@
     // x: { id: ref }, { topic: id or [ids] }, { set, plan } or { kind: 'fault', 'role', 'design' or 'write' }, with n
     'case': function (x) { return address('case.html', [x.id ? 'id=' + encodeURIComponent(moved(x.id)) : x.set ? 'set=' + x.set : x.topic ? 'topic=' + refList([].concat(x.topic).map(movedTopic)) : x.kind ? 'kind=' + x.kind : '', x.set ? planPart(x) : '', x.n ? 'n=' + x.n : ''], x); },
     plan: function (o) { return address('plan.html', [planPart({ plan: o })], { plan: o }); },
-    topic: function (id, ref) { return href.learn({ topic: id, q: ref }); }
+    topic: function (id, ref) { return href.learn({ topic: id, q: ref }); },
+    how: function (id) { return address('learn.html', ['topic=' + movedTopic(id), 'more=how'], {}); }
   };
   // Links of the old pages: old-links.js knows where they lead now.
   function old(h) { var O = window.OldLinks, f = O && (O.old || O.to || O.href); return f ? f(h) || h : h; }
@@ -652,6 +692,6 @@
   window.Ask = {
     q: q, load: load, files: files, ready: ready, topic: topic, topicOf: topicOf, list: list, plan: plan, state: state, rate: rate, due: due, last: last, useLog: useLog,
     mark: mark, unmark: unmark, setDone: setDone, href: href, fix: fix, old: old, moved: moved, keyOf: keyOf, refOf: refOf, FREQ: FREQ,
-    'case': task, cases: tasks, KINDS: KINDS, more: more, loadMore: loadMore
+    'case': task, cases: tasks, KINDS: KINDS, more: more, loadMore: loadMore, how: how
   };
 })();

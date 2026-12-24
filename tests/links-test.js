@@ -15,7 +15,7 @@ const ctx = vm.createContext({ window: {}, console }), W = ctx.window;
 const run = (f) => vm.runInContext(fs.readFileSync(path.join(SITE, f), 'utf8'), ctx, { filename: f });
 run('data/files.js');
 const listed = [...new Set([].concat(...Object.values(W.DATA_FILES)))];
-listed.forEach(run);
+listed.filter((f) => !/^data\/charts\//.test(f) || fs.existsSync(path.join(SITE, f))).forEach(run);
 if (listed.indexOf('data/moved.js') < 0 && fs.existsSync(path.join(SITE, 'data/moved.js'))) run('data/moved.js');
 run('old-links.js');
 const O = W.OldLinks, split = (s) => String(s || '').split(/\s+/).filter(Boolean), ids = (list) => new Set((list || []).map((x) => x.id));

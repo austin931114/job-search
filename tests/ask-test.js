@@ -14,17 +14,17 @@ const some = (list) => list.length + ': ' + list.slice(0, 8).join(', ');
 
 // ---------------------------------------------------------------- the stand-in for a browser
 // page(search, box): the global object of a page. box: the saved progress of the browser. A script that the page adds to its
-// head is run from the site folder, and its name is kept in w.ran. made: the text of files that are not there, or null for one that is
+// head is run from the site folder, and its name is kept in w.ran. notes: how often the page said that a file is missing. made: the text of files that are not there, or null for one that is
 // missing.
 const SCRIPTS = {}, script = (f) => (SCRIPTS[f] = SCRIPTS[f] || new vm.Script(fs.readFileSync(path.join(SITE, f), 'utf8'), { filename: f }));
 function page(search, box, made) {
   box = box || {}; made = made || {};
   const node = () => ({ style: {}, dataset: {}, children: [], setAttribute() {}, addEventListener() {}, appendChild() {}, insertBefore() {}, removeChild() {} });
   const head = node(), w = {
-    console, URLSearchParams, setTimeout, clearTimeout, ran: [], navigator: {}, history: { replaceState() {} }, addEventListener() {},
+    console, URLSearchParams, setTimeout, clearTimeout, ran: [], notes: 0, navigator: {}, history: { replaceState() {} }, addEventListener() {},
     location: { protocol: 'file:', search: search || '', pathname: '/site/learn.html', hash: '', href: 'file:///site/learn.html' + (search || '') },
     localStorage: { getItem: (k) => (k in box ? box[k] : null), setItem: (k, v) => { box[k] = String(v); }, removeItem: (k) => { delete box[k]; } },
-    document: { createElement: node, createDocumentFragment: node, querySelector: () => null, querySelectorAll: () => [], getElementById: () => null, addEventListener() {}, head, body: node(), documentElement: node(), title: '', readyState: 'complete' }
+    document: { createElement: node, createDocumentFragment: node, querySelector: (q) => (q === 'main' ? Object.assign(node(), { insertBefore() { w.notes++; } }) : null), querySelectorAll: () => [], getElementById: () => null, addEventListener() {}, head, body: node(), documentElement: node(), title: '', readyState: 'complete' }
   };
   w.window = w;
   vm.createContext(w);
@@ -39,7 +39,7 @@ function open(search, box, made) { const w = page(search, box, made); HEAD.forEa
 // A page with all data.
 function full(search, box) {
   const w = page(search, box);
-  HEAD.forEach(w.run); Object.keys(w.DATA_FILES).forEach((k) => w.DATA_FILES[k].forEach(w.run));
+  HEAD.forEach(w.run); Object.keys(w.DATA_FILES).forEach((k) => w.DATA_FILES[k].filter((f) => !/^data\/charts\//.test(f) || fs.existsSync(path.join(SITE, f))).forEach(w.run));
   if (fs.existsSync(path.join(SITE, 'data/charts/index.js'))) { w.run('data/charts/index.js'); new Set(Object.values(w.CHART_FILES)).forEach(w.run); }
   w.GLOSSARY_ALL = w.GLOSSARY; ['sections.js', 'interview.js'].forEach(w.run);
   return w;
@@ -144,6 +144,32 @@ const refs = [...new Set(named.map(A.moved))], jobs = W.StudyMap.jobs().map((j) 
   });
   const missing = topics.filter((id, i) => { if (i % 20) return false; const m = A.more(id), n = m.short.length + m.see.length + m.cmds.length + m.say.length + m.ideas.length; if (!n) return false; const w = open(''); let k = 0; w.Ask.loadMore(id, () => { const x = w.Ask.more(id); k = x.short.length + x.see.length + x.cmds.length + x.say.length + x.ideas.length; }); return k !== n; }).concat([...new Set(short)]);
   check('Ask.loadMore loads all short items of a topic', !missing.length, some(missing) + '. Run node tools/build-asked.mjs');
+}
+
+// ---------------------------------------------------------------- how to answer
+{
+  const areas = Object.keys(W.INTERVIEW), first = {}, bad = [], plain = (h) => h.replace(/<[^>]+>/g, ' ').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&').replace(/\s+/g, ' ');
+  const OLD = /\b(guides?|(study |interview )?sections?|subjects?|lessons?|scenarios?|exercises?|study sheets?|this site|this page|simulation \d|fast round|the drill|More important|Can skip)\b|\[\^|\[\[|\]\]|[\u2013\u2014]/i;
+  topics.forEach((id) => { const h = A.how(id); if (h && !first[h.about]) first[h.about] = id; });
+  Object.keys(first).forEach((about) => {
+    const h = A.how(first[about]), g = areas.filter((k) => W.INTERVIEW[k].name === about)[0], m = W.INTERVIEW[g].method, text = plain(h.html), old = OLD.exec(text);
+    if (h.title !== 'How to answer' || !h.loaded || !h.intro || !h.tip || h.steps.length !== m.steps.length || h.steps.length < 5 || !h.steps.every((x) => x.t && x.d) || h.phrases.length !== m.phrases.length || h.phrases.length < 5 || !h.phrases.every(Boolean)) bad.push(about + ' is not whole');
+    if (old) bad.push(about + ' says ' + old[0]);
+    if (broken(h.html) || !/^<p>.+<\/p><ol>.+<\/ol><h3>Say it like this<\/h3><ul>.+<\/ul><p><b>Tip:<\/b> .+<\/p>(<details class="fold"><summary>.+<\/details>)?$/.test(h.html)) bad.push(about + ' has another order');
+    if (!!h.table !== !!m.table || (h.table && (h.table.rows.length !== m.table.rows.length || h.table.rows.some((r) => r.length !== h.table.head.length || r.some((x) => !x))))) bad.push(about + ' has gaps in its table');
+    // At most three sentences point to an old page, and nothing else is lost.
+    const had = [m.intro, m.tip].concat(m.phrases, ...m.steps.map((x) => [x.t, x.d])).join(' ').replace(/\s*\[\[[^\]]*\]\]/g, '').split(/\s+/).length, has = plain([h.intro, h.tip].concat(h.phrases, ...h.steps.map((x) => [x.t, x.d])).join(' ')).trim().split(' ').length + (/The counts above/.test(m.tip) ? words(h.table.note) : 0);
+    if (had - has > 14) bad.push(about + ' has lost ' + (had - has) + ' words');
+  });
+  check('each of the ' + areas.length + ' areas says how to answer, in the words of this site', areas.length === Object.keys(first).length && !bad.length, Object.keys(first).length + ': ' + some(bad));
+  check('a question has the text of its topic, and a topic without an area has none', A.how('network#dns').html === A.how('dns').html && A.how('dns').about === 'Networking' && A.how('support#p-why').html === A.how('why').html && A.how('why').about === A.how('recruiter').about && A.how('dc-power') === null);
+  const slow = [];
+  Object.keys(first).forEach((about) => {
+    const w = open(''), id = first[about], h = w.Ask.how(id), n = w.ran.length;
+    let then = null; w.Ask.loadMore(id, () => { then = w.Ask.how(id); });
+    if (!h || h.loaded || h.html || !then || then.html !== A.how(id).html || (w.Ask.more(id).how || {}).html !== then.html || w.ran.slice(n).filter((f) => /interview\//.test(f)).length > 12) slow.push(about);
+  });
+  check('a page knows of it before its text is there, and Ask.loadMore loads it', !slow.length, some(slow));
 }
 
 // ---------------------------------------------------------------- the plan of every interview
@@ -325,6 +351,7 @@ const refs = [...new Set(named.map(A.moved))], jobs = W.StudyMap.jobs().map((j) 
   const learn = q(A.href.learn({ set: 3, plan: o, q: 'network#dns' })), mock = q(A.href.mock({ topic: ['dns', 'tls'], n: 10 }));
   check('addresses name what they open', learn.get('set') === '3' && learn.get('job') === 'support' && learn.get('time') === '1d' && learn.get('q') === A.moved('network#dns') && learn.get('role') === 'support' && mock.get('topic').split(',').length === 2 && mock.get('n') === '10' &&
     q(A.href.mock({ refs: ['network#dns', 'dai-sql'] })).get('refs') === ['network#dns', 'dai-sql'].join(',') && /^mock\.html\?again=1/.test(A.href.mock({ again: true })) && /^plan\.html\?/.test(A.href.plan(o)) && q(A.href.topic('dns')).get('topic') === A.topic('dns').id);
+  check('and how to answer', /^learn\.html\?/.test(A.href.how('dns')) && q(A.href.how('dns')).get('topic') === 'dns' && q(A.href.how('dns')).get('more') === 'how', A.href.how('dns'));
   const c = A.topic('dns').cases[0];
   check('and tasks', q(A.href.case({ id: c })).get('id') === c && q(A.href.case({ set: 2, plan: o })).get('kind') === 'tech' && q(A.href.case({ kind: 'fault', n: 5 })).get('n') === '5');
   const once = (h, k) => h.split(k + '=').length === 2, keeps = (h, job) => q(h).get('job') === job && q(h).get('time') === '1d' && once(h, 'job') && once(h, 'kind');
@@ -348,6 +375,10 @@ const refs = [...new Set(named.map(A.moved))], jobs = W.StudyMap.jobs().map((j) 
   check('a merged question leads to the chart of the one that is left', a.q('network#was-dns', null).chart === shown && a.q('network#ip', null).chart === '<figure class="chart"><figcaption>Old</figcaption>' + svg + '</figure>', a.q('network#ip', null).chart);
   const none = open('', {}, { [INDEX]: null });
   check('without the index a page works as before', none.on && !none.CHART_FILES && none.Ask.q('network#dns', null).chart === '');
+  // A chart file that is named, but missing: no note on the page, and the answer is there.
+  const gone = open('', {}, { [INDEX]: 'window.CHART_FILES = { "network#dns": "' + FILE + '" };', [FILE]: null });
+  let on = false; gone.Ask.load(['network#dns'], () => { on = gone.Ask.q('network#dns', null).loaded && gone.Ask.q('network#dns', null).chart === ''; });
+  check('and without a file that the index names', on && !gone.notes);
   // The real charts, when they are there.
   if (fs.existsSync(path.join(SITE, INDEX))) {
     const bad = [], C = W.CHART_FILES || {};
@@ -364,7 +395,7 @@ const refs = [...new Set(named.map(A.moved))], jobs = W.StudyMap.jobs().map((j) 
     tryIt('topic ' + x, () => a.topic(x), none); tryIt('q ' + x, () => a.q(x), none); tryIt('case ' + x, () => a.case(x), none); tryIt('last ' + x, () => a.last(x), none);
     tryIt('topicOf ' + x, () => a.topicOf(x), empty); tryIt('state ' + x, () => a.state(x), (r) => r === 'new'); tryIt('moved ' + x, () => a.moved(x), (r) => r === x);
     tryIt('cases of the topic ' + x, () => a.cases({ topic: x || 'nothing' }), empty); tryIt('case with the id ' + x, () => a.cases({ id: x || 'nothing' }), empty); tryIt('cases of the kind ' + x, () => a.cases({ kind: x || 'nothing', n: 5 }), empty);
-    tryIt('more ' + x, () => a.more(x), (r) => !r.short.length && !r.cmds.length); tryIt('load ' + x, () => a.load([x], () => {}), any); tryIt('loadMore ' + x, () => a.loadMore(x, () => {}), any);
+    tryIt('more ' + x, () => a.more(x), (r) => !r.short.length && !r.cmds.length); tryIt('load ' + x, () => a.load([x], () => {}), any); tryIt('how ' + x, () => a.how(x), (r) => r === null); tryIt('loadMore ' + x, () => a.loadMore(x, () => {}), any);
     tryIt('list of the job ' + x, () => a.list({ job: x, kind: 'tech' }), empty); tryIt('plan of the job ' + x, () => a.plan({ job: x, kind: 'tech', time: '1d' }), none);
     tryIt('plan of the card ' + x, () => a.plan({ card: x, kind: 'tech', time: '1d' }), none); tryIt('plan of the mix ' + x, () => a.plan({ mix: x, time: '1d' }), none);
     tryIt('round and time ' + x, () => a.plan({ job: 'support', kind: x, time: x, depth: x }), (p) => p.sets.length > 5 && p.kind === 'tech' && p.minutes > 60 && p.minutes <= 360);

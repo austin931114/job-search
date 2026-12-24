@@ -113,7 +113,7 @@ class Tab {
       localStorage: { getItem: (k) => (k in tab.local ? tab.local[k] : null), setItem: (k, v) => { tab.local[k] = String(v); }, removeItem: (k) => { delete tab.local[k]; } },
       history: { get state() { return tab.steps[tab.now].state; }, replaceState(s, t, a) { tab.steps[tab.now] = put(s, a); }, pushState(s, t, a) { tab.steps = tab.steps.slice(0, tab.now + 1).concat(put(s, a)); tab.now++; } },
       document: { title: '', readyState: 'complete', body, documentElement: new El('html'), createElement: (t) => (t === 'div' ? Object.assign(new El(t), { querySelector: null }) : new El(t)), createDocumentFragment: () => new El(''), addEventListener: listen(this.onDocument), querySelector: (s) => body.querySelector(s), querySelectorAll: (s) => body.querySelectorAll(s), getElementById: (id) => body.querySelector('#' + id),
-        head: { appendChild: (s) => { if (!s.src) return; tab.files.push(s.src); if (s.src !== 'gloss.js') w.run(s.src); if (s.onload) s.onload(); } } } };
+        head: { appendChild: (s) => { if (!s.src) return; tab.files.push(s.src); if (!fs.existsSync(path.join(SITE, s.src))) { if (s.onerror) s.onerror(); return; } if (s.src !== 'gloss.js') w.run(s.src); if (s.onload) s.onload(); } } } };
     w.window = w;
     vm.createContext(w);
     w.late = () => tab.late;

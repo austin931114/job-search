@@ -44,7 +44,7 @@ const soon = () => new Promise((r) => setTimeout(r, 5));
 const W = page('http://localhost:8080/site/index.html?role=support');
 W.run('data/files.js');
 W.run('common.js');
-Object.keys(W.DATA_FILES).forEach((k) => W.DATA_FILES[k].forEach(W.run));
+Object.keys(W.DATA_FILES).forEach((k) => W.DATA_FILES[k].filter((f) => !/^data\/charts\//.test(f) || fs.existsSync(path.join(SITE, f))).forEach(W.run));
 W.GLOSSARY_ALL = W.GLOSSARY;
 ['map.js', 'plan.js', 'learn/review.js', 'sections.js', 'interview.js'].forEach(W.run);
 const P = W.Prep, M = W.StudyMap, SP = W.StudyPlan, Learn = W.Learn, IV = W.INTERVIEW;

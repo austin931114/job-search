@@ -7,7 +7,7 @@ Where the evidence is:
 - Six research notes in `research_notes/Recruiter screens and offers/`: `screens-questions-followup.md`, `hard-questions-work-authorization.md`, `staffing-agencies.md`, `pay-law-and-market.md`, `offers-checks-i9.md` and `mandarin-bilingual.md`. Each finding there carries its source, its date, and a tag for how often it comes up and how strong the evidence is.
 - The full report built from those notes: `reports/Recruiter screens and offers.md`.
 - The site: the interview guide `site/interview.html?guide=hire` (files `site/data/interview/hire-*.js`), its term cards `site/data/t/hiring.js`, the subjects in the group "First calls, agencies and offers" in `site/data/subjects.js`, and the job family "First calls and final steps, for any job" in `site/data/paths.js`.
-- The owner's own answers (an introduction for each job family, the hard questions with real dates, pay numbers and a script for the staffing agency call) are kept outside the repository, in the owner's reports folder. Nothing in this note or on the site holds them.
+- The model answers in this note and on the site are for any candidate. The owner's own answers are not here.
 
 ## Counts
 
@@ -142,7 +142,7 @@ Each source below is cited by the guide. The research notes list about 300 more,
 - EEOC: guidance on national origin discrimination, including language rules (November 2016, still in force). https://www.eeoc.gov/laws/guidance/eeoc-enforcement-guidance-national-origin-discrimination
 - Justice Department: settlement over job ads that discouraged US workers (April 7, 2026). https://www.justice.gov/opa/pr/civil-rights-division-obtains-settlement-company-discouraged-us-workers-applying-jobs
 - EEOC: lawsuit over an "ONLY H-1B" recruiting email (September 30, 2026). https://www.eeoc.gov/newsroom/eeoc-sues-sibitalent-h-1b-visa-based-national-origin-discrimination
-- USCIS Handbook for Employers M-274, 7.1: lawful permanent residents. https://www.uscis.gov/i-9-central/form-i-9-resources/handbook-for-employers-m-274/70-evidence-of-employment-authorization-for-certain-categories/71-lawful-permanent-residents-lpr
+- USCIS Handbook for Employers M-274, section 7: evidence of employment authorization for certain categories. https://www.uscis.gov/i-9-central/form-i-9-resources/handbook-for-employers-m-274/70-evidence-of-employment-authorization-for-certain-categories
 - USCIS: Form I-9, the current edition (page updated June 3, 2026). https://www.uscis.gov/i-9
 - USCIS I-9 Central: completing Section 1 (updated September 11, 2026). https://www.uscis.gov/i-9-central/complete-correct-form-i-9/completing-section-1-employee-information-and-attestation
 - USCIS I-9 Central: completing Section 2 (updated September 18, 2026). https://www.uscis.gov/i-9-central/complete-correct-form-i-9/completing-section-2-employer-review-and-verification

@@ -65,15 +65,17 @@ async function browser(fn) {
 // script and only two ids, so that the same file fits light and dark mode. Classes: see the block "charts" of site/ui.css.
 async function draw({ id, src, wrap, font }) {
   const actors = (src.match(/^\s*participant\b/gm) || []).length, one = { fontFamily: font, fontSize: 14, htmlLabels: false };
-  const gap = actors > 3 ? 8 : actors > 2 ? 16 : 70, width = actors > 3 ? 73 : actors > 2 ? 94 : 116;
+  const gap = actors > 3 ? 6 : actors > 2 ? 16 : 70, width = actors > 3 ? 71 : actors > 2 ? 94 : 116;
   mermaid.initialize({ startOnLoad: false, securityLevel: 'strict', theme: 'base', ...one, themeVariables: { fontFamily: font, fontSize: '14px' },
     flowchart: { htmlLabels: false, useMaxWidth: false, nodeSpacing: 14, rankSpacing: 30, padding: 6, wrappingWidth: wrap, diagramPadding: 4, subGraphTitleMargin: { top: 2, bottom: 6 } },
-    state: { useMaxWidth: false, nodeSpacing: 18, rankSpacing: 32, padding: 6 }, er: { useMaxWidth: false, nodeSpacing: 22, rankSpacing: 44, entityPadding: 8, minEntityWidth: 70, minEntityHeight: 34 },
-    sequence: { useMaxWidth: false, wrap: true, mirrorActors: false, diagramMarginX: 2, diagramMarginY: 2, width, height: 34, actorMargin: gap, wrapPadding: 2, boxMargin: 6, boxTextMargin: 4, noteMargin: 8, messageMargin: 26, messageFontSize: 14, noteFontSize: 14, actorFontSize: 14 } });
+    state: { useMaxWidth: false, nodeSpacing: 18, rankSpacing: 32, padding: 6 }, er: { useMaxWidth: false, diagramPadding: 8, nodeSpacing: 22, rankSpacing: 44, entityPadding: 8, minEntityWidth: 70, minEntityHeight: 34 },
+    sequence: { useMaxWidth: false, wrap: true, mirrorActors: false, diagramMarginX: 2, diagramMarginY: 2, width, height: 34, actorMargin: gap, wrapPadding: 2, boxMargin: 6, boxTextMargin: 4, noteMargin: 8, messageMargin: 26, messageFontSize: 14, noteFontSize: 14, noteFontWeight: 650, actorFontSize: 14, actorFontWeight: 650 } });
   if (/^\s*erDiagram/m.test(src)) src = src.replace(/^(\s+)\w+ (\w+)(?: (PK|FK|UK))?\s*$/gm, (all, a, name, key) => a + (key ? key + '_ ' : 'o ') + name);
   // A state gets its class only when the class has a style.
   ['key', 'good', 'bad', 'dim'].forEach((c) => { if (/^\s*(stateDiagram|flowchart|erDiagram)/m.test(src) && !new RegExp('classDef ' + c + '\\b').test(src)) src += '\n  classDef ' + c + ' stroke-width:2px'; });
   const dia = await mermaid.mermaidAPI.getDiagramFromText(src), kind = dia.type.replace(/-v2$/, '');
+  // Every word of the source. A word that is not here was cut, because its box is too narrow for it.
+  const bare = (x) => x.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, ''), known = new Set(src.replace(/<br\s*\/?>/g, ' ').split(/[\s|"\[\](){}]+/).map(bare));
   const { svg } = await mermaid.render('m', src), host = document.getElementById('host');
   host.innerHTML = svg;
   const S = host.querySelector('svg'), o = S.getScreenCTM(), problems = [], boxes = [], texts = [], labels = [], routes = [];
@@ -125,7 +127,7 @@ async function draw({ id, src, wrap, font }) {
     [...S.querySelectorAll('.actor-line')].forEach((el) => { const x = X(el.getScreenCTM().e) + el.x1.baseVal.value, y = Y(el.getScreenCTM().f) + el.y1.baseVal.value; layer.life.push([['M', x, y], ['L', x, last]]); see(x, last); });
     [...S.querySelectorAll('.messageLine0,.messageLine1')].forEach((el) => { const l = line(el, el.classList.contains('messageLine1') ? 'dash' : 'line'); if (/cross/.test(el.getAttribute('marker-end') || '')) { const [x, y] = l.end; layer.mark.push([['M', x - 5, y - 5], ['L', x + 5, y + 5], ['M', x + 5, y - 5], ['L', x - 5, y + 5]]); } else head(l.end, l.out, 2.5); });
     [...S.querySelectorAll('.messageText')].forEach((el) => { const t = rows(el); labels.push({ s: t.map((x) => x.s).join(' '), n: words(t), message: true, x: t[0].x, y: t[0].y, w: t[0].w, h: t[0].h }); text(t, 'm'); });
-    [...S.querySelectorAll('rect.note')].forEach((el) => { const b = R(el), t = [...el.parentNode.querySelectorAll('text')].flatMap(rows); box(b, 'k', 4); text(t, 'kt'); boxes.push({ ...b, s: t.map((x) => x.s).join(' '), n: words(t), cls: 'key', note: true }); });
+    [...S.querySelectorAll('rect.note')].forEach((el) => { const r = R(el), b = { x: r.x - 5, y: r.y, w: r.w + 10, h: r.h }, t = [...el.parentNode.querySelectorAll('text')].flatMap(rows); box(b, 'k', 4); text(t, 'kt'); boxes.push({ ...b, s: t.map((x) => x.s).join(' '), n: words(t), cls: 'key', note: true }); });
     [...S.querySelectorAll('.loopLine')].forEach((el) => { const m = el.getScreenCTM(), p = ['x1', 'y1', 'x2', 'y2'].map((k) => el[k].baseVal.value); layer.zone.push({ t: 'path', d: [['M', p[0] + X(m.e), p[1] + Y(m.f)], ['L', p[2] + X(m.e), p[3] + Y(m.f)]], cls: 'z' }); see(p[0] + X(m.e), p[1] + Y(m.f), 1); see(p[2] + X(m.e), p[3] + Y(m.f), 1); });
     [...S.querySelectorAll('.labelText,.loopText')].forEach((el) => { const t = rows(el); if (t.length) { layer.label.push({ t: 'rect', x: t[0].x - 3, y: t[0].y - 1, w: Math.max(...t.map((x) => x.w)) + 6, h: t.length * t[0].h + 2, r: 0, cls: 'l' }); text(t, el.classList.contains('labelText') ? 'n' : ''); } });
   } else {
@@ -186,7 +188,8 @@ async function draw({ id, src, wrap, font }) {
   const body = layer.zone.map(mark).join('') + one1(layer.life, 'v') + one1(layer.line, 'e') + one1(layer.dash, 'e a') +
     (layer.head.length ? '<path class="h" d="' + layer.head.map((t) => D([['M', ...t[0]], ['L', ...t[1]], ['L', ...t[2]], ['Z']])).join('') + '"/>' : '') +
     layer.box.map(mark).join('') + (layer.mark.length ? '<path class="e" d="' + layer.mark.map(D).join('') + '"/>' : '') + layer.label.map(mark).join('') + layer.text.map(mark).join('');
-  return { kind, w: W, h: H, body, problems: [...new Set(problems)], boxes: boxes.map((b) => ({ s: b.s, n: b.n, cls: b.cls, note: !!b.note, rows: b.rows || 0 })), labels: labels.map((l) => ({ s: l.s, n: l.n, message: !!l.message })), broken: texts.filter((t) => /[^\s-]-$/.test(t.s)).map((t) => t.s) };
+  return { kind, w: W, h: H, body, problems: [...new Set(problems)], boxes: boxes.map((b) => ({ s: b.s, n: b.n, cls: b.cls, note: !!b.note, rows: b.rows || 0 })), labels: labels.map((l) => ({ s: l.s, n: l.n })),
+    messages: S.querySelectorAll('.messageLine0,.messageLine1').length, broken: [...new Set(texts.flatMap((t) => t.s.split(' ')).map(bare).filter((x) => x && !known.has(x) && !/^[PFU]K$/.test(x)))] };
 }
 
 // ------------------------------------------------------------ all charts
@@ -203,7 +206,7 @@ function problemsOf(c, d) {
   if (/[\u2013\u2014]/.test(c.src)) p.push('em dash or en dash');
   if (solid.length > LIMIT.boxes) p.push(solid.length + ' boxes, at most ' + LIMIT.boxes);
   if (seq && solid.length > LIMIT.actors) p.push(solid.length + ' participants, at most ' + LIMIT.actors);
-  if (seq && d.labels.length > LIMIT.messages) p.push(d.labels.length + ' messages, at most ' + LIMIT.messages);
+  if (seq && d.messages > LIMIT.messages) p.push(d.messages + ' messages, at most ' + LIMIT.messages);
   d.boxes.forEach((b) => { if (b.n > LIMIT.words + (b.note ? 3 : 0)) p.push('the box "' + b.s + '" has ' + b.n + ' words, at most ' + (LIMIT.words + (b.note ? 3 : 0))); if (b.rows > 5) p.push('the table "' + b.s + '" has ' + b.rows + ' rows, at most 5'); });
   d.labels.forEach((l) => { if (l.n > LIMIT.label) p.push('the label "' + l.s + '" has ' + l.n + ' words, at most ' + LIMIT.label); });
   const keys = d.boxes.filter((b) => b.cls === 'key').length;
@@ -221,10 +224,13 @@ export async function render(charts, sheet) {
     await pg.addScriptTag({ path: mermaidFile() });
     for (const c of charts) {
       let d, last;
-      // The widest texts that still fit a phone. A source can fix it: %% wrap: 90
-      const fixed = Number((/^%%\s*wrap:\s*(\d+)/m.exec(c.src) || [])[1]);
+      // The widest texts that still fit a phone, as long as no word is cut. A source can fix it: %% wrap: 90
+      const fixed = Number((/^\s*%%\s*wrap:\s*(\d+)/m.exec(c.src) || [])[1]);
       for (const wrap of fixed ? [fixed] : [150, 132, 118, 106, 96, 88, 80, 72]) {
-        try { d = await pg.evaluate(draw, { id: c.name, src: c.src, wrap, font: FONT }); last = null; } catch (e) { last = String(e.message || e).split('\n').slice(0, 4).join(' '); break; }
+        let x;
+        try { x = await pg.evaluate(draw, { id: c.name, src: c.src, wrap, font: FONT }); last = null; } catch (e) { last = String(e.message || e).split('\n').slice(0, 4).join(' '); break; }
+        if (d && x.broken.length > d.broken.length) break;
+        d = x;
         if (d.w <= LIMIT.width || !/flowchart/.test(d.kind)) break;
       }
       if (last) { out.push({ ...c, problems: ['Mermaid cannot draw it: ' + last] }); continue; }

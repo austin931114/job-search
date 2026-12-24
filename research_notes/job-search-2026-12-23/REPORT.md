@@ -78,7 +78,7 @@ Helpers read each posting on the employer's own site and built a report, a tailo
 
 ### 1.4 Stopped during preparation (7)
 
-129 Agilent, 132 Bechtel, 143 Mews, 144 Mercury, 145 GE HealthCare, 150 PostHog and 152 Northramp. Some had closed, and the others did not fit on a full read.
+132 Bechtel, 143 Mews and 144 Mercury had closed. 129 Agilent is remote only from California, and 145 GE HealthCare only from the UK. 150 PostHog's pay formula puts Virginia mostly above $150,000. 152 Northramp asks for 5+ years and 2 years of BigQuery in production.
 
 ## 2. Housekeeping
 
@@ -116,7 +116,7 @@ The routine ran in the afternoon: scanner, title review, JazzHR reader, the wide
 |---|---|---|
 | Scanner (`node scan.mjs`) | 49,355 jobs; 98 new (tracked companies 51, Built In remote 23, Jobicy 14, HN 10) | 8 Apply, 6 Consider, 84 fail (55 at a glance on pay, title, field or place; 29 after reading the posting) |
 | Title review (`node tools/title-review.mjs`) | 67 jobs the title filter dropped in Northern Virginia or remote US; 8 read | 1 Apply (Navy Federal, over the employer cap); Fieldguide below the pay floor; Zillow not confirmed; 5 fail |
-| JazzHR reader (`node tools/jazzhr-sitemap.mjs`) | 4,008 title-passing links, all checked before | 0 new |
+| JazzHR reader (`node tools/jazzhr-sitemap.mjs`) | About 4,000 title-passing links, all checked before | 0 new |
 | Older Pending lines | 20 links from the JazzHR reader and earlier searches, plus MWAA | 3 Apply (Infinitive, Axiom Cloud, Assured Data Protection), 3 Consider; the rest closed or failed |
 | Web search (helper) | Greenhouse site searches for Northern Virginia towns and remote roles, remote-job digests, staffing firms, 10 follow-ups | 3 Apply (Databento, Hologram, Cordance), 6 Consider; Pushpay below the pay floor |
 | Built In (helper) | about 430 listing cards on 53 pages, then 41 follow-ups (20 not reached) | 6 Apply, 7 Consider; its Merative lead was confirmed by hand |

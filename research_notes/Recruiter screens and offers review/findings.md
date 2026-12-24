@@ -424,7 +424,7 @@ Note key: SQ = screens-questions-followup.md, HQ = hard-questions-work-authoriza
 
 | ID | Check | Result | Fix |
 |---|---|---|---|
-| O1 | Model answers state no personal details, real dates, pay numbers or form answers | Several answers were too specific. | Rewritten for any candidate. Pay figures in examples are labeled made up. |
+| O1 | Model answers fit any candidate | Several answers were too specific. | Rewritten for any candidate. Pay figures in examples are labeled made up. |
 | O2 | No staff named below the CEO and founders | Five names were found in the notes: a speaker and a lawyer quoted in a Taiwanese news story, a joint venture's security officer, and the authors of a vendor blog post and an opinion piece. | Removed. Journalists' bylines and the authors of studies were kept as citations. |
 | O3 | E8b: the checker said the W2 factor should top out at 1.37 | Rejected. The federal employer cost table (ECEC, September 2026, Table 4) gives 87.36, 59.49 and 5.53 for management and professional workers in professional and business services, a factor of 1.3755, so 1.33 to 1.38 stands. | A caveat on the Social Security wage base was added instead. |
 | O4 | termonline is Taiwan's term database (the brief and note 42 said so) | Wrong. termonline.cn is mainland China's database, run by its national terms committee. Taiwan's is the National Academy for Educational Research's 樂詞網 (terms.naer.edu.tw). | Note 42 corrected; the G rows use both. |

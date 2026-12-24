@@ -59,8 +59,8 @@ header.top { position: sticky; }
 .asks .plain { margin: 0; padding: 0.6rem 0; }
 .answer .links { margin: 0; padding: 0; list-style: none; }
 .answer .links a, a.quiet { display: inline-flex; align-items: center; min-height: 44px; }
-/* A word with an explanation: a quiet line, and room for a finger. */
-.answer button.term, .rest button.term { padding: 0.75em 0.05em; margin: -0.75em 0; background-clip: content-box; text-decoration-color: var(--line); text-decoration-thickness: 1px; }
+/* A word with an explanation: a quiet line, and 46 px of room for a finger, also in small letters. */
+.answer button.term, .rest button.term, .how button.term { padding: calc(23px - 0.6em) 0.05em; margin: calc(0.6em - 23px) 0; background-clip: content-box; text-decoration-color: var(--line); text-decoration-thickness: 1px; }
 .fits { background: var(--accent-soft); border-radius: 6px; box-shadow: 0 0 0 0.35rem var(--accent-soft); }
 /* The answer opens under the mouse. Its words wait for the first move, or one of them would open at once. */
 @media (hover: hover) { #learn.still button.term { pointer-events: none; } }
@@ -247,27 +247,29 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
     return s.indexOf('new') >= 0 ? s.indexOf('new') : s.indexOf('again');
   }
 
+  // The words of the large button that leads to the first open question. begin: the ones for a fresh start.
+  function goLabel(r, begin) { var i = open(r); return i > 0 ? 'Go on with question ' + (i + 1) : i < 0 ? 'Start again' : begin; }
   // The link to "How to answer", when there is one for the area of the topic.
   function howLink(r, cls) { return r.kind === 'topic' && A.how && A.how(r.topic.id) ? '<a class="' + cls + '" href="' + esc(to(r, -1)) + '&amp;more=how" data-go="how">How to answer questions like these</a>' : ''; }
 
   // ------------------------------------------------------------ the first screen
   function first(r) {
-    var n = r.refs.length, i = open(r), fresh = r.refs.every(function (ref) { return A.state(ref) === 'new'; }), better = second(r.refs), way = howLink(r, 'quiet');
+    var n = r.refs.length, i = Math.max(open(r), 0), better = second(r.refs), way = howLink(r, 'quiet');
     var all = r.kind === 'set' ? (n === 1 ? 'This question is the whole set.' : 'These ' + n + ' questions are the whole set.') + (r.plan.test ? ' Then comes a quick quiz.' : n === 1 ? ' Then it comes in a mock interview.' : ' Then the same ' + n + ' come in a mock interview.')
       : n === 1 ? 'This is the question that interviews ask ' + about(r.name) + '.' : 'These ' + n + ' questions are what interviews ask ' + about(r.name) + '.';
     return topline(r) + '<h1 tabindex="-1">' + esc(r.name) + '</h1>' + (r.gone ? '<p>The question of this link is not here any more.</p>' : '') +
       '<p class="lead">' + plural(n, 'question') + ', about ' + plural(n * (r.depth === 'deep' ? 5 : 2), 'minute') + '</p><p class="all">' + all + '</p>' +
-      '<a class="btn primary big" href="' + esc(to(r, Math.max(i, 0))) + '" data-go="' + Math.max(i, 0) + '">' + (fresh ? 'Start' : i < 0 ? 'Start again' : 'Go on with question ' + (i + 1)) + '</a>' + (way ? '<p class="howto">' + way + '</p>' : '') +
+      '<a class="btn primary big" href="' + esc(to(r, i)) + '" data-go="' + i + '">' + goLabel(r, 'Start') + '</a>' + (way ? '<p class="howto">' + way + '</p>' : '') +
       rows(r.refs.map(function (ref, j) { return row(r, ref, j, better); }));
   }
   // how(r, h): the screen "How to answer". h: Ask.how(id).
   function how(r, h) {
-    var i = Math.max(open(r), 0), begun = i > 0 || A.state(r.refs[0]) !== 'new', t = h.table;
+    var i = Math.max(open(r), 0), t = h.table;
     function li(l) { return l.map(function (x) { return '<li>' + (x.t ? '<b>' + x.t + '</b>' + x.d : x) + '</li>'; }).join(''); }
     return topline(r) + '<h1 tabindex="-1">How to answer</h1>' + (h.intro ? '<p class="lead">' + h.intro + '</p>' : '') +
       '<article class="q how"><ol>' + li(h.steps) + '</ol>' + (h.phrases.length ? '<h2>Say it like this</h2><ul>' + li(h.phrases) + '</ul>' : '') + (h.tip ? '<div class="callout tip"><span class="label">Tip</span><p>' + h.tip + '</p></div>' : '') +
       (t ? fold(t.title, '', '<table><thead><tr>' + t.head.map(function (x) { return '<th>' + x + '</th>'; }).join('') + '</tr></thead><tbody>' + t.rows.map(function (y) { return '<tr>' + y.map(function (x) { return '<td>' + x + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>' + (t.note ? '<p class="muted small">' + t.note + '</p>' : '')) : '') +
-      '</article><div class="dock"><a class="btn primary" href="' + esc(to(r, i)) + '" data-go="' + i + '">' + (begun && open(r) >= 0 ? 'Go on with question ' + (i + 1) : 'Start the questions') + '</a></div>';
+      '</article><div class="dock"><a class="btn primary" href="' + esc(to(r, i)) + '" data-go="' + i + '">' + goLabel(r, 'Start the questions') + '</a></div>';
   }
 
   // ------------------------------------------------------------ the long texts
