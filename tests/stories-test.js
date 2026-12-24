@@ -42,20 +42,13 @@ function open(page, query, box) {
   vm.createContext(w);
   w.run = (f) => vm.runInContext(read(f), w, { filename: f });
   w.load = () => JSON.parse(box['prepSite.v1'] || '{}');
-  // The files of the page in their order. Prep.ready loads no files here, and calls the page when all its scripts ran.
+  // The scripts of the page in their order. The files that common.js loads run after them, one by one, as in a browser.
   const calls = [];
-  const scripts = [...text.matchAll(/<script(?: id="([^"]*)")?(?: src="([^"]*)")?>([\s\S]*?)<\/script>/g)];
-  w.run('data/files.js'); w.run('common.js');
-  w.DATA_FILES.base.forEach(w.run);
-  w.Prep.ready = (fn, o) => {
-    ((o && o.need) || []).forEach((k) => { if (!w['had_' + k]) { w['had_' + k] = true; w.DATA_FILES[k].forEach(w.run); } });
-    const more = o && o.more; (more ? more(w.Prep.R) || [] : []).forEach((f) => { if (fs.existsSync(path.join(SITE, f))) w.run(f); });
-    w.GLOSSARY_ALL = w.GLOSSARY;
-    calls.push(() => fn(w.Prep.R));
-  };
-  w.Prep.answers = (fn) => fn(w.Prep.load().log || []);
-  w.Prep.nav = () => {};
-  scripts.forEach((s) => { if (s[2] && s[2] !== 'data/files.js' && s[2] !== 'common.js') w.run(s[2]); else if (!s[2]) vm.runInContext(s[3], w, { filename: page }); });
+  w.document.head.appendChild = (n) => { if (n.src) calls.push(() => { w.run(n.src); n.onload(); }); };
+  [...text.matchAll(/<script(?: id="[^"]*")?(?: src="([^"]*)")?>([\s\S]*?)<\/script>/g)].forEach((s) => {
+    if (s[1]) w.run(s[1]); else vm.runInContext(s[2], w, { filename: page });
+    if (s[1] === 'common.js') { w.Prep.answers = (fn) => fn(w.Prep.load().log || []); w.Prep.nav = () => {}; }
+  });
   while (calls.length) calls.shift()();
   w.nodes = nodes; w.get = get;
   w.html = () => Object.keys(nodes).map((k) => (nodes[k].hidden ? '' : nodes[k].innerHTML)).join('\n');
