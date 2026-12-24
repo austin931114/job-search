@@ -141,14 +141,14 @@ function bookmarks() {
 // ---------------------------------------------------------------- the rules, on a small set of made-up data
 const small = vm.createContext({ window: {
   SUBJECTS: [
-    { id: 'net', list: [{ id: 'dns', read: 'network#dns network#p-partial', deeper: 'sup-net support#t-proof', cases: 'network#nsc-1', also: 'web#names' }, { id: 'tls', read: 'network#tls' }] },
+    { id: 'net', list: [{ id: 'dns', read: 'cable#dns cable#p-partial', deeper: 'sup-net support#t-proof linux#boot', cases: 'cable#nsc-1', also: 'web#names' }, { id: 'tls', read: 'cable#tls' }] },
     { id: 'data', list: [{ id: 'sql', read: 'ana-sql', deeper: 'db#joins' }] }
   ],
-  MOVED: { parts: { 'network#old': 'network#dns' }, topics: { names: 'dns' } },
+  MOVED: { parts: { 'cable#old': 'cable#dns' }, topics: { names: 'dns' } },
   PLANS: { kinds: [{ id: 'recruiter' }, { id: 'test' }, { id: 'tech' }, { id: 'final' }], rounds: { fde: { recruiter: 'recruiter', test: 'takehome', tech: 'tech demo', final: 'manager' } } },
-  INTERVIEW: { network: {
+  INTERVIEW: { linux: { practice: [{ q: 'The only one that is left', at: 'dns' }], topics: [] }, cable: {
     topics: [{ id: 'dns', group: 'g1' }, { id: 'tls', group: 'g1' }], patterns: [{ id: 'partial', qs: [{ id: 'np-1' }] }], scenarios: [{ id: 'nsc-1', group: 'g1' }],
-    practice: [{ q: 'What does a <b>resolver</b> do when the name is unknown to it?', at: 'dns' }, { q: 'Q2', same: 'network#tls' }, { q: 'Q3' }], commands: [{ rows: [{ c: 'dig +short example.com', at: 'dns' }] }],
+    practice: [{ q: 'What does a <b>resolver</b> do when the name is unknown to it?', at: 'dns' }, { q: 'Q2', same: 'cable#tls' }, { q: 'Q3' }], commands: [{ rows: [{ c: 'dig +short example.com', at: 'dns' }] }],
     leadership: { items: [{ id: 'dive', qs: [{ id: 'nl-1' }] }] }
   } }
 } });
@@ -156,11 +156,11 @@ vm.runInContext(fs.readFileSync(path.join(SITE, 'old-links.js'), 'utf8'), small)
 // An old address, and the new one. With a third value: the same through fix(), for a reader with that role.
 const RULES = [
   ['subject.html?id=dns', 'learn.html?topic=dns'],
-  ['subject.html?id=dns#network-t-dns', 'learn.html?topic=dns&q=network%23dns'],
+  ['subject.html?id=dns#cable-t-dns', 'learn.html?topic=dns&q=cable%23dns'],
   ['subject.html?id=dns#in-sup-net', 'learn.html?topic=dns&q=sup-net'],
-  ['subject.html?id=dns#network-t-tls', 'learn.html?topic=tls&q=network%23tls'],
+  ['subject.html?id=dns#cable-t-tls', 'learn.html?topic=tls&q=cable%23tls'],
   ['subject.html?id=dns#support-t-t-proof', 'learn.html?topic=dns&q=support%23t-proof'],
-  ['subject.html?id=dns#network-nsc-1', 'case.html?id=network%23nsc-1'],
+  ['subject.html?id=dns#cable-nsc-1', 'case.html?id=cable%23nsc-1'],
   ['subject.html?id=dns#cases', 'case.html?topic=dns'],
   ['subject.html?id=tls#cases', 'learn.html?topic=tls'],
   ['subject.html?id=dns#deeper', 'learn.html?topic=dns&more=refs'],
@@ -172,19 +172,20 @@ const RULES = [
   ['guide.html#sup-net', 'learn.html?topic=dns&q=sup-net'],
   ['guide.html?role=analyst#sql', 'learn.html?topic=sql&q=ana-sql&role=analyst'],
   ['guide.html', 'topics.html'],
-  ['interview.html?guide=network&amp;role=support#t-old', 'learn.html?topic=dns&q=network%23dns&role=support'],
-  ['interview.html?role=support#t-tls', 'learn.html?topic=tls&q=network%23tls&role=support'],
-  ['interview.html?guide=network#p-partial', 'learn.html?topic=dns&q=network%23p-partial'],
-  ['interview.html?guide=network#np-1', 'learn.html?topic=dns&q=network%23p-partial'],
+  ['interview.html?guide=cable&amp;role=support#t-old', 'learn.html?topic=dns&q=cable%23dns&role=support'],
+  ['interview.html?role=support#t-tls', 'learn.html?topic=tls&q=cable%23tls&role=support'],
+  ['interview.html?guide=cable#p-partial', 'learn.html?topic=dns&q=cable%23p-partial'],
+  ['interview.html?guide=cable#np-1', 'learn.html?topic=dns&q=cable%23p-partial'],
   ['interview.html?guide=web#t-names', 'learn.html?topic=dns'],
-  ['interview.html?guide=network#nsc-1', 'case.html?id=network%23nsc-1'],
-  ['interview.html?guide=network#q-1', 'learn.html?topic=dns&more=short&find=What+does+a+resolver+do+when+the+name'],
-  ['interview.html?guide=network#a-2', 'learn.html?topic=tls&q=network%23tls'],
-  ['interview.html?guide=network#q-3', 'topics.html#net'],
-  ['interview.html?guide=network#c-1', 'learn.html?topic=dns&more=cmds&find=dig+%2Bshort+example.com'],
-  ['interview.html?guide=network#g-g1-cases', 'case.html?id=network%23nsc-1'],
-  ['interview.html?guide=network#lp-dive', 'behavioral.html?employer=amazon'],
-  ['interview.html?guide=network#quick', 'topics.html#net'],
+  ['interview.html?guide=cable#nsc-1', 'case.html?id=cable%23nsc-1'],
+  ['interview.html?guide=cable#q-1', 'learn.html?topic=dns&more=short&find=What+does+a+resolver+do+when+the+name'],
+  ['interview.html?guide=cable#a-2', 'learn.html?topic=tls&q=cable%23tls'],
+  ['interview.html?guide=cable#q-3', 'topics.html#net'],
+  ['interview.html?guide=linux#q-1', 'topics.html#net'],
+  ['interview.html?guide=cable#c-1', 'learn.html?topic=dns&more=cmds&find=dig+%2Bshort+example.com'],
+  ['interview.html?guide=cable#g-g1-cases', 'case.html?id=cable%23nsc-1'],
+  ['interview.html?guide=cable#lp-dive', 'behavioral.html?employer=amazon'],
+  ['interview.html?guide=cable#quick', 'topics.html#net'],
   ['prepare.html?card=acme-dev&kind=final&time=4h&role=pm#b-2', 'plan.html?card=acme-dev&kind=final&time=4h&role=pm'],
   ['prepare.html?mix=Two%20jobs&time=2d', 'plan.html?mix=Two+jobs&time=2d'],
   ['prepare.html?job=fde&round=takehome', 'plan.html?job=fde&kind=test'],

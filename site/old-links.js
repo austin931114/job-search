@@ -74,6 +74,10 @@
     if (place(h)) return h;
     return Object.keys(PREFIX).sort(function (a, b) { return (b === role) - (a === role); }).map(function (r) { return PREFIX[r] + '-' + h; }).filter(place)[0] || '';
   }
+  // How many short questions and groups of commands each guide had on its old page. An anchor such as #q-12 is a place in that
+  // list. When the list has another length now, nobody can say which question it was, and the link opens the guide's topics.
+  var LONG = { linux: [60, 8], network: [84, 7], devops: [52, 8], web: [68, 7], incident: [21], support: [57], se: [47], db: [51, 9], bi: [49], design: [55], revops: [49],
+    hire: [46], oa: [42], analytics: [64], aieng: [52], coding: [88], dataeng: [56], industry: [68] };
   // The other anchors of a guide page. They need the texts of the guide (data/interview/): a short question (q-12, a-12), a group
   // of commands (c-3), a question of a pattern (nq-p1), and a heading over topics (g-lb) or cases (g-lb-cases), which opens the
   // first one under it. {}: the text exists, but no topic has it yet.
@@ -81,8 +85,12 @@
     var G = (window.INTERVIEW || {})[guide], m = /^([a-z])-(.+?)(-cases)?$/.exec(h), n = m && Number(m[2]), x;
     if (/^(principles$|lp-)/.test(h) || (G && G.leadership && first(G.leadership.items, function (p) { return first(p.qs, function (q) { return q.id === h; }); }))) return { stories: true };
     if (!G) return null;
-    if (m && n && (m[1] === 'q' || m[1] === 'a')) return item('short', (G.practice || [])[n - 1], 'q');
-    if (m && n && m[1] === 'c') { x = (G.commands || [])[n - 1]; return x ? item('cmds', x.rows[0], 'c') : null; }
+    if (m && n && /^[qac]$/.test(m[1])) {
+      var cmd = m[1] === 'c', list = cmd ? G.commands : G.practice;
+      if (list && own(LONG, guide) && list.length !== LONG[guide][cmd ? 1 : 0]) return {};
+      x = list && list[n - 1];
+      return x ? (cmd ? item('cmds', x.rows[0], 'c') : item('short', x, 'q')) : null;
+    }
     if (m && m[1] === 'g') {
       x = first(m[3] ? G.scenarios : G.topics, function (t) { return t.group === m[2]; });
       if (x) return place(guide + '#' + x.id);
