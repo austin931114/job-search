@@ -43,6 +43,8 @@ Scores go from 1 (poor) to 5 (very good). Section 5 has the rules and the eviden
 
 The order is my judgment of the effect on passing an interview.
 
+**State on 2026-12-24, 19:00** (commit `6e87e69f`). Changes 2 and 9 are built. Change 1 is open and still matters most: the final loop for cloud support with 1 day left has 20 questions, and none of them is technical. Of change 3, six AI, software and data jobs have their own kinds of tasks. The eight jobs of this report don't have them yet. The other changes were not checked again.
+
 ### 1. Give the final loop its technical part, and use the whole time
 
 - **Measured.** In the new reports, 12 of 21 last-round questions for cloud support and 19 of 42 for DevOps were technical or coding. The final loop plan fully covers none of the 12 and one of the 19. It plans 160 to 180 minutes, also when the reader has 660, and then says "That's enough".
