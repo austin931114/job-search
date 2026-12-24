@@ -2,7 +2,7 @@
 
 This report covers six areas of the study site: net, linux, web, aws, trouble and customer. Part 1 lists wrong facts. Part 2 lists missing topics. The texts were read at commit `1059107c`, and the texts added later that day at `f31af2b5`. The line numbers were checked again at `00663b61`. Paths start at `site/data/`.
 
-**Status:** the 14 errors of Part 1 were corrected on the site on the same day, in commit `9862ad0f`. "Now" and the line numbers show the texts from before. The two must-have topics of Part 2 were added on the same day, in commits `5ab4ade4` and `c4ee03c7`. The other gaps of Part 2 are still open.
+**Status:** the 14 errors of Part 1 were corrected on the site on the same day, in commit `9862ad0f`. "Now" and the line numbers show the texts from before. The two must-have topics of Part 2 were added on the same day, in commits `5ab4ade4` and `c4ee03c7`. Numbers 3 and 4 followed later that day, as one follow-up each. The other gaps of Part 2 are still open.
 
 **Corrected date:** the first version of this report dated a review on the slow LAMP server to late 2025. It is from December 3, 2021.
 
@@ -13,7 +13,7 @@ The number 63 stands twice in this folder. `63-cloud-support-specialties-2026-12
 - **No answer is badly wrong.** There are 14 errors: 2 medium, 12 low.
 - **No quiz question has a wrong answer key.** All 771 questions of the six areas were read.
 - **Two topics were missing that candidates should know:** a slow LAMP server with Nginx, and a Java app that hangs. Both are on the site now.
-- 8 more topics are thin, and 11 need one follow-up or one line.
+- 8 more topics were thin, and 11 need one follow-up or one line. Two of the 8 are done: the TCP header, and single sign-on to AWS accounts.
 - 1,376 facts were compared with an official page or with a command. On 4 points AWS's own pages disagree.
 
 ## Part 1: facts to correct
@@ -177,16 +177,16 @@ Nobody needs to check these again: S3 serves 11,000 reads per second for each pr
 
 ### Useful: a new question or two follow-ups
 
-**3. The fields of a TCP header.** Area `net`, topic TCP. A follow-up in `network#handshake` (place 5).
+**3. Done: the fields of a TCP header.** Area `net`, topic TCP. The new follow-up is in `network#handshake` (place 5).
 
-- **On the site:** the handshake uses sequence numbers, but no text lists the fields or counts with real numbers. Two rows in the question lists ask for it and lead to this answer.
+- **On the site before:** the handshake uses sequence numbers, but no text lists the fields or counts with real numbers. Two rows in the question lists ask for it and lead to this answer.
 - **Evidence:** [AWS cloud support associate, 2020](https://www.geeksforgeeks.org/amazon-aws-interview-experience-for-cloud-support-associate-2020/) and a [Glassdoor report for AWS networking](https://www.glassdoor.com/Interview/1-Most-questions-were-around-TCP-IP-four-layers-Be-through-with-each-and-every-layer-most-questions-are-from-layer4-i-e-QTN_2958372.htm) without a date. For network engineers in 2026: [Google](https://prachub.com/interview-experiences/google-network-engineer-interview-on-tcp-flags-and-bgp-37361) and [Cisco](https://prachub.com/interview-experiences/cisco-network-engineer-interview-on-tcp-bgp-and-packet-behavior-39465).
 - **Explanation:** The two ports, the sequence number, the acknowledgment number, the header length, the flags, the window, the checksum, the urgent pointer and the options. The acknowledgment number is the next byte that the sender of the segment expects. SYN and FIN count as one each. Example with real numbers: SYN with 3693974320, the answer acknowledges 3693974321. After 87 bytes of data, the other side acknowledges 3693974408.
 - **Checked:** recorded with `tcpdump -S`. Source: [RFC 9293, section 3.1](https://www.rfc-editor.org/rfc/rfc9293.html#section-3.1).
 
-**4. Single sign-on to AWS accounts (IAM Identity Center).** Area `aws`, topic IAM.
+**4. Done: single sign-on to AWS accounts (IAM Identity Center).** The new follow-up is in `web#sso` (place 122), because the report that asks for it leads there.
 
-- **On the site:** `web#sso` (place 120) explains SAML for one app. Identity Center is named four times and never explained.
+- **On the site before:** `web#sso` explains SAML for one app. Identity Center is named four times and never explained.
 - **Evidence:** [EPAM, AWS and DevOps engineer, 2026](https://prachub.com/interview-experiences/epam-aws-and-devops-engineer-interview-on-sso-and-live-scripting-37715), "How does single sign-on work in AWS?". SAML or single sign-on stands in 24 of 139 postings. No report from an AWS support interview.
 - **Explanation:** People sign in once, in one portal, with the company's own directory such as Entra ID or Okta. An admin assigns a group to an AWS account with a permission set, which is a template of policies. Identity Center makes an IAM role from it in each account. Whoever picks an account gets temporary credentials for that role, 1 hour by default and 12 at most. So nobody needs an IAM user with a long-lived key. Sources: [what it is](https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html), [permission sets](https://docs.aws.amazon.com/singlesignon/latest/userguide/permissionsetsconcept.html).
 
@@ -300,4 +300,4 @@ The lists of all checked facts and the full evidence for the gaps are in `resear
 7. Done: **correct the NAT gateway:** it drops fragments of TCP and ICMP, not of UDP (`network#natgw`).
 8. Done: **correct `nice`:** against a separate service, use `CPUWeight=` (`linux#load`).
 9. Done: **correct `reset-failed`:** after 10 seconds a normal start works (`linux#sim-502`, `linux#sc-service`).
-10. Open: **add two follow-ups:** the fields of a TCP header (`network#handshake`) and single sign-on to AWS accounts (`web#sso` or topic IAM).
+10. Done: **add two follow-ups:** the fields of a TCP header (`network#handshake`) and single sign-on to AWS accounts (`web#sso`).

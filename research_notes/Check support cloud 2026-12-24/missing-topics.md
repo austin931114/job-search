@@ -11,7 +11,7 @@ The areas that count: net, linux, web, aws, trouble, customer. The site was read
 - *missing*: nothing answers it. *thin*: named, but without cause, check or fix, or without an answer to the first follow-up. *covered*: a candidate who learned the text passes the question and one follow-up.
 - *must have*: several independent reports for these jobs, or one report and many postings, and a candidate without it fails a question. *useful*: some evidence. *skip*: rare, trivia, or another job.
 
-**Update, same day:** G1 and G2 are on the site now, as `linux#java` and `web#lamp` in the topic CPU, memory and load. This note describes the site before that. Three things were wrong here and are corrected below: the date of the LAMP review (December 2021, not October 2025), a second Java report from HP that I could not confirm, and the commands that were "not run".
+**Update, same day:** G1 and G2 are on the site now, as `linux#java` and `web#lamp` in the topic CPU, memory and load. The TCP header and single sign-on to AWS accounts followed, as one follow-up each in `network#handshake` and `web#sso`. This note describes the site before that. Three things were wrong here and are corrected below: the date of the LAMP review (December 2021, not October 2025), a second Java report from HP that I could not confirm, and the commands that were "not run".
 
 ## 1. The short list
 
