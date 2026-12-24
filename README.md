@@ -81,6 +81,7 @@ The role travels in the address: `site/quiz.html?role=analyst&topics=sql&start=1
 | `site/learn.html` | One question at a time: the question, its answer, then "Got it" or "Not yet". `?topic=dns` opens a topic, `?topic=dns&q=network%23dns` one question of it. The last screen of a topic holds the rest: more questions, short questions, commands and tasks |
 | `site/topics.html` | All topics in 21 groups, and the search over questions, topics, tasks, employers and words |
 | `site/practice.html` | Where practice starts: a mock interview, a quick quiz or a task, and the results |
+| `site/review.html` | Review: the questions rated Not yet, the questions and topics marked Important, and the highlights, in one place. One button asks them all, the missed ones first |
 | `site/mock.html` | A mock interview: 5 or 10 questions in mixed order, answered out loud, then rated |
 | `site/listen.html` | Listen and answer: it reads a question aloud, waits 10, 20 or 40 seconds, and then reads the short answer. The same addresses as `mock.html` |
 | `site/brief.html` | Last 10 minutes: the likely questions with a few words each, your stories, questions to ask, and a checklist on one page that prints. `?job=fde&kind=tech` |
@@ -110,6 +111,7 @@ The old folders now hold only small pages with the old file names, which open th
 | `site/search.js`, `site/data/search.js` | The menu search and its index, written by `tools/build-search.js` |
 | `site/map.js` | Reads the map and the job families for all pages: links, ticks and times |
 | `site/old-links.js`, `site/data/moved.js` | Where each old address leads now, and which question took the place of a repeated one. `tests/links-test.js` checks every link inside the site |
+| `site/marks.js` | Highlights and Important marks. They are entries of the answer log, so they go to every device that uses `serve.js` |
 | `site/data/plans.js`, `site/plan.js` | The short plans: how much fits in 1 hour, 4 hours, 1 day and 2 days, and the code that packs a round into timed blocks |
 | `site/data/cards.js` | The employer cards, written by `tools/card-digest.js` from `career-data/interview-prep/`. Don't edit it by hand |
 | `site/data/topics.js` | Every topic id with its name |

@@ -207,7 +207,7 @@ SAME.forEach(([x, y]) => {
   const box = {};
   W.localStorage.getItem = (k) => (k in box ? box[k] : null); W.localStorage.setItem = (k, v) => { box[k] = String(v); };
   const none = at('topics.html'), last = at('topics.html', '', { job: 'devops', card: '', kind: 'tech', time: '4h' });
-  check('the menu: My plan, Questions, Practice, My stories, and the search', none.links.map((l) => l.name).join(', ') === 'My plan, Questions, Practice, My stories' && /class="ss-in"/.test(html) && /class="ss-open"/.test(html), none.links.map((l) => l.name).join(', '));
+  check('the menu: My plan, Questions, Practice, Review, My stories, and the search', none.links.map((l) => l.name).join(', ') === 'My plan, Questions, Practice, Review, My stories' && /class="ss-in"/.test(html) && /class="ss-open"/.test(html), none.links.map((l) => l.name).join(', '));
   check('no role in the menu', !/chip|rolechip|Role/.test(html));
   check('My plan opens the start page without a plan, and the last plan with one', none.links[0].to.indexOf(P.START) === 0 && /^plan\.html\?job=devops&kind=tech&time=4h/.test(last.links[0].to), none.links[0].to + ' | ' + last.links[0].to);
   const on = (r) => r.links.filter((l) => l.on).map((l) => l.name).join(', ');

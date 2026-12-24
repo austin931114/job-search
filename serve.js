@@ -46,12 +46,14 @@ function send(res, code, text) {
 const ANSWERS = process.env.ANSWERS_FILE || path.join(root, 'private', 'answers.jsonl');
 const ROLES = ['support', 'pm', 'analyst', 'solutions', 'data-ai', 'dc-capacity', 'dc-tech', 'devops', 'bi-ae', 'all'];
 // quiz: a question answered. say: an answer said out loud, with a rating (rate) and the key points covered (pts, of). term: a term
-// marked in the terms self-test (rate). The rest: exercises, the work-style run and stories.
-const KINDS = ['quiz', 'say', 'term', 'scen', 'ws', 'ws-run', 'beh-choice', 'beh-story'];
+// marked in the terms self-test (rate). mark: a highlight (text, and the words before it) or an important question or topic, on or
+// off (site/marks.js). The rest: exercises, the work-style run and stories.
+const KINDS = ['quiz', 'say', 'term', 'scen', 'ws', 'ws-run', 'beh-choice', 'beh-story', 'mark'];
 const CONF = ['sure', 'unsure', 'guess'], RATE = ['got', 'partly', 'missed'];
 const MAX_BODY = 256 * 1024, MAX_ITEMS = 500;
 // Field name -> check. Anything else in an entry is dropped.
 const SHORT = (v) => typeof v === 'string' && v.length <= 80 && /^[A-Za-z0-9_.:,/# -]*$/.test(v); // # as in network#t-dns
+const WORDS = (most) => (v) => typeof v === 'string' && v.length <= most && !/[\u0000-\u001f\u007f]/.test(v);
 const NUM = (v) => typeof v === 'number' && isFinite(v) && v >= 0 && v <= 1e7;
 const FIELDS = {
   v: (v) => Number.isInteger(v) && v >= 1 && v <= 99,
@@ -65,6 +67,7 @@ const FIELDS = {
   ok: (v) => typeof v === 'boolean', guess: (v) => typeof v === 'boolean', repeat: (v) => typeof v === 'boolean',
   conf: (v) => CONF.indexOf(v) >= 0, rate: (v) => RATE.indexOf(v) >= 0,
   pts: (v) => Array.isArray(v) && v.length <= 40 && v.every((x) => Number.isInteger(x) && x >= 0 && x < 100),
+  on: (v) => typeof v === 'boolean', text: WORDS(600), before: WORDS(30),
   secs: NUM, got: NUM, max: NUM, n: NUM, avg: NUM, checks: NUM, of: NUM, words: NUM
 };
 const REQUIRED = ['uid', 'at', 'role', 'kind'];

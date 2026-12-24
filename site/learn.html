@@ -139,6 +139,7 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
 <script src="map.js"></script>
 <script src="plan.js"></script>
 <script src="learn/review.js"></script>
+<script src="marks.js"></script>
 <script src="ask.js"></script>
 <script src="old-links.js"></script>
 <script id="parts">
@@ -146,7 +147,7 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
 // LearnPage holds what needs no page: it reads the address and gives the HTML of each screen. tests/learn-page-test.js runs it.
 (function () {
   'use strict';
-  var P = window.Prep, M = window.StudyMap, SP = window.StudyPlan, A = window.Ask, esc = P.esc, plural = M.plural;
+  var P = window.Prep, M = window.StudyMap, SP = window.StudyPlan, A = window.Ask, K = window.Marks, esc = P.esc, plural = M.plural;
   function split(s) { return String(s || '').split(/\s+/).filter(Boolean); }
   function flat(a) { return [].concat.apply([], a); }
   function uniq(a) { return a.filter(function (x, i) { return a.indexOf(x) === i; }); }
@@ -247,7 +248,7 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
   // One line of a list of questions. better: what second() found. last: in the list of the last screen, where the page comes back to
   // after the rating.
   function row(r, ref, i, better, last) {
-    var q = A.q(ref, r.by), s = A.state(ref), small = [better[ref] ? '<span class="ok">Got it on the second try</span>' : s === 'again' && !last ? '<span class="ny">Not yet</span>' : '', q.freq ? esc(q.freqText) : '', r.kind === 'set' ? esc(q.topicName) : ''].filter(Boolean).join(' · ');
+    var q = A.q(ref, r.by), s = A.state(ref), small = [better[ref] ? '<span class="ok">Got it on the second try</span>' : s === 'again' && !last ? '<span class="ny">Not yet</span>' : '', q.freq ? esc(q.freqText) : '', K.starred('q', ref) ? '<span class="imp">Important</span>' : '', r.kind === 'set' ? esc(q.topicName) : ''].filter(Boolean).join(' · ');
     return '<li class="' + (s === 'got' ? 'done' : s === 'again' ? 'again' : '') + '">' + '<a href="' + esc(to(r, i)) + '" data-go="' + i + '"' + (last ? ' data-back="1"' : '') + '><span class="tick"' + (s === 'got' ? ' role="img" aria-label="Got it"' : '') + '>' + (i + 1) + '</span><span class="t"><b>' + esc(q.ask) + '</b>' + (small ? '<small>' + small + '</small>' : '') + '</span>' +
       (last && !better[ref] ? '<span class="m act">Again</span>' : '') + '</a></li>';
   }
@@ -281,7 +282,7 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
       : n === 1 ? 'This is the question that interviews ask ' + about(r.name) + '.' : 'These ' + n + ' questions are what interviews ask ' + about(r.name) + '.';
     return topline(r) + '<h1 tabindex="-1">' + esc(r.name) + '</h1>' + (r.gone ? '<p>The question of this link is not here any more.</p>' : '') +
       '<p class="lead">' + plural(n, 'question') + ', about ' + plural(n * (r.depth === 'deep' ? 5 : 2), 'minute') + '</p><p class="all">' + all + '</p>' +
-      '<a class="btn primary big" href="' + esc(to(r, i)) + '" data-go="' + i + '">' + goLabel(r, 'Start') + '</a>' + (way ? '<p class="howto">' + way + '</p>' : '') +
+      '<a class="btn primary big" href="' + esc(to(r, i)) + '" data-go="' + i + '">' + goLabel(r, 'Start') + '</a>' + (r.kind === 'topic' ? '<div class="tools">' + K.starButton('topic', r.topic.id) + '</div>' : '') + (way ? '<p class="howto">' + way + '</p>' : '') +
       rows(r.refs.map(function (ref, j) { return row(r, ref, j, better); }));
   }
   // how(r, h): the screen "How to answer". h: Ask.how(id).
@@ -568,7 +569,7 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
     return topline(r, from ? 'Read again' : again ? 'Question ' + (r.at + 1) + ' again' : (r.extra ? 'More questions: ' : 'Question ') + (r.at + 1) + ' of ' + n, !!from) + '<article class="q"><div class="qtop"><p class="freq f' + q.freq + '">' + esc(q.freqText) + '</p>' +
       '<div class="mode" role="group" aria-label="How to read">' + [['quick', 'Quick review'], ['deep', 'Deep dive']].map(function (m) { return '<button type="button" data-depth="' + m[0] + '" aria-pressed="' + (r.depth === m[0]) + '">' + m[1] + '</button>'; }).join('') + '</div></div>' +
       '<h1 tabindex="-1"' + (ask.length > 130 ? ' class="long"' : '') + '>' + esc(ask) + '</h1>' + (shown && r.depth === 'deep' ? '' : '<div class="look iv"></div>') +
-      (shown ? '<div class="answer iv' + (q.ref.indexOf('#') < 0 ? ' text' : '') + '" tabindex="-1" aria-label="Answer"><p class="muted" role="status">Loading.</p></div>'
+      (shown ? K.tools(q.ref) + '<div class="answer iv' + (q.ref.indexOf('#') < 0 ? ' text' : '') + '" tabindex="-1" aria-label="Answer"><p class="muted" role="status">Loading.</p></div>'
         : '<p class="hint">' + (again ? 'You said Not yet. Try it once more, from memory.' : written(r) ? 'Think of your answer first.' : 'Say your answer out loud first.') + '</p><button type="button" class="btn primary big" data-act="open">Show the answer</button>' + (q.also.length ? '<details class="ways"><summary>Other ways they ask it</summary>' + ways(q) + '</details>' : '')) +
       '</article>' + (from ? '<div class="dock"><button type="button" class="btn primary" data-act="leave">' + from + '</button></div>' : shown ? '<div class="dock"><button type="button" class="btn" data-rate="again">Not yet</button><button type="button" class="btn primary" data-rate="got">Got it</button></div>' : '');
   }
@@ -690,7 +691,7 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
 // (what the learner opened on the last screen, for the way back from a task).
 (function () {
   'use strict';
-  var P = window.Prep, M = window.StudyMap, SP = window.StudyPlan, A = window.Ask, L = window.LearnPage, box = document.getElementById('learn');
+  var P = window.Prep, M = window.StudyMap, SP = window.StudyPlan, A = window.Ask, L = window.LearnPage, K = window.Marks, box = document.getElementById('learn');
   var X, R, Q = null, FILL = {}, shown = false, turn = 0, wait = 0, seen = {}, glossed = 0, lastPlan = null, place = null;
 
   function state() { return history.state || {}; }
@@ -748,7 +749,9 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
     if (!Q.loaded) { a.innerHTML = '<p>The answer did not load. Load the page again.</p>'; return; }
     x = L.answer(Q, R.depth, L.written(R)); FILL = x.fill;
     a.innerHTML = x.html;
+    K.lead(a);
     dress(a);
+    K.paint(a, Q.ref);
     if (state().find) mark(a);
     if (place && place[0] === location.href) { reopen(a, place[2]); window.scrollTo(0, place[1]); }
     place = null;
@@ -779,7 +782,13 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
     if (!Q || !shown || from() || Date.now() < wait) return;
     var back = state().back, o = L.after(L.order(R, state()), r !== 'got');
     A.rate(Q.ref, r, returned() && L.soon(Q.ref) ? { repeat: true } : null);
+    K.toast(said(Q.ref, r === 'got', !back && o.seq.indexOf(R.at, o.pos) >= 0));
     if (back || o.pos >= o.seq.length) go(R.refs.length); else go(o.seq[o.pos], o);
+  }
+  // What a rating does, in one line.
+  function said(ref, got, soon) {
+    var t = A.comes(ref);
+    return got && A.state(ref) === 'got' ? 'Got it.' + (t ? ' It comes back ' + t + '.' : '') : got ? 'Better. It stays in Review for one more try.' : 'Saved in Review.' + (soon ? ' You get it again in a few questions.' : '');
   }
   // The switch between a quick review and a deep dive is for this question only. The plan's own choice is "How deep" on My plan.
   // keys: the switch was used with the keyboard, so it keeps the focus. After a tap the space bar opens the answer.
@@ -934,6 +943,7 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
     if (!key || at.firstChild) return;
     at.innerHTML = FILL[key] || '';
     dress(at);
+    if (Q) K.paint(d.closest('.answer'), Q.ref);
   }
   // gloss.js reads the words when it starts, so it loads after them, once.
   function gloss() {
@@ -991,6 +1001,7 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
     P.nav('learn.html');
     lastPlan = planOpened();
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    K.wire(box, function () { return Q && shown ? Q.ref : ''; });
     box.addEventListener('click', tap);
     box.addEventListener('toggle', function (e) {
       if (e.target.open) fill(e.target);

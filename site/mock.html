@@ -33,6 +33,7 @@
 .add > span { display: block; margin-top: 0.15rem; padding-left: 0.9em; text-indent: -0.9em; }
 .add > span::before { content: "+"; display: inline-block; width: 0.9em; text-indent: 0; color: var(--warn); font-weight: 700; }
 .add em { font-style: normal; color: var(--muted); }
+.over h2 { margin: 0 0 0.6rem; font-size: 1.05rem; }
 .more { margin: -0.5rem 0 1rem; }
 .more a { display: inline-flex; align-items: center; min-height: 44px; }
 </style>
@@ -44,34 +45,37 @@
 <script src="map.js"></script>
 <script src="plan.js"></script>
 <script src="learn/review.js"></script>
+<script src="marks.js"></script>
 <script src="ask.js"></script>
 <script src="old-links.js"></script>
 <script src="practice.js"></script>
 <script>
 // A mock interview: one question on a screen, answered out loud, with a clock. After "I have answered" come the points of a good
 // answer to tick, the common mistake and one question that they ask next, then "Not yet" or "Got it".
-// mock.html?set=3&<plan> | ?<plan>&n=5 | ?topic=dns,tls | ?refs=<ref>,<ref> | ?again=1 (the ones rated Not yet), with n=5 or 10.
+// mock.html?set=3&<plan> | ?<plan>&n=5 | ?topic=dns,tls | ?refs=<ref>,<ref> | ?again=1 (the ones rated Not yet) |
+// ?mine=1 (all of review.html), with n=5 or 10.
 // Without any of these: the plan opened last, else the most asked questions of the job.
 // pick() of practice.js chooses the questions. A question rated Not yet comes back once at the end. The first rating counts: the
 // second one goes to the answer log as a repeat, so the question still comes back in 10 minutes.
 // The session is kept in this tab (sessionStorage), so a reload, or the way back from an answer, goes on where it was.
 (function () {
   'use strict';
-  var P = window.Prep, A = window.Ask, SP = window.StudyPlan, X = window.Practice, esc = P.esc, q = P.params, main = document.getElementById('main');
+  var P = window.Prep, A = window.Ask, SP = window.StudyPlan, X = window.Practice, K = window.Marks, esc = P.esc, q = P.params, main = document.getElementById('main');
   // Above a 30-second answer that is no fact to learn (Ask.q shortKind), in the words of learn.html.
   var KIND = { sample: 'Only a sample. Use your own words and examples.', frame: 'Only a frame. Fill it with your own facts.' };
   var AMBER = 120, HOUR = 3600000, KEEP = 'mock' + location.search;
   function list(k) { return q.get(k) ? q.get(k).split(',').filter(Boolean) : null; }
-  var x = { set: Number(q.get('set')) || 0, topics: list('topic'), refs: list('refs'), again: q.get('again') === '1', n: q.get('n') === '10' ? 10 : 5 };
-  var plan = null, S = null, timer = 0; // plan: the plan that these questions belong to. S: { at, set, i, done, list: [{ ref, r, secs, pts, of, again }] }
+  var x = { set: Number(q.get('set')) || 0, topics: list('topic'), refs: list('refs'), again: q.get('again') === '1', mine: q.get('mine') === '1', n: q.get('n') === '10' ? 10 : 5 };
+  var plan = null, S = null, timer = 0, open = ''; // open: the question whose answer is shown. plan: the plan that these questions belong to. S: { at, set, i, done, list: [{ ref, r, secs, pts, of, again }] }
 
   A.ready(function () {
-    P.nav('mock.html');
+    P.nav(x.mine ? 'review.html' : 'mock.html');
+    K.wire(main, function () { return open; });
     if (x.topics) x.topics = x.topics.filter(function (id) { return A.topic(id); });
-    plan = x.topics || x.again ? null : x.set || x.refs ? SP.here() : X.plan();
+    plan = x.topics || x.again || x.mine ? null : x.set || x.refs ? SP.here() : X.plan();
     // The second step of a set for an online test is a quick quiz.
     if (x.set && plan && A.plan(plan).test) { location.replace(X.quizHref({ set: x.set, plan: plan })); return; }
-    if (!plan && !x.set && !x.topics && !x.refs && !x.again && !X.pick(x, null)) { location.replace(P.href('practice.html')); return; }
+    if (!plan && !x.set && !x.topics && !x.refs && !x.again && !x.mine && !X.pick(x, null)) { location.replace(P.href('practice.html')); return; }
     if (resume()) { A.load(refsOf(S.list), function () { if (S.done) end(true); else show(); }, { src: false }); return; }
     var c = X.pick(x, plan);
     if (!c || !c.refs.length) { nothing(); return; }
@@ -96,7 +100,7 @@
   // ------------------------------------------------------------ one question
   function firsts() { return S.list.filter(function (y) { return !y.again; }); }
   function clock(s) { return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
-  function back() { return plan ? '<a class="back" href="' + esc(A.href.plan(plan)) + '">My plan</a>' : '<a class="back" href="' + esc(P.href('practice.html')) + '">Practice</a>'; }
+  function back() { return x.mine ? '<a class="back" href="' + esc(P.href('review.html')) + '">Review</a>' : plan ? '<a class="back" href="' + esc(A.href.plan(plan)) + '">My plan</a>' : '<a class="back" href="' + esc(P.href('practice.html')) + '">Practice</a>'; }
   function top(y) {
     var first = firsts(), again = S.list.filter(function (z) { return z.again; });
     return '<div class="stepline">' + back() + '<span class="where">' + (y.again ? 'Once more: ' + (again.indexOf(y) + 1) + ' of ' + again.length : (y.old ? 'To repeat: question ' : 'Question ') + (first.indexOf(y) + 1) + ' of ' + first.length) + '</span>' +
@@ -107,7 +111,7 @@
   function spoken(t) { return /[?.!"']$/.test(t) ? t : 'Tell me about this: ' + t + '.'; }
   function show() {
     var y = S.list[S.i], a = A.q(y.ref), t0 = Date.now();
-    save();
+    save(); open = '';
     main.innerHTML = top(y) + '<article class="q" id="q"><h1 tabindex="-1">' + esc(spoken(a.ask)) + '</h1><p class="hint">Say your answer out loud.</p></article><div class="dock" id="dock"><button class="btn primary" id="done">I have answered</button></div>';
     window.scrollTo(0, 0);
     if (S.i) main.querySelector('h1').focus({ preventScroll: true });
@@ -130,8 +134,10 @@
       (a.trap.length ? '<div class="trap"><b>' + esc(a.trapName || 'Common mistake') + '</b> ' + a.trap[0] + '</div>' : '') +
       (then ? '<section class="then"><p class="eyebrow">Then they ask</p><p class="asks">' + then.q + '</p>' + (then.a ? '<details class="fold"><summary>Show the answer</summary><p>' + then.a + '</p></details>' : '') + '</section>' : '');
     document.querySelector('#q .hint').remove();
+    document.getElementById('q').insertAdjacentHTML('beforeend', K.tools(a.ref));
     document.getElementById('q').appendChild(box);
-    A.fix(box);
+    open = a.ref;
+    A.fix(box); K.paint(box, a.ref);
     box.querySelector('h2').focus({ preventScroll: true });
     var ul = box.querySelector('ul.points'), dock = document.getElementById('dock');
     if (ul) ul.addEventListener('change', function () {
@@ -147,6 +153,8 @@
       y.r = b.getAttribute('data-r');
       if (pts.length) { y.pts = pts; y.of = n; }
       A.rate(y.ref, y.r, { secs: y.secs, of: y.of, pts: y.pts, repeat: y.again ? true : undefined });
+      // The last screen says itself how it went.
+      if (S.i < S.list.length - 1 || (y.r === 'again' && !y.again)) K.toast(y.r === 'again' ? 'Saved in Review.' + (y.again ? '' : ' You get it once more at the end.') : A.state(y.ref) !== 'got' ? 'Better. It stays in Review for one more try.' : 'Got it.' + (A.comes(y.ref) ? ' It comes back ' + A.comes(y.ref) + '.' : ''));
       if (y.r === 'again' && !y.again) S.list.push({ ref: y.ref, again: true });
       S.i++;
       if (S.i < S.list.length) show(); else end(false);
@@ -166,7 +174,7 @@
   }
   // back: the screen comes again after a reload or on the way back, so nothing is saved twice.
   function end(back1) {
-    clearInterval(timer);
+    clearInterval(timer); open = ''; K.hush();
     var all = firsts(), had = all.filter(function (y) { return y.r === 'got'; }), not = all.filter(function (y) { return y.r !== 'got'; }), refs = refsOf(all), topics = X.uniq(refs.map(A.topicOf));
     if (!back1) {
       if (S.set && plan) A.mark(plan, S.set, 'mocked');
@@ -175,14 +183,18 @@
       X.keep({ mode: 'mock', right: had.length, total: all.length, topics: topics });
       S.done = true; save();
     }
+    // Got it, but with less than half of the points ticked: worth one more look.
+    var thin = had.filter(function (y) { return y.pts && y.pts.length * 2 < y.of; });
+    had = had.filter(function (y) { return thin.indexOf(y) < 0; });
     var slow = Math.round(all.reduce(function (s, y) { return s + (y.secs || 0); }, 0) / all.length);
     // A technical round often ends with a task: one of the same topics, when there is one.
     var t = S.set && plan ? { set: S.set, plan: plan } : { topic: topics.slice(0, 3) }, task = (!plan || A.plan(plan).kind === 'tech') && A['case'](A.cases(t)[0] || '');
     main.innerHTML = '<div class="stepline">' + back() + '<span class="where">Mock interview</span></div>' +
-      '<div class="score"><h1 tabindex="-1">You had ' + had.length + ' of ' + all.length + '</h1><p>' +
-      (!not.length ? 'All of them. Well done.' : not.length === 1 ? 'This one comes back in 10 minutes.' : 'These ' + not.length + ' come back in 10 minutes.') +
+      '<div class="score"><h1 tabindex="-1">You had ' + (had.length + thin.length) + ' of ' + all.length + '</h1><p>' +
+      (!not.length ? (thin.length ? 'All of them, but some answers were short.' : 'All of them. Well done.') : not.length === 1 ? 'This one comes back in 10 minutes.' : 'These ' + not.length + ' come back in 10 minutes.') +
       (slow > AMBER ? ' You took ' + clock(slow) + ' for an answer. Aim for less than 2 minutes.' : '') + '</p></div>' +
-      (not.length ? '<section class="over"><ol class="rows2">' + not.map(row).join('') + '</ol></section>' : '') + go(refs, topics) +
+      (not.length ? '<section class="over"><ol class="rows2">' + not.map(row).join('') + '</ol></section>' : '') +
+      (thin.length ? '<section class="over"><h2>Got it, but more than half was left out</h2><ol class="rows2">' + thin.map(row).join('') + '</ol></section>' : '') + go(refs, topics) +
       (task ? '<p class="more"><a href="' + esc(A.href['case'](t)) + '">One more: ' + esc(task.kindName.charAt(0).toLowerCase() + task.kindName.slice(1)) + '</a></p>' : '') +
       (had.length ? '<section class="over"><details class="fold"><summary>The ones you had <span>' + X.many(had.length, 'question') + '</span></summary><ol class="rows2">' + had.map(row).join('') + '</ol></details></section>' : '');
     window.scrollTo(0, 0);
@@ -191,12 +203,13 @@
   // The one thing to do next: the next step of the plan, or the same choice again with other questions.
   function go(refs, topics) {
     var here = location.pathname.split('/').pop() + location.search, left = plan || x.refs ? 0 : X.rest(x, null, refs), names = X.names(x.topics || topics);
-    if (left) return X.card('Next', x.again ? 'More that you rated Not yet' : x.topics ? names : 'Most asked for my job', '', here, 'Again with ' + X.many(Math.min(left, x.n), x.again ? 'question' : 'new question'));
+    if (left) return X.card('Next', x.mine ? 'More to review' : x.again ? 'More that you rated Not yet' : x.topics ? names : 'Most asked for my job', '', here, 'Again with ' + X.many(Math.min(left, x.n), x.again || x.mine ? 'question' : 'new question'));
+    if (x.mine) return X.card('Next', 'Your review list', 'What you missed, marked and highlighted.', P.href('review.html'), 'Back to Review');
     return X.nextCard(plan || X.plan()) || (x.topics ? X.card('Next', names, '', here, 'Say them once more') : X.card('Next', 'More practice', '', P.href('practice.html'), 'Go to practice'));
   }
   function nothing() {
-    main.innerHTML = '<div class="stepline">' + back() + '<span class="where">Mock interview</span></div><div class="score"><h1>' + (x.again ? 'Nothing to repeat' : 'No questions here') + '</h1><p>' +
-      (x.again ? 'You rated no question Not yet.' : 'This link names a topic or a set that does not exist.') + '</p></div>' +
+    main.innerHTML = '<div class="stepline">' + back() + '<span class="where">Mock interview</span></div><div class="score"><h1>' + (x.again || x.mine ? 'Nothing to repeat' : 'No questions here') + '</h1><p>' +
+      (x.mine ? 'You missed nothing, and nothing is marked.' : x.again ? 'You rated no question Not yet.' : 'This link names a topic or a set that does not exist.') + '</p></div>' +
       (X.nextCard(X.plan()) || X.card('Next', 'Practice', 'Choose what to say out loud.', P.href('practice.html'), 'Go to practice'));
   }
 })();

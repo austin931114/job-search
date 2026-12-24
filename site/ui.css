@@ -28,14 +28,46 @@ main.one > .lead { color: var(--muted); margin: 0 0 1.25rem; }
 
 /* Its answer */
 .answer { margin-top: 1.25rem; border-top: 1px solid var(--hair); padding-top: 1.25rem; }
-.answer .lead { font-size: 1.08rem; line-height: 1.55; margin: 0 0 1.25rem; color: var(--text); }
+.answer .lead { font-size: 1.15rem; line-height: 1.6; letter-spacing: 0; margin: 0 0 1.35rem; color: var(--text); }
 .answer h2 { font-size: 1rem; margin: 0 0 0.5rem; }
 .answer .pts { margin: 0 0 1.25rem; padding-left: 1.2rem; }
-.answer .pts li { margin: 0.4rem 0; line-height: 1.5; }
+.answer .pts li { margin: 0.5rem 0; line-height: 1.5; }
 .answer .trap { background: var(--warn-soft); border-radius: var(--radius-sm); padding: 0.8rem 1rem; margin: 0 0 1.25rem; line-height: 1.5; }
 .answer .trap b { color: var(--warn); margin-right: 0.35rem; }
 /* A line above the answer: it is only a sample, or a frame with blanks. */
 .answer .kind { margin: 0 0 0.35rem; font-size: 0.94rem; font-weight: 600; color: var(--warn); }
+
+/* What the learner marks (marks.js): the two buttons above an answer, the highlights, and the small button next to selected words. */
+:root { --hl: #ffe98a; }
+@media (prefers-color-scheme: dark) { :root { --hl: #5c4a00; } }
+.tools { display: flex; flex-wrap: wrap; gap: 0.25rem; margin: -0.35rem 0 -0.75rem -0.6rem; }
+.btn.big + .tools { margin: 0.75rem 0 0.25rem -0.6rem; }
+#learn > .btn.big:has(+ .tools) { margin-bottom: 0; }
+.tool { min-height: 44px; padding: 0 0.6rem; border: 0; border-radius: var(--radius-sm); background: none; color: var(--muted); font-size: 0.94rem; }
+.tool svg { flex: none; }
+.tool.imp-on svg { fill: none; }
+.tool[aria-pressed="true"] { color: var(--accent); font-weight: 600; }
+.tool.imp-on[aria-pressed="true"] { color: var(--warn); }
+.tool.imp-on[aria-pressed="true"] svg { fill: currentColor; }
+.tool.pen[aria-pressed="true"] { background: var(--hl); color: var(--text); }
+@media (hover: hover) { .tool:hover { background: var(--hover); } .tool.pen[aria-pressed="true"]:hover { background: var(--hl); } }
+.penhint { margin: 0.85rem 0 -0.35rem; color: var(--muted); font-size: 0.94rem; }
+mark.hl { background: var(--hl); color: inherit; border-radius: 3px; padding: 0.1em 0; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.penned .answer :is(p, li, td, dd, .ln) { cursor: pointer; }
+.penned .answer button.term, .penned .answer a { pointer-events: none; }
+.answer .lead .first { font-weight: 600; }
+.rows2 .imp { color: var(--warn); font-weight: 600; }
+.hlpop { position: fixed; z-index: 40; min-height: 44px; padding: 0 1rem; border: 0; background: var(--text); color: var(--bg); font-weight: 600; box-shadow: var(--shadow-lift); opacity: 0; visibility: hidden; transform: scale(0.96); transform-origin: top center; transition: opacity 120ms var(--ease-out), transform 120ms var(--ease-out), visibility 0s 120ms; }
+.hlpop.on { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+.hlpop.on:active { transform: scale(0.97); }
+
+/* A short message, above the bottom bar. It says what a tap did, and never waits for an answer. */
+.toast { position: fixed; z-index: 30; left: 50%; bottom: calc(1.25rem + env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 0.75rem; box-sizing: border-box; width: max-content; max-width: calc(100vw - 2rem); min-height: 44px; padding: 0.5rem 1rem; border-radius: 12px; background: var(--text); color: var(--bg); font-size: 0.94rem; line-height: 1.35; box-shadow: var(--shadow-lift); pointer-events: none; opacity: 0; visibility: hidden; transform: translate(-50%, 8px); transition: opacity 140ms var(--ease-out), transform 140ms var(--ease-out), visibility 0s 140ms; }
+body:has(.dock) .toast { bottom: calc(5.75rem + env(safe-area-inset-bottom)); }
+.toast.on { opacity: 1; visibility: visible; transform: translate(-50%, 0); transition-duration: 200ms, 200ms, 0s; transition-delay: 0s; }
+.toast.on button { pointer-events: auto; min-height: 44px; margin: -0.5rem -0.6rem -0.5rem 0; padding: 0 0.6rem; border: 0; background: none; color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 0.2em; }
+@media (prefers-reduced-motion: reduce) { .toast, .toast.on { transform: translate(-50%, 0); } .hlpop { transform: none; } }
+@media print { .toast, .hlpop, .tools, .penhint { display: none; } }
 
 /* A part that stays closed until it is wanted. Every page: no margin, padding or indent of its own is needed. */
 details.fold { margin: 0; border-top: 1px solid var(--hair); }

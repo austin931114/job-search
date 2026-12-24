@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Review</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="ui.css">
+<link rel="icon" href="data:,">
+<style>
+/* This page only: a row with a button at its end, and the highlighted words under their question. */
+main.one { padding-bottom: 3rem; }
+main.one > h1 { margin-bottom: 1rem; }
+@media (max-width: 40rem) { .pick { gap: 0.4rem; } .pick button { padding: 0.5rem 0.7rem; font-size: 0.875rem; } }
+.rows2 li { display: flex; align-items: center; }
+.rows2 li > a { flex: 1; min-width: 0; }
+.rows2 li > button.tool { flex: none; width: 44px; min-height: 44px; margin-right: 0.5rem; padding: 0; justify-content: center; }
+.rows2 li > button.tool[aria-pressed="true"] { color: var(--warn); }
+.none { margin: 0 0 1.5rem; color: var(--muted); }
+.quiet { display: inline-flex; align-items: center; min-height: 44px; }
+.hls { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 0.35rem 1.25rem 0.75rem; margin: 0 0 1rem; }
+.hls h2 { margin: 0; font-size: 1rem; line-height: 1.35; }
+.hls h2 a { display: flex; align-items: center; min-height: 48px; padding: 0.35rem 0; color: var(--text); text-decoration: none; }
+@media (hover: hover) { .hls h2 a:hover { color: var(--accent); } }
+.hls ul { list-style: none; margin: 0; padding: 0; }
+.hls li { display: flex; align-items: flex-start; gap: 0.5rem; margin: 0; max-width: none; }
+.hls li span { flex: 1; min-width: 0; padding: 0.5rem 0; line-height: 1.6; }
+.hls li button { flex: none; width: 44px; height: 44px; min-height: 0; justify-content: center; padding: 0; border: 0; background: none; color: var(--muted); font-size: 1.25rem; }
+</style>
+</head>
+<body>
+<main id="main" class="one"><p class="muted">Loading.</p></main>
+<script src="data/files.js"></script>
+<script src="common.js"></script>
+<script src="old-links.js"></script>
+<script src="map.js"></script>
+<script src="plan.js"></script>
+<script src="learn/review.js"></script>
+<script src="marks.js"></script>
+<script src="ask.js"></script>
+<script src="practice.js"></script>
+<script>
+// Review: everything to look at again, in one place. One button asks these questions (mock.html?mine=1). Under it are the three lists:
+// missed (rated Not yet), important (questions and topics with a star) and the highlights. #important or #highlights opens a list.
+(function () {
+  'use strict';
+  var P = window.Prep, A = window.Ask, K = window.Marks, X = window.Practice, esc = P.esc, main = document.getElementById('main'), quiz = 0, tab = location.hash.slice(1);
+  var TABS = [['missed', 'Missed'], ['important', 'Important'], ['highlights', 'Highlights']];
+  var EMPTY = {
+    missed: 'Nothing missed. A question that you rate Not yet comes here by itself.',
+    important: 'Nothing here yet. Tap Important at an answer or on the page of a topic.',
+    highlights: 'Nothing here yet. Tap Highlight at an answer, then tap a sentence. Or select any words.'
+  };
+  // The way back from a question shows what changed there.
+  window.addEventListener('pageshow', function (e) { if (e.persisted) location.reload(); });
+
+  function known(l) { return l.filter(function (r) { return A.q(r); }); }
+  function lists() { return { missed: known(A.missed()), important: known(K.stars('q')), topics: K.stars('topic').filter(function (id) { return A.topic(id); }), highlights: known(K.refs()) }; }
+  function count(l, k) { return k === 'important' ? l.important.length + l.topics.length : k === 'missed' ? l.missed.length + quiz : l[k].length ? l[k].reduce(function (n, r) { return n + K.texts(r).length; }, 0) : 0; }
+  function link(ref) { return esc(A.href.topic(A.topicOf(ref), ref)); }
+  function when(at) { var d = Math.round((new Date().setHours(0, 0, 0, 0) - new Date(at).setHours(0, 0, 0, 0)) / 86400000); return d < 1 ? 'today' : d === 1 ? 'yesterday' : d + ' days ago'; }
+  function row(ref, small, end) { var q = A.q(ref); return '<li><a href="' + link(ref) + '"><span class="t"><b>' + esc(q.ask) + '</b><small>' + esc(q.topicName + small) + '</small></span></a>' + (end || '') + '</li>'; }
+  function rows(l) { return l.length ? '<ul class="rows2 long">' + l.join('') + '</ul>' : ''; }
+  var DRAW = {
+    missed: function (l) {
+      return rows(l.missed.map(function (r) { return row(r, ', missed ' + when(A.last(r).at)); })) + (quiz ? '<p><a class="quiet" href="' + esc(X.quizHref({ mode: 'missed' })) + '">Quick quiz: ' + X.many(quiz, 'question') + ' that you missed</a></p>' : '');
+    },
+    important: function (l) {
+      return rows(l.topics.map(function (id) { var t = A.topic(id); return '<li><a href="' + esc(A.href.learn({ topic: id })) + '"><span class="t"><b>' + esc(t.name) + '</b><small>Topic, ' + X.many(t.core.length, 'question') + '</small></span></a>' + K.starButton('topic', id, true) + '</li>'; })
+        .concat(l.important.map(function (r) { return row(r, '', K.starButton('q', r, true)); })));
+    },
+    highlights: function (l) {
+      return l.highlights.map(function (r) {
+        return '<section class="hls"><h2><a href="' + link(r) + '">' + esc(A.q(r).ask) + '</a></h2><ul>' + K.texts(r).map(function (x, i) { return '<li><span><mark class="hl">' + esc(x.text) + '</mark></span><button type="button" data-off="' + i + '" data-ref="' + esc(r) + '" aria-label="Remove this highlight">&times;</button></li>'; }).join('') + '</ul></section>';
+      }).join('');
+    }
+  };
+  function draw() {
+    var l = lists(), n = K.mine().length, some = Math.min(n, 10);
+    if (!DRAW[tab]) tab = (TABS.filter(function (t) { return count(l, t[0]); })[0] || TABS[0])[0];
+    main.innerHTML = '<h1>Review</h1>' + (n ? '<section class="nextup"><h2>' + X.many(n, 'question') + ' to review</h2><p>What you missed comes first. Say each answer out loud, then check it. About ' + X.many(some, 'minute') + '.</p><a class="btn primary big" href="' + esc(A.href.mock({ mine: true, n: 10 })) + '">' + (n > some ? 'Start with ' + some : 'Start') + '</a></section>' : '') +
+      '<div class="pick" role="group" aria-label="What to show">' + TABS.map(function (t) { var c = count(l, t[0]); return '<button type="button" data-tab="' + t[0] + '" aria-pressed="' + (t[0] === tab) + '">' + t[1] + (c ? ' (' + c + ')' : '') + '</button>'; }).join('') + '</div>' +
+      '<div id="list">' + (DRAW[tab](l) || '<p class="none">' + EMPTY[tab] + '</p>') + '</div>';
+  }
+  main.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-tab]'), o = e.target.closest('[data-off]'), s = e.target.closest('[data-star]'), ref, x, i;
+    if (t) { tab = t.getAttribute('data-tab'); history.replaceState(null, '', '#' + tab); draw(); main.querySelector('[data-tab="' + tab + '"]').focus({ preventScroll: true }); }
+    if (o) {
+      ref = o.getAttribute('data-ref'); x = K.texts(ref)[Number(o.getAttribute('data-off'))];
+      K.write(ref, x, false); draw();
+      K.toast('Highlight removed.', function () { K.write(ref, x, true); draw(); });
+    }
+    if (s) {
+      x = s.getAttribute('data-star'); i = x.indexOf(':');
+      K.star(x.slice(0, i), x.slice(i + 1), false); draw();
+      K.toast('Not marked as important any more.', function () { K.star(x.slice(0, i), x.slice(i + 1), true); draw(); });
+    }
+  });
+  A.ready(function () {
+    P.nav('review.html');
+    // The words of some questions are in the file of their answer.
+    A.load(K.mine(), function () {
+      draw();
+      P.answers(function (log) {
+        var ids = {}, st = window.Learn.states(log, { qstats: P.load().qstats });
+        Object.keys(window.PICKS || {}).forEach(function (t) { window.StudyMap.split(window.PICKS[t].q).forEach(function (id) { ids[id] = true; }); });
+        quiz = window.Learn.lists(st).missed.filter(function (id) { return ids[id]; }).length;
+        if (quiz) { if (!location.hash) tab = ''; draw(); }
+      });
+    }, { src: false });
+  });
+})();
+</script>
+</body>
+</html>

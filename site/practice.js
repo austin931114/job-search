@@ -83,6 +83,7 @@
     var n = x.n || 5, p, s, older, all, known;
     if (x.refs) return { refs: uniq(x.refs.map(A().moved)).filter(A().topicOf) };
     if (x.again) return { refs: uniq(A().due(now).concat(notYet(now))).slice(0, n) };
+    if (x.mine) return { refs: best(window.Marks.mine(), n, now) };
     if (x.topics) return { refs: best(SP.turns(x.topics.map(A().topic).filter(Boolean).map(function (t) { return t.core.concat(t.extra); })), n, now) };
     p = o && A().plan(o);
     if (!p) { all = x.set ? [] : asked(); return all.length ? { refs: best(all, n, now) } : null; }
@@ -103,7 +104,7 @@
   function copy(o, more) { var x = {}, k; for (k in o) x[k] = o[k]; for (k in more) x[k] = more[k]; return x; }
   // How many questions the same choice still has that were not in this session.
   function rest(x, o, used) {
-    var all = x.topics ? flat(x.topics.map(A().topic).filter(Boolean).map(function (t) { return t.core.concat(t.extra); })) : x.again ? notYet() : o ? flat(A().plan(o).sets.map(function (s) { return s.refs; })) : asked();
+    var all = x.topics ? flat(x.topics.map(A().topic).filter(Boolean).map(function (t) { return t.core.concat(t.extra); })) : x.again ? notYet() : x.mine ? window.Marks.mine() : o ? flat(A().plan(o).sets.map(function (s) { return s.refs; })) : asked();
     return uniq(all).filter(function (r) { return used.indexOf(r) < 0; }).length;
   }
 

@@ -172,6 +172,8 @@
       add(L.short.filter(function (id) { return st[id] && st[id].sureWrong; }));
       add(L.short.filter(function (id) { return st[id] && st[id].status === 'missed'; }));
       add(L.short);
+      // Right twice within minutes ends the short schedule. The question still comes back on another day.
+      add(L.due);
     } else { add(L.missed); add(L.due); }
     return opt.max ? out.slice(0, opt.max) : out;
   }

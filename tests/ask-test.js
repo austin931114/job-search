@@ -360,7 +360,9 @@ const refs = [...new Set(named.map(A.moved))], jobs = W.StudyMap.jobs().map((j) 
   check('then 1 hour after a Got it', back([['missed', 0], ['got', 10]], 30, all) === 70);
   check('then 4 hours after the next one', back([['missed', 0], ['got', 10], ['got', 70]], 30, all) === 310);
   check('until it went well 3 times in a row', back([['missed', 0], ['got', 10], ['got', 70], ['got', 310]], 30, all.filter((m) => m > 310)) === -1);
-  check('and once more in the last 3 hours', back([['missed', 0], ['got', 10], ['got', 70], ['got', 310]], 30, [26 * HOUR, 27 * HOUR, 28 * HOUR]) === 27 * HOUR);
+  check('and again the next day', back([['missed', 0], ['got', 10], ['got', 70], ['got', 310]], 30, [14 * HOUR, 20 * HOUR, 27 * HOUR]) === 20 * HOUR);
+  check('Got it twice within minutes is not the end: it comes back the next day', back([['got', 0], ['got', 6]], 30, [250, 600, 20 * HOUR]) === 20 * HOUR);
+  check('the last Got it of the day before is enough for the last 3 hours', back([['missed', 0], ['got', 20 * HOUR]], 30, [27 * HOUR]) === 27 * HOUR);
   check('Got it at the first try comes back once, after 4 hours', back([['got', 0]], 30, all) === 240 && back([['got', 0], ['got', 240]], 30, [250, 480, 490, 1000]) === -1);
   const days = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((d) => d * DAY);
   check('without an interview: 1, 3 and 7 days after Got it', back([['got', 0]], 0, all.concat(days)) === DAY && back([['got', 0], ['got', DAY]], 0, days.slice(1)) === 4 * DAY && back([['got', 0], ['got', DAY], ['got', 4 * DAY]], 0, days.slice(4)) === 11 * DAY);

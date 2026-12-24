@@ -737,6 +737,7 @@
     log = log || P().load().log || [];
     var by = window.Learn.said(log, P().load().said), done = (P().load().scen || {}).items || {};
     SAID = table(); HEARD = [];
+    if (window.Marks) window.Marks.use(log);
     Object.keys(by).forEach(function (k) { by[k].forEach(function (x) { heard(refOf(k), x.r, ms(x.at)); }); });
     function result(id, x) { if (id && id.indexOf('#') > 0 && isTask(moved(id))) note(moved(id), x.got >= x.max ? 'got' : 'missed', ms(x.at)); }
     Object.keys(done).forEach(function (id) { result(id, done[id]); });
@@ -777,6 +778,22 @@
       .sort(function (a, b) { return when[a] - when[b]; }), { interviewAt: at, now: now });
   }
 
+  // The questions whose last rating was Not yet, the latest first.
+  function missed() {
+    if (!SAID) useLog();
+    return Object.keys(SAID).filter(function (r) { return SAID[r].r !== 'got' && topicOf(r) && !isTask(r); }).sort(function (a, b) { return SAID[b].at - SAID[a].at; });
+  }
+  // When a question comes back, in words: "tomorrow", "in 4 hours". '' when it does not.
+  function comes(ref, now) {
+    now = now || Date.now(); ref = moved(ref);
+    if (!SAID) useLog();
+    var s = window.Learn.states(HEARD.filter(function (e) { return e.id === ref; }), { now: now, interviewAt: nextInterview(now) })[ref] || {}, short = s.short || {};
+    if (short.active && short.nextDue > now) { var h = Math.round((short.nextDue - now) / 3600000); return h < 1 ? 'in ' + Math.max(1, Math.round((short.nextDue - now) / 60000)) + ' minutes' : h === 1 ? 'in 1 hour' : 'in ' + h + ' hours'; }
+    if (s.status === 'missed') return 'in 10 minutes';
+    var d = s.nextDue > now ? Math.ceil((s.nextDue - now) / 86400000) : 0;
+    return !d ? '' : d === 1 ? 'tomorrow' : 'in ' + d + ' days';
+  }
+
   // ------------------------------------------------------------ addresses
   function planPart(x) { var o = x.plan && (x.plan.o || x.plan); return o ? SP().ctx(o).slice(1) : ''; }
   function roleIn(x) { var o = x.plan && (x.plan.o || x.plan); return o ? o.role || (o.job && (M().job(o.job) || {}).role) : undefined; }
@@ -785,11 +802,11 @@
   var href = {
     // x: { topic }, { set, plan } or { q }, with q to open one question and depth ('quick' or 'deep') for this visit
     learn: function (x) { return address('learn.html', [x.set ? 'set=' + x.set : x.topic ? 'topic=' + movedTopic(x.topic) : '', x.set ? planPart(x) : '', x.q ? 'q=' + encodeURIComponent(moved(x.q)) : '', x.depth ? 'depth=' + x.depth : ''], x); },
-    // x: { set, plan }, { plan }, { topic: id or [ids] }, { refs: [refs] } or { again: true }, with n (5 or 10). The address keeps the
+    // x: { set, plan }, { plan }, { topic: id or [ids] }, { refs: [refs] }, { again: true } or { mine: true } (all of review.html), with n (5 or 10). The address keeps the
     // plan, for the way back. Without one, { refs } takes the plan of the page that it is made on.
     mock: function (x) {
       var y = { plan: x.plan || (x.refs && SP().here()) };
-      return address('mock.html', [x.set ? 'set=' + x.set : x.topic ? 'topic=' + refList(x.topic) : x.refs ? 'refs=' + refList(x.refs) : x.again ? 'again=1' : '', planPart(y), x.n ? 'n=' + x.n : ''], y);
+      return address('mock.html', [x.set ? 'set=' + x.set : x.topic ? 'topic=' + refList(x.topic) : x.refs ? 'refs=' + refList(x.refs) : x.again ? 'again=1' : x.mine ? 'mine=1' : '', planPart(y), x.n ? 'n=' + x.n : ''], y);
     },
     // The same questions as a mock interview, read aloud, for practice without hands.
     listen: function (x) { return href.mock(x).replace('mock.html', 'listen.html'); },
@@ -806,7 +823,7 @@
   function fix(root) { var O = window.OldLinks; if (O && O.fix) O.fix(root); }
 
   window.Ask = {
-    q: q, load: load, files: files, ready: ready, topic: topic, topicOf: topicOf, list: list, plan: plan, state: state, rate: rate, due: due, last: last, useLog: useLog,
+    q: q, load: load, files: files, ready: ready, topic: topic, topicOf: topicOf, list: list, plan: plan, state: state, rate: rate, due: due, missed: missed, comes: comes, last: last, useLog: useLog,
     mark: mark, unmark: unmark, setDone: setDone, href: href, fix: fix, old: old, moved: moved, shortName: shortName, areaName: areaName, capital: capital, employer: employer, keyOf: keyOf, refOf: refOf, FREQ: FREQ,
     'case': task, cases: tasks, KINDS: KINDS, more: more, loadMore: loadMore, how: how
   };

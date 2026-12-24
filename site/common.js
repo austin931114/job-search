@@ -197,6 +197,7 @@
     ['plan', 'My plan', 'plan.html prepare.html study.html brief.html'],
     ['topics.html', 'Questions', 'topics.html learn.html terms.html subjects.html subject.html guide.html interview.html'],
     ['practice.html', 'Practice', 'practice.html mock.html case.html quiz.html scenarios.html listen.html'],
+    ['review.html', 'Review', 'review.html'],
     ['behavioral.html', 'My stories', 'behavioral.html workstyles.html']
   ];
   var PAGES = MENU.reduce(function (a, m) { return a.concat(m[2].split(' ')); }, ['index.html']);
@@ -269,7 +270,7 @@
     '.ss-bar input.ss-in{flex:1 1 auto;width:100%;min-width:0;min-height:44px;margin:0;padding:.4rem .8rem .4rem 2.6rem;font:inherit;font-size:1rem;line-height:1.3;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:12px;text-overflow:ellipsis;-webkit-appearance:none;appearance:none}' +
     '.ss-bar input.ss-in::placeholder{color:var(--muted);opacity:1}.ss-open,.ss-close{display:none}' +
     '@media (max-width:47.99rem){header.top{flex-wrap:wrap;gap:0;top:-3.05rem;padding:.15rem max(.75rem,env(safe-area-inset-right)) .15rem max(.75rem,env(safe-area-inset-left))}' +
-    'header.top .brand{padding-left:.3rem}header.top nav{order:3;flex:1 0 100%;justify-content:space-between;gap:0}header.top nav a,header.top nav a.here{padding:0 .55rem}' +
+    'header.top .brand{padding-left:.3rem}header.top nav{order:3;flex:1 0 100%;justify-content:space-between;gap:0}header.top nav a,header.top nav a.here{padding:0 .4rem;font-size:.875rem}' +
     'header.top .site-search{flex:none}header.top .ss-open{display:inline-flex;min-height:44px;gap:.4rem;padding:0 .55rem;border:0;background:none;color:var(--accent);font-size:.9375rem}header.top .ss-bar{display:none}}';
 
   // ------------------------------------------------------------ Back closes what lies over the page
@@ -490,16 +491,16 @@
     flush();
     return x;
   }
-  // Kinds that a serve.js started before 2026-12-23 does not know. It refuses a whole batch with one of them, so they go
-  // out in batches of their own and never take quiz answers down with them. waits: this page met such a server, so they
-  // stay in the outbox and the next page tries again. They arrive once that server has been started again.
-  var NEWER = { say: true, term: true }, waits = false;
+  // Kinds that an older serve.js does not know: 1 since 2026-12-23, 2 since 2026-12-24. It refuses a whole batch with one of them,
+  // so each group goes out in batches of its own and never takes other answers down with it. waits: this page met such a server,
+  // so that group stays in the outbox and the next page tries again. It arrives once that server has been started again.
+  var NEWER = { say: 1, term: 1, mark: 2 }, waits = {};
   var flushing = false;
   function flush() {
     if (!served() || flushing) return;
-    var box = (load().outbox || []).filter(function (p) { return !(waits && NEWER[p.kind]); });
+    var box = (load().outbox || []).filter(function (p) { return !waits[NEWER[p.kind]]; });
     if (!box.length) return;
-    var newer = !!NEWER[box[0].kind], part = box.filter(function (p) { return !!NEWER[p.kind] === newer; }).slice(0, 200), body = JSON.stringify(part);
+    var newer = NEWER[box[0].kind], part = box.filter(function (p) { return NEWER[p.kind] === newer; }).slice(0, 200), body = JSON.stringify(part);
     flushing = true;
     // keepalive: the request outlives the page, so an answer sent just before a tap on Next page still arrives. Browsers
     // allow it for up to 64 KB of requests under way.
@@ -522,8 +523,9 @@
       return text.then(function (t) {
         var bad = -1;
         try { bad = JSON.parse(t).bad; } catch (e) { /* no JSON: no name */ }
-        if (part[bad]) return done([part[bad]]);
-        if (newer) { waits = true; return done([]); }
+        // A server of yesterday names the first mark, because it doesn't know marks at all: they wait.
+        if (part[bad] && newer !== 2) return done([part[bad]]);
+        if (newer) { waits[newer] = true; return done([]); }
         done(part);
       });
     }, function () { flushing = false; });
