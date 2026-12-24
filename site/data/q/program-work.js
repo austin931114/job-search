@@ -31,7 +31,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "topics": ["planning"],
     "roles": ["pm"],
     "imp": { "pm": "more" },
-    "q": "A program wants patients checked in within 5 minutes. It watches four numbers, and wants each of them to stay low. Which one is the guardrail, the number that must not get worse while you chase the goal?",
+    "q": "A program wants patients checked in within 5 minutes. It watches four numbers, and wants all four to be low. Which one is the guardrail, the number that must not get worse while you chase the goal?",
     "o": [
       "The share of patients who wait more than 5 minutes",
       "The share of patients who still check in at the front desk",
@@ -159,12 +159,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Name the two owners, and leave the longest steps until after go-live"
     ],
     "a": [0],
-    "e": "A rehearsal is there to find this, and Microsoft's guide says to practice several times, until you are confident that everything goes smoothly. Give each task an owner and a backup, move work out of the weekend where you can, and time it all again.",
+    "e": "A rehearsal is there to find this, and Microsoft's guide says to practice several times, until you are confident that everything goes smoothly. Give each task an owner and a backup, do some work in the weeks before, such as copying old records, and time it all again.",
     "w": [
       "",
       "The window is fixed, and a plan that just fits 60 hours has no time for a surprise.",
       "A changed plan is untested, and the real weekend is the worst time to find the next gap.",
-      "The longest steps are often the data load and its checks, and users cannot start without them."
+      "If the longest step is the data load, users can't start without it: move work earlier, not later."
     ],
     "s": "https://learn.microsoft.com/en-us/dynamics365/guidance/implementation-guide/prepare-go-live-cutover-strategy",
     "from": ["quiz-2026-12-24:prog-07"]
@@ -183,14 +183,14 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "No, because the decision is final once the sponsor has said go on Sunday"
     ],
     "a": [0],
-    "e": "Once people enter real orders, going back means losing them or typing them in again: that is the point of no return. Name it in the plan, finish the big checks before it, and agree when you will fix the new system instead, as AWS advises for changes that alter stored data.",
+    "e": "Once people enter real orders, going back means losing them or typing them in again: that is the point of no return. AWS's cutover guide draws the same line: before new data, a rollback can be simple; after it, data may have to be moved back. Name that point in the plan, and decide before it.",
     "w": [
       "",
       "The rehearsal had no new orders in it, so it does not show what happens to them.",
       "The old system may run, but it does not know the orders that were entered in the new one.",
       "Before real work starts, going back is still possible; that is what the rollback plan is for."
     ],
-    "s": "https://docs.aws.amazon.com/wellarchitected/latest/framework/ops04-bp02.html",
+    "s": "https://docs.aws.amazon.com/prescriptive-guidance/latest/best-practices-migration-cutover/cutover-stage.html",
     "from": ["quiz-2026-12-24:prog-08"]
   },
   {
@@ -202,7 +202,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "Two weeks after go-live, the number of tickets has halved. The project team wants to end hypercare, the period of extra support, on Friday. What do you check first?",
     "o": [
       "Whether the number of tickets keeps falling for one more week",
-      "Whether the project team is already needed on its next project",
+      "Whether Friday is the end date that the plan set for hypercare",
       "Whether most users say in a survey that they like the new system",
       "Whether the exit criteria agreed before go-live are met"
     ],
@@ -210,7 +210,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "e": "Hypercare ends on criteria agreed in advance, such as no critical issues, key processes running well, or a support team that solves most issues without extra help. Falling tickets are a good sign, but the project team may still be the one solving them.",
     "w": [
       "Fewer tickets do not show who solves them, or how serious the open ones are.",
-      "That is a staffing matter; leaving too early hands the problems to a support team that is not ready.",
+      "A date alone proves nothing: if the criteria are not met by then, the problems only move to the support team.",
       "Liking the system is not the same as running the business on it without extra help.",
       ""
     ],
@@ -279,7 +279,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "A night schedule, so that all the dust has settled before the morning rounds"
     ],
     "a": [1],
-    "e": "Sanding makes dust and burn patients are at high risk, so a team rates the work against the patients nearby and sets precautions, such as negative air pressure and HEPA filters. Put those into the contract, so that the price includes them.",
+    "e": "Sanding makes dust, and burn patients are at high risk. So a team rates the work against the patients nearby and sets precautions, such as negative air pressure and HEPA filters. Put those into the contract, so that the price includes them.",
     "w": [
       "Worth doing, but a notice keeps no dust away from patients.",
       "",
@@ -303,7 +303,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Have the building's own staff test the boilers when winter comes"
     ],
     "a": [2],
-    "e": "Some systems can only be tested in the right season, and GSA, which runs federal buildings, says to define such tests clearly in the construction documents, because some of the contractor's people must come back. Money may have to be withheld for them, and the test stays in the issues log until it passes.",
+    "e": "Some systems can only be tested in the right season. GSA, which runs federal buildings, says to define such tests clearly in the construction documents, because some of the contractor's people must come back. Money may have to be withheld for them, and the test stays in the issues log until it passes.",
     "w": [
       "A factory test does not show that the boilers work in this building, with its pipes and controls.",
       "One seasonal test is no reason to keep a finished building empty for months.",
@@ -327,7 +327,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Too late: most of it belongs before substantial completion"
     ],
     "a": [3],
-    "e": "From that day on the staff must run the building, so the guide of GSA, which runs federal buildings, puts most training and the commissioning records before it, with some training afterward. A closeout log, started months earlier, gives each item an owner and a date.",
+    "e": "From that day on, the staff must run the building. So the guide of GSA, which runs federal buildings, puts most training and the commissioning records before it, with some training afterward. A closeout log, started months earlier, gives each item an owner and a date.",
     "w": [
       "Follow-up training helps, but somebody has to run the building on the first day.",
       "Recording the sessions is good practice, but it does not cure the late date.",
@@ -375,7 +375,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "20 amps, because only resistance limits current"
     ],
     "a": [1],
-    "e": "Resistance and reactance are 90 degrees apart, so they add like the short sides of a right triangle: the square root of 36 plus 64 is 10 ohms, the impedance (Z). Ohm's law then works as usual: 120 divided by 10 is 12 amps.",
+    "e": "Resistance and reactance are 90 degrees apart, so they add like the short sides of a right triangle. Here, 6 squared plus 8 squared is 100, and its square root is 10 ohms, the impedance (Z). Ohm's law then works as usual: 120 divided by 10 is 12 amps.",
     "w": [
       "Plain addition ignores that the two are 90 degrees out of step.",
       "",
@@ -399,7 +399,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Add a search that ignores capitals and commas, so that each team finds the customer"
     ],
     "a": [0],
-    "e": "This is master data management: the trusted version is called the golden record, rules say which system wins for each field, and sending it back keeps the systems in step. The program manager settles who owns customer data and who reviews matches that are unsure.",
+    "e": "This is master data management. The trusted version is called the golden record, rules say which system wins for each field, and sending it back keeps the systems in step. The program manager settles who owns customer data and who reviews matches that are unsure.",
     "w": [
       "",
       "The list is clean on one day, and then the three systems drift apart again.",
@@ -423,10 +423,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "A procedure, because it runs faster than a function"
     ],
     "a": [2],
-    "e": "In PostgreSQL a procedure runs on its own with CALL, and it may commit (make the changes final) as it goes, as long as the CALL is not inside a larger transaction block. A function runs as part of a query and cannot do that.",
+    "e": "In PostgreSQL, a procedure runs on its own with CALL, and it may commit (make the changes final) as it goes. The CALL itself must not be inside a larger transaction block. A function runs as part of a query and cannot commit.",
     "w": [
       "Being part of a query is exactly why a function cannot commit on the way.",
-      "Functions do return values, but this job needs commits, and a procedure can hand back a number too.",
+      "Functions do return values, but this job needs commits, and a procedure can hand back a number too, through an output parameter.",
       "",
       "Speed is not the difference; control over the transaction is."
     ],
@@ -439,20 +439,20 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "topics": ["delivery"],
     "roles": ["pm"],
     "imp": { "pm": "less" },
-    "q": "Your team's app runs on virtual machines that you rent in the cloud. A serious flaw in the operating system is announced. Who has to patch it?",
+    "q": "An interviewer asks: \"Your team writes its own app, but nobody on it can look after servers. Would you pick IaaS, PaaS or SaaS?\" What do you say?",
     "o": [
-      "Your team, because in this model you control the operating system",
-      "The cloud provider, because it owns the hardware underneath",
-      "The cloud provider, because the flaw is not in your own code",
-      "Nobody, because the machines are rebuilt from a clean copy every night"
+      "PaaS: we bring our code, and the provider runs the servers and operating system",
+      "IaaS: we rent virtual machines, and the provider patches and restarts them for us",
+      "SaaS: we use the provider's finished app, so nobody has to write or run anything",
+      "PaaS or IaaS, whichever costs less: the provider does the same work in both of them"
     ],
     "a": [0],
-    "e": "Rented machines are infrastructure as a service (IaaS): the provider runs the hardware, and you control the operating system and what runs on it. On a platform service (PaaS), the provider would look after the operating system, so choosing a model also means choosing who does this work.",
+    "e": "PaaS is platform as a service: you control your app and some settings, and the provider runs the servers and the operating system. That is how NIST, the US standards institute, defines it. Pick IaaS (infrastructure) when you need control of the operating system, and SaaS (software) for a standard business process.",
     "w": [
       "",
-      "It looks after the hardware and the layer that runs the machines, not the system inside them.",
-      "That split belongs to a platform service, where the provider runs the operating system for you.",
-      "A clean copy has the same flaw until somebody patches the copy."
+      "On rented machines the operating system is yours, so somebody on your team would have to patch it.",
+      "That is somebody else's app, and this team needs to run its own.",
+      "The split is not the same: with IaaS, the operating system stays with your team."
     ],
     "s": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-145.pdf",
     "from": ["quiz-2026-12-24:prog-19"]
@@ -511,20 +511,20 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "topics": ["planning"],
     "roles": ["pm"],
     "imp": { "pm": "more" },
-    "q": "Two families book the last campsite for the same night, and both get a confirmation. The database has one row for each site and night. The code reads that it is free, then writes the booking. What is the fix?",
+    "q": "A family picks the last campsite and starts to pay. An engineer wants to keep the site's database row locked until the payment is done, in one transaction. Nobody should pay for a site that is gone. What do you suggest?",
     "o": [
-      "Check the cached copy that search reads, because it answers faster than the database",
-      "Take both payments, and refund the family whose booking was written later",
-      "Lock the row for that site and night, and check and book in one transaction",
-      "Run the check twice, with a short pause before the booking is written"
+      "Keep the lock, but end the transaction if nobody has paid after 15 minutes",
+      "Take no hold, and give the site to the first family whose payment goes through",
+      "Mark the site held for 15 minutes, end the transaction, then take the payment",
+      "Mark the site sold before the payment, so that nobody else can choose it"
     ],
     "a": [2],
-    "e": "Between the read and the write, the other family slips in; with a row lock, the second request waits until the first one is finished, and then sees that the site is taken. A transaction is a group of steps that the database treats as one.",
+    "e": "A hold is a status and an end time, set in one short transaction (steps that count as one), only if the site is still free. The next family gets an answer at once, and a hold that runs out frees the site. PostgreSQL's manual calls it a bad idea to keep transactions open while waiting for a user.",
     "w": [
-      "That copy can be some seconds old, which is fine for browsing but not for a booking.",
-      "This turns a fault that you can prevent into refunds and an angry family at the gate.",
+      "Everybody else who wants that site waits on the lock, for up to 15 minutes, without an answer.",
+      "Two families can pay for one site, and one of them then needs a refund.",
       "",
-      "Both families can pass the second check as well."
+      "If the family closes the page, the site stays sold and empty."
     ],
     "s": "https://www.postgresql.org/docs/current/explicit-locking.html",
     "from": ["quiz-2026-12-24:prog-22"]
@@ -567,7 +567,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "It fails: a server needs about a minute to encode each 6-second segment"
     ],
     "a": [2],
-    "e": "The HLS standard says that a player should not start less than three segment lengths from the end of a live playlist: 3 times 6 is 18 seconds, before any time for encoding and delivery. A concert can live with that, but this quiz cannot, so ask for a low-latency option and its cost.",
+    "e": "The HLS standard says that a player should not start less than three segment lengths from the end of a live playlist. That is 3 times 6, or 18 seconds, before any time for encoding and delivery. A concert can live with that, but this quiz cannot, so ask for a low-latency option and its cost.",
     "w": [
       "The player keeps about three segments between itself and the live edge, not one.",
       "A cache speeds up delivery, but the player still starts three segments back.",
@@ -588,10 +588,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "To everybody on a quiet Sunday night, with the whole team on call and a way back",
       "To our own staff for a month, and then to everybody, if they report no faults",
       "To 1 percent of users for a day, and then to everybody, if nobody complains",
-      "To 1 percent of users, compared with the rest on one number, then step by step"
+      "To 1 percent of users, compared with the rest on a few numbers, then to more"
     ],
     "a": [3],
-    "e": "The launch is the program manager's part of the answer: a small share of real users meets the new version first, and you compare them with the rest on a number that shows harm. If it looks bad, you switch back; if not, you widen it step by step.",
+    "e": "The launch is the program manager's part of the answer. A small share of real users gets the new version first, and you compare them with the rest on a few numbers that show harm, such as errors and response time. If they look bad, you switch back; if not, you widen it step by step.",
     "w": [
       "If the new version has a fault, every user meets it in the same minute.",
       "Your own staff are few and use the product differently, and the last step is still everybody at once.",
@@ -615,7 +615,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "I'm throwing this schedule away, and will build a new one in the next two months"
     ],
     "a": [1],
-    "e": "A schedule without current progress cannot tell done work from work that is left, so its finish date means little; the schedule guide of the GAO, the federal audit office, says the same. Ask each lead what has started, what is finished and what is left, check the critical path, and say when you will have a date.",
+    "e": "A schedule without current progress cannot tell done work from work that is left, so its finish date means little. The schedule guide of the GAO, the federal audit office, says the same. Ask each lead what has started, what is finished and what is left, check the critical path, and say when you will have a date.",
     "w": [
       "The date was worked out ten weeks ago, and nobody has checked it against the facts since.",
       "",
@@ -639,7 +639,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Ask one or two questions, state your assumptions, then walk through your steps"
     ],
     "a": [3],
-    "e": "A \"what would you do\" question tests how you think through something new, and Google's hiring guide notes that interviewers may not look for one correct answer but judge how you reach a solution. End with a decision and your first step.",
+    "e": "A \"what would you do\" question tests how you think through something new. Google's hiring guide notes that interviewers may not look for one correct answer, but judge how you reach a solution. End with a decision and your first step.",
     "w": [
       "That answers a \"tell me about a time\" question, which is not what was asked.",
       "Definitions show that you have read about risk, not how you would act here.",
@@ -655,20 +655,20 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "topics": ["hiring"],
     "roles": ["pm"],
     "imp": { "pm": "more" },
-    "q": "In an Amazon program manager interview you say: \"We launched the new billing system on time, and the customer was happy.\" The interviewer waits. What should you add?",
+    "q": "Amazon's 60-minute phone interview for a program manager job is in a week. So far, you have practiced only stories for its Leadership Principles. What do you change?",
     "o": [
-      "How the new system helped the customer, with two or three of the benefits",
-      "What you decided yourself, why, and the result in numbers",
-      "How well the team worked together, so that they get the credit they deserve",
-      "Which risks the project had, and how the team dealt with each of them"
+      "Nothing: this call is only about the principles, and the job comes in later interviews",
+      "Give half of your practice to the job itself: how you plan, and how you handle risk",
+      "Drop the stories for now, because the principles are judged only in the last round",
+      "Practice a system design, because every phone interview at Amazon starts with one"
     ],
     "a": [1],
-    "e": "Amazon's page tells candidates to focus on what they owned, not on what the team did, and to bring metrics. Name the decision that was yours, why you made it, and a number that shows the result, because \"we\" and \"happy\" give the interviewer little to score.",
+    "e": "Amazon's page for this job (read in December 2026) says that half of the call is about the Leadership Principles. The other half is functional: questions about your program and project management experience. Practice both, and put your own decisions and numbers into each answer.",
     "w": [
-      "Good context, but it still does not say what you did or decided.",
+      "The other half of this call is about your program and project work, so you would meet it unprepared.",
       "",
-      "Praise for the team still hides your own part.",
-      "This adds detail, but the answer is still about the team and not about you."
+      "The principles fill half of this call, and they come back in the later interviews.",
+      "Amazon's page for this job names no design question; the one for technical program managers does, for the later interviews."
     ],
     "s": "https://atoz.amazon/en-us/jobs/hiring-process/interview-prep/program-manager",
     "from": ["quiz-2026-12-24:prog-28"]

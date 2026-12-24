@@ -36,7 +36,7 @@
 
 **Work authorization (what the posting and form say):** The posting has no sponsorship sentence.
 
-**Gates passed (today's rules):** blacklist (Amazon and AWS only; AWS appears only as a Verizon customer in news, not the employer). Hard Limit 1: Ashburn, VA is on your OK list. The limits in the private profile: checked. Hard Limit 3: title is not Senior; top of range is $150,000, so base is not "mostly above $150,000". Hard Limit 4: Verizon, not Amazon. Hard Limit 5: an office program role, not remote-hands or trade work. Travel "on occasion" is within 30%. The earlier triage (PASS 3.8) was re-judged here against the full must-have list.
+**Gates passed (today's rules):** blacklist (Amazon and AWS only; AWS appears only as a Verizon customer in news, not the employer). Ashburn, VA is on your OK list. The title is not Senior; top of range is $150,000, so base is not "mostly above $150,000". Verizon, not Amazon. An office program role, not remote-hands or trade work. Travel "on occasion" is within 30%. The earlier triage (PASS 3.8) was re-judged here against the full must-have list.
 
 **Flags:** missing years (the JD wants four or more years of relevant experience; you have no formal program manager title, so the "formal program management" flag applies, -0.3). Pay: the bottom of the range ($78,000) is below your $80,000 floor, but the range runs well above it, so the floor rule does not fire.
 

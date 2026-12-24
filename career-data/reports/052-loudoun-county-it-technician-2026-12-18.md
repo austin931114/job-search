@@ -10,7 +10,7 @@
 **URL:** https://www.governmentjobs.com/careers/loudoun/jobs/5583384/it-technician
 **Verification:** fetched with curl on 2026-12-18 (print view, HTTP 200, full posting and supplemental questionnaire). Saved as `jds/052-2026-12-18_loudoun-county_it-technician.md`.
 **Job number:** 27-00991 (Parks, Recreation and Community Services)
-**Location and commute:** PRCS, 742 Miller Drive SE, Leesburg, VA. Leesburg is in Northern Virginia (Hard Limit 1 passes). Roughly 15 miles from Aldie, about 25 to 30 minutes by car (my estimate). The duties (installing printers, card readers, laptops) mean on site.
+**Location and commute:** PRCS, 742 Miller Drive SE, Leesburg, VA. Leesburg is in Northern Virginia, inside your range. Roughly 15 miles from Aldie, about 25 to 30 minutes by car (my estimate). The duties (installing printers, card readers, laptops) mean on site.
 **Closing date:** none stated ("Continuous"; opened 12/16/2026). Open-until-filled postings can close without notice. It closed on 2026-12-21 at 8:20 AM Eastern (card review, 2026-12-23).
 **Application access:** your governmentjobs.com profile is already complete from the Data Analyst application (041), so only the three supplemental questions and the certification are new.
 **PDF:** output/052-loudoun-it-technician-cv-yong-nan-chang-2026-12-18.pdf
@@ -35,7 +35,7 @@
 
 **Work authorization (what the posting and form say):** The posting has no sponsorship sentence.
 
-**Gates passed (rules of 2026-12-18):** Hard Limit 1, Leesburg is in Northern Virginia. The limits in the private profile: checked. Hard Limit 3, not senior; top $101,011.68. Hard Limit 4, not Amazon. Hard Limit 5, office desktop support, not remote-hands, cabling-only, field service or electrical trade work. Pay floor: the range reaches $80,000, so it passes the 2026-12-18 rule; the likely start is scored in Block D. The posting requires "fingerprinting, criminal, credit, and DMV background checks".
+**Gates passed (rules of 2026-12-18):** Leesburg is in Northern Virginia. Not senior; top $101,011.68. Not Amazon. Office desktop support, not remote-hands, cabling-only, field service or electrical trade work. Pay floor: the range reaches $80,000, so it passes the 2026-12-18 rule; the likely start is scored in Block D. The posting requires "fingerprinting, criminal, credit, and DMV background checks".
 
 ## B) CV Match
 

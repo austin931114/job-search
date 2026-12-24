@@ -111,7 +111,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Is it the tool that the other large employers in the city use?"
     ],
     "a": [0],
-    "e": "New York City's Local Law 144 bars such a tool unless it had a bias audit within a year, information on the audit is public, and people were given notice. If one is missing, Monday is too early.",
+    "e": "New York City's Local Law 144 bars such a tool unless it had a bias audit within a year, information on the audit is public, and people got notice 10 business days ahead. If one is missing, Monday is too early.",
     "w": [
       "",
       "The city's rule binds the employer that uses the tool, whatever the contract says about risk.",
@@ -159,7 +159,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "AI answers in the interview, if you say so at the end of the call"
     ],
     "a": [0],
-    "e": "The rule covers interviews and tests, not practice: LinkedIn's page has a rule like this one, and it encourages mock interviews with AI. When you aren't sure about a round, ask the recruiter before it starts.",
+    "e": "The rule covers interviews and tests, not practice: LinkedIn's page (read in December 2026) has a rule like this one, and it encourages mock interviews with AI. When you aren't sure about a round, ask the recruiter before it starts.",
     "w": [
       "",
       "It is an AI tool inside a live interview, so the rule covers it.",
@@ -183,7 +183,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Ask it for three complete solutions, compare them, and hand in the one that runs best"
     ],
     "a": [2],
-    "e": "Canva expects candidates to use AI in such a round, and says that the best ones asked clarifying questions and gave AI well-defined pieces while they kept control of the whole. Say your plan out loud, and read each piece before you run it.",
+    "e": "Canva wrote in June 2025 that it expects candidates to use AI in such a round, and that the best ones asked clarifying questions and gave AI well-defined pieces while they kept control of the whole. Say your plan out loud, and read each piece before you run it.",
     "w": [
       "The tool guesses at the vague parts, and you no longer know why the code looks the way it does.",
       "They want to see how you work with the tool, and this hides it until the end.",
@@ -223,7 +223,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "topics": ["hiring"],
     "roles": ["data-ai"],
     "imp": { "data-ai": "more" },
-    "q": "An AI engineer posting names accuracy, hallucination risk (made-up answers), latency and cost. The interviewer asks about a system that you built. Which sentence fits the posting best?",
+    "q": "An AI engineer job posting from December 2026 names accuracy, hallucination risk (made-up answers), latency and cost. The interviewer asks about a system that you built. Which sentence fits the posting best?",
     "o": [
       "\"It has two agents, a vector database, a reranker and the newest model, all behind one API.\"",
       "\"Everybody at the demo liked it, and two other teams asked for a version of their own.\"",
@@ -231,7 +231,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "\"It could cut our support work by 80% once every team has moved over to the new version.\""
     ],
     "a": [2],
-    "e": "It answers the posting with results: fewer wrong answers on a test set, and the time and the cost of each one. Be ready to say how you built the test set and what you changed.",
+    "e": "It answers the posting with results: fewer wrong answers on a test set, and the time and the cost of each one. Be ready to say how you built the test set and what you changed. The source is the posting itself, so the link may stop working.",
     "w": [
       "A list of parts shows what you used, not how well it worked.",
       "People who liked a demo haven't shown that the answers were right.",
@@ -255,7 +255,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Ask them to put the numbers on the screen, and wait until they do"
     ],
     "a": [0],
-    "e": "Capital One warns that candidates who lose track of their numbers early can get stuck later, when they need them. Notes with units keep the numbers safe, and saying your plan first lets the interviewer follow you.",
+    "e": "Capital One's page (read in December 2026) warns that candidates who lose track of their numbers early can get stuck later, when they need them. Notes with units keep the numbers safe, and saying your plan first lets the interviewer follow you.",
     "w": [
       "",
       "You start to calculate before you know which numbers the question needs.",
@@ -279,7 +279,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Name your old job at each step, so that they keep your experience in mind"
     ],
     "a": [1],
-    "e": "Capital One's own tips say to leave your resume out of the case, because other interviews cover it. Your experience still shows, in the questions you ask and in the causes you check first.",
+    "e": "Capital One's own tips (read in December 2026) say to leave your resume out of the case, because other interviews cover it. Your experience still shows, in the questions you ask and in the causes you check first.",
     "w": [
       "The case tests how you work through a problem in front of them, and a story skips that.",
       "",
@@ -303,7 +303,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "\"About three of every hundred people gave an answer that was not true.\""
     ],
     "a": [2],
-    "e": "It says what the number means for the result, in words that anybody knows. Capital One gives the same advice for its cases: explain it as you would to somebody from a completely different field.",
+    "e": "It says what the number means for the result, in words that anybody knows. Capital One's tips for its cases (read in December 2026) say the same: explain it as you would to somebody from a completely different field.",
     "w": [
       "It may be right, but it explains one hard term with two others.",
       "The 3 is a distance in points on each side of 52%, not the chance of being wrong.",
@@ -327,7 +327,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "It is a normal step before an offer: tell your references to expect a call"
     ],
     "a": [3],
-    "e": "Fairfax County, for example, finishes its reference checks before it makes an offer, and does the background check after the offer. So keep your job, and get your references ready.",
+    "e": "Fairfax County, for example, finishes its reference checks before it makes an offer, and does the background check after the offer (page read in December 2026). So keep your job, and get your references ready.",
     "w": [
       "A reference check isn't an offer, so wait for the real one before you give notice.",
       "Nothing says so: the check is a normal step on the way to an offer.",
@@ -375,7 +375,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Pick one meaning, state it, and say what another one would change"
     ],
     "a": [3],
-    "e": "The reader can follow your choice, and can see at once what a different one would do to the answer. The hiring blog in the source asks for this: name your assumptions, and say how the answers to your questions would change your approach.",
+    "e": "The reader can follow your choice, and can see at once what a different one would do to the answer. Clipboard's hiring blog (February 2026) asks for this: name your assumptions, and say how the answers to your questions would change your approach.",
     "w": [
       "You miss the deadline over a question that one clear sentence can settle.",
       "It hands the decision back to them, and deciding was the task.",
@@ -399,7 +399,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Stop, say so, and open a few accounts that should not be on the list"
     ],
     "a": [3],
-    "e": "A count that far off means that the rule catches accounts that it shouldn't, such as ones that already have an owner. The dry run did its job, so show them how you find the mistake.",
+    "e": "A count that far off usually means that the rule catches accounts that it shouldn't, such as ones that already have an owner. The dry run did its job, so show them how you find the mistake.",
     "w": [
       "A rule can read well and still catch too much, and 1,400 instead of 15 is the warning.",
       "The first 15 of 1,400 aren't the 15 that you meant.",
@@ -468,7 +468,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Learn and Be Curious",
       "Deliver Results",
       "Customer Obsession",
-      "Invent and Simplify"
+      "Bias for Action"
     ],
     "a": [2],
     "e": "In Amazon's text, leaders start from the customer and work back from there, and rivals get some attention but customers come first. Here the customers' need decided what was built, not the rival's launch.",
@@ -476,7 +476,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "It is about improving yourself and exploring what is new, and here you followed what customers needed.",
       "It is about good work on time despite setbacks, and the story has no deadline and no setback.",
       "",
-      "A page may be simpler than a bot, but the story turns on who decided: the customers, not the rival."
+      "You read the tickets before you built anything, and the story turns on who decided, not on speed."
     ],
     "s": "https://www.aboutamazon.com/about-us/leadership-principles",
     "from": ["quiz-2026-12-24:arl-20"]
@@ -490,7 +490,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "A dashboard says that 99.9% of calls work. Two customers say that theirs keep failing. You read the raw logs, and find that the dashboard leaves out timeouts. Which principle does this show best?",
     "o": [
       "Dive Deep",
-      "Customer Obsession",
+      "Bias for Action",
       "Are Right, A Lot",
       "Deliver Results"
     ],
@@ -498,7 +498,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "e": "In Amazon's text, leaders who dive deep stay close to the details, check often, and doubt a number when it disagrees with what people tell them. That doubt, and the look at the raw logs, is the heart of this story.",
     "w": [
       "",
-      "Customers gave the hint, but the story is about testing a number against the raw data.",
+      "It is about deciding fast without a long study, and here you stopped to check the number.",
       "It is about judgment and hearing other views, and here the raw logs settled the matter.",
       "Nothing is fixed or delivered yet: you found out that the number was wrong."
     ],
@@ -513,7 +513,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "imp": { "support": "more" },
     "q": "An alert fires for a service that has had no team since a reorganization. Nobody asks you to help. You clear the full disk, tell the teams that use it, and get it a permanent owner. Which principle fits best?",
     "o": [
-      "Bias for Action",
+      "Earn Trust",
       "Invent and Simplify",
       "Dive Deep",
       "Ownership"
@@ -521,7 +521,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [3],
     "e": "In Amazon's text, owners act for the whole company, beyond their own team, and think long term. You took on a job that was nobody's, and the permanent owner is the long-term part.",
     "w": [
-      "You acted without waiting, but the point is whose job it was, not how fast you decided.",
+      "It is about speaking openly and admitting mistakes, and the story turns on whose job it was.",
       "Nothing was invented or made simpler: a service that nobody looked after got an owner.",
       "There was some digging, but the story turns on taking the job at all.",
       ""
@@ -591,7 +591,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Which of these steps you took yourself"
     ],
     "a": [3],
-    "e": "Amazon's interview guide asks for \"I\" statements, so that your own part is clear. The story already has a good number, four seconds to one.",
+    "e": "Amazon's interview guide (April 2025) asks for \"I\" statements, so that your own part is clear. The story already has a good number, four seconds to one.",
     "w": [
       "It is a detail for a follow-up, and it says little about you.",
       "The slow query already explains it, and you can add more if they ask.",
@@ -607,7 +607,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "topics": ["health"],
     "roles": ["analyst", "solutions", "support", "data-ai", "bi-ae"],
     "imp": { "analyst": "less", "solutions": "less", "support": "less", "data-ai": "less", "bi-ae": "less" },
-    "q": "HIPAA is the US health privacy law. Your company's software keeps patient names and visit dates for clinics. A colleague says: \"HIPAA isn't our problem, we aren't a hospital.\" What do you answer?",
+    "q": "HIPAA is the US health privacy law. Your company's software keeps patient names and visit dates for clinics that bill insurers electronically. A colleague says: \"HIPAA isn't our problem, we aren't a hospital.\" What do you answer?",
     "o": [
       "\"Right, it covers only hospitals, doctors and health insurers.\"",
       "\"It matters only if we also store a diagnosis or a lab result.\"",
@@ -615,7 +615,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "\"Right, as long as the clinics, and not we, type in all of the data.\""
     ],
     "a": [2],
-    "e": "HIPAA also covers business associates: companies that create, receive, keep or send patient data for a provider that it covers, such as a clinic that bills insurers electronically. They need a written agreement with the clinic before they get any data.",
+    "e": "HIPAA also covers business associates: companies that create, receive, keep or send patient data for a covered entity, such as a clinic that bills insurers electronically. They need a written agreement with the clinic before they get any data.",
     "w": [
       "It leaves out their vendors, which the law calls business associates.",
       "A patient's name next to a visit date already counts as protected health information.",
@@ -639,7 +639,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Every column except the patients' names"
     ],
     "a": [1],
-    "e": "Under HIPAA, the US health privacy law, you use only the patient data that the purpose needs, which is called the minimum necessary rule. A count per clinic and month needs no names, birth dates or diagnoses.",
+    "e": "The minimum necessary standard in HIPAA, the US health privacy law, asks for reasonable efforts to use only the patient data that the purpose needs. A count per clinic and month needs no names, birth dates or diagnoses.",
     "w": [
       "Hidden columns have still left the source table, and anybody with the file can bring them back.",
       "",
@@ -660,7 +660,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "\"No, because we took it down again within the hour.\"",
       "\"Yes, and every case like this has to be reported.\"",
       "\"No, because it was you who posted it, and not us.\"",
-      "\"Our privacy team decides that, and has the facts.\""
+      "\"That isn't my call. Our privacy team is on it.\""
     ],
     "a": [3],
     "e": "When patient data goes where it shouldn't, HIPAA presumes a breach unless a documented risk assessment shows a low probability that it was compromised. That is the privacy team's call, so say who decides, and don't guess.",
@@ -679,7 +679,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "topics": ["health"],
     "roles": ["analyst", "solutions", "support", "data-ai", "bi-ae"],
     "imp": { "analyst": "less", "solutions": "less", "support": "less", "data-ai": "less", "bi-ae": "less" },
-    "q": "You prepare data for a partner under Safe Harbor, HIPAA's list of identifiers to remove. A colleague wants to add a hash of each record number, to link results back. What do you say?",
+    "q": "You de-identify data for a partner with Safe Harbor, the HIPAA method that removes 18 kinds of identifiers. A colleague wants to add a hash of each record number, to link results back. What do you say?",
     "o": [
       "\"Use a random code, because a hash is made from the number.\"",
       "\"Good idea, because nobody can turn a hash back.\"",
@@ -687,7 +687,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "\"Drop the link, because Safe Harbor allows no code of any kind.\""
     ],
     "a": [0],
-    "e": "Safe Harbor allows a code for linking records back only if it isn't derived from information about the person. A hash of a record number is, so use a random code and keep the key private.",
+    "e": "Safe Harbor allows a code for linking records back only if it isn't derived from information about the person. A hash of a record number is, so use a random code, and keep the list that links codes to records private.",
     "w": [
       "",
       "The rule asks what the code is made from, and a hash is made from the record number.",
@@ -751,7 +751,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "topics": ["analytics"],
     "roles": ["analyst", "data-ai", "support"],
     "imp": { "analyst": "less", "data-ai": "less", "support": "less" },
-    "q": "Monday: 1,000,000 ad requests, 500,000 impressions, $2,000. Tuesday, after the lowest accepted price was cut: 1,000,000 requests, 800,000 impressions, $1,600. What happened to the fill rate and the eCPM?",
+    "q": "Monday: 1,000,000 ad requests, 500,000 impressions, $2,000. Tuesday, after the floor price (the lowest bid accepted) was cut: 1,000,000 requests, 800,000 impressions, $1,600. What happened to the fill rate and the eCPM?",
     "o": [
       "Fill rose from 50% to 80%, and eCPM fell from $4.00 to $2.00",
       "Fill rose from 50% to 80%, and eCPM fell from $2.00 to $1.60",
@@ -783,7 +783,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Whether active line items in the ad server match the bids"
     ],
     "a": [3],
-    "e": "A line item is the ad server's setting that says which ads may fill a slot and at what price. If none matches the labels on the bids, or its order isn't active, the ad server ignores every header bid.",
+    "e": "A line item is the ad server's setting that says which ads may fill a slot and at what price. If none matches the key-values (labels) on the bids, or its order isn't active, the ad server ignores every header bid.",
     "w": [
       "The bids came in time, so the time limit isn't the problem.",
       "That could leave some slots empty, but it doesn't explain why no bid ever wins.",
@@ -807,7 +807,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Install the partner's tags again on every page of the site"
     ],
     "a": [2],
-    "e": "The gap is 14%, and Google's help page calls up to 20% common when a third party hosts the ads, so it may be normal. Make the comparison fair first, then split the gap by day, browser and page.",
+    "e": "The gap is 14% of your count, and Google's help page calls up to 20% common when a third party hosts the ads, so it may be normal. Make the comparison fair first, then split the gap by day, browser and page.",
     "w": [
       "Two systems never match exactly, and you need the campaign live to find a real fault.",
       "The systems count at different moments, so the lower number isn't more right.",

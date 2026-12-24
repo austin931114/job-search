@@ -36,7 +36,7 @@
 
 **Work authorization (what the posting and form say):** The posting has no sponsorship sentence.
 
-**Gates passed (rules of 2026-12-18):** Hard Limit 1, Leesburg is on the OK list (no penalty). The limits in the private profile: checked. Hard Limit 3, not senior; the range top is $129,889.56, below the $150,000 signal. Hard Limit 4, not Amazon. Hard Limit 5, office analyst work. Travel: none stated. Pay floor: the range top is above $80,000, so the "tops out below $80,000" rule does not fire; the risk that a start lands under $80,000 is scored in Block D, with the long-term potential judgment the owner asked for. The posting requires a "pre-employment background check to include fingerprinting, credit, NCIC, DMV, and TB test".
+**Gates passed (rules of 2026-12-18):** Leesburg is on the OK list (no penalty). Not senior; the range top is $129,889.56, below the $150,000 signal. Not Amazon. Office analyst work. Travel: none stated. Pay floor: the range top is above $80,000, so the "tops out below $80,000" rule does not fire; the risk that a start lands under $80,000 is scored in Block D, with the long-term potential judgment the owner asked for. The posting requires a "pre-employment background check to include fingerprinting, credit, NCIC, DMV, and TB test".
 
 **Other condition of hire:** "Must have a good driving record and a valid driver's license in Virginia or regional state of residence." cv.md and the profile do not say whether you hold one: **OWNER CONFIRMS.**
 

@@ -34,7 +34,6 @@
 
 **Gates passed (dealbreakers, rules as of 2026-12-18):**
 - Location: hybrid, and Ashburn, Virginia is a listed location. Not a hit (OK list). The other listed sites (Basking Ridge NJ, Irving TX, Temple Terrace FL, Walnut Creek CA) would be hits, so the defined location must be Ashburn.
-- The limits in the private profile: checked.
 - Level and pay: title is "Program Manager" with no senior prefix; posted range "$78,000.00 - $150,000.00" tops out at $150,000, so the base is not mostly above $150,000. Not a hit.
 - Amazon or AWS: no. Remote-hands or trade work: no. Travel: "on occasion". Not hits.
 

@@ -23,7 +23,7 @@
 | Archetype detected | Data, Analytics and Automation (rank 2), in the infrastructure setting rank 2 prefers. The job owns the link between Procore (construction project management software) and Sage Intacct (cloud accounting software): data flow, reporting, workflow automation, user permissions, training and documentation. Secondary: Planning and Program (rank 3), because it sits next to project controls (job costing, budgets). "Procore Administrator" is not in `target_roles.primary`; the nearest listed titles are Integration Engineer, Implementation Consultant, Business Analyst and Project Controls Analyst. |
 | Domain | Data center construction. Greenhouse department: "Data Center Solutions: Design, Procure & Build". Align is an IT infrastructure and data center services firm. |
 | Function | System administrator and in-house expert for Procore and its Sage Intacct integration: configure the Tasks tool, permission templates and project templates; streamline AP, AR, job costing and budgeting workflows; build reports; train project managers and finance staff; write SOPs. |
-| Seniority | Mid. Title has no level word. JD: "4-6 years of hands-on experience managing Procore system administration". Pay $100,000 to $115,000. Not senior by title or pay, so Hard Limit 3 does not apply. |
+| Seniority | Mid. Title has no level word. JD: "4-6 years of hands-on experience managing Procore system administration". Pay $100,000 to $115,000. Not senior by title or pay. |
 | Remote | Hybrid. JD: "This hybrid role will work approximately 2 days per week in our Sterling, VA office." Sterling is on the OK list in `modes/_profile.md`: no location penalty. |
 | Team size | Not stated. Reporting line not stated. |
 | Culture screen | not evaluated in batch. No interview-process evidence was gathered. The JD says "some interviews may be recorded", with consent asked in advance. |
@@ -33,7 +33,6 @@
 
 **Gates passed:** no agency (Align's own board). Blacklist: no match. Dealbreakers, rechecked under the 2026-12-18 rules:
 - Location: Sterling, hybrid: OK.
-- The limits in the private profile: checked.
 - Senior or base mostly above $150,000: no (title has no level word; top of range $115,000).
 - Amazon or AWS: no.
 - Low-pay remote-hands, cabling, field service or trade work: no. This is an office systems role.

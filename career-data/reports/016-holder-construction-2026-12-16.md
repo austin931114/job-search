@@ -33,10 +33,9 @@
 
 **Work authorization (what the posting and form say):** The JD says "Holder Construction does not sponsor applicants for immigration status or benefits."
 
-**Gates passed:** no agency (Holder's own board). Blacklist: no match (only Amazon and AWS). Dealbreakers: no JD sentence breaks any of the 8 hard rules.
-- Hard Limit 5 (no hands-on technician, electrical, mechanical or cabling work), checked closely as asked: every duty is office work (collect, analyze, respond, communicate, comply, review billing). "Review, update, and ensure accuracy of MEP manifest billing" is billing review for mechanical, electrical and plumbing subcontractors, not trade work. No sentence asks for hands-on or field work. Not a hit. Two things to confirm on the first call: the seat is on an active construction site (expect site safety rules and protective gear), and the benefits list mentions "Night and swing shift differential pay for select roles", which is company boilerplate shared with the field and hourly postings; ask which shift this seat works.
-- Hard Limit 7 (travel): the JD says nothing about travel. Holder is a national contractor that staffs people project by project, and Glassdoor interviewees were asked whether they would move or travel. The application form asks "Are you willing to relocate?". Ask where people go when the Manassas project ends.
-- The limits in the private profile: checked.
+**Gates passed:** no agency (Holder's own board). Blacklist: no match (only Amazon and AWS). Dealbreakers: no JD sentence breaks any of the hard rules.
+- No hands-on technician, electrical, mechanical or cabling work, checked closely as asked: every duty is office work (collect, analyze, respond, communicate, comply, review billing). "Review, update, and ensure accuracy of MEP manifest billing" is billing review for mechanical, electrical and plumbing subcontractors, not trade work. No sentence asks for hands-on or field work. Not a hit. Two things to confirm on the first call: the seat is on an active construction site (expect site safety rules and protective gear), and the benefits list mentions "Night and swing shift differential pay for select roles", which is company boilerplate shared with the field and hourly postings; ask which shift this seat works.
+- Travel: the JD says nothing about travel. Holder is a national contractor that staffs people project by project, and Glassdoor interviewees were asked whether they would move or travel. The application form asks "Are you willing to relocate?". Ask where people go when the Manassas project ends.
 
 **GitHub evidence freshness:** disabled in `config/profile.yml`, so not evaluated.
 

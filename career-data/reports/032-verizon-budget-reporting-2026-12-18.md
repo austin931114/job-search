@@ -37,11 +37,10 @@
 
 **Gates passed (today's hard limits, 2026-12-18):**
 1. Location: Ashburn, VA is a listed location and on your OK list. Not a hit; flag "confirm Ashburn".
-2. The limits in the private profile: checked.
-3. Level: no senior title; base range $78,000 to $150,000 is not mostly above $150,000.
-4. Amazon or AWS: Verizon is the employer (AWS is only a customer of the program).
-5. Remote-hands or trade work: no.
-6. Travel: "Willingness to travel on occasion." Under about 30%.
+2. Level: no senior title; base range $78,000 to $150,000 is not mostly above $150,000.
+3. Amazon or AWS: Verizon is the employer (AWS is only a customer of the program).
+4. Remote-hands or trade work: no.
+5. Travel: "Willingness to travel on occasion." Under about 30%.
 
 **Flags (2026-12-18 rules):** missing years (formal program management, vendor management and budget oversight as a job function); bottom of the range ($78,000) is below your $80,000 floor, though the range reaches well above it.
 
