@@ -30,12 +30,14 @@
 .tools { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.5rem; }
 .tools .btn { min-height: 46px; margin-top: 0.9rem; font-variant-numeric: tabular-nums; }
 .tools .linkish { margin: 0.35rem 0 -0.6rem; font-size: 0.95rem; }
-/* Output and code keep their lines and scroll in their own box. A long command wraps between its words. */
+/* A line of an output that is too long wraps, with its second part a little further in. The drawing of a design keeps its lines
+   and scrolls in its own box. A long command wraps between its words. */
 .ex { margin: 1.1rem 0 0; }
 .ex h3 { margin: 0 0 0.4rem; font-size: 0.92rem; font-weight: 600; letter-spacing: 0; color: var(--muted); }
 .answer .ex { margin: 0 0 1.1rem; }
 .q pre { margin: 0; padding: 0.75rem 0.9rem; border-radius: var(--radius-sm); white-space: pre; overflow-x: auto; font-size: 0.8125rem; line-height: 1.5; }
 .q pre code { padding: 0; background: none; font-size: 1em; overflow-wrap: normal; }
+.ln { display: block; white-space: pre-wrap; overflow-wrap: anywhere; padding-left: 2ch; text-indent: -2ch; }
 .brief { margin: 0.9rem 0 0; }
 .brief pre { white-space: pre-wrap; font: inherit; line-height: 1.5; }
 .brief pre code { font: inherit; overflow-wrap: anywhere; }
@@ -127,7 +129,13 @@ details.fold > summary { margin: 0; padding: 0; text-indent: 0; }
 
   // ------------------------------------------------------------ one task as HTML. y: { ref, open, from, r, secs, run, took, draft }
   // open: how many steps are shown. from: the first one of the last tap.
-  function example(t) { return t.example ? '<div class="ex' + (brief(t) ? ' brief' : '') + '">' + t.example + '</div>' : ''; }
+  // Each line of an output is an element of its own, so that it can wrap. The drawing of a design stays in one piece.
+  function lines(html) {
+    return html.replace(/(<pre[^>]*>(?:<code[^>]*>)?)([\s\S]*?)((?:<\/code>)?<\/pre>)/g, function (all, a, text, z) {
+      return a + '<span class="ln">' + text.split('\n').join('\n</span><span class="ln">') + '</span>' + z;
+    });
+  }
+  function example(t) { return t.example ? '<div class="ex' + (brief(t) ? ' brief' : '') + '">' + (t.kind === 'design' ? t.example : lines(t.example)) + '</div>' : ''; }
   // many: this task is one of several, so the top line has the count and not the kind.
   function problem(t, y, many) {
     var title = t.title.replace(/^(Live round|Simulation) \d+: /, ''), ex = early(t) ? example(t) : '';
@@ -141,7 +149,7 @@ details.fold > summary { margin: 0; padding: 0; text-indent: 0; }
     var name = s['do'], own;
     if (!s.tells && !s.cmd && !s.code) return name;
     if (run && !s.code) return '<b>' + name + (/[.,:;?!"')]$/.test(plain(name)) ? '' : '.') + '</b> ' + s.tells;
-    own = '<b>' + name + '</b>' + (s.cmd ? '<p class="cmd">' + s.cmd + '</p>' : '') + s.code;
+    own = '<b>' + name + '</b>' + (s.cmd ? '<p class="cmd">' + s.cmd + '</p>' : '') + lines(s.code || '');
     return s.tells ? '<div' + (s.code ? '' : ' class="pair"') + '><div>' + own + '</div><p>' + s.tells + '</p></div>' : own;
   }
   function mark(name, html, cls) { return html ? '<p' + (cls ? ' class="' + cls + '"' : '') + '><b>' + name + ':</b> ' + html + '</p>' : ''; }
