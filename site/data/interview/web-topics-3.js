@@ -20,13 +20,13 @@
       q: "Search on the site works when you call the server directly. Through CloudFront, every search returns the same results. Why?",
       a: "That sounds like the CDN is treating every search as the same page. A cache decides what's \"the same\" by its cache key, and that's often just the address without the query string. So the first search gets stored, and the next person gets that copy, whatever they typed. By default CloudFront also doesn't pass query strings on to the server. I'd test two searches through CloudFront and look at the headers to see if the second is a hit from cache. Then I'd make the same two calls to the server directly. The fix is to add the query string to the cache key for that path. CloudFront then sends it on to the server as well. I'd use a separate rule, so images and scripts stay cached. Just turning the cache off isn't enough, because the query string still wouldn't reach the server.",
       basis: "know",
-      short: "CloudFront keeps copies of content at edge locations near users. An origin is where it fetches the real content, such as an S3 bucket or a load balancer. A behavior matches a path pattern and says which origin serves it, which methods it allows, and what goes into the cache key. By default query strings, cookies and most headers don't reach the origin, so an app can break when it needs them.",
+      short: "The cache probably treats every search as the same page. If the query string isn't in the cache key, the first result is stored and everyone gets that copy. By default the server doesn't receive it either. I'd run two searches through CloudFront, read `x-cache`, and compare with the server directly. The fix is to add the query string to the cache key for that path, which also sends it to the server.",
       points: [
-        "An origin is the source of content. A behavior routes paths to it.",
-        "Behaviors are tried in order, so a broad pattern can catch API paths.",
-        "Query strings, cookies and most headers are dropped unless passed on.",
         "The cache key decides which requests share one stored copy.",
-        "Compare the origin called directly with the same call through CloudFront."
+        "Without the query string in the key, every search looks the same.",
+        "By default CloudFront doesn't send query strings to the origin.",
+        "Compare two searches through CloudFront and on the server directly.",
+        "Add the query string to the cache key for that path only."
       ],
       next: [
         { q: "A request misses the cache. What does CloudFront do?",
@@ -46,7 +46,7 @@
     { id: "cf-cache", group: "hosting", imp: "more", title: "CloudFront caching and invalidation",
       terms: ["cloudfront", "cloudfront-invalidation", "cache-control", "private-window", "curl"],
       what: "CloudFront keeps a file until its time runs out, which is 24 hours by default if nothing else says so. An invalidation removes files early, but only from CloudFront and not from browsers. [[f_expire f_inv]] **Best habit:** put a version in the file name, like `app.4f2c.js`. AWS recommends this over invalidation when files change often. For files without a version, such as HTML, give browsers a short time with `max-age` and CloudFront a longer one with `s-maxage`. [[f_update f_expire]]",
-      why: "\"I released a fix and users still see the old page\" is one of the most common CDN cases. Knowing which cache still holds the copy, CloudFront or the browser, decides the fix.",
+      why: "\"I released a fix and users still see the old page\" is a common CDN case. Knowing which cache still holds the copy, CloudFront or the browser, decides the fix.",
       breaks: [
         "You upload a new file under the same name. CloudFront keeps serving the old one. [[f_update]]",
         "You invalidate, and one user still sees the old page. Their own browser has it. [[f_inv]]",
@@ -60,20 +60,20 @@
       q: "You ran an invalidation and one customer still sees the old page. What now?",
       a: "The invalidation only cleared CloudFront. That customer's browser can have its own copy, and I can't reach that from the server. First I'd check my own view, with curl, to see that CloudFront really serves the new page. Then I'd ask the customer to try a private window. If that shows the new page, it's their browser's cache, and a hard reload fixes it for them. Then I'd fix the reason, so it doesn't happen on each release. I'd look at the `Cache-Control` header on the HTML page. If it says to keep the page for a day, some users will see old pages for a day. HTML should be checked each time, and script files should have a version in their name.",
       basis: "know",
-      short: "CloudFront keeps a file until its time to live runs out, 24 hours by default if nothing else says so. An invalidation clears CloudFront early, but never the user's browser. For files that change often, AWS recommends versioned file names, like `app.4f2c.js`, over invalidations. For HTML, I'd give browsers a short `max-age` and CloudFront a longer `s-maxage`. Then I'd check `x-cache` and `age` with curl.",
+      short: "The invalidation cleared CloudFront, but not the customer's browser, which can keep its own copy. First I'd check with curl that CloudFront serves the new page, reading `x-cache` and `age`. Then I'd ask the customer to try a private window. If that shows the new page, a hard reload fixes it. To stop it coming back, HTML gets a short `max-age`, and files that change often get a version in their name.",
       points: [
-        "The default time to live is 24 hours without other settings.",
-        "Invalidation clears CloudFront only, not browsers.",
-        "Versioned file names beat invalidation for files that change often.",
-        "`max-age` is for browsers, `s-maxage` for CloudFront.",
-        "The `x-cache` and `age` headers show whether a copy is old."
+        "An invalidation clears CloudFront, not the user's browser.",
+        "Check with curl that CloudFront serves the new page.",
+        "A private window shows whether the browser's cache is the cause.",
+        "Give HTML a short `max-age`, so browsers check again soon.",
+        "Put a version in the names of files that change often."
       ],
       deep: [
         "**CloudFront works out a lifetime when it stores a file.** The file's `Cache-Control` header sets it, kept between the minimum and maximum TTL of the behavior. With no header, the default TTL applies. [[f_expire]]",
         "**`s-maxage` is for CloudFront.** If a file sends both `max-age` and `s-maxage`, CloudFront uses `s-maxage` and browsers use `max-age`. [[f_expire]]",
         "**After the lifetime ends, CloudFront checks with the origin.** The origin answers `304 Not Modified` if the copy is still current, or `200` with the new file. [[f_expire]]",
         "**Changing settings doesn't touch stored files.** Files already in the cache keep the lifetime they were stored with. Only an invalidation removes them early. [[f_expire f_inv]]",
-        "**A new file name skips all of this.** The HTML points to `app.5b1d.js`, which no cache has seen yet, so every user gets the new file at once. [[f_update]]"
+        "**A new file name skips all of this.** The HTML points to `app.5b1d.js`, which no cache has seen yet, so everyone who loads the new HTML gets the new file. [[f_update]]"
       ],
       next: [
         { q: "What decides whether two requests get the same copy?",
@@ -101,7 +101,7 @@
       q: "A site on CloudFront and S3 returns 403 for every page. How do you fix it?",
       a: "Every page failing points to access, and not to one missing file. I'd check how CloudFront reads the bucket. With Origin Access Control, the bucket stays private and its policy allows CloudFront for this one distribution. So I'd open the policy and compare the distribution ID. A copied policy with an old ID is an easy mistake. Next I'd check that the origin is the normal bucket address and not the website address, since OAC doesn't work with that. If the files are encrypted with a customer key, the key policy also has to allow CloudFront. If only one page failed, I'd look for the file itself. S3 says 403 for a missing file when the caller can't list the bucket.",
       basis: "know",
-      short: "Origin Access Control lets CloudFront sign its requests to a private S3 bucket, so nobody can go around CloudFront. The bucket policy must allow the service `cloudfront.amazonaws.com`, with a condition that names this distribution. If the files use a customer KMS key, the key policy must allow CloudFront too. OAC doesn't work with the bucket's website address. When every file returns 403, I check the policy and the distribution ID first.",
+      short: "Every page failing points to access, not to one missing file. With Origin Access Control the bucket stays private, so its policy must allow `cloudfront.amazonaws.com` for this exact distribution. I'd compare the distribution ID first. Then I'd check that the origin is the normal bucket address, because OAC doesn't work with the website address. If the files use a customer KMS key, the key policy must allow CloudFront too.",
       points: [
         "The bucket stays private, and only CloudFront can read it.",
         "The bucket policy allows CloudFront for this one distribution.",
@@ -136,7 +136,7 @@
         "**Turning off the firewall to fix it.** Set the one rule that matches to Count, find out why it matches, then tune it. [[w_actions]]",
         "**Assuming every 403 is S3.** If only POST fails, the behavior's allowed methods are the cause, not the bucket. [[f_403m]]",
         "**Adding permissions for a file that isn't there.** S3 says 403 for a missing file when the caller may not list the bucket. [[s_get]]",
-        "**Expecting the fix to show at once.** If the origin sent its 403 with a `Cache-Control` max-age, CloudFront keeps the error cached for at least 10 seconds. [[f_status]]"
+        "**Expecting the fix to show at once.** CloudFront caches a 403 from the origin only if it came with a `Cache-Control` `max-age` or `s-maxage`. Then it keeps the 403 for that long, or for the error caching minimum (10 seconds by default) if that's longer. An invalidation clears it early. [[f_status f_errcache]]"
       ],
       checks: [
         "Call the origin directly. If it also says 403, CloudFront is only passing it on.",
@@ -145,26 +145,26 @@
       q: "CloudFront returns 403 for some users only. What do you compare?",
       a: "I'd take one user who works and one who doesn't, and compare four things: where they are, how they connect, what they ask for and how they're signed in. If the failing users are all in one country, I'd check for a country restriction. If they share an office network, the web firewall may be blocking that address or a rule may match something they send. If it's only private files, a signed URL may have expired. If it's one path, the file may be missing. If WAF logging is on, that's quick to check, because the log names the rule or rule group that blocked a request. If a rule is too strict, I'd switch it to count for a while, which only records matches, and then tune it.",
       basis: "know",
-      short: "A 403 means someone refused, and through CloudFront that can be S3, CloudFront itself, AWS WAF or my own server. All files failing points to the bucket policy. One path points to a missing file. Only POST points to the allowed methods. Only some users points to WAF, a country restriction or an old signed URL. If the origin also says 403 directly, CloudFront is only passing it on.",
+      short: "I'd compare a user who works with one who doesn't: where they are, how they connect, what they ask for and how they're signed in. One country points to a country restriction. One office points to AWS WAF, the web firewall, and its log names the rule. Only private files points to an expired signed URL. One path points to a missing file. Each cause has a different fix.",
       points: [
-        "Find who refused: S3, CloudFront, WAF or the origin.",
-        "Compare one working request with one failing request.",
-        "Call the origin directly to see if it says 403 too.",
-        "The WAF log names the rule that blocked a request.",
-        "A missing S3 file can show up as 403, not 404."
+        "Compare one user who works with one who doesn't.",
+        "One country: check the country restriction.",
+        "One office or one kind of request: check the WAF log.",
+        "Only private files: check the signed URL or cookie.",
+        "Only one path: the S3 file may be missing."
       ],
       next: [
         { q: "Your own domain gets 403, but the `cloudfront.net` address works. Why?",
           a: "The domain isn't listed as an alternate domain name on the distribution. Add it, with a certificate that covers it. [[f_403 f_cert]]" },
         { q: "How do you tell a WAF block from an S3 refusal?",
-          a: "A WAF block hits only some requests, and the WAF log's `terminatingRuleId` names the rule. A bucket policy problem hits every file. [[w_logs f_oac]]" },
+          a: "A WAF block hits only some requests, and the WAF log's `terminatingRuleId` names the rule or rule group. A bucket policy problem hits every file. [[w_logs f_oac]]" },
         { q: "Only users in one country get 403. What do you check first?",
           a: "The distribution's country restriction. Then the web firewall's rules. [[f_403]]" }
       ] },
     { id: "cf-5xx", group: "hosting", imp: "more", title: "CloudFront 502, 503 and 504",
       terms: ["cloudfront-origin", "http-502", "tls", "certificate-chain", "subject-alternative-name", "openssl-s-client"],
       what: "These mean CloudFront reached for your origin and something went wrong there. 502 is a broken connection or a bad reply, 503 is usually an overloaded origin, and 504 is no reply in time. [[f_502 f_503 f_504]]",
-      why: "CloudFront 5xx errors look as if CloudFront is broken, but almost always the origin or the path to it is. Sorting them by code, then checking TLS, firewalls and timeouts, solves most of these cases.",
+      why: "CloudFront 5xx errors look as if CloudFront is broken, but usually the origin or the path to it is. Sorting them by code, then checking TLS, firewalls and timeouts, solves most of these cases.",
       table: { head: ["Code", "Usual cause", "Check"],
         rows: [
           ["502", "The origin's certificate is expired, names another domain or lacks its middle certificate", "The openssl line below"],
@@ -186,13 +186,13 @@
       q: "CloudFront returns 502, but the server works when you open it directly. What do you check?",
       a: "I'd look at TLS first. A 502 from CloudFront often means that it couldn't make a secure connection to the server. \"Works when I open it directly\" can be misleading. Maybe I opened it over plain HTTP, or by another name, or my browser already knew a certificate that was missing. So I'd run openssl against the server with the exact name CloudFront uses. I'd check three things: is the certificate in date, does the name match, and is the full chain there? Then I'd check the ports and that the server accepts the TLS versions CloudFront is set to use. If the certificate is fine, I'd see if the server closes connections early or sends broken replies under load. The user talks to CloudFront, and CloudFront talks to the server. Those are two separate TLS connections, and they can fail separately.",
       basis: "know",
-      short: "These mean CloudFront couldn't get a good reply from the origin. A 502 is usually TLS: the origin's certificate is expired, names another domain or lacks its middle certificate. A 503 means the origin is out of capacity. A 504 means no reply in time: a security group blocks CloudFront, or the origin is slower than the 30-second default. I'd run openssl with the exact name CloudFront uses, then compare the origin's log with CloudFront's.",
+      short: "A 502 often means that CloudFront couldn't make a TLS connection to the server. Opening it directly can mislead, because I may have used plain HTTP or another name. So I'd run openssl with the exact name CloudFront uses and check three things: the dates, the name and the full chain. If the certificate is fine, I'd check the ports and TLS versions, and whether the server closes connections early or sends broken replies.",
       points: [
-        "502: TLS to the origin failed, or the reply was broken.",
-        "503: the origin is overloaded, or an edge function failed.",
-        "504: a firewall blocks CloudFront, or the origin is too slow.",
-        "Test the certificate with openssl and the name CloudFront sends.",
-        "If the origin never logged the request, check the firewall or TLS."
+        "A 502 often means TLS between CloudFront and the server failed.",
+        "Test with openssl and the exact name CloudFront uses.",
+        "Check the certificate's dates, its name and the full chain.",
+        "Check the ports and the TLS versions the server accepts.",
+        "User to CloudFront and CloudFront to server are separate connections."
       ],
       next: [
         { q: "How do you let only CloudFront reach the origin's security group?",
@@ -218,13 +218,13 @@
       q: "How would you host a React site on AWS, and what would you watch out for?",
       a: "I'd ask first if it needs a server. A plain React app is just files, so S3 with CloudFront in front works well. A Next.js app that builds pages on a server needs something that runs code, like Amplify. For the simple case, I'd keep the bucket private and let only CloudFront read it. CloudFront gives me HTTPS, my own domain and speed. I'd watch three things. Refreshing a page like `/settings` fails unless I send unknown paths to `index.html`. The HTML must not be cached for long, or users see old releases. And script files need a version in their name.",
       basis: "know",
-      short: "S3 can serve a folder of HTML, scripts and images as a website with no server. The website address uses HTTP only, needs public files, and returns an index page for folder paths. For HTTPS, my own domain and a private bucket, I'd put CloudFront in front of the normal bucket address. The common problems are 403 from Block Public Access, 404 from wrong capitals in a file name, and a wrong `Content-Type`.",
+      short: "A plain React app is only files, so I'd use a private S3 bucket with CloudFront in front, which gives HTTPS, my own domain and speed. I'd watch three things. Refreshing a page like `/settings` fails unless unknown paths go to `index.html`. The HTML must not be cached for long, or users see old releases. And script files need a version in their name. If a server builds the pages, I'd use something like Amplify.",
       points: [
-        "The website address is HTTP only and needs public files.",
-        "CloudFront in front gives HTTPS, a domain and a private bucket.",
-        "File names are case sensitive: `Index.html` isn't `index.html`.",
-        "A wrong `Content-Type` makes the browser download the page.",
-        "Single-page apps need unknown paths sent to `index.html`."
+        "A plain React app is files: S3 plus CloudFront, no server.",
+        "Keep the bucket private and let only CloudFront read it.",
+        "Send unknown paths to `index.html`, or a refresh fails.",
+        "Cache HTML only briefly, and put versions in script names.",
+        "If a server builds the pages, use something like Amplify."
       ],
       next: [
         { q: "Behind CloudFront, the website address or the normal bucket address?",
@@ -257,13 +257,13 @@
       q: "Small uploads work and large ones fail. How do you find the cause?",
       a: "The size is the difference, so I'd look for the first limit on the path. I'd also find the exact size where it starts to fail, because that number often names the limit. Around 1 MB is a common web server default. 6 MB is Lambda, 10 MB is API Gateway. If there's no fixed size and it fails after about the same time, it's a timeout on a slow connection. Then I'd read the status code. A 413 means too large. A 504 means too slow. The lasting fix is to stop sending files through the API. The app asks the API for a presigned URL and uploads straight to S3, in parts if the file is big. Then a dropped connection only costs one part.",
       basis: "know",
-      short: "I'd have the app ask our API for a presigned URL, a link that allows one upload for a limited time without AWS keys. The app then sends the file straight to S3, so it skips API Gateway's 10 MB and Lambda's 6 MB limits. For big files I'd use multipart upload, so a dropped connection only resends one part. The bucket needs a CORS rule, and a lifecycle rule should delete unfinished uploads.",
+      short: "Size is the difference, so I'd find the exact size where it starts to fail, because that number often names the limit: 6 MB is Lambda, 10 MB is API Gateway. If it fails after about the same time instead, it's a timeout. A 413 means too large, a 504 too slow. The lasting fix is a presigned URL, a link that lets the app upload straight to S3, in parts for big files.",
       points: [
-        "A presigned URL lets the client upload without AWS keys.",
-        "Large files skip the API Gateway and Lambda size limits.",
-        "Multipart upload resends only the part that failed.",
-        "The bucket needs a CORS rule that allows PUT from the site.",
-        "A lifecycle rule removes the parts of unfinished uploads."
+        "Find the exact size where it starts to fail.",
+        "6 MB points to Lambda, 10 MB to API Gateway.",
+        "The same time, not the same size, points to a timeout.",
+        "413 means too large. 504 means too slow.",
+        "Upload straight to S3 with a presigned URL, in parts if big."
       ],
       deep: [
         "**The app asks your API for a link.** The backend, running as a role that may write to the bucket, signs a URL for one method, one bucket and one file name, with an expiry time. [[s_presign]]",
@@ -304,9 +304,9 @@
       points: [
         "Read the build log from the first error.",
         "Compare Node.js version, lock file, variables and file name capitals.",
-        "`baseDirectory` must name the folder with the finished site.",
-        "Single-page apps need a rewrite to `index.html`.",
-        "Signed-in pages need `Cache-Control: private` on the newest Amplify."
+        "Run a clean install on the laptop, the way the build does.",
+        "If the build passes but the site breaks, check `baseDirectory`.",
+        "Pin the Node.js version and list every variable the build needs."
       ],
       next: [
         { q: "A new commit doesn't start a build. What do you check?",
@@ -366,12 +366,12 @@
         "Put the last good version back first if users are affected.",
         "Read Events, then `eb-engine.log`, then `web.stdout.log`.",
         "A 502 often means the app isn't on the port nginx expects.",
-        "Rolling releases mix old and new versions for a while.",
-        "Immutable and blue/green releases make going back easy."
+        "A missing setting can stop the app from starting.",
+        "Test the fix in a second environment, then swap."
       ],
       next: [
         { q: "How do you change the port that the proxy forwards to?",
-          a: "Set the `PORT` environment property, and have the app read the `PORT` variable. By default nginx forwards port 80 to port 5000. [[e_proxy]]" },
+          a: "Set the `PORT` environment property, and have the app read the `PORT` variable. By default nginx forwards port 80 to port 5000, or 8000 on the Python platform. [[e_proxy e_py]]" },
         { q: "Immutable or traffic splitting: what's the difference?",
           a: "Both start a full new set of servers next to the old ones. Traffic splitting also sends only a share of users to the new version for a test period, and moves them back if health checks fail. [[e_deploy]]" },
         { q: "A rolling release failed halfway. What runs now?",
@@ -380,13 +380,13 @@
       deep: [
         "**You upload your code,** and it becomes an application version. Earlier versions are kept, so you can deploy one again. [[e_deploy]]",
         "**An environment runs it:** EC2 servers in an Auto Scaling group, usually behind a load balancer. [[e_deploy]]",
-        "**On each server, nginx is the reverse proxy.** It takes requests on port 80 and forwards them to your app on port 5000, unless you set `PORT`. [[e_proxy]]",
+        "**On each server, nginx is the reverse proxy.** It takes requests on port 80 and forwards them to your app on port 5000 (8000 on the Python platform), unless you set `PORT`. [[e_proxy e_py]]",
         "**A health agent watches each server** and the requests it serves. The environment turns yellow or red when failures pile up, and grey when there's no data. [[e_health]]",
         "**The deployment policy decides how new code arrives:** on all servers at once, in batches, on a fresh set of servers, or to a share of the traffic first. [[e_deploy]]"
       ] },
     { id: "domains", group: "hosting", imp: "less", title: "Custom domains and certificates",
       what: "To use your own name, a DNS record must point to CloudFront or API Gateway, and a certificate must cover that name. AWS Certificate Manager (ACM) gives out free certificates and checks that you own the domain. [[m_dns f_cert]]",
-      why: "\"It works on the AWS address but not on our domain\" is a daily case for CDNs and APIs. It's nearly always DNS, the certificate or the domain setting, and the error message tells you which.",
+      why: "\"It works on the AWS address but not on our domain\" is a common case for CDNs and APIs. It's usually DNS, the certificate or the domain setting, and the error message tells you which.",
       breaks: [
         "The certificate is in the wrong Region. CloudFront needs it in US East (N. Virginia), `us-east-1`. [[f_cert]]",
         "The certificate stays on \"Pending validation\". The DNS record is missing, or the DNS provider added the domain name twice. [[m_dns]]",
@@ -440,13 +440,13 @@
       q: "Some customers get a 403 when they submit a long form. Short forms work. What's your guess?",
       a: "Long fails and short works, so it's about size, or about something in the text. A 403 makes me think of a web firewall, because an app would more likely say 400 or 413. I'd look in the WAF log for that request, because it names the rule that blocked it. If logging is off, the console shows sampled requests from the last 3 hours. AWS's common rule set has a rule for bodies over 8 KB, and that fits a long form well. I wouldn't turn the firewall off. I'd set that one rule to count, so it only records, and then allow larger bodies for that one path. After that I'd watch the log to make sure nothing bad gets through. I'd explain it to the customer in one line: the security filter thought the long form was suspicious, and we've adjusted that one rule.",
       basis: "know",
-      short: "AWS WAF is a web firewall that checks requests against rules before they reach the app, and a block returns 403 by default. When good users are blocked, I'd find the exact rule. In the WAF log, `terminatingRuleId` and `ruleGroupList` name it. Without logging, sampled requests cover the last 3 hours. Then I'd set only that rule to Count, see what it matches, and narrow it, for example for one path.",
+      short: "Long fails and short works, so I'd guess the web firewall, AWS WAF, and its rule for large bodies. AWS's common rule set refuses bodies over 8 KB, and a block returns 403. I'd confirm it in the WAF log, or in sampled requests from the last 3 hours if logging is off. I'd set only that rule to Count, allow larger bodies for that one path, and watch the log.",
       points: [
-        "A WAF block returns 403 by default.",
-        "The WAF log names the rule that ended the check.",
-        "Sampled requests cover the last 3 hours when logging is off.",
-        "Set one rule to Count instead of turning WAF off.",
-        "A rate rule can block a whole office that shares one address."
+        "Long fails and short works: size, or something in the text.",
+        "AWS's common rule set refuses bodies over 8 KB.",
+        "The WAF log or sampled requests show which rule matched.",
+        "Set that one rule to Count. Don't turn WAF off.",
+        "Allow larger bodies only on that path, then watch."
       ],
       next: [
         { q: "What's the difference between Block and Count?",
@@ -482,9 +482,9 @@
       short: "AppSync is AWS's managed GraphQL service: the app sends one query, and resolvers fetch each field from a data source such as DynamoDB or Lambda. A call can partly fail, so I'd read the `errors` list in the reply body, which names the field. \"Unauthorized\" on one field points to field-level sign-in rules. An empty field with no error may have no resolver. Field-level logs in CloudWatch show the one request.",
       points: [
         "One call can partly fail, so read `errors`, not the status.",
-        "A resolver fetches one field from one data source.",
-        "Sign-in rules can differ per type or per field.",
-        "Subscribers get only the fields that the mutation asked for.",
+        "The `errors` list names the field that failed.",
+        "\"Unauthorized\" on one field points to that field's sign-in rules.",
+        "An empty field with no error may have no resolver.",
         "Field-level logs follow one request through its resolvers."
       ],
       next: [
@@ -497,7 +497,7 @@
       ],
       deep: [
         "**The client sends one query** to the API's GraphQL address over HTTPS, with its token or key. [[y_auth]]",
-        "**AppSync checks the sign-in,** then parses the query and checks it against the schema. [[y_auth y_res]]",
+        "**AppSync checks the request:** that the sign-in is allowed, and that the query fits the schema. [[y_auth y_mon]]",
         "**Each field with a resolver runs it.** The request handler builds the call to the data source, and the response handler shapes the result. [[y_res]]",
         "**The reply has `data` and `errors`.** A field that failed comes back empty in `data` and is named in `errors`. [[y_trouble]]",
         "**Live updates use WebSockets.** A mutation triggers the subscriptions linked to it, and subscribers get the fields that the mutation selected. [[y_real]]"
@@ -515,19 +515,19 @@
       q: "A user saves their profile, the page reloads, and the old name shows. It's right a second later. Why?",
       a: "That fits a read that came too soon. By default, DynamoDB reads are eventually consistent. The write is safe, but a read just after it can still return the old value. First I'd rule out the simple things: a cached page, or the browser showing old data. Then I'd check how the code reads. If it reads from the table, it can ask for a strongly consistent read. If it reads from a global secondary index, it can't, so I'd read from the table or show the user the value they just saved. I'd say to the customer that nothing was lost. It's a timing effect, and there's a setting for it. In a SQL database, once a write is saved, the next read from the same database sees it. DynamoDB makes a different trade, so I'd check this early with anyone who comes from SQL.",
       basis: "know",
-      short: "DynamoDB finds items by key: a partition key, and sometimes a sort key. The partition key decides where an item is stored, so it also spreads the load. Reading by key with GetItem or Query is fast. Anything else needs a full scan, or an index. Reads are eventually consistent by default, so a read right after a write can return the old value, unless I ask for a strongly consistent read.",
+      short: "That fits a read that came too soon. DynamoDB reads are eventually consistent by default, so a read just after a write can still return the old value. Nothing was lost. First I'd rule out a cached page. Then, if the app reads the table, it can ask for a strongly consistent read. A global secondary index can't do that, so I'd read the table or show the value the user just saved.",
       points: [
-        "The partition key decides where items live and how load spreads.",
-        "Query reads one partition key. Scan reads the whole table.",
-        "Reads are eventually consistent unless you ask for strong ones.",
-        "A global secondary index can't do strongly consistent reads.",
-        "A batch write can return `UnprocessedItems` that must be sent again."
+        "DynamoDB reads are eventually consistent by default.",
+        "The write is safe. Only the read came too soon.",
+        "Rule out a cached page first.",
+        "Ask for a strongly consistent read from the table.",
+        "A global secondary index can't do strongly consistent reads."
       ],
       deep: [
         "**Each item has a primary key:** a partition key alone, or a partition key and a sort key together. [[d_key]]",
         "**The partition key picks the partition,** a slice of the table with its own limits of 3,000 read units and 1,000 write units a second. [[d_key]]",
         "**A sort key keeps related items together** in order, so one Query can read a range, such as one customer's orders by date. [[ddb_nosql]]",
-        "**A Scan reads every item** and filters afterwards, so it gets slower and costs more as the table grows. [[ddb_nosql]]",
+        "**A Scan reads every item** and filters afterwards, so it gets slower and costs more as the table grows.",
         "**An index is a second copy** sorted by another key. A global one is updated in the background, so it can be a moment behind the table. [[d_read]]"
       ],
       next: [
@@ -538,7 +538,7 @@
     { id: "ddb-throttle", group: "data", imp: "more", title: "DynamoDB throttling and hot keys",
       terms: ["ddb-partition", "partition-key", "hot-partition", "throttling", "wcu", "gsi-back-pressure"],
       what: "DynamoDB refuses requests above the table's capacity or above what one partition, a slice of the table, can take. Each partition handles up to 3,000 read units and 1,000 write units per second, so one very busy key can be throttled while the table looks quiet. [[d_key]]",
-      why: "Throttling is a very common DynamoDB case, and the surprise is that the table can look quiet while one key is overloaded. Customers often ask for more capacity when the real fix is a better key.",
+      why: "Throttling is a common DynamoDB case, and the surprise is that the table can look quiet while one key is overloaded. Customers often ask for more capacity when the real fix is a better key.",
       breaks: [
         "**A hot key.** All writes go to the same key, such as today's date or one famous customer. [[d_uniform]]",
         "**An index is the bottleneck.** If an index can't keep up, DynamoDB throttles writes to the main table. [[d_gsi]]",
@@ -576,7 +576,7 @@
     { id: "rds-conn", group: "data", imp: "more", title: "RDS: when the app can't connect",
       terms: ["rds", "max-connections", "connection-pool", "connection-leak", "rds-proxy", "security-group"],
       what: "RDS runs databases like Postgres and MySQL for you. An app usually fails to connect for one of two reasons: the network blocks it, or the database has no free connections left. [[r_trouble r_limits]]",
-      why: "RDS is in the job posting's list of services, and \"the app can't connect\" is its most common case. The exact error text sorts it into network, credentials or connection limits in one step.",
+      why: "RDS is in the job posting's list of services, and \"the app can't connect\" is a common case. The exact error text sorts it into network, credentials or connection limits in one step.",
       table: { head: ["What you see", "What it means"],
         rows: [
           ["Timeout", "The security group, subnet or route blocks it [[r_trouble]]"],
@@ -598,13 +598,13 @@
       q: "The app says \"too many connections\" at peak time. What do you do?",
       a: "First I'd look at who holds the connections. In Postgres I'd check `pg_stat_activity`, which shows each connection and what it's doing. Many idle ones means the app opens them and doesn't give them back. Many busy ones means slow queries. To get people working, I might restart the part of the app that leaks, or limit how many copies of the app run. I'd be careful with raising the maximum, because each connection uses memory on the database. The lasting fix is a connection pool, a small set of connections that the app shares. With Lambda, each copy has its own, so a pool inside the function doesn't help much. There I'd put RDS Proxy in between.",
       basis: "know",
-      short: "I'd start from the exact error. A timeout means the network blocks it: the security group, the subnet or a route. \"Connection refused\" means a wrong port or a stopped database. A password error means the network is fine. \"Too many connections\" means no free connections, so I'd check `pg_stat_activity` for idle leaks or slow queries, and add a pool, or RDS Proxy for Lambda. A minute of errors, then recovery, is a failover.",
+      short: "First I'd look at who holds the connections, in `pg_stat_activity` on Postgres. Many idle ones mean the app doesn't give them back. Many busy ones mean slow queries. To get people working, I'd restart the part that leaks or run fewer copies of the app. Raising the maximum costs memory on the database. The lasting fix is a connection pool, or RDS Proxy for Lambda, where each copy opens its own connection.",
       points: [
-        "A timeout points to the network. A password error means it works.",
-        "Test the port with `nc -zv` from the app's own network.",
-        "Many idle connections suggest a leak. Many busy ones, slow queries.",
-        "With Lambda, use RDS Proxy, since each copy opens its own connection.",
-        "After a failover, the app must connect again."
+        "See who holds the connections in `pg_stat_activity`.",
+        "Many idle ones suggest a leak. Many busy ones, slow queries.",
+        "For now, restart the leaking part or limit the app's copies.",
+        "Be careful raising the maximum: each connection uses memory.",
+        "Share connections with a pool, or RDS Proxy for Lambda."
       ],
       next: [
         { q: "What's a normal way for a connection to leak?",
@@ -629,13 +629,13 @@
       q: "Customers get the same confirmation email twice. The app uses a queue. Why?",
       a: "A message was handled twice. I'd check two causes. One, the worker is too slow. The queue hides a message for a set time while someone works on it. If the job takes longer, the message shows up again and a second worker sends the email again. I'd compare the job's time with that setting. Two, it's normal. A standard queue promises at least one delivery, so now and then it's more than one. So I'd fix the time setting, and also make the work safe to repeat. Before sending, the worker checks if this order's email was already sent, and it saves that fact. If it's one message coming back many times, I'd look at the dead-letter queue settings.",
       basis: "know",
-      short: "SQS holds messages until a worker is ready. When a worker receives a message, it's hidden for the visibility timeout, 30 seconds by default, and the worker must delete it when done, or it comes back. A standard queue delivers at least once, so copies happen. I'd set the timeout longer than the job, make the worker safe to run twice, and add a dead-letter queue for messages that keep failing.",
+      short: "The message was handled twice, and I'd check two causes. One: the job takes longer than the visibility timeout, 30 seconds by default, so the message shows up again and a second worker sends the email. Two: a standard queue delivers at least once, so copies happen now and then. I'd set the timeout longer than the job, and have the worker check whether this order's email was already sent.",
       points: [
-        "A received message is hidden, not deleted, until the worker deletes it.",
-        "The visibility timeout must be longer than the job.",
+        "If the job outlasts the visibility timeout, the message comes back.",
         "A standard queue can deliver a message more than once.",
-        "Make workers safe to repeat with a business ID.",
-        "A dead-letter queue takes messages after a set number of receives."
+        "Compare the job's time with the visibility timeout.",
+        "Save which order's email was sent, and check before sending.",
+        "One message coming back many times: check the dead-letter queue settings."
       ],
       deep: [
         "**A producer sends a message,** and SQS keeps it until a worker deletes it or the retention period ends, 4 days by default. [[q_quota]]",
@@ -668,19 +668,19 @@
       q: "When would you use SNS, SQS or both?",
       a: "I'd use a queue when one worker should do each job once, at its own pace. I'd use SNS when several parts need to hear about the same event. Often it's both. An order comes in, SNS announces it, and three queues each get a copy: one for the email, one for stock, one for reports. If the report worker is down for an hour, its messages wait in its own queue, and the emails still go out. It also makes problems easier to find, because each queue shows its own backlog. I'd look at the queue that's growing.",
       basis: "know",
-      short: "SNS sends a copy of each message to every subscriber of a topic: queues, functions, web addresses, email, texts or phones. SQS keeps messages for one worker, SNS pushes copies out at once, and together they let several systems get the same event at their own pace. When a message goes missing, I'd check that the subscription is confirmed, the filter policy, the delivery metrics, a dead-letter queue and the KMS key policy.",
+      short: "I'd use SQS when one worker should do each job, at its own pace. I'd use SNS when several parts need to hear about the same event, because it pushes a copy to every subscriber at once. Often it's both: one SNS topic feeds three queues, for email, stock and reports. If the report worker is down, its messages wait in its own queue, and the emails still go out.",
       points: [
-        "SNS pushes copies out. SQS holds messages for one worker.",
-        "One topic to several queues gives each system its own backlog.",
-        "A filter policy drops messages that don't match it.",
-        "Without a dead-letter queue, SNS discards after the last retry.",
-        "Encrypted queues need a key policy that allows SNS."
+        "SQS: one worker takes each job, at its own pace.",
+        "SNS: every subscriber gets a copy at once.",
+        "Both together: one topic, and one queue per system.",
+        "If one worker is down, its messages wait in its queue.",
+        "Each queue shows its own backlog, so problems are easier to find."
       ],
       deep: [
         "**A publisher sends one message to a topic.** [[n_what]]",
         "**SNS checks each subscription's filter policy.** With no filter, the subscriber gets everything. With one, the message goes only if it matches. [[n_filter]]",
         "**SNS delivers a copy to each matching subscriber.** The message comes wrapped in an SNS envelope in JSON, unless raw message delivery is on. [[n_what sns_raw]]",
-        "**Failed deliveries are retried.** For SQS and Lambda, SNS keeps trying for about 23 days. For email, texts and mobile push, it's 50 attempts over about 6 hours. [[n_retry]]",
+        "**If the receiver has a problem, SNS tries again.** For SQS and Lambda, SNS keeps trying for about 23 days. For email, texts and mobile push, it's 50 attempts over about 6 hours. [[n_retry]]",
         "**After the last try, the message is gone,** unless the subscription has a dead-letter queue. [[n_retry]]"
       ],
       next: [
@@ -692,7 +692,7 @@
     { id: "push", group: "data", imp: "more", title: "Mobile push messages",
       terms: ["sns-topic", "device-token", "certificate"],
       what: "A push message goes from your server to SNS, then to Apple's service (APNs) or Google's (FCM), and then to the phone. The app gives you a device token, the phone's address for push, and SNS stores it as a platform endpoint. [[n_push n_endpoint]]",
-      why: "Mobile and messaging services are on the closest posting's preferred list, and push cases sit between three parties: your server, SNS and Apple or Google. Expired credentials and old device tokens explain most of them.",
+      why: "Mobile and messaging services are on the closest posting's preferred list, and push cases sit between three parties: your server, SNS and Apple or Google. Expired credentials and old device tokens explain many of them.",
       breaks: [
         "**It stops for one user.** Apps get a new token at times, for example after a reinstall. The old endpoint is switched off. Save the new token each time the app starts. [[n_endpoint n_pushbest]]",
         "**It stops for all iPhones on one day.** The Apple certificate expired. It lasts one year. A signing key, the other way to connect, doesn't expire, but someone can revoke it. [[n_apple]]",
@@ -753,7 +753,7 @@
         { q: "Which automated test frameworks does it run?",
           a: "Appium, Android instrumentation tests such as Espresso, and XCTest with XCUITest on iOS. It also has a built-in test that installs the app, opens it and taps around. [[v_faq]]" },
         { q: "The app calls an internal server that the test phone can't reach. What can you do?",
-          a: "Allow Device Farm's published address range on that server, because all device traffic comes from it. Or test against a copy that's reachable from the internet. [[v_faq]]" }
+          a: "If the server is in a VPC, your private network on AWS, connect Device Farm to that VPC. Otherwise allow Device Farm's published address range, or test against a copy that's reachable from the internet. [[v_farm v_faq]]" }
       ],
       deep: [
         "**Create a project** in `us-west-2` and upload the app build. [[v_farm]]",
@@ -779,13 +779,13 @@
       q: "After a cache restart, the whole site goes down. Why, and what do you do?",
       a: "The cache was hiding how much the database really has to do. When it's empty, every request goes to the database, and the database can't keep up. Then requests pile up, users press reload, and it gets worse. Right now, I'd cut the load. Let in part of the traffic, turn off the heaviest page, and let the cache fill again. Then let everyone back in, step by step. Later, I'd change three things. Let only one request at a time rebuild a missing item. Give entries slightly different end times, so they don't all expire together. And test once what happens with an empty cache, before it happens on a busy day. The question is the same for every cache, a CDN too: what happens to the server behind it when the copy is gone?",
       basis: "know",
-      short: "ElastiCache keeps common answers in memory, so the app asks the database less. The usual pattern is cache first: look in the cache, and on a miss, read the database and save the answer with an end time, called a TTL. The risks are old data, a key that leaves out the user, and a database that falls over when the cache restarts. I'd watch the hit rate and the database load together.",
+      short: "The cache was hiding how much work the database really has. With it empty, every request goes to the database, which can't keep up, and reloads make it worse. Right now I'd let in part of the traffic while the cache fills, then the rest step by step. Later, only one request should rebuild a missing item, entries should expire at different times, and we'd test an empty cache once.",
       points: [
-        "Cache first: check the cache, and the database only on a miss.",
-        "Every entry needs a TTL, and writes should delete it.",
-        "The cache key must include who is asking, when it matters.",
         "An empty cache sends all traffic to the database.",
-        "Watch hits and misses next to the database load."
+        "Let in part of the traffic while the cache fills again.",
+        "Let only one request at a time rebuild a missing item.",
+        "Spread the end times, so entries don't expire together.",
+        "Test once what happens with an empty cache."
       ],
       deep: [
         "**The app asks the cache first** for a key, such as `user:42`. [[cache_strat]]",
@@ -800,7 +800,7 @@
       ] },
     { id: "email", group: "data", imp: "less", title: "Email from the app with SES",
       what: "Amazon SES sends email for your app, such as receipts and password resets. A new account starts in a sandbox, where you can send only to addresses or domains you've verified, 200 emails a day. [[ses_prod]]",
-      why: "Password resets and receipts depend on email, so a missing email is a sign-in problem for the user. Most SES cases are the sandbox, domain authentication or the suppression list.",
+      why: "Password resets and receipts depend on email, so a missing email is a sign-in problem for the user. Common causes are the sandbox, domain authentication or the suppression list.",
       breaks: [
         "**Works for the team, not for customers.** The account is still in the sandbox. The sandbox is separate for each Region. [[ses_prod]]",
         "**Mail lands in spam.** The mail isn't signed with DKIM for your own domain, or there's no DMARC record. The receiver uses both to check that the mail is really from you. SES takes care of SPF, a third check, by itself. [[ses_auth ses_dmarc ses_spf]]",
@@ -815,10 +815,10 @@
       q: "Password reset emails arrive for our own staff, but not for customers. What's going on?",
       a: "Staff yes, customers no. That's a clean difference, so I'd ask what's special about the staff addresses. The likely answer is that the company's domain is verified, and the account is still in the SES sandbox. In the sandbox you can only write to verified addresses and domains. I'd confirm it with one command that shows the account's status, in the Region the app uses, because the sandbox is separate for each Region. Then the customer asks AWS for production access. While they wait, they can help users reset by another way. If the account is already out of the sandbox, I'd check if SES accepted the messages. Accepted but not delivered means spam filters or bounces, so I'd look at the bounces, and at the domain's DKIM and DMARC records. To the user, a missing email is a sign-in problem, whatever the cause is. So I'd treat it with that urgency.",
       basis: "know",
-      short: "SES sends the app's email. A new account starts in a sandbox, separate in each Region, where it may only send to verified addresses, 200 emails a day. So staff getting mail and customers not usually means the sandbox. If SES accepted a message that never arrived, I'd look at bounces, complaints, the suppression list, and the domain's DKIM and DMARC records, which receivers use to check that mail is really from us.",
+      short: "SES sends the app's email. A new account starts in a sandbox, separate in each Region, where it may only send to verified addresses and domains, 200 emails a day. So staff getting mail and customers not usually means the sandbox. If SES accepted a message that never arrived, I'd look at bounces, complaints, the suppression list, and the domain's DKIM and DMARC records, which receivers use to check that mail is really from us.",
       points: [
         "New accounts start in a sandbox, separate for each Region.",
-        "The sandbox sends only to verified addresses, 200 a day.",
+        "The sandbox sends only to verified addresses and domains, 200 a day.",
         "DKIM and DMARC records help keep mail out of spam.",
         "Hard bounces and complaints put addresses on the suppression list.",
         "Too many bounces or complaints can pause sending."
@@ -837,7 +837,7 @@
     { id: "sdk-creds", group: "access", imp: "more", title: "SDK credentials and Region",
       terms: ["aws-sdk", "credential-chain", "iam-role", "region", "s3-access-denied"],
       what: "An SDK is AWS's library for calling its services from code. It looks for credentials in a fixed list of places and stops at the first ones it finds, and it needs a Region, the part of the world where your resources are. [[k_creds k_region]]",
-      why: "\"Works on my laptop, AccessDenied on the server\" is one of the most common app cases. How the SDK finds credentials and a Region explains most of them.",
+      why: "\"Works on my laptop, AccessDenied on the server\" is a common app case. How the SDK finds credentials and a Region explains many of them.",
       breaks: [
         "**Works on the laptop, fails on the server.** The laptop has a developer's keys. The server uses a role with fewer rights.",
         "**Old keys win.** An environment variable from last year is found first, and the role you just fixed is never used. [[k_creds]]",
@@ -892,19 +892,19 @@
       q: "A service slowed down for a minute, and then everything fell over. How do retries make that worse?",
       a: "When a service is slow, every client that gives up sends the request again. So at its weakest moment, the service gets two or three times the load. If several layers all retry, it multiplies: 5 layers with 3 tries each can turn one request into 243. The way out is to retry less and wait longer. Two or three tries, each after a longer wait, plus a random part so that clients don't come back at the same second. Retry in one layer only. And if the service keeps failing, stop calling it for a while. I'd also make sure that whatever we retry is safe to do twice.",
       basis: "know",
-      short: "AWS SDKs retry throttling, timeouts and server errors by themselves, 3 attempts in total by default for most services. Each retry waits longer, which is backoff, plus a random part, which is jitter, so clients don't all come back at once. Retrying in five layers turns one click into 243 calls. So I'd retry in one layer, never retry errors that can't succeed, and make anything retried safe to run twice.",
+      short: "Every client that gives up sends the request again, so the service gets two or three times the load at its weakest moment. If five layers each try three times, one click becomes 243 calls. So I'd retry in one layer only, two or three times, with a longer wait each time plus a random part, called jitter. If the service keeps failing, I'd stop calling for a while.",
       points: [
-        "The default is 3 attempts in total for most services.",
-        "Backoff waits longer each time. Jitter adds a random part.",
-        "Retry only errors that can succeed later.",
-        "Retry in one layer, so calls don't multiply.",
-        "Anything retried must be safe to run twice."
+        "Retries multiply the load when the service is weakest.",
+        "Five layers with three tries each can make 243 calls.",
+        "Retry in one layer, with only two or three tries.",
+        "Wait longer each time, plus a random part, called jitter.",
+        "Anything retried must be safe to do twice."
       ],
       deep: [
         "**A call fails, and the SDK sorts the error:** a short problem, like a timeout or a 503; throttling, like `ThrottlingException`; or one that can't succeed, like `AccessDeniedException`. [[k_retry]]",
         "**Errors that can't succeed go straight back** to your code, with no retry. [[k_retry]]",
-        "**For the others, it waits a random time** between zero and a cap that doubles with each try, and never more than 20 seconds. That's backoff with full jitter. [[k_retry]]",
-        "**It stops when the attempts run out,** 3 by default for most services, and returns the last error. [[k_retry]]",
+        "**For the others, it waits a random time** between zero and a cap. The cap doubles with each try, up to 20 seconds. That's backoff with full jitter. [[k_retry]]",
+        "**It stops when the attempts run out,** 3 by default for most services and 4 for DynamoDB, and returns the last error. Older SDK versions can differ, so check the version. [[k_retry]]",
         "**In standard mode, a retry budget protects the service.** When many calls fail, the SDK stops retrying and returns errors at once, so retries don't pile onto a service that's struggling. [[k_retry]]"
       ],
       next: [
@@ -915,7 +915,7 @@
     { id: "iam", group: "access", imp: "more", title: "AccessDenied in an app (IAM)",
       terms: ["iam-policy", "explicit-deny", "implicit-deny", "bucket-policy", "scp", "kms-key-policy"],
       what: "IAM decides who may do what in AWS, through policies, which are lists of allowed and denied actions. A request needs at least one \"allow\" and no \"deny\", and one explicit deny always wins. [[i_denied]] Source for the wording: [[i_denied]]",
-      why: "AccessDenied is the most common error in AWS work. Reading which kind of policy refused the request, before adding permissions, is the skill the job needs.",
+      why: "AccessDenied is a common error in AWS work. Reading which kind of policy refused the request, before adding permissions, is the skill the job needs.",
       table: { head: ["The message says", "It means", "Fix"],
         rows: [
           ["\"because no identity-based policy allows\"", "The role lacks the right", "Add that action for that resource"],
@@ -953,7 +953,7 @@
     { id: "cw-logs", group: "watch", imp: "more", title: "CloudWatch Logs: finding the one line that matters",
       terms: ["cloudwatch", "logs-insights", "request-id", "access-log", "utc"],
       what: "CloudWatch Logs stores the text your services write, in log groups (one per function or API) and log streams (one per running copy). Logs Insights searches many of them at once with short queries. [[l_logs o_insights]]",
-      why: "Almost every web case ends in a log search. Finding one request among millions, by time and request ID, is daily support work.",
+      why: "Many web cases end in a log search. Finding one request among millions, by time and request ID, is daily support work.",
       ex: { label: "Logs Insights: the last 20 errors with their request IDs",
         code: "fields @timestamp, @requestId, @message\n| filter @message like /(?i)(error|exception|timed out)/\n| sort @timestamp desc\n| limit 20" },
       breaks: [
@@ -975,7 +975,7 @@
         "Follow the request ID from the API's log to the function's log.",
         "Logs Insights searches many log groups at once.",
         "Logs are in UTC, and customers usually aren't.",
-        "No log line means the request never arrived there."
+        "No log line: it never arrived, or logging isn't working."
       ],
       next: [
         { q: "The log has no line for the failed request. What does that tell you?",
@@ -983,7 +983,7 @@
       ] },
     { id: "cw-metrics", group: "watch", imp: "less", title: "CloudWatch metrics and alarms",
       what: "A metric is a number over time, such as errors per minute, and an alarm watches one and tells you when it crosses a line. How you sum up the number matters: an average can look calm while the slowest users suffer. [[o_stats]]",
-      why: "Alarms are how a team hears about a problem before customers call. Customers and interviewers both ask which alarms to set, and why an average can mislead.",
+      why: "Alarms are how a team hears about a problem before customers call. Customers ask which alarms to set, and an average can mislead them.",
       table: { head: ["Service", "Metrics"],
         rows: [
           ["API Gateway", "4XXError and 5XXError (`4xx` and `5xx` on an HTTP API), Latency, IntegrationLatency [[a_metrics a_httpmetrics]]"],
@@ -1039,8 +1039,8 @@
         "A trace is one request. Segments are its steps.",
         "Look for the longest bar in a slow trace.",
         "By default: the first request each second, then 5% of the rest.",
-        "Calls inside the code need a tracing library to show up.",
-        "HTTP APIs don't support X-Ray. REST APIs do."
+        "Without tracing, log the time before and after each outside call.",
+        "Steps that don't need each other can run together."
       ],
       deep: [
         "**The first service adds a tracing header,** `X-Amzn-Trace-Id`, with a trace ID and the sampling decision. [[x_concepts]]",
