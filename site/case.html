@@ -53,8 +53,9 @@ code.long span { white-space: nowrap; }
 .words { margin: 0 0 1.25rem; padding: 0.85rem 1rem 0.95rem; border-radius: var(--radius-sm); background: var(--accent-soft); line-height: 1.55; }
 .words b { display: block; margin-bottom: 0.15rem; color: var(--accent); }
 /* The end of a fault: the cause is the largest text of the answer. */
-.cause { font-size: 1.12rem; font-weight: 600; line-height: 1.4; }
-.steps + h2 { padding-top: 1.1rem; border-top: 1px solid var(--hair); }
+.answer .cause { margin-bottom: 0.5rem; font-size: 1.12rem; font-weight: 600; line-height: 1.35; }
+.answer .cause + p { margin-bottom: 0.5rem; }
+.answer .steps + h2 { margin-bottom: 0.2rem; padding-top: 0.9rem; border-top: 1px solid var(--hair); }
 details.fold { margin: 0; }
 details.fold > summary { margin: 0; padding: 0; text-indent: 0; }
 .answer details.fold > :last-child { margin-bottom: 0; }
