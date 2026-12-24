@@ -1,0 +1,12 @@
+flowchart TD
+  accTitle: Which 5xx does the load balancer write?
+  accDescr: No target in use gives 503. A refused connection or broken answer gives 502. No connection in about 10 seconds, or no answer in about 60, gives 504. A valid answer is passed on, even an error that the app made.
+  t{{Any target in use?}}
+  t -->|no| a[503]:::bad
+  t -->|yes| c{{Does it connect?}}:::key
+  c -->|refused| b[502]:::bad
+  c -->|not in 10 s| d[504]:::bad
+  c -->|yes| w{{What comes back?}}
+  w -->|broken| e[502]:::bad
+  w -->|nothing in 60 s| f[504]:::bad
+  w -->|valid| ok[Passed on, even app errors]

@@ -1,0 +1,10 @@
+sequenceDiagram
+  accTitle: Peering does not pass traffic on
+  accDescr: A is peered with B and B with C. A reaches B and B reaches C, but B does not pass A's traffic on to C. A and C need their own peering and routes.
+  participant A as VPC A
+  participant B as VPC B
+  participant C as VPC C
+  A->>B: A to B: works
+  B->>C: B to C: works
+  A-xB: A to C: not passed on
+  Note over A,C: A and C need their own peering

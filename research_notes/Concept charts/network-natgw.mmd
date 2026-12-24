@@ -1,0 +1,12 @@
+sequenceDiagram
+  accTitle: The way out through a NAT gateway
+  accDescr: The private instance's route leads to the NAT gateway in a public subnet, which goes out through the internet gateway. Replies come back, but nobody outside can open a new connection.
+  participant I as Private instance
+  participant N as NAT gateway
+  participant W as Internet
+  I->>N: Route 0.0.0.0/0
+  Note over N: In a public subnet
+  N->>W: Via internet gateway
+  W-->>N: Reply
+  N-->>I: Reply
+  W-xN: New connection: stopped

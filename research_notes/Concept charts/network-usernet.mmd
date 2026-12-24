@@ -1,0 +1,11 @@
+flowchart TD
+  accTitle: "I have no internet": work outward
+  accDescr: Ask if others have it too. For one user, check Wi-Fi or cable, then the address, then the gateway, then a name. If an IP address works but a name fails, it is DNS.
+  q{{Only this user?}}
+  q -->|no| n[The network]
+  q -->|yes| l[Check Wi-Fi, cable]
+  l --> a{{Address 169.254?}}
+  a -->|yes| d[No DHCP answer]
+  a -->|no| g[Ping the gateway]
+  g -->|answers| m[IP works, name fails?]
+  m -->|yes| dns[DNS]:::key

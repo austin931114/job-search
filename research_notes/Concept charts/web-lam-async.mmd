@@ -1,0 +1,8 @@
+flowchart TD
+  accTitle: How it is called decides who retries
+  accDescr: If the caller waits, the caller decides about retries, not Lambda. For a handed over event such as from S3, Lambda tries twice more. From a queue, the message comes back.
+  q{{How is it called?}}
+  q -->|caller waits| a[No Lambda retry]
+  q -->|event, S3| b[Lambda: 2 retries]:::key
+  q -->|queue| c[Message comes back]
+  b --> d[Then dropped,<br/>unless saved]:::bad

@@ -1,0 +1,7 @@
+flowchart TD
+  accTitle: Slow for some users: split the time
+  accDescr: Compare slow and fast users, then split the time. A long wait before the server answers points to the backend. A long download points to file size or distance.
+  a([Slow for some users]) --> c[Compare slow and fast]
+  c --> t{{Where is the time?}}:::key
+  t -->|waiting| b[Backend:<br/>X-Ray, database]
+  t -->|downloading| f[File size<br/>or distance]

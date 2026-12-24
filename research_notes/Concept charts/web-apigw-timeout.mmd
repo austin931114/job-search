@@ -1,0 +1,12 @@
+sequenceDiagram
+  accTitle: A 504 while the function succeeds
+  accDescr: A REST API waits 29 seconds by default for the function. Then it sends the caller a 504, while the function keeps working and logs a success later.
+  participant C as Client
+  participant G as API Gateway
+  participant L as Lambda
+  C->>G: Request
+  G->>L: Call
+  Note over G: REST waits 29 s by default
+  G-->>C: 504
+  L->>L: Still working
+  L-xG: Done at 40 s: too late

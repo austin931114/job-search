@@ -1,0 +1,9 @@
+sequenceDiagram
+  accTitle: ARP: whose IP address is asked for?
+  accDescr: The machine asks everyone who has an IP address, the owner answers with its MAC address, and the packet is sent. For a local target it asks for the target's address, for a remote one for the router's.
+  participant M as Your machine
+  participant T as Target or router
+  Note over M,T: Local: target's IP. Remote: router's IP
+  M->>T: To all: who has this IP?
+  T-->>M: Me, here is my MAC
+  M->>T: The packet

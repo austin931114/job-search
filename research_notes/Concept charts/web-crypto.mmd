@@ -1,0 +1,10 @@
+flowchart TD
+  accTitle: Encrypt, hash or sign?
+  accDescr: If you need the data back, encrypt it. If you only need to compare, such as a password, hash it. If you must prove who sent it and that nothing changed, sign it.
+  q{{What do you need?}}:::key
+  q -->|data back| e[Encrypt]
+  q -->|only compare| h[Hash]
+  q -->|prove sender| s[Sign]
+  e --> et[TLS connection]
+  h --> ht[Stored password]
+  s --> st[Login token]

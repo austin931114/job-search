@@ -1,0 +1,10 @@
+sequenceDiagram
+  accTitle: Why the list is sometimes empty
+  accDescr: The code asks for the list and nothing waits for the data. On a fast network it arrives before the page draws the list. On a slow network it arrives after that, so the user sees an empty list.
+  participant P as Page's code
+  participant S as Server
+  P->>S: fetch the list
+  Note over P: No await, so nothing waits
+  S-->>P: Fast network: data in time
+  P->>P: Later: draws the list
+  S-->>P: Slow network: too late, list empty

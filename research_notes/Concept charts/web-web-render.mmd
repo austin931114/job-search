@@ -1,0 +1,8 @@
+flowchart TD
+  accTitle: Why a refresh gives a 404
+  accDescr: A click is handled by JavaScript in the browser. A refresh asks the server for that address, where no file exists, so it needs a rewrite that returns index.html with a 200.
+  a([Go to /dashboard])
+  a -->|click| j[JavaScript draws it]:::good
+  a -->|refresh| s{{Rewrite on server?}}
+  s -->|no| n[No such file: 404]:::bad
+  s -->|yes| h[index.html, 200]:::key

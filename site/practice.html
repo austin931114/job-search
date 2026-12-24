@@ -58,7 +58,7 @@ main.one > h1 { margin-bottom: 0.9rem; }
       '<section class="nextup" id="mock"><h2>Mock interview</h2><p>Answer real questions out loud, one after another.</p>' +
       from('mFrom', [plan ? ['plan', 'From my plan'] : job ? ['job', 'Most asked for my job'] : null, ['topic', 'A topic'], ['again', again ? 'Rated Not yet (' + again + ')' : 'Rated Not yet', !again]]) + '<div class="what"></div>' +
       '<div class="pick" role="group" aria-label="How many" id="mMany"><button type="button" data-n="5">5 questions</button><button type="button" data-n="10">10 questions</button></div>' +
-      '<a class="btn primary big go">Start</a></section>' +
+      '<a class="btn primary big go">Start</a><a class="quiet listen">Listen and answer, without hands</a></section>' +
       '<section class="card choice" id="quiz"><h2>Quick quiz</h2><p>Multiple choice. For online tests, or to check facts in 5 minutes.</p>' +
       from('qFrom', [plan ? ['plan', 'From my plan'] : ['job', R ? 'Everything for my job' : 'Every job'], ['topic', 'A topic'], ['missed', 'The ones I missed']]) + '<div class="what"></div><a class="btn go">Start 10 questions</a></section>' +
       '<section class="choice" id="tasks"><h2>Tasks</h2><p>Write SQL or a script, find a fault, answer a customer. As in a live round or a take-home.</p><div id="kinds"></div></section>' +
@@ -66,7 +66,7 @@ main.one > h1 { margin-bottom: 0.9rem; }
 
     // One card: the choice that is pressed, what it holds, and the address behind Start. A topic is searched first.
     function wire(box, st, what, href, only) {
-      var line = box.querySelector('.what'), go = box.querySelector('.go'), field = null;
+      var line = box.querySelector('.what'), go = box.querySelector('.go'), ear = box.querySelector('.listen'), field = null;
       function draw(focus) {
         [].forEach.call(box.querySelectorAll('[data-from]'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-from') === st.from)); });
         [].forEach.call(box.querySelectorAll('[data-n]'), function (b) { b.setAttribute('aria-pressed', String(Number(b.getAttribute('data-n')) === st.n)); });
@@ -76,6 +76,8 @@ main.one > h1 { margin-bottom: 0.9rem; }
         } else field = null, line.innerHTML = st.from === 'topic' ? '<p class="chosen">' + esc(A.topic(st.topic).name) + ' <button type="button" class="other">Change</button></p>' : what() ? '<p class="hint">' + esc(what()) + '</p>' : '';
         if (st.from === 'topic' && !st.topic) { go.removeAttribute('href'); go.setAttribute('aria-disabled', 'true'); } else { go.href = href(); go.removeAttribute('aria-disabled'); }
         go.setAttribute('role', 'button');
+        // The same questions, read aloud.
+        if (ear) { ear.hidden = !go.getAttribute('href'); ear.href = (go.getAttribute('href') || '').replace('mock.html', 'listen.html'); }
       }
       box.addEventListener('click', function (e) {
         var b = e.target.closest('button'), l = e.target.closest('.go');

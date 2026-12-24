@@ -1,0 +1,11 @@
+sequenceDiagram
+  accTitle: Why the same email goes out twice
+  accDescr: Worker 1 takes a message. Its job outlasts the visibility timeout, so the message shows up again, a second worker takes it, and both send the email.
+  participant Q as Queue
+  participant A as Worker 1
+  participant B as Worker 2
+  Q->>A: Message
+  Note over Q,A: Job outlasts visibility timeout
+  Q->>B: Same message again
+  B->>B: Sends email
+  A->>A: Sends it too

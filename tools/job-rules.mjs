@@ -30,6 +30,7 @@ export const STEPS = {
   code: 3.2, //           software, data and AI engineer titles: about 1 in 6 passed triage
   project: 3.2, //        project and program managers: about 1 in 9
   model: 2.9, //          machine learning titles: about 1 in 19
+  broad: 3.0, //          a specialist, consultant or coordinator of something else
   far: 2.7, //            any other title
   entryLevel: 0.3, //     associate, junior, I, early career
   years0to2: 0.2,
@@ -38,6 +39,7 @@ export const STEPS = {
   levelThree: -0.3, //    III in the title
   manager: -0.5, //       a manager title that may lead people
   lowPay: -0.5,
+  titlePaysLess: -0.4, // no pay posted, and jobs with this title mostly end under $80,000
   payInTarget: 0.1, //    the range reaches into $80,000 to $125,000 at its low end
   codingTest: -0.1,
   contract: -0.2,
@@ -67,25 +69,29 @@ const NEAR = any([
   'customer success(?: manager| specialist| associate| representative)?', 'client success(?: manager| specialist)?', 'customer (?:support|care|onboarding)', 'client (?:services|support|care)', 'sales engineer', 'pre-?sales',
   'site reliability', 'sre', 'cloud (?:engineer|operations)', 'platform engineer', 'systems? engineer', 'network (?:engineer|operations)', 'noc', 'it (?:specialist|support|technician|administrator)', 'systems? administrator', 'help ?desk',
   'program (?:manager|coordinator|specialist|associate)', 'project (?:manager|coordinator|specialist|controls?|associate)', 'project controls?', 'product (?:operations|specialist|analyst)', 'delivery (?:consultant|manager|specialist)', 'technical project',
-  'supply chain', 'procurement', 'buyer', 'planner', 'logistics', 'capacity', 'vendor', 'sourcing', 'category', 'inventory', 'materials', 'scheduler', 'scheduling', 'cost engineer', 'industrial engineer', 'administrator',
+  'supply chain', 'procurement', 'buyer', 'planner', 'logistics', 'capacity', 'vendor', 'sourcing', 'category', 'inventory', 'materials', 'scheduler', 'scheduling', 'cost engineer', 'industrial engineer', '(?:systems?|database|network|application|platform|cloud|it) administrator',
   'applied ai', 'llm', 'prompt', 'gtm engineer', 'revenue operations', 'revops', 'sales operations', 'business operations', 'operations (?:specialist|associate|coordinator)',
-  'data scientist', 'quality engineer', 'test (?:automation )?engineer', 'fraud', 'trust (?:and|&) safety', 'solutions? architect', 'partner engineer', 'developer (?:support|relations|experience)', 'technical (?:writer|trainer|specialist|program manager|operations)', 'dcim', 'critical environment', 'data center', 'erp', 'crm', 'hris', 'compliance', 'consultant', 'specialist', 'coordinator', 'mandarin', 'chinese',
+  'data scientist', 'quality engineer', 'test (?:automation )?engineer', 'fraud', 'trust (?:and|&) safety', 'solutions? architect', 'partner engineer', 'developer (?:support|relations|experience)', 'technical (?:writer|trainer|specialist|program manager|operations)', 'dcim', 'critical environment', 'data center', 'erp', 'crm', 'hris', 'mandarin', 'chinese',
+  '(?:operations|systems?|data|technical|implementation|integrations?|process|product|project|program|quality|process improvement|automation|reporting|analytics|revenue|sales operations|digital|platform|application|software|cloud|network|security|solutions?|services?|business|technology|deployment|migration|training|enablement|documentation|ai) (?:[a-z&]+ )?(?:specialist|consultant|coordinator|administrator)',
 ]);
+const BROAD = any(['compliance', 'consultant', 'specialist', 'coordinator', 'administrator']);
 const CODE = any(['(?:software|backend|back-end|data|python|ai|applied ai|genai|agentic|application|product) (?:[a-z/&-]+ )?(?:engineer|developer)', 'software development engineer', 'swe', 'sde', 'ai [a-z]+ engineer']);
 const MODEL = any(['machine learning', 'ml', 'mlops', 'deep learning', 'computer vision', 'research (?:scientist|engineer)']);
 const PROJECT = any(['project manager', 'program manager', 'project lead', 'pmo']);
 // Fields that share a keyword with a target title but are another job.
 const OTHER_FIELD = any([
-  'nurs(?:e|ing)', 'clinical', 'clinician', 'therap(?:y|ist)', 'pharmac(?:y|ist)', 'physician', 'medical (?:assistant|coder|director)', 'patient', 'dental', 'veterinar(?:y|ian)', 'behavioral', 'nutrition', 'caregiver', 'social work',
+  'nurs(?:e|ing)', 'clinical', 'clinician', 'therap(?:y|ist)', 'pharmac(?:y|ist)', 'physician', 'medical (?:assistant|coder|director)', 'patient', 'dental', 'veterinar(?:y|ian)', 'behaviou?r(?:al)?', 'bcba', 'fitness', 'nutrition', 'caregiver', 'social work',
   'urban', 'land use', 'transportation planner', 'planner i(?:/ii)?', 'events?', 'wedding', 'audit', 'tax', 'accountant', 'accounting', 'payroll', 'attorney', 'counsel', 'legal', 'paralegal', 'recruit(?:er|ing|ment)', 'talent acquisition', 'human resources',
-  'content', 'creative', 'copywriter', 'editor', 'video', 'graphic', 'designer', 'brand', 'social media', 'seo', '(?:lifecycle|content|email|growth|field|digital|brand|product|partner|performance)? ?marketing (?:specialist|coordinator|manager|associate|lead)', 'janitor(?:ial)?', 'workplace (?:specialist|coordinator|associate|experience)', 'teacher', 'instructor', 'tutor', 'faculty', 'professor', 'curriculum',
+  'content', 'creative', 'copywriter', 'editor', 'video', 'graphic', 'designer', 'brand', 'social media', 'seo', 'ppc', 'affiliate', 'influencer', 'demand gen(?:eration)?', 'media (?:planner|specialist)', 'merchandis(?:er|ing)', '(?:lifecycle|content|email|growth|field|digital|brand|product|partner|performance)? ?marketing (?:specialist|coordinator|manager|associate|lead)', 'janitor(?:ial)?', 'workplace (?:specialist|coordinator|associate|experience)', 'teacher', 'instructor', 'tutor', 'faculty', 'professor', 'curriculum',
   'driver', 'warehouse', 'forklift', 'mechanic', 'welder', 'hvac', 'plumb(?:er|ing)', 'construction', 'electrical', 'electrician', 'mechanical', 'civil', 'structural', 'roadway', 'landscape', 'superintendent', 'foreman', 'estimator', 'surveyor', 'geotechnical', 'environmental', 'wastewater', 'chemist', 'chemical', 'laborator(?:y|ies)', 'biolog(?:y|ist)', 'scientist, (?:bio|chem)[a-z]*', 'manufacturing', 'machinist',
   'account executive', 'account manager,? sales', '(?<!pre-)(?<!pre )sales (?:representative|development|manager|executive|associate|consultant)', 'business development', 'sdr', 'bdr', 'field sales', 'territory', 'channel sales', 'insurance agent', 'claims', 'underwrit(?:er|ing)', 'loan', 'mortgage', 'teller', 'branch', 'real estate', 'property', 'leasing',
   'retail', 'store', 'restaurant', 'chef', 'cook', 'hospitality', 'housekeep(?:er|ing)', 'security (?:guard|officer)', 'police', 'firefighter', 'dispatcher', 'embedded', 'firmware', 'hardware engineer', 'rf engineer', 'asic', 'fpga', 'ios', 'android', 'mobile', 'game', 'unity', 'frontend', 'front-end', 'full[- ]?stack', 'product manager', 'paid (?:ads|media|social|search)', 'media buyer', 'ads', 'php', 'ruby', '\\.net', 'salesforce (?:developer|administrator|admin)', 'sap', 'workday', 'servicenow', 'expert', 'evaluator', 'annotator', 'trainer - ai', 'freelance', 'penetration', 'soc analyst',
 ]);
 
-const LEVEL_OUT = /\b(senior|sr|staff|principal|director|head of|head,|vp|avp|svp|vice president|president|chief|distinguished|fellow|founding)\b/i;
+const LEVEL_OUT = /\b(senior|sr|staff|principal|director|head of|head,|vp|avp|svp|vice president|president|chief|distinguished|fellow|founding|intern|internship|co-op)\b/i;
 const LEVEL_MIXED = /\b(?:mid(?:-?level)?\s*(?:\/|or|to|-)\s*(?:senior|sr)|(?:ii|2)\s*\/\s*(?:iii|3|senior|sr)|associate\s*(?:\/|or)\s*(?:senior|sr)|(?:senior|sr)\.?\s+associate|key accounts?\s*\/\s*senior)\b/i;
+// No pay posted: in 655 postings with pay read on 2026-12-23, most ranges for these titles ended under $80,000.
+const PAYS_LESS = /\b(?:coordinator|customer (?:support|service|care) (?:specialist|representative|agent|associate)|support (?:representative|agent)|representative|agent|assistant|receptionist|clerk|health information|patient)\b/i;
 const LEAD = /\blead(?:er)?\b(?!\s*(?:gen|management|time|routing))/i;
 const LEVEL_NUMBER = /\b(?:engineer|scientist|analyst|developer|manager|architect|level|ic|l)[\s-]?(?:[4-9]|iv|v|vi)\b/i;
 // Manager titles for one person's own work, not for leading people.
@@ -119,6 +125,8 @@ const ABROAD = /\b(?:canada|ontario|toronto|vancouver|montreal|quebec|united kin
 const US = /\b(?:united states|usa|u\.s\.a?\.?|us|north america|americas|nationwide|anywhere)\b/i;
 const REMOTE = /\b(?:remote|work from home|wfh|home[- ]based|telework|virtual|anywhere|distributed)\b/i;
 
+const ABROAD_TITLE = /\b(?:philippines|mexico|latam|latin america|emea|apac|europe|canada|india|brazil|colombia|argentina|poland|portugal|spain|germany|france|ireland|israel|singapore|japan|australia)\b|\((?:EU|UK)\)|[-–,|] (?:EU|UK)$/i;
+const TITLE_REGION = /(?:[-–,|(]|\b)\s*(west coast|north ?west|south ?west|mid ?west|north central|south central|mountain west|central|west)\b(?=\s*(?:$|[),|-]|region|us\b|territory))/i;
 // "Remote" on the board, but the text wants someone in the office of a town the location names.
 function officeElsewhere(segs, parts, text) {
   const towns = segs.filter((x, i) => parts[i] instanceof Set).map((x) => x.split(',')[0].replace(/\b(?:remote|hybrid|hub|office|or|us|usa)\b|[^a-z .]/gi, ' ').replace(/\s+/g, ' ').trim()).filter((x) => x.length > 3 && (x === 'New York' || !Object.values(STATES).includes(x)));
@@ -173,6 +181,9 @@ export function checkPlace({ title = '', location = '', text = '' }) {
   const parts = segs.map(segmentPlace);
   const stateParts = parts.filter((p) => p instanceof Set);
   const locStates = new Set(stateParts.flatMap((p) => [...p]));
+  if (ABROAD_TITLE.test(title) && !US.test(title)) return { ok: false, why: `the title says ${ABROAD_TITLE.exec(title)[0]}` };
+  const titled = statesIn(title);
+  const titleElsewhere = titled.size && !titled.has('VA') && !titled.has('DC') && !REMOTE.test(title) ? [...titled].slice(0, 3).join(', ') : null;
   const names = [...locStates].slice(0, 4).join(', ');
   // "Vienna, Austria · Vienna" and "Springfield, OH · Springfield" are not here.
   const elsewhere = (town) => segs.some((x, i) => new RegExp(`\\b${town}\\b`, 'i').test(x) && (parts[i] instanceof Set || parts[i] === 'abroad'));
@@ -204,6 +215,9 @@ export function checkPlace({ title = '', location = '', text = '' }) {
     }
     const office = officeElsewhere(segs, parts, text);
     if (office) return { ok: null, why: `remote label, but the text asks for on-site work in ${office}`, office: true };
+    if (titleElsewhere) return { ok: null, why: `remote label, but the title says ${titleElsewhere}`, office: true };
+    const side = TITLE_REGION.exec(title);
+    if (side && !/\beast/i.test(title)) return { ok: null, why: `the title says ${side[1]}` };
     return { ok: true, why: 'remote US' };
   }
   if (!loc) return { ok: null, why: 'place not stated' };
@@ -336,7 +350,7 @@ export function checkJob(job, extra = {}) {
   if (customers) notes.push(`customers in ${other[0].trim().toLowerCase().replace(/^[^a-z0-9.]+|[^a-z0-9]+$/g, '')}`);
   const otherOk = customers || other && ((core && /content|patient|clinical|audit|mobile|property|real estate|workday|event/i.test(other[0])) || (/construction/i.test(other[0]) && /\b(?:controls?|schedul(?:er|ing)|analyst|coordinator)\b/i.test(title)));
   if (other && !otherOk) stops.push(`field: ${other[0].trim().replace(/^[^a-z0-9.]+|[^a-z0-9]+$/gi, '')}`);
-  facts.group = MODEL.test(title) ? 'model' : core ? 'core' : CODE.test(title) ? 'code' : PROJECT.test(title) && !/technical/i.test(title) ? 'project' : near ? 'near' : 'far';
+  facts.group = MODEL.test(title) ? 'model' : core ? 'core' : CODE.test(title) ? 'code' : PROJECT.test(title) && !/technical/i.test(title) ? 'project' : near ? 'near' : BROAD.test(title) ? 'broad' : 'far';
   step(facts.group);
   if (facts.group === 'far') notes.push('title outside the target roles');
   if (MANAGER.test(title) && !OWN_WORK_MANAGER.test(title)) step('manager', 'manager title, may lead people');
@@ -360,7 +374,7 @@ export function checkJob(job, extra = {}) {
     }
     else if (pay.hi < LIMITS.payFloor) step('lowPay', `pay tops out at ${pay.hourly ? facts.pay : usd(pay.hi)}`);
     else if (pay.lo <= 125_000) step('payInTarget');
-  }
+  } else if (PAYS_LESS.test(title)) step('titlePaysLess', 'jobs with this title often pay under $80K');
   // Years
   const years = yearsNeeded(extra.years);
   if (years) {

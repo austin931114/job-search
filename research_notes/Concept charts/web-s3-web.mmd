@@ -1,0 +1,7 @@
+flowchart TD
+  accTitle: Hosting a React site: S3 and CloudFront
+  accDescr: The user reaches CloudFront, which may read the files from a private S3 bucket. A direct request from the user to the bucket is closed.
+  u([User])
+  u -->|HTTPS| c[CloudFront]
+  u -->|direct| x[Bucket is closed]:::bad
+  c -->|may read| s[(Private S3 bucket)]:::key

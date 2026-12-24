@@ -1,0 +1,8 @@
+flowchart TD
+  accTitle: When is a call throttled?
+  accDescr: The limit counts the calls that run at the same moment, so slower calls reach it sooner. At the limit a new call is throttled. Below it, the call uses a free copy of the function, or Lambda starts a new copy.
+  a([A call arrives]) --> l{{How many run now?}}:::key
+  l -->|at the limit| t[Throttled]:::bad
+  l -->|fewer| f{{Free copy?}}
+  f -->|yes| u[Use it]:::good
+  f -->|no| n[Start a new copy]:::good

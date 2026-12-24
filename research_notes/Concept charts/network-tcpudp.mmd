@@ -1,0 +1,12 @@
+sequenceDiagram
+  accTitle: TCP says hello first, UDP just sends
+  accDescr: TCP does a three step handshake, then sends data that is confirmed. UDP sends a packet with no setup, and if it is lost you may hear nothing.
+  participant C as Client
+  participant S as Server
+  C->>S: TCP: SYN
+  S-->>C: SYN-ACK
+  C->>S: ACK
+  C->>S: Data
+  S-->>C: Got it
+  Note over C,S: UDP: no hello, no confirmation
+  C-xS: UDP data, lost: silence

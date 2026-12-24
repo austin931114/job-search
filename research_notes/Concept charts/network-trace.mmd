@@ -1,0 +1,8 @@
+flowchart TD
+  accTitle: Loss in mtr: harmless or real?
+  accDescr: Harmless: line 4 loses 60 percent but the last line loses nothing. Real: loss of 30 percent starts at line 4 and stays to the last line.
+  a([Loss per line])
+  a -->|harmless| h1[Line 3: 0%]
+  a -->|real loss| r1[Line 3: 0%]
+  h1 --> h2[Line 4: 60%] --> h3[Line 5: 0%] --> h4[Last line: 0%]:::key
+  r1 --> r2[Line 4: 30%] --> r3[Line 5: 30%] --> r4[Last line: 30%]:::bad

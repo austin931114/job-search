@@ -1,0 +1,9 @@
+flowchart TD
+  accTitle: The way in and the way out
+  accDescr: A request passes the network ACL, then the security group. The security group remembers it and lets the reply out, but the network ACL needs its own rule for the reply.
+  a([Request]) --> n[Network ACL: rule in]
+  n --> s[Security group: rule in]
+  s --> i[Instance replies]
+  i --> r[Security group remembers]
+  r --> o[Network ACL: rule out]:::key
+  o --> ok([Reply gets out]):::good

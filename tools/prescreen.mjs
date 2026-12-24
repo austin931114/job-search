@@ -114,7 +114,17 @@ export async function screen(list, { records, today = isoDay(), log = () => {}, 
     out.push({ ...job, title, place, posted, age, ...result, addon: own?.drop?.length ? own.drop : null, addonNotes: own?.notes ?? [] });
   });
   const order = { read: 0, maybe: 1, unread: 2, skip: 3 };
-  return out.sort((a, b) => order[a.verdict] - order[b.verdict] || b.score - a.score || (a.age ?? 99) - (b.age ?? 99) || a.company.localeCompare(b.company));
+  out.sort((a, b) => order[a.verdict] - order[b.verdict] || b.score - a.score || (a.age ?? 99) - (b.age ?? 99) || a.company.localeCompare(b.company));
+  // One employer often posts one job several times. The best one stays, the others are repeats of it.
+  const first = new Map();
+  for (const j of out) {
+    if (j.verdict !== 'read' && j.verdict !== 'maybe') continue;
+    const key = sameJob(j.company, j.title);
+    if (!first.has(key)) { first.set(key, j); continue; }
+    first.get(key).copies = (first.get(key).copies ?? 1) + 1;
+    Object.assign(j, { verdict: 'skip', stops: ['repeated posting'], line: `skip: repeated posting of ${first.get(key).url}` });
+  }
+  return out;
 }
 
 const clip = (s, n) => (String(s ?? '').length > n ? `${String(s).slice(0, n - 1)}…` : String(s ?? ''));
@@ -125,7 +135,7 @@ export function report(results, { all = false, print = console.log } = {}) {
     const group = shown.filter((j) => j.verdict === verdict);
     if (!group.length || (verdict === 'skip' && !all)) continue;
     print(`\n${head} (${group.length})`);
-    for (const j of group) print(`${verdict === 'read' || verdict === 'maybe' ? `${j.score.toFixed(1)} | ` : ''}${clip(j.company, 28)} | ${clip(j.title, 70)} | ${reason(j)}${j.age != null ? ` | ${j.age}d` : ''} | ${j.url}`);
+    for (const j of group) print(`${verdict === 'read' || verdict === 'maybe' ? `${j.score.toFixed(1)} | ` : ''}${clip(j.company, 28)} | ${clip(j.title, 70)} | ${reason(j)}${j.copies ? ` | posted ${j.copies} times` : ''}${j.age != null ? ` | ${j.age}d` : ''} | ${j.url}`);
   }
   const own = results.filter((j) => j.addon && j.verdict !== 'skip');
   if (own.length) {
@@ -133,7 +143,7 @@ export function report(results, { all = false, print = console.log } = {}) {
     for (const j of own) print(`  ${clip(j.company, 28)} | ${clip(j.title, 60)} | "${clip(j.addon.join('", "'), 60)}" | ${j.url}`);
   }
   const why = {};
-  for (const j of shown.filter((x) => x.verdict === 'skip')) for (const s of new Set((j.stops.length ? j.stops : ['points']).map((x) => x.replace(/:.*| \d+%.*| as #.*/, '')))) why[s] = (why[s] ?? 0) + 1;
+  for (const j of shown.filter((x) => x.verdict === 'skip')) for (const s of new Set((j.stops.length ? j.stops : ['points']).map((x) => x.replace(/:.*| \d+%.*| as #.*| of http.*/, '')))) why[s] = (why[s] ?? 0) + 1;
   const n = (v) => shown.filter((j) => j.verdict === v).length;
   print(`\n${results.length} postings: ${n('read')} read first, ${n('maybe')} maybe, ${n('skip')} skipped, ${n('unread')} not read${own.length ? `, ${own.length} ruled out by the add-on` : ''}.`);
   if (n('skip')) print(`Skipped for: ${Object.entries(why).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k} ${v}`).join(', ')}.${all ? '' : ' List them with --all.'}`);

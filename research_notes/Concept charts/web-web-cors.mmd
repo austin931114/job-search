@@ -1,0 +1,10 @@
+sequenceDiagram
+  accTitle: CORS: the browser asks first
+  accDescr: For anything beyond a simple call, the browser first sends an OPTIONS preflight. The API answers with the allowed origin, methods and headers, and only then does the real call go.
+  participant B as Browser
+  participant A as API
+  B->>A: OPTIONS preflight, unless a simple call
+  A-->>B: Allowed origin and headers
+  Note over B: Only browsers enforce CORS
+  B->>A: The real call
+  A-->>B: Reply, with allow-origin

@@ -1,0 +1,10 @@
+flowchart TD
+  accTitle: Why AccessDenied with full S3 access?
+  accDescr: An explicit deny always wins. Without one, some policy must allow the request, and the KMS key, a permissions boundary or the other account can still block it.
+  r([Request]) --> d{{Explicit deny?}}:::key
+  d -->|yes| x[Denied]:::bad
+  d -->|no| a{{Any allow?}}
+  a -->|no| y[Denied]:::bad
+  a -->|yes| o{{KMS key, boundary, account OK?}}
+  o -->|no| z[Denied]:::bad
+  o -->|yes| ok[Allowed]:::good

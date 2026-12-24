@@ -679,6 +679,10 @@
       var y = { plan: x.plan || (x.refs && SP().here()) };
       return address('mock.html', [x.set ? 'set=' + x.set : x.topic ? 'topic=' + refList(x.topic) : x.refs ? 'refs=' + refList(x.refs) : x.again ? 'again=1' : '', planPart(y), x.n ? 'n=' + x.n : ''], y);
     },
+    // The same questions as a mock interview, read aloud, for practice without hands.
+    listen: function (x) { return href.mock(x).replace('mock.html', 'listen.html'); },
+    // One page for the last 10 minutes before the interview of a plan.
+    brief: function (o) { return address('brief.html', [planPart({ plan: o })], { plan: o }); },
     // x: { id: ref }, { topic: id or [ids] }, { set, plan } or { kind: 'fault', 'role', 'design' or 'write' }, with n
     'case': function (x) { return address('case.html', [x.id ? 'id=' + encodeURIComponent(moved(x.id)) : x.set ? 'set=' + x.set : x.topic ? 'topic=' + refList([].concat(x.topic).map(movedTopic)) : x.kind ? 'kind=' + x.kind : '', x.set ? planPart(x) : '', x.n ? 'n=' + x.n : ''], x); },
     plan: function (o) { return address('plan.html', [planPart({ plan: o })], { plan: o }); },

@@ -1,0 +1,8 @@
+flowchart TD
+  accTitle: ALB (layer 7) or NLB (layer 4)?
+  accDescr: A website or an API gets the ALB at layer 7, which reads the host name and path. Traffic that is not HTTP, or a need for fixed IP addresses, gets the NLB at layer 4, which forwards by address and port.
+  q{{What do you need?}}
+  q -->|website or API| s[ALB: layer 7]
+  q -->|not HTTP, or fixed IPs| f[NLB: layer 4]
+  s --> r[Reads host and path]:::key
+  f --> p[Address and port only]

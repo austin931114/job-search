@@ -1,0 +1,11 @@
+sequenceDiagram
+  accTitle: Where the public IP address lives
+  accDescr: The instance sends from its private address. The internet gateway swaps it for the public one on the way out, and swaps it back on the way in.
+  participant I as Instance
+  participant G as Internet gateway
+  participant N as Internet
+  I->>G: From private IP
+  Note over G: Swaps the addresses
+  G->>N: From public IP
+  N-->>G: To public IP
+  G-->>I: To private IP

@@ -1,0 +1,8 @@
+flowchart TD
+  accTitle: The browser works, the script times out
+  accDescr: On the same laptop, the browser uses the company proxy and gets out. The script has no proxy set, goes direct and is blocked by the firewall.
+  l([Same laptop])
+  l -->|browser| p[Company proxy]
+  l -->|script| s[No proxy set]:::key
+  p --> ok[Site opens]:::good
+  s -->|goes direct| x[Firewall blocks]:::bad

@@ -1,0 +1,11 @@
+sequenceDiagram
+  accTitle: Upload straight to S3 with a presigned URL
+  accDescr: The app asks your API for a link, gets a presigned URL, and sends the file straight to S3 with a PUT. The file does not pass through API Gateway or Lambda.
+  participant A as App
+  participant B as Your API
+  participant S as S3
+  A->>B: Ask for a link
+  B-->>A: Presigned URL
+  A->>S: PUT the file
+  Note over A,S: File skips API Gateway and Lambda
+  S-->>A: Stored

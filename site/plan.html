@@ -370,7 +370,8 @@ details.fold > .fold { margin-bottom: 0; }
       (again.length ? item('am:again', 'Repeat what you rated Not yet', mockHref(p, again.slice(0, 10)), plural(again.length, 'question')) : '') +
       item('before', 'Say who you are, out loud, in one minute', intro ? A.href.topic(intro.id) : '', 'Open') +
       item('am:stories', 'Read your stories once', P.href('behavioral.html', '', p.o.role), 'My stories') +
-      (interviews(p).length ? item('am:ask', 'Pick two questions to ask them', '#about', 'See them', data('open', 'about')) : '') + '</ul>');
+      (interviews(p).length ? item('am:ask', 'Pick two questions to ask them', '#about', 'See them', data('open', 'about')) : '') +
+      item('am:brief', 'Read one page with the likely questions and a checklist', A.href.brief(p.o), 'Last 10 minutes') + '</ul>');
   }
 
   // The whole page. open: the set that is open, else the next one. n: how many of the questions that did not fit are shown.

@@ -1,0 +1,8 @@
+flowchart TD
+  accTitle: Two routes match. Which one wins?
+  accDescr: With different ranges, the smaller, more specific range wins, so a /24 beats a /16. With the same range, a static route beats a propagated one. One exception: the VPC's own local range beats a smaller range learned from a VPN.
+  a([Two routes match]) --> q{{Same range?}}
+  q -->|no| s[Smaller range wins]:::key
+  q -->|yes| t[Static beats propagated]
+  s --> e[A /24 beats a /16]
+  s -.->|exception| x[Local beats VPN route]

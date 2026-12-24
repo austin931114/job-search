@@ -1,0 +1,10 @@
+sequenceDiagram
+  accTitle: What gets checked on a certificate
+  accDescr: The browser says which name it wants. The server, or the CDN or load balancer in front, shows its certificate. The browser checks its dates, name and chain before it sends the request, which travels encrypted.
+  participant B as Browser
+  participant S as Server or CDN
+  B->>S: Hello, I want this name
+  S-->>B: Certificate
+  Note over B: Check dates, name, chain
+  B->>S: Encrypted request
+  S-->>B: Encrypted answer
