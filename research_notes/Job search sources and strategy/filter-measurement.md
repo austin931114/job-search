@@ -2,43 +2,49 @@
 
 Two questions: how many good jobs does the filter lose, and how many bad ones does it let through? The rules are in `tools/job-rules.mjs`, in plain words and with all their numbers at the top of the file.
 
-## The test set
+## Result
 
-- 534 past postings with a decision and a text to read: 219 good (applied, or judged Apply or Consider) and 315 bad (judged no).
-- They were split by employer before any rule was written: 60% to set the rules, 40% kept aside. The part kept aside was looked at once, with the rules frozen.
-- After that look the rules were repaired, so later numbers on the same postings are not a fair test. Two blind checks on new postings replace them.
-
-## Result on the past decisions
-
-| Filter | Part of the set | Good jobs kept | Bad jobs stopped |
-|---|---|---|---|
-| Present filter (title words and place) | kept aside | 47 of 99 (47%) | 4 of 67 (6%) |
-| Its title words alone | kept aside | 78 of 99 (79%) | |
-| **New rules, frozen, first look (fair test)** | **kept aside** | **90 of 99 (91%)** | **51 of 67 (76%)** |
-| New rules, the part they were set on | 60% part | 116 of 122 | 226 of 248 |
-| New rules after all repairs (not a fair test) | all | 209 of 219 (95%) | 286 of 315 (91%) |
-
-Two cautions:
-
-- The place result of the present filter is a little too harsh here. Some boards send a "remote" mark that the saved decisions do not hold.
-- The good jobs in this set are those that somebody found and judged. Jobs that nobody ever saw are not in it.
-
-## Two blind checks on new postings
-
-A second reader (Claude Sonnet) got the full texts and the written criteria, and not the verdicts of the rules. The postings came from Ashby, Lever, Workable and the jobs that the scan had dropped. No employer appears in both checks.
-
-| Verdict of the rules | First check: worth Apply or Consider | Second check, after repairs |
+| Test | Present filter (title words and place) | New rules |
 |---|---|---|
-| `read` | 5 of 21 | 13 of 20 |
-| `maybe` | 5 of 20 | 6 of 18 |
-| `skip` | 1 of 21 | 1 of 10 |
-| **Share of the jobs that pass which are worth it** | **25%** (95% range 15 to 41%) | **46%** (95% range 32 to 61%) |
-| Share of all worthwhile jobs that pass | about 85% | about 80% |
+| Past decisions, the part kept aside: good jobs kept, of 99 | 47 (title words alone: 78) | **90** |
+| Past decisions, the part kept aside: bad jobs stopped, of 67 | 4 | **51** |
+| New postings: good jobs kept | 50% (11 of 27) | **79%** (26 of 27) |
+| New postings: bad jobs let through | 28% (20 of 63) | 34% (46 of 63) |
+| New postings: right when the rules say `read` | no such mark | **52%** (22 of 42, likely range 38 to 67%) |
 
-- The shares are weighted by how many jobs of each kind there were, because the samples took the same number from each.
-- For comparison: of the 98 new jobs that the scan of 2026-12-23 brought, 14 were worth Apply or Consider (14%). A full evaluation is stricter than this reader, so expect fewer than 46%.
-- In the second check the reader exchanged the answers of two neighbours. Its reasons show it. With the two put right, the result is 14 of 20 and 5 of 18, and the 46% becomes 45%.
-- After the second check, five small repairs followed (a town that exists in two states, pay by the month, and similar). They did not change what the past decisions show.
+The shares for new postings are carried over to the whole list, because the sample took more of the jobs that pass. That is why 26 of 27 becomes 79%: the one lost job stands for many. With 18 stopped jobs in the sample, that share is only a rough number.
+
+## The tests
+
+**1. Past decisions.** 534 postings with a decision and a text: 219 good (applied, or judged Apply or Consider) and 315 bad. They were split by employer before any rule was written, 60% to set the rules and 40% kept aside. The part kept aside was looked at once.
+
+**2. New postings, for setting the points.** A separate reader (Claude Sonnet) judged 537 new postings by their full text and the written criteria, without seeing what the rules said: 110 on the evening of 12-23, then 390 missed jobs of the last 7 days or without a date, and 37 that the rules had stopped. The points were set on these. In a check on employers left out of the setting, a good job stood above a bad one in 80 of 100 pairs, against 70 with the first points.
+
+**3. New postings, clean test.** With the rules frozen, 90 more postings were drawn from employers that no reader and no rule had seen, 8 days old or older: 42 `read`, 30 `maybe` and 18 stopped. The reader judged them, and the result was looked at once.
+
+| The rules said | Good, first version of the rules | Good, rules now |
+|---|---|---|
+| `read` | 14 of 29 (44%) | 22 of 42 (52%) |
+| `maybe` | 13 of 43 (28%) | 4 of 30 (13%) |
+| stopped | 0 of 18 | 1 of 18 (6%) |
+
+- `read` now holds 58% of all good jobs. With the first version it was 37%. So the order is better.
+- The first version lost no good job here, and the present one lost 1. 90 postings are too few to say which one is better overall.
+- After the clean test, two mistakes with places were repaired ("Anywhere in Latin America" and "EU Remote" had passed as remote US).
+
+**4. A cheap reader as the next step.** The same kind of reader judged 61 past postings that had passed the rules and had a full evaluation, without knowing the decision.
+
+| Full evaluation | Reader: apply | consider | skip |
+|---|---|---|---|
+| Good (3.5 and up), 34 | 20 | 10 | 4 |
+| Bad, 27 | 3 | 11 | 13 |
+
+So 20 of the 23 jobs it marked apply were good. `tools/pre-read.mjs` makes this a daily step: one reader, 90 postings, one minute, about 2,000 tokens each.
+
+**Two cautions**
+
+- The good jobs among the past decisions are those that somebody found and judged. Jobs that nobody ever saw are not in it.
+- In tests 2 and 3 the reader decides what is good. It is a little stricter than a full evaluation. How often two readers agree was not tested.
 
 ## What the present filter gets wrong
 
@@ -46,7 +52,7 @@ A second reader (Claude Sonnet) got the full texts and the written criteria, and
 
 - 21 of the 99 good titles hold no word on the title list.
 - "Remote" with no country, and "United States" with no remote mark, both fail its place rule. Many boards write exactly that. The cause is in `career-ops/providers/_country.mjs`.
-- On 2026-12-23 the scan dropped 8,326 rows on title or place. 380 of them pass the new rules on title and place. Their texts were read, and 48 came out as `read` and 99 as `maybe`.
+- On 2026-12-23 the scan dropped 8,326 rows on title or place. 380 of them pass the new rules on title and place, and 147 still passed after their text was read. Of the 79 newest of those, the reader called 26 good.
 
 **It lets bad jobs through,** because it never opens the posting. Of 553 jobs that passed it and then failed:
 
@@ -70,11 +76,23 @@ A second reader (Claude Sonnet) got the full texts and the written criteria, and
 - Level: senior, staff, principal, director, lead, level 4 and up, a manager of people. A mixed title such as "Mid/Senior" passes with the note "ask".
 - Pay: the middle of the range above $150,000, unless the range starts at $110,000 or less.
 - Years: 7 or more required.
-- Place: a town outside Northern Virginia, another country, "based in", or an on-site rule in the text.
+- Place: a town outside Northern Virginia, another country, a remote job for other states only, "based in", or an on-site rule in the text.
 - Travel above 30%.
-- Also: another language required, a posting that is not in English, a field that only shares a word with the target titles, an employer that is not named, commission only, part-time, closed, posted too long ago, the same job twice, or 2 applications to that employer in 30 days.
+- Also: another language required, a posting that is not in English, a field that only shares a word with the target titles, an employer that is not named, commission only, unpaid, paid by the task, part-time, no open job behind the posting, closed, posted too long ago, the same job twice, or 2 applications to that employer in 30 days.
 
-**Otherwise it gets points.** The title group gives the start (3.7 for the target roles, down to 2.7). Small steps move it: entry level +0.3, 0 to 2 years +0.2, 5 years -0.4, office days in the text -0.8, contract -0.2, coding test -0.1, and so on. 3.5 and up is `read`, 2.8 to 3.4 is `maybe`.
+**Otherwise it gets points.** The title group gives the start, from 3.7 for software and data work down to 2.7. Then small steps move it:
+
+| Up | Down |
+|---|---|
+| SQL or Python in the text +0.5 | Regular office days -0.7 |
+| Pay in the target range +0.3 | A title from a special field, such as benefits or compliance -0.6 |
+| 0 to 2 years required +0.2 | The required years must be in a special field -0.5 |
+| | 6 years -0.5, 5 years -0.4 |
+| | Pay that ends below $80,000 -0.4, and never above `maybe` |
+| | An office elsewhere is named -0.4 |
+| | Sales quota, manager title, level 3, fewer than 4 technical tools named -0.3 each |
+
+3.5 and up is `read`, 2.7 to 3.4 is `maybe`.
 
 **It says why in one line,** for example:
 
@@ -88,7 +106,7 @@ The daily scan could also get 35 more title words. On the part of the set kept a
 
 ## What the rules cannot see
 
-- Whether the work itself fits. A posting can pass on title, pay and years, and still ask for a special background (medical billing, one industry's software, mapping). In the second check this was the most common reason for a wrong `read` or `maybe`. A person or a model still has to read those jobs.
+- Whether the work itself fits. In the clean test, 13 of the 20 wrong `read` marks asked for years in one field or one tool (capital markets, fraud cases, payments, Java), and 6 had a place or time zone that the text gave away only in passing. That is why the cheap reader comes next.
 - Whether a posting is real. Greenhouse counts 18 to 22% of its postings in a quarter as ghost jobs.
 - What an application form asks.
 
