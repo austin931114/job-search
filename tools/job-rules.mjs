@@ -77,8 +77,8 @@ const PROJECT = any(['project manager', 'program manager', 'project lead', 'pmo'
 // Fields that share a keyword with a target title but are another job.
 const OTHER_FIELD = any([
   'nurs(?:e|ing)', 'clinical', 'clinician', 'therap(?:y|ist)', 'pharmac(?:y|ist)', 'physician', 'medical (?:assistant|coder|director)', 'patient', 'dental', 'veterinar(?:y|ian)', 'behavioral', 'nutrition', 'caregiver', 'social work',
-  'urban', 'land use', 'transportation planner', 'planner i(?:/ii)?', 'event', 'wedding', 'audit', 'tax', 'accountant', 'accounting', 'payroll', 'attorney', 'counsel', 'legal', 'paralegal', 'recruit(?:er|ing|ment)', 'talent acquisition', 'human resources',
-  'content', 'creative', 'copywriter', 'editor', 'video', 'graphic', 'designer', 'brand', 'social media', 'seo', 'teacher', 'instructor', 'tutor', 'faculty', 'professor', 'curriculum',
+  'urban', 'land use', 'transportation planner', 'planner i(?:/ii)?', 'events?', 'wedding', 'audit', 'tax', 'accountant', 'accounting', 'payroll', 'attorney', 'counsel', 'legal', 'paralegal', 'recruit(?:er|ing|ment)', 'talent acquisition', 'human resources',
+  'content', 'creative', 'copywriter', 'editor', 'video', 'graphic', 'designer', 'brand', 'social media', 'seo', '(?:lifecycle|content|email|growth|field|digital|brand|product|partner|performance)? ?marketing (?:specialist|coordinator|manager|associate|lead)', 'janitor(?:ial)?', 'workplace (?:specialist|coordinator|associate|experience)', 'teacher', 'instructor', 'tutor', 'faculty', 'professor', 'curriculum',
   'driver', 'warehouse', 'forklift', 'mechanic', 'welder', 'hvac', 'plumb(?:er|ing)', 'construction', 'electrical', 'electrician', 'mechanical', 'civil', 'structural', 'roadway', 'landscape', 'superintendent', 'foreman', 'estimator', 'surveyor', 'geotechnical', 'environmental', 'wastewater', 'chemist', 'chemical', 'laborator(?:y|ies)', 'biolog(?:y|ist)', 'scientist, (?:bio|chem)[a-z]*', 'manufacturing', 'machinist',
   'account executive', 'account manager,? sales', '(?<!pre-)(?<!pre )sales (?:representative|development|manager|executive|associate|consultant)', 'business development', 'sdr', 'bdr', 'field sales', 'territory', 'channel sales', 'insurance agent', 'claims', 'underwrit(?:er|ing)', 'loan', 'mortgage', 'teller', 'branch', 'real estate', 'property', 'leasing',
   'retail', 'store', 'restaurant', 'chef', 'cook', 'hospitality', 'housekeep(?:er|ing)', 'security (?:guard|officer)', 'police', 'firefighter', 'dispatcher', 'embedded', 'firmware', 'hardware engineer', 'rf engineer', 'asic', 'fpga', 'ios', 'android', 'mobile', 'game', 'unity', 'frontend', 'front-end', 'full[- ]?stack', 'product manager', 'paid (?:ads|media|social|search)', 'media buyer', 'ads', 'php', 'ruby', '\\.net', 'salesforce (?:developer|administrator|admin)', 'sap', 'workday', 'servicenow', 'expert', 'evaluator', 'annotator', 'trainer - ai', 'freelance', 'penetration', 'soc analyst',
@@ -161,6 +161,10 @@ function segmentPlace(seg) {
 const REGION = /\b(?:us|united states|remote)\b[^;·|]{0,12}\b(west|western|central|mountain|pacific|midwest|southwest|northwest)\b(?! virginia)/i;
 const OTHER_VIRGINIA = /\b(?:richmond|norfolk|virginia beach|chesapeake|newport news|hampton|suffolk|portsmouth|williamsburg|roanoke|blacksburg|lynchburg|charlottesville|harrisonburg|danville|bristol|abingdon|winchester|fredericksburg|stafford|quantico|dahlgren|king george|culpeper|warrenton|petersburg|glen allen|henrico|chesterfield|mechanicsville|staunton|waynesboro|boydton|clarksville|south hill|yorktown|wallops)\b/i;
 
+// "Candidates must be located in PST, MST or CST": people elsewhere are not wanted.
+const ZONES = /\b(?:must|need to|required to|have to|only)\b[^.\n]{0,40}\b(?:reside|live|located|based|residing|living)\b[^.\n]{0,40}\b(?:PST|PDT|PT|Pacific|MST|MDT|MT|Mountain|CST|CDT|CT|Central)\b[^.\n]{0,60}/g;
+const westOnly = (text) => { for (const m of text.matchAll(ZONES)) if (!/\b(?:EST|EDT|ET|Eastern|East)\b/i.test(m[0])) return true; return false; };
+
 // Where the job may be done: { ok: true | false | null, why }. null = not clear.
 export function checkPlace({ title = '', location = '', text = '' }) {
   const loc = String(location).trim();
@@ -189,6 +193,7 @@ export function checkPlace({ title = '', location = '', text = '' }) {
   }
   if (home) return { ok: true, why: remoteWord ? 'Virginia or remote' : 'Northern Virginia', home: true };
   if (remoteWord && excludesVirginia(text)) return { ok: false, why: 'does not hire in Virginia' };
+  if (westOnly(text)) return { ok: false, why: 'only in time zones west of Virginia' };
   const region = REGION.exec(where);
   if (region && !/\beast/i.test(where) && (remoteWord || wide)) return { ok: null, why: `US region: ${region[1]}` };
   if (remoteWord) {
@@ -377,6 +382,7 @@ export function checkJob(job, extra = {}) {
   if (QUOTA.test(text)) step('quota', 'sales quota');
   if (/technician|operat|facilit|critical/i.test(title) && FACILITIES.filter((r) => r.test(text)).length >= 4) step('facilities', 'building equipment work');
   if (facts.group === 'project' && BUILDER.test(job.company ?? '')) step('facilities', 'employer is a builder');
+  if (/\bpart[- ]?time\b(?!\s*(?:\/|or)\s*full)/i.test(`${title} ${job.location ?? ''}`)) stops.push('part-time');
   if (CLOSED.test(text)) stops.push('closed');
   if (extra.cvTools && text) {
     const asked = toolsIn(text);

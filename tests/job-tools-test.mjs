@@ -1,0 +1,131 @@
+// Tests the tools that sort job postings: the rules (tools/job-rules.mjs), the reader (tools/read-posting.mjs), the pre-screen
+// (tools/prescreen.mjs) and the board sweep (tools/board-sweep.mjs).
+// Run from the repository root: node tests/job-tools-test.mjs
+// The postings here are made up. It asks no site for anything, touches no file and does not need career-ops.
+import { LIMITS, checkJob, checkPlace, payHere, toolsIn, travelPercent, yearsNeeded } from '../tools/job-rules.mjs';
+import { fromAshby, fromGreenhouse, fromLever, fromPage, openReader, postingKey, textOf } from '../tools/read-posting.mjs';
+import { markPipeline, openRecords, readPipeline, readTracker, reason } from '../tools/prescreen.mjs';
+import { dueBoards, looksRight, sweep, SYSTEMS } from '../tools/board-sweep.mjs';
+
+let pass = 0, fail = 0;
+function check(name, ok, detail) {
+  if (ok) pass++; else fail++;
+  console.log((ok ? 'ok    ' : 'FAIL  ') + name + (ok || detail == null ? '' : ' (' + detail + ')'));
+}
+const same = (name, got, want) => check(name, JSON.stringify(got) === JSON.stringify(want), `got ${JSON.stringify(got)}, want ${JSON.stringify(want)}`);
+
+// ---------------------------------------------------------------- titles
+const REMOTE = 'Remote, United States';
+const verdict = (title, more = {}, extra = {}) => checkJob({ title, company: 'Example', location: REMOTE, ...more }, extra);
+for (const title of ['Technical Support Engineer', 'Implementation Specialist', 'Associate Data Analyst', 'Solutions Engineer I', 'Customer Success Manager', 'IT Support Specialist', 'GTM Engineer', 'Onboarding Specialist', 'Revenue Operations Analyst', 'Customer Success Manager, Mid-Market - Legal'])
+  check(`passes: ${title}`, verdict(title).verdict !== 'skip', verdict(title).line);
+for (const [title, why] of [['Senior Data Analyst', 'level'], ['Staff Engineer', 'level'], ['Team Lead, Support', 'level'], ['Software Engineer IV', 'level'], ['Manager, Customer Support', 'level'], ['Registered Nurse Analyst', 'field'], ['Events Marketing Coordinator', 'field'], ['Account Executive', 'field'], ['Customer Support Specialist - Spanish', 'language'], ['Teaching Assistant, Part-Time', 'part-time']])
+  check(`stops: ${title}`, verdict(title).stops.some((s) => s.startsWith(why)), verdict(title).line);
+check('"Mid/Senior" is no stop, but gets a note', !verdict('Data Analyst (Mid/Senior)').stops.length && /mixed level/.test(verdict('Data Analyst (Mid/Senior)').line), verdict('Data Analyst (Mid/Senior)').line);
+check('an employer that is not named is a stop', verdict('Data Analyst', { company: 'Jobgether' }).stops.includes('employer not named'));
+check('a target title scores above a manager of projects', verdict('Support Engineer').score > verdict('Project Manager').score);
+
+// ---------------------------------------------------------------- places
+for (const [location, text, ok] of [
+  ['Ashburn, VA', '', true], ['Reston, Virginia', '', true], ['Irvine, CA · Fairfax, VA', '', true], ['Remote - US', '', true], ['Remote', '', true], ['Chicago, IL or Remote, USA', '', true],
+  ['Richmond, VA', '', false], ['Springfield, OH', '', false], ['Austin, TX', '', false], ['Vienna, Austria', '', false], ['Remote - Canada', '', false], ['London, United Kingdom · Remote', '', false], ['Tel Aviv, Israel · Remote', '', false],
+  ['Remote', 'We can hire in all states except Alaska, Virginia and Hawaii.', false], ['Remote - US', 'You must live in California or Oregon.', false], ['United States', 'Candidates must be located in PST, MST or CST.', false],
+  ['Remote - US', 'Candidates must be located in the EST or CST time zone.', true], ['United States', '', null], ['', '', null],
+]) same(`place: ${location || '(none)'}${text ? ` + "${text.slice(0, 40)}..."` : ''}`, checkPlace({ title: 'Data Analyst', location, text }).ok, ok);
+same('a remote label with office days elsewhere is unclear', checkPlace({ title: 'Data Analyst', location: 'New York · Remote', text: 'This is a hybrid role in our New York office three days a week.' }).ok, null);
+
+// ---------------------------------------------------------------- pay
+const pay = (text) => { const p = payHere(text); return p && [Math.round(p.lo), Math.round(p.hi)]; };
+same('pay: a yearly range', pay('The base pay is $85,000 - $110,000 per year.'), [85000, 110000]);
+same('pay: thousands with K', pay('$90K-$120K'), [90000, 120000]);
+same('pay: an hourly range becomes a yearly one', pay('$40 - $50 per hour'), [83200, 104000]);
+same('pay: money that is not pay is left out', pay('We raised $50,000,000 to $60,000,000 in funding. A $25,000 - $30,000 stipend.'), null);
+same('pay: the range that names Virginia wins', pay('California: $150,000 - $190,000.\n'.padEnd(400, ' ') + 'Virginia: $100,000 - $120,000.'), [100000, 120000]);
+check('pay mostly over the ceiling is a stop', verdict('Data Analyst', { pay: '$160,000 - $200,000' }).stops.some((s) => s.startsWith('pay')));
+check('a wide range that starts low is no stop', !verdict('Data Analyst', { pay: '$100,000 - $210,000' }).stops.length, verdict('Data Analyst', { pay: '$100,000 - $210,000' }).line);
+check(`pay that ends under $${LIMITS.payFloor} is at most maybe`, verdict('Support Engineer', { pay: '$55,000 - $70,000' }).verdict !== 'read');
+check('no pay is no stop', !verdict('Support Engineer').stops.length);
+
+// ---------------------------------------------------------------- years, travel, the rest
+const years = (min) => ({ years: { min, display: `${min}+` } });
+check('7 years required is a stop, 6 is not', verdict('Data Analyst', {}, years(7)).stops.length === 1 && !verdict('Data Analyst', {}, years(6)).stops.length);
+check('fewer years score higher', verdict('Data Analyst', {}, years(2)).score > verdict('Data Analyst', {}, years(5)).score);
+same('"6+ years of data work, ideally on BigQuery" requires 6', yearsNeeded({ min: null, mentions: [{ kind: 'preferred', floor: 6, quote: '6+ years of data work, ideally on BigQuery' }] }), { min: 6, display: '6+' });
+same('"ideally 5+ years" requires none', yearsNeeded({ min: null, mentions: [{ kind: 'preferred', floor: 5, quote: 'ideally 5+ years of data work' }] }), null);
+same('travel: the highest number counts', travelPercent('Travel up to 25% of the time. Some weeks need travel of 10-40%.'), 40);
+check('travel over the limit is a stop', verdict('Support Engineer', { text: 'You will travel up to 50% of the time.' }).stops.some((s) => s.startsWith('travel')));
+check('a closed posting is a stop', verdict('Support Engineer', { text: 'We are no longer accepting applications.' }).stops.includes('closed'));
+same('tools named in a text', [...toolsIn('Python, SQL and Power BI; AWS a plus')].sort(), ['aws', 'power bi', 'python', 'sql']);
+check('every result has a reason in one line', ['Data Analyst', 'Senior Nurse'].every((t) => /^(?:read|maybe|skip)/.test(verdict(t).line) && !verdict(t).line.includes('\n')));
+
+// ---------------------------------------------------------------- reading a posting
+same('one key for two links of one job', postingKey('https://boards.greenhouse.io/acme/jobs/123?gh_src=x'), postingKey('https://acme.com/careers?gh_jid=123'));
+same('text of a page', textOf('&lt;p&gt;One&amp;nbsp;two&lt;/p&gt;&lt;ul&gt;&lt;li&gt;three&lt;/li&gt;&lt;/ul&gt;'), 'One two\n- three');
+const gh = fromGreenhouse({ title: 'Analyst', company_name: 'Acme', location: { name: 'Remote' }, content: '<p>Hi</p>', pay_input_ranges: [{ min_cents: 9000000, max_cents: 11000000, title: 'US' }], first_published: '2026-12-20T10:00:00Z', questions: [{ label: 'Why us?' }] });
+same('Greenhouse: pay, date and questions', [gh.pay, gh.posted, gh.questions], ['$90,000 - $110,000 US', '2026-12-20', ['Why us?']]);
+const ashby = { jobs: [{ id: 'AB', title: 'Analyst', location: 'Boston', isRemote: true, descriptionPlain: 'Hi', publishedAt: '2026-12-21', compensation: { scrapeableCompensationSalarySummary: '$80K - $100K' } }] };
+same('Ashby: place with the remote flag, and pay', [fromAshby(ashby, 'ab').location, fromAshby(ashby, 'ab').pay], ['Boston · Remote', '$80K - $100K']);
+same('Ashby: a job that is gone', fromAshby(ashby, 'cd'), { closed: true });
+same('Lever: pay by the hour', fromLever({ text: 'Analyst', categories: { location: 'Reston' }, salaryRange: { min: 40, max: 50, interval: 'per-hour-wage' }, createdAt: 1766275200000 }).pay, '$40 - $50 an hour');
+const page = fromPage('<script type="application/ld+json">{"@type":"JobPosting","title":"Analyst","description":"&lt;p&gt;Hi&lt;/p&gt;","datePosted":"2026-12-01","jobLocationType":"TELECOMMUTE","applicantLocationRequirements":{"name":"USA"},"baseSalary":{"currency":"USD","value":{"minValue":90000,"maxValue":99000,"unitText":"YEAR"}}}</script>');
+same('a page with a JobPosting block', [page.location, page.pay, page.text], ['Remote · USA', '$90,000 - $99,000', 'Hi']);
+same('a page without one', fromPage('<p>Jobs</p>'), null);
+
+let asked = 0;
+const refusing = openReader({ delayMs: 0, cacheMs: 0, get: async () => { asked++; throw Object.assign(new Error('HTTP 429'), { status: 429 }); } });
+for (let i = 1; i <= 5; i++) await refusing.read(`https://job-boards.greenhouse.io/acme/jobs/${i}`);
+same('after 2 refusals a site is left alone', asked, 2);
+const gone = openReader({ delayMs: 0, cacheMs: 0, get: async () => { throw Object.assign(new Error('HTTP 404'), { status: 404 }); } });
+same('a posting that is gone is closed', await gone.read('https://job-boards.greenhouse.io/acme/jobs/1'), { closed: true });
+let opened = 0;
+const careful = openReader({ delayMs: 0, cacheMs: 0, fallback: async () => null, page: async () => { opened++; return ''; }, allowed: async () => false });
+await careful.read('https://example.com/jobs/1');
+await careful.read('https://www.linkedin.com/jobs/view/1');
+same("a page that the site's robots.txt does not allow is not opened, nor is LinkedIn", opened, 0);
+
+// ---------------------------------------------------------------- the tracker and pipeline.md
+const TRACKER = `| # | Date | Company | Role | Score | Status | PDF | Report | Notes | URL |
+|---|------|---------|------|-------|--------|-----|--------|-------|-----|
+| 1 | 2026-12-10 | Acme Inc | Data Analyst | 4.0/5 | Applied | - | - | - | https://jobs.ashbyhq.com/acme/00000000-0000-0000-0000-000000000001 |
+| 2 | 2026-12-12 | Acme | Support Engineer | 4.0/5 | Applied | - | - | - | https://example.com/2 |
+| 3 | 2026-12-12 | Beta | Support Engineer | 3.0/5 | Evaluated | - | - | - | https://example.com/3 |`;
+const PIPELINE = `# Pipeline
+
+## Pending
+
+- [ ] https://example.com/a | Gamma | Data Analyst | Remote | posted: 2026-12-20
+- [ ] https://example.com/b | Delta | Nurse | Remote
+- [ ] https://example.com/c | Omega | Data Analyst | Remote | note: triage PASS 4.0
+
+## Processed
+
+- [x] #-- | https://example.com/z | skipped (triage: closed)
+`;
+same('tracker rows and which were sent', readTracker(TRACKER).map((r) => [r.n, r.company, r.sent]), [[1, 'Acme Inc', true], [2, 'Acme', true], [3, 'Beta', false]]);
+const waiting = readPipeline(PIPELINE);
+same('pipeline.md: section, title and date', waiting.map((j) => [j.section, j.title, j.posted]).slice(0, 3), [['pending', 'Data Analyst', '2026-12-20'], ['pending', 'Nurse', ''], ['pending', 'Data Analyst', '']]);
+const records = openRecords({ today: '2026-12-23', files: { tracker: '/none', pipeline: '/none', history: '/none' } });
+same('no files, no flags', records.flag({ url: 'https://example.com/9', company: 'Acme', title: 'Data Analyst' }), null);
+const job = (i, v, line) => ({ ...waiting[i], pipelineLine: waiting[i].line, verdict: v, score: 3.9, line });
+const saved = markPipeline(PIPELINE, [job(0, 'read', 'read 3.9: $80K-$90K, remote US'), job(1, 'skip', 'skip: field: Nurse')], '2026-12-23');
+check('a job that passes keeps its line and gets a note', saved.text.includes('posted: 2026-12-20 | note: rules read 3.9 (2026-12-23): $80K-$90K, remote US'));
+check('a job the rules stop moves to Processed with the reason', !saved.text.includes('- [ ] https://example.com/b') && saved.text.trimEnd().endsWith('- [x] #-- | https://example.com/b | skipped (rules 2026-12-23: Delta Nurse: field: Nurse)'), saved.text.split('\n').slice(-3).join(' // '));
+check('the other lines stay as they are', saved.text.includes('- [ ] https://example.com/c | Omega | Data Analyst | Remote | note: triage PASS 4.0'));
+const quiet = markPipeline(PIPELINE, [{ ...job(1, 'read', 'read 3.9: x'), addon: ['x'] }], '2026-12-23');
+same('a job the add-on rules out leaves no trace in the file', quiet.text, PIPELINE);
+same('the reason without its verdict', [reason({ line: 'read 3.9: a: b' }), reason({ line: 'skip: pay: $1' })], ['a: b', 'pay: $1']);
+
+// ---------------------------------------------------------------- the board sweep
+const known = { busy: [200, '2026-12-22', '2026-12-20'], quiet: [200, '2026-12-20', ''], old: [200, '2026-12-10', '2026-10-01'], gone: [404, '2026-12-20', ''], today: [200, '2026-12-23', '2026-12-22'] };
+same('busy boards first, then unread ones, then those a week old', dueBoards(['gone', 'old', 'quiet', 'new', 'busy', 'today'], known, '2026-12-23'), ['busy', 'new', 'old']);
+check('looksRight: title and place', looksRight({ title: 'Data Analyst', company: 'x', place: 'Reston, VA' }) && !looksRight({ title: 'Data Analyst', company: 'x', place: 'Austin, TX' }) && !looksRight({ title: 'Data Analyst', company: 'x', place: 'Seattle' }));
+const boards = { a: { jobs: [{ id: 1, title: 'Data Analyst', location: { name: 'Remote - US' }, first_published: '2026-12-20' }, { id: 2, title: 'Senior Data Analyst', location: { name: 'Remote - US' } }] } };
+const state = {};
+const got = await sweep(SYSTEMS.greenhouse, ['a', 'b'], state, { today: '2026-12-23', until: Date.now() + 5000, gapMs: 0, get: async (url) => { const b = /boards\/([^/]+)/.exec(url)[1]; if (!boards[b]) throw Object.assign(new Error('HTTP 404'), { status: 404 }); return boards[b]; } });
+same('a sweep keeps the fitting job and remembers both boards', [got.jobs.map((j) => j.url), state], [['https://job-boards.greenhouse.io/a/jobs/1'], { a: [200, '2026-12-23', '2026-12-20'], b: [404, '2026-12-23', ''] }]);
+let calls = 0;
+const stop = await sweep(SYSTEMS.greenhouse, Array.from({ length: 100 }, (_, i) => `b${i}`), {}, { today: '2026-12-23', until: Date.now() + 5000, gapMs: 0, get: async () => { calls++; throw Object.assign(new Error('HTTP 429'), { status: 429 }); } });
+check('a sweep stops when a system refuses', calls <= 11 && stop.count.read === 0, `${calls} requests`);
+
+console.log(`\n${pass} passed, ${fail} failed`);
+process.exitCode = fail ? 1 : 0;

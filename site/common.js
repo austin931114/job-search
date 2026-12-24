@@ -196,7 +196,7 @@
   var MENU = [
     ['plan', 'My plan', 'plan.html prepare.html study.html'],
     ['topics.html', 'Questions', 'topics.html learn.html terms.html subjects.html subject.html guide.html interview.html'],
-    ['practice.html', 'Practice', 'practice.html mock.html case.html quiz.html scenarios.html'],
+    ['practice.html', 'Practice', 'practice.html mock.html case.html quiz.html scenarios.html listen.html'],
     ['behavioral.html', 'My stories', 'behavioral.html workstyles.html']
   ];
   var PAGES = MENU.reduce(function (a, m) { return a.concat(m[2].split(' ')); }, ['index.html', 'home.html']);

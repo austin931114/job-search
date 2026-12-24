@@ -1,0 +1,195 @@
+#!/usr/bin/env node
+// Finds new jobs on every public Greenhouse, Ashby and Lever job board, about 15,000 employers.
+// career-ops has a sweep of its own (scan-ats-full.mjs), but it asks without a pause: on
+// 2026-12-22 Greenhouse refused 7,751 of its 8,333 boards. This tool asks each system 5 times a
+// second. On 2026-12-23 Greenhouse answered for all 8,091 boards that way, in 27 minutes.
+//
+// What a run does:
+//   1. Takes the board names from career-ops' own list of employers.
+//   2. Reads the boards that are due. A board that had a fitting job in the last 45 days is due every
+//      day, any other board once a week, and a name without a board every 60 days. A run stops
+//      after --minutes; what is left comes first in the next run.
+//   3. Keeps the jobs that pass the title and place rules (job-rules.mjs), are not too old
+//      (max_posting_age_days in portals.yml), are not blacklisted, and are not in the scan log,
+//      pipeline.md, the tracker or an earlier run.
+//   4. Opens each of them and applies all the rules (prescreen.mjs).
+//   5. Adds the `read` and `maybe` jobs under Pending in pipeline.md, each with its reason in a note.
+// What it knows about each board stays in career-data/data/cache/, which is not in git. Without that
+// file (a new computer) the first runs read every board once, --minutes at a time.
+//
+// It stops asking a system that refuses 3 requests (HTTP 403 or 429). Run it again the next day,
+// and never work around a refusal.
+//
+// Usage, from the repository root:
+//   node tools/board-sweep.mjs                    read the due boards for at most 10 minutes
+//   node tools/board-sweep.mjs --minutes 30       for at most 30 minutes
+//   node tools/board-sweep.mjs --ats ashby,lever  only these systems
+//   node tools/board-sweep.mjs --dry-run          change no file in the repository
+//   node tools/board-sweep.mjs --index <file>     another file for what it knows about the boards
+//   node tools/board-sweep.mjs --json <file>      also write the results to a file
+
+import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { checkJob } from './job-rules.mjs';
+import { fromAshby, fromLever, getJson, openReader, postingKey } from './read-posting.mjs';
+import { ROOT, addToPipeline, isoDay, load, openRecords, report, screen } from './prescreen.mjs';
+
+const INDEX = join(ROOT, 'career-data', 'data', 'cache', 'job-boards.json');
+const GAP_MS = 200; // between two requests to one system
+const IN_FLIGHT = 8;
+const MAX_REFUSALS = 3;
+const BUSY_DAYS = 45;
+const QUIET_DAYS = 7;
+const GONE_DAYS = 60;
+const DAY = 24 * 60 * 60 * 1000;
+
+const dayOf = (value) => { const d = new Date(value ?? NaN); return Number.isNaN(d.getTime()) ? '' : d.toISOString().slice(0, 10); };
+const enc = encodeURIComponent;
+// For each system: the address of a board, and its jobs as { url, company, title, place, posted, posting }.
+// `posting` is the whole posting where the board already sends it.
+export const SYSTEMS = {
+  greenhouse: {
+    board: (b) => `https://boards-api.greenhouse.io/v1/boards/${enc(b)}/jobs`,
+    jobs: (data, b) => (data.jobs ?? []).map((j) => ({ url: `https://job-boards.greenhouse.io/${b}/jobs/${j.id}`, company: j.company_name || b, title: j.title, place: j.location?.name ?? '', posted: dayOf(j.first_published ?? j.updated_at) })),
+  },
+  ashby: {
+    board: (b) => `https://api.ashbyhq.com/posting-api/job-board/${enc(b)}?includeCompensation=true`,
+    jobs: (data, b) => (data.jobs ?? []).filter((j) => j.isListed !== false).map((j) => { const posting = fromAshby({ jobs: [j] }, String(j.id).toLowerCase()); return { url: `https://jobs.ashbyhq.com/${enc(b)}/${j.id}`, company: b, title: j.title, place: posting.location, posted: posting.posted, posting }; }),
+  },
+  lever: {
+    board: (b) => `https://api.lever.co/v0/postings/${enc(b)}?mode=json`,
+    jobs: (data, b) => (Array.isArray(data) ? data : []).map((j) => { const posting = fromLever(j); return { url: `https://jobs.lever.co/${enc(b)}/${j.id}`, company: b, title: j.text, place: posting.location, posted: posting.posted, posting }; }),
+  },
+};
+
+// Does the job pass on title and place alone?
+export function looksRight(job) {
+  const r = checkJob({ title: job.title, company: job.company, location: job.place });
+  return !r.stops.length && r.facts.group !== 'far' && r.facts.group !== 'model' && !/^place (?:unclear|not stated)/.test(r.facts.place);
+}
+
+// Which boards to read now, the most useful first. known = { name: [status, last read, newest fitting job] }
+export function dueBoards(names, known, today) {
+  const age = (day) => (day ? (Date.parse(today) - Date.parse(day)) / DAY : Infinity);
+  const rank = (name) => {
+    const [status, read, fit] = known[name] ?? [];
+    if (!read) return 1; // never read
+    if (age(read) < 1) return null;
+    if (status === 404) return age(read) >= GONE_DAYS ? 3 : null;
+    if (age(fit) <= BUSY_DAYS) return 0;
+    return age(read) >= QUIET_DAYS ? 2 : null;
+  };
+  return names.map((name) => ({ name, rank: rank(name), read: known[name]?.[1] ?? '' }))
+    .filter((b) => b.rank !== null)
+    .sort((a, b) => a.rank - b.rank || a.read.localeCompare(b.read))
+    .map((b) => b.name);
+}
+
+// Reads the boards of one system until the list or the time is over, or the system refuses.
+export async function sweep(system, names, known, { today, until, get = getJson, gapMs = GAP_MS, log = () => {} }) {
+  const jobs = [];
+  const count = { read: 0, gone: 0, failed: 0, refused: 0, jobs: 0 };
+  let next = 0, slot = Date.now();
+  const worker = async () => {
+    while (next < names.length && count.refused < MAX_REFUSALS && Date.now() < until) {
+      const name = names[next++];
+      const wait = slot - Date.now();
+      slot = Math.max(slot, Date.now()) + gapMs;
+      if (wait > 0) await new Promise((r) => setTimeout(r, wait));
+      try {
+        const found = system.jobs(await get(system.board(name)), name);
+        const right = found.filter((j) => (!j.posted || Date.parse(today) - Date.parse(j.posted) <= BUSY_DAYS * DAY) && looksRight(j));
+        known[name] = [200, today, right.map((j) => j.posted || today).sort().at(-1) ?? known[name]?.[2] ?? ''];
+        jobs.push(...right);
+        count.read++;
+        count.jobs += found.length;
+      } catch (err) {
+        if (err?.status === 404) { known[name] = [404, today, '']; count.gone++; }
+        else if (err?.status === 403 || err?.status === 429) count.refused++;
+        else count.failed++;
+      }
+      const done = count.read + count.gone + count.failed;
+      if (done % 500 === 0) log(`${done} of ${names.length} boards`);
+    }
+  };
+  await Promise.all(Array.from({ length: IN_FLIGHT }, worker));
+  return { jobs, count, left: names.length - next };
+}
+
+// ── The command ─────────────────────────────────────────────────────
+
+function parseArgs(argv) {
+  const opts = { ats: Object.keys(SYSTEMS), minutes: 10, dryRun: false, index: INDEX, json: null };
+  for (let i = 0; i < argv.length; i++) {
+    if (argv[i] === '--dry-run') opts.dryRun = true;
+    else if (argv[i] === '--ats') opts.ats = String(argv[++i]).split(',').map((s) => s.trim());
+    else if (argv[i] === '--minutes') opts.minutes = Number(argv[++i]);
+    else if (argv[i] === '--index' || argv[i] === '--json') opts[argv[i].slice(2)] = argv[++i];
+    else return null;
+  }
+  return opts.minutes > 0 && opts.ats.every((a) => SYSTEMS[a]) ? opts : null;
+}
+const readIndex = (file) => { try { return JSON.parse(readFileSync(file, 'utf8')); } catch { return {}; } };
+
+async function main() {
+  const opts = parseArgs(process.argv.slice(2));
+  if (!opts) {
+    console.error('Usage: node tools/board-sweep.mjs [--minutes 10] [--ats greenhouse,ashby,lever] [--dry-run] [--index file] [--json file]');
+    process.exit(1);
+  }
+  if (!existsSync(join(ROOT, 'career-ops', 'scan-ats-full.mjs'))) {
+    console.error('career-ops/ is not installed in this folder. README.md has the setup steps.');
+    process.exit(1);
+  }
+  const today = isoDay();
+  const log = (s) => process.stderr.write(`[${new Date().toTimeString().slice(0, 8)}] board-sweep: ${s}\n`);
+  const directory = await load('scan-ats-full.mjs');
+  const scan = await load('scan.mjs');
+  const { loadYaml } = await load('lib/yaml-document.mjs');
+  const { parseScanHistoryLine, scanHistoryDataLines } = await load('lib/scan-history-columns.mjs');
+  const maxAge = loadYaml(readFileSync(join(ROOT, 'career-data', 'portals.yml'), 'utf8')).max_posting_age_days ?? BUSY_DAYS;
+  const index = readIndex(opts.index);
+  index.boards ??= {};
+  index.jobs ??= {}; // job key: the day a run checked it
+  const records = openRecords({ today });
+  const seen = new Set([...Object.keys(index.jobs), ...records.pipeline.map((j) => postingKey(j.url)), ...records.tracker.flatMap((r) => r.links.map(postingKey))]);
+  if (existsSync(records.files.history)) for (const line of scanHistoryDataLines(readFileSync(records.files.history, 'utf8'))) {
+    const r = parseScanHistoryLine(line);
+    // What the scanner dropped on title or place gets a second look here.
+    if (r.status !== 'skipped_title' && r.status !== 'skipped_location') seen.add(postingKey(r.url));
+  }
+  const blacklist = scan.loadBlacklist();
+  const until = Date.now() + opts.minutes * 60_000;
+  const found = [];
+  await Promise.all(opts.ats.map(async (ats) => {
+    const source = directory.SOURCES[ats];
+    const { list, status } = await directory.loadCompanyList(ats, source.dataset, source.parseDataset, opts.dryRun ? { cacheDir: join(tmpdir(), 'job-search-boards') } : {});
+    const known = (index.boards[ats] ??= {});
+    const names = [...new Set([...list.map(String), ...Object.keys(known)])];
+    const due = dueBoards(names, known, today);
+    log(`${ats}: ${due.length} of ${names.length} boards are due${status === 'ok' ? '' : ` (board list: ${status})`}`);
+    const r = await sweep(SYSTEMS[ats], due, known, { today, until, log: (s) => log(`${ats}: ${s}`) });
+    log(`${ats}: ${r.count.read} boards with ${r.count.jobs.toLocaleString('en-US')} jobs read, ${r.count.gone} gone, ${r.count.failed} failed${r.left ? `, ${r.left} left for the next run` : ''}${r.count.refused ? `, ${r.count.refused} REFUSED${r.count.refused >= MAX_REFUSALS ? ', stopped' : ''}` : ''}`);
+    found.push(...r.jobs);
+  }));
+  const fresh = [...new Map(found.map((j) => [postingKey(j.url), j])).entries()]
+    .filter(([key, j]) => !seen.has(key) && !(j.posted && Date.parse(today) - Date.parse(j.posted) > maxAge * DAY) && !scan.findBlacklistEntry(blacklist, j.company, j.url)).map(([, j]) => j);
+  log(`${found.length} jobs pass on title and place, ${fresh.length} of them are new`);
+  const whole = new Map(fresh.filter((j) => j.posting).map((j) => [j.url, j.posting]));
+  const reader = openReader();
+  const results = await screen(fresh.map(({ posting, ...j }) => j), { records, today, log, reader: { read: async (url) => whole.get(url) ?? reader.read(url) } });
+  report(results);
+  for (const j of results) if (j.verdict !== 'unread') index.jobs[postingKey(j.url)] = today;
+  for (const [key, checked] of Object.entries(index.jobs)) if (Date.parse(today) - Date.parse(checked) > 120 * DAY) delete index.jobs[key];
+  if (!opts.dryRun) console.log(`\n${await addToPipeline(results, 'board-sweep', today)} jobs added under Pending in pipeline.md.`);
+  if (!opts.dryRun || opts.index !== INDEX) {
+    mkdirSync(dirname(opts.index), { recursive: true });
+    writeFileSync(`${opts.index}.new`, JSON.stringify(index));
+    renameSync(`${opts.index}.new`, opts.index);
+  }
+  if (opts.json) writeFileSync(opts.json, JSON.stringify(results.filter((j) => !j.addon).map(({ line, addon, addonNotes, ...j }) => ({ ...j, line })), null, 1));
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) await main();

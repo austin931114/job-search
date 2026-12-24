@@ -1,0 +1,6690 @@
+{
+ "bank": "amazon",
+ "rows": [
+  {
+   "id": "B001",
+   "ref": "sup-dep-basics",
+   "jobs": [
+    "aws-support",
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "Which deployment strategies do you know, and when do you use rolling, blue/green or canary?",
+   "src": [
+    "Prepfully, cloud support engineer list, 2024",
+    "https://prepfully.com/interview-questions/amazon/cloud-support-engineer?type=Systems%2FLinux"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "B001-2",
+   "ref": "sup-dep-basics",
+   "jobs": [
+    "aws-support",
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "Which deployment strategies do you know, and when do you use rolling, blue/green or canary?",
+   "src": [
+    "Glassdoor, cloud support engineer II, no date",
+    "https://www.glassdoor.com/Interview/Technical-Deployment-Strategies-how-to-use-them-How-to-configure-servers-Docker-Docker-networking-Host-Bridge-Docke-QTN_6901876.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B002",
+   "ref": "sup-chd-config",
+   "jobs": [
+    "aws-support",
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "How do you configure many servers, and how does Ansible connect to them?",
+   "src": [
+    "Prepfully, cloud support engineer list, 2026",
+    "https://prepfully.com/interview-questions/amazon/cloud-support-engineer?type=Systems%2FLinux"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "B002-2",
+   "ref": "sup-chd-config",
+   "jobs": [
+    "aws-support",
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "How do you configure servers?",
+   "src": [
+    "Glassdoor, cloud support engineer II, no date",
+    "https://www.glassdoor.com/Interview/Technical-Deployment-Strategies-how-to-use-them-How-to-configure-servers-Docker-Docker-networking-Host-Bridge-Docke-QTN_6901876.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B003",
+   "ref": "sup-chd-config",
+   "jobs": [
+    "aws-support",
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "How would you install a package on 1,000 servers, and what if some of them fail?",
+   "src": [
+    "Prepfully, cloud support engineer list, 2023",
+    "https://prepfully.com/interview-questions/amazon/cloud-support-engineer?type=Systems%2FLinux"
+   ],
+   "year": 2023
+  },
+  {
+   "id": "B004",
+   "ref": "devops#image",
+   "jobs": [
+    "aws-support",
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "What is Docker for, and what are images, layers and a Dockerfile?",
+   "src": [
+    "Prepfully, cloud support engineer list, 2024",
+    "https://prepfully.com/interview-questions/amazon/cloud-support-engineer?type=Systems%2FLinux"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "B004-2",
+   "ref": "devops#image",
+   "jobs": [
+    "aws-support",
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "What is Docker for, and what are images, layers and a Dockerfile?",
+   "src": [
+    "Glassdoor, cloud support engineer II, no date",
+    "https://www.glassdoor.com/Interview/Technical-Deployment-Strategies-how-to-use-them-How-to-configure-servers-Docker-Docker-networking-Host-Bridge-Docke-QTN_6901876.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B004-3",
+   "ref": "devops#image",
+   "jobs": [
+    "aws-support",
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "What is Docker for, and what are images, layers and a Dockerfile?",
+   "src": [
+    "Glassdoor, cloud support engineer II, no date",
+    "https://www.glassdoor.com/Interview/Amazon-Cloud-Support-Engineer-II-Interview-Questions-EI_IE6036.0,6_KO7,32.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B005",
+   "ref": "network#docker",
+   "jobs": [
+    "aws-support",
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "How does Docker networking work, and what is the difference between host and bridge mode?",
+   "src": [
+    "Glassdoor, cloud support engineer (DevOps), 2019",
+    "https://www.glassdoor.com/Interview/Amazon-Cloud-Support-Engineer-DevOps-Interview-Questions-EI_IE6036.0,6_KO7,36.htm"
+   ],
+   "year": 2019
+  },
+  {
+   "id": "B005-2",
+   "ref": "network#docker",
+   "jobs": [
+    "aws-support",
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "How does Docker networking work, and what is the difference between host and bridge mode?",
+   "src": [
+    "Glassdoor, cloud support engineer II, no date",
+    "https://www.glassdoor.com/Interview/Technical-Deployment-Strategies-how-to-use-them-How-to-configure-servers-Docker-Docker-networking-Host-Bridge-Docke-QTN_6901876.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B006",
+   "ref": "linux#container",
+   "jobs": [
+    "aws-support",
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "What is the difference between a container and a virtual machine?",
+   "src": [
+    "Glassdoor, cloud support engineer II, no date",
+    "https://www.glassdoor.com/Interview/Technical-Deployment-Strategies-how-to-use-them-How-to-configure-servers-Docker-Docker-networking-Host-Bridge-Docke-QTN_6901876.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B007",
+   "ref": "linux#container",
+   "jobs": [
+    "aws-support",
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "How does the Linux kernel keep containers apart from each other?",
+   "src": [
+    "Glassdoor, cloud support engineer II, no date",
+    "https://www.glassdoor.com/Interview/Technical-Deployment-Strategies-how-to-use-them-How-to-configure-servers-Docker-Docker-networking-Host-Bridge-Docke-QTN_6901876.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B008",
+   "ref": "sup-chd-k8s",
+   "jobs": [
+    "aws-support",
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "Explain the parts of a Kubernetes cluster and what each one does.",
+   "src": [
+    "interview.tw, cloud support engineer, 2025",
+    "https://interview.tw/i/6988ae1b4705a8a6cf09eff9"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "B008-2",
+   "ref": "sup-chd-k8s",
+   "jobs": [
+    "aws-support",
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "Explain the parts of a Kubernetes cluster and what each one does.",
+   "src": [
+    "Glassdoor, cloud support engineer, no date",
+    "https://www.glassdoor.co.in/Interview/Amazon-Web-Services-Cloud-Support-Engineer-Interview-Questions-EI_IE7470741.0,19_KO20,42.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B008-3",
+   "ref": "sup-chd-k8s",
+   "jobs": [
+    "aws-support",
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "What is Kubernetes, and what does it do?",
+   "src": [
+    "Prepfully, cloud support engineer list, 2021",
+    "https://prepfully.com/interview-questions/amazon/cloud-support-engineer?type=Systems%2FLinux"
+   ],
+   "year": 2021
+  },
+  {
+   "id": "B009",
+   "ref": "devops#pipe",
+   "jobs": [
+    "aws-support",
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "What do CI and CD mean? Walk me through a pipeline.",
+   "src": [
+    "Prepfully, cloud support engineer list, 2023",
+    "https://prepfully.com/interview-questions/amazon/cloud-support-engineer?type=Systems%2FLinux"
+   ],
+   "year": 2023
+  },
+  {
+   "id": "B009-2",
+   "ref": "devops#pipe",
+   "jobs": [
+    "aws-support",
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "What do CI and CD mean? Walk me through a pipeline.",
+   "src": [
+    "Glassdoor, cloud support engineer, no date",
+    "https://www.glassdoor.ca/Interview/Amazon-Cloud-Support-Engineer-Interview-Questions-EI_IE6036.0,6_KO7,29.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B010",
+   "ref": "sup-dep-terraform",
+   "jobs": [
+    "aws-support",
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "What do Terraform state, plan and apply do?",
+   "src": [
+    "Glassdoor, cloud support engineer II, no date",
+    "https://www.glassdoor.com/Interview/Amazon-Cloud-Support-Engineer-II-Interview-Questions-EI_IE6036.0,6_KO7,32.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B011",
+   "ref": "design#app",
+   "jobs": [
+    "aws-support",
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "Describe how you would deploy an application from end to end: servers, network and database.",
+   "src": [
+    "Glassdoor, cloud support engineer, no date",
+    "https://www.glassdoor.com/Interview/Amazon-Web-Services-Cloud-Support-Engineer-Interview-Questions-EI_IE7470741.0,19_KO20,42.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B012",
+   "ref": "sup-dep-asg",
+   "jobs": [
+    "aws-support",
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "How do a load balancer and an Auto Scaling group work together?",
+   "src": [
+    "Blind, cloud support engineer (deployment), 2021",
+    "https://www.teamblind.com/post/tips-for-clearing-amz-cloud-support-engineer-deployment-4efdxxdr"
+   ],
+   "year": 2021
+  },
+  {
+   "id": "B013",
+   "ref": "sup-dep-asg",
+   "jobs": [
+    "aws-support",
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "How do you update an Auto Scaling group without downtime, and what if the refresh stops halfway?",
+   "src": [
+    "Prepfully, cloud support engineer list, 2023",
+    "https://prepfully.com/interview-questions/amazon/cloud-support-engineer?type=Systems%2FLinux"
+   ],
+   "year": 2023
+  },
+  {
+   "id": "B014",
+   "ref": "devops#dexit",
+   "jobs": [
+    "aws-support",
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "Seven containers were running and two have stopped. How do you find out why?",
+   "src": [
+    "Prepfully, cloud support engineer list, 2021",
+    "https://prepfully.com/interview-questions/amazon/cloud-support-engineer?type=Systems%2FLinux&page=2"
+   ],
+   "year": 2021
+  },
+  {
+   "id": "B015",
+   "ref": "sup-chd-k8s",
+   "jobs": [
+    "aws-support",
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "Calls between microservices on EKS are slow now and then. What could cause it?",
+   "src": [
+    "Interview Kickstart, cloud support engineer list, 2024",
+    "https://interviewkickstart.com/blogs/interview-questions/aws-cloud-support-engineer-interview-questions"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "B016",
+   "ref": "sup-chd-cfn2",
+   "jobs": [
+    "aws-support",
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "Read this short infrastructure template or command. What does it do, and what is wrong with it?",
+   "src": [
+    "Interview Kickstart, cloud support engineer list, 2024",
+    "https://interviewkickstart.com/blogs/interview-questions/aws-cloud-support-engineer-interview-questions"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "B017",
+   "ref": "sup-dep-terraform",
+   "jobs": [
+    "aws-support",
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "How would you set up infrastructure as code safely for many teams?",
+   "src": [
+    "Interview Kickstart, cloud support engineer list, 2024",
+    "https://interviewkickstart.com/blogs/interview-questions/aws-cloud-support-engineer-interview-questions"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "B018",
+   "ref": "devops#apply",
+   "jobs": [
+    "aws-support",
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "A Terraform apply stopped partway with an error. What state are you in, and what now?",
+   "src": [
+    "HashiCorp docs, Terraform apply",
+    "https://developer.hashicorp.com/terraform/tutorials/cli/apply"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B019",
+   "ref": "devops#state",
+   "jobs": [
+    "aws-support",
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "Every Terraform run fails because the state is locked. What do you do?",
+   "src": [
+    "HashiCorp docs, Terraform state locking",
+    "https://developer.hashicorp.com/terraform/language/state/locking"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B020",
+   "ref": "devops#drift",
+   "jobs": [
+    "aws-support",
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "Someone changed a resource in the console. How do you bring Terraform back in line?",
+   "src": [
+    "HashiCorp docs, Terraform state",
+    "https://developer.hashicorp.com/terraform/language/state"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B021",
+   "ref": "sup-dep-cfn",
+   "jobs": [
+    "aws-support",
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "A CloudFormation stack is stuck in UPDATE_ROLLBACK_FAILED. How do you get it working again?",
+   "src": [
+    "AWS docs, CloudFormation troubleshooting",
+    "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/troubleshooting.html"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B022",
+   "ref": "sup-dep-cfn",
+   "jobs": [
+    "aws-support",
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "A new CloudFormation stack failed and shows ROLLBACK_COMPLETE. Where do you find the real cause?",
+   "src": [
+    "AWS docs, CloudFormation troubleshooting",
+    "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/troubleshooting.html"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B023",
+   "ref": "sup-dep-cfn",
+   "jobs": [
+    "aws-support",
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "One of twenty resources fails in a CloudFormation update. What happens to the other nineteen?",
+   "src": [
+    "AWS docs, CloudFormation troubleshooting",
+    "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/troubleshooting.html"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B024",
+   "ref": "sup-chd-cfn",
+   "jobs": [
+    "aws-support",
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "A CloudFormation stack will not delete. What do you check?",
+   "src": [
+    "AWS docs, CloudFormation troubleshooting",
+    "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/troubleshooting.html"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B025",
+   "ref": "sup-chd-cfn",
+   "jobs": [
+    "aws-support",
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "A stack update has hung for an hour on a custom resource. What is going on?",
+   "src": [
+    "AWS docs, CloudFormation troubleshooting",
+    "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/troubleshooting.html"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B026",
+   "ref": "sup-chd-cfn",
+   "jobs": [
+    "aws-support",
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "Stack creation fails while it waits for a signal from the instance. How do you debug it?",
+   "src": [
+    "AWS docs, CloudFormation troubleshooting",
+    "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/troubleshooting.html"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B027",
+   "ref": "sup-chd-cfn2",
+   "jobs": [
+    "aws-support",
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "A stack update fails because a resource already exists. Why, and what are the options?",
+   "src": [
+    "AWS docs, CloudFormation troubleshooting",
+    "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/troubleshooting.html"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B028",
+   "ref": "sup-chd-cfn2",
+   "jobs": [
+    "aws-support",
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "How do you find out whether someone changed a stack's resources by hand?",
+   "src": [
+    "AWS docs, CloudFormation troubleshooting",
+    "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/troubleshooting.html"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B029",
+   "ref": "sup-chd-cfn",
+   "jobs": [
+    "aws-support",
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "A nested stack is stuck, or a dependency blocks the update. How do you work through it?",
+   "src": [
+    "AWS docs, CloudFormation troubleshooting",
+    "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/troubleshooting.html"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B030",
+   "ref": "sup-dep-codedeploy",
+   "jobs": [
+    "aws-support",
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "A deployment to ten instances failed after five. What state are they in, and what now?",
+   "src": [
+    "AWS docs, CodeDeploy troubleshooting",
+    "https://docs.aws.amazon.com/codedeploy/latest/userguide/troubleshooting-deployments.html"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B031",
+   "ref": "sup-dep-codedeploy",
+   "jobs": [
+    "aws-support",
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "A deployment script on the server fails or never finishes. How do you find out why?",
+   "src": [
+    "AWS docs, CodeDeploy troubleshooting",
+    "https://docs.aws.amazon.com/codedeploy/latest/userguide/troubleshooting-deployments.html"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B032",
+   "ref": "sup-dep-codedeploy",
+   "jobs": [
+    "aws-support",
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "The deployment agent on an instance does not report. What do you check?",
+   "src": [
+    "AWS docs, CodeDeploy troubleshooting",
+    "https://docs.aws.amazon.com/codedeploy/latest/userguide/troubleshooting-ec2-instances.html"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B033",
+   "ref": "sup-dep-codedeploy",
+   "jobs": [
+    "aws-support",
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "How do you roll back a failed deployment, and can an alarm do it for you?",
+   "src": [
+    "AWS docs, CodeDeploy rollbacks",
+    "https://docs.aws.amazon.com/codedeploy/latest/userguide/deployments-rollback-and-redeploy.html"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B034",
+   "ref": "sup-dep-pipeline",
+   "jobs": [
+    "aws-support",
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "A pipeline stage fails, or a build works on the laptop and fails in CodeBuild. Why?",
+   "src": [
+    "AWS docs, CodePipeline troubleshooting",
+    "https://docs.aws.amazon.com/codepipeline/latest/userguide/troubleshooting.html"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B035",
+   "ref": "web#eb",
+   "jobs": [
+    "aws-support",
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "An Elastic Beanstalk environment turns red after a release. What do you do?",
+   "src": [
+    "AWS docs, Elastic Beanstalk deployments",
+    "https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/using-features.rolling-version-deploy.html"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B036",
+   "ref": "sup-dep-ecs",
+   "jobs": [
+    "aws-support",
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "New ECS tasks keep stopping, and the service never becomes stable. What do you check?",
+   "src": [
+    "AWS docs, ECS troubleshooting",
+    "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/stopped-task-error-codes.html"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B037",
+   "ref": "sup-chd-eks",
+   "jobs": [
+    "aws-support",
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "kubectl says Unauthorized, or a pod gets AccessDenied from AWS. How do you fix it?",
+   "src": [
+    "AWS docs, EKS troubleshooting",
+    "https://docs.aws.amazon.com/eks/latest/userguide/troubleshooting.html"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B038",
+   "ref": "sup-chd-eks",
+   "jobs": [
+    "aws-support",
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "New worker nodes do not join the EKS cluster. What do you check?",
+   "src": [
+    "AWS docs, EKS troubleshooting",
+    "https://docs.aws.amazon.com/eks/latest/userguide/troubleshooting.html"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B039",
+   "ref": "sup-dep-eks",
+   "jobs": [
+    "aws-support",
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "A pod stays Pending, cannot pull its image or keeps crashing. How do you troubleshoot it?",
+   "src": [
+    "AWS docs, EKS troubleshooting",
+    "https://docs.aws.amazon.com/eks/latest/userguide/troubleshooting.html"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B040",
+   "ref": "sup-chd-ecs",
+   "jobs": [
+    "aws-support",
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "New tasks or pods cannot start because the subnet has no free IP addresses. What now?",
+   "src": [
+    "AWS docs, EKS networking",
+    "https://docs.aws.amazon.com/eks/latest/userguide/cni-increase-ip-addresses.html"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B041",
+   "ref": "sup-chd-k8s",
+   "jobs": [
+    "aws-support",
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "A Kubernetes rollout is stuck. Does it roll back by itself?",
+   "src": [
+    "AWS exam guide, DevOps Engineer",
+    "https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain1.html"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B042",
+   "ref": "sup-dep-lambda",
+   "jobs": [
+    "aws-support",
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "How do you release a new Lambda version to a few users first, and roll it back?",
+   "src": [
+    "AWS exam guide, Developer",
+    "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03-domain3.html"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B043",
+   "ref": "sup-chd-cfn2",
+   "jobs": [
+    "aws-support",
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "How do you deploy a serverless app with SAM, and what if the deployment fails?",
+   "src": [
+    "AWS exam guide, Developer",
+    "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03-domain3.html"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B044",
+   "ref": "sup-dep-iam",
+   "jobs": [
+    "aws-support",
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "A deployment fails with AccessDenied. How do you find the missing permission?",
+   "src": [
+    "AWS docs, CloudFormation troubleshooting",
+    "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/troubleshooting.html"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B045",
+   "ref": "sup-dep-scenarios",
+   "jobs": [
+    "aws-support",
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "The release works in staging and fails in production. How do you find the difference?",
+   "src": [
+    "AWS exam guide, CloudOps Engineer",
+    "https://docs.aws.amazon.com/aws-certification/latest/sysops-administrator-associate-03/sysops-administrator-associate-03-domain3.html"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B046",
+   "ref": "network#tg",
+   "jobs": [
+    "aws-support",
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "After a deployment, the load balancer's health checks fail. How do you find the cause?",
+   "src": [
+    "AWS exam guide, CloudOps Engineer",
+    "https://docs.aws.amazon.com/aws-certification/latest/sysops-administrator-associate-03/sysops-administrator-associate-03-domain2.html"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B047",
+   "ref": "sup-chd-auto",
+   "jobs": [
+    "aws-support",
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "How would you detect a bad setting or a failing server and fix it automatically?",
+   "src": [
+    "AWS exam guide, DevOps Engineer",
+    "https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain5.html"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B048",
+   "ref": "web#web-rest",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "What is REST, and how is SOAP different?",
+   "src": [
+    "interview.tw, cloud support engineer, 2025",
+    "https://interview.tw/i/6868aa864977429bef0ce602"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "B048-2",
+   "ref": "web#web-rest",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "What is a REST API?",
+   "src": [
+    "Glassdoor, cloud support engineer, 2024",
+    "https://www.glassdoor.com/Interview/Amazon-Cloud-Support-Engineer-Interview-Questions-EI_IE6036.0,6_KO7,29.htm"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "B048-3",
+   "ref": "web#web-rest",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "What is a REST API?",
+   "src": [
+    "Glassdoor, cloud support engineer, no date",
+    "https://www.glassdoor.sg/Interview/Amazon-Cloud-Support-Engineer-Interview-Questions-EI_IE6036.0,6_KO7,29.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B048-4",
+   "ref": "web#web-rest",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "What is the difference between REST and SOAP?",
+   "src": [
+    "Blind, cloud support engineer (developer services), 2021",
+    "https://www.teamblind.com/post/amazon-cloud-support-engineer-dms-6c3xynwd"
+   ],
+   "year": 2021
+  },
+  {
+   "id": "B049",
+   "ref": "network#tls",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "What is the difference between HTTP and HTTPS?",
+   "src": [
+    "interview.tw, cloud support engineer, 2025",
+    "https://interview.tw/i/6868aa864977429bef0ce602"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "B049-2",
+   "ref": "network#tls",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "What is the difference between HTTP and HTTPS?",
+   "src": [
+    "goodjob.life, cloud support engineer, 2021",
+    "https://www.goodjob.life/experiences/61b2ea968ff7380012195eb4"
+   ],
+   "year": 2021
+  },
+  {
+   "id": "B049-3",
+   "ref": "network#tls",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "What is the difference between HTTP and HTTPS?",
+   "src": [
+    "1point3acres, cloud support associate, 2020",
+    "https://www.1point3acres.com/bbs/thread-611218-1-1.html"
+   ],
+   "year": 2020
+  },
+  {
+   "id": "B050",
+   "ref": "network#http",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "Which HTTP status codes do you know, and what does each one tell you?",
+   "src": [
+    "Interview Kickstart, cloud support engineer list, 2024",
+    "https://interviewkickstart.com/blogs/interview-questions/aws-cloud-support-engineer-interview-questions"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "B050-2",
+   "ref": "network#http",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "Which HTTP status codes do you know, and what does each one tell you?",
+   "src": [
+    "Glassdoor, cloud support engineer II, no date",
+    "https://www.glassdoor.com/Interview/Amazon-Cloud-Support-Engineer-II-Interview-Questions-EI_IE6036.0,6_KO7,32.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B050-3",
+   "ref": "network#http",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "Which HTTP status codes do you know, and what does each one tell you?",
+   "src": [
+    "Glassdoor, cloud support engineer (network), no date",
+    "https://www.glassdoor.com/Interview/Amazon-Cloud-Support-Network-Engineer-Interview-Questions-EI_IE6036.0,6_KO7,37.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B051",
+   "ref": "network#http",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "What do HTTP error codes mean, and what do you do when the server fails?",
+   "src": [
+    "Glassdoor, cloud support engineer, no date",
+    "https://www.glassdoor.com.hk/Interview/Amazon-Cloud-Support-Engineer-Interview-Questions-EI_IE6036.0,6_KO7,29_IP13.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B052",
+   "ref": "web#web-rest",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "Which HTTP methods are there, and which ones are safe to repeat?",
+   "src": [
+    "goodjob.life, cloud support engineer, 2021",
+    "https://www.goodjob.life/experiences/61b2ea968ff7380012195eb4"
+   ],
+   "year": 2021
+  },
+  {
+   "id": "B053",
+   "ref": "web#api-slow",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "A customer says that their API is slow. How do you troubleshoot it?",
+   "src": [
+    "interview.tw, cloud support engineer, 2025",
+    "https://interview.tw/i/6868aa864977429bef0ce602"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "B053-2",
+   "ref": "web#api-slow",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "A site is slow at the HTTP layer. How do you troubleshoot it?",
+   "src": [
+    "Glassdoor, cloud support engineer, no date",
+    "https://www.glassdoor.co.in/Interview/Amazon-Cloud-Support-Engineer-Interview-Questions-EI_IE6036.0,6_KO7,29_IP2.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B053-3",
+   "ref": "web#api-slow",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "A customer says that their API is slow. How do you troubleshoot it?",
+   "src": [
+    "Blog list of cloud support questions, 2025",
+    ""
+   ],
+   "year": 2025
+  },
+  {
+   "id": "B054",
+   "ref": "web#web-200",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "The API returns 200, but the customer gets no data. Your own test works. What now?",
+   "src": [
+    "interview.tw, cloud support engineer, 2025",
+    "https://interview.tw/i/6868aa864977429bef0ce602"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "B055",
+   "ref": "web#web-200",
+   "jobs": [
+    "aws-support",
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "An API returns the wrong result. Walk me through the possible causes, from network to database.",
+   "src": [
+    "GeeksforGeeks, support engineer (DevOps), 2020",
+    "https://www.geeksforgeeks.org/interview-experiences/amazon-interview-experience-for-support-engineerdevops-5-years-experienced/"
+   ],
+   "year": 2020
+  },
+  {
+   "id": "B056",
+   "ref": "network#5xx",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "A web app behind a load balancer returns 5xx errors now and then. Where do you look?",
+   "src": [
+    "Glassdoor, cloud support engineer, no date",
+    "https://www.glassdoor.co.uk/Interview/Amazon-Cloud-Support-Engineer-Interview-Questions-EI_IE6036.0,6_KO7,29.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B056-2",
+   "ref": "network#5xx",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "A web app behind a load balancer returns 5xx errors now and then. Where do you look?",
+   "src": [
+    "Blog list of cloud support questions, 2025",
+    ""
+   ],
+   "year": 2025
+  },
+  {
+   "id": "B057",
+   "ref": "web#lam-conc",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "You say you limited how many Lambda functions run at once. What is the setting called?",
+   "src": [
+    "interview.tw, cloud support engineer, 2025",
+    "https://interview.tw/i/6868aa864977429bef0ce602"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "B058",
+   "ref": "web#lam-how",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "What is EC2, what is Lambda, and how does Lambda run your code?",
+   "src": [
+    "Glassdoor, support engineer I, 2025",
+    "https://www.glassdoor.com/Interview/Amazon-Web-Services-Support-Engineer-I-Interview-Questions-EI_IE7470741.0,19_KO20,38.htm"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "B059",
+   "ref": "web#lam-sometimes",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "A Lambda function times out. Walk me through your steps.",
+   "src": [
+    "Blog list of cloud support questions, 2025",
+    ""
+   ],
+   "year": 2025
+  },
+  {
+   "id": "B060",
+   "ref": "web#lam-sometimes",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "A Lambda function fails only on some calls. How do you find the cause?",
+   "src": [
+    "Interview Kickstart, cloud support engineer list, 2024",
+    "https://interviewkickstart.com/blogs/interview-questions/aws-cloud-support-engineer-interview-questions"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "B061",
+   "ref": "web#no-tool",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "There are no logs for a Lambda function. Where do you look?",
+   "src": [
+    "Blog list of cloud support questions, 2025",
+    ""
+   ],
+   "year": 2025
+  },
+  {
+   "id": "B062",
+   "ref": "web#lam-conc",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "A Lambda function returns 429 because it is throttled. What do you check?",
+   "src": [
+    "AWS docs, Lambda troubleshooting",
+    "https://docs.aws.amazon.com/lambda/latest/dg/troubleshooting-invocation.html"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B063",
+   "ref": "network#lambda",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "A Lambda function in a VPC cannot reach the internet. Why?",
+   "src": [
+    "AWS docs, Lambda troubleshooting",
+    "https://docs.aws.amazon.com/lambda/latest/dg/troubleshooting-networking.html"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B064",
+   "ref": "web#lam-async",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "What happens when an asynchronous Lambda call fails, and where does the event go?",
+   "src": [
+    "AWS docs, Lambda asynchronous calls",
+    "https://docs.aws.amazon.com/lambda/latest/dg/invocation-async-error-handling.html"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B065",
+   "ref": "web#sqs",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "A customer was charged twice for one event. Why, and how do you stop it?",
+   "src": [
+    "AWS docs, Lambda retries",
+    "https://docs.aws.amazon.com/lambda/latest/dg/invocation-retries.html"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B066",
+   "ref": "sup-ch-lambda",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "One bad record stops a function from reading the rest of a stream. What do you change?",
+   "src": [
+    "AWS docs, Lambda and Kinesis",
+    "https://docs.aws.amazon.com/lambda/latest/dg/kinesis-on-failure-destination.html"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B067",
+   "ref": "web#sqs",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "Messages in an SQS queue come back again and again. Why, and what do you change?",
+   "src": [
+    "AWS docs, SQS visibility timeout",
+    "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B068",
+   "ref": "web#apigw-integrations",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "API Gateway returns 502. What can cause it?",
+   "src": [
+    "Blog list of cloud support questions, 2025",
+    ""
+   ],
+   "year": 2025
+  },
+  {
+   "id": "B069",
+   "ref": "web#apigw-timeout",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "API Gateway returns 504, but the function finishes its work. Why?",
+   "src": [
+    "AWS docs, API Gateway limits",
+    "https://docs.aws.amazon.com/apigateway/latest/developerguide/limits.html"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B070",
+   "ref": "web#apigw-stages",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "An API returns 403 with \"Missing Authentication Token\". What does that tell you?",
+   "src": [
+    "AWS docs, API Gateway responses",
+    "https://docs.aws.amazon.com/apigateway/latest/developerguide/supported-gateway-response-types.html"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B071",
+   "ref": "web#apigw-throttle",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "An API returns 429 to its clients. Which limits do you check?",
+   "src": [
+    "AWS docs, API Gateway responses",
+    "https://docs.aws.amazon.com/apigateway/latest/developerguide/supported-gateway-response-types.html"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B072",
+   "ref": "web#apigw-cors",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "What is a CORS error, and how do you set up CORS in API Gateway?",
+   "src": [
+    "interview.tw, cloud support associate, 2022",
+    "https://interview.tw/c/QOLX"
+   ],
+   "year": 2022
+  },
+  {
+   "id": "B073",
+   "ref": "web#web-cors",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "A request works in Postman but fails from the web page. Why?",
+   "src": [
+    "interview.tw, cloud support associate, 2022",
+    "https://interview.tw/c/QOLX"
+   ],
+   "year": 2022
+  },
+  {
+   "id": "B074",
+   "ref": "web#sdk-retry",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "Your application gets throttling errors from AWS. What do you do?",
+   "src": [
+    "Blog list of cloud support questions, 2025",
+    ""
+   ],
+   "year": 2025
+  },
+  {
+   "id": "B075",
+   "ref": "web#iam",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "Uploads to S3 fail with 403 Access Denied. What do you check?",
+   "src": [
+    "Blog list of cloud support questions, 2025",
+    ""
+   ],
+   "year": 2025
+  },
+  {
+   "id": "B076",
+   "ref": "chg-hosting",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "What causes 503 Slow Down errors from S3, and how do you fix them?",
+   "src": [
+    "Blog list of cloud support questions, 2025",
+    ""
+   ],
+   "year": 2025
+  },
+  {
+   "id": "B077",
+   "ref": "sup-ch-iam-app",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "A role in one account cannot read a bucket in another. Which policy is blocking it?",
+   "src": [
+    "Interview Kickstart, cloud support engineer list, 2024",
+    "https://interviewkickstart.com/blogs/interview-questions/aws-cloud-support-engineer-interview-questions"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "B077-2",
+   "ref": "sup-ch-iam-app",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "You get AccessDenied. How do you find which policy denied it?",
+   "src": [
+    "Blog list of cloud support questions, 2025",
+    ""
+   ],
+   "year": 2025
+  },
+  {
+   "id": "B078",
+   "ref": "network#open",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "What happens, step by step, when you curl a website from an EC2 instance?",
+   "src": [
+    "Blog list of cloud support questions, 2025",
+    ""
+   ],
+   "year": 2025
+  },
+  {
+   "id": "B079",
+   "ref": "web#cf-5xx",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "CloudFront returns 502 or 504. What are the possible reasons?",
+   "src": [
+    "Blog list of cloud support questions, 2025",
+    ""
+   ],
+   "year": 2025
+  },
+  {
+   "id": "B080",
+   "ref": "web#cf-basics",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "How does a CDN work?",
+   "src": [
+    "Blind, cloud support engineer, 2024",
+    "https://www.teamblind.com/post/aws-cloud-support-interview-loop-35p81ly7"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "B080-2",
+   "ref": "web#cf-basics",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "How does a CDN work?",
+   "src": [
+    "Blind, cloud support engineer (deployment), 2021",
+    "https://www.teamblind.com/post/tips-for-clearing-amz-cloud-support-engineer-deployment-4efdxxdr"
+   ],
+   "year": 2021
+  },
+  {
+   "id": "B080-3",
+   "ref": "web#cf-basics",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "How does a CDN work?",
+   "src": [
+    "Glassdoor, cloud support engineer, no date",
+    "https://www.glassdoor.com/Interview/Amazon-Web-Services-Cloud-Support-Engineer-Interview-Questions-EI_IE7470741.0,19_KO20,42.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B081",
+   "ref": "web#web-cache",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "After a release, users still see the old page. Why, and what do you do?",
+   "src": [
+    "AWS exam guide, CloudOps Engineer",
+    "https://docs.aws.amazon.com/aws-certification/latest/sysops-administrator-associate-03/sysops-administrator-associate-03-domain5.html"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B082",
+   "ref": "web#code-git",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "How do you undo a change in Git?",
+   "src": [
+    "interview.tw, cloud support engineer, 2025",
+    "https://interview.tw/i/6868aa864977429bef0ce602"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "B082-2",
+   "ref": "web#code-git",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "How do you undo a change in Git?",
+   "src": [
+    "Glassdoor, cloud support engineer, no date",
+    "https://www.glassdoor.sg/Interview/Amazon-Cloud-Support-Engineer-Interview-Questions-EI_IE6036.0,6_KO7,29.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B083",
+   "ref": "web#code-python",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "Explain some basic ideas of the programming language you know best.",
+   "src": [
+    "interview.tw, cloud support engineer, 2025",
+    "https://interview.tw/i/6868aa864977429bef0ce602"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "B083-2",
+   "ref": "web#code-python",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "Explain some basics of Java or Python.",
+   "src": [
+    "Glassdoor, cloud support interview (title not shown), March 2025",
+    ""
+   ],
+   "year": 2025
+  },
+  {
+   "id": "B084",
+   "ref": "web#code-python",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "When can a memory leak happen?",
+   "src": [
+    "interview.tw, cloud support engineer, 2025",
+    "https://interview.tw/i/6868aa864977429bef0ce602"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "B085",
+   "ref": "web#web-cookies",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "How does a website know who you are? Explain sessions, cookies, tokens and OAuth.",
+   "src": [
+    "Blind, cloud support engineer (developer services), 2021",
+    "https://www.teamblind.com/post/amazon-cloud-support-engineer-dms-6c3xynwd"
+   ],
+   "year": 2021
+  },
+  {
+   "id": "B086",
+   "ref": "web#ddb-throttle",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "DynamoDB throttles requests although the table has capacity left. Why?",
+   "src": [
+    "AWS docs, DynamoDB troubleshooting",
+    "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/TroubleshootingThrottling.html"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B087",
+   "ref": "devops#mlt",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "How do you use metrics, logs and traces to find which service fails?",
+   "src": [
+    "AWS exam guide, Developer",
+    "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03-domain4.html"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B088",
+   "ref": "web#lam-pack",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "The function works on your laptop, but the new version fails in Lambda. Why?",
+   "src": [
+    "AWS exam guide, Developer",
+    "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03-domain4.html"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B089",
+   "ref": "devops#script",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "Write a script that finds the 5xx errors in an API's logs.",
+   "src": [
+    "Interview Kickstart, cloud support engineer list, 2024",
+    "https://interviewkickstart.com/blogs/interview-questions/aws-cloud-support-engineer-interview-questions"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "B090",
+   "ref": "network#dns",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "How does DNS turn a name into an address, all the way from the root servers?",
+   "src": [
+    "Glassdoor, cloud support engineer, 2024",
+    "https://www.glassdoor.com/Interview/Amazon-Cloud-Support-Engineer-Interview-Questions-EI_IE6036.0,6_KO7,29.htm"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "B090-2",
+   "ref": "network#dns",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "How does DNS turn a name into an address, all the way from the root servers?",
+   "src": [
+    "Glassdoor, cloud support engineer, 2024",
+    "https://clear.glassdoor.nl/Interview/Amazon-Web-Services-Interview-E7470741-RVW97891804.htm"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "B090-3",
+   "ref": "network#dns",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "How does DNS turn a name into an address, all the way from the root servers?",
+   "src": [
+    "Glassdoor, cloud support associate, 2025",
+    "https://www.glassdoor.com/Interview/Amazon-Web-Services-Cloud-Support-Associate-Interview-Questions-EI_IE7470741.0,19_KO20,43.htm"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "B090-4",
+   "ref": "network#dns",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "How does DNS turn a name into an address, all the way from the root servers?",
+   "src": [
+    "Glassdoor, cloud support engineer, 2025",
+    "https://www.glassdoor.ie/Interview/Amazon-Web-Services-Cloud-Support-Engineer-Interview-Questions-EI_IE7470741.0,19_KO20,42.htm"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "B090-5",
+   "ref": "network#dns",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "How does DNS turn a name into an address, all the way from the root servers?",
+   "src": [
+    "Glassdoor, support engineer I, 2025",
+    "https://www.glassdoor.com/Interview/Amazon-Web-Services-Support-Engineer-I-Interview-Questions-EI_IE7470741.0,19_KO20,38.htm"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "B090-6",
+   "ref": "network#dns",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "How does DNS turn a name into an address, all the way from the root servers?",
+   "src": [
+    "AmbitionBox, cloud support engineer, 2024",
+    "https://www.ambitionbox.com/interviews/amazon-web-services-interview-questions/cloud-support-engineer"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "B090-7",
+   "ref": "network#dns",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "How does DNS turn a name into an address, all the way from the root servers?",
+   "src": [
+    "Glassdoor, cloud support engineer II, no date",
+    "https://www.glassdoor.com/Interview/Technical-Deployment-Strategies-how-to-use-them-How-to-configure-servers-Docker-Docker-networking-Host-Bridge-Docke-QTN_6901876.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B090-8",
+   "ref": "network#dns",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "How does DNS turn a name into an address, all the way from the root servers?",
+   "src": [
+    "Glassdoor, cloud support engineer II, no date",
+    "https://www.glassdoor.com/Interview/Amazon-Cloud-Support-Engineer-II-Interview-Questions-EI_IE6036.0,6_KO7,32.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B090-9",
+   "ref": "network#dns",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "How does DNS turn a name into an address, all the way from the root servers?",
+   "src": [
+    "Glassdoor, cloud support engineer, no date",
+    "https://www.glassdoor.com/Interview/Amazon-Cloud-Support-Engineer-Interview-Questions-EI_IE6036.0,6_KO7,29_IP3.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B090-10",
+   "ref": "network#dns",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "How does DNS turn a name into an address, all the way from the root servers?",
+   "src": [
+    "Glassdoor, cloud support engineer (network), no date",
+    "https://www.glassdoor.com/Interview/Prepare-for-following-in-depth-Networking-%E2%80%A2-Difference-between-router-switch-%E2%80%A2-What-is-a-Broadcast-Domain-%E2%80%A2-DH-QTN_4407682.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B090-11",
+   "ref": "network#dns",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "How does DNS turn a name into an address, all the way from the root servers?",
+   "src": [
+    "Glassdoor, cloud support engineer, no date",
+    "https://www.glassdoor.co.uk/Interview/Amazon-Web-Services-Interview-E7470741-RVW73532990.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B090-12",
+   "ref": "network#dns",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "How does DNS turn a name into an address, all the way from the root servers?",
+   "src": [
+    "Glassdoor, cloud support engineer (network), onsite, no date",
+    ""
+   ],
+   "year": 0
+  },
+  {
+   "id": "B090-13",
+   "ref": "network#dns",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "How does DNS turn a name into an address, all the way from the root servers?",
+   "src": [
+    "GeeksforGeeks, cloud support associate, 2020",
+    "https://www.geeksforgeeks.org/amazon-aws-interview-experience-for-cloud-support-associate-2020/"
+   ],
+   "year": 2020
+  },
+  {
+   "id": "B090-14",
+   "ref": "network#dns",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "How does DNS turn a name into an address, all the way from the root servers?",
+   "src": [
+    "1point3acres, cloud support associate, 2020",
+    "https://www.1point3acres.com/bbs/thread-611218-1-1.html"
+   ],
+   "year": 2020
+  },
+  {
+   "id": "B090-15",
+   "ref": "network#dns",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "How does DNS turn a name into an address, all the way from the root servers?",
+   "src": [
+    "Glassdoor, cloud support engineer (DevOps), 2019",
+    "https://www.glassdoor.com/Interview/Amazon-Cloud-Support-Engineer-DevOps-Interview-Questions-EI_IE6036.0,6_KO7,36.htm"
+   ],
+   "year": 2019
+  },
+  {
+   "id": "B090-16",
+   "ref": "network#dns",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "How does DNS turn a name into an address, all the way from the root servers?",
+   "src": [
+    "Glassdoor, cloud support engineer (DevOps), 2015",
+    "https://www.glassdoor.com/Interview/Amazon-Cloud-Support-Engineer-DevOps-Interview-Questions-EI_IE6036.0,6_KO7,36.htm"
+   ],
+   "year": 2015
+  },
+  {
+   "id": "B090-17",
+   "ref": "network#dns",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "How does DNS turn a name into an address, all the way from the root servers?",
+   "src": [
+    "Prepfully, cloud support engineer list, 2021",
+    "https://prepfully.com/interview-questions/amazon/cloud-support-engineer?type=Networking"
+   ],
+   "year": 2021
+  },
+  {
+   "id": "B091",
+   "ref": "network#records",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "Which DNS record types do you know, and what is each one for?",
+   "src": [
+    "Glassdoor, cloud support engineer, 2025",
+    "https://www.glassdoor.co.uk/Interview/Amazon-Cloud-Support-Engineer-Interview-Questions-EI_IE6036.0,6_KO7,29.htm"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "B091-2",
+   "ref": "network#records",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "Which DNS record types do you know, and what is each one for?",
+   "src": [
+    "Glassdoor, cloud support engineer, no date",
+    "https://www.glassdoor.co.uk/Interview/Amazon-Web-Services-Interview-E7470741-RVW73532990.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B091-3",
+   "ref": "network#records",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "Which DNS record types do you know, and what is each one for?",
+   "src": [
+    "Glassdoor, cloud support engineer (DevOps), 2015",
+    "https://www.glassdoor.com/Interview/Amazon-Cloud-Support-Engineer-DevOps-Interview-Questions-EI_IE6036.0,6_KO7,36.htm"
+   ],
+   "year": 2015
+  },
+  {
+   "id": "B091-4",
+   "ref": "network#records",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "Which DNS record types do you know, and what is each one for?",
+   "src": [
+    "1point3acres, cloud support associate, 2020",
+    "https://www.1point3acres.com/bbs/thread-611218-1-1.html"
+   ],
+   "year": 2020
+  },
+  {
+   "id": "B092",
+   "ref": "network#open",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "What happens when you type a web address in the browser and press Enter?",
+   "src": [
+    "interview.tw, cloud support engineer, 2025",
+    "https://interview.tw/i/6868aa864977429bef0ce602"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "B092-2",
+   "ref": "network#open",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "What happens when you type a web address in the browser and press Enter?",
+   "src": [
+    "Glassdoor, cloud support interview (title not shown), March 2025",
+    ""
+   ],
+   "year": 2025
+  },
+  {
+   "id": "B092-3",
+   "ref": "network#open",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "What happens when you type a web address in the browser and press Enter?",
+   "src": [
+    "Glassdoor, cloud support engineer, 2025",
+    "https://www.glassdoor.ie/Interview/Amazon-Web-Services-Cloud-Support-Engineer-Interview-Questions-EI_IE7470741.0,19_KO20,42.htm"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "B092-4",
+   "ref": "network#open",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "What happens when you type a web address in the browser and press Enter?",
+   "src": [
+    "interview.tw, cloud support engineer, 2024",
+    "https://interview.tw/i/672ee8e7261137c64a033193"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "B092-5",
+   "ref": "network#open",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "What happens when you type a web address in the browser and press Enter?",
+   "src": [
+    "AmbitionBox, cloud support engineer, 2024",
+    "https://www.ambitionbox.com/interviews/amazon-web-services-interview-questions/cloud-support-engineer"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "B092-6",
+   "ref": "network#open",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "What happens when you type a web address in the browser and press Enter?",
+   "src": [
+    "Glassdoor, cloud support engineer II, no date",
+    "https://www.glassdoor.com/Interview/Technical-Deployment-Strategies-how-to-use-them-How-to-configure-servers-Docker-Docker-networking-Host-Bridge-Docke-QTN_6901876.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B092-7",
+   "ref": "network#open",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "What happens when you type a web address in the browser and press Enter?",
+   "src": [
+    "Glassdoor, cloud support engineer, no date",
+    "https://www.glassdoor.ca/Interview/Amazon-Cloud-Support-Engineer-Interview-Questions-EI_IE6036.0,6_KO7,29.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B092-8",
+   "ref": "network#open",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "What happens when you type a web address in the browser and press Enter?",
+   "src": [
+    "Glassdoor, cloud support associate, no date",
+    "https://www.glassdoor.co.in/Interview/Amazon-Cloud-Support-Associate-Interview-Questions-EI_IE6036.0,6_KO7,30_IP2.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B092-9",
+   "ref": "network#open",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "What happens when you type a web address in the browser and press Enter?",
+   "src": [
+    "Glassdoor, cloud support engineer, no date",
+    "https://www.glassdoor.co.uk/Interview/Amazon-Web-Services-Interview-E7470741-RVW73532990.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B092-10",
+   "ref": "network#open",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "What happens when you type a web address in the browser and press Enter?",
+   "src": [
+    "goodjob.life, cloud support engineer, 2021",
+    "https://www.goodjob.life/experiences/61b2ea968ff7380012195eb4"
+   ],
+   "year": 2021
+  },
+  {
+   "id": "B092-11",
+   "ref": "network#open",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "What happens when you type a web address in the browser and press Enter?",
+   "src": [
+    "GeeksforGeeks, cloud support associate, 2020",
+    "https://www.geeksforgeeks.org/amazon-aws-interview-experience-for-cloud-support-associate-2020/"
+   ],
+   "year": 2020
+  },
+  {
+   "id": "B092-12",
+   "ref": "network#open",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "What happens when you type a web address in the browser and press Enter?",
+   "src": [
+    "1point3acres, cloud support associate, 2020",
+    "https://www.1point3acres.com/bbs/thread-611218-1-1.html"
+   ],
+   "year": 2020
+  },
+  {
+   "id": "B092-13",
+   "ref": "network#open",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "What happens when you type a web address in the browser and press Enter?",
+   "src": [
+    "Glassdoor, cloud support engineer (DevOps), 2015",
+    "https://www.glassdoor.com/Interview/Amazon-Cloud-Support-Engineer-DevOps-Interview-Questions-EI_IE6036.0,6_KO7,36.htm"
+   ],
+   "year": 2015
+  },
+  {
+   "id": "B092-14",
+   "ref": "network#open",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "What happens when you type a web address in the browser and press Enter?",
+   "src": [
+    "Prepfully, cloud support engineer list, 2023",
+    "https://prepfully.com/interview-questions/amazon/cloud-support-engineer?type=Networking"
+   ],
+   "year": 2023
+  },
+  {
+   "id": "B093",
+   "ref": "sup-netfirst",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "Walk me through the TCP three-way handshake in as much detail as you can.",
+   "src": [
+    "Glassdoor, cloud support engineer (big data), 2026",
+    "https://www.glassdoor.com/Interview/Do-you-know-TCP-handshake-QTN_8751268.htm"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "B093-2",
+   "ref": "sup-netfirst",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "Walk me through the TCP three-way handshake in as much detail as you can.",
+   "src": [
+    "goodjob.life, cloud support engineer, 2024",
+    "https://www.goodjob.life/experiences/6956558e8814aca60b5d6dac"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "B093-3",
+   "ref": "sup-netfirst",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "Walk me through the TCP three-way handshake in as much detail as you can.",
+   "src": [
+    "AmbitionBox, cloud support engineer, 2024",
+    "https://www.ambitionbox.com/interviews/amazon-web-services-interview-questions/cloud-support-engineer"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "B093-4",
+   "ref": "sup-netfirst",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "Walk me through the TCP three-way handshake in as much detail as you can.",
+   "src": [
+    "Glassdoor, cloud support engineer, no date",
+    "https://www.glassdoor.com/Interview/Amazon-Cloud-Support-Engineer-Interview-Questions-EI_IE6036.0,6_KO7,29_IP3.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B093-5",
+   "ref": "sup-netfirst",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "Walk me through the TCP three-way handshake in as much detail as you can.",
+   "src": [
+    "GeeksforGeeks, cloud support associate, 2020",
+    "https://www.geeksforgeeks.org/amazon-aws-interview-experience-for-cloud-support-associate-2020/"
+   ],
+   "year": 2020
+  },
+  {
+   "id": "B093-6",
+   "ref": "sup-netfirst",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "Walk me through the TCP three-way handshake in as much detail as you can.",
+   "src": [
+    "Glassdoor, cloud support engineer (DevOps), 2019",
+    "https://www.glassdoor.com/Interview/Amazon-Cloud-Support-Engineer-DevOps-Interview-Questions-EI_IE6036.0,6_KO7,36.htm"
+   ],
+   "year": 2019
+  },
+  {
+   "id": "B093-7",
+   "ref": "sup-netfirst",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "Walk me through the TCP three-way handshake in as much detail as you can.",
+   "src": [
+    "goodjob.life, cloud support engineer, 2021",
+    "https://www.goodjob.life/experiences/61b2ea968ff7380012195eb4"
+   ],
+   "year": 2021
+  },
+  {
+   "id": "B094",
+   "ref": "sup-netfirst",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "Which fields are in a TCP header, and how do sequence and acknowledgement numbers work?",
+   "src": [
+    "GeeksforGeeks, cloud support associate, 2020",
+    "https://www.geeksforgeeks.org/amazon-aws-interview-experience-for-cloud-support-associate-2020/"
+   ],
+   "year": 2020
+  },
+  {
+   "id": "B094-2",
+   "ref": "sup-netfirst",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "Which fields are in a TCP header, and how do sequence and acknowledgement numbers work?",
+   "src": [
+    "Glassdoor, cloud support engineer (network), no date",
+    "https://www.glassdoor.com/Interview/1-Most-questions-were-around-TCP-IP-four-layers-Be-through-with-each-and-every-layer-most-questions-are-from-layer4-i-e-QTN_2958372.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B095",
+   "ref": "network#tcpudp",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "What is the difference between TCP and UDP?",
+   "src": [
+    "Glassdoor, support engineer I, 2025",
+    "https://www.glassdoor.com/Interview/Amazon-Web-Services-Support-Engineer-I-Interview-Questions-EI_IE7470741.0,19_KO20,38.htm"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "B095-2",
+   "ref": "network#tcpudp",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "What is the difference between TCP and UDP?",
+   "src": [
+    "Glassdoor, cloud support engineer, no date",
+    "https://www.glassdoor.com/Interview/Amazon-Cloud-Support-Engineer-Interview-Questions-EI_IE6036.0,6_KO7,29_IP3.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B095-3",
+   "ref": "network#tcpudp",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "What is the difference between TCP and UDP?",
+   "src": [
+    "Glassdoor, cloud support engineer (Linux), no date",
+    "https://www.glassdoor.com/Interview/Amazon-Cloud-Support-Engineer-Linux-Interview-Questions-EI_IE6036.0,6_KO7,35.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B095-4",
+   "ref": "network#tcpudp",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "What is the difference between TCP and UDP?",
+   "src": [
+    "Glassdoor, cloud support phone interview, no date",
+    ""
+   ],
+   "year": 0
+  },
+  {
+   "id": "B095-5",
+   "ref": "network#tcpudp",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "What is the difference between TCP and UDP?",
+   "src": [
+    "Glassdoor, cloud support engineer (network), onsite, no date",
+    ""
+   ],
+   "year": 0
+  },
+  {
+   "id": "B095-6",
+   "ref": "network#tcpudp",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "What is the difference between TCP and UDP?",
+   "src": [
+    "Glassdoor, cloud support engineer (DevOps), 2015",
+    "https://www.glassdoor.com/Interview/Amazon-Cloud-Support-Engineer-DevOps-Interview-Questions-EI_IE6036.0,6_KO7,36.htm"
+   ],
+   "year": 2015
+  },
+  {
+   "id": "B095-7",
+   "ref": "network#tcpudp",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "What is the difference between TCP and UDP?",
+   "src": [
+    "Prepfully, cloud support engineer list, 2026",
+    "https://prepfully.com/interview-questions/amazon/cloud-support-engineer?type=Networking"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "B096",
+   "ref": "network#layers",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "Explain the OSI model and how you use it to troubleshoot.",
+   "src": [
+    "interview.tw, cloud support engineer, 2025",
+    "https://interview.tw/i/688a24df70012e0019043986"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "B096-2",
+   "ref": "network#layers",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "Explain the OSI model and how you use it to troubleshoot.",
+   "src": [
+    "goodjob.life, cloud support engineer, 2024",
+    "https://www.goodjob.life/experiences/6956558e8814aca60b5d6dac"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "B096-3",
+   "ref": "network#layers",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "Explain the OSI model and how you use it to troubleshoot.",
+   "src": [
+    "Glassdoor, cloud support associate, 2025",
+    "https://www.glassdoor.com/Interview/Amazon-Web-Services-Cloud-Support-Associate-Interview-Questions-EI_IE7470741.0,19_KO20,43.htm"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "B096-4",
+   "ref": "network#layers",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "Explain the OSI model and how you use it to troubleshoot.",
+   "src": [
+    "interview.tw, cloud support engineer, 2024",
+    "https://interview.tw/i/65de1556d5afff0dbb0a2363"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "B096-5",
+   "ref": "network#layers",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "Explain the OSI model and how you use it to troubleshoot.",
+   "src": [
+    "Glassdoor, cloud support engineer, no date",
+    "https://www.glassdoor.co.in/Interview/Amazon-Web-Services-Cloud-Support-Engineer-Interview-Questions-EI_IE7470741.0,19_KO20,42.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B096-6",
+   "ref": "network#layers",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "Explain the OSI model and how you use it to troubleshoot.",
+   "src": [
+    "Glassdoor, cloud support engineer (network), no date",
+    "https://www.glassdoor.com/Interview/1-Most-questions-were-around-TCP-IP-four-layers-Be-through-with-each-and-every-layer-most-questions-are-from-layer4-i-e-QTN_2958372.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B096-7",
+   "ref": "network#layers",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "Explain the OSI model and how you use it to troubleshoot.",
+   "src": [
+    "Glassdoor, cloud support engineer (DevOps), 2015",
+    "https://www.glassdoor.com/Interview/Amazon-Cloud-Support-Engineer-DevOps-Interview-Questions-EI_IE6036.0,6_KO7,36.htm"
+   ],
+   "year": 2015
+  },
+  {
+   "id": "B096-8",
+   "ref": "network#layers",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "Explain the OSI model and how you use it to troubleshoot.",
+   "src": [
+    "Prepfully, cloud support engineer list, 2025",
+    "https://prepfully.com/interview-questions/amazon/cloud-support-engineer?type=Networking"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "B097",
+   "ref": "network#mtu",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "What is the difference between MTU and MSS, and what happens when packets are too big?",
+   "src": [
+    "Interview Kickstart, cloud support engineer list, 2024",
+    "https://interviewkickstart.com/blogs/interview-questions/aws-cloud-support-engineer-interview-questions"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "B097-2",
+   "ref": "network#mtu",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "What is the difference between MTU and MSS, and what happens when packets are too big?",
+   "src": [
+    "Glassdoor, cloud support engineer (network), no date",
+    "https://www.glassdoor.com/Interview/Amazon-Cloud-Support-Network-Engineer-Interview-Questions-EI_IE6036.0,6_KO7,37.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B097-3",
+   "ref": "network#mtu",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "What is the difference between MTU and MSS, and what happens when packets are too big?",
+   "src": [
+    "Glassdoor, cloud support engineer (network), no date",
+    "https://www.glassdoor.com/Interview/1-Most-questions-were-around-TCP-IP-four-layers-Be-through-with-each-and-every-layer-most-questions-are-from-layer4-i-e-QTN_2958372.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B097-4",
+   "ref": "network#mtu",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "What is the difference between MTU and MSS, and what happens when packets are too big?",
+   "src": [
+    "Glassdoor, cloud support associate, no date",
+    "https://www.glassdoor.co.in/Interview/Amazon-Cloud-Support-Associate-Interview-Questions-EI_IE6036.0,6_KO7,30_IP2.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B098",
+   "ref": "network#dhcp",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "How does a device get its IP address with DHCP?",
+   "src": [
+    "Prepfully, cloud support engineer list, 2026",
+    "https://prepfully.com/interview-questions/amazon/cloud-support-engineer?type=Networking"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "B098-2",
+   "ref": "network#dhcp",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "How does a device get its IP address with DHCP?",
+   "src": [
+    "Glassdoor, cloud support engineer (network), no date",
+    "https://www.glassdoor.com/Interview/Prepare-for-following-in-depth-Networking-%E2%80%A2-Difference-between-router-switch-%E2%80%A2-What-is-a-Broadcast-Domain-%E2%80%A2-DH-QTN_4407682.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B098-3",
+   "ref": "network#dhcp",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "How does a device get its IP address with DHCP?",
+   "src": [
+    "Glassdoor, cloud support engineer, no date",
+    "https://www.glassdoor.co.uk/Interview/Amazon-Web-Services-Interview-E7470741-RVW73532990.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B098-4",
+   "ref": "network#dhcp",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "How does a device get its IP address with DHCP?",
+   "src": [
+    "GeeksforGeeks, cloud support associate, 2020",
+    "https://www.geeksforgeeks.org/amazon-aws-interview-experience-for-cloud-support-associate-2020/"
+   ],
+   "year": 2020
+  },
+  {
+   "id": "B098-5",
+   "ref": "network#dhcp",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "How does a device get its IP address with DHCP?",
+   "src": [
+    "Glassdoor, cloud support engineer II, no date",
+    "https://www.glassdoor.com/Interview/Technical-Deployment-Strategies-how-to-use-them-How-to-configure-servers-Docker-Docker-networking-Host-Bridge-Docke-QTN_6901876.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B098-6",
+   "ref": "network#dhcp",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "How does a device get its IP address with DHCP?",
+   "src": [
+    "Glassdoor, cloud support engineer (DevOps), 2015",
+    "https://www.glassdoor.com/Interview/Amazon-Cloud-Support-Engineer-DevOps-Interview-Questions-EI_IE6036.0,6_KO7,36.htm"
+   ],
+   "year": 2015
+  },
+  {
+   "id": "B099",
+   "ref": "network#nat",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "What is NAT, and why do we use it?",
+   "src": [
+    "Prepfully, cloud support engineer list, 2023",
+    "https://prepfully.com/interview-questions/amazon/cloud-support-engineer?type=Networking"
+   ],
+   "year": 2023
+  },
+  {
+   "id": "B099-2",
+   "ref": "network#nat",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "What is NAT, and why do we use it?",
+   "src": [
+    "Glassdoor, cloud support engineer, no date",
+    "https://www.glassdoor.com/Interview/Amazon-Cloud-Support-Engineer-Interview-Questions-EI_IE6036.0,6_KO7,29_IP3.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B099-3",
+   "ref": "network#nat",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "What is NAT, and why do we use it?",
+   "src": [
+    "Glassdoor, cloud support engineer II, no date",
+    "https://www.glassdoor.com/Interview/Technical-Deployment-Strategies-how-to-use-them-How-to-configure-servers-Docker-Docker-networking-Host-Bridge-Docke-QTN_6901876.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B099-4",
+   "ref": "network#nat",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "What is NAT, and why do we use it?",
+   "src": [
+    "1point3acres, cloud support associate, 2020",
+    "https://www.1point3acres.com/bbs/thread-611218-1-1.html"
+   ],
+   "year": 2020
+  },
+  {
+   "id": "B100",
+   "ref": "network#natgw",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "An instance in a private subnet cannot download updates. How can it reach the internet?",
+   "src": [
+    "Blog, cloud support technical round, 2025",
+    ""
+   ],
+   "year": 2025
+  },
+  {
+   "id": "B100-2",
+   "ref": "network#natgw",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "An instance in a private subnet cannot download updates. How can it reach the internet?",
+   "src": [
+    "Interview Kickstart, cloud support engineer list, 2024",
+    "https://interviewkickstart.com/blogs/interview-questions/aws-cloud-support-engineer-interview-questions"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "B101",
+   "ref": "network#sgnacl",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "What is the difference between a stateful and a stateless firewall?",
+   "src": [
+    "Blog, cloud support technical round, 2025",
+    ""
+   ],
+   "year": 2025
+  },
+  {
+   "id": "B101-2",
+   "ref": "network#sgnacl",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "What is the difference between a stateful and a stateless firewall?",
+   "src": [
+    "Glassdoor, cloud support engineer (network), no date",
+    "https://www.glassdoor.com/Interview/Amazon-Cloud-Support-Network-Engineer-Interview-Questions-EI_IE6036.0,6_KO7,37.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B101-3",
+   "ref": "network#sgnacl",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "What is the difference between a stateful and a stateless firewall?",
+   "src": [
+    "Glassdoor, cloud support engineer, 2024",
+    "https://www.glassdoor.com/Interview/Amazon-Cloud-Support-Engineer-Interview-Questions-EI_IE6036.0,6_KO7,29.htm"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "B102",
+   "ref": "network#switch",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "What is the difference between a router and a switch?",
+   "src": [
+    "GeeksforGeeks, cloud support associate, 2020",
+    "https://www.geeksforgeeks.org/amazon-aws-interview-experience-for-cloud-support-associate-2020/"
+   ],
+   "year": 2020
+  },
+  {
+   "id": "B102-2",
+   "ref": "network#switch",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "What is the difference between a router and a switch?",
+   "src": [
+    "Glassdoor, cloud support engineer (network), no date",
+    "https://www.glassdoor.com/Interview/Prepare-for-following-in-depth-Networking-%E2%80%A2-Difference-between-router-switch-%E2%80%A2-What-is-a-Broadcast-Domain-%E2%80%A2-DH-QTN_4407682.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B103",
+   "ref": "network#cidr",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "What is a subnet mask? Split this network into smaller subnets.",
+   "src": [
+    "Glassdoor, cloud support engineer (DevOps), 2015",
+    "https://www.glassdoor.com/Interview/Amazon-Cloud-Support-Engineer-DevOps-Interview-Questions-EI_IE6036.0,6_KO7,36.htm"
+   ],
+   "year": 2015
+  },
+  {
+   "id": "B103-2",
+   "ref": "network#cidr",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "What is a subnet mask? Split this network into smaller subnets.",
+   "src": [
+    "Glassdoor, cloud support associate, no date",
+    "https://www.glassdoor.co.in/Interview/Amazon-Cloud-Support-Associate-Interview-Questions-EI_IE6036.0,6_KO7,30_IP2.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B103-3",
+   "ref": "network#cidr",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "What is a subnet mask? Split this network into smaller subnets.",
+   "src": [
+    "Glassdoor, cloud support engineer, no date",
+    "https://www.glassdoor.co.in/Interview/Amazon-Web-Services-Cloud-Support-Engineer-Interview-Questions-EI_IE7470741.0,19_KO20,42.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B104",
+   "ref": "network#vpc",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "What is a VPC, and what do you use it for?",
+   "src": [
+    "Glassdoor, cloud support associate, no date",
+    "https://www.glassdoor.co.in/Interview/Amazon-Cloud-Support-Associate-Interview-Questions-EI_IE6036.0,6_KO7,30_IP2.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B105",
+   "ref": "network#trace",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "How do ping and traceroute work?",
+   "src": [
+    "Blog, cloud support round 2, 2024",
+    ""
+   ],
+   "year": 2024
+  },
+  {
+   "id": "B105-2",
+   "ref": "network#trace",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "How do ping and traceroute work?",
+   "src": [
+    "GeeksforGeeks, cloud support associate, 2020",
+    "https://www.geeksforgeeks.org/amazon-aws-interview-experience-for-cloud-support-associate-2020/"
+   ],
+   "year": 2020
+  },
+  {
+   "id": "B105-3",
+   "ref": "network#trace",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "How do ping and traceroute work?",
+   "src": [
+    "Glassdoor, cloud support engineer, no date",
+    "https://www.glassdoor.com/Interview/Amazon-Cloud-Support-Engineer-Interview-Questions-EI_IE6036.0,6_KO7,29_IP3.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B106",
+   "ref": "network#tls",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "How do SSL certificates and the TLS handshake work?",
+   "src": [
+    "Glassdoor, cloud support engineer, 2025",
+    "https://www.glassdoor.ie/Interview/Amazon-Web-Services-Cloud-Support-Engineer-Interview-Questions-EI_IE7470741.0,19_KO20,42.htm"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "B106-2",
+   "ref": "network#tls",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "How do SSL certificates and the TLS handshake work?",
+   "src": [
+    "GeeksforGeeks, cloud support associate, 2020",
+    "https://www.geeksforgeeks.org/amazon-aws-interview-experience-for-cloud-support-associate-2020/"
+   ],
+   "year": 2020
+  },
+  {
+   "id": "B106-3",
+   "ref": "network#tls",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "How do SSL certificates and the TLS handshake work?",
+   "src": [
+    "Glassdoor, cloud support engineer, no date",
+    "https://www.glassdoor.com.hk/Interview/Amazon-Cloud-Support-Engineer-Interview-Questions-EI_IE6036.0,6_KO7,29_IP13.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B106-4",
+   "ref": "network#tls",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "How do SSL certificates and the TLS handshake work?",
+   "src": [
+    "goodjob.life, cloud support engineer, 2021",
+    "https://www.goodjob.life/experiences/61b2ea968ff7380012195eb4"
+   ],
+   "year": 2021
+  },
+  {
+   "id": "B107",
+   "ref": "network#ports",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "Which default ports do you know, and do two browser tabs use the same port?",
+   "src": [
+    "GeeksforGeeks, cloud support associate, 2020",
+    "https://www.geeksforgeeks.org/amazon-aws-interview-experience-for-cloud-support-associate-2020/"
+   ],
+   "year": 2020
+  },
+  {
+   "id": "B107-2",
+   "ref": "network#ports",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "Which default ports do you know?",
+   "src": [
+    "Glassdoor, cloud support engineer (DevOps), 2015",
+    "https://www.glassdoor.com/Interview/Amazon-Cloud-Support-Engineer-DevOps-Interview-Questions-EI_IE6036.0,6_KO7,36.htm"
+   ],
+   "year": 2015
+  },
+  {
+   "id": "B108",
+   "ref": "network#bgp",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "Which VPN would you choose, and how does traffic fail over with BGP?",
+   "src": [
+    "Dcard, cloud support, no date",
+    "https://www.dcard.tw/f/tech_job/p/261544673"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B109",
+   "ref": "network#lb47",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "What is the difference between a layer 4 and a layer 7 load balancer?",
+   "src": [
+    "Blind, cloud support engineer, 2022",
+    "https://www.teamblind.com/post/Amazon-Cloud-Support-Engineer-rkJKnVDL"
+   ],
+   "year": 2022
+  },
+  {
+   "id": "B109-2",
+   "ref": "network#lb47",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "What is the difference between a layer 4 and a layer 7 load balancer?",
+   "src": [
+    "Blind, cloud support engineer (deployment), 2021",
+    "https://www.teamblind.com/post/tips-for-clearing-amz-cloud-support-engineer-deployment-4efdxxdr"
+   ],
+   "year": 2021
+  },
+  {
+   "id": "B110",
+   "ref": "network#handshake",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "What is the difference between \"connection refused\" and \"connection timed out\"?",
+   "src": [
+    "Glassdoor, cloud support associate, no date",
+    "https://www.glassdoor.com/Interview/Amazon-AWS-Cloud-Support-Associate-Interview-Questions-EI_IE6036.0,6_KO7,34.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B111",
+   "ref": "network#usernet",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "A computer cannot reach another network. How do you check its address, gateway and DNS server?",
+   "src": [
+    "GeeksforGeeks, cloud support associate, 2020",
+    "https://www.geeksforgeeks.org/amazon-aws-interview-experience-for-cloud-support-associate-2020/"
+   ],
+   "year": 2020
+  },
+  {
+   "id": "B112",
+   "ref": "linux#dns",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "A server reaches the internet by IP address but cannot resolve names. What do you check?",
+   "src": [
+    "Interview Kickstart, cloud support engineer list, 2024",
+    "https://interviewkickstart.com/blogs/interview-questions/aws-cloud-support-engineer-interview-questions"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "B113",
+   "ref": "network#gwe",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "How does traffic reach S3 through an internet gateway, and how through a VPC endpoint?",
+   "src": [
+    "Interview Kickstart, cloud support engineer list, 2024",
+    "https://interviewkickstart.com/blogs/interview-questions/aws-cloud-support-engineer-interview-questions"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "B114",
+   "ref": "sup-core",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "An instance in a VPC cannot be reached. How do you troubleshoot the connection?",
+   "src": [
+    "AWS exam guide, CloudOps Engineer",
+    "https://docs.aws.amazon.com/aws-certification/latest/sysops-administrator-associate-03/sysops-administrator-associate-03-domain5.html"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B115",
+   "ref": "network#ping",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "A website does not open. Can ping tell you whether port 80 works?",
+   "src": [
+    "Blog, support engineer, 2023",
+    ""
+   ],
+   "year": 2023
+  },
+  {
+   "id": "B116",
+   "ref": "",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "What is OSPF?",
+   "src": [
+    "Prepfully, cloud support engineer list, 2024",
+    "https://prepfully.com/interview-questions/amazon/cloud-support-engineer?type=Networking"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "B117",
+   "ref": "",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "What is the color order of the wires in an Ethernet cable?",
+   "src": [
+    "Prepfully, cloud support engineer list, 2023",
+    "https://prepfully.com/interview-questions/amazon/cloud-support-engineer?type=Networking"
+   ],
+   "year": 2023
+  },
+  {
+   "id": "B118",
+   "ref": "sup-linux",
+   "jobs": [
+    "aws-support",
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "Explain the Linux boot process.",
+   "src": [
+    "Glassdoor, cloud support associate, 2025",
+    "https://www.glassdoor.com/Interview/Amazon-Web-Services-Cloud-Support-Associate-Interview-Questions-EI_IE7470741.0,19_KO20,43.htm"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "B118-2",
+   "ref": "sup-linux",
+   "jobs": [
+    "aws-support",
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "Explain the Linux boot process.",
+   "src": [
+    "Glassdoor, cloud support engineer, 2025",
+    "https://www.glassdoor.co.uk/Interview/Amazon-Cloud-Support-Engineer-Interview-Questions-EI_IE6036.0,6_KO7,29.htm"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "B118-3",
+   "ref": "sup-linux",
+   "jobs": [
+    "aws-support",
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "Explain the Linux boot process.",
+   "src": [
+    "AmbitionBox, cloud support engineer, 2024",
+    "https://www.ambitionbox.com/interviews/amazon-web-services-interview-questions/cloud-support-engineer"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "B118-4",
+   "ref": "sup-linux",
+   "jobs": [
+    "aws-support",
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "Explain the Linux boot process.",
+   "src": [
+    "Blog, cloud support round 2, 2024",
+    ""
+   ],
+   "year": 2024
+  },
+  {
+   "id": "B118-5",
+   "ref": "sup-linux",
+   "jobs": [
+    "aws-support",
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "Explain the Linux boot process.",
+   "src": [
+    "Glassdoor, cloud support engineer (Linux), no date",
+    "https://www.glassdoor.com/Interview/What-is-the-boot-process-of-Linux-What-do-you-do-when-your-system-performance-is-slowing-down-How-to-check-performance-QTN_3170442.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B118-6",
+   "ref": "sup-linux",
+   "jobs": [
+    "aws-support",
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "Explain the Linux boot process.",
+   "src": [
+    "GeeksforGeeks, cloud support associate, 2020",
+    "https://www.geeksforgeeks.org/amazon-aws-interview-experience-for-cloud-support-associate-2020/"
+   ],
+   "year": 2020
+  },
+  {
+   "id": "B118-7",
+   "ref": "sup-linux",
+   "jobs": [
+    "aws-support",
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "Explain the Linux boot process.",
+   "src": [
+    "Glassdoor, cloud support engineer II, no date",
+    "https://www.glassdoor.com/Interview/Technical-Deployment-Strategies-how-to-use-them-How-to-configure-servers-Docker-Docker-networking-Host-Bridge-Docke-QTN_6901876.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B118-8",
+   "ref": "sup-linux",
+   "jobs": [
+    "aws-support",
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "Explain the Linux boot process.",
+   "src": [
+    "Glassdoor, cloud support engineer (DevOps), 2019",
+    "https://www.glassdoor.com/Interview/Amazon-Cloud-Support-Engineer-DevOps-Interview-Questions-EI_IE6036.0,6_KO7,36.htm"
+   ],
+   "year": 2019
+  },
+  {
+   "id": "B118-9",
+   "ref": "sup-linux",
+   "jobs": [
+    "aws-support",
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "Explain the Linux boot process.",
+   "src": [
+    "Glassdoor, cloud support engineer, no date",
+    "https://www.glassdoor.co.in/Interview/Amazon-Web-Services-Cloud-Support-Engineer-Interview-Questions-EI_IE7470741.0,19_KO20,42.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B119",
+   "ref": "linux#boot",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "A Linux server does not boot. What do you check, and which logs do you read?",
+   "src": [
+    "Interview Kickstart, cloud support engineer list, 2024",
+    "https://interviewkickstart.com/blogs/interview-questions/aws-cloud-support-engineer-interview-questions"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "B119-2",
+   "ref": "linux#boot",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "The screen says that no bootable device was found. What do you do?",
+   "src": [
+    "GeeksforGeeks, cloud support associate, 2020",
+    "https://www.geeksforgeeks.org/amazon-aws-interview-experience-for-cloud-support-associate-2020/"
+   ],
+   "year": 2020
+  },
+  {
+   "id": "B120",
+   "ref": "linux#boot",
+   "jobs": [
+    "aws-support",
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "What is a kernel panic, and how do you recover from a damaged kernel?",
+   "src": [
+    "Glassdoor, cloud support engineer (DevOps), 2019",
+    "https://www.glassdoor.com/Interview/Amazon-Cloud-Support-Engineer-DevOps-Interview-Questions-EI_IE6036.0,6_KO7,36.htm"
+   ],
+   "year": 2019
+  },
+  {
+   "id": "B120-2",
+   "ref": "linux#boot",
+   "jobs": [
+    "aws-support",
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "What is a kernel panic, and how do you recover from a damaged kernel?",
+   "src": [
+    "Glassdoor, cloud support engineer (Linux), no date",
+    "https://www.glassdoor.com/Interview/Amazon-Cloud-Support-Engineer-Linux-Interview-Questions-EI_IE6036.0,6_KO7,35.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B121",
+   "ref": "linux#kernel",
+   "jobs": [
+    "aws-support",
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "What is the kernel, and how is a kernel process different from a user process?",
+   "src": [
+    "Glassdoor, cloud support engineer (DevOps), 2019",
+    "https://www.glassdoor.com/Interview/Amazon-Cloud-Support-Engineer-DevOps-Interview-Questions-EI_IE6036.0,6_KO7,36.htm"
+   ],
+   "year": 2019
+  },
+  {
+   "id": "B121-2",
+   "ref": "linux#kernel",
+   "jobs": [
+    "aws-support",
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "What is the kernel, and how is a kernel process different from a user process?",
+   "src": [
+    "Glassdoor, cloud support engineer II, no date",
+    "https://www.glassdoor.com/Interview/Technical-Deployment-Strategies-how-to-use-them-How-to-configure-servers-Docker-Docker-networking-Host-Bridge-Docke-QTN_6901876.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B122",
+   "ref": "sup-osbasics",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "A server is slow. How do you find out why?",
+   "src": [
+    "Blog, cloud support technical round, 2025",
+    ""
+   ],
+   "year": 2025
+  },
+  {
+   "id": "B122-2",
+   "ref": "sup-osbasics",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "A server is slow. How do you find out why?",
+   "src": [
+    "Interview Kickstart, cloud support engineer list, 2024",
+    "https://interviewkickstart.com/blogs/interview-questions/aws-cloud-support-engineer-interview-questions"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "B122-3",
+   "ref": "sup-osbasics",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "A server is slow. How do you find out why?",
+   "src": [
+    "Prepfully, cloud support engineer list, 2024",
+    "https://prepfully.com/interview-questions/amazon/cloud-support-engineer?type=Systems%2FLinux"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "B122-4",
+   "ref": "sup-osbasics",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "A server is slow. How do you find out why?",
+   "src": [
+    "Glassdoor, cloud support engineer (Linux), no date",
+    "https://www.glassdoor.com/Interview/What-is-the-boot-process-of-Linux-What-do-you-do-when-your-system-performance-is-slowing-down-How-to-check-performance-QTN_3170442.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B122-5",
+   "ref": "sup-osbasics",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "A server is slow. How do you find out why?",
+   "src": [
+    "Glassdoor, cloud support engineer (Linux), no date",
+    "https://www.glassdoor.com/Interview/Amazon-Cloud-Support-Engineer-Linux-Interview-Questions-EI_IE6036.0,6_KO7,35.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B122-6",
+   "ref": "sup-osbasics",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "A server is slow. How do you find out why?",
+   "src": [
+    "Glassdoor, cloud support associate, no date",
+    "https://www.glassdoor.com/Interview/Amazon-AWS-Cloud-Support-Associate-Interview-Questions-EI_IE6036.0,6_KO7,34.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B122-7",
+   "ref": "sup-osbasics",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "A server is slow. How do you find out why?",
+   "src": [
+    "GeeksforGeeks, cloud support associate, 2020",
+    "https://www.geeksforgeeks.org/amazon-aws-interview-experience-for-cloud-support-associate-2020/"
+   ],
+   "year": 2020
+  },
+  {
+   "id": "B123",
+   "ref": "linux#load",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "What do load average and the CPU numbers in top mean?",
+   "src": [
+    "interview.tw, cloud support engineer, 2023",
+    "https://interview.tw/i/659e4654b86a5f46260c9a92"
+   ],
+   "year": 2023
+  },
+  {
+   "id": "B123-2",
+   "ref": "linux#load",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "What do load average and the CPU numbers in top mean?",
+   "src": [
+    "goodjob.life, cloud support engineer, 2021",
+    "https://www.goodjob.life/experiences/61b2ea968ff7380012195eb4"
+   ],
+   "year": 2021
+  },
+  {
+   "id": "B123-3",
+   "ref": "linux#load",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "What do load average and the CPU numbers in top mean?",
+   "src": [
+    "GeeksforGeeks, cloud support associate, 2020",
+    "https://www.geeksforgeeks.org/amazon-aws-interview-experience-for-cloud-support-associate-2020/"
+   ],
+   "year": 2020
+  },
+  {
+   "id": "B124",
+   "ref": "linux#history",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "How do you see how busy the CPU was last night?",
+   "src": [
+    "Prepfully, cloud support engineer list, 2022",
+    "https://prepfully.com/interview-questions/amazon/cloud-support-engineer?type=Systems%2FLinux"
+   ],
+   "year": 2022
+  },
+  {
+   "id": "B125",
+   "ref": "linux#process",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "An important process uses most of the memory and you cannot kill it. What do you do?",
+   "src": [
+    "Glassdoor, cloud support engineer (Linux), no date",
+    "https://www.glassdoor.com/Interview/What-is-the-boot-process-of-Linux-What-do-you-do-when-your-system-performance-is-slowing-down-How-to-check-performance-QTN_3170442.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B126",
+   "ref": "linux#memory",
+   "jobs": [
+    "aws-support",
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "What is virtual memory, and what is the difference between RAM and swap?",
+   "src": [
+    "Blog, cloud support round 2, 2024",
+    ""
+   ],
+   "year": 2024
+  },
+  {
+   "id": "B126-2",
+   "ref": "linux#memory",
+   "jobs": [
+    "aws-support",
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "What is virtual memory, and what is the difference between RAM and swap?",
+   "src": [
+    "Glassdoor, cloud support engineer (DevOps), 2019",
+    "https://www.glassdoor.com/Interview/Amazon-Cloud-Support-Engineer-DevOps-Interview-Questions-EI_IE6036.0,6_KO7,36.htm"
+   ],
+   "year": 2019
+  },
+  {
+   "id": "B126-3",
+   "ref": "linux#memory",
+   "jobs": [
+    "aws-support",
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "What is virtual memory, and what is the difference between RAM and swap?",
+   "src": [
+    "Glassdoor, cloud support engineer (Linux), no date",
+    "https://www.glassdoor.com/Interview/Amazon-Cloud-Support-Engineer-Linux-Interview-Questions-EI_IE6036.0,6_KO7,35.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B126-4",
+   "ref": "linux#memory",
+   "jobs": [
+    "aws-support",
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "What is virtual memory, and what is the difference between RAM and swap?",
+   "src": [
+    "GeeksforGeeks, cloud support associate, 2020",
+    "https://www.geeksforgeeks.org/amazon-aws-interview-experience-for-cloud-support-associate-2020/"
+   ],
+   "year": 2020
+  },
+  {
+   "id": "B126-5",
+   "ref": "linux#memory",
+   "jobs": [
+    "aws-support",
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "What is virtual memory, and what is the difference between RAM and swap?",
+   "src": [
+    "Prepfully, cloud support engineer list, 2024",
+    "https://prepfully.com/interview-questions/amazon/cloud-support-engineer?type=Operating%20Systems"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "B126-6",
+   "ref": "linux#memory",
+   "jobs": [
+    "aws-support",
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "Which commands show the memory of a Linux server?",
+   "src": [
+    "Glassdoor, cloud support engineer (big data), 2020",
+    "https://www.glassdoor.com/Interview/Amazon-Interview-E6036-RVW42427674.htm"
+   ],
+   "year": 2020
+  },
+  {
+   "id": "B127",
+   "ref": "linux#process",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "What states can a process have, and how is a thread different from a process?",
+   "src": [
+    "Blog, cloud support round 2, 2024",
+    ""
+   ],
+   "year": 2024
+  },
+  {
+   "id": "B127-2",
+   "ref": "linux#zombie",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "What is the difference between a zombie and an orphan process?",
+   "src": [
+    "Glassdoor, cloud support engineer (Linux), no date",
+    "https://www.glassdoor.com/Interview/Amazon-Cloud-Support-Engineer-Linux-Interview-Questions-EI_IE6036.0,6_KO7,35.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B127-3",
+   "ref": "linux#process",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "Explain fork and the states of a process.",
+   "src": [
+    "GeeksforGeeks, cloud support associate, 2020",
+    "https://www.geeksforgeeks.org/amazon-aws-interview-experience-for-cloud-support-associate-2020/"
+   ],
+   "year": 2020
+  },
+  {
+   "id": "B127-4",
+   "ref": "linux#process",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "How do you end a process and its child processes?",
+   "src": [
+    "goodjob.life, cloud support engineer, 2021",
+    "https://www.goodjob.life/experiences/61b2ea968ff7380012195eb4"
+   ],
+   "year": 2021
+  },
+  {
+   "id": "B128",
+   "ref": "sup-osbasics",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "How does the CPU switch between processes?",
+   "src": [
+    "Blog, cloud support round 2, 2024",
+    ""
+   ],
+   "year": 2024
+  },
+  {
+   "id": "B128-2",
+   "ref": "sup-osbasics",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "How does the CPU switch between processes?",
+   "src": [
+    "Prepfully, cloud support engineer list, 2024",
+    "https://prepfully.com/interview-questions/amazon/cloud-support-engineer?type=Operating%20Systems"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "B129",
+   "ref": "sup-osbasics",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "What is a deadlock, and which conditions does it need?",
+   "src": [
+    "Prepfully, cloud support engineer list, 2024",
+    "https://prepfully.com/interview-questions/amazon/cloud-support-engineer?type=Operating%20Systems"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "B130",
+   "ref": "linux#full",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "The disk has free space, but you cannot create a file. Why?",
+   "src": [
+    "Blog, cloud support round 2, 2024",
+    ""
+   ],
+   "year": 2024
+  },
+  {
+   "id": "B130-2",
+   "ref": "linux#full",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "The disk has free space, but you cannot create a file. Why?",
+   "src": [
+    "Glassdoor, cloud support engineer (Linux), no date",
+    "https://www.glassdoor.com/Interview/Amazon-Cloud-Support-Engineer-Linux-Interview-Questions-EI_IE6036.0,6_KO7,35.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B130-3",
+   "ref": "linux#full",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "The disk has free space, but you cannot create a file. Why?",
+   "src": [
+    "GeeksforGeeks, cloud support associate, 2020",
+    "https://www.geeksforgeeks.org/amazon-aws-interview-experience-for-cloud-support-associate-2020/"
+   ],
+   "year": 2020
+  },
+  {
+   "id": "B131",
+   "ref": "linux#full",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "A disk is filling up. How do you find what uses the space?",
+   "src": [
+    "Glassdoor, cloud support interview (title not shown), 2024",
+    "https://www.glassdoor.com/Interview/Amazon-Web-Services-Interview-E7470741-RVW97154200.htm"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "B131-2",
+   "ref": "linux#full",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "A disk is filling up. How do you find what uses the space?",
+   "src": [
+    "Glassdoor, cloud support engineer II, no date",
+    "https://www.glassdoor.com/Interview/Technical-Deployment-Strategies-how-to-use-them-How-to-configure-servers-Docker-Docker-networking-Host-Bridge-Docke-QTN_6901876.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B131-3",
+   "ref": "linux#full",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "A disk is filling up. How do you find what uses the space?",
+   "src": [
+    "GeeksforGeeks, support engineer (DevOps), 2020",
+    "https://www.geeksforgeeks.org/interview-experiences/amazon-interview-experience-for-support-engineerdevops-5-years-experienced/"
+   ],
+   "year": 2020
+  },
+  {
+   "id": "B131-4",
+   "ref": "linux#full",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "A disk is filling up. How do you find what uses the space?",
+   "src": [
+    "GeeksforGeeks, cloud support associate, 2020",
+    "https://www.geeksforgeeks.org/amazon-aws-interview-experience-for-cloud-support-associate-2020/"
+   ],
+   "year": 2020
+  },
+  {
+   "id": "B132",
+   "ref": "linux#newdisk",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "How do you add a disk to a Linux server so it survives a reboot?",
+   "src": [
+    "Glassdoor, cloud support engineer (Linux), no date",
+    "https://www.glassdoor.com/Interview/Amazon-Cloud-Support-Engineer-Linux-Interview-Questions-EI_IE6036.0,6_KO7,35.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B132-2",
+   "ref": "linux#newdisk",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "How do you add a disk to a Linux server so it survives a reboot?",
+   "src": [
+    "Glassdoor, cloud support engineer, no date",
+    "https://www.glassdoor.co.in/Interview/Amazon-Web-Services-Cloud-Support-Engineer-Interview-Questions-EI_IE7470741.0,19_KO20,42.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B133",
+   "ref": "linux#lvm",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "What is LVM, and what do you use it for?",
+   "src": [
+    "Glassdoor, cloud support engineer, 2025",
+    "https://www.glassdoor.co.uk/Interview/Amazon-Cloud-Support-Engineer-Interview-Questions-EI_IE6036.0,6_KO7,29.htm"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "B133-2",
+   "ref": "linux#lvm",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "What is LVM, and what do you use it for?",
+   "src": [
+    "Glassdoor, cloud support engineer, no date",
+    "https://www.glassdoor.ca/Interview/Amazon-Cloud-Support-Engineer-Interview-Questions-EI_IE6036.0,6_KO7,29.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B134",
+   "ref": "linux#fstab",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "Copying files to a network share is slow. How do you troubleshoot it?",
+   "src": [
+    "Glassdoor, cloud support engineer, 2025",
+    "https://www.glassdoor.co.uk/Interview/Amazon-Cloud-Support-Engineer-Interview-Questions-EI_IE6036.0,6_KO7,29.htm"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "B134-2",
+   "ref": "linux#fstab",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "Copying files to a network share is slow. How do you troubleshoot it?",
+   "src": [
+    "Glassdoor, cloud support engineer (Linux), no date",
+    "https://www.glassdoor.com/Interview/What-is-the-boot-process-of-Linux-What-do-you-do-when-your-system-performance-is-slowing-down-How-to-check-performance-QTN_3170442.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B135",
+   "ref": "linux#perms",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "How do you see and change file permissions, and what does chmod 777 do?",
+   "src": [
+    "interview.tw, cloud support engineer, 2025",
+    "https://interview.tw/i/6868aa864977429bef0ce602"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "B135-2",
+   "ref": "linux#perms",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "How do you see and change file permissions, and what does chmod 777 do?",
+   "src": [
+    "Glassdoor, cloud support engineer, 2024",
+    "https://www.glassdoor.com/Interview/Amazon-Cloud-Support-Engineer-Interview-Questions-EI_IE6036.0,6_KO7,29.htm"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "B135-3",
+   "ref": "linux#perms",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "How do you see and change file permissions, and what does chmod 777 do?",
+   "src": [
+    "GeeksforGeeks, cloud support associate, 2020",
+    "https://www.geeksforgeeks.org/amazon-aws-interview-experience-for-cloud-support-associate-2020/"
+   ],
+   "year": 2020
+  },
+  {
+   "id": "B135-4",
+   "ref": "linux#perms",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "What does the output of ls -l tell you?",
+   "src": [
+    "PTT, cloud support engineer, 2020",
+    "https://www.ptt.cc/man/Tech_Job/DB04/D733/DD19/M.1602812060.A.828.html"
+   ],
+   "year": 2020
+  },
+  {
+   "id": "B136",
+   "ref": "linux#users",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "A new user cannot open a folder that everyone else can open. Why?",
+   "src": [
+    "interview.tw, cloud support engineer, 2025",
+    "https://interview.tw/i/680253ed71d19b8c3b08a06a"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "B137",
+   "ref": "linux#links",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "What is the difference between a hard link and a soft link?",
+   "src": [
+    "Glassdoor, cloud support engineer (Linux), no date",
+    "https://www.glassdoor.com/Interview/Amazon-Cloud-Support-Engineer-Linux-Interview-Questions-EI_IE6036.0,6_KO7,35.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B138",
+   "ref": "linux#systemd",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "What are runlevels, and what replaced them in systemd?",
+   "src": [
+    "Glassdoor, cloud support engineer (Linux), no date",
+    "https://www.glassdoor.com/Interview/Amazon-Cloud-Support-Engineer-Linux-Interview-Questions-EI_IE6036.0,6_KO7,35.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B139",
+   "ref": "linux#script",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "What does the first line of a shell script tell the system?",
+   "src": [
+    "Glassdoor, cloud support engineer (Linux), no date",
+    "https://www.glassdoor.com/Interview/What-is-the-boot-process-of-Linux-What-do-you-do-when-your-system-performance-is-slowing-down-How-to-check-performance-QTN_3170442.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B140",
+   "ref": "network#openq",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "Pick a Linux topic you know well and tell me everything about it.",
+   "src": [
+    "Glassdoor, cloud support engineer (Linux), no date",
+    "https://www.glassdoor.com/Interview/What-is-the-boot-process-of-Linux-What-do-you-do-when-your-system-performance-is-slowing-down-How-to-check-performance-QTN_3170442.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B141",
+   "ref": "linux#ways",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "SSH to a healthy server fails. How do you find out why?",
+   "src": [
+    "Blog, cloud support technical round, 2025",
+    ""
+   ],
+   "year": 2025
+  },
+  {
+   "id": "B141-2",
+   "ref": "linux#ways",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "SSH to a healthy server fails. How do you find out why?",
+   "src": [
+    "Glassdoor, cloud support engineer II, no date",
+    "https://www.glassdoor.com/Interview/Technical-Deployment-Strategies-how-to-use-them-How-to-configure-servers-Docker-Docker-networking-Host-Bridge-Docke-QTN_6901876.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B141-3",
+   "ref": "linux#ways",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "SSH to a healthy server fails. How do you find out why?",
+   "src": [
+    "Glassdoor, cloud support engineer (Linux), no date",
+    "https://www.glassdoor.com/Interview/Amazon-Cloud-Support-Engineer-Linux-Interview-Questions-EI_IE6036.0,6_KO7,35.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B141-4",
+   "ref": "linux#ways",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "SSH to a healthy server fails. How do you find out why?",
+   "src": [
+    "Glassdoor, cloud support associate, no date",
+    "https://www.glassdoor.com/Interview/Amazon-AWS-Cloud-Support-Associate-Interview-Questions-EI_IE6036.0,6_KO7,34.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B141-5",
+   "ref": "linux#ways",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "SSH to a healthy server fails. How do you find out why?",
+   "src": [
+    "GeeksforGeeks, cloud support associate, 2020",
+    "https://www.geeksforgeeks.org/amazon-aws-interview-experience-for-cloud-support-associate-2020/"
+   ],
+   "year": 2020
+  },
+  {
+   "id": "B142",
+   "ref": "linux#pubkey",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "A user cannot log in to a Linux server. What do you check?",
+   "src": [
+    "Glassdoor, cloud support engineer (databases), no date",
+    "https://www.glassdoor.com/Interview/Amazon-Cloud-Support-Engineer-Interview-Questions-EI_IE6036.0,6_KO7,29_IP2.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B143",
+   "ref": "sup-ch-ec2",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "An EC2 instance cannot be reached and fails its status checks. What do you do?",
+   "src": [
+    "Interview Kickstart, cloud support engineer list, 2024",
+    "https://interviewkickstart.com/blogs/interview-questions/aws-cloud-support-engineer-interview-questions"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "B143-2",
+   "ref": "sup-ch-ec2",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "You cannot reach an EC2 instance over SSH. What do you do?",
+   "src": [
+    "Blog, cloud support technical round, 2025",
+    ""
+   ],
+   "year": 2025
+  },
+  {
+   "id": "B144",
+   "ref": "sup-osbasics",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "Which command shows open ports, disk use, memory and running services?",
+   "src": [
+    "Glassdoor, cloud support interview (title not shown), 2024",
+    "https://www.glassdoor.com/Interview/Amazon-Web-Services-Interview-E7470741-RVW97154200.htm"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "B144-2",
+   "ref": "sup-osbasics",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "Which command shows open ports, disk use, memory and running services?",
+   "src": [
+    "Blind, cloud support engineer, 2022",
+    "https://www.teamblind.com/post/aws-technical-interview-vi7sozbp"
+   ],
+   "year": 2022
+  },
+  {
+   "id": "B144-3",
+   "ref": "sup-osbasics",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "Which command shows open ports, disk use, memory and running services?",
+   "src": [
+    "Glassdoor, cloud support engineer II, no date",
+    "https://www.glassdoor.com/Interview/Technical-Deployment-Strategies-how-to-use-them-How-to-configure-servers-Docker-Docker-networking-Host-Bridge-Docke-QTN_6901876.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B144-4",
+   "ref": "sup-osbasics",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "Which basic Linux commands do you use every day?",
+   "src": [
+    "interview.tw, cloud support engineer, 2024",
+    "https://interview.tw/i/6786311ab89b4d98d50e084b"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "B144-5",
+   "ref": "sup-osbasics",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "Which command shows open ports, disk use, memory and running services?",
+   "src": [
+    "Glassdoor, cloud support engineer, 2024",
+    "https://www.glassdoor.co.in/Interview/Amazon-Web-Services-Interview-E7470741-RVW85498075.htm"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "B144-6",
+   "ref": "sup-osbasics",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "recruiter",
+   "words": "Which Linux commands and network tools do you know?",
+   "src": [
+    "1point3acres, cloud support engineer I, 2024",
+    "https://www.1point3acres.com/bbs/thread-1041152-1-1.html"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "B145",
+   "ref": "it-pc",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "A Windows computer keeps crashing with a blue screen. What do you do?",
+   "src": [
+    "AmbitionBox, cloud support engineer, 2024",
+    "https://www.ambitionbox.com/interviews/amazon-web-services-interview-questions/cloud-support-engineer"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "B146",
+   "ref": "it-accounts",
+   "jobs": [
+    "aws-support",
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "What are Active Directory, organizational units and Group Policy?",
+   "src": [
+    "Prepfully, cloud support engineer list, 2024",
+    "https://prepfully.com/interview-questions/amazon/cloud-support-engineer?type=Operating%20Systems"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "B146-2",
+   "ref": "it-accounts",
+   "jobs": [
+    "aws-support",
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "What are Active Directory, organizational units and Group Policy?",
+   "src": [
+    "Glassdoor, cloud support engineer, no date",
+    "https://www.glassdoor.co.in/Interview/Amazon-Web-Services-Cloud-Support-Engineer-Interview-Questions-EI_IE7470741.0,19_KO20,42.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B146-3",
+   "ref": "it-accounts",
+   "jobs": [
+    "aws-support",
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "What are Active Directory, organizational units and Group Policy?",
+   "src": [
+    "Glassdoor, cloud support engineer (DevOps), 2015",
+    "https://www.glassdoor.com/Interview/Amazon-Cloud-Support-Engineer-DevOps-Interview-Questions-EI_IE6036.0,6_KO7,36.htm"
+   ],
+   "year": 2015
+  },
+  {
+   "id": "B146-4",
+   "ref": "it-accounts",
+   "jobs": [
+    "aws-support",
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "What are Active Directory, organizational units and Group Policy?",
+   "src": [
+    "Glassdoor, cloud support engineer, no date",
+    "https://www.glassdoor.com.hk/Interview/Amazon-Cloud-Support-Engineer-Interview-Questions-EI_IE6036.0,6_KO7,29_IP13.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B147",
+   "ref": "sup-ch-ec2",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "A customer cannot connect to a Windows server with Remote Desktop. What do you check?",
+   "src": [
+    "Interview Kickstart, cloud support engineer list, 2024",
+    "https://interviewkickstart.com/blogs/interview-questions/aws-cloud-support-engineer-interview-questions"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "B147-2",
+   "ref": "sup-ch-ec2",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "Which port does Remote Desktop use?",
+   "src": [
+    "Glassdoor, cloud support engineer, no date",
+    "https://www.glassdoor.com.hk/Interview/Amazon-Cloud-Support-Engineer-Interview-Questions-EI_IE6036.0,6_KO7,29_IP13.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B148",
+   "ref": "",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "A device is overheating. What do you do?",
+   "src": [
+    "GeeksforGeeks, cloud support associate, 2020",
+    "https://www.geeksforgeeks.org/amazon-aws-interview-experience-for-cloud-support-associate-2020/"
+   ],
+   "year": 2020
+  },
+  {
+   "id": "B149",
+   "ref": "",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "Where do the operating system and the browser keep their cache files?",
+   "src": [
+    "Prepfully, cloud support engineer list, 2026",
+    "https://prepfully.com/interview-questions/amazon/cloud-support-engineer?type=Operating%20Systems"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "B150",
+   "ref": "support#r-method",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "Describe how you troubleshoot a problem, from start to finish.",
+   "src": [
+    "goodjob.life, cloud support engineer, 2024",
+    "https://www.goodjob.life/experiences/6956558e8814aca60b5d6dac"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "B150-2",
+   "ref": "support#r-method",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "Describe how you troubleshoot a problem, from start to finish.",
+   "src": [
+    "AmbitionBox, cloud support engineer, 2024",
+    "https://www.ambitionbox.com/interviews/amazon-web-services-interview-questions/cloud-support-engineer"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "B150-3",
+   "ref": "support#r-method",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "Describe how you troubleshoot a problem, from start to finish.",
+   "src": [
+    "Glassdoor, cloud support engineer (network), no date",
+    "https://www.glassdoor.com/Interview/1-Most-questions-were-around-TCP-IP-four-layers-Be-through-with-each-and-every-layer-most-questions-are-from-layer4-i-e-QTN_2958372.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B150-4",
+   "ref": "support#r-method",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "Describe how you troubleshoot a problem, from start to finish.",
+   "src": [
+    "PTT, cloud support engineer, 2020",
+    "https://www.ptt.cc/man/Tech_Job/DB04/D733/DD19/M.1602812060.A.828.html"
+   ],
+   "year": 2020
+  },
+  {
+   "id": "B151",
+   "ref": "network#down",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "A customer says their website is down, and you are the only one on duty. What now?",
+   "src": [
+    "Glassdoor, cloud support associate, no date",
+    "https://www.glassdoor.com/Interview/Amazon-AWS-Cloud-Support-Associate-Interview-Questions-EI_IE6036.0,6_KO7,34.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B152",
+   "ref": "incident#inc-lead",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "Production is down. What do you do first?",
+   "src": [
+    "AmbitionBox, cloud support engineer, 2024",
+    "https://www.ambitionbox.com/interviews/amazon-web-services-interview-questions/cloud-support-engineer"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "B153",
+   "ref": "support#u-queue",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "You get an outage, a security issue and a failed deployment at once. Which comes first?",
+   "src": [
+    "Interview Kickstart, cloud support engineer list, 2024",
+    "https://interviewkickstart.com/blogs/interview-questions/aws-cloud-support-engineer-interview-questions"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "B154",
+   "ref": "support#u-idea",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "The customer is sure of the wrong cause. How do you handle that?",
+   "src": [
+    "Blog, support engineer, 2023",
+    ""
+   ],
+   "year": 2023
+  },
+  {
+   "id": "B155",
+   "ref": "db#cantconnect",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "A server cannot reach its database. How do you troubleshoot it?",
+   "src": [
+    "Glassdoor, cloud support engineer II, no date",
+    "https://www.glassdoor.com/Interview/Technical-Deployment-Strategies-how-to-use-them-How-to-configure-servers-Docker-Docker-networking-Host-Bridge-Docke-QTN_6901876.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B156",
+   "ref": "network#limit",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "And how does that work underneath? The questions go deeper until you cannot answer.",
+   "src": [
+    "goodjob.life, cloud support engineer, 2024",
+    "https://www.goodjob.life/experiences/6956558e8814aca60b5d6dac"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "B156-2",
+   "ref": "network#limit",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "And how does that work underneath? The questions go deeper until you cannot answer.",
+   "src": [
+    "Blind, cloud support engineer (deployment), 2021",
+    "https://www.teamblind.com/post/tips-for-clearing-amz-cloud-support-engineer-deployment-4efdxxdr"
+   ],
+   "year": 2021
+  },
+  {
+   "id": "B157",
+   "ref": "network#stories",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "Your resume names this tool. What is the exact setting, and what was the command?",
+   "src": [
+    "interview.tw, cloud support engineer, 2025",
+    "https://interview.tw/i/6868aa864977429bef0ce602"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "B158",
+   "ref": "support#y-resume",
+   "jobs": [
+    "aws-support",
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "Tell me about your latest automation. How would you improve it today?",
+   "src": [
+    "Glassdoor, support engineer I, 2025",
+    "https://www.glassdoor.com/Interview/Amazon-Web-Services-Support-Engineer-I-Interview-Questions-EI_IE7470741.0,19_KO20,38.htm"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "B158-2",
+   "ref": "support#y-resume",
+   "jobs": [
+    "aws-support",
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "Tell me about your latest automation. How would you improve it today?",
+   "src": [
+    "GeeksforGeeks, support engineer (DevOps), 2020",
+    "https://www.geeksforgeeks.org/interview-experiences/amazon-interview-experience-for-support-engineerdevops-5-years-experienced/"
+   ],
+   "year": 2020
+  },
+  {
+   "id": "B159",
+   "ref": "incident#res-dr",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "How would you plan disaster recovery across Regions, and protect the app from attacks?",
+   "src": [
+    "Interview Kickstart, cloud support engineer list, 2024",
+    "https://interviewkickstart.com/blogs/interview-questions/aws-cloud-support-engineer-interview-questions"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "B160",
+   "ref": "sup-scripts",
+   "jobs": [
+    "aws-support",
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "Here is a log file. Count the errors by code, then write a script for it.",
+   "src": [
+    "Glassdoor, support engineer I, 2025",
+    "https://www.glassdoor.com/Interview/Amazon-Web-Services-Support-Engineer-I-Interview-Questions-EI_IE7470741.0,19_KO20,38.htm"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "B160-2",
+   "ref": "sup-scripts",
+   "jobs": [
+    "aws-support",
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "Here is a log file. Count the errors by code, then write a script for it.",
+   "src": [
+    "GeeksforGeeks, support engineer (DevOps), 2020",
+    "https://www.geeksforgeeks.org/interview-experiences/amazon-interview-experience-for-support-engineerdevops-5-years-experienced/"
+   ],
+   "year": 2020
+  },
+  {
+   "id": "B161",
+   "ref": "linux#full",
+   "jobs": [
+    "aws-support",
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "Write a shell script that lists the ten largest folders.",
+   "src": [
+    "GeeksforGeeks, support engineer (DevOps), 2020",
+    "https://www.geeksforgeeks.org/interview-experiences/amazon-interview-experience-for-support-engineerdevops-5-years-experienced/"
+   ],
+   "year": 2020
+  },
+  {
+   "id": "B162",
+   "ref": "se#algo",
+   "jobs": [
+    "aws-support",
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "Solve a small array or string problem in any language.",
+   "src": [
+    "Glassdoor, cloud support engineer, 2026",
+    "https://www.glassdoor.com/Interview/Amazon-Web-Services-Cloud-Support-Engineer-Interview-Questions-EI_IE7470741.0,19_KO20,42.htm"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "B162-2",
+   "ref": "se#algo",
+   "jobs": [
+    "aws-support",
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "Solve a small array or string problem in any language.",
+   "src": [
+    "GeeksforGeeks, support engineer (DevOps), 2020",
+    "https://www.geeksforgeeks.org/interview-experiences/amazon-interview-experience-for-support-engineerdevops-5-years-experienced/"
+   ],
+   "year": 2020
+  },
+  {
+   "id": "B162-3",
+   "ref": "se#algo",
+   "jobs": [
+    "aws-support",
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "Solve a small array or string problem in any language.",
+   "src": [
+    "Glassdoor, cloud support engineer, no date",
+    "https://www.glassdoor.com/Interview/Amazon-Cloud-Support-Engineer-Interview-Questions-EI_IE6036.0,6_KO7,29_IP5.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B162-4",
+   "ref": "se#algo",
+   "jobs": [
+    "aws-support",
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "Solve a small array or string problem in any language.",
+   "src": [
+    "GeeksforGeeks, cloud support associate, 2020",
+    "https://www.geeksforgeeks.org/amazon-aws-interview-experience-for-cloud-support-associate-2020/"
+   ],
+   "year": 2020
+  },
+  {
+   "id": "B163",
+   "ref": "sup-osbasics",
+   "jobs": [
+    "aws-support",
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "How do you read a file and filter its lines in PowerShell?",
+   "src": [
+    "Glassdoor, cloud support engineer (DevOps), 2015",
+    "https://www.glassdoor.com/Interview/Amazon-Cloud-Support-Engineer-DevOps-Interview-Questions-EI_IE6036.0,6_KO7,36.htm"
+   ],
+   "year": 2015
+  },
+  {
+   "id": "B164",
+   "ref": "sup-spark",
+   "jobs": [
+    "aws-support",
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "Name some Spark transformations and actions. What is the difference?",
+   "src": [
+    "Glassdoor, cloud support engineer (big data), 2020",
+    "https://www.glassdoor.com/Interview/Amazon-Interview-E6036-RVW42427674.htm"
+   ],
+   "year": 2020
+  },
+  {
+   "id": "B165",
+   "ref": "sup-ch-spark",
+   "jobs": [
+    "aws-support",
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "What is the difference between an RDD, a DataFrame and a Dataset?",
+   "src": [
+    "Glassdoor, cloud support engineer (big data), 2020",
+    "https://www.glassdoor.com/Interview/Amazon-Interview-E6036-RVW42427674.htm"
+   ],
+   "year": 2020
+  },
+  {
+   "id": "B165-2",
+   "ref": "sup-ch-spark",
+   "jobs": [
+    "aws-support",
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "What is the difference between an RDD, a DataFrame and a Dataset?",
+   "src": [
+    "Glassdoor, cloud support engineer (big data), no date",
+    "https://www.glassdoor.com/Interview/Amazon-Big-Data-Cloud-Support-Engineer-Interview-Questions-EI_IE6036.0,6_KO7,38.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B166",
+   "ref": "sup-spark",
+   "jobs": [
+    "aws-support",
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "How does Spark run a job, and what do the driver and the executors do?",
+   "src": [
+    "Glassdoor, cloud support engineer (big data), 2020",
+    "https://www.glassdoor.com/Interview/Amazon-Interview-E6036-RVW42427674.htm"
+   ],
+   "year": 2020
+  },
+  {
+   "id": "B166-2",
+   "ref": "sup-spark",
+   "jobs": [
+    "aws-support",
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "How does Spark run a job, and what do the driver and the executors do?",
+   "src": [
+    "Glassdoor, cloud support engineer II, no date",
+    "https://www.glassdoor.com/Interview/Amazon-Cloud-Support-Engineer-II-Interview-Questions-EI_IE6036.0,6_KO7,32.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B166-3",
+   "ref": "sup-spark",
+   "jobs": [
+    "aws-support",
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "How does Spark run a job, and what do the driver and the executors do?",
+   "src": [
+    "Glassdoor, cloud support engineer (big data), no date",
+    "https://www.glassdoor.com/Interview/Amazon-Big-Data-Cloud-Support-Engineer-Interview-Questions-EI_IE6036.0,6_KO7,38.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B167",
+   "ref": "sup-spark",
+   "jobs": [
+    "aws-support",
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "What is the difference between client mode and cluster mode in Spark?",
+   "src": [
+    "Glassdoor, cloud support engineer (big data), 2020",
+    "https://www.glassdoor.com/Interview/Amazon-Interview-E6036-RVW42427674.htm"
+   ],
+   "year": 2020
+  },
+  {
+   "id": "B168",
+   "ref": "sup-spark",
+   "jobs": [
+    "aws-support",
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "What is the difference between repartition and coalesce in Spark?",
+   "src": [
+    "Glassdoor, cloud support engineer (big data), 2020",
+    "https://www.glassdoor.com/Interview/Amazon-Interview-E6036-RVW42427674.htm"
+   ],
+   "year": 2020
+  },
+  {
+   "id": "B169",
+   "ref": "dataeng#spark",
+   "jobs": [
+    "aws-support",
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "How does broadcasting work in Spark, and when do you use it?",
+   "src": [
+    "Glassdoor, cloud support engineer (big data), 2020",
+    "https://www.glassdoor.com/Interview/Amazon-Interview-E6036-RVW42427674.htm"
+   ],
+   "year": 2020
+  },
+  {
+   "id": "B170",
+   "ref": "sup-ch-dw",
+   "jobs": [
+    "aws-support",
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "What is the difference between copy on write and merge on read?",
+   "src": [
+    "Glassdoor, cloud support engineer (big data), 2020",
+    "https://www.glassdoor.com/Interview/Amazon-Interview-E6036-RVW42427674.htm"
+   ],
+   "year": 2020
+  },
+  {
+   "id": "B171",
+   "ref": "sup-ch-hadoop",
+   "jobs": [
+    "aws-support",
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "What is big data, and what are the three Vs?",
+   "src": [
+    "Glassdoor, cloud support engineer (big data), 2020",
+    "https://www.glassdoor.com/Interview/Amazon-Interview-E6036-RVW42427674.htm"
+   ],
+   "year": 2020
+  },
+  {
+   "id": "B171-2",
+   "ref": "sup-ch-hadoop",
+   "jobs": [
+    "aws-support",
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "What is big data, and what are the three Vs?",
+   "src": [
+    "Glassdoor, cloud support engineer (big data), no date",
+    "https://www.glassdoor.com/Interview/What-is-big-data-What-is-a-typical-big-data-life-cycle-What-is-map-reduce-Describe-the-steps-involved-with-map-reduce-QTN_1690580.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B172",
+   "ref": "sup-hadoop",
+   "jobs": [
+    "aws-support",
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "What does the NameNode do, and how does HDFS write a file three times?",
+   "src": [
+    "Glassdoor, cloud support engineer (big data), 2016",
+    "https://www.glassdoor.com/Interview/Amazon-Interview-E6036-RVW11430328.htm"
+   ],
+   "year": 2016
+  },
+  {
+   "id": "B172-2",
+   "ref": "sup-hadoop",
+   "jobs": [
+    "aws-support",
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "What does the NameNode do, and how does HDFS write a file three times?",
+   "src": [
+    "Glassdoor, cloud support engineer (big data), no date",
+    "https://www.glassdoor.com/Interview/Amazon-Big-Data-Cloud-Support-Engineer-Interview-Questions-EI_IE6036.0,6_KO7,38.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B172-3",
+   "ref": "sup-hadoop",
+   "jobs": [
+    "aws-support",
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "What does the NameNode do, and how does HDFS write a file three times?",
+   "src": [
+    "Glassdoor, cloud support engineer (big data), no date",
+    "https://www.glassdoor.com/Interview/What-is-big-data-What-is-a-typical-big-data-life-cycle-What-is-map-reduce-Describe-the-steps-involved-with-map-reduce-QTN_1690580.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B173",
+   "ref": "sup-hadoop",
+   "jobs": [
+    "aws-support",
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "A Hadoop node fails. What happens to the data it stored?",
+   "src": [
+    "Glassdoor, cloud support engineer (big data), no date",
+    "https://www.glassdoor.com/Interview/First-they-asked-about-Hadoop-and-mapreduce-questions-then-they-shifted-to-Java-Linux-and-Networking-Questions-W-QTN_1527627.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B173-2",
+   "ref": "sup-hadoop",
+   "jobs": [
+    "aws-support",
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "A Hadoop node fails. What happens to the data it stored?",
+   "src": [
+    "Glassdoor, cloud support engineer (big data), no date",
+    "https://www.glassdoor.com/Interview/Amazon-Big-Data-Cloud-Support-Engineer-Interview-Questions-EI_IE6036.0,6_KO7,38.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B174",
+   "ref": "sup-hadoop",
+   "jobs": [
+    "aws-support",
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "How does YARN work, and how do you monitor it?",
+   "src": [
+    "Glassdoor, cloud support engineer (big data), no date",
+    "https://www.glassdoor.com/Interview/Amazon-Big-Data-Cloud-Support-Engineer-Interview-Questions-EI_IE6036.0,6_KO7,38.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B175",
+   "ref": "sup-ch-hadoop",
+   "jobs": [
+    "aws-support",
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "How does MapReduce count words, step by step?",
+   "src": [
+    "interview.tw, cloud support engineer, 2025",
+    "https://interview.tw/i/680a6dd829a253636d033ee5"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "B175-2",
+   "ref": "sup-ch-hadoop",
+   "jobs": [
+    "aws-support",
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "How does MapReduce count words, step by step?",
+   "src": [
+    "Glassdoor, cloud support engineer (big data), no date",
+    "https://www.glassdoor.com/Interview/First-they-asked-about-Hadoop-and-mapreduce-questions-then-they-shifted-to-Java-Linux-and-Networking-Questions-W-QTN_1527627.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B175-3",
+   "ref": "sup-ch-hadoop",
+   "jobs": [
+    "aws-support",
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "How does MapReduce count words, step by step?",
+   "src": [
+    "Glassdoor, cloud support engineer (big data), no date",
+    "https://www.glassdoor.com/Interview/What-is-big-data-What-is-a-typical-big-data-life-cycle-What-is-map-reduce-Describe-the-steps-involved-with-map-reduce-QTN_1690580.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B176",
+   "ref": "sup-ch-hadoop",
+   "jobs": [
+    "aws-support",
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "A MapReduce job is slow or stuck in the reduce phase. What do you check?",
+   "src": [
+    "Glassdoor, cloud support engineer (big data), no date",
+    "https://www.glassdoor.com/Interview/For-Big-data-How-do-you-troubleshoot-a-slow-running-MR-job-QTN_2397466.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B176-2",
+   "ref": "sup-ch-hadoop",
+   "jobs": [
+    "aws-support",
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "A MapReduce job is slow or stuck in the reduce phase. What do you check?",
+   "src": [
+    "Glassdoor, cloud support engineer (big data), no date",
+    "https://www.glassdoor.com/Interview/First-they-asked-about-Hadoop-and-mapreduce-questions-then-they-shifted-to-Java-Linux-and-Networking-Questions-W-QTN_1527627.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B177",
+   "ref": "sup-ch-hadoop",
+   "jobs": [
+    "aws-support",
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "What is data locality, and what happens in the shuffle phase?",
+   "src": [
+    "Glassdoor, cloud support engineer (big data), no date",
+    "https://www.glassdoor.com/Interview/First-they-asked-about-Hadoop-and-mapreduce-questions-then-they-shifted-to-Java-Linux-and-Networking-Questions-W-QTN_1527627.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B178",
+   "ref": "sup-hadoop",
+   "jobs": [
+    "aws-support",
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "Explain the Hadoop architecture.",
+   "src": [
+    "Glassdoor, cloud support engineer II, no date",
+    "https://www.glassdoor.com/Interview/Amazon-Cloud-Support-Engineer-II-Interview-Questions-EI_IE6036.0,6_KO7,32.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B179",
+   "ref": "sup-hadoop",
+   "jobs": [
+    "aws-support",
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "What is Hive, and what is bucketing?",
+   "src": [
+    "Glassdoor, cloud support engineer (big data), no date",
+    "https://www.glassdoor.com/Interview/Amazon-Big-Data-Cloud-Support-Engineer-Interview-Questions-EI_IE6036.0,6_KO7,38.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B180",
+   "ref": "sup-ch-spark",
+   "jobs": [
+    "aws-support",
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "Explain the Kafka architecture. How does it avoid split brain?",
+   "src": [
+    "interview.tw, cloud support engineer, 2025",
+    "https://interview.tw/i/67f51a7832126e86580e50d2"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "B180-2",
+   "ref": "sup-ch-spark",
+   "jobs": [
+    "aws-support",
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "Explain the Kafka architecture. How does it avoid split brain?",
+   "src": [
+    "Glassdoor, cloud support engineer II, no date",
+    "https://www.glassdoor.com/Interview/Amazon-Cloud-Support-Engineer-II-Interview-Questions-EI_IE6036.0,6_KO7,32.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B181",
+   "ref": "sup-an",
+   "jobs": [
+    "aws-support",
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "What is Kinesis, and how do producers, shards and consumers fit together?",
+   "src": [
+    "interview.tw, cloud support engineer, 2024",
+    "https://interview.tw/i/65a01636030dee205405a43a"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "B182",
+   "ref": "sup-ch-dw",
+   "jobs": [
+    "aws-support",
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "What is the difference between a data warehouse and a database?",
+   "src": [
+    "interview.tw, cloud support engineer, 2024",
+    "https://interview.tw/i/65b1f99751841090150a56e2"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "B182-2",
+   "ref": "sup-ch-dw",
+   "jobs": [
+    "aws-support",
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "What is the difference between a data warehouse and a database?",
+   "src": [
+    "Blind, cloud support engineer (analytics), 2022",
+    "https://www.teamblind.com/post/aws-cloud-support-engineer-analytics-pszokhou"
+   ],
+   "year": 2022
+  },
+  {
+   "id": "B183",
+   "ref": "sup-an",
+   "jobs": [
+    "aws-support",
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "What is Elasticsearch, and how do you see whether a cluster is healthy?",
+   "src": [
+    "Glassdoor, cloud support engineer II, no date",
+    "https://www.glassdoor.com/Interview/Amazon-Cloud-Support-Engineer-II-Interview-Questions-EI_IE6036.0,6_KO7,32.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B184",
+   "ref": "sup-spark",
+   "jobs": [
+    "aws-support",
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "A streaming job failed. How do you debug it?",
+   "src": [
+    "Blind, cloud support engineer (analytics), 2022",
+    "https://www.teamblind.com/post/aws-cloud-support-engineer-analytics-pszokhou"
+   ],
+   "year": 2022
+  },
+  {
+   "id": "B185",
+   "ref": "sup-bd",
+   "jobs": [
+    "aws-support",
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "A Glue job or an EMR step failed. How do you find the cause?",
+   "src": [
+    "AWS docs, Glue troubleshooting",
+    "https://docs.aws.amazon.com/glue/latest/dg/glue-troubleshooting-errors.html"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B186",
+   "ref": "dataeng#spark",
+   "jobs": [
+    "aws-support",
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "What is data skew, and how do you fix it?",
+   "src": [
+    "AWS exam guide, Data Engineer",
+    "https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01/data-engineer-associate-01-domain3.html"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B187",
+   "ref": "sup-an",
+   "jobs": [
+    "aws-support",
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "You added new partitions, and an Athena query returns no rows for them. Why?",
+   "src": [
+    "AWS docs, Athena troubleshooting",
+    "https://docs.aws.amazon.com/athena/latest/ug/troubleshooting-athena.html"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B188",
+   "ref": "sup-ch-dw",
+   "jobs": [
+    "aws-support",
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "The IAM policy allows the query, but Lake Formation blocks it. Why?",
+   "src": [
+    "AWS exam guide, Data Engineer",
+    "https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01/data-engineer-associate-01-domain4.html"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B189",
+   "ref": "sup-spark",
+   "jobs": [
+    "aws-support",
+    "data-eng"
+   ],
+   "kind": "tech",
+   "words": "A Spark job on EMR fails with exit code 137 or a memory error. What now?",
+   "src": [
+    "AWS docs, EMR best practices",
+    "https://aws.github.io/aws-emr-best-practices/docs/bestpractices/Applications/Spark/troubleshooting"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B190",
+   "ref": "db#migrate",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "How do you migrate a database, and what can go wrong on the way?",
+   "src": [
+    "Glassdoor, cloud support engineer (databases), no date",
+    "https://www.glassdoor.com/Interview/Amazon-Cloud-Support-Engineer-Interview-Questions-EI_IE6036.0,6_KO7,29_IP2.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B191",
+   "ref": "db#isolation",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "What are isolation levels, and how do they work?",
+   "src": [
+    "Glassdoor, cloud support engineer (databases), no date",
+    "https://www.glassdoor.com/Interview/Amazon-Cloud-Support-Engineer-Interview-Questions-EI_IE6036.0,6_KO7,29_IP2.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B192",
+   "ref": "db#vacuum",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "What does vacuum do in PostgreSQL?",
+   "src": [
+    "Glassdoor, cloud support engineer (databases), no date",
+    "https://www.glassdoor.com/Interview/Amazon-Cloud-Support-Engineer-Interview-Questions-EI_IE6036.0,6_KO7,29_IP2.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B193",
+   "ref": "db#names",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "How would you troubleshoot an Oracle database on a server?",
+   "src": [
+    "Glassdoor, cloud support engineer (databases), no date",
+    "https://www.glassdoor.com/Interview/Amazon-Cloud-Support-Engineer-Interview-Questions-EI_IE6036.0,6_KO7,29_IP8.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B194",
+   "ref": "db#indexes",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "How do indexes work, and what are their downsides?",
+   "src": [
+    "Glassdoor, cloud support engineer (databases), no date",
+    "https://www.glassdoor.com/Interview/Amazon-Cloud-Support-Engineer-Interview-Questions-EI_IE6036.0,6_KO7,29_IP15.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B195",
+   "ref": "db#deadlock",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "What is a database deadlock, and how do you deal with it?",
+   "src": [
+    "Glassdoor, cloud support engineer, no date",
+    "https://www.glassdoor.ie/Interview/Amazon-Cloud-Support-Engineer-Interview-Questions-EI_IE6036.0,6_KO7,29_IP3.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B196",
+   "ref": "sup-ch-db",
+   "jobs": [
+    "aws-support",
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "What is the difference between DELETE and TRUNCATE?",
+   "src": [
+    "Glassdoor, cloud support engineer (DevOps), 2015",
+    "https://www.glassdoor.com/Interview/Amazon-Cloud-Support-Engineer-DevOps-Interview-Questions-EI_IE6036.0,6_KO7,36.htm"
+   ],
+   "year": 2015
+  },
+  {
+   "id": "B196-2",
+   "ref": "sup-ch-db",
+   "jobs": [
+    "aws-support",
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "What is the difference between DELETE and TRUNCATE?",
+   "src": [
+    "Glassdoor, cloud support engineer (DevOps), no date",
+    "https://www.glassdoor.com/Interview/Amazon-Cloud-Support-Engineer-DevOps-Interview-Questions-EI_IE6036.0,6_KO7,36.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B197",
+   "ref": "db#dbtypes",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "What is the difference between SQL and NoSQL databases, and when do you use each?",
+   "src": [
+    "Blind, cloud support engineer (developer services), 2021",
+    "https://www.teamblind.com/post/amazon-cloud-support-engineer-dms-6c3xynwd"
+   ],
+   "year": 2021
+  },
+  {
+   "id": "B197-2",
+   "ref": "db#dbtypes",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "What is the difference between SQL and NoSQL databases, and when do you use each?",
+   "src": [
+    "Dcard, cloud support, no date",
+    "https://www.dcard.tw/f/tech_job/p/261544673"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B197-3",
+   "ref": "db#dbtypes",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "What is the difference between SQL and NoSQL databases, and when do you use each?",
+   "src": [
+    "Blind, cloud support engineer (analytics), 2022",
+    "https://www.teamblind.com/post/aws-cloud-support-engineer-analytics-pszokhou"
+   ],
+   "year": 2022
+  },
+  {
+   "id": "B198",
+   "ref": "coding#speed",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "You say you made a report faster. Write the exact SQL.",
+   "src": [
+    "interview.tw, cloud support engineer, 2025",
+    "https://interview.tw/i/6868aa864977429bef0ce602"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "B199",
+   "ref": "db#replica",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "How does MySQL replication work?",
+   "src": [
+    "interview.tw, cloud support engineer, 2022",
+    "https://interview.tw/i/62bc9c46516a697ef40ae3c8"
+   ],
+   "year": 2022
+  },
+  {
+   "id": "B200",
+   "ref": "db#cantconnect",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "An app cannot connect to RDS, or the storage is full. What do you check?",
+   "src": [
+    "AWS docs, RDS troubleshooting",
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_Troubleshooting.html"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B201",
+   "ref": "sup-ch-ml",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "A SageMaker endpoint does not start or does not answer. How do you troubleshoot it?",
+   "src": [
+    "AWS docs, SageMaker inference",
+    "https://docs.aws.amazon.com/sagemaker/latest/dg/your-algorithms-inference-code.html"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B202",
+   "ref": "sup-ml",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "Calls to a Bedrock model fail with 403, 429 or 503. What does each one mean?",
+   "src": [
+    "AWS docs, Bedrock troubleshooting",
+    "https://docs.aws.amazon.com/bedrock/latest/userguide/troubleshooting-api-error-codes.html"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B203",
+   "ref": "sup-ml",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "What is overfitting, and why do you split the data?",
+   "src": [
+    "AWS exam guide, AI Practitioner",
+    "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01.html"
+   ],
+   "year": 0
+  },
+  {
+   "id": "B204",
+   "ref": "aieng#b-choose",
+   "jobs": [
+    "aws-support"
+   ],
+   "kind": "tech",
+   "words": "When do you use RAG, and when do you fine-tune a model?",
+   "src": [
+    "AWS exam guide, AI Practitioner",
+    "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html"
+   ],
+   "year": 0
+  }
+ ],
+ "refs": {
+  "sup-dep-basics": {
+   "ask": "When would you use a blue/green, canary or rolling deployment?",
+   "also": [
+    "Which deployment strategies do you know?",
+    "How do you roll out a new version with little risk?"
+   ]
+  },
+  "sup-chd-config": {
+   "ask": "What is configuration management, and how does Ansible connect to the servers it manages?",
+   "also": [
+    "How would you install a package on 1,000 servers, and what if some of them fail?",
+    "How do you configure servers?"
+   ]
+  },
+  "devops#image": {
+   "ask": "What are Docker image layers, and how do you keep an image small and quick to build?",
+   "also": [
+    "What is Docker for?",
+    "What does a Dockerfile do?",
+    "An image is 3 GB and builds are slow. How do you improve it?"
+   ]
+  },
+  "network#docker": {
+   "ask": "How does Docker networking work? A container runs, but nobody can open it. What do you check?",
+   "also": [
+    "What is the difference between bridge and host networking in Docker?"
+   ]
+  },
+  "linux#container": {
+   "ask": "What is the difference between a container and a virtual machine?",
+   "also": [
+    "Explain what a container is to a customer who knows only virtual machines.",
+    "How does Linux keep containers apart?",
+    "What are namespaces and cgroups?"
+   ]
+  },
+  "sup-chd-k8s": {
+   "ask": "What are the parts of a Kubernetes cluster, and what does each one do?",
+   "also": [
+    "What is Kubernetes, and what does it do?",
+    "A rollout is stuck. Does Kubernetes roll back by itself?",
+    "Calls between services on EKS are slow now and then. Why?"
+   ]
+  },
+  "devops#pipe": {
+   "ask": "What are CI and CD? Walk me through a pipeline.",
+   "also": [
+    "Design a delivery pipeline for a Python API that runs in containers."
+   ]
+  },
+  "sup-dep-terraform": {
+   "ask": "What is Terraform state, and how do you keep it safe for a team?",
+   "also": [
+    "What do Terraform state, plan and apply do?",
+    "How would you set up infrastructure as code safely for many teams?"
+   ]
+  },
+  "design#app": {
+   "ask": "Describe the architecture of a web app that stays up when something fails.",
+   "also": [
+    "Draw a web app that stays up when something fails.",
+    "Describe an application deployment from end to end."
+   ]
+  },
+  "sup-dep-asg": {
+   "ask": "An Auto Scaling group keeps terminating and replacing instances. What do you check?",
+   "also": [
+    "How do a load balancer and an Auto Scaling group work together?",
+    "How do you update an Auto Scaling group without downtime?",
+    "An instance refresh stopped halfway. What now?"
+   ]
+  },
+  "devops#dexit": {
+   "ask": "A container stops with exit code 137. What does that tell you, and what do you check?",
+   "also": [
+    "Two of seven containers have stopped. How do you find out why?",
+    "A container keeps stopping. Where do you look first?"
+   ]
+  },
+  "sup-chd-cfn2": {
+   "ask": "How do you find and fix changes that someone made to a stack by hand?",
+   "also": [
+    "A stack update fails because a resource already exists. Why?",
+    "What is wrong with this CloudFormation template?",
+    "How do you deploy with SAM, and what if it fails?"
+   ]
+  },
+  "devops#apply": {
+   "ask": "A Terraform apply finishes 8 of 14 changes and stops with an error. What now?",
+   "also": [
+    "A Terraform apply stops partway. What state is it in, and how do you recover?"
+   ]
+  },
+  "devops#state": {
+   "ask": "Every Terraform job has failed for three hours with \"Error acquiring the state lock\". What do you do?",
+   "also": [
+    "What is a Terraform state lock, and when may you remove it?"
+   ]
+  },
+  "devops#drift": {
+   "ask": "A server group has 7 machines, the code says 4, and it differs every day. Why?",
+   "also": [
+    "Someone changed a resource by hand. How do you bring Terraform back in line?",
+    "What is drift in Terraform?",
+    "Terraform wants to create something that already exists. What do you do?"
+   ]
+  },
+  "sup-dep-cfn": {
+   "ask": "A CloudFormation deployment failed. What happens, and how do you get the stack working again?",
+   "also": [
+    "A stack is stuck in UPDATE_ROLLBACK_FAILED. What do you do?",
+    "What does ROLLBACK_COMPLETE mean, and what can you do next?",
+    "One of twenty resources fails. What happens to the rest?"
+   ]
+  },
+  "sup-chd-cfn": {
+   "ask": "Stack creation fails because CloudFormation never got a signal from the instance. How do you find the cause?",
+   "also": [
+    "A stack waits an hour for a custom resource. Why?",
+    "A stack will not delete. What do you check?",
+    "Two resources depend on each other, and the update fails. What do you do?"
+   ]
+  },
+  "sup-dep-codedeploy": {
+   "ask": "A deployment stopped after half the instances. What state are they in, and what now?",
+   "also": [
+    "How do you roll back a failed deployment, and can an alarm do it?",
+    "A deployment script hangs or fails on the server. Why?",
+    "The deployment agent does not report. What do you check?"
+   ]
+  },
+  "sup-dep-pipeline": {
+   "ask": "A customer pushed a commit, but the pipeline never deployed it. How do you find out why?",
+   "also": [
+    "A build works on the laptop and fails in CodeBuild. Why?",
+    "A pipeline stage failed. Where do you look?"
+   ]
+  },
+  "web#eb": {
+   "ask": "A Beanstalk environment turns red right after a release. What do you do?",
+   "also": [
+    "A rolling release failed halfway. What runs now?"
+   ]
+  },
+  "sup-dep-ecs": {
+   "ask": "During a deployment, the new ECS tasks stop right after they start. What do you check?",
+   "also": [
+    "An ECS service never becomes stable. Why?",
+    "A container image cannot be pulled. What do you check?"
+   ]
+  },
+  "sup-chd-eks": {
+   "ask": "New worker nodes never show up in the EKS cluster. What do you check?",
+   "also": [
+    "kubectl says Unauthorized. What does that mean, and how do you fix it?",
+    "A pod gets AccessDenied from AWS. What do you check?"
+   ]
+  },
+  "sup-dep-eks": {
+   "ask": "How do you troubleshoot a pod that isn't running?",
+   "also": [
+    "A pod is stuck in Pending or CrashLoopBackOff. What do you do?",
+    "What does ImagePullBackOff mean?"
+   ]
+  },
+  "sup-chd-ecs": {
+   "ask": "A Fargate service starts tasks, and each stops after a few seconds. How do you find out why?",
+   "also": [
+    "New tasks cannot start because the subnet has no free IP addresses. What now?",
+    "The service is unable to place a task. What do you check?"
+   ]
+  },
+  "sup-dep-lambda": {
+   "ask": "How would you deploy a new version of a Lambda function safely, and roll it back?",
+   "also": [
+    "What are Lambda versions and aliases?",
+    "A canary release rolled itself back at 10 percent. Is that a failure?"
+   ]
+  },
+  "sup-dep-iam": {
+   "ask": "A deployment fails with AccessDenied. How do you find what's missing?",
+   "also": [
+    "One engineer can deploy and another cannot. Why?",
+    "How do you find which permission is missing?"
+   ]
+  },
+  "sup-dep-scenarios": {
+   "ask": "A deployment works in staging and fails in production. How do you work through it?",
+   "also": [
+    "It works in one account or Region and fails in another. What do you compare?"
+   ]
+  },
+  "network#tg": {
+   "ask": "After a deployment, all targets are unhealthy. How do you find the cause?",
+   "also": [
+    "Health checks fail, but the app works. Why?"
+   ]
+  },
+  "sup-chd-auto": {
+   "ask": "How would you detect a bad state in AWS and fix it automatically?",
+   "also": [
+    "How do alarms, event rules and config rules work together?"
+   ]
+  },
+  "web#web-rest": {
+   "ask": "What makes an API RESTful? And why would a customer still use SOAP?",
+   "also": [
+    "What is the difference between REST and SOAP?",
+    "What is REST?",
+    "Which HTTP methods are there, and which may a client safely repeat?"
+   ]
+  },
+  "network#tls": {
+   "ask": "What does an SSL certificate prove, and why do users get a certificate warning?",
+   "also": [
+    "What is the difference between HTTP and HTTPS?",
+    "Walk me through the TLS handshake.",
+    "Users get a certificate warning. Where do you look?"
+   ]
+  },
+  "network#http": {
+   "ask": "What do HTTP status codes tell you? For example, 401 and 403, or 502 and 504?",
+   "also": [
+    "What is the difference between a 502 and a 504?",
+    "What do 4xx and 5xx errors mean?"
+   ]
+  },
+  "web#api-slow": {
+   "ask": "A customer says that their API is slow. Where do you look?",
+   "also": [
+    "An API that used to answer in 200 milliseconds now takes 5 seconds. Where do you look?",
+    "How do you find where the time goes in a slow request?"
+   ]
+  },
+  "web#web-200": {
+   "ask": "An API returns 200, but some orders never show up. How do you investigate?",
+   "also": [
+    "The API returns 200, but the customer gets no data. What now?",
+    "An API returns the wrong output. What could cause it?"
+   ]
+  },
+  "network#5xx": {
+   "ask": "Users get a 504 from the load balancer. What do you do?",
+   "also": [
+    "A web app behind a load balancer returns 5xx errors now and then. Where do you look?",
+    "How do you prove whether the load balancer or the app sent the error?"
+   ]
+  },
+  "web#lam-conc": {
+   "ask": "Traffic didn't change, but the function is suddenly throttled. How can that be?",
+   "also": [
+    "What is the Lambda setting that limits concurrency called?",
+    "Reserved or provisioned concurrency: what is the difference?",
+    "A Lambda call returns 429. Why?"
+   ]
+  },
+  "web#lam-how": {
+   "ask": "How does Lambda run your code, and what is a cold start?",
+   "also": [
+    "What is Lambda?",
+    "What is a cold start, and when would you do something about it?"
+   ]
+  },
+  "web#lam-sometimes": {
+   "ask": "About 2 in 100 calls to a function fail. How do you find out why?",
+   "also": [
+    "A Lambda function times out. Walk me through your steps.",
+    "A Lambda function fails only sometimes. What do you check?"
+   ]
+  },
+  "web#no-tool": {
+   "ask": "A customer's function should have run, but there's nothing in CloudWatch Logs. What now?",
+   "also": [
+    "Lambda logs are missing. Where do you look?"
+   ]
+  },
+  "network#lambda": {
+   "ask": "A Lambda function lost its internet access after somebody connected it to a VPC. Why?",
+   "also": [
+    "A function in a VPC cannot call an outside API. What do you check?"
+   ]
+  },
+  "web#lam-async": {
+   "ask": "Files in S3 trigger a Lambda function. Some were never processed, and nobody saw an error. Why?",
+   "also": [
+    "An asynchronous Lambda call fails. Who retries it, and where does the event go?",
+    "What is a dead-letter queue, and how is a failure destination different?"
+   ]
+  },
+  "web#sqs": {
+   "ask": "Customers get the same confirmation email twice. The app uses a queue. Why?",
+   "also": [
+    "A customer was charged twice. Why, and how do you stop it?",
+    "What is the visibility timeout in SQS?",
+    "A message keeps coming back to the queue. Why?"
+   ]
+  },
+  "sup-ch-lambda": {
+   "ask": "A Lambda function fails on some calls but not on others. How do you find out why?",
+   "also": [
+    "One bad record blocks a stream that a Lambda function reads. What do you change?",
+    "One bad SQS message makes good ones repeat. Why?",
+    "What is a partial batch response?"
+   ]
+  },
+  "web#apigw-integrations": {
+   "ask": "API Gateway returns 502, but the Lambda function's log shows no error. What's wrong?",
+   "also": [
+    "What causes a 502 from API Gateway?"
+   ]
+  },
+  "web#apigw-timeout": {
+   "ask": "Customers get a 504, but the Lambda log says every call succeeded. Explain that.",
+   "also": [
+    "API Gateway returns 504 after 29 seconds. Why?"
+   ]
+  },
+  "web#apigw-stages": {
+   "ask": "It works in the console's test page, but callers get 403 \"Missing Authentication Token\". Why?",
+   "also": [
+    "An API without sign-in returns \"Missing Authentication Token\". Why?"
+   ]
+  },
+  "web#apigw-throttle": {
+   "ask": "One customer gets 429 and nobody else does. What do you check?",
+   "also": [
+    "Clients get 429 Too Many Requests. Which limits do you check?"
+   ]
+  },
+  "web#apigw-cors": {
+   "ask": "You turned on CORS in API Gateway, and the browser still shows a CORS error. Why?",
+   "also": [
+    "How do you set up CORS for an API?"
+   ]
+  },
+  "web#web-cors": {
+   "ask": "The same API call works in a testing tool but fails in the browser. Why?",
+   "also": [
+    "It works in Postman but not from the web page. Why?",
+    "What is CORS?"
+   ]
+  },
+  "web#sdk-retry": {
+   "ask": "Your app gets throttling errors. How should it retry without making things worse?",
+   "also": [
+    "A service slowed down, and then everything fell over. How do retries make that worse?",
+    "What are exponential backoff and jitter?"
+   ]
+  },
+  "web#iam": {
+   "ask": "An app gets AccessDenied, but the role \"has S3 full access\". What else can block it?",
+   "also": [
+    "S3 uploads fail with 403 Access Denied. What do you check?"
+   ]
+  },
+  "sup-ch-iam-app": {
+   "ask": "An app gets AccessDenied from S3 when it writes a file. How do you troubleshoot it?",
+   "also": [
+    "An app must read a bucket in another account and gets 403. What has to be true?",
+    "AccessDenied: how do you find which policy denied it?"
+   ]
+  },
+  "chg-hosting": {
+   "ask": "How many requests per second can S3 take, and what does 503 Slow Down mean?",
+   "also": [
+    "S3 answers 503 Slow Down. What causes it, and how do you fix it?"
+   ]
+  },
+  "network#open": {
+   "ask": "I type https://www.example.com and press Enter. What happens, step by step?",
+   "also": [
+    "What happens when you type a URL in the browser?",
+    "What happens when you curl a website from a server?"
+   ]
+  },
+  "web#cf-5xx": {
+   "ask": "CloudFront returns 502, but the server works when you open it directly. What do you check?",
+   "also": [
+    "What can cause a 502 or a 504 from CloudFront?"
+   ]
+  },
+  "web#cf-basics": {
+   "ask": "Search works on the server itself, but through CloudFront every search returns the same results. Why?",
+   "also": [
+    "How does a CDN such as CloudFront work?",
+    "What decides which copy CloudFront sends to a user?"
+   ]
+  },
+  "web#web-cache": {
+   "ask": "After a release, some users still see the old site. Why, and what do you do?",
+   "also": [
+    "You cleared the CDN, and users still see old content. Why?"
+   ]
+  },
+  "web#code-git": {
+   "ask": "A bad commit is on main, and others have pulled it. How do you undo it?",
+   "also": [
+    "How do you undo a commit?",
+    "What is the difference between revert and reset?"
+   ]
+  },
+  "web#code-python": {
+   "ask": "A service is fine after each restart, then gets slower and dies after two days. Why?",
+   "also": [
+    "When can a memory leak happen, and how do you find it?",
+    "Explain some basics of the language you know best."
+   ]
+  },
+  "web#web-cookies": {
+   "ask": "Users say they get signed out at random. Where do you look?",
+   "also": [
+    "How does a website know who you are?",
+    "How do cookies and sessions keep a user signed in?",
+    "What is the difference between a session cookie and a token?"
+   ]
+  },
+  "web#ddb-throttle": {
+   "ask": "DynamoDB throttles writes, but the table uses only 20% of its capacity. How is that possible?",
+   "also": [
+    "What is a hot key in DynamoDB, and how do you fix it?"
+   ]
+  },
+  "devops#mlt": {
+   "ask": "How do you use metrics, logs and traces to find out why an app is slow?",
+   "also": [
+    "One request touches five services. How do you find the slow one?"
+   ]
+  },
+  "web#lam-pack": {
+   "ask": "The function works on the developer's laptop. In Lambda, every call fails with an import error. Why?",
+   "also": [
+    "It works on your laptop and fails in Lambda. Why?"
+   ]
+  },
+  "devops#script": {
+   "ask": "Here's a web server's log. Tell me which pages fail most often. Talk while you work.",
+   "also": [
+    "Write a script that finds the 5xx errors in an API's logs."
+   ]
+  },
+  "network#dns": {
+   "ask": "How does DNS work, from the browser to the root servers and back?",
+   "also": [
+    "How does DNS resolution work?",
+    "A user types your domain name. What happens until the first packet reaches your server?"
+   ]
+  },
+  "network#records": {
+   "ask": "Why can't example.com itself be a CNAME, and what do you use instead?",
+   "also": [
+    "Which DNS record types do you know, and what is each one for?",
+    "What is the difference between an A record and a CNAME?",
+    "How do you change a DNS record safely?"
+   ]
+  },
+  "network#handshake": {
+   "ask": "Explain the TCP handshake. What do \"connection refused\" and a timeout tell you?",
+   "also": [
+    "What does \"connection refused\" tell you?",
+    "One client gets \"connection refused\", another gets a timeout. What is the difference?"
+   ]
+  },
+  "sup-netfirst": {
+   "ask": "Explain the TCP three-way handshake.",
+   "also": [
+    "How does TCP open a connection, step by step?",
+    "What are sequence and acknowledgement numbers for?"
+   ]
+  },
+  "network#tcpudp": {
+   "ask": "What is the difference between TCP and UDP, and why does it matter when you troubleshoot?",
+   "also": [
+    "When would you use UDP instead of TCP?"
+   ]
+  },
+  "network#layers": {
+   "ask": "How do you use the OSI model when you troubleshoot?",
+   "also": [
+    "Name the seven OSI layers.",
+    "At which layer does a switch, a router or a load balancer work?"
+   ]
+  },
+  "network#mtu": {
+   "ask": "Login works, but big downloads hang. What is your theory, and how do you prove it?",
+   "also": [
+    "What is the difference between MTU and MSS?",
+    "What is fragmentation?"
+   ]
+  },
+  "network#dhcp": {
+   "ask": "How does DHCP give a device its IP address?",
+   "also": [
+    "What are the four steps of DHCP?",
+    "What does a 169.254 address mean?",
+    "You connect a new laptop to the network. What happens before it can open a website?"
+   ]
+  },
+  "network#nat": {
+   "ask": "What does NAT do to our traffic, and which address should a partner allow?",
+   "also": [
+    "What is NAT, and why do we use it?",
+    "What is the difference between NAT and PAT?",
+    "A partner wants to allow our traffic in their firewall. Which address do you give them?"
+   ]
+  },
+  "network#natgw": {
+   "ask": "Instances in a private subnet cannot download updates. A NAT gateway exists. What do you check, in order?",
+   "also": [
+    "How can an instance in a private subnet reach the internet?"
+   ]
+  },
+  "network#sgnacl": {
+   "ask": "What is the difference between a security group and a network ACL?",
+   "also": [
+    "What is the difference between a stateful and a stateless firewall?",
+    "How do you find out which firewall blocks the traffic?"
+   ]
+  },
+  "network#switch": {
+   "ask": "What is the difference between a switch and a router?",
+   "also": [
+    "What is a broadcast domain?"
+   ]
+  },
+  "network#cidr": {
+   "ask": "You need a subnet for 100 instances. Which size do you choose, and why?",
+   "also": [
+    "What is a subnet mask?",
+    "Split this network into smaller subnets."
+   ]
+  },
+  "network#vpc": {
+   "ask": "Describe a simple VPC for a web app.",
+   "also": [
+    "What is a VPC?"
+   ]
+  },
+  "network#trace": {
+   "ask": "A trace shows 60 percent loss at line 4 and none at the end. Is the path broken?",
+   "also": [
+    "How do ping and traceroute work?",
+    "How do you read the output of traceroute or mtr?"
+   ]
+  },
+  "network#ports": {
+   "ask": "Why does a network ACL need a rule for ports 1024 to 65535?",
+   "also": [
+    "Which default ports do you know?",
+    "Do two browser tabs use the same port?",
+    "Which ports do a client and a server use for one connection?"
+   ]
+  },
+  "network#bgp": {
+   "ask": "What does BGP do for a VPN, and when would you use fixed routes instead?",
+   "also": [
+    "How does a VPN fail over to the second tunnel?",
+    "Which kind of VPN would you choose?"
+   ]
+  },
+  "network#lb47": {
+   "ask": "Layer 4 or layer 7 load balancer: what is the difference, and when do you choose each?",
+   "also": [
+    "When do you choose a layer 4 load balancer, and when layer 7?"
+   ]
+  },
+  "network#usernet": {
+   "ask": "A user calls: \"I have no internet.\" Walk me through it.",
+   "also": [
+    "How do you see your IP address, gateway and DNS server?",
+    "A device cannot reach another network. What do you check?"
+   ]
+  },
+  "linux#dns": {
+   "ask": "From a server you can ping an IP address, but not a name. What do you check?",
+   "also": [
+    "The internet works, but names do not resolve. Why?"
+   ]
+  },
+  "network#gwe": {
+   "ask": "How do private instances reach S3 without the internet, and what can go wrong?",
+   "also": [
+    "What path does traffic to S3 take with and without a VPC endpoint?"
+   ]
+  },
+  "sup-core": {
+   "ask": "An EC2 instance cannot reach the internet. How do you work through it?",
+   "also": [
+    "How do you troubleshoot a connection in a VPC?"
+   ]
+  },
+  "network#ping": {
+   "ask": "Ping fails, but the website opens. Is something broken?",
+   "also": [
+    "Can ping tell you whether port 80 is open?",
+    "A website does not open. Which tool do you use first?"
+   ]
+  },
+  "sup-linux": {
+   "ask": "Walk me through the Linux boot.",
+   "also": [
+    "Explain the Linux boot process, from power on to the login."
+   ]
+  },
+  "linux#boot": {
+   "ask": "A server does not come back after a reboot. How do you find where it stopped?",
+   "also": [
+    "What is a kernel panic, and how do you recover?",
+    "Linux will not boot. Which logs do you read?"
+   ]
+  },
+  "linux#kernel": {
+   "ask": "What is the kernel, and how is a kernel thread different from a user process?",
+   "also": [
+    "What is a system call?"
+   ]
+  },
+  "sup-osbasics": {
+   "ask": "A customer says the server is slow. How do you begin?",
+   "also": [
+    "Which commands do you run first on a Linux server, and what does each one show?",
+    "What is a deadlock, and which conditions does it need?",
+    "How does the CPU switch between processes?"
+   ]
+  },
+  "linux#load": {
+   "ask": "The load average is 8. Is that a problem?",
+   "also": [
+    "What do the numbers in top mean?"
+   ]
+  },
+  "linux#history": {
+   "ask": "A server was slow last night and is fine now. How do you look for the reason?",
+   "also": [
+    "How do you see past CPU use on a server?"
+   ]
+  },
+  "linux#process": {
+   "ask": "What is the difference between kill and kill -9? Which one do you use first?",
+   "also": [
+    "You cannot kill a process. Why?",
+    "What is the difference between a process and a thread?",
+    "What do the process states R, S, D and Z mean?"
+   ]
+  },
+  "linux#memory": {
+   "ask": "A customer says: my server has only 200 MB of free memory. Will it crash?",
+   "also": [
+    "What is virtual memory?",
+    "What is swap, and is it good or bad?"
+   ]
+  },
+  "linux#zombie": {
+   "ask": "You find 300 zombie processes on a server. What do you do?",
+   "also": [
+    "What is the difference between a zombie and an orphan process?"
+   ]
+  },
+  "linux#full": {
+   "ask": "df says the disk is full, but du finds only half of that. How can both be right?",
+   "also": [
+    "A disk is full. How do you find what uses the space?",
+    "There is free space, but you cannot create a file. Why?",
+    "Which ten folders use the most space?"
+   ]
+  },
+  "linux#newdisk": {
+   "ask": "How do you add a disk to a Linux server so that it survives a reboot?",
+   "also": [
+    "How do you partition, format and mount a new disk?"
+   ]
+  },
+  "linux#lvm": {
+   "ask": "How do you give more space to a file system on LVM?",
+   "also": [
+    "What is LVM, and what do you use it for?",
+    "Why use LVM and not plain partitions?"
+   ]
+  },
+  "linux#fstab": {
+   "ask": "Why can one wrong line in /etc/fstab stop an EC2 instance from booting?",
+   "also": [
+    "Users say an NFS share is slow. Is it the network, the server or the client?"
+   ]
+  },
+  "linux#perms": {
+   "ask": "What do 644 and 755 mean, and when do you use each one?",
+   "also": [
+    "What does chmod 777 do?",
+    "How do you see and change file permissions?"
+   ]
+  },
+  "linux#users": {
+   "ask": "You added a user to a group, but they still can't open the shared folder. Why?",
+   "also": [
+    "A new user cannot open a folder that others can open. Why?"
+   ]
+  },
+  "linux#links": {
+   "ask": "What is the difference between a hard link and a symbolic link?",
+   "also": [
+    "What happens to a soft link when you delete the original file?"
+   ]
+  },
+  "linux#systemd": {
+   "ask": "What is the difference between a running service and an enabled service?",
+   "also": [
+    "What are runlevels and systemd targets?"
+   ]
+  },
+  "linux#script": {
+   "ask": "How would you write a small script that warns when a disk is nearly full?",
+   "also": [
+    "What does the first line of a shell script do?"
+   ]
+  },
+  "network#openq": {
+   "ask": "Tell me everything you know about load balancers. How do you answer such an open question?",
+   "also": [
+    "Pick a topic you know well and tell me everything about it.",
+    "Tell me everything you know about DNS."
+   ]
+  },
+  "linux#ways": {
+   "ask": "SSH to a server fails. How do you narrow it down, and how else can you get in?",
+   "also": [
+    "SSH to a healthy server fails. What can cause it?",
+    "You cannot use SSH. What other ways into an instance are there?"
+   ]
+  },
+  "linux#pubkey": {
+   "ask": "A customer has lost the private key of a running instance. How do you get them back in?",
+   "also": [
+    "SSH says \"Permission denied (publickey)\". What can cause it?",
+    "A user cannot log in to a Linux server. What do you check?"
+   ]
+  },
+  "sup-ch-ec2": {
+   "ask": "After a reboot, an instance does not answer, and its status check fails. What do you do?",
+   "also": [
+    "A customer cannot connect to a Windows instance with Remote Desktop. What do you check?",
+    "An instance cannot be reached. How do you find what changed?",
+    "The system status check failed. What do you tell the customer?"
+   ]
+  },
+  "it-pc": {
+   "ask": "A user says their computer is not working. Walk me through what you do.",
+   "also": [
+    "A Windows computer shows a blue screen. What do you do?"
+   ]
+  },
+  "it-accounts": {
+   "ask": "A user calls and says they cannot sign in. What do you do?",
+   "also": [
+    "What are Active Directory, organizational units and Group Policy?",
+    "How does Kerberos sign-in work?"
+   ]
+  },
+  "support#r-method": {
+   "ask": "How do you troubleshoot? Walk me through your method.",
+   "also": [
+    "What is your troubleshooting process?"
+   ]
+  },
+  "network#down": {
+   "ask": "A customer writes: \"My website is down.\" What do you do?",
+   "also": [
+    "You are the only one on duty, and a website is down. What do you do?"
+   ]
+  },
+  "incident#inc-lead": {
+   "ask": "A customer's checkout is down. Ten people are on the call, all talking. What do you do?",
+   "also": [
+    "Production is down. What do you do first?"
+   ]
+  },
+  "support#u-queue": {
+   "ask": "Three tickets arrive at once. How do you decide where to start?",
+   "also": [
+    "An outage, a security issue and a failed deployment arrive together. Which comes first?"
+   ]
+  },
+  "support#u-idea": {
+   "ask": "The customer is certain that your database is the problem. You don't think so. What do you say?",
+   "also": [
+    "The customer gives you wrong information. How do you handle that?"
+   ]
+  },
+  "db#cantconnect": {
+   "ask": "An app can't connect to its database. How do you find out why?",
+   "also": [
+    "A server cannot reach its database. What do you check?",
+    "An app cannot connect to RDS. How do you troubleshoot it?"
+   ]
+  },
+  "network#limit": {
+   "ask": "The questions go deeper until you do not know the answer. What do you say?",
+   "also": [
+    "And how exactly does that work?"
+   ]
+  },
+  "network#stories": {
+   "ask": "You changed a network rule in your example. Which rule exactly, and how did you know?",
+   "also": [
+    "Your resume names this tool. What was the exact command or setting?",
+    "How did you know that this was the right fix?"
+   ]
+  },
+  "support#y-resume": {
+   "ask": "Pick one project from your resume and tell me how it broke.",
+   "also": [
+    "Tell me about your latest automation. How would you improve it today?"
+   ]
+  },
+  "incident#res-dr": {
+   "ask": "A customer wants no data loss and no downtime, on a small budget. What do you say?",
+   "also": [
+    "How would you plan disaster recovery across Regions?",
+    "What is the difference between RTO and RPO?"
+   ]
+  },
+  "sup-scripts": {
+   "ask": "How do you find the most common errors in a large log?",
+   "also": [
+    "Here is a log file. Count the errors by status code.",
+    "How many requests failed today, and what do they have in common?"
+   ]
+  },
+  "se#algo": {
+   "ask": "You get a problem that you have never seen. Talk me through your first minutes.",
+   "also": [
+    "Solve a small array or string problem in any language."
+   ]
+  },
+  "sup-spark": {
+   "ask": "Walk me through what happens when a Spark job runs.",
+   "also": [
+    "What do the driver and the executors do?",
+    "What is the difference between a transformation and an action?",
+    "A Spark or streaming job failed. How do you debug it?"
+   ]
+  },
+  "sup-ch-spark": {
+   "ask": "What is the difference between an RDD, a DataFrame and a Dataset?",
+   "also": [
+    "Explain the Kafka architecture. What happens when a broker fails?",
+    "How does Kafka avoid split brain?"
+   ]
+  },
+  "dataeng#spark": {
+   "ask": "Explain narrow and wide transformations, and how you would speed up a slow join.",
+   "also": [
+    "How does broadcasting work in Spark, and when do you use it?",
+    "What is data skew, and how do you fix it?"
+   ]
+  },
+  "sup-ch-dw": {
+   "ask": "What is the difference between a data warehouse and a database?",
+   "also": [
+    "What is the difference between copy on write and merge on read?",
+    "IAM allows the query, but Lake Formation blocks it. Why?"
+   ]
+  },
+  "sup-ch-hadoop": {
+   "ask": "What is big data, and what are the three Vs?",
+   "also": [
+    "How does a MapReduce job work, step by step?",
+    "What is data locality, and what happens in the shuffle?",
+    "A MapReduce job is stuck in the reduce phase. What do you do?"
+   ]
+  },
+  "sup-hadoop": {
+   "ask": "How does HDFS store a file, and what happens when a machine fails?",
+   "also": [
+    "Explain the Hadoop architecture.",
+    "How does YARN work?",
+    "What is Hive, and what is bucketing?"
+   ]
+  },
+  "sup-an": {
+   "ask": "A Redshift query got slow. How do you troubleshoot it?",
+   "also": [
+    "What is Kinesis, and how do producers, shards and consumers fit together?",
+    "An Athena query does not show new data. What do you check?",
+    "What do green, yellow and red mean for an Elasticsearch cluster?"
+   ]
+  },
+  "sup-bd": {
+   "ask": "Explain the node types of an EMR cluster, and where the data should live.",
+   "also": [
+    "An EMR step or a Glue job failed. How do you find the cause?"
+   ]
+  },
+  "db#migrate": {
+   "ask": "How would you move a large database to AWS with very little downtime?",
+   "also": [
+    "How do you migrate a database, and what can go wrong on the way?",
+    "A migration falls behind. What do you check?"
+   ]
+  },
+  "db#isolation": {
+   "ask": "Two purchases, 30 and 50, hit a balance of 100 at once. Now it shows 50. Why?",
+   "also": [
+    "What are isolation levels, and how do they work?",
+    "Two purchases happened at once, and one was lost. What happened?"
+   ]
+  },
+  "db#vacuum": {
+   "ask": "What does vacuum do in PostgreSQL, and what happens when it can't keep up?",
+   "also": [
+    "What is bloat in PostgreSQL?"
+   ]
+  },
+  "db#names": {
+   "ask": "You know PostgreSQL. Our customers use SQL Server and Oracle. How would you handle that?",
+   "also": [
+    "How would you troubleshoot an Oracle database?"
+   ]
+  },
+  "db#indexes": {
+   "ask": "A query is slow, but the column has an index. Why might the database not use it?",
+   "also": [
+    "How do indexes work, and what are their downsides?"
+   ]
+  },
+  "db#deadlock": {
+   "ask": "The app sometimes shows \"deadlock detected\". What does that mean, and how do you fix it?",
+   "also": [
+    "What is a database deadlock?"
+   ]
+  },
+  "sup-ch-db": {
+   "ask": "What is the difference between DELETE and TRUNCATE?",
+   "also": [
+    "What are primary, unique and foreign keys?"
+   ]
+  },
+  "db#dbtypes": {
+   "ask": "A customer asks if they should use a relational database or NoSQL. What do you say?",
+   "also": [
+    "What is the difference between SQL and NoSQL?"
+   ]
+  },
+  "coding#speed": {
+   "ask": "This report reads the events table three times: for views, carts and buyers. Make it faster.",
+   "also": [
+    "You made a report faster. Write the exact SQL."
+   ]
+  },
+  "db#replica": {
+   "ask": "How would you set up a replica, and how do you know that it works?",
+   "also": [
+    "How does MySQL replication work?"
+   ]
+  },
+  "sup-ch-ml": {
+   "ask": "A customer's SageMaker endpoint fails to start. How do you troubleshoot it?",
+   "also": [
+    "The endpoint is in service, but calls fail. What do you check?"
+   ]
+  },
+  "sup-ml": {
+   "ask": "A model does well in training but badly on new data. What is going on?",
+   "also": [
+    "What is overfitting?",
+    "Calls to a Bedrock model fail. How do you read the error?"
+   ]
+  },
+  "aieng#b-choose": {
+   "ask": "When would you use RAG, fine-tuning or just prompting?",
+   "also": [
+    "What is the difference between RAG and fine-tuning?"
+   ]
+  }
+ },
+ "missing": [
+  {
+   "ask": "What is OSPF, and how does it find the best path?",
+   "rows": [
+    "B116"
+   ],
+   "jobs": [
+    "aws-support"
+   ],
+   "why": "The part on BGP names OSPF in one line. No part explains link state, cost, areas or neighbors."
+  },
+  {
+   "ask": "What is the color order of the wires in an Ethernet cable?",
+   "rows": [
+    "B117"
+   ],
+   "jobs": [
+    "aws-support"
+   ],
+   "why": "The section on racks says to wire both ends as T568A or T568B, but no part gives the order of the colors."
+  },
+  {
+   "ask": "A device is overheating. What do you check?",
+   "rows": [
+    "B148"
+   ],
+   "jobs": [
+    "aws-support"
+   ],
+   "why": "The data center sections name an overheat light and explain airflow. No part covers dust, fans, temperature readings or a CPU that slows down."
+  },
+  {
+   "ask": "Where do the operating system and the browser keep their cache files?",
+   "rows": [
+    "B149"
+   ],
+   "jobs": [
+    "aws-support"
+   ],
+   "why": "The parts explain browser caching and the main Linux folders, but no part says where the cache files are."
+  }
+ ],
+ "dupes": [
+  {
+   "refs": [
+    "sup-linux",
+    "linux#boot"
+   ],
+   "why": "Both walk through the Linux boot and name the same places to look when it stops."
+  },
+  {
+   "refs": [
+    "sup-netfirst",
+    "network#handshake"
+   ],
+   "why": "Both explain the TCP handshake and what a refused connection and a timeout mean."
+  },
+  {
+   "refs": [
+    "network#lb47",
+    "network#elb"
+   ],
+   "why": "Both compare load balancers of layer 4 and layer 7, and when to choose which."
+  },
+  {
+   "refs": [
+    "network#docker",
+    "devops#dnet"
+   ],
+   "why": "Both explain why nobody can open a running container: published ports, the listening address and the bridge network."
+  },
+  {
+   "refs": [
+    "network#lambda",
+    "web#lam-vpc"
+   ],
+   "why": "Both explain why a Lambda function in a VPC cannot reach the internet."
+  },
+  {
+   "refs": [
+    "web#iam",
+    "sup-ch-iam-app"
+   ],
+   "why": "Both work through AccessDenied from S3: which policy denies, and what must be true for another account."
+  },
+  {
+   "refs": [
+    "web#lam-sometimes",
+    "sup-ch-lambda"
+   ],
+   "why": "Both find out why a Lambda function fails only on some calls."
+  },
+  {
+   "refs": [
+    "web#code-git",
+    "devops#git"
+   ],
+   "why": "Both undo a bad commit that others have already pulled."
+  },
+  {
+   "refs": [
+    "sup-dep-cfn",
+    "sup-chd-cfn"
+   ],
+   "why": "Both troubleshoot a CloudFormation stack that fails, hangs or cannot roll back."
+  },
+  {
+   "refs": [
+    "sup-dep-ecs",
+    "sup-chd-ecs"
+   ],
+   "why": "Both find out why ECS tasks stop right after they start."
+  },
+  {
+   "refs": [
+    "sup-dep-ecs",
+    "network#ctr"
+   ],
+   "why": "Both cover tasks that cannot start or cannot be reached because of their network."
+  },
+  {
+   "refs": [
+    "web#eb",
+    "sup-dep-beanstalk"
+   ],
+   "why": "Both cover an Elastic Beanstalk release that turns the environment red."
+  },
+  {
+   "refs": [
+    "sup-dep-eks",
+    "dev-k8s"
+   ],
+   "why": "Both troubleshoot a pod that stays Pending, cannot pull its image or keeps crashing."
+  },
+  {
+   "refs": [
+    "devops#dexit",
+    "dev-docker"
+   ],
+   "why": "Both read the exit code of a container that stopped."
+  },
+  {
+   "refs": [
+    "linux#container",
+    "sup-chd-docker"
+   ],
+   "why": "Both explain a container against a virtual machine, with namespaces and cgroups."
+  },
+  {
+   "refs": [
+    "devops#apply",
+    "sup-dep-core"
+   ],
+   "why": "Both answer what to do when a Terraform apply stops partway."
+  },
+  {
+   "refs": [
+    "web#web-status",
+    "network#http"
+   ],
+   "why": "Both explain the HTTP status codes."
+  },
+  {
+   "refs": [
+    "web#web-cors",
+    "sup-web-browser"
+   ],
+   "why": "Both explain why a call works in a tool but fails in the browser."
+  },
+  {
+   "refs": [
+    "web#web-cache",
+    "web#cf-cache"
+   ],
+   "why": "Both answer why a user still sees the old page after a release or an invalidation."
+  },
+  {
+   "refs": [
+    "web#sdk-retry",
+    "design#retries"
+   ],
+   "why": "Both explain retries, a growing wait and jitter."
+  },
+  {
+   "refs": [
+    "web#ddb-throttle",
+    "db#nosql"
+   ],
+   "why": "Both explain throttling by a hot key in DynamoDB."
+  },
+  {
+   "refs": [
+    "web#web-attacks",
+    "sup-websec"
+   ],
+   "why": "Both explain the common web attacks and how to stop them."
+  },
+  {
+   "refs": [
+    "network#open",
+    "sup-net"
+   ],
+   "why": "Both walk through what happens when you open a website."
+  },
+  {
+   "refs": [
+    "network#5xx",
+    "sup-dep-elb"
+   ],
+   "why": "Both tell 502, 503 and 504 from a load balancer apart."
+  },
+  {
+   "refs": [
+    "network#limit",
+    "support#r-ladder"
+   ],
+   "why": "Both prepare for questions that go deeper until you do not know the answer."
+  },
+  {
+   "refs": [
+    "sup-scripts",
+    "support#t-count"
+   ],
+   "why": "Both count the errors in a log with awk, sort and uniq."
+  },
+  {
+   "refs": [
+    "web#code-logs",
+    "linux#textlogs"
+   ],
+   "why": "Both search a very large log by counting first."
+  },
+  {
+   "refs": [
+    "devops#script",
+    "web#code-write"
+   ],
+   "why": "Both write a small Python script that counts one field of a log."
+  },
+  {
+   "refs": [
+    "se#algo",
+    "devops#coding"
+   ],
+   "why": "Both explain how to start on a coding task that you have never seen."
+  },
+  {
+   "refs": [
+    "incident#res-dr",
+    "design#recovery"
+   ],
+   "why": "Both choose a disaster recovery plan from the cost of downtime and lost data."
+  },
+  {
+   "refs": [
+    "db#dbtypes",
+    "web#code-sql"
+   ],
+   "why": "Both compare relational and NoSQL databases."
+  }
+ ]
+}
