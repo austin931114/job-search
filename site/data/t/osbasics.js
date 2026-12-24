@@ -73,7 +73,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "time slice"
   ],
   "short": "The part of the kernel that decides which process may use the CPU next, and for how long.",
-  "more": "Each ready process gets short turns (round robin), so that all of them seem to run at once. Under first come, first served, one long job would make all others wait. `nice` gives a process a lower or a higher share within its session. Between separate services, `CPUWeight=` in systemd decides.",
+  "more": "Each ready process gets short turns, so that all of them seem to run at once. Under first come, first served, one long job would make all others wait. `nice` gives a process a lower or a higher share within its session. Between separate services, `CPUWeight=` in systemd decides.",
   "ex": "A report started with `nice -n 19` steps back for the other programs of its session.",
   "vs": "The Kubernetes scheduler picks a machine for a Pod. The process scheduler picks a process for a CPU.",
   "test": "In `vmstat`, column `r` shows how many processes want the CPU right now.",

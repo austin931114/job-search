@@ -147,7 +147,7 @@ window.CONCEPTS.add('buying', {
     'fifty-percent-rule': { what: 'short:1', how: 'vs:1', ex: '1', vs: '-' },
     'entity-list': { what: 'short:1', how: 'short:2', ex: '1', vs: '1', not: 'the UFLPA Entity List' },
     uflpa: { what: 'gi-tr-suppliers.short:2', how: 'gi-tr-suppliers.points:1', ex: '1', vs: '-', also: 'withhold-release-order cbp-detention' },
-    ear: { what: 'gi-tr-export.deep:1/2', how: 'gi-tr-export.deep:1/1', ex: '1', vs: '1', not: 'ITAR', texts: 'gi-tr-export', also: 'deemed-export itar' },
+    ear: { how: 'gi-tr-export.deep:1/1', ex: '1', vs: '1', not: 'ITAR', texts: 'gi-tr-export', also: 'deemed-export itar' },
     eccn: { what: 'short:1', how: 'short:2', ex: '1', vs: '1-2', not: 'the HTS code' },
     hts: { what: 'short:1', how: 'short:2 more:2', ex: '1', vs: '1', not: 'freight class', also: 'importer-of-record section-301' },
     'country-of-origin': { what: 'short:1', how: 'short:2', ex: '1', vs: '1', not: 'the country of export' },

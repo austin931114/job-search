@@ -130,7 +130,7 @@ window.SITES = {
   "www.mastercard.us": "Mastercard",
   "www.mastercard.com": "Mastercard",
   "www.fairfaxcounty.gov": "Fairfax County",
-  "www.governmentjobs.com": "Fairfax County job site",
+  "www.governmentjobs.com": "GovernmentJobs.com (county and city jobs)",
   "www.navyfederal.org": "Navy Federal",
   "jobs.navyfederal.org": "Navy Federal Careers",
   "ncua.gov": "NCUA",

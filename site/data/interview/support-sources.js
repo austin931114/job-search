@@ -12,6 +12,7 @@ window.INTERVIEW.support = { id: "support", roles: ["support", "devops"], topic:
   sources: {
     e_gl: { g: "Companies that publish how they interview", t: "GitLab handbook: interviewing for Customer Support", u: "https://handbook.gitlab.com/handbook/hiring/interviewing/customer-support-interviewing/" },
     e_ph: { g: "Companies that publish how they interview", t: "PostHog handbook: Technical Support Engineer hiring", u: "https://posthog.com/handbook/people/hiring-process/support-hiring" },
+    a_loop: { g: "Companies that publish how they interview", t: "Amazon: the interview loop (read December 24, 2026)", u: "https://atoz.amazon/en-us/jobs/hiring-process/interview-loop" },
     a_guide: { g: "Companies that publish how they interview", t: "Amazon: interview guide (April 2025), read 2026-12-23", u: "https://www.aboutamazon.com/news/workplace/amazon-interview-guide" },
     e_crdb: { g: "Companies that publish how they interview", t: "Cockroach Labs: exercises for technical support positions (open-source interview process)", u: "https://raw.githubusercontent.com/cockroachlabs/open-sourced-interview-process/master/TechnicalSupportExercises.md" },
     e_elhire: { g: "Companies that publish how they interview", t: "Elastic: how we hire", u: "https://www.elastic.co/careers/how-we-hire" },
@@ -65,6 +66,7 @@ window.INTERVIEW.support = { id: "support", roles: ["support", "devops"], topic:
     c_cisco: { g: "Candidate accounts, one person each", t: "Cisco technical consulting engineer (2022)", u: "https://www.geeksforgeeks.org/interview-experiences/cisco-interview-experience-for-technical-consulting-engineer-on-campus-2022/" },
     c_netapp: { g: "Candidate accounts, one person each", t: "NetApp technical support engineer, hired (2020)", u: "https://www.geeksforgeeks.org/interview-experiences/netapp-interview-experience/" },
     c_amz: { g: "Candidate accounts, one person each", t: "Amazon DevOps and support engineer, hired (2020)", u: "https://www.geeksforgeeks.org/interview-experiences/amazon-interview-experience-for-support-engineerdevops-5-years-experienced/" },
+    c_tamphone: { g: "Candidate accounts, one person each", t: "AWS technical account manager, hired: the technical phone interview (2025)", u: "https://newsletter.bigtechcareers.com/p/the-aws-technical-phone-interview-tam-role" },
     c_tamloop: { g: "Candidate accounts, one person each", t: "AWS technical account manager, hired: the loop (2025)", u: "https://newsletter.bigtechcareers.com/p/the-aws-loop-interview-experience" },
     c_beops: { g: "Candidate accounts, one person each", t: "A console and troubleshooting round at a large cloud provider (2024)", u: "https://beops.substack.com/p/mastering-console-and-troubleshooting" },
     c_te: { g: "Candidate accounts, one person each", t: "Cisco ThousandEyes senior production engineer (2025)", u: "https://reliabilitywhisperer.substack.com/p/05-2025cisco-thousandeyes-production" },

@@ -539,7 +539,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "a": [
    0
   ],
-  "e": "CodeSignal grades your best submission for each task, submissions are unlimited, and code you leave unsubmitted is lost. So submit after every improvement and before every switch: a later version that breaks can't pull the score down. Hold to about 17 minutes a task (4 tasks in 70 minutes), since the clock never pauses and CodeSignal does not expect everyone to solve every task.",
+  "e": "CodeSignal grades your best submission for each task, submissions are unlimited, and code you leave unsubmitted is lost. So submit after every improvement and before every switch: a later version that breaks can't pull the score down. Plan about 10 minutes for the first task, 15 for the second, and the rest of the 70 for the two harder ones, since the clock never pauses and CodeSignal does not expect everyone to solve every task.",
   "w": [
    "",
    "If time runs out first, unsubmitted code is lost, and the clock never pauses.",
@@ -791,7 +791,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "a": [
    0
   ],
-  "e": "HackerRank scores code that was never run or submitted at time-out as nothing, while code you ran but did not submit is graded on its last run. Run or submit as soon as you have a plain version that works, then improve it, since each passed hidden case counts on its own. CoderPad works the other way: a timed-out question is submitted automatically. Learn the rule of the platform in front of you.",
+  "e": "HackerRank scores code that was never run or submitted at time-out as nothing, while code you ran but did not submit is graded on its last run. Run or submit as soon as you have a plain version that works, then improve it, since each passed hidden case counts on its own. After you have submitted, the newest submission counts, so submit again only when the sample cases pass. CoderPad works the other way: a timed-out question is submitted automatically. Learn the rule of the platform in front of you.",
   "w": [
    "",
    "That is CoderPad's rule. On HackerRank, code never run or submitted scores nothing.",

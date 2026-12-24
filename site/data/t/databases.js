@@ -369,7 +369,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "full scan",
       "Seq Scan"
     ],
-    "short": "A query plan step that reads every row of a table, one after another, because no usable index fits the filter.",
+    "short": "A query plan step that reads every row of a table, one after another, because no index fits the filter or because reading them all is cheaper.",
     "more": "For small tables, or filters that match a large share of rows, a full scan is the cheapest plan and is fine. It hurts when the table is large and the filter keeps only a few rows.",
     "ex": "`EXPLAIN` shows `Seq Scan on orders` over 50 million rows for `WHERE customer_id = 42`, and CPU and read I/O on the RDS instance climb whenever the report runs.",
     "test": "Sequential scan on a big table with a selective filter: add an index on the filter column. A sequential scan on a small table is normal.",
@@ -612,7 +612,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "more": "No committed data is lost on failover. The price is a little extra write and commit latency, because every write waits for the copy in another Availability Zone.",
     "ex": "In an RDS Multi-AZ DB instance, each commit is written to the primary and to the standby in another Availability Zone before the application gets its confirmation.",
     "vs": "Asynchronous replication confirms the write first and copies it afterwards, so the copy can lag, as read replicas do.",
-    "test": "Synchronous means the Multi-AZ standby: availability and no data loss. Asynchronous means read replicas: read scaling with possible lag.",
+    "test": "Synchronous means the standby of a Multi-AZ DB instance: availability and no data loss. Asynchronous means read replicas: read scaling with possible lag.",
     "see": [
       "asynchronous-replication",
       "multi-az",
@@ -699,7 +699,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "fails over",
       "fail over"
     ],
-    "short": "The automatic switch from a failed primary to a standby or replica, so the database keeps serving under the same endpoint name.",
+    "short": "The switch from a failed primary to a standby or replica; on Amazon RDS it is automatic and keeps the endpoint name.",
     "more": "RDS points the DB instance's DNS name at the new primary; a Multi-AZ DB instance failover typically takes 60 to 120 seconds. Existing connections drop, so applications must reconnect and retry.",
     "ex": "During a failover the app logs connection errors for a minute, then recovers. An app that caches DNS forever keeps trying the old address, so Java apps should cache DNS for no more than 60 seconds.",
     "test": "Clients must connect by endpoint name, not IP address, and retry on errors. RDS Proxy and the Aurora cluster endpoint shorten the impact. The RDS event `Multi-AZ instance failover completed` shows when it happened.",

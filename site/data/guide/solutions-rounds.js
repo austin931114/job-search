@@ -104,7 +104,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "ul": [
-          "**Recruiter:** 30 minutes at GitLab and Databricks.",
+          "**Recruiter:** 30 minutes at GitLab and Databricks. (Databricks: its guide of April 2025, here and below. Its page of today prints no lengths.)",
           "**Hiring manager:** an hour at GitLab and Databricks, 30 minutes at Mistral.",
           "**Demo:** 60 to 90 minutes at GitLab, and one hour at Databricks, after two or three interviews of one hour.",
           "**Founder or senior leader:** often 30 minutes.",

@@ -8686,7 +8686,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "Executive Order 11246, which required federal contractors to keep affirmative action plans",
         "Executive Order 14173 revoked it, with a wind-down until 2025-04-21. A Labor Department rule rescinding its regulations, including the affirmative action programs of title 41 of the Code of Federal Regulations, part 60-2, took effect later",
         "Revoked 2025-01-21; rule effective 2026-10-26",
-        "Affirmative action plans for women and minorities are no longer required under it. Section 503 (people with disabilities) and VEVRAA (protected veterans) remain in effect, the Labor Department says"
+        "Affirmative action plans for women and minorities are no longer required under it. Section 503 (people with disabilities) and VEVRAA (protected veterans) remain in effect, the Labor Department says. But since 2026-09-21, a rule under Section 503 no longer has the question about disability and the target share of employees"
        ],
        [
         "EEO-1 Component 1: the yearly count of employees by job category, sex and race or ethnicity, from private employers with 100 or more employees and some federal contractors with 50 or more",
@@ -8853,6 +8853,11 @@ window.GUIDE = (window.GUIDE || []).concat([
      "title": "U.S. Department of Labor: Office of Federal Contract Compliance Programs, read 2026-12-23",
      "url": "https://www.dol.gov/agencies/ofccp",
      "why": "Executive Order 14173 revoked Executive Order 11246 on 2025-01-21, the wind-down date, and Section 503 and VEVRAA still in effect"
+    },
+    {
+     "title": "Federal Register, 2026-08-21: Modifications to the Regulations Implementing Section 503 of the Rehabilitation Act, read 2026-12-24",
+     "url": "https://www.federalregister.gov/documents/2026/08/21/2026-17115/modifications-to-the-regulations-implementing-section-503-of-the-rehabilitation-act-of-1973-as",
+     "why": "What the rule under Section 503 no longer asks, and the effective date, 2026-09-21"
     },
     {
      "title": "Federal Register, 2026-08-21: Rescission of Executive Order 11246 Implementing Regulations, read 2026-12-23",

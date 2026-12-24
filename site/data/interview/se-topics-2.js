@@ -125,7 +125,7 @@
       why: "19 of the 76 reports have a take-home, 12 of them for forward deployed jobs, and 14 of the 54 jobs that print their steps name work at home. [[tally]] In one OpenAI report, much of the grading seemed to be about explaining decisions and tying them to what the customer needs. [[c_openai]]",
       terms: ["take-home", "first-version", "unit-test", "trade-off"],
       see: "design#t-defense bi#t-takehome",
-      what: "You build something small, or write a plan, in your own time. Often it is one and a half to six hours of work. Then you defend it in a call, and that call is where most of the judging happens.",
+      what: "You build something small, or write a plan, in your own time. Often it is one and a half to four hours of work. Then you defend it in a call, and that call is where most of the judging happens.",
       table: {
         head: ["Share of your time", "What to do"],
         rows: [

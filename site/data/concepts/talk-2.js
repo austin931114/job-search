@@ -152,7 +152,7 @@ window.CONCEPTS.add('talk', {
   },
   titles: { 'bi#p-people': 'Four steps with a stakeholder' },
   short: 'tcp dns raid dhcp',
-  drop: 'bi#live.deep:9/2 dct-hire.next:1 dct-hire.next:3',
+  drop: 'bi#live.deep:9/2 dct-hire.next:3',
   forms: { LRU: ['least recently used', 'lru-cache.short:1'], STAR: ['Situation, Task, Action, Result', 'star-method.short:1'] },
   rows: {
     facts: {

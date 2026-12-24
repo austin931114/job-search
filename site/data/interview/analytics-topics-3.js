@@ -254,7 +254,7 @@
 
     { id: "st-bayes", group: "stats", imp: "more", title: "Bayes: a rare event and a positive test",
       why: "Six reports on probability: Bayes' theorem, the expected cost of a coupon (Lyft), clicks in a small email group (Kikoff), and three at Capital One, on uncertain projects, when to re-roll a die, and a case with charts. [[aced-st pc-kikoff pc-cap-stat gd-cap-sda]]",
-      what: "Bayes' theorem turns the chance of a signal given a cause into the chance of the cause given the signal: P(A given B) = P(B given A) x P(A) / P(B), which updates the prior P(A) into the posterior P(A given B). When the cause is rare, most signals are false alarms. For a count of n independent yes or no events, each with the same chance p, the mean is np and the variance np(1 - p). [[psu-binom]]",
+      what: "Bayes' theorem turns the chance of a signal given a cause into the chance of the cause given the signal: P(A given B) = P(B given A) x P(A) / P(B), which updates the prior P(A) into the posterior P(A given B). When the cause is rare, most signals can be false alarms, even with a good test. For a count of n independent yes or no events, each with the same chance p, the mean is np and the variance np(1 - p). [[psu-binom]]",
       more: [
         { title: "Count 1,000 transactions (tested in python3)", head: ["", "Fraud", "Not fraud", "Total"], rows: [
           ["All", "10 (1%)", "990", "1,000"],

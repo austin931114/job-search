@@ -34,7 +34,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "roles": ["dc-capacity", "dc-tech", "support", "solutions", "pm", "data-ai"],
     "imp": { "dc-capacity": "more", "dc-tech": "more", "support": "more", "solutions": "less", "pm": "less", "data-ai": "less" },
     "match": ["capacity auction", "capacity auctions", "Base Residual Auction", "MW-day"],
-    "short": "PJM's auction that buys enough power plant capacity for one future delivery year, June to May, priced per MW-day; the cost flows through utilities into power bills. There is one base auction per delivery year, and smaller incremental auctions can follow. Four base auctions were held from July 2025 to December 2026.",
+    "short": "PJM's auction that buys power plant capacity for one future delivery year, June to May, priced per MW-day; the cost flows through utilities into power bills. There is one base auction per delivery year, and smaller incremental auctions can follow. Four base auctions were held from July 2025 to December 2026.",
     "ex": "The 2029/2030 auction, posted December 22, 2026, cleared at the price cap, $337.83 per MW-day, and came up 16,313 MW short of the reliability requirement.",
     "vs": "It pays for power plants to be ready to run (capacity), not for the electricity they make (energy).",
     "test": "Turn MW-day into MW-year: the 2027/2028 price of $333.44 x 365 is about $121,700 per MW-year. How much reaches one bill depends on the utility and the contract.",

@@ -138,7 +138,7 @@ window.CONCEPTS.add('trouble', {
     SLO: ['service level objective', 'slo.vs:1'],
     CDN: ['content delivery network', 'cloudfront.short:1']
   },
-  drop: 'workaround.test:1 workaround.test:2 triage.test:1 five-whys.ex:4 five-whys.ex:6 five-whys.ex:8 five-whys.ex:10 risk-register.ex:3 game-day.more:2 game-day.ex:1 on-call.test:1 risk-register.test:1 risk-acceptance.test:1 trade-off.test:1 support#r-method.checks:1 support#r-method.what:1-3 network#review.what:1-2 incident#adv-trade.points:1-5 support#r-method.checks:2 support#r-method.breaks:4-5 support#r-method.deep:1-3 web#no-tool.checks:1-2 web#no-tool.breaks:1 incident#inc-lead.deep:4',
+  drop: 'workaround.test:1 workaround.test:2 triage.test:1 five-whys.ex:4 five-whys.ex:6 five-whys.ex:8 five-whys.ex:10 risk-register.ex:3 on-call.test:1 risk-register.test:1 risk-acceptance.test:1 trade-off.test:1 support#r-method.checks:1 support#r-method.what:1-3 network#review.what:1-2 incident#adv-trade.points:1-5 support#r-method.checks:2 support#r-method.breaks:4-5 support#r-method.deep:1-3 web#no-tool.checks:1-2 web#no-tool.breaks:1 incident#inc-lead.deep:4',
   rows: {
     facts: {
       numbers: [

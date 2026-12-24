@@ -7,7 +7,7 @@ window.CONCEPTS.add('code', {
     'python-deep': 'cd-class cd-ideas cd-inherit cd-mutable py-shallow-copy py-generator cd-decorator py-gil mutex cd-dunder py-try-else-finally cd-solid',
     'code-read': 'stack-trace reproduce-a-bug edge-case trace-by-hand unit-test pytest-parametrize off-by-one cd-review cd-refactor cd-profiler py-logging',
     langs: 'cd-typing cd-equals goroutine cd-slice cd-bean cd-newdelete',
-    scripts: 'cd-script exit-status stdout-stderr shell-pipe grep sort-uniq awk jq regular-expression pipefail cd-invindex sessionization'
+    scripts: 'cd-script exit-status stdout-stderr shell-pipe grep sort-uniq awk jq regular-expression pipefail inverted-index sessionization'
   },
   lines: {
     'cd-group': 'Count with `Counter`, group with `defaultdict(list)`, in one pass',
@@ -81,7 +81,6 @@ window.CONCEPTS.add('code', {
     jq: 'Command-line tool that reads, filters and reshapes JSON',
     'regular-expression': 'Pattern that describes text; `\\d+` is one or more digits',
     pipefail: '`a | b` counts as failed when any program fails',
-    'cd-invindex': 'One pass over the files, then one lookup per word',
     sessionization: 'New session after a quiet gap, such as 30 minutes'
   },
   cards: {
@@ -159,7 +158,6 @@ window.CONCEPTS.add('code', {
     'regular-expression': { how: '1-2', ex: '1', vs: '1', not: 'splitting at spaces' },
     pipefail: { how: '2', ex: 'more:1', vs: '1', not: 'set -e' },
     'stdout-stderr': { vs: '-', also: 'redirection' },
-    'cd-invindex': { name: 'A map from words to files', what: 'inverted-index.short:1', how: 'inverted-index.more:2', ex: 'inverted-index.ex:1', vs: 'inverted-index.vs:1', not: 'a plain count', texts: 'devops#sre-files' },
     sessionization: { how: '1-2', ex: '1', vs: '1', not: 'a sign-in session', texts: 'devops#sre-bigdata' },
   },
   titles: { 'coding#testkinds': 'Kinds of tests and fakes' },

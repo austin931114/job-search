@@ -662,8 +662,8 @@ window.PATHS = {
           ],
           less: ['pm-risk', 'excel', ['dc-build', 'First, if the contractor builds data centers.']], skip: ['pm-agile', 'ie'] },
         { id: 'test', name: 'Practical test: P6 or Excel', short: 'Practical test', time: 'often 90 to 120 minutes',
-          what: 'Some employers set a timed task: build and update a small P6 schedule, or work through an Excel file. No candidate report of one was found; this comes from a recruiter guide and from test vendors. Ask the recruiter which tool and how long.',
-          more: ['p6', 'excel'], less: ['plan', 'changes', 'tests'] },
+          what: 'Some employers set a timed task: build and update a small P6 schedule, or work through an Excel file. Candidates describe a critical path network drawn by hand, a timed computer test of about 1.5 hours, a live Excel or cost sheet task, and a spoken case. A hands-on P6 test is known only from a recruiter guide and from test vendors. Ask the recruiter which tool and how long.',
+          more: ['plan', 'p6', 'excel'], less: ['changes', 'tests'] },
         { id: 'manager', kind: 'manager', more: ['stories', 'people-lead', 'pm-people'], less: ['ind-build'] },
         { id: 'final', kind: 'final' }
       ] },

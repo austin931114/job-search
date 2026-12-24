@@ -261,7 +261,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "take-home projects"
     ],
     "short": "A small task that you do in your own time and then explain in a call.",
-    "more": "Published ones take from about 90 minutes to six hours. OpenAI gives about a week to hand it in, says a prep guide. The call afterwards matters most: why you built it like this, what you left out, and what breaks first.",
+    "more": "Published ones take from about 90 minutes to four hours. OpenAI gives about a week to hand it in, says a prep guide. The call afterwards matters most: why you built it like this, what you left out, and what breaks first.",
     "ex": "\"Connect our API to this messy file, and tell us in half a page what you would do next.\"",
     "vs": "In live coding they watch you work. In a take-home they see only the result and your reasons.",
     "test": "Start with something that runs, and keep a quarter of the time for the write-up.",

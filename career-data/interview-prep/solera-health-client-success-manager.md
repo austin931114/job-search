@@ -5,6 +5,7 @@
 **Report:** [170](../reports/170-solera-health-2026-12-23.md)
 **Tracker:** #170, score 3.2/5, status Applied (as of 2026-12-23); applied 2026-12-23, batch 5 ([4])
 **Researched:** 2026-12-23
+**Posting:** on 2026-12-24 Solera's public job board had no open job.
 **Sources:** 8 Glassdoor reviews (2 rest on search summaries; 6 not re-read: blocked, all 6 read in full by the first research round), 0 Blind posts (not searched), 0 Reddit threads (not searched), 0 LeetCode Discuss posts (not searched), 0 1point3acres or other Mandarin posts (one search for "Solera Health 面经", nothing), 0 other candidate reports, 5 employer pages, 8 news and other (8 candidate reports in all, 4 of them from 2025 or 2026; none for this title); plus 4 repository files. Not searched or blocked: Indeed, Comparably, Blind, Reddit and RepVue (not searched); GlobeNewswire and Becker's (HTTP 403). Glassdoor mixes Solera Health with Solera Holdings, an unrelated auto claims software company; only Solera Health's own pages (employer id E1110548) are used.
 **Audiences covered:** recruiter-screen, hiring-manager, panel-mixed
 **Evidence strength:** Weak: no report exists for this title; the closest is one 2025 report for Client Success Director, the job this role supports, plus 2025 and 2026 reports for other roles that agree on a short, conversational process.

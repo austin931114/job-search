@@ -295,7 +295,7 @@ window.CONCEPTS.add('aws', {
     NSG: ['network security group', 'network-security-group.short:1'],
     VPN: ['Virtual private network', 'https://csrc.nist.gov/glossary/term/virtual_private_network']
   },
-  drop: 'step-functions.more:1 region.test:1 s3.test:1 at-least-once.test:1 cost-allocation-tag.test:1 showback.test:1 chargeback.test:1 amortized-cost.test:1 savings-plan.test:1 split-cost-allocation-data.test:1 focus-spec.test:1 ' +
+  drop: 'region.test:1 s3.test:1 at-least-once.test:1 cost-allocation-tag.test:1 showback.test:1 chargeback.test:1 amortized-cost.test:1 savings-plan.test:1 split-cost-allocation-data.test:1 focus-spec.test:1 ' +
     'azure-resource-manager.test:1 azure-rbac.test:1 azure-policy.test:1 managed-identity.test:1 network-security-group.test:1 azure-private-endpoint.test:1 azure-activity-log.test:1 azure-key-vault.test:1 ' +
     's3-compatible.test:1 s3-endpoint-url.test:1 sigv4-signing.test:1 s3-addressing-style.test:1 s3-default-checksums.test:1 egress-fee.test:1 minio.test:1 erasure-coding.test:1 ' +
     'redis-sentinel.test:1 opentelemetry.test:1 entra-service-principal.test:1 dai-availability-zone.test:1 log-analytics-workspace.test:1 azure-budget.test:1 arm-what-if.test:1',

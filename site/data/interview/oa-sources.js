@@ -106,6 +106,7 @@ window.INTERVIEW = window.INTERVIEW || {};
       usahire: { g: LAW, t: "OPM: USA Hire", u: "https://www.opm.gov/agency-services/talent-systems/usa-hire/" },
 
       // Test vendors' own pages and fact sheets: CodeSignal
+      cs_paper: { g: VEND, t: "CodeSignal: research paper on the General Coding Framework, with the time it expects for each task (PDF, 2019, updated April 2023)", u: "https://discover.codesignal.com/rs/659-AFH-023/images/General-Coding-Framework-Technical-Research-Paper-CodeSignal.pdf" },
       cs_gca_rules: { g: VEND, t: "CodeSignal: General Coding Assessment rules and setup", u: CS + "360051960134-General-Coding-Assessment-GCA-Rules-and-Setup" },
       cs_gca_structure: { g: VEND, t: "CodeSignal: what to expect in the General Coding Assessment", u: CS + "360040370853-What-should-I-expect-when-I-take-the-General-Coding-Assessment-GCA-and-how-is-it-structured" },
       cs_faq: { g: VEND, t: "CodeSignal: assessment FAQs for test takers", u: CS + "360046708714-Assessment-test-taker-FAQs" },
@@ -118,7 +119,6 @@ window.INTERVIEW = window.INTERVIEW || {};
       cs_invites: { g: VEND, t: "CodeSignal help for employers: invitations, which expire and can be reactivated", u: CS + "1500001392002" },
       cs_interrupt: { g: VEND, t: "CodeSignal: what to do if you were interrupted during an assessment", u: CS + "360039877014-I-was-interrupted-during-the-assessment-What-do-I-do" },
       cs_agentic_ds: { g: VEND, t: "CodeSignal: agentic coding assessments data sheet (2026)", u: "https://codesignal.com/resource/agentic-coding-assessments-data-sheet/" },
-      cs_customers: { g: VEND, t: "CodeSignal: customers", u: "https://codesignal.com/customers/" },
       cs_catalog: { g: VEND, t: "CodeSignal: the catalog of certified assessments", u: "https://app.codesignal.com/explore-assessments" },
       cs_sql: { g: VEND, t: "CodeSignal: SQL Assessment", u: "https://app.codesignal.com/explore-assessments/sql-assessment" },
       cs_ds: { g: VEND, t: "CodeSignal: Data Science Assessment", u: "https://app.codesignal.com/explore-assessments/data-science-assessment" },
@@ -148,6 +148,7 @@ window.INTERVIEW = window.INTERVIEW || {};
       hr_sqltime: { g: VEND, t: "HackerRank: database engineer questions, with suggested times", u: HRK + "8826242281-database-engineer-questions" },
       hr_env: { g: VEND, t: "HackerRank: the execution environment, with versions and limits", u: HRC + "2201684846-execution-environment" },
       hr_coding: { g: VEND, t: "HackerRank: answering coding questions", u: HRC + "9623161883-answer-coding-questions" },
+      hr_modify: { g: VEND, t: "HackerRank: changing an answer that you have submitted (read December 24, 2026)", u: HRC + "5994519354-modifying-the-code-submissions-in-a-test" },
       hr_timeout: { g: VEND, t: "HackerRank: how a question is scored when the test times out", u: HRC + "3576626591-evaluation-of-a-question-during-test-time-out" },
       hr_proctor: { g: VEND, t: "HackerRank: Proctor Mode", u: HRS + "5663779659-proctor-mode" },
       hr_desktop: { g: VEND, t: "HackerRank: Desktop App Mode", u: HRS + "5973590014-hackerrank-desktop-app-mode" },

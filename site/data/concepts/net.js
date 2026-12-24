@@ -39,7 +39,7 @@ window.CONCEPTS.add('net', {
     udp: 'Sends each message on its own: no connection, no resending',
     port: 'Picks which program on a host gets the traffic',
     handshake: 'Client sends SYN, server answers SYN-ACK, client replies ACK',
-    'connection-refused': 'Host answered with RST: nothing accepts connections on that port',
+    'connection-refused': 'Host answered with RST; usually nothing accepts connections on that port',
     'connection-timed-out': 'Silence: filter dropped the packets, route missing, or host off',
     firewall: 'Allows or blocks traffic by address, protocol and port',
     'ephemeral-port': 'Client\'s temporary high port, where the server\'s replies go',

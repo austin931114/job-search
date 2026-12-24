@@ -160,7 +160,7 @@ window.CONCEPTS.add('customer', {
     'fud': { vs: '-' },
     'account-executive': { ex: '-', texts: 'se#sales' },
     // pilot
-    'proof-of-concept': { how: 'se#pilot.what:4 1', texts: 'se#pilot' },
+    'proof-of-concept': { how: 'se#pilot.what:4 1', ex: '1', vs: '1 ex:2', not: 'a proof of value (POV)', texts: 'se#pilot' },
     'cu-business-case': { name: 'Business case', what: 'se#value.what:2', how: 'se#value.checks:3 se#value.more:2/1-2', ex: 'se#value.points:1-2', vs: '-', texts: 'se#value' },
     'security-questionnaire': { how: 'se#rfp.points:5', vs: '-', texts: 'se#rfp', also: 'data-residency soc-type-1-type-2' },
     'evaluation-plan': { vs: '-' },
@@ -184,15 +184,15 @@ window.CONCEPTS.add('customer', {
     'ramp': { vs: '-', also: 'netsuite-subsidiary netsuite-classification' },
     'cu-outreach': { name: 'Outreach', what: 'sol-products.points:1/1', how: 'inbound-outbound-sync.short:1', ex: 'outreach-trigger.ex:1', vs: '-', texts: 'sol-products', also: 'outreach-prospect sequence-state ruleset outreach-trigger mailbox-sync sending-limit integration-user field-mapping' },
     'cu-affirm': { name: 'Affirm', what: 'sol-products.points:2/1', how: 'affirm-authorization.vs:1-2', ex: 'affirm-settlement.ex:1', vs: '-', also: 'affirm-authorization affirm-void affirm-checkout-token affirm-js affirm-api-keys affirm-settlement' },
-    'cu-netsuite': { name: 'NetSuite', what: 'ramp.vs:1', how: 'netsuite-accounting-period.short:1', ex: 'netsuite-accounting-period.ex:1-2', vs: '-', also: 'journal-entry netsuite-accounting-period netsuite-role saved-search' },
+    'cu-netsuite': { name: 'NetSuite', what: 'ramp.vs:1', how: 'netsuite-accounting-period.more:2', ex: 'netsuite-accounting-period.ex:1-2', vs: '-', also: 'journal-entry netsuite-accounting-period netsuite-role saved-search' },
     'rescale': { also: 'walltime job-priority byol mpi' },
-    'cu-sap-orders': { name: 'Sales order in SAP', what: 'schedule-line.more:1', how: 'goods-issue.test:1 sol-products.points:5/1', ex: 'incompletion-log.ex:1', vs: '-', also: 'atp-check delivery-block incompletion-log incoterms salesforce-case' },
+    'cu-sap-orders': { name: 'Sales order in SAP', what: 'schedule-line.more:1', how: 'goods-issue.test:1', ex: 'incompletion-log.ex:1', vs: '-', also: 'atp-check delivery-block incompletion-log incoterms salesforce-case' },
     'schedule-line': { how: '2' }
   },
   titles: { 'se#value': 'The business case', 'support#a-load': 'Number and size of customers handled', 'support#p-line': 'Words for a complaint', 'support#p-plain': 'A fault in plain words', 'se#p-push': 'Words for pushback', 'se#p-vague': 'Outline for a vague problem', 'network#down': 'A website that is down' },
   short: 'nps dns dri erp cse request-for-proposal',
   forms: { ROI: ['return on investment', 'ebr.short:1'], GL: ['general ledger', 'ramp.vs:1'], HPC: ['high performance computing', 'rescale.short:1'], VP: ['vice president', 'se#teach.next:9/3'] },
-  drop: 'account-escalation.vs:1-2 decomposition.more:1 lms.more:2 multi-threading.more:2 csm.more:4-5 csm.test:1-4 mutual-action-plan.more:2 data-residency.test:1-2 soc-type-1-type-2.test:1 triage.test:1 workaround.test:1-2 known-issue.test:1 follow-the-sun.test:1 on-call.test:1-2 time-to-resolution.test:1 csat.test:1 kirkpatrick-model.test:1 train-the-trainer.test:1 lms.test:1 discovery-call.test:1 sol-five-whys.test:1 bant.test:1 meddpicc.test:1 demo.test:1 feature-tour.test:1 happy-ears.test:1 objection-handling.test:1-2 account-executive.test:1 battle-card.test:1 fud.test:1 proof-of-concept.test:1 trial.test:1 evaluation-plan.test:1 technical-win.test:1 payback-period.test:1 request-for-proposal.test:1 success-plan.test:1 ebr.test:1 book-of-business.test:1 health-score.test:1 multi-threading.test:1 first-version.test:1 ramp.test:1 vendor-bill.test:1-2 account-escalation.test:1 renewals-manager.test:1 mutual-action-plan.test:1 cadence-call.test:1 discovery.test:1 demo-environment.test:1 coach.test:1 technical-champion.test:1 mpi.test:1 outreach-prospect.test:1 ruleset.test:1 affirm-checkout-token.test:1 sending-limit.test:1 service-level-agreement.test:1 escalation.test:2',
+  drop: 'riskiest-assumption.test:1-2 account-escalation.vs:1-2 decomposition.more:1 lms.more:2 multi-threading.more:2 csm.more:4-5 csm.test:1-4 mutual-action-plan.more:2 data-residency.test:1-2 soc-type-1-type-2.test:1 triage.test:1 workaround.test:1-2 known-issue.test:1 follow-the-sun.test:1 on-call.test:1-2 time-to-resolution.test:1 csat.test:1 kirkpatrick-model.test:1 train-the-trainer.test:1 lms.test:1 discovery-call.test:1 sol-five-whys.test:1 bant.test:1 meddpicc.test:1 demo.test:1 feature-tour.test:1 happy-ears.test:1 objection-handling.test:1-2 account-executive.test:1 battle-card.test:1 fud.test:1 proof-of-concept.test:1 trial.test:1 evaluation-plan.test:1 technical-win.test:1 payback-period.test:1 request-for-proposal.test:1 success-plan.test:1 ebr.test:1 book-of-business.test:1 health-score.test:1 multi-threading.test:1 first-version.test:1 ramp.test:1 vendor-bill.test:1-2 account-escalation.test:1 renewals-manager.test:1 mutual-action-plan.test:1 cadence-call.test:1 discovery.test:1 demo-environment.test:1 coach.test:1 technical-champion.test:1 mpi.test:1 outreach-prospect.test:1 ruleset.test:1 affirm-checkout-token.test:1 sending-limit.test:1 service-level-agreement.test:1 escalation.test:2',
   rows: {
     facts: {
       response: [

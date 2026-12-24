@@ -246,7 +246,7 @@
           ["First contact", "Resume with city and state only, the two work authorization answers, availability, a rate range", "SSN, date of birth, ID copies, bank details"],
           ["The RTR", "Nothing sensitive: just your confirmation", "Anything beyond the client, job, rate and end date"],
           ["Submission", "Only the identifier the named client's system needs, entered in the agency's portal", "Your full SSN, and anything by email, text or chat"],
-          ["Interview", "Your face on camera; it is normal to ask them to verify who they are", "Documents"],
+          ["Interview", "Your face on camera, and a photo ID held up to it if the employer's own page or address asks for that; it is normal to ask them to verify who they are", "Pictures or copies of documents, and your Social Security number"],
           ["After you accept", "Full name, date of birth, SSN, Form I-9 documents of your choice and direct deposit, through the secure portal", "Anything by plain email or text"]
         ]
       },
@@ -255,7 +255,7 @@
         "**An example.** JPMorgan Chase's onboarding form for contractors, for example, asks for the full date of birth and Social Security number, and the agency files it after the offer is accepted. [[jpmc]]",
         "**Red flags of a fake recruiter.** An email domain that isn't the agency's, or a lookalike; a move to WhatsApp, Telegram or text; an offer without a real interview; any fee, equipment purchase or check to deposit; a request for your SSN, bank data or ID copies by email, text or chat, or before an offer anywhere but the agency's own secure portal; a recruiter who can't describe the role; pressure to act today. The FTC adds high pay for little work, an offer you never applied for, and any job reshipping packages. [[ftc_scam ftc_text ftc_jobs kforce_fraud]]",
         "**Why clients check faces now.** The FBI has warned that North Korean IT workers use stolen identities, face-swapping in video interviews and paid stand-ins to get remote jobs, so camera-on interviews and identity checks are increasingly normal. [[ic3_nk ic3_nk26]]",
-        "**A copy of your passport or other ID before an offer.** An agency should not ask for one. Say: \"I'll complete Form I-9 with my choice of documents after I accept an offer. Until then I can answer the two work authorization questions.\" Federal law bars running Form I-9 or E-Verify before an offer is accepted, and you choose the documents. [[eeoc_cit]] A request to email or text an image of your ID before an offer is a warning sign twice over: it is not how Form I-9 works, and it is what scammers ask for."
+        "**A copy of your passport or other ID before an offer.** An agency should not ask for one. Say: \"I'll complete Form I-9 with my choice of documents after I accept an offer. Until then I can answer the two work authorization questions.\" Federal law bars running Form I-9 or E-Verify before an offer is accepted, and you choose the documents. [[eeoc_cit]] A request to email or text an image of your ID before an offer is a warning sign twice over: it is not how Form I-9 works, and it is what scammers ask for. Showing an ID is something else. Some employers check it on camera when a video interview starts, or through a checking service such as CLEAR. That is normal when the request comes from the employer's own page or address, and Equinix lets you cover everything except your name and photo. [[eq_ai clear_gh]]"
       ],
       breaks: [
         "Sending a photo of your passport or driver's license by email.",

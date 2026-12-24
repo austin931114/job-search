@@ -271,7 +271,7 @@ window.CONCEPTS.add('pm', {
 
     // system design
     'pj-sysdesign': { name: 'First steps in a system design', what: 'pm-sysdesign.deep:2/2', how: 'pm-sysdesign.deep:3/1-2 pm-sysdesign.deep:4', ex: '-', vs: '-', texts: 'pm-sysdesign' },
-    'pj-durable-log': { name: 'Durable log', what: 'pm-sysdesign.deep:83', how: 'pm-sysdesign.deep:9/2-3', ex: '-', vs: '-' },
+    'pj-durable-log': { name: 'Durable log', what: 'pm-sysdesign.deep:83', how: 'pm-sysdesign.deep:9/2', ex: '-', vs: '-' },
     'pj-event-time': { name: 'Event time and watermark', what: 'pm-sysdesign.deep:84', how: 'pm-sysdesign.deep:11/4', ex: 'pm-sysdesign.deep:11/2', vs: '-' },
     'pj-seat-hold': { name: 'Seat hold', what: 'pm-sysdesign.deep:86', how: 'pm-sysdesign.deep:15/2-3', ex: 'pm-sysdesign.deep:18/2', vs: '-' },
     'pj-staged-rollout': { name: 'Staged rollout', what: 'pm-sysdesign.deep:101', how: 'pm-sysdesign.deep:90', ex: '-', vs: '-' },
@@ -353,7 +353,7 @@ window.CONCEPTS.add('pm', {
     CPLI: ['Critical Path Length Index', 'https://help.deltek.com/Product/Acumen/8.11/GA/DCMA%2014%20Point%20Assessment%20Metric%20Descriptions.html'],
     BEI: ['Baseline Execution Index', 'https://help.deltek.com/Product/Acumen/8.11/GA/DCMA%2014%20Point%20Assessment%20Metric%20Descriptions.html']
   },
-  drop: 'pm-sysdesign.table:1-38 pm-sysdesign.table:45-49 pm-p6.deep:27 pm-p6.deep:80 pm-sense.deep:19 pm-planning.trap:4 pm-delay.trap:3 pm-changes.trap:3 pm-changes.trap:4 pm-capex.trap:3 pm-delivery.trap:2 pm-risk.trap:4 pm-stakeholders.trap:4 pm-stakeholders.trap:5 pm-p6.trap:3 mep.ex:1 move-management.ex:1',
+  drop: 'hypercare.test:1 parallel-run.test:1 stacking-plan.test:1 mep.test:1 pm-sysdesign.table:1-38 pm-sysdesign.table:45-49 pm-p6.deep:27 pm-p6.deep:80 pm-sense.deep:19 pm-planning.trap:4 pm-delay.trap:3 pm-changes.trap:3 pm-changes.trap:4 pm-capex.trap:3 pm-delivery.trap:2 pm-risk.trap:4 pm-stakeholders.trap:4 pm-stakeholders.trap:5 pm-p6.trap:3 mep.ex:1 move-management.ex:1',
   rows: {
     facts: {
       formulas: [

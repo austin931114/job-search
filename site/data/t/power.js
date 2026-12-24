@@ -554,7 +554,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "short": "The ratio of real power to apparent power, kW ÷ kVA, between 0 and 1.",
     "more": "Modern server power supplies run near 0.95 or higher at normal load. A lower power factor needs more kVA of capacity for the same kW.",
-    "ex": "At power factor 0.9, an 8.6 kVA circuit delivers about 7.8 kW.",
+    "ex": "At power factor 0.9, an 8.65 kVA circuit delivers about 7.8 kW.",
     "vs": "It is not an efficiency. A UPS can have high efficiency and a rated output power factor of 0.9.",
     "test": "Use it to convert between kVA and kW in any calculation.",
     "see": [

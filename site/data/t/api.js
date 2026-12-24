@@ -665,7 +665,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "short": "An HTTP request that a service sends to your URL when an event happens, so you do not have to poll for changes.",
     "more": "The service sends a `POST` with a JSON body and expects a quick 2xx reply. Receivers should reply fast, queue the work, and expect duplicates, because a timeout causes a retry. GitLab disables a webhook for a while after 4 failures in a row and for good after 40.",
     "ex": "GitLab posts a push event to `https://ci.example.com/hooks/gitlab` with header `X-Gitlab-Event: Push Hook`.",
-    "vs": "Polling asks the API every few minutes whether anything changed. A webhook is pushed to you once, when it changes.",
+    "vs": "Polling asks the API every few minutes whether anything changed. A webhook is pushed to you when it changes.",
     "test": "Say three things: verify the signature, reply 2xx fast and do the work afterward, and skip repeats by event ID.",
     "see": [
       "webhook-signature",

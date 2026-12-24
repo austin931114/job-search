@@ -170,7 +170,7 @@ Missing from the site: none.
 - 1 to 2 years in customer risk management at a payments or financial company (required; missing; [2]): "I have not worked in payments fraud. The closest work is risk-adjacent: a Llama-based threat classifier at CrowdStrike, and an AI agent on real-time crypto market data."
 - Online experiments and conversion analysis (required; partial; [2]): "My statistics training covers test design, but no A/B test is on my CV. Here is how I would design one for a new identity check."
 - Payment processing and risk trends (required; missing; [2]): "This is new to me." Then show the basics the report lists, learned for this interview: authorization, chargebacks, synthetic identity, account takeover.
-- Also flagged in the report: a likely SQL or Python technical screen (candidates now report one), pay not posted, and a posting open since July, which may mean an always-open requisition ([2]). Still open on 2026-12-23: Greenhouse's public job data lists it, updated 2026-12-22, with no pay and no deadline ([1]).
+- Also flagged in the report: a likely SQL or Python technical screen (candidates now report one), pay not posted, and a posting open since July, which may mean an always-open requisition ([2]). On 2026-12-23 Greenhouse's public job data still listed it, with no pay and no deadline ([1]). On 2026-12-24 it was no longer on Affirm's board.
 
 ## Sources (Can skip)
 

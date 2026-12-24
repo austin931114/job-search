@@ -33,7 +33,7 @@ window.PICKS = {
   "hire-leaving": {"q":"hrc-05 hrc-06 hrc-07 hrc-08 hrc-09","ex":"","term":"","files":"interview/hire-sources interview/hire-topics-1 interview/hire-topics-2"},
   "hire-auth": {"q":"hro-11 hro-12 hro-13 hro-14","ex":"","term":"knockout-question us-person","files":"interview/hire-sources interview/hire-topics-1 interview/hire-topics-2"},
   "hire-agency": {"q":"hro-01 hro-02 hro-03 hro-04 hro-05 hro-06","ex":"","term":"w2-contract contract-1099 corp-to-corp contract-to-hire vendor-management-system bill-rate","files":"interview/hire-sources interview/hire-topics-1 interview/hire-topics-4"},
-  "hire-rtr": {"q":"hro-07 hro-08 hro-09 hro-10","ex":"","term":"right-to-represent duplicate-submission","files":"interview/hire-sources interview/hire-topics-1 interview/hire-topics-4"},
+  "hire-rtr": {"q":"hro-07 hro-08 hro-09 hro-10","ex":"","term":"right-to-represent duplicate-submission","files":"interview/hire-sources interview/hire-topics-1 interview/hire-topics-4 interview/hire-topics-7"},
   "hire-pay": {"q":"hrc-10 hrc-11 hrc-12 hrc-13 hrc-14 hro-20","ex":"","term":"pay-transparency salary-history-ban","files":"interview/hire-sources interview/hire-topics-1 interview/hire-topics-3"},
   "hire-offer": {"q":"hro-15 hro-16 hro-17 hro-18 hro-19","ex":"","term":"sign-on-clawback vesting-cliff strike-price","files":"interview/hire-sources interview/hire-topics-1 interview/hire-topics-2"},
   "hire-checks": {"q":"hro-21 hro-22 hro-23 hro-24 hro-25 hro-26 hro-27","ex":"","term":"form-i-9 e-verify contingent-offer exploding-offer adverse-action","files":"interview/hire-sources interview/hire-topics-1 interview/hire-topics-2"},

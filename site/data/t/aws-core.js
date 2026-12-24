@@ -1573,7 +1573,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "registered target"
     ],
     "short": "The list of destinations, called registered targets, that a load balancer sends requests to, such as instances, IP addresses or Lambda functions, sharing one health check.",
-    "more": "A target gets traffic only after it is registered and passes a health check. Target states include `initial`, `healthy`, `unhealthy`, `unused`, `draining` and `unavailable`.",
+    "more": "A target gets traffic after it is registered and passes a health check. Target states include `initial`, `healthy`, `unhealthy`, `unused`, `draining` and `unavailable`.",
     "ex": "A deployment deregistered all old instances before the new ones registered. For two minutes the ALB returned 503 to every request, because the target group had no registered targets.",
     "vs": "Unhealthy targets alone do not cause 503: when every target is unhealthy, the ALB sends traffic to all of them anyway, called failing open, so users get what the targets answer, or a 502 or 504.",
     "test": "503 from an ALB: first check that the target group has registered targets in a usable state. Unhealthy targets: check that security groups allow the health check port and that the path answers.",
@@ -1834,7 +1834,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "Step Functions"
     ],
     "short": "An AWS workflow service that runs a series of steps, called a state machine, calling Lambda and other services in order, with retries and error handling.",
-    "more": "Standard workflows can run for up to one year, with each step run exactly once and a full execution history. Express workflows run for up to five minutes and suit high-volume event processing.",
+    "more": "Standard workflows can run for up to one year, with each step run once, unless you add a retry, and a full execution history. Express workflows run for up to five minutes and suit high-volume event processing.",
     "ex": "A video job takes 2 hours, longer than Lambda's 30-minute maximum. A Step Functions workflow splits it into steps, or starts an ECS task or AWS Batch job and waits for it to finish.",
     "vs": "Lambda runs one function for at most 1,800 seconds. Step Functions coordinates many steps and can wait for up to a year.",
     "test": "Work longer than the Lambda timeout, or several steps with retries: Step Functions to orchestrate, and ECS or AWS Batch for long-running compute.",

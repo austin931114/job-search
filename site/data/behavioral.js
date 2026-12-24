@@ -2404,7 +2404,7 @@ window.BEHAVIORAL = {
      "role": "dc-capacity",
      "kind": "note",
      "label": "What the employer says",
-     "text": "Legrand North America names five \"unifying values\" on its own site. It publishes no interview stages.",
+     "text": "Legrand North America names five \"unifying values\" on its own site. The page of the Legrand group names an interview with HR, then one with the manager.",
      "src": [
       "https://legrand.us/about-us/our-story"
      ],

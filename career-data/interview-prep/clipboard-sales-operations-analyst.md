@@ -36,7 +36,7 @@ Typical: 5 printed steps; no total time is given ([1]). Reports for other Clipbo
 | 6 | References and offer | After the talks | The people you name | Not published | [1] |
 
 - Not published: who joins the walkthrough, how you share your screen, and whether AI tools are allowed during the live change. Ask all three before the call.
-- The same idea runs through the company: all 7 other postings with printed steps (Account Manager, Customer Success Manager, SDR Manager, Field SDR, Strategic WFM Analyst, Strategic Fixer and Counsel) start with a case study and end with a culture or executive talk. The two account jobs give the reason: the work is remote and independent, so a case shows how you operate (as of 2026-12-23; [3]).
+- The same idea runs through the company: at least 13 other postings print their steps. Nearly all start with a case study or an assessment, and most end with a culture or executive talk (read 2026-12-24). The two account jobs give the reason: the work is remote and independent, so a case shows how you operate ([3]).
 - No recruiter call is printed for this job ([1]), so your reasons for wanting it may come up for the first time with the manager [inferred].
 
 ## What each round tests, and how to prepare (More important)

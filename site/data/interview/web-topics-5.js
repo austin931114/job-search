@@ -150,7 +150,7 @@
       cmds: [
         { c: "aws sts get-caller-identity", m: "Run it where the code runs. It shows the user or the role that AWS really sees." },
         { c: "aws iam get-role --role-name NAME --query Role.AssumeRolePolicyDocument", m: "The trust policy: who may assume this role." },
-        { c: "aws iam list-attached-role-policies --role-name NAME", m: "The permissions policies: what the role may do." }
+        { c: "aws iam list-attached-role-policies --role-name NAME", m: "The attached permissions policies: what the role may do. For inline policies, use `list-role-policies`." }
       ],
       q: "What is an IAM role, and when would you use one instead of an access key?",
       a: "A role is a set of permissions that someone can put on for a while. It has no password and no fixed key. When a server, a function or a person assumes it, AWS hands out credentials that run out by themselves. An access key is the opposite. It belongs to a user, and it works until somebody turns it off. So I use a role wherever I can. An app on EC2 gets one through an instance profile, a container gets a task role, and a Lambda function has its execution role. Then nobody has to store a secret in the code. A person signs in with the company account and gets a role too. I'd accept an access key only for a tool that can't work any other way, and then with few rights. When a role doesn't work, I check its two policies. The trust policy says who may assume it. The permissions policy says what it may do. And I run aws sts get-caller-identity where the code runs, because it often runs as somebody else than people think.",

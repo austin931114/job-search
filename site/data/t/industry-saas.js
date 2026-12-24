@@ -24,7 +24,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "match": ["gross margin", "gross profit margin", "cost of revenue"],
     "short": "The share of revenue left after the direct cost of delivering the product, such as hosting, AI model calls and support staff.",
     "ex": "The median public software company kept 76% on December 18, 2026 (Clouded Judgement), while Bessemer found fast-growing AI startups at about 60% and the fastest at about 25% (August 13, 2025).",
-    "vs": "Operating margin also takes off sales, marketing, research and other running costs. The public software median was 5% on December 18, 2026.",
+    "vs": "Operating margin also takes off sales, marketing, research and other running costs. For operating margin, the public software median was 5% on December 18, 2026.",
     "test": "Why do AI products have lower gross margins? Every AI answer runs a model and costs tokens or GPU time, so cost grows with use.",
     "see": ["unit-economics", "llm-token", "usage-pricing"], "from": ["industry-2026-12-23:saas-gross-margin"] },
   { "id": "data-processing-agreement", "term": "data processing agreement (DPA)", "topic": "industry", "topics": ["industry"],

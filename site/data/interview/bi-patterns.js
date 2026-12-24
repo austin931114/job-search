@@ -24,7 +24,7 @@
           detail: [
             "Goal: drivers find a free charger. Main number: share of arrivals that start charging within 5 minutes. Explaining numbers: reservations per driver, and share of reservations used. Harm: minutes a charger sits reserved but empty, and complaints from drivers without a reservation. State the bottom of each rate."
           ],
-          why: "Metric design is reported in product rounds at Instacart [[c-instacart]] and at another large company [[c-kdn]] (candidate reports only); Amazon says BI engineers must \"define KPIs\". [[amazon-bie]]" },
+          why: "Metric design is reported in product rounds at Instacart [[c-instacart]] and at another large company [[c-kdn]] (candidate reports only); Amazon says BI engineers must \"define key performance indicators (KPIs)\". [[amazon-bie]]" },
         { id: "q-case-3", imp: "less", q: "The overall success rate fell, but every group is steady. How?",
           a: "The mix changed. More of the total now comes from a group with a lower rate.",
           basis: "points",

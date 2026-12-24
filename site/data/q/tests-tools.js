@@ -617,7 +617,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Learn good answers to exactly these DNS questions, word for word"
     ],
     "a": [0],
-    "e": "Write the questions down within ten minutes, while you still remember them. Then start where they went deepest. In a thread about an AWS support interview, somebody who had just passed their own interviews and got the job gave the same advice: focus on the areas that drew the most follow-up questions.",
+    "e": "Write the questions down within ten minutes, while you still remember them. Then start where they went deepest. In a thread of 2021 about an AWS support interview, somebody who had just passed their own interviews and got the job gave the same advice: focus on the areas that drew the most follow-up questions.",
     "w": [
       "",
       "You would spend the week on everything, though you know where it broke.",

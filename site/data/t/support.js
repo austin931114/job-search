@@ -746,8 +746,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "game day"
     ],
     "short": "A planned exercise that simulates a failure or event to test systems, processes and team responses.",
-    "more": "Steps: define the scenario, prepare the environment, run the simulation, and analyze the results. Do not announce the individual failure events in advance, and debrief with a COE-style review.",
-    "ex": "A team stops the primary database in a production-like copy without warning the on-call engineer, to check that alarms fire, the runbook works, and the RTO is met.",
+    "more": "Steps: define the scenario, prepare the environment, run the simulation, and analyze the results. Tell everybody who takes part the date, the time and the scenarios in advance, and debrief with a COE-style review.",
+    "ex": "A team stops the primary database in a production-like copy at the agreed time, to check that alarms fire, the runbook works, and the RTO is met.",
     "vs": "A real incident is unplanned. A game day is a deliberate rehearsal that finds gaps before customers do.",
     "test": "Testing whether people, alarms and runbooks work by simulating a failure: game day. It validates RTO, RPO and playbooks.",
     "see": [

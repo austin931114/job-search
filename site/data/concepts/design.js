@@ -16,7 +16,7 @@ window.CONCEPTS.add('design', {
   lines: {
     'ds-steps': 'Ask about the need, follow one record, draw, break, choose',
     'non-functional-requirement': 'How fast, how safe, how often it may fail',
-    'ds-clarify': 'Size, speed, people, regulated data, success as a number, and more',
+    'ds-clarify': 'Need, people, volume, freshness, other systems, rules, who runs it, success',
     'ds-trace': 'Follow one record from start to finish before drawing parts',
     'ds-load': 'Small sums: how much, how fast, what it costs and is worth',
     'peak-load': 'Most work in a short time, which the average hides',
@@ -113,7 +113,7 @@ window.CONCEPTS.add('design', {
     // how to answer
     'non-functional-requirement': { how: '2', ex: '1', vs: '1', not: 'a functional requirement' },
     'ds-steps': { name: 'Steps of a design answer', what: 'design#structure.what:1', how: 'design#structure.points:2 design#structure.points:5', ex: 'design#structure.more:2/1-5', vs: '-', texts: 'design#structure' },
-    'ds-clarify': { name: 'Questions that change the design', what: 'design#clarify.what:1-3', how: 'design#clarify.points:2 design#clarify.points:4', ex: 'design#clarify.deep:3', vs: '-', texts: 'design#clarify', also: 'clarifying-question problem-statement' },
+    'ds-clarify': { name: 'Questions that change the design', what: 'design#clarify.what:1-2', how: 'design#clarify.deep:1 design#clarify.points:2 design#clarify.points:4', ex: 'design#clarify.deep:3', vs: '-', texts: 'design#clarify', also: 'clarifying-question problem-statement' },
     'ds-trace': { name: 'Tracing one record', what: 'design#structure.points:3', how: 'design#structure.deep:6', ex: 'design#reconcile.points:1', vs: '-' },
     'ds-load': { name: 'Back-of-the-envelope numbers', what: 'design#numbers.what:1', how: 'design#numbers.deep:1/2', ex: 'design#numbers.deep:1/4', vs: '-', texts: 'design#numbers' },
     'peak-load': { how: 'design#numbers.breaks:1/2-3', ex: '1', vs: '-' },
@@ -181,7 +181,7 @@ window.CONCEPTS.add('design', {
     // many readers
     'ds-fanout': { name: 'Fan-out on write and on read', what: 'pm-sysdesign.deep:88', how: 'design#feed.points:2-3', ex: 'design#feed.breaks:1', vs: '-', texts: 'design#feed' },
     'ds-upload': { name: 'Large file storage', what: 'design#filestore.what:1-2', how: 'design#filestore.what:3-4', ex: 'design#filestore.deep:2', vs: '-', texts: 'design#filestore' },
-    'inverted-index': { how: '2', ex: '1', vs: '1', not: 'a plain count', texts: 'design#searchbox' },
+    'inverted-index': { how: '2', ex: '1', vs: '1', not: 'a plain count', texts: 'design#searchbox devops#sre-files' },
     'ds-crawler': { name: 'Web crawler', what: 'design#crawler.what:1-2', how: 'design#crawler.points:1 design#crawler.points:5', ex: 'design#crawler.breaks:1', vs: '-', texts: 'design#crawler' },
     'ds-aggregator': { name: 'News aggregator', what: 'design#aggregator.what:1-2', how: 'design#aggregator.points:2-4', ex: 'design#aggregator.breaks:4', vs: '-', texts: 'design#aggregator' },
     'ds-video': { name: 'Live video', what: 'design#livevideo.what:1-3', how: 'design#livevideo.what:4 design#livevideo.points:2', ex: 'design#livevideo.breaks:3', vs: '-', texts: 'design#livevideo' },
@@ -231,7 +231,7 @@ window.CONCEPTS.add('design', {
     'design#p-breaks': 'When a part breaks'
   },
   short: 'nat http erp uuid rest-api https vpc rds ecs dms scd-type-1 tls alb ip-address',
-  drop: 'nalsd.more:1',
+  drop: 'system-comparison.test:1 queue-backlog.test:1-3 role-based-access.test:1 tenant.test:1 message-queue.test:1 nalsd.more:1',
   rows: {
     facts: {
       formulas: [

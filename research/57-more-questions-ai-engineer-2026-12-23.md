@@ -104,7 +104,7 @@ One page can report several rounds, so the rows add up to more than all reports.
 
 ## Follow-up chains, and where candidates get stuck
 
-- **"We used RAG."** How big are the chunks? Why that size? How did you measure it? What did you do when the search missed the right text? Interviewers write that most answers are vague by the second question. Chinese reports go the same way: chunks, hybrid search, reranking and top-k, how it was checked, and how low recall was fixed.
+- **"We used RAG."** How big are the chunks? Why that size? How did you measure it? What did you do when the search missed the right text? An interviewer writes that a candidate who only collected keywords gets vague by the second question. Chinese reports go the same way: chunks, hybrid search, reranking and top-k, how it was checked, and how low recall was fixed.
 - **"Accuracy went up by 18%."** Which metric? Compared with what? On which data? Which of the changes did it?
 - **"I chose this model" or "this framework."** What did you reject? Which number changed your mind? What happens when the model is replaced next quarter?
 - **"I fine-tuned it."** Why not a better prompt? Why not RAG? How does it stop made-up answers?

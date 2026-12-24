@@ -150,10 +150,10 @@ window.CONCEPTS.add('biz', {
     // plans
     'bk-self-funded': { name: 'Self-funded plan', what: 'ghr-employer-plans.points:1', how: 'industry#hc-money.more:1/2', ex: 'administrative-services-only.ex:1', vs: '-', texts: 'ghr-employer-plans', also: 'administrative-services-only third-party-administrator plan-sponsor summary-health-information' },
     'bk-medicare-advantage': { name: 'Medicare Advantage', what: 'medicare-mac.vs:1', how: 'industry#hc-money.more:3/2-3', ex: '-', vs: '-' },
-    'value-based-care': { how: 'test:1-2', ex: '1', vs: '1', not: 'fee for service' },
+    'value-based-care': { how: 'test:1', ex: '1', vs: '1', not: 'fee for service' },
     'network-adequacy': { how: 'ghr-network-provider.points:1', ex: '1', vs: '-', texts: 'ghr-network-provider', also: 'provider-directory' },
     npi: { what: '1', how: 'short:2', ex: '1', vs: '1', not: 'a license number', also: 'nppes taxonomy-code' },
-    'stop-loss-insurance': { how: 'ghr-employer-plans.points:2', ex: 'test:1-2', vs: '1', not: 'health insurance' },
+    'stop-loss-insurance': { how: 'ghr-employer-plans.points:2', ex: 'test:1', vs: '1', not: 'health insurance' },
     'health-savings-account': { how: 'ghr-hsa.points:3', ex: '1', vs: '1', not: 'an FSA', texts: 'ghr-hsa' },
     'high-deductible-health-plan': { how: 'ghr-hsa.points:5', ex: '-', vs: '1', not: 'any high deductible' },
     'drug-discount-card': { what: '1', how: 'short:2', ex: '1', vs: '1', not: 'insurance', texts: 'ghr-discount-cards' },
@@ -252,7 +252,7 @@ window.CONCEPTS.add('biz', {
     RCW: ['Revised Code of Washington', 'https://app.leg.wa.gov/rcw/'],
     NCPDP: ['National Council for Prescription Drug Programs', 'https://www.ncpdp.org/']
   },
-  drop: 'ana-gov.trap:3 hipaa.test:1 cpt-code.test:1-2 hl7-v2.test:1 fhir.test:1 ehr.test:1 phi.test:1 business-associate-agreement.test:1 medical-loss-ratio.test:2 separation-of-duties.test:1 soc-2-report.test:1 fedramp.more:5-6 fedramp.ex:1-2 fedramp.test:1 gdb-hrdata.deep:16-17 gdb-hrdata-benefits.deep:12/3 hitrust-csf.test:1 time-to-fill.test:1 time-to-hire.test:1',
+  drop: 'cftc-rule-1-35.test:1 ediscovery.test:1 legal-hold.test:1-2 worm-storage.test:1-2 finra-rule-3110.test:1 off-channel-communications.test:1 sec-rule-17a-4.test:1-2 pbc-list.test:1 trial-balance.test:1-2 complementary-user-entity-controls.test:1 soc-1-report.test:1-2 hcpcs.test:1-2 ndc.test:1 formulary.test:1 coordination-of-benefits.test:1 ms-drg.test:1 eob.test:1 material-weakness.test:1 ana-gov.trap:3 hipaa.test:1 cpt-code.test:1-2 hl7-v2.test:1 fhir.test:1 ehr.test:1 phi.test:1 business-associate-agreement.test:1 medical-loss-ratio.test:2 separation-of-duties.test:1 soc-2-report.test:1 fedramp.more:5-6 fedramp.ex:1-2 fedramp.test:1 gdb-hrdata.deep:16-17 gdb-hrdata-benefits.deep:12/3 hitrust-csf.test:1 time-to-fill.test:1 time-to-hire.test:1',
   rows: {
     facts: {
       codes: [

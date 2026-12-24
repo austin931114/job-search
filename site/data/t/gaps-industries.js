@@ -4252,7 +4252,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "electronic invoice",
       "structured invoice"
     ],
-    "short": "An invoice issued, sent and received in a structured format, usually XML, that software can process automatically; a PDF or a scan is not one.",
+    "short": "An invoice issued, sent and received in a structured format, usually XML, that software can process automatically; a plain PDF or a scan is not one.",
     "ex": "The Belgian supplier sends a Peppol BIS invoice in UBL; since 2026-01-01 a PDF by email is no longer a valid B2B invoice in Belgium.",
     "vs": "A PDF is a picture of an invoice for people; an e-invoice is data for software. Factur-X is both: a PDF with the XML inside.",
     "test": "Is a PDF emailed to a German business an e-invoice? No: Germany calls it an other invoice, allowed only during its transition, which ends on 2026-12-31, or on 2027-12-31 for firms with turnover up to €800,000.",
@@ -4701,7 +4701,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "gwei",
       "priority fee"
     ],
-    "short": "The fee for an Ethereum transaction: the units of gas used times the base fee plus a tip, paid in ETH.",
+    "short": "The fee for an Ethereum transaction: the units of gas used times the sum of the base fee and a tip, paid in ETH.",
     "ex": "A plain ETH transfer uses 21,000 gas; at a 10 gwei base fee and a 2 gwei tip it costs 0.000252 ETH.",
     "vs": "The base fee is burned, and the tip (priority fee) goes to the validator. A gwei is a billionth of an ETH.",
     "test": "Can an ordinary address that holds only USDC send it? Not by itself: the fee must be paid in ETH.",
@@ -4857,7 +4857,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "short": "A firm the SEC custody rule accepts for holding an investment adviser's client assets: banks, registered broker-dealers, futures commission merchants and some foreign institutions.",
     "ex": "Coinbase Custody Trust Company, a New York trust company, is the qualified custodian for Prime Vault and Prime Custody.",
-    "vs": "Any firm can hold assets, but only a qualified custodian meets the custody rule. A state trust company counts through the Advisers Act's definition of a bank.",
+    "vs": "Any firm can hold assets, but only a qualified custodian meets the custody rule. A state trust company counts through the Advisers Act's definition of a bank, for crypto under the SEC staff's conditions of 2025.",
     "test": "Is a crypto exchange a qualified custodian because it holds coins? No: the status comes from the rule's list.",
     "see": [
       "trust-company",

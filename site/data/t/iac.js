@@ -435,7 +435,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "DeletionPolicy",
       "UpdateReplacePolicy"
     ],
-    "short": "A template setting that keeps or snapshots a resource when CloudFormation deletes or replaces it.",
+    "short": "A template setting that keeps or snapshots a resource when CloudFormation deletes it.",
     "more": "Retain keeps the resource. Snapshot takes a final snapshot and then deletes the resource, for types that support snapshots. UpdateReplacePolicy does the same when an update replaces the resource. With no DeletionPolicy, the default is Delete, except for RDS clusters and RDS instances outside a cluster, which default to Snapshot.",
     "ex": "`DeletionPolicy: Snapshot` on a database.",
     "vs": "Termination protection stops the whole stack from being deleted.",

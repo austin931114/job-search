@@ -27,7 +27,7 @@
           ["Capital One and ElevenLabs", "No published rule found. Ask before each round [[c1_expect]]"]
         ]
       },
-      why: "A mistake here can end a candidacy, so it matters for every role. Most employers in your tracker that publish a rule ban AI unless a round allows it. The exceptions are Coinbase, whose engineering loop now expects AI at every stage, and Clipboard, which encourages it in its take-home [[cb_blog_ai clip_job]]. Twilio, Bold Orange and Micron disqualify people who break the rule.",
+      why: "A mistake here can end a candidacy, so it matters for every role. Most employers in your tracker that publish a rule ban AI unless a round allows it. The exceptions are Coinbase, whose engineering loop now expects AI at every stage, and Clipboard, which encourages it in its take-home [[cb_blog_ai clip_job]]. Bold Orange removes people for any suspected use of AI in an interview, Twilio says that help it did not allow may lead to disqualification, and Micron disqualifies people who use AI to make up or misrepresent qualifications.",
       more: [
         "**Outside your tracker, the same split.** Meta allows AI in one of its two onsite coding rounds since October 2025, Canva in an AI-assisted coding screen since June 2025, while Goldman Sachs bans any outside source, ChatGPT and Google included, in its HireVue interviews. [[meta_hi canva fortune_gs]]",
         "**In-person rounds are back.** Google, McKinsey and Cisco have added in-person rounds to check remote screens. [[entrepreneur heise]] How such a day goes is in the question \"A round in person: what to ask first, and how the day goes\".",
@@ -61,7 +61,7 @@
       next: [
         { q: "The platform shows an AI button?", a: "That isn't permission: read the rules screen, and ask the recruiter in writing. When nobody said yes, use no AI." },
         { q: "You only need it for syntax?", a: "Still no, unless the round allows it: CodeSignal's general test, for one, bans AI even for syntax. Ask whether documentation and web search are allowed, and if they are, use those instead." },
-        { q: "What does a mistake cost?", a: "Where employers print a penalty it's disqualification, as at Twilio, Bold Orange and Micron [[twilio_ai boldorange micron_job]]. Elastic adds possible dismissal if misuse comes to light after hire [[elastic_ai]], while Snowflake, Appian and Navy Federal state no penalty [[snow_ai appian_job navy_int]]." }
+        { q: "What does a mistake cost?", a: "Where employers print a penalty, it's losing the job you applied for. Bold Orange removes people for any suspected use of AI in an interview, Twilio may disqualify for help that it did not allow, and Micron does it for made-up qualifications [[twilio_ai boldorange micron_job]]. Elastic adds possible dismissal if misuse comes to light after hire [[elastic_ai]], while Snowflake, Appian and Navy Federal state no penalty [[snow_ai appian_job navy_int]]." }
       ],
       s: "karat_trends twilio_ai"
     },
@@ -220,7 +220,7 @@
       imp: "more",
       title: "The county panel and its practical exercise",
       terms: ["panel-interview", "structured-interview"],
-      what: "A Fairfax panel is usually three or more people [[ffx_hiring]], and Virginia's state agencies must ask every applicant the same questions [[va_210]]. A panel may add a practical exercise. No candidate report on these exercises could be collected, so prepare each skill that the posting names, at the depth its class specification describes.",
+      what: "A Fairfax panel is usually three or more people [[ffx_hiring]], and Virginia's state agencies must ask every applicant the same questions [[va_210]]. A panel may add a practical exercise. Reports on these exercises are rare: one from 2025 tells of a small data task before a Fairfax panel. So prepare each skill that the posting names, at the depth its class specification describes.",
       table: {
         head: ["Job", "Skills the county names", "An exercise that fits (an inference)"],
         rows: [

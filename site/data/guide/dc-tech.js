@@ -462,7 +462,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Follow-up questions",
         "ul": [
-          "**What do Amazon's interviews look like?** Candidates report a first round of about an hour, then 3 to 4 interviews of 45 to 60 minutes, each on one area. Prepare the Leadership Principles and STAR answers.",
+          "**What do Amazon's interviews look like?** Candidates at Amazon report a first round of about an hour, then 3 to 4 interviews of 45 to 60 minutes, each on one area. Prepare the Leadership Principles and STAR answers.",
           "**What is a STAR answer?** It is the order for a behavioral answer: the situation, the task, what you did, and the result.",
           "**Which topics come up most after troubleshooting?** Behavioral questions, then Linux basics and server parts. RAID, DNS and DHCP, fiber, and power and cooling follow.",
           "**Do you need a certification?** Postings name A+, Network+ or Server+ as preferred, not required. Their objectives are still a good map of the topics."

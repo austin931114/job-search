@@ -1380,7 +1380,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "h": "Key points",
         "ul": [
           "Three groups: the part that finished, the part that failed and may be half done, and the rest on the old version.",
-          "CloudFormation rolls back by itself. If that fails too, the stack is in `UPDATE_ROLLBACK_FAILED`.",
+          "By default, CloudFormation rolls back by itself. If that fails too, the stack is in `UPDATE_ROLLBACK_FAILED`.",
           "CodeDeploy, ECS and an instance refresh go back by themselves only if someone turned that on.",
           "Kubernetes marks the rollout as failed and leaves it. `kubectl rollout undo` goes back.",
           "After a half-done database change, stop the release first, so that new code doesn't run on the wrong tables."

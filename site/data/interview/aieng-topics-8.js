@@ -459,7 +459,7 @@
         ["Use OpenAI's Assistants API", "It was shut down. The Responses API took its place [[k_odeprec]]", "August 26, 2026"],
         ["Fine-tune a GPT model through the API", "OpenAI closed this for self-service customers [[o_optim]]", "December 15, 2026"],
         ["An MCP client first opens a session", "No first greeting and no session: each request stands alone [[mcp_2026]]", "July 28, 2026"],
-        ["Build agents with `create_react_agent`", "LangChain's `create_agent`, which runs on LangGraph [[lg_overview]]", "October 2025"],
+        ["Build agents with `create_react_agent`", "LangChain's `create_agent`, which runs on LangGraph [[lc_agents lg_overview]]", "October 2025"],
         ["Models read 8,000 or 128,000 tokens", "Current Claude models read 1 million [[c_ctx]]", "2026"]
       ] },
       more: [

@@ -305,7 +305,7 @@
       },
       why: "One Keeper report describes an adjective list, which matches PI Behavioral, and a prep site names PI [[keeper_gd keeper_dataford]]. Sovos names Criteria, which sells the EPP, and an April 2026 applicant describes a personality part [[sovos_privacy sovos_gd]]. Freestar's application asked about the Culture Index Survey, and Shopify candidates report a personality test [[cards]]. No employer's own page names the test it uses.",
       more: [
-        "**Faking shows up as a pattern.** Real applicants who retook a personality test after a rejection barely changed: at most 5.2% improved on any scale [[hogan2007]]. Among 32,311 applicants for retail manager jobs, extreme answers rose among internal applicants after a coaching rumor, a known pattern of faking [[landers2011]].",
+        "**Faking shows up as a pattern.** Real applicants who retook a personality test after a rejection barely changed: at most 5.2% improved on any scale [[hogan2007]]. Among 32,311 applicants for retail manager jobs, extreme answers rose among internal applicants after a coaching rumor, a known pattern of faking. People who took that test again raised their scores a lot, with many more extreme answers [[landers2011]].",
         "**You don't need perfect scores.** In Hogan's 2016 sample, the minimums used no risk scale, only the top fit tier capped any risk scale, and 70% of a US sample met the minimums. [[hogan_sample]]"
       ],
       breaks: [
@@ -329,7 +329,7 @@
       next: [
         { q: "Two items ask nearly the same thing?", a: "Answer both the same way, for how you behave at work. These questionnaires look for answers that don't hang together, so being consistent counts for more than looking ideal." },
         { q: "How much time do you have?", a: "Usually as much as you need, because most of these questionnaires have no timer. Expect about 6 minutes for PI Behavioral [[pi_beh]] and 15 to 25 for OPQ32r [[shl_opq shl_opq_ex]]. Each Hogan test takes 15 to 20 and saves your answers, so you can stop and resume [[hogan_faq]]." },
-        { q: "Most adjectives on the PI list fit you?", a: "Pick at least 6 but not nearly all: first how others expect you to act, then how you really are [[pi_beh]]. Picking too few, or nearly all of them, is how people lose points here." }
+        { q: "Most adjectives on the PI list fit you?", a: "Pick at least 6 but not nearly all: first how others expect you to act, then how you really are [[pi_beh]]. There are no points to lose: for each question you may pick 6 to 79 of the 86 words." }
       ],
       s: "shl_opq landers2011"
     },
@@ -351,7 +351,7 @@
       why: "No employer in your tracker is known to use game tests. Read this if an invitation names one.",
       more: [
         "**Bias is still being measured.** A May 2026 study of 1,746 positions found adverse impact on Black applicants in 10.62% of them. Of the applicants who applied to 10 positions, the tool recommended rejecting 4% at every one. [[pym_paper fortune_harver]]",
-        "**The first attempt is the one that counts.** Prep sites report a wait of about 330 days before a pymetrics retake [[mcc_pymetrics]]. HireVue says its games can't be tried in advance, so read the directions instead [[hv_games_blog]].",
+        "**The first attempt is the one that counts.** You can take the pymetrics games once in 330 days, and the same results are used when you apply to another employer that uses them in that time [[pym_paper]]. HireVue says its games can't be tried in advance, so read the directions instead [[hv_games_blog]].",
         "**Accommodated versions exist.** Harver offers versions for color blindness, dyslexia and ADHD, and you choose one yourself, without disclosing a disability. For other needs, such as blindness, ask the recruiter before you start. [[harver_accom]]"
       ],
       breaks: [

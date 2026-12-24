@@ -410,7 +410,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "short": "A regular scheduled call between the customer and their success manager to review progress, blockers, and next steps.",
     "more": "GitLab CSMs hold cadence calls weekly during onboarding and at least every two weeks after. A call with no action items is treated as not effective, and follow-up goes out within one business day.",
     "ex": "Agenda: open items from last call, CI adoption status, license use of 81%, renewal in five months, customer topics.",
-    "vs": "An EBR is a yearly strategic review with executives. A cadence call is a working session focused on projects.",
+    "vs": "An EBR is a strategic review with executives, at GitLab at least once a year. A cadence call is a working session focused on projects.",
     "test": "Say you always send an agenda in advance and a written follow-up with owners and dates.",
     "see": [
       "csm",
@@ -662,7 +662,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "gross churn"
     ],
     "short": "Revenue or customers lost entirely when a customer stops paying.",
-    "more": "Churn rate is churned revenue divided by the starting revenue for the period. GitLab also uses a rare Will Churn stage once leadership agrees an account cannot be saved.",
+    "more": "Churn rate is what was lost in a period divided by what was there at its start, counted in customers or in revenue. GitLab also uses a rare Will Churn stage once leadership agrees an account cannot be saved.",
     "ex": "Starting monthly revenue $200,000; two customers worth $4,000 leave. Churn rate = 4,000 / 200,000 = 2%.",
     "vs": "Contraction is a customer who stays but pays less.",
     "test": "Name early churn signals: going dark, a lost champion, low adoption, and stalled renewal steps.",

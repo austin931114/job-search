@@ -1111,7 +1111,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "refusal"
     ],
     "short": "The error a client such as ssh or nc prints when its attempt to open a connection to a host and port is rejected.",
-    "more": "The host answered the connection request with a reset (RST), so it is reachable, but nothing accepts connections on that port. It comes back almost at once. Usual causes: the service is stopped or crashed, listens on another port, or listens only on 127.0.0.1 (localhost).",
+    "more": "The host answered the connection request with a reset (RST), so it is reachable, but usually nothing accepts connections on that port. It comes back almost at once. Usual causes: the service is stopped or crashed, listens on another port, or listens only on 127.0.0.1 (localhost).",
     "ex": "`ssh: connect to host 203.0.113.10 port 22: Connection refused` right after a reboot: `sshd` has not started yet. On the instance, `ss -tlnp` lists the ports with a listening process.",
     "vs": "A timeout is silence: packets dropped on the path. Security groups never send refusals; they only drop.",
     "test": "Refused means the network path works, so stop checking security groups and network ACLs. Check that the process runs and listens on the right port and address.",
@@ -1879,7 +1879,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "Missing Authentication Token"
     ],
     "short": "The AWS service that publishes APIs: it receives client calls, checks authorization and throttling, and forwards them to Lambda or other backends.",
-    "more": "It returns its own errors: 403 `Missing Authentication Token` for a path or method that does not exist, or an unsigned call to an IAM-protected method; 429 when throttled; 504 when the backend times out.",
+    "more": "On a REST API it returns its own errors: 403 `Missing Authentication Token` for a path or method that does not exist, or an unsigned call to an IAM-protected method; 429 when throttled; 504 when the backend times out.",
     "ex": "A customer calls `GET https://abc123.execute-api.us-east-1.amazonaws.com/prod/user` and gets 403 `Missing Authentication Token`. The resource is `/users`, so this path does not exist.",
     "vs": "Despite its name, `Missing Authentication Token` often means a wrong URL or method, not bad credentials.",
     "test": "403 `Missing Authentication Token`: check the path, stage, and method first. 429: throttling. 504: the backend was too slow.",

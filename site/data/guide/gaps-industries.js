@@ -6293,7 +6293,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "h": "Short answer",
         "ask": "What is an e-invoice, and how do UBL, CII, Factur-X and Peppol fit together?",
         "tier": "more",
-        "p": "An **e-invoice** is structured data, usually XML, that software can read; a PDF or a scan is not one. In the EU its content follows the EN 16931 standard, written in UBL or CII, and Factur-X wraps the CII file in a PDF. A network such as Peppol carries it between certified providers. Tax offices increasingly check each invoice first (the clearance model) or receive its data as it is issued (e-reporting)."
+        "p": "An **e-invoice** is structured data, usually XML, that software can read; a plain PDF or a scan is not one. In the EU its content follows the EN 16931 standard, written in UBL or CII, and Factur-X wraps the CII file in a PDF. A network such as Peppol carries it between certified providers. Tax offices increasingly check each invoice first (the clearance model) or receive its data as it is issued (e-reporting)."
       },
       {
         "part": "points",
@@ -7704,7 +7704,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Short answer",
         "ask": "How does an exchange match orders, and what does that look like in the data?",
-        "p": "A matching engine fills an incoming order against the best resting orders on the other side: best price first, then the oldest order at that price. The trade prints at the resting order's price, and whatever is left of a limit order rests in the book. In Databento's MBO (market by order) data, trade and fill records describe the match; the cancel or modify records that follow change the book.",
+        "p": "A matching engine fills an incoming order against the best resting orders on the other side: best price first, then usually the oldest order at that price. The trade prints at the resting order's price, and whatever is left of a limit order rests in the book. In Databento's MBO (market by order) data, trade and fill records describe the match; the cancel or modify records that follow change the book.",
         "tier": "more",
         "part": "short"
       },

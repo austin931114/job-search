@@ -10,7 +10,8 @@ window.CONCEPTS.add('talk', {
     leader: 'tk-leader-talk tk-leader-decision tk-leader-proof tk-leader-opinion bottom-line-first',
     limit: 'tk-dont-know tk-marked-guess tk-deeper tk-bluffing tk-wide-question',
     'ai-tools': 'interview-ai-policy tk-ai-use tk-ai-check tk-coding-agent tk-agent-rights tk-ai-data tk-ai-sql tk-ai-tables tk-prompt-test tk-ai-spec tk-ai-news tk-kiro',
-    'code-ai': 'tk-ai-round tk-plan-first tk-small-asks tk-read-run tk-explain-diff tk-shape-first',
+    'code-ai': 'tk-ai-round tk-plan-first tk-small-asks tk-read-run tk-explain-diff tk-ai-log tk-shape-first',
+    'interview-day': 'dy-inperson dy-plan dy-idcheck dy-whiteboard dy-pack dy-trip dy-camera dy-clear dy-real',
     worktools: 'tk-unused-tool tk-tool-resume tk-sla-views tk-delegation-limit',
     takehome: 'take-home tk-th-hours tk-th-rules tk-th-readme tk-th-walkthrough tk-th-grading tk-ai-statement work-sample tk-trial-day',
     'takehome-data': 'tk-pipeline-layout tk-safe-load tk-rejects tk-th-answer tk-scale-question',
@@ -85,16 +86,26 @@ window.CONCEPTS.add('talk', {
     'tk-small-asks': 'Smaller steps you review one at a time, each tested',
     'tk-read-run': 'Run tests after each change; reject edits to the tests',
     'tk-explain-diff': 'Walk through each change: they grade judgment, not tool output',
+    'tk-ai-log': 'Your prompts are judged: write each as if a colleague reads it',
     'tk-shape-first': 'Write the interface and tests before the tool writes code',
+    'dy-inperson': 'Day to plan, no second screen; practice standing up, without notes',
+    'dy-plan': 'With whom, how long, whiteboard or laptop, who pays for the trip',
+    'dy-idcheck': 'Show name and photo, cover the rest, send no copy',
+    'dy-whiteboard': 'Question on top, what you assume, boxes first, then details',
+    'dy-pack': 'Photo ID, three copies of your resume, notepad, pen, water, a snack',
+    'dy-trip': 'Ask before you book; Microsoft pays flight, hotel and meals, within limits',
+    'dy-camera': 'Camera on, blur off, and put away what nobody should see',
+    'dy-clear': 'CLEAR in Greenhouse: 14 days from the email; you may decline',
+    'dy-real': 'Comes from the employer\'s own address; careers page or recruiter confirms it',
     'tk-unused-tool': 'Said first, then connected to what you know',
     'tk-tool-resume': 'Only tools you have used; expect questions one level down on each',
     'tk-sla-views': 'Policy: targets for each priority; views: what is due next',
     'tk-delegation-limit': 'Data source does the filtering, not the app',
     'take-home': 'Small task in your own time, explained in a call',
-    'tk-th-hours': 'Often one and a half to six hours of work',
+    'tk-th-hours': 'Often one and a half to four hours of work',
     'tk-th-rules': 'In writing before you start: tools, AI, data and time',
     'tk-th-readme': 'What it does, how to run, what you chose and left out',
-    'tk-th-walkthrough': 'You explain your work: question, number, how it works, option turned down',
+    'tk-th-walkthrough': 'You defend your work: question, number, how it works, option turned down',
     'tk-th-grading': 'Right number, how you know, choices in plain words',
     'tk-ai-statement': 'Which tools, what they did, what you did, your checks',
     'work-sample': 'Small piece of real work, such as answering a ticket',
@@ -121,7 +132,7 @@ window.CONCEPTS.add('talk', {
   cards: {
     // recruiter
     'recruiter-screen': { how: '1-2', ex: '1', vs: '1-2', not: 'the hiring manager round' },
-    'tk-intro': { name: 'One-minute introduction', what: 'hire#intro.what:1 +hire#intro.what:2', how: 'hire#intro.more:1/2-5', ex: 'hire#intro.more:10', vs: '-', texts: 'hire#intro' },
+    'tk-intro': { name: 'One-minute introduction', what: 'hire#intro.what:1 +hire#intro.what:2', how: 'hire#intro.more:1/3-5', ex: 'hire#intro.more:10', vs: '-', texts: 'hire#intro' },
     'tk-intro-length': { name: 'Length of the introduction', what: 'hire#intro.more:2/2', how: 'hire#intro.more:2/4 hire#intro.checks:2', ex: 'hire#intro.checks:3', vs: '-' },
     'tk-intro-versions': { name: 'One version for each job family', what: 'hire#intro.more:3/1-3', how: 'hire#intro.more:3/4', ex: 'hire#intro.more:11', vs: '-' },
 
@@ -171,7 +182,7 @@ window.CONCEPTS.add('talk', {
     'interview-loop': { how: '1 3', ex: '1', vs: '1-2', not: 'a panel' },
     'bar-raiser': { how: '1-2', ex: '1', vs: '1-2', not: 'the hiring manager' },
     'tk-principle-stories': { name: 'A story for each principle', what: 'oa#amazon.checks:2', how: 'se#stories.more:8/1-2', ex: '-', vs: '-'},
-    'tk-backbone': { name: 'Have Backbone; Disagree and Commit', what: 'sup-lp.trap:1/3', how: 'sup-lp.trap:1/1-2 sup-dep-lp.trap:2/1-2', ex: '-', vs: '-' },
+    'tk-backbone': { name: 'Have Backbone; Disagree and Commit', what: 'sup-lp.trap:1/3', how: 'sup-lp.points:5', ex: '-', vs: 'sup-lp.trap:1/1-2 sup-dep-lp.trap:2/1-2', not: 'arguing until you win, or giving in at once' },
 
     // leader
     'tk-leader-talk': { name: 'Talk with a senior leader', what: 'se#leader.what:1', how: 'se#leader.what:2-4', ex: 'se#leader.checks:4', vs: '-', texts: 'se#leader' },
@@ -206,13 +217,23 @@ window.CONCEPTS.add('talk', {
     'tk-small-asks': { name: 'Narrow requests to the tool', what: 'coding#airound.points:2', how: 'psk-aicode.next:4', ex: '-', vs: '-' },
     'tk-read-run': { name: 'Reading and running every change', what: 'coding#airound.points:3', how: 'coding#airound.breaks:3', ex: 'coding#airound.next:1', vs: '-' },
     'tk-explain-diff': { name: 'Explaining the diff', what: 'coding#airound.points:5', how: 'coding#airound.breaks:1', ex: 'coding#airound.next:4', vs: '-' },
+    'tk-ai-log': { name: 'Saved AI session', what: 'coding#aisession.what:1', how: 'coding#aisession.what:2', ex: 'coding#aisession.more:4/2-4', vs: '-', texts: 'coding#aisession' },
+    'dy-inperson': { name: 'Round in person', what: 'hire#inperson.what:1', how: 'hire#inperson.what:2 hire#inperson.checks:1', ex: '-', vs: 'hire#inperson.more:4/2-3', not: 'a round that is graded another way', texts: 'hire#inperson' },
+    'dy-plan': { name: 'Questions about the day', what: 'hire#inperson.points:2', how: 'hire#inperson.points:3-5', ex: '-', vs: '-' },
+    'dy-idcheck': { name: 'ID check on camera', what: 'hire#idcheck.what:1', how: 'hire#idcheck.what:4 hire#idcheck.points:2', ex: 'hire#idcheck.more:3/3', vs: 'hire#idcheck.points:4', not: 'sending a copy', texts: 'hire#idcheck' },
+    'dy-whiteboard': { name: 'At the whiteboard', what: 'hire#inperson.next:2/1-2', how: 'hire#inperson.next:2/3', ex: '-', vs: 'hire#inperson.breaks:2', not: 'thinking in silence' },
+    'dy-pack': { name: 'Things to bring', what: 'hire#inperson.checks:3/1', how: 'hire#inperson.checks:4', ex: '-', vs: '-' },
+    'dy-trip': { name: 'Travel costs', what: 'hire#inperson.points:4', how: 'hire#inperson.more:1/5', ex: 'hire#inperson.more:1/2-4', vs: '-' },
+    'dy-camera': { name: 'Camera and background', what: 'hire#idcheck.points:3', how: 'hire#idcheck.checks:3/2', ex: '-', vs: '-' },
+    'dy-clear': { name: 'CLEAR check', what: 'hire#idcheck.more:2/2', how: 'hire#idcheck.more:2/3-5', ex: '-', vs: '-' },
+    'dy-real': { name: 'Real request for your ID', what: 'hire#idcheck.more:1/2', how: 'hire#idcheck.more:1/3-4', ex: 'hire#idcheck.breaks:1/3', vs: '-' },
     'tk-shape-first': { name: 'Task shape before code', what: 'coding#aitasks.what:2', how: 'coding#aitasks.what:1', ex: 'coding#aitasks.points:1', vs: '-', texts: 'coding#aitasks' },
 
     // worktools
     'tk-unused-tool': { name: 'A tool you have not used', what: 'network#limit.next:2/1', how: 'network#limit.next:2/2', ex: '-', vs: '-', texts: 'psk-tools' },
     'tk-sla-views': { name: 'SLA policy and views', what: 'psk-tools.points:3', how: 'psk-tools.next:2', ex: 'psk-tools.next:3', vs: '-' },
 
-    'tk-tool-resume': { name: 'Tools on a resume', what: 'psk-tools.trap:1', how: 'support#y-resume.deep:2', ex: 'support#y-aws.breaks:2', vs: '-' },
+    'tk-tool-resume': { name: 'Tools on a resume', what: 'support#y-resume.checks:2/1', how: 'support#y-resume.deep:2 support#y-resume.checks:3/2', ex: 'support#y-resume.breaks:1', vs: '-' },
     'tk-delegation-limit': { name: 'Power Apps delegation', what: 'psk-power.short:1', how: 'psk-power.points:1-3', ex: 'psk-power.points:4', vs: 'psk-power.trap:3', not: 'handing over an approval', texts: 'psk-power' },
 
     // takehome
@@ -220,7 +241,7 @@ window.CONCEPTS.add('talk', {
     'tk-th-hours': { name: 'Hours of a take-home', what: 'se#takehome.what:2', how: 'se#takehome.checks:2', ex: 'se#takehome.more:2/3', vs: '-' },
     'tk-th-rules': { name: 'Take-home rules', what: 'oa#worktask.checks:1', how: 'oa#worktask.more:2/2-4', ex: '-', vs: '-', texts: 'oa#worktask' },
     'tk-th-readme': { name: 'README of a take-home', what: 'se#takehome.checks:3', how: 'se#takehome.checks:4', ex: 'bi#takehome.deep:15', vs: '-' },
-    'tk-th-walkthrough': { name: 'Take-home review call', what: 'oa#worktask.what:3', how: 'se#takehome.points:1-4', ex: 'oa#worktask.more:3/2', vs: '-' },
+    'tk-th-walkthrough': { name: 'Take-home review call', what: 'se#takehome.what:3', how: 'se#takehome.points:1-4', ex: 'oa#worktask.more:3/2', vs: '-' },
     'tk-th-grading': { name: 'Take-home grading', what: 'bi#takehome.what:2', how: 'bi#takehome.deep:4', ex: 'bi#takehome.deep:8', vs: '-', texts: 'bi#takehome' },
     'tk-ai-statement': { name: 'Note on AI use', what: 'oa#worktask.points:1-2', how: 'oa#worktask.points:3-5', ex: '-', vs: '-' },
     'work-sample': { how: '1-2', ex: '1-2', vs: '1-2', not: 'a quiz' },
@@ -275,13 +296,16 @@ window.CONCEPTS.add('talk', {
   rows: {
     facts: {
       times: [
+        ['60', 'dy-pack', 'Arrive early, as Amazon asks', '15 minutes', 'hire#inperson.table:1'],
+        ['60', 'dy-trip', 'Receipts for the trip, at Microsoft', 'within 30 days of the interview', 'hire#inperson.table:5'],
+        ['60', 'dy-clear', 'CLEAR in Greenhouse, from the email', '14 days', 'hire#idcheck.more:2'],
         ['15', 'tk-intro-length', 'Introduction to a recruiter', '60 to 90 seconds', 'hire#intro.more:2/2'],
         ['15', 'recruiter-screen', 'A recruiter call takes', '15 to 30 minutes', 'hire#intro.more:6/5'],
         ['15', 'star-method', 'A STAR answer, by Amazon', '2 to 3 minutes', 'star-method.more:1'],
         ['15', 'tk-thank-you', 'Thank-you note', '3 to 5 sentences', 'hire#follow.points:5'],
         ['60', 'tk-walkthrough', 'With a future manager', '30 to 60 minutes', 'se#manager.what:1'],
         ['60', 'tk-presentation', 'Project presentation', '20 to 45 minutes', 'se#present.what:1'],
-        ['60', 'take-home', 'Published take-homes', '90 minutes to six hours', 'take-home.more:1'],
+        ['60', 'take-home', 'Published take-homes', '90 minutes to four hours', 'take-home.more:1'],
         ['60', 'tk-follow-timing', 'Follow-up with no date', '5 business days, one short follow-up', 'hire#follow.table:2'],
         ['60', 'interview-loop', 'Amazon\'s loop', 'four to six interviews of 45 to 60 minutes', 'interview-loop.short:1']
       ],
@@ -294,6 +318,7 @@ window.CONCEPTS.add('talk', {
     },
     commands: [],
     pairs: [
+      ['15', 'dy-idcheck', 'Showing your ID and sending a copy', 'hire#idcheck.points:4'],
       ['15', 'star-method', 'STAR and STAR(R)', 'star-r.vs:1-2'],
       ['15', 'take-home', 'Take-home and live coding', 'take-home.vs:1-2'],
       ['15', 'online-assessment', 'Online assessment and take-home', 'online-assessment.vs:1-2'],

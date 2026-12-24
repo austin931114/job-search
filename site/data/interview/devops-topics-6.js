@@ -160,7 +160,7 @@
         "**You use a force delete too early.** It works only on a stack that is already in `DELETE_FAILED`, and what couldn't be deleted stays in the account. [[x6-delstack]]"
       ],
       cmds: [
-        { c: "aws cloudformation describe-stack-events --stack-name shop", m: "Read the first event with `FAILED`. It has the name and the reason. [[a-status2]]" },
+        { c: "aws cloudformation describe-stack-events --stack-name shop", m: "The newest event comes first, so go down to the earliest one with `FAILED`. It has the name and the reason. [[a-status2]]" },
         { c: "aws cloudformation describe-stack-resources --physical-resource-id NAME", m: "Which stack owns the resource with this name? No answer means that no stack in this Region does." }
       ],
       q: "A customer's stack fails with \"already exists\", but they say that they never created that resource. What now?",

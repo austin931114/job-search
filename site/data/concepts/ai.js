@@ -209,7 +209,7 @@ window.CONCEPTS.add('ai', {
   titles: { 'aieng#r-debug': 'Finding the failed half of a wrong answer' },
   short: 'oec',
   forms: { EEOC: ['Equal Employment Opportunity Commission', 'gdb-hrdata.table:9'], SSE: ['server-sent events', 'aieng#d-chat.more:1'], PR: ['precision-recall', 'pr-auc.short:1'], ML: ['machine learning', 'aieng#ps-nollm.more:2'] },
-  drop: 'eval-set.vs:1 rubric.vs:1 aieng#a-context.more:3/2 design#guardrails.more:1',
+  drop: 'model-routing.test:1-2 step-limit.test:1 eval-set.vs:1 rubric.vs:1 aieng#a-context.more:3/2 design#guardrails.more:1',
   rows: {
     facts: {
       formulas: [

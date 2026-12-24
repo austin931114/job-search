@@ -43,7 +43,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "kubelet"
     ],
     "short": "The program on every node that starts the containers, runs the probes, and reports back.",
-    "more": "If it stops, the node becomes NotReady, and after about 5 minutes its Pods are replaced elsewhere.",
+    "more": "If it stops, the node becomes NotReady, and after about 5 minutes the Pods of a Deployment are replaced elsewhere.",
     "ex": "journalctl -u kubelet on the node shows its log.",
     "vs": "The scheduler chooses the node. The kubelet does the work there.",
     "test": "Node NotReady: is the kubelet running, and does the node have disk and memory left?",
@@ -531,7 +531,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "autoscaler"
     ],
     "short": "Changes the number of Pods by a measured value, such as CPU.",
-    "more": "Wanted number = Pods now x value now / target. It needs CPU requests, and metrics-server for the numbers.",
+    "more": "Wanted number = Pods now x value now / target. For a CPU target it needs CPU requests, and metrics-server for the numbers.",
     "ex": "4 Pods at 90% with a target of 60%: 4 x 90 / 60 = 6.",
     "vs": "The HPA adds copies. The VPA makes each one larger.",
     "test": "It shows <unknown>: does every container have a CPU request?",

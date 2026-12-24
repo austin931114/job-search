@@ -46,7 +46,7 @@ window.CONCEPTS.add('hire', {
     'salary-history-ban': 'Stops employers from asking your past pay or using it',
     'on-target-earnings': 'Base plus the variable part at full target',
     'hr-level': 'Level drives pay more than the title word',
-    'hr-bls': 'BLS, May 2025: base pay and commissions, no stock or year-end bonuses',
+    'hr-bls': 'May 2025: base pay and commissions, no stock or year-end bonuses',
     'sales-quota': 'Amount to sell in a quarter or a year',
     'hr-negotiate': 'Asking once, for one number, with a reason',
     'hr-compare': 'Base, expected bonus, sign-on, retirement match, HSA; subtract differing costs',
@@ -135,7 +135,7 @@ window.CONCEPTS.add('hire', {
     'e-verify': { how: '1-2', vs: '1-2', not: 'Form I-9' },
     'exploding-offer': { ex: '1', vs: '-' },
     'hr-clauses': { name: 'Clauses in offer papers', what: 'hire#sign.what:1', how: 'hire#sign.points:4 hire#sign.points:5', ex: '-', vs: '-', texts: 'hire#sign' },
-    'hr-noncompete': { name: 'Non-compete in Virginia', what: 'hire#sign.more:2/2', how: 'hire#sign.what:2', ex: 'hire#sign.what:3', vs: '-' },
+    'hr-noncompete': { name: 'Non-compete in Virginia', what: 'hire#sign.what:2', how: 'hire#sign.what:3', ex: 'hire#sign.more:2/2', vs: '-' },
 
     'hr-lang-check': { name: 'Mandarin language check', what: 'hire#langcheck.what:1', how: 'hire#langcheck.what:2 hire#langcheck.what:3', ex: '-', vs: '-', texts: 'hire#langcheck' },
     'hr-levels': { name: 'Language proficiency levels', what: 'hire#langcheck.more:4/2', how: 'hire#langcheck.more:1/2-3', ex: 'hire#langcheck.more:4/3', vs: '-' },

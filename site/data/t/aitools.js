@@ -105,9 +105,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
   ],
   "short": "Taking secrets and personal data out of a text before someone else sees it, by putting a placeholder in their place.",
   "more": "Look for tokens, passwords, cookies, email addresses, names, card numbers and IP addresses. Use the same placeholder for the same person, so that the log still makes sense.",
-  "ex": "`sed -E 's/(authorization\"?: ?\"?(bearer|basic) )[^\" ]+/\\1[removed]/I' app.log`",
+  "ex": "`sed -E 's/(authorization\"?: ?\"?(bearer|basic|token) )[^\" ]+/\\1[removed]/gI' app.log`",
   "vs": "Encryption hides data from people without the key. Redaction removes it.",
-  "test": "No pattern finds everything. Search the result for `token=`, `cookie`, `password` and `@` before you pass it on.",
+  "test": "No pattern finds everything. Search the result for `token`, `secret`, `key`, `authorization`, `cookie`, `passw` and `@` before you pass it on.",
   "see": [
    "har",
    "bearer-token"

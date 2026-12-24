@@ -15,7 +15,7 @@
   G.sources = Object.assign(G.sources || {}, {
     bank2: { g: OURS, t: "Our second count: questions from AI engineer interview reports of 2025 and 2026 (read 2026-12-23)", u: "https://github.com/austin931114/job-search/blob/main/research/57-more-questions-ai-engineer-2026-12-23.md" },
     n_infosys: { g: CAND, t: "Infosys AI engineer interview on documents, tables, chunking and vector databases (August 2026)", u: PH + "infosys-ai-engineer-interview-with-azure-migration-vector-databases-and-rag-33663" },
-    n_redflags: { g: CAND, t: "An interviewer on the questions that AI engineer candidates can't answer (May 2026)", u: "https://alpeshnakrani.com/blog/ai-engineer-interview-questions/" },
+    n_redflags: { g: CAND, t: "An interviewer on the warning signs in AI engineer candidates (April 27, 2026)", u: "https://alpeshnakrani.com/blog/ai-engineer-red-flags/" },
     n_alibaba: { g: CAND, t: "Alibaba (Taobao and Tmall) AI agent interviews, a page with many reports, in Chinese (2026)", u: "https://www.nowcoder.com/enterprise/23798/interview" },
     n_jd: { g: CAND, t: "JD AI agent interviews, a page with many reports, in Chinese (2026)", u: "https://www.nowcoder.com/enterprise/151/interview?page=1" },
     n_tsystems: { g: CAND, t: "T-Systems AI engineer interview on RAG and system design (July 2026)", u: PH + "t-systems-ai-engineer-interview-on-rag-and-system-design-4944" },
@@ -64,7 +64,7 @@
     {
       id: "ps-project", group: "product", imp: "more",
       title: "Your AI project, and the questions that follow it",
-      why: "The most common question of our second count: 230 of 521 reports ask about a past project, more than anything else [[bank2]]. Infosys went from the documents to the tables, the chunks and how the search was measured [[n_infosys]]. An interviewer writes that most candidates get vague by the second question [[n_redflags]].",
+      why: "The most common question of our second count: 230 of 521 reports ask about a past project, more than anything else [[bank2]]. Infosys went from the documents to the tables, the chunks and how the search was measured [[n_infosys]]. An interviewer writes that a candidate who only collected keywords gets vague by the second question [[n_redflags]].",
       what: "Tell one project in about a minute: the problem, what you built, one hard choice, a number with its \"before\", and what you would change. Then the real test starts: five to ten short questions, each one level deeper.",
       terms: ["rag", "rag-chunking", "recall-at-k", "eval-set", "fine-tuning"],
       see: "se#t-manager",
