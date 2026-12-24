@@ -4,7 +4,7 @@ Checked 2026-12-16. Web search was not available (the shared search budget was u
 
 ## Claim checked
 
-MR !20038, which added `content/handbook/company/operating-principles.md`, was merged on 2026-06-10 (created 2026-06-09, merged by Devin Rogozinski; API state "merged", merged_at 2026-06-10T15:11:27Z). So the operating principles page went into the public handbook in June 2026, not November 2026.
+MR !20038, which added `content/handbook/company/operating-principles.md`, was merged on 2026-06-10 (created 2026-06-09; API state "merged", merged_at 2026-06-10T15:11:27Z). So the operating principles page went into the public handbook in June 2026, not November 2026.
 
 ## Verdict: supported (not refuted)
 
@@ -14,7 +14,7 @@ GitLab API, https://gitlab.com/api/v4/projects/gitlab-com%2Fcontent-sites%2Fhand
 
 - title "Add new operating principles page", state "merged", draft false
 - created_at 2026-06-09T22:13:09.758Z, merged_at 2026-06-10T15:11:27.670Z, target_branch main
-- author Matt Pensworth; merged_by and merge_user Devin Rogozinski (drogozinski)
+- author, merged_by and merge_user: GitLab staff (names left out)
 - The description has the quoted sentence word for word: "As we focus on Act 2 Update, a new Operating Principles page needs to be created under the `/company/` directory."
 
 MR diffs (same API, /diffs): one new file, `content/handbook/company/operating-principles.md`. Its front matter has `status: active`, `public: true`, `canonical_path: "/handbook/company/operating-principles/"` and no draft flag. The body already had the three principles (Speed with Quality, Ownership Mindset, Customer Outcomes), the Culture of Excellence section and the "Acknowledging CREDIT" section.

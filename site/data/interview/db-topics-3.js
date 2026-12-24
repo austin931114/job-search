@@ -232,7 +232,7 @@
     // ------------------------------------------------------------ other engines
     { id: "names", group: "engines", imp: "less", title: "The same thing in four relational databases",
       why: "Less important: 6 of the 116 candidate reports behind this guide are from Microsoft and 6 from Oracle, and two AWS candidates name SQL Server's `tempdb`. [[r22]] If the posting names an engine, treat that engine's part as More important.",
-      what: "PostgreSQL, MySQL, SQL Server and Oracle have the same parts under other names. The questions you ask stay the same.",
+      what: "PostgreSQL, MySQL, SQL Server and Oracle have mostly the same parts under other names. The questions you ask stay the same.",
       short: "The questions stay the same in every relational database: is it working or waiting, which statement, and what changed? What changes is where I look. In SQL Server, I'd start with the running requests and their wait types, and follow the blocking session to the first one. Where I still have to learn, I say so, check the documentation before I change anything, and ask a colleague to review my first cases.",
       points: ["The questions stay the same: is it working or waiting, which statement, and what changed?", "In SQL Server, start with the running requests and their wait types, and follow the blocking session to the first one.", "Name the parts you know in the other engine, such as Oracle's redo log, undo, Data Guard and the AWR report.", "Say openly what you'd still have to learn, and don't pretend to know more.", "Check the documentation before you change anything, and ask a colleague to review your first cases."],
       table: { head: ["Question", "PostgreSQL", "MySQL", "SQL Server, Oracle"],

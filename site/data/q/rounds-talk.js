@@ -39,7 +39,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Find what blocks them, show a working example, and agree on a new date"
     ],
     "a": [3],
-    "e": "In this job, the partner's engineers do the building. Shopify's posting says that its partner architect advises during the build, without necessarily doing it, and works along a timeline to adoption. So you clear the way: find the block, show how it works, and fix the next date.",
+    "e": "In this job, the partner's engineers do the building. Shopify's posting says that its partner architect advises during the build, without necessarily doing it, and works along a timeline to adoption. So you clear the way: find the block, show how it works, and agree on the next date.",
     "w": [
       "It helps once, but the code is then yours, and they still can't build the next part.",
       "More people don't help while nobody knows what blocks the ones who are there.",
@@ -159,7 +159,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "\"What are the next steps, and when can I expect an answer from the company?\""
     ],
     "a": [0],
-    "e": "This person has seen many engineers at work in front of customers, so the answer tells you what a good one does here. PreSales Collective, a community for sales engineers, suggests asking a sales leader this, and then fitting your own answers to what you hear.",
+    "e": "This person has seen many engineers at work in front of customers, so the answer tells you what a good one does here. PreSales Collective, a community for sales engineers, suggests a question like this for a sales leader, and then answers that fit what you hear.",
     "w": [
       "",
       "It is private, and the answer doesn't tell you how to work well with them.",
@@ -177,7 +177,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "imp": { "solutions": "more", "analyst": "more", "support": "less", "bi-ae": "less" },
     "q": "A salesperson in your interview wants to know one thing: would you help them in front of a customer? Which story do you tell?",
     "o": [
-      "\"They promised what we didn't have. I corrected it in the meeting, and I was right.\"",
+      "\"They promised what we didn't have. I corrected it in the meeting, politely and at once.\"",
       "\"I built a small tool that saves our team a day a week, and twelve people use it.\"",
       "\"They needed a demo by Friday, I needed real data. We cut it down, and had both.\"",
       "\"In one month, I answered 60 questions from customers without asking sales once.\""
@@ -185,7 +185,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [2],
     "e": "You and a colleague had different goals, and both got what they needed. PreSales Collective writes that managers look for people who can stand their ground and still be an equal partner to sales. It advises you to bring clear, short examples of such work.",
     "w": [
-      "You may have been right, but they hear somebody who will correct them in front of a customer.",
+      "It was honest, but this person hears somebody who will correct them in front of a customer.",
       "It is a good result, but there is no customer and no salesperson in it.",
       "",
       "It shows hard work, and also that you leave the salesperson out."
@@ -275,7 +275,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "o": [
       "\"A bug that showed only at the end of a month. It took me three days to find, and one line to fix.\"",
       "\"Fourteen people had a say in it. I wrote all of them a short note each Friday, so nobody was surprised.\"",
-      "\"Launch in May without returns, or in July with them. I chose May, and two clerks typed the returns.\"",
+      "\"Launch in May without returns, or in July with them. I chose May, and two clerks typed them by hand.\"",
       "\"The deadline. We had only nine weeks, worked two weekends, and still went live on the day we promised.\""
     ],
     "a": [2],
@@ -297,7 +297,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "imp": { "support": "more", "devops": "more", "solutions": "more", "bi-ae": "more", "data-ai": "more", "analyst": "more" },
     "q": "You have five minutes to present a project. In it, you lost a week to a wrong guess about the data. Nobody has asked about mistakes. What do you do?",
     "o": [
-      "Tell it: what you guessed, what it cost, and what you check first today",
+      "Tell it: what you guessed, what it cost, and what you check first now",
       "Leave it out, and keep the story ready in case somebody asks about mistakes",
       "Say that the project took a week longer than planned, and go on from there",
       "Say that the data team had told you something wrong, and how you repaired it"
@@ -324,7 +324,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "\"Twelve people open it every morning, and all of them told me that it's much faster now.\"",
       "\"It's my own estimate, but a careful one. The real number may even be a little higher.\"",
       "\"I moved it to a server with twice the memory, and wrote the two slowest queries again.\"",
-      "\"Five hours before, two after: four weeks each, from the log. Month end isn't in it.\""
+      "\"From the log: five hours before, two after, four weeks each. Month end isn't in it.\""
     ],
     "a": [3],
     "e": "It names the source, the two periods and what the number leaves out, and five hours to two is 60 percent less. A Microsoft engineer who interviews for support jobs advised in 2022 to know every item on your resume in depth, and a number invites this question.",
@@ -489,13 +489,13 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "imp": { "devops": "more", "solutions": "more", "data-ai": "more", "analyst": "less", "pm": "less" },
     "q": "An AI agent suggests refunds, and a person approves each one. The person agreed in 297 of 300 cases. The other three were all above $400. The manager asks: \"Why do we still click?\" What do you suggest?",
     "o": [
-      "Small refunds go out alone, with a daily limit and spot checks. Large ones keep the click.",
+      "Small refunds need no click, but a daily limit and spot checks. Large ones keep the click.",
       "Nothing changes for now. One wrong refund costs more than the few seconds of a click does.",
-      "All refunds go out alone. The agent was right in 99 percent of the cases, and that's enough.",
+      "No refund needs a click. The agent was right in 99 percent of the cases, and that's enough.",
       "The agent says how sure it is of each refund, and a person looks only at those in doubt."
     ],
     "a": [0],
-    "e": "The numbers show where the risk is: in the large refunds. OWASP, a security group, says that a person should approve actions with a high impact, and that a limit on how many can happen in a given time reduces the damage.",
+    "e": "The numbers show where the risk is: all three misses were large refunds. OWASP, a security group, says that a person should approve actions with a high impact, and that a limit on how many can happen in a given time reduces the damage.",
     "w": [
       "",
       "After 300 cases you know more than on the first day, and small refunds no longer need the wait.",
@@ -519,7 +519,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "An alert to your team when the oldest order has waited too long"
     ],
     "a": [3],
-    "e": "The answer covers the shopper, the place where the work waits, and the restart. What is missing: who finds out, and how fast. For systems that work through a queue, Prometheus calls the time that data takes to get through the key number to alert on.",
+    "e": "The answer covers the shopper, the place where the work waits, and the restart. What is missing: who finds out, and how fast. For work in the background, Prometheus names one key number for an alert: how long the data takes to get through.",
     "w": [
       "It guards against another failure, while nobody has noticed this one yet.",
       "Nothing here says that the queue is too small, so this is a question for later.",
@@ -535,7 +535,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "topics": ["design"],
     "roles": ["devops", "solutions", "data-ai", "analyst", "pm"],
     "imp": { "devops": "more", "solutions": "more", "data-ai": "more", "analyst": "less", "pm": "less" },
-    "q": "A customer's access key ends on Friday at 8 p.m. The new one comes on Wednesday at 9 a.m. Until then, their orders lie untouched in an Amazon SQS queue with default settings. Which setting do you check?",
+    "q": "A customer's access key expires on Friday at 8 p.m. The new one comes on Wednesday at 9 a.m. Until then, their orders lie untouched in an Amazon SQS queue with default settings. Which setting do you check?",
     "o": [
       "How long a message stays hidden while a worker has it",
       "How long the queue keeps a message before it is deleted",
@@ -619,7 +619,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "w": [
       "Two records split the proof, and each one looks like the wish of a single customer.",
       "The message reaches one person once, and the request from March still shows only one customer.",
-      "The second customer is just the proof that is missing so far, so write it down now.",
+      "A second customer is the proof that the request from March lacks, so write it down now.",
       ""
     ],
     "s": "https://posthog.com/handbook/customer-success/feature-requests",
@@ -635,7 +635,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "o": [
       "What they pay, when they renew, and what they need, in their own words",
       "That they may leave, because in the end this is true of every customer",
-      "That it is urgent, with the team's lead in copy, but without a reason",
+      "That it is urgent, with the team's lead in copy, so that it moves faster",
       "Nothing yet, because the team should hear about unhappy customers first"
     ],
     "a": [0],
@@ -643,7 +643,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "w": [
       "",
       "It turns something that is possible with anyone into a warning about this customer.",
-      "Without a reason, the team can't compare it with the other requests.",
+      "Nothing here is urgent, and the team still doesn't know what the request is worth.",
       "A happy customer's need counts, too, and others may share it."
     ],
     "s": "https://posthog.com/handbook/customer-success/feature-requests",
@@ -657,13 +657,13 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "imp": { "solutions": "more", "support": "less" },
     "q": "From Monday on, a customer wants an AI assistant to answer its shoppers, with nobody checking. You expect wrong answers about returns. What do you suggest?",
     "o": [
-      "Start on Monday for all topics, and correct it as soon as shoppers complain",
-      "Wait with the launch until the model makes no more mistakes in your tests",
-      "Test 200 real questions, start with drafts, and free the topics that pass",
-      "Promise 95 percent right answers, and put a note about errors on the page"
+      "Start on Monday for all topics, and correct the assistant as soon as a shopper complains",
+      "Wait with the launch until the assistant makes no mistakes at all in your own tests",
+      "Start on Monday, but a person approves each answer until its topic has passed a test",
+      "Promise 95 percent right answers, and put a note about possible errors on the page"
     ],
     "a": [2],
-    "e": "The goal stays the same, and the way there is safer. A person approves the drafts at first, and a topic goes live alone once the test shows that it works. One interview course puts it like this: walk them through the trade-off, and agree on a plan in phases.",
+    "e": "The date and the goal stay, and the way there is safer. A topic runs alone once a test with real questions shows that it works. One interview course puts it like this: walk them through the trade-off, and agree on a plan in phases.",
     "w": [
       "Shoppers would find the mistakes for you, and the customer would pay for them.",
       "A model without any mistakes won't come, so this is a no that looks like a plan.",

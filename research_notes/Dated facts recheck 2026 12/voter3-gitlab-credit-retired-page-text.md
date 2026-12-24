@@ -10,7 +10,7 @@ Source given: MR !20038. Quote given: "We aren't retiring CREDIT because those v
 
 ## Verdict: supported (not refuted)
 
-- MR !20038, "Add new operating principles page", by mattpensworth, state merged, merged 2026-06-10 15:11 UTC (squash commit 7c0a88b0). Its diff creates one new file, `content/handbook/company/operating-principles.md`, with a section headed "Acknowledging CREDIT".
+- MR !20038, "Add new operating principles page", state merged, merged 2026-06-10 15:11 UTC (squash commit 7c0a88b0). Its diff creates one new file, `content/handbook/company/operating-principles.md`, with a section headed "Acknowledging CREDIT".
 - That section lists CREDIT as "Collaboration, Results, Efficiency, Diversity & Inclusion, Iteration, Transparency" and says it "was the right framework for the era that put GitLab on the map". The list in the claim matches word for word.
 - The quote is in the diff word for word. The next sentences: "We are choosing to focus on something different for an era that demands a different operating posture. The values CREDIT represented remain part of who we are. They live in the principles above and still show up in various ways at GitLab." So "live on inside the principles" is a fair paraphrase.
 - Still current: the live page https://handbook.gitlab.com/handbook/company/operating-principles/ (HTTP 200, 2026-12-16 17:45 GMT) and the source on `main` (now `content/handbook/company/operating-principles/_index.md`) carry the same section. A script comparison found the section text identical to the MR !20038 version. Only three commits ever touched the file: 7c0a88b0 (2026-06-10), a7a90140 (2026-10-21, emoji), 767fadd1 (2026-11-02, Ownership Mindset guidance).

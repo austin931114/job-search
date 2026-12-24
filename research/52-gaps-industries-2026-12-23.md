@@ -1,6 +1,6 @@
 # 52. Industry topics the employer cards found missing (2026-12-23)
 
-The employer interview cards of 2026-12-23 (`career-data/interview-prep/`, one per application, with three indexes) each end with a list "Missing from the site". This note records the industry topics from those lists that were added to the practice site: 35 study sections, 76 quiz questions and 203 term cards. It says where they went, which card items they cover, what was left out, and what other texts should change.
+The employer interview cards of 2026-12-23 (`career-data/interview-prep/`, one per application, with three indexes) each end with a list "Missing from the site". This note records the industry topics from those lists that were added to the practice site: 36 study sections, 82 quiz questions and 211 term cards. It says where they went, which card items they cover, what was left out, and what other texts should change.
 
 ## Files
 
@@ -105,12 +105,21 @@ On the shared study sheets the new subjects are Less important, each with a note
 
 ### XSLT and XPath for product feeds
 
-Added in the evening of 2026-12-23. Posting 081 (Productsup, Delivery Consultant) is the only saved posting that names XSLT. It asks for familiarity with it, or for the aptitude to learn it quickly, so the section `gi-ec-xslt` is tagged More important for the solutions role.
+Added in the evening of 2026-12-23. Posting 081 (Productsup, Delivery Consultant) is the only saved posting that names XSLT. It asks for familiarity with it, or for the aptitude to learn it quickly, so the section `gi-ec-xslt` is tagged More important for the solutions role. It has 6 quiz questions and 8 term cards.
 
-- The language facts come from the W3C texts of XSLT 1.0, 2.0 and 3.0 and XPath 1.0. Saxon, libxslt, lxml, PHP and Microsoft pages say which engine runs which version. Feed facts come from Google Merchant Center help, and platform facts from Productsup help. The section lists each page.
-- Every XSLT 1.0 stylesheet and XPath in the section, the exercise and the quiz was run with `xsltproc` and `xmllint` on macOS. All 93 checks agreed with the text.
-- Not run: the 2.0 and 3.0 code, because no such engine was installed. The text says so.
-- Not confirmed: that Chrome 158 did remove XSLT on the planned date. Productsup's settings were read in its help and not tried.
+Checked by a second reader on 2026-12-23:
+
+- Every fact was read again in its source: the W3C texts of XSLT 1.0, 2.0 and 3.0, XPath 1.0 and the 2.0 functions, Saxon 13's help, and the pages of libxslt, lxml, PHP, Microsoft, MDN, Chrome, Google and Productsup.
+- Every 1.0 stylesheet, path, command and quiz option was run with `xsltproc` and `xmllint` on macOS 27.2, and each output was compared with the text.
+- Chrome's plan named version 158, on 2026-11-17, for the end of XSLT. In a test on 2026-12-23, Chrome 159 had no `XSLTProcessor` and ignored a linked stylesheet.
+- A stylesheet marked 1.0 keeps the 1.0 rules on a 3.0 engine, so `value-of` still writes only the first node. Saxon's help says the result is the same in most cases, but not all.
+- For clothing, Google also requires size, gender and age group in the US. The worked feed leaves them out, and the text now says so.
+
+Not confirmed:
+
+- The 2.0 and 3.0 code was not run, because no such engine was installed. The text says so.
+- Productsup's help does not say which engine it runs. Its settings were read there and not tried.
+- No report of an interview for this job was found, so what the interview asks is a guess.
 
 ### Indirect tax, VAT and e-invoicing
 
@@ -177,7 +186,7 @@ Added in the evening of 2026-12-23. Posting 081 (Productsup, Delivery Consultant
 | Retail | ECRS | Supplier EDI for item data; UPC, PLU, packs, units and price batches | CATAPULT's own price batch screens are not public; the steps follow Oracle's documented states |
 | Retail | BaubleBar | Sell-through, NetSuite and Klaviyo next to Shopify orders | Fivetran is now on the site under `gdb-ipaas` |
 | Ecommerce | Shopify | Admin API, apps, checkout, Functions, webhooks, Markets; agentic commerce | How partners are paid is covered; how partners and apps get listed is not |
-| Ecommerce | Productsup | Merchant Center rules, marketplace listings; PIM, ERP and EDI; AI channels | **XSLT and XPath are still missing, and no session's notes list them.** They are the core task in the posting |
+| Ecommerce | Productsup | Merchant Center rules, marketplace listings; PIM, ERP and EDI; AI channels | XSLT and XPath, the core task in the posting, were added in the evening of 2026-12-23 as `gi-ec-xslt` |
 | Tax | Sovos | UBL, CII, Factur-X, Peppol, clearance, e-reporting, France 2026, ViDA | Building an MCP server is now on the site under `ginf-mcp` |
 | Tax | Shopify | Merchant of record, duties, DDP and DAP, Managed Markets; nexus, filing, fiscalization | |
 | Crypto | Coinbase Custody | Qualified custodians, hot and cold wallets, approvals, staking; Vault and Prime Custody; migrations, disablements, delistings | SOC 1 has two short parts and the site's own card `soc-1-report` |

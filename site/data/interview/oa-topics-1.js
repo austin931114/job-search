@@ -21,7 +21,7 @@
       imp: "more",
       title: "Your next four tests",
       terms: ["online-assessment", "hidden-test-case", "cognitive-aptitude-test", "one-way-video-interview"],
-      what: "Four of your applications have a test step that you can prepare for now. Lumen's comes first: for some roles a Vervoe skills assessment, which Lumen asks you to finish as soon as possible and at the latest within 3 days of applying, so about 2026-12-25 for an application of 2026-12-22. Lumen sends the instructions in a separate message after you apply, so check your email, the spam folder included [[lumen_faq]].",
+      what: "Four of your applications have a test step that you can prepare for now. Lumen's comes first: for some roles a Vervoe skills assessment, which Lumen asks you to finish as soon as possible and at the latest within 3 days of applying, so about 2026-12-25 for an application of 2026-12-22. Lumen sends the instructions in a separate message after you apply [[lumen_faq]], so check your email, the spam folder included.",
       table: {
         head: ["Employer and test", "What it is", "How it is scored", "Practice first"],
         rows: [

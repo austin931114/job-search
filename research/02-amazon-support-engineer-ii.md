@@ -113,7 +113,7 @@ All are under `https://repost.aws/knowledge-center/` followed by the slug.
 ## The job
 
 - **Level:** L5. Amazon's page data for job 10624392 has `"level":"5"`. Checked directly on 2026-12-15.
-- **Team:** "AWS Products and Vertical Support (PVS)", inside AWS Applied AI Solutions under Senior Vice President Colleen Aubrey.
+- **Team:** "AWS Products and Vertical Support (PVS)", inside AWS Applied AI Solutions, which a Senior Vice President leads.
 - **Hiring volume:** 24 open postings at L5 and 23 "Support Engineer III" postings at L6 ($121,000 to $163,700, 5+ years), all for Dallas, Herndon, and Seattle.
 - **Down-level risk:** a Blind candidate (2022) was offered a lower level (L4) after the loop.
 - **Schedule:** the posting states none. The same team's Mexico City postings say mostly Monday to Friday with rotating weekend work. A US sibling team posts "a five day schedule on a rotation that may include a Saturday or Sunday".

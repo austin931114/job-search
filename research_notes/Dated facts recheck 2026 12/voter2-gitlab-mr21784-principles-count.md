@@ -14,7 +14,7 @@ Verdict: supported (not refuted).
 
 MR metadata (API: https://gitlab.com/api/v4/projects/gitlab-com%2Fcontent-sites%2Fhandbook/merge_requests/21784):
 
-- Title "Delete Values page and all it's dependent references", state merged, created 2026-10-29T16:28Z, merged 2026-10-30T18:17Z by drogozinski, squash commit 2666725a, 501 changed files. Description last touched 2026-11-18 (checklist boxes ticked).
+- Title "Delete Values page and all it's dependent references", state merged, created 2026-10-29T16:28Z, merged 2026-10-30T18:17Z, squash commit 2666725a, 501 changed files. Description last touched 2026-11-18 (checklist boxes ticked).
 
 Description:
 

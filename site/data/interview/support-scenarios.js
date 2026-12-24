@@ -138,7 +138,7 @@
           tells: "\"The sync has run again, and the three prices that we checked are right. Please look at a few more, and then show the sale page again. In a few minutes you'll get a short note with what happened and what not to rename. I'll look at it again at six.\"" }
       ],
       fix: "listen to a recording of yourself. Count the questions you asked before you explained anything. Then look for a promise you couldn't keep.",
-      s: "c_nx25 i_sager j_live" },
+      s: "c_nx25 i_elastic j_live" },
 
     // ------------------------------------------------------------ can't connect
     { id: "s-agent", group: "reach", imp: "more", title: "A new server doesn't show up (Datadog)",

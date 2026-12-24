@@ -8,7 +8,7 @@ Verdict: supported. Not refuted.
 
 ## What the primary sources show
 
-- MR !21784, "Delete Values page and all it's dependent references": state merged; created 2026-10-29; merged 2026-10-30 18:17 UTC by Devin Rogozinski; author Matt Pensworth. Merge commit 8e50964b, squash commit 2666725a.
+- MR !21784, "Delete Values page and all it's dependent references": state merged; created 2026-10-29; merged 2026-10-30 18:17 UTC. Merge commit 8e50964b, squash commit 2666725a.
   https://gitlab.com/gitlab-com/content-sites/handbook/-/merge_requests/21784
 - The MR description has the quoted sentence word for word: "Deprecating the Values page in the Handbook as we shift all focus to new Operating Principles and building a culture of excellence at GitLab."
 - The MR diff deletes content/handbook/values/_index.md and adds this redirect in layouts/index.redirects: "/handbook/values/ /handbook/company/operating-principles/ 301".

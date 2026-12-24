@@ -4676,7 +4676,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tier": "more",
         "ul": [
           "**A rule for each node:** a template says what to write when its pattern matches, and `apply-templates` sends the children to their own rules.",
-          "**XPath picks the nodes:** `/catalog/product` is a path, `@sku` is an attribute, `[price > 100]` is a filter, and a path starts from the current node.",
+          "**XPath picks the nodes:** `/catalog/product` is a path, `@sku` is an attribute, `[price > 100]` is a filter, and a path without a `/` in front starts from the current node.",
           "**Namespaces:** Google's fields are in the `g:` namespace, and a path without that prefix finds nothing and gives no error.",
           "**Versions:** libxslt runs 1.0 and Saxon runs 3.0, so ask which engine runs the stylesheet before you use grouping, `replace()` or dates.",
           "**Check before it goes live:** count products in and out, compare one record by hand, test an empty value and an `&`, and compare with the old output."
@@ -4693,8 +4693,8 @@ window.GUIDE = (window.GUIDE || []).concat([
         "h": "Follow-up questions",
         "tier": "more",
         "ul": [
-          "**A path returns nothing. What do you check first?** The namespace, because that fault gives no error. Then the spelling, the capital letters, and the current node that the path starts from.",
-          "**Which version of XSLT would you write?** I ask which engine runs it. If nobody knows, I write 1.0, because both libxslt and Saxon can run that.",
+          "**A path returns nothing. What do you check first?** The namespace: look for `xmlns` at the top of the file. Then the spelling, the capital letters and the node where the path starts. None of these gives an error.",
+          "**Which version of XSLT would you write?** I ask which engine runs it. If nobody knows, I write 1.0. libxslt runs it, and so does Saxon, in most cases with the same result.",
           "**How do you double-check a mapping before it goes live?** I count products in and out, compare one record by hand, test an empty value and an `&`, and compare the old output with the new one.",
           "**An export fails with \"XSL Transformation Failed\". What now?** Productsup's help names two causes: the XML structure changed, or the XSLT is invalid. I compare the stylesheet with today's XML.",
           "**What XSLT have you written, and how would you learn more this week?** If none in production, say so first. Name the small transform you built and how you checked it. Then name the next step: reading one of the team's stylesheets."
@@ -4722,7 +4722,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "part": "trap",
         "h": "Trap",
         "tier": "more",
-        "trap": "Wrong: `version=\"2.0\"` at the top lets any engine run `for-each-group`. Right: the engine decides. In a test, `xsltproc` printed a warning, left out every group and still ended with exit code 0."
+        "trap": "Wrong: `version=\"2.0\"` at the top lets any engine run `for-each-group`. Right: the engine decides. In a test, `xsltproc` printed `only 1.1 features are supported`, left out every group and still ended with exit code 0."
       },
       {
         "part": "deep",
@@ -4812,12 +4812,12 @@ window.GUIDE = (window.GUIDE || []).concat([
         "ol": [
           "Read: the engine loads the input and the stylesheet as trees of nodes. Both must be well-formed XML, so every tag is closed and a plain `&` is written `&amp;`.",
           "Start: it begins at the top of the input and looks for a template whose `match` pattern fits.",
-          "Choose: when two templates fit, the more specific one runs. A plain name such as `color` has priority 0, and a pattern with a condition has 0.5. In a tie, `xsltproc` takes the last one in the file.",
+          "Choose: when two templates fit, the more specific one runs. A plain name such as `color` has priority 0, and a pattern with a path or a condition has 0.5. In a tie, `xsltproc` takes the last one in the file, but the 1.0 standard also lets an engine stop with an error.",
           "Write: inside a template, a tag without the `xsl:` prefix goes to the output as it is. An element with the prefix is an instruction.",
-          "Fill in: `<xsl:value-of select=\"price\"/>` writes the text of a node. The path starts at the current node, which is the node that the template matched.",
+          "Fill in: `<xsl:value-of select=\"price\"/>` writes the text of a node. The path starts at the current node: the one that the template matched, or the one that `for-each` is on.",
           "Go on: `<xsl:apply-templates/>` sends the children to their own templates. With a `select`, only the chosen nodes go.",
           "Fall back: a node without a template gets a built-in rule, which goes on to its children and writes their text. So an empty stylesheet prints all the text of the file, without the tags.",
-          "Save: `xsl:output` sets the format, which is `xml`, `html` or `text`. For a CSV, choose `text` and write the separators and line breaks yourself."
+          "Save: `xsl:output` sets the format. In 1.0 it is `xml`, `html` or `text`. For a CSV, choose `text` and write the separators and line breaks yourself."
         ]
       },
       {
@@ -4884,7 +4884,7 @@ window.GUIDE = (window.GUIDE || []).concat([
             ],
             [
               "`//price[. > 100]/../@sku`",
-              "`.` is the current node, and `..` is its parent",
+              "`.` is the node being tested, and `..` goes up to its parent",
               "`A300`"
             ],
             [
@@ -4899,7 +4899,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "part": "deep",
         "tier": "less",
         "ul": [
-          "Test a path alone before you put it in a stylesheet: `xmllint --xpath \"//product[price > 100]/@sku\" products.xml`.",
+          "Test a path alone before you put it in a stylesheet: `xmllint --xpath \"//product[price > 100]/@sku\" products.xml`. It prints an attribute with its name, here `sku=\"A300\"`, and an element with its tags.",
           "A path that starts with `/` or `//` starts at the top of the file again, even inside a loop. In the rule for `product`, write `name`, not `//name`.",
           "The part in square brackets is called a predicate. `[1]` counts inside each parent, so `//product[1]` can return many products. `(//product)[1]` returns one.",
           "When a path picks several nodes, `value-of` in 1.0 writes only the first one."
@@ -4907,7 +4907,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "part": "deep",
-        "h": "Deep dive: the XPath functions used most",
+        "h": "Deep dive: the XPath functions to know first",
         "tier": "less",
         "table": {
           "head": [
@@ -4939,7 +4939,7 @@ window.GUIDE = (window.GUIDE || []).concat([
             [
               "Format a number",
               "`format-number(45, '0.00')`",
-              "`45.00`; it belongs to XSLT, so `xmllint` does not know it"
+              "`45.00`; in 1.0 it belongs to XSLT, so `xmllint` does not know it"
             ],
             [
               "Look for text",
@@ -4994,12 +4994,12 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "part": "deep",
         "tier": "less",
-        "code": "<xsl:stylesheet version=\"1.0\"\n    xmlns:xsl=\"http://www.w3.org/1999/XSL/Transform\">\n\n  <!-- Copy every attribute and node as it is -->\n  <xsl:template match=\"@*|node()\">\n    <xsl:copy>\n      <xsl:apply-templates select=\"@*|node()\"/>\n    </xsl:copy>\n  </xsl:template>\n\n  <!-- Then one small rule for each change -->\n  <xsl:template match=\"details\"/>\n  <xsl:template match=\"name\">\n    <title><xsl:apply-templates/></title>\n  </xsl:template>\n</xsl:stylesheet>"
+        "code": "<xsl:stylesheet version=\"1.0\"\n    xmlns:xsl=\"http://www.w3.org/1999/XSL/Transform\">\n\n  <!-- Copy every attribute and node as it is -->\n  <xsl:template match=\"@*|node()\">\n    <xsl:copy>\n      <xsl:apply-templates select=\"@*|node()\"/>\n    </xsl:copy>\n  </xsl:template>\n\n  <!-- Then one small rule for each change -->\n  <xsl:template match=\"details\"/>\n  <xsl:template match=\"name\">\n    <title><xsl:apply-templates select=\"@*|node()\"/></title>\n  </xsl:template>\n</xsl:stylesheet>"
       },
       {
         "part": "deep",
         "tier": "less",
-        "p": "On the sample file this drops every `details` element, renames `name` to `title` and keeps everything else. Without the identity template, the built-in rules would keep only the text and lose every other tag. In XSLT 3.0 one line does the same job: `<xsl:mode on-no-match=\"shallow-copy\"/>`. That line was not run here, because it needs a 3.0 engine."
+        "p": "On the sample file this drops every `details` element, renames `name` to `title` and keeps everything else. The `select` in the rename also keeps any attributes of `name`. Without the identity template, the built-in rules would keep only the text and lose every other tag. In XSLT 3.0 one line does the same job: `<xsl:mode on-no-match=\"shallow-copy\"/>`. That line was not run here, because it needs a 3.0 engine."
       },
       {
         "part": "deep",
@@ -5019,19 +5019,19 @@ window.GUIDE = (window.GUIDE || []).concat([
           "On the feed from the worked example it prints `0 without the prefix, 4 with it`.",
           "The address must match letter by letter. With `https` in place of `http`, both counts were 0, again without an error.",
           "The prefix is your choice. `shop:price` also found 4 when `xmlns:shop` had the same address.",
-          "A prefix that the stylesheet does not declare stops the run with `Undefined namespace prefix`.",
+          "A prefix that the stylesheet does not declare stops the run. In a `select`, `xsltproc` says `Undefined namespace prefix`.",
           "Some files declare a namespace without a prefix, such as `<catalog xmlns=\"http://shop.example.com/ns\">`. Your path still needs one: declare `xmlns:s` with that address and write `//s:product`.",
           "An attribute without a prefix is in no namespace, so `@sku` works as it is.",
-          "The prefix matters in your output too. Google ignores one of its attributes when the tag has no `g:`.",
+          "The prefix matters in your output too. In an RSS feed, Google ignores `price` without the `g:`. Only `title`, `link` and `description` work without it, because RSS defines them.",
           "To see what a file holds, try `//*[local-name()='price']`. It finds the name in any namespace, so keep it for checks.",
-          "From 2.0, `xpath-default-namespace` sets the namespace for names without a prefix. It was not run here."
+          "From 2.0, `xpath-default-namespace` sets the namespace for element names without a prefix. It was not run here."
         ]
       },
       {
         "part": "deep",
         "h": "Deep dive: version 1.0 against 2.0 and 3.0",
         "tier": "less",
-        "p": "The engine decides what you can use, not the version written in the stylesheet. libxslt runs 1.0 with some extensions. It is the engine in `xsltproc`, in Python's lxml and in PHP's XSL extension. Microsoft's .NET class `XslCompiledTransform` supports 1.0 too. Saxon runs 3.0, and it also runs 2.0 and 1.0 stylesheets. In the table, the code in the 1.0 column was run with `xsltproc`. The last column comes from the W3C and Saxon pages and was not run."
+        "p": "The engine decides what you can use, not the version written in the stylesheet. libxslt runs 1.0 with some extensions. It is the engine in `xsltproc`, in Python's lxml and in PHP's XSL extension. Microsoft's .NET class `XslCompiledTransform` supports 1.0 too. Saxon runs 3.0, and it also runs 2.0 and 1.0 stylesheets. The version at the top still matters there: in a stylesheet marked 1.0, `value-of` writes only the first node on Saxon too. Saxon's help says that a 1.0 stylesheet gives the same result in most cases, but not all. In the table, the code in the 1.0 column was run with `xsltproc`. The last column comes from the W3C and Saxon pages and was not run."
       },
       {
         "part": "deep",
@@ -5071,7 +5071,7 @@ window.GUIDE = (window.GUIDE || []).concat([
             [
               "Write all 3 images of a product",
               "`xsl:for-each`; `value-of` writes only the first",
-              "`value-of` writes all, with a space between (2.0)"
+              "`value-of` writes all, with a space between, if the stylesheet is marked 2.0 or later"
             ],
             [
               "Copy whatever has no rule",
@@ -5080,7 +5080,7 @@ window.GUIDE = (window.GUIDE || []).concat([
             ],
             [
               "Write several files in one run",
-              "Not in the standard",
+              "Not in the standard; `exsl:document`, an extension in libxslt",
               "`xsl:result-document` (2.0)"
             ],
             [
@@ -5110,7 +5110,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "part": "deep",
         "tier": "less",
-        "code": "<brands>\n  <brand name=\"Northfield\" products=\"2\"/>\n  <brand name=\"Harbor\" products=\"2\"/>\n</brands>"
+        "code": "<?xml version=\"1.0\"?>\n<brands>\n  <brand name=\"Northfield\" products=\"2\"/>\n  <brand name=\"Harbor\" products=\"2\"/>\n</brands>"
       },
       {
         "part": "deep",
@@ -5141,7 +5141,8 @@ window.GUIDE = (window.GUIDE || []).concat([
           "The engine wrote `&amp;` in the title of `A200` by itself. Never escape by hand.",
           "`A400` has no category, because no `when` was true and there is no `otherwise`. That is allowed: the attribute is optional, and Google assigns a category itself.",
           "The flag is an XML comment, so it is not product data. `xsl:message` would write the note to the log instead.",
-          "Don't answer a missing GTIN with `identifier_exists` set to `no`. Google wants that only for a product that truly has no identifiers."
+          "Don't answer a missing GTIN with `identifier_exists` set to `no`. Google wants that only for a product that truly has no identifiers: no GTIN, and no brand with a part number.",
+          "The feed is short on purpose. For clothing, such as `A100` and `A300`, Google also requires size, gender and age group in the US."
         ]
       },
       {
@@ -5230,7 +5231,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "part": "deep",
         "h": "Deep dive: if you have not used it in production, say so",
         "tier": "less",
-        "p": "If you have not written XSLT in production, say so in your first sentence. One follow-up question would show it anyway. Then show how you learn. A model answer: \"I haven't written XSLT in production. I learned it by building a small transform that turns a product file into a Google Shopping style feed. It formats the price, maps stock and category, and flags a product without a GTIN. My first path returned nothing, because I had left out the namespace. Now I count products in and out before I trust a result.\""
+        "p": "If you have not written XSLT in production, say so in your first sentence. One follow-up question would show it anyway. Then show how you learn. A model answer for that case: \"I haven't written XSLT in production. I learned it by building a small transform that turns a product file into a Google Shopping style feed. It formats the price, maps stock and category, and flags a product without a GTIN. My first path returned nothing, because I had left out the namespace. Now I count products in and out before I trust a result.\""
       },
       {
         "part": "deep",
@@ -5264,7 +5265,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "h": "Deep dive: more follow-up questions",
         "tier": "less",
         "ul": [
-          "**Isn't XSLT deprecated?** In browsers, yes: MDN marks it so, and Chrome planned to stop it from version 158, on 2026-11-17. Productsup's help still lists XSLT 3.0 and older as supported.",
+          "**Isn't XSLT deprecated?** In browsers, yes. MDN marks it so, and Chrome planned to stop it in version 158, on 2026-11-17. In a test on 2026-12-23, Chrome 159 no longer ran it. A platform runs its own engine: Productsup's help still lists XSLT 3.0 and older as supported.",
           "**`for-each` or `apply-templates`?** Both work. A loop is easy to read for a flat list. Rules are easier to extend when each field needs its own treatment.",
           "**Why not do it in Python?** On a platform that runs XSLT, the change is part of every import or export. Python fits better for a one-time cleanup or for joining several sources."
         ]
@@ -5318,12 +5319,12 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "title": "W3C: XSL Transformations (XSLT) Version 2.0 (Second Edition)",
         "url": "https://www.w3.org/TR/xslt20/",
-        "why": "Grouping, dates, several output files, xpath-default-namespace, and value-of writing every item (read 2026-12-23)."
+        "why": "Grouping, dates, several output files, xpath-default-namespace, value-of writing every item, and what changed from 1.0 (read 2026-12-23)."
       },
       {
         "title": "W3C: XSL Transformations (XSLT) Version 3.0",
         "url": "https://www.w3.org/TR/xslt-30/",
-        "why": "What version 3.0 adds, such as JSON (read 2026-12-23)."
+        "why": "What version 3.0 adds, such as JSON and xsl:mode, and how it runs a stylesheet marked 1.0 (read 2026-12-23)."
       },
       {
         "title": "MDN: XSLT",
@@ -5336,24 +5337,29 @@ window.GUIDE = (window.GUIDE || []).concat([
         "why": "The list of 1.0 functions, with the ones that XSLT adds (read 2026-12-23)."
       },
       {
-        "title": "Saxon 12 documentation: What is Saxon?",
-        "url": "https://www.saxonica.com/html/documentation12/about/whatis.html",
+        "title": "Saxon 13 documentation: What is Saxon?",
+        "url": "https://www.saxonica.com/html/documentation13/about/whatis.html",
         "why": "Runs XSLT 3.0, and 2.0 and 1.0 stylesheets (read 2026-12-23)."
       },
       {
-        "title": "Saxon 12 documentation: functions",
-        "url": "https://www.saxonica.com/html/documentation12/functions/fn/index.html",
-        "why": "The version that added replace(), tokenize(), upper-case() and the others (read 2026-12-23)."
+        "title": "Saxon 13 documentation: XSLT 1.0 conformance",
+        "url": "https://www.saxonica.com/html/documentation13/conformance/xslt10.html",
+        "why": "A stylesheet marked 1.0 gives the same result in most cases, but not all (read 2026-12-23)."
       },
       {
-        "title": "Saxon 12 documentation: xsl:mode",
-        "url": "https://www.saxonica.com/html/documentation12/xsl-elements/mode.html",
-        "why": "on-no-match shallow-copy is the identity template, in 3.0 only (read 2026-12-23)."
+        "title": "W3C: XQuery 1.0 and XPath 2.0 Functions and Operators (Second Edition)",
+        "url": "https://www.w3.org/TR/2010/REC-xpath-functions-20101214/",
+        "why": "The functions that 2.0 added: replace(), tokenize(), upper-case() and the others (read 2026-12-23)."
+      },
+      {
+        "title": "Saxon 13 documentation: xsl:mode",
+        "url": "https://www.saxonica.com/html/documentation13/xsl-elements/mode.html",
+        "why": "on-no-match shallow-copy is the identity template, new in 3.0 (read 2026-12-23)."
       },
       {
         "title": "GNOME: libxslt (mirror on GitHub)",
         "url": "https://github.com/GNOME/libxslt",
-        "why": "An XSLT 1.0 engine with most of the EXSLT extensions (read 2026-12-23)."
+        "why": "Its xslt.h names version 1.0, and its project file says that it has most of the EXSLT functions (read 2026-12-23)."
       },
       {
         "title": "lxml: XPath and XSLT with lxml",
@@ -5378,12 +5384,17 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "title": "Chrome for Developers: Removing XSLT for a more secure browser",
         "url": "https://developer.chrome.com/docs/web-platform/deprecating-xslt",
-        "why": "The plan to stop XSLT in the browser from version 158 on 2026-11-17 (read 2026-12-23)."
+        "why": "The plan: off in version 158 on 2026-11-17, except with an origin trial or a company policy until version 176 (read 2026-12-23)."
       },
       {
         "title": "Google Merchant Center Help: RSS 2.0 specification",
-        "url": "https://support.google.com/merchants/answer/160589",
+        "url": "https://support.google.com/merchants/answer/14987622",
         "why": "The g: namespace, tags without the prefix are ignored, and an example item (read 2026-12-23)."
+      },
+      {
+        "title": "Google Merchant Center Help: Product data specification",
+        "url": "https://support.google.com/merchants/answer/7052112",
+        "why": "Which attributes are required, also for clothing, and when identifier_exists is no (read 2026-12-23)."
       },
       {
         "title": "Google Merchant Center Help: Price",

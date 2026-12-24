@@ -3500,7 +3500,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "short": "A condition in square brackets after a step of a path. Only the nodes that pass it are picked.",
     "ex": "`product[@sku = 'A200']` tests an attribute, `product[1]` a position, and `product[not(variant)]` picks products that have no variant.",
     "vs": "A SQL predicate filters rows in a `WHERE`; an XPath predicate filters nodes at one step of a path.",
-    "test": "What does `//product[1]` return in a file with 12 categories of products? The first product of each category, so 12.",
+    "test": "What does `//product[1]` return in a file with 12 `category` elements that each hold products? The first product of each one, so 12.",
     "see": [
       "xpath",
       "current-node"

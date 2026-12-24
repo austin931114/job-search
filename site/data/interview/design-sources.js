@@ -100,7 +100,7 @@ window.INTERVIEW = window.INTERVIEW || {};
       p_google: { g: PPL, t: "PracHub: Google forward deployed, rapid scenarios (October 2026)", u: "https://prachub.com/interview-experiences/google-forward-deployed-engineer-scenarios-on-chatbots-and-data-lookup-35652" },
       p_datadog: { g: PPL, t: "PracHub: Datadog solutions engineer, a presentation that ran over (November 2025)", u: "https://prachub.com/interview-experiences/datadog-solutions-engineer-interview-with-a-presentation-format-and-time-limit-mismatch-38596" },
       cresta: { g: PPL, t: "A Cresta recruiter on forward deployed interviews (November 2026)", u: "https://richcareers.substack.com/p/an-engineer-passed-the-technical" },
-      saha: { g: PPL, t: "A former AWS architect on the 2026 process (sells a course)", u: "https://sabootcamp.kit.com/posts/the-aws-interview-process-changed-in-2026-here-is-what-nobody-is-telling-you" },
+      aws_hire26: { g: PPL, t: "A former AWS architect on the 2026 process (sells a course)", u: "https://sabootcamp.kit.com/posts/the-aws-interview-process-changed-in-2026-here-is-what-nobody-is-telling-you" },
       djinn: { g: PPL, t: "A former AWS hiring manager on what gets a yes (blog, November 2025)", u: "https://dev.to/djinn/i-hired-aws-sas-for-5-years-now-that-ive-left-i-can-tell-you-the-truth-138o" },
       openaifde: { g: PPL, t: "Engineering Leadership: inside OpenAI's forward deployed team (August 2026)", u: "https://newsletter.eng-leadership.com/p/inside-openais-forward-deployed-engineer" },
       survey: { g: PPL, t: "Bright Dynamics: how 103 pre-sales managers hire (survey, 2023)", u: "https://www.brightdynamics.co.uk/wp-content/uploads/2023/05/Bright-Dynamics-global-PreSales-hiring-survey.pdf" },

@@ -1699,10 +1699,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "A stylesheet reads this Google Shopping feed, which has 4 items. `count(//price)` gives 0, and there is no error. What is wrong?",
     "x": "<rss version=\"2.0\" xmlns:g=\"http://base.google.com/ns/1.0\">\n  <channel>\n    <item>\n      <g:id>A100</g:id>\n      <g:price>45.00 USD</g:price>\n    </item>\n    ...",
     "o": [
-      "The prices contain the text `USD`, and `count()` counts only elements that hold a number",
+      "The prices hold the text `USD`, and `count()` counts only numbers",
       "The path has no prefix, so it looks for a `price` in no namespace",
-      "`//` looks only at the children of the root element, so it never gets down to the items",
-      "XSLT can't read a file with prefixes until another step has removed them from it"
+      "`//` looks only at children of the root, so it never gets to the items",
+      "XSLT can't read prefixes, so another step has to remove them first"
     ],
     "a": [
       1
@@ -1734,9 +1734,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "A channel must get the client's XML unchanged, except that every `cost` element has to go. Which stylesheet does that, and still works when the client adds a new field?",
     "o": [
-      "One template for each field that the channel takes, written out by hand one after the other",
-      "Only an empty template that matches `cost`, because everything else is copied by default",
-      "A template that runs `<xsl:copy-of select=\"/\"/>`, and an empty template that matches `cost`",
+      "One template for each field that the channel takes, written out by hand",
+      "Only an empty template that matches `cost`; the rest is copied by default",
+      "`<xsl:copy-of select=\"/\"/>`, and an empty template that matches `cost`",
       "The identity template, and an empty template that matches `cost`"
     ],
     "a": [
@@ -1777,11 +1777,11 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "`NaN` means not a number: XPath could not read the text as one, as with a decimal comma or an empty element. Look at the 40 values, then fix the rule, for example with `translate(price, ',', '.')`, and ask the client what changed.",
+    "e": "`NaN` means not a number: XPath could not read the text as one, as with a decimal comma or an empty element. Look before you fix: `translate(price, ',', '.')` is right for `12,50`, but it turns `1,250` into 1.25. Then ask the client what changed.",
     "w": [
       "",
       "`round()` turns the same text into a number first, so it gives `NaN` too.",
-      "The test is true for every `price` element, so the same 40 items still show `NaN`.",
+      "The test is true for any `price` element, whatever it holds, so `12,50` still gives `NaN`.",
       "Price is a required attribute, so 40 products would go out without a valid one."
     ],
     "s": "https://www.w3.org/TR/xpath-10/",
@@ -1802,12 +1802,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "imp": {
       "solutions": "more"
     },
-    "q": "A client's file has 1,000 products. 100 of them have 2 sizes each as `variant` elements, and 900 have none. The stylesheet runs `<xsl:apply-templates select=\"product/variant\"/>`, and the feed has 200 items. How many should it have, and why?",
+    "q": "A client's file has 1,000 products. 100 of them have 2 sizes each as `variant` elements, and 900 have none. The stylesheet runs `<xsl:apply-templates select=\"product/variant\"/>`, and the Google Shopping feed has 200 items. How many should it have, and why?",
     "o": [
-      "200, because a product without a `variant` element is not for sale, so the feed is right",
-      "1,000, because each product should give one item with all of its sizes in one field",
+      "200, because a product without a `variant` is not for sale",
+      "1,000, because each product gives one item that lists all its sizes",
       "1,100, because products without a `variant` are never selected",
-      "1,200, because a product with sizes needs an item for itself and one for each of its sizes"
+      "1,200, because a product with sizes also needs an item for itself"
     ],
     "a": [
       2
@@ -1817,7 +1817,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "The 900 are products with one version. The path skipped them, and no error said so.",
       "Google wants each variant as a separate product, with the same `item_group_id`.",
       "",
-      "The product with sizes is only the group. Its sizes are the items, and `item_group_id` holds them together."
+      "Google says not to submit the parent as a separate product. Its sizes are the items, and `item_group_id` holds them together."
     ],
     "s": "https://support.google.com/merchants/answer/6324507",
     "from": [
@@ -1883,7 +1883,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       3
     ],
-    "e": "In 1.0, `value-of` turns a set of nodes into the text of its first node. From 2.0 it writes every item, with a space between them. `xsltproc` is a 1.0 engine, so test with the engine that the platform runs.",
+    "e": "In 1.0, `value-of` turns a set of nodes into the text of its first node. On a 2.0 or 3.0 engine, a stylesheet marked 2.0 or later writes every item, with a space between them. `xsltproc` is a 1.0 engine, so test with the engine that the platform runs.",
     "w": [
       "Nothing in the question joins them, and the 2.0 rule for `value-of` explains the spaces.",
       "It reads the whole file. A `for-each` over `image` writes all three names on the same Mac.",
