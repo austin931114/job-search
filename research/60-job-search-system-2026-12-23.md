@@ -4,8 +4,8 @@ The owner's request: "find ways to improve the job search system, get all possib
 
 ## 1. What to change first
 
-1. **Start with the jobs that are already read.** 149 missed jobs were read in full and judged good: 54 to apply to and 95 to consider. 29 of the 54 are at most 7 days old. The daily session has the list.
-2. **Read every public job board.** The scan knows 231 employers. `tools/board-sweep.mjs` reads the boards of all employers on six job systems, the useful ones daily. That takes 3 to 10 minutes, and nobody has to watch it.
+1. **Start with the jobs that are already read.** 176 missed jobs were read in full and judged good: 67 to apply to and 109 to consider. 31 of the 67 are at most 7 days old. The daily session has the lists.
+2. **Read every public job board.** The scan knows 231 employers. `tools/board-sweep.mjs` reads the boards of all employers on six job systems, the useful ones daily. That takes 2 to 10 minutes, and nobody has to watch it.
 3. **Let plain rules read each posting.** `tools/prescreen.mjs` checks level, pay, years, place, travel and special fields, and says in one line why. On new postings it keeps 79% of the good jobs, where the present filter keeps 50%.
 4. **Let a cheap reader go next.** `tools/pre-read.mjs` packs 90 postings for one small model, which judges them in a minute. 20 of the 23 jobs it marked "apply" in a test were also good in the full evaluation. So the slow, full evaluations go to the right jobs.
 5. **Apply to the newest first, and don't stop over the holidays.** 38 of the 97 applications with a known posting date went to jobs older than 7 days, 23 of them older than 30 days.
@@ -18,15 +18,15 @@ All are free, need no login and don't bar programs. "Good jobs" were read in ful
 
 | Source | Good jobs posted in the last 7 days | Missed jobs that pass the rules: `read`, `maybe` | Run time a day |
 |---|---|---|---|
-| Jobs that the daily scan drops on title or place | 14, from one scan | 54, 70 | 2 minutes |
-| Workable, one public file of all its jobs | 20 | 79, 66 | 35 seconds |
-| Venture funds' boards, small remote boards | 4 | 11, 13 | 13 seconds |
-| Ashby, all employers | 18 | 140, 190 | 1 to 3 minutes |
-| Greenhouse, all employers | 27 | 182, 263 | 3 to 5 minutes |
-| Lever, all employers | 6 | 43, 90 | 4 to 7 minutes |
-| Paylocity and BambooHR, all employers (new) | not judged yet | 23, 101 from the first half | 5 to 6 minutes |
+| Jobs that the daily scan drops on title or place | 14, from one scan | 53, 70 | 2 minutes |
+| Workable, one public file of all its jobs | 20 | 79, 65 | 35 seconds |
+| Venture funds' boards, small remote boards | 4 | 11, 14 | 13 seconds |
+| Ashby, all employers | 18 | 135, 185 | 1 to 3 minutes |
+| Greenhouse, all employers | 27 | 177, 255 | 3 to 5 minutes |
+| Lever, all employers | 6 | 42, 88 | 4 to 7 minutes |
+| Paylocity and BambooHR, all employers (new) | 8, of the best 46 that were read | 44, 213 | 6 minutes |
 
-- **In all, 89 good jobs in 7 days, 30 of them worth applying to.** About 1,300 missed jobs pass the rules, and by the test in section 3 about 1 in 3 of them is good.
+- **In all, 97 good jobs in 7 days, 32 of them worth applying to.** About 1,440 missed jobs pass the rules, and by the tests in section 3 about 1 in 4 of them is good.
 - **Not worth building:** a sweep of all Workday employers (18 of 28 new jobs sit behind a robot check), iCIMS (no working addresses), the Getro fund boards (0 of 30 fit).
 - **121 local employers:** 36 answer a program, and only 5 of their jobs pass. Look at NOVEC, Northern Virginia Community College and George Washington University by hand once a week.
 - **LinkedIn, Indeed, GovernmentJobs and Dice** forbid programs. `hand-sources.md` has the searches to save and a routine of 10 minutes a day.
@@ -41,7 +41,7 @@ All are free, need no login and don't bar programs. "Good jobs" were read in ful
 | 90 new postings: bad jobs let through | 28% | 34% |
 | 90 new postings: right when it says `read` first | no such mark | **52%** (likely range 38 to 67%) |
 
-The 90 came from employers that the rules had never seen, and a separate reader judged them. About 1 in 5 good jobs is still lost, and the rules cannot tell if the work itself fits. That is why the cheap reader comes next.
+The 90 came from employers that the rules had never seen, and a separate reader judged them. A second set of 90, the best finds of the two newest systems, gave 48% for `read`. About 1 in 5 good jobs is still lost, and the rules cannot tell if the work itself fits. That is why the cheap reader comes next.
 
 ## 4. What the owner's own results say
 

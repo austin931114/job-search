@@ -1,28 +1,30 @@
-# Job sources: what was tested, and what each one brings (night of 2026-12-23)
+# Job sources: what was tested, and what each one brings (night of 2026-12-23 to 24)
 
-Every number comes from a real request made that night (30 job systems, boards and feeds in tables A and B, and 121 local employers in section D), or from the scan log since 2026-12-17 (12 more sources in table C).
+Every number comes from a real request made that night (31 job systems, boards and feeds in tables A and B, and 121 local employers in section D), or from the scan log since 2026-12-17 (11 more sources in table C).
 
 **How to read the counts**
 
-- "Missed" means: not in the scan log, `pipeline.md` or the tracker, at most 45 days old, and it passes all the rules in `tools/job-rules.mjs` after its text was read. The first number is `read` (read it first), the second is `maybe`.
-- "Real fits a week" is an estimate. It takes the jobs posted in the last 7 days and the share that a separate reader called Apply or Consider in two blind checks (`filter-measurement.md`). The low end uses the first check (about 1 in 4), the high end the second (65% of `read`, 33% of `maybe`). Neither check held a Greenhouse posting, so Greenhouse uses the rate of the others.
-- "Run time" is unattended computer time. All the sources in table A are free and need no login or key.
+- "Missed" means: not in the scan log, `pipeline.md` or the tracker, at most 45 days old, and it passes all the rules in `tools/job-rules.mjs` (version of 2026-12-24) after its text was read. The first number is `read` (read it first), the second is `maybe`.
+- "Good jobs" is a count, not an estimate. A separate reader judged every missed job of the last 7 days by its full text and the written criteria (`filter-measurement.md`), and called these worth an Apply or Consider. Of the two systems that came last, BambooHR and Paylocity, it read only the best 90 finds of any age: 29 were good, 13 of them worth applying to.
+- "Run time" is unattended computer time, as an average over the week. All the sources in table A are free and need no login or key.
 
 ## A. Sources that bring fitting jobs the system had missed
 
-Ranked by real fits for each hour of run time.
+Ranked by good jobs for each hour of run time.
 
-| Source | How to read it | Rules for programs | Missed: read, maybe | Posted in the last 7 days | Real fits a week | Run time a day |
-|---|---|---|---|---|---|---|
-| Workable, every employer | One file with full texts, renewed every hour: `https://www.workable.com/boards/workable.xml` | Made for job boards; robots.txt allows it | 117, 144 | 17, 37 | 13 to 23 | 35 seconds |
-| Venture funds' boards on Consider (11 of 12 answered), and three small boards: NoDesk, Jobspresso, a16z speedrun | career-ops reads Consider boards: `job_boards` in `portals.yml` | No bar found, but Jobspresso closes addresses with a question mark | 16, 10 | 7, 6 | 3 to 7 | 13 seconds |
-| Jobs the daily scan itself drops on title or place | `node tools/prescreen.mjs --dropped` | Same sites as the scan | 48, 99 (one day's scan) | 5, 30 | 9 to 13 for one day | 2 minutes |
-| Ashby, every employer on the public list | `https://api.ashbyhq.com/posting-api/job-board/<name>` | Documented public API; it has no robots.txt | 157, 208 | 29, 51 | 20 to 36 | 1 to 3 minutes |
-| Greenhouse, every employer on the public list | `https://boards-api.greenhouse.io/v1/boards/<name>/jobs` | Documented public API; robots.txt closes only `/embed/` | 206, 310 | 38, 72 | 27 to 49 | 3 to 5 minutes |
-| Lever, every employer on the public list | `https://api.lever.co/v0/postings/<name>?mode=json` | Documented public API; robots.txt asks for 1 request a second | 42, 199 | 13, 33 | 11 to 19 | 4 to 7 minutes |
-| Local employers' own boards, 121 looked up | See section D | Differs | 2, 3 | 0, 0 | under 1 | by hand, once a week |
+| Source | How to read it | Rules for programs | Good jobs of the last 7 days (worth applying to) | Missed: read, maybe | Run time a day |
+|---|---|---|---|---|---|
+| Jobs the daily scan itself drops on title or place | `node tools/prescreen.mjs --dropped` | Same sites as the scan | 14 (5), from one scan | 53, 70 | 2 minutes |
+| Workable, every employer | One file with full texts, renewed every hour: `https://www.workable.com/boards/workable.xml` | Made for job boards; robots.txt allows it. It refuses after a few downloads a day, so all runs share one copy | 20 (7) | 79, 65, and 99 that were not read again | 35 seconds |
+| Venture funds' boards on Consider (11 of 12 answered), and three small boards: NoDesk, Jobspresso, a16z speedrun | career-ops reads Consider boards: `job_boards` in `portals.yml` | No bar found, but Jobspresso closes addresses with a question mark | 4 (3) | 11, 14 | 13 seconds |
+| Ashby, every employer on the public list | `https://api.ashbyhq.com/posting-api/job-board/<name>` | Documented public API; it has no robots.txt | 18 (5) | 135, 185 | 1 to 3 minutes |
+| Greenhouse, every employer on the public list | `https://boards-api.greenhouse.io/v1/boards/<name>/jobs` | Documented public API; robots.txt closes only `/embed/` | 27 (8) | 177, 255 | 3 to 5 minutes |
+| Paylocity, every employer on the public list (new) | `https://recruiting.paylocity.com/Recruiting/Jobs/All/<id>` holds the list of jobs in the page | No robots.txt; kept to 1 request in 0.4 seconds | 7 (2), of the best 36 that were read | 29, 148 | 6 minutes |
+| Lever, every employer on the public list | `https://api.lever.co/v0/postings/<name>?mode=json` | Documented public API; robots.txt asks for 1 request a second | 6 (2) | 42, 88 | 4 to 7 minutes |
+| BambooHR, every employer on the public list (new) | `https://<name>.bamboohr.com/careers/list` | robots.txt allows everything | 1 (0), of the best 10 that were read | 15, 65 | 6 minutes |
+| Local employers' own boards, 121 looked up | See section D | Differs | 0 | 2, 3 | by hand, once a week |
 
-`tools/board-sweep.mjs` reads Workable, Ashby, Greenhouse and Lever in one run, side by side. The employer names come from the public list that career-ops already uses (Feashliaa/job-board-aggregator on GitHub).
+`tools/board-sweep.mjs` reads the six job systems in one run, side by side, so the run takes as long as the slowest one: 2 to 3 minutes on most days, and at most 10. When more boards are due, it stops there and goes on the next day. The employer names come from the public list that career-ops already uses (Feashliaa/job-board-aggregator on GitHub).
 
 **What the first full read found**
 
@@ -32,10 +34,12 @@ Ranked by real fits for each hour of run time.
 | Ashby | 3,161 | 2,293 | 40,489 | 11 | 0 |
 | Lever | 4,368 | 1,732 | 51,786 | 16 | 0 |
 | Workable | 1 file | all | 172,549 | 0.6 | 0 |
+| BambooHR | 11,314 | 8,352 | 42,185 | 52 | 0 |
+| Paylocity | 10,252 | 10,252 | 104,165 | 68 | 0 |
 
 This read sent 5 requests a second to each system. Lever's robots.txt asks for 1 a second, which was noticed only afterward. Both tools now keep to it. The earlier sweeps sent 6 requests at a time without a pause, and on 2026-12-22 Greenhouse refused 7,751 of 8,333.
 
-**A trial of the next day's run** read 1,393 boards that were due and the Workable file, and opened every new posting, in 2 minutes and 42 seconds, with no refusal. With the slower pace for Lever, expect 3 to 10 minutes.
+**A trial of the next day's run** read 1,393 boards that were due and the Workable file, and opened every new posting, in 2 minutes and 42 seconds, with no refusal. The slower pace for Lever and the two new systems make that 2 to 10 minutes.
 
 ## B. Tested, and not worth building now
 
@@ -44,7 +48,9 @@ This read sent 5 requests a second to each system. Lever's robots.txt asks for 1
 | Workday, every employer | The public list has 6,785 sites. Of 200 random ones, 180 answered, with 31 jobs that fit by title and place, 28 of them new, from 13 employers. But 18 of the 28 postings sit behind Cloudflare's robot check. Keep adding single employers instead. |
 | iCIMS, every employer | The list has 10,108 names. None of 70 random ones has a working address. The same was true on 2026-12-21. |
 | Getro fund boards (Revolution, Techstars and others) | Sitemaps with 10,436 jobs. Of 30 random recent ones, 0 fit, and 18 lead to Greenhouse or Ashby, which the sweep covers. The robots.txt of `api.getro.com` forbids programs. |
-| Recruitee, Teamtailor, Jobvite, Personio, Breezy, BambooHR | Each answers one plain request for each employer (7, 24, 215, 68, 21 and 4 jobs in the tests). career-ops reads them, but no public list of US employers was found. Add an employer when one turns up. |
+| Recruitee, Teamtailor, Jobvite, Personio, Breezy | Each answers one plain request for each employer (7, 24, 215, 68 and 21 jobs in the tests). career-ops reads them, but no public list of US employers was found. Add an employer when one turns up. |
+| JOIN | The public list has 4,553 names, mostly German employers. Not tested. |
+| Common Crawl, to find more employer names for the systems in the row above | Its index was overloaded that night and answered for only 3 systems. Not used. |
 | Paycom, Pinpoint, Gem, Comeet | No job data in the plain page, or no answer. |
 | Rippling | The list of jobs can be read. The posting pages answer 403. |
 | Working Nomads, Startup Jobs, Generalist World | 37, 50 and 15 jobs, 0 new fits |
