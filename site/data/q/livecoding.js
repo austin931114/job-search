@@ -772,7 +772,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "A heap is a list kept in an order where the smallest item is always at index 0. Python's heapq docs say so, and describe heapreplace as a pop and a push in one step. Each push or replace takes about log k steps (log2 of 100 is under 7), and the loop runs once per request: about n log k steps in all. Only k items are ever kept. For a small k, `heapq.nlargest(k, requests)` does the same in one line. Puzzle rounds ask for this pattern more at big tech than at AI startups, so it is Less important for AI engineer roles. It matters more where the employer points to puzzles: Lumen's posting asks for data structures and algorithms, and Twilio says that its tests and live interviews may use HackerRank.",
+    "e": "A heap is a list kept in an order where the smallest item is always at index 0, and `heapreplace` pops and pushes in one step. Each push or replace takes about log k steps (log2 of 100 is under 7), and the loop runs once per request: about n log k steps in all. Only k items are ever kept. For a small k, `heapq.nlargest(k, requests)` does the same in one line.",
     "w": [
       "",
       "Sorting keeps and orders all n requests. The heap never holds more than k, and it never orders the ones that it drops.",
@@ -810,7 +810,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "The queue is first in, first out, so cells come out in the order in which they went in: every cell at distance 1 before any cell at distance 2. MIT's 6.006 notes describe breadth-first search as exploring the graph in increasing order of distance, and show that it runs in time linear in the number of vertices plus edges. On a grid, each cell is a vertex with at most four edges, so that is O(R x C). Marking a cell as seen when it goes into the queue, not when it comes out, keeps it from going in twice. All of this needs every step to cost the same. Puzzle rounds ask for this pattern more at big tech than at AI startups. It matters more where the employer points to puzzles: Lumen's posting asks for data structures and algorithms, and Twilio says that its tests and live interviews may use HackerRank.",
+    "e": "The queue is first in, first out, so every cell at distance 1 comes out before any cell at distance 2. The time is linear in cells plus edges, and a cell has at most four edges, so that is O(R x C). Mark a cell as seen when it goes into the queue, not when it comes out, or it can go in twice. This works only when every step costs the same.",
     "w": [
       "",
       "It never follows a second path to a cell that it has seen. That is what keeps the work linear.",

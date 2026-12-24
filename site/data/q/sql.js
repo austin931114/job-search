@@ -725,7 +725,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       3
     ],
-    "e": "LAST_VALUE returns the value at the last row of the window frame, not of the partition. With ORDER BY, the default frame runs from the partition start through the last peer of the current row, so the last row of the frame is the current row. Extend the frame to UNBOUNDED FOLLOWING, or use FIRST_VALUE with ORDER BY d DESC. Snowflake is different: its LAST_VALUE reference page says the function covers the whole window when you name no frame.",
+    "e": "LAST_VALUE returns the value at the last row of the window frame, not of the partition. With ORDER BY, the default frame ends at the last peer of the current row, which here is the row itself. Extend the frame to UNBOUNDED FOLLOWING, or use FIRST_VALUE with ORDER BY d DESC. Snowflake is different: its LAST_VALUE covers the whole window when you name no frame.",
     "w": [
       "There are no NULLs here; IGNORE NULLS changes how NULL values are handled, not the frame.",
       "PARTITION BY only separates SKUs; removing it would mix SKUs and keep the same frame problem.",
@@ -1203,7 +1203,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       3
     ],
-    "e": "A recursive CTE repeats the recursive term until the working table is empty. With UNION ALL, the cycle a, b, c, a keeps adding rows forever. With UNION, each step discards rows that duplicate any previous result row, so after c the step that would add a again adds nothing and the query stops. When the repeated rows are not fully identical, check one or a few fields to detect that a node was already reached. This fix works in PostgreSQL and SQLite. BigQuery and Amazon Redshift allow only UNION ALL in a recursive CTE, and Snowflake's docs say to use UNION ALL, so on those engines you stop a cycle with a condition in the recursive term, such as a depth limit or a check that the node is not already on the path.",
+    "e": "A recursive CTE repeats the recursive term until the working table is empty. With UNION ALL, the cycle a, b, c, a keeps adding rows forever. With UNION, rows that repeat an earlier result row are dropped, so after c nothing new comes in and the query stops. BigQuery and Amazon Redshift allow only UNION ALL here, and Snowflake's docs say to use it: there, add a depth limit or check the path.",
     "w": [
       "Sorting does not remove rows, so the working table never becomes empty.",
       "The non-recursive term must come first, then UNION or UNION ALL, then the recursive term.",
@@ -1571,7 +1571,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "An inner join keeps only the orders that find a region. Order 3 has a region code that `regions` does not have yet, and order 4 has none, so 250 drops out without any error. Find such rows with a LEFT JOIN and `WHERE r.region_id IS NULL`. Keep them in the report as Unknown, and add a test that every region_id in orders exists in `regions`, such as dbt's `relationships` test (tested on PostgreSQL 16 and SQLite).",
+    "e": "An inner join keeps only the orders that find a region. Order 3 has a region code that `regions` does not have yet, and order 4 has none, so 250 drops out without any error. Find such rows with a LEFT JOIN and `WHERE r.region_id IS NULL`. Keep them in the report as Unknown, and add a test that every region_id in orders exists in `regions`, such as dbt's `relationships` test.",
     "w": [
       "",
       "SUM has no such limit. A total below the raw table means that rows went missing.",

@@ -96,7 +96,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       3
     ],
-    "e": "Prompt caching reuses an exact prefix in the order `tools`, `system`, `messages`, up to the block marked with `cache_control`. A cache hit needs 100 percent identical content up to that block, and a change at one level invalidates that level and everything after it. Put changing values such as timestamps or user data after the cache breakpoint. As of December 2026, the default lifetime is 5 minutes and is refreshed for free each time the cache is used.",
+    "e": "Prompt caching reuses an exact prefix, in the order `tools`, `system`, `messages`, up to the block marked with `cache_control`. A hit needs identical content up to that block, and a change at one level invalidates that level and everything after it. Put changing values, such as timestamps or user data, after the cache breakpoint. The default lifetime is 5 minutes, refreshed for free on each use (as of December 2026).",
     "w": [
       "6,000 tokens is above every documented minimum (the largest is 4,096 tokens, as of December 2026).",
       "Calls every few seconds stay well inside 5 minutes, and each hit refreshes the lifetime.",
@@ -199,7 +199,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "Semantic ranker is a second-stage (L2) reranker. It takes the top 50 results from BM25 or RRF and rescores them with language models adapted from Bing, giving `@search.rerankerScore` from 0 to 4. It cannot rerun the query over the corpus, so a chunk outside the top 50 never reaches it. Fix first-stage recall instead, for example with hybrid search, and set vector `k` to 50 to give the ranker full input. The advice on `k` comes from the Azure AI Search page \"Create a hybrid query\"; this question's source link is the semantic ranker overview.",
+    "e": "Semantic ranker is a second-stage (L2) reranker: it takes the top 50 results from BM25 or RRF and rescores them with language models. It cannot rerun the query over the corpus, so a chunk outside the top 50 never reaches it. Fix first-stage recall instead, for example with hybrid search. Microsoft's hybrid query page also advises setting vector `k` to 50, to give the ranker full input.",
     "w": [
       "",
       "It reranks BM25-ranked or RRF-ranked results, including plain text queries.",
@@ -444,7 +444,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "MCP servers expose three core primitives. Tools are executable functions (`tools/list`, `tools/call`). Resources are data sources that give context (`resources/read`). Prompts are reusable interaction templates (`prompts/get`). The MCP host creates one MCP client per server, and the transports are stdio for local servers and Streamable HTTP for remote ones. In protocol version 2026-07-28, MCP is stateless: there is no opening handshake, every request carries its protocol version and client capabilities in `_meta`, and every server must answer `server/discover`. On the client side, elicitation, which lets a server ask the user for input, remains; roots and sampling are deprecated.",
+    "e": "MCP servers expose three core primitives. Tools are executable functions (`tools/list`, `tools/call`). Resources are data sources that give context (`resources/read`). Prompts are reusable templates (`prompts/get`). On the client side, elicitation, which lets a server ask the user for input, remains; roots and sampling are deprecated as of protocol version 2026-07-28, which also makes MCP stateless, with no opening handshake.",
     "w": [
       "",
       "A resource is data the client reads. Running a query is an action, which is a tool.",
@@ -730,7 +730,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "A batch API fits work that nobody waits on, where results within a day are fine. Both providers charge half the normal price for batch requests (checked 2026-12-23). Anthropic says most Claude batches finish within 1 hour, but a batch can take up to 24 hours, and requests still unfinished then expire. OpenAI also works to a 24-hour window. So the chat in (b), where a member waits for each reply, stays on the normal API. Results can come back in any order, so you match each one to its request by the `custom_id` you gave it, and both providers name evaluations among the uses. Limits that interviews ask about, checked 2026-12-23: a Claude batch holds up to 100,000 requests or 256 MB, and its results stay available for 29 days; an OpenAI batch holds up to 50,000 requests or 200 MB.",
+    "e": "A batch API fits work that nobody waits on: both providers charge half the normal price, and a batch can take up to 24 hours (checked 2026-12-23). So the chat in (b), where a member waits for each reply, stays on the normal API. Results can come back in any order, so you match each one to its request by the `custom_id` you gave it. Both providers name evaluations among the uses.",
     "w": [
       "",
       "Most batches finish within an hour, but a batch can take up to 24 hours. A member in a chat cannot wait that long.",
@@ -767,7 +767,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       0,
       2
     ],
-    "e": "OpenAI turns prompt caching on by default for supported models. It caches a prefix, the opening part of the prompt, of at least 1,024 tokens on GPT-5.6 and later models; cached input costs up to 95 percent less, and the usage shows `cached_tokens`. On GPT-5.6 and later, OpenAI also charges for writing the cache: 1.25 times the input price for the default 30-minute lifetime, and 2.5 times for the 12-hour one on the Responses API. Earlier models have no write charge. On the Claude Messages API you opt in with `cache_control`: once at the top level, where Claude puts the cache breakpoint, the end of the cached part, on the last block it can cache, or on up to 4 blocks you choose. Claude builds the prefix in the order tools, system, messages, and a change at one level invalidates that level and everything after it. A cache read costs a tenth of the normal input price or less, depending on the model; a write costs 1.25 times the input price with the default 5-minute lifetime and 2 times with the 1-hour one. The usage shows `cache_read_input_tokens` and `cache_creation_input_tokens`. A prompt shorter than the model's minimum (512 tokens on Claude Opus 5.6, for example) is processed without caching and without an error. On both, the rule is the same: fixed parts first, changing parts last. All figures checked 2026-12-23.",
+    "e": "The rule is the same on both: fixed parts first, changing parts last, because only an exact opening part is reused. OpenAI caches by default on supported models, from 1,024 tokens on GPT-5.6 and later. On the Claude Messages API you opt in, and a prompt below the model's minimum (512 tokens on Claude Opus 5.6) runs without caching and without an error. The usage shows hits as `cached_tokens` or `cache_read_input_tokens`.",
     "w": [
       "",
       "Caching works only on the opening part of the prompt. Text that changes early in the prompt makes everything after it miss the cache.",
@@ -804,7 +804,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "OpenAI recommends the Responses API for all new projects. Chat Completions, the older API that takes the list of chat messages on every call, remains supported, so you can move one flow at a time. The Assistants API was shut down on August 26, 2026, a year after its deprecation notice, and is no longer available, so service 3 has already stopped working; its replacements are the Responses API and the Conversations API (all checked 2026-12-23). In Responses, input and output are items, units such as a message, a function call or a function call output, instead of a list of chat messages. Responses can keep state: it stores responses by default (`store: true`), a follow-up can point at the last one with `previous_response_id`, and the Conversations API holds a long-running conversation. It has built-in tools such as web search, file search, code interpreter and remote MCP servers. Structured output moves from `response_format` to `text.format`.",
+    "e": "OpenAI recommends the Responses API for all new projects. Chat Completions remains supported, so you can move one flow at a time. The Assistants API was shut down on August 26, 2026, so service 3 has already stopped working. Its replacements are the Responses API, where a follow-up can point at the last response with `previous_response_id`, and the Conversations API, which holds a long-running conversation (checked 2026-12-23).",
     "w": [
       "",
       "Only the Assistants API was shut down. OpenAI says Chat Completions remains supported, so a working service can wait.",
@@ -838,7 +838,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "With adaptive thinking, Claude decides for each request whether to think and for how long, and you set no token budget. The old setting, `\"enabled\"` with `budget_tokens`, is called extended thinking, and Anthropic marks it deprecated. Effort, at `output_config.effort` (`low`, `medium`, `high`, `xhigh` or `max`), is the main control: a lower level scales down the whole response, thinking included. Anthropic's migration guide says not to translate the old budget into a level; compare levels on your own tests. Also leave room in `max_tokens`, the hard limit on thinking and text together, and handle replies with no thinking block, the part of a reply that holds Claude's thinking, because Claude may decide not to think. Thinking is billed as output tokens. Which models do what, checked 2026-12-23 on Anthropic's thinking configuration page: `\"enabled\"` returns a 400 error on Fable 5.2, 5.1 and 5, Mythos 5.2, 5.1 and 5, Opus 5.6, 5.5, 5, 4.8 and 4.7, Sonnet 5.6, 5.5 and 5, and Haiku 5.5. Opus 4.6 and Sonnet 4.6 still accept it, marked deprecated. Mythos Preview accepts both types. Opus 4.5 and Haiku 4.5 have only extended thinking and return a 400 error for `\"adaptive\"`.",
+    "e": "With adaptive thinking, Claude decides for each request whether to think and for how long, so you set no token budget. The old setting, `\"enabled\"` with `budget_tokens`, is deprecated, and Opus 4.7 and later models refuse it (checked 2026-12-23). Effort is the main control now: don't translate the old budget into a level, compare levels on your own tests. Handle replies with no thinking block too, because Claude may decide not to think.",
     "w": [
       "",
       "The newer models refuse the `\"enabled\"` type itself, whatever the budget, so a smaller number still fails.",
@@ -873,7 +873,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       0,
       1
     ],
-    "e": "IVF (inverted file index) splits the vectors into `nlist` clusters, each around a center point called a centroid. A query is compared with the centroids, and only the `nprobe` nearest clusters are searched, so a small `nprobe` is fast but can miss neighbors in other clusters; FAISS notes that `nprobe` equal to `nlist` gives the same result as brute force (checking every vector), only slower. The index needs a training step to find the clusters. HNSW (Hierarchical Navigable Small World) links each vector to near neighbors in a graph with several layers, and a query moves from the top layer down. In Azure AI Search, `m` sets how many neighbors each vector links to, `efConstruction` how many candidates are weighed while the graph is built, and `efSearch` how many candidates a query keeps. Both are approximate nearest neighbor (ANN) methods, which give up a little accuracy for speed. The pgvector docs sum up the tradeoff: IVFFlat builds faster and uses less memory, while HNSW has a better tradeoff between speed and recall, the share of the true nearest neighbors that a search returns, but builds more slowly and uses more memory. Microsoft's docs, which now title the service Foundry IQ (Azure AI Search), list two algorithms, HNSW and exhaustive KNN (checked 2026-12-23). Exhaustive KNN computes the distance to every vector, so it is exact but computationally intensive, and it suits small to medium data sets. A field indexed with HNSW also accepts `\"exhaustive\": true` at query time, which gives exact results to compare with.",
+    "e": "IVF splits the vectors into `nlist` clusters and searches only the `nprobe` nearest ones, so a small `nprobe` is fast but can miss neighbors. HNSW links each vector to near neighbors in a graph with layers. Both are approximate: they give up a little accuracy for speed. Azure AI Search offers HNSW and exhaustive KNN, which checks every vector, so it is exact but slow on large sets. That makes it the yardstick for HNSW.",
     "w": [
       "",
       "",

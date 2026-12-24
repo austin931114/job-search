@@ -639,7 +639,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "Temperature controls randomness as the model picks each next token. A lower value favors the most likely tokens, so the same input gives more consistent wording; a higher value makes output more varied. Top-p limits the choice of tokens in a similar way. Check the model first: some newer models accept only the default temperature (checked 2026-12-23: Claude models from Opus 4.7 on). On those, clearer instructions, examples and a fixed output format are what make the wording consistent.",
+    "e": "Temperature controls randomness as the model picks each next token. A lower value favors the most likely tokens, so the same input gives more consistent wording. Check the model first: some newer models accept only the default temperature (Claude models from Opus 4.7 on, checked 2026-12-23). On those, clearer instructions, examples and a fixed output format make the wording consistent.",
     "w": [
       "",
       "The maximum output tokens setting caps response length. It does not change how the model chooses between likely words.",
@@ -884,7 +884,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "A fraud model gives the results in the exhibit. A teammate says the ROC AUC of 0.97 shows that the model is ready. What is the best reply?",
     "x": "test set                 100,000 card payments\nfraud among them         500 (0.5 percent)\nROC AUC                  0.97\naverage precision (AP)   0.31\nat the chosen threshold  2,000 flagged, 400 of them fraud",
     "o": [
-      "The false positive rate divides the 1,600 false alarms by 99,500 honest payments, so it stays near 0.016 and the ROC curve looks strong. Precision shows that 4 of every 5 flags are wrong. With so few positives, judge the model by the precision-recall curve and AP.",
+      "1,600 false alarms are few next to 99,500 honest payments, so the ROC curve looks strong, but 4 of 5 flags are wrong. Judge the model by the precision-recall curve and AP.",
       "An ROC AUC of 0.97 means that 97 percent of the flagged payments are fraud, so the model is ready.",
       "Report accuracy instead, which is 98.3 percent here and easier for managers to read.",
       "Rebuild the test set with equal numbers of fraud and honest payments, then report ROC AUC again."
@@ -892,7 +892,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "The ROC curve plots the true positive rate (recall, the share of fraud caught) against the false positive rate (the share of honest payments flagged) at every threshold, the score from which a payment is flagged. ROC AUC is the area under that curve: the chance that the model gives a random fraud case a higher score than a random honest one. Here recall is 400 / 500 = 0.80 and the false positive rate is 1,600 / 99,500 = 0.016. With 199 honest payments for each fraud case, that small rate still means 1,600 false alarms, and precision, the share of flags that are fraud, is 400 / 2,000 = 0.20. Saito and Rehmsmeier (PLOS ONE, 2015) showed that ROC plots stay the same when the class ratio changes, while the precision-recall curve changes with it. A model that guesses at random has a flat precision-recall curve at the share of positives, P / (P + N), here 0.005. Average precision (AP) sums up the precision-recall curve in one number, so 0.31 is far better than chance but still means many false alarms. Google's Machine Learning Crash Course gives the same advice: on imbalanced data, precision-recall curves and the area under them may compare models better.",
+    "e": "ROC sets recall, 400 / 500 = 0.80, against the false positive rate, 1,600 / 99,500 = 0.016. With 199 honest payments for each fraud case, that small rate still means 1,600 false alarms, so precision is only 400 / 2,000 = 0.20. A model that guesses has an average precision (AP) near 0.005, the share of fraud, so 0.31 beats chance but still means many false alarms.",
     "w": [
       "",
       "ROC AUC is a ranking measure: the chance that a random fraud case scores higher than a random honest one. The share of flags that are fraud is precision, 0.20 here.",

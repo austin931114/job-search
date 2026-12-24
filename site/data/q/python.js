@@ -652,7 +652,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "`indicator=True` adds a column `_merge` that says where each row was found: `left_only` (only in the left table, `orders`), `right_only` (only in `customers`) or `both`. An outer merge, `how=\"outer\"`, keeps all three kinds, so one merge counts what a load would leave without a match on either side. `validate=\"many_to_one\"` checks that the keys of the right table are unique and raises `MergeError` when they are not, so a merge that ran proves that no customer id repeats. Together they check a load before you run it.",
+    "e": "`indicator=True` adds a column `_merge` that says where each row was found: only in the left table (`orders`), only in the right one (`customers`), or in both. An outer merge keeps all three kinds, so one merge counts what a load would leave without a match on either side. `validate=\"many_to_one\"` raises `MergeError` when the right table's keys are not unique, so a merge that ran proves that no customer id repeats.",
     "w": [
       "",
       "`left_only` means that the row was found only in the left table, the one before `.merge`, here `orders`. So the 40 are orders, and the 15 `right_only` rows are customers.",
@@ -688,7 +688,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "By default `groupby` uses `dropna=True`: a row whose key is missing (NaN, the value pandas uses for missing) belongs to no group, and pandas says nothing about it. With `dropna=False`, those rows form a group of their own, which pandas puts last, and the groups add up to the column again. Compare a grouped total with the total of the column whenever the key comes from data that people type or that a join filled in.",
+    "e": "By default `groupby` uses `dropna=True`: a row whose key is missing (NaN, the value pandas uses for missing) belongs to no group, and pandas says nothing about it. With `dropna=False`, those rows form a group of their own, and the groups add up to the column again. Compare a grouped total with the column's total whenever the key comes from data that people type or that a join filled in.",
     "w": [
       "",
       "Missing revenue values are skipped by both sums, the column total and the group totals, so they can't explain a gap between the two. And `skipna=False` would make a total missing, not larger.",
@@ -725,7 +725,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "By default the sum of a column without any real values is 0, the same as the sum of no values at all. `min_count` is the number of real values that a result needs; with `min_count=1`, a column with none gives NaN (missing), so the report can say that there is no data. North has two real values, so its total stays 2305.5. The pandas docs show the same case for a Series: `pd.Series([np.nan]).sum()` is 0.0, and with `min_count=1` it is nan.",
+    "e": "By default the sum of a column without any real values is 0, the same as the sum of no values at all. `min_count` is the number of real values that a result needs: with `min_count=1`, a column with none gives NaN (missing), so the report can say that there is no data. North has two real values, so its total stays 2305.5.",
     "w": [
       "",
       "With `skipna=False`, any missing value makes the result missing, so north becomes NaN too, because of the day it has no number for.",
@@ -762,7 +762,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "`pivot` only reshapes: it puts each value in its cell, and when two rows share a week and a store it raises the error instead of choosing one. Its docs point you to `pivot_table` when you need to aggregate, that is, to combine several rows into one value. `pivot_table` takes the mean of each cell unless `aggfunc` names another function. Units and money almost always need `aggfunc=\"sum\"`, so name the function every time, and check that the table adds up to the column.",
+    "e": "`pivot` only reshapes: when two rows share a week and a store, it raises the error instead of choosing one. `pivot_table` combines the rows of a cell, and takes their mean unless `aggfunc` names another function. Units and money almost always need `aggfunc=\"sum\"`, so name the function every time, and check that the table adds up to the column.",
     "w": [
       "",
       "The default `aggfunc` of `pivot_table` is the mean, not the sum, so the cell shows 32.5.",
@@ -836,7 +836,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "Since pandas 3.0, Copy-on-Write is the only mode: anything you select from `df`, such as `df[\"refund\"]`, behaves as a copy of its own. An inplace method called on it changes that copy, which nothing keeps, so `df` stays as it was. The pandas migration guide shows the same case with `replace`. Assign the result back to the column, or call the method on `df` itself, for example `df.fillna({\"refund\": 0}, inplace=True)`. This is a different trap from chained assignment, `df[\"refund\"][mask] = 0`, which sets values through two selections.",
+    "e": "Since pandas 3.0, Copy-on-Write is the only mode: anything you select from `df`, such as `df[\"refund\"]`, behaves as a copy of its own. An inplace method called on it changes that copy, which nothing keeps, so `df` stays as it was. Assign the result back to the column, or call the method on `df` itself, for example `df.fillna({\"refund\": 0}, inplace=True)`.",
     "w": [
       "",
       "`isna()` reads `df` as it is now. The inplace call changed only the object that `df[\"refund\"]` returned, not `df`.",

@@ -278,7 +278,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       1
     ],
-    "e": "0.5 has 40 wrong of 800, and that is 5%. 0.7 has 5 of 600. The true rate is then probably between 0.4% and 1.9%, so it keeps the limit with a little room. With 12 wrong of 600 you would be exactly at 2%, and the true rate could be 3.5%. 0.9 makes fewer mistakes, but then people must answer 700 questions. Also ask what a wrong answer costs. The limit should come from there.",
+    "e": "0.5 has 40 wrong of 800, which is 5%. 0.7 has 5 of 600: the true rate is then probably between 0.4% and 1.9%, so it keeps the limit with a little room. With 12 wrong of 600 you would be exactly at 2%, and the true rate could be 3.5%. 0.9 makes fewer mistakes, but people must then answer 700 questions. The limit should come from what a wrong answer costs.",
     "w": [
       "40 of 800 is 5%, more than twice the limit.",
       "",
@@ -386,7 +386,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       1
     ],
-    "e": "First, 2 more of 100 can be luck. Test with more questions before anybody pays three times as much. If the gain is real, right answers, time and cost belong in one table. For a legal question, two more right answers of 100 may be worth it. On the phone, nine seconds of silence are too long. If only some questions need the better version, send only those there. Anthropic's guide lists speed and cost per task next to the error rate, as things that a fixed set of test cases can track.",
+    "e": "First, 2 more of 100 can be luck, so test with more questions before anybody pays three times as much. If the gain is real, put right answers, time and cost in one table: for a legal question, two more right answers of 100 may be worth it. If only some questions need the better version, send only those there. Anthropic's guide also tracks speed and cost per task next to the error rate.",
     "w": [
       "Not if the customer hangs up before the answer comes.",
       "",
@@ -422,7 +422,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       1
     ],
-    "e": "Agreement mixes two numbers. When only 20 of 100 answers fail, a judge that passed everything would still agree on 80. So count the two kinds of answers apart. The true positive rate is the share of real failures that the judge catches: 10 of 20, or 50 percent. The true negative rate is the share of good answers that it passes: 80 of 80. Hamel Husain's evals FAQ, which counts a failure as the positive case, says to measure both against labels from people. It also says to tune the judge on one part of your labels and to keep another part aside for the final check, so that you don't fool yourself.",
+    "e": "Agreement mixes two numbers: with 20 failures in 100, a judge that passed everything would still agree on 80. So count apart. The true positive rate is the share of real failures that it catches: 10 of 20, or 50 percent. The true negative rate is the share of good answers that it passes: 80 of 80. Tune the judge on one part of your labels, and keep another part aside for the final check.",
     "w": [
       "A judge that passed every answer would agree on 80 here. Agreement hides which kind of mistake it makes.",
       "",
@@ -458,7 +458,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       1
     ],
-    "e": "This is error analysis. You read traces, write down each problem in your own words, and count the kinds. A trace is the full record of one conversation or run: the input, every step and the answer. Hamel Husain's evals FAQ calls error analysis the most important activity in evals, and warns that generic scores waste time and give false confidence. The checks that you build afterwards then measure the failures that your product really has, such as a wrong refund window.",
+    "e": "This is error analysis: you read traces, write down each problem in your own words, and count the kinds. A trace is the full record of one conversation or run: the input, every step and the answer. Hamel Husain's evals FAQ calls it the most important activity in evals, and warns that generic scores waste time and give false confidence. Checks built afterwards measure the failures your product really has.",
     "w": [
       "A generic score can go up while the real failure, such as a wrong refund rule, stays.",
       "",
@@ -530,7 +530,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       1
     ],
-    "e": "Each fixed failure becomes a case in your regression set: the cases that already work, which you run before every release. Hamel Husain's evals FAQ says that the evals for CI, the checks that run on every change, are small and built from known failures, and that code checks are better than an LLM judge wherever they work. Anthropic's guide to agent evals adds that such a set should pass nearly 100 percent of the time.",
+    "e": "Each fixed failure becomes a case in your regression set: the cases that already work, which you run before every release. Hamel Husain's evals FAQ says that the checks that run on every change (CI) are small and built from known failures, and that code checks are better than an LLM judge wherever they work. Anthropic's guide adds that such a set should pass nearly 100 percent of the time.",
     "w": [
       "A line in the prompt is not a test. The next change to the prompt or the model can bring the mistake back.",
       "",
@@ -564,7 +564,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "Zheng and others studied LLM judges in 2023 and named three biases: position bias (favoring an answer because of where it stands), verbosity bias (favoring the longer answer) and self-enhancement bias (favoring answers from the judge's own model). One remedy that they tried for position bias is to ask in both orders and to count a win only when the two verdicts agree. They also found that a strong judge agreed with people more than 80 percent of the time, about as often as people agree with each other.",
+    "e": "LLM judges have three known biases: position (where an answer stands), verbosity (the longer answer) and self-enhancement (answers from the judge's own model). One remedy for position bias is to ask in both orders, and to count a win only when the two verdicts agree. The same 2023 study found that a strong judge agreed with people more than 80 percent of the time, about as often as people agree with each other.",
     "w": [
       "",
       "Length didn't change here. Only the order changed, and the verdict changed with it.",
@@ -634,7 +634,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "Recall at k asks: of the passages that answer a question, how many are in the first k results? With one right passage per question, a question scores 1 if its passage is in the top 5 and 0 if it isn't. Eight questions score 1 (ranks 1, 3, 2, 1, 5, 1, 4 and 2), and q3 and q6 score 0, so recall at 5 is 8 / 10 = 0.8. Hamel Husain's evals FAQ treats retrieval as a search problem, and suggests recall at k on your own questions, each paired with the passages that answer it.",
+    "e": "Recall at k asks: of the passages that answer a question, how many are in the first k results? With one right passage per question, a question scores 1 if its passage is in the top 5 and 0 if it isn't. Eight questions score 1 (ranks 1, 3, 2, 1, 5, 1, 4 and 2), and q3 and q6 score 0, so recall at 5 is 8 / 10 = 0.8.",
     "w": [
       "",
       "That is recall at 3. It leaves out q7 (rank 5) and q9 (rank 4).",
@@ -670,7 +670,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "For each question, take 1 divided by the rank of the first passage that answers it. Rank 1 gives 1, rank 2 gives 0.5, rank 5 gives 0.2, and a question with no right passage in the list gives 0. Then average over all 10 questions: (1 + 0.33 + 0 + 0.5 + 1 + 0 + 0.2 + 1 + 0.25 + 0.5) / 10 = 4.78 / 10, about 0.48. It rewards a right passage near the top, which matters when only the first few passages go to the model. Hamel Husain's evals FAQ describes it as how high up the first relevant document is.",
+    "e": "For each question, take 1 divided by the rank of its first right passage, and 0 if the list has none. Then average over all 10 questions: (1 + 0.33 + 0 + 0.5 + 1 + 0 + 0.2 + 1 + 0.25 + 0.5) / 10 = 4.78 / 10, about 0.48. It rewards a right passage near the top, which matters when only the first few go to the model.",
     "w": [
       "",
       "That divides by 8 and leaves out q3 and q6. A question whose passage was never found counts as 0.",

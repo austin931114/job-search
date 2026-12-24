@@ -173,7 +173,14 @@
       ],
       q: "A supplemental question asks how many years you have written SQL queries against relational databases, with bands of none, under 1, 1 to 3, 3 to 5, and 5 or more. You have about 4 years. What do you pick, and what must the application show?",
       a: "I pick 3 to 5 years, because that's what my work history can prove, and a county checks the answer against the application. Picking 5 or more would look better for a moment, but Fairfax can reject false statements, and Prince William credits only answers that the work sections verify. So the duties for each job must name SQL in plain words, for example: wrote SQL queries in PostgreSQL to build daily reports and check pipeline data, about 20 hours a week. Each job also needs its start and end dates and its hours a week, because Fairfax counts 2,080 hours as one year and ignores hours over 40 a week. If a job was part-time, I list its real hours, so the total still adds up. And I never write \"see resume\", which Loudoun says it won't consider.",
+      short: "With about 4 years, the answer is 3 to 5, because a county checks it against the work history, and Fairfax can reject false statements. The duties for each job must name SQL in plain words: what I wrote, and what it was for. Each job also needs its dates and hours a week, because Fairfax counts 2,080 hours as one year. And I never write \"see resume\", which Loudoun won't consider.",
+      points: ["**Pick 3 to 5.** It's the band that the work history can prove.", "**Don't inflate.** Fairfax can reject false statements, and Prince William credits only answers that the work sections verify.", "**Name SQL.** In each job's duties, say in plain words what you wrote and what it was for.", "**Dates and hours.** Give both for each job, because Fairfax counts 2,080 hours as one year.", "**No \"see resume\".** Loudoun says it won't consider it."],
       basis: "know",
+      next: [
+        { q: "Part of that work was part-time?", a: "Give the real hours a week for each job: Fairfax prorates part-time work, counts 2,080 hours as a year, and ignores hours over 40 a week [[ffx_equiv]]." },
+        { q: "You spot a mistake after you apply?", a: "For a Virginia state job, withdraw the application and resubmit it while the job is open, because no other change is allowed [[va_jobs]]. So treat it as final before you send it." },
+        { q: "The posting names no test?", a: "Prepare for an exercise anyway: on 2026-12-23, 67 of 71 open Fairfax postings said the panel may include one, 21 of them a practical one [[ffx_board]]. Loudoun uses assessments, technical tests or writing samples for certain positions [[loudoun_board]]." }
+      ],
       s: "ffx_ch5 pwc_it ffx_equiv loudoun_board"
     },
     {
@@ -212,7 +219,14 @@
       ],
       q: "A county panel hands you a spreadsheet of 2,000 service requests, each with a date, a district and a status, and asks for the three districts with the slowest closing times this year, in 20 minutes. Say your steps out loud.",
       a: "First I restate the task and ask one question: does slowest mean the average or the median days to close? If they leave it to me, I use the median, because a few very old requests can distort an average, and I say so. Then I check the data: blank or impossible dates, duplicate request numbers, and requests still open, which have no closing time and should be counted separately, not dropped silently. I add a column for days to close, filter to this year, and build a small summary table, one row per district, with MEDIAN over FILTER for the median and COUNTIFS for the number of requests. A pivot table would do for an average, but it has no median. Then I sort, take the top three, and check their counts, because a district with five requests isn't a reliable result. Last, I explain it plainly: these three take longest, here's how many requests each had, and here's what I'd check next.",
+      short: "First I ask whether slowest means average or median days to close; if it's left to me, I use the median, because a few very old requests can distort an average. Then I check for blank dates, duplicates and requests still open. I add a column for days to close, filter to this year, and get the median and the count per district. Last, I sort, take the top three, and explain the result plainly.",
+      points: ["**Average or median.** Ask once, and use the median if it's left to you.", "**Check the data.** Look for blank or impossible dates and duplicates, and count open requests separately.", "**Build a table.** Days to close, this year only, with the median and the count for each district.", "**Check the counts.** A district with five requests isn't a reliable result.", "**Explain it plainly.** Which three take longest, how many requests each had, and what you'd check next."],
       basis: "know",
+      next: [
+        { q: "The task is unclear, and nobody can answer?", a: "Choose one reading, say your assumption out loud, and go on. In the spreadsheet task that's the median, because a few very old requests can distort an average." },
+        { q: "How will the exercise be run?", a: "Ask HR, because no county page says whether it's taken at home or on site. Ask too whether it's proctored, and whether it's pass or fail or ranked." },
+        { q: "An outside vendor runs it?", a: "Use Chrome and a wired connection, and close other programs: that's what eSkill, one vendor that sells such tests, recommends. It reports scores only to the employer, so ask HR if you want yours [[eskill]]." }
+      ],
       s: "ffx_spec loudoun_da"
     },
 

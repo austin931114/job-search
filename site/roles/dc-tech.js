@@ -178,7 +178,7 @@ window.ROLES.push({
       "tier": "more",
       "minutes": 40,
       "name": "Rack, power, and cabling",
-      "why": "The EZSVS posting asks for power, airflow and optical knowledge. Learn rack units, A and B feeds, blanking panels, fiber types and fiber cleaning.",
+      "why": "The expired 2024 EZSVS posting asked for optical communication and listed power and airflow knowledge as an asset. Learn rack units, A and B feeds, blanking panels, fiber types and fiber cleaning.",
       "links": [
         [
           "Terms",
@@ -310,7 +310,7 @@ window.ROLES.push({
     }
   ],
   "skip": [
-    "<b>A CompTIA certification before applying.</b> The EZSVS posting lists A+ and CCNA as an asset, not a requirement. The study guide uses the A+ and Server+ objectives as a topic map only.",
+    "<b>A CompTIA certification before applying.</b> The expired 2024 EZSVS posting listed A+ and CCNA as an asset, not a requirement. The study guide uses the A+ and Server+ objectives as a topic map only.",
     "<b>Electrical theory.</b> Technicians are not qualified electrical workers. Know where your scope ends.",
     "<b>The background</b> at the bottom of this page."
   ],

@@ -537,8 +537,8 @@
   };
 
   D['power-redundancy'] = {
-    title: 'N, N+1, 2N, and 2N+1',
-    caption: 'N is the number of units the load needs. Here the load needs 3 units of 500 kW each, 1,500 kW in all. Every extra unit raises cost and lowers the share of installed capacity you may use: in 2N, each side may run at no more than 50% so that one side can carry everything.',
+    title: 'N, N+1, 2N, and 2(N+1)',
+    caption: 'N is the number of units the load needs. Here the load needs 3 units of 500 kW each, 1,500 kW in all. Every extra unit raises cost and lowers the share of installed capacity you may use: in 2N, each side may run at no more than 50% so that one side can carry everything. 2(N+1) is often written 2N+1, but some sources use 2N+1 for one spare in total.',
     w: 760, h: 276,
     qs: ['pw-05', 'pw-06', 'pw-07', 'pw-12', 'pw-13', 'cp-11'],
     body: function () {
@@ -546,7 +546,7 @@
         ['N', '3 units installed', 'No spare.', 'One failure drops load.', [[3, 0]], '100%'],
         ['N+1', '4 units installed', 'One spare unit.', 'Survives one failure.', [[3, 1]], '75%'],
         ['2N', '6 units installed', 'Two full systems, A and B.', 'Survives the loss of a side.', [[3, 0], [3, 0]], '50%'],
-        ['2N+1', '8 units installed', 'Two N+1 systems.', 'A side can fail during upkeep.', [[3, 1], [3, 1]], '37.5%']
+        ['2(N+1)', '8 units installed', 'Two N+1 systems.', 'A side can fail during upkeep.', [[3, 1], [3, 1]], '37.5%']
       ];
       P.forEach(function (p, i) {
         var x = 6 + i * 188;
