@@ -89,6 +89,7 @@ Typical: at least 5 conversations (the panel is a series of 1:1s) plus The Chall
 Study sheet for the job family: [AI engineer](../../site/prepare.html?job=ai-eng)
 
 - More important: [Walk me through your project](../../site/subject.html?id=project) `project`: review checks prior work, and the hiring manager runs a 45-minute deep dive.
+- More important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data` and [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: production-quality Python, and building with AI by hand, are named in the posting.
 - More important: [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome`: The Challenge; its work task topic lists vCluster's Challenge.
 - More important: [Agents that act, and their limits](../../site/subject.html?id=agents) `agents`, [Assistants over documents (RAG)](../../site/subject.html?id=rag) `rag`, [Does the AI work? Test sets and graders](../../site/subject.html?id=aieval) `aieval`: the HR answer agent, grounded "in our handbook and policies", and knowing where LLM workflows break.
 - More important: [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api`: Ashby, Rippling and Slack integrations and webhook triggers.
@@ -105,7 +106,7 @@ Study sheet for the job family: [AI engineer](../../site/prepare.html?job=ai-eng
 - More important: [Building an MCP server](../../site/subject.html?id=mcp-build) `mcp-build`: the MCP connections to Ashby, Rippling, Carta and Notion that the posting names.
 - More important: [Queues, retries, limits and caches](../../site/subject.html?id=design-blocks) `design-blocks`: webhooks are named in the posting; a webhook that fires twice must not do its work twice. No reports either way.
 - Less important: [How sign-in works: Google login, company login and tokens](../../site/subject.html?id=signin) `signin`, [Languages in the posting that you do not use yet](../../site/subject.html?id=langs) `langs` (its JavaScript and TypeScript part; the posting takes Python instead) and [Discovery: what does the customer need?](../../site/subject.html?id=discovery) `discovery`: no reports either way.
-- Less important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`, [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`, [Why this job, and why them?](../../site/subject.html?id=why) `why`, [Your questions to them](../../site/subject.html?id=questions) `questions`, [Why you left, and what you have done since](../../site/subject.html?id=hire-leaving) `hire-leaving`.
+- Less important: [Why this job, and why them?](../../site/subject.html?id=why) `why`, [Your questions to them](../../site/subject.html?id=questions) `questions`, [Why you left, and what you have done since](../../site/subject.html?id=hire-leaving) `hire-leaving`.
 - Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: no reports either way; The Challenge may be a technical assessment of unknown kind.
 - Can skip: none. No evidence shows a round leaves out a topic the posting names.
 

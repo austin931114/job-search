@@ -96,6 +96,7 @@ Study sheet for the job family: [Procurement and buying](../../site/prepare.html
 In order of importance:
 - More important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`: every reported supply chain loop is mostly behavioral.
 - More important: [Vendors, contracts and buying](../../site/subject.html?id=vendors) `vendors`: RFI and RFP, supplier evaluation and scorecards are named.
+- More important: [Lead times, stock and freight](../../site/subject.html?id=dc-supply) `dc-supply`: ensuring continuity of supply is a named duty; freight terms may come up.
 - More important: [Negotiating with suppliers](../../site/subject.html?id=negotiate) `negotiate`: pricing and negotiation strategy is named.
 - More important: [Change orders and cost reports](../../site/subject.html?id=changes) `changes`: routing change orders and watching their impact is named.
 - More important: [Construction bids and subcontracts](../../site/subject.html?id=bids) `bids`: the role buys for construction projects.
@@ -104,9 +105,8 @@ In order of importance:
 - More important: [Delays and recovery schedules](../../site/subject.html?id=delay) `delay`: communicating delays and running contingency measures is named.
 - More important: [Supply chain cases out loud](../../site/subject.html?id=sc-case) `sc-case`: a Microsoft sourcing panel asked "how would you handle this" scenarios; work the switchgear case in its order.
 - More important: [From the offer to your first day](../../site/subject.html?id=hire-checks) `hire-checks`: the posting requires the Microsoft Cloud Background Check on hire and every two years after, a gate before day one.
-- Less important: [Lead times, stock and freight](../../site/subject.html?id=dc-supply) `dc-supply`: continuity of supply; freight terms may come up.
+- More important: [Stakeholders and status reports](../../site/subject.html?id=pm-people) `pm-people`: working with senior stakeholders is a named duty; how to tell them about a delay.
 - Less important: [Excel](../../site/subject.html?id=excel) `excel`: bid comparisons and scorecards are often built in Excel; not named in the posting.
-- Less important: [Stakeholders and status reports](../../site/subject.html?id=pm-people) `pm-people`: telling stakeholders about delays.
 - Less important: [Capex, opex and budget tracking](../../site/subject.html?id=capex) `capex` and [MRP, shortages and expediting](../../site/subject.html?id=mrp) `mrp`: budget and material planning context.
 - Less important: [The owner's side of capital projects](../../site/subject.html?id=pm-capital) `pm-capital`: Microsoft is the owner on these builds; who signs what, and the long-lead electrical gear.
 - Less important: [Cloud, data centers and chips](../../site/subject.html?id=ind-dc) `ind-dc`: Microsoft is in its table, with about $170 billion of capital spending in 2026; for "why Microsoft".

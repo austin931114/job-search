@@ -126,10 +126,10 @@ In order of importance:
 - More important: [Fintech: payments, lending, identity and insurance](../../site/subject.html?id=ind-fin) `ind-fin`: the guide asks you to know what sets Navy Federal apart from other financial firms; it explains credit unions, with a sentence for Navy Federal.
 - More important: [Tell me about yourself](../../site/subject.html?id=hire-intro) `hire-intro`: the guide asks for an elevator pitch about you, your goals and how you will contribute.
 - More important: [What do you know about our industry?](../../site/subject.html?id=ind-how) `ind-how`: the one-minute shape for the guide's top tip, what sets Navy Federal apart; `ind-fin` has the facts.
+- More important: [Azure operations](../../site/subject.html?id=azure) `azure`: experience with Microsoft Azure or Databricks is preferred.
 - Less important: [Technical basics for TPM interviews](../../site/subject.html?id=pm-techbasics) `pm-techbasics`: its master data section explains data stewards, golden records and lineage, the words of this job.
 - Less important: [Analyst interviews: what each employer does](../../site/subject.html?id=rounds-analyst) `rounds-analyst`: it has a Navy Federal row (steps, the assessment rule, the AI rule); the start page files this title under the Data analyst sheet.
 - Less important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: Navy Federal asks you to avoid AI tools in interviews.
-- Less important: [Azure operations](../../site/subject.html?id=azure) `azure`: Azure is preferred, not required.
 - Less important: [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile`, [How a database works, and which kind to choose](../../site/subject.html?id=db-choose) `db-choose`, [Data for AI tools, and AI-written SQL](../../site/subject.html?id=aidata) `aidata`.
 - Less important: [dbt](../../site/subject.html?id=dbt) `dbt` and [Spark and Kafka](../../site/subject.html?id=stream) `stream`: not named in the posting.
 - Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: no reports either way.

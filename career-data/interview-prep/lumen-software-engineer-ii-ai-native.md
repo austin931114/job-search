@@ -111,12 +111,12 @@ In order of importance:
 - More important: [Recorded video and AI interviewers](../../site/subject.html?id=oa-video) `oa-video`: the Vervoe step mixes video answers with written and code tasks.
 - More important: [Languages in the posting that you do not use yet](../../site/subject.html?id=langs) `langs`: most reports ask Java basics and OOP, and the posting accepts Java, JavaScript or TypeScript.
 - More important: [Frontend basics: a streamed AI answer, Angular, React and Node.js](../../site/subject.html?id=frontend) `frontend`: a small page in front of an AI prototype that calls your backend; the posting names frontend work, and a likely task is a small prototype.
+- More important: [AWS core services](../../site/subject.html?id=aws-core) `aws-core` and [Azure operations](../../site/subject.html?id=azure) `azure`: the posting prefers familiarity with a cloud platform such as Azure, AWS or Google Cloud; one is enough.
 - Less important: [AI and software engineer interviews, and the rules on AI tools](../../site/subject.html?id=rounds-ai) `rounds-ai`: its Lumen row gives the Vervoe step and the rounds; no Lumen rule on AI tools was found.
 - Less important: [Work style surveys, simulations and games](../../site/subject.html?id=oa-self) `oa-self`: Lumen's audit of its Vervoe scores lists five personality scales beside the skills, so a work style part is possible.
 - Less important: [Git](../../site/subject.html?id=git) `git`: modern engineering tools are preferred.
 - Less important: [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome`: not reported, but a prototype task would fit the role.
 - Less important: [How to answer a design question](../../site/subject.html?id=design-how) `design-how`: for "how would you build it" questions.
-- Less important: [AWS core services](../../site/subject.html?id=aws-core) `aws-core` and [Azure operations](../../site/subject.html?id=azure) `azure`: a cloud platform is preferred, not required.
 - Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: the posting asks for 0 to 2 years; say why this level and this work.
 - Less important: [Cloud, data centers and chips](../../site/subject.html?id=ind-dc) `ind-dc`: Lumen is in its table, selling fiber to businesses; for "why Lumen".
 - Can skip: none. No source shows a round that leaves one of these out.

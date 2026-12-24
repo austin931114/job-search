@@ -107,7 +107,7 @@ In order of importance:
 - More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: present to technical and non-technical people, named in the posting.
 - More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: the posting prefers Foundry or AIP, and the form asked about Foundry.
 - More important: [AI at work: use cases, value and rules](../../site/subject.html?id=ai-biz) `ai-biz`: the posting names AI solutions, adoption and measuring the value delivered.
-- Less important: [Data modeling](../../site/subject.html?id=model) `model`: the posting prefers modeling experience; no reports either way.
+- More important: [Data modeling](../../site/subject.html?id=model) `model`: deep experience with data, modeling included, is named in the posting; no reports either way.
 - Less important: [Talk to leaders about risk and cost](../../site/subject.html?id=risk) `risk`: deployment governance, surfacing risks.
 - Less important: [Forward deployed interviews, round by round](../../site/subject.html?id=rounds-fde) `rounds-fde`: how Palantir-style loops run.
 - Less important: [Implementation delivery: test, go live, hand over](../../site/subject.html?id=pm-implement) `pm-implement`: one strategist owns a client's delivery end to end; no reports either way.

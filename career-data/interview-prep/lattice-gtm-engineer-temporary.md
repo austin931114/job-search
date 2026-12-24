@@ -120,6 +120,7 @@ In order of importance:
 - More important: [Sales and revenue operations: the rounds](../../site/subject.html?id=rounds-revops) `rounds-revops`.
 - More important: [Does the AI work? Test sets and graders](../../site/subject.html?id=aieval) `aieval` and [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`.
 - More important: [SQL](../../site/subject.html?id=sql) `sql`, [Practical code on messy data](../../site/subject.html?id=code-data) `code-data` and [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api`.
+- More important: [Connect two systems](../../site/subject.html?id=design-connect) `design-connect` and [Queues, events and workflows](../../site/subject.html?id=messages) `messages`: integrations and workflow orchestration tools are named among the things you would build.
 - More important: [Improve a dashboard](../../site/subject.html?id=dash) `dash`, [Business cases: why did this number move?](../../site/subject.html?id=bizcase) `bizcase`, [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile` and [Data quality](../../site/subject.html?id=quality) `quality`: executive KPI reporting and anomaly detection.
 - More important: [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome`.
 - More important: [Break down a vague problem](../../site/subject.html?id=vague) `vague`, [Walk me through your project](../../site/subject.html?id=project) `project` and [Stakeholders and status reports](../../site/subject.html?id=pm-people) `pm-people`: roadmaps, priorities and alignment.
@@ -130,7 +131,7 @@ In order of importance:
 - More important: [Tableau and Looker](../../site/subject.html?id=looker) `looker`: the first two of the example BI tools in the posting.
 - Less important: [Building lead tools: enrich, score, send](../../site/subject.html?id=gtm-build) `gtm-build`: the sheet's core topic, but the posting names none of it; no reports either way.
 - Less important: [The sales operations case](../../site/subject.html?id=ops-case) `ops-case`: the common case in this job family; the posting names none.
-- Less important: [Assistants over documents (RAG)](../../site/subject.html?id=rag) `rag`, [AI app design: cost, speed and streaming](../../site/subject.html?id=aicost) `aicost`, [Connect two systems](../../site/subject.html?id=design-connect) `design-connect`, [Queues, events and workflows](../../site/subject.html?id=messages) `messages` (orchestration).
+- Less important: [Assistants over documents (RAG)](../../site/subject.html?id=rag) `rag` and [AI app design: cost, speed and streaming](../../site/subject.html?id=aicost) `aicost`: not named in the posting; no reports either way.
 - Less important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`, [Why this job, and why them?](../../site/subject.html?id=why) `why`, [Your questions to them](../../site/subject.html?id=questions) `questions`.
 - Less important: [B2B SaaS: seats, usage and outcome prices](../../site/subject.html?id=ind-saas) `ind-saas`: a 2025 recruiter screen asked about SaaS experience; NRR and seat prices.
 - Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: your years are in AI and data engineering, not revenue operations.

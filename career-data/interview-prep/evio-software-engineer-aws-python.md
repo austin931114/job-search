@@ -113,6 +113,7 @@ Study sheet for the job family: [Data engineer](../../site/prepare.html?job=data
 In order of importance:
 - More important: [Data pipelines: load, schedule, repair](../../site/subject.html?id=pipes) `pipes`: daily claims loads that can run twice without harm; MWAA is Airflow.
 - More important: [SQL](../../site/subject.html?id=sql) `sql` and [SQL follow-ups: broken queries, speed and self joins](../../site/subject.html?id=sql-more) `sql-more`: advanced SQL with window functions, and totals you can check.
+- More important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`: Python is the main language of the posting, so a live task on messy data is possible; no reports either way.
 - More important: [Warehouses: speed and cost](../../site/subject.html?id=warehouse) `warehouse`: Redshift speed and cost; its deeper texts cover Glue and Redshift on AWS.
 - More important: [Spark and Kafka](../../site/subject.html?id=stream) `stream`: Glue runs Spark; Kinesis is named.
 - More important: [Queues, events and workflows](../../site/subject.html?id=messages) `messages`, [Lambda](../../site/subject.html?id=lambda) `lambda` and [Ship a Lambda function: packages, versions and limits](../../site/subject.html?id=lambda-ship) `lambda-ship`: Step Functions and serverless functions.
@@ -127,7 +128,7 @@ In order of importance:
 - More important: [Medicare claims, drug claims and payment checks](../../site/subject.html?id=hc-payment) `hc-payment`: claims data is required: NDC codes, paid against reversed pharmacy claims, real-time adjudication, PBMs and rebates.
 - More important: [Slow queries, plans and indexes](../../site/subject.html?id=db-slow) `db-slow` and [Queues, retries, limits and caches](../../site/subject.html?id=design-blocks) `design-blocks`: tuning, caching and batching are named.
 - More important: [CloudWatch, X-Ray and CloudTrail](../../site/subject.html?id=watch) `watch` and [API Gateway](../../site/subject.html?id=apigw) `apigw`: monitoring, and the API layer the posting names.
-- Less important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`, [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle` and [Online tests](../../site/subject.html?id=tests) `tests`: no reports either way, and the posting names no test.
+- Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle` and [Online tests](../../site/subject.html?id=tests) `tests`: no reports either way, and the posting names no test.
 - Less important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`, [Why this job, and why them?](../../site/subject.html?id=why) `why`, [Your questions to them](../../site/subject.html?id=questions) `questions`.
 - Less important: [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay`: the recruiter call may cover pay; name a figure inside the posted range.
 - Less important: [AI and software engineer interviews, and the rules on AI tools](../../site/subject.html?id=rounds-ai) `rounds-ai`: how software engineer loops run elsewhere, since no Evio report exists.

@@ -115,8 +115,10 @@ Study sheet for the job family: [AI engineer](../../site/prepare.html?job=ai-eng
 In order of importance:
 - More important: [Walk me through your project](../../site/subject.html?id=project) `project`: the manager round asks for a project like this job and your proudest one.
 - More important: [Agents that act, and their limits](../../site/subject.html?id=agents) `agents`: agentic AI, tool calling and workflow agents are named in the posting.
+- More important: [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api`: connecting LLMs through APIs and tool calling is a named duty, and API design is a named skill; this subject is more about using APIs.
 - More important: [Does the AI work? Test sets and graders](../../site/subject.html?id=aieval) `aieval`: the posting asks you to test and validate agents.
 - More important: [Discovery: what does the customer need?](../../site/subject.html?id=discovery) `discovery`: user research, personas and requirements are named.
+- More important: [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics) `metrics`: adoption and measurable outcomes are part of the named duty.
 - More important: [Agile basics and writing a user story](../../site/subject.html?id=pm-agile) `pm-agile`: user stories, acceptance criteria and sprint planning are named.
 - More important: [SQL](../../site/subject.html?id=sql) `sql`: a minimum qualification.
 - More important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`: Python and data manipulation are named, and a short test is possible.
@@ -124,10 +126,8 @@ In order of importance:
 - More important: [Cloud, data centers and chips](../../site/subject.html?id=ind-dc) `ind-dc`: the posting asks for semiconductor industry experience; why memory is scarce, and a sentence for this job.
 - More important: [AI at work: use cases, value and rules](../../site/subject.html?id=ai-biz) `ai-biz`: adoption is named; the case to practice is an AI assistant for a business team, with a rollout plan.
 - More important: [Employer market: Micron](../../site/subject.html?id=market-micron) `market-micron`: what DRAM, NAND and HBM are and how they differ, who makes them and why prices swing; the posting asks for semiconductor industry experience.
-- Less important: [Data for AI tools, and AI-written SQL](../../site/subject.html?id=aidata) `aidata`: Snowflake and Cortex are preferred, not required.
-- Less important: [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics) `metrics`: for adoption and outcome measures.
-- Less important: [Data pipelines: load, schedule, repair](../../site/subject.html?id=pipes) `pipes` and [Data quality](../../site/subject.html?id=quality) `quality`: you partner with data engineering on both.
-- Less important: [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api`: API design is named; this subject is more about using APIs.
+- More important: [Data for AI tools, and AI-written SQL](../../site/subject.html?id=aidata) `aidata`: Snowflake Cortex is preferred in the posting.
+- More important: [Data pipelines: load, schedule, repair](../../site/subject.html?id=pipes) `pipes` and [Data quality](../../site/subject.html?id=quality) `quality`: working with data engineering on pipelines and data quality is a named duty.
 - Less important: [AI app design: cost, speed and streaming](../../site/subject.html?id=aicost) `aicost`: Micron measures AI payback, so cost can come up.
 - Less important: [Semiconductor fab basics](../../site/subject.html?id=fab) `fab`: the posting asks for semiconductor or related experience, but this team serves business functions.
 - Less important: [AI and software engineer interviews, and the rules on AI tools](../../site/subject.html?id=rounds-ai) `rounds-ai`: its row for this job says no process is printed; Micron's only AI rule found covers application materials.

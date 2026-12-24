@@ -113,8 +113,8 @@ In order of importance:
 - More important: [Data pipelines: load, schedule, repair](../../site/subject.html?id=pipes) `pipes`: ETL pipelines are named.
 - More important: [Speed reasoning tests: CCAT, Wonderlic, PI and SHL](../../site/subject.html?id=oa-speed) `oa-speed`: one Micron IE online assessment had reasoning questions of the IQ test kind; a test-prep vendor claims SHL.
 - More important: [Employer market: Micron](../../site/subject.html?id=market-micron) `market-micron`: DRAM versus NAND, what HBM is, and where Micron and its fabs stand, for questions about the products the fab makes.
+- More important: [Agents that act, and their limits](../../site/subject.html?id=agents) `agents`: a good understanding of agentic AI, or the will to learn it, is named in the posting.
 - Less important: [Excel](../../site/subject.html?id=excel) `excel`: common in IE work; not named in the posting.
-- Less important: [Agents that act, and their limits](../../site/subject.html?id=agents) `agents`: agentic AI is a preferred skill.
 - Less important: [Data quality](../../site/subject.html?id=quality) `quality` and [Log files and small scripts](../../site/subject.html?id=scripts) `scripts`: for root cause work on 24/7 systems.
 - Less important: [CodeSignal and HackerRank](../../site/subject.html?id=oa-code) `oa-code` and [AI tools, proctoring and disclosure in tests](../../site/subject.html?id=oa-ai) `oa-ai`: a prep site says HackerRank, 60 to 90 minutes, with no AI assistants allowed; Micron has not confirmed it, and SQL and Python are required.
 - Less important: [Cloud, data centers and chips](../../site/subject.html?id=ind-dc) `ind-dc`: its table has a row for this Manassas job; for "why Micron".

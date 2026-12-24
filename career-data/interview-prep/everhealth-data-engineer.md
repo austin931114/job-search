@@ -131,7 +131,7 @@ In order of importance:
 - More important: [The hiring manager screen](../../site/subject.html?id=hire-manager) `hire-manager`: one DrChrono process started with the hiring manager.
 - More important: [Monitoring, targets and alerts](../../site/subject.html?id=monitoring) `monitoring`, [Pipelines: build, test, release](../../site/subject.html?id=pipeline) `pipeline` and [Docker](../../site/subject.html?id=docker) `docker`: monitoring and alerting are a duty; CI/CD and containers are named as experience.
 - More important: [dbt](../../site/subject.html?id=dbt) `dbt`: dbt or a similar framework is named in the posting.
-- Less important: [Spark and Kafka](../../site/subject.html?id=stream) `stream`: AWS Glue, preferred in the posting, runs Spark; Spark itself is not named.
+- More important: [Spark and Kafka](../../site/subject.html?id=stream) `stream`: streaming or real-time frameworks (Kafka, Kinesis, Spark Streaming) are named in the posting.
 - Less important: [Agents that act, and their limits](../../site/subject.html?id=agents) `agents`: you build pipelines with agents, not agents themselves.
 - Less important: [Online tests](../../site/subject.html?id=tests) `tests` and [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: not named; no reports either way for data engineers.
 - Less important: [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader`, [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`, [Why this job, and why them?](../../site/subject.html?id=why) `why`, [Your questions to them](../../site/subject.html?id=questions) `questions`.

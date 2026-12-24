@@ -128,10 +128,11 @@ Study sheet for the job family: [Data analyst](../../site/prepare.html?job=data-
 - More important: [Healthcare: who pays whom, health data and the 2027 deadlines](../../site/subject.html?id=ind-health) `ind-health`: the EHR, clinical and billing data rules behind what the posting prefers; skilled nursing is in Health plans, networks and the numbers behind them.
 - More important: [Health plans, networks and the numbers behind them](../../site/subject.html?id=hc-plans) `hc-plans`: skilled nursing and senior living data, which the posting prefers: residents, census, MDS 3.0 and PDPM.
 - More important: [Online tests](../../site/subject.html?id=tests) `tests`: a SQL test is in every database report found.
+- More important: [Lead an incident](../../site/subject.html?id=incident) `incident`: taking part in the shared on-call rotation is a named duty.
+- More important: [Git](../../site/subject.html?id=git) `git` and [Log files and small scripts](../../site/subject.html?id=scripts) `scripts`: Git, and scripting in Bash or PowerShell, are preferred in the posting.
 - Less important: [Before any online test: the rules, the setup and the pace](../../site/subject.html?id=oa-start) `oa-start` and [CodeSignal and HackerRank](../../site/subject.html?id=oa-code) `oa-code`: in case the SQL test arrives as a timed online test; no reports either way on its platform.
-- Less important: [Lead an incident](../../site/subject.html?id=incident) `incident` and [After the incident](../../site/subject.html?id=postmortem) `postmortem`: the shared on-call rotation.
+- Less important: [After the incident](../../site/subject.html?id=postmortem) `postmortem`: the review after a bad on-call night; not named in the posting.
 - Less important: [Slow queries, plans and indexes](../../site/subject.html?id=db-slow) `db-slow` and [The server under the database](../../site/subject.html?id=db-server) `db-server`: a slow fix script, and the server under it.
-- Less important: [Git](../../site/subject.html?id=git) `git` and [Log files and small scripts](../../site/subject.html?id=scripts) `scripts`: Git, Bash or PowerShell are preferred.
 - Less important: [Onboarding and customer success](../../site/subject.html?id=onboarding) `onboarding`: imports for new customers.
 - Less important: [Analytics and BI interviews, round by round](../../site/subject.html?id=rounds-data) `rounds-data`, [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories` and [Why this job, and why them?](../../site/subject.html?id=why) `why`.
 - Less important: [Power BI](../../site/subject.html?id=powerbi) `powerbi`: only its paragraph on older Microsoft tools, which says what SSIS and SSRS are; old tests named them.

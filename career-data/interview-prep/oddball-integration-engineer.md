@@ -110,14 +110,15 @@ In order of importance:
 - More important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: Copilot and Claude Code, named in the posting.
 - More important: [AWS core services](../../site/subject.html?id=aws-core) `aws-core` and [Agile basics and writing a user story](../../site/subject.html?id=pm-agile) `pm-agile`: AWS and Agile ceremonies, named in the posting.
 - More important: [Healthcare data and privacy rules](../../site/subject.html?id=health) `health`: the job maps and loads CMS claims files, and health care data is a plus in the posting; HIPAA, the 837 and 835 claim files, HL7 and FHIR.
+- More important: [Healthcare: who pays whom, health data and the 2027 deadlines](../../site/subject.html?id=ind-health) `ind-health`: knowing healthcare or claims data is a plus in the posting: how a claim moves from provider to payer, what one claim line holds, and common denial reasons; the claims checks this team rebuilds are explained in Medicare claims, drug claims and payment checks.
 - More important: [Medicare claims, drug claims and payment checks](../../site/subject.html?id=hc-payment) `hc-payment`: the work is most likely on the CWF; how Part A and B claims flow and what the CWF checks before payment.
 - More important: [Moving data off a legacy system](../../site/subject.html?id=legacy-move) `legacy-move`: COBOL or mainframe work is a plus in the posting; reading copybook files and proving the new flow lost nothing.
-- Less important: [Git](../../site/subject.html?id=git) `git` and [Read and repair code you did not write](../../site/subject.html?id=code-read) `code-read`: code reviews.
+- More important: [Read and repair code you did not write](../../site/subject.html?id=code-read) `code-read`: taking part in code reviews is a named duty.
+- Less important: [Git](../../site/subject.html?id=git) `git`: the posting names code reviews, not Git itself.
 - Less important: [SQL](../../site/subject.html?id=sql) `sql`: ETL work; no reports either way.
 - Less important: [Docker](../../site/subject.html?id=docker) `docker`: fault cases reported for other Oddball roles.
 - Less important: [Public sector: budgets, contracts and deadlines](../../site/subject.html?id=ind-gov) `ind-gov`: Oddball is in its table; where federal money comes from, and what a continuing resolution or a shutdown does to the work.
 - Less important: [Implementation delivery: test, go live, hand over](../../site/subject.html?id=pm-implement) `pm-implement`: a parallel run compares old and new outputs, for proving the new claims flow matches the legacy one.
-- Less important: [Healthcare: who pays whom, health data and the 2027 deadlines](../../site/subject.html?id=ind-health) `ind-health`: how a claim moves from provider to payer, what one claim line holds, and common denial reasons; the claims checks this team rebuilds are explained in Medicare claims, drug claims and payment checks.
 - Less important: [Before any online test: the rules, the setup and the pace](../../site/subject.html?id=oa-start) `oa-start`: one Oddball software engineer report mentions a skills test, platform not known; ask which test it is.
 - Less important: [From the offer to your first day](../../site/subject.html?id=hire-checks) `hire-checks` and [Work authorization and citizenship](../../site/subject.html?id=hire-auth) `hire-auth`: the background check and Form I-9 after an offer, and the authorization questions every form asks.
 - Can skip: none. No source shows a round that leaves a listed topic out.

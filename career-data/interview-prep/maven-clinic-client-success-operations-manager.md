@@ -106,6 +106,7 @@ In order of importance:
 - More important: [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics) `metrics`: retention, churn and net revenue retention.
 - More important: [CRM data: duplicates, clean records and safe bulk changes](../../site/subject.html?id=crm-data) `crm-data`: Salesforce data integrity is a named duty.
 - More important: [Improve a dashboard](../../site/subject.html?id=dash) `dash` and [Business cases: why did this number move?](../../site/subject.html?id=bizcase) `bizcase`: quarterly reporting and narratives.
+- More important: [Tableau and Looker](../../site/subject.html?id=looker) `looker`: experience with Looker is named in the posting.
 - More important: [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile` and [Data quality](../../site/subject.html?id=quality) `quality`.
 - More important: [Related jobs: architect, implementation, integration, delivery](../../site/subject.html?id=rounds-similar) `rounds-similar`: what an account manager loop asks.
 - More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain` and [Written answers and ticket exercises](../../site/subject.html?id=writing) `writing`: employer communications and webinars.
@@ -116,10 +117,11 @@ In order of importance:
 - More important: [CRM setup and sales systems from the builder's side](../../site/subject.html?id=crm-admin) `crm-admin`: HubSpot segments (once called lists) and email campaign numbers, and what each one misses; the hiring manager may ask how to judge a campaign beyond its open rate.
 - More important: [HR and benefits data: recruiting funnels, headcount plans and enrollment](../../site/subject.html?id=hr-data) `hr-data`: eligibility files, enrollment and engagement rates, open enrollment and benefits brokers, the numbers behind the quarterly reports.
 - More important: [A book of accounts: renewals, contacts and upsell](../../site/subject.html?id=renewals) `renewals`: whitespace across a book of employer clients, a qualified lead for Sales, and buyers in HR, Benefits and Finance; the posting names whitespace and a revenue target.
+- More important: [Stakeholders and status reports](../../site/subject.html?id=pm-people) `pm-people`: working with several client stakeholders (HR, Benefits, Finance) is named.
 - Less important: [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome`: a case appears in some Maven loops; no reports either way for this role.
-- Less important: [Excel](../../site/subject.html?id=excel) `excel` and [Tableau and Looker](../../site/subject.html?id=looker) `looker`: Looker is a helpful skill in the posting.
+- Less important: [Excel](../../site/subject.html?id=excel) `excel`: Google Workspace is named, spreadsheets are not.
 - Less important: [Pipeline and forecast numbers](../../site/subject.html?id=salesops) `salesops` and [The sales operations case](../../site/subject.html?id=ops-case) `ops-case`: for the revenue target.
-- Less important: [Stakeholders and status reports](../../site/subject.html?id=pm-people) `pm-people`, [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools` (automation), [Walk me through your project](../../site/subject.html?id=project) `project`, [Your questions to them](../../site/subject.html?id=questions) `questions`.
+- Less important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools` (automation), [Walk me through your project](../../site/subject.html?id=project) `project`, [Your questions to them](../../site/subject.html?id=questions) `questions`.
 - Less important: [Healthcare: who pays whom, health data and the 2027 deadlines](../../site/subject.html?id=ind-health) `ind-health`: Maven sells care programs to employers and health plans; who pays whom.
 - Less important: [Health plans, networks and the numbers behind them](../../site/subject.html?id=hc-plans) `hc-plans`: who benefits brokers and consultants are and how they are paid, since they advise the employers that buy Maven.
 - Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: the posting asks for 5+ years in account management or customer success, and your client work is consulting.

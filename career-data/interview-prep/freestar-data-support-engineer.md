@@ -113,12 +113,12 @@ In order of importance:
 - More important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: Claude Code with checked output is required.
 - More important: [Data modeling](../../site/subject.html?id=model) `model`, [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api` and [Tableau and Looker](../../site/subject.html?id=looker) `looker`: data modeling, third-party API pulls and a BI tool are named.
 - More important: [Ad tech: the auction, the impression and two counts that disagree](../../site/subject.html?id=adtech) `adtech`: the posting names ad tech, and every ticket is about ad revenue.
+- More important: [Employer market: Freestar](../../site/subject.html?id=market-freestar) `market-freestar`: how the revenue share and the month-end money flow work, from partner estimates to the publisher payout; month-end reconciliation is a named duty.
 - More important: [Google Cloud for an AWS person](../../site/subject.html?id=gcp) `gcp`: BigQuery and Dataflow are named.
-- Less important: [dbt](../../site/subject.html?id=dbt) `dbt`: named only as nice to have.
+- More important: [dbt](../../site/subject.html?id=dbt) `dbt`: dbt-style data modeling is named as a nice-to-have.
 - Less important: [Support interviews, round by round](../../site/subject.html?id=rounds-support) `rounds-support`, [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`, [Why this job, and why them?](../../site/subject.html?id=why) `why`, [Your questions to them](../../site/subject.html?id=questions) `questions`; no reports either way.
 - Less important: [Ad tech: fees, privacy signals and the Google case](../../site/subject.html?id=ind-ad) `ind-ad`: for "why Freestar": who keeps how much of an ad dollar, the Google case and the Stagwell deal.
 - Less important: [Work style surveys, simulations and games](../../site/subject.html?id=oa-self) `oa-self`: the Culture Index Survey that the application asked about.
-- Less important: [Employer market: Freestar](../../site/subject.html?id=market-freestar) `market-freestar`: how the revenue share and the month-end money flow work, from partner estimates to the publisher payout; the posting names month-end reconciliation.
 - Can skip: none. No source shows a round that leaves a topic out.
 
 Missing from the site:
