@@ -56,6 +56,8 @@ Behind it is one shared knowledge base: a question, term, scenario or guide sect
 
 **The plan fits the time you have,** from 1 hour to 2 days, or no limit. It ends with the questions that did not fit. A job you applied to brings its own employer card. A second interview, or topics that you add, can join the same plan.
 
+**Two jobs with the same title can need different topics.** Under "Focus (optional)" on the start page, pick a specialty, such as Deployment, and the tools of the posting, such as Python and AWS. One line says what that changes. Without a focus, you get the standard plan of the job. "Edit topics" on a plan shows each of its topics with More, Normal and Off. For now, Cloud support engineer has specialties and tools.
+
 **One question per screen.** It asks first. Then it shows a 30-second answer, the key points and the common mistake, with the follow-up questions and the details closed below. The most important ideas have a chart. A quick review stops there, a deep dive opens the details too, and one tap switches.
 
 The 9 roles:
@@ -78,6 +80,7 @@ The role travels in the address: `site/quiz.html?role=analyst&topics=sql&start=1
 |---|---|
 | `site/index.html` | The start page: go on with the last plan, or pick the interview that is coming up |
 | `site/plan.html` | One plan: its sets of 5 questions, what is done, and the one next step. Each set is a mix of reading, a mock interview, a quick quiz and tasks, and is practiced on `practice.html`. `?job=fde&kind=tech&time=1d` for a job family, `?card=<id>` for a job in the tracker |
+| `site/edit.html` | Edit topics: the topics of one plan by area, why each is there, and More, Normal or Off for each. A search adds any other topic, and Undo takes a tap back. The same addresses as `plan.html` |
 | `site/learn.html` | One question at a time: the question, its answer, then "Got it" or "Not yet". `?topic=dns` opens a topic, `?topic=dns&q=network%23dns` one question of it. The last screen of a topic holds the rest: more questions, short questions, commands and tasks |
 | `site/topics.html` | All topics in 21 groups, and the search over questions, topics, tasks, employers and words |
 | `site/practice.html` | Where practice starts, in three choices: what (the plan, the whole job, any topics, what was missed), how (read the answers, mock interview, quick quiz, tasks, one or several in a row) and how many |
@@ -115,6 +118,7 @@ The old folders now hold only small pages with the old file names, which open th
 | `site/sync.js` | The same plan, stories, drafts and settings on every device, through `serve.js` |
 | `site/marks.js` | Highlights and Important marks. They are entries of the answer log, so they go to every device that uses `serve.js` |
 | `site/data/plans.js`, `site/plan.js` | The rounds and the times to choose from, the topics that each round covers, the time of the interview, and the plans you made yourself. The sets of a plan are made in `site/ask.js`. `build` in `plan.js` is the older plan of timed blocks: only `check-data.js`, `tools/plan-gaps.js`, `tools/study-modes.js`, some tests and old links to a quiz still use it |
+| `site/data/focus.js`, `site/focus.js` | The specialties and tools of a plan's focus, one entry each: the jobs it fits, the topics it brings forward, the topics that go to extra without it, the words that find it in a posting, and its source. `focus.js` draws the buttons and says what they do. How the parts of a plan count, and in which order, is in one place: `levels` in `site/plan.js` |
 | `site/data/cards.js` | The employer cards, written by `tools/card-digest.js` from `career-data/interview-prep/`. Don't edit it by hand |
 | `site/data/topics.js` | Every topic id with its name |
 | `site/roles/<role>.js` | One profile per role: topics in study order with tier, minutes and the guide sections each one places (`guide`, then the `guides` list) or the interview guide it links to (`interview`), the study plan, page text, scenario types and rules, checklist and background. The pages now read only the topics, the related roles, the short names of the tiers and the advice for each kind of task (`scenarioHow`). The other texts are from before the rebuild of 2026-12-23, and no page shows them |
@@ -262,6 +266,7 @@ Every number is a labelled setting in `site/learn/review.js`. They are design ch
 | `research/53-gaps-markets-2026-12-23.md` | Market primers for 22 employers: what the company sells, to whom, how it earns money and who it competes with |
 | `research/54-learning-skills-2026-12-23.md` | Learning skills for AI assistants that were read and checked, and what they changed on the site |
 | `research/55-interview-first-rebuild-2026-12-23.md` | The rebuild around the interview question: which duplicate parts, topics and quiz questions were merged, and what was compared and kept apart |
+| `research/63-cloud-support-specialties-2026-12-24.md` | The specialties of cloud support engineers at AWS: which are real, what each one needs, whether the site has it, and the tools that postings name. The source of `site/data/focus.js` |
 
 ## How reliable the content is
 

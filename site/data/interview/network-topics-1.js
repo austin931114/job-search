@@ -1001,7 +1001,7 @@
       title: "The path of a request, said out loud",
       terms: ["internet-gateway", "network-acl", "security-group", "target-group", "http-502", "http-504"],
       what: "Before your app sees a request, it passes the internet gateway, firewalls and a load balancer. Each stop fails in its own way, so the error tells you how far the request came.",
-      why: "\"The site is down\" with nothing else is a common way for a case to start, and the error tells you how far the request got. Security groups, network ACLs and route tables are not named in postings or reports, but the research keeps them high because many faults inside a VPC come from them.",
+      why: "\"The site is down\" with nothing else is a common way for a case to start, and the error tells you how far the request got. Many faults inside a VPC come from security groups, network ACLs and route tables.",
       table: {
         head: ["Stop", "What happens there", "If it fails, you see"],
         rows: [
@@ -1297,7 +1297,7 @@
       title: "Security groups and network ACLs",
       terms: ["security-group", "network-acl", "stateful-firewall", "vpc-flow-logs", "reachability-analyzer", "eni"],
       what: "A security group is a stateful firewall on the network card of an instance: it has only \"allow\" rules, and it lets replies through by itself. A network ACL is a stateless firewall around a subnet: it has \"allow\" and \"deny\" rules, and it needs a rule for each direction.",
-      why: "Security groups and network ACLs are not named in postings or interview reports, but the research keeps them high because many faults inside a VPC come from them. Firewalls in general are named in 9 of 24 AWS cloud support postings.",
+      why: "Candidates for support and cloud jobs report this question, and many faults inside a VPC come from these two. An AWS posting for security support names security groups (job 10636315), and firewalls in general are named in 9 of 24 AWS cloud support postings.",
       table: {
         head: ["", "Security group", "Network ACL"],
         rows: [

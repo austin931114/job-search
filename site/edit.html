@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Edit topics</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="ui.css">
+<link rel="icon" href="data:,">
+<style>
+/* This page only: the areas with a switch, the topics with three choices, and the bar that says what a tap did. */
+main.one { padding-bottom: 9rem; }
+.stepline { margin: 0; }
+.find { margin: 1.1rem 0 0.4rem; }
+#topicFind { width: 100%; box-sizing: border-box; min-height: 48px; margin: 0; padding: 0.4rem 0.9rem; font: inherit; font-size: 1rem; color: var(--text); background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+.hint { margin: 0 0 1rem; color: var(--muted); font-size: 0.94rem; line-height: 1.45; }
+.area { position: relative; border-bottom: 1px solid var(--hair); }
+.area > details.fold { border: 0; }
+.area > details.fold > summary { min-height: 58px; padding-right: 66px; }
+.area > details.fold > summary > span { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 1rem; flex: 1; margin: 0; color: var(--text); font-weight: 600; font-size: 1rem; }
+.area > details small { color: var(--muted); font-weight: 400; font-size: 0.88rem; }
+.area > .switch { position: absolute; right: 0; top: 7px; }
+#rest .area:last-child { border-bottom: 0; }
+.switch { width: 54px; height: 44px; min-height: 0; margin: 0; padding: 0; border: 0; background: none; cursor: pointer; }
+.switch::before { content: ""; position: absolute; inset: 8px 3px; border-radius: 99px; background: var(--hair-strong); transition: background-color 0.15s var(--ease-out); }
+.switch::after { content: ""; position: absolute; top: 10px; left: 5px; width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3); transition: transform 0.15s var(--ease-out); }
+.switch[aria-checked="true"]::before { background: var(--good); }
+.switch[aria-checked="true"]::after { transform: translateX(20px); }
+.topics { list-style: none; margin: 0 0 1rem; padding: 0; background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); }
+.topics:empty { display: none; }
+.topics li { display: flex; align-items: center; gap: 0.6rem 1rem; max-width: none; margin: 0; padding: 0.7rem 1rem; }
+.topics li + li { border-top: 1px solid var(--hair); }
+.topics .t { flex: 1; min-width: 0; line-height: 1.35; }
+.topics .t b { display: block; font-weight: 600; }
+.topics .t small { display: block; margin-top: 0.1rem; color: var(--muted); font-size: 0.88rem; }
+.topics .off b { color: var(--muted); font-weight: 400; }
+.topics .btn { flex: none; min-height: 44px; }
+.three { flex: none; display: flex; border: 1px solid var(--hair-strong); border-radius: 12px; overflow: hidden; }
+.three button { flex: 1; min-width: 4.7rem; min-height: 44px; margin: 0; padding: 0 0.6rem; justify-content: center; border: 0; border-radius: 0; background: var(--card); color: var(--text); font: inherit; font-size: 0.94rem; }
+.three button + button { border-left: 1px solid var(--hair); }
+.three button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.three button[data-level="off"][aria-pressed="true"] { background: var(--hover); color: var(--text); }
+.three button:focus-visible { outline-offset: -3px; }
+.dock.tell { align-items: center; }
+.tell p { flex: 1; max-width: 26rem; margin: 0; line-height: 1.35; font-size: 0.94rem; }
+.tell b, .tell span { display: block; }
+.tell span { color: var(--muted); }
+.tell .btn { flex: 0 1 9rem; }
+@media (max-width: 40rem) {
+  main.one { padding-bottom: 12.5rem; }
+  .topics li { flex-wrap: wrap; }
+  .topics .t { flex: 1 0 100%; }
+  .topics .btn, .three { flex: 1; }
+  .topics li:has(.btn) { flex-wrap: nowrap; }
+  .topics li:has(.btn) .t { flex: 1; }
+  .topics li .btn { flex: none; }
+  .area > details.fold > summary > span { display: block; line-height: 1.3; }
+  .area > details.fold > summary small { display: block; }
+  .dock.tell { flex-wrap: wrap; gap: 0.6rem 0.75rem; }
+  .tell p { flex: 1 0 100%; max-width: none; }
+  .tell .btn { flex: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .switch::before, .switch::after { transition: none; } }
+</style>
+</head>
+<body>
+<main id="main" class="one"><p class="muted">Loading.</p></main>
+<script src="data/files.js"></script>
+<script src="common.js"></script>
+<script src="old-links.js"></script>
+<script src="map.js"></script>
+<script src="plan.js"></script>
+<script src="learn/review.js"></script>
+<script src="ask.js"></script>
+<script src="focus.js"></script>
+<script>
+// Edit topics: every topic of one plan, by area, with More, Normal and Off. edit.html?<plan>, as for plan.html. The first change to a
+// standard plan makes it a plan of your own (Focus.save). Each tap is saved at once, and Undo takes it back.
+// EditPage holds the choices of one visit and draws the parts: functions that tests/focus-test.js runs without a browser. What a choice
+// does to the plan is not here: see levels in plan.js, and topics and change in ask.js.
+(function () {
+  'use strict';
+  var P = window.Prep, M = window.StudyMap, SP = window.StudyPlan, A = window.Ask, F = window.Focus, esc = P.esc, plural = M.plural;
+  var LEVELS = [['more', 'More'], ['normal', 'Normal'], ['off', 'Off']];
+
+  // ------------------------------------------------------------ one visit
+  // e.o: the plan, as StudyPlan.here() gives it. e.m: its choices. e.first: the plan at the start. e.was: the choices before each tap, for
+  // Undo. e.areas: [{ id, ids }], in the order of the start, so that nothing moves under the finger. e.kept: topics that were turned off in this
+  // visit, which stay in the list. e.p, e.t: the plan and its topics by id, worked out after each tap. e.say: what the last tap did.
+  function start(o) {
+    var e = { o: o, first: o, m: F.of(o), was: [], areas: [], kept: {}, say: '' };
+    look(e);
+    e.areas = e.areas.map(function (a, i) { return { a: a, i: i, n: a.ids.reduce(function (n, id) { return n + e.t[id].n; }, 0) }; }).sort(function (x, y) { return y.n - x.n || x.i - y.i; }).map(function (x) { return x.a; });
+    return e;
+  }
+  function areaOf(e, id) { return e.areas.filter(function (a) { return a.id === id; })[0]; }
+  function look(e) {
+    e.p = A.plan(e.o); e.t = {};
+    A.topics(e.o).forEach(function (t) {
+      var g = M.groupOf(t.id).id;
+      e.t[t.id] = t;
+      if (!areaOf(e, g)) e.areas.push({ id: g, ids: [] });
+      if (areaOf(e, g).ids.indexOf(t.id) < 0) areaOf(e, g).ids.push(t.id);
+    });
+  }
+  function topicIn(e, id) { return e.t[id] || { id: id, level: 'off', why: { what: 'me' }, n: 0, of: 0, set: 0 }; }
+  // The topics of an area that are on the page now. One that only a choice of the focus had brought leaves with it.
+  function shown(e, a) { return a.ids.filter(function (id) { return e.t[id] || e.kept[id]; }); }
+  function isOn(e, id) { return topicIn(e, id).level !== 'off'; }
+
+  // ------------------------------------------------------------ what a tap does
+  function keep(e, m) { e.o = F.save(e.o, m); e.m = SP.mixOf(e.o.mix); SP.remember(e.o); look(e); }
+  function change(e, m) { e.was.push(e.m); keep(e, m); }
+  // The rest of the line after something was turned off.
+  function after(n, e) { var d = n - e.p.enough; return !e.p.sets.length ? 'Now the plan is empty.' : d > 0 ? 'Your plan has ' + plural(d, 'set') + ' less.' : 'Other questions take its place.'; }
+  function gives(t) { return t.n ? plural(t.n, 'question') + ', the first in set ' + t.set : t.set ? 'Only in the extra sets' : 'No room for it in this time'; }
+  function set(e, id, level) {
+    if (e.t[id] && e.t[id].level === level) return;
+    var had = !!e.t[id] || e.kept[id], n = e.p.enough, often = level === 'off' && A.often(e.o, id), name = A.shortName(id);
+    e.kept[id] = true;
+    change(e, A.change(e.m, id, level));
+    e.say = level === 'off' ? 'Off: ' + name + '. ' + (often ? 'Interviews ask about it often: at least ' + often.n + ' of ' + often.of + ' reports name it.' : after(n, e))
+      : (level === 'more' ? 'More' : had ? 'Normal' : 'Added') + ': ' + name + '. ' + gives(topicIn(e, id)) + '.';
+  }
+  // A whole area. Off: every topic of it. On: those that were turned off come back, or, when the plan has none, all topics of the area.
+  function area(e, g, on) {
+    var a = areaOf(e, g), had = a ? shown(e, a) : [], ids = had.filter(function (id) { return isOn(e, id) !== on; }), n = e.p.enough, name = A.capital(A.areaName(g)), often, m;
+    if (!on) {
+      often = ids.filter(function (id) { return A.often(e.o, id); });
+      ids.forEach(function (id) { e.kept[id] = true; });
+      change(e, A.change(e.m, ids, 'off'));
+      e.say = 'Off: ' + name + ', ' + plural(ids.length, 'topic') + '. ' + (often.length ? 'Interviews ask often about ' + F.some(often.map(function (id) { return { id: id }; })) + '.' : after(n, e));
+      return;
+    }
+    if (!had.length) ids = window.SUBJECTS.filter(function (x) { return x.id === g; })[0].list.map(function (s) { return s.id; });
+    change(e, A.change(e.m, ids, 'on'));
+    e.say = (had.length ? 'On: ' : 'Added: ') + name + ', ' + plural(ids.length, 'topic') + '.';
+  }
+  function focus(e, what, id) { var m = SP.choices(e.m); F.tap(m, what, id); change(e, m); e.say = F.line(e.m, e.o.time) || 'No focus now.'; }
+  function isStandard(e) { return !['spec', 'tools'].concat(SP.MINE).some(function (f) { return e.m[f].length; }); }
+  function standard(e) {
+    var m = SP.choices(e.m);
+    ['spec', 'tools'].concat(SP.MINE).forEach(function (f) { m[f] = []; });
+    change(e, m);
+    e.say = 'This is the standard plan again.';
+  }
+  // Back at the start of a visit to a standard plan, the plan that this visit made goes away again.
+  function undo(e) {
+    var m = e.was.pop();
+    if (!m) return;
+    if (e.was.length || e.first.mix) keep(e, m);
+    else { SP.dropMix(e.o.mix); e.o = e.first; e.m = m; SP.remember(e.o); look(e); }
+    e.say = 'Taken back.';
+  }
+
+  // ------------------------------------------------------------ the parts of the page
+  function why(t) {
+    var w = t.why, from = t.level === 'extra' ? 'Extra: for ' + w.name : w.what === 'job' ? 'From the job' : w.what === 'card' ? 'From the posting: ' + w.name : w.what === 'me' ? 'Added by you' : 'From your focus: ' + w.name;
+    return from + (t.mine && w.what !== 'me' ? ', changed by you' : '') + '.' + (t.level === 'off' ? '' : ' ' + gives(t) + '.');
+  }
+  // pre: the start of the id of the row, because a topic can be in the list and among the search results.
+  function row(e, id, pre) {
+    var t = topicIn(e, id), name = M.subject(id).name;
+    return '<li id="' + pre + id + '"' + (t.level === 'off' ? ' class="off"' : '') + '><div class="t"><b>' + esc(name) + '</b><small>' + esc(why(t)) + '</small></div><div class="three" role="group" aria-label="' + esc(name) + '">' +
+      LEVELS.map(function (l) { return '<button type="button" data-set="' + id + '" data-level="' + l[0] + '" aria-pressed="' + (l[0] === t.level) + '">' + l[1] + '</button>'; }).join('') + '</div></li>';
+  }
+  function areaRow(e, g) {
+    var a = areaOf(e, g.id), ids = a ? shown(e, a) : [], on = ids.filter(function (id) { return isOn(e, id); }), n = on.reduce(function (k, id) { return k + topicIn(e, id).n; }, 0);
+    var note = !ids.length ? plural(g.list.length, 'topic') : !on.length ? 'Off' : on.length < ids.length ? on.length + ' of ' + plural(ids.length, 'topic') : plural(on.length, 'topic') + (n ? ', ' + plural(n, 'question') : '');
+    return '<div class="area"><details class="fold" id="a-' + g.id + '"><summary><span>' + esc(g.name) + ' <small>' + note + '</small></span></summary>' +
+      (ids.length ? '<ul class="topics">' + ids.map(function (id) { return row(e, id, 't-'); }).join('') + '</ul>' : '<ul class="topics">' + g.list.map(function (s) { return other(s.id, 'o-', s.can); }).join('') + '</ul>') +
+      '</details><button type="button" class="switch" role="switch" aria-checked="' + !!on.length + '" aria-label="' + esc(g.name) + '" data-all="' + g.id + '"></button></div>';
+  }
+  // A topic that the plan does not have.
+  function other(id, pre, text) { return '<li id="' + pre + id + '"><div class="t"><b>' + esc(M.subject(id).name) + '</b><small>' + esc(text) + '</small></div><button type="button" class="btn" data-add="' + id + '">Add</button></li>'; }
+  function list(e) {
+    var groups = window.SUBJECTS, had = e.areas.filter(function (a) { return shown(e, a).length; }).map(function (a) { return a.id; });
+    function group(id) { return groups.filter(function (g) { return g.id === id; })[0]; }
+    var rest = groups.filter(function (g) { return had.indexOf(g.id) < 0; });
+    return had.map(function (id) { return areaRow(e, group(id)); }).join('') +
+      (rest.length ? '<div class="area"><details class="fold" id="rest"><summary><span>Not in this plan <small>' + plural(rest.length, 'area') + '</small></span></summary><div>' + rest.map(function (g) { return areaRow(e, g); }).join('') + '</div></details></div>' : '') +
+      (isStandard(e) ? '' : '<p><button type="button" class="linkish quiet" data-standard>Back to the standard plan</button></p>');
+  }
+  // What the search field finds: topics of the plan with their three choices, and any other topic of the site.
+  function found(e, text) {
+    if (text.trim().length < 2) return '';
+    return M.findSubjects(text).slice(0, 8).map(function (x) { return e.t[x.s.id] || e.kept[x.s.id] ? row(e, x.s.id, 'f-') : other(x.s.id, 'f-', x.at ? 'Has: ' + x.at : x.s.can); }).join('') || '<li class="muted">No topic has this name. Try a shorter word.</li>';
+  }
+  function effect(e) {
+    var y = e.p.sets.slice(0, e.p.enough), n = 0, min = 0;
+    y.forEach(function (s) { n += s.refs.length; min += s.minutes; });
+    return n ? plural(y.length, 'set') + ', ' + plural(n, 'question') + ', about ' + P.mins(min) : 'No questions. Turn a topic on.';
+  }
+  function dock(e) {
+    return '<div class="dock tell"><p><b id="effect">' + effect(e) + '</b><span id="did" role="status">' + esc(e.say) + '</span></p><button type="button" class="btn" data-undo' + (e.was.length ? '' : ' disabled') + '>Undo</button><a class="btn primary" id="ready" href="' + esc(A.href.plan(e.o)) + '">Done</a></div>';
+  }
+  // The name of the plan, and what it does not say: the jobs, the round of a single interview, and the time left. For example
+  // "Cloud support, Deployment. Technical round, 1 day".
+  function who(e) {
+    var n = e.o.mix || F.name(e.m), l = SP.roundsOf(e.m), k = l.length === 1 ? SP.kind(l[0].kind).name : '';
+    var jobs = l.map(function (r) { return r.card ? r.card.employer : M.job(r.job).short; }).filter(function (x, i, a) { return n.indexOf(x) < 0 && a.indexOf(x) === i; });
+    if (n.slice(-k.length).toLowerCase() === k.toLowerCase()) k = '';
+    return n + (jobs.length ? '. ' + A.names(jobs) + (k && ', ' + k.toLowerCase()) : k && '. ' + k) + ', ' + e.p.when.toLowerCase();
+  }
+  function chosen(e) { return F.chosen(e.m).map(function (x) { return x.name; }).join(', '); }
+  function body(e) {
+    return '<p class="stepline"><a class="back" href="' + esc(A.href.plan(e.o)) + '">My plan</a></p><h1>Edit topics</h1><p class="lead" id="who">' + esc(who(e)) + '</p>' +
+      (F.offers(e.m) ? '<details class="fold" id="focusPart"><summary>Focus <span id="chosen">' + esc(chosen(e)) + '</span></summary><div id="focus">' + F.rows(e.m, e.all) + '</div></details>' : '') +
+      '<div class="find"><input type="search" id="topicFind" aria-label="Find or add a topic" placeholder="Find or add a topic, such as DNS" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></div><ul class="topics" id="topicFound" aria-live="polite"></ul>' +
+      '<p class="hint">More: its questions come earlier, and all of them. Off: none of them.</p><div id="list">' + list(e) + '</div>' + dock(e);
+  }
+
+  window.EditPage = { start: start, set: set, area: area, focus: focus, standard: standard, undo: undo, body: body, list: list, found: found, dock: dock, effect: effect, who: who, chosen: chosen };
+})();
+</script>
+<script>
+// The way back can show this page as it was left. Then the plan may be another one, so it loads again.
+window.addEventListener('pageshow', function (e) { if (e.persisted) location.reload(); });
+Ask.ready(function () {
+  'use strict';
+  var P = Prep, X = EditPage, main = document.getElementById('main'), o = StudyPlan.here(), e;
+  P.nav('edit.html');
+  if (!o || !Ask.plan(o)) {
+    main.innerHTML = '<h1>This plan is not on this device</h1><p>Make a plan first. Then you can change its topics here.</p><p><a class="btn primary big" href="' + P.START + '">Make a plan</a></p>';
+    return;
+  }
+  e = X.start(o);
+  main.innerHTML = X.body(e);
+  function el(id) { return document.getElementById(id); }
+  // Draws what a tap changed. The open parts stay open, and the button that was tapped keeps the focus of the keyboard.
+  function draw(at) {
+    var ids = Array.prototype.map.call(main.querySelectorAll('#list details[open]'), function (d) { return d.id; }), y = window.scrollY, t;
+    el('list').innerHTML = X.list(e);
+    ids.forEach(function (id) { if (el(id)) el(id).open = true; });
+    if (el('focus')) { el('focus').innerHTML = Focus.rows(e.m, e.all); el('chosen').textContent = X.chosen(e); }
+    el('topicFound').innerHTML = X.found(e, el('topicFind').value);
+    el('who').textContent = X.who(e);
+    el('effect').textContent = X.effect(e);
+    el('did').textContent = e.say;
+    main.querySelector('[data-undo]').disabled = !e.was.length;
+    el('ready').href = main.querySelector('.back').href = Ask.href.plan(e.o);
+    history.replaceState(history.state, '', Ask.href.edit(e.o));
+    window.scrollTo(0, y);
+    t = at && main.querySelector(at);
+    if (t) t.focus({ preventScroll: true });
+  }
+  main.addEventListener('input', function (ev) {
+    if (ev.target.id === 'topicFind') el('topicFound').innerHTML = X.found(e, ev.target.value);
+    if (ev.target.id === 'focusFind') el('focusFound').innerHTML = Focus.found(e.m, ev.target.value);
+  });
+  main.addEventListener('click', function (ev) {
+    var b = ev.target.closest('button'), li = b && b.closest('li'), v;
+    if (!b) return;
+    function is(k) { v = b.getAttribute('data-' + k); return v !== null; }
+    if (is('set')) { X.set(e, v, b.getAttribute('data-level')); draw('#' + li.id + ' [data-level="' + b.getAttribute('data-level') + '"]'); }
+    else if (is('add')) { X.set(e, v, 'normal'); draw('#' + (li.id.indexOf('o-') ? li.id : 't-' + v) + ' [data-level="normal"]'); }
+    else if (is('all')) { X.area(e, v, b.getAttribute('aria-checked') === 'false'); draw('[data-all="' + v + '"]'); }
+    else if (is('focus') && v === 'more') { e.all = true; draw('#focusFind'); }
+    else if (is('focus')) { X.focus(e, v, b.getAttribute('data-id')); draw('#focus [data-id="' + b.getAttribute('data-id') + '"]'); }
+    else if (is('standard')) { X.standard(e); draw('[data-undo]'); }
+    else if (is('undo')) { X.undo(e); draw('[data-undo]'); }
+  });
+}, { more: function () { return StudyPlan.cardFiles(StudyPlan.here()); } });
+</script>
+</body>
+</html>

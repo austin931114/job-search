@@ -32,7 +32,7 @@ function page(address, box, cards) {
   ['data/files.js', 'common.js'].forEach(w.run);
   ['base', 'map', 'plan'].forEach((k) => w.DATA_FILES[k].forEach(w.run));
   (cards === 'all' ? w.CARDS.map((c) => c.id) : cards || []).forEach((id) => w.run('data/card/' + id + '.js'));
-  ['data/asked.js', 'old-links.js', 'map.js', 'plan.js', 'learn/review.js', 'ask.js', 'practice.js'].forEach(w.run);
+  ['data/asked.js', 'old-links.js', 'map.js', 'plan.js', 'learn/review.js', 'ask.js', 'focus.js', 'practice.js'].forEach(w.run);
   [w.Prep.START, 'plan.html'].forEach((f) => inline(f).runInContext(w));
   return w;
 }
@@ -57,7 +57,7 @@ const part = (h, re) => (re.exec(h) || ['', ''])[1];
 
 const W = page('plan.html', {}, 'all'), A = W.Ask, SP = W.StudyPlan, M = W.StudyMap, P = W.Prep, X = W.PlanPage, H = W.HomePage;
 const NOW = new Date(2026, 11, 23, 15, 0).getTime(), HOUR = 3600000, KINDS = ['recruiter', 'test', 'tech', 'final'], TIMES = ['1h', '4h', '1d', '2d', 'all'];
-const PAGES = ['practice.html', 'learn.html', 'mock.html', 'quiz.html', 'case.html', 'plan.html', 'behavioral.html', 'brief.html', P.START];
+const PAGES = ['practice.html', 'learn.html', 'mock.html', 'quiz.html', 'case.html', 'plan.html', 'edit.html', 'behavioral.html', 'brief.html', P.START];
 const OLD = /\b(subject|guide|study guide|interview guide|study sheet|section|lesson|exercise|scenario|block|piece|pattern)s?\b|more important|less important|can skip|\bmix\b|[\u2013\u2014]/i;
 const plan = (o) => A.plan(o);
 const job = (id, kind, time) => ({ job: id, kind, time, role: M.job(id).role });
@@ -190,15 +190,31 @@ check('a plan of one day has no days', !/Day 1/.test(X.list(plan(tech))));
 // ---------------------------------------------------------------- changing a plan keeps what was saved
 P.update((s) => { s.keep = { me: 1 }; s.planAt = s.planAt || {}; s.planAt['job:aws-support:tech'] = { t: NOW + 30 * HOUR, time: '1d', set: true }; });
 const had = JSON.stringify(P.load().planDone['job:aws-support:tech']), topic = M.subjects ? M.subjects()[0].id : 'dns';
-let o = X.withTopics(tech, ['dns'], []);
+// put: one change in "Edit topics" (edit.html): a topic to more, normal or off. have: is the topic in the plan?
+const put = (w, x, id, level) => w.Focus.save(x, w.Ask.change(x.mix ? w.StudyPlan.mixOf(x.mix) : w.StudyPlan.choices(x), id, level)), have = (w, x, id) => w.Ask.plan(x).sets.some((s) => s.refs.some((r) => w.Ask.topicOf(r) === id));
+let o = put(W, tech, 'excel', 'normal');
 check('the first added topic makes a plan of its own, with the ticks and the interview time', !!o.mix && JSON.stringify(P.load().planDone['mix:' + o.mix]) === had && P.load().planAt['mix:' + o.mix].t === NOW + 30 * HOUR, JSON.stringify(o));
 check('the first plan stays as it was', JSON.stringify(P.load().planDone['job:aws-support:tech']) === had && !!P.load().planAt['job:aws-support:tech']);
-check('the topic is in the plan', X.inPlan(plan(o)).indexOf('dns') >= 0 && /You added/.test(X.change(plan(o), NOW)), topic);
-same('a second change stays in the same plan', X.withTopics(o, ['tls'], []).mix, o.mix);
-X.withTopics(o, [], ['dns']);
-check('a dropped topic leaves the plan and can be put back', X.inPlan(plan(o)).indexOf('dns') < 0 && /You dropped/.test(X.change(plan(o), NOW)) && SP.mixOf(o.mix).add.join() === 'tls');
-X.withTopics(o, ['dns'], []);
-check('put back, it is there again', X.inPlan(plan(o)).indexOf('dns') >= 0 && !SP.mixOf(o.mix).drop.length);
+check('the topic is in the plan', have(W, o, 'excel') && !have(W, tech, 'excel'), topic);
+same('a second change stays in the same plan', put(W, o, 'dbt', 'normal').mix, o.mix);
+put(W, o, 'dns', 'off');
+check('a dropped topic leaves the plan and can be put back', !have(W, o, 'dns') && SP.mixOf(o.mix).add.join() === 'excel,dbt');
+put(W, o, 'dns', 'normal');
+check('put back, it is there again', have(W, o, 'dns') && !SP.mixOf(o.mix).drop.length);
+// "Edit topics" is the one place for topics. My plan leads there.
+h = X.top(plan(o), NOW);
+check('My plan has a button "Edit topics" near the top', /<a class="btn" href="edit\.html\?mix=[^"]*&amp;time=1d[^"]*">Edit topics<\/a>/.test(h) && /<a class="btn" href="edit\.html\?job=aws-support&amp;kind=tech&amp;time=1d/.test(X.top(plan(tech), NOW)), h);
+check('and no second place to add or drop a topic', !/data-(add|drop|add-group)=|topicFind|Add or drop/.test(X.change(plan(o), NOW)), X.change(plan(o), NOW).slice(0, 200));
+check('a plan of your own says its job and round too', plain(h).indexOf(o.mix + ' ') === 0 && (o = W.Focus.rename(o, 'Monday'), plain(X.top(plan(o), NOW)).indexOf('Monday Cloud support engineer: technical round. ') === 0), plain(X.top(plan(o), NOW)));
+check('its round can be changed, as in every plan', /data-round="final"/.test(X.change(plan(o), NOW)) && (o = X.withRound(o, 'final'), plan(o).kind === 'final' && o.mix === 'Monday' && SP.mixOf('Monday').add.join() === 'excel,dbt') && (o = X.withRound(o, 'tech'), plan(o).kind === 'tech'));
+{
+  // A focus moves topics to the extra sets. Those that no set holds are named under "Not in this plan", with the others.
+  const y = { mix: 'Ship', time: '4h', role: 'support' };
+  SP.saveMix({ name: 'Ship', job: 'aws-support', kind: 'tech', spec: [W.FOCUS.specialties.filter((s) => s.own)[0].id] });
+  const p4 = plan(y), gone4 = p4.left.map(A.topicOf), extra = Object.entries(SP.levels(SP.mixOf('Ship')).of).filter(([, v]) => v.level === 'extra').map(([id]) => id);
+  check('what the focus moved to extra is not lost', extra.length > 2 && X.own(p4).left.some((r) => extra.includes(A.topicOf(r))), extra.join() + ' / ' + gone4.slice(0, 5));
+  SP.dropMix('Ship');
+}
 same('an interview that does not exist is not added', [X.withInterview(tech, 'card:nobody:tech'), X.withInterview(tech, 'job:aws-support:lunch'), X.withInterview(tech, ''), X.withInterview(tech, null)], [null, null, null, null]);
 const both = X.withInterview(tech, 'card:' + W.CARDS[1].id + ':recruiter');
 p = plan(both);
@@ -226,12 +242,12 @@ check('a tick under an old name counts, and can be taken away', G.Ask.plan(tech)
 same('nothing else is taken away', G.Prep.load().planDone[key], { before: '2026-12-20 09:00' });
 G.Prep.update((s) => { s.mixes = { Old: { name: 'Old', card: '', job: 'data', kind: 'tech', also: [], add: ['an-old-topic'], drop: [] } }; });
 const mixed = { mix: 'Old', time: '1d' }, dns = G.Ask.topic('dns').name;
-check('an added topic shows the name it has now', (GX.change(G.Ask.plan(mixed), NOW).split('You added')[1] || '').indexOf(dns) > 0);
-GX.withTopics(mixed, [], ['dns']);
-check('and can be dropped', GX.inPlan(G.Ask.plan(mixed)).indexOf('dns') < 0 && !G.StudyPlan.mixOf('Old').add.length);
+check('an added topic has the name it has now', G.StudyPlan.mixOf('Old').add.join() === 'dns' && have(G, mixed, 'dns'), dns);
+put(G, mixed, 'dns', 'off');
+check('and can be dropped', !have(G, mixed, 'dns') && !G.StudyPlan.mixOf('Old').add.length);
 G.Prep.update((s) => { s.mixes.Old.drop = ['an-old-topic']; });
-GX.withTopics(mixed, ['dns'], []);
-check('a dropped one can be added again', GX.inPlan(G.Ask.plan(mixed)).indexOf('dns') >= 0 && !G.StudyPlan.mixOf('Old').drop.length);
+put(G, mixed, 'dns', 'normal');
+check('a dropped one can be added again', have(G, mixed, 'dns') && !G.StudyPlan.mixOf('Old').drop.length);
 
 // ---------------------------------------------------------------- the start page
 const E = page(P.START, {}), HE = E.HomePage;
@@ -289,10 +305,6 @@ W.CARDS.forEach((c) => KINDS.forEach((k) => {
 none('no card shows a note for its writer', notes);
 none('at most one screen of text for a round', long1);
 none('every round says something', empty);
-
-// ---------------------------------------------------------------- topics that match
-const f = X.found(plan(tech), 'dns');
-check('the topic field finds a topic, and says which ones are in the plan', /data-add="dns"|In your plan/.test(f) && /DNS/.test(f) && X.found(plan(tech), 'd') === '' && /No topic has this name/.test(X.found(plan(tech), 'zzzzqq')), f.slice(0, 200));
 
 console.log('\n' + pass + ' passed, ' + fail + ' failed');
 process.exit(fail ? 1 : 0);

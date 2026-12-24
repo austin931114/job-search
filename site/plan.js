@@ -307,23 +307,110 @@
 
   // ------------------------------------------------------------ mixes
   function mixes() { return stored().mixes || {}; }
-  function mixOf(name) { var m = mixes()[name]; return m ? m : null; }
+  // choices(m): the choices of a plan with every field, for a saved one and for one that is not saved yet. Only choices are saved, never the
+  // questions, so a plan gets new questions and corrections by itself. v: the version of this format. A plan that was saved before it had
+  // one knows only the topics that the owner added and dropped.
+  //   card or job, kind   the interview. also: more of them. spec, tools: ids in data/focus.js.
+  //   auto: the plan got its name by itself, so the name follows the choices (Focus.name)
+  //   add, more, norm, drop   the owner's own changes (MINE): topics, or single questions, with sec: before the name of a section
+  var LISTS = ['also', 'spec', 'tools'], MINE = ['add', 'more', 'norm', 'drop'];
+  function choices(m) {
+    var x = { v: 2, name: m.name || '', card: m.card || '', job: m.job || '', kind: m.kind || '' };
+    LISTS.forEach(function (f) { x[f] = (m[f] || []).slice(); });
+    MINE.forEach(function (f) { x[f] = today(m[f] || []); });
+    if (m.auto) x.auto = true;
+    if (m.at) x.at = m.at;
+    return x;
+  }
+  // The topics and questions of a saved plan under the names that they have now. One that was merged into another since then counts as that
+  // one (data/moved.js).
+  function today(ids) {
+    var V = window.MOVED || {};
+    function go(map, id) { for (var i = 0; map && i < 9 && Object.prototype.hasOwnProperty.call(map, id); i++) id = map[id]; return id; }
+    return uniq(ids.map(function (id) {
+      if (!/#|^sec:/.test(id)) return go(V.topics, id);
+      id = go(V.parts, id.replace(/^sec:/, ''));
+      return id.indexOf('#') < 0 ? 'sec:' + id : id;
+    }));
+  }
+  function mixOf(name) { var m = mixes()[name]; return m ? choices(m) : null; }
+  // ------------------------------------------------------------ the parts of a plan, and the level that they give each topic
+  // A plan has independent parts. They count in this order, and when two of them disagree, the later one wins:
+  //   1 the job       the topics of its rounds, in the order of the interview reports. Every version of the job needs its basics (basics
+  //                   in data/focus.js), so no specialty and no tool makes these extra.
+  //   2 specialties   each one brings its topics forward. What only the others need goes to the extra sets.
+  //   3 tools         the same, among the tools of one group: with AWS chosen, Azure is extra.
+  //   4 the posting   what the employer card names is not extra.
+  //   5 the owner     add, norm: as usual. more: forward, with all of its questions. drop: off.
+  // Nothing of this is saved. It is worked out from the choices each time, so a part that is taken away leaves nothing behind.
+  function focus() { return window.FOCUS || { basics: {}, specialties: [], tools: [] }; }
+  // levels(m): { of: { topic: { level, by } }, up: [{ by, ids }] }. of: the topics whose level a part changes: more, normal, extra or off, and
+  // single questions, under the name that they have in the choices. up: what each part of the focus brings, part by part. A later part may have
+  // given it another level.
+  // by: { what: 'spec', 'tool', 'card' or 'me', name }.
+  var ME = { what: 'me' }, PARTS = ['spec', 'tool', 'card', 'me'];
+  // levelOf(L, question, topic): the level of a question. When its own level and that of its topic come from two parts, the later part
+  // counts: a topic that the owner turns off is off as a whole. In one part, the word about the question itself counts.
+  function levelOf(L, question, topic) {
+    var a = at(L.of, question), b = at(L.of, topic), x = !a || (b && PARTS.indexOf(b.by.what) > PARTS.indexOf(a.by.what)) ? b : a;
+    return x ? x.level : 'normal';
+  }
+  function at(o, k) { return Object.prototype.hasOwnProperty.call(o, k) ? o[k] : null; }
+  function levels(m) {
+    var out = { of: {}, up: [] }, F = focus(), basic = {}, rounds = roundsOf(m), names = named(m);
+    // A technical round and a final loop ask about every topic of a focus. Another round has only its own ones: the parts of an online
+    // test can follow the specialty, and a recruiter call is the same for all.
+    function asks(id) { return (rounds.length ? rounds : [{ job: '', kind: m.kind || 'tech' }]).some(function (r) { return split(PL().otherKinds).indexOf(r.kind) >= 0 || pool(r.job, r.kind).some(function (x) { return x.id === id; }); }); }
+    function set(ids, level, by) { ids.forEach(function (id) { if (level !== 'extra' || !basic[id]) out.of[id] = { level: level, by: by }; }); }
+    rounds.forEach(function (r) { split((F.basics[r.job] || {}).topics).forEach(function (id) { basic[id] = true; }); });
+    // pick(list, ids, rival): the chosen entries of a list, and what the ones that were not chosen lose. rival(x, y): is x another choice than y?
+    function pick(what, list, ids, rival) {
+      var mine = list.filter(function (x) { return ids.indexOf(x.id) >= 0; });
+      function by(x) { return { what: what, id: x.id, name: x.name }; }
+      list.forEach(function (x) { if (mine.indexOf(x) < 0 && mine.some(function (y) { return rival(x, y); })) set(split(x.own).filter(asks), 'extra', by(x)); });
+      mine.forEach(function (x) { var ids = split(x.up).filter(asks); set(ids, 'more', by(x)); out.up.push({ by: by(x), ids: ids }); });
+    }
+    pick('spec', F.specialties, m.spec, function (x) { return rounds.some(function (r) { return r.job in x.jobs; }); });
+    pick('tool', F.tools, m.tools, function (x, y) { return !!x.group && x.group === y.group; });
+    Object.keys(names).forEach(function (id) { if (out.of[id] && out.of[id].level === 'extra') set([id], 'normal', { what: 'card', name: names[id] }); });
+    set(m.add.concat(m.norm), 'normal', ME); set(m.more, 'more', ME); set(m.drop, 'off', ME);
+    return out;
+  }
+  // The interviews of a plan: [{ job, kind, card }].
+  function roundsOf(m) {
+    return [m].concat(m.also).map(function (a) { var c = a.card ? card(a.card) : null, j = c ? c.job : a.job; return j && SM().job(j) ? { job: j, kind: kind(a.kind) ? a.kind : 'tech', card: c } : null; }).filter(Boolean);
+  }
+  // The topics that the employer cards of a plan name: { topic: employer }.
+  function named(m) {
+    var out = {};
+    roundsOf(m).forEach(function (r) {
+      var text = r.card && cardText(r.card.id), from = text ? ranked(r.job, r.kind, text).from : {};
+      Object.keys(from).forEach(function (id) { if (from[id] === 'card') out[id] = out[id] || r.card.employer; });
+    });
+    return out;
+  }
   // A free name like "ElevenLabs FDE" or "My mix 2".
   function freeName(base) { var all = mixes(), n = base, i = 2; while (all[n]) n = base + ' ' + i++; return n; }
-  // Save a mix: m = { name, card, job, kind, also: [{ card or job, kind }], add: [ids], drop: [ids] }. old: the name it had, if it
-  // is renamed.
+  // Save a mix: m has its name and the fields of choices(). old: the name it had, if it is renamed.
   function saveMix(m, old) {
     P().update(function (s) {
       var all = s.mixes = s.mixes || {};
       if (old && old !== m.name) {
         delete all[old];
         PER_PLAN.forEach(function (f) { if (s[f] && s[f]['mix:' + old]) { s[f]['mix:' + m.name] = s[f]['mix:' + old]; delete s[f]['mix:' + old]; } });
-        if (s.planPick && s.planPick.mix === old) s.planPick.mix = m.name;
+        [s.planPick].concat(s.planRecent || []).forEach(function (x) { if (x && x.mix === old) x.mix = m.name; });
       }
-      all[m.name] = { name: m.name, card: m.card || '', job: m.job || '', kind: m.kind || '', also: m.also || [], add: m.add || [], drop: m.drop || [], at: P().today() };
+      all[m.name] = choices(m); all[m.name].at = P().today();
     });
   }
-  function dropMix(name) { P().update(function (s) { if (s.mixes) delete s.mixes[name]; PER_PLAN.forEach(function (f) { if (s[f]) delete s[f]['mix:' + name]; }); }); }
+  function dropMix(name) {
+    P().update(function (s) {
+      if (s.mixes) delete s.mixes[name];
+      PER_PLAN.forEach(function (f) { if (s[f]) delete s[f]['mix:' + name]; });
+      if (s.planPick && s.planPick.mix === name) delete s.planPick;
+      if (s.planRecent) s.planRecent = s.planRecent.filter(function (x) { return x.mix !== name; });
+    });
+  }
   // The family whose sheets list a subject first, for a mix that started from nothing.
   var HOME = null;
   function homeJob(id) {
@@ -349,7 +436,7 @@
   function mixFams(m) {
     var c = m.card ? card(m.card) : null, f0 = m.job || (c && c.job) || '', out = f0 ? [f0] : [];
     alsoOf(m).forEach(function (a) { if (out.indexOf(a.job.id) < 0) out.push(a.job.id); });
-    (m.add || []).forEach(function (id) { var j = homeJob(id); if (j && out.indexOf(j.id) < 0) out.push(j.id); });
+    (m.add || []).concat(m.more || []).forEach(function (id) { var j = homeJob(id); if (j && out.indexOf(j.id) < 0) out.push(j.id); });
     return out;
   }
   // The roles of those families. The quiz page counts a question as More important when any of them tags it so (Prep.setAlsoRoles).
@@ -611,6 +698,6 @@
     kindOf: kindOf, stepHref: stepHref, quizHref: quizHref, redoHref: redoHref, block: block, find: find, after: after, last: last, recent: recent, remember: remember, name: name, split: split,
     modeOf: modeOf, setMode: setMode, setModes: setModes, prepare: prepare, refresh: refresh, stateOf: stateOf, states: states, stateIn: stateIn, STATE: STATE, saidKeys: saidKeys, saidIn: saidIn, saidMissed: saidMissed,
     clockOf: clockOf, over: over, interviewAt: interviewAt, startClock: startClock, setInterview: setInterview, backIds: backIds, back: back, quizIds: quizIds, saveScore: saveScore, score: score, PER_PLAN: PER_PLAN,
-    mixes: mixes, mixOf: mixOf, freeName: freeName, saveMix: saveMix, dropMix: dropMix, mixFams: mixFams, mixRoles: mixRoles, homeJob: homeJob, moreCount: moreCount, alsoOf: alsoOf, turns: turns, mixRanked: mixRanked
+    mixes: mixes, choices: choices, roundsOf: roundsOf, levels: levels, levelOf: levelOf, named: named, MINE: MINE, mixOf: mixOf, freeName: freeName, saveMix: saveMix, dropMix: dropMix, mixFams: mixFams, mixRoles: mixRoles, homeJob: homeJob, moreCount: moreCount, alsoOf: alsoOf, turns: turns, mixRanked: mixRanked
   };
 })();

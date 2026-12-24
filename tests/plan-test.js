@@ -134,6 +134,9 @@ check('a mix that is not saved makes no plan', SP.build({ mix: 'Nothing here', t
     SP.saveMix(Object.assign({}, base, { add: [pair.x] }), 'Two families');
     const p = SP.build({ mix: 'Two families', time: 'all' });
     check('adding that family\'s subject makes it More important in the mix', p.more.indexOf(pair.y) >= 0 && p.from[pair.y] === 'mix' && p.less.indexOf(pair.y) < 0, pair.y);
+    SP.saveMix({ name: 'Raised', job: 'aws-support', kind: 'tech', more: ['excel'] });
+    check('a topic that is raised counts for the quizzes like an added one', SP.mixRoles('Raised').length === 2, SP.mixRoles('Raised').join());
+    SP.dropMix('Raised');
     const roles = SP.mixRoles('Two families');
     check('the mix has the roles of both families, for its quizzes', roles.indexOf('support') >= 0 && roles.indexOf(M.job(pair.f).role) >= 0, pair.f + ': ' + roles.join(' '));
   }

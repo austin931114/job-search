@@ -41,15 +41,17 @@ details.fold > summary { margin: 0; padding: 0; text-indent: 0; }
 <script src="plan.js"></script>
 <script src="learn/review.js"></script>
 <script src="ask.js"></script>
+<script src="focus.js"></script>
 <script src="practice.js"></script>
 <script src="search.js"></script>
 <script>
-// The start page: the next step of the plan opened last, three choices that make a plan (the job, the round, the time left), and
-// the search. index.html?also=1&<plan> picks a second interview for that plan and gives it to plan.html (&add=).
+// The start page: the next step of the plan opened last, three choices that make a plan (the job, the round, the time left), the
+// focus for those who want one (focus.js), and the search. index.html?also=1&<plan> picks a second interview for that plan and gives it
+// to plan.html (&add=).
 // HomePage draws the parts: functions from data to HTML, which tests/plan-page-test.js runs without a browser.
 (function () {
   'use strict';
-  var P = window.Prep, M = window.StudyMap, SP = window.StudyPlan, A = window.Ask, esc = P.esc;
+  var P = window.Prep, M = window.StudyMap, SP = window.StudyPlan, A = window.Ask, F = window.Focus, esc = P.esc;
   var WHAT = {
     recruiter: 'A first talk about you, the job and the pay',
     test: 'Timed questions on a website',
@@ -96,9 +98,17 @@ details.fold > summary { margin: 0; padding: 0; text-indent: 0; }
     var h = P.load().home || {}, j = h.job && M.job(h.job);
     return { job: j ? 'job:' + j.id : '', kind: j && h.round ? SP.kindOf(j.id, h.round) : 'tech', time: '1d' };
   }
-  // The plan that the choices make, in the shape of StudyPlan.here(). Without a job it is a plan of your own with the name of the round.
+  // The choices on screen as those of a plan (StudyPlan.choices), or null when there is no job, or a plan that has its choices already.
+  function choicesOf(p) {
+    var at = p.job.indexOf(':'), m = { kind: p.kind, spec: p.spec, tools: p.tools };
+    m[p.job.slice(0, at)] = p.job.slice(at + 1);
+    return m.job || m.card ? SP.choices(m) : null;
+  }
+  // The plan that the choices make, in the shape of StudyPlan.here(). With a focus, it is a plan of your own with a name by itself. So it is
+  // without a job, with the name of the round.
   function planOf(p) {
-    var at = p.job.indexOf(':'), what = p.job.slice(0, at), id = p.job.slice(at + 1), o = { kind: p.kind, time: p.time }, m, c;
+    var at = p.job.indexOf(':'), what = p.job.slice(0, at), id = p.job.slice(at + 1), o = { kind: p.kind, time: p.time }, x = choicesOf(p), m, c;
+    if (x && F.chosen(x).length) { id = F.make(x); what = 'mix'; }
     if (what === 'new') { id = SP.freeName(SP.kind(p.kind).name); SP.saveMix({ name: id, kind: p.kind }); what = 'mix'; }
     if (what === 'mix') { m = SP.mixOf(id); c = m && m.card && SP.card(m.card); return { mix: id, time: p.time, role: (M.job(c ? c.job : (m || {}).job) || { role: P.role }).role }; }
     if (what === 'card') { o.card = id; o.job = SP.card(id).job; } else o.job = id;
@@ -112,6 +122,15 @@ details.fold > summary { margin: 0; padding: 0; text-indent: 0; }
       return '<button type="button" data-v="' + esc(x.id) + '" aria-pressed="' + (x.id === cur) + '">' + esc(x.name) + (cls ? '<small>' + esc(WHAT[x.id] || '') + '</small>' : '') + '</button>';
     }).join('') + '</div>';
   }
+  // The focus: a closed part with the specialties and the tools of the job, and one line on what they do. p.spec, p.tools: what is chosen.
+  // p.all: all tools are in sight.
+  function focus(p, open) {
+    var m = choicesOf(p);
+    return m && F.offers(m) ? '<details class="fold" id="focusPart"' + (open ? ' open' : '') + '><summary>Focus (optional) <span>' + esc(F.chosen(m).map(function (x) { return x.name; }).join(', ')) + '</span></summary><div>' + F.rows(m, p.all) + '</div></details>' : '';
+  }
+  function result(p) { var m = choicesOf(p); return m ? F.says(m, p.time) : ''; }
+  function found(p, text) { return F.found(choicesOf(p), text); }
+  function tap(p, what, id) { var m = choicesOf(p); F.tap(m, what, id); p.spec = m.spec; p.tools = m.tools; }
   // The job that was picked, or the place of the search field with the jobs that are one tap away.
   function job(v, also) {
     var x = v && nameOf(v), l = x ? [] : offers(also);
@@ -132,7 +151,7 @@ details.fold > summary { margin: 0; padding: 0; text-indent: 0; }
   function picker(p, also, quiet) {
     return '<span class="lab">The job</span><div id="job">' + job(p.job, also) + '</div>' +
       '<div id="round"' + (hasRound(p.job) ? '' : ' hidden') + '><span class="lab" id="l-kind">The round</span>' + buttons(window.PLANS.kinds, 'kind', p.kind, 'rounds') + '</div>' +
-      (also ? '' : '<span class="lab" id="l-time">Time left</span>' + buttons(window.PLANS.times, 'time', p.time)) +
+      (also ? '' : '<span class="lab" id="l-time">Time left</span>' + buttons(window.PLANS.times, 'time', p.time) + '<div id="focus">' + focus(p) + '</div><p class="does" id="does" role="status">' + result(p) + '</p>') +
       '<p class="say" id="say" role="status"></p><p><button type="button" class="btn big' + (quiet ? '' : ' primary') + '" id="make">' + (also ? 'Add it to my plan' : 'Make my plan') + '</button></p>';
   }
   function title(p) {
@@ -158,7 +177,7 @@ details.fold > summary { margin: 0; padding: 0; text-indent: 0; }
       : '<h1>Which interview is coming up?</h1>' + picker(p) + (due ? '<p>' + A.repeat(due) + '</p>' : '')) + '<section id="find"><h2>Or look up one question</h2></section>';
   }
 
-  window.HomePage = { lastPlan: lastPlan, nameOf: nameOf, offers: offers, hasRound: hasRound, first: first, planOf: planOf, job: job, reported: reported, instead: instead, picker: picker, title: title, step: step, next: next, body: body };
+  window.HomePage = { lastPlan: lastPlan, nameOf: nameOf, offers: offers, hasRound: hasRound, first: first, planOf: planOf, focus: focus, result: result, found: found, tap: tap, job: job, reported: reported, instead: instead, picker: picker, title: title, step: step, next: next, body: body };
 })();
 </script>
 <script>
@@ -198,11 +217,22 @@ Ask.ready(function () {
     while (i < l.length && !l[i].card) i++;
     if (!l.length) out.innerHTML = X.instead(text, h); else if (h) (rows[i] || rows[i - 1]).insertAdjacentHTML(rows[i] ? 'beforebegin' : 'afterend', h);
   }
+  // The focus and its line, drawn again. open: the part stays open. at: what gets the focus of the keyboard.
+  function focus(open, at) {
+    var box = document.getElementById('focus'), t;
+    if (!box) return;
+    box.innerHTML = X.focus(p, open);
+    document.getElementById('does').innerHTML = X.result(p);
+    t = at && box.querySelector(at);
+    if (t) t.focus({ preventScroll: true });
+  }
   function pick(v) {
+    if (v) { p.spec = p.tools = []; p.all = false; }
     p.job = v;
     document.getElementById('job').innerHTML = X.job(v, !!also);
     document.getElementById('round').hidden = !X.hasRound(v);
     document.getElementById('say').textContent = '';
+    focus();
     jobs();
     if (v) main.querySelector('.chosen button').focus({ preventScroll: true }); else field.focus();
   }
@@ -220,11 +250,15 @@ Ask.ready(function () {
     if (a) e.preventDefault();
     if (b.id === 'make') make();
     else if (b.hasAttribute('data-job')) pick(b.getAttribute('data-job'));
+    else if (b.getAttribute('data-focus') === 'more') { p.all = true; focus(true, '#focusFind'); }
+    else if (b.hasAttribute('data-focus')) { X.tap(p, b.getAttribute('data-focus'), b.getAttribute('data-id')); focus(true, '[data-id="' + b.getAttribute('data-id') + '"]'); }
     else if (g) {
       p[g.getAttribute('data-field')] = b.getAttribute('data-v');
       Array.prototype.forEach.call(g.children, function (x) { x.setAttribute('aria-pressed', x === b); });
+      if (!also) document.getElementById('does').innerHTML = X.result(p);
     }
   });
+  main.addEventListener('input', function (e) { if (e.target.id === 'focusFind') document.getElementById('focusFound').innerHTML = X.found(p, e.target.value); });
   // One main button at a time: with the choices open, it is "Make my plan".
   main.addEventListener('toggle', function (e) {
     if (e.target.id !== 'other') return;

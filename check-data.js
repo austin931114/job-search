@@ -457,6 +457,33 @@ Object.keys(PL.groupKinds || {}).forEach((g) => {
 SP.split(PL.otherKinds).forEach((k) => { if (kindIds.indexOf(k) < 0) bad('data/plans.js otherKinds', 'no kind ' + k); });
 SP.split(PL.storyGroups).forEach((g) => { if (!groupIds.has(g)) bad('data/plans.js storyGroups', 'no subject group ' + g); });
 subj(PL.anyTest, 'data/plans.js anyTest');
+// The focus of a plan (data/focus.js): every specialty and tool fits jobs that exist, names topics or questions that exist, can be found in
+// a posting, and says where its topics come from.
+const FO = W.FOCUS || { basics: {}, specialties: [], tools: [] };
+const topicOrQuestion = (ids, where) => SP.split(ids).forEach((id) => { if (/#|^sec:/.test(id) ? !picker.find(W, id.replace(/^sec:/, '')) : !subjectIds.has(id)) bad(where, 'no topic or question ' + id); });
+if (!(FO.FEW > 0)) bad('data/focus.js', 'FEW must be a number above 0');
+Object.keys(FO.basics).forEach((f) => {
+  const w = 'data/focus.js basics ' + f;
+  if (!PT.jobs.some((j) => j.id === f)) bad(w, 'no job family ' + f);
+  if (!isStr(FO.basics[f].source)) bad(w, 'no source');
+  if (!SP.split(FO.basics[f].topics).length) bad(w, 'no topics');
+  topicOrQuestion(FO.basics[f].topics, w);
+});
+[['specialty', FO.specialties], ['tool', FO.tools]].forEach(([kind, list]) => {
+  uniqueIds(list, 'data/focus.js ' + kind);
+  list.forEach((x) => {
+    const w = 'data/focus.js ' + kind + ' ' + x.id, jobs = Object.keys(x.jobs || {});
+    ['name', 'source', 'find'].forEach((k) => { if (!isStr(x[k])) bad(w, 'no ' + k); });
+    if (x.gaps != null && !isStr(x.gaps)) bad(w, 'gaps must be a text');
+    if (!jobs.length) bad(w, 'jobs names no job family');
+    jobs.forEach((f) => { if (!PT.jobs.some((j) => j.id === f)) bad(w, 'no job family ' + f); if (!(x.jobs[f] >= 0)) bad(w, 'jobs.' + f + ' must be a number'); });
+    if (!SP.split(x.up).length) bad(w, 'up names no topic, so the choice does nothing');
+    topicOrQuestion(x.up, w + ' up'); topicOrQuestion(x.own, w + ' own');
+    try { new RegExp(x.find, 'i'); } catch (e) { bad(w, 'find is a bad pattern: ' + e.message); }
+    if (/\(\?<[=!]/.test(x.find)) bad(w, 'find looks behind a word, which an older Safari cannot do');
+  });
+});
+notes.push('focus: ' + FO.specialties.length + ' specialties and ' + FO.tools.length + ' tools');
 // The employer cards: the list on the start page, and the text of each that a plan page loads.
 uniqueIds(CARDS, 'card');
 const cardDir = path.join(SITE, 'data', 'card'), cardFiles = fs.existsSync(cardDir) ? fs.readdirSync(cardDir).filter((f) => f.endsWith('.js')) : [];

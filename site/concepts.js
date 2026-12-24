@@ -223,12 +223,21 @@
   function lineWords(x) { return x.right ? count(x.left + ' ' + x.right) : count(x.left) + sizes(x.source); }
 
   // ------------------------------------------------------------ the sheet of a plan
-  // How often the reports on this job and round name each topic of the plan: { id: number }. Only the areas that this round is about count
-  // (data/concepts.js: areas). A topic that the plan has and no report names still counts a little: UNNAMED.
+  // reports(o): how often the reports on this job and round name each topic of the plan: { id: number }. Only the areas that this round is
+  // about count (data/concepts.js: areas). A topic that the plan has and no report names still counts a little: UNNAMED.
   var UNNAMED = 0.25;
-  function weights(o) {
+  function reports(o) {
     var by = {}, areas = split((D().areas || {})[o.kind || 'tech']);
-    A().list(o).forEach(function (x) { var t = A().topicOf(x.ref); if (t && !x.later && has(areas, areaOfTopic(t))) by[t] = (at(by, t) || UNNAMED) + (x.hit ? x.n : 0); });
+    A().list(o).forEach(function (x) { var t = A().topicOf(x.ref); if (t && !x.later && has(areas, areaOfTopic(t))) by[t] = (at(by, t) || UNNAMED) + (x.hit && !x.all ? x.n : 0); });
+    return by;
+  }
+  // weights(o): the same, but a topic that the plan brings forward (a specialty, a tool, or More in "Edit topics") counts as much as the most
+  // reported topic of its area on top of its own reports. So it comes before the others there, in the order of the reports. Topics that are
+  // off or extra in the plan are not in it: see list and topics in ask.js.
+  function weights(o) {
+    var by = reports(o), most = {};
+    Object.keys(by).forEach(function (t) { var a = areaOfTopic(t); most[a] = Math.max(most[a] || 0, by[t]); });
+    A().topics(o).forEach(function (t) { if (t.level === 'more' && own(by, t.id)) by[t.id] += most[areaOfTopic(t.id)]; });
     return by;
   }
   // The areas and topics of these weights, the most reported first, with each concept once: in the topic that names it earliest.
@@ -333,7 +342,7 @@
   // [{ id, name, from, pin }] }] }]. auto: the plan has the topic. n: how often reports name it. from: where the concept starts when the
   // reader chooses nothing for it. pin: what the reader chose, or ''.
   function choices(o, mine) {
-    var plan = weights(o), topics = at(mine, 'topics') || {}, pins = at(mine, 'concepts') || {}, from = {};
+    var plan = reports(o), topics = at(mine, 'topics') || {}, pins = at(mine, 'concepts') || {}, from = {};
     sheet(o, { topics: topics }).areas.forEach(function (a) { a.topics.forEach(function (t) { t.concepts.forEach(function (c) { from[c.id] = c.from; }); }); });
     return (window.SUBJECTS || []).map(function (g) {
       return { id: g.id, name: g.name, topics: sorted(g.list.filter(function (t) { return own(D().topics, t.id); }).map(function (t) {

@@ -303,7 +303,7 @@
   var START = 'index.html';
   // The menu: the address, the name, and the pages that belong to it. "plan" is the last plan, or the start page without one.
   var MENU = [
-    ['plan', 'My plan', 'plan.html prepare.html study.html brief.html read.html'],
+    ['plan', 'My plan', 'plan.html edit.html prepare.html study.html brief.html read.html'],
     ['practice.html', 'Practice', 'practice.html topics.html learn.html terms.html subjects.html subject.html guide.html interview.html mock.html case.html quiz.html scenarios.html listen.html'],
     ['review.html', 'Review', 'review.html'],
     ['behavioral.html', 'My stories', 'behavioral.html workstyles.html']

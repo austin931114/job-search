@@ -14,6 +14,44 @@ window.GUIDE = (window.GUIDE || []).concat([
     tag: '<span class="tag src-advice">Documented</span>',
     sources: 14,
     drill: true,
+    blocks: [
+      {
+        h: "Short answer",
+        ask: "What is big data, and what are the three Vs?",
+        p: "Big data is data that an ordinary database on one server can't handle well, so many machines share the work. The three Vs describe it. Volume is the amount, from terabytes to petabytes. Variety means many sources and formats, such as tables, logs, JSON and images. Velocity means that the data must be collected and processed within short windows, sometimes in real time. On AWS, for example, Kinesis collects it, S3 stores it, EMR or Glue processes it, and Athena or Redshift answers questions about it.",
+        tier: "less",
+        part: "short"
+      },
+      {
+        h: "Key points",
+        ul: [
+          "Volume: the amount, from terabytes to petabytes.",
+          "Variety: many sources and formats, such as tables, logs, JSON and images.",
+          "Velocity: collected and processed within short windows, sometimes in real time.",
+          "So the data and the work are spread across many ordinary machines, not one bigger server.",
+          "Four steps: collect, store, process and analyze, consume. In a case, I ask which step fails."
+        ],
+        tier: "less",
+        part: "points"
+      },
+      {
+        h: "Follow-up questions",
+        ul: [
+          "**Why not just buy a bigger database server?** One server has a limit on disk, memory and CPU, and making it bigger gets expensive and then stops. Big data systems use many ordinary machines instead. One of them is always failing, so HDFS keeps copies of each block, and the frameworks try failed tasks again.",
+          "**How does a MapReduce job work, step by step?** The framework cuts the input into splits and starts one map task for each. A map task writes out pairs of a key and a value. In the shuffle, all pairs with the same key go to the same reducer, sorted by key. The reducer puts the values together and writes the result.",
+          "**What is data locality, and what happens in the shuffle?** Data locality means running a task on the machine that already holds its data. The shuffle is the opposite: every reducer needs its keys from every map task, so the data must cross the network. That often makes it the slowest part of a job. On EMR with the data in S3, no machine holds the input, so every read crosses the network.",
+          "**A MapReduce job has been stuck in the reduce phase for hours. What do you do?** I compare its reduce tasks in the ResourceManager UI. If all but one finished in minutes, it is almost always skew: one key has far more records than the rest, and the counters of that reducer prove it. If all are slow, I look at the cluster: too few containers, a full queue, or too few reducers."
+        ],
+        tier: "less",
+        part: "followups"
+      },
+      {
+        h: "Trap",
+        trap: "Adding reducers when one key has most of the records. All records of a key go to the same reducer, so that one stays slow.",
+        tier: "less",
+        part: "trap"
+      }
+    ],
     html: `
       <div class="card">
         <div class="callout">
@@ -23,7 +61,7 @@ window.GUIDE = (window.GUIDE || []).concat([
             <li>MapReduce runs in fixed steps: split the input, map, shuffle and sort, reduce. Hadoop 2 moved the scheduling out of MapReduce and into YARN.</li>
             <li><b>Data locality</b> means running a task on the machine that already holds its data. On EMR with the data in Amazon S3, no machine holds the data, so every read crosses the network.</li>
             <li>One reducer that runs for hours after the others finished is almost always <b>skew</b>: one key has far more records than the rest. The task counters prove it.</li>
-            <li>Definitions of big data are Can skip. One sentence is enough.</li>
+            <li>Big data itself takes one short answer: more data than one server can handle, so many machines share the work.</li>
           </ul>
         </div>
         <p class="small"><b>Read first:</b> the topics <a href="subject.html?id=hadoop">Hadoop, YARN, Hive and HBase</a> and <a href="subject.html?id=stream">Spark and Kafka</a>, and in them the texts <a href="guide.html#sup-hadoop">Hadoop, YARN, Hive and HBase</a> (HDFS, YARN and Hive) and <a href="guide.html#sup-spark">Spark: how a job runs and why it fails</a> (stages, shuffles, skew and memory). This text does not explain those again. It adds the deeper levels.</p>
@@ -260,6 +298,45 @@ window.GUIDE = (window.GUIDE || []).concat([
     tag: '<span class="tag src-advice">Documented</span>',
     sources: 15,
     drill: true,
+    blocks: [
+      {
+        h: "Short answer",
+        ask: "What is the difference between a data warehouse and a database?",
+        p: "A database behind an app, an OLTP system, handles many small reads and writes: one order, one customer. It stores each row together and answers in milliseconds. A data warehouse, an OLAP system, answers big questions over history, such as sales by region for three years. Such a query reads a few columns across millions of rows, so a warehouse like Redshift stores each column separately. I keep the app on its database, and copy the data into the warehouse for reports.",
+        tier: "more",
+        part: "short"
+      },
+      {
+        h: "Key points",
+        ul: [
+          "Database (OLTP): many small reads and writes. Each row is stored together.",
+          "Warehouse (OLAP): big questions over history. Each column is stored apart.",
+          "So a query in a warehouse reads only the columns that it needs, across millions of rows.",
+          "A warehouse is loaded in bulk, such as with `COPY` from S3. Many single-row inserts are slow there.",
+          "Both together: the app keeps its database, and the reports run on a copy in the warehouse."
+        ],
+        tier: "more",
+        part: "points"
+      },
+      {
+        h: "Follow-up questions",
+        ul: [
+          "**The Redshift table has a primary key, but a query returns duplicate IDs. How?** Redshift doesn't enforce primary, unique or foreign keys. It enforces only `NOT NULL`. I find the duplicates with `GROUP BY id HAVING COUNT(*) > 1`, remove them, and make the load remove them, for example through a staging table.",
+          "**After a big DELETE, the table is not smaller and not faster. Why?** A `DELETE` in Redshift only marks the rows. The space comes back when `VACUUM` runs. Redshift does that by itself when the load is low, so on a busy cluster it can take long. After a very large delete, I run `VACUUM DELETE ONLY` on the table.",
+          "**They want reports on live app data, without writing an ETL job. What do you suggest?** An Aurora zero-ETL integration with Redshift. Aurora sends its changes to Redshift by itself, in near real time. The reports run on Redshift, so they don't slow the app.",
+          "**What is the difference between copy on write and merge on read?** Two ways in which a lake table, such as Hudi or Iceberg, changes rows in files. Copy on write rewrites the whole file: slow writes, fast reads. Merge on read writes the change to a small extra file: fast writes, but slower reads until a compaction job puts the files together.",
+          "**IAM allows the query, but Lake Formation blocks it. Why?** With Lake Formation, a query must pass both. IAM says that the user may call Athena and Glue. Lake Formation says which tables, columns and rows the user may read. So I check its grants on that table, `SELECT` and `DESCRIBE`, and that the user's policy allows `lakeformation:GetDataAccess`."
+        ],
+        tier: "more",
+        part: "followups"
+      },
+      {
+        h: "Trap",
+        trap: "Trusting a primary key in Redshift. It isn't enforced, but the planner believes it, so duplicates can give wrong results.",
+        tier: "more",
+        part: "trap"
+      }
+    ],
     html: `
       <div class="card">
         <div class="callout">

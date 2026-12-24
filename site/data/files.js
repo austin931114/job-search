@@ -22,6 +22,7 @@ window.DATA_FILES = {
   ],
   "plan": [
     "data/plans.js",
+    "data/focus.js",
     "data/cards.js"
   ],
   "interview": [
