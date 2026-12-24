@@ -80,7 +80,7 @@ Reviewer claims spot-checked against public job data on 2026-12-23, all matching
 - Comcast (R450338): Workday gives 2026-12-14 and 2027-01-15.
 - Dataiku: job 6275321004 returns 404, and job 6275323004 is open.
 - Databento: job 7676362 was first published 2026-03-23 and updated 2026-12-18.
-- Boomi: the blog post is dated 2023-03-16 on the page. Its first round is "typically a 30-minute phone call" on your background, your job interests and any visa sponsorship issues, which the card words as work authorization, and technical roles may get HackerRank or a presentation. The page data shows a site change on 2026-04-27, but the post still gives a 2023 customer count, so it stays a 2023 source.
+- Boomi: the blog post is dated 2023-03-16 on the page. Its first round is "typically a 30-minute phone call" on your background, your job interests and any visa sponsorship issues, and technical roles may get HackerRank or a presentation. The page data shows a site change on 2026-04-27, but the post still gives a 2023 customer count, so it stays a 2023 source.
 
 Other checks:
 - Card checker: all 37 cards, 0 problems at the end (all 38 after the row 118 card was added). It checks the title, the header lines and their order, the Tracker shape, the Study first links, the nine sections, em and en dashes, every subject and study sheet id, names matching the site, no subject listed twice, More important before Less important before Can skip, and a source for each Can skip.

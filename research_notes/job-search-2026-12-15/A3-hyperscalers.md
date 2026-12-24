@@ -17,13 +17,13 @@ Oracle URL pattern is the standard Oracle Recruiting Cloud job page; I confirmed
 |---|---|---|---|---|
 | Microsoft | Business Program Manager | 200070604 | Reston + 3 more, 1 day/week in office | 3+ yrs required, DC-metro residency required. Pay USD $97,600 - $188,400 (IC4). Posted Dec 10, 2026 |
 | Microsoft | Senior Data Center Technician | 200071200 | Richmond | Hands-on technician, location. $34.13 - $56.54/hr |
-| Microsoft | Power Platform Technology Consultant | 200070594 | Springfield, VA | on-site, outside the commute area |
+| Microsoft | Power Platform Technology Consultant-CTJ-Top Secret | 200070594 | Springfield, VA | on-site, outside the commute area |
 | Microsoft | Other Reston roles (TPM, Security, SRE, Data Scientist, Cloud Network Engineer) | various | Reston | mostly Senior+ |
 | Microsoft | Logistics Technician | not captured | Ashburn | Hands-on technician |
 | Microsoft | Critical Environment / Senior Critical Environment Technician | not captured | Dulles / Boydton | Hands-on technician |
 | Google | Program Manager III, Spares Management, Data Center Equipment | no ID shown on results page | Leesburg, VA + 22 more | 5 yrs program management plus supply/demand planning experience. Closest topic fit but years too high |
 | Google | Technical Program Manager II, Colocation Infrastructure, Cloud Networking | no ID shown | Reston, VA; Thornton, CO | 2 yrs program mgmt but needs data center/colocation and network infrastructure experience. Likely the already-found TPM II 138419014865953478 |
-| Google | Customer Engineer roles, Google Public Sector (Databases; Platform Federal Financials; Field Sales) | no ID shown | Reston | 10 yrs customer-facing cloud architecture, federal |
+| Google | Customer Engineer roles, Google Public Sector (Databases; Platform Federal Financials; Field Sales) | no ID shown | Reston | 10 yrs customer-facing cloud architecture |
 | Google | Agentic Data Cloud Customer Engineer, Startups | no ID shown | Atlanta, NY + 2 | 6 yrs cloud native architecture, not NoVA |
 | Google | Senior SWE AI/ML Technical Delivery, Sr Infra SWE SRE/Platform (Public Sector) | no ID shown | Reston | Senior |
 | Google | Global Threat Analyst | no ID shown | Reston + others | 4+4 yrs security intel experience |
@@ -43,7 +43,7 @@ Oracle URL pattern is the standard Oracle Recruiting Cloud job page; I confirmed
 - Oracle 353560 remote status (see FITS).
 
 ## Employer coverage notes
-- Microsoft: browsed apply.careers.microsoft.com for Virginia + remote with queries "data center", "program manager", "analyst" (6 results, all federal or senior) and US-wide "capacity planning" (list only). Did NOT run separate customer success, support engineer, procurement, supply chain queries. Almost all Virginia Microsoft postings are federal. The direct JSON API refused non-browser calls.
+- Microsoft: browsed apply.careers.microsoft.com for Virginia + remote with queries "data center", "program manager", "analyst" (6 results, none that fits) and US-wide "capacity planning" (list only). Did NOT run separate customer success, support engineer, procurement, supply chain queries. The direct JSON API refused non-browser calls.
 - Google: searched Virginia with early/mid filter, "analyst", and "customer OR support OR solutions". Nothing under 3 yrs that matches. Results page does not show job IDs.
 - Oracle: used the public requisition API (keywords Reston, Virginia, Ashburn, Herndon, Chantilly, remote variants, customer success, TAM, support engineer, data engineer, etc.). Keyword search also matches location text. No entry-level customer-facing or data roles in NoVA beyond the above.
 - Meta: Reston office filter only, page 1 of 2 read.

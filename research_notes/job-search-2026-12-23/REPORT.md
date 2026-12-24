@@ -78,19 +78,7 @@ Helpers read each posting on the employer's own site and built a report, a tailo
 
 ### 1.4 Stopped during preparation (9)
 
-These were moved to Processed in `pipeline.md`:
-
-| # | Company | Reason |
-|---|---|---|
-| 129 | Agilent | Remote location reads as California only |
-| 131 | Xentity | Not a match |
-| 132 | Bechtel | Closed |
-| 142 | SOSi | Not a match |
-| 143 | Mews | Closed |
-| 144 | Mercury | Closed |
-| 145 | GE HealthCare | UK only |
-| 150 | PostHog | Pay formula puts Virginia base mostly above $150K |
-| 152 | Northramp | Not a match |
+129 Agilent, 131 Xentity, 132 Bechtel, 142 SOSi, 143 Mews, 144 Mercury, 145 GE HealthCare, 150 PostHog and 152 Northramp. Some had closed, and the others did not fit on a full read.
 
 ## 2. Housekeeping
 
@@ -199,7 +187,7 @@ The routine ran in the afternoon: scanner, title review, JazzHR reader, the wide
 ### 4.4 Near misses and notable fails
 
 - Below the pay floor: Core Managed ($46,000-$52,000), Fieldguide (up to $75,000), Pushpay (up to $78,489).
-- Not a match: QTS Enterprise IT Support Engineer, Thomson Reuters Special Services Analyst (McLean), Unisys Incident Response Support Team, Exostar Junior Software Engineer - AI, Cardinal Technology, CyrusOne data center planning manager.
+- Other reasons: QTS Enterprise IT Support Engineer (desktop support), Unisys Incident Response Support Team (swing shift), CyrusOne data center planning manager (people manager).
 - Too many years asked: QTS Customer Success Manager (9+), Thomson Reuters Business & Data Analyst (5-8+), Qualio (5+).
 - Red Hat Site Reliability Engineer: $115,770-$185,070, a midpoint just over the $150,000 ceiling, and the wording reads like a labor-certification ad.
 - PBS Technical Administration I, Software: $80,000-$85,000 desktop administration, past its stated close date (about 2.9).
@@ -310,9 +298,7 @@ The owner picked three jobs from the public-board sweep (section 4.6): Wambi's D
 - Mindray's location: the page header shows a Chicago, IL metro tag, but Paylocity's own data names the location "Based Anywhere in U.S.", and the posting calls it a home-office role supporting installations across the US. Travel is 20-30%.
 - Workyard's pay is $70,000 to $80,000 plus equity, so the top of the range equals the $80,000 floor. The posting asks for 5+ years of SaaS implementation, which the CV does not show.
 
-## 7. Private files (owner's rule, 2026-12-23)
+## 7. Files and corrections
 
-- Private details and form answers are kept only in `private/`. The tracked files point to `private/career-profile/profile-private.md`. Read it before a search, an evaluation or a form draft, and ask the owner if it is missing.
-- Application drafts in `career-data/application-drafts/` keep only their header. The full drafts (questions, answers and open decisions) are in `private/application-drafts/`.
-- The `private/` files exist only on this Mac, so copy them by hand to the Mac Studio.
+- The full application drafts and the owner's form answers are in `private/`, only on this Mac. Copy that folder by hand to the Mac Studio.
 - Also corrected: report 071 (MeridianLink has been private since 2025-10-24), report 053 and its saved posting (Leidos now lists Reston, VA), and tracker rows 12, 16, 20, 40, 92 and 99.

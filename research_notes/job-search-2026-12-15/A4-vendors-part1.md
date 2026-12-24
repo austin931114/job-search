@@ -8,7 +8,7 @@ Method: employer ATS public APIs (Eaton Eightfold, Dell and Vertiv Oracle Recrui
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Eaton (Critical Power Solutions) | Area Projects Operation Lead | 75675 | Warrendale PA; Hanover MD; Manassas VA 20109; New York NY; Richmond VA; Windsor CT (Manassas VA listed as preferred) | "remote position based out of a home office" (system tag remote_local) | remote / Manassas preferred (OK) | "$97,000 - $143,000 a year" | Bachelor's plus 3 years project coordination, field service admin, construction, data center support or related; 3 years Microsoft 365 | Says no immigration sponsorship | "up to 25%" to project sites in the Northeast | project admin for MTDC and hyperscale projects; revenue and PO reconciliation in SAP; Procore and CxAlloy records | construction and project-admin flavor, not data work; "some travel ... occasional overnight stays" | 3 (program ops, borderline) | 2026-10-22 (system date) | https://eaton.eightfold.ai/careers/job/687239741004 | CONFIRMED OPEN ("This posting will remain open until filled") |
 
-Only one clear fit across these seven vendors. Reason: Cisco, HPE and Dell postings in Virginia are almost all federal or senior sales; Vertiv Virginia is field service and construction; Supermicro is San Jose.
+Only one clear fit across these seven vendors. Reason: the Cisco, HPE and Dell postings in Virginia are mostly senior or sales roles; Vertiv Virginia is field service and construction; Supermicro is San Jose.
 
 ## NEAR MISSES
 

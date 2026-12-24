@@ -190,7 +190,10 @@
   function testWord() { return (R && R.testWord) || 'interview'; }
 
   // ------------------------------------------------------------ links
-  var PAGES = ['index.html', 'prepare.html', 'subjects.html', 'subject.html', 'guide.html', 'interview.html', 'terms.html', 'quiz.html', 'scenarios.html', 'behavioral.html', 'workstyles.html', 'study.html'];
+  // The start page. When it takes the name index.html, change this one word.
+  var START = 'home.html';
+  var PAGES = ['index.html', 'home.html', 'plan.html', 'learn.html', 'mock.html', 'practice.html', 'topics.html',
+    'prepare.html', 'subjects.html', 'subject.html', 'guide.html', 'interview.html', 'terms.html', 'quiz.html', 'scenarios.html', 'behavioral.html', 'workstyles.html', 'study.html'];
   // href('quiz.html', 'topics=sql&start=1') or href('guide.html#ana-sql'): the link keeps the current role.
   function href(page, extra, r) {
     r = r || role;
@@ -216,31 +219,55 @@
     });
   }
 
-  // The top bar: what is being prepared (a study sheet or a role), and the pages. It has to fit on an iPad.
   // home: the study sheet or role plan opened last. prepare.html and a role's start page set it with setHome().
   function setHome(href, text, at) { update(function (s) { s.home = { href: href, text: text, role: role, job: (at && at.job) || '', round: (at && at.round) || '' }; }); }
-  function nav(here) {
-    var mods = R ? (R.modules || []) : ['interview'], guides = mods.indexOf('interview') >= 0 ? 'interview.html' : 'guide.html';
-    var pages = [['index.html', 'Start'], ['subjects.html', 'Subjects'], [guides, 'Guides'], ['quiz.html', 'Quiz'], ['scenarios.html', 'Exercises'],
-      ['behavioral.html', 'Stories'], ['terms.html', 'Terms'], ['study.html', 'Study next']];
-    // A page without its own place in the menu marks the one it belongs to.
-    var at = { 'guide.html': guides, 'interview.html': guides, 'subject.html': 'subjects.html', 'prepare.html': 'index.html', 'workstyles.html': 'behavioral.html' }[here] || here;
-    var home = load().home, chip = home && home.role === role ? home : { href: R ? href('index.html') : 'index.html', text: R ? R.short || R.name : 'All roles' };
-    var h = '<a class="brand" href="index.html">Interview practice</a>' +
-      '<a class="role-chip" href="' + esc(chip.href) + '" title="Back to: ' + esc(chip.text) + '">' + esc(chip.text) + '</a>' +
-      '<nav aria-label="Pages">';
-    pages.forEach(function (p) {
-      h += '<a href="' + (p[0] === 'index.html' ? 'index.html' : esc(href(p[0]))) + '"' + (p[0] === at ? ' class="here"' + (p[0] === here ? ' aria-current="page"' : '') : '') + '>' + p[1] + '</a>';
-    });
-    h += '</nav>';
-    var header = document.createElement('header');
-    header.className = 'top';
-    header.innerHTML = h;
-    // A page that draws itself again (prepare.html after a tap) calls nav again: the bar is replaced, not added.
-    var old = document.querySelector('body > header.top'), suffix = R ? ': ' + (R.short || R.name) : '';
-    if (old) old.parentNode.replaceChild(header, old); else document.body.insertBefore(header, document.body.firstChild);
-    if (suffix && document.title.slice(-suffix.length) !== suffix) document.title = document.title + suffix;
+
+  // The top bar of every page: the start page, the four places, and the search (search.js, which it loads).
+  // A page without its own place in the menu marks the one it belongs to.
+  var PLACE = { 'plan.html': 'plan', 'prepare.html': 'plan', 'study.html': 'plan',
+    'topics.html': 'topics.html', 'learn.html': 'topics.html', 'terms.html': 'topics.html', 'subjects.html': 'topics.html', 'subject.html': 'topics.html', 'guide.html': 'topics.html', 'interview.html': 'topics.html',
+    'practice.html': 'practice.html', 'mock.html': 'practice.html', 'quiz.html': 'practice.html', 'scenarios.html': 'practice.html', 'behavioral.html': 'behavioral.html', 'workstyles.html': 'behavioral.html' };
+  // The part of an address that names a plan (ctx in plan.js): the plan of this page, or else the last one opened (state.planPick).
+  // Empty when there is none.
+  function planAt(get) {
+    var mix = get('mix'), by = get('card') ? 'card' : 'job';
+    if (mix) return (load().mixes || {})[mix] ? 'mix=' + encodeURIComponent(mix) + '&time=' + (get('time') || '1d') : '';
+    return get('kind') && get(by) ? by + '=' + encodeURIComponent(get(by)) + '&kind=' + get('kind') + '&time=' + (get('time') || '1d') : '';
   }
+  function nav(here) {
+    var last = load().planPick || {}, mine = planAt(function (k) { return params.get(k); }), plan = mine || planAt(function (k) { return last[k]; });
+    var at = here === 'learn.html' && mine ? 'plan' : PLACE[here] || '';
+    var h = '<a class="brand" href="' + START + '"' + (here === START ? ' aria-current="page"' : '') + '>Interview practice</a><nav aria-label="Menu">';
+    [['plan', 'My plan'], ['topics.html', 'Questions'], ['practice.html', 'Practice'], ['behavioral.html', 'My stories']].forEach(function (p) {
+      var to = p[0] !== 'plan' ? href(p[0]) : plan ? href('plan.html', plan) : href(START);
+      h += '<a href="' + esc(to) + '"' + (p[0] === at ? ' class="here" aria-current="' + (here === p[0] || here === p[0] + '.html' ? 'page' : 'true') + '"' : '') + '>' + p[1] + '</a>';
+    });
+    var header = document.createElement('header'), old = document.querySelector('body > header.top');
+    header.className = 'top';
+    header.innerHTML = h + '</nav>' + FIELD;
+    if (!document.getElementById('navCss')) { var st = document.createElement('style'); st.id = 'navCss'; st.textContent = NAV_CSS; document.head.appendChild(st); }
+    // A page that draws itself again calls nav again: the bar is replaced, not added.
+    if (old) old.parentNode.replaceChild(header, old); else document.body.insertBefore(header, document.body.firstChild);
+    if (window.SiteSearch) window.SiteSearch.bar(header); else fetchFiles(['search.js'], function () { if (window.SiteSearch) window.SiteSearch.bar(document.querySelector('body > header.top')); });
+  }
+  var LENS = '<svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4.5 4.5"/></svg>';
+  var FIELD = '<div class="site-search" role="search"><button type="button" class="ss-open">' + LENS + 'Search</button><div class="ss-bar">' + LENS +
+    '<input type="search" class="ss-in" placeholder="Search a question, topic or employer" aria-label="Search a question, topic or employer" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search">' +
+    '<button type="button" class="ss-close">Close</button></div></div>';
+  // One row on an iPad. Below 48rem: the name and the search in the first row, the four links in the second, which stays when
+  // the page scrolls. Everything that can be tapped is at least 44 px high.
+  var NAV_CSS =
+    'header.top{flex-wrap:nowrap;gap:0 .75rem;padding:.3rem max(1.25rem,env(safe-area-inset-right)) .3rem max(1.25rem,env(safe-area-inset-left))}' +
+    'header.top .brand{display:inline-flex;align-items:center;min-height:44px;font-size:1rem;line-height:1.2}' +
+    'header.top nav{flex:none;gap:.1rem;overflow:visible}' +
+    'header.top nav a,header.top nav a.here{display:inline-flex;align-items:center;min-height:44px;padding:0 .8rem;border:0;border-radius:12px;font-size:.9375rem}' +
+    '.site-search{position:relative;min-width:0}header.top .site-search{flex:1 1 auto;max-width:25rem;margin-left:auto}' +
+    '.ss-bar{display:flex;align-items:center;position:relative}.ss-bar>svg{position:absolute;left:.8rem;color:var(--muted);pointer-events:none}' +
+    '.ss-bar input.ss-in{flex:1 1 auto;width:100%;min-width:0;min-height:44px;margin:0;padding:.4rem .8rem .4rem 2.6rem;font:inherit;font-size:1rem;line-height:1.3;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:12px;text-overflow:ellipsis;-webkit-appearance:none;appearance:none}' +
+    '.ss-bar input.ss-in::placeholder{color:var(--muted);opacity:1}.ss-open,.ss-close{display:none}' +
+    '@media (max-width:47.99rem){header.top{flex-wrap:wrap;gap:0;top:-3.05rem;padding:.15rem max(.75rem,env(safe-area-inset-right)) .15rem max(.75rem,env(safe-area-inset-left))}' +
+    'header.top .brand{padding-left:.3rem}header.top nav{order:3;flex:1 0 100%;justify-content:space-between;gap:0}header.top nav a,header.top nav a.here{padding:0 .55rem}' +
+    'header.top .site-search{flex:none}header.top .ss-open{display:inline-flex;min-height:44px;gap:.4rem;padding:0 .55rem;border:0;background:none;color:var(--accent);font-size:.9375rem}header.top .ss-bar{display:none}}';
 
   // A row of buttons that switch between this role only, this role plus related items, and all roles.
   // onChange(scope) is called after the address is updated; pages re-render from Prep.scope().
@@ -544,7 +571,7 @@
     get role() { return role; }, get R() { return R; }, get ROLES() { return ROLES; }, roleById: function (id) { return ROLE_BY[id] || null; },
     get TOPICS() { return TOPICS; }, roleTopics: roleTopics, topicInfo: topicInfo, topicRank: topicRank, itemRank: itemRank,
     inRole: inRole, isRelated: isRelated, scope: scope, forRole: forRole, roleName: roleName, tiers: tiers, tierTag: tierTag, impOf: impOf, impRank: impRank, setAlsoRoles: setAlsoRoles, testWord: testWord,
-    href: href, roleLinks: roleLinks, nav: nav, setHome: setHome, scopeBar: scopeBar,
+    href: href, roleLinks: roleLinks, nav: nav, START: START, setHome: setHome, scopeBar: scopeBar,
     sourceLabel: sourceLabel, videoCard: videoCard, docItem: docItem, media: media, videoFor: videoFor, mount: mount, guideFor: guideFor,
     ready: ready, fetchFiles: fetchFiles, kinds: kinds, migrate: migrate, record: record, flush: flush, answers: answers
   };

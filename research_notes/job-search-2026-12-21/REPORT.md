@@ -108,7 +108,7 @@ Sorted by score. "Found by" says where it came from: Scanner (`node scan.mjs`), 
 | 3.8 | M.C. Dean | [Project Scheduler 2 (29929)](https://mcdean.dejobs.org/tysons-va/project-scheduler-2-tysons-va/9B73BEC260384486A6471475B5BF5A72/job/) | Tysons, VA | $90,640-$113,300 | older copy of 33744; apply to one only | M.C. Dean site |
 | 3.8 | M.C. Dean | [Project Scheduler 2 (33744)](https://mcdean.dejobs.org/tysons-va/project-scheduler-2-tysons-va/0052C2E1426149A09120784ADFF027F1/job/) | Tysons, VA | $90,640-$113,300 | critical path and earned value; lacks 2 years of scheduling | M.C. Dean site |
 | 3.8 | Wildix | [Sales Engineer - USA, remote](https://wildix.bamboohr.com/careers/378) | Remote US | $100K-$140K total incl. commission | UCaaS gap; travel amount not stated | Built In |
-| 3.8 | Xentity | [Junior Business Analyst - Aviation Data and Reporting](https://xentity.bamboohr.com/careers/85) | Remote | $75K-$85K | USDOT contract, check for background-check wording before applying | Built In |
+| 3.8 | Xentity | [Junior Business Analyst - Aviation Data and Reporting](https://xentity.bamboohr.com/careers/85) | Remote | $75K-$85K | USDOT contract | Built In |
 | 3.7 | ArmorCode | [Forward Deployed Engineer (US)](https://job-boards.greenhouse.io/armorcode/jobs/5312352007) | Remote US, travel up to 25% | not posted | FDE direct hit (Python, APIs, LLM agents); 7+ years and AppSec domain are stretches | Scanner |
 | 3.7 | Coinbase | [Specialist, Custody Product Operations](https://www.coinbase.com/careers/positions/8477722?gh_jid=8477722) | Remote US (quarterly in-person sessions) | $95,030-$111,800 | Remote launch-readiness ops; pay on target; lacks crypto custody knowledge; uses one of Coinbase's 3 applications per 6 months | Title review |
 | 3.7 | Evolv Technology | [Customer Success Manager, Sports & Entertainment](https://apply.workable.com/j/761ECA3985) | Remote, Central or Eastern US (ideally Chica… | $79,000-$129,000 base + bonus, equity | Adjacent non-technical CSM role. Eastern US remote accepted, pay fits; 25-30% travel flagged | Sweep |
@@ -288,7 +288,7 @@ Submitted in Chrome after the owner approved each batch of new answers in chat. 
 | 062 | BJAK | Applied AI Engineer | 3.8 | 2026-12-22 | Nationality; marketing consent; Node.js and AI evaluation experience |
 | 063 | ELLKAY | ePMO - AI Business Analyst | 3.7 | 2026-12-22 | Salary; e-signature attestation (verification incl. credit and criminal record) |
 
-Not applied: 057 Bechtel AI Engineer (4.5). Recorded as SKIP. Bechtel's Forward Deployed Engineer (302411) asks for 5 to 8 years.
+Left out: 057 Bechtel AI Engineer, recorded as SKIP, and Bechtel's Forward Deployed Engineer (302411), which asks for 5 to 8 years.
 
 Notes:
 - Rippling (Spreedly) failed with "Unable to apply" until the location was picked from the suggestion list.
