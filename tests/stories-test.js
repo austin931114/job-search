@@ -139,6 +139,8 @@ kinds.forEach((k) => k.ids.forEach((id) => ['all'].concat(S.prompt[id].roles).fo
 B.employers.forEach((e) => { e.about.forEach((a) => shown.push([e.id, S.clean(a.text)])); (S.would[e.id] || []).forEach((x) => x.forEach((t) => shown.push([e.id, t]))); });
 const find = (re) => [...new Set(shown.filter((x) => re.test(x[1])).map((x) => x[0] + ': ' + String(x[1]).match(re)[0]))];
 check('no names of the older pages in the texts', !find(/\b(study guides?|study sheets?|this page|the prompt on|more important|less important|can skip)\b/i).length, find(/\b(study guides?|study sheets?|this page|the prompt on|more important|less important|can skip)\b/i));
+const personal = kinds.map((k) => k.ids.map((id) => ['all'].concat(S.prompt[id].roles).map((r) => [true, false].map((own) => S.question(id, r, own).ask)))).flat(Infinity).filter((t) => /(^|[.!?] )You (were|are|have|had|lack|do not|did not)\b/.test(t));
+check('no question tells readers something about themselves', !personal.length, personal);
 check('no long dashes', !find(/[\u2013\u2014]/).length && !/[\u2013\u2014]/.test(src + read('terms.html') + read('workstyles.html')), find(/[\u2013\u2014]/));
 
 // ---------------------------------------------------------------- Words
