@@ -922,7 +922,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ]
   },
   {
-    "id": "nd-28",
+    "id": "nd-89",
     "t": "netdeep",
     "topics": [
       "netdeep"
@@ -933,26 +933,26 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "imp": {
       "support": "less"
     },
-    "q": "Every target behind an Application Load Balancer fails its health check, because the health check path was mistyped. The application itself works. What do users see?",
+    "q": "All targets of an Application Load Balancer are unhealthy: `Health checks failed with these codes: [302]`. The check goes to `/`, and the app itself works. What is the cause?",
     "o": [
-      "The site still works, because the load balancer sends requests to all targets",
-      "HTTP 503 on every request, because there is no healthy target",
-      "HTTP 504 on every request, because the health check timed out",
-      "A DNS error, because the load balancer removes its own name"
+      "The targets answer too slowly for the health check",
+      "A security group blocks the health checks of the load balancer",
+      "`/` redirects, and the check accepts only the code 200",
+      "The targets listen on another port than the one that the check uses"
     ],
     "a": [
-      0
+      2
     ],
-    "e": "When all registered targets are unhealthy, an Application Load Balancer sends requests to all of them. AWS calls this fail open. The risk is that the mistake stays hidden until one target really fails. Look at the healthy host count even when the site seems fine.",
+    "e": "A 302 is a redirect, for example to the login page. The targets do answer, so the network is fine. A health check expects 200 unless you set other codes. Point it at a page that always answers 200, such as `/health`. Allowing 302 also works, but then a redirect to an error page counts as healthy too.",
     "w": [
+      "Then the reason would be `Request timed out`, without a code.",
+      "Then no answer would come back, so there would be no code.",
       "",
-      "503 means that no target can be used: none is registered, or all are stopped. When targets are only unhealthy, the load balancer uses them all.",
-      "504 means that a target did not accept the connection or did not answer in time. Here the application works.",
-      "The DNS name stays."
+      "Then the connection would fail, so there would be no code."
     ],
     "s": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-health-checks.html",
     "from": [
-      "support-interview:nd-28"
+      "quiz-2026-12-24:nd-89"
     ]
   },
   {

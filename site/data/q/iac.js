@@ -38,7 +38,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ]
   },
   {
-    "id": "iac-02",
+    "id": "iac-16",
     "t": "iac",
     "topics": [
       "iac"
@@ -51,26 +51,26 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "support": "more",
       "devops": "more"
     },
-    "q": "Every `terraform plan` fails with \"Error acquiring the state lock\". The CI job that held the lock crashed an hour ago. What is the safe fix?",
+    "q": "A database in Terraform has `prevent_destroy = true`. A colleague removes its whole resource block from the code and runs `terraform apply`. What does Terraform plan to do?",
     "o": [
-      "Confirm no run is active, then use `terraform force-unlock`",
-      "Delete the state file to remove the lock, and run apply again",
-      "Run `terraform plan` with `-lock=false`, and then apply the same way",
-      "Import the resources again into a state file with a new lock"
+      "Destroy the database, because the protection left with the block",
+      "Nothing: it stops with an error, because the database is protected",
+      "Leave the database alone, and only remove it from the state",
+      "Nothing: the state file still holds the setting, and it wins"
     ],
     "a": [
       0
     ],
-    "e": "The lock stops two runs from writing state at once, and a crashed run can leave it behind. Remove it only after you confirm nothing holds it. `terraform force-unlock` needs the lock ID. After that, plan shows what the dead run may have changed.",
+    "e": "With the setting, Terraform rejects any plan that would destroy the resource, for example because a change needs a replacement. But it reads the setting from the code, so the protection goes when the block goes. Read each plan for `destroy`, and also turn on deletion protection in the database itself.",
     "w": [
       "",
-      "Without state, Terraform forgets every resource and tries to create them all again.",
-      "Turning off locking lets two runs corrupt the state.",
-      "The error is about the lock. Anything missing from state would show in the next plan."
+      "That happens only while the block with the setting is still in the code.",
+      "That takes a step of its own, which the colleague didn't take.",
+      "Terraform doesn't keep this setting in the state."
     ],
-    "s": "https://developer.hashicorp.com/terraform/cli/commands/force-unlock",
+    "s": "https://developer.hashicorp.com/terraform/language/meta-arguments/lifecycle",
     "from": [
-      "support-deploy:iac-02"
+      "quiz-2026-12-24:iac-16"
     ]
   },
   {

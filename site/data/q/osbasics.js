@@ -812,7 +812,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   ]
  },
  {
-  "id": "os-27",
+  "id": "os-35",
   "t": "osbasics",
   "topics": [
    "osbasics"
@@ -823,26 +823,26 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "imp": {
    "support": "less"
   },
-  "q": "A new Group Policy setting has not reached one computer. Which command shows the policies that the computer and the user actually received?",
+  "q": "You link a new policy to the OU with the lab computers. It sets the desktop background under User Configuration. After `gpupdate /force`, people who sign in there still see the old one. Why?",
   "o": [
-   "`gpresult /r`",
-   "`gpupdate /force`",
-   "`ipconfig /all`",
-   "`netstat -ano`"
+   "The OU holds computers, and this is a setting for user accounts",
+   "A new policy needs up to a day before it reaches every computer",
+   "A policy that is linked to the domain wins against one on an OU",
+   "User settings work only for people with administrator rights"
   ],
   "a": [
    0
   ],
-  "e": "`gpresult /r` shows the result: which policies were applied to the computer and to the signed-in user. `gpupdate /force` fetches the policies again, so run it first if the setting is new, and then check with `gpresult /r`. If the policy is still missing, check that the computer or the user is in the OU or group that it is linked to.",
+  "e": "A policy's user settings go to the user accounts in the linked OU, and its computer settings go to the computer accounts. The people here are in another OU. Link the policy to their OU. Or turn on loopback processing, which gives user settings by computer, for a room such as a lab.",
   "w": [
    "",
-   "It fetches the policies again, but it doesn't show which ones apply.",
-   "This shows the network settings.",
-   "This lists network connections."
+   "Computers fetch policies about every 90 minutes, and `gpupdate` does it right away.",
+   "It's the other way round. The OU's policy is applied later and wins.",
+   "They work for normal users too."
   ],
-  "s": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/gpresult",
+  "s": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/group-policy/group-policy-processing",
   "from": [
-   "support-reports:os-27"
+   "quiz-2026-12-24:os-35"
   ]
  },
  // Added 2026-12-23: Windows and Linux processes, and interrupts.

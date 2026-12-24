@@ -1060,7 +1060,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   ]
  },
  {
-  "id": "web-34",
+  "id": "web-36",
   "t": "webbase",
   "topics": [
    "webbase"
@@ -1071,26 +1071,26 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "imp": {
    "support": "less"
   },
-  "q": "A site sends its pages in English or German, depending on the `Accept-Language` header of the request. A shared cache in front of it sometimes serves German pages to English users. What is missing from the replies?",
+  "q": "A site sends different pages to phones and computers, with `Vary: User-Agent`. Since then, the cache in front of it almost never has a copy ready, and the server is overloaded. Why?",
   "o": [
-   "`Vary: Accept-Language`",
-   "`Cache-Control: immutable`",
-   "An `ETag` on each page",
-   "`Content-Type: text/html; charset=utf-8`"
+   "With `Vary`, a cache isn't allowed to store the page at all",
+   "Each browser version sends its own text, so copies are rarely used twice",
+   "A cache can only tell apart languages and formats, not kinds of browsers",
+   "`Vary` shortens the time for which a copy counts as fresh"
   ],
   "a": [
-   0
+   1
   ],
-  "e": "`Vary` names the request headers that changed the reply. With `Vary: Accept-Language`, a cache keeps one copy per language and gives each user the matching one. Without it, the cache treats both languages as one page and serves whichever copy it stored first.",
+  "e": "A cache keeps a separate copy for each value of the header that `Vary` names. The `User-Agent` text differs by browser, version and system, so there are far too many values. MDN advises deciding by what a browser can do, not by its name. One page that adapts to the screen needs only one copy.",
   "w": [
+   "Only `Vary: *` means that. With a header name, the cache stores one copy for each value.",
    "",
-   "`immutable` says that the copy never changes. It would make the wrong language stick longer, not split the copies.",
-   "An `ETag` lets a cache ask whether its copy is still current. It does not keep the languages apart.",
-   "The character set tells the browser how to read the text. It plays no part in which copy a cache serves."
+   "`Vary` can name any request header.",
+   "That's the job of `Cache-Control: max-age`. `Vary` only decides which copy fits a request."
   ],
-  "s": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Vary",
+  "s": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching",
   "from": [
-   "question-bank-2026-12-23:web-34"
+   "quiz-2026-12-24:web-36"
   ]
  },
  {

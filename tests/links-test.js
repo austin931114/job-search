@@ -134,6 +134,82 @@ function bookmarks() {
   return out;
 }
 
+// ---------------------------------------------------------------- the rules, on a small set of made-up data
+const small = vm.createContext({ window: {
+  SUBJECTS: [
+    { id: 'net', list: [{ id: 'dns', read: 'network#dns network#p-partial', deeper: 'sup-net support#t-proof', cases: 'network#nsc-1', also: 'web#names' }, { id: 'tls', read: 'network#tls' }] },
+    { id: 'data', list: [{ id: 'sql', read: 'ana-sql', deeper: 'db#joins' }] }
+  ],
+  MOVED: { parts: { 'network#old': 'network#dns' }, topics: { names: 'dns' } },
+  PLANS: { kinds: [{ id: 'recruiter' }, { id: 'test' }, { id: 'tech' }, { id: 'final' }], rounds: { fde: { recruiter: 'recruiter', test: 'takehome', tech: 'tech demo', final: 'manager' } } },
+  INTERVIEW: { network: {
+    topics: [{ id: 'dns', group: 'g1' }, { id: 'tls', group: 'g1' }], patterns: [{ id: 'partial', qs: [{ id: 'np-1' }] }], scenarios: [{ id: 'nsc-1', group: 'g1' }],
+    practice: [{ q: 'What does a <b>resolver</b> do when the name is unknown to it?', at: 'dns' }, { q: 'Q2', same: 'network#tls' }, { q: 'Q3' }], commands: [{ rows: [{ c: 'dig +short example.com', at: 'dns' }] }],
+    leadership: { items: [{ id: 'dive', qs: [{ id: 'nl-1' }] }] }
+  } }
+} });
+vm.runInContext(fs.readFileSync(path.join(SITE, 'old-links.js'), 'utf8'), small);
+// An old address, and the new one. With a third value: the same through fix(), for a reader with that role.
+const RULES = [
+  ['subject.html?id=dns', 'learn.html?topic=dns'],
+  ['subject.html?id=dns#network-t-dns', 'learn.html?topic=dns&q=network%23dns'],
+  ['subject.html?id=dns#in-sup-net', 'learn.html?topic=dns&q=sup-net'],
+  ['subject.html?id=dns#network-t-tls', 'learn.html?topic=tls&q=network%23tls'],
+  ['subject.html?id=dns#support-t-t-proof', 'learn.html?topic=dns&q=support%23t-proof'],
+  ['subject.html?id=dns#network-nsc-1', 'case.html?id=network%23nsc-1'],
+  ['subject.html?id=dns#cases', 'case.html?topic=dns'],
+  ['subject.html?id=tls#cases', 'learn.html?topic=tls'],
+  ['subject.html?id=dns#deeper', 'learn.html?topic=dns&more=refs'],
+  ['subject.html?id=names', 'learn.html?topic=dns'],
+  ['subject.html?id=nothing&role=pm', 'topics.html?role=pm'],
+  ['subject.html?id=dns&card=acme-dev&kind=tech&time=1d&b=3&part=2&role=pm', 'learn.html?topic=dns&card=acme-dev&kind=tech&time=1d&role=pm'],
+  ['subject.html?id=dns&job=fde&round=demo&role=solutions', 'learn.html?topic=dns&job=fde&kind=tech&role=solutions'],
+  ['subject.html?id=dns&t=net&find=name+server&src=https%3A%2F%2Fexample.com%2Fa', 'learn.html?topic=dns&find=name+server&src=https%3A%2F%2Fexample.com%2Fa&t=net'],
+  ['guide.html#sup-net', 'learn.html?topic=dns&q=sup-net'],
+  ['guide.html?role=analyst#sql', 'learn.html?topic=sql&q=ana-sql&role=analyst'],
+  ['guide.html', 'topics.html'],
+  ['interview.html?guide=network&amp;role=support#t-old', 'learn.html?topic=dns&q=network%23dns&role=support'],
+  ['interview.html?role=support#t-tls', 'learn.html?topic=tls&q=network%23tls&role=support'],
+  ['interview.html?guide=network#p-partial', 'learn.html?topic=dns&q=network%23p-partial'],
+  ['interview.html?guide=network#np-1', 'learn.html?topic=dns&q=network%23p-partial'],
+  ['interview.html?guide=web#t-names', 'learn.html?topic=dns'],
+  ['interview.html?guide=network#nsc-1', 'case.html?id=network%23nsc-1'],
+  ['interview.html?guide=network#q-1', 'learn.html?topic=dns&more=short&find=What+does+a+resolver+do+when+the+name'],
+  ['interview.html?guide=network#a-2', 'learn.html?topic=tls&q=network%23tls'],
+  ['interview.html?guide=network#q-3', 'topics.html#net'],
+  ['interview.html?guide=network#c-1', 'learn.html?topic=dns&more=cmds&find=dig+%2Bshort+example.com'],
+  ['interview.html?guide=network#g-g1-cases', 'case.html?id=network%23nsc-1'],
+  ['interview.html?guide=network#lp-dive', 'behavioral.html?employer=amazon'],
+  ['interview.html?guide=network#quick', 'topics.html#net'],
+  ['prepare.html?card=acme-dev&kind=final&time=4h&role=pm#b-2', 'plan.html?card=acme-dev&kind=final&time=4h&role=pm'],
+  ['prepare.html?mix=Two%20jobs&time=2d', 'plan.html?mix=Two+jobs&time=2d'],
+  ['prepare.html?job=fde&round=takehome', 'plan.html?job=fde&kind=test'],
+  ['prepare.html?job=fde', 'plan.html?job=fde&kind=tech'],
+  ['prepare.html', 'index.html'],
+  ['subjects.html?find=mtu', 'topics.html?q=mtu'],
+  ['subjects.html#data', 'topics.html#data'],
+  ['study.html?role=pm', 'practice.html?role=pm'],
+  ['index.html?role=pm#background', 'index.html?role=pm'],
+  ['home.html?also=1&job=fde&kind=tech', 'index.html?also=1&job=fde&kind=tech'],
+  ['http://192.168.1.5:8080/site/subject.html?id=dns', 'http://192.168.1.5:8080/site/learn.html?topic=dns'],
+  ['../../site/guide.html#sup-net', '../../site/learn.html?topic=dns&q=sup-net'],
+  ['quiz.html?subjects=names,tls&count=10&start=1', 'quiz.html?subjects=dns,tls&count=10&start=1'],
+  ['https://example.com/site/guide.html#sup-net', 'https://example.com/site/guide.html#sup-net'],
+  ['https://docs.example.com/index.html', 'https://docs.example.com/index.html'],
+  ['terms.html#g-dns', 'terms.html#g-dns'], ['#sup-net', '#sup-net'], ['mailto:a@example.com', 'mailto:a@example.com'],
+  ['guide.html?role=analyst#ana-sql', 'learn.html?topic=sql&q=ana-sql&role=pm', 'pm'],
+  ['prepare.html?job=fde&kind=tech&time=1d&role=solutions', 'plan.html?job=fde&kind=tech&time=1d&role=solutions', 'pm'],
+  ['quiz.html?topics=sql&start=1', 'quiz.html?topics=sql&start=1&role=pm', 'pm'],
+  ['quiz.html?topics=sql&role=analyst', 'quiz.html?topics=sql&role=analyst', 'pm'],
+  ['terms.html?topic=sql&brief=1', 'terms.html?topic=sql&brief=1&scope=all&role=pm', 'pm'],
+  ['terms.html?topic=sql', 'terms.html?topic=sql&role=all', 'all'],
+  ['#top', '#top', 'pm']
+];
+function rules() {
+  const L = small.window.OldLinks;
+  return RULES.map(([a, b, role]) => [a, b, role ? L.fixed(a, role) : L.to(a)]).filter((x) => x[1] !== x[2]);
+}
+
 // ---------------------------------------------------------------- run
 module.exports = { W, O, collect, bookmarks, faults };
 if (require.main === module) {
@@ -149,6 +225,9 @@ if (require.main === module) {
   Object.keys(causes).sort((a, b) => causes[b].length - causes[a].length).forEach((c) => { console.log('\n' + num(causes[c].length) + ' to ' + c + ':'); causes[c].forEach((x) => console.log('  ' + x)); });
   if (Object.keys(causes).length) console.log('');
 
+  const wrong = rules();
+  say(!wrong.length, 'the ' + RULES.length + ' rules for old addresses');
+  wrong.forEach(([a, b, c]) => console.log('  ' + a + '\n    gives ' + c + '\n    not   ' + b));
   const old = bookmarks(), dead = old.map((h) => [h, check(h.replace('card=x&', ''))]).filter((x) => x[1].length);
   say(!dead.length, 'addresses that the old pages had: ' + num(old.length) + (dead.length ? ', ' + num(dead.length) + ' lead nowhere' : ''));
   dead.forEach(([h, f]) => console.log('  ' + h + '  (' + f.map((x) => x.join(': ')).join('; ') + ')'));

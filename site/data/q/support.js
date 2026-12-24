@@ -456,6 +456,44 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   ]
  },
  {
+  "id": "supq-23",
+  "t": "support",
+  "topics": [
+   "support"
+  ],
+  "roles": [
+   "support",
+   "devops",
+   "solutions"
+  ],
+  "imp": {
+   "support": "more",
+   "devops": "more",
+   "solutions": "more"
+  },
+  "q": "A service was down for an hour and works again. But its queue is full of requests that the callers gave up on long ago, and new requests wait behind them. What do you do?",
+  "o": [
+   "Let the service work through the queue in order, because that is fair",
+   "Give the callers a longer timeout, so that they wait for the queue",
+   "Put the old requests aside, and answer the new ones first",
+   "Delete the whole queue at once, and ask all users to try again"
+  ],
+  "a": [
+   2
+  ],
+  "e": "Work that nobody waits for anymore uses up the capacity that the service needs to catch up. Compare the time of each entry with now. Drop what no longer helps anyone, and keep the rest for a quieter hour. For the next time, set alarms on the length of the queue and on the age of its messages.",
+  "w": [
+   "The old answers reach nobody, and every new request gets old while it waits. The service can stay behind for a very long time.",
+   "Then more requests stay open at the same time, and each one holds memory and connections.",
+   "",
+   "Some entries may still matter, such as paid orders. Look at their age and kind first."
+  ],
+  "s": "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel05-bp04.html",
+  "from": [
+   "quiz-2026-12-24:supq-23"
+  ]
+ },
+ {
   "id": "supq-14",
   "t": "support",
   "topics": [

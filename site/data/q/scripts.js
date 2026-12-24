@@ -810,7 +810,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   ]
  },
  {
-  "id": "scr-23",
+  "id": "scr-40",
   "t": "scripts",
   "topics": [
    "scripts"
@@ -823,26 +823,26 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "support": "less",
    "devops": "less"
   },
-  "q": "The average response time is 200 ms, and customers still complain about slow pages. Which number do you look at next?",
+  "q": "The last field of each line in `times.log` is a response time in milliseconds. The file has 2,000 lines. Which command prints the 95th percentile?",
   "o": [
-   "The 95th and 99th percentile",
-   "The average over a longer period",
-   "The fastest request",
-   "The number of servers"
+   "`awk '{print $NF}' times.log | sort | sed -n '1900p'`",
+   "`awk '{print $NF}' times.log | sort -n | sed -n '1900p'`",
+   "`awk '{s += $NF} END {print s / NR * 0.95}' times.log`",
+   "`sort -n times.log | awk '{print $NF}' | sed -n '1900p'`"
   ],
   "a": [
-   0
+   1
   ],
-  "e": "An average hides a slow minority. If 98 of 100 requests take 20 ms and 2 take 9 seconds, the average is about 200 ms. The 99th percentile is the time that 99 of 100 requests stay under, so it shows the slow ones.",
+  "e": "Take out the times and sort them as numbers. 95% of 2,000 lines is 1,900, so 95 of 100 requests took at most the time in line 1,900. The 99th percentile is line 1,980. For another file, count the lines first with `wc -l`. This shows the slow requests that an average hides.",
   "w": [
+   "Without `-n`, `sort` compares text, so 1000 comes before 200.",
    "",
-   "A longer period smooths the problem away even more.",
-   "Nobody complains about the fastest one.",
-   "That comes later, if the slow requests point to a lack of capacity."
+   "This is 95% of the average. It says nothing about the slow requests.",
+   "This sorts by the start of each line, not by the response time."
   ],
-  "s": "https://sre.google/sre-book/monitoring-distributed-systems/",
+  "s": "https://man7.org/linux/man-pages/man1/sort.1.html",
   "from": [
-   "support-reports:scr-23"
+   "quiz-2026-12-24:scr-40"
   ]
  },
  {

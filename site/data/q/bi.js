@@ -463,39 +463,38 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     }
   },
   {
-    "id": "ae-bi-06",
+    "id": "ae-bi-12",
     "t": "bi",
     "topics": [
-      "bi",
-      "reconcile"
+      "bi"
     ],
     "roles": [
       "bi-ae"
     ],
-    "q": "A table shows active drivers by month, measured with `DISTINCTCOUNT(Sessions[Driver ID])`: 2 in October and 3 in November. The total row shows 3. A user reports a bug. What do you tell them?",
+    "imp": {
+      "bi-ae": "less"
+    },
+    "q": "A Power BI table shows the most chargers in use at once, per station: Reston 6, Ashburn 4. The total row shows 6. The manager wants the station peaks added up, so 10. Which measure gives that?",
     "o": [
-      "The total is right: it counts different drivers over both months",
-      "The total is wrong, and it should show 5, because 2 and 3 make 5 drivers",
-      "The total shows only the last month",
-      "The table needs a refresh"
+      "`CALCULATE([Peak], VALUES(Station[Name]))`",
+      "`CALCULATE([Peak], ALL(Station))`",
+      "`SUMX(VALUES(Station[Name]), [Peak])`",
+      "`MAXX(VALUES(Station[Name]), [Peak])`"
     ],
     "a": [
-      0
+      2
     ],
-    "e": "Power BI works out the total row again from all the rows. It does not add up the months. For a count of different people, the total is usually smaller than the sum. Microsoft's page on `DISTINCTCOUNT` says the same: these totals are not additive.",
+    "e": "The total row isn't a sum of the rows. Power BI works out the measure again for all stations together, and the highest value there is 6. `VALUES` lists the stations, and `SUMX` works out the peak for each one and adds them up. In a row with one station, the result stays the same.",
     "w": [
+      "This keeps the same stations and works out one peak for all of them, so the total stays 6.",
+      "This ignores the station, so every row shows 6, and so does the total.",
       "",
-      "Two drivers charged in both months, so 5 counts them twice.",
-      "It covers both months. The two numbers match here only because both October drivers came back in November.",
-      "New data would not make the total the sum of the months."
+      "This takes the highest of the station peaks, which is 6 again."
     ],
-    "s": "https://learn.microsoft.com/en-us/dax/distinctcount-function-dax",
+    "s": "https://learn.microsoft.com/en-us/dax/sumx-function-dax",
     "from": [
-      "bi-ae:ae-bi-06"
-    ],
-    "imp": {
-      "bi-ae": "more"
-    }
+      "quiz-2026-12-24:ae-bi-12"
+    ]
   },
   {
     "id": "ae-bi-07",

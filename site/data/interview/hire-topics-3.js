@@ -207,7 +207,7 @@
       },
       more: [
         "**LinkedIn's level words** echo the US government's ILR scale. Limited working matches ILR 2. Professional working, full professional, and native or bilingual are usually read as ILR 3, 4 and 5, which the ILR itself calls General Professional, Advanced Professional and Functionally Native. [[ilr li_levels]]",
-        "**The weak spots for a speaker who learned Mandarin in Taiwan.** Spoken Mandarin is rarely the problem. The likely gaps are reading and writing Simplified characters, mainland technical words, and formal written business Chinese, if the role faces mainland teams. A role that faces Taiwan mainly needs Traditional characters and Taiwan terms.",
+        "**The weak spots depend on the team.** Spoken Mandarin is rarely the problem. A role that faces mainland teams needs Simplified characters, mainland technical words, and formal written business Chinese. A role that faces Taiwan mainly needs Traditional characters and Taiwan terms.",
         "**Bilingual work and pay.** Employers may assign bilingual staff to customers who speak that language, and federal law does not require extra pay for it, as long as the extra work is not unpaid hours. [[eeoc_no]] Ask in the screen whether the role pays a bilingual differential.",
         "**Use the labels recruiters use.** LinkedIn's five levels are Elementary, Limited working, Professional working, Full professional, and Native or bilingual. [[li_levels]] Put Mandarin at your true level, with a line on where you used it at work.",
         "**Mixing in English is normal.** If you don't know a technical word in Mandarin, say the English term inside the Mandarin sentence, such as API, pipeline or RAG. \"Mandarin terms for your field\" lists the words that change between Taiwan and the mainland."
@@ -237,7 +237,7 @@
       imp: "less",
       title: "Mandarin terms for your field",
       why: "It matters only for interviews in Mandarin. A few words, such as the word for a document, can make a mainland team hear the wrong thing.",
-      what: "Most core software, data and AI words differ between Taiwan and the mainland, and so do some everyday work words that matter in an interview, such as project, support, quality and user. [[cg_it]] Many supply chain and data center words are the same word in both places, in a different script. The Note column marks the mainland words that Taiwan does not use. With a mainland team, a speaker from Taiwan is understood with Taiwan words, but switching the top pairs sounds natural and avoids small confusions.",
+      what: "Most core software, data and AI words differ between Taiwan and the mainland, and so do some everyday work words that matter in an interview, such as project, support, quality and user. [[cg_it]] Many supply chain and data center words are the same word in both places, in a different script. The Note column marks the mainland words that Taiwan does not use. With a mainland team, Taiwan words are understood, but switching the top pairs sounds natural and avoids small confusions.",
       table: {
         head: ["English", "Taiwan (Traditional)", "Mainland (Simplified)", "Note"],
         rows: [

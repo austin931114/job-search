@@ -70,7 +70,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ]
   },
   {
-    "id": "dops-03",
+    "id": "dops-17",
     "t": "deployops",
     "topics": [
       "deployops"
@@ -81,26 +81,26 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "imp": {
       "support": "more"
     },
-    "q": "An inbound security group rule disappeared overnight. How do you find who removed it?",
+    "q": "A file disappeared from an S3 bucket last night. You search CloudTrail event history for `DeleteObject` and find nothing. What does that tell you?",
     "o": [
-      "Search CloudTrail event history for RevokeSecurityGroupIngress",
-      "Read the VPC flow logs, and look for traffic that the security group rejected",
-      "Check the CloudWatch metrics of the instances for that night",
-      "Read the instance's system log, and look for changes by the root user"
+      "That S3 removed the file itself, because of a lifecycle rule",
+      "Nothing yet, because event history leaves out calls on single objects",
+      "That someone deleted it in the console, which CloudTrail doesn't record",
+      "That the file was deleted before the 90 days of event history began"
     ],
     "a": [
-      0
+      1
     ],
-    "e": "CloudTrail records API calls: who made them, when, from where, and with which parameters. The event's userIdentity field shows who removed the rule. Event history keeps 90 days of management events in each Region, with no setup, so search in the security group's Region.",
+    "e": "Event history shows 90 days of management events, such as a change to the bucket's settings. Deleting an object is a data event. It's recorded only if a trail or an event data store logs data events for that bucket. That is off by default and costs extra, so turn it on for the buckets that matter.",
     "w": [
+      "A lifecycle rule may have done it. But the search would be just as empty if a person had deleted the file.",
       "",
-      "Flow logs show traffic, not who changed a rule.",
-      "Metrics show load, not API calls.",
-      "The instance does not know who changed its security group."
+      "CloudTrail records calls from the console, the CLI and the SDKs.",
+      "It was still there yesterday, so 90 days would cover it."
     ],
-    "s": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events.html",
+    "s": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-data-events-with-cloudtrail.html",
     "from": [
-      "support-deploy:dops-03"
+      "quiz-2026-12-24:dops-17"
     ]
   },
   {
@@ -376,7 +376,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ]
   },
   {
-    "id": "dops-12",
+    "id": "dops-18",
     "t": "deployops",
     "topics": [
       "deployops"
@@ -387,26 +387,26 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "imp": {
       "support": "more"
     },
-    "q": "Right after a deployment, an Application Load Balancer returns 503 to every request. Which cause fits a 503 that the load balancer itself sends?",
+    "q": "After each deployment, the new instances behind an Application Load Balancer pass their health check. Then they time out for two minutes under full traffic, until their caches are full. Which target group setting helps?",
     "o": [
-      "The target group has no registered targets, or none in use",
-      "Every registered target is failing its health check",
-      "The targets answer more slowly than the idle timeout",
-      "The app returns a malformed response"
+      "Sticky sessions, so that each user stays on one target",
+      "A longer deregistration delay, so that the old targets stay for more time",
+      "Slow start, which raises a new target's share little by little",
+      "A higher healthy threshold, so that a target must pass more checks first"
     ],
     "a": [
-      0
+      2
     ],
-    "e": "A 503 from an Application Load Balancer means the target group had nowhere to send the request: no registered targets, or none in use. Check describe-target-health, and whether the new Auto Scaling group or ECS service is attached to the target group.",
+    "e": "By default, a target gets its full share of requests as soon as it has passed its first health check. Slow start raises the share evenly over a time that you choose, from 30 to 900 seconds. It's off by default, and it doesn't work with the least outstanding requests or weighted random algorithm.",
     "w": [
+      "New users still reach the cold targets at the full rate.",
+      "That gives old targets time to finish open requests. A new target still gets its full share at once.",
       "",
-      "Unhealthy targets alone do not cause a 503. When every registered target is unhealthy, the load balancer sends requests to all of them anyway.",
-      "That gives a 504.",
-      "That gives a 502."
+      "That only delays the first request. Health checks don't fill the cache, and then the full share arrives at once."
     ],
-    "s": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-troubleshooting.html",
+    "s": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/edit-target-group-attributes.html",
     "from": [
-      "support-deploy:dops-12"
+      "quiz-2026-12-24:dops-18"
     ]
   },
   {

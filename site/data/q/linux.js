@@ -1664,7 +1664,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ]
   },
   {
-    "id": "lin-58",
+    "id": "lin-86",
     "t": "linux",
     "topics": [
       "linux"
@@ -1677,26 +1677,26 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "support": "less",
       "devops": "less"
     },
-    "q": "A container has stopped with exit code 137. `docker inspect` shows `OOMKilled: false`. What is a likely reason?",
+    "q": "A container stops at once with exit code 126. Its start command is `/app/start.sh`. What do you check first?",
     "o": [
-      "`docker stop` was used, and the app did not react to SIGTERM in time",
-      "The app ended normally, because it had no more work",
-      "The start command in the image was not found, so Docker could not start the app",
-      "The image was built for another CPU type, so it stopped at once"
+      "Whether the script was copied to that path in the image",
+      "Whether the memory limit of the container is too low",
+      "Whether the Docker service on the host has a problem",
+      "Whether the script has the execute permission"
     ],
     "a": [
-      0
+      3
     ],
-    "e": "137 is 128 plus 9: SIGKILL ended the process. Memory is only one possible reason. `docker stop` sends SIGTERM first, and SIGKILL after a waiting time, which is 10 seconds by default on Linux. A platform that finds the container unhealthy can do the same.",
+    "e": "126 means that the command is there but can't be started, for example because the execute permission is missing. Set it with `chmod +x` before you build the image, or in the Dockerfile. So the code tells you where to look: 125 is Docker itself, 126 can't be started, 127 wasn't found, 137 was killed.",
     "w": [
-      "",
-      "Then the code would be 0.",
-      "That is code 127.",
-      "That fails at the start with `exec format error`."
+      "If Docker can't find the command, the code is 127.",
+      "A process that is killed for its memory ends with 137.",
+      "An error of Docker itself gives 125.",
+      ""
     ],
-    "s": "https://docs.docker.com/reference/cli/docker/container/stop/",
+    "s": "https://docs.docker.com/engine/containers/run/#exit-status",
     "from": [
-      "linux-interview:lin-58"
+      "quiz-2026-12-24:lin-86"
     ]
   },
   {

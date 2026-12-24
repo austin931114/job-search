@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Questions</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="interview.css">
+<link rel="stylesheet" href="ui.css">
+<link rel="icon" href="data:,">
+<style>
+/* interview.css lets the top bar scroll away. Here it stays. */
+header.top { position: sticky; }
+/* style.css hangs the arrow of a closed part in an indent. In a row of ui.css the indent would cut the text. */
+#learn details.fold { margin: 0; }
+#learn details.fold > summary, .asks summary { padding-left: 0; text-indent: 0; }
+#learn h1:focus, #learn .answer:focus { outline: none; }
+#learn .all { margin: 0 0 1.25rem; }
+#learn > .btn.big { margin-bottom: 1.5rem; }
+.stepline .back { min-width: 0; max-width: 62%; text-decoration: none; }
+.stepline .back span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* The question: how often, and the switch */
+.q .qtop { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 0.75rem; margin: -0.5rem 0 0.25rem; }
+.mode { display: inline-flex; margin-right: -0.6rem; }
+.mode button { min-height: 44px; padding: 0 0.6rem; border: 0; border-radius: 10px; background: none; color: var(--muted); font-size: 0.88rem; }
+.mode button[aria-pressed="true"] { color: var(--accent); font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.5em; }
+.q h1.long { font-size: clamp(1.15rem, 1rem + 0.8vw, 1.4rem); line-height: 1.35; text-wrap: pretty; }
+.ways { margin: 0.75rem 0 -0.5rem; }
+.ways summary { display: inline-flex; align-items: center; min-height: 44px; padding: 0; text-indent: 0; font-weight: 500; font-size: 0.94rem; color: var(--muted); }
+.ways ul { margin: 0 0 0.75rem; padding-left: 1.2rem; }
+.ways li { margin: 0.35rem 0; }
+
+/* Its answer */
+.answer .trap b { color: inherit; margin-right: 0; }
+.answer .trap b.name { display: block; color: var(--warn); margin: 0 0 0.15rem; }
+.answer .trap p { margin: 0; }
+.answer .trap p + p { margin-top: 0.5rem; }
+.answer .deep { margin: 0 0 1.5rem; }
+.answer .deep > h2 { font-size: 1.12rem; margin: 1.5rem 0 0.4rem; }
+.answer .deep > h2:first-child { margin-top: 0; }
+.answer li, .answer p { max-width: none; }
+.answer pre, .answer .tw { overflow-x: auto; }
+.answer.text code { white-space: normal; overflow-wrap: anywhere; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.answer.text td code, .answer.text pre code { white-space: pre-wrap; }
+.answer details:not(.fold) > summary { min-height: 44px; padding-top: 0.6rem; padding-bottom: 0.6rem; }
+.answer details.fold details.fold > summary { font-weight: 500; }
+.answer details.fold > .in > :last-child { margin-bottom: 0; }
+.asks details { margin: 0; }
+.asks details + details { border-top: 1px solid var(--hair); }
+.asks details:not(.fold) > summary { display: flex; align-items: center; gap: 0.6rem; font-weight: 500; line-height: 1.4; }
+.asks summary::before { flex: none; margin: 0; transform: rotate(-45deg); }
+.asks details[open] > summary::before { transform: rotate(45deg); }
+.asks .a { margin: 0 0 0.9rem 1.05rem; }
+.asks .plain { margin: 0; padding: 0.6rem 0; }
+.answer .links { margin: 0; padding: 0; list-style: none; }
+.answer .links a, a.quiet { display: inline-flex; align-items: center; min-height: 44px; }
+/* A word with an explanation: a quiet line, and room for a finger. */
+.answer button.term, .rest button.term { padding: 0.75em 0.05em; margin: -0.75em 0; background-clip: content-box; text-decoration-color: var(--line); text-decoration-thickness: 1px; }
+.fits { background: var(--accent-soft); border-radius: 6px; box-shadow: 0 0 0 0.35rem var(--accent-soft); }
+.again-say { border-top: 1px solid var(--hair); padding-top: 1.25rem; }
+.again-say p { margin: 0; font-size: 1.15rem; font-weight: 600; line-height: 1.4; }
+
+/* The lists of the first and the last screen */
+#learn .rows2 b { font-weight: 500; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+#learn .rows2 .tick { display: grid; place-items: center; font-size: 0.78rem; font-weight: 600; color: var(--muted); }
+#learn .rows2 .done .tick { font-size: 0; }
+#learn .rows2 .done .tick::after { margin: -2px auto 0; }
+#learn .rows2 .again .tick { border-color: var(--warn); color: var(--warn); }
+#learn .rows2 .act { color: var(--accent); font-weight: 600; }
+#learn .rest .rows2 { margin: 0; box-shadow: none; border: 1px solid var(--hair); }
+.last h2.not { font-size: 1.05rem; margin: 0 0 0.5rem; }
+.rest { border-bottom: 1px solid var(--hair); margin-bottom: 0.5rem; }
+.rest dl { margin: 0; }
+.rest dt { font-weight: 600; margin: 0; }
+.rest dd { margin: 0.15rem 0 0; }
+.rest dl > div { padding: 0.7rem 0; }
+.rest dl > div + div { border-top: 1px solid var(--hair); }
+.rest dt code { font-weight: 400; }
+.rest .line { display: flex; align-items: center; min-height: 52px; border-top: 1px solid var(--hair); font-weight: 600; text-decoration: none; }
+.rest .line span { margin-left: auto; color: var(--muted); font-weight: 400; font-size: 0.9rem; }
+
+/* A new question comes in with a short fade. */
+@media (prefers-reduced-motion: no-preference) { #learn.in > * { animation: come 0.14s ease-out; } @keyframes come { from { opacity: 0; } } }
+@media (max-width: 40rem) {
+  #learn .nextup .btn.big, .q .btn.big, #learn > .btn.big { width: 100%; justify-content: center; }
+  .stepline { margin-bottom: 0.75rem; }
+}
+</style>
+</head>
+<body>
+<main id="learn" class="one"><p class="muted">Loading.</p></main>
+<script src="data/files.js"></script>
+<script src="common.js"></script>
+<script src="map.js"></script>
+<script src="plan.js"></script>
+<script src="learn/review.js"></script>
+<script src="ask.js"></script>
+<script src="old-links.js"></script>
+<script id="parts">
+// Questions one at a time: those of a topic (?topic=dns), of a set of a plan (?set=3&<plan>), or the topic of one question (?q=).
+// LearnPage holds what needs no page: it reads the address and gives the HTML of each screen. tests/learn-page-test.js runs it.
+(function () {
+  'use strict';
+  var P = window.Prep, M = window.StudyMap, SP = window.StudyPlan, A = window.Ask, esc = P.esc, plural = M.plural;
+  function split(s) { return String(s || '').split(/\s+/).filter(Boolean); }
+  function flat(a) { return [].concat.apply([], a); }
+  function uniq(a) { return a.filter(function (x, i) { return a.indexOf(x) === i; }); }
+
+  // ------------------------------------------------------------ the address
+  // end: the last screen. more: one of its closed parts, open. find, src, t: "Read again" of a quiz answer (with more: one item).
+  function read(search) {
+    var p = new URLSearchParams(search), x = {};
+    ['topic', 'q', 'set', 'end', 'more', 'find', 'src', 't', 'depth'].forEach(function (k) { x[k] = p.get(k) || ''; });
+    if (x.depth !== 'deep' && x.depth !== 'quick') x.depth = '';
+    return x;
+  }
+  // run(x): what the address asks for.
+  //   kind     'set', 'topic', 'task' (go: it has a page of its own) or 'lost'
+  //   refs     the questions in order; at: the place in them, -1 is the first screen, refs.length the last one
+  //   extra    the questions of the topic that are asked less often. gone: the question of the address is not there any more
+  function run(x) {
+    var ref = x.q ? A.moved(x.q) : '', home = ref ? A.topicOf(ref) : '', depth = x.depth || (P.load().studyMode === 'deep' ? 'deep' : 'quick'), o, p, s, t, r;
+    if (ref && A['case'] && A['case'](ref)) return { kind: 'task', go: A.href['case']({ id: ref }) };
+    if (x.set) {
+      o = SP.here(); p = o && A.plan(o); s = p && setOf(p, Number(x.set), ref);
+      // A set that no longer fits into the time left is still there without a limit.
+      if (o && !s) s = setOf(A.plan(Object.assign({}, o, { time: 'all' })), Number(x.set), ref);
+      if (s) r = { kind: 'set', name: 'Set ' + s.num + ': ' + s.title, refs: s.refs, set: s, plan: p, o: o };
+    }
+    if (!r) {
+      t = A.topic(home || x.topic);
+      if (!t) return { kind: 'lost', what: x.q ? 'question' : x.set ? 'set' : 'topic', refs: [], at: -1, depth: depth };
+      r = { kind: 'topic', name: t.name, topic: t, refs: t.core, extra: false };
+      if (ref && t.core.indexOf(ref) < 0 && t.extra.indexOf(ref) >= 0) { r.refs = t.extra; r.extra = true; }
+    }
+    r.at = x.end || x.more ? r.refs.length : ref ? r.refs.indexOf(ref) : -1;
+    r.gone = !!ref && !home;
+    r.depth = depth; r.visit = x.depth; r.more = x.more;
+    return r;
+  }
+  function setOf(p, num, ref) {
+    var s = p && p.sets[num - 1];
+    if (!p || (s && (!ref || s.refs.indexOf(ref) >= 0))) return s || null;
+    return ref ? p.sets.filter(function (y) { return y.refs.indexOf(ref) >= 0; })[0] || null : null;
+  }
+  // The address of a place in a run. The extra questions of a topic end on the last screen of the topic.
+  function to(r, at) {
+    var x = r.kind === 'set' ? { set: r.set.num, plan: r.o } : { topic: r.topic.id }, end = at >= r.refs.length || (at < 0 && r.extra);
+    if (at >= 0 && !end) x.q = r.refs[at];
+    if (r.visit) x.depth = r.visit;
+    return A.href.learn(x) + (end ? '&end=1' : '');
+  }
+
+  // ------------------------------------------------------------ small parts
+  function link(href, html, cls) { return '<a' + (cls ? ' class="' + cls + '"' : '') + ' href="' + esc(href) + '">' + html + '</a>'; }
+  function fold(name, count, html, key) { return '<details class="fold"' + (key ? ' data-part="' + key + '"' : '') + '><summary>' + name + (count ? ' <span>' + count + '</span>' : '') + '</summary><div class="in">' + html + '</div></details>'; }
+  // A closed part whose text is drawn when it is opened.
+  function later(name, count, key) { return '<details class="fold" data-fill="' + key + '"><summary>' + name + (count ? ' <span>' + count + '</span>' : '') + '</summary><div class="in"></div></details>'; }
+  function topline(r, where) {
+    var up = r.kind === 'set' ? [A.href.plan(r.o), 'My plan'] : r.at < 0 && !r.extra ? [P.href('topics.html'), 'All topics'] : [P.href('topics.html#' + r.topic.id), esc(r.name)];
+    return '<div class="stepline">' + link(up[0], '<span>' + up[1] + '</span>', 'back') + (where ? '<span class="where">' + where + '</span>' : '') +
+      (r.at < 0 ? '' : '<span class="segs" aria-hidden="true">' + r.refs.map(function (ref, i) { var s = A.state(ref); return '<i' + (i === r.at ? ' class="now"' : s === 'got' ? ' class="on"' : s === 'again' ? ' class="again"' : '') + '></i>'; }).join('') + '</span>') + '</div>';
+  }
+  // One line of a list of questions. back: after the rating, the page goes back to the last screen.
+  function row(r, ref, i, act, back) {
+    var q = A.q(ref), s = A.state(ref), small = [r.kind === 'set' ? esc(q.topicName) : '', q.freq ? esc(q.freqText) : ''].filter(Boolean).join(', ');
+    return '<li class="' + (s === 'got' ? 'done' : s === 'again' ? 'again' : '') + '">' + '<a href="' + esc(to(r, i)) + '" data-go="' + i + '"' + (back ? ' data-back="1"' : '') + '><span class="tick">' + (i + 1) + '</span><span class="t"><b>' + esc(q.ask) + '</b>' + (small ? '<small>' + small + '</small>' : '') + '</span>' +
+      (act ? '<span class="m act">' + act + '</span>' : s === 'again' ? '<span class="m">Not yet</span>' : s === 'got' ? '<span class="m">Got it</span>' : '') + '</a></li>';
+  }
+  function rows(list) { return '<ol class="rows2">' + list.join('') + '</ol>'; }
+  function next(head, line, href, word) { return '<section class="nextup"><p class="eyebrow">Next</p><h2>' + head + '</h2><p>' + line + '</p>' + link(href, word || 'Start', 'btn primary big') + '</section>'; }
+  function about(name) { return /^[^\s:]+$/.test(name) ? 'about ' + esc(name) : 'about this topic'; }
+  // The first question that is not answered yet, else the first one rated Not yet, else -1.
+  function open(r) {
+    var s = r.refs.map(function (ref) { return A.state(ref); });
+    return s.indexOf('new') >= 0 ? s.indexOf('new') : s.indexOf('again');
+  }
+
+  // ------------------------------------------------------------ the first screen
+  function first(r) {
+    var n = r.refs.length, i = open(r), fresh = r.refs.every(function (ref) { return A.state(ref) === 'new'; });
+    var all = r.kind === 'set' ? (n === 1 ? 'This question is the whole set.' : 'These ' + n + ' questions are the whole set.') + ' After it comes ' + (r.plan.test ? 'a quick quiz.' : 'a mock interview with the same ' + (n === 1 ? 'one.' : n + '.'))
+      : n === 1 ? 'This is the question that interviews ask ' + about(r.name) + '.' : 'These ' + n + ' questions are what interviews ask ' + about(r.name) + '.';
+    return topline(r) + '<h1 tabindex="-1">' + esc(r.name) + '</h1>' + (r.gone ? '<p>The question of this link is not here any more.</p>' : '') +
+      '<p class="lead">' + plural(n, 'question') + ', about ' + plural(n * (r.depth === 'deep' ? 5 : 2), 'minute') + '</p><p class="all">' + all + '</p>' +
+      '<a class="btn primary big" href="' + esc(to(r, Math.max(i, 0))) + '" data-go="' + Math.max(i, 0) + '">' + (fresh ? 'Start' : i < 0 ? 'Start again' : 'Go on with question ' + (i + 1)) + '</a>' +
+      rows(r.refs.map(function (ref, j) { return row(r, ref, j); }));
+  }
+
+  // ------------------------------------------------------------ the long texts
+  // The outer elements of a text: [{ tag, cls, html }].
+  var ALONE = /^(br|hr|img|input|wbr|source|col)$/;
+  function nodes(html) {
+    var tag = /<(\/?)([a-zA-Z][a-zA-Z0-9]*)((?:"[^"]*"|'[^']*'|[^'">])*)>/g, out = [], depth = 0, from = 0, cur = null, m;
+    while ((m = tag.exec(html))) {
+      if (!m[1] && !depth) { if (html.slice(from, m.index).trim()) out.push({ tag: '', cls: '', html: html.slice(from, m.index) }); from = m.index; cur = { tag: m[2].toLowerCase(), cls: (/class="([^"]*)"/.exec(m[3]) || [])[1] || '' }; }
+      if (!/\/$/.test(m[3]) && !ALONE.test(m[2].toLowerCase())) depth += m[1] ? -1 : 1;
+      if (!depth && cur) { cur.html = html.slice(from, tag.lastIndex); out.push(cur); cur = null; from = tag.lastIndex; }
+    }
+    if (html.slice(from).trim()) out.push({ tag: '', cls: '', html: html.slice(from) });
+    return out;
+  }
+  function has(n, cls) { return (' ' + n.cls + ' ').indexOf(' ' + cls + ' ') >= 0; }
+  function inside(html) { return html.slice(html.indexOf('>') + 1, html.lastIndexOf('</')); }
+  function bare(html) { return String(html || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(); }
+  function plainWords(html) { return bare(html).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); }
+  // About how many lines a text takes on an iPad. A closed part counts as one line, a drawing as 15.
+  function lines(html) {
+    var t = html.replace(/<details[\s\S]*?<\/details>/g, '<p>.</p>'), code = (t.match(/<pre[\s\S]*?<\/pre>/g) || []).join('\n').split('\n').length - 1, drawn = (t.match(/<figure|data-diagram/g) || []).length;
+    t = t.replace(/<pre[\s\S]*?<\/pre>|<svg[\s\S]*?<\/svg>/g, '');
+    return Math.round(split(bare(t)).length / 14 + (t.match(/<(p|li|tr|h2|h3|h4|dt|dd|div)\b/g) || []).length * 0.8 + code + drawn * 15);
+  }
+  // The deep text of a question in parts: { parts: [{ name, html }], traps, stories }. It leaves out what the page shows in another
+  // place or not at all: buttons to a quiz, the numbers of sources, the tag of the old pages, and the summary shown as the answer.
+  function deepParts(q) {
+    var out = [], cur = { name: '', html: '' }, traps = [], check = '', also = '', who = '', stories = false, shown = plainWords(q.short + ' ' + q.points.join(' '));
+    function part(name) { if (cur.html.trim()) out.push(cur); cur = { name: name, html: '' }; }
+    function summary(n) { return /<span class="label">In one minute<\/span>/i.test(n.html) && (n.html.match(/<(li|p)\b[^>]*>[\s\S]*?<\/\1>/g) || []).every(function (x) { return shown.indexOf(plainWords(x)) >= 0; }); }
+    var list = nodes(q.deep.replace(/\s*<sup class="cite">[\s\S]*?<\/sup>/g, '').replace(/\s*<span class="tier[^>]*>[^<]*<\/span>/g, '')), i = list.length;
+    // The last small lines say who asks this, and why.
+    while (i && list[i - 1].tag === 'p' && has(list[i - 1], 'small') && has(list[i - 1], 'muted')) i--;
+    who = list.slice(i).map(function (n) { return n.html.replace(/<b>(More|Less) important\.?<\/b>[,.:]?\s*(because )?([a-z]?)/i, function (all, a, b, c) { return c.toUpperCase(); }); }).join('');
+    (function go(l) {
+      l.forEach(function (n) {
+        if (/^h[2-4]$/.test(n.tag)) { var t = bare(n.html).replace(/^(Deep dive|Level \d+): /, ''); part(t.charAt(0).toUpperCase() + t.slice(1)); }
+        else if (has(n, 'recall')) check += nodes(inside(n.html)).filter(function (d) { return d.tag === 'details'; }).map(function (d) { return d.html; }).join('');
+        else if (has(n, 'card')) { part(''); go(nodes(inside(n.html))); part(''); }
+        else if (has(n, 'row') && /class="btn/.test(n.html)) { stories = stories || /href="behavioral\.html/.test(n.html); }
+        else if (has(n, 'callout') && (summary(n) || (/href="(interview|guide|learn)\.html/.test(n.html) && /The full version of this/.test(n.html)))) { /* shown above, or a link to an old page */ }
+        else if (has(n, 'callout') && has(n, 'trap') && !cur.name && !cur.html.trim()) traps.push(inside(n.html).replace(/<span class="label">[^<]*<\/span>/, '').replace(/^\s*<p>([\s\S]*)<\/p>\s*$/, '$1').trim());
+        else if (has(n, 'also')) also += n.html.replace(/<b>[^<]*<\/b>\s*/, '');
+        else cur.html += n.html;
+      });
+    })(list.slice(0, i));
+    part('');
+    // Small texts without a name belong to the part before them.
+    out = out.reduce(function (a, p) { if (!p.name && a.length && lines(p.html) < 12) a[a.length - 1].html += p.html; else a.push(p); return a; }, []);
+    if (check) out.push({ name: 'Check yourself', html: '<div class="asks">' + check + '</div>', shut: true });
+    if (also) out.push({ name: 'Related questions', html: also, shut: true });
+    if (who) out.push({ name: 'Who asks this', html: who, shut: true });
+    return { parts: out, traps: traps, stories: stories };
+  }
+  // The first parts open, up to so many lines, and the rest closed: { open, rest: [{ name, html }] }.
+  function layout(parts, room) {
+    var open = '', rest = [], left = room;
+    parts.forEach(function (p) {
+      var n = lines(p.html) + (p.name ? 2 : 0), head = p.name ? '<h2>' + p.name + '</h2>' : '', some = '', list;
+      if (!rest.length && !p.shut && n <= left) { open += head + p.html; left -= n; return; }
+      if (!rest.length && !p.shut && !open) {
+        // The first part alone is longer than the room: it is cut between two of its elements.
+        list = nodes(p.html);
+        while (list.length && (!some || lines(some + list[0].html) <= left)) some += list.shift().html;
+        open = head + some;
+        if (list.length) rest.push({ name: 'Read on', html: list.map(function (x) { return x.html; }).join('') });
+        return;
+      }
+      rest.push(p);
+    });
+    return { open: open, rest: rest };
+  }
+
+  // ------------------------------------------------------------ one question
+  function trapHtml(name, list) { return list.length ? '<div class="trap"><b class="name">' + esc(name) + '</b>' + list.map(function (x) { return '<p>' + x + '</p>'; }).join('') + '</div>' : ''; }
+  function asks(list) {
+    return '<div class="asks">' + list.map(function (x) { return x.a ? '<details><summary><span>' + x.q + '</span></summary><div class="a">' + x.a + '</div></details>' : '<p class="plain">' + x.q + '</p>'; }).join('') + '</div>';
+  }
+  function reported(q) {
+    return (q.n ? '<p>' + plural(q.n, 'report') + ' from 2024 to 2026.' + (q.src.length ? ' For example:' : '') + '</p>' : '') + '<ul class="links">' + q.src.map(function (s) { return '<li><a href="' + esc(s[1]) + '" target="_blank" rel="noopener">' + esc(s[0]) + '</a></li>'; }).join('') + '</ul>';
+  }
+  function ways(q) { return '<ul>' + q.also.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'; }
+  // answer(q, depth): the answer, and what its closed parts hold when they are opened.
+  function answer(q, depth) {
+    var deep = depth === 'deep', d = deepParts(q), t = q.trap.concat(d.traps), l = layout(d.parts, deep ? 56 : 24), name = q.trapName || 'Common mistake', fill = {};
+    var story = d.stories || (split(window.PLANS && window.PLANS.storyGroups).indexOf((M.groupOf(q.topic) || {}).id) >= 0 && /class="(own|blank)"/.test(q.deep));
+    fill.next = asks(q.next);
+    fill.detail = (deep ? '' : trapHtml(name, t.slice(1)) + (l.open ? '<div class="deep">' + l.open + '</div>' : '')) + (deep ? trapHtml(name, t.slice(2)) : '') + l.rest.map(function (p) { return fold(p.name || 'Read on', '', p.html); }).join('');
+    fill.asked = reported(q);
+    fill.sources = (q.media || '') + (q.sources ? (q.media ? '<h3>Sources</h3>' : '') + q.sources : '');
+    var points = q.points.length ? '<h2>Key points</h2><ul class="pts">' + q.points.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' : '';
+    var html = '<p class="lead">' + q.short + '</p>' + (deep && l.open ? '<div class="deep">' + l.open + '</div>' : '') + points + trapHtml(name, t.slice(0, deep ? 2 : 1)) +
+      (q.next.length ? later('They may ask next', plural(q.next.length, 'question'), 'next') : '') + (fill.detail ? later('More detail', '', 'detail') : '') +
+      (q.src.length ? later('Where this was asked', q.n ? plural(q.n, 'report') : '', 'asked') : '') + (fill.sources ? later(q.media ? (q.sources ? 'Sources and videos' : 'Videos and reading') : 'Sources', '', 'sources') : '') +
+      (story ? '<p class="links">' + link(P.href('behavioral.html'), 'My stories') + '</p>' : '') +
+      (deep ? '<div class="again-say"><h2>Now say it</h2><p>' + esc(q.ask) + '</p></div>' : '');
+    return { html: html, fill: fill };
+  }
+  // question(r, q, shown): the screen of the question at r.at. The page puts the answer into .answer.
+  function question(r, q, shown) {
+    var n = r.refs.length, ask = q.ask;
+    return topline(r, (r.extra ? 'More questions: ' : 'Question ') + (r.at + 1) + ' of ' + n) + '<article class="q"><div class="qtop"><p class="freq f' + q.freq + '">' + esc(q.freqText) + '</p>' +
+      '<div class="mode" role="group" aria-label="How to read">' + [['quick', 'Quick review'], ['deep', 'Deep dive']].map(function (m) { return '<button type="button" data-depth="' + m[0] + '" aria-pressed="' + (r.depth === m[0]) + '">' + m[1] + '</button>'; }).join('') + '</div></div>' +
+      '<h1 tabindex="-1"' + (ask.length > 130 ? ' class="long"' : '') + '>' + esc(ask) + '</h1>' +
+      (shown ? '<div class="answer iv' + (q.ref.indexOf('#') < 0 ? ' text' : '') + '" tabindex="-1" aria-label="Answer"><p class="muted" role="status">Loading.</p></div>'
+        : '<p class="hint">Say your answer out loud first.</p><button type="button" class="btn primary big" data-act="open">Show the answer</button>' + (q.also.length ? '<details class="ways"><summary>Other ways they ask it</summary>' + ways(q) + '</details>' : '')) +
+      '</article>' + (shown ? '<div class="dock"><button type="button" class="btn" data-rate="again">Not yet</button><button type="button" class="btn primary" data-rate="got">Got it</button></div>' : '');
+  }
+
+  // ------------------------------------------------------------ the last screen
+  // What comes after a set: its mock interview (for the online test round a quick quiz), then the next set.
+  function afterSet(r) {
+    var p = A.plan(r.o) || r.plan, n = r.refs.length, s = p.next && p.sets[p.next.set - 1], ids = uniq(r.refs.map(A.topicOf));
+    if (!A.setDone(r.o, r.set.num)) {
+      if (p.test) return next('Quick quiz on ' + (ids.length === 1 ? 'this topic' : 'these ' + ids.length + ' topics'), '10 questions, about 10 minutes', P.href('quiz.html', 'subjects=' + ids.join(',') + '&count=10&start=1&set=' + r.set.num + SP.ctx(r.o), r.o.role));
+      return next('Mock interview: ' + (n === 1 ? 'this question' : 'these ' + n + ' questions, mixed'), 'Out loud, about ' + plural(n, 'minute'), A.href.mock({ set: r.set.num, plan: r.o }));
+    }
+    if (!s) return next('Every set is done', plural(p.count, 'question') + ' in your plan', A.href.plan(r.o), 'My plan');
+    if (p.next.what === 'mock') return next('Mock interview: set ' + s.num, esc(s.title), A.href.mock({ set: s.num, plan: r.o }));
+    return next('Set ' + s.num + ': ' + esc(s.title), plural(s.refs.length, 'question') + ', about ' + P.mins(s.minutes), A.href.learn({ set: s.num, plan: r.o }));
+  }
+  // last(r, o): o is the plan opened last, for the way on after a topic.
+  function last(r, o) {
+    var states = r.refs.map(function (ref) { return A.state(ref); }), n = r.refs.length, got = states.filter(function (s) { return s === 'got'; }).length, left = states.indexOf('new'), h, on;
+    h = topline(r) + '<div class="last"><h1 tabindex="-1">' + (states.every(function (s) { return s === 'new'; }) ? esc(r.name) : got + ' of ' + n + ': Got it') + '</h1>';
+    if (left >= 0) {
+      h += '<p class="lead">' + (got || states.indexOf('again') >= 0 ? plural(states.filter(function (s) { return s === 'new'; }).length, 'question') + ' without an answer yet' : plural(n, 'question') + ', about ' + plural(n * (r.depth === 'deep' ? 5 : 2), 'minute')) + '</p>' +
+        '<p><a class="btn primary big" href="' + esc(to(r, left)) + '" data-go="' + left + '">' + (left ? 'Go on with question ' + (left + 1) : 'Start') + '</a></p>';
+    } else {
+      h += '<p class="lead">' + esc(r.name) + '</p>' + (r.kind === 'set' ? afterSet(r) : next('Mock interview on this topic', 'Out loud, about ' + plural(Math.min(n, 10), 'minute'), A.href.mock({ topic: r.topic.id })));
+    }
+    if (states.indexOf('again') >= 0) h += '<h2 class="not">Not yet</h2>' + rows(r.refs.map(function (ref, i) { return states[i] === 'again' ? row(r, ref, i, 'Again', true) : ''; }));
+    if (r.kind === 'set') { n = A.cases ? A.cases({ set: r.set.num, plan: r.o }).length : 0; return h + (n ? '<div class="rest">' + link(A.href['case']({ set: r.set.num, plan: r.o }), 'Tasks on these topics <span>' + n + '</span>', 'line') + '</div>' : '') + '</div>'; }
+    on = o && nextTopic(o, r.topic.id);
+    return h + '<div class="rest">' + rest(r, null) + '</div>' + (on ? link(A.href.learn({ topic: on.id }), 'Next topic in my plan: ' + esc(on.name), 'quiet') : link(P.href('topics.html'), 'All topics', 'quiet')) + '</div>';
+  }
+  // The topic after this one in a plan that has it: the next one with a question that is not Got it yet.
+  function nextTopic(o, id) {
+    var p = A.plan(o), ids = p ? uniq(flat(p.sets.map(function (s) { return s.refs; })).map(A.topicOf)) : [], at = ids.indexOf(id);
+    return at < 0 ? null : ids.slice(at + 1).concat(ids.slice(0, at)).map(A.topic).filter(function (t) { return t && t.core.some(function (ref) { return A.state(ref) !== 'got'; }); })[0] || null;
+  }
+  // The closed parts of the last screen of a topic, in a fixed order, each only when it has something. m: Ask.more(id), or null
+  // while its files are loading.
+  var PARTS = ['refs', 'short', 'cases', 'see', 'cmds', 'say', 'ideas'];
+  function rest(r, m) {
+    var t = r.topic, extra = { kind: 'topic', topic: t, refs: t.extra, extra: true }, quiz = Math.min(t.quiz, 10), tasks = t.cases || [];
+    function def(l, f) { return '<dl>' + l.map(function (x, i) { return '<div data-i="' + i + '">' + f(x) + '</div>'; }).join('') + '</dl>'; }
+    function closed(l, f) { return '<div class="asks">' + l.map(function (x, i) { return '<details data-i="' + i + '"><summary><span>' + x.q + '</span></summary><div class="a">' + f(x) + '</div></details>'; }).join('') + '</div>'; }
+    function p(s) { return s ? '<p>' + s + '</p>' : ''; }
+    var h = t.extra.length ? fold('More questions on this topic', t.extra.length, rows(t.extra.map(function (ref, i) { return row(extra, ref, i); })), 'refs') : '';
+    if (m && m.short.length) h += fold('Short questions and answers', m.short.length, closed(m.short, function (x) { return x.a; }), 'short');
+    if (tasks.length + t.tasks) h += fold('Tasks on this topic', tasks.length + t.tasks, '<ul class="rows2">' + tasks.map(function (ref) {
+      var c = A['case'](ref), s = A.state(ref);
+      return '<li class="' + (s === 'got' ? 'done' : s === 'again' ? 'again' : '') + '">' + link(A.href['case']({ id: ref }), '<span class="tick"></span><span class="t"><b>' + c.title + '</b><small>' + esc(c.kindName) + '</small></span>') + '</li>';
+    }).join('') + (t.tasks ? '<li>' + link(M.exHref([t.id]), '<span class="tick"></span><span class="t"><b>' + (tasks.length ? plural(t.tasks, 'more task') : plural(t.tasks, 'task')) + '</b><small>Choose, calculate or write</small></span>') + '</li>' : '') + '</ul>', 'cases');
+    if (m && m.see.length) h += fold('If you see this, check that', m.see.length, def(m.see, function (x) { return '<dt>' + x.see + '</dt><dd>' + x.check + '</dd>' + (x['do'] ? '<dd>' + x['do'] + '</dd>' : ''); }), 'see');
+    if (m && m.cmds.length) h += fold('Commands', m.cmds.length, def(m.cmds, function (x) { return '<dt>' + x.c + '</dt><dd>' + x.m + '</dd>'; }), 'cmds');
+    if (m && m.say.length) h += fold(esc(m.sayName || 'Say the command'), m.say.length, closed(m.say, function (x) { return p(x.c) + p(x.m); }), 'say');
+    if (m && m.ideas.length) h += fold('Good to know', m.ideas.length, def(m.ideas, function (x) { return '<dt>' + x.t + '</dt><dd>' + x.d + '</dd>'; }), 'ideas');
+    if (m && m.sources) h += fold('Sources', '', m.sources, 'sources');
+    return h + (quiz ? link(M.quizHref([t.id], quiz), 'Quick quiz on this topic <span>' + plural(quiz, 'question') + '</span>', 'line') : '');
+  }
+  // The item of a closed part that starts with these words, or that shares the most of them. -1 for none.
+  function item(m, more, find) {
+    var l = (m && m[more]) || [], f = plainWords(find), at = -1;
+    if (!f || !l.length) return -1;
+    l.some(function (x, i) { if (plainWords(x.text).indexOf(f) === 0) { at = i; return true; } return false; });
+    return at >= 0 ? at : M.bestOf(M.fit(M.stems(find), l.map(function (x) { return M.stems(x.text); })));
+  }
+
+  // ------------------------------------------------------------ Read again, and a wrong address
+  // The question of a topic that fits a quiz answer best. x: find (its words), src (its source), t (the topic of the quiz).
+  function best(t, x) {
+    var refs = t.core.concat(t.extra), src = x.src.split('#')[0], ws = split(x.find), qs = refs.map(function (ref) { return A.q(ref); });
+    var texts = qs.map(function (q) { return [q.short, q.points.join(' '), q.trap.join(' '), q.next.map(function (y) { return y.q + ' ' + y.a; }).join(' '), q.deep].join(' '); });
+    var scores = M.fit(ws, qs.map(function (q, i) { return M.stems([q.title, q.title, q.title, q.ask, bare(texts[i])].join(' ')); })).map(function (n, i) { return n && src && (texts[i] + qs[i].sources).indexOf(esc(src)) >= 0 ? n * 1.5 + 2 : n; });
+    var at = M.bestOf(scores);
+    if (at < 0) refs.some(function (ref, i) { var g = ref.split('#'), s = g[1] ? [(window.INTERVIEW[g[0]] || {}).topic] : ((window.GUIDE || []).filter(function (y) { return y.id === ref; })[0] || {}).topics || []; if (x.t && s.indexOf(x.t) >= 0) { at = i; return true; } return false; });
+    return refs[at < 0 ? 0 : at];
+  }
+  function lost(r) {
+    var set = r.what === 'set';
+    return '<h1 tabindex="-1">This ' + r.what + ' is not here</h1><p class="lead">' + (set ? 'The plan may have changed.' : 'Its address may be old. Search for it, or look at all topics.') + '</p>' + (set ? '' : '<div id="search"></div>') +
+      link(set ? P.href(P.START) : P.href('topics.html'), set ? 'My plan' : 'All topics', set ? 'btn primary big' : 'quiet');
+  }
+
+  window.LearnPage = { read: read, run: run, to: to, open: open, first: first, question: question, answer: answer, last: last, rest: rest, item: item, best: best, lost: lost, nodes: nodes, deepParts: deepParts, layout: layout, lines: lines, nextTopic: nextTopic, PARTS: PARTS };
+})();
+</script>
+<script>
+// The page: draws the screen of the address, and moves with the History API. history.state: open (the answer is shown), back (after
+// the rating, to the last screen) and find, src (the line to show of a quiz answer).
+(function () {
+  'use strict';
+  var P = window.Prep, M = window.StudyMap, SP = window.StudyPlan, A = window.Ask, L = window.LearnPage, box = document.getElementById('learn');
+  var X, R, Q = null, FILL = {}, shown = false, turn = 0, wait = 0, seen = {}, glossed = 0, lastPlan = null;
+
+  function state() { return history.state || {}; }
+  function each(list, fn) { Array.prototype.forEach.call(list, fn); }
+  function go(at, st) { history.pushState(st || {}, '', L.to(R, at)); show(); }
+  function paint(html, title) {
+    box.innerHTML = html;
+    document.title = title;
+    box.classList.remove('in'); void box.offsetWidth; box.classList.add('in');
+    var h = box.querySelector('h1');
+    if (h) h.focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+    A.fix(box);
+  }
+
+  // ------------------------------------------------------------ the screens
+  function show() {
+    var mine = ++turn;
+    X = L.read(location.search); R = L.run(X); Q = null; FILL = {}; seen = {}; shown = false;
+    wait = Date.now() + 350;
+    if (R.kind === 'task') { location.replace(R.go); return; }
+    if (R.kind === 'lost') { paint(L.lost(R), 'Not here'); search(); return; }
+    if (R.kind === 'topic' && !X.more && !X.q && (X.find || X.src || X.t)) { again(mine); return; }
+    if (R.at < 0) paint(L.first(R), R.name);
+    else if (R.at < R.refs.length) question(mine);
+    else end(mine);
+    A.load(R.refs, function () { gloss(); });
+  }
+  function question(mine) {
+    var ref = R.refs[R.at];
+    // The address names the question by its ref of today.
+    if (X.q !== ref) history.replaceState(state(), '', L.to(R, R.at));
+    Q = A.q(ref); shown = R.depth === 'deep' || !!state().open;
+    paint(L.question(R, Q, shown), 'Question ' + (R.at + 1) + ' of ' + R.refs.length + ': ' + R.name);
+    if (shown) answer(mine);
+  }
+  // The answer, once its files are there.
+  function answer(mine) {
+    if (!Q.loaded || !window.InterviewGuide || !window.Sections) { A.load([Q.ref], function () { if (mine === turn) draw(); }); return; }
+    draw();
+  }
+  function draw() {
+    var a = box.querySelector('.answer'), x;
+    if (!a) return;
+    if (!Q.loaded) { a.innerHTML = '<p>The answer did not load. Load the page again.</p>'; return; }
+    x = L.answer(Q, R.depth); FILL = x.fill;
+    a.innerHTML = x.html;
+    dress(a);
+    if (state().find) mark(a);
+  }
+  function reveal() {
+    if (!Q || shown) return;
+    shown = true; wait = Date.now() + 350;
+    history.replaceState(Object.assign({}, state(), { open: true }), '');
+    box.innerHTML = L.question(R, Q, true);
+    A.fix(box);
+    box.querySelector('.answer').focus({ preventScroll: true });
+    answer(turn);
+  }
+  function rate(r) {
+    if (!Q || !shown || Date.now() < wait) return;
+    A.rate(Q.ref, r);
+    go(state().back ? R.refs.length : R.at + 1);
+  }
+  function depth(d) {
+    var keep = Object.assign({}, state(), { open: shown || d === 'deep' });
+    P.update(function (s) { s.studyMode = d; });
+    R.visit = '';
+    history.replaceState(keep, '', L.to(R, R.at));
+    show();
+    var b = box.querySelector('[data-depth="' + d + '"]');
+    if (b) b.focus({ preventScroll: true });
+  }
+  function end(mine) {
+    var done = R.refs.every(function (ref) { return A.state(ref) !== 'new'; }), t = R.topic;
+    if (R.kind === 'set' && done && !R.set.learned) A.mark(R.o, R.set.num, 'learned');
+    if (R.extra) { R = L.run({ topic: t.id, end: '1', q: '', set: '', more: X.more, depth: R.visit }); }
+    paint(L.last(R, lastPlan), R.name);
+    if (R.kind !== 'topic') return;
+    part(X.more === 'refs' || X.more === 'cases' ? X.more : '');
+    if (!A.loadMore) return;
+    A.loadMore(t.id, function () {
+      if (mine !== turn) return;
+      var m = A.more(t.id), kept = [];
+      each(box.querySelectorAll('.rest details[open]'), function (d) { kept.push(d.getAttribute('data-part')); });
+      box.querySelector('.rest').innerHTML = L.rest(R, m);
+      kept.forEach(part);
+      dress(box.querySelector('.rest'));
+      if (X.more) part(X.more, L.item(m, X.more, X.find));
+    });
+  }
+  // Opens a closed part of the last screen, and one item in it.
+  function part(name, i) {
+    var d = name && box.querySelector('.rest [data-part="' + name + '"]'), x;
+    if (!d) return;
+    d.open = true;
+    x = i >= 0 ? d.querySelector('[data-i="' + i + '"]') : null;
+    if (x) { x.open = true; x.classList.add('fits'); }
+    if (i !== undefined) (x || d).scrollIntoView({ block: x ? 'center' : 'start' });
+  }
+  function search(n) {
+    var at = document.getElementById('search');
+    if (!at) return;
+    if (window.SiteSearch) window.SiteSearch.mount(at, { inline: true, placeholder: 'A question, a topic or a word' });
+    else if ((n || 0) < 60) setTimeout(function () { search((n || 0) + 1); }, 100);
+  }
+
+  // ------------------------------------------------------------ Read again: the question, and the line that fits a quiz answer best
+  function again(mine) {
+    var t = R.topic;
+    A.load(t.core.concat(t.extra), function () {
+      if (mine !== turn) return;
+      var ref = L.best(t, X);
+      history.replaceState({ open: true, find: X.find, src: X.src }, '', A.href.learn({ topic: t.id, q: ref, depth: 'deep' }));
+      show();
+    });
+  }
+  function mark(a) {
+    each(a.querySelectorAll('details[data-fill]'), fill);
+    var words = String(state().find).split(/\s+/).filter(Boolean), src = String(state().src || '').split('#')[0];
+    var list = Array.prototype.filter.call(a.querySelectorAll('.lead, p, li, tr, pre, dd'), function (e) { return !e.querySelector('p, li, tr, pre') && e.textContent.length > 20 && !e.closest('.srclist, .again-say'); });
+    var scores = M.fit(words, list.map(function (e) { return M.stems(e.textContent); })).map(function (n, i) { return n && src && list[i].innerHTML.indexOf(src) >= 0 ? n * 1.5 + 2 : n; }), at = M.bestOf(scores), e = list[at];
+    if (!e || scores[at] < 6) return;
+    e.classList.add('fits');
+    for (var d = e.closest('details'); d; d = d.parentNode.closest('details')) d.open = true;
+    e.scrollIntoView({ block: 'center' });
+  }
+
+  // ------------------------------------------------------------ texts: links, wide tables, words with an explanation
+  function dress(root) {
+    A.fix(root); P.mount(root);
+    each(root.querySelectorAll('table'), function (t) { if (t.closest('.tw')) return; var w = document.createElement('div'); w.className = 'tw'; t.parentNode.insertBefore(w, t); w.appendChild(t); });
+    each(root.querySelectorAll('.tw, pre'), function (e) { if (e.scrollWidth > e.clientWidth + 2) e.tabIndex = 0; });
+    terms(root);
+  }
+  function fill(d) {
+    var key = d.getAttribute('data-fill'), at = d.querySelector('.in');
+    if (!key || at.firstChild) return;
+    at.innerHTML = FILL[key] || '';
+    dress(at);
+  }
+  // gloss.js reads the words when it starts, so it loads after them, once.
+  function gloss() {
+    if (glossed || !window.GLOSSARY) return;
+    glossed = 1;
+    P.fetchFiles(['gloss.js'], function () { glossed = 2; each(box.querySelectorAll('.answer, .rest'), terms); });
+  }
+  function terms(root) {
+    if (glossed !== 2 || !window.Gloss) return;
+    var ref = Q && Q.ref.split('#'), s = ref && !ref[1] ? (window.GUIDE || []).filter(function (g) { return g.id === ref[0]; })[0] : null;
+    window.Gloss.mark(root, { seen: seen, topic: !ref ? '' : ref[1] ? (window.INTERVIEW[ref[0]] || {}).topic : s && s.topics ? s.topics[0] : '' });
+  }
+
+  // ------------------------------------------------------------ taps and keys
+  function tap(e) {
+    var b = e.target.closest('[data-go], [data-act], [data-rate], [data-depth]');
+    if (!b || !box.contains(b)) return;
+    if (b.hasAttribute('data-go')) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
+      e.preventDefault();
+      // The extra questions of a topic are a run of their own, so the address of the link decides.
+      history.pushState(b.hasAttribute('data-back') ? { back: true } : {}, '', b.getAttribute('href'));
+      show();
+    } else if (b.hasAttribute('data-act')) reveal();
+    else if (b.hasAttribute('data-rate')) rate(b.getAttribute('data-rate'));
+    else depth(b.getAttribute('data-depth'));
+  }
+  function key(e) {
+    var t = e.target.closest ? e.target : document.body, asking = Q && !!R && R.at >= 0 && R.at < R.refs.length;
+    if (e.defaultPrevented || e.repeat || e.metaKey || e.ctrlKey || e.altKey || !R || R.kind === 'lost' || t.closest('input, select, textarea, [contenteditable], .gloss-pop, .site-search') || document.documentElement.classList.contains('ss-lock')) return;
+    if (e.key === ' ' || e.key === 'Enter') { if (asking && !shown && !t.closest('a, button, summary')) { e.preventDefault(); reveal(); } }
+    else if (e.key === '1' || e.key === '2') { if (asking) rate(e.key === '1' ? 'again' : 'got'); }
+    else if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && !t.closest('.tw, .canvas, pre')) {
+      var at = R.at + (e.key === 'ArrowLeft' ? -1 : 1);
+      if (at >= -1 && at <= R.refs.length) go(at);
+    }
+  }
+
+  function start() {
+    P.nav('learn.html');
+    lastPlan = planOpened();
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    box.addEventListener('click', tap);
+    box.addEventListener('toggle', function (e) { if (e.target.open) fill(e.target); }, true);
+    document.addEventListener('keydown', key);
+    window.addEventListener('popstate', show);
+    window.addEventListener('pageshow', function (e) { if (e.persisted) P.answers(function (log) { A.useLog(log); show(); }); });
+    show();
+  }
+  // The plan opened last, in the shape of StudyPlan.here(). null when there is none, or its job is gone.
+  function planOpened() {
+    var x = SP.last(), m = x && x.mix ? SP.mixOf(x.mix) : null, c = x && x.card && SP.card(x.card), o;
+    if (!x || (x.mix && !m)) return null;
+    o = m ? { mix: x.mix, time: x.time } : { card: c ? c.id : '', job: c ? c.job : x.job, kind: x.kind, time: x.time };
+    return m || M.job(o.job) ? o : null;
+  }
+  A.ready(start, { more: function () { return SP.last() ? SP.cardFiles(SP.last()) : []; } });
+})();
+</script>
+</body>
+</html>

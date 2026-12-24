@@ -788,7 +788,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ]
   },
   {
-    "id": "an-34",
+    "id": "an-39",
     "t": "analytics",
     "topics": [
       "analytics"
@@ -799,26 +799,26 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "imp": {
       "support": "less"
     },
-    "q": "A user gets \"Access Denied\" in Athena on a table in a data lake that Lake Formation manages. Their IAM policy allows Athena, Glue and S3 reads. What else must be true?",
+    "q": "Athena cancels an analyst's query over a year of logs after a few seconds. The same query over one day works, and a colleague in another team runs the yearly query without trouble. What do you check?",
     "o": [
-      "Lake Formation must also grant the user access to the table",
-      "The user must be the owner of the S3 objects",
-      "The table must be copied to a Redshift cluster first",
-      "The S3 bucket must be open to the public"
+      "The analyst's S3 permission for the older files",
+      "The format of the older files in the bucket",
+      "The number of queries that the account may run at once",
+      "The data limit per query in the analyst's workgroup"
     ],
     "a": [
-      0
+      3
     ],
-    "e": "With Lake Formation, a request must pass two checks: IAM and Lake Formation. A correct IAM policy is not enough if the table permission is missing. The user also needs the IAM action `lakeformation:GetDataAccess`, so that the service can get temporary credentials for the data.",
+    "e": "A workgroup can have a limit on how much data one query may scan. Athena cancels a query that goes over it, and you still pay for the data that it had read. Raise the limit, or better, let the query read less: filter on the partition column, and select only the columns you need.",
     "w": [
-      "",
-      "Owning the objects is not needed. Lake Formation gives temporary access to registered locations.",
-      "Athena reads the table straight from S3.",
-      "It should never be open to the public, and Lake Formation does not need that."
+      "Then the query would fail with an access error, not be canceled.",
+      "The colleague reads the same files without trouble.",
+      "That would hold back short queries too, and the colleague's as well.",
+      ""
     ],
-    "s": "https://docs.aws.amazon.com/lake-formation/latest/dg/lf-permissions-overview.html",
+    "s": "https://docs.aws.amazon.com/athena/latest/ug/workgroups-setting-control-limits-cloudwatch.html",
     "from": [
-      "support-interview:an-34"
+      "quiz-2026-12-24:an-39"
     ]
   },
   {

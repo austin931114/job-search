@@ -8,29 +8,27 @@
 <link rel="stylesheet" href="ui.css">
 <link rel="icon" href="data:,">
 <style>
-/* Home only: the job field with its matches, and the four rounds with a line each. */
+/* This page only: the job that was picked, and the four rounds with a line each. */
+main.one { padding-bottom: 3rem; }
+main.one > h1 { margin-bottom: 1.1rem; font-size: clamp(1.6rem, 1.3rem + 1.4vw, 2.1rem); }
+.quiet { display: inline-flex; align-items: center; min-height: 44px; }
+.nextup .go { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.5rem; }
+.nextup .again { margin: 0.8rem 0 -0.6rem; padding-top: 0.3rem; border-top: 1px solid var(--hair); }
 .lab { display: block; margin: 0 0 0.45rem; font-weight: 600; }
-.job { margin: 0 0 1.25rem; }
-.job input { width: 100%; min-height: 52px; padding: 0.6rem 1rem; font: inherit; color: var(--text); background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-sm); }
-.job input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
-.job ul { list-style: none; margin: 0.4rem 0 0; padding: 0; max-height: 21rem; overflow-y: auto; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-sm); }
-.job li { max-width: none; margin: 0; padding: 0.55rem 1rem; min-height: 52px; line-height: 1.3; cursor: pointer; }
-.job li + li { border-top: 1px solid var(--hair); }
-.job li b { display: block; font-weight: 600; }
-.job li small { display: block; color: var(--muted); font-size: 0.88rem; margin-top: 0.1rem; }
-.job li[aria-selected="true"] { background: var(--accent-soft); }
-.job li.note { cursor: default; color: var(--muted); min-height: 0; padding: 0.8rem 1rem; }
+#job .site-search { margin: 0 0 0.6rem; }
+#job select { width: 100%; min-height: 52px; font: inherit; font-size: 1rem; }
+.chosen { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 56px; margin: 0 0 1.1rem; padding: 0.5rem 1rem; background: var(--accent-soft); border: 1px solid var(--accent); border-radius: 16px; line-height: 1.3; }
+.chosen b, .chosen small { display: block; }
+.chosen small { color: var(--muted); font-size: 0.88rem; }
 .pick.rounds { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
-.pick.rounds button { display: block; border-radius: 14px; padding: 0.7rem 1rem; text-align: left; line-height: 1.3; }
-.rounds button small { display: block; margin-top: 0.15rem; color: var(--muted); font-size: 0.88rem; font-weight: 400; }
+.pick.rounds button { display: block; padding: 0.7rem 1rem; border-radius: 14px; text-align: left; line-height: 1.3; }
+.rounds small { display: block; margin-top: 0.15rem; color: var(--muted); font-size: 0.88rem; font-weight: 400; }
 .say { margin: 0 0 0.8rem; color: var(--warn); font-weight: 600; }
 .say:empty { display: none; }
-.nextup .go { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.5rem; }
-.quiet { display: inline-flex; align-items: center; min-height: 44px; }
+details.fold { margin: 0; border-bottom: 1px solid var(--hair); }
+details.fold > summary { margin: 0; padding: 0; text-indent: 0; }
 #find { margin-top: 1.75rem; }
-#find h2, #pick h2 { margin: 0 0 0.6rem; font-size: 1.15rem; }
-details.fold > #pick { padding-top: 0.5rem; }
-details.fold { border-bottom: 1px solid var(--hair); }
+#find h2 { margin: 0 0 0.6rem; font-size: 1.15rem; }
 @media (max-width: 40rem) { .pick.rounds button { padding: 0.6rem 0.8rem; } #make, .nextup .btn.big { width: 100%; justify-content: center; } }
 </style>
 </head>
@@ -42,21 +40,20 @@ details.fold { border-bottom: 1px solid var(--hair); }
 <script src="plan.js"></script>
 <script src="learn/review.js"></script>
 <script src="ask.js"></script>
+<script src="search.js"></script>
 <script>
-// Home: the next step of the plan opened last, the three choices that make a plan (the job, the round, the time left), and the
-// search. home.html?also=1&<plan> takes a second interview for that plan and hands it to plan.html (&add=).
-// HomePage holds the parts that need no page, for tests/plan-page-test.js.
+// The start page: the next step of the plan opened last, three choices that make a plan (the job, the round, the time left), and
+// the search. home.html?also=1&<plan> picks a second interview for that plan and gives it to plan.html (&add=).
+// HomePage draws the parts: functions from data to HTML, which tests/plan-page-test.js runs without a browser.
 (function () {
   'use strict';
-  var P = window.Prep, M = window.StudyMap, SP = window.StudyPlan, esc = P.esc;
+  var P = window.Prep, M = window.StudyMap, SP = window.StudyPlan, A = window.Ask, esc = P.esc;
   var WHAT = {
     recruiter: 'A first talk about you, the job and the pay',
     test: 'Timed questions on a website',
     tech: 'They test what you know: questions, a case or a task',
     final: 'Several talks: your stories, the team, a senior person'
   };
-  // Words that people type for a job family and that its own titles do not have.
-  var WORDS = { 'aws-support': 'amazon web services aws' };
 
   // The plan opened last (state.planPick) in the shape of StudyPlan.here(). null when there is none, or its job is gone.
   function lastPlan() {
@@ -73,38 +70,34 @@ details.fold { border-bottom: 1px solid var(--hair); }
     return o;
   }
 
-  // ------------------------------------------------------------ the job: an employer you applied to, a job family, or your own plan
-  function everyJob(plain) {
-    var own = plain ? [] : Object.keys(SP.mixes()).sort().map(function (n) { return { v: 'mix:' + n, name: n, sub: 'Your own plan', hay: n }; });
-    return own.concat((window.CARDS || []).map(function (c) { return { v: 'card:' + c.id, name: c.employer, sub: c.title, hay: c.employer + ' ' + c.title }; }),
-      M.jobs().map(function (j) { return { v: 'job:' + j.id, name: j.name, sub: 'At any employer', hay: [j.name, j.short, WORDS[j.id] || ''].concat(j.also).join(' '), family: true }; }));
+  // ------------------------------------------------------------ the job, as one word: "card:<id>", "job:<id>", "mix:<name>", or
+  // "new:" for a plan without a job
+  function nameOf(v) {
+    var at = v.indexOf(':'), what = v.slice(0, at), id = v.slice(at + 1), x = what === 'card' ? SP.card(id) : what === 'job' ? M.job(id) : null;
+    if (what === 'new') return { name: 'No job yet', sub: 'You pick the topics yourself' };
+    if (what === 'mix') return SP.mixOf(id) ? { name: id, sub: 'Your own plan' } : null;
+    return x ? { name: x.employer || x.name, sub: x.employer ? x.title : '' } : null;
   }
-  // The matches for a typed text, the best first: a name that starts with it, a job family, then any title that has the words.
-  function find(text, plain) {
-    var t = text.trim().toLowerCase(), ws = M.words(t), by = {};
-    if (!ws.length) return [];
-    M.findJobs(t).forEach(function (j) { by['job:' + j.id] = true; });
-    return everyJob(plain).map(function (x, i) {
-      var name = x.name.toLowerCase(), hit = M.hasAll(x.hay, ws);
-      return { x: x, i: i, n: name.indexOf(t) === 0 ? 0 : x.family && hit ? 1 : hit && (' ' + name).indexOf(' ' + ws[0]) >= 0 ? 2 : by[x.v] ? 3 : hit ? 4 : 9 };
-    }).filter(function (r) { return r.n < 9; }).sort(function (a, b) { return a.n - b.n || a.x.name.localeCompare(b.x.name) || a.i - b.i; }).map(function (r) { return r.x; });
-  }
-  // Before anything is typed: the jobs of the plans opened before, the latest first, then every job family.
+  // The jobs that are one tap away: those of the last plans, the latest first, then the plans you made yourself.
   function offers(plain) {
-    var s = P.load(), at = {}, all = everyJob(plain), seen = {};
-    ['planState', 'planAt', 'planDone'].forEach(function (f) { Object.keys(s[f] || {}).forEach(function (k) { at[k] = Math.max(at[k] || 0, (f === 'planState' && s[f][k].at) || 0); }); });
-    var had = Object.keys(at).sort(function (a, b) { return at[b] - at[a]; }).map(function (k) { return k.indexOf('mix:') === 0 ? k : k.split(':').slice(0, 2).join(':'); });
-    had = had.map(function (v) { var x = seen[v] ? null : all.filter(function (y) { return y.v === v; })[0]; seen[v] = true; return x; }).filter(Boolean).slice(0, 4);
-    return had.concat(all.filter(function (x) { return x.family && had.indexOf(x) < 0; }), plain ? [] : [{ v: 'new:', name: 'No job yet', sub: 'I pick the topics myself' }]);
+    var s = P.load(), out = [];
+    function add(v) { if (nameOf(v) && out.indexOf(v) < 0 && out.length < 4 && !(plain && v.indexOf('mix:') === 0)) out.push(v); }
+    (s.planRecent || []).forEach(function (r) { add(r.mix ? 'mix:' + r.mix : r.card ? 'card:' + r.card : 'job:' + r.job); });
+    Object.keys(SP.mixes()).sort().forEach(function (n) { add('mix:' + n); });
+    Object.keys(s.planAt || {}).forEach(function (k) { add(k.indexOf('mix:') === 0 ? k : k.split(':').slice(0, 2).join(':')); });
+    return plain ? out : out.concat('new:');
   }
-  function label(v) {
-    var x = v === 'new:' ? { name: 'No job yet' } : everyJob().filter(function (y) { return y.v === v; })[0];
-    return !x ? '' : x.name + (v.indexOf('card:') === 0 ? ', ' + x.sub : '');
+  // Is there a round to pick? A plan you made yourself has its rounds already.
+  function hasRound(v) { return !/^(mix|new):/.test(v); }
+  // What is chosen before a tap: the job and round of the page that the old site opened last, or a technical round in a day.
+  function first() {
+    var h = P.load().home || {}, j = h.job && M.job(h.job);
+    return { job: j ? 'job:' + j.id : '', kind: j && h.round ? SP.kindOf(j.id, h.round) : 'tech', time: '1d' };
   }
-  // The plan that the three choices make.
+  // The plan that the choices make, in the shape of StudyPlan.here().
   function planOf(p) {
-    var at = p.job.indexOf(':'), what = p.job.slice(0, at), id = p.job.slice(at + 1), o = { kind: p.kind, time: p.time };
-    if (what === 'mix') { var m = SP.mixOf(id), c0 = m && m.card && SP.card(m.card), j0 = m && M.job(c0 ? c0.job : m.job); return { mix: id, time: p.time, role: j0 ? j0.role : P.role }; }
+    var at = p.job.indexOf(':'), what = p.job.slice(0, at), id = p.job.slice(at + 1), o = { kind: p.kind, time: p.time }, m, c;
+    if (what === 'mix') { m = SP.mixOf(id); c = m && m.card && SP.card(m.card); return { mix: id, time: p.time, role: (M.job(c ? c.job : (m || {}).job) || { role: P.role }).role }; }
     if (what === 'card') { o.card = id; o.job = SP.card(id).job; } else o.job = id;
     o.role = M.job(o.job).role;
     return o;
@@ -116,25 +109,100 @@ details.fold { border-bottom: 1px solid var(--hair); }
       return '<button type="button" data-v="' + esc(x.id) + '" aria-pressed="' + (x.id === cur) + '">' + esc(x.name) + (cls ? '<small>' + esc(WHAT[x.id] || '') + '</small>' : '') + '</button>';
     }).join('') + '</div>';
   }
-  function picker(p, also) {
-    return '<div id="pick"><label class="lab" for="job">The job</label><div class="job"><input type="search" id="job" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="jobs" value="' + esc(label(p.job)) + '" ' +
-      'placeholder="An employer, or a job such as data analyst" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done"><ul id="jobs" role="listbox" aria-label="Jobs" hidden></ul></div>' +
-      '<div id="round"><span class="lab" id="l-kind">The round</span>' + buttons(window.PLANS.kinds, 'kind', p.kind, 'rounds') + '</div>' +
-      (also ? '' : '<span class="lab" id="l-time">Time left</span>' + buttons(window.PLANS.times, 'time', p.time)) +
-      '<p class="say" id="say" role="status"></p><button type="button" class="btn big primary" id="make">' + (also ? 'Add it to my plan' : 'Make my plan') + '</button></div>';
+  // The job that was picked, or the place of the search field with the jobs that are one tap away.
+  function job(v, also) {
+    var x = v && nameOf(v), l = x ? [] : offers(also);
+    return x ? '<div class="chosen"><span><b>' + esc(x.name) + '</b>' + (x.sub ? '<small>' + esc(x.sub) + '</small>' : '') + '</span><button type="button" class="linkish" data-job="" aria-label="Change the job">Change</button></div>'
+      : '<div id="jobFind"></div>' + (l.length ? '<div class="pick">' + l.map(function (y) { return '<button type="button" data-job="' + esc(y) + '">' + esc(nameOf(y).name) + '</button>'; }).join('') + '</div>' : '');
   }
-  function title(p) { return p.name + (p.o.mix ? '' : ', ' + p.kindName.toLowerCase()); }
-  // The card "Next" of the plan opened last. p: Ask.plan(). When every set is done, a full mock interview comes next.
-  function next(p) {
-    var A = window.Ask, n = p.next, s = n && n.set, mock = n && n.what === 'mock', test = p.o.kind === 'test';
+  // also: a second interview for a plan, so the time left is known. quiet: "Go on" is the main button of the page.
+  function picker(p, also, quiet) {
+    return '<span class="lab">The job</span><div id="job">' + job(p.job, also) + '</div>' +
+      '<div id="round"' + (hasRound(p.job) ? '' : ' hidden') + '><span class="lab" id="l-kind">The round</span>' + buttons(window.PLANS.kinds, 'kind', p.kind, 'rounds') + '</div>' +
+      (also ? '' : '<span class="lab" id="l-time">Time left</span>' + buttons(window.PLANS.times, 'time', p.time)) +
+      '<p class="say" id="say" role="status"></p><p><button type="button" class="btn big' + (quiet ? '' : ' primary') + '" id="make">' + (also ? 'Add it to my plan' : 'Make my plan') + '</button></p>';
+  }
+  function title(p) {
+    var c = !p.o.mix && p.o.card && SP.card(p.o.card);
+    return p.o.mix ? p.o.mix : (c ? c.employer : M.job(p.o.job).name) + ', ' + p.kindName.toLowerCase();
+  }
+  // Where "Go on" leads: the next step of the plan. With every set done, the plan page says what comes then.
+  function step(p) {
+    var s = p.next && p.sets[p.next.set - 1];
+    if (!s) return A.href.plan(p.o);
+    if (p.next.what === 'learn') return A.href.learn({ set: s.num, plan: p.o });
+    return !p.test ? A.href.mock({ set: s.num, plan: p.o })
+      : P.href('quiz.html', 'subjects=' + s.refs.map(A.topicOf).filter(function (x, i, a) { return a.indexOf(x) === i; }).join(',') + '&count=' + s.refs.length + '&start=1&set=' + s.num + SP.ctx(p.o), p.o.role);
+  }
+  // The card "Next" of the plan opened last. p: Ask.plan(). due: how many questions rated Not yet wait to be repeated.
+  function next(p, due) {
+    var s = p.next && p.sets[p.next.set - 1], learn = s && p.next.what === 'learn', say = p.test ? 'quick quiz' : 'mock interview';
     var head = s ? 'Set ' + s.num + ': ' + s.title : p.sets.length ? 'Every set is done' : 'Your plan is empty';
-    var line = !s ? (p.sets.length ? '10 questions from the whole plan, out loud' : 'Add a topic or an interview to it') : mock ? (test ? 'A quick quiz on its topics' : 'Mock interview: the same questions, out loud') : M.plural(s.refs.length, 'question') + ', about ' + P.mins(s.minutes);
-    var to = !p.sets.length ? A.href.plan(p.o) : window.HomePage.step(p);
-    return '<section class="nextup"><p class="eyebrow">Next</p><h2>' + esc(head) + '</h2><p>' + esc(line) + '</p><div class="go"><a class="btn primary big" href="' + esc(to) + '">Go on</a><a class="quiet" href="' + esc(A.href.plan(p.o)) + '">Whole plan</a></div></section>';
+    var line = !p.sets.length ? 'Add a topic or an interview.' : !s ? 'Now a full ' + say + '.' : learn ? M.plural(s.refs.length, 'question') + ', about ' + P.mins(s.minutes) : 'You learned it. Now the ' + say + ', about ' + P.mins(s.refs.length) + '.';
+    return '<section class="nextup"><p class="eyebrow">Next: ' + esc(title(p)) + '</p><h2>' + esc(head) + '</h2><p>' + esc(line) + '</p><div class="go"><a class="btn primary big" href="' + esc(step(p)) + '">Go on</a><a class="quiet" href="' + esc(A.href.plan(p.o)) + '">Whole plan</a></div>' +
+      (due ? '<p class="again">' + repeat(due) + '</p>' : '') + '</section>';
+  }
+  function repeat(due) { return '<a class="quiet" href="' + esc(A.href.mock({ again: true })) + '">' + M.plural(due, 'question') + ' to repeat</a>'; }
+  // The whole page. plan: Ask.plan() of the plan opened last, or null. p: the choices. also: the plan that gets a second interview.
+  function body(plan, due, p, also) {
+    if (also) return '<p class="stepline"><a class="back" href="' + esc(A.href.plan(also)) + '">My plan</a></p><h1>Add a second interview</h1>' + picker(p, true);
+    return (plan ? '<h1 class="sr-only">Interview practice</h1>' + next(plan, due) + '<details class="fold" id="other"><summary>Prepare for another interview</summary><div>' + picker(p, false, true) + '</div></details>'
+      : '<h1>Which interview is coming up?</h1>' + picker(p) + (due ? '<p>' + repeat(due) + '</p>' : '')) + '<section id="find"><h2>Or look up one question</h2></section>';
   }
 
-  window.HomePage = { lastPlan: lastPlan, find: find, offers: offers, label: label, planOf: planOf, picker: picker, next: next, title: title };
+  window.HomePage = { lastPlan: lastPlan, nameOf: nameOf, offers: offers, hasRound: hasRound, first: first, planOf: planOf, job: job, picker: picker, title: title, step: step, next: next, body: body };
 })();
+</script>
+<script>
+// The page itself: drawing it, and what a tap does.
+Ask.ready(function () {
+  'use strict';
+  var P = Prep, SP = StudyPlan, X = HomePage, S = window.SiteSearch, main = document.getElementById('main'), also = P.params.get('also') ? SP.here() : null;
+  var o = also ? null : X.lastPlan(), plan = o && Ask.plan(o), p = plan || also ? { job: '', kind: 'tech', time: '1d' } : X.first(), field;
+  P.nav(P.START);
+  main.innerHTML = X.body(plan, Ask.due().length, p, also);
+  jobs();
+  var find = document.getElementById('find');
+  if (find) { if (S) S.mount(find, { inline: true }); else find.hidden = true; }
+
+  // The search field for the job. Without search.js, a plain list.
+  function jobs() {
+    var box = document.getElementById('jobFind'), name = 'An employer or a job title';
+    if (!box) return;
+    if (S) field = S.mount(box, { kinds: ['jobs'], max: 6, placeholder: name, label: 'The job: ' + name, pick: function (r) { pick(r.card ? 'card:' + r.card : 'job:' + r.job); } });
+    else { box.innerHTML = '<select aria-label="The job"><option value="">' + name + '</option>' + SP.jobOptions() + '</select>'; field = box.firstChild; field.onchange = function () { if (field.value) pick(field.value); }; }
+  }
+  function pick(v) {
+    p.job = v;
+    document.getElementById('job').innerHTML = X.job(v, !!also);
+    document.getElementById('round').hidden = !X.hasRound(v);
+    document.getElementById('say').textContent = '';
+    jobs();
+    if (v) main.querySelector('.chosen button').focus({ preventScroll: true }); else field.focus();
+  }
+  function make() {
+    if (!p.job) { document.getElementById('say').textContent = 'Pick the job first.'; field.focus(); return; }
+    if (also) { location.href = Ask.href.plan(also) + '&add=' + encodeURIComponent(p.job + ':' + p.kind); return; }
+    if (p.job === 'new:') { var name = SP.freeName('My plan'); SP.saveMix({ name: name, add: [], drop: [] }); p.job = 'mix:' + name; }
+    location.href = Ask.href.plan(X.planOf(p));
+  }
+  main.addEventListener('click', function (e) {
+    var b = e.target.closest('button'), g = b && b.closest('[data-field]');
+    if (!b) return;
+    if (b.id === 'make') make();
+    else if (b.hasAttribute('data-job')) pick(b.getAttribute('data-job'));
+    else if (g) {
+      p[g.getAttribute('data-field')] = b.getAttribute('data-v');
+      Array.prototype.forEach.call(g.children, function (x) { x.setAttribute('aria-pressed', x === b); });
+    }
+  });
+  // One main button at a time: with the choices open, it is "Make my plan".
+  main.addEventListener('toggle', function (e) {
+    if (e.target.id !== 'other') return;
+    document.getElementById('make').classList.toggle('primary', e.target.open);
+    main.querySelector('.nextup .btn').classList.toggle('primary', !e.target.open);
+  }, true);
+}, { more: function () { return StudyPlan.cardFiles(StudyPlan.last()); } });
 </script>
 </body>
 </html>

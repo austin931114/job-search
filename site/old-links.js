@@ -183,7 +183,7 @@
     }
     if (a.page === 'subjects.html') {
       if (h && !first(window.SUBJECTS, function (g) { return g.id === h; })) { lost('#' + h); h = ''; }
-      return done('topics.html', [['find', q.find]], h);
+      return done('topics.html', [['q', q.find]], h);
     }
     if (a.page === 'study.html') return done('practice.html', []);
     if (a.page === 'index.html') {

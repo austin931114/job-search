@@ -179,10 +179,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "iac"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "q": "A CI job running terraform apply was killed. The next run fails with \"Error acquiring the state lock\", and the Lock Info shows the killed job as the holder, 2 hours ago. What is the right order?",
     "o": [

@@ -184,6 +184,42 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     }
   },
   {
+    "id": "ae-rec-11",
+    "t": "reconcile",
+    "topics": [
+      "reconcile"
+    ],
+    "roles": [
+      "bi-ae",
+      "data-ai"
+    ],
+    "imp": {
+      "bi-ae": "more",
+      "data-ai": "more"
+    },
+    "q": "You match November sales by order ID, and almost everything agrees. Finance has three more lines without an order ID: $5,000, $12,000 and minus $3,000. What are they most likely, and what do you do?",
+    "o": [
+      "Orders that your pipeline lost, so you load November again",
+      "Entries made by hand, so you ask finance what each one is for",
+      "Rounding differences, so you leave them out of the comparison",
+      "Rows that a join repeated, so you remove the extra copies"
+    ],
+    "a": [
+      1
+    ],
+    "e": "Round amounts without an order ID rarely come from a shop system. They look like corrections or estimates that someone booked by hand. Put each one on your list of causes, with the reason that finance gives. The US audit standard on fraud also names round numbers, and late entries without an explanation, as signs worth a look.",
+    "w": [
+      "Lost orders would have an order ID, and three round amounts in a row would be unusual.",
+      "",
+      "Rounding gives a few cents on many lines, not thousands of dollars on three.",
+      "Repeated rows would show the same order ID twice."
+    ],
+    "s": "https://pcaobus.org/oversight/standards/auditing-standards/details/AS2401",
+    "from": [
+      "quiz-2026-12-24:ae-rec-11"
+    ]
+  },
+  {
     "id": "ae-rec-06",
     "t": "reconcile",
     "topics": [

@@ -9,6 +9,8 @@
 <link rel="icon" href="data:,">
 <style>
 /* This page only: a set that opens in place, and the closed parts at the end. */
+main.one { padding-bottom: 3rem; }
+main.one > h1 { font-size: clamp(1.6rem, 1.3rem + 1.4vw, 2.1rem); line-height: 1.15; }
 .quiet { display: inline-flex; align-items: center; min-height: 44px; }
 main.one > .lead { margin: 0; }
 .when { margin: 0 0 0.5rem; color: var(--muted); }
@@ -26,8 +28,10 @@ main.one > .segs { margin: 0 0 1.1rem; }
 .sets .m small { display: block; color: var(--good); font-weight: 600; }
 .sets .in { padding: 0 1.1rem 0.8rem calc(2rem + 24px); }
 .qs { list-style: none; margin: 0; padding: 0; }
-.qs li { max-width: none; margin: 0; border-top: 1px solid var(--hair); }
-.qs a { display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; min-height: 46px; padding: 0.45rem 0; line-height: 1.35; text-decoration: none; }
+.qs li, .sets .qs li { max-width: none; margin: 0; border-top: 1px solid var(--hair); }
+.qs a, .sets .qs a { display: flex; align-items: center; gap: 0.7rem; min-height: 46px; padding: 0.4rem 0.2rem 0.4rem 0; color: var(--text); line-height: 1.35; text-decoration: none; }
+.qs a::after { content: ""; flex: none; width: 0.45em; height: 0.45em; border-top: 2px solid var(--muted); border-right: 2px solid var(--muted); transform: rotate(45deg); }
+.qs a > span { flex: 1; min-width: 0; }
 .qs i { flex: none; font-style: normal; font-size: 0.82rem; font-weight: 600; color: var(--warn); }
 .qs i.got { color: var(--good); }
 .steps { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.8rem; padding-top: 0.8rem; border-top: 1px solid var(--hair); }
@@ -37,8 +41,10 @@ main.one > .segs { margin: 0 0 1.1rem; }
 details.fold { margin: 0; }
 details.fold > summary { margin: 0; padding: 0; text-indent: 0; }
 .ends { margin-top: 1.5rem; border-bottom: 1px solid var(--hair); }
+.ends > .fold > :not(summary) { margin-left: 1.1rem; }
+details.fold > .fold { margin-bottom: 0; }
 .fold h3 { margin: 0 0 0.4rem; font-size: 1rem; }
-.lab { display: block; margin: 0 0 0.45rem; font-weight: 600; }
+.lab, details.fold > .lab { display: block; margin-top: 0; margin-bottom: 0.45rem; font-weight: 600; }
 .line { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin: 0 0 1.1rem; }
 .line input, .field { min-height: 46px; padding: 0.4rem 0.8rem; font: inherit; font-size: 1rem; color: var(--text); background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-sm); }
 .line input[type="text"] { flex: 1 1 14rem; min-width: 0; }
@@ -59,10 +65,12 @@ details.fold > summary { margin: 0; padding: 0; text-indent: 0; }
 .morning label { display: flex; align-items: center; gap: 0.7rem; min-height: 48px; line-height: 1.35; cursor: pointer; }
 .morning input { width: 1.35rem; height: 1.35rem; margin: 0; flex: none; accent-color: var(--accent); }
 .morning a { flex: none; margin-left: auto; display: inline-flex; align-items: center; min-height: 44px; }
-@media (hover: hover) { .sets summary:hover { background: var(--hover); } .qs a:hover { text-decoration: underline; } }
+@media (hover: hover) { .sets summary:hover { background: var(--hover); } .qs a:hover, .sets .qs a:hover { background: none; color: var(--accent); } }
 @media (max-width: 40rem) {
   .sets summary { gap: 0.7rem; padding: 0.6rem 0.9rem; }
   .sets .in { padding: 0 0.9rem 0.8rem; }
+  .steps { gap: 0.4rem 0.6rem; }
+  .steps .btn { padding: 0 0.75rem; }
   .nextup .btn.big { width: 100%; justify-content: center; }
 }
 </style>
@@ -170,8 +178,8 @@ details.fold > summary { margin: 0; padding: 0; text-indent: 0; }
     var say = s.refs.length;
     return '<ul class="qs">' + s.refs.map(function (r) { return question(p, r, learnHref(p, s, r)); }).join('') + '</ul><div class="steps">' +
       '<a class="btn" href="' + esc(learnHref(p, s)) + '">' + (s.learned ? 'Learn again' : 'Learn') + '<small>' + P.mins(s.minutes - say) + '</small></a>' +
-      '<a class="btn" href="' + esc(sayHref(p, s)) + '">' + (p.test ? 'Quick quiz' : 'Mock interview') + '<small>' + P.mins(say) + '</small></a>' + tasks(p, s) +
-      '<button type="button" class="linkish"' + data('mark', s.num) + data('on', s.done ? '' : '1') + '>' + (s.done ? 'Not done yet' : 'Mark as done') + '</button></div>';
+      '<a class="btn" href="' + esc(sayHref(p, s)) + '">' + (p.test ? 'Quick quiz' : 'Mock interview') + '<small>' + P.mins(say) + '</small></a>' +
+      '<button type="button" class="linkish"' + data('mark', s.num) + data('on', s.done ? '' : '1') + '>' + (s.done ? 'Not done yet' : 'Mark as done') + '</button></div>' + tasks(p, s);
   }
   function row(p, s, open) {
     var most = s.refs.map(function (r, i) { var q = A.q(r, p.o); return { t: q.title, n: q.n, i: i }; }).sort(function (a, b) { return b.n - a.n || a.i - b.i; });
