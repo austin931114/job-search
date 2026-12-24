@@ -1669,7 +1669,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "q": "A Slurm node's GPU logged Xid 48 (a double-bit ECC error) and then Xid 63 during a job. You want the running job to finish, no new jobs to start, and then a GPU reset. Which command comes first?",
    "o": [
     "`scontrol update NodeName=gpu-07 State=DOWN Reason=\"Xid 48\"`",
-    "`scontrol update NodeName=gpu-07 State=DRAIN Reason=\"Xid 48\"`",
+    "`scontrol update NodeName=gpu-07 State=DRAIN Reason=\"ECC\"`",
     "`scontrol update NodeName=gpu-07 State=RESUME`",
     "`sinfo -R`"
    ],

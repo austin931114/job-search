@@ -319,15 +319,15 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "Under FHFA Advisory Bulletin AB 2013-07, which set of activities makes up model validation?",
     "o": [
-      "Only re-running the model with the same data",
-      "Review of conceptual soundness, confirming the model works as built, benchmarking against other models, and back-testing against actual outcomes",
-      "Approval of the model by its developer",
-      "A yearly check of the model's run time"
+      "Re-running the model on the same data to confirm the same output",
+      "Conceptual review, checks that it works as built, benchmarks and back-tests",
+      "Approval of the model by the developer who built and tested it",
+      "A yearly check of the model's run time and its computing cost"
     ],
     "a": [
       1
     ],
-    "e": "The bulletin says validation typically includes an independent review of logical and conceptual soundness, confirmation of proper operation, comparison against competing models, and comparison of predictions with later outcomes. New and significantly changed models should be validated independently before production.",
+    "e": "The bulletin says validation typically includes an independent review of logical and conceptual soundness, confirmation of proper operation, comparison against competing models, and comparison of predictions with later outcomes. New and significantly changed models should be validated independently before production. For banks, SR 26-2, which replaced SR 11-7 on April 17, 2026, also says validation generally comes before a model's first use.",
     "w": [
       "Re-running proves only that the code repeats itself.",
       "",
@@ -339,7 +339,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "analyst-prep:cr-10"
     ],
     "imp": {
-      "analyst": "skip"
+      "analyst": "less"
     }
   },
   {
@@ -361,7 +361,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       2
     ],
-    "e": "The bulletin defines model risk as the risk of loss resulting from model errors or the incorrect use or application of model output, and says it can be reduced but not eliminated. Note that a correct model used for the wrong purpose is also model risk.",
+    "e": "The bulletin defines model risk as the risk of loss from model errors or from the incorrect use or application of model output. It can be reduced, not eliminated. So a correct model used for the wrong purpose is also model risk. For banks, SR 26-2 replaced SR 11-7 on April 17, 2026.",
     "w": [
       "Speed is not part of the definition.",
       "Rejection by a regulator is a consequence, not the definition.",
@@ -373,7 +373,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "analyst-prep:cr-11"
     ],
     "imp": {
-      "analyst": "skip"
+      "analyst": "less"
     }
   },
   {

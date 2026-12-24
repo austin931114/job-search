@@ -66,9 +66,11 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "topic": "credit",
     "match": [
       "credit score",
-      "FICO"
+      "FICO",
+      "VantageScore"
     ],
     "short": "A number, often 300 to 850, summarizing how likely a borrower is to repay.",
+    "more": "For a loan sold to Fannie Mae or Freddie Mac, a lender may use Classic FICO or VantageScore 4.0, with one model for every borrower on the loan. VantageScore has been open to all approved lenders since September 9, 2026. FICO 10T is not accepted yet (FHFA page of October 2, 2026).",
     "ex": "Delinquency rates usually fall as scores rise.",
     "vs": "A score summarizes history; DTI and LTV describe this loan.",
     "test": "Compare risk by score band, not by average score.",
@@ -244,10 +246,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "model validation"
     ],
     "short": "Controls over how models are built, validated, used, and monitored.",
-    "more": "Banks follow the guidance of April 17, 2026 from the Federal Reserve, the OCC and the FDIC (SR 26-2, or OCC Bulletin 2026-13). It replaced the 2011 guidance, SR 11-7. Freddie Mac and Fannie Mae follow FHFA's Advisory Bulletin 2013-07, with its supplement of December 2022 (AB 2022-03).",
+    "more": "Banks follow the guidance of April 17, 2026 from the Federal Reserve, the OCC and the FDIC (SR 26-2, or OCC Bulletin 2026-13). It replaced the 2011 guidance, SR 11-7, and is aimed at banks with over $30 billion in assets. Generative and agentic AI are outside its scope. Freddie Mac and Fannie Mae follow FHFA's Advisory Bulletin 2013-07, with its supplement of December 2022 (AB 2022-03).",
     "ex": "An independent team tests a loss model before it is used for reserves.",
     "vs": "Model validation is one part; governance and monitoring are others.",
-    "test": "Name the current guidance, SR 26-2, not SR 11-7. Then name what it asks for: documentation, validation, monitoring and a list of all models. For Freddie Mac, name FHFA's Advisory Bulletin 2013-07.",
+    "test": "Name the current guidance, SR 26-2, not SR 11-7. Then name what it asks for: validation, generally before first use, monitoring, a list of all models, and effective challenge (review by qualified people who did not build the model). For Freddie Mac, name FHFA's Advisory Bulletin 2013-07.",
     "see": [],
     "topics": [
       "credit"
@@ -261,7 +263,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "imp": {
       "analyst": "more",
-      "data-ai": "less"
+      "data-ai": "more"
     }
   },
   {

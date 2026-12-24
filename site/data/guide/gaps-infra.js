@@ -34,7 +34,8 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "short",
      "h": "Short answer",
      "tier": "more",
-     "p": "**How does a CircleCI pipeline run, and how would you find out why a customer's build failed?** CircleCI reads `.circleci/config.yml`. A workflow orders jobs, and each job runs its steps on an executor (a Docker container, a Linux VM, a Mac or a Windows VM) whose resource class sets CPU and memory. Secrets come from project variables or from contexts, which admins can restrict. When a build is red, I find the job and the step that failed, read its exit code and first error, and compare with the last green run."
+     "ask": "How does a CircleCI pipeline run, and how would you find out why a customer's build failed?",
+     "p": "CircleCI reads `.circleci/config.yml`. A workflow orders jobs, and each job runs its steps on an executor (a Docker container, a Linux VM, a Mac or a Windows VM) whose resource class sets CPU and memory. Secrets come from project variables or from contexts, which admins can restrict. When a build is red, I find the job and the step that failed, read its exit code and first error, and compare with the last green run."
     },
     {
      "part": "points",
@@ -50,7 +51,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     },
     {
      "part": "who",
-     "p": "Who needs this. Cloud support: More important, CircleCI Support Engineer: the job is this product. The posting names CI/CD, self-hosted installs, support bundles, iOS testing and code signing, and Windows, macOS or Arm builds; the card expects a hands-on troubleshooting exercise. Chainguard names CI/CD too. DevOps: More important, Alarm.com DevOps Engineer names Jenkins, Bamboo or GitHub Actions, C#, PowerShell and Windows Server (posting); Verisign names Jenkins and Inovalon Azure DevOps. Solutions engineer: Less important, ArmorCode names CI/CD, Jenkins and GitLab, and Chooch names GitHub Actions; no round is known to test a CI service. Data and AI: Less important, Boomi, Sovos and Evio name CI/CD or GitHub Actions; none names CircleCI or Bamboo."
+     "p": "Who needs this. Cloud support: More important, CircleCI Support Engineer: the job is this product. The posting names CI/CD, self-hosted installs, support bundles, iOS testing and code signing, and Windows, macOS or Arm builds; the card expects a hands-on troubleshooting exercise (candidate reports, not the posting). Chainguard names CI/CD too. DevOps: More important, Alarm.com DevOps Engineer names Jenkins, Bamboo or GitHub Actions, C#, PowerShell and Windows Server (posting); Verisign names Jenkins and Inovalon Azure DevOps. Solutions engineer: Less important, ArmorCode names CI/CD, Jenkins and GitLab, and Chooch names GitHub Actions; no round is known to test a CI service. Data and AI: Less important, Boomi, Sovos and Evio name CI/CD or GitHub Actions; none names CircleCI or Bamboo."
     },
     {
      "part": "followups",
@@ -105,7 +106,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep",
      "h": "Deep dive: why the job needs it",
      "tier": "more",
-     "p": "CircleCI's Support Engineer posting names CI/CD, self-hosted installs, support bundles, iOS testing and code signing, and Windows, macOS and Arm builds, and the card expects a hands-on troubleshooting exercise. Alarm.com's DevOps posting names Jenkins, Bamboo or GitHub Actions, C#, PowerShell and Windows Server. Pipelines: build, test, release already teaches GitHub Actions and Jenkins; this section maps CircleCI and Bamboo onto it."
+     "p": "CircleCI's Support Engineer posting names CI/CD, self-hosted installs, support bundles, iOS testing and code signing, and Windows, macOS and Arm builds, and the card expects a hands-on troubleshooting exercise (candidate reports, not the posting). Alarm.com's DevOps posting names Jenkins, Bamboo or GitHub Actions, C#, PowerShell and Windows Server. Pipelines: build, test, release already teaches GitHub Actions and Jenkins; this section maps CircleCI and Bamboo onto it."
     },
     {
      "part": "deep",
@@ -295,7 +296,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep",
      "h": "A Bamboo plan and deployment project in YAML Specs",
      "tier": "less",
-     "code": "---\nversion: 2\nplan:\n  project-key: PNL\n  key: SVC\n  name: Panel service\nstages:\n  - Build and test:\n      - Build\nBuild:\n  tasks:\n    - script:\n        - dotnet restore --locked-mode\n        - dotnet build --no-restore -c Release\n        - dotnet test --no-build -c Release\n        - dotnet publish src/Panel/Panel.csproj --no-build -c Release -o out\n  requirements:\n    - windows-dotnet        # a custom capability the admin set on Windows agents\n  artifacts:\n    - name: panel-build\n      pattern: out/**\n---\nversion: 2\ndeployment:\n  name: Deploy panel service\n  source-plan: PNL-SVC\nrelease-naming:\n  next-version-name: 1.${bamboo.buildNumber}\nenvironments:\n  - Staging\n  - Production\nStaging:\n  tasks:\n    - clean\n    - artifact-download:\n        destination: /\n    - script:\n        - echo The deploy commands for Staging go here\nProduction:\n  tasks:\n    - clean\n    - artifact-download:\n        destination: /\n    - script:\n        - echo The deploy commands for Production go here"
+     "code": "---\nversion: 2\nplan:\n  project-key: PNL\n  key: SVC\n  name: Panel service\nstages:\n  - Build and test:\n      - Build\nBuild:\n  tasks:\n    - script:\n        - dotnet restore --locked-mode\n        - dotnet build --no-restore -c Release\n        - dotnet test --no-build -c Release\n        - dotnet publish src/Panel/Panel.csproj --no-build -c Release -o out\n  requirements:\n    - windows-dotnet        # a custom capability the admin set on Windows agents\n  artifacts:\n    - name: panel-build\n      pattern: out/**\n      shared: true          # a deployment can only download shared artifacts\n---\nversion: 2\ndeployment:\n  name: Deploy panel service\n  source-plan: PNL-SVC\nrelease-naming:\n  next-version-name: 1.${bamboo.buildNumber}\nenvironments:\n  - Staging\n  - Production\nStaging:\n  tasks:\n    - clean\n    - artifact-download:\n        destination: /\n    - script:\n        - echo The deploy commands for Staging go here\nProduction:\n  tasks:\n    - clean\n    - artifact-download:\n        destination: /\n    - script:\n        - echo The deploy commands for Production go here"
     },
     {
      "part": "deep",
@@ -316,6 +317,20 @@ window.GUIDE = (window.GUIDE || []).concat([
      "h": "CircleCI CLI commands for a support case",
      "tier": "less",
      "code": "circleci config validate                           # is .circleci/config.yml valid?\ncircleci config process .circleci/config.yml       # the config with every orb expanded\ncircleci run get --failure-report                  # short output of each failed step\ncircleci job output get JOB_ID --step-num 3        # full output of step 3\ncircleci workflow rerun WORKFLOW_ID --from-failed  # rerun only the failed jobs\ncircleci workflow rerun WORKFLOW_ID --ssh --job run-tests"
+    }
+   ],
+   "check": [
+    {
+     "q": "A deploy job must ship the exact files that an earlier job built. Cache, workspace or artifact?",
+     "a": "A workspace: `persist_to_workspace` in the build job, `attach_workspace` in the deploy job. A cache may be missing, and an artifact is for people after the job."
+    },
+    {
+     "q": "A job fails at once with `Unauthorized`, before any step runs. What do you check?",
+     "a": "The context. A job gets it only when every restriction passes, so compare the context's restrictions with who or what started this run."
+    },
+    {
+     "q": "How do you read a red CircleCI build, in order?",
+     "a": "Config error or job error? Which step, which exit code, which first error? Then compare with the last green run. Exit code 137 usually means memory ran out."
     }
    ],
    "sources": [
@@ -433,7 +448,8 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "short",
      "h": "Short answer",
      "tier": "more",
-     "p": "**How do you change production data or a production schema safely, and how would you release the change?** A safe data fix in SQL Server counts the rows first, copies them to a backup table, and runs in a transaction with `SET XACT_ABORT ON` and TRY...CATCH. OUTPUT records old and new values in an audit table, `@@ROWCOUNT` is checked against the expected count, and big changes go in batches. Schema changes go through Liquibase, a test and an approval. Power BI content moves through pipeline stages, with a data source rule per stage."
+     "ask": "How do you change production data or a production schema safely, and how would you release the change?",
+     "p": "A safe data fix in SQL Server counts the rows first, copies them to a backup table, and runs in a transaction with `SET XACT_ABORT ON` and TRY...CATCH. OUTPUT records old and new values in an audit table, `@@ROWCOUNT` is checked against the expected count, and big changes go in batches. Schema changes go through Liquibase, a test and an approval. Power BI content moves through pipeline stages, with a data source rule per stage."
     },
     {
      "part": "points",
@@ -449,7 +465,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     },
     {
      "part": "who",
-     "p": "Who needs this. Analyst: More important, PointClickCare Database Analyst: the posting asks for SQL scripts for data fixes, imports and other data changes in SQL Server, and every Database Analyst report found includes a SQL test (candidate reports). Data and AI: More important, Vantage Data Centers names approved schema changes and database deployments through change management and CI/CD, including Liquibase, with GitHub and Azure DevOps. BI and AE: More important, Woolpert BI Developer administers the Power BI service, including deployment pipelines, and prefers CI/CD for Power BI with Azure DevOps."
+     "p": "Who needs this. Analyst: More important, PointClickCare Database Analyst: the posting asks for SQL scripts for data fixes, imports and other data changes in SQL Server, and the Database Analyst reports on the card all include a SQL test (candidate reports, not rechecked). Data and AI: More important, Vantage Data Centers names approved schema changes and database deployments through change management and CI/CD, including Liquibase, with GitHub and Azure DevOps. BI and AE: More important, Woolpert BI Developer administers the Power BI service, including deployment pipelines, and prefers CI/CD for Power BI with Azure DevOps."
     },
     {
      "part": "followups",
@@ -505,7 +521,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep",
      "h": "Deep dive: why the job needs it",
      "tier": "more",
-     "p": "PointClickCare's Database Analyst posting asks for scripts for data fixes, imports and other data changes in SQL Server, with transactions, error handling, backups, validation and batches, and every Database Analyst report found includes a SQL test. Vantage names approved schema changes through change management and CI/CD, including Liquibase, with GitHub and Azure DevOps. Woolpert names deployment pipelines and prefers CI/CD for Power BI with Azure DevOps. Moves, upgrades and table changes already covers PostgreSQL and MySQL table changes; this section is the SQL Server and release side."
+     "p": "PointClickCare's Database Analyst posting asks for scripts for data fixes, imports and other data changes in SQL Server, with transactions, error handling, backups, validation and batches, and the Database Analyst reports on the card all include a SQL test (candidate reports, not rechecked). Vantage names approved schema changes through change management and CI/CD, including Liquibase, with GitHub and Azure DevOps. Woolpert names deployment pipelines and prefers CI/CD for Power BI with Azure DevOps. Moves, upgrades and table changes already covers PostgreSQL and MySQL table changes; this section is the SQL Server and release side."
     },
     {
      "part": "deep",
@@ -654,6 +670,20 @@ window.GUIDE = (window.GUIDE || []).concat([
      ]
     }
    ],
+   "check": [
+    {
+     "q": "Which parts make a data fix safe to run?",
+     "a": "A dry-run count, a backup copy of the rows, a transaction with `XACT_ABORT ON` and TRY...CATCH, an audit table, and a row count check before COMMIT."
+    },
+    {
+     "q": "Where do you read `@@ROWCOUNT`, and why there?",
+     "a": "Into a variable on the line right after the change. PRINT and COMMIT reset it to 0, and a SET that assigns a variable makes it 1."
+    },
+    {
+     "q": "A changeset already ran, and its new column is too short. What do you do?",
+     "a": "Leave that changeset as it is, because its checksum is recorded. Add a new changeset that widens the column."
+    }
+   ],
    "sources": [
     {
      "title": "SET XACT_ABORT (Transact-SQL), Microsoft Learn",
@@ -769,7 +799,8 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "short",
      "h": "Short answer",
      "tier": "more",
-     "p": "**You need a small web page in front of your AI feature. How do you build it, and how does the answer get from the model to the screen?** I keep the model key on a small backend and give the page one endpoint, such as `POST /api/ask`. The page sends the question with `fetch`, reads the reply body as a stream, and adds each piece of text as it arrives. It shows loading and error states and a Stop button that aborts the request. In Angular I keep state in signals and the API call in a service; in React I use `useState`."
+     "ask": "You need a small web page in front of your AI feature. How do you build it, and how does the answer get from the model to the screen?",
+     "p": "I keep the model key on a small backend and give the page one endpoint, such as `POST /api/ask`. The page sends the question with `fetch`, reads the reply body as a stream, and adds each piece of text as it arrives. It shows loading and error states and a Stop button that aborts the request. In Angular I keep state in signals and the API call in a service; in React I use `useState`."
     },
     {
      "part": "points",
@@ -981,6 +1012,20 @@ window.GUIDE = (window.GUIDE || []).concat([
      ]
     }
    ],
+   "check": [
+    {
+     "q": "Why can `JSON.parse` fail on a streamed answer that the server sent correctly?",
+     "a": "A network chunk is not a message, so one event can arrive in two pieces. Buffer the text and parse each event after its blank line."
+    },
+    {
+     "q": "`fetch` or `EventSource` for a question sent by POST?",
+     "a": "`fetch`, then read `res.body` as a stream. `EventSource` opens only a GET and cannot send a body or an auth header."
+    },
+    {
+     "q": "Where does the model key live, and how does the page show the answer safely?",
+     "a": "On the backend, in `process.env`. The page uses `textContent`, because model output is untrusted and `innerHTML` can open the door to cross-site scripting."
+    }
+   ],
    "sources": [
     {
      "title": "Angular versioning and releases",
@@ -1073,7 +1118,8 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "short",
      "h": "Short answer",
      "tier": "more",
-     "p": "**A customer says one page of your Django app is slow and another shows a server error. Walk me through how a request moves through Django, and where you would look for each problem.** Middleware runs first. Then Django matches the URL against `urlpatterns` and calls the view. The view reads the database through the ORM, Django's object-relational mapper, and returns a template or JSON. When a page fails, I read the traceback from the bottom to our own code. When it is slow, I count queries: one per row is N+1, fixed with `select_related` or `prefetch_related`. Migrations change the schema, and Celery workers run slow jobs."
+     "ask": "A customer says one page of your Django app is slow and another shows a server error. Walk me through how a request moves through Django, and where you would look for each problem.",
+     "p": "Middleware runs first. Then Django matches the URL against `urlpatterns` and calls the view. The view reads the database through the ORM, Django's object-relational mapper, and returns a template or JSON. When a page fails, I read the traceback from the bottom to our own code. When it is slow, I count queries: one per row is N+1, fixed with `select_related` or `prefetch_related`. Migrations change the schema, and Celery workers run slow jobs."
     },
     {
      "part": "points",
@@ -1271,6 +1317,20 @@ window.GUIDE = (window.GUIDE || []).concat([
      "code": "# settings.py\nINSTALLED_APPS = [..., \"rest_framework\", \"drf_spectacular\"]\nREST_FRAMEWORK = {\"DEFAULT_SCHEMA_CLASS\": \"drf_spectacular.openapi.AutoSchema\"}\n\n# proj/urls.py: serve the schema and a docs page\nfrom drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView\nurlpatterns += [\n    path(\"api/schema/\", SpectacularAPIView.as_view(), name=\"schema\"),\n    path(\"api/schema/swagger-ui/\", SpectacularSwaggerView.as_view(url_name=\"schema\"), name=\"swagger-ui\"),\n]\n\n# In CI: write the contract, then the TypeScript types, then type-check the frontend\npython manage.py spectacular --file schema.yml\nnpx openapi-typescript schema.yml -o src/api/schema.d.ts\n\n// In the React app: types come from the contract\nimport type { components } from \"./api/schema\";\ntype Order = components[\"schemas\"][\"Order\"];\n// A renamed serializer field now breaks the frontend build, not production.\n\n# drf-spectacular 0.30.0 (PyPI, July 2026) lists Django up to 6.0 and DRF up to 3.17:\n# check its changelog before pairing it with Django 6.1 or DRF 3.18.\n# openapi-typescript reads OpenAPI 3.0 and 3.1, so keep the schema at one of those."
     }
    ],
+   "check": [
+    {
+     "q": "What happens between the request and the response in Django?",
+     "a": "Middleware runs top-down, the first matching URL pattern picks the view, the view builds the response, and it goes back through the middleware in reverse."
+    },
+    {
+     "q": "A page with 50 orders runs 51 queries. What is wrong, and what fixes it?",
+     "a": "N+1: one query for the list and one more per row. Use `select_related` for a foreign key and `prefetch_related` for many-to-many."
+    },
+    {
+     "q": "With `acks_late=True`, when does a Celery task run again?",
+     "a": "When the whole worker crashes before the task ends. If only the child process dies, that also needs `task_reject_on_worker_lost`. So keep tasks idempotent."
+    }
+   ],
    "sources": [
     {
      "title": "Django: Download and supported versions",
@@ -1366,7 +1426,8 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "short",
      "h": "Short answer",
      "tier": "more",
-     "p": "**Walk me through what happens to a person's access from their first day to their last.** Access follows the HR record. A hire gets an account and the standard access for the job; anything more needs someone else's approval. A mover gets the new job's access, and the old job's access goes after a short handover. For a leaver, we disable the account at the HR time, revoke sessions, and close apps outside single sign-on by hand. Access reviews and a timed record prove it."
+     "ask": "Walk me through what happens to a person's access from their first day to their last.",
+     "p": "Access follows the HR record. A hire gets an account and the standard access for the job; anything more needs someone else's approval. A mover gets the new job's access, and the old job's access goes after a short handover. For a leaver, we disable the account at the HR time, revoke sessions, and close apps outside single sign-on by hand. Access reviews and a timed record prove it."
     },
     {
      "part": "points",
@@ -1592,6 +1653,20 @@ window.GUIDE = (window.GUIDE || []).concat([
      }
     }
    ],
+   "check": [
+    {
+     "q": "Put the steps for a leaver in order.",
+     "a": "Disable the account at the HR time and revoke sessions. Then groups, licenses, devices, apps outside single sign-on, API tokens and shared passwords. Delete only later."
+    },
+    {
+     "q": "You disable an Entra account. How long can an access token still work?",
+     "a": "60 to 90 minutes by default, but Exchange, SharePoint and Teams cut access sooner. Apps that keep their own sessions need a separate check."
+    },
+    {
+     "q": "What goes wrong if a mover only gains access?",
+     "a": "The old job's access stays and rights pile up, which is privilege creep. Remove it after a short handover, and let access reviews find the rest."
+    }
+   ],
    "sources": [
     {
      "title": "Plan cloud HR application to Microsoft Entra user provisioning",
@@ -1616,7 +1691,17 @@ window.GUIDE = (window.GUIDE || []).concat([
     {
      "title": "Revoke user access in an emergency in Microsoft Entra ID",
      "url": "https://learn.microsoft.com/en-us/entra/identity/users/users-revoke-access",
-     "why": "Disable, reset twice, revoke sessions, disable devices; 1-hour access tokens; app session tokens; provisioning every 20 to 40 minutes; manual deprovisioning; a wipe cannot be undone. Page updated 2026-06-19. Read 2026-12-23."
+     "why": "Disable, reset twice, revoke sessions, disable devices; access tokens rounded to 1 hour; app session tokens; provisioning every 20 to 40 minutes; manual deprovisioning; a wipe cannot be undone. Page updated 2026-06-19. Read 2026-12-23."
+    },
+    {
+     "title": "Access tokens in the Microsoft identity platform",
+     "url": "https://learn.microsoft.com/en-us/entra/identity-platform/access-tokens",
+     "why": "Default lifetime is random, 60 to 90 minutes, 75 on average. Read 2026-12-23."
+    },
+    {
+     "title": "Continuous access evaluation in Microsoft Entra",
+     "url": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-continuous-access-evaluation",
+     "why": "Exchange, SharePoint and Teams react to a disabled user in near real time. Read 2026-12-23."
     },
     {
      "title": "Create an access review of groups and applications",
@@ -1684,7 +1769,8 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "short",
      "h": "Short answer",
      "tier": "more",
-     "p": "**We run clusters on both RKE2 and AKS. What is different for you on the RKE2 side?** On RKE2, SUSE Rancher's Kubernetes for machines you run, your team owns the control plane, etcd backups, certificates and upgrades. On AKS, Microsoft runs the control plane and backs up etcd, and you schedule upgrades and node images. On both, controllers compare the spec with what exists and close the gap; Crossplane builds cloud resources that way. When a self-hosted install fails, a support bundle collects state and logs to read offline."
+     "ask": "We run clusters on both RKE2 and AKS. What is different for you on the RKE2 side?",
+     "p": "On RKE2, SUSE Rancher's Kubernetes for machines you run, your team owns the control plane, etcd backups, certificates and upgrades. On AKS, Microsoft runs the control plane and backs up etcd, and you schedule upgrades and node images. On both, controllers compare the spec with what exists and close the gap; Crossplane builds cloud resources that way. When a self-hosted install fails, a support bundle collects state and logs to read offline."
     },
     {
      "part": "points",
@@ -1700,7 +1786,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     },
     {
      "part": "who",
-     "p": "Who needs this. DevOps: More important, Alarm.com DevOps Engineer: the posting says to work with Kubernetes (RKE2 and AKS) and ArgoCD, and the card expects 2 or 3 technical rounds on Kubernetes and troubleshooting (inferred from the posting). Verisign SRE operates Kubernetes on premises; its technical rounds test Kubernetes, and its card lists certificate rotation as missing. Data and AI: More important, Appian Software Engineer II: the posting says to build Crossplane compositions and lists Kubernetes controllers, operators or admission webhooks; the card expects the technical talk to touch them. Cloud support: More important, CircleCI Support Engineer: the posting asks for Helm and support bundles to find why an installation is failing, and kubectl to find why a cluster is failing; the card's practical exercise is the likely test. Yugabyte also works from support bundles. Solutions engineer: Less important, Vultr FDE names Slurm or Kubernetes for AI workloads only as a plus; no solutions posting names RKE2, Crossplane or support bundles."
+     "p": "Who needs this. DevOps: More important, Alarm.com DevOps Engineer: the posting says to work with Kubernetes (RKE2 and AKS) and ArgoCD, and the card expects 2 or 3 technical rounds on Kubernetes and troubleshooting (inferred from the posting). Verisign SRE operates Kubernetes on premises; its technical rounds test Kubernetes, and its card lists certificate rotation as missing. Data and AI: More important, Appian Software Engineer II: the posting says to build Crossplane compositions and lists Kubernetes controllers, operators or admission webhooks; the card expects the technical talk to touch them. Cloud support: More important, CircleCI Support Engineer: the posting asks for Helm and support bundles to find why an installation is failing, and kubectl to find why a cluster is failing; the practical exercise is the likely test (candidate reports, not the posting). YugabyteDB Anywhere makes support bundles too (product docs; the posting does not name them). Solutions engineer: Less important, Vultr FDE names Slurm or Kubernetes for AI workloads only as a plus; no solutions posting names RKE2, Crossplane or support bundles."
     },
     {
      "part": "followups",
@@ -1719,7 +1805,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "trap",
      "h": "Trap",
      "tier": "more",
-     "trap": "**Etcd backups are handled for us on both platforms.** Only on AKS, and you cannot restore from them. On RKE2 the snapshots are yours: check that they run, copy them off the node, and keep the server token, which a restore needs."
+     "trap": "**Etcd backups are handled for us on both platforms.** Only on AKS, and you cannot restore from them. On RKE2 the snapshots are yours: check that they run, copy them off the node, and keep the server token for restores."
     },
     {
      "part": "trap",
@@ -1755,7 +1841,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep",
      "h": "Deep dive: why the job needs it",
      "tier": "more",
-     "p": "Alarm.com's DevOps Engineer posting says to work with Kubernetes (RKE2 and AKS) and ArgoCD, and its card expects 2 or 3 technical rounds on Kubernetes and troubleshooting (inferred from the posting). Verisign's SRE for its AI platform operates Kubernetes on premises; its technical rounds test Kubernetes, and its card lists certificate rotation as missing. Appian's Software Engineer II builds Crossplane compositions for its Stratus platform and lists Kubernetes controllers or operators; its card expects the technical talk to touch both. CircleCI's Support Engineer asks for Helm and support bundles to find why an installation is failing, and its practical exercise is the likely test. Yugabyte also works from support bundles."
+     "p": "Alarm.com's DevOps Engineer posting says to work with Kubernetes (RKE2 and AKS) and ArgoCD, and its card expects 2 or 3 technical rounds on Kubernetes and troubleshooting (inferred from the posting). Verisign's SRE for its AI platform operates Kubernetes on premises; its technical rounds test Kubernetes, and its card lists certificate rotation as missing. Appian's Software Engineer II builds Crossplane compositions for its Stratus platform and lists Kubernetes controllers or operators; its card expects the technical talk to touch both. CircleCI's Support Engineer asks for Helm and support bundles to find why an installation is failing, and its practical exercise is the likely test (candidate reports, not the posting). YugabyteDB Anywhere makes support bundles too (product docs; the posting does not name them)."
     },
     {
      "part": "deep",
@@ -1768,7 +1854,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       "Reach the cluster with the tools in `/var/lib/rancher/rke2/bin/` and the kubeconfig `/etc/rancher/rke2/rke2.yaml`. To use it from another machine, copy it and replace `127.0.0.1` with the server's address.",
       "Protect etcd. Snapshots run on the cron schedule `0 */12 * * *` and 5 are kept per server, under `/var/lib/rancher/rke2/server/db/snapshots/`. Send copies to S3-compatible storage with access controls and encryption, and store the server token apart from them: RKE2 warns that a snapshot plus the token exposes encrypted secrets and the cluster's CA keys.",
       "Upgrade servers first, one at a time, then agents, one minor version at a time. Watch `journalctl -u rke2-server` and the node's kubelet log as each node comes back, and check `kubectl get nodes` before the next one.",
-      "Renew certificates before day 365: RKE2 renews them when the service starts within 120 days of expiry, or you renew them by hand with `rke2 certificate rotate`."
+      "Renew certificates before day 365: RKE2 renews them when the service starts within 120 days of expiry, or you stop RKE2, run `rke2 certificate rotate` and start it again."
      ]
     },
     {
@@ -1827,7 +1913,7 @@ window.GUIDE = (window.GUIDE || []).concat([
        ],
        [
         "Certificates",
-        "Renewed at start within 120 days of expiry; `rke2 certificate rotate` by hand",
+        "Renewed at start within 120 days of expiry; `rke2 certificate rotate` by hand, with RKE2 stopped",
         "Cluster CA lasts 30 years for clusters made after May 2019; `az aks rotate-certs` by hand; kubelet certificates rotate on their own"
        ],
        [
@@ -1892,6 +1978,20 @@ window.GUIDE = (window.GUIDE || []).concat([
      "h": "Versions, as of December 2026",
      "tier": "less",
      "p": "Upstream Kubernetes released 1.38.0 on December 16, 2026. RKE2's newest release is v1.37.4+rke2r1 from December 17, 2026, and SUSE ends maintenance for RKE2 1.35 on December 28, 2026. AKS supports 1.35, 1.36 and 1.37 as GA; its calendar planned a 1.38 preview for November 2026 and GA for February 2027. From RKE2 v1.36, new clusters get Traefik as the default ingress, because Ingress NGINX reached end of life in March 2026."
+    }
+   ],
+   "check": [
+    {
+     "q": "Who backs up etcd on RKE2, and who on AKS?",
+     "a": "On RKE2 you do: snapshots every 12 hours by default, 5 kept per server. On AKS Microsoft does, but you cannot restore from its backups."
+    },
+    {
+     "q": "Before you delete the `db` folder on the other RKE2 servers, what do you copy, and why?",
+     "a": "The snapshots, because they sit inside that folder and go with it. Also keep the server token, stored apart from the snapshots; a restore needs it."
+    },
+    {
+     "q": "Reconcile runs twice for the same object. What must be true?",
+     "a": "The result is the same. It gets only the name and namespace, reads the current state and closes the gap, so a second run changes nothing."
     }
    ],
    "sources": [
@@ -1985,7 +2085,8 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "short",
      "h": "Short answer",
      "tier": "more",
-     "p": "**How would you add tracing to a Python service, and how would you keep the traces that matter without paying to store all of them?** I set up the OpenTelemetry SDK once at startup: a TracerProvider with a `service.name`, a batch span processor and an OTLP exporter. Library instrumentation makes the HTTP and database spans, and I add spans around the business steps, with failures recorded. For cost, I sample at the tail, in a Collector or Refinery: every error and slow trace, a share of the rest, and the sample rate recorded so counts stay right."
+     "ask": "How would you add tracing to a Python service, and how would you keep the traces that matter without paying to store all of them?",
+     "p": "I set up the OpenTelemetry SDK once at startup: a TracerProvider with a `service.name`, a batch span processor and an OTLP exporter. Library instrumentation makes the HTTP and database spans, and I add spans around the business steps, with failures recorded. For cost, I sample at the tail, in a Collector or Refinery: every error and slow trace, a share of the rest, and the sample rate recorded so counts stay right."
     },
     {
      "part": "points",
@@ -2020,7 +2121,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "trap",
      "h": "Trap",
      "tier": "more",
-     "trap": "**I'll keep 10 percent in the SDK; the tail sampler will still keep every error.** The tail sees only what the head kept, so about 90 percent of the errors are gone first. A head sampler in front only protects the pipeline from volume."
+     "trap": "**I'll keep 10 percent in the SDK; the tail sampler will still keep every error.** The tail sees only what the head kept, so about 90 percent of the errors are gone first. A head sampler only limits volume."
     },
     {
      "part": "trap",
@@ -2044,7 +2145,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "trap",
      "h": "Trap",
      "tier": "more",
-     "trap": "**Zero-code instrumentation is enough; manual spans are for apps you can't patch.** The reverse: zero-code is the quick start, and the choice when you can't change the code. Manual spans add business steps and IDs; OpenTelemetry calls them an essential complement."
+     "trap": "**Zero-code instrumentation is enough; manual spans are for apps you can't patch.** The reverse: zero-code is the quick start, and for code you can't change. Manual spans add business steps and IDs; OpenTelemetry calls them an essential complement."
     },
     {
      "part": "deep",
@@ -2056,7 +2157,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep",
      "h": "Deep dive: why the job needs it",
      "tier": "more",
-     "p": "The Honeycomb Forward Deployed Engineer posting asks for hands-on experience with observability tooling, a working understanding of distributed tracing, SLOs and sampling, and experience instrumenting real applications in a language such as Python; its bonus list names OpenTelemetry, Honeycomb and Refinery. No report covers this role's loop. Honeycomb's engineers get a timed coding challenge with a debrief by two team members, or a pull request review for SRE; the card expects missing spans and attributes there (inferred). Nash (support) asks you to watch Datadog dashboards, alerts and logs, and TherapyNotes (devops) uses Datadog for monitoring. Dynatrace appears only in a Navy Federal posting that has closed, so its part is Less important."
+     "p": "The Honeycomb Forward Deployed Engineer posting asks for hands-on experience with observability tooling, a working understanding of distributed tracing, SLOs and sampling, and experience instrumenting real applications in a language such as Python; its bonus list names OpenTelemetry, Honeycomb and Refinery. No report covers this role's loop. Honeycomb's engineers get a timed coding challenge with a debrief by two team members, or a pull request review for SRE; the card expects missing spans and attributes there (inferred). Nash (support) asks you to watch Datadog dashboards, alerts and logs, and TherapyNotes (devops) uses Datadog for monitoring. Dynatrace appears only in a Navy Federal posting that the job feed no longer lists, so its part is Less important."
     },
     {
      "part": "deep",
@@ -2249,6 +2350,20 @@ window.GUIDE = (window.GUIDE || []).concat([
      "code": "fetch logs\n| filter dt.entity.process_group==\"PROCESS_GROUP-802F3A32CECA0EA9\"\n| parse content, \"LD 'HTTP_STATUS ' INT:httpstatus\"\n| filter httpstatus >= 400\n| summarize count(), by:{httpstatus}\n\nfetch spans\n| filter request.is_root_span == true\n| filter request.is_failed == true\n| fields trace.id, span.id, start_time, response_time = duration, endpoint.name\n| limit 100"
     }
    ],
+   "check": [
+    {
+     "q": "Head or tail sampling: which can keep every error, and what does it need?",
+     "a": "Tail sampling, because it decides after the whole trace. All spans of a trace must reach the same node, and no head sampler may drop traces first."
+    },
+    {
+     "q": "You keep 1 trace in 4. How does the backend show the right totals?",
+     "a": "Each event records its `SampleRate`, here 4, and the backend weighs by it. In Honeycomb, only COUNT_DISTINCT is not corrected."
+    },
+    {
+     "q": "A caller asks for an order that does not exist and gets a 404. Which span is the error?",
+     "a": "The caller's client span. The server span stays unset on a 4xx, because the server did its job. A 5xx makes the server span an error."
+    }
+   ],
    "sources": [
     {
      "title": "OpenTelemetry: Python instrumentation",
@@ -2348,7 +2463,8 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "short",
      "h": "Short answer",
      "tier": "more",
-     "p": "**A customer says one node in their training job is slow and its GPU logs errors. Walk me through what you check and what you do.** A healthy GPU node shows every GPU to the driver and the scheduler, keeps its error counters quiet and passes DCGM's checks. When a GPU logs a serious Xid error, such as Xid 79 (the GPU has fallen off the bus), drain the node so no new work lands, run `nvidia-bug-report.sh`, and follow NVIDIA's action for that Xid: restart the app, reset the GPU, or open a case."
+     "ask": "A customer says one node in their training job is slow and its GPU logs errors. Walk me through what you check and what you do.",
+     "p": "A healthy GPU node shows every GPU to the driver and the scheduler, keeps its error counters quiet and passes DCGM's checks. When a GPU logs a serious Xid error, such as Xid 79 (the GPU has fallen off the bus), drain the node so no new work lands, run `nvidia-bug-report.sh`, and follow NVIDIA's action for that Xid: restart the app, reset the GPU, or open a case."
     },
     {
      "part": "points",
@@ -2364,7 +2480,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     },
     {
      "part": "who",
-     "p": "Who needs this. Solutions engineer: More important, Vultr Forward Deployed Engineer: the posting asks for GPU servers (NVIDIA HGX or DGX, AMD Instinct), nvidia-smi, DCGM, XID and ECC errors, link flaps, InfiniBand, RDMA or RoCE, and Slurm or Kubernetes as a plus; the card expects the peer round to walk GPU faults (inferred). Backblaze names GPU workloads and checkpointing. Program manager: More important, Vultr TPM, Data Center Architecture: the posting names hardware BOMs and data center design; the card expects a question on a GPU cluster BOM and its longest lead times (inferred). DC capacity: More important, Nebius Logistics Planning Specialist: the posting names exposure to GPU infrastructure or AI and ML compute environments. Data and AI: More important, Twilio Software Engineer L2: the posting names serving self-hosted LLMs on GPUs with vLLM or TGI, including scaling and inference cost; its published interview steps name system design. Cloud support: Less important, No support posting names GPUs, but the Vultr FDE card studies the support sheet, because the job is support shifts. DevOps: Less important, Verisign SRE runs an on-premises AI platform on Kubernetes; its card guesses a GPU pod stuck Pending, but the posting names no GPUs. DC technician: Less important, No open data center technician application; GPU server health fits the hands-on work, and the Vultr FDE card adds the technician sheet."
+     "p": "Who needs this. Solutions engineer: More important, Vultr Forward Deployed Engineer: the posting asks for GPU servers (NVIDIA HGX or DGX, AMD Instinct), nvidia-smi, DCGM, XID and ECC errors, link flaps, InfiniBand, RDMA or RoCE, and Slurm or Kubernetes as a plus; the card expects the peer round to walk GPU faults (inferred). Backblaze names GPU workloads and checkpointing. Program manager: More important, Vultr TPM, Data Center Architecture: the posting names hardware BOMs and data center design; the card expects a question on a GPU cluster BOM and its longest lead times (inferred). DC capacity: More important, Nebius Logistics Planning Specialist: the posting names exposure to GPU infrastructure or AI and ML compute environments. Data and AI: More important, Twilio Software Engineer L2: the posting names serving self-hosted LLMs on GPUs with vLLM or TGI, including scaling and inference cost; its published interview steps name system design. Cloud support: Less important, No support posting in an active application names GPUs, but the Vultr FDE card studies the support sheet, because the job is support shifts. DevOps: Less important, Verisign SRE runs an on-premises AI platform on Kubernetes; its card guesses a GPU pod stuck Pending, but the posting names no GPUs. DC technician: Less important, No open data center technician application; GPU server health fits the hands-on work, and the Vultr FDE card adds the technician sheet."
     },
     {
      "part": "followups",
@@ -2382,7 +2498,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "trap",
      "h": "Trap",
      "tier": "more",
-     "trap": "**Any ECC error means the GPU must be replaced.** Single-bit errors are corrected and only counted. What matters is uncorrectable errors, a high single-bit rate (Xid 92) and remapping failures; for memory rows, NVIDIA's RMA test is the remapping failure flag, confirmed by the field diagnostic."
+     "trap": "**Any ECC error means a new GPU.** Single-bit errors are corrected and only counted. Uncorrectable errors, many single-bit errors (Xid 92) and failed remaps matter. NVIDIA's RMA test for memory rows is the remapping failure flag, confirmed by field diagnostic."
     },
     {
      "part": "trap",
@@ -2491,7 +2607,7 @@ window.GUIDE = (window.GUIDE || []).concat([
        [
         "64",
         "A memory row remapping failed",
-        "`RESET_GPU` on its own; `RETURN_TO_PROVIDER` when it follows Xid 48"
+        "`RESET_GPU` on its own; `RETURN_TO_PROVIDER` when it reports a failed remap after Xid 48"
        ],
        [
         "74",
@@ -2660,6 +2776,20 @@ window.GUIDE = (window.GUIDE || []).concat([
      "p": "On Kubernetes, the NVIDIA GPU Operator (v26.7 as of December 2026) installs the driver, the container toolkit, the device plugin, DCGM and DCGM Exporter, GPU Feature Discovery and the MIG manager, mostly as DaemonSets (one pod per GPU node). Check `kubectl get pods -n gpu-operator`: every pod should show Running or Completed, and `kubectl get clusterpolicy` should be ready."
     }
    ],
+   "check": [
+    {
+     "q": "A node logs Xid 79. What do you do, in order?",
+     "a": "Drain the node, run `nvidia-bug-report.sh` and open a case: the GPU has fallen off the bus. NVIDIA usually wants its field diagnostic before an RMA."
+    },
+    {
+     "q": "Xid 48 is followed by Xid 63, or by a failed remap, Xid 64. What is the difference?",
+     "a": "After 63, drain the node, let the work finish and reset the GPU. After a failed remap, return it to the provider."
+    },
+    {
+     "q": "Two teams must share one H100 without hurting each other. MIG or time-slicing?",
+     "a": "MIG: each instance has its own memory and cache path. With time-slicing, pods only take turns, with no memory or fault isolation."
+    }
+   ],
    "sources": [
     {
      "title": "NVIDIA Xid Errors: Analyzing the Xid Catalog",
@@ -2669,7 +2799,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     {
      "title": "NVIDIA GPU Debug Guidelines: GPU Node Triage",
      "url": "https://docs.nvidia.com/deploy/gpu-debug-guidelines/gpu-node-triage.html",
-     "why": "Drain then report for Xid 79, resets after Xid 48 with 63 or 64, DCGM levels, the field diagnostic before an RMA, what to send the vendor; updated Nov 11, 2026. Read 2026-12-23."
+     "why": "Drain then report for Xid 79, resets after Xid 48 with 63 or 64 (the newer Xid catalog sends a failed remap, 64, to the provider), DCGM levels, the field diagnostic before an RMA, what to send the vendor; updated Nov 11, 2026. Read 2026-12-23."
     },
     {
      "title": "NVIDIA GPU Memory Error Management",
@@ -2750,7 +2880,8 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "short",
      "h": "Short answer",
      "tier": "more",
-     "p": "**Build the smallest MCP server you can, with one tool. Walk me through the messages, and tell me what you would do before giving it access to real data.** An MCP server offers tools, resources and prompts to an AI app over JSON-RPC 2.0. A local one runs over stdio, one message per line, with logs on stderr. Under version 2026-07-28 every request carries its version and capabilities in `_meta`; calling `server/discover` first is optional. The app lists tools, then calls one; bad input returns `isError: true`. Before real data: a read-only credential, input checks, call logs, and a person's approval for changes."
+     "ask": "Build the smallest MCP server you can, with one tool. Walk me through the messages, and tell me what you would do before giving it access to real data.",
+     "p": "An MCP server offers tools, resources and prompts to an AI app over JSON-RPC 2.0. A local one runs over stdio, one message per line, with logs on stderr. Under version 2026-07-28 every request carries its version and capabilities in `_meta`; calling `server/discover` first is optional. The app lists tools, then calls one; bad input returns `isError: true`. Before real data: a read-only credential, input checks, call logs, and a person's approval for changes."
     },
     {
      "part": "points",
@@ -2797,7 +2928,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "trap",
      "h": "Trap",
      "tier": "more",
-     "trap": "**My server keeps the user's cart in memory between calls.** A request must not rely on earlier ones. Return an explicit handle, such as `basket_id`, store the state where every copy of the server can read it, and take the handle back as an argument."
+     "trap": "**My server keeps the user's cart in memory between calls.** A request must not rely on earlier ones. Store the state where every copy can read it, return a handle such as `basket_id`, and take it back as an argument."
     },
     {
      "part": "trap",
@@ -2906,6 +3037,20 @@ window.GUIDE = (window.GUIDE || []).concat([
      ]
     }
    ],
+   "check": [
+    {
+     "q": "What may a stdio MCP server write to stdout, and where do logs go?",
+     "a": "Only valid MCP messages, one per line, go to stdout. Logs and debug output go to stderr."
+    },
+    {
+     "q": "Under version 2026-07-28, must every client call `server/discover` first?",
+     "a": "No, it is optional. Each request carries its version and capabilities in `_meta`. Over stdio, a client that speaks both eras sends it first as a probe."
+    },
+    {
+     "q": "What do you set up before an MCP server touches real data?",
+     "a": "A read-only credential, input checks on the server, a log of the calls, and a person's approval before a tool changes data."
+    }
+   ],
    "sources": [
     {
      "title": "MCP specification 2026-07-28: Overview",
@@ -3001,7 +3146,8 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "short",
      "h": "Short answer",
      "tier": "more",
-     "p": "**How would you write and run a PowerShell script that changes 500 Active Directory users, or touches 50 servers, safely?** A safe admin script reads its input from a CSV, finds exactly one object per row, skips what is already right, and changes the rest inside a ShouldProcess check, so `-WhatIf` shows the plan first. Every risky call gets `-ErrorAction Stop` inside `try`, and every row gets a result line. `Invoke-Command` runs it on many servers. Services run as a group managed service account, and in Windows Firewall an explicit block beats a conflicting allow."
+     "ask": "How would you write and run a PowerShell script that changes 500 Active Directory users, or touches 50 servers, safely?",
+     "p": "A safe admin script reads its input from a CSV, finds exactly one object per row, skips what is already right, and changes the rest inside a ShouldProcess check, so `-WhatIf` shows the plan first. Every risky call gets `-ErrorAction Stop` inside `try`, and every row gets a result line. `Invoke-Command` runs it on many servers. Services run as a group managed service account, and in Windows Firewall an explicit block beats a conflicting allow."
     },
     {
      "part": "points",
@@ -3017,7 +3163,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     },
     {
      "part": "who",
-     "p": "Who needs this. DevOps: More important, TherapyNotes and Alarm.com postings name Windows Server and PowerShell, and Inovalon names PowerShell; TherapyNotes' timed test has two coding problems (card). Solutions engineer: More important, Zero Networks asks for Active Directory, PowerShell and Windows, and its hiring manager round has asked where a firewall works (card); Keeper and AWS ProServe name PowerShell. Data and AI: More important, RFA Automation Engineer posting names PowerShell automation; its card asks for remoting, error handling, safe reruns and logging. Analyst: Less important, PointClickCare Database Analyst lists Bash or PowerShell as a plus; no round is known to test it. Cloud support: Less important, No open support posting names PowerShell administration or Windows Server; sign-in and account basics are in Windows accounts, PCs and the IT service desk."
+     "p": "Who needs this. DevOps: More important, TherapyNotes and Alarm.com postings name Windows Server and PowerShell, and Inovalon names PowerShell; TherapyNotes' timed test has two coding problems (one candidate report, on the card). Solutions engineer: More important, Zero Networks asks for Active Directory, PowerShell and Windows, and its hiring manager round has asked where a firewall works (two candidate reports, on the card); Keeper and AWS ProServe name PowerShell. Data and AI: More important, RFA Automation Engineer posting names PowerShell automation; its card asks for remoting, error handling, safe reruns and logging. Analyst: Less important, PointClickCare Database Analyst lists Bash or PowerShell as a plus; no round is known to test it. Cloud support: Less important, No open support posting names PowerShell administration or Windows Server; sign-in and account basics are in Windows accounts, PCs and the IT service desk."
     },
     {
      "part": "followups",
@@ -3210,6 +3356,20 @@ window.GUIDE = (window.GUIDE || []).concat([
      }
     }
    ],
+   "check": [
+    {
+     "q": "What makes a bulk Active Directory script safe to run twice?",
+     "a": "It finds each user by a unique key, skips rows that are already right, writes one result per row, and shows the plan first with `-WhatIf`."
+    },
+    {
+     "q": "A script reports success, but some calls inside `try` failed. Why?",
+     "a": "Most cmdlet errors are non-terminating, so `catch` never ran. Add `-ErrorAction Stop` to the calls that matter."
+    },
+    {
+     "q": "In Windows Firewall, an allow rule and a block rule match the same traffic. What happens?",
+     "a": "The explicit block applies. There is no rule order, so moving the allow rule does nothing. Narrow the block or change it where it is set."
+    }
+   ],
    "sources": [
     {
      "title": "PowerShell Support Lifecycle",
@@ -3300,7 +3460,8 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "short",
      "h": "Short answer",
      "tier": "more",
-     "p": "**An app or a page behaves differently on a customer's phone than on your laptop. How do you see what it really sends, and how do you test a fix without a new build?** I put a debugging proxy such as Charles between the device and the internet. The phone's Wi-Fi points at the proxy, I install and fully trust the proxy's root certificate, and I turn on SSL proxying only for the hosts I need. Then I compare the failing request with a working one and test my idea with a breakpoint, Rewrite or Map Local. In a browser, DevTools does the same with overrides and breakpoints."
+     "ask": "An app or a page behaves differently on a customer's phone than on your laptop. How do you see what it really sends, and how do you test a fix without a new build?",
+     "p": "I put a debugging proxy such as Charles between the device and the internet. The phone's Wi-Fi points at the proxy, I install and fully trust the proxy's root certificate, and I turn on SSL proxying only for the hosts I need. Then I compare the failing request with a working one and test my idea with a breakpoint, Rewrite or Map Local. In a browser, DevTools does the same with overrides and breakpoints."
     },
     {
      "part": "points",
@@ -3335,7 +3496,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "trap",
      "h": "Trap",
      "tier": "more",
-     "trap": "**I'll turn on SSL proxying for every host with `*` and leave it on.** A wildcard works, but then you decrypt sign-ins and banking that have nothing to do with the bug, and pinned apps fail. List only the hosts you need."
+     "trap": "**I'll turn on SSL proxying for every host with `*` and leave it on.** A wildcard works, but then you decrypt unrelated sign-ins and banking, and pinned apps fail. List only the hosts you need."
     },
     {
      "part": "trap",
@@ -3347,7 +3508,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "trap",
      "h": "Trap",
      "tier": "more",
-     "trap": "**To see the card number, I'll check the merchant's server logs.** With hosted fields the number goes from the provider's iframe straight to the provider, and the merchant gets a token. Keeping card data off the merchant's systems is the whole point."
+     "trap": "**To see the card number, I'll check the merchant's server logs.** With hosted fields the number goes from the provider's iframe straight to the provider, and the merchant gets a token. That is the whole point."
     },
     {
      "part": "trap",
@@ -3535,6 +3696,20 @@ window.GUIDE = (window.GUIDE || []).concat([
      }
     }
    ],
+   "check": [
+    {
+     "q": "What must be set before you can read an iPhone app's HTTPS calls in Charles?",
+     "a": "The phone's Wi-Fi proxy points at Charles, the root certificate is installed and fully trusted, and the host is on the SSL Proxying list."
+    },
+    {
+     "q": "The browser works through the proxy, but one app fails. What are the two likely causes?",
+     "a": "Certificate pinning or, on Android, a release build that trusts only system certificates. Either way, ask for a test build."
+    },
+    {
+     "q": "Every card fails the same way on a new production gateway. Decline or setup fault?",
+     "a": "A setup fault, most likely the credentials. Declines come from the card's bank and differ by card. Read the gateway transcript before you escalate."
+    }
+   ],
    "sources": [
     {
      "title": "Charles: SSL Proxying",
@@ -3627,7 +3802,8 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "short",
      "h": "Short answer",
      "tier": "more",
-     "p": "**Your scanner reports 300 findings on one service. How do you decide what to fix first, and what do you say when a second scanner reports a different number?** I rank in three passes. First, anything in CISA's KEV list of flaws known to be used in attacks. Next, EPSS, a daily probability of exploitation within 30 days, plus our context: is the flaw present and reachable? Then CVSS, the 0 to 10 severity score, breaks ties; I never multiply the two. When a second scanner disagrees, I compare package by package against the supplier's advisory and its VEX statement, a machine-readable verdict."
+     "ask": "Your scanner reports 300 findings on one service. How do you decide what to fix first, and what do you say when a second scanner reports a different number?",
+     "p": "I rank in three passes. First, anything in CISA's KEV list of flaws known to be used in attacks. Next, EPSS, a daily probability of exploitation within 30 days, plus our context: is the flaw present and reachable? Then CVSS, the 0 to 10 severity score, breaks ties; I never multiply the two. When a second scanner disagrees, I compare package by package against the supplier's advisory and its VEX statement, a machine-readable verdict."
     },
     {
      "part": "points",
@@ -3907,6 +4083,20 @@ window.GUIDE = (window.GUIDE || []).concat([
      "p": "AWS Security Hub CSPM runs continuous account-level configuration checks against standards: AWS Foundational Security Best Practices, the CIS AWS Foundations Benchmark (versions 5.0.0, 3.0.0, 1.4.0 and 1.2.0; the controls in the table are from the 5.0.0 list), PCI DSS and NIST. It also receives findings from Amazon GuardDuty, Amazon Inspector and Amazon Macie, keeps them in one format, ASFF (the AWS Security Finding Format), and calculates security scores. A CSPM finding is a setting to change, so the fix is a configuration change, best made in the Terraform or CloudFormation code that created the resource, not a package upgrade."
     }
    ],
+   "check": [
+    {
+     "q": "In what order do KEV, EPSS and CVSS enter your ranking?",
+     "a": "KEV first, because exploitation was seen. Then EPSS with your own context, such as reachability. CVSS breaks ties. Never multiply EPSS by CVSS."
+    },
+    {
+     "q": "A CVE has an EPSS score of 0.04, at the 90th percentile. What is the chance of exploitation activity?",
+     "a": "About 4 percent in the next 30 days. The percentile is only a rank against the other scores."
+    },
+    {
+     "q": "How do you show a customer that a CVE does not affect their image?",
+     "a": "Pin the digest and platform, confirm the installed version, then read the supplier's advisory for a backported fix and its VEX statement."
+    }
+   ],
    "sources": [
     {
      "title": "FIRST: Using EPSS",
@@ -3997,7 +4187,8 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "short",
      "h": "Short answer",
      "tier": "more",
-     "p": "**How would you patch 2,000 laptops and 300 servers every month without breaking the business?** I run it as a monthly cycle in rings. Microsoft's update comes on Patch Tuesday, the second Tuesday. IT test devices install it that day, a representative 10% pilot the next day, and everyone else a day later. Deadlines force the restart, and a report counts who is current. Servers patch in maintenance windows, one half of each cluster at a time. If a ring breaks, I pause it, roll back and log the exception."
+     "ask": "How would you patch 2,000 laptops and 300 servers every month without breaking the business?",
+     "p": "I run it as a monthly cycle in rings. Microsoft's update comes on Patch Tuesday, the second Tuesday. IT test devices install it that day, a representative 10% pilot the next day, and everyone else a day later. Deadlines force the restart, and a report counts who is current. Servers patch in maintenance windows, one half of each cluster at a time. If a ring breaks, I pause it, roll back and log the exception."
     },
     {
      "part": "points",
@@ -4261,6 +4452,20 @@ window.GUIDE = (window.GUIDE || []).concat([
      "p": "A patch SLA is the time allowed from release to installed. CISA's BOD 26-04, issued June 10, 2026, revoked BOD 22-01 and sets each federal deadline by four variables: internet exposure, KEV status, whether exploitation can be fully automated, and whether it gives partial or total control. The shortest is three days, with forensic triage; the longest waits for the next major upgrade or rebuild. Taking an asset off the internet can extend a deadline, and a KEV addition shortens it. A company can copy the idea with its own numbers (made up): 3 days for a KEV flaw on an internet-facing system, 14 days for other critical updates, and the monthly cycle for the rest. Security and identity covers KEV and the federal deadlines."
     }
    ],
+   "check": [
+    {
+     "q": "When do the test ring, the pilot and everyone else install?",
+     "a": "IT test devices on Patch Tuesday, a representative 10 percent pilot the next day, and everyone else a day later."
+    },
+    {
+     "q": "The pilot breaks. What does Pause do, and what does Uninstall do in Intune?",
+     "a": "Pause stops new installs once each device checks in. Uninstall removes the update from devices that have it, and also pauses the ring."
+    },
+    {
+     "q": "1,900 of 2,000 laptops installed the update, but 60 of them wait for a restart. How many are compliant?",
+     "a": "1,840, or 92 percent. Compliant means installed and restarted, so the 60 do not count yet."
+    }
+   ],
    "sources": [
     {
      "title": "Microsoft Learn: Update release cycle for Windows clients (updated 2026-09-29)",
@@ -4352,7 +4557,8 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "short",
      "h": "Short answer",
      "tier": "more",
-     "p": "**How would you allocate our cloud bill to products and teams, including a shared Kubernetes cluster and our Savings Plans?** I allocate on amortized cost, so a prepaid commitment lands in the months it covers. Tags and account rules assign most of the bill, and I report the untagged share. A shared cluster is split per pod by the larger of request and use, with idle capacity shown or spread by a written rule. Showback reports the result; chargeback also books it. Then I track commitment coverage and utilization, anomalies, and a driver-based forecast."
+     "ask": "How would you allocate our cloud bill to products and teams, including a shared Kubernetes cluster and our Savings Plans?",
+     "p": "I allocate on amortized cost, so a prepaid commitment lands in the months it covers. Tags and account rules assign most of the bill, and I report the untagged share. A shared cluster is split per pod by the larger of request and use, with idle capacity shown or spread by a written rule. Showback reports the result; chargeback also books it. Then I track commitment coverage and utilization, anomalies, and a driver-based forecast."
     },
     {
      "part": "points",
@@ -4511,7 +4717,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep",
      "h": "Shared clusters: requests, use and idle",
      "tier": "more",
-     "p": "AWS split cost allocation data works per hour. Each pod or task gets the larger of the CPU and memory it reserved and used, with CPU and memory weighted 9 to 1 (from Fargate's prices), and pays its share of the instance's amortized cost. Capacity no pod used becomes unused cost, given to the pods in proportion but kept apart from their split cost, so you can spread it or show it. It covers EKS, ECS and AWS PCS, GPUs on EKS included; turn it on in Cost Management preferences (on EKS, use counts only with the Prometheus or CloudWatch option, and never on GPU nodes) and include it in the CUR export. The OpenCost specification uses the same rule, max(request, usage), defines idle as cluster asset cost minus workload cost, and spreads shared costs evenly, proportionally or by a custom metric such as bytes of egress. CloudZero counts an instance as fully used when its pods used or requested 75 percent or more of it on average; the rest goes to an Idle bucket."
+     "p": "AWS split cost allocation data works per hour. Each pod or task gets the larger of the CPU and memory it reserved and used (on EKS, only the reserved part until a usage source is on), with CPU and memory weighted 9 to 1 (from Fargate's prices), and pays its share of the instance's amortized cost. Capacity no pod used becomes unused cost, given to the pods in proportion but kept apart from their split cost, so you can spread it or show it. It covers EKS, ECS and AWS PCS, GPUs on EKS included; turn it on in Cost Management preferences (on EKS, use counts only with the Prometheus or CloudWatch option, and never on GPU nodes) and include it in the CUR export. The OpenCost specification uses the same rule, max(request, usage), defines idle as cluster asset cost minus workload cost, and spreads shared costs evenly, proportionally or by a custom metric such as bytes of egress. CloudZero counts an instance as fully used when its pods used or requested 75 percent or more of it on average; the rest goes to an Idle bucket."
     },
     {
      "part": "deep",
@@ -4647,6 +4853,20 @@ window.GUIDE = (window.GUIDE || []).concat([
      }
     }
    ],
+   "check": [
+    {
+     "q": "The invoice shows an All Upfront Savings Plan in one month. How do you allocate it?",
+     "a": "On amortized cost, which spreads the fee over the hours of the term. Then reconcile the total to the invoice."
+    },
+    {
+     "q": "A pod requested 1 CPU and used 3. What does it pay for?",
+     "a": "3 CPUs: the larger of request and use. On EKS, AWS counts the use only once you turn on a usage source."
+    },
+    {
+     "q": "Coverage is 90 percent and utilization is 70 percent. What does that tell you?",
+     "a": "Plans cover 90 percent of the eligible usage, but 30 percent of the commitment goes unused, and unused hours are lost. Do not buy more."
+    }
+   ],
    "sources": [
     {
      "title": "AWS Cost Explorer: advanced options (cost types such as unblended, amortized and net amortized)",
@@ -4736,7 +4956,8 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "short",
      "h": "Short answer",
      "tier": "more",
-     "p": "**A customer wants to move from Amazon S3 to Backblaze B2, or keep data on premises in MinIO. How do they point their code at it, and what might break?** An S3-compatible service speaks the Amazon S3 API at its own address, so the same SDK and CLI work once you change the endpoint URL, the keys and usually the region. What breaks is what the service leaves out, such as object tagging on Backblaze B2, and headers newer than the service, such as the checksums current AWS SDKs send by default. MinIO offers the same API on a company's own servers."
+     "ask": "A customer wants to move from Amazon S3 to Backblaze B2, or keep data on premises in MinIO. How do they point their code at it, and what might break?",
+     "p": "An S3-compatible service speaks the Amazon S3 API at its own address, so the same SDK and CLI work once you change the endpoint URL, the keys and usually the region. What breaks is what the service leaves out, such as object tagging on Backblaze B2, and headers newer than the service, such as the checksums current AWS SDKs send by default. MinIO offers the same API on a company's own servers."
     },
     {
      "part": "points",
@@ -4962,6 +5183,20 @@ window.GUIDE = (window.GUIDE || []).concat([
      "p": "Amazon S3 bills storage, requests and data retrievals, and data transfer, including data sent out to the internet beyond a free 100 GB a month across AWS services. Cloudflare R2 bills storage and two classes of operations, and nothing for egress. Cloud cost: allocation, commitments and egress works out a B2 against S3 egress bill, and Cloud, data centers and chips a whole B2 bill. For a customer, model the whole month: terabytes stored, requests, and terabytes downloaded, because a data set read many times can cost more in egress than in storage."
     }
    ],
+   "check": [
+    {
+     "q": "Which settings point an S3 client at another service?",
+     "a": "The endpoint URL, the service's own keys, and usually the region that the endpoint names."
+    },
+    {
+     "q": "You delete a file by name on B2, but the storage bill does not fall. Why?",
+     "a": "The delete only added a delete marker, so every version is still stored. Add a lifecycle rule that expires noncurrent versions."
+    },
+    {
+     "q": "Uploads to an older S3-compatible store fail after a boto3 upgrade. What do you change?",
+     "a": "Set `request_checksum_calculation` and `response_checksum_validation` to `when_required`. Newer SDKs add a CRC checksum by default, and the store may reject it."
+    }
+   ],
    "sources": [
     {
      "title": "Backblaze: Introduction to the S3-Compatible API",
@@ -5049,7 +5284,8 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "short",
      "h": "Short answer",
      "tier": "more",
-     "p": "**How does a distributed SQL database store a table, keep the copies in step, and run a query across servers?** A distributed SQL database splits each table into pieces, called tablets in YugabyteDB and partitions in SingleStore, by hashing or ordering a key, and spreads them over servers. YugabyteDB keeps the copies in step with Raft: a write counts once a majority has stored it. A query is fast when it touches one piece, and slow when a join must move rows. Clocks matter, because every read must know which writes came first."
+     "ask": "How does a distributed SQL database store a table, keep the copies in step, and run a query across servers?",
+     "p": "A distributed SQL database splits each table into pieces, called tablets in YugabyteDB and partitions in SingleStore, by hashing or ordering a key, and spreads them over servers. YugabyteDB keeps the copies in step with Raft: a write counts once a majority has stored it. A query is fast when it touches one piece, and slow when a join must move rows. Clocks matter, because every read must know which writes came first."
     },
     {
      "part": "points",
@@ -5338,6 +5574,20 @@ window.GUIDE = (window.GUIDE || []).concat([
      "p": "YugabyteDB's newest series is v2026.1, a standard-term support (STS) release of June 29, 2026; the newest long-term support (LTS) series is v2025.2, of December 11, 2025. SingleStore's newest self-managed version is 10, which added `MV_MEMORY_USAGE` to show the largest memory users, useful for the posting's memory questions."
     }
    ],
+   "check": [
+    {
+     "q": "How many lost servers do 3, 4 and 5 copies survive under Raft?",
+     "a": "1, 1 and 2. A write needs a majority: 2 of 3, 3 of 4, or 3 of 5."
+    },
+    {
+     "q": "`Repartition` shows up in a SingleStore plan. What does it mean, and what removes it?",
+     "a": "Rows are hashed again and sent to other servers, because the join is not on the shard keys. A matching shard key or a reference table removes it."
+    },
+    {
+     "q": "When do YugabyteDB follower reads fit, and what do they return?",
+     "a": "In read-only transactions that can accept older data. They return data as of 30 seconds ago by default."
+    }
+   ],
    "sources": [
     {
      "title": "YugabyteDB: Hash and range sharding",
@@ -5430,7 +5680,8 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "short",
      "h": "Short answer",
      "tier": "more",
-     "p": "**Customer power bills come from meter data in the BMS and a historian. How do you make sure a month of interval data is complete and right before it goes on a bill?** A BMS runs the mechanical plant, an EPMS watches the electrical system, and SCADA software such as Ignition gathers device values into a historian or SQL tables. For billing I treat the meter's 15-minute data as the record. I check that every interval arrived, remove duplicates, handle daylight saving, rollovers and meter swaps, and flag filled values. Then I compute kWh and the billed peak kW, and tie the total to the utility meters."
+     "ask": "Customer power bills come from meter data in the BMS and a historian. How do you make sure a month of interval data is complete and right before it goes on a bill?",
+     "p": "A BMS runs the mechanical plant, an EPMS watches the electrical system, and SCADA software such as Ignition gathers device values into a historian or SQL tables. For billing I treat the meter's 15-minute data as the record. I check that every interval arrived, remove duplicates, handle daylight saving, rollovers and meter swaps, and flag filled values. Then I compute kWh and the billed peak kW, and tie the total to the utility meters."
     },
     {
      "part": "points",
@@ -5656,6 +5907,20 @@ window.GUIDE = (window.GUIDE || []).concat([
      "h": "Percent-complete reviews and a design schedule",
      "tier": "more",
      "p": "Owners review the design at set points. GSA's 2024 P100 Submittal Matrix, one public example, asks for Preliminary Concept, Concept Development and Final Concept submittals, design development at 100 percent, and construction documents at 65 percent, 95 percent and final, with a cost estimate among the items. For a data center the requirements come from the customer contract, and Vultr's TPM posting routes them into a design queue. A plan you can defend: one intake record per build, review dates for each phase on one calendar, architects and engineers assigned by specialty, and the decisions that equipment with long lead times depends on scheduled first. Data center construction and commissioning covers RFIs, submittals and the commissioning levels."
+    }
+   ],
+   "check": [
+    {
+     "q": "How many 15-minute intervals does November 2026 have in New York time?",
+     "a": "2,884: 30 days of 96 intervals, plus 4 for the extra hour on November 1."
+    },
+    {
+     "q": "A meter was swapped during the day. How do you get that day's kWh?",
+     "a": "Split the day at the swap. For each meter, take current minus previous, times its multiplier, and add the two parts."
+    },
+    {
+     "q": "Two 15-minute readings in one half hour are 455 and 430 kWh. What is the peak on a 15-minute and on a 30-minute tariff?",
+     "a": "On 15 minutes, 455 x 4 = 1,820 kW. On 30 minutes, (455 + 430) x 2 = 1,770 kW."
     }
    ],
    "sources": [

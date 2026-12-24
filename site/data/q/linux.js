@@ -2050,7 +2050,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   {
     "id": "lin-70", "t": "linux", "topics": ["linux"], "roles": ["support", "devops"], "imp": { "support": "more", "devops": "more" },
     "q": "Why does a job started with `nohup ./job.sh &` keep running after the SSH session ends?",
-    "o": ["nohup starts it with SIGHUP ignored, and an ignored signal stays ignored after exec", "nohup moves the job into a tmux session", "nohup makes PID 1 its parent at once", "nohup protects it from SIGKILL"],
+    "o": ["nohup starts it with the SIGHUP signal ignored", "nohup moves the job into a tmux session of its own", "nohup makes PID 1 its parent at once", "nohup protects it from SIGKILL"],
     "a": [0],
     "e": "When the SSH session ends, the shell sends SIGHUP to its jobs. nohup sets SIGHUP to ignored and then runs the command, and exec keeps ignored signals ignored. Output goes to `nohup.out` if it would go to the terminal.",
     "w": ["", "nohup has nothing to do with tmux. tmux keeps a whole session alive in its own server process.", "The parent stays the same until the shell ends.", "Nothing protects a process from SIGKILL."],
@@ -2101,7 +2101,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   {
     "id": "lin-75", "t": "linux", "topics": ["linux"], "roles": ["support", "devops"], "imp": { "support": "more", "devops": "more" },
     "q": "During an incident you run `vmstat 5`. The first line shows `wa` 1, and the next lines show `wa` 45. Which numbers describe the server now?",
-    "o": ["The later lines. The first line is an average since the boot", "The first line. The later lines are estimates", "Neither. vmstat mixes the two", "The first line, because it covers more time"],
+    "o": ["The later lines; the first is an average since boot", "The first line; the later lines are only rough estimates", "Neither. vmstat mixes the two", "The first line, because it covers more time"],
     "a": [0],
     "e": "vmstat's first report averages everything since the last boot. Each later line covers only the 5 seconds before it. iostat does the same, and `iostat -y` leaves the first report out.",
     "w": ["", "The later lines are measured, not estimated.", "Each line is its own interval.", "An average over days hides what is happening now."],
@@ -2111,7 +2111,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   {
     "id": "lin-76", "t": "linux", "topics": ["linux"], "roles": ["support", "devops"], "imp": { "support": "more", "devops": "more" },
     "q": "After a deploy, one server still answers with the old version. `ls -l /proc/4120/exe` ends with `(deleted)`. What does that mean?",
-    "o": ["The process still runs the old program file, which was removed or replaced on disk", "The process has ended and is a zombie", "The new program file is damaged", "The process can no longer reach its working folder"],
+    "o": ["The process still runs the old program file, which was replaced", "The process has ended and is a zombie", "The new program file is damaged", "The process can no longer reach its own working folder on the disk"],
     "a": [0],
     "e": "The kernel adds `(deleted)` when the file a process started from is gone. The old code is still in memory, so the process keeps running it until it is restarted.",
     "w": ["", "A zombie runs no code at all. This process is answering requests.", "The link points to the old file, so it says nothing about the new one.", "That would be the link `/proc/PID/cwd`, not `exe`."],
@@ -2161,9 +2161,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   {
     "id": "lin-81", "t": "linux", "topics": ["linux"], "roles": ["support", "devops"], "imp": { "support": "more", "devops": "more" },
     "q": "In a big folder, `ls` is instant, but `ls -l` takes 30 seconds. `ls -n` is instant too. What is slow?",
-    "o": ["Turning user and group numbers into names, for example in a directory service such as LDAP", "Reading the folder entries", "The disk", "The terminal"],
+    "o": ["Looking up the names of users and groups", "Reading the names of all the folder's entries", "The disk, which reads each file's details", "The terminal, which prints each line"],
     "a": [0],
-    "e": "`ls -l` asks for the owner of each file as a number and then looks the name up. `ls -n` prints the numbers and skips the lookup. If it is fast, the user and group lookups are slow, often a network directory.",
+    "e": "`ls -l` asks for the owner of each file as a number and then looks the name up. `ls -n` prints the numbers and skips the lookup. If it is fast, the user and group lookups are slow, often a network directory such as LDAP.",
     "w": ["", "Plain `ls` reads the same entries and is fast.", "`ls -n` reads the same details from the disk and is fast.", "All three print to the same terminal."],
     "s": "https://man7.org/linux/man-pages/man3/getpwnam.3.html",
     "from": ["linux-bank-2026-12-23:lin-81"]

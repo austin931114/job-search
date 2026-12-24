@@ -38,6 +38,8 @@
       if (BY[g.id]) return;
       BY[g.id] = g;
       (g.match && g.match.length ? g.match : [g.term]).forEach(function (m) {
+        // An empty spelling would match everywhere, without end, and freeze the page. (check-data.js reports it too.)
+        if (!/\S/.test(m || '')) return;
         var k = norm(m);
         add(k, g.id); add(k + 's', g.id); add(k + 'es', g.id);
         if (!have[k]) { have[k] = true; (g.code ? CODE_PATS : PATS).push(m); }
@@ -94,7 +96,7 @@
       }
       return best;
     }
-    while ((m = find())) { at = m.index + m[0].length; fn(m); }
+    while ((m = find())) { at = m.index + (m[0].length || 1); fn(m); }
   }
 
   function termButton(id, text) {

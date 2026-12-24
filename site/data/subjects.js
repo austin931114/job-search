@@ -585,7 +585,7 @@ window.SUBJECTS = [
     { id: 'growth-ops', name: 'Pipeline and award numbers at a government contractor', can: 'Explain pipeline reviews, win rate by count and by value, PWin, gate reviews, color teams and federal award data.',
       read: 'revops#govpipe revops#capture revops#update revops#colors revops#feddata', q: 'so-38 so-39 so-40 so-41 so-49',
       term: 'pwin idiq capture-plan gate-review color-team sam-gov fpds usaspending dynamic-dashboard' },
-    { id: 'payments', name: 'Payment networks', can: 'Follow the money of one card payment, and say who earns what.',
+    { id: 'payments', name: 'Payment networks', can: 'Follow the money of one card payment, say who earns what, and name the card, pay-later and stablecoin rules that changed in 2025 and 2026.',
       read: 'ana-pay psk-commerce', all: 'payments' },
     { id: 'credit', name: 'Credit and fraud risk', can: 'Explain delinquency, default and loss, read a table by year of origin, and say what a score cutoff trades away.',
       read: 'ana-credit analytics#c-card', all: 'credit' },

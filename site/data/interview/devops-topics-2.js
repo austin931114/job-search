@@ -28,7 +28,10 @@
 
     { id: "rollout", group: "k8s", imp: "more", title: "Rollouts, rollbacks and release strategies",
       terms: ["rolling-deployment", "blue-green", "canary-deployment", "rollback", "expand-contract"],
+      why: "More important: deployment strategies came up in 6 of 134 recorded DevOps interviews in a vendor's count, its most repeated Kubernetes question. A 2025 DevOps interview asked how you run a canary and roll back, and a 2026 prep guide for Google SRE starts a case with errors after a deployment.",
       what: "A Deployment replaces Pods a few at a time. By default, up to a quarter may be down and up to a quarter extra may run. If the new Pods never get ready, the rollout stalls and the old Pods keep serving. [[k-deploy]]",
+      short: "Blue and green usually share one database, so if green renames a column, blue breaks at once, and switching back doesn't help anymore. I'd split the change into steps: add the new column and keep the old one, release green, which writes to both, watch it, and remove the old column in a later release. Beforehand, I'd time the change on a copy of the real data.",
+      points: ["There's usually one database behind both, so a renamed column breaks blue at once, and switching back doesn't help.", "First add the new column and keep the old one, so both versions work.", "Then release green, which writes to both columns and reads the new one, and watch it for a while.", "Remove the old column only in a later release, when nobody needs the old version.", "Time the change on a copy of the real data, because filling a column for millions of rows may not be quick."],
       table: { head: ["Strategy", "How it works", "Going back", "Watch out for"], rows: [
         ["Rolling", "Replace a few at a time [[k-deploy a-rolling]]", "Another rolling update", "Old and new run together"],
         ["Recreate", "Stop all, then start all [[k-deploy]]", "The same again", "Downtime"],
@@ -50,7 +53,10 @@
 
     { id: "svc", group: "k8s", imp: "more", title: "Services and DNS: finding a Pod",
       terms: ["label-selector", "endpointslice", "readiness-probe", "dns", "connection-refused", "k8s-network-policy", "kube-proxy"],
+      why: "More important: three DevOps interviews from 2025 ask about it: what a Service is for (IBM), how Kubernetes finds Pods and balances load (PwC), and which Service types exist (unnamed employer). Palo Alto Networks went deep on CoreDNS (2025), and Siemens asked how load balancing works (2026).",
       what: "Pods come and go, and each one gets a new address. A Service puts one fixed name in front of them. It finds Pods by their labels, and it sends traffic only to the ones that are ready. [[k-svc k-probes]] **Names:** `orders` works inside the same namespace. From another one, use `orders.shop`. [[k-dns]]",
+      short: "Running only means the containers are alive, so I'd start with the Service and its endpoints. With no endpoints, the labels don't match or no Pod is ready. With endpoints, I'd check that the target port is the one the app listens on. Then I'd go one layer at a time: call one Pod directly, then the Service by address, then by name, and look closer at the first layer that fails.",
+      points: ["Running only means that the containers are alive, so start with the Service and its endpoints.", "No endpoints: the selector doesn't match the Pods' labels, or no Pod is ready.", "With endpoints, check that `targetPort` is the port the app really listens on.", "Forward a port to one Pod and call it directly, to see whether the app itself answers.", "From another Pod, call the Service by address and then by name: if only the name fails, it's DNS."],
       breaks: [
         "**The labels don't match.** The Pods are healthy, but the Service has nothing behind it. [[k-dbgsvc]]",
         "**`targetPort` is wrong.** `port` is what callers use, and `targetPort` is where the app listens. A mistake here gives \"connection refused\". [[k-svc k-dbgsvc]]",
@@ -67,7 +73,10 @@
       basis: "know", s: "k-dbgsvc k-portfwd k-dns" },
 
     { id: "ingress", group: "k8s", imp: "less", title: "Ingress and Gateway: traffic from outside",
+      why: "Less important: about 6% of DevOps postings name Ingress or an API gateway (11% in Northern Virginia). A 2026 prep guide asks what Ingress adds as a follow-up to Services, so study Services and DNS: finding a Pod first.",
       what: "An Ingress sends web traffic to Services by host name and path. It's only a set of rules. A controller, which is a program in the cluster, has to carry them out. Ingress still works, but it gets no new features, and Kubernetes now recommends the Gateway API. [[k-ing k-gw]]",
+      short: "\"Mostly during releases\" points at how old Pods stop. When Kubernetes removes a Pod, it sends the stop signal and takes it out of the Service at the same time, so for a few seconds requests still arrive, and an app that stops at once fails them. I'd compare the errors with the rollout times, then have the app finish its requests and wait briefly before it shuts down.",
+      points: ["\"Mostly during releases\" is the hint: look at how old Pods shut down.", "Kubernetes sends the stop signal and takes the Pod out of the Service at the same time, so requests still arrive for a few seconds.", "Compare the times of the errors with the times of the rollout.", "Have the app finish its requests after the stop signal, with a short wait before it shuts down.", "If some errors come outside releases, check whether the app closes idle connections sooner than the load balancer."],
       table: { head: ["AWS load balancer says", "It usually means", "Look at"], rows: [
         ["502", "The app closed or reset the connection [[a-alb]]", "Crashes, restarts, a keep-alive that's too short"],
         ["503", "No targets are registered [[a-alb]]", "Did the Pods get registered at all?"],
@@ -82,11 +91,19 @@
       ],
       q: "Users get a 502 now and then, mostly during releases. What do you look for?",
       a: "\"Mostly during releases\" is a strong hint, so I'd start with how old Pods stop. When Kubernetes removes a Pod, two things happen at the same time. The Pod gets the stop signal, and it's taken out of the Service. So for a few seconds, requests can still arrive at a Pod that's already shutting down. If the app stops at once, those requests fail, and the load balancer reports a 502. I'd compare the times of the errors with the times of the rollout to be sure. The fix has two parts. The app finishes the requests it has after the stop signal, and a short wait before the shutdown lets the traffic move away first. If some errors come outside the releases too, I'd check the keep-alive time. If the app closes idle connections sooner than the load balancer does, you get the same error once in a while.",
+      next: [
+        { q: "You create an Ingress and nothing happens. Why?", a: "There's probably no controller, the program in the cluster that carries out the rules. An Ingress alone is only a set of rules, so without a controller nothing happens and nobody gets an error. [[k-ing]]" },
+        { q: "The load balancer says 504 instead of 502. What changes?", a: "A 502 means the app closed or reset the connection, and a 504 means no answer came in time. So for a 504 I'd look at slow queries, a blocked port or overloaded Pods. [[a-alb]]" },
+        { q: "For a new cluster, Ingress or the Gateway API?", a: "The Gateway API, because Kubernetes now recommends it, and Ingress gets no new features. A cluster that still runs the Ingress NGINX controller should plan a move, because it has had no security fixes since March 2026. [[k-ing k-gw k-ingretire]]" }
+      ],
       basis: "know", s: "k-term a-alb k-hooks" },
 
     { id: "config", group: "k8s", imp: "more", title: "ConfigMaps and Secrets",
       terms: ["configmap", "k8s-secret", "secrets-manager", "k8s-rbac"],
+      why: "More important: ConfigMaps came up in 5 of 134 recorded DevOps interviews in a vendor's count, one of its most repeated Kubernetes topics, and NVIDIA's platform interview (2026) asked about Vault. 18% of DevOps postings name managing secrets.",
       what: "Both keep settings out of the image, so the same image runs in test and in production. A ConfigMap holds plain settings. A Secret holds passwords and tokens, but it's only base64 text, and anyone can turn that back. [[k-cm k-secret]]",
+      short: "Less safe than the name suggests: by default it's only base64 text, and anyone who can create a Pod in the namespace can get at it. For a database password, I'd keep the real value in a vault outside the cluster, such as AWS Secrets Manager, with only a reference in Git. To change it without downtime, I'd let two passwords work for a while and remove the old one last.",
+      points: ["By default a Secret is only base64, which is just another way to write the text.", "Ask who can read it, because anyone who can create a Pod in the namespace can get the value.", "Ask whether it's encrypted where it's stored: plain Kubernetes doesn't do that, and EKS does since version 1.28.", "Keep the real password in a vault outside the cluster, with only a reference in Git.", "Change it with two passwords that both work for a while, and remove the old one last."],
       table: { head: ["The app reads it as", "After a change"], rows: [
         ["An environment variable", "Nothing happens until the Pod restarts [[k-cm]]"],
         ["A file in a mounted folder", "The file updates after a short delay, and the app has to read it again [[k-cm]]"],
@@ -128,7 +145,10 @@
 
     { id: "res", group: "k8s", imp: "more", title: "Requests and limits",
       terms: ["resource-requests", "oomkilled", "eviction", "vpa"],
+      why: "More important: NVIDIA's platform interview (2026) had a troubleshooting round on requests, limits, QoS classes and eviction, and a 2026 prep guide asks what happens over a memory limit and over a CPU limit. Requests and limits are also behind two bad Pod states, Pending and OOMKilled.",
       what: "A request is what a container reserves, and the scheduler uses it to pick a node. A limit is the ceiling while it runs. Over the CPU limit, the container is slowed down. Over the memory limit, it's killed. [[k-res]]",
+      short: "At the CPU limit the service gets slow, but it keeps running. At the memory limit the container is killed and started again, so the requests it was working on fail. That's why I'd set the memory limit above the highest use I've measured, with some room, and use no CPU limit or a high one, because a CPU limit slows the app even while the node has CPU to spare.",
+      points: ["At the CPU limit the container is slowed down, so answers get slow but the service keeps running.", "At the memory limit the container is killed and started again, so requests in progress fail.", "Set the memory limit above the highest use you've measured, with some room.", "For CPU, start with a good request and no limit or a high one, and say why.", "Watch slowed-down periods and response times for CPU, and use against the limit plus restarts for memory."],
       breaks: [
         "**The nodes look idle, but nothing fits.** The scheduler adds up requests and doesn't look at real use. A node can be 90% reserved and 20% busy. [[k-res]]",
         "**Slow, but the CPU looks low.** The limit works in slices of 100 milliseconds. Short bursts get stopped, and the average hides it. [[k-res k-kubelet]]",
@@ -145,7 +165,10 @@
 
     { id: "pending", group: "k8s", imp: "more", title: "Pending: no place for the Pod yet",
       terms: ["pending-pod", "resource-requests", "taint", "persistent-volume-claim"],
+      why: "More important: two questions in the question bank lead here, a 2025 DevOps interview on a ReplicaSet that doesn't work, and a 2025 interview guide on Pods that won't scale when traffic doubles. Pending Pods also came up in 2 of 134 recorded DevOps interviews in a vendor's count.",
       what: "The Pod exists, but it isn't running, usually because no node can take it. Nothing has started, so there are no logs. The events say why. [[k-life k-dbgpod]]",
+      short: "The dashboard shows what's used, but the scheduler looks at what's reserved, so a half-empty node can still be full. I'd read the Pod's event first, because it says why each node said no. For insufficient CPU, I'd compare what's left with what the Pod asks for, and lower a request that's too high or add nodes. A taint or a volume has nothing to do with size, so I'd follow that instead.",
+      points: ["The dashboard shows use, but the scheduler looks at what's reserved, so a half-empty node can be full.", "Read the event first: it says how many nodes were checked and why each one said no.", "For insufficient CPU or memory, compare what's left to reserve with what the Pod asks for.", "Lower a request that's too high, or make more room if the requests are honest.", "Check that one node is big enough: a Pod that asks for 16 cores never fits on nodes with 8."],
       table: { head: ["The event says", "Cause", "Fix"], rows: [
         ["`Insufficient cpu` or `memory`", "No node has that much left to reserve [[k-res]]", "Lower a request that's too high, or add nodes"],
         ["`untolerated taint`", "The nodes are kept for other work [[k-taint]]", "Add a toleration, if the Pod belongs there"],
@@ -165,7 +188,10 @@
 
     { id: "pull", group: "k8s", imp: "more", title: "ImagePullBackOff: the image doesn't arrive",
       terms: ["imagepullbackoff", "container-image", "image-digest", "ecr"],
+      why: "More important: a failed image pull is one of the four common bad Pod states, with Pending, CrashLoopBackOff and OOMKilled. Troubleshooting is the largest part of the CKA exam (30%), and 61% of DevOps postings name it.",
       what: "A node was picked, but it can't get the image. You first see `ErrImagePull`, then `ImagePullBackOff` while Kubernetes waits before the next try. The wait grows to 5 minutes. [[k-images]]",
+      short: "The old Pods don't prove much: they pulled the image days ago and don't need the registry anymore. So something broke since then, and the event points to it: a tag that was deleted, a login that ran out, or a network timeout. I'd ask whether it's one node or all of them, and I'd fix it fast, because if a node dies now, its Pods can't start anywhere else.",
+      points: ["The old Pods already have the image, so they say nothing about the registry now.", "Read the event: not found, unauthorized and a timeout each point to a different cause.", "Ask if it's one node or all of them: one node points at that node, all of them at the registry or the login.", "It's urgent even if nobody complains, because if a node dies, its Pods can't start anywhere else.", "Fix the pull before anything that restarts Pods."],
       table: { head: ["The event mentions", "Cause", "Fix"], rows: [
         ["`not found`, `manifest unknown`", "Wrong name or tag, or it was never pushed [[oci-err]]", "Compare with the registry, letter by letter"],
         ["`unauthorized`, `denied`, `403`", "No right to pull, or a wrong name [[oci-err ctrd-resolver]]", "The name first, then `imagePullSecrets`. On EKS, the node's role [[k-images a-ecrpull]]"],
@@ -186,7 +212,10 @@
 
     { id: "crash", group: "k8s", imp: "more", title: "CrashLoopBackOff: it starts and dies",
       terms: ["crashloopbackoff", "exit-status", "liveness-probe", "init-container"],
+      why: "More important: six questions in the question bank are about a crashing Pod, the most-asked fault among its DevOps questions. Cisco ThousandEyes gave a live shell with one to fix (2025), and an unnamed employer asked how you'd troubleshoot one (2025). The other four come from interview guides. [[e-te]]",
       what: "The container starts, ends, and is started again. Kubernetes waits longer each time: 10 seconds, 20, 40, up to 5 minutes. The status only says that it's waiting. The cause is in the exit code and in the log of the container that died. [[k-life k-dbgrun]]",
+      short: "I'm probably reading the new container, so I'd add `--previous` to get the log of the one that died. Then I'd describe the Pod and read Last State for the exit code and the reason: 1 with an error in the log is the app itself, OOMKilled is memory, and a failed liveness probe in the events means Kubernetes restarted it. I wouldn't delete the Pod, because that throws the evidence away.",
+      points: ["`kubectl logs` shows the new container, so add `--previous` for the one that died.", "Describe the Pod and read Last State, which has the exit code and the reason.", "Exit 1 with an error in the log means the app stopped by itself, and OOMKilled means too much memory.", "A failed liveness probe in the events means that Kubernetes restarted an app that may only be slow.", "Don't delete the Pod to see what happens, because that throws away the log and the exit code."],
       table: { head: ["Evidence", "Likely cause", "Next step"], rows: [
         ["Exit 1, an error in the log", "The app: often a missing setting or a database it can't reach", "Fix the setting or the code"],
         ["Exit 128, `StartError`", "The container couldn't be started. Often the program in `command` doesn't exist or may not be run [[ctrd-start]]", "The message under Last State, then `command` or the image"],
@@ -232,6 +261,8 @@
     { id: "scale", group: "k8s", imp: "more", title: "Autoscaling: more Pods, bigger Pods, more nodes",
       why: "More important: three reported interviews and one interview guide, all from 2025, ask about it, from the Cluster Autoscaler to Pods that start too slowly at the peak, and the CKA exam lists workload autoscaling.",
       what: "**HPA** (Horizontal Pod Autoscaler) changes the number of Pods. **VPA** (Vertical Pod Autoscaler) changes their requests and limits, and you install it separately. A **node autoscaler** adds machines when Pods don't fit. [[k-hpa k-vpa]] **The HPA's sum:** Pods wanted = Pods now x measured / target, rounded up. 4 Pods at 90% with a target of 60% gives 6. [[k-hpa]]",
+      short: "I'd ask what the app needs more of. If more copies share the work, as with a web API, I'd use the HPA, which changes the number of Pods. If the app can't be split, such as one worker with a big memory job, I'd use the VPA, which changes a Pod's requests and limits, and its Off mode only recommends numbers. I wouldn't let both react to CPU for the same app.",
+      points: ["Use the HPA when more copies share the work, as with a web API.", "Use the VPA when the app can't be split, such as one worker that needs a lot of memory for a big job.", "The VPA's Off mode changes nothing and only recommends numbers, a cheap way to find bad requests.", "Don't let both react to CPU for the same app, because they'd work against each other.", "Before any of that, check that the Pods are really the slow part."],
       breaks: [
         "**`<unknown>` in place of a number.** metrics-server doesn't work, or a container has no CPU request, so there's no percentage. [[k-hpa k-metrics]]",
         "**It scales, and nothing gets better.** The database was the slow part, and more Pods only send it more queries.",
@@ -265,7 +296,10 @@
 
     { id: "rbac", group: "k8s", imp: "less", title: "Who may do what: RBAC and service accounts",
       terms: ["oidc", "tenant-isolation", "k8s-operator"],
+      why: "Less important: one reported interview covers it, NVIDIA's platform rounds in 2026, which asked about OIDC and RBAC and about several teams on one cluster. 27% of DevOps postings name RBAC, IAM or least privilege. For a platform job, make it More important.",
       what: "RBAC means role-based access control. A Role lists allowed actions in one namespace, and a ClusterRole does it for the whole cluster. A binding gives the role to a person, a group or a service account. A service account is the identity of a Pod. [[k-rbac k-sa]]",
+      short: "I'd read the message first, because it names the account, the action and the object, and the job often uses the wrong account. If the account is right, I'd test the permission with `kubectl auth can-i`, then give it a role with only what it needs: get, list, watch and patch on deployments in this one namespace. I wouldn't bind it to cluster-admin, and I'd keep the role in the same repository.",
+      points: ["Read the message: it names the account, the action and the object.", "Check that it's the account you expected, because the job often uses the wrong one.", "Test the permission with `kubectl auth can-i`, without running the whole job.", "Give it a role with only get, list, watch and patch on deployments in this namespace, not cluster-admin.", "Keep the role in the same repository as the rest, so the next cluster has it too."],
       breaks: [
         "**`Forbidden`.** The message names the account, the action and the object. Read it before you change anything. [[k-dbgrun]]",
         "**Everything runs with too many rights.** Someone gave `cluster-admin` to make an error go away.",

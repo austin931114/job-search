@@ -797,8 +797,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   },
   "q": "A customer success loop asks for a mock business review with the panel as the customer. Which outline fits best?",
   "o": [
-   "Their goals, a few numbers and what they mean, problems and openings, and next steps",
-   "Every number from the account, so that nothing is missing",
+   "Their goals, a few numbers and what they mean, problems, next steps",
+   "Every number from the account, in order, so that nothing is missing",
    "Only good news, so that the customer leaves happy",
    "A product demo of the newest features, then questions"
   ],

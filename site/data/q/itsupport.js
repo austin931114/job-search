@@ -51,7 +51,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "A user cannot sign in. In Active Directory the account shows as disabled, and the user asks you to turn it back on. What do you do?",
     "o": [
-      "Find out who disabled it and why, and get the approval your process needs, before you enable it",
+      "Find out who disabled it and why before you enable it",
       "Enable it at once, because the user needs to work",
       "Unlock it, because disabled and locked are the same thing",
       "Delete the account and create a new one"
@@ -59,7 +59,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "A lockout happens by itself after too many wrong passwords. A disabled account was turned off by someone, often when a person leaves or as a security step, so it may be off on purpose. Check the ticket history or ask the team before you change it.",
+    "e": "A lockout happens by itself after too many wrong passwords. A disabled account was turned off by someone, often when a person leaves or as a security step, so it may be off on purpose. Check the ticket history or ask the team, and get the approval your process needs, before you change it.",
     "w": [
       "",
       "If it was disabled on purpose, for example for someone who has left, enabling it opens a door that should stay shut.",
@@ -85,9 +85,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "An hour ago you added a user to the security group that may open a shared folder. The user, still signed in since this morning, gets \"Access denied\". What is the most likely reason?",
     "o": [
-      "The session still has the groups it had at sign-in; the user needs to sign out and back in",
+      "The session keeps the groups from sign-in; the user must sign in again",
       "Security groups take 24 hours to reach the file server",
-      "The folder has to be shared again after every group change",
+      "The folder has to be shared again after every change to a group's members",
       "The user's password must be reset first"
     ],
     "a": [
@@ -221,10 +221,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "A desktop's fans spin and its power light is on, but the monitor stays black. What do you check first?",
     "o": [
-      "The monitor: its power, its input setting and the video cable",
-      "Replace the system board",
+      "The monitor's power, input and video cable",
+      "Replace the system board, the most likely part",
       "Reinstall Windows",
-      "Replace the power supply"
+      "Replace the power supply, which may be weak"
     ],
     "a": [
       0
@@ -323,8 +323,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "Two tickets arrive at the same time: the payment card reader at a busy front desk has stopped working, and one person asks for a second monitor. Which comes first, and why?",
     "o": [
-      "The card reader: more people are affected, and the harm grows by the minute",
-      "The monitor, because it arrived a second earlier",
+      "The card reader, because the busy front desk is stopped now",
+      "The monitor, because its ticket came in a second before the other",
       "Whichever is quicker to finish",
       "The one whose caller sounds most upset"
     ],
@@ -527,9 +527,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "A change to how overtime is calculated in the payroll system is ready. What should happen before it goes live?",
     "o": [
-      "Run written test cases, including edge cases, in the test environment, and have the payroll staff try it and sign off",
-      "Turn it on in production on a quiet day, and watch for complaints",
-      "Test it in production on your own record only",
+      "Run test cases with edge cases in the test system, and have payroll sign off",
+      "Turn it on in production on a quiet day, and watch for complaints from the staff",
+      "Test it in production, but only on your own pay record for one period",
       "Nothing, if the vendor says the change is safe"
     ],
     "a": [
@@ -629,9 +629,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "A user's PC shows a blue screen twice a day since yesterday. What is the best first step?",
     "o": [
-      "Write down the stop code, and find out what changed recently, such as a new driver, an update or a new device",
+      "Note the stop code, and find out what changed, such as a driver or an update",
       "Reinstall Windows, because a stop error means the system files are damaged",
-      "Replace the memory, because blue screens are nearly always a hardware fault",
+      "Replace the memory, because blue screens are nearly always a hardware problem",
       "Turn off automatic restart and wait for it to happen again"
     ],
     "a": [
@@ -697,9 +697,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "An app crashes every time it starts. After a clean boot it works. What does that show, and what next?",
     "o": [
-      "Another service or startup program conflicts with it; turn them back on half at a time to find which one",
-      "The app's files are damaged; reinstall the app",
-      "Windows system files are damaged; run `sfc /scannow`",
+      "Another startup program or service conflicts; turn half back on at a time",
+      "The app's files are damaged; uninstall the app and install it again",
+      "Windows system files are damaged; run `sfc /scannow` and restart the computer",
       "The hardware is failing; run a memory test"
     ],
     "a": [
@@ -765,8 +765,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "A user deleted a message from Deleted Items five days ago in Exchange Online. What is the usual way to get it back?",
     "o": [
-      "The user opens Recover Deleted Items in Outlook or Outlook on the web and restores it from Recoverable Items",
-      "Restore last night's backup of the whole mailbox server",
+      "The user restores it with Recover Deleted Items in Outlook",
+      "Restore last night's backup of the whole mailbox server for the user",
       "It is gone: Exchange Online deletes it at once",
       "Ask the sender to send it again; there is no other way"
     ],
@@ -901,9 +901,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "Which of these is the strongest sign that an email is phishing?",
     "o": [
-      "It says your account will be closed today unless you sign in through its link, and the link's real address does not match the company's site",
-      "It comes from a colleague and has a meeting invitation",
-      "It has the company logo in the signature",
+      "It says your account closes today, and its link leads to another site",
+      "It comes from a colleague you know and has a meeting invitation for next week",
+      "It has the company logo and a full signature block under the text",
       "It arrived outside office hours"
     ],
     "a": [
@@ -913,7 +913,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "w": [
       "",
       "A normal invitation from a known colleague is not a sign of phishing by itself.",
-      "Logos are easy to copy, so they prove nothing either way.",
+      "Logos and signature blocks are easy to copy, so they prove nothing either way.",
       "The time it arrived says little; urgency and a mismatched link say much more."
     ],
     "s": "https://www.cisa.gov/news-events/news/avoiding-social-engineering-and-phishing-attacks",
@@ -969,10 +969,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "You help a user with Quick Assist. Who creates the security code, and what must happen before you can use their mouse and keyboard?",
     "o": [
-      "You, the helper, get the code and read it to the user; the user allows screen sharing, then allows your request for control",
-      "The user creates the code and reads it to you; control starts at once",
+      "You create the code; the user enters it, then allows your request for control",
+      "The user creates the code and reads it to you; control then starts right away",
       "Nobody needs a code inside the same company",
-      "The code comes by email from Microsoft to both of you"
+      "The code comes by email from Microsoft to both of you, and control starts"
     ],
     "a": [
       0

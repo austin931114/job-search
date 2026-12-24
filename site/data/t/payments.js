@@ -11,7 +11,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "interchange fees"
     ],
     "short": "A fee paid by the merchant's bank to the card issuer on each card purchase, set by the network.",
-    "ex": "A 2% rate on a $100 purchase pays the issuer about $2.",
+    "ex": "In 2025 a debit purchase on a network such as Visa or Mastercard paid a big bank 23 cents on average, 0.44% of the sale, and a small bank 60 cents, 1.39% (Federal Reserve).",
     "vs": "Network fees go to the network, not the issuer.",
     "test": "Regulation II caps debit interchange for issuers with $10 billion or more in assets; a court vacated the 21-cent cap in 2026, effective when its mandate issues (checked 2026-12-23).",
     "see": [
@@ -25,7 +25,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "analyst"
     ],
     "imp": {
-      "analyst": "skip"
+      "analyst": "less"
     },
     "from": [
       "analyst-prep:interchange"
@@ -53,7 +53,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "analyst"
     ],
     "imp": {
-      "analyst": "skip"
+      "analyst": "less"
     },
     "from": [
       "analyst-prep:four-party"
@@ -108,10 +108,14 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "payments"
     ],
     "roles": [
-      "analyst"
+      "analyst",
+      "support",
+      "data-ai"
     ],
     "imp": {
-      "analyst": "skip"
+      "analyst": "more",
+      "support": "more",
+      "data-ai": "less"
     },
     "from": [
       "analyst-prep:authorization"

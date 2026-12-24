@@ -831,8 +831,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "This function checks whether a sentence is a palindrome when you ignore case and signs. What does it cost, and why use two pointers here?",
     "x": "def is_palindrome(text):\n    i, j = 0, len(text) - 1\n    while i < j:\n        if not text[i].isalnum():\n            i += 1\n        elif not text[j].isalnum():\n            j -= 1\n        elif text[i].lower() != text[j].lower():\n            return False\n        else:\n            i, j = i + 1, j - 1\n    return True",
     "o": [
-      "O(n) time and O(1) extra memory: each step moves one of the two pointers, and no second string is built",
-      "O(n squared) time, because it compares every letter with every other letter",
+      "O(n) time and O(1) extra memory: each step moves a pointer and copies nothing",
+      "O(n squared) time, because it compares every letter with all the other letters",
       "O(n) time and O(n) memory, because it copies the text",
       "O(log n) time, because it halves the text at each step"
     ],
@@ -929,9 +929,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "imp": { "support": "more", "devops": "more" },
     "q": "Return a list in which each item is the product of all the other numbers. Why not multiply everything once and divide by each number?",
     "o": [
-      "A zero breaks the division. Two passes, the products to the left of each item and to the right, give O(n) without dividing",
+      "A zero breaks it; use the products to the left and right of each item",
       "Division is not allowed in Python for whole numbers",
-      "It is fine: dividing by each number is the best answer",
+      "It is fine: multiplying once and dividing by each number is the best answer",
       "Division is O(n squared)"
     ],
     "a": [0],

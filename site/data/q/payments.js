@@ -24,7 +24,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       2
     ],
-    "e": "Capital One's 2025 annual report defines the Global Payment Network as the Discover Network, the PULSE Network, Diners Club International, and Network Partners, all acquired with Discover. It reports the network's services inside the Consumer Banking segment.",
+    "e": "Capital One's 2025 annual report defines the Global Payment Network as the Discover Network, the PULSE Network, Diners Club International, and Network Partners, all acquired with Discover. It reports the network's services inside the Consumer Banking segment. Its report for the third quarter of 2026 lists only the Discover Network, the PULSE Network and Diners Club.",
     "w": [
       "These are other companies' networks. Capital One issues cards on Visa and Mastercard but does not own them.",
       "These move bank transfers and payments, not card transactions, and Capital One does not own them.",

@@ -43,11 +43,11 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "full": "",
    "topic": "pipetools",
    "match": [
-    "docker executor",
+    "Docker executor",
     "machine executor",
-    "macos executor",
-    "windows executor",
-    "circleci executor"
+    "macOS executor",
+    "Windows executor",
+    "CircleCI executor"
    ],
    "local": true,
    "short": "The kind of machine a CircleCI job runs on: a Docker container, a Linux VM, a Mac or a Windows VM.",
@@ -111,8 +111,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "full": "",
    "topic": "devsecops",
    "match": [
-    "circleci context",
-    "circleci contexts",
+    "CircleCI context",
+    "CircleCI contexts",
     "restricted context",
     "restricted contexts"
    ],
@@ -218,11 +218,11 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "full": "",
    "topic": "pipetools",
    "match": [
-    "bamboo plan",
-    "bamboo plans",
-    "bamboo specs",
-    "bamboo agent",
-    "bamboo agents"
+    "Bamboo plan",
+    "Bamboo plans",
+    "Bamboo Specs",
+    "Bamboo agent",
+    "Bamboo agents"
    ],
    "local": false,
    "short": "Bamboo's build definition: stages that run in order, jobs in a stage that run in parallel, and tasks in a job that run in order on one agent.",
@@ -285,8 +285,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "full": "",
    "topic": "sql",
    "match": [
-    "xact_abort",
-    "set xact_abort"
+    "XACT_ABORT",
+    "SET XACT_ABORT"
    ],
    "local": false,
    "short": "A SQL Server setting: when ON, a run-time error ends the batch and rolls back the whole transaction.",
@@ -319,10 +319,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "full": "",
    "topic": "sql",
    "match": [
-    "output clause",
-    "",
-    "output deleted",
-    "output inserted"
+    "OUTPUT clause",
+    "OUTPUT deleted",
+    "OUTPUT inserted"
    ],
    "local": false,
    "short": "Part of an INSERT, UPDATE, DELETE or MERGE that returns the changed rows as they were before (`deleted`) and after (`inserted`).",
@@ -359,7 +358,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    ],
    "local": false,
    "short": "SQL Server swapping many row or page locks for one table lock, to save memory.",
-   "more": "It starts when one statement takes more than about 5,000 locks on a table, or when lock memory runs high. The table lock then blocks other sessions. Microsoft's fix is smaller transactions, such as batches of 1,000 rows; turning escalation off with a trace flag is a workaround.",
+   "more": "It starts when one statement takes more than about 5,000 locks on a table, or when lock memory runs high. The table lock then blocks other sessions. Microsoft's fix is smaller transactions, such as batches of 1,000 rows; Microsoft doesn't recommend turning escalation off.",
    "ex": "A single DELETE of 2 million rows escalates to a table lock, and the application waits.",
    "vs": "A deadlock is two sessions each waiting for the other; escalation is one session taking a bigger lock.",
    "test": "How do you avoid it in a big fix? (Batches with TOP in a loop, one transaction each.)",
@@ -629,8 +628,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "full": "",
    "topic": "web",
    "match": [
-    "angular signal",
-    "angular signals",
+    "Angular signal",
+    "Angular signals",
     "computed signal",
     "writable signal"
    ],
@@ -731,10 +730,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "full": "ECMAScript module",
    "topic": "web",
    "match": [
-    "es module",
-    "es modules",
-    "esm",
-    "commonjs"
+    "ES module",
+    "ES modules",
+    "ESM",
+    "CommonJS"
    ],
    "local": true,
    "short": "JavaScript's standard module format, which uses `import` and `export`.",
@@ -1112,9 +1111,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "full": "",
    "topic": "itsupport",
    "match": [
-    "hr-driven provisioning",
+    "HR-driven provisioning",
     "inbound provisioning",
-    "hr provisioning"
+    "HR provisioning"
    ],
    "local": false,
    "short": "Accounts created, changed and disabled from the HR system's records instead of by hand.",
@@ -1451,10 +1450,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "full": "CompositeResourceDefinition",
    "topic": "iac",
    "match": [
-    "xrd",
-    "xrds",
-    "compositeresourcedefinition",
-    "compositeresourcedefinitions"
+    "XRD",
+    "XRDs",
+    "CompositeResourceDefinition",
+    "CompositeResourceDefinitions"
    ],
    "local": false,
    "short": "The Crossplane object that defines a new API, such as `AcmeBucket`, for a platform's users.",
@@ -1489,8 +1488,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "full": "",
    "topic": "iac",
    "match": [
-    "crossplane composition",
-    "crossplane compositions",
+    "Crossplane composition",
+    "Crossplane compositions",
     "composition function",
     "composition functions"
    ],
@@ -1526,10 +1525,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "full": "CustomResourceDefinition",
    "topic": "k8s",
    "match": [
-    "crd",
-    "crds",
-    "customresourcedefinition",
-    "customresourcedefinitions",
+    "CRD",
+    "CRDs",
+    "CustomResourceDefinition",
+    "CustomResourceDefinitions",
     "custom resource definition",
     "custom resource definitions",
     "custom resource",
@@ -1862,7 +1861,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "full": "Honeycomb BubbleUp",
    "topic": "obs",
    "match": [
-    "bubbleup"
+    "BubbleUp"
    ],
    "local": false,
    "short": "A Honeycomb tool that compares the events you select on a chart with all the others and shows which field values differ.",
@@ -1929,8 +1928,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "full": "Dynatrace Query Language",
    "topic": "obs",
    "match": [
-    "dql",
-    "dynatrace query language"
+    "DQL",
+    "Dynatrace Query Language"
    ],
    "local": false,
    "short": "Dynatrace's query language for the logs, spans and other data kept in its Grail store.",
@@ -2001,9 +2000,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "full": "Data Center GPU Manager",
    "topic": "diag",
    "match": [
-    "dcgm",
+    "DCGM",
     "dcgmi",
-    "data center gpu manager"
+    "Data Center GPU Manager"
    ],
    "local": false,
    "short": "NVIDIA's tools for watching and testing the GPUs in a cluster, used through the `dcgmi` command.",
@@ -2268,7 +2267,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "full": "JSON remote procedure call, version 2.0",
    "topic": "llm",
    "match": [
-    "json-rpc",
+    "JSON-RPC",
     "jsonrpc"
    ],
    "local": false,
@@ -2343,8 +2342,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "full": "",
    "topic": "llm",
    "match": [
-    "streamable http",
-    "http+sse"
+    "Streamable HTTP",
+    "HTTP+SSE"
    ],
    "local": false,
    "short": "The MCP transport for remote servers: one HTTP endpoint that takes each message as a POST.",
@@ -2415,7 +2414,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "full": "",
    "topic": "llm",
    "match": [
-    "inputschema",
+    "inputSchema",
     "tool input schema"
    ],
    "local": false,
@@ -2837,8 +2836,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "full": "",
    "topic": "web",
    "match": [
-    "charles proxy",
-    "charles session"
+    "Charles Proxy",
+    "Charles session"
    ],
    "local": false,
    "short": "A desktop debugging proxy that shows, pauses and changes the HTTP and HTTPS traffic of browsers, phones and apps.",
@@ -2950,7 +2949,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "full": "Window.postMessage()",
    "topic": "webbase",
    "match": [
-    "postmessage"
+    "postMessage"
    ],
    "local": false,
    "short": "The browser function that lets windows and frames from different origins send each other messages safely.",
@@ -3091,11 +3090,11 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "full": "Exploit Prediction Scoring System",
    "topic": "websec",
    "match": [
-    "epss",
-    "exploit prediction scoring system",
-    "epss score",
-    "epss scores",
-    "epss percentile"
+    "EPSS",
+    "Exploit Prediction Scoring System",
+    "EPSS score",
+    "EPSS scores",
+    "EPSS percentile"
    ],
    "local": false,
    "short": "A daily probability from 0 to 1 that a CVE will see exploitation activity in the next 30 days, published by FIRST for every published CVE.",
@@ -3180,14 +3179,14 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "full": "Vulnerability Exploitability eXchange",
    "topic": "websec",
    "match": [
-    "vex",
-    "vex statement",
-    "vex statements",
-    "vex file",
-    "vex files",
-    "vex document",
-    "openvex",
-    "csaf vex"
+    "VEX",
+    "VEX statement",
+    "VEX statements",
+    "VEX file",
+    "VEX files",
+    "VEX document",
+    "OpenVEX",
+    "CSAF VEX"
    ],
    "local": false,
    "short": "A supplier's machine-readable statement of whether its product is affected by a CVE: not affected, affected, fixed or under investigation.",
@@ -3421,7 +3420,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "full": "",
    "topic": "itsupport",
    "match": [
-    "patch tuesday"
+    "Patch Tuesday"
    ],
    "local": false,
    "short": "The second Tuesday of each month, when Microsoft releases its monthly security update, usually at 10:00 AM Pacific.",
@@ -3603,7 +3602,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    ],
    "local": false,
    "short": "A Windows Server role that downloads Microsoft updates once and lets admins approve them for the computers on their own network.",
-   "more": "As of December 2026 Microsoft lists WSUS as no longer actively developed, with existing features and content still available and support in Windows Server 2025 for its lifecycle; the Windows Server 2028 preview removes the role. Critical out-of-band updates reach WSUS automatically, but noncritical ones only the Microsoft Update Catalog.",
+   "more": "As of December 2026 Microsoft lists WSUS as no longer actively developed, with existing features and content still available and support in Windows Server 2025 for its lifecycle; Windows Server 2028, now in preview, is set to remove the role. Critical out-of-band updates reach WSUS automatically, but noncritical ones only the Microsoft Update Catalog.",
    "ex": "A county approves the monthly update in WSUS for a test group on Tuesday and for all PCs the next week.",
    "vs": "Windows Update client policies and Intune rings control updates that devices download from Microsoft directly; WSUS keeps the approval and the download on your own server.",
    "test": "Asked about WSUS, say what it does, that it still works but is no longer developed, and what you would move to.",
@@ -3778,10 +3777,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "full": "",
    "topic": "aws-core",
    "match": [
-    "savings plan",
-    "savings plans",
-    "compute savings plan",
-    "ec2 instance savings plan"
+    "Savings Plan",
+    "Savings Plans",
+    "Compute Savings Plan",
+    "EC2 Instance Savings Plan"
    ],
    "local": true,
    "short": "An AWS commitment to spend a set amount per hour for 1 or 3 years, in return for lower prices on eligible usage.",
@@ -3814,10 +3813,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "full": "RI",
    "topic": "aws-core",
    "match": [
-    "reserved instance",
-    "reserved instances",
-    "standard reserved instance",
-    "convertible reserved instance"
+    "Reserved Instance",
+    "Reserved Instances",
+    "Standard Reserved Instance",
+    "Convertible Reserved Instance"
    ],
    "local": true,
    "short": "A 1 or 3 year EC2 billing discount for a given instance setup, Standard or Convertible.",
@@ -3892,7 +3891,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    ],
    "local": true,
    "short": "AWS line items that split a shared resource's cost among its users, such as EKS pods, ECS tasks, PCS jobs or S3 prefixes.",
-   "more": "Per hour, each pod gets the larger of the CPU and memory it reserved and used, with CPU and memory weighted 9 to 1, priced from the instance's amortized cost. Unused capacity is computed as unused cost and given to the pods in proportion. You turn it on in Cost Management preferences and include it in the CUR export.",
+   "more": "Per hour, each pod gets the CPU and memory it reserved or, once a usage source is on, the larger of reserved and used, with CPU and memory weighted 9 to 1, priced from the instance's amortized cost. Unused capacity is computed as unused cost and given to the pods in proportion. You turn it on in Cost Management preferences and include it in the CUR export.",
    "ex": "A $30,000 cluster splits into $20,000 for three product namespaces, $3,000 for platform tools and $7,000 of unused capacity.",
    "vs": "Cost Categories split charges divide whole costs by a rule and appear only on the categories page.",
    "test": "Explain why a pod that requests 1 vCPU and uses 0.1 still pays for 1.",
@@ -3921,9 +3920,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "full": "FinOps Open Cost and Usage Specification",
    "topic": "aws-core",
    "match": [
-    "focus data",
-    "focus specification",
-    "finops open cost and usage specification"
+    "FOCUS data",
+    "FOCUS specification",
+    "FinOps Open Cost and Usage Specification"
    ],
    "local": true,
    "short": "A common format for cloud and SaaS billing data, published by the FinOps Foundation.",
@@ -4069,9 +4068,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "full": "AWS Signature Version 4",
    "topic": "aws-core",
    "match": [
-    "sigv4",
-    "signature version 4",
-    "aws4-hmac-sha256"
+    "SigV4",
+    "Signature Version 4",
+    "AWS4-HMAC-SHA256"
    ],
    "local": false,
    "short": "How AWS-style requests are signed: a signature over the request, made from the secret key, the date, the region and the service.",
@@ -4180,8 +4179,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "full": "",
    "topic": "aws-core",
    "match": [
-    "minio",
-    "aistor"
+    "MinIO",
+    "AIStor"
    ],
    "local": false,
    "short": "An S3-compatible object store that a company runs on its own servers, under the GNU AGPL v3 license.",
@@ -4431,7 +4430,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "full": "xCluster replication",
    "topic": "databases",
    "match": [
-    "xcluster"
+    "xCluster"
    ],
    "local": false,
    "short": "YugabyteDB's asynchronous copy of data from one cluster to another, in one direction or both.",
@@ -4584,7 +4583,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    ],
    "local": false,
    "short": "Software and meters that monitor a site's electrical distribution: switchgear, breakers, UPS and power quality.",
-   "more": "It records kW, kWh, voltage, current and breaker states, and it captures electrical events at millisecond resolution, faster than a BMS. Schneider Electric's EcoStruxure Power Monitoring Expert is one product; it adds waveform analysis and energy cost allocation.",
+   "more": "It records kW, kWh, voltage, current and breaker states, and it captures electrical events at millisecond resolution, faster than a BMS. Schneider Electric's EcoStruxure Power Monitoring Expert is one product; it can also feed reports that split energy cost by tenant or department.",
    "ex": "After a breaker trip, the EPMS event log shows which breaker opened first and the voltage sag before it.",
    "vs": "A BMS runs the mechanical plant and trends slower values.",
    "test": "Say which system you would open first after a power event, and why.",
@@ -4617,7 +4616,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "full": "Supervisory control and data acquisition",
    "topic": "datacenter",
    "match": [
-    "scada"
+    "SCADA"
    ],
    "local": false,
    "short": "Software that gathers data from many field devices and applies control from a central place.",
@@ -4766,8 +4765,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "full": "",
    "topic": "datacenter",
    "match": [
-    "bms point",
-    "bms points",
+    "BMS point",
+    "BMS points",
     "point mapping",
     "point map",
     "meter tag",
