@@ -81,6 +81,16 @@ async function run(browser, base, name, size, check) {
   check(say('... and nothing is wider than the screen'), await wide() <= 0, await wide());
   await shot('60');
 
+  // The layout: the first concept stands high on the screen, and the rows are read from left to right.
+  await p.evaluate(() => window.scrollTo(0, 0)); await p.waitForTimeout(50);
+  const first = await p.$eval('#in-net .c', (e) => Math.round(e.getBoundingClientRect().top)), limit = name === 'phone' ? 390 : 345;
+  check(say('the first concept is high on the screen'), first > 0 && first <= limit, first + ' of ' + limit);
+  if (name === 'computer') check(say('60 min reads row by row: the second topic stands beside the first'), await p.$$eval('#in-net .topic', (l) => { const a = l[0].getBoundingClientRect(), b = l[1].getBoundingClientRect(); return a.top === b.top && b.left > a.right; }));
+  if (name === 'phone') {
+    await p.evaluate(() => window.scrollTo(0, 1500)); await p.waitForTimeout(80);
+    check(say('while reading, only the field with the area stays, at the top'), await p.evaluate(() => { const r = document.querySelector('[data-at]').getBoundingClientRect(); return r.top >= 0 && r.top < 12 && document.querySelector('header.top').getBoundingClientRect().bottom <= 0; }));
+  }
+
   // A concept in full, and Back.
   await p.evaluate(() => document.getElementById('c-tcp').scrollIntoView()); await p.waitForTimeout(350);
   const before = await y();
@@ -125,6 +135,12 @@ async function run(browser, base, name, size, check) {
   const list = await y();
   await p.tap('[data-t="dns"]'); await p.waitForSelector('[data-one] article .txt');
   check(say('a topic opens as a page, with its concepts, charts and commands'), await p.textContent('[data-one] h1') === 'DNS' && await p.$$eval('[data-one] article', (l) => l.length > 5) && !!(await p.$('[data-one] .chart svg')) && /How to check it/.test(await p.textContent('[data-one]')) && /t=dns/.test(p.url()) && /^DNS, /.test(await p.title()));
+  if (name === 'computer') {
+    check(say('... with each chart beside its text'), await p.$$eval('[data-one] .pic', (l) => l.length > 0 && l.every((e) => e.children[0].getBoundingClientRect().left >= e.children[1].getBoundingClientRect().right)));
+    await p.tap('.toc li:nth-child(3) button'); await p.waitForTimeout(100);
+    check(say('... and a list of its concepts that leads to them and marks the one that is read'), await p.evaluate(() => { const b = document.querySelector('.toc [aria-current]'), el = document.getElementById('c-' + b.getAttribute('data-jump')) && document.querySelector('.body #c-' + b.getAttribute('data-jump')), t = el.getBoundingClientRect().top; return b === document.querySelectorAll('.toc button')[2] && t > 50 && t < 160 && document.querySelectorAll('.toc [aria-current]').length === 1; }));
+  }
+  check(say('... and no line of text is too long to read'), await p.$$eval('[data-one] .full p, [data-one] .full li', (l) => l.every((e) => e.offsetWidth <= 46 * 16)));
   check(say('... with one link to its questions and one list of sources, and nothing to open'), await p.$$eval('[data-one] .pq', (l) => l.length) === 1 && await p.$$eval('[data-one] .srclist', (l) => l.length) === 1 && !(await p.$('[data-one] details, [data-one] [aria-expanded]')));
   check(say('... and nothing wider than the screen'), await wide() <= 0, await wide());
   await shot('topic');
@@ -221,7 +237,7 @@ async function run(browser, base, name, size, check) {
 
   // Print.
   await area('net'); await filled(); const closed = (await onNow()).length === 1; await p.emulateMedia({ media: 'print' });
-  check(say('print shows every area open, without buttons, filters and tabs'), closed && !(await visible('[data-choose]')) && await p.$$eval('.area .in', (l) => l.every((e) => e.offsetHeight > 0 && e.querySelector('.c, tr'))) && !(await visible('.pick')) && !(await visible('.switch')) && !(await visible('.filters')) && !(await visible('[data-next]')) && !(await print()));
+  check(say('print shows every area open, without buttons, filters and tabs'), closed && !(await visible('[data-choose]')) && await p.$$eval('.area .in', (l) => l.every((e) => e.offsetHeight > 0 && e.querySelector('.c, tr'))) && !(await visible('.pick')) && !(await visible('.switch')) && !(await visible('.filters')) && !(await visible('[data-next]')) && !(await visible('.head button')) && !(await print()));
   await p.emulateMedia({ media: 'screen' }); await area('net'); await p.tap('[data-v="60"]'); await p.waitForSelector('#in-net .k'); await settled();
   await p.emulateMedia({ media: 'print' });
   check(say('... also 60 min, without the links to questions'), await visible('#in-net .c') && !(await visible('.pq')));
