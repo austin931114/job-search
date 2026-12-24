@@ -1,6 +1,6 @@
 # 60. The job search system: sources, filter and strategy (2026-12-23, updated 2026-12-24)
 
-The owner's request: "find ways to improve the job search system, get all possible sources, better matching to my criteria, better apply strategy". Details, links and method are in `research_notes/Job search sources and strategy/`. This adds to `research/21-job-search-improvements-2026-12-22.md` and doesn't repeat it.
+The owner's request: "find ways to improve the job search system, get all possible sources, better matching to my criteria, better apply strategy". Details, links and method are in `research_notes/Job search sources and strategy/`. It adds to `research/21`.
 
 ## 1. What to change first
 
@@ -10,7 +10,7 @@ The owner's request: "find ways to improve the job search system, get all possib
 4. **Let a cheap reader go next.** `tools/pre-read.mjs` packs 90 postings for one small model, which judges them in a minute. 20 of the 23 jobs it marked "apply" in a test were also good in the full evaluation. So the slow, full evaluations go to the right jobs.
 5. **Apply to the newest first, and don't stop over the holidays.** 38 of the 97 applications with a known posting date went to jobs older than 7 days, 23 of them older than 30 days.
 6. **Give 5 hours a week to people.** Referred candidates get a first interview far more often than cold applicants (about 40% against 3%, `research/21`).
-7. **Count the results once a week** with `node tools/results.mjs`. Without that, nobody can say which source or role works.
+7. **Count the results once a week** with `node tools/results.mjs`.
 
 ## 2. Sources, ranked by new good jobs for each hour of upkeep
 
@@ -41,7 +41,7 @@ All are free, need no login and don't bar programs. "Good jobs" were read in ful
 | 90 new postings: bad jobs let through | 28% | 34% |
 | 90 new postings: right when it says `read` first | no such mark | **52%** (likely range 38 to 67%) |
 
-The 90 came from employers that the rules had never seen, and a separate reader judged them. A second set of 90, the best finds of the two newest systems, gave 48% for `read`. About 1 in 5 good jobs is still lost, and the rules cannot tell if the work itself fits. That is why the cheap reader comes next.
+The 90 came from employers that the rules had never seen, and a separate reader judged them. A second set of 90, the best finds of the two newest systems, gave 48% for `read`. About 1 in 5 good jobs is still lost, and the rules cannot tell if the work itself fits.
 
 ## 4. What the owner's own results say
 
@@ -108,7 +108,7 @@ A new posting never waits for a better weekday. The rules in force stay: no dail
 2. **Once, about an hour:** save the alerts listed in `hand-sources.md`, and write the list of 20 people.
 3. **Every week:** send the messages, and tell the assistant who replied.
 
-Nothing here needs a paid account or a key. Dice, ZipRecruiter, USAJOBS and CareerOneStop offer official access with an account or a key. It was not tested, so its benefit is unknown.
+Nothing here needs a paid account or a key. Dice, ZipRecruiter, USAJOBS and CareerOneStop offer official access with an account or a key. That was not tested.
 
 ## 7. Limits
 
