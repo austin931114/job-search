@@ -29,7 +29,7 @@ header.top { position: sticky; }
 .mode button[aria-pressed="true"] { color: var(--accent); font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.5em; }
 .q h1.long { font-size: clamp(1.15rem, 1rem + 0.8vw, 1.4rem); line-height: 1.35; text-wrap: pretty; }
 .ways { margin: 0.75rem 0 -0.5rem; }
-.ways summary { display: inline-flex; align-items: center; min-height: 44px; padding: 0; text-indent: 0; font-weight: 500; font-size: 0.94rem; color: var(--muted); }
+.ways h2 { margin: 0; font-size: 0.94rem; font-weight: 500; color: var(--muted); }
 .ways ul { margin: 0 0 0.75rem; padding-left: 1.2rem; }
 .ways li { margin: 0.35rem 0; }
 
@@ -61,16 +61,41 @@ header.top { position: sticky; }
 .answer.text code { white-space: normal; overflow-wrap: anywhere; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .answer.text td code, .answer.text pre code { white-space: pre-wrap; }
 .answer.text code.nowrap { white-space: nowrap; }
-.answer details:not(.fold) > summary { min-height: 44px; }
-.answer details.fold details.fold > summary { font-weight: 500; }
-.answer details.fold > .in > :last-child { margin-bottom: 0; }
-.asks details { margin: 0; }
-.asks details + details { border-top: 1px solid var(--hair); }
-.asks details > summary { display: flex; align-items: center; gap: 0.6rem; min-height: 44px; margin: 0; padding: 0.6rem 0; text-indent: 0; font-weight: 500; line-height: 1.4; }
-.asks summary::before { flex: none; margin: 0 0.5rem 0 0; width: 0.5em; height: 0.5em; transform: rotate(-45deg); }
-.asks details[open] > summary::before { transform: rotate(45deg); }
-.asks .a { margin: 0 0 0.9rem 1.65rem; }
-.asks .plain { margin: 0; padding: 0.6rem 0; }
+/* What is not the answer itself: one panel with tabs. Nothing in it opens inside something else. */
+.extra { margin-top: 1.5rem; }
+.extra > .pick.four { display: flex; margin: 0 0 1rem; }
+.extra > .pick.four button { flex: 1 1 auto; min-height: 44px; padding: 0.3rem 0.5rem; }
+.extra h2 { margin: 1.5rem 0 0.4rem; font-size: 1.12rem; }
+.extra [data-fill] > h2:first-child, .extra .pick + h2 { margin-top: 0; }
+.extra h2:focus { outline: none; }
+.extra .deep { scroll-margin-top: 5rem; }
+.extra .on { margin: 1.25rem 0 0; }
+.extra .on .btn { min-height: 44px; text-align: left; }
+.extra .chart { margin: 0; }
+.jumps { gap: 0.4rem; }
+.jumps button { min-height: 44px; padding: 0.3rem 0.8rem; border-radius: 14px; font-size: 0.88rem; line-height: 1.25; text-align: left; }
+.sub { margin: 1rem 0 0; }
+.sub > h3, .qa > h3 { margin: 0 0 0.3rem; font-size: 1rem; font-weight: 600; line-height: 1.4; }
+.qa { padding: 0.8rem 0; }
+.qa:first-child { padding-top: 0; }
+.qa + .qa { border-top: 1px solid var(--hair); }
+.qa .a > :last-child { margin-bottom: 0; }
+@media (max-width: 40rem) {
+  .extra > .pick.four { flex-wrap: nowrap; }
+  .extra > .pick.four button { padding: 0.3rem 0.2rem; font-size: 0.84rem; white-space: nowrap; }
+  .extra > .pick.four small { display: none; }
+  .jumps { flex-wrap: nowrap; margin: 0 -1.15rem 1rem; padding: 0 1.15rem; overflow-x: auto; scrollbar-width: none; }
+  .jumps::-webkit-scrollbar { display: none; }
+  .jumps button { flex: none; }
+}
+/* On a computer the panel stands beside the answer and scrolls by itself. The question keeps its place when the answer opens. */
+@media (min-width: 66rem) {
+  #learn:has(> .q) { max-width: 84rem; padding-left: 2rem; padding-right: 2rem; }
+  #learn .answer:has(> .extra) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 2.5rem; align-items: start; }
+  #learn .extra { position: sticky; top: 5rem; box-sizing: border-box; max-height: calc(100dvh - 11.5rem); margin: 0; padding-left: 2.5rem; border-left: 1px solid var(--hair); overflow: auto; overscroll-behavior: contain; }
+  #learn .extra > .pick.four { position: sticky; top: 0; z-index: 1; background: linear-gradient(var(--hover), var(--hover)), var(--card); }
+  #learn .extra .deep { scroll-margin-top: 4rem; }
+}
 .fits > .from, .fits > :first-child > .from { display: block; margin: 0 0 0.25rem; font: 600 0.82rem/1.4 system-ui, -apple-system, sans-serif; color: var(--accent); }
 .dock p { margin: 0.75rem 0; font-weight: 600; }
 .answer .links { margin: 0; padding: 0; list-style: none; }
@@ -83,8 +108,6 @@ header.top { position: sticky; }
 .answer .chart { margin: 0 0 1.25rem; }
 :where(.chart figcaption) { font-weight: 600; margin-bottom: 0.5rem; }
 .answer .chart svg { display: block; width: auto; max-width: 100%; height: auto; max-height: 60vh; margin: 0 auto; cursor: zoom-in; }
-.answer details[data-fill="chart"] { border-bottom: 1px solid var(--hair); margin: 0 0 1.25rem; }
-.answer details[data-fill="chart"] .chart { margin: 0; }
 dialog.picture { width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--card); color: var(--text); overflow: auto; overscroll-behavior: contain; }
 dialog.picture .in { box-sizing: border-box; display: grid; place-content: safe center; min-width: 100%; min-height: 100%; width: max-content; padding: 4.5rem 1rem 1rem; }
 dialog.picture svg { display: block; height: auto; max-width: none; max-height: none; }
@@ -94,7 +117,6 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
 
 /* The lists of the first and the last screen */
 .rest .rows2 { margin: 0; box-shadow: none; border: 1px solid var(--hair); }
-.rest details.fold details.fold > summary { font-weight: 500; }
 .last h2.not, .rest h2 { font-size: 1.05rem; margin: 0 0 0.5rem; }
 .rest { border-bottom: 1px solid var(--hair); margin: 1.75rem 0 0.5rem; }
 .rest dl { margin: 0; }
@@ -126,7 +148,6 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
   #learn .nextup .btn.big, .q .btn.big, #learn > .btn.big { width: 100%; justify-content: center; }
   .stepline { margin-bottom: 0.75rem; }
   .answer .chart { margin-left: -1.15rem; margin-right: -1.15rem; }
-  .answer details[data-fill="chart"] .chart { margin: 0 -1.15rem; }
   .answer .chart figcaption { padding: 0 1.15rem; }
   .answer .chart::after { content: "Tap the picture to see it larger."; display: block; margin-top: 0.4rem; padding: 0 1.15rem; font-size: 0.88rem; color: var(--muted); }
 }
@@ -249,8 +270,14 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
   // ------------------------------------------------------------ small parts
   function link(href, html, cls) { return '<a' + (cls ? ' class="' + cls + '"' : '') + ' href="' + esc(href) + '">' + html + '</a>'; }
   function fold(name, count, html, key) { return '<details class="fold"' + (key ? ' data-part="' + key + '"' : '') + '><summary>' + name + (count ? ' <span>' + count + '</span>' : '') + '</summary><div class="in">' + html + '</div></details>'; }
-  // A closed part whose text is drawn when it is opened.
-  function later(name, count, key) { return '<details class="fold" data-fill="' + key + '"><summary>' + name + (count ? ' <span>' + count + '</span>' : '') + '</summary><div class="in"></div></details>'; }
+  // What a text holds in closed parts stands open under a heading: nothing in an answer opens inside something else (owner, 2026-12-24).
+  function flatten(html) { return html.replace(/<details\b[^>]*>/g, '<section class="sub">').replace(/<summary\b[^>]*>/g, '<h3>').replace(/<\/summary>/g, '</h3>').replace(/<\/details>/g, '</section>'); }
+  // The panel with everything that is not the answer itself: one tab for each [key, name, count], and the text of one of them, which is
+  // drawn when its tab is chosen (choose, below).
+  function panel(tabs) {
+    return !tabs.length ? '' : '<aside class="extra" aria-label="More about this question"><div class="pick four" role="group" aria-label="What to show">' + tabs.map(function (t) { return '<button type="button" data-tab="' + t[0] + '" aria-pressed="false">' + t[1] + (t[2] ? ' <small>(' + t[2] + ')</small>' : '') + '</button>'; }).join('') + '</div>' +
+      tabs.map(function (t) { return '<div data-fill="' + t[0] + '" hidden></div>'; }).join('') + '</aside>';
+  }
   // The way back: from a question to the first screen of its topic, or to the plan it belongs to. bare: without the segments.
   // Whether a question was rated since this practice began. undefined: this page is not part of a practice.
   function had(ref) { var f = window.Practice.flowNow(), x = f && A.last(ref); return f ? !!x && x.at >= f.f.t : undefined; }
@@ -464,9 +491,10 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
     // Small texts without a name belong to the part before them.
     out = out.reduce(function (a, p) { if (!p.name && a.length && lines(p.html) < 12) a[a.length - 1].html += p.html; else a.push(p); return a; }, []);
     if (brief) out.push({ name: 'In one minute', html: brief, shut: true });
-    if (check.length) out.push({ name: 'Check yourself', html: asks(check), shut: true });
+    if (check.length) out.push({ name: 'More questions and answers', html: asks(check), shut: true });
     if (also) out.push({ name: 'Related questions', html: also, shut: true });
     if (who) out.push({ name: 'Who asks this', html: calm(who), shut: true });
+    out.forEach(function (p) { p.html = flatten(p.html); });
     return { parts: out, traps: traps, stories: stories, next: next, points: points };
   }
   // About how many lines the picture of a question takes in the deep dive. It is drawn in its own size, at most 490 px high.
@@ -526,12 +554,11 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
       return !end && !remark;
     }).join('\n').replace(/ {2,}(#|--|\/\/) .*$/gm, '').replace(/\n{3,}/g, '\n\n').trim();
   }
-  // It stands under the question. Once the answer is open it waits in a closed part, and the answer comes first.
-  function exhibit(q, shown) {
+  // It stands under the question. Once the answer is open it has a tab, and the answer comes first. name: only the name of that tab.
+  function exhibit(q, name_) {
     var code = look(q), name = code && ({ 'query plan': 'The query plan', iostat: 'The output', 'regression output': 'The output', error: 'The error' }[ABOUT.exec(q.ask)[1].toLowerCase()] || 'The code');
     if (!code) return '';
-    code = '<pre data-nogloss><code>' + hang(code) + '</code></pre>';
-    return shown ? '<details class="ways"><summary>' + name + '</summary>' + code + '</details>' : code;
+    return name_ ? name : '<pre data-nogloss><code>' + hang(code) + '</code></pre>';
   }
   // A command in the text: a line doesn't end inside a short part of it, or "free -h" would become "free -" and "h".
   function whole(code, most) {
@@ -547,7 +574,7 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
   // ------------------------------------------------------------ one question
   function trapHtml(name, list) { return list.length ? '<div class="trap"><b class="name">' + esc(name) + '</b>' + list.map(function (x) { return '<p>' + x + '</p>'; }).join('') + '</div>' : ''; }
   function asks(list) {
-    return '<div class="asks">' + list.map(function (x) { return x.a ? '<details><summary><span>' + x.q + '</span></summary><div class="a">' + x.a + '</div></details>' : '<p class="plain">' + x.q + '</p>'; }).join('') + '</div>';
+    return '<div class="asks">' + list.map(function (x) { return '<section class="qa"><h3>' + x.q + '</h3>' + (x.a ? '<div class="a">' + flatten(x.a) + '</div>' : '') + '</section>'; }).join('') + '</div>';
   }
   function reported(q) {
     return (q.n ? '<p>' + plural(q.n, 'report') + ' from 2024 to 2026.' + (q.src.length ? ' For example:' : '') + '</p>' : '') + '<ul class="links">' + q.src.map(function (s) { return '<li><a href="' + esc(s[1]) + '" target="_blank" rel="noopener">' + esc(s[0]) + '</a></li>'; }).join('') + '</ul>';
@@ -563,24 +590,28 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
   }
   // A short answer that is not the learner's own: a made-up sample, or a frame with blanks. mock.html says the same.
   var KIND = { sample: 'Only a sample. Use your own words and examples.', frame: 'Only a frame. Fill it with your own facts.' };
-  // answer(q, depth, test): the answer, and what its closed parts hold when they are opened. test: it's for a written test.
+  // answer(q, depth, test): the answer, and what the tabs beside it hold (fill). test: it's for a written test.
   function answer(q, depth, test) {
-    var deep = depth === 'deep', d = deepParts(q), t = q.trap.concat(d.traps), chart = q.chart || '', l = layout(d.parts, deep ? 57 - tall(chart) : 24), name = q.trapName || 'Common mistake', fill = { chart: chart }, pts = q.points.concat(d.points), some = deep ? pts.length : few(q, t[0], 1 + !!chart + !!q.next.length + !!q.src.length + !!(q.sources || q.media));
+    var deep = depth === 'deep', d = deepParts(q), t = q.trap.concat(d.traps), chart = q.chart || '', l = layout(d.parts, deep ? 57 - tall(chart) : 24), name = q.trapName || 'Common mistake', fill = { chart: chart }, pts = q.points.concat(d.points), some = deep ? pts.length : few(q, t[0], 2), code = deep ? '' : exhibit(q);
     // A deep dive shows the full answer only, when it has the words of the short one and not much more.
     var full = deep && l.open && d.parts[0].name === 'The full answer' && plainWords(d.parts[0].html).split(' ').length < 1.9 * plainWords(q.short).split(' ').length && repeats(q.short, [d.parts[0].html], 0.8) && d.parts.shift().html;
     if (full) l = layout(d.parts, 57 - tall(chart));
     var story = d.stories || (split(window.PLANS && window.PLANS.storyGroups).indexOf((M.groupOf(q.topic) || {}).id) >= 0 && /class="(own|blank)"/.test(q.deep));
     fill.next = asks(d.next);
     function list(name, l) { return l.length ? '<h2>' + name + '</h2><ul class="pts">' + l.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' : ''; }
-    fill.detail = list('More key points', pts.slice(some)) + trapHtml(name, t.slice(deep ? 2 : 1)) + (!deep && l.open ? '<div class="deep">' + l.open + '</div>' : '') + l.rest.map(function (p) { return fold(p.name || 'Read on', '', p.html); }).join('');
-    fill.asked = reported(q);
-    fill.sources = (q.media || '') + (q.sources ? (q.media ? '<h3>Sources</h3>' : '') + q.sources : '');
-    var html = (KIND[q.shortKind] ? '<p class="kind">' + KIND[q.shortKind] + '</p>' : '') + (full ? full.replace(/<p>/g, '<p class="lead">') : '<p class="lead">' + q.short + '</p>') + (deep ? chart : '') + (deep && l.open ? '<div class="deep">' + l.open + '</div>' : '') + list('Key points', pts.slice(0, some)) +
-      (!deep && chart ? later('See it as a picture', '', 'chart') : '') + trapHtml(name, t.slice(0, deep ? 2 : 1)) +
-      (q.next.length ? later('They may ask next', plural(q.next.length, 'question'), 'next') : '') + (fill.detail ? later('More detail', '', 'detail') : '') +
-      (q.src.length ? later('Where this was asked', q.n ? plural(q.n, 'report') : '', 'asked') : '') + (fill.sources ? later(q.media ? (q.sources ? 'Sources and videos' : 'Videos and reading') : 'Sources', '', 'sources') : '') +
+    // More detail: one part at a time, chosen by its name, and at the end of each a button to the one after it. All in a row would be 30
+    // screens of a phone. The first part also has the key points and mistakes that are not beside the answer.
+    var parts = (!deep && l.open ? d.parts : l.rest).map(function (p) { return { name: p.name || (deep ? 'Read on' : 'The explanation'), html: p.html }; }), more = list('More key points', pts.slice(some)) + trapHtml(name, t.slice(deep ? 2 : 1));
+    if (more && parts.length) parts[0].more = more; else if (more) parts = [{ name: '', html: more }];
+    fill.detail = (parts.length > 1 ? '<div class="pick jumps" role="group" aria-label="Part">' + parts.map(function (p, i) { return '<button type="button" data-to="' + i + '" aria-pressed="' + !i + '">' + p.name + '</button>'; }).join('') + '</div>' : '') + parts.map(function (p, i) {
+      return '<section class="deep" data-at="' + i + '"' + (i ? ' hidden' : '') + '>' + (p.name ? '<h2 tabindex="-1">' + p.name + '</h2>' : '') + p.html + (p.more || '') + (parts[i + 1] ? '<p class="on"><button type="button" class="btn" data-to="' + (i + 1) + '">Next: ' + parts[i + 1].name + '</button></p>' : '') + '</section>';
+    }).join('');
+    fill.look = code;
+    fill.sources = (q.src.length ? '<h2>Where this was asked</h2>' + reported(q) : '') + (q.media || '') + (q.sources ? '<h2>Sources</h2>' + q.sources : '');
+    var html = '<div class="main">' + (KIND[q.shortKind] ? '<p class="kind">' + KIND[q.shortKind] + '</p>' : '') + (full ? full.replace(/<p>/g, '<p class="lead">') : '<p class="lead">' + q.short + '</p>') + (deep ? chart : '') + (deep && l.open ? '<div class="deep">' + l.open + '</div>' : '') + list('Key points', pts.slice(0, some)) + trapHtml(name, t.slice(0, deep ? 2 : 1)) +
       (story ? '<p class="links">' + link(P.href('behavioral.html'), 'My stories') + '</p>' : '') +
-      (deep ? '<div class="again-say"><h2>' + (test ? 'Now answer it from memory' : 'Now say it') + '</h2><p>' + esc(q.ask) + '</p></div>' : '');
+      (deep ? '<div class="again-say"><h2>' + (test ? 'Now answer it from memory' : 'Now say it') + '</h2><p>' + esc(q.ask) + '</p></div>' : '') + '</div>' +
+      panel([!deep && chart && ['chart', 'Picture'], code && ['look', exhibit(q, true)], q.next.length && ['next', 'They ask next', q.next.length], fill.detail && ['detail', 'More detail'], fill.sources && ['sources', 'Sources']].filter(Boolean));
     return { html: html, fill: fill };
   }
   // question(r, q, shown, again, from): the screen of the question at r.at: first the question alone, then the answer, which the page
@@ -590,9 +621,9 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
     var n = r.refs.length, ask = q.ask;
     return topline(r, from ? 'Read again' : again ? 'Question ' + (r.at + 1) + ' again' : (r.extra ? 'More questions: ' : 'Question ') + (r.at + 1) + ' of ' + n, !!from) + '<article class="q"><div class="qtop"><p class="freq f' + q.freq + '">' + esc(q.freqText) + '</p>' +
       '<div class="mode" role="group" aria-label="How to read">' + [['quick', 'Quick review'], ['deep', 'Deep dive']].map(function (m) { return '<button type="button" data-depth="' + m[0] + '" aria-pressed="' + (r.depth === m[0]) + '">' + m[1] + '</button>'; }).join('') + '</div></div>' +
-      '<h1 tabindex="-1"' + (ask.length > 130 ? ' class="long"' : '') + '>' + esc(ask) + '</h1>' + (shown && r.depth === 'deep' ? '' : '<div class="look iv"></div>') +
+      '<h1 tabindex="-1"' + (ask.length > 130 ? ' class="long"' : '') + '>' + esc(ask) + '</h1>' + (shown ? '' : '<div class="look iv"></div>') +
       (shown ? K.tools(q.ref) + '<div class="answer iv' + (q.ref.indexOf('#') < 0 ? ' text' : '') + '" tabindex="-1" aria-label="Answer"><p class="muted" role="status">Loading.</p></div>'
-        : '<p class="hint">' + (again ? 'You said Not yet. Try it once more, from memory.' : written(r) ? 'Think of your answer first.' : 'Say your answer out loud first.') + '</p>' + (q.also.length ? '<details class="ways"><summary>Other ways they ask it</summary>' + ways(q) + '</details>' : '')) +
+        : '<p class="hint">' + (again ? 'You said Not yet. Try it once more, from memory.' : written(r) ? 'Think of your answer first.' : 'Say your answer out loud first.') + '</p>' + (q.also.length ? '<div class="ways"><h2>Other ways they ask it</h2>' + ways(q) + '</div>' : '')) +
       '</article>' + (from ? '<div class="dock"><button type="button" class="btn primary" data-act="leave">' + from + '</button></div>' : shown ? '<div class="dock"><button type="button" class="btn" data-rate="again">Not yet</button><button type="button" class="btn primary" data-rate="got">Got it</button></div>' : '<div class="dock"><button type="button" class="btn primary" data-act="open">Show the answer</button></div>');
   }
 
@@ -641,13 +672,11 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
     var p = A.plan(o), ids = p ? uniq(flat(p.sets.filter(function (s) { return !s.later; }).map(function (s) { return s.refs; })).map(A.topicOf)) : [], at = ids.indexOf(id);
     return at < 0 ? null : ids.slice(at + 1).concat(ids.slice(0, at)).map(A.topic).filter(function (t) { return t && t.core.some(function (ref) { return A.state(ref) !== 'got'; }); })[0] || null;
   }
-  // The closed parts of the last screen of a topic, in a fixed order, each only when it has something. The screen has at most 10
-  // links and buttons: when questions rated Not yet take the room, the parts wait together in one.
+  // The closed parts of the last screen of a topic, in a fixed order, each only when it has something. None is inside another.
   function rest(r, o, m) {
     var t = r.topic, extra = { kind: 'topic', topic: t, refs: t.extra, extra: true, by: r.by }, better = second(t.extra), quiz = quizNext(r) && r.refs.every(function (ref) { return A.state(ref) !== 'new'; }) ? 0 : Math.min(t.quiz, P.many('quiz', 10)), tasks = t.cases || [], h = [];
-    var room = 8 - r.refs.filter(function (ref) { return A.state(ref) === 'again'; }).length - (o && nextTopic(o, t.id) ? 1 : 0) - (quiz ? 1 : 0);
     function def(l, f) { return '<dl>' + l.map(function (x, i) { return '<div data-i="' + i + '">' + f(x) + '</div>'; }).join('') + '</dl>'; }
-    function closed(l, f) { return '<div class="asks">' + l.map(function (x, i) { return '<details data-i="' + i + '"><summary><span>' + x.q + '</span></summary><div class="a">' + f(x) + '</div></details>'; }).join('') + '</div>'; }
+    function closed(l, f) { return '<div class="asks">' + l.map(function (x, i) { return '<section class="qa" data-i="' + i + '"><h3>' + x.q + '</h3><div class="a">' + f(x) + '</div></section>'; }).join('') + '</div>'; }
     function p(s) { return s ? '<p>' + s + '</p>' : ''; }
     // The sources of the items stand at the end of the last ones.
     function add(key, name, l, html) { if (l.length) h.push([key, name, l.length, html]); }
@@ -661,10 +690,10 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
     add('cmds', 'Commands', m.cmds, def(m.cmds, function (x) { return '<dt>' + x.c + '</dt><dd>' + x.m + '</dd>'; }));
     add('say', sayTitle(m.say), m.say, closed(m.say, function (x) { return p(x.c) + p(x.m); }));
     add('ideas', 'Good to know', m.ideas, def(m.ideas, function (x) { return '<dt>' + x.t + '</dt><dd>' + x.d + '</dd>'; }));
-    if (m.sources) h.filter(function (x) { return m[x[0]]; }).slice(-1).forEach(function (x) { x[3] += fold('Sources', '', m.sources); });
-    var way = howLink(r, 'line'), many = h.length + (way ? 1 : 0) > room, html = way + h.map(function (x) { return fold(x[1], x[2], x[3], x[0]); }).join('');
+    if (m.sources) h.filter(function (x) { return m[x[0]]; }).slice(-1).forEach(function (x) { x[3] += '<h3>Sources</h3>' + m.sources; });
+    var way = howLink(r, 'line'), html = way + h.map(function (x) { return fold(x[1], x[2], x[3], x[0]); }).join('');
     quiz = quiz ? link(M.quizHref([t.id], quiz), 'Quick quiz on this topic <span>' + plural(quiz, 'question') + '</span>', 'line') : '';
-    return many ? fold('More on this topic', [t.extra.length + m.short.length ? 'questions' : '', tasks.length + t.tasks ? 'tasks' : ''].filter(Boolean).join(', '), html, 'all') + quiz : html + quiz ? '<h2>More on this topic</h2>' + html + quiz : '';
+    return html + quiz ? '<h2>More on this topic</h2>' + html + quiz : '';
   }
   // The title of the rows to say: it names what they ask for. A row without a command wants a sentence.
   function sayTitle(l) {
@@ -719,7 +748,7 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
 (function () {
   'use strict';
   var P = window.Prep, M = window.StudyMap, SP = window.StudyPlan, A = window.Ask, L = window.LearnPage, K = window.Marks, box = document.getElementById('learn');
-  var X, R, Q = null, FILL = {}, shown = false, turn = 0, wait = 0, seen = {}, glossed = 0, lastPlan = null, place = null;
+  var X, R, Q = null, FILL = {}, shown = false, turn = 0, wait = 0, seen = {}, glossed = 0, lastPlan = null, place = null, tab = '';
 
   function state() { return history.state || {}; }
   function each(list, fn) { Array.prototype.forEach.call(list, fn); }
@@ -765,7 +794,7 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
   // The code that a question is about, once its file is there.
   function exhibit() {
     var at = box.querySelector('.look');
-    if (at && Q && Q.loaded) at.innerHTML = L.exhibit(Q, shown);
+    if (at && Q && Q.loaded) at.innerHTML = L.exhibit(Q);
   }
   // The answer, once its files are there.
   function answer(mine) {
@@ -781,18 +810,29 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
     K.lead(a);
     dress(a);
     K.paint(a, Q.ref);
+    choose(a, place && place[0] === location.href ? place[2] : tab);
     if (state().find) mark(a);
-    if (place && place[0] === location.href) { reopen(a, place[2]); window.scrollTo(0, place[1]); }
+    if (place && place[0] === location.href) { window.scrollTo(0, place[1]); }
     place = null;
   }
-  // Another page, such as the list of words, leads back to an open answer: its parts are open again, at the same place.
-  // place: the address, how far down, and the open parts, each with the open parts in it.
-  function inner(e) { return Array.prototype.filter.call(e.querySelectorAll('details'), function (d) { var up = d.parentNode.closest('details'); return !up || up === e; }); }
-  function opened(e) { return inner(e).map(function (d, i) { return d.open ? [i, opened(d)] : 0; }).filter(Boolean); }
-  function reopen(e, list) { var all = inner(e); each(list, function (x) { var d = all[x[0]]; if (d) { d.open = true; fill(d); reopen(d, x[1]); } }); }
+  // Shows one tab of the panel: the one with this key, else the first. The next question opens with the same one.
+  function choose(a, key) {
+    var all = a.querySelectorAll('[data-fill]'), at = a.querySelector('[data-fill="' + key + '"]') || all[0];
+    if (!at) return;
+    each(all, function (d) { d.hidden = d !== at; });
+    each(a.querySelectorAll('[data-tab]'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-tab') === at.getAttribute('data-fill'))); });
+    fill(at);
+  }
+  // Shows one part of More detail.
+  function detailAt(d, i) {
+    each(d.querySelectorAll('[data-at]'), function (x) { x.hidden = x.getAttribute('data-at') !== i; });
+    each(d.querySelectorAll('.jumps button'), function (b) { var on = b.getAttribute('data-to') === i; b.setAttribute('aria-pressed', String(on)); if (on && b.parentNode.scrollTo) b.parentNode.scrollTo({ left: b.offsetLeft - b.parentNode.offsetLeft - 40 }); });
+  }
+  // Another page, such as the list of words, leads back to an open answer, with the same tab, at the same place.
+  // place: the address, how far down, and the tab.
   function keepPlace() {
     var a = shown && box.querySelector('.answer');
-    try { sessionStorage.setItem('place', JSON.stringify(a ? [location.href, window.pageYOffset, opened(a)] : null)); } catch (e) { /* storage may be blocked */ }
+    try { sessionStorage.setItem('place', JSON.stringify(a ? [location.href, window.pageYOffset, tab] : null)); } catch (e) { /* storage may be blocked */ }
   }
   // The line "Question 2 of 5", its arrows and its menu (steps.js).
   function menu() { if (!from()) window.Steps.use({ at: R.at, go: function (i) { go(i); }, items: R.refs.map(function (ref) { return { text: window.Prep.esc(A.q(ref, R.by).ask), topic: A.q(ref, R.by).topicName, state: L.stateOf(ref), had: L.had(ref) }; }) }); }
@@ -854,7 +894,7 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
   }
   // Remembers which parts are open. The one that the address opens needs no note.
   function keep() {
-    var l = Array.prototype.map.call(box.querySelectorAll('.rest [data-part][open]'), function (d) { return d.getAttribute('data-part'); }).filter(function (k) { return k !== 'all'; });
+    var l = Array.prototype.map.call(box.querySelectorAll('.rest [data-part][open]'), function (d) { return d.getAttribute('data-part'); });
     if (state().parts || l.join() !== X.more) history.replaceState(Object.assign({}, state(), { parts: l }), '');
   }
   // Opens a part. i: one item in it, which is marked; -1 for none.
@@ -899,7 +939,7 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
   }
   // Marks the line that tells it, and brings it into view. Not a line of links, and not one that says who asks this.
   function mark(a) {
-    each(a.querySelectorAll('details[data-fill]'), fill);
+    each(a.querySelectorAll('[data-fill]'), fill);
     var words = String(state().find).split(/\s+/).filter(Boolean), src = String(state().src || '').split('#')[0], say = a.querySelector('.again-say'), b = document.createElement('b'), at, e;
     if (say) say.remove();
     var list = Array.prototype.filter.call(a.querySelectorAll('.lead, p, li, tr, pre, dd'), function (x) { return !x.querySelector('p, li, tr, pre') && x.textContent.length > 20 && !x.closest('.srclist, .refs, .links, .muted'); });
@@ -910,7 +950,8 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
     at = e.querySelector('td, th') || e;
     at.insertBefore(b, at.firstChild);
     e.classList.add('fits');
-    for (var d = e.closest('details'); d; d = d.parentNode.closest('details')) d.open = true;
+    if (e.closest('[data-fill]')) choose(a, e.closest('[data-fill]').getAttribute('data-fill'));
+    if (e.closest('[data-at]')) detailAt(e.closest('[data-fill]'), e.closest('[data-at]').getAttribute('data-at'));
     e.scrollIntoView({ block: e.offsetHeight > window.innerHeight / 2 ? 'start' : 'center' });
   }
   // The way back is to close this tab. A browser may refuse that.
@@ -971,10 +1012,9 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
     P.layer(function () { return d.open; }, function () { d.close(); });
   }
   function fill(d) {
-    var key = d.getAttribute('data-fill'), at = d.querySelector('.in');
-    if (!key || at.firstChild) return;
-    at.innerHTML = FILL[key] || '';
-    dress(at);
+    if (d.firstChild) return;
+    d.innerHTML = FILL[d.getAttribute('data-fill')] || '';
+    dress(d);
     if (Q) K.paint(d.closest('.answer'), Q.ref);
   }
   // gloss.js reads the words when it starts, so it loads after them, once.
@@ -1001,7 +1041,7 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
 
   // ------------------------------------------------------------ taps and keys
   function tap(e) {
-    var b = e.target.closest('[data-go], [data-act], [data-rate], [data-depth]'), svg = e.target.closest('.chart svg');
+    var b = e.target.closest('[data-go], [data-act], [data-rate], [data-depth], [data-tab], [data-to]'), svg = e.target.closest('.chart svg'), d;
     if (svg) { larger(svg); return; }
     if (!b || !box.contains(b)) return;
     if (b.hasAttribute('data-go')) {
@@ -1012,6 +1052,8 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
       show();
     } else if (b.getAttribute('data-act') === 'leave') leave();
     else if (b.hasAttribute('data-act')) reveal();
+    else if (b.hasAttribute('data-tab')) { tab = b.getAttribute('data-tab'); choose(b.closest('.answer'), tab); }
+    else if (b.hasAttribute('data-to')) { d = b.closest('[data-fill]'); detailAt(d, b.getAttribute('data-to')); if (b.closest('.on')) { d.querySelector('.deep:not([hidden])').scrollIntoView({ block: 'start' }); d.querySelector('.deep:not([hidden]) h2').focus({ preventScroll: true }); } }
     else if (b.hasAttribute('data-rate')) rate(b.getAttribute('data-rate'));
     else depth(b.getAttribute('data-depth'), !e.detail);
   }
@@ -1036,7 +1078,6 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
     K.wire(box, function () { return Q && shown ? Q.ref : ''; });
     box.addEventListener('click', tap);
     box.addEventListener('toggle', function (e) {
-      if (e.target.open) fill(e.target);
       if (e.target.hasAttribute('data-part')) keep();
     }, true);
     document.addEventListener('pointermove', function (e) { if (e.movementX || e.movementY) box.classList.remove('still'); });

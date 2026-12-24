@@ -228,7 +228,7 @@ const at = (t) => new Date(t).toISOString();
     check('the questions, the topics and the words have no copy of the rules for closed parts, rows and samples', !copies.length, JSON.stringify(copies));
     const fold = rule(ui, '\ndetails.fold > summary');
     check('and these set the margin, the padding and the indent of a closed part themselves', /margin:\s*0;/.test(fold) && /padding:\s*[\d.]+rem 0;/.test(fold) && /text-indent:\s*0;/.test(fold) && /\.answer \.kind \{/.test(ui) && /\.rows2 \.again \.tick \{/.test(ui), fold);
-    check('the box "Common mistake" keeps its distance from the picture row above it', /\.answer details\[data-fill="chart"\] \{[^}]*margin: 0 0 1\.25rem/.test(styles('learn.html')) && /margin:\s*0 0 1\.25rem/.test(rule(ui, '\n.answer .trap')));
+    check('the panel of an answer keeps its distance from the text above it, and stands beside it on a computer', /\n\.extra \{ margin-top: 1\.5rem; \}/.test(styles('learn.html')) && /#learn \.answer:has\(> \.extra\) \{ display: grid;/.test(styles('learn.html')));
   }
 
   // ---------------------------------------------------------------- loading: many files in one answer (common.js fetchFiles)
