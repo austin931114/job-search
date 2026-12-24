@@ -1,11 +1,11 @@
 # AWS support engineers and TAMs: what current and former employees report (collected 16 Dec 2026)
 
-Conventions. S01–S41 are support-side accounts (Cloud Support Associate, Cloud Support Engineer, Premium Support, Support Engineer). T01–T12 are TAM accounts. C1–C3 are candidates (not insiders). E1–E6 are employer or employer-derived items, kept separate. X1–X4 are press or customer items. A Blind handle that appears in several threads is counted once. "Amazon badge" is Blind's company tag. Roles and levels are self-described and unverified. Labels: [old] means before 2023; [non-US: country]; [employer] means AWS-published or AWS-hosted; [snippet] means search-engine result text only, because the page was blocked (403) or not opened. Counts in brackets, such as [n=5], are separate posters, not posts. People are described by role and source only. Personal names and Blind handles are deliberately left out.
+Conventions. S01–S41 are support-side accounts (Cloud Support Associate, Cloud Support Engineer, Premium Support, Support Engineer). T01–T12 are TAM accounts. C1–C3 are candidates (not insiders). E1–E6 are employer or employer-derived items, kept separate. X1–X4 are press or customer items. A Blind handle that appears in several threads is counted once. "Amazon badge" is Blind's company tag. Roles and levels are self-described and unverified. Labels: [old] means before 2023; [non-US: country]; [employer] means AWS-published or AWS-hosted; [snippet] means search-engine result text only, because the page was blocked (403) or not opened. Counts in brackets, such as [n=5], are separate posters, not posts. People are described by role and source only. Personal names and Blind handles are deliberately left out. S35 is a personal blog. Its address was removed on 2026-12-23, because it holds a private person's handle.
 
 ## Q0. What first-hand evidence exists, and how current is it?
 
 ### Takeaway
-I found 53 separate insider accounts: 41 support-side and 12 TAM. Nearly all are on Blind, plus one long personal blog from a Taipei-based former CSA/CSE and AWS Japan employer pages. The evidence is old: 24 of the 41 support-side accounts date from 2017–2022, only 4 from 2025 and none from 2026. Most Blind replies run only a few sentences. No first-hand account of Unified Operations, the Domain Specialist Engineer (DSE) seat or the PVS team was found.
+I found 53 separate insider accounts: 41 support-side and 12 TAM. Nearly all are on Blind, plus one long personal blog from a former CSA/CSE outside the US and AWS Japan employer pages. The evidence is old: 24 of the 41 support-side accounts date from 2017–2022, only 4 from 2025 and none from 2026. Most Blind replies run only a few sentences. No first-hand account of Unified Operations, the Domain Specialist Engineer (DSE) seat or the PVS team was found.
 
 ### Cited Findings
 
@@ -47,7 +47,7 @@ I found 53 separate insider accounts: 41 support-side and 12 TAM. Nearly all are
 | S32 | Jan 2023 and Jan 2024 | Amazon badge (2023); same handle in both threads | ChatGPT use; TAM terminations | same; [Blind](https://www.teamblind.com/post/are-aws-tam-roles-safe-hhvqsruj) |
 | S33 | Jan 2024 | badge not shown | ChatGPT unhelpful for cases | [Blind](https://www.teamblind.com/post/aws-premium-support-org-affected-with-recent-layoffs-or-in-near-future-buafeaxi) |
 | S34 | Mar 2024 [non-US: Canada] | Amazon badge; CSE on a PIP, 4 years of experience | PIP, job search | [Blind](https://www.teamblind.com/post/on-pip-urgent-review-needed-cloud-support-engineer-4yoe-itqqtfrq) |
-| S35 | Jul 2024 [non-US: Taiwan] | former CSA/CSE, DMS profile, Taipei, Mar 2023–Jul 2024 | full day-to-day, shifts, SME, reasons for leaving | [personal blog, Traditional Chinese](https://leozzmc.github.io/posts/c0ef3a5f.html) |
+| S35 | 2024 [non-US] | former CSA/CSE, DMS profile | full day-to-day, shifts, SME, reasons for leaving | personal blog (no link, see the conventions) |
 | S36 | Sep 2024 | Amazon badge; current CSE | profiles, metrics, PIPs, pay | [Blind](https://www.teamblind.com/post/aws-cloud-support-eng-specialty-jxu0b8xs) |
 | S37 | Oct 2024 | Amazon badge | call-center feel; resume value | same |
 | S38 | May 2025 (pre-hire post Feb 2022) | L5 CSE (thread starter); the same handle posted in Feb 2022 as an applicant | RTO relocation, break/fix skills, exits | [Blind](https://www.teamblind.com/post/current-tams-and-sas-at-aws-what-are-your-opinions-on-your-role-thtuojg8); [Blind](https://www.teamblind.com/post/any-formercurrent-aws-customer-support-engineers-here-i-want-to-know-your-experience-llt2hkxn) |
@@ -100,7 +100,7 @@ I found 53 separate insider accounts: 41 support-side and 12 TAM. Nearly all are
 - Support-side accounts by first post date: 2017: 1; 2020: 3; 2021: 9; 2022: 11; 2023: 5; 2024: 8; 2025: 4; 2026: 0 (register above).
 - TAM accounts: 2022: 3; 2023: 1; 2024: 4; 2025: 4; 2026: 0 (register above).
 - Accounts from 2023 to 2026 total 26 of 53.
-- Five support-side accounts are explicitly non-US (S07 Australia, S22 India, S34 Canada, S35 Taiwan, S41 India). Most others don't state a location. A few imply US (S30 mentions a Bay Area pay band; S38 mentions RTO relocation; C1 is in Dallas).
+- Five support-side accounts are explicitly non-US (S07 Australia, S22 India, S34 Canada, S41 India, and S35). Most others don't state a location. A few imply US (S30 mentions a Bay Area pay band; S38 mentions RTO relocation; C1 is in Dallas).
 - The leads given in the brief map to S02, S03, S04, S22, E1, E2 and E3. All of them are 2020–2022 or non-US.
 
 ### Inferences
@@ -121,10 +121,10 @@ I found 53 separate insider accounts: 41 support-side and 12 TAM. Nearly all are
 Classic CSE work is a reactive queue of break/fix cases handled by phone, chat and email. It is measured by monthly resolved cases and a customer rating of the engineer's correspondence. Accounts from 2020–2024 increasingly call it metrics-driven and call-center-like, with deep issues going to service teams through SMEs. TAMs describe coordinating and driving escalations more than hands-on troubleshooting. No account from 2025 or 2026 gives case numbers.
 
 ### Cited Findings
-**Pattern 1. Reactive casework over live channels fills the day [n=5: S03 2020, S11 2021, S22 2022 India, S35 2024 Taiwan, S38 2025; plus employer E1]**
+**Pattern 1. Reactive casework over live channels fills the day [n=5: S03 2020, S11 2021, S22 2022 India, S35 2024 non-US, S38 2025; plus employer E1]**
 - S03: The day starts with a standup on new service breakages, then taking live contacts (chat or phone) from the queue. Stretches of live-contact-only work recur every few months. Training and projects get cut when the queue is heavy, and the queue never shrinks — [Blind, Dec 2020](https://www.teamblind.com/post/aws-cse-f4ryqxja).
 - S22 [non-US: India]: About 60% of the day goes to active casework, calls and chats. Afternoons leave room for team projects, certifications, internal tools, interviewing candidates and writing public articles — [Blind, Apr 2022](https://www.teamblind.com/post/how-is-work-life-balance-as-an-aws-cloud-support-engineer-mkctm3d4).
-- S35 [non-US: Taiwan]: Cases are compared to disaster response, with customers arriving with damaged production systems. Calls get joined at short notice and the console reviewed with the customer. One afternoon had three customer meetings back to back, and the 8-hour day felt intense. Urgency labels did not always match real urgency — [blog, Jul 2024](https://leozzmc.github.io/posts/c0ef3a5f.html).
+- S35 [non-US]: Cases are compared to disaster response, with customers arriving with damaged production systems. Calls get joined at short notice and the console reviewed with the customer. One afternoon had three customer meetings back to back, and the 8-hour day felt intense. Urgency labels did not always match real urgency (personal blog, 2024).
 - S11: The work is dry and repetitive, with no hands-on access to customer systems or networks — [Blind, May 2021](https://www.teamblind.com/post/aws-cloud-support-engineer-i-linuxnetworks-gwm3xvqk).
 - S38: Support work is mostly break/fix — [Blind, May 2025](https://www.teamblind.com/post/current-tams-and-sas-at-aws-what-are-your-opinions-on-your-role-thtuojg8).
 - E1 [employer]: Contact is by phone, chat or email, with no on-site visits. Each case has one assigned engineer who can consult colleagues. Engineers coordinate with TAMs and with service teams in Japan and abroad — [AWS Japan, 2026](https://aws.amazon.com/jp/careers/teams/supportengineering/).
@@ -142,14 +142,14 @@ Classic CSE work is a reactive queue of break/fix cases handled by phone, chat a
 **Pattern 3. Repetition, and a drift toward a call-center feel [repetition n=5: S01 2017, S11 2021, S12 2021, S35 2024, S37 2024; call-center or metrics drift n=3: S03 2020, S36 2024, S37 2024]**
 - S37: CSE work has gotten much worse and feels like a "call center". AWS knowledge becomes basic because the same issues keep repeating — [Blind, Oct 2024](https://www.teamblind.com/post/aws-cloud-support-eng-specialty-jxu0b8xs).
 - S12: A new-grad hire found Premium Support boring and repetitive — [Blind, Oct 2021](https://www.teamblind.com/post/aws-premium-support-is-so-mundane-its-getting-to-me-24mbmpmf).
-- S35 [non-US: Taiwan]: Many cases were repetitive or low in complexity, and the job felt more like a service job than expected — [blog, Jul 2024](https://leozzmc.github.io/posts/c0ef3a5f.html).
+- S35 [non-US]: Many cases were repetitive or low in complexity, and the job felt more like a service job than expected (personal blog, 2024).
 - S01 (secondhand): The work can become repetitive, and explaining basics to experienced engineers from other companies gets tiring — [Blind, Mar 2017](https://www.teamblind.com/post/working-in-aws-support-thx0prjt).
 - [snippet] Glassdoor reviewers describe mostly troubleshooting work that gets repetitive — [Glassdoor CSE reviews, page blocked](https://www.glassdoor.com/Reviews/Amazon-Web-Services-Cloud-Support-Engineer-Reviews-EI_IE7470741.0,19_KO20,42.htm).
 - Disagreement [n=2]: S04 found the Database-profile work interesting — [Blind, Dec 2020](https://www.teamblind.com/post/aws-cse-f4ryqxja). S22 said the scope is broad and the impact depends on personal drive — [Blind, Apr 2022](https://www.teamblind.com/post/how-is-work-life-balance-as-an-aws-cloud-support-engineer-mkctm3d4).
 
 **Pattern 4. Escalations and service teams [support n=3: S03, S25, S35; TAM n=4: T03, T05, T09, T12]**
 - S03: Managers and TAMs push escalations into the team's group channel, which usually goes badly. SMEs, the recognized experts on one service, take service-specific escalations and do a few hours of in-hours on-call. SME cases count toward resolves — [Blind, Dec 2020](https://www.teamblind.com/post/aws-cse-f4ryqxja).
-- S35 [non-US: Taiwan]: Escalates to internal specialist teams that have deeper investigation tools, and consults service teams for details. On large customers works alongside TAMs and SAs, where friction is unavoidable — [blog, Jul 2024](https://leozzmc.github.io/posts/c0ef3a5f.html).
+- S35 [non-US]: Escalates to internal specialist teams that have deeper investigation tools, and consults service teams for details. On large customers works alongside TAMs and SAs, where friction is unavoidable (personal blog, 2024).
 - S25: An internal knowledge base written by SMEs and senior CSEs since 2020 covers about 85% of common issues. Customers get a root-cause analysis when the case closes — [Blind, Feb 2023](https://www.teamblind.com/post/aws-support-is-seriously-the-most-incompetent-xcvmdkfc).
 - T09: TAM work turns reactive when cases are escalated, and the TAM is expected to drive them — [Blind, Feb 2025](https://www.teamblind.com/post/anyone-transitioned-from-devops-to-aws-technical-account-manager-role-icnrkfmr).
 - T12: Handles many tickets and cases. Autonomy is limited by dependence on other TAMs, SAs, account managers, CSMs and the ESM — [Blind, May 2025](https://www.teamblind.com/post/current-tams-and-sas-at-aws-what-are-your-opinions-on-your-role-thtuojg8); [Blind, May 2025](https://www.teamblind.com/post/is-aws-tam-the-new-aws-cse-73zhersc).
@@ -184,23 +184,23 @@ Classic CSE work is a reactive queue of break/fix cases handled by phone, chat a
 Most accounts from 2017–2024 say work stays inside the shift: engineers hand off high-severity cases and leave, are not paged after hours, and the cases follow the sun across regions. Weekend and holiday coverage runs on rotating schedules. However, the only readable US detail is an undated Indeed snippet about mandatory weekend coverage in Dallas.
 
 ### Cited Findings
-**Pattern 1. Work stays within the shift [n=6: S01 2017 (secondhand), S03 2020, S17 2022, S19 2022, S22 2022 India, S35 2024 Taiwan; plus E1 (employer) and E4 (third-party)]**
+**Pattern 1. Work stays within the shift [n=6: S01 2017 (secondhand), S03 2020, S17 2022, S19 2022, S22 2022 India, S35 2024 non-US; plus E1 (employer) and E4 (third-party)]**
 - S03: Escalations never come after hours. SME on-call is a few hours during working hours — [Blind, Dec 2020](https://www.teamblind.com/post/aws-cse-f4ryqxja).
 - S17: Good WLB and, as far as they know, no on-call — [Blind, Feb 2022](https://www.teamblind.com/post/AWS-Cloud-Support-Engineer-8MXV86SN).
 - S19: Not paged after hours — [Blind, Mar 2022](https://www.teamblind.com/post/support-role-careers-technical-account-manager-support-engineer-fgbb21wn).
 - S22 [non-US: India]: Once off shift you are not called back, provided high-severity cases have been handed over — [Blind, Apr 2022](https://www.teamblind.com/post/how-is-work-life-balance-as-an-aws-cloud-support-engineer-mkctm3d4).
 - S01: Under the global support model, work does not follow people home — [Blind, Mar 2017](https://www.teamblind.com/post/working-in-aws-support-thx0prjt).
-- S35 [non-US: Taiwan]: A day of about 8 hours with no required overtime — [blog, Jul 2024](https://leozzmc.github.io/posts/c0ef3a5f.html).
+- S35 [non-US]: A day of about 8 hours with no required overtime (personal blog, 2024).
 - E1 [employer]: 8 hours plus a 1-hour break. Engineers hand off their work and leave when the shift ends — [AWS Japan, 2026](https://aws.amazon.com/jp/careers/teams/supportengineering/).
 - E4 [third-party]: Follow-the-sun coverage, with no after-hours work, on-call or mandatory overtime — [CCA Monash, Jul 2022](https://ccamonash.squarespace.com/articles/2022/7/26/day-in-the-life-of-a-cloud-support-associate-at-aws).
 
 **Pattern 2. Follow-the-sun handoffs [n=2: S22, S35; plus employer E1]**
-- S35 [non-US: Taiwan]: Handoffs ran Taipei to Dublin to Seattle and back to Taipei, with frequent cross-region collaboration — [blog, Jul 2024](https://leozzmc.github.io/posts/c0ef3a5f.html).
+- S35 [non-US]: Handoffs ran from Asia to Dublin to Seattle and back, with frequent cross-region collaboration (personal blog, 2024).
 - S22 [non-US: India]: Handing over high-severity cases is the condition for leaving at shift end — [Blind, Apr 2022](https://www.teamblind.com/post/how-is-work-life-balance-as-an-aws-cloud-support-engineer-mkctm3d4).
 - E1 [employer]: Overnight Japanese-language support is handled by teams in Seattle and Dublin — [AWS Japan, 2026](https://aws.amazon.com/jp/careers/teams/supportengineering/).
 
 **Pattern 3. Rotating schedules that include weekends and holidays [n=1 insider (non-US); plus employer items and snippets]**
-- S35 [non-US: Taiwan]: Rotating shifts provide 24/7 coverage, including weekends — [blog, Jul 2024](https://leozzmc.github.io/posts/c0ef3a5f.html).
+- S35 [non-US]: Rotating shifts provide 24/7 coverage, including weekends (personal blog, 2024).
 - E1 [employer]: Start times change about every two months. Weekday starts are 7:00, 9:00 (flexible 7–11) or 12:00 (flexible 10–14). Holiday shifts start at 7:00 or 14:00. There are no late-night shifts — [AWS Japan, 2026](https://aws.amazon.com/jp/careers/teams/supportengineering/).
 - E2 [employer]: A Linux-profile CSE starts around 11:00–12:00 by preference — [AWS Japan](https://aws.amazon.com/jp/careers/teams/supportengineering/blog_cse_ayame/?nc1=h_ls).
 - [snippet] Indeed, Dallas, undated: Within about 6 months the promised conditions gave way to mandatory weekend coverage and longer hours. Weekend shifts were hard for people with families — [Indeed, page blocked](https://www.indeed.com/cmp/Amazon-Web-Services-05cb4ad1/reviews?start=320).
@@ -242,7 +242,7 @@ Two strands run through the accounts. Hours are bounded, with WLB described as "
 - S21: Stressful because of the rating target and unpredictable customers — [Blind, Apr 2022](https://www.teamblind.com/post/support-role-to-get-foot-in-the-door-z7rpihyh).
 - S09 and S10: The role is a grind; S10 called it grueling with low pay, but worth it for the Amazon name and the skills — [Blind, Apr 2021](https://www.teamblind.com/post/offer-evaluation-amazon-aws-cloud-support-engineer-1-zyldvver).
 - S07 [non-US: Australia]: The stress of the role and Amazon's culture took a toll — [Blind, Mar 2021](https://www.teamblind.com/post/does-leaving-amazon-look-bad-on-your-resume-juvgdqye).
-- S35 [non-US: Taiwan]: The work was unpredictable and exhausting, and needed decompressing after hours. The author had been seeing a psychologist and their mood improved after leaving — [blog, Jul 2024](https://leozzmc.github.io/posts/c0ef3a5f.html).
+- S35 [non-US]: The work was unpredictable and exhausting, and needed decompressing after hours. The author felt better after leaving (personal blog, 2024).
 - S37: Less fulfilling than DevOps work — [Blind, Oct 2024](https://www.teamblind.com/post/aws-cloud-support-eng-specialty-jxu0b8xs).
 - E3 [employer-adjacent]: Burnout is real; pace yourself and set boundaries — [dev.to, Jan 2022](https://dev.to/aws/life-at-aws-8th-anniversary-2pk1).
 - [snippet] A Level II Glassdoor reviewer reported no work-life balance and no long vacations. Stress in customer-facing work recurs in other reviews (undated) — [Glassdoor CSE II, page blocked](https://www.glassdoor.com/Reviews/Amazon-Web-Services-Cloud-Support-Engineer-II-Reviews-EI_IE7470741.0,19_KO20,45.htm).
@@ -324,12 +324,12 @@ Two strands run through the accounts. Hours are bounded, with WLB described as "
 ## Q4. Training: onboarding, specialty profiles, certifications
 
 ### Takeaway
-Onboarding takes months. AWS Japan says about 6 months of classroom and mentored on-the-job training, and a Taipei hire describes several months plus self-built labs. The real internal credential is SME status in a service, which insiders tie to promotion. Profiles shape both the daily case mix and the value of the experience on exit. Insiders rate Windows as a dead end and see Deployment/containers, Big Data and Security as more marketable. Certifications help outside AWS, while SME status counts for more inside it.
+Onboarding takes months. AWS Japan says about 6 months of classroom and mentored on-the-job training, and a hire outside the US describes several months plus self-built labs. The real internal credential is SME status in a service, which insiders tie to promotion. Profiles shape both the daily case mix and the value of the experience on exit. Insiders rate Windows as a dead end and see Deployment/containers, Big Data and Security as more marketable. Certifications help outside AWS, while SME status counts for more inside it.
 
 ### Cited Findings
-**4a. Onboarding [insider n=3: S01 (2017, secondhand), S03 (2020), S35 (2024, Taiwan); employer n=2: E1, E3]**
+**4a. Onboarding [insider n=3: S01 (2017, secondhand), S03 (2020), S35 (2024, non-US); employer n=2: E1, E3]**
 - E1 [employer]: About 6 months of training on core services and support workflows: classroom sessions plus on-the-job training under a mentor. Brown-bag sessions, e-learning, an internal video site and English training are also offered — [AWS Japan, 2026](https://aws.amazon.com/jp/careers/teams/supportengineering/).
-- S35 [non-US: Taiwan]: Several months of training on the team's services, including self-built practice environments such as API Gateway private integration and Lambda provisioned concurrency — [blog, Jul 2024](https://leozzmc.github.io/posts/c0ef3a5f.html).
+- S35 [non-US]: Several months of training on the team's services, including self-built practice environments such as API Gateway private integration and Lambda provisioned concurrency (personal blog, 2024).
 - S01: The CSA role is a 12–16-month learning role, followed by an internal re-interview for engineer — [Blind, Mar 2017](https://www.teamblind.com/post/working-in-aws-support-thx0prjt).
 - S03: Training gets cut when the queue is heavy, and new hires take longer to train — [Blind, Dec 2020](https://www.teamblind.com/post/aws-cse-f4ryqxja).
 - E3 [employer-adjacent]: Use the ramp-up period to learn processes, earn certifications, shadow other roles and find a mentor — [dev.to, Jan 2022](https://dev.to/aws/life-at-aws-8th-anniversary-2pk1).
@@ -347,7 +347,7 @@ Onboarding takes months. AWS Japan says about 6 months of classroom and mentored
   - [Blind, Sep 2024](https://www.teamblind.com/post/aws-cloud-support-eng-specialty-jxu0b8xs)
 - S24: The Deployment profile involves little coding. Big Data work covered EMR, Hadoop, Glue and Athena — [Blind, Nov 2022](https://www.teamblind.com/post/aws-cse-profile-big-data-vs-deployment-sztq4enf).
 - S05: The Analytics profile covered Redshift, Elasticsearch and QuickSight, possibly Kinesis and Kafka later — [Blind, Jan 2021](https://www.teamblind.com/post/promoted-to-amazon-cloud-support-engineer-1-7ap5wq2h).
-- S35 [non-US: Taiwan]: Candidates rank their profile preferences. After failing the Security and Deployment loops, the author was placed in DMS, which was unfamiliar territory — [blog, Jul 2024](https://leozzmc.github.io/posts/c0ef3a5f.html).
+- S35 [non-US]: Candidates rank their profile preferences. After failing the Security and Deployment loops, the author was placed in DMS, which was unfamiliar territory (personal blog, 2024).
 - S14: Networking and Linux skills grew over 2.5 years — [Blind, Jan 2022](https://www.teamblind.com/post/career-options-with-aws-premium-support-experience-7fxmqbfg).
 - S07 [non-US: Australia]: Supporting 20+ services was too broad — [Blind, Mar 2021](https://www.teamblind.com/post/does-leaving-amazon-look-bad-on-your-resume-juvgdqye).
 
@@ -357,7 +357,7 @@ Onboarding takes months. AWS Japan says about 6 months of classroom and mentored
 - S28: How soon you reach L5 depends on how long it takes to become an SME — [Blind, Mar 2023](https://www.teamblind.com/post/aws-cse-to-cseii-yxgaiiou).
 - S23: Earned SME status about 13 months after being hired and expected promotion soon — [Blind, Dec 2023](https://www.teamblind.com/post/aws-cse-profile-big-data-vs-deployment-sztq4enf).
 - S30: Expects CSEs to shift toward major escalations as SMEs — [Blind, Jan 2024](https://www.teamblind.com/post/aws-premium-support-org-affected-with-recent-layoffs-or-in-near-future-buafeaxi).
-- S35 [non-US: Taiwan]: SME status is internal recognition of expertise. It helps with collaboration and promotion and means more inside AWS than public certifications — [blog, Jul 2024](https://leozzmc.github.io/posts/c0ef3a5f.html).
+- S35 [non-US]: SME status is internal recognition of expertise. It helps with collaboration and promotion and means more inside AWS than public certifications (personal blog, 2024).
 - E2 [employer]: A Linux-profile CSE is working toward EC2 SME status — [AWS Japan](https://aws.amazon.com/jp/careers/teams/supportengineering/blog_cse_ayame/?nc1=h_ls).
 
 **4d. Certifications [insider n=6: S12, S14, S22, S34, S36, T01; employer n=2: E2, E3]**
@@ -398,7 +398,7 @@ Reported L4-to-L5 times range from about 1 to 3 years, most often 1.5 to 3. SME 
 **5b. CSA to CSE [n=3: S01, S05, S35]**
 - S01: After 12–16 months, CSAs re-interview internally for the engineer role — [Blind, Mar 2017](https://www.teamblind.com/post/working-in-aws-support-thx0prjt).
 - S05: Was promoted from CSA to CSE I at $81K base. Pay cannot be negotiated at promotion and is discussed instead at the annual pay-change (PCS) meeting — [Blind, Jan 2021](https://www.teamblind.com/post/promoted-to-amazon-cloud-support-engineer-1-7ap5wq2h).
-- S35 [non-US: Taiwan]: The step from CSA to CSE changed the title and pay but not the work — [blog, Jul 2024](https://leozzmc.github.io/posts/c0ef3a5f.html).
+- S35 [non-US]: The step from CSA to CSE changed the title and pay but not the work (personal blog, 2024).
 
 **5c. L5 to L6 and beyond [CSE n=2, both old; TAM n=2, 2025]**
 - S03: Promotion to L6 is nearly impossible, and L6 hires are rare — [Blind, Dec 2020](https://www.teamblind.com/post/aws-cse-f4ryqxja).
@@ -476,7 +476,7 @@ Insiders came from IT support and sysadmin work, new-graduate pipelines (heavily
 - IT support and sysadmin: S38's pre-hire post described about 6 years in IT, Windows administration, an AWS SA certification and no CS degree. The same handle was an L5 CSE by May 2025 — [Blind, Feb 2022](https://www.teamblind.com/post/any-formercurrent-aws-customer-support-engineers-here-i-want-to-know-your-experience-llt2hkxn); [Blind, May 2025](https://www.teamblind.com/post/current-tams-and-sas-at-aws-what-are-your-opinions-on-your-role-thtuojg8).
 - New graduates [n=3 first-hand; plus E2 and 3 reports of the hiring shift]:
   - S12: a college hire in Premium Support — [Blind, Oct 2021](https://www.teamblind.com/post/aws-premium-support-is-so-mundane-its-getting-to-me-24mbmpmf).
-  - S35: a master's student with no cloud experience, hired as a CSA [non-US: Taiwan] — [blog, Jul 2024](https://leozzmc.github.io/posts/c0ef3a5f.html).
+  - S35: hired as a CSA straight from university, with no cloud experience [non-US] (personal blog, 2024).
   - E2: a new graduate in mechanical engineering [employer, Japan] — [AWS Japan](https://aws.amazon.com/jp/careers/teams/supportengineering/blog_cse_ayame/?nc1=h_ls).
   - S04, S13 and S26 describe a shift toward hiring undergraduates and CSAs from 2020 (see Q3).
 - Data engineering: S23 joined the Big Data profile after 2 years as a data engineer — [Blind, Nov 2022](https://www.teamblind.com/post/aws-cse-profile-big-data-vs-deployment-sztq4enf).
@@ -493,7 +493,7 @@ Insiders came from IT support and sysadmin work, new-graduate pipelines (heavily
   - S11's interview prep: the OSI layers, HTTP, DNS and TCP, L2/L3 troubleshooting, and Leadership Principles answers in STAR format — [Blind, May 2021](https://www.teamblind.com/post/aws-cloud-support-engineer-i-linuxnetworks-gwm3xvqk).
   - S19: networking, the Linux and Windows operating systems and troubleshooting, with experience troubleshooting for customers as a plus — [Blind, Mar 2022](https://www.teamblind.com/post/support-role-careers-technical-account-manager-support-engineer-fgbb21wn).
   - S01: internal moves need systems and networking knowledge, architecture and customer communication — [Blind, Mar 2017](https://www.teamblind.com/post/working-in-aws-support-thx0prjt).
-  - S35: troubleshooting, running customer meetings and working across time zones — [blog, Jul 2024](https://leozzmc.github.io/posts/c0ef3a5f.html).
+  - S35: troubleshooting, running customer meetings and working across time zones (personal blog, 2024).
 - Troubleshooting is what weak hires lack [n=2]: S13 — [Blind, Nov 2021](https://www.teamblind.com/post/aws-premium-support-is-so-mundane-its-getting-to-me-24mbmpmf); S26 — [Blind, Feb 2023](https://www.teamblind.com/post/aws-support-is-seriously-the-most-incompetent-xcvmdkfc).
 - Customer handling and boundaries [n=3: S03, S21, S35] (see Q1 and Q3). E2 [employer] stresses communicating with customers — [AWS Japan](https://aws.amazon.com/jp/careers/teams/supportengineering/blog_cse_ayame/?nc1=h_ls).
 - Writing: customers rate the engineer's email correspondence (CCR) — S02, [Blind, Sep 2020](https://www.teamblind.com/post/does-pip-happen-at-aws-cloud-support-roles-kcm4nmkd).

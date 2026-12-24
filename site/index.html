@@ -13,6 +13,7 @@
 </main>
 <script src="data/files.js"></script>
 <script src="common.js"></script>
+<script src="learn/review.js"></script>
 <script src="map.js"></script>
 <script src="plan.js"></script>
 <script>
@@ -23,12 +24,16 @@
 // related items from other roles, and the background. Only this one needs the big data files.
 var PLAN = (function (q) { return q.has('role') && q.get('role') !== 'all' && q.get('pick') !== '1'; })(new URLSearchParams(location.search));
 Prep.ready(function (R) {
+  // The plan of a role shows how far you are, from the answers of every device.
+  if (PLAN) Prep.answers(function (log) { window.StudyMap.useLog(log); draw(R); }); else draw(R);
+}, { need: PLAN ? ['map', 'questions', 'scenarios', 'terms', 'guide', 'behavioral'] : ['map', 'plan'] });
+function draw(R) {
   var P = Prep, esc = P.esc, s = P.load();
   var main = document.getElementById('main');
   var Q = window.QUESTIONS || [], S = window.SCEN || [], G = window.GLOSSARY || [], GD = window.GUIDE || [];
   var B = window.BEHAVIORAL || {}, PROMPTS = B.prompts || [];
-  var stats = s.qstats || {}, scen = (s.scen && s.scen.items) || {};
-  var picking = !PLAN || P.role === 'all', M = window.StudyMap;
+  var scen = (s.scen && s.scen.items) || {};
+  var picking = !PLAN || P.role === 'all', M = window.StudyMap, stats = picking ? {} : M.states(); // learn/review.js, by question id
   if (!picking) P.setHome(P.href('index.html'), R.short || R.name);
   P.nav('index.html');
 
@@ -39,7 +44,8 @@ Prep.ready(function (R) {
       g: G.filter(function (x) { return inR(x, r); }), gd: GD.filter(function (x) { return inR(x, r); })
     };
   }
-  function answered(qs) { return qs.filter(function (q) { return stats[q.id]; }).length; }
+  function seen(q) { var x = stats[q.id]; return !!x && !!(x.n || x.old); }
+  function answered(qs) { return qs.filter(seen).length; }
 
   // ------------------------------------------------------------ which interview is coming up?
   if (picking) {
@@ -185,9 +191,8 @@ Prep.ready(function (R) {
   function stepStat(st) {
     var out = [];
     if (st.topics && !st.missed) {
-      var qs = mineQ.filter(function (q) { return q.topics.some(function (t) { return st.topics.indexOf(t) >= 0; }); }), done = 0, r = 0, tries = 0;
-      qs.forEach(function (q) { var x = stats[q.id]; if (x) { done++; r += x.r; tries += x.n; } });
-      if (done) out.push(done + ' of ' + qs.length + ' answered, ' + Math.round(100 * r / tries) + '% right');
+      var qs = mineQ.filter(function (q) { return q.topics.some(function (t) { return st.topics.indexOf(t) >= 0; }); }), done = qs.filter(seen);
+      if (done.length) out.push(done.length + ' of ' + qs.length + ' answered, ' + done.filter(function (q) { return stats[q.id].status !== 'missed'; }).length + ' right the last time');
     }
     if (st.types || st.scenTopic) {
       var all = mineS.filter(function (x) { return (!st.types || st.types.indexOf(x.type) >= 0) && (!st.scenTopic || x.topic === st.scenTopic || (x.topics || []).indexOf(st.scenTopic) >= 0); });
@@ -195,8 +200,8 @@ Prep.ready(function (R) {
       if (n) out.push(n + ' of ' + all.length + ' scenarios done');
     }
     if (st.missed) {
-      var miss = mineQ.filter(function (q) { return stats[q.id] && stats[q.id].last === 0; }).length;
-      out.push(Object.keys(stats).length ? (miss ? miss + ' to redo now' : 'No misses to redo') : '');
+      var miss = mineQ.filter(function (q) { return seen(q) && stats[q.id].status === 'missed'; }).length;
+      out.push(answered(mineQ) ? (miss ? miss + ' to redo now' : 'No misses to redo') : '');
     }
     if (st.behavioral) {
       var beh = s.beh || {}, stories = beh.stories || {};
@@ -309,7 +314,7 @@ Prep.ready(function (R) {
   });
   paint();
   if (location.hash) { var t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }
-}, { need: PLAN ? ['map', 'questions', 'scenarios', 'terms', 'guide', 'behavioral'] : ['map', 'plan'] });
+}
 </script>
 </body>
 </html>

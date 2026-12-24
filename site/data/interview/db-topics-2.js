@@ -227,7 +227,10 @@
     // ------------------------------------------------------------ copies, failover, recovery
     { id: "replica", group: "copies", imp: "more", title: "How replication works, and building a replica",
       terms: ["replication", "transaction-log", "replication-slot", "read-replica", "asynchronous-replication", "synchronous-replication"],
+      why: "More important: in 6 of the 116 candidate reports behind this guide, the hands-on task was about replication, three of them at Redis. 9 of the 25 support roles at database companies name replication, high availability or failover. [[r22]]",
       what: "The primary writes a change log. A replica copies the log and replays it. Building one is a common hands-on task: some candidates for Redis and Percona report it. [[pg_standby r22]]",
+      short: "I'd take a full copy, then follow the change log from that point on. In PostgreSQL that means a replication user that the access rules allow, `pg_basebackup` with the option that writes the replica's settings, and then starting the new server. On the primary, it should show up as streaming. The real test is to insert a row on the primary, read it on the replica, and see that a write on the replica fails.",
+      points: ["Take a full copy, then follow the change log from that point on.", "On the primary, create a user for replication and allow it in the access rules.", "Run `pg_basebackup` with the option that writes the replica's settings, then start the new server.", "Check it: the primary lists it as streaming, a new row arrives, and a write on the replica fails.", "Watch the slot, because it keeps the change log for a replica that's gone, and that can fill the disk."],
       ex: { label: "A PostgreSQL replica in one command (I ran it on version 16)",
         code: "pg_basebackup -h PRIMARY -U repl -D /data/replica \\\n  -R -C -S replica1 -X stream -c fast\n\n-R    writes the connection settings, and marks it as a replica\n-C -S creates a slot, so the primary keeps the log it needs\n\nThen start it, and on the primary run:\nselect application_name, state from pg_stat_replication;\n walreceiver | streaming",
         note: "Writing to the replica then fails with `cannot execute INSERT in a read-only transaction`. That's a good last check. [[pg_base]]" },
@@ -247,7 +250,10 @@
 
     { id: "lag", group: "copies", imp: "more", title: "Replication lag",
       terms: ["replica-lag", "asynchronous-replication", "transaction-log", "read-replica", "read-after-write-consistency"],
+      why: "More important: 9 of the 25 support roles at database companies behind this guide name replication, high availability or failover, and 14 of the 116 candidate reports name replication. [[r22]] Yugabyte's posting for a support engineer (December 2026) names replication lag itself.",
       what: "Two steps can fall behind: receiving the log, and replaying it. The fix depends on which one. [[pg_act]]",
+      short: "The change was saved on the primary, and the page was read from a replica that was a little behind. First I'd rule out a cache, because it looks the same, and then check which step is slow: the changes haven't arrived, or they've arrived but something on the replica, often a long report, is in the way. The quick fix is to read from the primary for a minute or two after a change.",
+      points: ["The change was saved on the primary, and the page was read from a replica that was a little behind.", "Rule out a cache first, because it looks the same to the user.", "If the changes haven't arrived, look at the network and at big write jobs on the primary.", "If they've arrived but aren't applied, something on the replica is in the way, often a long report.", "Read from the primary for a minute or two after a change, then fix the cause: move the report, or split the write job."],
       table: { head: ["What is behind", "Usual reason", "What helps"],
         rows: [
           ["Not received yet", "A slow network, or a big burst of writes on the primary", "Split the big job into batches"],
@@ -261,12 +267,20 @@
         "MySQL with a table that has no primary key or other useful index: the replica may read the whole table for each group of changes. [[my_rows]]",
         "Aurora replicas share the storage, so they're usually well under 100 ms behind. [[aur_rep]]"
       ],
+      breaks: [
+        "Trusting a lag of zero. In MySQL, `Seconds_Behind_Source` can show 0 when the network is slow, so write the time on the primary and read it on the replica. [[my_rep]]",
+        "Adding another replica. If the primary writes faster than one replica can replay, the second one falls behind too.",
+        "Making the replica bigger when the lag grows by a minute every minute. Nothing gets through then, so look for an error, a lost connection or a long query."
+      ],
       q: "A user changes their name, refreshes the page, and sees the old one. A minute later it's right. Why?",
       a: "The change was saved on the primary, and the page was read from a replica that was a little behind. First I'd make sure that it isn't a cache, because that looks the same to the user. Then I check the lag, and which step is slow. If the changes haven't arrived at the replica, I look at the network and at big write jobs on the primary. If they've arrived but aren't applied, something on the replica is in the way, often a long report. For the user, the quick fix is to read from the primary for a minute or two after a change. For the cause, I'd move the report to another replica, or split the write job into smaller batches. If the lag grows by a minute every minute while people are writing, nothing gets through, and a bigger server won't help. Then I look for an error, a lost connection or a long query.",
       basis: "know", s: "pg_act my_rep pg_hot" },
 
     { id: "failover", group: "copies", imp: "less", title: "Failover: the database is back, the app isn't",
+      why: "Less important: of the nine support roles at database companies behind this guide that name replication, high availability or failover, only two use the word failover. An AWS support posting in Seattle lists a failed failover, and the usual support case is an app that stays down after the database is back. [[r22]]",
       what: "On RDS with one standby, a failover usually takes 60 to 120 seconds. The app often stays down much longer. [[rds_fail]]",
+      short: "The database was fine after a minute, so I'd look at the app. It kept dead connections to the old server, or something remembered the old IP address for too long, or the code connects once at the start and never tries again. Somebody probably restarted it at 14:20. The real fix is a pool that tests connections before use, a connect timeout, a short DNS cache and a retry.",
+      points: ["The database was fine after a minute, so look at the app.", "It kept dead connections, remembered the old IP address, or never tried to connect again.", "Prove it with the exact times in the RDS events and the app's own errors.", "\"Connection closed\" means dead connections, and a connect timeout means the old address.", "Fix it with a pool that tests connections, a connect timeout, a short DNS cache and a retry."],
       table: { head: ["", "Multi-AZ standby", "Read replica"],
         rows: [
           ["Made for", "Staying up", "More reading"],
@@ -279,13 +293,21 @@
         "Can you connect with the same name and write a row? Then the database is fine.",
         "What does the app's log say? \"Server closed the connection\" again and again means that it keeps dead connections. A timeout to the old address means DNS. AWS advises a DNS cache of 60 seconds or less for Java. [[rds_fail]]"
       ],
+      breaks: [
+        "Blaming the failover for the whole outage. The database was ready after a minute, so the rest is the app.",
+        "Stopping after somebody restarted the app. That fixed it for now, but the dead connections, the DNS cache and the missing retry are still there.",
+        "Counting on a read replica as the standby. It may be behind, and it only takes over when someone promotes it. [[rds_rr]]"
+      ],
       q: "RDS failed over at 14:02 and was ready at 14:03. The app was down until 14:20. Why?",
       a: "The database was fine after a minute, so I'd look at the app. There are three usual reasons. It still held connections to the old server and kept using them, although they were dead. Or something remembered the old IP address for too long, because the name now points to the other server. Or the code opens one connection when it starts and never tries again. Somebody probably restarted it at 14:20, and that fixed it for now. I'd prove it with two things: the RDS events with the exact times, and the app's own errors. \"Connection closed\" means dead connections, and a connect timeout means the old address. The real fix is a connection pool that tests a connection before use, a connect timeout, a short DNS cache, and a retry. Then I'd suggest a planned failover in a test system. AWS lets you start one yourself, so you can see if the app recovers alone.",
       basis: "know", s: "rds_fail rds_maz rds_rr" },
 
     { id: "backup", group: "copies", imp: "more", title: "Backups, and going back to a moment in time",
       terms: ["pitr", "automated-backups", "transaction-log", "rpo", "rto", "transaction"],
+      why: "More important: 9 of the 25 support roles at database companies behind this guide name backups, restores or disaster recovery, and so do 7 of the 116 candidate reports. [[r22]] A Microsoft support candidate was asked for the types of backup, including incremental, differential and synthetic full.",
       what: "A point-in-time restore takes a full backup and replays the change log up to the second you choose. On RDS you get a new database next to the old one. [[rds_pit]]",
+      short: "First I stop the damage: if the change isn't committed yet, a rollback fixes it, and if it is, I stop the script and get the exact time, with the time zone. Then I restore to 14:31 as a second copy, next to the live database, because people have kept working. When it's ready, I check it, copy only the missing rows back, and say clearly what couldn't be recovered.",
+      points: ["Stop the damage: roll back if it isn't committed yet, or stop the script that did it.", "Get the exact time, with the time zone.", "Restore to 14:31 as a second copy next to the live one, because people have kept working.", "Check the copy, then move only the missing rows back, and watch for new rows with the same keys.", "Tell the customer when you'll write again, and at the end what couldn't be recovered."],
       table: { head: ["Word", "Meaning", "Ask the customer"],
         rows: [
           ["RPO", "How much recent data may be lost [[aws_rto]]", "\"Is losing the last five minutes acceptable?\""],
@@ -298,12 +320,20 @@
         "A new RDS copy can be slow at first, because it still loads data in the background. [[rds_pit]]",
         "Test it: a backup that nobody has restored is only a hope. In 2017, GitLab found out during an outage that its regular dumps had been failing. [[gl_2017]]"
       ],
+      breaks: [
+        "Restoring over the live database. People have kept working since the mistake, so restore next to it and copy only the missing rows back. [[rds_pit]]",
+        "Promising a time for the restore straight away. It depends on the size and on how much log has to be replayed.",
+        "\"We have three replicas, so we don't need backups.\" Replicas protect you from a broken server, but they copy a wrong command within a second."
+      ],
       q: "Someone deleted the wrong rows at 14:32. How do you get them back?",
       a: "First I stop the damage. I ask if the change is still uncommitted, because then a rollback fixes it at once. If not, I stop the script that did it, and get the exact time, with the time zone. Then I restore the database to 14:31 as a second copy, next to the live one. I don't restore over the live one, because people have kept working since then. While it runs, I tell the customer that it can take a while, depending on the size, and when I'll write again. When the copy is ready, I check it: row counts, and the newest records before the mistake. Then I copy only the missing rows back, and watch for new rows with the same keys. At the end I say clearly what couldn't be recovered. And I'd ask how this was possible, because that script probably shouldn't have the right to delete there.",
       basis: "know", s: "rds_pit rds_ret aws_rto" },
 
     { id: "corrupt", group: "copies", imp: "less", title: "Damaged data",
+      why: "Less important: one interviewer of senior SQL Server administrators asks about the causes of damaged data. [[r22]] Damaged data is rare, but the wrong first move makes it permanent, so know what not to do.",
       what: "Rare, but the wrong move makes it permanent. Usually the storage or the memory is to blame, not a query. One interviewer of senior SQL Server DBAs asks about its causes. [[h_dantoni]]",
+      short: "I slow down, because the first quick fix can make it permanent: no repair, no deleting files, no restarting again and again. I ask what is affected, take a copy of the files or a snapshot, and then look for clean data in a replica or in a backup from before the damage. An index can be rebuilt from its table. Afterwards somebody has to check the disk and the memory.",
+      points: ["Don't run a repair, don't delete files, and don't restart again and again.", "Ask what is affected, because often it's one table or one index and the rest still works.", "Take a copy of the files or a snapshot, so nothing you do can lose more.", "Look for a clean copy in a replica or in a backup from before the damage.", "Check the disk and the memory afterwards, because the same hardware will do it again."],
       ex: { label: "Real output: I damaged one page of a table on purpose",
         code: "select count(*) from customers;\nWARNING:  page verification failed, calculated checksum 32081 but expected 50546\nERROR:  invalid page in block 0 of relation base/16384/16388\n\nother tables:   still readable\npg_dump:        stops at this table\nthe replica:    1000 rows, all fine",
         note: "The replica copies the change log, not the files, so it had a clean page." },

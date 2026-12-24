@@ -19,76 +19,51 @@
 <body>
 <main>
   <h1>Study next</h1>
-  <p class="lead" id="lead">One next step, worked out from your recorded answers by fixed rules in this page. Nothing is sent anywhere to compute it.</p>
+  <p class="lead" id="lead">One next step, worked out on this device from your recorded answers, by fixed rules.</p>
   <div id="out"><p class="muted">Loading your answers.</p></div>
 </main>
 <script src="data/files.js"></script>
 <script src="common.js"></script>
+<script src="learn/review.js"></script>
 <script src="map.js"></script>
 <script src="plan.js"></script>
 <script>
-// Rule-based study advice. Every number below is a design choice, not a research result
-// (research note 07 on practice tools found no source that fixes them). Change them here.
+// Rule-based study advice. What is missed, due and mastered comes from learn/review.js, the rules that every page and the
+// voice quiz share. The numbers here are for this page only. All of them are design choices, not research results.
 var SETTINGS = {
-  masteryDays: 2,          // A question is mastered after right answers (not guessed) on this many different days.
-  schedule: [1, 3, 7],     // Days to wait after the 1st, 2nd and 3rd day with a right answer before the question is due again.
-  minAnswers: 10,          // A topic's percent right is shown only after this many answers.
+  minAnswers: 10,          // A percent right is shown only after this many answers.
   setSize: 20,             // Most questions in the one next set.
-  trendDays: 10            // Days shown in the trend.
+  trendDays: 10,           // Days shown in the trend.
+  sureRight: 90            // Percent of the answers marked Sure that should be right.
 };
 var LABELS = {
-  masteryDays: 'Mastered means right, without "I\'m guessing", on this many different days',
-  schedule: 'Days until a question is due again, after the 1st, 2nd and 3rd day it was answered right',
-  minAnswers: 'Answers a topic needs before its percent right is shown',
+  minAnswers: 'Answers needed before a percent right is shown',
   setSize: 'Most questions in the suggested set',
-  trendDays: 'Days shown in the trend'
+  trendDays: 'Days shown in the trend',
+  sureRight: 'Percent of your Sure answers that should be right'
 };
 
 Prep.ready(function (R) {
-  var P = Prep, esc = P.esc;
+  var P = Prep, esc = P.esc, Learn = window.Learn;
   P.nav('study.html');
   var out = document.getElementById('out');
   var Q = window.QUESTIONS || [], S = window.SCEN || [];
   var byId = {}; Q.forEach(function (q) { byId[q.id] = q; });
-  var DAY = 86400000;
-  function day(iso) { var d = new Date(iso); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
-  function dayStart(iso) { var d = new Date(iso); d.setHours(0, 0, 0, 0); return d.getTime(); }
+  function day(at) { return Learn.dayKey(new Date(at).getTime()); }
 
   P.answers(function (log, source) {
-    var role = P.role, s = P.load(), qstats = s.qstats || {};
+    var role = P.role, s = P.load();
     var mine = role === 'all' ? Q : Q.filter(function (q) { return q.roles.indexOf(role) >= 0; });
     // Repeats inside one quiz session are left out: a right answer seconds after seeing the answer is not recall.
     var quizLog = log.filter(function (e) { return e.kind === 'quiz' && !e.repeat && byId[e.id]; });
     var roleLog = quizLog.filter(function (e) { return role === 'all' || byId[e.id].roles.indexOf(role) >= 0; });
 
-    // The state of each question from its answers, oldest first.
-    var now = Date.now(), today = dayStart(new Date().toISOString());
-    function stateOf(q) { return stateIn(q, roleLog); }
-    function stateIn(q, answers) {
-      var es = answers.filter(function (e) { return e.id === q.id; });
-      var st = { q: q, n: es.length, right: 0, days: {}, last: null, lastRightDay: 0 };
-      es.forEach(function (e) {
-        st.last = e;
-        if (e.ok && !e.guess) { st.right++; st.days[day(e.at)] = true; st.lastRightDay = Math.max(st.lastRightDay, dayStart(e.at)); }
-      });
-      var k = Object.keys(st.days).length;
-      st.rightDays = k;
-      if (!es.length) {
-        // Progress from before the answer log: the quiz kept only counts and the last result.
-        var o = qstats[q.id];
-        st.status = !o ? 'unseen' : o.last === 0 ? 'missed' : 'learning';
-        st.old = !!o;
-        return st;
-      }
-      if (!st.last.ok || st.last.guess) st.status = 'missed';
-      else if (k >= SETTINGS.masteryDays) st.status = 'mastered';
-      else st.status = 'learning';
-      // Due: right before, and the wait for its stage has passed. After the last stage nothing is due.
-      st.due = st.status !== 'missed' && k >= 1 && k <= SETTINGS.schedule.length && today - st.lastRightDay >= SETTINGS.schedule[k - 1] * DAY;
-      if (!st.due && st.status !== 'missed' && k >= 1 && k <= SETTINGS.schedule.length) st.nextDue = st.lastRightDay + SETTINGS.schedule[k - 1] * DAY;
-      return st;
-    }
-    var states = mine.map(stateOf);
+    // The state of each question, by id.
+    var ST = Learn.states(log, { ids: byId, qstats: s.qstats });
+    var states = mine.map(function (q) {
+      var x = ST[q.id], seen = !!x && !!(x.n || x.old);
+      return { id: q.id, q: q, status: seen ? x.status : 'unseen', due: seen && x.due, nextDue: seen ? x.nextDue : 0, old: seen && !!x.old };
+    });
 
     // Topics in the role's order, then the rest.
     var topics = P.roleTopics().slice();
@@ -107,8 +82,9 @@ Prep.ready(function (R) {
     roleLog.forEach(function (e) { var t = T[topicOf(byId[e.id])]; if (t) { t.answers++; if (e.ok && !e.guess) t.right++; } });
 
     // ---------------------------------------------------------- the one next action
+    // list: question ids, or the states above.
     function quizLink(list, extra) {
-      return P.href('quiz.html', 'ids=' + list.map(function (st) { return st.q.id; }).join(',') + '&start=1' + (extra || ''));
+      return P.href('quiz.html', 'ids=' + list.map(function (x) { return x.id || x; }).join(',') + '&start=1' + (extra || ''));
     }
     var next = null, order = topics.filter(function (t) { return T[t] && T[t].all.length; });
     // 1. Missed and due questions, in the role's topic order.
@@ -138,7 +114,7 @@ Prep.ready(function (R) {
     }
     if (!next) {
       var soon = states.filter(function (st) { return st.nextDue; }).sort(function (a, b) { return a.nextDue - b.nextDue; })[0];
-      next = { title: 'Nothing is due now', why: soon ? 'The next question is due on ' + day(new Date(soon.nextDue).toISOString()) + '.' : 'Every question is mastered.', href: P.href('index.html'), label: 'Back to the study plan' };
+      next = { title: 'Nothing is due now', why: soon ? 'The next question is due on ' + day(soon.nextDue) + '.' : 'Every question is mastered.', href: P.href('index.html'), label: 'Back to the study plan' };
     }
 
     // ---------------------------------------------------------- the study sheet opened last, if there is one
@@ -153,17 +129,18 @@ Prep.ready(function (R) {
       var ticks = plan.blocks.filter(function (b) { return b.key; }), nb = ticks.filter(function (b) { return !SP.done(po, b.key); })[0];
       var seen = {}, learned = ticks.filter(function (b) { return b.type === 'learn' && SP.done(po, b.key); }).reduce(function (a, b) { return a.concat(b.subjects); }, []);
       learned.forEach(function (id) { M.split(M.picks(id).q).forEach(function (q) { if (byId[q]) seen[q] = true; }); });
-      var miss = Object.keys(seen).map(function (q) { return stateIn(byId[q], quizLog); }).filter(function (st) { return st.status === 'missed'; });
+      // The questions of the blocks done so far that come back now, by the plan's interview time.
+      var when = SP.interviewAt(po), back = Learn.redo(Learn.states(log, { ids: byId, qstats: s.qstats, interviewAt: when }), Object.keys(seen), { interviewAt: when, max: SETTINGS.setSize });
       h += '<section class="card next"><p class="small muted">Your plan</p><h2>' + esc(SP.name(po)) + '</h2><p>' + (ticks.length - (nb ? ticks.filter(function (b) { return !SP.done(po, b.key); }).length : 0)) + ' of ' + ticks.length + ' blocks done.' +
-        (miss.length ? ' ' + M.plural(miss.length, 'question') + ' of the blocks you did ' + (miss.length === 1 ? 'is' : 'are') + ' missed.' : '') + '</p><div class="row">' +
+        (back.length ? ' ' + M.plural(back.length, 'question') + ' of the blocks you did ' + (back.length === 1 ? 'comes' : 'come') + ' back now.' : '') + '</p><div class="row">' +
         (nb ? '<a class="btn primary" href="' + esc(SP.href(po, '#b-' + nb.num)) + '">Next: block ' + nb.num + '</a>' : '') +
-        (miss.length ? '<a class="btn" href="' + esc(quizLink(miss.slice(0, SETTINGS.setSize), SP.ctx(po))) + '">Redo ' + Math.min(miss.length, SETTINGS.setSize) + ' missed</a>' : '') +
+        (back.length ? '<a class="btn" href="' + esc(quizLink(back, SP.ctx(po))) + '">Redo ' + back.length + '</a>' : '') +
         '<a class="btn" href="' + esc(SP.href(po)) + '">The plan</a></div></section>';
     }
     if (sheet) {
       var at = { job: home.job, round: home.round }, ids = {}, imp = sheet.items.filter(function (x) { return x.tier === 'more'; }), open = sheet.items.filter(function (x) { return !M.done(x.id); })[0];
       sheet.items.forEach(function (x) { if (x.tier !== 'skip') M.split(M.picks(x.id).q).forEach(function (q) { if (byId[q]) ids[q] = true; }); });
-      var st2 = Object.keys(ids).map(function (q) { return stateIn(byId[q], quizLog); }), redo = st2.filter(function (st) { return st.status === 'missed'; }).concat(st2.filter(function (st) { return st.due && st.status !== 'missed'; }));
+      var redo = Learn.redo(ST, Object.keys(ids));
       h += '<section class="card next"><p class="small muted">The interview you prepare for</p><h2>' + esc(sheet.job.name) + ': ' + esc(sheet.name) + '</h2><p>' + imp.filter(function (x) { return M.done(x.id); }).length + ' of ' + imp.length + ' important subjects done.' +
         (redo.length ? ' ' + M.plural(redo.length, 'question') + ' of this sheet ' + (redo.length === 1 ? 'is' : 'are') + ' missed or due again.' : '') + '</p><div class="row">' +
         (redo.length ? '<a class="btn primary" href="' + esc(quizLink(redo.slice(0, SETTINGS.setSize), '&job=' + at.job + '&round=' + at.round)) + '">Redo ' + Math.min(redo.length, SETTINGS.setSize) + '</a>' : '') +
@@ -172,6 +149,14 @@ Prep.ready(function (R) {
     }
     h += '<section class="card' + (sheet ? '' : ' next') + '"><p class="small muted">Next step' + (role === 'all' ? ', all roles' : ', ' + esc(P.roleName(role))) + '</p>' +
       '<h2>' + esc(next.title) + '</h2><p>' + esc(next.why) + '</p><a class="btn' + (sheet ? '' : ' primary') + '" href="' + esc(next.href) + '">' + esc(next.label) + '</a></section>';
+
+    // ---------------------------------------------------------- said out loud, and the terms: what to go over again
+    var again = SP.saidMissed(Object.keys(window.PICKS || {}).filter(function (id) { return M.subject(id); }), SP.saidIn(log)), unsure = Object.keys(Learn.termsAgain(log));
+    if (again.length || unsure.length) {
+      h += '<section class="card"><h2>Say it again</h2>' + (again.length ? '<p>The answers you rated Partly or Missed the last time you said them out loud.</p><div class="chips">' +
+        again.slice(0, 12).map(function (id) { return '<a href="' + esc(M.subjectHref(id)) + '">' + esc(M.subject(id).name) + '</a>'; }).join('') + '</div>' + (again.length > 12 ? '<p class="small muted">And ' + (again.length - 12) + ' more.</p>' : '') : '') +
+        (unsure.length ? '<p><a class="btn" href="' + esc(P.href('terms.html', 'ids=' + unsure.join(',') + '&hide=1')) + '">Terms you were not sure of: ' + unsure.length + '</a></p>' : '') + '</section>';
+    }
 
     // ---------------------------------------------------------- where the answers came from
     var oldOnly = states.filter(function (st) { return st.old; }).length;
@@ -198,6 +183,22 @@ Prep.ready(function (R) {
     h += '<p>' + (weak.length ? '<b>Weakest topics:</b> ' + weak.map(function (t) { return esc(P.topicInfo(t.id).name) + ' ' + Math.round(100 * t.right / t.answers) + '%'; }).join(', ') + '.'
       : 'No topic has ' + SETTINGS.minAnswers + ' answers yet, so no topic is called weak.') + '</p>';
 
+    // ---------------------------------------------------------- how sure you were, and how often you were right
+    // Learning goes faster when Sure means right: a wrong answer you were sure of is the one that comes back in an interview.
+    var cal = Learn.calibration(roleLog), rows = [['sure', 'Sure'], ['unsure', 'Not sure'], ['guess', 'Guess']].filter(function (x) { return cal[x[0]].n; });
+    if (rows.length) {
+      var pc = function (c) { return Math.round(100 * c.right / c.n); };
+      var wrong = states.filter(function (st) { return st.status === 'missed' && ST[st.id].sureWrong; });
+      h += '<h2>How sure you were</h2><div class="tw"><table><tr><th>You said</th><th class="num">Answers</th><th class="num">Right</th></tr>' + rows.map(function (x) {
+        var c = cal[x[0]];
+        return '<tr><td>' + x[1] + '</td><td class="num">' + c.n + '</td><td class="num">' + (c.n >= SETTINGS.minAnswers ? pc(c) + '%' : c.right + ' of ' + c.n) + '</td></tr>';
+      }).join('') + '</table></div><p>' + (cal.sure.n < SETTINGS.minAnswers ? 'Too few answers marked Sure to say more yet.'
+        : pc(cal.sure) < SETTINGS.sureRight ? '<b>You feel surer than you are.</b> Before you tap Sure, say the reason in one sentence.'
+        : 'When you say Sure, you can trust it.') +
+        (cal.unsure.n >= SETTINGS.minAnswers && pc(cal.unsure) >= SETTINGS.sureRight ? ' Most of your Not sure answers were right: you know more than you think.' : '') + '</p>' +
+        (wrong.length ? '<p><a class="btn" href="' + esc(quizLink(wrong.slice(0, SETTINGS.setSize))) + '">Redo ' + Math.min(wrong.length, SETTINGS.setSize) + ' you were sure of and missed</a></p>' : '');
+    }
+
     // ---------------------------------------------------------- trend by day
     var byDay = {};
     roleLog.forEach(function (e) { var d = day(e.at); var x = byDay[d] = byDay[d] || { n: 0, r: 0 }; x.n++; if (e.ok && !e.guess) x.r++; });
@@ -216,12 +217,14 @@ Prep.ready(function (R) {
     h += '<h2>Scenarios</h2><p>' + doneS.length + ' of ' + mineS.length + ' done, ' + fullS.length + ' with full points. <a href="' + esc(P.href('scenarios.html')) + '">Open the scenarios</a></p>';
 
     // ---------------------------------------------------------- settings
-    h += '<h2>The rules and their settings</h2><p>These are design choices, not research results. The research behind this page found no source that fixes these numbers. Change them in <code>site/study.html</code>.</p><ul>' +
-      '<li>A question is done for a session only after a right answer: in practice mode a miss comes back once at the end of the session.</li>' +
-      '<li>A right answer with "I\'m guessing" ticked counts as missed.</li>' +
-      '<li>The repeat of a miss inside the same session is recorded but not counted here, so the question is still missed until a later session.</li>' +
-      '<li>A fixed schedule decides when a question is due again. No fitted model is used, because there is no long answer history to fit.</li></ul><dl class="settings">' +
-      Object.keys(SETTINGS).map(function (k) { return '<dt>' + esc(LABELS[k]) + '</dt><dd>' + esc(Array.isArray(SETTINGS[k]) ? SETTINGS[k].join(', ') + ' days' : SETTINGS[k]) + ' <code>' + k + '</code></dd>'; }).join('') + '</dl>';
+    var shared = []; Object.keys(Learn.SETTINGS).forEach(function (g) { Object.keys(Learn.SETTINGS[g]).forEach(function (k) { shared.push([Learn.LABELS[g + '.' + k], Learn.SETTINGS[g][k]]); }); });
+    h += '<h2>The rules and their settings</h2><p>These are design choices, not research results. The research behind this page found no source that fixes these numbers.</p><ul>' +
+      '<li>A question you missed, or got right by a guess, counts as missed.</li>' +
+      '<li>In a practice quiz a miss comes back a few questions later. That second answer is recorded but not counted here, so the question is still missed until a later quiz.</li>' +
+      '<li>A fixed schedule decides when a question is due again. No fitted model is used, because there is no long answer history to fit.</li>' +
+      '<li>In a plan for an interview less than 2 days away, a shorter schedule counts in minutes and hours.</li></ul><dl class="settings">' +
+      shared.concat(Object.keys(SETTINGS).map(function (k) { return [LABELS[k], SETTINGS[k]]; })).map(function (x) { return '<dt>' + esc(x[0]) + '</dt><dd>' + esc([].concat(x[1]).join(', ')) + '</dd>'; }).join('') +
+      '</dl><p class="small muted">The first ones are in <code>site/learn/review.js</code>, the last ' + Object.keys(SETTINGS).length + ' in <code>site/study.html</code>.</p>';
     out.innerHTML = h;
   });
 }, { need: ['map', 'questions', 'scenarios', 'plan'], more: function () {

@@ -3,7 +3,10 @@
   var G = window.INTERVIEW.support;
   G.topics = (G.topics || []).concat([
     { id: "u-first", group: "customer", imp: "more", title: "The first reply", terms: ["first-meaningful-response", "time-to-resolution", "workaround", "repro-steps"],
+      why: "More important: written exercises ask for replies like this one. GitLab's assessment has written customer scenarios, and a Datadog support candidate was asked in 2026 how they'd write a reply to a ticket. In 11 of 17 saved support engineer postings, customer calls or written updates are a core part of the job. [[r_qtsea r_qtsed r_depth]]",
       what: "A first reply does three jobs. It shows that you understood, it moves the problem forward, and it says when they'll hear from you. \"We've received your request\" does none of them. One support manager counts the time to the first reply that means something, not to the first reply. [[j_initial]] GitLab's engineers start every ticket by restating the problem. [[j_glresp]]",
+      short: "I'd like to get you working again today, and I need three short answers: what you were trying to do and what you saw instead, when you last tried and in which time zone, and whether it happens every time, to your colleagues too. Meanwhile I'm checking our side and your account. If your whole team is stopped, please say so. I'll write again by [time and time zone], even without the full answer.",
+      points: ["I say that I want to get them working again, and ask three numbered questions in one message.", "One: what were you trying to do, and what did you see instead?", "Two: when did you last try, and in which time zone?", "Three: does it happen every time, and do your colleagues see it too?", "I say what I'm checking meanwhile and when I'll write again, and ask them to tell me if the whole team is stopped."],
       breaks: [
         "One question per email. Each round costs the customer hours.",
         "You ask for something they already sent.",
@@ -31,7 +34,10 @@
       basis: "know" },
 
     { id: "u-angry", group: "customer", imp: "more", title: "The angry customer", terms: ["csat", "workaround", "known-issue", "blast-radius"],
+      why: "More important: 14 questions from 2024 to 2026 in the question bank are about an angry or unhappy customer, 11 of them from candidates, at Cloudflare, Salesforce, Datadog, New Relic and Microsoft among others. 6 of the 15 support interview accounts counted for this guide had a question or a role play about handling a customer. [[r_bank]]",
       what: "6 of the 15 accounts had a question or a role play about handling a customer, and two asked about an upset one directly. [[c_ms2 c_git]] So do two of the short reports about Microsoft in Taiwan. [[c_mstw]] Elastic's support director names it too: being able to calm a heated situation and talk it through is key. [[i_sager]] The skill is to take the problem seriously and not take the anger personally.",
+      short: "I let them finish and take notes, because there are usually facts inside the anger. I say the damage back, such as \"Your shop hasn't taken an order since six\", and if part of it is our fault, I say so in one sentence. I name the next step and a time, and call then, even with nothing new. If they insult me, I say once where the line is, then bring in my manager.",
+      points: ["I let them finish, take notes, and don't tell them to calm down.", "I say back what I heard, with the damage in it.", "If part of it is our fault, I say so in one sentence, without a story around it.", "I name the next step and a time, and I call then, even if I know nothing new.", "Anger is fine, but if they insult me, I say once where the line is, and then bring in my manager."],
       breaks: [
         "\"Please calm down.\"",
         "\"I understand your frustration\", and then nothing that proves it.",
@@ -92,6 +98,8 @@
     { id: "u-unsure", group: "customer", imp: "more", title: "When you don't know yet",
       why: "More important since 2026-12-23. Four questions from 2024 to 2026, in prep vendor guides to Atlassian and Microsoft support interviews, ask what you do with a problem, a question or a product that you don't know. [[r_qtsea r_qtsec]]",
       what: "\"I don't know\" is fine. \"I don't know\" and nothing else isn't. Add what you do know, what you'll do next, and when they'll hear from you. The same three parts work in the interview when a question is too hard.",
+      short: "I'd tell them what's true now: it's running again, I don't know yet why it stopped, and I don't want to guess. Then I'd split it into what's certain, what's likely and why I think so, and what's still open. I'd say whom I've asked, and that they'll hear from me by [time], with the cause or with where we are. And I'd say what to send me if it fails again before then.",
+      points: ["I say plainly that I don't know yet, and that I don't want to guess.", "I say what's certain: when it stopped, for whom, and since when it works again.", "I say what's likely, and why I think so.", "I say what's still open, and whom I've asked.", "I give a time for my next message, with the cause or with where we are."],
       breaks: [
         "You guess, and the customer builds on it.",
         "You go quiet until you have the full answer.",

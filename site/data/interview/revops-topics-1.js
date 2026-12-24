@@ -58,6 +58,8 @@
       ],
       q: "The recruiter asks: \"Do you have any questions about our process?\"",
       a: "Yes, a few. First, what is the case like? Is it a file and a question, or something that I build? Second, how long do you expect it to take, and may I use AI tools? If I may, would you like a short note on how I used them and how I checked the results? Third, who is in the walkthrough, and will they ask me to change something live? That tells me whether to bring a few slides or a running system. I'd also like to know what the manager round focuses on, and whether there's a talk with a senior leader at the end. And one about the job itself: what does a great first three months look like? That tells me which part of the case matters most to you.",
+      short: "Yes, a few. Is the case a file with a question or something I build, how long should it take, and may I use AI tools? Who is in the walkthrough, and will they ask me to change something live? And what does a great first three months in the job look like, so I know which part of the case matters most to you?",
+      points: ["**The case.** Is it a file and a question, or something you build?", "**Time and AI.** How long it should take, whether AI tools are allowed, and whether they want a note on how you used them.", "**The walkthrough.** Who is in it, and whether you must change something live, so you bring slides or a running system.", "**Later rounds.** What the manager round focuses on, and whether you talk with a senior leader at the end.", "**The job.** What a great first three months looks like."],
       basis: "sample",
       s: "clip_job count"
     },
@@ -104,6 +106,8 @@
       ],
       q: "You get a file of 2,000 accounts and two hours. The question: \"Which accounts should the team call first?\" How do you spend the time?",
       a: "I'd spend the first fifteen minutes without code. I'd write the question in my own words, look at the columns, and decide what \"first\" means: likely to buy, large, or about to leave. Then I'd check the data: how many rows, how many look like the same account twice, which fields are empty. Duplicates matter here, because one account listed three times would get three calls. For the next hour I'd clean only what the answer needs, and build a simple score from two or three fields I can explain. I'd test it on a few accounts whose answer I can reason out by hand. In the last half hour I'd write the answer: the top accounts, why they're there, and what I assumed. I'd also list what I didn't fix and the questions I'd ask the sales team. If something took longer, I'd cut the extra chart, not the checks.",
+      short: "The first fifteen minutes go to the question, with no code: what does \"first\" mean, likely to buy, large, or about to leave? Then I check the data, because an account listed three times would get three calls. I spend the next hour on a simple score from two or three fields, tested by hand. The last half hour is for the answer: the top accounts, why, and what I assumed.",
+      points: ["**Question first.** Fifteen minutes with no code: your own words, the columns, and what \"first\" means.", "**Check the data.** Count the rows, the accounts listed twice and the empty fields.", "**A simple score.** Clean only what the answer needs, and use two or three fields you can explain.", "**Test by hand.** Try it on a few accounts whose answer you can reason out.", "**Write it up.** The top accounts, why, your assumptions, what you didn't fix, and your questions for the sales team."],
       basis: "sample",
       s: "count opus_ws"
     },
@@ -452,7 +456,7 @@
       id: "capture",
       group: "growth",
       imp: "more",
-      title: "Capture words: gates, bid or no bid, the Win Plan and PWin",
+      title: "Winning a contract: gate reviews and chance of winning",
       terms: ["capture-plan", "gate-review", "pwin", "color-team"],
       see: "se#t-rfp",
       what: "**Capture** is the work of positioning to win one contract, often long before the request for proposal comes out. A **gate review** is a decision meeting: go on with the pursuit, or stop. **PWin** is the estimated chance of winning. Leidos calls its own process the **Win Plan**, and its steps are not public. [[count]]",
@@ -487,6 +491,8 @@
       ],
       q: "\"What would you put on one slide for a gate review?\"",
       a: "The decision we're asking for, at the top: go on to the next stage or stop. Then the facts in one place: the customer and the contract, the value and how we counted it, the expected date of the request for proposal, and our PWin with the date it was last updated. Next, what it costs us to bid, in money and in the people we'd need, because those people can't work on another bid at the same time. Then the main risks, such as a strong incumbent or a gap in our team, with what we're doing about each one. Last, the open actions from the last gate, each with an owner and a date. Before the meeting I'd check that every number matches the CRM and the capture plan, so nobody argues about the numbers instead of the decision.",
+      short: "At the top, the decision we're asking for: go on to the next stage, or stop. Then the facts: the customer, the value and how we counted it, when the request for proposal is expected, and our PWin, the estimated chance of winning, with its last update. Then the cost to bid, the main risks, and the open actions, each with an owner and a date. Every number matches the CRM.",
+      points: ["**Decision on top.** Go on to the next stage, or stop.", "**The facts.** Customer, value and how you counted it, the expected date of the request for proposal, and PWin with its last update.", "**Cost to bid.** The money, and the people who then can't work on another bid.", "**Risks and actions.** Each risk with what you are doing about it, each open action with an owner and a date.", "**Numbers that match.** Check every figure against the CRM and the capture plan before the meeting."],
       basis: "sample",
       s: "shipley leidos_job"
     },
@@ -592,6 +598,8 @@
       ],
       q: "\"How would you automate our weekly pipeline update without making mistakes?\"",
       a: "I'd split it into the parts a machine is good at and the parts a person must check. First, one source: a saved export or report from the CRM that runs at the same time each week, so the numbers always come from the same place. Then a script or a spreadsheet works out what changed since last week: new pursuits, submissions, awards, losses and big changes in value or PWin. An approved AI tool can turn that list into a short draft with a headline. Before anything goes out, I check the totals against the CRM and, for awards, against Finance. I read every sentence that names a customer or an amount, because a fluent sentence can still carry a wrong number. I'd keep a short log of corrections, and if the same mistake shows up twice, I'd fix the step that makes it.",
+      short: "I'd split what a machine does well from what a person must check. A saved CRM report runs at the same time each week, a script lists what changed since last week, and an approved AI tool drafts the text. Before it goes out, I check the totals against the CRM, check awards against Finance, and read every sentence that names a customer or an amount.",
+      points: ["**One source.** The same saved CRM report, at the same time every week.", "**What changed.** A script lists new pursuits, submissions, awards, losses, and big changes in value or PWin.", "**AI only drafts.** An approved tool turns that list into a short text with a headline.", "**Check before sending.** Totals against the CRM, awards against Finance, and every sentence with a customer or an amount.", "**Correction log.** When the same mistake shows up twice, fix the step that makes it."],
       basis: "sample",
       s: "leidos_job"
     },

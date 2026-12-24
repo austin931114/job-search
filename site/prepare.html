@@ -109,6 +109,7 @@ Prep.ready(function (R) {
   }
   M.wire(main, paint);
   paint();
+  P.answers(function (log) { M.useLog(log); paint(); }); // the answers of every device
 
   // ------------------------------------------------------------ a short plan
   function drawPlan(o, log) {

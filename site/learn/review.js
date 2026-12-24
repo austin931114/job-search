@@ -4,9 +4,9 @@
 // mastered. Nothing here touches the page, the storage or the network.
 //
 // Two schedules.
-//   days   The rules of study.html (README, "Study next"): the last answer wrong, or right with "I'm guessing", is a
-//          miss; mastered after right answers on 2 different days; due again 1, 3 and 7 days after the 1st, 2nd and
-//          3rd day with a right answer. SETTINGS.days must stay equal to SETTINGS in study.html.
+//   days   The rules of the Study next page (README, "Study next"): the last answer wrong, or right by a guess, is a miss;
+//          mastered after right answers on 2 different days; due again 1, 3 and 7 days after the 1st, 2nd and 3rd day
+//          with a right answer.
 //   short  For an interview less than 48 hours away, when those waits never come due before it. A missed question
 //          comes back 10 minutes after the miss, then 1 hour and 4 hours after each right answer, until it has been
 //          answered right 3 times in a row. A question right the first time comes back once, 4 hours later. In the
@@ -37,7 +37,7 @@
     short: { windowHours: 48, missSteps: [10, 60, 240], target: 3, recheck: 240, finalHours: 3 }
   };
   var LABELS = {
-    'days.masteryDays': 'Mastered means right, without "I\'m guessing", on this many different days',
+    'days.masteryDays': 'Mastered means right, and not by a guess, on this many different days',
     'days.schedule': 'Days until a question is due again, after the 1st, 2nd and 3rd day it was answered right',
     'short.windowHours': 'Hours before the interview when the short schedule takes over',
     'short.missSteps': 'Minutes until a missed question comes back, after 0, 1 and 2 right answers since the miss',
@@ -52,7 +52,7 @@
     return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
   }
   function dayStart(ms) { var d = new Date(ms); d.setHours(0, 0, 0, 0); return d.getTime(); }
-  // A right answer with "I'm guessing" ticked, or marked as a guess by voice, counts as a miss.
+  // A right answer marked as a guess counts as a miss.
   function isMiss(e) { return !e.ok || !!e.guess || e.conf === 'guess'; }
   // ids may be an array of ids, an object keyed by id (such as a page's byId), or left out for every id in the log.
   function toSet(ids) {
@@ -99,7 +99,7 @@
   }
 
   // state(es, opt): one question's state from its answers, oldest first. opt.now (ms), opt.interviewAt (ms or ISO).
-  //   status   unseen, missed, learning or mastered (the rules of study.html; repeats inside a session do not count)
+  //   status   unseen, missed, learning or mastered (repeats inside a session do not count)
   //   due      true when the days schedule says it is time to answer it again; nextDue when it will be
   //   sureWrong  the last answer was wrong although it was marked as sure
   //   short    the short schedule, when opt.interviewAt is given
@@ -130,7 +130,7 @@
   // states(log, opt): { id: state } for every question with an answer. opt.ids limits it to known questions.
   // opt.qstats: the quiz page's older counts in this browser's storage ({ id: { n, r, last, t } }). A question with no
   // answer in the log, repeats aside, but a count there is missed or learning by its last result, never due and never
-  // mastered (old: true), as on study.html.
+  // mastered (old: true).
   function states(log, opt) {
     opt = opt || {};
     var by = group(log, opt.ids), out = {}, known = toSet(opt.ids), qs = opt.qstats || {};
@@ -161,7 +161,7 @@
   }
 
   // redo(st, ids, opt): the next questions to answer again, most useful first. With an interview within the window
-  // (opt.interviewAt), the short schedule decides; otherwise missed, then due, as on study.html.
+  // (opt.interviewAt), the short schedule decides; otherwise missed, then due.
   function redo(st, ids, opt) {
     opt = opt || {};
     var L = lists(st, ids), seen = {}, out = [];

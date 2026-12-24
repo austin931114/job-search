@@ -120,7 +120,14 @@
       ],
       q: "\"We need $2 million more this quarter, and our win rate is 25%. Do we have enough pipeline?\"",
       a: "At a 25% win rate, we need about four times the gap, so roughly $8 million of open pipeline that can still close this quarter. I'd check three things before giving a yes or no. First, the win rate: is that 25% measured by value, and from the same stage where we start counting this pipeline? If it's measured from proposal but our pipeline includes early deals, we need more than 4x. Second, timing: only deals with a realistic close date in this quarter count. A deal created last week with a 90-day sales cycle won't close in time. Third, quality: I'd remove deals with close dates in the past or no activity in a month. If what's left is below $8 million, I'd say how big the gap is, and which segment or seller is short, so leaders know where to push.",
+      short: "At a 25% win rate we need about four times the gap, so roughly $8 million of open pipeline that can still close this quarter. Before I answer, I check that the 25% is by value and from the same stage, and I drop deals that can't close in time or show no activity for a month. If less than $8 million is left, I say how much is missing and where.",
+      points: ["**About four times.** One divided by a 25% win rate, so roughly $8 million of open pipeline.", "**Same measure.** The 25% must be by value, and counted from the same stage as this pipeline.", "**Timing.** Count only deals that can really close this quarter.", "**Quality.** Take out past close dates, and deals with no activity in a month.", "**The gap.** Say how much is missing, and which segment or seller is short."],
       basis: "sample",
+      next: [
+        { q: "\"Everyone says 3x coverage is enough. Is it?\"", a: "Only if you win about a third of your deals, because the coverage you need is about one divided by the win rate. [[hs_coverage]] At a 25% win rate it takes about 4x. So I'd use our own win rate, not the rule of thumb." },
+        { q: "\"We had 4x coverage and still missed the target. How?\"", a: "Coverage says how much pipeline there is, not whether the deals close in time. [[hs_coverage]] I'd check three things: deals created too late to close in the quarter, deals whose close date was already in the next one, and a win rate counted from a different stage than the pipeline." },
+        { q: "\"Our sales velocity is $1,250 a day. How would you raise it?\"", a: "With one of four levers: more qualified deals, larger deals, a higher win rate, or a shorter cycle. [[sf_velocity]] That $1,250 is 150 deals times $1,000 times 25%, divided by 30 days. I'd work out what each lever could add here, and start with the one that is easiest to move." }
+      ],
       s: "hs_coverage sf_velocity"
     },
     {
@@ -162,6 +169,8 @@
       ],
       q: "\"How would you build next quarter's forecast?\"",
       a: "I'd build it from two sides and compare them. From the deals: take what's already closed, then add the open deals by category, each weighted by how often deals in that category actually closed in past quarters, not by the stage's default probability. From history: look at what we closed in the same quarter in the last few years, adjusted for the trend and for changes in the team. If the two numbers are far apart, that's a finding in itself, and I'd look at which deals explain the gap. I'd also take out deals with close dates in the past or no activity for a month, because they inflate every method. Then I'd show leaders one number with a range, and the three largest deals that decide where in that range we end up. After the quarter I'd measure the error and adjust the weights.",
+      short: "I build it from two sides and compare them. From the deals: what's already closed, plus each open category weighted by how often it really closed in past quarters. From history: the same quarter in the last few years, adjusted for the trend and changes in the team. I show leaders one number with a range, and after the quarter I measure the error and adjust the weights.",
+      points: ["**From the deals.** Closed, plus each open category times its real past close rate.", "**From history.** The same quarter in past years, adjusted for the trend and changes in the team.", "**Compare the two.** If they are far apart, find the deals that explain the gap.", "**Clean first.** Take out close dates in the past, and deals with no activity for a month.", "**One number, a range.** Name the three largest deals that decide it, and measure the error after the quarter."],
       basis: "sample",
       s: "th_forecast fpp"
     },
@@ -202,7 +211,14 @@
       ],
       q: "\"How many customers do we have? Write me the logic.\"",
       a: "First I'd ask what a customer means here. Is it a company that has ever signed, or one with an active contract today? And is a chain with ten locations one customer or ten? Once that's agreed, I'd count accounts, not contacts or leads, because one company can have many people. I'd take accounts with at least one won opportunity whose contract is still active, or an active subscription if we track those on the account. If locations are separate accounts under a parent, I'd count distinct parents for \"how many companies\" and distinct locations for \"how many sites\", and show both. Before giving the number, I'd check for the same company entered twice, because duplicates would inflate the count. And I'd write the definition down next to the number, so the next person who asks gets the same answer.",
+      short: "First I'd ask what a customer is: any company that ever signed, or one with an active contract, and is a chain of ten locations one customer or ten? Then I'd count accounts, not contacts, with a won opportunity whose contract is still active. I'd check for the same company entered twice, show both companies and locations, and write the definition next to the number.",
+      points: ["**Ask what counts.** Ever signed or active today, and is a chain one customer or ten?", "**Count accounts.** Not contacts or leads, because one company can have many people.", "**The rule.** Accounts with a won opportunity whose contract is still active.", "**Both totals.** Distinct parents for companies, distinct locations for sites.", "**Check and write down.** Look for companies entered twice, and put the definition next to the number."],
       basis: "sample",
+      next: [
+        { q: "\"What happens when a seller converts a lead?\"", a: "It creates or matches an account and a contact, and also an opportunity unless the seller says there is no deal yet. [[sf_convert sf_leadconvert]] If the company is already in the CRM, convert the lead into that account, not into a new one. [[sf_leadconvert]] Otherwise the same company is in there twice." },
+        { q: "\"A chain has ten locations in the CRM, with no parent account. What goes wrong?\"", a: "It counts as ten customers, so the total is too high. I'd set up one parent account, link the ten locations to it, and report both numbers: one company and ten locations." },
+        { q: "\"You joined opportunities to contacts, and the pipeline total doubled. Why?\"", a: "Because each deal is now counted once per contact, so a deal with two contacts counts twice. I'd go back to one row per deal, add up the amounts there, and only then look at the contacts." }
+      ],
       s: "sf_convert"
     },
     {
@@ -246,6 +262,8 @@
       ],
       q: "\"We think 10% of our accounts are duplicates. How would you clean them up?\"",
       a: "I'd go in four steps, and I'd change nothing until the last one. First, measure: normalize names, addresses, phones and websites, then group records that match on strong keys, such as the same address and phone, and on weaker ones, such as a similar name in the same city. Second, sort the groups. Clear duplicates go in one list. Close calls, like the same website but different addresses, go to a review list, because they're often separate locations of one company. Those need a parent account, not a merge. Third, choose a survivor for each group: the record with won deals and billing history first, then the oldest. I'd copy any values the survivor lacks before merging. Fourth, merge in small batches, starting with the clearest groups, keep a map of every merged ID to its survivor, and recount afterwards to check the result. I'd also add a rule to stop new duplicates.",
+      short: "I change nothing until the last of four steps. First I normalize names, addresses and phones, and group the accounts that match. Then I split clear duplicates from close calls, which go to a review list, because they're often locations of one company. Each group keeps the record with won deals and billing history, and I merge in small batches, with a map of what went into what.",
+      points: ["**Measure first.** Normalize names, addresses and phones, then group on strong keys and on weaker ones.", "**Clear or close.** Clear duplicates in one list; close calls go to review, since locations need a parent, not a merge.", "**Choose a survivor.** Won deals and billing history first, then the oldest, and copy in the values it lacks.", "**Merge in batches.** Start with the clearest groups, keep a map of merged IDs, and recount.", "**Stop new ones.** Add a rule that catches duplicates as they come in."],
       basis: "sample",
       s: "sf_stdmatch sf_merge sf_duprules"
     },

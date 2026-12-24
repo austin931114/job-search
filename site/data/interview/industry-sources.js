@@ -114,6 +114,8 @@ window.INTERVIEW = window.INTERVIEW || {};
     ],
     q: "\"What do you know about our industry?\" A frame that fits any employer.",
     a: "From what I've read, [employer] earns most of its money from [who pays, and for what], so the numbers that matter most are [one or two metrics]. In your latest report, [one number, with its date], which tells me [what it means]. The biggest change this year seems to be [one change from 2025 or 2026]. For a company like yours, that means [its effect, such as new costs, new customers or new rules]. The rule I would keep in mind in this job is [one rule], because in practice it means [what it changes in the daily work]. My background is in [your work], so I'd expect to help most with [where your skills meet that]. I haven't worked in [the industry] yet, so I'm curious: [a question back that only somebody who prepared would ask]?",
+    short: "From what I've read, [employer] earns most of its money from [who pays, and for what]. In your latest report, [one number, with its date], which tells me [what it means]. The biggest change this year seems to be [one change], and the rule I'd keep in mind is [one rule], because in practice it means [what it changes in the daily work]. So I'm curious: [a question back]?",
+    points: ["**The business.** Who pays this employer, and for what, in one sentence.", "**One number.** A metric from its latest report, with its date and what it tells you.", "**One change.** Something from 2025 or 2026, and what it means for this employer.", "**One rule.** What it changes in the daily work, not the law itself.", "**Fit and question.** Say where your skills help, then ask something only a prepared person would ask."],
     basis: "frame",
     s: "count"
   });

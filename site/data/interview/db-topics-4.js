@@ -211,6 +211,12 @@
         "SQL Server and Oracle use the same idea: full backup, then differential or incremental ones, then the log up to the chosen moment. Oracle's tool is called RMAN. [[ms_rec ora_rman]]",
         "`pg_dump` makes a consistent copy while people work, but it can't take you to a chosen second. [[pg_dump]]"
       ] },
+    corrupt: {
+      next: [
+        { q: "Why can the replica be clean?", a: "Because it copies the change log, not the files, so a damaged page on the primary's disk doesn't travel. In a test with one damaged page, the replica still had all its rows." },
+        { q: "How do you find damage before a customer does?", a: "Look for it regularly, with `pg_amcheck` in PostgreSQL or `DBCC CHECKDB` in SQL Server. Otherwise every backup that's left may already contain it. [[pg_amcheck ms_checkdb]]" },
+        { q: "When would you use a repair that throws data away?", a: "Last, and only if the customer agrees in writing. In SQL Server, the advice for errors is to restore from a good backup instead. [[ms_checkdb]]" }
+      ] },
     migrate: {
       next: [
         { q: "MySQL to SQL Server. What changes?", a: "It's a different engine, so data types, functions, stored code and the app's SQL all need a check. I'd convert the schema first, and test the app before I copy the data. One AWS candidate reports a question about this move. [[r22]]" },
