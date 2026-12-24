@@ -8754,8 +8754,8 @@ audit l?c}
 august n^
 authenticat gpde
 authority e}i&cP
-authoriz cS!la
-authorizat g"
+authoriz cSlb
+authorizat cTei
 authorizer g&
 automat cjln
 automatic eddLhe
@@ -9689,7 +9689,7 @@ linux e1cTc*c(?/
 list EMKNPV'?c(c#L26;/c18E07ck#=4+.)H2KC
 listen c>c*=d_c;
 littl dBcrgHc?cv
-liv cTeg"c[
+liv f~"c[
 live e(d5Gdvc7/IcRcs#:
 load /cWcU0'*#&!+3cRGA!d)c!%cV]X,&'<
 local du+(dFiI
@@ -9743,7 +9743,7 @@ max gG
 mayb fGd,Je(c0.c)c0
 mb R
 mbo nI
-mean IFc7[-18""%##!.'1"'"U/#:&!3'@'B,c>.*0,0.TH]/(&(5#&%K&=3?;1)73
+mean IFFQ[-18""%##!.'1"'"U/#:&!3'@'B,c>.*0,0.TH]/(&(5#&%K&=3?;1)73
 meant j7
 meanwhil d9g&dh
 measur dDc+eud/0cJc.d:
@@ -10587,7 +10587,7 @@ tutorial ky
 twelv /cVg[a
 twenty l+
 twic 44Se%cld:"1C=!cVTc+cn
-two 4-P!?/M*+"!Q%1,"#42!!#5c"/"K,!88>#1#+!&6,3F22!"cI'8(1B"D4C53)+2!2(
+two 4-P!?&*M*+"!Q%1,"#42!!#5c"/"K,!88>#1#+!&6,3F22!"cI'8(1B"D4C53)+2!2(
 typ eMfdO
 type c:cDcscYcEcl3%f0R
 typescript g6

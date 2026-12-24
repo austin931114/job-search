@@ -30,7 +30,7 @@
   G.method = {
     intro: "Screening questions are short, and people listen for a clear answer, a true one, and a link to this job. These steps work for almost every question in a first call. Say them out loud.",
     steps: [
-      { imp: "more", t: "Answer the question first", d: "One sentence that answers it, then the reason. \"Yes, I'm authorized to work in the US.\" \"My last role ended in [month], and since then I've [what you have done].\"" },
+      { imp: "more", t: "Answer the question first", d: "One sentence that answers it, then the reason. \"Yes, I can start on [date].\" \"My last role ended in [month], and since then I've [what you have done].\"" },
       { imp: "more", t: "Keep it short, then stop", d: "30 to 90 seconds for most answers. Stop and let them ask. A long answer to a hard question sounds like an excuse." },
       { imp: "more", t: "Stay true and stay positive", d: "Never invent a client, a date or a number. Don't blame a past employer. If something is not true for you, leave that sentence out." },
       { imp: "more", t: "Bridge to this job", d: "End with why this role fits: one must-have from the posting and one piece of proof." },

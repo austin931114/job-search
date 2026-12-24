@@ -314,7 +314,7 @@
       table: {
         head: ["They ask", "The concern behind it", "A calm answer"],
         rows: [
-          ["\"Where are you from originally?\"", "Language, or work authorization", "\"I've lived and worked in the US for [N] years, and I'm authorized to work here.\""],
+          ["\"Where are you from originally?\"", "Language, or work authorization", "\"I've worked in the US for [N] years. If you mean work authorization: [your two answers].\""],
           ["\"Do you have kids?\" or \"Are you married?\"", "Your schedule", "\"Nothing gets in the way of the schedule this role needs. Is there on-call I should know about?\""],
           ["\"When did you graduate?\"", "Age, or experience", "\"I have about [N] years of experience[, plus a (degree)].\""],
           ["\"Any health conditions?\" before an offer", "Whether you can do the job", "\"I can perform the duties of this role. Is there a specific requirement?\""]
@@ -322,6 +322,7 @@
       },
       more: [
         "**In Virginia.** Since July 1, 2026, the Virginia Human Rights Act covers employers with 5 or more employees, down from 15, and gives two years to file a complaint. [[crowell]] It protects marital status, age (40 and over), national origin, pregnancy and more, but not citizenship. [[va_2905]]",
+        "**If they mean work authorization, give the two answers and stop.** \"Work authorization: the two questions\" has them.",
         "**Answer the job concern, briefly and truthfully.** Share personal facts only if you want to, ask without accusing how the question relates to the job, and note it for later, when you decide whether you want that employer. Never give a false answer.",
         "**Language is fair game for a bilingual role.** If the job needs Mandarin, questions about your languages are about the job, so answer them fully.",
         "**Salary history is the one you will hear most.** \"Virginia's pay rules: posted ranges and no salary history\" covers it."
@@ -337,8 +338,8 @@
         { q: "\"Is English your first language?\"", a: "The true answer, then the fact that matters for the job: \"I've studied and worked in English for [N] years.\" If the role is bilingual, your other language is a strength, so say so." }
       ],
       q: "\"So where are you originally from? Is your family here with you?\"",
-      a: "I grew up in [place, only if you are comfortable saying], and I've lived and worked in the US for [N] years. I'm authorized to work here[, and I won't need sponsorship: only if true]. As for family, nothing in my personal life gets in the way of the hours or the travel this role needs. Is there a particular schedule, on-call rotation or travel pattern I should know about? I'd like to make sure I understand what the job asks for day to day, so I can tell you honestly whether it fits.",
-      short: "I grew up in [place, only if you're comfortable saying], and I've lived and worked in the US for [N] years. I'm authorized to work here. As for family, nothing in my personal life gets in the way of the hours or travel this role needs. Is there a schedule, on-call rotation or travel pattern I should know about?",
+      a: "I grew up in [place, only if you are comfortable saying], and I've worked in the US for [N] years. [If they mean work authorization: your two answers, in one sentence.] As for family, nothing in my personal life gets in the way of the hours or the travel this role needs. Is there a particular schedule, on-call rotation or travel pattern I should know about? I'd like to make sure I understand what the job asks for day to day, so I can tell you honestly whether it fits.",
+      short: "I grew up in [place, only if you're comfortable saying], and I've worked in the US for [N] years. [If they mean work authorization: your two answers.] As for family, nothing in my personal life gets in the way of the hours or travel this role needs. Is there a schedule, on-call rotation or travel pattern I should know about?",
       points: ["**Answer the job concern.** Address what's behind it, such as your schedule, briefly and truthfully.", "**Your choice.** Share personal facts only if you want to, but never give a false answer.", "**No lecture.** Don't argue the law; turn calmly back to the job.", "**Ask back.** The schedule, on-call or travel the role really needs."],
       basis: "frame",
       s: "eeoc_prohib eeoc_marital crowell va_2905"
