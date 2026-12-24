@@ -45,12 +45,15 @@ header.top { position: sticky; }
 .answer li, .answer p { max-width: none; }
 .answer pre, .answer .tw { overflow-x: auto; }
 @media (max-width: 40rem) {
+  .answer pre .gap { display: none; }
   .answer.iv .stack tr:first-child { padding-top: 0; }
   .answer.iv .stack td:first-child { font-weight: 600; }
   .answer.iv .stack td + td::before { content: attr(data-l) " "; font-size: inherit; }
 }
 /* A line of code that is too long for the screen goes on under its own beginning (LearnPage.hang). */
-.answer pre .ln { display: block; padding-left: var(--n); text-indent: calc(-1 * var(--n)); overflow-wrap: anywhere; }
+.answer pre .ln { display: block; padding-left: var(--n); text-indent: calc(-1 * var(--n)); white-space: pre-wrap; overflow-wrap: anywhere; }
+.answer pre .row { padding: 0; text-indent: 0; white-space: pre; }
+.answer pre .rem { display: inline-block; text-indent: 0; }
 .answer .ran { margin: 0 0 0.35rem; }
 .answer.text code { white-space: normal; overflow-wrap: anywhere; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .answer.text td code, .answer.text pre code { white-space: pre-wrap; }
@@ -462,9 +465,26 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
     return { open: open, rest: rest };
   }
 
-  // The lines of a piece of code. A line that goes on starts again under its second column, or 2 letters further in than it began.
+  // The lines of a piece of code. A line that is too long goes on under its last column that starts in the first 16 letters, or 2
+  // letters further in than it began. A drawing, and an output with 3 columns of single words, stays whole (row) and moves sideways.
+  // rem: a remark at the end of a line, which moves down as one piece. gap: the blanks before it. A phone leaves them out.
+  var REMARK = /( {2})( *)((?:#|--|\/\/) .*)$/, DRAWN = /[-=]{2}\+|\+[-=]{2}(?!>)|[│┌└├┬]|^\s*\|[ |]*\|\s*$/;
   function hang(code) {
-    return code.replace(/\n$/, '').split('\n').map(function (l) { var m = /^( *\S+(?: \S+)* {2,})\S/.exec(l), n = m && m[1].length <= 16 ? m[1].length : /^ */.exec(l)[0].length + 2; return '<span class="ln" style="--n:' + n + 'ch">' + (esc(l) || ' ') + '</span>'; }).join('');
+    var all = code.replace(/\n$/, '').split('\n'), row = [], from = 0;
+    all.concat('').forEach(function (l, i) {
+      if (/\S/.test(l)) return;
+      var part = all.slice(from, i), drawn = part.filter(function (x) { return DRAWN.test(x); }).length, cells = [], wide = 0;
+      part.forEach(function (x) { var c = x.replace(REMARK, '').trim().split(/ {2,}| +\| +/); if (c.length > 2) { wide++; cells = cells.concat(c); } });
+      if (drawn > 1 || (drawn || wide > 1) && wide * 2 >= part.length && cells.join(' ').split(' ').length < 1.6 * cells.length) part.forEach(function (x, k) { row[from + k] = x.length <= 100 && (DRAWN.test(x) || /\S {2,}\S|^ {8}| \| /.test(x)); });
+      from = i + 1;
+    });
+    return all.map(function (l, i) {
+      var start = /^ */.exec(l)[0].length, n = Math.min(start + 2, 16), column = / {2,}(?=\S)/g;
+      if (row[i]) return '<span class="ln row">' + esc(l) + '</span>';
+      column.lastIndex = start;
+      while (column.exec(l) && column.lastIndex <= 16) n = column.lastIndex;
+      return '<span class="ln" style="--n:' + n + 'ch">' + (esc(l).replace(REMARK, '$1<span class="gap">$2</span><span class="rem">$3</span>') || ' ') + '</span>';
+    }).join('');
   }
 
   // A command in the text: a line doesn't end inside a short part of it, or "free -h" would become "free -" and "h".
