@@ -1,6 +1,6 @@
 # 59. Certification, course and learner questions as a quick quiz (2026-12-23)
 
-Which questions of certifications, university courses and learners also come up in job interviews, for three roles in this order: AWS support engineer, AI engineer, developer. The result is 118 new quick quiz questions. Each one is a short work situation with one best answer and a reason for every option.
+Which questions of certifications, university courses and learners also come up in job interviews, for three roles in this order: AWS support engineer, AI engineer, developer. The result is 118 new quick quiz questions and 2 new answers. Each question is a short work situation with one best answer and a reason for every option.
 
 **Certification and course questions are not interview reports.** They don't change the ranking of any question on the site. The interview reports set the order below, and the other three sources only decide what to ask inside a topic.
 
@@ -114,7 +114,21 @@ In the order of the interview reports. Each topic also comes up in a certificati
 
 82 of the 118 carry the support role, 59 the DevOps role and 56 the role for data and AI jobs. The files wait in the shared notes folder until the rebuild of the site takes them in. `subjects.json` next to them gives the topic of each question.
 
-No new answer part has been written so far. The three other searches of tonight (notes 56 to 58) had already taken most of the gaps that showed up here.
+### Two new answers
+
+The site had no answer for them, courses or learners ask for them often, and interviews ask about TCP and Git. No report names these exact questions, so both are tagged Less important.
+
+- **How does TCP know how fast it may send?** Flow control and congestion control, slow start, and why one copy is slow on a fast line. File `network-topics-4.js`, topic `tcp`.
+- **Your push is rejected, because main has moved on. What do you do?** Fetch, pull, merge and rebase. File `devops-topics-7.js`, topic `git`.
+
+The other gaps that showed up here (paging, chunking, processes and threads in Python, few-shot prompts and more) belong to the three other searches of tonight, notes 56 to 58.
+
+### How the questions were checked
+
+- Three independent reviewers answered all 118 questions without seeing the key. All 118 answers matched it. Their notes led to corrections in 27 questions, for example an error name that the AWS CLI prints differently, and a statement that MySQL refuses while PostgreSQL runs it.
+- The Python and shell examples were run, and the statement about duplicates was run in SQLite.
+- In a copy of the site with all new files, `check-data.js` found no problem and the tests of the site passed.
+- The right option is the longest one in 22 of 118 questions, so its length gives nothing away.
 
 ## AWS facts that changed, found on the way
 
@@ -132,6 +146,7 @@ Older courses and question lists still teach the opposite.
 - **What students get wrong.** Course answers name the tempting option, but almost none gives the share of students who picked it.
 - **Windows and Microsoft 365** (26 reports) have no certification or course source in this search.
 - **Gaps in the courses:** CS 162 of Berkeley is nearly half of the operating system set. The database exams of CMU 15-445 couldn't be read. No exam had permissions, a full disk or the out-of-memory killer.
+- **One remark on MySQL.** That MySQL refuses the statement about duplicates (error 1093) couldn't be read in its manual, because the site blocks automated reading. A [Stack Overflow question](https://stackoverflow.com/questions/45494) with that error confirms it.
 - **CompTIA objectives** came from the host of its web pages, not from comptia.org itself.
 - **Tags by title.** Learner questions were sorted into topics by the words in their titles. The view counts per topic are approximate.
 
