@@ -6,11 +6,11 @@ The question of this note: what do interviewers ask for AI engineer, applied AI 
 
 ## In short
 
-- **521 reports** that the older question tables don't have, 433 of them from 2026 and the rest from 2025. A report is one page and its year. They name 175 different questions.
+- **521 reports** that the older question tables don't have, 433 of them from 2026 and the rest from 2025. A report is one page and its year. They name 176 different questions.
 - **The past project is the center of the interview.** 230 reports ask for one, more than for any other question. The follow-ups go down until the candidate can't explain a choice or a number.
 - **RAG and agents come next.** Explaining RAG (64), designing an agent (41), vector search (34), designing a RAG system (26).
 - **Coding has two forms.** 161 reports have a classic puzzle, and 115 have a practical task: fix a service, build in stages, write a small RAG pipeline, clean a CSV file, or build an app with an AI assistant.
-- **The site had no answer for 47 of the questions.** 35 new answers are written. 12 were left to the developer session. It has written answers for 11 of them and for some of the classic designs. A link shortener (2 reports) still has no answer of its own.
+- **The site had no answer for 48 of the questions.** 36 new answers are written. 12 were left to the developer session. It has written answers for 11 of them and for some of the classic designs.
 
 ## The questions with 10 or more reports
 
@@ -43,10 +43,10 @@ The question of this note: what do interviewers ask for AI engineer, applied AI 
 | 23 | What are embeddings, and how do you choose an embedding model? | 21 | 16 | `aieng#b-embed` |
 | 24 | What is the difference between LangChain and LangGraph, and when do you use which? | 19 | 17 | New: `aieng#a-graph` |
 | 25 | How do you give an agent short-term and long-term memory? | 19 | 15 | `aieng#a-state` |
-| 26 | Design a classic system: a link shortener, file storage, a scheduler or a ride service. | 18 | 15 | Partly new: the developer session |
-| 27 | What are the four ideas of object-oriented programming? Explain the SOLID principles. | 18 | 15 | New: the developer session |
-| 28 | What is the difference between generative AI and agentic AI? | 18 | 16 | New: `aieng#a-kinds` |
-| 29 | Present a system that you built, and defend your choices. | 18 | 8 | `se#present` |
+| 26 | What are the four ideas of object-oriented programming? Explain the SOLID principles. | 18 | 15 | New: the developer session |
+| 27 | What is the difference between generative AI and agentic AI? | 18 | 16 | New: `aieng#a-kinds` |
+| 28 | Present a system that you built, and defend your choices. | 18 | 8 | `se#present` |
+| 29 | Design a classic system: file storage, a scheduler, a ride service or a leaderboard. | 17 | 14 | Partly new: the developer session |
 | 30 | Would you use an agent framework or write the loop yourself? | 17 | 13 | `aieng#a-frame` |
 | 31 | When would you use several agents instead of one, and how do they work together? | 17 | 15 | New: `aieng#a-multi` |
 | 32 | Write a small RAG pipeline in Python. | 17 | 12 | New: `aieng#r-code` |
@@ -131,45 +131,46 @@ What interviewers call strong: a fixed test set, a metric, a limit that stops a 
 
 ## What was added
 
-Four files for `site/data/interview/`, with 35 questions. Each one has a spoken answer, a 30-second answer, five points, follow-ups, common mistakes and its sources. Every code example was run.
+Five files for `site/data/interview/`, with 36 questions. Each one has a spoken answer, a 30-second answer, five points, follow-ups, common mistakes and its sources. Every code example was run.
 
-| Question | Reports | Part | File `aieng-topics-` |
+| Question | Reports | Part | File |
 |---|---|---|---|
-| Walk me through an AI project that you built. | 230 | `aieng#ps-project` | 5 |
-| How does vector search work, and what does an index like HNSW change? | 34 | `aieng#r-index` | 5 |
-| How do you split documents into chunks, and how do you choose the size? | 24 | `aieng#r-chunk` | 5 |
-| What is MCP, and how is it different from function calling? | 22 | `aieng#a-mcp` | 6 |
-| What is the difference between LangChain and LangGraph, and when do you use which? | 19 | `aieng#a-graph` | 6 |
-| What is the difference between generative AI and agentic AI? | 18 | `aieng#a-kinds` | 6 |
-| When would you use several agents instead of one, and how do they work together? | 17 | `aieng#a-multi` | 6 |
-| Write a small RAG pipeline in Python. | 17 | `aieng#r-code` | 5 |
-| What is the difference between a bi-encoder and a cross-encoder, and when do you rerank? | 16 | `aieng#r-rerank` | 5 |
-| The conversation gets too long for the context window. What do you do? | 15 | `aieng#a-context` | 6 |
-| What is the difference between zero-shot, few-shot and chain-of-thought prompting? | 15 | `aieng#b-shots` | 7 |
-| How do you choose an LLM for a project? | 15 | `aieng#d-model` | 7 |
-| Your prototype works in the demo. What do you do before it goes to production? | 15 | `aieng#d-prod` | 7 |
-| How do you keep up with AI, when it changes every week? | 15 | `aieng#ps-news` | 8 |
-| Which metrics do you use for a RAG system, and what does each one tell you? | 15 | `aieng#r-metrics` | 5 |
-| What is LoRA, and how would you fine-tune a model with it? | 14 | `aieng#b-tune` | 8 |
-| Your agent sometimes picks the wrong tool or sends wrong inputs. How do you fix that? | 12 | `aieng#a-pick` | 6 |
-| What is the bias-variance trade-off, and what do you do about overfitting? | 11 | `aieng#b-fit` | 8 |
-| A step needs JSON from an LLM, and sometimes the output breaks the schema. What do you do? | 11 | `aieng#d-json` | 7 |
-| You run an open model on your own servers. What do you need, and what goes wrong? | 11 | `aieng#d-own` | 7 |
-| Which kinds of RAG do you know, and how do you choose between them? | 11 | `aieng#r-types` | 5 |
-| What is the difference between accuracy, precision and recall? | 10 | `aieng#b-measure` | 8 |
-| How does a neural network learn? Explain backpropagation. | 10 | `aieng#b-nn` | 8 |
-| You get a messy CSV file. How do you clean it? | 9 | `aieng#c-clean` | 8 |
-| Write k-means from scratch. How do you make the prediction step fast? | 7 | `aieng#b-scratch` | 8 |
-| You have to run 10,000 documents through an LLM. How do you do it? | 7 | `aieng#d-many` | 7 |
-| How do you evaluate an agent, compared with a normal chatbot? | 7 | `aieng#e-agent` | 6 |
-| What is the difference between BERT and GPT? | 6 | `aieng#b-enc` | 8 |
-| Design a voice agent that books appointments by phone. | 6 | `aieng#d-voice` | 7 |
-| Your documents are PDFs with tables, images and scans. How do you get them ready for RAG? | 6 | `aieng#r-parse` | 5 |
-| A user's question is vague, or it holds several questions at once. How does your search handle it? | 6 | `aieng#r-query` | 5 |
-| Design ChatGPT. | 3 | `aieng#d-chat` | 7 |
-| What is PCA, and when do you use it? | 2 | `aieng#b-pca` | 8 |
-| Would you cache the answers of an LLM? How? | 2 | `aieng#d-cache` | 7 |
-| Many users call a model on one GPU. How do you batch their requests? | 1 | `aieng#d-gpu` | 7 |
+| Walk me through an AI project that you built. | 230 | `aieng#ps-project` | `aieng-topics-5` |
+| How does vector search work, and what does an index like HNSW change? | 34 | `aieng#r-index` | `aieng-topics-5` |
+| How do you split documents into chunks, and how do you choose the size? | 24 | `aieng#r-chunk` | `aieng-topics-5` |
+| What is MCP, and how is it different from function calling? | 22 | `aieng#a-mcp` | `aieng-topics-6` |
+| What is the difference between LangChain and LangGraph, and when do you use which? | 19 | `aieng#a-graph` | `aieng-topics-6` |
+| What is the difference between generative AI and agentic AI? | 18 | `aieng#a-kinds` | `aieng-topics-6` |
+| When would you use several agents instead of one, and how do they work together? | 17 | `aieng#a-multi` | `aieng-topics-6` |
+| Write a small RAG pipeline in Python. | 17 | `aieng#r-code` | `aieng-topics-5` |
+| What is the difference between a bi-encoder and a cross-encoder, and when do you rerank? | 16 | `aieng#r-rerank` | `aieng-topics-5` |
+| The conversation gets too long for the context window. What do you do? | 15 | `aieng#a-context` | `aieng-topics-6` |
+| What is the difference between zero-shot, few-shot and chain-of-thought prompting? | 15 | `aieng#b-shots` | `aieng-topics-7` |
+| How do you choose an LLM for a project? | 15 | `aieng#d-model` | `aieng-topics-7` |
+| Your prototype works in the demo. What do you do before it goes to production? | 15 | `aieng#d-prod` | `aieng-topics-7` |
+| How do you keep up with AI, when it changes every week? | 15 | `aieng#ps-news` | `aieng-topics-8` |
+| Which metrics do you use for a RAG system, and what does each one tell you? | 15 | `aieng#r-metrics` | `aieng-topics-5` |
+| What is LoRA, and how would you fine-tune a model with it? | 14 | `aieng#b-tune` | `aieng-topics-8` |
+| Your agent sometimes picks the wrong tool or sends wrong inputs. How do you fix that? | 12 | `aieng#a-pick` | `aieng-topics-6` |
+| What is the bias-variance trade-off, and what do you do about overfitting? | 11 | `aieng#b-fit` | `aieng-topics-8` |
+| A step needs JSON from an LLM, and sometimes the output breaks the schema. What do you do? | 11 | `aieng#d-json` | `aieng-topics-7` |
+| You run an open model on your own servers. What do you need, and what goes wrong? | 11 | `aieng#d-own` | `aieng-topics-7` |
+| Which kinds of RAG do you know, and how do you choose between them? | 11 | `aieng#r-types` | `aieng-topics-5` |
+| What is the difference between accuracy, precision and recall? | 10 | `aieng#b-measure` | `aieng-topics-8` |
+| How does a neural network learn? Explain backpropagation. | 10 | `aieng#b-nn` | `aieng-topics-8` |
+| You get a messy CSV file. How do you clean it? | 9 | `aieng#c-clean` | `aieng-topics-8` |
+| Write k-means from scratch. How do you make the prediction step fast? | 7 | `aieng#b-scratch` | `aieng-topics-8` |
+| You have to run 10,000 documents through an LLM. How do you do it? | 7 | `aieng#d-many` | `aieng-topics-7` |
+| How do you evaluate an agent, compared with a normal chatbot? | 7 | `aieng#e-agent` | `aieng-topics-6` |
+| What is the difference between BERT and GPT? | 6 | `aieng#b-enc` | `aieng-topics-8` |
+| Design a voice agent that books appointments by phone. | 6 | `aieng#d-voice` | `aieng-topics-7` |
+| Your documents are PDFs with tables, images and scans. How do you get them ready for RAG? | 6 | `aieng#r-parse` | `aieng-topics-5` |
+| A user's question is vague, or it holds several questions at once. How does your search handle it? | 6 | `aieng#r-query` | `aieng-topics-5` |
+| Design ChatGPT. | 3 | `aieng#d-chat` | `aieng-topics-7` |
+| What is PCA, and when do you use it? | 2 | `aieng#b-pca` | `aieng-topics-8` |
+| Would you cache the answers of an LLM? How? | 2 | `aieng#d-cache` | `aieng-topics-7` |
+| Design a link shortener. | 2 | `design#shortlink` | `design-topics-7` |
+| Many users call a model on one GPU. How do you batch their requests? | 1 | `aieng#d-gpu` | `aieng-topics-7` |
 
 ## What couldn't be checked
 
@@ -186,4 +187,4 @@ Four files for `site/data/interview/`, with 35 questions. Each one has a spoken 
 
 ## Sources for the answers
 
-Each new part lists its own sources, 80 addresses in all. Facts come from the documents of Anthropic, OpenAI, Google, AWS, Microsoft, LangChain, the Model Context Protocol, vLLM, Ollama, Hugging Face, scikit-learn, pandas and NumPy, and from the papers behind the methods. The interview reports show what is asked, and never what is true.
+Each new part lists its own sources, 164 addresses in all. Facts come from the documents of Anthropic, OpenAI, Google, AWS, Microsoft, LangChain, the Model Context Protocol, vLLM, Ollama, Hugging Face, scikit-learn, pandas and NumPy, and from the papers behind the methods. The interview reports show what is asked, and never what is true.
