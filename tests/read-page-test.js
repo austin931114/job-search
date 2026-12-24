@@ -255,6 +255,9 @@ async function run(browser, base, name, size, check) {
   await open('job=support&kind=recruiter&time=1d&v=15', '.area'); await settled();
   check(say('the sheet for a recruiter call has no technical area'), await p.$$eval('[data-area]', (l) => l.map((b) => b.getAttribute('data-area'))).then((l) => l.includes('talk') && l.includes('hire') && !l.some((a) => /^(net|linux|web|aws|db|code)$/.test(a))));
   await shot('recruiter');
+  // The Leadership Principles stand in a file of their own, data/workstyles.js. Without it these lines would be empty.
+  await open('job=aws-support&kind=final&time=1d&v=60'); if (await p.$('[data-all]')) await p.tap('[data-all]'); await settled();
+  check(say('the final round of an Amazon job shows each Leadership Principle with its line'), await p.$$eval('tr', (l) => l.map((r) => r.innerText.replace(/\s+/g, ' ')).filter((t) => /^(Frugality Accomplish more with less|Earn Trust Listen, speak candidly|Dive Deep Stay close to the details)/.test(t.trim())).length) === 3);
   check(say('no script errors'), !errors.length, errors.slice(0, 3).join(' | '));
   await c.close();
 }
