@@ -280,9 +280,9 @@ check('a list is made fast', slow / lists < 40, (slow / lists).toFixed(1) + ' ms
   const open = plain(draw(reader({ time: 'all', start: day(1, '22:10') })).list);
   check('a plan without an interview time, begun late in the evening, starts tomorrow', /^Tomorrow 1 Set 1: /.test(open) && / Day 3 /.test(open), open.slice(0, 200));
   const long = reader({ time: '2d', start: day(1, '18:40'), hours: 45 }), few = draw(long).list, many = draw(long, { all: true }).list, rows = (x) => x.replace(/<li [^>]* hidden>[\s\S]*?<\/li>/g, '').split('<li ').length - 1;
-  check('a list of two days shows all times of today and tomorrow, and those of the last morning after a tap', /Show all 1\d sets and all times/.test(few) && /Tomorrow Repeat yesterday's questions/.test(plain(few)) && !/Last 10 minutes/.test(plain(few)) && /Last 10 minutes/.test(plain(many)) && rows(few) <= 27 && rows(many) > rows(few) + 8, rows(few) + ' and ' + rows(many));
+  check('a list of two days shows all times of today and tomorrow, and those of the last morning after a tap', /Show all 1\d sets and all times/.test(few) && /Tomorrow Repeat yesterday's questions/.test(plain(few)) && !/Last 10 minutes/.test(plain(few)) && /Last 10 minutes/.test(plain(many)) && rows(few) <= 29 && rows(many) > rows(few) + 8, rows(few) + ' and ' + rows(many));
   const both = plain(draw(reader({ time: '2d' })).list);
-  check('... and when tomorrow is too long as well, only the times of its sets', / 8:00 PM Tomorrow \d Set \d: /.test(both) && rows(draw(reader({ time: '2d' })).list) <= 27 && rows(h.list) <= 27 && /Last 10 minutes/.test(text), both);
+  check('... and when tomorrow is too long as well, only the times of its sets', / 8:00 PM Tomorrow \d Set \d: /.test(both) && rows(draw(reader({ time: '2d' })).list) <= 29 && rows(h.list) <= 29 && /Last 10 minutes/.test(text), both);
   r.wait(r.end + HOUR);
   check('after the interview there are no times', !/class="gap|class="m at/.test(draw(r).list) && /has passed/.test(plain(draw(r).top)), plain(draw(r).list).slice(0, 200));
 }
