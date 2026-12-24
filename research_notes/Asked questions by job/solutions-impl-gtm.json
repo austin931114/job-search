@@ -129,7 +129,7 @@
     },
     {
       "id": "IM-10",
-      "ref": "design#signin",
+      "ref": "web#web-authz",
       "jobs": [
         "implementation"
       ],
@@ -1835,7 +1835,6 @@
     "design#signin": {
       "ask": "A customer with 5,000 employees wants to use our product. How do they sign in?",
       "also": [
-        "What is the difference between authentication and authorization?",
         "How would you connect a customer's company accounts to our product?"
       ]
     },

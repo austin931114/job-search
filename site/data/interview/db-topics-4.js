@@ -119,6 +119,9 @@
       ] },
     isolation: {
       next: [
+        { q: "Which isolation levels are there, and what does each one stop?", a: "Four in the standard, from loose to strict. Read Uncommitted stops nothing: you can see changes that aren't committed. Read Committed stops dirty reads. Repeatable Read also makes sure that a row you read again hasn't changed. Serializable stops phantom reads too, as if the transactions ran one after another. The stricter the level, the more waiting or retries. [[pg_iso]]" },
+        { q: "What are a dirty read, a non-repeatable read and a phantom read?", a: "A dirty read sees a change that isn't committed and may be rolled back. A non-repeatable read finds a row changed when you read it a second time. A phantom read runs the same search again and finds other rows, because somebody added or removed some. So the first two are about one row, and the phantom is about the set of rows. [[pg_iso]]" },
+        { q: "Does Repeatable Read stop phantom reads?", a: "By the standard it doesn't have to, so it depends on the product. PostgreSQL works with a snapshot, one fixed picture of the data, and shows no phantoms at this level (tested in version 16). SQL Server's Repeatable Read locks the rows that you read, but not the gaps between them, so new rows can appear. There you need Serializable or Snapshot. [[pg_iso ms_iso]]" },
         { q: "What are the default levels?", a: "Read Committed in PostgreSQL, SQL Server and Oracle, and Repeatable Read in MySQL. In Read Committed, two queries in one transaction can disagree. [[pg_iso ms_iso ora_iso my_iso]]" },
         { q: "Would Repeatable Read have saved the purchase?", a: "In PostgreSQL yes, if the app retries, because it stops with error 40001 when somebody else changed your row. In MySQL no, because it updates the newest version, so read, calculate and write can still lose one. [[pg_iso my_read]]" },
         { q: "When do you need Serializable?", a: "When each change is fine alone, but together they break a rule, like two doctors who both sign off because the other is on call. In PostgreSQL only Serializable catches that, and the app must be ready to retry. [[pg_iso]]" },
@@ -331,7 +334,7 @@
       next: [
         { q: "A SQL Server customer says everything is slow. Where do you look first?", a: "At the running requests in `sys.dm_exec_requests` and their wait types. If one is blocked, follow the blocking session to the first one. [[ms_exec ms_block]]" },
         { q: "In Oracle, what is the difference between a switchover and a failover?", a: "A switchover is planned and loses nothing, and a failover is for a dead primary. Data Guard, Oracle's standby, can do both. [[ora_dg]]" },
-        { q: "Where do the old versions of a changed row go?", a: "PostgreSQL keeps them in the table until vacuum cleans up, and MySQL and Oracle keep them in undo. SQL Server uses a version store in `tempdb`, but only for features that need row versions, such as snapshot isolation. [[pg_vac my_purge ms_tempdb]]" }
+        { q: "Where do the old versions of a changed row go?", a: "PostgreSQL keeps them in the table until vacuum cleans up, and MySQL and Oracle keep them in undo. SQL Server uses a version store in `tempdb`, but only for features that need row versions, such as snapshot isolation. With Accelerated Database Recovery, which is always on in Azure SQL Database, the versions stay in the database itself. [[pg_vac my_purge ms_tempdb ms_adr]]" }
       ],
       deep: [
         "In SQL Server, each database has data files and a log file. tempdb is a system database that everyone shares, and it's created again at every start. [[ms_tempdb]]",

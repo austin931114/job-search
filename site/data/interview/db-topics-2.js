@@ -59,6 +59,7 @@
       points: ["It should show 20, so one purchase got lost.", "Both requests read 100, and the second write went over the first one.", "It's called a lost update, and at the default level a transaction alone doesn't prevent it.", "Let the database do the math in one statement, and only if the balance is high enough.", "Otherwise lock the row while reading it, or use a stricter level and retry when the database refuses."],
       table: { head: ["Level", "What you see", "Watch out for"],
         rows: [
+          ["Read Uncommitted", "By the standard, also changes that aren't committed yet: a dirty read. PostgreSQL treats this level as Read Committed. [[pg_iso]]", "In SQL Server and MySQL, you can act on data that is rolled back a moment later [[ms_iso my_iso]]"],
           ["Read Committed (default in PostgreSQL, SQL Server and Oracle)", "PostgreSQL and Oracle: what was committed when the statement started. SQL Server: by default, a reader waits for a writer. [[pg_iso ora_iso ms_iso]]", "Two queries in one transaction can disagree"],
           ["Repeatable Read (default in MySQL)", "The whole transaction works with one picture of the data. [[my_iso]]", "PostgreSQL fails with 40001 if someone changed your row. MySQL updates the newest version instead [[pg_iso my_read]]"],
           ["Serializable", "As if transactions ran one after another. [[pg_iso]]", "The app must be ready to retry"]

@@ -2,6 +2,14 @@
 
 This report covers four areas of the study site: code, ship, db and data. Part 1 lists wrong facts. Part 2 lists missing topics. The texts were read at commit `1059107c`. The line numbers were checked again at `2c4cd5da`. Paths start at `site/data/`.
 
+## What was done with it (2026-12-24)
+
+- **All 10 errors are corrected** on the site, and so are the three optional points. The line numbers below are from before the correction.
+- **The four must-have topics are added:** a new question `web#web-authz` (authentication against authorization), a new question `devops#conflict` (solving a merge conflict), three follow-ups and one table row in `db#isolation`, and two follow-ups and a better answer in `web#web-jwt`.
+- **Links:** the six rows of gap 1 and row IM-10 lead to `web#web-authz`, and rows 1126 and 1513 lead to `devops#conflict`.
+- **Places in the developer plan for 2 days:** `web#web-authz` is 81 and `devops#conflict` is 131. The first 110 are "enough", so the second one is extra. Only 2 reports name it.
+- **Still open:** the topics under "Useful" and the points under "Not confirmed".
+
 ## Result
 
 - **No answer is badly wrong.** There are 10 errors: 3 medium, 7 low. One more line is right today and could use an addition.

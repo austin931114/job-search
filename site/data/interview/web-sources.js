@@ -409,6 +409,8 @@ window.INTERVIEW.web = { id: "web", roles: ["support"], topic: "web", name: "Web
     iam_samlview: { t: "IAM: look at a SAML response in the browser",
       u: "https://docs.aws.amazon.com/IAM/latest/UserGuide/troubleshoot_saml_view-saml-response.html" },
     what_sso: { t: "AWS: what is single sign-on?", u: "https://aws.amazon.com/what-is/sso/" },
+    owasp_jwt: { t: "OWASP: JSON Web Tokens", u: "https://cheatsheetseries.owasp.org/cheatsheets/JSON_Web_Token_Cheat_Sheet.html" },
+    owasp_html5: { t: "OWASP: storage in the browser", u: "https://cheatsheetseries.owasp.org/cheatsheets/HTML5_Security_Cheat_Sheet.html" },
     owasp_pw: { t: "OWASP: storing passwords", u: "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html" },
     kms_dg: { t: "AWS KMS: data keys", u: "https://docs.aws.amazon.com/kms/latest/developerguide/data-keys.html" },
     sigv4: { t: "IAM: how AWS requests are signed", u: "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_sigv.html" },

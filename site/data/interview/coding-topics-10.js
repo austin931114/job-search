@@ -789,7 +789,7 @@
       ],
       next: [
         { q: "Why do you take the piece from the box that says \"mix\"?",
-          a: "Because that label is wrong too, so the box has only one kind in it. One piece then tells me all of it. If it is a nail, this is the nails box. The box that says \"screws\" can't be screws, and the nails are found, so it is the mix. The last one is screws. From any other box, a nail could come from the nails or from the mix, and I'd know nothing." },
+          a: "Because that label is wrong too, so the box has only one kind in it. One piece then tells me all of it. If it is a nail, this is the nails box. The box that says \"screws\" can't be screws, and the nails are found, so it is the mix. The last one is screws. Another box may not decide it. From the box that says \"screws\", a nail could come from the nails or from the mix. A screw would prove that it's the mix, but I can't count on that." },
         { q: "How do you know that 17 minutes is the best?",
           a: "The 10 must cross, so 10 minutes are fixed. The 5 should cross at the same time, or it costs extra. For that, somebody fast must already be on the other side to bring the lamp back. So 1 and 2 go first, and that leads to 17. A small program that tries all orders also finds 17 (tested)." },
         { q: "You don't know the answer. What do you do?",
@@ -797,7 +797,7 @@
       ],
       q: "Three boxes hold screws, nails and a mix, and every label is wrong. How many pieces must you take out to label them right?",
       a: "One piece is enough. The important fact is that every label is wrong. So the box that says \"mix\" isn't the mix. It has only screws or only nails, and one piece shows which. I take a piece from that box. Say it is a nail. Then this is the nails box. Now two boxes are left, with the labels \"screws\" and \"nails\". The one that says \"screws\" can't hold screws, and the nails are already found, so it must be the mix. The last one is then the screws. If the first piece is a screw, it works the same way with the names swapped. I wouldn't start with another box, because a nail from there could come from the nails or from the mix. Then I check it: there are only two ways to put all three labels wrong, and the one piece tells me which of the two it is. So with one piece I always know.",
-      short: "One piece is enough. Every label is wrong, so the box that says \"mix\" has only one kind in it. I take one piece from there. If it's a nail, that box is nails. The box that says \"screws\" can't be screws, so it's the mix, and the last one is screws. From any other box, one piece wouldn't tell me anything for sure.",
+      short: "One piece is enough. Every label is wrong, so the box that says \"mix\" has only one kind in it. I take one piece from there. If it's a nail, that box is nails. The box that says \"screws\" can't be screws, so it's the mix, and the last one is screws. A piece from another box might not decide it.",
       points: [
         "**Use the odd fact.** Every label is wrong, also \"mix\".",
         "**Start there.** The \"mix\" box holds only one kind.",
@@ -1160,7 +1160,7 @@
             "    }",
             "};"
           ].join("\n"),
-          note: "1,000 numbers went in and came out right, and AddressSanitizer found no mistake. Doubling keeps copies rare: 9 times for 1,000 numbers. In real code use `std::vector`." },
+          note: "1,000 numbers went in and came out right, and AddressSanitizer found no mistake. Doubling keeps copies rare: 9 arrays for 1,000 numbers, and 8 of them copied older ones. In real code use `std::vector`." },
         { title: "Compiled, interpreted, and in between",
           head: ["Way","What happens","Example"],
           rows: [

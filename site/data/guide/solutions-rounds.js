@@ -161,7 +161,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "h": "Short answer",
         "tier": "more",
         "ask": "Build a small API in Python with these endpoints.",
-        "p": "First I agree on the addresses, the answers and the errors. With FastAPI, POST creates and gives 201. GET gives 200, or 404 when nothing is there. The same thing twice gives 409, and a wrong value 422. Then I build one path from end to end, with a test, and show that it runs. Then the next one. At the end I say what is missing for real use: a database, sign-in, logs, and long lists sent in pages."
+        "p": "First I agree on the addresses, the answers and the errors. POST creates and gives 201. In FastAPI I set that with status_code=201, because the default is 200. GET gives 200, or 404 when nothing is there. The same thing twice gives 409, and a wrong value 422. Then I build one path from end to end, with a test, and show that it runs. Then the next one. At the end I say what is missing for real use: a database, sign-in, logs, and long lists sent in pages."
       },
       {
         "part": "points",

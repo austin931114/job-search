@@ -313,6 +313,8 @@ window.INTERVIEW.db = { id: "db", roles: ["support"], topic: "databases", name: 
       u: "https://helpcenter.veeam.com/docs/vbr/userguide/forward_incremental_backup.html?ver=13" },
     ms_tempdb: { g: "SQL Server", t: "tempdb",
       u: "https://learn.microsoft.com/en-us/sql/relational-databases/databases/tempdb-database?view=sql-server-ver16" },
+    ms_adr: { g: "SQL Server", t: "Accelerated Database Recovery",
+      u: "https://learn.microsoft.com/en-us/sql/relational-databases/accelerated-database-recovery-concepts" },
     ms_space: { g: "SQL Server", t: "tempdb use per session",
       u: "https://learn.microsoft.com/en-us/sql/relational-databases/system-dynamic-management-objects/sys-dm-db-session-space-usage-transact-sql" },
     ms_checkdb: { g: "SQL Server", t: "DBCC CHECKDB",

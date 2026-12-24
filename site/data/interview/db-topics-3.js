@@ -239,7 +239,7 @@
         rows: [
           ["Who is doing what?", "`pg_stat_activity` [[pg_act]]", "`SHOW FULL PROCESSLIST`", "`sys.dm_exec_requests` [[ms_exec]]. Oracle: `V$SESSION`"],
           ["What cost the most?", "`pg_stat_statements` [[pg_stmt]]", "`sys.statement_analysis` [[my_sys]]", "Query Store [[ms_qs]]. Oracle: an AWR report [[ora_awr]]"],
-          ["Old row versions", "In the table, cleaned by vacuum [[pg_vac]]", "Undo log, cleaned by purge [[my_purge]]", "Version store in tempdb [[ms_tempdb]]. Oracle: undo"],
+          ["Old row versions", "In the table, cleaned by vacuum [[pg_vac]]", "Undo log, cleaned by purge [[my_purge]]", "Version store in tempdb, or in the database itself with Accelerated Database Recovery [[ms_tempdb ms_adr]]. Oracle: undo"],
           ["Change log", "WAL [[pg_wal]]", "Redo log and binary log [[my_rec]]", "Transaction log [[ms_log]]. Oracle: redo log"],
           ["Take over", "A standby is promoted [[pg_fail]]", "A replica is promoted", "Always On groups. Oracle: Data Guard, switchover or failover [[ora_dg]]"],
           ["Default isolation", "Read Committed [[pg_iso]]", "Repeatable Read [[my_iso]]", "Read Committed in both [[ms_iso ora_iso]]"]

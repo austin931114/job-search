@@ -291,7 +291,7 @@
       ],
       breaks: [
         "**The inner function doesn't return anything.** Then every decorated function gives None (tested). Write `return func(...)`.",
-        "**`@retry` without brackets, although it takes settings.** The function lands in `times`, and the first call fails with a strange TypeError (tested). Write `@retry(times=3)`.",
+        "**`@retry` without brackets, although it takes settings.** The function lands in `times`. A call such as `load(7)` then raises nothing: it gives back a function instead of the result, and your code never ran. The error comes only later, when something uses that result. A call without an argument fails at once with a TypeError (tested). Write `@retry(times=3)`.",
         "**An async function.** `timed` measured 0.00 seconds, because it only created the coroutine (tested). The inner function must be `async` too and `await` the call.",
         "**Hiding too much.** Five decorators on one function are hard to read and to debug. Logging, access and caching are good uses; business rules aren't."
       ],
@@ -664,14 +664,15 @@
       more: [
         { title: "A value with its own rules (tested in Python 3.14)",
           code: [
+            "from decimal import Decimal",
+            "",
             "class Money:",
             "    def __init__(self, cents, currency='USD'):",
             "        self.cents, self.currency = cents, currency",
             "    @classmethod",
             "    def from_text(cls, text):             # a second way to make one: '12.50 EUR'",
             "        amount, currency = text.split()",
-            "        whole, part = amount.split('.')",
-            "        return cls(int(whole) * 100 + int(part), currency)",
+            "        return cls(int(Decimal(amount) * 100), currency)",
             "    @staticmethod",
             "    def is_currency(text):                # needs neither the object nor the class",
             "        return len(text) == 3 and text.isupper()",
@@ -690,7 +691,7 @@
             "    def __repr__(self):",
             "        return f'Money({self.cents}, {self.currency!r})'"
           ].join("\n"),
-          note: "`Money(1250, \"EUR\") == Money.from_text(\"12.50 EUR\")` is True, and a set keeps only one of the two. `NotImplemented` lets Python ask the other object, and then the answer to `m == 5` is simply False." },
+          note: "`Money(1250, \"EUR\") == Money.from_text(\"12.50 EUR\")` is True, and a set keeps only one of the two. `Decimal` also reads \"12.5\" and \"-0.50\" correctly, where cutting the text at the point would not. `NotImplemented` lets Python ask the other object, and then the answer to `m == 5` is simply False." },
         { title: "An object for `with` (tested)",
           code: [
             "class Timer:                              # works with \"with\"",
@@ -728,7 +729,7 @@
         { q: "When do you use a dataclass?",
           a: "When a class mainly holds values. Python writes the constructor, the text form and the comparison from the list of fields. With `frozen=True` nobody can change a field, and the object can be a dictionary key. For a list field I use `default_factory`, because a plain empty list as a default raises an error [[py-dataclasses]]. When the class has many rules and hidden data, I write it by hand." },
         { q: "What happens step by step when you write Money(5)?",
-          a: "Python calls `__new__` of the class, and that makes an empty object. If the result is a Money, Python calls `__init__` with the same arguments, and that puts the values in [[py-datamodel]]. Then I get the object. If `__new__` returns something else, `__init__` doesn't run. That's how some people build a singleton, but an object in a module is simpler." },
+          a: "Python calls `__new__` of the class, and that makes an empty object. If the result is a Money, Python calls `__init__` with the same arguments, and that puts the values in [[py-datamodel]]. Then I get the object. If `__new__` returns an object of another class, `__init__` doesn't run. A singleton is different: its `__new__` gives back the same object of the same class each time, so `__init__` runs again on every call and can reset the values (tested). An object in a module is simpler." },
         { q: "Why does an open file belong in a with block?",
           a: "Because the file is closed at the end, even when an error comes in the middle. Without it I'd need `try` and `finally`, and one forgotten close is a leak: after enough of them the system gives no more files. The same goes for locks, database connections and temporary folders." }
       ],

@@ -35,7 +35,7 @@
     "**`--init`** adds a small process that passes signals to its direct child. It helps if your app is process 1 and doesn't handle them. It doesn't fix a shell in between. [[d-runref tini]]",
     "**Logs can fill the disk.** The default log driver doesn't rotate them. Set `max-size` and `max-file`. [[d-log d-json]]",
     "**There's no memory limit** unless you set one. [[d-mem]]",
-    "**137, and `OOMKilled` is false.** The host itself may have run out of memory, and its kernel chose this process: `dmesg` shows it. Think of it first when two containers stop at the same moment. Also look at free disk space and at the log of the Docker daemon. `docker events --since 24h` shows stop and kill events with their times, and it still has the exit code after a restart.",
+    "**137, and `OOMKilled` is false.** The host itself may have run out of memory, and its kernel chose this process: `dmesg` shows it. Think of it first when two containers stop at the same moment. Also look at free disk space and at the log of the Docker daemon. `docker events --since 24h` shows stop and kill events with their times, and it still has the exit code after a restart. Docker returns only the last 256 events, so on a busy server the line may be gone. [[d-events]]",
     "**How do you look inside?** In a container that still runs, `docker exec -it NAME sh` opens a shell. Many small images have no shell. Then use `docker logs` and `docker inspect`, copy files out with `docker cp`, or start a second container with tools in the same network: `docker run -it --network container:NAME IMAGE`. [[d-runref]]"
   ]);
   add('dnet', [
@@ -47,7 +47,7 @@
     { q: "What are Docker's bridge, host and none network modes, and when would you use each?", a: "Bridge is the default: each container gets a private address on a virtual network of the host, and you publish ports to let others in. Host shares the host's network: the container gets no address of its own, and `-p` is ignored. None gives the container only a loopback interface, for jobs that need no network. ECS on EC2 has the same ideas as bridge and host, plus `awsvpc`, where each task gets its own network interface. [[d-bridge d-host]]" }
   ], [
     "On a network that you created, Docker runs a small DNS server at `127.0.0.11`. [[d-net]]",
-    "**To filter the traffic to a published port on the server itself,** put the rule into the `DOCKER-USER` chain. The rules that Docker makes for published ports come before those of `ufw`. [[d-pf]]"
+    "**To filter the traffic to a published port on the server itself,** put the rule into the `DOCKER-USER` chain. The rules that Docker makes for published ports come before those of `ufw`. [[d-pf]] This is the default setup with iptables. Docker's experimental nftables option has no such chain. [[d-nft]]"
   ]);
 
   // ---------------------------------------------------------------- Kubernetes

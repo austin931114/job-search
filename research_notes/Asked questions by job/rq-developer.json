@@ -13917,7 +13917,7 @@
   },
   {
    "id": "rq-developer-0993",
-   "ref": "web#web-oauth",
+   "ref": "web#web-authz",
    "jobs": [
     "swe"
    ],
@@ -15698,7 +15698,7 @@
   },
   {
    "id": "rq-developer-1120",
-   "ref": "web#web-oauth",
+   "ref": "web#web-authz",
    "jobs": [
     "swe"
    ],
@@ -15782,7 +15782,7 @@
   },
   {
    "id": "rq-developer-1126",
-   "ref": "devops#git",
+   "ref": "devops#conflict",
    "jobs": [
     "swe"
    ],
@@ -21200,7 +21200,7 @@
   },
   {
    "id": "rq-developer-1513",
-   "ref": "devops#git",
+   "ref": "devops#conflict",
    "jobs": [
     "swe"
    ],
@@ -21774,7 +21774,7 @@
   },
   {
    "id": "rq-developer-1554",
-   "ref": "web#web-oauth",
+   "ref": "web#web-authz",
    "jobs": [
     "swe"
    ],
@@ -24106,7 +24106,7 @@
   },
   {
    "id": "rq-developer-1719",
-   "ref": "web#web-oauth",
+   "ref": "web#web-authz",
    "jobs": [
     "swe"
    ],
@@ -26038,7 +26038,7 @@
   },
   {
    "id": "rq-developer-1857",
-   "ref": "web#web-oauth",
+   "ref": "web#web-authz",
    "jobs": [
     "swe"
    ],
@@ -31904,6 +31904,18 @@
   }
  ],
  "refs": {
+  "web#web-authz": {
+   "ask": "What is the difference between authentication and authorization?",
+   "also": [
+    "What is authentication, and which types have you used?"
+   ]
+  },
+  "devops#conflict": {
+   "ask": "How do you solve a merge conflict?",
+   "also": [
+    "What is the difference between a fork and a clone?"
+   ]
+  },
   "coding#bfs": {
    "ask": "How many islands are in this grid?",
    "also": [

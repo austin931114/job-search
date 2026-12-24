@@ -227,7 +227,11 @@
       ],
       next: [
         { q: "Can you cancel a JWT before it expires?",
-          a: "Not easily, because the API checks the signature and doesn't ask anyone. So keep the lifetime short, and cancel the refresh token." },
+          a: "Not by itself: the API checks the signature and doesn't ask anyone, so signing out doesn't stop a stolen copy. I keep access tokens short, such as 15 minutes, and cancel the refresh token. To end one at once, the server has to remember something: a list of blocked token IDs (the claim `jti`) that every API checks until the token expires. If the app often needs that, a normal session on the server is simpler. [[owasp_jwt]]" },
+        { q: "Where do you store the token in a browser?",
+          a: "Best in a cookie with `HttpOnly`, `Secure` and `SameSite`, because a script can't read it. Every script on the page can read `localStorage`, so one bad script (XSS) can steal the token. The browser sends a cookie by itself, so I also protect against calls from other sites (CSRF). `sessionStorage` ends with the tab, but scripts can read it too. [[owasp_html5]]" },
+        { q: "What is refresh token rotation?",
+          a: "Each time the app uses its refresh token, it gets a new one, and the old one stops working. If an old one comes back, two parties hold it, and one of them may be a thief. The server can't tell which, so it cancels the active one too, and the user signs in again. [[rfc-editor-rfc9700]]" },
         { q: "How does the API check a signature without a shared secret?",
           a: "The sign-in service signs with its private key and publishes the public key. The API downloads the public key and checks with it. [[c_verify]]" },
         { q: "What if someone changes the user ID inside the token?", a: "Then the signature no longer fits, and the API refuses it." },
@@ -235,6 +239,43 @@
         { q: "A token looks fine, but the API refuses it. What do you compare, in which order?", a: "The end time and the clock, then the issuer, then the audience, then the key ID and the algorithm, then the scopes. The first two are quick to see in the decoded token. One slash too many at the end of the issuer is enough to fail." },
         { q: "The identity provider changed its signing key, and about half of all sign-ins fail until the next deployment. Why?", a: "The error says \"unknown key ID\". The app loads the provider's public keys only once, when it starts. Servers that restarted lately have the new key, and the others don't, which explains the half. For now, restart the older servers. The fix: when a token names an unknown key ID (`kid`), get the key list again, but not more than so many times a minute, so that bad tokens cannot cause endless requests. [[j_oidc]]" },
         { q: "The same app sometimes gets a 403 instead. What is the difference, and how do you tell which one you have?", a: "A 401 means that the server did not accept the sign-in data: none came, or the token is expired or not valid. A 403 means that the server knows the user and still says no. That points to groups, scopes or a policy, not to signing in. A quick test: use the same token for a harmless read. If that works, the token is good, and a right is missing. For the 401, also check the clock of the device. [[c_refresh]]" }
+      ] },
+    { id: "web-authz", group: "web", imp: "more", title: "Authentication and authorization",
+      terms: ["authn-authz", "http-401", "http-403", "role-based-access"],
+      what: "**Authentication** asks who you are. **Authorization** asks what you may do. The first happens when you sign in, and the second at every request. [[rfc-editor-rfc9110]]",
+      why: "Seven candidate reports name this question, most of them in these few words. The two get mixed up because both can end in an error page, and the fix is different.",
+      table: { head: ["", "Authentication", "Authorization"],
+        rows: [
+          ["Question", "Who are you?", "May you do this?"],
+          ["Proof", "A password, a passkey, a second factor, a valid token", "Roles, scopes, and rules about each record"],
+          ["When it fails", "401: sign-in data is missing or not valid", "403: the server understood, and still refuses"],
+          ["The fix", "Sign in again, or renew the token", "Somebody grants the right. Signing in again doesn't help"]
+        ] },
+      breaks: [
+        "**Checking the role only in the page.** A hidden button stops nobody. Anyone can call the API directly, so the server has to check.",
+        "**Checking the role, but not the record.** Every customer may read orders, but only their own. If the API trusts the number in the address, `/orders/1002` shows somebody else's order. [[cheatsheetseries-insecure-direct-object-referenc]]",
+        "**Mixing up the codes.** The name of 401 is Unauthorized, but it is about authentication. 403 is about authorization."
+      ],
+      checks: [
+        "Read the status code first. A 401 sends you to the sign-in and the token, a 403 to roles, scopes and rules.",
+        "Compare with a user for whom it works: same address, other role?"
+      ],
+      q: "What is the difference between authentication and authorization?",
+      a: "Authentication asks who you are, and authorization asks what you may do. Take an online shop. I sign in with my password and a second factor, and the shop knows that it's me. That's authentication. Then I open an order. The server checks if this order is mine, and if my role may see it. That's authorization, and it happens again at every request. The errors tell them apart. If my sign-in is missing or has expired, the API answers 401, and signing in again helps. If it knows me and still refuses, it answers 403, and then somebody has to give me the right. It may also answer 404, so that I don't learn that the order exists. A common mistake is to only hide the button in the page. The server has to check, because anyone can call the API directly.",
+      basis: "know",
+      short: "Authentication asks who you are, and authorization asks what you may do. In a shop, my password and a second factor prove that it's me. When I open an order, the server checks if it's mine and if my role may see it, at every request. A missing or expired sign-in gives 401. If the server knows me and still refuses, it's 403. Hiding a button in the page is not authorization.",
+      points: [
+        "Authentication: who are you? Authorization: what may you do?",
+        "First the sign-in, then a check at every request.",
+        "401 is a problem with the sign-in, and 403 is a missing right.",
+        "The server checks the role and also the single record.",
+        "Hiding a button in the page protects nothing."
+      ],
+      next: [
+        { q: "Which kinds of authentication have you used?", a: "Name the ones that you know, and say when each one fits. A password with a second factor, or a passkey, for people. Sign-in with a company account or Google, so that the app never holds a password. A session cookie or a token after the sign-in. An API key or client credentials between two servers." },
+        { q: "When would you answer 404 instead of 403?", a: "When even the fact that the record exists is private. A 403 tells a stranger that there is something at this address. The standard for HTTP allows a 404 here. [[rfc-editor-rfc9110]]" },
+        { q: "How do OAuth and OpenID Connect fit in?", a: "OAuth 2.0 is about authorization: an app gets a token with limited rights. OpenID Connect adds authentication on top: an ID token that says who signed in. [[j_oauth j_oidc]]" },
+        { q: "Roles, or rules about each record?", a: "Mostly both. A role, such as viewer or admin, says what kind of thing you may do. A rule about the record says on which ones: your own orders, or those of your customer. Start with nothing allowed, and check both on the server." }
       ] },
     { id: "web-oauth", group: "web", imp: "more", title: "OAuth 2.0 and OpenID Connect",
       terms: ["oauth-2", "oidc", "access-token", "authorization-code-grant", "callback-url", "scope"],

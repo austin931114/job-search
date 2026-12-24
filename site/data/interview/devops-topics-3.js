@@ -192,7 +192,7 @@
       points: ["Get production working first, by deploying the last good version.", "Take the change out with `git revert`, which adds a new commit, so everybody's history still fits together.", "For a merge commit, add `-m 1` to say which side to keep.", "Don't reset main and force a push, because somebody's work could get lost.", "If the author fixes the same branch, they first have to revert your revert, or only the new commits come in."],
       ex: { label: "A merge conflict", code: "<<<<<<< HEAD\ntimeout=30\n=======\ntimeout=60\n>>>>>>> feature", note: "The upper part is your branch, and the lower part is the one you're merging in. Keep what's right, delete the three marker lines, then `git add` and `git commit`. [[git-conflict]]" },
       breaks: [
-        "**A forced push over a colleague's work.** Use `--force-with-lease`, which stops if the branch has moved since you looked. Better still, protect the main branch. [[git-push g-protect]]",
+        "**A forced push over a colleague's work.** Use `--force-with-lease`, which stops if the branch has moved since your last fetch. Better still, protect the main branch. [[git-push g-protect]]",
         "**A clean merge, and the code is broken.** One side renamed a function, and the other side still calls the old name. Git can't see that. Tests can. [[git-conflict]]",
         "**`git reset --hard`** overwrites your files. Changes that you never committed are gone. [[git-reset]]",
         "**A committed password.** A new commit that deletes it doesn't help, because it's still in the history. Replace the password first. [[g-remove]]",

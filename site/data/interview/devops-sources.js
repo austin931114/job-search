@@ -69,6 +69,8 @@ window.INTERVIEW.devops = {
     "k-api": { t: "kube-apiserver", g: "Kubernetes", u: "https://kubernetes.io/docs/reference/command-line-tools-reference/kube-apiserver/" },
     "k-cordon": { t: "kubectl cordon", g: "Kubernetes", u: "https://kubernetes.io/docs/reference/kubectl/generated/kubectl_cordon/" },
     "k-create": { t: "kubectl create deployment", g: "Kubernetes", u: "https://kubernetes.io/docs/reference/kubectl/generated/kubectl_create/kubectl_create_deployment/" },
+    "d-events": { t: "docker system events", g: "Docker", u: "https://docs.docker.com/reference/cli/docker/system/events/" },
+    "d-nft": { t: "Docker with nftables", g: "Docker", u: "https://docs.docker.com/engine/network/firewall-nftables/" },
     "k-events": { t: "kubectl events", g: "Kubernetes", u: "https://kubernetes.io/docs/reference/kubectl/generated/kubectl_events/" },
     "k-explain": { t: "kubectl explain", g: "Kubernetes", u: "https://kubernetes.io/docs/reference/kubectl/generated/kubectl_explain/" },
     "k-logs": { t: "kubectl logs", g: "Kubernetes", u: "https://kubernetes.io/docs/reference/kubectl/generated/kubectl_logs/" },

@@ -24032,7 +24032,7 @@
   },
   {
    "id": "rq-ai-engineer-1684",
-   "ref": "web#web-jwt",
+   "ref": "web#web-authz",
    "jobs": [
     "swe",
     "ai-eng"
@@ -30202,9 +30202,7 @@
   },
   "web#web-jwt": {
    "ask": "How do you protect the endpoints of your API with tokens?",
-   "also": [
-    "What is the difference between authentication and authorization?"
-   ]
+   "also": []
   },
   "ginf-frontend": {
    "ask": "How do you show a streamed answer in the browser without flicker?",
