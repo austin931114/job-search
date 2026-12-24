@@ -99,7 +99,7 @@ Each difference was settled from a primary source. The cards were read again on 
 - **iManage, card to change:** about 4,000 customer organizations (its release of 2026-08-24), not 4,500.
 - **Micron, card to change:** the payback of more than 10 times on AI came mainly from manufacturing yield and output.
 - **Torc, card to change:** Texas has required an authorization since 2026-05-28, and lists Torc with 32 vehicles (state report, 2026-12-14).
-- **Trackit, Databento and Kin:** the primers use the newest figures (22 modules, 23/5 trading from 2026-12-06, more than 250,000 home policies). Their cards state nothing that conflicts.
+- **Trackit and Databento:** the primers use the newest facts (22 modules, and 23/5 trading from 2026-12-06). Their cards state nothing that conflicts.
 
 In a file of another session: `site/data/interview/industry-fin.js` calls MeridianLink's software "for about 2,000 lenders". "More than 1,800 community financial institutions (August 2026)" is right.
 

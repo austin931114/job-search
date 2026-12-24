@@ -2319,7 +2319,7 @@ window.GUIDE = (window.GUIDE || []).concat([
             [
               "Trips on US public transit",
               "8.1 billion in 2025, up 6.0%",
-              "2026-04-08, APTA"
+              "2026-04-08, APTA, read in a search result"
             ],
             [
               "Random drug testing rate",
@@ -2846,7 +2846,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "h": "Key points",
         "ul": [
           "**The market:** business events drew $1.3 trillion of direct spending worldwide in 2025, 12.2% more than in 2019 (Events Industry Council study). US trade shows recover more slowly: 6.4% under 2019 in 2025 (CEIR index, an industry measure). Neither number measures event software.",
-          "**Competitors:** Cvent, owned by Blackstone since 2023, says 34,000+ organizations use it, and it bought the webinar company ON24 for about $400 million (closed 2026-04-01). Gartner's 2026 report named RainFocus, Cvent and vFairs Leaders, its top group, and Bizzabo a Visionary.",
+          "**Competitors:** Cvent, owned by Blackstone since 2023, says 34,000+ organizations use it, and it bought the webinar company ON24 for about $400 million (closed 2026-04-01). By the vendors' own releases, Gartner's 2026 report named RainFocus, Cvent and vFairs Leaders, its top group, and Bizzabo a Visionary.",
           "**What changed:** AI agents reached event tools. RainFocus launched Nexus agents (2026-01-20), MCP connections, a standard way for AI agents to reach event data (2026-07-08), and an Anthropic Connector for running events from Claude (2026-11-10), plus a Base module for small events (2025-12-17).",
           "**RainFocus's position:** founded in 2013 in Utah, backed by JMI Equity and a KKR-led round (2021), with no newer round found. It says its revenue grew 151% from 2022 to 2025 (Deloitte Fast 500, 2026-11-19); revenue itself is not public."
         ],

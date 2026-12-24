@@ -182,6 +182,8 @@
       ],
       q: "The hiring manager at a Taiwanese firm asks: \"Do you have any questions for us?\"",
       a: "Yes, a few. First, what language do team meetings usually run in, and how much of the work is with the team in Taiwan? Second, what time do meetings with headquarters usually happen, Eastern time, and is there an on-call rotation? Third, is there a training period in Taiwan, and if so, how long is it, and is it for everyone in this role? And last, what would make someone in this role successful in the first six months, from your point of view? I'm asking because I'd like to work closely with headquarters, and I want to be sure I can plan for the hours and the travel.",
+      short: "Yes, a few: what language do team meetings usually run in, and how much of the work is with the team in Taiwan? What time are meetings with headquarters, Eastern time, and is there on-call? Is there a training period in Taiwan, and how long is it? And what would make someone successful in this role in the first six months?",
+      points: ["**Meeting language.** Chinese or English, and how much of the work is with Taiwan.", "**Headquarters hours.** When calls with headquarters happen, Eastern time, and any on-call.", "**Training abroad.** Whether there is a training period in Taiwan, and how long.", "**Success.** What makes someone successful in the first six months."],
       basis: "sample",
       s: "tsmc_post foxconn_post cna_fair wj_suits howington bis_deemed doj_dsp tiktok_jv"
     },
@@ -190,6 +192,7 @@
       group: "mandarin",
       imp: "less",
       title: "The Mandarin check, and bilingual roles",
+      why: "It matters only for bilingual roles, or teams that work with headquarters in Taiwan or China. Most checks are informal: the interviewer switches to Mandarin for a few minutes, so the risk is claiming a level you can't show.",
       what: "Most language checks are informal: the recruiter or the hiring manager switches to Mandarin, or asks you to talk in Chinese for a few minutes. Some employers buy short tests: test vendors sell AI-scored speaking tests (described here only from the vendors' own material), and official ACTFL ratings come only from ACTFL's own tests, given by Language Testing International. [[actfl]] LinkedIn's level words echo the US government's ILR scale. Limited working matches ILR 2. Professional working, full professional, and native or bilingual are usually read as ILR 3, 4 and 5, which the ILR itself calls General Professional, Advanced Professional and Functionally Native. [[ilr li_levels]] EEOC guidance allows a requirement to speak another language only when the job needs it. [[eeoc_no]]",
       table: {
         head: ["The posting says", "Roughly means", "What they will check"],
@@ -220,6 +223,8 @@
       ],
       q: "\"Our team works with headquarters in Taiwan. How would you rate your Mandarin, and how have you used it at work?\"",
       a: "[Your true level, for example: Mandarin is my native language / I speak Mandarin at a professional working level], so speaking and listening are [at that level]. I read and write [Traditional characters fluently], and I read [Simplified characters well, though I write them more slowly]. At work, I've used it [where you really used it: with a client, a vendor, a team in Asia], for example when I [one true example]. I'm used to switching between the two languages, so in a meeting I can explain a technical point in Mandarin and then write the follow-up in English for the US team. If it helps, we can switch to Mandarin now for a few minutes, and you can judge for yourself.",
+      short: "I speak Mandarin at [your true level, such as a native or professional working level]. I read and write [Traditional characters fluently], and I read [Simplified well, though I write it more slowly]. At work I've used it [with a client, a vendor or a team in Asia], for example when I [one true example]. If it helps, we can switch to Mandarin now for a few minutes.",
+      points: ["**True level.** Your real level, in the words recruiters use.", "**Reading and writing.** Which script you read and write well: Traditional, Simplified or both.", "**Used at work.** One true example with a client, a vendor or a team.", "**Both languages.** You can explain in Mandarin and write the follow-up in English.", "**Offer a check.** Invite them to switch to Mandarin for a few minutes."],
       basis: "frame",
       s: "actfl ilr eeoc_no"
     },
@@ -228,6 +233,7 @@
       group: "mandarin",
       imp: "less",
       title: "Mandarin terms for your field",
+      why: "It matters only for interviews in Mandarin. Most core software, data and AI words differ between Taiwan and the mainland [[cg_it]], and a few, such as the word for a document, can make a mainland team hear the wrong thing.",
       what: "Most core software, data and AI words differ between Taiwan and the mainland, and so do some everyday work words that matter in an interview, such as project, support, quality and user. [[cg_it]] Many supply chain and data center words are the same word in both places, in a different script. AI words are still settling: in March 2026 the mainland's terminology committee released 词元 (cíyuán) for trial use as the name for an LLM token [[gmw]], and its published term for an agent is 智能体 (zhìnéngtǐ). [[termonline]] In Taiwan a token is often just \"token\"; Taiwan's term database lists 符記 (fújì) among several forms. [[naer]] The Note column marks the mainland words that Taiwan does not use. With a mainland team, a speaker from Taiwan is understood with Taiwan words, but switching the top pairs sounds natural and avoids small confusions.",
       table: {
         head: ["English", "Taiwan (Traditional)", "Mainland (Simplified)", "Note"],

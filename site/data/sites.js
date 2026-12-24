@@ -59,7 +59,6 @@ window.SITES = {
   "genai.owasp.org": "OWASP GenAI",
   "gaishishukatsu.com": "Candidate reports (in Japanese)",
   "fetch.spec.whatwg.org": "Fetch standard",
-  "easoncao.com": "Eason Cao's blog (in Chinese)",
   "docs.stripe.com": "Stripe documentation",
   "docs.slack.dev": "Slack documentation",
   "docs.openstack.org": "OpenStack documentation",

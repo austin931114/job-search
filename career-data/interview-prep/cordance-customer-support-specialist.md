@@ -109,8 +109,9 @@ Study sheet for the job family: [Support engineer at a software company](../../s
 In order of importance:
 - More important: [First reply, updates and handover](../../site/subject.html?id=reply) `reply`: tracking open issues with clear follow-up is named, and a 30-minute turnaround is promised ([1] [8]).
 - More important: [Windows accounts, PCs and the IT service desk](../../site/subject.html?id=it-desk) `it-desk`: read its part on tickets, priorities and changes, and its ITIL terms: many tickets at once is required, and ITIL or help desk coursework is a plus; skip the Windows and PC parts.
+- More important: [Customer training: run a session, build a program, prove adoption](../../site/subject.html?id=training) `training`: leading trainings and webinars on product features is required: a 45-minute remote session in Teams or Zoom, from the agenda to the follow-up note.
 - More important: [The mock demo](../../site/subject.html?id=demo) `demo`: leading trainings and webinars on product features is required; a training is a demo with a lesson plan.
-- More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: simplifying complex issues for non-technical users is named; its "teach me something" part is the closest the site has to a short training.
+- More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: simplifying complex issues for non-technical users is named; its "teach me something" part practices a short lesson.
 - More important: [Written answers and ticket exercises](../../site/subject.html?id=writing) `writing`: email and ticket replies, knowledge base articles and FAQs are named; it covers help articles.
 - More important: [Angry customers, and saying no](../../site/subject.html?id=angry) `angry`: prompt, courteous and empathetic handling is named.
 - More important: [The interviewer plays the customer](../../site/subject.html?id=roleplay) `roleplay`: phone support is named, and a mock call is a possible step [inferred from JD].
@@ -130,6 +131,7 @@ In order of importance:
 - Less important: [Support interviews, round by round](../../site/subject.html?id=rounds-support) `rounds-support`: how support loops run elsewhere; no Cordance support report.
 - Less important: [Products of six employers: Outreach, Affirm, Ramp, NetSuite, Rescale, Schneider Electric](../../site/subject.html?id=products) `products`: its Schneider Electric order-to-cash part explains ERP orders, ship-tos, prices and backorders behind likely tickets [inferred]; no reports either way.
 - Less important: [Connect two systems](../../site/subject.html?id=design-connect) `design-connect`: ERP sync tickets [inferred from the Aldrich product pages]; no reports either way.
+- Less important: [Integration platforms: iPaaS, managed ELT and system flows](../../site/subject.html?id=ipaas) `ipaas`: the distributor web store tied to the ERP: wrong contract prices, stock that did not sync, web orders missing in the ERP, ship-tos, and invoice payments and dunning [inferred from the Aldrich product pages]; no reports either way.
 - Less important: [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile`: a price or an invoice that differs between the site and the ERP [inferred]; no reports either way.
 - Less important: [Implementation delivery: test, go live, hand over](../../site/subject.html?id=pm-implement) `pm-implement`: read its parts on hypercare and on users who resist: new customers come to support after go-live [inferred]; change management came up only in a President-level loop ([17]), and the posting does not name implementation.
 - Less important: [The browser: cookies, CORS and developer tools](../../site/subject.html?id=browser) `browser`: web store problems in a buyer's browser [inferred]; no reports either way.
@@ -145,10 +147,7 @@ In order of importance:
 Changed on 2026-12-23 (review): `demo` and `explain` moved up, because training delivery is required and is a gap; `pm-implement` and `leader` moved to Less important, because the posting does not name them and the reports behind them come from a President-level loop; `ind-saas` and `hire-follow` were added; the reasons for `onboarding`, `why` and `hire-manager` were corrected to match the reports.
 
 Missing from the site (checked 2026-12-23 with a grep of site/data/subjects.js and the subject id list, and of the guide texts behind the subjects):
-- Running a live remote customer training or webinar of 30 to 60 minutes: an agenda, a hands-on part in Teams or Zoom, checks that people follow, questions, the recording and a follow-up note. `explain` has a three-minute "teach me something", `tam-account` a ten-minute one, and `demo` defines a hands-on workshop as a term; no subject explains how to plan and run a full session. The word webinar appears 6 times on the site, none about running one.
-- Distributor ecommerce tied to an ERP, from the support side: why a buyer sees the wrong contract price, stock that did not sync, a web order missing in the ERP, a missing ship-to. No match for punchout, PIM or B2B store, and the 3 hits for distributor are about other things; `products` covers ERP order-to-cash in SAP, not the web store.
-- Epicor Prophet 21, TrulinX and Acumatica, the ERPs behind the tickets: no match for any of them.
-- Online invoice payments and dunning: a payment that did not post to the ERP, partial payments, reminder emails for past-due invoices. No match for dunning or an invoice portal.
+- Epicor Prophet 21, TrulinX and Acumatica, the ERPs behind the tickets, narrowed on 2026-12-23: Integration platforms: iPaaS, managed ELT and system flows (`ipaas`) now names them and says what the web store syncs with them (prices, stock, ship-tos, orders and payments), but no subject shows any of them on its own screens.
 - Not missing: Kayako has no match, but `worktools` covers Zendesk and Freshdesk, which work the same way.
 
 ## Gaps and how to answer them (Less important)

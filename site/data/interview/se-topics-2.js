@@ -604,6 +604,8 @@
       ],
       q: "You have planned for half an hour around hourly data. Now you hear that it arrives only once a week. What do you do?",
       a: "\"All right. So hourly data is gone, and we get one file a week. Let me see what survives.\" The person and the goal haven't changed. The store manager still wants fewer empty shelves. What dies is the alert during the day, because we can't see the day. So I ask, \"Is there anything we do see daily? Deliveries, or a photo of the shelf?\" If there is, a small daily signal may be worth more than the big weekly file. If there isn't, I change the decision that we support. Instead of \"What is empty now?\" we answer, \"What should we order more of for next week?\" A weekly file is good enough for that. I say what we lose. \"We'll no longer catch a surprise on a Tuesday.\" And I'd note one step for later: find out why it comes once a week. Sometimes it's only a setting that nobody has touched in years. Then we could have the first plan after all.",
+      short: "I say what I heard and what survives: the store manager and the goal stay the same, but the alert during the day dies. I ask if anything arrives daily, like deliveries; if not, I change the decision we support, from what is empty now to what to order more of next week. I say what we lose. And I note one step for later: find out why it comes weekly.",
+      points: ["**What I heard.** Say the new fact back: one file a week, not hourly.", "**What still holds.** The user and the goal stay the same.", "**What changes.** The daytime alert dies; look for a daily signal, or support a weekly decision.", "**The cost.** Say what you lose, such as a surprise on a Tuesday.", "**Check next.** Find out why it comes weekly; it may be an old setting."],
       basis: "sample",
       s: "exaws tally dg_fde"
     },
@@ -656,6 +658,8 @@
       ],
       q: "You get the documentation of a tool that you have never seen, and an hour. How do you spend the first ten minutes?",
       a: "I read, even if it feels slow. First the task, twice, because it tells me which part of the document matters. Then the headings, and I choose two sections. I skip the history and the options. Then I take the smallest example in the document and run it, or follow it by hand. I want to see one thing go in and one thing come out. After that I say it back to you. \"So a rule has a filter and an action, and rules run from top to bottom. Is that right?\" If I'm wrong, I want to know it now. Then I ask one precise question, the one that the document doesn't answer. And I say my first step: \"I'll make it work for one record, then for the whole file.\" For the rest of the hour I work in small steps and run each one. If I'm stuck for more than three minutes, I say where, and what I've ruled out. That's also how I'd work in the first week with a customer's system.",
+      short: "I read the task twice, because it tells me which part of the document matters. Then I scan the headings, pick two sections, and run the smallest example to see one thing go in and one come out. I say back how I think it works and ask one precise question. Then I say my first step: one record, then the whole file.",
+      points: ["**Task first.** Read it twice; it shows which part of the document matters.", "**Two sections.** Scan the headings; skip the history and the options.", "**One example.** Run or trace the smallest one: one thing in, one thing out.", "**Say it back.** State how it works, then ask one precise question.", "**Small steps.** One record, then the whole file; if stuck over three minutes, say where."],
       basis: "know",
       s: "dg_fde"
     },
@@ -701,6 +705,8 @@
       ],
       q: "It is nine o'clock on your trial day. They give you a customer's messy export and say, \"Help them with this.\" What do you do first?",
       a: "I don't open the file yet. I ask three questions. \"Who sent this, and what are they trying to do this week?\" \"Are there real names in it, where may I open it, and may it go into an AI tool?\" And, \"What would make you say at five o'clock that it was a good day?\" Say a customer wants to see which orders arrive late, and the export has 12 columns that nobody explained. Now I look at the file for 15 minutes. How many rows, which dates, what is empty, what comes twice? I write down three things that I don't understand, and I ask them all at once, so I don't disturb you ten times. By eleven I want something ugly that runs: read the file, clean two columns, print the late orders. I show it to you right away, and to the customer if I may. \"Is this list right? Which of these would you have known already?\" The answer decides my afternoon. I fix the one thing that matters most to them, and I leave the rest on a list. At four I stop building. I write down how to run it, what it gets wrong, and what I'd do next week. Then I show it, and I ask what you would have done differently.",
+      short: "I don't open the file yet. I ask who sent it and what they're trying to do, whether it has real names and may go into an AI tool, and what would make five o'clock a good day. Then I study the file for 15 minutes and ask my questions all at once. By eleven I show something ugly that runs, and their answer decides my afternoon.",
+      points: ["**Ask before opening.** Who sent it, what they want this week, and what a good day means.", "**Data rules.** Real names? Where may I open it? May it go into an AI tool?", "**Look, then ask once.** 15 minutes on the file, then three questions together.", "**Ugly by eleven.** Something small that runs, shown at once; their answer sets the afternoon.", "**Stop at four.** Write how to run it, what it gets wrong, and what comes next."],
       basis: "know",
       s: "tally zymbly arini prompting posthog"
     },
@@ -709,6 +715,7 @@
       group: "similar",
       imp: "more",
       title: "Solutions architect",
+      why: "It is the closest relative of the solutions engineer: many postings with this title are solutions engineer jobs, and GitLab's solutions architect panel is a discovery and a demo. [[gl_panel]] At AWS the job has more design and more breadth, and the phone round goes wide. [[aws_sa ac_aws raj]] Bluffing is worse than a gap, so have an honest answer ready for a service that you have not used. [[kore1]]",
       terms: ["solutions-architect", "non-functional-requirement", "rto", "rpo"],
       see: "design#t-app design#t-clouds design#t-recovery",
       what: "This is the closest relative. At GitLab and Databricks it is a pre-sales job, much like a solutions engineer. At AWS the account solutions architect advises the customer from the first meeting through production and after, so the job is before and after the sale, with more design and more breadth. [[aws_sa]] Microsoft's cloud solution architect sits in its customer success organization and works mostly after the sale. [[ms_csa]]",
@@ -747,6 +754,8 @@
       ],
       q: "They ask about a cloud service that you have never used. What do you say?",
       a: "\"I haven't used that one in a project. Let me tell you what I'd expect, and then how I'd check.\" Then I reason from something I know. \"From the name and from what you've said, it's a managed queue. So I'd expect that messages are kept until a worker confirms them, and that a message can arrive twice. If that's right, my worker has to handle repeats, and I'd keep a list of ids that are already done.\" Then I say where I'm unsure. \"What I don't know is how long it keeps a message, and what it costs at your size. I'd look up both before I put it in front of a customer.\" That takes less than a minute. It's honest, and it still shows how I think. What I try not to do is hide it. The next question goes one level deeper, and then the interviewer stops believing the things that I do know.",
+      short: "I say I haven't used it, then what I'd expect and how I'd check. I reason from what I know: if it's a managed queue, messages may arrive twice, so my worker must handle repeats. Then I name what I don't know, such as how long it keeps a message and the cost, and say I'd look both up. I don't hide it, because the next question goes deeper.",
+      points: ["**Say it plainly.** I haven't used it in a project; here is what I'd expect.", "**Reason from the known.** A managed queue keeps messages until confirmed, and may deliver one twice.", "**The consequence.** The worker handles repeats, with a list of ids already done.", "**Name the unknowns.** How long it keeps a message, and the cost at their size.", "**No hiding.** The next question goes deeper, and a bluff costs trust in what you do know."],
       basis: "know",
       s: "exaws ac_aws",
       deep: [
