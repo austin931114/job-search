@@ -309,6 +309,25 @@ function visible(html) {
     check('the box "Common mistake" keeps its distance from the picture row above it', /\.answer details\[data-fill="chart"\] \{[^}]*margin: 0 0 1\.25rem/.test(styles('learn.html')) && /margin:\s*0 0 1\.25rem/.test(rule(ui, '\n.answer .trap')));
   }
 
+  // ---------------------------------------------------------------- loading: many files in one answer (common.js fetchFiles)
+  {
+    const names = [1, 2, 3, 4, 5, 6, 7].map((n) => 'data/t' + n + '.js'), text = (n) => 'window.ran = (window.ran || []).concat(' + n + ');' + (n === 3 ? ' throw new Error("a fault");' : '');
+    const load = async (answer) => {
+      const w = page('http://localhost/site/quiz.html'), alone = []; let calls = 0;
+      w.document.head.appendChild = (s) => { if (s.src) { alone.push(s.src); w.ran = (w.ran || []).concat(s.src); s.onload(); } else if (/sourceURL/.test(s.textContent)) { try { vm.runInContext(s.textContent, w); } catch (e) { /* the browser reports it and goes on */ } } };
+      w.run('common.js'); w.answer = answer; w.Prep.fetchFiles(names, () => { calls++; }); await soon();
+      const asked = w.requests.length; w.Prep.fetchFiles(names, () => { calls++; }); await soon();
+      return { ran: (w.ran || []).join(), alone: alone.join(), calls, asked, later: w.requests.length - asked, url: w.requests[0].url };
+    };
+    const all = { ok: true, status: 200, text: JSON.stringify(Object.fromEntries(names.map((f, i) => [f, text(i + 1)]).reverse())) }, r = await load(all);
+    check('many files come in one request and run in the order of the list, a faulty one too', r.ran === '1,2,3,4,5,6,7' && !r.alone && r.asked === 1 && r.url === 'files?f=' + names.join(','), JSON.stringify(r));
+    check('no file runs twice', r.calls === 2 && r.later === 0, JSON.stringify(r));
+    const part = await load({ ok: true, status: 200, text: JSON.stringify({ 'data/t1.js': text(1) }) });
+    check('a file that the answer lacks loads alone', part.alone === names.slice(1).join() && part.calls === 2, JSON.stringify(part));
+    const olds = await Promise.all([{ ok: false, status: 404 }, { ok: true, status: 200, text: '<html>' }, null].map(load));
+    check('with another server or no network, every file loads alone', olds.every((o) => o.alone === names.join() && o.calls === 2), JSON.stringify(olds));
+  }
+
   console.log('\n' + pass + ' passed, ' + fail + ' failed');
   process.exit(fail ? 1 : 0);
 })().catch((e) => { console.error(e); process.exit(1); });

@@ -9,6 +9,7 @@
 // track folders listed in OLD. Everything else (.git, serve.js, README.md, research, private) is 404.
 // The pages also send each answer to /api/answers, which appends it to private/answers.jsonl on this computer
 // (git-ignored), so the laptop and an iPad share one record. GET /api/answers returns that log.
+// GET /site/files?f=data/a.js,data/b.js gives many files of the site in one zipped answer, so that a page asks once and not 200 times.
 // They send the plan, the stories and the drafts to /api/state the same way (site/sync.js), which keeps them in private/state.json. A
 // text that another device replaced is kept in private/state-history.jsonl.
 // With RESTART=1 the server ends when this file changes, so that a service such as launchd starts the new version.
@@ -18,6 +19,8 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const os = require('os');
+const zlib = require('zlib');
+const crypto = require('crypto');
 
 const root = __dirname;
 // The site, and the old one-role track folders, which now hold only pages that redirect into the site.
@@ -121,8 +124,10 @@ function api(req, res) {
   if (!ownName(req.headers.host)) return json(res, 403, { error: 'Open the site at the address of this computer.' });
   if (req.method === 'GET' || req.method === 'HEAD') {
     fs.readFile(ANSWERS, (err, buf) => {
-      res.writeHead(200, { 'Content-Type': 'application/x-ndjson; charset=utf-8', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' });
-      res.end(req.method === 'HEAD' ? undefined : (err ? '' : buf));
+      const head = { 'Content-Type': 'application/x-ndjson; charset=utf-8', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' };
+      const zip = !err && req.method === 'GET' && buf.length > 2000 && zips(req);
+      if (!zip) { res.writeHead(200, head); return res.end(req.method === 'HEAD' ? undefined : (err ? '' : buf)); }
+      zlib.gzip(buf, { level: 1 }, (bad, z) => { if (!bad) head['Content-Encoding'] = 'gzip'; res.writeHead(200, head); res.end(bad ? buf : z); });
     });
     return;
   }
@@ -226,6 +231,29 @@ function apiState(req, res) {
   });
 }
 
+// Many files of the site in one answer: {"data/a.js": "the text", ...}. site/common.js (fetchFiles) runs each text as a script of its
+// own. Only .js files inside the site folder: a name has letters, digits, _ and - between its slashes, so no ".." and no hidden
+// file. A file that can't be read is left out, and the page asks for it alone. The last answers stay in memory, zipped.
+function zips(req) { return /\bgzip\b/.test(req.headers['accept-encoding'] || ''); }
+const packs = new Map();
+async function files(req, res, names) {
+  const list = names.split(',').filter((n, i, a) => /^([\w-]+\/)*[\w-]+\.js$/.test(n) && a.indexOf(n) === i);
+  const at = (n) => path.join(root, SITE, n), stats = await Promise.all(list.map((n) => fs.promises.stat(at(n)).then((s) => [n, s.size, s.mtimeMs].join(' '), () => '')));
+  const tag = '"' + crypto.createHash('sha1').update(stats.join('\n')).digest('hex') + '"', head = { ETag: tag, 'Cache-Control': 'no-cache', Vary: 'Accept-Encoding' };
+  if (req.headers['if-none-match'] === tag) { res.writeHead(304, head); return res.end(); }
+  let zip = packs.get(tag);
+  if (!zip) {
+    const texts = await Promise.all(list.map((n, i) => (stats[i] ? fs.promises.readFile(at(n), 'utf8').catch(() => null) : null))), out = {};
+    list.forEach((n, i) => { if (texts[i] !== null) out[n] = texts[i]; });
+    zip = await new Promise((ok, no) => zlib.gzip(JSON.stringify(out), (e, z) => (e ? no(e) : ok(z))));
+    packs.set(tag, zip); if (packs.size > 12) packs.delete(packs.keys().next().value);
+  }
+  const body = zips(req) ? zip : zlib.gunzipSync(zip);
+  if (zips(req)) head['Content-Encoding'] = 'gzip';
+  res.writeHead(200, Object.assign(head, { 'Content-Type': 'application/json; charset=utf-8', 'Content-Length': body.length, 'X-Content-Type-Options': 'nosniff' }));
+  res.end(req.method === 'HEAD' ? undefined : body);
+}
+
 const seen = new Set();
 const server = http.createServer((req, res) => {
   let rel, query;
@@ -233,6 +261,7 @@ const server = http.createServer((req, res) => {
   if (rel === '/api/answers') return api(req, res);
   if (rel === '/api/state') return apiState(req, res);
   if (req.method !== 'GET' && req.method !== 'HEAD') return send(res, 405, 'Method not allowed');
+  if (rel === '/' + SITE + '/files') return files(req, res, new URLSearchParams(query).get('f') || '').catch(() => send(res, 500, 'Cannot read the files'));
   // An address without its last slash, such as /site, goes to the folder's page.
   if (rel === '/' + SITE || OLD.indexOf(rel.slice(1)) >= 0) { res.writeHead(302, { Location: rel + '/' + query, 'Cache-Control': 'no-cache' }); return res.end(); }
   if (rel.endsWith('/')) rel += 'index.html';

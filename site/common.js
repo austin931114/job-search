@@ -664,9 +664,27 @@
   // more: a function that returns single files to load after that, such as those of one subject. A page that uses it
   // also picks its own term files; otherwise gloss loads all terms.
   var got = {};
-  // Files load 6 at a time; within a batch, async = false keeps the list order, and batches run in turn.
+  // Our own server sends many files in one answer (serve.js, GET /site/files), and each one runs here as a script of its own, in the
+  // order of the list. Away from home that is seconds faster than 200 requests. What the answer lacks, and everything on another
+  // server or from a folder, loads one by one.
+  var packed = true;
   function fetchFiles(files, done) {
     files = files.filter(function (f, i) { return !got[f] && files.indexOf(f) === i; });
+    if (!packed || files.length < 6 || !served()) { single(files, done); return; }
+    fetch('files?f=' + files.join(',')).then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) { return JSON.parse(t); }).catch(function () { return null; }).then(function (texts) {
+      if (!texts) packed = false;
+      files.forEach(function (f) {
+        if (got[f] || !texts || typeof texts[f] !== 'string') return;
+        var s = document.createElement('script');
+        s.textContent = texts[f] + '\n//# sourceURL=' + f;
+        document.head.appendChild(s); got[f] = true;
+      });
+      single(files, done);
+    });
+  }
+  // Files load 6 at a time; within a batch, async = false keeps the list order, and batches run in turn.
+  function single(files, done) {
+    files = files.filter(function (f) { return !got[f]; });
     var failed = [];
     (function batch(i) {
       if (i >= files.length) { report(failed); done(); return; }

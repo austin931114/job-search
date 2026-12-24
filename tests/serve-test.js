@@ -34,6 +34,17 @@ const entry = (n, extra) => Object.assign({ v: 1, uid: uid(n), at: '2026-12-16T1
   const srv = spawn(process.execPath, [path.join(ROOT, 'serve.js'), String(port)], { env: Object.assign({}, process.env, { ANSWERS_FILE: file }), stdio: 'ignore' });
   for (let i = 0; i < 50; i++) { const r = await req(port, 'GET', '/site/index.html'); if (r.status === 200) break; await new Promise((r2) => setTimeout(r2, 100)); }
   try {
+    // Many files in one answer, zipped for a browser. Only .js files of the site: other names and missing files are left out.
+    {
+      const two = ['data/files.js', 'data/plans.js'], pack = async (names, headers) => req(port, 'GET', '/site/files?f=' + names, null, headers), r = await pack(two.join(','));
+      check('GET /site/files gives the texts of the files', r.status === 200 && two.every((f) => JSON.parse(r.body)[f] === fs.readFileSync(path.join(ROOT, 'site', f), 'utf8')) && Object.keys(JSON.parse(r.body)).join() === two.join(), r.status);
+      const again = await pack(two.join(','), { 'If-None-Match': r.headers.etag }), other = await pack(two[0], { 'If-None-Match': r.headers.etag });
+      check('unchanged files are a 304, and another list is a 200', again.status === 304 && again.body === '' && other.status === 200, again.status + ' ' + other.status);
+      const zip = await pack(two.join(','), { 'Accept-Encoding': 'gzip' });
+      check('a browser gets them zipped', zip.headers['content-encoding'] === 'gzip' && !r.headers['content-encoding'] && Number(zip.headers['content-length']) < r.body.length / 2, JSON.stringify(zip.headers));
+      const bad = ['../serve.js', '..%2Fserve.js', '..%2F..%2Fprivate%2Fstate.json', 'data/../../serve.js', '/etc/passwd', '.git/config', 'index.html', 'data/no-such-file.js', '..%5Cserve.js', ''], none = await pack(bad.join(','));
+      check('files outside the site, hidden ones, pages and missing ones are left out', none.status === 200 && none.body === '{}', none.body.slice(0, 80));
+    }
     // Files served and refused.
     for (const p of ['/', '/index.html', '/site/index.html', '/site/data/files.js', '/aws-support-prep/index.html']) check('GET ' + p + ' is 200', (await req(port, 'GET', p)).status === 200);
     // The short plans: the page with a plan in its address, the code, the plan data, the list of cards and the text of one card.

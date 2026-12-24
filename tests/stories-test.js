@@ -17,6 +17,8 @@ const copy = (x) => JSON.parse(JSON.stringify(x));
 // ---------------------------------------------------------------- the stand-in for a browser
 // open(page, query, box): runs the scripts of a page at this address, with the saved progress in box. The page draws into nodes
 // that only keep their HTML. html() gives what is on the screen.
+// known(v): a promise that has its answer already, because this test never waits.
+const known = (v) => ({ then: (fn) => { let x; try { x = fn(v); } catch (e) { return { then: () => known(undefined), catch: (fail) => known(fail(e)) }; } return known(x); }, catch: () => known(v) });
 function open(page, query, box) {
   const text = read(page), nodes = {}, w = {};
   const node = (id) => ({
@@ -35,7 +37,8 @@ function open(page, query, box) {
     location: { protocol: u.protocol, host: u.host, hostname: u.hostname, search: u.search, pathname: u.pathname, hash: u.hash, href: u.href },
     localStorage: { getItem: (k) => (k in box ? box[k] : null), setItem: (k, v) => { box[k] = String(v); }, removeItem: (k) => { delete box[k]; } },
     sessionStorage: { getItem: () => null, setItem() {}, removeItem() {} },
-    fetch: (url, o) => { w.sent.push([url, o && o.body]); return { then: () => ({ then() {}, catch() {} }) }; }
+    // No server that sends many files at once (common.js fetchFiles), so the page loads them one by one.
+    fetch: (url, o) => { if (/^files\?/.test(url)) return known({ ok: false }); w.sent.push([url, o && o.body]); return { then: () => ({ then() {}, catch() {} }) }; }
   });
   w.document = Object.assign(node('document'), { getElementById: get, createElement: node, head: node('head'), body: node('body'), documentElement: node('html'), title: '', readyState: 'complete', createTreeWalker: () => ({ nextNode: () => null }) });
   w.window = w;

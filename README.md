@@ -159,7 +159,7 @@ It loads the data the way a page does and checks duplicate ids, missing fields, 
 
 ### Study on an iPad or phone
 
-`serve.js` serves the site from this computer to other devices on the same Wi-Fi. It needs Node.js and no packages.
+`serve.js` serves the site from this computer to other devices on the same Wi-Fi. It needs Node.js and no packages. A page gets all its data files in one zipped answer (`/site/files`, used by `fetchFiles` in `site/common.js`), so it also opens quickly away from home. On another server the files load one by one.
 
 ```sh
 node serve.js
