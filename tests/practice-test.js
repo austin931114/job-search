@@ -377,6 +377,12 @@ function mock(t, how, ticks) {
   same('the first rating counts', re.at('.score h1'), 'You had ' + (n - 1) + ' of ' + n);
   check('the missed one names the points to add', /Got it on the second try/.test(re.at('.over li')) && /Add next time/.test(re.at('.over li')), re.at('.over li'));
   check('its link opens the answer', /^learn\.html\?topic=/.test(re.one('.over a').href), re.one('.over a').href);
+  same('a second try that went well comes back in an hour, as the schedule says', re.at('.score p'), 'This one comes back in 1 hour.');
+  const two = open(address), many = open(address); mock(two, 'aaggggg', 0); mock(many, 'aaaaaaaaaaaa', 0);
+  same('two that went well the second time', two.at('.score p'), 'These 2 come back in 1 hour.');
+  same('all of them Not yet, twice', many.at('.score p'), 'These ' + n + ' come back in 10 minutes.');
+  const mixed = open(address); mock(mixed, 'aagggga', 0);
+  same('one of the two went well the second time', mixed.at('.score p'), 'These 2 come back, the first one in 10 minutes.');
   const log = re.state.log.filter((e) => e.kind === 'say');
   same('each rating is saved once, the second round as a repeat', [log.length, log.filter((e) => e.repeat).length], [n + 1, 1]);
   same('the set is marked as done', [open('practice.html?role=support', box).w.Ask.plan(o).sets[0].mocked, re.state.quizHistory.length], [true, 1]);

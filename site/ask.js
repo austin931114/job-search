@@ -594,10 +594,11 @@
   // comes one set earlier when it is worth nearly as much as the next one and its area is in the set already, but the next one does not
   // wait when it has more reports than every question of the set. The sets depend on nothing
   // else, so they are the same for every time left, on every day, and after every rating.
-  function most(x) { return Math.ceil((STORIES.test(x.topic) ? 3 : ABOUT.test(x.area) ? 1 : 2) * size() / 5); }
+  // most: how many questions of one topic a set of this size takes. The size comes from cut, because size() reads the whole saved state.
+  function most(x, size) { return Math.ceil((STORIES.test(x.topic) ? 3 : ABOUT.test(x.area) ? 1 : 2) * size / 5); }
   function cut(l) {
     var SIZE = size(), left = l.map(function (x, i) { var t = topicOf(x.ref); return { ref: x.ref, v: x.v, n: x.n, later: x.later, topic: t, area: areaIn(t), home: Math.floor(i / SIZE) }; }), out = [], set, free, x;
-    function few(y) { return y.home <= out.length + 1 && set.filter(function (z) { return z.topic === y.topic; }).length < most(y); }
+    function few(y) { return y.home <= out.length + 1 && set.filter(function (z) { return z.topic === y.topic; }).length < most(y, SIZE); }
     function fits(y) { return y.v * 2 >= left[0].v && few(y); }
     function top(z) { return z.n < x.n; }
     function near(y) { return y.later === x.later && y.v * 1.25 >= x.v && set.some(function (z) { return z.area === y.area; }); }
@@ -684,7 +685,7 @@
   // The ways that the reader chose for sets (state.practice.setOwn) take the place of this mix. setquiz, settask: their numbers.
   var TASK = 10;
   function balance(sets, enough, kind, room, read) {
-    var own = ((P().load().practice || {}).setOwn || []).filter(Boolean), auto = !own.length, test = kind === 'test', wait = 0, free;
+    var own = ((P().load().practice || {}).setOwn || []).filter(Boolean), auto = !own.length, test = kind === 'test', wait = 0, quizzes = P().many('setquiz', 0), most = P().many('settask', 1), free;
     var base = sets.slice(0, enough).reduce(function (a, s) { return a + s.refs.length * (read + (test ? 1 : SAY)); }, 0);
     free = room && auto ? room - base : Infinity;
     sets.forEach(function (s, i) {
@@ -693,8 +694,8 @@
       function on(how) { return own.indexOf(how) >= 0; }
       function add(how, k, each) { if (k) l.push({ how: how, n: k, minutes: k * each }); }
       function fits(m) { if (i >= enough) return true; if (m > free) return false; free -= m; return true; }
-      quiz = Math.min(count('q'), P().many('setquiz', test ? 2 * n : n));
-      task = kind === 'tech' || test || !auto ? Math.min(count('ex') + ids.reduce(function (a, id) { return a + topic(id).cases.length; }, 0), P().many('settask', 1)) : 0;
+      quiz = Math.min(count('q'), quizzes || (test ? 2 * n : n));
+      task = kind === 'tech' || test || !auto ? Math.min(count('ex') + ids.reduce(function (a, id) { return a + topic(id).cases.length; }, 0), most) : 0;
       if (auto || on('read')) add('read', n, read);
       if (auto ? !test : on('mock')) add('mock', n, SAY);
       if (auto && test && !fits(n)) quiz = Math.min(quiz, n);
@@ -814,20 +815,29 @@
       .sort(function (a, b) { return when[a] - when[b]; }), { interviewAt: at, now: now });
   }
 
+  // The link that repeats the n questions that are due, for the card "Next" of the start page and of a plan. '' when there are none.
+  function repeat(n) {
+    var most = P().many('mock', 5);
+    return !n ? '' : '<a class="quiet" href="' + P().esc(window.Ask.href.mock({ again: true })) + '">' + (n > most ? 'Repeat ' + most + ' of your ' + n + ' open questions' : 'Repeat ' + M().plural(n, 'question')) + '</a>';
+  }
   // The questions whose last rating was Not yet, the latest first.
   function missed() {
     if (!SAID) useLog();
     return Object.keys(SAID).filter(function (r) { return SAID[r].r !== 'got' && topicOf(r) && !isTask(r); }).sort(function (a, b) { return SAID[b].at - SAID[a].at; });
   }
-  // When a question comes back, in words: "tomorrow", "in 4 hours". '' when it does not.
-  function comes(ref, now) {
-    now = now || Date.now(); ref = moved(ref);
+  // When a question comes back, in words: "tomorrow", "in 4 hours". '' when it does not. Of a list: when the first one does.
+  function comes(refs, now) {
+    now = now || Date.now(); refs = [].concat(refs).map(moved);
     if (!SAID) useLog();
-    var s = window.Learn.states(HEARD.filter(function (e) { return e.id === ref; }), { now: now, interviewAt: nextInterview(now) })[ref] || {}, short = s.short || {};
-    if (short.active && short.nextDue > now) { var h = Math.round((short.nextDue - now) / 3600000); return h < 1 ? 'in ' + Math.max(1, Math.round((short.nextDue - now) / 60000)) + ' minutes' : h === 1 ? 'in 1 hour' : 'in ' + h + ' hours'; }
-    if (s.status === 'missed') return 'in 10 minutes';
-    var d = s.nextDue > now ? Math.ceil((s.nextDue - now) / 86400000) : 0;
-    return !d ? '' : d === 1 ? 'tomorrow' : 'in ' + d + ' days';
+    var st = window.Learn.states(HEARD.filter(function (e) { return refs.indexOf(e.id) >= 0; }), { now: now, interviewAt: nextInterview(now) });
+    function one(ref) {
+      var s = st[ref] || {}, short = s.short || {}, h, d;
+      if (short.active && short.nextDue > now) { h = Math.round((short.nextDue - now) / 3600000); return [short.nextDue, h < 1 ? 'in ' + Math.max(1, Math.round((short.nextDue - now) / 60000)) + ' minutes' : h === 1 ? 'in 1 hour' : 'in ' + h + ' hours']; }
+      if (s.status === 'missed') return [now + 600000, 'in 10 minutes'];
+      d = s.nextDue > now ? Math.ceil((s.nextDue - now) / 86400000) : 0;
+      return d ? [s.nextDue, d === 1 ? 'tomorrow' : 'in ' + d + ' days'] : null;
+    }
+    return (refs.map(one).filter(Boolean).sort(function (a, b) { return a[0] - b[0]; })[0] || ['', ''])[1];
   }
 
   // ------------------------------------------------------------ addresses
@@ -860,7 +870,7 @@
 
   window.Ask = {
     q: q, load: load, files: files, ready: ready, topic: topic, topicOf: topicOf, list: list, plan: plan, state: state, rate: rate, due: due, missed: missed, comes: comes, last: last, useLog: useLog,
-    mark: mark, unmark: unmark, setDone: setDone, href: href, fix: fix, old: old, moved: moved, shortName: shortName, areaName: areaName, capital: capital, employer: employer, keyOf: keyOf, refOf: refOf, FREQ: FREQ,
+    mark: mark, unmark: unmark, setDone: setDone, href: href, fix: fix, old: old, moved: moved, shortName: shortName, areaName: areaName, capital: capital, employer: employer, keyOf: keyOf, refOf: refOf, FREQ: FREQ, repeat: repeat,
     'case': task, cases: tasks, KINDS: KINDS, more: more, loadMore: loadMore, how: how
   };
 })();

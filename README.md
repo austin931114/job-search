@@ -48,13 +48,13 @@ The hooks run only when Claude Code is opened in the `job-search` folder itself.
 
 ## The practice site
 
-Open `site/index.html` in a browser (or `index.html` at the top, which opens it). Pick the interview that is coming up: the job title or the employer, the round, and the time you have. You get a plan made of real interview questions, the ones that candidates report most first, in sets of 5. Each set has two steps: learn the 5 questions, then say the answers out loud in a mock interview.
+Open `site/index.html` in a browser (or `index.html` at the top, which opens it). Pick the interview that is coming up: the job title or the employer, the round, and the time you have. You get a plan made of real interview questions, the ones that candidates report most first, in sets of 5. You choose how to practice a set. At first you read the 5 answers, and then you say them out loud in a mock interview.
 
 Behind it is one shared knowledge base: a question, term, scenario or guide section is stored once and tagged with every role it serves. The search at the top of every page finds a question, a topic, an employer or a word.
 
 **The order comes from real interviews.** `research_notes/Asked questions by job/` holds the questions of 2,512 reports by candidates, each with its source. `tools/build-asked.mjs` counts them per job and round, and a question says how often it was asked.
 
-**The plan fits the time you have,** from 1 hour to 2 days, or no limit. It ends with the questions that did not fit. A job you applied to brings its own employer card (123 cards). A second interview, or topics that you add, can join the same plan.
+**The plan fits the time you have,** from 1 hour to 2 days, or no limit. It ends with the questions that did not fit. A job you applied to brings its own employer card. A second interview, or topics that you add, can join the same plan.
 
 **One question per screen.** It asks first. Then it shows a 30-second answer, the key points and the common mistake, with the follow-up questions and the details closed below. The most important ideas have a chart. A quick review stops there, a deep dive opens the details too, and one tap switches.
 
@@ -72,7 +72,7 @@ The 9 roles:
 | `dc-capacity` | Data center capacity, procurement and supply chain | `datacenter-ops-prep/` |
 | `dc-tech` | Data center technician | `technician-prep/` |
 
-The role travels in the address: `site/quiz.html?role=analyst&topics=sql&start=1`. Each list page has a switch: this role only (default), plus related items from other roles, or all roles (`&scope=related`, `&scope=all`). `?role=all` shows everything.
+The role travels in the address: `site/quiz.html?role=analyst&topics=sql&start=1`. The quick quiz and the tasks have a switch: this role only (default), plus related items from other roles, or all roles (`&scope=related`, `&scope=all`). `?role=all` shows everything.
 
 | Page | Content |
 |---|---|
@@ -114,10 +114,10 @@ The old folders now hold only small pages with the old file names, which open th
 | `site/old-links.js`, `site/data/moved.js` | Where each old address leads now, and which question took the place of a repeated one. `tests/links-test.js` checks every link inside the site |
 | `site/sync.js` | The same plan, stories, drafts and settings on every device, through `serve.js` |
 | `site/marks.js` | Highlights and Important marks. They are entries of the answer log, so they go to every device that uses `serve.js` |
-| `site/data/plans.js`, `site/plan.js` | The short plans: how much fits in 1 hour, 4 hours, 1 day and 2 days, and the code that packs a round into timed blocks |
+| `site/data/plans.js`, `site/plan.js` | The rounds and the times to choose from, the topics that each round covers, the time of the interview, and the plans you made yourself. The sets of a plan are made in `site/ask.js`. `build` in `plan.js` is the older plan of timed blocks: only `check-data.js`, `tools/plan-gaps.js`, `tools/study-modes.js`, some tests and old links to a quiz still use it |
 | `site/data/cards.js` | The employer cards, written by `tools/card-digest.js` from `career-data/interview-prep/`. Don't edit it by hand |
 | `site/data/topics.js` | Every topic id with its name |
-| `site/roles/<role>.js` | One profile per role: topics in study order with tier, minutes and the guide sections each one places (`guide`, then the `guides` list) or the interview guide it links to (`interview`), the study plan, page text, scenario types and rules, checklist and background |
+| `site/roles/<role>.js` | One profile per role: topics in study order with tier, minutes and the guide sections each one places (`guide`, then the `guides` list) or the interview guide it links to (`interview`), the study plan, page text, scenario types and rules, checklist and background. The pages now read only the topics, the related roles, the short names of the tiers and the advice for each kind of task (`scenarioHow`). The other texts are from before the rebuild of 2026-12-23, and no page shows them |
 | `site/data/q/<topic>.js` | Quiz questions, by primary topic |
 | `site/data/scen/<type>.js` | Scenario items, by type |
 | `site/data/t/<topic>.js` | Term cards, by primary topic |
@@ -129,7 +129,7 @@ The old folders now hold only small pages with the old file names, which open th
 | `site/data/sites.js` | Labels for source links, such as "AWS documentation" for `docs.aws.amazon.com` |
 | `site/chart.js` | The small bar and line charts in the data interpretation scenarios |
 | `labs/support/` | Practice files for the support role: `make_log.py` writes log files with faults to find, and `web_lab.py` is a small web server that misbehaves on purpose. The tasks and answers are in `site/learn.html?q=sup-labs`. They need only Python, and they aren't served to other devices |
-| `site/interview.js`, `interview.css` | Draws an interview guide from its data, and single topics, patterns and cases for the subject pages. `check-data.js` uses the same drawing code to check the finished page |
+| `site/interview.js`, `interview.css` | Draws the topics, patterns and cases of the interview guides, from which `site/ask.js` makes the questions. `check-data.js` draws whole guides with it, to check their links |
 | `site/sections.js` | Draws one section of `site/data/guide/`. `site/ask.js` takes the parts of an answer from it |
 
 Every item has `roles` (role ids), `topics` (topic ids, first one primary) and `from` (the old `track:id` of every source item; items added on 2026-12-21, the web and mobile term cards and the networking items added on 2026-12-22 use `support-interview:id`, the general sales operations items added on 2026-12-22 use `sales-ops-takehome:id`, the support role's Deployment items added on 2026-12-22 use `support-deploy:id`, its database items added on 2026-12-22 use `support-db:id`, and its web, API, log, operating system, customer, AI and security items added on 2026-12-22 use `support-reports:id`, the term cards about support teams and interview rounds added on 2026-12-22 use `support-rounds:id`, the solutions role's interview items added on 2026-12-22 use `se-fde:id`, the DevOps role's items added on 2026-12-22 use `devops:id`, the BI and analytics engineer role's items added on 2026-12-22 use `bi-ae:id`, and the solutions role's design items added on 2026-12-22 use `solutions-design:id`). A question, term or scenario can also have `imp`, how important it is for a role, such as `{ "support": "more" }` (`more`, `less` or `skip`). The pages show it as a tag, the quiz puts unseen More important questions first, and `quiz.html?topics=spark&imp=more&count=all&start=1` leaves out the rest. To add a role: add `site/roles/<id>.js`, list it in `site/data/files.js`, and tag new or existing items with the id. `research/16-one-site-design.md` explains the design and lists every merge.
@@ -194,7 +194,7 @@ It starts `serve.js` on a free port with a temporary log file, so `private/` is 
 
 ### What comes back
 
-The pages read the answer log (the server's when served, plus this browser's) and work out what to repeat by fixed rules, with no account, key or web request. A question rated "Not yet" comes back in the next mock interview. For the quick quiz:
+The pages read the answer log (the server's when served, plus this browser's) and work out what to repeat by fixed rules, with no account, key or web request. A question rated "Not yet" comes back once at the end of the same practice, and then after 10 minutes in Review and in the next mock interview. After a second try that went well, it waits an hour when an interview is near. For the quick quiz:
 
 - A miss comes back once at the end of the same quiz session. That repeat is logged but not counted, so the question stays missed until a later session.
 - A right answer with "I'm guessing" ticked counts as missed.

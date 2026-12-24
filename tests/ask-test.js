@@ -525,5 +525,35 @@ const refs = [...new Set(named.map(A.moved))], jobs = W.StudyMap.jobs().map((j) 
   check('asked.js and asked-src.js are what tools/build-asked.mjs makes of the reports today. If not, run it', out.status === 0 && !old.length, old.join(' and ') + ' ' + out.stderr.split('\n').filter((l) => /Error/.test(l)).join());
 }
 
+// ---------------------------------------------------------------- the saved state
+{
+  // Each read of the saved state parses all of it, and it holds every answer. A plan that read it for each question took a second per page after some weeks.
+  const w = full('?job=aws-support&kind=tech&time=1d', {}), get = w.localStorage.getItem; let n = 0;
+  w.localStorage.getItem = (k) => { n++; return get(k); };
+  const p = w.Ask.plan({ job: 'aws-support', kind: 'tech', time: '1d' });
+  check('a plan reads the saved state at most 40 times, however many questions it has', p.count > 50 && n <= 40, n + ' times for ' + p.count);
+}
+{
+  // The storage of the browser is full or blocked: the page goes on with what it could not store, and says so once.
+  const box = {}, w = full('', box), P = w.Prep, set = w.localStorage.setItem, body = []; let room = 0;
+  w.document.body = { appendChild() {}, firstChild: null, insertBefore(x) { body.push(x.textContent || x.innerHTML); } };
+  w.localStorage.setItem = (k, v) => { if (String(v).length > room) throw new Error('QuotaExceededError'); set(k, v); };
+  P.update((s) => { s.test = 1; }); P.update((s) => { s.test++; });
+  check('storage full: the page keeps the change, and the next one adds to it', P.load().test === 2 && !box['prepSite.v1'], JSON.stringify(P.load()).slice(0, 80));
+  check('and it tells the reader once', body.length === 1 && /can't save/.test(body[0]), body.length + ' ' + body[0]);
+  room = 1e6; P.update((s) => { s.test++; });
+  check('with room again, everything is stored', JSON.parse(box['prepSite.v1']).test === 3 && P.load().test === 3);
+}
+{
+  // The server has every answer that was sent, so the older half of the log makes room. An answer that waits to be sent stays.
+  const old = Array.from({ length: 1000 }, (x, i) => ({ uid: 'u' + i, kind: 'say', id: 'network#t-dns', rate: 'got', at: '2026-12-01T10:00:00Z' })), box = { 'prepSite.v1': JSON.stringify({ log: old, outbox: [old[3]] }) };
+  const w = full('', box), P = w.Prep, set = w.localStorage.setItem; let told = 0;
+  w.location.protocol = 'http:'; w.fetch = () => new Promise(() => {}); w.document.body = { appendChild() {}, firstChild: null, insertBefore() { told++; } };
+  w.localStorage.setItem = (k, v) => { if (String(v).length > 80000) throw new Error('QuotaExceededError'); set(k, v); };
+  P.update((s) => { s.test = 1; });
+  const s = JSON.parse(box['prepSite.v1']);
+  check('storage full with a long history: the older half that the server has makes room', s.test === 1 && s.log.length === 501 && s.log[0].uid === 'u3' && s.log[500].uid === 'u999' && told === 0, s.log.length + ' ' + (s.log[0] || {}).uid + ' told ' + told);
+}
+
 console.log('\n' + pass + ' passed' + (fail ? ', ' + fail + ' FAILED' : ''));
 process.exit(fail ? 1 : 0);

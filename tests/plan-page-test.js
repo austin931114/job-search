@@ -140,6 +140,23 @@ check('then the mock interview of the same set', /^practice\.html\?set=1&go=1&jo
 check('a learned set says so in the list, and has 20 minutes left on both pages', /^Set 1: [^:]* Learned Set 2:/.test(plain(X.list(p))) && p.sets[0].left === 20 && /and a task, about 20 min\./.test(plain(X.next(p))) && /and a task, about 20 min\./.test(plain(H.next(p, 0))), plain(X.list(p)).slice(0, 200));
 A.mark(tech, 1, 'mocked'); p = plan(tech);
 check('then the next set', p.next.set === 2 && /^practice\.html\?set=2&go=1&/.test(hrefs(X.next(p))[0]) && /1 of 12 sets done\. About 4 h 30 min left\./.test(plain(X.top(p, NOW))), plain(X.top(p, NOW)));
+{
+  // A set that was gone through, with answers rated Not yet, says so. The green tick comes when they are all Got it.
+  const r = p.sets[0].refs, line = () => part(X.list(plan(tech)), /(<li id="set-1"[\s\S]*?<\/summary>)/), seg = () => part(X.top(plan(tech), NOW), /class="segs"[^>]*>(<i[^>]*>)/);
+  r.forEach((x) => A.rate(x, 'got')); check('a set with all answers Got it has the green tick', /class="done"/.test(line()) && !/Not yet/.test(line()) && /class="on"/.test(seg()), line());
+  r.slice(0, 2).forEach((x) => A.rate(x, 'again'));
+  check('a done set with 2 answers rated Not yet says so, and has no green tick', /class="again"/.test(line()) && /, done, *2 Not yet/.test(plain(line())) && /class="again"/.test(seg()), line());
+  check('it still counts as done', /1 of 12 sets done/.test(plain(X.top(plan(tech), NOW))) && plan(tech).next.set === 2);
+  const later = Date.now() + 11 * 60000, link = part(X.next(plan(tech), later), /(<a class="quiet" href="[^"]*">Repeat 2 questions<\/a>)/);
+  check('10 minutes later the plan offers to repeat them, with the same link as the start page', /^<a class="quiet" href="mock\.html\?again=1/.test(link) && H.next(plan(tech), 2).includes(link) && !/Repeat/.test(X.next(plan(tech), Date.now())), plain(X.next(plan(tech), later)));
+  r.forEach((x) => A.rate(x, 'got'));
+}
+{
+  // The interview time has passed: the page says so and asks for a new one.
+  const o = job('fde', 'tech', '1d'); P.update((s) => { s.planAt = s.planAt || {}; s.planAt[SP.key(o)] = { t: NOW - 3 * HOUR, time: '1d' }; });
+  check('after the interview time, the page says that it has passed', /Your interview time has passed\. Set a new time/.test(plain(X.top(plan(o), NOW))), plain(X.top(plan(o), NOW)));
+  check('a tap on the time left starts a new clock', /data-clock="1d"/.test(X.change(plan(o), NOW)) && /data-clock="4h"/.test(X.change(plan(o), NOW)));
+}
 A.mark(test, 1, 'learned'); p = plan(test);
 check('an online test has a quick quiz', /^practice\.html\?set=1&go=1&job=aws-support&kind=test/.test(hrefs(X.next(p))[0]) && /Now a quick quiz and a task/.test(plain(X.next(p))) && !/[Mm]ock interview/.test(X.next(p) + X.inside(p, p.sets[0])), hrefs(X.next(p))[0]);
 

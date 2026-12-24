@@ -56,7 +56,7 @@
 // ?mine=1 (all of review.html), with n= any number, or all. Without n: what the reader chose last, 5 at first.
 // Without any of these: the plan opened last, else the most asked questions of the job.
 // pick() of practice.js chooses the questions. A question rated Not yet comes back once at the end. The first rating counts: the
-// second one goes to the answer log as a repeat, so the question still comes back in 10 minutes.
+// second one goes to the answer log as a repeat, so the question still comes back (again).
 // The session is kept in this tab (sessionStorage), so a reload, or the way back from an answer, goes on where it was.
 (function () {
   'use strict';
@@ -172,6 +172,11 @@
     var a = A.q(y.ref), later = S.list.filter(function (z) { return z.again && z.ref === y.ref; })[0];
     return '<li><a href="' + esc(A.href.topic(a.topic, a.ref)) + '"><span class="t"><b>' + esc(a.ask) + '</b>' + (later && later.r === 'got' ? '<small>Got it on the second try</small>' : '') + add(y) + '</span><span class="m read">Read it</span></a></li>';
   }
+  // When the missed ones come back. A second try that went well moves a question from 10 minutes to an hour, so they can differ.
+  function again(refs) {
+    var same = X.uniq(refs.map(function (r) { return A.comes(r); })).length === 1;
+    return (refs.length === 1 ? 'This one comes back ' : 'These ' + refs.length + ' come back' + (same ? ' ' : ', the first one ')) + A.comes(refs) + '.';
+  }
   // back: the screen comes again after a reload or on the way back, so nothing is saved twice.
   function end(back1) {
     clearInterval(timer); open = ''; K.hush();
@@ -191,7 +196,7 @@
     var t = S.set && plan ? { set: S.set, plan: plan } : { topic: topics.slice(0, 3) }, task = (!plan || A.plan(plan).kind === 'tech') && A['case'](A.cases(t)[0] || '');
     main.innerHTML = '<div class="stepline">' + back() + '<span class="where">Mock interview</span></div>' +
       '<div class="score"><h1 tabindex="-1">You had ' + (had.length + thin.length) + ' of ' + all.length + '</h1><p>' +
-      (!not.length ? (thin.length ? 'All of them, but some answers were short.' : 'All of them. Well done.') : not.length === 1 ? 'This one comes back in 10 minutes.' : 'These ' + not.length + ' come back in 10 minutes.') +
+      (!not.length ? (thin.length ? 'All of them, but some answers were short.' : 'All of them. Well done.') : again(refsOf(not))) +
       (slow > AMBER ? ' You took ' + clock(slow) + ' for an answer. Aim for less than 2 minutes.' : '') + '</p></div>' +
       (not.length ? '<section class="over"><ol class="rows2">' + not.map(row).join('') + '</ol></section>' : '') +
       (thin.length ? '<section class="over"><h2>Got it, but more than half was left out</h2><ol class="rows2">' + thin.map(row).join('') + '</ol></section>' : '') + go(refs, topics) +

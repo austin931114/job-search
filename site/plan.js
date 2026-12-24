@@ -246,25 +246,26 @@
   }
   // ------------------------------------------------------------ the interview time, and what comes back before it
   // state.planAt[key] = { t: ms, time: '1d' }: the interview is the time left after the plan was first opened with that
-  // time left. Another time left, or a time that has passed, starts the clock again. set: true marks a time the owner
+  // time left. Another time left starts the clock again. A time that has passed stays (over), and the page asks for a new
+  // one: it does not start again by itself, because the reader would see a wrong time. set: true marks a time the owner
   // typed, which counts for every time left. No limit has no interview time.
   function timeLeft(t) { var T = time(t); return !T || T.all ? 0 : (T.study || (T.days || 1) * 24 * 60) * 60000; }
-  function clockOf(o, now) {
-    var a = (stored().planAt || {})[key(o)];
-    return a && a.t > (now || Date.now()) && (a.set || a.time === o.time) ? a : null;
-  }
+  function savedClock(o) { var a = (stored().planAt || {})[key(o)]; return a && (a.set || a.time === o.time) ? a : null; }
+  function clockOf(o, now) { var a = savedClock(o); return a && a.t > (now || Date.now()) ? a : null; }
+  // The interview time when it has passed, else 0.
+  function over(o, now) { var a = savedClock(o); return a && a.t <= (now || Date.now()) ? a.t : 0; }
   function interviewAt(o, now) {
     var a = clockOf(o, now);
     return a && (a.set || timeLeft(o.time)) ? a.t : 0;
   }
   function startClock(o, now) {
-    if (!timeLeft(o.time) || !P() || !P().update || clockOf(o, now)) return;
+    if (!timeLeft(o.time) || !P() || !P().update || savedClock(o)) return;
     P().update(function (s) { s.planAt = s.planAt || {}; s.planAt[key(o)] = { t: (now || Date.now()) + timeLeft(o.time), time: o.time }; });
   }
-  // t: ms of the interview, or 0 to go back to the time left.
-  function setInterview(o, t) {
+  // t: ms of the interview, or 0 to go back to the time left, counted from now.
+  function setInterview(o, t, now) {
     P().update(function (s) { s.planAt = s.planAt || {}; if (t) s.planAt[key(o)] = { t: t, time: o.time, set: true }; else delete s.planAt[key(o)]; });
-    if (!t) startClock(o);
+    if (!t) startClock(o, now);
   }
   function qidsOf(ids) { return uniq([].concat.apply([], ids.map(function (id) { return split(SM().picks(id).q); }))); }
   // The questions that come back in block b (Learn.redo): for a learn block, from the learn blocks before it, at most 5 and at most
@@ -590,7 +591,7 @@
     itemsOf: itemsOf, parts: parts, pieces: pieces, pack: pack, build: build, href: href, ctx: ctx, here: here, inAddress: inAddress, key: key, done: done, tick: tick,
     kindOf: kindOf, stepHref: stepHref, quizHref: quizHref, redoHref: redoHref, block: block, find: find, after: after, last: last, remember: remember, name: name, split: split,
     modeOf: modeOf, setMode: setMode, setModes: setModes, prepare: prepare, refresh: refresh, stateOf: stateOf, states: states, stateIn: stateIn, STATE: STATE, saidKeys: saidKeys, saidIn: saidIn, saidMissed: saidMissed,
-    clockOf: clockOf, interviewAt: interviewAt, startClock: startClock, setInterview: setInterview, backIds: backIds, back: back, quizIds: quizIds, saveScore: saveScore, score: score, PER_PLAN: PER_PLAN,
+    clockOf: clockOf, over: over, interviewAt: interviewAt, startClock: startClock, setInterview: setInterview, backIds: backIds, back: back, quizIds: quizIds, saveScore: saveScore, score: score, PER_PLAN: PER_PLAN,
     mixes: mixes, mixOf: mixOf, freeName: freeName, saveMix: saveMix, dropMix: dropMix, mixFams: mixFams, mixRoles: mixRoles, homeJob: homeJob, moreCount: moreCount, alsoOf: alsoOf, turns: turns, mixRanked: mixRanked
   };
 })();

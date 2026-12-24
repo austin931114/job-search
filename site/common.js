@@ -14,8 +14,26 @@
 
   // ------------------------------------------------------------ storage
   function read(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
-  function load() { return read(KEY) || {}; }
-  function save(state) { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* storage may be blocked */ } }
+  // kept: the state that this browser could not store, because its storage is full or blocked. The page goes on with it, so nothing is
+  // lost while it is open: answers and changes still go to the server. null as long as saving works.
+  var kept = null, told = false;
+  function load() { return kept || read(KEY) || {}; }
+  function store(state) { try { localStorage.setItem(KEY, JSON.stringify(state)); return true; } catch (e) { return false; } }
+  function save(state) {
+    var log = state.log || [], wait = {};
+    if (store(state)) { kept = null; return; }
+    // The server has every answer that was sent, so the older half of the log makes room.
+    if (served() && log.length > 200) {
+      (state.outbox || []).forEach(function (e) { wait[e.uid] = true; });
+      state.log = log.filter(function (e, i) { return i >= log.length / 2 || wait[e.uid]; });
+      if (store(state)) { kept = null; return; }
+    }
+    kept = state;
+    if (told || !document.body) return;
+    told = true;
+    document.body.insertBefore(el('div', { 'class': 'newsbar', role: 'status' }, 'This browser can\'t save your progress: its storage is full or blocked. ' +
+      (served() ? 'New answers still go to the computer that runs this site.' : 'What you do now is lost when you close the page.')), document.body.firstChild);
+  }
   // A change goes to the other devices a moment later (sync.js).
   function update(fn) { var s = load(); fn(s); save(s); if (window.Sync) window.Sync.soon(); return s; }
 

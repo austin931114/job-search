@@ -221,6 +221,20 @@ function visible(html) {
     check('a typed time wins, for every time left', SP.interviewAt(o, NOW) === NOW + 30 * HOUR && SP.interviewAt(Object.assign({}, o, { time: '4h' }), NOW) === NOW + 30 * HOUR);
     check('no limit has no interview time of its own', SP.interviewAt({ job: 'devops', kind: 'tech', time: 'all' }, NOW) === 0);
     check('a time that has passed counts no more', SP.interviewAt(o, NOW + 31 * HOUR) === 0);
+    // It used to start again by itself, so a day after the interview the plan said "in about 24 hours".
+    SP.startClock(o, NOW + 31 * HOUR);
+    check('and it does not start again by itself', SP.interviewAt(o, NOW + 31 * HOUR) === 0 && SP.over(o, NOW + 31 * HOUR) === NOW + 30 * HOUR && SP.over(o, NOW) === 0);
+    {
+      const x = { job: 'fde', kind: 'tech', time: '4h' }, y = Object.assign({}, x, { time: '1h' });
+      SP.startClock(x, NOW); SP.startClock(x, NOW + 5 * HOUR);
+      check('the same for the time left that was picked', SP.over(x, NOW + 5 * HOUR) === NOW + 4 * HOUR && SP.interviewAt(x, NOW + 5 * HOUR) === 0);
+      SP.startClock(y, NOW + 5 * HOUR);
+      check('another time left starts a new clock', SP.interviewAt(y, NOW + 5 * HOUR) === NOW + 6 * HOUR && SP.over(y, NOW + 5 * HOUR) === 0);
+      SP.setInterview(x, 0, NOW + 9 * HOUR);
+      check('and so does the same time left, when the reader picks it again', SP.interviewAt(x, NOW + 9 * HOUR) === NOW + 13 * HOUR);
+      check('no limit is never over', SP.over({ job: 'fde', kind: 'tech', time: 'all' }, NOW + 99 * HOUR) === 0);
+    }
+    SP.setInterview(o, NOW + 30 * HOUR);
 
     // Block by block: the first learn block's questions are answered, 7 wrong, one right by a guess, the others right.
     const plan = SP.build(o), learn = plan.blocks.filter((b) => b.type === 'learn'), b1 = learn[0], b2 = learn[1], review = plan.blocks.filter((b) => b.type === 'review')[0], morning = plan.blocks.filter((b) => b.type === 'morning')[0];

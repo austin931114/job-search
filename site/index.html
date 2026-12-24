@@ -149,14 +149,13 @@ details.fold > summary { margin: 0; padding: 0; text-indent: 0; }
     var head = s ? n.title : p.sets.length ? p.doneName : 'Your plan is empty';
     var line = !p.sets.length ? 'Add a topic or an interview.' : s ? n.line : 'Now a full ' + (p.test ? 'quick quiz' : 'mock interview') + '.';
     return '<section class="nextup"><p class="eyebrow">Next: ' + esc(title(p)) + '</p><h2>' + esc(head) + '</h2><p>' + (quiz ? P.manyMark(esc(line), 'quiz', 10) : esc(line)) + '</p>' + (quiz ? P.manyField('quiz', 10, { small: true }) : '') + '<div class="go"><a class="btn primary big"' + (quiz ? P.manyLink('quiz') : '') + ' href="' + esc(step(p)) + '">Go on</a><a class="quiet" href="' + esc(A.href.plan(p.o)) + '">Whole plan</a></div>' +
-      (due ? '<p class="again">' + repeat(due) + '</p>' : '') + '</section>';
+      (due ? '<p class="again">' + A.repeat(due) + '</p>' : '') + '</section>';
   }
-  function repeat(due) { return '<a class="quiet" href="' + esc(A.href.mock({ again: true })) + '">' + (due > P.many('mock', 5) ? 'Repeat ' + P.many('mock', 5) + ' of your ' + due + ' open questions' : 'Repeat ' + M.plural(due, 'question')) + '</a>'; }
   // The whole page. plan: Ask.plan() of the plan opened last, or null. p: the choices. also: the plan that gets a second interview.
   function body(plan, due, p, also) {
     if (also) return '<p class="stepline"><a class="back" href="' + esc(A.href.plan(also)) + '">My plan</a></p><h1>Add a second interview</h1>' + picker(p, true);
     return (plan ? '<h1 class="sr-only">Interview practice</h1>' + next(plan, due) + '<details class="fold" id="other"><summary>Prepare for another interview</summary><div>' + picker(p, false, true) + '</div></details>'
-      : '<h1>Which interview is coming up?</h1>' + picker(p) + (due ? '<p>' + repeat(due) + '</p>' : '')) + '<section id="find"><h2>Or look up one question</h2></section>';
+      : '<h1>Which interview is coming up?</h1>' + picker(p) + (due ? '<p>' + A.repeat(due) + '</p>' : '')) + '<section id="find"><h2>Or look up one question</h2></section>';
   }
 
   window.HomePage = { lastPlan: lastPlan, nameOf: nameOf, offers: offers, hasRound: hasRound, first: first, planOf: planOf, job: job, reported: reported, instead: instead, picker: picker, title: title, step: step, next: next, body: body };
@@ -203,7 +202,10 @@ Ask.ready(function () {
   function make() {
     if (!p.job) { document.getElementById('say').textContent = 'Pick the job first.'; field.focus(); return; }
     if (also) { location.href = Ask.href.plan(also) + '&add=' + encodeURIComponent(p.job + ':' + p.kind); return; }
-    location.href = Ask.href.plan(X.planOf(p));
+    // The time left that was picked just now counts from now, unless the plan has an exact time that is still to come.
+    var made = X.planOf(p);
+    if (!(SP.clockOf(made) || {}).set) SP.setInterview(made, 0);
+    location.href = Ask.href.plan(made);
   }
   main.addEventListener('click', function (e) {
     var a = e.target.closest('a[data-job]'), b = a || e.target.closest('button'), g = b && b.closest('[data-field]');

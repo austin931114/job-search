@@ -24,6 +24,7 @@ main.one > .segs { margin: 0 0 1.1rem; }
 .sets summary { display: flex; align-items: center; gap: 0.9rem; min-height: 60px; margin: 0; padding: 0.65rem 1.1rem; text-indent: 0; font-weight: 400; }
 .sets summary::before { display: none; }
 .sets .m { color: var(--good); font-weight: 600; }
+.sets .ny { color: var(--warn); }
 .sets .in { padding: 0 1.1rem 0.8rem calc(2rem + 24px); }
 .qs { list-style: none; margin: 0; padding: 0; }
 .qs li, .sets .qs li { max-width: none; margin: 0; border-top: 1px solid var(--hair); }
@@ -142,10 +143,10 @@ details.fold > .fold { margin-bottom: 0; }
       : done ? done + ' of ' + plural(y.sets.length, 'set') + ' done. About ' + P.mins(y.sets.reduce(function (a, s) { return a + s.left; }, 0)) + ' left.'
       : plural(y.n, 'question') + ' in ' + plural(y.sets.length, 'set') + (y.sets.length > 1 ? ', the most asked first' : '') + '. About ' + P.mins(minutes(y.sets)) + '.' +
         (y.more.length ? ' That\'s enough. ' + (y.more.length > 1 ? 'The other ' + y.more.length + ' sets are extra.' : 'One more set is extra.') : '');
-    var who = xs.length > 1 ? xs.map(nameOf).join('. ') + '. ' : x && x.card ? x.card.title + '. ' : '';
+    var over = SP.over(p.o, now), who = xs.length > 1 ? xs.map(nameOf).join('. ') + '. ' : x && x.card ? x.card.title + '. ' : '';
     return '<h1>' + esc(m ? m.name : nameOf(x)) + '</h1><p class="lead">' + esc(who + line) + '</p>' +
-      '<p class="when">' + (p.at ? 'Interview: ' + esc(whenText(p.at, (SP.clockOf(p.o, now) || {}).set, now)) + '.' : 'No interview time yet.') + ' <a class="quiet" href="#at"' + data('open', 'at') + '>' + (p.at ? 'Change' : 'Set it') + '</a></p>' +
-      (p.setsDone && on.length <= 24 ? '<div class="segs" aria-hidden="true">' + on.map(function (s) { return '<i' + (s.done ? ' class="on"' : p.next && s.num === p.next.set ? ' class="now"' : '') + '></i>'; }).join('') + '</div>' : '');
+      '<p class="when">' + (p.at ? 'Interview: ' + esc(whenText(p.at, (SP.clockOf(p.o, now) || {}).set, now)) + '.' : over ? 'Your interview time has passed.' : 'No interview time yet.') + ' <a class="quiet" href="#at"' + data('open', 'at') + '>' + (p.at ? 'Change' : over ? 'Set a new time' : 'Set it') + '</a></p>' +
+      (p.setsDone && on.length <= 24 ? '<div class="segs" aria-hidden="true">' + on.map(function (s) { return '<i' + (s.done ? ' class="' + (missed(s) ? 'again' : 'on') + '"' : p.next && s.num === p.next.set ? ' class="now"' : '') + '></i>'; }).join('') + '</div>' : '');
   }
 
   // ------------------------------------------------------------ the card "Next", with the one big button of the page
@@ -154,7 +155,7 @@ details.fold > .fold { margin-bottom: 0; }
     if (count) attr = P.manyLink(count.kind);
     return '<section class="nextup"><p class="eyebrow">Next</p><h2>' + esc(head) + '</h2><p>' + (count ? P.manyMark(esc(line), count.kind, count.d, count) : esc(line)) + '</p>' + (count ? P.manyField(count.kind, count.d, { max: count.max, small: true }) : '') + '<div class="go"><a class="btn primary big" href="' + esc(href) + '"' + (attr || '') + '>' + esc(text) + '</a>' + (more || '') + '</div></section>';
   }
-  function next(p) {
+  function next(p, now) {
     var s = p.next && p.sets[p.next.set - 1], y = own(p), again, on, all = { kind: 'mock', d: 10, max: p.count }, ten = { kind: 'quiz', d: 10 }, twenty = { kind: 'quiz', d: 20 };
     if (!p.sets.length) return card('Add a topic or an interview', 'Then your questions show up here.', '#topics', 'Add a topic', '<button type="button" class="linkish"' + data('go', alsoHref(p)) + '>Add an interview</button>', data('open', 'topicFind'));
     // The sets that are enough are done, and no extra one is begun: the full mock interview comes before more sets.
@@ -166,7 +167,7 @@ details.fold > .fold { margin-bottom: 0; }
     }
     // The next set, with the ways that the reader chose for sets: one tap starts it, or goes on where it was left.
     var n = window.Practice.next(p.o);
-    return card(n.title, n.line, n.href, n.label, '<a class="quiet" href="' + esc(window.Practice.setHref(p.o, s.num)) + '">Choose how</a>', '', n.count);
+    return card(n.title, n.line, n.href, n.label, '<a class="quiet" href="' + esc(window.Practice.setHref(p.o, s.num)) + '">Choose how</a>' + A.repeat(A.due(now).length), '', n.count);
   }
 
   // ------------------------------------------------------------ the sets
@@ -179,9 +180,12 @@ details.fold > .fold { margin-bottom: 0; }
     return '<p class="parts">' + esc(A.capital(window.Practice.waysText(s, window.Practice.setWays(s)))) + '. About ' + P.mins(s.minutes) + '.</p><ul class="qs">' + s.refs.map(function (r) { return question(p, r, learnHref(p, s, r)); }).join('') + '</ul><div class="steps"><a class="btn" href="' + esc(window.Practice.setHref(p.o, s.num)) + '">Practice this set</a>' +
       '<button type="button" class="linkish"' + data('mark', s.num) + data('on', s.done ? '' : '1') + '>' + (s.done ? 'Not done yet' : 'Mark as done') + '</button></div>';
   }
+  // How many questions of a set are rated Not yet. A set that was gone through has the green tick when there are none.
+  function missed(s) { return s.refs.filter(function (r) { return A.state(r) === 'again'; }).length; }
   function row(p, s, open) {
-    return '<li id="set-' + s.num + '" class="' + (s.done ? 'done' : p.next && p.next.set === s.num ? 'now' : '') + '"><details name="set"' + data('set', s.num) + (open ? ' open' : '') + '><summary><span class="tick"></span>' +
-      '<span class="t"><b>Set ' + s.num + ': ' + esc(s.title) + '</b></span>' + (s.done ? '<span class="sr-only">, done</span>' : s.learned ? '<span class="m">Learned</span>' : '') + '</summary><div class="in">' + (open ? inside(p, s) : '') + '</div></details></li>';
+    var n = s.done ? missed(s) : 0;
+    return '<li id="set-' + s.num + '" class="' + (n ? 'again' : s.done ? 'done' : p.next && p.next.set === s.num ? 'now' : '') + '"><details name="set"' + data('set', s.num) + (open ? ' open' : '') + '><summary><span class="tick"></span>' +
+      '<span class="t"><b>Set ' + s.num + ': ' + esc(s.title) + '</b></span>' + (s.done ? '<span class="sr-only">, done' + (n ? ', ' : '') + '</span>' + (n ? '<span class="m ny">' + n + ' Not yet</span>' : '') : s.learned ? '<span class="m">Learned</span>' : '') + '</summary><div class="in">' + (open ? inside(p, s) : '') + '</div></details></li>';
   }
   function rows(p, sets, open) { return sets.length ? '<ol class="rows2 sets">' + sets.map(function (s) { return row(p, s, s.num === open); }).join('') + '</ol>' : ''; }
   // Sets by day: most of a day of study (set.day in data/plans.js). The rest is for what comes back from Review.
@@ -227,7 +231,7 @@ details.fold > .fold { margin-bottom: 0; }
     var o = p.o, m = mixOf(p), xs = interviews(p), also = xs.filter(function (x) { return x.at >= 0; }), exact = (SP.clockOf(o, now) || {}).set;
     function other(k) { return function (x) { var y = { mix: o.mix, card: o.card, job: o.job, kind: o.kind, time: o.time, role: o.role }; y[k] = x.id; return data('go', A.href.plan(y)); }; }
     return fold('change', 'Change this plan', '',
-      (m ? '' : choice('The round', 'kind', window.PLANS.kinds, o.kind, other('kind'))) + choice('Time left', 'time', window.PLANS.times, o.time, other('time')) +
+      (m ? '' : choice('The round', 'kind', window.PLANS.kinds, o.kind, other('kind'))) + choice('Time left', 'time', window.PLANS.times, o.time, function (x) { return other('time')(x) + data('clock', x.id); }) +
       '<label class="lab" for="at">Exact time of the interview</label><div class="line"><input type="datetime-local" id="at" value="' + (exact ? new Date(p.at - new Date(p.at).getTimezoneOffset() * 60000).toISOString().slice(0, 16) : '') + '"><button type="button" class="btn" data-at-save>Save</button>' + (exact ? '<button type="button" class="linkish" data-at-clear>Remove</button>' : '') + '</div>' +
       '<span class="lab">Questions in this plan</span>' + P.manyField('plan:' + SP.key(o), 0, { max: p.of, picks: [10, 20, 40], auto: 'What fits the time', label: 'Questions in this plan' }) +
       '<span class="lab">Questions in a set</span>' + P.manyField('set', 5, { picks: [3, 5, 10], noAll: true, label: 'Questions in a set' }) +
@@ -374,7 +378,7 @@ details.fold > .fold { margin-bottom: 0; }
     return '<p class="mixed">This plan has ' + (l.length > 1 ? l.slice(0, -1).join(', ') + ' and ' : '') + l[l.length - 1] + '.</p>';
   }
   function body(p, now, open, n) {
-    return top(p, now) + next(p) + (p.sets.length ? mixed(p) + '<h2 class="sr-only">The sets</h2>' + list(p, open) : '') + '<div class="ends">' + change(p, now) + left(p, n) + about(p) + morning(p) + '</div>';
+    return top(p, now) + next(p, now) + (p.sets.length ? mixed(p) + '<h2 class="sr-only">The sets</h2>' + list(p, open) : '') + '<div class="ends">' + change(p, now) + left(p, n) + about(p) + morning(p) + '</div>';
   }
 
   // ------------------------------------------------------------ changes to a plan
@@ -502,7 +506,11 @@ Ask.ready(function () {
     if (!b) return;
     function is(k) { v = b.getAttribute('data-' + k); return v !== null; }
     if (is('open')) { e.preventDefault(); show(v); }
-    else if (is('go')) location.href = v;
+    else if (is('go')) {
+      // The time left, picked again after the interview time has passed, counts from now.
+      if (b.getAttribute('data-clock') && SP.over(o)) SP.setInterview({ mix: o.mix, card: o.card, job: o.job, kind: o.kind, time: b.getAttribute('data-clock'), role: o.role }, 0);
+      location.href = v;
+    }
     else if (is('depth')) { P.update(function (s) { s.studyMode = v; }); redraw(0, '[data-depth="' + v + '"]'); }
     else if (is('mark')) { X.mark(p, Number(v), !!b.getAttribute('data-on')); redraw(0, '#set-' + v + ' summary'); }
     else if (is('more')) { more = Number(v); redraw(0, '[data-more]'); }
