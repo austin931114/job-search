@@ -253,6 +253,8 @@ New tags on new items:
 
 Considered and left alone: devops#ansible stays Less important (2 rows, DEV-59 and TSED-30; DEV-69 is about automating infrastructure in general and doesn't name Ansible). devops#rbac stays Less important (DEV-48 and DEV-49, one employer). devops#gitops, devops#git and devops#dnet have 1 row each and stay Less important.
 
+Changed later on 2026-12-23, by the owner's rule that the postings decide where reports are thin: devops#git, devops#gitops, devops#ansible, devops#gha and devops#helm are now More important. The counts are in sections 1.3 and 1.7 of `depth-certs-and-postings.md`, and in `research_notes/containers-and-pipelines-2026-12-22/survey-method.md`. devops#rbac and devops#dnet stay Less important.
+
 ## 6. Top 5 for the owner to study first in this area
 
 1. **CrashLoopBackOff, start to finish** (devops#crash, with devops#probes and devops#oomk). 6 rows, the most-asked single case; the new follow-ups cover an empty log, a probe that kills a healthy app, and exit 137 without OOMKilled.

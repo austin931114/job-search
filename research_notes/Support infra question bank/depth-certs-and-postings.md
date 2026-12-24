@@ -239,7 +239,7 @@ No posting names CompTIA A+, Network+, Linux+ or Security+, CKAD, Terraform Asso
 
 #### 1.7 Counts behind the tags of the support guide (added 2026-12-23)
 
-The support guide tags a topic More important when more than half of the 17 TSE postings ask for it. Each count was made from the sentences in the postings, not from the tags in 1.3 alone.
+These topics are More important since 2026-12-23. The rule is the owner's: where the interview reports are thin, the postings decide. Each count was made from the sentences in the postings, not from the tags in 1.3 alone.
 
 | What the posting asks for | Postings of 17 | IDs | Topic in the support guide |
 |---|---|---|---|
@@ -249,8 +249,20 @@ The support guide tags a topic More important when more than half of the 17 TSE 
 | No hand-off named, but escalating cases to another team | 8 more | 036 056 074 101 161 183 192 204 | Handing over without losing the customer |
 | Scripting, or reading code | 12, and 8 of them also SQL | 007 014 022 045 048 056 073 101 161 183 190 204 | A small script or a few SQL queries |
 | Logs | 10 | 007 014 022 048 056 074 085 101 161 192 | Counting things in a log |
-| Writing runbooks, help pages or knowledge base articles | 12, and 3 of them name runbooks | 007 014 022 036 048 074 085 101 174 183 190 204 | Runbooks and playbooks (guide Incidents), still Less important: it is about runbooks |
-| Calls with customers | 6 or 7 | 007 014 048 174 183 190, and perhaps 204 | The live call or screen share, still Less important |
+| Writing runbooks, help pages or knowledge base articles | 12, and 3 of them name runbooks | 007 014 022 036 048 074 085 101 174 183 190 204 | Runbooks and playbooks (guide Incidents) |
+| Calls with customers | 6 or 7 | 007 014 048 174 183 190, and perhaps 204 | The live call or screen share |
+
+Tools, counted in all 35 postings (the six groups and "other infra"). A tool that two of them name, or that one requires, is More important in the DevOps guide:
+
+| Tool | Postings of 35 | IDs | Topic in the DevOps guide |
+|---|---|---|---|
+| Helm | 3 | 022 036 040 | Helm: charts, values and a failed release |
+| GitOps, Argo CD or Flux | 2 | 040 110 | Push or pull: who deploys to the cluster |
+| GitHub Actions | 2 | 110 180 | GitHub Actions: how a workflow works |
+| Ansible | 2, and 039 requires it | 039 091 | Ansible: setting up servers |
+| Datadog | 2 | 085 091 | Datadog: the Agent, its keys and checks, and a broken integration |
+| PowerShell | 5, one line in each, mostly as one of several languages | 075 091 110 198 204 | Windows Server and PowerShell, for a Linux person: still Less important |
+| Splunk, Redis, MongoDB, DynamoDB | 0 | none | Less important. DynamoDB is different for AWS support jobs, where 56 of 78 postings name it (note 22) |
 
 ### Inferences
 

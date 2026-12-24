@@ -2702,8 +2702,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "devops"
     ],
     "imp": {
-      "support": "less",
-      "devops": "less"
+      "support": "more",
+      "devops": "more"
     },
     "match": [
       "symbolic link",
@@ -2735,8 +2735,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "devops"
     ],
     "imp": {
-      "support": "less",
-      "devops": "less"
+      "support": "more",
+      "devops": "more"
     },
     "match": [
       "hard link"

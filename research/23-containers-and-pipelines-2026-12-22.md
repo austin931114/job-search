@@ -21,6 +21,8 @@ Every topic and question has one tag:
 
 **How I set the tags.** More important means that two things are true. First, about half or more of the DevOps and platform postings name the tool, or a third or more of the recorded interviews cover the area. Second, the interviews also show this specific topic. Less important means some evidence: roughly 10 to 50% of postings, or one part of a big tool. Can skip means under about 10% of postings, and nothing in the interviews. No topic reaches "asked in most interviews" in the only data I found with counts. CI/CD comes closest, with half of them. The tag on a single question or scenario is my judgment on top of its topic.
 
+(Added 2026-12-23: the DevOps guide on the site now also follows the owner's rule that the postings decide where interview reports are thin. A tool that two of the 35 saved support and infrastructure postings name, or that one requires, is More important there. That raised Helm, GitOps, GitHub Actions and Ansible. The tags in this note are the ones from 2026-12-22. The counts are in section 1.7 of [the posting count](<../research_notes/Support infra question bank/depth-certs-and-postings.md>).)
+
 **Three levels.** Level 1 is the idea and an answer you can say in 60 seconds. Level 2 is what follow-up questions need. Level 3 is internals and exact numbers, so read it last. Start with Level 1 of the More important topics, then the scenarios, then Level 2.
 
 **Sources.** Facts have a link. "(blog)", "(forum)", "(vendor)" and "(news)" mark claims that don't rest on official pages. A sentence with no link is my own reasoning or arithmetic. All practice questions are original.

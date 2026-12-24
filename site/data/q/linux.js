@@ -1493,8 +1493,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "devops"
     ],
     "imp": {
-      "support": "less",
-      "devops": "less"
+      "support": "more",
+      "devops": "more"
     },
     "q": "After a deployment, the app reports `No such file or directory` for `/srv/app/current/config.yml`. `ls -l /srv/app` shows `current -> releases/42`, but the folder `releases` has only `41` and `43`. What happened?",
     "o": [
