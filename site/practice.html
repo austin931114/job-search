@@ -41,8 +41,9 @@ main.one > h1 { margin-bottom: 0.9rem; }
 <script src="search.js"></script>
 <script src="practice.js"></script>
 <script>
-// Practice: a mock interview (the main one), a quick quiz, or a task. Each choice becomes the address of mock.html, quiz.html,
-// case.html or scenarios.html. The plan is the one in the address, else the one opened last.
+// Practice: a mock interview (the main one), a quick quiz, or a task. In a plan for an online test the quick quiz is the main one,
+// and the mock interview comes last. Each choice becomes the address of mock.html, quiz.html, case.html or scenarios.html. The plan
+// is the one in the address, else the one opened last.
 (function () {
   'use strict';
   var P = window.Prep, A = window.Ask, SP = window.StudyPlan, X = window.Practice, esc = P.esc, main = document.getElementById('main');
@@ -51,21 +52,25 @@ main.one > h1 { margin-bottom: 0.9rem; }
   A.ready(function (R) {
     P.nav('practice.html');
     // Without a plan the first choice is the whole job, so that one tap always starts something.
-    var plan = X.plan(), again = X.notYet().length, offer = X.offers(plan, 4), first = plan ? 'plan' : 'job', job = !plan && offer.length;
+    var plan = X.plan(), again = X.notYet().length, offer = X.offers(plan, 4), first = plan ? 'plan' : 'job', job = !plan && offer.length, test = !!plan && (A.plan(plan) || {}).test;
     var mock = { from: plan || job ? first : 'topic', topic: '', n: 5 }, quiz = { from: first, topic: '' };
 
     function from(id, list) {
       return '<div class="pick" role="group" aria-label="Which questions" id="' + id + '">' + list.map(function (c) { return c ? '<button type="button" data-from="' + c[0] + '"' + (c[2] ? ' disabled' : '') + '>' + esc(c[1]) + '</button>' : ''; }).join('') + '</div>';
     }
-    main.innerHTML = '<h1>Practice</h1>' +
-      '<section class="nextup" id="mock"><h2>Mock interview</h2><p>Answer real questions out loud, one after another.</p>' +
-      from('mFrom', [plan ? ['plan', 'From my plan'] : job ? ['job', 'Most asked for my job'] : null, ['topic', 'A topic'], ['again', again ? 'Rated Not yet (' + again + ')' : 'Rated Not yet', !again]]) + '<div class="what"></div>' +
-      '<div class="pick" role="group" aria-label="How many" id="mMany"><button type="button" data-n="5">5 questions</button><button type="button" data-n="10">10 questions</button></div>' +
-      '<a class="btn primary big go">Start</a><a class="quiet listen">Listen and answer, without hands</a></section>' +
-      '<section class="card choice" id="quiz"><h2>Quick quiz</h2><p>Multiple choice. For online tests, or to check facts in 5 minutes.</p>' +
-      from('qFrom', [plan ? ['plan', 'From my plan'] : ['job', R ? 'Everything for my job' : 'Every job'], ['topic', 'A topic'], ['missed', 'The ones I missed']]) + '<div class="what"></div><a class="btn go">Start 10 questions</a></section>' +
-      '<section class="choice" id="tasks"><h2>Tasks</h2><p>Write SQL or a script, find a fault, answer a customer. As in a live round or a take-home.</p><div id="kinds"></div></section>' +
-      '<details class="fold" id="mine"><summary>My results</summary><div>' + X.results(10) + '</div></details>';
+    // The main one is a card with a border, and has the only main button.
+    function part(id, isMain, name, text, choices, label, more) {
+      return '<section class="' + (isMain ? 'nextup' : 'card choice') + '" id="' + id + '"><h2>' + name + '</h2><p>' + text + '</p>' + choices + '<a class="btn' + (isMain ? ' primary big' : '') + ' go">' + label + '</a>' + (more || '') + '</section>';
+    }
+    var parts = [
+      part('mock', !test, 'Mock interview', test ? 'For the talks after the test: answer real questions out loud.' : 'Answer real questions out loud, one after another.',
+        from('mFrom', [plan ? ['plan', 'From my plan'] : job ? ['job', 'Most asked for my job'] : null, ['topic', 'A topic'], ['again', again ? 'Rated Not yet (' + again + ')' : 'Rated Not yet', !again]]) + '<div class="what"></div>' +
+        '<div class="pick" role="group" aria-label="How many" id="mMany"><button type="button" data-n="5">5 questions</button><button type="button" data-n="10">10 questions</button></div>',
+        test ? 'Start the mock interview' : 'Start', '<a class="quiet listen">Listen and answer, without hands</a>'),
+      part('quiz', test, 'Quick quiz', test ? 'Multiple choice, as in most online tests. About 5 minutes.' : 'Multiple choice. For online tests, or to check facts in 5 minutes.',
+        from('qFrom', [plan ? ['plan', 'From my plan'] : ['job', R ? 'Everything for my job' : 'Every job'], ['topic', 'A topic'], ['missed', 'The ones I missed']]) + '<div class="what"></div>', 'Start 10 questions'),
+      '<section class="choice" id="tasks"><h2>Tasks</h2><p>' + (test ? 'Write SQL or a script, work out numbers, pick the best answer. As in an online test.' : 'Write SQL or a script, find a fault, answer a customer. As in a live round or a take-home.') + '</p><div id="kinds"></div></section>'];
+    main.innerHTML = '<h1>Practice</h1>' + (test ? [parts[1], parts[2], parts[0]] : parts).join('') + '<details class="fold" id="mine"><summary>My results</summary><div>' + X.results(10) + '</div></details>';
 
     // One card: the choice that is pressed, what it holds, and the address behind Start. A topic is searched first.
     function wire(box, st, what, href, only) {
@@ -101,9 +106,10 @@ main.one > h1 { margin-bottom: 0.9rem; }
       return X.quizHref(quiz.from === 'topic' ? { topics: [quiz.topic] } : quiz.from === 'missed' ? { mode: 'missed' } : plan ? { plan: plan } : {});
     }, function (id) { return A.topic(id).quiz > 0; });
 
-    // The four kinds of ask.js are known at once. The types of the other tasks are counted when their files are there.
-    var items = [], results = X.taskResults();
-    function tasks() { document.getElementById('kinds').innerHTML = X.kindList(items, results); }
+    // The four kinds of ask.js are known at once. The types of the other tasks are counted when their files are there. An online test
+    // has those first, so its list waits for them.
+    var items = null, results = X.taskResults();
+    function tasks() { document.getElementById('kinds').innerHTML = test && !items ? '<p class="muted">Loading.</p>' : X.kindList(items || [], results, test); }
     tasks();
     P.fetchFiles(P.kinds(['scenarios']), function () { items = P.forRole(window.SCEN || []); tasks(); });
 

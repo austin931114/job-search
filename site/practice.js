@@ -206,10 +206,14 @@
     (log || s.log || []).forEach(function (e) { if (e && e.kind === 'scen' && e.id && e.max && !(v.since && String(e.at) <= v.since)) out[e.id] = { got: e.got, max: e.max, at: e.at }; });
     return out;
   }
+  // The tasks of online tests, the most common ones first.
+  var TEST = ['sql', 'calc', 'script', 'judge', 'mc,debug', 'write'];
   // The list of the kinds, for practice.html and scenarios.html: the first 6, and the others closed. done: what taskResults gives.
-  // ask.js knows it for the kinds of case.html.
-  function kindList(items, done) {
+  // ask.js knows it for the kinds of case.html. test: for an online test, whose tasks come first and the talks of a live round last.
+  function kindList(items, done, test) {
     var all = kinds(items);
+    function place(k) { var i = TEST.indexOf(k.id); return k.live ? TEST.length + 1 : i < 0 ? TEST.length : i; }
+    if (test) all = all.map(function (k, i) { return [k, i]; }).sort(function (a, b) { return place(a[0]) - place(b[0]) || a[1] - b[1]; }).map(function (x) { return x[0]; });
     function side(k) {
       var n = k.live ? A().cases({ kind: k.id }).filter(function (r) { return A().state(r) !== 'new'; }).length : items.filter(function (x) { return typesOf(k).indexOf(x.type) >= 0 && (done || {})[x.id]; }).length;
       return n ? n + ' of ' + k.n + ' done' : many(k.n, 'task');

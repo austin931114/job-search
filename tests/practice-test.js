@@ -268,6 +268,14 @@ same('a day', [X.day(P.today()), X.day('2026-03-04 10:00')], ['Today', 'Mar 4'])
   const p = open('practice.html?' + PLAN + '&role=support');
   check('with a plan both start with the plan', /^mock\.html\?job=aws-support&/.test(start(p)[0]) && /^quiz\.html\?count=10&start=1&job=aws-support&/.test(start(p)[1]), start(p).join());
   check('a page without a job works too', open('practice.html?role=all').all('.go').length === 2);
+  // A plan for an online test: the quick quiz is the main card, and the tasks of such tests come first.
+  const e = look(open('practice.html?job=data-analyst&kind=test&time=1d&role=analyst'), 'practice.html, an online test', 20), shown = e.all('#kinds b').map(text), live = Object.values(A.KINDS);
+  same('for an online test the quick quiz comes first, and it has the main button', [e.all('h2').map(text).slice(0, 3), e.all('.primary').map(text), e.one('#quiz').className], [['Quick quiz', 'Tasks', 'Mock interview'], ['Start 10 questions'], 'nextup']);
+  e.body.querySelector('#kinds details').open = true;
+  const rows = e.all('#kinds b').map(text);
+  check('its tasks start with SQL and numbers, and the talks of a live round are last', shown.length === 6 && shown[0] === 'Write SQL' && shown[1] === 'Work out the numbers' && live.every((x) => rows.slice(-live.length).includes(x)), rows.join(', '));
+  same('in another plan the tasks keep their order', p.all('#kinds b').map(text)[0], A.KINDS.fault);
+  check('its buttons keep the plan too', start(e).length === 2 && start(e).every((h) => /[?&]job=data-analyst&kind=test&/.test(h)), start(e).join());
   same('and have one line for each session, without the retries, the newest first', t.all('.results li').map(text), ['Mock interview Mar 5: DNS 4 of 6', 'Quick quiz Mar 4: DNS 7 of 10']);
 }
 
