@@ -135,7 +135,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "a": [
    0
   ],
-  "e": "By default, a pipeline ends with the status of its last command. `gzip` compressed what it got, so the result was 0. Put `set -o pipefail` at the top of a `bash` script: then the pipeline fails if any command in it fails. Plain `sh` on Ubuntu doesn't know this setting. Check the size of the file as well, because a status of 0 is no proof of a good backup.",
+  "e": "By default, a pipeline ends with the status of its last command. `gzip` compressed what it got, so the result was 0. Put `set -o pipefail` at the top of a `bash` script: then the pipeline fails if any command in it fails. Plain `sh` on Ubuntu 24.04 and older doesn't know this setting. Check the size of the file as well, because a status of 0 is no proof of a good backup.",
   "w": [
    "",
    "It does report a failure in its exit status. The pipe hides that status.",

@@ -1486,7 +1486,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "more": "Listeners accept connections on a port and protocol, rules choose a target group, and health checks decide which targets get traffic. An internet-facing ALB needs public subnets in at least two Availability Zones.",
     "ex": "Users get 5xx errors through an ALB. Compare `HTTPCode_ELB_5XX_Count`, errors the load balancer generated, with `HTTPCode_Target_5XX_Count`, errors the application returned, to see which side fails.",
     "vs": "A Network Load Balancer works at the TCP and UDP level and does not read HTTP. An ALB reads each HTTP request, so it can route by URL path or host name.",
-    "test": "ALB codes: 502, the target closed the connection or sent a bad response; 503, no registered targets; 504, the target did not answer in time. The default idle timeout is 60 seconds.",
+    "test": "ALB codes: 502, the target closed the connection or sent a bad response; 503, no registered targets; 504, the target did not answer within the idle timeout (60 seconds by default), or accepted no connection within 10 seconds.",
     "see": [
       "load-balancer",
       "target-group",

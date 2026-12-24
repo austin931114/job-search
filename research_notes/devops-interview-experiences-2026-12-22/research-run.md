@@ -92,7 +92,7 @@ The output of the run behind [note 30](../../research/30-devops-interview-experi
 - **Evidence:** The reasons differ. The ThousandEyes manager says AI now solves SRE coding tasks in seconds, that remote interviews make cheating easier and harder to detect, and that system design interviews are heading the same way; this is opinion, with no figures. The Fabric interviewer says AI cut his earlier one-hour task to five minutes. Honeycomb's manager does not blame AI: he calls standard SRE interviews too focused on skills, and says a review shows whether someone reads between the lines, works well with people, helps others and acts with integrity. (The Fabric time figure and Honeycomb's remark about skills were read on the pages for this summary, not voted on.) Limits: three companies are not a trend, none gives pass rates, ThousandEyes does not say live coding is gone completely, and the Fabric page gives no job level, country, round length or AI rule for candidates.
 - **Vote:** 3-0 on all four merged claims (input claims 10, 11, 15 and 19)
 - https://www.usenix.org/conference/srecon26americas/presentation/hatch
-- https://rootly.com/humans-of-reliability/james-duffy
+- https://rootly.com/humans (the episode "Getting hired as an SRE is changing", August 18, 2026; the link is the series page, because the episode's address names the guest)
 - https://deepengineering.net/p/sre-hiring-interviews-measure-depreciating-skills
 
 ### 10. Confidence: medium
@@ -123,7 +123,7 @@ The output of the run behind [note 30](../../research/30-devops-interview-experi
 - https://careers.datadoghq.com/candidate-experience/interviewing-at-datadog-ai-guidelines/
 - https://www.usenix.org/conference/srecon26americas/presentation/hatch
 - https://deepengineering.net/p/sre-hiring-interviews-measure-depreciating-skills
-- https://rootly.com/humans-of-reliability/james-duffy
+- https://rootly.com/humans (the episode "Getting hired as an SRE is changing")
 - https://www.kore1.com/devops-engineer-interview-questions/
 
 ## What fell
@@ -170,7 +170,7 @@ DATES. AI rules change quickly, so check the employer's current page and ask the
 | https://deepengineering.net/p/sre-hiring-interviews-measure-depreciating-skills | secondary | Interviewer and hiring manager view: why candidates fail |
 | https://news.ycombinator.com/item?id=43860024 | forum | Interviewer and hiring manager view: why candidates fail |
 | https://www.usenix.org/conference/srecon26americas/presentation/hatch | primary | What changed in 2025 and 2026 |
-| https://rootly.com/humans-of-reliability/james-duffy | blog | What changed in 2025 and 2026 |
+| https://rootly.com/humans (the episode "Getting hired as an SRE is changing") | blog | What changed in 2025 and 2026 |
 | https://www.dajobe.org/blog/2026/04/20/llm-gap-in-staff-plus-interviews/ | blog | What changed in 2025 and 2026 |
 | https://careers.datadoghq.com/candidate-experience/interviewing-at-datadog-ai-guidelines/ | primary | What changed in 2025 and 2026 |
 | https://interviewing.io/blog/how-is-ai-changing-interview-processes-not-much-and-a-whole-lot | blog | What changed in 2025 and 2026 |

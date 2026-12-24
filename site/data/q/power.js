@@ -125,7 +125,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "N",
       "N+1",
       "2N",
-      "2N+1"
+      "2(N+1)"
     ],
     "a": [
       1
@@ -135,7 +135,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "N would be exactly three modules, with nothing spare.",
       "",
       "2N needs two complete, separate systems that can each carry the whole load: six modules on two buses, not four on one.",
-      "2N+1, also written 2(N+1), needs two separate systems that each have a spare: eight modules on two buses here, not four on one."
+      "2(N+1), often written 2N+1, needs two separate systems that each have a spare: eight modules on two buses here, not four on one."
     ],
     "s": "https://www.se.com/us/en/download/document/SPD_SADE-5TPL8X_EN/",
     "from": [

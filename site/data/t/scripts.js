@@ -10,7 +10,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
   "short": "A setting for `bash` scripts. With it, a chain such as `a | b` counts as failed when any program in it fails, not only the last one.",
   "more": "Without it, `mysqldump shop | gzip > shop.sql.gz` reports success although the dump failed. Many scripts begin with `set -euo pipefail`: stop at the first error, treat unset variables as errors, and see errors inside chains.",
   "ex": "A nightly backup reports success for weeks, and the files are empty.",
-  "vs": "`set -e` alone looks only at the result of the last program in the chain. Plain `sh` on Ubuntu doesn't know `pipefail` and stops with an error, so begin the script with `#!/bin/bash`.",
+  "vs": "`set -e` alone looks only at the result of the last program in the chain. Plain `sh` on Ubuntu 24.04 and older doesn't know `pipefail` and stops with an error, so begin the script with `#!/bin/bash`.",
   "test": "Break the first program on purpose, and look at `echo $?`.",
   "see": [
    "exit-status",

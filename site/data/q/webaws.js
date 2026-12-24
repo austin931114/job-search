@@ -15,7 +15,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   },
   "q": "A developer adds the method `POST /refunds` to a REST API in API Gateway. The console's test button returns 200. Callers get 403 \"Missing Authentication Token\". What is the most likely cause?",
   "o": [
-   "The API was not deployed to the stage after the change",
+   "The change was never deployed to the stage",
    "The callers' tokens have expired",
    "The function behind the method is throttled",
    "The browser blocked the call"
@@ -27,7 +27,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "w": [
    "",
    "An expired token gives a different message. This one appears when API Gateway doesn't know the path or method, or when a call that needs an AWS signature has none.",
-   "The request never reached a function. A throttled call gives a 429 or a 500.",
+   "The request never reached a function. A throttled call gives a 429, a 500 or, on an HTTP API, a 503.",
    "A browser problem shows up as a CORS error in the console, not as a 403 with this text."
   ],
   "s": "https://docs.aws.amazon.com/apigateway/latest/developerguide/how-to-deploy-api.html",

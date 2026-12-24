@@ -633,7 +633,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "exit codes"
     ],
     "short": "The number a command returns when it ends: 0 means success, anything from 1 to 255 means failure. The shell keeps the last one in `$?`.",
-    "more": "Scripts branch on it: `if command; then` runs the block only on 0, and `set -e` stops at the first failure. A value above 128 means the process died from a signal: 128 plus the signal number.",
+    "more": "Scripts branch on it: `if command; then` runs the block only on 0, and `set -e` stops at the first failure. A value above 128 usually means that a signal ended the process: 128 plus the signal number. But `ssh` returns 255 for its own errors.",
     "ex": "`grep -q ERROR app.log; echo $?` prints 0 if a line matched and 1 if none did.",
     "vs": "A command can print errors and still exit 0, or print nothing and exit 1. Test the status, not the text.",
     "test": "0 = success, anything else = failure. 137 = killed by SIGKILL (128 + 9): think OOM killer. 143 = SIGTERM (128 + 15): a normal stop request.",

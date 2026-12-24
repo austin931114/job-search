@@ -480,7 +480,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "captures"
     ],
     "short": "The Affirm call that completes an authorized loan so the merchant gets paid, usually made when the order ships.",
-    "more": "Capture uses the transaction `id` and can send an `amount` in cents for a partial capture. Affirm pays the merchant within 2 to 3 business days, and the shopper's first payment is due 30 days after capture for monthly plans or 2 weeks for Pay in 4.",
+    "more": "Capture uses the transaction `id` and can send an `amount` in cents for a partial capture. Affirm's business page says that it pays the merchant within 1 to 3 business days. The shopper's first payment is due 30 days after capture for monthly plans or 2 weeks for Pay in 4.",
     "ex": "`POST /api/v1/transactions/AMLC-5X0W/capture` with `{\"amount\":49999,\"shipping_carrier\":\"USPS\"}`.",
     "vs": "Void cancels before capture. Refund returns money after capture.",
     "test": "If a merchant says they were never paid, first check whether the order was captured.",
@@ -631,7 +631,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "settlement reports"
     ],
     "short": "Affirm's payout of captured funds to the merchant's bank account, with refunded amounts withheld.",
-    "more": "After capture Affirm pays the merchant within 2 to 3 business days. Refunded amounts are withheld from the next settlement. Settlement reports use the `order_id` to match Affirm transactions to the merchant's orders.",
+    "more": "After capture Affirm pays the merchant within 1 to 3 business days, says its business page. Refunded amounts are withheld from the next settlement. Settlement reports use the `order_id` to match Affirm transactions to the merchant's orders.",
     "ex": "A merchant captures $1,000 and refunds $200 the same week; the refund is withheld from the next deposit.",
     "test": "For reconciliation questions, ask whether `order_id` was sent on authorize or capture; without it matching is manual.",
     "see": [

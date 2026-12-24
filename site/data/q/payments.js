@@ -255,19 +255,19 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "The Regulation II rule text caps debit interchange for large issuers at 21 cents plus 5 basis points of the transaction, plus up to 1 cent for fraud prevention. What happened to that cap in October 2026?",
     "o": [
       "The Federal Reserve raised it to 30 cents",
-      "The Eighth Circuit affirmed a judgment vacating the 21-cent cap; it does not take effect until the court issues its mandate",
+      "An appeals court agreed that it is void",
       "It was extended to credit cards",
       "Nothing; it is unchanged and unchallenged"
     ],
     "a": [
       1
     ],
-    "e": "On October 26, 2026 the US Court of Appeals for the Eighth Circuit affirmed a judgment vacating the 21-cent cap. That takes effect only when the court's mandate issues, so fees did not change that day. Say \"the rule text sets\" rather than \"the current cap is\", and check the status before an interview (on 2026-12-23 we found no report of the mandate). The cap applies to issuers with $10 billion or more in assets.",
+    "e": "On October 26, 2026 the US Court of Appeals for the Eighth Circuit affirmed a judgment vacating the 21-cent cap. That takes effect when the court's mandate issues, due about December 17, 2026 if nobody asked for a rehearing (no report of it by 2026-12-23). Say \"the rule text sets\" rather than \"the current cap is\", and check the docket before an interview. The cap applies to issuers with $10 billion or more in assets.",
     "w": [
       "No raise was announced. The cap was challenged in court.",
       "",
       "Regulation II covers debit only.",
-      "The cap was vacated by the courts, pending the mandate."
+      "The courts vacated the cap, from the day the mandate issues."
     ],
     "s": "https://ecf.ca8.uscourts.gov/opndir/26/10/253000P.pdf",
     "from": [

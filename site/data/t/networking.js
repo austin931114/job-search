@@ -1752,7 +1752,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "short": "The HTTP status code named Service Unavailable, returned by a server or by the load balancer in front of it.",
     "more": "The server cannot handle requests right now: overloaded, in maintenance, or with nothing behind it. Usually temporary, so retry with backoff. An ALB returns 503 when the target group has no registered targets; S3 returns 503 Slow Down while it scales.",
     "ex": "Every request to a new ALB returns 503. Its target group is empty: no instances were ever registered. Registering them fixes it.",
-    "vs": "502: a broken response from a target that exists. 504: a target too slow. 503: no capacity, or no target at all.",
+    "vs": "502: a broken response from a target that exists. 504: a target that is too slow or can't be reached. 503: no capacity, or no target at all.",
     "test": "503 from an ALB: first check that the target group has registered targets. 503 Slow Down from S3: spread requests over more key prefixes and retry with backoff.",
     "see": [
       "load-balancer",
@@ -1911,7 +1911,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "more": "Elastic Load Balancing offers the Application Load Balancer for HTTP and HTTPS (layer 7, routes by path and host) and the Network Load Balancer for TCP and UDP (layer 4). Health checks decide which targets get traffic.",
     "ex": "After a release, every target is unhealthy: the health check requests `/health`, which the new version removed, so it returns 404. Restoring the path fixes it.",
     "vs": "A reverse proxy such as nginx does the same job on a server you manage.",
-    "test": "ALB errors: 502 = bad response from a target, 503 = no registered targets, 504 = target too slow. Target security groups must allow traffic from the load balancer.",
+    "test": "ALB errors: 502 = bad response from a target, 503 = no registered targets, 504 = target too slow or unreachable. Target security groups must allow traffic from the load balancer.",
     "see": [
       "alb",
       "network-load-balancer",

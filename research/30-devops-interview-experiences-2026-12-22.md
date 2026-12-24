@@ -54,7 +54,7 @@ Three people who talked to many companies disagree. One reliability engineer had
 | Who | What they do, or look for |
 |---|---|
 | [Honeycomb, reliability team, July 2026][honey] | No coding exercise anymore. You review a pull request. What decides if a hire works out: what somebody does with a problem that isn't clear |
-| [Fabric, August 2026][duffy] | Shows Terraform that an AI wrote, with faults in it, and asks if it's ready for production |
+| [Fabric, August 2026][fabric], the podcast episode "Getting hired as an SRE is changing" (the link is the series page, because the episode's address names the guest) | Shows Terraform that an AI wrote, with faults in it, and asks if it's ready for production |
 | [Cisco ThousandEyes, 2026][srecon] | Went to tasks at home in 2025, because AI tools had broken the coding rounds. So the live coding task in the account from May 2025 may be gone |
 | [A platform team lead, October 2026][kriti] | "Walk me through a decision": the limits, the options, what you gave up, what broke, and what you'd change |
 | [A staff platform engineer, February 2026][synth] | Basic questions on purpose. One-sentence answers waste them. A good sign is "I'm not sure, but here's how I would approach it" |
@@ -167,7 +167,7 @@ No leaked questions were looked for or used. The site's questions and tasks are 
 [glinfra]: https://handbook.gitlab.com/handbook/hiring/interviewing/infrastructure-interview/
 [amz20]: https://www.geeksforgeeks.org/interview-experiences/amazon-interview-experience-for-support-engineerdevops-5-years-experienced/
 [honey]: https://deepengineering.net/p/sre-hiring-interviews-measure-depreciating-skills
-[duffy]: https://rootly.com/humans-of-reliability/james-duffy
+[fabric]: https://rootly.com/humans
 [srecon]: https://www.usenix.org/conference/srecon26americas/presentation/hatch
 [kriti]: https://techtokwithkriti.substack.com/p/why-i-reject-most-devops-candidates
 [synth]: https://synthops.beehiiv.com/p/what-i-actually-look-for-in-a-devops-sre-candidate

@@ -695,7 +695,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "system plus system"
     ],
     "short": "Two complete, independent systems, each able to carry the whole load.",
-    "more": "Each side runs at 50% or less so either can take everything. 2N+1 adds a spare to each side. It is the most reliable and most expensive design.",
+    "more": "Each side runs at 50% or less so either can take everything. 2(N+1), often written 2N+1, adds a spare to each side. It is the most reliable and most expensive design. Some use 2N+1 for one spare in total.",
     "ex": "Side A and side B, each with three 500 kW modules, for a 1,500 kW load.",
     "vs": "Not the same as N+2: two spare modules on one bus is still one system.",
     "test": "In 2N, usable capacity is one side, not the installed total.",
@@ -725,7 +725,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
         "from": "pm-prep:two-n",
         "term": "2N redundancy",
         "short": "A full mirror of the required capacity, so two complete systems each able to carry the load.",
-        "more": "An entire set can be taken down for maintenance or fail while the other carries the load. 2N+1, also written 2(N+1), adds a spare module to each set.",
+        "more": "An entire set can be taken down for maintenance or fail while the other carries the load. 2(N+1), often written 2N+1, adds a spare module to each set. Some use 2N+1 for one spare in total.",
         "ex": "Full load needs 4 UPS modules; 2N installs 8, in two sets of 4.",
         "vs": "N+1 adds a single spare unit, not a second system.",
         "test": "Count units for N, N+1 and 2N from a given N, and say what each survives."

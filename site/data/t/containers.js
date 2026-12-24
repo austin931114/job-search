@@ -201,7 +201,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "Elastic Container Registry"
     ],
     "short": "Amazon's container image registry.",
-    "more": "Repositories are Regional. A login uses a token that is valid for 12 hours. Lifecycle policies can delete old images, and tags can be made immutable.",
+    "more": "Repositories are Regional. A login token lasts 12 hours: `aws ecr get-login-password` gives one for a single Region, and `aws signin create-bearer-token` a global one, which can be set shorter. Lifecycle policies can delete old images, and tags can be made immutable.",
     "ex": "123456789012.dkr.ecr.us-east-1.amazonaws.com/web:abc123",
     "vs": "Docker Hub is a public registry with pull rate limits.",
     "test": "When a pull fails, check the network, the permissions, then whether the tag exists in that Region.",

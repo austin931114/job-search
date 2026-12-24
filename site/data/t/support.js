@@ -249,7 +249,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "more": "It includes all Trusted Advisor checks, the AWS Support API, help with third-party software, and unlimited cases. A Business-critical system down case gets a human response in less than 30 minutes.",
     "ex": "A startup on Business Support+ opens a critical case at night because its only product, a web app, is down. A Cloud Support Engineer engages within 30 minutes by phone or chat.",
     "vs": "Enterprise Support adds a designated Technical Account Manager, a response under 15 minutes for business-critical cases, and AWS Security Incident Response.",
-    "test": "As of December 2026, Business Support+ replaces Developer Support and Business Support, which end on 2027-01-01 except in AWS GovCloud (US). Business-critical target: under 30 minutes.",
+    "test": "Business Support+ replaces Developer Support and Business Support, whose end date is 2027-01-01, except in AWS GovCloud (US). Business-critical target: under 30 minutes.",
     "see": [
       "enterprise-support",
       "legacy-support-plans",
@@ -278,7 +278,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "more": "It also includes access to AWS Security Incident Response, strategic business reviews, and AWS Countdown event management.",
     "ex": "Before a major product launch, an Enterprise Support customer's TAM uses AWS Countdown to review the architecture and quotas and to line up support for launch day.",
     "vs": "Unified Operations adds a Domain Specialist Engineer, a 5-minute critical response, critical workload reviews, and AWS Countdown Premium.",
-    "test": "A designated TAM and under 15 minutes for business-critical cases: Enterprise Support. As of December 2026, Enterprise On-Ramp customers are being moved to it before 2027-01-01.",
+    "test": "A designated TAM and under 15 minutes for business-critical cases: Enterprise Support. Enterprise On-Ramp customers were due to move to it during 2026; On-Ramp's end date is 2027-01-01, except in AWS GovCloud (US).",
     "see": [
       "tam",
       "aws-countdown",
@@ -326,7 +326,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
   },
   {
     "id": "legacy-support-plans",
-    "term": "Retiring support plans",
+    "term": "Older support plans",
     "full": "Developer Support, Business Support, Enterprise On-Ramp",
     "topic": "support",
     "match": [
@@ -334,11 +334,11 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "Business Support",
       "Enterprise On-Ramp"
     ],
-    "short": "Three older AWS Support plans, Developer Support, Business Support and Enterprise On-Ramp, that end on 2027-01-01 everywhere except the AWS GovCloud (US) Regions (as of December 2026).",
-    "more": "As of December 2026, Developer Support and Business Support customers can move to Business Support+. They must opt in before January 1, 2027; AWS says a Developer Support customer who doesn't choose is moved down to Basic Support. Enterprise On-Ramp customers are being upgraded to Enterprise Support automatically during 2026.",
+    "short": "Three older AWS Support plans, Developer Support, Business Support and Enterprise On-Ramp, whose end date is 2027-01-01, except in AWS GovCloud (US).",
+    "more": "Developer Support and Business Support customers can opt in to Business Support+ before January 1, 2027. Nobody is moved to it automatically, and AWS says that a Developer Support customer who doesn't choose drops to Basic Support. Enterprise On-Ramp customers were due to move to Enterprise Support automatically during 2026.",
     "ex": "Older study material quotes Enterprise On-Ramp response times. For the test, use the current plans: Business Support+, Enterprise Support and Unified Operations.",
-    "vs": "Business Support+ is the new plan. Business Support, without the plus, is the old one being retired.",
-    "test": "Current plans (as of December 2026): Basic, Business Support+, Enterprise Support, Unified Operations. The three retiring plans remain only in AWS GovCloud (US).",
+    "vs": "Business Support+ is the new plan. Business Support, without the plus, is the old one that it replaces.",
+    "test": "Current plans (as of December 2026): Basic, Business Support+, Enterprise Support, Unified Operations. From 2027-01-01 the three older plans remain only in AWS GovCloud (US).",
     "see": [
       "business-support-plus",
       "enterprise-support",
@@ -482,7 +482,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "more": "Only AWS staff who are US citizens administer them, which helps with export rules such as ITAR. They use separate GovCloud accounts.",
     "ex": "A defense contractor on Business Support asks whether it must change plans before 2027. In AWS GovCloud (US) the older plans remain available (as of December 2026).",
     "vs": "Standard Regions serve all customers. GovCloud Regions are separate, with their own accounts and stricter access rules.",
-    "test": "As of December 2026, Developer Support, Business Support and Enterprise On-Ramp end on 2027-01-01 except in AWS GovCloud (US).",
+    "test": "Developer Support, Business Support and Enterprise On-Ramp have an end date of 2027-01-01, except in AWS GovCloud (US), where they stay available.",
     "see": [
       "legacy-support-plans",
       "region"
