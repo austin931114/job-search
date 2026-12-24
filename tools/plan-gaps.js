@@ -38,8 +38,11 @@ function words(s) {
 }
 function text(x) { return Array.isArray(x) ? x.join(' ') : String(x || ''); }
 const dangling = (s) => /(sources?|source for [^:]*|sources for [^:]*):\s*$/i.test(text(s).replace(/<[^>]+>/g, '').trim());
-// The "In one minute" version of a study guide section: its callout, or its summary.
+// What a plan shows first of a study guide section: its short part (written in parts, see tools/study-modes.js), else its
+// "In one minute" version: its summary, or its callout.
 function oneMinute(sec) {
+  const parts = (sec.blocks || []).filter((b) => b.part === 'short');
+  if (parts.length) return parts.map((b) => [].concat(b.p || [], b.ul || [], b.ol || []).join(' ')).join(' ');
   if (sec.summary) return text(sec.summary);
   const m = /<div class="callout">\s*<span class="label">\s*In one minute\s*<\/span>([\s\S]*?)<\/div>/i.exec(sec.html || '');
   return m ? m[1] : null;
@@ -62,7 +65,7 @@ function gaps(W) {
   const seen = new Set();
   Array.from(taught).sort().forEach((id) => {
     const s = M.subject(id), k = M.picks(id), refs = M.split(s.read).map((r) => find(W, r)).filter(Boolean);
-    const mine = refs.filter((f) => f.kind !== 'topic' || f.imp === 'more');
+    const most = refs.filter((f) => f.kind !== 'topic' || f.imp === 'more'), mine = most.length ? most : refs;
     if (!mine.length) out.empty.push({ subject: id });
     mine.forEach((f) => {
       if (seen.has(f.at)) return; seen.add(f.at);
@@ -117,7 +120,7 @@ function markdown(g) {
   out.noquiz.forEach((r) => line(r));
   head('More important parts hidden under "More, if there is time"', out.hidden.length, 'A plan never shows the deeper list. Move these into the subject\'s read list, or tag them Less important.');
   out.hidden.forEach((r) => line(r, r.refs.map((x) => '`' + x + '`').join(', ')));
-  head('Subjects with nothing for a plan to teach', out.empty.length, 'No section, pattern or More important topic in the read list.');
+  head('Subjects with nothing for a plan to teach', out.empty.length, 'Its read list is empty.');
   out.empty.forEach((r) => line(r));
   head('Important subjects that no 2-day plan reaches', out.never.length, 'Tagged More important on a sheet, but left out of every plan for lack of time.');
   out.never.forEach((r) => line(r));

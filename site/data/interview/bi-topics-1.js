@@ -400,6 +400,8 @@
       ],
       q: "What is a semantic layer, and why would a company want one?",
       a: "A semantic layer is one place where each business number is defined in code. Without it, finance, product and a dashboard can each write their own version of revenue and end up with three answers. With it, you define revenue once, say what it can be grouped by, and every tool uses that definition. The tool writes the SQL. LookML does this for Looker. Power BI has semantic models, Tableau has Tableau Semantics, and dbt, Snowflake and Databricks each have their own version. It also helps AI tools, because they can use a defined metric instead of guessing at joins. But the tool is the easy part. The hard part is agreeing on the rules: what counts, which date, whether refunds are in, and who owns it. I write that down first, get the owner to agree, and then put it in code.",
+      short: "A semantic layer is one place where each business number is defined in code. Without it, finance, product and a dashboard can each write their own revenue and get three answers. With it, every tool uses one definition, and AI tools can use it instead of guessing at joins. But the hard part is agreeing on the rules: what counts, which date, and who owns it.",
+      points: ["**One definition.** Each business number is defined once, in code, and every tool uses it.", "**Why it matters.** Without it, finance, product and a dashboard get three answers for revenue.", "**Helps AI tools.** They use a defined metric instead of guessing at joins.", "**Rules before code.** Agree what counts, which date and who owns it, then write the code."],
       basis: "know",
       s: "lk-what pbi-star dbt-metricflow sf-sem dbx-metric tab-next",
       deep: [
@@ -458,6 +460,8 @@
       ],
       q: "How would you model MRR?",
       a: "I would build one table with a row per customer per month, holding that customer's monthly recurring revenue. A yearly plan is divided by twelve. One-time fees and tax stay out. Then I compare each month with the month before and label the change. If the customer had nothing before, it is new, or returning if they paid us in the past. More than before is expansion, less is contraction, and down to zero is churn. Those five changes must add up to the difference between the two months, so I test that. Before I build it, I settle the hard cases with finance: when a cancellation counts, what to do with late payers, and how discounts work. Then I write the rules down, because most arguments about MRR are really about those cases.",
+      short: "I build one row per customer per month holding their recurring revenue, with yearly plans divided by twelve and one-time fees and tax left out. Then I compare each month with the one before and label the change: new, returning, expansion, contraction or churn. Those five must add up to the change in total MRR, so I test that. Before building, I settle cancellations, late payers and discounts with finance.",
+      points: ["**Customer by month.** One row each, with recurring revenue; yearly plans divided by twelve, one-time fees and tax left out.", "**Five labels.** Compare with the month before: new or returning, expansion, contraction, churn.", "**Test the sum.** The five changes must add up to the difference between the two months.", "**Agree hard cases.** Settle cancellations, late payers and discounts with finance, and write the rules down."],
       basis: "know",
       s: "stripe-an stripe-mrr",
       deep: [
