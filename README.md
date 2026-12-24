@@ -52,9 +52,11 @@ Open `site/index.html` in a browser (or `index.html` at the top, which opens it)
 
 Behind it is one shared knowledge base: a question, term, scenario or guide section is stored once and tagged with every role it serves. The search at the top of every page finds a question, a topic, an employer or a word.
 
+**The order comes from real interviews.** `research_notes/Asked questions by job/` holds the questions of 2,512 reports by candidates, each with its source. `tools/build-asked.mjs` counts them per job and round, and a question says how often it was asked.
+
 **The plan fits the time you have,** from 1 hour to 2 days, or no limit. It ends with the questions that did not fit. A job you applied to brings its own employer card (123 cards). A second interview, or topics that you add, can join the same plan.
 
-**One question per screen.** It asks first. Then it shows a 30-second answer, the key points and the common mistake, with the follow-up questions and the details closed below. A quick review stops there, a deep dive opens the details too, and one tap switches.
+**One question per screen.** It asks first. Then it shows a 30-second answer, the key points and the common mistake, with the follow-up questions and the details closed below. The most important ideas have a chart. A quick review stops there, a deep dive opens the details too, and one tap switches.
 
 The 9 roles:
 
@@ -80,6 +82,8 @@ The role travels in the address: `site/quiz.html?role=analyst&topics=sql&start=1
 | `site/topics.html` | All topics in 21 groups, and the search over questions, topics, tasks, employers and words |
 | `site/practice.html` | Where practice starts: a mock interview, a quick quiz or a task, and the results |
 | `site/mock.html` | A mock interview: 5 or 10 questions in mixed order, answered out loud, then rated |
+| `site/listen.html` | Listen and answer: it reads a question aloud, waits 10, 20 or 40 seconds, and then reads the short answer. The same addresses as `mock.html` |
+| `site/brief.html` | Last 10 minutes: the likely questions with a few words each, your stories, questions to ask, and a checklist on one page that prints. `?job=fde&kind=tech` |
 | `site/case.html` | Tasks to say out loud: find the cause of a fault, answer a customer, design a solution, or write something. `?topic=dns` or `?kind=fault` |
 | `site/subject.html`, `subjects.html`, `guide.html`, `interview.html`, `prepare.html`, `study.html` | The pages before the rebuild of 2026-12-23. Each one opens the new address of what it showed (`site/old-links.js`), so old bookmarks and the links in the notes keep working |
 | `site/terms.html` | Words: those of the last plan first, then all by letter, with a search. Each one has its meaning, an example, what it is confused with and what to remember. Merged words keep the other roles' wording. Mandarin for the technician words |
@@ -143,7 +147,7 @@ Other checks and lists:
 | `node tools/plan-gaps.js` | Lists the slow spots in the short plans |
 | `node tools/jd-skill-coverage.mjs` | Counts the skills in the saved job postings and how well the site covers each one |
 
-To be quizzed out loud, ask Claude Code in this folder, for example "quiz me on DNS". The skill in `.claude/skills/voice-quiz/` asks the site's own questions and records the answers in the same log.
+To be quizzed out loud, ask Claude Code in this folder, for example "quiz me on DNS". The skill in `.claude/skills/voice-quiz/` asks the site's own questions and records the answers in the same log. For a whole mock interview, say for example "interview me for the AWS job, technical round, 20 minutes". The skill in `.claude/skills/mock-interview/` asks follow-up questions like an interviewer, and gives feedback after each answer.
 
 The first command updates `site/data/picks.js` and is needed after any change to questions, exercises, terms, guides or the subject map. The second one checks everything.
 
