@@ -410,6 +410,16 @@ const four = topics.filter((id) => A.topic(id).core.length === 5 && A.topic(id).
   if (moved) same('a question that was merged opens the one that took its place', open('q=' + encodeURIComponent(moved)).q, A.moved(moved));
   const words = 'ttl lower record change old server keep', t = open('topic=dns&find=' + words.replace(/ /g, '+') + '&t=dns');
   same('Read again opens the question that fits best, with its answer', [t.q, t.has('.answer .lead'), t.box.querySelectorAll('.fits').length], ['network#ttl', true, 1]);
+  same('the line that tells it is marked, and says so', [t.at('.fits .from'), El.scrolled === t.box.querySelector('.fits')], ['Read this again', true]);
+  same('nobody rates it: its one button leads back to the quiz', [t.at('.where'), t.has('.segs'), t.has('.again-say'), t.box.querySelectorAll('.dock button').map(text), t.key('2').log, t.q], ['Read again', false, false, ['Back to my quiz'], [], 'network#ttl']);
+  let shut = 0;
+  t.w.close = () => { shut++; }; t.w.setTimeout = (fn) => fn();
+  t.click('.dock button');
+  same('it closes the tab, and says how when the browser does not', [shut, t.at('.dock')], [1, 'Close this tab to go back.']);
+  same('from a task it leads back to the tasks', (() => { const x = open('topic=dns&find=' + words.replace(/ /g, '+')); x.w.document.referrer = 'http://localhost/site/scenarios.html?types=calc'; return x.go(0).at('.dock'); })(), 'Back to my tasks');
+  const far = open('topic=dns&find=zebra+marmalade+record+violin+teapot+harbour+velvet&src=https%3A%2F%2Fexample.com%2F');
+  same('when no question tells it, the topic opens with its list, and no other question', [far.at('h1'), far.q, far.has('.rows2'), far.has('.answer')], ['DNS', null, true, false]);
+  same('on a question the way back is its topic', [t.go(0).click('.stepline .back').at('h1'), t.q, t.has('.rows2')], ['DNS', null, true]);
   const more = open('topic=' + four + '&more=refs');
   same('an address can open a closed part of the last screen', [more.has('.last'), more.has('[data-part="refs"][open]')], [true, true]);
   const id = topics.find((x) => A.topic(x).cases.length && A.more(x).short.length > 2), end = open('topic=' + id + '&end=1');
@@ -418,6 +428,22 @@ const four = topics.filter((id) => A.topic(id).core.length === 5 && A.topic(id).
   same('a part that was opened is open again on the way back from a task', end.load().box.querySelectorAll('.rest [data-part][open]').map((d) => d.getAttribute('data-part')), ['cases']);
   const x = A.more(id).short[2], found = open('topic=' + id + '&more=short&find=' + encodeURIComponent(plain(x.text).split(' ').slice(0, 8).join(' ')));
   same('an address opens one short item, and marks it', [text(found.box.querySelector('.rest .fits summary')), found.box.querySelectorAll('.rest .fits').length, found.has('.rest .fits[open]'), El.scrolled === found.box.querySelector('.rest .fits')], [plain(x.q), 1, true, true]);
+}
+
+// ---------------------------------------------------------------- Read again, for questions of the quick quiz
+{
+  // The truth: the source of the quiz question is named by one question of its topic. Every 12th quiz question, so that it takes a second.
+  W.DATA_FILES.questions.forEach(W.run);
+  const M = W.StudyMap, by = {}, source = (ref) => { const q = A.q(ref); return [q.short, q.points.join(''), q.trap.join(''), q.next.map((x) => x.q + x.a).join(''), q.deep, q.sources].join(''); };
+  Object.keys(W.PICKS).forEach((id) => M.split(W.PICKS[id].q).forEach((q) => { (by[q] = by[q] || []).push(id); }));
+  let one = 0, right = 0, none_ = 0, n = 0;
+  W.QUESTIONS.filter((q, i) => i % 12 === 0 && by[q.id]).forEach((q) => {
+    const x = L.read(A.old(M.readHref(q, by[q.id])).replace(/^[^?]*/, '')), t = A.topic(x.topic), all = t.core.concat(t.extra), names = x.src ? all.filter((ref) => source(ref).indexOf(W.Prep.esc(x.src)) >= 0) : [], ref = L.best(t, x);
+    n++; if (!ref) none_++;
+    if (names.length === 1 && all.length > 1) { one++; if (names[0] === ref) right++; }
+  });
+  check('Read again finds the question that names the source of a quiz question, 9 times of 10', one > 50 && right / one > 0.9, right + ' of ' + one);
+  check('and for most quiz questions there is one that tells them', none_ < 0.2 * n, none_ + ' of ' + n + ' without one');
 }
 
 // ---------------------------------------------------------------- the closed parts of the last screen

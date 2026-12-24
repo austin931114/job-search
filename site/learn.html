@@ -57,6 +57,8 @@ header.top { position: sticky; }
 .asks details[open] > summary::before { transform: rotate(45deg); }
 .asks .a { margin: 0 0 0.9rem 1.05rem; }
 .asks .plain { margin: 0; padding: 0.6rem 0; }
+.fits > .from, .fits > :first-child > .from { display: block; margin: 0 0 0.25rem; font: 600 0.82rem/1.4 system-ui, -apple-system, sans-serif; color: var(--accent); }
+.dock p { margin: 0.75rem 0; font-weight: 600; }
 .answer .links { margin: 0; padding: 0; list-style: none; }
 .answer .links a, a.quiet { display: inline-flex; align-items: center; min-height: 44px; }
 /* A word with an explanation: a quiet line, and 46 px of room for a finger, also in small letters. */
@@ -145,10 +147,10 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
   function uniq(a) { return a.filter(function (x, i) { return a.indexOf(x) === i; }); }
 
   // ------------------------------------------------------------ the address
-  // end: the last screen. more: one of its closed parts, open. find, src, t: "Read again" of a quiz answer (with more: one item).
+  // end: the last screen. more: one of its closed parts, open. find, src: "Read again" of a quiz answer (with more: one item).
   function read(search) {
     var p = new URLSearchParams(search), x = {};
-    ['topic', 'q', 'set', 'end', 'more', 'find', 'src', 't', 'depth'].forEach(function (k) { x[k] = p.get(k) || ''; });
+    ['topic', 'q', 'set', 'end', 'more', 'find', 'src', 'depth'].forEach(function (k) { x[k] = p.get(k) || ''; });
     if (x.depth !== 'deep' && x.depth !== 'quick') x.depth = '';
     return x;
   }
@@ -227,10 +229,11 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
   function fold(name, count, html, key) { return '<details class="fold"' + (key ? ' data-part="' + key + '"' : '') + '><summary>' + name + (count ? ' <span>' + count + '</span>' : '') + '</summary><div class="in">' + html + '</div></details>'; }
   // A closed part whose text is drawn when it is opened.
   function later(name, count, key) { return '<details class="fold" data-fill="' + key + '"><summary>' + name + (count ? ' <span>' + count + '</span>' : '') + '</summary><div class="in"></div></details>'; }
-  function topline(r, where) {
-    var group = r.topic && M.groupOf(r.topic.id), up = r.how ? [to(r, -1), esc(r.name)] : r.o ? [A.href.plan(r.o), 'My plan'] : [P.href('topics.html' + (group ? '#' + group.id : '')), (r.at < 0 || r.at >= r.refs.length) && !r.extra ? 'All topics' : esc(r.name)];
-    return '<div class="stepline"><a class="back" href="' + esc(up[0]) + '"' + (r.how ? ' data-go="-1"' : '') + '><span>' + up[1] + '</span></a>' + (where ? '<span class="where">' + where + '</span>' : '') +
-      (r.at < 0 ? '' : '<span class="segs" aria-hidden="true">' + r.refs.map(function (ref, i) { var s = A.state(ref); return '<i' + (i === r.at ? ' class="now"' : s === 'got' ? ' class="on"' : s === 'again' ? ' class="again"' : '') + '></i>'; }).join('') + '</span>') + '</div>';
+  // The way back: from a question to the first screen of its topic, or to the plan it belongs to. bare: without the segments.
+  function topline(r, where, bare) {
+    var group = r.topic && M.groupOf(r.topic.id), up = r.how || (!r.o && r.at >= 0 && r.at < r.refs.length), to_ = up ? [to(r, -1), esc(r.name)] : r.o ? [A.href.plan(r.o), 'My plan'] : [P.href('topics.html' + (group ? '#' + group.id : '')), 'All topics'];
+    return '<div class="stepline"><a class="back" href="' + esc(to_[0]) + '"' + (up ? ' data-go="-1"' : '') + '><span>' + to_[1] + '</span></a>' + (where ? '<span class="where">' + where + '</span>' : '') +
+      (r.at < 0 || bare ? '' : '<span class="segs" aria-hidden="true">' + r.refs.map(function (ref, i) { var s = A.state(ref); return '<i' + (i === r.at ? ' class="now"' : s === 'got' ? ' class="on"' : s === 'again' ? ' class="again"' : '') + '></i>'; }).join('') + '</span>') + '</div>';
   }
   // One line of a list of questions. better: what second() found. last: in the list of the last screen, where the page comes back to
   // after the rating.
@@ -410,16 +413,17 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
       (deep ? '<div class="again-say"><h2>Now say it</h2><p>' + esc(q.ask) + '</p></div>' : '');
     return { html: html, fill: fill };
   }
-  // question(r, q, shown, again): the screen of the question at r.at: first the question alone, then the answer, which the page puts
-  // into .answer, and the two buttons. again: the question comes back after a Not yet.
-  function question(r, q, shown, again) {
+  // question(r, q, shown, again, from): the screen of the question at r.at: first the question alone, then the answer, which the page
+  // puts into .answer, and the two buttons. again: the question comes back after a Not yet. from: Read again opened it, so it's no
+  // question of a run and nobody rates it: its one button leads back to this place, such as "Back to my quiz".
+  function question(r, q, shown, again, from) {
     var n = r.refs.length, ask = q.ask;
-    return topline(r, again ? 'Question ' + (r.at + 1) + ' again' : (r.extra ? 'More questions: ' : 'Question ') + (r.at + 1) + ' of ' + n) + '<article class="q"><div class="qtop"><p class="freq f' + q.freq + '">' + esc(q.freqText) + '</p>' +
+    return topline(r, from ? 'Read again' : again ? 'Question ' + (r.at + 1) + ' again' : (r.extra ? 'More questions: ' : 'Question ') + (r.at + 1) + ' of ' + n, !!from) + '<article class="q"><div class="qtop"><p class="freq f' + q.freq + '">' + esc(q.freqText) + '</p>' +
       '<div class="mode" role="group" aria-label="How to read">' + [['quick', 'Quick review'], ['deep', 'Deep dive']].map(function (m) { return '<button type="button" data-depth="' + m[0] + '" aria-pressed="' + (r.depth === m[0]) + '">' + m[1] + '</button>'; }).join('') + '</div></div>' +
       '<h1 tabindex="-1"' + (ask.length > 130 ? ' class="long"' : '') + '>' + esc(ask) + '</h1>' +
       (shown ? '<div class="answer iv' + (q.ref.indexOf('#') < 0 ? ' text' : '') + '" tabindex="-1" aria-label="Answer"><p class="muted" role="status">Loading.</p></div>'
         : '<p class="hint">' + (again ? 'You said Not yet. Try it once more, from memory.' : 'Say your answer out loud first.') + '</p><button type="button" class="btn primary big" data-act="open">Show the answer</button>' + (q.also.length ? '<details class="ways"><summary>Other ways they ask it</summary>' + ways(q) + '</details>' : '')) +
-      '</article>' + (shown ? '<div class="dock"><button type="button" class="btn" data-rate="again">Not yet</button><button type="button" class="btn primary" data-rate="got">Got it</button></div>' : '');
+      '</article>' + (from ? '<div class="dock"><button type="button" class="btn primary" data-act="leave">' + from + '</button></div>' : shown ? '<div class="dock"><button type="button" class="btn" data-rate="again">Not yet</button><button type="button" class="btn primary" data-rate="got">Got it</button></div>' : '');
   }
 
   // ------------------------------------------------------------ the last screen
@@ -499,14 +503,22 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
   }
 
   // ------------------------------------------------------------ Read again, and a wrong address
-  // The question of a topic that fits a quiz answer best. x: find (its words), src (its source), t (the topic of the quiz).
+  // best(t, x): the question of a topic that tells what a quiz answer is about, or '' when none of them does. x: find (the words of
+  // that quiz question and its answer) and src (its source). A question tells it when it names the same source, or when one of its
+  // lines has enough of the words. Of the 2,878 quiz questions, 1,056 have a source that one question of their topic names, and
+  // this finds that question for 96 of 100 (measured 2026-12-24).
   function best(t, x) {
     var refs = t.core.concat(t.extra), src = x.src.split('#')[0], ws = split(x.find), qs = refs.map(function (ref) { return A.q(ref); });
-    var texts = qs.map(function (q) { return [q.short, q.points.join(' '), q.trap.join(' '), q.next.map(function (y) { return y.q + ' ' + y.a; }).join(' '), q.deep].join(' '); });
-    var scores = M.fit(ws, qs.map(function (q, i) { return M.stems([q.title, q.title, q.title, q.ask, bare(texts[i])].join(' ')); })).map(function (n, i) { return n && src && (texts[i] + qs[i].sources).indexOf(esc(src)) >= 0 ? n * 1.5 + 2 : n; });
-    var at = M.bestOf(scores);
-    if (at < 0) refs.some(function (ref, i) { var g = ref.split('#'), s = g[1] ? [(window.INTERVIEW[g[0]] || {}).topic] : ((window.GUIDE || []).filter(function (y) { return y.id === ref; })[0] || {}).topics || []; if (x.t && s.indexOf(x.t) >= 0) { at = i; return true; } return false; });
-    return refs[at < 0 ? 0 : at];
+    var texts = qs.map(function (q) { return [q.short, q.points.join('<p>'), q.trap.join('<p>'), q.next.map(function (y) { return y.q + ' ' + y.a; }).join('<p>'), q.deep].join('<p>'); });
+    var same = texts.map(function (s, i) { return !!src && (s + qs[i].sources).indexOf(esc(src)) >= 0; });
+    var at = M.bestOf(M.fit(ws, qs.map(function (q, i) { return M.stems([q.title, q.title, q.title, q.ask, bare(texts[i])].join(' ')); })).map(function (n, i) { return n && same[i] ? n * 1.5 + 2 : n; }));
+    return at < 0 || (!same[at] && !told(ws, texts, at)) ? '' : refs[at];
+  }
+  // Whether one line of a text has enough of the words. The fewer lines of the topic have a word, the more it counts.
+  function told(ws, texts, at) {
+    var lines = texts.map(function (s) { return s.replace(/<p class="[^"]*muted[\s\S]*?<\/p>/g, '').split(/<\/?(?:p|li|tr|dd|dt|pre|div|summary|h\d)\b[^>]*>/).map(M.stems); }), all = flat(lines), sum = 0;
+    var by = ws.map(function (w) { var n = all.filter(function (l) { return l.indexOf(w) >= 0; }).length, x = Math.log(1 + (all.length - n + 0.5) / (n + 0.5)); sum += x; return x; });
+    return lines[at].some(function (l) { return ws.reduce(function (n, w, i) { return n + (l.indexOf(w) >= 0 ? by[i] : 0); }, 0) >= 0.17 * sum; });
   }
   function lost(r) {
     var set = r.what === 'set';
@@ -547,7 +559,7 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
     wait = Date.now() + 350;
     if (R.kind === 'task') { location.replace(R.go); return; }
     if (R.kind === 'lost') { paint(L.lost(R), 'Not here'); search(); return; }
-    if (R.kind === 'topic' && !X.more && !X.q && (X.find || X.src || X.t)) { again(mine); return; }
+    if (R.kind === 'topic' && !X.more && !X.q && X.find) { again(mine); return; }
     if (R.how) way(mine);
     else if (R.at < 0) paint(L.first(R), R.name);
     else if (R.at < R.refs.length) question(mine);
@@ -560,7 +572,7 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
     // The address names the question by its ref of today.
     if (X.q !== ref) history.replaceState(state(), '', L.to(R, R.at));
     Q = A.q(ref); shown = !!state().open;
-    paint(L.question(R, Q, shown, returned()), 'Question ' + (R.at + 1) + ' of ' + R.refs.length + ': ' + R.name);
+    paint(L.question(R, Q, shown, returned(), from()), (from() ? 'Read again' : 'Question ' + (R.at + 1) + ' of ' + R.refs.length) + ': ' + R.name);
     if (shown) answer(mine);
   }
   // The answer, once its files are there.
@@ -590,7 +602,7 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
   // A question that comes back after a Not yet in this sitting.
   function returned() { return !!state().back || L.came(L.order(R, state())); }
   function rate(r) {
-    if (!Q || !shown || Date.now() < wait) return;
+    if (!Q || !shown || from() || Date.now() < wait) return;
     var back = state().back, o = L.after(L.order(R, state()), r !== 'got');
     A.rate(Q.ref, r, returned() && L.soon(Q.ref) ? { repeat: true } : null);
     if (back || o.pos >= o.seq.length) go(R.refs.length); else go(o.seq[o.pos], o);
@@ -657,25 +669,39 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
     });
   }
 
-  // ------------------------------------------------------------ Read again: the question, and the line that fits a quiz answer best
+  // ------------------------------------------------------------ Read again: the text about a quiz answer, in a tab of its own
+  // The page that opened it. '' on every other screen.
+  function from() { return !state().find ? '' : /scenarios\.html/.test(document.referrer) ? 'Back to my tasks' : 'Back to my quiz'; }
   function again(mine) {
     var t = R.topic;
     A.load(t.core.concat(t.extra), function () {
       if (mine !== turn) return;
       var ref = L.best(t, X);
-      history.replaceState({ open: true, find: X.find, src: X.src }, '', A.href.learn({ topic: t.id, q: ref, depth: 'deep' }));
+      // When no question tells it, the topic opens with the list of its questions.
+      history.replaceState(ref ? { open: true, find: X.find, src: X.src } : {}, '', A.href.learn(ref ? { topic: t.id, q: ref, depth: 'deep' } : { topic: t.id }));
       show();
     });
   }
+  // Marks the line that tells it, and brings it into view. Not a line of links, and not one that says who asks this.
   function mark(a) {
     each(a.querySelectorAll('details[data-fill]'), fill);
-    var words = String(state().find).split(/\s+/).filter(Boolean), src = String(state().src || '').split('#')[0];
-    var list = Array.prototype.filter.call(a.querySelectorAll('.lead, p, li, tr, pre, dd'), function (e) { return !e.querySelector('p, li, tr, pre') && e.textContent.length > 20 && !e.closest('.srclist, .again-say'); });
-    var scores = M.fit(words, list.map(function (e) { return M.stems(e.textContent); })).map(function (n, i) { return n && src && list[i].innerHTML.indexOf(src) >= 0 ? n * 1.5 + 2 : n; }), at = M.bestOf(scores), e = list[at];
+    var words = String(state().find).split(/\s+/).filter(Boolean), src = String(state().src || '').split('#')[0], say = a.querySelector('.again-say'), b = document.createElement('b'), at, e;
+    if (say) say.remove();
+    var list = Array.prototype.filter.call(a.querySelectorAll('.lead, p, li, tr, pre, dd'), function (x) { return !x.querySelector('p, li, tr, pre') && x.textContent.length > 20 && !x.closest('.srclist, .refs, .links, .muted'); });
+    var scores = M.fit(words, list.map(function (x) { return M.stems(x.textContent); })).map(function (n, i) { return n && src && list[i].innerHTML.indexOf(src) >= 0 ? n * 1.5 + 2 : n; });
+    at = M.bestOf(scores); e = list[at];
     if (!e || scores[at] < 6) return;
+    b.className = 'from'; b.textContent = 'Read this again';
+    at = e.querySelector('td, th') || e;
+    at.insertBefore(b, at.firstChild);
     e.classList.add('fits');
     for (var d = e.closest('details'); d; d = d.parentNode.closest('details')) d.open = true;
-    e.scrollIntoView({ block: 'center' });
+    e.scrollIntoView({ block: e.offsetHeight > window.innerHeight / 2 ? 'start' : 'center' });
+  }
+  // The way back is to close this tab. A browser may refuse that.
+  function leave() {
+    window.close();
+    setTimeout(function () { var d = box.querySelector('.dock'); if (d) d.innerHTML = '<p>Close this tab to go back.</p>'; }, 500);
   }
 
   // ------------------------------------------------------------ texts: links, wide tables, words with an explanation
@@ -735,7 +761,8 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
       // The extra questions of a topic are a run of their own, so the address of the link decides.
       history.pushState(b.hasAttribute('data-back') ? { back: true } : {}, '', b.getAttribute('href'));
       show();
-    } else if (b.hasAttribute('data-act')) reveal();
+    } else if (b.getAttribute('data-act') === 'leave') leave();
+    else if (b.hasAttribute('data-act')) reveal();
     else if (b.hasAttribute('data-rate')) rate(b.getAttribute('data-rate'));
     else depth(b.getAttribute('data-depth'), !e.detail);
   }
